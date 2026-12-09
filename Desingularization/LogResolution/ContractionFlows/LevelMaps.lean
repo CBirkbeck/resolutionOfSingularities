@@ -8,6 +8,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_jacobian (v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian v) = (linearPartMatrix v).det := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   rw [RingHom.map_det]
@@ -17,7 +18,7 @@ lemma constantCoeff_jacobian (v : Fin j → Desingularization.NonarchimedeanAnal
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]
   simp
 
-lemma exists_inverse_levelMaps {p : ℕ} (T : ArtinSchreierTower j P) (l : ℕ) : ∃ d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, (∀ m, CoeffNormLeOne (d m) ∧ constantCoeff (d m) = 0) ∧
+lemma exists_inverse_levelMaps (T : ArtinSchreierTower j P) (l : ℕ) : ∃ d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, (∀ m, CoeffNormLeOne (d m) ∧ constantCoeff (d m) = 0) ∧
     (∀ m, subst (T.v l) (d m) = X m) ∧ ∀ m, subst d (T.v l m) = X m := by
   obtain ⟨d, hd, h1, h2, -⟩ := exists_subst_inverse_of_norm_det_eq_one (T.v l) (fun m => ⟨coeffNormLeOne_levelMaps T l m, constantCoeff_levelMaps T l m⟩)
     (by rw [← constantCoeff_jacobian]; exact (T.aut l).1.2)
@@ -41,7 +42,7 @@ theorem exists_isUniversalLeaf_levelMap {k : Type u} [Field k] [Algebra k P] {p 
   | succ n ih =>
     intro l hln
     obtain ⟨u, A, hG⟩ := ih (l + 1) (by omega)
-    obtain ⟨d, hd, hvd, hdv⟩ := exists_inverse_levelMaps (p := p) T (l + 1)
+    obtain ⟨d, hd, hvd, hdv⟩ := exists_inverse_levelMaps T (l + 1)
     have hk : T.r - (l + 1) = n := by omega
     have hG' : IsUniversalLeaf (levelMap p T (l + 1) (T.r - (l + 1))) U u A := by rw [hk]; exact hG
     have hfin := finite_setOf_artinSchreierSplitsOn_radii hTL hM T hβ' hββ hβ hJ hFO hlam hU hline (by omega) hG' hd hvd hdv

@@ -61,12 +61,12 @@ theorem mem_iUnion_restrictDivisors_iff {m : ℕ} {D : Fin m → Set (Subalgebra
   constructor
   · rintro ⟨i, hi⟩
     by_cases h : i ∈ S
-    · rw [if_pos h] at hi
+    · rw [ite_eq_left h] at hi
       exact ⟨i, h, hi⟩
-    · rw [if_neg h] at hi
+    · rw [ite_eq_right h] at hi
       exact absurd hi (Set.notMem_empty _)
   · rintro ⟨i, h, hi⟩
-    exact ⟨i, by rw [if_pos h]; exact hi⟩
+    exact ⟨i, by rw [ite_eq_left h]; exact hi⟩
 
 theorem mem_biUnion_compl_iff {m : ℕ} {D : Fin m → Set (Subalgebra k K)} {S : Finset (Fin m)} {O : Subalgebra k K} :
     O ∈ ⋃ j ∈ (Finset.univ \ S : Finset (Fin m)), D j ↔ ∃ j, j ∉ S ∧ O ∈ D j := by

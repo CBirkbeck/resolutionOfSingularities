@@ -16,6 +16,7 @@ variable {Λ : Type u} [CommRing Λ] {K : Type u} [Field K] [Algebra (Λ) K] [Fa
 noncomputable def projectiveSectionsToField (V : (projectiveSpaceOfDim (Λ) N).Opens) (h : genericPoint S ∈ j ⁻¹ᵁ V) : Γ(projectiveSpaceOfDim (Λ) N, V) →+* K :=
   (sectionsToField M (j ⁻¹ᵁ V) h).comp (j.app V).hom
 
+omit [FaithfulSMul (Λ) K] in
 theorem projectiveSectionsToField_restrict {V V' : (projectiveSpaceOfDim (Λ) N).Opens} (hle : V ≤ V') (h : genericPoint S ∈ j ⁻¹ᵁ V)
     (h' : genericPoint S ∈ j ⁻¹ᵁ V') (r : Γ(projectiveSpaceOfDim (Λ) N, V')) :
     projectiveSectionsToField M j V h (((projectiveSpaceOfDim (Λ) N).presheaf.map (homOfLE hle).op).hom r) = projectiveSectionsToField M j V' h' r := by
@@ -25,6 +26,7 @@ theorem projectiveSectionsToField_restrict {V V' : (projectiveSpaceOfDim (Λ) N)
     TopCat.Presheaf.germ_res]
   rfl
 
+omit [FaithfulSMul (Λ) K] in
 theorem stalkToField_stalkMap_germ (x : S) (V : (projectiveSpaceOfDim (Λ) N).Opens) (hx : j.base x ∈ V) (r : Γ(projectiveSpaceOfDim (Λ) N, V)) :
     stalkToField M x ((j.stalkMap x).hom (((projectiveSpaceOfDim (Λ) N).presheaf.germ V (j.base x) hx).hom r)) =
       projectiveSectionsToField M j V (genericPoint_mem (show x ∈ j ⁻¹ᵁ V from hx)) r := by
@@ -35,6 +37,7 @@ noncomputable def awayToField (f : MvPolynomial (Fin (N + 1)) (Λ)) (h : generic
     Away (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ)) f →+* K :=
   (projectiveSectionsToField M j _ h).comp (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ)) f).hom
 
+omit [FaithfulSMul (Λ) K] in
 theorem awayToField_awayMap {f g x : MvPolynomial (Fin (N + 1)) (Λ)} {m : ℕ} (hg : g ∈ (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ)) m) (hx : x = f * g)
     (hf : genericPoint S ∈ j ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ)) f) (hx' : genericPoint S ∈ j ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ)) x)
     (y : Away (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ)) f) : awayToField M j f hf y = awayToField M j x hx' (awayMap (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ)) hg hx y) := by
@@ -64,6 +67,7 @@ theorem awayMap_coordinateRatio_mul (a b i : Fin (N + 1)) :
   simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, pow_one]
   ring
 
+omit [FaithfulSMul (Λ) K] in
 theorem awayToField_coordinateRatio_mul (a b i : Fin (N + 1))
     (ha : genericPoint S ∈ j ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ))
       (MvPolynomial.X a))
@@ -77,6 +81,7 @@ theorem awayToField_coordinateRatio_mul (a b i : Fin (N + 1))
     awayToField_awayMap M j (X_mem_degree_one _ N a) (mul_comm _ _) hb hab (coordinateRatio _ N b a),
     awayToField_awayMap M j (X_mem_degree_one _ N a) (mul_comm _ _) hb hab (coordinateRatio _ N b i), ← map_mul, awayMap_coordinateRatio_mul]
 
+omit [FaithfulSMul (Λ) K] in
 theorem awayToField_algebraMap (hj : j ≫ projectiveSpaceOfDim.toSpec Λ N = M.s) (a : Fin (N + 1))
     (ha : genericPoint S ∈ j ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) Λ)
       (MvPolynomial.X a)) (c : Λ) :

@@ -83,7 +83,7 @@ theorem existsRefinementOfSmallerCodim {k : Type u} [Field k] [Desingularization
     have hidl : Desingularization.LogRegularModels.IsCoherentIdeal (Desingularization.LogRegularModels.normalizedBlowup A.space Z') (closureIdeal ξ) := (hI.closure hvW hξW hξtop).1
     have hmod : A.F.IsNormalizedBlowupModel (Desingularization.LogRegularModels.normalizedBlowup A.space Z') := ⟨Z', hZ'.1, rfl⟩
     have hcont := hTubeTopology.cont hmod hidl
-    letI : TopologicalSpace (Desingularization.LogRegularModels.SeminormPoint k A.K) := A.F.normTopology
+    let : TopologicalSpace (Desingularization.LogRegularModels.SeminormPoint k A.K) := A.F.normTopology
     obtain ⟨U, hUo, hUeq⟩ := (continuousOn_iff'.1 hcont) (Set.Iio 1) isOpen_Iio
     have hnorm : ∀ u ∈ A.F.link, ∀ Ru, Ru ∈ Desingularization.LogRegularModels.normalizedBlowup A.space Z' → u.HasCenter Ru →
         (Desingularization.LogRegularModels.idealNorm (Desingularization.LogRegularModels.normalizedBlowup A.space Z') (closureIdeal ξ) u < 1 ↔ Ru ≤ ξ) := by

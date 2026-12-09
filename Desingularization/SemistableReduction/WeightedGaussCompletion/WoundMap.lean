@@ -56,8 +56,8 @@ theorem isWound_initialReductions_map_iff (hWoundInvariance : WoundInvariance.{u
     rw [hA]
     simp only [MvPolynomial.map_id, hC]
   have hW1 := isWound_congr_of_span_eq hspan
-  haveI := charP_residueField (E := E) p
-  haveI hSp : CharP S p := by
+  have := charP_residueField (E := E) p
+  have hSp : CharP S p := by
     rw [CharP.charP_iff_prime_eq_zero hp.out, ← map_natCast T, CharP.cast_eq_zero, map_zero]
   have hBdd := boundedTotalDegree_initialReductions M I G Gt β hGt hGsp'
   have hPB1 := isPBasis_residue_basisInValuationRing p hu

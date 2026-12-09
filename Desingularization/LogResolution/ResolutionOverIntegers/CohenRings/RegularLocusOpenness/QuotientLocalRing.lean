@@ -31,7 +31,7 @@ theorem isLocalRing_quotient_of_le_maximalIdeal {B : Type*} [CommRing B] [IsLoca
 theorem mk_mem_maximalIdeal_quotient {B : Type*} [CommRing B] [IsLocalRing B] (K : Ideal B) (hK : K ≤ maximalIdeal B)
     {x : B} (hx : x ∈ maximalIdeal B) :
     letI := isLocalRing_quotient_of_le_maximalIdeal K hK; Ideal.Quotient.mk K x ∈ maximalIdeal (B ⧸ K) := by
-  letI := isLocalRing_quotient_of_le_maximalIdeal K hK
+  let := isLocalRing_quotient_of_le_maximalIdeal K hK
   exact (mem_maximalIdeal _).2 (not_isUnit_mk_of_mem_maximalIdeal K hK hx)
 
 theorem isLocalHom_algebraMap_quotient {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B] [Algebra A B]
@@ -63,23 +63,20 @@ theorem injective_lift_lsmul_of_isSMulRegular [IsNoetherianRing A] [Module.Flat 
       obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.1 this
       exact ⟨c, by simp [μ, mul_comm]⟩
     · rintro ⟨c, rfl⟩
-      simp [π, μ, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
+      simp [π, μ]
   have nat1 : ∀ s, uM (π.lTensor I s) = π (uB s) := by
     intro s
-    induction s using TensorProduct.induction_on with
-    | zero => simp
+    induction s using TensorProduct.inductionOn with
     | tmul a b => simp [uM, uB, π]
     | add x y hx hy => simp only [map_add, hx, hy]
   have nat2 : ∀ s, uB (μ.lTensor I s) = μ (uB s) := by
     intro s
-    induction s using TensorProduct.induction_on with
-    | zero => simp
-    | tmul a b => simp [uB, μ, mul_smul_comm]
+    induction s using TensorProduct.inductionOn with
+    | tmul a b => simp [uB, μ]
     | add x y hx hy => simp only [map_add, hx, hy]
   have hrange : ∀ s, uB s ∈ J := by
     intro s
-    induction s using TensorProduct.induction_on with
-    | zero => simp
+    induction s using TensorProduct.inductionOn with
     | tmul a b =>
       simp only [uB, lift.tmul, LinearMap.comp_apply, Submodule.subtype_apply, LinearMap.lsmul_apply]
       rw [Algebra.smul_def]

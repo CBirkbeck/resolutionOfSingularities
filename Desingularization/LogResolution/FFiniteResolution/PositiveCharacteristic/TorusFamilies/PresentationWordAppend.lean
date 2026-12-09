@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasUnitCoeff_compExpansion {K : Type u} [Field K] [Algebra k K] {σ β : Type} {z : Subalgebra k K}
     (τ₁ : K → MvPowerSeries σ K) (τ₂ : K → MvPowerSeries β K) (h0 : ∀ f, constantCoeff (τ₂ f) = f) (x : K)
     (h : HasUnitCoeff z (τ₁ x)) : HasUnitCoeff z (compExpansion τ₁ τ₂ x) := by
@@ -20,6 +21,7 @@ theorem renameEquiv_C_mul {K : Type u} [Field K] {σ σ' : Type} (e : σ ≃ σ'
     renameEquiv K e (MvPowerSeries.C c * S) = MvPowerSeries.C c * renameEquiv K e S := by
   rw [map_mul, MvPowerSeries.c_eq_algebraMap, AlgEquiv.commutes, ← MvPowerSeries.c_eq_algebraMap]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPresentationWordAt_append (htor : TorusPresentationProperties k) {K : Type u} [Field K] [Algebra k K] {j : ℕ} {C : TorusVarietyWithBoundary k K j}
     {c c' : PresentationChain C C.X} {mb : PresentationFamily C.X} (hM : c'.M = c.M ++ [mb]) {z : Subalgebra k K} {l : List (LocalPresentation k K)}
     (hl : c.IsPresentationWordAt z l) {p : LocalPresentation k K} (hp : p ∈ mb.presentationsAt z) : c'.IsPresentationWordAt z (l ++ [p]) := by

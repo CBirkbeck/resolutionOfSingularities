@@ -14,6 +14,7 @@ variable {γ J : Type*} [Fintype γ] [DecidableEq γ] [Fintype J]
 variable {P : γ ⊕ β → J → MvPolynomial γ kst}
 variable (w : Valuation E ℝ≥0)
 
+omit [Fintype γ] [DecidableEq γ] in
 theorem valuation_eval₂_le_pow_of_degree_le (χ : kst →+* E) (hχ : ∀ c, w (χ c) ≤ 1) (g : γ → E) {B : ℝ≥0} (hB : 1 ≤ B)
     (hg : ∀ i, w (g i) ≤ B) (Dm : ℕ) (Q : MvPolynomial γ kst)
     (hdeg : ∀ m ∈ Q.support, ∑ i ∈ m.support, m i ≤ Dm) : w (eval₂ χ g Q) ≤ B ^ Dm := by
@@ -24,6 +25,7 @@ theorem valuation_eval₂_le_pow_of_degree_le (χ : kst →+* E) (hχ : ∀ c, w
         (valuation_prod_pow_le_of_sum_le w (V := Sum.elim g (fun _ : Unit => (0 : E))) hB (fun i => by simpa using hg i) m (hdeg m hm))
     _ = B ^ Dm := one_mul _
 
+omit [Fintype γ] [DecidableEq γ] [DecidableEq α] [DecidableEq β] in
 theorem valuation_aeval_systemRightSide_sub_self_le_max [hp : Fact p.Prime] [CharP E p] (s : α ⊕ β → kst) (χ : kst →+* E)
     (hex : ∀ c, c = ∑ I, (∏ i, s i ^ eI I i) * ex c I ^ p) {ρ0 : ℝ≥0} (hρ : ρ0 ≤ 1)
     (hcl : ∀ c, w (χ c - alK c) ≤ ρ0) (hc0 : ∀ i, (c0 i : E) = χ (s (Sum.inl i))) (hs1 : ∀ i, w (χ (s i)) ≤ 1)
@@ -67,6 +69,7 @@ variable {kst : Type*} [Field kst] {α β : Type*} [Fintype α] [Fintype β] [De
 variable {γ J : Type*} [Fintype γ] [DecidableEq γ] [Fintype J]
 variable (w : Valuation E ℝ≥0)
 
+omit [DecidableEq α] in
 theorem exists_separable_approximation_of_coeffs_mem_closure [hp : Fact p.Prime] [CharP E p] (hc : IsCompleteValuation w) (R0 : Subring E)
     (s : α ⊕ β → kst) (χ : kst →+* E) {Jc : Type*} [Fintype Jc] (eI : Jc → α ⊕ β → ℕ) (ex : kst → Jc → kst)
     (hex : ∀ c, c = ∑ I, (∏ i, s i ^ eI I i) * ex c I ^ p)
@@ -177,7 +180,7 @@ theorem exists_separable_approximation_of_coeffs_mem_closure [hp : Fact p.Prime]
         rw [Matrix.of_apply, map_sub, pderiv_systemRightSide, sub_zero, pderiv_X, Matrix.one_apply]
         by_cases hij : i = j
         · subst hij; simp
-        · simp [Pi.single_apply, hij, Ne.symm hij]
+        · simp [hij]
       rw [hM, Matrix.det_one]; exact one_ne_zero
   have hsepz : ∀ k, IsIntegral K0 (z' k) ∧ IsSeparable K0 (z' k) := fun k => by
     have h2 : IsSeparable K0 (z' k) :=

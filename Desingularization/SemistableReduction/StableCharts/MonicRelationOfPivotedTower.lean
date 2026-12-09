@@ -10,6 +10,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ�
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] [Algebra k F]
 variable (𝒜 : Atlas k K v) {n e M M' D : ℕ}
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem pivot_mem_chartRing_and_ne_zero_of_isPivotedTowerLevel {ℓ : Fin n → HenselianPointAction k v F e} {j : ℕ → 𝒜.ι} {ν : ℕ → Option (Fin n) → K} {Ψe : ℕ → Finset K}
     (hD : 1 ≤ D) (hlev : ∀ l < D, IsPivotedTowerLevel F 𝒜 ℓ (j l) (j (l+1)) (ν l) (chosenBelow ν l) (maxValuationBelow v ν l) (Ψe l)) :
     ν (D - 1) none ∈ 𝒜.R (j D) ∧ ν (D - 1) none ≠ 0 := by

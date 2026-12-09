@@ -27,22 +27,24 @@ theorem symm_fst_mem_augmentedMonoid (a : Fin r₀ → ℤ) (ha : a ∈ Q'') : (
 
 theorem symm_single_mem_augmentedMonoid (j : Fin f) : ((ψ.symm (0, Pi.single j 1) : D.wt.ker) : ExponentLattice D.r D.c) ∈ augmentedMonoid D.Q D.c := by
   rw [hmem]
-  refine ⟨by simpa using Q''.zero_mem, fun l => ?_⟩
+  refine ⟨by simp, fun l => ?_⟩
   simp only [AddEquiv.apply_symm_apply]
   by_cases h : l = j
   · subst h; simp
-  · simp [Pi.single_apply, h]
+  · simp [h]
 
+omit hmem ψ Q'' r₀ f in
 theorem weightZeroCharacter_mem_comap (x : D.wt.ker) (hx : (x : ExponentLattice D.r D.c) ∈ augmentedMonoid D.Q D.c) : weightZeroCharacter D x ∈ R'.comap i := by
   rw [Subalgebra.mem_comap, apply_weightZeroCharacter]
   exact D.mem _ hx
 
 theorem laurentMonomial_mem_comap (a : Fin r₀ → ℤ) (ha : a ∈ Q'') : LogCharts.laurentMonomial (unitCoord D ψ) a ∈ R'.comap i := by
-  rw [← weightZeroCharacter_symm_fst]; exact weightZeroCharacter_mem_comap D ψ Q'' hmem _ (symm_fst_mem_augmentedMonoid D ψ Q'' hmem a ha)
+  rw [← weightZeroCharacter_symm_fst]; exact weightZeroCharacter_mem_comap D _ (symm_fst_mem_augmentedMonoid D ψ Q'' hmem a ha)
 
 theorem regularCoord_mem_comap (j : Fin f) : regularCoord D ψ j ∈ R'.comap i :=
-  weightZeroCharacter_mem_comap D ψ Q'' hmem _ (symm_single_mem_augmentedMonoid D ψ Q'' hmem j)
+  weightZeroCharacter_mem_comap D _ (symm_single_mem_augmentedMonoid D ψ Q'' hmem j)
 
+omit hmem ψ Q'' r₀ f in
 theorem not_isUnit_weightZeroCharacter (x : D.wt.ker) (hx : (x : ExponentLattice D.r D.c) ∈ augmentedMonoid D.Q D.c) (h0 : x ≠ 0) :
     ¬ Desingularization.LogRegularModels.IsUnitIn (R'.comap i) (weightZeroCharacter D x) := by
   intro ⟨h1, h2, h3⟩

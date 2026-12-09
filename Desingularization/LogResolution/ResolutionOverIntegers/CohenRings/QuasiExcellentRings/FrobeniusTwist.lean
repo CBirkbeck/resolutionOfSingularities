@@ -112,7 +112,7 @@ theorem isJapaneseOfFrobeniusFinite : IsJapaneseOfFrobeniusFinite.{u} := by
   have : CharP L p := charP_of_injective_algebraMap (IsFractionRing.injective E L) p
   have : CharP K p := charP_of_injective_algebraMap (IsFractionRing.injective R K) p
   let Ls := separableClosure K L
-  letI : Algebra K Ls := Ls.toSubalgebra.algebra
+  let : Algebra K Ls := Ls.toSubalgebra.algebra
   have : IsPurelyInseparable Ls L := separableClosure.isPurelyInseparable K L
   have : ExpChar Ls p := inferInstance
   let e := IsPurelyInseparable.exponent Ls L
@@ -131,7 +131,7 @@ theorem isJapaneseOfFrobeniusFinite : IsJapaneseOfFrobeniusFinite.{u} := by
   have hΦ : Function.Injective Φ := (iterateFrobenius L p e).injective
   have hsm : ∀ (r : R) (x : L), Φ (r • x) = iterateFrobenius R p e r • Φ x := by
     intro r x
-    simp only [Φ, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, iterateFrobenius_def,
+    simp only [Φ, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass, iterateFrobenius_def,
       Algebra.smul_def, mul_pow, map_pow]
   have hC : ∀ x ∈ C, Φ x ∈ G := by
     intro x hx

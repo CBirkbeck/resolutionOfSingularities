@@ -32,6 +32,7 @@ lemma liesOver_normalizedBlowup {k K : Type u} [Field k] [Field K] [Algebra k K]
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma exists_dominates_of_mem_wall (hB : SubalgebraSpecProperties k) (hCF : CubeProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ}
     {a b : IdealSheaf k A.K} {Ξ : IdealSheaf k B.K} (hc : IsCubeOneVariable A B i μ N) {R' : Subalgebra k B.K}
     (hR' : R' ∈ wall A B i μ M a b Ξ) :
@@ -41,9 +42,11 @@ lemma exists_dominates_of_mem_wall (hB : SubalgebraSpecProperties k) (hCF : Cube
   have hm := (hv ()).2 R0 hR0
   exact ⟨R0, hR0, hd, hl, hd.1 hm.1, hm.2.1⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isEquivariant_normalizedBlowup (hChF : ChainProperties k) {B : LocalizedFrame k} {Ξ : IdealSheaf k B.K} (hΞ : B.IsStable Ξ) : IsEquivariant B.c (normalizedBlowup B.space Ξ) :=
   (hChF.isEquivariant_and_blowup_of_isStable B.c B.F.var B.F.inv ⟨hΞ.1.1, hΞ.1.2.1, hΞ.2⟩).2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma preservesRangeAndScales_of_isMember (hS : PowerSeriesMapProperties k) (hChF : ChainProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N : ℕ}
     (hc : IsCubeOneVariable A B i μ N) {R' R0 : Subalgebra k B.K} (hR0 : R0 ∈ B.space) (hd : Dominates R' R0)
     (hl : BirationalSubalgebras.IsLocalSubalgebra R') {p : LocalPresentation k B.K} (hp : IsMember B.c R' p) : PreservesRangeAndScales i μ p.τ := by
@@ -54,6 +57,7 @@ lemma preservesRangeAndScales_of_isMember (hS : PowerSeriesMapProperties k) (hCh
     obtain ⟨pA, -, hind⟩ := (hP R0 hR0).1 p hpm
     exact preservesRangeAndScales_of_inducesFixingVariables i (fun _ : Unit => μ) () hind
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma preserves_torificIdeal_of_mem_wall (hK : PreservationProperties k) (hS : PowerSeriesMapProperties k) (hB : SubalgebraSpecProperties k) (hCF : CubeProperties k) (hChF : ChainProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : IdealSheaf k A.K} {Ξ : IdealSheaf k B.K}
     (hc : IsCubeOneVariable A B i μ N) (hΞ : B.IsStable Ξ) {R' : Subalgebra k B.K} (hR' : R' ∈ wall A B i μ M a b Ξ)
@@ -61,6 +65,7 @@ lemma preserves_torificIdeal_of_mem_wall (hK : PreservationProperties k) (hS : P
   obtain ⟨R0, hR0, hd, hl, -, -⟩ := exists_dominates_of_mem_wall hB hCF hc hR'
   exact preserves_torificIdeal hK (preservesRangeAndScales_of_isMember hS hChF hc hR0 hd hl hp) (isEquivariant_normalizedBlowup hChF hΞ R' hR'.1 p hp) M
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma exists_generator_isUnitMultiple_of_mem_normalizedBlowup (hK : PreservationProperties k) (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hNormalizedBlowupProperties : NormalizedBlowupProperties k) (hIdealSheafProperties : IdealSheafProperties k) (hIcl : IntegralClosureProperties k)
     (hStab : StabilityProperties k) (hTor : TorusPresentationProperties k) (hChF : ChainProperties k) {B : LocalizedFrame k} {Ξ : IdealSheaf k B.K} (hΞ : B.IsStable Ξ)
     {R' : Subalgebra k B.K} (hR' : R' ∈ normalizedBlowup B.space Ξ) {p : LocalPresentation k B.K} (hp : IsMember B.c R' p) :
@@ -91,6 +96,7 @@ lemma exists_generator_isUnitMultiple_of_mem_normalizedBlowup (hK : Preservation
   · have h1 := hInvN.2.2 m hm R' hR' p hpm g hgmem
     rwa [hg] at h1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma preserves_mulIdeal_pullback_torificIdeal (hK : PreservationProperties k) (hS : PowerSeriesMapProperties k) (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hNormalizedBlowupProperties : NormalizedBlowupProperties k) (hIdealSheafProperties : IdealSheafProperties k)
     (hIcl : IntegralClosureProperties k) (hStab : StabilityProperties k) (hTor : TorusPresentationProperties k) (hCF : CubeProperties k) (hChF : ChainProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : IdealSheaf k A.K} {Ξ : IdealSheaf k B.K}

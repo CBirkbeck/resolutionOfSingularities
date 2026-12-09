@@ -15,8 +15,8 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {
 theorem exists_p_mul_eq_expand_map_sub_pow (hB : FrobeniusLiftBase Λ p κ red s t φ) {N : ℕ} (g : MvPolynomial (Fin N) Λ) :
     ∃ d : MvPolynomial (Fin N) Λ,
       (p : MvPolynomial (Fin N) Λ) * d = MvPolynomial.expand p (MvPolynomial.map φ g) - g ^ p := by
-  haveI := hB.isDomain
-  haveI := hB.charZero
+  have := hB.isDomain
+  have := hB.charZero
   have hF : ∀ x : Λ, (p : Λ) ∣ x ^ p - φ x := fun x => dvd_sub_comm.1 (hB.frob_lift x)
   obtain ⟨d, hd⟩ := Desingularization.LogResolution.ExistenceOfResolution.WittVectorBase.FrobeniusLiftMinors.FermatQuotient.dvd_expandMap_sub_pow (N := N) hF g
   exact ⟨d, by rw [← hd, Desingularization.LogResolution.ExistenceOfResolution.WittVectorBase.FrobeniusLiftMinors.FermatQuotient.expandMap_apply]⟩
@@ -46,7 +46,7 @@ theorem exists_subset_nbhd_uniform_lower_bound (hCF : FormIdealNormContinuous Λ
     (D : Fin (e + m) → Derivation ℤ Λ Λ) (hD : IsDualToCoordinates s t D) (S : EmbeddedPointData.{u} Λ p e t) {c : ℕ} (fd : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DefiningForms S c)
     (C : Set (LocalSeminorm Λ S.K)) (hC : S.IsNhd C) :
     ∃ C' ⊆ C, S.IsNhd C' ∧ ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ ≤ 1 ∧ ∀ w₀ ∈ C', ∃ b, IsCentredInChart S w₀ b ∧ ExistsMinorValuationGtWithNormPLtPow φ D S fd b δ₀ w₀ := by
-  letI := S.F.topology
+  let := S.F.topology
   obtain ⟨b0, hb0⟩ := hCC hB S S.w S.hw
   choose r hr O hO hwO hOP using exists_isOpen_existsMinorValuationGt hCF hCG hCS hB D hD S fd b0 hb0
   set δ₁ := Finset.univ.inf' Finset.univ_nonempty r

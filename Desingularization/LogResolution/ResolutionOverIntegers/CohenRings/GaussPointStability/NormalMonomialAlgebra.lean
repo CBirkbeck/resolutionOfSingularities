@@ -337,6 +337,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
   [IsScalarTower k K K']
 open Desingularization.LogResolution.ExistenceOfResolution.Denominators.ToricNormality.ExponentRestriction
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem laurentMonomial_eq_unitMonomial_mul_laurentMonomial {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l r : ℕ} (v : Fin l → K')
     (ex : Fin r → Fin c.n) (hinj : Function.Injective ex) (e : Fin r → Kˣ)
     (he : ∀ j, (e j : K) = ((c.xA (ex j) : c.A) : K))

@@ -14,12 +14,14 @@ theorem isCoherentIdeal_listProdIdeal (hI : IdealSheafProperties k) {V : PointSp
   | J :: Js, h => (hI.ops (h J (List.mem_cons.2 (Or.inl rfl)))
       (isCoherentIdeal_listProdIdeal hI Js (fun J' hJ' => h J' (List.mem_cons.2 (Or.inr hJ'))))).1
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_listProdIdeal {X : PointSpace k K} {π₀ : IdealSheaf k K} (hX : IsNormalVariety X) (hπ : IsCoherentIdeal X π₀) {R : Subalgebra k K} :
     ∀ Js : List (IdealSheaf k K), (∀ J ∈ Js, IsMonomialIdealAt (pullback X π₀) J R) → IsMonomialIdealAt (pullback X π₀) (listProdIdeal Js) R
   | [], _ => isMonomialIdealAt_unitIdeal hX hπ R
   | J :: Js, h => isMonomialIdealAt_idealMul (h J (List.mem_cons.2 (Or.inl rfl)))
       (isMonomialIdealAt_listProdIdeal hX hπ Js (fun J' hJ' => h J' (List.mem_cons.2 (Or.inr hJ'))))
 
+omit [FaithfulSMul k K] in
 theorem isPrincipalAt_listProdIdeal {R : Subalgebra k K} :
     ∀ Js : List (IdealSheaf k K), (∀ J ∈ Js, IsPrincipalAt J R) → IsPrincipalAt (listProdIdeal Js) R
   | [], _ => ⟨1, (spanIn_singleton_one R).symm⟩
@@ -41,6 +43,7 @@ theorem isPrincipalAt_pullback_of_listProdIdeal (hI : IdealSheafProperties k) (h
     · exact ⟨a, ha⟩
     · exact isPrincipalAt_pullback_of_listProdIdeal hI hB hV hS hdom Js b hb hbe J' hmem
 
+omit [FaithfulSMul k K] in
 theorem ne_zero_of_pullback_eq_spanIn {V : PointSpace k K} {J : IdealSheaf k K} (hV : IsNormalVariety V) (hJ : IsCoherentIdeal V J) {S R : Subalgebra k K}
     (hR : R ∈ V) (hdom : Dominates S R) {g : K} (h : pullback V J S = spanIn S {g}) : g ≠ 0 := by
   rintro rfl
@@ -51,6 +54,7 @@ theorem ne_zero_of_pullback_eq_spanIn {V : PointSpace k K} {J : IdealSheaf k K} 
   rw [h] at hfp
   exact hf0 (eq_zero_of_mem_spanIn_zero hfp)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn_of_le {R₁ R' : Subalgebra k K} (h : R₁ ≤ R') (S : Set K) :
     spanIn R' (spanIn R₁ S) = spanIn R' S := by
   apply Set.Subset.antisymm
@@ -79,6 +83,7 @@ theorem isPrincipalAt_pullback_of_dominates (hI : IdealSheafProperties k) {V V�
   rw [← hI.pull_pull (J := J) hV hV₁ hO hloc ⟨R₁, hR₁, hdom⟩, hI.pull_at (J := pullback V J) hV₁ hR₁ hloc hdom, ha,
     spanIn_spanIn_of_le hdom.1]
 
+omit [FaithfulSMul k K] in
 theorem liesOver_trans {W W' W'' : PointSpace k K} (h1 : LiesOver W'' W') (h2 : LiesOver W' W) : LiesOver W'' W := by
   intro R'' h
   obtain ⟨R', hR', d1⟩ := h1 R'' h

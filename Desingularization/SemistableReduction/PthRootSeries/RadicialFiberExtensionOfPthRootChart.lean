@@ -21,7 +21,7 @@ theorem existsRadicialFiberExtensionOfPthRoot_of_pthRootChart {k : Type u} [Fiel
   set δ : Fin m → M → P := fun l h => coeff (Finsupp.single l 1) (Ψ h) with hδdef
   have hδ : ∀ l, IsDerivationOn φ ⊤ (δ l) := fun l => isDerivationOn_coeff_single_one (Ψ : M →+* MvPowerSeries (Fin m) P) l
   have hC0 : ∀ (l : Fin m) (x : P), coeff (Finsupp.single l 1) (C x : MvPowerSeries (Fin m) P) = 0 := by
-    intro l x; rw [coeff_C, if_neg]; intro h; have := congrArg (fun J => J l) h; simp at this
+    intro l x; rw [coeff_C, ite_eq_right]; intro h; have := congrArg (fun J => J l) h; simp at this
   have hΨB : ∀ b ∈ B, Ψ b = C (constantCoeff (Ψ b)) := fun b hb => by
     rw [hF.ctr.cst b hb, constantCoeff_C]
   have hδB : ∀ l, ∀ b ∈ B, δ l b = 0 := fun l b hb => by simp only [hδdef]; rw [hΨB b hb, hC0]
@@ -90,7 +90,7 @@ theorem existsRadicialFiberExtensionOfPthRoot_of_pthRootChart {k : Type u} [Fiel
   have hΨ'ι : ∀ h, Ψ' (ι h) = subst c (Ψ h) := fun h => by rw [hΨ'ι0, hφ0]
   have hctr : UniversalPolydiscs.IsContractivePolydiscMap (B.map ι) η Ψ' := isContractiveFiberMap_map ι η Ψ hF.ctr hc hz htop Ψ' hΨ'ι
   have hzi : coeff (Finsupp.single i 1) (Ψ' z) ≠ 0 := by
-    rw [hΨ'z, hGdef, map_add, coeff_smul, coeff_X, if_pos rfl, mul_one,
+    rw [hΨ'z, hGdef, map_add, coeff_smul, coeff_X, ite_eq_left rfl, mul_one,
       coeff_subst_substPowVar_eq_zero_of_ne hp1 G1 _ (fun J => powVarExponent_ne_single_one hp2 J), add_zero]; exact hr0
   have het := det_linearPartMatrix_update_ne_zero ι hsep (Ψ : M →+* MvPowerSeries (Fin m) P) hΨB hA hla hz h0c
     (eq_zero_of_linearPartMatrix_mulVec_eq_zero hp2 i h0c1 (by intro h0; rw [h0, norm_zero] at hdet1; exact zero_ne_one hdet1))

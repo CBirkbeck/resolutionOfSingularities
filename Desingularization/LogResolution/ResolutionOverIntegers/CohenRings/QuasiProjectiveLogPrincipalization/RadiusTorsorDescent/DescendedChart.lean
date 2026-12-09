@@ -34,6 +34,7 @@ noncomputable def coordinateComapBase (hb : Function.Bijective (algebraMap K K')
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.comapBase (K := K) c.A :=
   Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.ComapBaseChart.equivComapBase hb c.A (c.xA i)
 
+omit [Fact (Nat.Prime p)] in
 theorem map_span_monomial_eq_span_descended (hb : Function.Bijective (algebraMap K K')) {π' : IdealSheaf k K'} {U' : PointSpace k K'} (c : ZariskiChart p π' U') :
     (Ideal.span {∏ i, c.xA i ^ c.C.α i}).map (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.ComapBaseChart.equivComapBase hb c.A).toRingEquiv.toRingHom =
       Ideal.span {∏ i, coordinateComapBase (K := K) hb c i ^ c.C.α i} := by
@@ -63,6 +64,7 @@ noncomputable def chartComapBase (hb : Function.Bijective (algebraMap K K')) {π
     exact c.hx i
   pi := hpi
 
+omit [Fact (Nat.Prime p)] in
 theorem descendedChart_map_apply (hb : Function.Bijective (algebraMap K K')) {π' : IdealSheaf k K'} {U' : PointSpace k K'} (c : ZariskiChart p π' U') (π : IdealSheaf k K) (U : PointSpace k K)
     (hch : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.comapBase (K := K) c.A))
     (hsub : spec (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.comapBase (K := K) c.A) ⊆ U)

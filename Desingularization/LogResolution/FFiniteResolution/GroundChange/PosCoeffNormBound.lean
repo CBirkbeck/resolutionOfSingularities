@@ -18,7 +18,7 @@ def PosCoeffNormLE (ρ : ℝ) (x : R) : Prop := ∀ m : ℕ, 0 < m → ‖coeff 
 variable {ψ al}
 
 theorem posCoeffNormLE_mul (hle : ∀ x m, ‖coeff m (ψ x)‖ ≤ ‖x‖) (hal : ∀ c, ‖al c‖ ≤ 1) {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (hρ1 : ρ ≤ 1) {x y : R} (hx : PosCoeffNormLE ψ al ρ x) (hy : PosCoeffNormLE ψ al ρ y) : PosCoeffNormLE ψ al ρ (x * y) := by
+    (_ : ρ ≤ 1) {x y : R} (hx : PosCoeffNormLE ψ al ρ x) (hy : PosCoeffNormLE ψ al ρ y) : PosCoeffNormLE ψ al ρ (x * y) := by
   intro m hm
   rw [map_mul, map_mul, coeff_mul]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hρ fun ab hab => ?_
@@ -35,9 +35,10 @@ theorem posCoeffNormLE_mul (hle : ∀ x m, ‖coeff m (ψ x)‖ ≤ ‖x‖) (ha
           mul_le_mul (hx _ h0) (h2 _) (norm_nonneg _) hρ
       _ = ρ := mul_one ρ
 
+omit [IsUltrametricDist F] in
 theorem posCoeffNormLE_one {ρ : ℝ} (hρ : 0 ≤ ρ) : PosCoeffNormLE ψ al ρ 1 := by
   intro m hm
-  rw [map_one, map_one, coeff_one, if_neg (by omega), norm_zero]
+  rw [map_one, map_one, coeff_one, ite_eq_right (by omega), norm_zero]
   exact hρ
 
 theorem posCoeffNormLE_of_mem_closure (hle : ∀ x m, ‖coeff m (ψ x)‖ ≤ ‖x‖) (hal : ∀ c, ‖al c‖ ≤ 1) {ρ : ℝ} (hρ : 0 ≤ ρ)
@@ -93,7 +94,7 @@ theorem norm_coeff_sum_mul_pow_le (hle : ∀ x m, ‖coeff m (ψ x)‖ ≤ ‖x�
     simp only [map_pow, coeff_zero_eq_constantCoeff_apply]
   rw [map_mul, map_mul, map_pow, map_pow]
   change ‖coeff m (ψ (al (w l)) * g ^ p ^ N)‖ ≤ ρ
-  rw [hpow, mul_add, map_add, coeff_mul_C, mul_left_comm, coeff_X_pow_mul', if_neg (by omega), zero_add, norm_mul,
+  rw [hpow, mul_add, map_add, coeff_mul_C, mul_left_comm, coeff_X_pow_mul', ite_eq_right (by omega), zero_add, norm_mul,
     norm_pow]
   have h0 : ‖coeff 0 g‖ ≤ 1 := (hle _ 0).trans (hal _)
   calc ‖coeff m (ψ (al (w l)))‖ * ‖coeff 0 g‖ ^ p ^ N ≤ ρ * 1 :=
@@ -154,9 +155,9 @@ theorem mem_range_of_apply_mem_of_isPBasis {K : Type u} [Field K] [CharP K p] {n
   by_contra hc
   have ht' : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p t := ht
   set D := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.dualDerivation ht' m
-  have hD1 : D (t m) = 1 := by rw [Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.dualDerivation_apply_basis ht' m m, if_pos rfl]
+  have hD1 : D (t m) = 1 := by rw [Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.dualDerivation_apply_basis ht' m m, ite_eq_left rfl]
   have hDs : ∀ i, D (sB i : K) = 0 := fun i => by
-    rw [hg, Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.dualDerivation_apply_basis ht' (g i) m, if_neg fun h => hc ⟨i, h⟩]
+    rw [hg, Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.dualDerivation_apply_basis ht' (g i) m, ite_eq_right fun h => hc ⟨i, h⟩]
   have hDp : ∀ x : K, D (x ^ p) = 0 := fun x => by
     rw [Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul K, CharP.cast_eq_zero, zero_smul]
   obtain ⟨c, hc', -⟩ := hB ⟨t m, hm⟩
@@ -182,9 +183,9 @@ theorem injective_of_isPBasis {R : Type*} [CommRing R] [Nontrivial R] [CharP R p
   have h1 := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.dualDerivation_apply_basis hb' i i
   have h2 := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.dualDerivation_apply_basis hb' i' i
   rw [h] at h1
-  rw [h1, if_pos rfl] at h2
+  rw [h1, ite_eq_left rfl] at h2
   by_contra hne
-  rw [if_neg (Ne.symm hne)] at h2
+  rw [ite_eq_right (Ne.symm hne)] at h2
   exact one_ne_zero h2
 
 end

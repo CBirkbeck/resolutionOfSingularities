@@ -36,6 +36,7 @@ section
 variable {E H : Type u} [NormedField E] [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
   (ι : E →+* H)
 
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma subst_eq_cmp {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H} (hW : IntegralWithZeroConstantCoeff W) (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) : subst W F = Desingularization.NonarchimedeanAnalysis.Polydisc.comp W F :=
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (fun m => (hW m).2) F).symm
 
@@ -46,10 +47,12 @@ theorem evalAt_map_subst (hι : IsIsometric ι) {W : Fin j → Desingularization
   rw [map_subst hW.hasSubst, subst_eq_cmp (integralWithZeroConstantCoeff_map ι hι hW)]
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_comp ((integralWithZeroConstantCoeff_map ι hι hW).admissible h0) h0 h1 hρ (isBdd_map ι hι hF)
 
+omit [CompleteSpace H] in
 lemma norm_evalAt_le {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H} (hW : IntegralWithZeroConstantCoeff W) {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1)
     {e : Fin j → H} (he : ∀ m, ‖e m‖ ≤ ρ) (m : Fin j) : ‖Desingularization.NonarchimedeanAnalysis.evalTsum e (W m)‖ ≤ ρ :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_apply_le (hW.admissible h0) h0 h1 he m
 
+omit [CompleteSpace H] in
 lemma inOpenPolydisc_evalAt {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H} (hW : IntegralWithZeroConstantCoeff W) {e : Fin j → H} (he : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc e) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => Desingularization.NonarchimedeanAnalysis.evalTsum e (W m) := by
   obtain ⟨ρ, h0, h1, hρ⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le he
@@ -142,25 +145,30 @@ end
 section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H]
 
+omit [IsUltrametricDist H] in
 lemma prod_const_pow_eq_pow_degree (c : H) (I : Fin j →₀ ℕ) : (I.prod fun _ e => c ^ e) = c ^ I.degree := by
   rw [Finsupp.prod, Finsupp.degree_apply, Finset.prod_pow_eq_pow_sum]
 
+omit [IsUltrametricDist H] in
 lemma mono_const_mul (c : H) (y : Fin j → H) (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => c * y m) I = c ^ I.degree * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval y I := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval
   rw [← prod_const_pow_eq_pow_degree c I, ← Finsupp.prod_mul]
   simp only [mul_pow]
 
+omit [IsUltrametricDist H] in
 lemma coeff_rescale_const (c : H) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) (I : Fin j →₀ ℕ) :
     coeff I (rescale (fun _ => c) G) = c ^ I.degree * coeff I G := by
   rw [coeff_rescale, prod_const_pow_eq_pow_degree]
 
+omit [IsUltrametricDist H] in
 lemma evalAt_const_mul_eq_evalAt_rescale (c : H) (y : Fin j → H) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => c * y m) G = Desingularization.NonarchimedeanAnalysis.evalTsum y (rescale (fun _ => c) G) := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]
   congr 1; funext I
   rw [coeff_rescale_const, mono_const_mul]; ring
 
+omit [IsUltrametricDist H] in
 lemma rescale_subst (c : H) {s : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H} (hs : ∀ m, constantCoeff (s m) = 0) (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) :
     rescale (fun _ => c) (subst s F) = subst (fun m => rescale (fun _ => c) (s m)) F := by
   rw [rescale_eq_subst, subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hs)

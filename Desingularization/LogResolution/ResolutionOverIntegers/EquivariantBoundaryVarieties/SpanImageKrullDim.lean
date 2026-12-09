@@ -23,7 +23,7 @@ theorem ringKrullDim_quotient_spanImage_add_card {L : Type u} [CommRing L] [IsLo
     have hd := hdom T (Finset.subset_insert _ _)
     have hzle : spanImage z T ≤ maximalIdeal L :=
       spanImage_le z T _ (fun i hi => hz i (Finset.mem_insert_of_mem hi))
-    haveI := isLocalRing_quotient_of_le_maximalIdeal (spanImage z T) hzle
+    have := isLocalRing_quotient_of_le_maximalIdeal (spanImage z T) hzle
     have hx0 : Ideal.Quotient.mk (spanImage z T) (z j) ≠ 0 :=
       hne T (Finset.subset_insert _ _) j (Finset.mem_insert_self _ _) hj
     have hxm : Ideal.Quotient.mk (spanImage z T) (z j) ∈ maximalIdeal (L ⧸ spanImage z T) := by

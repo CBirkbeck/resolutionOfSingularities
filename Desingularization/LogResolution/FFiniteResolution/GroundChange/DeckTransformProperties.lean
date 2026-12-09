@@ -30,8 +30,8 @@ theorem deckTransformProperties_of_charP : Desingularization.LogResolution.DeckT
   have hFH : Desingularization.LogResolution.FiberSystems.FiberSystemHomogeneous k := Desingularization.LogResolution.FiberSystems.fiberSystemHomogeneous_of_baseChangeAndVolume hVol Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv
   have hTC : TangentModelsDifferByTriangularAut k p := tangentModelsDifferByTriangularAut hVC hVol hFH
   have hIsometriesPermuteFibers : IsometriesPermuteFibersOfSeparatingBasis k p :=
-    isometriesPermuteFibersOfSeparatingBasis_of_tangentModels hTC (existsVirtualCoordinatesPolydisc (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound p))
-      (Desingularization.LogResolution.ArtinSchreierFlows.thickOfPowMem_of_existsOrthoPBasisOfThick (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p))
+    isometriesPermuteFibersOfSeparatingBasis_of_tangentModels hTC (existsVirtualCoordinatesPolydisc (AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.taylorMapBound p))
+      (Desingularization.LogResolution.ArtinSchreierFlows.thickOfPowMem_of_existsOrthoPBasisOfThick (AlgClosedValuedFields.existsOrthoPBasisOfThick p))
   have hIsometriesTransitive : IsometriesTransitiveOnBlocksOfSeparatingBasis k p := isometriesTransitiveOnBlocksOfSeparatingBasis hVC hFH hTC hIsometriesPermuteFibers
   have hWholeLevel : WholeLevelProperties k p := wholeLevelProperties_of_towerProperties Desingularization.LogResolution.FiberSystems.towerProperties
   have hFZ := Desingularization.NonarchimedeanAnalysis.finiteSeparableCommonZeros_of_perfectBaseField (k := k) (p := p)

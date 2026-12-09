@@ -53,6 +53,7 @@ theorem gradedMonoid_of_gradedRing_quotient_pow {ι : Type} [DecidableEq ι] [Ad
       (show _ ∈ quotientGrading 𝒜 (I ^ M) _ from ⟨y, hy, rfl⟩)
     exact ⟨s, hs, Ideal.Quotient.eq.1 (Eq.symm e)⟩
 
+@[instance_reducible]
 def gradedRingCast {ι : Type} [DecidableEq ι] [AddCommGroup ι] {A : Type u} [CommRing A] (𝒜 : ι → AddSubgroup A) {I J : Ideal A}
     (h : I = J) (g : GradedRing (quotientGrading 𝒜 I)) : GradedRing (quotientGrading 𝒜 J) := by subst h; exact g
 
@@ -63,12 +64,15 @@ variable {p : ℕ} [Fact p.Prime] {n nB lv : ℕ} {S : Type u} [CommRing S] {SB 
 
 noncomputable def reductionMap : G.O' →+* Localization.Away G.h₀ := G.modπ.toRingHom.comp (Ideal.Quotient.mk _)
 
+omit [Fact (Nat.Prime p)] in
 theorem reductionMap_apply (x : G.O') : reductionMap G x = G.modπ (Ideal.Quotient.mk _ x) := rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem psiM_toTarget_chartMap_eq_zero (s : S) (hs : s ∈ C.completionIdeal) : reductionMap G (G.φ (Ideal.Quotient.mk _ (G.ι₁ s))) = 0 := by
   rw [reductionMap_apply, G.hmod_s, show (Ideal.Quotient.mk _ s : QuotientPMonomial p C) = 0 from Ideal.Quotient.eq_zero_iff_mem.2 hs,
     map_zero, map_zero]
 
+omit [Fact (Nat.Prime p)] in
 theorem span_le_ker_reductionMap_comp : Ideal.span {(p : S₁), G.ι₁ C.monomial} ≤
     RingHom.ker ((reductionMap G).comp (G.φ.comp (Ideal.Quotient.mk (Ideal.span {G.FFn})))) := by
   rw [Ideal.span_le]
@@ -80,6 +84,7 @@ variable {ι : Type} [DecidableEq ι] [AddCommGroup ι] (𝒜 : ι → AddSubgro
   [GradedRing (quotientGrading 𝒜 (Ideal.span {(p : S), ∏ k, C.coord k ^ C.α k}))]
   [GradedRing (quotientGrading 𝒜₁ (Ideal.span {(p : S₁), G.ι₁ C.monomial}))]
 
+omit [Fact (Nat.Prime p)] in
 theorem reductionMap_map_mk_hasWeight (hι : ∀ i s, s ∈ 𝒜 i → G.ι₁ s ∈ 𝒜₁ i) (hb : ∀ b, G.bv b ∈ 𝒜₁ 0) {i : ι} {z : S₁} (hz : z ∈ 𝒜₁ i) :
     HasWeightInLocalization (quotientGrading 𝒜 (Ideal.span {(p : S), ∏ k, C.coord k ^ C.α k})) G.h₀ i (reductionMap G (G.φ (Ideal.Quotient.mk _ z))) := by
   let I₁ : Ideal S₁ := Ideal.span {(p : S₁), G.ι₁ C.monomial}
@@ -110,6 +115,7 @@ theorem reductionMap_map_mk_hasWeight (hι : ∀ i s, s ∈ 𝒜 i → G.ι₁ s
   refine ⟨0, _, hasCoeffsOfWeight_coeffwiseGradedProj _ i (MvPolynomial.map (Ideal.Quotient.mk _) y), ?_⟩
   rw [pow_zero, mul_one, ← hΨ, RingHom.comp_apply, ← h1]; rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem reductionMap_hasWeight_of_mul_pow_sub_mem (hι : ∀ i s, s ∈ 𝒜 i → G.ι₁ s ∈ 𝒜₁ i) (hb : ∀ b, G.bv b ∈ 𝒜₁ 0) (hg : G.g ∈ 𝒜₁ 0)
     (hh : HasCoeffsOfWeight (quotientGrading 𝒜 (Ideal.span {(p : S), ∏ k, C.coord k ^ C.α k})) 0 G.h₀) {i : ι} {z : S₁} (hz : z ∈ 𝒜₁ i) {m : ℕ}
     {x : G.O'} (hx : x * G.φ (Ideal.Quotient.mk _ G.g) ^ m - G.φ (Ideal.Quotient.mk _ z) ∈
@@ -130,7 +136,7 @@ theorem reductionMap_hasWeight_of_mul_pow_sub_mem (hι : ∀ i s, s ∈ 𝒜 i �
   have : reductionMap G x = reductionMap G (G.φ (Ideal.Quotient.mk _ z)) * g' ^ m := by
     rw [← h0, map_mul, map_pow, mul_assoc, ← mul_pow, hg', one_pow, mul_one]
   rw [this]
-  simpa using hasWeightInLocalization_mul hmul hh G.h₀0 (reductionMap_map_mk_hasWeight G 𝒜 𝒜₁ hι hb hz) (hasWeightInLocalization_pow hmul hh G.h₀0 hg'T m)
+  simpa using hasWeightInLocalization_mul hmul (reductionMap_map_mk_hasWeight G 𝒜 𝒜₁ hι hb hz) (hasWeightInLocalization_pow hmul hh G.h₀0 hg'T m)
 end
 
 set_option maxHeartbeats 800000 in
@@ -178,7 +184,7 @@ theorem isGraded_localTranslation_of_isTauOfNaturalChart {p : ℕ} [Fact p.Prime
     intro w x hx
     have e : structureMap τL x = algebraMap _ (Localization.Away τL.h) (MvPolynomial.C x : MvPolynomial (Fin nB) (TorsorCoordRing p C r')) := rfl
     rw [e]
-    refine hasWeightInLocalization_algebraMap hmulE hhE h0 fun d => ?_
+    refine hasWeightInLocalization_algebraMap fun d => ?_
     rw [coeff_C]; split_ifs
     · exact hx
     · exact zero_mem _
@@ -202,7 +208,7 @@ theorem isGraded_localTranslation_of_isTauOfNaturalChart {p : ℕ} [Fact p.Prime
         rw [← reductionMap_apply] at h1
         have eq : τL.tau (lambdaVar C r' (Sum.inl i)) = structureMap τL (lambdaVar C r' (Sum.inl i)) * u' := by
           rw [← h1, mul_assoc, hu', mul_one]
-        rw [eq]; simpa using hasWeightInLocalization_mul hmulE hhE h0 (toOm_T (lambdaVar_mem_homogeneousSubgroup C r' 𝒜 wS wL _)) hu'T
+        rw [eq]; simpa using hasWeightInLocalization_mul hmulE (toOm_T (lambdaVar_mem_homogeneousSubgroup C r' 𝒜 wS wL _)) hu'T
       · rw [hfixu i hi]; exact toOm_T (lambdaVar_mem_homogeneousSubgroup C r' 𝒜 wS wL _)
     · rw [hfix.2.1 e]; exact toOm_T (lambdaVar_mem_homogeneousSubgroup C r' 𝒜 wS wL _)
   have laminvT : ∀ v, (∀ i, v = Sum.inl i → i ∈ C.xs) →
@@ -222,7 +228,7 @@ theorem isGraded_localTranslation_of_isTauOfNaturalChart {p : ℕ} [Fact p.Prime
       have hU : HasWeightInLocalization (homogeneousSubgroup p C r' 𝒜 wS wL) τL.h 0 (φ (reductionMap G (G.u i))) := by
         obtain ⟨z, hz, m, hm⟩ := hu0 i (hv i rfl)
         simpa using tr (reductionMap_hasWeight_of_mul_pow_sub_mem G 𝒜 𝒜₁ hι hb hg hhI hz hm)
-      rw [eq]; simpa using hasWeightInLocalization_mul hmulE hhE h0 (toOm_T hμE) hU
+      rw [eq]; simpa using hasWeightInLocalization_mul hmulE (toOm_T hμE) hU
     · have hf := hfix.2.1 e
       have eq : τL.tau μ = structureMap τL μ := by
         exact eq_of_mul_eq_one_of_eq h1 h2 hf
@@ -236,7 +242,7 @@ theorem isGraded_localTranslation_of_isTauOfNaturalChart {p : ℕ} [Fact p.Prime
     obtain ⟨Y, hY, hYT⟩ := exists_prod_inv_hasWeightInLocalization hmulE hhE h0 Finset.univ (fun v => -(am v • wL v))
       (fun v => τL.tau (lambdaVar C r' v) ^ am v) (fun v _ => by
         by_cases h : am v = 0
-        · exact ⟨1, by simp [h], by simpa [h] using hasWeightInLocalization_one hmulE hhE h0⟩
+        · exact ⟨1, by simp [h], by simpa [h] using hasWeightInLocalization_one hhE h0⟩
         · have hv : ∀ i, v = Sum.inl i → i ∈ C.xs := by
             rintro i rfl; by_contra hi; exact h (ham i hi)
           obtain ⟨y', hy', hT⟩ := laminvT v hv
@@ -250,20 +256,20 @@ theorem isGraded_localTranslation_of_isTauOfNaturalChart {p : ℕ} [Fact p.Prime
       congr 1
       refine Finset.sum_congr rfl fun v _ => ?_
       rw [sub_smul, natCast_zsmul, natCast_zsmul]; abel
-    have := hasWeightInLocalization_mul hmulE hhE h0 (hasWeightInLocalization_mul hmulE hhE h0 (tS_T hs') hP) hYT
+    have := hasWeightInLocalization_mul hmulE (hasWeightInLocalization_mul hmulE (tS_T hs') hP) hYT
     rw [hwe, ← eqx] at this
     exact this
-  | zero => rw [map_zero]; exact hasWeightInLocalization_zero hmulE hhE h0 w
+  | zero => rw [map_zero]; exact hasWeightInLocalization_zero w
   | add a b _ _ ha hb => rw [RingHom.map_add]; exact hasWeightInLocalization_add hmulE hhE h0 ha hb
-  | neg a _ ha => rw [RingHom.map_neg]; exact hasWeightInLocalization_neg hmulE hhE h0 ha
+  | neg a _ ha => rw [RingHom.map_neg]; exact hasWeightInLocalization_neg ha
 
 end LocalTranslationGrading
 
 theorem isGraded_translationOfNaturalChart (k : Type u) [CommRing k] : ExpansionIsHomogeneousOfPosLevel k := by
   intro K K' _ _ _ _ _ _ p _ κ _ _ red mt t F₀ N l X' V O _ _ _ Vp r' R D _ _ hH0 W _ wS wL
-  haveI := LocalTranslationGrading.gradedMonoid_of_gradedRing_quotient_pow D.𝒢.𝒜 D.c.C.completionIdeal D.𝒢.graded D.𝒢.closed
-  letI := LocalTranslationGrading.gradedRingCast D.𝒢.𝒜 (J := Ideal.span {(p : D.c.S), ∏ k, D.c.C.coord k ^ D.c.C.α k}) (pow_one D.c.C.completionIdeal) (D.𝒢.graded 1)
-  letI := LocalTranslationGrading.gradedRingCast D.𝒢₁.𝒜 (pow_one _) (D.𝒢₁.graded 1)
+  have := LocalTranslationGrading.gradedMonoid_of_gradedRing_quotient_pow D.𝒢.𝒜 D.c.C.completionIdeal D.𝒢.graded D.𝒢.closed
+  let := LocalTranslationGrading.gradedRingCast D.𝒢.𝒜 (J := Ideal.span {(p : D.c.S), ∏ k, D.c.C.coord k ^ D.c.C.α k}) (pow_one D.c.C.completionIdeal) (D.𝒢.graded 1)
+  let := LocalTranslationGrading.gradedRingCast D.𝒢₁.𝒜 (pow_one _) (D.𝒢₁.graded 1)
   exact LocalTranslationGrading.isGraded_localTranslation_of_isTauOfNaturalChart D.G D.τL D.isNat D.expansion_fixes_base D.fixu D.𝒢.𝒜 D.𝒢₁.𝒜 D.hι₁ D.hb0 D.hg0 (fun l s h => D.htS l s h 1)
     (fun i h => D.hu0 i h 1) hH0 wS wL
 

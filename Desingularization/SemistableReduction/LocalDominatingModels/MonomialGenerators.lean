@@ -16,22 +16,25 @@ def IsGeneratedBy (X : Desingularization.LogRegularModels.Model k K) (J : Desing
 def IsMonomialGenerators (X : Desingularization.LogRegularModels.Model k K) (π J : Desingularization.LogRegularModels.IdealSheaf k K) (S : Subalgebra k K) (T : Set K) : Prop :=
   T ⊆ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π) S ∧ IsGeneratedBy X J S T
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spanIn_mul_spanIn {S : Subalgebra k K} (T₁ T₂ : Set K) :
     Desingularization.LogRegularModels.spanIn S {f | ∃ a ∈ Desingularization.LogRegularModels.spanIn S T₁, ∃ b ∈ Desingularization.LogRegularModels.spanIn S T₂, f = a * b} = Desingularization.LogRegularModels.spanIn S (T₁ * T₂) := by
   unfold Desingularization.LogRegularModels.spanIn
   rw [← Submodule.span_mul_span, Submodule.mul_eq_span_mul_set]
   congr 2
   ext f
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spanIn_union_spanIn {S : Subalgebra k K} (T₁ T₂ : Set K) :
     Desingularization.LogRegularModels.spanIn S (Desingularization.LogRegularModels.spanIn S T₁ ∪ Desingularization.LogRegularModels.spanIn S T₂) = Desingularization.LogRegularModels.spanIn S (T₁ ∪ T₂) := by
   unfold Desingularization.LogRegularModels.spanIn
   rw [Submodule.span_union, Submodule.span_union, Submodule.span_eq, Submodule.span_eq]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGeneratedBy_mulIdeal (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {S : Subalgebra k K} (hS : BirationalAlgebra.IsLocalSubalgebra S)
     (hb : ∃ R ∈ X, Desingularization.LogRegularModels.Dominates S R) {I J : Desingularization.LogRegularModels.IdealSheaf k K} {T₁ T₂ : Set K} (h₁ : IsGeneratedBy X I S T₁) (h₂ : IsGeneratedBy X J S T₂) :
     IsGeneratedBy X (mulIdeal I J) S (T₁ * T₂) := by
@@ -40,6 +43,7 @@ theorem isGeneratedBy_mulIdeal (L : LocalAlgebraInputs k) {X : Desingularization
   unfold mulIdeal
   rw [h₁, h₂, spanIn_mul_spanIn]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGeneratedBy_addIdeal (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {S : Subalgebra k K} (hS : BirationalAlgebra.IsLocalSubalgebra S)
     (hb : ∃ R ∈ X, Desingularization.LogRegularModels.Dominates S R) {I J : Desingularization.LogRegularModels.IdealSheaf k K} {T₁ T₂ : Set K} (h₁ : IsGeneratedBy X I S T₁) (h₂ : IsGeneratedBy X J S T₂) :
     IsGeneratedBy X (addIdeal I J) S (T₁ ∪ T₂) := by
@@ -48,6 +52,7 @@ theorem isGeneratedBy_addIdeal (L : LocalAlgebraInputs k) {X : Desingularization
   unfold addIdeal
   rw [h₁, h₂, spanIn_union_spanIn]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGeneratedBy_powIdeal (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {S : Subalgebra k K} (hS : BirationalAlgebra.IsLocalSubalgebra S)
     (hb : ∃ R ∈ X, Desingularization.LogRegularModels.Dominates S R) {I : Desingularization.LogRegularModels.IdealSheaf k K} {m : K} (h : IsGeneratedBy X I S {m}) (n : ℕ) :
     IsGeneratedBy X (powIdeal I n) S {m ^ n} := by
@@ -58,6 +63,7 @@ theorem isGeneratedBy_powIdeal (L : LocalAlgebraInputs k) {X : Desingularization
   unfold Desingularization.LogRegularModels.spanIn
   rw [Submodule.span_eq, Submodule.span_pow, Set.singleton_pow]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomialGenerators_mulIdeal (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {π : Desingularization.LogRegularModels.IdealSheaf k K} {S : Subalgebra k K}
     (hS : BirationalAlgebra.IsLocalSubalgebra S) (hb : ∃ R ∈ X, Desingularization.LogRegularModels.Dominates S R) {I J : Desingularization.LogRegularModels.IdealSheaf k K} {T₁ T₂ : Set K} (h₁ : IsMonomialGenerators X π I S T₁)
     (h₂ : IsMonomialGenerators X π J S T₂) : IsMonomialGenerators X π (mulIdeal I J) S (T₁ * T₂) := by
@@ -66,30 +72,36 @@ theorem isMonomialGenerators_mulIdeal (L : LocalAlgebraInputs k) {X : Desingular
   obtain ⟨a, ha, b, hb', rfl⟩ := Set.mem_mul.1 hf
   exact mul_mem_monomials (h₁.1 ha) (h₂.1 hb')
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomialGenerators_addIdeal (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {π : Desingularization.LogRegularModels.IdealSheaf k K} {S : Subalgebra k K}
     (hS : BirationalAlgebra.IsLocalSubalgebra S) (hb : ∃ R ∈ X, Desingularization.LogRegularModels.Dominates S R) {I J : Desingularization.LogRegularModels.IdealSheaf k K} {T₁ T₂ : Set K} (h₁ : IsMonomialGenerators X π I S T₁)
     (h₂ : IsMonomialGenerators X π J S T₂) : IsMonomialGenerators X π (addIdeal I J) S (T₁ ∪ T₂) :=
   ⟨Set.union_subset h₁.1 h₂.1, isGeneratedBy_addIdeal L hX hS hb h₁.2 h₂.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomialGenerators_powIdeal (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {π : Desingularization.LogRegularModels.IdealSheaf k K} {S : Subalgebra k K}
     (hS : BirationalAlgebra.IsLocalSubalgebra S) (hb : ∃ R ∈ X, Desingularization.LogRegularModels.Dominates S R) {I : Desingularization.LogRegularModels.IdealSheaf k K} {m : K} (h : IsMonomialGenerators X π I S {m}) {n : ℕ}
     (hn : 0 < n) : IsMonomialGenerators X π (powIdeal I n) S {m ^ n} :=
   ⟨Set.singleton_subset_iff.2 (pow_mem_monomials (h.1 rfl) n hn), isGeneratedBy_powIdeal L hX hS hb h.2 n⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isMonomialGenerators_singleton_of_isPrincipalAt (C : NormCalculus k) {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s J : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J)
     {S : Subalgebra k K} (hS : S ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s) (hp : IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X J) S) : ∃ m, IsMonomialGenerators F.X F.π J S {m} := by
   obtain ⟨m, hm, e, -⟩ := C.cn.pr_mono hs hJ hS hp
   exact ⟨m, Set.singleton_subset_iff.2 hm, e⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem integralClosureIdeal_spanIn (R : Subalgebra k K) (T : Set K) : Desingularization.LogRegularModels.integralClosureIdeal R (Desingularization.LogRegularModels.spanIn R T) = Desingularization.LogRegularModels.integralClosureIdeal R T := by
   unfold Desingularization.LogRegularModels.integralClosureIdeal Desingularization.LogRegularModels.spanIn
   simp only [Submodule.span_eq]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogBlowupPoint_of_isMonomialGenerators (C : NormCalculus k) {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s s' : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s')
     {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube F.X) {R S : Subalgebra k K} (hR : IsCenterOnNormalizedBlowup F s w R) (hS : IsCenterOnNormalizedBlowup F s' w S)
     (hd : Desingularization.LogRegularModels.Dominates S R) {T : Set K} (hT : IsMonomialGenerators F.X F.π s' R T) : IsLogBlowupPoint (Desingularization.LogRegularModels.pullback F.X F.π) R S :=
   C.lb.mono hs hs' hw hR hS hd hT.1 (by rw [hT.2, integralClosureIdeal_spanIn])
 
+omit [Desingularization.PerfectBaseField k] in
 theorem map_mem_monomials_of_dominates_map (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {j j' : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {F' : Desingularization.LogRegularModels.TorusInvariantPair k K' j'}
     (hpp : IsPrincipalUniformizer F) (hXd : ∀ R' ∈ F'.X, ∃ R ∈ F.X, Desingularization.LogRegularModels.Dominates R' (R.map i))
     (hπ : ∀ R' ∈ F'.X, F'.π R' = pullAlong i F.X F.π R') {x R : Subalgebra k K} (hR : R ∈ F.X) (hx : BirationalAlgebra.IsLocalSubalgebra x)
@@ -109,6 +121,7 @@ theorem map_mem_monomials_of_dominates_map (L : LocalAlgebraInputs k) (i : K →
   refine mem_monomials_of_mem_radical e1 (hxS g hg.1) ((map_ne_zero_iff i i.toRingHom.injective).2 hg.2.1)
     ⟨hxS p hpxx, n, mem_spanIn_singleton_iff.2 ⟨i r, hxS r hr, by rw [← map_pow, e, map_mul]⟩⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomialGenerators_pullAlong (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {j j' : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {F' : Desingularization.LogRegularModels.TorusInvariantPair k K' j'}
     (hpp : IsPrincipalUniformizer F) (hXd : ∀ R' ∈ F'.X, ∃ R ∈ F.X, Desingularization.LogRegularModels.Dominates R' (R.map i))
     (hπ : ∀ R' ∈ F'.X, F'.π R' = pullAlong i F.X F.π R') {x R : Subalgebra k K} (hR : R ∈ F.X) (hx : BirationalAlgebra.IsLocalSubalgebra x)

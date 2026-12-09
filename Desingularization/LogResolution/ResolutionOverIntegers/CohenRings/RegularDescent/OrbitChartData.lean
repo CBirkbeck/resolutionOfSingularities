@@ -46,12 +46,12 @@ theorem existsOrbitAdaptedChart_of_existsOrbitChartData {Λ : Type u} [CommRing 
   obtain ⟨x, A, n, xs, α, tA, g, Rb, _, _, _, tb, eb, wt, gw, hchart, hsub, hRA, hxs, hpos, hzero, hpg, hreg, hpi,
     htb, heb, hInvA, hwt, hgw, hsum, hxsR, hTA, hx, hxR, hxA, hOrb⟩ :=
     hD p κ red e m s t φ hB K j F W V R r hW hV hInv hr hu hR hsnc h1 T hT
-  haveI : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
-  haveI : Algebra.FiniteType Λ A := (Subalgebra.fg_iff_finiteType A).1 hchart.1
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
+  have : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
+  have : Algebra.FiniteType Λ A := (Subalgebra.fg_iff_finiteType A).1 hchart.1
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
   obtain ⟨S, _, C, E, hCxs, hCα, hι, hg⟩ :=
     exists_strictLogChart_with_cofactor_of_isSMulRegular p (hFL p) hCN xs hxs α hpos hzero tA g hpg hreg tb htb eb heb
-  letI : GradedAlgebra (subalgebraPiece F.G A) := subalgebraGradedAlgebra F.G A hInvA
+  let : GradedAlgebra (subalgebraPiece F.G A) := subalgebraGradedAlgebra F.G A hInvA
   have hwtC : ∀ i, tA i ∈ subalgebraPiece F.G A (wt i) := fun i => mem_subalgebraPiece_iff.2 (hwt i)
   have hπ : ∃ h : A, Ideal.span {∏ i, tA i ^ C.α i} = Ideal.span {h} ∧ ∃ w : Fin (j + 1) → ℤ, h ∈ subalgebraPiece F.G A w :=
     ⟨_, rfl, _, SetLike.prod_pow_mem_graded _ _ _ _ (fun i _ => hwtC i)⟩

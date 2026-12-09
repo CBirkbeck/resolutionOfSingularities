@@ -59,6 +59,7 @@ variable {k K K' K'' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [
   [Algebra K K'] [IsScalarTower k K K'] [Field K''] [Algebra k K''] [FaithfulSMul k K'']
   [Algebra K K''] [Algebra K' K''] [IsScalarTower k K K''] [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 
+omit [IsScalarTower k K' K''] in
 theorem mem_span_piece_of_hasWeight (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hG : GradingProperties k) {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'}
     (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''} (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T)
     (hT : Transcendental K' T) {A R₁ : Subalgebra k K''} (hA : X''.F.G.IsHomogeneous A) (hR : R₁ ∈ spec A) (w : ℤ)
@@ -126,6 +127,7 @@ theorem mem_span_piece_of_hasWeight (hB : Desingularization.LogResolution.Existe
     exact X''.F.G.mul _ _ _ _ (hca e).1 (X''.F.G.inv _ _ (hcb e₀).1)
   exact Submodule.smul_mem _ (⟨_, hcoef⟩ : R₁) (Submodule.subset_span hgen)
 
+omit [IsScalarTower k K' K''] in
 theorem weightIdeal_eq_of_mem_spec (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hG : GradingProperties k) {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'}
     (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''} (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T)
     (hT : Transcendental K' T) {A R₁ : Subalgebra k K''} (hA : X''.F.G.IsHomogeneous A) (hR : R₁ ∈ spec A) (w : ℤ) :
@@ -146,6 +148,7 @@ section
 variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] [Algebra k K''] [Algebra K' K'']
   [IsScalarTower k K' K'']
 
+omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem foldr_idealMul_weightIdeal_eq {j : ℕ} (G : TorusGrading k K'' (j + 1)) (T : K'') {R₁ : Subalgebra k K''}
     (h : ∀ w : ℤ, Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.weightIdeal G w R₁ = weightIdeal (K' := K') T w R₁) (L : List ℤ) :
     L.foldr (fun l J => idealMul (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.weightIdeal G l) J) (fun R' => spanIn R' {1}) R₁ =
@@ -160,6 +163,7 @@ theorem foldr_idealMul_weightIdeal_eq {j : ℕ} (G : TorusGrading k K'' (j + 1))
         (fun R' => spanIn R' {1}) R₁, f = x * y}
     rw [h, ih]
 
+omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem weightIdealProduct_eq_weightIdealRangeProduct {j : ℕ} (G : TorusGrading k K'' (j + 1)) (T : K'') {R₁ : Subalgebra k K''}
     (h : ∀ w : ℤ, Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.weightIdeal G w R₁ = weightIdeal (K' := K') T w R₁) (r : ℕ) : weightIdealProduct G r R₁ = weightIdealRangeProduct (K' := K') T r R₁ := by
   unfold weightIdealProduct weightIdealRangeProduct

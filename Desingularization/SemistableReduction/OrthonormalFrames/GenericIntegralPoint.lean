@@ -20,9 +20,9 @@ lemma exists_integral_polynomial_near {f : MvPowerSeries σ E} (hf : f ∈ integ
   rw [map_sub, MvPolynomial.coeff_coe, map_sum, MvPolynomial.coeff_sum]
   simp only [MvPolynomial.map_monomial, MvPolynomial.coeff_monomial]
   by_cases hI : I ∈ S
-  · rw [Finset.sum_eq_single I (fun b _ hb => if_neg hb) (fun h => absurd hI h), if_pos rfl]
+  · rw [Finset.sum_eq_single I (fun b _ hb => ite_eq_right hb) (fun h => absurd hI h), ite_eq_left rfl]
     simpa using hδ
-  · rw [Finset.sum_eq_zero (fun b hb => if_neg (by intro h; subst h; exact hI hb)), sub_zero]
+  · rw [Finset.sum_eq_zero (fun b hb => ite_eq_right (by intro h; subst h; exact hI hb)), sub_zero]
     have : ¬ δ ≤ ‖coeff I f‖ := fun h => hI ((Set.Finite.mem_toFinset _).2 h)
     exact not_le.1 this
 
@@ -31,6 +31,7 @@ end
 section
 variable {m : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E]
 
+omit [CompleteSpace E] in
 lemma residueOrZero_eval_map_subtype (g : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E)) (z : Fin m → Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E) :
     residueOrZero (MvPolynomial.eval (fun l => (z l : E)) (MvPolynomial.map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E).subtype g)) =
       MvPolynomial.eval (fun l => IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E) (z l))
@@ -89,16 +90,17 @@ def IsGenericIntegralPoint (z : Fin m → F) : Prop :=
   (∀ l, ‖z l‖ ≤ 1) ∧ ∀ G : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E), G ≠ 0 →
     MvPolynomial.eval (fun l => residueOrZero (z l)) (MvPolynomial.map (residueFieldMap i hi) G) ≠ 0
 
+omit [IsUltrametricDist E] in
 lemma exists_coeff_norm_le_max {σ : Type} {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (h0 : f ≠ 0) :
     ∃ I₀, coeff I₀ f ≠ 0 ∧ ∀ I, ‖coeff I f‖ ≤ ‖coeff I₀ f‖ := by
   classical
   obtain ⟨I₁, hI₁⟩ : ∃ I, coeff I f ≠ 0 := by
-    by_contra h; push_neg at h; exact h0 (MvPowerSeries.ext fun I => by simp [h I])
+    by_contra h; push Not at h; exact h0 (MvPowerSeries.ext fun I => by simp [h I])
   have hpos : 0 < ‖coeff I₁ f‖ := norm_pos_iff.2 hI₁
   set S := (hf _ hpos).toFinset
-  have hS : S.Nonempty := ⟨I₁, (Set.Finite.mem_toFinset _).2 (Set.mem_setOf.2 le_rfl)⟩
+  have hS : S.Nonempty := ⟨I₁, (Set.Finite.mem_toFinset _).2 (Set.mem_ofPred.2 le_rfl)⟩
   obtain ⟨I₀, hI₀S, hmax⟩ := S.exists_max_image (fun I => ‖coeff I f‖) hS
-  have h₀ : ‖coeff I₁ f‖ ≤ ‖coeff I₀ f‖ := Set.mem_setOf.1 ((Set.Finite.mem_toFinset (hf _ hpos)).1 hI₀S)
+  have h₀ : ‖coeff I₁ f‖ ≤ ‖coeff I₀ f‖ := Set.mem_ofPred.1 ((Set.Finite.mem_toFinset (hf _ hpos)).1 hI₀S)
   refine ⟨I₀, norm_pos_iff.1 (hpos.trans_le h₀), fun I => ?_⟩
   by_cases hI : I ∈ S
   · exact hmax I hI
@@ -132,7 +134,7 @@ theorem norm_evalAt_eq_supNorm_of_isGenericIntegralPoint {f : MvPowerSeries (Fin
   have h2 : Desingularization.NonarchimedeanAnalysis.evalTsum z (map i f') = i c⁻¹ * Desingularization.NonarchimedeanAnalysis.evalTsum z (map i f) := by
     have : map i f' = i c⁻¹ • map i f := by
       ext I; simp [f', coeff_map]
-    rw [this, evalAt_smul_eq_mul hz.1]
+    rw [this, evalAt_smul_eq_mul]
   rw [h2, norm_mul, hi, norm_inv] at h1
   rw [hsup]
   have hc : 0 < ‖c‖ := norm_pos_iff.2 hI₀

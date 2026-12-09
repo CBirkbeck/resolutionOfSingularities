@@ -23,14 +23,17 @@ noncomputable def requiredChartElements (Y : PushedValuationWithFamilies X) : Fi
   (affineModelGenerators X).image (extendByZero Y) ∪ Finset.univ.image (fun l => extendByZero Y (X.C₃.x l)) ∪
     Finset.univ.image (fun l => extendByZero Y (X.C₃.y l)) ∪ {extendByZero Y ((X.ν₃ : K) : Ω) / Y.u}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendByZero_eq_baseAlgHom (Y : PushedValuationWithFamilies X) {z : Ω} (h : z ∈ K) : extendByZero Y z = baseAlgHom Y ⟨z, h⟩ := by
-  unfold extendByZero; rw [dif_pos h]
+  unfold extendByZero; rw [dite_eq_left h]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendByZero_mem_fieldRange (Y : PushedValuationWithFamilies X) (z : Ω) : extendByZero Y z ∈ Y.Q.fieldRange := by
   unfold extendByZero; split_ifs with h
   · exact baseAlgHom_mem_fieldRange Y _
   · exact zero_mem _
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem gaussVariable_mem_fieldRange (Y : PushedValuationWithFamilies X) : Y.u ∈ Y.Q.fieldRange :=
   AlgHom.mem_fieldRange.2 ⟨⟨Y.u, gaussVariable_mem_adjoinTuple Y⟩, Y.Q_u _ rfl⟩
 
@@ -52,6 +55,7 @@ theorem mem_adjoinTuple_of_mem_requiredChartElements_union (Y : PushedValuationW
 section
 variable {L' : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) L')
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isMultipleOfFullMonomial_zero : C.IsMultipleOfFullMonomial 0 := by
   unfold ValuationChart.IsMultipleOfFullMonomial; rw [zero_div]; exact zero_mem _
 
@@ -203,7 +207,7 @@ theorem extension_mem_centerRing_and_thirdScale_div_isMultiple [CompleteSpace Ω
       have h2 : 1 < X.ρ * Y.ru := Y.ru_gt
       exact lt_of_mul_lt_mul_left (h1.trans_lt h2) (zero_le : (0 : ℝ≥0) ≤ X.ρ)
     show ‖extendByZero Y ν / Y.u‖₊ < 1
-    rw [nnnorm_div, extendByZero_eq_baseAlgHom Y hνK, hn', hu]
+    rw [nnNorm_div, extendByZero_eq_baseAlgHom Y hνK, hn', hu]
     exact (div_lt_one Y.ru_pos).2 hlt
 
 end GaussGroundField

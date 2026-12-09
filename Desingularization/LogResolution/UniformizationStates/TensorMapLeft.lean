@@ -27,8 +27,7 @@ theorem tensorProduct_funext_of_map_add {M : Type u} [AddCommGroup M] {f g : A �
   have f0 : f 0 = 0 := by have := hf 0 0; simp at this; exact this
   have g0 : g 0 = 0 := by have := hg 0 0; simp at this; exact this
   funext t
-  induction t using TensorProduct.induction_on with
-  | zero => rw [f0, g0]
+  induction t using TensorProduct.inductionOn with
   | tmul a b => exact h a b
   | add s t hs ht => rw [hf, hg, hs, ht]
 
@@ -59,11 +58,13 @@ variable {C N N₂ N' : Type u} [NormedField C] [NormedField N] [NormedField N�
 noncomputable def tensorMapLeft (f : N →ₐ[C] N₂) : N ⊗[C] N' →ₐ[C] N₂ ⊗[C] N' :=
   Algebra.TensorProduct.map f (AlgHom.id C N')
 
+omit [IsUltrametricDist N] [IsUltrametricDist N₂] [IsUltrametricDist N'] in
 theorem comp_tensorMapLeft_mem_tensorSpectrum (f : N →ₐ[C] N₂) (hf : ∀ a, ‖f a‖ = ‖a‖) {y : N₂ ⊗[C] N' → ℝ}
     (hy : y ∈ tensorSpectrum C N₂ N') : (fun t => y (tensorMapLeft f t)) ∈ tensorSpectrum C N N' :=
   ⟨fun a b => by simp [apply_mul_of_mem_tensorSpectrum hy], fun a b => by simp only [map_add]; exact apply_add_le_max_of_mem_tensorSpectrum hy _ _,
     fun a b => by simp [tensorMapLeft, apply_tmul_of_mem_tensorSpectrum hy, hf]⟩
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem exists_comp_tensorMapLeft_eq_of_mem (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (f : N →ₐ[C] N₂) (hf : ∀ a, ‖f a‖ = ‖a‖) {x : N ⊗[C] N' → ℝ}
     (hx : x ∈ tensorSpectrum C N N') : ∃ y ∈ tensorSpectrum C N₂ N', (fun t => y (tensorMapLeft f t)) = x := by
   have hx' := isMultiplicativeUltrametricSeminorm_of_mem_tensorSpectrum hx
@@ -101,6 +102,7 @@ theorem exists_comp_tensorMapLeft_eq_of_mem (hAm : Desingularization.Nonarchimed
     simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe] at this
     simp only [this, h₂, norm_toResidueField]
 
+omit [IsUltrametricDist N] in
 theorem isConnected_tensorSpectrum_of_isometry (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (f : N →ₐ[C] N₂) (hf : ∀ a, ‖f a‖ = ‖a‖)
     (h : ∀ (N' : Type u) [NormedField N'] [IsUltrametricDist N'] [NormedAlgebra C N'],
       IsConnected (tensorSpectrum C N₂ N')) :

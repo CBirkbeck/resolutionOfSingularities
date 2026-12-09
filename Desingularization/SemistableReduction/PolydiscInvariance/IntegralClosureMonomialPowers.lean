@@ -8,6 +8,7 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem le_of_dominates_of_le (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X)
     {R R1 S : Subalgebra k K} (hR : R ∈ X) (hR1 : R1 ∈ X) (hS : BirationalAlgebra.IsLocalSubalgebra S) (hRS : R ≤ S) (hd : Desingularization.LogRegularModels.Dominates S R1) :
     R ≤ R1 := by
@@ -27,6 +28,7 @@ theorem le_of_dominates_of_le (L : LocalAlgebraInputs k) {K : Type u} [Field K] 
 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_eq_mul_monomial_of_isHomogeneous (hCubeGradingDetermined : BallFamilies.CubeGradingDetermined k) (hc : IsCube A B i v N) {x : B.K} (hx : BirationalAlgebra.IsHomogeneous B.F.G x) :
     ∃ f : A.K, ∃ e : ι → ℤ, x = i f * ∏ t, v t ^ e t := by
   obtain ⟨σ, hσ⟩ := hc.wt
@@ -46,12 +48,14 @@ theorem exists_eq_mul_monomial_of_isHomogeneous (hCubeGradingDetermined : BallFa
   obtain ⟨f, -, rfl⟩ := this
   exact ⟨f, _, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeCoordinate_ne_zero (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (hc : IsCube A B i v N) (a : ι) : v a ≠ 0 :=
   (((Fm.cubeProperties A B i ι v N hc).2.2.2.2.2.1 a).2 ⊤ (L.var.top B.F.var)).2.1
 
 def integralClosureMulMonomialPow (B : LocalizedFrame k) {ι : Type} [Fintype ι] (Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K) (v : ι → B.K) (n : ℕ) : Desingularization.LogRegularModels.IdealSheaf k B.K :=
   BirationalAlgebra.integralClosureIdeal (mulIdeal Ξ (principalIdeal ((∏ t, v t) ^ n)))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isCoherentIdeal_integralClosureMulMonomialPow (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (FC : FamilyResults k) (C : NormCalculus k) (hc : IsCube A B i v N) {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K}
     (hΞ : B.IsStable Ξ) (n : ℕ) : Desingularization.LogRegularModels.IsCoherentIdeal B.space (integralClosureMulMonomialPow B Ξ v n) ∧ B.F.G.IsInvariantIdeal B.space (integralClosureMulMonomialPow B Ξ v n) ∧
       ∀ R'' ∈ B.space, ∀ p', BallFamilies.IsMember B.c R'' p' → BallFamilies.PreservesCoeffs p'.τ (integralClosureMulMonomialPow B Ξ v n R'') := by
@@ -64,6 +68,7 @@ theorem isCoherentIdeal_integralClosureMulMonomialPow (L : LocalAlgebraInputs k)
   have hS := (FC.stability.icl_rad B.c B.F.var B.F.inv hEqv hInv).1
   exact ⟨hS.1, L.iclInv hM.1.1 hM.1.2.1, hS.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_pow_mul_mem_integralClosureMulMonomialPow (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (hc : IsCube A B i v N) {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K} (hΞ : B.IsStable Ξ) (n : ℕ) :
     ∃ K : ℕ, ∀ R ∈ A.space, ∀ p ∈ A.F.π R, ∀ R'' ∈ B.space, R.map i ≤ R'' → ∀ d : ι → ℕ,
       i (p ^ K) * ∏ t, v t ^ d t ∈ integralClosureMulMonomialPow B Ξ v n R'' := by

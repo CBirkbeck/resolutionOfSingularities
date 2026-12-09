@@ -16,7 +16,7 @@ universe u x
 def ExistsExtensionWithGroundedLetters : Prop :=
   ∀ (k g K κ : Type u) [Field k] [Field g] [Field K] [Field κ] [Algebra k g] [Algebra g K] [Algebra k K]
     [IsScalarTower k g K] [Algebra k κ] [IsAlgClosed κ] [Algebra.EssFiniteType g K]
-    (p : ℕ) [Fact p.Prime] [CharP k p] (e : ℕ) (tay : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.TaylorDatum g p e) (ι₀ : g →ₐ[k] κ),
+    (p : ℕ) [Fact p.Prime] [CharP k p] (e : ℕ) (_ : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.TaylorDatum g p e) (ι₀ : g →ₐ[k] κ),
     Cardinal.lift.{u} (max (Cardinal.mk K) Cardinal.aleph0) < Cardinal.lift.{u} (Cardinal.mk κ) →
     ∀ (v : AbsoluteValue K ℝ) (v' : Valuation K ℝ≥0), (∀ f, v f = v' f) →
     (∃ r : K, r ≠ 0 ∧ v' r < 1) → (∀ c : g, v (algebraMap g K c) ≤ 1) →
@@ -48,18 +48,18 @@ theorem existsInverseAdditiveLetterPair_of_familiesHaveHenselPresentation (hComm
     (hP : FamiliesHaveHenselPresentation.{u}) : ExistsInverseAdditiveLetterPair.{u} := by
   intro k κ _ _ _ _ _ p _ _ hinf κg K hValuedFunctionField _hFull N a hG n FF hGrp t₀ j₀ sd ω hωT hωs hωf
   obtain ⟨hBig, hcomp⟩ := hB k κ p hinf
-  haveI := hcomp
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have := hcomp
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hGr := hValuedFunctionField.1
   obtain ⟨⟨A, hA⟩, hsm⟩ := id hGr
   have hle : ∀ c ∈ κg, c ∈ K := IsSmallFiniteTypeOverGround.mem_of_mem_ground hGr
   have hn : ∀ c ∈ κg, ‖c‖ ≤ 1 := IsSmallFiniteTypeOverGround.norm_le_one hGr
   obtain ⟨-, -, -, hkprime⟩ := Desingularization.LogResolution.LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k (Desingularization.AbsorbingWords.RealHahnSeries κ)
-  letI : Algebra k κg := RingHom.toAlgebra ((algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ)).codRestrict κg fun c => (bot_le : (⊥ : Subfield (Desingularization.AbsorbingWords.RealHahnSeries κ)) ≤ κg) (hkprime c))
-  letI : Algebra κg K := RingHom.toAlgebra
+  let : Algebra k κg := RingHom.toAlgebra ((algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ)).codRestrict κg fun c => (bot_le : (⊥ : Subfield (Desingularization.AbsorbingWords.RealHahnSeries κ)) ≤ κg) (hkprime c))
+  let : Algebra κg K := RingHom.toAlgebra
     { toFun := fun c => ⟨c, hle c c.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl, map_zero' := rfl,
       map_add' := fun _ _ => rfl }
-  haveI : IsScalarTower k κg K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsScalarTower k κg K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have hkg : ∀ c : k, ((algebraMap k κg c : κg) : Desingularization.AbsorbingWords.RealHahnSeries κ) = algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c := fun _ => rfl
   have hgK : ∀ c : κg, ((algebraMap κg K c : K) : Desingularization.AbsorbingWords.RealHahnSeries κ) = c := fun _ => rfl
   set ι₀ : κg →ₐ[k] κ := groundResidueMap hkg hn with hι₀
@@ -95,10 +95,10 @@ theorem existsInverseAdditiveLetterPair_of_familiesHaveHenselPresentation (hComm
     fun t => exists_lt_one_norm_aut_sub_le hgK hG (FF t)
   have hlink : ∀ t (c : κg), ‖(T t).Φ ((T t).ι (algebraMap κg K c)) - (T t).ι (algebraMap κg K c)‖ < 1 :=
     fun t c => by obtain ⟨θ, hθ, h⟩ := hlinkU t; exact (h c).trans_lt hθ
-  haveI : Algebra.EssFiniteType κg K := essFiniteType_of_affine hgK hA
-  haveI : CharP κg p := charP_of_injective_algebraMap (algebraMap k κg).injective p
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP (Desingularization.AbsorbingWords.RealHahnSeries κ) p := charP_of_injective_algebraMap (algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ)).injective p
+  have : Algebra.EssFiniteType κg K := essFiniteType_of_affine hgK hA
+  have : CharP κg p := charP_of_injective_algebraMap (algebraMap k κg).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP (Desingularization.AbsorbingWords.RealHahnSeries κ) p := charP_of_injective_algebraMap (algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ)).injective p
   have hfg : (frobenius κg p).Finite := frobenius_finite_of_affine p hA
   have hfK : (frobenius K p).Finite := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.FrobeniusFiniteEssFiniteType.frobenius_finite_of_essFiniteType (p := p) κg K hfg
   obtain ⟨⟨D, t, ht⟩, -⟩ := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.hasUniquePDegreeOfFrobeniusFinite (p := p) K hfK

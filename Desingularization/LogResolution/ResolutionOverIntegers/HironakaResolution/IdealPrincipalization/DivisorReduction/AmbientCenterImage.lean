@@ -129,7 +129,7 @@ theorem boundary_prepend_succ {X : Scheme.{u}} (Z : X.IdealSheafData)
       rw [BlowupSequenceData.boundary_succ (BlowupSequenceData.prepend Z hZ d) E (n + 1),
         BlowupSequenceData.boundary_succ d E₁ n, ih, BlowupSequenceData.prepend_blowupMorphism_succ Z hZ d n,
         BlowupSequenceData.prepend_center_succ Z hZ d n]
-      all_goals rfl
+      rfl
 
 end BlowupSequenceData
 

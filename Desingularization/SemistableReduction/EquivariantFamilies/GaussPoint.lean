@@ -27,11 +27,11 @@ noncomputable def inclusionLocalRing : C.R →+* K where
 
 theorem exists_extension_of_injective (Q : C.R →ₐ[k] Ω) (hQ : Function.Injective Q) :
     ∃ Q' : K →ₐ[k] Ω, ∀ f : C.R, Q' ⟨f, mem_of_mem_localRing C f.2⟩ = Q f := by
-  letI : Algebra C.R K := (inclusionLocalRing C).toAlgebra
+  let : Algebra C.R K := (inclusionLocalRing C).toAlgebra
   have hinj : Function.Injective (algebraMap C.R K) := fun a b h =>
     Subtype.ext (congrArg (fun x : K => (x : Ω)) h)
-  haveI : FaithfulSMul C.R K := (faithfulSMul_iff_algebraMap_injective _ _).2 hinj
-  haveI : IsFractionRing C.R K := IsFractionRing.of_field _ _ fun z => by
+  have : FaithfulSMul C.R K := (faithfulSMul_iff_algebraMap_injective _ _).2 hinj
+  have : IsFractionRing C.R K := IsFractionRing.of_field _ _ fun z => by
     obtain ⟨g, h, e⟩ := exists_eq_div C z
     exact ⟨g, h, Subtype.ext (by rw [e]; rfl)⟩
   let L : K →+* Ω := IsFractionRing.lift (K := K) (g := (Q : C.R →+* Ω)) hQ
@@ -73,10 +73,10 @@ theorem isGaussPoint_of_isGaussTuple {K : IntermediateField k Ω} {u : Ω} {r : 
     have hinj : ∀ a b : ℕ, Finsupp.single (0 : Fin 1) a = Finsupp.single 0 b → a = b :=
       fun a b e => Finsupp.single_injective (0 : Fin 1) e
     by_cases h : l ∈ Finset.range (q.natDegree + 1)
-    · rw [Finset.sum_eq_single l (fun b _ hb => by rw [if_neg fun e => hb (hinj _ _ e)])
-        (fun h' => absurd h h'), if_pos rfl]
+    · rw [Finset.sum_eq_single l (fun b _ hb => by rw [ite_eq_right fun e => hb (hinj _ _ e)])
+        (fun h' => absurd h h'), ite_eq_left rfl]
     · rw [Finset.sum_eq_zero (fun b hb => by
-        rw [if_neg fun e => h (by rw [← hinj b l e]; exact hb)])]
+        rw [ite_eq_right fun e => h (by rw [← hinj b l e]; exact hb)])]
       simp only [Finset.mem_range, not_lt] at h
       rw [ZeroMemClass.coe_zero, coeff_eq_zero_of_natDegree_lt (by omega)]
   have he : MvPolynomial.eval₂ (K.val : K →+* Ω) ![u] p = q.eval u := by
@@ -93,7 +93,7 @@ theorem isGaussPoint_of_isGaussTuple {K : IntermediateField k Ω} {u : Ω} {r : 
   change ‖((p.coeff (Finsupp.single 0 i) : K) : Ω)‖ * _ ≤ _ at h2
   rwa [hc] at h2
 
-theorem norm_eval_le_of_norm_coeff_mul_pow_le {q : Polynomial Ω} {s M : ℝ} (hs : 0 ≤ s) (hM : 0 ≤ M)
+theorem norm_eval_le_of_norm_coeff_mul_pow_le {q : Polynomial Ω} {s M : ℝ} (_ : 0 ≤ s) (hM : 0 ≤ M)
     (h : ∀ i, ‖q.coeff i‖ * s ^ i ≤ M) {b : Ω} (hb : ‖b‖ ≤ s) : ‖q.eval b‖ ≤ M := by
   rw [eval_eq_sum_range]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hM fun i _ => ?_

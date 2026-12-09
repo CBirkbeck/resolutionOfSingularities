@@ -13,6 +13,7 @@ namespace GaussNormMultiplicativity
 
 variable (V : PerfectCompleteValuation p O) {n : ℕ}
 
+omit [CharP O p] [PerfectRing O p] in
 lemma coeff_mem_of_forall_coeff_mul_mem {Φ' w : MvPowerSeries (Fin n) (WittVector p O)} {J : Ideal (WittVector p O)}
     (hξc : ∀ z, MvPowerSeries.constantCoeff Φ' * z ∈ J → z ∈ J)
     (h : ∀ I, MvPowerSeries.coeff I (Φ' * w) ∈ J) (I : Fin n →₀ ℕ) :
@@ -65,7 +66,7 @@ lemma memSpanTeichmullerAdd_of_teichmuller_mul_eq {Φ' x u w : MvPowerSeries (Fi
   have hwW : w = algebraMap (WittVector p O) _ (WittVector.teichmuller p e) * W := by
     ext I
     rw [coeff_algebraMap_mul, hW, ← hw'' I]
-    ring
+    ring_nf
   have hwK := isRestrictedMod_of_isRestricted V hw
   have hWr : IsRestricted V W := isRestricted_of_isRestrictedMod V (fun ϖ hϖ hv m => by
     have hϖe : ϖ * e ≠ 0 := mul_ne_zero hϖ he
@@ -86,7 +87,7 @@ lemma memSpanTeichmullerAdd_of_teichmuller_mul_eq {Φ' x u w : MvPowerSeries (Fi
       (WittVector.teichmuller p e) ≠ 0 := by
     intro h0
     have := congrArg (MvPowerSeries.coeff (0 : Fin n →₀ ℕ)) h0
-    rw [algebraMap_eq_C, MvPowerSeries.coeff_C, if_pos rfl, map_zero] at this
+    rw [algebraMap_eq_C, MvPowerSeries.coeff_C, ite_eq_left rfl, map_zero] at this
     exact teichmuller_ne_zero he this
   apply mul_left_cancel₀ hne
   rw [heq, hwW]

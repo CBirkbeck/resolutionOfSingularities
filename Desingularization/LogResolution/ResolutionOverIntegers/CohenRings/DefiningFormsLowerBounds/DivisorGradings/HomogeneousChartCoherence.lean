@@ -53,9 +53,11 @@ end
 section
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {red : Λ →+* κ} {s : Fin e → Λ} {φ : Λ →+* Λ}
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorGrading.isOpenSubspace_blowupSpace (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) (D : DivisorConstructionData.{u} Λ p e t) : IsOpenSubspace D.blowupSpace D.blowupSpace :=
   ⟨subset_rfl, fun _ hR => (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.varietyProperties Λ hFrobeniusLiftBase).pt (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVariety.isNormalVariety_blowupSpace hFrobeniusLiftBase hFN D) hR⟩
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorGrading.isCoherentIdeal_pullback_and_exists_homogeneous_chart (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) (D : DivisorConstructionData.{u} Λ p e t) (hne : D.blowupSpace.Nonempty) :
     IsCoherentIdeal D.blowupSpace (pullback D.Hp.F.X D.Hp.F.π) ∧ ∀ R ∈ D.blowupSpace, ∃ A : Subalgebra Λ D.Hp.K, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A ∧ D.Hp.F.G.IsHomogeneous A ∧ R ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spec A ∧
       Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spec A ⊆ D.blowupSpace ∧ ∃ S : Set D.Hp.K, S ⊆ A ∧ (∀ f ∈ S, f ∈ D.Hp.F.G.pc 0) ∧
@@ -71,6 +73,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 variable {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorConstructionData.{u} Λ p e t} (P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorPointData D)
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorGrading.imageInResidueField_mem_spec (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) {A R : Subalgebra Λ D.Hp.K} (hR : R ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spec A) (hRη : R ≤ P.η) :
     imageInResidueField P.η P.ρ R ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spec (imageInResidueField P.η P.ρ A) := by
   have hb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hFrobeniusLiftBase

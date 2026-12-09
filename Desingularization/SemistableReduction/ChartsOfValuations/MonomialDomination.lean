@@ -45,7 +45,7 @@ theorem isNoetherianRing_localRing : IsNoetherianRing C.R := by
   have hBR : B ≤ C.R := by rw [hR]; exact le_localizationAtCenterSubalgebra B
   have : Algebra.FiniteType k B := (Subalgebra.fg_iff_finiteType B).1 hB.1
   have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing k B
-  letI : Algebra B C.R := (Subalgebra.inclusion hBR).toRingHom.toAlgebra
+  let : Algebra B C.R := (Subalgebra.inclusion hBR).toRingHom.toAlgebra
   let M : Submonoid B :=
     { carrier := {h | w (h : Ω) = 1}
       mul_mem' := fun {a b} ha hb => by

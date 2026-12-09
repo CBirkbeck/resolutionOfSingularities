@@ -14,7 +14,7 @@ theorem unitMonomial_add {n : ℕ} (e : Fin n → Kˣ) (a b : Fin n → ℤ) :
   simp [zpow_add]
 
 theorem unitMonomial_zero {n : ℕ} (e : Fin n → Kˣ) : unitMonomial e 0 = 1 := by
-  simp [unitMonomial, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.toricMonomial]
+  simp [unitMonomial]
 
 theorem unitMonomial_ne_zero {n : ℕ} (e : Fin n → Kˣ) (a : Fin n → ℤ) : unitMonomial e a ≠ 0 := Units.ne_zero _
 
@@ -34,7 +34,7 @@ theorem unitMonomial_nsmul {n : ℕ} (e : Fin n → Kˣ) (m : ℕ) (a : Fin n �
 noncomputable def laurentMonomialHom {n : ℕ} (e : Fin n → Kˣ) : Multiplicative (Fin n → ℤ) →* K where
   toFun a := unitMonomial e (Multiplicative.toAdd a)
   map_one' := unitMonomial_zero e
-  map_mul' a b := unitMonomial_add e _ _
+  map_mul' _ _ := unitMonomial_add e _ _
 
 end
 

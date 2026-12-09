@@ -116,14 +116,18 @@ variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescen
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.towerLeafFamily {n : ℕ} (Y0 Yb : PointSpace k D.K₂) (Yl : Fin n → PointSpace k D.K₂) : Fin (n + 1 + 1) → PointSpace k D.K₂ :=
   Fin.cons Y0 (Fin.cons Yb (fun l => if (Yl l).Nonempty then Yl l else Y0))
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.family_zero {n : ℕ} (Y0 Yb : PointSpace k D.K₂) (Yl : Fin n → PointSpace k D.K₂) : towerLeafFamily D Y0 Yb Yl 0 = Y0 := rfl
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.family_one {n : ℕ} (Y0 Yb : PointSpace k D.K₂) (Yl : Fin n → PointSpace k D.K₂) :
     towerLeafFamily D Y0 Yb Yl (0 : Fin (n + 1)).succ = Yb := rfl
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.family_succ_succ {n : ℕ} (Y0 Yb : PointSpace k D.K₂) (Yl : Fin n → PointSpace k D.K₂) (l : Fin n) :
     towerLeafFamily D Y0 Yb Yl l.succ.succ = if (Yl l).Nonempty then Yl l else Y0 := rfl
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.exists_admissibleLevel_family {n : ℕ} {I : IdealSheaf k (T.Kf i)} {Y0 Yb : PointSpace k D.K₂} {Yl : Fin n → PointSpace k D.K₂}
     {Bl : Fin n → PointSpace k D.K₂} (h0 : RadiusTorsorTower.IsTowerLevel D V tb I Yb Y0) (hb : RadiusTorsorTower.IsTowerLevel D V tb I Yb Yb)
     (hl : ∀ l, RadiusTorsorTower.IsTowerLevel D V tb I (Bl l) (Yl l)) (hn0 : Y0.Nonempty) (hnb : Yb.Nonempty)
@@ -136,9 +140,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine Fin.cases ⟨Yb, hb, hnb, fun h => absurd rfl h⟩ (fun l => ?_) j'
   rw [family_succ_succ]
   by_cases hne : (Yl l).Nonempty
-  · rw [if_pos hne]
+  · rw [ite_eq_left hne]
     exact ⟨Bl l, hl l, hne, fun _ => hpl l⟩
-  · rw [if_neg hne]
+  · rw [ite_eq_right hne]
     exact ⟨Yb, h0, hn0, fun _ => hp0⟩
 
 end

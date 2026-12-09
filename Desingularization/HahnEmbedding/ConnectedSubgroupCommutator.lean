@@ -107,7 +107,7 @@ lemma pow_mul_inv_mul_inv_mem_commutator {y z : G} (hy : y ∈ H) (hz : z ∈ H)
     (y * z⁻¹) ^ p * (y ^ p * (z ^ p)⁻¹)⁻¹ ∈ ⁅H, H⁆ := by
   have h1 : ((⟨y, hy⟩ : H) * ⟨z, hz⟩⁻¹) ^ p * (⟨y, hy⟩ ^ p * (⟨z, hz⟩ ^ p)⁻¹)⁻¹ ∈
       commutator H := by
-    rw [← Abelianization.ker_of, MonoidHom.mem_ker]
+    rw [← Group.Abelianization.ker_of, MonoidHom.mem_ker]
     simp only [map_mul, map_pow, map_inv, mul_pow, inv_pow, mul_inv_cancel]
   have h2 := Subgroup.mem_map_of_mem H.subtype h1
   rw [commutator_def, Subgroup.map_commutator, ← MonoidHom.range_eq_map,

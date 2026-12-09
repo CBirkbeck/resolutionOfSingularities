@@ -99,7 +99,7 @@ theorem IsApproxLift.limitLift_evalMonomial_mul_pow (K : Fin s → Fin p) {x : P
   rw [Finset.sum_eq_single K]
   · simp
   · intro I _ hI
-    simp only [if_neg hI, H.limitLift_zero, zero_pow (Fact.out : p.Prime).ne_zero, mul_zero]
+    simp only [ite_eq_right hI, H.limitLift_zero, zero_pow (Fact.out : p.Prime).ne_zero, mul_zero]
   · intro h; exact absurd (Finset.mem_univ K) h
 
 theorem IsApproxLift.coeffNormLe_limitLift_sub_C (n : ℕ) : ∀ c ∈ P₀, ‖c‖ ≤ 1 →

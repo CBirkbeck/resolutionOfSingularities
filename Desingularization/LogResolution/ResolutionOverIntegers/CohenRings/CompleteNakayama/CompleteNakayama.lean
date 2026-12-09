@@ -102,7 +102,7 @@ theorem completeNakayamaFiniteness : CompleteNakayamaFiniteness.{u} := by
   have lift : ∀ e : A', ∃ c : Fin J → A,
       e - ∑ j, algebraMap A A' (c j) * a' j ∈ maximalIdeal A' := by
     intro e
-    letI : Module (ResidueField A) (ResidueField A') := φ.toAlgebra.toModule
+    let : Module (ResidueField A) (ResidueField A') := φ.toAlgebra.toModule
     have he : residue A' e ∈ Submodule.span (ResidueField A) (Set.range s) := by rw [hs]; exact Submodule.mem_top
     obtain ⟨d, hd⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp he
     have hd' : ∑ j, φ (d j) * s j = residue A' e := hd

@@ -6,6 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K]
 
+omit [IsNoetherianRing k] in
 theorem ringKrullDim_quotient_span_eq {R : Subalgebra k K} [IsLocalRing R] [IsNoetherianRing R] {t c : ℕ} (xR : Fin t → R)
     (yR : Fin c → R) (hspan : Ideal.span (Set.range (Sum.elim xR yR)) = maximalIdeal R)
     (hdim : ringKrullDim R = ((t + c : ℕ) : WithBot ℕ∞)) :

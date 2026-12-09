@@ -17,6 +17,7 @@ variable {j0 jt : 𝒜.ι} {m : ℕ} {μ : K} {hμ : μ ∈ 𝒜.R jt} {rm : ℝ
     {U₁ U₂ : K → (MvPolynomial (Fin m) (𝒜.R jt) →+* F) → F}
     {Mk₁ Mk₂ : (Fin m → F) → (𝒜.R j0 →+* F) → (𝒜.R j0 →+* F)}
 
+omit [IsAlgClosed F] in
 theorem norm_sub_lt_one_of_isIsometricPoint (hS₁ : ChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₁ jc₁ Pt₁ Pk₁ U₁ Mk₁)
     (hS₂ : ChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₂ jc₂ Pt₂ Pk₂ U₂ Mk₂)
     (hμn : ∀ π ∈ 𝒜.centredPoints F jt, ‖π ⟨μ, hμ⟩‖₊ = v μ) (hμρ : v μ ≤ rm)
@@ -33,7 +34,7 @@ theorem norm_sub_lt_one_of_isIsometricPoint (hS₁ : ChainState (F := F) 𝒜 j0
     Desingularization.LogResolution.PushedBall.IsPresentedFunction.congr (add hc₁ (neg hc₂)) (fun _ _ => by simp only [chainDifference, RingHom.id_apply]; ring)
   have hadm0 : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R jt) m) (Desingularization.HenselianFunctions.evalPoint (restrictPoint P₀ (𝒜.R jt)) fun l => P₀ μ * S₀ l) :=
     PointExtension.isAdmissible_evalPoint_of_mem_centredPoints 𝒜 (PointExtension.restrictPoint_mem_centredPoints 𝒜 hP₀ jt) _ fun l => by
-      rw [norm_mul]; exact mul_le_one₀ (PointExtension.norm_restrictPoint_le_one hP₀ _ (𝒜.R_le jt) ⟨μ, hμ⟩) (norm_nonneg _) (hS₀ l)
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (PointExtension.norm_restrictPoint_le_one hP₀ _ (𝒜.R_le jt) ⟨μ, hμ⟩)).trans (hS₀ l)
   have h1 := (norm_sub_lt_one_and_norm_le_one hh _ hadm0).1
   rw [chainDifference_evalPoint_restrictPoint 𝒜 hS₁ hS₂ b P₀ hP₀ S₀ hS₀] at h1
   have h2 : ‖(Desingularization.HenselianFunctions.evalPoint (restrictPoint P₀ (𝒜.R jt)) fun l => P₀ μ * S₀ l) (C c₁ + -C c₂)‖ < 1 := by
@@ -59,6 +60,7 @@ theorem norm_sub_lt_one_of_isIsometricPoint (hS₁ : ChainState (F := F) 𝒜 j0
   rw [sub_add_cancel] at this
   exact lt_of_le_of_lt this (max_lt h4 h5)
 
+omit [CompleteSpace F] [IsAlgClosed F] in
 theorem exists_uniform_norm_sub_le_lt_one (hS₁ : ChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₁ jc₁ Pt₁ Pk₁ U₁ Mk₁)
     (hS₂ : ChainState (F := F) 𝒜 j0 jt m μ hμ rm Y₂ jc₂ Pt₂ Pk₂ U₂ Mk₂)
     (hμn : ∀ π ∈ 𝒜.centredPoints F jt, ‖π ⟨μ, hμ⟩‖₊ = v μ) (hμρ : v μ ≤ rm)
@@ -105,7 +107,7 @@ theorem exists_uniform_norm_sub_le_lt_one (hS₁ : ChainState (F := F) 𝒜 j0 j
       · exact c₁.trans_lt hθ₁
     have h3 := congrArg norm h1
     rw [norm_mul, norm_one] at h3
-    exact absurd h3 (mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) h2 (hadm.1 _)).ne
+    exact absurd h3 ((mul_le_of_le_one_right (norm_nonneg _) (hadm.1 _)).trans_lt h2).ne
   have e : y₂ - y₁ = (y₂ - ω x₂) + -(y₁ - ω x₁) := by rw [hx]; ring
   rw [e]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le_max c₂ (by rwa [norm_neg]))

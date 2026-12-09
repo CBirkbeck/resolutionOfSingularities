@@ -28,7 +28,7 @@ theorem exists_isMixedTaylorPresentation_isOpenMove {kb : Type u} [Field kb] [De
     (hres : UniformlyClose Vp e' g) :
     ∃ q, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.IsMixedTaylorPresentation (D.CA i) D.T q ∧ IsOpenMove Vp (D.A i) q ζg ζ' := by
   classical
-  haveI := charP_of_ringHom Vp (D.A i) g
+  have := charP_of_ringHom Vp (D.A i) g
   have hall : ∀ a, (D.CA i).allCoords a ∈ D.A i := coord_mem (D.etale i).1
   have hθm : ∀ m, (D.CA i).θ m ∈ D.A i := fun m => hall (Sum.inr (Sum.inl m))
   have hωm : ∀ b, (D.CA i).ω b ∈ D.A i := fun b => hall (Sum.inr (Sum.inr b))

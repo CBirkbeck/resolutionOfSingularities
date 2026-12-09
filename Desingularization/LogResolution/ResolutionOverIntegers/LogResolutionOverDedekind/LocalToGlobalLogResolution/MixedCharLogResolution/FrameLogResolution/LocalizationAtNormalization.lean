@@ -80,7 +80,7 @@ theorem dominates_localizationAt_normalization_of_isMaximal (hb : Desingularizat
         (normalization S).val.toRingHom (Polynomial.eval₂ f y q) := rfl
     rw [e, Polynomial.hom_eval₂]
     exact hq0
-  have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal' f hf M
+  have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal f hf M
   have : IsLocalRing S := hb.loc_iff.1 hS
   have heq := IsLocalRing.eq_maximalIdeal hmax
   have hxm : (⟨x, hx.1⟩ : S) ∈ IsLocalRing.maximalIdeal S := by
@@ -96,6 +96,7 @@ section
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
 variable (h : ComponentSetting p K) [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH]
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem exists_isUnitIn_mul_mem_normalization_residueSubalgebra {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} {S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH}
     (hS : S ∈ spec (residueSubalgebra h.O h.ρ A)) : ∀ y ∈ normalization S, ∃ s ∈ residueSubalgebra h.O h.ρ A, IsUnitIn S s ∧
       s * y ∈ normalization (residueSubalgebra h.O h.ρ A) := by
@@ -123,6 +124,7 @@ theorem exists_isUnitIn_mul_mem_normalization_residueSubalgebra {A : Subalgebra 
     rw [e]
     exact mul_mem h1 h2
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem localizationAt_normalization_mem_spec {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} {S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH}
     (hS : S ∈ spec (residueSubalgebra h.O h.ρ A)) (P : Ideal (normalization S)) (hP : P.IsPrime) :
     localizationAt (normalization S) P ∈ spec (normalization (residueSubalgebra h.O h.ρ A)) := by

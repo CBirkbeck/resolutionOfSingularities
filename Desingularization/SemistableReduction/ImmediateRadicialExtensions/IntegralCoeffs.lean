@@ -52,7 +52,7 @@ noncomputable def residueOrZero (x : K') : residueField K' :=
 
 lemma residueOrZero_coe (x : valuationSubring K') : residueOrZero K' (x : K') = IsLocalRing.residue _ x := by
   have h : ‖((x : K') : M)‖ ≤ 1 := (mem_valuationSubring_iff K' x).1 x.2
-  simp only [residueOrZero, h, dif_pos]
+  simp only [residueOrZero, h, dite_eq_left]
 
 lemma residueOrZero_zero : residueOrZero K' 0 = 0 := by
   have := residueOrZero_coe K' 0; simpa using this
@@ -167,6 +167,7 @@ end
 section
 variable {e : ℕ} (s : Fin e → M)
 
+omit [IsUltrametricDist M] in
 lemma norm_coeff_le_norm_aeval
     (hs : ∀ G : MvPolynomial (Fin e) M, (∀ I, G.coeff I ∈ K') → ∀ I, ‖G.coeff I‖ ≤ ‖MvPolynomial.eval s G‖)
     (a : MvPolynomial (Fin e) K') (I : Fin e →₀ ℕ) : ‖((a.coeff I : K') : M)‖ ≤ ‖aeval s a‖ := by

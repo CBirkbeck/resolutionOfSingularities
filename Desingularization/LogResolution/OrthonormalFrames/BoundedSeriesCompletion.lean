@@ -14,6 +14,7 @@ noncomputable abbrev boundedSubring : Subring (MvPowerSeries σ N) := (Desingula
 
 variable {σ N}
 
+omit [Fintype σ] in
 lemma mem_boundedSubring {f : MvPowerSeries σ N} : f ∈ boundedSubring σ N ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := Iff.rfl
 
 lemma supNorm_mul {f g : MvPowerSeries σ N} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
@@ -21,10 +22,12 @@ lemma supNorm_mul {f g : MvPowerSeries σ N} (hf : Desingularization.Nonarchimed
   let _ : LinearOrder σ := LinearOrder.lift' (Fintype.equivFin σ) (Fintype.equivFin σ).injective
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_mul hf hg
 
+omit [Fintype σ] in
 lemma hasBoundedCoeffs_coe (f : boundedSubring σ N) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f : MvPowerSeries σ N) := f.2
 
 noncomputable def supNorm (f : boundedSubring σ N) : ℝ≥0 := ⟨Desingularization.NonarchimedeanAnalysis.supNorm (f : MvPowerSeries σ N), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _⟩
 
+omit [Fintype σ] in
 lemma coe_supNorm (f : boundedSubring σ N) : (supNorm f : ℝ) = Desingularization.NonarchimedeanAnalysis.supNorm (f : MvPowerSeries σ N) := rfl
 
 variable (σ N)

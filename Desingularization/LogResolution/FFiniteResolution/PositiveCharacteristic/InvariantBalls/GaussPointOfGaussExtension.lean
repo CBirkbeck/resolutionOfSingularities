@@ -35,6 +35,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isInvariantUnderUnitPolydisc_of_gaussNorm_eq (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFc : BallAppending.FamilyHypotheses k) (hGaussBoundRules : GaussBoundRules k) (A : LocalizedFrame k) (η : A.Point) (R : Subalgebra k A.K)
     (hR : R ∈ A.space) (hηc : η.HasCenterOn R) (hηX : η.R ∈ A.space) (l : List (LocalPresentation k A.K)) (hl : A.c.IsPresentationWordAt R l)
     (hg : ∀ f ∈ R, η.v f = Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.gaussNorm η ((wordExpansion l).τ f)) (τh : PowerSeriesHom k A.K (wordExpansion l).σ) (hτ : ∀ f, τh f = (wordExpansion l).τ f)
@@ -56,6 +57,7 @@ theorem coeff_renameVars_eq_zero_or_exists {K : Type u} [Field K] {σ σ' : Type
   · exact Or.inr ⟨_, rfl⟩
   · exact Or.inl rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGaussPoint_of_isGaussExtension (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFc : BallAppending.FamilyHypotheses k) (hGaussBoundRules : GaussBoundRules k) (hGE : GaussExtensionProperties k) (hW : BallFamilies.CubeWordsExist k)
     (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι] (v : ι → B.K) (N : ι → ℕ) (hc : IsCube A B i v N)
     (η : A.Point) (ζ : B.Point) (c : ι → ℝ) (hη : η ∈ A.F.tube A.space) (hcb : ∀ a, A.idealNorm A.F.π η ^ N a ≤ c a ∧ c a ≤ 1)

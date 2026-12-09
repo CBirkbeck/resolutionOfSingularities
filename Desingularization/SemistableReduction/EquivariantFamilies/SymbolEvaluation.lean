@@ -39,14 +39,16 @@ theorem eval₂_symbolResidueHom_mk_rename {m : ℕ} (I : Ideal (MvPolynomial (F
   | add p q hp hq => simp only [eval₂_add, map_add, hp, hq]
   | mul_X p l hp => simp only [eval₂_mul, eval₂_X, map_mul, map_X, aeval_X, hp]
 
+omit [IsUltrametricDist F] in
 theorem isHenselianFunctionWithResidue_intCast [CompleteSpace F] (I : Ideal (MvPolynomial (Fin n) R)) (z : ℤ)
     (a0 : MvPolynomial (Fin n) R) (ha : Ideal.Quotient.mk I a0 = Int.castRingHom _ z) :
-    Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I (fun π => Int.castRingHom F z) a0 := by
+    Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I (fun _ => Int.castRingHom F z) a0 := by
   refine Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_of_sub_mem (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_congr (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_apply (z : MvPolynomial (Fin n) R)) fun π _ => ?_) ?_
   · simp
   · refine Ideal.Quotient.eq.1 ?_
     rw [ha]; simp
 
+omit [IsUltrametricDist F] in
 theorem isHenselianFunctionWithResidue_eval₂Hom_symbols [CompleteSpace F] (I : Ideal (MvPolynomial (Fin n) R))
     (h : R → (MvPolynomial (Fin n) R →+* F) → F) (hh : ∀ c, Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I (h c) (C c))
     (q : MvPolynomial R ℤ) (a0 : MvPolynomial (Fin n) R)
@@ -71,6 +73,7 @@ theorem isHenselianFunctionWithResidue_eval₂Hom_symbols [CompleteSpace F] (I :
     rw [map_mul, h₁, ha, map_mul]
     simp [symbolEval]
 
+omit [IsUltrametricDist F] in
 theorem isHenselianFunctionWithResidue_evalSymbols [CompleteSpace F] (I : Ideal (MvPolynomial (Fin n) R)) (σB : Fin b → Fin n)
     (h : R → (MvPolynomial (Fin n) R →+* F) → F) (hh : ∀ c, Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I (h c) (C c))
     (b0 : MvPolynomial (Fin b) (MvPolynomial R ℤ)) (a0 : MvPolynomial (Fin n) R)

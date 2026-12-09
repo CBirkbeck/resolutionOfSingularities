@@ -46,6 +46,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_uniformizerIdeal_eq_spanIn (L : Cubes.LocalAlgebraInputs k) (A : LocalizedFrame k) {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {R : Subalgebra k A.K} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) :
     ∃ p : A.K, ∀ S : Subalgebra k A.K, IsLocalSubalgebra S → Desingularization.LogRegularModels.Dominates S R → A.uniformizerIdeal S = Desingularization.LogRegularModels.spanIn S {p} := by
   obtain ⟨R₀, hR₀, -, -, -, -, -, -, hd⟩ := hR

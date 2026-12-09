@@ -48,6 +48,7 @@ variable [IsLocalRing O]
 
 open IsLocalRing
 
+omit [PerfectRing O p] in
 theorem charP_residueField : CharP (ResidueField O) p :=
   (CharP.charP_iff_prime_eq_zero hp.out).2 (by
     rw [← map_natCast (residue O) p, CharP.cast_eq_zero, map_zero])
@@ -60,6 +61,7 @@ theorem map_residue_teichmuller_add_p_mul (V : PerfectCompleteValuation p O) (b 
       (p : WittVector p (ResidueField O)) * WittVector.map (residue O) z := by
   rw [map_add, map_mul, map_natCast, map_teichmuller, residue_eq_zero_of_v_lt_one V b hb, teichmuller_zero, zero_add]
 
+omit [PerfectRing O p] in
 theorem isUnit_of_isUnit_map_residue (w : WittVector p O) (h : IsUnit (WittVector.map (residue O) w)) :
     IsUnit w := by
   have := charP_residueField (p := p) (O := O)
@@ -85,7 +87,7 @@ theorem isUnitOfDistinguishedDvd (V : PerfectCompleteValuation p O) : IsUnitOfDi
   obtain ⟨a', u', ha', hu', rfl⟩ := hξ'
   have := isLocalRing V
   have := charP_residueField (p := p) (O := O)
-  have hp0 : (p : WittVector p (ResidueField O)) ≠ 0 := p_nonzero p _
+  have hp0 : (p : WittVector p (ResidueField O)) ≠ 0 := p_ne_zero p _
   have h2 : WittVector.map (residue O) u' =
       WittVector.map (residue O) u * WittVector.map (residue O) c := by
     have := congrArg (WittVector.map (residue O)) h
@@ -115,7 +117,7 @@ theorem isDistinguishedSubTeichmuller (V : PerfectCompleteValuation p O) : IsDis
   have hyw : y = teichmuller p a + (p : WittVector p O) * w := by rw [← hw]; ring
   refine ⟨a, w, hva, ?_, hyw⟩
   apply isUnit_of_isUnit_map_residue
-  have hp0 : (p : WittVector p (ResidueField O)) ≠ 0 := p_nonzero p _
+  have hp0 : (p : WittVector p (ResidueField O)) ≠ 0 := p_ne_zero p _
   have h1 : WittVector.map (residue O) y = (p : WittVector p (ResidueField O)) := by
     rw [hy, map_sub, map_mul, map_natCast, map_teichmuller, residue_eq_zero_of_v_lt_one V π₀ hπ, teichmuller_zero,
       zero_mul, sub_zero]

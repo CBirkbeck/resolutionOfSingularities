@@ -15,6 +15,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
   (hκs : ∀ v, κ (sec v) = v)
 
 include hA' hP' hAQ hQQ' hker hκs in
+omit [FaithfulSMul k K] in
 theorem unitMonomial_sub_section_mem_localizationAt (g : Submodule.span ℤ (unitFaceOfLocalization A' P' e Q')) :
     unitMonomial e ((g : Fin r → ℤ) - (sec (κ g) : Fin r → ℤ)) ∈ localizationAt A (contractIdeal (le_of_eq_adjoin_union_unitMonomial hA') P') := by
   have h0 : κ (g - sec (κ g)) = 0 := by rw [map_sub, hκs, sub_self]
@@ -32,6 +33,7 @@ noncomputable abbrev localizedFaceCharacterHom : Multiplicative Q' →* AddMonoi
   faceCharacterHom _ e κ sec (unitMonomial_sub_section_mem_localizationAt hA' hP' hAQ hQQ' κ sec hker hκs) (faceOf_unitExponents hA')
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem coeff_constantMapOfChart_mul_localizedFaceCharacterHom (a : A) (q : Q') (v : Fin dd → ℤ) :
     (constantMapOfChart (dd := dd) hA' (P' := P') (Q := Q) (e := e) a * localizedFaceCharacterHom hA' hP' hAQ hQQ' κ sec hker hκs (Multiplicative.ofAdd q)).coeff v
       = if (q : Fin r → ℤ) ∈ unitFaceOfLocalization A' P' e Q' ∧ faceLatticeMap κ (q : Fin r → ℤ) = v then
@@ -49,6 +51,7 @@ theorem coeff_constantMapOfChart_mul_localizedFaceCharacterHom (a : A) (q : Q') 
     simp [h]
 
 include hA' hP' hAQ hQQ' in
+omit [FaithfulSMul k K] in
 theorem localizedFaceCharacterHom_ofAdd_eq_constantMapOfChart (q : Fin r → ℤ) (hq : q ∈ Q) :
     localizedFaceCharacterHom hA' hP' hAQ hQQ' κ sec hker hκs (Multiplicative.ofAdd ⟨q, hQQ' hq⟩) =
       constantMapOfChart (dd := dd) hA' (P' := P') (Q := Q) (e := e) ⟨unitMonomial e q, hAQ q hq⟩ := by
@@ -70,11 +73,13 @@ theorem localizedFaceCharacterHom_ofAdd_eq_constantMapOfChart (q : Fin r → ℤ
     refine Submodule.subset_span ⟨q, hq, rfl, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A _ (hAQ q hq), fun hu => h ?_⟩
     exact (isUnitIn_unitMonomial_contractIdeal_iff hA' hP' hAQ hQQ' hq).1 hu
 
+omit [FaithfulSMul k K] in
 theorem coe_sectionShiftedMonomial_of_mem_unitFace {x : Fin r → ℤ} (h : x ∈ unitFaceOfLocalization A' P' e Q') :
     (sectionShiftedMonomial hA' hP' hAQ hQQ' κ sec hker hκs x : K) = unitMonomial e (x - (sec (faceLatticeMap κ x) : Fin r → ℤ)) := by
   rw [faceLatticeMap_of_mem κ h]; simp [sectionShiftedMonomial, h]
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem monoidAlgebraLift_ne_zero_of_isUnitIn_evalMonomials (f : AddMonoidAlgebra A Q') (hfu : IsUnitIn (localizationAt A' P') (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnitFace.evalMonomials A Q' e f)) :
     monoidAlgebraLift (constantMapOfChart (dd := dd) hA' (P' := P') (Q := Q) (e := e)) (localizedFaceCharacterHom hA' hP' hAQ hQQ' κ sec hker hκs) f ≠ 0 := by
   intro h0
@@ -106,14 +111,14 @@ theorem monoidAlgebraLift_ne_zero_of_isUnitIn_evalMonomials (f : AddMonoidAlgebr
         simp only [Y, AddSubmonoidClass.coe_finsetSum, Finset.mul_sum]
         apply Finset.sum_congr rfl; intro q _
         by_cases hq : (q : Fin r → ℤ) ∈ unitFaceOfLocalization A' P' e Q' ∧ faceLatticeMap κ (q : Fin r → ℤ) = v
-        · rw [if_pos hq, if_pos hq, Subalgebra.coe_mul, Subalgebra.coe_inclusion,
+        · rw [ite_eq_left hq, ite_eq_left hq, Subalgebra.coe_mul, Subalgebra.coe_inclusion,
             coe_sectionShiftedMonomial_of_mem_unitFace hA' hP' hAQ hQQ' κ sec hker hκs hq.1, hq.2]
           have : unitMonomial e (sec v : Fin r → ℤ) * unitMonomial e ((q : Fin r → ℤ) - (sec v : Fin r → ℤ)) = unitMonomial e q := by
             rw [← unitMonomial_add]; congr 1; abel
           rw [mul_left_comm, this]
-        · rw [if_neg hq, if_neg hq]; simp
+        · rw [ite_eq_right hq, ite_eq_right hq]; simp
       rw [heq]
-      exact mul_mem_spanIn (unitMonomial_mem_localizationAt_of_mem_span hA' hP' (sec v).2) (nonunitMonomialIdeal_contractIdeal_subset hA' hP' hAQ hQQ' (hY v))
+      exact mul_mem_spanIn (unitMonomial_mem_localizationAt_of_mem_span hA' (sec v).2) (nonunitMonomialIdeal_contractIdeal_subset hA' hP' hAQ hQQ' (hY v))
     · apply sum_mem_spanIn; intro q hq
       rw [Finset.mem_filter] at hq
       exact mul_mem_spanIn (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A' P' (le_of_eq_adjoin_union_unitMonomial hA' (f.coeff q).2))

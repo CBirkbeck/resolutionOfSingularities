@@ -199,7 +199,7 @@ theorem valuation_aeval_eq_one_of_subfield_residues_approx (κ κ'' : Subfield �
   choose g hg using hres
   let g' : κ → κ'' := fun a => if a = 0 then 0 else g a
   have g'0 : g' 0 = 0 := by simp [g']
-  have hg' : ∀ a : κ, a ≠ 0 → w ((a : Ω) - g' a) < 1 := fun a ha => by simp only [g', if_neg ha]; exact hg a
+  have hg' : ∀ a : κ, a ≠ 0 → w ((a : Ω) - g' a) < 1 := fun a ha => by simp only [g', ite_eq_right ha]; exact hg a
   have hg'1 : ∀ a : κ, a ≠ 0 → w ((g' a : κ'') : Ω) = 1 := by
     intro a ha
     have ha1 : w (a : Ω) = 1 := hκ a (by exact_mod_cast ha)
@@ -209,11 +209,11 @@ theorem valuation_aeval_eq_one_of_subfield_residues_approx (κ κ'' : Subfield �
   have hM : ∀ s : Fin m →₀ ℕ, w (s.prod fun n e => W n ^ e) ≤ 1 := by
     intro s
     rw [Finsupp.prod, map_prod]
-    exact Finset.prod_le_one' fun i _ => by rw [map_pow]; exact pow_le_one' (hW i) _
+    exact Finset.prod_le_one fun i _ => by rw [map_pow]; exact pow_le_one' (hW i) _
   have hcoef : ∀ s ∈ P.support, MvPolynomial.coeff s P'' = g' (MvPolynomial.coeff s P) := by
     intro s hs
     simp only [P'', MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-    rw [Finset.sum_ite_eq' P.support s, if_pos hs]
+    rw [Finset.sum_ite_eq' P.support s, ite_eq_left hs]
   have hP'' : P'' ≠ 0 := by
     obtain ⟨s, hs⟩ := MvPolynomial.ne_zero_iff.mp hP
     intro h0

@@ -19,6 +19,7 @@ variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n n' j : ℕ}
   (T : Desingularization.LogResolution.DeckTransformations.UltrametricSetting p η n n' j)
 
+omit [CharP P p] in
 theorem exists_ringEquiv_bddSeriesSubring_eq_subst_map [CompleteSpace P] (g : P ≃ₐ[k] P) (τ : Fin n ⊕ Fin n' → MvPowerSeries (Fin n ⊕ Fin n') P)
     (σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hg : ∀ x, ‖g x‖ = ‖x‖) (hτ : ∀ m, CoeffNormLeOne (τ m) ∧ constantCoeff (τ m) = 0)
     (hdet : ‖Matrix.det (Matrix.of fun l m => coeff (Finsupp.single m 1) (τ l))‖ = 1) (hσ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism σ)

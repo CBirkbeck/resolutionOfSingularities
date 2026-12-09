@@ -119,7 +119,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     | add x y hx hy ihx ihy => exact (wHp.add _ (hC0R hx) _ (hC0R hy)).trans (max_le ihx ihy)
     | mul x y hx hy ihx ihy =>
       rw [wHp.mul _ (hC0R hx) _ (hC0R hy)]
-      exact mul_le_one₀ ihx (wHp.nonneg _) ihy
+      exact (mul_le_of_le_one_left (wHp.nonneg _) ihx).trans ihy
   have hB1 : ∀ b ∈ radiusTorsorChart A m₁ m₂ D.S.radiusExponent D.Tp, wHp.v b ≤ 1 := by
     intro b hbB
     have hbR := hBR hbB
@@ -135,7 +135,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       have hxR : x ∈ wHp.R := hBR (by rw [hBdef]; exact hx)
       have hyR : y ∈ wHp.R := hBR (by rw [hBdef]; exact hy)
       rw [wHp.mul _ hxR _ hyR]
-      exact mul_le_one₀ (ihx hxR) (wHp.nonneg _) (ihy hyR)
+      exact (mul_le_of_le_one_left (wHp.nonneg _) (ihx hxR)).trans (ihy hyR)
   let Pc : Ideal (radiusTorsorChart A m₁ m₂ D.S.radiusExponent D.Tp) :=
     { carrier := {b | wHp.v (b : D.Hp.K) < 1}
       add_mem' := fun {a b} ha hb' => by

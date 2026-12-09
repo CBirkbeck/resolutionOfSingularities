@@ -11,9 +11,11 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem away_le_of_inv_mem {A R'' : Subalgebra k K} {f : K} (hA : A ≤ R'') (hf : f⁻¹ ∈ R'') : away A f ≤ R'' :=
   Algebra.adjoin_le (Set.union_subset hA (by intro x hx; rw [Set.mem_singleton_iff.1 hx]; exact hf))
 
+omit [FaithfulSMul k K] in
 theorem inv_smul_self {R : Subalgebra k K} {b : K} (hb0 : b ≠ 0) (hbi : b⁻¹ ∈ R) :
     (⟨b⁻¹, hbi⟩ : R) • b = 1 := by
   show b⁻¹ * b = 1
@@ -22,7 +24,7 @@ theorem inv_smul_self {R : Subalgebra k K} {b : K} (hb0 : b ≠ 0) (hbi : b⁻¹
 theorem exists_mem_nonUnitsIn_isUnitIn_of_not_le (hb : ChartAxioms k) {A R O : Subalgebra k K} (hR : R ∈ spec A) (hAO : A ≤ O)
     (hno : ¬ R ≤ O) : ∃ b ∈ A, b ∈ nonUnitsIn O ∧ IsUnitIn R b := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   apply hno
   intro x hx
   obtain ⟨a, ha, d, hd, hdU, rfl⟩ := (hb.spec_iff.1 hR).2.2 x hx
@@ -56,6 +58,7 @@ theorem exists_isUnitIn_forall_not_le_of_finite (hb : ChartAxioms k) {A R : Suba
     exact hbN.2 ⟨hbN.1, (hbOf O hO).2.1.2.1, hle hinvR⟩
   · exact hAO (hAR''.trans hle)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) : spanIn R T ⊆ R := fun x hx => by
   have := NormalizedBlowupProperties.mul_mem_of_mem_spanIn (le_refl R) (c := 1) (fun y hy => by rw [mul_one]; exact hT hy) hx
   rwa [mul_one] at this

@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 variable (i : K →ₐ[k] K')
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem preserves_adjoin_image_union_of_preserves (hSA : PowerSeriesMapProperties k) (hK : PreservationProperties k) {σ υ : Type} [Finite σ] {R : Subalgebra k K} {q₀ : PowerSeriesHom k K σ}
     (hq0 : Preserves q₀ (R : Set K)) {p : K} (hps : IsUnitMultiple (R : Set K) q₀ p) (v : υ → K') (N : υ → ℕ)
     (hv0 : ∀ a, v a ≠ 0) (q : PowerSeriesHom k K' (σ ⊕ υ)) (hqi : ∀ f, q (i f) = renameInlMap i σ υ (q₀ f))
@@ -24,7 +25,7 @@ theorem preserves_adjoin_image_union_of_preserves (hSA : PowerSeriesMapPropertie
   have h1X : ∀ a, HasCoeffsIn (B' : Set K') (1 + X (Sum.inr a) : MvPowerSeries (σ ⊕ υ) K') :=
     fun a => BallPushProperties.hasCoeffsIn_add (hasCoeffsIn_one B') (BallPushProperties.hasCoeffsIn_X B' _)
   intro f hf
-  refine hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) q (B := B') ?_ f hf
+  refine hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩)) q (B := B') ?_ f hf
   rintro _ (⟨g, hg, rfl⟩ | ⟨a, rfl⟩ | ⟨a, rfl⟩)
   · rw [hqi]
     exact hasCoeffsIn_mapInl i hSA hiR (hq0 g hg)
@@ -52,12 +53,14 @@ theorem preserves_adjoin_image_union_of_preserves (hSA : PowerSeriesMapPropertie
     exact hasCoeffsIn_mul (hasCoeffsIn_C_of_mem (hsub (Or.inr (Or.inr ⟨a, rfl⟩))))
       (hasCoeffsIn_mul (hasCoeffsIn_pow hu _) hinv)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem map_mem_radicalIn_map {R : Subalgebra k K} {S : Subalgebra k K'} (hRS : ∀ g ∈ R, i g ∈ S) {f m : K}
     (h : f ∈ radicalIn R {m}) : i f ∈ radicalIn S {i m} := by
   obtain ⟨hf, n, hn⟩ := h
   obtain ⟨a, ha, e⟩ := mem_spanIn_singleton.1 hn
   exact ⟨hRS f hf, n, mem_spanIn_singleton.2 ⟨i a, hRS a ha, by rw [← map_pow, e, map_mul]⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_radicalIn_of_mem_spanIn_singleton {R : Subalgebra k K} {f m m' : K} (h : f ∈ radicalIn R {m}) (hm : m ∈ spanIn R {m'}) :
     f ∈ radicalIn R {m'} := by
   obtain ⟨hf, n, hn⟩ := h

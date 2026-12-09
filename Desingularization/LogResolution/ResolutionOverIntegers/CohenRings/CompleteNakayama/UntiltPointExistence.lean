@@ -18,7 +18,7 @@ theorem exists_untiltPoint_liesOver_of_le_one (V : PerfectCompleteValuation p O)
   have hmem : ∀ x : K, x ∈ w.R := fun x => by
     rw [hw]
     exact Algebra.mem_top
-  haveI : Algebra.FiniteType Λ R := (Subalgebra.fg_iff_finiteType _).1 hR.1
+  have : Algebra.FiniteType Λ R := (Subalgebra.fg_iff_finiteType _).1 hR.1
   have hpR : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointSubalgebra.restrictToSubalgebra w R (p : R) < 1 := by
     rw [← NNReal.coe_lt_coe, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointSubalgebra.restrictToSubalgebra_apply]
     push_cast

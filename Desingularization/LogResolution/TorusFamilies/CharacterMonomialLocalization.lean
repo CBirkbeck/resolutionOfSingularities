@@ -13,7 +13,7 @@ theorem characterMonomial_single (j : Fin c) : characterMonomial e y ν (0, Pi.s
   simp only [characterMonomial, laurentMonomial_zero, one_mul, zpow_zero, mul_one]
   rw [Finset.prod_eq_single j]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro b _ hb; simp [hb]
   · simp
 theorem characterMonomial_nu (n : ℤ) : characterMonomial e y ν (0, 0, n) = ν ^ n := by simp [characterMonomial, laurentMonomial_zero]
 end

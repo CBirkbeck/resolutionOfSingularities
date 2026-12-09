@@ -42,7 +42,7 @@ lemma restrictFamily_stable (hB : SubalgebraSpecProperties k) (hK : Preservation
   intro d
   exact (hIc.span (R := R') (I := spanIn R' (residueImageSet ρ (φ R)))).2.2.1 (Submodule.subset_span (h2 d))
 
-lemma restrictFamily_radius_mem_monomials (hB : SubalgebraSpecProperties k) (hK : PreservationProperties k) (hAlg : CarrierBaseChange k) (hI : InducedPresentationProperties k) (hRB : ClosureNormalizationProperties k) (hV : VarietyProperties k)
+lemma restrictFamily_radius_mem_monomials (hB : SubalgebraSpecProperties k) (hK : PreservationProperties k) (hAlg : CarrierBaseChange k) (hI : InducedPresentationProperties k) (hRB : ClosureNormalizationProperties k) (_ : VarietyProperties k)
     (hId : IdealSheafProperties k)
     (hX : IsNormalSeparatedVariety X) (hξ : ξ ∈ X) (hρ : IsResidueMap ξ ρ) (m : PresentationFamily X)
     (hex : ∀ i : {i : m.ι // m.A i ≤ ξ}, ∃ p', InducesPresentation ξ ρ (m.p i.1) p') {j : ℕ} (F' : TorusVarietyWithBoundary k K' j)

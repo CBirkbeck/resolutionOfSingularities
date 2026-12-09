@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 variable {r : ℕ} {κ : Type} [Fintype κ]
 
+omit [Fintype κ] in
 theorem lt_one_of_mem_comap_evalZeroFirst (x : Fin r → Ω) (u : κ → Ω) (hx : ∀ i, w (x i) < 1)
     (hP : ∀ f ∈ Algebra.adjoin k (Set.range (Sum.elim x u)), w f ≤ 1)
     (hS : ∀ f ∈ Algebra.adjoin k (Set.range u), w f ≤ 1) (F : MvPolynomial (Fin r ⊕ κ) k)

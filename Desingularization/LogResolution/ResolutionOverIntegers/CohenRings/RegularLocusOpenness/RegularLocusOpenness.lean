@@ -41,7 +41,7 @@ theorem exists_open_subset_regularLocus_of_finiteType (hB : FrobeniusLiftBase Λ
   have := hB.noeth
   set q : Ideal Λ := RingHom.ker (algebraMap Λ D) with hq
   have : q.IsPrime := RingHom.ker_isPrime _
-  letI := isLocalRing_quotient q
+  let := isLocalRing_quotient q
   let quotientKerLift : Λ ⧸ q →+* D := RingHom.kerLift (algebraMap Λ D)
   have hfinj : Function.Injective quotientKerLift := RingHom.kerLift_injective _
   have hfft : quotientKerLift.FiniteType := by
@@ -70,7 +70,7 @@ theorem exists_open_subset_regularLocus_of_finiteType (hB : FrobeniusLiftBase Λ
     have hR : (frobenius (MvPowerSeries (Fin k) (ResidueField O)) p).Finite :=
       MixedTaylorPresentation.PBasisKaehler.finite_frobenius_of_isPBasisOfRing p _ (PBasisPair.isPBasisOfRing_mvPowerSeries (N := k) hpbO)
     have : CharP D p := (CharP.charP_iff_prime_eq_zero Fact.out).2 hpD
-    letI : Algebra (MvPowerSeries (Fin k) (ResidueField O)) D := (quotientKerLift.comp g).toAlgebra
+    let : Algebra (MvPowerSeries (Fin k) (ResidueField O)) D := (quotientKerLift.comp g).toAlgebra
     have : Algebra.FiniteType (MvPowerSeries (Fin k) (ResidueField O)) D :=
       hfft.comp hgfin.to_finiteType
     exact exists_open_subset_regularLocus_of_charP p (MvPowerSeries (Fin k) (ResidueField O)) D hR
@@ -82,7 +82,7 @@ theorem exists_open_subset_regularLocus_of_finiteType (hB : FrobeniusLiftBase Λ
     have : IsRegularRing (MvPowerSeries (Fin k) O) :=
       AdmissibleModification.LogRegularity.FactorialityOfRegularLocalRings.AuslanderBuchsbaumFactoriality.isRegularRing_of_isRegularLocalRing _
     have : IsDomain (MvPowerSeries (Fin k) O) := hginj.isDomain g
-    letI : Algebra (MvPowerSeries (Fin k) O) D := (quotientKerLift.comp g).toAlgebra
+    let : Algebra (MvPowerSeries (Fin k) O) D := (quotientKerLift.comp g).toAlgebra
     have : Algebra.FiniteType (MvPowerSeries (Fin k) O) D := hfft.comp hgfin.to_finiteType
     exact exists_open_subset_regularLocus_of_charZero (MvPowerSeries (Fin k) O) D (hfinj.comp hginj)
 

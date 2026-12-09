@@ -123,8 +123,8 @@ lemma isAlgebraic_of_bounded_independent {n : ℕ} (ξ : Fin n → R) (hξ : Alg
   · intro h0
     have := congrArg (fun q => Polynomial.coeff q (i0 : ℕ)) h0
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Polynomial.coeff_zero] at this
-    rw [Finset.sum_eq_single i0 (fun j _ hj => by rw [if_neg (fun h => hj (Fin.ext h))])
-      (fun h => absurd (Finset.mem_univ _) h), if_pos rfl] at this
+    rw [Finset.sum_eq_single i0 (fun j _ hj => by rw [ite_eq_right (fun h => hj (Fin.ext h))])
+      (fun h => absurd (Finset.mem_univ _) h), ite_eq_left rfl] at this
     have h2 : MvPolynomial.aeval ξ (c i0) = 0 := congrArg Subtype.val this
     exact hi0 ((injective_iff_map_eq_zero _).1 hξ _ h2)
   · rw [map_sum]

@@ -10,6 +10,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem codimLEOfRestriction (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hC : BallFamilies.PresentationChainWordProperties k) (hSA : BallFamilies.CoeffSpanProperties k)
     (hSnc : SingularLocusIdeals.SncLogCoordProperties k) (hRB : SingularLocusIdeals.NormalizedClosureProperties k) (hCB : SingularLocusIdeals.ConsequencesOfCut k) (hCA : BallFamilies.CodIffCodAtEveryPoint k)
     (hRC : BallFamilies.CodimLEOfCodAt k) (hWR : BallFamilies.RestrictionWordsReduce k) : BallFamilies.CodimLEOfRestriction k := by

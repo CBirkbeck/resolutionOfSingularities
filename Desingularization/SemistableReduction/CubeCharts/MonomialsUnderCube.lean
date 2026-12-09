@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem monomialsMapUnderCube_of_separated (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hF : Cubes.CubeTorusBallProperties k) : MonomialsMapUnderCube k := by
   intro A B i ι _ v N hc y' hy' hR'
   obtain ⟨R'₀, hR'₀, hy'R⟩ := hR'
@@ -29,9 +30,11 @@ theorem monomialsMapUnderCube_of_separated (hV : NormalVarietyProperties k) (hI 
       exact map_mem_radical_map i y y' hdom.1 (hm.2.2 hg)
     · rw [hBπ, hp, spanIn_image_spanIn i hdom.1, Set.image_singleton]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem integralClosureMul_of_valuativeCriterion (hIcl : IntegralClosureProperties k) : IntegralClosureMul k :=
   fun R I J T U hR hIT hJU => IdealRadicals.integralClosureIdeal_mul_eq k hIcl R I J T U hR hIT hJU
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAtPullbackCube_of_chartSpectrum (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) : IsPrincipalAtPullbackCube k := by
   intro A₀ Ac AU B ι υ _ _ ic μ iU u N jc jU hsq J _ z y' hz hzR hy'pt hy'R hdomz hpr
   obtain ⟨R, hR, hzR⟩ := hzR

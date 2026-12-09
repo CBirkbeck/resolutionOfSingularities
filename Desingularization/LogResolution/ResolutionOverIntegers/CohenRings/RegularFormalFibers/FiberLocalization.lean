@@ -42,8 +42,7 @@ theorem exists_mul_algebraMap_eq_algebraMap (f : B ⊗[A] P.ResidueField) :
     ∃ (b : B) (t : A), t ∉ P ∧
       f * algebraMap A (B ⊗[A] P.ResidueField) t = algebraMap B (B ⊗[A] P.ResidueField) b := by
   have h1 : (1 : A) ∉ P := fun h => ‹P.IsPrime›.ne_top ((Ideal.eq_top_iff_one _).2 h)
-  induction f using TensorProduct.induction_on with
-  | zero => exact ⟨0, 1, h1, by simp⟩
+  induction f using TensorProduct.inductionOn with
   | tmul b x =>
     obtain ⟨a, t, ht, h⟩ := residueField_exists_mul_algebraMap_eq P x
     refine ⟨a • b, t, ht, ?_⟩
@@ -113,7 +112,7 @@ theorem regularFiberOfRegularLocalizationQuotients : RegularFiberOfRegularLocali
   have hQ' : Q'.comap (algebraMap A B) = P := FiberLocalization.comap_comap_algebraMap_eq P Q
   have hreg := h Q' hQ'
   let φ := FiberLocalization.tensorResidueFieldToLocalizationQuotient P Q' hQ'
-  letI : Algebra (B ⊗[A] P.ResidueField) (Localization.AtPrime Q' ⧸
+  let : Algebra (B ⊗[A] P.ResidueField) (Localization.AtPrime Q' ⧸
       P.map ((algebraMap B (Localization.AtPrime Q')).comp (algebraMap A B))) := φ.toRingHom.toAlgebra
   have hker : ∀ z ∈ P.map (algebraMap A B), algebraMap B (B ⊗[A] P.ResidueField) z = 0 := by
     intro z hz

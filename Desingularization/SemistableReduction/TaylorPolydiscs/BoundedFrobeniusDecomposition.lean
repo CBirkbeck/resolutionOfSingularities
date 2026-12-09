@@ -71,7 +71,7 @@ lemma mk_pderiv_eq_aeval_boundedFrobeniusDecomposition (N : ℕ) {g : Desingular
   rw [boundedInclusion_aeval, ← MvPolynomial.pderiv_map, map_boundedFrobeniusDecomposition]
   exact pderiv_eq_aeval_pderiv_frobeniusDecomposition N g i
 
-omit [PerfectRing P p] in
+omit [PerfectRing P p] hp in
 lemma charP_bounded : CharP (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) p :=
   charP_of_injective_ringHom (algebraMap P (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P)).injective p
 

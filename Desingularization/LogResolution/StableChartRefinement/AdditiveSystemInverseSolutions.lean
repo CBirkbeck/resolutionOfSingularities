@@ -13,6 +13,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mem_adjoinTuple_of_mem_centerSubalgebraAdjoin {K' : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) K') (f : Ω) (hf : f ∈ centerSubalgebraSupAdjoin C a) :
     f ∈ adjoinTuple K' a := by
   have ha : ∀ i, a i ∈ adjoinTuple K' a := fun i =>
@@ -23,6 +24,7 @@ theorem mem_adjoinTuple_of_mem_centerSubalgebraAdjoin {K' : IntermediateField k 
   obtain ⟨x, hx, y, hy, -, rfl⟩ := hf
   exact div_mem (hle hx) (hle hy)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem symm_apply_eq_toAlgEquiv_symm_of_mem_adjoinTuple (t : Fin n) (g : Ω ≃ₐ[k] Ω) (hi : ∀ y, ‖g y‖ = ‖y‖) (hg : ∀ f ∈ adjoinTuple K a, g f = (FF t).g f) :
     ∀ z ∈ adjoinTuple K a, g.symm z = (FF t).g.symm z := by
   have ga : ∀ i, g (a i) = a i := fun i => by
@@ -48,6 +50,7 @@ theorem inv_mem_localHenselization_of_norm_eq_one (hP1 : ExistsProductChart k Ω
   have := hinv f hf' this
   rw [← SetLike.mem_coe, ← e]; exact this
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_apply_eq_one_of_isCentredPoint {S₂ : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π : S₂ →ₐ[k] Ω} (hπ : IsCentredPoint S₂ x π)
     (hinv : ∀ f ∈ S₂, ‖f‖ = 1 → f⁻¹ ∈ S₂) (d : S₂) (hd : ‖(d : Ω)‖ = 1) : ‖π d‖ = 1 := by
   have hd0 : (d : Ω) ≠ 0 := by intro h; rw [h, norm_zero] at hd; exact zero_ne_one hd
@@ -64,6 +67,7 @@ theorem norm_apply_eq_one_of_isCentredPoint {S₂ : Subalgebra k Ω} {r : ℕ} {
       _ < 1 := by rw [mul_one]; exact hlt
   linarith
 
+omit [IsUltrametricDist Ω] in
 theorem additiveSystemValue_congr {e : ℕ} (ψ : Fin e ⊕ Fin e → Polynomial Ω) (c c' : Ω → Ω)
     (h : ∀ j i, c ((ψ j).coeff i) = c' ((ψ j).coeff i)) (s s' : Fin e → Ω) :
     additiveSystemValue p ψ c s s' = additiveSystemValue p ψ c' s s' := by
@@ -80,8 +84,8 @@ theorem exists_isAdditiveSystemSolution_mapByFamily_symm (hP1 : ExistsProductCha
     ∃ s₀ t', D.Gen Q s₀ ∧ D.Gen (mapByFamily Z false t Q) t' ∧ X.Psi t (mapByFamily Z false t Q).1 s₀ t' ∧
       ∀ Q' ∈ D.disc Q s₀, ∃ s, X.Psi t (mapByFamily Z false t Q').1 s t' ∧ s₀ - s ∈ D.tiny := by
   obtain ⟨hLev, -, -, -, hE0, -, hGen, -, -, htiny, -, -, -, -, hGa, hp, hch, -⟩ := id hH
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
+  have : Fact p.Prime := ⟨hp⟩
+  have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   have hQl : Q.1 ∈ X.Lev 6 := by
     have := D.E0_lev Q hQ; rw [hLev] at this; exact this.1
   rw [hE0] at hQ

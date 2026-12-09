@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealSheaf_apply_fg_and_ne_zero (hL : Cubes.LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W)
     {J : Desingularization.LogRegularModels.IdealSheaf k K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal W J) {R : Subalgebra k K} (hR : R ∈ W) :
     J R ⊆ R ∧ ∃ T : Set K, T.Finite ∧ T.Nonempty ∧ T ⊆ R ∧ J R = Desingularization.LogRegularModels.spanIn R T ∧ ∃ f ∈ J R, f ≠ 0 := by
@@ -14,6 +15,7 @@ theorem idealSheaf_apply_fg_and_ne_zero (hL : Cubes.LocalAlgebraInputs k) {K : T
   have hTJ : T ⊆ J R := fun x hx => by rw [hJT]; exact Submodule.subset_span hx
   exact ⟨h1, T, hT, ⟨f, hfT⟩, hTJ.trans h1, hJT, f, hTJ hfT, hf0⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem le_idealNorm_of_mem_pull (hL : Cubes.LocalAlgebraInputs k) (A : LocalizedFrame k) {s J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal A.space J)
     {w : A.Point} {R : Subalgebra k A.K} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) (hw : w.HasCenter R) :
     ∀ f ∈ Desingularization.LogRegularModels.pullback A.space J R, w.v f ≤ A.idealNorm J w := by
@@ -28,6 +30,7 @@ theorem le_idealNorm_of_mem_pull (hL : Cubes.LocalAlgebraInputs k) (A : Localize
   show w.v f ≤ Desingularization.LogRegularModels.idealNorm A.F.X J w
   rw [← h2]; exact h1 f hf
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isInvariantUnderUnitBallOfUnitRadius_of_familyResults (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.FamilyResults k) : IsInvariantUnderUnitBallOfUnitRadius k := by
   intro A s η R hs hη hR hu
   obtain ⟨m, hm, q, hq, hqU⟩ := hu

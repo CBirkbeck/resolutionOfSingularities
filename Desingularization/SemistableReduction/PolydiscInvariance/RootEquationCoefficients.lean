@@ -41,7 +41,7 @@ theorem exists_map_eq_C_add_C_mul (j : σ) : ∃ E ∈ polynomialSubalgebra (Alg
   rw [Cx.map_eq_mapRescale_compRescale, hq1]
   split_ifs
   · refine ⟨C (i (x j)) * (C (i (Polynomial.eval θ (Polynomial.derivative g))) * X j),
-      Subalgebra.mul_mem _ (C_mem_polynomialSubalgebra (Cx.map_mem_adjoin (Cx.hxA j))) hδX, ?_⟩
+      Subalgebra.mul_mem _ (C_mem_polynomialSubalgebra (SimpleRootRescaleData.map_mem_adjoin (Cx.hxA j))) hδX, ?_⟩
     rw [map_mul (mapRescale i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))),
       map_add (mapRescale i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))), map_one,
       map_mul (mapRescale i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))), mapRescale_C, mapRescale_C, mapRescale_X, hw]; ring
@@ -97,12 +97,12 @@ include Cx
 
 theorem map_pow_mul_sq_mem : i (h ^ (N - 2) * h' ^ 2) ∈
     (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) :=
-  Cx.map_mem_adjoin (Subalgebra.mul_mem _ (Subalgebra.pow_mem _ Cx.mem_adjoin_finset _) (Subalgebra.pow_mem _ (Cx.adjoin_root_le_adjoin Cx.D.h'B) _))
+  SimpleRootRescaleData.map_mem_adjoin (Subalgebra.mul_mem _ (Subalgebra.pow_mem _ Cx.mem_adjoin_finset _) (Subalgebra.pow_mem _ (Cx.adjoin_root_le_adjoin Cx.D.h'B) _))
 
 theorem map_coeff_taylorAtRoot_coeff_mem (j : ℕ) (d : σ →₀ ℕ) :
     i (coeff d ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).coeff j)) ∈
     (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) :=
-  Cx.map_mem_adjoin (Cx.adjoin_root_le_adjoin ((Cx.rootDisplacement_spec.2.2.2.1 j).1 d))
+  SimpleRootRescaleData.map_mem_adjoin (Cx.adjoin_root_le_adjoin ((Cx.rootDisplacement_spec.2.2.2.1 j).1 d))
 
 theorem coeff_equationCoeff_zero_mem (d : σ →₀ ℕ) : coeff d (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
       ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
@@ -130,7 +130,7 @@ theorem coeff_equationCoeff_zero_mem (d : σ →₀ ℕ) : coeff d (equationCoef
       rw [hn, Nat.add_sub_cancel]
       field_simp
       ring
-    rw [e]; exact Subalgebra.mul_mem _ (Subalgebra.pow_mem _ Cx.scale_mem _) (Cx.map_mem_adjoin (Cx.adjoin_root_le_adjoin hb))
+    rw [e]; exact Subalgebra.mul_mem _ (Subalgebra.pow_mem _ Cx.scale_mem _) (SimpleRootRescaleData.map_mem_adjoin (Cx.adjoin_root_le_adjoin hb))
 
 theorem constantCoeff_equationCoeff_zero : constantCoeff (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
       ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
@@ -164,7 +164,7 @@ theorem isMulOfMem_coeff_equationCoeff_one (d : σ →₀ ℕ) (hd : d ≠ 0) :
   refine ⟨i (h ^ (N - 2) * h' ^ 2) * (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) ^ n *
       i (Polynomial.eval θ (Polynomial.derivative g)) * i b,
     Subalgebra.mul_mem _ (Subalgebra.mul_mem _
-      (Subalgebra.mul_mem _ Cx.map_pow_mul_sq_mem (Subalgebra.pow_mem _ Cx.scale_mem _)) Cx.map_derivative_eval_mem) (Cx.map_mem_adjoin (Cx.adjoin_root_le_adjoin hb)), ?_⟩
+      (Subalgebra.mul_mem _ Cx.map_pow_mul_sq_mem (Subalgebra.pow_mem _ Cx.scale_mem _)) Cx.map_derivative_eval_mem) (SimpleRootRescaleData.map_mem_adjoin (Cx.adjoin_root_le_adjoin hb)), ?_⟩
   have ht := Cx.scale_ne_zero; have hD := Cx.map_derivative_eval_ne_zero
   rw [map_mul (i : K →ₐ[k] K') ((Polynomial.eval θ (Polynomial.derivative g)) ^ 2) b,
     map_pow i (Polynomial.eval θ (Polynomial.derivative g)), hn]
@@ -183,7 +183,7 @@ theorem coeff_equationCoeff_one_mem (d : σ →₀ ℕ) : coeff d (equationCoeff
     (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) := by
   by_cases hd : d = 0
   · subst hd; rw [coeff_zero_eq_constantCoeff_apply, Cx.constantCoeff_equationCoeff_one]; exact Subalgebra.one_mem _
-  · exact mem_of_isMulOfMem Cx.div_pow_mem_adjoin (Cx.isMulOfMem_coeff_equationCoeff_one d hd)
+  · exact mem_of_isMulOfMem SimpleRootRescaleData.div_pow_mem_adjoin (Cx.isMulOfMem_coeff_equationCoeff_one d hd)
 
 theorem isMulOfMem_coeff_equationCoeff_of_two_le (j : ℕ) (hj : 2 ≤ j) (d : σ →₀ ℕ) :
     IsMulOfMem (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) (v / i h ^ N)
@@ -219,7 +219,7 @@ theorem equationCoeff_mem_mvPowerSeriesCoeffIn (j : ℕ) : equationCoeff i (i (h
   rcases j with _ | _ | j
   · exact Cx.coeff_equationCoeff_zero_mem d
   · exact Cx.coeff_equationCoeff_one_mem d
-  · exact mem_of_isMulOfMem Cx.div_pow_mem_adjoin (Cx.isMulOfMem_coeff_equationCoeff_of_two_le (j + 2) (by omega) d)
+  · exact mem_of_isMulOfMem SimpleRootRescaleData.div_pow_mem_adjoin (Cx.isMulOfMem_coeff_equationCoeff_of_two_le (j + 2) (by omega) d)
 
 theorem adjoin_range_le_comap_polynomialSubalgebra : Algebra.adjoin k (Set.range x) ≤
     (polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ).comap
@@ -229,7 +229,7 @@ theorem adjoin_range_le_comap_polynomialSubalgebra : Algebra.adjoin k (Set.range
   obtain ⟨E, hE, hψE⟩ := Cx.exists_map_eq_C_add_C_mul j
   refine (Subalgebra.mem_comap _ _ _).2 ?_
   rw [AlgHom.comp_apply, hψE]
-  exact Subalgebra.add_mem _ (C_mem_polynomialSubalgebra (Cx.map_mem_adjoin (Cx.hxA j)))
+  exact Subalgebra.add_mem _ (C_mem_polynomialSubalgebra (SimpleRootRescaleData.map_mem_adjoin (Cx.hxA j)))
     (Subalgebra.mul_mem _ (C_mem_polynomialSubalgebra (Subalgebra.mul_mem _ Cx.scale_mem Cx.map_derivative_eval_mem)) hE)
 
 theorem mapRescale_taylorAtRoot_coeff_mem_polynomialSubalgebra (j : ℕ) : mapRescale i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
@@ -245,7 +245,7 @@ theorem mapRescale_taylorAtRoot_coeff_mem_polynomialSubalgebra (j : ℕ) : mapRe
         (g.map ((ψ.comp i : K →ₐ[k] MvPowerSeries σ K') : K →+* MvPowerSeries σ K')) := by
     rw [taylorAtRoot, Polynomial.map_taylor, Polynomial.map_map, e, mapRescale_C]
   rw [← Polynomial.coeff_map, h1, Polynomial.taylor_coeff]
-  apply eval_mem_of_coeff_mem _ _ _ (C_mem_polynomialSubalgebra (Cx.map_mem_adjoin Cx.hθA))
+  apply eval_mem_of_coeff_mem _ _ _ (C_mem_polynomialSubalgebra (SimpleRootRescaleData.map_mem_adjoin Cx.hθA))
   intro n
   rw [Polynomial.hasseDeriv_coeff, Polynomial.coeff_map]
   exact Subalgebra.mul_mem _ (by exact_mod_cast Subalgebra.natCast_mem _ _) (Cx.adjoin_range_le_comap_polynomialSubalgebra (Cx.D.gP _))

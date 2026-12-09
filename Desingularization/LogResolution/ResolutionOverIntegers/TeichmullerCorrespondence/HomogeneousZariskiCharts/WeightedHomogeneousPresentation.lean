@@ -11,6 +11,7 @@ universe u
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {n : ℕ}
 
+omit [FaithfulSMul Λ K] in
 theorem isHomogeneous_of_cover (G : TorusGrading Λ K n) (A₀ : Subalgebra Λ K)
     (hX : ∀ R ∈ spec A₀, ∃ A, IsNormalAffineChart A ∧ G.IsHomogeneous A ∧ R ∈ spec A ∧ spec A ⊆ spec A₀) : G.IsHomogeneous A₀ := by
   intro x hx
@@ -30,6 +31,7 @@ theorem isHomogeneous_of_cover (G : TorusGrading Λ K n) (A₀ : Subalgebra Λ K
   rw [hsum]
   exact Submodule.sum_mem _ fun l hl => GradingProperties.mem_homogeneousPart_of_mem_piece G (hc l).1 (key l hl)
 
+omit [FaithfulSMul Λ K] in
 theorem div_mem_of_mem_spanIn (A₀ : Subalgebra Λ K) {x y : K} (hy : y ≠ 0) (h : ∀ R ∈ spec A₀, x ∈ spanIn R {y}) :
     x / y ∈ A₀ := by
   rw [NormalAffineChart.mem_iff_forall_mem_spec]

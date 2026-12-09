@@ -37,6 +37,7 @@ theorem isTypeFourPoint_of_dist_pos_of_not_attained {T : S} {δ : ℝ} (hδ : 0 
     hc'
   exact absurd h1 (not_le.mpr h2)
 
+omit [IsUltrametricDist S] in
 theorem mem_baseFieldImage_sup_adjoin_of_mem_adjoin {T : S} {y : S} (hy : y ∈ IntermediateField.adjoin C {T}) :
     y ∈ (baseFieldImage p C S ⊔ IntermediateField.adjoin (algebraicClosure (ZMod p) S) {T}) := by
   set L := baseFieldImage p C S ⊔ IntermediateField.adjoin (algebraicClosure (ZMod p) S) {T}

@@ -49,7 +49,7 @@ lemma isBoundedOnPolydisc_map_of_isGaussPointOfBall (hWeightedBoundProperties : 
     have : (fun s => subst (splitSubst (K := K) (m := m) (e := e)) (groupLaw (K := K) (fun _ : Fin m ⊕ Fin e => false) s)) =
         (X : Fin m ⊕ Fin e → MvPowerSeries (Fin m ⊕ Fin e) K) := by
       funext s
-      simp only [groupLaw, Bool.false_eq_true, if_false, add_zero]
+      simp only [groupLaw, Bool.false_eq_true, ite_false, add_zero]
       rw [subst_add hc, subst_X hc, subst_X hc]
       rcases s with a | j <;> simp [splitSubst]
     rw [this, subst_self]; rfl

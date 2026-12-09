@@ -119,7 +119,7 @@ def valuationSubalgebra (w : SeminormPoint k K) (hw : w.R = ⊤) : Subalgebra k 
   mul_mem' {x y} hx hy := by
     change w.v (x * y) ≤ 1
     rw [w.mul x (mem_support_of_eq_top hw x) y (mem_support_of_eq_top hw y)]
-    exact mul_le_one₀ hx (w.nonneg y) hy
+    exact (mul_le_of_le_one_left (w.nonneg y) hx).trans hy
   add_mem' {x y} hx hy := (w.add x (mem_support_of_eq_top hw x) y (mem_support_of_eq_top hw y)).trans (max_le hx hy)
   algebraMap_mem' c := w.triv c
 
@@ -132,7 +132,7 @@ theorem mem_or_inv_mem_valuationSubalgebra {w : SeminormPoint k K} (hw : w.R = �
   have := toFun_mul_toFun_inv_of_support_eq_top hw hx
   change w.v x ≤ 1 ∨ w.v x⁻¹ ≤ 1
   by_contra h
-  push_neg at h
+  push Not at h
   nlinarith [h.1, h.2]
 
 theorem dominates_valuationSubalgebra {w : SeminormPoint k K} (hw : w.R = ⊤) {R : Subalgebra k K} (h : w.HasCenterOn R) : Dominates (valuationSubalgebra w hw) R := by

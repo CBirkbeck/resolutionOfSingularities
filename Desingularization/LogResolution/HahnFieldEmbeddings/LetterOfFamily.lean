@@ -36,7 +36,7 @@ theorem isometricExtensionComp_apply (L : IntermediateField k Ω) (g : Ω ≃ₐ
   have h : ∃ j : Ω ≃ₐ[k] Ω, (∀ z, ‖j z‖ = ‖z‖) ∧ ∀ f : L, j f = P f := ⟨j, hj, hjP⟩
   have hs := Classical.choose_spec h
   have e : isometricExtensionComp L g P f = (Classical.choose h) (g f) := by
-    rw [isometricExtensionComp, dif_pos h]; rfl
+    rw [isometricExtensionComp, dite_eq_left h]; rfl
   rw [e]
   exact eq_on_henselizationOver_of_eq_on L ((Classical.choose h : Ω ≃ₐ[k] Ω) : Ω →ₐ[k] Ω) (j : Ω →ₐ[k] Ω) hs.1 hj
     (fun z hz => by

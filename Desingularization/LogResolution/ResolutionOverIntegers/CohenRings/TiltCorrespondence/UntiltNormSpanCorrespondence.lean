@@ -53,6 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact Ideal.add_mem _ (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
     (Ideal.mul_mem_right _ _ (monomial_mem_span_of_corresponds V hc))
 
+omit [CharP O p] [PerfectRing O p] hp in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.PolynomialCorrespondence.coord_ne_zero_of_boundaryMonomialAt_ne_zero {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} {τ : S →+* O} (h : boundaryMonomialAt C τ ≠ 0) {i : Fin n}
     (hi : i ∈ C.xs) : τ (C.coord i) ≠ 0 := fun h0 => h (by
   unfold boundaryMonomialAt
@@ -64,7 +65,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     {τ₀ : Fin n → O} (hj : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift V C j τ₀) {i : Fin n} (hi : i ∈ C.xs) :
     untiltNorm V ξ (j (C.coord i)) = V.v (τ₀ i) := by
   have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceUltrametric.untiltNorm_logFactor_eq_coordinateNormAtCenter V hN hξ hj i
-  rwa [show C.logFactor i = C.coord i from if_pos hi, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceUltrametric.coordinateNormAtCenter, if_pos hi] at this
+  rwa [show C.logFactor i = C.coord i from ite_eq_left hi, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceUltrametric.coordinateNormAtCenter, ite_eq_left hi] at this
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.PolynomialCorrespondence.valuation_liftCoord_eq_of_corresponds (hN : UntiltNormIsValuation V) {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} {j : S →+* WittVector p O}
     {τ₀ : Fin n → O}

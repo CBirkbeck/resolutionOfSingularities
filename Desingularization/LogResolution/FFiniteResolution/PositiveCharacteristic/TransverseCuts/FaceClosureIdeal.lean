@@ -15,20 +15,20 @@ theorem exists_closureIdeal_eq_spanIn_face_of_trdeg [Desingularization.LogResolu
         Algebra.trdeg k K = (A.card + B.card : ℕ) + Algebra.trdeg k K' := by
   have hB := subalgebraSpec_properties k
   obtain ⟨hloc, -, -, hNoeth, hfr, -, hEssFiniteType⟩ := hB.pt hR
-  haveI : IsLocalRing R := hB.loc_iff.1 hloc
-  haveI : IsNoetherianRing R := hNoeth
+  have : IsLocalRing R := hB.loc_iff.1 hloc
+  have : IsNoetherianRing R := hNoeth
   have hKn : ∃ n : ℕ, Algebra.trdeg k K = n := by
-    haveI := hEssFiniteType
-    haveI := hfr
-    haveI : Algebra.EssFiniteType R K := Algebra.EssFiniteType.of_isLocalization K (nonZeroDivisors R)
-    haveI : Algebra.EssFiniteType k K := Algebra.EssFiniteType.comp k R K
+    have := hEssFiniteType
+    have := hfr
+    have : Algebra.EssFiniteType R K := Algebra.EssFiniteType.of_isLocalization K (nonZeroDivisors R)
+    have : Algebra.EssFiniteType k K := Algebra.EssFiniteType.comp k R K
     exact Desingularization.LogResolution.FFiniteRings.PDegree.exists_trdeg_eq_natCast
   obtain ⟨n, hn⟩ := hKn
   have hspan := span_range_parameterCoords_eq_maximalIdeal C hC
   have hdim := ringKrullDim_eq_numMonomials_add_numFreeParams hDP C hR
   set S := faceIndices A B with hS
   set p := Ideal.span (parameterCoords C hC '' (S : Set (Fin (C.r + C.c)))) with hpdef
-  haveI hp : p.IsPrime := isPrime_span_image hspan hdim S
+  have hp : p.IsPrime := isPrime_span_image hspan hdim S
   have hle : R ≤ localizationAt R p := fun x hx => Algebra.subset_adjoin (Or.inl hx)
   have hU : ∀ a : R, IsUnitIn (localizationAt R p) (a : K) ↔ a ∉ p := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.AffineChartLocalization.isUnitIn_localizationAt_iff hp
   refine ⟨localizationAt R p, ⟨p, hp, rfl⟩, ?_, ?_, ?_, ?_⟩
@@ -52,10 +52,10 @@ theorem exists_closureIdeal_eq_spanIn_face_of_trdeg [Desingularization.LogResolu
     simpa [parameterCoords, Fin.append_right] using h1
   · intro K' _ _ ρ hρ
     have hξpt : IsPoint (localizationAt R p) := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ValuativeCriterion.isPoint_localizationAt hR p
-    haveI : IsLocalRing (localizationAt R p) := hB.loc_iff.1 (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LocalSubalgebras.isLocalSubalgebra_localizationAt hp)
+    have : IsLocalRing (localizationAt R p) := hB.loc_iff.1 (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LocalSubalgebras.isLocalSubalgebra_localizationAt hp)
     obtain ⟨h, d, hdξ, htr, hsum⟩ := hDP K (localizationAt R p) n hξpt hn
-    letI : Algebra R (localizationAt R p) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-    haveI : IsLocalization.AtPrime (localizationAt R p) p := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LocalSubalgebras.isLocalization_atPrime_localizationAt hp hle
+    let : Algebra R (localizationAt R p) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+    have : IsLocalization.AtPrime (localizationAt R p) p := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LocalSubalgebras.isLocalization_atPrime_localizationAt hp hle
     have hh : ringKrullDim (localizationAt R p) = (S.card : ℕ) := by
       rw [IsLocalization.AtPrime.ringKrullDim_eq_height p (localizationAt R p), height_span_image_eq_card hspan hdim S]
       rfl

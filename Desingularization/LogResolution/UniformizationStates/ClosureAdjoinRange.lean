@@ -16,19 +16,25 @@ def closureAdjoinRange (K₀ : Subfield Ω) {e : ℕ} (s : Fin e → Ω) : Subfi
 
 variable {K₀ : Subfield Ω} {e : ℕ} {s : Fin e → Ω}
 
-theorem adjoinRange_le_closureAdjoinRange : adjoinRange K₀ s ≤ closureAdjoinRange K₀ s := fun x hx => subset_closure hx
+omit [IsUltrametricDist Ω] in
+theorem adjoinRange_le_closureAdjoinRange : adjoinRange K₀ s ≤ closureAdjoinRange K₀ s := fun _ hx => subset_closure hx
 
-theorem le_closureAdjoinRange : K₀ ≤ closureAdjoinRange K₀ s := fun x hx => adjoinRange_le_closureAdjoinRange (le_sup_left (a := K₀) hx)
+omit [IsUltrametricDist Ω] in
+theorem le_closureAdjoinRange : K₀ ≤ closureAdjoinRange K₀ s := fun _ hx => adjoinRange_le_closureAdjoinRange (le_sup_left (a := K₀) hx)
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mem_closureAdjoinRange (i : Fin e) : s i ∈ closureAdjoinRange K₀ s :=
   adjoinRange_le_closureAdjoinRange (le_sup_right (a := K₀) (Subfield.subset_closure ⟨i, rfl⟩))
 
+omit [IsUltrametricDist Ω] in
 theorem isClosed_closureAdjoinRange : IsClosed (closureAdjoinRange K₀ s : Set Ω) := isClosed_closure
 
+omit [IsUltrametricDist Ω] in
 theorem exists_one_lt_norm_mem_closureAdjoinRange (honto : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ K₀, ‖x‖ = r) : ∃ x ∈ closureAdjoinRange K₀ s, 1 < ‖x‖ := by
   obtain ⟨x, hx, h2⟩ := honto 2 (by norm_num)
   exact ⟨x, le_closureAdjoinRange hx, by rw [h2]; norm_num⟩
 
+omit [IsUltrametricDist Ω] in
 theorem exists_mem_adjoinRange_norm_sub_lt {x : Ω} (hx : x ∈ closureAdjoinRange K₀ s) {ε : ℝ} (hε : 0 < ε) : ∃ y ∈ adjoinRange K₀ s, ‖x - y‖ < ε := by
   obtain ⟨y, hy, hd⟩ := Metric.mem_closure_iff.1 hx ε hε
   exact ⟨y, hy, by rwa [← dist_eq_norm]⟩
@@ -37,6 +43,7 @@ variable (hG : ∀ G : MvPolynomial (Fin e) Ω, (∀ I, G.coeff I ∈ K₀) → 
   (hs1 : ∀ i, ‖s i‖ ≤ 1)
 
 include hG in
+omit [IsUltrametricDist Ω] in
 theorem norm_coeff_le_norm_aeval (a : MvPolynomial (Fin e) K₀) (I : Fin e →₀ ℕ) :
     ‖((a.coeff I : K₀) : Ω)‖ ≤ ‖MvPolynomial.aeval s a‖ := Desingularization.LogResolution.AlgClosedValuedFields.ApproximateSpan.norm_coeff_le_norm_aeval hG a I
 

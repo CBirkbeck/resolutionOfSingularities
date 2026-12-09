@@ -230,8 +230,8 @@ theorem isDomain_of_maximalIdeal_eq_bot (R : Type*) [CommRing R] [IsLocalRing R]
 
 theorem maximalIdeal_eq_bot_of_le_sq (R : Type*) [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] (h : maximalIdeal R ≤ maximalIdeal R ^ 2) : maximalIdeal R = ⊥ := by
-  refine Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal R) (maximalIdeal R)
-    (IsNoetherian.noetherian _) ?_ (IsLocalRing.maximalIdeal_le_jacobson ⊥)
+  refine Submodule.eq_bot_of_le_smul_of_le_jacobson (maximalIdeal R) (maximalIdeal R)
+    (IsNoetherian.noetherian _) ?_ (((IsLocalRing.maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot)
   show maximalIdeal R ≤ maximalIdeal R * maximalIdeal R
   rw [← pow_two]
   exact h
@@ -346,8 +346,8 @@ theorem isDomain_of_forall_spanFinrank_lt (R : Type u) [CommRing R]
       Ideal.exists_minimalPrimes_le (bot_le : (⊥ : Ideal R) ≤ Ideal.span ({x} : Set R))
     have hpp : p.IsPrime := isPrime_of_mem_minimalPrimes hp
     have hpbot : p = ⊥ := by
-      refine Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal R) p
-        (IsNoetherian.noetherian p) ?_ (IsLocalRing.maximalIdeal_le_jacobson ⊥)
+      refine Submodule.eq_bot_of_le_smul_of_le_jacobson (maximalIdeal R) p
+        (IsNoetherian.noetherian p) ?_ (((IsLocalRing.maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot)
       intro y hy
       obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton.mp (hple hy)
       have ha : a ∈ p := by

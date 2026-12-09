@@ -9,7 +9,7 @@ variable {k K K₁ K' : Type u} [Field k] [Field K] [Algebra k K] [Field K₁] [
 noncomputable def mapAlgHom (i : K →ₐ[k] K') (σ : Type) : MvPowerSeries σ K →ₐ[k] MvPowerSeries σ K' :=
   { MvPowerSeries.map (i : K →+* K') with
     commutes' := fun c => by
-      simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe]
+      simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_ofClass]
       rw [MvPowerSeries.algebraMap_apply, MvPowerSeries.algebraMap_apply, map_C]
       congr 1; exact i.commutes c }
 

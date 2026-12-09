@@ -59,7 +59,7 @@ theorem eq_decompose_of_sum_eq (ht : Transcendental K' T) (x : E) (ψ : ℤ → 
   intro m hm
   have := hG m
   rw [h0 m (Finset.mem_union_left _ hm)] at this
-  simp only [h, if_pos hm, map_zero, zero_mul, sub_eq_zero] at this
+  simp only [h, ite_eq_left hm, map_zero, zero_mul, sub_eq_zero] at this
   exact this
 
 variable {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm)
@@ -68,7 +68,7 @@ include hm
 theorem exists_decompose_not_mem {b : E} (hb : b ∉ mm) :
     ∃ j, (decompose (weightSubmodule (K' := K') T E) b j : E) ∉ mm := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   exact hb ((hm.hom.mem_iff).2 hc)
 
 theorem exists_mul_sub_one_mem_of_not_mem {x : E} {j : ℤ} (hx : x ∈ (weightSubmodule (K' := K') T E) j) (hxm : x ∉ mm) :

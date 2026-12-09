@@ -45,7 +45,7 @@ theorem isPBasis_and_coeffsIn_of_subset_closure (p : ℕ) [Fact p.Prime] [CharP 
     Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (logCoordinates e y W) ∧
     ∀ τ : K →ₐ[Desingularization.LogResolution.primeSubfield k] MvPowerSeries (Fin r ⊕ Fin c ⊕ Fin d) K, IsLogTaylorMap (k := k) e y W 1 τ →
       ∀ f ∈ A, CoeffsIn (A : Set K) (τ f) := by
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   set G : Set K := {f | ∃ a ∈ Q, f = ((∏ i, e i ^ a i : Kˣ) : K)} ∪ Set.range y ∪ Set.range W with hGdef
   have hgen' : ((A.toSubring : Subring K) : Set K) ⊆ Subring.closure ({x | ∃ a ∈ A.toSubring, x = a ^ p} ∪ G) := by
     intro x hx
@@ -85,7 +85,7 @@ universe u
 theorem logChartRingPBasisTaylorIntegral_of_frobeniusFinite (k : Type u) [Field k] [Desingularization.LogResolution.FrobeniusFinite k] (p : ℕ) [Fact p.Prime] [CharP k p] :
     LogChartRingPBasisTaylorIntegral k := by
   intro K _ _ π A r c d e Q y W a₀ hch
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have hq : ringExpChar K = p := ringExpChar.eq K p
   have hPA := hch.2.2.2.2.1.1
   have hG := hch.2.2.2.2.1.2
@@ -100,7 +100,7 @@ theorem logChartRingPBasisTaylorIntegral_of_frobeniusFinite (k : Type u) [Field 
 theorem logCoordPBasisTaylorIntegralOfFG_of_frobeniusFinite (k : Type u) [Field k] [Desingularization.LogResolution.FrobeniusFinite k] (p : ℕ) [Fact p.Prime] [CharP k p] :
     LogCoordPBasisTaylorIntegralOfFG k := by
   intro K _ _ π R hpt C
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have hq : ringExpChar K = p := ringExpChar.eq K p
   obtain ⟨A, hAfg, hAfrac, P, hP, rfl⟩ := hpt
   have hfin := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.PthPowerFiniteness.PthPowerSubring.finite_subringOfPowers_localizationAt p A hAfg P hP

@@ -90,8 +90,8 @@ theorem exists_away_isNormalAffineChart [IsNoetherianRing Λ] [FaithfulSMul Λ K
   obtain ⟨-, hAR, hloc⟩ := hBase.spec_iff.1 hR
   have hAN : A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A := fun x hx => Algebra.subset_adjoin (isIntegral_algebraMap (x := (⟨x, hx⟩ : A)))
   have hNR : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A ≤ R := Algebra.adjoin_le fun x hx => hn x (by
-    letI : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
-    haveI : IsScalarTower A R K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+    let : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
+    have : IsScalarTower A R K := IsScalarTower.of_algebraMap_eq fun _ => rfl
     exact IsIntegral.tower_top hx)
   have hb : ∀ τ ∈ T, ∃ b ∈ A, IsUnitIn R b ∧ b * τ ∈ A := fun τ hτ => by
     obtain ⟨a, ha, b, hb, hu, h⟩ := hloc τ (hNR (by
@@ -138,7 +138,7 @@ theorem toricChartCriterionOfFG_of_toricChartCriterion (hbb : Desingularization.
     (hC : ToricChartCriterion Λ) : ToricChartCriterionOfFG Λ := by
   intro p _ κ _ _ red ee m sb t ph hB K _ _ _ π A P _ Sg r c Q e α y hpu hA hF hSg hgen hQ hα hQA hyA hπR hαN hpR
     htR hΔ hU
-  haveI : IsNoetherianRing Λ := hB.noeth
+  have : IsNoetherianRing Λ := hB.noeth
   have hBase := chartAxioms_of_isNoetherianRing Λ
   have hNF : NormalizationFinite Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization.normalizationFinite_of_finiteNormalization Λ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ConsOneMulXNormalization.finiteNormalization_of_frobeniusLiftBase p κ Λ red ee m sb t ph hB)
   have hRA : localizationAt A P ∈ spec A := ⟨P, inferInstance, rfl⟩
@@ -148,12 +148,12 @@ theorem toricChartCriterionOfFG_of_toricChartCriterion (hbb : Desingularization.
     ⟨hAR g.2, fun h => hg (by rw [show g = 0 from Subtype.ext h]; exact P.zero_mem),
       Algebra.subset_adjoin (Or.inr ⟨g, hg, rfl⟩)⟩
   generalize hRdef : localizationAt A P = R at *
-  haveI : IsLocalRing R := hBase.loc_iff.1 hRl
-  haveI : IsNoetherianRing R := by
-    letI : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
-    haveI := hloc₁
-    haveI : Algebra.FiniteType Λ A := A.fg_iff_finiteType.1 hA
-    haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
+  have : IsLocalRing R := hBase.loc_iff.1 hRl
+  have : IsNoetherianRing R := by
+    let : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
+    have := hloc₁
+    have : Algebra.FiniteType Λ A := A.fg_iff_finiteType.1 hA
+    have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
     exact IsLocalization.isNoetherianRing P₁.primeCompl R inferInstance
   have hU' := fun ω => (hU ω).imp fun g hg => And.intro hg.1 (kaehlerD_union_range_eq_image_of_monomialParameterSet A Q e y hQA hyA _ ▸ hg.2)
   have hQR : ∀ q ∈ Q, unitMonomial e q ∈ R := fun q hq => hAR (hQA q hq)

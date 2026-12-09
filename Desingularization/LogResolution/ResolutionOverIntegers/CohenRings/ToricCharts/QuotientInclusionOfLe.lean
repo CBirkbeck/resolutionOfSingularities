@@ -22,10 +22,12 @@ noncomputable def quotientInclusionOfLe {S S' : Subalgebra Λ K} (hle : S ≤ S'
     rw [Ideal.span_le, Set.singleton_subset_iff]
     exact Ideal.mem_comap.mpr (Ideal.subset_span rfl))
 
+omit [FaithfulSMul Λ K] in
 theorem quotientInclusionOfLe_mk {S S' : Subalgebra Λ K} (hle : S ≤ S') {e : K} (he : e ∈ S) (x : S) :
     quotientInclusionOfLe hle he (Ideal.Quotient.mk _ x) = Ideal.Quotient.mk _ (Subalgebra.inclusion hle x) :=
   Ideal.quotientMap_mk
 
+omit [FaithfulSMul Λ K] in
 theorem exists_isUnit_mul_quotientInclusionOfLe_eq {A R : Subalgebra Λ K} (hloc : IsLocalizationOf A R) {s e : K} (hsR : away A s ≤ R) (he : e ∈ away A s)
     (a : R ⧸ Ideal.span {(⟨e, hsR he⟩ : R)}) :
     ∃ x y, IsUnit (quotientInclusionOfLe hsR he y) ∧ a * quotientInclusionOfLe hsR he y = quotientInclusionOfLe hsR he x := by
@@ -41,6 +43,7 @@ theorem exists_isUnit_mul_quotientInclusionOfLe_eq {A R : Subalgebra Λ K} (hloc
     rw [hx]
     field_simp [hbu.2.1]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_isUnit_mul_eq_zero_of_quotientInclusionOfLe_eq_zero {A R : Subalgebra Λ K} (hloc : IsLocalizationOf A R) {s e : K} (hsR : away A s ≤ R) (he : e ∈ away A s)
     (x : away A s ⧸ Ideal.span {(⟨e, he⟩ : away A s)}) (hx : quotientInclusionOfLe hsR he x = 0) :
     ∃ w, IsUnit (quotientInclusionOfLe hsR he w) ∧ w * x = 0 := by
@@ -64,6 +67,7 @@ noncomputable def unitMonomialHom {r : ℕ} (e : Fin r → Kˣ) (Q : AddSubmonoi
   map_one' := by apply Subtype.ext; simp [unitMonomial]
   map_mul' a b := by apply Subtype.ext; simp [unitMonomial, zpow_add, Finset.prod_mul_distrib]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_surjective_mvPolynomial_away_quotient {κ : Type u} [Field κ] {r : ℕ} (Q : AddSubmonoid (Fin r → ℤ)) (A : Subalgebra Λ K) (hA : A.FG)
     {s e : K} (he : e ∈ away A s) (red : Λ →+* κ)
     (fκ : κ →+* away A s ⧸ Ideal.span {(⟨e, he⟩ : away A s)}) (hfκ : ∀ a, fκ (red a) = algebraMap Λ _ a)

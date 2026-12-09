@@ -40,6 +40,7 @@ def normLtOneIdeal : Ideal R where
     rw [map_mul, untiltRingNorm_mul hCy hd]
     exact lt_of_le_of_lt (mul_le_of_le_one_left (by positivity) (untiltRingNorm_le_one hCy hd _)) ha
 
+omit [Algebra Λ (WittVector p O)] in
 theorem mem_normLtOneIdeal_iff (a : R) : a ∈ normLtOneIdeal hCy hd R e0 ↔ untiltRingNorm V ξ (e0 a) < 1 := Iff.rfl
 
 instance instIsPrimeNormLtOneIdeal : (normLtOneIdeal hCy hd R e0).IsPrime where
@@ -58,6 +59,7 @@ instance instIsPrimeNormLtOneIdeal : (normLtOneIdeal hCy hd R e0).IsPrime where
 
 variable [IsDomain (UntiltRing V ξ)] (hΛ : ∀ a : Λ, e0 (algebraMap Λ R a) = algebraMap Λ (UntiltRing V ξ) a)
 
+omit hCy in
 theorem untiltPointOfRingHom_support : (untiltPointOfRingHom R e0 hd hΛ).R = localizationAt R (untiltKernel R e0) := rfl
 
 end

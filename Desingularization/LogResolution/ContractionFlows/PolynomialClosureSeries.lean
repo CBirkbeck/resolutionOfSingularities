@@ -19,12 +19,14 @@ lemma norm_coeff_mul_pow_le_norm_eval₂ [IsAlgClosed P] (hι : ∀ x, ‖ι x�
   calc ‖W.coeff n‖ * ‖π‖ ^ n = ‖(W.comp (C π * X)).coeff n‖ := by rw [hc, norm_mul, norm_pow]
     _ ≤ _ := norm_coeff_le_gaussNorm _ n
 
+omit [IsUltrametricDist P] in
 lemma hasSum_coeff_mul_pow_eval (W : P[X]) (t : P) : HasSum (fun n => W.coeff n * t ^ n) (W.eval t) := by
   rw [eval_eq_sum_range]
   apply hasSum_sum_of_ne_finset_zero
   intro n hn
   rw [coeff_eq_zero_of_natDegree_lt (by simpa [Nat.lt_succ_iff] using hn), zero_mul]
 
+omit [IsUltrametricDist P] in
 lemma exists_seq_eval₂_approx_of_mem_polynomialClosure {t z : Q} (hz : z ∈ polynomialClosure ι t) :
     ∃ W : ℕ → P[X], ∀ k, ‖z - (W k).eval₂ ι t‖ < 1 / ((k : ℝ) + 1) := by
   choose W hW using fun k : ℕ => exists_norm_sub_eval₂_lt_of_mem_polynomialClosure ι hz (δ := 1 / ((k : ℝ) + 1)) (by positivity)

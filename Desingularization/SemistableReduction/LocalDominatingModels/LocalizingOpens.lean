@@ -10,11 +10,13 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 theorem log_sub_log_le_iff_le_exp_mul {α β t : ℝ} (ha : 0 < α) (hb : 0 < β) : Real.log α - Real.log β ≤ t ↔ α ≤ Real.exp t * β := by
   rw [sub_le_iff_le_add, Real.log_le_iff_le_exp ha, Real.exp_add, Real.exp_log hb]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_pos (L : LocalAlgebraInputs k) {A : LocalizedFrame k} {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     0 < A.idealNorm J w := by
   obtain ⟨R₀, C⟩ := exists_hasUniqueCenter L.resolutionHypotheses_of_logRegularChartProperties hw
   exact (C.exists_eq_idealNorm_and_pos_and_le L.resolutionHypotheses_of_logRegularChartProperties hJ).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_powIdeal (C : NormCalculus k) {A : LocalizedFrame k} {s a : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) (ha : A.F.IsAdmissibleIdeal A.space a) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h : A.ModelBoundsTaylorNorm s a w) (n : ℕ) : A.ModelBoundsTaylorNorm s (powIdeal a n) w := by
   have o := C.see.ops A s a a hs ha ha w hw
@@ -22,6 +24,7 @@ theorem modelBoundsTaylorNorm_powIdeal (C : NormCalculus k) {A : LocalizedFrame 
   · rw [powIdeal_zero]; exact o.2.2.2.1.2 (o.2.2.2.2.1 h)
   · exact (o.2.2.1 n hn).2 h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_powMulPowUniformizer (C : NormCalculus k) {A : LocalizedFrame k} {s a : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (ha : A.IsStable a) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h : A.ModelBoundsTaylorNorm s a w) (N U : ℕ) : A.ModelBoundsTaylorNorm s (powMulPowUniformizer A.F a N U) w := by
   have st := C.see.st A
@@ -35,9 +38,11 @@ def localizingOpen (A : LocalizedFrame k) (s₂ E a' b' : Desingularization.LogR
   {R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s₂ | pullback A.space b' R ⊆ Desingularization.LogRegularModels.pullback A.space a' R} ∪
     ({R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s₂ | IsLogRegular A.uniformizerIdeal R} ∩ {R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s₂ | IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space E) R})
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_tube_singleton_of_hasCenter {A : LocalizedFrame k} {w : A.Point} (hw : w ∈ A.F.tube A.space) {R} (c : w.HasCenter R) : w ∈ A.F.tube {R} :=
   ⟨hw.1, hw.2.1, R, rfl, c⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_mem_localizingOpen_isModelCenter (L : LocalAlgebraInputs k) (C : NormCalculus k) {A : LocalizedFrame k} {J a b I₀ s₁ : Desingularization.LogRegularModels.IdealSheaf k A.K} {x : ℝ} {N U U' : ℕ}
     (hJ : A.IsStable J) (ha : A.IsStable a) (hb : A.IsStable b) (h₀ : A.IsStable I₀) (h₁ : A.IsStable s₁) (hr : IsLogRefinement A.F I₀ s₁)
     (hst : ∀ w ∈ A.F.tube A.space, A.ModelBoundsTaylorNorm I₀ (mulIdeal (mulIdeal J (mulIdeal a b)) (addIdeal (powMulPowUniformizer A.F a N U') (powMulPowUniformizer A.F b N U))) w →

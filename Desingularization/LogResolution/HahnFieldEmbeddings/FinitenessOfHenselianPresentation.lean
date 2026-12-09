@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.AdditiveWords.GenericTupleMoves
 variable {k K E : Type*} [Field k] [Field K] [Algebra k K] [NormedField E] [IsUltrametricDist E]
   [Algebra k E] {v : AbsoluteValue K ℝ} {N : ℕ}
 
+omit [IsUltrametricDist E] in
 theorem norm_aut_or_symm_apply (T : Desingularization.AbsorbingWords.GaussFamily k E v N) (b : Bool) (y : E) :
     ‖(if b then T.Φ else T.Φ.symm) y‖ = ‖y‖ := by
   cases b

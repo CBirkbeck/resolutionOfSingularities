@@ -61,9 +61,9 @@ theorem exists_taylorMapSubst_eq_C_add_X_pow (hTr : TranscendenceBasisExchange k
     · exact map_zero _
   have hc : HasSubst c := hasSubst_of_constantCoeff_zero hc0
   have hcJ : ∀ j, c (J j) = φ j := by
-    intro j; simp only [hcdef, dif_pos (J j).2, Subtype.coe_eta, Equiv.symm_apply_apply]
+    intro j; simp only [hcdef, dite_eq_left (J j).2, Subtype.coe_eta, Equiv.symm_apply_apply]
   have hcI : ∀ i ∈ I, c i = 0 := by
-    intro i hi; simp only [hcdef, dif_neg (fun h : i ∈ Iᶜ => h hi)]
+    intro i hi; simp only [hcdef, dite_eq_right (fun h : i ∈ Iᶜ => h hi)]
   refine ⟨n, c, hc, r₀ ^ ((p ^ n : ℕ) : ℝ)⁻¹, Real.rpow_pos_of_pos hr₀ _, hc0, fun i => ?_, ?_⟩
   · simp only [hcdef]; split_ifs
     · exact isBoundedOnPolydisc_map_iterateFrobeniusEquiv_symm hWeightedBoundProperties A.w A.top p n hr₀.le (hνb _)

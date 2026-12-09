@@ -16,6 +16,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem residueImageRegularNormalOffBoundary : ResidueImageRegularNormalOffBoundary.{u} p := by
   intro K _ _ _ F hF m D hD hS O hO KH _ _ _ ρ hρ R hRX hR1 hRO
   have hb : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.specAxioms p
@@ -76,7 +77,7 @@ theorem residueImageRegularNormalOffBoundary : ResidueImageRegularNormalOffBound
     exact ⟨⟨x, hxR⟩, Subtype.ext (by rw [coe_residueMapOnSubring_apply])⟩
   have e : (R ⧸ Ideal.span {(⟨C.boundaryEquation i, hx i⟩ : R)}) ≃+* residueSubalgebra O ρ R :=
     (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hsurj)
-  have hRreg : IsRegularLocalRing R := isRegularLocalRing (maximalIdealGenerators C hx) (maximalIdealGenerators_mem_maximalIdeal C hC) (span_maximalIdealGenerators C hC) C.dim
+  have hRreg : IsRegularLocalRing R := isRegularLocalRing (maximalIdealGenerators C hx) (span_maximalIdealGenerators C hC) C.dim
   have hli := (linearIndependent_toCotangent (maximalIdealGenerators C hx) (maximalIdealGenerators_mem_maximalIdeal C hC) (span_maximalIdealGenerators C hC) C.dim).comp (fun _ : Unit => Sum.inl i)
     (fun a b _ => Subsingleton.elim a b)
   obtain ⟨_, hregQ⟩ := Desingularization.LogResolution.ExistenceOfResolution.SmoothIsRegular.exists_isRegularLocalRing_quotient_span_of_linearIndependent (fun _ : Unit => maximalIdealGenerators C hx (Sum.inl i)) (fun _ => maximalIdealGenerators_mem_maximalIdeal C hC _) hli

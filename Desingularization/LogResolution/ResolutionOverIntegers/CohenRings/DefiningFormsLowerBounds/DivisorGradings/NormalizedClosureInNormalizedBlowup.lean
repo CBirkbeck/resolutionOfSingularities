@@ -42,6 +42,7 @@ universe u
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ]
 variable {L M : Type u} [Field L] [Algebra Λ L] [FaithfulSMul Λ L] [Field M] [Algebra Λ M] [FaithfulSMul Λ M]
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.normalizedClosure_normalizedBlowup_subset {V : PointSpace Λ L} {J : IdealSheaf Λ L} {ξ : Subalgebra Λ L} {ρ : ξ →ₐ[Λ] M} (hV : IsNormalVariety V)
     (hJ : IsCoherentIdeal V J) (hξV : ξ ∈ V) (h1 : (1 : L) ∈ spanIn ξ (J ξ))
     (hker : ∀ x : ξ, ρ x = 0 ↔ ¬ IsUnitIn ξ (x : L)) :
@@ -134,7 +135,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hdξ : d ∈ ξ := hR1ξ (NormalAffineChart.le_of_mem_spec hR1B hd)
     have hudξ : IsUnitIn ξ (⟨d, hdξ⟩ : ξ) := NormalAffineChart.IsUnitIn.mono hR1ξ hud
     have hρd : IsUnitIn R' (ρ ⟨d, hdξ⟩) := isUnitIn_of_dominates hdomS (hρN ⟨d, hdξ⟩ hd) (hunit ⟨d, hdξ⟩ hud)
-    have hq : a = ⟨((⟨c, hcξ⟩ : ξ) : L) / ((⟨d, hdξ⟩ : ξ) : L), by simpa [← had] using a.2⟩ :=
+    have hq : a = ⟨((⟨c, hcξ⟩ : ξ) : L) / ((⟨d, hdξ⟩ : ξ) : L), by simp [← had]⟩ :=
       Subtype.ext (by simpa using had)
     rw [hq, apply_div hker ⟨c, hcξ⟩ ⟨d, hdξ⟩ hudξ, div_eq_mul_inv]
     exact mul_mem (hρN ⟨c, hcξ⟩ hc) hρd.2.2

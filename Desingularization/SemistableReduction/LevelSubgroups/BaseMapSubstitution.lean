@@ -66,7 +66,7 @@ lemma baseMap_eq_subst_levelSeries (m : Fin j) : baseMap Y.S hj m =
   rw [← e]
   exact fiberCoeff_taylorCompleted_eq_comp_taylor Y Fr hw hKj hOnly _ _ rfl
 
-omit hKj hw hOnly hΦ hηK in
+omit hKj hw hOnly hΦ hηK [Fact (Nat.Prime p)] [CharP P p] in
 lemma isBdd_embedding (h : Y.S.M) (hΦ : ∀ (h : Y.S.M) (x : Y.KKj), (x : P) = η h → Y.tayj x = Y.S.Φ h)
     (hηK : ∀ h : Y.S.M, η h ∈ Y.KKj) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Y.S.Φ h) := by
   rw [← hΦ h ⟨η h, hηK h⟩ rfl]; exact ⟨_, Y.tayj_le _⟩

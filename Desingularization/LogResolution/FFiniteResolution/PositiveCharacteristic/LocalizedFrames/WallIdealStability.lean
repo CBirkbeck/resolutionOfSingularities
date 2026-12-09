@@ -6,16 +6,19 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominates_of_mem_normalizedBlowup {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} {J : IdealSheaf k K} {R : Subalgebra k K}
     (h : R ∈ normalizedBlowup W J) : ∃ R₀ ∈ W, Dominates R R₀ := by
   obtain ⟨R₀, h0, -, -, -, -, -, -, hd⟩ := h
   exact ⟨R₀, h0, hd⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_pow {K : Type u} [Field K] [Algebra k K] (w : SeminormPoint k K) {x : K} (hx : x ∈ w.R) (n : ℕ) : w.v (x ^ n) = w.v x ^ n := by
   induction n with
   | zero => simpa using w.one
   | succ n ih => rw [pow_succ, w.mul _ (pow_mem hx n) _ hx, ih, pow_succ]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'} {u : SeminormPoint k K'}
     {w w' : SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' := by
   have e1 : w.R = w'.R := h.1.trans h'.1.symm
@@ -25,50 +28,63 @@ theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] 
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_pullbackIdeal (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) {J : IdealSheaf k A.K} (hJ : A.IsStable J) : B.IsStable (pullbackIdeal i A.space J) :=
   (Fm.cubeProperties A B i Unit _ _ hc).2.2.2.1 J hJ
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_of_isCubeOneVariable (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) : B.IsStable (principalIdeal μ) :=
   ((Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.1 ()).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_monomials_of_isCubeOneVariable (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) : ∀ R' ∈ B.space, μ ∈ monomials B.F.π R' :=
   ((Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.1 ()).2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_mulIdeal (C : OrderCalculus k) {F : LocalizedFrame k} {a b : IdealSheaf k F.K} (ha : F.IsStable a) (hb : F.IsStable b) : F.IsStable (mulIdeal a b) :=
   ((C.see.st F).2.2 a b ha hb).1
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_addIdeal (C : OrderCalculus k) {F : LocalizedFrame k} {a b : IdealSheaf k F.K} (ha : F.IsStable a) (hb : F.IsStable b) : F.IsStable (addIdeal a b) :=
   ((C.see.st F).2.2 a b ha hb).2.1
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_powIdeal (C : OrderCalculus k) {F : LocalizedFrame k} {a : IdealSheaf k F.K} (ha : F.IsStable a) (n : ℕ) : F.IsStable (powIdeal a n) :=
   ((C.see.st F).2.2 a a ha ha).2.2 n
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_pow_of_isCubeOneVariable (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) (M : ℕ) : B.IsStable (principalIdeal (μ ^ M)) := by
   rw [principalIdeal_pow]; exact isStable_powIdeal C (isStable_principalIdeal_of_isCubeOneVariable Fm hc) M
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_wallIdeal (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) (M : ℕ) {a b : IdealSheaf k A.K} (ha : A.IsStable a)
     (hb : A.IsStable b) : B.IsStable (wallIdeal i A.space μ M a b) :=
   isStable_addIdeal C (isStable_mulIdeal C (isStable_principalIdeal_pow_of_isCubeOneVariable C Fm hc M) (isStable_pullbackIdeal Fm hc hb)) (isStable_pullbackIdeal Fm hc ha)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_pullbackIdeal (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) {u : B.Point} {w : A.Point} (hu : u ∈ B.F.tube B.space)
     (hr : IsRestriction i u w) {J : IdealSheaf k A.K} (hJ : IsCoherentIdeal A.space J) : B.idealNorm (pullbackIdeal i A.space J) u = A.idealNorm J w := by
   obtain ⟨w', -, hr', -, hn, -⟩ := (Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.2.1 u hu
   obtain rfl := isRestriction_unique hr hr'
   exact hn J hJ
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAtCenter_principalIdeal {F : LocalizedFrame k} {s : IdealSheaf k F.K} {u : F.Point} {R : Subalgebra k F.K} (h : IsCenterOnBlowup F.F s u R) (f : F.K) :
     IsPrincipalAtCenter F.F s (principalIdeal f) u := by
   obtain ⟨R₀, h0, hd⟩ := exists_dominates_of_mem_normalizedBlowup h.1
   exact ⟨R, h, f, pullback_principalIdeal h0 hd f⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_principalIdeal (C : OrderCalculus k) {F : LocalizedFrame k} {s : IdealSheaf k F.K} (hs : F.IsStable s) {f : F.K} (hf : F.IsStable (principalIdeal f)) {u : F.Point}
     (hu : u ∈ F.F.tube F.space) (hg : IsLogRegularAtCenter F.F s u) : F.IsDominatedAt s (principalIdeal f) u := by
   obtain ⟨R, hR, -⟩ := id hg
   exact C.cn.pr_see F.pp hs.1 hf.1 hu hg (isPrincipalAtCenter_principalIdeal hR f)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_principalIdeal_pow_of_isCubeOneVariable (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) {M : ℕ} (hM : 0 < M) {s : IdealSheaf k B.K}
     (hs : B.IsStable s) {u : B.Point} (hu : u ∈ B.F.tube B.space) (hg : IsLogRegularAtCenter B.F s u) : B.IsDominatedAt s (principalIdeal (μ ^ M)) u := by
   rw [principalIdeal_pow]
   exact ((C.see.ops B s _ _ hs.1 (isStable_principalIdeal_of_isCubeOneVariable Fm hc).1 (isStable_principalIdeal_of_isCubeOneVariable Fm hc).1 u hu).2.2.1 M hM).2 (isDominatedAt_principalIdeal C hs (isStable_principalIdeal_of_isCubeOneVariable Fm hc) hu hg)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_wallIdeal_of_isDominatedAt_pullbackIdeal (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) {M : ℕ} (hM : 0 < M) {a b : IdealSheaf k A.K}
     (ha : A.IsStable a) (hb : A.IsStable b) {s : IdealSheaf k B.K} (hs : B.IsStable s) {u : B.Point} (hu : u ∈ B.F.tube B.space)
     (h1 : B.IsDominatedAt s (pullbackIdeal i A.space a) u) (h2 : B.IsDominatedAt s (pullbackIdeal i A.space b) u) :

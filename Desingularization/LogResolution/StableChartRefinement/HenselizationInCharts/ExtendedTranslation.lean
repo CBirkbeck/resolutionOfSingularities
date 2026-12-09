@@ -8,19 +8,22 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] [Fact (ringExpChar Ω).Prime]
 variable {L : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} {r : Fin m → ℝ≥0}
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] in
 theorem isNormNonincreasingOnDisc_iff {K : IntermediateField k Ω} (A : PowerSeriesFlow K) (t : ℝ≥0) :
     A.IsNormNonincreasingOnDisc t ↔ ∀ f e, ‖expansionCoeff A.τ e f‖ * (t : ℝ) ^ e ≤ ‖(f : Ω)‖ := by
   unfold PowerSeriesFlow.IsNormNonincreasingOnDisc PowerSeriesFlow.coeff
-  simp only [← NNReal.coe_le_coe, NNReal.coe_mul, NNReal.coe_pow, coe_nnnorm]
+  simp only [← NNReal.coe_le_coe, NNReal.coe_mul, NNReal.coe_pow, coe_nnNorm]
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] in
 theorem isTightAt_iff {K : IntermediateField k Ω} (A : PowerSeriesFlow K) (t : ℝ≥0) :
     A.IsTightAt t ↔ ∃ (f : K) (e : ℕ), 0 < e ∧ (f : Ω) ≠ 0 ∧ ‖expansionCoeff A.τ e f‖ * (t : ℝ) ^ e = ‖(f : Ω)‖ := by
   unfold PowerSeriesFlow.IsTightAt PowerSeriesFlow.coeff
-  simp only [← NNReal.coe_inj, NNReal.coe_mul, NNReal.coe_pow, coe_nnnorm]
+  simp only [← NNReal.coe_inj, NNReal.coe_mul, NNReal.coe_pow, coe_nnNorm]
 
 section
 variable (A : PowerSeriesFlow L) (hr : ∀ i, 0 < r i) (hG : IsGaussPoint (normValuation Ω) L.val b r)
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] in
 theorem norm_expansionCoeff_evalFamily_mul_pow_le {t : ℝ≥0} (hfix : A.IsNormNonincreasingOnDisc t) (p : MvPolynomial (Fin m) L) (e : ℕ) :
     ‖expansionCoeff (extendedTaylorAlgHom A.τ hr hG A.τ0) e (evalFamily b p)‖ * (t : ℝ) ^ e ≤ ‖((evalFamily b p : adjoinFamily L b) : Ω)‖ := by
   rw [expansionCoeff_extendedTaylorAlgHom_evalFamily]
@@ -32,6 +35,7 @@ theorem norm_expansionCoeff_evalFamily_mul_pow_le {t : ℝ≥0} (hfix : A.IsNorm
         mul_le_mul_of_nonneg_right ((isNormNonincreasingOnDisc_iff A t).1 hfix _ _) (by positivity)
     _ ≤ _ := norm_coeff_mul_le_norm_evalFamily hG p d
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] in
 theorem norm_expansionCoeff_evalFamily_mul_pow_lt {t : ℝ≥0} (hfix : A.IsNormNonincreasingOnDisc t) (hnt : ¬ A.IsTightAt t) (p : MvPolynomial (Fin m) L) (hp : evalFamily b p ≠ 0)
     (e : ℕ) (he : 0 < e) :
     ‖expansionCoeff (extendedTaylorAlgHom A.τ hr hG A.τ0) e (evalFamily b p)‖ * (t : ℝ) ^ e < ‖((evalFamily b p : adjoinFamily L b) : Ω)‖ := by
@@ -50,6 +54,7 @@ theorem norm_expansionCoeff_evalFamily_mul_pow_lt {t : ℝ≥0} (hfix : A.IsNorm
     _ < ‖((p.coeff d : L) : Ω)‖ * ((∏ i, r i ^ d i : ℝ≥0) : ℝ) := mul_lt_mul_of_pos_right hlt hrp
     _ ≤ _ := norm_coeff_mul_le_norm_evalFamily hG p d
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] in
 theorem norm_expansionCoeff_mul_pow_le_of_isNormNonincreasingOnDisc {t : ℝ≥0} (hfix : A.IsNormNonincreasingOnDisc t) (x : adjoinFamily L b) (e : ℕ) :
     ‖expansionCoeff (extendedTaylorAlgHom A.τ hr hG A.τ0) e x‖ * (t : ℝ) ^ e ≤ ‖(x : Ω)‖ := by
   obtain ⟨p, q, hq, rfl⟩ := exists_eq_evalFamily_div x
@@ -59,6 +64,7 @@ theorem norm_expansionCoeff_mul_pow_le_of_isNormNonincreasingOnDisc {t : ℝ≥0
   refine h.trans (le_of_eq ?_)
   push_cast; rw [norm_mul, norm_inv]
 
+omit [Fact (Nat.Prime (ringExpChar Ω))] in
 theorem norm_expansionCoeff_mul_pow_lt_of_not_isTightAt {t : ℝ≥0} (hfix : A.IsNormNonincreasingOnDisc t) (hnt : ¬ A.IsTightAt t) (x : adjoinFamily L b) (hx : x ≠ 0) (e : ℕ) (he : 0 < e) :
     ‖expansionCoeff (extendedTaylorAlgHom A.τ hr hG A.τ0) e x‖ * (t : ℝ) ^ e < ‖(x : Ω)‖ := by
   obtain ⟨p, q, hq, rfl⟩ := exists_eq_evalFamily_div x
@@ -91,7 +97,7 @@ theorem extendedTranslation_isNormNonincreasingOnDisc_iff (t : ℝ≥0) : (exten
 theorem extendedTranslation_radius : (extendedTranslation A hr hG hr1).radius = A.radius := by
   unfold PowerSeriesFlow.radius
   have : {t | t ≤ 1 ∧ (extendedTranslation A hr hG hr1).IsNormNonincreasingOnDisc t} = {t | t ≤ 1 ∧ A.IsNormNonincreasingOnDisc t} := by
-    ext t; simp only [Set.mem_setOf_eq, extendedTranslation_isNormNonincreasingOnDisc_iff]
+    ext t; simp only [Set.mem_ofPred_eq, extendedTranslation_isNormNonincreasingOnDisc_iff]
   rw [this]; rfl
 
 theorem extendedTranslation_isTightAt_iff (t : ℝ≥0) (hfix : A.IsNormNonincreasingOnDisc t) : (extendedTranslation A hr hG hr1).IsTightAt t ↔ A.IsTightAt t := by

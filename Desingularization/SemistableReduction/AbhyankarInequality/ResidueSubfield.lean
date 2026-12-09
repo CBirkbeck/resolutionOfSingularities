@@ -18,7 +18,7 @@ noncomputable def residue (hw : IsTrivialOnBase k Ω w) (a : Ω) : ResidueField 
 section
 variable (hw : IsTrivialOnBase k Ω w)
 
-theorem residue_of_le_one {a : Ω} (h : w a ≤ 1) : residue hw a = Desingularization.SemistableReduction.ImmediateExtensions.ValuationSubalgebraRanks.residue hw ⟨a, h⟩ := dif_pos h
+theorem residue_of_le_one {a : Ω} (h : w a ≤ 1) : residue hw a = Desingularization.SemistableReduction.ImmediateExtensions.ValuationSubalgebraRanks.residue hw ⟨a, h⟩ := dite_eq_left h
 
 include hw in
 theorem valuation_algebraMap_le_one (c : k) : w (algebraMap k Ω c) ≤ 1 := by

@@ -60,7 +60,7 @@ lemma eval₂_matrixLinearSubstitution (γ : Matrix (Fin m) (Fin m) (Polynomial 
   have key : ((Polynomial.eval₂RingHom (eval₂Hom ε v) s).comp (matrixLinearSubstitution γ).toRingHom :
       MvPolynomial (Fin m) κ →+* S) = eval₂Hom ε (fun i => ∑ l, (γ i l).eval₂ ε s * v l) := by
     apply MvPolynomial.ringHom_ext
-    · intro c; simp [matrixLinearSubstitution_C]
+    · intro c; simp
     · intro a
       simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, matrixLinearSubstitution_X,
         Polynomial.coe_eval₂RingHom, coe_eval₂Hom, eval₂_X]
@@ -128,7 +128,7 @@ lemma ActionLiftHypotheses.exists_lift_residue_eq_eval (z : CC →+* P) (hle : �
   | add p q hp hq =>
     obtain ⟨c, hc, hcz⟩ := hp
     obtain ⟨d, hd, hdz⟩ := hq
-    refine ⟨c + d, by push_cast; rw [map_add]; exact hc.add H.hI hd, ?_⟩
+    refine ⟨c + d, by push_cast; rw [map_add]; exact hc.add hd, ?_⟩
     rw [map_add, residue_add ((hle c).trans hc.1) ((hle d).trans hd.1), hcz, hdz, eval₂_add]
   | mul_X p i hp =>
     obtain ⟨c, hc, hcz⟩ := hp

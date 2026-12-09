@@ -32,12 +32,13 @@ variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescen
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.isNormalVariety_liesOver_of_isTowerLevel (hV : VarietyProperties k) (hMo : ModelProperties k) {I : IdealSheaf k (T.Kf i)} {Vb W : PointSpace k D.K₂}
     (h : RadiusTorsorTower.IsTowerLevel D V tb I Vb W) (hne : W.Nonempty) :
     IsNormalVariety W ∧ ToricExtension.LiesOver W D.X2.F.X ∧ D.X2.F.G.IsCoveredByHomogeneousCharts W := by
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
-  haveI : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
   obtain ⟨⟨Wm, hWm, hVW⟩, -, hinv, -⟩ := h.2.1
   have hvo := isNormalVariety_of_isOpenSubspace hV hMo hWm hVW hne
   exact ⟨hvo.1, hvo.2, hinv⟩
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.nonempty_of_mem_points {j : ℕ} {F : EquivariantBoundaryVariety k D.K₂ j} {A : PointSpace k D.K₂} {P : UntiltPoint V k D.K₂ tb}
     (h : P ∈ boundaryPoints (Vp := V) (t := tb) F A) : A.Nonempty := by
   obtain ⟨⟨-, -, ⟨R, hR, -⟩, -⟩, -⟩ := h
@@ -52,8 +53,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (h0 : IsConstOnUnitBall D.X2.F (W 0) (W 0) (pullback (W 0) (RadiusTorsorTower.pullToTorsor D I)) P) :
     ∀ j ≤ L, IsConstOnUnitBall D.X2.F (W j) (W j) (pullback (W 0) (RadiusTorsorTower.pullToTorsor D I)) P ∧
       ∀ Q, InUnitBall (frameBoundaryIdeal D.X2.F) (W j) P Q ↔ InUnitBall (frameBoundaryIdeal D.X2.F) (W 0) P Q := by
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
-  haveI : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
   have hv : ∀ j ≤ L, IsNormalVariety (W j) ∧ ToricExtension.LiesOver (W j) D.X2.F.X ∧ D.X2.F.G.IsCoveredByHomogeneousCharts (W j) :=
     fun j hj => isNormalVariety_liesOver_of_isTowerLevel D V hV hMo (hOK j hj) (nonempty_of_mem_points D V (hP j hj))
   have hv0 := hv 0 (Nat.zero_le _)

@@ -98,8 +98,7 @@ theorem includeRight_mem_maximalIdealPowMap (hP : (maximalIdeal R).comap (algebr
 theorem exists_sub_algebraMap_mem_maximalIdealPowMap [IsNoetherianRing A] (hP : (maximalIdeal R).comap (algebraMap A R) = P) (n : ℕ)
     (t : R ⊗[A] CohenStructureAndGRings.LocalCompletion (Localization.AtPrime P)) :
     ∃ r : R, t - algebraMap R _ r ∈ LocalCompletionIdentification.maximalIdealPowMap R (R ⊗[A] CohenStructureAndGRings.LocalCompletion (Localization.AtPrime P)) n := by
-  induction t using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
+  induction t using TensorProduct.inductionOn with
   | tmul a x =>
     obtain ⟨u, hu⟩ := exists_localization_sub_mem_map_pow P n x
     refine ⟨a * localizationAtPrimeToLocal P hP u, ?_⟩

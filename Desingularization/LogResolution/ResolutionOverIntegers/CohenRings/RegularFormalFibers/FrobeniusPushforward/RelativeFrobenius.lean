@@ -43,6 +43,7 @@ variable (p A C)
 abbrev IsFrobeniusPushout : Prop := IsPushout (CommRingCat.ofHom (frobenius A p)) (CommRingCat.ofHom (algebraMap A C))
   (CommRingCat.ofHom (algebraMap A C)) (CommRingCat.ofHom (frobenius C p))
 
+omit [CharP C p] in
 theorem isPushout_frobenius_tensorProduct : IsPushout (CommRingCat.ofHom (frobenius A p)) (CommRingCat.ofHom (algebraMap A C))
     (CommRingCat.ofHom (S := C ⊗[A] FrobeniusPushforward p A) (Algebra.TensorProduct.includeRight.toRingHom.comp (equivFrobeniusPushforward p A).toRingHom))
     (CommRingCat.ofHom (S := C ⊗[A] FrobeniusPushforward p A) Algebra.TensorProduct.includeLeftRingHom) :=
@@ -99,7 +100,7 @@ theorem isPBasis_algebraMap_of_isFrobeniusPushout (h : IsFrobeniusPushout p A C)
 
 theorem isFrobeniusPushout_tensorProduct (h : IsFrobeniusPushout p A C) (K : Type u) [CommRing K] [CharP K p] [Algebra A K] [CharP (C ⊗[A] K) p] :
     letI := Algebra.TensorProduct.rightAlgebra (R := A) (A := C) (B := K); IsFrobeniusPushout p K (C ⊗[A] K) := by
-  letI := Algebra.TensorProduct.rightAlgebra (R := A) (A := C) (B := K)
+  let := Algebra.TensorProduct.rightAlgebra (R := A) (A := C) (B := K)
   have s := (CommRingCat.isPushout_tensorProduct A C K).flip
   have big := h.paste_horiz s
   have e1 : CommRingCat.ofHom (frobenius A p) ≫ CommRingCat.ofHom (algebraMap A K) =

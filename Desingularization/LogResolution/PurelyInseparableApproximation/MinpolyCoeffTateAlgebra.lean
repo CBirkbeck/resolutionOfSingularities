@@ -16,12 +16,12 @@ theorem memTateAlgebra_one_minpoly_coeff (hP3 : FiberSystems.ApproxByPolynomials
     (hctl : ∀ y ∈ A, ∃ c : Fin s → H, (∀ i, MemTateAlgebra P w ‖y‖ (c i)) ∧ y = ∑ i, c i * b i)
     {y : H} (hyA : y ∈ A) (hy1 : ‖y‖ ≤ 1) (i : ℕ) :
     MemTateAlgebra P w 1 (((minpoly Pc y).coeff i : Pc) : H) := by
-  letI := algebraTateUnitBall P w Pc
-  haveI := isScalarTower_tateUnitBallInClosure P w Pc
+  let := algebraTateUnitBall P w Pc
+  have := isScalarTower_tateUnitBallInClosure P w Pc
   let Ao : Subalgebra (tateUnitBallInClosure P w Pc) H :=
     { carrier := {x | x ∈ A ∧ ‖x‖ ≤ 1}
       mul_mem' := fun ha hb => ⟨A.mul_mem ha.1 hb.1, by
-        rw [norm_mul]; exact mul_le_one₀ ha.2 (norm_nonneg _) hb.2⟩
+        rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha.2).trans hb.2⟩
       add_mem' := fun ha hb => ⟨A.add_mem ha.1 hb.1,
         (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ha.2 hb.2)⟩
       algebraMap_mem' := fun r => ⟨mem_subring_of_mem_tateAlgebra hP hG hTA r.2.1, r.2.2⟩ }

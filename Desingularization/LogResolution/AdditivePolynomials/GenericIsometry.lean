@@ -79,6 +79,7 @@ noncomputable def fractionSubfield : Subfield P where
     · exact ⟨0, 1, by rw [map_one]; exact one_ne_zero, by rw [ha, zero_div, _root_.inv_zero, map_zero, zero_div]⟩
     · exact ⟨b, a, ha, by rw [inv_div]⟩
 
+omit [CompleteSpace P] in
 lemma div_monoidAlgebraLiftOf_eq_of_div_eq (Q : M →+* P) (hiso : ∀ c, ‖S.monoidAlgebraLiftOf Q c‖ = ‖S.monoidAlgebraLift c‖) {a b a' b' : MonoidAlgebra S.K' M}
     (hb : S.monoidAlgebraLift b ≠ 0) (hb' : S.monoidAlgebraLift b' ≠ 0) (h : S.monoidAlgebraLift a / S.monoidAlgebraLift b = S.monoidAlgebraLift a' / S.monoidAlgebraLift b') :
     S.monoidAlgebraLiftOf Q a / S.monoidAlgebraLiftOf Q b = S.monoidAlgebraLiftOf Q a' / S.monoidAlgebraLiftOf Q b' := by
@@ -96,6 +97,7 @@ noncomputable def extendFun (Q : M →+* P) (x : S.fractionSubfield) : P :=
   S.monoidAlgebraLiftOf Q (x.2 : ∃ a b : MonoidAlgebra S.K' M, S.monoidAlgebraLift b ≠ 0 ∧ (x : P) = S.monoidAlgebraLift a / S.monoidAlgebraLift b).choose /
     S.monoidAlgebraLiftOf Q (x.2 : ∃ a b : MonoidAlgebra S.K' M, S.monoidAlgebraLift b ≠ 0 ∧ (x : P) = S.monoidAlgebraLift a / S.monoidAlgebraLift b).choose_spec.choose
 
+omit [CompleteSpace P] in
 lemma extendFun_eq_div (Q : M →+* P) (hiso : ∀ c, ‖S.monoidAlgebraLiftOf Q c‖ = ‖S.monoidAlgebraLift c‖) (x : S.fractionSubfield) (a b : MonoidAlgebra S.K' M)
     (hb : S.monoidAlgebraLift b ≠ 0) (hx : (x : P) = S.monoidAlgebraLift a / S.monoidAlgebraLift b) : S.extendFun Q x = S.monoidAlgebraLiftOf Q a / S.monoidAlgebraLiftOf Q b := by
   have hs := (x.2 : ∃ a b : MonoidAlgebra S.K' M, S.monoidAlgebraLift b ≠ 0 ∧ (x : P) = S.monoidAlgebraLift a / S.monoidAlgebraLift b).choose_spec.choose_spec
@@ -124,10 +126,12 @@ noncomputable def extendRingHom (Q : M →+* P) (hiso : ∀ c, ‖S.monoidAlgebr
         (by rw [Subfield.coe_add, hx, hy, map_add, map_mul, map_mul, map_mul]; field_simp)]
     rw [map_add, map_mul, map_mul, map_mul]; field_simp
 
+omit [CompleteSpace P] in
 lemma extendRingHom_apply (Q : M →+* P) (hiso : ∀ c, ‖S.monoidAlgebraLiftOf Q c‖ = ‖S.monoidAlgebraLift c‖) (x : S.fractionSubfield) (a b : MonoidAlgebra S.K' M)
     (hb : S.monoidAlgebraLift b ≠ 0) (hx : (x : P) = S.monoidAlgebraLift a / S.monoidAlgebraLift b) : S.extendRingHom Q hiso x = S.monoidAlgebraLiftOf Q a / S.monoidAlgebraLiftOf Q b :=
   S.extendFun_eq_div Q hiso x a b hb hx
 
+omit [CompleteSpace P] in
 lemma monoidAlgebraLift_mem_smallField (c : MonoidAlgebra S.K' M) : S.monoidAlgebraLift c ∈ S.N := by
   rw [monoidAlgebraLift_apply, Finsupp.sum]
   exact S.N.sum_mem fun a _ => S.N.mul_mem (S.K'_N (c.coeff a).2) (S.ηN _)

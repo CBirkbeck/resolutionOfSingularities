@@ -9,6 +9,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_centers_of_isCube (hV : VarietyProperties k) (hN : NormalizedBlowupProperties k) (hCubeBlowupLiesOver : CubeBlowupLiesOver k) (hQF : CubePointRestriction k) (hQP : CubePullbackIdeals k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N)
     {s : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) {u : GlobalPresentations.SeminormPoint k B.K} (hu : u ∈ B.F.tube B.space) {w : GlobalPresentations.SeminormPoint k A.K}
@@ -44,6 +45,7 @@ def TaylorCoeffWeightedBound {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F :
     (τ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin L.r ⊕ Fin L.c ⊕ Fin L.d) K), (∀ f, constantCoeff (τ f) = f) → IsLogTaylorTranslation L 1 τ →
     ∀ f ∈ pullback F.X J R, ∀ d, w.v (coeff d (τ f)) * φ (Finsupp.degree d) ≤ M
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem taylorCoeffWeightedBound_pullbackIdeal (hV : VarietyProperties k) (hN : NormalizedBlowupProperties k) (hCubeBlowupLiesOver : CubeBlowupLiesOver k) (hQF : CubePointRestriction k) (hQP : CubePullbackIdeals k) (hCubeTaylorMapsSubstitution : CubeTaylorMapsSubstitution k)
     (hT : LogCharts.TaylorMapExistsUniqueAtPoint k) (hBallTranslationProperties : BallTranslationProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N)
@@ -64,6 +66,7 @@ theorem taylorCoeffWeightedBound_pullbackIdeal (hV : VarietyProperties k) (hN : 
   rw [hJ'] at hf'
   exact extension_weightedTaylorCoeff_le_of_le hBallTranslationProperties i hr hR'.2 hyR τ τ' hk hk' c hcc hsub hPy hφ hφ0 hM (h y hy L τ h0 h1) f' hf' d'
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem taylorCoeffWeightedBound_of_pullbackIdeal (hV : VarietyProperties k) (hN : NormalizedBlowupProperties k) (hCubeBlowupLiesOver : CubeBlowupLiesOver k) (hQF : CubePointRestriction k) (hQP : CubePullbackIdeals k) (hCubeTaylorMapsSubstitution : CubeTaylorMapsSubstitution k) (hCubeTubeGoodOfGood : CubeTubeGoodOfGood k)
     (hT : LogCharts.TaylorMapExistsUniqueAtPoint k) (hBallTranslationProperties : BallTranslationProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N)

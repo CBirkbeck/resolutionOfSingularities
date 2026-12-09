@@ -10,10 +10,12 @@ variable {O : Type*} [CommRing O] (p : ℕ) [hp : Fact p.Prime] [CharP O p]
   {σ : Type*} [Fintype σ] [DecidableEq σ]
   (v : Derivation O (MvPowerSeries σ O) (MvPowerSeries σ O)) (i : σ)
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma subst_zero_of_hasSubst {a : σ → MvPowerSeries σ O} (ha : HasSubst a) :
     subst a (0 : MvPowerSeries σ O) = 0 := by
   rw [← substAlgHom_apply ha, map_zero]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma exists_eq_add_mul_of_map_eq_one (h : MvPowerSeries σ O) (hh : v h = 1) (hnil : ∀ f, (⇑v)^[p] f = 0)
     (f : MvPowerSeries σ O) : ∃ w R : MvPowerSeries σ O, v w = 0 ∧ f = w + h * R := by
   obtain ⟨c, hc, hcf⟩ := exists_eq_sum_range_mul_pow_of_iterate_eq_zero v p h hh p le_rfl f (hnil f)
@@ -57,13 +59,13 @@ theorem exists_kernel_eq_range_subst_of_iterate_eq_zero (hnil : ∀ f, (⇑v)^[p
   have hT : ∀ k, HasOrderGE 2 (T k - X k) := by
     intro k
     by_cases hk : k = i
-    · simp only [T, if_pos hk]
+    · simp only [T, ite_eq_left hk]
       rw [hk]
       have e : c i • h - X i = X i * (C (c i) * q - 1) := by rw [hh_def, smul_eq_C_mul]; ring
       rw [e]
       refine hasOrderGE_mul (hasOrderGE_X i) ((hasOrderGE_one_iff _).mpr ?_)
       rw [map_sub, map_mul, constantCoeff_C, map_one, ← hlam, mul_comm, hlam1, sub_self]
-    · simp only [T, if_neg hk]
+    · simp only [T, ite_eq_right hk]
       have e : w k + c k • h - X k = h * (C (c k) - R k) := by
         rw [hwR k, smul_eq_C_mul]; ring
       rw [e]
@@ -85,37 +87,37 @@ theorem exists_kernel_eq_range_subst_of_iterate_eq_zero (hnil : ∀ f, (⇑v)^[p
   have hLL' : ∀ k, subst L' (L k) = X k := by
     intro k
     by_cases hk : k = i
-    · simp only [L, if_pos hk]
+    · simp only [L, ite_eq_left hk]
       rw [subst_smul hsL', subst_X hsL']
-      simp only [L', if_pos rfl]
+      simp only [L', ite_eq_left rfl]
       rw [smul_smul, hlam1, one_smul, hk]
-    · simp only [L, if_neg hk]
+    · simp only [L, ite_eq_right hk]
       rw [subst_sub hsL', subst_smul hsL', subst_X hsL', subst_X hsL']
-      simp only [L', if_neg hk, if_pos rfl]
+      simp only [L', ite_eq_right hk, ite_eq_left rfl]
       rw [smul_smul, mul_assoc, hlam1, mul_one]; abel
   have hL'L : ∀ k, subst L (L' k) = X k := by
     intro k
     by_cases hk : k = i
-    · simp only [L', if_pos hk]
+    · simp only [L', ite_eq_left hk]
       rw [subst_smul hsL, subst_X hsL]
-      simp only [L, if_pos rfl]
+      simp only [L, ite_eq_left rfl]
       rw [smul_smul, mul_comm, hlam1, one_smul, hk]
-    · simp only [L', if_neg hk]
+    · simp only [L', ite_eq_right hk]
       rw [subst_add hsL, subst_smul hsL, subst_X hsL, subst_X hsL]
-      simp only [L, if_neg hk, if_pos rfl]
+      simp only [L, ite_eq_right hk, ite_eq_left rfl]
       rw [smul_smul]; abel
   have hLbij := bijective_subst_of_subst_eq_X hL1 hL'1 hLL' hL'L
   have hsT := hasSubst_of_hasOrderGE_one hT1
   have hTL : ∀ k, subst T (L k) = F k := by
     intro k
     by_cases hk : k = i
-    · simp only [L, F, if_pos hk]
+    · simp only [L, F, ite_eq_left hk]
       rw [subst_smul hsT, subst_X hsT]
-      simp only [T, if_pos rfl]
+      simp only [T, ite_eq_left rfl]
       rw [smul_smul, hlam1, one_smul]
-    · simp only [L, F, if_neg hk]
+    · simp only [L, F, ite_eq_right hk]
       rw [subst_sub hsT, subst_smul hsT, subst_X hsT, subst_X hsT]
-      simp only [T, if_neg hk, if_pos rfl]
+      simp only [T, ite_eq_right hk, ite_eq_left rfl]
       rw [smul_smul, mul_assoc, hlam1, mul_one]; abel
   have hF1 : ∀ k, HasOrderGE 1 (F k) := fun k => by
     simp only [F]; split_ifs
@@ -145,9 +147,9 @@ theorem exists_kernel_eq_range_subst_of_iterate_eq_zero (hnil : ∀ f, (⇑v)^[p
       simp only [E, LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply,
         AlgHom.toLinearMap_apply, Derivation.coeFn_coe, Φ, substAlgHom_X]
       by_cases hk : k = i
-      · simp only [F, if_pos hk]
+      · simp only [F, ite_eq_left hk]
         rw [hk, pderiv_X_self, map_one, hvh, sub_self]
-      · simp only [F, if_neg hk]
+      · simp only [F, ite_eq_right hk]
         rw [pderiv_X_of_ne hk, map_zero, hw k, sub_self]
     have hΦ1 : ∀ k, HasOrderGE 1 (Φ (X k)) := fun k => by
       simp only [Φ, substAlgHom_X]; exact hF1 k
@@ -164,10 +166,10 @@ theorem exists_kernel_eq_range_subst_of_iterate_eq_zero (hnil : ∀ f, (⇑v)^[p
       simp only [W, expandSubst, expandWeight]
       rw [← substAlgHom_apply hsF, map_pow, substAlgHom_X]
       by_cases hs : s = i
-      · simp only [F, if_pos hs]
-      · simp only [F, if_neg hs, pow_one]
+      · simp only [F, ite_eq_left hs]
+      · simp only [F, ite_eq_right hs, pow_one]
     rw [this]
-  refine ⟨h, W, hvh, hconst_h, ?_, by simp only [W, if_pos rfl], ?_, ?_, ?_⟩
+  refine ⟨h, W, hvh, hconst_h, ?_, by simp only [W, ite_eq_left rfl], ?_, ?_, ?_⟩
   · intro j; simp only [W]; split_ifs
     · rw [map_pow, hconst_h, zero_pow hp.out.ne_zero]
     · exact hw0 j

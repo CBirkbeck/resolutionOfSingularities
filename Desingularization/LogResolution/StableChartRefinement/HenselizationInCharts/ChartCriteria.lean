@@ -4,7 +4,7 @@ open IntermediateField
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FormalFlows
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.PushedBall (adjoinTuple IsGaussTuple)
 
 variable (k Ω : Type u) [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]

@@ -36,9 +36,9 @@ theorem isSncIdealFamily_iff_of_extend_top {O : Type u} [CommRing O] [IsLocalRin
     have ha : ∀ j, a' (e j) = a j := by
       intro j
       have h : ∃ i, e i = e j := ⟨j, rfl⟩
-      have hx : a' (e j) = a h.choose := dif_pos h
+      have hx : a' (e j) = a h.choose := dite_eq_left h
       rw [hx, he h.choose_spec]
-    have ha0 : ∀ j', j' ∉ Set.range e → a' j' = 0 := fun j' hj => dif_neg hj
+    have ha0 : ∀ j', j' ∉ Set.range e → a' j' = 0 := fun j' hj => dite_eq_right hj
     refine ⟨hr, n, z, b, a', hz, hP, ?_, ?_, ?_, ?_⟩
     · intro j'
       by_cases hj : j' ∈ Set.range e

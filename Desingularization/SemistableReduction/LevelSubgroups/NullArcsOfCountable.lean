@@ -53,8 +53,8 @@ theorem approxSubringNullArcsOfCountable_of_tateDivisionWithBounds {k : Type u} 
     Polynomial.C (IsLocalRing.residue _ (cO n)) * Polynomial.X ^ n
   have hFm : Fb.coeff m ≠ 0 := by
     simp only [Fb, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
-    rw [Finset.sum_eq_single m (fun n _ hn => if_neg (Ne.symm hn))
-      (fun h => absurd (Finset.mem_range.2 hmN) h), if_pos rfl]
+    rw [Finset.sum_eq_single m (fun n _ hn => ite_eq_right (Ne.symm hn))
+      (fun h => absurd (Finset.mem_range.2 hmN) h), ite_eq_left rfl]
     exact residue_ne_zero_of_norm_eq_one (le_antisymm (hc1 m) hcon)
   refine false_of_forall_eval_mem_countable U.small.1 Fb hm hFm ((fun z => residueOfNormLeOne (Ψ z)) '' S) (hS.image _) fun τ => ?_
   obtain ⟨tO, rfl⟩ := IsLocalRing.residue_surjective τ

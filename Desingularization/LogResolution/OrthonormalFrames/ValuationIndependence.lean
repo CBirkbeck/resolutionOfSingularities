@@ -117,7 +117,7 @@ theorem algebraicIndependent_of_multiplicativelyIndependentValues (htr : ∀ c �
   intro P hP
   by_contra hne
   have hS : P.support.Nonempty :=
-    Finset.nonempty_iff_ne_empty.2 fun h => hne (MvPolynomial.support_eq_empty.1 h)
+    Finset.ne_empty_iff_nonempty.1 fun h => hne (MvPolynomial.support_eq_empty.1 h)
   have h1 : MvPolynomial.aeval x P = ∑ β ∈ P.support, ((MvPolynomial.coeff β P : kap) : K) * ∏ i, x i ^ β i := by
     rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq']
     rfl
@@ -143,7 +143,7 @@ theorem algebraicIndependent_of_algebraicIndependentResidues {m : ℕ} {W : Fin 
   rw [hP, map_zero] at this
   exact zero_ne_one this
 
-theorem valuation_sum_residue_value_monomials_eq_sup (htr : ∀ c ∈ kap, c ≠ 0 → v c = 1) {b r : ℕ} {W : Fin b → K} {x : Fin r → K}
+theorem valuation_sum_residue_value_monomials_eq_sup (_ : ∀ c ∈ kap, c ≠ 0 → v c = 1) {b r : ℕ} {W : Fin b → K} {x : Fin r → K}
     (hW : Desingularization.AlgebraicIndependentResidues kap v W) (hx : Desingularization.MultiplicativelyIndependentValues v x) (c : ((Fin b →₀ ℕ) × (Fin r →₀ ℕ)) →₀ K)
     (hck : ∀ ab, c ab ∈ kap) (hc : c ≠ 0) :
     v (c.sum fun ab y => y * (∏ i : Fin b, W i ^ ab.1 i) * ∏ i : Fin r, x i ^ ab.2 i) =
@@ -167,11 +167,11 @@ theorem valuation_sum_residue_value_monomials_eq_sup (htr : ∀ c ∈ kap, c ≠
     obtain ⟨ab0, hab0, rfl⟩ := Finset.mem_image.1 hβ
     have h1 := congrArg (MvPolynomial.coeff ab0.1) h0
     rw [MvPolynomial.coeff_zero_apply, MvPolynomial.coeff_sum, Finset.sum_eq_single ab0] at h1
-    · rw [MvPolynomial.coeff_monomial, if_pos rfl] at h1
+    · rw [MvPolynomial.coeff_monomial, ite_eq_left rfl] at h1
       have h2 : c ab0 = 0 := congrArg Subtype.val h1
       exact (Finsupp.mem_support_iff.1 hab0) h2
     · intro ab hab hne'
-      rw [MvPolynomial.coeff_monomial, if_neg]
+      rw [MvPolynomial.coeff_monomial, ite_eq_right]
       intro h
       exact hne' (Prod.ext h (Finset.mem_filter.1 hab).2)
     · intro h
@@ -181,7 +181,7 @@ theorem valuation_sum_residue_value_monomials_eq_sup (htr : ∀ c ∈ kap, c ≠
 
 private theorem trdeg_finite_of_essFiniteType {F E : Type u} [Field F] [Field E] [Algebra F E] [Algebra.EssFiniteType F E] :
     Algebra.trdeg F E < Cardinal.aleph0 := by
-  haveI : Algebra.IsAlgebraic (Algebra.EssFiniteType.subalgebra F E) E :=
+  have : Algebra.IsAlgebraic (Algebra.EssFiniteType.subalgebra F E) E :=
     IsLocalization.isAlgebraic E (Algebra.EssFiniteType.submonoid F E)
   refine lt_of_le_of_lt (Algebra.IsAlgebraic.trdeg_le_cardinalMk F
     ((Algebra.EssFiniteType.finset F E : Finset E) : Set E) (alg := this)) ?_
@@ -213,7 +213,7 @@ theorem pos_of_rationalRank_add_residueTrdeg_lt_trdeg {p : ℕ} [Fact p.Prime] [
     {M : ℕ} (hK : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p K (e + b + c + M)) {W : Fin b → K} {x : Fin c → K} (hW : Desingularization.AlgebraicIndependentResidues kap v W)
     (hx : Desingularization.MultiplicativelyIndependentValues v x) (hcork : ((Desingularization.rationalRank v + Desingularization.residueTrdeg kap v : ℕ) : Cardinal.{u}) < Algebra.trdeg kap K) :
     0 < M := by
-  haveI := essFiniteType_of_exists_finset_closure_eq_top kap hfg
+  have := essFiniteType_of_exists_finset_closure_eq_top kap hfg
   obtain ⟨D, hD⟩ := Cardinal.lt_aleph0.1 (trdeg_finite_of_essFiniteType (F := kap) (E := K))
   have h1 := Desingularization.LogResolution.PBasisDegree.PDegree.pDegreeAddTrdeg p kap K e D hk hD
   have h2 := (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.hasUniquePDegreeOfFrobeniusFinite p K (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.frobeniusFiniteOfHasPDegree p K _ hK)).2 _ _ hK h1

@@ -29,10 +29,10 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.divisorIsBirationalOntoImage_of_chartAxioms (hB : ChartAxioms Λ) (hV : VarietyProperties Λ) (hT : RadiusTorsorLocallyLaurentOffBoundary Λ) : DivisorIsBirationalOntoImage Λ p κ red s t φ := by
   intro hFrobeniusLiftBase
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase
-  haveI := hFrobeniusLiftBase.isDomain
-  haveI := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hFrobeniusLiftBase.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase
+  have := hFrobeniusLiftBase.isDomain
+  have := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase
+  have := hFrobeniusLiftBase.charZero
   intro D P z
   obtain ⟨hηX, hηoff⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueToTorsorField.divisorPoint_mem_space_and_one_mem_boundaryIdeal hB hV P
   obtain ⟨RY, _, _, _, _, hGenerates⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueToTorsorField.exists_ambientPoint_generates_of_one_mem_boundaryIdeal hB hV hT P hηX hηoff le_rfl

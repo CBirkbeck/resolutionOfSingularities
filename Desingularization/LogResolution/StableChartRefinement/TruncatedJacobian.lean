@@ -17,9 +17,9 @@ theorem eval₂_add_of_mul_self_eq_zero {R K ι : Type*} [CommRing R] [CommRing 
     rw [eval₂_mul, eval₂_X, hp, hy i, pderiv_mul, pderiv_X, eval₂_add, eval₂_mul, eval₂_mul, eval₂_X]
     by_cases h : i = j
     · subst h
-      rw [Pi.single_eq_same, mul_one, if_pos rfl]
+      rw [Pi.single_eq_same, mul_one, ite_eq_left rfl]
       linear_combination (eval₂ φ y (pderiv i p)) * ht
-    · rw [Pi.single_eq_of_ne h, mul_zero, eval₂_zero, if_neg h]
+    · rw [Pi.single_eq_of_ne h, mul_zero, eval₂_zero, ite_eq_right h]
       ring
 
 variable {A : Type u} [CommRing A]
@@ -53,7 +53,7 @@ theorem aeval_pderiv_coeff_evalTruncatedGenericPoint (N : Finset (Fin e →₀ �
       by_cases h : l' = l ∧ d3 = d2
       · obtain ⟨rfl, rfl⟩ := h
         simp
-      · rw [if_neg h, if_neg (by simpa [Prod.ext_iff] using h), map_zero]
+      · rw [ite_eq_right h, ite_eq_right (by simpa [Prod.ext_iff] using h), map_zero]
     simp only [truncatedPolynomial, x', map_add, Finset.sum_add_distrib, hs]
     congr 1
     by_cases hl : l' = l
@@ -63,7 +63,7 @@ theorem aeval_pderiv_coeff_evalTruncatedGenericPoint (N : Finset (Fin e →₀ �
     funext l'
     simp [truncatedPolynomial, map_sum, map_monomial, ι]
   have hsq : monomial (d2 : Fin e →₀ ℕ) ε * monomial (d2 : Fin e →₀ ℕ) ε = 0 := by
-    rw [monomial_mul, DualNumber.eps_mul_eps, monomial_zero]
+    rw [monomial_mul_monomial, DualNumber.eps_mul_eps, monomial_zero]
   have h4 := eval₂_add_of_mul_self_eq_zero (map ι) (fun l' => truncatedPolynomial N (fun k => TrivSqZeroExt.inl (x₀ k)) l') (truncatedPolynomial N x') l
     (monomial (d2 : Fin e →₀ ℕ) ε) hsq h2 Q
   have h5 : ∀ P : MvPolynomial (Fin m) (MvPolynomial (Fin e) A),
@@ -81,10 +81,10 @@ theorem aeval_pderiv_coeff_evalTruncatedGenericPoint (N : Finset (Fin e →₀ �
     rw [aeval_def, aeval_def]
     exact coeff_eval₂_eq_of_coeff_eq N hN _ _ _ (fun l' b hb => by rw [coeff_truncatedPolynomial N _ l' b hb]) _ a ha
   by_cases hd : (d2 : Fin e →₀ ℕ) ≤ d1
-  · rw [if_pos hd] at h6 ⊢
+  · rw [ite_eq_left hd] at h6 ⊢
     rw [← htr _ (hN _ hd1 _ tsub_le_self)]
     simpa [ι, ε, DualNumber.snd_mul] using h6.symm
-  · rw [if_neg hd] at h6 ⊢
+  · rw [ite_eq_right hd] at h6 ⊢
     simpa [ι, ε, DualNumber.snd_mul] using h6.symm
 
 theorem det_jacobian_evalTruncatedGenericPoint_sub_one_mem (I : Ideal A) (N : Finset (Fin e →₀ ℕ)) (hN : ∀ a ∈ N, ∀ b ≤ a, b ∈ N)
@@ -101,22 +101,22 @@ theorem det_jacobian_evalTruncatedGenericPoint_sub_one_mem (I : Ideal A) (N : Fi
   have hc := (mem_map_C_iff.1 (hjac i l)) ((d1 : Fin e →₀ ℕ) - d2)
   rw [AddMonoidAlgebra.coeff_sub_apply] at hc
   by_cases hd : (d2 : Fin e →₀ ℕ) ≤ d1
-  · rw [if_pos hd, Ideal.Quotient.eq.2 hc]
+  · rw [ite_eq_left hd, Ideal.Quotient.eq.2 hc]
     by_cases hil : i = l
     · subst hil
       by_cases hdd : d1 = d2
-      · subst hdd; simp [coeff_one]
+      · subst hdd; simp
       · have hne : ((d1 : Fin e →₀ ℕ) - d2) ≠ 0 := by
           intro h0
           exact hdd (Subtype.ext (le_antisymm (tsub_eq_zero_iff_le.1 h0) hd))
         simp [coeff_one, Ne.symm hne, hdd]
     · simp [hil]
-  · rw [if_neg hd, map_zero]
+  · rw [ite_eq_right hd, map_zero]
     have hne : ¬ ((i, d1) : Fin m × N) = (l, d2) := by
       intro h
       simp only [Prod.mk.injEq] at h
       exact hd (by rw [h.2])
-    rw [if_neg hne]
+    rw [ite_eq_right hne]
 
 end TateAlgebraHensel
 end Desingularization.LogResolution.PushedBall

@@ -12,6 +12,7 @@ variable {A : Type*} [CommRing A]
 def weight (p : ℕ) {e m : ℕ} (s : Fin e → A) (t : Fin m → A) (i : (Fin e → Fin p) × (Fin m → Fin p)) : A :=
   NilpotentLifting.monomial s i.1 * NilpotentLifting.monomial t i.2
 
+omit [CommRing A] in
 theorem ncard_range_le {m : ℕ} (t : Fin m → A) : (Set.range t).ncard ≤ m := by
   rw [← Set.image_univ]
   exact (Set.ncard_image_le Set.finite_univ).trans (by simp [Set.ncard_univ])
@@ -110,7 +111,7 @@ theorem eq_zero_of_sum_pow_mul_weight_eq_zero (p : ℕ) [Fact p.Prime] {κ : Typ
     have hmax : maximalIdeal A = Ideal.span (Set.range t) := by
       rw [← hker]
       exact (IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective red hsurj)).symm
-    haveI hdom : IsDomain A := isDomain_of_maximalIdeal_eq_span_of_ringKrullDim_eq t hmax hdim
+    have hdom : IsDomain A := isDomain_of_maximalIdeal_eq_span_of_ringKrullDim_eq t hmax hdim
     have hx0 : t 0 ≠ 0 := by
       intro h0
       have hle : (maximalIdeal A).spanFinrank ≤ m := by
@@ -128,8 +129,8 @@ theorem eq_zero_of_sum_pow_mul_weight_eq_zero (p : ℕ) [Fact p.Prime] {κ : Typ
     have hIt : Ideal.span {t 0} ≠ ⊤ := fun h =>
       (maximalIdeal.isMaximal A).ne_top
         (top_le_iff.mp (h ▸ (Ideal.span_singleton_le_iff_mem _).mpr hxm))
-    haveI : Nontrivial (A ⧸ Ideal.span {t 0}) := Ideal.Quotient.nontrivial_iff.mpr hIt
-    haveI : IsLocalRing (A ⧸ Ideal.span {t 0}) :=
+    have : Nontrivial (A ⧸ Ideal.span {t 0}) := Ideal.Quotient.nontrivial_iff.mpr hIt
+    have : IsLocalRing (A ⧸ Ideal.span {t 0}) :=
       IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
     have hIker : Ideal.span {t 0} ≤ RingHom.ker red := by
       rw [hker]

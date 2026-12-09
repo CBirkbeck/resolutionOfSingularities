@@ -15,6 +15,7 @@ variable (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingularization.N
 noncomputable def thetaDiffQuotient (m : Fin j) : extensionHomRange T G G' :=
   (thetaCoeffField T G G' tay' htl (z m) - constMap T G G' (z m)) / constMap T G G' (1 + (z m : P))
 
+omit hp in
 lemma norm_truncMonomial_le_one {E : Type u} [NormedField E] {σ : Type} [Fintype σ] {w : σ → E}
     (hw : ∀ m, ‖w m‖ ≤ 1) (I : σ → Fin p) : ‖truncMonomial p w I‖ ≤ 1 := by
   unfold truncMonomial
@@ -23,7 +24,7 @@ lemma norm_truncMonomial_le_one {E : Type u} [NormedField E] {σ : Type} [Fintyp
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hw m)
 
-include hte in
+omit [CharP P p] in
 lemma truncMonomial_map_thetaCoeffField (I : Fin j → Fin p) :
     truncMonomial p (fun m => thetaCoeffField T G G' tay' htl (z m)) I = thetaCoeffField T G G' tay' htl (truncMonomial p z I) := by
   simp [truncMonomial, map_prod, map_pow]
@@ -36,13 +37,14 @@ theorem orthogonalPBasis_thetaCoeffField (hz : Desingularization.NonarchimedeanA
   have hu1 : ∀ m, ‖T.u m‖ ≤ 1 := fun m => (T.opb.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2 m
   have hnorm := norm_thetaCoeffField T G G' tay' htl hte
   refine orthonormalPBasis_of_hasPowComponents hu (fun m => by rw [hnorm]; exact hz1 m) (fun I => ?_) (fun J => ?_)
-  · rw [truncMonomial_map_thetaCoeffField T G G' tay' htl hte]
+  · rw [truncMonomial_map_thetaCoeffField T G G' tay' htl]
     exact hasPowComponents_map _ hnorm (hasPowComponents_of_orthonormalPBasis T.opb (norm_truncMonomial_le_one hz1 I))
   · have e : truncMonomial p (fun m => thetaCoeffField T G G' tay' htl (T.u m)) J = thetaCoeffField T G G' tay' htl (truncMonomial p T.u J) := by
       simp [truncMonomial, map_prod, map_pow]
     rw [e]
     exact hasPowComponents_map _ hnorm (hasPowComponents_of_orthonormalPBasis hz (norm_truncMonomial_le_one hu1 J))
 
+omit [CharP P p] in
 lemma constMap_ne_zero {c : P} (hc : c ≠ 0) : constMap T G G' c ≠ 0 := by
   intro h
   have h2 := norm_constMap T G G' c
@@ -68,7 +70,7 @@ theorem orthogonalPBasis_thetaDiffQuotient (hz : Desingularization.Nonarchimedea
     have h1 : ‖b m‖ ^ p ≤ 1 := by
       rw [← norm_pow, hb, norm_div, norm_neg, hz1, div_one]; exact hzn m
     by_contra h
-    push_neg at h
+    push Not at h
     have h3 : 1 < ‖b m‖ ^ p := one_lt_pow₀ h hp.out.ne_zero
     linarith
   have key := orthonormalPBasis_pow_mul_add_pow hw (fun m => constMap T G G' (a m)) (fun m => constMap T G G' (b m))
@@ -80,6 +82,7 @@ theorem orthogonalPBasis_thetaDiffQuotient (hz : Desingularization.Nonarchimedea
   field_simp
   ring
 
+omit [CharP P p] in
 lemma thetaCoeffField_eq_constMap_add_mul_thetaDiffQuotient (hz1 : ∀ m, ‖1 + (z m : P)‖ = 1) (m : Fin j) :
     thetaCoeffField T G G' tay' htl (z m) = constMap T G G' (z m) + constMap T G G' (1 + (z m : P)) * thetaDiffQuotient T G G' tay' htl z m := by
   have hz0 : (1 + (z m : P)) ≠ 0 := fun h => by

@@ -13,8 +13,7 @@ variable {C L M N' : Type u} [NormedField C] [NormedField L] [NormedField M] [No
 omit [IsUltrametricDist L] [IsUltrametricDist M] [IsUltrametricDist N'] in
 theorem exists_apply_sub_tensorMapLeft_le_of_denseRange (f : L →ₐ[C] M) (hd : DenseRange f) (t : M ⊗[C] N') {ε : ℝ} (hε : 0 < ε) :
     ∃ t', ∀ y ∈ tensorSpectrum C M N', y (t - tensorMapLeft f t') ≤ ε := by
-  induction t using TensorProduct.induction_on with
-  | zero => exact ⟨0, fun y hy => by simp [apply_zero_of_mem_tensorSpectrum hy, hε.le]⟩
+  induction t using TensorProduct.inductionOn with
   | tmul m n =>
     obtain ⟨l, hl⟩ : ∃ l, ‖m - f l‖ < ε / (‖n‖ + 1) := by
       have hpos : 0 < ε / (‖n‖ + 1) := div_pos hε (by positivity)
@@ -61,6 +60,7 @@ theorem eq_of_comp_tensorMapLeft_eq_of_denseRange (f : L →ₐ[C] M) (hd : Dens
   funext t
   exact le_antisymm (key h₁ h₂ h t) (key h₂ h₁ h.symm t)
 
+omit [IsUltrametricDist L] in
 theorem tensorSpectrumConnected_of_denseRange (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (f : L →ₐ[C] M) (hf : ∀ a, ‖f a‖ = ‖a‖) (hd : DenseRange f)
     (h : TensorSpectrumConnected C L) : TensorSpectrumConnected C M := by
   intro N' _ _ _

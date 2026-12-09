@@ -15,6 +15,7 @@ theorem evalAt_subst {w : Fin j → Desingularization.NonarchimedeanAnalysis.Pol
   have hA : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ w := fun m => ⟨(hw m).1, by rw [(hw m).2, norm_zero]; exact h0⟩
   rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (fun m => (hw m).2), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_comp hA h0 h1 hr hg]
 
+omit [CompleteSpace P] in
 theorem inDisc_evalAt_subst {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (w m) ∧ constantCoeff (w m) = 0)
     {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (fun m => Desingularization.NonarchimedeanAnalysis.evalTsum x (w m)) := by
   obtain ⟨ρ, h0, h1, hr⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le hx
@@ -35,7 +36,8 @@ theorem exists_eq_subst_of_isAutFixingOrigin {v : Fin j → Desingularization.No
   simp only [h1]
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self h).symm
 
-theorem isIntegral_artinSchreierSubst (p : ℕ) [hp : Fact p.Prime] (a : Fin j) {π : P} (hπ : ‖π‖ < 1) (m : Fin j) :
+omit [CompleteSpace P] in
+theorem isIntegral_artinSchreierSubst (p : ℕ) [Fact p.Prime] (a : Fin j) {π : P} (hπ : ‖π‖ < 1) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (UniversalPolydiscs.artinSchreierSubst p a π m) := by
   classical
   intro I
@@ -53,6 +55,7 @@ theorem isIntegral_artinSchreierSubst (p : ℕ) [hp : Fact p.Prime] (a : Fin j) 
         _ = 1 := one_mul 1
   · exact hX m I
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem constantCoeff_artinSchreierSubst (p : ℕ) [hp : Fact p.Prime] (a : Fin j) (π : P) (m : Fin j) :
     constantCoeff (UniversalPolydiscs.artinSchreierSubst p a π m) = 0 := by
   unfold UniversalPolydiscs.artinSchreierSubst; split_ifs

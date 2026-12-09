@@ -75,7 +75,7 @@ section
 variable {σ τ' : Type} [DecidableEq σ] [DecidableEq τ'] {H : Type u} [NormedField H] [IsUltrametricDist H]
   [CompleteSpace H] {w : σ → ℝ} {z : σ → MvPowerSeries τ' H}
 
-lemma evalSubst_sum (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, CoeffNormBounded (z i) (w i)) {ι : Type*} (s : Finset ι)
+lemma evalSubst_sum (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, WeightedNullSubring.CoeffNormBounded (z i) (w i)) {ι : Type*} (s : Finset ι)
     (f : ι → MvPowerSeries σ H) (hf : ∀ i, WeightedCoeffTendstoZero w (f i)) :
     evalSubst (∑ i ∈ s, f i) z = ∑ i ∈ s, evalSubst (f i) z := by
   classical
@@ -86,7 +86,7 @@ lemma evalSubst_sum (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, CoeffNormBounded (z i) 
       evalSubst_add hz (hf j) ((weightedNullSubring (H := H) hw).sum_mem fun i _ => hf i), ih]
 
 set_option maxHeartbeats 600000 in
-lemma evalSubst_sub (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, CoeffNormBounded (z i) (w i)) {A B : MvPowerSeries σ H}
+lemma evalSubst_sub (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, WeightedNullSubring.CoeffNormBounded (z i) (w i)) {A B : MvPowerSeries σ H}
     (hA : WeightedCoeffTendstoZero w A) (hB : WeightedCoeffTendstoZero w B) : evalSubst (A - B) z = evalSubst A z - evalSubst B z :=
   map_sub (evalRingHom hw hz) ⟨A, hA⟩ ⟨B, hB⟩
 
@@ -95,12 +95,14 @@ end
 section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] {m m' M1 : ℕ}
 
+omit [IsUltrametricDist H] in
 lemma monomialPow_sumElim_zero_mapDomain_inl (z : Fin m → MvPowerSeries (Fin m') H) (I : Fin m →₀ ℕ) :
     monomialPow (Sum.elim z (0 : Fin M1 → MvPowerSeries (Fin m') H)) (Finsupp.mapDomain Sum.inl I) = monomialPow z I := by
   unfold monomialPow
   rw [Finsupp.prod_mapDomain_index (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)]
   rfl
 
+omit [IsUltrametricDist H] in
 lemma monomialPow_sumElim_zero_of_inr_ne_zero (z : Fin m → MvPowerSeries (Fin m') H) (I : Fin m ⊕ Fin M1 →₀ ℕ) (r : Fin M1)
     (hr : I (Sum.inr r) ≠ 0) : monomialPow (Sum.elim z (0 : Fin M1 → MvPowerSeries (Fin m') H)) I = 0 := by
   unfold monomialPow Finsupp.prod
@@ -109,6 +111,7 @@ lemma monomialPow_sumElim_zero_of_inr_ne_zero (z : Fin m → MvPowerSeries (Fin 
 
 variable [CompleteSpace H]
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalSubst_sumElim_zero (A : MvPowerSeries (Fin m ⊕ Fin M1) H) (z : Fin m → MvPowerSeries (Fin m') H) :
     evalSubst A (Sum.elim z (0 : Fin M1 → MvPowerSeries (Fin m') H)) = evalSubst (setYZeroHom A) z := by
   ext J
@@ -151,39 +154,45 @@ lemma xWeight_nonneg : ∀ i, 0 ≤ xWeight F i := by rintro (l | r) <;> simp [x
 
 variable {F τ B}
 
+omit [IsUltrametricDist H] in
 lemma matrix_zeroIndex_row (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a = τ (F.M a a)) (k : Fin F.m) :
     B (zeroIndex F) k = if k = zeroIndex F then 1 else 0 := by
   split_ifs with h
   · subst h; rw [hBd]; rw [show F.M (zeroIndex F) (zeroIndex F) = 1 from F.M00, map_one]
   · exact hBt _ _ (by rw [Fin.lt_def]; exact Nat.pos_of_ne_zero (val_ne_zero_of_ne_zeroIndex F h))
 
+omit [IsUltrametricDist H] in
 lemma det_ne_zero_of_lowerTriangular (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a = τ (F.M a a)) : B.det ≠ 0 := by
   rw [Matrix.det_of_isLowerTriangular B (fun i j h => hBt i j (OrderDual.toDual_lt_toDual.mp h))]
   refine Finset.prod_ne_zero_iff.mpr fun i _ => ?_
   rw [hBd]; exact (map_ne_zero τ).2 (F.diag i).2
 
+omit [IsUltrametricDist H] in
 lemma inv_zeroIndex_row (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a = τ (F.M a a)) (l : Fin F.m) :
     B⁻¹ (zeroIndex F) l = if l = zeroIndex F then 1 else 0 := by
   have hu : IsUnit B.det := isUnit_iff_ne_zero.mpr (det_ne_zero_of_lowerTriangular hBt hBd)
   have h := congrFun (congrFun (Matrix.mul_nonsing_inv B hu) (zeroIndex F)) l
   rw [Matrix.mul_apply, Matrix.one_apply] at h
-  simp only [matrix_zeroIndex_row hBt hBd, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h
+  simp only [matrix_zeroIndex_row hBt hBd, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at h
   rw [h]; simp only [eq_comm]
 
+omit [IsUltrametricDist H] in
 lemma frameChangeMatrix_zeroIndex_row (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a = τ (F.M a a)) (l : Fin F.m) :
     frameChangeMatrix F τ B (zeroIndex F) l = if l = zeroIndex F then 1 else 0 := by
   unfold frameChangeMatrix
   rw [Matrix.mul_apply]
   simp only [Matrix.map_apply, matrix_zeroIndex_apply, inv_zeroIndex_row hBt hBd, apply_ite τ, map_one, map_zero, ite_mul,
-    one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
+omit [IsUltrametricDist H] in
 lemma changedLinearForms_zeroIndex (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a = τ (F.M a a)) : changedLinearForms F τ B (zeroIndex F) = 1 := by
   unfold changedLinearForms
   rw [Finset.sum_eq_single (zeroIndex F)]
-  · rw [frameChangeMatrix_zeroIndex_row hBt hBd, if_pos rfl, map_one, one_mul, frameCoord_zeroIndex]
-  · intro l _ hl; rw [frameChangeMatrix_zeroIndex_row hBt hBd, if_neg hl, map_zero, zero_mul]
+  · rw [frameChangeMatrix_zeroIndex_row hBt hBd, ite_eq_left rfl, map_one, one_mul, frameCoord_zeroIndex]
+  · intro l _ hl; rw [frameChangeMatrix_zeroIndex_row hBt hBd, ite_eq_right hl, map_zero, zero_mul]
   · intro h; exact absurd (Finset.mem_univ _) h
 
+omit [IsUltrametricDist H] in
 lemma sum_inv_matrix_mul_changedLinearForms (l : Fin F.m) : ∑ l', C (τ (F.M⁻¹ l l')) * changedLinearForms F τ B l' = invMatrixForms F B l := by
   simp only [changedLinearForms, invMatrixForms, Finset.mul_sum, ← mul_assoc, ← map_mul]
   rw [Finset.sum_comm]
@@ -198,13 +207,16 @@ lemma sum_inv_matrix_mul_changedLinearForms (l : Fin F.m) : ∑ l', C (τ (F.M�
   rw [Matrix.mul_apply] at this
   simpa [Matrix.map_apply] using this
 
+omit [IsUltrametricDist H] in
 lemma setYZeroHom_frameLinearForms_inl (l : Fin F.m) : setYZeroHom (frameLinearForms B (F.a.map τ) (Sum.inl l)) = invMatrixForms F B l := by
   simp only [frameLinearForms, Sum.elim_inl, map_sum, map_mul, setYZeroHom_C, setYZeroHom_frameCoordInl, invMatrixForms]
 
+omit [IsUltrametricDist H] in
 lemma map_frameLinearForms_inl (l : Fin F.m) : MvPowerSeries.map τ (frameLinearForms F.M F.a (Sum.inl l)) =
     ∑ l', C (τ (F.M⁻¹ l l')) * frameCoordInl l' := by
   simp only [frameLinearForms, Sum.elim_inl, map_sum, map_mul, MvPowerSeries.map_C, map_frameCoordInl]
 
+omit [IsUltrametricDist H] in
 lemma map_frameLinearForms_inr (r : Fin F.M1) : MvPowerSeries.map τ (frameLinearForms F.M F.a (Sum.inr r)) =
     X (Sum.inr r) + ∑ l, C (τ (F.a r l)) * MvPowerSeries.map τ (frameLinearForms F.M F.a (Sum.inl l)) := by
   simp only [frameLinearForms, Sum.elim_inl, Sum.elim_inr, map_add, map_sum, map_mul, MvPowerSeries.map_C,
@@ -212,16 +224,19 @@ lemma map_frameLinearForms_inr (r : Fin F.M1) : MvPowerSeries.map τ (frameLinea
 
 variable [CompleteSpace H]
 
-lemma coeffNormBounded_changedPoint (hQ : ∀ l l', ‖frameChangeMatrix F τ B l l'‖ ≤ 1) : ∀ i, CoeffNormBounded (changedPoint F τ B i) (xWeight F i) := by
+omit [CompleteSpace H] in
+lemma coeffNormBounded_changedPoint (hQ : ∀ l l', ‖frameChangeMatrix F τ B l l'‖ ≤ 1) : ∀ i, WeightedNullSubring.CoeffNormBounded (changedPoint F τ B i) (xWeight F i) := by
   rintro (l | r)
   · exact coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
   · intro J; simp [changedPoint, xWeight]
 
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma weightedCoeffTendstoZero_xWeight_frameCoordInl (l : Fin F.m) : WeightedCoeffTendstoZero (xWeight F) (frameCoordInl l : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H) := by
   by_cases h : l = zeroIndex F
   · rw [h, frameCoordInl_zeroIndex]; simpa using weightedCoeffTendstoZero_C (w := xWeight F) (1 : H)
   · rw [frameCoordInl_of_ne F h]; exact weightedCoeffTendstoZero_X _
 
+omit [CompleteSpace H] in
 lemma weightedCoeffTendstoZero_xWeight_map_frameLinearForms (j : Fin F.m ⊕ Fin F.M1) : WeightedCoeffTendstoZero (xWeight F) (MvPowerSeries.map τ (frameLinearForms F.M F.a j)) := by
   have hw := xWeight_nonneg F
   have hlin : ∀ l, WeightedCoeffTendstoZero (xWeight F) (MvPowerSeries.map τ (frameLinearForms F.M F.a (Sum.inl l))) := fun l => by
@@ -233,6 +248,7 @@ lemma weightedCoeffTendstoZero_xWeight_map_frameLinearForms (j : Fin F.m ⊕ Fin
     exact (weightedNullSubring (H := H) hw).add_mem (weightedCoeffTendstoZero_X _) ((weightedNullSubring (H := H) hw).sum_mem fun l _ =>
       (weightedNullSubring (H := H) hw).mul_mem (weightedCoeffTendstoZero_C _) (hlin l))
 
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma evalSubst_frameCoordInl_changedPoint (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a = τ (F.M a a)) (l : Fin F.m) :
     evalSubst (frameCoordInl l : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H) (changedPoint F τ B) = changedLinearForms F τ B l := by
   by_cases h : l = zeroIndex F
@@ -280,9 +296,11 @@ section
 variable {p : ℕ} {E κ H : Type u} [NormedField E] [IsUltrametricDist E] [Field κ] [NormedField H]
   [IsUltrametricDist H] [CompleteSpace H] {F : FrobeniusFiniteFrame p E κ} {τ : E →+* H} {B : Matrix (Fin F.m) (Fin F.m) H}
 
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma weightedCoeffTendstoZero_xWeight_map_approxHomTaylor (hτ : ∀ y, ‖τ y‖ = ‖y‖) (c : κ) : WeightedCoeffTendstoZero (xWeight F) (MvPowerSeries.map τ (F.alT c)) :=
   weightedCoeffTendstoZero_map F τ hτ (weightedCoeffTendstoZero_of_isWeightedRestricted F (F.alT_in 1 0 le_rfl le_rfl zero_lt_one (by rw [mul_one]; exact F.ρ_lt) c))
 
+omit [CompleteSpace H] in
 lemma weightedCoeffTendstoZero_xWeight_map_relationSeries (hτ : ∀ y, ‖τ y‖ = ‖y‖) (i : Fin F.nf) : WeightedCoeffTendstoZero (xWeight F) (MvPowerSeries.map τ (F.relationSeries i)) := by
   have hw := xWeight_nonneg F
   let S := weightedNullSubring (H := H) hw
@@ -362,12 +380,15 @@ variable {p : ℕ} {E κ H : Type u} [NormedField E] [IsUltrametricDist E] [Fiel
 lemma monomialWeight_one (I : Fin F.m →₀ ℕ) : monomialWeight (fun _ : Fin F.m => (1 : ℝ)) I = 1 := by
   simp [monomialWeight, Finsupp.prod]
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma weightedCoeffTendstoZero_one_of_isRestricted {A : MvPowerSeries (Fin F.m) H} (h : Desingularization.NonarchimedeanAnalysis.IsRestricted A) : WeightedCoeffTendstoZero (fun _ : Fin F.m => (1 : ℝ)) A :=
   fun δ hδ => (h δ hδ).subset fun I hI => by simpa [monomialWeight_one] using hI
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma isRestricted_of_weightedCoeffTendstoZero_one {A : MvPowerSeries (Fin F.m) H} (h : WeightedCoeffTendstoZero (fun _ : Fin F.m => (1 : ℝ)) A) : Desingularization.NonarchimedeanAnalysis.IsRestricted A :=
   fun δ hδ => (h δ hδ).subset fun I hI => by simpa [monomialWeight_one] using hI
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma isRestricted_setYZeroHom {A : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H} (h : WeightedCoeffTendstoZero (xWeight F) A) : Desingularization.NonarchimedeanAnalysis.IsRestricted (setYZeroHom A) := by
   intro δ hδ
   refine ((h δ hδ).preimage (Finsupp.mapDomain_injective Sum.inl_injective).injOn).subset ?_
@@ -379,6 +400,7 @@ lemma isRestricted_setYZeroHom {A : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H} (h :
     simp [xWeight, Finsupp.prod]
   rw [hw, mul_one]; exact hJ
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma isRestricted_coe (g : MvPolynomial (Fin F.m) H) : Desingularization.NonarchimedeanAnalysis.IsRestricted (g : MvPowerSeries (Fin F.m) H) := by
   intro δ hδ
   refine (g.support.finite_toSet).subset fun I hI => ?_
@@ -386,6 +408,7 @@ lemma isRestricted_coe (g : MvPolynomial (Fin F.m) H) : Desingularization.Nonarc
   rw [Finset.mem_coe, MvPolynomial.mem_support_iff]
   intro h0; rw [h0, norm_zero] at hI; linarith
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma bddAbove_norm_coeff_of_isRestricted {A : MvPowerSeries (Fin F.m) H} (h : Desingularization.NonarchimedeanAnalysis.IsRestricted A) :
     BddAbove (Set.range fun I => ‖coeff I A‖) := by
   have hfin := h 1 one_pos
@@ -396,12 +419,14 @@ lemma bddAbove_norm_coeff_of_isRestricted {A : MvPowerSeries (Fin F.m) H} (h : D
       (hfin.mem_toFinset.2 hI))
   · exact le_max_of_le_left (le_of_lt (not_le.mp hI))
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma supNorm_nonneg (A : MvPowerSeries (Fin F.m) H) : 0 ≤ Desingularization.NonarchimedeanAnalysis.supNorm A := Real.iSup_nonneg fun _ => norm_nonneg _
 
 noncomputable def changedLinearFormsPoly (F : FrobeniusFiniteFrame p E κ) (τ : E →+* H) (B : Matrix (Fin F.m) (Fin F.m) H) :
     Fin F.m → MvPolynomial (Fin F.m) H :=
   fun l => ∑ l', MvPolynomial.C (frameChangeMatrix F τ B l l') * (if (l' : ℕ) = 0 then 1 else MvPolynomial.X l')
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma coe_changedLinearFormsPoly (l : Fin F.m) :
     ((changedLinearFormsPoly F τ B l : MvPolynomial (Fin F.m) H) : MvPowerSeries (Fin F.m) H) = changedLinearForms F τ B l := by
   unfold changedLinearFormsPoly changedLinearForms frameCoord
@@ -416,7 +441,7 @@ lemma evalSubst_coe_changedLinearForms (hQ : ∀ l l', ‖frameChangeMatrix F τ
     evalSubst (g : MvPowerSeries (Fin F.m) H) (changedLinearForms F τ B) = ((MvPolynomial.aeval (changedLinearFormsPoly F τ B) g :
       MvPolynomial (Fin F.m) H) : MvPowerSeries (Fin F.m) H) := by
   have hw1 : ∀ l : Fin F.m, 0 ≤ (fun _ : Fin F.m => (1 : ℝ)) l := fun _ => zero_le_one
-  have hz1 : ∀ l, CoeffNormBounded (changedLinearForms F τ B l) ((fun _ : Fin F.m => (1 : ℝ)) l) := fun l => coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
+  have hz1 : ∀ l, WeightedNullSubring.CoeffNormBounded (changedLinearForms F τ B l) ((fun _ : Fin F.m => (1 : ℝ)) l) := fun l => coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
   induction g using MvPolynomial.induction_on with
   | C a =>
     rw [MvPolynomial.coe_C, evalSubst_C, MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq, MvPolynomial.coe_C]
@@ -427,6 +452,7 @@ lemma evalSubst_coe_changedLinearForms (hQ : ∀ l l', ‖frameChangeMatrix F τ
     rw [MvPolynomial.coe_mul, MvPolynomial.coe_X, evalSubst_mul hw1 hz1 (weightedCoeffTendstoZero_one_of_isRestricted (isRestricted_coe p)) (weightedCoeffTendstoZero_X _), hp,
       evalSubst_X, map_mul, MvPolynomial.aeval_X, MvPolynomial.coe_mul, coe_changedLinearFormsPoly]
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma exists_aeval_changedLinearFormsPoly_eq_linearSubst_add (g : MvPolynomial (Fin F.m) H) : ∃ c : MvPolynomial (Fin F.m) H,
     MvPolynomial.aeval (changedLinearFormsPoly F τ B) g = linearSubst (frameChangeMatrix F τ B) g + c * (MvPolynomial.X (zeroIndex F) - 1) := by
   set I : Ideal (MvPolynomial (Fin F.m) H) := Ideal.span {MvPolynomial.X (zeroIndex F) - 1} with hI
@@ -460,10 +486,11 @@ section
 variable {p : ℕ} {E κ H : Type u} [NormedField E] [IsUltrametricDist E] [Field κ] [NormedField H]
   [IsUltrametricDist H] [CompleteSpace H]
 
+omit [CompleteSpace H] in
 lemma supNorm_evalSubst_changedLinearForms_le {F : FrobeniusFiniteFrame p E κ} {τ : E →+* H} {B : Matrix (Fin F.m) (Fin F.m) H}
     (hQ : ∀ l l', ‖frameChangeMatrix F τ B l l'‖ ≤ 1) {A : MvPowerSeries (Fin F.m) H} (hA : Desingularization.NonarchimedeanAnalysis.IsRestricted A) :
     Desingularization.NonarchimedeanAnalysis.supNorm (evalSubst A (changedLinearForms F τ B)) ≤ Desingularization.NonarchimedeanAnalysis.supNorm A := by
-  have hz1 : ∀ l, CoeffNormBounded (changedLinearForms F τ B l) ((fun _ : Fin F.m => (1 : ℝ)) l) := fun l => coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
+  have hz1 : ∀ l, WeightedNullSubring.CoeffNormBounded (changedLinearForms F τ B l) ((fun _ : Fin F.m => (1 : ℝ)) l) := fun l => coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
   have hb := coeffNormBounded_evalSubst hz1 (supNorm_nonneg A) fun I => by
     rw [monomialWeight_one, mul_one]; exact le_ciSup (bddAbove_norm_coeff_of_isRestricted hA) I
   exact Real.iSup_le (fun J => hb J) (supNorm_nonneg A)
@@ -492,7 +519,7 @@ theorem residueNorm_linearSubst_le [Fact p.Prime] [CharP E p] [CharP H p] (F : F
       F.residueNormModXZeroSubOne τ (g : MvPowerSeries (Fin F.m) H) := by
   have hQ' : ∀ l l', ‖frameChangeMatrix F τ B l l'‖ ≤ 1 := hQ
   have hw1 : ∀ l : Fin F.m, 0 ≤ (fun _ : Fin F.m => (1 : ℝ)) l := fun _ => zero_le_one
-  have hz1 : ∀ l, CoeffNormBounded (changedLinearForms F τ B l) ((fun _ : Fin F.m => (1 : ℝ)) l) := fun l => coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
+  have hz1 : ∀ l, WeightedNullSubring.CoeffNormBounded (changedLinearForms F τ B l) ((fun _ : Fin F.m => (1 : ℝ)) l) := fun l => coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
   have hzd : ∀ l, TotalDegreeLE (changedLinearForms F τ B l) 1 := fun l => totalDegreeLE_sum_C_mul_frameCoord F _
   have hres0 : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries (Fin F.m) H) := by
     simpa using isRestricted_coe (F := F) (0 : MvPolynomial (Fin F.m) H)

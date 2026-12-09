@@ -53,6 +53,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma hasOrderAtLeast_subst {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) {n : ℕ} {r : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hr : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n r) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (subst B r) := by
   intro J hJ
@@ -63,22 +64,26 @@ lemma hasOrderAtLeast_subst {B : Fin j → Desingularization.NonarchimedeanAnaly
     · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst hB0 I J (by omega), mul_zero]
   simp [this]
 
+omit [IsUltrametricDist P] in
 lemma hasOrderAtLeast_coeff_of_lowDegreeCoeffsVanish {n : ℕ} {F : IteratedSeries j P} (hF : LowDegreeCoeffsVanish n F) {I J : Fin j →₀ ℕ} (h : I.degree + J.degree ≤ n) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (J.degree + 1) (coeff I F) := fun J' hJ' => hF I J' (by omega)
 
 noncomputable def substHom {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   (MvPowerSeries.substAlgHom (R := P) (hasSubst_of_constantCoeff_zero hB0)).toRingHom
 
+omit [IsUltrametricDist P] in
 lemma substHom_apply {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     substHom hB0 f = subst B f := by
   simp [substHom]
 
+omit [IsUltrametricDist P] in
 lemma LowDegreeCoeffsVanish.map_substHom {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) {n : ℕ} {F : IteratedSeries j P}
     (hF : LowDegreeCoeffsVanish n F) : LowDegreeCoeffsVanish n (map (substHom hB0) F) := by
   intro I J h
   rw [coeff_map, substHom_apply]
   exact hasOrderAtLeast_subst hB0 (hasOrderAtLeast_coeff_of_lowDegreeCoeffsVanish hF h) J (by omega)
 
+omit [IsUltrametricDist P] in
 lemma LowDegreeCoeffsVanish.subst {D : Fin j → IteratedSeries j P} (hD0 : ∀ a, constantCoeff (D a) = 0) {n : ℕ} {G : IteratedSeries j P}
     (hG : LowDegreeCoeffsVanish n G) : LowDegreeCoeffsVanish n (MvPowerSeries.subst D G) := by
   intro I J h
@@ -98,6 +103,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 noncomputable def taylorSubConst (B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Fin j → IteratedSeries j P := fun a => taylor (B a) - C (B a)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_taylorSubConst (B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a : Fin j) : constantCoeff (taylorSubConst B a) = 0 := by
   rw [taylorSubConst, map_sub, constantCoeff_C, ← coeff_zero_eq_constantCoeff_apply, coeff_taylor, hasseDeriv_zero, sub_self]
 
@@ -112,8 +118,10 @@ noncomputable def substIteratedHom {D : Fin j → IteratedSeries j P} (hD : HasS
     simpa using this
   map_add' := subst_add hD
 
+omit [IsUltrametricDist P] in
 lemma substIteratedHom_apply {D : Fin j → IteratedSeries j P} (hD : HasSubst D) (F : IteratedSeries j P) : substIteratedHom hD F = subst D F := rfl
 
+omit [IsUltrametricDist P] in
 theorem taylor_subst {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     taylor (subst B g) = subst (taylorSubConst B) (map (substHom hB0) (taylor g)) := by
   have hD := hasSubst_of_constantCoeff_zero (constantCoeff_taylorSubConst B)

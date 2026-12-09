@@ -24,8 +24,10 @@ def IsUnitTimesLaurentMonomial (S : Subalgebra k Ω) {r : ℕ} (x : Fin r → Ω
 section
 variable {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem isUnitTimesLaurentMonomial_of_norm_eq_one {E : Ω} (hE : E ∈ S) (h1 : ‖E‖ = 1) : IsUnitTimesLaurentMonomial S x E := ⟨E, hE, h1, 0, by simp⟩
 
+omit [IsUltrametricDist Ω] in
 theorem isUnitTimesLaurentMonomial_mul (hx : ∀ i, x i ≠ 0) {f g : Ω} (hf : IsUnitTimesLaurentMonomial S x f) (hg : IsUnitTimesLaurentMonomial S x g) : IsUnitTimesLaurentMonomial S x (f * g) := by
   obtain ⟨e, he, he1, a, rfl⟩ := hf
   obtain ⟨e', he', he1', b, rfl⟩ := hg
@@ -33,11 +35,13 @@ theorem isUnitTimesLaurentMonomial_mul (hx : ∀ i, x i ≠ 0) {f g : Ω} (hf : 
   have : ∀ i, x i ^ (a + b) i = x i ^ a i * x i ^ b i := fun i => zpow_add₀ (hx i) _ _
   simp only [this, Finset.prod_mul_distrib]; ring
 
+omit [IsUltrametricDist Ω] in
 theorem isUnitTimesLaurentMonomial_inv (hinv : ∀ f ∈ S, ‖f‖ = 1 → f⁻¹ ∈ S) {f : Ω} (hf : IsUnitTimesLaurentMonomial S x f) : IsUnitTimesLaurentMonomial S x f⁻¹ := by
   obtain ⟨e, he, he1, a, rfl⟩ := hf
   refine ⟨e⁻¹, hinv e he he1, by rw [norm_inv, he1, inv_one], -a, ?_⟩
   simp only [mul_inv, Pi.neg_apply, zpow_neg, Finset.prod_inv_distrib]
 
+omit [IsUltrametricDist Ω] in
 theorem isUnitTimesLaurentMonomial_zpow (hx : ∀ i, x i ≠ 0) (hinv : ∀ f ∈ S, ‖f‖ = 1 → f⁻¹ ∈ S) {f : Ω} (hf : IsUnitTimesLaurentMonomial S x f) (n : ℤ) :
     IsUnitTimesLaurentMonomial S x (f ^ n) := by
   have hn : ∀ m : ℕ, IsUnitTimesLaurentMonomial S x (f ^ m) := by
@@ -48,6 +52,7 @@ theorem isUnitTimesLaurentMonomial_zpow (hx : ∀ i, x i ≠ 0) (hinv : ∀ f �
   · simpa using hn m
   · rw [zpow_neg, zpow_natCast]; exact isUnitTimesLaurentMonomial_inv hinv (hn m)
 
+omit [IsUltrametricDist Ω] in
 theorem isUnitTimesLaurentMonomial_prod (hx : ∀ i, x i ≠ 0) {ι : Type*} (s : Finset ι) (f : ι → Ω) (hf : ∀ i ∈ s, IsUnitTimesLaurentMonomial S x (f i)) :
     IsUnitTimesLaurentMonomial S x (∏ i ∈ s, f i) := by
   classical
@@ -57,6 +62,7 @@ theorem isUnitTimesLaurentMonomial_prod (hx : ∀ i, x i ≠ 0) {ι : Type*} (s 
     rw [Finset.prod_insert ha]
     exact isUnitTimesLaurentMonomial_mul hx (hf a (Finset.mem_insert_self a s)) (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist Ω] in
 theorem isUnitTimesLaurentMonomial_of_div_prod_zpow (hx : ∀ i, x i ≠ 0) {z : Ω} (e : Fin r → ℤ) (hz : z / ∏ l, x l ^ e l ∈ S)
     (h1 : ‖z / ∏ l, x l ^ e l‖ = 1) : IsUnitTimesLaurentMonomial S x z := by
   refine ⟨_, hz, h1, e, ?_⟩

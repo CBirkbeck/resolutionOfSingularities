@@ -13,6 +13,7 @@ variable {k K K' K'' : Type u} [CommRing k] [IsLocalRing k] [Field K] [Algebra k
   [Algebra K K''] [Algebra K' K''] [IsScalarTower k K K''] [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_isNormalAffineChart_isHomogeneous_mem_spec (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hG : GradingProperties k) (hI : IdealSheafProperties k) {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {e mt : ℕ} {s : Fin e → k}
     {t : Fin mt → k} {φ : k →+* k} {V : PerfectCompleteValuation p O}
     {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : FrameOverBase F₀ l K'} {X'' : FrameOverBase F₀ (l + 1) K''} {Nn Dd : IdealSheaf k K'} {r : ℕ}

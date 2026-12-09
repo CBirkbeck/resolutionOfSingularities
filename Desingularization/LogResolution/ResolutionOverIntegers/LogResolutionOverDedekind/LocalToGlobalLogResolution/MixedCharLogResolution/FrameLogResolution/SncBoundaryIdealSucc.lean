@@ -10,6 +10,7 @@ section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity in
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mul_mem_boundaryIdealWithDivisors_of_mem_subalgebra {π : IdealSheaf k K} {m : ℕ} {D : Fin m → Set (Subalgebra k K)} {R : Subalgebra k K} {r z : K}
     (hr : r ∈ R) (hz : z ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R) : r * z ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul spanIn at *
@@ -69,7 +70,7 @@ theorem isSncAt_boundaryIdealWithDivisors_succ_of_isSncAt {X : PointSpace k K} (
       ∀ z ∈ R, z ∈ nonUnitsIn O' ↔ z ∈ spanIn R {C.boundaryEquation l} := by
     intro O' hi hRO' l hl z hz
     obtain ⟨hOA, hval, hnoe, -⟩ := hcomp O' hi hRO'
-    haveI := hnoe
+    have := hnoe
     constructor
     · exact mem_spanIn_singleton_of_mem_nonUnitsIn hRO' hval (exists_isUnitIn_mul_mem_of_mem_spec hOA hAR) hl (hx0 l) (hpr l) (hnu l) hz
     · intro h
@@ -90,7 +91,7 @@ theorem isSncAt_boundaryIdealWithDivisors_succ_of_isSncAt {X : PointSpace k K} (
   have hκ : ∀ O' ∈ T, C.boundaryEquation (κ O') ∈ nonUnitsIn O' := by
     intro O' h
     have he := hmon O' (hTi O' h).1 (hTi O' h).2
-    simp only [κ, dif_pos he]
+    simp only [κ, dite_eq_left he]
     exact he.choose_spec
   have hκj : ∀ O' ∈ T, κ O' ≠ j := by
     intro O' h e
@@ -181,9 +182,9 @@ theorem isSncAt_boundaryIdealWithDivisors_succ_of_isSncAt {X : PointSpace k K} (
         intro i _
         unfold dropCoordinate
         by_cases hij : i = j
-        · rw [if_pos hij]
+        · rw [ite_eq_left hij]
           exact mem_spanIn_singleton_iff.2 ⟨a' * c', hwR, by ring⟩
-        · rw [if_neg hij]
+        · rw [ite_eq_right hij]
           have h1 : (a' * c' * C.boundaryEquation j) ^ n ∈ spanIn R {C.boundaryEquation i} :=
             mem_spanIn_singleton_trans (prod_pow_mem_spanIn_singleton hxR b₀ (hb₀ i)) hn
           rw [mul_pow] at h1

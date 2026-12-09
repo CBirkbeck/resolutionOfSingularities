@@ -30,7 +30,7 @@ theorem isGaussTuple_fourthScale_mul_tau (D : PushedPointData X L) :
   have := isGaussTuple_mul (isGaussTuple_mono (le_of_pushedPointData D) h1) (fun _ => (X.ν₄ : K))
   simpa [mul_comm, radius] using this
 
-theorem radius_pos (D : PushedPointData X L) : 0 < radius D := mul_pos (inv_pos.2 D.Y.ru_pos) (nnnorm_pos.2 (fourthScale_ne_zero X))
+theorem radius_pos (D : PushedPointData X L) : 0 < radius D := mul_pos (inv_pos.2 D.Y.ru_pos) (nnNorm_pos.2 (fourthScale_ne_zero X))
 
 theorem radius_le_one (D : PushedPointData X L) : radius D ≤ 1 := by
   have h2 := nnnorm_fourthScale_lt_gaussRadius D

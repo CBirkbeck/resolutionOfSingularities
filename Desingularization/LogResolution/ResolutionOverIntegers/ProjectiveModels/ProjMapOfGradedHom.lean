@@ -84,7 +84,7 @@ noncomputable def Desingularization.LogResolution.ExistenceOfResolution.Normaliz
         ProjectiveSpectrum.isPrime _
       apply +allowSynthFailures RingHom.isLocalHom_comp
       apply +allowSynthFailures RingHom.isLocalHom_comp
-      all_goals first | exact h1 | exact h2 | skip
+      all_goals try exact h1
       constructor
       intro x hx
       rw [← HomogeneousLocalization.isUnit_iff_isUnit_val] at hx ⊢

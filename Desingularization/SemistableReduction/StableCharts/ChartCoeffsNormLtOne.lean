@@ -22,7 +22,7 @@ theorem HasChartCoeffsNormLtOne.inv {g : L} (hg : HasChartCoeffsNormLtOne A z C 
 
 theorem HasChartCoeffsNormLtOne.one : HasChartCoeffsNormLtOne A z C 1 := by
   refine ⟨Desingularization.SemistableReduction.FormalFlows.ScaledCoeffsInChartIffBall.NormalizedCoeffsMem.one A z C, fun e he => ?_⟩
-  rw [normalizedCoeff_one, if_neg (by omega), norm_zero]
+  rw [normalizedCoeff_one, ite_eq_right (by omega), norm_zero]
   exact zero_lt_one
 
 theorem HasChartCoeffsNormLtOne.pow {g : L} (hg : HasChartCoeffsNormLtOne A z C g) (n : ℕ) : HasChartCoeffsNormLtOne A z C (g ^ n) := by
@@ -32,7 +32,7 @@ theorem HasChartCoeffsNormLtOne.pow {g : L} (hg : HasChartCoeffsNormLtOne A z C 
 
 theorem HasChartCoeffsNormLtOne.zpow {g : L} (hg : HasChartCoeffsNormLtOne A z C g) (n : ℤ) : HasChartCoeffsNormLtOne A z C (g ^ n) := by
   rcases n with n | n
-  · rw [Int.ofNat_eq_coe, zpow_natCast]; exact hg.pow A z C n
+  · rw [Int.ofNat_eq_natCast, zpow_natCast]; exact hg.pow A z C n
   · rw [zpow_negSucc]; exact (hg.pow A z C _).inv A z C
 
 theorem HasChartCoeffsNormLtOne.prod {ι : Type} (s : Finset ι) {F : ι → L} (h : ∀ i ∈ s, HasChartCoeffsNormLtOne A z C (F i)) :
@@ -59,7 +59,7 @@ theorem hasChartCoeffsNormLtOne_of_isMonomial (hα : ScaledCoeffsInChart A C z) 
     rfl
   have he1 : ‖e‖ = 1 := by
     have : ‖e‖₊ = 1 := hw
-    rw [← coe_nnnorm, this, NNReal.coe_one]
+    rw [← coe_nnNorm, this, NNReal.coe_one]
   have he0 : e ≠ 0 := by
     intro h
     rw [h, norm_zero] at he1

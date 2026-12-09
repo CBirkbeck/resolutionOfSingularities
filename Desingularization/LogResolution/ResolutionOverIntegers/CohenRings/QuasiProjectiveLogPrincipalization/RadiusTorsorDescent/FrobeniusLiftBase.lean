@@ -44,6 +44,7 @@ variable {k : Type u} [CommRing k] [IsDomain k] [IsNoetherianRing k]
 variable {K K₂ : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] [Field K₂] [Algebra k K₂] [FaithfulSMul k K₂]
   [Algebra K K₂] [IsScalarTower k K K₂]
 
+omit [IsDomain k] [IsNoetherianRing k] [FaithfulSMul k K] [FaithfulSMul k K₂] in
 theorem isIntegral_of_isIntegral_subalgebra_le_range {B : Subalgebra k K₂} (hB : B ≤ (IsScalarTower.toAlgHom k K K₂).range) {x : K₂}
     (hx : IsIntegral B x) : IsIntegral K x := by
   obtain ⟨P, hPm, hP⟩ := hx
@@ -67,6 +68,7 @@ theorem isIntegral_of_isIntegral_subalgebra_le_range {B : Subalgebra k K₂} (hB
   rw [hc]
   exact hP
 
+omit [IsDomain k] [IsNoetherianRing k] [FaithfulSMul k K] [FaithfulSMul k K₂] in
 theorem isIntegral_of_mem_radiusTorsorOfIdeals_zero {j : ℕ} {G : TorusGrading k K j} {V' : PointSpace k K} {N D : IdealSheaf k K} {T : K₂} {R' : Subalgebra k K₂}
     (hR' : R' ∈ radiusTorsorOfIdeals G V' N D 0 T) {x : K₂} (hx : x ∈ R') : IsIntegral K x := by
   obtain ⟨A, m₁, m₂, -, q, -, rfl⟩ := hR'
@@ -93,6 +95,7 @@ theorem isIntegral_of_mem_radiusTorsorOfIdeals_zero {j : ℕ} {G : TorusGrading 
       exact (algebraicClosure K K₂).inv_mem hb
   exact (hmemL x).1 (hloc hx)
 
+omit [FaithfulSMul k K] [IsDomain k] in
 theorem radius_pos_of_isRadiusTorsorVariable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {F₂ : EquivariantBoundaryVariety k K₂ (j + 1)} {T : K₂} {r₀ : ℕ}
     (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) : 0 < r₀ := by
   rcases Nat.eq_zero_or_pos r₀ with h0 | h

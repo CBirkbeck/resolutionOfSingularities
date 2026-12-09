@@ -150,7 +150,7 @@ theorem mem_map_coe_of_homogeneousComponentPoly_mem [IsNoetherianRing A]
     rw [map_sum, Finset.sum_congr rfl fun g hg => hterm g hg d, ← MvPolynomial.coeff_sum]
     have : ∑ g ∈ G, c d.degree g * g = homogeneousComponentPoly d.degree f := by
       rw [← hcs d.degree]; rfl
-    rw [this, coeff_homogeneousComponentPoly, if_pos rfl]
+    rw [this, coeff_homogeneousComponentPoly, ite_eq_left rfl]
   rw [hfeq]
   exact Ideal.sum_mem _ fun g hg => Ideal.mul_mem_left _ _ (Ideal.mem_map_of_mem _ (hGI g hg))
 
@@ -163,7 +163,7 @@ theorem gradedCompletionIsDomain : GradedCompletionIsDomain.{u} := by
     have h2 := homogeneousComponentPoly_mem_of_mem_map I hI h1 0
     rw [show (1 : MvPowerSeries (Fin N) A) = ((1 : MvPolynomial (Fin N) A) : MvPowerSeries (Fin N) A) from
       MvPolynomial.coe_one.symm, homogeneousComponentPoly_coe, MvPolynomial.homogeneousComponent_zero] at h2
-    simp only [MvPolynomial.coeff_zero_one, map_one] at h2
+    simp only [AddMonoidAlgebra.coeff_one_zero, map_one] at h2
     exact hP.ne_top ((Ideal.eq_top_iff_one I).2 h2)
   · by_contra hcon
     push Not at hcon

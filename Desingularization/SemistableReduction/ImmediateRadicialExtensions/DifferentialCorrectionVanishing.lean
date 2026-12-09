@@ -32,8 +32,8 @@ theorem exists_smul_differentialCorrection_eq_zero (hTc : ∀ g, MvPowerSeries.c
     (B : Subalgebra k K) (hfrac : ∀ g : K, ∃ a ∈ B, ∃ h ∈ B, g = a / h)
     (hτB : ∀ j, τ j ∈ B) (x : B) (hx : ∀ j, taylorPartialDeriv T j x ∈ B) :
     ∃ m : B, m ≠ 0 ∧ m • differentialCorrection (T := T) B hτB x hx = 0 := by
-  haveI := isLocalization_nonZeroDivisors_of_forall_eq_div B hfrac
-  haveI := KaehlerDifferential.isLocalizedModule_map k B K (nonZeroDivisors B)
+  have := isLocalization_nonZeroDivisors_of_forall_eq_div B hfrac
+  have := KaehlerDifferential.isLocalizedModule_map k B K (nonZeroDivisors B)
   obtain ⟨c, hc⟩ := IsLocalizedModule.exists_of_eq (S := nonZeroDivisors B)
     (f := KaehlerDifferential.map k k B K) (x₁ := differentialCorrection (T := T) B hτB x hx) (x₂ := 0)
     (by rw [map_differentialCorrection_field_eq_zero hTc hτ hsep, map_zero])
@@ -45,8 +45,8 @@ theorem differentialCorrection_inclusion_eq_zero_of_smul (B C : Subalgebra k K) 
     (hx : ∀ j, taylorPartialDeriv T j x ∈ B) (m : B) (hm : m • differentialCorrection (T := T) B hτB x hx = 0)
     (hmC : ((m : K))⁻¹ ∈ C) (hm0 : (m : K) ≠ 0) :
     differentialCorrection (T := T) C (fun j => hBC (hτB j)) (Subalgebra.inclusion hBC x) (fun j => hBC (hx j)) = 0 := by
-  letI : Algebra B C := (Subalgebra.inclusion hBC).toAlgebra
-  haveI : IsScalarTower k B C := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra B C := (Subalgebra.inclusion hBC).toAlgebra
+  have : IsScalarTower k B C := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h1 := congrArg (KaehlerDifferential.map k k B C) hm
   rw [LinearMap.map_smul, map_zero, map_differentialCorrection_of_le] at h1
   have hu : IsUnit (Subalgebra.inclusion hBC m) :=

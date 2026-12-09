@@ -14,7 +14,7 @@ lemma pderiv_eq_aeval_pderiv_frobeniusDecomposition (N : ℕ) (f : Desingulariza
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv i f = MvPolynomial.aeval (fun l => (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
       (MvPolynomial.pderiv i (frobeniusDecomposition p (N + 1) f)) := by
   classical
-  haveI := charP_mvPowerSeries (σ := Fin j) (R := P) p
+  have := charP_mvPowerSeries (σ := Fin j) (R := P) p
   conv_lhs => rw [← (isPowerCoeffDecomposition_frobeniusDecomposition (p := p) (N + 1) f).2]
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, derivation_aeval]
   have h0 : mapCoeffsAdd (MvPowerSeries.pderiv (R := P) i).toLinearMap.toAddMonoidHom (frobeniusDecomposition p (N + 1) f) = 0 := by
@@ -37,7 +37,7 @@ theorem isTaylorExpansionInCoords_unique {j : ℕ} {P : Type u} [NormedField P] 
     [PerfectRing P p] (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hJ : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β) ≠ 0)
     (T₁ T₂ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (h₁ : IsTaylorExpansionInCoords β T₁)
     (h₂ : IsTaylorExpansionInCoords β T₂) : T₁ = T₂ := by
-  haveI := charP_mvPowerSeries (σ := Fin j) (R := P) p
+  have := charP_mvPowerSeries (σ := Fin j) (R := P) p
   have hu : IsUnit (constantCoeff (T₁.toRingHom (Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (β a)).det)) := by
     show IsUnit (constantCoeff (T₁ (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)))
     rw [h₁.1]
@@ -49,7 +49,7 @@ theorem isTaylorExpansionInCoords_unique {j : ℕ} {P : Type u} [NormedField P] 
     T₁.toRingHom T₂.toRingHom (fun f => by
       show constantCoeff (T₁ f) = constantCoeff (T₂ f); rw [h₁.1, h₂.1])
     (fun m => by show T₁ (β m) = T₂ (β m); rw [h₁.2, h₂.2]) hu
-  exact AlgHom.coe_ringHom_injective this
+  exact AlgHom.toRingHom_injective this
 
 section
 variable {j : ℕ} {P : Type*} [CommRing P]
@@ -75,8 +75,7 @@ lemma coeff_sumElim_mul (a b : MvPowerSeries (Fin j ⊕ Fin j) P) (I K : Fin j �
   rw [coeff_mul, ← Finset.sum_product']
   let e := Finsupp.sumFinsuppAddEquivProdFinsupp (α := Fin j) (β := Fin j) (M := ℕ)
   have hl : ∀ M, Finsupp.sumElim (e M).1 (e M).2 = M := fun M => by
-    ext (x | x) <;> simp [e, Finsupp.fst_sumFinsuppAddEquivProdFinsupp,
-      Finsupp.snd_sumFinsuppAddEquivProdFinsupp]
+    ext (x | x) <;> simp [e]
   refine Finset.sum_nbij' (fun M => (((e M.1).2, (e M.2).2), ((e M.1).1, (e M.2).1)))
     (fun z => (Finsupp.sumElim z.2.1 z.1.1, Finsupp.sumElim z.2.2 z.1.2)) ?_ ?_ ?_ ?_ ?_
   · intro M hM
@@ -97,8 +96,7 @@ lemma coeff_sumElim_mul (a b : MvPowerSeries (Fin j ⊕ Fin j) P) (I K : Fin j �
   · intro M _
     simp only [hl]
   · intro z _
-    ext x <;> simp [e, Finsupp.fst_sumFinsuppAddEquivProdFinsupp,
-      Finsupp.snd_sumFinsuppAddEquivProdFinsupp]
+    ext x <;> simp [e]
   · intro M _
     simp only [hl]
 
@@ -109,11 +107,11 @@ noncomputable def curryRingHom : MvPowerSeries (Fin j ⊕ Fin j) P →+* MvPower
     ext K I
     rw [coeff_coeff_curry, coeff_one, coeff_one]
     by_cases hK : K = 0
-    · subst hK; rw [if_pos rfl, coeff_one]
+    · subst hK; rw [ite_eq_left rfl, coeff_one]
       by_cases hI : I = 0
       · subst hI; simp
-      · rw [if_neg (fun h => hI (sumElim_eq_zero_iff.1 h).1), if_neg hI]
-    · rw [if_neg (fun h => hK (sumElim_eq_zero_iff.1 h).2), if_neg hK, map_zero]
+      · rw [ite_eq_right (fun h => hI (sumElim_eq_zero_iff.1 h).1), ite_eq_right hI]
+    · rw [ite_eq_right (fun h => hK (sumElim_eq_zero_iff.1 h).2), ite_eq_right hK, map_zero]
   map_mul' a b := by
     ext K I
     rw [coeff_coeff_curry, coeff_sumElim_mul, coeff_mul, map_sum]

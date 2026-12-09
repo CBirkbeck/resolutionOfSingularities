@@ -24,12 +24,12 @@ lemma hasCoeffsIn_iff_mem_range_map (F : Subfield κ) (q : MvPolynomial (Fin m) 
       exact c.2
 
 lemma hasCoeffsIn_bind₁ {F : Subfield κ} {H : Fin m → MvPolynomial (Fin m) κ} (hH : ∀ l, HasCoeffsIn F (H l))
-    {q : MvPolynomial (Fin m) κ} (hq : HasCoeffsIn F q) : HasCoeffsIn F (MvPolynomial.bind₁ H q) := by
+    {q : MvPolynomial (Fin m) κ} (hq : HasCoeffsIn F q) : HasCoeffsIn F (MvPolynomial.aeval H q) := by
   rw [hasCoeffsIn_iff_mem_range_map] at hq ⊢
   obtain ⟨q', rfl⟩ := hq
   choose H' hH' using fun l => (hasCoeffsIn_iff_mem_range_map F (H l)).1 (hH l)
-  refine ⟨MvPolynomial.bind₁ H' q', ?_⟩
-  rw [MvPolynomial.map_bind₁,
+  refine ⟨MvPolynomial.aeval H' q', ?_⟩
+  rw [MvPolynomial.map_aeval_eq_aeval_map_map,
     show (fun i => MvPolynomial.map F.subtype (H' i)) = H from funext hH']
 
 lemma hasCoeffsIn_map {F : Subfield κ} (σ : κ →+* κ) (hσ : ∀ x ∈ F, σ x ∈ F) {q : MvPolynomial (Fin m) κ}
@@ -43,11 +43,11 @@ lemma apply_eval_eq_eval_map (σ : κ →+* κ) (u : Fin m → κ) (q : MvPolyno
   rfl
 
 lemma eval_bind₁ (H : Fin m → MvPolynomial (Fin m) κ) (u : Fin m → κ) (q : MvPolynomial (Fin m) κ) :
-    MvPolynomial.eval u (MvPolynomial.bind₁ H q) = MvPolynomial.eval (fun i => MvPolynomial.eval u (H i)) q := by
+    MvPolynomial.eval u (MvPolynomial.aeval H q) = MvPolynomial.eval (fun i => MvPolynomial.eval u (H i)) q := by
   induction q using MvPolynomial.induction_on with
   | C a => simp
   | add p q hp hq => simp [hp, hq]
-  | mul_X p i hp => simp [hp, MvPolynomial.bind₁_X_right]
+  | mul_X p i hp => simp [hp, MvPolynomial.aeval_X]
 
 lemma IsGeneric.map_ringEquiv_symm {F : Subfield κ} {t : Fin m → κ} (ht : IsGeneric F t) (σ : κ ≃+* κ)
     (hσ : ∀ x ∈ F, σ x ∈ F) : IsGeneric F (fun i => σ.symm (t i)) := by

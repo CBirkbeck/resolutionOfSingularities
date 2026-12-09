@@ -13,19 +13,22 @@ variable {Q : Type u} [NormedField Q] {n j : ℕ}
 def gluePoint (a : Fin j → Q) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Q) : Fin n → Q :=
   fun m => if h : (m : ℕ) < j then a ⟨m, h⟩ else b ⟨m, not_lt.1 h⟩
 
+omit [NormedField Q] in
 lemma gluePoint_castLE (hj : j ≤ n) (a : Fin j → Q) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Q) (m : Fin j) :
     gluePoint a b (Fin.castLE hj m) = a m := by
-  simp only [gluePoint, Fin.coe_castLE, m.2, dif_pos]
+  simp only [gluePoint, Fin.val_castLE, m.2, dite_eq_left]
 
+omit [NormedField Q] in
 lemma gluePoint_apply_val (a : Fin j → Q) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Q) (l : Desingularization.NonarchimedeanAnalysis.FrameIndex n j) : gluePoint a b l.1 = b l := by
-  simp only [gluePoint, dif_neg (not_lt.2 l.2)]
+  simp only [gluePoint, dite_eq_right (not_lt.2 l.2)]
 
+omit [NormedField Q] in
 lemma eq_gluePoint_castLE (hj : j ≤ n) (x : Fin n → Q) :
     x = gluePoint (fun m => x (Fin.castLE hj m)) (fun l : Desingularization.NonarchimedeanAnalysis.FrameIndex n j => x l.1) := by
   funext m
   by_cases h : (m : ℕ) < j
-  · simp only [gluePoint, dif_pos h]; rfl
-  · simp only [gluePoint, dif_neg h]
+  · simp only [gluePoint, dite_eq_left h]; rfl
+  · simp only [gluePoint, dite_eq_right h]
 
 lemma norm_gluePoint_lt_one {a : Fin j → Q} {b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Q} (ha : ∀ m, ‖a m‖ < 1) (hb : ∀ l, ‖b l‖ < 1) (m : Fin n) :
     ‖gluePoint a b m‖ < 1 := by
@@ -68,6 +71,7 @@ theorem evalTsum_fiberAt (hj : j ≤ n) {a : Fin j → Q} {b : Desingularization
   rw [show coeff J (DeckTransformations.fiberCoeff hj f I) = coeff (combineExponents hj J I) f from rfl]
   ring
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma monomialEval_map {σ : Type} (i : Q →+* Q) (a : σ → Q) (I : σ →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => i (a m)) I = i (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I) := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, map_prod, map_pow]
@@ -87,9 +91,11 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q] {n j : ℕ}
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma hasBoundedCoeffs_fiberCoeff (hj : j ≤ n) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (DeckTransformations.fiberCoeff hj f I) := by
   obtain ⟨C, hC⟩ := hf; exact ⟨C, fun J => hC _⟩
 
+omit [CompleteSpace Q] in
 lemma hasBoundedCoeffs_fiberAt (hj : j ≤ n) {a : Fin j → Q} (ha : ∀ m, ‖a m‖ < 1) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (DeckTransformations.restrictToFiberAt hj a f) := by
   refine ⟨Desingularization.NonarchimedeanAnalysis.supNorm f, fun I => ?_⟩
@@ -116,6 +122,7 @@ lemma evalTsum_comp {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Pol
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_of_le hA (le_max_left ρ1 ρ2)) (le_max_of_le_left h10) (max_lt h11 h21)
     (fun m => (hx2 m).trans (le_max_right _ _)) hf
 
+omit [CompleteSpace Q] in
 lemma inOpenUnitPolydisc_evalTsum {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) {x : Fin j → Q} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => Desingularization.NonarchimedeanAnalysis.evalTsum x (τ m) := by
   obtain ⟨ρ1, h10, h11, hA⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hτ

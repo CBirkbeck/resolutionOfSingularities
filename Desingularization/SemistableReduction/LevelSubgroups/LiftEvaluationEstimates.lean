@@ -12,6 +12,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {K' : Subfield P} {CC : Subring P} {r : ℕ} {a : Fin r → P}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma hasSum_map_of_norm_le (ψ : CC →+ P) (hψ : ∀ z, ‖ψ z‖ ≤ ‖(z : P)‖) {ι : Type*} {F : ι → CC} {y : CC}
     (h : HasSum (fun i => (F i : P)) (y : P)) : HasSum (fun i => ψ (F i)) (ψ y) := by
   unfold HasSum at *
@@ -24,7 +25,7 @@ lemma hasSum_map_of_norm_le (ψ : CC →+ P) (hψ : ∀ z, ‖ψ z‖ ≤ ‖(z 
 lemma summable_coeff_mul_monomial {cs : MvPowerSeries (Fin r) P} (hcs : Desingularization.NonarchimedeanAnalysis.IsRestricted cs) {w : Fin r → P}
     (hw : ∀ ν, ‖w ν‖ ≤ 1) : Summable (fun I => coeff I cs * I.prod fun m e => w m ^ e) := by
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.summable_of_finite_setOf_le_norm fun ε hε => (hcs ε hε).subset fun I hI => ?_
-  simp only [Set.mem_setOf_eq, norm_mul] at hI ⊢
+  simp only [Set.mem_ofPred_eq, norm_mul] at hI ⊢
   exact hI.trans (mul_le_of_le_one_right (norm_nonneg _) (norm_finsuppProd_pow_le_one hw I))
 
 lemma norm_sub_evalAt_le (haff : IsAffinoidPresentation K' CC a) (x : CC →+* P) (hb : ∀ y : CC, ‖x y‖ ≤ ‖(y : P)‖)
@@ -85,6 +86,7 @@ lemma exists_norm_sub_le_of_isBoundedCloseToInclusion (haff : IsAffinoidPresenta
   · exact max_le (le_max_left _ _) (le_trans (le_max_right _ _) (le_max_left _ _))
   · exact le_max_right _ _
 
+omit [CompleteSpace P] in
 lemma norm_sub_lt_one_of_hasResidueFlowAt {D : ℕ → CC → CC} {t : P} (haff : IsAffinoidPresentation K' CC a) {x x' : CC →+* P}
     (hx : HasResidueFlowAt D t x) (hx' : HasResidueFlowAt D t x') (ν : Fin r) :
     ‖x ⟨a ν, (haff.1 ν).1⟩ - x' ⟨a ν, (haff.1 ν).1⟩‖ < 1 := by

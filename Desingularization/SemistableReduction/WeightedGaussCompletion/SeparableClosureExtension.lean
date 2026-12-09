@@ -9,16 +9,16 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvari
 theorem exists_separableClosure_ringEquiv_extending {κ₁ κ₂ : Type u} [Field κ₁] [Field κ₂] (e : κ₁ ≃+* κ₂) :
     ∃ f : SeparableClosure κ₁ ≃+* SeparableClosure κ₂,
       ∀ c, f (algebraMap κ₁ _ c) = algebraMap κ₂ _ (e c) := by
-  letI : Algebra κ₁ (SeparableClosure κ₂) :=
+  let : Algebra κ₁ (SeparableClosure κ₂) :=
     ((algebraMap κ₂ (SeparableClosure κ₂)).comp e.toRingHom).toAlgebra
-  haveI : Algebra.IsSeparable κ₁ (SeparableClosure κ₂) :=
+  have : Algebra.IsSeparable κ₁ (SeparableClosure κ₂) :=
     Algebra.IsSeparable.of_equiv_equiv e.symm (RingEquiv.refl _) (by
       ext c; simp [RingHom.algebraMap_toAlgebra])
-  haveI : IsSepClosure κ₁ (SeparableClosure κ₂) := ⟨inferInstance, inferInstance⟩
+  have : IsSepClosure κ₁ (SeparableClosure κ₂) := ⟨inferInstance, inferInstance⟩
   refine ⟨(IsSepClosure.equiv κ₁ (SeparableClosure κ₁) (SeparableClosure κ₂)).toRingEquiv,
     fun c => ?_⟩
   have := (IsSepClosure.equiv κ₁ (SeparableClosure κ₁) (SeparableClosure κ₂)).commutes c
-  simpa [RingHom.algebraMap_toAlgebra] using this
+  simp [RingHom.algebraMap_toAlgebra]
 
 theorem isWound_map_ringEquiv {κ₁ κ₂ : Type u} [Field κ₁] [Field κ₂] (e : κ₁ ≃+* κ₂) {m : ℕ}
     (J : Set (MvPolynomial (Fin m) κ₁)) (hJ : IsWound J) :
@@ -85,12 +85,12 @@ theorem isWound_map_ringEquiv {κ₁ κ₂ : Type u} [Field κ₁] [Field κ₂]
     have := congrFun (congrFun h0 a) l
     simp only [Matrix.map_apply] at this ⊢
     simp only [γ₁, Matrix.map_apply, Φ, Polynomial.mapEquiv_symm_apply, Polynomial.coeff_map]
-    rw [this]; rcases eq_or_ne a l with rfl | hal <;> simp [Matrix.one_apply, *]
+    rw [this]; rcases eq_or_ne a l with rfl | hal <;> simp [*]
   have h1 := hJ γ₁ hst1 h01
   ext a l
   have h2 := congrFun (congrFun h1 a) l
   simp only [γ₁, Matrix.map_apply] at h2
   have : γ₂ a l = Φ (Φ.symm (γ₂ a l)) := (RingEquiv.apply_symm_apply _ _).symm
-  rw [this, h2]; rcases eq_or_ne a l with rfl | hal <;> simp [Matrix.one_apply, *]
+  rw [this, h2]; rcases eq_or_ne a l with rfl | hal <;> simp [*]
 
 end Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvariantElements

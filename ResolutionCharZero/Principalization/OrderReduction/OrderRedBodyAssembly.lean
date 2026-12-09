@@ -104,7 +104,7 @@ theorem baseChangeValid : OrderRedFBC.BaseChangeValid.{u} := by
   unfold Hironaka.OrderRedFBC.BaseChangeValid
   intros
   apply MarkedTriple.valid_baseChange
-  all_goals assumption
+  assumption
 
 theorem baseChangeOrder : OrderRedFBC.BaseChangeOrder.{u} := by
   intro T L _ _ f hV y
@@ -219,14 +219,14 @@ private theorem nonUnitPart_map_filter_append {X Y : Scheme.{u}}
   | nil => rfl
   | cons D L ih =>
       by_cases hpD : p D = true
-      · rw [List.filter_cons, if_pos hpD, List.map_cons, List.map_cons,
+      · rw [List.filter_cons, ite_eq_left hpD, List.map_cons, List.map_cons,
           List.cons_append, List.cons_append]
         by_cases hfD : f D = ⊤
         · rw [hfD, OrderRedBody.nonUnitPart_cons_top, OrderRedBody.nonUnitPart_cons_top]
           exact ih
         · rw [OrderRedBody.nonUnitPart_cons_of_ne_top hfD, OrderRedBody.nonUnitPart_cons_of_ne_top hfD, ih]
       · have hDtop : D = ⊤ := hp D (by simpa using hpD)
-        rw [List.filter_cons, if_neg hpD, List.map_cons, List.cons_append, hDtop, hf,
+        rw [List.filter_cons, ite_eq_right hpD, List.map_cons, List.cons_append, hDtop, hf,
           OrderRedBody.nonUnitPart_cons_top]
         exact ih
 
@@ -544,7 +544,7 @@ theorem mainFunctor_baseChange_isStrictPullbackSeq
         ((T.baseChange K f).withBoundary E') hV' hP' hOS hempS
     · exact Hironaka.MaxContactFunctor.mainFunctor_length_eq_zero hinv (fun d => d ≤ n) A
         T hV hP hO hemp
-  · have hne : (coSupport T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hemp
+  · have hne : (coSupport T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hemp
     have hyp : MaxContactFunctor.Hyp (fun d => d ≤ n) T := ⟨hP, hO, hne, hV⟩
     have hneS : (coSupport ((T.baseChange K f).withBoundary E').ideal
         ((T.baseChange K f).withBoundary E').mult).Nonempty := by
@@ -722,7 +722,7 @@ theorem mainFunctor_baseChange_isPullbackSeq
     exact Hironaka.isPullbackSeq_of_length_zero_both _ _ _ hlen' hlen
   · have hhyp' : MaxContactFunctor.Hyp (fun d => d ≤ n)
         ((T.baseChange K f).withBoundary E') :=
-      ⟨hP', hO2, Set.nonempty_iff_ne_empty.mpr hemp, hV'⟩
+      ⟨hP', hO2, Set.ne_empty_iff_nonempty.mp hemp, hV'⟩
     have hct := center_mainFunctor_ne_top hinv (fun d => d ≤ n) A
       (maxContactStarFacts hinv n A L hdiv) (markingDescends hinv (fun d => d ≤ n) A)
       ((T.baseChange K f).withBoundary E') hhyp'
@@ -803,7 +803,7 @@ theorem mainFunctor_isPullbackSeq_of_smooth
         ((T.pullbackAlong Y q h).withBoundary E') hV' hP' hOS hempS
     · exact Hironaka.MaxContactFunctor.mainFunctor_length_eq_zero hinv (fun d => d ≤ n) A
         T hV hP hO hemp
-  · have hne : (coSupport T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hemp
+  · have hne : (coSupport T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hemp
     have hyp : Hironaka.MaxContactFunctor.Hyp (fun d => d ≤ n) T := ⟨hP, hO, hne, hV⟩
     by_cases hempS : coSupport (T.ideal.comap h) T.mult = ∅
     · have hempS' : coSupport ((T.pullbackAlong Y q h).withBoundary E').ideal
@@ -821,7 +821,7 @@ theorem mainFunctor_isPullbackSeq_of_smooth
     · have hneS : (coSupport ((T.pullbackAlong Y q h).withBoundary E').ideal
           ((T.pullbackAlong Y q h).withBoundary E').mult).Nonempty := by
         rw [hidS, hmultS]
-        exact Set.nonempty_iff_ne_empty.mpr hempS
+        exact Set.ne_empty_iff_nonempty.mp hempS
       have _hypS : Hironaka.MaxContactFunctor.Hyp (fun d => d ≤ n)
           ((T.pullbackAlong Y q h).withBoundary E') := ⟨hP', hOS, hneS, hV'⟩
       have htrimv : (Hironaka.MaxContactBody.trim T).Valid := trimValid.{u} T hV
@@ -983,7 +983,7 @@ theorem descentFacts (hinv : IsoInvariance.{u}) (n : ℕ)
           hemp
       omega
     · have hne : (Hironaka.coSupport T.ideal T.mult).Nonempty :=
-        Set.nonempty_iff_ne_empty.mpr hemp
+        Set.ne_empty_iff_nonempty.mp hemp
       have hyp : Hironaka.MaxContactFunctor.Hyp (fun d => d ≤ n) T := ⟨hP, hO, hne, hV⟩
       obtain ⟨dd, hdd, heq⟩ :=
         Hironaka.MaxContactFunctor.exists_blowupData_coverSeq_trim hstarMC hmd trimValid.{u}

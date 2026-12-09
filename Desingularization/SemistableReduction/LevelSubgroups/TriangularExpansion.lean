@@ -65,7 +65,7 @@ lemma exists_triangular_expansion_basisCoeffComponent_linearSubst {I : Ideal (Mv
   have hsum : ∑ i', C (e i') * F.y i' = ∑ i', C (c' i') * F.y i' + c • F.y i := by
     simp only [e, C_add, add_mul, Finset.sum_add_distrib, smul_eq_C_mul]
     congr 1
-    simp only [apply_ite C, C_0, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [apply_ite C, C_0, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   have hdiff : w - ∑ i', C (e i') * F.y i' = V - ∑ i', C (c' i') * F.y i' := by
     rw [hsum]; simp only [V]; ring
   have hI : w - ∑ i', C (e i') * F.y i' ∈ I := by rw [hdiff]; exact hc'I
@@ -77,10 +77,10 @@ lemma exists_triangular_expansion_basisCoeffComponent_linearSubst {I : Ideal (Mv
       exact Submodule.smul_mem _ _ (mem_restrictSupport_degree_le_of_weightLtSet (basis_mem_restrictSupport_weightLtSet F (Nat.lt_succ_self _)))
     exact totalDegree_le_iff_forall_degree_le.mpr fun s hs => h1 (Finset.mem_coe.mpr hs)
   refine ⟨e, fun i' hi' => ?_, ?_, hI, fun i' => ?_⟩
-  · simp only [e, hc'0 i' (F.mono hi').le, zero_add, if_neg (ne_of_gt hi')]
-  · simp only [e, hc'0 i le_rfl, zero_add, if_true]
+  · simp only [e, hc'0 i' (F.mono hi').le, zero_add, ite_eq_right (ne_of_gt hi')]
+  · simp only [e, hc'0 i le_rfl, zero_add, ite_true]
   · have : w = (w - ∑ i', C (e i') * F.y i') + ∑ i', C (e i') * F.y i' := by ring
     rw [this, coeffFunctional_add, hl1 i' _ hI hdeg, coeffFunctional_sum_C_mul, zero_add]
-    simp only [hl2, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [hl2, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 end Desingularization.SemistableReduction.AnalyticFrames.DiagonalLeadingTerm

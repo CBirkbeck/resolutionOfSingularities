@@ -14,6 +14,7 @@ lemma factorial_ne_zero {n : ℕ} (hn : n < p) : ((n.factorial : κ)) ≠ 0 := b
   rw [Ne, CharP.cast_eq_zero_iff κ p]
   exact fun h => by have := (Nat.Prime.dvd_factorial (Fact.out)).mp h; omega
 
+omit [CharP κ p] in
 lemma truncatedExp_zero : truncatedExp p (κ := κ) (0 : A) = 1 := by
   unfold truncatedExp
   have hp : 0 < p := (Fact.out : p.Prime).pos
@@ -54,7 +55,7 @@ lemma truncatedExp_smul_add (x : A) (hx : x ^ p = 0) (s s' : κ) :
     have := inv_factorial_mul_choose p (κ := κ) k i hi' hk'
     calc ((k.factorial : κ))⁻¹ * (s ^ i * s' ^ (k - i) * (k.choose i : κ))
         = (((k.factorial : κ))⁻¹ * (k.choose i : κ)) * (s ^ i * s' ^ (k - i)) := by ring
-      _ = _ := by rw [this]; try ring
+      _ = _ := by rw [this]
   rw [rhs, Finset.sum_sigma', Finset.sum_sigma']
   symm
   refine Finset.sum_bij_ne_zero (fun ij _ _ => (⟨ij.2.1, ij.2.2⟩ : Σ _ : ℕ, ℕ)) ?_ ?_ ?_ ?_

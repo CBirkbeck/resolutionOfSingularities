@@ -23,6 +23,7 @@ variable {L : Type*} [CommRing L] [IsRegularLocalRing L] (F : L) {k : ℕ} (y : 
     (fun j => (maximalIdeal L).toCotangent ⟨(Fin.cases F y : Fin (k + 1) → L) j, hf j⟩))
 include hf hli
 
+omit hf hli [IsRegularLocalRing L] in
 theorem mk_mem_monomialDegreeIdeal_iff_mem_span (S' : Finset (Fin k)) (g : L) :
     Ideal.Quotient.mk (Ideal.span {F}) g ∈ monomialDegreeIdeal (fun i => Ideal.Quotient.mk (Ideal.span {F}) (y i)) S' 1 ↔
       g ∈ Ideal.span ((Fin.cases F y : Fin (k + 1) → L) '' (insert 0 (Fin.succ '' (S' : Set (Fin k))))) := by
@@ -37,8 +38,8 @@ theorem nonZeroDivisorCondition_mk_span_singleton :
     NonZeroDivisorCondition (fun i => Ideal.Quotient.mk (Ideal.span {F}) (y i)) ⊥ Finset.univ := by
   intro S' _ i _ hiS g hg
   obtain ⟨g', rfl⟩ := Ideal.Quotient.mk_surjective g
-  rw [bot_sup_eq, ← map_mul, mk_mem_monomialDegreeIdeal_iff_mem_span F y hf hli] at hg
-  rw [bot_sup_eq, mk_mem_monomialDegreeIdeal_iff_mem_span F y hf hli]
+  rw [bot_sup_eq, ← map_mul, mk_mem_monomialDegreeIdeal_iff_mem_span F y] at hg
+  rw [bot_sup_eq, mk_mem_monomialDegreeIdeal_iff_mem_span F y]
   have hp := isPrime_span_image_of_isRegularLocalRing _ hf hli inferInstance (insert 0 (Fin.succ '' (S' : Set (Fin k))))
   rcases hp.mem_or_mem hg with h | h
   · exfalso

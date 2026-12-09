@@ -13,6 +13,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 noncomputable def restrictQ (Y : PushedEmbedding X) : K →ₐ[k] Ω := Y.Q.comp (IntermediateField.inclusion le_sup_left)
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple (i : Fin N) : a i ∈ adjoinTuple K a :=
   (le_sup_right : adjoin k (range a) ≤ adjoinTuple K a) (subset_adjoin k _ ⟨i, rfl⟩)
 

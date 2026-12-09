@@ -42,14 +42,14 @@ def fractions (G : Subring (E₁ × E₂)) : Subring (E₁ × E₂) where
     rintro a b ⟨s, hs, h1, h1', h2⟩ ⟨t, ht, h3, h3', h4⟩
     exact ⟨s * t, mul_mem hs ht, mul_ne_zero h1 h3, mul_ne_zero h1' h3', by
       rw [mul_mul_mul_comm]; exact mul_mem h2 h4⟩
-  one_mem' := ⟨1, one_mem _, one_ne_zero, one_ne_zero, by simpa using one_mem G⟩
+  one_mem' := ⟨1, one_mem _, one_ne_zero, one_ne_zero, by simp⟩
   add_mem' := by
     rintro a b ⟨s, hs, h1, h1', h2⟩ ⟨t, ht, h3, h3', h4⟩
     refine ⟨s * t, mul_mem hs ht, mul_ne_zero h1 h3, mul_ne_zero h1' h3', ?_⟩
     have : (a + b) * (s * t) = a * s * t + b * t * s := by ring
     rw [this]
     exact add_mem (mul_mem h2 ht) (mul_mem h4 hs)
-  zero_mem' := ⟨1, one_mem _, one_ne_zero, one_ne_zero, by simpa using zero_mem G⟩
+  zero_mem' := ⟨1, one_mem _, one_ne_zero, one_ne_zero, by simp⟩
   neg_mem' := by
     rintro a ⟨s, hs, h1, h1', h2⟩
     exact ⟨s, hs, h1, h1', by rw [neg_mul]; exact neg_mem h2⟩

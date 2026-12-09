@@ -10,6 +10,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {W V' : PointSpace k K} {Nn Dd : IdealSheaf k K} {r : ℕ} {T : K'}
   {F' : EquivariantBoundaryVariety k K' (j + 1)} {Wp Vp : PointSpace k K'}
 
+omit [FaithfulSMul k K'] in
 theorem isNormalVariety_of_torsorDescentHypotheses (hV : VarietyProperties k) (hM : ModelProperties k) (H : TorsorDescentHypotheses F W V' Nn Dd r T F' Wp Vp) : IsNormalVariety V' :=
   hV.openVar K V' W (hM.var H.1).1 H.2.1 H.2.2.1
 

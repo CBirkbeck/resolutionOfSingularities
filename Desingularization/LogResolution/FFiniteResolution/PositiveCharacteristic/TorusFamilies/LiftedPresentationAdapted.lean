@@ -18,7 +18,7 @@ theorem preserves_cubeChartOfGenerator_of_isConstantCoeffSection (hKp : Preserva
   have hBn : cubeAlgebra i A₁ g v N ≤ GlobalPresentations.normalization (cubeAlgebra i A₁ g v N) := le_normalization _
   apply hKp.mapsCoeffsInto_normalization τ' hmove (cubeAlgebra_fg i A₁ g v N hA₁.1) (isFractionSubalgebra_cubeAlgebra i A₁ g v N hQ hA₁.2.1)
   intro f hf
-  refine hKp.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) τ' (B := GlobalPresentations.normalization (cubeAlgebra i A₁ g v N)) ?_ f hf
+  refine hKp.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)))) τ' (B := GlobalPresentations.normalization (cubeAlgebra i A₁ g v N)) ?_ f hf
   rintro x ((⟨a, ha, rfl⟩ | ⟨a, rfl⟩) | ⟨a, rfl⟩)
   · change HasCoeffsIn _ (τ' (i a))
     rw [hi]; intro d; rw [coeff_mapCoeffs]

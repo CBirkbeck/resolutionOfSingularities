@@ -21,14 +21,16 @@ theorem norm_sum_lt_one {ι : Type*} (s : Finset ι) (f : ι → Ω) (h : ∀ i 
     exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _)
       (max_lt (h a (by simp)) (ih fun i hi => h i (by simp [hi])))
 
+omit [IsUltrametricDist Ω] in
 theorem IsPrincipalUnit.norm_coeff_le_one {P : PowerSeries Ω} (hP : IsPrincipalUnit P) (n : ℕ) : ‖PowerSeries.coeff n P‖ ≤ 1 := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, hP.1, norm_one]
   · exact (hP.2 n hn).le
 
+omit [IsUltrametricDist Ω] in
 theorem isPrincipalUnit_one : IsPrincipalUnit (1 : PowerSeries Ω) := by
   refine ⟨map_one _, fun n hn => ?_⟩
-  rw [PowerSeries.coeff_one, if_neg hn.ne']; simp
+  rw [PowerSeries.coeff_one, ite_eq_right hn.ne']; simp
 
 theorem IsPrincipalUnit.mul {P Q : PowerSeries Ω} (hP : IsPrincipalUnit P) (hQ : IsPrincipalUnit Q) : IsPrincipalUnit (P * Q) := by
   refine ⟨by rw [map_mul, hP.1, hQ.1, one_mul], fun n hn => ?_⟩
@@ -39,8 +41,8 @@ theorem IsPrincipalUnit.mul {P Q : PowerSeries Ω} (hP : IsPrincipalUnit P) (hQ 
   rcases Nat.eq_zero_or_pos p.1 with h0 | h0
   · have : 0 < p.2 := by omega
     rw [mul_comm]
-    exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hQ.2 _ this) (hP.norm_coeff_le_one _)
-  · exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hP.2 _ h0) (hQ.norm_coeff_le_one _)
+    exact (mul_le_of_le_one_right (norm_nonneg _) (hP.norm_coeff_le_one _)).trans_lt (hQ.2 _ this)
+  · exact (mul_le_of_le_one_right (norm_nonneg _) (hQ.norm_coeff_le_one _)).trans_lt (hP.2 _ h0)
 
 def principalUnits : Submonoid (PowerSeries Ω) where
   carrier := {P | IsPrincipalUnit P}
@@ -65,7 +67,7 @@ theorem IsPrincipalUnit.left_of_mul {F A : PowerSeries Ω} (hFA : IsPrincipalUni
         · rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, h0, norm_one]
         · exact (ih i hi hi0).le
       rw [mul_comm]
-      exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hA.2 _ (by omega)) hFi
+      exact (mul_le_of_le_one_right (norm_nonneg _) hFi).trans_lt (hA.2 _ (by omega))
     have : PowerSeries.coeff n F = PowerSeries.coeff n (F * A) +
         -(∑ i ∈ Finset.range n, PowerSeries.coeff i F * PowerSeries.coeff (n - i) A) := by
       rw [hc]; ring
@@ -85,7 +87,7 @@ theorem norm_le_one_of_mem_localRing {L : IntermediateField k Ω} (C : MonomialC
   obtain ⟨g, hg, h, _, hh, rfl⟩ := hy'
   have h1 : ‖g‖₊ ≤ 1 := hB.2.1 g hg
   have h2 : ‖h‖₊ = 1 := hh
-  have h2' : ‖h‖ = 1 := by rw [← coe_nnnorm, h2, NNReal.coe_one]
+  have h2' : ‖h‖ = 1 := by rw [← coe_nnNorm, h2, NNReal.coe_one]
   rw [norm_div, h2', div_one]
   exact_mod_cast h1
 
@@ -131,6 +133,7 @@ theorem isPrincipalUnit_normalizedRescaledExpansion {L : IntermediateField k Ω}
   · rw [coeff_normalizedRescaledExpansion, norm_mul, norm_inv, inv_mul_lt_iff₀ (norm_pos_iff.2 hg0), mul_one]
     exact hlt n hn
 
+omit [IsUltrametricDist Ω] in
 theorem zpow_mul_pow_neg_toNat {x : Ω} (hx : x ≠ 0) (a : ℤ) : x ^ a * x ^ (-a).toNat = x ^ a.toNat := by
   have h : x ^ a = x ^ a.toNat / x ^ (-a).toNat := by
     rw [← zpow_natCast, ← zpow_natCast, ← zpow_sub₀ hx, Int.toNat_sub_toNat_neg]
@@ -152,7 +155,7 @@ theorem hasUnitScaledCoeffOfMonomialWitness {k : Type u} [Field k] {Ω : Type u}
   obtain ⟨u, huR, hu1, a, hfa⟩ := hf
   have hu1' : ‖u‖ = 1 := by
     have h : ‖u‖₊ = 1 := hu1
-    rw [← coe_nnnorm, h, NNReal.coe_one]
+    rw [← coe_nnNorm, h, NNReal.coe_one]
   have hu0 : u ≠ 0 := by rintro rfl; simp at hu1'
   have hx0 : ∀ i, C.x i ≠ 0 := C.valIndep.1
   let uL : L := ⟨u, mem_of_mem_localRing C huR⟩

@@ -11,6 +11,7 @@ namespace PowerSeriesQuotientEval
 section
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_rescaleByTeichmuller {n : ℕ} (r : O) (f : MvPowerSeries (Fin n) (WittVector p O)) :
     MvPowerSeries.constantCoeff (rescaleByTeichmuller r f) = MvPowerSeries.constantCoeff f := by
   rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, ← MvPowerSeries.coeff_zero_eq_constantCoeff_apply,

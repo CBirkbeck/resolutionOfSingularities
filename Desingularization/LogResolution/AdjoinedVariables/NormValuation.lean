@@ -26,7 +26,7 @@ theorem norm_aeval_div_eq_one (htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω
   have hn₁ : ‖u₁‖₊ = r := by simpa [normValuation_apply] using hG.1 0
   have hu₂0 : u₂ ≠ 0 := by rintro rfl; simp at hn₂; exact hr.ne' hn₂.symm
   have hx : ‖u₁ / u₂‖ = 1 := by
-    rw [norm_div, ← coe_nnnorm, ← coe_nnnorm u₂, hn₁, hn₂, div_self (by exact_mod_cast hr.ne')]
+    rw [norm_div, ← coe_nnNorm, ← coe_nnNorm u₂, hn₁, hn₂, div_self (by exact_mod_cast hr.ne')]
   set e := g.natDegree
   have hup : ‖Polynomial.aeval (u₁ / u₂) g‖ ≤ 1 := by
     rw [Polynomial.aeval_eq_sum_range]
@@ -40,7 +40,7 @@ theorem norm_aeval_div_eq_one (htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω
     MvPolynomial.monomial (Finsupp.single 0 i) (algebraMap k L (g.coeff i) * v₂ ^ (e - i))
   have hcoeff : p.coeff (Finsupp.single 0 e) = algebraMap k L g.leadingCoeff := by
     simp only [p, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, (Finsupp.single_injective _).eq_iff]
-    rw [Finset.sum_ite_eq' _ _ (fun i => algebraMap k L (g.coeff i) * v₂ ^ (e - i)), if_pos (by simp)]
+    rw [Finset.sum_ite_eq' _ _ (fun i => algebraMap k L (g.coeff i) * v₂ ^ (e - i)), ite_eq_left (by simp)]
     rw [Nat.sub_self, pow_zero, mul_one]; rfl
   have heval : MvPolynomial.eval₂ (L.val : L →+* Ω) ![u₁] p = u₂ ^ e * Polynomial.aeval (u₁ / u₂) g := by
     rw [Polynomial.aeval_eq_sum_range, Finset.mul_sum]
@@ -59,7 +59,7 @@ theorem norm_aeval_div_eq_one (htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω
     rw [normValuation_apply, show L.val (algebraMap k L g.leadingCoeff) = algebraMap k Ω g.leadingCoeff from L.val.commutes _]
     exact NNReal.eq (by simpa using htriv _ hlc)
   simp only [h1, one_mul, Fin.prod_univ_one, Matrix.cons_val_fin_one, Finsupp.single_eq_same, normValuation_apply,
-    nnnorm_mul, nnnorm_pow, hn₂] at hlow
+    nnNorm_mul, nnNorm_pow, hn₂] at hlow
   have hre : (0 : ℝ≥0) < r ^ e := pow_pos hr e
   have : (1 : ℝ≥0) ≤ ‖Polynomial.aeval (u₁ / u₂) g‖₊ := by
     refine le_of_mul_le_mul_left (a := r ^ e) ?_ hre

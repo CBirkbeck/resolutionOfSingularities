@@ -20,9 +20,9 @@ theorem exists_mem_presentationsAt {K : Type u} [Field K] [Algebra k K] {V : Bir
   obtain ⟨i, hi⟩ := M.cover z hz
   exact ⟨M.p i, i, rfl, z, hi, le_rfl, le_rfl⟩
 
-theorem hasCodimLE_of_isUnitIn (hM : BirationalSubalgebras.ModelProperties k) (hCodimZeroOfUnitRadius : CodimZeroOfUnitRadius k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {V : BirationalSpace k A.K}
+theorem hasCodimLE_of_isUnitIn (_ : BirationalSubalgebras.ModelProperties k) (_ : CodimZeroOfUnitRadius k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {V : BirationalSpace k A.K}
     {C : TorusVarietyWithBoundary k B.K B.j} {c c' : PresentationChain C C.X} (happ : AppendsBallFamily (A := A) i T V c c') (m : ℕ)
-    (u : SeminormPoint k B.K) (hu : u ∈ C.tube C.X) (z : Subalgebra k B.K) (hz : z ∈ C.X) (hcz : u.HasCenterOn z) (hT : IsUnitIn z T) :
+    (u : SeminormPoint k B.K) (_ : u ∈ C.tube C.X) (z : Subalgebra k B.K) (hz : z ∈ C.X) (hcz : u.HasCenterOn z) (hT : IsUnitIn z T) :
     c'.HasCodimLE C.X u m := by
   obtain ⟨mb, hM', hball⟩ := happ
   obtain ⟨p, hp⟩ := exists_mem_presentationsAt mb hz

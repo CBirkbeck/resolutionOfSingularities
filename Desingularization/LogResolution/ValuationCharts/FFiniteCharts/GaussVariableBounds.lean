@@ -3,7 +3,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -15,14 +15,14 @@ theorem valuation_mul_pow_le_sum_of_isGaussVariable {K : IntermediateField k Ω}
   classical
   set G : Polynomial Ω := ∑ j ∈ Finset.range (N + 1), Polynomial.C (c j) * X ^ f j with hGdef
   have hcoef : ∀ m, G.coeff m = ∑ j ∈ Finset.range (N + 1), if m = f j then c j else 0 := by
-    intro m; simp [G, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
+    intro m; simp [G]
   have hK : ∀ m, G.coeff m ∈ K := fun m => by
     rw [hcoef]; exact sum_mem fun j _ => by split_ifs; exacts [hc j, zero_mem _]
   have hfi : G.coeff (f i) = c i := by
     rw [hcoef, Finset.sum_eq_single i]
     · simp
     · intro j hj hji
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       exact hji (hf j (by simp at hj; omega) i hi h.symm)
     · intro h; simp at h; omega
@@ -104,4 +104,4 @@ theorem memIdealSpan_laurentMonomial_mul {R : Subalgebra k Ω} {r c : ℕ} {x : 
   · simp; omega
   · simp [hj]; omega
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

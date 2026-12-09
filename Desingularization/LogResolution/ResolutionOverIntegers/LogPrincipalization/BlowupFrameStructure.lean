@@ -5,6 +5,7 @@ universe u
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isStrictNormalCrossingsPrincipal_congr {π π' : IdealSheaf k K} {R : Subalgebra k K} (h : π R = π' R) (hs : IsStrictNormalCrossingsPrincipal π R) : IsStrictNormalCrossingsPrincipal π' R := by
   unfold IsStrictNormalCrossingsPrincipal IsSncAt at *
   rw [← h]; exact hs

@@ -40,12 +40,14 @@ theorem norm_pow_sub_pow_le (x w : Ω) (n : ℕ) (δ : ℝ) (hδ : 0 ≤ δ) (hx
     (fun _ => h)
   simpa [Finset.prod_const, Finset.card_range] using this
 
+omit [IsUltrametricDist Ω] in
 theorem norm_prod_pow_le_one {ι : Type*} [Fintype ι] (z : ι → Ω) (hz : ∀ i, ‖z i‖ ≤ 1) (m : ι →₀ ℕ) :
     ‖∏ i, z i ^ m i‖ ≤ 1 := by
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
     (fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz i))
 
+omit [IsUltrametricDist Ω] in
 theorem norm_prod_pow_le_norm_pow {ι : Type*} [Fintype ι] [DecidableEq ι] (z : ι → Ω) (hz : ∀ i, ‖z i‖ ≤ 1)
     (m : ι →₀ ℕ) (j : ι) : ‖∏ i, z i ^ m i‖ ≤ ‖z j‖ ^ m j := by
   rw [norm_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ j), norm_pow]
@@ -61,6 +63,7 @@ theorem norm_prod_pow_sub_prod_pow_le {a : ℕ} (z z' : Fin a → Ω) (m : Fin a
     (fun i => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz i))
     (fun i => norm_pow_sub_pow_le _ _ _ δ hδ (hz' i) (hz i) (h i))
 
+omit [IsUltrametricDist Ω] in
 theorem tendsto_prod_pow_cofinite_zero {k : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1) :
     Tendsto (fun n : Fin k →₀ ℕ => ∏ i, y i ^ n i) cofinite (𝓝 0) := by
   classical
@@ -92,33 +95,39 @@ theorem summable_mul_prod_pow_of_bounded {k : ℕ} (y : Fin k → Ω) (hy : ∀ 
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_right (hc n) (norm_nonneg _)
 
+omit [CompleteSpace Ω] in
 theorem norm_tsum_le_of_norm_le {ι : Type*} (f : ι → Ω) (C : ℝ) (hC : 0 ≤ C) (h : ∀ i, ‖f i‖ ≤ C) : ‖∑' i, f i‖ ≤ C :=
   IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg hC h
 
 variable {F₁ : Subfield Ω}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem norm_coe_le_one (hF : IsCoefficientField F₁) (x : F₁) : ‖(x : Ω)‖ ≤ 1 := by
   by_cases h : (x : Ω) = 0
   · rw [h, norm_zero]; exact zero_le_one
   · exact (hF.1 _ x.2 h).le
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem coeff_substPoint {k a : ℕ} (y : Fin k → Ω) (G : MvPowerSeries (Fin k ⊕ Fin a) F₁) (m : Fin a →₀ ℕ) :
     MvPowerSeries.coeff m (substPoint F₁ y G) = ∑' n : Fin k →₀ ℕ,
       ((MvPowerSeries.coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (n, m)) G : F₁) : Ω) * ∏ i, y i ^ n i :=
   rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem coeff_mapCoeffField {a : ℕ} (H : MvPowerSeries (Fin a) F₁) (m : Fin a →₀ ℕ) :
     MvPowerSeries.coeff m (mapCoeffField F₁ H) = ((MvPowerSeries.coeff m H : F₁) : Ω) := by
   simp [mapCoeffField, MvPowerSeries.coeff_map]
 
+omit [CompleteSpace Ω] in
 theorem norm_coeff_substPoint_le_one (hF : IsCoefficientField F₁) {k a : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1)
     (G : MvPowerSeries (Fin k ⊕ Fin a) F₁) (m : Fin a →₀ ℕ) :
     ‖MvPowerSeries.coeff m (substPoint F₁ y G)‖ ≤ 1 := by
   rw [coeff_substPoint]
   refine norm_tsum_le_of_norm_le _ 1 zero_le_one (fun n => ?_)
   rw [norm_mul]
-  exact mul_le_one₀ (norm_coe_le_one hF _) (norm_nonneg _) (norm_prod_pow_le_one y (fun i => (hy i).le) n)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (norm_coe_le_one hF _)).trans (norm_prod_pow_le_one y (fun i => (hy i).le) n)
 
+omit [CompleteSpace Ω] in
 theorem exists_norm_coeff_le_of_memSubstSeries (hF : IsCoefficientField F₁) {a : ℕ} (f : MvPowerSeries (Fin a) Ω) (hf : MemSubstSeries F₁ f) :
     ∃ C : ℝ, ∀ m, ‖MvPowerSeries.coeff m f‖ ≤ C := by
   obtain ⟨c, g, ⟨k, y, G, hy, rfl⟩, rfl⟩ := hf
@@ -161,6 +170,7 @@ open Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalizatio
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω]
   {F₁ : Subfield Ω}
 
+omit [IsAlgClosed Ω] in
 theorem evalSummableRingHom (hF : IsCoefficientField F₁) : EvalSummableRingHom F₁ := by
   classical
   intro a z hz
@@ -195,12 +205,13 @@ theorem evalSummableRingHom (hF : IsCoefficientField F₁) : EvalSummableRingHom
     · intro m hm; simp [MvPowerSeries.coeff_C, hm]
   · unfold eval
     rw [tsum_eq_single (Finsupp.single i 1)]
-    · rw [MvPowerSeries.coeff_X, if_pos rfl, one_mul, Finset.prod_eq_single i]
+    · rw [MvPowerSeries.coeff_X, ite_eq_left rfl, one_mul, Finset.prod_eq_single i]
       · simp
       · intro j _ hj; simp [hj]
       · simp
-    · intro m hm; rw [MvPowerSeries.coeff_X, if_neg hm, zero_mul]
+    · intro m hm; rw [MvPowerSeries.coeff_X, ite_eq_right hm, zero_mul]
 
+omit [IsAlgClosed Ω] in
 theorem evalLipschitzBoundNonneg (hF : IsCoefficientField F₁) : EvalLipschitzBoundNonneg F₁ := by
   intro a f hf z hz
   obtain ⟨k, y, G, hy, rfl⟩ := hf
@@ -210,7 +221,7 @@ theorem evalLipschitzBoundNonneg (hF : IsCoefficientField F₁) : EvalLipschitzB
   refine ⟨?_, ?_⟩
   · unfold eval
     refine norm_tsum_le_of_norm_le _ 1 zero_le_one (fun m => ?_)
-    rw [norm_mul]; exact mul_le_one₀ (hc m) (norm_nonneg _) (norm_prod_pow_le_one z hz1 m)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc m)).trans (norm_prod_pow_le_one z hz1 m)
   · intro z' hz' δ hδ hzz
     have hzl' : ∀ i, ‖z' i‖ < 1 := hz'
     unfold eval
@@ -225,6 +236,7 @@ namespace SubstSeries
 
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] {F₁ : Subfield Ω}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem exists_norm_le_of_norm_lt_one {k : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ i, ‖y i‖ ≤ ρ := by
   rcases isEmpty_or_nonempty (Fin k) with h | h
@@ -254,6 +266,7 @@ theorem norm_coeff_substPoint_sub_coeff_le (hF : IsCoefficientField F₁) {k a :
             zero_le_one
       _ ≤ ρ := by rw [one_mul]; exact (pow_le_of_le_one (norm_nonneg _) (hy i).le hi).trans (hρ i)
 
+omit [CompleteSpace Ω] in
 theorem infinite_of_isCoefficientField [IsAlgClosed Ω] (hF : IsCoefficientField F₁) : Infinite F₁ := by
   by_contra hfin
   rw [not_infinite_iff_finite] at hfin
@@ -347,7 +360,7 @@ theorem nonzeroReductionSupNormOne (hF : IsCoefficientField F₁) : NonzeroReduc
     have h6 := congrArg (MvPolynomial.coeff m₀) h
     simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero_apply,
       Finset.sum_ite_eq'] at h6
-    rw [if_pos ((hS m₀).2 hm₀d)] at h6
+    rw [ite_eq_left ((hS m₀).2 hm₀d)] at h6
     exact hm₀ h6
   obtain ⟨c, hc⟩ : ∃ c : Fin a → F₁, MvPolynomial.eval c P ≠ 0 := by
     by_contra h
@@ -397,24 +410,24 @@ theorem nonzeroReductionSupNormOne (hF : IsCoefficientField F₁) : NonzeroReduc
   let main : (Fin a →₀ ℕ) → Ω := fun m =>
     if m ∈ S then ((MvPowerSeries.coeff m H : F₁) : Ω) * ∏ i, z i ^ m i else 0
   have hmain : ∑' m, main m = t ^ d * ((MvPolynomial.eval c P : F₁) : Ω) := by
-    rw [tsum_eq_sum (s := S) (fun m hm => if_neg hm), hPev]
+    rw [tsum_eq_sum (s := S) (fun m hm => ite_eq_right hm), hPev]
     push_cast
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun m hm => ?_
-    simp only [main, if_pos hm]
+    simp only [ite_eq_left hm]
     rw [hzm, (hS m).1 hm]; ring
   have hsf := summable_mul_prod_pow_of_bounded z hzl _ 1 hfc
-  have hsmain : Summable main := summable_of_ne_finset_zero (s := S) (fun m hm => if_neg hm)
+  have hsmain : Summable main := summable_of_ne_finset_zero (s := S) (fun m hm => ite_eq_right hm)
   have hdiff : ‖eval (substPoint F₁ y G) z - t ^ d * ((MvPolynomial.eval c P : F₁) : Ω)‖ ≤
       max ρ (‖t‖ ^ (d + 1)) := by
     unfold eval
     rw [← hmain, ← hsf.tsum_sub hsmain]
     refine norm_tsum_le_of_norm_le _ _ (le_max_of_le_left hρ0) (fun m => ?_)
     by_cases hm : m ∈ S
-    · simp only [main, if_pos hm]
+    · simp only [main, ite_eq_left hm]
       rw [← sub_mul, norm_mul]
       exact le_max_of_le_left ((mul_le_of_le_one_right (norm_nonneg _) (hz1 m)).trans (hgap m))
-    · simp only [main, if_neg hm, sub_zero]
+    · simp only [main, ite_eq_right hm, sub_zero]
       rw [norm_mul]
       rcases lt_or_gt_of_ne (mt (hS m).2 hm) with hlt | hgt
       · have h8 := hgap m

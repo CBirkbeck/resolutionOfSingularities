@@ -15,12 +15,14 @@ lemma onlyIn_map {σ : Type} {A B : Type u} [CommRing A] [CommRing B] (i : A →
   refine hF I (fun h => hI ?_) m hm
   rw [coeff_map, h, map_zero]
 
+omit [IsUltrametricDist P] in
 lemma adjoinInitial_le_model (Y : TaylorData L) : adjoinInitial k t j ≤ Y.S.M := by
   unfold adjoinInitial
   rw [IntermediateField.adjoin_le_iff]
   rintro _ ⟨m, hm, rfl⟩
   exact Y.S.base_mem ⟨m, hm⟩
 
+omit [IsUltrametricDist P] in
 lemma apply_eq_C_of_mem_adjoinInitial {Q : Type u} [Field Q] [Algebra k Q] {m' : ℕ} (Y : TaylorData L)
     (F : Y.S.M →ₐ[k] MvPowerSeries (Fin m') Q) (Q' : K →ₐ[k] Q)
     (hgen : ∀ a : Fin j, F (baseElement Y a) = C (Q' (t (Fin.castLE hj a)))) :

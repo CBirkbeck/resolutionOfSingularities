@@ -34,6 +34,7 @@ variable [CompleteSpace P] [hp : Fact p.Prime]
 noncomputable def approxError (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   F - ∑ m ∈ Finset.range p, Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.SemistableReduction.UniversalPolydiscs.artinSchreierSubst p a π) (exponentResiduePart (p := p) a m F) * fallingProduct a π m
 
+omit [CompleteSpace P] in
 lemma isBounded_approxError (hπ : ‖π‖ ≤ 1) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (approxError (p := p) a π F) := by
   unfold approxError
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hF (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun m _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul ?_ ?_)

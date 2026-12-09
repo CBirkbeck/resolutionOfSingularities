@@ -21,8 +21,10 @@ theorem monomialValue_add (γ δ : Fin R → ℤ) : monomialValue w x (γ + δ) 
   refine Finset.prod_congr rfl fun l _ => ?_
   rw [Pi.add_apply, zpow_add₀ (by simpa using hx.1 l)]
 
+omit hx in
 theorem monomialValue_zero : monomialValue w x 0 = 1 := by simp [monomialValue]
 
+omit hx in
 theorem monomialValue_zsmul (n : ℤ) (γ : Fin R → ℤ) : monomialValue w x (n • γ) = monomialValue w x γ ^ n := by
   unfold monomialValue
   rw [← Finset.prod_zpow]
@@ -33,7 +35,7 @@ theorem monomialValue_sum {ι : Type*} (s : Finset ι) (f : ι → Fin R → ℤ
     monomialValue w x (∑ j ∈ s, f j) = ∏ j ∈ s, monomialValue w x (f j) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [monomialValue_zero hx]
+  | empty => simp [monomialValue_zero]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.prod_insert ha, monomialValue_add hx, ih]
 
 theorem eq_zero_of_monomialValue_eq_one {γ : Fin R → ℤ} (h : monomialValue w x γ = 1) : γ = 0 := hx.2 γ h
@@ -48,11 +50,11 @@ def powValueLattice {R : ℕ} (w : Valuation Ω ℝ≥0) (x : Fin R → Ω) (hx 
   add_mem' := by
     rintro γ δ ⟨a, ha, ha0, hA⟩ ⟨b, hb, hb0, hB⟩
     exact ⟨a * b, mul_mem ha hb, mul_ne_zero ha0 hb0, by rw [map_mul, mul_pow, hA, hB, monomialValue_add hx]⟩
-  zero_mem' := ⟨1, one_mem _, one_ne_zero, by simp [monomialValue_zero hx]⟩
+  zero_mem' := ⟨1, one_mem _, one_ne_zero, by simp [monomialValue_zero]⟩
   smul_mem' := by
     rintro n γ ⟨a, ha, ha0, hA⟩
     refine ⟨a ^ n, zpow_mem ha n, zpow_ne_zero n ha0, ?_⟩
-    rw [map_zpow₀, zpow_pow_eq_pow_zpow, hA, monomialValue_zsmul hx]
+    rw [map_zpow₀, zpow_pow_eq_pow_zpow, hA, monomialValue_zsmul]
 
 theorem exists_multiplicativelyIndependentValues_basis {R : ℕ} {x : Fin R → Ω} (hx : Desingularization.MultiplicativelyIndependentValues w x) {K : IntermediateField k Ω}
     (hxK : ∀ i, x i ∈ K) {D : ℕ}
@@ -70,12 +72,12 @@ theorem exists_multiplicativelyIndependentValues_basis {R : ℕ} {x : Fin R → 
     intro α
     rw [monomialValue_sum hx, ← Finset.prod_pow]
     refine Finset.prod_congr rfl fun j _ => ?_
-    rw [zpow_pow_eq_pow_zpow, hyv j, monomialValue_zsmul hx]
+    rw [zpow_pow_eq_pow_zpow, hyv j, monomialValue_zsmul]
   refine ⟨r, y, ?_, hyK, ⟨hy0, fun α hα => ?_⟩, fun a haK ha0 => ?_⟩
   · have hmem : ∀ l, ((N : ℤ) • Pi.single l 1 : Fin R → ℤ) ∈ M := by
       intro l
       refine ⟨x l, hxK l, hx.1 l, ?_⟩
-      rw [monomialValue_zsmul hx, zpow_natCast]
+      rw [monomialValue_zsmul, zpow_natCast]
       congr 1
       simp [monomialValue, Pi.single_apply]
     let e : Fin R → M := fun l => ⟨_, hmem l⟩
@@ -87,7 +89,7 @@ theorem exists_multiplicativelyIndependentValues_basis {R : ℕ} {x : Fin R → 
       rcases this with h | h
       · exact h
       · exact absurd h (by exact_mod_cast hN)
-    haveI : Module.Finite ℤ M := Module.Finite.of_basis b
+    have : Module.Finite ℤ M := Module.Finite.of_basis b
     have := hli.fintype_card_le_finrank
     rw [Module.finrank_eq_card_basis b] at this
     simpa using this
@@ -102,7 +104,7 @@ theorem exists_multiplicativelyIndependentValues_basis {R : ℕ} {x : Fin R → 
     obtain ⟨q, hq⟩ := Nat.dvd_factorial hj0 hjD
     have hmem : ((q : ℤ) • γ) ∈ M := by
       refine ⟨a, haK, ha0, ?_⟩
-      rw [monomialValue_zsmul hx, ← hγ, show N = j * q from hq, pow_mul, zpow_natCast]
+      rw [monomialValue_zsmul, ← hγ, show N = j * q from hq, pow_mul, zpow_natCast]
     set μ : M := ⟨_, hmem⟩
     refine ⟨fun j => b.repr μ j, ?_⟩
     have hμ : ((q : ℤ) • γ) = ∑ j, b.repr μ j • (b j : Fin R → ℤ) := by
@@ -112,7 +114,7 @@ theorem exists_multiplicativelyIndependentValues_basis {R : ℕ} {x : Fin R → 
     have h1 := hprod (fun j => b.repr μ j)
     rw [← hμ] at h1
     have h2 : w a ^ N = monomialValue w x ((q : ℤ) • γ) := by
-      rw [monomialValue_zsmul hx, ← hγ, show N = j * q from hq, pow_mul, zpow_natCast]
+      rw [monomialValue_zsmul, ← hγ, show N = j * q from hq, pow_mul, zpow_natCast]
     rw [← h2] at h1
     exact (pow_left_inj₀ (by positivity) (by positivity) hN).1 h1.symm
 

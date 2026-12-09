@@ -30,6 +30,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TeichmullerLift.constantCoeffOfQuotientPow_mk (m : ℕ) (a : WittVector p O) :
     constantCoeffOfQuotientPow (O := O) m (Ideal.Quotient.mk _ a) = constantCoeff a := rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TeichmullerLift.isAdicClosed_span_natCast :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.IsAdicClosed (Ideal.span {((p : ℕ) : WittVector p O)} : Ideal (WittVector p O))
       (Ideal.span {((p : ℕ) : WittVector p O)}) := by

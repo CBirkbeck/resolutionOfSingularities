@@ -50,7 +50,7 @@ theorem productChartRing_eq_laurentChart {r : ℕ} (B₁ : Subalgebra Λ K₁) (
   congr 1
   have hz : ∀ i ∉ I, torusFiberCoords x' X i = X i := fun i hi => by simp [torusFiberCoords, hx i hi]
   ext y
-  simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_range]
+  simp only [Set.mem_union, Set.mem_ofPred_eq, Set.mem_range]
   constructor
   · rintro ((h | ⟨i, hi, h | h⟩) | ⟨i, hi, h | h⟩)
     · exact Or.inl (Or.inl h)

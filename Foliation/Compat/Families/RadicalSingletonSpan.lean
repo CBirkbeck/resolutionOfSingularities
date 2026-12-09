@@ -1,9 +1,0 @@
-import Foliation.Compat.Families.CubeRestrictionDefs
-import Foliation.Compat.Algebra.IdealSheafAndBlowupProperties
-import Desingularization.SemistableReduction.SeriesFamilies.RadicalSingletonSpan
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

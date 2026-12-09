@@ -40,9 +40,9 @@ theorem root_mem_closure_of_monic {M : Type*} [NormedField M] (C : Subfield M) [
     rwa [hQm.leadingCoeff, map_one, one_mul] at this
   have hval : ‖aeval a Q‖₊ = (Q.roots.map fun τ : C => ‖a - (τ : M)‖₊).prod := by
     conv_lhs => rw [← hQprod]
-    rw [map_multiset_prod, ← nnnormHom_apply, map_multiset_prod, Multiset.map_map, Multiset.map_map]
+    rw [map_multiset_prod, ← nnNormHom_apply, map_multiset_prod, Multiset.map_map, Multiset.map_map]
     congr 1; apply Multiset.map_congr rfl; intro τ _
-    simp only [Function.comp, nnnormHom_apply, map_sub, aeval_X, aeval_C]; rfl
+    simp only [Function.comp, nnNormHom_apply, map_sub, aeval_X, aeval_C]; rfl
   have hfsum : f.eval a = ∑ i ∈ Finset.range n, f.coeff i * a ^ i + a ^ n := by
     rw [eval_eq_sum_range, Finset.sum_range_succ, ← hn, hf.coeff_natDegree, one_mul]
   have hQa : aeval a Q = ∑ i ∈ Finset.range n, (c i - f.coeff i) * a ^ i := by
@@ -76,7 +76,7 @@ theorem root_mem_closure_of_monic {M : Type*} [NormedField M] (C : Subfield M) [
   rw [Multiset.card_map, hcard, hQn, ← hval] at hp
   have hp' : ε ^ n ≤ ‖aeval a Q‖ := by
     have := NNReal.coe_le_coe.2 hp
-    rwa [NNReal.coe_pow, Real.coe_toNNReal _ hε.le, coe_nnnorm] at this
+    rwa [NNReal.coe_pow, Real.coe_toNNReal _ hε.le, coe_nnNorm] at this
   exact absurd hlt (not_lt.2 hp')
 
 theorem isAlgClosedClosure : IsAlgClosedClosure.{u} := by

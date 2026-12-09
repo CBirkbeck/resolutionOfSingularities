@@ -26,6 +26,7 @@ theorem evalCoordsZero_algebraMap (A : Subalgebra Λ K) (w : Fin M → K₁) (hw
 
 variable [FaithfulSMul Λ K] [FaithfulSMul Λ K₁]
 
+omit [FaithfulSMul Λ K₁] in
 theorem exists_dominates_of_mem_spec (hB : ChartAxioms Λ) (A : Subalgebra Λ K) (w : Fin M → K₁) (hw : AlgebraicIndependent K w)
     {R : Subalgebra Λ K} (hR : R ∈ spec A) : ∃ R₁ ∈ spec (adjoinCoords A w), Dominates (comapBase R₁) R := by
   have hAR : A ≤ R := CubeExtension.le_of_mem_spec hR

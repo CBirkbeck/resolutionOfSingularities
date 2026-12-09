@@ -6,7 +6,7 @@ open scoped NNReal
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
 open Desingularization.LogResolution.PushedBall (normValuation adjoinTuple IsGaussTuple)
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
@@ -66,16 +66,16 @@ omit [CompleteSpace Ω] in
 theorem monomialCoords_dvd_or_dvd_of_dvd_mul (p : ℕ) [Fact p.Prime] [CharP Ω p] (C : ValuationChart (normValuation Ω) K) (hd : IsNoetherianLocalClosure p C) (i : Fin C.r) :
     ∀ a ∈ centerRingClosure C, ∀ b ∈ centerRingClosure C, (∃ y ∈ centerRingClosure C, a * b = C.x i * y) → (∃ y ∈ centerRingClosure C, a = C.x i * y) ∨ ∃ y ∈ centerRingClosure C, b = C.x i * y := by
   classical
-  haveI := hd.noeth
-  haveI := isLocalRing_of_isValuationLocal hd.loc
-  haveI : CharP (centerRingClosure C) p := RingHom.charP (centerRingClosure C).subtype Subtype.val_injective p
+  have := hd.noeth
+  have := isLocalRing_of_isValuationLocal hd.loc
+  have : CharP (centerRingClosure C) p := RingHom.charP (centerRingClosure C).subtype Subtype.val_injective p
   have hte : coordInClosure C ∘ (paramToIdx C ∘ finSumFinEquiv.symm) = toCenterRingClosure C ∘ paramInRing C := funext fun j => Subtype.ext (params_eq_coords_paramToIdx C _).symm
   have h := (Desingularization.LogResolution.ThickLocalUniformization.ChartPrimeIdeals.isPrime_span_image_and_not_mem (coordInClosure C) hd.pb (paramToIdx C ∘ finSumFinEquiv.symm) ((paramToIdx_injective C).comp finSumFinEquiv.symm.injective) (by
     rw [hte, maximalIdeal_eq_normLtOneIdeal hd.loc]
     refine le_antisymm (Ideal.span_le.2 ?_) fun s hs => hd.max s ((mem_normLtOneIdeal_iff hd.loc.le s).1 hs)
     rintro _ ⟨j, rfl⟩; exact (mem_normLtOneIdeal_iff hd.loc.le _).2 (normValuation_lt_one_iff.1 (C.params_mem_and_valuation_lt_one _).2)) (fun j => j = finSumFinEquiv (.inl i))).1
   have e : (coordInClosure C ∘ (paramToIdx C ∘ finSumFinEquiv.symm)) '' {j | j = finSumFinEquiv (.inl i)} = {coordInClosure C (.inl i)} := by
-    rw [Set.setOf_eq_eq_singleton, Set.image_singleton]; simp [paramToIdx]
+    rw [Set.ofPred_eq_eq_singleton, Set.image_singleton]; simp [paramToIdx]
   rw [e] at h
   rintro a ha b hb ⟨y, hy, e⟩
   have := h.mem_or_mem (x := ⟨a, ha⟩) (y := ⟨b, hb⟩) (Ideal.mem_span_singleton'.2 ⟨⟨y, hy⟩, Subtype.ext (by
@@ -86,7 +86,7 @@ theorem monomialCoords_dvd_or_dvd_of_dvd_mul (p : ℕ) [Fact p.Prime] [CharP Ω 
 
 omit [CompleteSpace Ω] in
 theorem eq_zero_of_sum_pMonomial_eq_zero_of_mem_closure (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
-    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) (a : (C.CoordinateIndex → Fin p) → Ω) (ha : ∀ I, a I ∈ closure (K : Set Ω))
+    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) (a : (C.CoordinateIndex → Fin p) → Ω) (ha : ∀ I, a I ∈ closure (K : Set Ω))
     (h : ∑ I, pMonomial p C.coords I * a I ^ p = 0) (I) : a I = 0 := by
   classical
   obtain ⟨c, hc, hb⟩ := AdmissibleGaussIdeals.exists_pos_mul_valuation_pow_le_sum_pMonomial (isThickPBasisRing_comap_chartRing p hk C hT)
@@ -106,7 +106,7 @@ theorem eq_zero_of_sum_pMonomial_eq_zero_of_mem_closure (hk : ∀ c : k, algebra
     rw [e, Equiv.apply_symm_apply] at h2
     exact_mod_cast h2
   have := closure_minimal hsub hcl (by rw [closure_pi_set]; exact fun J _ => ha J)
-  rw [Set.mem_setOf_eq, h, norm_zero] at this
+  rw [Set.mem_ofPred_eq, h, norm_zero] at this
   have hc' : (0 : ℝ) < c := hc
   have : ‖a I‖ ^ p ≤ 0 := by nlinarith [pow_nonneg (norm_nonneg (a I)) p]
   exact norm_eq_zero.1 (pow_eq_zero_iff (Fact.out : p.Prime).ne_zero |>.1 (le_antisymm this (by positivity)))

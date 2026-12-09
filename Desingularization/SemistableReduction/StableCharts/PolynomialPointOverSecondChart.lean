@@ -48,7 +48,7 @@ theorem secondNormalizer_div_parameter_mem_chart (Z : LaterGaussExtension Y) : s
   have h3 : X.C₃.IsMonomial ((X.ν₃ : K) : Ω) := (X.h₃ true).mono
   have hν3 : ((X.ν₃ : K) : Ω) ≠ 0 := h3.ne_zero
   have hu0 : Y.u ≠ 0 := by
-    intro h; have hn := nnnorm_parameter Y; rw [h, nnnorm_zero] at hn; exact Y.ru_pos.ne hn
+    intro h; have hn := nnnorm_parameter Y; rw [h, nnNorm_zero] at hn; exact Y.ru_pos.ne hn
   let f23 : adjoinTuple (adjoinTuple K ![Y.u]) Z.b := ⟨_, mem_adjoinTuple_of_mem_thirdChart Z X.ratio.1⟩
   let f3 : adjoinTuple (adjoinTuple K ![Y.u]) Z.b := ⟨_, mem_adjoinTuple_of_mem_thirdChart Z X.ν₃.2⟩
   let f2 : adjoinTuple (adjoinTuple K ![Y.u]) Z.b := ⟨_, mem_adjoinTuple_of_mem_secondChart Z _ X.ν₂.2⟩

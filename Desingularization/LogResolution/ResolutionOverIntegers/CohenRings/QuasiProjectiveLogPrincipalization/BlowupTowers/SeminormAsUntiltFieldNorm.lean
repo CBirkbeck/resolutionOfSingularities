@@ -43,7 +43,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact e
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.CommonApproximation.seminorm_eq_untiltFieldNorm_eval (X : UntiltPoint V Λ K₂ tΛ) {f : K₂} (hf : f ∈ X.R) : X.seminorm f = (untiltFieldNorm V X.ξ (X.η ⟨f, hf⟩) : ℝ) := by
-  unfold UntiltPoint.seminorm; rw [dif_pos hf]
+  unfold UntiltPoint.seminorm; rw [dite_eq_left hf]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.CommonApproximation.untiltFieldNorm_eval_le_one_of_seminorm_le_one {X : UntiltPoint V Λ K₂ tΛ} {f : K₂} (hf : f ∈ X.R) (h : X.seminorm f ≤ 1) :
     untiltFieldNorm V X.ξ (X.η ⟨f, hf⟩) ≤ 1 := by
@@ -60,7 +60,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have t := Finset.le_sup (f := fun i => untiltNorm V (jQ (c.C.definingEquation p)) (jQ (c.C.coord i) - jP (c.C.coord i)) /
       untiltNorm V (jQ (c.C.definingEquation p)) (jP (c.C.logFactor i))) (Finset.mem_univ i)
   rw [cg1, cg1] at t
-  unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor at t; rw [if_pos hi] at t
+  unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor at t; rw [ite_eq_left hi] at t
   have hpos : 0 < untiltNorm V Q.ξ (jP (c.C.coord i)) := by
     rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.UntiltChartLift.untiltNorm_lift_coord V hP Q.dist i hi]
     exact pos_iff_ne_zero.2 (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.UntiltChartLift.v_ne_zero_of_isLift V hP i hi)

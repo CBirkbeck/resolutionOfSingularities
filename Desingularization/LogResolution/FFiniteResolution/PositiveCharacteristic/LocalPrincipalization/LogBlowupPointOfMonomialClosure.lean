@@ -8,7 +8,8 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable (L : CommutativeAlgebraHypotheses k)
 include L
 
-theorem div_mem_normalization_adjoin_of_mem_integralClosureIdeal {R : Subalgebra k K} {T0 : Set K} {t f : K} (ht : t ∈ T0) (ht0 : t ≠ 0)
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
+theorem div_mem_normalization_adjoin_of_mem_integralClosureIdeal {R : Subalgebra k K} {T0 : Set K} {t f : K} (_ : t ∈ T0) (ht0 : t ≠ 0)
     (hf : f ∈ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R T0) :
     f / t ∈ normalization (Algebra.adjoin k ((R : Set K) ∪ (fun x => x / t) '' T0)) := by
   refine mem_normalization_iff.2 (L.base.normal_val.2 fun O hO hBO => ?_)
@@ -21,6 +22,7 @@ theorem div_mem_normalization_adjoin_of_mem_integralClosureIdeal {R : Subalgebra
   obtain ⟨o, ho, e⟩ := mem_spanIn_singleton_iff.1 (h2 h1)
   rw [e, mul_div_cancel_right₀ _ ht0]; exact ho
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogBlowupPoint_of_integralClosureIdeal_eq_monomial {j} {F : TorusVarietyWithBoundary k K j} {s s' : IdealSheaf k K} {w : SeminormPoint k K} {R S : Subalgebra k K} {T : Set K}
     (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s') (hw : w ∈ F.tube F.X) (cR : IsCenterOnBlowup F s w R) (cS : IsCenterOnBlowup F s' w S)
     (hSR : Dominates S R) (hT : T ⊆ monomials (pullback F.X F.π) R)

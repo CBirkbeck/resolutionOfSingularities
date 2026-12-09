@@ -59,6 +59,7 @@ theorem sSup_rpow_inv_sub_nonneg {ν : ℕ} (hν : 1 ≤ ν) (x : ℕ → ℝ) (
   obtain ⟨⟨n₁, -, h1⟩, -⟩ := exists_eq_sSup_and_le_sSup_of_lt hν (fun n => x n ^ ((1:ℝ) / ((ν - n : ℕ) : ℝ)))
   rw [h1]; exact Real.rpow_nonneg (hx n₁) _
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_gaussPoint_ball (C : NormCalculus k) (A : LocalizedFrame k) {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (hg : IsLogRegularAtCenterOnBlowup A.F s w) (r : ℝ) (h0 : 0 ≤ r) (h1 : r ≤ 1) :
     ∃ η ∈ A.F.tube A.space, IsLogRegularAtCenterOnBlowup A.F s η ∧ A.idealNorm s η = A.idealNorm s w ∧ ∀ J, A.F.IsAdmissibleIdeal A.space J →
@@ -84,14 +85,17 @@ def partialSumIdeal (T : ℕ → Desingularization.LogRegularModels.IdealSheaf k
   | m + 1 => addIdeal (partialSumIdeal T m) (T (m + 1))
 end
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_succPowIdeal (C : NormCalculus k) (A : LocalizedFrame k) {c : Desingularization.LogRegularModels.IdealSheaf k A.K} (hc : A.IsStable c) : ∀ m, A.IsStable (succPowIdeal c m)
   | 0 => hc
   | m + 1 => ((C.see.st A).2.2 _ _ (isStable_succPowIdeal C A hc m) hc).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_partialSumIdeal (C : NormCalculus k) (A : LocalizedFrame k) {T : ℕ → Desingularization.LogRegularModels.IdealSheaf k A.K} (hT : ∀ n, A.IsStable (T n)) : ∀ m, A.IsStable (partialSumIdeal T m)
   | 0 => hT 0
   | m + 1 => ((C.see.st A).2.2 _ _ (isStable_partialSumIdeal C A hT m) (hT (m + 1))).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_succPowIdeal (L : LocalAlgebraInputs k) (C : NormCalculus k) (A : LocalizedFrame k) {c : Desingularization.LogRegularModels.IdealSheaf k A.K} (hc : A.IsStable c) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) : ∀ m, A.idealNorm (succPowIdeal c m) w = A.idealNorm c w ^ (m + 1)
   | 0 => by simp [succPowIdeal]
@@ -101,6 +105,7 @@ theorem idealNorm_succPowIdeal (L : LocalAlgebraInputs k) (C : NormCalculus k) (
     show Desingularization.LogRegularModels.idealNorm A.F.X (mulIdeal (succPowIdeal c m) c) w = _
     rw [(L.valuation_point.norm_ops A.F.var (isStable_succPowIdeal C A hc m).1.1 hc.1.1 hw.2.2).1, ih, ← pow_succ]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_partialSumIdeal_isGreatest (L : LocalAlgebraInputs k) (C : NormCalculus k) (A : LocalizedFrame k) {T : ℕ → Desingularization.LogRegularModels.IdealSheaf k A.K} (hT : ∀ n, A.IsStable (T n)) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) : ∀ m, (∀ n ≤ m, A.idealNorm (T n) w ≤ A.idealNorm (partialSumIdeal T m) w) ∧
       ∃ n ≤ m, A.idealNorm (partialSumIdeal T m) w = A.idealNorm (T n) w
@@ -118,6 +123,7 @@ theorem idealNorm_partialSumIdeal_isGreatest (L : LocalAlgebraInputs k) (C : Nor
       · exact ⟨m + 1, le_rfl, max_eq_right h⟩
       · exact ⟨n, Nat.le_succ_of_le hn, (max_eq_left h).trans ih2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullback_succPowIdeal (C : NormCalculus k) (A : LocalizedFrame k) {t c : Desingularization.LogRegularModels.IdealSheaf k A.K} (ht : A.F.IsAdmissibleIdeal A.space t) (hc : A.IsStable c) {R : Subalgebra k A.K}
     (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space t) (hp : IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space c) R) : ∀ m, IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space (succPowIdeal c m)) R
   | 0 => hp

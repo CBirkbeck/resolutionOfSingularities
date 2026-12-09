@@ -17,6 +17,7 @@ noncomputable def residueMatrix (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) (A : Ma
   fun a b => ⟨S.residueOf (A a b) (S.baseClosureAdjoinRoot_le_compositumClosureAdjoinRoot (hAK1 a b)) (hA1 a b),
     (S.mem_intermediateResidueField hPK1 _).2 (residue_mem_residueSubfield (hAK1 a b) (hA1 a b))⟩
 
+omit [CompleteSpace K] in
 theorem residueAlgEquiv_residueFrameVector_eq_sum (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : IsImageFixingIsometry S σ) (A : Matrix (Fin F.m) (Fin F.m) K)
     (hAK1 : ∀ a b, A a b ∈ S.baseClosureAdjoinRoot) (hA1 : ∀ a b, ‖A a b‖ ≤ 1)
     (hx : ∀ a, (σ ⟨F.frameVector a, F.frameVector_mem a⟩ : K) = ∑ b, A a b * F.frameVector b) (a : Fin F.m) :
@@ -24,12 +25,13 @@ theorem residueAlgEquiv_residueFrameVector_eq_sum (hPK1 : S.P ≤ S.baseClosureA
   apply Subtype.ext
   unfold residueFrameVector
   rw [SimpleRootSetup.residueAlgEquiv_residueOf, hx a, SimpleRootSetup.coe_sum_residueIntermediateField,
-    residue_sum _ _ fun b _ => by rw [norm_mul]; exact mul_le_one₀ (hA1 a b) (norm_nonneg _) (F.norm_frameVector_le_one b)]
+    residue_sum _ _ fun b _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hA1 a b)).trans (F.norm_frameVector_le_one b)]
   refine Finset.sum_congr rfl fun b _ => ?_
   rw [SimpleRootSetup.coe_smul_intermediateResidueField, residue_mul (hA1 a b) (F.norm_frameVector_le_one b)]; rfl
 
 end OrthogonalFrame
 
+omit [CompleteSpace K] in
 theorem residue_orbit_finite_of_isWound {p : ℕ} [Fact p.Prime] [CharP K p] (hFiniteOrbitsWoundStabilizer : FiniteOrbitsOfWoundStabilizer.{u} p) (S : SimpleRootSetup K)
     (F : OrthogonalFrame S) (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) (hPac : IsAlgClosed S.P) {N : ℕ} (W : OrthonormalFlagBasis S N) (j : ℕ)
     (u : Fin j → S.intermediateResidueField hPK1) (hu : IsPBasis p u) (J : Set (MvPolynomial (Fin F.m) (S.intermediateResidueField hPK1)))
@@ -41,8 +43,8 @@ theorem residue_orbit_finite_of_isWound {p : ℕ} [Fact p.Prime] [CharP K p] (hF
     (hxw : ∀ a, F.residueFrameVector a ∈ IntermediateField.adjoin (S.intermediateResidueField hPK1) (Set.range W.residueBasis))
     (halg : ∀ i, IsAlgebraic (IntermediateField.adjoin (S.intermediateResidueField hPK1) (Set.range F.residueFrameVector)) (W.residueBasis i)) :
     ∀ i, {y : Desingularization.NonarchimedeanAnalysis.NormResidueField K | ∃ σ ∈ imageFixingIsometrySubgroup S, y = residue (σ ⟨W.w i, W.basis_mem i⟩ : K)}.Finite := by
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.NormResidueField K) p := Desingularization.SemistableReduction.AdditivePolynomials.PivotBasis.charP_residueField p
-  haveI : IsAlgClosed S.perfectResidueField := isAlgClosed_residueSubfield _ hPac
+  have : CharP (Desingularization.NonarchimedeanAnalysis.NormResidueField K) p := Desingularization.SemistableReduction.AdditivePolynomials.PivotBasis.charP_residueField p
+  have : IsAlgClosed S.perfectResidueField := isAlgClosed_residueSubfield _ hPac
   set Γ := S.residueAlgEquivHom.range
   have hcond : ∀ g ∈ Γ, (∀ y ∈ S.intermediateResidueField hPK1, g y = y) ∧
       (∀ i, g (W.residueBasis i) - W.residueBasis i ∈ Submodule.span S.perfectResidueField (W.residueBasis '' {i' | i' < i})) ∧

@@ -10,6 +10,7 @@ namespace UnitTimesMonomial
 noncomputable section
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem mul_prod_pow_neg_toNat_eq_prod_pow_toNat {S : Subalgebra k Ω} {r : ℕ} (x : Fin r → Ω) (hxS : ∀ j, x j ∈ S) (hx0 : ∀ j, x j ≠ 0)
     (c : Fin r → ℤ) (f : S) (hf : (f : Ω) = ∏ j, x j ^ c j) :
     f * ∏ j, (⟨x j, hxS j⟩ : S) ^ (-c j).toNat = ∏ j, (⟨x j, hxS j⟩ : S) ^ (c j).toNat := by
@@ -20,6 +21,7 @@ theorem mul_prod_pow_neg_toNat_eq_prod_pow_toNat {S : Subalgebra k Ω} {r : ℕ}
   rw [Finset.prod_congr rfl fun j _ => hc j, Finset.prod_div_distrib, div_mul_cancel₀]
   exact Finset.prod_ne_zero_iff.2 fun j _ => pow_ne_zero _ (hx0 j)
 
+omit [IsUltrametricDist Ω] in
 theorem norm_map_eq_norm_of_eq_prod_zpow {S : Subalgebra k Ω} {r : ℕ} (x : Fin r → Ω) (hxS : ∀ j, x j ∈ S) (hx0 : ∀ j, x j ≠ 0)
     (π : S →ₐ[k] Ω) (hxn : ∀ j, ‖π ⟨x j, hxS j⟩‖ = ‖x j‖) (c : Fin r → ℤ) (f : S)
     (hf : (f : Ω) = ∏ j, x j ^ c j) : ‖π f‖ = ‖(f : Ω)‖ := by
@@ -46,6 +48,7 @@ theorem norm_map_sub_map_lt_of_eq_prod_zpow {S : Subalgebra k Ω} {r : ℕ} (x :
   · rw [map_prod, map_prod]
     exact norm_prod_sub_prod_lt_norm_prod _ _ _ fun j _ => by rw [map_pow, map_pow]; exact norm_pow_sub_pow_lt_norm_pow (hrc j) _
 
+omit [IsUltrametricDist Ω] in
 theorem norm_map_eq_one_of_inv_mem {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (hb : ∀ f, ‖π f‖ ≤ 1) (e : S) (he : (e : Ω) ≠ 0)
     (hinv : (e : Ω)⁻¹ ∈ S) : ‖π e‖ = 1 := by
   have hm : e * ⟨(e : Ω)⁻¹, hinv⟩ = 1 := Subtype.ext (by simp [he])

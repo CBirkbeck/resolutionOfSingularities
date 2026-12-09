@@ -46,6 +46,7 @@ lemma adjoin_le_subfield {B : IntermediateField k M} {S : Set M} {T : Subfield M
 
 variable {p : ℕ} [Fact p.Prime] [CharP M' p]
 
+omit [Fact (Nat.Prime p)] in
 theorem isSeparable_adjoin_update_pthRoot (ι : M →ₐ[k] M') {B : IntermediateField k M} {m : ℕ} {y : Fin m → M}
     (hsep : UniversalPolydiscs.IsSeparatingTranscendenceBasisOver B y) (φ' : M' →+* P) {δ : Fin m → M → P}
     (hδ : ∀ l, IsDerivationOn (φ'.comp (ι : M →+* M')) ⊤ (δ l)) (hδB : ∀ l, ∀ b ∈ B, δ l b = 0)

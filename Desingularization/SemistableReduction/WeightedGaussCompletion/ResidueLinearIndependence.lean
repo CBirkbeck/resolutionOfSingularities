@@ -37,16 +37,21 @@ variable (S : SimpleRootSetup K)
 
 noncomputable def residueOf (z : K) (hz : z ∈ S.compositumClosureAdjoinRoot) (h1 : ‖z‖ ≤ 1) : S.residueIntermediateField := ⟨residue z, residue_mem_residueSubfield hz h1⟩
 
+omit [CompleteSpace K] in
 theorem coe_residueOf (z : K) (hz : z ∈ S.compositumClosureAdjoinRoot) (h1 : ‖z‖ ≤ 1) : (S.residueOf z hz h1 : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = residue z := rfl
 
+omit [CompleteSpace K] in
 theorem residueAlgEquiv_residueOf (σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot) (hσ : IsImageFixingIsometry S σ) (z : K) (hz : z ∈ S.compositumClosureAdjoinRoot) (h1 : ‖z‖ ≤ 1) :
     (S.residueAlgEquiv σ hσ (S.residueOf z hz h1) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = residue (σ ⟨z, hz⟩ : K) := S.residueAlgEquiv_apply_residue σ hσ ⟨z, hz⟩ h1
 
+omit [CompleteSpace K] in
 theorem coe_smul_residueIntermediateField (c : S.perfectResidueField) (y : S.residueIntermediateField) : ((c • y : S.residueIntermediateField) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = (c : Desingularization.NonarchimedeanAnalysis.NormResidueField K) * y := rfl
 
+omit [CompleteSpace K] in
 theorem coe_sum_residueIntermediateField {n : ℕ} (f : Fin n → S.residueIntermediateField) : ((∑ i, f i : S.residueIntermediateField) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = ∑ i, (f i : Desingularization.NonarchimedeanAnalysis.NormResidueField K) := by
   simp
 
+omit [CompleteSpace K] in
 theorem linearIndependent_residueOf_of_orthogonal {N : ℕ} (w : Fin N → K) (hwH : ∀ i, w i ∈ S.compositumClosureAdjoinRoot) (hw1 : ∀ i, ‖w i‖ ≤ 1)
     (hworth : ∀ (c : Fin N → S.P) i, ‖(c i : K)‖ ≤ ‖∑ l, (c l : K) * w l‖) :
     LinearIndependent S.perfectResidueField (fun i => S.residueOf (w i) (hwH i) (hw1 i)) := by
@@ -57,11 +62,11 @@ theorem linearIndependent_residueOf_of_orthogonal {N : ℕ} (w : Fin N → K) (h
   have h0 := congrArg (fun y : S.residueIntermediateField => (y : Desingularization.NonarchimedeanAnalysis.NormResidueField K)) hg
   simp only [coe_sum_residueIntermediateField, coe_smul_residueIntermediateField, coe_residueOf, ZeroMemClass.coe_zero] at h0
   have hsum : residue (∑ l, c l * w l) = 0 := by
-    rw [residue_sum _ _ fun l _ => by rw [norm_mul]; exact mul_le_one₀ (hc1 l) (norm_nonneg _) (hw1 l)]
+    rw [residue_sum _ _ fun l _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 l)).trans (hw1 l)]
     rw [← h0]; refine Finset.sum_congr rfl fun l _ => ?_
     rw [residue_mul (hc1 l) (hw1 l), hcr]
   have hlt := (residue_eq_zero_iff (norm_sum_le_of_norm_le _ _ zero_le_one fun l _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hc1 l) (norm_nonneg _) (hw1 l))).1 hsum
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 l)).trans (hw1 l))).1 hsum
   have := hworth (fun l => ⟨c l, hcP l⟩) i
   simp only at this
   have hci : residue (c i) = 0 := (residue_eq_zero_iff (hc1 i)).2 (lt_of_le_of_lt this hlt)
@@ -72,9 +77,11 @@ end SimpleRootSetup
 namespace SimpleRootSetup
 variable (S : SimpleRootSetup K)
 
+omit [CompleteSpace K] in
 theorem coe_smul_intermediateResidueField (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) (c : S.intermediateResidueField hPK1) (y : S.residueIntermediateField) :
     ((c • y : S.residueIntermediateField) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = ((c : S.residueIntermediateField) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) * y := rfl
 
+omit [CompleteSpace K] in
 theorem linearIndependent_residueOf_frameVector (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) (F : OrthogonalFrame S) :
     LinearIndependent (S.intermediateResidueField hPK1) (fun a => S.residueOf (F.frameVector a) (F.frameVector_mem a) (F.norm_frameVector_le_one a)) := by
   rw [Fintype.linearIndependent_iff]
@@ -85,11 +92,11 @@ theorem linearIndependent_residueOf_frameVector (hPK1 : S.P ≤ S.baseClosureAdj
   have h0 := congrArg (fun y : S.residueIntermediateField => (y : Desingularization.NonarchimedeanAnalysis.NormResidueField K)) hg
   simp only [coe_sum_residueIntermediateField, coe_smul_intermediateResidueField, coe_residueOf, ZeroMemClass.coe_zero] at h0
   have hsum : residue (∑ l, c l * F.frameVector l) = 0 := by
-    rw [residue_sum _ _ fun l _ => by rw [norm_mul]; exact mul_le_one₀ (hc1 l) (norm_nonneg _) (F.norm_frameVector_le_one l)]
+    rw [residue_sum _ _ fun l _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 l)).trans (F.norm_frameVector_le_one l)]
     rw [← h0]; refine Finset.sum_congr rfl fun l _ => ?_
     rw [residue_mul (hc1 l) (F.norm_frameVector_le_one l), hcr]
   have hlt := (residue_eq_zero_iff (norm_sum_le_of_norm_le _ _ zero_le_one fun l _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hc1 l) (norm_nonneg _) (F.norm_frameVector_le_one l))).1 hsum
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 l)).trans (F.norm_frameVector_le_one l))).1 hsum
   have := F.orth c hcK i
   have hci : residue (c i) = 0 := (residue_eq_zero_iff (hc1 i)).2 (lt_of_le_of_lt this hlt)
   apply Subtype.ext; apply Subtype.ext; rw [← hcr, hci]; rfl

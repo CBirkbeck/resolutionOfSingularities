@@ -13,7 +13,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω
 
 theorem exists_uniform_norm_bound_of_isPoint (hC : IsChartRing κ R) (σ : subring κ R hC.hκ →+* Ω) (hσ : IsPoint _ σ) :
     ∃ θ : ℝ, θ < 1 ∧ ∀ z : subring κ R hC.hκ, ‖(z : Ω)‖ < 1 → ‖σ z‖ ≤ θ := by
-  haveI := hC.noeth
+  have := hC.noeth
   let π := σ.comp (Subring.inclusion (le_subring hC.hκ))
   have hπ : IsPoint R π := fun r => hσ _
   have hA := (isAdmissible_normLtOneIdeal_iff_isPoint hC.loc.le π).2 hπ
@@ -68,14 +68,14 @@ theorem exists_eq_apply_of_isPresentedFunctionWithResidue (hC : IsChartRing κ R
     (hl : IsGround gA → ∃ ι : gA →+* κ, Function.Surjective ι ∧ ∀ c : gA, ‖(ρ c : Ω) - ι c‖ < 1) :
     ∃ z : subring κ R hC.hκ, ∀ σ : subring κ R hC.hκ →+* Ω, IsPoint _ σ → F (σ.comp ρ) = σ z := by
   classical
-  letI := algebraOfLE hC.hκ
+  let := algebraOfLE hC.hκ
   let S := subring κ R hC.hκ
   have hS : ∀ x ∈ S, ‖x‖ ≤ 1 := fun x hx => (norm_le_one_and_exists_close_of_mem hC.loc.le hx).1
   let i : R →+* S := Subring.inclusion (le_subring hC.hκ)
   obtain ⟨res, hres⟩ := exists_residueMap_eq_mk_iff_norm_sub_lt_one hC
   let ext : (R →+* Ω) → (S →+* Ω) := fun π => if h : IsPoint R π then (existsUnique_isPoint_extension hC π h).exists.choose else S.subtype
   have hext : ∀ π, IsPoint R π → IsPoint S (ext π) ∧ (ext π).comp i = π := fun π h => by
-    simp only [ext, dif_pos h]; exact (existsUnique_isPoint_extension hC π h).exists.choose_spec
+    simp only [ext, dite_eq_left h]; exact (existsUnique_isPoint_extension hC π h).exists.choose_spec
   have hext' : ∀ σ : S →+* Ω, IsPoint S σ → ext (σ.comp i) = σ := fun σ h =>
     (existsUnique_isPoint_extension hC (σ.comp i) fun r => h _).unique (hext _ fun r => h _) ⟨h, rfl⟩
   have hT : ∀ b a, Ideal.Quotient.mk (Desingularization.LogResolution.ThickLocalUniformization.normLtOneIdeal R) a = (res.comp ρ) b →
@@ -158,6 +158,7 @@ theorem mem_movedGround_iff_of_le {K L : IntermediateField k Ω} (h : K ≤ L) (
     z ∈ movedGround κg ϑ ↔ ∃ c ∈ groundComapSubfield κg K, ((ϑ : L →+* Ω).comp (IntermediateField.inclusion h : K →+* L)) c = z :=
   ⟨fun ⟨c, hc, e⟩ => ⟨⟨c, hκ c hc⟩, hc, e⟩, fun ⟨c, hc, e⟩ => ⟨IntermediateField.inclusion h c, hc, e⟩⟩
 
+omit [IsUltrametricDist Ω] in
 theorem norm_sub_lt_one_of_isInUnitBallOf {B : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π π' : B →ₐ[k] Ω} (h : IsInUnitBallOf x π π') (f : B) :
     ‖π' f - π f‖ < 1 := let ⟨_, h1, h2⟩ := h.1; (h2 f).trans_lt h1
 

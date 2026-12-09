@@ -9,6 +9,7 @@ variable {k : Type u} {Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDis
   {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
 variable {κg : Subfield Ω}
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem range_append {M : ℕ} (c : Fin M → Ω) : range (Fin.append a c) = range a ∪ range c := by
   ext z
   simp only [mem_range, mem_union]
@@ -21,6 +22,7 @@ theorem range_append {M : ℕ} (c : Fin M → Ω) : range (Fin.append a c) = ran
     · exact ⟨Fin.castAdd M i, by simp⟩
     · exact ⟨Fin.natAdd N j, by simp⟩
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_append {M : ℕ} (c : Fin M → Ω) : adjoinTuple K (Fin.append a c) = adjoinTuple (adjoinTuple K c) a := by
   show K ⊔ adjoin k (range (Fin.append a c)) = (K ⊔ adjoin k (range c)) ⊔ adjoin k (range a)
   rw [range_append, adjoin_union, ← sup_assoc, sup_right_comm]

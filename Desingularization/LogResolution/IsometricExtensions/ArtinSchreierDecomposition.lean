@@ -23,6 +23,7 @@ lemma norm_coeff_sumCompMulXPow_sub_le (hπ : ‖π‖ ≤ 1) {G : Fin p → Des
       (mul_le_mul_of_nonneg_left (hM m) hε0)
   simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_mul_le (mul_nonneg hε0 hM0) zero_le_one h1 (hasIntegralCoeffs_pow (hasIntegralCoeffs_X a) _) K
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma norm_pow_pred_lt_one (hπ : ‖π‖ < 1) : ‖π‖ ^ (p - 1) < 1 :=
   pow_lt_one₀ (norm_nonneg _) hπ (by have := hp.out.two_le; omega)
 
@@ -51,11 +52,13 @@ theorem supNorm_le_supNorm_sumCompMulXPow (hπ : ‖π‖ < 1) {G : Fin p → De
       nlinarith
     exact this.trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _)
 
+omit hp in
 lemma sumCompMulXPow_add {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 τ) {G H : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hG : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (G m))
     (hH : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (H m)) : sumCompMulXPow p a τ (G + H) = sumCompMulXPow p a τ G + sumCompMulXPow p a τ H := by
   simp only [sumCompMulXPow, Pi.add_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hτ le_rfl zero_lt_one (hG _) (hH _), add_mul,
     Finset.sum_add_distrib]
 
+omit hp in
 lemma sumCompMulXPow_neg {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 τ) {G : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hG : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (G m)) :
     sumCompMulXPow p a τ (-G) = -sumCompMulXPow p a τ G := by
   have h0 : sumCompMulXPow p a τ (G + -G) = 0 := by
@@ -63,11 +66,13 @@ lemma sumCompMulXPow_neg {τ : Fin j → Desingularization.NonarchimedeanAnalysi
   rw [sumCompMulXPow_add (H := -G) hτ hG (fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_neg (hG m))] at h0
   exact (neg_eq_of_add_eq_zero_right h0).symm
 
+omit hp in
 lemma sumCompMulXPow_sub {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 τ) {G H : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hG : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (G m))
     (hH : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (H m)) : sumCompMulXPow p a τ (G - H) = sumCompMulXPow p a τ G - sumCompMulXPow p a τ H := by
   rw [sub_eq_add_neg, sumCompMulXPow_add (H := -H) hτ hG (fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_neg (hH m)), sumCompMulXPow_neg hτ hH,
     ← sub_eq_add_neg]
 
+omit [CompleteSpace P] [IsUltrametricDist P] hp in
 lemma sumCompMulXPow_zero {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} : sumCompMulXPow p a τ (0 : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   simp [sumCompMulXPow, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero]
 

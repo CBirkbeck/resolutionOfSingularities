@@ -36,6 +36,7 @@ end
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem torusPreservesStableModelPoints (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (hT : BallFamilies.TorusPresentationProperties k) (hK : BallFamilies.PreservationProperties k)
     (hA : BallFamilies.PowerSeriesMapProperties k) (hB : BallFamilies.PowerSeriesHomExtensionLaws k) : GoodIdealOnSquareExists.TorusPreservesStableModelPoints k := by
   intro A B i ι _ _ v N hc W x a θ hW hx hθi hθv
@@ -75,8 +76,8 @@ theorem torusPreservesStableModelPoints (hN : BirationalSubalgebras.NormalizedBl
     have := key _ _ hmem
     simp only [hj0, Sum.elim_inr] at this
     by_cases hb : b = a
-    · subst hb; simp at this; rw [if_pos rfl]; exact this
-    · rw [if_neg hb]; simp [Ne.symm hb] at this; exact this
+    · subst hb; simp at this; rw [ite_eq_left rfl]; exact this
+    · rw [ite_eq_right hb]; simp [Ne.symm hb] at this; exact this
   have hS : IntermediateField.adjoin k (i '' {f | ∃ l, f ∈ A.F.G.pc l} ∪ Set.range v) = ⊤ := by
     rw [eq_top_iff, ← hc.gen, IntermediateField.adjoin_le_iff]
     rintro _ (⟨f, rfl⟩ | ⟨b, rfl⟩)

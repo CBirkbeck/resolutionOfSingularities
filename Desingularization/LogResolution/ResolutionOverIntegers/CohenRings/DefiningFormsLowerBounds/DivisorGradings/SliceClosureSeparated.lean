@@ -37,6 +37,7 @@ universe u
 variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
   (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ)
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorSlice.isValuationSubalgebra_divisorPoint [IsNoetherianRing Λ] [IsDomain Λ] (hM : ModelProperties Λ) {D : DivisorConstructionData Λ p e t} (P : DivisorPointData D) : IsValuationSubalgebra P.η := by
   have hmod : D.Hp.F.IsBlowupModel D.blowupSpace := hM.isModel_blowup (hM.self D.Hp.F).1 D.q
   have hV : IsNormalVariety D.blowupSpace := (hM.var hmod).1
@@ -68,10 +69,10 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBas
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.sliceClosureSeparated_of_modelProperties (hM : ModelProperties Λ) : SliceClosureSeparated Λ p κ red s t φ := by
   intro hFrobeniusLiftBase
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase
-  haveI := hFrobeniusLiftBase.isDomain
-  haveI := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hFrobeniusLiftBase.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase
+  have := hFrobeniusLiftBase.isDomain
+  have := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase
+  have := hFrobeniusLiftBase.charZero
   intro D P x hx R hR hxη hRη hρ
   have hmod : D.Hp.F.IsBlowupModel D.blowupSpace := hM.isModel_blowup (hM.self D.Hp.F).1 D.q
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorSlice.le_of_residue_mem_imageInResidueField (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorSlice.isValuationSubalgebra_divisorPoint Λ p t hM P) P.ρ P.ker (hM.var hmod).1 hx hR hxη hRη hρ

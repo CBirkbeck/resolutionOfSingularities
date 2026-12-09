@@ -9,6 +9,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_zpow {R : Subalgebra k K} {x : K} (hx : IsUnitIn R x) (n : ℤ) : IsUnitIn R (x ^ n) := by
   rcases n with n | n
   · rw [Int.ofNat_eq_natCast, zpow_natCast]
@@ -16,13 +17,14 @@ lemma isUnitIn_zpow {R : Subalgebra k K} {x : K} (hx : IsUnitIn R x) (n : ℤ) :
   · rw [zpow_negSucc]
     exact isUnitIn_inv (isUnitIn_pow hx _)
 
+omit [FaithfulSMul k K] in
 lemma ord_eq_of_isUnitIn_div_zpow {π : IdealSheaf k K} {ξ : Subalgebra k K} {g : K} (hg : g ∈ boundaryMonoid π ξ) (hgU : ¬ IsUnitIn ξ g)
     (hall : ∀ m ∈ boundaryMonoid π ξ, ∃ n : ℕ, IsUnitIn ξ (m / g ^ n)) {x : K} {n : ℤ} (hx : IsUnitIn ξ (x / g ^ n)) :
     ord π ξ x = n := by
   have h : ∃ n : ℤ, ∃ g ∈ boundaryMonoid π ξ, ¬ IsUnitIn ξ g ∧ (∀ m ∈ boundaryMonoid π ξ, ∃ n : ℕ, IsUnitIn ξ (m / g ^ n)) ∧
       IsUnitIn ξ (x / g ^ n) := ⟨n, g, hg, hgU, hall, hx⟩
   unfold ord
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   obtain ⟨g', hg', hg'U, hall', hxg'⟩ := h.choose_spec
   have hg0 : g ≠ 0 := hg.2.1
   have hg'0 : g' ≠ 0 := hg'.2.1
@@ -60,6 +62,7 @@ lemma monomial_neg {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : Desingula
 lemma monomial_sub {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e (a - b) = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e a / Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e b := by
   rw [sub_eq_add_neg, monomial_add, monomial_neg, div_eq_mul_inv]
 
+omit [FaithfulSMul k K] in
 lemma exists_isUnitIn_monomial_div_zpow {π : IdealSheaf k K} {ξ : Subalgebra k K} {g : K} (hg0 : g ≠ 0)
     (hall : ∀ m ∈ boundaryMonoid π ξ, ∃ n : ℕ, IsUnitIn ξ (m / g ^ n)) {r : ℕ} {e : Fin r → Kˣ}
     {Q : AddSubmonoid (Fin r → ℤ)} (hQ : AddSubgroup.closure (Q : Set (Fin r → ℤ)) = ⊤)
@@ -84,6 +87,7 @@ lemma exists_isUnitIn_monomial_div_zpow {π : IdealSheaf k K} {ξ : Subalgebra k
       rw [monomial_neg, zpow_neg, inv_div, div_inv_eq_mul, inv_mul_eq_div]
     rw [e1]; exact isUnitIn_inv hn
 
+omit [FaithfulSMul k K] in
 lemma mem_iff_nonneg_of_isUnitIn_div_zpow {ξ : Subalgebra k K} {g : K} (hg : g ∈ ξ) (hg0 : g ≠ 0) (hgU : ¬ IsUnitIn ξ g) {x : K}
     {n : ℤ} (hx : IsUnitIn ξ (x / g ^ n)) : x ∈ ξ ↔ 0 ≤ n := by
   constructor

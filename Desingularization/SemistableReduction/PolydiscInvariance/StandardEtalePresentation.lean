@@ -90,7 +90,7 @@ lemma aeval_mem_of_le {K : Type u} [Field K] [Algebra k K] {P S : Subalgebra k K
   exact Subalgebra.mul_mem _ (hP (q.coeff i).2) (Subalgebra.pow_mem _ hθ _)
 
 lemma le_away {K : Type u} [Field K] [Algebra k K] (A : Subalgebra k K) (f : K) : A ≤ away A f :=
-  fun x hx => Algebra.subset_adjoin (Or.inl hx)
+  fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 lemma monomialCoord_mem {K : Type u} [Field K] [Algebra k K] {η : Desingularization.LogRegularModels.SeminormPoint k K} (C : LogCoordinateSystem η) (i : Fin C.r) : C.x i ∈ C.R := by
   have : C.x i ∈ Desingularization.LogRegularModels.nonUnits C.R := by

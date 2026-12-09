@@ -11,11 +11,13 @@ variable {p : ℕ} [hp : Fact p.Prime] {r : ℕ} (Q : AddSubmonoid (Fin r → �
 
 def monomialSet : Set (ToricPolynomialRing (ZMod p) Q c) := {a | (∃ q, a = toricMonomial (ZMod p) Q c q) ∨ ∃ i, a = MvPolynomial.X i}
 
+omit hp in
 theorem toricMonomial_zero : toricMonomial (ZMod p) Q c 0 = 1 := by
   have h := (monomialMonoidHom Q c (ZMod p)).map_one
   rw [← ofAdd_zero, monomialMonoidHom_ofAdd] at h
   exact h
 
+omit hp in
 theorem toricMonomial_add (q q' : Q) : toricMonomial (ZMod p) Q c (q + q') = toricMonomial (ZMod p) Q c q * toricMonomial (ZMod p) Q c q' := by
   have h := (monomialMonoidHom Q c (ZMod p)).map_mul (Multiplicative.ofAdd q) (Multiplicative.ofAdd q')
   rw [← ofAdd_add, monomialMonoidHom_ofAdd, monomialMonoidHom_ofAdd, monomialMonoidHom_ofAdd] at h

@@ -113,7 +113,7 @@ theorem exists_finset_radius_le_self_of_norm_eq (A : PowerSeriesFlow L) (hT : A.
   refine ⟨{f, coeffElem A e f}, fun Q L' hQ A' hTr hS => ?_⟩
   have hf := hS f (by simp)
   have hc := hS (coeffElem A e f) (by simp)
-  have hfpos : 0 < ‖(f : Ω)‖₊ := nnnorm_pos.mpr hf0
+  have hfpos : 0 < ‖(f : Ω)‖₊ := nnNorm_pos.mpr hf0
   refine (radius_le_sSup_invariantRadii A').trans (csSup_le (invariantRadii_nonempty A') fun t ht => ?_)
   have h := nnnorm_coeff_mul_pow_le_of_isTransport hTr f e hf hc ht.2
   rw [← heq] at h

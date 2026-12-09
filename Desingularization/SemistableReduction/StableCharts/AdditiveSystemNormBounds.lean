@@ -46,16 +46,19 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 namespace NormalizedParameterBounds
 
+omit [CompleteSpace Ω] in
 theorem norm_le_one_of_isGaussTuple (hga : IsGaussTuple (normValuation Ω) K.val a 1) (i : Fin N) : ‖a i‖ ≤ 1 := by
   have h : normValuation Ω (a i) = 1 := by simpa using hga.1 i
   change ‖a i‖₊ = 1 at h
-  have : ‖a i‖ = 1 := by rw [← coe_nnnorm, h]; rfl
+  have : ‖a i‖ = 1 := by rw [← coe_nnNorm, h]; rfl
   exact this.le
 
+omit [CompleteSpace Ω] in
 theorem norm_le_one_of_mem_productChartRing (hB : LargeField k Ω) (hga : IsGaussTuple (normValuation Ω) K.val a 1) (X : ChartTowerData p K a FF ℓA) :
     ∀ z ∈ productChartRing X.C₂ a, ‖z‖ ≤ 1 :=
   Desingularization.SemistableReduction.FormalFlows.ProductChartPushforward.GaussSolutions.norm_le_one_of_mem_productChartRing hB (norm_le_one_of_isGaussTuple hga) X.C₂
 
+omit [CompleteSpace Ω] in
 theorem norm_le_one_of_mem_localHenselization (hB : LargeField k Ω) (hga : IsGaussTuple (normValuation Ω) K.val a 1) (X : ChartTowerData p K a FF ℓA) :
     ∀ z ∈ localHenselization (normValuation Ω) (productChartRing X.C₂ a), ‖z‖ ≤ 1 := by
   have hB1 : ∀ f ∈ productChartRing X.C₂ a, normValuation Ω f ≤ 1 := fun f hf => by
@@ -73,15 +76,18 @@ theorem norm_le_one_of_mem_localHenselization (hB : LargeField k Ω) (hga : IsGa
   rw [sub_add_cancel] at this
   exact this.trans (max_le hlt'.le h1')
 
+omit [CompleteSpace Ω] in
 theorem norm_normalizedParameter (Y : PushedEmbedding X) (j : Fin X.e) : ‖normalizedParameter Y j‖ = ((Y.ru⁻¹ : ℝ≥0) : ℝ) := by
-  rw [← coe_nnnorm, nnnorm_normalizedParameter_eq_inv_parameterNorm]
+  rw [← coe_nnNorm, nnnorm_normalizedParameter_eq_inv_parameterNorm]
 
+omit [CompleteSpace Ω] in
 theorem one_le_inv_parameterNorm (Y : PushedEmbedding X) : (1 : ℝ) ≤ ((Y.ru⁻¹ : ℝ≥0) : ℝ) := by
   have : (1 : ℝ≥0) ≤ Y.ru⁻¹ := (one_le_inv₀ Y.ru_pos).2 Y.ru_lt.le
   exact_mod_cast this
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_le_inv_parameterNorm_of_norm_le (Y : PushedEmbedding X) {z : Ω} (h : ‖z‖ ≤ ((Y.ru⁻¹ : ℝ≥0) : ℝ)) : ‖z‖₊ ≤ Y.ru⁻¹ := by
-  rw [← NNReal.coe_le_coe, coe_nnnorm]; exact h
+  rw [← NNReal.coe_le_coe, coe_nnNorm]; exact h
 
 end NormalizedParameterBounds
 end

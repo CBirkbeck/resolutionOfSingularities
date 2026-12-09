@@ -15,7 +15,7 @@ def MonomialsAreChartMonomialsUpToUnits (π : IdealSheaf k K) (V : PointSpace k 
     (Q : AddSubmonoid (Fin r → ℤ)) : Prop :=
   ∀ R' ∈ V, R ≤ R' → ∀ m ∈ boundaryMonoid π R', ∃ b ∈ Q, IsUnitIn R' (m / Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e b)
 
-structure LogStratifiedSpace (πb : IdealSheaf k K) (V : PointSpace k K) : Prop where
+structure _root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.LogStratifiedSpace (πb : IdealSheaf k K) (V : PointSpace k K) : Prop where
   var : IsNormalVariety V
   idl : IsCoherentIdeal V πb
   good : ∀ R ∈ V, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLogRegular πb R
@@ -50,6 +50,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 lemma exists_chartMonomial_isUnitIn_div {π : IdealSheaf k K} {V : PointSpace k K} {R0 : Subalgebra k K} {r : ℕ}
     {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} (hL : MonomialsAreChartMonomialsUpToUnits π V R0 e Q) {ξ : Subalgebra k K}
     (hξV : ξ ∈ V) (hRξ : R0 ≤ ξ) {m : K}
@@ -151,7 +152,7 @@ end
 section
 variable {k : Type u} [CommRing k]
 
-theorem exists_monomial_isUnitIn_div_of_le (hB : ChartAxioms k) (hI : IdealSheafProperties k) (hVr : VarietyProperties k) {K : Type u} [Field K] [Algebra k K]
+theorem exists_monomial_isUnitIn_div_of_le (_ : ChartAxioms k) (_ : IdealSheafProperties k) (_ : VarietyProperties k) {K : Type u} [Field K] [Algebra k K]
     [FaithfulSMul k K] {V : PointSpace k K} {πb : IdealSheaf k K}
     (h : LogStratifiedSpace πb V) {R R' : Subalgebra k K} (hR : R ∈ V) (hR' : R' ∈ V) (hle : R ≤ R') {m' : K}
     (hm' : m' ∈ boundaryMonoid (πb) R') : ∃ m ∈ boundaryMonoid (πb) R, IsUnitIn R' (m' / m) :=

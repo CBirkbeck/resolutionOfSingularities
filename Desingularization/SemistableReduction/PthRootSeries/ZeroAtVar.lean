@@ -55,10 +55,10 @@ theorem prod_pow_zero_at_var_eq {σ : Type} [DecidableEq σ] {R : Type*} [CommRi
   · rw [monomial_one_eq]
     refine Finsupp.prod_congr fun s hs => ?_
     have : s ≠ m₀ := fun hs' => (Finsupp.mem_support_iff.1 hs) (hs' ▸ h)
-    rw [if_neg this]
+    rw [ite_eq_right this]
   · refine Finset.prod_eq_zero (i := m₀) (Finsupp.mem_support_iff.2 h) ?_
     dsimp only
-    rw [if_pos rfl, zero_pow h]
+    rw [ite_eq_left rfl, zero_pow h]
 
 theorem coeff_subst_zero_at_var {σ : Type} [Finite σ] [DecidableEq σ] {R : Type*} [CommRing R] (m₀ : σ)
     (G : MvPowerSeries σ R) (I : σ →₀ ℕ) :
@@ -83,12 +83,12 @@ theorem eq_subst_zero_at_var_add_X_mul {σ : Type} [Finite σ] [DecidableEq σ] 
   by_cases h : I m₀ = 0
   · have hle : ¬ Finsupp.single m₀ 1 ≤ I := fun hle => by
       have := hle m₀; simp [h] at this
-    rw [if_pos h, if_neg hle, add_zero]
+    rw [ite_eq_left h, ite_eq_right hle, add_zero]
   · have hle : Finsupp.single m₀ 1 ≤ I := by
       intro s; by_cases hs : s = m₀
       · subst hs; simp; omega
       · simp [Ne.symm hs]
-    rw [if_neg h, if_pos hle, zero_add, one_mul]
+    rw [ite_eq_right h, ite_eq_left hle, zero_add, one_mul]
     change coeff I G = coeff (I - Finsupp.single m₀ 1 + Finsupp.single m₀ 1) G
     rw [tsub_add_cancel_of_le hle]
 

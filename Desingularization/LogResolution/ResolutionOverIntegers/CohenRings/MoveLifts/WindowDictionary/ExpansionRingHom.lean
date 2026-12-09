@@ -79,7 +79,7 @@ theorem v_eval_sub_constantCoeff_le_sup {N : ℕ} (a : Fin N → O) (ψ : MvPowe
       have : d i ≤ ∑ j, d j := Finset.single_le_sum (fun j _ => Nat.zero_le (d j)) (Finset.mem_univ i)
       simp only [Finsupp.coe_zero, Pi.zero_apply]; omega
     subst hd0
-    rw [map_sub, coeff_C, if_pos rfl, coeff_zero_eq_constantCoeff_apply, sub_self])
+    rw [map_sub, coeff_C, ite_eq_left rfl, coeff_zero_eq_constantCoeff_apply, sub_self])
   rwa [map_sub, hψ.2.1, pow_one] at h
 
 end MovesSymmetric

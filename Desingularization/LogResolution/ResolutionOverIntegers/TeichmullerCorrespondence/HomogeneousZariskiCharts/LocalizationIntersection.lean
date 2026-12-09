@@ -43,6 +43,7 @@ theorem mem_of_forall_mem_localizationAt {B : Subalgebra Λ K} {x : K} (h : ∀ 
 
 variable [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem isNormalAffineChart_of_spec_subset {B A : Subalgebra Λ K} (hfg : B.FG) (hA : IsNormalAffineChart A) (hsub : spec B ⊆ spec A)
     {R : Subalgebra Λ K} (hR : R ∈ spec B) : IsNormalAffineChart B := by
   refine ⟨hfg, fun x => ?_, fun x hx => ?_⟩

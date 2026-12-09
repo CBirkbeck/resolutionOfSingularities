@@ -18,30 +18,29 @@ universe u
 
 namespace TorusGaussPoint
 
-namespace TorusGaussPoint
 
 open scoped NNReal
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] {jj : ℕ}
 variable {G : TorusGrading k K jj} {w : LocalSeminorm k K} {A : Subalgebra k K}
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.torusGaussValue_ne_zero_of_not_mem (H : GaussPointData G w A) {s : A} (hs : s ∉ gaussKernel H) : torusGaussValue G w (s : K) ≠ 0 := hs
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.torusGaussValue_ne_zero_of_not_mem (H : GaussPointData G w A) {s : A} (hs : s ∉ gaussKernel H) : torusGaussValue G w (s : K) ≠ 0 := hs
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.isFractionRep_mul (H : GaussPointData G w A) {x y : K} {a s b t : A} (h1 : IsFractionRep H x a s) (h2 : IsFractionRep H y b t) :
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.isFractionRep_mul (H : GaussPointData G w A) {x y : K} {a s b t : A} (h1 : IsFractionRep H x a s) (h2 : IsFractionRep H y b t) :
     IsFractionRep H (x * y) (a * b) (s * t) := by
   refine ⟨fun h => ((gaussKernel_isPrime H).mem_or_mem h).elim h1.1 h2.1, ?_⟩
   push_cast
   rw [← h1.2, ← h2.2]
   ring
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.isFractionRep_add (H : GaussPointData G w A) {x y : K} {a s b t : A} (h1 : IsFractionRep H x a s) (h2 : IsFractionRep H y b t) :
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.isFractionRep_add (H : GaussPointData G w A) {x y : K} {a s b t : A} (h1 : IsFractionRep H x a s) (h2 : IsFractionRep H y b t) :
     IsFractionRep H (x + y) (a * t + b * s) (s * t) := by
   refine ⟨fun h => ((gaussKernel_isPrime H).mem_or_mem h).elim h1.1 h2.1, ?_⟩
   push_cast
   rw [← h1.2, ← h2.2]
   ring
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.isUnitIn_iff_not_mem_gaussKernel (H : GaussPointData G w A) {x : K} {a s : A} (h : IsFractionRep H x a s) :
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.isUnitIn_iff_not_mem_gaussKernel (H : GaussPointData G w A) {x : K} {a s : A} (h : IsFractionRep H x a s) :
     IsUnitIn (localizationAt A (gaussKernel H)) x ↔ a ∉ gaussKernel H := by
   have hs0 : (s : K) ≠ 0 := fun h0 => h.1 (by rw [mem_gaussKernel_iff, h0, torusGaussValue_zero])
   have hxe : x = a * (s : K)⁻¹ := by rw [← h.2]; field_simp
@@ -61,12 +60,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [hxe, mul_inv, inv_inv]
     exact Subalgebra.mul_mem _ (isUnitIn_localizationAt A (gaussKernel H) ha).2.2 (le_localizationAt A _ s.2)
 
-noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.torusGaussPoint (H : GaussPointData G w A) : LocalSeminorm k K where
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.torusGaussPoint (H : GaussPointData G w A) : LocalSeminorm k K where
   R := localizationAt A (gaussKernel H)
   v := gaussValue H
   junk x hx := by
     unfold gaussValue
-    rw [dif_neg]
+    rw [dite_eq_right]
     rintro ⟨a, s, h⟩
     exact hx (mem_localizationAt_of_isFractionRep H h)
   nonneg x := by
@@ -111,11 +110,10 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
       · exact absurd h0 (torusGaussValue_ne_zero_of_not_mem H h.1)
     · exact Or.inl
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.torusGaussPoint_point (H : GaussPointData G w A) : (torusGaussPoint H).R = localizationAt A (gaussKernel H) := rfl
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.torusGaussPoint_point (H : GaussPointData G w A) : (torusGaussPoint H).R = localizationAt A (gaussKernel H) := rfl
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.torusGaussPoint_toFun_of_mem (H : GaussPointData G w A) {x : K} (hx : x ∈ A) : (torusGaussPoint H).v x = torusGaussValue G w x := gaussValue_of_mem H hx
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.torusGaussPoint_toFun_of_mem (H : GaussPointData G w A) {x : K} (hx : x ∈ A) : (torusGaussPoint H).v x = torusGaussValue G w x := gaussValue_of_mem H hx
 
-end TorusGaussPoint
 
 end TorusGaussPoint
 

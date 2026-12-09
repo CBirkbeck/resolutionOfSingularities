@@ -9,7 +9,7 @@ theorem isIntegrallyClosed_mvPolynomial_fin (R : Type u) [CommRing R] [IsDomain 
     ∀ n : ℕ, IsIntegrallyClosed (MvPolynomial (Fin n) R)
   | 0 => IsIntegrallyClosed.of_equiv (MvPolynomial.isEmptyRingEquiv R (Fin 0)).symm
   | n + 1 => by
-    haveI := isIntegrallyClosed_mvPolynomial_fin R n
+    have := isIntegrallyClosed_mvPolynomial_fin R n
     exact IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv R n).toRingEquiv.symm
 
 section
@@ -142,8 +142,8 @@ variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
 lemma isNormal_baseAdjoinVars (hB : SubalgebraSpecProperties k) (A₀ : Subalgebra k K) (i : K →ₐ[k] K') {s : ℕ} (v : Fin s → K')
     (hA₀ : GlobalPresentations.IsAffineChart A₀) (hV : IsPureTranscendentalBy i v) : IsNormal (baseAdjoinVars A₀ i v) := by
-  haveI : IsIntegrallyClosed A₀ := (hB.chart hA₀).2.2.1
-  haveI := isIntegrallyClosed_mvPolynomial_fin A₀ s
+  have : IsIntegrallyClosed A₀ := (hB.chart hA₀).2.2.1
+  have := isIntegrallyClosed_mvPolynomial_fin A₀ s
   let f : MvPolynomial (Fin s) A₀ →+* baseAdjoinVars A₀ i v :=
     (evalVarsHom A₀ i v).codRestrict (baseAdjoinVars A₀ i v) (fun p => (mem_baseAdjoinVars_iff_exists_evalVarsHom A₀ i v _).2 ⟨p, rfl⟩)
   have hbij : Function.Bijective f := by
@@ -155,8 +155,8 @@ lemma isNormal_baseAdjoinVars (hB : SubalgebraSpecProperties k) (A₀ : Subalgeb
     · rintro ⟨x, hx⟩
       obtain ⟨p, rfl⟩ := (mem_baseAdjoinVars_iff_exists_evalVarsHom A₀ i v x).1 hx
       exact ⟨p, rfl⟩
-  haveI : IsIntegrallyClosed (baseAdjoinVars A₀ i v) := IsIntegrallyClosed.of_equiv (RingEquiv.ofBijective f hbij)
-  haveI : IsFractionRing (baseAdjoinVars A₀ i v) K' := by
+  have : IsIntegrallyClosed (baseAdjoinVars A₀ i v) := IsIntegrallyClosed.of_equiv (RingEquiv.ofBijective f hbij)
+  have : IsFractionRing (baseAdjoinVars A₀ i v) K' := by
     refine IsFractionRing.of_field _ _ fun z => ?_
     obtain ⟨a, ha, b, hb, -, rfl⟩ := exists_eq_div_of_mem_baseAdjoinVars A₀ i v hA₀ hV.2 z
     exact ⟨⟨a, ha⟩, ⟨b, hb⟩, rfl⟩

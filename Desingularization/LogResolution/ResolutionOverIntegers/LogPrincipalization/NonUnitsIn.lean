@@ -7,6 +7,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 namespace NonUnits
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_singleton_iff {L : Subalgebra k K} {x g : K} : x ∈ spanIn L {g} ↔ ∃ c ∈ L, x = c * g := by
   change x ∈ Submodule.span L {g} ↔ _
   rw [Submodule.mem_span_singleton]
@@ -16,24 +17,28 @@ theorem mem_spanIn_singleton_iff {L : Subalgebra k K} {x g : K} : x ∈ spanIn L
   · rintro ⟨c, hc, rfl⟩
     exact ⟨⟨c, hc⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem add_mem_nonUnitsIn {L : Subalgebra k K} (hL : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra L) {x y : K} (hx : x ∈ nonUnitsIn L)
     (hy : y ∈ nonUnitsIn L) : x + y ∈ nonUnitsIn L := by
   rw [← Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.spanIn_nonUnitsIn_eq hL]
   change _ ∈ Submodule.span L (nonUnitsIn L)
   exact add_mem (Submodule.subset_span hx) (Submodule.subset_span hy)
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_nonUnitsIn {L : Subalgebra k K} (hL : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra L) {r x : K} (hr : r ∈ L)
     (hx : x ∈ nonUnitsIn L) : r * x ∈ nonUnitsIn L := by
   rw [← Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.spanIn_nonUnitsIn_eq hL]
   change _ ∈ Submodule.span L (nonUnitsIn L)
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mul_mem_span hr (Submodule.subset_span hx)
 
+omit [FaithfulSMul k K] in
 theorem zero_mem_nonUnitsIn (L : Subalgebra k K) : (0 : K) ∈ nonUnitsIn L := ⟨zero_mem _, fun h => h.2.1 rfl⟩
 
 end NonUnits
 open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.NormalizedBlowupModels.DominatingMorphisms.NonUnits
 
-theorem exists_mem_spanIn_eq_singleton_of_eq_singleton {L : Subalgebra k K} (hL : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra L) {T : Set K} (hT : T ⊆ L) {g : K}
+omit [FaithfulSMul k K] in
+theorem exists_mem_spanIn_eq_singleton_of_eq_singleton {L : Subalgebra k K} (hL : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra L) {T : Set K} (_ : T ⊆ L) {g : K}
     (hg : g ≠ 0) (h : spanIn L T = spanIn L {g}) : ∃ t ∈ T, t ≠ 0 ∧ spanIn L T = spanIn L {t} := by
   have hTg : ∀ t ∈ T, t ∈ spanIn L {g} := fun t ht => h ▸ (Submodule.subset_span ht :
     t ∈ Submodule.span L T)
@@ -69,6 +74,7 @@ theorem exists_mem_spanIn_eq_singleton_of_eq_singleton {L : Subalgebra k K} (hL 
     refine ⟨c * (t / g), mul_mem hc hu.1, ?_⟩
     field_simp
 
+omit [FaithfulSMul k K] in
 theorem adjoin_div_le_of_subset_spanIn_singleton {R R' : Subalgebra k K} (h : R ≤ R') {J : Set K} {j : K} (hj : j ≠ 0)
     (hJ : J ⊆ spanIn R' {j}) : Algebra.adjoin k ((R : Set K) ∪ (fun f => f / j) '' J) ≤ R' := by
   rw [Algebra.adjoin_le_iff]
@@ -78,16 +84,19 @@ theorem adjoin_div_le_of_subset_spanIn_singleton {R R' : Subalgebra k K} (h : R 
     show c * j / j ∈ R'
     rwa [mul_div_cancel_right₀ _ hj]
 
+omit [FaithfulSMul k K] in
 theorem eq_of_mem_spec_of_dominates {R R' : Subalgebra k K} (hR : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra R) (h1 : R' ∈ spec R)
     (h2 : Dominates R' R) : R' = R :=
   (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.existsUnique_mem_spec_dominates (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mem_spec_iff.1 h1).1 h2.1).unique
     ⟨h1, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.dominates_refl R'⟩ ⟨Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.self_mem_spec hR, h2⟩
 
+omit [FaithfulSMul k K] in
 theorem eq_of_mem_spec_of_le_of_dominates {T R' Q : Subalgebra k K} (hR' : R' ∈ spec T) (hTQ : T ≤ Q) (hd : Dominates R' Q)
     (hQ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra Q) : R' = Q :=
   eq_of_mem_spec_of_dominates hQ (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mem_spec_of_le_of_le hR' hTQ hd.1) hd
 
-theorem subset_spanIn_singleton_of_dominates {Q R' : Subalgebra k K} (hQ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra Q) (hd : Dominates R' Q) {J : Set K}
+omit [FaithfulSMul k K] in
+theorem subset_spanIn_singleton_of_dominates {Q R' : Subalgebra k K} (_ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra Q) (hd : Dominates R' Q) {J : Set K}
     {t j : K} (ht : t ∈ J) (hj : j ∈ J) (hj0 : j ≠ 0) (hJQ : J ⊆ spanIn Q {t})
     (hJR : J ⊆ spanIn R' {j}) : J ⊆ spanIn Q {j} := by
   obtain ⟨w, hw, ejw⟩ := mem_spanIn_singleton_iff.1 (hJQ hj)
@@ -107,6 +116,7 @@ theorem subset_spanIn_singleton_of_dominates {Q R' : Subalgebra k K} (hQ : Desin
   rw [ejw]
   field_simp
 
+omit [FaithfulSMul k K] in
 theorem dominates_of_mem_spec_of_dominates {R T R0 R' : Subalgebra k K} (hSubalgLe : R ≤ T) (h0 : R0 ∈ spec T) (h1 : Dominates R' R0)
     (h2 : Dominates R' R) : Dominates R0 R := by
   have hle : R ≤ R0 := hSubalgLe.trans (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec h0)

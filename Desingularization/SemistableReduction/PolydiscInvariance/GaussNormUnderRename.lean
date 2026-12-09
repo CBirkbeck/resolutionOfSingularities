@@ -36,7 +36,7 @@ theorem coeff_mapDomain_rename_map {σ σ' : Type} (i : K →ₐ[k] K') (e : σ 
   have hex : ∃ d₀ : σ →₀ ℕ, Finsupp.mapDomain e d₀ = Finsupp.mapDomain e d := ⟨d, rfl⟩
   unfold Desingularization.SemistableReduction.BallFamilies.rename
   rw [show ∀ g : (σ' →₀ ℕ) → K', coeff (Finsupp.mapDomain e d) (g : MvPowerSeries σ' K') =
-    g (Finsupp.mapDomain e d) from fun g => rfl, dif_pos hex, MvPowerSeries.coeff_map]
+    g (Finsupp.mapDomain e d) from fun g => rfl, dite_eq_left hex, MvPowerSeries.coeff_map]
   rw [Finsupp.mapDomain_injective he hex.choose_spec]
   rfl
 
@@ -60,7 +60,7 @@ theorem gaussNorm_rename_map_of_isRestriction {σ σ' : Type} {i : K →ₐ[k] K
       ⟨Desingularization.SemistableReduction.BallPresentations.gaussNorm w F, by rintro _ ⟨d', rfl⟩; exact hle d'⟩ _
   rwa [coeff_mapDomain_rename_map i e he, ← h.2] at this
 
-theorem gaussNorm_C_mul_one_add_X {σ : Type} [DecidableEq σ] (w : Desingularization.LogRegularModels.SeminormPoint k K) {x : K} (hx : x ∈ w.R) (j : σ) :
+theorem gaussNorm_C_mul_one_add_X {σ : Type} [DecidableEq σ] (w : Desingularization.LogRegularModels.SeminormPoint k K) {x : K} (_ : x ∈ w.R) (j : σ) :
     Desingularization.SemistableReduction.BallPresentations.gaussNorm w (C x * (1 + X j) : MvPowerSeries σ K) = w.v x := by
   have hne : (0 : σ →₀ ℕ) ≠ Finsupp.single j 1 := fun h => by
     have := congrArg (fun f => f j) h; simp at this
@@ -72,7 +72,7 @@ theorem gaussNorm_C_mul_one_add_X {σ : Type} [DecidableEq σ] (w : Desingulariz
     · subst h0
       right; simp [hne]
     · by_cases h1 : d = Finsupp.single j 1
-      · right; simp [h0, h1]
+      · right; simp [h1]
       · left; simp [h0, h1]
   have hle : ∀ d, w.v (coeff d (C x * (1 + X j) : MvPowerSeries σ K)) ≤ w.v x := fun d => by
     rcases hc d with h | h

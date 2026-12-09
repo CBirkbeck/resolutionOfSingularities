@@ -46,6 +46,7 @@ variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [Complet
 
 noncomputable def coordMonomial (I : Fin j → Fin p) : G.O := ∏ m, G.u m ^ (I m : ℕ)
 
+omit [CompleteSpace P] in
 lemma exists_eq_sum_coordMonomial_mul_pow [hp : Fact p.Prime] [CharP P p] [PerfectRing P p] (g : G.O) :
     ∃ ao : (Fin j → Fin p) → G.O,
     (∀ I, Desingularization.NonarchimedeanAnalysis.supNorm (ao I : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ p ≤ Desingularization.NonarchimedeanAnalysis.supNorm (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) ∧ g = ∑ I, coordMonomial G I * ao I ^ p := by
@@ -57,6 +58,7 @@ lemma exists_eq_sum_coordMonomial_mul_pow [hp : Fact p.Prime] [CharP P p] [Perfe
       SubmonoidClass.coe_finsetProd, G.u_eq]
   exact hdec
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma apply_coordMonomial_eq_of_apply_coordinate_eq {R : Type*} [CommRing R] (φ₁ φ₂ : G.O →+* R) (h : ∀ m, φ₁ (G.u m) = φ₂ (G.u m))
     (I : Fin j → Fin p) : φ₁ (coordMonomial G I) = φ₂ (coordMonomial G I) := by
   simp [coordMonomial, map_prod, map_pow, h]
@@ -70,6 +72,7 @@ noncomputable def compRingHom (hδ : Desingularization.NonarchimedeanAnalysis.Po
   map_zero' := Subtype.ext (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero δ)
   map_add' g h := Subtype.ext (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hδ hρ0 hρ1 (hasBoundedCoeffs_of_mem_boundedSubalgebra G g) (hasBoundedCoeffs_of_mem_boundedSubalgebra G h))
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma hasBoundedCoeffs_taylor (x : G.E) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (G.taylor x) := ⟨‖x‖, G.norm_coeff_taylor_le x⟩
 
 noncomputable def taylorBounded : G.O →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) G.E :=
@@ -78,6 +81,7 @@ noncomputable def taylorBounded : G.O →+* Desingularization.NonarchimedeanAnal
 noncomputable def taylorSubConst (hδb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (δ m)) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E :=
   fun m => G.taylor (toGaussField G (δ m) (hδb m)) - C (G.ψ (G.u m))
 
+omit [CompleteSpace P] in
 lemma isAdmissibleSubst_taylorSubConst (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hδ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ δ) (hd : ∀ m, CoeffClose ρ (δ m) (X m)) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (taylorSubConst G hδ.hasBoundedCoeffs) := by
   intro m
@@ -104,6 +108,7 @@ variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [Complet
   [hp : Fact p.Prime] [CharP P p] [PerfectRing P p] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
   {ρ : ℝ} {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
 
+omit [CompleteSpace P] [CharP P p] [PerfectRing P p] hp in
 lemma hasIntegralCoeffs_coordMonomial (I : Fin j → Fin p) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (coordMonomial G I : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   classical
   simp only [coordMonomial, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, G.u_eq]
@@ -196,7 +201,7 @@ theorem comp_taylorSubConst_taylor_toGaussField (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1
     rw [mul_comm]
     exact mul_le_mul_of_nonneg_left
       (pow_le_pow_of_le_one hρ0 hρ1.le (Nat.lt_pow_self hp.out.one_lt).le) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _)
-  letI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) p :=
+  let : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) p :=
     charP_of_injective_algebraMap (algebraMap G.E (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E)).injective p
   have sN : ∀ N (g : G.O), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (p ^ N) (A g - B g) := by
     intro N

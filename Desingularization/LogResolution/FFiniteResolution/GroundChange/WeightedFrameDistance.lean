@@ -51,6 +51,7 @@ theorem weightedClose_trans (c : Fin m → ℝ) (hc : ∀ a, 0 < c a) {X Y Z : M
   · rw [e1]; exact norm_mul_apply_le_weighted c hc hr hs (fun a b => (h1 a b).1) (fun a b => (h2 a b).1) a l
   · rw [e2, mul_comm r s]; exact norm_mul_apply_le_weighted c hc hs hr (fun a b => (h2 a b).2) (fun a b => (h1 a b).2) a l
 
+omit [IsUltrametricDist E] in
 theorem weightedClose_map_iff {E' : Type u} [NormedField E'] (f : E →+* E') (hf : ∀ x, ‖f x‖ = ‖x‖) (c : Fin m → ℝ)
     {X Y : Matrix (Fin m) (Fin m) E} {ρ : ℝ} : WeightedClose c (X.map f) (Y.map f) ρ ↔ WeightedClose c X Y ρ := by
   have e : ∀ U V : Matrix (Fin m) (Fin m) E, U.map f * (V.map f)⁻¹ = (U * V⁻¹).map f := by
@@ -58,6 +59,7 @@ theorem weightedClose_map_iff {E' : Type u} [NormedField E'] (f : E →+* E') (h
   unfold WeightedClose
   simp only [e, Matrix.map_apply, hf]
 
+omit [IsUltrametricDist E] in
 theorem weightedClose_one_of_forall_one_lt (c : Fin m → ℝ) (hc : ∀ a, 0 < c a) {X Y : Matrix (Fin m) (Fin m) E}
     (h : ∀ ρ : ℝ, 1 < ρ → WeightedClose c X Y ρ) : WeightedClose c X Y 1 := by
   have key : ∀ x w : ℝ, 0 < w → (∀ ρ : ℝ, 1 < ρ → x ≤ ρ * w) → x ≤ 1 * w := by
@@ -72,9 +74,11 @@ theorem weightedClose_one_of_forall_one_lt (c : Fin m → ℝ) (hc : ∀ a, 0 < 
   have hw : 0 < c a / c l := div_pos (hc a) (hc l)
   exact ⟨key _ _ hw fun ρ hρ => (h ρ hρ a l).1, key _ _ hw fun ρ hρ => (h ρ hρ a l).2⟩
 
+omit [IsUltrametricDist E] in
 theorem isFrameDistLE_iff_weightedClose_one {X Y : Matrix (Fin m) (Fin m) E} {ρ : ℝ} : IsFrameDistLE X Y ρ ↔ WeightedClose (fun _ => (1 : ℝ)) X Y ρ := by
   unfold IsFrameDistLE WeightedClose; simp
 
+omit [IsUltrametricDist E] in
 theorem isFrameDistLE_diagonal_mul_of_weightedClose (c : Fin m → ℝ) (hc : ∀ a, 0 < c a) (D : Fin m → E) (hD : ∀ a, ‖D a‖ = (c a)⁻¹)
     {X Y : Matrix (Fin m) (Fin m) E} {ρ : ℝ} (h : WeightedClose c X Y ρ) :
     IsFrameDistLE (Matrix.diagonal D * X) (Matrix.diagonal D * Y) ρ := by
@@ -107,6 +111,7 @@ end
 section
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem monomial_mul_pow_char {N : Type u} [Field N] {n : ℕ} (z w : Fin n → N) (I : Fin n → Fin p) :
     monomial p (fun a => z a * w a ^ p) I = monomial p z I * (∏ a, w a ^ (I a : ℕ)) ^ p := by
   unfold monomial
@@ -199,6 +204,7 @@ theorem isOrthonormalPBasis_sumElim_fin_zero {E : Type u} [NormedField E] {n : �
   rw [e]
   exact isOrthonormalPBasis_comp_equiv p _ u h
 
+omit [Fact (Nat.Prime p)] in
 theorem isPBasis_map_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S) {n : ℕ} (t : Fin n → R)
     (h : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p t) : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (fun i => e (t i)) := by
   intro f
@@ -295,7 +301,7 @@ theorem ne_zero_of_isPBasis {N : Type u} [Field N] {n : ℕ} (t : Fin n → N) (
   have h1 : (0 : N) = ∑ I : Fin n → Fin p, (∏ i, t i ^ (I i : ℕ)) * (0 : N) ^ p := by simp [(Fact.out : p.Prime).ne_zero]
   have h2 : (0 : N) = ∑ I : Fin n → Fin p, (∏ i, t i ^ (I i : ℕ)) * (if I = I0 then (1 : N) else 0) ^ p := by
     rw [Finset.sum_eq_single I0]
-    · simp only [if_pos rfl, one_pow, mul_one]
+    · simp only
       have hI : (I0 a : ℕ) = 1 := by simp [I0]
       rw [Finset.prod_eq_zero (Finset.mem_univ a) (by rw [hI, pow_one, h0])]
       simp
@@ -317,6 +323,7 @@ theorem isUnit_det_of_lowerTriangular {E : Type u} [Field E] {m : ℕ} (X : Matr
   exact isUnit_iff_ne_zero.2 (Finset.prod_ne_zero_iff.2 fun a _ => h1 a)
 
 
+omit [Fact (Nat.Prime p)] in
 theorem charP_of_ringHom {R S : Type u} [Field R] [Field S] (f : R →+* S) [CharP S p] : CharP R p :=
   ⟨fun x => by rw [← CharP.cast_eq_zero_iff S p x, ← map_natCast f x, map_eq_zero_iff f f.injective]⟩
 
@@ -329,6 +336,7 @@ theorem weightedClose_mono {E : Type u} [NormedField E] {m : ℕ} {c : Fin m →
   have hw : 0 ≤ c a / c l := (div_pos (hc a) (hc l)).le
   exact ⟨(h a l).1.trans (mul_le_mul_of_nonneg_right hρ hw), (h a l).2.trans (mul_le_mul_of_nonneg_right hρ hw)⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem map_monomial {R S : Type u} [Field R] [Field S] (f : R →+* S) {n : ℕ} (t : Fin n → R) (I : Fin n → Fin p) :
     f (monomial p t I) = monomial p (fun i => f (t i)) I := by
   simp [monomial, map_prod, map_pow]
@@ -337,6 +345,7 @@ theorem map_intMonomial {R S : Type u} [Field R] [Field S] (f : R →+* S) {r : 
     f (intMonomial x b) = intMonomial (fun l => f (x l)) b := by
   simp [intMonomial, map_prod, map_zpow₀]
 
+omit [Fact (Nat.Prime p)] in
 theorem norm_monomial_mul_le_norm_sum_map_of_isometry {R S : Type u} [NormedField R] [NormedField S] (f : R →+* S) (hf : ∀ x, ‖f x‖ = ‖x‖) {n : ℕ}
     (t : Fin n → R)
     (horth : ∀ (c : (Fin n → Fin p) → R) J, ‖monomial p t J‖ * ‖c J‖ ^ p ≤ ‖∑ I, monomial p t I * c I ^ p‖)
@@ -451,7 +460,7 @@ theorem exists_lowerTriangular_isFrameDistLE_diagonal_mul (hUnitriangularApprox 
   have hBlim' : ∀ s, 1 < s → ∃ k₀, ∀ k, k₀ ≤ k → WeightedClose c ((mmK k).map φ) B s := hBlim
 
   obtain ⟨MT, _, _, _, ι, πT, hιn, hπTn, hGT, hdensT⟩ := hGaussSectionExt M
-  letI : Algebra M MT := ι.toAlgebra
+  let : Algebra M MT := ι.toAlgebra
   have : CharP MT p := charP_of_injective_algebraMap ι.injective p
   let ψ : K₂ →+* MT := ι.comp φ
   have hψ : ∀ x, ‖ψ x‖ = ‖x‖ := fun x => by
@@ -515,7 +524,7 @@ theorem exists_lowerTriangular_isFrameDistLE_diagonal_mul (hUnitriangularApprox 
   have : CompleteSpace K1T := hK1Tc.isComplete.completeSpace_coe
   have : CharP K1T p := charP_of_ringHom p K1T.subtype
   set N1 : Subfield K1T := K2T.comap K1T.subtype with hN1_def
-  have hN1c : IsClosed (N1 : Set K1T) := hK2Tc.preimage continuous_subtype_val
+  have hN1c : IsClosed (N1 : Set K1T) := hK2Tc.preimage continuous_subtypeVal
   let ψK : K₂ →+* K1T := ψ.codRestrict K1T hψK1
   have hψK : ∀ x, ‖ψK x‖ = ‖x‖ := fun x => hψ x
   let ψN : K₂ →+* N1 := ψK.codRestrict N1 (fun x => Subfield.mem_comap.2 ⟨x, rfl⟩)
@@ -659,7 +668,7 @@ theorem exists_lowerTriangular_isFrameDistLE_diagonal_mul (hUnitriangularApprox 
       have : (fun s => K1T.subtype (z1 s)) = zT := funext hz1c
       rw [this]; exact hzT')
   have : CharP S p := by
-    letI : Algebra MT S := g'.toAlgebra
+    let : Algebra MT S := g'.toAlgebra
     exact charP_of_injective_algebraMap g'.injective p
   have hcp : ∀ y : K1T, f' (f y) = g' (y : MT) := fun y => RingHom.congr_fun hcomp y
   have hfgk : ∀ k : K₂, f' (k : E) = g' (ψ k) := fun k => by

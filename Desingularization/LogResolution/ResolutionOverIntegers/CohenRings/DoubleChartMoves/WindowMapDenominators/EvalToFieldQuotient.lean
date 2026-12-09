@@ -30,6 +30,7 @@ theorem quotient_hom_ext_of_eq_toQuotient (Vp : PerfectCompleteValuation p O) {�
   rw [SModEq.zero, Ideal.smul_eq_mul, Ideal.mul_top, e2, toQuotient_prod_pow_eq_mk_monomial, hw, map_mul, mul_pow, mul_assoc]
   exact Ideal.mul_mem_right _ _ (Ideal.pow_mem_pow (Ideal.mem_span_singleton_self _) k)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem exists_evalToField_eq_and_toQuotient_eq {m : ℕ} {t : Fin m → Λ} {F₀ : InvertibleBoundaryVariety Λ K 0 p t} {l : ℕ} {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀.toEquivariantBoundaryVariety l K'}
     {V : PointSpace Λ K'} {R : Subalgebra Λ K'} (D : GradedChartAtPoint p F₀ X' V R)
     {ιB : D.cB.S →+* MvPowerSeries (Fin (D.cB.n + l)) (WittVector p O)} {π₀ : O}
@@ -58,6 +59,7 @@ theorem exists_evalToField_eq_and_toQuotient_eq {m : ℕ} {t : Fin m → Λ} {F�
     refine ⟨a * b, by rw [map_mul, ← e1, Subalgebra.coe_mul, e3]; simp [evalToField], ?_⟩
     rw [map_mul, map_mul, map_mul, map_mul, e2, e4, h2, evalToPowerSeriesQuotient, MvPolynomial.eval₂Hom_X']
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_evalToField_eq_algebraMap {m : ℕ} {t : Fin m → Λ} {F₀ : InvertibleBoundaryVariety Λ K 0 p t} {l : ℕ} {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀.toEquivariantBoundaryVariety l K'}
     {V : PointSpace Λ K'} {R : Subalgebra Λ K'} (D : GradedChartAtPoint p F₀ X' V R) (c : Λ) :
     ∃ x, evalToField D x = algebraMap Λ K' c := by

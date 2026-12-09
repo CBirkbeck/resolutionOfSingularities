@@ -29,7 +29,7 @@ theorem isCompactCentredOnChart_of_normalizedBlowupModelProperties (hv : NormalV
     have e : (Desingularization.LogRegularModels.idealNorm F.X J.1 ∘ Φ) = fun v : normalizedSeminorms A S => hT.toFinset.sup' hne (fun t => evalOrZero v.1 t) := funext key
     rw [e]
     exact Continuous.finset_sup'_apply (f := fun t (v : normalizedSeminorms A S) => evalOrZero v.1 t) hne
-      fun t _ => (continuous_evalOrZero t).comp continuous_subtype_val
+      fun t _ => (continuous_evalOrZero t).comp continuous_subtypeVal
   have hrange : Set.range Φ = F.link ∩ F.tube (Desingularization.LogRegularModels.spec A) := by
     ext u
     constructor

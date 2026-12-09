@@ -34,11 +34,12 @@ theorem exists_eq_teichmuller_mul_of_p_mul_eq (V : PerfectCompleteValuation p O)
   obtain ⟨m', hm'⟩ :=
     Ideal.mem_span_singleton.1 ((WittVector.mem_span_p_iff_coeff_zero_eq_zero m).2 hm0)
   refine ⟨m', ?_⟩
-  have hp : (p : WittVector p O) ≠ 0 := WittVector.p_nonzero p O
+  have hp : (p : WittVector p O) ≠ 0 := WittVector.p_ne_zero p O
   apply mul_left_cancel₀ hp
   rw [h, hm']
   ring
 
+omit [CharP O p] [PerfectRing O p] in
 theorem teichmuller_ne_zero {a : O} (ha : a ≠ 0) : WittVector.teichmuller p a ≠ 0 := by
   intro h
   apply ha
@@ -78,16 +79,18 @@ noncomputable def restrictSupport {n : ℕ} (S : Set (Fin n →₀ ℕ)) (g : Mv
     MvPowerSeries (Fin n) (WittVector p O) :=
   open Classical in fun I => if I ∈ S then coeff I g else 0
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_restrictSupport {n : ℕ} (S : Set (Fin n →₀ ℕ)) (g : MvPowerSeries (Fin n) (WittVector p O))
     (I : Fin n →₀ ℕ) :
     coeff I (restrictSupport S g) = open Classical in if I ∈ S then coeff I g else 0 := rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem hasFiniteSupport_restrictSupport {n : ℕ} {S : Set (Fin n →₀ ℕ)} (hS : S.Finite)
     (g : MvPowerSeries (Fin n) (WittVector p O)) :
     HasFiniteSupport (restrictSupport S g) := by
   refine hS.subset fun I hI => ?_
   by_contra hc
-  exact hI (by rw [coeff_restrictSupport, if_neg hc])
+  exact hI (by rw [coeff_restrictSupport, ite_eq_right hc])
 
 end RestrictedPowerSeriesFiniteSupport
 

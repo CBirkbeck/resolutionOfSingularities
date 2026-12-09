@@ -17,6 +17,7 @@ lemma evalTsum_comp_of_isPolydiscAutomorphism {δ : Fin j → Desingularization.
   have hr' : ∀ m, ‖a m‖ ≤ max ρ1 ρ2 := fun m => (hr m).trans (le_max_right _ _)
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_comp hA' (le_max_of_le_left h10) (max_lt h11 h21) hr' hf
 
+omit [CompleteSpace Q] in
 lemma inOpenUnitPolydisc_evalPoint {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hδ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism δ) {a : Fin j → Q} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (evalPoint δ a) := by
   obtain ⟨ρ1, h10, h11, hA⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hδ

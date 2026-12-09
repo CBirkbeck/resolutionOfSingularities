@@ -19,10 +19,12 @@ noncomputable def mappedBasis : Fin s → Desingularization.NonarchimedeanAnalys
   map (E.i : P →+* E.Q) (T.restrictTaylor ⟨b i, hR.2.2.2.1 _ (hb i).1⟩)
 
 include hR hw in
+omit [CompleteSpace P] [CompleteSpace E.Q] in
 lemma coeffNormLeOne_mappedCoords (l : Fin m) : CoeffNormLeOne (mappedCoords E w l) :=
   coeffNormLeOne_map _ E.iso (coeffNormLeOne_restrictTaylor hR (hw l))
 
 include hR hw hspan in
+omit [CompleteSpace E.Q] in
 lemma exists_map_restrictTaylor_eq_sum_comp_mappedBasis (y : T.KK) (hy : (y : P) ∈ T.toUltrametricSetting.adjoinRangeClosure) (hy1 : ‖(y : P)‖ ≤ 1) :
     ∃ D : Fin s → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P, (∀ j, Desingularization.NonarchimedeanAnalysis.IsRestricted (D j) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (D j) ≤ 1) ∧
       map (E.i : P →+* E.Q) (T.restrictTaylor y) = ∑ j, Desingularization.NonarchimedeanAnalysis.Polydisc.comp (mappedCoords E w) (map (E.i : P →+* E.Q) (D j)) * mappedBasis hR E b hb j := by

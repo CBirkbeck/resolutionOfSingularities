@@ -16,6 +16,7 @@ variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
 variable {Z : GaussExtension Y} {g : Ω ≃ₐ[k] Ω}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem movesBoundaryByUnits_of_isCompatibleAutomorphism (hg : IsCompatibleAutomorphism Z g) (E : InvariantHenselization Z g) : E.MovesBoundaryByUnits g := by
   intro i
   have hx := Z.R₁.monomialCoords_ne_zero i
@@ -26,9 +27,11 @@ theorem movesBoundaryByUnits_of_isCompatibleAutomorphism (hg : IsCompatibleAutom
   · rw [norm_div, hg.1, div_self (norm_ne_zero_iff.2 hx)]
   · rw [mul_div_cancel₀ _ hx]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_symm_apply_of_isCompatibleAutomorphism (hg : IsCompatibleAutomorphism Z g) : ∀ y, ‖g.symm y‖ = ‖y‖ := fun y => by
   rw [← hg.1 (g.symm y), AlgEquiv.apply_symm_apply]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem movesBoundaryByUnits_symm_of_isCompatibleAutomorphism (hg : IsCompatibleAutomorphism Z g) (E : InvariantHenselization Z g) : E.MovesBoundaryByUnits g.symm := by
   intro i
   obtain ⟨w, hw, hw1, he⟩ := movesBoundaryByUnits_of_isCompatibleAutomorphism hg E i
@@ -40,12 +43,14 @@ theorem movesBoundaryByUnits_symm_of_isCompatibleAutomorphism (hg : IsCompatible
   rw [eq_mul_inv_iff_mul_eq₀ hw0]
   exact h2.symm
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isPoint_compAutomorphism (E : InvariantHenselization Z g) (h : Ω ≃ₐ[k] Ω) (hh : ∀ f ∈ E.S, h f ∈ E.S) (hiso : ∀ y, ‖h y‖ = ‖y‖)
     (σ : E.S →ₐ[k] Ω) (hσ : E.IsPoint σ) : E.IsPoint (E.compAutomorphism h hh σ) := by
   refine ⟨fun f => ⟨(hσ.1 ⟨h f, hh _ f.2⟩).1, fun hf => (hσ.1 ⟨h f, hh _ f.2⟩).2 ?_⟩, fun i => Fin.elim0 i⟩
   show ‖h (f : Ω)‖ < 1
   rw [hiso]; exact hf
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_apply_eq_one_of_norm_eq_one (E : InvariantHenselization Z g) (σ : E.S →ₐ[k] Ω) (hσ : E.IsPoint σ) (w : Ω) (hw : w ∈ E.S) (hw1 : ‖w‖ = 1) :
     ‖σ ⟨w, hw⟩‖ = 1 := by
   have hw0 : w ≠ 0 := by intro h; rw [h, norm_zero] at hw1; exact zero_ne_one hw1
@@ -57,6 +62,7 @@ theorem norm_apply_eq_one_of_norm_eq_one (E : InvariantHenselization Z g) (σ : 
   have a2 := (hσ.1 ⟨w⁻¹, hi⟩).1
   nlinarith [norm_nonneg (σ ⟨w, hw⟩), norm_nonneg (σ ⟨w⁻¹, hi⟩)]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem restrictToAdjoin_compAutomorphism_monomialCoords (E : InvariantHenselization Z g) (h : Ω ≃ₐ[k] Ω) (hh : ∀ f ∈ E.S, h f ∈ E.S) (σ : E.S →ₐ[k] Ω)
     (i : Fin Z.R₁.r) (w : Ω) (hw : w ∈ E.S) (he : h (Z.R₁.x i) = Z.R₁.x i * w) (f : centerSubalgebraSupAdjoin Z.R₁ a)
     (hf : (f : Ω) = Z.R₁.x i) :
@@ -68,6 +74,7 @@ theorem restrictToAdjoin_compAutomorphism_monomialCoords (E : InvariantHenseliza
   simp only [Subalgebra.coe_mul]
   rw [hf, he]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isCenteredPoint_restrictToAdjoin_compAutomorphism (E : InvariantHenselization Z g) (h : Ω ≃ₐ[k] Ω) (hh : ∀ f ∈ E.S, h f ∈ E.S) (hiso : ∀ y, ‖h y‖ = ‖y‖)
     (hr : E.MovesBoundaryByUnits h) (σ : E.S →ₐ[k] Ω) (hσ : E.IsPoint σ) (hσ' : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x (E.restrictToAdjoin σ)) :
     IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x (E.restrictToAdjoin (E.compAutomorphism h hh σ)) := by
@@ -77,8 +84,9 @@ theorem isCenteredPoint_restrictToAdjoin_compAutomorphism (E : InvariantHenseliz
   rw [restrictToAdjoin_compAutomorphism_monomialCoords E h hh σ i w hw he f hf, norm_mul, norm_apply_eq_one_of_norm_eq_one E σ hσ w hw hw1, mul_one]
   exact hσ'.2 i _ rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isInUnitBallOf_compAutomorphism (E : InvariantHenselization Z g) (h : Ω ≃ₐ[k] Ω) (hh : ∀ f ∈ E.S, h f ∈ E.S) (hr : E.MovesBoundaryByUnits h)
-    (σ σ' : E.S →ₐ[k] Ω) (hσ : E.IsPoint σ) (hσ' : E.IsPoint σ') (hp : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x (E.restrictToAdjoin σ))
+    (σ σ' : E.S →ₐ[k] Ω) (hσ : E.IsPoint σ) (_ : E.IsPoint σ') (_ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x (E.restrictToAdjoin σ))
     (hs : IsInUnitBallOf Z.R₁.x (E.restrictToAdjoin σ) (E.restrictToAdjoin σ')) (hc : ∃ θ : ℝ, θ < 1 ∧ ∀ f, ‖σ' f - σ f‖ ≤ θ) :
     IsInUnitBallOf Z.R₁.x (E.restrictToAdjoin (E.compAutomorphism h hh σ)) (E.restrictToAdjoin (E.compAutomorphism h hh σ')) := by
   obtain ⟨θ, hθ, hc⟩ := hc

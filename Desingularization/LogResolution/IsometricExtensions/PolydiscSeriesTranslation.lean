@@ -11,6 +11,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 noncomputable def translate (a : Fin j → P) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun l => C (a l) + X l
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_C_add {a : P} (ha : ‖a‖ ≤ 1) {τ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs τ)
     (h0 : constantCoeff τ = 0) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C a + τ) := by
   classical
@@ -18,20 +19,23 @@ lemma hasIntegralCoeffs_C_add {a : P} (ha : ‖a‖ ≤ 1) {τ : Desingularizati
   rw [map_add, coeff_C]
   by_cases hI : I = 0
   · subst hI
-    rw [if_pos rfl, coeff_zero_eq_constantCoeff_apply, h0, add_zero]
+    rw [ite_eq_left rfl, coeff_zero_eq_constantCoeff_apply, h0, add_zero]
     exact ha
-  · rw [if_neg hI, zero_add]
+  · rw [ite_eq_right hI, zero_add]
     exact hτ I
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_X (l : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   classical
   intro I
   rw [coeff_X]
   split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma isAdmissibleSubst_translate {a : Fin j → P} {ρ : ℝ} (ha : ∀ m, ‖a m‖ ≤ ρ) (hρ1 : ρ ≤ 1) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (translate a) := fun m =>
   ⟨hasIntegralCoeffs_C_add ((ha m).trans hρ1) (hasIntegralCoeffs_X m) (constantCoeff_X m), by simp [translate, ha m]⟩
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_comp (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => constantCoeff (τ m)) f := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]
@@ -41,6 +45,7 @@ lemma constantCoeff_comp (τ : Fin j → Desingularization.NonarchimedeanAnalysi
   rw [coeff_zero_eq_constantCoeff_apply]
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, map_prod, map_pow]
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_comp_translate (a : Fin j → P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (translate a) f) = Desingularization.NonarchimedeanAnalysis.evalTsum a f := by
   rw [constantCoeff_comp]
@@ -54,9 +59,9 @@ lemma coeff_single_one_comp_translate {a : Fin j → P} (ha : ∀ m, ‖a m‖ <
   obtain ⟨ρ, hρ0, hρ1, hρ⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le ha
   have hs : ∀ c, Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (translate a c) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (X c) := fun c => formalPartialDeriv_C_add b (a c) (X c)
   rw [← constantCoeff_formalPartialDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_comp (isAdmissibleSubst_translate hρ hρ1.le) hρ0 hρ1 hf b, map_sum, Finset.sum_eq_single b]
-  · rw [map_mul, constantCoeff_comp_translate, hs, constantCoeff_formalPartialDeriv, coeff_X, if_pos rfl, mul_one]
+  · rw [map_mul, constantCoeff_comp_translate, hs, constantCoeff_formalPartialDeriv, coeff_X, ite_eq_left rfl, mul_one]
   · intro c _ hcb
-    rw [map_mul, hs, constantCoeff_formalPartialDeriv, coeff_X, if_neg, mul_zero]
+    rw [map_mul, hs, constantCoeff_formalPartialDeriv, coeff_X, ite_eq_right, mul_zero]
     intro h
     exact hcb (Finsupp.single_left_injective one_ne_zero h).symm
   · intro h

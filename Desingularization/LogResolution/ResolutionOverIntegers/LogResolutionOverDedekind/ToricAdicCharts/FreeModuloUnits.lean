@@ -81,7 +81,7 @@ theorem exists_isFreeModuloUnits_of_logCoordinates {R : Subalgebra k K} {r : ℕ
   have hδ : ∀ i, (Pi.single i (1 : ℤ) : Fin C.r → ℤ) ∈ C.Q := by
     intro i; rw [hC]; intro j; by_cases h : j = i
     · subst h; simp
-    · simp [Pi.single_apply, h]
+    · simp [h]
   have hti : ∀ i, ∃ q ∈ Q, ∃ u, IsUnitIn R u ∧ unitMonomial C.e (Pi.single i 1) = u * unitMonomial e q := by
     intro i
     obtain ⟨a₀, -, hn, hradC⟩ := C.bdry

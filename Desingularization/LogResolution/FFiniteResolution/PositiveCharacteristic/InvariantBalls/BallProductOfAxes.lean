@@ -23,10 +23,10 @@ theorem ballIsProductOfAxes_of_gaussBoundRules (k : Type u) [Field k] (hG : Gaus
       · rw [hφa, htr', killCompl_translate, (hα' l).2 i]
         by_cases hil : i = l
         · subst hil
-          rw [if_pos rfl]
+          rw [ite_eq_left rfl]
           congr 1
           exact killCompl_X (e := eL) ()
-        · rw [if_neg hil, killCompl_X_eq_zero, Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.RegularChartLogCoord.translate_zero]
+        · rw [ite_eq_right hil, killCompl_X_eq_zero, Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.RegularChartLogCoord.translate_zero]
           rintro ⟨_, h⟩; exact hil h.symm
     rw [← hφ, hφa, coeff_killCompl, Finsupp.embDomain_single]
     rfl
@@ -36,7 +36,7 @@ theorem ballIsProductOfAxes_of_gaussBoundRules (k : Type u) [Field k] (hG : Gaus
   have hψ : τN = ψ := by
     refine hB.uniq x τN ψ hsep (fun f => ?_) (fun i => ?_)
     · rw [hτm f, hψa, constantCoeff_rename, hq f]
-    · rw [hτx, dif_pos (Fin.is_lt _), hψa, htr', rename_translate, rename_X]
+    · rw [hτx, dite_eq_left (Fin.is_lt _), hψa, htr', rename_translate, rename_X]
   refine ⟨fun w ρ hρ hfix f hf => ?_, fun y M v vl hvM hv0 hvl hαs => ?_⟩
   · have h1 := hτF w ρ hρ hfix f hf
     rw [hψ] at h1

@@ -87,7 +87,7 @@ section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
 theorem mulIdeal_eq_spanIn (I J : Desingularization.LogRegularModels.IdealSheaf k K) (R : Subalgebra k K) : mulIdeal I J R = Desingularization.LogRegularModels.spanIn R (I R * J R) := by
-  unfold mulIdeal; congr 1; ext f; simp only [Set.mem_setOf_eq, Set.mem_mul]
+  unfold mulIdeal; congr 1; ext f; simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor <;> rintro ⟨a, ha, b, hb, e⟩ <;> exact ⟨a, ha, b, hb, e.symm⟩
 
 theorem powIdeal_eq_spanIn (I : Desingularization.LogRegularModels.IdealSheaf k K) (n : ℕ) (R : Subalgebra k K) : powIdeal I n R = Desingularization.LogRegularModels.spanIn R (I R ^ n) := by

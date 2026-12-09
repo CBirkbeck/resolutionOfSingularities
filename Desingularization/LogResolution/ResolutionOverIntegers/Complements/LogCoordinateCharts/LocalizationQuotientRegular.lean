@@ -10,7 +10,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] {B : Subalgebra k K
 
 noncomputable def quotientToLocalizationQuotient : B ⧸ q0 →+* localizationAt B q ⧸ q0.map (algebraMap B (localizationAt B q)) :=
   Ideal.Quotient.lift q0 ((Ideal.Quotient.mk _).comp (algebraMap B (localizationAt B q)))
-    (fun a ha => Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_map_of_mem _ ha))
+    (fun _ ha => Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_map_of_mem _ ha))
 
 theorem quotientToLocalizationQuotient_mk (a : B) : quotientToLocalizationQuotient q0 q (Ideal.Quotient.mk q0 a) =
     Ideal.Quotient.mk _ (algebraMap B (localizationAt B q) a) := rfl
@@ -19,9 +19,9 @@ theorem isLocalization_quotientToLocalizationQuotient [q0.IsPrime] [hq : q.IsPri
     letI := (quotientToLocalizationQuotient q0 q).toAlgebra
     haveI := Ideal.isPrime_map_quotientMk_of_isPrime hle
     IsLocalization (q.map (Ideal.Quotient.mk q0)).primeCompl (localizationAt B q ⧸ q0.map (algebraMap B (localizationAt B q))) := by
-  letI := (quotientToLocalizationQuotient q0 q).toAlgebra
-  haveI := isLocalization_localizationAt B q
-  haveI := Ideal.isPrime_map_quotientMk_of_isPrime hle
+  let := (quotientToLocalizationQuotient q0 q).toAlgebra
+  have := isLocalization_localizationAt B q
+  have := Ideal.isPrime_map_quotientMk_of_isPrime hle
   have hmem : ∀ a : B, Ideal.Quotient.mk q0 a ∈ (q.map (Ideal.Quotient.mk q0)).primeCompl ↔ a ∉ q := fun a => by
     rw [Ideal.mem_primeCompl_iff, Ideal.mem_quotient_iff_mem hle]
   have hdq : Disjoint (q.primeCompl : Set B) q0 := Set.disjoint_left.2 fun a ha ha' => ha (hle ha')
@@ -50,9 +50,9 @@ theorem isRegularLocalRing_localizationAt_quotient_of_isRegularLocalRing [q0.IsP
     (h : haveI := Ideal.isPrime_map_quotientMk_of_isPrime hle
       IsRegularLocalRing (Localization.AtPrime (q.map (Ideal.Quotient.mk q0)))) :
     IsRegularLocalRing (localizationAt B q ⧸ q0.map (algebraMap B (localizationAt B q))) := by
-  letI := (quotientToLocalizationQuotient q0 q).toAlgebra
-  haveI := Ideal.isPrime_map_quotientMk_of_isPrime hle
-  haveI := isLocalization_quotientToLocalizationQuotient q0 q hle
+  let := (quotientToLocalizationQuotient q0 q).toAlgebra
+  have := Ideal.isPrime_map_quotientMk_of_isPrime hle
+  have := isLocalization_quotientToLocalizationQuotient q0 q hle
   exact IsRegularLocalRing.of_ringEquiv (IsLocalization.algEquiv (q.map (Ideal.Quotient.mk q0)).primeCompl
     (Localization.AtPrime (q.map (Ideal.Quotient.mk q0))) (localizationAt B q ⧸ q0.map (algebraMap B (localizationAt B q)))).toRingEquiv
 

@@ -89,7 +89,7 @@ theorem mem_prodNatSubmonoid_of_nsmul_mem {Q : AddSubmonoid (Fin r → ℤ)} (hQ
   have := h2 b
   simp only [Pi.smul_apply, nsmul_eq_mul] at this
   by_contra hc
-  push_neg at hc
+  push Not at hc
   have : (n : ℤ) * q (Fin.natAdd r b) < 0 := mul_neg_of_pos_of_neg (by exact_mod_cast hn) hc
   linarith
 
@@ -160,7 +160,7 @@ theorem laurentMonomial_extendUnitsByVars (i : K →ₐ[k] K') {r m : ℕ} (e : 
     laurentMonomial (extendUnitsByVars i e v hv) q = i (laurentMonomial e (fun j => q (Fin.castAdd m j))) * ∏ b, v b ^ q (Fin.natAdd r b) := by
   unfold laurentMonomial extendUnitsByVars
   simp only [Units.coe_prod, Units.val_zpow_eq_zpow_val, Fin.prod_univ_add, Fin.append_left, Fin.append_right,
-    Units.coe_map, MonoidHom.coe_coe, Units.val_mk0, map_prod, map_zpow₀, Units.val_mul]
+    Units.coe_map, MonoidHom.coe_ofClass, Units.val_mk0, map_prod, map_zpow₀, Units.val_mul]
 
 theorem laurentMonomial_extendUnitsByVars_of_mem_prodNatSubmonoid (i : K →ₐ[k] K') {r m : ℕ} (e : Fin r → Kˣ) (v : Fin m → K') (hv0 : ∀ b, v b ≠ 0)
     {Q : AddSubmonoid (Fin r → ℤ)} {q : Fin (r + m) → ℤ} (hq : q ∈ prodNatSubmonoid m Q) :

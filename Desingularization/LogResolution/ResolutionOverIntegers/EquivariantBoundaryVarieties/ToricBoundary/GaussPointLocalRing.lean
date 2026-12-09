@@ -10,8 +10,10 @@ universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 variable (R : Subalgebra k K) [IsLocalRing R]
 
+omit [FaithfulSMul k K] in
 theorem isLocalRing_gaussPoint : IsLocalRing (gaussPoint (j := j) R) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_iff.1 (isLocalSubalgebra_gaussPoint R)
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_span_maximalIdeal_sq {x y : RationalFunctionField K j}
     (hx : x ∈ Submodule.span (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' ((↑) '' ((maximalIdeal R : Ideal R) : Set R))))
     (hy : y ∈ Submodule.span (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' ((↑) '' ((maximalIdeal R : Ideal R) : Set R)))) :
@@ -25,6 +27,7 @@ theorem mul_mem_span_maximalIdeal_sq {x y : RationalFunctionField K j}
   · rw [pow_two]; exact Ideal.mul_mem_mul ha hb
   · simp only [Subalgebra.coe_mul, map_mul]
 
+omit [FaithfulSMul k K] in
 theorem le_card_of_nonUnitsIn_gaussPoint_subset_spanIn (I : Ideal R) {d c : ℕ} (z : Fin d → R) (hz : ∀ i, z i ∈ maximalIdeal R)
     (hind : ∀ r : Fin d → R, ∑ i, r i * z i ∈ I ⊔ maximalIdeal R ^ 2 → ∀ i, r i ∈ maximalIdeal R)
     (y : Fin c → RationalFunctionField K j) (hyN : ∀ i, y i ∈ nonUnitsIn (gaussPoint (j := j) R))

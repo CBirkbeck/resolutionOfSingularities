@@ -68,7 +68,7 @@ theorem coeff_eval_trunc_eq_zero_of_lt {L : Type*} [Field L] [Algebra k L] (τ :
     refine dvd_trans ?_ (Polynomial.sub_dvd_eval_sub _ _ _)
     rw [PowerSeries.X_pow_dvd_iff]
     intro n hn
-    rw [map_sub, Polynomial.coeff_coe, PowerSeries.coeff_trunc, if_pos hn, sub_self]
+    rw [map_sub, Polynomial.coeff_coe, PowerSeries.coeff_trunc, ite_eq_left hn, sub_self]
   have := (PowerSeries.X_pow_dvd_iff.1 hd) m hm
   rwa [Polynomial.coeff_coe] at this
 

@@ -32,6 +32,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact dvd_mul_right _ _
   · rw [C.α_zero i hi, pow_zero, pow_zero]
 
+omit [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ChartCompatibility.DistinguishedConstantCoeff.constantCoeff_natCast_eq_zero : WittVector.constantCoeff ((p : ℕ) : WittVector p O) = 0 := by
   rw [map_natCast, CharP.cast_eq_zero]
 

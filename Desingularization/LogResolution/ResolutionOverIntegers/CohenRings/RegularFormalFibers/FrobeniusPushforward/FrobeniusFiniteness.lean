@@ -25,7 +25,7 @@ theorem frobenius_finite_of_finiteType {A B : Type*} [CommRing A] [CommRing B] [
 
 theorem exists_finset_sum_pow_mul_of_frobenius_finite {A : Type*} [CommRing A] [CharP A p] (hA : (frobenius A p).Finite) :
     ∃ s : Finset A, ∀ x : A, ∃ c : A → A, x = ∑ a ∈ s, c a ^ p * a := by
-  letI := (frobenius A p).toAlgebra.toModule
+  let := (frobenius A p).toAlgebra.toModule
   obtain ⟨s, hs⟩ : (⊤ : Submodule A A).FG := hA.fg_top
   refine ⟨s, fun x => ?_⟩
   have hx : x ∈ Submodule.span A (s : Set A) := hs ▸ Submodule.mem_top
@@ -35,7 +35,7 @@ theorem exists_finset_sum_pow_mul_of_frobenius_finite {A : Type*} [CommRing A] [
 theorem frobenius_finite_of_forall_eq_sum_pow_mul {A : Type*} [CommRing A] [CharP A p] {ι : Type*} (s : Finset ι) (g : ι → A)
     (h : ∀ x : A, ∃ c : ι → A, x = ∑ a ∈ s, c a ^ p * g a) : (frobenius A p).Finite := by
   classical
-  letI := (frobenius A p).toAlgebra.toModule
+  let := (frobenius A p).toAlgebra.toModule
   refine ⟨⟨s.image g, eq_top_iff.2 fun x _ => ?_⟩⟩
   obtain ⟨c, rfl⟩ := h x
   refine Submodule.sum_mem _ fun a ha => ?_
@@ -67,7 +67,7 @@ theorem frobenius_finite_of_isLocalization {A S : Type*} [CommRing A] [CommRing 
 
 theorem frobenius_finite_of_essFiniteType {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [CharP A p] [CharP B p] [Algebra.EssFiniteType A B]
     (hA : (frobenius A p).Finite) : (frobenius B p).Finite := by
-  haveI : CharP (Algebra.EssFiniteType.subalgebra A B) p :=
+  have : CharP (Algebra.EssFiniteType.subalgebra A B) p :=
     (Algebra.EssFiniteType.subalgebra A B).val.toRingHom.charP Subtype.val_injective p
   exact frobenius_finite_of_isLocalization (Algebra.EssFiniteType.submonoid A B)
     (frobenius_finite_of_finiteType (algebraMap A (Algebra.EssFiniteType.subalgebra A B)) (RingHom.finiteType_algebraMap.2 inferInstance) hA)

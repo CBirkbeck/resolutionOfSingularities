@@ -111,6 +111,7 @@ structure InvariantHenselization (Z : GaussExtension Y) (g : Ω ≃ₐ[k] Ω) wh
 
 variable {Z : GaussExtension Y} {g : Ω ≃ₐ[k] Ω}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem familyParams_mem_centerSubalgebraAdjoin_append (Z : GaussExtension Y) (i : Fin X.e) : Y.c i ∈ centerSubalgebraSupAdjoin Z.R₁ (Fin.append a Y.c) := by
   have := apply_mem_centerSubalgebraAdjoin (a := Fin.append a Y.c) Z.R₁ (Fin.natAdd N i)
   simpa using this
@@ -125,9 +126,11 @@ def InvariantHenselization.restrictAlgHom (E : InvariantHenselization Z g) (h : 
 def InvariantHenselization.compAutomorphism (E : InvariantHenselization Z g) (h : Ω ≃ₐ[k] Ω) (hh : ∀ f ∈ E.S, h f ∈ E.S) (σ : E.S →ₐ[k] Ω) : E.S →ₐ[k] Ω :=
   σ.comp (E.restrictAlgHom h hh)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 @[simp] theorem InvariantHenselization.compAutomorphism_apply (E : InvariantHenselization Z g) (h : Ω ≃ₐ[k] Ω) (hh : ∀ f ∈ E.S, h f ∈ E.S) (σ : E.S →ₐ[k] Ω)
     (f : E.S) : E.compAutomorphism h hh σ f = σ ⟨h f, hh _ f.2⟩ := rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 @[simp] theorem InvariantHenselization.restrictToAdjoin_apply (E : InvariantHenselization Z g) (σ : E.S →ₐ[k] Ω) (f : centerSubalgebraSupAdjoin Z.R₁ a) :
     E.restrictToAdjoin σ f = σ ⟨f, E.adjoin_le f.2⟩ := rfl
 

@@ -51,6 +51,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_wallValuations_iff (hB : SubalgebraSpectrumProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hc : IsOneVariableCube A B i μ N) {D R₀ : Subalgebra k A.K} (hR₀ : R₀ ∈ Desingularization.LogRegularModels.spec D) {f g : A.K} (hf : f ≠ 0) (hg : g ≠ 0)
     (ha : Desingularization.LogRegularModels.pullback A.space a R₀ = Desingularization.LogRegularModels.spanIn R₀ {f}) (hb : Desingularization.LogRegularModels.pullback A.space b R₀ = Desingularization.LogRegularModels.spanIn R₀ {g}) (O : Subalgebra k B.K) :
@@ -82,6 +83,7 @@ theorem mem_wallValuations_iff (hB : SubalgebraSpectrumProperties k) {A B : Loca
     rw [ha, hb, spanIn_image_spanIn_singleton i i f hR (fun r => map_mul i r f), spanIn_image_spanIn_singleton i _ g hR hφ]
     rw [hwf, spanIn_unit_mul_singleton hwO]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_ne_zero_map_mem_integralClosure_pow (hIc : IntegralClosureProperties k) (hB : SubalgebraSpectrumProperties k) {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
     {i : K →ₐ[k] K'} {μ : K'} {G : Desingularization.LogRegularModels.TorusGrading k K' 1}
     (hG : ∀ l, (G.pc l : Set K') = {x | HasMuWeight i μ (l 0) x}) {D : Subalgebra k K} {M : ℕ} {c : K} (hc0 : c ≠ 0)

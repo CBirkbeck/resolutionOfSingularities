@@ -64,7 +64,7 @@ theorem span_pBasisMonomial_eq_top [FiniteDimensional (pthPowerSubfield p κ) κ
 theorem natDegree_minpoly_eq_of_pow_mem (L : Subfield κ) (x : κ) (hxL : x ^ p ∈ L) (hx : x ∉ L) :
     (minpoly L x).natDegree = p := by
   have hirr : Irreducible (X ^ p - C (⟨x ^ p, hxL⟩ : L)) := by
-    refine X_pow_sub_C_irreducible_of_prime hp.out fun b hb => hx ?_
+    refine irreducible_X_pow_sub_C_of_prime hp.out fun b hb => hx ?_
     have h1 : (b : κ) ^ p = x ^ p := congrArg Subtype.val hb
     have h2 : (b : κ) = x := frobenius_inj κ p (by rw [frobenius_def, frobenius_def, h1])
     rw [← h2]; exact b.2

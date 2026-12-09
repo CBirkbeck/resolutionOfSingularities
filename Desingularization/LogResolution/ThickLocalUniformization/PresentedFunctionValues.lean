@@ -11,6 +11,7 @@ open Desingularization.LogResolution.FFiniteRings.SharpClosureProperties Desingu
 
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem exists_map_subtype_eq_of_coeff_mem {τ : Type} (B : Subring Ω) (P : MvPolynomial τ Ω) (h : ∀ d, coeff d P ∈ B) :
     ∃ Q : MvPolynomial τ B, map B.subtype Q = P := by
   refine ⟨∑ d ∈ P.support, monomial d ⟨coeff d P, h d⟩, ?_⟩
@@ -64,13 +65,13 @@ theorem isPresentedFunctionValue_add_mul_of_solution (κ : Subfield Ω) (hsol : 
       have : (Ideal.Quotient.mk (normLtOneIdeal B)).mapMatrix (jacobian n arg φ G c') = 1 := by
         ext j a
         simp only [RingHom.mapMatrix_apply, Matrix.map_apply, jacobian, Matrix.of_apply, G, map_add, map_sub, map_sum, map_mul,
-          pderiv_C, map_zero, sub_zero]
+          pderiv_C, sub_zero]
         have z1 : ∀ x, Ideal.Quotient.mk (normLtOneIdeal B) (aeval (Sum.elim c' fun l => algebraMap κ B (φ l 0))
             (pderiv x (E' j))) = 0 := fun x => Ideal.Quotient.eq_zero_iff_mem.2 (aeval_mem_of_forall_coeff_mem _ _ _ (hdI j x))
         simp only [z1, pderiv_X, add_zero]
         by_cases hja : j = a
         · subst hja; simp
-        · simp [hja, Matrix.one_apply, Pi.single_apply]
+        · simp [hja]
       rw [this, Matrix.det_one]⟩
   let zp : MvPolynomial (Fin P.m ⊕ Fin P.r) B := C ⟨z₀, hz₀⟩ + C ⟨lam, hlam⟩ * X (Sum.inl (e j₀))
   let F : (B →+* Ω) → Ω := fun π =>
@@ -79,7 +80,7 @@ theorem isPresentedFunctionValue_add_mul_of_solution (κ : Subfield Ω) (hsol : 
     intro π hπ y hy
     have hex : ∃ y, P.IsSolutionAt π y := ⟨y, hy⟩
     have : hex.choose = y := (hsol B (normLtOneIdeal B) P π hπ).unique hex.choose_spec hy
-    simp only [F, dif_pos hex, this]
+    simp only [F, dite_eq_left hex, this]
   have hsolY : P.IsSolutionAt B.subtype (Y ∘ e.symm) := by
     rw [h4]
     have he : (Y ∘ e.symm) ∘ e = Y := by funext a; simp

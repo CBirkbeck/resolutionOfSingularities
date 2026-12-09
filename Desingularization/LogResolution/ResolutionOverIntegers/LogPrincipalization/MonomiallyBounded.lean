@@ -69,6 +69,7 @@ theorem mul_mem_boundaryMonoid {π : IdealSheaf Λ K} {R : Subalgebra Λ K} {m m
 
 variable [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem isBlowupModel_normalizedBlowup (F : EquivariantBoundaryVariety Λ K 0) (s : StableModel F) : F.IsBlowupModel (normalizedBlowup F.X s.1) := ⟨s.1, s.2, rfl⟩
 
 theorem isNormalVariety_normalizedBlowup (hM : ModelProperties Λ) (F : EquivariantBoundaryVariety Λ K 0) (s : StableModel F) : IsNormalVariety (normalizedBlowup F.X s.1) :=
@@ -79,10 +80,12 @@ theorem eq_of_isCentredAt_of_mem_logRegularLocus (hP : ValuativePointProperties 
     (hc' : w.IsCentredAt R') : R = R' :=
   hP.cen_uniq (isNormalVariety_normalizedBlowup hM F s) hR.1 hR'.1 hc hc'
 
+omit [FaithfulSMul Λ K] in
 theorem exists_mem_space_isCentredAt (F : EquivariantBoundaryVariety Λ K 0) (w : NormSphere F) : ∃ R ∈ F.X, w.1.IsCentredAt R := by
   obtain ⟨-, -, R, hR, hc⟩ := w.2.1
   exact ⟨R, hR, hc⟩
 
+omit [FaithfulSMul Λ K] in
 theorem subset_of_isAdmissibleIdeal {F : EquivariantBoundaryVariety Λ K 0} {J : IdealSheaf Λ K} (hJ : F.IsAdmissibleIdeal F.X J) : ∀ R0 ∈ F.X, J R0 ⊆ R0 :=
   fun _ h => EmptyNormSphere.subset_of_isCoherentIdeal F.var hJ.1 h
 

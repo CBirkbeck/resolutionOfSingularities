@@ -36,10 +36,12 @@ variable (R : Subalgebra k K) [IsLocalRing R]
 
 noncomputable def toGaussPoint : R →+* gaussPoint (j := j) R := (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.GaussPrime.evalGaussPoint R).comp C
 
+omit [FaithfulSMul k K] in
 theorem coe_toGaussPoint (r : R) : (toGaussPoint (j := j) R r : RationalFunctionField K j) = algebraMap K (RationalFunctionField K j) (r : K) := by
   show evalPolynomial R (C r) = _
   exact evalPolynomial_C R r
 
+omit [FaithfulSMul k K] in
 theorem toGaussPoint_mem_maximalIdeal_iff (r : R) :
     toGaussPoint (j := j) R r ∈ @maximalIdeal _ _ (isLocalRing_gaussPoint (j := j) R) ↔ r ∈ maximalIdeal R := by
   have := isLocalRing_gaussPoint (j := j) R
@@ -48,6 +50,7 @@ theorem toGaussPoint_mem_maximalIdeal_iff (r : R) :
   exact not_congr ⟨isUnitIn_of_isUnitIn_gaussPoint R, fun hu => ⟨algebraMap_mem_gaussPoint R hu.1, (map_ne_zero _).2 hu.2.1, by
     rw [← map_inv₀]; exact algebraMap_mem_gaussPoint R hu.2.2⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem map_toGaussPoint_maximalIdeal : Ideal.map (toGaussPoint (j := j) R) (maximalIdeal R) = @maximalIdeal _ _ (isLocalRing_gaussPoint (j := j) R) := by
   have := isLocalRing_gaussPoint (j := j) R
   apply le_antisymm
@@ -69,6 +72,7 @@ theorem map_toGaussPoint_maximalIdeal : Ideal.map (toGaussPoint (j := j) R) (max
     rw [hxr]
     exact Ideal.mem_map_of_mem _ hr
 
+omit [FaithfulSMul k K] in
 theorem isNoetherianRing_gaussPoint (hN : IsNoetherianRing R) : IsNoetherianRing (gaussPoint (j := j) R) := by
   have : IsNoetherianRing (MvPolynomial (Fin j) R) := isNoetherianRing_fin
   exact isNoetherianRing_of_ringEquiv _

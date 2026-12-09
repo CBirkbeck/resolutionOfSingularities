@@ -20,9 +20,11 @@ theorem isUnitIn_one : IsUnitIn R (1 : K') := ⟨R.one_mem, one_ne_zero, by simp
 theorem isUnitIn_mul {a b : K'} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) :=
   ⟨R.mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact R.mul_mem ha.2.2 hb.2.2⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem isZeroSectionUnitAt_one (D : NaturalChartAtPoint p F₀ N X' V R) : IsZeroSectionUnitAt p D 1 :=
   ⟨1, by simpa using (isUnitIn_one (R := R)), 0, by simp⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem isZeroSectionUnitAt_mul (D : NaturalChartAtPoint p F₀ N X' V R) (x y : D.S₁) (hx : IsZeroSectionUnitAt p D x) (hy : IsZeroSectionUnitAt p D y) :
     IsZeroSectionUnitAt p D (x * y) := by
   obtain ⟨a, ha, y₁, h₁⟩ := hx
@@ -36,6 +38,7 @@ theorem isZeroSectionUnitAt_mul (D : NaturalChartAtPoint p F₀ N X' V R) (x y :
     (D.c.fch.ι a) * h₂ - (Ideal.Quotient.mk _ D.c.C.monomial * Ideal.Quotient.mk _ y₁) * hse -
     (Ideal.Quotient.mk _ D.c.C.monomial * Ideal.Quotient.mk _ y₂) * hsa
 
+omit [Fact (Nat.Prime p)] in
 theorem hasMonomialGeneratorsModAdicPower_of_orbitGradedQuotient (D : NaturalChartAtPoint p F₀ N X' V R) (hO : ∀ M₀, 1 ≤ M₀ → Nonempty (OrbitGradedQuotient p D M₀)) :
     HasMonomialGeneratorsModAdicPower p D := by
   intro M₀ w a z m ha hz

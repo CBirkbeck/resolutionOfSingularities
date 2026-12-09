@@ -24,7 +24,7 @@ theorem isConstOnUnitBall_normalizedBlowup_iff_liftIdeal (hN : Desingularization
       IsConstOnUnitBall yy.tiltData.T.F (normalizedBlowup yy.tiltData.T.F.X (liftIdeal yy I)) yy.tiltData.T.F.X (liftIdeal yy J) P' :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.LiftConstOnBlowupTransfer.isConstOnUnitBall_iff_liftIdeal hstd yy hJ hP hr hP'
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.LiftConstOnBlowupTransfer.exists_isRestriction_inUnitBall_of_inUnitBall hstd yy hr
-      (fun R' hR' _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.LiftConstOnBlowupTransfer.exists_mem_normalizedBlowup_dominated yy.tiltData.ι V I yy.tiltData.T.F.X hR'))
+      (fun _ hR' _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.LiftConstOnBlowupTransfer.exists_mem_normalizedBlowup_dominated yy.tiltData.ι V I yy.tiltData.T.F.X hR'))
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NormalizedBlowupPolynomialLocalization.exists_lift_inUnitBall_of_normalizedBlowupProperties hN hstd yy I hI P P' hP hr hτ hP' hsnc)
 
 end

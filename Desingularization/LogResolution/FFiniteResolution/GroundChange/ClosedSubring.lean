@@ -8,12 +8,14 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {E Pf : Type u} [NormedField E] [IsUltrametricDist E] [NormedField Pf] [IsUltrametricDist Pf]
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 lemma sum_map_sub_mul {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) (γ γ' : Fin m → E) :
     ∑ l, ι ((γ - γ') l) * x l = ∑ l, ι (γ l) * x l - ∑ l, ι (γ' l) * x l := by
   rw [← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [Pi.sub_apply, map_sub, sub_mul]
 
+omit [IsUltrametricDist E] in
 lemma norm_sum_map_mul_le {m : ℕ} (ι : E →+* Pf) (hι : ∀ y, ‖ι y‖ = ‖y‖) (x : Fin m → Pf) (hx1 : ∀ l, ‖x l‖ ≤ 1)
     (b : Fin m → E) {r : ℝ} (hr : 0 ≤ r) (hb : ∀ l, ‖b l‖ ≤ r) : ‖∑ l, ι (b l) * x l‖ ≤ r :=
   IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hr fun l _ => by
@@ -21,6 +23,7 @@ lemma norm_sum_map_mul_le {m : ℕ} (ι : E →+* Pf) (hι : ∀ y, ‖ι y‖ =
     calc ‖b l‖ * ‖x l‖ ≤ r * 1 := mul_le_mul (hb l) (hx1 l) (norm_nonneg _) hr
       _ = r := mul_one r
 
+omit [IsUltrametricDist E] in
 theorem exists_best_approximation {m : ℕ} (ι : E →+* Pf) (hι : ∀ y, ‖ι y‖ = ‖y‖) (x : Fin m → Pf) (hx1 : ∀ l, ‖x l‖ ≤ 1)
     (hon : ∀ b : Fin m → E, ∀ l, ‖b l‖ ≤ ‖∑ l', ι (b l') * x l'‖)
     (hsc : Desingularization.AbsorbingWords.SphericallyComplete (⊤ : Subfield E)) (y : Pf) :
@@ -97,6 +100,7 @@ section
 variable {p : ℕ} {E Pf κ : Type u} [NormedField E] [IsUltrametricDist E] [NormedField Pf] [IsUltrametricDist Pf]
   [Field κ]
 
+omit [IsUltrametricDist Pf] in
 lemma evalPolynomialAtGenerators_mem_closureAdjoinRange (F : FrobeniusFiniteFrame p E κ) (ι : E →+* Pf) (x : Fin F.m → Pf) (Q : MvPolynomial (Fin F.m ⊕ Fin F.M1) κ) :
     evalPolynomialAtGenerators F ι x Q ∈ closureAdjoinRange ι x := by
   rw [← mem_closedSubring_iff]
@@ -105,13 +109,15 @@ lemma evalPolynomialAtGenerators_mem_closureAdjoinRange (F : FrobeniusFiniteFram
   · unfold Finsupp.prod
     exact Subring.prod_mem _ fun j _ => Subring.pow_mem _ (by rw [mem_closedSubring_iff]; exact evalFrame_mem_closureAdjoinRange ι x _) _
 
+omit [IsUltrametricDist Pf] in
 lemma evalPolynomialAtGenerators_X (F : FrobeniusFiniteFrame p E κ) (ι : E →+* Pf) (x : Fin F.m → Pf) (j : Fin F.m ⊕ Fin F.M1) :
     evalPolynomialAtGenerators F ι x (MvPolynomial.X j) = generatorValue F ι x j := by
   classical
   unfold evalPolynomialAtGenerators coeffValue
-  rw [MvPolynomial.support_X, Finset.sum_singleton, MvPolynomial.coeff_X', if_pos rfl, map_one, restrictYZero_eq_setYZeroRingHom,
+  rw [MvPolynomial.support_X, Finset.sum_singleton, MvPolynomial.coeff_X, ite_eq_left rfl, map_one, restrictYZero_eq_setYZeroRingHom,
     map_one, evalFrame_one, one_mul, Finsupp.prod_single_index (by simp), pow_one]
 
+omit [IsUltrametricDist Pf] in
 lemma generatorValue_sumMap {F F' : FrobeniusFiniteFrame p E κ} {ι : E →+* Pf} {x : Fin F.m → Pf} {x' : Fin F'.m → Pf}
     {e : Fin F.m ↪ Fin F'.m} {e1 : Fin F.M1 ↪ Fin F'.M1}
     (hh : ∀ i, frameLinearForms F'.M F'.a (Sum.map e e1 i) = rename (e.sumMap e1) (frameLinearForms F.M F.a i))
@@ -119,6 +125,7 @@ lemma generatorValue_sumMap {F F' : FrobeniusFiniteFrame p E κ} {ι : E →+* P
   unfold generatorValue
   rw [hh, restrictYZero_rename, evalFrame_rename ι e x x' hx]
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 lemma evalFrame_frameCoord {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) (hm : 0 < m) (hx0 : x ⟨0, hm⟩ = 1) (l : Fin m) :
     evalFrame ι x (frameCoord l) = x l := by
   unfold frameCoord

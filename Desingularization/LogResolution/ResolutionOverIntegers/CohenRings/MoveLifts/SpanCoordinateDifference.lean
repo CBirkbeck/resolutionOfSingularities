@@ -13,6 +13,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 
 variable (V : PerfectCompleteValuation p O) {n : ℕ} {S : Type w} [CommRing S]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mk_mem_span_of_mem_span_pair (ξ : WittVector p O) (c : O) {x : WittVector p O}
     (hx : x ∈ Ideal.span ({WittVector.teichmuller p c, ξ} : Set (WittVector p O))) :
     Ideal.Quotient.mk (Ideal.span {ξ}) x ∈
@@ -24,7 +25,7 @@ theorem mk_mem_span_of_mem_span_pair (ξ : WittVector p O) (c : O) {x : WittVect
 
 theorem sub_mem_span_of_coord_sub_mem (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (j j' : S →+* WittVector p O) {τ₀' : Fin n → O}
     (hL' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift V C j' τ₀')
-    {ϖ : O} (hϖ0 : ϖ ≠ 0) (hϖ1 : V.v ϖ < 1) (hS : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsNear V C j j')
+    {ϖ : O} (_ : ϖ ≠ 0) (hϖ1 : V.v ϖ < 1) (hS : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsNear V C j j')
     (ht : ∀ i, j' (C.coord i) - j (C.coord i) ∈
       Ideal.span ({WittVector.teichmuller p ϖ, j' (C.definingEquation p)} : Set (WittVector p O))) :
     ∀ s, j' s - j s ∈

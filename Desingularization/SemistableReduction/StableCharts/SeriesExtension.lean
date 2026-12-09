@@ -9,8 +9,10 @@ open Desingularization.SemistableReduction.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} {m : ℕ} (b : Fin m → Ω)
 
+omit [IsUltrametricDist Ω] in
 theorem le_adjoinTuple : L ≤ adjoinTuple L b := le_sup_left
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple (i : Fin m) : b i ∈ adjoinTuple L b :=
   (le_sup_right : adjoin k (Set.range b) ≤ L ⊔ adjoin k (Set.range b)) (subset_adjoin k _ ⟨i, rfl⟩)
 
@@ -18,11 +20,14 @@ def adjoinedElement (i : Fin m) : adjoinTuple L b := ⟨b i, mem_adjoinTuple b i
 
 noncomputable def baseInclusion : L →+* adjoinTuple L b := (IntermediateField.inclusion (le_adjoinTuple (L := L) b)).toRingHom
 
+omit [IsUltrametricDist Ω] in
 @[simp] theorem coe_baseInclusion (f : L) : ((baseInclusion b f : adjoinTuple L b) : Ω) = f := rfl
+omit [IsUltrametricDist Ω] in
 @[simp] theorem coe_adjoinedElement (i : Fin m) : ((adjoinedElement (L := L) b i : adjoinTuple L b) : Ω) = b i := rfl
 
 noncomputable def evalAdjoined : MvPolynomial (Fin m) L →+* adjoinTuple L b := MvPolynomial.eval₂Hom (baseInclusion b) (adjoinedElement b)
 
+omit [IsUltrametricDist Ω] in
 theorem coe_evalAdjoined (p : MvPolynomial (Fin m) L) :
     ((evalAdjoined b p : adjoinTuple L b) : Ω) = MvPolynomial.eval₂ (L.val : L →+* Ω) b p := by
   change (adjoinTuple L b).val.toRingHom (MvPolynomial.eval₂ (baseInclusion b) (adjoinedElement b) p) = _
@@ -44,6 +49,7 @@ theorem evalAdjoined_injective (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (normVal
     exact absurd h (not_le.2 (mul_pos (pos_iff_ne_zero.2 hne) hpos))
   simpa using this
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_evalAdjoined_div (x : adjoinTuple L b) : ∃ p q : MvPolynomial (Fin m) L, evalAdjoined b q ≠ 0 ∧ x = evalAdjoined b p / evalAdjoined b q := by
   let F : IntermediateField k Ω :=
     { carrier := {x | ∃ p q : MvPolynomial (Fin m) L, (evalAdjoined b q : Ω) ≠ 0 ∧ x = (evalAdjoined b p : Ω) / evalAdjoined b q}
@@ -77,12 +83,15 @@ variable (b) (τ : L →ₐ[k] PowerSeries L)
 noncomputable def mvPolynomialToPowerSeries : MvPolynomial (Fin m) L →+* PowerSeries (adjoinTuple L b) :=
   MvPolynomial.eval₂Hom ((PowerSeries.map (baseInclusion b)).comp τ.toRingHom) (fun i => PowerSeries.C (adjoinedElement b i))
 
+omit [IsUltrametricDist Ω] in
 theorem mvPolynomialToPowerSeries_C (f : L) : mvPolynomialToPowerSeries b τ (MvPolynomial.C f) = PowerSeries.map (baseInclusion b) (τ f) := by
   simp [mvPolynomialToPowerSeries]
 
+omit [IsUltrametricDist Ω] in
 theorem mvPolynomialToPowerSeries_X (i : Fin m) : mvPolynomialToPowerSeries b τ (MvPolynomial.X i) = PowerSeries.C (adjoinedElement b i) := by
   simp [mvPolynomialToPowerSeries]
 
+omit [IsUltrametricDist Ω] in
 theorem constantCoeff_mvPolynomialToPowerSeries (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (p : MvPolynomial (Fin m) L) :
     PowerSeries.constantCoeff (mvPolynomialToPowerSeries b τ p) = evalAdjoined b p := by
   have : (PowerSeries.constantCoeff).comp (mvPolynomialToPowerSeries b τ) = evalAdjoined b := by
@@ -100,11 +109,12 @@ variable {b}
 
 theorem isFractionRing_adjoinTuple (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (normValuation Ω) L.val b r) :
     @IsFractionRing (MvPolynomial (Fin m) L) _ (adjoinTuple L b) _ (mvPolynomialAlgebra b) := by
-  letI := mvPolynomialAlgebra (L := L) b
-  haveI : FaithfulSMul (MvPolynomial (Fin m) L) (adjoinTuple L b) :=
+  let := mvPolynomialAlgebra (L := L) b
+  have : FaithfulSMul (MvPolynomial (Fin m) L) (adjoinTuple L b) :=
     (faithfulSMul_iff_algebraMap_injective _ _).2 (evalAdjoined_injective hr hG)
   exact IsFractionRing.of_field (R := MvPolynomial (Fin m) L) (K := adjoinTuple L b) fun z => let ⟨p, q, _, h⟩ := exists_eq_evalAdjoined_div z; ⟨p, q, h⟩
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_ringHom_ext {P : Type*} [CommRing P] {j j' : adjoinTuple L b →+* P}
     (hf : ∀ f : L, j (baseInclusion b f) = j' (baseInclusion b f)) (hb : ∀ i, j (adjoinedElement b i) = j' (adjoinedElement b i)) : j = j' := by
   have hev : ∀ p, j (evalAdjoined b p) = j' (evalAdjoined b p) := by
@@ -134,8 +144,8 @@ noncomputable def seriesExtensionRingHom (hr : ∀ i, 0 < r i) (hG : IsGaussTupl
   IsLocalization.lift (M := nonZeroDivisors (MvPolynomial (Fin m) L)) (g := mvPolynomialToPowerSeries b τ) (isUnit_mvPolynomialToPowerSeries τ hr hG hτ0)
 
 theorem seriesExtensionRingHom_evalAdjoined (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (normValuation Ω) L.val b r) (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (p : MvPolynomial (Fin m) L) : seriesExtensionRingHom τ hr hG hτ0 (evalAdjoined b p) = mvPolynomialToPowerSeries b τ p := by
-  letI := mvPolynomialAlgebra (L := L) b
-  haveI := isFractionRing_adjoinTuple hr hG
+  let := mvPolynomialAlgebra (L := L) b
+  have := isFractionRing_adjoinTuple hr hG
   exact IsLocalization.lift_eq (M := nonZeroDivisors (MvPolynomial (Fin m) L)) (isUnit_mvPolynomialToPowerSeries τ hr hG hτ0) p
 
 theorem seriesExtensionRingHom_baseInclusion (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (normValuation Ω) L.val b r) (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (f : L) : seriesExtensionRingHom τ hr hG hτ0 (baseInclusion b f) = PowerSeries.map (baseInclusion b) (τ f) := by

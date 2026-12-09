@@ -11,6 +11,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] 
 lemma norm_natCast_le_one (a : ℕ) : ‖(a : P)‖ ≤ 1 :=
   (isUltrametricDist_iff_forall_norm_natCast_le_one.1 inferInstance) a
 
+omit [DecidableEq σ] in
 lemma isBdd_hasseDeriv (K : σ →₀ ℕ) {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (hasseDeriv K f) := by
   obtain ⟨C0, hC⟩ := hf
   refine ⟨C0, fun L => ?_⟩
@@ -20,9 +21,11 @@ lemma isBdd_hasseDeriv (K : σ →₀ ℕ) {f : MvPowerSeries σ P} (hf : Desing
   calc _ ≤ 1 * ‖coeff (L + K) f‖ := mul_le_mul_of_nonneg_right h1 (norm_nonneg _)
     _ ≤ C0 := by rw [one_mul]; exact hC _
 
+omit [Fintype σ] [IsUltrametricDist P] in
 lemma isBdd_monomial_one (J : σ →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (monomial J (1 : P)) :=
   ⟨1, fun L => by rw [coeff_monomial]; split_ifs <;> simp⟩
 
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma isBdd_rootDecompositionComponent (rt : P → P) (q : ℕ) (hq : 0 < q) (hrt : ∀ x, rt x ^ q = x) {f : MvPowerSeries σ P}
     (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (I : σ → Fin q) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (rootDecompositionComponent rt q f I) := by
   obtain ⟨C0, hC⟩ := hf
@@ -31,13 +34,14 @@ lemma isBdd_rootDecompositionComponent (rt : P → P) (q : ℕ) (hq : 0 < q) (hr
   set x := rt (coeff (exponentOfFin I + q • J) f)
   by_cases h1 : ‖x‖ ≤ 1
   · exact h1.trans (le_max_left _ _)
-  · push_neg at h1
+  · push Not at h1
     have : ‖x‖ ≤ ‖x‖ ^ q := by
       calc ‖x‖ = ‖x‖ ^ 1 := (pow_one _).symm
         _ ≤ ‖x‖ ^ q := pow_le_pow_right₀ h1.le hq
     rw [← norm_pow, hrt] at this
     exact this.trans ((hC _).trans (le_max_right _ _))
 
+omit [DecidableEq σ] in
 lemma monomial_one_eq_prod_X_pow {R : Type u} [CommRing R] (J : σ →₀ ℕ) :
     monomial J (1 : R) = ∏ m, (X m : MvPowerSeries σ R) ^ J m := by
   simp_rw [X_pow_eq]
@@ -50,6 +54,7 @@ open Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 variable {n : ℕ} {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
   {p : ℕ} [hp : Fact p.Prime] [CharP P p] [CharP Q p]
 
+omit [IsUltrametricDist Q] in
 theorem coeff_taylor_eq_hasseDeriv (hac : ∀ (N : ℕ) (x : P), ∃ y : P, y ^ p ^ N = x)
     (O : Subalgebra P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (ξ : O →+* Q) (iP : P →+* Q)
     (hξC : ∀ c, ξ (algebraMap P O c) = iP c)
@@ -103,16 +108,18 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K} {S₀ : PowerSeriesModel p ι t j} {hj : j ≤ n}
   {w₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {E : BigIsometricExtension k P} {L : FieldTower S₀ hj w₀ E}
 
+omit [IsUltrametricDist P] in
 lemma isBdd_embedding (S : PowerSeriesModel p ι t j) (h : S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (S.Φ h) := ⟨_, S.vc.contr h⟩
 
+omit [IsUltrametricDist P] in
 lemma point_mem_subtowerCompletedField (h : S₀.M) : L.η h ∈ L.KKj := by
   have := L.O_le ⟨S₀.Φ h, (L.O_eq _).2 (isBdd_embedding S₀ h)⟩
   rwa [L.ξ_L h _ rfl] at this
 
 theorem coordTaylor_point [hp : Fact p.Prime] [CharP k p] (hac : IsAlgClosed P) (Y : TaylorData L) (h : S₀.M)
     (h' : Y.S.M) (hh' : (h' : K) = h) : Y.tayj ⟨L.η h, point_mem_subtowerCompletedField h⟩ = Y.S.Φ h' := by
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
   have hac' : ∀ (N : ℕ) (x : P), ∃ y : P, y ^ p ^ N = x := fun N x =>
     IsAlgClosed.exists_pow_nat_eq x (pow_pos hp.out.pos N)
   have hTX : ∀ m, Y.tayj ⟨L.ξ ⟨X m, (L.O_eq _).2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m)⟩, L.O_le _⟩ =

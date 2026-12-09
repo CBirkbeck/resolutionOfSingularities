@@ -49,12 +49,15 @@ end
 section
 variable [IsNoetherianRing Λ] (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorConstructionData Λ p e t)
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.exists_towerResidueMap_eq_tower_inclusion : ∀ x : D.S.e.η, ∃ hx : (x : D.S.KY) ∈ D.ym.η, ∃ hy : D.ym.ρ ⟨x, hx⟩ ∈ D.xm.η,
     D.xm.ρ ⟨_, hy⟩ = D.XT.toLevelField D.j (D.S.e.ρ x) := D.levelHypotheses.2.2.2.2.2.2.2.1
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.exists_towerResidueMap_coordinate_eq_torusCoordinates : ∀ i, ∃ h : D.ym.T i ∈ D.xm.η, D.xm.ρ ⟨_, h⟩ = D.XT.torusCoordinates D.j i :=
   D.levelHypotheses.2.2.2.2.2.2.2.2.1
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.mem_and_boundaryIdeal_eq_spanIn_coordinate_pow : ∀ R ∈ D.H.F.X, ∀ i, D.ym.T i ∈ R ∧ D.H.F.π R = spanIn R {D.ym.T i ^ D.S.radiusExponent} :=
   D.levelHypotheses.2.2.2.2.2.2.1
 
@@ -66,6 +69,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨h1, h2, fun hn => ?_⟩
   rw [h3, (D.S.e.ker ⟨x, hx⟩).2 hn, map_zero]
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.towerResidueMap_mem_piece_zero {y : D.S.KY} (hy : y ∈ D.S.e.η) (h1 : y ∈ D.ym.η) (h2 : D.ym.ρ ⟨y, h1⟩ ∈ D.xm.η) :
     D.xm.ρ ⟨_, h2⟩ ∈ (D.XT.FX D.j).G.pc 0 := by
   obtain ⟨h1', h2', h3⟩ := exists_towerResidueMap_eq_tower_inclusion D ⟨y, hy⟩
@@ -73,10 +77,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [this]
   exact tower_inclusion_mem_piece_zero D.XT _ _
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.boundaryExponent_pos : 0 < D.S.radiusExponent := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.EmbeddedPointData.radiusExponent
   omega
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.isUnitIn_towerGenericPoint_coordinate (i : Fin D.j) : IsUnitIn D.xm.η (D.ym.T i) := by
   obtain ⟨hT, hπ⟩ := mem_and_boundaryIdeal_eq_spanIn_coordinate_pow D _ D.xm.mem i
   have h1 := D.xm.off

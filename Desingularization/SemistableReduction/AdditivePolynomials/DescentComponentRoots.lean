@@ -9,7 +9,7 @@ lemma IsUltrametricMulNorm.basisMonomial_le_one {p : ℕ} {E : Type u} [Field E]
   unfold basisMonomial
   refine Finset.prod_induction _ (fun x => N x ≤ 1) (fun a b ha hb => ?_) (by simp [h.one])
     (fun s _ => ?_)
-  · rw [h.mul]; exact mul_le_one₀ ha (h.nonneg b) hb
+  · rw [h.mul]; exact (mul_le_of_le_one_left (h.nonneg b) ha).trans hb
   · rw [h.map_pow]; exact pow_le_one₀ (h.nonneg _) (hw s)
 
 lemma sum_eq_sum_sum_elim {R : Type u} [AddCommMonoid R] {p j e : ℕ} (F : (Fin j ⊕ Fin e → Fin p) → R) :
@@ -73,10 +73,10 @@ lemma sum_coeff_mul_pow_eq_descentComponentRoot [Fact p.Prime] [CharP E p] [Fint
     rw [sum_eq_single (0 : Fin e → Fin p)]
     · have hd : p ^ (d l.1 - 1) * p = p ^ d l.1 := by
         rw [← pow_succ, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr l.2)]
-      simp only [Y, descentUnknown, descentDegree, Sum.elim_inr, if_pos rfl, ← pow_mul, hd]
+      simp only [Y, descentUnknown, descentDegree, Sum.elim_inr, ← pow_mul, hd]
       simp [basisMonomial]; ring
     · intro J _ hJ
-      simp only [Y, descentUnknown, descentDegree, Sum.elim_inr, if_neg hJ]
+      simp only [Y, descentUnknown, descentDegree, Sum.elim_inr, ite_eq_right hJ]
       rw [zero_pow (pow_ne_zero _ hp), zero_pow hp]; ring
     · simp
 end

@@ -20,7 +20,7 @@ variable {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing 
   {mt : ℕ} {tl : Fin mt → Λ}
 
 theorem isLocalRing_R (hC : UntiltFieldIsValued Vp) (P : UntiltPoint Vp Λ K tl) : IsLocalRing P.R := by
-  haveI : IsDomain (UntiltRing Vp P.ξ) := (hC P.ξ P.dist).2.1
+  have : IsDomain (UntiltRing Vp P.ξ) := (hC P.ξ P.dist).2.1
   refine IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => ?_
   by_cases h : P.η a = 0
   · right
@@ -37,7 +37,7 @@ theorem v_eq_uNorm_of_isLift (hC : UntiltFieldIsValued Vp) {D : Desingularizatio
   obtain ⟨h, -, -, -, hη⟩ := hL
   have e := hη x s hs
   unfold UntiltPoint.seminorm
-  rw [dif_pos (h x), e, (hC P.ξ P.dist).2.2.2.2.2.1, (hC P.ξ P.dist).1]
+  rw [dite_eq_left (h x), e, (hC P.ξ P.dist).2.2.2.2.2.1, (hC P.ξ P.dist).1]
 
 theorem mem_and_v_le_one_of_isLift (hC : UntiltFieldIsValued Vp) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} {P : UntiltPoint Vp Λ K tl}
     {j : D.S →+* WittVector p O} (hL : D.IsChartLift Vp P j) : ∀ x ∈ D.R, x ∈ P.R ∧ P.seminorm x ≤ 1 := by

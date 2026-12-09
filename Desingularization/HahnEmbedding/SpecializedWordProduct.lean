@@ -11,6 +11,7 @@ variable {L : Type u} {κ : Type v} [Field L] [Field κ] [Algebra L κ] [IsAlgCl
 variable {G : Type w} [Group G] [MulDistribMulAction (κ ≃ₐ[L] κ) G] {N : ℕ}
 variable {h : (Fin N → κ) → κ → G} {u : MvPolynomial (Fin N) L}
 
+omit [CharP κ p] [IsAlgClosed κ] hp in
 lemma additivePolyEval_eq_wordProduct_of_specialization (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ) (H : GenericAdditiveFamily h u)
     {e : ℕ} {R : Type v} [CommRing R] {ψ ψ' : R →+* κ} {K : IntermediateField L κ}
     {ι₀ : K →+* R} (hψ : Function.Injective ψ) (h0 : ∀ c, ψ (ι₀ c) = algebraMap K κ c)

@@ -62,7 +62,7 @@ theorem mem_span_X_of_coeff_eq_zero {σ R : Type*} [CommRing R] [DecidableEq σ]
       intro m hm
       rw [map_sub]
       show MvPowerSeries.coeff m φ - (if m a = 0 then MvPowerSeries.coeff m φ else 0) = 0
-      rw [if_pos hm, sub_self]
+      rw [ite_eq_left hm, sub_self]
     obtain ⟨r, hr⟩ := h1
     have : φ = MvPowerSeries.X a * r + φ₂ := by rw [← hr]; ring
     rw [this]

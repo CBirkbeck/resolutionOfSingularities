@@ -8,15 +8,15 @@ open Desingularization.SemistableReduction.EquivariantActions.PointClassResidueF
 
 theorem isGenericOver_aeval_of_bind_eq_X {k κ : Type*} [Field k] [Field κ] [Algebra k κ] {B : Set κ} {ι ι' : Type*}
     {x : ι → κ} (hx : Desingularization.AbsorbingWords.IsGenericOver k B x) (p : ι' → MvPolynomial ι (IntermediateField.adjoin k B))
-    (r : ι → MvPolynomial ι' (IntermediateField.adjoin k B)) (hr : ∀ j, bind₁ r (p j) = X j) :
+    (r : ι → MvPolynomial ι' (IntermediateField.adjoin k B)) (hr : ∀ j, aeval r (p j) = X j) :
     Desingularization.AbsorbingWords.IsGenericOver k B fun j => aeval x (p j) := by
   unfold Desingularization.AbsorbingWords.IsGenericOver at hx ⊢
   rw [algebraicIndependent_iff] at hx ⊢
   intro f hf
-  rw [← aeval_bind₁] at hf
+  rw [← comp_aeval_apply] at hf
   have h0 := hx _ hf
-  have e : bind₁ r (bind₁ p f) = f := by
-    rw [bind₁_bind₁, show (fun j => bind₁ r (p j)) = X from funext hr, bind₁_X_left,
+  have e : aeval r (aeval p f) = f := by
+    rw [comp_aeval_apply, show (fun j => aeval r (p j)) = X from funext hr, aeval_X_left,
       AlgHom.id_apply]
   rw [← e, h0, map_zero]
 
@@ -59,7 +59,7 @@ theorem isGenericFamilyOver_of_isGenericOver (z : Desingularization.AbsorbingWor
 theorem isGenericOver_snoc_aeval {z : Desingularization.AbsorbingWords.PointClassOver k κ v} {ι : Type} {x : ι → κ} (hx : Desingularization.AbsorbingWords.IsGenericOver k (S.L (S.xi z)) x)
     (e : Fin (M * N) → ι) (q : MvPolynomial ι (IntermediateField.adjoin k (S.L (S.xi z) : Set κ)))
     (r : ι → MvPolynomial (Fin (M * N + 1)) (IntermediateField.adjoin k (S.L (S.xi z) : Set κ)))
-    (hr1 : ∀ i, r (e i) = X (Fin.castSucc i)) (hr2 : bind₁ r q = X (Fin.last _)) :
+    (hr1 : ∀ i, r (e i) = X (Fin.castSucc i)) (hr2 : aeval r q = X (Fin.last _)) :
     Desingularization.AbsorbingWords.IsGenericOver k (S.L (S.xi z)) (Fin.snoc (α := fun _ => κ) (x ∘ e) (aeval x q)) := by
   have := isGenericOver_aeval_of_bind_eq_X hx (fun j => Fin.lastCases q (fun i => X (e i)) j) r (fun j => by
     induction j using Fin.lastCases with

@@ -16,8 +16,8 @@ private theorem sum_smul_derivation_apply (k : Type*) [CommRing k] {R : Type*} [
   induction s using Finset.induction with
   | empty => simp
   | @insert i s hi ih =>
-      rw [Finset.sum_insert hi, Finset.sum_insert hi, Derivation.add_apply,
-        Derivation.smul_apply, smul_eq_mul, ih]
+      rw [Finset.sum_insert hi, Finset.sum_insert hi, add_apply,
+        smul_apply, smul_eq_mul, ih]
 
 theorem eulerDerivation_apply (k : Type*) [CommRing k] {R : Type*} [CommRing R] [Algebra k R]
     {ι : Type*} [Fintype ι] (x : ι → R) (D : ι → Derivation k R R) (a : R) :

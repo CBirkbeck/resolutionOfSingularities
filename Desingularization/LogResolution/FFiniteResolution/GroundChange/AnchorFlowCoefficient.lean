@@ -8,11 +8,11 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
-def NormCoeffFlowAtAnchorLtOne : Prop := Desingularization.LogResolution.ArtinSchreierFlows.ForallFlatLevel k p fun {K P _ _ _ _ _ η n t j hj} _ Y =>
+def NormCoeffFlowAtAnchorLtOne : Prop := Desingularization.LogResolution.ArtinSchreierFlows.ForallFlatLevel k p fun {K _ _ _ _ _ _ _ _ t _ hj} _ Y =>
   ∀ W : Desingularization.LogResolution.ArtinSchreierFlows.LineFlow Y, (∃ i, (Y.T.an.s0 i : K) = Desingularization.LogResolution.ArtinSchreierFlows.lastCoord t hj) →
     ∀ b (m : ℕ), 0 < m → ‖PowerSeries.coeff m (W.ψ (Y.T.an.al (Y.T.an.ss b)))‖ < 1
 
-def ExistsIsometricTaylorShift : Prop := Desingularization.LogResolution.ArtinSchreierFlows.ForallFlatLevel k p fun {K P _ _ _ _ _ η n t j hj} _ Y =>
+def ExistsIsometricTaylorShift : Prop := Desingularization.LogResolution.ArtinSchreierFlows.ForallFlatLevel k p fun {_ P _ _ _ _ _ _ _ _ _ _} _ Y =>
   ∀ (W : Desingularization.LogResolution.ArtinSchreierFlows.LineFlow Y) (Z : Desingularization.LogResolution.ArtinSchreierFlows.FlowStartData W) (Om : Type u) [NormedField Om] [IsUltrametricDist Om]
     [CompleteSpace Om] (ξ : Z.E.Q →+* Om), (∀ x, ‖ξ x‖ = ‖x‖) →
     ∃ xd : {δ : Om // ‖δ‖ < 1} → (Z.Kb →+* Om),

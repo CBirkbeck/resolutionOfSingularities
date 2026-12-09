@@ -44,7 +44,7 @@ theorem isPrime_span_coordinate_of_isPrime_span_coord (c : Desingularization.Log
       have h2 := Ideal.add_mem _ (Ideal.span_singleton_le_span_singleton.2 hd h1)
         (Ideal.mul_mem_right r _ (Ideal.mem_span_singleton_self (c.xA i)))
       rwa [sub_add_cancel] at h2
-  haveI := (Ideal.Quotient.isDomain_iff_prime _).2 hP
+  have := (Ideal.Quotient.isDomain_iff_prime _).2 hP
   rw [hk]; exact RingHom.ker_isPrime _
 
 end
@@ -202,7 +202,7 @@ theorem denominator_not_mem_span_coordElement (k : Fin TD.r) (hk : k ∈ L.doubl
     field_simp
   rw [this]; exact mul_mem (mul_mem hlam.1 hcR) hginv
 
-theorem affineRing_le_localizationAtCoordHyperplane (hP : BoundaryComponentsPrime TD) (k : Fin TD.r) (hk : k ∈ L.doubleChart.P.I) : L.doubleChart.D.R ≤ localizationAtCoordHyperplane TD k := by
+theorem affineRing_le_localizationAtCoordHyperplane (_ : BoundaryComponentsPrime TD) (k : Fin TD.r) (hk : k ∈ L.doubleChart.P.I) : L.doubleChart.D.R ≤ localizationAtCoordHyperplane TD k := by
   rw [L.doubleChart.hR]
   exact Algebra.adjoin_le (Set.union_subset (fun x hx => le_localizationAt _ _ hx)
     (Set.singleton_subset_iff.2 (isUnitIn_localizationAt_of_not_mem (denominator_not_mem_span_coordElement L k hk)).2.2))

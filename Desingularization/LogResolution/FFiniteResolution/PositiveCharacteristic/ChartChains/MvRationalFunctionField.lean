@@ -81,7 +81,7 @@ def lift : MvRationalFunctionField K σ →ₐ[k] L :=
     commutes' := fun c => by
       have : algebraMap k (MvRationalFunctionField K σ) c = algebraMap (MvPolynomial σ K) (MvRationalFunctionField K σ) (MvPolynomial.C (algebraMap k K c)) := by
         rw [← constantsEmbedding_apply (k := k)]; simp [constantsEmbedding]
-      simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe]
+      simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_ofClass]
       rw [this, liftRingHom_algebraMap]
       simp }
 

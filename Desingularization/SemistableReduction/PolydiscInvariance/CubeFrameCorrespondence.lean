@@ -22,7 +22,7 @@ theorem mapSubalgebra_mem_cubeExtensionSpace_iff (hB : SubalgebraSpectrumPropert
     (π : Desingularization.LogRegularModels.IdealSheaf k K) (N : ι → ℕ) {R' : Subalgebra k K₁} :
     mapSubalgebra κ R' ∈ cubeExtensionSpace i' V π v' (fun a => N (e.symm a)) ↔ R' ∈ cubeExtensionSpace i V π v N := by
   unfold cubeExtensionSpace
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   refine exists_congr fun R => and_congr_right fun _ => and_congr (dominates_mapSubalgebra_map_iff κ hi) ?_
   rw [← mapSubalgebra_mem_spec_iff κ hB, mapSubalgebra_normalization κ hB, mapSubalgebra_adjoin]
   suffices hS : (κ : K₁ → K₂) '' ((R.map i : Set K₁) ∪ Set.range v ∪ ⋃ a, (fun f => i f / v a) '' powIdeal π (N a) R) =
@@ -45,7 +45,7 @@ theorem mapSubalgebra_mem_cubeExtensionSpace_iff (hB : SubalgebraSpectrumPropert
 theorem pullAlong_mapSubalgebra (hi : ∀ f, κ (i f) = i' f) (V : Desingularization.LogRegularModels.Model k K) (J : Desingularization.LogRegularModels.IdealSheaf k K) (R' : Subalgebra k K₁) :
     pullAlong i' V J (mapSubalgebra κ R') = (κ : K₁ → K₂) '' pullAlong i V J R' := by
   unfold pullAlong; rw [image_spanIn]; congr 1
-  ext y; simp only [Set.mem_setOf_eq, Set.mem_image]
+  ext y; simp only [Set.mem_ofPred_eq, Set.mem_image]
   constructor
   · rintro ⟨R, hR, hd, f, hf, rfl⟩
     exact ⟨i f, ⟨R, hR, (dominates_mapSubalgebra_map_iff κ hi).1 hd, f, hf, rfl⟩, hi f⟩
@@ -56,6 +56,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_mem_component_eq_mul_prod_zpow (hCubeGradingDetermined : BallFamilies.CubeGradingDetermined k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K}
     {N : ι → ℕ} (hcube : IsCube A B i v N) {t : B.K} (ht : Desingularization.SemistableReduction.BirationalAlgebra.IsHomogeneous B.F.G t) :
     ∃ l, ∃ g ∈ A.F.G.pc l, ∃ n : ι → ℤ, t = i g * ∏ a, v a ^ n a := by
@@ -74,6 +75,7 @@ theorem exists_mem_component_eq_mul_prod_zpow (hCubeGradingDetermined : BallFami
   obtain ⟨f, hf, rfl⟩ := h2
   exact ⟨l, f, hf, n, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isHomogeneous_apply_of_isCube (hCubeGradingDetermined : BallFamilies.CubeGradingDetermined k) {A B B' : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {i' : A.K →ₐ[k] B'.K}
     {ι ι' : Type} [Fintype ι] [Fintype ι'] {v : ι → B.K} {v' : ι' → B'.K} {N : ι → ℕ} {N' : ι' → ℕ}
     (hcube : IsCube A B i v N) (hcube' : IsCube A B' i' v' N') (κ : B.K ≃ₐ[k] B'.K) (e : ι ≃ ι')
@@ -90,6 +92,7 @@ theorem isHomogeneous_apply_of_isCube (hCubeGradingDetermined : BallFamilies.Cub
     rw [map_zpow₀, hv]; simp
   unfold BirationalAlgebra.IsHomogeneous; exact ⟨_, by rw [eq]; exact h⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem framesCorrespond_of_isCube (hL : Cubes.LocalAlgebraInputs k) (hCubeGradingDetermined : BallFamilies.CubeGradingDetermined k) {A B B' : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {i' : A.K →ₐ[k] B'.K}
     {ι ι' : Type} [Fintype ι] [Fintype ι'] {v : ι → B.K} {v' : ι' → B'.K} {N : ι → ℕ}
     (hcube : IsCube A B i v N) (κ : B.K ≃ₐ[k] B'.K) (e : ι ≃ ι')

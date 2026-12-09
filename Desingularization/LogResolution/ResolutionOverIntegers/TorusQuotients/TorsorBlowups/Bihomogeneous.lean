@@ -50,6 +50,7 @@ variable {j : ℕ} {G : TorusGrading k K j} {G' : TorusGrading k K' (j + 1)} {T 
 def IsBihomogeneous (G' : TorusGrading k K' (j + 1)) (T : K') (x : K') : Prop :=
   ∃ a : ℤ, x ∈ degreePiece (K := K) T a ∧ ∃ d : Fin j → ℤ, x ∈ G'.pc (Fin.snoc d a)
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem isBihomogeneous_mul (hT0 : T ≠ 0) {x y : K'} (hx : IsBihomogeneous (K := K) G' T x) (hy : IsBihomogeneous (K := K) G' T y) :
     IsBihomogeneous (K := K) G' T (x * y) := by
   obtain ⟨a, ha, d, hd⟩ := hx
@@ -58,12 +59,14 @@ theorem isBihomogeneous_mul (hT0 : T ≠ 0) {x y : K'} (hx : IsBihomogeneous (K 
   rw [← snoc_add_snoc]
   exact G'.mul _ _ _ _ hd he
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem isBihomogeneous_inv (hT0 : T ≠ 0) {x : K'} (hx : IsBihomogeneous (K := K) G' T x) : IsBihomogeneous (K := K) G' T x⁻¹ := by
   obtain ⟨a, ha, d, hd⟩ := hx
   refine ⟨-a, inv_mem_degreePiece_neg hT0 ha, -d, ?_⟩
   rw [← neg_snoc]
   exact G'.inv _ _ hd
 
+omit [IsScalarTower k K K'] in
 theorem mem_boundaryMonoid_and_isBihomogeneous_of_mem_closure (hT0 : T ≠ 0) (hup : ∀ d f, f ∈ G.pc d → algebraMap K K' f ∈ G'.pc (Fin.snoc d 0))
     (hTd : T ∈ G'.pc (Fin.snoc 0 1)) (hGh : ∀ h ∈ Gh, (∃ d, h ∈ G.pc d) ∧ algebraMap K K' h ∈ boundaryMonoid π' R')
     (hTm : T ∈ boundaryMonoid π' R') {x : K'} (hx : x ∈ Submonoid.closure ((algebraMap K K') '' Gh ∪ {T})) :
@@ -78,6 +81,7 @@ theorem mem_boundaryMonoid_and_isBihomogeneous_of_mem_closure (hT0 : T ≠ 0) (h
   | one => exact ⟨one_mem_boundaryMonoid (ideal_subset_of_mem_boundaryMonoid hTm), 0, one_mem_degreePiece_zero T, 0, by rw [snoc_zero_zero]; exact G'.one⟩
   | mul x y _ _ hx hy => exact ⟨mul_mem_boundaryMonoid hx.1 hy.1, isBihomogeneous_mul hT0 hx.2 hy.2⟩
 
+omit [IsScalarTower k K K'] in
 theorem ne_zero_and_isBihomogeneous_of_mem_laurentMonomials (hT0 : T ≠ 0) (hup : ∀ d f, f ∈ G.pc d → algebraMap K K' f ∈ G'.pc (Fin.snoc d 0))
     (hTd : T ∈ G'.pc (Fin.snoc 0 1)) (hGh : ∀ h ∈ Gh, (∃ d, h ∈ G.pc d) ∧ algebraMap K K' h ∈ boundaryMonoid π' R')
     (hTm : T ∈ boundaryMonoid π' R') {χ : K'} (hχ : χ ∈ laurentMonomials ((algebraMap K K') '' Gh ∪ {T})) :

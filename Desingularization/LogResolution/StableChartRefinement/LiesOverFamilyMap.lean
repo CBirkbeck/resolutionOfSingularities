@@ -16,6 +16,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem centerSubalgebraAdjoin_le_append_familyParams (Z : GaussExtension Y) : centerSubalgebraSupAdjoin Z.R₁ a ≤ centerSubalgebraSupAdjoin Z.R₁ (Fin.append a Y.c) := by
   rintro f ⟨p, hp, q, hq, h1, e⟩
   have hsub : Z.R₁.R ⊔ Algebra.adjoin k (Set.range a) ≤
@@ -24,6 +25,7 @@ theorem centerSubalgebraAdjoin_le_append_familyParams (Z : GaussExtension Y) : c
       rintro _ ⟨i, rfl⟩; exact ⟨Fin.castAdd X.e i, Fin.append_left _ _ _⟩)) _
   exact ⟨p, hsub hp, q, hsub hq, h1, e⟩
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem liesOver_compAutomorphism_mapByFamily (Z : GaussExtension Y) (t : Fin n) (bb : Bool) {g : Ω ≃ₐ[k] Ω} (E : ChartDynamics.CompatibleAutomorphisms.InvariantHenselization Z g)
     (h₁ : Ω ≃ₐ[k] Ω) (hh : ∀ f ∈ E.S, h₁ f ∈ E.S)
     (hQh : ∀ f' : adjoinTuple K ![Y.u], h₁ (Y.Q f') = (if bb then (Y.FF₁ t).g else (Y.FF₁ t).g.symm) (Y.Q f'))

@@ -11,6 +11,7 @@ variable {κ R : Type u} [Field κ] [CommRing R] [IsDomain R] [Algebra κ R]
 noncomputable def invariants (γ : R →ₐ[κ] R[X]) : Subalgebra κ R :=
   AlgHom.equalizer γ (IsScalarTower.toAlgHom κ R R[X])
 
+omit [IsDomain R] in
 lemma mem_invariants_iff (γ : R →ₐ[κ] R[X]) {g : R} : g ∈ invariants γ ↔ γ g = C g := by
   simp [invariants, AlgHom.mem_equalizer]
 
@@ -18,9 +19,11 @@ variable (γ : R →ₐ[κ] R[X]) (h0 : ∀ g, (γ g).coeff 0 = g)
   (hit : ∀ g l m, (γ ((γ g).coeff m)).coeff l = ((l + m).choose l : R) * (γ g).coeff (l + m))
 include h0
 
+omit [IsDomain R] in
 lemma mem_invariants_of_natDegree_eq_zero {g : R} (h : (γ g).natDegree = 0) : g ∈ invariants γ := by
   rw [mem_invariants_iff, eq_C_of_natDegree_eq_zero h, h0]
 
+omit [IsDomain R] h0 in
 lemma ne_zero_of_natDegree_pos {g : R} (h : 0 < (γ g).natDegree) : γ g ≠ 0 := by
   intro h'
   rw [h'] at h
@@ -28,13 +31,15 @@ lemma ne_zero_of_natDegree_pos {g : R} (h : 0 < (γ g).natDegree) : γ g ≠ 0 :
 
 include hit
 
+omit [IsDomain R] in
 lemma leadingCoeff_mem_invariants (g : R) : (γ g).coeff (γ g).natDegree ∈ invariants γ := by
   rw [mem_invariants_iff]
   ext l
   rcases Nat.eq_zero_or_pos l with rfl | hl
   · rw [h0, coeff_C_zero]
-  · rw [hit, coeff_eq_zero_of_natDegree_lt (by omega), mul_zero, coeff_C, if_neg (by omega)]
+  · rw [hit, coeff_eq_zero_of_natDegree_lt (by omega), mul_zero, coeff_C, ite_eq_right (by omega)]
 
+omit h0 in
 lemma natDegree_coeff_natDegree_sub (g : R) {l : ℕ} (hl : l ≤ (γ g).natDegree) (hc : (((γ g).natDegree.choose l : ℕ) : R) ≠ 0)
     (hg : γ g ≠ 0) : (γ ((γ g).coeff ((γ g).natDegree - l))).natDegree = l := by
   set n := (γ g).natDegree
@@ -67,13 +72,14 @@ variable (γ : R →ₐ[κ] R[X]) (h0 : ∀ g, (γ g).coeff 0 = g)
   (hit : ∀ g l m, (γ ((γ g).coeff m)).coeff l = ((l + m).choose l : R) * (γ g).coeff (l + m))
 include h0 hit
 
+omit h0 in
 lemma natDegree_coeff_natDegree_sub_prime_pow (g : R) (a r : ℕ) (hr : ¬ p ∣ r) (hn : (γ g).natDegree = p ^ a * r) (hpos : 0 < r) :
     (γ ((γ g).coeff ((γ g).natDegree - p ^ a))).natDegree = p ^ a := by
   have hg : γ g ≠ 0 := by
-    apply ne_zero_of_natDegree_pos γ h0
+    apply ne_zero_of_natDegree_pos γ
     rw [hn]
     exact Nat.mul_pos (pow_pos hp.out.pos _) hpos
-  apply natDegree_coeff_natDegree_sub γ h0 hit g
+  apply natDegree_coeff_natDegree_sub γ hit g
   · rw [hn]
     exact Nat.le_mul_of_pos_right _ hpos
   · rw [hn, Ne, CharP.cast_eq_zero_iff R p]

@@ -32,7 +32,7 @@ theorem existsTranslationDatumOfCoordinateTranslation_of_isAlgClosed (k Ω : Typ
       PowerSeries.C (νK Ax.l) + PowerSeries.C (c * νK Ax.l) * PowerSeries.X := by
     rcases hl : Ax.l with a | b
     · have := Ax.apply_coord (Sum.inl a) (νK (Sum.inl a)) (νK (Sum.inl a)) rfl rfl
-      rw [hl, if_pos rfl] at this
+      rw [hl, ite_eq_left rfl] at this
       rw [this]
       simp [c, hl]
     · have h1 : νK (Sum.inr b) = 1 := Subtype.ext rfl
@@ -41,14 +41,14 @@ theorem existsTranslationDatumOfCoordinateTranslation_of_isAlgClosed (k Ω : Typ
   have hτt : ∀ i, Ax.τ (ttK i) ∈ powerSeriesCoeffsIn Ax.σ.R := by
     intro i
     by_cases h : idx i = Ax.l
-    · rw [hcoord, if_pos h]
+    · rw [hcoord, ite_eq_left h]
       intro e
       rw [coeff_C_add_C_mul_X]
       split_ifs
       · exact chartCoordinates_mem_localRing Ax.σ _
       · exact logParametersOrOne_mem_localRing Ax.σ _
       · exact zero_mem _
-    · rw [hcoord, if_neg h, add_zero]
+    · rw [hcoord, ite_eq_right h, add_zero]
       intro e
       rw [PowerSeries.coeff_C]
       split_ifs
@@ -59,17 +59,17 @@ theorem existsTranslationDatumOfCoordinateTranslation_of_isAlgClosed (k Ω : Typ
     refine ⟨1, fun e he => ?_⟩
     simp only [powerSeriesCoeff]
     by_cases h : idx i = Ax.l
-    · rw [hcoord, if_pos h, coeff_C_add_C_mul_X, if_neg (by omega), if_neg (by omega)]
+    · rw [hcoord, ite_eq_left h, coeff_C_add_C_mul_X, ite_eq_right (by omega), ite_eq_right (by omega)]
       rfl
-    · rw [hcoord, if_neg h, add_zero, PowerSeries.coeff_C, if_neg (by omega)]
+    · rw [hcoord, ite_eq_right h, add_zero, PowerSeries.coeff_C, ite_eq_right (by omega)]
       rfl
   have hlaw : ∀ i, CompositionLawAt Ax.τ c (ttK i) := by
     intro i
     by_cases h : idx i = Ax.l
-    · refine compositionLawAt_of_apply_eq_C_add_C_mul_X Ax.τ c (ttK i) (νK (idx i)) (by rw [hcoord, if_pos h]) ?_
+    · refine compositionLawAt_of_apply_eq_C_add_C_mul_X Ax.τ c (ttK i) (νK (idx i)) (by rw [hcoord, ite_eq_left h]) ?_
       rw [h]
       exact hνl
-    · exact compositionLawAt_of_eq_C Ax.τ c (by rw [hcoord, if_neg h, add_zero])
+    · exact compositionLawAt_of_eq_C Ax.τ c (by rw [hcoord, ite_eq_right h, add_zero])
   have hroot' : ((polynomialRenameFin G).map (MvPolynomial.aeval fun i => ((ttK i : K) : Ω)).toRingHom).eval
       ((θK : K) : Ω) = 0 := by
     show ((polynomialRenameFin G).map (MvPolynomial.aeval (coordinatesRenumbered (chartCoordinates Ax.σ))).toRingHom).eval θ = 0

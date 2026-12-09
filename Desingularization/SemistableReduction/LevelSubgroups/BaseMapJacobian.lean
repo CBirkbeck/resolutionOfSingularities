@@ -39,6 +39,7 @@ lemma hasConstantNorm_of_mul_extendVars (hj : j ≤ n) {g : Desingularization.No
     nlinarith [norm_nonneg (constantCoeff h)]
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hh I).trans hsh
 
+omit [IsUltrametricDist P] in
 lemma jacobian_eq_det_toSquareBlock_mul_extendVars (hj : j ≤ n) (F : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (hF : ∀ m : Fin j, F (Fin.castLE hj m) = extendVars hj (β m)) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian F = (Matrix.toSquareBlockProp (Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (F a)) (fun c : Fin n => j ≤ (c : ℕ))).det *
@@ -57,13 +58,13 @@ lemma jacobian_eq_det_toSquareBlock_mul_extendVars (hj : j ≤ n) (F : Fin n →
     congr 1
     refine Matrix.ext fun m m' => ?_
     show Desingularization.NonarchimedeanAnalysis.formalPartialDeriv (Fin.castLE hj m') (F (Fin.castLE hj m)) = baseInclusionAlgHom hj (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m' (β m))
-    rw [hF, partialDeriv_extendVars, dif_pos (by simp), baseInclusionAlgHom_apply]
+    rw [hF, partialDeriv_extendVars, dite_eq_left (by simp), baseInclusionAlgHom_apply]
     rfl
   · intro i hi c hc
     have hi' : (i : ℕ) < j := by omega
     have : i = Fin.castLE hj ⟨i, hi'⟩ := Fin.ext rfl
     simp only [Matrix.of_apply]
-    rw [this, hF, partialDeriv_extendVars, dif_neg (by omega)]
+    rw [this, hF, partialDeriv_extendVars, dite_eq_right (by omega)]
 end
 
 section
@@ -106,16 +107,20 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p n j : ℕ} {η : K →ₐ[k] P} {t : Fin n → K}
 
+omit [IsUltrametricDist P] in
 lemma isBounded_embedding (S : PowerSeriesModel p η t j) (h : S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (S.Φ h) := ⟨‖η h‖, S.vc.contr h⟩
 
+omit [IsUltrametricDist P] in
 lemma isBounded_baseMap (S : PowerSeriesModel p η t j) (hj : j ≤ n) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseMap S hj m) :=
   ⟨‖η (t (Fin.castLE hj m))‖, fun J => by
     rw [baseMap, coeff_fiberCoeff_eq_coeff_add]; exact S.vc.contr _ _⟩
 
+omit [IsUltrametricDist P] in
 lemma embedding_baseCoord (S : PowerSeriesModel p η t j) (hj : j ≤ n) (m : Fin j) :
     S.Φ ⟨t (Fin.castLE hj m), S.base_mem ⟨Fin.castLE hj m, m.2⟩⟩ = extendVars hj (baseMap S hj m) :=
   eq_extendVars_of_varsSubset_lt hj (S.base ⟨Fin.castLE hj m, m.2⟩)
 
+omit [IsUltrametricDist P] in
 lemma embedding_eq_extendVars_baseMap_of_eq (S : PowerSeriesModel p η t j) (hj : j ≤ n) (x : Fin n → S.M)
     (hx : ∀ m : Fin j, (x (Fin.castLE hj m) : K) = t (Fin.castLE hj m)) (m : Fin j) :
     S.Φ (x (Fin.castLE hj m)) = extendVars hj (baseMap S hj m) := by

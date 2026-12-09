@@ -13,7 +13,7 @@ noncomputable def mapAlgHom {σ : Type} (i : P →ₐ[k] Q) : MvPowerSeries σ P
     commutes' := fun c => by
       ext I
       simp only [MvPowerSeries.algebraMap_apply, RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe,
-        MonoidHom.toOneHom_coe, MonoidHom.coe_coe, MvPowerSeries.map_C, RingHom.coe_coe, AlgHom.commutes] }
+        MonoidHom.toOneHom_coe, MonoidHom.coe_ofClass, MvPowerSeries.map_C, RingHom.coe_coe, AlgHom.commutes] }
 
 lemma mapAlgHom_apply {σ : Type} (i : P →ₐ[k] Q) (f : MvPowerSeries σ P) :
     mapAlgHom i f = MvPowerSeries.map (i : P →+* Q) f := rfl
@@ -114,7 +114,7 @@ include hτΨ in
 lemma taylorSubstLineVertical_of_mem_baseField [Fact p.Prime] [CharP k p] (x : Z.N) (hx : (x : Z.E.Q) ∈ Z.Kb) :
     taylorSubstLineVertical Z Ψ l hl τ hτ x = C (x : Z.E.Q) := by
   classical
-  haveI : CharP Z.E.Q p := charP_of_injective_algebraMap (algebraMap k Z.E.Q).injective p
+  have : CharP Z.E.Q p := charP_of_injective_algebraMap (algebraMap k Z.E.Q).injective p
   let φ : Z.Kb →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - (j + 1)) Z.E.Q := (taylorSubstLineVertical Z Ψ l hl τ hτ).comp (Subfield.inclusion Z.Kb_le)
   have key := eq_C_of_eq_C_on_pBasis (p := p) φ Z.Kb.subtype (fun z => constantCoeff_taylorSubstLineVertical Z Ψ l hl τ hτ _) Z.us Z.opb_s.1
     (fun a => by

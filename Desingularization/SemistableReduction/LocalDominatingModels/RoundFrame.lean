@@ -9,12 +9,14 @@ universe u
 namespace PointwiseOrderReductionInduction
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_tube_of_subset_normalizedBlowup {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s : Desingularization.LogRegularModels.IdealSheaf k K} {V : Desingularization.LogRegularModels.Model k K}
     (hV : V ⊆ Desingularization.LogRegularModels.normalizedBlowup F.X s) {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube V) : w ∈ F.tube F.X := by
   obtain ⟨h1, h2, R, hR, hc⟩ := hw
   obtain ⟨R0, hR0, -, -, -, -, -, -, hd⟩ := hV hR
   exact ⟨h1, h2, R0, hR0, Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.hasCenter_of_dominates hc hd⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isModelCenter_iff_of_exists_common (Cc : NormCalculus k) (A : LocalizedFrame k) {s s' : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (hs' : A.IsStable s') {w : A.Point}
     (hw : w ∈ A.F.tube A.space) {R : Subalgebra k A.K} (h1 : IsCenterOnNormalizedBlowup A.F s w R) (h2 : IsCenterOnNormalizedBlowup A.F s' w R) :
     ∀ R', IsCenterOnNormalizedBlowup A.F s w R' ↔ IsCenterOnNormalizedBlowup A.F s' w R' := by
@@ -34,6 +36,7 @@ variable (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormC
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N ν : ℕ} {I a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
 include L Fm Cc h4 h7
 
+omit [Desingularization.PerfectBaseField k] in
 theorem gammaRadius_eq_and_exists_common_of_boundsMutually (M0 Ml : CubeRoundData A B i T N ν I a b) (hcube : IsOneVariableCube A B i T N) (hI : A.IsStable I) (ha : A.IsStable a)
     (hb : A.IsStable b) {s10 s1l : Desingularization.LogRegularModels.IdealSheaf k A.K} (h10 : A.IsStable s10) (h1l : A.IsStable s1l) (l0 : IsLogRefinement A.F M0.s s10)
     (ll : IsLogRefinement A.F Ml.s s1l)
@@ -51,8 +54,8 @@ theorem gammaRadius_eq_and_exists_common_of_boundsMutually (M0 Ml : CubeRoundDat
       Cc.see.trans A _ _ _ M0.hs Ml.hs hb w hw.1 heq.2 hOl.2.1, ?_⟩
     rw [ev.1 (ν + 1), ev.2 1 zero_le_one le_rfl]
     exact hOl.2.2
-  obtain ⟨hV0, hg0, -, -, -⟩ := mem_tube_openSet_and_isGoodAtCenter L Fm Cc h4 M0 hI ha hb hw hO0
-  obtain ⟨hVl, hgl, -, -, -⟩ := mem_tube_openSet_and_isGoodAtCenter L Fm Cc h4 Ml hI ha hb hw hOl
+  obtain ⟨hV0, hg0, -, -, -⟩ := mem_tube_openSet_and_isGoodAtCenter Cc M0 hI ha hb hw hO0
+  obtain ⟨hVl, hgl, -, -, -⟩ := mem_tube_openSet_and_isGoodAtCenter Cc Ml hI ha hb hw hOl
   have e0 := (boundsMutually_and_isGoodAtCenter_of_isLogRefinement Cc A M0.hs h10 l0 hw.1 hg0).1
   have el := (boundsMutually_and_isGoodAtCenter_of_isLogRefinement Cc A Ml.hs h1l ll hw.1 hgl).1
   have e1 : A.BoundsMutually s1l s10 w :=

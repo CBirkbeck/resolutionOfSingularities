@@ -41,7 +41,7 @@ theorem isUnitIn_mapSubalgebra_iff {R : Subalgebra k K} {y : K'} : IsUnitIn (map
   simp only [ne_eq, map_eq_zero_iff _ κ.symm.injective]
 
 theorem mem_nonUnitsIn_mapSubalgebra {R : Subalgebra k K} {y : K'} : y ∈ nonUnitsIn (mapSubalgebra κ R) ↔ κ.symm y ∈ nonUnitsIn R := by
-  unfold nonUnitsIn; simp only [Set.mem_setOf_eq, mem_mapSubalgebra, isUnitIn_mapSubalgebra_iff]
+  unfold nonUnitsIn; simp only [Set.mem_ofPred_eq, mem_mapSubalgebra, isUnitIn_mapSubalgebra_iff]
 
 theorem map_mem_spanIn_map (φ : K →ₐ[k] K') {R : Subalgebra k K} {S : Set K} {x : K} (hx : x ∈ spanIn R S) :
     φ x ∈ spanIn (R.map φ) (φ '' S) := by
@@ -65,12 +65,12 @@ theorem mem_spanIn_mapSubalgebra_image {R : Subalgebra k K} {S : Set K} {y : K'}
     rw [e1, e2] at this; exact this
   · intro h
     have := map_mem_spanIn_map (κ : K →ₐ[k] K') h
-    simp only [AlgEquiv.coe_algHom, AlgEquiv.apply_symm_apply] at this
+    simp only [AlgEquiv.coe_toAlgHom, AlgEquiv.apply_symm_apply] at this
     exact this
 
 theorem mem_radicalIn_mapSubalgebra_image {R : Subalgebra k K} {S : Set K} {y : K'} :
     y ∈ radicalIn (mapSubalgebra κ R) ((κ : K → K') '' S) ↔ κ.symm y ∈ radicalIn R S := by
-  unfold radicalIn; simp only [Set.mem_setOf_eq, mem_mapSubalgebra, mem_spanIn_mapSubalgebra_image, map_pow]
+  unfold radicalIn; simp only [Set.mem_ofPred_eq, mem_mapSubalgebra, mem_spanIn_mapSubalgebra_image, map_pow]
 
 theorem dominates_mapSubalgebra_iff {R R' : Subalgebra k K} : Dominates (mapSubalgebra κ R') (mapSubalgebra κ R) ↔ Dominates R' R := by
   unfold Dominates; rw [mapSubalgebra_le_mapSubalgebra_iff]
@@ -127,7 +127,7 @@ theorem isIntegral_mapSubalgebra_iff (hB : SubalgebraSpecProperties k) {A : Suba
 theorem mapSubalgebra_normalization (hB : SubalgebraSpecProperties k) (A : Subalgebra k K) :
     mapSubalgebra κ (GlobalPresentations.normalization A) = GlobalPresentations.normalization (mapSubalgebra κ A) := by
   unfold GlobalPresentations.normalization; rw [mapSubalgebra_adjoin]; congr 1
-  ext y; rw [mem_image_iff_symm_mem]; simp only [Set.mem_setOf_eq, isIntegral_mapSubalgebra_iff κ hB]
+  ext y; rw [mem_image_iff_symm_mem]; simp only [Set.mem_ofPred_eq, isIntegral_mapSubalgebra_iff κ hB]
 
 theorem isAffineChart_mapSubalgebra (hB : SubalgebraSpecProperties k) {A : Subalgebra k K} (h : GlobalPresentations.IsAffineChart A) :
     GlobalPresentations.IsAffineChart (mapSubalgebra κ A) := by

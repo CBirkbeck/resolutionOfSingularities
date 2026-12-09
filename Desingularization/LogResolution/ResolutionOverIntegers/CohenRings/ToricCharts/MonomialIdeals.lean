@@ -55,7 +55,7 @@ theorem exists_nsmul_sum_monomial_mem_pow (H : KatoForm R e Q y) (S : Finset (Fi
           simp [hb]
         · intro h
           exact absurd (Finset.mem_univ _) h
-      · rw [Finset.sum_pi_single', if_pos (Finset.mem_univ _), pow_one]
+      · rw [Finset.sum_pi_single', ite_eq_left (Finset.mem_univ _), pow_one]
         exact monomial_mem_nonUnitMonomialIdeal H ⟨x, hq⟩ (fun h => h0 (congrArg Subtype.val h))
   | zero =>
     refine ⟨0, by simp, fun hq => ?_⟩
@@ -158,7 +158,7 @@ theorem exists_antichain_sum_monomial_mul_eq (H : KatoForm R e Q y) : ∀ (n : �
     obtain ⟨B, h', hBA, hB, hsum⟩ := ih (A.erase q') h2 (by rw [Finset.card_erase_of_mem hq', hA]; rfl)
     refine ⟨B, h', hBA.trans (Finset.erase_subset _ _), hB, ?_⟩
     rw [← hsum, ← Finset.add_sum_erase A _ hq']
-    simp only [h2, mul_add, Finset.sum_add_distrib, mul_ite, mul_zero, Finset.sum_ite_eq', if_pos hqA']
+    simp only [h2, mul_add, Finset.sum_add_distrib, mul_ite, mul_zero, Finset.sum_ite_eq', ite_eq_left hqA']
     rw [hb, monomial_add]
     ring
 
@@ -176,7 +176,7 @@ theorem exists_sum_monomial_mul_eq [IsLocalRing R] [IsNoetherianRing R] (H : Kat
     rw [← hsum, ← hlf, Finsupp.linearCombination_apply, Finsupp.sum]
     exact Finset.sum_congr rfl fun q _ => by rw [smul_eq_mul, mul_comm]
   refine ⟨B, h', ?_, ?_, hf'⟩
-  · rw [Finset.nonempty_iff_ne_empty]
+  · rw [← Finset.ne_empty_iff_nonempty]
     rintro rfl
     exact hf (by rw [hf', Finset.sum_empty])
   intro q0 hq0 hh

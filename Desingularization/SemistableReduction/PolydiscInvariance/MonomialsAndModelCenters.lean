@@ -12,16 +12,20 @@ variable {K : Type u} [Field K] [Algebra k K]
 
 def IsMonomialFor (R : Subalgebra k K) (p m : K) : Prop := m ∈ R ∧ m ≠ 0 ∧ p ∈ Desingularization.LogRegularModels.radical R {m}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomial_one {R : Subalgebra k K} {p : K} (hp : p ∈ R) : IsMonomialFor R p 1 :=
   ⟨one_mem R, one_ne_zero, hp, 1, by rw [pow_one, mem_spanIn_singleton]; exact ⟨p, hp, by ring⟩⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomial_mul {R : Subalgebra k K} {p m m' : K} (h : IsMonomialFor R p m) (h' : IsMonomialFor R p m') : IsMonomialFor R p (m * m') :=
   ⟨mul_mem h.1 h'.1, mul_ne_zero h.2.1 h'.2.1, mem_radical_singleton_mul h.2.2 h'.2.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomial_prod {R : Subalgebra k K} {p : K} (hp : p ∈ R) (s : Finset K) (f : K → K) (h : ∀ e ∈ s, IsMonomialFor R p (f e)) :
     IsMonomialFor R p (∏ e ∈ s, f e) :=
   Finset.prod_induction _ (IsMonomialFor R p) (fun _ _ h h' => isMonomial_mul h h') (isMonomial_one hp) h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_of_mem_radical {w : Desingularization.LogRegularModels.SeminormPoint k K} {R : Subalgebra k K} (hR : R ≤ w.R) {p m : K} (hp : Desingularization.LogRegularModels.IsUnitIn w.R p)
     (h : p ∈ Desingularization.LogRegularModels.radical R {m}) (hm : m ∈ w.R) : Desingularization.LogRegularModels.IsUnitIn w.R m := by
   obtain ⟨-, n, hn⟩ := h
@@ -36,6 +40,7 @@ theorem isUnitIn_of_mem_radical {w : Desingularization.LogRegularModels.Seminorm
 
 end
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballIn_iff_ballIn_of_isModelCenter (hL : LocalAlgebraInputs k) (hWeightedBoundProperties : WeightedBoundProperties k) (hBU : BoundednessLiftsToBlowup k) (hSA : CoeffSpanProperties k)
     (A : LocalizedFrame k) (t W : Desingularization.LogRegularModels.IdealSheaf k A.K) (w : A.Point) (x y : Subalgebra k A.K) (c : Desingularization.LogRegularModels.LogCoordinates y (A.uniformizerIdeal y))
     (τ : SeriesAlgHom k A.K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d)) (r : ℝ) (ht : A.F.IsAdmissibleIdeal A.space t) (hW : A.F.IsAdmissibleIdeal A.space W)

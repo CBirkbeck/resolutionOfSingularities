@@ -5,6 +5,7 @@ universe u
 namespace Desingularization.LogResolution.PushedBall.StableToricRefinement.FamilyEquivariance.AdditiveSystems.GenericSolution
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem pow_mul_additiveSystemEval (p D : ℕ) (hp : 0 < p) {e : ℕ} (T : Fin e → Fin e → ℕ → Ω) (x : Fin e → Ω) (u : Ω)
     (l : Fin e) : u ^ p ^ D * additiveSystemEval p D T x l =
       additiveSystemEval p D (fun l j i => T l j i * u ^ (p ^ D - p ^ i)) (fun j => x j * u) l := by
@@ -20,6 +21,7 @@ theorem pow_mul_additiveSystemEval (p D : ℕ) (hp : 0 < p) {e : ℕ} (T : Fin e
   rw [hsplit, mul_pow]
   ring
 
+omit [IsUltrametricDist Ω] in
 theorem additiveSystemEval_eq_leading_add_lower (p D : ℕ) {e : ℕ} (T : Fin e → Fin e → ℕ → Ω) (x : Fin e → Ω) (l : Fin e) :
     additiveSystemEval p D T x l = ∑ j, T l j D * x j ^ p ^ D + ∑ j, ∑ i ∈ Finset.range D, T l j i * x j ^ p ^ i := by
   unfold additiveSystemEval
@@ -41,6 +43,7 @@ theorem norm_sum_lowerDegree_lt_one (p D : ℕ) (hp : 1 < p) {e : ℕ} (T : Fin 
           · exact hT l j i
       _ < 1 := by rw [one_mul, mul_one]; exact h1
 
+omit [IsUltrametricDist Ω] in
 theorem det_mem_subfield {e : ℕ} (S : Subfield Ω) (M : Matrix (Fin e) (Fin e) Ω) (h : ∀ i j, M i j ∈ S) : M.det ∈ S := by
   rw [Matrix.det_apply]
   exact S.sum_mem fun σ _ => by

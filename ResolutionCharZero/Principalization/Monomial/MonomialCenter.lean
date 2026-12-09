@@ -63,12 +63,12 @@ theorem orderAlong_eq_orderAt_genericPoint {Y : Scheme.{u}} (I : Y.IdealSheafDat
     (hC : C ∈ components L J) :
     orderAlong I C = orderAt I (irreducible_of_mem_components hC).genericPoint := by
   unfold orderAlong
-  exact dif_pos (irreducible_of_mem_components hC)
+  exact dite_eq_left (irreducible_of_mem_components hC)
 
 theorem orderAlong_of_irreducible {Y : Scheme.{u}} (I : Y.IdealSheafData)
     {C : Set ↥Y} (h : IsIrreducible C) : orderAlong I C = orderAt I h.genericPoint := by
   unfold orderAlong
-  exact dif_pos h
+  exact dite_eq_left h
 
 theorem orderAlong_closure {Y : Scheme.{u}} (I : Y.IdealSheafData) {S : Set ↥Y}
     (hS : IsIrreducible S) {C : Set ↥Y} (hC : IsIrreducible C)
@@ -219,7 +219,7 @@ theorem orderAt_eq_sum_indicator (hGeom : MonomialGeomInputs.{u}) {T : MarkedTri
         Set.indicator_of_mem hset]
     · have hset : x ∉ (↑(T.boundary.get i).support : Set ↥T.scheme) := hmem
       rw [(orderAt_eq_zero_iff_not_mem_support (T.boundary.get i) x).2 hmem,
-        Set.indicator_apply, if_neg hset]
+        Set.indicator_apply, ite_eq_right hset]
   calc orderAt T.ideal x = orderAt (T.ideal.comap U.ι) ⟨x, hx⟩ := h1.symm
     _ = ∑ i : Fin T.boundary.length,
           orderAt ((T.boundary.get i).comap U.ι ^ a i) ⟨x, hx⟩ := h2
@@ -292,7 +292,7 @@ theorem orderAt_eq_sum_supportIndices (hGeom : MonomialGeomInputs.{u}) {T : Mark
     have hx : x ∉ (↑(T.boundary.get j).support : Set ↥T.scheme) := by
       intro hmem
       exact hj ((mem_supportIndices T.boundary x j).2 hmem)
-    rw [Set.indicator_apply, if_neg hx, mul_zero]
+    rw [Set.indicator_apply, ite_eq_right hx, mul_zero]
   have h1 : ∀ j ∈ supportIndices T.boundary x,
       (a j : ℕ∞) *
           (↑(T.boundary.get j).support : Set ↥T.scheme).indicator (fun _ => (1 : ℕ∞)) x
@@ -300,7 +300,7 @@ theorem orderAt_eq_sum_supportIndices (hGeom : MonomialGeomInputs.{u}) {T : Mark
     intro j hj
     have hx : x ∈ (↑(T.boundary.get j).support : Set ↥T.scheme) :=
       (mem_supportIndices T.boundary x j).1 hj
-    rw [Set.indicator_apply, if_pos hx]
+    rw [Set.indicator_apply, ite_eq_left hx]
     exact mul_one _
   rw [orderAt_eq_sum_indicator hGeom hT U a hmon x hxU, Nat.cast_sum,
     ← Finset.sum_subset (Finset.subset_univ (supportIndices T.boundary x)) h2]
@@ -526,7 +526,7 @@ theorem chosenIndices_optimal (hGeom : MonomialGeomInputs.{u}) {T : MarkedTriple
       encodeFinset (chosenIndices T.ideal T.mult T.boundary)
         = maxCode T.ideal T.mult T.boundary := by
     unfold chosenIndices
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     exact hex.choose_spec
   refine ⟨hchosen.1, ?_⟩
   intro J hJ hlex
@@ -616,7 +616,7 @@ theorem centerIdeal_eq_componentsIdeal (hGeom : MonomialGeomInputs.{u}) {T : Mar
         centerSet T.ideal T.mult T.boundary) :=
     ⟨h, isOpen_preimage_centerSet hGeom hT⟩
   unfold centerIdeal
-  rw [dif_pos hc]
+  rw [dite_eq_left hc]
   exact sublocusIdeal_eq_componentsIdeal T.boundary (chosenIndices T.ideal T.mult T.boundary)
     (optimalComponents T.ideal T.mult T.boundary) _
     (by rw [centerSet_eq_sUnion_optimalComponents]) _ _
@@ -790,8 +790,8 @@ theorem exists_isComponentOf_mem {Y : Scheme.{u}} (S : Set ↥Y) (x : ↥Y) (hx 
       rw [Set.mem_preimage, hq'eq]
       exact hqv
     obtain ⟨r, hrt, hru, hrv⟩ :=
-      ht (Subtype.val ⁻¹' u) (Subtype.val ⁻¹' v) (hu.preimage continuous_subtype_val)
-        (hv.preimage continuous_subtype_val) ⟨p', hp't, hp'u⟩ ⟨q', hq't, hq'v⟩
+      ht (Subtype.val ⁻¹' u) (Subtype.val ⁻¹' v) (hu.preimage continuous_subtypeVal)
+        (hv.preimage continuous_subtypeVal) ⟨p', hp't, hp'u⟩ ⟨q', hq't, hq'v⟩
     exact ⟨(r : ↥Y), ⟨r, hrt, rfl⟩, hru, hrv⟩
   have hirr : IsIrreducible (Subtype.val '' t) := ⟨⟨x, hxim⟩, hpre⟩
   have hmaxi : ∀ C' : Set ↥Y, IsIrreducible C' → Subtype.val '' t ⊆ C' → C' ⊆ S →
@@ -836,7 +836,7 @@ theorem coSupport_eq_empty_of_minLevel_eq_zero (hGeom : MonomialGeomInputs.{u})
     coSupport T.ideal T.mult = (∅ : Set ↥T.scheme) := by
   classical
   by_contra hne
-  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.2 hne
+  obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.1 hne
   obtain ⟨U, hxU, a, hmon⟩ := hT.monomialNear x hx
   have hmult : 1 ≤ T.mult := hT.valid.one_le_mult
   have hmle : (T.mult : ℕ∞) ≤ orderAt T.ideal x := (mem_coSupport_iff _ _ _).1 hx

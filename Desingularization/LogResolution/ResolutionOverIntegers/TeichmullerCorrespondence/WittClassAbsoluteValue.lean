@@ -22,23 +22,28 @@ noncomputable def untiltFieldAbsoluteValue : AbsoluteValue (UntiltField V ξ) �
     have : (untiltFieldNorm V ξ (x + y) : ℝ) ≤ max (untiltFieldNorm V ξ x : ℝ) (untiltFieldNorm V ξ y) := by exact_mod_cast h
     exact this.trans (max_le_add_of_nonneg (NNReal.coe_nonneg _) (NNReal.coe_nonneg _))
 
+omit [IsDomain (UntiltRing V ξ)] in
 theorem untiltFieldAbsoluteValue_apply (z : UntiltField V ξ) : untiltFieldAbsoluteValue V hC hξ z = (untiltFieldNorm V ξ z : ℝ) := rfl
 
+omit [IsDomain (UntiltRing V ξ)] in
 theorem isNonarchimedean_untiltFieldAbsoluteValue : IsNonarchimedean (untiltFieldAbsoluteValue V hC hξ) := fun x y => by
   simp only [untiltFieldAbsoluteValue_apply]
   exact_mod_cast (hC ξ hξ).2.2.2.1 x y
 
 noncomputable abbrev wittClass (x : WittVector p O) : UntiltField V ξ := algebraMap (UntiltRing V ξ) (UntiltField V ξ) (Ideal.Quotient.mk _ x)
 
+omit [IsDomain (UntiltRing V ξ)] in
 theorem untiltFieldAbsoluteValue_wittClass (x : WittVector p O) : untiltFieldAbsoluteValue V hC hξ (wittClass V x) = (untiltNorm V ξ x : ℝ) := by
   rw [untiltFieldAbsoluteValue_apply, (hC ξ hξ).2.2.2.2.2.1, (hC ξ hξ).1]
 
+omit [IsDomain (UntiltRing V ξ)] in
 theorem exists_untiltFieldAbsoluteValue_eq (hN : UntiltNormIsValuation V) : ∀ r : ℝ, 0 < r → r < 1 → ∃ y : UntiltField V ξ, untiltFieldAbsoluteValue V hC hξ y = r := by
   intro r hr0 hr1
   obtain ⟨c, hc⟩ := V.exists_val ⟨r, hr0.le⟩ (by exact_mod_cast hr0) (by exact_mod_cast hr1.le)
   refine ⟨wittClass V (WittVector.teichmuller p c), ?_⟩
   rw [untiltFieldAbsoluteValue_wittClass, (hN ξ hξ).1 c, hc]; rfl
 
+omit [IsDomain (UntiltRing V ξ)] in
 theorem exists_wittClass_eq_of_le_one (z : UntiltField V ξ) (hz : untiltFieldAbsoluteValue V hC hξ z ≤ 1) : ∃ x : WittVector p O, z = wittClass V x := by
   have : untiltFieldNorm V ξ z ≤ 1 := by rw [untiltFieldAbsoluteValue_apply] at hz; exact_mod_cast hz
   obtain ⟨y, rfl⟩ := ((hC ξ hξ).2.2.2.2.2.2 z).1 this

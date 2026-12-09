@@ -28,7 +28,7 @@ theorem openBallShadowExists_of_closedBallSubset (hFN : FiniteNormalization Λ) 
   obtain ⟨c, jj, jj', τ, τ', hjP, hjQ, hsc, hd⟩ := hQ
   have hd' : chartDistance Vp c.C jj jj' < (untiltIdealNorm V T P).toNNReal := by simpa using hd
   have hQc : InBall (p := p) (π := pullback F.X F.π) (U := V) (AlgHom.id Λ K) P Q (untiltIdealNorm V T P).toNNReal false :=
-    ⟨c, jj, jj', τ, τ', hjP, hjQ, hsc, by simp only [Bool.false_eq_true, if_false]; exact hd'.le⟩
+    ⟨c, jj, jj', τ, τ', hjP, hjQ, hsc, by simp only [Bool.false_eq_true, ite_false]; exact hd'.le⟩
   have hD : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.InUnitBall (pullback F.X F.π) V P Q := hT5 hB K Vp F eqv hP hAC V T r₀ hW P hPz Q hQc
   obtain ⟨⟨W0, hW0, hVW0⟩, hsnc, -⟩ := hW
   obtain ⟨hW0var, -⟩ := hm.var hW0

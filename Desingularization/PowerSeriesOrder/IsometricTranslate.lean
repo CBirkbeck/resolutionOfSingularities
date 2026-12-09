@@ -46,6 +46,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
   {j : ℕ} (K' : Subfield P) (u : Fin j → K') (tay' : K' →+* PolydiscSeries j P)
 
+omit [IsUltrametricDist P] in
 theorem exists_isometry_comp_translateSubst_eq_map [CharP Q p] [IsAlgClosed Q] (hQs : Desingularization.AbsorbingWords.SphericallyComplete Q) (hu : SpansOverPthPowers p u)
     (hc : ∀ x, constantCoeff (tay' x) = x) (hu' : ∀ m, tay' (u m) = C (u m : P) + X m)
     (hle : ∀ x I, ‖coeff I (tay' x)‖ ≤ ‖(x : P)‖) (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖)
@@ -74,7 +75,7 @@ theorem exists_isometry_comp_translateSubst_eq_map [CharP Q p] [IsAlgClosed Q] (
       · have hd : 1 - J.degree = 0 := by
           have : J.degree ≠ 0 := fun h => hJ ((Finsupp.degree_eq_zero_iff J).1 h)
           omega
-        rw [hd, pow_zero, mul_one, map_sub, coeff_map, coeff_C, if_neg hJ, sub_zero, hi]
+        rw [hd, pow_zero, mul_one, map_sub, coeff_map, coeff_C, ite_eq_right hJ, sub_zero, hi]
         exact hle x J
     refine (norm_evalTsum_le_of_isCoeffBoundedPow h0 h1.le hra (norm_nonneg _) hF).trans_lt ?_
     rw [pow_one]

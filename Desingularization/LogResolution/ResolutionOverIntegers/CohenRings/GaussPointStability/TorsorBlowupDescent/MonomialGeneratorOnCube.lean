@@ -14,8 +14,8 @@ theorem existsMonomialGeneratorOfPrincipalOnCube_of_torusDescent [FaithfulSMul k
     (hNV : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupIsVariety k) (hD2I : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.WeightIdealProductIsCoherent k) (hD2C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeWeightIdealDescent.CubeWeightIdealBlowupDescends k)
     (hVP : TorusDescentHypothesesOnUnitLocus red s t φ V B T) (hBoundedSeminormsArePullbacks : BoundedSeminormsArePullbacks V κ) : ExistsMonomialGeneratorOfPrincipalOnCube V t B T := by
   intro i a b J W0 hW0 u R hR hc hP
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SliceLifting.faithfulSMul_of_isScalarTower (K := K)
-  haveI : FaithfulSMul k (T.Kf (i+1)) := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SliceLifting.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SliceLifting.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf (i+1)) := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SliceLifting.faithfulSMul_of_isScalarTower (K := K)
   obtain ⟨Wp, hD2⟩ := hVP i a b W0 hW0 ⟨R, hR⟩
   have hIdl := hD2I K (T.Kf i) (T.Kf (i+1)) p O V κ red e m s t φ B.F B.N i (T.X' i) (T.X' (i+1)) _ _ _ _ Wp _ hD2
   obtain ⟨hInvI, hCos, -⟩ := hD2C K (T.Kf i) (T.Kf (i+1)) p O V κ red e m s t φ B.F B.N i (T.X' i) (T.X' (i+1)) _ _ _ _ Wp _ 1 hD2
@@ -44,11 +44,11 @@ theorem existsMonomialGeneratorOfPrincipalOnCube_of_torusDescent [FaithfulSMul k
     exact h0 rfl
   obtain ⟨R1, hR1, hd1⟩ : ∃ R1 ∈ (T.X' i).F.X, Dominates (comapBase (K := T.Kf i) R) R1 := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hmem : algebraMap (T.Kf i) (T.Kf (i+1)) m₁ ∈ pullToExtension (T.X' i).F.X (idealPow a.J b.D) R := by
       rw [hm1]; exact Submodule.subset_span rfl
     have hempty : {f | ∃ R2 ∈ (T.X' i).F.X, Dominates (comapBase (K := T.Kf i) R) R2 ∧ f ∈ idealPow a.J b.D R2} = ∅ := by
-      ext f; simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      ext f; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨R2, hR2, hd2, -⟩; exact hno R2 hR2 hd2
     unfold pullToExtension at hmem
     rw [hempty, Set.image_empty] at hmem

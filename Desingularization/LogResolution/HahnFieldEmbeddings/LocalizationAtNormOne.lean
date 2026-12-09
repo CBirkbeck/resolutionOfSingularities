@@ -43,8 +43,10 @@ def localizationAtNormOne (B : Subalgebra k Ω) (σ₀ : B →ₐ[k] Ω) : Subal
 
 variable {B : Subalgebra k Ω} {σ₀ : B →ₐ[k] Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem mem_localizationAtNormOne {f : Ω} : f ∈ localizationAtNormOne B σ₀ ↔ ∃ p q : B, ‖σ₀ q‖ = 1 ∧ f = (p : Ω) / q := Iff.rfl
 
+omit [IsUltrametricDist Ω] in
 theorem le_localizationAtNormOne : B ≤ localizationAtNormOne B σ₀ := fun f hf => ⟨⟨f, hf⟩, 1, norm_apply_one σ₀, by simp⟩
 
 theorem localizationAtNormOne_le_centerSubalgebra (hle : ∀ q : B, ‖(q : Ω)‖ ≤ 1) (hsm : ∀ q : B, ‖(q : Ω)‖ < 1 → ‖σ₀ q‖ < 1) :
@@ -53,6 +55,7 @@ theorem localizationAtNormOne_le_centerSubalgebra (hle : ∀ q : B, ‖(q : Ω)�
   have h1 : ‖(q : Ω)‖ = 1 := le_antisymm (hle q) (not_lt.1 fun h => (hsm q h).ne hq)
   exact ⟨p, p.2, q, q.2, normValuation_eq_one_iff.2 h1, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem isNoetherianRing_localizationAtNormOne [IsNoetherianRing B] : IsNoetherianRing (localizationAtNormOne B σ₀) := by
   let _ : Algebra B (localizationAtNormOne B σ₀) := (Subalgebra.inclusion le_localizationAtNormOne).toRingHom.toAlgebra
   let M : Submonoid B :=
@@ -73,11 +76,13 @@ theorem isNoetherianRing_localizationAtNormOne [IsNoetherianRing B] : IsNoetheri
       rw [Subtype.ext this]
   exact IsLocalization.isNoetherianRing M (localizationAtNormOne B σ₀) inferInstance
 
+omit [IsUltrametricDist Ω] in
 theorem le_localizationAtNormOne_and_exists_mul_mem : B ≤ localizationAtNormOne B σ₀ ∧ ∀ f ∈ localizationAtNormOne B σ₀, ∃ b ∈ B, b ≠ 0 ∧ b⁻¹ ∈ localizationAtNormOne B σ₀ ∧ f * b ∈ B := by
   refine ⟨le_localizationAtNormOne, ?_⟩
   rintro _ ⟨p, q, hq, rfl⟩
   exact ⟨q, q.2, coe_ne_zero_of_norm_apply_eq_one σ₀ hq, ⟨1, q, hq, by simp⟩, by rw [div_mul_cancel₀ _ (coe_ne_zero_of_norm_apply_eq_one σ₀ hq)]; exact p.2⟩
 
+omit [IsUltrametricDist Ω] in
 theorem exists_extend_localizationAtNormOne (σ : B →ₐ[k] Ω) (hσ : ∀ q : B, ‖σ₀ q‖ = 1 → σ q ≠ 0) :
     ∃ σ' : localizationAtNormOne B σ₀ →ₐ[k] Ω, ∀ (p q : B) (f : localizationAtNormOne B σ₀), ‖σ₀ q‖ = 1 → (f : Ω) = p / q → σ' f = σ p / σ q := by
   classical

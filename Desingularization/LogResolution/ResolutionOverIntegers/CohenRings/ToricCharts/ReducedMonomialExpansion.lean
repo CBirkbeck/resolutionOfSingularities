@@ -35,7 +35,7 @@ theorem mem_monomialIdeal_of_sum_eq_zero (H : FlatToricBoundaryHypotheses ULiftI
   classical
   have hA := quotientMonomialIdealProperties ULiftInt.{u} Q pz S z FF H
   by_contra hne
-  push_neg at hne
+  push Not at hne
   obtain ⟨q0, hq0, hd0⟩ := hne
   set N := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomialIdeal ULiftInt.{u} Q (LocalizationQuotient z FF) (nonUnitExponents ULiftInt.{u} Q S z)
   let E : Set (Fin r → ℤ) := {x | ∃ q ∈ s, d q ∈ N ∧ ∃ b ∈ nonUnitExponents ULiftInt.{u} Q S z, ∃ c ∈ Q, x = q + b + c}
@@ -91,7 +91,7 @@ theorem exists_reducedExpansion_at_boundary : ∀ f ∈ R, f ≠ 0 → ∃ (s : 
     exact hchi ⟨q, hsQ hq⟩
   obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.1 hmem
   let g : (Fin r → ℤ) → K := fun q => if hq : q ∈ s then (c ⟨q, hq⟩ : K) else 0
-  have hg : ∀ q (hq : q ∈ s), g q = (c ⟨q, hq⟩ : K) := fun q hq => dif_pos hq
+  have hg : ∀ q (hq : q ∈ s), g q = (c ⟨q, hq⟩ : K) := fun q hq => dite_eq_left hq
   have hgR : ∀ q ∈ s, g q ∈ R := fun q hq => by rw [hg q hq]; exact (c _).2
   have hfsum : f = ∑ q ∈ s, unitMonomial e q * g q := by
     calc f = ((⟨f, hfR⟩ : R) : K) := rfl

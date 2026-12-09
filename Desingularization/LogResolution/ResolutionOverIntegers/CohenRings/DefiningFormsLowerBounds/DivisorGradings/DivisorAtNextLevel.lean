@@ -49,10 +49,10 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 theorem existsDivisorAtNextLevel_of_hasOpenRegularLocus (hJ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.HasOpenRegularLocusOfFiniteType Λ) (hSN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ExistsBasicOpenIsSncAt Λ t) (hRsp : RegularSystemOfParametersOpen Λ) :
     ExistsDivisorAtNextLevel Λ p κ red s t φ := by
   intro hB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hB
-  haveI := hB.isDomain
-  haveI := hB.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hB.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hB
+  have := hB.isDomain
+  have := hB.isNoetherianRing_of_frobeniusLiftBase
+  have := hB.charZero
   have hRN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.RegularLocalSubalgebraIsNormal Λ := Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.regularLocalSubalgebra_isIntegrallyClosed Λ
   have hM := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.modelProperties Λ
   have hSG := sliceSncGeneralization_of_regularSystemOfParametersOpen Λ p κ red s t φ hM hRsp

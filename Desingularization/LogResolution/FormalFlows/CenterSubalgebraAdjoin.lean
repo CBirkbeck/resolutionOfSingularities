@@ -8,6 +8,7 @@ namespace FieldRangeComposition
 noncomputable section
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem ne_zero_of_norm_eq_one {z : Ω} (h : ‖z‖ = 1) : z ≠ 0 := fun h0 => by rw [h0, norm_zero] at h; exact zero_ne_one h
 
 theorem exists_eq_div_aeval_of_mem_centerSubalgebraAdjoin {B₀ : Subalgebra k Ω} {L : IntermediateField k Ω} (R : ValuationChart (normValuation Ω) L)

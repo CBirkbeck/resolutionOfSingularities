@@ -10,16 +10,19 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : IdealSheaf k A.K} {V : BirationalSpace k A.K}
   {H a b c : IdealSheaf k A.K} {M e : ℕ} {C : TorusVarietyWithBoundary k B.K B.j} {c₀ c₁ : PresentationChain C C.X}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_monomials_of_dominates (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i T N) {R'' S : Subalgebra k B.K} (h'' : R'' ∈ B.space)
     (hlS : BirationalSubalgebras.IsLocalSubalgebra S) (dS : Dominates S R'') : T ∈ monomials B.boundaryIdeal S := by
   refine Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.MonomialIdeals.monomials_subset_of_le dS.1 ?_ (mem_monomials_of_mem_space L Fm hc h'')
   show pullback B.F.X B.F.π S = spanIn S (pullback B.F.X B.F.π R'')
   rw [L.idls.pull_at B.F.var h'' hlS dS, L.idls.pull_self B.F.var B.F.idl h'']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegularAtCenter_of_mem_tube (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁) {x : A.Point} (hx : x ∈ A.F.tube V) : IsLogRegularAtCenter A.F s x := by
   obtain ⟨y, hyV, hcy⟩ := hx.2.2
   exact ⟨y, ⟨hR.rad.op.1 hyV, hcy⟩, hR.rad.good y hyV⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballSup_pullbackIdeal_le (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) (h4 : RoundTubeProperties k)
     (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁) {σ σ' : IdealSheaf k B.K} (hσ' : B.IsStable σ')
     {u : B.Point} (hu : u ∈ C.tube C.X) (hc : ∀ R, IsCenterOnBlowup C σ u R ↔ IsCenterOnBlowup B.F σ' u R) (hg : IsLogRegularAtCenter C σ u)
@@ -73,6 +76,7 @@ theorem ballSup_pullbackIdeal_le (L : CommutativeAlgebraHypotheses k) (Fm : Fami
     _ = A.idealNorm c w' * (η.v T) ^ e := hnumA.2.2.2.2.1
     _ = A.idealNorm c w₀ * u.v T ^ e := by rw [ec, hT]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem maxDerivNorm_pred_eq_ballSup_one (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) (h4 : RoundTubeProperties k)
     (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁) {σ σ' : IdealSheaf k B.K} (hσ : c₁.IsStableIdeal C.X σ) (hσ' : B.IsStable σ')
     {u : B.Point} (hu : u ∈ C.tube C.X) (hc : ∀ R, IsCenterOnBlowup C σ u R ↔ IsCenterOnBlowup B.F σ' u R) (hg : IsLogRegularAtCenter C σ u) :

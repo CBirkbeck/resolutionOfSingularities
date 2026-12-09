@@ -18,14 +18,16 @@ theorem untiltNorm_zero (ξ : WittVector p O) : untiltNorm V ξ 0 = 0 := by
   apply csInf_le (OrderBot.bddBelow _)
   exact ⟨0, by simp, by simp⟩
 
+omit [FaithfulSMul k K'] in
 theorem isMove_self (S : PolydiscData V F₀ N X' P) (hP : P ∈ untiltTube X'.F X'.F.X) : IsMove (some N) X' P P false := by
   refine ⟨hP, hP, ?_, fun i => ⟨S.vb i, 1, S.tilt i, by simpa using S.tilt i, by simp⟩⟩
   dsimp only
   refine ⟨S.c, S.j, S.j, S.τ, S.τ, S.lift, S.lift, ⟨S.tiltUniformizer, v_tiltUniformizer_lt_one S, fun s => by simp⟩, ?_⟩
-  simp only [Bool.false_eq_true, if_false]
+  simp only [Bool.false_eq_true, ite_false]
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance
   exact Finset.sup_le fun i _ => by simp [untiltNorm_zero]
 
+omit [FaithfulSMul k K'] in
 theorem constantCoeffAlgHom_scaledEmbedding (S : PolydiscData V F₀ N X' P) (g : MvPowerSeries (Fin S.c.n) (WittVector p O)) :
     constantCoeffAlgHom (S.c.n + l) (scaledEmbedding S.c.n l S.ρ g) = constantCoeffAlgHom S.c.n g := by
   have hb := isOpenUnitBallPoint_comp_scaledEmbedding V S.c.n l S.ρ (isOpenUnitBallPoint_constantCoeffAlgHom (p := p) (O := O) V (S.c.n + l))
@@ -37,11 +39,13 @@ theorem constantCoeffAlgHom_scaledEmbedding (S : PolydiscData V F₀ N X' P) (g 
   rw [← hu]
   rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mk_teichmuller_one_eq_mk_constantCoeffAlgHom (ξ : WittVector p O) (n₀ : ℕ) (j : Fin l) :
     Ideal.Quotient.mk (Ideal.span {ξ}) (WittVector.teichmuller p ((1 : Oˣ) : O)) =
       Ideal.Quotient.mk (Ideal.span {ξ}) (constantCoeffAlgHom (n₀ + l) (1 + MvPowerSeries.X (Fin.natAdd n₀ j))) := by
   simp [constantCoeffAlgHom]
 
+omit [FaithfulSMul k K'] in
 theorem isUnit_chartRingToQuotient_of_notMem (hac : MonicPolynomialsHaveRoots V) (hCy : UntiltFieldIsValued V) (S : PolydiscData V F₀ N X' P) (E : K' → LaurentPowerSeries p O S.c.n l)
     (hE : IsLaurentRepresentation S E) (hEv : ExistsEvalAtBallPoint S) (hRaL : S.chartRing ≤ laurentSubalgebra (k := k) S.c X'.v) {𝔭 : Ideal S.chartRing}
     (hc : IsCenter P (localizationAt S.chartRing 𝔭)) (b : S.chartRing) (hb : b ∉ 𝔭) : IsUnit (chartRingToQuotient hac S E hE hEv hRaL b) := by

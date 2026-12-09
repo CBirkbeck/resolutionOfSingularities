@@ -160,11 +160,11 @@ private def extendFam {A B : ℕ → Scheme.{u}} (N : ℕ) (e : ∀ i : ℕ, i �
 
 private theorem extendFam_of_le {A B : ℕ → Scheme.{u}} (N : ℕ)
     (e : ∀ i : ℕ, i ≤ N → (A i ≅ B i)) (x : A (N + 1) ≅ B (N + 1)) {i : ℕ} {hi : i ≤ N + 1}
-    (h : i ≤ N) : extendFam N e x i hi = e i h := dif_pos h
+    (h : i ≤ N) : extendFam N e x i hi = e i h := dite_eq_left h
 
 private theorem extendFam_succ {A B : ℕ → Scheme.{u}} (N : ℕ)
     (e : ∀ i : ℕ, i ≤ N → (A i ≅ B i)) (x : A (N + 1) ≅ B (N + 1)) {hi : N + 1 ≤ N + 1} :
-    extendFam N e x (N + 1) hi = x := dif_neg (Nat.not_succ_le_self N)
+    extendFam N e x (N + 1) hi = x := dite_eq_right (Nat.not_succ_le_self N)
 
 private theorem descend_aux {g : W ⟶ Y} {t₁ t₂ : BlowupSeq W} {s₁ s₂ : BlowupSeq Y} {L : ℕ}
     {γ₁ : ∀ i : ℕ, i ≤ L → (t₁.obj i ⟶ s₁.obj i)}

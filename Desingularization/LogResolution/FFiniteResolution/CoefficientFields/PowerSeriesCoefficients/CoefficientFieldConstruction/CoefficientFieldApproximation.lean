@@ -27,13 +27,13 @@ theorem exists_coefficientField_approx_of_essFiniteType (hc : ThickLocalUniformi
       (letI := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv); ThickLocalUniformization.IsThick p (residueValuation (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)) → ThickLocalUniformization.IsThick p (Desingularization.restrict w l)) ∧
       ∃ (n : ℕ) (u : Fin n → l), ThickLocalUniformization.IsPBasis p u ∧ ∀ i, ((u i : l) : Ω) ∈ L := by
   classical
-  haveI : CharP L p := (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 (Subtype.ext (by simp))
+  have : CharP L p := (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 (Subtype.ext (by simp))
   set σ0 : L →+* Desingularization.LogResolution.Henselization.SpectralValuation.ValuationCompletion w := (toCompletion w).comp (algebraMap L Ω) with hσ0def
   have hσ0 : ∀ x, ‖σ0 x‖₊ = Desingularization.restrict w L x := fun x => nnnorm_toCompletion w (x : Ω)
-  haveI : CharP (Desingularization.LogResolution.Henselization.SpectralValuation.ValuationCompletion w) p := charP_of_injective_ringHom (toCompletion w).injective p
+  have : CharP (Desingularization.LogResolution.Henselization.SpectralValuation.ValuationCompletion w) p := charP_of_injective_ringHom (toCompletion w).injective p
   obtain ⟨ρ', t, jH, ht, O, closeLe, hU⟩ := exists_isResidueLift hS hDv σ0 hσ0 hO
   let h := weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv
-  letI := fieldQuotient h
+  let := fieldQuotient h
   obtain ⟨jO, hjO⟩ := exists_ringHom_factor_toCompletion (H := subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal h) hc jH (fun y δ hδ => by
     obtain ⟨a, -, ha, -⟩ := O.seq y δ hδ
     exact ⟨((a : L) : Ω), ha⟩)
@@ -84,9 +84,9 @@ theorem exists_coefficientField_approx_of_essFiniteType (hc : ThickLocalUniformi
   have hK1 : ∀ (n : ℕ) (x : Fin n → l), AlgebraicIndependent φ.fieldRange x →
       ∃ y : Option (Fin n) → L, AlgebraicIndependent κ y := by
     intro n x hx
-    letI : Algebra κ l := ((algebraMap φ.fieldRange l).comp ι.toRingHom).toAlgebra
-    letI : Algebra κ φ.fieldRange := ι.toRingHom.toAlgebra
-    haveI : IsScalarTower κ φ.fieldRange l := IsScalarTower.of_algebraMap_eq' rfl
+    let : Algebra κ l := ((algebraMap φ.fieldRange l).comp ι.toRingHom).toAlgebra
+    let : Algebra κ φ.fieldRange := ι.toRingHom.toAlgebra
+    have : IsScalarTower κ φ.fieldRange l := IsScalarTower.of_algebraMap_eq' rfl
     have hxκ : AlgebraicIndependent κ x := hx.restrictScalars (K := φ.fieldRange) ι.injective
     choose a ha using fun i => hsurj (x i)
     let ψ : A →ₐ[κ] l := { ψ0 with commutes' := fun a => rfl }
@@ -111,11 +111,11 @@ theorem exists_coefficientField_approx_of_essFiniteType (hc : ThickLocalUniformi
       rw [hz, map_zero]
     exact ⟨_, algebraicIndependent_option_of_mul_mem A (RingHom.ker ψ) a hWA hW0 hWI hI⟩
   have hEssFiniteType : Algebra.EssFiniteType φ.fieldRange l := by
-    letI : Algebra κ l := ((algebraMap φ.fieldRange l).comp ι.toRingHom).toAlgebra
+    let : Algebra κ l := ((algebraMap φ.fieldRange l).comp ι.toRingHom).toAlgebra
     let ψ : A →ₐ[κ] l := { ψ0 with commutes' := fun a => rfl }
-    haveI : Algebra.EssFiniteType κ l := Algebra.EssFiniteType.of_surjective ψ hsurj
-    letI : Algebra κ φ.fieldRange := ι.toRingHom.toAlgebra
-    haveI : IsScalarTower κ φ.fieldRange l := IsScalarTower.of_algebraMap_eq' rfl
+    have : Algebra.EssFiniteType κ l := Algebra.EssFiniteType.of_surjective ψ hsurj
+    let : Algebra κ φ.fieldRange := ι.toRingHom.toAlgebra
+    have : IsScalarTower κ φ.fieldRange l := IsScalarTower.of_algebraMap_eq' rfl
     exact Algebra.EssFiniteType.of_comp κ φ.fieldRange l
   let ψH : (subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal h) →+* l := jO.codRestrict l (fun y => ⟨y, rfl⟩)
   have hψH : Function.Bijective ψH :=

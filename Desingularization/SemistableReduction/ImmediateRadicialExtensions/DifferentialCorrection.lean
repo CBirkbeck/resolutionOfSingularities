@@ -9,6 +9,7 @@ section
 variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K]
   {M : Type*} [AddCommGroup M] [Module K M] [Module k M] [IsScalarTower k K M]
 
+omit [IsScalarTower k K M] in
 theorem derivation_aeval_eq_derivative_smul (δ : Derivation k K M) (F0 : IntermediateField k K) (h0 : ∀ x ∈ F0, δ x = 0)
     (α : K) (p : F0[X]) : δ (aeval α p) = aeval α (derivative p) • δ α := by
   induction p using Polynomial.induction_on' with
@@ -21,6 +22,7 @@ theorem derivation_aeval_eq_derivative_smul (δ : Derivation k K M) (F0 : Interm
       ← Nat.cast_smul_eq_nsmul K, smul_smul, smul_smul]
     congr 1
 
+omit [IsScalarTower k K M] in
 theorem derivation_eq_zero_of_isSeparable (δ : Derivation k K M) {n : ℕ} (τ : Fin n → K)
     (hsep : ∀ g : K, IsSeparable (IntermediateField.adjoin k (Set.range τ)) g)
     (hτ : ∀ i, δ (τ i) = 0) (g : K) : δ g = 0 := by
@@ -100,8 +102,8 @@ theorem map_differentialCorrection_of_le (B C : Subalgebra k K) (hBC : B ≤ C) 
     KaehlerDifferential.map k k B C (differentialCorrection (T := T) B hτB x hx) =
       differentialCorrection (T := T) C (fun j => hBC (hτB j)) (Subalgebra.inclusion hBC x)
         (fun j => hBC (hx j)) := by
-  letI : Algebra B C := (Subalgebra.inclusion hBC).toAlgebra
-  haveI : IsScalarTower k B C := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra B C := (Subalgebra.inclusion hBC).toAlgebra
+  have : IsScalarTower k B C := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [differentialCorrection, differentialCorrection, map_sub, map_sum, KaehlerDifferential.map_D]
   simp only [map_smul, KaehlerDifferential.map_D]
   rfl

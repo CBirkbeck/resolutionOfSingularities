@@ -81,7 +81,7 @@ theorem miracleFlatness_of_localFlatnessCriterion (hLC : LocalFlatnessCriterion.
   have hlow : (n : ℕ∞) ≤ (Ideal.ofList ys).height := by
     rw [Ideal.height_eq_inf_minimalPrimes]
     refine le_iInf₂ fun P hP => ?_
-    haveI : P.IsPrime := hP.1.1
+    have : P.IsPrime := hP.1.1
     have hJP : Ideal.ofList ys ≤ P := hP.1.2
     have h1 := Desingularization.LogResolution.ExistenceOfResolution.ChowGroupRegularSequence.height_add_krullDim_quotient_eq_krullDim.{v} (LogResolution.ExistenceOfResolution.ChowGroupRegularSequence.isWeaklyRegularOfHeightOfListEqLength.{v}) B ⟨P, inferInstance⟩
     have h2 : ringKrullDim (B ⧸ P) ≤ ringKrullDim (B ⧸ Ideal.ofList ys) :=

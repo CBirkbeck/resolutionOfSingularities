@@ -88,7 +88,7 @@ theorem existsSeparablePolynomialAtClosedPoint (p : ℕ) [Fact p.Prime] : Exists
     refine hkill _ (fun j => ?_) _
     have h := hD (Fin.natAdd e i) (Fin.castAdd m j)
     rw [Fin.append_left] at h
-    rw [h, if_neg]
+    rw [h, ite_eq_right]
     intro hij
     have := congrArg Fin.val hij
     simp at this

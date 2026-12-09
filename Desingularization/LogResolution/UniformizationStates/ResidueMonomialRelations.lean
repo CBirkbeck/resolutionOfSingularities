@@ -12,7 +12,7 @@ theorem residueSubfield_mono {S T : Subfield Ω} (h : S ≤ T) : residueSubfield
   rintro _ ⟨x, hx, h1, rfl⟩
   exact ⟨x, h hx, h1, rfl⟩
 
-theorem exists_residue_sum_prod_pow_mul_pow_eq (p : ℕ) {K₀ : Subfield Ω} {j : ℕ} (u : Fin j → Ω) (hu : ∀ i, u i ∈ K₀)
+theorem exists_residue_sum_prod_pow_mul_pow_eq (p : ℕ) {K₀ : Subfield Ω} {j : ℕ} (u : Fin j → Ω) (_ : ∀ i, u i ∈ K₀)
     (hu1 : ∀ i, ‖u i‖ ≤ 1) (hp : 0 < p)
     (hpb1 : ∀ x ∈ K₀, ∃ a : (Fin j → Fin p) → Ω, (∀ I, a I ∈ K₀) ∧
       x = ∑ I, (∏ i, u i ^ (I i : ℕ)) * a I ^ p)
@@ -31,7 +31,7 @@ theorem exists_residue_sum_prod_pow_mul_pow_eq (p : ℕ) {K₀ : Subfield Ω} {j
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hu1 i)
   have ht1 : ∀ I : Fin j → Fin p, ‖(∏ i, u i ^ (I i : ℕ)) * a I ^ p‖ ≤ 1 := fun I => by
     rw [norm_mul, norm_pow]
-    exact mul_le_one₀ (hm1 I) (by positivity) (pow_le_one₀ (norm_nonneg _) (ha1 I))
+    exact (mul_le_of_le_one_left (by positivity) (hm1 I)).trans (pow_le_one₀ (norm_nonneg _) (ha1 I))
   refine ⟨fun I => residue (a I), fun I => residue_mem_residueSubfield (haK I) (ha1 I), ?_⟩
   rw [hxa, residue_sum _ _ fun I _ => ht1 I]
   refine Finset.sum_congr rfl fun I _ => ?_
@@ -42,7 +42,7 @@ theorem exists_residue_sum_prod_pow_mul_pow_eq (p : ℕ) {K₀ : Subfield Ω} {j
   exact Finset.prod_congr rfl fun i _ => residue_pow (hu1 i) _
 
 theorem eq_zero_of_residue_sum_prod_pow_mul_pow_eq_zero (p : ℕ) {K₀ : Subfield Ω} {j : ℕ} (u : Fin j → Ω)
-    (hu1 : ∀ i, ‖u i‖ ≤ 1) (hp : 0 < p)
+    (hu1 : ∀ i, ‖u i‖ ≤ 1) (_ : 0 < p)
     (hpb2 : ∀ a : (Fin j → Fin p) → Ω, (∀ I, a I ∈ K₀) → ∀ J,
       ‖a J‖ ^ p ≤ ‖∑ I, (∏ i, u i ^ (I i : ℕ)) * a I ^ p‖) :
     ∀ c : (Fin j → Fin p) → residueField Ω, (∀ I, c I ∈ residueSubfield K₀) →
@@ -54,7 +54,7 @@ theorem eq_zero_of_residue_sum_prod_pow_mul_pow_eq_zero (p : ℕ) {K₀ : Subfie
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hu1 i)
   have ht1 : ∀ I : Fin j → Fin p, ‖(∏ i, u i ^ (I i : ℕ)) * a I ^ p‖ ≤ 1 := fun I => by
     rw [norm_mul, norm_pow]
-    exact mul_le_one₀ (hm1 I) (by positivity) (pow_le_one₀ (norm_nonneg _) (ha1 I))
+    exact (mul_le_of_le_one_left (by positivity) (hm1 I)).trans (pow_le_one₀ (norm_nonneg _) (ha1 I))
   have hres : residue (∑ I, (∏ i, u i ^ (I i : ℕ)) * a I ^ p) = 0 := by
     rw [residue_sum _ _ fun I _ => ht1 I, ← hsum]
     refine Finset.sum_congr rfl fun I _ => ?_
@@ -68,7 +68,7 @@ theorem eq_zero_of_residue_sum_prod_pow_mul_pow_eq_zero (p : ℕ) {K₀ : Subfie
   have h2 := (hpb2 a haK J).trans_lt hlt
   have h3 : ‖a J‖ < 1 := by
     by_contra h
-    push_neg at h
+    push Not at h
     have := one_le_pow₀ (n := p) h
     linarith
   rw [← hac J]

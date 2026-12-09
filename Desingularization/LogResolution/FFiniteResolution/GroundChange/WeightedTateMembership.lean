@@ -14,8 +14,10 @@ variable {σ : Type} {H : Type u} [NormedCommRing H] [IsUltrametricDist H]
 noncomputable def evalTerm (a : σ → H) (f : MvPowerSeries σ H) (I : σ →₀ ℕ) : H :=
   MvPowerSeries.coeff I f * I.prod fun m e => a m ^ e
 
+omit [IsUltrametricDist H] in
 lemma evalAtRing_eq_tsum (a : σ → H) (f : MvPowerSeries σ H) : evalAtRing a f = ∑' I, evalTerm a f I := rfl
 
+omit [IsUltrametricDist H] in
 lemma norm_pow_le_of_norm_one_le (h1 : ‖(1:H)‖ ≤ 1) (y : H) (n : ℕ) : ‖y ^ n‖ ≤ ‖y‖ ^ n := by
   induction n with
   | zero => simpa using h1
@@ -23,6 +25,7 @@ lemma norm_pow_le_of_norm_one_le (h1 : ‖(1:H)‖ ≤ 1) (y : H) (n : ℕ) : �
     rw [pow_succ, pow_succ]
     exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right ih (norm_nonneg _))
 
+omit [IsUltrametricDist H] in
 lemma norm_prod_le_of_norm_one_le (h1 : ‖(1:H)‖ ≤ 1) {ι : Type*} (s : Finset ι) (g : ι → H) :
     ‖∏ i ∈ s, g i‖ ≤ ∏ i ∈ s, ‖g i‖ := by
   classical
@@ -32,22 +35,27 @@ lemma norm_prod_le_of_norm_one_le (h1 : ‖(1:H)‖ ≤ 1) {ι : Type*} (s : Fin
     rw [Finset.prod_insert ha, Finset.prod_insert ha]
     exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left ih (norm_nonneg _))
 
+omit [IsUltrametricDist H] in
 lemma norm_finsuppProd_pow_le (h1 : ‖(1:H)‖ ≤ 1) (a : σ → H) (I : σ →₀ ℕ) :
     ‖I.prod fun m e => a m ^ e‖ ≤ I.prod fun m e => ‖a m‖ ^ e := by
   unfold Finsupp.prod
   exact (norm_prod_le_of_norm_one_le h1 _ _).trans
     (Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ => norm_pow_le_of_norm_one_le h1 _ _)
 
+omit [IsUltrametricDist H] in
 lemma finsuppProd_pow_add (a : σ → H) (I J : σ →₀ ℕ) :
     ((I + J).prod fun m e => a m ^ e) = (I.prod fun m e => a m ^ e) * (J.prod fun m e => a m ^ e) :=
   Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)
 
+omit [IsUltrametricDist H] in
 lemma evalTerm_add (a : σ → H) (f g : MvPowerSeries σ H) : evalTerm a (f + g) = evalTerm a f + evalTerm a g := by
   funext I; simp only [evalTerm, map_add, add_mul, Pi.add_apply]
 
+omit [IsUltrametricDist H] in
 lemma evalTerm_sub (a : σ → H) (f g : MvPowerSeries σ H) : evalTerm a (f - g) = evalTerm a f - evalTerm a g := by
   funext I; simp only [evalTerm, map_sub, sub_mul, Pi.sub_apply]
 
+omit [IsUltrametricDist H] in
 lemma evalAtRing_one (a : σ → H) : evalAtRing a 1 = 1 := by
   classical
   rw [evalAtRing_eq_tsum, tsum_eq_single 0]
@@ -68,13 +76,15 @@ lemma summable_of_setOf_le_norm_finite {α : Type*} {t : α → H} (h : ∀ δ :
   rw [Filter.eventually_cofinite]
   refine (h δ hδ).subset ?_
   intro I hI
-  simp only [Set.mem_setOf_eq, dist_zero_right, not_lt] at hI ⊢
+  simp only [Set.mem_ofPred_eq, dist_zero_right, not_lt] at hI ⊢
   exact hI
 
+omit [CompleteSpace H] in
 lemma evalAtRing_add (a : σ → H) {f g : MvPowerSeries σ H} (hf : Summable (evalTerm a f))
     (hg : Summable (evalTerm a g)) : evalAtRing a (f + g) = evalAtRing a f + evalAtRing a g := by
   rw [evalAtRing_eq_tsum, evalTerm_add]; exact hf.tsum_add hg
 
+omit [CompleteSpace H] in
 lemma evalAtRing_sub (a : σ → H) {f g : MvPowerSeries σ H} (hf : Summable (evalTerm a f))
     (hg : Summable (evalTerm a g)) : evalAtRing a (f - g) = evalAtRing a f - evalAtRing a g := by
   rw [evalAtRing_eq_tsum, evalTerm_sub]; exact hf.tsum_sub hg
@@ -156,11 +166,13 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 def MemWeightedTate (R ε : ℝ) (f : MvPowerSeries (Fin m ⊕ Fin M1) E) : Prop :=
   ∀ δ : ℝ, 0 < δ → {I | δ ≤ ‖coeff I f‖ * radiusEpsWeight R ε I}.Finite
 
+omit [IsUltrametricDist E] in
 lemma isWeightedRestricted_iff_memWeightedTate (R ε : ℝ) (f : MvPowerSeries (Fin m ⊕ Fin M1) E) : IsWeightedRestricted R ε f ↔ MemWeightedTate R ε f := by
   unfold IsWeightedRestricted MemWeightedTate radiusEpsWeight degreeX degreeY
   simp only [mul_assoc]
   exact Iff.rfl
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedTate.exists_bound {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) {f : MvPowerSeries (Fin m ⊕ Fin M1) E}
     (hf : MemWeightedTate R ε f) : ∃ B : ℝ, 0 < B ∧ ∀ I, ‖coeff I f‖ * radiusEpsWeight R ε I ≤ B := by
   classical
@@ -185,6 +197,7 @@ lemma MemWeightedTate.add {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) {f g : Mv
     exact mul_le_mul_of_nonneg_right (IsUltrametricDist.norm_add_le_max _ _) hW
   exact le_max_iff.1 ((show δ ≤ _ from hI).trans h1)
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedTate.neg {R ε : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : MemWeightedTate R ε f) : MemWeightedTate R ε (-f) := by
   intro δ hδ
   refine (hf δ hδ).subset fun I hI => ?_
@@ -231,6 +244,7 @@ lemma MemWeightedTate.mul {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) {f g : Mv
   · show δ / Bf ≤ b
     rw [div_le_iff₀ hBf]; linarith
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedTate.of_finite {R ε : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (h : {I | coeff I f ≠ 0}.Finite) :
     MemWeightedTate R ε f := by
   intro δ hδ
@@ -240,29 +254,34 @@ lemma MemWeightedTate.of_finite {R ε : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin M
   rw [show coeff I f = 0 from h0, norm_zero, zero_mul] at hI'
   linarith
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedTate.mono {R R' ε ε' : ℝ} (h0R : 0 ≤ R') (hR : R' ≤ R) (h0 : 0 ≤ ε') (hε : ε' ≤ ε)
     {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : MemWeightedTate R ε f) : MemWeightedTate R' ε' f := by
   intro δ hδ
   refine (hf δ hδ).subset fun I hI => ?_
   exact (show δ ≤ _ from hI).trans (mul_le_mul_of_nonneg_left (radiusEpsWeight_mono h0R hR h0 hε I) (norm_nonneg _))
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedTate.zero {R ε : ℝ} : MemWeightedTate R ε (0 : MvPowerSeries (Fin m ⊕ Fin M1) E) :=
   MemWeightedTate.of_finite (by simp)
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedTate.of_C {R ε : ℝ} (c : E) : MemWeightedTate R ε (MvPowerSeries.C c : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine MemWeightedTate.of_finite ((Set.finite_singleton 0).subset fun I hI => ?_)
   by_contra h
-  exact hI (by rw [MvPowerSeries.coeff_C]; exact if_neg h)
+  exact hI (by rw [MvPowerSeries.coeff_C]; exact ite_eq_right h)
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedTate.one {R ε : ℝ} : MemWeightedTate R ε (1 : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   simpa using (MemWeightedTate.of_C (R := R) (ε := ε) (m := m) (M1 := M1) (1 : E))
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedTate.of_X {R ε : ℝ} (i : Fin m ⊕ Fin M1) : MemWeightedTate R ε (MvPowerSeries.X i : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine MemWeightedTate.of_finite ((Set.finite_singleton (Finsupp.single i 1)).subset fun I hI => ?_)
   by_contra h
-  exact hI (by rw [MvPowerSeries.coeff_X]; exact if_neg h)
+  exact hI (by rw [MvPowerSeries.coeff_X]; exact ite_eq_right h)
 
 lemma MemWeightedTate.sum {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) {ι : Type*} (s : Finset ι)
     (f : ι → MvPowerSeries (Fin m ⊕ Fin M1) E) (h : ∀ i ∈ s, MemWeightedTate R ε (f i)) : MemWeightedTate R ε (∑ i ∈ s, f i) := by
@@ -285,7 +304,7 @@ noncomputable def restrictX (I : Fin m ⊕ Fin M1 →₀ ℕ) : Fin m →₀ ℕ
 lemma inlMultiIndex_apply_inl (J : Fin m →₀ ℕ) (l : Fin m) : inlMultiIndex (M1 := M1) J (Sum.inl l) = J l :=
   Finsupp.mapDomain_apply_of_injective Sum.inl_injective _ _
 lemma inlMultiIndex_apply_inr (J : Fin m →₀ ℕ) (r : Fin M1) : inlMultiIndex (M1 := M1) J (Sum.inr r) = 0 :=
-  Finsupp.mapDomain_notin_range _ _ (by simp)
+  Finsupp.mapDomain_of_notMem_range _ _ (by simp)
 lemma restrictX_apply (I : Fin m ⊕ Fin M1 →₀ ℕ) (l : Fin m) : restrictX I l = I (Sum.inl l) := rfl
 lemma restrictX_inlMultiIndex (J : Fin m →₀ ℕ) : restrictX (inlMultiIndex (M1 := M1) J) = J := by
   ext l; rw [restrictX_apply, inlMultiIndex_apply_inl]
@@ -322,7 +341,7 @@ lemma restrictYZero_one : restrictYZero (1 : MvPowerSeries (Fin m ⊕ Fin M1) E)
   by_cases hJ : J = 0
   · subst hJ; simp [inlMultiIndex]
   · have : inlMultiIndex (M1 := M1) J ≠ 0 := fun h => hJ (inlMultiIndex_injective (h.trans (by simp [inlMultiIndex])))
-    rw [if_neg hJ, if_neg this]
+    rw [ite_eq_right hJ, ite_eq_right this]
 
 lemma restrictYZero_X_inl (l : Fin m) : restrictYZero (X (Sum.inl l) : MvPowerSeries (Fin m ⊕ Fin M1) E) = X l := by
   classical
@@ -330,9 +349,9 @@ lemma restrictYZero_X_inl (l : Fin m) : restrictYZero (X (Sum.inl l) : MvPowerSe
   rw [coeff_restrictYZero, MvPowerSeries.coeff_X, MvPowerSeries.coeff_X]
   have hs : inlMultiIndex (M1 := M1) (Finsupp.single l 1) = Finsupp.single (Sum.inl l) 1 := Finsupp.mapDomain_single
   by_cases hJ : J = Finsupp.single l 1
-  · subst hJ; rw [if_pos hs, if_pos rfl]
+  · subst hJ; rw [ite_eq_left hs, ite_eq_left rfl]
   · have : inlMultiIndex (M1 := M1) J ≠ Finsupp.single (Sum.inl l) 1 := fun h => hJ (inlMultiIndex_injective (h.trans hs.symm))
-    rw [if_neg hJ, if_neg this]
+    rw [ite_eq_right hJ, ite_eq_right this]
 
 lemma restrictYZero_mul (f g : MvPowerSeries (Fin m ⊕ Fin M1) E) : restrictYZero (f * g) = restrictYZero f * restrictYZero g := by
   classical
@@ -371,7 +390,7 @@ lemma restrictYZero_ofXSeries (g : MvPowerSeries (Fin m) E) : restrictYZero (ofX
   ext J
   rw [coeff_restrictYZero]
   show (if ∀ r, inlMultiIndex (M1 := M1) J (Sum.inr r) = 0 then coeff (restrictX (inlMultiIndex J)) g else 0) = _
-  rw [if_pos (fun r => inlMultiIndex_apply_inr J r), restrictX_inlMultiIndex]
+  rw [ite_eq_left (fun r => inlMultiIndex_apply_inr J r), restrictX_inlMultiIndex]
 
 lemma finite_coeff_ne_zero_ofXSeries (g : MvPowerSeries (Fin m) E) (h : {J | coeff J g ≠ 0}.Finite) :
     {I | coeff I (ofXSeries (M1 := M1) g) ≠ 0}.Finite := by
@@ -379,9 +398,9 @@ lemma finite_coeff_ne_zero_ofXSeries (g : MvPowerSeries (Fin m) E) (h : {J | coe
   refine (h.image inlMultiIndex).subset fun I hI => ?_
   have hI' : (if ∀ r, I (Sum.inr r) = 0 then coeff (restrictX I) g else 0) ≠ 0 := hI
   by_cases hc : ∀ r, I (Sum.inr r) = 0
-  · rw [if_pos hc] at hI'
+  · rw [ite_eq_left hc] at hI'
     exact ⟨restrictX I, hI', inlMultiIndex_restrictX_of_inr_eq_zero I hc⟩
-  · rw [if_neg hc] at hI'; exact absurd rfl hI'
+  · rw [ite_eq_right hc] at hI'; exact absurd rfl hI'
 
 end
 
@@ -391,6 +410,7 @@ variable {m M1 : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E]
 lemma one_le_radiusEpsWeight_inlMultiIndex {R ε : ℝ} (h1R : 1 ≤ R) (J : Fin m →₀ ℕ) : 1 ≤ radiusEpsWeight R ε (inlMultiIndex (M1 := M1) J) := by
   unfold radiusEpsWeight; rw [degreeY_inlMultiIndex, pow_zero, mul_one]; exact one_le_pow₀ h1R
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_restrictYZero_of_memWeightedTate {R ε : ℝ} (h1R : 1 ≤ R) {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : MemWeightedTate R ε f) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (restrictYZero f) := by
   intro δ hδ
@@ -400,13 +420,14 @@ lemma isRestricted_restrictYZero_of_memWeightedTate {R ε : ℝ} (h1R : 1 ≤ R)
   rw [coeff_restrictYZero] at hJ'
   exact hJ'.trans (le_mul_of_one_le_right (norm_nonneg _) (one_le_radiusEpsWeight_inlMultiIndex h1R J))
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_one {σ : Type} : Desingularization.NonarchimedeanAnalysis.IsRestricted (1 : MvPowerSeries σ E) := by
   classical
   intro δ hδ
   refine (Set.finite_singleton 0).subset fun J hJ => ?_
   have hJ' : δ ≤ ‖coeff J (1 : MvPowerSeries σ E)‖ := hJ
   by_contra h
-  rw [MvPowerSeries.coeff_one, if_neg (by simpa using h), norm_zero] at hJ'
+  rw [MvPowerSeries.coeff_one, ite_eq_right (by simpa using h), norm_zero] at hJ'
   linarith
 
 lemma norm_coeff_X_sub_one_le {σ : Type} (s : σ) (J : σ →₀ ℕ) : ‖coeff J (X s - 1 : MvPowerSeries σ E)‖ ≤ 1 := by
@@ -426,14 +447,16 @@ lemma norm_coeff_mul_le {σ : Type} (f g : MvPowerSeries σ E) {A B : ℝ} (hA :
 noncomputable def truncNormGE {σ : Type} (g : MvPowerSeries σ E) (η : ℝ) : MvPowerSeries σ E := by
   classical exact fun J => if η ≤ ‖coeff J g‖ then coeff J g else 0
 
+omit [IsUltrametricDist E] in
 lemma finite_setOf_coeff_truncNormGE_ne_zero {σ : Type} {g : MvPowerSeries σ E} (hg : Desingularization.NonarchimedeanAnalysis.IsRestricted g) {η : ℝ} (hη : 0 < η) :
     {J | coeff J (truncNormGE g η) ≠ 0}.Finite := by
   classical
   refine (hg η hη).subset fun J hJ => ?_
   have hJ' : (if η ≤ ‖coeff J g‖ then coeff J g else 0) ≠ 0 := hJ
   by_contra h
-  exact hJ' (if_neg h)
+  exact hJ' (ite_eq_right h)
 
+omit [IsUltrametricDist E] in
 lemma norm_coeff_sub_truncNormGE_le {σ : Type} (g : MvPowerSeries σ E) {η : ℝ} (hη : 0 ≤ η) (J : σ →₀ ℕ) :
     ‖coeff J (g - truncNormGE g η)‖ ≤ η := by
   classical
@@ -445,6 +468,7 @@ lemma norm_coeff_sub_truncNormGE_le {σ : Type} (g : MvPowerSeries σ E) {η : �
 
 variable {H : Type u} [NormedCommRing H] [IsUltrametricDist H]
 
+omit [IsUltrametricDist E] in
 lemma norm_evalTerm_map_le (h1 : ‖(1:H)‖ ≤ 1) (T₁ : E →+* H) (hT : ∀ y, ‖T₁ y‖ ≤ ‖y‖) (z : Fin m ⊕ Fin M1 → H)
     {R ε : ℝ} (hX : ∀ l, ‖z (Sum.inl l)‖ ≤ R) (hY : ∀ r, ‖z (Sum.inr r)‖ ≤ ε)
     (G : MvPowerSeries (Fin m ⊕ Fin M1) E) (I : Fin m ⊕ Fin M1 →₀ ℕ) :
@@ -455,12 +479,14 @@ lemma norm_evalTerm_map_le (h1 : ‖(1:H)‖ ≤ 1) (T₁ : E →+* H) (hT : ∀
 
 variable [CompleteSpace H]
 
+omit [IsUltrametricDist E] in
 lemma summable_evalTerm_map_of_memWeightedTate (h1 : ‖(1:H)‖ ≤ 1) (T₁ : E →+* H) (hT : ∀ y, ‖T₁ y‖ ≤ ‖y‖) (z : Fin m ⊕ Fin M1 → H)
     {R ε : ℝ} (hX : ∀ l, ‖z (Sum.inl l)‖ ≤ R) (hY : ∀ r, ‖z (Sum.inr r)‖ ≤ ε)
     {G : MvPowerSeries (Fin m ⊕ Fin M1) E} (hG : MemWeightedTate R ε G) : Summable (evalTerm z (MvPowerSeries.map T₁ G)) :=
   summable_of_setOf_le_norm_finite fun δ hδ => (hG δ hδ).subset fun I hI =>
     (show δ ≤ ‖evalTerm z (MvPowerSeries.map T₁ G) I‖ from hI).trans (norm_evalTerm_map_le h1 T₁ hT z hX hY G I)
 
+omit [IsUltrametricDist E] in
 lemma summable_evalTerm_map_of_isRestricted {σ : Type} (T : E →+* H) (h1 : ‖(1:H)‖ ≤ 1) (hT : ∀ y, ‖T y‖ ≤ ‖y‖) (x : σ → H)
     (hx : ∀ l, ‖x l‖ ≤ 1) {g : MvPowerSeries σ E} (hg : Desingularization.NonarchimedeanAnalysis.IsRestricted g) :
     Summable (evalTerm x (MvPowerSeries.map T g)) := by
@@ -480,6 +506,7 @@ end
 section
 variable {p : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E] {κ : Type u} [Field κ]
 
+omit [IsUltrametricDist E] in
 lemma memWeightedTate_frameCoordInl {m M1 : ℕ} {R ε : ℝ} (l : Fin m) : MemWeightedTate R ε (frameCoordInl (E := E) (M1 := M1) l) := by
   unfold frameCoordInl; split_ifs
   · exact MemWeightedTate.one

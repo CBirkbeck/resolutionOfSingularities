@@ -49,6 +49,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [IsAlgClosed P] [NormedField Q]
   [IsUltrametricDist Q] {ι : P →+* Q}
 
+omit [IsUltrametricDist P] [IsAlgClosed P] [IsUltrametricDist Q] in
 lemma norm_eq_one_of_isGaussPoint {T : Q} (hT : IsGaussPoint ι T) : ‖T‖ = 1 := by
   simpa using hT 0 (by simp)
 
@@ -78,6 +79,7 @@ lemma gaussNorm_le_norm_eval₂_mul (hι : ∀ x, ‖ι x‖ = ‖x‖) {T : Q} 
 
 variable [CompleteSpace Q]
 
+omit [IsUltrametricDist P] [CompleteSpace Q] in
 lemma inv_eval₂_mem_polynomialClosure (hι : ∀ x, ‖ι x‖ = ‖x‖) {t : Q} (H : P[X])
     (hr : ∀ z ∈ H.roots, ‖t‖ < ‖z‖) : (H.eval₂ ι t)⁻¹ ∈ polynomialClosure ι t := by
   have e := congrArg (fun W : P[X] => W.eval₂ ι t) (eq_C_leadingCoeff_mul_prod_roots H)

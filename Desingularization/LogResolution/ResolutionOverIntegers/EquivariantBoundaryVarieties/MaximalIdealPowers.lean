@@ -20,7 +20,7 @@ theorem exists_not_mem_maximal_pow_mul_mem_span {k K : Type*} [CommRing k] [IsDo
   obtain ⟨s, φ, φinj, φfin⟩ := exists_noetherNormalization_specialFiber hϖ hϖA hJ
   set J := Ideal.span {algebraMap k A ϖ}
   let P := MvPolynomial (Fin s) k
-  letI : Algebra P A := φ.toRingHom.toAlgebra
+  let : Algebra P A := φ.toRingHom.toAlgebra
   have : IsScalarTower k P A := IsScalarTower.of_algebraMap_eq (fun c => (φ.commutes c).symm)
   have : Algebra.FiniteType P A := Algebra.FiniteType.of_restrictScalars_finiteType k P A
   have hfinJ : Module.Finite P (A ⧸ J) := RingHom.finite_algebraMap.1 φfin
@@ -38,7 +38,7 @@ theorem exists_not_mem_maximal_pow_mul_mem_span {k K : Type*} [CommRing k] [IsDo
     infer_instance
   have hZM := Algebra.ZariskisMainProperty.of_finiteType_of_weaklyQuasiFiniteAt (R := P) m
   obtain ⟨r, hrm, hri, hrx⟩ := Algebra.zariskisMainProperty_iff.1 hZM
-  letI : Algebra P K := ((algebraMap A K).comp (algebraMap P A)).toAlgebra
+  let : Algebra P K := ((algebraMap A K).comp (algebraMap P A)).toAlgebra
   have : IsScalarTower P A K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have : FaithfulSMul P K :=
     (faithfulSMul_iff_algebraMap_injective P K).2 (Subtype.val_injective.comp φinj)

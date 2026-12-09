@@ -19,7 +19,7 @@ theorem monomial_single {r : ℕ} (x : Fin r → K) (i : Fin r) : monomial x (Pi
   unfold monomial
   rw [Finset.prod_eq_single i]
   · simp
-  · intro j _ hj; simp [Pi.single_apply, hj]
+  · intro j _ hj; simp [hj]
   · intro h; exact absurd (Finset.mem_univ i) h
 
 theorem monomial_eq_mul_monomial_sub {r : ℕ} (x : Fin r → K) {a b : Fin r → ℕ} (h : a ≤ b) :
@@ -35,7 +35,7 @@ theorem monomial_mem_boundaryStratumIdeal {R : Subalgebra k K} {r : ℕ} {x : Fi
   have hle : Pi.single i 1 ≤ b := by
     intro j; by_cases hj : j = i
     · subst hj; simp; omega
-    · simp [Pi.single_apply, hj]
+    · simp [hj]
   rw [monomial_eq_mul_monomial_sub x hle, monomial_single]
   exact mul_comm (x i) _ ▸ mul_mem_spanIn (monomial_mem_of_forall_mem hx _) (subset_spanIn R _ ⟨i, hi, rfl⟩)
 

@@ -135,7 +135,7 @@ theorem isNormalAffineChart_away_and_spec_away_eq {A : Subalgebra k K} {f : K} (
 theorem away_isLocalization {A : Subalgebra k K} {f : K} (hf : f ∈ A) (h0 : f ≠ 0) :
     letI := (Subalgebra.inclusion (le_away A f)).toRingHom.toAlgebra
     IsLocalization.Away (⟨f, hf⟩ : A) (away A f) := by
-  letI := (Subalgebra.inclusion (le_away A f)).toRingHom.toAlgebra
+  let := (Subalgebra.inclusion (le_away A f)).toRingHom.toAlgebra
   have hinv : f⁻¹ ∈ away A f := inv_mem_away A f
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨_, n, rfl⟩

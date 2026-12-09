@@ -100,12 +100,12 @@ theorem exists_toricAdicChart_of_adicComplete_lift {Λ K : Type u} [CommRing Λ]
   have hψt : ψ t = fInCompletion := by rw [ht, hψmk, hFα]
   have : IsNoetherianRing S := T0.noeth
   have hjac : Ideal.span {t} ≤ Ideal.jacobson ⊥ := by
-    rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.mem_jacobson_bot]
+    rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.jacobson_bot, Ring.mem_jacobson_iff]
     intro yq
     obtain ⟨y', rfl⟩ := Ideal.Quotient.mk_surjective yq
-    have hj := IsAdicComplete.le_jacobson_bot (I := Ideal.span {(p : S), T0.χ (Multiplicative.ofAdd ⟨α, hα⟩)})
+    have hj := IsAdicComplete.le_jacobson (I := Ideal.span {(p : S), T0.χ (Multiplicative.ofAdd ⟨α, hα⟩)})
       (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
-    rw [Ideal.mem_jacobson_bot] at hj
+    rw [Ring.mem_jacobson_iff] at hj
     have := (hj y').map (Ideal.Quotient.mk (Ideal.span {T.boundaryEquation}))
     simpa [map_add, map_mul, map_one] using this
   have : IsHausdorff (Ideal.span {t}) (S ⧸ Ideal.span {T.boundaryEquation}) := IsHausdorff.of_le_jacobson _ _ (by
@@ -116,7 +116,7 @@ theorem exists_toricAdicChart_of_adicComplete_lift {Λ K : Type u} [CommRing Λ]
     · obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective m
       have hm' : F s ∈ dd := by
         rw [hψmk] at hm
-        first | rwa [hψt] at hm | rwa [hFα] at hm | exact hm
+        first | rwa [hFα] at hm
       have h0 : φ0 s = 0 := by rw [← hFs s]; exact Ideal.Quotient.eq_zero_iff_mem.mpr hm'
       have h2 := hψker (hφ0z s h0)
       have hle : (Ideal.span {(p : S), T0.χ (Multiplicative.ofAdd ⟨α, hα⟩)}).map

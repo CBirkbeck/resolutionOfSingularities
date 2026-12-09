@@ -7,14 +7,17 @@ section
 variable {Λ : Type u} [CommRing Λ] {L L' : Type u} [Field L] [Algebra Λ L] [FaithfulSMul Λ L] [Field L'] [Algebra Λ L'] [FaithfulSMul Λ L']
   (η : Subalgebra Λ L) (ρ : η →ₐ[Λ] L')
 
+omit [FaithfulSMul Λ L] in
 theorem isUnitIn_neg {R : Subalgebra Λ L} {z : L} (h : IsUnitIn R z) : IsUnitIn R (-z) :=
   ⟨neg_mem h.1, neg_ne_zero.2 h.2.1, by rw [inv_neg]; exact neg_mem h.2.2⟩
 
 def composite (O : Subalgebra Λ L') : Subalgebra Λ L := (O.comap ρ).map η.val
 
+omit [FaithfulSMul Λ L] [FaithfulSMul Λ L'] in
 theorem mem_composite {O : Subalgebra Λ L'} {z : L} : z ∈ composite η ρ O ↔ ∃ x : η, ρ x ∈ O ∧ (x : L) = z := by
   simp [composite, Subalgebra.mem_map, Subalgebra.mem_comap]
 
+omit [FaithfulSMul Λ L] [FaithfulSMul Λ L'] in
 theorem isUnitIn_composite (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {O : Subalgebra Λ L'} {x : η}
     (h : IsUnitIn O (ρ x)) : IsUnitIn (composite η ρ O) (x : L) := by
   have hxu : IsUnitIn η (x : L) := by
@@ -25,6 +28,7 @@ theorem isUnitIn_composite (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : 
   refine ⟨(mem_composite η ρ).2 ⟨x, h.1, rfl⟩, hxu.2.1, (mem_composite η ρ).2 ⟨y, ?_, rfl⟩⟩
   rw [eq_inv_of_mul_eq_one_right hρ]; exact h.2.2
 
+omit [FaithfulSMul Λ L] [FaithfulSMul Λ L'] in
 theorem isLocalSubalgebra_composite_of_isValuationSubalgebra (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {O : Subalgebra Λ L'} (hO : IsValuationSubalgebra O) :
     IsLocalSubalgebra (composite η ρ O) := by
   intro z hz
@@ -39,6 +43,7 @@ end
 section
 variable {Λ : Type u} [CommRing Λ] {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_finite_subset_isUnitIn_of_isNoetherianRing {A : Subalgebra Λ K} {T : Set K} (hN : IsNoetherianRing A) (hT : T ⊆ A) :
     ∃ T' ⊆ T, T'.Finite ∧ ∀ R ∈ spec A, (∃ f ∈ T, IsUnitIn R f) → ∃ f ∈ T', IsUnitIn R f := by
   obtain ⟨T', hT', hfin, he⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.exists_finite_subset_spanIn_eq hN hT

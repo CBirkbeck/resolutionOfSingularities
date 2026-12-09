@@ -11,7 +11,7 @@ def unitBall (η : Desingularization.LogRegularModels.SeminormPoint k K) (hR : �
   mul_mem' {x y} hx hy := by
     simp only [Set.mem_ofPred_eq] at *
     rw [η.mul x (by rw [hR]; trivial) y (by rw [hR]; trivial)]
-    exact mul_le_one₀ hx (η.nonneg _) hy
+    exact (mul_le_of_le_one_left (η.nonneg _) hx).trans hy
   one_mem' := by simp only [Set.mem_ofPred_eq]; rw [η.one]
   add_mem' {x y} hx hy := (η.add x (by rw [hR]; trivial) y (by rw [hR]; trivial)).trans (max_le hx hy)
   zero_mem' := by simp only [Set.mem_ofPred_eq]; rw [toFun_zero]; exact zero_le_one
@@ -91,7 +91,6 @@ theorem subst_groupInverseSubst_self (p : LocalPresentation k K) (i : Fin p.N) :
       have hC : algebraMap K (MvPowerSeries (Fin p.N) K) p.T = C p.T := by
         rw [MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
       rw [← hud]
-      try rw [hC]
       linear_combination (-1 : MvPowerSeries (Fin p.N) K) * hu + u⁻¹ * e2
     have hsuinv : subst (groupInverseSubst p) u⁻¹ = u := by
       have h1 : subst (groupInverseSubst p) u * subst (groupInverseSubst p) u⁻¹ = 1 := by

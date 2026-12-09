@@ -11,11 +11,11 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p] {j : ℕ} {
 
 theorem genericConjugateToOrigin_of_isDeckSet (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (β : Fin j → G.O) (hH : Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousPolydisc k p G β) (ρ : ℝ)
     (Δ : Set (Fin j → G.O)) (hρ : ρ < 1) (hΔ : IsDeckSet G β ρ Δ) : GenericConjugateToOrigin k p G β Δ := by
-  haveI := charP_of_algebra k P p
-  haveI := hH.big.ac
-  haveI := completeSpace_of_isLargeValuedField hH.big
+  have := charP_of_algebra k P p
+  have := hH.big.ac
+  have := completeSpace_of_isLargeValuedField hH.big
   obtain ⟨Q, iQ1, iQ2, iQ3, ξ, g, τ, hQ, hξ, hτ0, hC⟩ := hH.gen
-  haveI : CompleteSpace Q := completeSpace_of_sphericallyComplete hQ.sph
+  have : CompleteSpace Q := completeSpace_of_sphericallyComplete hQ.sph
   refine ⟨Q, iQ1, iQ2, iQ3, ξ, g, τ, hQ, hξ, hτ0, hC.1, hC.2.1, hC.2.2.1, ?_, ?_⟩
   · by_cases hρ0 : 0 ≤ ρ
     swap

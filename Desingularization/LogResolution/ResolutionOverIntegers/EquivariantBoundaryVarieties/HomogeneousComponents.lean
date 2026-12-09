@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Direct
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} (G : TorusGrading k K j)
 
+omit [FaithfulSMul k K] in
 theorem mem_normalization_iff {A : Subalgebra k K} {x : K} : x ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A ↔ IsIntegral A x := by
   refine ⟨fun hx => ?_, fun hx => Algebra.subset_adjoin hx⟩
   induction hx using Algebra.adjoin_induction with
@@ -14,6 +15,7 @@ theorem mem_normalization_iff {A : Subalgebra k K} {x : K} : x ∈ Desingulariza
   | mul x y _ _ a b => exact a.mul b
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem pow_apply_nsmul_of_forall_toLex_le (r : HomogeneousDirectSum G) (L : Fin j → ℤ) (hL : ∀ a ∈ r.support, toLex a ≤ toLex L) :
     ∀ n : ℕ, (∀ a ∈ (r ^ n).support, toLex a ≤ toLex (n • L)) ∧
       (((r ^ n) (n • L) : G.pc (n • L)) : K) = ((r L : G.pc L) : K) ^ n := by
@@ -44,7 +46,7 @@ theorem pow_apply_nsmul_of_forall_toLex_le (r : HomogeneousDirectSum G) (L : Fin
       obtain ⟨j', hj, hj0⟩ := Finset.exists_ne_zero_of_sum_ne_zero hi0
       have hij : i + j' = a := by
         by_contra hc
-        exact hj0 (if_neg hc)
+        exact hj0 (ite_eq_right hc)
       rw [← hij, succ_nsmul, toLex_add, toLex_add]
       exact add_le_add (ih1 i hi) (hL j' hj)
     · rw [hmul, succ_nsmul, pow_succ]
@@ -52,9 +54,9 @@ theorem pow_apply_nsmul_of_forall_toLex_le (r : HomogeneousDirectSum G) (L : Fin
       rw [Finset.sum_eq_single (n • L)]
       · dsimp only
         rw [Finset.sum_eq_single L]
-        · rw [if_pos rfl, ih2]
+        · rw [ite_eq_left rfl, ih2]
         · intro b hb hbL
-          rw [if_neg]
+          rw [ite_eq_right]
           intro e
           have hb' : toLex b < toLex L := lt_of_le_of_ne (hL b hb) fun e' => hbL (toLex.injective e')
           have := add_lt_add_of_le_of_lt (le_refl (toLex (n • L))) hb'
@@ -66,7 +68,7 @@ theorem pow_apply_nsmul_of_forall_toLex_le (r : HomogeneousDirectSum G) (L : Fin
       · intro i hi hin
         refine Finset.sum_eq_zero fun b hb => ?_
         dsimp only
-        rw [if_neg]
+        rw [ite_eq_right]
         intro e
         have hi' : toLex i < toLex (n • L) := lt_of_le_of_ne (ih1 i hi) fun e' => hin (toLex.injective e')
         have := add_lt_add_of_lt_of_le hi' (hL b hb)
@@ -76,6 +78,7 @@ theorem pow_apply_nsmul_of_forall_toLex_le (r : HomogeneousDirectSum G) (L : Fin
         rw [DFinsupp.notMem_support_iff.1 hn]
         simp
 
+omit [FaithfulSMul k K] in
 theorem pow_mul_apply_nsmul_add {m : Fin j → ℤ} (H : G.pc m) (z : HomogeneousDirectSum G) (b : Fin j → ℤ) :
     ∀ n : ℕ, ((((of (fun l => G.pc l) m H) ^ n * z) (n • m + b) : G.pc (n • m + b)) : K) =
       (H : K) ^ n * ((z b : G.pc b) : K) := by
@@ -91,6 +94,7 @@ theorem pow_mul_apply_nsmul_add {m : Fin j → ℤ} (H : G.pc m) (z : Homogeneou
         (m + (n • m + b)) : G.pc (m + (n • m + b))) by rw [e]]
     rw [DirectSum.coe_of_mul_apply_add, ih, pow_succ', mul_assoc]
 
+omit [FaithfulSMul k K] in
 theorem component_mem_of_isHomogeneous {A : Subalgebra k K} (hA : G.IsHomogeneous A) (r : HomogeneousDirectSum G) (hr : coeRingHom G r ∈ A) (a : Fin j → ℤ) :
     ((r a : G.pc a) : K) ∈ A := by
   classical
@@ -110,6 +114,7 @@ theorem component_mem_of_isHomogeneous {A : Subalgebra k K} (hA : G.IsHomogeneou
   · rw [DirectSum.of_eq_of_ne l a _ (Ne.symm hl)]
     exact A.zero_mem
 
+omit [FaithfulSMul k K] in
 theorem coeRingHom_apply_eq_sum (r : HomogeneousDirectSum G) [∀ (i : Fin j → ℤ) (x : G.pc i), Decidable (x ≠ 0)] :
     coeRingHom G r = ∑ a ∈ r.support, ((r a : G.pc a) : K) := by
   conv_lhs => rw [← DirectSum.sum_support_of r]

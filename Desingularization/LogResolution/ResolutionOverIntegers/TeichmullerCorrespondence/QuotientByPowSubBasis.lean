@@ -36,11 +36,11 @@ theorem prodPow_componentDiv_add_single (t : Fin n → R) (d : Fin n →₀ ℕ)
     intro j
     by_cases hj : j = i
     · subst hj
-      rw [Finsupp.add_apply, Finsupp.single_eq_same, Nat.add_div_right _ (NeZero.pos q), pow_succ, if_pos rfl,
+      rw [Finsupp.add_apply, Finsupp.single_eq_same, Nat.add_div_right _ (NeZero.pos q), pow_succ, ite_eq_left rfl,
         mul_comm]
-    · rw [Finsupp.add_apply, Finsupp.single_eq_of_ne hj, add_zero, if_neg hj, one_mul]
+    · rw [Finsupp.add_apply, Finsupp.single_eq_of_ne hj, add_zero, ite_eq_right hj, one_mul]
   simp_rw [h]
-  rw [Finset.prod_mul_distrib, Finset.prod_ite_eq' Finset.univ i, if_pos (Finset.mem_univ _)]
+  rw [Finset.prod_mul_distrib, Finset.prod_ite_eq' Finset.univ i, ite_eq_left (Finset.mem_univ _)]
 
 theorem componentMod_add_single (d : Fin n →₀ ℕ) (i : Fin n) : componentMod q (d + Finsupp.single i q) = componentMod q d := by
   funext j
@@ -54,7 +54,7 @@ theorem reduceCoords_mul_X_pow (t : Fin n → R) (i : Fin n) (f : MvPolynomial (
     reduceCoords q t (f * X i ^ q) = t i • reduceCoords q t f := by
   induction f using MvPolynomial.induction_on' with
   | monomial d a =>
-    rw [X_pow_eq_monomial, monomial_mul, mul_one, reduceCoords_monomial, reduceCoords_monomial, prodPow_componentDiv_add_single, componentMod_add_single,
+    rw [X_pow_eq_monomial, monomial_mul_monomial, mul_one, reduceCoords_monomial, reduceCoords_monomial, prodPow_componentDiv_add_single, componentMod_add_single,
       smul_comm (t i) a, mul_smul]
   | add f g hf hg => rw [add_mul, map_add, map_add, hf, hg, smul_add]
 
@@ -76,10 +76,12 @@ variable (q) in
 noncomputable abbrev quotientMk (t : Fin n → R) : MvPolynomial (Fin n) R →ₐ[R] MvPolynomial (Fin n) R ⧸ idealXPowSub q t :=
   Ideal.Quotient.mkₐ R (idealXPowSub q t)
 
+omit [NeZero q] in
 theorem quotientMk_X_pow (t : Fin n → R) (i : Fin n) : quotientMk q t (X i ^ q) = algebraMap R _ (t i) := by
   rw [← (quotientMk q t).commutes, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq]
   exact Ideal.subset_span ⟨i, rfl⟩
 
+omit [NeZero q] in
 theorem quotientMk_prodXPow (t : Fin n → R) (e : Fin n → ℕ) :
     quotientMk q t (prodXPow e) = prodPow t (fun i => e i / q) • quotientMk q t (prodXPow (fun i => e i % q)) := by
   have h : (prodXPow e : MvPolynomial (Fin n) R) = ∏ i, (X i ^ (e i % q) * (X i ^ q) ^ (e i / q)) := by
@@ -90,7 +92,7 @@ theorem quotientMk_prodXPow (t : Fin n → R) (e : Fin n → ℕ) :
   have hk : ∀ i k, quotientMk q t ((X i ^ q) ^ k) = algebraMap R _ (t i) ^ k := fun i k => by rw [map_pow, quotientMk_X_pow]
   simp_rw [map_mul, hk]
   rw [Finset.prod_mul_distrib, mul_comm, prodPow, map_prod, prodXPow, map_prod]
-  try simp only [map_pow]
+  simp only [map_pow]
 
 theorem quotientMk_eq_sum (t : Fin n → R) (f : MvPolynomial (Fin n) R) :
     quotientMk q t f = ∑ e : Fin n → Fin q, reduceCoords q t f e • quotientMk q t (prodXPow (fun i => (e i : ℕ))) := by
@@ -100,7 +102,7 @@ theorem quotientMk_eq_sum (t : Fin n → R) (f : MvPolynomial (Fin n) R) :
     conv_lhs => rw [monomial_eq_C_mul_prodXPow, ← smul_eq_C_mul, map_smul, quotientMk_prodXPow]
     rw [smul_smul]
     simp only [Pi.smul_apply, smul_eq_mul, Pi.single_apply, mul_ite, mul_one, mul_zero, ite_smul, zero_smul]
-    rw [Finset.sum_ite_eq' Finset.univ (componentMod q d), if_pos (Finset.mem_univ _)]
+    rw [Finset.sum_ite_eq' Finset.univ (componentMod q d), ite_eq_left (Finset.mem_univ _)]
     rfl
   | add f g hf hg => rw [map_add, hf, hg, map_add, ← Finset.sum_add_distrib]; simp_rw [Pi.add_apply, add_smul]
 
@@ -202,11 +204,13 @@ noncomputable def liftEvalOfPowEq (t θ : Fin n → R) (hθ : ∀ i, θ i ^ q = 
       simp [RingHom.mem_ker, hθ]
     exact RingHom.mem_ker.1 (hle ha))
 
+omit [NeZero q] in
 theorem liftEvalOfPowEq_quotientMk (t θ : Fin n → R) (hθ : ∀ i, θ i ^ q = t i) (g : MvPolynomial (Fin n) R) :
     liftEvalOfPowEq t θ hθ (quotientMk q t g) = aeval θ g := by
   rw [liftEvalOfPowEq, Ideal.Quotient.liftₐ_apply, Ideal.Quotient.mkₐ_eq_mk]
   exact Ideal.Quotient.lift_mk _ _ _
 
+omit [NeZero q] in
 theorem pow_apply_quotientMk_X_and_apply_eq_aeval (t : Fin n → R) (ψ : (MvPolynomial (Fin n) R ⧸ idealXPowSub q t) →ₐ[R] R) :
     (∀ i, ψ (quotientMk q t (X i)) ^ q = t i) ∧ ∀ g, ψ (quotientMk q t g) = aeval (fun i => ψ (quotientMk q t (X i))) g := by
   refine ⟨fun i => ?_, fun g => ?_⟩

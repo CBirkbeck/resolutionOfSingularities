@@ -37,12 +37,14 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_divXOfFirstVar_le {m : Fin j} {g : MvPowerSeries (Fin j) P} {c : ℝ} (hc : 0 ≤ c)
     (hg : ∀ I, ‖coeff I g‖ ≤ c) (J : Fin j →₀ ℕ) : ‖coeff J (divXOfFirstVar m g)‖ ≤ c := by
   rw [coeff_divXOfFirstVar]; split_ifs
   · exact hg _
   · simpa using hc
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_divXOfFirstVar_lt_one {m : Fin j} {g : MvPowerSeries (Fin j) P}
     (hg : ∀ I, ‖coeff I g‖ < 1) (J : Fin j →₀ ℕ) : ‖coeff J (divXOfFirstVar m g)‖ < 1 := by
   rw [coeff_divXOfFirstVar]; split_ifs
@@ -56,7 +58,7 @@ lemma norm_coeff_mul_le_one_of_constantCoeff_eq_zero {u s : PowerSeries P} (hu0 
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hi
   rcases Nat.eq_zero_or_pos i.1 with h | h
   · rw [h, PowerSeries.coeff_zero_eq_constantCoeff_apply, hu0]; simp
-  · rw [norm_mul]; exact mul_le_one₀ (hu _) (norm_nonneg _) (hs _ (by omega))
+  · rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hu _)).trans (hs _ (by omega))
 
 lemma norm_coeff_mul_lt_one_of_constantCoeff_eq_zero {u s : PowerSeries P} (hu0 : PowerSeries.constantCoeff u = 0) (hu : HasIntegralCoeffs u)
     {n : ℕ} (hs : ∀ b, b < n → ‖PowerSeries.coeff b s‖ < 1) : ‖PowerSeries.coeff n (u * s)‖ < 1 := by

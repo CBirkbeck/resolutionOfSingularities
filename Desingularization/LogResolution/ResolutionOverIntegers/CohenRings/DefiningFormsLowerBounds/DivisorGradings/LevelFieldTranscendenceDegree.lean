@@ -19,6 +19,7 @@ universe u
 
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} {S : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.EmbeddedPointData Λ p e t}
 
+@[instance_reducible]
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueDescent.algebraBaseLevel (XT : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BlowupTorsorTower S) (i : ℕ) : Algebra (XT.KT 0) (XT.KT i) :=
   ((XT.toLevelField i).toRingHom.comp XT.base.symm.toRingEquiv.toRingHom).toAlgebra
 
@@ -36,19 +37,19 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueDescent.trdeg_levelField_eq (XT : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BlowupTorsorTower S) : ∀ i : ℕ, @Algebra.trdeg (XT.KT 0) (XT.KT i) _ _ (algebraBaseLevel XT i) = i
   | 0 => by
-    letI := algebraBaseLevel XT 0
-    haveI : Algebra.IsAlgebraic (XT.KT 0) (XT.KT 0) := ⟨fun z => by
+    let := algebraBaseLevel XT 0
+    have : Algebra.IsAlgebraic (XT.KT 0) (XT.KT 0) := ⟨fun z => by
       have : z = algebraMap (XT.KT 0) (XT.KT 0) z := by
         rw [algebraMap_algebraBaseLevel_apply]; show z = XT.base (XT.base.symm z); simp
       rw [this]; exact isAlgebraic_algebraMap z⟩
     rw [trdeg_eq_zero]; simp
   | i + 1 => by
-    letI := algebraBaseLevel XT i
-    letI := algebraBaseLevel XT (i + 1)
-    haveI : IsScalarTower (XT.KT 0) (XT.KT i) (XT.KT (i + 1)) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    haveI : FaithfulSMul (XT.KT i) (XT.KT (i + 1)) :=
+    let := algebraBaseLevel XT i
+    let := algebraBaseLevel XT (i + 1)
+    have : IsScalarTower (XT.KT 0) (XT.KT i) (XT.KT (i + 1)) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    have : FaithfulSMul (XT.KT i) (XT.KT (i + 1)) :=
       (faithfulSMul_iff_algebraMap_injective _ _).2 (algebraMap (XT.KT i) (XT.KT (i + 1))).injective
-    haveI : FaithfulSMul (XT.KT 0) (XT.KT i) :=
+    have : FaithfulSMul (XT.KT 0) (XT.KT i) :=
       (faithfulSMul_iff_algebraMap_injective _ _).2 (algebraMap (XT.KT 0) (XT.KT i)).injective
     have h1 := trdeg_add_eq (XT.KT 0) (XT.KT i) (A := XT.KT (i + 1))
     rw [trdeg_eq_one_of_adjoin_transcendental_eq_top (XT.isRadiusTorsorFrame i).1 (XT.isRadiusTorsorFrame i).2.1, trdeg_levelField_eq XT i] at h1
@@ -74,8 +75,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact eq_top_iff.2 fun z _ => hle trivial
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueDescent.algebraicIndependent_torusCoordinates (XT : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BlowupTorsorTower S) (i : ℕ) : @AlgebraicIndependent (Fin i) (XT.KT 0) (XT.KT i) (XT.torusCoordinates i) _ _ (algebraBaseLevel XT i) := by
-  letI := algebraBaseLevel XT i
-  haveI : FaithfulSMul (XT.KT 0) (XT.KT i) :=
+  let := algebraBaseLevel XT i
+  have : FaithfulSMul (XT.KT 0) (XT.KT i) :=
     (faithfulSMul_iff_algebraMap_injective _ _).2 (algebraMap (XT.KT 0) (XT.KT i)).injective
   have hB : ∀ z : XT.KT i, ∃ r ∈ Algebra.adjoin (XT.KT 0) (Set.range (XT.torusCoordinates i)),
       ∃ s ∈ Algebra.adjoin (XT.KT 0) (Set.range (XT.torusCoordinates i)), z = r / s := by
@@ -91,7 +92,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
         rw [this]; exact Subalgebra.algebraMap_mem _ _
       · exact Algebra.subset_adjoin ⟨a, rfl⟩
     exact ⟨y, hsub hy, w, hsub hw, rfl⟩
-  haveI := isAlgebraic_of_forall_eq_div _ hB
+  have := isAlgebraic_of_forall_eq_div _ hB
   exact (Algebra.IsAlgebraic.isTranscendenceBasis_of_lift_le_trdeg_of_finite (XT.KT 0) (XT.torusCoordinates i)
     (by rw [trdeg_levelField_eq]; simp)).1
 

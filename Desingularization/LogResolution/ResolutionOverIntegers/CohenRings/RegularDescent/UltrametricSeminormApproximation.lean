@@ -27,6 +27,7 @@ theorem apply_neg (x : S) : f (-x) = f x := by
 theorem apply_sub_comm (x y : S) : f (x - y) = f (y - x) := by
   rw [← neg_sub, apply_neg f hmul h1]
 
+omit hmul h1 in
 include hadd in
 theorem apply_sub_le_max (x y z : S) : f (x - z) ≤ max (f (x - y)) (f (y - z)) := by
   have e : x - z = (x - y) + (y - z) := by ring
@@ -64,7 +65,7 @@ theorem exists_ringHom_untiltRingNorm_eq_of_dense (V : PerfectCompleteValuation 
     have hz : ∀ j, untiltNorm V ξ (z (j + 1) - z j) ≤ c ^ j := by
       intro j
       rw [← UntiltFieldNorm.untiltRingNorm_mk V ξ hN hξ, map_sub, hzm, hzm, ← map_sub, hiso, map_sub]
-      refine (apply_sub_le_max w hwm hwa hw1' _ r _).trans (max_le ?_ (hx j))
+      refine (apply_sub_le_max w hwa _ r _).trans (max_le ?_ (hx j))
       rw [apply_sub_comm w hwm hw1']
       exact (hx (j + 1)).trans (pow_le_pow_of_le_one zero_le hc1.le (Nat.le_succ j))
     obtain ⟨Lm, hLm⟩ := NewtonApproximation.exists_limit_of_untiltNorm_succ_sub_le_pow hN hA hξ hc0 hc1 z hz
@@ -74,9 +75,9 @@ theorem exists_ringHom_untiltRingNorm_eq_of_dense (V : PerfectCompleteValuation 
     intro r ℓ ℓ' h h' n
     obtain ⟨x, hx, hℓ⟩ := h n
     obtain ⟨x', hx', hℓ'⟩ := h' n
-    refine (apply_sub_le_max _ nm na n1 _ (η1 x) _).trans (max_le hℓ ((apply_sub_le_max _ nm na n1 _ (η1 x') _).trans (max_le ?_ ?_)))
+    refine (apply_sub_le_max _ na _ (η1 x) _).trans (max_le hℓ ((apply_sub_le_max _ na _ (η1 x') _).trans (max_le ?_ ?_)))
     · rw [← map_sub, hiso, map_sub]
-      refine (apply_sub_le_max w hwm hwa hw1' _ r _).trans (max_le ?_ hx')
+      refine (apply_sub_le_max w hwa _ r _).trans (max_le ?_ hx')
       rw [apply_sub_comm w hwm hw1']; exact hx
     · rw [apply_sub_comm _ nm n1]; exact hℓ'
   have huniq : ∀ {r ℓ ℓ'}, IsApproxLimit ψ η1 w c r ℓ → IsApproxLimit ψ η1 w c r ℓ' → ℓ = ℓ' := by
@@ -231,7 +232,7 @@ theorem isUnit_of_isUnit_mk (I : Ideal R) (hI : I ≤ (⊥ : Ideal R).jacobson) 
   obtain ⟨y0, rfl⟩ := Ideal.Quotient.mk_surjective y
   have h : x * y0 - 1 ∈ I := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_mul, hy, map_one, sub_self]
-  have := (Ideal.mem_jacobson_bot.1 (hI h)) 1
+  have := (Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le (hI h))) 1
   rw [mul_one, sub_add_cancel] at this
   exact isUnit_of_mul_isUnit_left this
 

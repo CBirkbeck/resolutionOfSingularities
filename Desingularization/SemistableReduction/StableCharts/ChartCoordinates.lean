@@ -67,6 +67,7 @@ variable {J : Type} [Fintype J] (u : J → Ω)
 
 noncomputable def coordinatesRenumbered : Fin (Fintype.card J) → Ω := u ∘ (Fintype.equivFin J).symm
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem range_coordinatesRenumbered : Set.range (coordinatesRenumbered u) = Set.range u :=
   (Fintype.equivFin J).symm.surjective.range_comp u
 
@@ -74,6 +75,7 @@ noncomputable def polynomialRenameFin (G : Polynomial (MvPolynomial J k)) :
     Polynomial (MvPolynomial (Fin (Fintype.card J)) k) :=
   G.map (MvPolynomial.rename (Fintype.equivFin J)).toRingHom
 
+omit [IsUltrametricDist Ω] in
 theorem map_polynomialRenameFin_aeval (G : Polynomial (MvPolynomial J k)) :
     (polynomialRenameFin G).map (MvPolynomial.aeval (coordinatesRenumbered u)).toRingHom = G.map (MvPolynomial.aeval u).toRingHom := by
   rw [polynomialRenameFin, Polynomial.map_map]

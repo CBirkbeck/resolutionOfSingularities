@@ -98,7 +98,7 @@ theorem sub_algebraMap_augmentation_mem (hs : IsSharp Q) (x : AddMonoidAlgebra �
     rw [augmentation_single]
     by_cases h : q = 0
     · subst h; simp [AddMonoidAlgebra.coe_algebraMap]
-    · rw [if_neg h, map_zero, sub_zero]
+    · rw [ite_eq_right h, map_zero, sub_zero]
       have : AddMonoidAlgebra.single q c = AddMonoidAlgebra.single 0 c * AddMonoidAlgebra.of κ Q (Multiplicative.ofAdd q) := by
         rw [AddMonoidAlgebra.of_apply, AddMonoidAlgebra.single_mul_single, zero_add, mul_one]; rfl
       rw [this]
@@ -113,7 +113,7 @@ theorem ker_augmentation (hs : IsSharp Q) : RingHom.ker (augmentation κ Q hs).t
   · rw [nonzeroMonomialIdeal, Ideal.span_le]
     rintro _ ⟨q, hq, rfl⟩
     show augmentation κ Q hs _ = 0
-    rw [AddMonoidAlgebra.of_apply, toAdd_ofAdd, augmentation_single, if_neg hq]
+    rw [AddMonoidAlgebra.of_apply, toAdd_ofAdd, augmentation_single, ite_eq_right hq]
 
 theorem augmentation_surjective (hs : IsSharp Q) : Function.Surjective (augmentation κ Q hs) := fun c =>
   ⟨algebraMap κ _ c, AlgHom.commutes _ c⟩

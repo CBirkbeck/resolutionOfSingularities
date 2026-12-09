@@ -60,8 +60,8 @@ theorem add_pow_prime_pow_eq {p : ℕ} (hp : p.Prime) [CharP κ p] {R : Type u} 
     (a b : R) (i : ℕ) : (a + b) ^ p ^ i = a ^ p ^ i + b ^ p ^ i := by
   rcases subsingleton_or_nontrivial R with hR | hR
   · exact Subsingleton.elim _ _
-  · haveI : CharP R p := charP_of_injective_algebraMap (algebraMap κ R).injective p
-    haveI : Fact p.Prime := ⟨hp⟩
+  · have : CharP R p := charP_of_injective_algebraMap (algebraMap κ R).injective p
+    have : Fact p.Prime := ⟨hp⟩
     exact add_pow_char_pow a b p i
 
 theorem additivePolyEval_add {p : ℕ} (hp : p.Prime) [CharP κ p] {R : Type u} [CommRing R] [Algebra κ R]
@@ -84,7 +84,7 @@ theorem additivePolyEval_fin_zero {p : ℕ} {R : Type u} [CommRing R] [Algebra �
   simp [additivePolyEval]
 
 theorem isAnisotropic_fin_zero {p : ℕ} (d : Fin 0 → ℕ) (α : Fin 0 → ℕ → κ) : IsAnisotropic p d α :=
-  fun x _ => funext fun l => l.elim0
+  fun _ _ => funext fun l => l.elim0
 
 end
 

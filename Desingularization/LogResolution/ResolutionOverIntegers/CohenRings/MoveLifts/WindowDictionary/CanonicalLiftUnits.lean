@@ -54,13 +54,13 @@ theorem exists_isCenter_of_le_one [FaithfulSMul k K] (P : UntiltPoint Vp k K t) 
     { carrier := {a | P.seminorm (a : K) < 1}
       add_mem' := by
         intro a b ha hb
-        simp only [Set.mem_setOf_eq, Subalgebra.coe_add] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq, Subalgebra.coe_add] at ha hb ⊢
         exact lt_of_le_of_lt (vadd (hA a).1 (hA b).1) (max_lt ha hb)
       zero_mem' := by
-        simp only [Set.mem_setOf_eq, ZeroMemClass.coe_zero, vzero]; exact zero_lt_one
+        simp only [Set.mem_ofPred_eq, ZeroMemClass.coe_zero, vzero]; exact zero_lt_one
       smul_mem' := by
         intro r a ha
-        simp only [Set.mem_setOf_eq, smul_eq_mul, Subalgebra.coe_mul] at ha ⊢
+        simp only [Set.mem_ofPred_eq, smul_eq_mul, Subalgebra.coe_mul] at ha ⊢
         rw [vmul (hA r).1 (hA a).1]
         exact lt_of_le_of_lt (mul_le_of_le_one_left (vnn _) (hA r).2) ha }
   have hqmem : ∀ a : A, a ∈ q ↔ P.seminorm (a : K) < 1 := fun a => Iff.rfl
@@ -72,7 +72,7 @@ theorem exists_isCenter_of_le_one [FaithfulSMul k K] (P : UntiltPoint Vp k K t) 
       rw [hqmem, Subalgebra.coe_mul, vmul (hA a).1 (hA b).1] at hab
       rw [hqmem, hqmem]
       by_contra h
-      push_neg at h
+      push Not at h
       have := mul_le_mul h.1 h.2 zero_le_one (vnn _)
       linarith
   have hunit : ∀ b : A, b ∉ q → IsUnitIn P.R (b : K) ∧ P.seminorm (b : K) = 1 := by

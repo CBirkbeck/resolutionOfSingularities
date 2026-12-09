@@ -55,11 +55,13 @@ theorem mem_of_mem_span_of_subset {B : Subalgebra k K'} {S : Set K'} (hS : S ⊆
   | add x y _ _ a b => exact B.add_mem a b
   | smul b x _ a => rw [Subalgebra.smul_def]; exact B.mul_mem b.2 a
 
+omit [Fintype ι] in
 theorem weightZeroRatio_eq (i : K →ₐ[k] K') {μ : K'} (hμ : μ ≠ 0) {h : ι → K'} {η : ι → K} {d : ι → ℤ}
     (hh : ∀ t, h t = i (η t) * μ ^ d t) (M : ℕ) (c : K) (t : ι) :
     weightZeroRatio h d (μ ^ M * i c) M t = i (η t ^ M * c ^ (-d t)) := by
   simp only [weightZeroRatio]; rw [hh t]; exact pow_mul_zpow_eq_map i hμ _ _ _ _
 
+omit [Fintype ι] in
 theorem weightZeroRatio_mem {h : ι → K'} {d : ι → ℤ} {E : Subalgebra k K'} (hE : ∀ t, h t ∈ E) {u : K'}
     (hu : IsUnitIn E u) (M : ℕ) (t : ι) : weightZeroRatio h d u M t ∈ E :=
   E.mul_mem (E.pow_mem (hE t) _) (zpow_mem_of_isUnitIn hu _)

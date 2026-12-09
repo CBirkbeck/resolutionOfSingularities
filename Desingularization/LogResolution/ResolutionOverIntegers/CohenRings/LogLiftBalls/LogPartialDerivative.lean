@@ -51,7 +51,7 @@ theorem logFactor_mul_partialDeriv_coord_pow (C : StrictLogChart p n S) (l m : F
   rw [partialDeriv_pow, partialDeriv_coord]
   by_cases hml : m = l
   · subst hml
-    simp only [if_true, mul_one]
+    simp only [ite_true, mul_one]
     unfold StrictLogChart.logFactor
     split_ifs with hx
     · rcases k with _ | k
@@ -74,10 +74,10 @@ theorem logFactor_mul_partialDeriv_finset_prod (C : StrictLogChart p n S) (l : F
     rw [Finset.prod_insert hm, partialDeriv_mul]
     by_cases hml : m = l
     · subst hml
-      simp only [hm, if_false, zero_mul, if_true] at ih e2
-      simp only [Finset.mem_insert_self, if_true]
+      simp only [hm, ite_false, zero_mul, ite_true] at ih e2
+      simp only [Finset.mem_insert_self, ite_true]
       linear_combination (C.coord m ^ a m) * ih + (∏ x ∈ s, C.coord x ^ a x) * e2
-    · simp only [hml, if_false, zero_mul] at e2
+    · simp only [hml, ite_false, zero_mul] at e2
       have hl : (l ∈ insert m s) ↔ l ∈ s := by
         simp [Finset.mem_insert, Ne.symm hml]
       simp only [hl]
@@ -151,12 +151,12 @@ theorem coeff_single_eq_logFactor_mul_partialDeriv {O : Type u} [CommRing O] [Ch
           intro h
           exact hml (Finsupp.single_left_injective one_ne_zero h).symm
         simp [dualNumberMapOfLinearCoeff, G, dualNumberMapOfDerivative, ← MvPowerSeries.c_eq_algebraMap, coeff_X, partialDeriv_coord, hml, h1, coeff_C]
-  haveI : IsHausdorff (DerivationOfLift.extendedIdealSupEpsilon (Ideal.span {(p : WittVector p O)})) (TrivSqZeroExt (WittVector p O) (WittVector p O)) :=
+  have : IsHausdorff (DerivationOfLift.extendedIdealSupEpsilon (Ideal.span {(p : WittVector p O)})) (TrivSqZeroExt (WittVector p O) (WittVector p O)) :=
     (DerivationOfLift.isAdicComplete_extendedIdealSupEpsilon _ (WittVector.isAdicCompleteIdealSpanP (p := p) (k := O))).toIsHausdorff
   have hp1 : ((p : ℕ) : TrivSqZeroExt (WittVector p O) (WittVector p O)) ^ 1 ∈
       DerivationOfLift.extendedIdealSupEpsilon (Ideal.span {(p : WittVector p O)}) := by
     rw [pow_one]
-    exact DerivationOfLift.mem_extendedIdealSupEpsilon.2 (by simpa using Ideal.mem_span_singleton_self (p : WittVector p O))
+    exact DerivationOfLift.mem_extendedIdealSupEpsilon.2 (by simp)
   have hinj := NilpotentLifting.injective_toReductionWithLiftedGenerators (t := fun i => C.coord i)
     (NilpotentLifting.isPBasisSpanningModPrime_of_isPBasis (show NilpotentLifting.IsPAdicPBasisPair p (fun i => C.coord i) from C.fpair).2.2) _ hp1
     (DerivationOfLift.epsilonIdeal (WittVector p O)) le_sup_right

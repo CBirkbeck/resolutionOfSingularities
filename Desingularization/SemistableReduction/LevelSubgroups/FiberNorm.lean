@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ}
   {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
   [CompleteSpace P] {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_pointMap_of_isometric_algEquiv (hTC : StatesDifferByTriangularAut k p) {v : Valuation K ℝ≥0} (hV : Desingularization.IsRankOneFunctionFieldValuation k v) (hT : HasBoundedDerivations k v)
     (hiso : ∀ g, ‖η g‖ = v g) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hj : j ≤ n) (ht : IsSeparatingTranscendenceBasis k t) (S : PowerSeriesModel p η t j)
     (D : ModelPointsCorrespondence S) (g : P ≃ₐ[k] P) (hg : ∀ x, ‖g x‖ = ‖x‖) (a : Fin n → P) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a)
@@ -69,9 +70,10 @@ lemma evalTsum_sum_smul_fiberAt (S : PowerSeriesModel p η t j) (hj : j ≤ n) {
   rw [evalAt_sum_smul hw c _ fun s => hasBoundedCoeffs_fiberAt_of_hasBoundedCoeffs hj hy (isBounded_embedding S _)]
   congr 1; funext s; rw [evalTsum_fiberAt hj hy hw (isBounded_embedding S _)]
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_sum_smul_fiberAt (S : PowerSeriesModel p η t j) (hj : j ≤ n) {y : Fin j → P} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) {r : ℕ} (c : Fin r → P)
     (h : Fin r → S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • restrictFiberAt hj y (S.Φ (h s))) :=
-  Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hasBoundedCoeffs_fiberAt_of_hasBoundedCoeffs hj hy (isBounded_embedding S _))
+  Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun _ _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hasBoundedCoeffs_fiberAt_of_hasBoundedCoeffs hj hy (isBounded_embedding S _))
 
 lemma norm_sum_evalTsum_joinCoords_le_fiberNorm (S : PowerSeriesModel p η t j) (hj : j ≤ n) {y : Fin j → P} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) {w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P}
     (hw : ∀ v, ‖w v‖ < 1) {r : ℕ} (c : Fin r → P) (h : Fin r → S.M) :
@@ -93,7 +95,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] [CompleteSpace P] {p n j : ℕ} {η : K →ₐ[k] P} {t : Fin n → K}
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma algEquiv_map_sum_mul (g : P ≃ₐ[k] P) {r : ℕ} (x e : Fin r → P) :
     g (∑ s, x s * e s) = ∑ s, g (x s) * g (e s) := by simp [map_sum, map_mul]
 

@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_stableIdeal_eq_coeffSpan (hStab : StableIdealSheafProperties k) (A : LocalizedFrame k) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) :
     ∃ Jst, A.IsStable Jst ∧ IsStrictlyStable A.c A.space Jst ∧
       ∀ R ∈ A.space, J R ⊆ Jst R ∧ ∀ l, A.c.IsPresentationWordAt R l → Jst R = coeffSpan R (composeList l).τ (J R) := by
@@ -19,6 +20,7 @@ theorem exists_stableIdeal_eq_coeffSpan (hStab : StableIdealSheafProperties k) (
   have hn' : f ^ n ∈ Submodule.span R (J R) := hn
   exact Submodule.span_mono (hsub R hR).1 hn'
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_nhds_idealNorm_lt_ballSup (hC : NormCalculus k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hN : BirationalAlgebra.NormalizedBlowupChartDescription k) (hTP : LogCharts.ExistsUniqueTaylorMapAtPoint k) (hPt : SeminormPointProperties k)
     (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hWeightedBoundProperties : WeightedBoundProperties k) (hCh : PresentationChainWordProperties k) (hSA : CoeffSpanProperties k) (hStab : StableIdealSheafProperties k) (hDE : BallFamilies.ExistsStableIdealNormEq k)
     {ι : Type} {A : LocalizedFrame k} {Ξ : Desingularization.LogRegularModels.IdealSheaf k A.K} (hΞ : A.IsStable Ξ) {S Q : Set (ι → ℝ)} (hQS : Q ⊆ S)
@@ -81,6 +83,7 @@ theorem exists_nhds_idealNorm_lt_ballSup (hC : NormCalculus k) (hV : BirationalA
   have : 0 < A.idealNorm D (ζ r) / A.idealNorm Ξ (ζ r) ^ d * ρ ^ n - A.idealNorm Jst (ζ r) := hgr
   linarith
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_uniform_idealNorm_lt_ballSup (hC : NormCalculus k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hN : BirationalAlgebra.NormalizedBlowupChartDescription k) (hTP : LogCharts.ExistsUniqueTaylorMapAtPoint k) (hPt : SeminormPointProperties k)
     (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hWeightedBoundProperties : WeightedBoundProperties k) (hCh : PresentationChainWordProperties k) (hSA : CoeffSpanProperties k) (hStab : StableIdealSheafProperties k) (hDE : BallFamilies.ExistsStableIdealNormEq k)
     {ι : Type} {A : LocalizedFrame k} {Ξ : Desingularization.LogRegularModels.IdealSheaf k A.K} (hΞ : A.IsStable Ξ) {S Q : Set (ι → ℝ)} (hQ : IsCompact Q) (hQS : Q ⊆ S)

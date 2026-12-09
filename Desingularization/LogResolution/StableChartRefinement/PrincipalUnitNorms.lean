@@ -61,6 +61,7 @@ theorem gaussRadius_pow_ne_norm (D : PushedPointData X L) {j : ℕ} (hj : 0 < j)
   apply NNReal.eq
   simpa using e
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_mem_of_forall_mem {m : ℕ} {W : Fin m → Ω} (hW : ∀ i, W i ∈ K) (P : MvPolynomial (Fin m) k) :
     aeval W P ∈ K := by
   induction P using MvPolynomial.induction_on with

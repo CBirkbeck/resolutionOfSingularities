@@ -53,7 +53,7 @@ theorem mem_ring_and_le_one_of_mem_adjoin {G : Set K} (hG : ∀ g ∈ G, g ∈ w
   | mul x y _ _ hx hy =>
     refine ⟨w.R.mul_mem hx.1 hy.1, ?_⟩
     rw [w.mul _ hx.1 _ hy.1]
-    exact mul_le_one₀ hx.2 (w.nonneg _) hy.2
+    exact (mul_le_of_le_one_left (w.nonneg _) hx.2).trans hy.2
 
 end
 
@@ -79,7 +79,7 @@ theorem coeffsIn_C {f : K} (hf : f ∈ S) : CoeffsIn S (MvPolynomial.C f : MvPol
 
 theorem coeffsIn_X (a : ι) : CoeffsIn S (MvPolynomial.X a : MvPolynomial ι K) := fun d => by
   classical
-  rw [MvPolynomial.coeff_X']
+  rw [MvPolynomial.coeff_X]
   split_ifs
   · exact S.one_mem
   · exact S.zero_mem

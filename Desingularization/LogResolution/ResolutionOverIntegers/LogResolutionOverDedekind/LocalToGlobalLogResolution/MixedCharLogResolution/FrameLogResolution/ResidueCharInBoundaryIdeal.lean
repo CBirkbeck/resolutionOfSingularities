@@ -21,7 +21,7 @@ theorem algebraMap_mem_pullback_boundaryIdeal_of_ne_zero {Λ K : Type u} [CommRi
     apply hx0
     have he : {f | ∃ R ∈ F.X, Dominates R' R ∧ f ∈ F.π R} = (∅ : Set K) := by
       ext f
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨R, hR, hd, -⟩
       exact h ⟨R, hR, hd⟩
     unfold pullback spanIn at hx

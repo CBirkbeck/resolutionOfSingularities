@@ -27,7 +27,7 @@ theorem eq_spanIn_monomials_of_coeffsIn_taylor {k K : Type u} [Field k] [Field K
     have h := hTay.2.1 j
     rw [hj, map_zero, map_zero, zero_add, map_one, one_mul] at h
     have h2 := congrArg (coeff (Finsupp.single (Sum.inr (Sum.inl j) : Fin L.r ⊕ Fin L.c ⊕ Fin L.d) 1)) h
-    rw [map_zero, coeff_X, if_pos rfl] at h2
+    rw [map_zero, coeff_X, ite_eq_left rfl] at h2
     exact zero_ne_one h2
   have hB := Desingularization.LogResolution.BirationalAlgebra.localizationAxioms k
   have : ExpChar K p := ExpChar.prime (Fact.out : p.Prime)
@@ -71,8 +71,8 @@ theorem isLocalRing_and_isNoetherianRing_of_mem_spec {k K : Type u} [Field k] [F
   have h1 := hB.spec_iff.1 hR
   refine ⟨hB.loc_iff.1 h1.1, ?_⟩
   obtain ⟨P, _, _, _, hloc⟩ := hB.atPrime h1.2.1 hR
-  haveI : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hA
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hA
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   exact @IsLocalization.isNoetherianRing A _ P.primeCompl R _ (Subalgebra.inclusion h1.2.1).toRingHom.toAlgebra
     hloc inferInstance
 
@@ -83,8 +83,8 @@ theorem eq_spanIn_monomials_of_mem_spec {k K : Type u} [Field k] [Field K] [Alge
     (hIdealSubsetRing : I ⊆ R) (hspan : Desingularization.LogRegularModels.spanIn R I = I) (hIst : ∀ f ∈ I, CoeffsIn I (τ f)) :
     I = Desingularization.LogRegularModels.spanIn R (I ∩ {m | ∃ a ∈ L.Q, m = laurentMonomial L.e a}) := by
   have h := isLocalRing_and_isNoetherianRing_of_mem_spec hA hR
-  haveI := h.1
-  haveI := h.2
+  have := h.1
+  have := h.2
   exact eq_spanIn_monomials_of_coeffsIn_taylor p L τ I h0 hTay hK hIdealSubsetRing hspan hIst
 
 theorem taylorStableIdealIsMonomial_of_logCoordPBasisTaylorIntegral (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p] (hA : LogChartRing.LogCoordPBasisTaylorIntegral k) :
@@ -93,9 +93,9 @@ theorem taylorStableIdealIsMonomial_of_logCoordPBasisTaylorIntegral (k : Type u)
   have hK : ∀ f ∈ R, CoeffsIn (R : Set K) (τ f) := (hA K π R hR L).2.2 τ ⟨h0, hTay⟩
   have hB := Desingularization.LogResolution.BirationalAlgebra.localizationAxioms k
   have hpt := hB.pt hR
-  haveI : IsLocalRing R := hB.loc_iff.1 hpt.1
-  haveI : IsNoetherianRing R := hpt.2.2.2.1
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : IsLocalRing R := hB.loc_iff.1 hpt.1
+  have : IsNoetherianRing R := hpt.2.2.2.1
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   exact eq_spanIn_monomials_of_coeffsIn_taylor p L τ I h0 hTay hK hIdealSubsetRing hspan hIst
 
 theorem taylorStableIdealIsMonomial_of_frobeniusFinite (k : Type u) [Field k] [Desingularization.LogResolution.FrobeniusFinite k] (p : ℕ) [Fact p.Prime] [CharP k p] : LogChartRing.TaylorStableIdealIsMonomial k :=
@@ -103,8 +103,8 @@ theorem taylorStableIdealIsMonomial_of_frobeniusFinite (k : Type u) [Field k] [D
 
 theorem taylorStableIdealIsMonomial_of_fFiniteCharPos (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] : LogChartRing.TaylorStableIdealIsMonomial k := by
   have h := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos
-  haveI : Fact (ringExpChar k).Prime := ⟨h.1⟩
-  haveI : CharP k (ringExpChar k) := h.2
+  have : Fact (ringExpChar k).Prime := ⟨h.1⟩
+  have : CharP k (ringExpChar k) := h.2
   exact taylorStableIdealIsMonomial_of_frobeniusFinite k (ringExpChar k)
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite

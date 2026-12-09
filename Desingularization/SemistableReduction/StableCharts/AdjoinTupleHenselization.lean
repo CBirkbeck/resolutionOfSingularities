@@ -13,28 +13,32 @@ section
 variable (A : FormalFlow L) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussTuple (normValuation Ω) L.val a 1) (z' : L) (j : Fin N)
   (hz : ‖(z' : Ω)‖₊ ≤ A.radius)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem le_adjoinTuple : L ≤ adjoinTuple L a := le_sup_left
 
-omit [CompleteSpace Ω] in
+omit [CompleteSpace Ω] [IsUltrametricDist Ω] in
 theorem isSeparable_mono {E F : IntermediateField k Ω} (h : E ≤ F) {x : Ω} (hx : IsSeparable E x) : IsSeparable F x := by
   let _ : Algebra E F := (IntermediateField.inclusion h).toRingHom.toAlgebra
   have : IsScalarTower E F Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact hx.tower_top F
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem mul_mem_adjoinTuple : (z' : Ω) * a j ∈ adjoinTuple L a :=
   mul_mem (le_adjoinTuple z'.2) (Desingularization.SemistableReduction.EquivariantActions.ActionExtension.apply_mem_adjoinTuple L a j)
 
+omit [CompleteSpace Ω] in
 theorem sum_range_coeff_mul_pow_mem_adjoinTuple (f : L) (β : Ω) (hβ : β ∈ adjoinTuple L a) (n : ℕ) :
     ∑ e ∈ Finset.range n, A.coeff e f * β ^ e ∈ adjoinTuple L a :=
   sum_mem fun e _ => mul_mem (le_adjoinTuple (axisCoeff A e f).2) (pow_mem hβ e)
 
+omit [CompleteSpace Ω] in
 theorem axisSeries_coord_mem_adjoinTuple (i : Fin A.D) : axisSeries A ((z' : Ω) * a j) (A.tt i) ∈ adjoinTuple L a := by
   obtain ⟨d, hd⟩ := A.poly i
   rw [axisSeries_eq_sum_range A _ (d := d) fun e he => hd e he]
   exact sum_range_coeff_mul_pow_mem_adjoinTuple A (A.tt i) _ (mul_mem_adjoinTuple z' j) _
 
 theorem map_mem_henselization_adjoinTuple [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : Desingularization.SemistableReduction.ImmediateExtensions.IsTrivialOnBase k Ω (normValuation Ω)) (g : Ω ≃ₐ[k] Ω)
-    (hg : ∀ x, ‖g x‖ = ‖x‖) (hgL : ∀ f : L, g f = translateAlgHom A hG z' j hz f) (hga : ∀ i, g (a i) = a i) :
+    (_ : ∀ x, ‖g x‖ = ‖x‖) (hgL : ∀ f : L, g f = translateAlgHom A hG z' j hz f) (hga : ∀ i, g (a i) = a i) :
     ∀ x ∈ adjoinTuple L a, g x ∈ Desingularization.henselization (normValuation Ω) (adjoinTuple L a) := by
   have hB := Desingularization.SemistableReduction.ImmediateExtensions.HenselizationPropositions.henselizationIsImmediateIdempotent hw
   obtain ⟨E, hE⟩ := (hB (adjoinTuple L a)).1
@@ -49,7 +53,7 @@ theorem map_mem_henselization_adjoinTuple [Desingularization.PerfectBaseField k]
     have hsep := isSeparable_mono hF0 (Desingularization.SemistableReduction.FormalFlows.DominatingCharts.isSeparable_map g _ (A.sepAlg f))
     rw [hgL, translateAlgHom_of_mem_localSubalgebra A hG z' j hz hf] at hsep ⊢
     have := mem_henselization_of_hasSum hsep (sum_range_coeff_mul_pow_mem_adjoinTuple A f _ (mul_mem_adjoinTuple z' j))
-      (hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A hf) (nnnorm_mul_le_one_mul A hG z' j hz) (nnnorm_lt_one A z' hz))
+      (hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A hf) (nnnorm_mul_le_one_mul hG z' j) (nnnorm_lt_one A z' hz))
     rw [← hE] at this; exact this
   have hL : ∀ f : L, g f ∈ E := by
     intro f

@@ -26,7 +26,7 @@ theorem exists_reducedEchelonFamily_of_finset {κ : Type u} [Field κ] (S : Fins
     have hP'β : ∀ j, P'.coeff (β j) = 0 := by
       intro j
       simp only [hP', AddMonoidAlgebra.coeff_sub_apply, coeff_sum, AddMonoidAlgebra.coeff_smul_apply, hpiv, smul_eq_mul, mul_ite, mul_one,
-        mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, sub_self]
+        mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, sub_self]
     have hP'mem : P' ∈ Submodule.span κ ((insert P S : Finset _) : Set (MvPolynomial (Fin m) κ)) :=
       Submodule.sub_mem _ hPmem
         (Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (hsub (hmem i)))
@@ -89,7 +89,7 @@ theorem nonempty_reducedEchelonBasis {κ : Type u} [Field κ] (J : Set (MvPolyno
   obtain ⟨N, hN⟩ := hJ
   have hle : Submodule.span κ J ≤ restrictTotalDegree (Fin m) κ N :=
     Submodule.span_le.mpr fun G hG => (mem_restrictTotalDegree _ _ _).mpr (hN G hG)
-  haveI : FiniteDimensional κ (Submodule.span κ J) := Submodule.finiteDimensional_of_le hle
+  have : FiniteDimensional κ (Submodule.span κ J) := Submodule.finiteDimensional_of_le hle
   obtain ⟨S, hSf, hS⟩ := Submodule.fg_def.mp
     ((Submodule.fg_iff_finiteDimensional (Submodule.span κ J)).mpr inferInstance)
   obtain ⟨s, G, β, hmem, hspn, hpiv⟩ := exists_reducedEchelonFamily_of_finset hSf.toFinset

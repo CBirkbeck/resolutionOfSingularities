@@ -87,7 +87,7 @@ theorem exists_eq_zero_of_isUnit_det_mod [IsAdicComplete J C] {m : ℕ} (H : (Fi
       ∀ i, (H w i - (M *ᵥ w) i) - (H w' i - (M *ᵥ w') i) ∈ J ^ (n + 1)) :
     ∃ w : Fin m → C, (∀ i, w i ∈ J) ∧ H w = 0 := by
   have hdet : IsUnit M.det := by
-    have := (Ideal.mem_jacobson_bot.mp (IsAdicComplete.le_jacobson_bot (I := J) hu)) 1
+    have := (Ring.mem_jacobson_iff.mp (IsAdicComplete.le_jacobson (I := J) hu)) 1
     simp only [mul_one, sub_add_cancel] at this
     exact isUnit_of_mul_isUnit_right this
   let E : (Fin m → C) → (Fin m → C) := fun w i => H w i - (M *ᵥ w) i
@@ -140,7 +140,7 @@ lemma exists_eq_add_single_of_totalDegree_eq_succ {k : ℕ} (d : Fin k →₀ �
     ∃ i d', d = d' + Finsupp.single i 1 ∧ totalDegree d' = s := by
   obtain ⟨i, hi⟩ : ∃ i, 0 < d i := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have : totalDegree d = 0 := Finset.sum_eq_zero fun i _ => Nat.le_zero.mp (hc i)
     omega
   have hd : d = (d - Finsupp.single i 1) + Finsupp.single i 1 := by
@@ -161,7 +161,7 @@ lemma monomialValue_add_single {k : ℕ} (x : Fin k → C) (d : Fin k →₀ ℕ
   congr 1
   rw [Finset.prod_eq_single i]
   · simp
-  · intro j _ hj; simp [Finsupp.single_apply, Ne.symm hj]
+  · intro j _ hj; simp [Ne.symm hj]
   · simp
 
 lemma monomialValue_zero {k : ℕ} (x : Fin k → C) : monomialValue x 0 = 1 := by simp [monomialValue]
@@ -214,7 +214,7 @@ lemma truncatedSum_sub_mem_pow {k : ℕ} (c : (Fin k →₀ ℕ) → C) (x : Fin
   refine Ideal.sum_mem _ fun d hd => Ideal.mul_mem_left _ _ ?_
   simp only [Finset.mem_sdiff, mem_Iic_boxExponent_iff] at hd
   obtain ⟨i, hi⟩ : ∃ i, a < d i := by
-    by_contra hc; push_neg at hc; exact hd.2 hc
+    by_contra hc; push Not at hc; exact hd.2 hc
   exact Ideal.pow_le_pow_right (by have := apply_le_totalDegree d i; omega) (monomialValue_mem_pow_totalDegree J x hx d)
 
 end

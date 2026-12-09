@@ -89,7 +89,7 @@ theorem DivisorReduction.divisorReductionSeq_eq_ambientBlowupSeq_or_prepend (hre
                         (DivisorReduction.lowerBoundaryAfterBlowup T j hj)
                         (L (DivisorReduction.restrictTwistedToDivisor T j hj)) hpr)).toMarkedBlowupSequenceData
                     T.structMap T.ideal T.mult T.boundary hmk).toMarkedSequenceOfBlowups) := by
-  have hcsne : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hcs
+  have hcsne : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hcs
   by_cases hZ : DivisorReduction.containedComponentsIdeal T j hj = ⊤
   · have hvalid := hfacts.valid_lowerTop T hV hO hD j hj hZ
     have hpr : (MarkedBlowupSequenceData.ofMarkedSequence
@@ -138,7 +138,7 @@ theorem DivisorReduction.divisorReductionSeq_center_nonempty (hres : Desingulari
     intro i hi
     rw [emptyMarkedSequenceOfBlowups_length] at hi
     exact absurd hi (Nat.not_lt_zero i)
-  · have hcsne : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hcs
+  · have hcsne : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hcs
     rcases DivisorReduction.divisorReductionSeq_eq_ambientBlowupSeq_or_prepend hres hfacts L j T hV hj hO hD hcs with
       ⟨hZ, hpr, hmk, heq⟩ | ⟨hZ, hb, hpr, hmk, heq⟩
     · have hvalid := hfacts.valid_lowerTop T hV hO hD j hj hZ
@@ -207,7 +207,7 @@ theorem DivisorReduction.divisorReductionSeq_center_nonempty (hres : Desingulari
       cases i with
       | zero =>
         rw [BlowupSequenceData.prepend_center_zero]
-        refine Set.nonempty_iff_ne_empty.mpr ?_
+        refine Set.ne_empty_iff_nonempty.mp ?_
         intro hE
         exact hZ ((Scheme.IdealSheafData.eq_top_iff_support_eq_empty _).mpr hE)
       | succ k =>

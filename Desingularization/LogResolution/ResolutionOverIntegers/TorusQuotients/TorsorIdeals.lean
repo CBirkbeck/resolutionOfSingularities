@@ -23,7 +23,7 @@ theorem mem_of_mem_of_le_one {R : Subalgebra k K} {P : Submodule R K} (h : P ≤
   exact y.2
 
 theorem idealPow_subset {R : Subalgebra k K} {I : IdealSheaf k K} (h : I R ⊆ (R : Set K)) (n : ℕ) :
-    idealPow I n R ⊆ (R : Set K) := fun x hx => mem_of_mem_of_le_one (pow_le_one_of_le_one (span_le_one_of_subset h) n) hx
+    idealPow I n R ⊆ (R : Set K) := fun _ hx => mem_of_mem_of_le_one (pow_le_one_of_le_one (span_le_one_of_subset h) n) hx
 
 theorem pullback_mono {X : PointSpace k K} {J₁ J₂ : IdealSheaf k K} (h : ∀ R₀ ∈ X, J₁ R₀ ⊆ J₂ R₀) (R : Subalgebra k K) :
     pullback X J₁ R ⊆ pullback X J₂ R := by

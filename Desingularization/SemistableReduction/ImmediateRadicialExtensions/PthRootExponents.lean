@@ -44,7 +44,7 @@ lemma eq_sum_monomial_mul_pow (P : MvPolynomial (Fin b) k) :
     intro I
     rw [pthRootPart, sum_pow_char, Finset.mul_sum]
     refine Finset.sum_congr rfl fun e he => ?_
-    rw [monomial_pow, root_pow, monomial_mul, one_mul]
+    rw [monomial_pow, root_pow, monomial_mul_monomial, one_mul]
     congr 1
     rw [(Finset.mem_filter.1 he).2.symm, add_comm, smul_divExponent_add_exponentVector_modExponent]
   simp_rw [h1]
@@ -70,6 +70,7 @@ end
 section
 variable {L : Type u} [Field L] [Algebra k L] {b : ℕ}
 
+omit hp in
 lemma aeval_monomial_ev (W : Fin b → L) (I : Fin b → Fin p) :
     aeval W (monomial (exponentVector I) (1 : k)) = basisMonomial W I := by
   rw [aeval_monomial, map_one, one_mul, Finsupp.prod_fintype _ _ (by simp)]
@@ -122,6 +123,7 @@ theorem valuation_aeval_eq_one [Desingularization.PerfectBaseField k] [CharP k p
     rw [← hsum, h1, one_pow] at this
     exact this
 
+omit hp in
 lemma valuation_mon_eq_one (v : Valuation L ℝ≥0) {W : Fin b → L} (hW : ∀ i, v (W i) = 1) (I : Fin b → Fin p) :
     v (basisMonomial W I) = 1 := by
   simp [basisMonomial, map_prod, hW]

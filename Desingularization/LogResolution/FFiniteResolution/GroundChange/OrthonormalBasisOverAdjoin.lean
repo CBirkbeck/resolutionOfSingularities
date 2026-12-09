@@ -280,10 +280,11 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {p
   [CharP E p] {K' : Subfield E} {j m : ℕ} {u : Fin j → K'} {w : Fin m → E}
 open Desingularization.LogResolution.DeckTransformations.TateSubring
 
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
 lemma norm_basisVarMonomial_le_one (hO : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (hw : ∀ k, ‖w k‖ ≤ 1) (α : (Fin j → Fin p) × (Fin m → Fin p)) :
     ‖basisVarMonomial u w α‖ ≤ 1 := by
   unfold basisVarMonomial; rw [norm_mul]
-  refine mul_le_one₀ (norm_basisMonomial_le_one u hO α.1) (norm_nonneg _) ?_
+  refine (mul_le_of_le_one_left (norm_nonneg _) (norm_basisMonomial_le_one u hO α.1)).trans ?_
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun k _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw k)
@@ -329,9 +330,11 @@ noncomputable abbrev monomialSpan : Submodule (pthPowers p Fs) E := Submodule.sp
 
 variable {Fs u y}
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma pthPowers_le : pthPowers p Fs ≤ Fs := fun x hx => by
   obtain ⟨l, hl, rfl⟩ := (mem_pthPowers (p := p)).1 hx; exact Fs.pow_mem hl p
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma mem_of_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) : ∀ a ∈ monomialSpan (p := p) Fs u y, a ∈ Fs := by
   intro a ha
   induction ha using Submodule.span_induction with
@@ -343,9 +346,11 @@ lemma mem_of_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) 
   | add x y' _ _ hx hy' => exact Fs.add_mem hx hy'
   | smul c x _ hx => rw [Subfield.smul_def]; exact Fs.mul_mem (pthPowers_le c.2) hx
 
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] hp in
 lemma pow_eq_pow_mod_mul_pow_div_pow (a : E) (n : ℕ) : a ^ n = a ^ (n % p) * (a ^ (n / p)) ^ p := by
   rw [← pow_mul, ← pow_add, mul_comm (n / p) p, Nat.mod_add_div]
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma prod_pow_mul_prod_pow_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) (n : Fin j → ℕ) (n' : Fin m → ℕ) :
     (∏ i, u i ^ n i) * (∏ k, y k ^ n' k) ∈ monomialSpan (p := p) Fs u y := by
   have hp0 : 0 < p := hp.out.pos
@@ -364,6 +369,7 @@ lemma prod_pow_mul_prod_pow_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ 
   rw [heq]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨γ, rfl⟩)
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma mul_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) {a b : E} (ha : a ∈ monomialSpan (p := p) Fs u y)
     (hb : b ∈ monomialSpan (p := p) Fs u y) : a * b ∈ monomialSpan (p := p) Fs u y := by
   have h1 := Submodule.mul_mem_mul ha hb
@@ -378,15 +384,18 @@ lemma mul_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) {a 
     ring
   rw [SetLike.mem_coe, heq]; exact this
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma one_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) : (1 : E) ∈ monomialSpan (p := p) Fs u y := by
   have := prod_pow_mul_prod_pow_mem_monomialSpan (p := p) hu hy (fun _ => 0) (fun _ => 0)
   simpa using this
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma mem_monomialSpan_of_mem_pthPowers (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) {c : E} (hc : c ∈ pthPowers p Fs) :
     c ∈ monomialSpan (p := p) Fs u y := by
   have := Submodule.smul_mem (monomialSpan (p := p) Fs u y) (⟨c, hc⟩ : pthPowers p Fs) (one_mem_monomialSpan (p := p) hu hy)
   rwa [Subfield.smul_def, smul_eq_mul, mul_one] at this
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma pow_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) {a : E} (ha : a ∈ monomialSpan (p := p) Fs u y)
     (n : ℕ) : a ^ n ∈ monomialSpan (p := p) Fs u y := by
   induction n with
@@ -424,6 +433,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {p
   [CharP E p]
 open Desingularization.LogResolution.DeckTransformations.PthPowers
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma mem_of_isSeparable_of_pow_mem (A k : Subfield E) (hkA : k ≤ A) {g : E} (hg : IsSeparable k g) (hgp : g ^ p ∈ A) :
     g ∈ A := by
   have : CharP k p := (algebraMap k E).charP (algebraMap k E).injective p
@@ -495,6 +505,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {p
   [CharP E p]
 open Desingularization.LogResolution.DeckTransformations.PthPowers
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma eq_zero_of_sum_mul_pow_eq_zero_of_finite {α : Type} [Fintype α] [DecidableEq α] (A L0 : Subfield E) (hL0A : L0 ≤ A)
     (Mf My : α → E) (hMfL : ∀ a, Mf a ∈ L0)
     (hMi : ∀ ρ : α → E, (∀ a, ρ a ∈ L0) → ∑ a, Mf a * ρ a ^ p = 0 → ∀ a, ρ a = 0)
@@ -506,10 +517,10 @@ lemma eq_zero_of_sum_mul_pow_eq_zero_of_finite {α : Type} [Fintype α] [Decidab
   by_contra hc0
   obtain ⟨α0, ha⟩ := Function.ne_iff.1 hc0
   obtain ⟨S, hSsub, hSspan, hSind⟩ := exists_linearIndependent L0 (Set.range b)
-  haveI : Fintype S := ((Set.finite_range b).subset hSsub).fintype
+  have : Fintype S := ((Set.finite_range b).subset hSsub).fintype
   have hAspan : ∀ z ∈ A, z ∈ Submodule.span L0 (Set.range (Subtype.val : S → E)) := by
     intro z hz; rw [Subtype.range_coe, hSspan]; exact hspan z hz
-  haveI hne : Nonempty S := by
+  have hne : Nonempty S := by
     by_contra hn
     rw [not_nonempty_iff] at hn
     have h1 := hAspan 1 A.one_mem
@@ -552,6 +563,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {p
   [CharP E p]
 open Desingularization.LogResolution.DeckTransformations.PthPowers Desingularization.LogResolution.DeckTransformations.TateSubring
 
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] hp in
 lemma basisVarMonomial_mem_adjoinVariables {K' : Subfield E} {j m : ℕ} (u : Fin j → K') (w : Fin m → E)
     (α : (Fin j → Fin p) × (Fin m → Fin p)) : basisVarMonomial u w α ∈ adjoinVariables K' w := by
   unfold basisVarMonomial basisMonomial
@@ -792,6 +804,7 @@ lemma norm_pow_le_norm_sum_mul_digitMonomial (hu : Desingularization.Nonarchimed
   have hpos : 0 < ‖aeval w Q‖ ^ (p ^ a) := pow_pos (norm_pos_iff.2 hQ) _
   exact le_of_mul_le_mul_right (h.trans_eq (mul_comm _ _)) hpos
 
+omit [IsUltrametricDist E] in
 lemma exists_approx_sum_digitMonomial (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) {a r : ℕ} (β : Fin r → E) (y : E)
     (hy : ∀ ε : ℝ, 0 < ε → ∃ (A : Fin r → MvPolynomial (Fin m) K') (h : MvPolynomial (Fin m) K'),
       ‖aeval w h‖ = 1 ∧ ‖y - ∑ i, β i * aeval w (A i) / aeval w h‖ < ε) :
@@ -832,6 +845,7 @@ open Desingularization.LogResolution.DeckTransformations.DigitMonomials MvPolyno
 
 noncomputable def iterateFrobeniusSubfield (a : ℕ) (S : Subfield E) : Subfield E := S.map (iterateFrobenius E p a)
 
+omit [IsUltrametricDist E] in
 lemma mem_iterateFrobeniusSubfield {a : ℕ} {S : Subfield E} {x : E} : x ∈ iterateFrobeniusSubfield (p := p) a S ↔ ∃ c ∈ S, c ^ (p ^ a) = x := by
   simp [iterateFrobeniusSubfield, Subfield.mem_map, iterateFrobenius_def]
 
@@ -869,8 +883,7 @@ theorem exists_orthonormal_family_dense_of_sphericallyComplete {p : ℕ} [hp : F
   have hg1 : ∀ k, ‖g k‖ ≤ 1 := by
     intro k
     simp only [g, gx, norm_mul]
-    exact mul_le_one₀ (hBD.1 _).2 (by positivity)
-      (mul_le_one₀ (norm_digitMonomial_le_one hu _) (norm_nonneg _) (norm_wMonomial_le_one hw.1 _))
+    exact (mul_le_of_le_one_left (by positivity) (hBD.1 _).2).trans ((mul_le_of_le_one_left (norm_nonneg _) (norm_digitMonomial_le_one hu _)).trans (norm_wMonomial_le_one hw.1 _))
   have hsum : ∀ c : Fin N → E, ∑ k, c k * g k = ∑ x : ι, c (eq x) * gx x := by
     intro c
     rw [← eq.sum_comp]
@@ -941,6 +954,7 @@ section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {p : ℕ} [hp : Fact p.Prime]
   [CharP E p]
 
+omit [CompleteSpace E] in
 theorem exists_finite_dense_model_of_isGaussVariables (Fs : Subfield E) (K' : Subfield E) (hKF : K' ≤ Fs) {m M e : ℕ} (y : Fin m → E)
     (h' : Fin M → E) (z' : Fin e → E)
     (hhs : ∀ i, IsSeparable (adjoinSubfield K' y) (h' i)) (hzs : ∀ i, IsSeparable (adjoinSubfield K' y) (z' i))

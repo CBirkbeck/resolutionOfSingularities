@@ -29,7 +29,7 @@ theorem residueMonomial_eq_residue {q : Fin r → ℤ} (hq : q ∈ Q) :
     residueMonomial Λ Q c 𝔭 q = IsLocalRing.residue _ (algebraMap _ (Localization.AtPrime 𝔭) (toricMonomial Λ Q c ⟨q, hq⟩)) := by
   classical
   unfold residueMonomial
-  rw [dif_pos hq]
+  rw [dite_eq_left hq]
 
 theorem residueMonomial_add : ∀ a ∈ Q, ∀ b ∈ Q, residueMonomial Λ Q c 𝔭 (a + b) = residueMonomial Λ Q c 𝔭 a * residueMonomial Λ Q c 𝔭 b := by
   intro a ha b hb

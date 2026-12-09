@@ -11,6 +11,7 @@ variable {E₁ E₂ : Type*} [NormedField E₁] [NormedField E₂] [IsUltrametri
 def graphSwap (G : Subring (E₁ × E₂)) : Subring (E₂ × E₁) :=
   G.map (RingEquiv.prodComm : E₁ × E₂ ≃+* E₂ × E₁).toRingHom
 
+omit [IsUltrametricDist E₁] [IsUltrametricDist E₂] in
 lemma mem_graphSwap {G : Subring (E₁ × E₂)} {z : E₂ × E₁} : z ∈ graphSwap G ↔ z.swap ∈ G := by
   constructor
   · rintro ⟨w, hw, rfl⟩
@@ -18,6 +19,7 @@ lemma mem_graphSwap {G : Subring (E₁ × E₂)} {z : E₂ × E₁} : z ∈ grap
   · intro h
     exact ⟨z.swap, h, by simp⟩
 
+omit [IsUltrametricDist E₁] [IsUltrametricDist E₂] in
 lemma maximal_graphSwap {G : Subring (E₁ × E₂)} (hG : Maximal (IsIsometricGraph (⊤ : Subfield E₁)) G) :
     Maximal (IsIsometricGraph (⊤ : Subfield E₂)) (graphSwap G) := by
   have gd : ∀ {H : Subring (E₁ × E₂)}, IsIsometricGraph (⊤ : Subfield E₁) H → IsIsometricGraph (⊤ : Subfield E₂) (graphSwap H) :=
@@ -36,11 +38,11 @@ lemma graphFst_surjective_of_isMaximalValuedField (hP : IsMaximalValuedField P) 
     [Algebra.IsAlgebraic K₁ (Desingularization.NonarchimedeanAnalysis.NormResidueField P)] (hinj : Function.Injective (algebraMap K₁ (Desingularization.NonarchimedeanAnalysis.NormResidueField P)))
     (hK : ∀ r : K₁, ∃ c : G, ‖graphFst G c‖ ≤ 1 ∧ residue (graphFst G c) = algebraMap K₁ (Desingularization.NonarchimedeanAnalysis.NormResidueField P) r) :
     Function.Surjective (graphFst G) := by
-  letI : Field G := (isField_of_maximal hG).toField
-  haveI := hP.ac
-  haveI := hQ.ac
-  haveI : CompleteSpace P := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete hP.sph
-  haveI : CompleteSpace Q := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete hQ.sph
+  let : Field G := (isField_of_maximal hG).toField
+  have := hP.ac
+  have := hQ.ac
+  have : CompleteSpace P := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete hP.sph
+  have : CompleteSpace Q := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete hQ.sph
   have hroot := exists_isRoot_of_maximal (A := ⊤) (by simp) (fun x _ _ _ _ => trivial) hG
   intro b
   refine exists_graphFst_eq_of_maximal hG hQ.sph hroot (fun b _ _ => hQ.onto ‖b‖ (norm_nonneg _)) ?_ b trivial

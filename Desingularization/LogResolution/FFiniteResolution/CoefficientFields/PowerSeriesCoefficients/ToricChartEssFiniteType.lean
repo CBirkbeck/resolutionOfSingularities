@@ -211,6 +211,7 @@ def ResidueTrdegFractionFieldLeOfEssFiniteType : Prop :=
 
 variable {p}
 
+omit [Fact (Nat.Prime p)] in
 theorem residueIndepCardBddAboveOfEssFiniteType : ResidueIndepCardBddAboveOfEssFiniteType.{u} p := by
   intro Ω _ _ _ w _ κ₀ K hE N τ d0 _ _ _
   have hle : ∀ c : κ₀, w (c : Ω) ≤ 1 := fun c => by
@@ -229,6 +230,7 @@ theorem residueIndepCardBddAboveOfEssFiniteType : ResidueIndepCardBddAboveOfEssF
     exact Desingularization.LogResolution.LocalUniformizationCharts.CenterLocalization.eq_one_of_mul_eq_one_of_le_one (hle c) (hle c⁻¹) hm
   exact (Desingularization.LogResolution.Henselization.AbhyankarIndependence.bddAbove_card_independent_values_residues (w := w) htriv K).2
 
+omit [Fact (Nat.Prime p)] in
 theorem residueTrdegFractionFieldLe_of_residueIndepCardBddAbove (hb : ResidueIndepCardBddAboveOfEssFiniteType.{u} p) : ResidueTrdegFractionFieldLeOfEssFiniteType.{u} p := by
   intro Ω _ _ _ w hcw κ₀ K hE N τ d0 hSp hRk hF
   obtain ⟨j, hj⟩ := exists_ringHom_valuation_sub_lt_one w κ₀ d0.κ'' d0.triv d0.res.1

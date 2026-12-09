@@ -100,7 +100,7 @@ theorem algebraicIndependent_homogeneousBasisElement (G : TorusGrading k K j) : 
   rw [algebraicIndependent_iff]
   intro p hp
   by_contra hne
-  obtain ⟨d0, hd0⟩ := Finset.nonempty_iff_ne_empty.mpr (mt MvPolynomial.support_eq_empty.mp hne)
+  obtain ⟨d0, hd0⟩ := Finset.ne_empty_iff_nonempty.mp (mt MvPolynomial.support_eq_empty.mp hne)
   rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq'] at hp
   let v : p.support → K := fun d =>
     algebraMap (degreeZeroField G) K (p.coeff d) * ∏ i, homogeneousBasisElement G i ^ (d : Fin G.rank →₀ ℕ) i

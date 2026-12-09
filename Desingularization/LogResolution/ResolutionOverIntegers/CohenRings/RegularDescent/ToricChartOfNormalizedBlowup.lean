@@ -15,6 +15,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem polynomialChart_away (A : Subalgebra k K) (f : K) {l : ℕ} (v : Fin l → K') :
     polynomialChart (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.away A f) v = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.away (polynomialChart A v) (algebraMap K K' f) := by
   have hup : (mapToExtensionField (K' := K') (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.away A f) : Set K') ⊆ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.away (polynomialChart A v) (algebraMap K K' f) := by
@@ -47,6 +48,7 @@ theorem polynomialChart_away (A : Subalgebra k K) (f : K) {l : ℕ} (v : Fin l �
       rw [← map_inv₀]
       exact Algebra.subset_adjoin (Or.inl ⟨_, Algebra.subset_adjoin (Or.inr rfl), rfl⟩)
 
+omit [FaithfulSMul k K] [Algebra k K'] [FaithfulSMul k K'] [IsScalarTower k K K'] in
 theorem isLaurentMonomial_of_coordinate_eq {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c c' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) (e : Fin c.n ≃ Fin c'.n)
     (hx : ∀ i, ((c'.xA (e i) : c'.A) : K) = ((c.xA i : c.A) : K)) (hxs : ∀ i, e i ∈ c'.C.xs ↔ i ∈ c.C.xs)
     {l : ℕ} (v : Fin l → K') {χ : K'} (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsLaurentMonomial c v χ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsLaurentMonomial c' v χ := by

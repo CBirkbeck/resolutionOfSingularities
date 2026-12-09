@@ -52,7 +52,7 @@ theorem hasAnalyticFramesOfBaseChange_of_isometriesTransitive {k : Type u} [Fiel
       have := sum_smul_eq_sum_smul_sum_comp (R := P) (V := P) σ (fun a l' => (frameCoeffMatrix a l' : P)) (fun b => if b = a then 1 else 0)
         (fun l' => η (hS l'))
       simp only [smul_eq_mul, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
-        if_true] at this
+        ite_true] at this
       rw [this]; rfl
     simp only [hup, hΦ']
     rw [hΦt l, key]

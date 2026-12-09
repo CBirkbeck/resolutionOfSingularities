@@ -4,7 +4,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ResidueIndependence
+namespace Desingularization.LogResolution.LocalUniformizationCharts.ResidueIndependence
 open Desingularization.LogResolution.ThickLocalUniformization
 
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
@@ -31,7 +31,7 @@ theorem exists_surjective_residueMap (hw : ∀ c : k, c ≠ 0 → w (algebraMap 
       zero_mem' := by simp
       smul_mem' := fun c x hx => by
         show w ((c : Ω) * x) < 1
-        rw [map_mul]; exact mul_lt_one_of_nonneg_of_lt_one_right c.2 (by positivity) hx }
+        rw [map_mul]; exact (mul_le_of_le_one_left (by positivity) c.2).trans_lt hx }
   have hI : I.IsMaximal := by
     rw [Ideal.isMaximal_iff]
     refine ⟨fun h => ?_, fun J x hIdealLe hx hxJ => ?_⟩
@@ -119,7 +119,7 @@ theorem exists_monic_of_not_algebraicIndependentResidues_cons (hw : ∀ c : k, c
     exact R.mul_mem (hinv _ (hmem R W hWR _) hc) (hmem R W hWR _)
   · rw [eval_mul, eval_C, map_mul, map_inv₀, hc, inv_one, one_mul]; exact h2
 
-theorem bddAbove_card_algebraicIndependentResidues (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) [Algebra.EssFiniteType k Ω] :
+theorem bddAbove_card_algebraicIndependentResidues (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) [Algebra.EssFiniteType k Ω] :
     BddAbove {m | ∃ W : Fin m → Ω, Desingularization.AlgebraicIndependentResidues k w W} := by
   obtain ⟨n, hn⟩ := Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 k Ω)
   refine ⟨n, fun m ⟨W, hW⟩ => ?_⟩
@@ -137,7 +137,7 @@ theorem exists_monic_of_algebraicIndependentResidues (hw : ∀ c : k, c ≠ 0 �
     omega
 
 theorem exists_algebraicIndependentResidues_of_integral (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) [Algebra.EssFiniteType k Ω] {R : Subalgebra k Ω}
-    (hR : ∀ f ∈ R, w f ≤ 1) (hinv : ∀ f ∈ R, w f = 1 → f⁻¹ ∈ R)
+    (hR : ∀ f ∈ R, w f ≤ 1) (_ : ∀ f ∈ R, w f = 1 → f⁻¹ ∈ R)
     (hint : ∀ f, w f ≤ 1 → ∃ G : Polynomial Ω, G.Monic ∧ (∀ i, G.coeff i ∈ R) ∧ w (G.eval f) < 1) :
     ∃ W : Fin (Desingularization.residueTrdeg k w) → Ω, (∀ l, W l ∈ R) ∧ Desingularization.AlgebraicIndependentResidues k w W := by
   classical
@@ -169,11 +169,11 @@ theorem exists_algebraicIndependentResidues_of_integral (hw : ∀ c : k, c ≠ 0
     have hI : IsIntegral E (ρ f) := ⟨G'.map φ, hm.map φ, by
       rw [eval₂_map, ← hz, eval_map]
       exact (hom_eval₂ G' _ ρ.toRingHom f).symm⟩
-    letI : CommRing E := E.toCommRing
-    letI : Algebra A E := E.algebra
-    letI : Algebra E F := E.toAlgebra
-    letI : Algebra A F := A.toAlgebra
-    letI : IsScalarTower A E F :=
+    let : CommRing E := E.toCommRing
+    let : Algebra A E := E.algebra
+    let : Algebra E F := E.toAlgebra
+    let : Algebra A F := A.toAlgebra
+    let : IsScalarTower A E F :=
       IsScalarTower.of_algebraMap_eq (R := A) (S := E) (A := F) fun _ => rfl
     have hinj : Function.Injective (algebraMap E F) := Subtype.val_injective
     have : Algebra.IsAlgebraic A E := ⟨fun a =>
@@ -202,4 +202,4 @@ theorem exists_algebraicIndependentResidues_of_integral (hw : ∀ c : k, c ≠ 0
   have h5 := h4.trans (Set.encard_image_le _ _)
   simpa using h5
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ResidueIndependence
+end Desingularization.LogResolution.LocalUniformizationCharts.ResidueIndependence

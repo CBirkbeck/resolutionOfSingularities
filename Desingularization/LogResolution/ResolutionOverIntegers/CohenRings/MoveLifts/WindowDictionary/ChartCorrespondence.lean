@@ -29,10 +29,12 @@ namespace ChartFormCorrespondence
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {Vp : PerfectCompleteValuation p O}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ChartFormCorrespondence.span_pair_eq_of_span_eq {a ξ ξ' : WittVector p O} (hs : Ideal.span {ξ} = Ideal.span {ξ'}) :
     Ideal.span ({a, ξ'} : Set (WittVector p O)) = Ideal.span ({a, ξ} : Set (WittVector p O)) := by
   rw [Ideal.span_insert, Ideal.span_insert, hs]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ChartFormCorrespondence.mem_span_pair_iff_of_sub_mem {a ξ x x' : WittVector p O} (hx : x' - x ∈ Ideal.span {ξ}) :
     x' ∈ Ideal.span ({a, ξ} : Set (WittVector p O)) ↔ x ∈ Ideal.span ({a, ξ} : Set (WittVector p O)) := by
   have hle : Ideal.span {ξ} ≤ Ideal.span ({a, ξ} : Set (WittVector p O)) := Ideal.span_mono (by simp)

@@ -17,9 +17,12 @@ noncomputable def homogeneousCoordinates : Fin (N + 1) → PolynomialFractionFie
 
 variable {Λ N}
 
+omit [IsDomain Λ] in
 @[simp] theorem homogeneousCoordinates_zero : homogeneousCoordinates Λ N 0 = 1 := rfl
+omit [IsDomain Λ] in
 @[simp] theorem homogeneousCoordinates_succ (i : Fin N) : homogeneousCoordinates Λ N i.succ = algebraMap (AffinePolynomialRing Λ N) (PolynomialFractionField Λ N) (X i) := rfl
 
+omit [IsDomain Λ] in
 theorem algebraMap_affinePolynomialRing_injective : Function.Injective (algebraMap (AffinePolynomialRing Λ N) (PolynomialFractionField Λ N)) := IsFractionRing.injective _ _
 
 theorem homogeneousCoordinates_ne_zero (a : Fin (N + 1)) : homogeneousCoordinates Λ N a ≠ 0 := by
@@ -57,6 +60,7 @@ theorem algebraMap_mem_adjoin_chartZeroCoordinates (p : AffinePolynomialRing Λ 
     rw [map_mul]
     exact Subalgebra.mul_mem _ hp (Algebra.subset_adjoin ⟨i, chartZeroCoordinates_eq i⟩)
 
+omit [IsDomain Λ] in
 theorem isAlgebraic_of_mul_eq (B : Subalgebra Λ (PolynomialFractionField Λ N)) {b c z : PolynomialFractionField Λ N} (hb : b ∈ B) (hc : c ∈ B) (hb0 : b ≠ 0)
     (h : b * z = c) : IsAlgebraic B z := by
   refine ⟨Polynomial.C (⟨b, hb⟩ : B) * Polynomial.X - Polynomial.C ⟨c, hc⟩, ?_, ?_⟩

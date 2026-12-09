@@ -89,6 +89,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [Algebra K K']
   [IsScalarTower k K K']
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem evalToField_monomial (A : Subalgebra k K) {l : ℕ} (v : Fin l → K') (d : Fin l →₀ ℕ) (c : A) :
     LaurentSubalgebraEvaluation.evalToField A v (MvPolynomial.monomial d c) = algebraMap K K' (c : K) * ∏ i, v i ^ d i := by
   rw [MvPolynomial.monomial_eq, map_mul, LaurentSubalgebraEvaluation.evalToField_C, Finsupp.prod_fintype _ _ (fun i => pow_zero _), map_prod]
@@ -149,8 +150,8 @@ theorem apply_eq_mul_twistFactor_of_mem_piece (A : Subalgebra k K) (πB : A) {l 
     have h0 := LaurentSubalgebraEvaluation.evalToField_injective_of_algebraicIndependent A hv (hoff.trans (map_zero _).symm)
     have := congrArg (MvPolynomial.coeff d) h0
     rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero_apply] at this
-    rw [Finset.sum_eq_single d (fun b _ hb => by rw [MvPolynomial.coeff_monomial, if_neg hb])
-      (fun h => absurd (Finset.mem_filter.2 ⟨hd, hne⟩) h), MvPolynomial.coeff_monomial, if_pos rfl] at this
+    rw [Finset.sum_eq_single d (fun b _ hb => by rw [MvPolynomial.coeff_monomial, ite_eq_right hb])
+      (fun h => absurd (Finset.mem_filter.2 ⟨hd, hne⟩) h), MvPolynomial.coeff_monomial, ite_eq_left rfl] at this
     exact this
   have hF' : e' (ι F) = e (ι F) * twistFactor t m' := by
     conv_lhs => rw [F.as_sum]

@@ -76,6 +76,7 @@ variable {H : ℕ → Type u} [∀ n, NormedField (H n)] [∀ n, IsUltrametricDi
 variable {p : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p] {κ : Type u} [Field κ]
   (F : FrobeniusFiniteFrame p E κ)
 
+omit [IsUltrametricDist K] in
 private theorem linearSubst_mem_span_of_norm_le_one (hS : ResidueNormSubstEqZeroXZeroEqOne.{u} p) (h : F.ReducedIdealEqWithUnit)
     (hON : ∀ (H : Type u) [NormedField H] [IsUltrametricDist H] [CompleteSpace H] (T : E →+* H),
       (∀ y, ‖T y‖ = ‖y‖) → F.PreservesOrthonormalWithUnit T)

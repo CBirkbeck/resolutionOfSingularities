@@ -48,6 +48,7 @@ theorem isSeparablyGenerated_of_range_eq {ι ι' : Type} {x : ι → K} {y : ι'
     (hx : IsSeparablyGenerated k x) : IsSeparablyGenerated k y := by
   unfold IsSeparablyGenerated at *; rw [← h]; exact hx
 
+omit [Field K'] in
 theorem range_sumElim_reindex {σ : Type} {N : ℕ} (e : Fin N ≃ σ) (x : σ → K') (T : K') :
     Set.range (Sum.elim (fun a => x (e a)) (fun _ : Unit => T)) = Set.range (Sum.elim x (fun _ : Unit => T)) := by
   ext g; constructor

@@ -13,16 +13,18 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} 
 noncomputable def exponentFinsupp (I : Fin j → Fin p) : Fin j →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun m => (I m : ℕ)
 
+omit [Fact (Nat.Prime p)] in
 lemma exponentFinsupp_apply (I : Fin j → Fin p) (m : Fin j) : exponentFinsupp I m = I m := by
   simp [exponentFinsupp]
 
 lemma exponentFinsupp_eq_sum (I : Fin j → Fin p) : exponentFinsupp I = ∑ m, Finsupp.single m (I m : ℕ) := by
   ext m
   rw [Finsupp.finsetSum_apply, Finset.sum_eq_single m (fun b _ hb => by
-    rw [Finsupp.single_apply, if_neg hb]) (by simp), Finsupp.single_eq_same, exponentFinsupp_apply]
+    rw [Finsupp.single_apply, ite_eq_right hb]) (by simp), Finsupp.single_eq_same, exponentFinsupp_apply]
 
 noncomputable def monomialX (I : Fin j → Fin p) : Polydisc.PolydiscSeries j P := ∏ m, X m ^ (I m : ℕ)
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma monomialX_eq (I : Fin j → Fin p) : (monomialX I : Polydisc.PolydiscSeries j P) = monomial (exponentFinsupp I) 1 := by
   rw [monomialX]
   simp_rw [X_pow_eq]
@@ -30,6 +32,7 @@ lemma monomialX_eq (I : Fin j → Fin p) : (monomialX I : Polydisc.PolydiscSerie
 
 noncomputable def seriesPBasisSum (a : (Fin j → Fin p) → Polydisc.PolydiscSeries j P) : Polydisc.PolydiscSeries j P := ∑ I, monomialX I * a I ^ p
 
+omit [Fact (Nat.Prime p)] in
 lemma exponentFinsupp_sub_ne_smul_of_ne {I J : Fin j → Fin p} (h : I ≠ J) (L L' : Fin j →₀ ℕ)
     (hle : exponentFinsupp I ≤ exponentFinsupp J + p • L) : exponentFinsupp J + p • L - exponentFinsupp I ≠ p • L' := by
   intro heq
@@ -46,10 +49,11 @@ lemma exponentFinsupp_sub_ne_smul_of_ne {I J : Fin j → Fin p} (h : I ≠ J) (L
     Nat.mod_eq_of_lt (I m).isLt] at h4
   exact hm (Fin.ext h4.symm)
 
+omit [IsUltrametricDist P] in
 lemma coeff_seriesPBasisSum (a : (Fin j → Fin p) → Polydisc.PolydiscSeries j P) (J : Fin j → Fin p) (L : Fin j →₀ ℕ) :
     coeff (exponentFinsupp J + p • L) (seriesPBasisSum a) = coeff L (a J) ^ p := by
   rw [seriesPBasisSum, map_sum, Finset.sum_eq_single J]
-  · rw [monomialX_eq, coeff_monomial_mul, if_pos le_self_add, one_mul, add_tsub_cancel_left,
+  · rw [monomialX_eq, coeff_monomial_mul, ite_eq_left le_self_add, one_mul, add_tsub_cancel_left,
       coeff_pow_smul]
   · intro I _ hNe
     rw [monomialX_eq, coeff_monomial_mul]
@@ -64,6 +68,7 @@ lemma exists_eq_exponentFinsupp_add_smul (K : Fin j →₀ ℕ) : ∃ (J : Fin j
   ext m
   simp [exponentFinsupp_apply, Nat.mod_add_div]
 
+omit [CharP P p] in
 lemma hasBoundedCoeffs_seriesPBasisSum {a : (Fin j → Fin p) → Polydisc.PolydiscSeries j P} (ha : ∀ I, HasBoundedCoeffs (a I)) : HasBoundedCoeffs (seriesPBasisSum a) :=
   hasBoundedCoeffs_sum _ _ fun I _ => hasBoundedCoeffs_mul (by rw [monomialX_eq]; exact ⟨1, fun K => by
     rw [coeff_monomial]; split_ifs <;> simp⟩) (hasBoundedCoeffs_pow (ha I) p)
@@ -79,6 +84,7 @@ theorem supNorm_pow_le_seriesPBasisSum {a : (Fin j → Fin p) → Polydisc.Polyd
   · push Not at hK
     rw [coeff_pow_of_not_dvd _ _ hK, norm_zero]; exact supNorm_nonneg _
 
+omit [IsUltrametricDist P] in
 theorem exists_eq_seriesPBasisSum [IsAlgClosed P] {f : Polydisc.PolydiscSeries j P} (hf : HasBoundedCoeffs f) :
     ∃ a : (Fin j → Fin p) → Polydisc.PolydiscSeries j P, (∀ I, HasBoundedCoeffs (a I)) ∧ f = seriesPBasisSum a := by
   have hp := (Fact.out : p.Prime)

@@ -56,7 +56,7 @@ theorem isCenter_of_dominates_unitBallSubalgebra {P : UntiltPoint Vp Λ K t} {R 
 
 theorem seminorm_prod_coordinate_pow_lt_one_of_isChartLift {π : IdealSheaf Λ K} {U : PointSpace Λ K} (c : ZariskiChart p π U) (P : UntiltPoint Vp Λ K t)
     (j : c.S →+* WittVector p O) (τ : Fin c.n → O) (hl : IsChartLift c (AlgHom.id Λ K) P j τ) :
-    ∃ hg : ((∏ i, c.xA i ^ c.C.α i : c.A) : K) ∈ P.R,
+    ∃ _ : ((∏ i, c.xA i ^ c.C.α i : c.A) : K) ∈ P.R,
       P.seminorm ((∏ i, c.xA i ^ c.C.α i : c.A) : K) < 1 := by
   classical
   have hsa : Ideal.Quotient.mk _ (∏ i, c.C.coord i ^ c.C.α i) = c.fch.ι (∏ i, c.xA i ^ c.C.α i) := by
@@ -81,7 +81,7 @@ theorem seminorm_prod_coordinate_pow_lt_one_of_isChartLift {π : IdealSheaf Λ K
   have hP' : ((∏ i, c.xA i ^ c.C.α i : c.A) : K) ∈ P.R := hP
   have hv : P.seminorm ((∏ i, c.xA i ^ c.C.α i : c.A) : K) = (untiltFieldNorm Vp P.ξ (P.η ⟨_, hP⟩) : ℝ) := by
     unfold UntiltPoint.seminorm
-    rw [dif_pos hP']
+    rw [dite_eq_left hP']
     rfl
   rw [hv]
   have : untiltFieldNorm Vp P.ξ (P.η ⟨_, hP⟩) < 1 := by

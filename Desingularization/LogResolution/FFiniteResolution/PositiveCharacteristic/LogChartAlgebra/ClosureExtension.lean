@@ -14,5 +14,4 @@ theorem closureExtensionOfIdeal_of_gradedSubalgebraProperties (hB : SubalgebraSp
   · intros
     first
       | (apply isHomogeneousIdeal_extendFromOpen hB hG hVr hV hJ W <;> assumption)
-      | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ClosureExtensionOfIdeal.isHomogeneousIdeal_extendFromOpen hB hG hVr hV hJ W ‹_› ‹_›
 end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras

@@ -16,8 +16,9 @@ theorem norm_aeval_le_one (htriv : ∀ c : k, ‖algebraMap k (Ω) c‖ ≤ 1) {
   | add p q hp hq =>
     rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp hq)
   | mul_X p i hp =>
-    rw [map_mul, aeval_X, norm_mul]; exact mul_le_one₀ hp (norm_nonneg _) (hY i)
+    rw [map_mul, aeval_X, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp).trans (hY i)
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_mem_of_forall_mem {K₀ : IntermediateField k (Ω)} {ι : Type*} {Y : ι → Ω}
     (hY : ∀ i, Y i ∈ K₀) (P : MvPolynomial ι k) : aeval Y P ∈ K₀ := by
   induction P using MvPolynomial.induction_on with
@@ -25,10 +26,12 @@ theorem aeval_mem_of_forall_mem {K₀ : IntermediateField k (Ω)} {ι : Type*} {
   | add p q hp hq => rw [map_add]; exact add_mem hp hq
   | mul_X p i hp => rw [map_mul, aeval_X]; exact mul_mem hp (hY i)
 
+omit [IsUltrametricDist Ω] in
 theorem laurentMonomial_mem {K₀ : IntermediateField k (Ω)} {ι : Type} [Fintype ι] {Y : ι → Ω}
     (hY : ∀ i, Y i ∈ K₀) (a : ι → ℤ) : laurentMonomial Y a ∈ K₀ := by
   unfold laurentMonomial; exact prod_mem fun i _ => zpow_mem (hY i) _
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_sumElim_eq_eval₂_sumAlgEquiv {n c : ℕ} (W : Fin n → Ω) (ζ : Fin c → Ω)
     (Q : MvPolynomial (Fin c ⊕ Fin n) k) :
     aeval (Sum.elim ζ W) Q = eval₂ (aeval W).toRingHom ζ (sumAlgEquiv k (Fin c) (Fin n) Q) := by
@@ -53,6 +56,7 @@ theorem toPolynomialInLastVariables_ne_zero {n c : ℕ} {P : MvPolynomial (Fin (
     (map_eq_zero_iff _ (sumAlgEquiv k (Fin c) (Fin n)).injective).1 h
   exact (map_eq_zero_iff _ (rename_injective _ (finSumFinSwapEquiv n c).symm.injective)).1 h1
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_append_eq_sum_toPolynomialInLastVariables {n c : ℕ} (W : Fin n → Ω) (ζ : Fin c → Ω)
     (P : MvPolynomial (Fin (n + c)) k) :
     aeval (Fin.append W ζ) P =
@@ -79,13 +83,14 @@ theorem prod_unitMonomial_pow_eq_laurentMonomial (m : Fin D.c' →₀ ℕ) : ∏
   rw [laurentMonomial_zsmul, zpow_natCast]
   rfl
 
+omit hu in
 theorem laurentMonomial_sumElim_monomialExponent (m : Fin D.c' →₀ ℕ) : laurentMonomial (Sum.elim x T) (monomialExponent D m) =
     laurentMonomial x (fun j => monomialExponent D m (Sum.inl j)) * laurentMonomial T (fun i => monomialExponent D m (Sum.inr i)) := by
   rw [laurentMonomial_eq_prod_inl_mul_prod_inr]; rfl
 
 theorem norm_laurentMonomial_monomialExponent (m : Fin D.c' →₀ ℕ) : ‖laurentMonomial (Sum.elim x T) (monomialExponent D m)‖ = 1 := by
   rw [← prod_unitMonomial_pow_eq_laurentMonomial D hu, norm_prod]
-  exact Finset.prod_eq_one fun l _ => by rw [norm_pow, D.norm_unitMonomial hu l, one_pow]
+  exact Finset.prod_eq_one fun l _ => by rw [norm_pow, D.norm_unitMonomial l, one_pow]
 
 theorem monomialExponent_inr_injective (hVx : Desingularization.MultiplicativelyIndependentValues (normValuation (Ω)) x) {m m' : Fin D.c' →₀ ℕ}
     (h : (fun i => monomialExponent D m (Sum.inr i)) = (fun i => monomialExponent D m' (Sum.inr i))) : m = m' := by
@@ -93,7 +98,7 @@ theorem monomialExponent_inr_injective (hVx : Desingularization.Multiplicatively
   have hT : ∀ i, T i ≠ 0 := fun i => hu (Sum.inr i)
   have e1 := norm_laurentMonomial_monomialExponent D hu m
   have e2 := norm_laurentMonomial_monomialExponent D hu m'
-  rw [laurentMonomial_sumElim_monomialExponent D hu, norm_mul] at e1 e2
+  rw [laurentMonomial_sumElim_monomialExponent D, norm_mul] at e1 e2
   rw [h] at e1
   have hTn : ‖laurentMonomial T (fun i => monomialExponent D m' (Sum.inr i))‖ ≠ 0 := norm_ne_zero_iff.2 (laurentMonomial_ne_zero hT _)
   have h1 : ‖laurentMonomial x (fun j => monomialExponent D m (Sum.inl j))‖ = ‖laurentMonomial x (fun j => monomialExponent D m' (Sum.inl j))‖ :=
@@ -105,7 +110,7 @@ theorem monomialExponent_inr_injective (hVx : Desingularization.Multiplicatively
     rw [hm, norm_mul, norm_inv, h1]
     exact mul_inv_cancel₀ (norm_ne_zero_iff.2 (laurentMonomial_ne_zero hx _))
   have hw : ∏ i, normValuation (Ω) (x i) ^ a i = 1 := by
-    have : normValuation (Ω) (laurentMonomial x a) = 1 := NNReal.eq (by rw [normValuation_apply, coe_nnnorm, NNReal.coe_one]; exact hn)
+    have : normValuation (Ω) (laurentMonomial x a) = 1 := NNReal.eq (by rw [normValuation_apply, coe_nnNorm, NNReal.coe_one]; exact hn)
     rw [← this, laurentMonomial, map_prod]
     exact Finset.prod_congr rfl fun i _ => (map_zpow₀ _ _ _).symm
   have ha0 := hVx.2 a hw
@@ -137,12 +142,12 @@ theorem algebraicIndependentResidues_append_unitMonomial (htriv : ∀ c : k, ‖
     intro i
     refine Fin.addCases (fun j => ?_) (fun l => ?_) i
     · rw [Fin.append_left]; exact TranslatedPoint.norm_le_one_of_mem_localRing C₀ (C₀.W_mem j)
-    · rw [Fin.append_right, D.norm_unitMonomial hu l]
+    · rw [Fin.append_right, D.norm_unitMonomial l]
   have hup := norm_aeval_le_one htriv hY P
   set Q := toPolynomialInLastVariables k P with hQ
   have hQ0 : Q ≠ 0 := toPolynomialInLastVariables_ne_zero hP
   obtain ⟨m₀, hm₀⟩ : Q.support.Nonempty :=
-    Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
+    Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, MvPolynomial.support_eq_empty])
   have hxK : ∀ i, C₀.x i ∈ K₀ := fun i => TranslatedPoint.mem_of_mem_localRing C₀ (C₀.x_mem i).1
   have hWK : ∀ l, C₀.W l ∈ K₀ := fun l => TranslatedPoint.mem_of_mem_localRing C₀ (C₀.W_mem l)
   let c : (Fin D.c' →₀ ℕ) → K₀ := fun m =>
@@ -153,15 +158,15 @@ theorem algebraicIndependentResidues_append_unitMonomial (htriv : ∀ c : k, ‖
   have hL := norm_coeff_mul_laurentMonomial_le_norm_sum hT0 hG Q.support c (fun m i => MonomialExponent.monomialExponent D m (Sum.inr i)) hβ m₀ hm₀
   have hterm : ∀ m, (c m : Ω) * laurentMonomial T (fun i => MonomialExponent.monomialExponent D m (Sum.inr i)) =
       aeval C₀.W (Q.coeff m) * ∏ l, D.unitMonomial l ^ m l := fun m => by
-    rw [MonomialExponent.prod_unitMonomial_pow_eq_laurentMonomial D hu, MonomialExponent.laurentMonomial_sumElim_monomialExponent D hu, ← mul_assoc]
+    rw [MonomialExponent.prod_unitMonomial_pow_eq_laurentMonomial D hu, MonomialExponent.laurentMonomial_sumElim_monomialExponent D, ← mul_assoc]
   simp only [hterm] at hL
   rw [hQ, ← aeval_append_eq_sum_toPolynomialInLastVariables C₀.W D.unitMonomial P, ← hQ] at hL
   have hres : ‖aeval C₀.W (Q.coeff m₀)‖ = 1 := by
     have := C₀.resIndep (Q.coeff m₀) (MvPolynomial.mem_support_iff.1 hm₀)
     have := congrArg (fun z : NNReal => (z : ℝ)) this
-    simpa only [normValuation_apply, coe_nnnorm, NNReal.coe_one] using this
+    simpa only [normValuation_apply, coe_nnNorm, NNReal.coe_one] using this
   rw [norm_mul, hres, one_mul, MonomialExponent.prod_unitMonomial_pow_eq_laurentMonomial D hu, MonomialExponent.norm_laurentMonomial_monomialExponent D hu] at hL
   have h1 : ‖aeval (Fin.append C₀.W D.unitMonomial) P‖ = 1 := le_antisymm hup hL
-  exact NNReal.eq (by rw [normValuation_apply, coe_nnnorm, NNReal.coe_one]; exact h1)
+  exact NNReal.eq (by rw [normValuation_apply, coe_nnNorm, NNReal.coe_one]; exact h1)
 
 end Desingularization.SemistableReduction.EquivariantActions.MonomialRefinement

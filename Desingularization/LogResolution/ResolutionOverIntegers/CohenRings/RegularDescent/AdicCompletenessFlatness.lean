@@ -79,7 +79,7 @@ theorem isAdicComplete_span_of_span_algebraMap (hB : IsAdicComplete (Ideal.span 
 
 theorem flat_of_isAdicComplete [IsNoetherianRing A] (hB : IsAdicComplete (Ideal.span {algebraMap A B x}) B) :
     Module.Flat A B := by
-  haveI := isAdicComplete_span_of_span_algebraMap hB
+  have := isAdicComplete_span_of_span_algebraMap hB
   let φ : AdicCompletion (Ideal.span {x}) A →ₗ[A] AdicCompletion (Ideal.span {x}) B :=
     (AdicCompletion.map (Ideal.span {x}) (Algebra.linearMap A B)).restrictScalars A
   have hφ : Function.Bijective φ := ⟨adicCompletionMap_injective hinj, adicCompletionMap_surjective hsurj hinj⟩

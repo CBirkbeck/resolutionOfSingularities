@@ -83,7 +83,7 @@ private theorem remarkSeq_ne_none {k : Type u} [Field k] {X : Scheme.{u}}
   have he : remarkSeq s J μ σ = some ((MarkedBlowupData.ofMarkedSeq σ).toMarkedData
       (s.proj s.length ≫ p) (s.ideal s.length) m (s.boundary s.length) hm) := by
     unfold remarkSeq
-    exact dif_pos hm
+    exact dite_eq_left hm
   rw [he]
   exact Option.some_ne_none _
 
@@ -563,7 +563,7 @@ private theorem orderRedAlg_isPullbackSeq_of_baseChange (hG : GeomInputs.{u})
       (orderRedAlg hinv T (recCall T A)).toBlowupSeq
       (orderRedAlg hinv T' (recCall T' A)).toBlowupSeq hU hdead
     exact cc.isPullbackSeq
-  · have hT'ne : (coSupport T'.ideal T'.mult).Nonempty := Set.nonempty_iff_ne_empty.2 hemp
+  · have hT'ne : (coSupport T'.ideal T'.mult).Nonempty := Set.ne_empty_iff_nonempty.1 hemp
     have hTne : (coSupport T.ideal T.mult).Nonempty := by
       rcases Set.eq_empty_or_nonempty (coSupport T.ideal T.mult) with h | h
       · exfalso

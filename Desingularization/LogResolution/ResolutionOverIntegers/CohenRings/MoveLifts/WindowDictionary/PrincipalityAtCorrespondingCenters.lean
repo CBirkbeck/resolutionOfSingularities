@@ -45,9 +45,9 @@ theorem chartUnits_mem {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R 
   have h := C.mem (Pi.single i 1) ((hC _).2 fun j => by
     by_cases hj : j = i
     · subst hj; simp
-    · simp [Pi.single_apply, hj])
-  rw [coe_prod_zpow_eq_prod_pow_toNat C.e _ (fun j => by by_cases hj : j = i <;> simp [Pi.single_apply, hj])] at h
-  rwa [Finset.prod_eq_single i (fun j _ hj => by simp [Pi.single_apply, hj]) (by simp), Pi.single_eq_same,
+    · simp [hj])
+  rw [coe_prod_zpow_eq_prod_pow_toNat C.e _ (fun j => by by_cases hj : j = i <;> simp [hj])] at h
+  rwa [Finset.prod_eq_single i (fun j _ hj => by simp [hj]) (by simp), Pi.single_eq_same,
     Int.toNat_one, pow_one] at h
 
 theorem toFun_prod_zpow_chartUnits {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) (hC : ∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a i)
@@ -163,8 +163,8 @@ theorem principalIffAtCorrespondingCentersEveryBase_of_transferNorm (p : ℕ) [F
   have hF := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.isFrobeniusFinite_of_frobeniusLiftBase hB
   exact principalIffAtCorrespondingCenters_of_existsSncCoordsSameNorms Vp Λ kb hB (hN O Vp red s t φ hB) (hTub O Vp red s t φ hB)
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.seminormPointLiftsToUntiltPoint_of_frobeniusLiftBase Λ p kb red s t φ hB)
-    (fun n S _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.everyPointCorrespondsToTilt Vp n S) (fun n S _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.correspondenceIffNearTeichmullerLift Vp n S)
-    (fun K Kb _ _ _ _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.existsUntiltPointOfLiftOfBoundaryParameters Vp Λ K kb Kb hB)
+    (fun n S _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.everyPointCorrespondsToTilt Vp n S) (fun n S _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.correspondenceIffNearTeichmullerLift Vp n S)
+    (fun K Kb _ _ _ _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsUntiltPointOfLiftOfBoundaryParameters Vp Λ K kb Kb hB)
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.varietyProperties Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties Λ hB)
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.normalizedBlowupProperties Λ hB hFN) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativeCriterion Λ hB)
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.chartAxioms kb) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.varietyProperties kb) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.idealSheafProperties kb) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.valuativePointProperties kb)

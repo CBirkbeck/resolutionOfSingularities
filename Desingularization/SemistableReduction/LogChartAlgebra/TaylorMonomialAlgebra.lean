@@ -96,7 +96,7 @@ end
 
 lemma zpowProdHom_single {r : ℕ} {G : Type*} [CommGroup G] (g : Fin r → G) (i : Fin r) :
     (zpowProdHom g (Pi.single i 1)).toMul = g i := by
-  rw [zpowProdHom_apply, Finset.prod_eq_single i (fun j _ hj => by simp [Pi.single_apply, hj]) (by simp)]
+  rw [zpowProdHom_apply, Finset.prod_eq_single i (fun j _ hj => by simp [hj]) (by simp)]
   simp
 
 end Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.TaylorMaps

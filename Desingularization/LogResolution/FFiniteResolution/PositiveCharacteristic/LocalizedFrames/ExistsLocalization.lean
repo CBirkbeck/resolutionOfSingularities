@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsLocalization (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) : ExistsLocalization k := by
   intro A J V hJ hV hne hinv
   have hXv : IsNormalSeparatedVariety A.space := A.F.var

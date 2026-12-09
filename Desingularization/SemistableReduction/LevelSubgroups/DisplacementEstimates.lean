@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [CompleteSpace P] in
 lemma norm_pow_sub_pow_le {u w : P} (hu : ‖u‖ ≤ 1) (hw : ‖w‖ ≤ 1) (e : ℕ) : ‖u ^ e - w ^ e‖ ≤ ‖u - w‖ := by
   induction e with
   | zero => simp
@@ -20,6 +21,7 @@ lemma norm_pow_sub_pow_le {u w : P} (hu : ‖u‖ ≤ 1) (hw : ‖w‖ ≤ 1) (e
     · rw [norm_mul]
       exact (mul_le_of_le_one_right (norm_nonneg _) hw).trans ih
 
+omit [CompleteSpace P] in
 lemma norm_mul_sub_mul_le_max {a a' b b' : P} (ha : ‖a‖ ≤ 1) (hb' : ‖b'‖ ≤ 1) :
     ‖a * b - a' * b'‖ ≤ max ‖a - a'‖ ‖b - b'‖ := by
   have h1 : a * b - a' * b' = a * (b - b') + (a - a') * b' := by ring
@@ -30,6 +32,7 @@ lemma norm_mul_sub_mul_le_max {a a' b b' : P} (ha : ‖a‖ ≤ 1) (hb' : ‖b'�
   · rw [norm_mul]
     exact mul_le_of_le_one_right (norm_nonneg _) hb'
 
+omit [CompleteSpace P] in
 lemma norm_mono_sub_mono_le {x y : Fin j → P} (hx : ∀ m, ‖x m‖ ≤ 1) (hy : ∀ m, ‖y m‖ ≤ 1) (I : Fin j →₀ ℕ) :
     ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval x I - Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval y I‖ ≤ ‖x - y‖ := by
   classical

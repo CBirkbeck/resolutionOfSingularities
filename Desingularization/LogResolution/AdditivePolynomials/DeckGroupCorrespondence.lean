@@ -43,7 +43,7 @@ theorem exists_corresponding_deckGroupAction (hU : FiberSystems.RingHomUniqueAnd
   let Φ : (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀) → (U.AA ≃+* U.AA) := fun δ₀ =>
     if h : IsDeckTransformation Y.S₀ hj δ₀ then (hg δ₀ h).choose else 1
   have hΦ : ∀ δ₀ (h : IsDeckTransformation Y.S₀ hj δ₀), IsAdmissibleAut Y U (Φ δ₀) ∧ IsInducedByDeck Y U δ₀ (Φ δ₀) := fun δ₀ h => by
-    simp only [Φ, dif_pos h]; exact (hg δ₀ h).choose_spec
+    simp only [Φ, dite_eq_left h]; exact (hg δ₀ h).choose_spec
   let Γ := admissibleAutSubgroup hD0 hK (Y := Y) (U := U)
   have hmem : ∀ δ, δ ∈ Γ ↔ IsAdmissibleAut Y U δ := fun δ => Iff.rfl
   refine ⟨⟨Γ, displacement U, fun δ hδ => ((hmem δ).1 hδ).iso, fun δ hδ => ((hmem δ).1 hδ).fixes_range,
@@ -68,7 +68,7 @@ theorem exists_corresponding_deckGroupAction (hU : FiberSystems.RingHomUniqueAnd
     obtain ⟨δ₀, hδ₀, hi⟩ := h.deck
     refine ⟨δ₀, ⟨hδ₀, ?_⟩, ?_⟩
     · rw [← displacement_eq_displacement_of_isInducedByDeck hU hT hK h hδ₀ hi]; exact hle
-    · exact isAdmissibleAut_eq_of_isInducedByDeck hU hT hK hA (hΦ δ₀ hδ₀).1 h hδ₀ (hΦ δ₀ hδ₀).2 hi
+    · exact isAdmissibleAut_eq_of_isInducedByDeck hU hK hA (hΦ δ₀ hδ₀).1 h hδ₀ (hΦ δ₀ hδ₀).2 hi
   · have h := (hmem δ).1 hδ
     obtain ⟨δ₀, hδ₀, hi⟩ := h.deck
     have hval : IsDeckDisplacementValue Y δ₀ (fun m => (deckShiftSubfield hK hδ₀ m : P)) := fun m f hf => by

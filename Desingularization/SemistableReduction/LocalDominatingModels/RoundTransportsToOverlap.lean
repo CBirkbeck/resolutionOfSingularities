@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem roundTransportsToOverlap_of_familyResults (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (_C : NormCalculus k) (FC : FamilyResults k) : RoundTransportsToOverlap k := by
   intro A B i T N s₀ V₀ C₀ c₀ J₀ c₀' s₁ V₁ C₁ c₁ J₁ c₁' hb₀ ha₀ hb₁ ha₁ ht₀ ht₁ σ hσ
   have var0 : Desingularization.LogRegularModels.IsNormalVariety C₀.X := C₀.var

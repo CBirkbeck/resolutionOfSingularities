@@ -25,7 +25,7 @@ variable (hA' : A' = Algebra.adjoin k ((A : Set K) ∪ {f | ∃ q ∈ Q', f = un
 
 include hA' in
 theorem faceOf_unitExponents : IsFace Q' (unitFaceOfLocalization A' P' e Q') :=
-  isFace_setOf_isUnitIn_unitMonomial (localizationAt A' P') e Q' (fun q hq => le_localizationAt A' P' (unitMonomial_mem_of_eq_adjoin hA' hq))
+  isFace_setOf_isUnitIn_unitMonomial (localizationAt A' P') e Q' (fun _ hq => le_localizationAt A' P' (unitMonomial_mem_of_eq_adjoin hA' hq))
 
 include hA' hP hP' hRR' in
 theorem localizationAt_le_localizationAt_contractIdeal : localizationAt A P ≤ localizationAt A (contractIdeal (le_of_eq_adjoin_union_unitMonomial hA') P') := by
@@ -55,7 +55,7 @@ theorem contractIdeal_le : contractIdeal (le_of_eq_adjoin_union_unitMonomial hA'
   rw [mem_contractIdeal_iff _ hP'] at ha
   exact ha (isUnitIn_of_le hRR' ((isUnitIn_localizationAt_iff hP a).2 hn))
 
-include hA' hP' in
+include hA' in
 theorem unitMonomial_mem_localizationAt_of_mem_span {w : Fin r → ℤ} (hw : w ∈ Submodule.span ℤ (unitFaceOfLocalization A' P' e Q')) : unitMonomial e w ∈ localizationAt A' P' := by
   obtain ⟨a, ha, b, hb, rfl⟩ := exists_eq_sub_of_mem_span (faceOf_unitExponents hA') hw
   rw [unitMonomial_sub, div_eq_mul_inv]

@@ -82,7 +82,7 @@ theorem norm_eval₂_le_one {A : Type*} {σ : Type*} [CommRing A] (π : A →+* 
   | add p q hp hq =>
     rw [eval₂_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp hq)
   | mul_X p k hp =>
-    rw [eval₂_mul, eval₂_X, norm_mul]; exact mul_le_one₀ hp (norm_nonneg _) (hw k)
+    rw [eval₂_mul, eval₂_X, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp).trans (hw k)
 
 end TateAlgebraHensel
 end Desingularization.SemistableReduction.FormalFlows

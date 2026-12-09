@@ -9,15 +9,18 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p : ℕ} [hp : Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n n' j m : ℕ}
 
+omit [CharP P p] hp in
 theorem hasSubst_originLift (T : HullSetting p η n n' j m) : HasSubst T.lift :=
   hasSubst_of_constantCoeff_zero fun a => (T.lift_int a).2
 
 noncomputable def taylorSubstLift (T : HullSetting p η n n' j m) : T.KK →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P :=
   ((MvPowerSeries.substAlgHom (R := P) (hasSubst_originLift T)).toRingHom).comp T.taylor
 
+omit [CharP P p] hp in
 theorem taylorSubstLift_apply (T : HullSetting p η n n' j m) (x : T.KK) : taylorSubstLift T x = subst T.lift (T.taylor x) := by
   simp [taylorSubstLift]
 
+omit [CharP P p] hp in
 theorem constantCoeff_taylorSubstLift (T : HullSetting p η n n' j m) (x : T.KK) : constantCoeff (taylorSubstLift T x) = x := by
   have e : T.taylor x = (T.taylor x - C (x : P)) + C (x : P) := by ring
   rw [taylorSubstLift_apply, e, subst_add (hasSubst_originLift T), subst_C, map_add,
@@ -35,12 +38,14 @@ theorem taylorSubstLift_coeffField_eq_C (T : HullSetting p η n n' j m) (c : P) 
     rw [taylorSubstLift_apply, ht, subst_add (hasSubst_originLift T), T.lift_st, subst_C, zero_add]
   · intro x; exact constantCoeff_taylorSubstLift T _
 
+omit [CharP P p] hp in
 theorem norm_coeff_taylorSubstLift_le (T : HullSetting p η n n' j m) (x : T.KK) (I : Fin m →₀ ℕ) :
     ‖coeff I (taylorSubstLift T x)‖ ≤ ‖(x : P)‖ := by
   rw [taylorSubstLift_apply]
   exact norm_coeff_subst_le (fun a => (T.lift_int a).2) (fun a => (T.lift_int a).1) (norm_nonneg _)
     (T.norm_coeff_taylor_le x) I
 
+omit [CharP P p] hp in
 theorem sum_mul_mem_ambientField (T : HullSetting p η n n' j m) {r : ℕ} (A : Fin r → P) (hA : ∀ l, A l ∈ T.K') (h : Fin r → K) :
     ∑ l, A l * η (h l) ∈ T.KK :=
   Subfield.sum_mem _ fun l _ => Subfield.mul_mem _ (T.le₂ (hA l)) (T.L_le _)

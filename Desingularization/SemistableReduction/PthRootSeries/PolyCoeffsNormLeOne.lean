@@ -96,7 +96,7 @@ theorem rowsOrthonormal_map_of_isometry [DecidableEq ι] [IsUltrametricDist P] (
       intro β hβ I
       have hβs := Finset.mem_of_mem_erase hβ
       refine (norm_sub_le_max _ _).trans (max_le (hint β hβs I) ?_)
-      rw [norm_mul]; exact mul_le_one₀ (hq β hβs) (norm_nonneg _) (hint α₀ hα I)
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hq β hβs)).trans (hint α₀ hα I)
     have hsplit : ∀ (R : Type u) [CommRing R] (g : ι → R), ∑ β ∈ s, g β = g α₀ + ∑ β ∈ s', g β :=
       fun R _ g => (Finset.add_sum_erase s g hα).symm
     have horth' : RowsOrthonormal s' f' := by
@@ -111,7 +111,7 @@ theorem rowsOrthonormal_map_of_isometry [DecidableEq ι] [IsUltrametricDist P] (
         have e3 : ∑ β ∈ s', c'' β * f β I = ∑ β ∈ s', c' β * f β I :=
           Finset.sum_congr rfl fun β hβ => by simp [c'', Finset.ne_of_mem_erase hβ]
         rw [e3]
-        simp only [c'', if_pos rfl, f', mul_sub, Finset.sum_sub_distrib]
+        simp only [c'', ite_eq_left rfl, f', mul_sub, Finset.sum_sub_distrib]
         have e4 : ∑ β ∈ s', c' β * (f β I₀ / d * f α₀ I) = ∑ β ∈ s', c' β * (f β I₀ / d) * f α₀ I :=
           Finset.sum_congr rfl fun β _ => by ring
         rw [e4, ← Finset.sum_mul]; ring
@@ -162,6 +162,7 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist Q] in
 lemma pow_card_le_norm_prod_sub (w : Q) {ε : ℝ} (hε : 0 ≤ ε) :
     ∀ s : Multiset Q, (∀ r ∈ s, ε ≤ ‖w - r‖) → ε ^ Multiset.card s ≤ ‖(s.map (fun r => w - r)).prod‖ := by
   intro s
@@ -255,18 +256,21 @@ lemma polyCoeffsNormLeOne_mul {G H : MvPolynomial σ Q} (hG : PolyCoeffsNormLeOn
   classical
   rw [MvPolynomial.coeff_mul]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_
-  rw [norm_mul]; exact mul_le_one₀ (hG _) (norm_nonneg _) (hH _)
+  rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hG _)).trans (hH _)
 
+omit [IsUltrametricDist Q] in
 lemma polyCoeffsNormLeOne_C {c : Q} (hc : ‖c‖ ≤ 1) : PolyCoeffsNormLeOne (MvPolynomial.C c : MvPolynomial σ Q) := fun I => by
   classical
   rw [MvPolynomial.coeff_C]; split_ifs <;> simp [hc]
 
+omit [IsUltrametricDist Q] in
 lemma polyCoeffsNormLeOne_one : PolyCoeffsNormLeOne (1 : MvPolynomial σ Q) := by
   simpa using polyCoeffsNormLeOne_C (σ := σ) (c := (1 : Q)) (by simp)
 
+omit [IsUltrametricDist Q] in
 lemma polyCoeffsNormLeOne_X (m : σ) : PolyCoeffsNormLeOne (MvPolynomial.X m : MvPolynomial σ Q) := fun I => by
   classical
-  rw [MvPolynomial.coeff_X']; split_ifs <;> simp
+  rw [MvPolynomial.coeff_X]; split_ifs <;> simp
 
 lemma polyCoeffsNormLeOne_sum {ι : Type*} (s : Finset ι) (G : ι → MvPolynomial σ Q) (h : ∀ i ∈ s, PolyCoeffsNormLeOne (G i)) :
     PolyCoeffsNormLeOne (∑ i ∈ s, G i) := fun I => by

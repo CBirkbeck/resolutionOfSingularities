@@ -22,7 +22,7 @@ theorem norm_secondNormalizer_mul_div_parameter_le_one (Y : PushedValuation X) (
   have e : ((X.ν₂ : K) : Ω) * (w i / Y.u) = w i * SecondExtensionExpansion.secondNormalizerRatio Y := by
     simp only [SecondExtensionExpansion.secondNormalizerRatio]; ring
   rw [e, norm_mul]
-  exact mul_le_one₀ (hw i) (norm_nonneg _) (SecondExtensionExpansion.norm_secondNormalizerRatio_le_one Y)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hw i)).trans (SecondExtensionExpansion.norm_secondNormalizerRatio_le_one Y)
 
 theorem norm_scaledSecondExtension_sub_lt_one [CompleteSpace Ω] (w : Fin X.e → Ω) (hw : ∀ i, ‖w i‖ ≤ 1)
     (b : chartSubring X.C₁) : ‖SecondExtensionExpansion.scaledSecondExtension Y w b - ((b : K) : Ω)‖ < 1 := by

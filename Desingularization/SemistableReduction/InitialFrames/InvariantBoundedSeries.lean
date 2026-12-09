@@ -54,7 +54,7 @@ theorem exists_eq_subst_artinSchreierSubst_of_isTranslationInvariant (hP : Desin
     intro I hI
     rw [map_sub, map_sum]
     simp only [coeff_mul_X_pow_of_independentOfVar (hgs _)]
-    rw [Finset.sum_ite_eq, if_pos (Finset.mem_range.2 hI), hcoeff, sub_self]
+    rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_range.2 hI), hcoeff, sub_self]
   obtain ⟨hN, he⟩ := hdiv
   have hh : h = ∑ n ∈ Finset.range N, gs n * X a ^ n + X a ^ N * hN := by rw [← he]; ring
   have hsub : subst (UniversalPolydiscs.artinSchreierSubst p a π) h = ∑ n ∈ Finset.range N, gs n * artinSchreierCoord p a π ^ n + artinSchreierCoord p a π ^ N * subst (UniversalPolydiscs.artinSchreierSubst p a π) hN := by

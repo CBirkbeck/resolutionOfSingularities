@@ -36,6 +36,7 @@ lemma summable_of_norm_le_geometric [CompleteSpace R] {ι : Type*} {t : ι → R
       _ < ε := by rwa [lt_div_iff₀' hA'] at hN
   exact absurd hi (not_le.2 this)
 
+omit [IsUltrametricDist R] in
 lemma norm_pow_le_pow_of_norm_le (h1 : ‖(1 : R)‖ ≤ 1) {z : R} {c : ℝ} (hc : 0 ≤ c) (hz : ‖z‖ ≤ c) (n : ℕ) :
     ‖z ^ n‖ ≤ c ^ n := by
   induction n with
@@ -44,6 +45,7 @@ lemma norm_pow_le_pow_of_norm_le (h1 : ‖(1 : R)‖ ≤ 1) {z : R} {c : ℝ} (h
     rw [pow_succ, pow_succ]
     exact (norm_mul_le _ _).trans (mul_le_mul ih hz (norm_nonneg _) (pow_nonneg hc _))
 
+omit [IsUltrametricDist R] in
 lemma norm_prod_le_prod_of_norm_le (h1 : ‖(1 : R)‖ ≤ 1) {ι : Type*} (s : Finset ι) (g : ι → R) (r : ι → ℝ)
     (hr : ∀ i, 0 ≤ r i) (h : ∀ i ∈ s, ‖g i‖ ≤ r i) : ‖∏ i ∈ s, g i‖ ≤ ∏ i ∈ s, r i := by
   classical
@@ -54,6 +56,7 @@ lemma norm_prod_le_prod_of_norm_le (h1 : ‖(1 : R)‖ ≤ 1) {ι : Type*} (s : 
     exact (norm_mul_le _ _).trans (mul_le_mul (h a (Finset.mem_insert_self _ _))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi)) (norm_nonneg _) (hr a))
 
+omit [IsUltrametricDist R] in
 lemma norm_finsuppProd_pow_le_pow_degree {σ : Type} (h1 : ‖(1 : R)‖ ≤ 1) {z : σ → R} {c : ℝ} (hc : 0 ≤ c)
     (hz : ∀ m, ‖z m‖ ≤ c) (I : σ →₀ ℕ) : ‖I.prod fun m e => z m ^ e‖ ≤ c ^ I.degree := by
   rw [Finsupp.degree_apply, ← Finset.prod_pow_eq_pow_sum, Finsupp.prod]
@@ -65,6 +68,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] {σ : Type} [Fintype
 variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 variable (u : σ → E)
 
+omit [IsUltrametricDist E] in
 lemma eq_of_norm_sub_le_of_apply_eq (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) {R : Type u} [NormedCommRing R] [IsUltrametricDist R] (φ : E →+* R)
     (hφ : ∀ x, ‖φ x‖ ≤ ‖x‖) (φ' : E →+* R) (c : ℝ) (hc : c < 1)
     (hd : ∀ x, ‖φ' x - φ x‖ ≤ c * ‖x‖) (hum : ∀ m, φ' (u m) = φ (u m)) : φ' = φ := by

@@ -31,7 +31,7 @@ theorem isMonomialInCompletion_pow {m : Ω} (hm : IsMonomialInCompletion w R x m
 include hw hx0 in
 theorem isMonomialInCompletion_zpow {m : Ω} (hm : IsMonomialInCompletion w R x m) (z : ℤ) : IsMonomialInCompletion w R x (m ^ z) := by
   cases z with
-  | ofNat k => rw [Int.ofNat_eq_coe, zpow_natCast]; exact isMonomialInCompletion_pow w R hw x hx0 hm k
+  | ofNat k => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact isMonomialInCompletion_pow w R hw x hx0 hm k
   | negSucc k => rw [zpow_negSucc]; exact isMonomialInCompletion_inv w R x (isMonomialInCompletion_pow w R hw x hx0 hm _)
 
 include hw hx0 in
@@ -101,15 +101,15 @@ theorem exists_mul_pow_mem_of_mem_sup_adjoin_div {Ω : Type u} [Field Ω] {κ : 
         refine ⟨k1 + k2, ?_⟩
         have : (z * y) * b ^ (k1 + k2) = (z * b ^ k1) * (y * b ^ k2) := by ring
         rw [this]; exact A.mul_mem h1 h2
-      one_mem' := ⟨0, by simpa using A.one_mem⟩
+      one_mem' := ⟨0, by simp⟩
       add_mem' := by
         rintro z y ⟨k1, h1⟩ ⟨k2, h2⟩
         refine ⟨k1 + k2, ?_⟩
         have : (z + y) * b ^ (k1 + k2) = z * b ^ k1 * b ^ k2 + y * b ^ k2 * b ^ k1 := by ring
         rw [this]
         exact A.add_mem (A.mul_mem h1 (A.pow_mem hb _)) (A.mul_mem h2 (A.pow_mem hb _))
-      zero_mem' := ⟨0, by simpa using A.zero_mem⟩
-      algebraMap_mem' := fun c => ⟨0, by simpa using A.algebraMap_mem c⟩ }
+      zero_mem' := ⟨0, by simp⟩
+      algebraMap_mem' := fun c => ⟨0, by simp⟩ }
   have hAP : A ≤ P := fun z hz => ⟨0, by simpa using hz⟩
   have hadj : Algebra.adjoin κ ((fun a => a / b) '' (s : Set l)) ≤ P := by
     refine Algebra.adjoin_le ?_
@@ -164,7 +164,7 @@ theorem sum_range_eq_add_mul_sum_ite {Ω : Type u} [Field Ω] (N k0 : ℕ) (hk :
     · subst h; simp [h0]
     · simp [h, h1 j h]
   rw [Finset.sum_congr rfl (fun j _ => this j), Finset.sum_add_distrib, Finset.sum_ite_eq',
-    if_pos (Finset.mem_range.2 (by omega)), Finset.mul_sum]
+    ite_eq_left (Finset.mem_range.2 (by omega)), Finset.mul_sum]
 
 theorem eval_mem_of_coeff_mem {Ω : Type u} [Field Ω] (T : Subring Ω) (f : Polynomial Ω) (hcoef : ∀ i, f.coeff i ∈ T)
     {z : Ω} (hz : z ∈ T) : f.eval z ∈ T := by
@@ -238,7 +238,7 @@ theorem root_mem_monomialFractionClosure_of_hasseDeriv_bound {Ω : Type u} [Fiel
       simp only
       rw [hU'eq, Nat.add_sub_cancel]
       field_simp
-      ring
+      ring_nf
   obtain ⟨hinv1, hne1⟩ := inv_one_add_mul_mem_adicCompletion w _ hw hunit hS1H ⟨μ, hμR⟩ hμ1
   set s := (derivative f).eval U with hsdef
   have hsD : s ∈ Ds := by
@@ -281,7 +281,7 @@ theorem root_mem_monomialFractionClosure_of_hasseDeriv_bound {Ω : Type u} [Fiel
             rw [show m + 2 - 1 = m + 1 by omega]
             rw [hY']
             field_simp
-            ring
+            ring_nf
           · have : j = 0 := by omega
             subst this
             simp [hfc]

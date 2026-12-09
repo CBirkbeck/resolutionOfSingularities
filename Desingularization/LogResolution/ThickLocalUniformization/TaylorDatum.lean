@@ -45,8 +45,8 @@ theorem exists_nonempty_taylorDatum (p : ℕ) [Fact p.Prime] (κ : Type u) [Fiel
   rw [h1, map_add, MvPowerSeries.coeff_X, MvPowerSeries.algebraMap_apply, MvPowerSeries.coeff_C]
   by_cases h0 : n = 0
   · subst h0
-    rw [if_pos rfl, if_pos rfl, if_neg (Finsupp.single_ne_zero.2 one_ne_zero).symm]; simp
-  · rw [if_neg h0, if_neg h0, zero_add]
+    rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero).symm]; simp
+  · rw [ite_eq_right h0, ite_eq_right h0, zero_add]
 
 variable {k K Ω : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] [Field K] [Algebra k K] [NormedField Ω] [IsUltrametricDist Ω]
   [CompleteSpace Ω] [Algebra k Ω]
@@ -60,19 +60,19 @@ theorem image_sharpClosure_subset [Algebra.EssFiniteType k K] (P : K →ₐ[k] �
   obtain ⟨hp, hc⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos
   rw [Desingularization.LogResolution.ringExpChar_eq_of_algebra k K] at hS
   generalize ringExpChar k = p at hp hc hS
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   set κ := (algebraMap k Ω).fieldRange with hκ
   let e : k ≃+* κ := (algebraMap k Ω).rangeRestrictFieldEquiv
   have he : ∀ c, ((e c : κ) : Ω) = algebraMap k Ω c := fun _ => rfl
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP κ p := charP_of_injective_ringHom e.toRingHom.injective p
-  letI : Algebra k κ := e.toRingHom.toAlgebra
-  letI : Algebra κ K := ((algebraMap k K).comp e.symm.toRingHom).toAlgebra
-  haveI : IsScalarTower k κ K := IsScalarTower.of_algebraMap_eq fun c => by
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP κ p := charP_of_injective_ringHom e.toRingHom.injective p
+  let : Algebra k κ := e.toRingHom.toAlgebra
+  let : Algebra κ K := ((algebraMap k K).comp e.symm.toRingHom).toAlgebra
+  have : IsScalarTower k κ K := IsScalarTower.of_algebraMap_eq fun c => by
     show _ = algebraMap k K (e.symm (e c)); rw [RingEquiv.symm_apply_apply]
-  haveI : Algebra.EssFiniteType κ K := Algebra.EssFiniteType.of_comp k κ K
-  haveI : Module.Finite k κ := Module.Finite.of_surjective (Algebra.linearMap k κ) e.surjective
-  haveI : Desingularization.LogResolution.FrobeniusFinite κ := Desingularization.LogResolution.FrobeniusFinite.of_moduleFinite k κ p
+  have : Algebra.EssFiniteType κ K := Algebra.EssFiniteType.of_comp k κ K
+  have : Module.Finite k κ := Module.Finite.of_surjective (Algebra.linearMap k κ) e.surjective
+  have : Desingularization.LogResolution.FrobeniusFinite κ := Desingularization.LogResolution.FrobeniusFinite.of_moduleFinite k κ p
   have hFκ : IsFrobeniusFinite p κ := (Desingularization.LogResolution.FrobeniusFinite.iff_finite_frobenius κ p).1 inferInstance
   have hFk : IsFrobeniusFinite p k := (Desingularization.LogResolution.FrobeniusFinite.iff_finite_frobenius k p).1 inferInstance
   obtain ⟨e₀, he₀⟩ := (PBasisProperties.hasUniquePDegreeOfFrobeniusFinite p k hFk).1

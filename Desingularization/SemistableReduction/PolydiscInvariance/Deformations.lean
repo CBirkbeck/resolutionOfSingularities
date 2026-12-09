@@ -76,7 +76,7 @@ theorem isDeformation_of_ext {σ : Type} {i : K →ₐ[k] K'} {v : Fin s → K'}
     { (MvPowerSeries.constantCoeff).comp (α' : K' →+* MvPowerSeries σ K') with
       commutes' := fun r => by
         simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-          MonoidHom.coe_coe, RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, AlgHom.commutes]
+          MonoidHom.coe_ofClass, RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, AlgHom.commutes]
         rw [MvPowerSeries.algebraMap_apply, constantCoeff_C] }
   intro f
   refine algHom_apply_eq_self hV φ (fun g => ?_) (fun b => ?_) f

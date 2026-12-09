@@ -15,7 +15,7 @@ def trivialGrading : TorusGrading k K 0 where
   frac := fun x => ⟨x, Submodule.mem_iSup_of_mem 0 Submodule.mem_top, 1,
     Submodule.mem_iSup_of_mem 0 Submodule.mem_top, one_ne_zero, by rw [div_one]⟩
 
-theorem trivialGrading_inv (A : Subalgebra k K) : (trivialGrading : TorusGrading k K 0).IsHomogeneous A := fun x hx =>
+theorem trivialGrading_inv (A : Subalgebra k K) : (trivialGrading : TorusGrading k K 0).IsHomogeneous A := fun _ hx =>
   Submodule.mem_iSup_of_mem 0 (Submodule.mem_inf.2 ⟨Submodule.mem_top, hx⟩)
 
 theorem trivialGrading_hom (f : K) : IsHomogeneous (trivialGrading : TorusGrading k K 0) f := ⟨0, Submodule.mem_top⟩

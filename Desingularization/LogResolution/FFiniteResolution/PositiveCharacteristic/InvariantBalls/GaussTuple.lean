@@ -27,7 +27,7 @@ theorem exists_norm_eval₂_le_of_isGaussTuple {P : K →ₐ[k] Ω} {L : Interme
     (hG : IsGaussTuple (normValuation Ω) L.val u (fun a => (c a).toNNReal)) {p : MvPolynomial (Fin s) K} (hp : p ≠ 0) :
     ∃ d ∈ p.support, ‖MvPolynomial.eval₂ (P : K →+* Ω) u p‖ ≤ ‖P (p.coeff d)‖ * ∏ a, c a ^ d a := by
   have hne : p.support.Nonempty := by
-    rwa [Finset.nonempty_iff_ne_empty, Ne, MvPolynomial.support_eq_empty]
+    rwa [← Finset.ne_empty_iff_nonempty, Ne, MvPolynomial.support_eq_empty]
   rw [MvPolynomial.eval₂_eq']
   obtain ⟨d, hd, hle⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty hne
     (fun d => (P : K →+* Ω) (p.coeff d) * ∏ a, u a ^ d a)
@@ -44,7 +44,7 @@ theorem exists_toFun_eval₂_le_of_isGaussExtension {i : K →ₐ[k] K'} {v : Fi
     (hR' : η'.R = ⊤) (hE : IsGaussExtension i v c η η') {p : MvPolynomial (Fin s) K} (hp : p ≠ 0) :
     ∃ d ∈ p.support, η'.v (MvPolynomial.eval₂ (i : K →+* K') v p) ≤ η.v (p.coeff d) * ∏ a, c a ^ d a := by
   have hne : p.support.Nonempty := by
-    rwa [Finset.nonempty_iff_ne_empty, Ne, MvPolynomial.support_eq_empty]
+    rwa [← Finset.ne_empty_iff_nonempty, Ne, MvPolynomial.support_eq_empty]
   rw [MvPolynomial.eval₂_eq']
   obtain ⟨d, hd, hle⟩ := exists_toFun_sum_le_of_support_eq_top η' hR' hne (fun d => (i : K →+* K') (p.coeff d) * ∏ a, v a ^ d a)
   refine ⟨d, hd, hle.trans (le_of_eq ?_)⟩

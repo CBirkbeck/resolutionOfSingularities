@@ -78,13 +78,14 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable (V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F) (i : ℕ)
 variable [Fact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters B.F tt)]
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.MutuallySeenLogBlowup.mutuallySeenOnCommonLogBlowup_of_cubeBlowupInModelBlowup (hglue : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.CubeBlowupInModel.CubeBlowupInModelBlowup V tt T i) (hME : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ExistsMinimalMonomialExpansion k tt) (hPZ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.MinimalExpansionPersists k tt) (hLBG : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.LogRegularPrincipalOfNormalizedBlowup k tt) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.MutuallySeenOnCommonLogBlowup κ V tt T i := by
   intro _ hAx s U₀ U Uc A XX u hs hU₀o hU₀ hU hUU hUc hlb hXX hAo hm₂ _ hcen
   have : FaithfulSMul k (T.Kf (i+2)) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.faithfulSMul_field T (i+2)
   obtain ⟨R, hRA, hc⟩ := hcen
   have hpi := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.isPrincipalAt_boundaryIdeal_of_frameOverBase B (T.X' (i+2))
-  haveI : Fact (BoundaryContainsParameters (T.X' (i+2)).F tt) := inferInstance
+  have : Fact (BoundaryContainsParameters (T.X' (i+2)).F tt) := inferInstance
   set F := (T.X' (i+2)).F with hF
   have ht : F.IsAdmissibleIdeal F.X (pullToExtension (T.X' (i+1)).F.X s) :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.isAdmissibleIdeal_of_isStableOn (T.X' (i+2)) (hAx.stab_pull (i+1) s hs)

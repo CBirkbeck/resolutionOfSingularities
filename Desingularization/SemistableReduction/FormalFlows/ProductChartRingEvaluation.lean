@@ -15,7 +15,7 @@ theorem norm_le_one_of_mem_adjoin (hk : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1
   | mem x hx => exact hs x hx
   | algebraMap r => rw [AlgHom.commutes]; exact hk r
   | add x y _ _ hx hy => rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx hy)
-  | mul x y _ _ hx hy => rw [map_mul, norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+  | mul x y _ _ hx hy => rw [map_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
 
 def normLtOneIdeal {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) (B : Subalgebra k L) (hB : ∀ y ∈ B, ‖φ y‖ ≤ 1) : Ideal B where
   carrier := {x | ‖φ (x : L)‖ < 1}
@@ -64,6 +64,7 @@ theorem exists_finset_norm_lt_one_of_norm_eq (hk : ∀ c : k, ‖algebraMap k Ω
       rw [smul_eq_mul, Subalgebra.coe_mul, map_mul, norm_mul]
       exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) (hϑB _ c.2)) hx
 
+omit [IsUltrametricDist Ω] in
 theorem ne_zero_of_norm_eq_one {z : Ω} (h : ‖z‖ = 1) : z ≠ 0 := fun h0 => by rw [h0, norm_zero] at h; exact zero_ne_one h
 
 theorem exists_eq_evalAt_div_of_mem_productChartRing {B₀ : Subalgebra k Ω} {L : IntermediateField k Ω} (R : MonomialChart (normValuation Ω) L)

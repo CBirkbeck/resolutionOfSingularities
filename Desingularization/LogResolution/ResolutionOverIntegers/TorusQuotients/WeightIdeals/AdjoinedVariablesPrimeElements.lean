@@ -68,7 +68,7 @@ theorem ne_zero_of_mem_primeComplement (B : Subalgebra k L) (Q : Ideal B) {w : L
   rw [this]; exact Q.zero_mem
 
 theorem le_localizationAt (B : Subalgebra k L) (Q : Ideal B) : B ≤ localizationAt B Q :=
-  fun x hx => Algebra.subset_adjoin (Or.inl hx)
+  fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem inv_mem_localizationAt (B : Subalgebra k L) (Q : Ideal B) {w : L} (hw : w ∈ primeComplement B Q) : w⁻¹ ∈ localizationAt B Q := by
   obtain ⟨s, hs, rfl⟩ := hw
@@ -139,6 +139,7 @@ noncomputable def mvPolyEval (D : Subalgebra k K) {l : ℕ} (v : Fin l → K') :
 theorem mem_mapToExtensionField {D : Subalgebra k K} {x : K'} : x ∈ mapToExtensionField (K' := K') D ↔ ∃ d ∈ D, algebraMap K K' d = x := by
   simp [mapToExtensionField, Subalgebra.mem_map, IsScalarTower.toAlgHom_apply]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem mvPolyEval_injective (D : Subalgebra k K) {l : ℕ} (v : Fin l → K') (hv : AlgebraicIndependent K v) :
     Function.Injective (mvPolyEval D v) := by
   have e : mvPolyEval D v = (MvPolynomial.aeval v : MvPolynomial (Fin l) K →ₐ[K] K').toRingHom.comp
@@ -191,7 +192,7 @@ theorem isPrimeElementIn_adjoinVars_mvPolyEval (D : Subalgebra k K) {l : ℕ} (v
 theorem isPrimeElementIn_adjoinVars_var (D : Subalgebra k K) {l : ℕ} (v : Fin l → K') (hv : AlgebraicIndependent K v) (j : Fin l) :
     IsPrimeElementIn (adjoinVars D v) (v j) := by
   have := isPrimeElementIn_adjoinVars_mvPolyEval D v hv (MvPolynomial.X j) (MvPolynomial.X_ne_zero j)
-    (fun A B h => (MvPolynomial.X_prime : Prime (MvPolynomial.X j : MvPolynomial (Fin l) D)).dvd_or_dvd h)
+    (fun A B h => (MvPolynomial.prime_X : Prime (MvPolynomial.X j : MvPolynomial (Fin l) D)).dvd_or_dvd h)
   simpa [mvPolyEval] using this
 
 theorem isPrimeElementIn_adjoinVars_algebraMap (D : Subalgebra k K) {l : ℕ} (v : Fin l → K') (hv : AlgebraicIndependent K v) (y : K)

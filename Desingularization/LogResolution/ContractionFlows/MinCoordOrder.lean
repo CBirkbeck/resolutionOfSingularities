@@ -12,18 +12,21 @@ lemma coeffNormLeOne_mul {f g : Desingularization.NonarchimedeanAnalysis.Polydis
   rw [coeff_mul]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one (fun x _ => ?_)
   rw [norm_mul]
-  exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
 lemma coeffNormLeOne_add {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : CoeffNormLeOne f) (hg : CoeffNormLeOne g) : CoeffNormLeOne (f + g) := fun I => by
   rw [map_add]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (hg I))
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_neg {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : CoeffNormLeOne f) : CoeffNormLeOne (-f) := fun I => by
   rw [map_neg, norm_neg]
   exact hf I
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_zero : CoeffNormLeOne (0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by simp
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_one : CoeffNormLeOne (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by simpa using coeffNormLeOne_C (j := j) (a := (1 : P)) (by simp)
 
 lemma coeffNormLeOne_pow {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : CoeffNormLeOne f) (n : ℕ) : CoeffNormLeOne (f ^ n) := by
@@ -41,17 +44,19 @@ lemma coeffNormLeOne_sum {ι : Type*} (s : Finset ι) (g : ι → Desingularizat
     exact coeffNormLeOne_add (h _ (Finset.mem_insert_self _ _))
       (ih fun x hx => h x (Finset.mem_insert_of_mem hx))
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_divXOfFirstVar {G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hG : CoeffNormLeOne G) (m : Fin j) : CoeffNormLeOne (divXOfFirstVar G m) := fun I => by
   rw [coeff_divXOfFirstVar]
   split_ifs
   · exact hG _
   · simp
 
+omit [IsUltrametricDist P] in
 lemma subst_C {c : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (ha : HasSubst c) (a : P) :
     subst c (C a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C a := by
   have := (substAlgHom ha).commutes a
   rw [coe_substAlgHom] at this
-  simpa [MvPowerSeries.algebraMap_apply] using this
+  simp
 
 end
 
@@ -61,8 +66,10 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   (hord : Desingularization.LogResolution.ArtinSchreierFlows.IsOrderFunction p T i ord)
 include hord
 
+omit [IsUltrametricDist P] in
 lemma order_one : ord 1 = 0 := (hord.2.1 1 coeffNormLeOne_one).2 (by simp)
 
+omit [IsUltrametricDist P] in
 lemma order_mul {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : CoeffNormLeOne f) (hg : CoeffNormLeOne g) : ord (f * g) = ord f + ord g :=
   (hord.1 f g hf hg).1
 
@@ -71,8 +78,10 @@ lemma order_pow {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscS
   | zero => simp [order_one hord]
   | succ n ih => rw [pow_succ, order_mul hord (coeffNormLeOne_pow hf n) hf, ih]; push_cast; ring
 
+omit [IsUltrametricDist P] in
 lemma order_zero : ord 0 = ⊤ := hord.2.2.1 0 coeffNormLeOne_zero (fun I => by simp)
 
+omit [IsUltrametricDist P] in
 lemma order_C_of_norm_lt_one {a : P} (ha : ‖a‖ < 1) : ord (C a) = ⊤ :=
   hord.2.2.1 _ (coeffNormLeOne_C ha.le) (fun I => by rw [coeff_C]; split_ifs <;> simp [ha])
 
@@ -152,6 +161,7 @@ lemma minCoordOrder_ne_top [Fact p.Prime] [CharP P p] (N : ℕ) : minCoordOrder 
   rw [order_pow hord (coeffNormLeOne_X_polydiscSeries m), ← hk, ← Nat.cast_mul] at this
   exact ne_top_of_le_ne_top (ENat.natCast_ne_top _) this
 
+omit [IsUltrametricDist P] in
 lemma minCoordOrder_ne_zero (N : ℕ) : minCoordOrder ord lev N ≠ 0 := by
   obtain ⟨m, hm⟩ := exists_minCoordOrder_eq_order_coord (ord := ord) lev N
   rw [hm]
@@ -222,7 +232,7 @@ theorem norm_normalizingConst_succ_eq_pow (H : TaylorMapHypotheses β T p) (hord
     ‖(lev (N + 1)).κ‖ = ‖(lev N).κ‖ ^ p := by
   classical
   have hp := (Fact.out : p.Prime)
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_mvPowerSeries p
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_mvPowerSeries p
   have hpn : 1 ≤ p * n := Nat.mul_pos hp.pos hn
   have hH0 : ord ((lev N).e (lev N).m₀) = n := by
     obtain ⟨m, hm⟩ := exists_minCoordOrder_eq_order_coord (ord := ord) lev N
@@ -288,7 +298,7 @@ theorem norm_normalizingConst_succ_eq_pow (H : TaylorMapHypotheses β T p) (hord
     · have := (hc2 ⟨1, hp.one_lt⟩).1 0
       rwa [coeff_zero_eq_constantCoeff_apply] at this
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have hbig : ((p * n + 1 : ℕ) : ℕ∞) ≤
         ord (∑ a, c a * (lev (N + 1)).e (lev (N + 1)).m₀ ^ (a : ℕ)) := by
       refine le_order_sum hord _ _ _ fun a _ => ⟨coeffNormLeOne_mul (hc2 a).1 (coeffNormLeOne_pow hH1S.1 _), ?_⟩

@@ -15,6 +15,7 @@ universe u
 section
 variable {k L : Type u} [CommRing k] [Field L] [Algebra k L] [FaithfulSMul k L]
 
+omit [FaithfulSMul k L] in
 private theorem mem_norm' {C : Subalgebra k L} {x : L} : x ∈ normalization C ↔ IsIntegral C x := by
   refine ⟨fun hx => ?_, fun hx => Algebra.subset_adjoin hx⟩
   induction hx using Algebra.adjoin_induction with
@@ -23,15 +24,18 @@ private theorem mem_norm' {C : Subalgebra k L} {x : L} : x ∈ normalization C �
   | add x y _ _ a b => exact a.add b
   | mul x y _ _ a b => exact a.mul b
 
+omit [FaithfulSMul k L] in
 theorem le_normalization (C : Subalgebra k L) : C ≤ normalization C := fun y hy =>
   mem_norm'.2 (isIntegral_algebraMap (R := C) (A := L) (x := (⟨y, hy⟩ : C)))
 
+omit [FaithfulSMul k L] in
 theorem normalization_mono {C C' : Subalgebra k L} (h : C ≤ C') : normalization C ≤ normalization C' := by
   intro x hx
   obtain ⟨p, hm, hp⟩ := mem_norm'.1 hx
   refine mem_norm'.2 ⟨p.map (Subalgebra.inclusion h).toRingHom, hm.map _, ?_⟩
   rw [Polynomial.eval₂_map]; exact hp
 
+omit [FaithfulSMul k L] in
 theorem normalization_le_of_integrallyClosed {C R : Subalgebra k L} (hCR : C ≤ R) (hR : ∀ x : L, IsIntegral R x → x ∈ R) :
     normalization C ≤ R := by
   intro x hx

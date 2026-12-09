@@ -6,6 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem localizationAt_le_localizationAt {R : Subalgebra k K} {P P' : Ideal R} (h : P ≤ P') : localizationAt R P' ≤ localizationAt R P := by
   unfold localizationAt
   refine Algebra.adjoin_le ?_

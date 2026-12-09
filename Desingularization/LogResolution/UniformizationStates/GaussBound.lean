@@ -34,6 +34,7 @@ theorem isGaussBoundedBy_mul {Λ : ℝ} (hΛ : 0 ≤ Λ) {f g : PowerSeries P} {
     · exact (le_div_iff₀ hpos).1 h
   · rw [h, mul_zero]; positivity
 
+omit [IsUltrametricDist P] in
 theorem isGaussBoundedBy_one {Λ : ℝ} : IsGaussBoundedBy Λ (1 : PowerSeries P) 1 := by
   intro m
   rw [PowerSeries.coeff_one]
@@ -57,6 +58,7 @@ theorem isGaussBoundedBy_prod {Λ : ℝ} (hΛ : 0 ≤ Λ) {ι : Type*} (s : Fins
     rw [Finset.prod_insert ha, Finset.prod_insert ha]
     exact isGaussBoundedBy_mul hΛ (hA a) (Finset.prod_nonneg fun i _ => hA i) (hf a) ih
 
+omit [IsUltrametricDist P] in
 theorem isGaussBoundedBy_mono {Λ : ℝ} {f : PowerSeries P} {A B : ℝ} (hf : IsGaussBoundedBy Λ f A) (h : A ≤ B) : IsGaussBoundedBy Λ f B :=
   fun m => (hf m).trans h
 

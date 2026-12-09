@@ -7,6 +7,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem one_mem_spanIn_of_isUnitIn_mem {R : Subalgebra k K} {S : Set K} {b : K} (hb : IsUnitIn R b) (hbS : b ∈ spanIn R S) :
     (1 : K) ∈ spanIn R S := by
   have e1 : (1 : K) = (⟨b⁻¹, hb.2.2⟩ : R) • b := by
@@ -17,6 +18,7 @@ theorem one_mem_spanIn_of_isUnitIn_mem {R : Subalgebra k K} {S : Set K} {b : K} 
   rw [SetLike.mem_coe] at hbS ⊢
   exact Submodule.smul_mem _ _ hbS
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_one_mem_radicalIn {R : Subalgebra k K} {m : K} (hm : m ∈ R) (h : (1 : K) ∈ radicalIn R {m}) : IsUnitIn R m := by
   obtain ⟨-, n, hn⟩ := h
   rw [one_pow] at hn
@@ -30,6 +32,7 @@ theorem isUnitIn_of_one_mem_radicalIn {R : Subalgebra k K} {m : K} (hm : m ∈ R
   rw [hinv]
   exact hs
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_left_of_mul {R : Subalgebra k K} {a b : K} (ha : a ∈ R) (hb : b ∈ R) (h : IsUnitIn R (a * b)) : IsUnitIn R a := by
   have ha0 : a ≠ 0 := fun h0 => h.2.1 (by rw [h0, zero_mul])
   refine ⟨ha, ha0, ?_⟩
@@ -39,9 +42,11 @@ theorem isUnitIn_left_of_mul {R : Subalgebra k K} {a b : K} (ha : a ∈ R) (hb :
   rw [hinv]
   exact R.mul_mem hb h.2.2
 
+omit [FaithfulSMul k K] in
 theorem one_mem_radicalIn_of_one_mem_spanIn {R : Subalgebra k K} {I : Set K} (h : (1 : K) ∈ spanIn R I) : (1 : K) ∈ radicalIn R I :=
   ⟨R.one_mem, 1, by rw [pow_one]; exact h⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_unitMonomial_of_isUnitIn {R : Subalgebra k K} {r : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} {a₀ : Fin r → ℤ}
     (hmem : ∀ a ∈ Q, unitMonomial e a ∈ R) (hord : ∀ a ∈ Q, ∃ n : ℕ, n • a₀ - a ∈ Q)
     (hgen : AddSubgroup.closure (Q : Set (Fin r → ℤ)) = ⊤) (hu : IsUnitIn R (unitMonomial e a₀)) : ∀ a, IsUnitIn R (unitMonomial e a) := by
@@ -56,6 +61,7 @@ theorem isUnitIn_unitMonomial_of_isUnitIn {R : Subalgebra k K} {r : ℕ} {e : Fi
   rw [unitMonomial_sub]
   exact isUnitIn_div (hQ c₁ hc₁) (hQ c₂ hc₂)
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_mem_monoid_of_one_mem_spanIn {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) (h1 : (1 : K) ∈ spanIn R πR) :
     ∀ a ∈ C.Q, a = 0 := by
   obtain ⟨a₀, ha₀, hord, hrad⟩ := C.bdry
@@ -69,6 +75,7 @@ theorem eq_zero_of_mem_monoid_of_one_mem_spanIn {R : Subalgebra k K} {πR : Set 
     show unitMonomial C.e a = unitMonomial C.e a * unitMonomial C.e 0
     rw [unitMonomial_zero, mul_one])
 
+omit [FaithfulSMul k K] in
 theorem exists_logCoordinates_monomial_of_one_mem_spanIn {π : IdealSheaf k K} {R' : Subalgebra k K} (C' : LogCoordinates R' (π R')) (h1 : (1 : K) ∈ spanIn R' (π R'))
     {r : ℕ} (e : Fin r → Kˣ) (Q : AddSubmonoid (Fin r → ℤ)) (hU : ∀ a, IsUnitIn R' (unitMonomial e a)) :
     ∃ (C : LogCoordinates R' (π R')) (φ : (Fin r → ℤ) →+ (Fin C.r → ℤ)), C.Q = Q.map φ ∧

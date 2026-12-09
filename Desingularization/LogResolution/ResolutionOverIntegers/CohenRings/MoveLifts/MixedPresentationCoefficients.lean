@@ -26,9 +26,9 @@ theorem X_mem_seriesWithCoeffsIn {σ : Type} (A : Subalgebra κ K) (i : σ) : (X
 theorem forall_hasCoeffsIn_of_isPBasisOfRing (q : ℕ) [Fact q.Prime] [CharP K q] {n d : ℕ} (A : Subalgebra κ K) (t : Fin d → A)
     (ht : IsPBasisOfRing q t) (τ : K →+* MvPowerSeries (Fin n) K) (h0 : ∀ f, constantCoeff (τ f) = f)
     (hτ : ∀ i, HasCoeffsIn (A : Set K) (τ (t i))) : ∀ f ∈ A, HasCoeffsIn (A : Set K) (τ f) := by
-  haveI : CharP A q := A.val.toRingHom.charP Subtype.val_injective q
-  haveI : CharP (MvPowerSeries (Fin n) A) q := charP_of_injective_ringHom (f := C) (C_injective) q
-  haveI : CharP (MvPowerSeries (Fin n) K) q := charP_of_injective_ringHom (f := C) (C_injective) q
+  have : CharP A q := A.val.toRingHom.charP Subtype.val_injective q
+  have : CharP (MvPowerSeries (Fin n) A) q := charP_of_injective_ringHom (f := C) (C_injective) q
+  have : CharP (MvPowerSeries (Fin n) K) q := charP_of_injective_ringHom (f := C) (C_injective) q
   have hpb : PBasisUniqueLifting.IsPBasis A q t := ht
   obtain ⟨J, ⟨hJ0, hJt⟩, -⟩ := PBasisUniqueLifting.hasUniqueAdicLiftingCharP hpb (MvPowerSeries (Fin n) A) (Ideal.span (Set.range X))
     ((Ideal.Quotient.mk _).comp C) (fun i => restrictCoeffs (τ (t i)) (hτ i)) fun i =>
@@ -76,8 +76,8 @@ end RestrictedCoefficientSeries
 theorem mixedPresentationHasCoeffsInChart (κ : Type u) [Field κ] [Desingularization.LogResolution.FFiniteCharPos κ] : MixedPresentationHasCoeffsInChart κ := by
   intro K _ _ A r C T p _ hEt _ hT hp
   obtain ⟨hq, hch⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt κ Desingularization.LogResolution.FFiniteCharPos.pos
-  haveI : Fact (ringExpChar κ).Prime := ⟨hq⟩
-  haveI : CharP K (ringExpChar κ) := charP_of_injective_algebraMap (algebraMap κ K).injective _
+  have : Fact (ringExpChar κ).Prime := ⟨hq⟩
+  have : CharP K (ringExpChar κ) := charP_of_injective_algebraMap (algebraMap κ K).injective _
   obtain ⟨hm, hpb⟩ := hEt
   obtain ⟨-, -, e, hX, hθ, hω⟩ := hp
   have hA := forall_hasCoeffsIn_of_isPBasisOfRing (ringExpChar κ) A _ hpb p.τ.toRingHom p.id0 fun i => by

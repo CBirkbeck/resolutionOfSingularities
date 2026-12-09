@@ -38,7 +38,7 @@ theorem isUnitIn_of_one_mem {X : PointSpace k K} {π : IdealSheaf k K} {c₀ : �
   rw [← eq_inv_of_mul_eq_one_left ha]; exact a.2
 
 theorem comapBase_mem_spec [FaithfulSMul k K] (hB : ChartAxioms k) {A : Subalgebra k K} {μ : K'} (htr : Transcendental K μ)
-    (hch : IsNormalAffineChart (adjoinElement A μ)) {R' D : Subalgebra k K'} (hl : IsLocalSubalgebra R') (hu : IsUnitIn R' μ) (hAR : mapToExtensionField A ≤ R')
+    (_ : IsNormalAffineChart (adjoinElement A μ)) {R' D : Subalgebra k K'} (hl : IsLocalSubalgebra R') (hu : IsUnitIn R' μ) (hAR : mapToExtensionField A ≤ R')
     (hD : D ≤ away (adjoinElement A μ) μ) (hloc : IsLocalizationOf D R') : comapBase R' ∈ spec A := by
   have : FaithfulSMul k K' := faithfulSMul_extensionField (K := K)
   have hμ0 : μ ≠ 0 := hu.2.1

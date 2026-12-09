@@ -13,6 +13,7 @@ variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0) {κ : Subfield Ω} 
   [Algebra κ (Desingularization.restrict w L).valuationSubring] [IsScalarTower κ (Desingularization.restrict w L).valuationSubring L]
   (D : Subalgebra κ Ω) (hD : ∀ x ∈ D, x ∈ L ∧ w x ≤ 1)
 
+omit [IsScalarTower ↥κ ↥(restrict w L).valuationSubring ↥L] hp in
 theorem coe_sum_pMonomial_mul_pow_intermediateField {ι : Type} [Fintype ι] [DecidableEq ι]
     (k1 : IntermediateField κ (ResidueField (Desingularization.restrict w L).valuationSubring)) (u : ι → k1)
     (c : (ι → Fin p) → k1) :
@@ -23,6 +24,7 @@ theorem coe_sum_pMonomial_mul_pow_intermediateField {ι : Type} [Fintype ι] [De
   simp only [map_mul, map_pow, Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.ResiduePIndependence.map_pMonomial] at this
   exact this
 
+omit [IsScalarTower ↥κ ↥(restrict w L).valuationSubring ↥L] in
 theorem centerSubring_residuePBasis_of_isPBasis {ι : Type} [Fintype ι] [DecidableEq ι]
     (k1 : IntermediateField κ (ResidueField (Desingularization.restrict w L).valuationSubring))
     (hin : ∀ x : centerLocalizationSubring w D, centerLocalizationToResidueField w L D hD x ∈ k1)
@@ -77,6 +79,7 @@ variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0) {κ : Subfield Ω} 
   [Algebra κ (Desingularization.restrict w L).valuationSubring] [IsScalarTower κ (Desingularization.restrict w L).valuationSubring L]
   (D : Subalgebra κ Ω) (hD : ∀ x ∈ D, x ∈ L ∧ w x ≤ 1)
 
+omit [IsScalarTower ↥κ ↥(restrict w L).valuationSubring ↥L] in
 theorem exists_mvPolynomial_valuation_lt_one_of_isAlgebraic (k1 : IntermediateField κ (ResidueField (Desingularization.restrict w L).valuationSubring))
     (hon : ∀ y ∈ k1, ∃ x : centerLocalizationSubring w D, centerLocalizationToResidueField w L D hD x = y)
     (halg : ∀ y : ResidueField (Desingularization.restrict w L).valuationSubring, IsAlgebraic k1 y) (W : Fin 0 → L) :
@@ -103,7 +106,7 @@ theorem exists_mvPolynomial_valuation_lt_one_of_isAlgebraic (k1 : IntermediateFi
       · exact (A i).2
       · exact Subring.zero_mem _
   · rw [hcoeff, Finset.sum_eq_single n]
-    · rw [if_pos rfl]
+    · rw [ite_eq_left rfl]
       refine (centerResidueMap_ne_zero_iff w L D hD (A n)).1 ?_
       rw [hA]
       intro h0
@@ -111,7 +114,7 @@ theorem exists_mvPolynomial_valuation_lt_one_of_isAlgebraic (k1 : IntermediateFi
       have : q.leadingCoeff = 0 := Subtype.ext h0
       exact Polynomial.leadingCoeff_eq_zero.1 this
     · intro i _ hi
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h; apply hi
       have := congrArg (fun f => f none) h
       simpa using this

@@ -10,6 +10,7 @@ namespace StabilizingChartTheoremCorankSucc
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {κg : Subfield Ω}
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem range_vec_single (u₀ : Ω) : Set.range ![u₀] = {u₀} := by ext; simp [eq_comm]
 
 theorem isGaussTuple_append_of_isGaussTuple {K₀ : IntermediateField k Ω} {j : ℕ} {T : Fin j → Ω} {N : ℕ} {a : Fin N → Ω}
@@ -23,11 +24,13 @@ theorem isGaussTuple_append_of_isGaussTuple {K₀ : IntermediateField k Ω} {j :
   rw [range_vec_single]
   exact le_sup_right.trans le_sup_left
 
+omit [IsUltrametricDist Ω] in
 theorem sup_adjoin_sup_adjoin_eq_append (A : Subalgebra k Ω) (u₀ : Ω) {s : ℕ} (u : Fin s → Ω) :
     (A ⊔ Algebra.adjoin k {u₀}) ⊔ Algebra.adjoin k (Set.range u) =
       A ⊔ Algebra.adjoin k (Set.range (Fin.append ![u₀] u)) := by
   rw [range_fin_append, range_vec_single, Algebra.adjoin_union, sup_assoc]
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_sup_adjoin_eq_append (K₀ : IntermediateField k Ω) {j : ℕ} (T : Fin j → Ω) (u₀ : Ω) :
     adjoinTuple K₀ T ⊔ IntermediateField.adjoin k ((({u₀} : Finset Ω)) : Set Ω) = adjoinTuple K₀ (Fin.append T ![u₀]) := by
   rw [← adjoinTuple_adjoinTuple_eq_append, adjoinTuple_singleton]

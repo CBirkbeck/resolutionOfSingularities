@@ -19,10 +19,12 @@ section
 variable {k : Type u} [CommRing k] {K K' : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] [Field K']
   [Algebra k K'] [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.BoundaryIdealPullback.spanIn_empty (S : Subalgebra k K) : spanIn S (∅ : Set K) = spanIn S {0} := by
   unfold spanIn
   rw [Submodule.span_empty, Submodule.span_zero_singleton]
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.BoundaryIdealPullback.exists_pullToExtension_eq_spanIn_singleton (hV : VarietyProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) {J : IdealSheaf k K}
     (hJ : ∀ R ∈ X, ∃ g, J R = spanIn R {g}) {R₀ : Subalgebra k K'} (hl : IsLocalSubalgebra (comapBase (K := K) R₀)) :
     ∃ g, pullToExtension X J R₀ = spanIn R₀ {g} := by

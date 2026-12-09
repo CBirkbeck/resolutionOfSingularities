@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsRestrictionToClosure (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hId : CoherentIdealProperties k) (hIc : IntegralClosureProperties k) (hK : CoeffPreservationProperties k)
     (hAlg : CarrierBaseChange k) (hT : HasTorusPresentations k) (hI : ResidueMapInducedPresentationProperties k) (hRF : ExistsRestrictedFrame k) (hRU : RestrictionPreservesUnitCondition k) (hRB : NormalizedClosureProperties k) :
     SingularLocusIdeals.ExistsRestrictionToClosure k := by

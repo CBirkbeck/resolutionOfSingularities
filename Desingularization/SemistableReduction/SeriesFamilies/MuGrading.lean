@@ -82,6 +82,7 @@ theorem isInternal_weightComponent (ht : Transcendental i.fieldRange μ) (hinv :
     DirectSum.IsInternal (weightComponent i μ E) :=
   (DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top _).2 ⟨iSupIndep_weightComponent i μ E ht, iSup_weightComponent_eq_top i μ E hinv⟩
 
+@[instance_reducible]
 noncomputable def gradedRing (ht : Transcendental i.fieldRange μ) (hinv : IsMuInvariant i μ E) : GradedRing (weightComponent i μ E) :=
   { (isInternal_weightComponent i μ E ht hinv).chooseDecomposition with
     one_mem := (mem_weightComponent_iff i μ E).2 (hasMuWeight_one i)
@@ -96,23 +97,23 @@ variable {i μ E}
 
 theorem largestHomogeneousIdealIn_isPrime (ht : Transcendental i.fieldRange μ) (hinv : IsMuInvariant i μ E) {p : Ideal E} (hp : p.IsPrime) :
     (largestHomogeneousIdealIn i μ E ht hinv p).IsPrime := by
-  letI := gradedRing i μ E ht hinv
+  let := gradedRing i μ E ht hinv
   exact Ideal.IsPrime.homogeneousCore hp
 
 theorem largestHomogeneousIdealIn_le (ht : Transcendental i.fieldRange μ) (hinv : IsMuInvariant i μ E) (p : Ideal E) :
     largestHomogeneousIdealIn i μ E ht hinv p ≤ p := by
-  letI := gradedRing i μ E ht hinv
+  let := gradedRing i μ E ht hinv
   exact Ideal.toIdeal_homogeneousCore_le _ _
 
 theorem mem_largestHomogeneousIdealIn (ht : Transcendental i.fieldRange μ) (hinv : IsMuInvariant i μ E) {p : Ideal E} {x : E}
     (hx : IsMuHomogeneous i μ (x : K')) (hxp : x ∈ p) : x ∈ largestHomogeneousIdealIn i μ E ht hinv p := by
-  letI := gradedRing i μ E ht hinv
+  let := gradedRing i μ E ht hinv
   obtain ⟨n, hn⟩ := hx
   exact Ideal.mem_homogeneousCore_of_homogeneous_of_mem ⟨n, (mem_weightComponent_iff i μ E).2 hn⟩ hxp
 
 theorem largestHomogeneousIdealIn_le_span (ht : Transcendental i.fieldRange μ) (hinv : IsMuInvariant i μ E) (p : Ideal E) :
     largestHomogeneousIdealIn i μ E ht hinv p ≤ Ideal.span {x : E | IsMuHomogeneous i μ (x : K') ∧ x ∈ p} := by
-  letI := gradedRing i μ E ht hinv
+  let := gradedRing i μ E ht hinv
   show Ideal.span _ ≤ _
   apply Ideal.span_mono
   rintro _ ⟨⟨x, n, hn⟩, hx, rfl⟩
@@ -121,7 +122,7 @@ theorem largestHomogeneousIdealIn_le_span (ht : Transcendental i.fieldRange μ) 
 theorem mem_largestHomogeneousIdealIn_of_sum_mem (ht : Transcendental i.fieldRange μ) (hinv : IsMuInvariant i μ E) {p : Ideal E}
     (s : Finset ℤ) (t : ℤ → E) (hts : ∀ n ∈ s, HasMuWeight i μ n (t n : K'))
     (hsum : ∑ n ∈ s, t n ∈ largestHomogeneousIdealIn i μ E ht hinv p) : ∀ n ∈ s, t n ∈ largestHomogeneousIdealIn i μ E ht hinv p := by
-  letI := gradedRing i μ E ht hinv
+  let := gradedRing i μ E ht hinv
   intro m hm
   have hh := (Ideal.homogeneousCore (weightComponent i μ E) p).isHomogeneous m hsum
   have e : (DirectSum.decompose (weightComponent i μ E) (∑ n ∈ s, t n) m : E) = t m := by

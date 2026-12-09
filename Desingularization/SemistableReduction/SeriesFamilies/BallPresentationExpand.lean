@@ -9,6 +9,7 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 lemma hasCoeffsIn_expand_of_isBallPresentation (hF : LogChartBallPresentationProperties k) (i : K →ₐ[k] K') (π : Desingularization.LogRegularModels.IdealSheaf k K) (y : Subalgebra k K) (z : Subalgebra k K') (T : K')
     (p : LocalPresentation k K') (hy : IsPoint y) (hπ : π y ⊆ y) (hπ0 : ∃ f ∈ π y, f ≠ 0) (hp : IsBallPresentation i π y ![T] T p)
     (hyz : y.map i ≤ z) (hT : T ∈ z) :

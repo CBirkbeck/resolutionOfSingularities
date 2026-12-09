@@ -12,9 +12,11 @@ universe u
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {j : ℕ}
 
+omit [FaithfulSMul Λ K] in
 theorem le_of_spec_subset {A B : Subalgebra Λ K} (h : spec B ⊆ spec A) : A ≤ B := fun _x hx =>
   (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mem_iff_forall_mem_spec (A := B)).2 fun _ hR => Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec (h hR) hx
 
+omit [FaithfulSMul Λ K] in
 theorem isHomogeneous_of_isCoveredByHomogeneousCharts {G : TorusGrading Λ K j} {A : Subalgebra Λ K} (hinv : G.IsCoveredByHomogeneousCharts (spec A)) : G.IsHomogeneous A := by
   classical
   intro x hx
@@ -68,7 +70,7 @@ theorem exists_isPrime_comap_eq [hQ : Q.IsPrime] (hh : h ∉ Q)
       rw [MvPolynomial.eval₂_sub, MvPolynomial.eval₂_C, ← e1, map_mul, map_pow, sub_self]
     have e3 := sub_eq_zero.1 (hind _ e2)
     have := (MvPolynomial.mem_map_C_iff.1 hq) 0
-    rw [e3, MvPolynomial.coeff_C, if_pos rfl] at this
+    rw [e3, MvPolynomial.coeff_C, ite_eq_left rfl] at this
     rcases hQ.mem_or_mem this with h1 | h1
     · exact absurd (hQ.mem_of_pow_mem _ h1) hh
     · exact h1
@@ -96,16 +98,19 @@ noncomputable def fractionFieldLift (hF : IsFractionField AA₀) (φ : AA₀ →
   letI := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isFractionRing_of_isFractionField hF
   IsFractionRing.lift (A := AA₀) (K := K₂) (g := (AA.val.comp φ).toRingHom) (Subtype.val_injective.comp hφ)
 
+omit [FaithfulSMul Λ K₂] in
 theorem fractionFieldLift_coe (hF : IsFractionField AA₀) (φ : AA₀ →ₐ[Λ] AA) (hφ : Function.Injective φ) (x : AA₀) :
     fractionFieldLift hF φ hφ (x : K₂) = ((φ x : AA) : K₃) := by
   let _ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isFractionRing_of_isFractionField hF
   exact IsFractionRing.lift_algebraMap (A := AA₀) (K := K₂) (g := (AA.val.comp φ).toRingHom) _ x
 
+omit [FaithfulSMul Λ K₂] in
 theorem algebraMap_eq_fractionFieldLift_algebraMap (hF : IsFractionField AA₀) (φ : AA₀ →ₐ[Λ] AA) (hφ : Function.Injective φ) (c : Λ) :
     algebraMap Λ K₃ c = fractionFieldLift hF φ hφ (algebraMap Λ K₂ c) := by
   have e1 : algebraMap Λ K₂ c = ((algebraMap Λ AA₀ c : AA₀) : K₂) := rfl
   rw [e1, fractionFieldLift_coe, AlgHom.commutes]; rfl
 
+omit [FaithfulSMul Λ K₂] in
 theorem algebraicIndependent_of_eval₂_eq_zero [Algebra K₂ K₃] {e : ℕ} (hF : IsFractionField AA₀) (φ : AA₀ →ₐ[Λ] AA)
     (hmap : ∀ x : AA₀, algebraMap K₂ K₃ (x : K₂) = ((φ x : AA) : K₃)) (z : Fin e → AA)
     (hz : ∀ q : MvPolynomial (Fin e) AA₀, MvPolynomial.eval₂ φ.toRingHom z q = 0 → q = 0) :

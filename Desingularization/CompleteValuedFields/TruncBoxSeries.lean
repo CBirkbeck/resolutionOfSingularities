@@ -9,6 +9,7 @@ namespace Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 section
 variable {σ : Type} [DecidableEq σ] {P : Type u} [NormedField P]
 
+omit [DecidableEq σ] in
 lemma HasOrderAtLeast.add {n : ℕ} {g h : MvPowerSeries σ P} (hg : HasOrderAtLeast n g) (hh : HasOrderAtLeast n h) : HasOrderAtLeast n (g + h) :=
   fun J hJ => by rw [map_add, hg J hJ, hh J hJ, add_zero]
 
@@ -22,6 +23,7 @@ lemma HasOrderAtLeast.mul {n m : ℕ} {g h : MvPowerSeries σ P} (hg : HasOrderA
   · rw [hg _ h1, zero_mul]
   · rw [hh _ (by omega), mul_zero]
 
+omit [DecidableEq σ] in
 lemma hasOrderAtLeast_zero_one : HasOrderAtLeast 0 (1 : MvPowerSeries σ P) := fun _ hJ => absurd hJ (Nat.not_lt_zero _)
 
 lemma HasOrderAtLeast.pow {n : ℕ} {g : MvPowerSeries σ P} (hg : HasOrderAtLeast n g) (k : ℕ) : HasOrderAtLeast (n * k) (g ^ k) := by
@@ -57,13 +59,15 @@ lemma norm_coeff_sub_truncBox_le (N : ℕ) (f : Polydisc.PolydiscSeries j P) (I 
 
 lemma hasOrderAtLeast_sub_truncBox (N : ℕ) (f : Polydisc.PolydiscSeries j P) : HasOrderAtLeast (N + 1) (f - truncBox N f : Polydisc.PolydiscSeries j P) := by
   intro I hI
-  rw [map_sub, coeff_truncBox, if_pos (le_boxExponent_of_degree_le (by omega)), sub_self]
+  rw [map_sub, coeff_truncBox, ite_eq_left (le_boxExponent_of_degree_le (by omega)), sub_self]
 
 variable [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_truncBox {f : Polydisc.PolydiscSeries j P} (hf : HasBoundedCoeffs f) (N : ℕ) : HasBoundedCoeffs (truncBox N f : Polydisc.PolydiscSeries j P) :=
   ⟨supNorm f, fun I => (norm_coeff_truncBox_le N f I).trans (norm_coeff_le_supNorm hf I)⟩
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_sub_truncBox {f : Polydisc.PolydiscSeries j P} (hf : HasBoundedCoeffs f) (N : ℕ) : HasBoundedCoeffs (f - truncBox N f : Polydisc.PolydiscSeries j P) :=
   ⟨supNorm f, fun I => (norm_coeff_sub_truncBox_le N f I).trans (norm_coeff_le_supNorm hf I)⟩
 

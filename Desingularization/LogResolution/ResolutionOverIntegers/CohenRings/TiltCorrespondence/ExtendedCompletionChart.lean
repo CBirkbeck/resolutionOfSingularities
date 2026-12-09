@@ -8,14 +8,17 @@ noncomputable section
 
 variable {p n : ℕ} [hp : Fact p.Prime] {S : Type w} [CommRing S]
 
+omit hp in
 theorem coordinateMap_X_castAdd (C : StrictLogChart p n S) (γ : Fin n → ℕ) (i : Fin n) :
     completionChartMap C γ (MvPolynomial.X (Fin.castAdd n i)) = baseToCompletion C γ (C.coord i) := by
   rw [coordinateMap_X]; simp only [chartCoordinates, Fin.append_left]; rfl
 
+omit hp in
 theorem coordinateMap_X_natAdd (C : StrictLogChart p n S) (γ : Fin n → ℕ) (i : Fin n) :
     completionChartMap C γ (MvPolynomial.X (Fin.natAdd n i)) = ballCoordinate C γ i := by
   rw [coordinateMap_X]; simp only [chartCoordinates, Fin.append_right]; rfl
 
+omit hp in
 theorem prod_coordinateMap_pow_exponent {M : Type*} [CommMonoid M] (C : StrictLogChart p n S) (γ : Fin n → ℕ) (f : completedBallRing C γ →* M) :
     ∏ k, f (completionChartMap C γ (MvPolynomial.X k)) ^ (Fin.append C.α 0 : Fin (n + n) → ℕ) k =
       ∏ i, f (baseToCompletion C γ (C.coord i)) ^ C.α i := by
@@ -23,6 +26,7 @@ theorem prod_coordinateMap_pow_exponent {M : Type*} [CommMonoid M] (C : StrictLo
   simp only [coordinateMap_X_castAdd, coordinateMap_X_natAdd, Fin.append_left, Fin.append_right, Pi.zero_apply, pow_zero,
     Finset.prod_const_one, mul_one]
 
+omit hp in
 theorem isAdicComplete_span_p_monomial (C : StrictLogChart p n S) (γ : Fin n → ℕ) :
     IsAdicComplete (Ideal.span {(p : completedBallRing C γ), (∏ k, completionChartMap C γ (MvPolynomial.X k) ^
       (Fin.append C.α 0 : Fin (n + n) → ℕ) k)}) (completedBallRing C γ) := by
@@ -76,7 +80,7 @@ theorem shift_coordinate_pow (C : StrictLogChart p n S) (γ : Fin n → ℕ) (i 
     shiftMap hCN C γ (C.coord i) ^ C.α i =
       baseToCompletion C γ (C.coord i) ^ C.α i * (1 + baseToCompletion C γ (logMonomial C γ) * ballCoordinate C γ i) ^ C.α i := by
   by_cases hi : i ∈ C.xs
-  · rw [shift_apply_coordinate, StrictLogChart.logFactor, if_pos hi, ← mul_pow, map_mul]
+  · rw [shift_apply_coordinate, StrictLogChart.logFactor, ite_eq_left hi, ← mul_pow, map_mul]
     congr 1; ring
   · rw [C.α_zero i hi]; simp
 

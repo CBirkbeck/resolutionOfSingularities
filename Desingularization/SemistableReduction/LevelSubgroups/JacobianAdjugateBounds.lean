@@ -11,10 +11,10 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 def closedUnitBall : Subring P where
   carrier := {x | ‖x‖ ≤ 1}
   mul_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq, norm_mul] at *; exact mul_le_one₀ ha (norm_nonneg _) hb
+    simp only [Set.mem_ofPred_eq, norm_mul] at *; exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans hb
   one_mem' := by simp
   add_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq] at *
+    simp only [Set.mem_ofPred_eq] at *
     exact (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
   zero_mem' := by simp
   neg_mem' {a} ha := by simpa using ha
@@ -31,6 +31,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   {O : Subalgebra P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_jacobianDet (σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian σ) = Matrix.det (Matrix.of fun a b => coeff (Finsupp.single b 1) (σ a)) := by
   rw [Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian, RingHom.map_det]

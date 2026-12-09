@@ -33,7 +33,7 @@ theorem norm_coeff_mul_le_norm_eval_of_isGaussTuple {L : IntermediateField k Ω}
   let q' : MvPolynomial (Fin m) L := ∑ e ∈ q.support, monomial e (⟨c e, hcL e⟩ : L)
   have hq'd : ((q'.coeff d : L) : Ω) = c d := by
     simp only [q', coeff_sum, coeff_monomial]
-    rw [Finset.sum_ite_eq' q.support d, if_pos hd]
+    rw [Finset.sum_ite_eq' q.support d, ite_eq_left hd]
   have hev' : eval₂ (L.val : L →+* Ω) b q' = ∑ e ∈ q.support, c e * ∏ i, b i ^ e i := by
     simp only [q', eval₂_sum, eval₂_monomial, Finsupp.prod_pow]
     rfl

@@ -19,6 +19,7 @@ variable (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ) (H : Ge
     IsJointlyGeneric L ∅ (Fin.cons α β : Fin (e + 1) → Fin N → κ) → ∀ s, ∃ z, wordProduct h β z = h α s)
 include hinf H hF he
 
+omit [IsAlgClosed κ] hinf hF he in
 lemma aeval_ne_zero_and_isJointlyGeneric_tail {α : Fin N → κ} {β : Fin e → Fin N → κ}
     (hab : IsJointlyGeneric L ∅ (Fin.cons α β : Fin (e + 1) → Fin N → κ)) :
     (∀ j, MvPolynomial.aeval (β j) u ≠ 0) ∧ MvPolynomial.aeval α u ≠ 0 ∧ IsJointlyGeneric L ∅ β := by
@@ -28,11 +29,12 @@ lemma aeval_ne_zero_and_isJointlyGeneric_tail {α : Fin N → κ} {β : Fin e �
   rw [empty_union] at this
   exact isGenericTuple_of_subset isRkFinite_empty (isRkFinite_range_of_finite α) (empty_subset _) this
 
-omit hinf H hF he in
+omit hinf H hF he [IsAlgClosed κ] in
 lemma wordProduct_sub {m : ℕ} {β : Fin m → Fin N → κ} (hadd : IsAdditiveToMul (wordProduct h β)) (a b : Fin m → κ) :
     wordProduct h β (a - b) = wordProduct h β a * (wordProduct h β b)⁻¹ := by
   rw [eq_mul_inv_iff_mul_eq, ← hadd, sub_add_cancel]
 
+omit [CharP κ p] in
 lemma noPolynomialLineInKer_wordProduct {β : Fin e → Fin N → κ} (hβ : IsJointlyGeneric L ∅ β) : NoPolynomialLineInKer p (wordProduct h β) :=
   noPolynomialLineInKer_of_ker_subset_closure hinf p (isRkFinite_range_family β) fun _ hz i =>
     mem_closure_of_wordProduct_eq_one hinf H hF (hβ.aeval_ne_zero H isRkFinite_empty) (he β hβ) hz i
@@ -43,7 +45,7 @@ lemma exists_isPolynomialParametrization_wordProduct {α : Fin N → κ} {β : F
     ∃ P Q, IsPolynomialParametrization p (h α) (wordProduct h β) P Q ∧
       CoeffsMem (autClosure L (range α ∪ range fun x : Fin e × Fin N => β x.1 x.2) : Set κ) P ∧
       ∀ l, CoeffsMem (autClosure L (range α ∪ range fun x : Fin e × Fin N => β x.1 x.2) : Set κ) (Q l) := by
-  obtain ⟨hUβ, hUα, hβ⟩ := aeval_ne_zero_and_isJointlyGeneric_tail hinf H hF he hab
+  obtain ⟨hUβ, hUα, hβ⟩ := aeval_ne_zero_and_isJointlyGeneric_tail H hab
   set S := range α ∪ range fun x : Fin e × Fin N => β x.1 x.2
   have fS : (AlgebraicIndependent.matroid L κ).IsRkFinite S :=
     (isRkFinite_range_of_finite α).union (isRkFinite_range_family β)
@@ -61,7 +63,7 @@ lemma natDegree_le_of_isPolynomialParametrization {α : Fin N → κ} {β : Fin 
     (hab : IsJointlyGeneric L ∅ (Fin.cons α β : Fin (e + 1) → Fin N → κ)) {P : κ[X]} {Q : Fin e → κ[X]}
     (hpar : IsPolynomialParametrization p (h α) (wordProduct h β) P Q) (l : Fin e) : (Q l).natDegree ≤ P.natDegree := by
   classical
-  obtain ⟨hUβ, hUα, hβ⟩ := aeval_ne_zero_and_isJointlyGeneric_tail hinf H hF he hab
+  obtain ⟨hUβ, hUα, hβ⟩ := aeval_ne_zero_and_isJointlyGeneric_tail H hab
   by_cases hq : Q l = 0
   · rw [hq, natDegree_zero]; exact Nat.zero_le _
   set γ : Fin (e + 1) → Fin N → κ := Fin.cons α β
@@ -106,7 +108,7 @@ lemma natDegree_le_of_isPolynomialParametrization {α : Fin N → κ} {β : Fin 
     exact (mul_inv_cancel_right _ _).symm
   have := natDegree_le_of_isPolynomialParametrization_swap (isAdditiveToMul_wordProduct_of_aeval_ne_zero hinf H hUβ) (noPolynomialLineInKer_wordProduct hinf H hF he hβ) hpar hpar2 l
     (natDegree_map_eq_of_injective σ.injective _)
-    (by simp only [R, if_pos rfl, Pσ]; exact natDegree_map_eq_of_injective σ.injective _)
+    (by simp only [R, ite_eq_left rfl, Pσ]; exact natDegree_map_eq_of_injective σ.injective _)
   exact this
 
 include hL1 in

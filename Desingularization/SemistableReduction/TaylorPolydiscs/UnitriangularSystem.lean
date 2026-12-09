@@ -61,6 +61,7 @@ section
 variable {j : ℕ} {H : Type u} [NormedField H] [IsUltrametricDist H]
   (f : Fin j → H) (φ : H →+* MvPowerSeries (Fin j) H)
 
+omit [IsUltrametricDist H] in
 lemma weightedCoeffBound_C {c : H} (hc : ‖c‖ ≤ 1) : WeightedCoeffBound 1 1 (C c : MvPowerSeries (Fin j) H) := fun K => by
   classical
   rw [coeff_C]; split_ifs <;> simp [hc]
@@ -78,10 +79,12 @@ lemma weightedCoeffBound_prod {ι : Type*} (s : Finset ι) (g : ι → MvPowerSe
 variable (hφf : ∀ m, φ (f m) = C (f m) + X m)
 include hφf
 
+omit [IsUltrametricDist H] in
 lemma phi_prod_pow_eq {q : ℕ} (I : Fin j → Fin q) :
     φ (∏ m, f m ^ (I m : ℕ)) = ∏ m, (C (f m) + X m : MvPowerSeries (Fin j) H) ^ (I m : ℕ) := by
   rw [map_prod]; simp only [map_pow, hφf]
 
+omit [IsUltrametricDist H] in
 lemma supportedBelowWithLeadingOne_phi_prod_pow {q : ℕ} (I : Fin j → Fin q) : SupportedBelowWithLeadingOne (φ (∏ m, f m ^ (I m : ℕ))) (boxIndexToFinsupp I) := by
   rw [phi_prod_pow_eq f φ hφf, ← sum_smul_single_eq_boxIndexToFinsupp]
   exact supportedBelowWithLeadingOne_prod (fun m => f m) (fun m => (I m : ℕ)) Finset.univ

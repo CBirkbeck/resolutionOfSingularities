@@ -24,9 +24,9 @@ theorem trdeg_adjoinTuple_lt {K : IntermediateField k Ω} (h : IsSmall K) {N : �
     IsSmall (adjoinTuple K a) :=
   h.adjoinTuple a
 
-theorem of_mem_of_nnnorm_lt_one (hB : IsLargeHahnField k Ω) {K : IntermediateField k Ω} (hK : IsSmallFiniteTypeOverGround κg K) {x : Ω} (hx : x ∈ K)
+theorem of_mem_of_nnnorm_lt_one (_ : IsLargeHahnField k Ω) {K : IntermediateField k Ω} (hK : IsSmallFiniteTypeOverGround κg K) {x : Ω} (hx : x ∈ K)
     (h0 : ‖x‖₊ ≠ 0) (h1 : ‖x‖₊ < 1) : IsValuedFunctionFieldOverGround κg K :=
-  ⟨hK, x, hx, fun h => h0 (by rw [h, nnnorm_zero]), by exact_mod_cast h1⟩
+  ⟨hK, x, hx, fun h => h0 (by rw [h, nnNorm_zero]), by exact_mod_cast h1⟩
 
 theorem adjoinTuple_sup_adjoin_of_nnnorm_le_one (hB : IsLargeHahnField k Ω) {K : IntermediateField k Ω} {A : Subalgebra k Ω} (hA : IsAffineModel κg (normValuation Ω) K A)
     {m : ℕ} (b : Fin m → Ω) (hb : ∀ i, ‖b i‖₊ ≤ 1) :

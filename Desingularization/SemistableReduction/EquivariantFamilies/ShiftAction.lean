@@ -152,7 +152,7 @@ theorem exists_isShiftFixingGenerator_sameGraded {P : (K ⊔ k⟮u⟯ : Intermed
     isOverValuation_iff_norm_eq.2 fun f => hPi _
   have hu : ‖u‖ = r := (norm_eq_and_norm_coeff_le_of_isGaussTuple H.gauss).1 0
   have hb : ‖P ⟨u, mem_sup_adjoin u⟩ * s‖₊ ≤ r := by
-    rw [← NNReal.coe_le_coe, coe_nnnorm, norm_mul, hPi]
+    rw [← NNReal.coe_le_coe, coe_nnNorm, norm_mul, hPi]
     change ‖u‖ * ‖s‖ ≤ r
     rw [hu]
     exact mul_le_of_le_one_right r.2 hs
@@ -185,7 +185,7 @@ theorem isShiftFixingGenerator_shiftAction_and_sameGraded (H : ShiftHypotheses C
       Desingularization.AbsorbingWords.SameGraded P (shiftAction (C := C) (j := j) (r := r) P s) := by
   have h : ShiftHypotheses C j r u ∧ IsPointOverValuation (Desingularization.restrict (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) (K ⊔ k⟮u⟯)) P ∧ ‖s‖ ≤ 1 := ⟨H, hP, hs⟩
   unfold shiftAction
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Classical.choose_spec (exists_isShiftFixingGenerator_sameGraded C j r u h)
 
 variable [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)]

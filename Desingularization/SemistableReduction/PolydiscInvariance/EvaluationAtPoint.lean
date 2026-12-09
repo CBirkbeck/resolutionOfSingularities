@@ -39,6 +39,7 @@ noncomputable def evalAt (P : K →ₐ[k] Ω) (a : Fin N → Ω) : MvPolynomial 
   { MvPolynomial.eval₂Hom (P : K →+* Ω) a with
     commutes' := fun c => by simp [MvPolynomial.algebraMap_apply] }
 
+omit [IsUltrametricDist Ω] in
 theorem evalAt_apply (P : K →ₐ[k] Ω) (a : Fin N → Ω) (p : MvPolynomial (Fin N) K) :
     evalAt P a p = MvPolynomial.eval₂ (P : K →+* Ω) a p := rfl
 
@@ -49,9 +50,9 @@ theorem gaussNorm_coe_eq_norm_evalAt {P : K →ₐ[k] Ω} (hP : ∀ f, ‖P f‖
     rw [MvPolynomial.coeff_coe, ← hP]; exact norm_map_coeff_le_norm_eval₂ P L hL a ha p d
   refine le_antisymm (gaussNorm_le hb) ?_
   have h := nnnorm_eval₂_le_of_nnnorm_map_coeff_le P L a ha p (gaussNorm η (p : MvPowerSeries (Fin N) K)).toNNReal (fun d => by
-    rw [Real.le_toNNReal_iff_coe_le (gaussNorm_nonneg _), coe_nnnorm, hP, ← MvPolynomial.coeff_coe]
+    rw [Real.le_toNNReal_iff_coe_le (gaussNorm_nonneg _), coe_nnNorm, hP, ← MvPolynomial.coeff_coe]
     exact toFun_coeff_le_gaussNorm ⟨_, hb⟩ d)
-  rw [Real.le_toNNReal_iff_coe_le (gaussNorm_nonneg _), coe_nnnorm] at h
+  rw [Real.le_toNNReal_iff_coe_le (gaussNorm_nonneg _), coe_nnNorm] at h
   exact h
 
 theorem trdeg_polynomialFractionField_finite [Algebra.EssFiniteType k K] (σ : Type) [Finite σ] :

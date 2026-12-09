@@ -93,7 +93,7 @@ variable {k N M' : Type u} [Field k] [Field N] [Field M'] [Algebra k N] [Algebra
 theorem exists_derivation_ne_zero_of_pthRoot_not_mem (j : N →ₐ[k] M') (BN : IntermediateField k N) {m : ℕ} {y' : Fin m → M'}
     (hy' : IsSeparatingTranscendenceBasisOver (BN.map j) y') {z : M'} {f : N} (hz : z ^ p = j f) (hzn : z ∉ j.fieldRange) :
     ∃ D : Derivation k N N, (∀ b ∈ BN, D b = 0) ∧ D f ≠ 0 := by
-  haveI : CharP N p := (j : N →+* M').charP j.toRingHom.injective p
+  have : CharP N p := (j : N →+* M').charP j.toRingHom.injective p
   by_cases hf : f ∈ mulPthPowersField p BN
   · exfalso; apply hzn
     obtain ⟨r, b, x, hfx⟩ := exists_sum_mul_pow_of_mem_mulPthPowersField p BN hf

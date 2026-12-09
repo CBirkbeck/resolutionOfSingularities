@@ -16,7 +16,7 @@ section
 variable {k L : Type u} [Field k] [Field L] [Algebra k L]
 
 theorem isUltrametricMulSeminorm_pointValuation (η : Desingularization.LogRegularModels.SeminormPoint k L) : IsUltrametricMulSeminorm (fun y : η.R => η.v y) :=
-  ⟨fun y => η.nonneg _, pointValuation_zero η, η.one, fun y z => η.mul _ y.2 _ z.2, fun y z => η.add _ y.2 _ z.2⟩
+  ⟨fun _ => η.nonneg _, pointValuation_zero η, η.one, fun y z => η.mul _ y.2 _ z.2, fun y z => η.add _ y.2 _ z.2⟩
 
 theorem valuation_le_one_of_isIntegral (η : Desingularization.LogRegularModels.SeminormPoint k L) {D : Subalgebra k L} (hD : D ≤ η.R) (h1 : ∀ y ∈ D, η.v y ≤ 1) {x : L} (hx : x ∈ η.R)
     (hint : IsIntegral D x) : η.v x ≤ 1 := by

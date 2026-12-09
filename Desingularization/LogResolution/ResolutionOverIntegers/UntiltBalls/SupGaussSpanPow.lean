@@ -57,6 +57,7 @@ theorem untiltNorm_le_max_pow_of_mem_span_pow (V : PerfectCompleteValuation p O)
       · rw [hmul, hTm]; exact (mul_le_of_le_one_left zero_le (hle1 d)).trans (le_max_right _ _)
     · exact (hadd x y).trans (max_le hx hy)
 
+omit [PerfectRing O p] in
 theorem pow_dvd_coeff_zero_of_mem_span_pow (ϖ : O) : ∀ (m : ℕ) (x : WittVector p O),
     x ∈ Ideal.span ({(p : WittVector p O), WittVector.teichmuller p ϖ} : Set (WittVector p O)) ^ m →
     ϖ ^ m ∣ x.coeff 0 := by
@@ -77,6 +78,7 @@ theorem pow_dvd_coeff_zero_of_mem_span_pow (ϖ : O) : ∀ (m : ℕ) (x : WittVec
       exact mul_dvd_mul (ih a ha) hb0
     · rw [WittVector.add_coeff_zero]; exact dvd_add hx hy
 
+omit [CharP O p] [PerfectRing O p] in
 theorem teichmuller_mem_span_pow_of_pow_dvd {ϖ c : O} (m : ℕ) (h : ϖ ^ m ∣ c) :
     WittVector.teichmuller p c ∈
       Ideal.span ({(p : WittVector p O), WittVector.teichmuller p ϖ} : Set (WittVector p O)) ^ m := by
@@ -84,6 +86,7 @@ theorem teichmuller_mem_span_pow_of_pow_dvd {ϖ c : O} (m : ℕ) (h : ϖ ^ m ∣
   rw [map_mul, map_pow]
   exact Ideal.mul_mem_right _ _ (Ideal.pow_mem_pow (Ideal.subset_span (by simp)) m)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem exists_eq_mul_add_teichmuller_pow_of_mem_span_pow (ϖ : O) : ∀ (m : ℕ) (x : WittVector p O),
     x ∈ Ideal.span ({(p : WittVector p O), WittVector.teichmuller p ϖ} : Set (WittVector p O)) ^ (m + 1) →
     ∃ z ∈ Ideal.span ({(p : WittVector p O), WittVector.teichmuller p ϖ} : Set (WittVector p O)) ^ m,

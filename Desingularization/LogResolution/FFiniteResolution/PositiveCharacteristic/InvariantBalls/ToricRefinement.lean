@@ -69,7 +69,7 @@ theorem laurentMonomial_mem {n : ℕ} {u : Fin n → K} {R : Subalgebra k K} (hu
   rw [← Int.toNat_of_nonneg (ha i), zpow_natCast]; exact R.pow_mem (hu i) _
 theorem laurentMonomial_single {n : ℕ} (u : Fin n → K) (i : Fin n) : laurentMonomial u (Pi.single i 1) = u i := by
   unfold laurentMonomial
-  rw [Finset.prod_eq_single i (fun j _ hj => by simp [Pi.single_apply, hj]) (by simp)]
+  rw [Finset.prod_eq_single i (fun j _ hj => by simp [hj]) (by simp)]
   simp
 theorem valuation_laurentMonomial (w : Valuation K ℝ≥0) {n : ℕ} (u : Fin n → K) (a : Fin n → ℤ) : w (laurentMonomial u a) = ∏ i, w (u i) ^ a i := by
   simp [laurentMonomial, map_prod, map_zpow₀]
@@ -83,7 +83,7 @@ theorem laurentMonomial_mem_spanIn {n : ℕ} {u : Fin n → K} {R : Subalgebra k
   refine mul_mem_spanIn (laurentMonomial_mem hu fun i => ?_) (mem_spanIn_of_mem ⟨j, rfl⟩)
   by_cases hi : i = j
   · subst hi; simp; omega
-  · simp [Pi.single_apply, hi]; exact ha i
+  · simp [hi]; exact ha i
 end
 
 section
@@ -123,7 +123,7 @@ theorem toFun_lt_one_of_mem_spanIn {η : SeminormPoint k K} (w : Valuation K ℝ
     rw [← hw] at hx ⊢
     rw [map_mul]; push_cast
     have ha : (w a : ℝ) ≤ 1 := by rw [hw]; exact (hc.2 a a.2).1
-    exact mul_lt_one_of_nonneg_of_lt_one_right ha (NNReal.coe_nonneg _) hx
+    exact (mul_le_of_le_one_left (NNReal.coe_nonneg _) ha).trans_lt hx
 
 variable {η : SeminormPoint k K} (w : Valuation K ℝ≥0) (hw : ∀ f, (w f : ℝ) = η.v f) (C : LogRegularLocalRing η) {R' : Subalgebra k K}
   {n : ℕ} (x' : Fin n → K)
@@ -538,7 +538,7 @@ theorem toricRefinement : ToricRefinement k := by
         show m0 = u0 * ∏ i, C.x i
         rw [hm0e]; field_simp [hu0U.2.1]
       rw [hm, Submodule.span_singleton_smul_eq hu]; rfl
-    ext f; simp only [radicalIn, Set.mem_setOf_eq, hsp]
+    ext f; simp only [radicalIn, Set.mem_ofPred_eq, hsp]
   obtain ⟨L, hLr, -, -, hLQ, hLe, -, -⟩ := hRS.toLog C (π C.R) hrad
   obtain ⟨s, hsA, hsU, a₀, hLC⟩ := hGC K π A C.R hA hRs
     ⟨{m0}, Set.finite_singleton _, Set.singleton_subset_iff.2 hm0A, fun R _ => rfl⟩ L
@@ -610,7 +610,7 @@ theorem toricRefinement : ToricRefinement k := by
           refine ⟨0, C.R.zero_mem, ?_⟩
           rw [sub_zero]
           exact spanIn_mono le_rfl (fun z hz => mem_spanIn_of_mem (Or.inl hz)) (laurentMonomial_mem_spanIn hx'0 hx'R hc hj)
-        · push_neg at hz
+        · push Not at hz
           have h0 : co c = 0 := funext fun j => le_antisymm (hz j) (hc j)
           refine ⟨1, C.R.one_mem, ?_⟩
           rw [h0, laurentMonomial_zero, sub_self]; exact zero_mem_spanIn)

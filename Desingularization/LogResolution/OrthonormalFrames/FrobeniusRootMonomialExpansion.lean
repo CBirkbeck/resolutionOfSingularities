@@ -15,6 +15,7 @@ variable {n p : ℕ} [hp : Fact p.Prime] {P : Type u} [NormedField P] [IsUltrame
 noncomputable def substCoord (a : O) : O := ⟨subst c (a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P), (hO _).2 (hasBoundedCoeffs_subst hc ((hO a).1 a.2))⟩
 
 include hO hc in
+omit [IsUltrametricDist Q] in
 theorem exists_frobeniusRootHom_eq_sum_mul {d : ℕ} (bas : Fin d → O)
     (hdec : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∃ a : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, (∀ i, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (a i)) ∧
       f = ∑ i, subst c (a i) * (bas i : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) (f : O) :
@@ -34,6 +35,7 @@ noncomputable def boundedCoeffsX (m : Fin n) : O := ⟨X m, (hO _).2 (Desingular
 
 omit [IsUltrametricDist Q] [PerfectRing Q p] in
 include hO in
+omit [IsUltrametricDist P] in
 lemma apply_sumMonomialMulPow {q : ℕ} (h : (Fin n → Fin q) → O) (hF : sumMonomialMulPow q (fun K => (h K : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) ∈ O) :
     ξ ⟨sumMonomialMulPow q (fun K => (h K : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)), hF⟩ = ∑ K, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval (fun m => ξ (boundedCoeffsX hO m)) K * ξ (h K) ^ q := by
   have : (⟨sumMonomialMulPow q (fun K => (h K : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)), hF⟩ : O) = ∑ K, (∏ m, boundedCoeffsX hO m ^ (K m : ℕ)) * h K ^ q := by

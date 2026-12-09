@@ -7,7 +7,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 namespace FrobeniusFiniteness
@@ -83,15 +83,18 @@ theorem isNoetherianRing_centerSubalgebra (hk : ∀ c : k, algebraMap k Ω c ∈
 section
 variable [hq : Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)]
 
+omit [CharP Ω (ringExpChar Ω)] hq in
 theorem coe_sum_pMonomial_mul_pow {R : Subalgebra k Ω} {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → R)
     (a : (ι → Fin (ringExpChar Ω)) → R) :
     ((∑ I, pMonomial (ringExpChar Ω) t I * a I ^ ringExpChar Ω : R) : Ω) =
       ∑ I, pMonomial (ringExpChar Ω) (fun i => (t i : Ω)) I * (a I : Ω) ^ ringExpChar Ω := by
   simp [pMonomial]
 
+omit hq in
 theorem charP_subalgebra (R : Subalgebra k Ω) : CharP R (ringExpChar Ω) :=
   R.val.toRingHom.charP Subtype.val_injective (ringExpChar Ω)
 
+omit [CharP Ω (ringExpChar Ω)] hq in
 theorem isFrobeniusFinite_groundField_of_isAffineModel (hB : IsAffineModel κ w K B) : IsFrobeniusFinite (ringExpChar Ω) κ := by
   obtain ⟨_, h⟩ := hB.1.2.1
   exact h
@@ -112,7 +115,7 @@ theorem isFrobeniusFinite_centerSubalgebra_of_isAffineModel (hk : ∀ c : k, alg
   refine @Module.Finite.of_fg_top _ _ _ _
     ((frobenius (centerSubalgebra w B) (ringExpChar Ω)).toAlgebra.toModule)
     ⟨Finset.univ.image (pMonomial (ringExpChar Ω) G'), ?_⟩
-  letI : Module (centerSubalgebra w B) (centerSubalgebra w B) := (frobenius (centerSubalgebra w B) (ringExpChar Ω)).toAlgebra.toModule
+  let : Module (centerSubalgebra w B) (centerSubalgebra w B) := (frobenius (centerSubalgebra w B) (ringExpChar Ω)).toAlgebra.toModule
   rw [eq_top_iff]
   rintro f -
   obtain ⟨a, ha, e⟩ := hsp f f.2
@@ -235,4 +238,4 @@ theorem exists_valuationChart_centerSubalgebra_eq (hk : ∀ c : k, algebraMap k 
 
 end
 end FrobeniusFiniteness
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

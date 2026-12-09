@@ -32,6 +32,7 @@ lemma norm_sum_le_one_of_forall_norm_le_one {ι : Type*} [Fintype ι] (f : ι �
   · obtain ⟨i, -, hi⟩ := IsUltrametricDist.exists_norm_finsetSum_le (Finset.univ : Finset ι) f
     exact hi.trans (h i)
 
+omit [IsUltrametricDist P] in
 lemma exists_sum_mul_eq_of_mem_closure_union_range (K₂ : Subfield P) (π : Multiplicative ℝ →* Pˣ) {y : P}
     (hy : y ∈ Subring.closure ((K₂ : Set P) ∪ Set.range fun a => ((π a : Pˣ) : P))) :
     ∃ (N : ℕ) (a : Fin N → P) (γ : Fin N → ℝ), (∀ i, a i ∈ K₂) ∧
@@ -64,6 +65,7 @@ lemma exists_sum_mul_eq_of_mem_closure_union_range (K₂ : Subfield P) (π : Mul
     exact Fintype.sum_equiv finProdFinEquiv _ _ fun q => by
       simp only [Equiv.symm_apply_apply, ofAdd_add, map_mul, Units.val_mul]; ring
 
+omit [IsUltrametricDist P] in
 lemma sum_mul_comp_eq_sum_fiberwise {N : ℕ} (a : Fin N → P) (γ : Fin N → ℝ) (S : Finset ℝ) (hS : ∀ i, γ i ∈ S) (q : ℝ → P) :
     ∑ i, a i * q (γ i) = ∑ s ∈ S, (∑ i ∈ Finset.univ.filter (fun i => γ i = s), a i) * q s := by
   classical
@@ -73,6 +75,7 @@ lemma sum_mul_comp_eq_sum_fiberwise {N : ℕ} (a : Fin N → P) (γ : Fin N → 
   refine Finset.sum_congr rfl fun i hi => ?_
   rw [(Finset.mem_filter.1 hi).2]
 
+omit [IsUltrametricDist P] in
 lemma inv_apply_mem_of_forall_mem {m : ℕ} (S : Subfield P) (M : Matrix (Fin m) (Fin m) P) (hM : ∀ a b, M a b ∈ S) (a b : Fin m) :
     M⁻¹ a b ∈ S := by
   set M' : Matrix (Fin m) (Fin m) S := Matrix.of fun a b => ⟨M a b, hM a b⟩
@@ -91,22 +94,27 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} [Fact p.Prime] {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ} {hj : j ≤ n}
   {κ : QuotientKind} {v : Valuation K ℝ≥0} {G : Ground p K v} {s e' : ℕ} (Y : GroundDescentLevel p η t j hj κ G s e')
 
+omit [Fact (Nat.Prime p)] in
 lemma hasSubst_lift : HasSubst Y.T.lift := hasSubst_of_constantCoeff_zero fun a => (Y.T.lift_int a).2
 
 noncomputable def substTaylorHom : Y.T.KK →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P :=
   (MvPowerSeries.substAlgHom (hasSubst_lift Y)).toRingHom.comp Y.T.taylor
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorHom_apply (x : Y.T.KK) : substTaylorHom Y x = subst Y.T.lift (Y.T.taylor x) := by
   simp [substTaylorHom, coe_substAlgHom]
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorHom_map_eq_expansion (h : K) : substTaylorHom Y ⟨η h, Y.T.L_le h⟩ = Y.T.H.ex ⟨h, trivial⟩ := by
   rw [substTaylorHom_apply]; exact Y.T.lift_L h
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_coeff_substTaylorHom_le (x : Y.T.KK) (I) : ‖coeff I (substTaylorHom Y x)‖ ≤ ‖x‖ := by
   rw [substTaylorHom_apply]
   exact Desingularization.LogResolution.FiberSystems.TranslationComposition.norm_coeff_subst_le (fun a => (Y.T.lift_int a).2)
     (fun a => (Y.T.lift_int a).1) (norm_nonneg _) (Y.T.norm_coeff_taylor_le x) I
 
+omit [Fact (Nat.Prime p)] in
 lemma constantCoeff_substTaylorHom (x : Y.T.KK) : constantCoeff (substTaylorHom Y x) = x := by
   classical
   rw [substTaylorHom_apply, constantCoeff_subst (hasSubst_lift Y), finsum_eq_single _ 0]
@@ -120,9 +128,11 @@ lemma constantCoeff_substTaylorHom (x : Y.T.KK) : constantCoeff (substTaylorHom 
     rw [map_finsuppProd]
     exact Finset.prod_eq_zero (Finsupp.mem_support_iff.2 hs) (by simp only [map_pow, (Y.T.lift_int s).2, zero_pow hs])
 
+omit [Fact (Nat.Prime p)] in
 lemma constantCoeff_baseSeries (i : Fin j) : constantCoeff (Y.T.st i) = 0 := by
   rw [Y.T.st_eq, map_sub, Y.T.constantCoeff_taylor, constantCoeff_C, sub_self]
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorHom_coeffField (x : Y.T.K') : substTaylorHom Y ⟨x, Y.T.le₂ x.2⟩ = (C (x : P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P) := by
   rw [substTaylorHom_apply, Y.tay'_eq, subst_comp_subst_apply (hasSubst_of_constantCoeff_zero (constantCoeff_baseSeries Y))
     (hasSubst_lift Y)]
@@ -134,15 +144,19 @@ lemma substTaylorHom_coeffField (x : Y.T.K') : substTaylorHom Y ⟨x, Y.T.le₂ 
 open Classical in
 noncomputable def substTaylorExtByZero (x : P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P := if h : x ∈ Y.T.KK then substTaylorHom Y ⟨x, h⟩ else 0
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorExtByZero_eq_substTaylorHom (x : Y.T.KK) : substTaylorExtByZero Y x = substTaylorHom Y x := by
-  rw [substTaylorExtByZero, dif_pos x.2]
+  rw [substTaylorExtByZero, dite_eq_left x.2]
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorExtByZero_add {x y : P} (hx : x ∈ Y.T.KK) (hy : y ∈ Y.T.KK) : substTaylorExtByZero Y (x + y) = substTaylorExtByZero Y x + substTaylorExtByZero Y y := by
-  rw [substTaylorExtByZero, dif_pos (Y.T.KK.add_mem hx hy), substTaylorExtByZero, dif_pos hx, substTaylorExtByZero, dif_pos hy, ← map_add]; rfl
+  rw [substTaylorExtByZero, dite_eq_left (Y.T.KK.add_mem hx hy), substTaylorExtByZero, dite_eq_left hx, substTaylorExtByZero, dite_eq_left hy, ← map_add]; rfl
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorExtByZero_mul {x y : P} (hx : x ∈ Y.T.KK) (hy : y ∈ Y.T.KK) : substTaylorExtByZero Y (x * y) = substTaylorExtByZero Y x * substTaylorExtByZero Y y := by
-  rw [substTaylorExtByZero, dif_pos (Y.T.KK.mul_mem hx hy), substTaylorExtByZero, dif_pos hx, substTaylorExtByZero, dif_pos hy, ← map_mul]; rfl
+  rw [substTaylorExtByZero, dite_eq_left (Y.T.KK.mul_mem hx hy), substTaylorExtByZero, dite_eq_left hx, substTaylorExtByZero, dite_eq_left hy, ← map_mul]; rfl
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorExtByZero_sum {ι : Type*} [Fintype ι] (f : ι → P) (hf : ∀ i, f i ∈ Y.T.KK) :
     substTaylorExtByZero Y (∑ i, f i) = ∑ i, substTaylorExtByZero Y (f i) := by
   set g : ι → Y.T.KK := fun i => ⟨f i, hf i⟩
@@ -150,21 +164,25 @@ lemma substTaylorExtByZero_sum {ι : Type*} [Fintype ι] (f : ι → P) (hf : �
   rw [e, substTaylorExtByZero_eq_substTaylorHom, map_sum]
   exact Finset.sum_congr rfl fun i _ => (substTaylorExtByZero_eq_substTaylorHom Y (g i)).symm
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorExtByZero_of_mem_coeffField {x : P} (hx : x ∈ Y.T.K') : substTaylorExtByZero Y x = C x := by
-  rw [substTaylorExtByZero, dif_pos (Y.T.le₂ hx)]; exact substTaylorHom_coeffField Y ⟨x, hx⟩
+  rw [substTaylorExtByZero, dite_eq_left (Y.T.le₂ hx)]; exact substTaylorHom_coeffField Y ⟨x, hx⟩
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_coeff_substTaylorExtByZero_le {x : P} (hx : x ∈ Y.T.KK) (I) : ‖coeff I (substTaylorExtByZero Y x)‖ ≤ ‖x‖ := by
-  rw [substTaylorExtByZero, dif_pos hx]; exact norm_coeff_substTaylorHom_le Y _ I
+  rw [substTaylorExtByZero, dite_eq_left hx]; exact norm_coeff_substTaylorHom_le Y _ I
 
+omit [Fact (Nat.Prime p)] in
 lemma constantCoeff_substTaylorExtByZero {x : P} (hx : x ∈ Y.T.KK) : constantCoeff (substTaylorExtByZero Y x) = x := by
-  rw [substTaylorExtByZero, dif_pos hx]; exact constantCoeff_substTaylorHom Y _
+  rw [substTaylorExtByZero, dite_eq_left hx]; exact constantCoeff_substTaylorHom Y _
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorExtByZero_of_mem_closure {x : P} (hx : x ∈ closure (Y.T.K' : Set P)) (hxK : x ∈ Y.T.KK) : substTaylorExtByZero Y x = C x := by
   classical
   ext I
   by_cases hI : I = 0
   · subst hI; rw [coeff_zero_eq_constantCoeff_apply, constantCoeff_substTaylorExtByZero Y hxK, coeff_zero_C]
-  · rw [coeff_C, if_neg hI]
+  · rw [coeff_C, ite_eq_right hI]
     by_contra hne
     have hpos : 0 < ‖coeff I (substTaylorExtByZero Y x)‖ := norm_pos_iff.2 hne
     obtain ⟨b, hb, hd⟩ := Metric.mem_closure_iff.1 hx _ hpos
@@ -172,19 +190,21 @@ lemma substTaylorExtByZero_of_mem_closure {x : P} (hx : x ∈ closure (Y.T.K' : 
     have e : x = (x - b) + b := by ring
     have h1 : coeff I (substTaylorExtByZero Y x) = coeff I (substTaylorExtByZero Y (x - b)) := by
       conv_lhs => rw [e]
-      rw [substTaylorExtByZero_add Y (Y.T.KK.sub_mem hxK hbK) hbK, map_add, substTaylorExtByZero_of_mem_coeffField Y hb, coeff_C, if_neg hI, add_zero]
+      rw [substTaylorExtByZero_add Y (Y.T.KK.sub_mem hxK hbK) hbK, map_add, substTaylorExtByZero_of_mem_coeffField Y hb, coeff_C, ite_eq_right hI, add_zero]
     have h2 := norm_coeff_substTaylorExtByZero_le Y (Y.T.KK.sub_mem hxK hbK) I
     rw [← h1, ← dist_eq_norm] at h2
     linarith
 
 def closureRange : Subring P := (η : K →+* P).range.topologicalClosure
 
+omit [Fact (Nat.Prime p)] in
 lemma mem_ambientField_of_mem_closureRange : ∀ x ∈ closureRange (η := η), x ∈ Y.T.KK := by
   intro x hx
   have : closure ((η : K →+* P).range : Set P) ⊆ Y.T.KK :=
     closure_minimal (by rintro _ ⟨h, rfl⟩; exact Y.T.L_le h) Y.T.closed
   exact this hx
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_coeff_substTaylorExtByZero_lt_of_mem_closureRange {x : P} (hx : x ∈ closureRange (η := η)) (hx0 : x ≠ 0) (I) (hI : I ≠ 0) :
     ‖coeff I (substTaylorExtByZero Y x)‖ < ‖x‖ := by
   have hxK := mem_ambientField_of_mem_closureRange Y x hx
@@ -213,6 +233,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} [Fact p.Prime] {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ} {hj : j ≤ n}
   {κ : QuotientKind} {v : Valuation K ℝ≥0} {G : Ground p K v} {s e' : ℕ} (Y : GroundDescentLevel p η t j hj κ G s e')
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_coeff_substTaylorExtByZero_sum_lt_one_of_mem_closure {M : ℕ} (hh : Fin M → K) (K₂ : Subfield P) (π : Multiplicative ℝ →* Pˣ)
     (hK₂ : K₂ ≤ Y.T.K') (hK₂L : ∀ x ∈ K₂, ∀ ε > 0, ∃ h : K, ‖x - η h‖ < ε)
     (hπ : ∀ a, ((π a : Pˣ) : P) ∈ Y.T.P₀ ∧ ‖((π a : Pˣ) : P)‖ = Real.exp (Multiplicative.toAdd a))
@@ -339,7 +360,7 @@ lemma norm_coeff_substTaylorExtByZero_sum_lt_one_of_mem_closure {M : ℕ} (hh : 
   have hThV : substTaylorExtByZero Y V = ∑ i, C (π' (γ' i)) * substTaylorExtByZero Y (vv i) := by
     rw [hVF, substTaylorExtByZero_sum Y _ (fun i => Y.T.KK.mul_mem (Y.T.le₂ (hπK _)) (hvK i))]
     exact Finset.sum_congr rfl fun i _ => by rw [substTaylorExtByZero_mul Y (Y.T.le₂ (hπK _)) (hvK i), substTaylorExtByZero_of_mem_coeffField Y (hπK _)]
-  have hTh0 : substTaylorExtByZero Y 0 = 0 := by rw [substTaylorExtByZero, dif_pos Y.T.KK.zero_mem]; exact map_zero (substTaylorHom Y)
+  have hTh0 : substTaylorExtByZero Y 0 = 0 := by rw [substTaylorExtByZero, dite_eq_left Y.T.KK.zero_mem]; exact map_zero (substTaylorHom Y)
   have hcV : ‖coeff I (substTaylorExtByZero Y V)‖ < 1 := by
     rw [hThV, map_sum]
     refine norm_sum_lt_of_forall_norm_lt _ one_pos fun i => ?_
@@ -380,23 +401,27 @@ noncomputable def integralSubstTaylorHom : unitBallSubring Y.T.KK →+* Desingul
 noncomputable def residueSeriesHom : unitBallSubring Y.T.KK →+* MvPowerSeries (Fin (n - j)) (Desingularization.NonarchimedeanAnalysis.NormResidueField P) :=
   integralSeriesReduction.comp (integralSubstTaylorHom Y)
 
+omit [Fact (Nat.Prime p)] in
 lemma residueSeriesHom_mem_constantsSubring_iff (y : unitBallSubring Y.T.KK) :
     residueSeriesHom Y y ∈ constantsSubring (Fin (n - j)) (Desingularization.NonarchimedeanAnalysis.NormResidueField P) ↔ ∀ I, I ≠ 0 → ‖coeff I (substTaylorHom Y ⟨y.1, y.2.1⟩)‖ < 1 :=
   integralSeriesReduction_mem_constantsSubring_iff (integralSubstTaylorHom Y y)
 
+omit [Fact (Nat.Prime p)] in
 lemma residueSeriesHom_eq_zero_of_norm_lt_one (y : unitBallSubring Y.T.KK) (hy : ‖(y : P)‖ < 1) : residueSeriesHom Y y = 0 := by
   ext I
   rw [coeff_zero, residueSeriesHom, RingHom.comp_apply, coeff_integralSeriesReduction]
   exact (residue_eq_zero_iff_norm_lt_one _).2 ((norm_coeff_substTaylorHom_le Y _ I).trans_lt hy)
 
+omit [Fact (Nat.Prime p)] in
 lemma residueSeriesHom_mem_constantsSubring_of_mem_coeffField (y : unitBallSubring Y.T.KK) (hy : (y : P) ∈ Y.T.K') : residueSeriesHom Y y ∈ constantsSubring (Fin (n - j)) (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := by
   classical
   rw [residueSeriesHom_mem_constantsSubring_iff]
   intro I hI
-  rw [show (⟨y.1, y.2.1⟩ : Y.T.KK) = ⟨y.1, Y.T.le₂ hy⟩ from rfl, substTaylorHom_coeffField Y ⟨y.1, hy⟩, coeff_C, if_neg hI,
+  rw [show (⟨y.1, y.2.1⟩ : Y.T.KK) = ⟨y.1, Y.T.le₂ hy⟩ from rfl, substTaylorHom_coeffField Y ⟨y.1, hy⟩, coeff_C, ite_eq_right hI,
     norm_zero]
   exact zero_lt_one
 
+omit [Fact (Nat.Prime p)] in
 lemma isRestricted_of_mem_span_range_expansion {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P} (hf : f ∈ Submodule.span Y.T.K' (Set.range Y.T.H.ex)) : Desingularization.NonarchimedeanAnalysis.IsRestricted f := by
   induction hf using Submodule.span_induction with
   | mem x hx => obtain ⟨g, rfl⟩ := hx; exact Y.T.H.restr g
@@ -404,6 +429,7 @@ lemma isRestricted_of_mem_span_range_expansion {f : Desingularization.Nonarchime
   | add x y _ _ hx hy => exact isRestricted_add hx hy
   | smul c x _ hx => rw [Subfield.smul_def]; exact isRestricted_smul _ hx
 
+omit [Fact (Nat.Prime p)] in
 lemma exists_substTaylorHom_eq_of_mem_span {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P} (hf : f ∈ Submodule.span Y.T.K' (Set.range Y.T.H.ex)) :
     ∃ y : Y.T.KK, (y : P) ∈ Subring.closure ((Y.T.K' : Set P) ∪ Set.range η) ∧ substTaylorHom Y y = f := by
   induction hf using Submodule.span_induction with
@@ -495,7 +521,7 @@ theorem noLowerTriangularFrameNearOfGaussCompositumClosure (k : Type u) [Field k
     rw [hx''x]
     show ‖∑ a, (A'' * F.A⁻¹) m a * F.x a‖ ≤ 1
     exact norm_sum_le_one_of_forall_norm_le_one _ fun a => by
-      rw [norm_mul]; exact mul_le_one₀ (hW m a).1 (norm_nonneg _) (F.x_le a)
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hW m a).1).trans (F.x_le a)
   have hsub := hA
   have hgood'' : ∀ m I, I ≠ 0 → ‖coeff I (substTaylorExtByZero Y (x'' m))‖ < 1 := fun m I hI =>
     norm_coeff_substTaylorExtByZero_sum_lt_one_of_mem_closure Y F.h K₂ π hK₂ hK₂L hπ hNormMaxOfInjective (fun l => A'' m l) (hsub m) (hx''1 m) I hI
@@ -520,7 +546,7 @@ theorem noLowerTriangularFrameNearOfGaussCompositumClosure (k : Type u) [Field k
     refine norm_sum_lt_of_forall_norm_lt _ one_pos fun m => ?_
     rw [substTaylorExtByZero_mul Y (hQK _ (hNQ a m)) (hx''K m), substTaylorExtByZero_of_mem_closure Y ((hQc _).1 (hNQ a m)) (hQK _ (hNQ a m)),
       coeff_C_mul, norm_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_right (hW a m).2 (norm_nonneg _) (hgood'' m I hI)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hW a m).2).trans_lt (hgood'' m I hI)
   have hxO : ∀ a', F.x a' ∈ unitBallSubring Y.T.KK := fun a' =>
     ⟨by rw [F.x_eq]; exact Y.T.KK.sum_mem fun l _ => Y.T.KK.mul_mem (Y.T.le₂ (F.A_mem a' l)) (hηK l),
       F.x_le a'⟩
@@ -568,13 +594,13 @@ theorem noLowerTriangularFrameNearOfGaussCompositumClosure (k : Type u) [Field k
     refine supNorm_lt_one (isRestricted_sub_C hres _) fun I => ?_
     by_cases hI : I = 0
     · subst hI; simp
-    · rw [map_sub, coeff_C, if_neg hI, sub_zero]; exact hlt I hI
+    · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]; exact hlt I hI
   have key := hys2 (MvPolynomial.X ⟨0, hl⟩ - MvPolynomial.C (constantCoeff (ys ⟨0, hl⟩)))
     (Finsupp.single ⟨0, hl⟩ 1)
   have hc1 : (MvPolynomial.X ⟨0, hl⟩ - MvPolynomial.C (constantCoeff (ys ⟨0, hl⟩)) :
       MvPolynomial (Fin (n - j)) P).coeff (Finsupp.single ⟨0, hl⟩ 1) = 1 := by
-    rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_X, MvPolynomial.coeff_C,
-      if_neg (Finsupp.single_ne_zero.2 one_ne_zero).symm, sub_zero, if_pos rfl]
+    rw [AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_X, MvPolynomial.coeff_C,
+      ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero).symm, sub_zero, ite_eq_left rfl]
   have hae : MvPolynomial.aeval ys (MvPolynomial.X ⟨0, hl⟩ - MvPolynomial.C (constantCoeff (ys ⟨0, hl⟩))) =
       ys ⟨0, hl⟩ - C (constantCoeff (ys ⟨0, hl⟩)) := by
     rw [map_sub, MvPolynomial.aeval_X, MvPolynomial.aeval_C, MvPowerSeries.algebraMap_apply,

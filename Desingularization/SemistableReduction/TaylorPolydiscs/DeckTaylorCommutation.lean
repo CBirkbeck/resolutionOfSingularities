@@ -35,21 +35,26 @@ noncomputable def taylorThenCompDeck : G.O →+* Desingularization.Nonarchimedea
 noncomputable def compDeckThenTaylor : G.O →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E :=
   G.taylor.comp (G.ψ.comp (compBoundedRingHom G δ (admissible_of_isIntegral_of_supNorm_sub_X_le hδ hd) hρ0 hρ1))
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [PerfectRing P p] in
 lemma taylorThenCompDeck_apply (f : G.O) : taylorThenCompDeck G hρ0 hρ1 hδ hd f = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (taylorDisplacement G δ) (G.taylor (G.ψ f)) := rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] [PerfectRing P p] in
 lemma compDeckThenTaylor_apply (f : G.O) :
     compDeckThenTaylor G hρ0 hρ1 hδ hd f = G.taylor (G.ψ (compBoundedRingHom G δ (admissible_of_isIntegral_of_supNorm_sub_X_le hδ hd) hρ0 hρ1 f)) := rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] [PerfectRing P p] in
 lemma taylorThenCompDeck_eq_compDeckThenTaylor_coord (m : Fin j) : taylorThenCompDeck G hρ0 hρ1 hδ hd (G.u m) = compDeckThenTaylor G hρ0 hρ1 hδ hd (G.u m) := by
   have hT := admissible_taylorDisplacement G δ hρ1.le hδ hd
   rw [taylorThenCompDeck_apply, compDeckThenTaylor_apply, compBoundedRingHom_coordinate, G.taylor_coordinate, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hT hρ0 hρ1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C,
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, taylorDisplacement]
   ring
 
+omit [Fact (Nat.Prime p)] [CharP P p] [PerfectRing P p] in
 lemma taylorThenCompDeck_eq_compDeckThenTaylor_prod_pow (K : Fin j → Fin p) :
     taylorThenCompDeck G hρ0 hρ1 hδ hd (∏ m, G.u m ^ (K m : ℕ)) = compDeckThenTaylor G hρ0 hρ1 hδ hd (∏ m, G.u m ^ (K m : ℕ)) := by
   simp only [map_prod, map_pow, taylorThenCompDeck_eq_compDeckThenTaylor_coord G hρ0 hρ1 hδ hd]
 
+omit [Fact (Nat.Prime p)] [CharP P p] [PerfectRing P p] in
 lemma fil_compDeckThenTaylor_prod_pow (K : Fin j → Fin p) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ 1 0 (compDeckThenTaylor G hρ0 hρ1 hδ hd (∏ m, G.u m ^ (K m : ℕ))) := by
   rw [map_prod]
   refine Finset.prod_induction _ (fun h => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ 1 0 h)
@@ -61,6 +66,7 @@ lemma fil_compDeckThenTaylor_prod_pow (K : Fin j → Fin p) : Desingularization.
     exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isCoeffBoundedPow_exponent_zero_iff.2 fun J => (G.norm_coeff_taylor_le _ J).trans (by rw [G.iso]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one (hδ m))
   simpa using hu.pow hρ0 hρ1.le zero_le_one (K m : ℕ)
 
+omit [Fact (Nat.Prime p)] [CharP P p] [PerfectRing P p] in
 lemma fil_one_taylorThenCompDeck_sub (f : G.O) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ (Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) 1 (taylorThenCompDeck G hρ0 hρ1 hδ hd f - compDeckThenTaylor G hρ0 hρ1 hδ hd f) := by
   have hT := admissible_taylorDisplacement G δ hρ1.le hδ hd

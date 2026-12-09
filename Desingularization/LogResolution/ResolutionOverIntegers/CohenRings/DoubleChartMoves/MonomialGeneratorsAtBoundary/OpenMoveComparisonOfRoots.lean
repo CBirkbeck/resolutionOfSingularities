@@ -55,7 +55,7 @@ theorem openMove_comparison_of_monicPolynomialsHaveRoots {Λ K K' : Type u} [Com
   have hsep : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.IsSeparatedSpace F₀.X := fun R hR R' hR' O' hO d d' => F₀.var.2 R hR R' hR' O' hO d d'
   obtain ⟨jQ, τQ, hLQ, hsc, hd⟩ := hBR K K' p O Vp hAC hCy F₀.π F₀.X hsep _ cB P Q jB τB _ true hL hr
     (fun h => by cases h) hball
-  rw [if_pos rfl] at hd
+  rw [ite_eq_left rfl] at hd
   rw [hpi, ← NNReal.coe_pow, Real.toNNReal_coe] at hd
   obtain ⟨β, hβ, j', hmv, hcong⟩ := nearPointIsMove Vp cB.n cB.S hAC cB.C N jB jQ τB τQ hN hL.2.1 hLQ.2.1 hsc hd
   have hl' := MoveIndependentOfLiftAndModulus.isLift_of_isMoveLift Vp cB.C N hN jB j' τB β hL.2.1 hmv

@@ -18,6 +18,7 @@ theorem laurentMonomial_neg {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : 
 
 theorem laurentMonomial_ne_zero {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : laurentMonomial e a ≠ 0 := Units.ne_zero _
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_one_mem_spanIn {R : Subalgebra k K} {m : K} (hm : m ∈ R) (h : (1 : K) ∈ spanIn R {m}) :
     IsUnitIn R m := by
   unfold spanIn at h
@@ -32,6 +33,7 @@ theorem isUnitIn_of_one_mem_spanIn {R : Subalgebra k K} {m : K} (hm : m ∈ R) (
   rw [hinv]
   exact a.2
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_one_mem_radicalIn {R : Subalgebra k K} {T : Set K} (C : LogCoordinates R T) (h1 : (1 : K) ∈ radicalIn R T)
     (a : Fin C.r → ℤ) : a = 0 := by
   obtain ⟨a₀, ha₀, hord, hrad⟩ := C.bdry
@@ -62,6 +64,7 @@ theorem eq_zero_of_one_mem_radicalIn {R : Subalgebra k K} {T : Set K} (C : LogCo
   rw [C.gen] at hcl
   exact (AddSubgroup.mem_bot).1 (hcl (AddSubgroup.mem_top a))
 
+omit [FaithfulSMul k K] in
 theorem isSncAt_of_isLogRegular_of_one_mem_radicalIn {π : IdealSheaf k K} {R : Subalgebra k K} (hG : IsLogRegular π R) (h1 : (1 : K) ∈ radicalIn R (π R)) :
     IsSncAt π R := by
   obtain ⟨C⟩ := hG
@@ -70,14 +73,17 @@ theorem isSncAt_of_isLogRegular_of_one_mem_radicalIn {π : IdealSheaf k K} {R : 
   subst ha
   simp [C.Q.zero_mem]
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_mem {R : Subalgebra k K} {S : Set K} {x : K} (h : x ∈ S) : x ∈ spanIn R S :=
   Submodule.subset_span h
 
+omit [FaithfulSMul k K] in
 theorem isStrictNormalCrossingsPrincipal_of_one_mem {π : IdealSheaf k K} {R : Subalgebra k K} [IsRegularLocalRing R] (h1 : (1 : K) ∈ π R)
     (hP : IsPrincipalAt π R) : IsStrictNormalCrossingsPrincipal π R :=
   ⟨isSncAt_of_isLogRegular_of_one_mem_radicalIn (LogRegularFrames.isLogRegular_of_one_mem π R h1)
     ⟨one_mem R, 1, by rw [pow_one]; exact mem_spanIn_of_mem h1⟩, hP⟩
 
+omit [FaithfulSMul k K] in
 theorem one_mem_spanIn_of_isUnitIn {R : Subalgebra k K} {x : K} (hu : IsUnitIn R x) : (1 : K) ∈ spanIn R {x} := by
   refine Submodule.mem_span_singleton.2 ⟨⟨x⁻¹, hu.2.2⟩, ?_⟩
   show (x⁻¹ : K) * x = 1

@@ -61,7 +61,7 @@ theorem exists_mem_openUnitPolydisc_evalTsum_eq {P : Type u} [NormedField P] [Is
     intro i J
     by_cases hJ : J = 0
     · subst hJ; rw [coeff_zero_eq_constantCoeff_apply, hD0]; simp
-    · simp only [D, coeff_smul, map_sub, coeff_C, if_neg hJ, sub_zero, smul_eq_mul, norm_mul, norm_inv]
+    · simp only [D, coeff_smul, map_sub, coeff_C, ite_eq_right hJ, sub_zero, norm_mul, norm_inv]
       rw [inv_mul_le_iff₀ (norm_pos_iff.2 (hne i)), mul_one]
       exact hΦ.contr _ J
   have hΦτ : ∀ i, Φ (τ i) = C (η (τ i)) + η (τ i) • D i := fun i => by
@@ -73,7 +73,7 @@ theorem exists_mem_openUnitPolydisc_evalTsum_eq {P : Type u} [NormedField P] [Is
           MvPowerSeries.substAlgHom_apply, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_subst_of_constantCoeff_eq_zero hD0, hΘcc, hΦ.const])
       (fun i => by
         simp only [AlgHom.coe_comp, Function.comp_apply, AlgHom.coe_restrictScalars',
-          MvPowerSeries.substAlgHom_apply, Θc, rescaledTaylor_apply_coord hT0 hT1, subst_add hsD, subst_C, subst_smul hsD,
+          MvPowerSeries.substAlgHom_apply, Θc, rescaledTaylor_apply_coord hT1, subst_add hsD, subst_C, subst_smul hsD,
           subst_X hsD, hΦτ])
   have hΦD : ∀ g, Φ g = subst D (Θc g) := fun g => by
     have := congrArg (fun F : K →ₐ[k] MvPowerSeries (Fin n) P => F g) hU
@@ -108,7 +108,7 @@ theorem exists_mem_openUnitPolydisc_evalTsum_eq {P : Type u} [NormedField P] [Is
       rw [this]
       by_cases h : m = l
       · subst h; simp
-      · rw [if_neg h, if_neg]
+      · rw [ite_eq_right h, ite_eq_right]
         intro h'; exact h (Finsupp.single_left_injective one_ne_zero h').symm
   choose F hF0 hFb hFL using hgenM
   set M : Matrix (Fin n) (Fin n) P := fun m j => coeff (Finsupp.single j 1) (F m)
@@ -125,15 +125,15 @@ theorem exists_mem_openUnitPolydisc_evalTsum_eq {P : Type u} [NormedField P] [Is
   have hH2 : ∀ j (J : Fin n →₀ ℕ), J.degree < 2 → coeff J (H j) = 0 := by
     intro j J hJ
     by_cases hJ0 : J = 0
-    · subst hJ0; rw [coeff_zero_eq_constantCoeff_apply]; exact Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_nonlinearPart hD0 hE1 j
-    · exact Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.coeff_nonlinearPart_of_degree_lt_two hD0 hE1 j J hJ0 hJ
+    · subst hJ0; rw [coeff_zero_eq_constantCoeff_apply]; exact Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_nonlinearPart hD0 j
+    · exact Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.coeff_nonlinearPart_of_degree_lt_two hE1 j J hJ0 hJ
   have hH1 : ∀ j J, ‖coeff J (H j)‖ ≤ 1 := by
     intro j J
     by_cases hJ : J.degree < 2
     · rw [hH2 j J hJ, norm_zero]; exact zero_le_one
     · have : coeff J (H j) = coeff J (D j) := by
         simp only [H, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.nonlinearPart, map_sub, map_sum, coeff_smul, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.coeff_X_of_two_le_degree (K := J) (by omega),
-          smul_zero, mul_zero, Finset.sum_const_zero, sub_zero]
+          mul_zero, Finset.sum_const_zero, sub_zero]
       rw [this]; exact hD1 j J
   set β : ℝ := s ^ 3
   have hβ : 1 ≤ β := one_le_pow₀ hs1.le
@@ -161,7 +161,7 @@ theorem exists_mem_openUnitPolydisc_evalTsum_eq {P : Type u} [NormedField P] [Is
     simp only [← Finset.sum_mul]
     have hLMij : ∀ j, ∑ l, L i l * M l j = (L * M) i j := fun j => (Matrix.mul_apply).symm
     simp only [hLMij, hLM, Matrix.one_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
     ring
   set Q' := evalFamily Φ (hasBoundedCoeffs_of_isVirtualCoordinates hΦ) a hInD
   have hQτ : ∀ i, Q (τ i) = Q' (τ i) := by

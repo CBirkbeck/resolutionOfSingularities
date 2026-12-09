@@ -15,9 +15,9 @@ theorem exists_mem_minimalPrimes_of_map_eq_monomial {A Rl : Type*} [CommRing A] 
   classical
   obtain ⟨hreg, hx, hli⟩ := isRegularLocalRing_of_span_eq_maximalIdeal (fun i => algebraMap A Rl (X i)) hmax hdim
   have hne : ∀ k, (maximalIdeal Rl).toCotangent ⟨_, hx k⟩ ≠ 0 := fun k => hli.ne_zero k
-  haveI hPi : (Ideal.span {algebraMap A Rl (X i)}).IsPrime := isPrime_span_singleton_of_toCotangent_ne_zero _ (hx i) (hne i)
+  have hPi : (Ideal.span {algebraMap A Rl (X i)}).IsPrime := isPrime_span_singleton_of_toCotangent_ne_zero _ (hx i) (hne i)
   set Pi := (Ideal.span {algebraMap A Rl (X i)}).comap (algebraMap A Rl) with hPidef
-  haveI : Pi.IsPrime := Ideal.comap_isPrime _ _
+  have : Pi.IsPrime := Ideal.comap_isPrime _ _
   have hmon : algebraMap A Rl (∏ k, X k ^ α k) ∈ Ideal.span {algebraMap A Rl (X i)} := by
     rw [map_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ i), map_pow]
     refine Ideal.mul_mem_right _ _ (Ideal.pow_mem_of_mem _ (Ideal.mem_span_singleton_self _) _
@@ -26,7 +26,7 @@ theorem exists_mem_minimalPrimes_of_map_eq_monomial {A Rl : Type*} [CommRing A] 
     rw [hPidef, ← Ideal.map_le_iff_le_comap, hI, Ideal.span_le, Set.singleton_subset_iff]
     exact hmon
   obtain ⟨P, hP, hPLe⟩ := Ideal.exists_minimalPrimes_le hIP
-  haveI hPp : P.IsPrime := hP.1.1
+  have hPp : P.IsPrime := hP.1.1
   have hPiq : Pi ≤ qs := by
     intro a ha
     have h1 : algebraMap A Rl a ∈ maximalIdeal Rl := by
@@ -37,7 +37,7 @@ theorem exists_mem_minimalPrimes_of_map_eq_monomial {A Rl : Type*} [CommRing A] 
   refine ⟨P, hP, hPq, ?_⟩
   have hdisj : Disjoint (qs.primeCompl : Set A) P := by
     rw [Set.disjoint_left]; intro a ha haP; exact ha (hPq haP)
-  haveI hPm : (P.map (algebraMap A Rl)).IsPrime :=
+  have hPm : (P.map (algebraMap A Rl)).IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint _ Rl P hPp hdisj
   have hmonP : algebraMap A Rl (∏ k, X k ^ α k) ∈ P.map (algebraMap A Rl) := by
     have : I0.map (algebraMap A Rl) ≤ P.map (algebraMap A Rl) := Ideal.map_mono hP.1.2
@@ -61,6 +61,7 @@ theorem exists_mem_minimalPrimes_of_map_eq_monomial {A Rl : Type*} [CommRing A] 
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_iff_of_away {n : ℕ} {G : TorusGrading Λ K n} {B x y : Subalgebra Λ K}
     (hiso : ∀ (l : Fin n → ℤ) (a : K), a ∈ B → a ∈ G.pc l → (IsUnitIn y a ↔ IsUnitIn x a)) {h : K} (hhB : h ∈ B)
     (hh : IsHomogeneous G h) (hhx : IsUnitIn x h) (hhy : IsUnitIn y h) (hx : away B h ≤ x) (hy : away B h ≤ y) :
@@ -100,6 +101,7 @@ theorem exists_isHomogeneous_unit_subset_away (hg : GradingProperties Λ) {n : �
   rw [pow_one, hH, ← Finset.prod_erase_mul _ _ hfT, mul_assoc]
   exact B.mul_mem (B.prod_mem fun g hg => hfB g (Finset.mem_of_mem_erase hg)) (hff f hfT)
 
+omit [FaithfulSMul Λ K] in
 theorem algebraMap_mem_piece_zero {n : ℕ} (G : TorusGrading Λ K n) (c : Λ) : algebraMap Λ K c ∈ G.pc 0 := by
   have := Submodule.smul_mem (G.pc 0) c G.one
   rwa [Algebra.smul_def, mul_one] at this

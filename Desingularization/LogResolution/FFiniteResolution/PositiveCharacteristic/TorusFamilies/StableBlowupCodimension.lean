@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem codimLEPreservedByStableBlowup_of_unitMem (ha : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CodimLEStableUnderBlowup k) (hb : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.UnitMemOfCodimZero k) (hc : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CodimZeroOfUnitRadius k) :
     Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.CodimLEPreservedByStableBlowup k := by
   intro K _ _ j F W V c hW hV hI w hw

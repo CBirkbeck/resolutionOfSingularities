@@ -13,6 +13,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
+omit [IsUltrametricDist Ω] in
 theorem inj {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) : Function.Injective φ := φ.toRingHom.injective
 
 theorem exists_eq_div_of_mem_chart (Z : GaussExtension Y) {H₀ : Finset (adjoinTuple (adjoinTuple K ![Y.u]) Z.b)} (hG : IsChartRingGenerator Z H₀) {x : Ω} (hx : x ∈ Z.R₁.R) :

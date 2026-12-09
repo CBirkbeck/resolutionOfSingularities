@@ -24,17 +24,18 @@ theorem evalTsum_mem_of_isClosed {σ : Type} [LinearOrder σ] [Finite σ] {E : T
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem startAnchorExists_of_forallOrthonormal [CharP k p] (hA : FlowMovesApproxHomBounded k p) (hO : Desingularization.LogResolution.DeckTransformations.ForallOrthonormal k p) : StartAnchorExists k p := by
   classical
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hkap F Δ hW W Z
   obtain ⟨ρ₃, hρ₃, hbd⟩ := hA K P v G η n t s e' j hj hη hFr hsj Y hs he hkap F Δ
     (orthonormalFlat_of_orthonormality k p hO K P v G η n t s e' j hj hη hFr hsj Y hs he hkap) hW W
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP Z.E.Q p := charP_of_injective_algebraMap (algebraMap k Z.E.Q).injective p
-  haveI : CharP Z.Kb p := Z.Kb.subtype.charP Subtype.val_injective p
-  haveI : CharP Y.T.an.kst p := Y.T.an.kst.subtype.charP Subtype.val_injective p
-  haveI : CompleteSpace Z.E.Q := Desingularization.LogResolution.FiberSystems.TranslationComposition.completeSpace_of_sphericallyComplete Z.E.big.sph
-  haveI : CompleteSpace Z.Kb := Z.Kb_closed.completeSpace_coe
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP Z.E.Q p := charP_of_injective_algebraMap (algebraMap k Z.E.Q).injective p
+  have : CharP Z.Kb p := Z.Kb.subtype.charP Subtype.val_injective p
+  have : CharP Y.T.an.kst p := Y.T.an.kst.subtype.charP Subtype.val_injective p
+  have : CompleteSpace Z.E.Q := Desingularization.LogResolution.FiberSystems.TranslationComposition.completeSpace_of_sphericallyComplete Z.E.big.sph
+  have : CompleteSpace Z.Kb := Z.Kb_closed.completeSpace_coe
   set ρ' : ℝ := max ρ₃ 0 with hρ'
   have hρ'1 : ρ' < 1 := max_lt hρ₃ one_pos
   have hρ'0 : 0 ≤ ρ' := le_max_right _ _
@@ -98,7 +99,7 @@ theorem startAnchorExists_of_forallOrthonormal [CharP k p] (hA : FlowMovesApprox
         simp only [w, Pi.single_eq_same]
         exact (coeffFieldAdjoinClosure Z).mul_mem (coeffFieldImage_le_coeffFieldAdjoinClosure Z (kappaHom_mem_coeffFieldImage Z _)) (startCoordinate_mem_coeffFieldAdjoinClosure Z)
       · simp only [w, Pi.single_eq_of_ne hm]; exact (coeffFieldAdjoinClosure Z).zero_mem
-    letI : LinearOrder (Fin Δ.Fr.e0 ⊕ Fin Δ.Fr.e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
+    let : LinearOrder (Fin Δ.Fr.e0 ⊕ Fin Δ.Fr.e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
     let T : Y.T.an.kst →+* MvPowerSeries (Fin Δ.Fr.e0 ⊕ Fin Δ.Fr.e'') Z.Kb :=
       (MvPowerSeries.map al').comp (Desingularization.LogResolution.DeckTransformations.GroundTaylorHom.taylorMap Δ.Fr.s0 Δ.Fr.ss Δ.Fr.pbst al')
     have hTc : ∀ c, T c = MvPowerSeries.map al' (Desingularization.LogResolution.DeckTransformations.GroundTaylorHom.taylorMap Δ.Fr.s0 Δ.Fr.ss Δ.Fr.pbst al' c) :=

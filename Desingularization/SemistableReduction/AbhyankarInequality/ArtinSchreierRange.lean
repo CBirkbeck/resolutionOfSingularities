@@ -6,6 +6,7 @@ namespace Desingularization.SemistableReduction.ImmediateExtensions.ArtinSchreie
 
 variable {C : Type u} [Field C] [IsAlgClosed C] {p : ℕ} [hp : Fact p.Prime] [CharP C p]
 
+omit [IsAlgClosed C] in
 theorem eq_of_pow_pow_eq {j : ℕ} {a b : C} (h : a ^ p ^ j = b ^ p ^ j) : a = b := by
   have : (a - b) ^ p ^ j = 0 := by rw [sub_pow_char_pow, h, sub_self]
   exact sub_eq_zero.mp (pow_eq_zero_iff (pow_ne_zero _ hp.out.ne_zero) |>.mp this)
@@ -14,6 +15,7 @@ variable (p) in
 noncomputable def pPowRoot (j : ℕ) (x : C) : C :=
   Classical.choose (IsAlgClosed.exists_pow_nat_eq x (pow_pos hp.out.pos j))
 
+omit [CharP C p] in
 theorem pPowRoot_pow_pow_eq_self (j : ℕ) (x : C) : pPowRoot p j x ^ p ^ j = x :=
   Classical.choose_spec (IsAlgClosed.exists_pow_nat_eq x (pow_pos hp.out.pos j))
 
@@ -33,9 +35,11 @@ variable (p) in
 noncomputable def artinSchreierRange (C : Type u) [Field C] [CharP C p] : AddSubgroup C[X] :=
   ((frobenius C[X] p : C[X] →+* C[X]).toAddMonoidHom - AddMonoidHom.id C[X]).range
 
+omit [IsAlgClosed C] in
 theorem mem_artinSchreierRange_iff {Q : C[X]} : Q ∈ artinSchreierRange p C ↔ ∃ R : C[X], R ^ p - R = Q := by
   simp [artinSchreierRange, frobenius_def]
 
+omit [IsAlgClosed C] in
 theorem pow_sub_self_mem_artinSchreierRange (R : C[X]) : R ^ p - R ∈ artinSchreierRange p C := mem_artinSchreierRange_iff.mpr ⟨R, rfl⟩
 
 theorem C_mem_artinSchreierRange (a : C) : Polynomial.C a ∈ artinSchreierRange p C := by
@@ -49,6 +53,7 @@ theorem C_mem_artinSchreierRange (a : C) : Polynomial.C a ∈ artinSchreierRange
   simp only [IsRoot, eval_sub, eval_pow, eval_X, eval_C, sub_eq_zero] at hx
   exact mem_artinSchreierRange_iff.mpr ⟨Polynomial.C x, by rw [← C_pow, ← C_sub, hx]⟩
 
+omit [IsAlgClosed C] in
 theorem monomial_pow_sub_monomial_mem_artinSchreierRange (i : ℕ) : ∀ (j : ℕ) (b : C), monomial (i * p ^ j) (b ^ p ^ j) - monomial i b ∈ artinSchreierRange p C := by
   intro j
   induction j with

@@ -20,7 +20,7 @@ lemma norm_le_norm_sum_mul_of_approx {r : ℕ} (w : Fin r → F) (hw : ∀ b, �
     (happ : ∀ x ∈ S, ∀ (ε : ℝ), 0 < ε → ∃ d ∈ D, ‖x - d‖ < ε) (s : Fin r) :
     ‖c s‖ ≤ ‖∑ b, c b * w b‖ := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hpos : 0 < ‖c s‖ := lt_of_le_of_lt (norm_nonneg _) hlt
   choose d hdD hd using fun b => happ (c b) (hc b) (‖c s‖ / 2) (by positivity)
   have h1 : ‖c s‖ ≤ ‖d s‖ := norm_le_of_norm_sub_lt (by linarith [hd s])
@@ -51,6 +51,7 @@ lemma map_refl_embedding (hbig : Desingularization.NonarchimedeanAnalysis.IsLarg
     map ((refl hbig).i : P →+* (refl hbig).Q) g = g := by
   ext I; rfl
 
+omit [CharP P p] in
 lemma norm_sum_substHom_mul_taylorEmbedding_eq {r : ℕ} (f : Fin r → G'.O) (y : Fin r → T.KK) :
     ‖∑ b, substHom T G G' (f b) * taylorEmbedding T G (y b)‖ =
       Desingularization.NonarchimedeanAnalysis.supNorm (∑ b, subst T.st (f b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * T.taylor (y b)) := by
@@ -68,6 +69,7 @@ lemma norm_sum_substHom_mul_taylorEmbedding_eq {r : ℕ} (f : Fin r → G'.O) (y
   rw [e, G.iso]
   exact supNorm_renameSumEmpty hS
 
+omit [CharP P p] in
 lemma norm_substHom_le_norm_sum_mul_taylorEmbedding (hO : T.OrthonormalPreserved) (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {r : ℕ} (y : Fin r → T.KK)
     (hy : ∀ s, (y s : P) ∈ T.adjoinClosure ∧ ‖y s‖ ≤ 1)
     (hyo : ∀ c : Fin r → P, (∀ s, c s ∈ T.K') → ∀ s, ‖c s‖ ≤ ‖∑ b, c b * y b‖)
@@ -84,6 +86,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} [hp : Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n j : ℕ}
 variable (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p n P) (G' : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [CharP P p] in
 lemma exists_quotient_substHom_close (x : G.E) (hx : x ∈ extensionHomRange T G G') (ε : ℝ) (hε : 0 < ε) :
     ∃ d ∈ {x : G.E | ∃ a b : G'.O, x = substHom T G G' a / substHom T G G' b}, ‖x - d‖ < ε := by
   obtain ⟨e, rfl⟩ := hx
@@ -92,6 +95,7 @@ lemma exists_quotient_substHom_close (x : G.E) (hx : x ∈ extensionHomRange T G
   rw [← extensionHom_apply_psi, ← extensionHom_apply_psi, ← map_div₀, ← map_sub, norm_extensionHom]
   exact hab
 
+omit [CharP P p] in
 theorem norm_le_norm_sum_mul_taylorEmbedding (hO : T.OrthonormalPreserved) (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {r : ℕ} (y : Fin r → T.KK)
     (hy : ∀ s, (y s : P) ∈ T.adjoinClosure ∧ ‖y s‖ ≤ 1)
     (hyo : ∀ c : Fin r → P, (∀ s, c s ∈ T.K') → ∀ s, ‖c s‖ ≤ ‖∑ b, c b * y b‖)

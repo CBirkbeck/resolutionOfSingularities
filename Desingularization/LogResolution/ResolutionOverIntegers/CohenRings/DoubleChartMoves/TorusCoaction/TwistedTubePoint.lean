@@ -40,7 +40,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hv : ∀ x : Y.A a, ζ'.seminorm x = (Vp.v (φ x) : ℝ) := by
     intro x
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm
-    rw [dif_pos (hAR x.2), hη x (hAR x.2), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
+    rw [dite_eq_left (hAR x.2), hη x (hAR x.2), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
   obtain ⟨w0, hw0⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_liesOver_of_seminorm_le_one Vp ζ' fun c => by
     have h := hv (algebraMap kb (Y.A a) c)
     rw [show ((algebraMap kb (Y.A a) c : Y.A a) : KY) = algebraMap kb KY c from rfl] at h

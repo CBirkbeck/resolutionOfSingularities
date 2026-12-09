@@ -11,7 +11,7 @@ theorem groundField_le_chartRing (j : 𝒜.ι) : 𝒜.gr.toSubring ≤ 𝒜.R j 
 theorem valuation_eq_one_of_forall_le_one {γ : Subfield K} (h : ∀ c ∈ γ, v c ≤ 1) : ∀ c ∈ γ, c ≠ 0 → v c = 1 := fun c hc h0 => by
   refine le_antisymm (h c hc) ?_
   have h1 := h _ (γ.inv_mem hc)
-  have hv : 0 < v c := zero_lt_iff.2 ((map_ne_zero v).2 h0)
+  have hv : 0 < v c := pos_iff_ne_zero.2 ((map_ne_zero v).2 h0)
   rwa [map_inv₀, inv_le_one₀ hv] at h1
 
 theorem valuation_eq_one_of_mem_groundField (j : 𝒜.ι) : ∀ c ∈ 𝒜.gr, c ≠ 0 → v c = 1 := valuation_eq_one_of_forall_le_one fun c hc => 𝒜.R_le j (𝒜.gr_mem j c hc)
@@ -38,8 +38,8 @@ theorem exists_isThickPBasisRing_chartRing (hg : IsFFiniteSubfield 𝒜.gr) (j :
     Desingularization.LogResolution.ThickLocalUniformization.IsThickPBasisRing p v (𝒜.R j) (𝒜.t j) := by
   classical
   have hp : (ringChar 𝒜.gr).Prime := hg.2.1
-  haveI : Fact (ringChar 𝒜.gr).Prime := ⟨hp⟩
-  haveI hc : CharP K (ringChar 𝒜.gr) := (𝒜.gr.subtype.charP_iff_charP _).1 (ringChar.charP _)
+  have : Fact (ringChar 𝒜.gr).Prime := ⟨hp⟩
+  have hc : CharP K (ringChar 𝒜.gr) := (𝒜.gr.subtype.charP_iff_charP _).1 (ringChar.charP _)
   have hq : ringExpChar K = ringChar 𝒜.gr := ringExpChar.eq K _
   have hpb := 𝒜.pb j
   have hth := 𝒜.thick
@@ -116,7 +116,7 @@ theorem exists_uniform_bound_of_groundField_bound (i : 𝒜.ι) (Q Q' : 𝒜.R i
       rw [map_mul, map_one] at e1 e2
       linear_combination (-Q' ⟨b⁻¹, hi⟩) * e1 + Q ⟨b⁻¹, hi⟩ * e2
     rw [e, norm_mul, norm_mul, norm_sub_rev]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (mul_le_one₀ (hQ' _) (norm_nonneg _) (hQ _))).trans eb
+    exact (mul_le_of_le_one_left (norm_nonneg _) ((mul_le_of_le_one_left (norm_nonneg _) (hQ' _)).trans (hQ _))).trans eb
   have : f = ⟨a, ha'⟩ * ⟨b⁻¹, hi⟩ := Subtype.ext (by simp [hf, div_eq_mul_inv])
   rw [this]
   exact hmul _ _ ea ei

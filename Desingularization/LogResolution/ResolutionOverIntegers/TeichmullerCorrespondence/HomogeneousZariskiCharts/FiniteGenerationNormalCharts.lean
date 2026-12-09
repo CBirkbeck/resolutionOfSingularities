@@ -21,6 +21,7 @@ theorem isIntegral_of_le {C C' : Subalgebra Λ K} (h : C ≤ C') {x : K} (hx : I
   exact ⟨p.map (Subalgebra.inclusion h).toRingHom, hm.map _, by rw [Polynomial.eval₂_map]; exact hp⟩
 
 variable [FaithfulSMul Λ K] in
+omit [FaithfulSMul Λ K] in
 theorem mem_of_isIntegral_of_isNormalVariety {W : PointSpace Λ K} (hW : IsNormalVariety W) {R : Subalgebra Λ K} (hR : R ∈ W) :
     ∀ x : K, IsIntegral R x → x ∈ R := by
   obtain ⟨⟨S, -, -, hch, hWS⟩, -⟩ := hW
@@ -46,6 +47,7 @@ theorem exists_eq_div_of_mem_spec {W : PointSpace Λ K} (hW : IsNormalVariety W)
   rw [e₁, e₂, div_div_div_eq, mul_comm s₁ a₂]
 
 variable [FaithfulSMul Λ K] in
+omit [FaithfulSMul Λ K] in
 theorem isNormalAffineChart_of_fg_of_spec_subset {W : PointSpace Λ K} (hW : IsNormalVariety W) {B : Subalgebra Λ K} (hFG : B.FG)
     (hfr : ∀ x : K, ∃ a ∈ B, ∃ b ∈ B, b ≠ 0 ∧ x = a / b) (hsub : spec B ⊆ W) : IsNormalAffineChart B := by
   refine ⟨hFG, hfr, fun x hx => ?_⟩

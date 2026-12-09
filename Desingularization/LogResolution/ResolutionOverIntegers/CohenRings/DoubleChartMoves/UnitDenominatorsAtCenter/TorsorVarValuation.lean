@@ -67,6 +67,7 @@ theorem span_prod_pow_eq_of_isUnit {r : ℕ} (I : Finset (Fin r)) (y : Fin r →
   exact Finset.prod_induction _ IsUnit (fun _ _ ha hb => ha.mul hb) isUnit_one
     (fun k hk => (hu k (Finset.mem_compl.mp hk)).pow _)
 
+omit [Fact (Nat.Prime p)] in
 theorem torsorVar_isUnit {n : ℕ} {S : Type u} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (J : Finset (Fin n)) (r' : ℕ)
     (v : ↥J ⊕ Fin r') : IsUnit (torsorVar p C J r' v) := by
   have hd : (MvPolynomial.X v : MvPolynomial (↥J ⊕ Fin r') (QuotientPMonomial p C)) ∣ torsorDenominator p C J r' := by

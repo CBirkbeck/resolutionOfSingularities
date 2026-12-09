@@ -67,7 +67,7 @@ theorem coeff_inl_compExpansion {σ₁ σ₂ : Type} (τ₁ : K → MvPowerSerie
       (Finsupp.single (Sum.inl s : σ₁ ⊕ σ₂) 1)).2 = 0 := by
     ext t
     rw [Finsupp.snd_sumFinsuppEquivProdFinsupp]
-    simp [Finsupp.single_apply]
+    simp
   show coeff _ (τ₁ (coeff _ (τ₂ f))) = _
   rw [h1, h2, coeff_zero_eq_constantCoeff_apply]
 
@@ -79,7 +79,7 @@ theorem coeff_inr_compExpansion {σ₁ σ₂ : Type} (τ₁ : K → MvPowerSerie
       (Finsupp.single (Sum.inr t : σ₁ ⊕ σ₂) 1)).1 = 0 := by
     ext a
     rw [Finsupp.fst_sumFinsuppEquivProdFinsupp]
-    simp [Finsupp.single_apply]
+    simp
   have h2 : (Finsupp.sumFinsuppEquivProdFinsupp
       (Finsupp.single (Sum.inr t : σ₁ ⊕ σ₂) 1)).2 = Finsupp.single t 1 := by
     ext a

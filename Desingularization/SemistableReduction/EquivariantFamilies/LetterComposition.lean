@@ -38,6 +38,7 @@ theorem sameGraded_trans {P Q R : K →ₐ[k] F} (h1 : Desingularization.Absorbi
   rw [← hQ]
   exact h2 f (fun h0 => hQ0 (by rw [h0, map_zero]))
 
+omit [IsUltrametricDist F] in
 theorem preservesClass_idLetter [CompleteSpace F] (e : ℕ) : PreservesClass (idLetter (k := k) (v := v) (F := F) e) :=
   fun P _ _ _ => Desingularization.AbsorbingWords.SameGraded.refl P
 

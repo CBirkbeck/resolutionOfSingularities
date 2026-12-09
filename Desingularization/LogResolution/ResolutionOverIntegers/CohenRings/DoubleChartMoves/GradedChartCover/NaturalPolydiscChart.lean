@@ -10,10 +10,12 @@ variable {Λ K K' : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field K'] [A
   {𝒢₁ : GradedModPowers S₁ (Ideal.span {(p : S₁), G₀.ι₁ D.c.C.monomial}) l} {g : S₁} {W : Type u} [CommRing W] {a : S₁ →+* W}
   {tA : D.c.A →+* W} {u0 : Fin D.c.n → W}
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_monomial_eq_toQuotient_prod : Ideal.Quotient.mk _ D.c.C.monomial = D.c.fch.ι (∏ i, D.c.xA i ^ D.c.C.α i) := by
   rw [StrictLogChart.monomial, map_prod, map_prod]
   exact Finset.prod_congr rfl fun i _ => by rw [map_pow, map_pow, D.c.hx]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_chartLift_of_isAdicComplete (hN : 1 ≤ N) (H : AwayPullbackData D G₀ 𝒢₁ g a tA u0) (J : Ideal W) [IsAdicComplete J W]
     (hxJ : a (G₀.ι₁ D.c.C.monomial) ∈ J) (h0 : a G₀.FFn = 0) : ∃ tS : D.c.S →+* W, tS (D.c.C.definingEquation p) = 0 ∧
       (∀ (x : D.c.A) s, Ideal.Quotient.mk _ s = D.c.fch.ι x → tS s = tA x) ∧ tS D.c.C.monomial ∈ J ∧
@@ -74,6 +76,7 @@ theorem zeroSection_comp_chartLift_eq_mk [IsNoetherianRing Λ] (H : AwayPullback
     rw [map_mul, he, he, h2] at h5
     exact mul_right_cancel₀ h1 (h5.trans (one_mul _).symm)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_homogeneous_sub_mem_pow_of_chartLift (H : AwayPullbackData D G₀ 𝒢₁ g a tA u0) (J : Ideal W) (tS : D.c.S →+* W) (htF : tS (D.c.C.definingEquation p) = 0)
     (htS : ∀ (x : D.c.A) s, Ideal.Quotient.mk _ s = D.c.fch.ι x → tS s = tA x) (hx : tS D.c.C.monomial ∈ J) (d s)
     (hs : s ∈ D.𝒢.𝒜 d) (M : ℕ) : ∃ z ∈ 𝒢₁.𝒜 d, ∃ k : ℕ, tS s * a g ^ k - a z ∈ J ^ M := by
@@ -86,6 +89,7 @@ theorem exists_homogeneous_sub_mem_pow_of_chartLift (H : AwayPullbackData D G₀
   rw [e, map_add, map_add, map_mul, map_mul, htF, mul_zero, add_zero, htS x s' hs', add_mul, hk, add_sub_cancel_left, map_pow]
   exact Ideal.mul_mem_right _ _ (Ideal.mul_mem_right _ _ (Ideal.pow_mem_pow hx M))
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_quotient_monomial_ringEquiv_away (hN : 1 ≤ N) (g : S₁) {O' : Type u} [CommRing O']
     (jj : Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g) →+* O')
     (hO : IsAdicCompletedAway (adicIdeal p G₀) (Ideal.Quotient.mk _ g) (jj.comp (algebraMap _ _))) :

@@ -8,7 +8,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogReso
 open Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ElkikReduction
 
 theorem quasiCompact_of_isOpenImmersion {U Y : Scheme.{u}} [IsNoetherian Y] (j : U ⟶ Y) [IsOpenImmersion j] : QuasiCompact j := by
-  haveI : NoetherianSpace U := j.isOpenEmbedding.isInducing.noetherianSpace
+  have : NoetherianSpace U := j.isOpenEmbedding.isInducing.noetherianSpace
   infer_instance
 
 theorem isNoetherian_of_isBlowupAlongIdealSheaf {X X' : Scheme.{u}} [IsNoetherian X] {π : X' ⟶ X} {J : X.IdealSheafData} (h : Desingularization.Blowup.IsBlowupAlongIdealSheaf π J) :
@@ -63,7 +63,7 @@ theorem existsBlowupGoodOver_sup_opensRange (hC : IsInvertibleAtMapOfOpenImmersi
     (hloc : HasLogResolutionAfterBlowup V (E.comap j) (comapFamily dd j)) : ExistsBlowupGoodOver Y E dd (U ⊔ j.opensRange) := by
   classical
   obtain ⟨a, W, ρ, ha, hsupp, hinv, hgood⟩ := hU
-  haveI : IsNoetherian W := isNoetherian_of_isBlowupAlongIdealSheaf ha
+  have : IsNoetherian W := isNoetherian_of_isBlowupAlongIdealSheaf ha
   set h := pullback.fst ρ j with hh
   set b := pullback.snd ρ j with hb'
   have hb : Desingularization.Blowup.IsBlowupAlongIdealSheaf b (a.comap j) := Desingularization.LogResolution.ExistenceOfResolution.BlowupFlatBaseChange.isBlowupAlongIdealSheaf_pullback_snd_comap_of_flat ha j
@@ -78,7 +78,7 @@ theorem existsBlowupGoodOver_sup_opensRange (hC : IsInvertibleAtMapOfOpenImmersi
     rw [← isGoodPullback_comp_iff hI E dd h ρ p, hcond]
     unfold IsGoodPullback
     rw [Scheme.IdealSheafData.comap_comp, ← comapFamily_comapFamily]
-  haveI : QuasiCompact h := quasiCompact_of_isOpenImmersion h
+  have : QuasiCompact h := quasiCompact_of_isOpenImmersion h
   set J' := aS.map h with hJ'
   have C1 : ∀ w : W, IsGoodPullback E dd ρ w → IsInvertibleAt J' w := by
     intro w hw
@@ -86,7 +86,7 @@ theorem existsBlowupGoodOver_sup_opensRange (hC : IsInvertibleAtMapOfOpenImmersi
     exact hG W (E.comap ρ) ι (comapFamily dd ρ) (h p) w hp hw
   have C2 : ∀ w : W, IsSncAt E dd (ρ w) → IsGoodPullback E dd ρ w := by
     intro w hw
-    haveI := isIso_stalkMap_of_isInvertibleAt h1 hs ha w (hinv _ hw)
+    have := isIso_stalkMap_of_isInvertibleAt h1 hs ha w (hinv _ hw)
     exact (isGoodPullback_iff_isSncAt hI E dd ρ w).mpr hw
   obtain ⟨W'', π', hπ'⟩ := Desingularization.Blowup.exists_isBlowupAlongIdealSheaf W J'
   obtain ⟨K, hKb, hKsupp⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.blowupCompIsBlowup Y W W'' ρ π' a J' ha hπ'
@@ -112,7 +112,7 @@ theorem existsBlowupGoodOver_sup_opensRange (hC : IsInvertibleAtMapOfOpenImmersi
     have hE' : ρ (π' w'') ∈ E.support := by rwa [Scheme.Hom.comp_apply] at hE
     rcases (Opens.mem_sup.mp hU') with hA | hB
     · have hw : IsGoodPullback E dd ρ (π' w'') := hgood _ hE' (by rwa [Scheme.Hom.comp_apply] at hA)
-      haveI := isIso_stalkMap_of_isInvertibleAt h1 hs hπ' w'' (C1 _ hw)
+      have := isIso_stalkMap_of_isInvertibleAt h1 hs hπ' w'' (C1 _ hw)
       exact (isGoodPullback_comp_iff hI E dd π' ρ w'').mpr hw
     · have hBr : ρ (π' w'') ∈ Set.range j.base := by rw [← Scheme.Hom.comp_apply]; exact hB
       have hw1 : π' w'' ∈ Set.range h.base := by rw [hh, Scheme.Pullback.range_fst]; exact hBr
@@ -153,7 +153,7 @@ theorem hasLogResolution_of_near (hC : IsInvertibleAtMapOfOpenImmersion.{u}) (hG
     intro y hy
     by_contra hyU
     obtain ⟨V, j, hj, hyj, hloc⟩ := hgood y hy
-    haveI := hj
+    have := hj
     have hBlowupGoodOverSup := existsBlowupGoodOver_sup_opensRange hC hG hI hK h1 hs Y E dd U hU V j hloc
     apply hmax _ hBlowupGoodOverSup
     refine lt_of_le_of_ne le_sup_left ?_

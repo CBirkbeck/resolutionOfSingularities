@@ -22,7 +22,7 @@ def ExistsRegularSncBlowupOfToricResolution : Prop :=
 theorem oneBlowupResolution_of_toricResolution (p : ℕ) [Fact p.Prime] (h2 : RelativeEquivalenceOfThickLocalUniformization.{u} p) (hT : ToricResolutionOfFFinite.{u}) (h1 : ExistsRegularSncBlowupOfToricResolution.{u}) :
     OneBlowupResolutionOfThickLocalUniformization.{u} p := by
   intro k _ _ hk hE
-  haveI : Desingularization.LogResolution.FFiniteCharPos k := Desingularization.LogResolution.FFiniteRings.FFiniteFrobeniusFinite.fFiniteCharPos_of_isFFinite k p hk
+  have : Desingularization.LogResolution.FFiniteCharPos k := Desingularization.LogResolution.FFiniteRings.FFiniteFrobeniusFinite.fFiniteCharPos_of_isFFinite k p hk
   exact h1 k (h2 k hE) (hT k)
 
 theorem reducedSncResolutionByOneBlowup_of_toricResolution (h1 : ∀ (p : ℕ) [Fact p.Prime], Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThickAllDegrees.{u} p)

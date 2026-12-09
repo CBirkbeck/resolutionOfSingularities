@@ -4,7 +4,7 @@ open scoped NNReal
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
 open Desingularization.LogResolution.PushedBall (normValuation adjoinTuple IsGaussTuple)
 
 namespace IntegralFractions
@@ -60,8 +60,8 @@ theorem isIntegralFractionWithResidue_mul (hπ : IsValuationPoint C.R C.x π) {s
   obtain ⟨gs, ns, vs, r, hr, hvr⟩ := hs
   obtain ⟨gt, nt, vt, r', hr', hvr'⟩ := ht
   obtain ⟨g, hv⟩ := isFractionDefinedAt_mul gs gt
-  refine ⟨g, by rw [norm_mul]; exact mul_le_one₀ ns (norm_nonneg _) nt,
-    by rw [hv, norm_mul]; exact mul_le_one₀ vs (norm_nonneg _) vt, r * r', ?_, ?_⟩
+  refine ⟨g, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ns).trans nt,
+    by rw [hv, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) vs).trans vt, r * r', ?_, ?_⟩
   · have : s * t - ((r * r' : C.R) : Ω) = s * (t - r') + (r' : Ω) * (s - r) := by push_cast; ring
     rw [this]
     refine norm_add_lt_of_lt ?_ ?_

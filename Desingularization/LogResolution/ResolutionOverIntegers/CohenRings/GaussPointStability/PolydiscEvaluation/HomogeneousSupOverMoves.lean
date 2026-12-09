@@ -13,9 +13,11 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {tt : Fin m → k}
 variable {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K'} {P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' tt}
 
+omit [FaithfulSMul k K'] in
 theorem eval_congr (X : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' tt) {x y : K'} (h : x = y) (hx : x ∈ X.R) (hy : y ∈ X.R) :
     X.η ⟨x, hx⟩ = X.η ⟨y, hy⟩ := by subst h; rfl
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem eval_homogeneous_of_twist_by_oneUnits (S : PolydiscData V F₀ N X' P) (hRL : S.chartRing ≤ laurentSubalgebra (k := k) S.c X'.v)
     {Q : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' tt} [IsDomain (UntiltRing V Q.ξ)] {q : PolydiscPoint p O S.c.n l} (hq : IsOpenUnitBallPoint V q.1 q.2.1)
     (hQ : IsPolydiscPointOf S.c S.J S.tiltUniformizer S.h S.vb X'.v Q q) (γ : Fin l → Oˣ)
@@ -106,6 +108,7 @@ noncomputable def classInUntiltField (V : PerfectCompleteValuation p O) (ξ : Wi
 theorem untiltClass_apply (V : PerfectCompleteValuation p O) (ξ x : WittVector p O) :
     classInUntiltField V ξ x = algebraMap (UntiltRing V ξ) (UntiltField V ξ) (Ideal.Quotient.mk _ x) := rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem sum_single_eval_teichmuller_pow {l : ℕ} (s : Finset (Fin l → ℤ)) (z : (Fin l → ℤ) → WittVector p O) (γ : Fin l → Oˣ) :
     laurentSum (∑ d ∈ s, Finsupp.single (Finsupp.equivFunOnFinite.symm d) (z d)) γ =
       ∑ d ∈ s, z d * ((∏ i, (Units.map (WittVector.teichmuller p) (γ i)) ^ (d i) : (WittVector p O)ˣ) :
@@ -116,13 +119,14 @@ theorem sum_single_eval_teichmuller_pow {l : ℕ} (s : Finset (Fin l → ℤ)) (
   rw [Finsupp.sum_single_index (zero_mul _)]
   simp
 
+omit [CharP O p] [PerfectRing O p] in
 theorem sum_single_equivFunOnFinite_apply {l : ℕ} (s : Finset (Fin l → ℤ)) (z : (Fin l → ℤ) → WittVector p O) {d₀ : Fin l → ℤ}
     (hd₀ : d₀ ∈ s) : (∑ d ∈ s, Finsupp.single (Finsupp.equivFunOnFinite.symm d) (z d))
       (Finsupp.equivFunOnFinite.symm d₀) = z d₀ := by
   classical
   rw [Finsupp.finsetSum_apply, Finset.sum_eq_single d₀]
   · simp
-  · intro b _ hb; rw [Finsupp.single_apply, if_neg]; exact fun h => hb (Finsupp.equivFunOnFinite.symm.injective h)
+  · intro b _ hb; rw [Finsupp.single_apply, ite_eq_right]; exact fun h => hb (Finsupp.equivFunOnFinite.symm.injective h)
   · intro h; exact absurd hd₀ h
 
 theorem untiltFieldNorm_coeff_le_of_twisted_sum_le (V : PerfectCompleteValuation p O) {ξ : WittVector p O} (hξ : IsDistinguished V ξ) [IsDomain (UntiltRing V ξ)] {l : ℕ}
@@ -227,10 +231,10 @@ theorem summand_le_sup_over_moves_of_homogeneous {k : Type u} [CommRing k] [IsLo
   refine Real.sSup_le ?_ hT0
   rintro t ⟨Q, hQ, rfl⟩
   obtain ⟨q, hq, hqr, hγq, hQL⟩ := hopen Q hQ
-  haveI := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V Q.ξ Q.dist).2.1
+  have := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V Q.ξ Q.dist).2.1
   let y : (Fin l → ℤ) → UntiltField V Q.ξ := fun d => if h : f d ∈ Q.R then Q.η ⟨f d, h⟩ else 0
   have hfQ : ∀ d ∈ s, f d ∈ Q.R := fun d hd => (hval Q q hq hγq hQL _ (hf d hd).1).1
-  have hy : ∀ d (hd : d ∈ s), y d = Q.η ⟨f d, hfQ d hd⟩ := fun d hd => dif_pos (hfQ d hd)
+  have hy : ∀ d (hd : d ∈ s), y d = Q.η ⟨f d, hfQ d hd⟩ := fun d hd => dite_eq_left (hfQ d hd)
   rw [ChartLiftSeminorm.seminorm_def Q (hfQ d₀ hd₀), ← hy d₀ hd₀]
   refine untiltFieldNorm_coeff_le_of_twisted_sum_le V Q.dist s y hd₀ _ hT0 fun γ hγ => ?_
   set q' : PolydiscPoint p O S.c.n l := (q.1, q.2.1, fun i => q.2.2 i * γ i) with hq'

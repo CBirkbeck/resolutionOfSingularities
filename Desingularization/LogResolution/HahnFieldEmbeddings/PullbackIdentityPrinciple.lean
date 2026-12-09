@@ -36,9 +36,9 @@ def toCenterSubalgebraAdjoin : D.pullbackSubalgebra →ₐ[k] centerSubalgebraSu
 theorem hasIdentityPrinciple [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] {κ : Subfield Ω} (hκ : IsFFiniteSubfield κ) (hκA : ∀ c ∈ κ, c ∈ D.pullbackSubalgebra)
     (hA1 : ∀ x ∈ D.pullbackSubalgebra, ‖x‖ ≤ 1) (hT : IsFull (normValuation Ω) (adjoinTuple D.L₁ D.d)) : IdentityPrinciple.HasIdentityPrinciple κ D.pullbackSubalgebra := by
   obtain ⟨p, _, _, hk⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  obtain ⟨C', hR, -⟩ := LocalUniformizationCharts.LocalUniformizationCharts.existsChartAdjoinGaussUnits p hk D.F D.C D.M D.d0 D.hGd0.1 fun P d => by simpa using D.hGd0.2 P d
+  obtain ⟨C', hR, -⟩ := LocalUniformizationCharts.existsChartAdjoinGaussUnits p hk D.F D.C D.M D.d0 D.hGd0.1 fun P d => by simpa using D.hGd0.2 P d
   have hT' : Desingularization.LogResolution.ThickLocalUniformization.IsThick p (Desingularization.restrict (normValuation Ω) (adjoinTuple D.L₁ D.d)) := by
-    rw [← LocalUniformizationCharts.LocalUniformizationCharts.ringExpChar_eq (Ω := Ω) (p := p)]; exact hT
+    rw [← LocalUniformizationCharts.ringExpChar_eq (Ω := Ω) (p := p)]; exact hT
   have hL : ∀ x : D.L₁, D.extendedEmbedding (IntermediateField.inclusion le_sup_left x) = D.σ x := fun x => D.extendedEmbedding_apply_of_eq_coe x _ rfl
   have hd : ∀ i, D.d i ∈ adjoinTuple D.L₁ D.d := fun i =>
     (le_sup_right : IntermediateField.adjoin k _ ≤ _) (IntermediateField.subset_adjoin k _ ⟨i, rfl⟩)

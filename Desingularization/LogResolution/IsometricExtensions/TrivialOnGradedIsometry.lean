@@ -21,7 +21,7 @@ variable {k L P Q : Type u} [Field k] [Field L] [Algebra k L] [NormedField P] [A
 lemma map_smul (i : P →+* Q) (c : P) (f : MvPowerSeries (Fin m) P) :
     map i (c • f) = i c • map i f := by
   ext I
-  simp [coeff_map, coeff_smul]
+  simp [coeff_map]
 
 lemma map_mem_spanRange (i : P →ₐ[k] Q) (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P)
     (Ψ' : L →ₐ[k] MvPowerSeries (Fin m) Q) (hΨ' : ∀ h, Ψ' h = map (i : P →+* Q) (Ψ h))
@@ -45,12 +45,13 @@ lemma C_mem_spanRange (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (a : P) : (C a 
   have : (C a : MvPowerSeries (Fin m) P) = a • Ψ 1 := by
     rw [map_one]
     ext I
-    simp [coeff_C, coeff_one, coeff_smul]
+    simp [coeff_C, coeff_one]
   rw [this]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨1, rfl⟩)
 
 variable [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma supNorm_sub_C_lt_norm {B : IntermediateField k L} {η : L →ₐ[k] P} {Ψ : L →ₐ[k] MvPowerSeries (Fin m) P}
     (hctr : IsContractingPolydisc B η Ψ) (hAtt : SupNormAttained Ψ) (hCC : NormCoeffLt η Ψ) {h : L} (hh : h ≠ 0) :
     Desingularization.NonarchimedeanAnalysis.supNorm (Ψ h - C (η h)) < ‖η h‖ := by
@@ -66,7 +67,7 @@ lemma supNorm_sub_C_lt_norm {B : IntermediateField k L} {η : L →ₐ[k] P} {Ψ
   · subst hI0
     rw [map_sub, coeff_zero_eq_constantCoeff_apply, hctr.const, coeff_zero_C, sub_self, norm_zero]
     exact norm_pos_iff.2 hη
-  · rw [map_sub, coeff_C, if_neg hI0, sub_zero]
+  · rw [map_sub, coeff_C, ite_eq_right hI0, sub_zero]
     exact hCC h hh I hI0
 
 end

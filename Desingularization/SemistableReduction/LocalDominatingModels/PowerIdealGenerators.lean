@@ -8,10 +8,12 @@ universe u
 namespace ExistsModelOnAnnulusOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem one_mem_monomials_of_subset {K : Type u} [Field K] [Algebra k K] {π' : Desingularization.LogRegularModels.IdealSheaf k K} {S : Subalgebra k K} (h : π' S ⊆ S) :
     (1 : K) ∈ Desingularization.LogRegularModels.monomials π' S :=
   ⟨one_mem _, one_ne_zero, fun f hf => ⟨h hf, 1, mem_spanIn_singleton_iff.2 ⟨f, h hf, by ring⟩⟩⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomialGenerators_powIdeal_of_one_mem_monomials (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {π : Desingularization.LogRegularModels.IdealSheaf k K}
     {S : Subalgebra k K} (hS : BirationalAlgebra.IsLocalSubalgebra S) (hb : ∃ R ∈ X, Desingularization.LogRegularModels.Dominates S R) {I : Desingularization.LogRegularModels.IdealSheaf k K} {m : K} (h : IsMonomialGenerators X π I S {m})
     (h1 : (1 : K) ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π) S) (n : ℕ) : IsMonomialGenerators X π (powIdeal I n) S {m ^ n} := by
@@ -23,9 +25,10 @@ namespace InductionData
 variable {A : LocalizedFrame k} {t W : Desingularization.LogRegularModels.IdealSheaf k A.K} (D : InductionData A t W)
 
 set_option maxHeartbeats 1000000 in
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isMonomialGenerators_powerIdeal_firstPowerIdeal (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hW : A.IsStable W) {u : D.B.Point} (hu : u ∈ D.B.F.tube D.B.space)
     (hlu : D.B.idealNorm (principalIdeal D.lam) u ≤ D.B.idealNorm D.B.F.π u ^ (D.M₀ + 1)) {ys y' x3 : Subalgebra k D.B.K}
-    (hys : IsCenterOnNormalizedBlowup D.B.F D.s u ys) (gys : Desingularization.LogRegularModels.IsLogRegular D.B.uniformizerIdeal ys) (hy' : IsCenterOnNormalizedBlowup D.B.F D.s' u y') (dy'ys : Desingularization.LogRegularModels.Dominates y' ys)
+    (hys : IsCenterOnNormalizedBlowup D.B.F D.s u ys) (gys : Desingularization.LogRegularModels.IsLogRegular D.B.uniformizerIdeal ys) (_ : IsCenterOnNormalizedBlowup D.B.F D.s' u y') (dy'ys : Desingularization.LogRegularModels.Dominates y' ys)
     (hx3 : IsCenterOnNormalizedBlowup D.B.F D.wallLevelCenterIdeal u x3) (d3 : Desingularization.LogRegularModels.Dominates x3 y') :
     ∃ ga gc gs' : D.B.K, IsMonomialGenerators D.B.space D.B.F.π D.a x3 {ga} ∧ IsMonomialGenerators D.B.space D.B.F.π D.c x3 {gc} ∧
       IsMonomialGenerators D.B.space D.B.F.π D.s' x3 {gs'} ∧ (1 : D.B.K) ∈ Desingularization.LogRegularModels.monomials D.B.uniformizerIdeal x3 ∧

@@ -61,7 +61,7 @@ theorem nonUnits_pullbackSubalgebra_eq_spanIn : Desingularization.LogRegularMode
       rw [Subalgebra.smul_def, smul_eq_mul]
       refine ⟨mul_mem a.2 hx.1, ?_⟩
       rw [map_mul, map_mul]
-      exact mul_lt_one_of_nonneg_of_lt_one_right (le_one_of_mem_localRing C' _ ((mem_pullbackSubalgebra_iff C').1 a.2)) (by positivity) hx.2
+      exact (mul_le_of_le_one_left (by positivity) (le_one_of_mem_localRing C' _ ((mem_pullbackSubalgebra_iff C').1 a.2))).trans_lt hx.2
 
 theorem apply_aeval_optionElim (f : K) (q : MvPolynomial (Option (Fin C'.s)) k) :
     P (aeval (fun o => Option.elim o f (pullbackWCoords P C')) q) = aeval (fun o => Option.elim o (P f) C'.W) q := by
@@ -102,6 +102,7 @@ theorem isResidueTranscendenceBasis_pullbackWCoords : Desingularization.LogRegul
   · obtain ⟨q, hq, h1, -⟩ := exists_aeval_mem_nonUnits_pderiv_isUnitIn hL C' hf
     exact ⟨q, hq, h1⟩
 
+omit [IsUltrametricDist Ω] in
 theorem eq_fieldRange : L = P.fieldRange := by
   ext z
   rw [hL z, AlgHom.mem_fieldRange]

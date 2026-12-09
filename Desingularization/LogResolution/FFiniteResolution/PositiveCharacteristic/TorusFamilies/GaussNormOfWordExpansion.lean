@@ -28,7 +28,7 @@ theorem isNonarchimedeanMulSeminorm_gaussNorm_wordExpansion (hA : PowerSeriesMap
     (hn : IsNoetherianRing z) (hS : IsNonarchimedeanMulSeminorm z ν) (hk : Preserves (wordExpansion l).τ z) :
     IsNonarchimedeanMulSeminorm z (fun f => gaussNorm ν ((wordExpansion l).τ f)) := by
   obtain ⟨τ, hτ, _⟩ := hA.word_hom l
-  haveI := (wordExpansion l).fin
+  have := (wordExpansion l).fin
   have hk' : Preserves τ z := fun f hf => by rw [hτ]; exact hk f hf
   have := hG.isNonarchimedeanMulSeminorm_gaussNorm_comp τ hn hS hk'
   simpa only [hτ] using this

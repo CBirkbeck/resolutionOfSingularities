@@ -40,6 +40,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_coeff_expansion_eq_mul (hBallTranslationProperties : BallTranslationProperties k) (i : K →ₐ[k] K') {T : K'} (π : IdealSheaf k K) {y : Subalgebra k K}
     (hPt : IsPoint y) (hπ : π y ⊆ y) (hne : ∃ f ∈ π y, f ≠ 0) {z : Subalgebra k K'} (hle : y.map i ≤ z) (hT : T ∈ z)
     {p : LocalPresentation k K'} (hp : IsBallPresentation i π y ![T] T p) {n₁ u₁ : K} (hn : n₁ ∈ monomials π y) (hu : u₁ ∈ y)
@@ -54,12 +55,13 @@ theorem exists_coeff_expansion_eq_mul (hBallTranslationProperties : BallTranslat
   refine ⟨T ^ m * i r, z.mul_mem (z.pow_mem hT m) (hle ⟨r, hr, rfl⟩), ?_⟩
   rw [hm, pow_succ, map_mul]; ring
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem coeff_subst_mem_of_hasZeroConstantCoeffIn (hBallTranslationProperties : BallTranslationProperties k) {N N' : ℕ} {z : Subalgebra k K'} {c : Fin N → MvPowerSeries (Fin N') K'}
     (hc : HasZeroConstantCoeffIn (z : Set K') c) (S : Submodule z K') {F : MvPowerSeries (Fin N) K'}
     (hF : ∀ d, d ≠ 0 → coeff d F ∈ S) (d' : Fin N' →₀ ℕ) (hd' : d' ≠ 0) : coeff d' (subst c F) ∈ S := by
   have hs : HasSubst c := hasSubst_of_constantCoeff_zero fun a => (hc a).2
   have hsplit : F = C (constantCoeff F) + (F - C (constantCoeff F)) := by ring
-  rw [hsplit, subst_add hs, subst_C, map_add, coeff_C, if_neg hd', zero_add]
+  rw [hsplit, subst_add hs, subst_C, map_add, coeff_C, ite_eq_right hd', zero_add]
   have h1 := hBallTranslationProperties.deg (R := z) c (F - C (constantCoeff F)) hc d'
   unfold spanIn at h1
   have hle : Submodule.span z {g | ∃ d, Finsupp.degree d ≤ Finsupp.degree d' ∧
@@ -69,7 +71,7 @@ theorem coeff_subst_mem_of_hasZeroConstantCoeffIn (hBallTranslationProperties : 
     by_cases h0 : d = 0
     · subst h0
       simp [S.zero_mem]
-    · rw [map_sub, coeff_C, if_neg h0, sub_zero]
+    · rw [map_sub, coeff_C, ite_eq_right h0, sub_zero]
       exact hF d h0
   exact hle h1
 end

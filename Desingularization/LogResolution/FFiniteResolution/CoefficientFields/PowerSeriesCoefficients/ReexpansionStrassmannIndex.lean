@@ -10,7 +10,7 @@ theorem exists_reexpansion_isStrassmannIndex (p : ℕ) [Fact p.Prime] {Ω : Type
     (hinjR : ∀ k : ℕ, ∃ ε : ℝ≥0, 0 < ε ∧ ∀ f : R, w (f : Ω) < ε → f ∈ (Ideal.span {x : R | w (x : Ω) < 1}) ^ k)
     (hinj : ∀ k : ℕ, ∃ ε : ℝ≥0, 0 < ε ∧ ∀ f : R', w (f : Ω) < ε → f ∈ (Ideal.span {x : R' | w (x : Ω) < 1}) ^ k)
     {r : ℕ} (bd : Fin r → Ω) (τ : AdicCompletionMembership.completionSubring w R hRw →+* PowerSeries Ω) (U' T1 a' ψ : Ω) (j : ℕ)
-    (hr0 : 0 < w U') (hU1 : w U' < 1) (hT1mem : T1 ∈ R') (ha' : a' ∈ R) (hψ : ψ ≠ 0)
+    (hr0 : 0 < w U') (hU1 : w U' < 1) (hT1mem : T1 ∈ R') (ha' : a' ∈ R) (_ : ψ ≠ 0)
     (hτc : ∀ g, ExchangeSeries.CoeffsIn (adicCompletion w R') (τ g))
     (hτT : ∀ g : AdicCompletionMembership.completionSubring w R hRw, ValuationHasSum w (fun i => PowerSeries.coeff i (τ g) * U' ^ i) g)
     (hcont : ∀ ε : ℝ≥0, 0 < ε → ∃ η : ℝ≥0, 0 < η ∧ ∀ g : AdicCompletionMembership.completionSubring w R hRw, w (g : Ω) < η →
@@ -129,7 +129,7 @@ theorem exists_reexpansion_isStrassmannIndex (p : ℕ) [Fact p.Prime] {Ω : Type
     by_cases hiN : i ≤ N
     · refine le_trans ?_ (le_max_right _ _)
       have := Finset.le_sup (f := fun i => if 1 ≤ i then w (uu i) else 0) (Finset.mem_range.2 (Nat.lt_succ_of_le hiN))
-      simpa [if_pos hi] using this
+      simpa [ite_eq_left hi] using this
     · exact le_trans (hN i (by omega)).le (le_trans (le_max_right _ _) (le_max_left _ _))
   have hdi : ∀ i, 1 ≤ i → w (PowerSeries.coeff 0 (τ (uH i)) * T1 ^ i) ≤ B := fun i hi => by
     rw [map_mul, map_pow]
@@ -216,9 +216,9 @@ theorem exists_reexpansion_isStrassmannIndex (p : ℕ) [Fact p.Prime] {Ω : Type
       exact Or.inl ⟨hA0, hPk⟩
     · have hfar : ∀ ρ : Ω, ((PH k).map H.subtype).eval ρ = 0 → s < w (ρ ^ p ^ j - a') := fun ρ hρ => by
         rw [hPHmap] at hρ
-        have h1 : 1 ≤ w (ρ - T1) := not_lt.1 fun h => hPk (Polynomial.ext fun i => by
+        have h1 : 1 ≤ w (ρ - T1) := not_lt.1 fun h => hPk (AddMonoidAlgebra.ext <| Finsupp.ext fun i => by
           have := hgs k ρ h i
-          rw [hρ, map_zero, le_zero_iff, map_eq_zero] at this
+          rw [hρ, map_zero, nonpos_iff_eq_zero, map_eq_zero] at this
           rw [this, Polynomial.coeff_zero])
         have h2 : s < w (ρ ^ p ^ j - T1 ^ p ^ j) := by
           rw [← sub_pow_char_pow, map_pow]; exact hs1.trans_le (one_le_pow₀ h1)

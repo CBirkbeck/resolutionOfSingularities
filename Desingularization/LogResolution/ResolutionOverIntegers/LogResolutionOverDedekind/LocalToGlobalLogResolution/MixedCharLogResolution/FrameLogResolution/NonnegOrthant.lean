@@ -64,7 +64,7 @@ theorem unitMonomial_nsmul {r : ℕ} (e : Fin r → Kˣ) (n : ℕ) (a : Fin r �
   | succ n ih => rw [succ_nsmul, unitMonomial_add_eq_mul, ih, pow_succ]
 
 theorem radicalIn_unitMonomial_subset_of_one_le {R' : Subalgebra k K} {r : ℕ} {e : Fin r → Kˣ} (he : ∀ i, (e i : K) ∈ R') {β β' : Fin r → ℤ}
-    (hβ : ∀ i, 0 ≤ β i) (hβ' : ∀ i, 1 ≤ β' i) : radicalIn R' {unitMonomial e β'} ⊆ radicalIn R' {unitMonomial e β} := by
+    (_ : ∀ i, 0 ≤ β i) (hβ' : ∀ i, 1 ≤ β' i) : radicalIn R' {unitMonomial e β'} ⊆ radicalIn R' {unitMonomial e β} := by
   apply Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.SncCoordinateDrop.radicalIn_singleton_subset
   set n := ∑ i, (β i).toNat
   have hd : ∀ i, 0 ≤ (n • β' - β) i := by

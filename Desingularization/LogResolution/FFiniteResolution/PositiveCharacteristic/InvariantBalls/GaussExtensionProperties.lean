@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem gaussExtensionProperties_of_gaussBoundRules (hGaussBoundRules : GaussBoundRules k) (hSA : PowerSeriesMapProperties k) (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k) : GaussExtensionProperties k where
   ex := fun i v c η hV _ hc => GaussExtensionProperties.existsUnique_isGaussExtension hGaussBoundRules i v c η hV hc
   top := fun hV hG hc => GaussExtensionProperties.support_eq_top_iff_and_isUnitIn_vars hV hG hc

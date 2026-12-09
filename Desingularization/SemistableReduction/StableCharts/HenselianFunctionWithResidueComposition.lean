@@ -30,7 +30,7 @@ theorem apply_comp_eq_of_isHenselianFunctionWithResidue [CompleteSpace Ω] [IsAl
   let sol : (A →+* Ω) → Fin p.m → Ω := fun π =>
     if h : Desingularization.HenselianFunctions.IsAdmissible I π then (Desingularization.HenselianFunctions.IsHenselianFunction.existsUnique_isHenselSolution p π h).exists.choose else fun _ => 0
   have hsol : ∀ π (h : Desingularization.HenselianFunctions.IsAdmissible I π), p.IsHenselSolution π (sol π) := fun π h => by
-    simp only [sol, dif_pos h]; exact (Desingularization.HenselianFunctions.IsHenselianFunction.existsUnique_isHenselSolution p π h).exists.choose_spec
+    simp only [sol, dite_eq_left h]; exact (Desingularization.HenselianFunctions.IsHenselianFunction.existsUnique_isHenselSolution p π h).exists.choose_spec
   have hsolu : ∀ π (h : Desingularization.HenselianFunctions.IsAdmissible I π) y, p.IsHenselSolution π y → sol π = y := fun π h y hy =>
     (Desingularization.HenselianFunctions.IsHenselianFunction.existsUnique_isHenselSolution p π h).unique (hsol π h) hy
   have hGl : ∀ l, Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I (fun π => sol π l) (p.y₀ l) := fun l =>

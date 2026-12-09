@@ -74,7 +74,7 @@ theorem existsSetupWithHenselValues : ExistsSetupWithHenselValues.{u, x} := by
     exact (Desingularization.LogResolution.ThickLocalUniformization.MoveChains.ResidueMoves.isGenericOver_fieldRange_iff_algebraicIndependent hP₀g).2 (Desingularization.AbsorbingWords.GaussPointIsometries.algebraicIndependent_of_isGaussPoint hgauss)
   have hPv' : ∀ f, ‖P₀ f‖ = v' f := fun f => (hP₀ f).trans (hv f)
   let G : GaussPointContext k κ v v' (M * N) := ⟨P₀, α₀, dv j₀, hv, hPv', hgauss, (algebraMap g K).fieldRange⟩
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hγ : PushedBall.IsFFiniteSubfield G.γg := by
     have := ρ.gr_ok.1
     rw [hgr.1] at this

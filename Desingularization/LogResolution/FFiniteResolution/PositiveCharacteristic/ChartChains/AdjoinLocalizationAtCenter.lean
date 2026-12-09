@@ -12,11 +12,13 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isIntegral_of_le (hL : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {A B : Subalgebra k K} (h : A ≤ B) {z : K}
     (hz : IsIntegral A z) : IsIntegral B z := by
   rw [hL.base.normal_val] at hz ⊢
   exact fun O hO hBO => hz O hO (h.trans hBO)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isLocalizationOf_adjoin_of_isCenterOnModel (hL : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) {A₀ A₁ : LocalizedFrame k} {i₁ : A₀.K →ₐ[k] A₁.K} {υ : Type} [Fintype υ]
     {w : υ → A₁.K} (hc1 : IsCube A₀ A₁ i₁ w (fun _ => 1)) {η : A₀.Point} {η₁ : A₁.Point} (hr1 : IsRestriction i₁ η₁ η)
     {RX : Subalgebra k A₀.K} {px : A₀.K} (hRX : RX ∈ A₀.space) (hcX : η.HasCenterOn RX)

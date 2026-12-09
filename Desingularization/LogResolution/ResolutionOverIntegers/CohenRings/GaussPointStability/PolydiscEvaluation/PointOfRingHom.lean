@@ -12,6 +12,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_ringHom_localizationAt_ker_extends {A : Subalgebra k K} {L : Type u} [Field L] (f : A →+* L) :
     ∃ η : localizationAt A (RingHom.ker f) →+* L,
       (∀ (x : localizationAt A (RingHom.ker f)) (a b : A), f b ≠ 0 → (x : K) = a / b → η x = f a / f b) ∧
@@ -48,6 +49,7 @@ variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ}
 
+omit [FaithfulSMul k K'] in
 theorem exists_ringHom_localizationAt_ker_choose_algebraMap {A : Subalgebra k K'} {L : Type u} [Field L] (f : A →+* L) (c : k) :
     (exists_ringHom_localizationAt_ker_extends f).choose (algebraMap k (localizationAt A (RingHom.ker f)) c) = f (algebraMap k A c) := by
   rw [(exists_ringHom_localizationAt_ker_extends f).choose_spec.1 _ (algebraMap k A c) 1 (by rw [map_one]; exact one_ne_zero) (by simp), map_one, div_one]
@@ -62,18 +64,22 @@ variable (ξ : WittVector p O) (hξ : IsDistinguished V ξ) [IsDomain (UntiltRin
   (t : Fin m → k) (hadm : ∀ i, untiltFieldNorm V ξ (f (algebraMap k A (t i))) < 1)
   (hbdd : ∀ c : k, untiltFieldNorm V ξ (f (algebraMap k A c)) ≤ 1)
 
+omit [FaithfulSMul k K'] in
 theorem pointOfRingHom_support : (pointOfRingHom ξ hξ f t hadm hbdd).R = localizationAt A (RingHom.ker f) := rfl
 
+omit [FaithfulSMul k K'] in
 theorem pointOfRingHom_eval_eq_div {x : K'} (hx : x ∈ (pointOfRingHom ξ hξ f t hadm hbdd).R) (a b : A) (hb : f b ≠ 0) (hab : x = a / b) :
     (pointOfRingHom ξ hξ f t hadm hbdd).η ⟨x, hx⟩ = f a / f b :=
   (exists_ringHom_localizationAt_ker_extends f).choose_spec.1 ⟨x, hx⟩ a b hb hab
 
+omit [FaithfulSMul k K'] in
 theorem pointOfRingHom_seminorm_eq_div {x : K'} (hx : x ∈ (pointOfRingHom ξ hξ f t hadm hbdd).R) (a b : A) (hb : f b ≠ 0) (hab : x = a / b) :
     (pointOfRingHom ξ hξ f t hadm hbdd).seminorm x = (untiltFieldNorm V ξ (f a / f b) : ℝ) := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   exact congrArg (fun z => (untiltFieldNorm V ξ z : ℝ)) (pointOfRingHom_eval_eq_div ξ hξ f t hadm hbdd hx a b hb hab)
 
+omit [FaithfulSMul k K'] in
 theorem pointOfRingHom_eval_eq_of_extension {A' : Subalgebra k K'} (hAA : A ≤ A') (e : A' →+* UntiltField V ξ)
     (hf : ∀ a : A, f a = e ⟨a, hAA a.2⟩) {x : K'} (hx : x ∈ (pointOfRingHom ξ hξ f t hadm hbdd).R) (hx' : x ∈ A') :
     (pointOfRingHom ξ hξ f t hadm hbdd).η ⟨x, hx⟩ = e ⟨x, hx'⟩ := by
@@ -96,6 +102,7 @@ theorem untiltFieldNorm_one (hξ' : IsDistinguished V ξ) (hCy : UntiltFieldIsVa
   have h0 : untiltFieldNorm V ξ 1 ≠ 0 := fun h => one_ne_zero ((hz 1).1 h)
   exact (mul_eq_left₀ h0).1 h1.symm
 
+omit [FaithfulSMul k K'] in
 theorem exists_isPrime_ker_le_center_pointOfRingHom (hCy : UntiltFieldIsValued V) (hle : ∀ a : A, untiltFieldNorm V ξ (f a) ≤ 1) :
     ∃ m : Ideal A, m.IsPrime ∧ RingHom.ker f ≤ m ∧ (∀ a, a ∈ m ↔ untiltFieldNorm V ξ (f a) < 1) ∧
       IsCenter (pointOfRingHom ξ hξ f t hadm hbdd) (localizationAt A m) := by
@@ -104,13 +111,13 @@ theorem exists_isPrime_ker_le_center_pointOfRingHom (hCy : UntiltFieldIsValued V
   let m : Ideal A :=
     { carrier := {a | untiltFieldNorm V ξ (f a) < 1}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, map_add] at *
+        simp only [Set.mem_ofPred_eq, map_add] at *
         exact lt_of_le_of_lt (hadd _ _) (max_lt ha hb)
       zero_mem' := by
-        simp only [Set.mem_setOf_eq, map_zero]
+        simp only [Set.mem_ofPred_eq, map_zero]
         rw [(hz 0).2 rfl]; exact zero_lt_one
       smul_mem' := fun c a ha => by
-        simp only [Set.mem_setOf_eq, smul_eq_mul, map_mul] at *
+        simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul] at *
         rw [hmul]
         exact lt_of_le_of_lt (mul_le_of_le_one_left bot_le (hle c)) ha }
   have hmem : ∀ a, a ∈ m ↔ untiltFieldNorm V ξ (f a) < 1 := fun _ => Iff.rfl
@@ -143,6 +150,7 @@ theorem exists_isPrime_ker_le_center_pointOfRingHom (hCy : UntiltFieldIsValued V
     not_not]
   exact ⟨hle a, (hmem a).symm⟩
 
+omit [FaithfulSMul k K'] in
 theorem comp_inclusion_apply {A₁ A₂ : Subalgebra k K'} (hRL : A₁ ≤ A₂) {L : Type u} [Semiring L] (e : A₂ →+* L) (a : A₁) :
     (e.comp (Subalgebra.inclusion hRL).toRingHom) a = e ⟨a, hRL a.2⟩ := rfl
 end

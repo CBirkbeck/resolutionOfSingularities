@@ -49,7 +49,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Vp : PerfectCompleteValuation p O} {mt : ℕ} {t : Fin mt → k}
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.MoveInvariantSeminorm.seminorm_eq_untiltFieldNorm (P : UntiltPoint Vp k K' t) {x : K'} (hx : x ∈ P.R) : P.seminorm x = (untiltFieldNorm Vp P.ξ (P.η ⟨x, hx⟩) : ℝ) := by
-  unfold UntiltPoint.seminorm; rw [dif_pos hx]
+  unfold UntiltPoint.seminorm; rw [dite_eq_left hx]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.MoveInvariantSeminorm.seminorm_eq_uNorm_teichmuller_of_isTiltAt (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp k K' t) {x : K'} {c : O} (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsTiltAt P x c) :
     P.seminorm x = (untiltNorm Vp P.ξ (WittVector.teichmuller p c) : ℝ) := by
@@ -58,7 +58,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.MoveInvariantSeminorm.isUnit_of_seminorm_pos (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp k K' t) {x : K'} (h : 0 < P.seminorm x) : IsUnitIn P.R x := by
   have hx : x ∈ P.R := by
-    by_contra hn; unfold UntiltPoint.seminorm at h; rw [dif_neg hn] at h; exact lt_irrefl _ h
+    by_contra hn; unfold UntiltPoint.seminorm at h; rw [dite_eq_right hn] at h; exact lt_irrefl _ h
   by_contra hn
   have h0 := (P.ker ⟨x, hx⟩).2 hn
   rw [seminorm_eq_untiltFieldNorm P hx, h0, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl] at h

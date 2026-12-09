@@ -72,7 +72,7 @@ lemma isRestrictedSeriesLE_extendToLocalization_mul (h : IsApproxLocalizationDat
     · exact (mul_le_mul ha.2 hu' (norm_nonneg _) (h.hE0.le)).trans (by rw [mul_one])
   have hyy : ‖y * y'‖ ≤ 1 := by
     rw [norm_mul]
-    exact mul_le_one₀ hy (norm_nonneg _) hy'
+    exact (mul_le_of_le_one_left (norm_nonneg _) hy).trans hy'
   have k1 := isRestrictedSeriesLE_extendToLocalization_sub_of_isFracApprox h ha3 hyy
   have k2 := isRestrictedSeriesLE_extendToLocalization_sub_of_isFracApprox h ha hy
   have k3 := isRestrictedSeriesLE_extendToLocalization_sub_of_isFracApprox h ha' hy'

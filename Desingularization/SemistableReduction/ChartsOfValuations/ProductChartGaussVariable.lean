@@ -16,14 +16,14 @@ theorem valuation_term_le_sum_of_isGaussVariable {K : IntermediateField k Ω} {a
   classical
   set G : Polynomial Ω := ∑ j ∈ Finset.range (N + 1), Polynomial.C (c j) * X ^ f j with hGdef
   have hcoef : ∀ m, G.coeff m = ∑ j ∈ Finset.range (N + 1), if m = f j then c j else 0 := by
-    intro m; simp [G, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
+    intro m; simp [G]
   have hK : ∀ m, G.coeff m ∈ K := fun m => by
     rw [hcoef]; exact sum_mem fun j _ => by split_ifs; exacts [hc j, zero_mem _]
   have hfi : G.coeff (f i) = c i := by
     rw [hcoef, Finset.sum_eq_single i]
     · simp
     · intro j hj hji
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       exact hji (hf j (by simp at hj; omega) i hi h.symm)
     · intro h; simp at h; omega
@@ -126,7 +126,7 @@ theorem algebraicIndependent_residues_snoc_of_isGaussVariable (hw : ∀ c : k, c
   have hH1 : ∀ m, w (H.coeff m) ≤ 1 := fun m => by
     rw [hHc]; exact aeval_mem_subalgebra (valuationSubalgebra hw) hW1 _
   obtain ⟨m, hm⟩ : ∃ m, Q.coeff m ≠ 0 := by
-    by_contra h; push Not at h; exact hQ (Polynomial.ext fun m => by simp [h m])
+    by_contra h; push Not at h; exact hQ (AddMonoidAlgebra.ext <| Finsupp.ext fun m => by simp [h m])
   rw [e2]
   refine le_antisymm (valuation_eval_le_one hH1 hz.le) ?_
   have := hg H hHK m

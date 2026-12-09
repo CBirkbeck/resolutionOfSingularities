@@ -30,7 +30,7 @@ theorem eq_of_dominates_of_standingHypotheses {F₀ : InvertibleBoundaryVariety 
     obtain ⟨A, hAc, hRA, -⟩ := hVM.2 R hR
     exact LiftSpecialization.mem_of_isIntegral_of_mem_spec hAc hRA hx
   intro R hR R' hR' O' hO d d'
-  haveI : IsLocalRing O' := IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => by
+  have : IsLocalRing O' := IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => by
     by_cases h0 : (a : K') = 0
     · right; rw [show a = 0 from Subtype.ext h0, sub_zero]; exact isUnit_one
     by_cases h1 : 1 - (a : K') = 0
@@ -51,7 +51,7 @@ theorem untiltIdealNorm_eq_of_isCenter_of_seminorm_eq (hCy : UntiltFieldIsValued
     (hJR : J R = spanIn R {g}) (he : Q.seminorm g = P.seminorm g) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm V J Q = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm V J P := by
   have key : ∀ T : UntiltPoint Vp k K' tt, IsCenter T R → Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm V J T = T.seminorm g := fun T hT => by
     have uT : ∀ R' ∈ V, IsCenter T R' → R' = R := fun R' hR' hc => by
-      haveI := LiftSpecialization.isLocalRing_unitBall hCy T
+      have := LiftSpecialization.isLocalRing_unitBall hCy T
       let L : LocalSubring K' := ⟨(LiftSpecialization.unitBall hCy T).toSubring⟩
       obtain ⟨B, hle, hloc⟩ := L.exists_le_valuationSubring
       let O' : Subalgebra k K' := { B.toSubring with algebraMap_mem' := fun r => hle ((LiftSpecialization.unitBall hCy T).algebraMap_mem r) }
@@ -130,7 +130,7 @@ theorem ballEqOfMemBall_of_existsLiftNearOfMemBall (Λ : Type u) [CommRing Λ] [
   have hCy : UntiltFieldIsValued Vp := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp
   have hsep : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.IsSeparatedSpace V := BoundaryIdealNormUnderMoves.eq_of_dominates_of_standingHypotheses hS
   obtain ⟨c, j, j', τ, τ', hChartLiftP, hLQ, hTiltUniformlyNear, hd⟩ := hPQ
-  simp only [Bool.false_eq_true, if_false] at hd
+  simp only [Bool.false_eq_true, ite_false] at hd
   have hr1 : r ≤ 1 := hr.le
   have hd1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j j' < 1 := lt_of_le_of_lt hd hr
   have hsym : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j' j = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j j' :=
@@ -139,22 +139,22 @@ theorem ballEqOfMemBall_of_existsLiftNearOfMemBall (Λ : Type u) [CommRing Λ] [
   · intro hPQ'
     obtain ⟨j'', τ'', hLQ', hSC', hd'⟩ := hBR K' K' p O Vp hAC hCy _ V hsep (AlgHom.id Λ K') c P Q' j τ r false
       hChartLiftP hr1 (fun _ => hr) hPQ'
-    simp only [Bool.false_eq_true, if_false] at hd'
+    simp only [Bool.false_eq_true, ite_false] at hd'
     have hd1' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j j'' < 1 := lt_of_le_of_lt hd' hr
     have hu := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.distIsSymmetricUltrametric Vp c.n c.S (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.existsUniqueFormalExpansionMap c.n c.S) hAC c.C j j' j'' τ τ' τ'' hChartLiftP.2.1 hLQ.2.1 hLQ'.2.1 hTiltUniformlyNear hSC' hd1 hd1').2
     refine ⟨c, j', j'', τ', τ'', hLQ, hLQ', ClosedMoveSupremum.isNear_trans (ClosedMoveSupremum.isNear_symm_of_isLift hChartLiftP.2.1 hLQ.2.1 hTiltUniformlyNear) hSC', ?_⟩
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true, ite_false]
     exact hu.trans (max_le hd hd')
   · intro hQQ'
     obtain ⟨j'', τ'', hLQ', hSC', hd'⟩ := hBR K' K' p O Vp hAC hCy _ V hsep (AlgHom.id Λ K') c Q Q' j' τ' r false
       hLQ hr1 (fun _ => hr) hQQ'
-    simp only [Bool.false_eq_true, if_false] at hd'
+    simp only [Bool.false_eq_true, ite_false] at hd'
     have hd1s : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j' j < 1 := by rw [hsym]; exact hd1
     have hd1' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j' j'' < 1 := lt_of_le_of_lt hd' hr
     have hu := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.distIsSymmetricUltrametric Vp c.n c.S (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.existsUniqueFormalExpansionMap c.n c.S) hAC c.C j' j j'' τ' τ τ'' hLQ.2.1 hChartLiftP.2.1 hLQ'.2.1
       (ClosedMoveSupremum.isNear_symm_of_isLift hChartLiftP.2.1 hLQ.2.1 hTiltUniformlyNear) hSC' hd1s hd1').2
     refine ⟨c, j, j'', τ, τ'', hChartLiftP, hLQ', ClosedMoveSupremum.isNear_trans hTiltUniformlyNear hSC', ?_⟩
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true, ite_false]
     exact hu.trans (max_le (by rw [hsym]; exact hd) hd')
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses

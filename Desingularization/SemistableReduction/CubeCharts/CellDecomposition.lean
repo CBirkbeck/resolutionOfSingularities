@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem CellDecompositionExists.cellDecompositionExists_of_homogeneousChart_finiteNet (hL : Cubes.LocalAlgebraInputs k) (hC : Cubes.NormCalculus k) (hFC : Cubes.FamilyResults k) (hWeightedBoundProperties : WeightedBoundProperties k) (hGE : GaussExtensionProperties k)
     (hGaussNormsContCentersFinite : GaussNormsContinuousAndCentersFinite k) (hGC : CubeGaussPoints k) (hSR : BallFamilies.ExistsStableSncRefinement k) (hDE : BallFamilies.ExistsStableIdealNormEq k)
     (hHom : ExistsHomogeneousSncChart k) (hCov : FiniteNetBoundedRatios.{u}) (hWit : ExistsCoordinateDeformationNotFixing k) : CellDecompositionExists k := by
@@ -49,7 +50,7 @@ theorem CellDecompositionExists.cellDecompositionExists_of_homogeneousChart_fini
   have hcen : ∀ r ∈ Q, IsCenterOnNormalizedBlowup Ac.F Ξ₁ (ζ r) (cen r) := by
     intro r hr
     have h : ∃ x, IsCenterOnNormalizedBlowup Ac.F Ξ₁ (ζ r) x := (hC.cn.ex hS1.1 (hIsG r hr).1).exists
-    simp only [cen, dif_pos h]
+    simp only [cen, dite_eq_left h]
     exact h.choose_spec
   have hfinC : (cen '' Q).Finite := (hfin Ξ₁ hS1.1).subset (by
     rintro _ ⟨r, hr, rfl⟩
@@ -66,7 +67,7 @@ theorem CellDecompositionExists.cellDecompositionExists_of_homogeneousChart_fini
       fun l => ?_⟩
     by_cases h : C.isMonomialIndex l = true
     · simp only [h, ↓reduceIte]
-    · simp only [h, ↓reduceIte]
+    · simp only [h]
       exact ⟨g l, hgn l⟩
   choose rep hrep C0 e0 hspec using htm
   let E : Subalgebra k Ac.K → Finset (ι → ℤ) := fun x =>
@@ -115,7 +116,7 @@ theorem CellDecompositionExists.cellDecompositionExists_of_homogeneousChart_fini
       rw [(hspec _ (hmem ⟨r, hrT⟩)).2.1, hcr]
       exact (hcen r' hr').2
     · show e0 (cen r) (hmem ⟨r, hrT⟩) l ∈ E (cen r)
-      simp only [E, dif_pos (hmem ⟨r, hrT⟩)]
+      simp only [E, dite_eq_left (hmem ⟨r, hrT⟩)]
       exact Finset.mem_image_of_mem _ (Finset.mem_univ l)
 
 end Desingularization.SemistableReduction.CubeTranslations

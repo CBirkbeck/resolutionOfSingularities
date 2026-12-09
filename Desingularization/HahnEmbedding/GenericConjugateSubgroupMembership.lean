@@ -47,6 +47,7 @@ lemma AllMoves.wordInv {w : List (Letter I κ N)} (h : AllMoves w) : AllMoves (D
   · rfl
   · simp at this
 
+omit [Field κ] in
 lemma allMoves_conjugatingWord : AllMoves (conjugatingWord ℓ a) := by
   intro t ht
   obtain ⟨j, rfl⟩ := List.mem_ofFn.1 ht

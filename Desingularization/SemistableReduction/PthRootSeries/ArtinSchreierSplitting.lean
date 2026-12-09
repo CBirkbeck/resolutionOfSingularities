@@ -23,9 +23,11 @@ theorem BoundedCoeffs.sub {f g : PowerSeries P} (hf : BoundedCoeffs f) (hg : Bou
     rw [map_sub]
     exact (norm_sub_le_max _ _).trans (max_le_max (hA n) (hB n))⟩
 
+omit [IsUltrametricDist P] in
 theorem boundedCoeffs_C (a : P) : BoundedCoeffs (C a : PowerSeries P) :=
   ⟨‖a‖, fun n => by rw [coeff_C]; split_ifs <;> simp⟩
 
+omit [IsUltrametricDist P] in
 theorem BoundedCoeffs.pow_char (p : ℕ) [Fact p.Prime] [CharP P p] {f : PowerSeries P} (hf : BoundedCoeffs f) :
     BoundedCoeffs (f ^ p) := by
   obtain ⟨A, hA⟩ := hf
@@ -37,6 +39,7 @@ theorem BoundedCoeffs.pow_char (p : ℕ) [Fact p.Prime] [CharP P p] {f : PowerSe
   · rw [norm_zero]
     positivity
 
+omit [IsUltrametricDist P] in
 theorem CoeffTendstoZeroOnClosedDisc.sub {f g : PowerSeries P} {r : ℝ} (hr : 0 ≤ r) (hf : CoeffTendstoZeroOnClosedDisc f r) (hg : CoeffTendstoZeroOnClosedDisc g r) :
     CoeffTendstoZeroOnClosedDisc (f - g) r := by
   have h := Filter.Tendsto.add (f := fun n => ‖coeff n f‖ * r ^ n) hf hg
@@ -45,6 +48,7 @@ theorem CoeffTendstoZeroOnClosedDisc.sub {f g : PowerSeries P} {r : ℝ} (hr : 0
   rw [map_sub, ← add_mul]
   exact mul_le_mul_of_nonneg_right (norm_sub_le _ _) (by positivity)
 
+omit [IsUltrametricDist P] in
 theorem CoeffTendstoZeroOnClosedDisc.add {f g : PowerSeries P} {r : ℝ} (hr : 0 ≤ r) (hf : CoeffTendstoZeroOnClosedDisc f r) (hg : CoeffTendstoZeroOnClosedDisc g r) :
     CoeffTendstoZeroOnClosedDisc (f + g) r := by
   have h := Filter.Tendsto.add (f := fun n => ‖coeff n f‖ * r ^ n) hf hg
@@ -53,12 +57,14 @@ theorem CoeffTendstoZeroOnClosedDisc.add {f g : PowerSeries P} {r : ℝ} (hr : 0
   rw [map_add, ← add_mul]
   exact mul_le_mul_of_nonneg_right (norm_add_le _ _) (by positivity)
 
+omit [IsUltrametricDist P] in
 theorem CoeffTendstoZeroOnClosedDisc.C_mul {f : PowerSeries P} {r : ℝ} (hf : CoeffTendstoZeroOnClosedDisc f r) (a : P) : CoeffTendstoZeroOnClosedDisc (C a * f) r := by
   have h := hf.const_mul ‖a‖
   rw [mul_zero] at h
   refine h.congr fun n => ?_
   rw [coeff_C_mul, norm_mul, mul_assoc]
 
+omit [IsUltrametricDist P] in
 theorem coeffTendstoZeroOnClosedDisc_of_boundedCoeffs {f : PowerSeries P} (hf : BoundedCoeffs f) {r : ℝ} (hr0 : 0 ≤ r) (hr : r < 1) :
     CoeffTendstoZeroOnClosedDisc f r := by
   obtain ⟨A, hA⟩ := hf
@@ -73,6 +79,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] (p : ℕ)
   [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] in
 theorem C_mul_pow_sub_C_pow_mul_eq (π : P) (u : PowerSeries P) :
     (C π * u) ^ p - C (π ^ (p - 1)) * (C π * u) = C (π ^ p) * (u ^ p - u) := by
   rw [mul_pow, ← map_pow, ← pow_sub_one_mul hp.out.ne_zero π, map_mul]
@@ -113,6 +120,7 @@ theorem artinSchreierSplitsOn_iff {π : P} (hπ : π ≠ 0) {H g G : PowerSeries
       linear_combination hz
     · exact CoeffTendstoZeroOnClosedDisc.C_mul (CoeffTendstoZeroOnClosedDisc.add hr0 hdec (coeffTendstoZeroOnClosedDisc_of_boundedCoeffs bw hr0 hr1)) _
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] in
 theorem exists_pow_sub_self_eq [IsAlgClosed P] (a : P) : ∃ z0 : P, z0 ^ p - z0 = a := by
   have hp1 := hp.out.one_lt
   have hdeg : (Polynomial.X ^ p - (Polynomial.X + Polynomial.C a) : Polynomial P).degree ≠ 0 := by
@@ -164,7 +172,7 @@ theorem not_artinSchreierSplitsOn_of_coeff_one_dominant {π : P} (hπ : π ≠ 0
   · simpa [coeff_C] using h1
   · intro i hi
     have : p ^ i ≠ 0 := pow_ne_zero _ hp.out.ne_zero
-    rw [map_add, coeff_C, if_neg this, zero_add]
+    rw [map_add, coeff_C, ite_eq_right this, zero_add]
     exact hpi i hi
 
 end

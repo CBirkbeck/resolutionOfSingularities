@@ -14,7 +14,7 @@ variable (p : ℕ) [hp : Fact p.Prime] {A : Type*} [CommRing A] {j : ℕ} {σ : 
 theorem exists_decompose_not_mem {mm : Ideal A} {s : A} (hs : s ∉ mm) : ∃ l, (decompose 𝒜 s l : A) ∉ mm := by
   classical
   by_contra h
-  push_neg at h
+  push Not at h
   apply hs
   rw [← sum_support_decompose 𝒜 s]
   exact Ideal.sum_mem _ fun l _ => h l
@@ -33,6 +33,7 @@ theorem eq_of_nsmul_eq {l l' : Fin (j + 1) → ℤ} (h : p • l = p • l') : l
   simp only [Pi.smul_apply, nsmul_eq_mul] at h1
   exact mul_left_cancel₀ (by exact_mod_cast hp.out.ne_zero) h1
 
+omit hp in
 theorem monomial_mem {D : ℕ} (h : Fin D → A) (lh : Fin D → Fin (j + 1) → ℤ) (hh : ∀ i, h i ∈ 𝒜 (lh i))
     (a : Fin D → Fin p) : NilpotentLifting.monomial h a ∈ 𝒜 (∑ i, (a i : ℕ) • lh i) := by
   unfold NilpotentLifting.monomial
@@ -46,7 +47,7 @@ theorem sub_sum_pow_mul_monomial_not_mem (mm : Ideal A) [mm.IsPrime] (hmm : mm.I
     s ^ p * ν - ∑ a, g a ^ p * NilpotentLifting.monomial h a ∉ mm := by
   classical
   intro hE
-  haveI : CharP (A ⧸ mm) p := (CharP.charP_iff_prime_eq_zero hp.out).2 (by
+  have : CharP (A ⧸ mm) p := (CharP.charP_iff_prime_eq_zero hp.out).2 (by
     rw [← map_natCast (Ideal.Quotient.mk mm), Ideal.Quotient.eq_zero_iff_mem]; exact hp0)
   obtain ⟨l0, hl0⟩ := exists_decompose_not_mem 𝒜 hs
   set E' : A := (∑ l ∈ (decompose 𝒜 s).support, (decompose 𝒜 s l : A) ^ p * ν) -
@@ -86,9 +87,9 @@ theorem sub_sum_pow_mul_monomial_not_mem (mm : Ideal A) [mm.IsPrime] (hmm : mm.I
   have h1 : GradedRing.proj 𝒜 w0 (∑ l ∈ (decompose 𝒜 s).support, (decompose 𝒜 s l : A) ^ p * ν) =
       (decompose 𝒜 s l0 : A) ^ p * ν := by
     rw [map_sum, Finset.sum_eq_single l0]
-    · rw [proj_apply_of_mem 𝒜 (hterm1 l0), if_pos rfl]
+    · rw [proj_apply_of_mem 𝒜 (hterm1 l0), ite_eq_left rfl]
     · intro l _ hl
-      rw [proj_apply_of_mem 𝒜 (hterm1 l), if_neg]
+      rw [proj_apply_of_mem 𝒜 (hterm1 l), ite_eq_right]
       intro heq
       exact hl (eq_of_nsmul_eq p (add_right_cancel heq))
     · intro h'

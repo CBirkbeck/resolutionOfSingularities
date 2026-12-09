@@ -136,7 +136,7 @@ theorem coeff_div_constantCoeff_mem_of_isValuationSubalgebra (hB : LocalizationA
 
 end ContentUnits
 
-theorem taylorSpanSingletonOfRadical (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.LogResolution.BirationalAlgebra.LocalizationAxioms k) (hN : NormalEqInfLocalizationHeightOne.{u}) :
+theorem taylorSpanSingletonOfRadical (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.LogResolution.BirationalAlgebra.LocalizationAxioms k) (_ : NormalEqInfLocalizationHeightOne.{u}) :
     TaylorSpanSingletonOfRadical k := by
   intro K _ _ R hR σ _ τ g m hτ0 hτR hgR hg0 hgτ hmR hm0 hgm
   obtain ⟨-, hRn, -, hRnoeth, -⟩ := hB.pt hR

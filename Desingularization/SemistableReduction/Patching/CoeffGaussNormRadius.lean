@@ -6,7 +6,7 @@ variable {c : ℕ → ℝ}
 
 theorem bddAbove_range_mul_pow (hc : ∀ n, 0 ≤ c n ∧ c n ≤ 1) {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1) :
     BddAbove (Set.range fun n => c n * r ^ n) :=
-  ⟨1, by rintro _ ⟨n, rfl⟩; exact mul_le_one₀ (hc n).2 (pow_nonneg h0 n) (pow_le_one₀ h0 h1)⟩
+  ⟨1, by rintro _ ⟨n, rfl⟩; exact (mul_le_of_le_one_left (pow_nonneg h0 n) (hc n).2).trans (pow_le_one₀ h0 h1)⟩
 
 theorem mul_pow_le_coeffGaussNorm (hc : ∀ n, 0 ≤ c n ∧ c n ≤ 1) {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1) (n : ℕ) :
     c n * r ^ n ≤ coeffGaussNorm c r := le_ciSup (bddAbove_range_mul_pow hc h0 h1) n

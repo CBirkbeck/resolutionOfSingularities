@@ -28,7 +28,7 @@ private theorem exists_mul_mem_of_mem_localizationAt {A : Subalgebra k K} {p : I
         have e : ((s * t : A) : K) * (a + b) = (t : K) * ((s : K) * a) + (s : K) * ((t : K) * b) := by
           push_cast; ring
         rw [e]; exact A.add_mem (A.mul_mem t.2 ha) (A.mul_mem s.2 hb)
-      algebraMap_mem' := fun r => ⟨1, h1, by simpa using A.algebraMap_mem r⟩ }
+      algebraMap_mem' := fun r => ⟨1, h1, by simp⟩ }
   have hle : _root_.Desingularization.LogRegularModels.localizationAt A p ≤ B' := by
     unfold _root_.Desingularization.LogRegularModels.localizationAt
     refine Algebra.adjoin_le ?_
@@ -72,6 +72,7 @@ theorem mem_stalkSubalgebra_of_isIntegral (hV : _root_.Desingularization.LogRegu
   have key : (t : K) * z * (t : K)⁻¹ ∈ _root_.Desingularization.LogRegularModels.localizationAt A p := Subalgebra.mul_mem _ (hAB htz) (hinv t ht)
   rwa [mul_comm (t : K) z, mul_assoc, mul_inv_cancel₀ (hne t ht), mul_one] at key
 
+omit [IsIntegral S] in
 theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x ∈ U := by
   obtain ⟨W, hW, hxW, -⟩ := exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : S.Opens) from trivial)
   exact ⟨W, hW, hxW⟩

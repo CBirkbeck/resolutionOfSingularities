@@ -140,11 +140,11 @@ theorem fg_of_isAdicComplete [IsAdicComplete (Ideal.span {x}) S] (hN : IsNoether
       induction hz using Submodule.span_induction with
       | mem z hz =>
         refine ⟨fun i => if i = ⟨k', ⟨z, hz⟩⟩ then 1 else 0, fun i hi => ?_, ?_⟩
-        · dsimp only; rw [if_neg]; rintro rfl; exact hi rfl
+        · dsimp only; rw [ite_eq_right]; rintro rfl; exact hi rfl
         · dsimp only
           rw [Finset.sum_eq_single (⟨k', ⟨z, hz⟩⟩ : ι)]
-          · rw [if_pos rfl, one_mul, hπaa]
-          · intro b _ hb; rw [if_neg hb, zero_mul]
+          · rw [ite_eq_left rfl, one_mul, hπaa]
+          · intro b _ hb; rw [ite_eq_right hb, zero_mul]
           · intro h; exact absurd (Finset.mem_univ _) h
       | zero => exact ⟨0, fun _ _ => rfl, by simp⟩
       | add z z' _ _ h h' =>

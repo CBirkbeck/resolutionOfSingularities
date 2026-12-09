@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem localHypotheses_of_isDominatedAt_near (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFL : BallAppending.FamilyProperties k) (hFC : BallAppending.FamilyHypotheses k) (hC : BallAppending.OrderCalculus k) (hG : GaussPointsOfCubes k)
     (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (hGaussPointSeparation : GlobalPresentations.GaussPointSeparation k) (Y : CubeSystem k) (i : ℕ) (w : (Y.A ∅).Point)
     (Ξ : IdealSheaf k (Y.A (CubeVariables.cubeVariables i)).K) (J₀ : IdealSheaf k (Y.A ∅).K) (Q : Set (↥(CubeVariables.cubeVariables i) → ℝ))
@@ -70,10 +71,12 @@ theorem variableExponent_eq_one_of_mem_cubeVariables (i : ℕ) (x : CubeVariable
   obtain ⟨l, rfl⟩ := exists_eq_inl_of_mem_cubeVariables i x hx
   rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem inclusion_comp_inclusion (Y : CubeSystem k) {R S T : Finset CubeVariables.Variable} (h : R ⊆ S) (h' : S ⊆ T) (h'' : R ⊆ T) :
     (Y.i h').comp (Y.i h) = Y.i h'' :=
   AlgHom.ext fun f => Y.i_i h h' f
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeSquare_cubeVariables_extraVars (Y : CubeSystem k) (i : ℕ) {υ : Type} [Fintype υ] (N : υ → ℕ) (hN : ∀ a, 0 < N a) :
     CubeSquare (Y.A ∅) (Y.A (CubeVariables.cubeVariables i)) (Y.A (extraVars N)) (Y.A (CubeVariables.cubeVariables i ∪ extraVars N)) (Y.i (Finset.empty_subset _))
       (fun b : ↥(CubeVariables.cubeVariables i) => Y.μ b.1 b.2) (Y.i (Finset.empty_subset _)) (fun a => Y.μ (extraVar N a) (extraVar_mem_extraVars N a)) N

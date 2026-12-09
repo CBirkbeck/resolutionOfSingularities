@@ -45,8 +45,8 @@ theorem toMonoidWithZeroHom_apply (x : K) : toMonoidWithZeroHom w h x = w.v x :=
 def unitBall : Subalgebra k K where
   carrier := {x | w.v x ≤ 1}
   mul_mem' := fun {a b} ha hb => by
-    simp only [Set.mem_setOf_eq] at *
-    rw [toFun_mul w h]; exact mul_le_one₀ ha (w.nonneg b) hb
+    simp only [Set.mem_ofPred_eq] at *
+    rw [toFun_mul w h]; exact (mul_le_of_le_one_left (w.nonneg b) ha).trans hb
   add_mem' := fun ha hb => (toFun_add_le_max w h _ _).trans (max_le ha hb)
   algebraMap_mem' := fun c => w.triv c
 
@@ -55,7 +55,7 @@ theorem mem_unitBall {x : K} : x ∈ unitBall w h ↔ w.v x ≤ 1 := Iff.rfl
 theorem toFun_le_one_of_isIntegral {A : Subalgebra k K} (hA : ∀ a ∈ A, w.v a ≤ 1) {x : K} (hx : IsIntegral A x) :
     w.v x ≤ 1 := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   obtain ⟨p, hpm, hp⟩ := hx
   set n := p.natDegree
   have hn : 0 < n := by

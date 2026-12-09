@@ -53,11 +53,11 @@ theorem preservesResidueOrthonormality_of_orthonormalXZeroEqOne (h : Desingulari
 variable (k : Type u) [Field k]
 
 def RelationConclusionAtWholeLevels : Prop :=
-  Desingularization.LogResolution.DeckTransformations.ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ _ _ j _} s _ Y => j = s →
+  Desingularization.LogResolution.DeckTransformations.ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ j _} _ s _ Y => j = s →
     ∀ (F : Desingularization.LogResolution.DeckTransformations.OrthonormalFlagFrame Y.T.toUltrametricSetting) (Δ : Desingularization.LogResolution.DeckTransformations.FrobeniusFiniteFrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → RelationConclusion p Δ.Fr
 
 def ExistsSmallFrameCoordsAtWholeLevels : Prop :=
-  Desingularization.LogResolution.DeckTransformations.ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ _ _ j _} s _ Y => j = s →
+  Desingularization.LogResolution.DeckTransformations.ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ j _} _ s _ Y => j = s →
     ∀ (F : Desingularization.LogResolution.DeckTransformations.OrthonormalFlagFrame Y.T.toUltrametricSetting) (Δ : Desingularization.LogResolution.DeckTransformations.FrobeniusFiniteFrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall →
       ∃ ze : Fin Δ.Fr.e'' → Fin Δ.Fr.m → Y.T.K',
         (∀ b l, ‖ze b l‖ ≤ Δ.Fr.ρ) ∧

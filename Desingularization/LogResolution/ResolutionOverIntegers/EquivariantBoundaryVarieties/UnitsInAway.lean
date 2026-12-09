@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_le {B R : Subalgebra k K} (h : B ≤ R) (T : Set K) : spanIn B T ⊆ spanIn R T := by
   intro x hx
   unfold spanIn at *
@@ -18,12 +19,15 @@ theorem spanIn_subset_spanIn_of_le {B R : Subalgebra k K} (h : B ≤ R) (T : Set
     rw [e]
     exact Submodule.smul_mem _ _ hy
 
-theorem le_away (A : Subalgebra k K) (f : K) : A ≤ away A f := fun x hx =>
+omit [FaithfulSMul k K] in
+theorem le_away (A : Subalgebra k K) (f : K) : A ≤ away A f := fun _ hx =>
   Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem inv_mem_away (A : Subalgebra k K) (f : K) : f⁻¹ ∈ away A f :=
   Algebra.subset_adjoin (Or.inr rfl)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_isUnitIn_mul_left {R : Subalgebra k K} {x y : K} (hx : x ∈ R) (hy : y ∈ R) (h : IsUnitIn R (x * y)) : IsUnitIn R x := by
   obtain ⟨-, h0, hi⟩ := h
   have hx0 : x ≠ 0 := left_ne_zero_of_mul h0
@@ -33,9 +37,11 @@ theorem isUnitIn_of_isUnitIn_mul_left {R : Subalgebra k K} {x y : K} (hx : x ∈
   rw [this]
   exact R.mul_mem hy hi
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x * y) :=
   ⟨R.mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact R.mul_mem hx.2.2 hy.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 :=
   ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩
 
@@ -104,8 +110,8 @@ theorem exists_away_forall_eq_spanIn_singleton (hB : ChartAxioms k) {π : IdealS
   refine ⟨f, hfB, hfu, fun R' hR' => ?_⟩
   have h0 := hf R' hR' 0 (by simp)
   have h1 := hf R' hR' 1 (by simp)
-  simp only [if_true] at h0
-  simp only [one_ne_zero, if_false] at h1
+  simp only [ite_true] at h0
+  simp only [one_ne_zero, ite_false] at h1
   have hR'B : R' ∈ spec B := by
     rw [(hB.away_chart hBc hfB hfu.2.1).2] at hR'
     exact hR'.1

@@ -66,6 +66,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Field K'] [Algebra k K] [Algebra K K'] [Algebra k K']
   [IsScalarTower k K K']
 
+omit [IsScalarTower k K K'] in
 theorem algebraMap_mem_spanIn_image {R : Subalgebra k K} {R' : Subalgebra k K'} (hle : ∀ a ∈ R, algebraMap K K' a ∈ R') {S : Set K}
     {x : K} (hx : x ∈ spanIn R S) : algebraMap K K' x ∈ spanIn R' (algebraMap K K' '' S) := by
   have hx' : x ∈ Submodule.span R S := hx

@@ -84,13 +84,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨jτ, hT, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsUniqueTeichmullerLift (p := p) (O := O) D0.n D0.S D0.C σ0
   have htp : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.IsTiltPoint Vp D0.C σ0 := hσ0.2.1
   obtain ⟨hLτ, hdτ⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.teichmullerLiftIsChartLift Vp D0.n D0.S D0.C σ0 jτ htp hT
-  obtain ⟨hsc1, hd1⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.correspondenceIffNearTeichmullerLift Vp D0.n D0.S hAC D0.C j0 jτ τ₀ σ0 hL0 hd0 htp hT).1 hc0'
+  obtain ⟨hsc1, hd1⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.correspondenceIffNearTeichmullerLift Vp D0.n D0.S hAC D0.C j0 jτ τ₀ σ0 hL0 hd0 htp hT).1 hc0'
   have hlt : Vp.v (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt D0.C σ0) < 1 := htp.2
   have hdV' : chartDistance Vp D0.C j0 j0' ≤ Vp.v (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt D0.C σ0) := by exact_mod_cast (hdV.trans_eq hr)
-  have htri := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceDistanceOfSameCenter.chartDistance_le_max Vp (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.distIsSymmetricUltrametric Vp D0.n D0.S) hAC hLτ hL0 hL0' hdτ hd0 hsc1 hsc
+  have htri := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceDistanceOfSameCenter.chartDistance_le_max Vp (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.distIsSymmetricUltrametric Vp D0.n D0.S) hAC hLτ hL0 hL0' hdτ hd0 hsc1 hsc
     (hd1.trans_lt hlt) (hdV'.trans_lt hlt)
   have hcQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.Corresponds Vp D0.C j0' σ0 :=
-    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.correspondenceIffNearTeichmullerLift Vp D0.n D0.S hAC D0.C j0' jτ τ₀' σ0 hL0' hd0' htp hT).2
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.correspondenceIffNearTeichmullerLift Vp D0.n D0.S hAC D0.C j0' jτ τ₀' σ0 hL0' hd0' htp hT).2
       ⟨Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceDistanceOfSameCenter.isNear_trans Vp hd0 hd0' hsc1 hsc, htri.trans (max_le hd1 hdV')⟩
   have hQU0 : D0.Corresponds Vp Q τ := ⟨j0', σ0, hj0', hσ0, hcQ⟩
   obtain ⟨kQ, hkQ⟩ := (ProductChartLift.exists_isChartLift_iff_exists_isChartForm yy.tiltData _ hDC D0 hD0 Q τ hQU0).2 ⟨σ, hσ⟩

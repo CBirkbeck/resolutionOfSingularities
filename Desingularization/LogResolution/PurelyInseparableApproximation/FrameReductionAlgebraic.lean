@@ -43,7 +43,7 @@ theorem isAlgebraic_frameReductionAdjoin (hR : ResIsMultiplicativeIsometric T) (
   have hbasis : IsTranscendenceBasis (Desingularization.NonarchimedeanAnalysis.NormResidueField P) yb := by
     refine hind.isTranscendenceBasis_of_lift_trdeg_le_of_finite ?_
     rw [MvPolynomial.trdeg_of_isDomain]; simp
-  haveI halgP := hbasis.isAlgebraic
+  have halgP := hbasis.isAlgebraic
   set ι := residueFieldMap (E.i : P →+* E.Q) E.iso
   set Mp : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P) →+* MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E.Q) := MvPolynomial.map ι
   have hMp : Function.Injective Mp := MvPolynomial.map_injective _ ι.injective

@@ -25,10 +25,12 @@ variable {V : PerfectCompleteValuation p O} {mt : ℕ} {tB : Fin mt → k}
 variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eB : ℕ} {sB : Fin eB → k} {φB : k →+* k}
 variable {F₀ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.InvertibleBoundaryVariety k K 0 p tB} {N : ℕ} {l : ℕ} {X' : FrameOverBase F₀.toEquivariantBoundaryVariety l K'}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormGaussPoint.bddAbove_untiltIdealNorm_isMove_of_liesOver {J : IdealSheaf k K'} (hJ : IsCoherentIdeal X'.F.X J) (w : LocalSeminorm k K') :
     BddAbove {t | ∃ P Q : UntiltPoint V k K' tB, P.LiesOver w ∧ IsMove (some N) X' P Q false ∧ t = untiltIdealNorm X'.F.X J Q} :=
   ⟨1, by rintro t ⟨-, Q, -, -, rfl⟩; exact ClosedOpenMoves.untiltIdealNorm_le_one X'.F.var hJ Q⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormGaussPoint.bddAbove_untiltIdealNorm_isMove {J : IdealSheaf k K'} (hJ : IsCoherentIdeal X'.F.X J) (P : UntiltPoint V k K' tB) (s : Bool) :
     BddAbove {t | ∃ Q : UntiltPoint V k K' tB, IsMove (some N) X' P Q s ∧ t = untiltIdealNorm X'.F.X J Q} :=
   ⟨1, by rintro t ⟨Q, -, rfl⟩; exact ClosedOpenMoves.untiltIdealNorm_le_one X'.F.var hJ Q⟩
@@ -77,7 +79,7 @@ end
 
 variable (k : Type u) [CommRing k]
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormGaussPoint.idealNormLeSupNorm_of_openMoveRefl [IsLocalRing k] (hP : ValuativePointProperties k) (hT : ∀ (mt : ℕ) (t : Fin mt → k), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointHasSeminorm k t) (hRefl : GaussPoint.OpenMoveRefl k) : StableBump.IdealNormLeSupNorm k := by
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormGaussPoint.idealNormLeSupNorm_of_openMoveRefl [IsLocalRing k] (hP : ValuativePointProperties k) (_ : ∀ (mt : ℕ) (t : Fin mt → k), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointHasSeminorm k t) (hRefl : GaussPoint.OpenMoveRefl k) : StableBump.IdealNormLeSupNorm k := by
   intro K K' _ _ _ _ _ _ _ _ p _ O _ _ _ V κ _ _ red eB mt sB tB φB hWB hAC hCy F₀ N X' hb hbig J hJ w hw
   exact StableExtension.idealNorm_le_supClosedMoves hP hRefl hWB hAC hCy hb hbig hJ.1 hw
 

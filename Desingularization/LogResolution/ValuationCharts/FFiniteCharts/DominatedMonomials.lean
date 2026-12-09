@@ -4,7 +4,7 @@ open scoped NNReal
 
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.CoordinateDivisibility
+namespace Desingularization.LogResolution.LocalUniformizationCharts.CoordinateDivisibility
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -100,11 +100,11 @@ theorem isMultipleOfFullMonomial_of_isDominatedBy (hC : CoordIdealIsPrime k Ω w
 theorem isAdaptedMonomial_of_isDominatedBy (hC : CoordIdealIsPrime k Ω w) (hLE : C.IsDominatedBy C') {ψ : Ω} (h : C.IsAdaptedMonomial ψ) : C'.IsAdaptedMonomial ψ :=
   ⟨hLE.isMonomial h.1, fun h1 => hLE.centerRing_le (h.2.1 h1), fun h1 => isMultipleOfFullMonomial_of_isDominatedBy hC hLE (h.2.2 h1)⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.CoordinateDivisibility
+end Desingularization.LogResolution.LocalUniformizationCharts.CoordinateDivisibility
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.CoordinateDivisibility
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.CoordinateDivisibility
 
 theorem monomialProperties_of_coordIdealIsPrime {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
     (hC : CoordIdealIsPrime k Ω w) : MonomialProperties k Ω w := by
@@ -112,4 +112,4 @@ theorem monomialProperties_of_coordIdealIsPrime {k Ω : Type u} [Field k] [Field
   exact ⟨fun a h i => exponent_nonneg_of_prod_mem C hC a h i, fun f hf g hg h => isMonomial_of_mul C hC hf hg h,
     fun b hb h => exists_prod_monomialCoords_pow_div_mem C hC hb h, fun C' hLE => ⟨fun ψ => isMultipleOfFullMonomial_of_isDominatedBy hC hLE, fun ψ => isAdaptedMonomial_of_isDominatedBy hC hLE⟩⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

@@ -24,6 +24,7 @@ variable {σ : Type} {H : Type u} [NormedCommRing H] [IsUltrametricDist H]
 noncomputable def evalTerm (a : σ → H) (f : MvPowerSeries σ H) (I : σ →₀ ℕ) : H :=
   MvPowerSeries.coeff I f * I.prod fun m e => a m ^ e
 
+omit [IsUltrametricDist H] in
 lemma evalTsum_eq_tsum (a : σ → H) (f : MvPowerSeries σ H) : evalTsum a f = ∑' I, evalTerm a f I := rfl
 
 end
@@ -66,11 +67,13 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 def MemWeightedSpace (R ε : ℝ) (f : MvPowerSeries (Fin m ⊕ Fin M1) E) : Prop :=
   ∀ δ : ℝ, 0 < δ → {I | δ ≤ ‖coeff I f‖ * weight R ε I}.Finite
 
+omit [IsUltrametricDist E] in
 lemma memWeightedTate_iff_memWeightedSpace (R ε : ℝ) (f : MvPowerSeries (Fin m ⊕ Fin M1) E) : MemWeightedTate R ε f ↔ MemWeightedSpace R ε f := by
   unfold MemWeightedTate MemWeightedSpace weight degreeX degreeY
   simp only [mul_assoc]
   exact Iff.rfl
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedSpace.exists_bound {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) {f : MvPowerSeries (Fin m ⊕ Fin M1) E}
     (hf : MemWeightedSpace R ε f) : ∃ B : ℝ, 0 < B ∧ ∀ I, ‖coeff I f‖ * weight R ε I ≤ B := by
   classical
@@ -130,6 +133,7 @@ lemma MemWeightedSpace.mul {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) {f g : M
   · show δ / Bf ≤ b
     rw [div_le_iff₀ hBf]; linarith
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedSpace.of_finite {R ε : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (h : {I | coeff I f ≠ 0}.Finite) :
     MemWeightedSpace R ε f := by
   intro δ hδ
@@ -139,23 +143,27 @@ lemma MemWeightedSpace.of_finite {R ε : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin 
   rw [show coeff I f = 0 from h0, norm_zero, zero_mul] at hI'
   linarith
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedSpace.zero {R ε : ℝ} : MemWeightedSpace R ε (0 : MvPowerSeries (Fin m ⊕ Fin M1) E) :=
   MemWeightedSpace.of_finite (by simp)
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedSpace.const {R ε : ℝ} (c : E) : MemWeightedSpace R ε (MvPowerSeries.C c : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine MemWeightedSpace.of_finite ((Set.finite_singleton 0).subset fun I hI => ?_)
   by_contra h
-  exact hI (by rw [MvPowerSeries.coeff_C]; exact if_neg h)
+  exact hI (by rw [MvPowerSeries.coeff_C]; exact ite_eq_right h)
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedSpace.one {R ε : ℝ} : MemWeightedSpace R ε (1 : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   simpa using (MemWeightedSpace.const (R := R) (ε := ε) (m := m) (M1 := M1) (1 : E))
 
+omit [IsUltrametricDist E] in
 lemma MemWeightedSpace.monomial_X {R ε : ℝ} (i : Fin m ⊕ Fin M1) : MemWeightedSpace R ε (MvPowerSeries.X i : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine MemWeightedSpace.of_finite ((Set.finite_singleton (Finsupp.single i 1)).subset fun I hI => ?_)
   by_contra h
-  exact hI (by rw [MvPowerSeries.coeff_X]; exact if_neg h)
+  exact hI (by rw [MvPowerSeries.coeff_X]; exact ite_eq_right h)
 
 lemma MemWeightedSpace.sum {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) {ι : Type*} (s : Finset ι)
     (f : ι → MvPowerSeries (Fin m ⊕ Fin M1) E) (h : ∀ i ∈ s, MemWeightedSpace R ε (f i)) : MemWeightedSpace R ε (∑ i ∈ s, f i) := by
@@ -178,7 +186,7 @@ noncomputable def restrictX (I : Fin m ⊕ Fin M1 →₀ ℕ) : Fin m →₀ ℕ
 lemma inlExponent_apply_inl (J : Fin m →₀ ℕ) (l : Fin m) : inlExponent (M1 := M1) J (Sum.inl l) = J l :=
   Finsupp.mapDomain_apply_of_injective Sum.inl_injective _ _
 lemma inlExponent_apply_inr (J : Fin m →₀ ℕ) (r : Fin M1) : inlExponent (M1 := M1) J (Sum.inr r) = 0 :=
-  Finsupp.mapDomain_notin_range _ _ (by simp)
+  Finsupp.mapDomain_of_notMem_range _ _ (by simp)
 lemma restrictX_apply (I : Fin m ⊕ Fin M1 →₀ ℕ) (l : Fin m) : restrictX I l = I (Sum.inl l) := rfl
 lemma restrictX_inlExponent (J : Fin m →₀ ℕ) : restrictX (inlExponent (M1 := M1) J) = J := by
   ext l; rw [restrictX_apply, inlExponent_apply_inl]
@@ -215,7 +223,7 @@ lemma setYZero_one : setYZero (1 : MvPowerSeries (Fin m ⊕ Fin M1) E) = 1 := by
   by_cases hJ : J = 0
   · subst hJ; simp [inlExponent]
   · have : inlExponent (M1 := M1) J ≠ 0 := fun h => hJ (inlExponent_injective (h.trans (by simp [inlExponent])))
-    rw [if_neg hJ, if_neg this]
+    rw [ite_eq_right hJ, ite_eq_right this]
 
 lemma setYZero_X_inl (l : Fin m) : setYZero (X (Sum.inl l) : MvPowerSeries (Fin m ⊕ Fin M1) E) = X l := by
   classical
@@ -223,9 +231,9 @@ lemma setYZero_X_inl (l : Fin m) : setYZero (X (Sum.inl l) : MvPowerSeries (Fin 
   rw [coeff_setYZero, MvPowerSeries.coeff_X, MvPowerSeries.coeff_X]
   have hs : inlExponent (M1 := M1) (Finsupp.single l 1) = Finsupp.single (Sum.inl l) 1 := Finsupp.mapDomain_single
   by_cases hJ : J = Finsupp.single l 1
-  · subst hJ; rw [if_pos hs, if_pos rfl]
+  · subst hJ; rw [ite_eq_left hs, ite_eq_left rfl]
   · have : inlExponent (M1 := M1) J ≠ Finsupp.single (Sum.inl l) 1 := fun h => hJ (inlExponent_injective (h.trans hs.symm))
-    rw [if_neg hJ, if_neg this]
+    rw [ite_eq_right hJ, ite_eq_right this]
 
 lemma setYZero_mul (f g : MvPowerSeries (Fin m ⊕ Fin M1) E) : setYZero (f * g) = setYZero f * setYZero g := by
   classical
@@ -263,6 +271,7 @@ variable {m M1 : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E]
 lemma one_le_weight_inlExponent {R ε : ℝ} (h1R : 1 ≤ R) (J : Fin m →₀ ℕ) : 1 ≤ weight R ε (inlExponent (M1 := M1) J) := by
   unfold weight; rw [degreeY_inlExponent, pow_zero, mul_one]; exact one_le_pow₀ h1R
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_setYZero_of_memWeightedSpace {R ε : ℝ} (h1R : 1 ≤ R) {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : MemWeightedSpace R ε f) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (setYZero f) := by
   intro δ hδ
@@ -272,13 +281,14 @@ lemma isRestricted_setYZero_of_memWeightedSpace {R ε : ℝ} (h1R : 1 ≤ R) {f 
   rw [coeff_setYZero] at hJ'
   exact hJ'.trans (le_mul_of_one_le_right (norm_nonneg _) (one_le_weight_inlExponent h1R J))
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_one {σ : Type} : Desingularization.NonarchimedeanAnalysis.IsRestricted (1 : MvPowerSeries σ E) := by
   classical
   intro δ hδ
   refine (Set.finite_singleton 0).subset fun J hJ => ?_
   have hJ' : δ ≤ ‖coeff J (1 : MvPowerSeries σ E)‖ := hJ
   by_contra h
-  rw [MvPowerSeries.coeff_one, if_neg (by simpa using h), norm_zero] at hJ'
+  rw [MvPowerSeries.coeff_one, ite_eq_right (by simpa using h), norm_zero] at hJ'
   linarith
 
 end
@@ -286,6 +296,7 @@ end
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma memWeightedSpace_frameCoordXY {m M1 : ℕ} {R ε : ℝ} (l : Fin m) : MemWeightedSpace R ε (frameCoordXY (E := E) (M1 := M1) l) := by
   unfold frameCoordXY; split_ifs
   · exact MemWeightedSpace.one

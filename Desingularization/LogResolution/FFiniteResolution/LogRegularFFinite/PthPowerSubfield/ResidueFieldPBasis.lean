@@ -17,6 +17,7 @@ variable (p : ℕ) [hp : Fact p.Prime] [CharP K' p] (hb : LocalizationAxioms k) 
     ∃ e ∈ Algebra.adjoin k (i '' (R₀ : Set K) ∪ {ν}), Desingularization.LogRegularModels.IsUnitIn S e ∧ f * e - n ∈ Desingularization.LogRegularModels.nonUnits S)
   (hW : IsResidueFieldPBasis p R₀ W)
 
+omit [CharP K' p] in
 theorem pow_mem_nonUnits (hb' : LocalizationAxioms k) {S' : Subalgebra k K'} (hl : IsLocalSubring S') {x : K'} (hx : x ∈ Desingularization.LogRegularModels.nonUnits S') :
     x ^ p ∈ Desingularization.LogRegularModels.nonUnits S' := by
   have hp1 : p - 1 + 1 = p := Nat.sub_add_cancel hp.out.pos
@@ -174,10 +175,10 @@ theorem card_eq_of_isResidueFieldPBasis (p : ℕ) [hp : Fact p.Prime] [CharP k p
     (hR : IsPoint R) {d d' : ℕ} (W : Fin d → K) (W' : Fin d' → K) (hW : IsResidueFieldPBasis p R W)
     (hW' : IsResidueFieldPBasis p R W') : d = d' := by
   obtain ⟨A, hA, hRA⟩ := hR
-  haveI : IsLocalRing R := hb.loc_iff.1 (hb.spec_iff.1 hRA).1
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
-  haveI : CharP (ResidueField R) p :=
+  have : IsLocalRing R := hb.loc_iff.1 (hb.spec_iff.1 hRA).1
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
+  have : CharP (ResidueField R) p :=
     charP_of_injective_algebraMap (algebraMap k (ResidueField R)).injective p
   have hFR := RegularPointGood.isFrobeniusFinite_of_isPoint p R ⟨A, hA, hRA⟩
   have hFk := RegularPointGood.isFrobeniusFinite_residueField p R hFR
@@ -205,8 +206,8 @@ theorem isPoint_top_of_isAffineChart (A : Subalgebra k K) (hA : Desingularizatio
 theorem isFrobeniusFinite_of_isAffineChart (p : ℕ) [hp : Fact p.Prime] [CharP k p] [Desingularization.LogResolution.FrobeniusFinite k] (A : Subalgebra k K)
     (hA : Desingularization.LogRegularModels.IsAffineChart A) : haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
     Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsFrobeniusFinite p K := by
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP (⊤ : Subalgebra k K) p :=
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP (⊤ : Subalgebra k K) p :=
     charP_of_injective_algebraMap (algebraMap k (⊤ : Subalgebra k K)).injective p
   exact isFrobeniusFinite_of_ringEquiv p (Subalgebra.topEquiv (R := k) (A := K)).toRingEquiv
     (RegularPointGood.isFrobeniusFinite_of_isPoint p ⊤ (isPoint_top_of_isAffineChart A hA))
@@ -214,7 +215,7 @@ theorem isFrobeniusFinite_of_isAffineChart (p : ℕ) [hp : Fact p.Prime] [CharP 
 theorem transcendental_of_transcendental_fieldRange (i : K →ₐ[k] K') (μ : K') (ht : Transcendental i.fieldRange μ) :
     letI : Algebra K K' := i.toRingHom.toAlgebra
     Transcendental K μ := by
-  letI : Algebra K K' := i.toRingHom.toAlgebra
+  let : Algebra K K' := i.toRingHom.toAlgebra
   rintro ⟨P, hP0, hP⟩
   apply ht
   let f : K →+* i.fieldRange := (i : K →+* K').codRestrict i.fieldRange.toSubfield (fun x => ⟨x, rfl⟩)
@@ -227,8 +228,8 @@ theorem transcendental_of_transcendental_fieldRange (i : K →ₐ[k] K') (μ : K
 theorem adjoin_singleton_eq_top (i : K →ₐ[k] K') (μ : K') (htop : IntermediateField.adjoin k (Set.range i ∪ {μ}) = ⊤) :
     letI : Algebra K K' := i.toRingHom.toAlgebra
     IntermediateField.adjoin K ({μ} : Set K') = ⊤ := by
-  letI : Algebra K K' := i.toRingHom.toAlgebra
-  haveI : IsScalarTower k K K' := IsScalarTower.of_algebraMap_eq fun c => (i.commutes c).symm
+  let : Algebra K K' := i.toRingHom.toAlgebra
+  have : IsScalarTower k K K' := IsScalarTower.of_algebraMap_eq fun c => (i.commutes c).symm
   rw [eq_top_iff]
   intro x _
   have hx : x ∈ IntermediateField.adjoin k (Set.range i ∪ {μ}) := by rw [htop]; trivial
@@ -244,15 +245,15 @@ theorem hasPDegree_of_hasPDegree_succ_of_transcendental (p : ℕ) [hp : Fact p.P
     (ht : Transcendental i.fieldRange μ) (htop : IntermediateField.adjoin k (Set.range i ∪ {μ}) = ⊤)
     (A : Subalgebra k K) (hA : Desingularization.LogRegularModels.IsAffineChart A) (n : ℕ) (h : HasPDegree (ringExpChar K') K' (n + 1)) :
     HasPDegree (ringExpChar K) K n := by
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP K' p := charP_of_injective_algebraMap (algebraMap k K').injective p
-  letI : Algebra K K' := i.toRingHom.toAlgebra
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K' p := charP_of_injective_algebraMap (algebraMap k K').injective p
+  let : Algebra K K' := i.toRingHom.toAlgebra
   rw [ringExpChar.eq K p]
   rw [ringExpChar.eq K' p] at h
   obtain ⟨m, hm⟩ := (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.hasUniquePDegreeOfFrobeniusFinite p K (isFrobeniusFinite_of_isAffineChart p A hA)).1
   have h1 := Desingularization.LogResolution.PBasisDegree.PDegree.hasPDegree_adjoin_transcendental p μ (transcendental_of_transcendental_fieldRange i μ ht) m hm
   have htop' := adjoin_singleton_eq_top i μ htop
-  haveI : CharP (IntermediateField.adjoin K ({μ} : Set K')) p :=
+  have : CharP (IntermediateField.adjoin K ({μ} : Set K')) p :=
     charP_of_injective_algebraMap (algebraMap K (IntermediateField.adjoin K ({μ} : Set K'))).injective p
   obtain ⟨t, ht1⟩ := h1
   let e : IntermediateField.adjoin K ({μ} : Set K') ≃+* K' :=

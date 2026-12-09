@@ -28,9 +28,10 @@ noncomputable def expansion (h : L) : MvPowerSeries (Fin m) P :=
 
 variable {hv Ψ}
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_expansion_and_subst_eq (hex : ∀ h, ∃ f : MvPowerSeries (Fin m) P, Desingularization.NonarchimedeanAnalysis.IsRestricted f ∧ subst hv f = Ψ h) (h : L) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (expansion hv Ψ h) ∧ subst hv (expansion hv Ψ h) = Ψ h := by
-  rw [expansion, dif_pos (hex h)]
+  rw [expansion, dite_eq_left (hex h)]
   exact (hex h).choose_spec
 
 lemma expansion_eq (hs : IsIntegralVanishingAtZero hv) (hc : ReductionsAlgIndependent hv)
@@ -38,6 +39,7 @@ lemma expansion_eq (hs : IsIntegralVanishingAtZero hv) (hc : ReductionsAlgIndepe
     {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (e : subst hv f = Ψ h) : expansion hv Ψ h = f :=
   eq_of_subst_eq hs hc (isRestricted_expansion_and_subst_eq hex h).1 hf (by rw [(isRestricted_expansion_and_subst_eq hex h).2, e])
 
+omit [IsUltrametricDist P] in
 lemma subst_C (hs : IsIntegralVanishingAtZero hv) (a : P) : subst hv (C a : MvPowerSeries (Fin m) P) = C a := by
   rw [hs.subst_eq_comp, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C]
 

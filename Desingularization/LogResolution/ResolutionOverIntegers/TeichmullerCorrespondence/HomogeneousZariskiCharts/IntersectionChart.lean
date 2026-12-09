@@ -9,6 +9,7 @@ variable {Λ K₁ K₂ : Type u} [CommRing Λ] [Field K₁] [Field K₂] [Algebr
   {A₁ : Subalgebra Λ K₁} {π : IdealSheaf Λ K₁} {E : Fin r → Subalgebra Λ K₁} {α : Fin r → ℕ} {B : Fin N → Subalgebra Λ K₁}
   {x : Fin N → Fin r → K₁} {lam : Fin r → K₂} {f : Fin m → K₁} {c : Fin m → Fin N}
 
+omit [Algebra Λ K₂] [IsScalarTower Λ K₁ K₂] [FaithfulSMul Λ K₂] in
 theorem exists_sum_mul_pow_eq_one (hb : ChartAxioms Λ) (h : AffineCoverData G A₁ π E α B x lam f c) (M : ℕ) :
     ∃ d : Fin m → K₁, (∀ j, d j ∈ A₁) ∧ ∑ j, d j * f j ^ M = 1 := by
   have h1 : (1 : K₁) ∈ spanIn A₁ (Set.range fun j => f j ^ M) := hb.span_local.2 fun R hR => by
@@ -25,6 +26,7 @@ theorem exists_sum_mul_pow_eq_one (hb : ChartAxioms Λ) (h : AffineCoverData G A
   rw [← hd]; refine Finset.sum_congr rfl fun j _ => ?_
   rw [Subalgebra.smul_def, smul_eq_mul]
 
+omit [FaithfulSMul Λ K₂] in
 theorem exists_sum_mul_pow_eq_one_intersectionChart (hb : ChartAxioms Λ) (h : AffineCoverData G A₁ π E α B x lam f c) (M : ℕ) :
     ∃ d : Fin m → K₂, (∀ j, d j ∈ intersectionChart A₁ x lam f c) ∧ ∑ j, d j * algebraMap K₁ K₂ (f j) ^ M = 1 := by
   obtain ⟨d, hd, e⟩ := exists_sum_mul_pow_eq_one hb h M
@@ -108,8 +110,8 @@ theorem mem_intersectionChart_of_isIntegral [IsNoetherianRing Λ] (hb : ChartAxi
   intro z hz
   refine mem_intersectionChart_iff.2 fun j => (isNormalAffineChart_laurentChartAway hb hL h j).1.2.2 z ?_
   have hle : intersectionChart A₁ x lam f c ≤ laurentChartAway A₁ x lam f c j := iInf_le _ j
-  letI : Algebra (intersectionChart A₁ x lam f c) (laurentChartAway A₁ x lam f c j) := (Subalgebra.inclusion hle).toAlgebra
-  haveI : IsScalarTower (intersectionChart A₁ x lam f c) (laurentChartAway A₁ x lam f c j) K₂ :=
+  let : Algebra (intersectionChart A₁ x lam f c) (laurentChartAway A₁ x lam f c j) := (Subalgebra.inclusion hle).toAlgebra
+  have : IsScalarTower (intersectionChart A₁ x lam f c) (laurentChartAway A₁ x lam f c j) K₂ :=
     IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact hz.tower_top
 

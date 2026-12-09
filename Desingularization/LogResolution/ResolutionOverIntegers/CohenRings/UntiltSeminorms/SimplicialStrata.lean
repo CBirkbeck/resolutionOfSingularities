@@ -55,7 +55,7 @@ theorem exists_int_eq_weightedOrderSum (hL : LocalToricStructure k τ) {X V : Po
     (hτ : ∀ R ∈ X, ∀ i, algebraMap k K (τ i) ∈ π₀ R) {η : Subalgebra k K}
     (hηV : η ∈ V) (m : K) : ∃ z : ℤ, weightedOrderSum V (pullback X π₀) η (fun _ => 1) m = z := by
   have hfin := hL.fin K X π₀ V hG hτ η hηV
-  letI := hfin.fintype
+  let := hfin.fintype
   refine ⟨∑ ξ : components V (pullback X π₀) η, ord (pullback X π₀) ξ.1 m, ?_⟩
   rw [weightedOrderSum, finsum_eq_sum_of_fintype]; push_cast; simp
 
@@ -81,7 +81,7 @@ theorem ord_mul {m m' : K} (hm : m ∈ boundaryMonoid π ξ) (hm' : m' ∈ bound
   ((hL.ordF K π ξ hP hC).1 m hm m' hm').1
 
 theorem ord_one (h1 : (1 : K) ∈ boundaryMonoid π ξ) : ord π ξ 1 = 0 :=
-  ((hL.ordF K π ξ hP hC).1 1 h1 1 h1).2.2.2.2 ⟨ξ.one_mem, one_ne_zero, by simpa using ξ.one_mem⟩
+  ((hL.ordF K π ξ hP hC).1 1 h1 1 h1).2.2.2.2 ⟨ξ.one_mem, one_ne_zero, by simp⟩
 
 theorem ord_nonneg {m : K} (hm : m ∈ boundaryMonoid π ξ) : 0 ≤ ord π ξ m :=
   ((hL.ordF K π ξ hP hC).1 m hm m hm).2.2.1

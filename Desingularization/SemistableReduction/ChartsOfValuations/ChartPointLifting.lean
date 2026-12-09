@@ -7,7 +7,7 @@ universe u
 namespace Desingularization.SemistableReduction.Charts
 
 theorem chartPointLifting_of_newtonHenselSquareSystem {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hS : ChartHasMonicStandardPresentation k Ω w) (hD : DualDerivationsExistUnique k Ω w) (hM : ChartMonomialProperties k Ω w) (hP : ExistsUniquePointOfCoordinates k Ω w)
     (hH : ∀ (F : Type u) [Field F] [Algebra k F] [IsAlgClosed F] (v : Valuation F ℝ≥0),
       (∀ c : k, c ≠ 0 → v (algebraMap k F c) = 1) → Desingularization.SemistableReduction.ImmediateExtensions.NewtonHenselSquareSystem k F v) :
@@ -92,7 +92,7 @@ theorem chartPointLifting_of_newtonHenselSquareSystem {k Ω : Type u} [Field k] 
   set LR : C.CoordinateIndex → C'.CoordinateIndex → C'.R := fun i j => NR i j * cinv i with hLRdef
   have hdm : ∀ i j, d j (mK i) = (aaN i j : Ω) * (mK i : Ω) := fun i j => by
     rw [hmKdef, derivation_prod_pow_eq (d j) _ (a i) (fun l => if j = Sum.inl l then 1 else 0) (fun l => by
-      rw [hd j (.inl l) _ rfl]; split_ifs <;> simp [MonomialChart.logNormalizer, MonomialChart.coordinates])]
+      rw [hd j (.inl l) _ rfl]; split_ifs <;> simp [MonomialChart.logNormalizer])]
     congr 1
     simp only [haaNdef, Nat.cast_sum, Nat.cast_ite, Nat.cast_zero, mul_ite, mul_one, mul_zero]
   have hτum : ∀ i, τ i = uK i * mK i := fun i => Subtype.ext (by

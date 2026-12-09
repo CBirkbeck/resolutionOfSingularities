@@ -10,6 +10,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_norm_coeff_le_of_hasBoundedCoeffs {β' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hβ' : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β' m)) :
     ∃ Cb : ℝ, 0 ≤ Cb ∧ ∀ m I, ‖coeff I (β' m)‖ ≤ Cb := by
   choose C hC using hβ'
@@ -32,7 +33,7 @@ theorem artinSchreierSplitsOn_of_splitsOn_of_preservesLevels {p : ℕ} [Fact p.P
     (hxa : ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a (T.levelCoords p (l + 1) m) = evalViaTaylorShift T₀ (u m))
     (hxa₀ : ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (T.levelCoords p (l + 1) m) = evalViaTaylorShift T₀' (u m)) {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
     ArtinSchreierSplitsOn p (T.π l) (subst u (d (T.a l))) T₀ r → ArtinSchreierSplitsOn p (T.π l) (subst u (d (T.a l))) T₀' r := by
-  haveI : IsAlgClosed P := hM.ac
+  have : IsAlgClosed P := hM.ac
   have hp : 0 < p := (Fact.out : p.Prime).pos
   obtain ⟨hg, hτ, hβτ, hlev⟩ := hK
   have hg' : IsIsometric (g : P →+* P) := fun x => hg x
@@ -139,7 +140,7 @@ theorem finite_setOf_artinSchreierSplitsOn_radii {p : ℕ} [Fact p.Prime] [CharP
     obtain ⟨τ₂, hK₂, hinv⟩ := exists_preservesLevels_symm hβ hK hW
     have hτa₂ := hinv (pt e₀') (pt e₀) (hpt e₀' h').1 (hpt e₀ h).1 hτa
     ext r
-    simp only [hRs, Set.mem_setOf_eq]
+    simp only [hRs, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨r0, r1, hs⟩
       exact ⟨r0, r1, artinSchreierSplitsOn_of_splitsOn_of_preservesLevels hTL hM T hβ' hββ hJ hlam hU hline hl hG hd hvd hdv hK h h' (hpt e₀ h).1
@@ -155,7 +156,7 @@ theorem finite_setOf_artinSchreierSplitsOn_radii {p : ℕ} [Fact p.Prime] [CharP
   obtain ⟨a₀, ha₀S, g, τ, hK, hτa⟩ := hS (pt e₀) ⟨e₀, he₀, rfl⟩
   refine ⟨a₀, ha₀S, ?_⟩
   have hex : ∃ e₀' : P, ‖e₀'‖ < 1 ∧ pt e₀' = a₀ := hSL ha₀S
-  simp only [f, dif_pos hex]
+  simp only [f, dite_eq_left hex]
   obtain ⟨h1, h2⟩ := Classical.choose_spec hex
   refine (key e₀ _ he₀ h1 g τ hK ?_).symm
   rw [h2]; exact hτa

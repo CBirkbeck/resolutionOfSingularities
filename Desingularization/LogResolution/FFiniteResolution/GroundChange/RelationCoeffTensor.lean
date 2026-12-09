@@ -12,6 +12,7 @@ namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.Endpoin
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem isOrthonormalPBasis_comp_equiv {E : Type u} [NormedField E] {σ τ : Type} [Fintype σ] [DecidableEq σ] [Fintype τ]
     [DecidableEq τ] (e : τ ≃ σ) (u : σ → E) (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun s => u (e s)) := by
   have hsum : ∀ a : (σ → Fin p) → E, ∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p =
@@ -32,6 +33,7 @@ theorem isOrthonormalPBasis_comp_equiv {E : Type u} [NormedField E] {σ τ : Typ
     rw [e1, hsum] at h
     convert h.1 using 4; simp
 
+omit hp in
 theorem isAlmostOrthonormalPBasis_pow_mul_of_norm_eq_one {H : Type u} [NormedField H] [CharP H p] {σ : Type} [Fintype σ] [DecidableEq σ]
     (y c : σ → H) (hc : ∀ s, ‖c s‖ = 1) (ρ : ℝ) (h : IsAlmostOrthonormalPBasis p y ρ) :
     IsAlmostOrthonormalPBasis p (fun s => c s ^ p * y s) ρ := by
@@ -58,6 +60,7 @@ theorem isAlmostOrthonormalPBasis_pow_mul_of_norm_eq_one {H : Type u} [NormedFie
     have := h.2.2 (fun I => CI I * a I) J
     simpa [norm_mul, hNormCI] using this
 
+omit hp in
 theorem exists_pow_pow_eq_of_forall_exists_pow_eq {E : Type u} [Field E] (P : Subfield E) (hP : ∀ x ∈ P, ∃ y ∈ P, y ^ p = x) :
     ∀ k : ℕ, ∀ x ∈ P, ∃ w ∈ P, w ^ (p ^ k) = x := by
   intro k
@@ -83,7 +86,7 @@ theorem map_eq_C_of_forall_exists_pow_pow_eq {E : Type u} [Field E] [CharP E p] 
     have hg0 : constantCoeff g = 0 := by rw [hg, map_sub, htay0, constantCoeff_C, sub_self]
     have e : tay (w ^ p ^ k) = C (w ^ p ^ k) + g ^ p ^ k := by
       rw [map_pow, show tay w = C w + g by rw [hg]; ring, add_pow_char_pow, map_pow]
-    rw [e, map_add, coeff_C, if_neg hI, zero_add]
+    rw [e, map_add, coeff_C, ite_eq_right hI, zero_add]
     apply coeff_of_lt_order
     refine lt_of_lt_of_le ?_ (le_order_pow_of_constantCoeff_eq_zero (p ^ k) hg0)
     exact_mod_cast hk
@@ -98,6 +101,7 @@ variable {p : ℕ} [hp : Fact p.Prime]
 section
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {n : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem norm_finsuppProd_pow_eq_one (w : Fin n → Ω) (hw : ∀ s, ‖w s‖ = 1) (I : Fin n →₀ ℕ) :
     ‖I.prod fun s k => w s ^ k‖ = 1 := by
   simp [Finsupp.prod, norm_prod, norm_pow, hw]
@@ -177,6 +181,7 @@ def FrameDistWindowBound {E κ : Type u} [NormedField E] [IsUltrametricDist E] [
     IsFrameDistLE (F.M.map T₁) (F.M.map T₂) (Real.exp t₀) →
     IsFrameDistLE (F.M.map T₁) (F.M.map T₂) (Real.exp (C₀ * μ))
 
+omit hp in
 theorem windowEstimateWithoutPerfectAgreement_zero_iff {E κ : Type u} [NormedField E] [IsUltrametricDist E] [Field κ] (F : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.FrobeniusFiniteFrame p E κ) :
     F.WindowEstimateWithoutPerfectAgreement 0 ↔ ∃ C₀ t₀ : ℝ, 0 < C₀ ∧ 0 < t₀ ∧ FrameDistWindowBound F C₀ t₀ := Iff.rfl
 
@@ -188,6 +193,7 @@ def RelationCoeffsEqOfClose {E κ : Type u} [NormedField E] [IsUltrametricDist E
     (∀ l l', ‖((F.M.map T₁) * (F.M.map T₂)⁻¹) l l'‖ ≤ R₁) → (∀ r l, ‖T₁ (F.a r l) - T₂ (F.a r l)‖ ≤ ε₁) →
     ∀ r l, T₁ (F.a r l) = T₂ (F.a r l)
 
+omit hp in
 theorem embeddingPairsAgreeOnRelationCoeffs_iff {E κ : Type u} [NormedField E] [IsUltrametricDist E] [Field κ] (F : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.FrobeniusFiniteFrame p E κ) :
     EmbeddingPairsAgreeOnRelationCoeffs p F ↔ ∃ R₁ ε₁ : ℝ, 1 < R₁ ∧ 0 < ε₁ ∧ RelationCoeffsEqOfClose F R₁ ε₁ := Iff.rfl
 
@@ -249,6 +255,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
 
 noncomputable def scaleRatio (ι₁ ι₂ : N →+* Ω) : Fin S.F.j → Ω := fun s => ι₁ (S.jE (S.lam s)) / ι₂ (S.jE (S.lam s))
 
+omit [IsUltrametricDist Ω] in
 theorem norm_scaleRatio (ι₁ ι₂ : N →+* Ω) (h₁ : ∀ x, ‖ι₁ x‖ = ‖x‖) (h₂ : ∀ x, ‖ι₂ x‖ = ‖x‖) (s : Fin S.F.j) :
     ‖S.scaleRatio ι₁ ι₂ s‖ = 1 := by
   have h0 : ‖S.lam s‖ ≠ 0 := norm_ne_zero_iff.mpr (S.hlam s)
@@ -263,6 +270,7 @@ noncomputable def rescaledBoundedTaylorEmbedding (ι₁ ι₂ : N →+* Ω) (h�
     E →+* (boundedSubring : Subring (MvPowerSeries (Fin S.F.j) Ω)) :=
   (boundedRescale (S.scaleRatio ι₁ ι₂) (S.norm_scaleRatio ι₁ ι₂ h₁ h₂)).comp (S.boundedTaylorEmbedding ι₂ h₂)
 
+omit [IsUltrametricDist Ω] in
 theorem prod_scaleRatio_pow (ι₁ ι₂ : N →+* Ω) (J : Fin S.F.j →₀ ℕ) :
     (J.prod fun s k => S.scaleRatio ι₁ ι₂ s ^ k) = ι₁ (S.jE (S.scalePow J)) * ι₂ (S.jE (S.scalePow J)⁻¹) := by
   simp only [scalePow, Finsupp.prod, scaleRatio, map_prod, map_pow, map_inv₀, div_eq_mul_inv, mul_pow,
@@ -543,12 +551,12 @@ theorem boundedTaylorEmbedding_scale_mul_eq_rescaled_of_mem (ι₁ ι₂ : N →
   · subst h0
     have : (0 : Fin S.F.j →₀ ℕ) ≠ Finsupp.single s 1 := fun h => by
       have := congrArg (fun f => f s) h; simp at this
-    simp only [if_true, if_neg this, mul_zero, add_zero, S.scalePow_zero, inv_one, mul_one, map_one, one_mul]
+    simp only [ite_true, ite_eq_right this, mul_zero, add_zero, S.scalePow_zero, inv_one, mul_one, map_one, one_mul]
     exact h _ hK
   · by_cases h1 : I = Finsupp.single s 1
     · subst h1
       have e : S.scalePow (Finsupp.single s 1) = S.lam s := by simp [scalePow, Finsupp.prod_single_index]
-      simp only [if_neg h0, if_true, zero_add, mul_one, e, mul_inv_cancel₀ (S.hlam s), map_one]
+      simp only [ite_eq_right h0, ite_true, zero_add, mul_one, e, mul_inv_cancel₀ (S.hlam s), map_one]
     · simp [h0, h1]
 
 end
@@ -601,7 +609,7 @@ theorem exists_isometric_pair_areLinkedOnGround (hOm : ExistsGaussNormFieldBound
   have iso₂ : ∀ y, ‖(ψ.comp Φ₂) y‖ = ‖y‖ := S.norm_comp_apply_eq_of_norm_coeff_eq_taylor ψ r hψ hr0.le hr1.le Φ₂
     (fun y => by rw [hΦ₂, coeff_zero_rescaledBoundedTaylorEmbedding, h₂, S.hj]) (fun y I => S.norm_coeff_rescaledBoundedTaylorEmbedding ι₁ ι₂ h₁ h₂ y I)
   have hfac : r⁻¹ ^ (S.F.j * p) = Real.exp (S.F.j * p * μ) := by
-    rw [hr, Real.exp_neg, inv_inv, ← Real.exp_nat_mul]
+    rw [hr, Real.exp_neg, inv_inv, ← Real.exp_natCast_mul]
     push_cast; ring_nf
   have hfe : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun s => S.F.u (Equiv.sumEmpty (Fin S.F.j) (Fin 0) s)) := isOrthonormalPBasis_comp_equiv _ _ S.F.opb
   have hse : ∀ (T : E →+* H), Sum.elim (fun s => T (S.F.u s)) (Fin.elim0 : Fin 0 → H) =
@@ -884,7 +892,7 @@ theorem isClopen_preimage_normalizedTensorSet (hOm : ExistsGaussNormFieldBounded
     have h1 : Real.exp (-μ₁) ^ I.degree ≤ Real.exp (-μ₁) ^ Nd :=
       pow_le_pow_of_le_one (Real.exp_pos _).le (Real.exp_le_one_iff.mpr (by linarith)) hI.le
     have h2 : Real.exp (-μ₁) ^ Nd ≤ B'⁻¹ := by
-      rw [← Real.exp_nat_mul, ← Real.exp_log (by linarith : (0:ℝ) < B'), ← Real.exp_neg,
+      rw [← Real.exp_natCast_mul, ← Real.exp_log (by linarith : (0:ℝ) < B'), ← Real.exp_neg,
         Real.exp_le_exp, ← hL']
       have : L' / μ₁ ≤ Nd := Nat.le_ceil _
       rw [div_le_iff₀ hμ₁] at this
@@ -964,7 +972,7 @@ theorem isClopen_preimage_normalizedTensorSet (hOm : ExistsGaussNormFieldBounded
   have hpre : ((↑) ⁻¹' S.normalizedTensorSet : Set (tensorSpectrum Kc N N)) = (↑) ⁻¹' (V1 ∩ V2) := by
     ext ⟨x, hx⟩
     exact heq x hx
-  exact ⟨hUc.preimage continuous_subtype_val, hpre ▸ hVo.preimage continuous_subtype_val⟩
+  exact ⟨hUc.preimage continuous_subtypeVal, hpre ▸ hVo.preimage continuous_subtypeVal⟩
 
 end FrameTaylorData
 

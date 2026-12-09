@@ -61,7 +61,7 @@ theorem spanIn_one_eq (R : Subalgebra k K) : spanIn R {(1 : K)} = (R : Set K) :=
   simp only [spanIn, SetLike.mem_coe, Submodule.mem_span_singleton]
   constructor
   · rintro ⟨a, rfl⟩
-    simpa [Subalgebra.smul_def] using a.2
+    simp [Subalgebra.smul_def]
   · intro hx
     exact ⟨⟨x, hx⟩, by simp [Subalgebra.smul_def]⟩
 

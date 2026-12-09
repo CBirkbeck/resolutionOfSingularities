@@ -9,6 +9,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem representationExtends_of_gaussExtensionProperties (hGaussExtensionProperties : GaussExtensionProperties k) : RepresentationExtends k := by
   intro K K' _ _ _ _ Ω _ _ _ _ s N η η' i v c R₀ S p τ' P P' L L' a e g g' hV hG hc hP hL hP' hL' hPi hEmb
     hBig hGa hloc hcen hMBd hF hExt hRep hgg hgv

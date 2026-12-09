@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 lemma isIdealSheaf_torificIdeal_on_wall (hB : SubalgebraSpectrumProperties k) (hCoherentIdealProperties : CoherentIdealProperties k) (hGrad : GradingProperties k) (hCF : CubeProperties k) (hMu : ExistsMuPowerGrading k)
     (hGL : MuInvariantChartDescends k) (hWO : WallIsInvariantOpen k) (hWP : WallIdealsPrincipal k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K}

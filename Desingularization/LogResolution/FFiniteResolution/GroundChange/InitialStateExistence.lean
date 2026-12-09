@@ -10,13 +10,13 @@ universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.InductionHypotheses.InitialStateHypotheses
 
-theorem existsOrthoPBasisOfThick (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] (hk : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
+theorem existsOrthoPBasisOfThick (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] (_ : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
     Desingularization.LogResolution.AlgClosedValuedFields.ExistsOrthoPBasisOfThick.{u} k p :=
-  @Desingularization.LogResolution.AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick.{u} k iF iA p iP iC
+  @Desingularization.LogResolution.AlgClosedValuedFields.existsOrthoPBasisOfThick.{u} k iF iA p iP iC
 
-theorem taylorMapBound (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] (hk : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
+theorem taylorMapBound (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] (_ : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
     Desingularization.LogResolution.AlgClosedValuedFields.TaylorMapBound.{u} k p :=
-  @Desingularization.LogResolution.AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound.{u} k iF iA p iP iC
+  @Desingularization.LogResolution.AlgClosedValuedFields.taylorMapBound.{u} k iF iA p iP iC
 
 theorem existsVirtualCoordinatesPolydisc (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] (hk : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
     Desingularization.LogResolution.AlgClosedValuedFields.ExistsVirtualCoordinatesPolydisc.{u} k p :=
@@ -24,7 +24,7 @@ theorem existsVirtualCoordinatesPolydisc (k : Type u) [iF : Field k] [iA : Desin
     (@Desingularization.LogResolution.FFiniteRings.GroundFieldChange.InductionHypotheses.InitialStateHypotheses.existsOrthoPBasisOfThick.{u} k iF iA p iP iC hk)
     (@Desingularization.LogResolution.FFiniteRings.GroundFieldChange.InductionHypotheses.InitialStateHypotheses.taylorMapBound.{u} k iF iA p iP iC hk)
 
-theorem smallExtensionEmbeds (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] (hk : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
+theorem smallExtensionEmbeds (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p] (_ : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
     Desingularization.LogResolution.FiberSystems.SmallExtensionEmbeds.{u} :=
   Desingularization.LogResolution.FiberSystems.smallExtensionEmbeds_of_existsIsometricCompleteAlgClosed Desingularization.LogResolution.AlgClosedValuedFields.existsIsometricCompleteAlgClosed
 

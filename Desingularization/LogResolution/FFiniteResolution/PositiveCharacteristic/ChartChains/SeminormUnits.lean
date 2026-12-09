@@ -9,15 +9,19 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_mul {R : Subalgebra k K} {f g : K} (hf : IsUnitIn R f) (hg : IsUnitIn R g) : IsUnitIn R (f * g) :=
   ⟨R.mul_mem hf.1 hg.1, mul_ne_zero hf.2.1 hg.2.1, by rw [mul_inv]; exact R.mul_mem hf.2.2 hg.2.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_inv {R : Subalgebra k K} {f : K} (hf : IsUnitIn R f) : IsUnitIn R f⁻¹ :=
   ⟨hf.2.2, inv_ne_zero hf.2.1, by rw [inv_inv]; exact hf.1⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 :=
   ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_zpow {R : Subalgebra k K} {f : K} (hf : IsUnitIn R f) (n : ℤ) : IsUnitIn R (f ^ n) := by
   have hnat : ∀ m : ℕ, IsUnitIn R (f ^ m) := by
     intro m
@@ -28,33 +32,40 @@ theorem isUnitIn_zpow {R : Subalgebra k K} {f : K} (hf : IsUnitIn R f) (n : ℤ)
   | ofNat m => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact hnat m
   | negSucc m => rw [zpow_negSucc]; exact isUnitIn_inv (hnat _)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_prod {R : Subalgebra k K} {β : Type} (s : Finset β) (f : β → K)
     (hf : ∀ b ∈ s, IsUnitIn R (f b)) : IsUnitIn R (∏ b ∈ s, f b) :=
   Finset.prod_induction _ (fun x => IsUnitIn R x) (fun _ _ h h' => isUnitIn_mul h h') (isUnitIn_one R) hf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_div {R : Subalgebra k K} {f g : K} (hf : IsUnitIn R f) (hg : IsUnitIn R g) :
     IsUnitIn R (f / g) := by
   rw [div_eq_mul_inv]
   exact isUnitIn_mul hf (isUnitIn_inv hg)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_mul (w : SeminormPoint k K) {f g : K} (hf : IsUnitIn w.R f) (hg : IsUnitIn w.R g) :
     w.v (f * g) = w.v f * w.v g :=
   w.mul f hf.1 g hg.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_pos (w : SeminormPoint k K) {f : K} (hf : IsUnitIn w.R f) : 0 < w.v f := by
   rcases (w.nonneg f).lt_or_eq with h | h
   · exact h
   · exact absurd ((w.supp f hf.1).1 h.symm) (not_not.2 hf)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_inv (w : SeminormPoint k K) {f : K} (hf : IsUnitIn w.R f) : w.v f⁻¹ = (w.v f)⁻¹ := by
   have h1 : w.v f * w.v f⁻¹ = 1 := by
     rw [← toFun_mul w hf (isUnitIn_inv hf), mul_inv_cancel₀ hf.2.1, w.one]
   exact eq_inv_of_mul_eq_one_right h1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_div (w : SeminormPoint k K) {f g : K} (hf : IsUnitIn w.R f) (hg : IsUnitIn w.R g) :
     w.v (f / g) = w.v f / w.v g := by
   rw [div_eq_mul_inv, toFun_mul w hf (isUnitIn_inv hg), toFun_inv w hg, div_eq_mul_inv]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_zpow (w : SeminormPoint k K) {f : K} (hf : IsUnitIn w.R f) (n : ℤ) : w.v (f ^ n) = w.v f ^ n := by
   have hnat : ∀ m : ℕ, w.v (f ^ m) = w.v f ^ m := by
     intro m
@@ -73,6 +84,7 @@ theorem toFun_zpow (w : SeminormPoint k K) {f : K} (hf : IsUnitIn w.R f) (n : �
       rwa [zpow_natCast] at this
     rw [zpow_negSucc, zpow_negSucc, toFun_inv w hm, hnat]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_prod (w : SeminormPoint k K) {β : Type} (s : Finset β) (f : β → K)
     (hf : ∀ b ∈ s, IsUnitIn w.R (f b)) : w.v (∏ b ∈ s, f b) = ∏ b ∈ s, w.v (f b) := by
   classical
@@ -110,6 +122,7 @@ theorem exists_isMin_mul_le_one_of_pred {L : Type} [Fintype L] (Fz : L → Prop)
     have h4 : a l * D⁻¹ ≤ a l * b l := mul_le_mul_of_nonneg_left h2 (ha l).le
     linarith
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_of_hasCenter_of_toFun_le_one {w : SeminormPoint k K} {x : Subalgebra k K} (hc : w.HasCenterOn x) {f : K} (hf : IsUnitIn w.R f)
     (hle : w.v f ≤ 1) (h : f ∈ x ∨ f⁻¹ ∈ x) : f ∈ x := by
   rcases h with h | h
@@ -125,6 +138,7 @@ theorem mem_of_hasCenter_of_toFun_le_one {w : SeminormPoint k K} {x : Subalgebra
     have := hu.2.2
     rwa [inv_inv] at this
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem movesVisibly_mono {σ : Type} {R R' : Subalgebra k K} (h : R ≤ R') {M : Set K}
     {τ : K → MvPowerSeries σ K} (hv : MovesVisibly R M τ) : MovesVisibly R' M τ := by
   obtain ⟨d, hd, hc⟩ := hv

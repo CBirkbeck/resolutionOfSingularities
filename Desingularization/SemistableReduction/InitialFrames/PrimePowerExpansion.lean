@@ -34,6 +34,7 @@ end
 
 variable {n p : ℕ} [hp : Fact p.Prime] {Q : Type u} [NormedField Q] [CharP Q p]
 
+omit [CharP Q p] hp in
 lemma norm_pow_le_norm_sum_monomial_mul_pow_prime (N : Subfield Q) (zN : Fin n → N) (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p zN)
     (ℓ : (Fin n → Fin p) → Q) (hℓ : ∀ K, ℓ K ∈ N) (K : Fin n → Fin p) :
     ‖ℓ K‖ ^ p ≤ ‖∑ K', Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval (fun m => (zN m : Q)) K' * ℓ K' ^ p‖ := by
@@ -43,6 +44,7 @@ lemma norm_pow_le_norm_sum_monomial_mul_pow_prime (N : Subfield Q) (zN : Fin n �
     simp [Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval]
   rw [← e]; exact h
 
+omit [CharP Q p] hp in
 lemma exists_eq_sum_monomial_mul_pow_prime (N : Subfield Q) (zN : Fin n → N) (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p zN) (x : Q) (hx : x ∈ N) :
     ∃ a : (Fin n → Fin p) → Q, (∀ I, a I ∈ N) ∧
       x = ∑ I, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval (fun m => (zN m : Q)) I * a I ^ p := by
@@ -51,6 +53,7 @@ lemma exists_eq_sum_monomial_mul_pow_prime (N : Subfield Q) (zN : Fin n → N) (
   have := congrArg (fun y : N => (y : Q)) ha
   simpa [Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval] using this
 
+omit [CharP Q p] in
 lemma norm_pBasis_le_one (N : Subfield Q) (zN : Fin n → N) (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p zN) (m : Fin n) :
     ‖(zN m : Q)‖ ≤ 1 := (hz.2 0 (fun _ => ⟨0, hp.out.pos⟩)).2 m
 
@@ -65,6 +68,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CharP P p] [IsAlgCl
   {O : Subalgebra P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)} (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f)
 
 include hO in
+omit [CharP Q p] in
 theorem exists_map_eq_sum_monomial_mul_pow (φ : O →+* Q) (g : O) :
     ∃ r : (Fin n → Fin p) → O, (∀ J, Desingularization.NonarchimedeanAnalysis.supNorm (r J : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ^ p ≤ Desingularization.NonarchimedeanAnalysis.supNorm (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) ∧
       φ g = ∑ J, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval (fun m => φ (boundedX hO m)) J * φ (r J) ^ p := by

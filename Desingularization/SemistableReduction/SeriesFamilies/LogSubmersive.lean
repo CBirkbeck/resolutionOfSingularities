@@ -92,10 +92,10 @@ theorem isLogSubmersive_composeList_torus_of_isBallTranslation (hB : SubalgebraS
       show if ε j = true then ∃ m ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback C.X C.π) z, ∃ m' ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback C.X C.π) z, i (x j) = m / m'
         else i (x j) ∈ z
       by_cases hε : ε j = true
-      · rw [if_pos hε] at hm ⊢
+      · rw [ite_eq_left hε] at hm ⊢
         obtain ⟨m, hm1, m', hm2, hx⟩ := hm
         exact ⟨i m, hmono m hm1, i m', hmono m' hm2, by rw [hx, map_div₀]⟩
-      · rw [if_neg hε] at hm ⊢
+      · rw [ite_eq_right hε] at hm ⊢
         exact hyz (Subalgebra.mem_map.2 ⟨_, hm, rfl⟩)
     · show ∃ m ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback C.X C.π) z, ∃ m' ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback C.X C.π) z, T = m / m'
       exact ⟨T, mem_monomials_of_pow_mem_spanIn hC hig0z hTz hT0 n hn, 1, mem_monomials_of_pow_mem_spanIn hC hig0z z.one_mem one_ne_zero 1
@@ -103,7 +103,7 @@ theorem isLogSubmersive_composeList_torus_of_isBallTranslation (hB : SubalgebraS
   have hx0 : ∀ j, ε j = true → i (x j) ≠ 0 := by
     intro j hε
     have hm := hL.mem j
-    rw [if_pos hε] at hm
+    rw [ite_eq_left hε] at hm
     obtain ⟨m, hm1, m', hm2, hx⟩ := hm
     rw [hx, map_div₀]
     exact div_ne_zero ((map_ne_zero i).2 hm1.2.1) ((map_ne_zero i).2 hm2.2.1)

@@ -13,6 +13,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem nonempty_toricAdicChart_away (_hB : ChartAxioms k) {p : ℕ} [Fact p.Prime] {A : Subalgebra k K} {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)}
     {e : Fin r → Kˣ} {α β : Fin r → ℤ} (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) {f : K} (hf : f ∈ A) (hf0 : f ≠ 0) :
     Nonempty (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p (away A f) Q e α β) :=

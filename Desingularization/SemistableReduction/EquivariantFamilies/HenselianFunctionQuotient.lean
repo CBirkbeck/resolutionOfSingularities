@@ -12,6 +12,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X}
 variable [CompleteSpace Ω] [IsAlgClosed Ω]
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem mem_of_mem_firstChart_localRing (X : ChartTowerData p K a FF ℓA) : ∀ x ∈ X.C₁.R, x ∈ K := by
   intro x hx
   obtain ⟨B, hB', hR⟩ := X.C₁.aff

@@ -23,7 +23,7 @@ theorem norm_aeval_translatedCoordinates_le (htriv : ∀ c : k, ‖algebraMap k 
     exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp.2 hq.2)
   | mul_X p n hp =>
     simp only [map_mul, MvPolynomial.aeval_X]
-    refine ⟨by rw [norm_mul]; exact mul_le_one₀ hp.1 (norm_nonneg _) (norm_translatedCoordinates_le_one C j hb n), ?_⟩
+    refine ⟨by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp.1).trans (norm_translatedCoordinates_le_one C j hb n), ?_⟩
     have e : MvPolynomial.aeval (translatedCoordinates C j b) p * translatedCoordinates C j b n - MvPolynomial.aeval C.coordinates p * C.coordinates n =
         MvPolynomial.aeval (translatedCoordinates C j b) p * (translatedCoordinates C j b n - C.coordinates n) +
           (MvPolynomial.aeval (translatedCoordinates C j b) p - MvPolynomial.aeval C.coordinates p) * C.coordinates n := by ring

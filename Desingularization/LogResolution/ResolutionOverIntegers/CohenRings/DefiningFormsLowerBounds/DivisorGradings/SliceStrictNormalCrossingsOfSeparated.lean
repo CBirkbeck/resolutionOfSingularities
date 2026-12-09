@@ -37,7 +37,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] {
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.sliceIsStrictNormalCrossings_of_sliceClosureSeparated (κ : Type u) [Field κ] [CharP κ p] (red : Λ →+* κ) (s : Fin e → Λ) (φ : Λ →+* Λ) (hM : ModelProperties Λ)
     (hVan : FormIdealVanishesAtGenericPoint Λ p κ red s t φ) (hSep : SliceClosureSeparated Λ p κ red s t φ) : SliceIsStrictNormalCrossings Λ p κ red s t φ := by
   intro hMB D P x hx hxη m f' hm hf' hgen ⟨L, hL, hf'L⟩
-  haveI := hMB.isNoetherianRing_of_frobeniusLiftBase; haveI := hMB.isDomain
+  have := hMB.isNoetherianRing_of_frobeniusLiftBase; have := hMB.isDomain
   obtain ⟨i₀, hi₀⟩ := hf'L
   have hmod : D.Hp.F.IsBlowupModel D.blowupSpace := hM.isModel_blowup (hM.self D.Hp.F).1 D.q
   have hV : IsNormalVariety D.blowupSpace := (hM.var hmod).1

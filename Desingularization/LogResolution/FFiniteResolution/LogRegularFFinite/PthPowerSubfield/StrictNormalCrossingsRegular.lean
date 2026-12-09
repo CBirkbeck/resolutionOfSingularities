@@ -88,18 +88,18 @@ theorem isRegularLocalRing_of_isStrictNormalCrossingsFFinite (p : ℕ) [Fact p.P
       Ideal.span (Set.range z) = IsLocalRing.maximalIdeal R ∧ ringKrullDim R = m ∧
       Desingularization.LogRegularModels.radical R (π R) = Desingularization.LogRegularModels.radical R {((∏ i ∈ S, z i : R) : K)} := by
   obtain ⟨C, hQ⟩ := hS
-  haveI : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP (ResidueField R) p :=
+  have : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP (ResidueField R) p :=
     charP_of_injective_algebraMap (algebraMap k (ResidueField R)).injective p
   have hpK : ringExpChar K = p := ringExpChar.eq K p
   have hpt := (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.subalgebraSpec_properties k).pt hR
-  haveI : IsNoetherianRing R := hpt.2.2.2.1
-  haveI : IsFractionRing R K := isFractionRing_of_isPoint R hR
-  haveI : Algebra.EssFiniteType k R := hpt.2.2.2.2.2.2
-  haveI : Algebra.EssFiniteType R K := Algebra.EssFiniteType.of_isLocalization K (nonZeroDivisors R)
-  haveI : Algebra.EssFiniteType k K := Algebra.EssFiniteType.comp k R K
-  haveI : Algebra.EssFiniteType k (ResidueField R) :=
+  have : IsNoetherianRing R := hpt.2.2.2.1
+  have : IsFractionRing R K := isFractionRing_of_isPoint R hR
+  have : Algebra.EssFiniteType k R := hpt.2.2.2.2.2.2
+  have : Algebra.EssFiniteType R K := Algebra.EssFiniteType.of_isLocalization K (nonZeroDivisors R)
+  have : Algebra.EssFiniteType k K := Algebra.EssFiniteType.comp k R K
+  have : Algebra.EssFiniteType k (ResidueField R) :=
     inferInstanceAs (Algebra.EssFiniteType k (R ⧸ maximalIdeal R))
   obtain ⟨n, hn⟩ : ∃ n : ℕ, Algebra.trdeg k K = n := Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 k K)
   obtain ⟨h, d', hh, hd', hsum⟩ := hDim K R n hR hn
@@ -120,7 +120,7 @@ theorem isRegularLocalRing_of_isStrictNormalCrossingsFFinite (p : ℕ) [Fact p.P
     have : f ∈ Desingularization.LogRegularModels.nonUnits R := by rw [C.maxl]; exact Submodule.subset_span hf
     exact this.1
   have hsQ : ∀ i : Fin C.r, (Pi.single i (1 : ℤ) : Fin C.r → ℤ) ∈ C.Q := fun i => (hQ _).2 fun l => by
-    by_cases hl : l = i <;> simp [Pi.single_apply, hl]
+    by_cases hl : l = i <;> simp [hl]
   have hs0 : ∀ i : Fin C.r, (Pi.single i (1 : ℤ) : Fin C.r → ℤ) ≠ 0 := by
     intro i h0; have := congrFun h0 i; simp at this
   have he : ∀ i, (C.e i : K) ∈ R := fun i =>
@@ -148,13 +148,13 @@ theorem isRegularLocalRing_of_isStrictNormalCrossingsFFinite (p : ℕ) [Fact p.P
       rintro f (⟨a, ha, ha0, rfl⟩ | ⟨j, rfl⟩)
       · have ha' := (hQ a).1 ha
         obtain ⟨i, hi⟩ : ∃ i, a i ≠ 0 := by
-          by_contra h0; push_neg at h0; exact ha0 (funext h0)
+          by_contra h0; push Not at h0; exact ha0 (funext h0)
         set b : Fin C.r → ℤ := a - Pi.single i 1 with hb
         have hb0 : ∀ l, 0 ≤ b l := by
           intro l
           by_cases hl : l = i
           · subst hl; simp [hb]; have := ha' l; omega
-          · simp [hb, Pi.single_apply, hl]; exact ha' l
+          · simp [hb, hl]; exact ha' l
         have hsplit : a = b + Pi.single i 1 := by rw [hb]; abel
         rw [hsplit, coe_prod_zpow_add, coe_prod_zpow_single]
         have hmem := coe_prod_zpow_mem_of_nonneg R C.e he _ hb0
@@ -184,10 +184,10 @@ theorem isRegularLocalRing_of_isStrictNormalCrossingsFFinite (p : ℕ) [Fact p.P
     intro i
     obtain ⟨N, hN⟩ := hdom _ (hsQ i)
     have := (hQ _).1 hN i
-    simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same, nsmul_eq_mul] at this
+    simp only [Pi.sub_apply, Pi.single_eq_same, nsmul_eq_mul] at this
     have h0 := ha₀' i
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have : a₀ i = 0 := by omega
     simp [this] at *
   have hE : ((∏ i ∈ Finset.univ.image (Fin.castAdd C.c), z i : R) : K) =

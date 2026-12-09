@@ -37,12 +37,12 @@ noncomputable def tensorToTensorResidueField : E ⊗[C] N' →+* E ⊗[C₁] Fra
     rw [IsScalarTower.algebraMap_apply C C₁ E c, ← Algebra.TensorProduct.algebraMap_apply,
       Algebra.TensorProduct.algebraMap_apply', algebraMap_fractionRing_quotient, algebraMap_baseChange_eq_tmul_one, algebraMap_tmul_one_eq_one_tmul_algebraMap])
 
-omit [IsUltrametricDist C₁] [IsUltrametricDist N'] in
+omit [IsUltrametricDist C₁] [IsUltrametricDist N'] [IsUltrametricDist E] in
 theorem tensorToTensorResidueField_tmul (e : E) (n : N') :
     tensorToTensorResidueField (E := E) hx (e ⊗ₜ n) = e ⊗ₜ toFractionRingQuotient (isMultiplicativeSeminorm_of_mem_tensorSpectrum hx) ((1 : C₁) ⊗ₜ n) := by
   simp [tensorToTensorResidueField, tensorLiftRingHom_tmul]
 
-omit [IsUltrametricDist C₁] [IsUltrametricDist N'] in
+omit [IsUltrametricDist C₁] [IsUltrametricDist N'] [IsUltrametricDist E] in
 theorem tensorToTensorResidueField_tensorMapLeft (t : C₁ ⊗[C] N') :
     tensorToTensorResidueField (E := E) hx (tensorMapLeft (IsScalarTower.toAlgHom C C₁ E) t) =
       (1 : E) ⊗ₜ toFractionRingQuotient (isMultiplicativeSeminorm_of_mem_tensorSpectrum hx) t := by
@@ -59,7 +59,7 @@ theorem tensorToTensorResidueField_tensorMapLeft (t : C₁ ⊗[C] N') :
       Algebra.smul_def, mul_one]
   exact RingHom.congr_fun e t
 
-omit [IsUltrametricDist C₁] [IsUltrametricDist N'] in
+omit [IsUltrametricDist C₁] [IsUltrametricDist N'] [IsUltrametricDist E] in
 theorem comp_tensorToTensorResidueField_mem_and_tensorMapLeft_eq {z : E ⊗[C₁] FractionRing ((C₁ ⊗[C] N') ⧸ kerIdeal x (isMultiplicativeSeminorm_of_mem_tensorSpectrum hx)) → ℝ}
     (hz : z ∈ tensorSpectrum C₁ E (FractionRing ((C₁ ⊗[C] N') ⧸ kerIdeal x (isMultiplicativeSeminorm_of_mem_tensorSpectrum hx)))) :
     (fun t => z (tensorToTensorResidueField hx t)) ∈ tensorSpectrum C E N' ∧

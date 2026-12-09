@@ -26,6 +26,7 @@ lemma norm_taylorEval (x : Y.T.K') : ‖taylorEval Y G x‖ = ‖(x : P)‖ := b
   rw [taylorEval_apply, G.iso]
   exact supNorm_taylorImmediate Y x
 
+omit [IsUltrametricDist P] in
 lemma coe_algebraMap (c : P) : ((algebraMap P G.O c : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C c := by
   rw [Subalgebra.coe_algebraMap]
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C (Fin j) P c
@@ -55,6 +56,7 @@ lemma taylorEval_eq_of_eq_map_generator (h6 : ∀ m (x : Y.T.K'), (x : P) = η (
   rw [hβ]
   exact h6 m x hx
 
+omit [IsUltrametricDist P] in
 lemma charP_extensionField [CharP k p] [Fact p.Prime] : CharP G.E p := by
   have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   rw [CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)]

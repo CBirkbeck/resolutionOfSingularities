@@ -38,6 +38,7 @@ theorem subset_idealPow_one (a : IdealSheaf Λ K) (R : Subalgebra Λ K) : a R �
 
 variable [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem isMonomiallyBoundedAt_of_subset_of_subset {F : EquivariantBoundaryVariety Λ K 0} {s : StableModel F} {J1 J2 : IdealSheaf Λ K} {w : NormSphere F}
     (h21 : ∀ R0 ∈ F.X, J2 R0 ⊆ spanIn R0 (J1 R0)) (h12 : ∀ R0 ∈ F.X, J1 R0 ⊆ spanIn R0 (J2 R0))
     (h2 : ∀ R0 ∈ F.X, J2 R0 ⊆ R0) (h : IsMonomiallyBoundedAt s J1 w) : IsMonomiallyBoundedAt s J2 w := by
@@ -45,6 +46,7 @@ theorem isMonomiallyBoundedAt_of_subset_of_subset {F : EquivariantBoundaryVariet
   exact ⟨R, hR, hc, T, hT, fun x hx => hp (pullback_subset_pullback h21 R hx),
     fun m hm => le_trans (hv m hm) (idealNorm_le_of_subset_spanIn h2 h12 w.1)⟩
 
+omit [FaithfulSMul Λ K] in
 theorem mem_of_mem_span_pow_succ (a : IdealSheaf Λ K) {R0 : Subalgebra Λ K} (ha : a R0 ⊆ R0) :
     ∀ m : ℕ, ∀ x ∈ (Submodule.span R0 (a R0)) ^ (m + 1), x ∈ R0
   | 0, x, hx => by rw [pow_one] at hx; exact EmptyNormSphere.mem_of_mem_spanIn ha hx
@@ -53,6 +55,7 @@ theorem mem_of_mem_span_pow_succ (a : IdealSheaf Λ K) {R0 : Subalgebra Λ K} (h
     exact Submodule.mul_induction_on hx (fun y hy z hz => R0.mul_mem (mem_of_mem_span_pow_succ a ha m y hy)
       (EmptyNormSphere.mem_of_mem_spanIn ha hz)) (fun y z hy hz => R0.add_mem hy hz)
 
+omit [FaithfulSMul Λ K] in
 theorem idealPow_subset_self (a : IdealSheaf Λ K) {X : PointSpace Λ K} (ha : ∀ R0 ∈ X, a R0 ⊆ R0) (n : ℕ) (hn : 0 < n) :
     ∀ R0 ∈ X, idealPow a n R0 ⊆ R0 := by
   intro R0 hR0 x hx

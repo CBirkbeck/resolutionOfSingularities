@@ -48,10 +48,10 @@ theorem exists_mvPolynomial_presentation_ker_sup_prod_pow (hn : 0 < n) (xR : Fin
     obtain ⟨c, hc⟩ := dvd_trans (dvd_pow_self (xR i0) (by have := hα i0; omega))
       (Finset.dvd_prod_of_mem (fun j => xR j ^ αS j) (Finset.mem_univ i0))
     rw [SetLike.mem_coe, hc]; exact Ideal.mul_mem_right _ _ (hx.1 i0)
-  letI : IsLocalRing (R0 ⧸ Ideal.span {∏ j, xR j ^ αS j}) := isLocalRing_quotient_of_le_maximalIdeal _ hyR
+  let : IsLocalRing (R0 ⧸ Ideal.span {∏ j, xR j ^ αS j}) := isLocalRing_quotient_of_le_maximalIdeal _ hyR
   set φM : MvPolynomial (Fin n ⊕ Fin N) κ →ₐ[κ] R0 ⧸ Ideal.span {∏ j, xR j ^ αS j} := CM.comp ψ with hφM
   set z : Ideal (MvPolynomial (Fin n ⊕ Fin N) κ) := (maximalIdeal _).comap φM.toRingHom with hz
-  haveI : z.IsPrime := Ideal.comap_isPrime _ _
+  have : z.IsPrime := Ideal.comap_isPrime _ _
   have hzu : ∀ T, T ∉ z ↔ IsUnit (φM T) := fun T => by
     rw [hz, Ideal.mem_comap]; exact notMem_maximalIdeal
   have hunits : ∀ y : z.primeCompl, IsUnit (φM y) := fun y => (hzu y).mp y.2

@@ -14,16 +14,18 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {n
   (a'H : Fin j → H) (ha : ∀ m, ‖a'H m‖ < 1)
 include hι hle ha
 
+omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist H] [CompleteSpace H] hι hle ι T in
 lemma norm_paddedPoint_lt_one (i : Fin n) : ‖paddedPoint (n := n) a'H i‖ < 1 := by
   unfold paddedPoint
   split_ifs
   · exact ha _
   · simp
 
+omit [CompleteSpace P] in
 lemma map_evalTsum_paddedPoint (y : H) : ι (Desingularization.NonarchimedeanAnalysis.evalTsum (paddedPoint (n := n) a'H) (T y)) =
     Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj fun m => ι (a'H m)) (map ι (T y)) := by
   have key := PointwiseOrthonormalFrame.evalTsum_map ι hι (x := paddedPoint (n := n) a'H)
-    (norm_paddedPoint_lt_one ι hι T hle a'H ha) (f := T y) ⟨‖y‖, hle y⟩
+    (norm_paddedPoint_lt_one a'H ha) (f := T y) ⟨‖y‖, hle y⟩
   rw [← key]
   congr 1
   funext i
@@ -34,7 +36,7 @@ include hc hiter in
 lemma evalTsum_taylor_evalTsum_paddedPoint {a₀ : Fin j → P} (ha₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) (x : H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj a₀) (map ι (T (Desingularization.NonarchimedeanAnalysis.evalTsum (paddedPoint (n := n) a'H) (T x)))) =
       Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (deck hj ι T a'H m)) (map ι (T x)) := by
-  rw [Desingularization.PolydiscAutomorphisms.SeriesInTwoVariableSets.evalTsum_map_evalTsum_eq_evalTsum_add ι hι T hle hc hiter (norm_extendBaseByZero_lt_one hj ha₀) (norm_paddedPoint_lt_one ι hι T hle a'H ha) x]
+  rw [Desingularization.PolydiscAutomorphisms.SeriesInTwoVariableSets.evalTsum_map_evalTsum_eq_evalTsum_add ι hι T hle hc hiter (norm_extendBaseByZero_lt_one hj ha₀) (norm_paddedPoint_lt_one a'H ha) x]
   congr 1
   funext i
   unfold paddedPoint extendBaseByZero

@@ -25,11 +25,13 @@ theorem stalkSpan_pullback_idealPow (I : IdealSheaf Λ K) (n : ℕ) : stalkSpan 
   exact stalkSpan_idealPow _ _ _
 end
 
+omit [FaithfulSMul Λ K] in
 theorem pullback_eq_spanIn_singleton_iff {X : PointSpace Λ K} {J : IdealSheaf Λ K} {S : Subalgebra Λ K} {g : K} :
     pullback X J S = spanIn S {g} ↔ stalkSpan (pullback X J) S = Submodule.span S {g} := by
   rw [← coe_stalkSpan_pullback, spanIn_eq_span]
   exact SetLike.coe_set_eq
 
+omit [FaithfulSMul Λ K] in
 theorem stalkSpan_pullback_le_iff {X : PointSpace Λ K} {J1 J2 : IdealSheaf Λ K} {S : Subalgebra Λ K} :
     stalkSpan (pullback X J1) S ≤ stalkSpan (pullback X J2) S ↔ pullback X J1 S ⊆ pullback X J2 S := by
   rw [← coe_stalkSpan_pullback X J1, ← coe_stalkSpan_pullback X J2]
@@ -57,6 +59,7 @@ theorem le_or_le_of_sup_eq_span_singleton (hB : Desingularization.LogResolution.
   · right
     exact le_trans le_sup_left (by rw [e, Submodule.span_le, Set.singleton_subset_iff]; exact ht)
 
+omit [FaithfulSMul Λ K] in
 theorem pow_le_pow_of_le {R : Subalgebra Λ K} {N1 N2 : Submodule R K} (h : N1 ≤ N2) (n : ℕ) : N1 ^ n ≤ N2 ^ n := by
   induction n with
   | zero => exact le_rfl
@@ -64,6 +67,7 @@ theorem pow_le_pow_of_le {R : Subalgebra Λ K} {N1 N2 : Submodule R K} (h : N1 �
     rw [pow_succ, pow_succ]
     exact mul_le_mul' ih h
 
+omit [FaithfulSMul Λ K] in
 theorem stalkSpan_pullback_le_one {X : PointSpace Λ K} {J : IdealSheaf Λ K} (hJ : ∀ R0 ∈ X, J R0 ⊆ R0) (S : Subalgebra Λ K) :
     stalkSpan (pullback X J) S ≤ 1 := by
   intro x hx

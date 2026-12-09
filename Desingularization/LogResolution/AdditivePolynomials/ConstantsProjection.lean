@@ -9,6 +9,7 @@ variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {j : ℕ}
   {U : FramedSeriesSetting k p η j} (B : FormalFlowData U)
 
+omit [IsUltrametricDist P] [Fact (Nat.Prime p)] [CharP P p] in
 lemma exists_pow_char_pow_eq_of_isPerfectWithFullValueGroup {P₀ : Subfield P} (h : IsPerfectWithFullValueGroup p P₀) : ∀ e : ℕ, ∀ z ∈ P₀, ∃ w ∈ P₀, w ^ p ^ e = z := by
   intro e
   induction e with
@@ -69,7 +70,7 @@ lemma isConstantUpTo_constantsProjection (N : ℕ) (y : U.AA) : IsConstantUpTo B
     have h := congrArg (fun F : Polynomial P => F.coeff r) (sum_filter_range_choose_mul_X_pow_mul_neg_add_pow p N (B.b : P) k)
     simp only [Polynomial.finsetSum_coeff, mul_assoc, Polynomial.coeff_C_mul] at h
     rw [h, mul_comm, Polynomial.coeff_C_mul_X_pow]
-    rw [if_neg]
+    rw [ite_eq_right]
     intro he
     rcases Nat.eq_zero_or_pos (k / (p ^ N)) with h0 | h0
     · rw [h0, mul_zero] at he; omega
@@ -91,9 +92,9 @@ lemma isConstantUpTo_constantsProjection (N : ℕ) (y : U.AA) : IsConstantUpTo B
   rw [Polynomial.coeff_X_pow_mul']
   by_cases h1 : n ≤ k
   · by_cases h2 : k - n ≤ r
-    · rw [if_pos ⟨h1, h2⟩, if_pos h1, if_pos h2]; simp only [cβ]; ring
-    · rw [if_neg (fun h => h2 h.2), if_pos h1, if_neg h2, mul_zero, mul_zero]
-  · rw [if_neg (fun h => h1 h.1), if_neg h1, mul_zero]
+    · rw [ite_eq_left ⟨h1, h2⟩, ite_eq_left h1, ite_eq_left h2]; simp only [cβ]; ring
+    · rw [ite_eq_right (fun h => h2 h.2), ite_eq_left h1, ite_eq_right h2, mul_zero, mul_zero]
+  · rw [ite_eq_right (fun h => h1 h.1), ite_eq_right h1, mul_zero]
 
 lemma constantsProjection_mem_constantsSubring (N : ℕ) (y : U.AA) : (constantsProjection B N y : P) ∈ constantsSubring B N := (coe_mem_constantsSubring_iff B).2 (isConstantUpTo_constantsProjection B N y)
 

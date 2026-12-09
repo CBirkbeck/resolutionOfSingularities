@@ -12,6 +12,7 @@ namespace PushedTower
 section
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple (K₀ : IntermediateField k Ω) {j : ℕ} (T : Fin j → Ω) (i : Fin j) : T i ∈ adjoinTuple K₀ T :=
   (le_sup_right : adjoin k (Set.range T) ≤ adjoinTuple K₀ T) (subset_adjoin k _ ⟨i, rfl⟩)
 

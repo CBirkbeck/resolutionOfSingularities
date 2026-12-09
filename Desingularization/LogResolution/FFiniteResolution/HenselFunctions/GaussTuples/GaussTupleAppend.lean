@@ -64,11 +64,13 @@ open Desingularization.LogResolution.LocalMonomialization Desingularization.LogR
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {κg : Subfield Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem norm_symm_apply_eq_of_norm_apply_eq {g : Ω ≃ₐ[k] Ω} (hg : ∀ z, ‖g z‖ = ‖z‖) (z : Ω) : ‖g.symm z‖ = ‖z‖ := by
   have h := hg (g.symm z)
   rw [AlgEquiv.apply_symm_apply] at h
   exact h.symm
 
+omit [IsUltrametricDist Ω] in
 theorem symm_apply_eq_self_of_apply_eq_self {g : Ω ≃ₐ[k] Ω} {x : Ω} (h : g x = x) : g.symm x = x :=
   (AlgEquiv.symm_apply_eq g).2 h.symm
 
@@ -96,6 +98,7 @@ theorem isGaussTuple_of_append {F : IntermediateField k Ω} {N M : ℕ} {a : Fin
     simp [Finsupp.mapDomain_apply_of_injective (Fin.castAdd_injective _ _), h1]
   rwa [hp] at h
 
+omit [IsUltrametricDist Ω] in
 theorem map_mem_adjoinTuple_of_fixes_of_permutes {L : IntermediateField k Ω} {M : ℕ} {b : Fin M → Ω} (j : Ω ≃ₐ[k] Ω) (τ : Fin M → Fin M)
     (hjL : ∀ f ∈ L, j f = f) (hjb : ∀ i, j (b i) = b (τ i)) : ∀ f ∈ adjoinTuple L b, j f ∈ adjoinTuple L b := by
   have hle : adjoinTuple L b ≤ (adjoinTuple L b).map (j.symm : Ω →ₐ[k] Ω) := by

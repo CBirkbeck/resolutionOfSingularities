@@ -45,10 +45,10 @@ theorem exists_isStableAt_agreeing_at_coord [Desingularization.LogResolution.IsP
         rw [AlgEquiv.symm_apply_eq, hσa, Equiv.swap_apply_self]
       rw [e1, Φ.apply_param_eq, ← e1, AlgEquiv.apply_symm_apply]
     · simp only [AlgEquiv.trans_apply]
-      rw [hσs _ (hbb i), hb i, if_pos rfl, map_mul, map_add, map_one, hσa, Equiv.swap_apply_left,
+      rw [hσs _ (hbb i), hb i, ite_eq_left rfl, map_mul, map_add, map_one, hσa, Equiv.swap_apply_left,
         hσK _ (hbb i), hl']
     · simp only [AlgEquiv.trans_apply]
-      rw [hσs _ (hbb i'), hb i', if_neg hi', hσK _ (hbb i')]
+      rw [hσs _ (hbb i'), hb i', ite_eq_right hi', hσK _ (hbb i')]
 
 end StabilityUnderIsometries
 
@@ -86,11 +86,11 @@ theorem torusStability (k Ω : Type u) [Field k] [NormedField Ω] [IsUltrametric
       · rw [AlgEquiv.trans_apply, h4 i']
         by_cases hi : i' = i
         · subst hi
-          rw [if_neg hnd.1, hbi, if_pos (List.mem_cons_self)]
+          rw [ite_eq_right hnd.1, hbi, ite_eq_left (List.mem_cons_self)]
         · have hm : i' ∈ i :: l ↔ i' ∈ l := by simp [hi]
           by_cases hl : i' ∈ l
-          · rw [if_pos hl, if_pos (hm.2 hl), hgfix i i' hi]
-          · rw [if_neg hl, if_neg (fun h => hl (hm.1 h)), hbo i i' hi]
+          · rw [ite_eq_left hl, ite_eq_left (hm.2 hl), hgfix i i' hi]
+          · rw [ite_eq_right hl, ite_eq_right (fun h => hl (hm.1 h)), hbo i i' hi]
   obtain ⟨k1, k2, k3, k4, k5⟩ := key (List.finRange m) (List.nodup_finRange m)
   set G₀ := comp (List.finRange m)
   have hle : adjoinTuple (adjoinTuple L b) a ≤ (RingHom.eqLocusField (G₀ : Ω →+* Ω) (g : Ω →+* Ω)).toIntermediateField
@@ -101,7 +101,7 @@ theorem torusStability (k Ω : Type u) [Field k] [NormedField Ω] [IsUltrametric
     · rw [adjoin_le_iff]
       rintro _ ⟨i, rfl⟩
       change G₀ (b i) = g (b i)
-      rw [k4 i, if_pos (List.mem_finRange i)]
+      rw [k4 i, ite_eq_left (List.mem_finRange i)]
     · rw [adjoin_le_iff]
       rintro _ ⟨i, rfl⟩
       change G₀ (a i) = g (a i)

@@ -14,12 +14,12 @@ theorem existsDescendedIdealNormPow_of_liftedIdealNormBounds (p : ℕ) [Fact p.P
   obtain ⟨hB, hVar, hIΛ, -⟩ := chartAxioms_and_properties_of_hasWittBaseOver hstd.1
   have hAC : MonicPolynomialsHaveRoots Vp := hstd.2.2.2.2.2.2.1
   have hF1 : BoundedSeminormsArePullbacks Vp kb := hstd.2.2.2.2.1
-  have hT := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.normFunctionTransfer_of_monicPolynomialsHaveRoots (V := Vp) (Λ := Λ) (κ := kb) (hB := hBd) (hAC := hAC) (hF1 := hF1)
+  have hT := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.normFunctionTransfer_of_monicPolynomialsHaveRoots (V := Vp) (Λ := Λ) (κ := kb) (hB := hBd) (hAC := hAC) (hF1 := hF1)
   have hIX : IsCoherentIdeal yy.tiltData.T.F.X (liftIdeal yy J) := isCoherentIdeal_liftIdeal hB hVar hIΛ yy J hI
   have hCX := isCosupportedIn_liftIdeal hIΛ yy J hC
   obtain ⟨Mx, hPi⟩ := hFB O Vp red t KV F eqv V Tv r₀ om omD hstd yy J ⟨hI, hJinv, hC, hball⟩
   have hBall := hFC O Vp red t KV F eqv V Tv r₀ om omD hstd yy J ⟨hI, hJinv, hC, hball⟩
-  haveI : FaithfulSMul kb yy.tiltData.Kb :=
+  have : FaithfulSMul kb yy.tiltData.Kb :=
     (faithfulSMul_iff_algebraMap_injective _ _).2 (algebraMap kb yy.tiltData.Kb).injective
   classical
   let G : UntiltPoint Vp Λ yy.tiltData.Kh t → ℝ := fun P => untiltIdealNorm yy.tiltData.T.F.X (liftIdeal yy J) P
@@ -27,7 +27,7 @@ theorem existsDescendedIdealNormPow_of_liftedIdealNormBounds (p : ℕ) [Fact p.P
   have hGb : ∀ P τ, yy.tiltData.T.Corresponds P τ → Gb τ = G P := by
     intro P τ h
     have hex : ∃ P, yy.tiltData.T.Corresponds P τ := ⟨P, h⟩
-    simp only [Gb, dif_pos hex]
+    simp only [Gb, dite_eq_left hex]
     obtain ⟨r, hr, hb⟩ := hCS O Vp red t KV F eqv V Tv r₀ om omD hstd yy _ P τ hex.choose_spec h
     exact (hBall _ _ r hr hb).symm
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, hAA, -, hXA, hAAb, -, hXAb, -⟩ := yy.tiltData.clauses

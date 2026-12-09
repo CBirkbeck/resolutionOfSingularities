@@ -139,7 +139,7 @@ private theorem valuationHasSum_seriesSum (hΩ : ThickLocalUniformization.IsComp
     (hx : w x < 1) : ValuationHasSum w (fun i => c i * x ^ i) (seriesSum w c x) := by
   have h := exists_valuationHasSum w hΩ c hc hx
   unfold seriesSum
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 private theorem seriesSum_zero (hΩ : ThickLocalUniformization.IsCompleteValuation w) (c : ℕ → Ω) (hc : ∀ i, 2 ≤ i → w (c i) ≤ 1) :

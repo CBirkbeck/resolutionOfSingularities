@@ -29,7 +29,7 @@ theorem sub_teichmuller_mem_span_of_isTiltAt (hC : UntiltFieldIsValued Vp) {π :
     {j : c.S →+* WittVector p O} {τ : Fin c.n → O} (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c (AlgHom.id k K') Q j τ) {s : c.S} {f : K'}
     (hs : ∃ a' : c.A, (a' : K') = f ∧ c.fch.ι a' = Ideal.Quotient.mk _ s) {b : O} (ht : IsTiltAt Q f b) :
     j s - WittVector.teichmuller p b ∈ Ideal.span {Q.ξ} := by
-  haveI : IsDomain (UntiltRing Vp Q.ξ) := (hC Q.ξ Q.dist).2.1
+  have : IsDomain (UntiltRing Vp Q.ξ) := (hC Q.ξ Q.dist).2.1
   obtain ⟨a', hs, hι⟩ := hs
   obtain ⟨h, e⟩ := hL.2.2 a' s hι.symm
   obtain ⟨h', e'⟩ := ht
@@ -40,7 +40,7 @@ theorem sub_teichmuller_mem_span_of_isTiltAt (hC : UntiltFieldIsValued Vp) {π :
 
 theorem isSimilar_twisted_of_isMoveLift (hC : UntiltFieldIsValued Vp) (D : LocalExpansionDataOnChartAt p F₀ N X' V Vp r' R) {P Q Q₀ : UntiltPoint Vp k K' tt}
     {jP jQ jQ₀ : D.c.S →+* WittVector p O} {τP τQ : Fin D.c.n → O} (hChartLiftP : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift D.c (AlgHom.id k K') P jP τP)
-    (hLQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift D.c (AlgHom.id k K') Q jQ τQ) (hLQ₀ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift D.c (AlgHom.id k K') Q₀ jQ₀ τQ)
+    (_ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift D.c (AlgHom.id k K') Q jQ τQ) (hLQ₀ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift D.c (AlgHom.id k K') Q₀ jQ₀ τQ)
     (hτ : Vp.v (∏ i, τQ i ^ D.c.C.α i) = Vp.v (∏ i, τP i ^ D.c.C.α i)) (hξ : Q₀.ξ = Q.ξ)
     (htw : ∀ sB, jQ₀ (D.B.L.Φ sB) - jQ (D.B.L.Φ sB) ∈ Ideal.span {Q.ξ})
     (vb : Fin l → O) (htP : ∀ a, IsTiltAt P (X'.v a) (vb a)) (htQ : ∀ a, IsTiltAt Q₀ (X'.v a) (vb a))

@@ -81,7 +81,7 @@ theorem natDegree_mul_X_pow_sub_X_pow_pos (f : Polynomial k) (hf0 : f ≠ 0) {m 
   refine ⟨?_, mul_ne_zero hf0 hne⟩
   rw [Polynomial.natDegree_mul hf0 hne, hd]; omega
 
-theorem not_finiteIndex_evalValuationLtOne_of_transcendental (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) (Q : Fin 2 → Ω) (j : Fin 2)
+theorem not_finiteIndex_evalValuationLtOne_of_transcendental (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) (Q : Fin 2 → Ω) (j : Fin 2)
     (htr : ∀ f : Polynomial k, f ≠ 0 → w (Polynomial.aeval (Q j) f) = 1)
     (I : Ideal (MvPolynomial (Fin 2) k)) (f : Polynomial k) (hf0 : f ≠ 0)
     (hfI : Polynomial.aeval (X j : MvPolynomial (Fin 2) k) f ∈ I) :

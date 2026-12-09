@@ -13,9 +13,11 @@ abbrev HomogeneousDirectSum := ⨁ l, G.pc l
 
 def coeRingHom : HomogeneousDirectSum G →+* K := DirectSum.coeRingHom G.pc
 
+omit [FaithfulSMul k K] in
 theorem coeRingHom_of (l : Fin j → ℤ) (y : G.pc l) : coeRingHom G (of (fun l => G.pc l) l y) = y :=
   DirectSum.coeRingHom_of _ _ _
 
+omit [FaithfulSMul k K] in
 theorem coeRingHom_injective : Function.Injective (coeRingHom G) := by
   have e : ∀ x, coeRingHom G x = DirectSum.coeLinearMap G.pc x := by
     intro x
@@ -28,6 +30,7 @@ theorem coeRingHom_injective : Function.Injective (coeRingHom G) := by
   apply hinj
   rw [← e, ← e, h]
 
+omit [FaithfulSMul k K] in
 theorem exists_coeRingHom_eq_of_mem_iSup {x : K} (hx : x ∈ ⨆ l, G.pc l) : ∃ r, coeRingHom G r = x := by
   refine Submodule.iSup_induction G.pc (motive := fun x => ∃ r, coeRingHom G r = x) hx
     (fun l x hx => ⟨of (fun l => G.pc l) l ⟨x, hx⟩, coeRingHom_of _ _ _⟩) ⟨0, map_zero _⟩ ?_
@@ -48,6 +51,7 @@ def twist (t : Fin j → kˣ) : HomogeneousDirectSum G →+* HomogeneousDirectSu
       simp only [SetLike.coe_gMul, SetLike.val_smul, character_apply, characterUnits_add, Units.val_mul]
       rw [smul_mul_smul_comm])
 
+omit [FaithfulSMul k K] in
 theorem twist_of (t : Fin j → kˣ) (l : Fin j → ℤ) (y : G.pc l) :
     twist G t (of (fun l => G.pc l) l y) = of (fun l => G.pc l) l (character l t • y) :=
   DirectSum.toSemiring_of _ _ _ _ _
@@ -55,11 +59,13 @@ theorem twist_of (t : Fin j → kˣ) (l : Fin j → ℤ) (y : G.pc l) :
 theorem character_mul_character_inv (l : Fin j → ℤ) (t : Fin j → kˣ) : character l t * character l t⁻¹ = 1 := by
   rw [character_apply, character_apply, characterUnits_inv, ← Units.val_mul, mul_inv_cancel, Units.val_one]
 
+omit [FaithfulSMul k K] in
 theorem twist_comp_twist_inv (t : Fin j → kˣ) : (twist G t).comp (twist G t⁻¹) = RingHom.id _ := by
   apply DirectSum.ringHom_ext
   intro l y
   rw [RingHom.comp_apply, twist_of, twist_of, RingHom.id_apply, smul_smul, character_mul_character_inv, one_smul]
 
+omit [FaithfulSMul k K] in
 theorem twist_injective (t : Fin j → kˣ) : Function.Injective (twist G t) := by
   have h := twist_comp_twist_inv G t⁻¹
   rw [inv_inv] at h
@@ -71,6 +77,7 @@ instance instIsDomainHomogeneousDirectSum : IsDomain (HomogeneousDirectSum G) :=
 
 instance instAlgebraHomogeneousDirectSum : Algebra (HomogeneousDirectSum G) K := (coeRingHom G).toAlgebra
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_eq : algebraMap (HomogeneousDirectSum G) K = coeRingHom G := rfl
 
 instance instIsFractionRingHomogeneousDirectSum : IsFractionRing (HomogeneousDirectSum G) K := by
@@ -88,15 +95,18 @@ instance instIsFractionRingHomogeneousDirectSum : IsFractionRing (HomogeneousDir
 noncomputable def fieldTwist (t : Fin j → kˣ) : K →+* K :=
   IsFractionRing.lift (A := HomogeneousDirectSum G) (K := K) (g := (coeRingHom G).comp (twist G t)) ((coeRingHom_injective G).comp (twist_injective G t))
 
+omit [FaithfulSMul k K] in
 theorem fieldTwist_coeRingHom (t : Fin j → kˣ) (r : HomogeneousDirectSum G) : fieldTwist G t (coeRingHom G r) = coeRingHom G (twist G t r) :=
   IsFractionRing.lift_algebraMap (A := HomogeneousDirectSum G) (K := K) _ r
 
+omit [FaithfulSMul k K] in
 theorem fieldTwist_of_mem_piece (t : Fin j → kˣ) {l : Fin j → ℤ} {y : K} (hy : y ∈ G.pc l) : fieldTwist G t y = character l t • y := by
   have := fieldTwist_coeRingHom G t (of (fun l => G.pc l) l ⟨y, hy⟩)
   rw [coeRingHom_of, twist_of, coeRingHom_of] at this
   rw [this]
   rfl
 
+omit [FaithfulSMul k K] in
 theorem fieldTwist_fieldTwist_inv (t : Fin j → kˣ) (x : K) : fieldTwist G t (fieldTwist G t⁻¹ x) = x := by
   have : (fieldTwist G t).comp (fieldTwist G t⁻¹) = RingHom.id K := by
     apply IsFractionRing.ringHom_ext (A := HomogeneousDirectSum G)

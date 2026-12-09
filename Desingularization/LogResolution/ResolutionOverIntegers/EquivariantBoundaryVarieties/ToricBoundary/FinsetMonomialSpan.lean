@@ -9,6 +9,7 @@ section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
   {π : IdealSheaf k K} {R : Subalgebra k K} {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ}
 
+omit [FaithfulSMul k K] in
 theorem sum_mem_spanIn {s : Finset (Fin r → ℤ)} {h : (Fin r → ℤ) → K} (hh : ∀ q ∈ s, h q ∈ R) {S : Set K}
     (hS : ∀ q ∈ s, unitMonomial e q ∈ S) : (∑ q ∈ s, unitMonomial e q * h q) ∈ spanIn R S := by
   unfold spanIn
@@ -44,7 +45,7 @@ theorem exists_finset_monomials_subset_spanIn (hnoeth : IsNoetherianRing R) (hmo
     exact hT0.trans hSAm
   · rw [Set.Finite.coe_toFinset, hspan]
     exact hAsub
-  · rw [Finset.nonempty_iff_ne_empty]
+  · rw [← Finset.ne_empty_iff_nonempty]
     intro h0
     have hT0e : T0 = ∅ := Set.Finite.toFinset_eq_empty.1 h0
     obtain ⟨f, hf, hf0⟩ := hne

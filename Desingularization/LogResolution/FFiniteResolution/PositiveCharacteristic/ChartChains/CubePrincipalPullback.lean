@@ -10,11 +10,13 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_trans {K : Type u} [Field K] [Algebra k K] {R S T : Subalgebra k K} (h1 : Dominates S R)
     (h2 : Dominates T S) : Dominates T R :=
   ⟨h1.1.trans h2.1, h1.2.trans h2.2⟩
 
-theorem exists_dominated_hasCenter_of_isCube (hL : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
+theorem exists_dominated_hasCenter_of_isCube (_ : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     {R' : Subalgebra k B.K} (hR' : R' ∈ B.space) (hc' : w'.HasCenterOn R') :
     ∃ R ∈ A.space, Dominates R' (R.map i) ∧ IsLocalSubalgebra (R'.comap i) ∧ Dominates (R'.comap i) R ∧ w.HasCenterOn R ∧
@@ -27,6 +29,7 @@ theorem exists_dominated_hasCenter_of_isCube (hL : CommutativeAlgebraHypotheses 
   obtain ⟨h1, h2, h3, -⟩ := (hg g hπ).2 a
   exact ⟨h1, h2, h3⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullbackIdeal_eq_spanIn_image (hL : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     {R₃ : Subalgebra k A.K} (hR₃ : R₃ ∈ A.space) (hc₃ : w.HasCenterOn R₃)
@@ -37,6 +40,7 @@ theorem pullbackIdeal_eq_spanIn_image (hL : CommutativeAlgebraHypotheses k) (hQ 
   subst this
   rw [hL.idls.pull_at B.F.var hR' hS hSR', hpull, spanIn_spanIn_of_le hSR'.1]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem principal_pullback_of_isCube (hL : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) {A₀ A₁ AU : LocalizedFrame k} {i₁ : A₀.K →ₐ[k] A₁.K}
     {iU : A₀.K →ₐ[k] AU.K} {i : A₁.K →ₐ[k] AU.K} (hi : ∀ f, i (i₁ f) = iU f) {ι₁ ιU : Type} [Fintype ι₁]
     [Fintype ιU] {v : ι₁ → A₁.K} {u : ιU → AU.K} {N₁ : ι₁ → ℕ} {NU : ιU → ℕ} (hc₁ : IsCube A₀ A₁ i₁ v N₁)
@@ -57,6 +61,7 @@ theorem principal_pullback_of_isCube (hL : CommutativeAlgebraHypotheses k) (hQ :
     rw [Set.image_image]; exact Set.image_congr (fun x _ => (hi x).symm)
   rw [e3, ← spanIn_image_spanIn i hRz, ← e1, hg, spanIn_image_spanIn i hRz, Set.image_singleton]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isConstantCoeffSection_scale {K : Type u} [Field K] [Algebra k K] {σ : Type} (w : σ → K) {τ : K → MvPowerSeries σ K}
     (h : IsConstantCoeffSection τ) : IsConstantCoeffSection (rescaleFamily w τ) := by
   intro f
@@ -69,13 +74,14 @@ noncomputable def rescaleCompAlgHom {K : Type u} [Field K] [Algebra k K] {σ : T
     commutes' := fun c => by
       classical
       ext d
-      simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe,
+      simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_ofClass,
         RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.commutes,
         MvPowerSeries.algebraMap_apply, coeff_rescale, coeff_C]
       split_ifs with h
       · subst h; simp
       · simp }
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem preservesRingAndMonomials_scaled_of_cellData (hS : PowerSeriesHomExtensionLaws k) (hR : RegularChartLogCoord k) {A₀ Ac : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K}
     {μ : ι → Ac.K} {η : A₀.Point} {Ξ : IdealSheaf k Ac.K} {Q : Set (ι → ℝ)} (X : CellDecomposition A₀ Ac ic μ η Ξ Q) {A₁ AU : LocalizedFrame k}
     (i₁ : A₀.K →ₐ[k] A₁.K) (v : X.Γ × ι → A₁.K)

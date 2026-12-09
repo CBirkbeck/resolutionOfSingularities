@@ -80,7 +80,7 @@ noncomputable def TowerLevel.nextLevel (hI : IdealSheafProperties k) (hM : Model
   F := Classical.choose (exists_radiusTorsorFrame_of_isPrincipalAt hI hM hB hV hR L.F L.exists_eq_span_singleton_of_isGenericTranslate hr)
   exists_eq_span_singleton_of_isGenericTranslate := (Classical.choose_spec (exists_radiusTorsorFrame_of_isPrincipalAt hI hM hB hV hR L.F L.exists_eq_span_singleton_of_isGenericTranslate hr)).2
   boundaryContainsParameters := by
-    haveI : FaithfulSMul k (RatFunc L.K) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CubeExtension.faithfulSMul_extensionField (K := L.K)
+    have : FaithfulSMul k (RatFunc L.K) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CubeExtension.faithfulSMul_extensionField (K := L.K)
     exact boundaryContainsParameters_of_isRadiusTorsorFrame hB L.F L.boundaryContainsParameters (Classical.choose_spec (exists_radiusTorsorFrame_of_isPrincipalAt hI hM hB hV hR L.F L.exists_eq_span_singleton_of_isGenericTranslate hr)).1
 
 noncomputable def levelZero (hI : IdealSheafProperties k) (hM : ModelProperties k) (hN : NormalizedBlowupIsVariety k) {p e : ℕ} (S : EmbeddedPointData k p e t) : TowerLevel k t 0 where
@@ -156,7 +156,7 @@ noncomputable def TowerLevel.nextLevelOfParameters (hI : IdealSheafProperties k)
   F := Classical.choose (exists_isRadiusTorsorFrame_ratFunc_isPrincipalAt hI hM hB hV hR L.F L.boundaryContainsParameters L.exists_eq_span_singleton_of_isGenericTranslate hr)
   exists_eq_span_singleton_of_isGenericTranslate := (Classical.choose_spec (exists_isRadiusTorsorFrame_ratFunc_isPrincipalAt hI hM hB hV hR L.F L.boundaryContainsParameters L.exists_eq_span_singleton_of_isGenericTranslate hr)).2
   boundaryContainsParameters := by
-    haveI : FaithfulSMul k (RatFunc L.K) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CubeExtension.faithfulSMul_extensionField (K := L.K)
+    have : FaithfulSMul k (RatFunc L.K) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CubeExtension.faithfulSMul_extensionField (K := L.K)
     exact boundaryContainsParameters_of_isRadiusTorsorFrame hB L.F L.boundaryContainsParameters (Classical.choose_spec (exists_isRadiusTorsorFrame_ratFunc_isPrincipalAt hI hM hB hV hR L.F L.boundaryContainsParameters L.exists_eq_span_singleton_of_isGenericTranslate hr)).1
 
 noncomputable def levelOfParameters (hI : IdealSheafProperties k) (hM : ModelProperties k) (hB : ChartAxioms k) (hV : VarietyProperties k) (hR : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ExistsRadiusTorsorFrame k t)

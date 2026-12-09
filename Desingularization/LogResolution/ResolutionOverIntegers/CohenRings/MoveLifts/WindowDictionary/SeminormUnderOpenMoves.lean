@@ -74,13 +74,13 @@ theorem seminorm_le_of_isOpenMove_of_coeff_le {A : Subalgebra kb K} {q : LocalPr
   obtain ⟨hA, hA', hco, a, ψ, ha, hψ, hc⟩ := hm
   obtain ⟨c, hc1, hc2⟩ := hc g hg
   unfold TiltPoint.seminorm
-  rw [dif_pos (hA' hg), hc2, ExistsChartFormOfTiltPoint.norm_algebraMap]
+  rw [dite_eq_left (hA' hg), hc2, ExistsChartFormOfTiltPoint.norm_algebraMap]
   refine Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GaussNormEqSupOpenMoves.v_le_of_v_coeff_le_real V ψ hψ.2.1 c B fun d => ?_
   have hd := hA (hco g hg d)
   have h := hB d
   rw [hw.2] at h
   unfold TiltPoint.seminorm at h
-  rw [dif_pos hd, hc1 d hd, ExistsChartFormOfTiltPoint.norm_algebraMap] at h
+  rw [dite_eq_left hd, hc1 d hd, ExistsChartFormOfTiltPoint.norm_algebraMap] at h
   exact h
 
 theorem seminorm_le_one_of_isOpenMove {A : Subalgebra kb K} {q : LocalPresentation kb K} {ζ ζ' : TiltPoint V kb K} (hm : IsOpenMove V A q ζ ζ') {f : K}
@@ -91,14 +91,14 @@ theorem seminorm_le_one_of_isOpenMove {A : Subalgebra kb K} {q : LocalPresentati
   · have hd : coeff 0 (q.τ f) ∈ ζ.R := hA (hco f hf 0)
     have e0 : coeff 0 (q.τ f) = f := by rw [coeff_zero_eq_constantCoeff_apply]; exact q.id0 f
     unfold TiltPoint.seminorm
-    rw [dif_pos (hA hf)]
+    rw [dite_eq_left (hA hf)]
     have := hc1 0 hd
     have e1 : ζ.η ⟨f, hA hf⟩ = algebraMap O (FractionRing O) (coeff 0 c) := by
       rw [← this]; congr 1; exact Subtype.ext e0.symm
     rw [e1, ExistsChartFormOfTiltPoint.norm_algebraMap]
     exact_mod_cast V.le_one _
   · unfold TiltPoint.seminorm
-    rw [dif_pos (hA' hf), hc2, ExistsChartFormOfTiltPoint.norm_algebraMap]
+    rw [dite_eq_left (hA' hf), hc2, ExistsChartFormOfTiltPoint.norm_algebraMap]
     exact_mod_cast V.le_one _
 
 end

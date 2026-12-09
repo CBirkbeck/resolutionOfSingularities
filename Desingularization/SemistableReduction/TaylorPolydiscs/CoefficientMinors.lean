@@ -25,7 +25,7 @@ lemma norm_adjugate_le_one {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n 
   · subst h; rw [Matrix.updateRow_self]
     by_cases hb : b = i
     · subst hb; simp
-    · simp [Pi.single_apply, hb]
+    · simp [hb]
   · rw [Matrix.updateRow_ne h]; exact hA a b
 
 variable {σ : Type}
@@ -34,9 +34,10 @@ noncomputable def coeffMinor {d : ℕ} (w : Fin d → MvPowerSeries σ F) (I : F
     Matrix (Fin d) (Fin d) F :=
   Matrix.of fun a b => coeff (I a) (w b)
 
+omit [IsUltrametricDist F] in
 lemma coeff_sum_smul {d : ℕ} (w : Fin d → MvPowerSeries σ F) (c : Fin d → F) (J : σ →₀ ℕ) :
     coeff J (∑ b, c b • w b) = ∑ b, c b * coeff J (w b) := by
-  rw [map_sum]; simp [coeff_smul]
+  rw [map_sum]; simp
 
 theorem exists_norm_le_norm_coeff_of_norm_det_coeffMinor_eq_one {d : ℕ} (w : Fin d → MvPowerSeries σ F) (I : Fin d → (σ →₀ ℕ))
     (hw : ∀ a b, ‖coeff (I a) (w b)‖ ≤ 1) (hdet : ‖(coeffMinor w I).det‖ = 1) (c : Fin d → F)
@@ -96,7 +97,7 @@ theorem exists_norm_det_coeffMinor_eq_one : ∀ (d : ℕ) (w : Fin d → MvPower
       simp only [w', map_sub, coeff_smul]
       rw [sub_eq_add_neg]
       refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hw1 _ _) ?_)
-      rw [norm_neg, norm_mul]; exact mul_le_one₀ (hr b) (norm_nonneg _) (hw1 _ _)
+      rw [norm_neg, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hr b)).trans (hw1 _ _)
     have hw' : ∀ (c : Fin d → F) (b : Fin d), ∃ J, ‖c b‖ ≤ ‖coeff J (∑ b', c b' • w' b')‖ := by
       intro c b
       set c'' : Fin (d + 1) → F := Fin.cons (-∑ b', c b' * r b') c with hc''
@@ -125,7 +126,7 @@ theorem exists_norm_det_coeffMinor_eq_one : ∀ (d : ℕ) (w : Fin d → MvPower
     have hsub : A.submatrix Fin.succ Fin.succ = (coeffMinor w' I').transpose := by
       ext b a
       simp only [A, N, cv, coeffMinor, w', Matrix.submatrix_apply, Matrix.of_apply, Matrix.transpose_apply,
-        Fin.cons_succ, Fin.cons_zero, map_sub, coeff_smul]
+        Fin.cons_succ, map_sub, coeff_smul]
       ring
     have h00 : A 0 0 = pv := by
       simp [A, N, cv, coeffMinor, pv, Function.swap]

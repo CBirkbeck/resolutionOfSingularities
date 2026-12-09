@@ -11,12 +11,15 @@ noncomputable def reducedMonomial (I : Fin j → Fin p) : E := ∏ i, ((u i : K'
 noncomputable def digitMonomial {a : ℕ} (D : Fin a → Fin j → Fin p) : E :=
   ∏ t : Fin a, (reducedMonomial u (D t)) ^ (p ^ (t : ℕ))
 
+omit [IsUltrametricDist E] [Fact (Nat.Prime p)] [CharP E p] in
 lemma reducedMonomial_mem (I : Fin j → Fin p) : reducedMonomial u I ∈ K' :=
   K'.prod_mem fun i _ => K'.pow_mem (u i).2 _
 
+omit [IsUltrametricDist E] [Fact (Nat.Prime p)] [CharP E p] in
 lemma digitMonomial_mem {a : ℕ} (D : Fin a → Fin j → Fin p) : digitMonomial u D ∈ K' :=
-  K'.prod_mem fun t _ => K'.pow_mem (reducedMonomial_mem u _) _
+  K'.prod_mem fun _ _ => K'.pow_mem (reducedMonomial_mem u _) _
 
+omit [IsUltrametricDist E] [Fact (Nat.Prime p)] [CharP E p] in
 lemma digitMonomial_cons {a : ℕ} (I : Fin j → Fin p) (D : Fin a → Fin j → Fin p) :
     digitMonomial u (Fin.cons I D : Fin (a + 1) → Fin j → Fin p) = reducedMonomial u I * (digitMonomial u D) ^ p := by
   simp only [digitMonomial, Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ, Fin.val_zero, pow_zero,
@@ -25,8 +28,10 @@ lemma digitMonomial_cons {a : ℕ} (I : Fin j → Fin p) (D : Fin a → Fin j �
   refine Finset.prod_congr rfl fun t _ => ?_
   rw [← pow_mul, pow_succ]
 
+omit [IsUltrametricDist E] [Fact (Nat.Prime p)] [CharP E p] in
 lemma digitMonomial_zero (D : Fin 0 → Fin j → Fin p) : digitMonomial u D = 1 := by simp [digitMonomial]
 
+omit [IsUltrametricDist E] in
 lemma sum_digitMonomial_pow_succ_eq {a : ℕ} (c : (Fin (a + 1) → Fin j → Fin p) → E) :
     ∑ D, digitMonomial u D * c D ^ (p ^ (a + 1)) =
       ∑ I, reducedMonomial u I * (∑ D : Fin a → Fin j → Fin p, digitMonomial u D * c (Fin.cons I D) ^ (p ^ a)) ^ p := by
@@ -39,6 +44,7 @@ lemma sum_digitMonomial_pow_succ_eq {a : ℕ} (c : (Fin (a + 1) → Fin j → Fi
 
 variable {u}
 
+omit [IsUltrametricDist E] [Fact (Nat.Prime p)] [CharP E p] in
 lemma exists_eq_sum_reducedMonomial_mul_pow (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) :
     ∀ x ∈ K', ∃ a : (Fin j → Fin p) → E, (∀ I, a I ∈ K') ∧ x = ∑ I, reducedMonomial u I * a I ^ p := by
   intro x hx
@@ -48,6 +54,7 @@ lemma exists_eq_sum_reducedMonomial_mul_pow (hu : Desingularization.Nonarchimede
   push_cast at this
   simpa [reducedMonomial] using this
 
+omit [IsUltrametricDist E] [Fact (Nat.Prime p)] [CharP E p] in
 lemma norm_pow_le_norm_sum_reducedMonomial (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) :
     ∀ a : (Fin j → Fin p) → E, (∀ I, a I ∈ K') → ∀ J, ‖a J‖ ^ p ≤ ‖∑ I, reducedMonomial u I * a I ^ p‖ := by
   intro a ha J
@@ -59,9 +66,11 @@ lemma norm_pow_le_norm_sum_reducedMonomial (hu : Desingularization.Nonarchimedea
     _ ≤ _ := h1
     _ = _ := by rw [← h2]; rfl
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma norm_le_one_of_isOrthonormalPBasis (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (m : Fin j) : ‖((u m : K') : E)‖ ≤ 1 :=
   (hu.2 (fun _ => 0) (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)).2 m
 
+omit [IsUltrametricDist E] in
 theorem exists_eq_sum_digitMonomial_mul_pow (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (a : ℕ) :
     ∀ x ∈ K', ∃ c : (Fin a → Fin j → Fin p) → E, (∀ D, c D ∈ K') ∧
       x = ∑ D, digitMonomial u D * c D ^ (p ^ a) := by
@@ -80,6 +89,7 @@ theorem exists_eq_sum_digitMonomial_mul_pow (hu : Desingularization.Nonarchimede
     rw [hc I]
     simp
 
+omit [IsUltrametricDist E] in
 theorem norm_pow_le_norm_sum_digitMonomial (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (a : ℕ) :
     ∀ c : (Fin a → Fin j → Fin p) → E, (∀ D, c D ∈ K') →
       ∀ D0, ‖c D0‖ ^ (p ^ a) ≤ ‖∑ D, digitMonomial u D * c D ^ (p ^ a)‖ := by

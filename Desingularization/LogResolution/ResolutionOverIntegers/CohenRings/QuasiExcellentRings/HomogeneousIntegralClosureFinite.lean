@@ -17,10 +17,12 @@ variable (p : ℕ) [Fact p.Prime] {A : Type u} [CommRing A] [IsLocalRing A] [IsN
   [CharP (ResidueField A) p] {N : ℕ} {i : Fin (N + 1)} {K : Type u} [Field K] [Algebra A K]
   {ρ : Away (Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.ProjectiveSpaceBaseChange.totalDegreeGrading A N) (MvPolynomial.X i) →+* K}
 
+omit [IsLocalRing A] [IsNoetherianRing A] in
 theorem range_le_homogeneousIntegralClosure : (toUnivariatePolynomial i ρ).range ≤ homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range := by
   rintro _ ⟨x, rfl⟩
   exact map_mem_homogeneousIntegralClosure (toUnivariatePolynomial i ρ) (toUnivariatePolynomial_mem i ρ) x
 
+omit [IsLocalRing A] [IsNoetherianRing A] in
 theorem exists_decompose_zero_inclusion_eq_algebraMap (s : (toUnivariatePolynomial i ρ).range) : ∃ r : A,
     (decompose (homogeneousIntegralClosureGrading (univariateGrading A K) (toUnivariatePolynomial i ρ).range) (Subalgebra.inclusion range_le_homogeneousIntegralClosure s) 0 :
       homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range) = algebraMap A _ r := by

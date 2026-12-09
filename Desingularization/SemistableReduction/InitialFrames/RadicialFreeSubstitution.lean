@@ -10,6 +10,7 @@ section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {Q : Type u} [NormedField Q]
   [IsUltrametricDist Q] [Algebra k Q] {p n j : ℕ} {t : Fin n → K}
 
+omit [IsUltrametricDist Q] in
 lemma renameSumEmptyEquiv_subst {c : Fin n → MvPowerSeries (Fin n ⊕ Fin 0) Q} (hc0 : ∀ m, constantCoeff (c m) = 0)
     (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) : renameSumEmptyEquiv Q n (subst c f) = subst (fun m => renameSumEmptyEquiv Q n (c m)) f := by
   have hc : HasSubst c := hasSubst_of_constantCoeff_zero hc0

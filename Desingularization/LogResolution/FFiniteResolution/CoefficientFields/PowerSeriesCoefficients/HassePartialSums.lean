@@ -108,7 +108,7 @@ lemma hassePartialSum_zero_succ_eq_of_factor (h0 : a 0 = -(z * b 0)) (hs : ∀ j
     simp only [Nat.choose_zero_right, Nat.cast_one]
     ring
 
-lemma hassePartialSum_succ_succ_eq_of_factor (h0 : a 0 = -(z * b 0)) (hs : ∀ j, a (j + 1) = b j - z * b (j + 1)) (s M : ℕ) :
+lemma hassePartialSum_succ_succ_eq_of_factor (_ : a 0 = -(z * b 0)) (hs : ∀ j, a (j + 1) = b j - z * b (j + 1)) (s M : ℕ) :
     hassePartialSum a y (s + 1) (M + 1) = (y - z) * hassePartialSum b y (s + 1) M + y * hassePartialSum b y s M
       - z * ((M.choose (s + 1) : Ω) * (b M * y ^ M)) := by
   induction M with
@@ -456,7 +456,7 @@ theorem potentialAndDegree_finite : PotentialAndDegreeFinite.{u} p := by
       unfold UniformizationState.potential potential
       refine iSup_le fun Z => iSup_le fun m => iSup_le fun hZ => ?_
       exact_mod_cast hN Z m hZ
-    exact lt_of_le_of_lt hle (ENat.coe_lt_top N)
+    exact lt_of_le_of_lt hle (ENat.natCast_lt_top N)
   · have hfin : {z : Ω | InPotentialRegion w (σ.l : Set Ω) σ.U z ∧ IsZeroOfOrderAtLeast w σ.Ψ z 1}.Finite := by
       by_contra hinf
       obtain ⟨Z, hZsub, hcard⟩ := Set.Infinite.exists_subset_card_eq hinf (N + 1)
@@ -466,6 +466,6 @@ theorem potentialAndDegree_finite : PotentialAndDegreeFinite.{u} p := by
       unfold UniformizationState.degree zeroDegreeSum
       refine iSup_le fun Z => iSup_le fun hZ => ?_
       exact_mod_cast Finset.sum_le_sum_of_subset (fun z hz => (Set.Finite.mem_toFinset hfin).2 (hZ z hz))
-    exact lt_of_le_of_lt hle (ENat.coe_lt_top _)
+    exact lt_of_le_of_lt hle (ENat.natCast_lt_top _)
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel

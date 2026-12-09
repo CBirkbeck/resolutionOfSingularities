@@ -87,6 +87,7 @@ theorem exists_pow_pow_lt (ρ : ℝ≥0) (hρ : ρ < 1) (ε : ℝ≥0) (hε : 0 
   obtain ⟨n, hn⟩ := NNReal.exists_pow_lt_of_lt_one hε hρ
   exact ⟨n, lt_of_le_of_lt (pow_le_pow_of_le_one zero_le hρ.le (Nat.lt_pow_self hp.out.one_lt).le) hn⟩
 
+omit hp in
 theorem pow_mem_closedBallIdeal_pow_pow_succ (C : Subring Ω) (hC : ∀ x ∈ C, w x ≤ 1) (ρ : ℝ≥0) (k : ℕ) (x : C)
     (hx : x ∈ closedBallIdeal w C hC (ρ ^ (p ^ k))) : x ^ p ∈ closedBallIdeal w C hC (ρ ^ (p ^ (k+1))) := by
   rw [mem_closedBallIdeal] at hx ⊢
@@ -166,6 +167,7 @@ theorem charP_quotient_openUnitBallIdeal [CharP Ω p] (A : Subring Ω) (hA : ∀
   rw [mem_openUnitBallIdeal] at hn
   simp [this] at hn
 
+omit hp in
 theorem isPBasis_comp_of_bijective {R S : Type*} [CommRing R] [CommRing S] {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → R)
     (ht : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p t) (e : R →+* S) (he : Function.Bijective e) : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p (e ∘ t) := by
   intro f
@@ -237,7 +239,7 @@ theorem existsTrivialSubfieldLiftOfCenterResidue : Desingularization.LogResoluti
   set nn := openUnitBallIdeal w A hA with hnn
   have hmax : nn.IsMaximal := openUnitBallIdeal_isMaximal w A hA hinv
   have hchar : CharP (A ⧸ nn) p := charP_quotient_openUnitBallIdeal w p A hA
-  letI : Field (A ⧸ nn) := Ideal.Quotient.field nn
+  let : Field (A ⧸ nn) := Ideal.Quotient.field nn
   set C := closureSubring w A hA with hCdef
   have hC : ∀ x ∈ C, w x ≤ 1 := le_one_of_mem_closureSubring w hA
   let J : ℕ → Ideal C := fun k => closedBallIdeal w C hC (ρ₀ ^ (p ^ k))

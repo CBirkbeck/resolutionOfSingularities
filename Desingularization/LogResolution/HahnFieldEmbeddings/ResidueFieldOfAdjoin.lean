@@ -12,7 +12,7 @@ noncomputable def residueFieldOfAdjoin (a : Fin N → Desingularization.Absorbin
   carrier := {c | ∃ x ∈ adjoinTuple K a, ‖x‖ ≤ 1 ∧ x.coeff 0 = c}
   mul_mem' := by
     rintro _ _ ⟨x, hx, hx1, rfl⟩ ⟨y, hy, hy1, rfl⟩
-    exact ⟨x * y, mul_mem hx hy, by rw [norm_mul]; exact mul_le_one₀ hx1 (norm_nonneg _) hy1,
+    exact ⟨x * y, mul_mem hx hy, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx1).trans hy1,
       Desingularization.AbsorbingWords.GaussPointIsometries.coeff_zero_mul hx1 hy1⟩
   add_mem' := by
     rintro _ _ ⟨x, hx, hx1, rfl⟩ ⟨y, hy, hy1, rfl⟩
@@ -56,7 +56,7 @@ theorem liftResidue_spec {a : Fin N → Desingularization.AbsorbingWords.RealHah
   by_cases h1 : c = 1
   · subst h1; rw [liftResidue_one]; exact ⟨one_mem _, by simp, Desingularization.AbsorbingWords.GaussPointIsometries.coeff_zero_one⟩
   have hc' : c ∈ residueFieldOfAdjoin K a ∧ c ≠ 0 ∧ c ≠ 1 := ⟨hc, h0, h1⟩
-  have e : liftResidue K a c = Classical.choose hc'.1 := by simp only [liftResidue, dif_pos hc']
+  have e : liftResidue K a c = Classical.choose hc'.1 := by simp only [liftResidue, dite_eq_left hc']
   rw [e]
   exact Classical.choose_spec hc'.1
 

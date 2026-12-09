@@ -12,6 +12,7 @@ variable {n : ℕ} {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 noncomputable def translateVertical (j : ℕ) (x : Fin n → Q) : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q :=
   fun m => C (x m) + if j ≤ (m : ℕ) then X m else 0
 
+omit [IsUltrametricDist Q] in
 lemma admissible_translateVertical (j : ℕ) {x : Fin n → Q} {ρ : ℝ} (hρ1 : ρ ≤ 1) (hx : ∀ m, ‖x m‖ ≤ ρ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (translateVertical j x) := by
   classical
@@ -56,6 +57,7 @@ lemma evalAt_comp_translateVertical (j : ℕ) {x z : Fin n → Q} (hx : Desingul
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_comp (admissible_translateVertical j hρ1.le hx') hρ0 hρ1 hz' hF]
   congr 1; funext m; rw [evalAt_translateVertical hz]
 
+omit [CompleteSpace Q] in
 lemma norm_coeff_comp_translateVertical_le (j : ℕ) {x : Fin n → Q} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F)
     (I : Fin n →₀ ℕ) :
     ‖coeff I (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (translateVertical j x) F)‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm F := by
@@ -63,6 +65,7 @@ lemma norm_coeff_comp_translateVertical_le (j : ℕ) {x : Fin n → Q} (hx : Des
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp (admissible_translateVertical j hρ1.le hρ) hρ0 hρ1.le hF) I).trans
     (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le (admissible_translateVertical j hρ1.le hρ) hρ0 hρ1.le hF)
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma comp_translateVertical_eq_C_of_onlyIn (j : ℕ) (x : Fin n → Q) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q}
     (hF : Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} F) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp (translateVertical j x) F = C (Desingularization.NonarchimedeanAnalysis.evalTsum x F) := by
   classical
@@ -72,7 +75,7 @@ lemma comp_translateVertical_eq_C_of_onlyIn (j : ℕ) (x : Fin n → Q) {F : Des
     rw [Finsupp.prod, Finsupp.prod, map_prod]
     refine Finset.prod_congr rfl fun m hm => ?_
     have hm' : (m : ℕ) < j := hF I hI m hm
-    simp only [translateVertical, if_neg (by omega : ¬ j ≤ (m : ℕ)), add_zero, map_pow]
+    simp only [translateVertical, ite_eq_right (by omega : ¬ j ≤ (m : ℕ)), add_zero, map_pow]
   ext J
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp, coeff_C]
   have hterm : ∀ I, coeff I F * coeff J (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (translateVertical j x) I) =

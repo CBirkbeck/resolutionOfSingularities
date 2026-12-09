@@ -29,6 +29,7 @@ variable [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] [I
       ⟨pointClass (normAbsoluteValue K) P hP gP, rfl⟩).1 = pointClass (normAbsoluteValue K) ((ℓ j).act P ![s]) hQ gQ)
 include hExt hα hΘ hstep
 
+omit [IsScalarTower k g ↥K] [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem pointClass_foldr_act_eq {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hP : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (gP : HasResidueMap ι₀ P) (s : Fin e → Desingularization.AbsorbingWords.RealHahnSeries κ)
     (hs : ∀ i, ‖s i‖ ≤ 1) : ∃ hQ gQ,
     pointClass (normAbsoluteValue K) ((List.finRange e).foldr (fun i Q => (ℓ i).act Q ![s i]) P) hQ gQ =
@@ -57,12 +58,14 @@ variable (Θ : ParametrizedPointMap k (Desingularization.restrict (normValuation
     Θ.act P s = (List.finRange e).foldr (fun i Q => (ℓ i).act Q ![s i]) P)
 include hfold
 
+omit [IsScalarTower k g ↥K] [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem pointClass_act_eq {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hP : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (gP : HasResidueMap ι₀ P) (s : Fin e → Desingularization.AbsorbingWords.RealHahnSeries κ)
     (hs : ∀ i, ‖s i‖ ≤ 1) : ∃ hQ gQ,
     pointClass (normAbsoluteValue K) (Θ.act P s) hQ gQ = Θb (fun i => (s i).coeff 0) (pointClass (normAbsoluteValue K) P hP gP) := by
   rw [hfold P s (isIsometricPoint_of_mem_pointsOver hP) hs]
   exact pointClass_foldr_act_eq hExt A hα Θb hΘ ℓ hstep hP gP s hs
 
+omit [IsScalarTower k g ↥K] [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem isNear_act_act_add (hadd : ∀ s t y, Θb (s + t) y = Θb s (Θb t y)) {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ}
     (hP : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (gP : HasResidueMap ι₀ P) (s c : Fin e → Desingularization.AbsorbingWords.RealHahnSeries κ) (hs : ∀ i, ‖s i‖ ≤ 1)
     (hc : ∀ i, ‖c i‖ ≤ 1) : Desingularization.LogResolution.PushedBall.IsNear (Θ.act (Θ.act P s) c) (Θ.act P (s + c)) := by
@@ -77,6 +80,7 @@ theorem isNear_act_act_add (hadd : ∀ s t y, Θb (s + t) y = Θb s (Θb t y)) {
   simp only [Pi.add_apply, Desingularization.AbsorbingWords.RealHahnSeries.coeff_add]
   ring
 
+omit [IsScalarTower k g ↥K] [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem exists_not_isNear_act (hne : ∀ y, ∃ s, Θb s y ≠ y) {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hP : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K))
     (gP : HasResidueMap ι₀ P) : ∃ s : Fin e → Desingularization.AbsorbingWords.RealHahnSeries κ, (∀ i, ‖s i‖ ≤ 1) ∧ ¬ Desingularization.LogResolution.PushedBall.IsNear P (Θ.act P s) := by
   obtain ⟨sb, hsb⟩ := hne (pointClass (normAbsoluteValue K) P hP gP)
@@ -88,6 +92,7 @@ theorem exists_not_isNear_act (hne : ∀ y, ∃ s, Θb s y ≠ y) {P : K →ₐ[
   rw [← e1]
   exact (pointClass_eq_of_isNear hP h1 gP g1 (isNear_iff_isNear.1 hn)).symm
 
+omit [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] [∀ i, IsUltrametricDist (E i)] in
 theorem isNear_act_of_movePreservesIndex (hC : IsAttachedSystem T S)
     (hlink : ∀ i (c : g), ‖(T i).Φ ((T i).ι (algebraMap g K c)) - (T i).ι (algebraMap g K c)‖ < 1)
     (t : I) (hgt : S.MovePreservesIndex t)
@@ -106,6 +111,7 @@ theorem isNear_act_of_movePreservesIndex (hC : IsAttachedSystem T S)
   refine isNear_iff_isNear.2 (isNear_of_pointClass_eq (hP := hΘQ₁) (hQ := Desingularization.AbsorbingWords.GaussPointIsometries.mem_pointsOver_of_isTransformedEmbedding h2) (gP := gΘQ₁) (gQ := gQ₂) ?_)
   rw [eΘQ₁, ← m1, hcomm t _ _ _ hgt (isLegal_of_isTransformedEmbedding hC hQ gQ h1), ← eΘQ, m2]
 
+omit [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] [∀ i, IsUltrametricDist (E i)] in
 theorem isNear_act_of_pointClass_move_commute (hC : IsAttachedSystem T S)
     (hlink : ∀ i (c : g), ‖(T i).Φ ((T i).ι (algebraMap g K c)) - (T i).ι (algebraMap g K c)‖ < 1)
     (t : I) {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (gQ : HasResidueMap ι₀ Q)

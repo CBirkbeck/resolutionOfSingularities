@@ -35,6 +35,7 @@ theorem FormalFlowExtension.centerSubalgebra_centerSubalgebra_sup_adjoin_eq (S :
       localizationAtCenterSubalgebra (normValuation Ω) (Algebra.adjoin k S ⊔ Algebra.adjoin k (insert u RZ)) := by
   rw [localizationAtCenterSubalgebra_sup_left, sup_assoc, ← Algebra.adjoin_union, h, Set.insert_union]
 
+omit [IsUltrametricDist Ω] in
 theorem FormalFlowExtension.image_eq_image_inclusion {L L' : IntermediateField k Ω} (h : L ≤ L') (g : L' → Ω) (S : Subalgebra k Ω)
     (hS : ∀ x ∈ (S : Set Ω), x ∈ L) :
     (fun f : L' => g f) '' {f | (f : Ω) ∈ S} = (fun f : L => g (inclusion h f)) '' {f | (f : Ω) ∈ S} := by

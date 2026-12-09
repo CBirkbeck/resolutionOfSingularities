@@ -20,6 +20,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem wallTorification_of_torusPresentationProperties (hExtUp : StrictStableIdealExtends k) (hTG : GoodUnderToricMapOnWall k) (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hG : GradedSubalgebraProperties k)
     (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hCF : CubeProperties k) (hChF : ChainProperties k) (hStab : StabilityProperties k) (hK : PreservationProperties k) (hTor : TorusPresentationProperties k)
     (hS : PowerSeriesMapProperties k) (hIcl : IntegralClosureProperties k) (hCG : ClosureExtensionOfIdeal k) : Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.WallTorification k := by
@@ -28,6 +29,7 @@ theorem wallTorification_of_torusPresentationProperties (hExtUp : StrictStableId
     hCF hChF hStab hK hTor hB hV hG hI hN hS hIcl
   exact wallTorification k hExtUp hWO hTS hTG hB hV hN hCG
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsWallQuotient_of_cubeProperties (hExtUp : StrictStableIdealExtends k) (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hG : GradedSubalgebraProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k)
     (hIc : IntegralClosureProperties k) (hNF : NormalizationFinite k) (hNI : NormalizationInvariant k) (hCG : ClosureExtensionOfIdeal k) (hSO : StableUnderIdealOps k) (hChF : ChainProperties k)
     (hSt : StabilityProperties k) (hCF : CubeProperties k) : Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.ExistsWallQuotient k := by

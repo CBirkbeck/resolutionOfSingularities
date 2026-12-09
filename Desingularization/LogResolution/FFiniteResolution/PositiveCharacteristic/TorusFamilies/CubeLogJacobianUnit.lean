@@ -55,8 +55,8 @@ theorem cubeLogJacobianUnit_of_monomialsMemMono (k : Type u) [Field k] [Desingul
     simpa using this
   have hIsPt : IsPoint R' := isPoint_of_mem_spec_cubeChartOfGenerator hB hNF i v N hQ g hR hR'sp hdom
   have htr : HasPDegree (ringExpChar K') K' (Fintype.card ((Fin c.r ⊕ Fin c.c ⊕ Fin c.d) ⊕ ι)) := by
-    haveI := essFiniteType_of_isPoint hB hR
-    haveI := essFiniteType_of_isPoint hB hIsPt
+    have := essFiniteType_of_isPoint hB hR
+    have := essFiniteType_of_isPoint hB hIsPt
     have e1 : Algebra.trdeg k K' = ((Fintype.card ι : ℕ) : Cardinal.{u}) + Algebra.trdeg k K := by
       rw [trdeg_eq_add_card_of_algebraicIndependent i v hQ.2.1 hQ.2.2, add_comm]
     have h1 := ((pDegreeEqTrdegAddPDegree k).hasPDegree_add_iff_of_trdeg_eq_add (K := K') (K' := K) (n := c.r + c.c + c.d) e1).2 c.dim
@@ -94,7 +94,7 @@ theorem cubeLogJacobianUnit_of_monomialsMemMono (k : Type u) [Field k] [Desingul
     · simpa [ε, x] using heM l
     · simpa [ε, x] using hle ⟨_, hyR l, rfl⟩
     · simpa [ε, x] using hle ⟨_, hWR l, rfl⟩
-    · simp only [ε, x, Sum.elim_inr, if_true]
+    · simp only [ε, x, Sum.elim_inr, ite_true]
       exact ⟨v b, hvM b, 1, h1M, by rw [div_one]⟩
   have ha'1 : ∀ l, a' (Sum.inl l) = wordVarMap σ h h' hq (a l) := fun _ => rfl
   have ha'2 : ∀ b, a' (Sum.inr b) = torusVarOfCubeVar (M' := q'.N) σ h' b := fun _ => rfl
@@ -118,14 +118,14 @@ theorem cubeLogJacobianUnit_of_monomialsMemMono (k : Type u) [Field k] [Desingul
       (if ε r then C (x r)⁻¹ * τ' (x r) else τ' (x r))) = Matrix.fromBlocks (M.map i) 0 0 1 := by
     ext r l
     rcases r with (r | r | r) | b <;> rcases l with l | b'
-    · simp [x, ε, ha'1, ha'2, M, hτ', W1, W2, W3, W4, MvPowerSeries.coeff_C_mul, Matrix.one_apply, map_inv₀, hv0] <;> exact W1 _ _
-    · simp [x, ε, ha'1, ha'2, M, hτ', W1, W2, W3, W4, MvPowerSeries.coeff_C_mul, Matrix.one_apply, map_inv₀, hv0] <;> exact W2 _ _
-    · simp [x, ε, ha'1, ha'2, M, hτ', W1, W2, W3, W4, MvPowerSeries.coeff_C_mul, Matrix.one_apply, map_inv₀, hv0] <;> exact W1 _ _
-    · simp [x, ε, ha'1, ha'2, M, hτ', W1, W2, W3, W4, MvPowerSeries.coeff_C_mul, Matrix.one_apply, map_inv₀, hv0] <;> exact W2 _ _
-    · simp [x, ε, ha'1, ha'2, M, hτ', W1, W2, W3, W4, MvPowerSeries.coeff_C_mul, Matrix.one_apply, map_inv₀, hv0] <;> exact W1 _ _
-    · simp [x, ε, ha'1, ha'2, M, hτ', W1, W2, W3, W4, MvPowerSeries.coeff_C_mul, Matrix.one_apply, map_inv₀, hv0] <;> exact W2 _ _
-    · simp [x, ε, ha'1, ha'2, M, hτ', W1, W2, W3, W4, MvPowerSeries.coeff_C_mul, Matrix.one_apply, map_inv₀, hv0] <;> exact W3 _ _
-    · simp [x, ε, ha'1, ha'2, M, hτ', W1, W2, W3, W4, MvPowerSeries.coeff_C_mul, Matrix.one_apply, map_inv₀, hv0] <;>
+    · simp [x, ε, ha'1, M, hτ', MvPowerSeries.coeff_C_mul, map_inv₀]; exact W1 _ _
+    · simp [x, ε, ha'2, M, hτ', MvPowerSeries.coeff_C_mul]; exact W2 _ _
+    · simp [x, ε, ha'1, M, hτ']; exact W1 _ _
+    · simp [x, ε, ha'2, M, hτ']; exact W2 _ _
+    · simp [x, ε, ha'1, M, hτ']; exact W1 _ _
+    · simp [x, ε, ha'2, M, hτ']; exact W2 _ _
+    · simp [x, ε, ha'1, M, hτ', MvPowerSeries.coeff_C_mul, hv0]; exact W3 _ _
+    · simp [x, ε, ha'2, M, hτ', MvPowerSeries.coeff_C_mul, Matrix.one_apply];
       exact (congrArg (fun z => (v b)⁻¹ * z) (W4 b b')).trans (by split_ifs <;> simp [hv0 b])
   have hdetU : IsUnitIn R' (Matrix.of fun r l => coeff (Finsupp.single (a' l) 1)
       (if ε r then C (x r)⁻¹ * τ' (x r) else τ' (x r))).det := by

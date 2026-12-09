@@ -19,6 +19,7 @@ theorem isNearlyInvariant_mul {γ : F ≃+* F} (hγ : ∀ x, ‖γ x‖ = ‖x�
   · rw [norm_mul, hγ]; exact mul_lt_mul_of_pos_right ha (norm_pos_iff.2 (by rintro rfl; simp at hb))
   · rw [norm_mul]; exact mul_lt_mul_of_pos_left hb (norm_pos_iff.2 (by rintro rfl; simp at ha))
 
+omit [IsUltrametricDist F] in
 theorem isNearlyInvariant_inv {γ : F ≃+* F} (hγ : ∀ x, ‖γ x‖ = ‖x‖) {a : F} (ha : IsNearlyInvariant γ a) : IsNearlyInvariant γ a⁻¹ := by
   rcases ha with rfl | ha; · left; simp
   right
@@ -31,7 +32,7 @@ theorem isNearlyInvariant_inv {γ : F ≃+* F} (hγ : ∀ x, ‖γ x‖ = ‖x�
         gcongr
     _ = ‖a‖⁻¹ := by field_simp
 
-theorem isNearlyInvariant_eval {γ : F ≃+* F} (hγ : ∀ x, ‖γ x‖ = ‖x‖) {e : ℕ} (s : Fin e → F) (hs : ∀ i, γ (s i) = s i)
+theorem isNearlyInvariant_eval {γ : F ≃+* F} (_ : ∀ x, ‖γ x‖ = ‖x‖) {e : ℕ} (s : Fin e → F) (hs : ∀ i, γ (s i) = s i)
     (hs1 : ∀ i, ‖s i‖ ≤ 1) (P' : Subfield F) (hP : ∀ c ∈ P', IsNearlyInvariant γ c)
     (hG : ∀ G : MvPolynomial (Fin e) F, (∀ I, G.coeff I ∈ P') → ∀ I, ‖G.coeff I‖ ≤ ‖MvPolynomial.eval s G‖)
     (G : MvPolynomial (Fin e) F) (hGP : ∀ I, G.coeff I ∈ P') : IsNearlyInvariant γ (MvPolynomial.eval s G) := by
@@ -57,10 +58,10 @@ theorem isNearlyInvariant_eval {γ : F ≃+* F} (hγ : ∀ x, ‖γ x‖ = ‖x�
   · obtain ⟨I₀, hI₀, hmax⟩ := Finset.exists_max_image _
       (fun I => ‖(MvPolynomial.map (γ : F →+* F) G - G).coeff I * ∏ i ∈ I.support, s i ^ I i‖) hne
     refine lt_of_le_of_lt (norm_sum_le_of_norm_le _ _ (norm_nonneg _) hmax) ?_
-    rw [norm_mul, MvPolynomial.coeff_sub, MvPolynomial.coeff_map]
+    rw [norm_mul, AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_map]
     have hc : G.coeff I₀ ≠ 0 := by
       intro hc; apply (MvPolynomial.mem_support_iff.1 hI₀)
-      rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_map, hc, map_zero, sub_zero]
+      rw [AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_map, hc, map_zero, sub_zero]
     rcases hP _ (hGP I₀) with h | h
     · exact absurd h hc
     calc ‖(γ : F →+* F) (G.coeff I₀) - G.coeff I₀‖ * ‖∏ i ∈ I₀.support, s i ^ I₀ i‖
@@ -73,6 +74,7 @@ theorem isNearlyInvariant_eval {γ : F ≃+* F} (hγ : ∀ x, ‖γ x‖ = ‖x�
   · rw [hz]; simp only [MvPolynomial.support_zero, Finset.sum_empty, norm_zero]
     exact norm_pos_iff.2 h0
 
+omit [IsUltrametricDist F] in
 theorem exists_mvPolynomial_eval_eq_of_mem_closure {e : ℕ} (s : Fin e → F) (P' : Subfield F) {y : F}
     (hy : y ∈ Subring.closure ((P' : Set F) ∪ Set.range s)) :
     ∃ G : MvPolynomial (Fin e) F, (∀ I, G.coeff I ∈ P') ∧ MvPolynomial.eval s G = y := by
@@ -82,7 +84,7 @@ theorem exists_mvPolynomial_eval_eq_of_mem_closure {e : ℕ} (s : Fin e → F) (
     · exact ⟨MvPolynomial.C x, fun I => by rw [MvPolynomial.coeff_C]; split_ifs; exacts [hx, P'.zero_mem],
         by simp⟩
     · exact ⟨MvPolynomial.X i, fun I => by
-        rw [MvPolynomial.coeff_X']; split_ifs; exacts [P'.one_mem, P'.zero_mem], by simp⟩
+        rw [MvPolynomial.coeff_X]; split_ifs; exacts [P'.one_mem, P'.zero_mem], by simp⟩
   | zero => exact ⟨0, fun I => by simp [P'.zero_mem], by simp⟩
   | one => exact ⟨1, fun I => by rw [MvPolynomial.coeff_one]; split_ifs; exacts [P'.one_mem, P'.zero_mem],
       by simp⟩
@@ -91,7 +93,7 @@ theorem exists_mvPolynomial_eval_eq_of_mem_closure {e : ℕ} (s : Fin e → F) (
     exact ⟨G + G', fun I => by rw [MvPolynomial.coeff_add_apply]; exact P'.add_mem (hG I) (hG' I), by simp⟩
   | neg x _ hx =>
     obtain ⟨G, hG, rfl⟩ := hx
-    exact ⟨-G, fun I => by rw [MvPolynomial.coeff_neg]; exact P'.neg_mem (hG I), by simp⟩
+    exact ⟨-G, fun I => by rw [AddMonoidAlgebra.coeff_neg]; exact P'.neg_mem (hG I), by simp⟩
   | mul x y _ _ hx hy =>
     obtain ⟨G, hG, rfl⟩ := hx; obtain ⟨G', hG', rfl⟩ := hy
     exact ⟨G * G', fun I => by
@@ -109,6 +111,7 @@ theorem isNearlyInvariant_of_mem_closure {γ : F ≃+* F} (hγ : ∀ x, ‖γ x�
   exact isNearlyInvariant_mul hγ (isNearlyInvariant_eval hγ s hs hs1 P' hP hG G hGP)
     (isNearlyInvariant_inv hγ (isNearlyInvariant_eval hγ s hs hs1 P' hP hG G' hGP'))
 
+omit [IsUltrametricDist F] in
 theorem map_mem_closure_union_range {γ : F ≃+* F} {e : ℕ} (s : Fin e → F) (hs : ∀ i, γ (s i) = s i)
     (P' : Subfield F) (hP : ∀ c ∈ P', γ c ∈ P') :
     ∀ y ∈ Subfield.closure ((P' : Set F) ∪ Set.range s),

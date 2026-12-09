@@ -15,6 +15,7 @@ def IsIntegralPolyOver (E : Subfield P) {σ : Type} (q : MvPolynomial σ P) : Pr
 section
 variable (E : Subfield P) {σ : Type}
 
+omit [IsUltrametricDist P] in
 lemma isIntegralPolyOver_zero : IsIntegralPolyOver E (0 : MvPolynomial σ P) := fun α => by simp [E.zero_mem]
 
 lemma isIntegralPolyOver_add {p q : MvPolynomial σ P} (hp : IsIntegralPolyOver E p) (hq : IsIntegralPolyOver E q) : IsIntegralPolyOver E (p + q) :=
@@ -23,6 +24,7 @@ lemma isIntegralPolyOver_add {p q : MvPolynomial σ P} (hp : IsIntegralPolyOver 
     exact ⟨E.add_mem (hp α).1 (hq α).1,
       (Desingularization.SemistableReduction.AnalyticFrames.ResidueAction.norm_add_le_max _ _).trans (max_le (hp α).2 (hq α).2)⟩
 
+omit [IsUltrametricDist P] in
 lemma isIntegralPolyOver_C {c : P} (hc : c ∈ E) (hc1 : ‖c‖ ≤ 1) :
     IsIntegralPolyOver E (MvPolynomial.C c : MvPolynomial σ P) :=
   fun α => by
@@ -32,12 +34,14 @@ lemma isIntegralPolyOver_C {c : P} (hc : c ∈ E) (hc1 : ‖c‖ ≤ 1) :
     · exact ⟨hc, hc1⟩
     · simp [E.zero_mem]
 
+omit [IsUltrametricDist P] in
 lemma isIntegralPolyOver_one : IsIntegralPolyOver E (1 : MvPolynomial σ P) := by
   simpa using isIntegralPolyOver_C E (σ := σ) E.one_mem (by simp)
 
+omit [IsUltrametricDist P] in
 lemma isIntegralPolyOver_X (ν : σ) : IsIntegralPolyOver E (MvPolynomial.X ν : MvPolynomial σ P) := fun α => by
   classical
-  rw [MvPolynomial.coeff_X']
+  rw [MvPolynomial.coeff_X]
   split_ifs
   · exact ⟨E.one_mem, by simp⟩
   · simp [E.zero_mem]
@@ -49,7 +53,7 @@ lemma isIntegralPolyOver_mul {p q : MvPolynomial σ P} (hp : IsIntegralPolyOver 
     refine ⟨E.sum_mem fun x _ => E.mul_mem (hp _).1 (hq _).1,
       IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_⟩
     rw [norm_mul]
-    exact mul_le_one₀ (hp _).2 (norm_nonneg _) (hq _).2
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hp _).2).trans (hq _).2
 
 end
 
@@ -63,6 +67,7 @@ def IsPolynomialCombination (y : P) : Prop := ∃ q : (Fin M → Fin D) → MvPo
 
 variable {D x a₀ E}
 
+omit [IsUltrametricDist P] in
 lemma isPolynomialCombination_zero : IsPolynomialCombination E D x a₀ 0 := ⟨fun _ => 0, fun _ => isIntegralPolyOver_zero E, by simp⟩
 
 lemma isPolynomialCombination_add {y y' : P} (h : IsPolynomialCombination E D x a₀ y) (h' : IsPolynomialCombination E D x a₀ y') : IsPolynomialCombination E D x a₀ (y + y') := by
@@ -89,6 +94,7 @@ lemma isPolynomialCombination_eval_mul {R : MvPolynomial (Fin r) P} (hR : IsInte
   refine Finset.sum_congr rfl fun J _ => ?_
   rw [map_mul]; ring
 
+omit [IsUltrametricDist P] in
 lemma isPolynomialCombination_boundedMonomial (J : Fin M → Fin D) : IsPolynomialCombination E D x a₀ (boundedMonomial D x J) := by
   classical
   refine ⟨fun J' => if J' = J then 1 else 0, fun J' => ?_, ?_⟩
@@ -97,8 +103,9 @@ lemma isPolynomialCombination_boundedMonomial (J : Fin M → Fin D) : IsPolynomi
     · exact isIntegralPolyOver_one E
     · exact isIntegralPolyOver_zero E
   · simp only [apply_ite (MvPolynomial.eval a₀), map_one, map_zero, ite_mul, one_mul, zero_mul,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
+omit [IsUltrametricDist P] in
 lemma boundedMonomial_update (J : Fin M → Fin D) (a : Fin M) (v : Fin D) :
     boundedMonomial D x (Function.update J a v) = x a ^ (v : ℕ) * ∏ b ∈ Finset.univ.erase a, x b ^ (J b : ℕ) := by
   classical
@@ -107,6 +114,7 @@ lemma boundedMonomial_update (J : Fin M → Fin D) (a : Fin M) (v : Fin D) :
   refine Finset.prod_congr rfl fun b hb => ?_
   rw [Function.update_of_ne (Finset.ne_of_mem_erase hb)]
 
+omit [IsUltrametricDist P] in
 lemma boundedMonomial_eq_mul_prod_erase (J : Fin M → Fin D) (a : Fin M) :
     boundedMonomial D x J = x a ^ (J a : ℕ) * ∏ b ∈ Finset.univ.erase a, x b ^ (J b : ℕ) := by
   classical

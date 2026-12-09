@@ -15,11 +15,11 @@ theorem sum_coordinateForm_mul {M : ℕ} (f : Fin e → Fin M) (z : Fin M → Ω
 
 theorem evalWord_nearWordsLeft_nearIndexThetaAdd : evalWord m (nearWordsLeft n nA e (nearIndexThetaAdd n nA)) (Fin.append (Fin.append s c) z') Q =
     m (thetaLetterIndex n nA true) c (m (thetaLetterIndex n nA true) s Q) := by
-  simp [nearWordsLeft, nearIndexThetaAdd, evalWord, nearPairSForm, nearPairCForm, sum_coordinateForm_mul, Fin.append_left, Fin.append_right, append_addNat]
+  simp [nearWordsLeft, nearIndexThetaAdd, evalWord, nearPairSForm, nearPairCForm, sum_coordinateForm_mul, Fin.append_left, append_addNat]
 
 theorem evalWord_nearWordsRight_nearIndexThetaAdd : evalWord m (nearWordsRight n nA e (nearIndexThetaAdd n nA)) (Fin.append (Fin.append s c) z') Q =
     m (thetaLetterIndex n nA true) (s + c) Q := by
-  simp [nearWordsRight, nearIndexThetaAdd, evalWord, nearPairSForm, nearPairCForm, coordinateForm, Finset.sum_add_distrib, add_mul, Fin.append_left, Fin.append_right, append_addNat]
+  simp [nearWordsRight, nearIndexThetaAdd, evalWord, nearPairSForm, nearPairCForm, coordinateForm, Finset.sum_add_distrib, add_mul, Fin.append_left, append_addNat]
   rfl
 
 theorem evalWord_nearWordsLeft_nearIndexFamilySwap (t : Fin n) : evalWord m (nearWordsLeft n nA e (nearIndexFamilySwap n nA t)) (Fin.append (Fin.append s c) z') Q =

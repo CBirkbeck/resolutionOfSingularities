@@ -18,7 +18,7 @@ end
 
 variable (k : Type u) [Field k] (p : ℕ)
 
-def TaylorMapsCompatible (κ : QuotientKind) : Prop := ForallDescentLevel k p κ fun {_ P _ _ _ _ _ _ _ η n t j hj} _ _ Y =>
+def TaylorMapsCompatible (κ : QuotientKind) : Prop := ForallDescentLevel k p κ fun {_ P _ _ _ _ _ η n t j hj} _ _ _ Y =>
   (∀ (f f' : Y.O) I, (f' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀) = hasseDeriv I (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀) →
     coeff I (Y.tayj ⟨Y.ξ f, Y.O_le f⟩) = Y.ξ f') ∧
   (∀ h : Y.S.M, ∃ hx : η h ∈ Y.KKj, Y.tayj ⟨η h, hx⟩ = Y.S.Φ h) ∧
@@ -27,7 +27,7 @@ def TaylorMapsCompatible (κ : QuotientKind) : Prop := ForallDescentLevel k p κ
   (∀ (x : Y.T.K') I, coeff I (Y.tay' x) ∈ Y.T.K') ∧
   ∀ m (x : Y.T.K'), (x : P) = η (t (Fin.castLE hj m)) → Y.tay' x = Y.β' m
 
-def IsHomogeneousPolydisc (κ : QuotientKind) : Prop := ForallDescentLevel k p κ fun {_ P _ _ _ _ _ _ _ _ _ _ j _} _ _ Y =>
+def IsHomogeneousPolydisc (κ : QuotientKind) : Prop := ForallDescentLevel k p κ fun {_ P _ _ _ _ _ _ _ _ j _} _ _ _ Y =>
   ∀ G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P, ∃ β : Fin j → G.O, (∀ m, (β m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Y.β' m) ∧ Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousPolydisc k p G β
 
 def BlockNormTranslationInvariant : Prop := ForallSmallIsometricPoint k p fun {K P _ _ _ _ _ _} _ η => ∀ (n : ℕ) (t : Fin n → K) (j : ℕ) (hj : j ≤ n)
@@ -36,7 +36,7 @@ def BlockNormTranslationInvariant : Prop := ForallSmallIsometricPoint k p fun {K
     ∀ (r : ℕ) (c : Fin r → P) (h : Fin r → S.M),
       blockNorm S hj (fun m => a (Fin.castLE hj m)) (fun s => g (c s)) h = blockNorm S hj 0 c h
 
-def BlockNormEqFlagHullNorm (κ : QuotientKind) : Prop := ForallDescentLevel k p κ fun {_ P _ _ _ _ _ _ _ η _ t j hj} _ _ Y =>
+def BlockNormEqFlagHullNorm (κ : QuotientKind) : Prop := ForallDescentLevel k p κ fun {_ P _ _ _ _ _ η _ t j hj} _ _ _ Y =>
   ∀ (E : BigIsometricExtension k P) (S' : TangentModelData p (E.i.comp η) t j), IsBaseChange Y.S E S' →
     (∀ (r : ℕ) (c : Fin r → E.Q) (h : Fin r → Y.S.M) (h' : Fin r → S'.M), (∀ s, (h' s).1 = (h s).1) →
       blockNorm S' hj 0 c h' = Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, c s • map (E.i : P →+* E.Q) (Y.Hj.ex (h s)))) ∧
@@ -45,24 +45,24 @@ def BlockNormEqFlagHullNorm (κ : QuotientKind) : Prop := ForallDescentLevel k p
     ∀ γ : E.Q ≃ₐ[k] E.Q, IsIsometryFixing (E.i '' Y.Kj) γ → ∀ (r : ℕ) (c : Fin r → E.Q) (h' : Fin r → S'.M),
       blockNorm S' hj 0 (fun s => γ (c s)) h' = blockNorm S' hj 0 c h'
 
-def BlockNormEqHullNorm (κ : QuotientKind) : Prop := ForallDescentLevel k p κ fun {_ P _ _ _ _ _ _ _ η _ t j hj} _ _ Y =>
+def BlockNormEqHullNorm (κ : QuotientKind) : Prop := ForallDescentLevel k p κ fun {_ P _ _ _ _ _ η _ t j hj} _ _ _ Y =>
   ∀ (E : BigIsometricExtension k P) (S' : TangentModelData p (E.i.comp η) t j), IsBaseChange Y.S E S' →
     ∀ (r : ℕ) (c : Fin r → E.Q) (h' : Fin r → S'.M),
       blockNorm S' hj 0 c h' = Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, c s • map (E.i : P →+* E.Q) (Y.T.H.ex ⟨(h' s).1, trivial⟩))
 
-def ExistsTaylorPointOfIsometry (κ : QuotientKind) : Prop := ForallDescentLevel k p κ fun {_ P _ _ _ _ _ _ _ _ n _ j _} _ _ Y =>
+def ExistsTaylorPointOfIsometry (κ : QuotientKind) : Prop := ForallDescentLevel k p κ fun {_ P _ _ _ _ _ _ n _ j _} _ _ _ Y =>
   ∀ (E : BigIsometricExtension k P) (σ : E.Q ≃ₐ[k] E.Q), IsIsometryFixing (E.i '' Y.T.K') σ →
     ∃ (a : Fin j → E.Q) (g : E.Q ≃ₐ[k] E.Q), Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a ∧ Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g ∧
       (∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a (map (E.i : P →+* E.Q) (Y.w m)) = 0) ∧
       (∀ x : Y.KKj, g (E.i x) = Desingularization.NonarchimedeanAnalysis.evalTsum (extendByZero n a) (map (E.i : P →+* E.Q) (Y.tayj x))) ∧
       ∀ x ∈ Y.Kj, g (E.i x) = σ (E.i x)
 
-def BlockNormInvariantOfIsometry : Prop := ForallDescentLevel k p .inv fun {_ P _ _ _ _ _ _ _ η _ t j hj} _ _ Y =>
+def BlockNormInvariantOfIsometry : Prop := ForallDescentLevel k p .inv fun {_ P _ _ _ _ _ η _ t j hj} _ _ _ Y =>
   ∀ (E : BigIsometricExtension k P) (S' : TangentModelData p (E.i.comp η) t j), IsBaseChange Y.S E S' →
     ∀ σ : E.Q ≃ₐ[k] E.Q, IsIsometryFixing (E.i '' Y.T.K') σ → ∀ (r : ℕ) (c : Fin r → E.Q) (h' : Fin r → S'.M),
       blockNorm S' hj 0 (fun s => σ (c s)) h' = blockNorm S' hj 0 c h'
 
-def TaylorPointFixingFrameIsOrigin : Prop := ForallDescentLevel k p .inv fun {_ P _ _ _ _ _ _ _ η _ _ j _} _ _ Y =>
+def TaylorPointFixingFrameIsOrigin : Prop := ForallDescentLevel k p .inv fun {_ P _ _ _ _ _ η _ _ j _} _ _ _ Y =>
   ∀ (F : OrthonormalFlagFrame Y.T.toUltrametricSetting), FrobeniusFiniteFrameDatum F → ∀ (E : BigIsometricExtension k P) (e : Fin j → E.Q) (φ : Y.T.K' →+* E.Q), Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc e →
     (∀ x, φ x = Desingularization.NonarchimedeanAnalysis.evalTsum e (map (E.i : P →+* E.Q) (Y.tay' x))) →
     (∀ x : Y.T.K', (x : P) ∈ η '' Y.T.B₀ → φ x = E.i x) →

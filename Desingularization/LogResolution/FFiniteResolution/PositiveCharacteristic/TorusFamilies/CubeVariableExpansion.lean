@@ -29,7 +29,7 @@ theorem eq_on_adjoin_of_eq_on_algebraMap {L : Type u} [CommRing L] (S : Set K)
       _ = (φ x * φ x⁻¹) * ψ x⁻¹ := by rw [← hx]; ring
       _ = ψ x⁻¹ := by rw [h1, one_mul]
 
-theorem expansion_map_eq_rename_mapCoeffs (hB : PowerSeriesHomExtensionLaws k) (hpc : ∀ l e, (G'.pc (fun b => Sum.elim l e (σ b)) : Set K') = cubeGradedPiece i G v l e)
+theorem expansion_map_eq_rename_mapCoeffs (_ : PowerSeriesHomExtensionLaws k) (hpc : ∀ l e, (G'.pc (fun b => Sum.elim l e (σ b)) : Set K') = cubeGradedPiece i G v l e)
     (hN : tor.N = j) (hN' : tor'.N = j')
     (hτ : ∀ l : Fin j → ℤ, ∀ f ∈ G.pc l, tor.τ f * ∏ b : Fin tor.N, (1 + X b) ^ (-l (Fin.cast hN b)).toNat =
       C f * ∏ b : Fin tor.N, (1 + X b) ^ (l (Fin.cast hN b)).toNat)
@@ -66,7 +66,7 @@ theorem expansion_cubeVariable_eq (hpc : ∀ l e, (G'.pc (fun b => Sum.elim l e 
       refine ⟨1, G.one, ?_⟩
       rw [map_one, one_mul, Fintype.prod_eq_single a]
       · simp
-      · intro b hb; simp [Pi.single_apply, hb]
+      · intro b hb; simp [hb]
     exact this
   have h1 := hτ' _ _ hva
   have e1 := prod_one_add_X_pow_cast_eq_mul (R := K') σ hN' (fun s => (-Sum.elim (0 : Fin j → ℤ) (Pi.single a (1 : ℤ)) s).toNat)
@@ -76,12 +76,12 @@ theorem expansion_cubeVariable_eq (hpc : ∀ l e, (G'.pc (fun b => Sum.elim l e 
   have p1 : ∀ b : ι, (-((Pi.single a 1 : ι → ℤ) b)).toNat = 0 := by
     intro b; by_cases hb : b = a
     · subst hb; simp
-    · simp [Pi.single_apply, hb]
+    · simp [hb]
   have p2 : (∏ b : ι, (1 + X ((cubeTorusVarEquiv σ hN').symm (Sum.inr b)) : MvPowerSeries (Fin tor'.N) K') ^
       ((Pi.single a 1 : ι → ℤ) b).toNat) = 1 + X ((cubeTorusVarEquiv σ hN').symm (Sum.inr a)) := by
     rw [Fintype.prod_eq_single a]
     · simp
-    · intro b hb; simp [Pi.single_apply, hb]
+    · intro b hb; simp [hb]
   simp only [Sum.elim_inl, Sum.elim_inr, Pi.zero_apply, neg_zero, Int.toNat_zero, pow_zero,
     Finset.prod_const_one, one_mul, p1, mul_one, p2] at h1
   exact h1

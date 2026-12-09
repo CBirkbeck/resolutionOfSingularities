@@ -11,11 +11,13 @@ variable {Λ K₂ K₃ : Type u} [CommRing Λ] [Field K₂] [Algebra Λ K₂] [F
   (hmap : ∀ x : AA₀, algebraMap K₂ K₃ (x : K₂) = ((φ x : AA) : K₃))
 include hmap
 
+omit [FaithfulSMul Λ K₂] [FaithfulSMul Λ K₃] in
 theorem le_comapBase_localizationAt (P : Ideal AA) [hP : P.IsPrime] : AA₀ ≤ comapBase (K := K₂) (localizationAt AA P) := fun x hx => by
   show algebraMap K₂ K₃ x ∈ localizationAt AA P
   rw [show x = ((⟨x, hx⟩ : AA₀) : K₂) from rfl, hmap]
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec ⟨P, hP, rfl⟩ (φ ⟨x, hx⟩).2
 
+omit [FaithfulSMul Λ K₂] [FaithfulSMul Λ K₃] in
 theorem dominates_comapBase_localizationAt (P : Ideal AA) [hP : P.IsPrime] :
     Dominates (comapBase (K := K₂) (localizationAt AA P)) (localizationAt AA₀ (P.comap φ)) := by
   have hloc : IsLocalSubalgebra (comapBase (K := K₂) (localizationAt AA P)) := LaurentChartExtendedIdeal.isLocalSubalgebra_comapBase (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_localizationAt hP)
@@ -29,6 +31,7 @@ theorem dominates_comapBase_localizationAt (P : Ideal AA) [hP : P.IsPrime] :
     exact (hd.2 ⟨Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec hR a.2, hn⟩).2 hu
   rw [e1, LaurentChartExtendedIdeal.isUnitIn_comapBase_iff, hmap, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_localizationAt_iff hP, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_localizationAt_iff hQ, Ideal.mem_comap]
 
+omit [IsScalarTower Λ K₂ K₃] [FaithfulSMul Λ K₂] [FaithfulSMul Λ K₃] in
 theorem isUnitIn_iff_forall_away_mem (h : AA₀) (hh0 : (h : K₂) ≠ 0) {R : Subalgebra Λ K₃} (hR : R ∈ spec AA) :
     IsUnitIn R ((φ h : AA) : K₃) ↔ ∀ a ∈ away AA₀ (h : K₂), algebraMap K₂ K₃ a ∈ R := by
   have hAR := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec hR
@@ -45,6 +48,7 @@ theorem isUnitIn_iff_forall_away_mem (h : AA₀) (hh0 : (h : K₂) ≠ 0) {R : S
     · rw [← hmap]; exact (map_ne_zero _).2 hh0
     · rw [← hmap, ← map_inv₀]; exact hall _ (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.inv_mem_away _ _)
 
+omit [FaithfulSMul Λ K₂] [FaithfulSMul Λ K₃] hmap φ AA₀ AA in
 theorem pullToExtension_eq_spanIn (X : PointSpace Λ K₂) (J : IdealSheaf Λ K₂) (g : K₂) (hJ : ∀ R ∈ X, J R = spanIn R {g})
     (R' : Subalgebra Λ K₃) (hex : ∃ R ∈ X, Dominates (comapBase R') R) :
     pullToExtension X J R' = spanIn R' {algebraMap K₂ K₃ g} := by
@@ -67,6 +71,7 @@ theorem pullToExtension_eq_spanIn (X : PointSpace Λ K₂) (J : IdealSheaf Λ K�
     rw [hJ R hR]
     exact Submodule.subset_span rfl
 
+omit [FaithfulSMul Λ K₂] [FaithfulSMul Λ K₃] in
 theorem adjoin_eq_away (h : AA₀) (hh0 : (h : K₂) ≠ 0) {e : ℕ} (z : Fin e → AA) (w : Fin (0 + e) → K₃)
     (hw : ∀ i, w i = ((z (Fin.cast (zero_add e) i) : AA) : K₃))
     (hgen : ∀ a : AA, ∃ (k : ℕ) (q : MvPolynomial (Fin e) AA₀), φ h ^ k * a = MvPolynomial.eval₂ φ.toRingHom z q) :
@@ -159,6 +164,6 @@ theorem symmetricAlgebraProjectionIsLocallyTrivial (Λ : Type u) [CommRing Λ] [
       ext R''
       exact ⟨fun hR => ⟨hR.1, (isUnitIn_iff_forall_away_mem φ hmap h hh0 hR.1).1 hR.2⟩,
         fun hR => ⟨hR.1, (isUnitIn_iff_forall_away_mem φ hmap h hh0 hR.1).2 hR.2⟩⟩
-  · rw [hπ₃ R' hR', pullToExtension_eq_spanIn φ hmap F₂.X (pullback F₂.X F₂.π) _ hπ₂ R' (hup R' hR'), hmap]
+  · rw [hπ₃ R' hR', pullToExtension_eq_spanIn F₂.X (pullback F₂.X F₂.π) _ hπ₂ R' (hup R' hR'), hmap]
 
 end Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras

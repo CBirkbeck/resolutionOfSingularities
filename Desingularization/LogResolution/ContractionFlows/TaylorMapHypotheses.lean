@@ -25,9 +25,11 @@ lemma smul_integers_eq_coe_smul (r : integers P) (x : Desingularization.Nonarchi
     MvPowerSeries.algebraMap_apply]
   rfl
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_X_polydiscSeries (m : Fin j) : CoeffNormLeOne (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_C {a : P} (ha : ‖a‖ ≤ 1) : CoeffNormLeOne (C a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_C]; split_ifs <;> simp [ha]
 
@@ -52,6 +54,7 @@ section
 variable {p : ℕ} [Fact p.Prime] [CharP P p] {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
   {T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
 
+omit [Fact (Nat.Prime p)] [CharP P p] [IsUltrametricDist P] in
 lemma isIntegralOfLevel_of_isIntegralCoordinates {i : Fin j} {N : ℕ} {c : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hc : IsIntegralCoordinates T i p N c) (m : Fin j) :
     IsIntegralOfLevel T i p N (c m) := by
   have := hc.2.1 (X m) (coeffNormLeOne_X_polydiscSeries m)
@@ -76,7 +79,7 @@ theorem exists_norm_hasseDerivAlong_le_of_isIntegralCoordinates (H : TaylorMapHy
     rw [map_mul, constantCoeff_subst_of_constantCoeff_eq_zero hc0, norm_mul]
     have h1 : ‖constantCoeff (MvPowerSeries.pderiv (R := P) m G)‖ ≤ 1 := by
       rw [← coeff_zero_eq_constantCoeff_apply, coeff_pderiv, norm_mul]
-      exact mul_le_one₀ (by simpa using hG _) (norm_nonneg _) (by simp)
+      exact (mul_le_of_le_one_left (norm_nonneg _) (by simpa using hG _)).trans (by simp)
     calc ‖constantCoeff (MvPowerSeries.pderiv (R := P) m G)‖ * ‖constantCoeff (hasseDerivAlong T i (p ^ N) (c m))‖
         ≤ 1 * ‖κ‖ := mul_le_mul h1 (hm₀ m (Finset.mem_univ _)) (norm_nonneg _) zero_le_one
       _ = ‖κ‖ := one_mul _

@@ -75,6 +75,6 @@ lemma Ultralimit.eventually_eq_of_toLimit_eq_of_separable (f : G.E[X]) (hf : f.S
 lemma map_eq_map_of_eqOn_of_coeff_mem_closure {K L : Type*} [Field K] [Field L] (T₁ T₂ : K →+* L) (s : Set K)
     (h : ∀ x ∈ s, T₁ x = T₂ x) (f : K[X]) (hf : ∀ i, f.coeff i ∈ Subfield.closure s) :
     f.map T₁ = f.map T₂ :=
-  Polynomial.ext fun i => by rw [coeff_map, coeff_map]; exact RingHom.eqOn_field_closure h (hf i)
+  AddMonoidAlgebra.ext <| Finsupp.ext fun i => by rw [coeff_map, coeff_map]; exact RingHom.eqOn_field_closure h (hf i)
 
 end Desingularization.SemistableReduction.UniversalPolydiscs.RootNormEstimates

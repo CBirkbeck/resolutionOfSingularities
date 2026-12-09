@@ -25,7 +25,7 @@ theorem exists_isIsometryFixing_tendsto_of_cardLtResidueField (hE : Desingulariz
   have hMad : ∀ x ∈ M, x ∈ IntermediateField.adjoin k A := fun x hx =>
     IntermediateField.subset_adjoin k A (hMA hx)
   obtain ⟨y, hy⟩ := exists_norm_eval_eq_of_multiplicative hE hBig (IntermediateField.adjoin k A) h0 hM' Φ
-    (fun x _ => tendsto_nhds_unique (hΦ _) (by simpa using tendsto_const_nhds))
+    (fun x _ => tendsto_nhds_unique (hΦ _) (by simp))
     (fun F G _ _ => ⟨tendsto_nhds_unique (hΦ (F * G)) (by simpa [map_mul, norm_mul] using (hΦ F).mul (hΦ G)),
       le_of_tendsto_of_tendsto' (hΦ (F + G)) ((hΦ F).max (hΦ G)) fun n => by
         simpa [map_add] using IsUltrametricDist.norm_add_le_max _ _⟩)
@@ -41,7 +41,7 @@ theorem exists_isIsometryFixing_tendsto_of_cardLtResidueField (hE : Desingulariz
       IntermediateField.adjoin k A := by
     intro I
     classical
-    rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_X', MvPolynomial.coeff_C]
+    rw [AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_X, MvPolynomial.coeff_C]
     refine sub_mem ?_ ?_ <;> split_ifs
     exacts [one_mem _, zero_mem _, ha j, zero_mem _]
   have e1 := hy _ hF

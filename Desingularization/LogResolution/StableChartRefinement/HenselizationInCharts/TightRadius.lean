@@ -5,7 +5,7 @@ open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
 namespace BoundedCoefficients
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω}
 
@@ -98,7 +98,7 @@ theorem isTightAt_radius_or_radius_eq_radiusCap [Desingularization.PerfectBaseFi
   have hQ : ∀ f : C.R, ‖Q f - (f : Ω)‖₊ ≤ r := fun f => by
     show ‖evalSeries A (b 0) ⟨f, hK f.2⟩ - (f : Ω)‖₊ ≤ r
     simpa using nnnorm_evalSeries_sub_le A (hRB f) hbn.le hr1
-  have hNear : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsNear (normValuation Ω) C ((L.val).comp (Subalgebra.inclusion hK)) Q r := by
+  have hNear : Desingularization.LogResolution.LocalUniformizationCharts.IsNear' (normValuation Ω) C ((L.val).comp (Subalgebra.inclusion hK)) Q r := by
     refine ⟨⟨r, hr1, fun f => hQ f⟩, fun i f n hf hn => ?_⟩
     · show ‖Q f - (f : Ω)‖₊ ≤ r * ‖(n : Ω)‖₊
       rcases i with j | j
@@ -111,7 +111,7 @@ theorem isTightAt_radius_or_radius_eq_radiusCap [Desingularization.PerfectBaseFi
         have := nnnorm_evalSeries_sub_le A hbd hbn.le hr1
         simpa [mul_comm] using this
       · have hn1 : (n : Ω) = 1 := hn
-        rw [hn1, nnnorm_one, mul_one]
+        rw [hn1, nnNorm_one, mul_one]
         exact hQ f
   obtain ⟨Q', hQ'1, hQ'2⟩ := (expNegEpsBounds_and_existsFieldLiftNear p hk0).2 κ L hE C hCG hK Ω (normValuation Ω) isCompleteValuation_normValuation L.val Q r (fun f => rfl) hNear
     (by rw [heps, one_pow]; exact hr1)
@@ -128,7 +128,7 @@ theorem isTightAt_radius_or_radius_eq_radiusCap [Desingularization.PerfectBaseFi
     have h3 : ‖evalSeries A (b 0) n - (n : Ω)‖₊ ≤ ‖(n : Ω)‖₊ :=
       h2.trans (mul_le_of_le_one_left zero_le hr1.le)
     have h4 : ‖evalSeries A (b 0) n‖₊ ≤ ‖(n : Ω)‖₊ := by
-      have := IsUltrametricDist.nnnorm_add_le_max (evalSeries A (b 0) n - (n : Ω)) (n : Ω)
+      have := IsUltrametricDist.nnNorm_add_le_max (evalSeries A (b 0) n - (n : Ω)) (n : Ω)
       rw [sub_add_cancel] at this
       exact this.trans (max_le h3 le_rfl)
     exact fun e => (nnnorm_coeff_mul_pow_le_nnnorm_evalSeries A hr1 hb hbn.le hbd e).trans h4

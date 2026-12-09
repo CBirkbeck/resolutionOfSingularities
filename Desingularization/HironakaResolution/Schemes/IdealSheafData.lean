@@ -303,7 +303,7 @@ theorem eq_top_iff_support_eq_empty {X : Scheme.{u}} (I : X.IdealSheafData) :
 
 theorem support_nonempty_iff_ne_top {X : Scheme.{u}} (I : X.IdealSheafData) :
     (I.support : Set X).Nonempty ↔ I ≠ ⊤ := by
-  rw [ne_eq, eq_top_iff_support_eq_empty, Set.nonempty_iff_ne_empty, ne_eq]
+  rw [ne_eq, eq_top_iff_support_eq_empty, ← Set.ne_empty_iff_nonempty, ne_eq]
 
 theorem notMem_support_of_comap_ι_eq_top (I : Y.IdealSheafData) {U : Y.Opens}
     (h : I.comap U.ι = ⊤) {x : Y} (hxU : x ∈ U) : x ∉ I.support := by
@@ -341,7 +341,7 @@ theorem mem_support_iff_ideal_le_primeIdealOf {X : Scheme.{u}} (I : X.IdealSheaf
     Scheme.mem_zeroLocus_iff]
   constructor
   · intro h
-    rw [SetLike.le_def]
+    rw [IsConcreteLE.le_iff]
     intro f hf
     have hb := h f hf
     rw [mem_basicOpen_iff_notMem_primeIdealOf hU hx f] at hb

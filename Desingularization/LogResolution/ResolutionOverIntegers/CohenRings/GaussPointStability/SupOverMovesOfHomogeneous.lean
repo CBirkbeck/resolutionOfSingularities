@@ -27,12 +27,14 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O}
 
+omit [FaithfulSMul k K] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.mk_prod_coord_pow_eq_toQuotient_prod_coordinate_pow {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) :
     Ideal.Quotient.mk _ (∏ i, c.C.coord i ^ c.C.α i) = c.fch.ι (∏ i, c.xA i ^ c.C.α i) := by
   rw [map_prod, map_prod]
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [map_pow, map_pow, c.hx i]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.toFun_chartBoundaryGenerator_eq_untiltNorm {m : ℕ} {t : Fin m → k} (hCy : UntiltFieldIsValued V) {F₀ : EquivariantBoundaryVariety k K 0} {c : ZariskiChart p F₀.π F₀.X}
     {Q : UntiltPoint V k K' t} {wQ : LocalSeminorm k K'} (hwQ : Q.LiesOver wQ) {j : c.S →+* WittVector p O} {τ : Fin c.n → O}
     (hl : IsChartLift c (IsScalarTower.toAlgHom k K K') Q j τ) :
@@ -40,6 +42,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [hwQ.2]
   exact seminorm_chartElement_eq_untiltNorm hCy hl _ _ (mk_prod_coord_pow_eq_toQuotient_prod_coordinate_pow c)
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.toFun_chartElement_le_max_and_untiltNorm_le_max {m : ℕ} {t : Fin m → k} (hCy : UntiltFieldIsValued V) {F₀ : EquivariantBoundaryVariety k K 0} {c : ZariskiChart p F₀.π F₀.X}
     {Q : UntiltPoint V k K' t} {wQ : LocalSeminorm k K'} (hwQ : Q.LiesOver wQ) {j : c.S →+* WittVector p O} {τ : Fin c.n → O}
     (hl : IsChartLift c (IsScalarTower.toAlgHom k K K') Q j τ) (hd : IsDistinguished V (j (c.C.definingEquation p))) {L : ℕ} (s : c.S) (a : c.A)
@@ -218,7 +221,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [← hG] at hi
     have hsbe : e ^ (K₀ + M) ≤ sb i := by
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have := mul_lt_mul_of_pos_left hlt (hlam i)
       linarith [hlm i]
     have hmax : max (sb i) (e ^ (K₀ + M)) = sb i := max_eq_left hsbe

@@ -4,6 +4,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.IntegralOverIdea
 
 variable {A : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A]
 
+omit [IsDomain A] in
 theorem length_quotient_ne_top_of_ne_bot (hdim : ∀ q : Ideal A, q.IsPrime → q ≠ ⊥ → q.IsMaximal)
     {J : Ideal A} (hJ : J ≠ ⊥) : Module.length A (A ⧸ J) ≠ ⊤ := by
   have : Ring.KrullDimLE 0 (A ⧸ J) := Ring.KrullDimLE.mk₀ fun I hI => by
@@ -25,6 +26,7 @@ theorem length_quotient_ne_top_of_ne_bot (hdim : ∀ q : Ideal A, q.IsPrime → 
     Ideal.Quotient.mk_surjective]
   exact Module.length_ne_top
 
+omit [IsNoetherianRing A] in
 theorem length_map_mkQ_eq_length_quotient_span (x : A) (hx : x ≠ 0) (J : Ideal A) (hfin : Module.length A (A ⧸ J) ≠ ⊤) :
     Module.length A (Submodule.map (Ideal.span {x} * J).mkQ J) =
       Module.length A (A ⧸ Ideal.span {x}) := by
@@ -83,6 +85,7 @@ theorem length_map_mkQ_eq_length_quotient_span (x : A) (hx : x ≠ 0) (J : Ideal
   rw [e1] at e2
   exact WithTop.add_right_cancel hfin (e2.trans (add_comm _ _))
 
+omit [IsNoetherianRing A] in
 theorem succ_le_length_quotient_span_of_ideal_chain (x : A) (hx : x ≠ 0) (J : Ideal A) (hfin : Module.length A (A ⧸ J) ≠ ⊤)
     (r : ℕ) (N : ℕ → Ideal A) (hstep : ∀ i < r + 1, N i < N (i + 1))
     (h0 : Ideal.span {x} * J ≤ N 0) (hr : N (r + 1) ≤ J) :

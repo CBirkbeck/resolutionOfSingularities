@@ -45,11 +45,13 @@ theorem norm_lt_one_of_norm_sub_lt_one {x y : Ω} (hy : ‖y‖ < 1) (h : ‖x -
   have e : x = y + (x - y) := by ring
   rw [e]; exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt hy h)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem centerSubalgebraAdjoin_le_append (Z : GaussExtension Y) : centerSubalgebraSupAdjoin Z.R₁ a ≤ centerSubalgebraSupAdjoin Z.R₁ (Fin.append a Y.c) := by
   refine centerSubalgebra_mono (sup_le_sup_left (Algebra.adjoin_mono ?_) _)
   rintro _ ⟨i, rfl⟩
   exact ⟨Fin.castAdd X.e i, by simp⟩
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_isPoint_extension_near [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] (hB : IsLargeHahnField k Ω) (E : InvariantHenselization Z g)
     (σ₀ : E.S →ₐ[k] Ω) (h₀ : E.IsPoint σ₀) (h₀' : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x (E.restrictToAdjoin σ₀))
     (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (hs : IsInUnitBallOf Z.R₁.x (E.restrictToAdjoin σ₀) π) (t : Fin X.e → Ω)

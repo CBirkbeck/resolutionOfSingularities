@@ -15,6 +15,7 @@ variable {k K P Q : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [A
   (hsph : Desingularization.AbsorbingWords.SphericallyComplete P)
 include hi honto hsph
 
+omit [Algebra k Q] [CompleteSpace Q] hsph in
 lemma supNorm_frameCombination_le {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
     {B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hF : IsPointwiseOrthonormalFrame S hj h A B) {x : Fin j → Q} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x)
     (c : Fin r' → Q) {ρ : ℝ} (hρ : 0 ≤ ρ) (hc : ∀ a, ‖c a‖ ≤ ρ) :
@@ -31,6 +32,7 @@ lemma supNorm_frameCombination_le {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (
   calc ‖c a‖ * _ ≤ ρ * 1 := mul_le_mul (hc a) h1 (norm_nonneg _) hρ
     _ = ρ := mul_one ρ
 
+omit [Algebra k Q] in
 lemma norm_coeff_le_supNorm_frameCombination {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
     {B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hF : IsPointwiseOrthonormalFrame S hj h A B) {x : Fin j → Q} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x)
     (c : Fin r' → Q) (a0 : Fin r') :
@@ -42,8 +44,8 @@ lemma norm_coeff_le_supNorm_frameCombination {r r' : ℕ} {h : Fin r → S.M} {A
   have hFxb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs Fx := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun a _ =>
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hasBoundedCoeffs_fiberAt_of_hasBoundedCoeffs hj hx (isBounded_map i hi (hEb a)))
   set bnd := Desingularization.NonarchimedeanAnalysis.supNorm Fx with hbnd
-  by_contra hlt; push_neg at hlt
-  haveI : Nonempty (Fin r') := ⟨a0⟩
+  by_contra hlt; push Not at hlt
+  have : Nonempty (Fin r') := ⟨a0⟩
   obtain ⟨a1, ha1⟩ := Finite.exists_max fun a => ‖c a‖
   have hM0 : bnd < ‖c a1‖ := hlt.trans_le (ha1 a0)
   have hbnd0 : 0 ≤ bnd := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
@@ -94,13 +96,13 @@ lemma norm_coeff_le_supNorm_frameCombination {r r' : ℕ} {h : Fin r → S.M} {A
     rcases u with ⟨I | a | ⟨⟩⟩
     · simp only [α, β, ρ, map_zero, zero_sub, norm_neg]; exact hQ I
     · simp only [α, β, ρ, map_zero, zero_sub, norm_neg, apply_ite i, map_one, ite_mul, one_mul,
-        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       exact hd1 a
     · simp only [α, β, ρ, map_one, apply_ite i, map_zero, ite_mul, one_mul, zero_mul,
-        Finset.sum_ite_eq', Finset.mem_univ, if_true, hda1, sub_self, norm_zero, le_refl]⟩
+        Finset.sum_ite_eq', Finset.mem_univ, ite_true, hda1, sub_self, norm_zero, le_refl]⟩
   have hl1 : lam a1 = 1 := by
     have := hlam ⟨Sum.inr (Sum.inr ())⟩
-    simp only [α, β, ρ, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true] at this
+    simp only [α, β, ρ, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at this
     have h0 := norm_le_zero_iff.1 this
     exact (sub_eq_zero.1 h0).symm
   have hlI : ∀ I, ‖∑ a, e a I * lam a‖ ≤ s := fun I => by

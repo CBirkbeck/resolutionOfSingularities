@@ -43,14 +43,14 @@ section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {X : PointSpace k K} {π₀ : IdealSheaf k K} {T : EtaleChartStructure k}
   {V : PointSpace k K} {η : Subalgebra k K} {mt : ℕ} {τ : Fin mt → k}
 
-theorem ord_one (hL : LocalToricStructure k τ) (hGS : IsGoodLogSetting X π₀ V) (hτ : ∀ R ∈ X, ∀ i, algebraMap k K (τ i) ∈ π₀ R) {ξ : Subalgebra k K} (hξV : ξ ∈ V)
+theorem ord_one (hL : LocalToricStructure k τ) (hGS : IsGoodLogSetting X π₀ V) (_ : ∀ R ∈ X, ∀ i, algebraMap k K (τ i) ∈ π₀ R) {ξ : Subalgebra k K} (hξV : ξ ∈ V)
     (hξc : IsBoundaryComponent (pullback X π₀) ξ) : ord (pullback X π₀) ξ 1 = 0 :=
   (ord_eq_zero_iff_isUnitIn hL (isChartPoint_of_mem hGS.2.2.1 hξV) hξc (one_mem_boundaryMonoid (pullback_subset_of_isGoodLogSetting hGS _))).2 (NormalAffineChart.isUnitIn_one ξ)
 
 theorem unitFace_eq_zero_of_components_subset (hL : LocalToricStructure k τ) (hCC : LogChartComponentsAreFacets k T) (hGS : IsGoodLogSetting X π₀ V) (hτ : ∀ R ∈ X, ∀ i, algebraMap k K (τ i) ∈ π₀ R) {A : Subalgebra k K}
     {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} {y : Fin c → K} {W : Fin d → K}
     {a₀ : Fin r → ℤ} (hch : IsToricLogChart T (pullback X π₀) A e Q y W a₀) (hAV : spec A ⊆ V) {R R₂ : Subalgebra k K}
-    (hRA : R ∈ spec A) (hR₂A : R₂ ∈ spec A) (hpt : ∀ a ∈ Q, IsUnitIn R (laurentMonomial e a) → a = 0)
+    (hRA : R ∈ spec A) (_ : R₂ ∈ spec A) (hpt : ∀ a ∈ Q, IsUnitIn R (laurentMonomial e a) → a = 0)
     (hc : components V (pullback X π₀) R ⊆ components V (pullback X π₀) R₂) :
     ∀ a ∈ Q, IsUnitIn R₂ (laurentMonomial e a) → a = 0 := by
   obtain ⟨h1, -, -, h4⟩ := hCC K (pullback X π₀) V A r c d e Q y W a₀ hGS.2.2.1 hch hAV R hRA
@@ -78,7 +78,7 @@ section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {X : PointSpace k K} {π₀ : IdealSheaf k K} {T : EtaleChartStructure k}
   {V : PointSpace k K} {η : Subalgebra k K} {w : components V (pullback X π₀) η → ℚ} {mt : ℕ} {τ : Fin mt → k}
 
-theorem weightedOrderSum_mul_of_isUnitIn (hL : LocalToricStructure k τ) (hGS : IsGoodLogSetting X π₀ V) (hτ : ∀ R ∈ X, ∀ i, algebraMap k K (τ i) ∈ π₀ R) {R : Subalgebra k K} (hRη : R ≤ η) {u : K}
+theorem weightedOrderSum_mul_of_isUnitIn (hL : LocalToricStructure k τ) (hGS : IsGoodLogSetting X π₀ V) (_ : ∀ R ∈ X, ∀ i, algebraMap k K (τ i) ∈ π₀ R) {R : Subalgebra k K} (hRη : R ≤ η) {u : K}
     (hu : IsUnitIn R u) (x : K) : weightedOrderSum V (pullback X π₀) η w (u * x) = weightedOrderSum V (pullback X π₀) η w x :=
   weightedOrderSum_congr fun ξ => ord_mul_of_isUnitIn hL (isChartPoint_of_mem hGS.2.2.1 ξ.2.1) ξ.2.2.2 (NormalAffineChart.IsUnitIn.mono (hRη.trans ξ.2.2.1) hu) x
 
@@ -160,7 +160,7 @@ theorem exists_isUnitIn_weightedOrderSum_pos_of_not_le (hL : LocalToricStructure
   obtain ⟨⟨m, hm, hmu, hmc⟩, -⟩ := hL.gen K X π₀ V hGS hτ R hRV ρ₁ hρ₁V hRρ₁
   have hclaim : ∃ ξ₀ ∈ components V (pullback X π₀) η, ¬ ρ₁ ≤ ξ₀ := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨⟨mη, hmη, -, hmηc⟩, -⟩ := hL.gen K X π₀ V hGS hτ R hRV η hηV hRη
     have hmηρ : mη ∈ boundaryMonoid (pullback X π₀) ρ₁ := boundaryMonoid_pullback_subset_of_le hI hGS hRV hρ₁V hRρ₁ hmη
     obtain ⟨η'', hη''V, hρη'', hη''S, -, hη''c⟩ := hL.face K X π₀ V hGS hτ ρ₁ hρ₁V mη hmηρ

@@ -26,13 +26,13 @@ lemma sumFinsuppEquivProdFinsupp_symm_eq_zero_iff (a : σ →₀ ℕ) (b : σ' �
 lemma sumFinsuppEquivProdFinsupp_symm_eq_single_inl_iff (a : σ →₀ ℕ) (b : σ' →₀ ℕ) (i : σ) :
     Finsupp.sumFinsuppEquivProdFinsupp.symm (a, b) = Finsupp.single (Sum.inl i) 1 ↔ a = Finsupp.single i 1 ∧ b = 0 := by
   have : (Finsupp.single (Sum.inl i) 1 : σ ⊕ σ' →₀ ℕ) = Finsupp.sumFinsuppEquivProdFinsupp.symm (Finsupp.single i 1, 0) := by
-    ext (j | j) <;> simp [Finsupp.single_apply]
+    ext (j | j) <;> simp
   rw [this, Equiv.apply_eq_iff_eq, Prod.mk.injEq]
 
 lemma sumFinsuppEquivProdFinsupp_symm_eq_single_inr_iff (a : σ →₀ ℕ) (b : σ' →₀ ℕ) (i : σ') :
     Finsupp.sumFinsuppEquivProdFinsupp.symm (a, b) = Finsupp.single (Sum.inr i) 1 ↔ a = 0 ∧ b = Finsupp.single i 1 := by
   have : (Finsupp.single (Sum.inr i) 1 : σ ⊕ σ' →₀ ℕ) = Finsupp.sumFinsuppEquivProdFinsupp.symm (0, Finsupp.single i 1) := by
-    ext (j | j) <;> simp [Finsupp.single_apply]
+    ext (j | j) <;> simp
   rw [this, Equiv.apply_eq_iff_eq, Prod.mk.injEq]
 
 lemma sumFinsuppEquivProdFinsupp_symm_eq_single_inl_add_single_inr_iff (a : σ →₀ ℕ) (b : σ' →₀ ℕ) (i : σ) (i' : σ') :
@@ -40,7 +40,7 @@ lemma sumFinsuppEquivProdFinsupp_symm_eq_single_inl_add_single_inr_iff (a : σ �
       a = Finsupp.single i 1 ∧ b = Finsupp.single i' 1 := by
   have : (Finsupp.single (Sum.inl i) 1 + Finsupp.single (Sum.inr i') 1 : σ ⊕ σ' →₀ ℕ) =
       Finsupp.sumFinsuppEquivProdFinsupp.symm (Finsupp.single i 1, Finsupp.single i' 1) := by
-    ext (j | j) <;> simp [Finsupp.single_apply]
+    ext (j | j) <;> simp
   rw [this, Equiv.apply_eq_iff_eq, Prod.mk.injEq]
 
 lemma compExpand_of_eq_C_add_X (q : SeriesAlgHom k K σ) (xi : K) (i : σ) (hx : q xi = C xi + X i) :
@@ -52,7 +52,7 @@ lemma compExpand_of_eq_C_add_X (q : SeriesAlgHom k K σ) (xi : K) (i : σ) (hx :
   rw [coeff_compExpand, hx]
   simp only [map_add, coeff_C, coeff_X, sumFinsuppEquivProdFinsupp_symm_eq_zero_iff, sumFinsuppEquivProdFinsupp_symm_eq_single_inl_iff, sumFinsuppEquivProdFinsupp_symm_eq_single_inr_iff]
   by_cases hb : b = 0
-  · subst hb; simp [Ne.symm hs, hs, coeff_C, coeff_X, coeff_one] <;> (try split_ifs) <;> simp_all [coeff_one, coeff_C, coeff_X, coeff_C_mul]
+  · subst hb; simp [Ne.symm hs]; (split_ifs) <;> simp_all [coeff_C, coeff_X]
   · by_cases hb' : b = Finsupp.single i 1
     · subst hb'; simp [hs, coeff_one]
     · simp [hb, hb']
@@ -67,9 +67,9 @@ lemma compExpand_of_eq_C_mul_one_add_X (q : SeriesAlgHom k K σ) (xi : K) (i : �
       monomial (Finsupp.single (Sum.inl i) 1 + Finsupp.single (Sum.inr i) 1) 1 := by
     rw [X_def, X_def, monomial_mul_monomial, one_mul]
   rw [coeff_compExpand, hx, hXX]
-  simp only [map_add, coeff_C_mul, coeff_C, coeff_X, coeff_one, coeff_monomial, sumFinsuppEquivProdFinsupp_symm_eq_zero_iff, sumFinsuppEquivProdFinsupp_symm_eq_single_inl_iff, sumFinsuppEquivProdFinsupp_symm_eq_single_inr_iff, sumFinsuppEquivProdFinsupp_symm_eq_single_inl_add_single_inr_iff]
+  simp only [map_add, coeff_C_mul, coeff_X, coeff_one, coeff_monomial, sumFinsuppEquivProdFinsupp_symm_eq_zero_iff, sumFinsuppEquivProdFinsupp_symm_eq_single_inl_iff, sumFinsuppEquivProdFinsupp_symm_eq_single_inr_iff, sumFinsuppEquivProdFinsupp_symm_eq_single_inl_add_single_inr_iff]
   by_cases hb : b = 0
-  · subst hb; simp [Ne.symm hs, hs, coeff_C_mul, coeff_X, coeff_one, mul_add] <;> (try split_ifs) <;> simp_all [coeff_one, coeff_C, coeff_X, coeff_C_mul]
+  · subst hb; simp [Ne.symm hs, mul_add]; (split_ifs) <;> simp_all [coeff_one, coeff_X, coeff_C_mul]
   · by_cases hb' : b = Finsupp.single i 1
     · subst hb'; simp [hs, hx, coeff_C_mul, coeff_X, coeff_one]
     · simp [hb, hb']
@@ -94,11 +94,11 @@ theorem compExpand_eq_subst_groupLaw (hA : CoeffSpanProperties k) (hB : Deformat
       have ht := hb.2.2.2.1 i
       simp only [map_one, one_mul] at ht
       by_cases he : ε i = true
-      · rw [if_pos he] at ht
+      · rw [ite_eq_left he] at ht
         rw [compExpand_of_eq_C_mul_one_add_X q (x i) i ht, ht, subst_mul (hasSubst_groupLaw ε), subst_C, subst_add (hasSubst_groupLaw ε),
           subst_X (hasSubst_groupLaw ε), ← map_one (C (σ := σ) (R := K)), subst_C]
         simp [groupLaw, he]
-      · rw [if_neg he] at ht
+      · rw [ite_eq_right he] at ht
         rw [compExpand_of_eq_C_add_X q (x i) i ht, ht, subst_add (hasSubst_groupLaw ε), subst_C, subst_X (hasSubst_groupLaw ε)]
         simp [groupLaw, he]
   rw [← hφ f, key, hψ]

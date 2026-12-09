@@ -84,7 +84,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     Q.seminorm (x : K) = untiltNorm V (j (D.C.definingEquation p)) (j s) := by
   obtain ⟨hR, -, -, hspan, hη⟩ := hQ
   unfold UntiltPoint.seminorm
-  rw [dif_pos (hR x), hη x s hs, (hC Q.ξ Q.dist).2.2.2.2.2.1, (hC Q.ξ Q.dist).1, untiltNorm_congr_span V hspan.symm]
+  rw [dite_eq_left (hR x), hη x s hs, (hC Q.ξ Q.dist).2.2.2.2.2.1, (hC Q.ξ Q.dist).1, untiltNorm_congr_span V hspan.symm]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.UntiltSupNormOnBall.sub_mem_span_definingEquation_of_isChartLift (hN : UntiltNormIsValuation V) (hC : UntiltFieldIsValued V) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart (p := p) Λ K kb Kb}
     {Q : UntiltPoint V Λ K t}

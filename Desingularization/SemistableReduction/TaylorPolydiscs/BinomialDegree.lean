@@ -13,6 +13,7 @@ theorem natCast_ne_zero_of_not_dvd (p : ℕ) [CharP κ p] {c : ℕ} (hc : ¬ p �
   intro h
   exact hc ((CharP.cast_eq_zero_iff κ p c).1 ((map_eq_zero_iff _ (algebraMap κ A).injective).1 h))
 
+omit [IsDomain A] in
 theorem natDegree_coeff_le_sub_and_coeff_eq_choose_mul (hH : ∀ f l n, (γ ((γ f).coeff n)).coeff l = ((l + n).choose l : A) * (γ f).coeff (l + n))
     (f : A) {l : ℕ} (hl : l ≤ (γ f).natDegree) :
     (γ ((γ f).coeff l)).natDegree ≤ (γ f).natDegree - l ∧
@@ -34,13 +35,14 @@ theorem natDegree_coeff_eq_sub_of_not_dvd_choose (p : ℕ) [CharP κ p]
   refine mul_ne_zero (natCast_ne_zero_of_not_dvd (κ := κ) (A := A) p hc) (leadingCoeff_ne_zero.2 fun h => hf ?_)
   rw [← h0 f, h, coeff_zero]
 
+omit [IsDomain A] in
 theorem apply_coeff_eq_C_of_natDegree_le (h0 : ∀ f, (γ f).coeff 0 = f)
     (hH : ∀ f l n, (γ ((γ f).coeff n)).coeff l = ((l + n).choose l : A) * (γ f).coeff (l + n))
     (f : A) {d : ℕ} (hd : (γ f).natDegree ≤ d) : γ ((γ f).coeff d) = C ((γ f).coeff d) := by
   ext j
   rcases Nat.eq_zero_or_pos j with rfl | hj
   · rw [h0, coeff_C_zero]
-  · rw [hH, coeff_eq_zero_of_natDegree_lt (by omega), mul_zero, coeff_C, if_neg (by omega)]
+  · rw [hH, coeff_eq_zero_of_natDegree_lt (by omega), mul_zero, coeff_C, ite_eq_right (by omega)]
 
 end
 
@@ -85,7 +87,7 @@ theorem dvd_natDegree_of_least_pos_natDegree (p : ℕ) [hp : Fact p.Prime] [Char
   have := natDegree_coeff_eq_sub_of_not_dvd_choose p h0 hH f hf hle hc
   exact hmin (d % q) (by omega) hrlt _ (by rw [this]; omega)
 
-theorem exists_monic_natDegree_eq (h0 : ∀ f, (γ f).coeff 0 = f) (hH : ∀ f l n, (γ ((γ f).coeff n)).coeff l = ((l + n).choose l : A) * (γ f).coeff (l + n))
+theorem exists_monic_natDegree_eq (_ : ∀ f, (γ f).coeff 0 = f) (_ : ∀ f l n, (γ ((γ f).coeff n)).coeff l = ((l + n).choose l : A) * (γ f).coeff (l + n))
     (Γ' : Subgroup (A ≃ₐ[κ] A)) (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g f)).coeff n = g ((γ f).coeff n))
     (o : A →ₐ[κ] κ) (hd : HasDenseOrbit Γ' o) {F : ℕ → Submodule κ A} (hF : IsUnipotentFiltration Γ' F)
     (q : ℕ) (hq : 0 < q) (hqf : ∃ f, (γ f).natDegree = q) : ∃ S, (γ S).Monic ∧ (γ S).natDegree = q := by
@@ -98,7 +100,7 @@ theorem exists_monic_natDegree_eq (h0 : ∀ f, (γ f).coeff 0 = f) (hH : ∀ f l
       zero_mem' := ⟨0, by simp, by simp⟩
       smul_mem' := by
         rintro c _ ⟨f, hf, rfl⟩
-        exact ⟨c • f, by rw [map_smul]; exact (natDegree_smul_le _ _).trans hf, by rw [map_smul, Polynomial.coeff_smul]⟩ }
+        exact ⟨c • f, by rw [map_smul]; exact (natDegree_smul_le _ _).trans hf, by rw [map_smul, AddMonoidAlgebra.coeff_smul_apply]⟩ }
   have hmap : ∀ g ∈ Γ', ∀ f, γ (g f) = (γ f).map (g : A →+* A) := fun g hg f => by
     ext n; rw [coeff_map, hcomm g hg]; rfl
   have hI : ∀ g ∈ Γ', ∀ x ∈ I, g x ∈ I := by
@@ -120,7 +122,7 @@ theorem exists_monic_natDegree_eq (h0 : ∀ f, (γ f).coeff 0 = f) (hH : ∀ f l
   have hc0 : o u ≠ 0 := fun h => hu0 (by rw [hconst, h, map_zero])
   refine ⟨(o u)⁻¹ • f₁, ?_⟩
   have hcq : (γ ((o u)⁻¹ • f₁)).coeff q = 1 := by
-    rw [map_smul, Polynomial.coeff_smul, Algebra.smul_def]
+    rw [map_smul, AddMonoidAlgebra.coeff_smul_apply, Algebra.smul_def]
     show algebraMap κ A (o u)⁻¹ * u = 1
     rw [hconst, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply, ← map_mul,
       inv_mul_cancel₀ hc0, map_one]

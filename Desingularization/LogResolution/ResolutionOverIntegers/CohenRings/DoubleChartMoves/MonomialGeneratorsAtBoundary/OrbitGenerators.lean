@@ -41,14 +41,18 @@ abbrev orbitUnit : (OrbitRing D M₀)ˣ := (isUnit_toOrbitRing_of_mul_sub_pow_me
 
 abbrev unitLastWeight : ℤ := O.wν (Fin.last j)
 
+omit [Fact (Nat.Prime p)] in
 theorem coe_orbitUnit : ((orbitUnit D M₀ O : (OrbitRing D M₀)ˣ) : OrbitRing D M₀) = toOrbitRing D M₀ O.ν := IsUnit.unit_spec _
 
+omit [Fact (Nat.Prime p)] in
 theorem orbitUnit_mem_orbitRingGrading : ((orbitUnit D M₀ O : (OrbitRing D M₀)ˣ) : OrbitRing D M₀) ∈ orbitRingGrading D M₀ (unitLastWeight D M₀ O) := by
   rw [coe_orbitUnit]; exact toOrbitRing_mem D M₀ O.hνw
 
+omit [Fact (Nat.Prime p)] in
 theorem span_orbitGenerators_eq_map : Ideal.span (↑(orbitGenerators D M₀ O) : Set (OrbitRing D M₀)) = (Ideal.span (O.Xs : Set D.S₁)).map (toOrbitRing D M₀) := by
   rw [Ideal.map_span, Finset.coe_image]
 
+omit [Fact (Nat.Prime p)] in
 theorem map_sup_truncationIdeal_le_span_orbitGenerators : (Ideal.span (O.Xs : Set D.S₁) ⊔ truncationIdeal p D M₀).map (toOrbitRing D M₀) ≤
     Ideal.span (↑(orbitGenerators D M₀ O) : Set (OrbitRing D M₀)) := by
   rw [Ideal.map_sup, span_orbitGenerators_eq_map]
@@ -58,14 +62,17 @@ theorem map_sup_truncationIdeal_le_span_orbitGenerators : (Ideal.span (O.Xs : Se
   rw [Ideal.mem_comap, toOrbitRing_eq_zero_of_mem_truncationIdeal D M₀ hy]
   exact zero_mem _
 
+omit [Fact (Nat.Prime p)] in
 theorem isHomogeneous_span_orbitGenerators : (Ideal.span (↑(orbitGenerators D M₀ O) : Set (OrbitRing D M₀))).IsHomogeneous (orbitRingGrading D M₀) := by
   apply Ideal.homogeneous_span
   intro y hy
   obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hy)
   exact ⟨_, toOrbitRing_mem D M₀ (O.hXs x hx)⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem unitLastWeight_ne_zero : unitLastWeight D M₀ O ≠ 0 := by have := O.hd; unfold unitLastWeight; omega
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_toOrbitRing_sub_mul_orbitUnit_zpow_mem_span {l : Fin (j + 1) → ℤ} {z : D.S₁} (hz : z ∈ D.𝒢₁.𝒜 l) :
     ∃ c₀ ∈ orbitRingGrading D M₀ 0, toOrbitRing D M₀ z - c₀ * ((orbitUnit D M₀ O ^ (l (Fin.last j) / unitLastWeight D M₀ O) : (OrbitRing D M₀)ˣ) : OrbitRing D M₀) ∈
       Ideal.span (↑(orbitGenerators D M₀ O) : Set (OrbitRing D M₀)) := by

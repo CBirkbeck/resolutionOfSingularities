@@ -39,6 +39,7 @@ section
 variable {k M M' P : Type u} [Field k] [Field M] [Field M'] [Algebra k M] [Algebra k M'] [Field P]
   {p : ℕ} [Fact p.Prime] [CharP P p]
 
+omit [Fact (Nat.Prime p)] in
 theorem det_linearPartMatrix_update_ne_zero (ι : M →ₐ[k] M') {B : IntermediateField k M} {m : ℕ} {y : Fin m → M}
     (hsep : UniversalPolydiscs.IsSeparatingTranscendenceBasisOver B y) (Ψ : M →+* MvPowerSeries (Fin m) P)
     (hΨB : ∀ b ∈ B, Ψ b = C (constantCoeff (Ψ b)))
@@ -76,7 +77,7 @@ theorem det_linearPartMatrix_update_ne_zero (ι : M →ₐ[k] M') {B : Intermedi
     · intro x _ y _; simp only [he, map_mul, RingHom.comp_apply]
       rw [hdD.mul _ trivial _ trivial]; simp only [RingHom.comp_apply, hφ]
   have hC0 : ∀ (l : Fin m) (x : P), coeff (Finsupp.single l 1) (C x : MvPowerSeries (Fin m) P) = 0 := by
-    intro l x; rw [coeff_C, if_neg]; intro h; have := congrArg (fun J => J l) h; simp at this
+    intro l x; rw [coeff_C, ite_eq_right]; intro h; have := congrArg (fun J => J l) h; simp at this
   have heB : ∀ b ∈ B, e b = 0 := by
     intro b hb; simp only [he, hd]
     refine Finset.sum_eq_zero fun l _ => ?_

@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_principalIdeal_pow_mul_pullbackIdeal (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (hcube : IsCubeOneVariable A B i T N) {s H a b c : IdealSheaf k A.K}
     {V : BirationalSpace k A.K} {M e : ℕ} (hrad : IsRadiusFunction A s V H a b c M e) {z : Subalgebra k B.K}
     (hz : z ∈ roundSpace A B i T s V a b c M) {u : SeminormPoint k B.K} (hu : u ∈ B.F.tube {z}) {w : SeminormPoint k A.K}

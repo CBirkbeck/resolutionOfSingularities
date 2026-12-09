@@ -47,7 +47,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hRP : ∀ l ∈ L, fl l ∈ P.R := fun l hl => hPw.1 ▸ hcw.1 (VarietyProperties.le_of_mem_spec hR (hfl l hl).1)
   rw [hPw.2 (fl l)]
   have hv : P.seminorm (fl l) = untiltFieldNorm V P.ξ (P.η ⟨fl l, hRP l hl⟩) := by
-    rw [UntiltPoint.seminorm, dif_pos (hRP l hl)]
+    rw [UntiltPoint.seminorm, dite_eq_left (hRP l hl)]
   rw [hv]
   by_contra hlt
   rw [not_le] at hlt
@@ -56,7 +56,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hr0 : 0 ≤ r' := hI0.trans hr1.le
   classical
   let c : (Fin jj → ℤ) → UntiltField V P.ξ := fun l' => if h : fl l' ∈ P.R then P.η ⟨fl l', h⟩ else 0
-  have hcl : c l = P.η ⟨fl l, hRP l hl⟩ := by simp only [c, dif_pos (hRP l hl)]
+  have hcl : c l = P.η ⟨fl l, hRP l hl⟩ := by simp only [c, dite_eq_left (hRP l hl)]
   obtain ⟨θ, hθ1, hθ⟩ := hSup hAC P.ξ P.dist jj L c l hl (⟨r', hr0⟩ : ℝ≥0)
     (by rw [hcl]; exact NNReal.coe_lt_coe.1 hr2)
   have hb := hyp A L fl P w θ hA hAinv hAO hfl hsum hPw hw0 hθ1 hRP
@@ -64,7 +64,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       ∑ l' ∈ L.attach, ((∏ k, θ k ^ l'.1 k : (UntiltField V P.ξ)ˣ) : UntiltField V P.ξ) * P.η ⟨fl l'.1, hRP l'.1 l'.2⟩ := by
     rw [← Finset.sum_attach L]
     refine Finset.sum_congr rfl (fun x _ => ?_)
-    simp only [c, dif_pos (hRP x.1 x.2)]
+    simp only [c, dite_eq_left (hRP x.1 x.2)]
   rw [heq] at hθ
   exact absurd ((NNReal.coe_lt_coe.2 hθ).trans_le hb) (not_lt.2 hr1.le)
 

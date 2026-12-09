@@ -11,7 +11,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteS
 lemma IsSmallPeriodicSubstitution.norm_det_linearPart_eq_one (H : IsSmallPeriodicSubstitution p τ a₀) :
     ‖(Matrix.of fun a b => coeff (Finsupp.single b 1) (H.coordinates a)).det‖ = 1 :=
   norm_det_eq_one_of_near_shearMatrix _ a₀ (fun m => constantCoeff (H.decompSequence m 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (norm_nonneg _) H.lt
-    (fun a b => H.isInt_coordinates a _)
+    (fun a _ => H.isInt_coordinates a _)
     (fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_constantCoeff_le_one_of_hasIntegralCoeffs (H.isInt_decompSequence m 1 hp.out.one_lt))
     (fun a b => H.norm_linearCoeff_coordinates_sub_shearMatrix_le a b)
 
@@ -48,6 +48,7 @@ lemma IsSmallPeriodicSubstitution.comp_comp_coordinates_eq_comp_translation (H :
   · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add H.isAdmissible_coordinates h0 H.lt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C]
   · rw [add_zero, add_zero, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X]
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma constantCoeff_comp_eq_zero {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv : ∀ m, constantCoeff (v m) = 0) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hg : constantCoeff g = 0) : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.comp v g) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp, tsum_eq_single 0]

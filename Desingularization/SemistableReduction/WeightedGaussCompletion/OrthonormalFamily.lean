@@ -29,6 +29,7 @@ lemma norm_le_norm_add_of_minimal_distance {d : ℕ} (y : Fin d → P) (ξ : P) 
     _ ≤ max ‖a * w + ∑ b, c b * y b‖ ‖-(a * w)‖ := IsUltrametricDist.norm_add_le_max _ _
     _ ≤ _ := max_le le_rfl (by rw [norm_neg, norm_mul]; exact h1)
 
+omit [IsUltrametricDist P] in
 lemma norm_fin_one (F : Fin 1 → P) : ‖F‖ = ‖F 0‖ := by
   have : F = fun _ => F 0 := funext fun t => by rw [Subsingleton.elim t 0]
   rw [this]; exact pi_norm_const _

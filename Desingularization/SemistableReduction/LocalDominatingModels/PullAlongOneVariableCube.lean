@@ -73,6 +73,7 @@ end
 section
 variable [Desingularization.PerfectBaseField k] {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_dominates_map_of_mem_space (hc : IsOneVariableCube A B i T N) {R'' : Subalgebra k B.K} (h : R'' ∈ B.space) :
     ∃ R₀ ∈ A.space, Desingularization.LogRegularModels.Dominates R'' (R₀.map i) := by
   have h' := h
@@ -81,12 +82,14 @@ theorem exists_dominates_map_of_mem_space (hc : IsOneVariableCube A B i T N) {R'
   obtain ⟨R₀, h0, d, -⟩ := h'
   exact ⟨R₀, h0, d⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullAlong_eq_of_isOneVariableCube (L : LocalAlgebraInputs k) (hc : IsOneVariableCube A B i T N) {R' : Subalgebra k B.K} (hl : BirationalAlgebra.IsLocalSubalgebra R')
     (hd : ∃ R'' ∈ B.space, Desingularization.LogRegularModels.Dominates R' R'') (J : Desingularization.LogRegularModels.IdealSheaf k A.K) : Desingularization.LogRegularModels.pullback B.space (pullAlong i A.space J) R' = pullAlong i A.space J R' := by
   obtain ⟨R'', h'', d⟩ := hd
   obtain ⟨R₀, h0, d''⟩ := exists_dominates_map_of_mem_space hc h''
   exact pullback_pullAlong_eq_of_isNormalVariety i L.base L.idls L.var A.F.var B.F.var h0 h'' d'' hl d J
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_pullAlong_eq_spanIn_image_of_isOneVariableCube (L : LocalAlgebraInputs k) (hc : IsOneVariableCube A B i T N) {R' : Subalgebra k B.K} (hl : BirationalAlgebra.IsLocalSubalgebra R')
     (hd : ∃ R'' ∈ B.space, Desingularization.LogRegularModels.Dominates R' R'') : ∃ R₀ ∈ A.space, Desingularization.LogRegularModels.Dominates R' (R₀.map i) ∧
       ∀ J : Desingularization.LogRegularModels.IdealSheaf k A.K, pullAlong i A.space J R' = Desingularization.LogRegularModels.spanIn R' (i '' J R₀) := by

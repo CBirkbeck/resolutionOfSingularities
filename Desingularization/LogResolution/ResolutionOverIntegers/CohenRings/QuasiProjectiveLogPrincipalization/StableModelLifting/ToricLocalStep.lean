@@ -170,10 +170,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) (hNF : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ)
     (hT : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricClosingProperties Λ t) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.LocalSncPrincipalization.UniformLocalSncPrincipalization Λ p κ red s t φ := by
   intro hB K _ _ _ F hF
-  haveI := hB.isDomain
-  haveI := hB.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hB.charZero
-  haveI : Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ) := ⟨hNF⟩
+  have := hB.isDomain
+  have := hB.isNoetherianRing_of_frobeniusLiftBase
+  have := hB.charZero
+  have : Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ) := ⟨hNF⟩
   exact localStep_of_toric_of_principalBoundary hT F.toEquivariantBoundaryVariety F.algebraMap_mem_boundaryIdeal hF.2
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.LocalSncPrincipalization

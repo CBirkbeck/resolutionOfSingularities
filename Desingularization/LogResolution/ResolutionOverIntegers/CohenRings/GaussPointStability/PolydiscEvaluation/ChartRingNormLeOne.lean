@@ -22,7 +22,7 @@ theorem isMove_self (S : PolydiscData V F₀ N X' P) (hP : P ∈ untiltTube X'.F
   refine ⟨hP, hP, ?_, fun i => ⟨S.vb i, 1, S.tilt i, by simpa using S.tilt i, by simp⟩⟩
   dsimp only
   refine ⟨S.c, S.j, S.j, S.τ, S.τ, S.lift, S.lift, ⟨S.tiltUniformizer, v_tiltUniformizer_lt_one S, fun s => by simp⟩, ?_⟩
-  simp only [Bool.false_eq_true, if_false]
+  simp only [Bool.false_eq_true, ite_false]
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance
   exact Finset.sup_le fun i _ => by simp [untiltNorm_zero]
 
@@ -61,7 +61,7 @@ theorem untiltFieldNorm_monomials_le_one (hC : UntiltFieldIsValued V) (hN : Unti
   have hP1 : untiltFieldNorm V P.ξ (P.η ⟨_, h2⟩) ≤ 1 := by
     have hcen' : P.seminorm ((∏ i, toExtensionField (K' := K') S.c (S.c.xA i) ^ a i) * ∏ j, X'.v j ^ b j) ≤ 1 := hcen
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm at hcen'
-    rw [dif_pos h2] at hcen'
+    rw [dite_eq_left h2] at hcen'
     exact_mod_cast hcen'
   calc untiltFieldNorm V ξ (e ⟨_, hχ⟩) = _ := h1'
     _ = untiltFieldNorm V P.ξ (P.η ⟨_, h2⟩) := h2'.symm

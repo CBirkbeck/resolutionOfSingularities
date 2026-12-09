@@ -26,11 +26,12 @@ theorem originalValues_restrictedInitialValue : originalValues b p (RingHom.id E
     have : ∀ J, ∑ L, algebraMap A E (b.repr 1 J) * algebraMap A E (algebraMap κ A (if J = L then p.φ l 0 else 0)) * b L =
         algebraMap κ E (p.φ l 0) * (algebraMap A E (b.repr 1 J) * b J) := fun J => by
       rw [Finset.sum_eq_single J]
-      · rw [if_pos rfl, ← IsScalarTower.algebraMap_apply]; ring
-      · intro L _ hL; rw [if_neg (Ne.symm hL)]; simp
+      · rw [ite_eq_left rfl, ← IsScalarTower.algebraMap_apply]; ring
+      · intro L _ hL; rw [ite_eq_right (Ne.symm hL)]; simp
       · simp
     rw [Finset.sum_congr rfl fun J _ => this J, ← Finset.mul_sum, sum_algebraMap_repr_mul, mul_one]
 
+omit [IsScalarTower κ A E] in
 theorem sum_restrictedSeries_linear_coeff (v : RestrictedUnknowns p n → A) (l : Fin p.r) (J L : Fin n) :
     ∑ q, algebraMap κ A (restrictedSeries p (l, J, L) (Finsupp.single q 1)) * v (restrictedArgument p (l, J, L) q) =
       ∑ i, algebraMap κ A (p.φ l (Finsupp.single i 1)) * v (Sum.inr ⟨l, entryEquivFin p n l (i, J, L)⟩) := by
@@ -39,7 +40,7 @@ theorem sum_restrictedSeries_linear_coeff (v : RestrictedUnknowns p n → A) (l 
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_eq_single (entryEquivFin p n l (i, J, L))]
   · simp
-  · intro q _ hq; rw [if_neg (Ne.symm hq)]; simp
+  · intro q _ hq; rw [ite_eq_right (Ne.symm hq)]; simp
   · simp
 
 theorem differentialAt_add {B : Type u} [CommRing B] {σ : Type} [Fintype σ] (r : σ → B) (P : MvPolynomial σ B) (v w : σ → B) :
@@ -127,8 +128,8 @@ theorem exists_weilRestriction_solution [Module.Finite A E] (z : MvPolynomial (F
       · rw [Sum.elim_inr, aeval_def, eval₂_entryEquation]
         simp [restrictedInitialValue, entryLinearForm]) (exists_differentialAt_restricted_sub_mem b p R hR)
   refine ⟨fun π J => eval₂ π (valuesWithPlaceholders (restrictedArity p) (restrictedArgument p) (restrictedSeries p) π (y π)) (Z J), fun Q => ?_, fun π hπ χ hχ t ht => ?_⟩
-  · convert hy1 (bind₁ Z Q) using 2 with π
-    rw [← coe_eval₂Hom π (valuesWithPlaceholders _ _ _ π (y π)), eval₂Hom_bind₁]
+  · convert hy1 (aeval Z Q) using 2 with π
+    rw [← coe_eval₂Hom π (valuesWithPlaceholders _ _ _ π (y π)), map_aeval, algebraMap_eq, eval₂Hom_comp_C]
     rfl
   obtain ⟨s1, s2⟩ := hy2 π hπ
   have hA := FiniteAlgebraCompletion.isAdmissible_map_of_finite I π hπ χ hχ

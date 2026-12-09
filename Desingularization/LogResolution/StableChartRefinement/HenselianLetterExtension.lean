@@ -25,7 +25,7 @@ theorem exists_dominating_chart_isHenselianLetterExtension [Desingularization.Lo
   obtain ⟨r, hrK, hlt, hr1'⟩ := hdense (max lo (max r1 r2)) 1 (max_lt hlo (max_lt hr1 hr2)) le_rfl
   set ν : K := ⟨r, hrK⟩ with hνdef
   have hν1 : ‖(ν : Ω)‖₊ < 1 := hr1'
-  have hν0 : (ν : Ω) ≠ 0 := nnnorm_pos.1 (lt_of_le_of_lt zero_le hlt)
+  have hν0 : (ν : Ω) ≠ 0 := nnNorm_pos.1 (lt_of_le_of_lt zero_le hlt)
   have hlo' : lo < ‖(ν : Ω)‖₊ := lt_of_le_of_lt (le_max_left _ _) hlt
   obtain ⟨C01, g1, h1⟩ := H1 ν (lt_of_le_of_lt ((le_max_left _ _).trans (le_max_right _ _)) hlt) hν1
   obtain ⟨C02, g2, h2⟩ := H2 ν (lt_of_le_of_lt ((le_max_right _ _).trans (le_max_right _ _)) hlt) hν1

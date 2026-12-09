@@ -52,7 +52,7 @@ theorem not_algebraicIndependent_residue_of_not_algebraicIndependent {K : Type u
   rw [algebraicIndependent_iff] at hdep
   push Not at hdep
   obtain ⟨Q, hQ, hQ0⟩ := hdep
-  have hne : Q.support.Nonempty := Finset.nonempty_iff_ne_empty.2 (by
+  have hne : Q.support.Nonempty := Finset.ne_empty_iff_nonempty.1 (by
     intro h; exact hQ0 (MvPolynomial.support_eq_empty.1 h))
   obtain ⟨m0, hm0, hmax⟩ := Q.support.exists_max_image (fun m => ‖((Q.coeff m : K1) : K)‖) hne
   set t : K := ((Q.coeff m0 : K1) : K) with ht_def
@@ -89,12 +89,12 @@ theorem not_algebraicIndependent_residue_of_not_algebraicIndependent {K : Type u
   push Not
   refine ⟨Qb, ?_, ?_⟩
   · rw [map_sum, Finset.sum_congr rfl fun m _ => hterm m,
-      ← residue_sum _ _ fun m _ => by rw [norm_mul]; exact mul_le_one₀ (hc1 m) (norm_nonneg _) (hP m),
+      ← residue_sum _ _ fun m _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 m)).trans (hP m),
       hsum, hQ, mul_zero, residue_zero]
   · intro h
     have h' := congrArg (MvPolynomial.coeff m0) h
     simp only [Qb, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero_apply,
-      Finset.sum_ite_eq', hm0, if_true] at h'
+      Finset.sum_ite_eq', hm0, ite_true] at h'
     have h'' : residue (c m0) = 0 := congrArg Subtype.val h'
     simp only [c, ← ht_def, inv_mul_cancel₀ ht0, residue_one] at h''
     exact one_ne_zero h''

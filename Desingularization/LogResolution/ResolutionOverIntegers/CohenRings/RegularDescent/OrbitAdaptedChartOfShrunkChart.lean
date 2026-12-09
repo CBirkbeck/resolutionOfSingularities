@@ -74,8 +74,8 @@ theorem exists_orbitAdaptedChart_of_shrunkMonomialChart {Λ : Type u} [CommRing 
   have hRA' : R ∈ spec (away E.A (h : K)) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.mem_spec_away_of_isUnitIn h.2 h0 (hb.trans E.xA hRx) hhR
   have hxA' : x ∈ spec (away E.A (h : K)) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.mem_spec_away_of_isUnitIn h.2 h0 E.xA hhx
   have hA'x : away E.A (h : K) ≤ x := (hb.spec_iff.1 hxA').2.1
-  letI : Algebra E.A (away E.A (h : K)) := (Subalgebra.inclusion hleA).toRingHom.toAlgebra
-  haveI : IsLocalization.Away h (away E.A (h : K)) := isLocalization_away h.2 h0
+  let : Algebra E.A (away E.A (h : K)) := (Subalgebra.inclusion hleA).toRingHom.toAlgebra
+  have : IsLocalization.Away h (away E.A (h : K)) := isLocalization_away h.2 h0
   obtain ⟨Rb, i1, i2, i3, tb, eb, hreg, htb, heb⟩ := hBall (away E.A (h : K))
   have e1 : ∀ a : E.A, ((algebraMap E.A (away E.A (h : K)) a : away E.A (h : K)) : K) = (a : K) := fun a =>
     coe_algebraMap_inclusion hleA a

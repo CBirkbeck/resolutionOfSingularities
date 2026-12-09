@@ -34,7 +34,7 @@ theorem radical_mono {R : Subalgebra k K} {I I' : Set K} (h : I ⊆ Desingulariz
   exact hle hn
 
 theorem spanIn_spanIn (R : Subalgebra k K) (I : Set K) : Desingularization.LogRegularModels.spanIn R (Desingularization.LogRegularModels.spanIn R I) = Desingularization.LogRegularModels.spanIn R I := by
-  simp [Desingularization.LogRegularModels.spanIn, Submodule.span_span]
+  simp [Desingularization.LogRegularModels.spanIn]
 end
 
 theorem exists_mem_left_of_forall₂ {α β : Type*} {P : α → β → Prop} {l₁ : List α} {l₂ : List β} (h : List.Forall₂ P l₁ l₂)
@@ -59,11 +59,13 @@ theorem exists_mem_right_of_forall₂ {α β : Type*} {P : α → β → Prop} {
 
 variable [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLocalSubalgebra_of_mem_of_isNormalVariety (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W)
     {R : Subalgebra k K} (hR : R ∈ W) : BirationalAlgebra.IsLocalSubalgebra R := by
   obtain ⟨A, -, hRA, -⟩ := L.var.pt hW hR
   exact (L.base.spec_iff.1 hRA).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_apply_of_mem (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W)
     {R : Subalgebra k K} (hR : R ∈ W) (J : Desingularization.LogRegularModels.IdealSheaf k K) : Desingularization.LogRegularModels.pullback W J R = Desingularization.LogRegularModels.spanIn R (J R) := by
   have hloc := isLocalSubalgebra_of_mem_of_isNormalVariety L hW hR
@@ -78,6 +80,7 @@ theorem pullback_apply_of_mem (L : LocalAlgebraInputs k) {K : Type u} [Field K] 
   unfold Desingularization.LogRegularModels.pullback
   rw [hs]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_setOf_mem_inter_dominates_map (L : LocalAlgebraInputs k) {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] (i : K →ₐ[k] K')
     {X X' W' : Desingularization.LogRegularModels.Model k K'} (hX : Desingularization.LogRegularModels.IsNormalVariety X) (hX' : Desingularization.LogRegularModels.IsOpenSubspace X' W') {V W : Desingularization.LogRegularModels.Model k K} (hV : Desingularization.LogRegularModels.IsOpenSubspace V W) :
     Desingularization.LogRegularModels.IsOpenSubspace {z | z ∈ X ∧ z ∈ X' ∧ ∃ y ∈ V, Desingularization.LogRegularModels.Dominates z (y.map i)} X := by

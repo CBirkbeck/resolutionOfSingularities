@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem unramifiedOverMonoidAlgebraGood (hPN : SaturatedMonoidAlgebraIsNormal k) (hUE : EtaleOfFormallyUnramifiedOverNormalDomain.{u}) (hCG : LogChartPointHasLogCoord k) : UnramifiedOverMonoidAlgebraGood k := by
   intro K _ _ Λ _ χ Q' a₀ d W A hC hS hAfg hfrac hU
   obtain ⟨r, f, ψ, Q'', hfg, hsat, hgen, hQ', ha2, ha1, hunit⟩ := hS

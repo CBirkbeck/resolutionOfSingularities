@@ -25,18 +25,23 @@ def InUnitBall (A : Subring P) (y : P) : Prop := y ∈ A ∧ ‖y‖ ≤ 1
 theorem InUnitBall.add {A : Subring P} {y y' : P} (h : InUnitBall A y) (h' : InUnitBall A y') : InUnitBall A (y + y') :=
   ⟨A.add_mem h.1 h'.1, (IsUltrametricDist.norm_add_le_max _ _).trans (max_le h.2 h'.2)⟩
 
+omit [IsUltrametricDist P] in
 theorem InUnitBall.mul {A : Subring P} {y y' : P} (h : InUnitBall A y) (h' : InUnitBall A y') : InUnitBall A (y * y') :=
-  ⟨A.mul_mem h.1 h'.1, by rw [norm_mul]; exact mul_le_one₀ h.2 (norm_nonneg _) h'.2⟩
+  ⟨A.mul_mem h.1 h'.1, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) h.2).trans h'.2⟩
 
+omit [IsUltrametricDist P] in
 theorem InUnitBall.one {A : Subring P} : InUnitBall A 1 := ⟨A.one_mem, by simp⟩
 
+omit [IsUltrametricDist P] in
 theorem InUnitBall.zero {A : Subring P} : InUnitBall A 0 := ⟨A.zero_mem, by simp⟩
 
+omit [IsUltrametricDist P] in
 theorem InUnitBall.pow {A : Subring P} {y : P} (h : InUnitBall A y) (n : ℕ) : InUnitBall A (y ^ n) := by
   induction n with
   | zero => simpa using (InUnitBall.one : InUnitBall A 1)
   | succ n ih => rw [pow_succ]; exact ih.mul h
 
+omit [IsUltrametricDist P] in
 theorem InUnitBall.prod {A : Subring P} {ι : Type*} (s : Finset ι) (f : ι → P) (h : ∀ i ∈ s, InUnitBall A (f i)) :
     InUnitBall A (∏ i ∈ s, f i) := by
   classical
@@ -63,13 +68,16 @@ section
 variable {A : Subring P} {s : ℕ} {z : Fin s → P} (hR : IsOrthonormalPBasis p A z)
 include hR
 
+omit [IsUltrametricDist P] in
 theorem pBasisCoeff_mem_and_eq_sum {y : P} (hy : y ∈ A) : (∀ I, pBasisCoeff p A z y I ∈ A) ∧ y = ∑ I, basisMonomial z I * pBasisCoeff p A z y I ^ p := by
   have h : ∃ c : (Fin s → Fin p) → P, (∀ I, c I ∈ A) ∧ y = ∑ I, basisMonomial z I * c I ^ p := hR.2.1 y hy
-  unfold pBasisCoeff; rw [dif_pos h]; exact h.choose_spec
+  unfold pBasisCoeff; rw [dite_eq_left h]; exact h.choose_spec
 
+omit [IsUltrametricDist P] in
 theorem inUnitBall_basisMonomial (I : Fin s → Fin p) : InUnitBall A (basisMonomial z I) :=
   InUnitBall.prod _ _ fun i _ => (show InUnitBall A (z i) from ⟨(hR.1 i).1, (hR.1 i).2⟩).pow _
 
+omit [IsUltrametricDist P] in
 theorem inUnitBall_pBasisCoeff {y : P} (hy : InUnitBall A y) (I : Fin s → Fin p) (hp : p ≠ 0) : InUnitBall A (pBasisCoeff p A z y I) := by
   refine ⟨(pBasisCoeff_mem_and_eq_sum hR hy.1).1 I, ?_⟩
   have h := hR.2.2 (pBasisCoeff p A z y) (pBasisCoeff_mem_and_eq_sum hR hy.1).1 I
@@ -78,6 +86,7 @@ theorem inUnitBall_pBasisCoeff {y : P} (hy : InUnitBall A y) (I : Fin s → Fin 
 
 variable [CharP P p] [Fact p.Prime]
 
+omit [IsUltrametricDist P] in
 theorem pBasisCoeff_unique {y : P} (hy : y ∈ A) {c : (Fin s → Fin p) → P} (hc : ∀ I, c I ∈ A)
     (hyc : y = ∑ I, basisMonomial z I * c I ^ p) : pBasisCoeff p A z y = c := by
   funext J
@@ -91,12 +100,14 @@ theorem pBasisCoeff_unique {y : P} (hy : y ∈ A) {c : (Fin s → Fin p) → P} 
   rw [pow_eq_zero_iff (Fact.out : p.Prime).ne_zero, norm_eq_zero, sub_eq_zero] at h2
   exact h2.symm
 
+omit [IsUltrametricDist P] in
 theorem pBasisCoeff_add {y y' : P} (hy : y ∈ A) (hy' : y' ∈ A) :
     pBasisCoeff p A z (y + y') = fun I => pBasisCoeff p A z y I + pBasisCoeff p A z y' I := by
   refine pBasisCoeff_unique hR (A.add_mem hy hy') (fun I => A.add_mem ((pBasisCoeff_mem_and_eq_sum hR hy).1 I) ((pBasisCoeff_mem_and_eq_sum hR hy').1 I)) ?_
   simp_rw [add_pow_char, mul_add]
   rw [Finset.sum_add_distrib, ← (pBasisCoeff_mem_and_eq_sum hR hy).2, ← (pBasisCoeff_mem_and_eq_sum hR hy').2]
 
+omit [IsUltrametricDist P] in
 theorem pBasisCoeff_basisMonomial_mul_pow {x : P} (hx : x ∈ A) (K : Fin s → Fin p) :
     pBasisCoeff p A z (basisMonomial z K * x ^ p) = fun I => if I = K then x else 0 := by
   have hm : basisMonomial z K * x ^ p ∈ A := A.mul_mem (inUnitBall_basisMonomial hR K).1 (A.pow_mem hx _)

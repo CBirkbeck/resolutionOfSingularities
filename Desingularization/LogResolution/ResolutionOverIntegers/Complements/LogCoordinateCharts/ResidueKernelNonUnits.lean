@@ -8,6 +8,7 @@ variable {Λ : Type u} [CommRing Λ] {K K' L L₁ : Type u} [Field K] [Field K']
   [Algebra K K'] [IsScalarTower Λ K K'] [Field L] [Field L₁] [Algebra Λ L] [Algebra Λ L₁] [Algebra L L₁]
   [IsScalarTower Λ L L₁] (η : Subalgebra Λ K) (T : K') (ρ : η →ₐ[Λ] L) (T₁ : L₁) (hT : Transcendental K T)
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem evalAtT_mem_spanIn_nonUnitsIn (a : η[X]) (ha : ∀ i, ρ (a.coeff i) = 0) (hρ : ∀ x, ρ x = 0 ↔ ¬ IsUnitIn η (x : K)) :
     evalAtT η T a ∈ spanIn (localizationAtResidueKernel η T ρ T₁ hT) ((algebraMap K K') '' nonUnitsIn η) := by
   rw [evalAtT, coe_eval₂RingHom, eval₂_eq_sum, Polynomial.sum_def]
@@ -20,6 +21,7 @@ theorem evalAtT_mem_spanIn_nonUnitsIn (a : η[X]) (ha : ∀ i, ρ (a.coeff i) = 
   rw [Subalgebra.smul_def] at this
   simpa [mul_comm] using this
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem nonUnitsIn_localizationAtResidueKernel (hB : ChartAxioms Λ) [FaithfulSMul Λ K'] (hρ : ∀ x, ρ x = 0 ↔ ¬ IsUnitIn η (x : K))
     (hT₁ : Transcendental L T₁) :
     nonUnitsIn (localizationAtResidueKernel η T ρ T₁ hT) = spanIn (localizationAtResidueKernel η T ρ T₁ hT) ((algebraMap K K') '' nonUnitsIn η) := by
@@ -46,6 +48,7 @@ theorem nonUnitsIn_localizationAtResidueKernel (hB : ChartAxioms Λ) [FaithfulSM
     · rw [← e]; exact evalAtT_mem_localizationAtResidueKernel η T ρ T₁ hT _
     · rw [← e]; apply not_isUnitIn_localizationAtResidueKernel η T ρ T₁ hT; rw [residueEvalAtT_C, (hρ _).2 hzu, map_zero]
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem comapBase_localizationAtResidueKernel (hρ : ∀ x, ρ x = 0 ↔ ¬ IsUnitIn η (x : K)) (hT₁ : Transcendental L T₁) :
     comapBase (K := K) (localizationAtResidueKernel η T ρ T₁ hT) = η := by
   ext z
@@ -60,7 +63,7 @@ theorem comapBase_localizationAtResidueKernel (hρ : ∀ x, ρ x = 0 ↔ ¬ IsUn
       rw [map_mul, aeval_C, e1]
     have e3 := (transcendental_iff_injective.1 hT) e2
     obtain ⟨i, hi⟩ : ∃ i, ρ (b.coeff i) ≠ 0 := by
-      by_contra h; push_neg at h; exact hb ((residueEvalAtT_eq_zero_iff η ρ T₁ hT₁ b).2 h)
+      by_contra h; push Not at h; exact hb ((residueEvalAtT_eq_zero_iff η ρ T₁ hT₁ b).2 h)
     have hu : IsUnitIn η ((b.coeff i : η) : K) := by
       by_contra h; exact hi ((hρ _).2 h)
     have e4 := congrArg (fun p => p.coeff i) e3

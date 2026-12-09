@@ -85,6 +85,7 @@ theorem adjoinInitial_eq_sup_adjoin (K₀ : IntermediateField k Ω) {j : ℕ} (T
 
 variable [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω]
 
+omit [IsAlgClosed Ω] in
 theorem hasLocalMonomialization_sup_adjoin_of_isGaussVariable (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) {K₀ : IntermediateField k Ω}
     (hK₀ : ∃ A, IsAffineModel κg w K₀ A) {j : ℕ} (T : Fin j → Ω)
     (hg : ∀ m (hm : m < j), IsGaussVariable w (adjoinInitial K₀ T m) (T ⟨m, hm⟩)) (hE : HasLocalMonomialization κg w K₀) :
@@ -120,11 +121,11 @@ theorem torusInvariant_isGaussExtension {k Ω : Type u} [Field k] [NormedField �
         refine sup_le (fun y hy => hK y hy) ((adjoin_le_iff).2 ?_)
         rintro _ ⟨i', hi', rfl⟩
         show Φ.g (T i') = T i'
-        rw [hT i', if_neg (fun h => hi' (Set.mem_singleton_iff.2 h))]
+        rw [hT i', ite_eq_right (fun h => hi' (Set.mem_singleton_iff.2 h))]
       exact fun y hy => this hy
     have hTL : T i ∈ adjoinTuple K₀ T :=
       (le_sup_right : adjoin k (Set.range T) ≤ adjoinTuple K₀ T) (subset_adjoin k _ ⟨i, rfl⟩)
-    have hgt : Φ.g (T i) = T i * (1 + a l) := by rw [hT i, if_pos rfl]
+    have hgt : Φ.g (T i) = T i * (1 + a l) := by rw [hT i, ite_eq_left rfl]
     exact coeff_mul_pow_le_eval_of_apply_eq_mul_one_add (fun c hc => hw c hc) hGa l Φ.g hg hFL hfix hTL hgt G (fun e => hF (hG e)) e
   refine ⟨isGaussTuple_of_forall_coeff_mul_pow_le T fun i G hG e => key i _ le_rfl G hG e, fun hE => ?_⟩
   refine hasLocalMonomialization_sup_adjoin_of_isGaussVariable (fun c hc => hw c hc) hEssFiniteType.1 T (fun m hm => ⟨hAI.ne_zero _, fun G hG e => ?_⟩) hE

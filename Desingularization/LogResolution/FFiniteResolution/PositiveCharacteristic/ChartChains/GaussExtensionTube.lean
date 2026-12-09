@@ -14,11 +14,13 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {A₀ Ac : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K} {η : A₀.Point}
   {Ξ : IdealSheaf k Ac.K} {J₀ : IdealSheaf k A₀.K} {Q : Set (ι → ℝ)}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem T_eq_apply_T_of_ind {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {ι' : Type} {i : K →ₐ[k] K'}
     {v : ι' → K'} {p : LocalPresentation k K} {p' : LocalPresentation k K'} (h : InducesFixingVariables i v p p') : p'.T = i p.T := by
   obtain ⟨-, -, ⟨hT, e⟩, -⟩ := h.1
   exact e
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGaussExtension_mem_tube_isGaussPoint (hGC : GaussPointsOfCubes k) (hin : LocalHypotheses A₀ Ac ic μ η Ξ J₀ Q) {r : ι → ℝ} (hr : r ∈ Q) {ζ : Ac.Point}
     (hζ : IsGaussExtension ic μ r η ζ) : ζ ∈ Ac.F.tube Ac.space ∧ IsGaussPoint Ac ζ := by
   have hr' : ∀ b : ι, A₀.idealNorm A₀.F.π η ^ (fun _ => 1) b ≤ r b ∧ r b ≤ 1 := by
@@ -29,6 +31,7 @@ theorem isGaussExtension_mem_tube_isGaussPoint (hGC : GaussPointsOfCubes k) (hin
   obtain ⟨ht, hG, -⟩ := (hGC A₀ Ac ic ι μ (fun _ => 1) hin.cube).2 η ζ _ hin.mem.1 hr' hζ
   exact ⟨ht, hG hin.isG⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem not_isUnitIn_T_of_isCube (hL : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) (hC : OrderCalculus k) (hUM : UnitRadiusInvariantUnderUnitBall k) (hGC : GaussPointsOfCubes k)
     (hin : LocalHypotheses A₀ Ac ic μ η Ξ J₀ Q) (hns : ∀ r ∈ Q, ∀ ζ, IsGaussExtension ic μ r η ζ → ¬ IsInvariantUnderUnitBall Ac Ξ ζ)
     {r : ι → ℝ} (hr : r ∈ Q) {ζ : Ac.Point} (hζ : IsGaussExtension ic μ r η ζ)

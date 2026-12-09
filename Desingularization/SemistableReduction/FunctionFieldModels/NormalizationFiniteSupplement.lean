@@ -32,7 +32,7 @@ theorem exists_eq_div_sectionsToField (hU : IsAffineOpen U) (z : K) :
     rfl
 
 theorem isFractionRing_sectionsToField (hU : IsAffineOpen U) : letI := (sectionsToField M hne).toAlgebra; IsFractionRing Γ(S, U) K := by
-  letI := (sectionsToField M hne).toAlgebra
+  let := (sectionsToField M hne).toAlgebra
   have : FaithfulSMul Γ(S, U) K := (faithfulSMul_iff_algebraMap_injective _ _).2 (sectionsToField_injective M hne)
   refine IsFractionRing.of_field Γ(S, U) K fun z => ?_
   obtain ⟨a, b, -, rfl⟩ := exists_eq_div_sectionsToField M hne hU z
@@ -44,7 +44,7 @@ theorem exists_fg_range_sectionsToField (hU : IsAffineOpen U) : ∃ A : Subalgeb
   set ψ : k →+* Γ(S, U) := (M.s.appLE ⊤ U (by simp)).hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
   have hψ : ψ.FiniteType := hft.comp (RingHom.FiniteType.of_surjective _ fun y =>
     ⟨(Scheme.ΓSpecIso (CommRingCat.of k)).hom.hom y, by simp⟩)
-  letI := ψ.toAlgebra
+  let := ψ.toAlgebra
   have hc : ∀ c, sectionsToField M hne (ψ c) = algebraMap k K c := by
     intro c
     rw [← M.kcomp c]
@@ -59,13 +59,13 @@ theorem exists_fg_range_sectionsToField (hU : IsAffineOpen U) : ∃ A : Subalgeb
 
 theorem moduleFinite_sectionsPreimage (hNF : Desingularization.SemistableReduction.BirationalAlgebra.NormalizationFinite k) (hU : IsAffineOpen U) :
     letI := (sectionsToField M hne).toAlgebra; Module.Finite Γ(S, U) (integralClosure Γ(S, U) K) := by
-  letI := (sectionsToField M hne).toAlgebra
+  let := (sectionsToField M hne).toAlgebra
   obtain ⟨A, hA, hfg⟩ := exists_fg_range_sectionsToField M hne hU
   have hfrac : Desingularization.SemistableReduction.BirationalAlgebra.SpansFractionField A := fun z => by
     obtain ⟨a, b, hb, rfl⟩ := exists_eq_div_sectionsToField M hne hU z
     exact ⟨_, (hA _).2 ⟨a, rfl⟩, _, (hA _).2 ⟨b, rfl⟩, hb, rfl⟩
   obtain ⟨-, T, hT, hTeq⟩ := hNF hfg hfrac
-  letI : Algebra Γ(S, U) A := ((sectionsToField M hne).codRestrict A.toSubring fun a => (hA _).2 ⟨a, rfl⟩).toAlgebra
+  let : Algebra Γ(S, U) A := ((sectionsToField M hne).codRestrict A.toSubring fun a => (hA _).2 ⟨a, rfl⟩).toAlgebra
   have : IsScalarTower Γ(S, U) A K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have hsurj : Function.Surjective (algebraMap Γ(S, U) A) := fun y => by
     obtain ⟨a, ha⟩ := (hA _).1 y.2
@@ -90,6 +90,7 @@ end
 section
 variable [QuasiSeparatedSpace S] {U : S.Opens} (hne : genericPoint S ∈ U)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem sectionsPreimageIsoFunctionField_fromSpecFunctionField_app (a : Γ(S, U)) : (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsPreimageIsoFunctionField hne).hom.hom (((fromSpecFunctionField S).app U).hom a) = (S.presheaf.germ U _ hne).hom a := by
   have h := Scheme.germ_stalkClosedPointTo (fromSpecFunctionField S) U (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromSpecFunctionField_closedPoint_mem hne)
   have h2 := congrArg (fun φ => φ.hom a) h
@@ -100,13 +101,15 @@ theorem sectionsPreimageIsoFunctionField_fromSpecFunctionField_app (a : Γ(S, U)
   simp only [TopCat.Presheaf.stalkCongr_hom]
   erw [TopCat.Presheaf.germ_stalkSpecializes_apply]
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem sectionsPreimageEquivField_fromSpecFunctionField_app (a : Γ(S, U)) : _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsPreimageEquivField M hne (((fromSpecFunctionField S).app U).hom a) = sectionsToField M hne a := by
   rw [_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsPreimageEquivField_apply]
   exact congrArg M.φ (sectionsPreimageIsoFunctionField_fromSpecFunctionField_app hne a)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem finite_fromNormalization_app (M : FunctionFieldModel S k K) (hne : genericPoint S ∈ U) (hNF : Desingularization.SemistableReduction.BirationalAlgebra.NormalizationFinite k) (hU : IsAffineOpen U) : ((fromNormalization S).app U).hom.Finite := by
-  letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
-  letI := (sectionsToField M hne).toAlgebra
+  let := ((fromSpecFunctionField S).app U).hom.toAlgebra
+  let := (sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
     AlgEquiv.ofRingEquiv (f := _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_fromSpecFunctionField_app M hne a)
   have := moduleFinite_sectionsPreimage M hne hNF hU
@@ -125,7 +128,7 @@ theorem isFinite_fromNormalization [QuasiSeparatedSpace S] (M : FunctionFieldMod
   · have hU0 : U = ⊥ := eq_bot_iff.2 fun x hx => (hne (genericPoint_mem_of_mem hx)).elim
     subst hU0
     have : Subsingleton Γ(normalization S, fromNormalization S ⁻¹ᵁ ⊥) := inferInstanceAs (Subsingleton Γ(normalization S, ⊥))
-    letI := ((fromNormalization S).app ⊥).hom.toAlgebra
+    let := ((fromNormalization S).app ⊥).hom.toAlgebra
     exact ⟨⟨∅, by ext z; rw [Subsingleton.elim z 0]; exact ⟨fun _ => Submodule.mem_top, fun _ => Submodule.zero_mem _⟩⟩⟩
 
 end Desingularization.SemistableReduction.SchemeModels.Normalization

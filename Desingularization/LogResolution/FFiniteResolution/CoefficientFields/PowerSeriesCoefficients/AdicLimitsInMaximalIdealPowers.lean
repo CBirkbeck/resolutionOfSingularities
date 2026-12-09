@@ -60,7 +60,7 @@ theorem valuation_coeff_prod_one_add_mul_lt (t : Ω) (s : Multiset Ω) (hs : ∀
             by gcongr; exact w.map_add _ _
         _ = max (w (P.coeff (k + 1)) * w t ^ (k + 1)) ((w a * w t) * (w (P.coeff k) * w t ^ k)) := by
             rw [max_mul_of_nonneg _ _ (by positivity), map_mul]; congr 1; ring
-        _ < 1 := max_lt (ih' _ (by omega)) (mul_lt_one_of_nonneg_of_lt_one_left (by positivity) ha (hle k))
+        _ < 1 := max_lt (ih' _ (by omega)) ((mul_le_of_le_one_right (by positivity) (hle k)).trans_lt ha)
 
 theorem X_sub_C_eq_C_neg_mul_one_add {z : Ω} (hz : z ≠ 0) : X - C z = C (-z) * (1 + C (-z⁻¹) * X) := by
   rw [mul_add, mul_one, ← mul_assoc, ← C_mul, neg_mul_neg, mul_inv_cancel₀ hz, C_1, one_mul, C_neg]; ring
@@ -94,7 +94,7 @@ theorem exists_hasseDeriv_eval_eq_mul_coeff_prod [IsAlgClosed Ω] (f : Polynomia
       rw [hsplit, Multiset.map_add, Multiset.prod_add, h0, h1, C_mul]; ring
     exact hg.symm.trans e2
   have hP0 : P.coeff 0 = 1 := by
-    rw [coeff_zero_eq_eval_zero, eval_multiset_prod]; simp [P, es, Multiset.map_map, Function.comp_def, Multiset.map_const', Multiset.prod_replicate]
+    rw [coeff_zero_eq_eval_zero, eval_multiset_prod]; simp [es, Multiset.map_map, Multiset.map_const', Multiset.prod_replicate]
   have hcoef : ∀ n, g.coeff n = g.leadingCoeff * M * (if m ≤ n then P.coeff (n - m) else 0) := by
     intro n; conv_lhs => rw [hgeq]
     rw [coeff_C_mul, coeff_X_pow_mul']
@@ -103,14 +103,14 @@ theorem exists_hasseDeriv_eval_eq_mul_coeff_prod [IsAlgClosed Ω] (f : Polynomia
   rw [hc, hasseDeriv_one] at hc1
   rw [hc, hasseDeriv_zero, LinearMap.id_apply, hfa] at hc0
   have hm1 : m ≤ 1 := by
-    by_contra hm; rw [if_neg hm, mul_zero] at hc1; exact hd hc1
+    by_contra hm; rw [ite_eq_right hm, mul_zero] at hc1; exact hd hc1
   have hLM : g.leadingCoeff * M ≠ 0 := by
     intro h0'; rw [h0', zero_mul] at hc1; exact hd hc1
   have hm0 : m ≠ 0 := by
-    intro hm; rw [hm, if_pos le_rfl, Nat.sub_zero, hP0, mul_one] at hc0; exact hLM hc0.symm
+    intro hm; rw [hm, ite_eq_left le_rfl, Nat.sub_zero, hP0, mul_one] at hc0; exact hLM hc0.symm
   have hm : m = 1 := by omega
   refine ⟨g.leadingCoeff * M, es, ?_, ?_, ?_⟩
-  · rw [hc1, hm, if_pos le_rfl, Nat.sub_self, hP0, mul_one]
+  · rw [hc1, hm, ite_eq_left le_rfl, Nat.sub_self, hP0, mul_one]
   · intro e he
     obtain ⟨z, hz, rfl⟩ := Multiset.mem_map.1 he
     have hz' := Multiset.mem_filter.1 hz
@@ -119,7 +119,7 @@ theorem exists_hasseDeriv_eval_eq_mul_coeff_prod [IsAlgClosed Ω] (f : Polynomia
     have := hr.eq_zero
     rwa [hgdef, taylor_eval] at this
   · intro k
-    rw [← hc, hcoef, hm, if_pos (by omega), Nat.add_sub_cancel]
+    rw [← hc, hcoef, hm, ite_eq_left (by omega), Nat.add_sub_cancel]
 
 set_option maxHeartbeats 600000 in
 theorem valuation_pow_mul_hasseDeriv_le_derivative [IsAlgClosed Ω] (f : Polynomial Ω) (a t : Ω) (r : ℝ≥0) (hfa : f.eval a = 0)
@@ -198,7 +198,7 @@ namespace MaxIdealPowLimits
 variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0)
 
 theorem infDist_le_of_subset (U : Ω) {A B : Set Ω} (hAB : A ⊆ B) (hA : A.Nonempty) : infDist w U B ≤ infDist w U A := by
-  haveI : Nonempty A := hA.to_subtype
+  have : Nonempty A := hA.to_subtype
   exact le_ciInf fun c => ciInf_le (OrderBot.bddBelow _) (⟨c, hAB c.2⟩ : B)
 
 end MaxIdealPowLimits
@@ -284,14 +284,14 @@ theorem valuation_sub_head_le_of_valuationHasSum {a : ℕ → Ω} {s g : Ω} (hs
     (hb : ∀ i, 1 ≤ i → w (a i) ≤ c) : w (s - g) ≤ c := by
   have hg : ValuationHasSum w (fun i => if i = 0 then g else 0) g := by
     intro ε hε; refine ⟨1, fun M hM => ?_⟩
-    rw [Finset.sum_ite_eq' (Finset.range M) 0 (fun _ => g), if_pos (Finset.mem_range.2 (by omega)), sub_self,
+    rw [Finset.sum_ite_eq' (Finset.range M) 0 (fun _ => g), ite_eq_left (Finset.mem_range.2 (by omega)), sub_self,
       map_zero]
     exact hε
   have h2 := ValuationSummation.valuationHasSum_sub w hs hg
   refine ValuationSummation.valuation_le_of_valuationHasSum w h2 fun i => ?_
   rcases Nat.eq_zero_or_pos i with rfl | hi
   · simp [h0]
-  · simp only [if_neg (by omega : i ≠ 0), sub_zero]; exact hb i hi
+  · simp only [ite_eq_right (by omega : i ≠ 0), sub_zero]; exact hb i hi
 
 end MaxIdealPowLimits
 
@@ -717,7 +717,7 @@ theorem powSubDivMemOfAdjoinExchange_of_adicCompletionIsComplete (hC : AdicCompl
       exact ⟨by rw [eU]; ring, by rw [eU, Valuation.map_neg]⟩
     · have e := valuationHasSum_eq_add_of_two_le w (hsig rcn.wc) fun i hi => by rw [H7 i hi, zero_mul]
       rw [H1 _ (mem_adicCompletion_of_mem w _ rcn.wc.2), H6, hlog] at e
-      simp only [if_true, pow_zero, mul_one, pow_one] at e
+      simp only [ite_true, pow_zero, mul_one, pow_one] at e
       have hwc0 : (rcn.wc : Ω) ≠ 0 := by
         intro h0
         have := σnn.hU
@@ -794,7 +794,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 variable (p : ℕ) [Fact p.Prime]
 
 def RamifiedBracketMemCompletion : Prop :=
-  ForallStateContextOfSubfield.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σn σnn : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ)
+  ForallStateContextOfSubfield.{u} p fun _ _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σn σnn : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ)
     (rcn : StepRecord p w σn.toUniformizationState), IsRamifiedStepFull p w σn σnn rcn →
       1 - (rcn.a - rcn.c ^ p ^ rcn.j) / (σn.U - rcn.c) ^ p ^ rcn.j ∈ adicCompletion w σnn.centerSubring
 
@@ -839,11 +839,12 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 variable (p : ℕ) [Fact p.Prime]
 
 open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.MaxIdealPowLimits Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.AdicCompletionMembership in
+omit [Fact (Nat.Prime p)] in
 theorem adicCompletionIsComplete : AdicCompletionIsComplete.{u} p := by
   intro Ω _ _ _ w hc κ N τ d
   have hw := regularLocalChartData_valuation_le_one d
-  haveI : IsNoetherianRing d.R.toSubring := by
-    haveI := d.reg
+  have : IsNoetherianRing d.R.toSubring := by
+    have := d.reg
     have h : IsNoetherianRing d.R := inferInstance
     exact h
   have hM : ∀ x ∈ Ideal.span {x : d.R.toSubring | w (x : Ω) < 1}, w (x : Ω) < 1 := by
@@ -871,7 +872,6 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0) (R : Subring Ω) (hw : ∀ x : R, w (x : Ω) ≤ 1)
 
 open Finset in
-include hw in
 theorem mem_adicCompletion_of_isLimitInMaxIdealPow {c : ℝ≥0} (hc1 : c < 1)
     (hcI : ∀ N, ∀ x ∈ (Ideal.span {x : R | w (x : Ω) < 1}) ^ N, w (x : Ω) ≤ c ^ N)
     {f : Ω} {s : ℕ → Ω} (hs0 : s 0 ∈ adicCompletion w R) (hd : ∀ N, IsLimitInMaxIdealPow w R N (s (N + 1) - s N))
@@ -940,7 +940,7 @@ theorem div_mem_adicCompletion_of_lt_one {c : ℝ≥0} (hc1 : c < 1)
   have hgS : ∀ x : S, w (x : Ω) ≤ 1 := fun x => AdicCompletionMembership.valuation_le_one_of_mem_adicCompletion w R hw (hS x.2)
   obtain ⟨e, he1, he2, he3⟩ := isLimitInMaxIdealPow_one_of_lt_one w S hg hg1
   have hμpos : 0 < w μ := (w.pos_iff).2 hμ0
-  refine mem_adicCompletion_of_isLimitInMaxIdealPow w R hw hc1 hcI (s := fun N => (e (N + 1) : Ω) / μ) ?_ (fun N => ?_) (fun ε hε => ?_)
+  refine mem_adicCompletion_of_isLimitInMaxIdealPow w R hc1 hcI (s := fun N => (e (N + 1) : Ω) / μ) ?_ (fun N => ?_) (fun ε hε => ?_)
   · exact hspan _ (by simpa using he1 1)
   · have := hK2 N _ (he2 (N + 1))
     rw [← sub_div]; push_cast at this; exact this
@@ -968,8 +968,8 @@ theorem maximalIdealCompletionLeBoundaryProd_of_generatedByCoords (hG : MaximalI
   intro Ω _ _ _ w hc κ₀ K₀ n r₀ d₀ ψ hψ hE hF σ κ N τ d β hM1 hM3 hCP hβ
   obtain ⟨hbd, hy, hgen⟩ := hG Ω w hc κ₀ K₀ n r₀ d₀ ψ hψ hE hF σ
   have hw := regularLocalChartData_valuation_le_one d
-  haveI : IsNoetherianRing d.R.toSubring := by
-    haveI := d.reg
+  have : IsNoetherianRing d.R.toSubring := by
+    have := d.reg
     have h : IsNoetherianRing d.R := inferInstance
     exact h
   have hM : ∀ x ∈ Ideal.span {x : d.R.toSubring | w (x : Ω) < 1}, w (x : Ω) < 1 := by
@@ -1023,6 +1023,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
   {κ : Subfield Ω} {l : IntermediateField κ Ω}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_eq_add_mul_of_mem_adjoinSubalgebra (C : CoordinateChart p w κ l) (U : Ω) :
     ∀ g ∈ CenterLocalization.adjoinSubalgebra p w C U, ∃ s0 ∈ C.S.map l.val, ∃ g' ∈ CenterLocalization.adjoinSubalgebra p w C U, g = s0 + U * g' := by
   have hSA : C.S.map l.val ≤ CenterLocalization.adjoinSubalgebra p w C U := le_sup_left

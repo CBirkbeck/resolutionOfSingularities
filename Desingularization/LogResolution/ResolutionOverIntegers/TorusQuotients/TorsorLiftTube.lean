@@ -69,6 +69,7 @@ universe u
 section
 variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K'] in
 theorem isRadiusTorsorChartData_one {j : ℕ} {G : TorusGrading k K' j} {V' : PointSpace k K'} {N D : IdealSheaf k K'} {A : Subalgebra k K'}
     {m₁ m₂ : K'} (h : IsRadiusTorsorChartData G V' N D A m₁ m₂) (h1 : ∀ R ∈ V', (1 : K') ∈ D R) : IsRadiusTorsorChartData G V' N D A m₁ 1 := by
   obtain ⟨hc, hi, hs, h₁, h₂, hd₁, -, hg⟩ := h
@@ -85,6 +86,7 @@ theorem isRadiusTorsorChartData_one {j : ℕ} {G : TorusGrading k K' j} {V' : Po
     rw [Subalgebra.smul_def, smul_eq_mul, mul_one]
   · rw [Submodule.span_le, Set.singleton_subset_iff]; exact h1'
 
+omit [FaithfulSMul k K'] in
 theorem idealNorm_eq_one_of_one_mem {W : PointSpace k K'} {D : IdealSheaf k K'} (hS : ∀ R ∈ W, D R ⊆ (R : Set K'))
     (h1 : ∀ R ∈ W, (1 : K') ∈ D R) {w : LocalSeminorm k K'} (hw : ∃ R ∈ W, w.IsCentredAt R) : idealNorm W D w = 1 := by
   obtain ⟨R, hR, hc⟩ := hw

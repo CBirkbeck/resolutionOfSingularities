@@ -53,6 +53,7 @@ variable (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormC
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N ν : ℕ} {I a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
 include L Fm Cc h4
 
+omit [Desingularization.PerfectBaseField k] L Fm h4 in
 theorem mem_tube_openSet_and_isGoodAtCenter (M : CubeRoundData A B i T N ν I a b) (hI : A.IsStable I) (ha : A.IsStable a) (hb : A.IsStable b) {w : A.Point} (hw : w ∈ A.F.link)
     (hO : A.ModelBoundsTaylorNorm M.s a w ∧ A.ModelBoundsTaylorNorm M.s b w ∧ maxDerivNorm A.F M.s I (ν + 1) w = ballSup A.F M.s I 1 w) :
     w ∈ A.F.tube M.V ∧ IsLogRegularAtCenterOnBlowup A.F M.s w ∧ IsLogRegularAtCenterOnBlowup A.F M.s₂ w ∧ A.BoundsMutually M.s M.s₂ w ∧ A.ModelBoundsTaylorNorm M.s₂ a w ∧ A.ModelBoundsTaylorNorm M.s₂ b w ∧
@@ -66,6 +67,7 @@ theorem mem_tube_openSet_and_isGoodAtCenter (M : CubeRoundData A B i T N ν I a 
     Cc.see.trans A _ _ _ M.hs₂ M.hs hb w hwt he.2 hO.2.1,
     fun h => Cc.see.trans A _ _ _ M.hs₂ M.hs hI w hwt he.2 h⟩
 
+omit [Desingularization.PerfectBaseField k] L Cc h4 in
 theorem exists_isRestriction_toFun_eq_gammaRadius (M : CubeRoundData A B i T N ν I a b) (hcube : IsOneVariableCube A B i T N) {w : A.Point} (hw : w ∈ A.F.link)
     (hV : w ∈ A.F.tube M.V) :
     ∃ u ∈ B.F.tube B.space, IsRestriction i u w ∧ u.v T = gammaRadius A M.s₂ I (ν + 1) w := by
@@ -77,6 +79,7 @@ theorem exists_isRestriction_toFun_eq_gammaRadius (M : CubeRoundData A B i T N �
     (fun _ => ⟨by rw [e]; exact M.hN w hw hV, g1⟩)
   exact ⟨u, hu, hr, hv ()⟩
 
+omit [Desingularization.PerfectBaseField k] L Fm h4 in
 theorem isPrincipalAtCenter_refinedTargetIdeal (M : CubeRoundData A B i T N ν I a b) {u : B.Point} (hu : u ∈ M.C.tube M.C.X) (hub : u ∈ B.F.tube B.space)
     {J' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hJ : ∀ z ∈ M.C.X, IsPrincipalAt (Desingularization.LogRegularModels.pullback B.space J') z) : IsPrincipalAtCenterOnBlowup B.F M.σ' J' u := by
   obtain ⟨R, hR, -⟩ := Cc.cn.ex M.ext.1.1 hub
@@ -85,6 +88,7 @@ theorem isPrincipalAtCenter_refinedTargetIdeal (M : CubeRoundData A B i T N ν I
   have hloc := M.round.set.loc
   exact ⟨R, hR, Cc.cn.pr_up hloc.st.1 M.ext.1.1 (hloc.op.1 hz) hR.1 hd (hJ z hz)⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_link_and_isOverWall_of_isRestriction (M : CubeRoundData A B i T N ν I a b) (hcube : IsOneVariableCube A B i T N) (hI : A.IsStable I) (ha : A.IsStable a) (hb : A.IsStable b)
     {w : A.Point} (hw : w ∈ A.F.link)
     (hO : A.ModelBoundsTaylorNorm M.s a w ∧ A.ModelBoundsTaylorNorm M.s b w ∧ maxDerivNorm A.F M.s I (ν + 1) w = ballSup A.F M.s I 1 w)
@@ -96,7 +100,7 @@ theorem mem_link_and_isOverWall_of_isRestriction (M : CubeRoundData A B i T N ν
       B.ModelBoundsTaylorNorm M.σ' (pullAlong i A.space M.aG) u ∧ B.ModelBoundsTaylorNorm M.σ' (pullAlong i A.space M.bG) u ∧ B.ModelBoundsTaylorNorm M.σ' (pullAlong i A.space M.s₂) u ∧
       (A.ModelBoundsTaylorNorm M.s I w → u.v T = 1 ∧ B.ModelBoundsTaylorNorm (pullAlong i A.space M.s₂) M.σ' u ∧ B.ModelBoundsTaylorNorm M.σ' (pullAlong i A.space I) u)) := by
   have CF := Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hcube
-  obtain ⟨hV, hg, hg2, he, hs2a, hs2b, hs2I⟩ := mem_tube_openSet_and_isGoodAtCenter L Fm Cc h4 M hI ha hb hw hO
+  obtain ⟨hV, hg, hg2, he, hs2a, hs2b, hs2I⟩ := mem_tube_openSet_and_isGoodAtCenter Cc M hI ha hb hw hO
   have RT := h4 A B i T N M.s₂ M.V _ M.aG M.bG M.cG _ _ M.C M.c₀ M.c₁ M.round
   obtain ⟨g0, geq, g1, ⟨n0, hn0, hn0e⟩⟩ := M.gam w hV
   obtain ⟨w', -, hr', hπ, -, -⟩ := CF.2.2.2.2.2.2.1 u hub
@@ -126,7 +130,7 @@ theorem mem_link_and_isOverWall_of_isRestriction (M : CubeRoundData A B i T N ν
     fun r => by unfold ballSup; rw [hpull]
   rw [dn_eq, bs_eq] at hord
   have hprG : IsPrincipalAtCenterOnBlowup B.F M.σ' (pullAlong i A.space G) u := by
-    refine isPrincipalAtCenter_refinedTargetIdeal L Fm Cc h4 M hCt hub (RT.2.2.2.2.2.1 G hGst.1 fun y hy => ?_)
+    refine isPrincipalAtCenter_refinedTargetIdeal Cc M hCt hub (RT.2.2.2.2.2.1 G hGst.1 fun y hy => ?_)
     exact isPrincipalAt_pullback_powIdeal Cc A M.hs M.hs₂ (M.rad.op.1 hy) (M.prV y hy).2.2.2 M.d
   have DN := Cc.num B.K B.j B.F M.σ' (pullAlong i A.space I) hσ'.1 (stP _ hI).1 u hub
   have DG := Cc.num B.K B.j B.F M.σ' (pullAlong i A.space G) hσ'.1 (stP _ hGst).1 u hub
@@ -139,6 +143,7 @@ theorem mem_link_and_isOverWall_of_isRestriction (M : CubeRoundData A B i T N ν
   have hT1 : u.v T = 1 := by rw [hv]; exact g1 hI2
   exact ⟨hT1, e4 hT1, tr I hI hI2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOverWallDominatingIdeals_of_isSlice (M : CubeRoundData A B i T N ν I a b) (hcube : IsOneVariableCube A B i T N) (hI : A.IsStable I) (ha : A.IsStable a) (hb : A.IsStable b)
     {w : A.Point} (hw : w ∈ A.F.link)
     (hO : A.ModelBoundsTaylorNorm M.s a w ∧ A.ModelBoundsTaylorNorm M.s b w ∧ maxDerivNorm A.F M.s I (ν + 1) w = ballSup A.F M.s I 1 w)
@@ -149,7 +154,7 @@ theorem isOverWallDominatingIdeals_of_isSlice (M : CubeRoundData A B i T N ν I 
     IsOverWallDominatingIdeals A B i T (ν + 1).factorial M.aG M.bG tp u w ∧
     (A.ModelBoundsTaylorNorm r I w ∧ A.ModelBoundsTaylorNorm r M.s w ∧ (A.ModelBoundsTaylorNorm M.s I w → A.ModelBoundsTaylorNorm M.s r w)) := by
   have CF := Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hcube
-  obtain ⟨hV, hg, hg2, he, hs2a, hs2b, hs2I⟩ := mem_tube_openSet_and_isGoodAtCenter L Fm Cc h4 M hI ha hb hw hO
+  obtain ⟨hV, hg, hg2, he, hs2a, hs2b, hs2I⟩ := mem_tube_openSet_and_isGoodAtCenter Cc M hI ha hb hw hO
   obtain ⟨-, -, -, hwall, H⟩ := mem_link_and_isOverWall_of_isRestriction L Fm Cc h4 M hcube hI ha hb hw hO hub hr hv
   obtain ⟨hgd', -, -, -, e2, e3, e1, e4⟩ := H hgd
   have hσ' := M.ext.1

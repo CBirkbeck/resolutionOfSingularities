@@ -7,13 +7,16 @@ namespace Desingularization.LogResolution.ArtinSchreierFlows.PowerVariableSubsti
 section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma coeffNormLeOne_map_of_norm_map_eq (iP : P →+* Q) (hiso : ∀ x, ‖iP x‖ = ‖x‖) {σ : Type} {f : MvPowerSeries σ P}
     (hf : CoeffNormLeOne f) : CoeffNormLeOne (map iP f) := fun I => by rw [coeff_map, hiso]; exact hf I
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma constantCoeff_map_eq_zero (iP : P →+* Q) {σ : Type} {f : MvPowerSeries σ P}
     (hf : constantCoeff f = 0) : constantCoeff (map iP f) = 0 := by
   rw [constantCoeff_map, hf, map_zero]
 
+omit [IsUltrametricDist P] in
 theorem exists_subst_lift_of_pow_eq_subst_map {n p : ℕ} [Fact p.Prime] [CharP P p] [CharP Q p] (iP : P →+* Q)
     (hiso : ∀ x, ‖iP x‖ = ‖x‖)
     (i : Fin n) {c0 d : Fin n → MvPowerSeries (Fin n) P}
@@ -73,9 +76,9 @@ theorem exists_subst_lift_of_pow_eq_subst_map {n p : ℕ} [Fact p.Prime] [CharP 
     intro m
     by_cases hm : m = i
     · subst hm
-      simp only [substPowVar, if_true, map_pow, map_X]
+      simp only [substPowVar, ite_true, map_pow, map_X]
       rw [subst_pow hτs, subst_X hτs, hτdef, Function.update_self, hTp]
-    · simp only [substPowVar, if_neg hm, map_X]
+    · simp only [substPowVar, ite_eq_right hm, map_X]
       rw [subst_X hτs, hτdef, Function.update_of_ne hm]
   have key2 : ∀ f : MvPowerSeries (Fin n) P,
       subst τ (map iP (subst (substPowVar p i) f)) = subst τ' (map iP f) := by

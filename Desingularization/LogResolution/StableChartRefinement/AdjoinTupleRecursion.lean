@@ -9,6 +9,7 @@ namespace ChartCast
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {κg : Subfield Ω}
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem range_eq_singleton_union_range_tail {N : ℕ} (a : Fin (N + 1) → Ω) : Set.range a = {a 0} ∪ Set.range (Fin.tail a) := by
   ext x
   constructor
@@ -18,16 +19,19 @@ theorem range_eq_singleton_union_range_tail {N : ℕ} (a : Fin (N + 1) → Ω) :
     · exact ⟨0, (Set.mem_singleton_iff.1 h).symm⟩
     · exact ⟨i.succ, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_succ (K : IntermediateField k Ω) {N : ℕ} (a : Fin (N + 1) → Ω) :
     adjoinTuple K a = adjoinTuple K (Fin.tail a) ⊔ k⟮a 0⟯ := by
   simp only [adjoinTuple]
   rw [range_eq_singleton_union_range_tail, IntermediateField.adjoin_union, sup_comm (adjoin k {a 0}), sup_assoc]
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_zero (K : IntermediateField k Ω) (a : Fin 0 → Ω) : adjoinTuple K a = K := by
   simp only [adjoinTuple, Set.range_eq_empty, IntermediateField.adjoin_empty, sup_bot_eq]
 
 variable [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω]
 
+omit [IsAlgClosed Ω] in
 theorem isSmallFiniteTypeOverGround_adjoinTuple_of_isGaussTuple (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) :
     ∀ (N : ℕ) (K : IntermediateField k Ω) (a : Fin N → Ω) (r : Fin N → ℝ≥0), (∀ i, r i ≠ 0) →
       IsGaussTuple (normValuation Ω) K.val a r → IsSmallFiniteTypeOverGround κg K → HasLocalMonomialization κg (normValuation Ω) K →

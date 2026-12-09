@@ -49,7 +49,7 @@ theorem eq_of_isRoot_of_sub_lt_det_jacobian (G : Fin n → MvPolynomial (Fin n) 
     exact absurd hsup (not_le.2 this)
   funext j
   have := hδd j
-  rw [hd0, le_zero_iff, Valuation.zero_iff, hδ, Pi.sub_apply, sub_eq_zero] at this
+  rw [hd0, nonpos_iff_eq_zero, Valuation.zero_iff, hδ, Pi.sub_apply, sub_eq_zero] at this
   exact this
 
 end Desingularization.SemistableReduction.ImmediateExtensions.MultivariateHensel
@@ -58,7 +58,7 @@ namespace Desingularization.SemistableReduction.ImmediateExtensions
 open Desingularization.SemistableReduction.LocalMonomialization Desingularization.SemistableReduction.ImmediateExtensions.MultivariateHensel
 
 theorem newtonHenselSquareSystem_of_isTrivialOnBase {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω]
-    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (hw : IsTrivialOnBase k Ω w) (hHBasic : HenselizationIsImmediateIdempotent k Ω w) :
+    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (_ : IsTrivialOnBase k Ω w) (hHBasic : HenselizationIsImmediateIdempotent k Ω w) :
     NewtonHenselSquareSystem k Ω w := by
   intro F n G X₀ J hG hX₀ hJ hsmall
   obtain ⟨⟨E, hEF⟩, -, -, hrest⟩ := hHBasic F

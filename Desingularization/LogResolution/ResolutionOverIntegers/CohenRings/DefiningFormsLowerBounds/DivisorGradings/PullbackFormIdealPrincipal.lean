@@ -16,7 +16,7 @@ universe u
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.pullbackFormIdealPrincipal (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ]
     [CharP κ p] (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) : PullbackFormIdealPrincipal Λ p κ red s t φ := by
   intro hW S j H ym d P hP ⟨a0, ha0, y0, hy0, hne⟩
-  haveI : IsNoetherianRing Λ := hW.noeth
+  have : IsNoetherianRing Λ := hW.noeth
   have hB := chartAxioms_of_isNoetherianRing Λ
   have hG : GradingProperties Λ := gradingProperties_of_chartAxioms Λ hB
   have hI : IdealSheafProperties Λ := idealSheafProperties_of_varietyProperties hB hG (varietyProperties_of_gradingProperties Λ hB hG)

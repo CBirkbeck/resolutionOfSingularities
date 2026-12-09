@@ -133,7 +133,7 @@ theorem isOpenMove_reverse_of_unitCoord_shift {kb : Type u} [Field kb] (A : Desi
   have hIntQ' : ∀ a : D.A i, ∃ c : O, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.HasValue Vp ζQ.1 a c := fun a => hIntQ a a.2
   obtain ⟨r1, hr1, hc1⟩ := exists_lt_one_v_sub_le_of_isOpenMove (D.A i) q hcoef ζQ.1 ζ0.1 hmv0 hIntQ
   obtain ⟨rb, hr2, hc2⟩ := exists_lt_one_v_sub_le_of_isOpenMove (D.A i) q hcoef ζ0.1 ζ2.1 hmv2 hInt0
-  haveI := FiberTorusMoves.charP_of_ringHom Vp (D.A i) (valueRingHom ζQ.1 (D.A i) hIntQ')
+  have := FiberTorusMoves.charP_of_ringHom Vp (D.A i) (valueRingHom ζQ.1 (D.A i) hIntQ')
   have hφ := ringHom_eq_of_formallyUnramified_valuationRing Vp kb A.K (D.A i) (D.CB i) (valueRingHom ζ2.1 (D.A i) hInt2') (valueRingHom ζQ.1 (D.A i) hIntQ')
     (D.etale i).2 ?_ ?_
   · obtain ⟨hA0, hA2, hcf, a, ψ, ha, hψ, hf⟩ := hmv2

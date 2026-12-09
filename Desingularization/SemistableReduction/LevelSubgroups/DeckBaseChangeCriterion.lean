@@ -26,7 +26,9 @@ lemma hasPointwiseOrthonormalFrames_baseChange (hA : HasAnalyticFrames S hj) : H
   rw [eh]
   exact ⟨r', _, _, this⟩
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 include hi hΦ in
+omit [CompleteSpace P] [CompleteSpace Q] [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers P))] [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers Q))] in
 lemma constNorm_jacobian_baseMap_baseChange (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S hj))) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S' hj)) := by
   rw [show baseMap S' hj = fun m => map i (baseMap S hj m) from funext (baseMap_baseChange hΦ), jacobian_map]
   exact constNorm_map i hi hJ
@@ -43,7 +45,7 @@ theorem isDeckTransformation_baseChange_and_sameFiberNorm_iff (hA : HasAnalyticF
   have h0D : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (0 : Fin j → Q) := fun m => by simp
   refine ⟨fun δ' => ⟨fun hδ' => ?_, ?_⟩,
     fun a a' => ⟨fun hs => ⟨hs.1.1, exists_isDeckTransformation_of_sameFiberNorm hontoQ hHom' hG' hE' hs⟩, ?_⟩⟩
-  · obtain ⟨y, hzy, hy⟩ := exists_sameFiberNorm_zero_of_baseChange hi hM hΦ honto hsph hontoQ hac hFZ hJ
+  · obtain ⟨y, hzy, hy⟩ := exists_sameFiberNorm_zero_of_baseChange hi hM hΦ honto hac hFZ hJ
       (sameFiberNorm_of_isDeckTransformation hontoQ hA' hδ' h0D)
     obtain ⟨δ₀, hδ₀, hc, hβ, hs⟩ := hE y hy
     have hd := isDeckTransformation_of_sameFiberNorm honto hδ₀ hβ hs

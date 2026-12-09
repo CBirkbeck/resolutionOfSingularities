@@ -27,6 +27,7 @@ def HasPivotBasis {σ : Type*} (V : Submodule E (MvPolynomial σ E)) : Prop :=
     (∀ s s', coeff (β s') (G s) = if s = s' then 1 else 0) ∧
     ∀ Q ∈ V, Q = ∑ s, coeff (β s) Q • G s
 
+omit [IsUltrametricDist E] in
 lemma hasPivotBasis_bot {σ : Type*} : HasPivotBasis (⊥ : Submodule E (MvPolynomial σ E)) :=
   ⟨0, Fin.elim0, Fin.elim0, fun s => s.elim0, fun s => s.elim0, fun s => s.elim0,
     fun Q hQ => by rw [Submodule.mem_bot] at hQ; simp [hQ]⟩
@@ -45,13 +46,13 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
     · subst hb; exact hasPivotBasis_bot
     obtain ⟨v, hvV, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hb
     have hsupp : v.support.Nonempty :=
-      Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
+      Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, MvPolynomial.support_eq_empty])
     obtain ⟨β, hβ, hmax⟩ := Finset.exists_max_image v.support (fun α => ‖coeff α v‖) hsupp
     have hc0 : coeff β v ≠ 0 := (MvPolynomial.mem_support_iff).1 hβ
     set c := coeff β v with hc
     let v₀ := c⁻¹ • v
     have hv₀V : v₀ ∈ V := V.smul_mem _ hvV
-    have hv₀β : coeff β v₀ = 1 := by simp [v₀, AddMonoidAlgebra.coeff_smul_apply, ← hc, inv_mul_cancel₀ hc0]
+    have hv₀β : coeff β v₀ = 1 := by simp [v₀, ← hc, inv_mul_cancel₀ hc0]
     have hv₀le : ∀ α, ‖coeff α v₀‖ ≤ 1 := by
       intro α
       simp only [v₀, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, norm_mul, norm_inv]
@@ -77,7 +78,7 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
     have hv₁V : v₁ ∈ V := V.sub_mem hv₀V (V.sum_mem fun s _ =>
       V.smul_mem _ (Submodule.mem_inf.1 (hGV s)).1)
     have hcoef : ∀ α, coeff α v₁ = coeff α v₀ - ∑ s, coeff (β' s) v₀ * coeff α (G s) := by
-      intro α; simp [v₁, coeff_sum, AddMonoidAlgebra.coeff_smul_apply]
+      intro α; simp [v₁]
     have hv₁β : coeff β v₁ = 1 := by rw [hcoef]; simp [hGβ, hv₀β]
     have hv₁β' : ∀ t, coeff (β' t) v₁ = 0 := by
       intro t; rw [hcoef]; simp [hGp]
@@ -88,7 +89,7 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
       rw [norm_neg]
       refine norm_sum_le_one _ _ fun s _ => ?_
       rw [norm_mul]
-      exact mul_le_one₀ (hv₀le _) (norm_nonneg _) (hGle s α)
+      exact (mul_le_of_le_one_left (norm_nonneg _) (hv₀le _)).trans (hGle s α)
     refine ⟨d + 1, Fin.cons v₁ G, Fin.cons β β', ?_, ?_, ?_, ?_⟩
     · intro s; refine Fin.cases ?_ (fun s => ?_) s
       · simpa using hv₁V
@@ -112,7 +113,7 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
         simp [q]
       have := hGsp _ hQ'
       have e2 : ∀ s, coeff (β' s) (Q - q • v₁) = coeff (β' s) Q := fun s => by
-        simp [AddMonoidAlgebra.coeff_sub_apply, AddMonoidAlgebra.coeff_smul_apply, hv₁β']
+        simp [hv₁β']
       simp only [e2] at this
       rw [← this]; abel
 end

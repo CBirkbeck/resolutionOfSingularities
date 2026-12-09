@@ -56,11 +56,11 @@ theorem composeList_expand_eq_C_of_mem_invariantSet (P : List (LocalPresentation
     show coeff _ (p.τ (coeff _ ((composeList l).τ f))) = _
     rw [h2, coeff_C]
     by_cases hb : (Finsupp.sumFinsuppEquivProdFinsupp D).2 = 0
-    · rw [if_pos hb, h1, coeff_C]
+    · rw [ite_eq_left hb, h1, coeff_C]
       by_cases ha : (Finsupp.sumFinsuppEquivProdFinsupp D).1 = 0
-      · rw [if_pos ha, if_pos (key.2 ⟨ha, hb⟩)]
-      · rw [if_neg ha, if_neg (fun h => ha (key.1 h).1)]
-    · rw [if_neg hb, map_zero, map_zero, if_neg (fun h => hb (key.1 h).2)]
+      · rw [ite_eq_left ha, ite_eq_left (key.2 ⟨ha, hb⟩)]
+      · rw [ite_eq_right ha, ite_eq_right (fun h => ha (key.1 h).1)]
+    · rw [ite_eq_right hb, map_zero, map_zero, ite_eq_right (fun h => hb (key.1 h).2)]
 
 theorem single_mem_span {ι : Type*} [Fintype ι] [DecidableEq ι] (G : Set (ι → K)) (S : ι → Prop)
     (hmin : ∀ c : ι → K, (∀ i, ¬ S i → c i = 0) → (∀ g ∈ G, ∑ i, c i * g i = 0) → c = 0) (j : ι) :
@@ -165,7 +165,7 @@ theorem eq_zero_of_sum_mul_coeffVectors_eq_zero {ι : Type*} [Fintype ι] (P : L
           · rw [h0, map_zero, map_zero, sub_zero]
           · have : i = i0 := by by_contra h'; exact hi ⟨h0, h'⟩
             subst this; rw [hc2i0, map_one, map_one, sub_self]
-        · intro b _ hb; simp [Pi.single_apply, hb]
+        · intro b _ hb; simp [hb]
         · simp
     exact sub_eq_zero.1 (hT _ (hle (single_mem_span _ S hmin j)) j rfl)
   have hx : ∑ i, c2 i * x i = 0 := by

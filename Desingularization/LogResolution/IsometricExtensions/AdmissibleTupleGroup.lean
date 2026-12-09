@@ -16,13 +16,17 @@ noncomputable def evalPoint (τ : Fin j → Desingularization.NonarchimedeanAnal
 
 noncomputable def idTuple : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun m => X m
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_of_hasIntegralCoeffs {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, h⟩
 
+omit [IsUltrametricDist P] in
 lemma supNorm_le_one_of_hasIntegralCoeffs {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one h
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_of_supNorm_le_one {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (h : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f :=
   fun I => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf I).trans h
 
+omit [IsUltrametricDist P] in
 lemma exists_isAdmissibleSubst_of_isAdmissible {τ σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a : Fin j → P} (hτ : IsAdmissible τ) (hσ : IsAdmissible σ) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ σ ∧ ∀ m, ‖a m‖ ≤ ρ := by
   let b : Fin j ⊕ (Fin j ⊕ Fin j) → P :=
@@ -36,22 +40,29 @@ lemma exists_isAdmissibleSubst_of_isAdmissible {τ σ : Fin j → Desingularizat
   exact ⟨ρ, h0, h1, fun m => ⟨(hτ m).1, h (Sum.inl m)⟩, fun m => ⟨(hσ m).1, h (Sum.inr (Sum.inl m))⟩,
     fun m => h (Sum.inr (Sum.inr m))⟩
 
+omit [IsUltrametricDist P] in
 lemma inOpenUnitPolydisc_zero : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (0 : Fin j → P) := fun m => by simp
 
+omit [IsUltrametricDist P] in
 lemma isAdmissible_of_isAdmissibleSubst {ρ : ℝ} {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ) (hρ : ρ < 1) : IsAdmissible τ :=
   fun m => ⟨(h m).1, lt_of_le_of_lt (h m).2 hρ⟩
 
+omit [IsUltrametricDist P] in
 lemma isAdmissible_of_isPolydiscAutomorphism {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) : IsAdmissible τ := h.1
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_X (l : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma comp_idTuple (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : comp τ idTuple = τ := by
   funext m; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X τ m
 
+omit [IsUltrametricDist P] in
 lemma idTuple_comp (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : comp idTuple τ = τ := by
   funext m; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self (τ m)
 
+omit [IsUltrametricDist P] in
 lemma evalTsum_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → P) f = constantCoeff f := by
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0]
@@ -62,6 +73,7 @@ lemma evalTsum_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.Polyd
     simp only [Pi.zero_apply]
     exact zero_pow (Finsupp.mem_support_iff.1 hm)
 
+omit [IsUltrametricDist P] in
 lemma evalPoint_zero (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : evalPoint τ 0 = fun m => constantCoeff (τ m) := by
   funext m; exact evalTsum_zero _
 
@@ -70,19 +82,23 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma isAdmissible_comp {τ σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsAdmissible τ) (hσ : IsAdmissible σ) : IsAdmissible (comp τ σ) := by
   obtain ⟨ρ, h0, h1, hτ', hσ', -⟩ := exists_isAdmissibleSubst_of_isAdmissible hτ hσ (inOpenUnitPolydisc_zero (P := P))
   exact isAdmissible_of_isAdmissibleSubst (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_comp hτ' hσ' h0 h1.le) h1
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_comp {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsAdmissible τ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) := by
   obtain ⟨ρ, h0, h1, hτ', -, -⟩ := exists_isAdmissibleSubst_of_isAdmissible hτ hτ (inOpenUnitPolydisc_zero (P := P))
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp hτ' h0 h1.le hf
 
+omit [CompleteSpace P] in
 lemma supNorm_comp_le {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsAdmissible τ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.supNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := by
   obtain ⟨ρ, h0, h1, hτ', -, -⟩ := exists_isAdmissibleSubst_of_isAdmissible hτ hτ (inOpenUnitPolydisc_zero (P := P))
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le hτ' h0 h1.le hf
 
+omit [CompleteSpace P] in
 lemma hasIntegralCoeffs_comp {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsAdmissible τ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) :=
   hasIntegralCoeffs_of_supNorm_le_one (hasBoundedCoeffs_comp hτ (hasBoundedCoeffs_of_hasIntegralCoeffs hf))
     ((supNorm_comp_le hτ (hasBoundedCoeffs_of_hasIntegralCoeffs hf)).trans (supNorm_le_one_of_hasIntegralCoeffs hf))
@@ -96,6 +112,7 @@ lemma comp_assoc {τ σ δ : Fin j → Desingularization.NonarchimedeanAnalysis.
     comp τ (comp σ δ) = comp (comp τ σ) δ := by
   funext m; exact comp_comp hτ hσ (hasBoundedCoeffs_of_hasIntegralCoeffs (hδ m).1)
 
+omit [CompleteSpace P] in
 lemma inOpenUnitPolydisc_evalPoint {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsAdmissible τ) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (evalPoint τ a) := by
   obtain ⟨ρ, h0, h1, hτ', -, hρ⟩ := exists_isAdmissibleSubst_of_isAdmissible hτ hτ ha
   exact fun m => lt_of_le_of_lt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_apply_le hτ' h0 h1.le hρ m) h1
@@ -119,11 +136,14 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {Δ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} {ρ : ℝ}
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma isAdmissible_of_mem (hΔ : IsFreeAutGroup Δ ρ) {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : δ ∈ Δ) : IsAdmissible δ := isAdmissible_of_isPolydiscAutomorphism (hΔ.aut δ h).1
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma comp_mem (hΔ : IsFreeAutGroup Δ ρ) {δ δ' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : δ ∈ Δ) (h' : δ' ∈ Δ) :
     comp δ δ' ∈ Δ := hΔ.mul δ h δ' h'
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma idTuple_mem (hΔ : IsFreeAutGroup Δ ρ) : (idTuple : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ∈ Δ := hΔ.one
 
 lemma exists_left_inverse_mem (hΔ : IsFreeAutGroup Δ ρ) {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : δ ∈ Δ) :
@@ -142,6 +162,7 @@ lemma exists_left_inverse_mem (hΔ : IsFreeAutGroup Δ ρ) {δ : Fin j → Desin
   obtain ⟨y, hy⟩ := (Finite.injective_iff_surjective.1 hinj) ⟨idTuple, idTuple_mem hΔ⟩
   exact ⟨y.1, y.2, congrArg Subtype.val hy⟩
 
+@[instance_reducible]
 noncomputable def group (hΔ : IsFreeAutGroup Δ ρ) : Group Δ :=
   letI : Mul Δ := ⟨fun x y => ⟨comp x.1 y.1, comp_mem hΔ x.2 y.2⟩⟩
   letI : One Δ := ⟨⟨idTuple, idTuple_mem hΔ⟩⟩
@@ -156,7 +177,7 @@ lemma coe_one (hΔ : IsFreeAutGroup Δ ρ) : letI := group hΔ; (1 : Δ).1 = idT
 
 lemma comp_pow (hΔ : IsFreeAutGroup Δ ρ) (x : Δ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (n : ℕ) :
     letI := group hΔ; Desingularization.NonarchimedeanAnalysis.Polydisc.comp (x ^ n).1 f = (Desingularization.NonarchimedeanAnalysis.Polydisc.comp x.1)^[n] f := by
-  letI := group hΔ
+  let := group hΔ
   induction n generalizing f with
   | zero => rw [pow_zero, coe_one, Function.iterate_zero, id]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self f
   | succ n ih =>
@@ -165,7 +186,7 @@ lemma comp_pow (hΔ : IsFreeAutGroup Δ ρ) (x : Δ) {f : Desingularization.Nona
 
 lemma evalPoint_pow (hΔ : IsFreeAutGroup Δ ρ) (x : Δ) (n : ℕ) :
     letI := group hΔ; evalPoint (x ^ (n + 1)).1 0 = evalPoint x.1 (evalPoint (x ^ n).1 0) := by
-  letI := group hΔ
+  let := group hΔ
   rw [pow_succ, coe_mul, evalPoint_comp (isAdmissible_of_mem hΔ (x ^ n).2) (isAdmissible_of_mem hΔ x.2) inOpenUnitPolydisc_zero]
 
 noncomputable def stabilizer (hΔ : IsFreeAutGroup Δ ρ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : @Subgroup Δ (group hΔ) := by

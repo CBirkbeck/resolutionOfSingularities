@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X}
 
+omit [IsUltrametricDist Ω] in
 theorem algHom_eq_on_adjoin_of_eq_on_set {Hs : Set Ω} {R : Subalgebra k Ω} (Γ₀ : Algebra.adjoin k Hs →ₐ[k] Ω) (π₁ : R →ₐ[k] Ω)
     {G : Set Ω} (hGH : Algebra.adjoin k G ≤ Algebra.adjoin k Hs) (hGR : Algebra.adjoin k G ≤ R)
     (h : ∀ t (ht : t ∈ G), Γ₀ ⟨t, hGH (Algebra.subset_adjoin ht)⟩ = π₁ ⟨t, hGR (Algebra.subset_adjoin ht)⟩) :

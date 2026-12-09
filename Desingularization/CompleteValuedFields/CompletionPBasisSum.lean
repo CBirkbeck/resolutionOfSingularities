@@ -16,6 +16,7 @@ noncomputable def boundedX (m : Fin j) : boundedSeries (Fin j) P := ⟨X m, hasB
 noncomputable def coordInCompletion (m : Fin j) : CompletedBoundedSeriesField j P := boundedSeriesToCompletion j P (boundedX m)
 
 variable (j P p) in
+omit [Fact (Nat.Prime p)] in
 lemma charP_completedBoundedSeriesField : CharP (CompletedBoundedSeriesField j P) p :=
   charP_of_injective_ringHom (f := (boundedSeriesToCompletion j P).comp (algebraMap P (boundedSeries (Fin j) P)))
     (RingHom.injective _) p
@@ -27,11 +28,13 @@ variable (p) in
 noncomputable def completionPBasisSum (a : (Fin j → Fin p) → CompletedBoundedSeriesField j P) : CompletedBoundedSeriesField j P :=
   ∑ I, (∏ m, (coordInCompletion m : CompletedBoundedSeriesField j P) ^ (I m : ℕ)) * a I ^ p
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma norm_prod_coordInCompletion_pow_le_one (I : Fin j → Fin p) : ‖∏ m, (coordInCompletion m : CompletedBoundedSeriesField j P) ^ (I m : ℕ)‖ ≤ 1 := by
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (norm_coordInCompletion_le_one m)
 
+omit [CharP P p] in
 lemma boundedSeriesToCompletion_seriesPBasisSum (x : (Fin j → Fin p) → boundedSeries (Fin j) P) :
     boundedSeriesToCompletion j P ⟨seriesPBasisSum fun I => (x I : Polydisc.PolydiscSeries j P), hasBoundedCoeffs_seriesPBasisSum fun I => mem_boundedSeries.1 (x I).2⟩ =
       completionPBasisSum p fun I => boundedSeriesToCompletion j P (x I) := by

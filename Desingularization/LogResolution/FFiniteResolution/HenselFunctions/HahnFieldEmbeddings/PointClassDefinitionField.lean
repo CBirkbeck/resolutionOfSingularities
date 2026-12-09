@@ -34,36 +34,43 @@ variable {I : Type*} {E : I → Type*} [∀ i, NormedField (E i)] [∀ i, IsUltr
   [∀ i, Algebra k (E i)] {T : ∀ i, Desingularization.AbsorbingWords.GaussFamily k (E i) (normAbsoluteValue K) N} {n : ℕ}
   {S : Desingularization.AbsorbingWords.MoveSystem ι₀.fieldRange κ (isometriesFixingResidue k κ ι₀.fieldRange) (PointClassOver K (normAbsoluteValue K) ι₀) (GradedClassOver K (normAbsoluteValue K) ι₀) I N n}
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem index_pointClass_eq_of_sameGraded [IsScalarTower k g K] (hC : IsAttachedSystem T S) {P Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ}
     (hP : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (gP : HasResidueMap ι₀ P) (gQ : HasResidueMap ι₀ Q) (h : Desingularization.AbsorbingWords.SameGraded P Q) :
     S.xi (pointClass (normAbsoluteValue K) P hP gP) = S.xi (pointClass (normAbsoluteValue K) Q hQ gQ) :=
   Subtype.ext (by rw [hC.1, hC.1]; exact Quotient.sound h)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem defField_index_pointClass_eq_residueFieldImage [IsScalarTower k g K] (hC : IsAttachedSystem T S) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K))
     (gQ : HasResidueMap ι₀ Q) : (S.L (S.xi (pointClass (normAbsoluteValue K) Q hQ gQ)) : Set κ) = Desingularization.AbsorbingWords.residueFieldImage Q := hC.2.1 Q hQ gQ
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem defField_index_pointClass_subset_residueField [IsScalarTower k g K] (hC : IsAttachedSystem T S) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K))
     (gQ : HasResidueMap ι₀ Q) : (S.L (S.xi (pointClass (normAbsoluteValue K) Q hQ gQ)) : Set κ) ⊆ Desingularization.AbsorbingWords.GaussPointIsometries.residueIntermediateField Q := fun c hc => by
   rw [defField_index_pointClass_eq_residueFieldImage hC Q hQ gQ] at hc
   obtain ⟨f, hf, rfl⟩ := hc
   exact Desingularization.AbsorbingWords.GaussPointIsometries.mem_residueIntermediateField_iff.2 ⟨f, hf, rfl⟩
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem residueIntermediateField_subset_defField_index [IsScalarTower k g K] (hC : IsAttachedSystem T S) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K))
     (gQ : HasResidueMap ι₀ Q) : (Desingularization.AbsorbingWords.GaussPointIsometries.residueIntermediateField Q : Set κ) ⊆ S.L (S.xi (pointClass (normAbsoluteValue K) Q hQ gQ)) := fun c hc => by
   rw [defField_index_pointClass_eq_residueFieldImage hC Q hQ gQ]
   obtain ⟨f, hf, rfl⟩ := Desingularization.AbsorbingWords.GaussPointIsometries.mem_residueIntermediateField_iff.1 hc
   exact ⟨f, hf, rfl⟩
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem isLegal_of_isGaussPoint [IsScalarTower k g K] (hC : IsAttachedSystem T S) {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K))
     (gQ : HasResidueMap ι₀ Q) {A : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} (h : Desingularization.AbsorbingWords.IsGaussPoint Q A) :
     S.IsLegal (pointClass (normAbsoluteValue K) Q hQ gQ) (fun j => (A j).coeff 0) :=
   algebraicIndependent_of_subset (defField_index_pointClass_subset_residueField hC Q hQ gQ) (Desingularization.AbsorbingWords.GaussPointIsometries.algebraicIndependent_of_isGaussPoint h)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem isLegal_of_isTransformedEmbedding [IsScalarTower k g K] (hC : IsAttachedSystem T S) {i : I} {b : Bool} {A : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ}
     {Q Q' : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (gQ : HasResidueMap ι₀ Q) (h : (T i).IsTransformedEmbedding b A Q Q') :
     S.IsLegal (pointClass (normAbsoluteValue K) Q hQ gQ) (fun j => (A j).coeff 0) :=
   isLegal_of_isGaussPoint hC hQ gQ (Desingularization.AbsorbingWords.GaussPointIsometries.isGaussPoint_of_isTransformedEmbedding h)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem exists_move_eq_pointClass [IsScalarTower k g K] (hC : IsAttachedSystem T S) (i : I) (b : Bool) {A : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ}
     (hA : ∀ j, ‖A j‖ ≤ 1) {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (gQ : HasResidueMap ι₀ Q)
     (hL : S.IsLegal (pointClass (normAbsoluteValue K) Q hQ gQ) (fun j => (A j).coeff 0)) :
@@ -71,6 +78,7 @@ theorem exists_move_eq_pointClass [IsScalarTower k g K] (hC : IsAttachedSystem T
       S.mv (i, b) (fun j => (A j).coeff 0) (pointClass (normAbsoluteValue K) Q hQ gQ) = pointClass (normAbsoluteValue K) Q' hQ' gQ' :=
   hC.2.2.2.2 i b Q hQ gQ A hA hL
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem move_pointClass [IsScalarTower k g K] (hC : IsAttachedSystem T S) {i : I} {b : Bool} {A : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ}
     {Q Q' : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (gQ : HasResidueMap ι₀ Q) (gQ' : HasResidueMap ι₀ Q') (h : (T i).IsTransformedEmbedding b A Q Q') :
     S.mv (i, b) (fun j => (A j).coeff 0) (pointClass (normAbsoluteValue K) Q hQ gQ) = pointClass (normAbsoluteValue K) Q' (Desingularization.AbsorbingWords.GaussPointIsometries.mem_pointsOver_of_isTransformedEmbedding h) gQ' := by

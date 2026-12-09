@@ -50,7 +50,7 @@ theorem spanIn_one_eq (R : Subalgebra k K) : Desingularization.LogRegularModels.
   simp only [Desingularization.LogRegularModels.spanIn, SetLike.mem_coe, Submodule.mem_span_singleton]
   constructor
   · rintro ⟨a, rfl⟩
-    simpa [Subalgebra.smul_def] using a.2
+    simp [Subalgebra.smul_def]
   · intro hx
     exact ⟨⟨x, hx⟩, by simp [Subalgebra.smul_def]⟩
 

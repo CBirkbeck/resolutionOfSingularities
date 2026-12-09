@@ -13,14 +13,17 @@ noncomputable def baseSeriesOfFlow (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 
     (χ : Fin J → MvPowerSeries (Fin J) Q) (l : Fin J) : MvPowerSeries (Fin n ⊕ Fin 1) Q :=
   subst (fun l' => subst (baseSeriesNegVarSubst Sy) (φ l')) (χ l)
 
+omit [IsUltrametricDist Q] in
 lemma baseSeriesNegVarSubst_some (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q) (l : Fin J) : baseSeriesNegVarSubst Sy (some l) = renameSumFinZeroFinOne (Sy l) := rfl
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma map_baseSeriesNegVarSubst (h : Q →+* Q') (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q) (o : Option (Fin J)) :
     map h (baseSeriesNegVarSubst Sy o) = baseSeriesNegVarSubst (fun l => map h (Sy l)) o := by
   cases o with
   | none => simp [baseSeriesNegVarSubst]
   | some l => rw [baseSeriesNegVarSubst_some, baseSeriesNegVarSubst_some, map_renameSumFinZeroFinOne]
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma map_baseSeriesOfFlow (h : Q →+* Q') {Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q} (hS0 : ∀ l, constantCoeff (Sy l) = 0)
     {φ : Fin J → MvPowerSeries (Option (Fin J)) Q} (hφ0 : ∀ l, constantCoeff (φ l) = 0)
     (χ : Fin J → MvPowerSeries (Fin J) Q) (l : Fin J) :
@@ -39,6 +42,7 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {n J : ℕ}
 
+omit [IsUltrametricDist Q] in
 theorem subst_baseSeriesOfFlow (τ : Fin n ⊕ Fin 1 → MvPowerSeries (Fin n ⊕ Fin 1) Q)
     (τ₀ : Fin n ⊕ Fin 0 → MvPowerSeries (Fin n ⊕ Fin 0) Q) (c : Q)
     (hτ₀0 : ∀ m, constantCoeff (τ₀ m) = 0) (hτc : ∀ v, constantCoeff (τ v) = 0)
@@ -48,7 +52,7 @@ theorem subst_baseSeriesOfFlow (τ : Fin n ⊕ Fin 1 → MvPowerSeries (Fin n �
     (hσ0 : ∀ l, constantCoeff (σ₀ l) = 0) (hst0 : ∀ l, subst τ₀ (Sy₁ l) = subst Sy₂ (σ₀ l))
     {φ₁ φ₂ : Fin J → MvPowerSeries (Option (Fin J)) Q} (hφ1 : ∀ l, constantCoeff (φ₁ l) = 0)
     (hφ2 : ∀ l, constantCoeff (φ₂ l) = 0) (hflow : ∀ l, subst (rescaledLineSubst c σ₀) (φ₁ l) = subst φ₂ (σ₀ l))
-    (χ₁ : Fin J → MvPowerSeries (Fin J) Q) (hχ1 : ∀ l, constantCoeff (χ₁ l) = 0) (l : Fin J) :
+    (χ₁ : Fin J → MvPowerSeries (Fin J) Q) (_ : ∀ l, constantCoeff (χ₁ l) = 0) (l : Fin J) :
     subst τ (baseSeriesOfFlow Sy₁ φ₁ χ₁ l) =
       subst (fun l' => subst (fun m => subst (baseSeriesNegVarSubst Sy₂) (φ₂ m)) (σ₀ l')) (χ₁ l) := by
   have hsτ : HasSubst τ := hasSubst_of_constantCoeff_zero hτc
@@ -118,7 +122,7 @@ lemma single_inr_not_mem_range_mapDomain : (Finsupp.single (Sum.inr 0) 1 : Fin n
   rintro ⟨K, hK⟩
   have := congrArg (fun L => L (Sum.inr 0)) hK
   simp only [Finsupp.single_eq_same] at this
-  rw [Finsupp.mapDomain_notin_range] at this
+  rw [Finsupp.mapDomain_of_notMem_range] at this
   · exact zero_ne_one this
   · rintro ⟨v, hv⟩
     rcases v with a | a
@@ -145,13 +149,13 @@ theorem norm_det_extendedCoordChange :
       exact coeff_renameSumFinZeroFinOne_of_not_mem_range _ single_inr_not_mem_range_mapDomain
     · rw [Matrix.fromBlocks_apply₂₁, Matrix.zero_apply]
       simp only [Matrix.of_apply, extendedCoordChange, Sum.elim_inr, coeff_C_mul, coeff_X]
-      rw [if_neg, mul_zero]
+      rw [ite_eq_right, mul_zero]
       intro h
       have := congrArg (fun L => L (Sum.inl b)) h
       simp at this
     · rw [Matrix.fromBlocks_apply₂₂]
       simp only [Matrix.of_apply, extendedCoordChange, Sum.elim_inr, coeff_C_mul, coeff_X, D]
-      rw [Subsingleton.elim b 0, if_pos rfl, mul_one]
+      rw [Subsingleton.elim b 0, ite_eq_left rfl, mul_one]
   have hA : (Matrix.of fun l m => coeff (Finsupp.single m 1) (τ₀ l)).det = A.det := by
     rw [← Matrix.det_reindex_self (Equiv.sumEmpty (Fin n) (Fin 0))]
     congr 1

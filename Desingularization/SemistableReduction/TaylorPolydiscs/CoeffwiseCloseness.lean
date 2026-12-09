@@ -11,6 +11,7 @@ lemma isIntegral_mul {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.Po
   classical
   simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_mul_le zero_le_one zero_le_one hf hg I
 
+omit [IsUltrametricDist P] in
 lemma isIntegral_one : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_one]; split_ifs <;> simp
 
@@ -19,11 +20,13 @@ lemma isIntegral_pow {f : Desingularization.NonarchimedeanAnalysis.Polydisc.Poly
   | zero => rw [pow_zero]; exact isIntegral_one
   | succ n ih => rw [pow_succ]; exact isIntegral_mul ih hf
 
+omit [IsUltrametricDist P] in
 lemma isIntegral_X (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_X]; split_ifs <;> simp
 
 def CoeffwiseClose (ε : ℝ) (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Prop := ∀ I, ‖coeff I (f - g)‖ ≤ ε
 
+omit [IsUltrametricDist P] in
 lemma coeffwiseClose_refl {ε : ℝ} (hε : 0 ≤ ε) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : CoeffwiseClose ε f f := fun I => by simpa using hε
 
 lemma CoeffwiseClose.mul {ε : ℝ} {f f' g g' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hε : 0 ≤ ε) (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hg' : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g')
@@ -41,6 +44,7 @@ lemma CoeffwiseClose.pow {ε : ℝ} {f f' : Desingularization.NonarchimedeanAnal
   | zero => simpa using coeffwiseClose_refl hε (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
   | succ n ih => rw [pow_succ, pow_succ]; exact CoeffwiseClose.mul hε (isIntegral_pow hf n) hf' ih h
 
+omit [IsUltrametricDist P] in
 lemma monomialSubst_single (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (s : Fin j) (n : ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ (Finsupp.single s n) = τ s ^ n := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod_single_index]
@@ -73,6 +77,7 @@ lemma norm_coeff_comp_sub_comp_le [CompleteSpace P] {ρ ε : ℝ} (hρ0 : 0 ≤ 
   have := coeffwiseClose_monomialSubst hε (fun m => (hτ m).1) (fun m => (hτ' m).1) h I J
   rwa [map_sub] at this
 
+omit [IsUltrametricDist P] in
 lemma admissible_X {ρ : ℝ} (hρ0 : 0 ≤ ρ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := fun m =>
   ⟨isIntegral_X m, by simpa using hρ0⟩
 
@@ -89,8 +94,10 @@ variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (G : Des
 
 noncomputable def toGaussField (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : G.E := G.ψ ⟨f, (G.O_eq f).2 hf⟩
 
+omit [IsUltrametricDist P] in
 lemma norm_toGaussField {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : ‖toGaussField G f hf‖ = Desingularization.NonarchimedeanAnalysis.supNorm f := G.iso _
 
+omit [IsUltrametricDist P] in
 lemma toGaussField_X (m : Fin j) : toGaussField G (X m) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m) = G.ψ (G.u m) :=
   congrArg G.ψ (Subtype.ext (G.u_eq m).symm)
 
@@ -98,11 +105,14 @@ lemma toGaussField_sub {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.
     toGaussField G (f - g) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg) = toGaussField G f hf - toGaussField G g hg := by
   unfold toGaussField; rw [← map_sub]; rfl
 
+omit [IsUltrametricDist P] in
 lemma toGaussField_congr {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) (h : f = g) : toGaussField G f hf = toGaussField G g hg := by
   subst h; rfl
 
+omit [IsUltrametricDist P] in
 lemma toGaussField_coe (f : G.O) : toGaussField G (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ((G.O_eq f).1 f.2) = G.ψ f := rfl
 
+omit [IsUltrametricDist P] in
 lemma charP_field [hp : Fact p.Prime] [CharP P p] : CharP G.E p := by
   rw [CharP.charP_iff_prime_eq_zero hp.out]
   have h0 : ((p : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by

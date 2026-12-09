@@ -17,12 +17,15 @@ noncomputable def evalThroughPoint {R : Subalgebra k Ω} {N : ℕ} (P : R →ₐ
   { eval₂Hom (P : R →+* Ω) v with
     commutes' := fun c => by simp [MvPolynomial.algebraMap_apply] }
 
+omit [IsUltrametricDist Ω] in
 theorem evalAtTuple_apply (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) (Q : MvPolynomial (Fin N) R) :
     evalAtTuple R a Q = eval₂ (R.val : R →+* Ω) a Q := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem evalThroughPoint_apply {R : Subalgebra k Ω} {N : ℕ} (P : R →ₐ[k] Ω) (v : Fin N → Ω) (Q : MvPolynomial (Fin N) R) :
     evalThroughPoint P v Q = eval₂ (P : R →+* Ω) v Q := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem evalAtTuple_mem_sup_adjoin (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) (Q : MvPolynomial (Fin N) R) :
     evalAtTuple R a Q ∈ R ⊔ Algebra.adjoin k (Set.range a) := by
   rw [evalAtTuple_apply, MvPolynomial.eval₂_eq']
@@ -39,9 +42,10 @@ theorem evalAtTuple_injective (R : Subalgebra k Ω) (hRL : ∀ f ∈ R, f ∈ L)
   intro Q hQ
   ext d
   have h := nnnorm_coeff_le_nnnorm_eval₂_of_isGaussTuple R hRL hG Q d
-  rw [← evalAtTuple_apply, hQ, nnnorm_zero, nonpos_iff_eq_zero, nnnorm_eq_zero] at h
+  rw [← evalAtTuple_apply, hQ, nnNorm_zero, nonpos_iff_eq_zero, nnNorm_eq_zero] at h
   rw [MvPolynomial.coeff_zero_apply]; exact_mod_cast h
 
+omit [IsUltrametricDist Ω] in
 theorem sup_adjoin_le_range_evalAtTuple (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) :
     R ⊔ Algebra.adjoin k (Set.range a) ≤ (evalAtTuple R a).range := by
   intro g hg

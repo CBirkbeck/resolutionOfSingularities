@@ -25,8 +25,8 @@ theorem monomial_not_mem_span_definingEquation {p n : ℕ} [Fact p.Prime] {S : T
     linear_combination C.monomial * he - hc)
   have h3 : (1 : S) ∈ Ideal.span {(p : S), C.monomial} :=
     Ideal.mem_span_pair.2 ⟨e, -(e * C.g), by linear_combination he - C.g * h2⟩
-  haveI : IsAdicComplete (Ideal.span {(p : S), C.monomial}) S := C.complete
-  have h4 := Ideal.mem_jacobson_bot.1 (IsAdicComplete.le_jacobson_bot _ h3) (-1)
+  have : IsAdicComplete (Ideal.span {(p : S), C.monomial}) S := C.complete
+  have h4 := Ring.mem_jacobson_iff.1 (IsAdicComplete.le_jacobson _ h3) (-1)
   rw [one_mul, neg_add_cancel, isUnit_zero_iff] at h4
   exact hx (by rw [← mul_one C.monomial, ← h4, mul_zero, map_zero])
 

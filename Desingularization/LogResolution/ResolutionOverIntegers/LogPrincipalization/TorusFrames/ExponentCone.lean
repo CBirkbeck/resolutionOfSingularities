@@ -133,7 +133,7 @@ theorem append_zero_eq_sum_toNat_smul (z : Fin xs.card → ℤ) (hz : ∀ j, 0 �
   refine Fin.addCases (fun a => ?_) (fun a => ?_) i
   · rw [Finset.sum_apply]
     simp only [Pi.smul_apply, Fin.append_left, Pi.single_apply, nsmul_eq_mul, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     rw [Int.toNat_of_nonneg (hz a)]
   · simp [Fin.append_right]
 

@@ -8,13 +8,16 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
 namespace ExistsSliceAtWallPoint
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_of_modelBoundsTaylorNorm (C : NormCalculus k) {A : LocalizedFrame k} {s a : Desingularization.LogRegularModels.IdealSheaf k A.K} {w : A.Point} (hs : A.IsStable s) (ha : A.IsStable a)
     (hw : w ∈ A.F.tube A.space) (h : A.ModelBoundsTaylorNorm s a w) : IsLogRegularAtCenterOnBlowup A.F s w :=
   (C.see.ops A s a a hs.1 ha.1 ha.1 w hw).2.2.2.2.1 h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem boundsMutually_symm {A : LocalizedFrame k} {s t : Desingularization.LogRegularModels.IdealSheaf k A.K} {w : A.Point} (h : A.BoundsMutually s t w) : A.BoundsMutually t s w :=
   ⟨h.2, h.1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem boundsMutually_trans (C : NormCalculus k) {A : LocalizedFrame k} {r s t : Desingularization.LogRegularModels.IdealSheaf k A.K} {w : A.Point} (hr : A.IsStable r) (hs : A.IsStable s)
     (ht : A.IsStable t) (hw : w ∈ A.F.tube A.space) (h1 : A.BoundsMutually r s w) (h2 : A.BoundsMutually s t w) : A.BoundsMutually r t w :=
   ⟨C.see.trans A r s t hr hs ht w hw h1.1 h2.1, C.see.trans A t s r ht hs hr w hw h2.2 h1.2⟩
@@ -22,7 +25,8 @@ theorem boundsMutually_trans (C : NormCalculus k) {A : LocalizedFrame k} {r s t 
 end ExistsSliceAtWallPoint
 
 open Desingularization.SemistableReduction.Cubes.ExistsSliceAtWallPoint in
-theorem slicingBound_of_slicing (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (h2 : ExistsSimultaneousSlices k) : ExistsSliceAtWallPoint k := by
+omit [Desingularization.PerfectBaseField k] in
+theorem slicingBound_of_slicing (_ : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (h2 : ExistsSimultaneousSlices k) : ExistsSliceAtWallPoint k := by
   intro A B i μ N M a b s₁ s₂ Ξ hc hM ha hb hs₁ hs₂ hΞ
   have pst : ∀ J, A.IsStable J → B.IsStable (pullAlong i A.space J) := (Fm.cubeProperties A B i Unit _ _ hc).2.2.2.1
   obtain ⟨r₀, r, h0, hl⟩ := h2 A B i μ N M 2 a b Ξ (fun _ => a) (fun _ => b)

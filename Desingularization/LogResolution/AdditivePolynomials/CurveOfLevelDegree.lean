@@ -11,7 +11,7 @@ theorem infinite_of_isSepClosed (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ
     [IsSepClosed κ] : Infinite κ := by
   by_contra hinf
   rw [not_infinite_iff_finite] at hinf
-  letI := Fintype.ofFinite κ
+  let := Fintype.ofFinite κ
   set q := Fintype.card κ with hq
   have hq2 : 1 < q := Fintype.one_lt_card
   have hqC : (q : κ) = 0 := FiniteField.cast_card_eq_zero κ
@@ -20,7 +20,7 @@ theorem infinite_of_isSepClosed (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ
   have hsep : f.Separable := by
     refine ⟨0, -1, ?_⟩
     simp only [f, Polynomial.derivative_sub, Polynomial.derivative_X_pow, Polynomial.derivative_X,
-      Polynomial.derivative_one, hqC, hqP, map_zero, zero_mul, Polynomial.C_eq_natCast]
+      Polynomial.derivative_one, hqC, map_zero, zero_mul]
     ring
   have hdeg : f.degree ≠ 0 := by
     intro h
@@ -95,7 +95,7 @@ theorem taylor_coeff_of_natDegree_le {F : Type u} [CommRing F] (f : Polynomial F
     rw [Polynomial.hasseDeriv_coeff, Polynomial.coeff_C]
     rcases Nat.eq_zero_or_pos n with h | h
     · subst h; simp
-    · rw [if_neg (by omega), Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), mul_zero]
+    · rw [ite_eq_right (by omega), Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), mul_zero]
   rw [hC, Polynomial.eval_C]
 
 end Desingularization.LogResolution.AnalyticFrames.LevelDegreeCurves

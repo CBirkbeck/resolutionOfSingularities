@@ -61,7 +61,7 @@ theorem exists_subst_inverse_of_vanishesBelowDegree_two {σ : Type*} [Finite σ]
     apply he.2
     rcases lt_or_eq_of_le (not_lt.1 hc) with hlt | heq
     · exact vanishesBelowDegree_prod_pow h h1 e d hlt
-    · rw [hww d e heq.le, if_neg (Ne.symm he.1)]
+    · rw [hww d e heq.le, ite_eq_right (Ne.symm he.1)]
   let T : MvPowerSeries σ K →+ MvPowerSeries σ K := (substAlgHom (R := K) hs).toLinearMap.toAddMonoidHom
   have hTapp : ∀ x, T x = subst h x := fun x => congrFun (coe_substAlgHom hs) x
   have hT : ∀ F d, coeff d (T F) = coeff d F + ∑ e ∈ t d, φ d e (coeff e F) := by
@@ -74,10 +74,10 @@ theorem exists_subst_inverse_of_vanishesBelowDegree_two {σ : Type*} [Finite σ]
       intro h0; apply he; rw [h0, smul_zero]
     rw [finsum_eq_sum_of_support_subset _ hsub]
     have hdmem : d ∈ (hfin d).toFinset := by
-      rw [Set.Finite.mem_toFinset, Function.mem_support, hww d d le_rfl, if_pos rfl]; exact one_ne_zero
+      rw [Set.Finite.mem_toFinset, Function.mem_support, hww d d le_rfl, ite_eq_left rfl]; exact one_ne_zero
     rw [← Finset.add_sum_erase _ _ hdmem]
     simp only [φ, AddMonoidHom.mulRight_apply, smul_eq_mul]
-    rw [hww d d le_rfl, if_pos rfl, mul_one]
+    rw [hww d d le_rfl, ite_eq_left rfl, mul_one]
   have hbij := triangular_bijective t (fun _ e => e) φ hg T hT
   have hcoef := coeff_mem_triangular_iff t (fun _ e => e) φ hg T hT R.toAddSubgroup
     (fun d e _ x hx => R.mul_mem hx (prod_pow_mem_coeffSubring R h hR e d))

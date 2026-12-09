@@ -325,6 +325,7 @@ variable (hV : VarietyProperties k) (i : K →ₐ[k] L) {XB : BirationalSpace k 
   (hxd : Dominates (R.comap i) x)
 include hV hXB hXC hOv hRF hR hxX hxd
 
+omit hXC hOv hRF in
 theorem eq_of_dominates_map {R'' : Subalgebra k L} (hR'' : Dominates R R'') {y : Subalgebra k K} (hy : y ∈ XB)
     (hdy : Dominates R'' (y.map i)) : y = x :=
   hV.dom_eq hXB hy hxX (isLocalSubalgebra_comap i hR) (dominates_comap_of_dominates_map i (dominates_trans hdy hR'')) hxd
@@ -335,13 +336,13 @@ theorem pullback_pullbackIdeal_eq_spanIn_image (I : IdealSheaf k K) : pullback X
     rintro g ⟨R'', hR''C, hdom, hg⟩
     refine spanIn_subset_of_le hdom.1 ?_ hg
     rintro _ ⟨y, hy, hdy, h, hh, rfl⟩
-    have := eq_of_dominates_map hV i hXB hXC hOv hRF hR hxX hxd hdom hy hdy
+    have := eq_of_dominates_map hV i hXB hR hxX hxd hdom hy hdy
     subst this
     exact Submodule.subset_span ⟨h, hh, rfl⟩
   · intro g hg
     obtain ⟨R'', hR''C, hdom⟩ := hOv R hRF
     obtain ⟨y, hy, hdy⟩ := hXC R'' hR''C
-    have := eq_of_dominates_map hV i hXB hXC hOv hRF hR hxX hxd hdom hy hdy
+    have := eq_of_dominates_map hV i hXB hR hxX hxd hdom hy hdy
     subst this
     refine spanIn_subset_of_le le_rfl ?_ hg
     rintro _ ⟨h, hh, rfl⟩
@@ -473,7 +474,7 @@ theorem coeff_div_eq_mul_of_coeff_eq_mul (R : Subalgebra k L) (lam : L) (Q : L �
     by_cases hx : x.2 = 0
     · rw [hx, map_sub, coeff_zero_eq_constantCoeff_apply, h0, coeff_zero_C, sub_self, mul_zero]
       exact S.zero_mem
-    · rw [map_sub, coeff_C, if_neg hx, sub_zero]
+    · rw [map_sub, coeff_C, ite_eq_right hx, sub_zero]
       obtain ⟨r, hr, he⟩ := hmb _ hx
       rw [he, mem_span_singleton_iff_exists_mul]
       exact ⟨coeff x.1 F * r, R.mul_mem (hkeep _ hab _) hr, by ring⟩
@@ -644,7 +645,7 @@ theorem exists_isReparametrization_of_null (p : ℕ) [Fact p.Prime] [CharP L p] 
     rw [← coeff_single_subst c' hc0' (c a) (hc0 a) l, hcomp, coeff_X]
     by_cases h : a = l
     · subst h; simp
-    · rw [if_neg h, if_neg]
+    · rw [ite_eq_right h, ite_eq_right]
       intro h'; exact h (Finsupp.single_left_injective one_ne_zero h').symm
   have hcR : ∀ a, HasCoeffsIn (R : Set L) (c a) := fun a => hasCoeffsIn_C_inv_mul R lam hl0 _ (hmv a)
   have hcR' : ∀ b, HasCoeffsIn (R : Set L) (c' b) := fun b => hasCoeffsIn_C_inv_mul R lam hl0 _ (hmv' b)
@@ -885,12 +886,12 @@ theorem presentationsCommute_of_fixes_of_moves_by_mul (p : ℕ) [Fact p.Prime] [
   have hg2 : ∀ a (d : (Fin P.N ⊕ Fin Q.N) →₀ ℕ), (Finsupp.sumFinsuppEquivProdFinsupp d).2 = 0 →
       coeff d (g a) = 0 := by
     intro a d h2
-    rw [hgd, if_pos h2, h2, coeff_zero_eq_constantCoeff_apply, Q.id0, sub_self, mul_zero]
+    rw [hgd, ite_eq_left h2, h2, coeff_zero_eq_constantCoeff_apply, Q.id0, sub_self, mul_zero]
   have hgR : ∀ a, HasCoeffsIn (R : Set L) (g a) := by
     intro a d
     by_cases h2 : (Finsupp.sumFinsuppEquivProdFinsupp d).2 = 0
     · rw [hg2 a d h2]; exact R.zero_mem
-    · rw [hgd, if_neg h2, sub_zero]
+    · rw [hgd, ite_eq_right h2, sub_zero]
       obtain ⟨r, hr, e⟩ := hmv a _ _ h2
       rw [e, ← mul_assoc, inv_mul_cancel₀ hl0, one_mul]; exact hr
   have hg1 : ∀ a (d : (Fin P.N ⊕ Fin Q.N) →₀ ℕ), (Finsupp.sumFinsuppEquivProdFinsupp d).1 = 0 →
@@ -902,12 +903,12 @@ theorem presentationsCommute_of_fixes_of_moves_by_mul (p : ℕ) [Fact p.Prime] [
     by_cases h2 : (Finsupp.sumFinsuppEquivProdFinsupp d).2 = 0
     · have h3 : ¬ (Finsupp.sumFinsuppEquivProdFinsupp d).2 = Finsupp.single a 1 := by
         rw [h2]; exact (Finsupp.single_ne_zero.2 one_ne_zero).symm
-      simp only [h2, if_true]
+      simp only [h2, ite_true]
       rw [add_sub_cancel_left, ← mul_assoc, inv_mul_cancel₀ hl0, one_mul]
     · by_cases h3 : (Finsupp.sumFinsuppEquivProdFinsupp d).2 = Finsupp.single a 1
-      · simp only [h3, if_true, mul_one]
+      · simp only [h3, ite_true, mul_one]
         rw [add_sub_cancel_left, inv_mul_cancel₀ hl0]
-      · simp only [h2, h3, if_false, zero_add, sub_zero, mul_zero]
+      · simp only [h2, h3, ite_false, zero_add, sub_zero, mul_zero]
   have hsb0 : ∀ s, constantCoeff ((Sum.elim (fun i => X (Sum.inl i)) g : Fin P.N ⊕ Fin Q.N → _) s) = 0 := by
     rintro (i | i)
     · simp
@@ -932,14 +933,14 @@ theorem presentationsCommute_of_fixes_of_moves_by_mul (p : ℕ) [Fact p.Prime] [
       Prod.ext (by ext; simp) (by ext; simp)
     rw [hLd, hlP, coeff_C]
     by_cases h1' : (Finsupp.sumFinsuppEquivProdFinsupp d).1 = 0
-    · rw [if_pos h1', hlQ, coeff_C, coeff_C]
+    · rw [ite_eq_left h1', hlQ, coeff_C, coeff_C]
       have hiff : d = 0 ↔ (Finsupp.sumFinsuppEquivProdFinsupp d).2 = 0 := by
         constructor
         · rintro rfl; rw [hz]
         · intro h2; exact eq_of_sumFinsuppEquivProdFinsupp_eq (by rw [h1', hz]) (by rw [h2, hz])
       simp only [hiff]
     · have h0 : d ≠ 0 := by rintro rfl; exact h1' (by rw [hz])
-      rw [if_neg h1', map_zero, map_zero, coeff_C, if_neg h0]
+      rw [ite_eq_right h1', map_zero, map_zero, coeff_C, ite_eq_right h0]
   · rw [Fin.snoc_castSucc]
     have h1 : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.compExpansion P.τ Q.τ (τ a) = E a + C lam * X (Sum.inr a) := by
       rw [hdblP, hτ, map_add, map_mul, MvPowerSeries.map_C, MvPowerSeries.map_C, MvPowerSeries.map_X]
@@ -1068,7 +1069,7 @@ theorem hasCoeffsIn_prod_one_add_X_pow (R : Subalgebra k L) {σ : Type} [Fintype
   hasCoeffsIn_prod R _ _ fun i => hasCoeffsIn_pow R (hasCoeffsIn_add R (hasCoeffsIn_one R) (hasCoeffsIn_X R i)) _
 
 theorem coeff_X_inr_mul_flatten_C {σ σ' : Type} [DecidableEq σ] [DecidableEq σ'] (a : σ') (W : MvPowerSeries σ L)
-    (hW : constantCoeff W = 1) (d : (σ ⊕ σ') →₀ ℕ) :
+    (_ : constantCoeff W = 1) (d : (σ ⊕ σ') →₀ ℕ) :
     coeff d (X (Sum.inr a) * AdditiveFormalGroupLaw.flatten (C W : MvPowerSeries σ' (MvPowerSeries σ L))) =
       if Finsupp.single (Sum.inr a) 1 ≤ d then
         (if (Finsupp.sumFinsuppEquivProdFinsupp (d - Finsupp.single (Sum.inr a) 1)).2 = 0 then
@@ -1076,11 +1077,11 @@ theorem coeff_X_inr_mul_flatten_C {σ σ' : Type} [DecidableEq σ] [DecidableEq 
       else 0 := by
   rw [X_def, coeff_monomial_mul, one_mul]
   by_cases h1 : Finsupp.single (Sum.inr a) 1 ≤ d
-  · rw [if_pos h1, if_pos h1, coeff_flatten_C]
-  · rw [if_neg h1, if_neg h1]
+  · rw [ite_eq_left h1, ite_eq_left h1, coeff_flatten_C]
+  · rw [ite_eq_right h1, ite_eq_right h1]
 
 theorem presentationsCommute_of_isTorusPresentation (p : ℕ) [Fact p.Prime] [CharP L p] (R : Subalgebra k L) {j : ℕ} (G : TorusGrading k L j)
-    (P Q : LocalPresentation k L) (hP : IsTorusPresentation G P) (lam : L) (hl0 : lam ≠ 0) (τ : Fin Q.N → L)
+    (P Q : LocalPresentation k L) (hP : IsTorusPresentation G P) (lam : L) (_ : lam ≠ 0) (τ : Fin Q.N → L)
     (hb : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Fin.snoc τ lam : Fin (Q.N + 1) → L))
     (hτ : ∀ a, Q.τ (τ a) = C (τ a) + C lam * X a) (hlQ : Q.τ lam = C lam)
     (hwτ : ∀ a, ∃ w, τ a ∈ G.pc w) (hwl : ∃ w, lam ∈ G.pc w) : PresentationsCommute R P Q := by
@@ -1106,13 +1107,12 @@ theorem presentationsCommute_of_isTorusPresentation (p : ℕ) [Fact p.Prime] [Ch
     intro i
     simp only [Ψ, RingHom.comp_apply, MvPowerSeries.map_X, AdditiveFormalGroupLaw.flattenHom_apply, AdditiveFormalGroupLaw.flatten_X,
       AlgHom.toRingHom_eq_coe, RingHom.coe_coe, rename_X]
-    try rfl
+    rfl
   have hΨC : ∀ c : L, Ψ (C c) = rename (Equiv.sumComm (Fin Q.N) (Fin P.N)).toEmbedding
       (AdditiveFormalGroupLaw.flatten (C (Q.τ c) : MvPowerSeries (Fin P.N) (MvPowerSeries (Fin Q.N) L))) := by
     intro c
     simp only [Ψ, RingHom.comp_apply, MvPowerSeries.map_C, AdditiveFormalGroupLaw.flattenHom_apply, AlgHom.toRingHom_eq_coe,
       RingHom.coe_coe]
-    try rfl
   have hΨl : Ψ (C lam) = C lam := by
     rw [hΨC, hlQ, AdditiveFormalGroupLaw.flatten_C_C, rename_C]
   have hΨt : ∀ a, Ψ (C (τ a)) = C (τ a) + C lam * X (Sum.inr a) := by
@@ -1120,7 +1120,7 @@ theorem presentationsCommute_of_isTorusPresentation (p : ℕ) [Fact p.Prime] [Ch
     rw [hΨC, hτ, map_add, map_mul, ← AdditiveFormalGroupLaw.flattenHom_apply, map_add, map_mul, AdditiveFormalGroupLaw.flattenHom_apply,
       AdditiveFormalGroupLaw.flattenHom_apply, AdditiveFormalGroupLaw.flattenHom_apply, AdditiveFormalGroupLaw.flatten_C_C, AdditiveFormalGroupLaw.flatten_C_C, AdditiveFormalGroupLaw.flatten_C_X,
       map_add, map_mul, rename_C, rename_C, rename_X]
-    try rfl
+    rfl
   have hΨW : ∀ n : Fin P.N → ℕ, Ψ (∏ i, (1 + X i) ^ n i) = ιP (∏ i, (1 + X i) ^ n i) := by
     intro n
     rw [map_prod_one_add_X_pow Ψ, map_prod_one_add_X_pow ιP]
@@ -1153,7 +1153,7 @@ theorem presentationsCommute_of_isTorusPresentation (p : ℕ) [Fact p.Prime] [Ch
       coeff d (g a) = 0 := by
     intro a d h2
     rw [hg]; dsimp only
-    rw [hιP, coeff_X_inr_mul_flatten_C a _ (hW1 a), if_neg]
+    rw [hιP, coeff_X_inr_mul_flatten_C a _ (hW1 a), ite_eq_right]
     intro hle
     have h1 := hle (Sum.inr a)
     have h3 : d (Sum.inr a) = 0 := by
@@ -1169,14 +1169,14 @@ theorem presentationsCommute_of_isTorusPresentation (p : ℕ) [Fact p.Prime] [Ch
       have := congrArg (fun e => e i) h1
       simpa [Finsupp.fst_sumFinsuppEquivProdFinsupp] using this
     by_cases hle : Finsupp.single (Sum.inr a) 1 ≤ d
-    · rw [if_pos hle]
+    · rw [ite_eq_left hle]
       have he1 : (Finsupp.sumFinsuppEquivProdFinsupp (d - Finsupp.single (Sum.inr a) 1)).1 = 0 := by
-        ext i; simp [Finsupp.fst_sumFinsuppEquivProdFinsupp, hinl]
+        ext i; simp [hinl]
       rw [he1, coeff_zero_eq_constantCoeff_apply, hW1]
       by_cases hd : d = Finsupp.single (Sum.inr a) 1
-      · rw [if_pos hd, if_pos]
+      · rw [ite_eq_left hd, ite_eq_left]
         rw [hd, tsub_self]; ext j; simp
-      · rw [if_neg hd, if_neg]
+      · rw [ite_eq_right hd, ite_eq_right]
         intro h2
         apply hd
         have hz : d - Finsupp.single (Sum.inr a) 1 = 0 := eq_of_sumFinsuppEquivProdFinsupp_eq (by rw [he1]; ext; simp)
@@ -1184,7 +1184,7 @@ theorem presentationsCommute_of_isTorusPresentation (p : ℕ) [Fact p.Prime] [Ch
         have := tsub_add_cancel_of_le hle
         rw [hz, zero_add] at this
         exact this.symm
-    · rw [if_neg hle, if_neg]
+    · rw [ite_eq_right hle, ite_eq_right]
       rintro rfl; exact hle le_rfl
   have hsb0 : ∀ s, constantCoeff ((Sum.elim (fun i => X (Sum.inl i)) g : Fin P.N ⊕ Fin Q.N → _) s) = 0 := by
     rintro (i | i)
@@ -1270,12 +1270,12 @@ theorem firstOrderCoeff_mul {σ : Type} (φ : L →+* MvPowerSeries σ L) (h0 : 
   simp only [firstOrderCoeff_apply, map_mul, coeff_mul, Finsupp.antidiagonal_single, Finset.sum_map]
   have e : (Finset.HasAntidiagonal.antidiagonal (1 : ℕ)) = {(0, 1), (1, 0)} := by decide
   rw [e, Finset.sum_insert (by decide), Finset.sum_singleton]
-  simp [← coeff_zero_eq_constantCoeff_apply, h0]
+  simp [h0]
   ring
 
 theorem firstOrderCoeff_one {σ : Type} (φ : L →+* MvPowerSeries σ L) (s : σ) : firstOrderCoeff φ s 1 = 0 := by
   classical
-  rw [firstOrderCoeff_apply, map_one, coeff_one, if_neg]
+  rw [firstOrderCoeff_apply, map_one, coeff_one, ite_eq_right]
   exact Finsupp.single_ne_zero.2 one_ne_zero
 
 theorem firstOrderCoeff_pow_succ {σ : Type} (φ : L →+* MvPowerSeries σ L) (h0 : ∀ f, constantCoeff (φ f) = f) (s : σ) (x : L)
@@ -1357,7 +1357,7 @@ theorem sumFinsuppEquivProdFinsupp_single_inr {α β : Type} (b : β) :
 
 theorem sumFinsuppEquivProdFinsupp_zero {α β : Type} :
     Finsupp.sumFinsuppEquivProdFinsupp (0 : α ⊕ β →₀ ℕ) = (0, 0) := by
-  refine Prod.ext ?_ ?_ <;> ext x <;> simp [Finsupp.fst_sumFinsuppEquivProdFinsupp, Finsupp.snd_sumFinsuppEquivProdFinsupp]
+  refine Prod.ext ?_ ?_ <;> ext x <;> simp
 
 theorem compExpansion_zero {σ₁ σ₂ : Type} (τ₁ : L → MvPowerSeries σ₁ L) (τ₂ : L → MvPowerSeries σ₂ L) (f : L) :
     compExpansion τ₁ τ₂ f 0 = coeff 0 (τ₁ (coeff 0 (τ₂ f))) := by
@@ -1459,26 +1459,26 @@ theorem isLogSubmersive_wordExpansion_of_firstOrderCoeff (π : IdealSheaf k L) (
     induction m using Fin.lastCases with
     | last =>
       induction m' using Fin.lastCases with
-      | last => simp only [Dl, t, Fin.lastCases_last, Fin.snoc_last, if_pos]; exact hE2
+      | last => simp only [Dl, t, Fin.lastCases_last, Fin.snoc_last, ite_eq_left]; exact hE2
       | cast a =>
         simp only [Dl, t, Fin.lastCases_last, Fin.snoc_castSucc]
-        rw [if_neg (Fin.castSucc_ne_last a).symm]; exact hE1 a
+        rw [ite_eq_right (Fin.castSucc_ne_last a).symm]; exact hE1 a
     | cast b =>
       induction m' using Fin.lastCases with
       | last =>
         simp only [Dl, t, Fin.lastCases_castSucc, Fin.snoc_last]
-        rw [if_neg (Fin.castSucc_ne_last b), firstOrderCoeff_apply]
+        rw [ite_eq_right (Fin.castSucc_ne_last b), firstOrderCoeff_apply]
         show coeff _ (N.τ lam) = 0
-        rw [hlN, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero)]
+        rw [hlN, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero)]
       | cast a =>
         simp only [Dl, t, Fin.lastCases_castSucc, Fin.snoc_castSucc, Fin.castSucc_inj, firstOrderCoeff_apply]
         show coeff _ (N.τ (τ a)) = _
-        rw [hτN, map_add, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), zero_add, coeff_C_mul, coeff_X]
+        rw [hτN, map_add, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_add, coeff_C_mul, coeff_X]
         by_cases hba : b = a
         · subst hba; simp
-        · rw [if_neg hba, if_neg, mul_zero]
+        · rw [ite_eq_right hba, ite_eq_right, mul_zero]
           intro h; exact hba (Finsupp.single_left_injective one_ne_zero h)
-  haveI : IsLocalRing R := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.AffineChartLocalization.isLocalRing_of_isLocalSubalgebra hloc
+  have : IsLocalRing R := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.AffineChartLocalization.isLocalRing_of_isLocalSubalgebra hloc
   have hyN : ∀ i, c.y i ∈ nonUnitsIn R := by
     intro i; rw [c.maxl]; exact Submodule.subset_span (Or.inr ⟨i, rfl⟩)
   let u : (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) → L := Sum.elim (fun i => (c.e i : L)) (Sum.elim c.y c.W)
@@ -1581,8 +1581,8 @@ theorem isLogSubmersive_wordExpansion_of_firstOrderCoeff (π : IdealSheaf k L) (
     have hval : δ (t (ε l0)) = (v' l0 : L) * lam := by
       rw [hδ]
       rw [Finset.sum_eq_single l0]
-      · rw [hDt, if_pos rfl]
-      · intro l _ hl; rw [hDt, if_neg (fun h => hl (ε.injective h)), mul_zero]
+      · rw [hDt, ite_eq_left rfl]
+      · intro l _ hl; rw [hDt, ite_eq_right (fun h => hl (ε.injective h)), mul_zero]
       · intro h; exact absurd (Finset.mem_univ l0) h
     have := (hall _ htR').2
     rw [hval] at this
@@ -1621,10 +1621,10 @@ theorem alternating_sum_choose_mul_choose (e m p : ℕ) (hep : e < p) :
         ∑ j ∈ Finset.range (e - m + 1), (e.choose m : ℤ) * ((-1 : ℤ) ^ j * ((e - m).choose j)) := by
       rw [show e + 1 = m + (e - m + 1) by omega, Finset.sum_range_add]
       have h0 : ∑ k ∈ Finset.range m, (if m ≤ k then (-1 : ℤ) ^ (k - m) * (k.choose m) * (e.choose k) else 0) = 0 :=
-        Finset.sum_eq_zero fun k hk => by simp only [Finset.mem_range] at hk; rw [if_neg (by omega)]
+        Finset.sum_eq_zero fun k hk => by simp only [Finset.mem_range] at hk; rw [ite_eq_right (by omega)]
       rw [h0, zero_add]
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [if_pos (by omega), show m + j - m = j by omega]
+      rw [ite_eq_left (by omega), show m + j - m = j by omega]
       have hc := Nat.choose_mul (n := e) (k := m + j) (s := m) (by omega)
       rw [show m + j - m = j by omega] at hc
       have hc' : ((e.choose (m + j) : ℤ) * ((m + j).choose m)) = (e.choose m) * ((e - m).choose j) := by
@@ -1633,9 +1633,9 @@ theorem alternating_sum_choose_mul_choose (e m p : ℕ) (hep : e < p) :
     rw [h2, ← Finset.mul_sum, Int.alternating_sum_range_choose]
     by_cases hem : e = m
     · subst hem; simp
-    · rw [if_neg (by omega), if_neg hem, mul_zero]
-  · rw [Finset.sum_eq_zero, if_neg (by omega)]
-    intro k hk; simp only [Finset.mem_range] at hk; rw [if_neg (by omega)]
+    · rw [ite_eq_right (by omega), ite_eq_right hem, mul_zero]
+  · rw [Finset.sum_eq_zero, ite_eq_right (by omega)]
+    intro k hk; simp only [Finset.mem_range] at hk; rw [ite_eq_right (by omega)]
 
 theorem coeff_C_add_C_mul_X_pow (a b : L) (e k : ℕ) :
     coeff k ((C a + C b * X : PowerSeries L) ^ e) = (e.choose k : L) * a ^ (e - k) * b ^ k := by
@@ -1664,7 +1664,7 @@ theorem prod_ite_eq_C_prod_mul (i : Fin n) (P : PowerSeries L) (Q : Fin n → L)
     intro j; split_ifs <;> simp
   rw [Finset.prod_congr rfl fun j _ => e1 j, Finset.prod_mul_distrib, ← map_prod, mul_comm]
   congr 1
-  rw [Finset.prod_ite_eq']; simp only [Finset.mem_univ, if_true]
+  rw [Finset.prod_ite_eq']; simp only [Finset.mem_univ, ite_true]
 
 theorem coeff_apply_prod_pow_mul_pow (hp : 1 < ringExpChar L) (ψ : L →+* PowerSeries L) (hψ0 : ∀ f, constantCoeff (ψ f) = f)
     (t : Fin n → L) (μ : L) (i : Fin n) (hψt : ∀ j, ψ (t j) = if j = i then C (t j) + C μ * X else C (t j))
@@ -1673,8 +1673,8 @@ theorem coeff_apply_prod_pow_mul_pow (hp : 1 < ringExpChar L) (ψ : L →+* Powe
       (∏ j, if j = i then 1 else t j ^ e j) * (((e i).choose k : L) * t i ^ (e i - k) * μ ^ k) *
         c ^ ringExpChar L := by
   have := charP_ringExpChar_of_one_lt hp
-  haveI : Fact (ringExpChar L).Prime := ⟨prime_ringExpChar_of_one_lt hp⟩
-  haveI : CharP (PowerSeries L) (ringExpChar L) :=
+  have : Fact (ringExpChar L).Prime := ⟨prime_ringExpChar_of_one_lt hp⟩
+  have : CharP (PowerSeries L) (ringExpChar L) :=
     charP_of_injective_algebraMap (algebraMap L (PowerSeries L)).injective _
   have hprod : ψ (∏ j, t j ^ e j) = C (∏ j, if j = i then 1 else t j ^ e j) * (C (t i) + C μ * X) ^ e i := by
     rw [map_prod]
@@ -1692,7 +1692,7 @@ theorem coeff_apply_prod_pow_mul_pow (hp : 1 < ringExpChar L) (ψ : L →+* Powe
       (X ^ ringExpChar L * G ^ ringExpChar L) =
       X ^ ringExpChar L * (C (∏ j, if j = i then 1 else t j ^ e j) * (C (t i) + C μ * X) ^ e i *
         G ^ ringExpChar L) by ring]
-  rw [coeff_X_pow_mul', if_neg (by omega), zero_add, mul_comm, mul_assoc, coeff_C_mul, mul_comm, coeff_C_mul,
+  rw [coeff_X_pow_mul', ite_eq_right (by omega), zero_add, mul_comm, mul_assoc, coeff_C_mul, mul_comm, coeff_C_mul,
     coeff_C_add_C_mul_X_pow]
   ring
 
@@ -1735,7 +1735,7 @@ theorem extraction_prod_pow_mul_pow (hp : 1 < ringExpChar L) (ψ : L →+* Power
     intro k hk
     rw [coeff_apply_prod_pow_mul_pow hp ψ hψ0 t μ i hψt e c k (Finset.mem_range.1 hk)]
     by_cases hmk : m ≤ k
-    · rw [if_pos hmk, if_pos hmk]
+    · rw [ite_eq_left hmk, ite_eq_left hmk]
       by_cases hke : k ≤ e i
       · have hpow : t i ^ (k - m) * t i ^ (e i - k) = t i ^ (e i - m) := by
           rw [← pow_add]; congr 1; omega
@@ -1747,7 +1747,7 @@ theorem extraction_prod_pow_mul_pow (hp : 1 < ringExpChar L) (ψ : L →+* Power
                 (t i ^ (k - m) * t i ^ (e i - k)) * (μ⁻¹ ^ k * μ ^ k) * c ^ ringExpChar L := by ring
           _ = _ := by rw [hpow, hμk]; ring
       · rw [Nat.choose_eq_zero_of_lt (n := e i) (k := k) (by omega)]; simp
-    · rw [if_neg hmk, if_neg hmk]; simp
+    · rw [ite_eq_right hmk, ite_eq_right hmk]; simp
   rw [Finset.sum_congr rfl hterm, ← Finset.sum_mul, ← Int.cast_sum, alternating_sum_choose_mul_choose _ _ _ he]
   split_ifs with h
   · subst h
@@ -1756,7 +1756,7 @@ theorem extraction_prod_pow_mul_pow (hp : 1 < ringExpChar L) (ψ : L →+* Power
     refine Finset.prod_congr rfl fun j _ => ?_
     by_cases hj : j = i
     · subst hj; simp
-    · rw [if_neg hj, Function.update_of_ne hj]
+    · rw [ite_eq_right hj, Function.update_of_ne hj]
   · simp
 
 noncomputable def extractionComp (p : ℕ) (ψ : Fin n → L →+* PowerSeries L) (t : Fin n → L) (μ : L) (J : Fin n → ℕ) :
@@ -1786,13 +1786,13 @@ theorem extractionComp_sum_prod_pow_mul_pow (hp : 1 < ringExpChar L) (ψ : Fin n
     rw [ih hl.2, map_sum]
     refine Finset.sum_congr rfl fun I _ => ?_
     by_cases hc : ∀ x ∈ l, I x = J x
-    · rw [if_pos hc]
-      have hei : (if i ∈ l then 0 else (I i : ℕ)) = (I i : ℕ) := by rw [if_neg hl.1]
+    · rw [ite_eq_left hc]
+      have hei : (if i ∈ l then 0 else (I i : ℕ)) = (I i : ℕ) := by rw [ite_eq_right hl.1]
       rw [extraction_prod_pow_mul_pow hp (ψ i) (hψ0 i) t μ hμ i (hψt i) (fun j => if j ∈ l then 0 else (I j : ℕ))
         (by show (if i ∈ l then 0 else (I i : ℕ)) < _; rw [hei]; exact (I i).2) (J i) (a I)]
       simp only [hei]
       by_cases hij : (I i : ℕ) = J i
-      · rw [if_pos hij, if_pos]
+      · rw [ite_eq_left hij, ite_eq_left]
         · congr 1
           refine Finset.prod_congr rfl fun j _ => ?_
           congr 1
@@ -1803,9 +1803,9 @@ theorem extractionComp_sum_prod_pow_mul_pow (hp : 1 < ringExpChar L) (ψ : Fin n
           rcases List.mem_cons.1 hx with rfl | hx
           · exact Fin.ext hij
           · exact hc x hx
-      · rw [if_neg hij, if_neg]
+      · rw [ite_eq_right hij, ite_eq_right]
         intro h; exact hij (congrArg Fin.val (h i List.mem_cons_self))
-    · rw [if_neg hc, map_zero, if_neg]
+    · rw [ite_eq_right hc, map_zero, ite_eq_right]
       intro h; exact hc fun x hx => h x (List.mem_cons_of_mem _ hx)
 
 theorem mem_closure_pow_union_range_of_taylor (hp : 1 < ringExpChar L) (R : Subalgebra k L) (t : Fin n → L) (μ : L)
@@ -1828,7 +1828,7 @@ theorem mem_closure_pow_union_range_of_taylor (hp : 1 < ringExpChar L) (R : Suba
         a J ^ ringExpChar L := by
       rw [Finset.sum_eq_single J]
       · simp
-      · intro I _ hI; rw [if_neg]; intro h; exact hI (funext fun i => h i (List.mem_finRange i))
+      · intro I _ hI; rw [ite_eq_right]; intro h; exact hI (funext fun i => h i (List.mem_finRange i))
       · intro h; exact absurd (Finset.mem_univ J) h
     rwa [e] at hm
   have ht' : ∀ i, t i ∈ Subring.closure ({x | ∃ g ∈ R, x = g ^ ringExpChar L} ∪ Set.range t) :=
@@ -1853,7 +1853,7 @@ noncomputable def restrictToVar {σ : Type} [DecidableEq σ] (i : σ) : MvPowerS
     ext n; rw [PowerSeries.coeff_mk, coeff_one, PowerSeries.coeff_one]
     by_cases h : n = 0
     · subst h; simp
-    · rw [if_neg (by simpa using h), if_neg h]
+    · rw [ite_eq_right (by simpa using h), ite_eq_right h]
   map_mul' F G := by
     ext n
     rw [PowerSeries.coeff_mk, coeff_mul, PowerSeries.coeff_mul, Finsupp.antidiagonal_single, Finset.sum_map]
@@ -1871,17 +1871,17 @@ theorem restrictToVar_C {σ : Type} [DecidableEq σ] (i : σ) (a : L) : restrict
   ext n; rw [coeff_restrictToVar, coeff_C, PowerSeries.coeff_C]
   by_cases h : n = 0
   · subst h; simp
-  · rw [if_neg (by simpa using h), if_neg h]
+  · rw [ite_eq_right (by simpa using h), ite_eq_right h]
 
 theorem restrictToVar_X {σ : Type} [DecidableEq σ] (i j : σ) :
     restrictToVar i (X j : MvPowerSeries σ L) = if j = i then PowerSeries.X else 0 := by
   ext n; rw [coeff_restrictToVar, coeff_X]
   by_cases hj : j = i
-  · subst hj; rw [if_pos rfl, PowerSeries.coeff_X]
+  · subst hj; rw [ite_eq_left rfl, PowerSeries.coeff_X]
     by_cases hn : n = 1
     · subst hn; simp
-    · rw [if_neg, if_neg hn]; intro h; exact hn (Finsupp.single_injective _ h)
-  · rw [if_neg hj, if_neg, map_zero]
+    · rw [ite_eq_right, ite_eq_right hn]; intro h; exact hn (Finsupp.single_injective _ h)
+  · rw [ite_eq_right hj, ite_eq_right, map_zero]
     intro h
     rcases Finsupp.single_eq_single_iff _ _ _ _ |>.1 h with ⟨h1, -⟩ | ⟨-, h2⟩
     · exact hj h1.symm
@@ -1904,7 +1904,7 @@ theorem restrictToVar_expansion_mul_pow_of_mem_component {j : ℕ} (G : TorusGra
       rw [map_pow, map_add, map_one, restrictToVar_X]
       by_cases hi : i = s0
       · subst hi; simp
-      · rw [if_neg hi, if_neg (Ne.symm hi), add_zero, one_pow]
+      · rw [ite_eq_right hi, ite_eq_right (Ne.symm hi), add_zero, one_pow]
     rw [Finset.prod_congr rfl fun i _ => this i, Finset.prod_ite_eq]; simp
   rw [map_mul, map_mul, restrictToVar_C, hp, hp] at e
   have hc : Fin.cast h s0 = s0' := Fin.ext (by simpa using hs)
@@ -1950,18 +1950,18 @@ theorem univariateTaylor_snoc (htor : IsTorusPresentation G tor) (hs : (s0 : ℕ
     induction m' using Fin.lastCases with
     | last =>
       obtain ⟨w, hw, hw1⟩ := hwl
-      simp only [univariateTaylor, Fin.lastCases_last, Fin.snoc_last, if_pos, RingHom.comp_apply]
+      simp only [univariateTaylor, Fin.lastCases_last, Fin.snoc_last, ite_eq_left, RingHom.comp_apply]
       exact restrictToVar_expansion_of_weight_eq_one G tor htor s0 s0' hs w lam hw hw1
     | cast a =>
       obtain ⟨w, hw, hw0⟩ := hwτ a
       simp only [univariateTaylor, Fin.lastCases_last, Fin.snoc_castSucc, RingHom.comp_apply]
-      rw [if_neg (Fin.castSucc_ne_last a)]
+      rw [ite_eq_right (Fin.castSucc_ne_last a)]
       exact restrictToVar_expansion_of_weight_eq_zero G tor htor s0 s0' hs w _ hw hw0
   | cast b =>
     induction m' using Fin.lastCases with
     | last =>
       simp only [univariateTaylor, Fin.lastCases_castSucc, Fin.snoc_last, RingHom.comp_apply]
-      rw [if_neg (Fin.castSucc_ne_last b).symm]
+      rw [ite_eq_right (Fin.castSucc_ne_last b).symm]
       show restrictToVar b (N.τ lam) = _
       rw [hlN, restrictToVar_C]
     | cast a =>
@@ -1969,10 +1969,10 @@ theorem univariateTaylor_snoc (htor : IsTorusPresentation G tor) (hs : (s0 : ℕ
       show restrictToVar b (N.τ (τ a)) = _
       rw [hτN, map_add, map_mul, restrictToVar_C, restrictToVar_C, restrictToVar_X]
       by_cases h : a = b
-      · rw [if_pos h, if_pos h]
-      · rw [if_neg h, if_neg h, mul_zero, add_zero]
+      · rw [ite_eq_left h, ite_eq_left h]
+      · rw [ite_eq_right h, ite_eq_right h, mul_zero, add_zero]
 
-theorem mem_closure_pow_union_range_of_isTorusPresentation (hloc : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsLocalSubalgebra R) (hp : 1 < ringExpChar L)
+theorem mem_closure_pow_union_range_of_isTorusPresentation (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsLocalSubalgebra R) (hp : 1 < ringExpChar L)
     (hb : ∀ f : L, ∃! a : (Fin (N.N + 1) → Fin (ringExpChar L)) → L,
       f = ∑ I, (∏ i, (Fin.snoc τ lam : Fin (N.N + 1) → L) i ^ (I i : ℕ)) * a I ^ ringExpChar L)
     (hτR : ∀ a, τ a ∈ R) (hlU : IsUnitIn R lam)
@@ -2044,7 +2044,7 @@ theorem isRationalAt_expansion_of_one_mem (hloc : Desingularization.LogResolutio
           ((MvPolynomial.C (τ a) + MvPolynomial.C lam * MvPolynomial.X a : MvPolynomial (Fin N.N) L) :
             MvPowerSeries (Fin N.N) L) by simp]
         refine isRationalModulo_coe_mvPolynomial R _ fun d => ?_
-        rw [MvPolynomial.coeff_add_apply, MvPolynomial.coeff_C, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X']
+        rw [MvPolynomial.coeff_add_apply, MvPolynomial.coeff_C, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X]
         refine R.add_mem ?_ (R.mul_mem hlU.1 ?_)
         · split_ifs; exact hτR a; exact R.zero_mem
         · split_ifs; exact R.one_mem; exact R.zero_mem
@@ -2184,7 +2184,7 @@ theorem exists_isNullPresentation_on_chart (hp : (ringExpChar k).Prime) (hNF : D
   obtain rfl : l = q + e - D := by omega
   obtain ⟨hKk, hLk, hcK, hcL⟩ := ringExpChar_eq_and_charP_of_prime (K := K) (L := L) hp
   let _ : Algebra K L := i.toRingHom.toAlgebra
-  haveI : IsScalarTower k K L := IsScalarTower.of_algebraMap_eq fun c => (i.commutes c).symm
+  have : IsScalarTower k K L := IsScalarTower.of_algebraMap_eq fun c => (i.commutes c).symm
   have hiE : IsScalarTower.toAlgHom k K L = i := AlgHom.ext fun _ => rfl
   have htr' := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.TorificChartData.ResidueFieldPBasis.transcendental_of_transcendental_fieldRange i lam htr
   have htop' := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.TorificChartData.ResidueFieldPBasis.adjoin_singleton_eq_top i lam htop
@@ -2211,9 +2211,9 @@ theorem exists_isNullPresentation_on_chart (hp : (ringExpChar k).Prime) (hNF : D
   rcases P with ⟨N, τ, id0, T, ε, fixT⟩
   simp only at hT hε hN hτ hGrp hAlg ⊢
   subst hN hT
-  haveI : Fact (ringExpChar K).Prime := ⟨hKk ▸ hp⟩
-  haveI : CharP K (ringExpChar K) := hKk ▸ hcK
-  haveI : CharP L (ringExpChar K) := hKk ▸ hcL
+  have : Fact (ringExpChar K).Prime := ⟨hKk ▸ hp⟩
+  have : CharP K (ringExpChar K) := hKk ▸ hcK
+  have : CharP L (ringExpChar K) := hKk ▸ hcL
   let τB : Fin N → K := fun a => Sum.elim θ (fun m => algebraMap k K (s m)) (σv (Sum.inr a))
   have hτB : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar K) τB :=
     (Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.pBasisAndCoeffBoundOfMinorNeZero k hp K K e q (q + e - N) N s δ θ g σv 0 ⊤ (C : K →+* MvPowerSeries (Fin N) K) hG hlD hg hch hj
@@ -2294,7 +2294,7 @@ theorem exists_coeff_expansion_sub_C_eq_lam_mul {K L : Type u} [Field K] [Algebr
   obtain ⟨r, hr, e⟩ := PresentationCommutation.coeff_div_eq_mul_of_coeff_eq_mul R lam P.τ.toRingHom hkeep (hOR (hAO a ha)) hU.2.1 hU.2.2
     (hmA a ha) (hmA b hb) P.id0 d hd
   refine ⟨r, hr, ?_⟩
-  rw [map_sub, coeff_C, if_neg hd, sub_zero, map_div₀]
+  rw [map_sub, coeff_C, ite_eq_right hd, sub_zero, map_div₀]
   exact e
 
 theorem exists_isReparametrization_of_pBasis (p : ℕ) [Fact p.Prime] {K L : Type u} [Field K] [Algebra k K] [Field L] [Algebra k L] [CharP L p]
@@ -2448,8 +2448,8 @@ theorem radius_eq_and_exists_isReparametrization (hp : (ringExpChar k).Prime) {N
   subst hxeq
   obtain ⟨-, -, -, hcL⟩ := ringExpChar_eq_and_charP_of_prime (K := B.K) (L := C.K) hp
   have hLk : ringExpChar C.K = ringExpChar k := (ringExpChar_eq_and_charP_of_prime (K := B.K) (L := C.K) hp).2.1
-  haveI : Fact (ringExpChar C.K).Prime := ⟨hLk ▸ hp⟩
-  haveI : CharP C.K (ringExpChar C.K) := hLk ▸ hcL
+  have : Fact (ringExpChar C.K).Prime := ⟨hLk ▸ hp⟩
+  have : CharP C.K (ringExpChar C.K) := hLk ▸ hcL
   have hl0 : lam ≠ 0 := (hd t).lam0
   obtain ⟨τ, hτA, hb, hτ⟩ := (hd t).basis
   obtain ⟨τ', hτA', hb', hτ'⟩ := (hd u).basis
@@ -2497,9 +2497,9 @@ theorem spanIn_subset_integralClosureIdeal (R : Subalgebra k L) (I : Set L) : sp
   intro f hf
   refine ⟨1, fun n => if n = 1 then -f else 0, one_pos, fun n => ?_, ?_⟩
   · by_cases h : n = 1
-    · subst h; simp only [if_pos rfl, pow_one]
+    · subst h; simp only [pow_one]
       exact Submodule.neg_mem _ (Submodule.subset_span hf)
-    · simp only [if_neg h]; exact Submodule.zero_mem _
+    · simp only [ite_eq_right h]; exact Submodule.zero_mem _
   · simp
 
 theorem coeff_mem_spanIn_singleton_of_sub_C_mem {σ : Type} (R : Subalgebra k L) (τ : L →+* MvPowerSeries σ L)
@@ -2540,9 +2540,9 @@ theorem lam_mem_spanIn_and_pow_varpi_mem_spanIn (hd : NullChartData δ D M N₁ 
   have e0 : lam = lam / (i j ^ 2 * i ϖ ^ M) * (i j ^ 2 * i ϖ ^ M) := by field_simp
   obtain ⟨m, rfl⟩ : ∃ m, M = m + 1 := ⟨M - 1, by omega⟩
   simp only [Nat.add_sub_cancel]
-  refine ⟨mem_spanIn_singleton_of_eq_mul (R.mul_mem (R.mul_mem hr (R.pow_mem hj 2)) hϖ) (by field_simp; try ring),
-    mem_spanIn_singleton_of_eq_mul (R.mul_mem (R.mul_mem hr (R.pow_mem hj 2)) (R.pow_mem hϖ m)) (by field_simp; try ring),
-    mem_spanIn_singleton_of_eq_mul (R.mul_mem (R.mul_mem hr hj) (R.pow_mem hϖ (m + 1))) (by field_simp; try ring),
+  refine ⟨mem_spanIn_singleton_of_eq_mul (R.mul_mem (R.mul_mem hr (R.pow_mem hj 2)) hϖ) (by field_simp; ring),
+    mem_spanIn_singleton_of_eq_mul (R.mul_mem (R.mul_mem hr (R.pow_mem hj 2)) (R.pow_mem hϖ m)) (by field_simp; ring),
+    mem_spanIn_singleton_of_eq_mul (R.mul_mem (R.mul_mem hr hj) (R.pow_mem hϖ (m + 1))) (by field_simp),
     mem_spanIn_singleton_of_eq_mul hc (by field_simp [hd.lam0])⟩
 end
 
@@ -2643,7 +2643,7 @@ theorem isLocalSubalgebra_of_mem_space {K : Type u} [Field K] [Algebra k K] {j :
   obtain ⟨A', -, hRA, -⟩ := hVar.pt F.var hR
   exact (hB.spec_iff.1 hRA).1
 
-theorem pullback_boundaryIdeal_eq_of_mem_space {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F' : TorusVarietyWithBoundary k K j) (π : IdealSheaf k K)
+theorem pullback_boundaryIdeal_eq_of_mem_space {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F' : TorusVarietyWithBoundary k K j) (_ : IdealSheaf k K)
     (hπ : ∀ R ∈ F'.X, ∃ S, F'.π R = spanIn R S) {R : Subalgebra k K} (hR : R ∈ F'.X) :
     pullback F'.X F'.π R = F'.π R := by
   have hB := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.subalgebraSpec_properties k
@@ -2782,7 +2782,7 @@ theorem ringExpChar_prime_and_charP (L : Type u) [Field L] [Algebra k L] (hp : (
 theorem presentationsCommute_torus (hp : (ringExpChar k).Prime) (hcube : IsCubeOneVariable B C i lam N₁') (hloc : IsLocalization C.F F' C.c c' sl)
     (hd : NullChartData δ D M N₁ B C i lam F' A ϖ j O P) (R : Subalgebra k C.K) : PresentationsCommute R c'.tor P := by
   obtain ⟨h1, h2⟩ := ringExpChar_prime_and_charP C.K hp
-  haveI : Fact (ringExpChar C.K).Prime := ⟨h1⟩
+  have : Fact (ringExpChar C.K).Prime := ⟨h1⟩
   obtain ⟨τ, hτA, hb, hτ⟩ := hd.basis
   obtain ⟨s0', hw0, w, hw, -⟩ := exists_coord_weight_zero_and_lam_weight_one hcube hloc
   refine PresentationCommutation.presentationsCommute_of_isTorusPresentation (ringExpChar C.K) R F'.G c'.tor P c'.isTor lam hd.lam0 τ hb hτ hd.Pl
@@ -2796,7 +2796,7 @@ theorem presentationsCommute_of_mem_families (hp : (ringExpChar k).Prime) (hcube
     (hm : m ∈ c'.M) {R : Subalgebra k C.K} (hR : R ∈ spec O) {p : LocalPresentation k C.K} (hpR : p ∈ m.presentationsAt R) :
     PresentationsCommute R p P := by
   obtain ⟨h1, h2⟩ := ringExpChar_prime_and_charP C.K hp
-  haveI : Fact (ringExpChar C.K).Prime := ⟨h1⟩
+  have : Fact (ringExpChar C.K).Prime := ⟨h1⟩
   obtain ⟨-, -, hRF, -, x, -, -, huniq, hAx, hmv, -⟩ := exists_dominated_point_of_mem_spec_nullChartData hcube hloc hsub hd hR
   obtain ⟨hlP, pB, x0, hx0X, hdom0, hkeep0, h, hcoef⟩ := expansion_lam_eq_C_and_exists_presentation_below hcube hloc hm hRF hpR
   obtain rfl : x0 = x := huniq x0 hx0X hdom0
@@ -2806,7 +2806,7 @@ theorem presentationsCommute_of_mem_families (hp : (ringExpChar k).Prime) (hcube
   rw [e, hcoef]
   obtain ⟨r, hr, e2⟩ := hmv _ (hkeep0 b (hAx hbA) _) d₂
   refine ⟨r, hr, ?_⟩
-  rw [map_sub, coeff_C, if_neg hd₂, sub_zero] at e2
+  rw [map_sub, coeff_C, ite_eq_right hd₂, sub_zero] at e2
   exact e2
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.NullChartFamily

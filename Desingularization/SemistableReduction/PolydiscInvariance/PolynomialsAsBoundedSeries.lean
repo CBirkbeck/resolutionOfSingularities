@@ -64,7 +64,7 @@ noncomputable def polynomialToBounded (hR : η.R = ⊤) : MvPolynomial σ K →�
 
 theorem coe_polynomialToBounded (hR : η.R = ⊤) (p : MvPolynomial σ K) : ((polynomialToBounded hR p : boundedAlgebraicSeriesAlgebra η σ) : MvPowerSeries σ K) = p := rfl
 
-theorem polynomialToBounded_injective (hR : η.R = ⊤) : Function.Injective (polynomialToBounded (σ := σ) hR) := fun p q h =>
+theorem polynomialToBounded_injective (hR : η.R = ⊤) : Function.Injective (polynomialToBounded (σ := σ) hR) := fun _ _ h =>
   coeAlgHom_injective (k := k) (congrArg Subtype.val h)
 
 end Desingularization.SemistableReduction.CubeTranslations.BoundedAlgebraicSeries

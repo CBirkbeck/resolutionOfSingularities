@@ -42,6 +42,7 @@ theorem radiusTorsorChart_isHomogeneous (hgr : GradingProperties k) (hni : Norma
   rw [normalization_laurentAdjoinWithVariable h₁ h₂ hr hq] at hinv
   exact hinv
 
+omit [FaithfulSMul k K] in
 theorem radiusTorsorChart_mono {A B : Subalgebra k K} (h : A ≤ B) (m₁ m₂ : K) (r : ℕ) (T : K') :
     radiusTorsorChart A m₁ m₂ r T ≤ radiusTorsorChart B m₁ m₂ r T := by
   apply normalization_mono
@@ -49,6 +50,7 @@ theorem radiusTorsorChart_mono {A B : Subalgebra k K} (h : A ≤ B) (m₁ m₂ :
   exact Set.union_subset_union_left _
     (fun x hx => Subalgebra.map_mono (f := IsScalarTower.toAlgHom k K K') h hx)
 
+omit [FaithfulSMul k K] in
 theorem radiusTorsorChart_le_of_isIntegrallyClosed {A : Subalgebra k K} {m₁ m₂ : K} {r : ℕ} {T : K'} {R' : Subalgebra k K'}
     (hR : ∀ x : K', IsIntegral R' x → x ∈ R') (hA : A ≤ comapBase R') (hu : radiusTorsorUnit m₁ m₂ r T ∈ R')
     (hui : (radiusTorsorUnit m₁ m₂ r T)⁻¹ ∈ R') : radiusTorsorChart A m₁ m₂ r T ≤ R' := by
@@ -59,6 +61,7 @@ theorem radiusTorsorChart_le_of_isIntegrallyClosed {A : Subalgebra k K} {m₁ m�
   · rw [hx]; exact hu
   · rw [Set.mem_singleton_iff.1 hx]; exact hui
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_extendedGradingPiece_zero {j : ℕ} {G : TorusGrading k K j} {T : K'} {G' : TorusGrading k K' (j + 1)} (hG' : G'.pc = extendedGradingPiece G T)
     {f : K} (hf : f ∈ G.pc 0) : algebraMap K K' f ∈ G'.pc 0 := by
   rw [hG']

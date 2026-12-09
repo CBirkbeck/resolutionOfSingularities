@@ -13,6 +13,7 @@ noncomputable def jacobian (t : Fin j → Desingularization.NonarchimedeanAnalys
 noncomputable def jacobianInv (t : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Matrix (Fin j) (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
   (jacobian t).det⁻¹ • (jacobian t).adjugate
 
+omit [IsUltrametricDist P] in
 lemma jacobian_mul_jacobianInv {t : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : constantCoeff (jacobian t).det ≠ 0) : jacobian t * jacobianInv t = 1 := by
   rw [jacobianInv, Matrix.mul_smul, Matrix.mul_adjugate, smul_smul, MvPowerSeries.inv_mul_cancel _ h, one_smul]
 

@@ -19,6 +19,7 @@ theorem norm_pow_sub_pow_le_norm_sub {x y : Ω} (hx : ‖x‖ ≤ 1) (hy : ‖y�
     · rw [norm_mul]
       exact (mul_le_of_le_one_right (norm_nonneg _) hy).trans ih
 
+omit [IsUltrametricDist Ω] in
 theorem norm_algebraMap_le_one (htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1) (c : k) :
     ‖algebraMap k Ω c‖ ≤ 1 := by
   by_cases h : c = 0
@@ -34,7 +35,7 @@ theorem norm_aeval_le_one_of_norm_le_one (htriv : ∀ c : k, c ≠ 0 → ‖alge
     exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp hq)
   | monomial n c =>
     rw [Polynomial.aeval_monomial, norm_mul, norm_pow]
-    exact mul_le_one₀ (norm_algebraMap_le_one htriv c) (by positivity) (pow_le_one₀ (norm_nonneg _) hx)
+    exact (mul_le_of_le_one_left (by positivity) (norm_algebraMap_le_one htriv c)).trans (pow_le_one₀ (norm_nonneg _) hx)
 
 theorem norm_aeval_sub_aeval_le_norm_sub (htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1) (P : Polynomial k)
     {x y : Ω} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) :

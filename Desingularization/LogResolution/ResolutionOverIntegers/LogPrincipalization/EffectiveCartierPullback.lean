@@ -27,6 +27,7 @@ section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S S' : Scheme.{u}}
   [IsIntegral S] [IsIntegral S'] (M : FunctionFieldModel S k K) (M' : FunctionFieldModel S' k K) (ν : S' ⟶ S)
 
+omit [FaithfulSMul k K] in
 theorem pullback_idealOfSheaf_subset_point (hC : IsFunctionFieldCompatible M M' ν) (w : S') (hd : Dominates (M'.point w) (M.point (ν.base w)))
     (I : S.IdealSheafData) (V : S.affineOpens) (hV : ν.base w ∈ (V : S.Opens)) (U : S'.affineOpens)
     (hw : w ∈ (U : S'.Opens)) (e : (U : S'.Opens) ≤ ν ⁻¹ᵁ (V : S.Opens)) :

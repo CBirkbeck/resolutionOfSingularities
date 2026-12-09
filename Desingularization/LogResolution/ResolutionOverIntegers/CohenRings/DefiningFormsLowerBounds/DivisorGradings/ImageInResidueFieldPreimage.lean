@@ -21,6 +21,7 @@ universe u
 section
 variable {k L M : Type u} [CommRing k] [Field L] [Algebra k L] [FaithfulSMul k L] [Field M] [Algebra k M]
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueToTorsorField.mem_imageInResidueField {η : Subalgebra k L} {ρ : η →ₐ[k] M} {R₀ : Subalgebra k L} {y : M} :
     y ∈ imageInResidueField η ρ R₀ ↔ ∃ z : η, (z : L) ∈ R₀ ∧ ρ z = y := by
   constructor
@@ -33,6 +34,7 @@ section
 variable {η : Subalgebra k L} {ρ : η →ₐ[k] M} (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L))
 include hker
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueToTorsorField.isUnitIn_imageInResidueField_of_isUnitIn {R₀ : Subalgebra k L} (hle : R₀ ≤ η) {r : L} (hr : IsUnitIn R₀ r) :
     IsUnitIn (imageInResidueField η ρ R₀) (ρ ⟨r, hle hr.1⟩) := by
   have hne : ρ ⟨r, hle hr.1⟩ ≠ 0 := fun h => ((hker _).1 h) (isUnitIn_of_le hle hr)
@@ -41,6 +43,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [← hσ]
   exact mem_imageInResidueField.2 ⟨_, hr.2.2, rfl⟩
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueToTorsorField.isLocalSubalgebra_imageInResidueField {R₀ : Subalgebra k L} (hR₀ : IsLocalSubalgebra R₀) (hle : R₀ ≤ η) : IsLocalSubalgebra (imageInResidueField η ρ R₀) := by
   intro y hy
   obtain ⟨z, hz, rfl⟩ := mem_imageInResidueField.1 hy
@@ -54,6 +57,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       rfl
     rwa [e] at this
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueToTorsorField.not_isUnitIn_imageInResidueField {R₀ : Subalgebra k L} (hR₀ : IsLocalSubalgebra R₀) (hle : R₀ ≤ η) {r : L} (hr : r ∈ R₀)
     (hn : ¬ IsUnitIn R₀ r) : ¬ IsUnitIn (imageInResidueField η ρ R₀) (ρ ⟨r, hle hr⟩) := by
   rintro ⟨_, hne, hinv⟩
@@ -67,6 +71,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · exact h
   exact ((hker _).1 h0) (isUnitIn_of_le hle hu)
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueToTorsorField.dominates_preimage_imageInResidueField {R₀ : Subalgebra k L} (hR₀ : IsLocalSubalgebra R₀) (hle : R₀ ≤ η) :
     Dominates (preimage η ρ (imageInResidueField η ρ R₀)) R₀ := by
   refine ⟨fun r hr => mem_preimage ⟨r, hle hr⟩ (mem_imageInResidueField.2 ⟨_, hr, rfl⟩), fun r hr => ?_⟩

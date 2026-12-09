@@ -5,7 +5,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -23,12 +23,12 @@ theorem isGaussTuple_fin_one_of_isGaussVariable {K : IntermediateField k Ω} {a 
   · rw [MvPolynomial.notMem_support_iff.1 hd]; simp
   set G : Polynomial Ω := ∑ e ∈ P.support, C ((P.coeff e : K) : Ω) * X ^ e 0 with hGd
   have hc : ∀ m, G.coeff m = ∑ e ∈ P.support, if m = e 0 then ((P.coeff e : K) : Ω) else 0 := fun m => by
-    simp [G, finsetSum_coeff, coeff_C_mul_X_pow]
+    simp [G]
   have hK : ∀ m, G.coeff m ∈ K := fun m => by
     rw [hc]; exact sum_mem fun e _ => by split_ifs; exacts [(P.coeff e).2, zero_mem _]
   have h1 : G.coeff (d 0) = (P.coeff d : K) := by
-    rw [hc, Finset.sum_eq_single d (fun e _ he => if_neg fun h => he (Finsupp.ext fun i => by
-      rw [Subsingleton.elim i 0]; exact h.symm)) (fun h => absurd hd h), if_pos rfl]
+    rw [hc, Finset.sum_eq_single d (fun e _ he => ite_eq_right fun h => he (Finsupp.ext fun i => by
+      rw [Subsingleton.elim i 0]; exact h.symm)) (fun h => absurd hd h), ite_eq_left rfl]
   have h2 : G.eval a = MvPolynomial.aeval (fun _ : Fin 1 => a) P := by
     rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq']
     simp [G, eval_finsetSum]
@@ -56,7 +56,7 @@ theorem exists_dominant_monomialTerm_of_isGaussTuple (hG : IsGaussTuple w K a) {
     have := hG.2 P e
     rwa [show w (P.coeff e : K) * ∏ i, w (a i) ^ e i = w (monomialTerm a P e) by simp [monomialTerm, valuation_laurentMonomial]] at this
   have hne : P.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty, Ne, MvPolynomial.support_eq_empty]
+    rw [← Finset.ne_empty_iff_nonempty, Ne, MvPolynomial.support_eq_empty]
     rintro rfl; exact h0 (map_zero _)
   obtain ⟨d, hd, hmax⟩ := Finset.exists_max_image P.support (fun e => w (monomialTerm a P e)) hne
   have h1 : w (MvPolynomial.aeval a P) ≤ w (monomialTerm a P d) := by
@@ -164,8 +164,8 @@ theorem isPBasis_append_and_isThick_iff_of_isGaussTuple (p : ℕ) [Fact p.Prime]
     (hle : K ≤ K') (ha : ∀ i, a i ∈ K') {D : ℕ} (t : Fin D → K) (ht : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p t) :
     Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Fin.append (fun i => IntermediateField.inclusion hle (t i)) fun i => (⟨a i, ha i⟩ : K')) ∧
       (Desingularization.LogResolution.ThickLocalUniformization.IsThick p (Desingularization.restrict w K) ↔ Desingularization.LogResolution.ThickLocalUniformization.IsThick p (Desingularization.restrict w K')) := by
-  letI : Algebra K K' := (IntermediateField.inclusion hle).toAlgebra
-  haveI : CharP K' p := (RingHom.charP_iff_charP K'.val.toRingHom p).2 inferInstance
+  let : Algebra K K' := (IntermediateField.inclusion hle).toAlgebra
+  have : CharP K' p := (RingHom.charP_iff_charP K'.val.toRingHom p).2 inferInstance
   have hev : ∀ P : MvPolynomial (Fin N) K,
       ((MvPolynomial.aeval (fun i => (⟨a i, ha i⟩ : K')) P : K') : Ω) = MvPolynomial.aeval a P := fun P => by
     induction P using MvPolynomial.induction_on with
@@ -182,4 +182,4 @@ theorem isPBasis_append_and_isThick_iff_of_isGaussTuple (p : ℕ) [Fact p.Prime]
     refine (IntermediateField.mem_adjoin_range_iff K _ f).2 ⟨P, Q, Subtype.ext ?_⟩
     rw [h, ← hev, ← hev]; rfl
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

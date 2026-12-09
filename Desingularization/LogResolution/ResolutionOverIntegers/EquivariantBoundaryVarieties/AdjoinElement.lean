@@ -51,6 +51,7 @@ theorem exists_eval₂_eq_of_mem_adjoinElement (A : Subalgebra k K) (μ : K') {x
   | mul x y _ _ hx hy =>
     obtain ⟨P, rfl⟩ := hx; obtain ⟨Q, rfl⟩ := hy; exact ⟨P * Q, eval₂_mul _ _⟩
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval₂RingHom_injective (A : Subalgebra k K) {μ : K'} (htr : Transcendental K μ) :
     Function.Injective (eval₂RingHom (inclusionToExtension (K' := K') A) μ) := by
   rw [injective_iff_map_eq_zero]

@@ -42,7 +42,7 @@ theorem expand_cubeVariable_eq_C_mul_one_add_X (hpc : ∀ l e, (G'.pc (fun b => 
       refine ⟨1, G.one, ?_⟩
       rw [map_one, one_mul, Fintype.prod_eq_single a]
       · simp
-      · intro b hb; simp [Pi.single_apply, hb]
+      · intro b hb; simp [hb]
     exact this
   have h1 := hτ' _ _ hva
   have e1 := prod_one_add_X_pow_eq_prod_inl_mul_prod_inr (R := K') σ hN' (fun s => (-Sum.elim (0 : Fin j → ℤ) (Pi.single a (1 : ℤ)) s).toNat)
@@ -52,12 +52,12 @@ theorem expand_cubeVariable_eq_C_mul_one_add_X (hpc : ∀ l e, (G'.pc (fun b => 
   have p1 : ∀ b : ι, (-((Pi.single a 1 : ι → ℤ) b)).toNat = 0 := by
     intro b; by_cases hb : b = a
     · subst hb; simp
-    · simp [Pi.single_apply, hb]
+    · simp [hb]
   have p2 : (∏ b : ι, (1 + X ((cubeTorusVarEquiv σ hN').symm (Sum.inr b)) : MvPowerSeries (Fin tor'.N) K') ^
       ((Pi.single a 1 : ι → ℤ) b).toNat) = 1 + X ((cubeTorusVarEquiv σ hN').symm (Sum.inr a)) := by
     rw [Fintype.prod_eq_single a]
     · simp
-    · intro b hb; simp [Pi.single_apply, hb]
+    · intro b hb; simp [hb]
   simp only [Sum.elim_inl, Sum.elim_inr, Pi.zero_apply, neg_zero, Int.toNat_zero, pow_zero,
     Finset.prod_const_one, one_mul, p1, mul_one, p2] at h1
   exact h1

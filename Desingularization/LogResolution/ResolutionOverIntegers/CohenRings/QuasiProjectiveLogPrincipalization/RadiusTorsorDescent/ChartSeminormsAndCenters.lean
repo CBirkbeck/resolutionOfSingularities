@@ -41,7 +41,7 @@ theorem seminorm_eq_untiltNorm_of_isChartLift {c : ZariskiChart p π U} {P : Unt
   obtain ⟨h, he⟩ := hL.2.2 a s hs
   have h' : (a : K) ∈ P.R := by simpa using h
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-  rw [dif_pos h']
+  rw [dite_eq_left h']
   have e1 : P.η ⟨(a : K), h'⟩ = P.η ⟨_, h⟩ := by congr 1
   rw [e1, ← he, (hCy P.ξ P.dist).2.2.2.2.2.1, (hCy P.ξ P.dist).1,
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SchwarzLemma.untiltNorm_congr_of_span_eq Vp (span_untiltGenerator_eq_span_definingEquation hL)]
@@ -188,7 +188,7 @@ theorem idealNorm_eq_of_inBall_of_separated (hAC : MonicPolynomialsHaveRoots Vp)
     (hB : InBall (p := p) (π := frameBoundaryIdeal F) (U := V) (AlgHom.id Λ K) P Q r.toNNReal true) :
     untiltIdealNorm V I Q = untiltIdealNorm V I P := by
   obtain ⟨c, jP, jQ, τP, τQ, hChartLiftP, hLQ, hIsNear, hdV⟩ := hB
-  simp only [if_true] at hdV
+  simp only [ite_true] at hdV
   have hr0 : 0 ≤ r := by
     by_contra h0
     rw [Real.toNNReal_of_nonpos (le_of_lt (not_le.1 h0))] at hdV

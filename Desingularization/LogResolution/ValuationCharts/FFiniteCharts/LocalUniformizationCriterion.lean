@@ -4,7 +4,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
 
 theorem localUniformizationIffMonomialCharts_of_charP {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0} (p : ℕ) [Fact p.Prime] [CharP Ω p]
@@ -15,4 +15,4 @@ theorem localUniformizationOverGroundIff_of_charP {k Ω : Type u} [Field k] [Fie
     (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) : LocalUniformizationOverGroundIff k Ω w :=
   localUniformizationOverGroundIff_of_chartIsRegularLocal p hk (chartGroundedOfDenOverOrLE_of_charP p hk) (chartIsRegularLocal_of_charP p hk)
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

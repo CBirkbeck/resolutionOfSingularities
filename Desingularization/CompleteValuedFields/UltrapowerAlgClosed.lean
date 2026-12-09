@@ -37,7 +37,7 @@ lemma apply_root_le_of_coeff_le {d : ℕ} (b : ℕ → L) (y : L) (R : ℝ≥0) 
     (hb : ∀ i < d, w (b i) ≤ R) (hroot : y ^ d + ∑ i ∈ Finset.range d, b i * y ^ i = 0) :
     w y ≤ R := by
   by_contra h
-  push_neg at h
+  push Not at h
   have hy1 : 1 < w y := lt_of_le_of_lt hR h
   have hy0 : 0 < w y := lt_trans zero_lt_one hy1
   have hlt : w (∑ i ∈ Finset.range d, b i * y ^ i) < w y ^ d := by

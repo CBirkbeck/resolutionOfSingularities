@@ -11,6 +11,7 @@ variable {Λ : Type u} [CommRing Λ] {r N₀ m' : ℕ} {M : Type} [AddCommGroup 
 def extendedWeights (w₀ : Fin r ⊕ Fin N₀ → M) (d : Fin m' → M) : Fin r ⊕ Fin (N₀ + m') → M :=
   Sum.elim (fun i => w₀ (Sum.inl i)) (fun v => Fin.addCases (fun y => w₀ (Sum.inr y)) d v)
 
+omit [AddCommGroup M] in
 theorem extendedWeights_comp_sum_map (w₀ : Fin r ⊕ Fin N₀ → M) (d : Fin m' → M) :
     extendedWeights w₀ d ∘ Sum.map id (Fin.castAdd m') = w₀ := by
   funext v

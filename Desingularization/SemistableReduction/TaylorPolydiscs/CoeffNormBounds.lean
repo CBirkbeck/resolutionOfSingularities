@@ -11,13 +11,17 @@ variable {σ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 def CoeffNormLe (r : ℝ) (f : MvPowerSeries σ P) : Prop := ∀ I, ‖coeff I f‖ ≤ r
 
+omit [IsUltrametricDist P] in
 lemma CoeffNormLe.mono {r s : ℝ} {f : MvPowerSeries σ P} (h : CoeffNormLe r f) (hrs : r ≤ s) : CoeffNormLe s f :=
   fun I => (h I).trans hrs
 
+omit [IsUltrametricDist P] in
 lemma CoeffNormLe.isBdd {r : ℝ} {f : MvPowerSeries σ P} (h : CoeffNormLe r f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨r, h⟩
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLe_zero {r : ℝ} (hr : 0 ≤ r) : CoeffNormLe r (0 : MvPowerSeries σ P) := fun I => by simpa using hr
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLe_one : CoeffNormLe 1 (1 : MvPowerSeries σ P) := fun I => by
   classical
   rw [coeff_one]; split_ifs <;> simp
@@ -26,6 +30,7 @@ lemma CoeffNormLe.add {r : ℝ} {f g : MvPowerSeries σ P} (hf : CoeffNormLe r f
   fun I => by
     rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (hg I))
 
+omit [IsUltrametricDist P] in
 lemma CoeffNormLe.neg {r : ℝ} {f : MvPowerSeries σ P} (hf : CoeffNormLe r f) : CoeffNormLe r (-f) :=
   fun I => by rw [map_neg, norm_neg]; exact hf I
 
@@ -34,6 +39,7 @@ lemma CoeffNormLe.mul {r s : ℝ} (hr : 0 ≤ r) (hs : 0 ≤ s) {f g : MvPowerSe
   classical
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_mul_le hr hs hf hg
 
+omit [IsUltrametricDist P] in
 lemma CoeffNormLe.smul (c : P) {r : ℝ} {f : MvPowerSeries σ P} (hf : CoeffNormLe r f) : CoeffNormLe (‖c‖ * r) (c • f) :=
   fun I => by
     rw [coeff_smul, norm_mul]; exact mul_le_mul_of_nonneg_left (hf I) (norm_nonneg _)
@@ -186,21 +192,21 @@ theorem exists_norm_coeff_eq_one_of_aeval_relation {x : Fin m → MvPowerSeries 
     (fun i => if i < n then ((G q.1).coeff q.2)⁻¹ • G i else 0) ?_ ?_ ?_
   · intro i I
     split_ifs with hi
-    · rw [MvPolynomial.coeff_smul, smul_eq_mul, norm_mul, norm_inv, inv_mul_le_iff₀ hcpos, mul_one]
+    · rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, norm_mul, norm_inv, inv_mul_le_iff₀ hcpos, mul_one]
       by_cases hI : I ∈ (G i).support
       · exact hmax ⟨i, I⟩ (Finset.mem_sigma.2 ⟨Finset.mem_range.2 hi, hI⟩)
       · have : (G i).coeff I = 0 := by simpa [MvPolynomial.mem_support_iff] using hI
         rw [this, norm_zero]; exact hcpos.le
     · simp
   · refine ⟨q.1, Finset.mem_range.1 (Finset.mem_sigma.1 hq).1, q.2, ?_⟩
-    rw [if_pos (Finset.mem_range.1 (Finset.mem_sigma.1 hq).1), MvPolynomial.coeff_smul, smul_eq_mul,
+    rw [ite_eq_left (Finset.mem_range.1 (Finset.mem_sigma.1 hq).1), AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul,
       norm_mul, norm_inv, inv_mul_cancel₀ hcpos.ne']
   · have : ∑ i ∈ Finset.range n, MvPolynomial.aeval x
         (if i < n then ((G q.1).coeff q.2)⁻¹ • G i else 0) * w ^ i =
         ((G q.1).coeff q.2)⁻¹ • ∑ i ∈ Finset.range n, MvPolynomial.aeval x (G i) * w ^ i := by
       rw [Finset.smul_sum]
       refine Finset.sum_congr rfl fun i hi => ?_
-      rw [if_pos (Finset.mem_range.1 hi), map_smul, smul_mul_assoc]
+      rw [ite_eq_left (Finset.mem_range.1 hi), map_smul, smul_mul_assoc]
     rw [this, hrel, smul_zero]
 
 end

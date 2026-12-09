@@ -21,9 +21,9 @@ theorem isPrime_span_singleton_of_quotientEquiv {A B : Type*} [CommRing A] [Comm
   let e1 := DoubleQuot.quotQuotEquivQuotOfLE hIa
   let e2 := Ideal.quotientEquiv _ _ e hmap
   let e3 := DoubleQuot.quotQuotEquivQuotOfLE hIb
-  haveI : IsDomain (A ⧸ Ideal.span {x}) := (Ideal.Quotient.isDomain_iff_prime _).2 hx
+  have : IsDomain (A ⧸ Ideal.span {x}) := (Ideal.Quotient.isDomain_iff_prime _).2 hx
   let E : B ⧸ Ideal.span {y} ≃+* A ⧸ Ideal.span {x} := e3.symm.trans (e2.symm.trans e1)
-  haveI : IsDomain (B ⧸ Ideal.span {y}) := E.toMulEquiv.isDomain
+  have : IsDomain (B ⧸ Ideal.span {y}) := E.toMulEquiv.isDomain
   exact (Ideal.Quotient.isDomain_iff_prime _).1 inferInstance
 
 theorem prod_pow_mem_span_singleton {A : Type*} [CommRing A] {r : ℕ} (Y : Fin r → A) (α : Fin r → ℕ) (hα : ∀ i, 1 ≤ α i)

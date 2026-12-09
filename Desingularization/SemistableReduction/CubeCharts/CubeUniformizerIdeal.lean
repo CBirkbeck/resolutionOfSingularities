@@ -67,10 +67,12 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isCubeVariables_of_isCube {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ}
     (hc : IsCube A B i v N) : IsCubeVariables i v N := ⟨hc.pos, hc.indep, hc.gen⟩
 
-theorem exists_lies_over_of_isCube (hL : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
+omit [Desingularization.PerfectBaseField k] in
+theorem exists_lies_over_of_isCube (_ : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     {R' : Subalgebra k B.K} (hR' : R' ∈ B.space) (hc' : w'.HasCenter R') :
     ∃ R ∈ A.space, Desingularization.LogRegularModels.Dominates R' (R.map i) ∧ Desingularization.LogRegularModels.Dominates (R'.comap i) R ∧ w.HasCenter R ∧
@@ -81,6 +83,7 @@ theorem exists_lies_over_of_isCube (hL : LocalAlgebraInputs k) (hQ : CubePointLi
     hQ i ι v N A.F.X A.F.π (isCubeVariables_of_isCube hc) A.F.var A.F.idl A.pp R' hR'm
   exact ⟨R, hR, hd, hdom, hasCenter_of_dominates (hasCenter_comap_of_isRestriction i hr hc') hdom, hpull, fun g hπ => (hg g hπ).2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullAlong_eq_spanIn_image_of_isCube (hL : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     {R₃ : Subalgebra k A.K} (hR₃ : R₃ ∈ A.space) (hc₃ : w.HasCenter R₃)
@@ -92,6 +95,7 @@ theorem pullback_pullAlong_eq_spanIn_image_of_isCube (hL : LocalAlgebraInputs k)
   refine ⟨?_, fun x hx => hSR'.1 (hd.1 ⟨x, hx, rfl⟩)⟩
   rw [hL.idls.pull_at B.F.var hR' hS hSR', hpull, spanIn_spanIn_of_le hSR'.1]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_homogeneous_generator_boundaryIdeal (hL : LocalAlgebraInputs k) (A : LocalizedFrame k) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     ∃ RX px, RX ∈ A.space ∧ w.HasCenter RX ∧ Desingularization.SemistableReduction.BirationalAlgebra.IsHomogeneous A.F.G px ∧ px ≠ 0 ∧ A.F.π RX = Desingularization.LogRegularModels.spanIn RX {px} := by
   obtain ⟨RX, hRX, hc⟩ := hw.2.2
@@ -109,6 +113,7 @@ theorem exists_homogeneous_generator_boundaryIdeal (hL : LocalAlgebraInputs k) (
   obtain ⟨t, htS, ht0, ht⟩ := hL.base.gen_of_princ hloc hg0 (by rw [← hS RX hspec, hg])
   exact ⟨RX, t, hRX, hc, hhom t htS, ht0, by rw [hS RX hspec, ht]⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem uniformizerIdeal_eq_spanIn_image_of_isCube (hL : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     {RX : Subalgebra k A.K} (hRX : RX ∈ A.space) (hcX : w.HasCenter RX) {px : A.K} (hpx : A.F.π RX = Desingularization.LogRegularModels.spanIn RX {px})

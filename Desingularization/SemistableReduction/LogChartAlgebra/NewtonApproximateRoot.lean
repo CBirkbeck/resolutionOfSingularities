@@ -23,12 +23,14 @@ theorem isUnit_add_of_mem_maximalIdeal {A : Type*} [CommRing A] [IsLocalRing A] 
 namespace TaylorChartData
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] (Q : TaylorChartData k K) [IsLocalRing Q.R]
 
+omit [IsLocalRing ↥Q.R] in
 theorem residueCoord_mem_subalgebra (j : Fin Q.L.d) : Q.L.W j ∈ Q.R := by
   have := Q.L.res.1 (MvPolynomial.X j) (MvPolynomial.X_ne_zero j)
   simpa using this.1
 
 def pointWithWCoords (l : Q.R) : Option (Fin Q.L.d) → Q.R := fun o => Option.elim o l (fun j => ⟨Q.L.W j, Q.residueCoord_mem_subalgebra j⟩)
 
+omit [IsLocalRing ↥Q.R] in
 theorem coe_aeval_pointWithWCoords (l : Q.R) (q : MvPolynomial (Option (Fin Q.L.d)) k) :
     ((MvPolynomial.aeval (Q.pointWithWCoords l) q : Q.R) : K) = MvPolynomial.aeval (fun o => Option.elim o (l : K) Q.L.W) q := by
   have := ringHom_aeval_of_comp_algebraMap (k := k) (Q.R.val : Q.R →+* K) (fun c => rfl) (Q.pointWithWCoords l) q
@@ -37,6 +39,7 @@ theorem coe_aeval_pointWithWCoords (l : Q.R) (q : MvPolynomial (Option (Fin Q.L.
   congr 2
   funext o; rcases o with _ | j <;> rfl
 
+omit [IsLocalRing ↥Q.R] in
 theorem update_pointWithWCoords_add (l h : Q.R) : Function.update (Q.pointWithWCoords l) none (Q.pointWithWCoords l none + h) = Q.pointWithWCoords (l + h) := by
   funext o; rcases o with _ | j
   · simp [pointWithWCoords]

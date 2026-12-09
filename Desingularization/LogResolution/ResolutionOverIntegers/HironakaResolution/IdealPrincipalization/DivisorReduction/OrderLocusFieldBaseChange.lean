@@ -18,9 +18,9 @@ theorem orderAtLeastLocus_withBoundary_baseChange_eq_preimage (T : MarkedIdealWi
     (E' : List (T.baseChange K f).scheme.IdealSheafData) (m : ℕ) :
     orderAtLeastLocus ((T.baseChange K f).withBoundary E').ideal m =
       (fieldBaseChangeProjection T K f) ⁻¹' orderAtLeastLocus T.ideal m := by
-  haveI : CharZero T.base := hV.charZero
-  haveI : CharZero K := (RingHom.charZero_iff f.injective).mp hV.charZero
-  haveI : AlgebraicGeometry.Smooth T.structMap := hV.smooth
+  have : CharZero T.base := hV.charZero
+  have : CharZero K := (RingHom.charZero_iff f.injective).mp hV.charZero
+  have : AlgebraicGeometry.Smooth T.structMap := hV.smooth
   exact orderAtLeastLocus_comap_fieldBaseChange T.structMap (CommRingCat.ofHom f) T.ideal m
 
 end Desingularization.LogResolution.CharZeroEmbeddedResolution

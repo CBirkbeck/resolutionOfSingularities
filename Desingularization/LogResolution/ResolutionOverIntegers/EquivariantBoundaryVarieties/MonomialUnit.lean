@@ -79,7 +79,7 @@ theorem monomial_ne_zero (C : LogCoordinates R πR) (b : Fin C.r → ℕ) : mono
   exact Units.ne_zero _
 
 theorem natCast_mem_monoid (C : LogCoordinates R πR) (hs : IsPositiveOrthant C) (b : Fin C.r → ℕ) : (fun i => (b i : ℤ)) ∈ C.Q :=
-  (hs _).2 fun i => Int.natCast_nonneg _
+  (hs _).2 fun _ => Int.natCast_nonneg _
 
 theorem monomial_mem (C : LogCoordinates R πR) (hs : IsPositiveOrthant C) (b : Fin C.r → ℕ) : monomial C.boundaryEquation b ∈ R := by
   rw [monomial_eq_monomialUnit]

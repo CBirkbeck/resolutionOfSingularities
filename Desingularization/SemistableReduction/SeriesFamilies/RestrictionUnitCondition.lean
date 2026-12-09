@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem restrictionPreservesUnitCondition (hBase : SubalgebraSpectrumProperties k) (hVar : NormalVarietyProperties k) (hCoherentIdealProperties : CoherentIdealProperties k) (hIcl : IntegralClosureProperties k) (hCoeffSpanProperties : CoeffSpanProperties k)
     (hKeep : CoeffPreservationProperties k) (hTor : HasTorusPresentations k) (hChF : PresentationChainWordProperties k) (hSubm : LogSubmersiveOfIsUnitLogJacobian k) (hSubmTay : LogSubmersiveTaylorSubstitution k) (hIndF : ResidueMapInducedPresentationProperties k)
     (hTay : LogCharts.ExistsUniqueTaylorMapAtPoint k) (hCB : ConsequencesOfCut k) (hTS : StratumSncForTrace k) (hSncLogCoordProperties : SncLogCoordProperties k) (hRB : NormalizedClosureProperties k) :

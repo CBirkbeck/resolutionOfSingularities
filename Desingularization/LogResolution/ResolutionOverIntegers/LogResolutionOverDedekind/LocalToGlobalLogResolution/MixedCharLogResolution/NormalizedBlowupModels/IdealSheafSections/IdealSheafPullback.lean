@@ -53,6 +53,7 @@ theorem image_span_eq_spanIn (x : S) (T : Set (S.presheaf.stalk x)) :
       refine ⟨a * t, Ideal.mul_mem_left _ a ht, ?_⟩
       rw [map_mul, ha]; rfl
 
+omit [IsIntegral S] in
 theorem stalkIdeal_eq_span_germ_image (I : S.IdealSheafData) (x : S) :
     Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.stalkIdeal I x = Ideal.span (⋃ U : S.affineOpens, ⋃ h : x ∈ (U : S.Opens),
       (fun a => (S.presheaf.germ (U : S.Opens) x h).hom a) '' (I.ideal U : Set Γ(S, U))) := by
@@ -93,7 +94,7 @@ end FunctionFieldModels.PullbackIdeal
 
 open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ModelSchemeProperties.FunctionFieldModels.PullbackIdeal Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IdealSheaves Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IdealSheaves.AffineCharts
 
-theorem isPrincipalAtIffStalkIdealIsPrincipal_of_specAxioms (k : Type u) [CommRing k] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : IsPrincipalAtIffStalkIdealIsPrincipal k := by
+theorem isPrincipalAtIffStalkIdealIsPrincipal_of_specAxioms (k : Type u) [CommRing k] (_ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : IsPrincipalAtIffStalkIdealIsPrincipal k := by
   intro K _ _ S _ M I x
   unfold IsPrincipalAt
   rw [idealOfSheaf_point]
@@ -116,7 +117,7 @@ theorem isPrincipalAtIffStalkIdealIsPrincipal_of_specAxioms (k : Type u) [CommRi
     rw [Set.image_singleton] at this
     exact this
 
-theorem idealOfSheafComapEqPullback_of_specAxioms (k : Type u) [CommRing k] [IsNoetherianRing k] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : IdealOfSheafComapEqPullback k := by
+theorem idealOfSheafComapEqPullback_of_specAxioms (k : Type u) [CommRing k] [IsNoetherianRing k] (_ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : IdealOfSheafComapEqPullback k := by
   intro K _ _ S S' _ _ M M' f I hC hD w
   have hset : {g | ∃ R ∈ M.pointSpace, Dominates (M'.point w) R ∧ g ∈ M.idealOfSheaf I R} = M.idealOfSheaf I (M.point (f.base w)) := by
     ext g

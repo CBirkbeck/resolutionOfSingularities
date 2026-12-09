@@ -16,17 +16,20 @@ variable {A : LocalizedFrame k}
 
 def NormalizedTube.mk (w : A.Point) (h : w ∈ A.F.normalizedTube) : NormalizedTube A := ⟨w, h⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCoherentIdeal_and_isCosupportedIn_of_isAdmissibleIdeal {J : IdealSheaf k A.K} (h : A.F.IsAdmissibleIdeal A.space J) : IsCoherentIdeal A.space J ∧ IsCosupportedIn A.space J A.F.π :=
   ⟨h.1, fun R hR _ hf => h.2.2 R hR (subset_span ⟨R, hR, ⟨le_rfl, subset_rfl⟩, hf⟩)⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem continuous_idealNorm (J : IdealSheaf k A.K) (h : IsCoherentIdeal A.space J ∧ IsCosupportedIn A.space J A.F.π) :
     Continuous fun u : NormalizedTube A => idealNorm A.space J u.1 := by
   have h1 : @Continuous _ _ A.F.normTopology _ (idealNorm A.space J) :=
     continuous_iInf_dom (i := (⟨J, h⟩ : {J : IdealSheaf k A.K // IsCoherentIdeal A.F.X J ∧ IsCosupportedIn A.F.X J A.F.π}))
       continuous_induced_dom
-  letI : TopologicalSpace A.Point := A.F.normTopology
+  let : TopologicalSpace A.Point := A.F.normTopology
   exact h1.comp continuous_induced_dom
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem near_iff_mem_interior (P : A.Point → Prop) (w : NormalizedTube A) : IsEventuallyOnNormalizedTube A.F P w.1 ↔ w ∈ interior {u : NormalizedTube A | P u.1} := by
   rw [mem_interior]
   constructor
@@ -39,33 +42,40 @@ theorem near_iff_mem_interior (P : A.Point → Prop) (w : NormalizedTube A) : Is
     have : w ∈ Subtype.val ⁻¹' N := e.symm ▸ hw
     exact this
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_pos (L : CommutativeAlgebraHypotheses k) {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     0 < A.idealNorm J w :=
   (HasUniqueCenter.exists_eq_idealNorm_and_pos_and_le L.localResolutionHypotheses (exists_hasUniqueCenter L.localResolutionHypotheses hw).choose_spec hJ).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_le_one (L : CommutativeAlgebraHypotheses k) {J : IdealSheaf k A.K} (hJ : IsCoherentIdeal A.space J) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     A.idealNorm J w ≤ 1 :=
   (L.valuation_point.norm_ops A.F.var hJ hJ hw.2.2).2.2.2.2.2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_mulIdeal (L : CommutativeAlgebraHypotheses k) {I J : IdealSheaf k A.K} (hI : IsCoherentIdeal A.space I) (hJ : IsCoherentIdeal A.space J) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) :
     A.idealNorm (mulIdeal I J) w = A.idealNorm I w * A.idealNorm J w :=
   (L.valuation_point.norm_ops A.F.var hI hJ hw.2.2).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_addIdeal (L : CommutativeAlgebraHypotheses k) {I J : IdealSheaf k A.K} (hI : IsCoherentIdeal A.space I) (hJ : IsCoherentIdeal A.space J) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) :
     A.idealNorm (addIdeal I J) w = max (A.idealNorm I w) (A.idealNorm J w) :=
   (L.valuation_point.norm_ops A.F.var hI hJ hw.2.2).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_powIdeal (L : CommutativeAlgebraHypotheses k) {I : IdealSheaf k A.K} (hI : IsCoherentIdeal A.space I) {w : A.Point} (hw : w ∈ A.F.tube A.space) (n : ℕ) :
     A.idealNorm (powIdeal I n) w = A.idealNorm I w ^ n :=
   (L.valuation_point.norm_ops A.F.var hI hI hw.2.2).2.2.1 n
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_oneIdeal (L : CommutativeAlgebraHypotheses k) {w : A.Point} (hw : w ∈ A.F.tube A.space) (h1 : IsCoherentIdeal A.space A.oneIdeal) :
     A.idealNorm A.oneIdeal w = 1 := by
   obtain ⟨R, hR, c⟩ := hw.2.2
   exact ((L.valuation_point.norm_ops A.F.var h1 h1 hw.2.2).2.2.2.2.2.2 R hR c).2 (one_mem R)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_eq_of_log_eq (L : CommutativeAlgebraHypotheses k) {I J : IdealSheaf k A.K} (hI : A.F.IsAdmissibleIdeal A.space I) (hJ : A.F.IsAdmissibleIdeal A.space J) {w w' : A.Point}
     (hw : w ∈ A.F.tube A.space) (hw' : w' ∈ A.F.tube A.space) (h : Real.log (A.idealNorm I w) = Real.log (A.idealNorm J w')) :
     A.idealNorm I w = A.idealNorm J w' :=

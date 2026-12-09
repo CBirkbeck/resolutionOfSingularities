@@ -53,7 +53,7 @@ lemma isRestricted_C (a : E) : IsRestricted (C (σ := Fin r) a) := by
   simp only [Set.mem_ofPred_eq, coeff_C] at hI
   by_contra h
   rw [Set.mem_singleton_iff] at h
-  rw [if_neg h, norm_zero] at hI; linarith
+  rw [ite_eq_right h, norm_zero] at hI; linarith
 
 lemma exists_le_of_finite_lt_one (V : Set ℝ) (hV : V.Finite) (h : ∀ v ∈ V, v < 1) :
     ∃ ε : ℝ, 1 / 2 ≤ ε ∧ ε < 1 ∧ ∀ v ∈ V, v ≤ ε := by

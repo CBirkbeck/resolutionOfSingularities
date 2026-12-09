@@ -78,7 +78,7 @@ theorem isGaussTuple_of_dense {L E : IntermediateField k F} {b : Fin N → F} {�
     rfl
   have hqd : q.coeff d = ⟨c d, hcL d⟩ := by
     simp only [q, coeff_sum, coeff_monomial]
-    rw [Finset.sum_ite_eq' p.support d, if_pos hd]
+    rw [Finset.sum_ite_eq' p.support d, ite_eq_left hd]
   have hG' := (norm_eq_and_norm_coeff_le_of_isGaussTuple hG).2 q d
   rw [hqd, hq] at hG'
   change ‖c d‖ * _ ≤ _ at hG'

@@ -50,7 +50,7 @@ theorem coeffs_eq_of_eq_sum {z : Fin r → ℤ} (u : Fin s' → ℤ) (v : Fin k 
 theorem coeffs_add (a b : Fin r → ℤ) : h.coordinates (a + b) = h.coordinates a + h.coordinates b := by
   refine h.coeffs_eq_of_eq_sum _ _ ?_
   conv_lhs => rw [h.eq_sum_coeffs a, h.eq_sum_coeffs b]
-  simp only [Prod.fst_add, Prod.snd_add, Pi.add_apply, add_smul, Finset.sum_add_distrib]
+  simp only [Pi.add_apply, add_smul, Finset.sum_add_distrib]
   abel
 
 theorem coeffs_fst_nonneg_of_mem {z : Fin r → ℤ} (hz : z ∈ Q) (l : Fin s') : 0 ≤ (h.coordinates z).1 l := by
@@ -159,11 +159,11 @@ theorem ringHom_ext_of_basisDecomposition (h : IsBasisDecomposition Q q w) {B : 
   simpa [IsBasisDecomposition.generatorFamily, Fin.append_right] using e (Fin.natAdd (s' + k) j)
 
 theorem formallyEtale_polynomialToToric (h : IsBasisDecomposition Q q w) : @Algebra.FormallyEtale _ _ _ _ (polynomialToToric h p c).toAlgebra := by
-  letI := (polynomialToToric h p c).toAlgebra
+  let := (polynomialToToric h p c).toAlgebra
   have halg : ∀ i, h.generatorFamily (toricMonomial Q p c) MvPolynomial.X i =
       algebraMap (ToricPolynomialRing (ZMod p) trivialMonoid (s' + k + c)) (ToricPolynomialRing (ZMod p) Q c) (MvPolynomial.X i) := fun i => (polynomialToToric_X h i).symm
   refine Algebra.FormallyEtale.iff_comp_bijective.2 fun B _ _ I hI => ⟨fun f g _ => ?_, fun ψ => ?_⟩
-  · refine AlgHom.coe_ringHom_injective (ringHom_ext_of_basisDecomposition h _ _ fun i => ?_)
+  · refine AlgHom.toRingHom_injective (ringHom_ext_of_basisDecomposition h _ _ fun i => ?_)
     show f _ = g _
     rw [halg, f.commutes, g.commutes]
   · let b : Fin (s' + k + c) → B := fun i => algebraMap (ToricPolynomialRing (ZMod p) trivialMonoid (s' + k + c)) B (MvPolynomial.X i)
@@ -192,32 +192,32 @@ theorem formallyEtale_polynomialToToric (h : IsBasisDecomposition Q q w) : @Alge
         rw [ToricPolynomialNilpotentLift.zmodToricPolynomialLift_X]
     have hc : f.comp (polynomialToToric h p c) = algebraMap _ B := ringHom_ext_X _ _ fun i => by
       rw [RingHom.comp_apply, polynomialToToric_X, hf]
-    refine ⟨{ f with commutes' := fun a => RingHom.congr_fun hc a }, AlgHom.coe_ringHom_injective (ringHom_ext_of_basisDecomposition h _ _ fun i => ?_)⟩
+    refine ⟨{ f with commutes' := fun a => RingHom.congr_fun hc a }, AlgHom.toRingHom_injective (ringHom_ext_of_basisDecomposition h _ _ fun i => ?_)⟩
     show Ideal.Quotient.mk I (f _) = ψ _
     rw [hf, hb]
 
 theorem isPBasisPair_generatorFamily (h : IsBasisDecomposition Q q w) {S : Type u} [CommRing S] (T : ToricFPair p Q c S) : IsPBasisPair p (h.generatorFamily T.χ T.y) := by
   refine ⟨fun a b e => sub_eq_zero.1 (T.ptf _ (by rw [mul_sub]; exact sub_eq_zero.2 e)), T.complete, ?_⟩
   by_cases hu : IsUnit ((p : ℕ) : S)
-  · haveI : Subsingleton (S ⧸ Ideal.span {((p : ℕ) : S)}) :=
+  · have : Subsingleton (S ⧸ Ideal.span {((p : ℕ) : S)}) :=
       Ideal.Quotient.subsingleton_iff.mpr (Ideal.span_singleton_eq_top.mpr hu)
     intro a
     exact ⟨0, Subsingleton.elim _ _, fun _ _ => Subsingleton.elim _ _⟩
-  haveI : CharP (S ⧸ Ideal.span {((p : ℕ) : S)}) p := CharP.quotient S p (mem_nonunits_iff.mpr hu)
-  haveI : CharP (ToricPolynomialRing (ZMod p) trivialMonoid (s' + k + c)) p := ToricRelativeFrobenius.charP_toricPolynomialRing trivialMonoid _
+  have : CharP (S ⧸ Ideal.span {((p : ℕ) : S)}) p := CharP.quotient S p (mem_nonunits_iff.mpr hu)
+  have : CharP (ToricPolynomialRing (ZMod p) trivialMonoid (s' + k + c)) p := ToricRelativeFrobenius.charP_toricPolynomialRing trivialMonoid _
   have h1 := T.fe 1 one_pos
   rw [pow_one] at h1
   obtain ⟨φ, hc, hfe⟩ := h1
-  letI := (polynomialToToric h p c).toAlgebra
-  letI := φ.toAlgebra
-  letI := (φ.comp (polynomialToToric h p c)).toAlgebra
-  haveI : IsScalarTower (ToricPolynomialRing (ZMod p) trivialMonoid (s' + k + c)) (ToricPolynomialRing (ZMod p) Q c) (S ⧸ Ideal.span {((p : ℕ) : S)}) :=
+  let := (polynomialToToric h p c).toAlgebra
+  let := φ.toAlgebra
+  let := (φ.comp (polynomialToToric h p c)).toAlgebra
+  have : IsScalarTower (ToricPolynomialRing (ZMod p) trivialMonoid (s' + k + c)) (ToricPolynomialRing (ZMod p) Q c) (S ⧸ Ideal.span {((p : ℕ) : S)}) :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : Algebra.FormallyEtale (ToricPolynomialRing (ZMod p) Q c) (S ⧸ Ideal.span {((p : ℕ) : S)}) := hfe
-  haveI := formallyEtale_polynomialToToric (p := p) (c := c) h
-  haveI : Algebra.FormallyEtale (ToricPolynomialRing (ZMod p) trivialMonoid (s' + k + c)) (S ⧸ Ideal.span {((p : ℕ) : S)}) :=
+  have : Algebra.FormallyEtale (ToricPolynomialRing (ZMod p) Q c) (S ⧸ Ideal.span {((p : ℕ) : S)}) := hfe
+  have := formallyEtale_polynomialToToric (p := p) (c := c) h
+  have : Algebra.FormallyEtale (ToricPolynomialRing (ZMod p) trivialMonoid (s' + k + c)) (S ⧸ Ideal.span {((p : ℕ) : S)}) :=
     Algebra.FormallyEtale.comp _ (ToricPolynomialRing (ZMod p) Q c) _
-  haveI := T.noeth
+  have := T.noeth
   have hFB : (frobenius (S ⧸ Ideal.span {((p : ℕ) : S)}) p).Finite := by
     obtain ⟨F, hF, hfin⟩ := T.ffin
     have e : F = frobenius _ p := RingHom.ext fun x => by rw [hF, frobenius_def]

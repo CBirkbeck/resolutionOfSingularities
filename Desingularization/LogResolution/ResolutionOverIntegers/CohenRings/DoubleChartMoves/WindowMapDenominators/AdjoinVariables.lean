@@ -42,6 +42,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   | add a b ha hb => rw [map_add]; exact Subalgebra.add_mem _ ha hb
   | mul_X a i ha => rw [map_mul]; exact Subalgebra.mul_mem _ ha (by simp [evalVariables]; exact var_mem_adjoinVariables B v i)
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.AdjoinVariables.evalVariables_injective (B : Subalgebra k K) {l : ℕ} {v : Fin l → K'} (hv : AlgebraicIndependent K v) :
     Function.Injective (evalVariables B v) := by
   have e : ∀ q, evalVariables B v q = MvPolynomial.aeval v (MvPolynomial.map (B.val : B →+* K) q) := by

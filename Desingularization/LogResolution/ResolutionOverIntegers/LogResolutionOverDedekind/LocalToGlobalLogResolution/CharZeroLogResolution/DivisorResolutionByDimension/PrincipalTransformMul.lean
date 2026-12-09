@@ -35,15 +35,15 @@ theorem mul_dvd_of_map_eq_span_mul {R R' : Type u} [CommRing R] [CommRing R'] (�
   obtain ⟨g, rfl⟩ := hd
   rw [Ideal.map_mul, Ideal.map_mul] at hh
   by_cases hle : a * b * g ≤ c
-  · rw [if_pos hle, hE] at hh
+  · rw [ite_eq_left hle, hE] at hh
     by_cases h1 : a ≤ c
-    · rw [if_pos h1, hE] at ha
+    · rw [ite_eq_left h1, hE] at ha
       generalize (if b ≤ c then c.map φ else ⊤) = εb at hb
       rw [ha, hb] at hh
       have h2 : a' * b' * (εb * g.map φ) = h' := PrincipalTransformUniqueness.eq_of_span_singleton_mul_eq he (by rw [← hh]; ring)
       exact ⟨_, h2.symm⟩
     by_cases h2 : b ≤ c
-    · rw [if_pos h2, hE] at hb
+    · rw [ite_eq_left h2, hE] at hb
       generalize (if a ≤ c then c.map φ else ⊤) = εa at ha
       rw [ha, hb] at hh
       have h2 : a' * b' * (εa * g.map φ) = h' := PrincipalTransformUniqueness.eq_of_span_singleton_mul_eq he (by rw [← hh]; ring)
@@ -54,12 +54,12 @@ theorem mul_dvd_of_map_eq_span_mul {R R' : Type u} [CommRing R] [CommRing R'] (�
       · exact absurd ((Ideal.IsPrime.mul_le hP).1 h4) (not_or.2 ⟨h1, h2⟩)
       · exact h4
     obtain ⟨g', hg'⟩ := exists_eq_span_singleton_mul_of_le e (g.map φ) (hE ▸ Ideal.map_mono h3)
-    rw [if_neg h1, Ideal.top_mul] at ha
-    rw [if_neg h2, Ideal.top_mul] at hb
+    rw [ite_eq_right h1, Ideal.top_mul] at ha
+    rw [ite_eq_right h2, Ideal.top_mul] at hb
     rw [ha, hb, hg'] at hh
     have h5 : a' * b' * g' = h' := PrincipalTransformUniqueness.eq_of_span_singleton_mul_eq he (by rw [← hh]; ring)
     exact ⟨_, h5.symm⟩
-  · rw [if_neg hle, Ideal.top_mul] at hh
+  · rw [ite_eq_right hle, Ideal.top_mul] at hh
     generalize (if a ≤ c then c.map φ else ⊤) = εa at ha
     generalize (if b ≤ c then c.map φ else ⊤) = εb at hb
     rw [ha, hb] at hh

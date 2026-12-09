@@ -21,7 +21,7 @@ noncomputable def residue (x : F) : Desingularization.NonarchimedeanAnalysis.Nor
   if h : ‖x‖ ≤ 1 then IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff_norm_le_one.2 h⟩ else 0
 
 theorem residue_eq_residue_valuationSubring {x : F} (h : ‖x‖ ≤ 1) : residue x = IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff_norm_le_one.2 h⟩ := by
-  unfold residue; rw [dif_pos h]
+  unfold residue; rw [dite_eq_left h]
 
 theorem isUnit_valuationSubring_iff_norm_eq_one (a : (NormedField.valuation (K := F)).valuationSubring) :
     IsUnit a ↔ ‖(a : F)‖ = 1 := by
@@ -52,7 +52,7 @@ theorem residue_add {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residu
   rw [residue_eq_residue_valuationSubring hx, residue_eq_residue_valuationSubring hy, residue_eq_residue_valuationSubring hxy, ← map_add]; rfl
 
 theorem residue_mul {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residue (x * y) = residue x * residue y := by
-  have hxy : ‖x * y‖ ≤ 1 := by rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+  have hxy : ‖x * y‖ ≤ 1 := by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
   rw [residue_eq_residue_valuationSubring hx, residue_eq_residue_valuationSubring hy, residue_eq_residue_valuationSubring hxy, ← map_mul]; rfl
 
 theorem residue_one : residue (1 : F) = 1 := by
@@ -116,7 +116,7 @@ noncomputable def residueFieldMap : Desingularization.NonarchimedeanAnalysis.Nor
 
 theorem residueFieldMap_residue {c : P} (hc : ‖c‖ ≤ 1) : residueFieldMap hE (residue c) = residue (algebraMap P E c) := by
   have hc' : ‖algebraMap P E c‖ ≤ 1 := by rw [hE]; exact hc
-  haveI := isLocalHom_valuationSubringMap hE
+  have := isLocalHom_valuationSubringMap hE
   rw [residue_eq_residue_valuationSubring hc, residue_eq_residue_valuationSubring hc']
   exact IsLocalRing.ResidueField.map_residue (valuationSubringMap hE) _
 
@@ -150,7 +150,7 @@ theorem isAlgClosed_normResidueField [IsAlgClosed F] : IsAlgClosed (Desingulariz
     simpa [g, Polynomial.eval_finsetSum] using this
   have hα1 : ‖α‖ ≤ 1 := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have hS : ‖∑ i : Fin n, lf (q.coeff i) * α ^ (i : ℕ)‖ ≤ ‖α‖ ^ (n - 1) := by
       refine norm_sum_le_of_forall_norm_le _ _ (pow_nonneg (norm_nonneg _) _) fun i _ => ?_
       rw [norm_mul, norm_pow]
@@ -164,7 +164,7 @@ theorem isAlgClosed_normResidueField [IsAlgClosed F] : IsAlgClosed (Desingulariz
     linarith
   have hterm : ∀ i : Fin n, ‖lf (q.coeff i) * α ^ (i : ℕ)‖ ≤ 1 := fun i => by
     rw [norm_mul, norm_pow]
-    exact mul_le_one₀ (hlf1 _) (by positivity) (pow_le_one₀ (norm_nonneg _) hα1)
+    exact (mul_le_of_le_one_left (by positivity) (hlf1 _)).trans (pow_le_one₀ (norm_nonneg _) hα1)
   have hS1 : ‖∑ i : Fin n, lf (q.coeff i) * α ^ (i : ℕ)‖ ≤ 1 :=
     norm_sum_le_of_forall_norm_le _ _ zero_le_one fun i _ => hterm i
   refine ⟨residue α, ?_⟩

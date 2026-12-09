@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 
 namespace PullbackIdeals
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStableIdeal_of_isPrincipalAt (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j}
     (hpp : BoundaryIdealPrincipal F) (c : PresentationChain F F.X) {J : IdealSheaf k K} (hJ : F.IsAdmissibleIdeal F.X J) (hp : ∀ z ∈ F.X, IsPrincipalAt J z) :
     c.IsStableIdeal F.X J := by
@@ -29,6 +30,7 @@ theorem isStableIdeal_of_isPrincipalAt (L : CommutativeAlgebraHypotheses k) (C :
 
 end PullbackIdeals
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem roundTubeProperties_of_familyProperties (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) : RoundTubeProperties k := by
   intro A B i T N s V H a b c M e Cf c₀ c₁ hR
   obtain ⟨hrad, hX, hpp, hset, -⟩ := hR

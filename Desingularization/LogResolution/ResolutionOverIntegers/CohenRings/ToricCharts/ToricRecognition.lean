@@ -120,8 +120,7 @@ theorem isRelativelyPerfect_away (g g' : C) (hB : CharP (Localization.Away (g * 
   have hinv : algebraMap C L h * inv = 1 := IsLocalization.Away.mul_invSelf h
   have hcomm : ∀ x, ρL (ι x) = algebraMap C L (ρ x) := by
     intro x
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul c a =>
       simp only [ι, Algebra.TensorProduct.map_tmul, IsScalarTower.coe_toAlgHom', AlgHom.coe_id, id_eq, ρL, ρ,
         relativeFrobenius_tmul, map_mul, map_pow]
@@ -136,8 +135,7 @@ theorem isRelativelyPerfect_away (g g' : C) (hB : CharP (Localization.Away (g * 
     rfl
   have hform : ∀ y, ∃ v N, y = u ^ N * ι v := by
     intro y
-    induction y using TensorProduct.induction_on with
-    | zero => exact ⟨0, 0, by simp⟩
+    induction y using TensorProduct.inductionOn with
     | tmul l a =>
       obtain ⟨⟨c, _, n, rfl⟩, hc⟩ := IsLocalization.surj (Submonoid.powers h) l
       refine ⟨c ⊗ₜ[A] a, n, ?_⟩

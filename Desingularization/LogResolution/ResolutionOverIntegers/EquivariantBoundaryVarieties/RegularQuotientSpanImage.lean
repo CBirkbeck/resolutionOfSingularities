@@ -12,7 +12,7 @@ theorem isRegularLocalRing_quotient_spanImage_of_maximalIdeal_eq {L : Type u} [C
   have hz : ∀ i, z i ∈ maximalIdeal L := fun i => hm ▸ Ideal.subset_span (Or.inl ⟨i, rfl⟩)
   have hw : ∀ j, w j ∈ maximalIdeal L := fun j => hm ▸ Ideal.subset_span (Or.inr ⟨j, rfl⟩)
   have hzle : spanImage z T ≤ maximalIdeal L := spanImage_le z T _ (fun i _ => hz i)
-  haveI := isLocalRing_quotient_of_le_maximalIdeal (spanImage z T) hzle
+  have := isLocalRing_quotient_of_le_maximalIdeal (spanImage z T) hzle
   have hTr : T.card ≤ r := by simpa using Finset.card_le_univ T
   constructor
   · set s : Finset L := Tᶜ.image z ∪ Finset.univ.image w with hs

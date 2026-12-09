@@ -28,8 +28,8 @@ theorem coaction_coeff (a : D) (m : Fin n → ℤ) :
   | @homogeneous i x =>
     rw [coaction_of_mem 𝒜 x.2, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
     by_cases h : ofLex i = m
-    · subst h; simp [DirectSum.decompose_of_mem_same 𝒜 x.2]
-    · rw [if_neg h, DirectSum.decompose_of_mem_ne 𝒜 x.2 (fun h' => h (by rw [h']; rfl))]
+    · subst h; simp
+    · rw [ite_eq_right h, DirectSum.decompose_of_mem_ne 𝒜 x.2 (fun h' => h (by rw [h']; rfl))]
   | add a b ha hb => simp [map_add, ha, hb]
 
 end
@@ -61,6 +61,7 @@ theorem quotientCoaction_mk_of_mem (hP : P.IsHomogeneous 𝒜) {a : D} {l} (h : 
 noncomputable def invertMonomials (P : Ideal D) : AddMonoidAlgebra (D ⧸ P) (Fin n → ℤ) →+* AddMonoidAlgebra (D ⧸ P) (Fin n → ℤ) :=
   (AddMonoidAlgebra.domCongr (D ⧸ P) (D ⧸ P) (AddEquiv.neg (Fin n → ℤ))).toRingEquiv.toRingHom
 
+omit [DecidableEq (Lex (Fin n → ℤ))] in
 theorem invertMonomials_single (m : Fin n → ℤ) (x : D ⧸ P) :
     invertMonomials P (AddMonoidAlgebra.single m x) = AddMonoidAlgebra.single (-m) x := by
   simp [invertMonomials, AddMonoidAlgebra.domCongr_single]

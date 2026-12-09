@@ -42,6 +42,7 @@ universe u
 section
 variable (k : Type u) [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)]
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.dominationLocusIsOpen : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.OpenLoci.DominationLocusIsOpen k := by
   intro K _ _ _ j F W Y hW hY
   have hB := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.chartAxioms k
@@ -85,6 +86,7 @@ section
 variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)]
 variable {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.spanIn_spanIn_of_le {R₀ R : Subalgebra k K} (h : R₀ ≤ R) (S : Set K) :
     spanIn R (spanIn R₀ S) = spanIn R S := by
   unfold spanIn
@@ -101,11 +103,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       simpa [Algebra.smul_def] using this
   · exact Submodule.span_mono Submodule.subset_span
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.div_mem_of_mem_spanIn_singleton {R : Subalgebra k K} {s t : K} (ht : t ≠ 0) (hs : s ∈ spanIn R {t}) : s / t ∈ R := by
   obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.1 hs
   rw [Algebra.smul_def, mul_div_assoc, div_self ht, mul_one]
   exact a.2
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.spanIn_eq_spanIn_singleton_of_div_mem {R : Subalgebra k K} {T : Set K} {t : K} (htT : t ∈ T) (ht : t ≠ 0)
     (hq : ∀ s ∈ T, s / t ∈ R) : spanIn R T = spanIn R {t} := by
   unfold spanIn
@@ -119,6 +123,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact Submodule.smul_mem _ _ (Submodule.subset_span rfl)
   · exact Submodule.span_mono (Set.singleton_subset_iff.2 htT)
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.pullback_eq_spanIn_of_dominates {X : PointSpace k K} (hX : IsNormalVariety X) {J : IdealSheaf k K} {R' R₀ : Subalgebra k K} (hloc : IsLocalSubalgebra R')
     (hR₀ : R₀ ∈ X) (hd : Dominates R' R₀) : pullback X J R' = spanIn R' (J R₀) := by
   have hv := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.varietyProperties k

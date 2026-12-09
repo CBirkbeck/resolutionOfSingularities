@@ -36,9 +36,9 @@ theorem primitiveHenselRootExists_of_existsChartOfAdjoinHenselRoot (hN : ChartsI
   set M : IntermediateField K Ω := adjoin K (Set.range θ) with hMdef
   have hθM : ∀ f, θ f ∈ M := fun f => subset_adjoin K _ ⟨f, rfl⟩
   have hKM : ∀ x ∈ K, x ∈ M := fun x hx => M.algebraMap_mem ⟨x, hx⟩
-  haveI : FiniteDimensional K M :=
+  have : FiniteDimensional K M :=
     finiteDimensional_adjoin fun x ⟨f, hfx⟩ => hfx ▸ (hH f).isIntegral_intermediateField hKR
-  haveI : Algebra.IsSeparable K M :=
+  have : Algebra.IsSeparable K M :=
     (isSeparable_adjoin_iff_isSeparable _ _).2 fun x ⟨f, hfx⟩ => hfx ▸ (hH f).isSeparable hKR
   have hMk : ∀ (B : Subalgebra k Ω), B ≤ (M.restrictScalars k).toSubalgebra →
       localizationAtCenterSubalgebra w B ≤ (M.restrictScalars k).toSubalgebra := fun B hB => localizationAtCenterSubalgebra_le_intermediateField hB
@@ -50,9 +50,9 @@ theorem primitiveHenselRootExists_of_existsChartOfAdjoinHenselRoot (hN : ChartsI
   set L : IntermediateField K Ω := adjoin K (s : Set Ω) with hLdef
   have hLM : L ≤ M := by
     rw [hLdef, adjoin_le_iff]; intro x hx; exact hsM ⟨x, hx⟩
-  haveI : FiniteDimensional K L := finiteDimensional_adjoin fun x hx =>
+  have : FiniteDimensional K L := finiteDimensional_adjoin fun x hx =>
     (Algebra.IsIntegral.isIntegral (R := K) (⟨x, hsM ⟨x, hx⟩⟩ : M)).map M.val
-  haveI : Algebra.IsSeparable K L :=
+  have : Algebra.IsSeparable K L :=
     (isSeparable_adjoin_iff_isSeparable _ _).2 fun x hx => isSeparable_of_mem (hsM ⟨x, hx⟩)
   have hsep : ∀ f : s, ∃ P : Polynomial Ω, (∀ i, P.coeff i ∈ C.R) ∧ w (P.eval (θ f) - 1) < 1 ∧
       ∀ β, (G f).eval β = 0 → β ≠ θ f → w (P.eval β) < 1 :=
@@ -95,7 +95,7 @@ theorem primitiveHenselRootExists_of_existsChartOfAdjoinHenselRoot (hN : ChartsI
     have hlt : w (ρ ⟨(P f).eval (θ f), heM f⟩) < 1 := by
       rw [hval]; exact hPβ f _ (hroot f) hfne
     rw [hΘ, map_prod, map_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ f)]
-    exact lt_of_le_of_lt (mul_le_of_le_one_right' (Finset.prod_le_one' fun g _ => hle g)) hlt
+    exact lt_of_le_of_lt (mul_le_of_le_one_right' (Finset.prod_le_one fun g _ => hle g)) hlt
   obtain ⟨t, htint, ht1, htσ⟩ := exists_separating_element_of_le C L M hLM Θ hΘint hΘ1 hΘρ
   obtain ⟨hHt, hKt⟩ := isHenselianRoot_minpoly_and_adjoin_eq hN C L t htint ht1 htσ
   refine ⟨_, 1, t, hHt, ?_, by rw [natDegree_map], ?_⟩

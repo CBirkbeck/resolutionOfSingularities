@@ -119,7 +119,7 @@ theorem regularSystemOfParametersOpen_of_regularLocusIsOpen (k : Type u) [CommRi
     obtain ⟨c', y', hm', hd'⟩ := exists_maximalIdeal_localization_eq_span_union (L := R') Q z T hTQ hreg' hch
     have hTset : {i | x i ∈ nonUnitsIn R'} = (T : Set (Fin r)) := by
       ext i
-      simp only [Set.mem_setOf_eq, hT, Finset.coe_filter, Finset.mem_univ, true_and]
+      simp only [Set.mem_ofPred_eq, hT, Finset.coe_filter, Finset.mem_univ, true_and]
       rw [hQiff]
       exact ⟨fun h => h.2, fun h => ⟨hCR' (hxC i), h⟩⟩
     refine ⟨c', fun j => (y' j : K), fun j => (y' j).2, ?_, ?_⟩

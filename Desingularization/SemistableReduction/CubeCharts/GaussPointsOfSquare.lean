@@ -13,6 +13,7 @@ namespace TubePoints
 
 variable {k}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spansFractionField_ring_of_mem_tube (A : LocalizedFrame k) (η : A.Point) (h : η ∈ A.F.tube A.space) : SpansFractionField η.R := by
   obtain ⟨⟨s, -, -, hch, hX⟩, -⟩ := A.F.var
   have hm : η.R ∈ A.F.X := h.1
@@ -25,11 +26,12 @@ theorem spansFractionField_ring_of_mem_tube (A : LocalizedFrame k) (η : A.Point
   exact ⟨a, Algebra.subset_adjoin (Or.inl ha), b, Algebra.subset_adjoin (Or.inl hb), hb0, rfl⟩
 
 theorem exp_neg_one_pow_le_of_exp_neg_lt (x : ℝ) (n : ℕ) (hx : x = Real.exp (-1)) (c : ℝ) (h : Real.exp (-(n : ℝ)) < c) : x ^ n ≤ c := by
-  rw [hx, ← Real.exp_nat_mul, show (n : ℝ) * -1 = -(n : ℝ) by ring]
+  rw [hx, ← Real.exp_natCast_mul, show (n : ℝ) * -1 = -(n : ℝ) by ring]
   exact h.le
 
 end TubePoints
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ExistsGoodModelOnProductCube.gaussPointsOfSquare_of_cubeGaussPoints (hG : GaussExtensionProperties k) (hGC : CubeGaussPoints k) : ExistsGoodModelOnProductCube.GaussPointsOfSquare k := by
   intro A₀ Ac AU B ι υ _ _ ic μ iU u N jc jU c r η η' ζ hc hsq hη hcb hrb hη' hζ
   have hπ : A₀.idealNorm A₀.F.π η = Real.exp (-1) := hη.2
@@ -63,6 +65,7 @@ theorem ExistsGoodModelOnProductCube.gaussPointsOfSquare_of_cubeGaussPoints (hG 
       (η := η) (η' := ζ') (η'' := ζ) hVc hVBc (fun _ => rfl) (fun _ => rfl) hpos
     exact (t2.2 hζ').2 hζ
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ExistsGoodModelOnProductCube.varsOfComplementInCube : ExistsGoodModelOnProductCube.VarsOfComplementInCube k := Desingularization.SemistableReduction.CubeTranslations.TubePoints.varsOfComplementInCube k
 
 end Desingularization.SemistableReduction.CubeTranslations

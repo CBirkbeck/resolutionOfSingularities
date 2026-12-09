@@ -8,10 +8,12 @@ variable {Λ : Type u} [CommRing Λ] {K K' L L₁ : Type u} [Field K] [Field K']
   [Algebra K K'] [IsScalarTower Λ K K'] [Field L] [Field L₁] [Algebra Λ L] [Algebra Λ L₁] [Algebra L L₁]
   [IsScalarTower Λ L L₁]
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_map_inclusion {C η : Subalgebra Λ K} (h : C ≤ η) (T : K') (g : C[X]) :
     evalAtT η T (g.map (Subalgebra.inclusion h).toRingHom) = evalAtT C T g := by
   rw [evalAtT, evalAtT, coe_eval₂RingHom, coe_eval₂RingHom, eval₂_map]; rfl
 
+omit [IsScalarTower Λ K K'] in
 theorem evalAtT_mem_nonUnitsIn (hB : ChartAxioms Λ) [FaithfulSMul Λ K'] {C : Subalgebra Λ K} {R' : Subalgebra Λ K'} (hloc : IsLocalSubalgebra R')
     {T : K'} (hTR : T ∈ R') (g : C[X]) (hg : ∀ i, algebraMap K K' (g.coeff i : K) ∈ nonUnitsIn R') :
     evalAtT C T g ∈ nonUnitsIn R' := by

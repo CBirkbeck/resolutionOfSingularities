@@ -27,13 +27,13 @@ theorem isStrictContraction_of_isCoeffwiseInjectiveSubst (η : K →ₐ[k] P) (M
   have hsub : subst c (Ψ₀ h - C (η h)) = Ψ (M.val h) - C (η h) := by
     rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, ← coe_substAlgHom hs, map_sub, AlgHom.commutes, coe_substAlgHom hs,
       ← hΨc]
-  rw [hsub, map_sub, map_sub, coeff_C, if_neg hI, sub_zero] at hI'
+  rw [hsub, map_sub, map_sub, coeff_C, ite_eq_right hI, sub_zero] at hI'
   by_cases h0' : I' = 0
   · subst h0'
-    rw [coeff_C, if_pos rfl, coeff_zero_eq_constantCoeff_apply, hconst] at hI'
+    rw [coeff_C, ite_eq_left rfl, coeff_zero_eq_constantCoeff_apply, hconst] at hI'
     rw [show η (M.val h) = η (h : K) from rfl, sub_self, norm_zero] at hI'
     exact lt_of_le_of_lt hI' hpos
-  · rw [coeff_C, if_neg h0', sub_zero] at hI'
+  · rw [coeff_C, ite_eq_right h0', sub_zero] at hI'
     exact lt_of_le_of_lt hI' (hcc _ hK I' h0')
 
 end
@@ -45,6 +45,7 @@ def IntegralSpanCoeffBound {σ : Type} (S : Set (MvPowerSeries σ P)) (x : σ �
   (∀ l, x l ∈ Submodule.span P S ∧ CoeffNormLeOne (x l)) ∧
     ∀ (G : MvPolynomial σ P) I, ∃ I', ‖G.coeff I‖ ≤ ‖coeff I' (MvPolynomial.aeval x G)‖
 
+omit [IsUltrametricDist P] in
 theorem integralSpanCoeffBound_rename {σ τ : Type} (e : σ ≃ τ) {S : Set (MvPowerSeries τ P)}
     {y : τ → MvPowerSeries τ P} (hy : IntegralSpanCoeffBound S y) :
     IntegralSpanCoeffBound (rename e.symm '' S) (fun l => rename e.symm (y (e l))) := by

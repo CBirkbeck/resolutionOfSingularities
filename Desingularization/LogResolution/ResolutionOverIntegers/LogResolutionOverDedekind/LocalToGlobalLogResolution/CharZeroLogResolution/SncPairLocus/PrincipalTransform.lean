@@ -38,7 +38,7 @@ theorem mem_support_iff_stalkIdeal_ne_top {X : Scheme.{u}} (I : X.IdealSheafData
 
 theorem isPrincipalTransform_comap_of_center_top {X' X : Scheme.{u}} (f : X' ⟶ X) (H : X.IdealSheafData) : IsPrincipalTransform f ⊤ H (H.comap f) := by
   intro x'
-  rw [if_pos (by rw [stalkIdeal_top]; exact le_top), Scheme.IdealSheafData.comap_top, stalkIdeal_top, Ideal.top_mul]
+  rw [ite_eq_left (by rw [stalkIdeal_top]; exact le_top), Scheme.IdealSheafData.comap_top, stalkIdeal_top, Ideal.top_mul]
 
 theorem isPrincipalTransform_top {X' X : Scheme.{u}} (f : X' ⟶ X) (C : X.IdealSheafData) : IsPrincipalTransform f C ⊤ ⊤ := by
   intro x'
@@ -51,7 +51,7 @@ theorem isPrincipalTransform_top {X' X : Scheme.{u}} (f : X' ⟶ X) (C : X.Ideal
 theorem isPrincipalTransform_of_comap_mul_eq {X' X : Scheme.{u}} (f : X' ⟶ X) (C J : X.IdealSheafData) (J' : X'.IdealSheafData)
     (h : C.comap f * J' = J.comap f) (hle : J ≤ C) : IsPrincipalTransform f C J J' := by
   intro x'
-  rw [if_pos (stalkIdeal_mono hle _), ← stalkIdeal_mul, h]
+  rw [ite_eq_left (stalkIdeal_mono hle _), ← stalkIdeal_mul, h]
 
 theorem mem_support_of_isPrincipalTransform {X' X : Scheme.{u}} {f : X' ⟶ X} {C H : X.IdealSheafData} {H' : X'.IdealSheafData} (h : IsPrincipalTransform f C H H')
     (x' : X') (hx : x' ∈ H'.support) : f.base x' ∈ H.support := by
@@ -189,7 +189,7 @@ theorem nonzeroOnComponents_of_interior_support_eq_empty {X : Scheme.{u}} [IsNoe
     rw [hWdef, Set.sUnion_eq_biUnion, isOpen_compl_iff]
     exact hfin.sdiff.isClosed_biUnion fun W hW => isClosed_of_mem_irreducibleComponents W hW.1
   have hWne : W.Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro h
     rw [h, closure_empty] at hcl
     exact hT.1.1.ne_empty hcl.symm

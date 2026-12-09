@@ -72,6 +72,7 @@ noncomputable def padLetter {e : ℕ} (i₀ : Fin e) (A : ParametrizedPointMap k
       rw [e1]
       exact hact P ![s i₀] hP (fun i => by fin_cases i; simpa using hs i₀)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem padLetter_act {e : ℕ} (i₀ : Fin e) (A : ParametrizedPointMap k v Ω 1) (P : L →ₐ[k] Ω) (s : Fin e → Ω) :
     (padLetter i₀ A).act P s = A.act P ![s i₀] := rfl
 

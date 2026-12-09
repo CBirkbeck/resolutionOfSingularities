@@ -49,6 +49,7 @@ lemma sum_monomialEval_mul_pow_succ_eq (u : Fin j → E) (N : ℕ) (c : (Fin j �
   rw [monomialEval_digitEquiv, mul_pow, ← pow_mul, ← pow_succ]
   ring
 
+omit [CharP E p] in
 lemma eq_zero_of_sum_monomialEval_mul_pow_eq_zero {u : Fin j → E} (hu : IsOrthonormalPBasis p u) (a : (Fin j → Fin p) → E)
     (h0 : ∑ I, monomialEval u I * a I ^ p = 0) : a = 0 := by
   funext J
@@ -58,12 +59,14 @@ lemma eq_zero_of_sum_monomialEval_mul_pow_eq_zero {u : Fin j → E} (hu : IsOrth
   have : ‖a J‖ ^ p = 0 := le_antisymm h (by positivity)
   exact norm_eq_zero.mp (pow_eq_zero_iff (Fact.out : p.Prime).ne_zero |>.mp this)
 
+omit [Fact (Nat.Prime p)] [CharP E p] in
 lemma monomialEval_eq_one_of_pow_zero (u : Fin j → E) (K : Fin j → Fin (p ^ 0)) : monomialEval u K = 1 := by
   unfold monomialEval
   refine Finset.prod_eq_one fun m _ => ?_
   have : (K m : ℕ) = 0 := by have := (K m).2; simp at this; omega
   rw [this, pow_zero]
 
+omit [Fact (Nat.Prime p)] [CharP E p] in
 lemma sum_monomialEval_mul_pow_zero_eq (u : Fin j → E) (c : (Fin j → Fin (p ^ 0)) → E) (K0 : Fin j → Fin (p ^ 0)) :
     ∑ K, monomialEval u K * c K ^ p ^ 0 = c K0 := by
   have hall : ∀ K K' : Fin j → Fin (p ^ 0), K = K' := by

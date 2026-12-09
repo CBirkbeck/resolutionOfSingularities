@@ -32,7 +32,7 @@ lemma fiberCoeff_extendVars_mul (hj : j ≤ n) (f : Desingularization.Nonarchime
     have hx : coeff x (extendVars hj f) ≠ 0 := left_ne_zero_of_mul hne
     rw [coeff_extendVars] at hx
     have hR : SupportInBase j x := by
-      by_contra h; rw [if_neg h] at hx; exact hx rfl
+      by_contra h; rw [ite_eq_right h] at hx; exact hx rfl
     have hx0 : ∀ m : Fin n, j ≤ (m : ℕ) → x m = 0 := fun m hm => by
       by_contra h
       have := hR m (Finsupp.mem_support_iff.2 h)
@@ -43,21 +43,21 @@ lemma fiberCoeff_extendVars_mul (hj : j ≤ n) (f : Desingularization.Nonarchime
       rw [Finsupp.add_apply, Finsupp.add_apply, mapDomain_castLE_apply, mapDomain_subtypeVal_apply] at e
       rw [Finsupp.add_apply, mapDomain_castLE_apply, mapDomain_subtypeVal_apply]
       by_cases hm : (m : ℕ) < j
-      · rw [dif_pos hm, dif_neg (by omega), add_zero, restrictBase_apply]; rfl
-      · rw [dif_neg hm, dif_pos (by omega), zero_add]
-        rw [dif_neg hm, dif_pos (by omega), zero_add, hx0 m (by omega), zero_add] at e
+      · rw [dite_eq_left hm, dite_eq_right (by omega), add_zero, restrictBase_apply]; rfl
+      · rw [dite_eq_right hm, dite_eq_left (by omega), zero_add]
+        rw [dite_eq_right hm, dite_eq_left (by omega), zero_add, hx0 m (by omega), zero_add] at e
         exact e.symm
     have hJ : restrictBase hj x + restrictBase hj y = J := by
       ext m
       have e := DFunLike.congr_fun hxy (Fin.castLE hj m)
       rw [Finsupp.add_apply, Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (castLE_injective hj), mapDomain_subtypeVal_apply,
-        dif_neg (by simp)] at e
+        dite_eq_right (by simp)] at e
       rw [Finsupp.add_apply, restrictBase_apply, restrictBase_apply, e, add_zero]
     refine ⟨(restrictBase hj x, restrictBase hj y), ?_, ?_, ?_⟩
     · rw [Finset.HasAntidiagonal.mem_antidiagonal]; exact hJ
     · simp only
       rw [coeff_fiberCoeff, hy]
-      rw [coeff_extendVars, if_pos hR] at hne
+      rw [coeff_extendVars, ite_eq_left hR] at hne
       exact hne
     · simp only [Prod.mk.injEq]
       exact ⟨mapDomain_restrictBase hj hR, hy⟩

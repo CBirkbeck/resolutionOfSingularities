@@ -45,19 +45,20 @@ theorem toFinOne_mem_polynomialSubalgebra_adjoin (S₀ : Subalgebra k K) :
     rw [Algebra.adjoin_le_iff]
     rintro _ (⟨f, hf, rfl⟩ | ⟨b', rfl⟩)
     · change toFinOne τ' (i f) ∈ polynomialSubalgebra S' (Fin 1)
-      rw [toFinOne_map_eq_C hi hv]
+      rw [toFinOne_map_eq_C hi]
       exact C_mem_polynomialSubalgebra (Algebra.subset_adjoin (Or.inl ⟨f, hf, rfl⟩))
     · change toFinOne τ' (v b') ∈ polynomialSubalgebra S' (Fin 1)
       have hvS : v b' ∈ S' := Algebra.subset_adjoin (Or.inr ⟨b', rfl⟩)
-      rw [toFinOne_var hi hv]
+      rw [toFinOne_var hv]
       split_ifs
       · exact Subalgebra.mul_mem _ (C_mem_polynomialSubalgebra hvS)
           (Subalgebra.add_mem _ (Subalgebra.one_mem _) (X_mem_polynomialSubalgebra _ _))
       · exact C_mem_polynomialSubalgebra hvS
   exact fun f hf => key hf
 
+omit hi in
 theorem toFinOne_var_mem_polynomialSubalgebra_top (b' : Fin s) : toFinOne τ' (v b') ∈ polynomialSubalgebra (⊤ : Subalgebra k K') (Fin 1) := by
-  rw [toFinOne_var hi hv]
+  rw [toFinOne_var hv]
   split_ifs
   · exact Subalgebra.mul_mem _ (C_mem_polynomialSubalgebra trivial)
       (Subalgebra.add_mem _ (Subalgebra.one_mem _) (X_mem_polynomialSubalgebra _ _))
@@ -73,7 +74,7 @@ theorem mem_boundedAlgebraicSeries_of_isBoundedOnPolydisc {η' : Desingularizati
   refine ⟨hb, Polynomial.C b * Polynomial.X - Polynomial.C a, fun h => ?_, fun n => ?_, ?_⟩
   · have h1 := congrArg (fun G => Polynomial.coeff G 1) h
     simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X_one, mul_one,
-      Polynomial.coeff_C, one_ne_zero, if_false, sub_zero, Polynomial.coeff_zero] at h1
+      Polynomial.coeff_C, one_ne_zero, ite_false, sub_zero, Polynomial.coeff_zero] at h1
     exact hb0 h1
   · rw [Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X, Polynomial.coeff_C]
     refine Subalgebra.sub_mem _ (Subalgebra.mul_mem _ hb' ?_) ?_

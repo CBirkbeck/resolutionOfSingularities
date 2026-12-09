@@ -41,7 +41,7 @@ theorem nonempty_gradedRing_away {B T : Type u} [CommRing B] [CommRing T] (𝒜 
     (hi : ∀ b, j b = 0 → ∃ k : ℕ, h ^ k * b = 0) (P : (Fin J → ℤ) → AddSubgroup T)
     (hP : ∀ l z, z ∈ P l ↔ ∃ (b : B) (k : ℕ), b ∈ 𝒜 (l + k • d) ∧ z = j b * v ^ k) : Nonempty (GradedRing P) := by
   classical
-  letI : Algebra B T := j.toAlgebra
+  let : Algebra B T := j.toAlgebra
   have hu : IsUnit (j h) := IsUnit.of_mul_eq_one _ hv
   have h1 : ∀ n : ℕ, j h ^ n * v ^ n = 1 := fun n => by rw [← mul_pow, hv, one_pow]
   have : IsLocalization.Away h T := IsLocalization.Away.mk h hu
@@ -86,7 +86,7 @@ theorem nonempty_gradedRing_away {B T : Type u} [CommRing B] [CommRing T] (𝒜 
     (fun m b n hb l k => by
       rw [HomogeneousChartData.coeff_of_mem_weightPiece (hm m b n hb) l]
       by_cases h : m = l
-      · rw [if_pos h, HomogeneousChartData.coeff_of_mem_weightPiece (hm m b n hb) k, h]; simp only [eq_comm]
+      · rw [ite_eq_left h, HomogeneousChartData.coeff_of_mem_weightPiece (hm m b n hb) k, h]; simp only [eq_comm]
       · simp [h])
   have himg : ∀ z l, (ρ z).coeff l ∈ P l := ind (fun z => ∀ l, (ρ z).coeff l ∈ P l) (fun l => by simp)
     (fun x y hx hy l => by rw [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; exact add_mem (hx l) (hy l))
@@ -101,7 +101,7 @@ theorem nonempty_gradedRing_away {B T : Type u} [CommRing B] [CommRing T] (𝒜 
     · obtain ⟨b, k, hb, rfl⟩ := (hP l z).1 hz
       exact hm l b k hb
     · have := himg z l
-      rwa [HomogeneousChartData.coeff_of_mem_weightPiece hz l, if_pos rfl] at this
+      rwa [HomogeneousChartData.coeff_of_mem_weightPiece hz l, ite_eq_left rfl] at this
   rw [heq]
   exact ⟨HomogeneousChartData.gradedRingOfCoaction hε hco⟩
 

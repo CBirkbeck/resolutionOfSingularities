@@ -19,11 +19,11 @@ theorem taylorExpansionPreservesTower_of_prime {p : ℕ} [Fact p.Prime] : Taylor
         rw [coeff_zero_eq_constantCoeff_apply, ArtinSchreierTaylor.constantCoeff_taylorSubConst])
     rw [this, map_zero]
   · have hm := hwm m I
-    rw [ArtinSchreierTaylor.coeff_taylorSubConst, if_neg hI, sub_zero] at hm
+    rw [ArtinSchreierTaylor.coeff_taylorSubConst, ite_eq_right hI, sub_zero] at hm
     rw [hw' m I ⟨hasseDeriv I (w m), hm⟩ hI rfl, ArtinSchreierTaylor.coeff_mapEvaluation O ξ (hwm m I)]
     congr 1
     apply Subtype.ext
     show hasseDeriv I (w m) = coeff I (ArtinSchreierTaylor.taylorSubConst w m)
-    rw [ArtinSchreierTaylor.coeff_taylorSubConst, if_neg hI, sub_zero]
+    rw [ArtinSchreierTaylor.coeff_taylorSubConst, ite_eq_right hI, sub_zero]
 
 end Desingularization.SemistableReduction.AffinoidFrames

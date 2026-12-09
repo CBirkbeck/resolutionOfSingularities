@@ -28,6 +28,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {Vp : PerfectCompleteValuation p O} {j : ℕ} (F : EquivariantBoundaryVariety Λ K j) {mt : ℕ} {tb : Fin mt → Λ}
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.BoundaryGenerator.generator_mem_boundaryMonoid_of_pull_eq_spanIn (hCy : UntiltFieldIsValued Vp) {V : PointSpace Λ K} (hVX : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver V F.X) (hopen : ∀ R ∈ V, ∃ Ch : Subalgebra Λ K, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart Ch ∧ R ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spec Ch ∧ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spec Ch ⊆ V)
     {J : IdealSheaf Λ K} (hJ : IsCoherentIdeal V J) (hcos : IsCosupportedIn V J (frameBoundaryIdeal F))
     {x R0 : Subalgebra Λ K} (hR0 : R0 ∈ V) (hd : Dominates x R0) {P : UntiltPoint Vp Λ K tb} (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P x) {h : K}

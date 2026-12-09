@@ -26,10 +26,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   unfold UntiltPoint.seminorm
   by_cases h : f ∈ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.RestrictedUntiltPoint.restrictUntiltPoint (K := K) P').R
   · have h' : algebraMap K K' f ∈ P'.R := mem_comapBase.1 h
-    rw [dif_pos h, dif_pos h']
+    rw [dite_eq_left h, dite_eq_left h']
     rfl
   · have h' : algebraMap K K' f ∉ P'.R := fun h2 => h (mem_comapBase.2 h2)
-    rw [dif_neg h, dif_neg h']
+    rw [dite_eq_right h, dite_eq_right h']
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.RestrictedUntiltPoint.restrictUntiltPoint_over {P' : UntiltPoint V k K' t} {w' : LocalSeminorm k K'} {w : LocalSeminorm k K} (hP : P'.LiesOver w') (hw : w'.RestrictsTo w) :
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.RestrictedUntiltPoint.restrictUntiltPoint (K := K) P').LiesOver w := by

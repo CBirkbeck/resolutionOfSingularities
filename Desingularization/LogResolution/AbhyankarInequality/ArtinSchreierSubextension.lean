@@ -13,16 +13,16 @@ theorem containsArtinSchreierExtension_of_isTrivialOn {k : Type u} [Field k] [De
     (hw : IsTrivialOn k Ω w) : LocalMonomialization.ContainsArtinSchreierExtension k Ω w p := by
   intro E L hG hEL hsep hne hdiv hres
   have hp := hpf.out
-  obtain ⟨a, haL, haE⟩ := SetLike.exists_of_lt (lt_of_le_of_ne hEL hne)
+  obtain ⟨a, haL, haE⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hEL hne)
   have has : IsSeparable E a := hsep a haL
   have hai : IsIntegral E a := has.isIntegral
   set f := minpoly E a with hf
   obtain ⟨M, hM⟩ : ∃ M : IntermediateField E Ω, M = IntermediateField.adjoin E (f.rootSet Ω) :=
     ⟨_, rfl⟩
-  haveI hspl : IsSplittingField E M f := by
+  have hspl : IsSplittingField E M f := by
     rw [hM]; exact IntermediateField.adjoin_rootSet_isSplittingField (IsAlgClosed.splits _)
-  haveI : FiniteDimensional E M := IsSplittingField.finiteDimensional M f
-  haveI : IsGalois E M := IsGalois.of_separable_splitting_field (p := f) has
+  have : FiniteDimensional E M := IsSplittingField.finiteDimensional M f
+  have : IsGalois E M := IsGalois.of_separable_splitting_field (p := f) has
   have haM : a ∈ M := hM ▸ IntermediateField.subset_adjoin _ _
     ((mem_rootSet_of_injective (algebraMap E Ω).injective (minpoly.ne_zero hai)).mpr (minpoly.aeval E a))
   set a' : M := ⟨a, haM⟩ with ha'
@@ -50,14 +50,14 @@ theorem containsArtinSchreierExtension_of_isTrivialOn {k : Type u} [Field k] [De
     have := hle hmap
     rwa [IntermediateField.mem_extendScalars] at this
   obtain ⟨N, hNc, hHN⟩ := (eq_top_or_exists_le_coatom H).resolve_left hHtop
-  haveI hNn : N.Normal := Subgroup.NormalizerCondition.normal_of_coatom N (Group.normalizerCondition_of_isNilpotent (h := hPG.isNilpotent)) hNc
+  have hNn : N.Normal := Subgroup.NormalizerCondition.normal_of_coatom N (Group.normalizerCondition_of_isNilpotent (h := hPG.isNilpotent)) hNc
   set F₀ : IntermediateField E M := IntermediateField.fixedField N with hF₀
   have hker : (AlgEquiv.restrictNormalHom F₀ : (M ≃ₐ[E] M) →* _).ker = N := by
     rw [IntermediateField.restrictNormalHom_ker, IntermediateField.fixingSubgroup_fixedField]
   obtain ⟨τ, hτo, hτall⟩ := exists_generator_of_surjective_of_ker_isCoatom hPG (AlgEquiv.restrictNormalHom F₀)
     (AlgEquiv.restrictNormalHom_surjective M) N hNc hker
-  haveI : CharP E p := charP_of_injective_algebraMap (algebraMap k E).injective p
-  haveI : CharP F₀ p := charP_of_injective_algebraMap (algebraMap E F₀).injective p
+  have : CharP E p := charP_of_injective_algebraMap (algebraMap k E).injective p
+  have : CharP F₀ p := charP_of_injective_algebraMap (algebraMap E F₀).injective p
   obtain ⟨θ, hθ⟩ := Algebra.trace_surjective E F₀ 1
   have hsum1 : ∑ n ∈ Finset.range p, (τ ^ n) θ = 1 := by
     have h := trace_eq_sum_automorphisms (K := E) (L := F₀) θ

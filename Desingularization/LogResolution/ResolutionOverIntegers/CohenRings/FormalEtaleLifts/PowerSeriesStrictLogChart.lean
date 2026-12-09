@@ -20,6 +20,7 @@ theorem mem_span_p_pow_iff (n : ℕ) (f : PowerSeries ℤ_[p]) :
   rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton, natCast_eq_C, ← map_pow, C_dvd_iff_forall_dvd_coeff]
   simp
 
+omit hp in
 theorem isPBasis_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B) {d : ℕ} (t : Fin d → A)
     (t' : Fin d → B) (ht : ∀ i, e (t i) = t' i) (h : NilpotentLifting.IsPBasis p t') : NilpotentLifting.IsPBasis p t := by
   have hm : ∀ α : Fin d → Fin p, e (NilpotentLifting.monomial t α) = NilpotentLifting.monomial t' α := by

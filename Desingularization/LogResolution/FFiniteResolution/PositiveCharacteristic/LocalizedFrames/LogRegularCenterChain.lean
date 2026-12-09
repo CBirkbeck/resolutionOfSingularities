@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 namespace InductionStepData
 variable {A : LocalizedFrame k} {t W : IdealSheaf k A.K} (D : InductionStepData A t W)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isLogRegular_center_chain (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (ht : A.IsStable t) (hW : A.IsStable W) {u : D.B.Point}
     (hu : u ∈ D.B.F.tube D.B.space) {z : A.Point} (hz : IsRestriction D.i u z) (hrho : A.HasBallRadius t W z) (hsee : A.IsDominatedAt t A.oneIdeal z) :
     ∃ ys y' x3, IsCenterOnBlowup D.B.F D.s u ys ∧ IsLogRegular D.B.boundaryIdeal ys ∧ IsCenterOnBlowup D.B.F D.s' u y' ∧ IsLogRegular D.B.boundaryIdeal y' ∧ Dominates y' ys ∧

@@ -10,6 +10,7 @@ open MvPolynomial
 variable {E : Type*} [NormedField E] [IsUltrametricDist E] {p : ℕ} [Fact p.Prime] [CharP E p]
 variable {K' : Subfield E} {j m : ℕ} {u : Fin j → K'} {w : Fin m → E}
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma norm_digitMonomial_le_one (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) {a : ℕ} (D : Fin a → Fin j → Fin p) :
     ‖digitMonomial u D‖ ≤ 1 := by
   rw [digitMonomial, norm_prod]
@@ -20,6 +21,7 @@ lemma norm_digitMonomial_le_one (hu : Desingularization.NonarchimedeanAnalysis.I
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (norm_pBasis_le_one hu i)
 
+omit [IsUltrametricDist E] [Fact (Nat.Prime p)] [CharP E p] in
 lemma norm_powerProduct_le_one (hw : ∀ i, ‖w i‖ ≤ 1) {a : ℕ} (J : Fin m → Fin (p ^ a)) : ‖powerProduct w J‖ ≤ 1 := by
   rw [powerProduct, norm_prod]
   refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_
@@ -56,8 +58,7 @@ theorem stabilityOverMaximal_of_existsDenseOrthonormalFamily {p : ℕ} [Fact p.P
     intro k
     have h1 : ‖g k‖ ^ q ≤ 1 ^ q := by
       rw [← norm_pow, mul_pow, hρβ, hg0, one_pow, norm_mul, norm_mul]
-      exact mul_le_one₀ (hBD.1 _).2 (by positivity)
-        (mul_le_one₀ (norm_digitMonomial_le_one hu _) (norm_nonneg _) (norm_powerProduct_le_one hw.1 _))
+      exact (mul_le_of_le_one_left (by positivity) (hBD.1 _).2).trans ((mul_le_of_le_one_left (norm_nonneg _) (norm_digitMonomial_le_one hu _)).trans (norm_powerProduct_le_one hw.1 _))
     exact (pow_le_pow_iff_left₀ (norm_nonneg _) zero_le_one hq.ne').1 h1
   have hsum : ∀ c : Fin N → E, ∑ k, c k * g k = ∑ x : ι, c (eq x) * (ρβ x.1 * g0 x.2) := by
     intro c

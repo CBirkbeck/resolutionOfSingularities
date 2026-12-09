@@ -12,8 +12,8 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X}
 
-theorem eq_on_firstChart_of_eq_on_affineModel (Z : LaterGaussExtension Y) (P₁ : productChartRing X.C₁ a →ₐ[k] Ω) (hP₁le : ∀ f, ‖P₁ f‖ ≤ 1)
-    (Λ : X.C₂.R →ₐ[k] Ω) (hΛle : ∀ f, ‖Λ f‖ ≤ 1)
+theorem eq_on_firstChart_of_eq_on_affineModel (Z : LaterGaussExtension Y) (P₁ : productChartRing X.C₁ a →ₐ[k] Ω) (_ : ∀ f, ‖P₁ f‖ ≤ 1)
+    (Λ : X.C₂.R →ₐ[k] Ω) (_ : ∀ f, ‖Λ f‖ ≤ 1)
     (hA : ∀ (f₀ : productChartRing X.C₁ a) (_ : (f₀ : Ω) ∈ Z.A₁) (hR : (f₀ : Ω) ∈ X.C₂.R), P₁ f₀ = Λ ⟨f₀, hR⟩)
     (f : productChartRing X.C₁ a) (hf : (f : Ω) ∈ X.C₁.R) : P₁ f = Λ ⟨f, (X.h₂ true).le.1.1 hf⟩ := by
   have hC : ∀ x : Ω, x ∈ X.C₁.R ↔ x ∈ localizationSetAtCenter (normValuation Ω) Z.A₁ := fun x => by

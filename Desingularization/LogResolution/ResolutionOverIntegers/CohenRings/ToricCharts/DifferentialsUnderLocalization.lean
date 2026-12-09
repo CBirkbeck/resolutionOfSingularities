@@ -82,7 +82,7 @@ theorem isLocalRing_quotient : IsLocalRing (R ⧸ I) := by
   exact IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
 
 theorem isLocalHom_quotient_mk : IsLocalHom (Ideal.Quotient.mk I) :=
-  isLocalHom_of_le_jacobson_bot I (by rw [jacobson_eq_maximalIdeal ⊥ bot_ne_top]; exact hI)
+  isLocalHom_of_le_jacobson (I := I) (by rw [← Ideal.jacobson_bot, jacobson_eq_maximalIdeal ⊥ bot_ne_top]; exact hI)
 
 end
 

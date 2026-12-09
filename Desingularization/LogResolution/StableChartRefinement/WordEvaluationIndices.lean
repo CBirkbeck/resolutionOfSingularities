@@ -15,11 +15,11 @@ theorem sum_intCast_mul_eq_comp {M : ℕ} (f : Fin e → Fin M) (z : Fin M → �
 
 theorem evalWord_lhs_addIndex : evalWord m (nearWordsLeft n nA e (thetaPairIndex n nA)) (Fin.append (Fin.append s c) z') Q =
     m (thetaLetterIndex n nA true) c (m (thetaLetterIndex n nA true) s Q) := by
-  simp [nearWordsLeft, thetaPairIndex, evalWord, nearPairForm, secondParamForm, sum_intCast_mul_eq_comp, Fin.append_left, Fin.append_right, append_addNat]
+  simp [nearWordsLeft, thetaPairIndex, evalWord, nearPairForm, secondParamForm, sum_intCast_mul_eq_comp, Fin.append_left, append_addNat]
 
 theorem evalWord_rhs_addIndex : evalWord m (nearWordsRight n nA e (thetaPairIndex n nA)) (Fin.append (Fin.append s c) z') Q =
     m (thetaLetterIndex n nA true) (s + c) Q := by
-  simp [nearWordsRight, thetaPairIndex, evalWord, nearPairForm, secondParamForm, paramForm, Finset.sum_add_distrib, add_mul, Fin.append_left, Fin.append_right, append_addNat]
+  simp [nearWordsRight, thetaPairIndex, evalWord, nearPairForm, secondParamForm, paramForm, Finset.sum_add_distrib, add_mul, Fin.append_left, append_addNat]
   rfl
 
 theorem evalWord_lhs_familyPairIndex (t : Fin n) : evalWord m (nearWordsLeft n nA e (familyPairIndex n nA t)) (Fin.append (Fin.append s c) z') Q =

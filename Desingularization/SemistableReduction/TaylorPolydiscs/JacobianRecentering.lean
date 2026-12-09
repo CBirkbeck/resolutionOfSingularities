@@ -27,13 +27,14 @@ lemma constantCoeff_comp (τ : Fin j → Desingularization.NonarchimedeanAnalysi
 
 lemma partialDeriv_C (b : Fin j) (c : P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   ext K
-  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, if_neg, mul_zero, map_zero]
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, ite_eq_right, mul_zero, map_zero]
   intro h
   have := congrArg (fun F : Fin j →₀ ℕ => F b) h
   simp at this
 
 variable [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma jacobian_recenter (e : Fin j → P) : Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst e) = 1 := by
   have h1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X (j := j) (P := P)
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian at h1 ⊢
@@ -42,6 +43,7 @@ lemma jacobian_recenter (e : Fin j → P) : Desingularization.NonarchimedeanAnal
     simp only [Matrix.of_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_add, partialDeriv_C, zero_add]
   rw [h, h1]
 
+omit [IsUltrametricDist P] in
 lemma exists_uniform_bound_lt {y : Fin j → P} {c : ℝ} (hc : 0 < c) (hy : ∀ m, ‖y m‖ < c) :
     ∃ δ : ℝ, 0 ≤ δ ∧ δ < c ∧ ∀ m, ‖y m‖ ≤ δ := by
   rcases isEmpty_or_nonempty (Fin j) with h | h
@@ -63,7 +65,7 @@ lemma evalAt_ne_zero_of_norm_lt_constantCoeff (f : Desingularization.Nonarchimed
       · subst hJ
         rw [map_sub, coeff_zero_eq_constantCoeff_apply, coeff_zero_C, hc, sub_self, norm_zero]
         exact hB
-      · rw [map_sub, coeff_C, if_neg hJ, sub_zero]; exact hf J
+      · rw [map_sub, coeff_C, ite_eq_right hJ, sub_zero]; exact hf J
     · have hJ0 : J = 0 := by
         have : J.degree = 0 := by omega
         exact (Finsupp.degree_eq_zero_iff J).1 this

@@ -15,6 +15,7 @@ noncomputable def residueFieldToQuotient (I : Ideal A) (hI : ∀ c ∈ maximalId
   Ideal.Quotient.lift (maximalIdeal Λ) ((Ideal.Quotient.mk I).comp (algebraMap Λ A)) (fun c hc => by
     rw [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem]; exact hI c hc)
 
+omit [Algebra.FiniteType Λ A] in
 theorem residueFieldToQuotient_comp_residue (I : Ideal A) (hI : ∀ c ∈ maximalIdeal Λ, algebraMap Λ A c ∈ I) :
     (residueFieldToQuotient I hI).comp (residue Λ) = (Ideal.Quotient.mk I).comp (algebraMap Λ A) := by
   ext c; rfl
@@ -28,15 +29,15 @@ theorem residueFieldToQuotient_finiteType (I : Ideal A) (hI : ∀ c ∈ maximalI
 
 theorem exists_isMaximal_le_not_mem (q : Ideal A) [hq : q.IsPrime] (hmq : ∀ c ∈ maximalIdeal Λ, algebraMap Λ A c ∈ q) (F0 : A)
     (hF0 : F0 ∉ q) : ∃ m : Ideal A, m.IsMaximal ∧ q ≤ m ∧ F0 ∉ m := by
-  haveI : IsJacobsonRing (A ⧸ q) := (residueFieldToQuotient_finiteType q hmq).isJacobsonRing
+  have : IsJacobsonRing (A ⧸ q) := (residueFieldToQuotient_finiteType q hmq).isJacobsonRing
   have hrad : (⊥ : Ideal (A ⧸ q)).IsRadical := by
-    haveI : IsDomain (A ⧸ q) := Ideal.Quotient.isDomain q
+    have : IsDomain (A ⧸ q) := Ideal.Quotient.isDomain q
     exact Ideal.isPrime_bot.isRadical
   have hj := IsJacobsonRing.out ‹_› hrad
   have hF : Ideal.Quotient.mk q F0 ∉ (⊥ : Ideal (A ⧸ q)).jacobson := by
     rw [hj, Ideal.mem_bot, Ideal.Quotient.eq_zero_iff_mem]; exact hF0
   rw [Ideal.jacobson, Ideal.mem_sInf] at hF
-  push_neg at hF
+  push Not at hF
   obtain ⟨M, ⟨-, hM⟩, hFinsetMem⟩ := hF
   refine ⟨M.comap (Ideal.Quotient.mk q), Ideal.comap_isMaximal_of_surjective _ Ideal.Quotient.mk_surjective,
     fun a ha => ?_, hFinsetMem⟩
@@ -44,7 +45,7 @@ theorem exists_isMaximal_le_not_mem (q : Ideal A) [hq : q.IsPrime] (hmq : ∀ c 
 
 theorem exists_monic_aeval_mem_of_isMaximal (m : Ideal A) [hm : m.IsMaximal] (hmΛ : ∀ c ∈ maximalIdeal Λ, algebraMap Λ A c ∈ m) (a : A) :
     ∃ P : Λ[X], P.Monic ∧ aeval a P ∈ m := by
-  letI : Field (A ⧸ m) := Ideal.Quotient.field m
+  let : Field (A ⧸ m) := Ideal.Quotient.field m
   have hfin : (residueFieldToQuotient m hmΛ).Finite :=
     (RingHom.finite_iff_finiteType_of_isJacobsonRing (f := residueFieldToQuotient m hmΛ)).2 (residueFieldToQuotient_finiteType m hmΛ)
   have hint : ((residueFieldToQuotient m hmΛ).comp (residue Λ)).IsIntegral :=
@@ -58,6 +59,7 @@ end
 section
 variable {Λ K : Type u} [CommRing Λ] [IsLocalRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [IsLocalRing Λ] in
 theorem aeval_eq_pow_add_sum_of_monic {R : Type*} [CommRing R] [Algebra Λ R] (P : Λ[X]) (hP : P.Monic) (a : R) :
     aeval a P = a ^ P.natDegree + ∑ i ∈ Finset.range P.natDegree, algebraMap Λ R (P.coeff i) * a ^ i := by
   conv_lhs => rw [hP.as_sum]
@@ -76,7 +78,7 @@ theorem isIntegralResidueField_localizationAt (hb : ChartAxioms Λ) {A1 : Subalg
   intro a ha
   obtain ⟨b, hbA, s, hsA, hsu, rfl⟩ := hlo.2 a ha
   have hsm : (⟨s, hsA⟩ : A1) ∉ m := (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_localizationAt_iff hm.isPrime ⟨s, hsA⟩).1 hsu
-  letI : Field (A1 ⧸ m) := Ideal.Quotient.field m
+  let : Field (A1 ⧸ m) := Ideal.Quotient.field m
   have hs0 : Ideal.Quotient.mk m ⟨s, hsA⟩ ≠ 0 := by rwa [Ne, Ideal.Quotient.eq_zero_iff_mem]
   obtain ⟨c, hc⟩ := Ideal.Quotient.mk_surjective (Ideal.Quotient.mk m ⟨b, hbA⟩ * (Ideal.Quotient.mk m ⟨s, hsA⟩)⁻¹)
   have hcs : c * ⟨s, hsA⟩ - ⟨b, hbA⟩ ∈ m := by

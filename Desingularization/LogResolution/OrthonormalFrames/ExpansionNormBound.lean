@@ -139,14 +139,14 @@ theorem norm_le_supNorm_sum_smul_expansion (hT : OrthonormalTaylorExpansion.{u})
     calc ‖∑ b, y b * G b I‖ =
           ‖coeff (Finsupp.mapDomain e.symm I) (∑ b, y b • ∑ l, (A b l : E.Q) • Ψ₀ (h l))‖ := by
           congr 1
-          simp only [G, map_sum, coeff_smul, hcoef, hmd, hfib, smul_eq_mul]
+          simp only [G, map_sum, coeff_smul, hcoef, hmd, hfib]
       _ ≤ _ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hFΨb _
   have hBC' : ∀ b b', ∑ i, (B b i : E.Q) * (zv i b' : E.Q) = if b' = b then 1 else 0 := by
     intro b b'
     have h1 := congrArg (fun x : L.Kj => (x : E.Q)) (hBC b b')
     by_cases hbb : b' = b
-    · simp only [hbb, if_true] at h1 ⊢; push_cast at h1; exact h1
-    · simp only [hbb, if_false] at h1 ⊢; push_cast at h1; exact h1
+    · simp only [hbb, ite_true] at h1 ⊢; push_cast at h1; exact h1
+    · simp only [hbb, ite_false] at h1 ⊢; push_cast at h1; exact h1
   let cc : Fin r → E.Q := fun i => ∑ b, y b * (B b i : E.Q)
   have hδ : ∀ b', ∑ i, cc i * (zv i b' : E.Q) = y b' := by
     intro b'

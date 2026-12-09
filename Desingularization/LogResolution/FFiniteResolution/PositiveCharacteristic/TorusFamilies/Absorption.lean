@@ -145,6 +145,7 @@ def wordVarsEquiv : (l : List (LocalPresentation k K)) → (l' : List (LocalPres
 
 variable (i : K →ₐ[k] K') {ι : Type} [Fintype ι] (v : ι → K')
 
+omit [Fintype ι] in
 theorem wordExpansion_map_eq_rename_mapCoeffs {l : List (LocalPresentation k K)} {l' : List (LocalPresentation k K')} (hl : List.Forall₂ (InducesFixingVariables i v) l l') (x : K) :
     (wordExpansion l').τ (i x) = rename (wordVarsEquiv l l' (hl.imp fun _ _ h => numVars_eq_of_inducesFixingVariables h)).toEmbedding (mapCoeffs i ((wordExpansion l).τ x)) := by
   induction hl generalizing x with
@@ -162,6 +163,7 @@ theorem wordExpansion_map_eq_rename_mapCoeffs {l : List (LocalPresentation k K)}
     funext s
     cases s <;> rfl
 
+omit [Fintype ι] in
 theorem wordExpansion_cubeVariable_eq_C {l : List (LocalPresentation k K)} {l' : List (LocalPresentation k K')} (hl : List.Forall₂ (InducesFixingVariables i v) l l') (a : ι) :
     (wordExpansion l').τ (v a) = C (v a) := by
   induction hl with
@@ -202,6 +204,7 @@ def substitutionExtend {n n' : ℕ} (hN : n = j) (hN' : n' = j') {W W' Q : Type}
   Sum.elim (fun b => Sum.elim (fun m => φE (Sum.inl (Fin.cast hN.symm m))) sp (cubeTorusVarEquiv σ hN' b))
     (fun s => φE (Sum.inr (E₂.symm s)))
 
+omit [Fintype ι] in
 theorem substitutionExtend_sumMap {n n' : ℕ} (hN : n = j) (hN' : n' = j') {W W' Q : Type} {L : Type u} [Field L] (E₂ : W ≃ W')
     (φE : Fin n ⊕ W → MvPowerSeries Q L) (sp : ι → MvPowerSeries Q L) (w : Fin n ⊕ W) :
     substitutionExtend σ hN hN' E₂ φE sp ((baseVarEmbedding σ hN hN').sumMap E₂.toEmbedding w) = φE w := by
@@ -215,12 +218,14 @@ theorem substitutionExtend_sumMap {n n' : ℕ} (hN : n = j) (hN' : n' = j') {W W
     show φE (Sum.inr (E₂.symm (E₂ s))) = _
     rw [Equiv.symm_apply_apply]
 
+omit [Fintype ι] in
 theorem substitutionExtend_inl_symm_inr {n n' : ℕ} (hN : n = j) (hN' : n' = j') {W W' Q : Type} {L : Type u} [Field L] (E₂ : W ≃ W')
     (φE : Fin n ⊕ W → MvPowerSeries Q L) (sp : ι → MvPowerSeries Q L) (a : ι) :
     substitutionExtend σ hN hN' E₂ φE sp (Sum.inl ((cubeTorusVarEquiv σ hN').symm (Sum.inr a))) = sp a := by
   show Sum.elim _ sp (cubeTorusVarEquiv σ hN' ((cubeTorusVarEquiv σ hN').symm (Sum.inr a))) = _
   rw [Equiv.apply_symm_apply]; rfl
 
+omit [Fintype ι] in
 theorem forall_substitutionExtend_of_forall {n n' : ℕ} (hN : n = j) (hN' : n' = j') {W W' Q : Type} {L : Type u} [Field L] (E₂ : W ≃ W')
     (φE : Fin n ⊕ W → MvPowerSeries Q L) (sp : ι → MvPowerSeries Q L) (P : MvPowerSeries Q L → Prop)
     (h1 : ∀ w, P (φE w)) (h2 : ∀ a, P (sp a)) : ∀ w', P (substitutionExtend σ hN hN' E₂ φE sp w') := by

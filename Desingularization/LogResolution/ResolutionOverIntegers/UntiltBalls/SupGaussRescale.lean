@@ -30,10 +30,11 @@ theorem succ_le_totalDegree_of_not_le_boxIndex {n D : ℕ} (I : Fin n →₀ ℕ
 
 theorem finite_setOf_totalDegree_lt (n N : ℕ) : {I : Fin n →₀ ℕ | totalDegree I < N}.Finite :=
   (Set.finite_Iic (boxIndex n N)).subset fun I hI => by
-    simp only [Set.mem_setOf_eq] at hI
+    simp only [Set.mem_ofPred_eq] at hI
     rw [Set.mem_Iic, le_boxIndex_iff]
     exact fun i => (le_totalDegree I i).trans hI.le
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_rescaleByTeichmuller {n : ℕ} (σ : O) (G : MvPowerSeries (Fin n) (WittVector p O))
     (I : Fin n →₀ ℕ) :
     MvPowerSeries.coeff I (rescaleByTeichmuller σ G)
@@ -58,6 +59,7 @@ noncomputable def divTeichmullerPow {n : ℕ} (σ : O) (D : ℕ) (G : MvPowerSer
     MvPowerSeries (Fin n) (WittVector p O) :=
   fun I => WittVector.teichmuller p σ ^ (totalDegree I - (D + 1)) * MvPowerSeries.coeff I G
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByTeichmuller_eq_C_mul_divTeichmullerPow {n : ℕ} (σ : O) (D : ℕ) (G : MvPowerSeries (Fin n) (WittVector p O))
     (hG : ∀ I, I ≤ boxIndex n D → MvPowerSeries.coeff I G = 0) :
     rescaleByTeichmuller σ G = MvPowerSeries.C (WittVector.teichmuller p σ ^ (D + 1)) * divTeichmullerPow σ D G := by

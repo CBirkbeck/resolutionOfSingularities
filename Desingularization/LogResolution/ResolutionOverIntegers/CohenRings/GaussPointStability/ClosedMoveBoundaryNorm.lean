@@ -23,6 +23,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedMoveCenterChart.untiltIdealNorm_boundaryIdeal_pow_lt_one {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : FrameOverBase F₀ l K'} (hN : 1 ≤ N) {P : UntiltPoint V k K' t}
     (hP : P ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltTube (V := V) (t := t) X'.F X'.F.X) : Real.toNNReal (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm X'.F.X X'.F.π P ^ N) < 1 := by
   have h0 : 0 ≤ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm X'.F.X X'.F.π P := OpenMoveReflexivity.untiltIdealNorm_nonneg _ _ _
@@ -38,7 +39,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsMove (some N) X' P Q false) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm X'.F.X X'.F.π Q = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm X'.F.X X'.F.π P := by
   obtain ⟨hP, hQt, hball, -⟩ := hQ
   obtain ⟨c, j, j', τ, τ', hl, hl', hsc, hd⟩ := hball
-  rw [if_neg Bool.false_ne_true] at hd
+  rw [ite_eq_right Bool.false_ne_true] at hd
   have hd1 : (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance V c.C j j' : ℝ) < 1 := by
     exact_mod_cast hd.trans_lt (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedMoveCenterChart.untiltIdealNorm_boundaryIdeal_pow_lt_one hN hP)
   rw [OpenMoveReflexivity.untiltIdealNorm_boundaryIdeal_eq_seminorm_monomial hB hPt hT hIP hOL hCy X' c hQt hl',

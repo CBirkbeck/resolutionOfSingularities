@@ -10,18 +10,22 @@ variable {p : ℕ} [hp : Fact p.Prime]
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma evalTsum_zero (g : PolydiscSeries j P) : evalTsum (fun _ => (0 : P)) g = constantCoeff g := by
   have h := constantCoeff_comp (fun m => (X m : PolydiscSeries j P)) g
   rw [comp_X_self] at h
   simpa using h.symm
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_eq_constantCoeff_formalPartialDeriv (b : Fin j) (h : PolydiscSeries j P) :
     coeff (Finsupp.single b 1) h = constantCoeff (formalPartialDeriv b h) := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_formalPartialDeriv]; simp
 
+omit [IsUltrametricDist P] in
 lemma formalPartialDeriv_mul (b : Fin j) (f g : PolydiscSeries j P) : formalPartialDeriv b (f * g) = f * formalPartialDeriv b g + g * formalPartialDeriv b f := by
   rw [formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
 
+omit [IsUltrametricDist P] hp in
 lemma formalPartialDeriv_pow_char [CharP P p] (b : Fin j) (f : PolydiscSeries j P) : formalPartialDeriv b (f ^ p) = 0 := by
   have : CharP (PolydiscSeries j P) p :=
     charP_of_injective_algebraMap (algebraMap P (PolydiscSeries j P)).injective p
@@ -29,6 +33,7 @@ lemma formalPartialDeriv_pow_char [CharP P p] (b : Fin j) (f : PolydiscSeries j 
 
 variable (K' : Subfield P) (u : Fin j → K') (tay' : K' →+* PolydiscSeries j P)
 
+omit [IsUltrametricDist P] hp in
 theorem formalPartialDeriv_taylor [CharP P p] (hu : SpansOverPthPowers p u) (h5 : ∀ x I, coeff I (tay' x) ∈ K')
     (hc : ∀ x, constantCoeff (tay' x) = x) (hu' : ∀ m, tay' (u m) = C (u m : P) + X m)
     (b : Fin j) (x : K') :
@@ -66,6 +71,7 @@ theorem formalPartialDeriv_taylor [CharP P p] (hu : SpansOverPthPowers p u) (h5 
       rw [map_pow, coeff_single_eq_constantCoeff_formalPartialDeriv, formalPartialDeriv_pow_char, map_zero]
     rw [e, map_zero, sub_zero, map_pow, formalPartialDeriv_pow_char]
 
+omit [IsUltrametricDist P] hp in
 theorem jacobian_taylor_eq_taylor_det [CharP P p] (hu : SpansOverPthPowers p u) (h5 : ∀ x I, coeff I (tay' x) ∈ K')
     (hc : ∀ x, constantCoeff (tay' x) = x) (hu' : ∀ m, tay' (u m) = C (u m : P) + X m)
     (xs : Fin j → K') :
@@ -77,6 +83,7 @@ theorem jacobian_taylor_eq_taylor_det [CharP P p] (hu : SpansOverPthPowers p u) 
   simp only [Matrix.of_apply, RingHom.mapMatrix_apply, Matrix.map_apply]
   exact formalPartialDeriv_taylor (p := p) K' u tay' hu h5 hc hu' b (xs a)
 
+omit [IsUltrametricDist P] hp in
 theorem hasConstantNorm_jacobian_of_constantCoeff_ne_zero [CharP P p] (hu : SpansOverPthPowers p u) (h5 : ∀ x I, coeff I (tay' x) ∈ K')
     (hc : ∀ x, constantCoeff (tay' x) = x) (hu' : ∀ m, tay' (u m) = C (u m : P) + X m)
     (hle : ∀ x I, ‖coeff I (tay' x)‖ ≤ ‖(x : P)‖) (xs : Fin j → K')

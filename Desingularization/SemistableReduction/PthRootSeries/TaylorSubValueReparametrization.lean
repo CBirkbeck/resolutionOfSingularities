@@ -105,7 +105,7 @@ theorem exists_reparam_taylorSubValue_eq_map_of_ringEquiv {F B : Fin j → Desin
   have hsUB : ∀ m, CoeffsNormLeOne (subst U (B m) : PowerSeries P) := fun m => coeffsNormLeOne_subst hU0 hUCoeffsNormLeOne (hB m)
   have hμ1 : ‖μ‖ ≤ 1 := by
     have : ‖PowerSeries.coeff 1 (subst U (B i) : PowerSeries P)‖ ≤ 1 := hsUB i _
-    rw [hline i, if_pos rfl] at this
+    rw [hline i, ite_eq_left rfl] at this
     simpa using this
   have hlin : ∀ S : P, ‖S‖ < 1 → ∀ m, taylorSubValue S (subst U (B m) : PowerSeries P) =
       PowerSeries.C (if m = i then μ else 0) * PowerSeries.X := fun S hS m => by

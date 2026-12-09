@@ -19,13 +19,13 @@ theorem coord_ne_mul_add_definingEquation_mul {n : ℕ} {S : Type w} [CommRing S
     exact Finset.prod_eq_zero (Finset.mem_univ b) (by rw [map_pow, htb]; exact zero_pow hα)
   have hδx : φ0 (δ C.monomial) = 0 := by
     rw [StrictLogChart.monomial, ← Finset.mul_prod_erase _ _ (Finset.mem_univ b), Derivation.leibniz, Derivation.leibniz_pow, hδt,
-      if_neg (Ne.symm hab)]
+      ite_eq_right (Ne.symm hab)]
     simp [htb, hα]
   have hδF : φ0 (δ (C.definingEquation p)) = 0 := by
     rw [StrictLogChart.definingEquation, map_sub, Derivation.map_natCast, Derivation.leibniz]
     simp [hx, hδx]
   have h := congrArg (fun z => φ0 (δ z)) heq
-  simp only [map_add, Derivation.leibniz, hδt, if_neg (Ne.symm hab), smul_eq_mul, map_mul, htb, hF, hδF, if_true,
+  simp only [map_add, Derivation.leibniz, hδt, ite_eq_right (Ne.symm hab), smul_eq_mul, map_mul, htb, hF, hδF, ite_true,
     map_one, mul_zero, zero_mul, map_zero, add_zero] at h
   exact one_ne_zero h
 

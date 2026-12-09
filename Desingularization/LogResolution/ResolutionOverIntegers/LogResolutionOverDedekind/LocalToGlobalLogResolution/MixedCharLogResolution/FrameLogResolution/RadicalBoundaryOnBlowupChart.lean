@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem radicalBoundaryOnBlowupChart : RadicalBoundaryOnBlowupChart.{u} p := by
   intro K _ _ _ F nD D V hGS η hηV h1η J hJ hJoff A r c d e Q y W a₀ hch hAV Γ hGen _ _ j hj R₁ hR₁
   exact RadicalBoundaryBlowupChart.radicalIn_boundaryIdealWithDivisors_normalizedBlowupChart (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.chartAxioms p)

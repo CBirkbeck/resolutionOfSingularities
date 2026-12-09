@@ -32,8 +32,8 @@ theorem taylorStableIdealMonomial_of_taylorApproximationProperty (k : Type u) [F
     simpa using this
   let Q : TaylorChartData k K := ⟨R, π R, C, τ, h0, hTay, hK, hy, fun x => hB.isU_iff x⟩
   have hpt := hB.pt hR
-  haveI : IsLocalRing R := hB.loc_iff.1 hpt.1
-  haveI : IsNoetherianRing R := hpt.2.2.2.1
+  have : IsLocalRing R := hB.loc_iff.1 hpt.1
+  have : IsNoetherianRing R := hpt.2.2.2.1
   let J : Ideal R := (Submodule.span R I).comap (Algebra.linearMap R K)
   have hJ : ∀ x : R, x ∈ J ↔ (x : K) ∈ I := by
     intro x

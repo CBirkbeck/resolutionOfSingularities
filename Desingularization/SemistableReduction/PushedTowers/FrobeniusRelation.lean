@@ -11,6 +11,7 @@ theorem eq_of_smul_eq_smul {e q : ℕ} (hq : q ≠ 0) {d d' : Fin e →₀ ℕ} 
   simp only [Finsupp.smul_apply, smul_eq_mul] at hi
   exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hq) hi
 
+omit [IsUltrametricDist Ω] in
 theorem coeff_expand_eq_sum {e q : ℕ} (R : MvPolynomial (Fin e) Ω) (d : Fin e →₀ ℕ) :
     (expand q R).coeff d = ∑ d' ∈ R.support, if q • d' = d then R.coeff d' else 0 := by
   classical
@@ -25,7 +26,7 @@ theorem isGaussTupleRadiusOne_of_frobenius_relation {p : ℕ} [hp : Fact p.Prime
     (hrel : ∀ l, θ l ^ p ^ D = ∑ j, N l j * σ j ^ p ^ D + ε l) (hG : IsGaussTupleRadiusOne (S : Set Ω) σ) :
     IsGaussTupleRadiusOne (S : Set Ω) θ := by
   classical
-  haveI : ExpChar Ω p := ExpChar.prime hp.out
+  have : ExpChar Ω p := ExpChar.prime hp.out
   have hq0 : 0 < p ^ D := pow_pos hp.out.pos D
   let A : Subring Ω := S.toSubring ⊓ closedUnitBall Ω
   have hA : ∀ x ∈ A, ‖x‖ ≤ 1 := fun x hx => hx.2
@@ -33,7 +34,7 @@ theorem isGaussTupleRadiusOne_of_frobenius_relation {p : ℕ} [hp : Fact p.Prime
   by_cases hQ0 : Q = 0
   · subst hQ0; simp
   obtain ⟨dm, hdm, hmax⟩ := Q.support.exists_max_image (fun d => ‖Q.coeff d‖)
-    (Finset.nonempty_iff_ne_empty.2 fun h => hQ0 (support_eq_empty.1 h))
+    (Finset.ne_empty_iff_nonempty.1 fun h => hQ0 (support_eq_empty.1 h))
   have hmax' : ∀ d, ‖Q.coeff d‖ ≤ ‖Q.coeff dm‖ := fun d => by
     by_cases hd : d ∈ Q.support
     · exact hmax d hd
@@ -58,16 +59,16 @@ theorem isGaussTupleRadiusOne_of_frobenius_relation {p : ℕ} [hp : Fact p.Prime
   have e1 : eval θ Q' ^ p ^ D = eval (fun l => θ l ^ p ^ D) P := map_eval_eq_eval_map Φ θ Q'
   obtain ⟨hRA, d₁, hd₁⟩ := coeff_bind₁_rowLinearForm_mem_and_exists_one_le A hA N Ni (fun i j => ⟨(hN i j).1, (hN i j).2⟩)
     (fun i j => ⟨(hNi i j).1, (hNi i j).2⟩) hNN P hPA dm (by rw [hP1, norm_one])
-  set R := bind₁ (rowLinearForm N) P with hRdef
+  set R := aeval (rowLinearForm N) P with hRdef
   have e2 : eval (fun j => σ j ^ p ^ D) R = eval (fun l => ∑ j, N l j * σ j ^ p ^ D) P := by
-    show eval₂Hom (RingHom.id Ω) _ (bind₁ (rowLinearForm N) P) = eval₂Hom (RingHom.id Ω) _ P
-    rw [eval₂Hom_bind₁]
+    show eval₂Hom (RingHom.id Ω) _ (aeval (rowLinearForm N) P) = eval₂Hom (RingHom.id Ω) _ P
+    rw [map_aeval, algebraMap_eq, eval₂Hom_comp_C]
     have hf : (fun i => eval₂Hom (RingHom.id Ω) (fun j => σ j ^ p ^ D) (rowLinearForm N i)) =
         fun l => ∑ j, N l j * σ j ^ p ^ D := funext fun l => by simp [rowLinearForm, map_sum]
     rw [hf]
   have e3 : eval σ (expand (p ^ D) R) = eval (fun j => σ j ^ p ^ D) R := by
-    show eval₂Hom (RingHom.id Ω) σ (bind₁ (fun i => X i ^ p ^ D) R) = _
-    rw [eval₂Hom_bind₁]
+    show eval₂Hom (RingHom.id Ω) σ (aeval (fun i => X i ^ p ^ D) R) = _
+    rw [map_aeval, algebraMap_eq, eval₂Hom_comp_C]
     have hf : (fun i => eval₂Hom (RingHom.id Ω) σ (X i ^ p ^ D)) = fun j => σ j ^ p ^ D :=
       funext fun i => by simp
     rw [hf]; rfl
@@ -80,14 +81,14 @@ theorem isGaussTupleRadiusOne_of_frobenius_relation {p : ℕ} [hp : Fact p.Prime
   have hRe1 : (expand (p ^ D) R).coeff ((p ^ D) • d₁) = R.coeff d₁ := by
     rw [coeff_expand_eq_sum, Finset.sum_eq_single d₁]
     · simp
-    · intro b _ hb; rw [if_neg]; intro h; exact hb (eq_of_smul_eq_smul hq0.ne' h)
+    · intro b _ hb; rw [ite_eq_right]; intro h; exact hb (eq_of_smul_eq_smul hq0.ne' h)
     · intro h; rw [notMem_support_iff.1 h]; simp
   have hG1 := hG _ hReS ((p ^ D) • d₁)
   rw [hRe1, e3, e2] at hG1
   have hb : 1 ≤ ‖eval (fun l => ∑ j, N l j * σ j ^ p ^ D) P‖ := hd₁.trans hG1
   have hy : ∀ l, ‖∑ j, N l j * σ j ^ p ^ D‖ ≤ 1 := fun l => norm_sum_le_of_forall_norm_le _ _ zero_le_one fun j _ => by
     rw [norm_mul, norm_pow]
-    exact mul_le_one₀ (hN l j).2 (pow_nonneg (norm_nonneg _) _) (pow_le_one₀ (norm_nonneg _) (hσ j))
+    exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (hN l j).2).trans (pow_le_one₀ (norm_nonneg _) (hσ j))
   have hy' : ∀ l, ‖θ l ^ p ^ D‖ ≤ 1 := fun l => by
     rw [hrel l]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hy l) (hε l).le)
   have hL := norm_eval_sub_eval_lt_one P (fun d => (hPA d).2) (fun l => θ l ^ p ^ D) (fun l => ∑ j, N l j * σ j ^ p ^ D) hy' hy

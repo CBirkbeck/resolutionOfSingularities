@@ -19,7 +19,7 @@ theorem charP_of_charP [CharP k p] : CharP K p := charP_of_injective_algebraMap 
 variable {v : Valuation K ℝ≥0} {G : GroundField p K v} {n : ℕ} {t : Fin n → K} {s e' : ℕ}
 
 theorem isSeparatingBasis [Fact p.Prime] [CharP k p] (hF : ValuedPBasisFrame k p v G t s e') : IsSeparatingBasis k t := by
-  haveI : CharP K p := charP_of_charP (k := k)
+  have : CharP K p := charP_of_charP (k := k)
   exact isPBasis_of_isPBasis hF.sep
 
 theorem hasFinitePBasis [Fact p.Prime] [CharP k p] (hF : ValuedPBasisFrame k p v G t s e') : HasFinitePBasis K := ⟨n, t, isSeparatingBasis hF⟩
@@ -40,7 +40,7 @@ theorem isPFiniteValued_of_isLargeValuedField [Fact p.Prime] [CharP k p] (hF : V
   isPFiniteValued hF (valuation_algebraMap_eq_one_of_isLargeValuedField hB ι hι)
 
 theorem hasBoundedDerivations [Fact p.Prime] [CharP k p] (hF : ValuedPBasisFrame k p v G t s e') : HasBoundedDerivations k v := by
-  haveI : CharP K p := charP_of_charP (k := k)
+  have : CharP K p := charP_of_charP (k := k)
   exact Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ExpCharPBasis.thick_of_finitePBasis k K p v (hasFinitePBasis hF) hF.thick
 
 end Desingularization.LogResolution.FrameConstructions.PFiniteValuedField

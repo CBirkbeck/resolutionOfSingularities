@@ -24,6 +24,7 @@ theorem exists_subst_eq_X_of_norm_jacobianAtOrigin_eq_one {hv : Fin m → Desing
   exact ⟨IntegralFormalInverse.formalInverse hv A A⁻¹, fun l => IntegralFormalInverse.vanishesBelowDegree_one_iff.1 (hO l),
     IntegralFormalInverse.coeffNormLeOne_formalInverse h0 hE1 hI (IntegralFormalInverse.norm_inv_apply_le_one A hAint hd), hs⟩
 
+omit [IsUltrametricDist P] in
 lemma subst_subst_eq_self_of_subst_eq_X {hv τ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h0 : ∀ l, constantCoeff (hv l) = 0)
     (hτ0 : ∀ l, constantCoeff (τ l) = 0) (hs : ∀ l, subst τ (hv l) = X l) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     subst τ (subst hv f) = f := by

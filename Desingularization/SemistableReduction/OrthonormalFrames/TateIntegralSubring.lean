@@ -25,15 +25,18 @@ variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m
 
 noncomputable def monomialValue (w : Fin m → H) (I : Fin m →₀ ℕ) : H := I.prod fun j e => w j ^ e
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_monomialValue_le_one {w : Fin m → H} (hw : ∀ j, ‖w j‖ ≤ 1) (I : Fin m →₀ ℕ) : ‖monomialValue w I‖ ≤ 1 := by
   unfold monomialValue Finsupp.prod
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun j _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw j)
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalAt_eq_tsum (w : Fin m → H) (c : MvPowerSeries (Fin m) H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum w c = ∑' I, coeff I c * monomialValue w I := rfl
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma tendsToZeroCofinite_coeff_mul_monomialValue {w : Fin m → H} (hw : ∀ j, ‖w j‖ ≤ 1) {c : MvPowerSeries (Fin m) H}
     (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) : TendsToZeroCofinite fun I => coeff I c * monomialValue w I :=
   tendsToZeroCofinite_mul_of_bounded hc (B := 1) (norm_monomialValue_le_one hw)
@@ -45,6 +48,7 @@ lemma summable_coeff_mul_monomialValue {w : Fin m → H} (hw : ∀ j, ‖w j‖ 
 noncomputable def truncate (S : Finset (Fin m →₀ ℕ)) (c : MvPowerSeries (Fin m) H) :
     MvPolynomial (Fin m) H := ∑ I ∈ S, MvPolynomial.monomial I (coeff I c)
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma coeff_truncate (S : Finset (Fin m →₀ ℕ)) (c : MvPowerSeries (Fin m) H) (J : Fin m →₀ ℕ) :
     (truncate S c).coeff J = if J ∈ S then coeff J c else 0 := by
   classical
@@ -53,6 +57,7 @@ lemma coeff_truncate (S : Finset (Fin m →₀ ℕ)) (c : MvPowerSeries (Fin m) 
   simp only [MvPolynomial.coeff_monomial]
   rw [Finset.sum_ite_eq']
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma eval_truncate (w : Fin m → H) (S : Finset (Fin m →₀ ℕ)) (c : MvPowerSeries (Fin m) H) :
     MvPolynomial.eval w (truncate S c) = ∑ I ∈ S, coeff I c * monomialValue w I := by
   unfold truncate
@@ -86,7 +91,7 @@ lemma norm_coeff_le_norm_evalAt (hG : AffinoidFrames.IsGaussVariables P w) {c : 
     rw [coeff_truncate]; split_ifs
     · exact hP J
     · exact P.zero_mem) I0
-  rw [coeff_truncate, if_pos (Finset.mem_union_right _ (Finset.mem_singleton_self _)),
+  rw [coeff_truncate, ite_eq_left (Finset.mem_union_right _ (Finset.mem_singleton_self _)),
     eval_truncate] at hgauss
   have h1 : ‖∑ I ∈ S, coeff I c * monomialValue w I‖ ≤ ε := by
     have e : ∑ I ∈ S, coeff I c * monomialValue w I = ev - (ev - ∑ I ∈ S, coeff I c * monomialValue w I) := by ring
@@ -125,7 +130,7 @@ noncomputable def tateIntegralSubring (P : Subfield H) (w : Fin m → H) (hw : �
     refine ⟨P.sum_mem fun x _ => P.mul_mem (hcP _).1 (hcP' _).1,
       norm_sum_le_of_forall_le _ _ zero_le_one fun x _ => ?_⟩
     rw [norm_mul]
-    exact mul_le_one₀ (hcP _).2 (norm_nonneg _) (hcP' _).2
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hcP _).2).trans (hcP' _).2
   zero_mem' := by
     refine ⟨0, fun δ hδ => by simp [not_le.2 hδ], fun I => ⟨by simp [P.zero_mem], by simp⟩,
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_zero w⟩

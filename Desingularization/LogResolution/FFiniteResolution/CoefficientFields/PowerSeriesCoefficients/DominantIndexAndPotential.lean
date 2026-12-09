@@ -458,7 +458,7 @@ theorem expansionPolynomial_comp_X_add_C (Pk : ℕ → Polynomial Ω) (K j : ℕ
   rw [mul_comp, pow_comp, sub_comp, X_pow_comp, C_comp, add_pow_char_pow, ← C_pow, hβ, add_sub_cancel_right,
     ← pow_mul]
 
-theorem coeff_sum_mul_X_pow_mul_add (A : ℕ → Polynomial Ω) (K q : ℕ) (hq : 0 < q) (hA : ∀ k, (A k).natDegree < q) (k i : ℕ)
+theorem coeff_sum_mul_X_pow_mul_add (A : ℕ → Polynomial Ω) (K q : ℕ) (_ : 0 < q) (hA : ∀ k, (A k).natDegree < q) (k i : ℕ)
     (hi : i < q) :
     (∑ k' ∈ Finset.range (K + 1), A k' * X ^ (q * k')).coeff (q * k + i) =
       if k ≤ K then (A k).coeff i else 0 := by
@@ -479,7 +479,7 @@ theorem coeff_sum_mul_X_pow_mul_add (A : ℕ → Polynomial Ω) (K q : ℕ) (hq 
     · rfl
   simp_rw [hterm]
   rw [Finset.sum_ite_eq']
-  simp [Finset.mem_range, Nat.lt_succ_iff]
+  simp [Finset.mem_range]
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.DominantIndex
 
@@ -537,7 +537,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] [IsAlgClosed Ω] (w : Valuation Ω ℝ≥0)
 
 theorem card_roots_comp_X_add_C_of_isLargestDominantIndex (Pk : ℕ → Polynomial Ω) (K j : ℕ) (a' β : Ω) (hβ : β ^ p ^ j = a') {r : ℝ≥0} (hr : 0 < r)
-    (hdeg : ∀ k, (Pk k).natDegree < p ^ j) (hK : ∀ k, K < k → Pk k = 0) (hmon : (Pk K).Monic)
+    (hdeg : ∀ k, (Pk k).natDegree < p ^ j) (_ : ∀ k, K < k → Pk k = 0) (hmon : (Pk K).Monic)
     (hfar : ∀ k ρ, Pk k ≠ 0 → (Pk k).eval ρ = 0 → r < w (ρ - β)) (k : ℕ) (htop : IsLargestDominantIndex w Pk K β (r ^ p ^ j) k) :
     Multiset.card (((expansionPolynomial Pk K (p ^ j) a').comp (X + C β)).roots.filter (fun τ => w τ ≤ r)) = p ^ j * k ∧
       (expansionPolynomial Pk K (p ^ j) a').comp (X + C β) ≠ 0 := by
@@ -559,7 +559,7 @@ theorem card_roots_comp_X_add_C_of_isLargestDominantIndex (Pk : ℕ → Polynomi
   have htoppos : 0 < w ((Pk k).eval β) * (r ^ q) ^ k :=
     lt_of_lt_of_le (mul_pos ((Valuation.pos_iff w).2 hβK) (pow_pos (pow_pos hr _) _)) (htop.2.1 K le_rfl)
   have hn : Q.coeff (q * k) = (Pk k).eval β := by
-    have := hcoef k 0 hq0; rw [add_zero] at this; rw [this, if_pos htop.1, hA0]
+    have := hcoef k 0 hq0; rw [add_zero] at this; rw [this, ite_eq_left htop.1, hA0]
   have hpowr : ∀ k' i, r ^ (q * k' + i) = r ^ i * (r ^ q) ^ k' := fun k' i => by
     rw [← pow_mul, ← pow_add]; ring_nf
   have hval : ∀ idx, w (Q.coeff idx) * r ^ idx ≤ w (Q.coeff (q * k)) * r ^ (q * k) ∧
@@ -572,7 +572,7 @@ theorem card_roots_comp_X_add_C_of_isLargestDominantIndex (Pk : ℕ → Polynomi
     rw [hn, show r ^ (q * k) = (r ^ q) ^ k from pow_mul r q k]
     rw [hdm, hcoef k' i hi, hpowr k' i]
     by_cases hk' : k' ≤ K
-    · rw [if_pos hk']
+    · rw [ite_eq_left hk']
       by_cases hP : Pk k' = 0
       · have : A k' = 0 := by simp [hAdef, hP]
         rw [this, coeff_zero, map_zero, zero_mul]
@@ -595,7 +595,7 @@ theorem card_roots_comp_X_add_C_of_isLargestDominantIndex (Pk : ℕ → Polynomi
           rw [hkeq] at hd2 ⊢
           rw [← mul_assoc]
           exact mul_lt_mul_of_pos_right (hd2 i hipos) (pow_pos (pow_pos hr _) _)
-    · rw [if_neg hk', map_zero, zero_mul]; exact ⟨zero_le, fun _ => htoppos⟩
+    · rw [ite_eq_right hk', map_zero, zero_mul]; exact ⟨zero_le, fun _ => htoppos⟩
   have hQ0 : Q ≠ 0 := fun h0 => by
     have := htoppos; rw [← hn, h0, coeff_zero, map_zero, zero_mul] at this; exact lt_irrefl _ this
   have hcard := ((Desingularization.LogResolution.Henselization.HenselizationField.newtonPolygonRootCount w) Q r (q * k) hQ0 hr (fun i => (hval i).1)).1 (fun i hi => (hval i).2 hi)

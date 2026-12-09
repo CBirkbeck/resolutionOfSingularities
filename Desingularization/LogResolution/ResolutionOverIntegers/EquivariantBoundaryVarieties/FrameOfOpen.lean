@@ -10,6 +10,7 @@ theorem point_mem_of_isCentredAt_of_isOpenSubspace (hb : ChartAxioms k) (hv : Va
   obtain ⟨A, -, hRA, hAV⟩ := hVW.2 R hRV
   exact hAV (hb.trans hRA hs)
 
+omit [FaithfulSMul k K] in
 theorem tube_mono {j} (F : EquivariantBoundaryVariety k K j) {V W : PointSpace k K} (h : V ⊆ W) : F.tube V ⊆ F.tube W := by
   rintro w ⟨h1, h2, R, hR, hc⟩
   exact ⟨h1, h2, R, h hR, hc⟩

@@ -24,23 +24,29 @@ noncomputable def evalZeroQuotient (B : BaseChartLift p CB l C) (N : ℕ) :
 noncomputable def zeroSection (G : EtaleDeformationData p B N S₁) : S₁ →+* S ⧸ Ideal.span {C.equation p} :=
   (Ideal.Quotient.mk _).comp ((evalZeroQuotient B N).comp G.r)
 
+omit [Fact (Nat.Prime p)] in
 theorem quotientInverse_eval₂Hom (G : EtaleDeformationData p B N S₁) (y : MvPolynomial (Fin nB) S) :
     G.r (MvPolynomial.eval₂Hom G.ι₁ G.bv y) = Ideal.Quotient.mk _ y := by
   have h := RingHom.congr_fun G.hr y
   rwa [RingHom.comp_apply] at h
 
+omit [Fact (Nat.Prime p)] in
 theorem quotientInverse_structureMap (G : EtaleDeformationData p B N S₁) (s : S) : G.r (G.ι₁ s) = Ideal.Quotient.mk _ (MvPolynomial.C s) := by
   simpa using quotientInverse_eval₂Hom G (MvPolynomial.C s)
 
+omit [Fact (Nat.Prime p)] in
 theorem quotientInverse_var (G : EtaleDeformationData p B N S₁) (i : Fin nB) : G.r (G.bv i) = Ideal.Quotient.mk _ (MvPolynomial.X i) := by
   simpa using quotientInverse_eval₂Hom G (MvPolynomial.X i)
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSection_structureMap (G : EtaleDeformationData p B N S₁) (s : S) : zeroSection G (G.ι₁ s) = Ideal.Quotient.mk _ s := by
   simp [zeroSection, evalZeroQuotient, quotientInverse_structureMap]
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSection_var (G : EtaleDeformationData p B N S₁) (i : Fin nB) : zeroSection G (G.bv i) = 0 := by
   simp [zeroSection, evalZeroQuotient, quotientInverse_var]
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSection_deformedEquation (G : EtaleDeformationData p B N S₁) : zeroSection G G.FFn = 0 := by
   have h := map_eq_zero_of_mem_span_range (zeroSection G) _ (fun i => by rw [map_mul, zeroSection_var, mul_zero]) G.hFFmod
   rw [map_sub, zeroSection_structureMap, sub_eq_zero] at h
@@ -52,6 +58,7 @@ noncomputable def zeroSectionQuotient (G : EtaleDeformationData p B N S₁) : S�
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp ha
     rw [map_mul, zeroSection_deformedEquation, mul_zero])
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSectionQuotient_mk (G : EtaleDeformationData p B N S₁) (z : S₁) : zeroSectionQuotient G (Ideal.Quotient.mk _ z) = zeroSection G z := rfl
 
 end Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.ZeroSectionRestriction

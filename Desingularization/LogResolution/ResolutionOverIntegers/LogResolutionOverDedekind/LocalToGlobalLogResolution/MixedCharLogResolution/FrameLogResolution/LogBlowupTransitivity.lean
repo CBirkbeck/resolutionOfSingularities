@@ -13,14 +13,17 @@ open scoped Pointwise
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn {R : Subalgebra k K} {S : Set K} : spanIn R (spanIn R S) = spanIn R S := by
   unfold spanIn
   rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_of_mem_radicalIn_spanIn {R : Subalgebra k K} {g x : K} (h : x ∈ radicalIn R (spanIn R {g})) : x ∈ radicalIn R {g} := by
   obtain ⟨hx, n, hn⟩ := h
   exact ⟨hx, n, by rwa [spanIn_spanIn] at hn⟩
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_spanIn_singleton_mul {R : Subalgebra k K} {N : Set K} (c : K) {x : K} (hx : x ∈ spanIn R N) :
     c * x ∈ spanIn R ({c} * N) := by
   rw [mem_spanIn_iff] at hx ⊢
@@ -34,6 +37,7 @@ theorem mul_mem_spanIn_singleton_mul {R : Subalgebra k K} {N : Set K} (c : K) {x
     rw [e1, mul_left_comm, ← e2]
     exact Submodule.smul_mem _ r ha
 
+omit [FaithfulSMul k K] in
 theorem idealMul_eq_spanIn_mul_of_eq_spanIn (A B : IdealSheaf k K) (R : Subalgebra k K) (MA MB : Set K) (hA : A R = spanIn R MA)
     (hB : B R = spanIn R MB) : idealMul A B R = spanIn R (MA * MB) := idealMul_eq_spanIn_mul hA hB
 

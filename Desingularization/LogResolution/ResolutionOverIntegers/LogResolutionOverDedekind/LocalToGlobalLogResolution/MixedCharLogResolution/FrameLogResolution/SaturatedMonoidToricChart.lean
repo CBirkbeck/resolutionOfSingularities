@@ -8,6 +8,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem sncComponentOtherMonomialsUnits : SncComponentOtherMonomialsUnits.{u} p := by
   classical
   intro K _ _ _ F m D A r Q e α β hFOK hDD hOver hA T hB hU hPts R hR hRu C t ht hCe hCQ j O hO hRO i hti l hli
@@ -115,6 +116,7 @@ theorem sncComponentOtherMonomialsUnits : SncComponentOtherMonomialsUnits.{u} p 
       exact hb (by rw [hbc]; exact P.mul_mem_left _ hlP)
     · exact hnot h2
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem unitPointsOfLargerMonoidChartMemSpec : UnitPointsOfLargerMonoidChartMemSpec.{u} p := unitPointsOfLargerMonoidChartMemSpec_of_snc p (sncComponentOtherMonomialsUnits p)
 
 end Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates

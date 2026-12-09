@@ -64,7 +64,7 @@ theorem point_eq_of_liesOver (π : productChartRing Z.R₁ a →ₐ[k] Ω) (P P'
 
 theorem exists_liesOver (hB : LargeField k Ω) [CompleteSpace Ω]
     (hGaussTupleAdjoin : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
-    (π : productChartRing Z.R₁ a →ₐ[k] Ω) (hπ : IsCentredPoint (productChartRing Z.R₁ a) Z.R₁.x π) : ∃ P, LiesOver Z π P := by
+    (π : productChartRing Z.R₁ a →ₐ[k] Ω) (_ : IsCentredPoint (productChartRing Z.R₁ a) Z.R₁.x π) : ∃ P, LiesOver Z π P := by
   refine ⟨((secondChartLocPoint hB Z hGaussTupleAdjoin hGQ π).comp (Subalgebra.inclusion productChartRing_firstChart_le_secondChart), fun i => π ⟨parameterAndGaussVariables Z i, variables_mem_productChartRing Z i⟩),
     ⟨⟨fun f f₀ f₁ hf e0 e1 => ?_, fun i f₀ f₁ e0 e1 => ?_⟩, fun i f hf => ?_⟩⟩
   · have h2 : (f : Ω) ∈ X.C₂.R := firstChart_le_secondChart X hf
@@ -107,6 +107,7 @@ theorem isRelativelyClose_mul {z z' y y' : Ω} (h : IsRelativelyClose z z') (h' 
   · rw [norm_mul]
     exact mul_lt_mul_of_pos_right h (lt_of_le_of_lt (norm_nonneg _) h')
 
+omit [IsUltrametricDist Ω] in
 theorem isRelativelyClose_one : IsRelativelyClose (1 : Ω) 1 := by simp [IsRelativelyClose]
 
 theorem isRelativelyClose_pow {z z' : Ω} (h : IsRelativelyClose z z') (n : ℕ) : IsRelativelyClose (z ^ n) (z' ^ n) := by

@@ -83,12 +83,12 @@ theorem exists_separatingBasis_extending [Desingularization.PerfectBaseField k] 
     Fintype.equivOfCardEq (by rw [card_eq_sub n j, card_compl_range n j e he])
   let x : Fin n → M := fun i => if h : (i : ℕ) < j then bM ⟨i, h⟩ else s (φ ⟨i, not_lt.1 h⟩).1
   have hxb : ∀ m : Fin j, x (Fin.castLE hj m) = bM m := fun m => by
-    simp only [x, Fin.val_castLE, dif_pos m.2]
+    simp only [x, Fin.val_castLE, dite_eq_left m.2]
   have hxs : ∀ i : Fin n, i ∉ Set.range e → ∃ l, x l = s i := by
     intro i hi
     refine ⟨(φ.symm ⟨i, hi⟩).1, ?_⟩
     have h1 : ¬ (((φ.symm ⟨i, hi⟩).1 : Fin n) : ℕ) < j := not_lt.2 (φ.symm ⟨i, hi⟩).2
-    simp only [x, dif_neg h1, Subtype.coe_eta, Equiv.apply_symm_apply]
+    simp only [x, dite_eq_right h1, Subtype.coe_eta, Equiv.apply_symm_apply]
   refine ⟨x, ?_, fun m => by rw [hxb]⟩
   set F := IntermediateField.adjoin k (Set.range x)
   have hD : IsLeibnizMap k (fun h : M => KaehlerDifferential.D F M h) :=

@@ -143,7 +143,7 @@ theorem isCoeffStable_pow {σ : Type} {τ : K →ₐ[k] MvPowerSeries σ K} {R :
     rw [pow_succ, Submodule.mul_eq_span_mul_set]
     have : ((M ^ n : Submodule R K) : Set K) * (M : Set K) =
         {f | ∃ a ∈ ((M ^ n : Submodule R K) : Set K), ∃ b ∈ (M : Set K), f = a * b} := by
-      ext f; simp only [Set.mem_mul, Set.mem_setOf_eq]
+      ext f; simp only [Set.mem_mul, Set.mem_ofPred_eq]
       constructor
       · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
       · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩

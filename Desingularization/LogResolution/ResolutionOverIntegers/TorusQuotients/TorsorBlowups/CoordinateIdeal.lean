@@ -27,9 +27,11 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Field K'] [Algebra k K] [Algebra K K'] [Algebra k K']
   [IsScalarTower k K K'] [FaithfulSMul k K] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem algebraMap_mem_map_of_mem {A : Subalgebra k K} {x : K} (hx : x ∈ A) : algebraMap K K' x ∈ mapToExtensionField (K' := K') A :=
   ⟨x, hx, by simp⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem map_le_torsorChart (A : Subalgebra k K) (m₁ m₂ : K) (r : ℕ) (T : K') :
     mapToExtensionField (K' := K') A ≤ radiusTorsorChart A m₁ m₂ r T :=
   fun _ hx => CubeExtension.le_normalization _ (Algebra.subset_adjoin (Or.inl hx))
@@ -37,11 +39,13 @@ theorem map_le_torsorChart (A : Subalgebra k K) (m₁ m₂ : K) (r : ℕ) (T : K
 variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {W V' : PointSpace k K} {N D : IdealSheaf k K} {r : ℕ} {μ : K'}
   {Fp : EquivariantBoundaryVariety k K' (j + 1)}
 
+omit [FaithfulSMul k K'] in
 theorem isNormalVariety_space (hb : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hgr : GradingProperties k) (hm : ModelProperties k) (hk : KrullDomainProperty k) (hnf : NormalizationFinite k)
     (hH : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.RadiusTorsorHypotheses F W V' N D r) (hT : IsRadiusTorsorFrame F V' N D r μ Fp) : IsNormalVariety Fp.X := by
   rw [hT.2.2.1]
   exact radiusTorsorIsVariety_of_krullDomainProperty k hb hgr hm hk hnf K j F W V' N D r hH K' μ hT.1 hT.2.1
 
+omit [FaithfulSMul k K'] in
 theorem exists_torsorChart_of_mem (hb : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hk : KrullDomainProperty k) (hnf : NormalizationFinite k) (hH : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.RadiusTorsorHypotheses F W V' N D r)
     (hT : IsRadiusTorsorFrame F V' N D r μ Fp) {R : Subalgebra k K'} (hR : R ∈ Fp.X) :
     ∃ A m₁ m₂, IsRadiusTorsorChartData F.G V' N D A m₁ m₂ ∧ R ∈ spec (radiusTorsorChart A m₁ m₂ r μ) ∧
@@ -53,12 +57,13 @@ theorem exists_torsorChart_of_mem (hb : Desingularization.LogResolution.Existenc
   obtain ⟨hc, h1, h2, h12⟩ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TorsorChart.isChart_torsorChart hb hnf hH hT.2.1 hD
   exact ⟨A, m₁, m₂, hD, hRA, htr, hD.2.2.1 htr, hc, h1, h2, h12⟩
 
-theorem pow_mul_inv_eq_algebraMap_div {m₁ m₂ : K} (h1 : m₁ ≠ 0) (h2 : m₂ ≠ 0) (hμ : μ ≠ 0) :
+theorem pow_mul_inv_eq_algebraMap_div {m₁ m₂ : K} (_ : m₁ ≠ 0) (_ : m₂ ≠ 0) (hμ : μ ≠ 0) :
     μ ^ r * (radiusTorsorUnit m₁ m₂ r μ)⁻¹ = algebraMap K K' (m₁ / m₂) := by
   unfold radiusTorsorUnit
   have hμr : μ ^ r ≠ 0 := pow_ne_zero _ hμ
   rw [mul_inv, ← map_inv₀, inv_div, mul_comm, mul_assoc, inv_mul_cancel₀ hμr, mul_one]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem coord_ne_zero (hT : IsRadiusTorsorFrame F V' N D r μ Fp) : μ ≠ 0 := fun h => hT.1 (h ▸ isAlgebraic_zero)
 
 theorem coord_mem_of_mem_space (hb : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hk : KrullDomainProperty k) (hnf : NormalizationFinite k) (hH : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.RadiusTorsorHypotheses F W V' N D r)
@@ -75,6 +80,7 @@ theorem coord_mem_of_mem_space (hb : Desingularization.LogResolution.ExistenceOf
   rw [e]
   exact Subalgebra.mul_mem _ (map_le_torsorChart A m₁ m₂ r μ (algebraMap_mem_map_of_mem h12)) (RadiusTorsor.radiusTorsorUnit_mem_and_inv_mem_chart A m₁ m₂ r μ).1
 
+omit [FaithfulSMul k K'] in
 theorem boundaryIdeal_eq_spanIn_algebraMap (hv : VarietyProperties k) (hV' : IsNormalVariety V') (hT : IsRadiusTorsorFrame F V' N D r μ Fp) {R : Subalgebra k K'}
     (hR : R ∈ Fp.X) (hR₀ : comapBase (K := K) R ∈ V') (hl : IsLocalSubalgebra R) {g : K}
     (hg : pullback F.X F.π (comapBase (K := K) R) = spanIn (comapBase (K := K) R) {g}) :

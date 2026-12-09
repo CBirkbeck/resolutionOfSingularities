@@ -18,24 +18,30 @@ theorem exists_forall_ge_forall_mem_of_finite {ι : Type*} {s : Set ι} (hs : s.
     · exact h₁ m (le_of_max_le_left hm)
     · exact h₂ m (le_of_max_le_right hm) i hi
 
+omit [FaithfulSMul k K] in
 theorem idealMul_apply_eq_span_mul (I J : IdealSheaf k K) (R : Subalgebra k K) :
     idealMul I J R = ((span R (I R) * span R (J R) : Submodule R K) : Set K) := by
   rw [← span_idealMul le_rfl I J]
   unfold idealMul spanIn
   rw [span_eq]
 
+omit [FaithfulSMul k K] in
 theorem idealPow_apply_eq_span_pow (I : IdealSheaf k K) (n : ℕ) (R : Subalgebra k K) :
     idealPow I n R = ((span R (I R) ^ n : Submodule R K) : Set K) := rfl
 
+omit [FaithfulSMul k K] in
 theorem span_coe_eq (R : Subalgebra k K) (N : Submodule R K) : span R (N : Set K) = N := span_eq N
 
+omit [FaithfulSMul k K] in
 theorem idealMul_congr_right (I : IdealSheaf k K) {J₁ J₂ : IdealSheaf k K} {R : Subalgebra k K} (h : J₁ R = J₂ R) :
     idealMul I J₁ R = idealMul I J₂ R := by unfold idealMul; rw [h]
 
+omit [FaithfulSMul k K] in
 theorem idealMul_idealMul_idealPow (I J : IdealSheaf k K) (n : ℕ) (R : Subalgebra k K) :
     idealMul I (idealMul (idealPow I n) J) R = idealMul (idealPow I (n + 1)) J R := by
   rw [idealMul_apply_eq_span_mul, idealMul_apply_eq_span_mul, idealMul_apply_eq_span_mul, idealPow_apply_eq_span_pow, idealPow_apply_eq_span_pow, span_coe_eq, span_coe_eq, span_coe_eq, pow_succ', mul_assoc]
 
+omit [FaithfulSMul k K] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A := fun x hx =>
   mem_normalization.2 (isIntegral_algebraMap (R := A) (x := ⟨x, hx⟩))
 
@@ -53,14 +59,17 @@ theorem isLocalSubalgebra_of_mem_of_isNormalVariety (hB : ChartAxioms k) (hV : V
 theorem isOpenSubspace_self (hV : VarietyProperties k) {W : PointSpace k K} (hW : IsNormalVariety W) : IsOpenSubspace W W :=
   ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
+omit [FaithfulSMul k K] in
 theorem dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, subset_rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) {A : Set K} {x : K} (hx : x ∈ spanIn R A) :
     x ∈ spanIn S A := by
   unfold spanIn at *
   rw [← span_span_of_le h A]
   exact subset_span hx
 
+omit [FaithfulSMul k K] in
 theorem span_singleton_pow (R : Subalgebra k K) (g : K) (n : ℕ) :
     (span R {g} : Submodule R K) ^ n = span R {g ^ n} := by
   rw [span_pow, Set.singleton_pow]

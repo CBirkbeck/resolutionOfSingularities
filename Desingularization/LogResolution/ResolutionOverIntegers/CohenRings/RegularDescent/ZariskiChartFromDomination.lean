@@ -24,12 +24,12 @@ theorem exists_isNormalAffineChart_of_dominates {Λ : Type u} [CommRing Λ] [IsL
       IsPBasisOfRing p tb ∧ ∀ i, eb (Ideal.Quotient.mk _ (tb i)) = Ideal.Quotient.mk _ (tA i) := by
   intro p _ κ _ _ red e m s t φ hB K _ _ _ j F W U R hFp0 hsc hdom0 hU hRU hs h1
   classical
-  haveI : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
+  have : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
   have hFp : F.p = p := hFp0
   obtain ⟨normalChart, hA0, hRA0, hA0U⟩ := hU.2 R hRU
   have hRpt : IsChartPoint R := ⟨normalChart, hA0, hRA0⟩
   have hloc : IsLocalSubalgebra R := (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint hRpt).1
-  haveI : IsLocalRing R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_iff.1 hloc
+  have : IsLocalRing R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_iff.1 hloc
   obtain ⟨R0, hR0, hdom⟩ := hdom0
   have hpR : (p : K) ∈ pullback F.X F.π R :=
     Submodule.subset_span ⟨R0, hR0, hdom, by have h' := F.pπ R0 hR0; rwa [hFp] at h'⟩
@@ -60,9 +60,9 @@ theorem exists_isNormalAffineChart_of_dominates {Λ : Type u} [CommRing Λ] [IsL
   obtain ⟨-, -, -, hAft⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isNoetherianRing_and_isIntegrallyClosed_of_isNormalAffineChart hA
   have hAR : A ≤ R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec hRA
   obtain ⟨q, hq, hqU, -, hqloc⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.exists_isPrime_eq_localizationAt_of_mem_spec hAR hRA
-  letI : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
-  haveI := hq
-  haveI := hqloc
+  let : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
+  have := hq
+  have := hqloc
   let xA : Fin r → A := fun i => ⟨x i, hTA (Or.inl ⟨i, rfl⟩)⟩
   let g1A : A := ⟨g1, hTA (Or.inr rfl)⟩
   have hxR : (fun i => algebraMap A R (xA i)) = x := funext fun i => Subtype.ext rfl
@@ -90,8 +90,8 @@ theorem exists_isNormalAffineChart_of_dominates {Λ : Type u} [CommRing Λ] [IsL
   have h0 : (h : K) ≠ 0 := hhU.2.1
   have hRA' : R ∈ spec (away A (h : K)) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.mem_spec_away_of_isUnitIn h.2 h0 hRA hhU
   have hA' : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (away A (h : K)) := (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isNormalAffineChart_away hA h.2 h0).1
-  letI : Algebra A (away A (h : K)) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.le_away A (h : K))).toRingHom.toAlgebra
-  haveI : IsLocalization.Away h (away A (h : K)) := isLocalization_away h.2 h0
+  let : Algebra A (away A (h : K)) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.le_away A (h : K))).toRingHom.toAlgebra
+  have : IsLocalization.Away h (away A (h : K)) := isLocalization_away h.2 h0
   obtain ⟨n, α', tA, g, Rb, i1, i2, i3, tb, eb, hxm, hpg', hreg, htb, heb, hδ⟩ := hBall (away A (h : K))
   have hsp : ∀ R' ∈ spec (away A (h : K)), R' ∈ spec (away normalChart hc) := fun R' hR' =>
     hspA R' (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.mem_spec_and_isUnitIn_of_mem_spec_away h.2 h0 hR').1
@@ -118,9 +118,9 @@ theorem exists_isNormalAffineChart_of_dominates {Λ : Type u} [CommRing Λ] [IsL
   intro R' hR' h1'
   have hA'R' : (away A (h : K)) ≤ R' := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec hR'
   obtain ⟨Q, hQ, hQU, -, hQloc⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.exists_isPrime_eq_localizationAt_of_mem_spec hA'R' hR'
-  letI : Algebra (away A (h : K)) R' := (Subalgebra.inclusion hA'R').toRingHom.toAlgebra
-  haveI := hQ
-  haveI := hQloc
+  let : Algebra (away A (h : K)) R' := (Subalgebra.inclusion hA'R').toRingHom.toAlgebra
+  have := hQ
+  have := hQloc
   have hmem : monomial tA α' ∈ Q := by
     rw [hQU]
     intro hu
@@ -141,9 +141,9 @@ theorem exists_zariskiChart_of_dominates {Λ : Type u} [CommRing Λ] [IsLocalRin
   intro p _ κ _ _ red e m s t φ hB K _ _ _ j F W U R hFp0 hsc hW hU hR hsnc h1
   obtain ⟨A, n, xs, α, tA, g, Rb, _, _, _, tb, eb, hchart, hsub, hRA, hxs, hpos, hzero, hpg, hreg, hpi, hδ, htb,
     heb⟩ := exists_isNormalAffineChart_of_dominates hRing p κ red e m s t φ hB K j F W U R hFp0 hsc hW hU hR hsnc h1
-  haveI : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
-  haveI : Algebra.FiniteType Λ A := (Subalgebra.fg_iff_finiteType A).1 hchart.1
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
+  have : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
+  have : Algebra.FiniteType Λ A := (Subalgebra.fg_iff_finiteType A).1 hchart.1
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
   obtain ⟨S, _, C, E, hCxs, hCα, hι⟩ := exists_chartOfAffine_of_isSMulRegular_monomial p (hFL p) hCN xs hxs α hpos hzero tA g hpg hreg tb htb eb heb
   refine ⟨{ n := n, S := S, C := C, A := A, chart := hchart, sub := hsub, xA := tA, fch := E,
             hx := fun i => hι i, pi := fun R' hR' => ?_ }, hRA, hδ⟩

@@ -17,7 +17,7 @@ theorem pushDownChartExists_of_chart_denOver_henselization (hC : ExistsPushedCha
   classical
   intro Z j hj hB hc hΩ hk hIF hVF hGa A₂ C₂' A₂' hA₂ hC₂ hP hx h1' h2'
   have hZ : StandingAssumptions Z := ⟨hB, hc, hΩ, hk, hIF⟩
-  haveI := hk
+  have := hk
   obtain ⟨H₀, hG⟩ := existsGenerators Z
   obtain ⟨H1, h1⟩ := hC Z j hj hZ A₂ C₂' A₂' ⟨hA₂, hC₂, hP, hx⟩ H₀ hG
   obtain ⟨H2, h2⟩ := hD Z j hj hZ H₀ hG

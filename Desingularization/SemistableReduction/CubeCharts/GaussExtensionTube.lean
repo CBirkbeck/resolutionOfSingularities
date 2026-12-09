@@ -13,11 +13,13 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A₀ Ac : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K} {η : A₀.Point}
   {Ξ : Desingularization.LogRegularModels.IdealSheaf k Ac.K} {J₀ : Desingularization.LogRegularModels.IdealSheaf k A₀.K} {Q : Set (ι → ℝ)}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem T_eq_apply_T_of_ind {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {ι' : Type} {i : K →ₐ[k] K'}
     {v : ι' → K'} {p : LocalPresentation k K} {p' : LocalPresentation k K'} (h : InducesFixing i v p p') : p'.T = i p.T := by
   obtain ⟨-, -, ⟨_, hTe⟩, -⟩ := h.1
   exact hTe
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGaussExtension_mem_tube_and_isGaussPoint (hGC : CubeGaussPoints k) (hin : CubeHypotheses A₀ Ac ic μ η Ξ J₀ Q) {r : ι → ℝ} (hr : r ∈ Q) {ζ : Ac.Point}
     (hζ : IsGaussExtension ic μ r η ζ) : ζ ∈ Ac.F.tube Ac.space ∧ IsGaussPoint Ac ζ := by
   have hbounds : ∀ b : ι, A₀.idealNorm A₀.F.π η ^ (fun _ => 1) b ≤ r b ∧ r b ≤ 1 := by
@@ -29,6 +31,7 @@ theorem isGaussExtension_mem_tube_and_isGaussPoint (hGC : CubeGaussPoints k) (hi
     (hGC A₀ Ac ic ι μ (fun _ => 1) hin.cube).2 η ζ _ hin.mem.1 hbounds hζ
   exact ⟨htube, hGauss hin.isG⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem not_isUnitIn_T_of_isCube (hL : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) (hC : NormCalculus k) (hUM : IsInvariantUnderUnitBallOfUnitRadius k) (hGC : CubeGaussPoints k)
     (hin : CubeHypotheses A₀ Ac ic μ η Ξ J₀ Q) (hns : ∀ r ∈ Q, ∀ ζ, IsGaussExtension ic μ r η ζ → ¬ IsInvariantUnderUnitBall Ac Ξ ζ)
     {r : ι → ℝ} (hr : r ∈ Q) {ζ : Ac.Point} (hζ : IsGaussExtension ic μ r η ζ)

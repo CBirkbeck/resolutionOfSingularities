@@ -42,10 +42,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) (hSN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ExistsBasicOpenIsSncAt Λ t) (hRsp : RegularSystemOfParametersOpen Λ) (hRN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.RegularLocalSubalgebraIsNormal Λ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.FrameOrder.UniformCokernelBound.ExistsNormalChartInSncLocus Λ p κ red s t φ := by
   classical
   intro hFrobeniusLiftBase hJ hFN
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase
-  haveI := hFrobeniusLiftBase.isDomain
-  haveI := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hFrobeniusLiftBase.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase
+  have := hFrobeniusLiftBase.isDomain
+  have := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase
+  have := hFrobeniusLiftBase.charZero
   intro D P A hAc hAVL hAη R' hR'X hR'B
   have hb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.chartAxioms Λ
   have hfr := isFractionField_imageInResidueField hFrobeniusLiftBase hFN P hAVL hAη

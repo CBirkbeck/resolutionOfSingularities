@@ -27,7 +27,7 @@ theorem standingHypotheses_existsLevelAtPushedValuation : StandingHypotheses.{u}
   intro k κ _ _ _ _ _ p _ _ hrk
   obtain ⟨hB, hC⟩ := hahnFieldIsLargeComplete k κ p hrk
   have := hC
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hw : ∀ c : k, c ≠ 0 → normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c) = 1 := fun c hc =>
     NNReal.eq (by simpa using hB.triv c hc)
   have hAF : FormalFlowRadiusProperties k (Desingularization.AbsorbingWords.RealHahnSeries κ) := formalFlowRadiusProperties_of_existsChartExpNegEpsEqOne k _ (existsChartExpNegEpsEqOne k _)
@@ -39,7 +39,7 @@ theorem standingHypotheses_existsRefinementDataAfterPush : StandingHypotheses.{u
   intro k κ _ _ _ _ _ p _ _ hrk
   obtain ⟨hB, hC⟩ := hahnFieldIsLargeComplete k κ p hrk
   have := hC
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hw : ∀ c : k, c ≠ 0 → normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c) = 1 := fun c hc =>
     NNReal.eq (by simpa using hB.triv c hc)
   exact @existsRefinementDataAfterPush_of_torusStableOnRefinedChart k _ _ _ _ _

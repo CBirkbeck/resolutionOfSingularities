@@ -15,7 +15,7 @@ noncomputable def taylorMapSubst : BoundedFractionField hWeightedBoundProperties
   ((substAlgHom hc).restrictScalars k).comp (taylorMapAlgHom hWeightedBoundProperties η hR A)
 
 theorem taylorMapSubst_apply (x : BoundedFractionField hWeightedBoundProperties η hR σ) : taylorMapSubst hWeightedBoundProperties η hR A c hc x = subst c (taylorMap hWeightedBoundProperties η hR A x) := by
-  simp [taylorMapSubst, taylorMapAlgHom_apply, substAlgHom_apply]
+  simp [taylorMapSubst, taylorMapAlgHom_apply]
 
 theorem taylorMapSubst_C (f : K) : taylorMapSubst hWeightedBoundProperties η hR A c hc (algebraMap (boundedSeries hWeightedBoundProperties η hR σ) (BoundedFractionField hWeightedBoundProperties η hR σ) (constBounded (σ := σ) hWeightedBoundProperties η hR f)) =
     C (baseFieldEmbedding hWeightedBoundProperties η hR A f) := by

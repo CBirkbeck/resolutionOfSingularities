@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 universe u
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem valuationRing_of_isValuationSubalgebra {O : Subalgebra k K} (hO : IsValuationSubalgebra O) : ValuationRing O :=
   { cond' := fun a b => by
       by_cases ha : (a : K) = 0
@@ -18,6 +19,7 @@ theorem valuationRing_of_isValuationSubalgebra {O : Subalgebra k K} (hO : IsValu
           · exact ⟨0, Or.inl (Subtype.ext (by simp [hb]))⟩
           · exact ⟨⟨(a : K) / b, h⟩, Or.inr (Subtype.ext (by push_cast; field_simp))⟩ }
 
+omit [IsNoetherianRing k] in
 theorem eq_of_le_of_isDVRSubalgebra (hV : VarietyProperties k) {W : PointSpace k K} (hW : IsNormalVariety W) {O O' : Subalgebra k K} (hOW : O ∈ W)
     (hO'W : O' ∈ W) (hO : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDVRSubalgebra O) (hO' : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDVRSubalgebra O') (hle : O ≤ O') :
     O = O' := by
@@ -50,6 +52,7 @@ theorem eq_of_le_of_isDVRSubalgebra (hV : VarietyProperties k) {W : PointSpace k
   rw [inv_eq_of_mul_eq_one_right hc']
   exact c.2
 
+omit [IsNoetherianRing k] in
 theorem exists_separating_element_of_ne (hV : VarietyProperties k) {W : PointSpace k K} (hW : IsNormalVariety W) {R O O' : Subalgebra k K} (hR : R ∈ W)
     (hOW : O ∈ W) (hO'W : O' ∈ W) (hO : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDVRSubalgebra O) (hO' : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDVRSubalgebra O')
     (hne : O ≠ O') (hRO : R ≤ O) (hRO' : R ≤ O') : ∃ e ∈ R, e ∈ nonUnitsIn O' ∧ e ∉ nonUnitsIn O := by
@@ -69,6 +72,7 @@ theorem exists_separating_element_of_ne (hV : VarietyProperties k) {W : PointSpa
     exact (hc b b.2 ⟨hRO' b.2, hn⟩).2 ⟨hRO b.2, hb0, hbO b hb⟩
   exact hbU.2.2
 
+omit [IsNoetherianRing k] in
 theorem isCoherentIdeal_divisorIdeal_singleton (hI : IdealSheafProperties k) {W : PointSpace k K} (hW : IsNormalVariety W) {O : Subalgebra k K} (hOW : O ∈ W)
     (hO : O ≠ ⊤) : IsCoherentIdeal W (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O}) := by
   have h := (hI.closure hW hOW hO).1
@@ -76,6 +80,7 @@ theorem isCoherentIdeal_divisorIdeal_singleton (hI : IdealSheafProperties k) {W 
     funext R; ext f; simp [Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal]
   rw [e]; exact h
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem idealMul_idealPow_eq_spanIn_pow {R : Subalgebra k K} {P c : IdealSheaf k K} {g : K} (hP : P R = spanIn R {g})
     (h1 : (1 : K) ∈ c R) (hc : c R ⊆ R) (d : ℕ) : idealMul (idealPow P d) c R = spanIn R {g ^ d} := by
   have hpow : idealPow P d R = spanIn R {g ^ d} := by

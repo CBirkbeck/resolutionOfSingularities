@@ -42,9 +42,9 @@ theorem pullback_boundaryIdeal_subset {j : ℕ} (F : TorusVarietyWithBoundary k 
 
 end UnitParts
 
-theorem taylorCoeffValueLe_of_taylorMapExistsUniqueAtPoint (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hB : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (hPt : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ValuativePointProperties k)
+theorem taylorCoeffValueLe_of_taylorMapExistsUniqueAtPoint (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ValuativePointProperties k)
     (hMod : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ModelProperties k) (hTP : TaylorMapExistsUniqueAtPoint k) (hMonomialsMemMono : MonomialsMemMono k) (hTaylorMapPreservesMonomialDivisors : TaylorMapPreservesMonomialDivisors k) (hSA : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesMapProperties k)
-    (hPowerSeriesHomExtensionLaws : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesHomExtensionLaws k) (hGs : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.GaussNormProperties k) : Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates.TaylorCoeffValueLe k := by
+    (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesHomExtensionLaws k) (hGs : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.GaussNormProperties k) : Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates.TaylorCoeffValueLe k := by
   intro K _ _ j F W R A B hW hR hA hM w _ hwR t ht hS
   have hRpt : IsPoint R := by
     obtain ⟨s, -, -, hs, hWs⟩ := (hMod.var hW).1.1

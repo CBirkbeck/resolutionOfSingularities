@@ -3,9 +3,9 @@ import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleCenterRi
 import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
 import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
 open scoped NNReal
-open MvPolynomial Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ValuationNorm Desingularization.LogResolution.ThickLocalUniformization Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
+open MvPolynomial Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian Desingularization.LogResolution.LocalUniformizationCharts.ValuationNorm Desingularization.LogResolution.ThickLocalUniformization Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 universe u
-namespace Desingularization.LogResolution.PushedBall.PushedBall
+namespace Desingularization.LogResolution.PushedBall
 
 theorem spansByPMonomials_sumElim_C_X (p : ℕ) [hp : Fact p.Prime] {R : Type u} [CommRing R] [CharP R p] {ι σ : Type} [Fintype ι] [DecidableEq ι]
     [Fintype σ] [DecidableEq σ] (t : ι → R) (ht : DualDerivations.SpansByPMonomials p t) :
@@ -60,8 +60,8 @@ theorem norm_eval₂_sub_eval₂_le_of_close {A Ω : Type u} [CommRing A] [Norme
   | mul_X P i hP =>
     simp only [eval₂_mul, eval₂_X]
     have hxi := near _ _ (hx' i) (hxx i)
-    refine ⟨by rw [norm_mul]; exact mul_le_one₀ hP.1 (norm_nonneg _) hxi,
-      by rw [norm_mul]; exact mul_le_one₀ hP.2.1 (norm_nonneg _) (hx' i), ?_⟩
+    refine ⟨by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hP.1).trans hxi,
+      by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hP.2.1).trans (hx' i), ?_⟩
     rw [show eval₂ φ x P * x i - eval₂ φ' x' P * x' i =
       (eval₂ φ x P - eval₂ φ' x' P) * x i + eval₂ φ' x' P * (x i - x' i) by ring]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
@@ -78,8 +78,8 @@ theorem pushedBallLemmaOfMemAt_of_isTrivialOn {k : Type u} [Field k] [Desingular
   have hS := TrivialOnGroundField.chartParamsSpanAndTrdeg_of_isTrivialOn hw
   have hM := TrivialOnGroundField.chartMonomialProperties_of_isTrivialOn hw
   have hD := TrivialOnGroundField.dualDerivationsExistUnique_of_isTrivialOn hw
-  haveI := charP_centerRing Xt.C₁ (ringExpChar Ω)
-  haveI := charP_centerRing R₁ (ringExpChar Ω)
+  have := charP_centerRing Xt.C₁ (ringExpChar Ω)
+  have := charP_centerRing R₁ (ringExpChar Ω)
   have hCV : Xt.C₁.R ≤ (adjoinTuple (adjoinTuple K ![Y.u]) b).toSubalgebra := fun f hf =>
     (le_trans le_sup_left le_sup_left : K ≤ adjoinTuple (adjoinTuple K ![Y.u]) b) (Xt.C₁.mem_of_mem_centerRing hf)
   let gV : Xt.C₁.R → adjoinTuple (adjoinTuple K ![Y.u]) b := fun f => ⟨f, hCV f.2⟩
@@ -110,7 +110,7 @@ theorem pushedBallLemmaOfMemAt_of_isTrivialOn {k : Type u} [Field k] [Desingular
     have := hPpt.2 l (ValuationNorm.coordInRing R₁ (Sum.inl l)) rfl
     rw [h0, norm_zero, eq_comm, norm_eq_zero] at this
     exact R₁.monomialCoords_ne_zero l this
-  obtain ⟨d', hd'⟩ := DualDerivations.existsDualDerivations (ringExpChar Ω) R₁.R (ValuationNorm.coordInRing R₁) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ValuationNorm.isPBasis_coordInRing hS R₁)
+  obtain ⟨d', hd'⟩ := DualDerivations.existsDualDerivations (ringExpChar Ω) R₁.R (ValuationNorm.coordInRing R₁) (Desingularization.LogResolution.LocalUniformizationCharts.ValuationNorm.isPBasis_coordInRing hS R₁)
   have hν0 : ∀ i, (ν i : Ω) ≠ 0 := fun i => by
     rw [← hφn]
     rcases hcase i with h | ⟨h, hm⟩
@@ -158,7 +158,7 @@ theorem pushedBallLemmaOfMemAt_of_isTrivialOn {k : Type u} [Field k] [Desingular
     (fun j => ((hζ' j).trans (mul_le_of_le_one_right δ.2 (hPpt.1 _).1)).trans (le_max_right _ _))
     (max_lt hθu (by exact_mod_cast hδ1))
   obtain ⟨Q', h1, -, h3, h4⟩ := DualDerivations.existsLiftInBall (ringExpChar Ω) _ R₁.R Ω φ t nu (ValuationNorm.coordInRing R₁) (nuInRing R₁) e d' A
-    (spansByPMonomials_sumElim_C_X _ _ (spansByPMonomials_coordInRing hS Xt.C₁)) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ValuationNorm.isPBasis_coordInRing hS R₁) hd' hlog hAe (P : R₁.R →+* Ω) Q (max θu δ) δ
+    (spansByPMonomials_sumElim_C_X _ _ (spansByPMonomials_coordInRing hS Xt.C₁)) (Desingularization.LogResolution.LocalUniformizationCharts.ValuationNorm.isPBasis_coordInRing hS R₁) hd' hlog hAe (P : R₁.R →+* Ω) Q (max θu δ) δ
     (fun f => (hPpt.1 f).1) (fun f => (hU f).1) hne (max_lt hθu (by exact_mod_cast hδ1))
     (fun f => by have := (hU f).2.2; rw [← hPφ] at this; exact this) δ.2
     (by
@@ -192,7 +192,7 @@ theorem pushedBallLemmaOfMem : PushedBallLemmaOfMem.{u} := by
   intro k κ _ _ _ _ _ p _ _ hrk κg K _ _ N a _ n FF nA ℓA
   have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hB := Desingularization.LogResolution.AdditiveWords.hahnFieldIsLargeComplete k κ p hrk
-  haveI : CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ) := hB.2
+  have : CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ) := hB.2
   exact pushedBallLemmaOfMemAt_of_isTrivialOn (k := k) (Ω := Desingularization.AbsorbingWords.RealHahnSeries κ) hB.1.normValuation_algebraMap_eq_one p K a FF ℓA
 
-end Desingularization.LogResolution.PushedBall.PushedBall
+end Desingularization.LogResolution.PushedBall

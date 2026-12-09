@@ -34,6 +34,7 @@ universe u
 variable (k : Type u) [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ}
   {e m : ℕ} {s : Fin e → k} {t : Fin m → k} {φ : k →+* k}
 
+omit [IsLocalRing k] in
 theorem existsLiftNearOfMemBallOfSeparated_of_chartPointExtends (hW : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.NearAndDistLeOfChartChangeAnyBase k) (hX : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ChartPointExtendsAlongChartMap.{u}) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SeparatedLiftNearBall.ExistsLiftNearOfMemBallOfSeparated k :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ChartLiftSeminorm.existsLiftNearOfMemBallOfSeparated_of_chartDistanceIndependent k (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.chartDistanceIndependent k hW) hX

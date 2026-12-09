@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_eq_sSup {W : PointSpace k K} {J : IdealSheaf k K} {w : LocalSeminorm k K} {R : Subalgebra k K} (hW : IsNormalVariety W) (hR : R ∈ W)
     (c : w.IsCentredAt R) : idealNorm W J w = sSup (w.v '' J R) := by
   unfold idealNorm
@@ -16,6 +17,7 @@ theorem idealNorm_eq_sSup {W : PointSpace k K} {J : IdealSheaf k K} {w : LocalSe
   · rintro ⟨f, hf, rfl⟩
     exact ⟨R, hR, c, f, hf, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_eq_toFun_of_forall_le {W : PointSpace k K} {J : IdealSheaf k K} {w : LocalSeminorm k K} {R : Subalgebra k K} (hW : IsNormalVariety W) (hR : R ∈ W)
     (c : w.IsCentredAt R) {g : K} (hg : g ∈ J R) (hb : ∀ f ∈ J R, w.v f ≤ w.v g) : idealNorm W J w = w.v g := by
   rw [idealNorm_eq_sSup hW hR c]
@@ -23,6 +25,7 @@ theorem idealNorm_eq_toFun_of_forall_le {W : PointSpace k K} {J : IdealSheaf k K
   rintro _ ⟨f, hf, rfl⟩
   exact hb f hf
 
+omit [FaithfulSMul k K] in
 theorem exists_finite_generators {W : PointSpace k K} {J : IdealSheaf k K} {R : Subalgebra k K} (hW : IsNormalVariety W) (hJ : IsCoherentIdeal W J) (hR : R ∈ W) :
     ∃ S : Set K, S.Finite ∧ S ⊆ R ∧ (∃ f ∈ S, f ≠ 0) ∧ J R = spanIn R S := by
   obtain ⟨⟨s, -, -, hs, hWs⟩, -⟩ := hW
@@ -33,11 +36,13 @@ theorem exists_finite_generators {W : PointSpace k K} {J : IdealSheaf k K} {R : 
   obtain ⟨p, hp, rfl⟩ := hRA
   exact ⟨S, hS, hSA.trans (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A p), hne, hJS _ ⟨p, hp, rfl⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_forall_toFun_le_of_finite {w : LocalSeminorm k K} {R : Subalgebra k K} (c : w.IsCentredAt R) {S : Set K} (hS : S.Finite) (hne : S.Nonempty)
     (hSR : S ⊆ R) : ∃ g ∈ S, ∀ f ∈ spanIn R S, f ∈ R ∧ w.v f ≤ w.v g := by
   obtain ⟨g, hg, hmax⟩ := Set.exists_max_image S w.v hS hne
   exact ⟨g, hg, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.toFun_le_of_mem_span c hSR (w.nonneg g) hmax⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_max_toFun_eq_idealNorm {W : PointSpace k K} {J : IdealSheaf k K} {w : LocalSeminorm k K} {R : Subalgebra k K} (hW : IsNormalVariety W) (hJ : IsCoherentIdeal W J)
     (hR : R ∈ W) (c : w.IsCentredAt R) : ∃ g ∈ J R, ∃ S : Set K, J R = spanIn R S ∧
       (∀ f ∈ J R, f ∈ R ∧ w.v f ≤ w.v g) ∧ idealNorm W J w = w.v g := by
@@ -47,6 +52,7 @@ theorem exists_max_toFun_eq_idealNorm {W : PointSpace k K} {J : IdealSheaf k K} 
   have hb' : ∀ f ∈ J R, f ∈ R ∧ w.v f ≤ w.v g := fun f hf => hb f (hJS ▸ hf)
   exact ⟨g, hgJ, S, hJS, hb', idealNorm_eq_toFun_of_forall_le hW hR c hgJ fun f hf => (hb' f hf).2⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_idealNorm_eq_toFun_and_le {W : PointSpace k K} {J : IdealSheaf k K} {w : LocalSeminorm k K} {R : Subalgebra k K} {T : Set K} (hW : IsNormalVariety W)
     (hR : R ∈ W) (c : w.IsCentredAt R) (hT : T.Finite) (hne : T.Nonempty) (hTR : T ⊆ R) (hJ : J R = spanIn R T) :
     (∃ g ∈ T, idealNorm W J w = w.v g) ∧ ∀ f ∈ J R, w.v f ≤ idealNorm W J w := by
@@ -55,6 +61,7 @@ theorem exists_idealNorm_eq_toFun_and_le {W : PointSpace k K} {J : IdealSheaf k 
   have e := idealNorm_eq_toFun_of_forall_le hW hR c hgJ fun f hf => (hb f (hJ ▸ hf)).2
   exact ⟨⟨g, hg, e⟩, fun f hf => e ▸ (hb f (hJ ▸ hf)).2⟩
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_of_subset {V W : PointSpace k K} {J : IdealSheaf k K} {w : LocalSeminorm k K} (hW : IsNormalVariety W) (hVW : V ⊆ W)
     (h : ∃ R ∈ V, w.IsCentredAt R) : idealNorm V J w = idealNorm W J w := by
   obtain ⟨R, hR, c⟩ := h
@@ -68,6 +75,7 @@ theorem idealNorm_of_subset {V W : PointSpace k K} {J : IdealSheaf k K} {w : Loc
     obtain rfl := eq_of_isCentredAt hW hR' (hVW hR) c' c
     exact ⟨R', hR, c', f, hf, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_pullback {W W' : PointSpace k K} {J : IdealSheaf k K} {w : LocalSeminorm k K} (hW : IsNormalVariety W) (hW' : IsNormalVariety W')
     (hO : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver W' W) (hJ : IsCoherentIdeal W J) (h : ∃ R ∈ W', w.IsCentredAt R) : idealNorm W' (pullback W J) w = idealNorm W J w := by
   obtain ⟨R', hR', c'⟩ := h

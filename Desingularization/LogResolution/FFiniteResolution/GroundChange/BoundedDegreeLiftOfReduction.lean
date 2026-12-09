@@ -49,7 +49,7 @@ theorem ringHom_eq_of_isPBasis_of_norm_coeff_sub_le {p : ℕ} [Fact p.Prime] [Ch
     [DecidableEq ι] (t : ι → κ) (ht : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p t) (φ ψ : κ →+* MvPowerSeries σ E)
     (hφ : ∀ c I, ‖MvPowerSeries.coeff I (φ c)‖ ≤ 1) (hψ : ∀ c I, ‖MvPowerSeries.coeff I (ψ c)‖ ≤ 1) {r : ℝ}
     (hr : r < 1) (hd : ∀ c I, ‖MvPowerSeries.coeff I (φ c - ψ c)‖ ≤ r) (h1 : ∀ i, φ (t i) = ψ (t i)) : φ = ψ := by
-  haveI : CharP (MvPowerSeries σ E) p :=
+  have : CharP (MvPowerSeries σ E) p :=
     charP_of_injective_algebraMap (algebraMap E (MvPowerSeries σ E)).injective p
   let φ' : κ →+* integralSeries (σ := σ) (E := E) := φ.codRestrict _ (fun c => hφ c)
   let ψ' : κ →+* integralSeries (σ := σ) (E := E) := ψ.codRestrict _ (fun c => hψ c)
@@ -157,6 +157,7 @@ theorem isReduction_rename_finCast {m m' : ℕ} (h : m = m') (Q : MvPolynomial (
   rw [hc, MvPolynomial.rename_id, MvPolynomial.rename_id]
   exact hR
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_coe (Q : MvPolynomial σ E) : Desingularization.NonarchimedeanAnalysis.IsRestricted (Q : MvPowerSeries σ E) := by
   classical
   intro δ hδ
@@ -179,10 +180,10 @@ theorem existsBoundedDegreeLiftOfReducedIdeal [CharP k p] : ExistsBoundedDegreeL
   classical
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hjn hDk F Δ hO hW B K₂ θ aK haK hB hcl hsep hK₂ hkap
     haK2 AK hAK
-  haveI hCP : CharP P p := charPBigField k p K P v G η n t s e' j hj hη hF hsj Y
-  haveI hCK : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI hCK' : CharP Y.T.K' p := WeightedFrameDistance.charP_of_ringHom p Y.T.K'.subtype
-  haveI hCkst : CharP Y.T.an.kst p := RingHom.charP Y.T.an.kst.subtype Subtype.val_injective p
+  have hCP : CharP P p := charPBigField k p K P v G η n t s e' j hj hη hF hsj Y
+  have hCK : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have hCK' : CharP Y.T.K' p := WeightedFrameDistance.charP_of_ringHom p Y.T.K'.subtype
+  have hCkst : CharP Y.T.an.kst p := RingHom.charP Y.T.an.kst.subtype Subtype.val_injective p
   have he'' : Δ.Fr.e'' = 0 := by
     rw [Δ.e''_eq]; exact (numVarPBasisEq k p K P v G η n t s e' j hj hη hF hsj Y hjs hjn).trans he
   have hal : ∀ c : Y.T.an.kst, ((Δ.Fr.al c : Y.T.K') : P) = η (c : K) := by
@@ -217,8 +218,8 @@ theorem existsBoundedDegreeLiftOfReducedIdeal [CharP k p] : ExistsBoundedDegreeL
         rw [Δ.al_eq, hs, Y.T.an.al_s0]
       | inr b => exact (Fin.cast he'' b).elim0
     have key := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.ringHomEqOfUltrametricNormCloseOnPBasis p Y.T.an.kst P (Sum.elim Δ.Fr.s0 Δ.Fr.ss) Δ.Fr.pbst
-      (fun y => ‖y‖₊) hadd (fun a b => (nnnorm_mul a b).le) (fun a => (nnnorm_pow a p).le)
-      (fun a h => nnnorm_eq_zero.1 h) _ _ ρ hρ h1 h2 h3 h4
+      (fun y => ‖y‖₊) hadd (fun a b => (nnNorm_mul a b).le) (fun a => (nnNorm_pow a p).le)
+      (fun a h => nnNorm_eq_zero.1 h) _ _ ρ hρ h1 h2 h3 h4
     intro c; exact RingHom.congr_fun key c
   have halK : ∀ c : Y.T.an.kst, Δ.Fr.al c ∈ K₂ := fun c => by
     obtain ⟨y, hy, hyη⟩ := hkap (c : K) (by have h := Y.T.an.kst_le_kap c.2; rwa [Y.T.kapG] at h)
@@ -266,7 +267,7 @@ theorem existsBoundedDegreeLiftOfReducedIdeal [CharP k p] : ExistsBoundedDegreeL
   have hkY : ∀ r, kYH (MvPowerSeries.X (Sum.inr r)) = 0 := fun r => by
     change restrictYZero (MvPowerSeries.X (Sum.inr r) : MvPowerSeries (Fin Δ.Fr.m ⊕ Fin Δ.Fr.M1) Y.T.K') = 0
     ext J
-    rw [ResidualIndependence.WeightedTateMembership.coeff_restrictYZero, MvPowerSeries.coeff_X, map_zero, if_neg]
+    rw [ResidualIndependence.WeightedTateMembership.coeff_restrictYZero, MvPowerSeries.coeff_X, map_zero, ite_eq_right]
     intro h
     have := congrArg (fun f => f (Sum.inr r)) h
     simp [ResidualIndependence.WeightedTateMembership.inlMultiIndex_apply_inr] at this
@@ -365,24 +366,24 @@ theorem existsBoundedDegreeLiftOfReducedIdeal [CharP k p] : ExistsBoundedDegreeL
       have := hAKM ⟨0, Δ.Fr.m_pos⟩ ⟨0, Δ.Fr.m_pos⟩
       rw [Δ.Fr.M00] at this
       exact this
-    · have hlt : X0F < l := Fin.lt_iff_val_lt_val.2 (Nat.pos_of_ne_zero fun h => hl (Fin.ext h))
+    · have hlt : X0F < l := Fin.lt_def.2 (Nat.pos_of_ne_zero fun h => hl (Fin.ext h))
       exact Subtype.ext ((hAK _ _).trans (F.tri _ _ hlt))
   let vF : Fin Δ.Fr.m → MvPolynomial (Fin F.M) Y.T.K' := fun a =>
     ∑ l, MvPolynomial.C (AK (Fin.cast Δ.em a) l) * ResidualIndependence.PivotBasisDehomogenization.dehomogVar l
   have hΦ : ∀ Q, ResidualIndependence.PivotBasisDehomogenization.dehomogenize (linearSubst AK (MvPolynomial.rename (Fin.cast Δ.em) Q)) = MvPolynomial.aeval vF Q :=
     fun Q => by rw [ResidualIndependence.PivotBasisDehomogenization.dehomogenize_linearSubst, MvPolynomial.aeval_rename]; rfl
   have hXcp0 : (ResidualIndependence.PivotBasisDehomogenization.dehomogVar X0F : MvPolynomial (Fin F.M) Y.T.K') = 1 := by
-    unfold ResidualIndependence.PivotBasisDehomogenization.dehomogVar; rw [if_pos rfl]
+    unfold ResidualIndependence.PivotBasisDehomogenization.dehomogVar; rw [ite_eq_left rfl]
   have hvF0 : vF ⟨0, Δ.Fr.m_pos⟩ = 1 := by
     show ∑ l, MvPolynomial.C (AK X0F l) * ResidualIndependence.PivotBasisDehomogenization.dehomogVar l = 1
-    rw [Finset.sum_eq_single X0F (fun b _ hb => by rw [hAK0, if_neg hb, map_zero, zero_mul])
-      (fun h => absurd (Finset.mem_univ _) h), hAK0, if_pos rfl, map_one, one_mul, hXcp0]
+    rw [Finset.sum_eq_single X0F (fun b _ hb => by rw [hAK0, ite_eq_right hb, map_zero, zero_mul])
+      (fun h => absurd (Finset.mem_univ _) h), hAK0, ite_eq_left rfl, map_one, one_mul, hXcp0]
   have hvX : ∀ l, MvPolynomial.aeval vF (ResidualIndependence.PivotBasisDehomogenization.dehomogVar l : MvPolynomial (Fin Δ.Fr.m) Y.T.K') = vF l := fun l => by
     unfold ResidualIndependence.PivotBasisDehomogenization.dehomogVar; split_ifs with hl
     · rw [map_one, show l = ⟨0, Δ.Fr.m_pos⟩ from Fin.ext hl, hvF0]
     · rw [MvPolynomial.aeval_X]
   have hdet : IsUnit Δ.Fr.M.det := by
-    rw [isUnit_iff_ne_zero, Matrix.det_of_lowerTriangular _ (fun i j hij => Δ.Fr.tri _ _ hij)]
+    rw [isUnit_iff_ne_zero, Matrix.det_of_isLowerTriangular _ (fun i j hij => Δ.Fr.tri _ _ hij)]
     exact Finset.prod_ne_zero_iff.2 fun a _ => (Δ.Fr.diag a).2
   have hinv : Δ.Fr.M⁻¹ * Δ.Fr.M = 1 := Matrix.nonsing_inv_mul _ hdet
   have hcomb : ∀ w : Fin Δ.Fr.m → Y.T.K', MvPolynomial.aeval vF (∑ l', MvPolynomial.C (w l') * ResidualIndependence.PivotBasisDehomogenization.dehomogVar l') =
@@ -405,11 +406,11 @@ theorem existsBoundedDegreeLiftOfReducedIdeal [CharP k p] : ExistsBoundedDegreeL
       rw [Matrix.mul_apply] at this
       rw [this, Matrix.one_apply]
       by_cases hb : b = Fin.cast Δ.em l
-      · rw [if_pos hb, if_pos (by rw [hb]; exact Fin.ext rfl)]
-      · rw [if_neg hb, if_neg (fun h => hb (by rw [h]; exact Fin.ext rfl))]
+      · rw [ite_eq_left hb, ite_eq_left (by rw [hb]; exact Fin.ext rfl)]
+      · rw [ite_eq_right hb, ite_eq_right (fun h => hb (by rw [h]; exact Fin.ext rfl))]
     simp only [hc]
-    rw [Finset.sum_eq_single (Fin.cast Δ.em l) (fun b _ hb => by rw [if_neg hb, map_zero, zero_mul])
-      (fun h => absurd (Finset.mem_univ _) h), if_pos rfl, map_one, one_mul]
+    rw [Finset.sum_eq_single (Fin.cast Δ.em l) (fun b _ hb => by rw [ite_eq_right hb, map_zero, zero_mul])
+      (fun h => absurd (Finset.mem_univ _) h), ite_eq_left rfl, map_one, one_mul]
   have hinr : ∀ r, MvPolynomial.aeval vF (Lf (Sum.inr r)) =
       ∑ l, MvPolynomial.C (Δ.Fr.a r l) * ResidualIndependence.PivotBasisDehomogenization.dehomogVar (Fin.cast Δ.em l) := by
     intro r

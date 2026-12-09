@@ -30,10 +30,10 @@ theorem exists_finiteSupport_combination_of_v_le (V : PerfectCompleteValuation p
     refine MvPowerSeries.ext fun I => ?_
     rw [map_add, coeff_algebraMap_mul, coeff_algebraMap_mul, coeff_restrictSupport, coeff_restrictSupport]
     by_cases hI : I ∈ S
-    · rw [if_pos hI, if_pos hI]
+    · rw [ite_eq_left hI, ite_eq_left hI]
       have := congrArg (coeff I) hPp
       rwa [map_add, coeff_algebraMap_mul, coeff_algebraMap_mul] at this
-    · rw [if_neg hI, if_neg hI, mul_zero, mul_zero, add_zero]
+    · rw [ite_eq_right hI, ite_eq_right hI, mul_zero, mul_zero, add_zero]
       exact not_not.1 hI
   refine ⟨restrictSupport S (G0 - algebraMap (WittVector p O) _ (WittVector.teichmuller p q) * (H * K0)) +
       algebraMap (WittVector p O) _ (WittVector.teichmuller p q) * (H * restrictSupport S K0),
@@ -94,6 +94,7 @@ noncomputable def tailDiv {n : ℕ} (ρ s : O) (N : ℕ) (F : MvPowerSeries (Fin
   fun I => if totalDegree I < N then 0 else
     WittVector.teichmuller p s * WittVector.teichmuller p ρ ^ (totalDegree I - N) * coeff I F
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_tailDiv {n : ℕ} (ρ s : O) (N : ℕ) (F : MvPowerSeries (Fin n) (WittVector p O))
     (I : Fin n →₀ ℕ) :
     coeff I (tailDiv ρ s N F) =
@@ -121,7 +122,7 @@ theorem rescaleByTeichmuller_eq_restrictSupport_add_tailDiv (V : PerfectComplete
     have hcoef : coeff I (tailDiv ρ s N F) =
         WittVector.teichmuller p ϖ ^ m * (WittVector.teichmuller p r *
           WittVector.teichmuller p s * WittVector.teichmuller p ρ ^ k * coeff I F) := by
-      rw [coeff_tailDiv, if_neg (by omega), hk, show N + K + k - N = K + k by omega, pow_add,
+      rw [coeff_tailDiv, ite_eq_right (by omega), hk, show N + K + k - N = K + k by omega, pow_add,
         ← map_pow, hr, map_mul, map_pow]
       ring
     rw [hcoef]
@@ -129,8 +130,8 @@ theorem rescaleByTeichmuller_eq_restrictSupport_add_tailDiv (V : PerfectComplete
   · refine MvPowerSeries.ext fun I => ?_
     rw [map_add, coeff_restrictSupport, coeff_algebraMap_mul, coeff_tailDiv, coeff_rescaleByTeichmuller]
     by_cases hI : totalDegree I < N
-    · rw [if_pos (show I ∈ {I | totalDegree I < N} from hI), if_pos hI, mul_zero, add_zero]
-    · rw [if_neg (show I ∉ {I | totalDegree I < N} from hI), if_neg hI, zero_add]
+    · rw [ite_eq_left (show I ∈ {I | totalDegree I < N} from hI), ite_eq_left hI, mul_zero, add_zero]
+    · rw [ite_eq_right (show I ∉ {I | totalDegree I < N} from hI), ite_eq_right hI, zero_add]
       obtain ⟨k, hk⟩ : ∃ k, totalDegree I = N + k := ⟨totalDegree I - N, by omega⟩
       rw [hk, Nat.add_sub_cancel_left, pow_add, ← map_pow, hs, map_mul]
       ring

@@ -141,7 +141,7 @@ theorem toricChartBaseChange (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (hL : 
     (hFL : FormallyEtaleOfFormallyEtaleModNilpotent.{u, u, u}) : ToricChartBaseChange Λ := by
   intro p _ κ _ _ red ee mm sb t ph hB K _ _ _ A r Q e α hpu hAc T l K' _ _ _ _ tt ht hadj Q' hQ'T hQ hα' e₂ he₂ A₂ hA₂
   subst he₂ hA₂
-  haveI : FaithfulSMul Λ K' := (faithfulSMul_iff_algebraMap_injective Λ K').mpr (by
+  have : FaithfulSMul Λ K' := (faithfulSMul_iff_algebraMap_injective Λ K').mpr (by
     rw [IsScalarTower.algebraMap_eq Λ K K']
     exact (algebraMap K K').injective.comp (FaithfulSMul.algebraMap_injective Λ K))
   have T' := adjoinToricChart T hQ hQ'T hα' tt (toricFPairFlatOverMonoidAlgebra hL) adicCompletionNoetherian (hRP p) (hCR p) hFL ht hB.noeth hAc.1

@@ -16,6 +16,7 @@ universe u
 variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {red : Λ →+* κ} {eb mt : ℕ} {sb : Fin eb → Λ} {tb : Fin mt → Λ} {φb : Λ →+* Λ}
 
+omit [IsLocalRing Λ] in
 theorem parameters_lt_one : RadiusIdealNormLtOne Λ tb :=
   fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hW _ hP => BallSeminorm.untiltIdealNorm_lt_one_of_mem_boundaryPoints hW hP
 

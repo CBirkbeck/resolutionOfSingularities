@@ -43,6 +43,7 @@ theorem coeffBounded_of_mem_centerLocalization_of_adjoin (A : PowerSeriesFlow L)
   have : f = ⟨g, hgL⟩ * (⟨h, hhL⟩ : L)⁻¹ := by ext; simp [hfe, div_eq_mul_inv]
   rw [this]; simpa using coeffBounded_mul A (step2 g hg hgL) hinv
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem exists_common_radius_gt (s : Finset Ω) (P : ℝ≥0 → Ω → Prop) (mono : ∀ t t' x, t' ≤ t → P t x → P t' x)
     (a b : ℝ≥0) (hab : a < b) (h : ∀ x ∈ s, ∃ t, a < t ∧ P t x) : ∃ t, a < t ∧ ∀ x ∈ s, P t x := by
   classical
@@ -58,7 +59,7 @@ theorem exists_common_radius_gt (s : Finset Ω) (P : ℝ≥0 → Ω → Prop) (m
 
 theorem exists_lt_coeffBounded_of_not_isTightAt (A : PowerSeriesFlow L) {n : L} (hn : (n : Ω) ∈ A.Sg) (hn0 : (n : Ω) ≠ 0) (hth1 : A.radius < 1)
     (hnt : ¬ A.IsTightAt A.radius) : ∃ t₁, A.radius < t₁ ∧ CoeffBounded A t₁ ‖(n : Ω)‖₊ n := by
-  have hnpos : 0 < ‖(n : Ω)‖₊ := nnnorm_pos.mpr hn0
+  have hnpos : 0 < ‖(n : Ω)‖₊ := nnNorm_pos.mpr hn0
   have hstrict : ∀ e, 1 ≤ e → ‖A.coeff e n‖₊ * A.radius ^ e < ‖(n : Ω)‖₊ := by
     intro e he
     refine lt_of_le_of_ne (isNormNonincreasingOnDisc_radius A n e) fun heq => hnt ⟨n, e, he, hn0, heq⟩

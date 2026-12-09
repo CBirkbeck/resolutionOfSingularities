@@ -9,6 +9,7 @@ universe u
 namespace SliceConditionOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsCubeIdealOfBallRadius_of_hasCodimLE_zero (Fm : FamilyProperties k) (C : OrderCalculus k) (A : LocalizedFrame k) (hc : A.HasCodimLE 0) : A.ExistsCubeIdealOfBallRadius := by
   intro t W K₀ ht hW _ hK
   refine ⟨4, -3, -2, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩

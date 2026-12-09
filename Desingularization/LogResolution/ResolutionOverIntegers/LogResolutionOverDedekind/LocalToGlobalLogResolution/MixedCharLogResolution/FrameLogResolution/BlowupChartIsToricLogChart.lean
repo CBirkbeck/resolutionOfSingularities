@@ -23,7 +23,7 @@ variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [Faithfu
   {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} {y : Fin c → K} {W : Fin d → K}
   {a₀ : Fin r → ℤ}
 
-theorem isLogRegular_and_components_of_dominates (hB : ChartAxioms k) (hVar : VarietyProperties k) (hI : IdealSheafProperties k) (hL : StarSubdivisionChart.OrdIsMonoidValuation k) (hCG : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.ToroidalChartNeighborhood.ExistsLogCoordOfLogChart k T) (hMonomialUnitLogCoord : MonomialEqUnitMulLogCoordMonomial k)
+theorem isLogRegular_and_components_of_dominates (hB : ChartAxioms k) (hVar : VarietyProperties k) (_ : IdealSheafProperties k) (hL : StarSubdivisionChart.OrdIsMonoidValuation k) (hCG : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.ToroidalChartNeighborhood.ExistsLogCoordOfLogChart k T) (hMonomialUnitLogCoord : MonomialEqUnitMulLogCoordMonomial k)
     (hCC : LogChartComponentsAreFacets k T) (hCF : LogChartFaceIsUnitFace k T) (hN : NormalizedBlowupProperties k) (hBC : BlowupChartIsToricLogChart T πb V η)
     (hGS : StarSubdivisionChart.StarSubdivisionSetting T πb V η) {J : IdealSheaf k K} (hJ : IsCoherentIdeal V J)
     (hJoff : ∀ R ∈ V, ¬ R ≤ η → (1 : K) ∈ J R)

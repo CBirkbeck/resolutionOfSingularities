@@ -50,7 +50,7 @@ theorem isGaussPoint_of_algebraicIndependent {Q : K →ₐ[k] RealHahnSeries κ}
       ((aeval_sum_monomial _ _ _).trans h4)
     have h6 := congrArg (coeff m) h5
     simp only [coeff_sum, coeff_monomial, Finset.sum_ite_eq', mem_support_iff, MvPolynomial.coeff_zero_apply] at h6
-    rw [if_pos (by rw [h2]; exact one_ne_zero)] at h6
+    rw [ite_eq_left (by rw [h2]; exact one_ne_zero)] at h6
     have h7 : (Q (g.coeff m)).coeff 0 = 0 := congrArg Subtype.val h6
     rw [h2, map_one, coeff_zero_one] at h7
     exact one_ne_zero h7
@@ -80,7 +80,7 @@ theorem algebraicIndependent_of_isGaussPoint {Q : K →ₐ[k] RealHahnSeries κ}
     simp only [h3]
     refine Finset.sum_subset (fun m hm => ?_) fun m hm hm' => ?_
     · by_contra h0
-      exact mem_support_iff.1 hm (by rw [h1, if_neg h0])
+      exact mem_support_iff.1 hm (by rw [h1, ite_eq_right h0])
     · rw [← h3, notMem_support_iff.1 hm']
       simp
   have h5 := (coeff_zero_eq_zero_iff_norm_lt_one (norm_eval₂_le_of_norm_coeff_le h.1 zero_le_one h2)).1 h4

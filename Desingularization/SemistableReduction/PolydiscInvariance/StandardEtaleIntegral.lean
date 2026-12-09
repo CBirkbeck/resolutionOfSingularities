@@ -74,7 +74,7 @@ def powerDenominators (B : Subalgebra k K) (h : K) (hh : h ∈ B) : Subalgebra k
     rw [this]
     exact Subalgebra.add_mem _ (Subalgebra.mul_mem _ (Subalgebra.pow_mem _ hh _) hm)
       (Subalgebra.mul_mem _ (Subalgebra.pow_mem _ hh _) hn)
-  algebraMap_mem' := fun r => ⟨0, by simpa using Subalgebra.algebraMap_mem B r⟩
+  algebraMap_mem' := fun r => ⟨0, by simp⟩
 
 theorem exists_isStandardEtale_integral_extension {σ : Type} [Fintype σ] (x : σ → K) (hs : IsSeparablyGenerated k x)
     (ht : Algebra.trdeg k K = (Fintype.card σ : ℕ)) (A : Subalgebra k K) (hA : A.FG) (hAF : SpansFractionField A)

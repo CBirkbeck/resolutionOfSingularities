@@ -9,11 +9,11 @@ theorem coeff_pow_char {R : Type u} [CommRing R] (p : ℕ) [hp : Fact p.Prime] [
     coeff m (g ^ p) = if p ∣ m then (coeff (m / p) g) ^ p else 0 := by
   have : CharP R⟦X⟧ p := charP_of_injective_ringHom (f := PowerSeries.C) PowerSeries.C_injective p
   conv_lhs => rw [eq_X_pow_mul_shift_add_trunc (m + 1) g]
-  rw [add_pow_char, mul_pow, ← pow_mul, map_add, coeff_X_pow_mul', if_neg (by nlinarith [hp.out.two_le]),
+  rw [add_pow_char, mul_pow, ← pow_mul, map_add, coeff_X_pow_mul', ite_eq_right (by nlinarith [hp.out.two_le]),
     zero_add, ← Polynomial.coe_pow, Polynomial.coeff_coe, ← Polynomial.map_frobenius_expand,
     Polynomial.coeff_map, Polynomial.coeff_expand hp.out.pos, frobenius_def]
   split_ifs with h
-  · rw [coeff_trunc, if_pos (lt_of_le_of_lt (Nat.div_le_self m p) (Nat.lt_succ_self m))]
+  · rw [coeff_trunc, ite_eq_left (lt_of_le_of_lt (Nat.div_le_self m p) (Nat.lt_succ_self m))]
   · exact zero_pow hp.out.ne_zero
 
 theorem frobenius_finite_of_twist {S : Type u} [CommRing S] (p : ℕ) [ExpChar S p]
@@ -52,24 +52,24 @@ theorem frobenius_finite_powerSeries {R : Type u} [CommRing R] (p : ℕ) [hp : F
         simp only [gen]; ring
       rw [this, coeff_C_mul, coeff_X_pow_mul']
       by_cases h1 : i ≤ m
-      · rw [if_pos h1, coeff_pow_char]
+      · rw [ite_eq_left h1, coeff_pow_char]
         by_cases h2 : p ∣ m - i
-        · rw [if_pos h2, if_pos ⟨h1, h2⟩, coeff_mk]
-        · rw [if_neg h2, if_neg (fun h => h2 h.2), mul_zero]
-      · rw [if_neg h1, if_neg (fun h => h1 h.1), mul_zero]
+        · rw [ite_eq_left h2, ite_eq_left ⟨h1, h2⟩, coeff_mk]
+        · rw [ite_eq_right h2, ite_eq_right (fun h => h2 h.2), mul_zero]
+      · rw [ite_eq_right h1, ite_eq_right (fun h => h1 h.1), mul_zero]
     simp only [hterm]
     rw [Finset.sum_eq_single (m % p)]
     · have h1 : m % p ≤ m := Nat.mod_le m p
       have h2 : p ∣ m - m % p := Nat.dvd_sub_mod m
       have h3 : p * ((m - m % p) / p) + m % p = m := by
         rw [Nat.mul_div_cancel' h2, Nat.sub_add_cancel h1]
-      simp only [if_pos (And.intro h1 h2), h3]
+      simp only [ite_eq_left (And.intro h1 h2), h3]
       conv_lhs => rw [hc (coeff m f)]
       exact Finset.sum_congr rfl fun t _ => mul_comm _ _
     · intro i hi hne
       apply Finset.sum_eq_zero
       intro t _
-      rw [if_neg]
+      rw [ite_eq_right]
       rintro ⟨h1, ⟨k, hk⟩⟩
       have hm : m = p * k + i := by rw [← hk, Nat.sub_add_cancel h1]
       apply hne

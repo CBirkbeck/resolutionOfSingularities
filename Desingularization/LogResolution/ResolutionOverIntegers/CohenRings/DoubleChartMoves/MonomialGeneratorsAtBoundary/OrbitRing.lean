@@ -38,9 +38,11 @@ abbrev quotientLastWeightGrading : ℤ → AddSubgroup (QuotientAdicPow D M₀) 
 
 noncomputable instance instGradedRingLastWeightQuotient : GradedRing (quotientLastWeightGrading D M₀) := gradedRingCoarseGrading
 
+omit [Fact (Nat.Prime p)] in
 theorem mkQuotientAdicPow_mem {l : Fin (j + 1) → ℤ} {z : D.S₁} (hz : z ∈ D.𝒢₁.𝒜 l) : mkQuotientAdicPow D M₀ z ∈ quotientLastWeightGrading D M₀ (l (Fin.last j)) :=
   mem_coarseGrading_of_mem (f := lastWeight) (AddSubgroup.mem_map_of_mem _ hz)
 
+omit [Fact (Nat.Prime p)] in
 theorem mkQuotientAdicPow_inverted_mem_zero : mkQuotientAdicPow D M₀ D.G.g ∈ quotientLastWeightGrading D M₀ 0 := by simpa using mkQuotientAdicPow_mem D M₀ D.hg0
 
 abbrev QuotientAway := Localization.Away (mkQuotientAdicPow D M₀ D.G.g)
@@ -51,6 +53,7 @@ noncomputable instance instGradedRingQuotientAway : GradedRing (awayLastWeightGr
 
 noncomputable abbrev toQuotientAway : D.S₁ →+* QuotientAway D M₀ := (algebraMap (QuotientAdicPow D M₀) (QuotientAway D M₀)).comp (mkQuotientAdicPow D M₀)
 
+omit [Fact (Nat.Prime p)] in
 theorem toQuotientAway_mem {l : Fin (j + 1) → ℤ} {z : D.S₁} (hz : z ∈ D.𝒢₁.𝒜 l) : toQuotientAway D M₀ z ∈ awayLastWeightGrading D M₀ (l (Fin.last j)) :=
   algebraMap_mem_awayGrading (mkQuotientAdicPow_inverted_mem_zero D M₀) (mkQuotientAdicPow_mem D M₀ hz)
 
@@ -60,6 +63,7 @@ abbrev OrbitRing := QuotientAway D M₀ ⧸ truncationIdealAway D M₀
 
 noncomputable abbrev toOrbitRing : D.S₁ →+* OrbitRing D M₀ := (Ideal.Quotient.mk (truncationIdealAway D M₀)).comp (toQuotientAway D M₀)
 
+omit [Fact (Nat.Prime p)] in
 theorem monomial_pow_isHomogeneousElem : SetLike.IsHomogeneousElem (awayLastWeightGrading D M₀) (toQuotientAway D M₀ (D.G.ι₁ D.c.C.monomial ^ M₀)) := by
   have h : ∀ i ∈ (Finset.univ : Finset (Fin D.c.n)), mkQuotientAdicPow D M₀ (D.G.ι₁ (D.c.C.coord i)) ∈ quotientLastWeightGrading D M₀ (D.𝒢.wt i (Fin.last j)) :=
     fun i _ => mkQuotientAdicPow_mem D M₀ (D.hι₁ _ _ (D.𝒢.ht i))
@@ -69,8 +73,10 @@ theorem monomial_pow_isHomogeneousElem : SetLike.IsHomogeneousElem (awayLastWeig
   convert h3 using 1
   simp [toQuotientAway, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, map_prod, map_pow]
 
+omit [Fact (Nat.Prime p)] in
 theorem naturalEquation_isHomogeneousElem : SetLike.IsHomogeneousElem (awayLastWeightGrading D M₀) (toQuotientAway D M₀ D.G.FFn) := ⟨_, toQuotientAway_mem D M₀ D.hFFn0⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem truncationIdealAway_isHomogeneous : (truncationIdealAway D M₀).IsHomogeneous (awayLastWeightGrading D M₀) := by
   rw [truncationIdealAway, truncationIdeal, Ideal.map_span]
   apply Ideal.homogeneous_span
@@ -91,17 +97,21 @@ instance instIsNoetherianRingOrbitRing : IsNoetherianRing (OrbitRing D M₀) := 
   have : IsNoetherianRing D.S₁ := D.G.noeth
   infer_instance
 
+omit [Fact (Nat.Prime p)] in
 theorem toOrbitRing_mem {l : Fin (j + 1) → ℤ} {z : D.S₁} (hz : z ∈ D.𝒢₁.𝒜 l) : toOrbitRing D M₀ z ∈ orbitRingGrading D M₀ (l (Fin.last j)) :=
   map_mem_imageGrading _ _ (toQuotientAway_mem D M₀ hz)
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_toOrbitRing_inverted : IsUnit (toOrbitRing D M₀ D.G.g) :=
   (IsLocalization.Away.algebraMap_isUnit (mkQuotientAdicPow D M₀ D.G.g)).map (Ideal.Quotient.mk (truncationIdealAway D M₀))
 
+omit [Fact (Nat.Prime p)] in
 theorem toOrbitRing_eq_zero_of_mem_truncationIdeal {y : D.S₁} (hy : y ∈ truncationIdeal p D M₀) : toOrbitRing D M₀ y = 0 := by
   simp only [toOrbitRing, RingHom.comp_apply]
   rw [Ideal.Quotient.eq_zero_iff_mem]
   exact Ideal.mem_map_of_mem _ hy
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_pow_mul_mem_sup_of_toOrbitRing_mem_map (hcc : extAdicIdeal D ^ M₀ ≤ truncationIdeal p D M₀) {I : Ideal D.S₁} {w : D.S₁}
     (h : toOrbitRing D M₀ w ∈ I.map (toOrbitRing D M₀)) : ∃ e : ℕ, D.G.g ^ e * w ∈ I ⊔ truncationIdeal p D M₀ := by
   have h1 : toQuotientAway D M₀ w ∈ (I ⊔ truncationIdeal p D M₀).map (toQuotientAway D M₀) := by
@@ -125,6 +135,7 @@ theorem exists_pow_mul_mem_sup_of_toOrbitRing_mem_map (hcc : extAdicIdeal D ^ M�
   have h3 := Ideal.mem_quotient_iff_mem_sup.1 h2
   exact (sup_le le_rfl (hcc.trans le_sup_right)) h3
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_toOrbitRing_eq_mul_pow (a : OrbitRing D M₀) : ∃ (y : D.S₁) (n : ℕ), toOrbitRing D M₀ y = a * toOrbitRing D M₀ D.G.g ^ n := by
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective a
   obtain ⟨⟨b, ⟨_, n, rfl⟩⟩, hb⟩ := IsLocalization.surj (Submonoid.powers (mkQuotientAdicPow D M₀ D.G.g)) x
@@ -134,6 +145,7 @@ theorem exists_toOrbitRing_eq_mul_pow (a : OrbitRing D M₀) : ∃ (y : D.S₁) 
   simp only [toOrbitRing, toQuotientAway, RingHom.comp_apply]
   rw [← map_pow, ← map_pow, ← map_mul, ← hb]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_toOrbitRing_inverted_mul_eq_one : ∃ v ∈ orbitRingGrading D M₀ 0, toOrbitRing D M₀ D.G.g * v = 1 := by
   refine ⟨Ideal.Quotient.mk _ (IsLocalization.mk' (QuotientAway D M₀) (1 : QuotientAdicPow D M₀)
     (⟨mkQuotientAdicPow D M₀ D.G.g, Submonoid.mem_powers _⟩ : Submonoid.powers _)), map_mem_imageGrading _ _ ⟨1, 1, ?_, ?_⟩, ?_⟩
@@ -142,6 +154,7 @@ theorem exists_toOrbitRing_inverted_mul_eq_one : ∃ v ∈ orbitRingGrading D M�
   · simp only [toOrbitRing, toQuotientAway, RingHom.comp_apply]
     rw [← map_mul, mul_comm, IsLocalization.mk'_spec, map_one, map_one]
 
+omit [Fact (Nat.Prime p)] in
 theorem toOrbitRing_mem_of_pow_mul_sub_mem_truncationIdeal {l : Fin (j + 1) → ℤ} {z z' : D.S₁} {m m' k : ℕ} (hz' : z' ∈ D.𝒢₁.𝒜 l)
     (h : D.G.g ^ k * (z * D.G.g ^ m' - z' * D.G.g ^ m) ∈ truncationIdeal p D M₀) :
     toOrbitRing D M₀ z ∈ orbitRingGrading D M₀ (l (Fin.last j)) := by
@@ -161,6 +174,7 @@ theorem toOrbitRing_mem_of_pow_mul_sub_mem_truncationIdeal {l : Fin (j + 1) → 
     (SetLike.pow_mem_graded m' hv)
   simpa using h1
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_toOrbitRing_of_mul_sub_pow_mem {ν ν' : D.S₁} {k : ℕ} (h : ν * ν' - D.G.g ^ k ∈ truncationIdeal p D M₀) : IsUnit (toOrbitRing D M₀ ν) := by
   have e := toOrbitRing_eq_zero_of_mem_truncationIdeal D M₀ h
   rw [map_sub, sub_eq_zero, map_mul] at e

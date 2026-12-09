@@ -6,8 +6,10 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_point_of_eq_top {w : LocalSeminorm k K} (hw : w.R = ⊤) (x : K) : x ∈ w.R := by rw [hw]; exact Algebra.mem_top
 
+omit [FaithfulSMul k K] in
 theorem apply_zero {w : LocalSeminorm k K} (hw : w.R = ⊤) : w.v 0 = 0 :=
   (w.supp 0 (mem_point_of_eq_top hw 0)).2 (fun h => h.2.1 rfl)
 
@@ -16,17 +18,20 @@ def valuationSubalgebra (w : LocalSeminorm k K) (hw : w.R = ⊤) : Subalgebra k 
   mul_mem' {x y} hx hy := by
     show w.v (x * y) ≤ 1
     rw [w.mul x (mem_point_of_eq_top hw x) y (mem_point_of_eq_top hw y)]
-    exact mul_le_one₀ hx (w.nonneg y) hy
+    exact (mul_le_of_le_one_left (w.nonneg y) hx).trans hy
   one_mem' := by show w.v 1 ≤ 1; rw [w.one]
   add_mem' {x y} hx hy := (w.add x (mem_point_of_eq_top hw x) y (mem_point_of_eq_top hw y)).trans (max_le hx hy)
   zero_mem' := by show w.v 0 ≤ 1; rw [apply_zero hw]; exact zero_le_one
   algebraMap_mem' c := w.triv c
 
+omit [FaithfulSMul k K] in
 theorem mem_valuationSubalgebra {w : LocalSeminorm k K} (hw : w.R = ⊤) {x : K} : x ∈ valuationSubalgebra w hw ↔ w.v x ≤ 1 := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem apply_mul_apply_inv {w : LocalSeminorm k K} (hw : w.R = ⊤) {x : K} (hx : x ≠ 0) : w.v x * w.v x⁻¹ = 1 := by
   rw [← w.mul x (mem_point_of_eq_top hw x) x⁻¹ (mem_point_of_eq_top hw _), mul_inv_cancel₀ hx, w.one]
 
+omit [FaithfulSMul k K] in
 theorem isValuationSubalgebra_valuationSubalgebra (w : LocalSeminorm k K) (hw : w.R = ⊤) : IsValuationSubalgebra (valuationSubalgebra w hw) := by
   intro x
   by_cases hx : x = 0
@@ -36,6 +41,7 @@ theorem isValuationSubalgebra_valuationSubalgebra (w : LocalSeminorm k K) (hw : 
     have := apply_mul_apply_inv hw hx
     nlinarith [h.1, h.2]
 
+omit [FaithfulSMul k K] in
 theorem dominates_valuationSubalgebra {w : LocalSeminorm k K} (hw : w.R = ⊤) {R : Subalgebra k K} (hc : w.IsCentredAt R) :
     Dominates (valuationSubalgebra w hw) R := by
   refine ⟨fun x hx => (hc.2 x hx).1, ?_⟩
@@ -52,6 +58,7 @@ theorem center_unique (hB : ChartAxioms k) (hV : VarietyProperties k) {X : Point
     (hc' : w.IsCentredAt R') : R = R' :=
   hV.dom_eq hX hR hR' (hB.val (isValuationSubalgebra_valuationSubalgebra w hw)).1 (dominates_valuationSubalgebra hw hc) (dominates_valuationSubalgebra hw hc')
 
+omit [FaithfulSMul k K] in
 theorem apply_le_of_mem_spanIn {w : LocalSeminorm k K} (hw : w.R = ⊤) {R : Subalgebra k K} (hc : w.IsCentredAt R) {S : Set K}
     {M : ℝ} (hM0 : 0 ≤ M) (hS : ∀ g ∈ S, w.v g ≤ M) {f : K} (hf : f ∈ spanIn R S) : w.v f ≤ M := by
   rw [spanIn, SetLike.mem_coe] at hf

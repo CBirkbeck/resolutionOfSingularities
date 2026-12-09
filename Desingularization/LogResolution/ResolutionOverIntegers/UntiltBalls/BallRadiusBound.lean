@@ -75,7 +75,7 @@ theorem exists_eq_sum_X_mul_of_constantCoeff_eq_zero {R : Type*} [CommRing R] {n
   · subst hm
     rw [coeff_zero_eq_constantCoeff_apply, hg]
     refine (Finset.sum_eq_zero fun i _ => ?_).symm
-    rw [if_neg]
+    rw [ite_eq_right]
     rw [Finsupp.single_le_iff]; simp
   · have hne : m.support.Nonempty := Finsupp.support_nonempty_iff.2 hm
     have hi0 : m (m.support.min' hne) ≠ 0 :=
@@ -86,7 +86,7 @@ theorem exists_eq_sum_X_mul_of_constantCoeff_eq_zero {R : Type*} [CommRing R] {n
     rw [Finset.sum_eq_single (m.support.min' hne)]
     · have hle : Finsupp.single (m.support.min' hne) 1 ≤ m := by
         rw [Finsupp.single_le_iff]; omega
-      rw [if_pos hle, if_pos, tsub_add_cancel_of_le hle]
+      rw [ite_eq_left hle, ite_eq_left, tsub_add_cancel_of_le hle]
       intro j hj
       simp [(ne_of_lt hj).symm, hlt j hj]
     · intro i _ hi
@@ -100,6 +100,7 @@ theorem exists_eq_sum_X_mul_of_constantCoeff_eq_zero {R : Type*} [CommRing R] {n
         exact hi0 this
     · simp
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_C {n : ℕ} (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (c : WittVector p O) : ψ (C c) = c := by
   rw [MvPowerSeries.c_eq_algebraMap, AlgHom.commutes]; rfl

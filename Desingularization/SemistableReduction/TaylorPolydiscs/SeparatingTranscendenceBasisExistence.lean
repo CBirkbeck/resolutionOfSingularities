@@ -16,9 +16,9 @@ theorem isTranscendenceBasis_of_isSeparatingTranscendenceBasis {E : Type u} [Fie
   set F := IntermediateField.adjoin k (Set.range x)
   set R := Algebra.adjoin k (Set.range x)
   have hle : R ≤ F.toSubalgebra := IntermediateField.algebra_adjoin_le_adjoin k _
-  letI : Algebra R F := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI : IsScalarTower R F E := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Algebra.IsAlgebraic R F := by
+  let : Algebra R F := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have : IsScalarTower R F E := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : Algebra.IsAlgebraic R F := by
     refine ⟨fun y => ?_⟩
     obtain ⟨r, hr, s, hs, hrs⟩ := IntermediateField.mem_adjoin_iff_div.1 y.2
     by_cases hs0 : s = 0
@@ -65,13 +65,13 @@ theorem isSeparatingTranscendenceBasisOver_bot {L : Type u} [Field L] [Algebra k
     have hle : F ≤ F'.restrictScalars k :=
       IntermediateField.adjoin_le_iff.2 fun x hx => (IntermediateField.mem_restrictScalars k).2
         (IntermediateField.subset_adjoin (⊥ : IntermediateField k L) (Set.range y) hx)
-    letI : Algebra F F' := RingHom.toAlgebra
+    let : Algebra F F' := RingHom.toAlgebra
       { toFun := fun x => ⟨x.1, (IntermediateField.mem_restrictScalars k).1 (hle x.2)⟩
         map_one' := rfl
         map_mul' := fun _ _ => rfl
         map_zero' := rfl
         map_add' := fun _ _ => rfl }
-    haveI : IsScalarTower F F' L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    have : IsScalarTower F F' L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     exact IsSeparable.tower_top F' (h.2 g)
 
 variable (p : ℕ) [Fact p.Prime]
@@ -91,14 +91,14 @@ theorem essFiniteType_of_pow_mem {K : Type u} [Field K] [Algebra k K] [CharP K p
     | add x y _ _ hx hy => rw [add_pow_char_pow]; exact add_mem hx hy
     | inv x _ hx => rw [inv_pow]; exact inv_mem hx
     | mul x y _ _ hx hy => rw [mul_pow]; exact mul_mem hx hy
-  haveI : Algebra.IsAlgebraic F0 K := by
+  have : Algebra.IsAlgebraic F0 K := by
     refine ⟨fun g => IsIntegral.isAlgebraic ?_⟩
     refine ⟨Polynomial.X ^ p ^ a - Polynomial.C ⟨g ^ p ^ a, hpow g⟩,
       Polynomial.monic_X_pow_sub_C _ (pow_ne_zero _ (Fact.out : p.Prime).ne_zero), ?_⟩
     rw [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_C]
     exact sub_self _
-  haveI : Algebra.EssFiniteType F0 K := Algebra.EssFiniteType.of_comp k F0 K
-  haveI : Module.Finite F0 K := Algebra.finite_of_essFiniteType_of_isAlgebraic
+  have : Algebra.EssFiniteType F0 K := Algebra.EssFiniteType.of_comp k F0 K
+  have : Module.Finite F0 K := Algebra.finite_of_essFiniteType_of_isAlgebraic
   let Msub : Submodule F0 K :=
     { carrier := M
       add_mem' := fun hx hy => add_mem hx hy
@@ -106,7 +106,7 @@ theorem essFiniteType_of_pow_mem {K : Type u} [Field K] [Algebra k K] [CharP K p
       smul_mem' := fun c x hx => by
         show (c : K) * x ∈ M
         exact mul_mem (hF0M c.2) hx }
-  haveI : IsNoetherian F0 K := IsNoetherian.iff_fg.2 inferInstance
+  have : IsNoetherian F0 K := IsNoetherian.iff_fg.2 inferInstance
   obtain ⟨b, hb⟩ := IsNoetherian.noetherian Msub
   rw [IntermediateField.essFiniteType_iff]
   classical
@@ -149,13 +149,13 @@ theorem exists_isSeparatingTranscendenceBasis_of_pow_mem (hTS : ThickOfRadicialS
     (v : Valuation K ℝ≥0) (hv : Desingularization.IsRankOneFunctionFieldValuation k v) (hth : HasBoundedDerivations k v) {n : ℕ} (t : Fin n → K)
     (ht : IsSeparatingTranscendenceBasis k t) (M : IntermediateField k K) (a : ℕ) (hM : ∀ g : K, g ^ p ^ a ∈ M) :
     ∃ t' : Fin n → M, IsSeparatingTranscendenceBasis k t' := by
-  haveI : Algebra.EssFiniteType k K := hv.1
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : Algebra.EssFiniteType k K := hv.1
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have hMe := essFiniteType_of_pow_mem p M a hM
   have hthM := hTS K v hv.1 hth M a hM
-  obtain ⟨n', τ, -, hτ⟩ := Desingularization.SemistableReduction.AlgClosedValuedFields.AlgClosedValuedFields.existsAlmostOrthogonalPBasis p M (v.comap (algebraMap M K)) hMe hthM 2
+  obtain ⟨n', τ, -, hτ⟩ := Desingularization.SemistableReduction.AlgClosedValuedFields.existsAlmostOrthogonalPBasis p M (v.comap (algebraMap M K)) hMe hthM 2
     (by norm_num)
-  haveI : Algebra.IsAlgebraic M K := by
+  have : Algebra.IsAlgebraic M K := by
     refine ⟨fun g => IsIntegral.isAlgebraic ?_⟩
     refine ⟨Polynomial.X ^ p ^ a - Polynomial.C ⟨g ^ p ^ a, hM g⟩,
       Polynomial.monic_X_pow_sub_C _ (pow_ne_zero _ (Fact.out : p.Prime).ne_zero), ?_⟩

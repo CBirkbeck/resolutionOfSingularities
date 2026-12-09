@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω]
 variable {κ₀ : IntermediateField k Ω} {p : ℕ} [hpf : Fact p.Prime] [CharP k p]
 
+omit hpf in
 theorem charP_separableClosureField : CharP (separableClosureField κ₀) p :=
   charP_of_injective_algebraMap (algebraMap k (separableClosureField κ₀)).injective p
 

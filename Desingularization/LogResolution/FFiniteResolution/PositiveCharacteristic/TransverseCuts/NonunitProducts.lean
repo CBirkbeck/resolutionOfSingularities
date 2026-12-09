@@ -106,7 +106,7 @@ theorem mul_mem_spanIn_nonunitProducts {O R ξ : Subalgebra k K} (hLoc : IsLocal
   rw [Subalgebra.smul_def, smul_eq_mul] at this; exact this
 
 theorem exists_pow_mul_mem_sq_sup_span_range (hB : SubalgebraSpecProperties k) {O ξ : Subalgebra k K} (hO : GlobalPresentations.IsAffineChart O) (hξ : ξ ∈ spec O) {φ : K}
-    (hφ : φ ∈ O) (hφ0 : φ ≠ 0) {r c : ℕ} (x : Fin r → K) (hx : ∀ i, x i ∈ O)
+    (hφ : φ ∈ O) (hφ0 : φ ≠ 0) {r c : ℕ} (x : Fin r → K) (_ : ∀ i, x i ∈ O)
     (hloc : ∀ R ∈ spec O, R ≤ ξ → IsUnitIn R φ → ∃ y : Fin c → K,
       closureIdeal ξ R = spanIn R (Set.range x ∪ Set.range y) ∧ IsMinimalGenerators ξ (Fin.append x y)) :
     ∃ t : ℕ, ∀ m ∈ interSubmodule (le_of_mem_spec hξ) (spanInterNonunits O ξ) (maximalSqSupSpanRange ξ x),
@@ -123,7 +123,7 @@ theorem exists_pow_mul_mem_sq_sup_span_range (hB : SubalgebraSpecProperties k) {
     · obtain ⟨i, hiO, hiξ, hiR⟩ := hc
       refine ⟨i, hiO, hiR, Submodule.mem_sup_left (Submodule.mul_mem_mul ?_ hm.1)⟩
       exact (mem_spanInterNonunits_iff hξl hOξ).2 ⟨hiO, hOξ hiO, hiξ⟩
-    · push_neg at hc
+    · push Not at hc
       have hRξ := le_of_forall_not_isUnitIn hB hR hOξ (fun i hi h1 h2 => hc i hi h1 h2)
       have hLoc := (hB.spec_iff.1 hR).2
       obtain ⟨y, hcl, hMG⟩ := hloc R hR hRξ hRφ
@@ -176,7 +176,7 @@ theorem exists_pow_mem_spanIn_of_prod_mem_radicalIn (hB : SubalgebraSpecProperti
   by_cases hc : ∃ i ∈ O, ¬ IsUnitIn ξ i ∧ IsUnitIn R i
   · obtain ⟨i, hiO, hiξ, hiR⟩ := hc
     exact ⟨i, Or.inr ⟨hiO, hOξ hiO, hiξ⟩, hiR⟩
-  · push_neg at hc
+  · push Not at hc
     have hRξ := le_of_forall_not_isUnitIn hB hR hOξ (fun i hi h1 h2 => hc i hi h1 h2)
     have hLoc := (hB.spec_iff.1 hR).2
     obtain ⟨_, n, w, hw, hn⟩ := mem_radicalIn_singleton_iff.1 (hloc R hR hRξ hRφ)

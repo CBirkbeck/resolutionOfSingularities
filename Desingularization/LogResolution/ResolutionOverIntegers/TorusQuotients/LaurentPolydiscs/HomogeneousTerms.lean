@@ -9,7 +9,6 @@ universe u
 section
 variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K']
 
-namespace LaurentPresentation
 
 theorem exists_valuationSubalgebra_dominates (O : Subalgebra k K') [IsLocalRing O] :
     ∃ W : Subalgebra k K', (∀ z : K', z ∈ W ∨ z⁻¹ ∈ W) ∧ Dominates W O := by
@@ -34,7 +33,6 @@ theorem exists_valuationSubalgebra_dominates (O : Subalgebra k K') [IsLocalRing 
   rw [inv_eq_of_mul_eq_one_right h1]
   exact (↑w⁻¹ : L.toSubring).2
 
-end LaurentPresentation
 end
 
 end Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentPresentation

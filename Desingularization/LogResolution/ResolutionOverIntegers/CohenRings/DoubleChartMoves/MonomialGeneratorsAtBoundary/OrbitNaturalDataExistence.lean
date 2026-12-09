@@ -23,6 +23,7 @@ theorem sum_piSingle_mul {n : ℕ} (f : Fin n → ℤ) (i : Fin n) (a : ℕ) :
   rw [Finset.sum_eq_single i (fun k _ hk => by rw [Pi.single_eq_of_ne hk]; simp) (by simp),
     Pi.single_eq_same]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_prod_pow_eq_mul_chartMap_monomial (D : NaturalChartAtPoint p F₀ N X' V R) (wX : D.S₁ → Fin (j + 1) → ℤ) (a : D.S₁ → ℕ) (s : Finset D.S₁)
     (hs : ∀ x ∈ s, (∃ i, x = D.G.ι₁ (D.c.C.coord i) ∧ wX x = D.𝒢.wt i) ∨ wX x = 0) :
     ∃ (A : Fin D.c.n → ℕ) (c : D.S₁), ∏ x ∈ s, x ^ a x = c * D.G.ι₁ (∏ i, D.c.C.coord i ^ A i) ∧
@@ -48,6 +49,7 @@ end OrbitIdeal
 
 set_option maxHeartbeats 800000 in
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TorusOrbitGenerators.OrbitIdeal in
+omit [Fact (Nat.Prime p)] in
 theorem nonempty_orbitNaturalData (D : NaturalChartAtPoint p F₀ N X' V R)
     (xsR : ∀ i ∈ D.c.C.xs, ((D.c.xA i : D.c.A) : K') ∈ nonUnitsIn R) {x : Subalgebra Λ K'} (hxR : x ≤ R)
     (had : IsOrbitAdaptedAt p (naturalGradedChart p D xsR) x) (M₀ : ℕ) (hM : 1 ≤ M₀) : Nonempty (OrbitNaturalData p D M₀) := by
@@ -92,8 +94,8 @@ theorem nonempty_orbitNaturalData (D : NaturalChartAtPoint p F₀ N X' V R)
   have hwX : ∀ y, (∃ i, y = D.G.ι₁ (D.c.C.coord i) ∧ wX y = D.𝒢.wt i) ∨
       (wX y = 0 ∧ ¬ ∃ i, y = D.G.ι₁ (D.c.C.coord i)) := fun y => by
     by_cases h : ∃ i, y = D.G.ι₁ (D.c.C.coord i)
-    · exact Or.inl ⟨h.choose, h.choose_spec, dif_pos h⟩
-    · exact Or.inr ⟨dif_neg h, h⟩
+    · exact Or.inl ⟨h.choose, h.choose_spec, dite_eq_left h⟩
+    · exact Or.inr ⟨dite_eq_right h, h⟩
   have htu : IsUnit (D.c.C.coord iν) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogLiftAtBoundaryPoint.isUnit_of_isUnit_mk_definingEquation D.c.C (by
     rw [← D.c.hx, ← hν]; exact ν.isUnit.map _)
   obtain ⟨t', ht'⟩ := htu.exists_right_inv

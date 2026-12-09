@@ -92,6 +92,7 @@ theorem exists_productChartRing_point_of_isometric (C : MonomialChart (normValua
     rw [hf, norm_div, h1', div_one] at hlt
     exact hlt
 
+omit [IsUltrametricDist Ω] in
 theorem exists_common_denominator {A : Type u} [CommRing A] (ev : A →+* Ω) (F : Set Ω)
     (hfr : ∀ f ∈ F, ∃ g h, ev h ≠ 0 ∧ f = ev g / ev h) {ι : Type*} (S : Finset ι) (c : ι → Ω)
     (hc : ∀ i ∈ S, c i ∈ F) : ∃ h, ev h ≠ 0 ∧ ∀ i ∈ S, ∃ g, c i * ev h = ev g := by
@@ -116,7 +117,7 @@ theorem isGaussTuple_of_forall_norm_coeff_le {A : Type u} [CommRing A] (ev : A �
   classical
   refine ⟨fun i => ?_, fun p d => ?_⟩
   · have h1 := hG (X i) (Finsupp.single i 1)
-    rw [coeff_X, eval₂_X, if_pos rfl, map_one, norm_one] at h1
+    rw [coeff_X, eval₂_X, ite_eq_left rfl, map_one, norm_one] at h1
     have h2 : ‖x i‖ = 1 := le_antisymm (hx i) h1
     show ‖x i‖₊ = 1
     exact NNReal.eq (by simpa using h2)
@@ -129,9 +130,9 @@ theorem isGaussTuple_of_forall_norm_coeff_le {A : Type u} [CommRing A] (ev : A �
       intro d
       by_cases hd : d ∈ p.support
       · rw [hg d hd]
-        simp [hqd, coeff_sum, coeff_monomial, hd]
+        simp [hqd, coeff_monomial, hd]
       · have h0 : p.coeff d = 0 := notMem_support_iff.1 hd
-        simp [hqd, coeff_sum, coeff_monomial, hd, h0]
+        simp [hqd, coeff_monomial, hd, h0]
     have he : eval₂ ev x q = eval₂ (F.val : F →+* Ω) x p * ev h := by
       rw [eval₂_eq' (F.val : F →+* Ω) x p, Finset.sum_mul]
       simp only [hqd, eval₂_sum, eval₂_monomial, Finsupp.prod_pow]
@@ -170,6 +171,7 @@ theorem isGaussTuple_map_of_isometry (F : IntermediateField k Ω) {N : ℕ} {x :
   rw [e3, hw]
   exact h
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_div_of_le_adjoin_range {A : Type u} [CommRing A] [Algebra k A] (ev : A →ₐ[k] Ω) (F : IntermediateField k Ω)
     (hF : F ≤ IntermediateField.adjoin k (Set.range ev)) :
     ∀ f ∈ F, ∃ g h, (ev : A →+* Ω) h ≠ 0 ∧ f = (ev : A →+* Ω) g / (ev : A →+* Ω) h := by
@@ -183,6 +185,7 @@ theorem exists_eq_div_of_le_adjoin_range {A : Type u} [CommRing A] [Algebra k A]
   · exact ⟨0, 1, by simp, by simp [h0]⟩
   · exact ⟨g, h, h0, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_algHom_mem {F : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} (φ : adjoinTuple F b →ₐ[k] Ω)
     (M : IntermediateField k Ω) (hF : ∀ (f : F) (f' : adjoinTuple F b), (f : Ω) = f' → φ f' ∈ M)
     (hb : ∀ i (f' : adjoinTuple F b), (f' : Ω) = b i → φ f' ∈ M) : ∀ x, φ x ∈ M := by

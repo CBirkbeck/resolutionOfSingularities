@@ -14,7 +14,7 @@ variable {p : ℕ} [Fact p.Prime]
 theorem add_pow_char_of_natCast_eq_zero {R : Type*} [CommRing R] (hp0 : (p : R) = 0) (x y : R) : (x + y) ^ p = x ^ p + y ^ p := by
   rcases subsingleton_or_nontrivial R with hR | hR
   · exact Subsingleton.elim _ _
-  · haveI : CharP R p := (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).mpr hp0
+  · have : CharP R p := (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).mpr hp0
     exact add_pow_char (R := R) (p := p) x y
 
 section
@@ -32,7 +32,9 @@ def toFrobeniusTwist (p : ℕ) {A : Type*} (a : A) : FrobeniusTwist p A := a
 
 def ofFrobeniusTwist (p : ℕ) {A : Type*} (a : FrobeniusTwist p A) : A := a
 
+omit [CharP C p] in
 theorem frobeniusTwistIncludeLeft_apply (c : C) : frobeniusTwistIncludeLeft (p := p) A C c = c ⊗ₜ[A] (1 : FrobeniusTwist p A) := rfl
+omit [CharP C p] in
 theorem frobeniusTwistIncludeRight_apply (a : A) : frobeniusTwistIncludeRight (p := p) A C a = (1 : C) ⊗ₜ[A] toFrobeniusTwist p a := rfl
 
 theorem relativeFrobenius_frobeniusTwistIncludeLeft (c : C) : relativeFrobenius (p := p) A C (frobeniusTwistIncludeLeft (p := p) A C c) = c ^ p := by
@@ -44,13 +46,16 @@ theorem relativeFrobenius_frobeniusTwistIncludeRight (a : A) : relativeFrobenius
   rw [frobeniusTwistIncludeRight_apply, relativeFrobenius_tmul, one_pow, one_mul]
   rfl
 
+omit [CharP C p] in
 theorem frobeniusTwistIncludeLeft_algebraMap (a : A) : frobeniusTwistIncludeLeft (p := p) A C (algebraMap A C a) = frobeniusTwistIncludeRight (p := p) A C (a ^ p) := by
   rw [frobeniusTwistIncludeLeft_apply, frobeniusTwistIncludeRight_apply, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul, Algebra.smul_def, mul_one]
   rfl
 
+omit [CharP C p] in
 theorem frobeniusTwistIncludeLeft_mul_frobeniusTwistIncludeRight (c : C) (a : A) : frobeniusTwistIncludeLeft (p := p) A C c * frobeniusTwistIncludeRight (p := p) A C a = c ⊗ₜ[A] toFrobeniusTwist p a := by
   rw [frobeniusTwistIncludeLeft_apply, frobeniusTwistIncludeRight_apply, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
 
+omit [CharP C p] in
 theorem tmul_eq_frobeniusTwistIncludeLeft_mul (c : C) (a : FrobeniusTwist p A) :
     c ⊗ₜ[A] a = frobeniusTwistIncludeLeft (p := p) A C c * frobeniusTwistIncludeRight (p := p) A C (ofFrobeniusTwist p a) :=
   (frobeniusTwistIncludeLeft_mul_frobeniusTwistIncludeRight c (ofFrobeniusTwist p a)).symm
@@ -59,17 +64,16 @@ theorem pow_eq_frobeniusTwistIncludeLeft_relativeFrobenius (x : TensorProduct A 
     x ^ p = frobeniusTwistIncludeLeft (p := p) A C (relativeFrobenius (p := p) A C x) := by
   have hp0 : ((p : ℕ) : TensorProduct A C (FrobeniusTwist p A)) = 0 := by
     rw [← map_natCast (frobeniusTwistIncludeLeft (p := p) A C) p, CharP.cast_eq_zero, map_zero]
-  induction x using TensorProduct.induction_on with
-  | zero => rw [map_zero, map_zero, zero_pow (Fact.out : p.Prime).ne_zero]
+  induction x using TensorProduct.inductionOn with
   | tmul c a =>
     rw [tmul_eq_frobeniusTwistIncludeLeft_mul, mul_pow, map_mul, relativeFrobenius_frobeniusTwistIncludeLeft, relativeFrobenius_frobeniusTwistIncludeRight, map_mul, map_pow, frobeniusTwistIncludeLeft_algebraMap, map_pow]
   | add x y hx hy => rw [add_pow_char_of_natCast_eq_zero hp0, hx, hy, map_add, map_add]
 
+omit [CharP C p] in
 theorem exists_sub_sum_frobeniusTwistIncludeLeft_mul_mem {ι : Type*} [Fintype ι] (P : Ideal A) (e : ι → A)
     (hA : ∀ a : A, ∃ g : ι → A, a - ∑ i, g i ^ p * e i ∈ P) (x : TensorProduct A C (FrobeniusTwist p A)) :
     ∃ c : ι → C, x - ∑ i, frobeniusTwistIncludeLeft (p := p) A C (c i) * frobeniusTwistIncludeRight (p := p) A C (e i) ∈ P.map (frobeniusTwistIncludeRight (p := p) A C) := by
-  induction x using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
+  induction x using TensorProduct.inductionOn with
   | tmul c0 a =>
     obtain ⟨g, hg⟩ := hA (ofFrobeniusTwist p a)
     refine ⟨fun i => c0 * algebraMap A C (g i), ?_⟩
@@ -103,6 +107,7 @@ noncomputable def lastVariablesMonomial (p : ℕ) (Q : AddSubmonoid (Fin r → �
     ToricPolynomialRing (ZMod p) Q (c' + c'') :=
   NilpotentLifting.monomial (fun j => (X (Fin.natAdd c' j) : ToricPolynomialRing (ZMod p) Q (c' + c''))) α
 
+omit [Fact (Nat.Prime p)] in
 theorem lastVariablesHom_X (j : Fin c'') : lastVariablesHom p Q c' c'' (X j) = X (Fin.natAdd c' j) := by
   simp [lastVariablesHom]
 

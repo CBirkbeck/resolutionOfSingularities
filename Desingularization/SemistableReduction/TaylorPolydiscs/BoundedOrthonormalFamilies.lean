@@ -9,6 +9,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.CoeffNormBoun
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {m : ℕ}
 
+omit [IsUltrametricDist P] in
 theorem exists_orthonormal_family_of_bounded (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
     (O : Subalgebra P (MvPowerSeries (Fin m) P)) (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f)
     (Em : Type u) [NormedField Em] [IsUltrametricDist Em] (ψ : O →+* Em)
@@ -20,7 +21,7 @@ theorem exists_orthonormal_family_of_bounded (hsph : Desingularization.Absorbing
       (∀ (c : Fin d → P) b, ∃ J, ‖c b‖ ≤ ‖coeff J (∑ b', c b' • y b')‖) ∧
       ∀ s, w s = ∑ b, D s b • y b := by
   classical
-  letI : Algebra P Em := (ψ.comp (algebraMap P O)).toAlgebra
+  let : Algebra P Em := (ψ.comp (algebraMap P O)).toAlgebra
   have hAlg : ∀ c : P, algebraMap P Em c = ψ (algebraMap P O c) := fun c => rfl
   have hE : ∀ c : P, ‖algebraMap P Em c‖ = ‖c‖ := by
     intro c; rw [hAlg, hψ]
@@ -75,7 +76,7 @@ theorem exists_orthonormal_family_of_bounded (hsph : Desingularization.Absorbing
     exact this
   have hcoe : ∀ c : Fin b → P, ((∑ q, c q • z q : O) : MvPowerSeries (Fin m) P) =
       ∑ q, c q • ((z q : O) : MvPowerSeries (Fin m) P) := by
-    intro c; simp [Subalgebra.coe_smul]
+    intro c; simp
   have hD : ∀ s, ∃ Ds : Fin b → P, w s = ∑ q, Ds q • ((z q : O) : MvPowerSeries (Fin m) P) := by
     intro s
     obtain ⟨cc, hcc⟩ := (Submodule.mem_span_range_iff_exists_fun P).1 (hy s)

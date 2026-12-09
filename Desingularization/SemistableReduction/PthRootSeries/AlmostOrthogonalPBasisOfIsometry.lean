@@ -11,6 +11,7 @@ section
 variable {F S : Type u} [Field F] [NormedField S] [IsUltrametricDist S] {p : ℕ} [hp : Fact p.Prime]
   [CharP S p] {σ τ : Type} [Fintype σ] [DecidableEq σ] [DecidableEq τ]
 
+omit [IsUltrametricDist S] [DecidableEq τ] in
 lemma supported_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries τ S) {n : ℕ}
     (h : ∀ i ∈ s, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (f i)) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (∑ i ∈ s, f i) := by
   classical
@@ -23,6 +24,7 @@ lemma supported_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries τ S)
 instance instCharPMvPowerSeries : CharP (MvPowerSeries τ S) p :=
   charP_of_injective_ringHom (f := (C : S →+* MvPowerSeries τ S)) MvPowerSeries.C_injective p
 
+omit [IsUltrametricDist S] in
 theorem ringHom_ext_of_constantCoeff_of_pBasis (u : σ → F)
     (hspan : ∀ x : F, ∃ a : (σ → Fin p) → F, x = ∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p)
     (T1 T2 : F →+* MvPowerSeries τ S) (hc : ∀ x, constantCoeff (T1 x) = constantCoeff (T2 x))

@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem wallQuotientMemBlowupWeightZero_of_theories (hB : SubalgebraSpectrumProperties k) (hI : CoherentIdealProperties k) (hV : NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) (hGrad : GradingProperties k) (hNF : NormalizationFinite k)
     (hNI : NormalizationInvariant k) (hMu : ExistsMuPowerGrading k) (hGL : MuInvariantChartDescends k) (hWP : WallIdealsPrincipal k) (hQU : WallQuotientLiesOverOpen k) : WallValuations.WallQuotientMemBlowupWeightZero k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ R' hR' R₀ hR₀ hdq
@@ -85,7 +86,7 @@ theorem wallQuotientMemBlowupWeightZero_of_theories (hB : SubalgebraSpectrumProp
   choose ge hge using hw
   set T : Set A.K := Set.range (fun t : S => (ge t).1 ^ M * (g₀ / f₀) ^ (-(ge t).2)) with hT
   have hTf : T.Finite := by
-    haveI := hSf.to_subtype
+    have := hSf.to_subtype
     exact Set.finite_range _
   have hTr : T ⊆ WallValuations.weightZeroIdeal A B i μ M a b Ξ R₀ := by
     rintro _ ⟨t, rfl⟩

@@ -32,7 +32,7 @@ theorem two_le_ncard_components_of_not_isSimplicial (hL : LocalToricStructure k)
 theorem exists_int_weightedOrderSum_eq (hL : LocalToricStructure k) {X V : Desingularization.LogRegularModels.Model k K} {π₀ : Desingularization.LogRegularModels.IdealSheaf k K} (hG : IsGoodModelOver X π₀ V) {η : Subalgebra k K}
     (hηV : η ∈ V) (m : K) : ∃ z : ℤ, weightedOrderSum V (Desingularization.LogRegularModels.pullback X π₀) η (fun _ => 1) m = z := by
   have hfin := hL.fin K X π₀ V hG η hηV
-  letI := hfin.fintype
+  let := hfin.fintype
   refine ⟨∑ ξ : components V (Desingularization.LogRegularModels.pullback X π₀) η, ord (Desingularization.LogRegularModels.pullback X π₀) ξ.1 m, ?_⟩
   rw [weightedOrderSum, finsum_eq_sum_of_fintype]; push_cast; simp
 

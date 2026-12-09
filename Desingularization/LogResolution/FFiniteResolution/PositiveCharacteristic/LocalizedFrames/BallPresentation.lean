@@ -72,6 +72,7 @@ section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 open Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isBallPresentation_of_isLogRegular (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
     (i : K →ₐ[k] K') {T : K'} (hv : IsAlgIndepGenerators i ![T]) (π : IdealSheaf k K) {y : Subalgebra k K} (hgood : IsLogRegular π y)
     (hPt : BirationalSubalgebras.IsPoint y) (hπ : π y ⊆ y) : ∃ p, IsBallPresentation i π y ![T] T p := by

@@ -7,6 +7,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem coeffSpanProperties : CoeffSpanProperties k where
   exists_powerSeriesHom_compose := FlattenSeries.exists_seriesAlgHom_eq_compExpand k
   dbl_move := FlattenSeries.compExpand_isDeformation_anyField k

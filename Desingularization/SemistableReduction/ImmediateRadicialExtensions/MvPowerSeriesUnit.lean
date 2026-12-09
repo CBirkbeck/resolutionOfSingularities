@@ -37,7 +37,7 @@ lemma isConvergentTaylorMap_toMvPowerSeriesUnit (θ : K →ₐ[k] PowerSeries K)
     show MvPowerSeries.coeff n (θ (algebraMap k K c)) = 0
     rw [θ.commutes]
     show MvPowerSeries.coeff n (algebraMap k (MvPowerSeries Unit K) c) = 0
-    rw [MvPowerSeries.algebraMap_apply, MvPowerSeries.coeff_C, if_neg hn]
+    rw [MvPowerSeries.algebraMap_apply, MvPowerSeries.coeff_C, ite_eq_right hn]
 
 lemma isOverconvergent_of_coeff_eq_zero_of_lt (ψ : K →+* MvPowerSeries Unit K) (Λ : ℝ≥0) (g : K) (N : ℕ)
     (h : ∀ n : Unit →₀ ℕ, N < n () → MvPowerSeries.coeff n (ψ g) = 0) : IsOverconvergent v ψ Λ g := by

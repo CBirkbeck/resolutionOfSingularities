@@ -51,8 +51,8 @@ theorem exists_mem_isUnit_div_of_mem_spanIn {R : Subalgebra k K} {πR : Set K} (
 end NonunitsSubmodule
 open Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.NonunitsSubmodule
 
-theorem monomialDivisorEqUnitMulMonomial (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hB : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (hTP : TaylorMapExistsUniqueAtPoint k)
-    (hTaylorMapPreservesMonomialDivisors : TaylorMapPreservesMonomialDivisors k) (hML : TaylorStableIdealMonomial k) (hMonomialsMemMono : MonomialsMemMono k) (hSA : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesMapProperties k) : MonomialDivisorEqUnitMulMonomial k := by
+theorem monomialDivisorEqUnitMulMonomial (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (hTP : TaylorMapExistsUniqueAtPoint k)
+    (hTaylorMapPreservesMonomialDivisors : TaylorMapPreservesMonomialDivisors k) (hML : TaylorStableIdealMonomial k) (_ : MonomialsMemMono k) (hSA : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesMapProperties k) : MonomialDivisorEqUnitMulMonomial k := by
   intro K _ _ π R hpt C m hm
   obtain ⟨τ, h0, hτ, -⟩ := (hTP K π R hpt C).1 1
   have hR := MonomialCoefficients.hasCoeffsIn_of_isLogTaylorTranslation hTP hpt C τ h0 hτ

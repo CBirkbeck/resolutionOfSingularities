@@ -30,9 +30,11 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 noncomputable def toExtensionRingHom {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) : c.A →+* K' :=
   (algebraMap K K').comp (c.A.val : c.A →ₐ[k] K).toRingHom
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem chartElement_eq_ringHom_apply {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) (a : c.A) :
     chartElement (K' := K') c a = toExtensionRingHom (K' := K') c a := rfl
 
+omit [IsScalarTower k K K'] in
 theorem coordinateMonomial_mem_of_isUnitIn {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {R : Subalgebra k K'}
     (hx : ∀ i ∈ c.C.xs, IsUnitIn R (algebraMap K K' ((c.xA i : c.A) : K))) {e : Fin c.n → ℤ}
     (he : ∀ i, i ∉ c.C.xs → e i = 0) : coordinateMonomial (K' := K') c e ∈ R := by
@@ -42,6 +44,7 @@ theorem coordinateMonomial_mem_of_isUnitIn {p : ℕ} {π : IdealSheaf k K} {U : 
   · exact zpow_mem_of_isUnitIn (hx i hi) _
   · rw [he i hi, zpow_zero]; exact R.one_mem
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem coordinateMonomial_mul {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U)
     (hx : ∀ i ∈ c.C.xs, algebraMap K K' ((c.xA i : c.A) : K) ≠ 0) {e b : Fin c.n → ℤ}
     (he : ∀ i, i ∉ c.C.xs → e i = 0) (hb : ∀ i, i ∉ c.C.xs → b i = 0) :
@@ -53,6 +56,7 @@ theorem coordinateMonomial_mul {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k
   · rw [Pi.add_apply, zpow_add₀ (hx i hi)]
   · rw [Pi.add_apply, he i hi, hb i hi, add_zero, zpow_zero, one_mul]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem coordinateMonomial_natCast_eq_chartElement_prod {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) (a : Fin c.n → ℕ) :
     coordinateMonomial (K' := K') c (fun i => (a i : ℤ)) = chartElement (K' := K') c (∏ i, c.xA i ^ a i) := by
   rw [chartElement_eq_ringHom_apply, map_prod]
@@ -77,14 +81,14 @@ theorem valuation_chartElement_eq_untiltNorm (hN : UntiltNormIsValuation V) {π 
   have h' : chartElement (K' := K') c a ∈ P.R := h
   refine ⟨h', ?_⟩
   unfold UntiltPoint.seminorm
-  rw [dif_pos h']
+  rw [dite_eq_left h']
   have e : P.η ⟨chartElement (K' := K') c a, h'⟩ = P.η ⟨_, h⟩ := rfl
   rw [e, ← hη, UntiltFieldNorm.untiltFieldNorm_algebraMap V P.ξ hN P.dist, UntiltFieldNorm.untiltRingNorm_mk V P.ξ hN P.dist]
 
 theorem valuation_mul_of_mem (hN : UntiltNormIsValuation V) (P : UntiltPoint V k K' t) {f g : K'} (hf : f ∈ P.R) (hg : g ∈ P.R) :
     P.seminorm (f * g) = P.seminorm f * P.seminorm g := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (P.R.mul_mem hf hg), dif_pos hf, dif_pos hg]
+  rw [dite_eq_left (P.R.mul_mem hf hg), dite_eq_left hf, dite_eq_left hg]
   have e : P.η ⟨f * g, P.R.mul_mem hf hg⟩ = P.η ⟨f, hf⟩ * P.η ⟨g, hg⟩ := by
     rw [← map_mul]; rfl
   rw [e, UntiltFieldNorm.untiltFieldNorm_mul V P.ξ hN P.dist, NNReal.coe_mul]

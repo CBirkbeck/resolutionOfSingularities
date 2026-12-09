@@ -39,6 +39,7 @@ theorem exists_pow_prod_mul_inv_mem_adicCompletion {R : Subring Ω} (hw : ∀ y 
   rw [e1]
   exact H.mul_mem hei (H.prod_mem fun i _ => H.pow_mem (mem_adicCompletion_of_mem w R (hx i)) _)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem adicCompletion_subset_pPowerSpanLocalized {R' Rp : Subring Ω} (hw' : ∀ y : R', w (y : Ω) ≤ 1) {μ' : Ω} {N : ℕ} (τ : Fin N → Ω)
     {r : ℕ} (xp : Fin r → Ω) (hxp0 : ∀ i, xp i ≠ 0)
     (hden : ∀ i, ∃ m : ℕ, μ' ^ m * (xp i)⁻¹ ∈ adicCompletion w R')
@@ -83,6 +84,7 @@ theorem ambientSubring_le_refinedCenterRing (σ : UniformizationState p w κ₀ 
   Subring.subset_closure ⟨f, (le_sup_left : Sp.S.map σ.l.val ≤ Sp.S.map σ.l.val ⊔ Algebra.adjoin σ.κ {σ.U}) hf,
     1, Subalgebra.one_mem _, map_one w, (div_one f).symm⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem localization_mem_of_isDenRefinement {κ : Subfield Ω} {l : IntermediateField κ Ω} (C C' : CoordinateChart p w κ l) (href : C.IsDenRefinement p w C')
     (L H : Subring Ω) {μ' : Ω} (hBL : ∀ z ∈ C.B, ((z : l) : Ω) ∈ L) (hκL : ∀ c : κ, (c : Ω) ∈ L)
     (hCH : ∀ s : C'.S, ((s : l) : Ω) ∈ H)
@@ -183,6 +185,7 @@ theorem chart_ambientSubring_subset (σ' : UniformizationState p w κ₀ K₀ n�
   obtain ⟨z, hz, rfl⟩ := Subalgebra.mem_map.mp hf
   exact hSL ⟨z, hz⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_ambientSubring_of_mem_map_base {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {x : Ω}
     (hx : x ∈ ((C.B.map l.val : Subalgebra κ Ω) : Set Ω)) : x ∈ C.ambientSubring := by
   obtain ⟨z, hz, rfl⟩ := Subalgebra.mem_map.mp hx
@@ -304,7 +307,7 @@ theorem jacobianMembership_of_foldedNextCoordInInvariantSet (hHat : CompletionPB
       (fun y hy hy0 ⟨m, hm⟩ => hinvL y hy hy0 ⟨m, mem_adicCompletion_of_mem w R' hm⟩) hDen hXL
     refine ⟨fun x hx => hκ1L x (hκ' ▸ hx), fun S1 hS1 x hx => ?_, ?_⟩
     · rw [show S1 = S1₀ from Option.some.inj (hS1.symm.trans hS1₀)] at hx
-      simp only [denominatorGenerators, hf, Bool.false_eq_true, if_false] at hx
+      simp only [denominatorGenerators, hf, Bool.false_eq_true, ite_false] at hx
       exact hXL x hx
     · rw [hU']; exact L.sub_mem hζL (hchL _ hc2R)
   · obtain ⟨S1p, hS1p, hrefp, -, -, -, -, -, -, hw1S, hHas, -, -, -, hsigW, hsigHom, hsig1, -, -, -, hS1ph, hκ', -, hU0, hU1, hsigR, -, -,
@@ -383,7 +386,7 @@ theorem jacobianMembership_of_foldedNextCoordInInvariantSet (hHat : CompletionPB
       refine ⟨S1p.ambientSubring.pow_mem ha p, ?_⟩
       rw [hsigpow a ha p]
       have hy : rc.sig1 a ∈ adicCompletion w R' := mem_adicCompletion_of_mem w R' (MonomialCompletionOfClosure.mem_centerRing_of_mem_ambientSubring (hsigR ⟨a, ha, rfl⟩))
-      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ ?_
+      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ ?_
       have := frobenius_mul_mem_pPowerSpan R' hw' τ ((pPowerSpanSubring (p := p) R' hw' τ hτ').one_mem) hy
       simpa using this
     have hsw1 : rc.sig1 rc.w1 ∈ L := by
@@ -448,7 +451,7 @@ theorem jacobianMembership_of_foldedNextCoordInInvariantSet (hHat : CompletionPB
     refine ⟨fun x hx => ?_, fun S1 hS1 x hx => ?_, ?_⟩
     · obtain ⟨g, hg, rfl⟩ := (hκ' x).1 hx
       exact hsigL g (hS1pr _ (StepCompletionInclusions.coe_mem_ambientSubring S1₀ ⟨g, hg⟩))
-    · simp only [denominatorGenerators, hf, if_true, hS1p] at hx
+    · simp only [denominatorGenerators, hf, ite_true, hS1p] at hx
       rcases hx with ⟨z, hz, rfl⟩ | hx
       · exact hsigL z (mem_ambientSubring_of_mem_map_base S1p hz)
       · rw [Set.mem_singleton_iff.mp hx]; exact hζL

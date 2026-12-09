@@ -9,8 +9,8 @@ namespace Desingularization.SemistableReduction.ArtinSchreierDiscs
 theorem existsRadicialFiberExtension_of_pthRoot {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
     (hR : FiberSystemExtendsAlongPthRoot k p) (hF : UniversalPolydiscs.UniversalPolydiscFiberBaseChangeAndVolume k p) : FiberSystemExtendsAlongPurelyInseparable k p := by
   intro M M' P _ _ _ _ _ _ _ ι m a B y y' η Ψ hBig hEss hpow hy hy' hfib
-  haveI := hEss
-  haveI : CharP M' p := charP_of_injective_algebraMap (algebraMap k M').injective p
+  have := hEss
+  have : CharP M' p := charP_of_injective_algebraMap (algebraMap k M').injective p
   obtain ⟨hN, yT, ΨT, c, hrel, hfT, hrad, hcomp, hspan⟩ :=
     admitsRadicalCoordinates_top p ι B η Ψ hR hBig hy' hpow hy hfib
   let e : (⊤ : IntermediateField k M') ≃ₐ[k] M' := IntermediateField.topEquiv
@@ -37,8 +37,8 @@ theorem contractionCoeffNormLt {k : Type u} [Field k] [Desingularization.Perfect
     ContractionCoeffNormLt k p := by
   intro K P _ _ _ _ _ v n s t B η σ _ Ψ hgr hη htB hctr h hh I hI
   classical
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   obtain ⟨m0, hm0⟩ : ∃ m0, I m0 ≠ 0 := by
     by_contra hc; push Not at hc; exact hI (Finsupp.ext hc)
   have hI' : ¬ ∀ m, p ^ I m0 ∣ I m := fun hd =>

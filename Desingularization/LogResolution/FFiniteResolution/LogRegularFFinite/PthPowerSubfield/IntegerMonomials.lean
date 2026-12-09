@@ -16,20 +16,25 @@ def ExponentsModEq (q : ℕ) (γ γ' : ι → ℤ) : Prop := ∀ i, (q : ℤ) �
 instance instDecidableExponentsModEq (q : ℕ) (γ γ' : ι → ℤ) : Decidable (ExponentsModEq q γ γ') := by
   unfold ExponentsModEq; infer_instance
 
+omit [DecidableEq ι] in
 theorem intMonomial_zero (t : ι → K) : intMonomial t 0 = 1 := by simp [intMonomial]
 
+omit [DecidableEq ι] in
 theorem intMonomial_add (t : ι → K) (ht0 : ∀ i, t i ≠ 0) (γ γ' : ι → ℤ) : intMonomial t (γ + γ') = intMonomial t γ * intMonomial t γ' := by
   unfold intMonomial; rw [← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl fun i _ => by rw [Pi.add_apply, zpow_add₀ (ht0 i)]
 
+omit [DecidableEq ι] in
 theorem intMonomial_nsmul (t : ι → K) (γ : ι → ℤ) (m : ℕ) : intMonomial t (m • γ) = intMonomial t γ ^ m := by
   unfold intMonomial; rw [← Finset.prod_pow]
   exact Finset.prod_congr rfl fun i _ => by
     rw [Pi.smul_apply, nsmul_eq_mul, zpow_mul', zpow_natCast]
 
+omit [DecidableEq ι] in
 theorem intMonomial_ne_zero (t : ι → K) (ht0 : ∀ i, t i ≠ 0) (γ : ι → ℤ) : intMonomial t γ ≠ 0 :=
   Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (ht0 i)
 
+omit [DecidableEq ι] in
 theorem intMonomial_eq_mul_pow_of_eq_add_mul (t : ι → K) (ht0 : ∀ i, t i ≠ 0) (q : ℕ) {γ γ₀ δ : ι → ℤ} (h : ∀ i, γ i = γ₀ i + q * δ i) :
     intMonomial t γ = intMonomial t γ₀ * intMonomial t δ ^ q := by
   have : γ = γ₀ + q • δ := funext fun i => by rw [h i]; simp
@@ -63,6 +68,7 @@ theorem neg_pow_char_pow (n : ℕ) (x : K) : (-x) ^ (p ^ n) = -(x ^ (p ^ n)) := 
   have := map_neg (iterateFrobenius K p n) x
   simpa [iterateFrobenius_def] using this
 
+omit [CharP K p] in
 theorem ne_zero_of_isPBasis {t : ι → K} (ht : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p t) (i : ι) : t i ≠ 0 := by
   intro h0
   have hp1 : 1 < p := hp.out.one_lt
@@ -71,7 +77,7 @@ theorem ne_zero_of_isPBasis {t : ι → K} (ht : Desingularization.LogResolution
   have hs1 : (0 : K) = ∑ I, (∏ j, t j ^ (I j : ℕ)) * a1 I ^ p := by
     rw [Finset.sum_eq_single I1 (fun I _ hI => by simp [a1, hI, zero_pow hp.out.ne_zero])
       (fun h => absurd (Finset.mem_univ _) h)]
-    simp only [a1, if_pos rfl, one_pow, mul_one]
+    simp only [a1, ite_eq_left rfl, one_pow, mul_one]
     symm; apply Finset.prod_eq_zero (Finset.mem_univ i)
     simp [I1, h0]
   have hs0 : (0 : K) = ∑ I : ι → Fin p, (∏ j, t j ^ (I j : ℕ)) * (fun _ => (0 : K)) I ^ p := by
@@ -207,6 +213,7 @@ variable {t : ι → K}
 def IsSumOfPowMulMonomials (S : Set K) (G : AddSubmonoid (ι → ℤ)) (t : ι → K) (q : ℕ) (x : K) : Prop :=
   ∃ s : Multiset (K × (ι → ℤ)), (∀ z ∈ s, z.1 ∈ S ∧ z.2 ∈ G) ∧ x = (s.map (powMulMonomial t q)).sum
 
+omit [DecidableEq ι] in
 theorem isSumOfPowMulMonomials_mul (ht0 : ∀ i, t i ≠ 0) {S : Subring K} {G : AddSubmonoid (ι → ℤ)} {q : ℕ} {x y : K}
     (hx : IsSumOfPowMulMonomials S G t q x) (hy : IsSumOfPowMulMonomials S G t q y) : IsSumOfPowMulMonomials S G t q (x * y) := by
   obtain ⟨s, hs, rfl⟩ := hx
@@ -227,6 +234,7 @@ theorem isSumOfPowMulMonomials_mul (ht0 : ∀ i, t i ≠ 0) {S : Subring K} {G :
 
 variable {p : ℕ} [hp : Fact p.Prime] [CharP K p]
 
+omit [DecidableEq ι] in
 theorem isSumOfPowMulMonomials_of_mem_closure (ht0 : ∀ i, t i ≠ 0) (S : Subring K) (G : AddSubmonoid (ι → ℤ)) (X : Set K)
     (hX : ∀ x ∈ X, (∃ a ∈ S, x = a ^ p) ∨ ∃ γ ∈ G, x = intMonomial t γ)
     (hgen : ∀ x ∈ S, x ∈ Subring.closure X) (n : ℕ) : ∀ x ∈ S, IsSumOfPowMulMonomials S G t (p ^ n) x := by

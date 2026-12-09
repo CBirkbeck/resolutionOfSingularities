@@ -8,8 +8,8 @@ namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalge
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
 universe u
 
-theorem taylorMapsDifferByReparam_of_taylorMapExistsUniqueAtPoint (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hB : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (hTP : TaylorMapExistsUniqueAtPoint k)
-    (hTaylorPreservesMonomial : TaylorMapPreservesMonomialDivisors k) (hMonomialsMemMono : MonomialsMemMono k) (hSA : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesMapProperties k) (hPowerSeriesHomExtensionLaws : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesHomExtensionLaws k) : TaylorMapsDifferByReparam k := by
+theorem taylorMapsDifferByReparam_of_taylorMapExistsUniqueAtPoint (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (hTP : TaylorMapExistsUniqueAtPoint k)
+    (hTaylorPreservesMonomial : TaylorMapPreservesMonomialDivisors k) (hMonomialsMemMono : MonomialsMemMono k) (hSA : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesMapProperties k) (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesHomExtensionLaws k) : TaylorMapsDifferByReparam k := by
   intro K _ _ π R hR hπ C C' τ τ' hτ hτ'
   classical
   obtain ⟨cc, hcc, hf⟩ := TaylorCoordinateChange.exists_taylor_eq_subst hTP hMonomialsMemMono hTaylorPreservesMonomial π R hR hπ C C' τ τ' hτ.1 hτ.2 hτ'.1 hτ'.2

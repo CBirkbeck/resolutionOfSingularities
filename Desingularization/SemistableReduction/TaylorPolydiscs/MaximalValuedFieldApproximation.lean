@@ -24,7 +24,7 @@ lemma isAlgebraic_algebraAdjoin_of_isAlgebraic_fieldAdjoin {S : Set E} (h : ∀ 
       · intro hp
         have := congrArg (fun q => Polynomial.coeff q 1) hp
         simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul_X, Polynomial.coeff_C,
-          if_pos, Polynomial.coeff_zero] at this
+          ite_eq_left, Polynomial.coeff_zero] at this
         simp at this
         exact h0 (congrArg Subtype.val this)
       · rw [map_sub, map_mul, Polynomial.aeval_C, Polynomial.aeval_X, Polynomial.aeval_C,
@@ -63,6 +63,7 @@ lemma norm_eq_of_norm_sub_lt {b b' : E} (h : ‖b - b'‖ < ‖b‖) : ‖b'‖ 
   · exact le_antisymm (e1.trans (max_le le_rfl h.le)) h2
   · linarith
 
+omit [IsUltrametricDist P] in
 lemma exists_mem_adjoin_norm_sub_lt_of_forall_eq_div (R : Subalgebra P E) (z : Fin m → E)
     (hR : ∀ x ∈ R, x ≠ 0 → ∃ G : MvPolynomial (Fin m) P, ‖x - MvPolynomial.aeval z G‖ < ‖x‖)
     (hq : ∀ x : E, ∃ a ∈ R, ∃ b ∈ R, x = a / b) (x : E) (hx : x ≠ 0) :

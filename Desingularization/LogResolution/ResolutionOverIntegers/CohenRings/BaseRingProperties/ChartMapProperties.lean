@@ -17,18 +17,23 @@ theorem exists_liesOnChart_normAt_eq_untiltRingNorm (hAC : MonicPolynomialsHaveR
     rw [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _), map_zero]) hne hlt
   exact ⟨j, h1, fun s => by rw [normAt, untiltNorm_congr V h3, ← untiltRingNorm_mk V hξ, h2]; rfl⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_mem_quotientPrime_iff {C : StrictLogChart p n S} {z : Ideal S} (h : C.definingEquation p ∈ z) (s : S) : Ideal.Quotient.mk _ s ∈ quotientPrime C z ↔ s ∈ z := by
   rw [← Ideal.mem_comap, Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot,
     Ideal.mk_ker, sup_eq_left.2 ((Ideal.span_singleton_le_iff_mem z).2 h)]
 
+omit [Fact (Nat.Prime p)] in
 theorem natCast_mem_completionIdeal (C : StrictLogChart p n S) : (p : S) ∈ C.completionIdeal := Ideal.subset_span (by simp)
+omit [Fact (Nat.Prime p)] in
 theorem monomial_mem_completionIdeal (C : StrictLogChart p n S) : C.monomial ∈ C.completionIdeal := Ideal.subset_span (by simp)
 
+omit [Fact (Nat.Prime p)] in
 theorem natCast_mem_span_monomial (C : StrictLogChart p n S) : (p : ChartQuotient C) ∈ Ideal.span {Ideal.Quotient.mk (Ideal.span {C.definingEquation p}) C.monomial} :=
   Ideal.mem_span_singleton.2 ⟨Ideal.Quotient.mk _ C.g, by
     rw [← map_mul, ← map_natCast (Ideal.Quotient.mk (Ideal.span {C.definingEquation p})), Ideal.Quotient.eq]
     exact Ideal.mem_span_singleton_self _⟩
 
+omit [CharP κ p] in
 theorem exists_finiteType_chartQuotient_monomial (hAC : MonicPolynomialsHaveRoots V) (sc : LogLiftChart ss Rs) (Co : StrictLogChart p n S) :
     ∃ _ : Algebra κ (ChartQuotient (sc.twistedChart Co) ⧸ Ideal.span {Ideal.Quotient.mk (Ideal.span {(sc.twistedChart Co).definingEquation p}) (sc.twistedChart Co).monomial}),
       Algebra.FiniteType κ (ChartQuotient (sc.twistedChart Co) ⧸ Ideal.span {Ideal.Quotient.mk (Ideal.span {(sc.twistedChart Co).definingEquation p}) (sc.twistedChart Co).monomial}) :=
@@ -50,6 +55,7 @@ theorem exists_liesOnChart_of_completionIdeal_le (hB : FrobeniusLiftBase Λ p κ
   obtain ⟨j, hj, hv⟩ := exists_liesOnChart_normAt_eq_untiltRingNorm hAC hξ η hne ((hc _).1 ((mk_mem_quotientPrime_iff hFF _).2 hxz))
   exact ⟨j, hj, fun s => by rw [hv, ← hc, mk_mem_quotientPrime_iff hFF]⟩
 
+omit [CharP κ p] [FaithfulSMul ks Ks] in
 theorem exists_sub_mem_completionIdeal (sc : LogLiftChart ss Rs) (s : sc.S') :
     ∃ (a : sc.A') (sa : sc.S'), Ideal.Quotient.mk _ sa = sc.familyProperties.ι a ∧ s - sa ∈ sc.C'.completionIdeal := by
   obtain ⟨a, y, h⟩ := (sc.familyProperties.modπ 1).1 s
@@ -60,11 +66,13 @@ theorem exists_sub_mem_completionIdeal (sc : LogLiftChart ss Rs) (s : sc.S') :
   rw [show s - sa = u * sc.C'.definingEquation p + sc.C'.monomial ^ 1 * y by rw [hu]; ring, pow_one]
   exact add_mem (Ideal.mul_mem_left _ _ (definingEquation_mem_of_mem _ _ (natCast_mem_completionIdeal _) (monomial_mem_completionIdeal _))) (Ideal.mul_mem_right _ _ (monomial_mem_completionIdeal _))
 
+omit [CharP κ p] [FaithfulSMul ks Ks] in
 theorem le_of_forall_chartOfAffine_mem (sc : LogLiftChart ss Rs) {z z' : Ideal sc.S'} (hz : sc.C'.completionIdeal ≤ z) (hz' : sc.C'.completionIdeal ≤ z')
     (h : ∀ (a : sc.A') s, Ideal.Quotient.mk _ s = sc.familyProperties.ι a → s ∈ z → s ∈ z') : z ≤ z' := fun s hs => by
   obtain ⟨a, sa, h1, h2⟩ := exists_sub_mem_completionIdeal sc s
   simpa using add_mem (hz' h2) (h a sa h1 (by simpa using sub_mem hs (hz h2)))
 
+omit [CharP κ p] in
 theorem exists_isCenter_of_areCorrespondingPoints {sc : LogLiftChart ss Rs} (jd : JacobianData V b sc Co) (rd : ChartMapData so Ro sc) {jo js : sc.S' →+* WittVector p O}
     (h : AreCorrespondingPoints V b (sc.twistedChart Co) sc.C' jo js) {z : Ideal sc.S'} (hz : ∀ s, s ∈ z ↔ normAt V (sc.twistedChart Co) jo s < 1) :
     ∃ Ro' ∈ spec rd.R₁, ∃ Rs' ∈ spec sc.A', AreCorrespondingPoints V b Co Cs (jo.comp sc.L.Φ) (js.comp sc.L.Φ) ∧
@@ -80,11 +88,13 @@ theorem exists_isCenter_of_areCorrespondingPoints {sc : LogLiftChart ss Rs} (jd 
   · obtain ⟨w, hw, hc⟩ := h5.2
     rw [← (hc.2 _ ((ss.b0.base.spec_iff.1 h4).2.1 a.2)).2, h6 w hw a s hs, hz, AreCorrespondingPoints.normAt_lt_one_iff jd.tilt' h]; norm_cast
 
+omit [CharP κ p] [FaithfulSMul ko Ko] [FaithfulSMul ks Ks] in
 theorem span_toRingHom_uniformizer_eq_span_monomial {sc : LogLiftChart ss Rs} (jd : JacobianData V b sc Co) (rd : ChartMapData so Ro sc) :
     Ideal.span {rd.ρ (Subalgebra.inclusion rd.le so.π)} = Ideal.span {Ideal.Quotient.mk _ (sc.twistedChart Co).monomial} := by
   rw [rd.compat _ _ so.hπ.symm, ← jd.sameΦ, show jd.Lo.Φ Co.monomial = (sc.twistedChart Co).monomial * jd.Lo.wπ from jd.Lo.hπ, map_mul,
     Ideal.span_singleton_mul_right_unit (jd.Lo.wπ_unit.map _)]
 
+omit [CharP κ p] [FaithfulSMul ko Ko] [FaithfulSMul ks Ks] in
 theorem finiteType_comp_quotient_uniformizer {sc : LogLiftChart ss Rs} (jd : JacobianData V b sc Co) (rd : ChartMapData so Ro sc) :
     ((Ideal.Quotient.mk (Ideal.span {rd.ρ (Subalgebra.inclusion rd.le so.π)})).comp rd.ρ).FiniteType := by
   classical

@@ -64,14 +64,14 @@ theorem norm_eval₂_le_one_and_norm_sub_lt_one (π : A →+* F) (hπ : ∀ a, �
     rw [this]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hp.2.2 hq.2.2)
   | mul_X p s hp =>
     simp only [eval₂_mul, eval₂_X]
-    refine ⟨by rw [norm_mul]; exact mul_le_one₀ hp.1 (norm_nonneg _) (hx s),
-      by rw [norm_mul]; exact mul_le_one₀ hp.2.1 (norm_nonneg _) (hx' s), ?_⟩
+    refine ⟨by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp.1).trans (hx s),
+      by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp.2.1).trans (hx' s), ?_⟩
     have : eval₂ π x p * x s - eval₂ π x' p * x' s =
         (eval₂ π x p - eval₂ π x' p) * x s + eval₂ π x' p * (x s - x' s) := by ring
     rw [this]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
-    · rw [norm_mul]; exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hp.2.2 (hx s)
-    · rw [norm_mul]; exact mul_lt_one_of_nonneg_of_lt_one_right hp.2.1 (norm_nonneg _) (hd s)
+    · rw [norm_mul]; exact (mul_le_of_le_one_right (norm_nonneg _) (hx s)).trans_lt hp.2.2
+    · rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp.2.1).trans_lt (hd s)
 
 theorem norm_add_lt_one {u w : F} (hu : ‖u‖ < 1) (hw : ‖w‖ < 1) : ‖u + w‖ < 1 :=
   (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hu hw)
@@ -94,7 +94,7 @@ theorem norm_seriesValue_le_one_and_sub_lt_one (P : ImplicitPresentation κ I) {
     exact (Finset.sup_lt_iff (by simp)).mpr fun i _ => by
       rw [← NNReal.coe_lt_coe]; simpa using hya i
   have hle : ∀ i, ‖y (P.arg l i)‖ ≤ c := fun i => by
-    rw [hc_def, ← coe_nnnorm, NNReal.coe_le_coe]
+    rw [hc_def, ← coe_nnNorm, NNReal.coe_le_coe]
     exact Finset.le_sup (f := fun i => ‖y (P.arg l i)‖₊) (Finset.mem_univ i)
   set t : (Fin (P.n l) →₀ ℕ) → F := fun d =>
     π (algebraMap κ A (P.φ l d)) * ∏ i, y (P.arg l i) ^ d i with ht
@@ -231,7 +231,7 @@ theorem linearCoeff_inl_inl (l : Fin P.r) (a : Fin P.m) : E.linearCoeff (Sum.inl
 
 theorem linearCoeff_inl_inr (l : Fin P.r) (a : Fin E.m₂) : E.linearCoeff (Sum.inl l) (Sum.inr a) = 0 := by
   simp only [linearCoeff]
-  exact Finset.sum_eq_zero fun i _ => if_neg (by simp [argSum])
+  exact Finset.sum_eq_zero fun i _ => ite_eq_right (by simp [argSum])
 
 theorem residualDerivative_rename_inl_apply_inl (p : MvPolynomial (Fin P.m ⊕ Fin P.r) A) (a : Fin P.m) :
     E.residualDerivative (rename (Sum.map Sum.inl Sum.inl) p) (Sum.inl a) =

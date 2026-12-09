@@ -28,7 +28,7 @@ theorem exists_pBasis_anchor_of_fiberSystemCloseToConstant {k K Q : Type u} [Fie
   have hgs : ∀ i : Fin G.e, (G.s i : K) = t ⟨groundGeneratorIndex e0 s i, hidx i⟩ := by
     intro i
     have h1 : (G.s i : K) = seqOfFin t (groundGeneratorIndex e0 s i) := by rw [hGs i]; unfold groundGeneratorIndex; split_ifs <;> rfl
-    rw [h1]; unfold seqOfFin; exact dif_pos (hidx i)
+    rw [h1]; unfold seqOfFin; exact dite_eq_left (hidx i)
   let κM : Subfield (⊤ : IntermediateField k K) := G.kap.comap (algebraMap (⊤ : IntermediateField k K) K)
   let ψ : G.kap ≃+* κM :=
     { toFun := fun c => ⟨⟨(c : K), IntermediateField.mem_top⟩, by show (c : K) ∈ G.kap; exact c.2⟩
@@ -87,8 +87,8 @@ theorem exists_pBasis_anchor_of_fiberSystemCloseToConstant {k K Q : Type u} [Fie
     have hlt' := i.2
     have hge : e0 ≤ (i : ℕ) := by
       by_contra h
-      apply hi; unfold groundGeneratorIndex; rw [if_pos (by omega)]; omega
-    have hg : groundGeneratorIndex e0 s i = s + ((i : ℕ) - e0) := by unfold groundGeneratorIndex; rw [if_neg (by omega)]
+      apply hi; unfold groundGeneratorIndex; rw [ite_eq_left (by omega)]; omega
+    have hg : groundGeneratorIndex e0 s i = s + ((i : ℕ) - e0) := by unfold groundGeneratorIndex; rw [ite_eq_right (by omega)]
     have hm1 : max j s ≤ groundGeneratorIndex e0 s i := by rw [hg] at hi ⊢; omega
     have hm2 : groundGeneratorIndex e0 s i < s + e' := by rw [hg]; omega
     have := hb ⟨_, hidx i⟩ hm1 hm2
@@ -158,7 +158,7 @@ theorem exists_hull_at_flowStart [Desingularization.PerfectBaseField k] [Fact p.
   have hη' : ∀ h, e.symm ((E'.i.comp (Z.E.i.comp η)) h) = (Z'.E.i.comp η) h := fun h => by
     simp only [AlgHom.comp_apply, hei']
   obtain ⟨c, hcA, hc0, hcH⟩ := hOv
-  haveI : CompleteSpace E'.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E'.big.sph
+  have : CompleteSpace E'.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E'.big.sph
   obtain ⟨d₀, hd₀, hcd₀, hd₀c⟩ := exists_subst_inverse_of_isPolydiscAutomorphism hcA hc0
   have hHex : ∀ h : K, H.ex ⟨h, trivial⟩ =
       subst d₀ (map (E'.i : Z.E.Q →+* E'.Q) (map (Z.E.i : P →+* Z.E.Q) (Ψ h))) := by

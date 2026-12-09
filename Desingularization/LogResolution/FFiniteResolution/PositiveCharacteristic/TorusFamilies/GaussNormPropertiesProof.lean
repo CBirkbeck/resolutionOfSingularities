@@ -6,6 +6,7 @@ namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem gaussNormProperties : GaussNormProperties k :=
   ⟨GaussNorms.forall_isNonarchimedeanMulSeminorm_toFun k, GaussNorms.forall_apply_le_of_mem_spanIn_or_integralClosureIdeal k, GaussNorms.forall_coeff_le_gaussNorm_and_le_one k, GaussNorms.forall_exists_gaussNorm_eq_coeff k, GaussNorms.gaussNorm_mul_and_add_le k,
     GaussNorms.isNonarchimedeanMulSeminorm_gaussNorm_comp k, GaussNorms.forall_gaussNorm_le_iff_coeffSpan_le k, GaussNorms.forall_gaussNorm_compExpansion k, GaussNorms.forall_gaussNorm_eq_of_isUnitMultiple k, SeminormPoints.eq_on_of_mem_spec_of_eq_on k,

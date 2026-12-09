@@ -62,7 +62,7 @@ theorem laurentMonomialsLinearIndependent : LaurentMonomialsLinearIndependent.{u
   rw [Finset.sum_eq_single d0] at hc
   · simpa [MvPolynomial.coeff_monomial] using hc
   · intro d hd hne
-    rw [MvPolynomial.coeff_monomial, if_neg]
+    rw [MvPolynomial.coeff_monomial, ite_eq_right]
     intro h
     exact hne (hν d hd d0 hd0 h)
   · intro h

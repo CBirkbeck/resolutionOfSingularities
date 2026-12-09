@@ -9,7 +9,8 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
-theorem isLogRegular_of_isUnitIn (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (FC : FamilyResults k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K}
+omit [Desingularization.PerfectBaseField k] in
+theorem isLogRegular_of_isUnitIn (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (_ : FamilyResults k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K}
     {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K} {H a b c : Desingularization.LogRegularModels.IdealSheaf k A.K} {M e : ℕ}
     (hcube : IsOneVariableCube A B i T N) (hrad : IsRadiusFunction A s V H a b c M e) :
     ∀ z ∈ roundSpace A B i T s V a b c M, Desingularization.LogRegularModels.IsUnitIn z T → Desingularization.LogRegularModels.IsLogRegular B.uniformizerIdeal z := by

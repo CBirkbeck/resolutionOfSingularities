@@ -30,7 +30,7 @@ theorem mem_of_coe_eq_localHenselization {L : IntermediateField k Ω} (C' : Mono
 
 theorem localRing_le_of_coe_eq_localHenselization {L : IntermediateField k Ω} (C' : MonomialChart (normValuation Ω) L) (S : Subalgebra k Ω)
     (hS : (S : Set Ω) = localHenselization (normValuation Ω) C'.R) : C'.R ≤ S :=
-  fun f hf => mem_of_coe_eq_localHenselization C' S hS (LocalHenselizationToricRefinement.mem_localHenselization_of_mem hf)
+  fun _ hf => mem_of_coe_eq_localHenselization C' S hS (LocalHenselizationToricRefinement.mem_localHenselization_of_mem hf)
 
 theorem secondNormalizer_div_parameter_mem [CompleteSpace Ω] (hM : Desingularization.SemistableReduction.Charts.ChartMonomialProperties k Ω (normValuation Ω)) (Z : LaterGaussExtension Y) {L : IntermediateField k Ω}
     (C' : MonomialChart (normValuation Ω) L) (S : Subalgebra k Ω) (hS : (S : Set Ω) = localHenselization (normValuation Ω) C'.R)
@@ -56,7 +56,7 @@ theorem secondNormalizer_div_parameter_mem [CompleteSpace Ω] (hM : Desingulariz
     rw [hα]
     have he1' : ‖e‖ = 1 := by
       have h : ‖e‖₊ = 1 := he1
-      rw [← coe_nnnorm, h]
+      rw [← coe_nnNorm, h]
       rfl
     refine isUnitTimesLaurentMonomial_mul hx0 (isUnitTimesLaurentMonomial_of_norm_eq_one (mem_of_coe_eq_localHenselization C' S hS (hC2 e he)) he1') ?_
     exact isUnitTimesLaurentMonomial_prod hx0 _ _ fun j _ => isUnitTimesLaurentMonomial_zpow hx0 hinv (hX2 j) _
@@ -65,7 +65,7 @@ theorem secondNormalizer_div_parameter_mem [CompleteSpace Ω] (hM : Desingulariz
     exact isUnitTimesLaurentMonomial_mul hx0 hN (isUnitTimesLaurentMonomial_inv hinv hU)
   obtain ⟨γ', hpos, hn⟩ := exists_nonneg_exponents_norm_secondNormalizer_div_parameter hM Z
   set γ'' : Fin C'.r → ℤ := fun i => γ' (Fin.cast hr i) with hγ''
-  have hnn : ∀ i, ‖C'.x i‖₊ ≠ 0 := fun i => nnnorm_ne_zero_iff.2 (hx0 i)
+  have hnn : ∀ i, ‖C'.x i‖₊ ≠ 0 := fun i => nnNorm_ne_zero_iff.2 (hx0 i)
   have e1 : ‖∏ i, C'.x i ^ γ i‖ = ‖∏ i, C'.x i ^ γ'' i‖ := by
     have h1 : ‖∏ i, C'.x i ^ γ i‖ = ‖((X.ν₂ : K) : Ω) / Y.u‖ := by
       rw [hγ, norm_mul, hE1, one_mul]
@@ -76,7 +76,7 @@ theorem secondNormalizer_div_parameter_mem [CompleteSpace Ω] (hM : Desingulariz
     have h' : ‖∏ i, C'.x i ^ γ i‖₊ = ‖∏ i, C'.x i ^ γ'' i‖₊ := by
       ext
       exact e1
-    simpa [nnnorm_prod, nnnorm_zpow] using h'
+    simpa [nnNorm_prod, nnNorm_zpow] using h'
   have hγeq : γ = γ'' := by
     have h0 := C'.valIndep.2 (γ - γ'') (by
       simp only [MonomialElements.normValuation_eq_nnnorm, Pi.sub_apply]

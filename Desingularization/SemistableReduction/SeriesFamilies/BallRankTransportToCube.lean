@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem rankConditionTransportToCube_of_cubeWordsLift (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hCh : PresentationChainWordProperties k) (hT : HasTorusPresentations k) (hWC : CubeWordsLift k)
     (hRM : RankInMap k) (hRA : RankInRenameAddVariables k) : BallRankConditions.RankConditionTransportToCube k := by
   intro A B i T N s V C c J' m hset y hy z hz hdz hcod

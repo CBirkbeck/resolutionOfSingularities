@@ -77,7 +77,7 @@ theorem isInvariantUnderBall_of_isCoordinateBall {η : Desingularization.LogRegu
   · intro i
     have h := hb.2.2.2.1 (e.symm i)
     simp only [Function.comp_apply, rename_apply, h]
-    split_ifs <;> simp [map_mul, map_add, renameEquiv_eq_rename, rename_C, rename_X]
+    split_ifs <;> simp [map_mul, map_add, rename_C, rename_X]
   · intro i hi; exact hb.2.2.2.2 (e.symm i) hi
 
 noncomputable def multiplicativePresentationOfDeformation (τ : SeriesAlgHom k K Unit) (h : IsDeformation τ) : LocalPresentation k K where

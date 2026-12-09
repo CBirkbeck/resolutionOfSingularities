@@ -10,6 +10,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 variable {K : Type u} [Field K] [Algebra k K] {σ : Type}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCoeffsIn_mul {S : Subalgebra k K} {F G : MvPowerSeries σ K} (hF : HasCoeffsIn (S : Set K) F)
     (hG : HasCoeffsIn (S : Set K) G) : HasCoeffsIn (S : Set K) (F * G) := by
   classical
@@ -17,9 +18,11 @@ theorem hasCoeffsIn_mul {S : Subalgebra k K} {F G : MvPowerSeries σ K} (hF : Ha
   rw [coeff_mul]
   exact sum_mem fun e _ => mul_mem (hF _) (hG _)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_one {S : Subalgebra k K} (τ : PowerSeriesHom k K σ) : IsUnitMultiple (S : Set K) τ 1 :=
   ⟨1, fun d => by classical rw [coeff_one]; split_ifs <;> simp [one_mem S, zero_mem S], by simp, by simp⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_mul {S : Subalgebra k K} {τ : PowerSeriesHom k K σ} {m m' : K} (h : IsUnitMultiple (S : Set K) τ m)
     (h' : IsUnitMultiple (S : Set K) τ m') : IsUnitMultiple (S : Set K) τ (m * m') := by
   obtain ⟨u, hu, hu1, hτ⟩ := h
@@ -28,6 +31,7 @@ theorem isUnitMultiple_mul {S : Subalgebra k K} {τ : PowerSeriesHom k K σ} {m 
   rw [map_mul, hτ, hτ', map_mul]
   ring
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_inv (hSA : PowerSeriesMapProperties k) {S : Subalgebra k K} {τ : PowerSeriesHom k K σ} {m : K} (hm : m ≠ 0)
     (h : IsUnitMultiple (S : Set K) τ m) : IsUnitMultiple (S : Set K) τ m⁻¹ := by
   obtain ⟨u, hu, hu1, hτ⟩ := h
@@ -43,6 +47,7 @@ theorem isUnitMultiple_inv (hSA : PowerSeriesMapProperties k) {S : Subalgebra k 
     calc τ m⁻¹ = τ m⁻¹ * (τ m * (C m⁻¹ * u⁻¹)) := by rw [h2, mul_one]
       _ = C m⁻¹ * u⁻¹ := by rw [← mul_assoc, h1, one_mul]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_zpow (hSA : PowerSeriesMapProperties k) {S : Subalgebra k K} {τ : PowerSeriesHom k K σ} {m : K} (hm : m ≠ 0)
     (h : IsUnitMultiple (S : Set K) τ m) : ∀ n : ℤ, IsUnitMultiple (S : Set K) τ (m ^ n) := by
   have hnat : ∀ n : ℕ, IsUnitMultiple (S : Set K) τ (m ^ n) := by
@@ -58,12 +63,14 @@ theorem isUnitMultiple_zpow (hSA : PowerSeriesMapProperties k) {S : Subalgebra k
 theorem laurentMonomial_eq_prod_zpow {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : LogCharts.laurentMonomial e a = ∏ i, (e i : K) ^ a i := by
   simp [LogCharts.laurentMonomial]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_laurentMonomial (hSA : PowerSeriesMapProperties k) {S : Subalgebra k K} {τ : PowerSeriesHom k K σ} {r : ℕ} (e : Fin r → Kˣ)
     (he : ∀ i, IsUnitMultiple (S : Set K) τ (e i)) (a : Fin r → ℤ) : IsUnitMultiple (S : Set K) τ (LogCharts.laurentMonomial e a) := by
   rw [laurentMonomial_eq_prod_zpow]
   exact Finset.prod_induction _ (fun m => IsUnitMultiple (S : Set K) τ m) (fun _ _ h h' => isUnitMultiple_mul h h')
     (isUnitMultiple_one τ) (fun i _ => isUnitMultiple_zpow hSA (Units.ne_zero _) (he i) _)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_of_eq_mul_one_add_X {S : Subalgebra k K} {τ : PowerSeriesHom k K σ} {f : K} (j : σ) (h : τ f = C f * (1 + C 1 * X j)) :
     IsUnitMultiple (S : Set K) τ f := by
   refine ⟨1 + C 1 * X j, fun d => ?_, ?_, h⟩
@@ -72,6 +79,7 @@ theorem isUnitMultiple_of_eq_mul_one_add_X {S : Subalgebra k K} {τ : PowerSerie
     split_ifs <;> simp [one_mem S, zero_mem S, add_mem (one_mem S) (one_mem S)]
   · simp
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCoeffsIn_span_of_isUnitMultiple {S : Subalgebra k K} {τ : K → MvPowerSeries σ K} {m : K} (h : IsUnitMultiple (S : Set K) τ m) :
     HasCoeffsIn (spanIn S {m}) (τ m) := by
   obtain ⟨u, hu, -, hτ⟩ := h
@@ -79,6 +87,7 @@ theorem hasCoeffsIn_span_of_isUnitMultiple {S : Subalgebra k K} {τ : K → MvPo
   rw [hτ, coeff_C_mul, mem_spanIn_singleton]
   exact ⟨coeff d u, hu d, by ring⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isBoundedOnPolydisc_of_hasCoeffsIn_span (hGaussBoundRules : GaussBoundRules k) {w : SeminormPoint k K} {R : Subalgebra k K} (hc : w.HasCenterOn R) {F : MvPowerSeries σ K}
     {p : K} (hF : HasCoeffsIn (spanIn R {p}) F) (hpR : p ∈ R) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
     IsBoundedOnPolydisc w (fun _ => r) F (w.v p) := by
@@ -92,6 +101,7 @@ theorem isBoundedOnPolydisc_of_hasCoeffsIn_span (hGaussBoundRules : GaussBoundRu
   have h5 : 0 ≤ r ^ Finsupp.degree d := pow_nonneg hr0 _
   nlinarith [mul_le_mul h2 h1 h5 zero_le_one]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem preserves_of_isLogTaylorTranslation (hL : CommutativeAlgebraHypotheses k) {π : IdealSheaf k K} {R : Subalgebra k K} (hR : IsPoint R) (c : LogCoordinates R (π R))
     (τ : PowerSeriesHom k K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d)) (hτ : IsConstantCoeffSection τ) (ht : IsLogTaylorTranslation c 1 τ) : Preserves τ (R : Set K) := by
   obtain ⟨τ₀, h₀, ht₀, hk₀⟩ := (hL.taylorPt K π R hR c).1 1
@@ -100,6 +110,7 @@ theorem preserves_of_isLogTaylorTranslation (hL : CommutativeAlgebraHypotheses k
   subst this
   exact hk₀ (one_mem R)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCoeffsIn_span_apply_generator (hL : CommutativeAlgebraHypotheses k) (hSA : PowerSeriesMapProperties k) {π : IdealSheaf k K} {R : Subalgebra k K} (hR : IsPoint R) (hπR : π R ⊆ R)
     (c : LogCoordinates R (π R)) (τ : PowerSeriesHom k K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d)) (hτ : IsConstantCoeffSection τ) (ht : IsLogTaylorTranslation c 1 τ)
     {p : K} (hp : π R = spanIn R {p}) (hp0 : p ≠ 0) : HasCoeffsIn (spanIn R {p}) (τ p) := by

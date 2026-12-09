@@ -34,7 +34,7 @@ theorem exists_mul_eq_of_extendedPoint_mem_centerRing {Z : GaussExtension Y} {H�
   obtain ⟨h, hh, rfl⟩ := hh'
   have hn : ‖Z.Qb h‖ = 1 := by
     have : ‖Z.Qb h‖₊ = 1 := h1
-    rw [← coe_nnnorm, this]; rfl
+    rw [← coe_nnNorm, this]; rfl
   refine ⟨g, h, hg, hh, hn, ?_⟩
   apply Z.Qb.toRingHom.injective
   have h0 : Z.Qb h ≠ 0 := by
@@ -61,7 +61,7 @@ theorem apply_mem_centerRing_of_mul_eq {Z : GaussExtension Y} {H₀ : Finset (ad
     exact zero_ne_one h1
   refine ⟨ϑ g, ⟨g, hg, rfl⟩, ϑ h, ⟨h, hh, rfl⟩, ?_, ?_⟩
   · show ‖ϑ h‖₊ = 1
-    exact NNReal.eq (by rw [coe_nnnorm]; exact h1)
+    exact NNReal.eq (by rw [coe_nnNorm]; exact h1)
   · rw [← he, map_mul, mul_div_cancel_right₀ _ h0]
 
 theorem exists_preservesNormsOn_mem_centerRing {Z : GaussExtension Y} {H₀ : Finset (adjoinTuple (adjoinTuple K ![Y.u]) Z.b)} (hG : IsChartRingGenerator Z H₀)

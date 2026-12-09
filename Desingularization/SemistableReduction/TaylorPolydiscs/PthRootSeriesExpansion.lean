@@ -10,8 +10,10 @@ variable {σ : Type*} [Fintype σ] [DecidableEq σ] {R : Type*} [CommRing R] {p 
 
 noncomputable def finsuppOfFin (I : σ → Fin p) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun m => (I m : ℕ)
 
+omit [DecidableEq σ] in
 lemma finsuppOfFin_apply (I : σ → Fin p) (m : σ) : finsuppOfFin I m = I m := by simp [finsuppOfFin]
 
+omit [DecidableEq σ] in
 lemma prod_X_pow_eq_monomial (e : σ →₀ ℕ) : (∏ m, (X m : MvPowerSeries σ R) ^ e m) = monomial e 1 := by
   rw [monomial_one_eq, Finsupp.prod_fintype]
   intro
@@ -20,6 +22,7 @@ lemma prod_X_pow_eq_monomial (e : σ →₀ ℕ) : (∏ m, (X m : MvPowerSeries 
 noncomputable def pthRootSeries (r : R → R) (I : σ → Fin p) (f : MvPowerSeries σ R) : MvPowerSeries σ R :=
   fun J => r (coeff (finsuppOfFin I + p • J) f)
 
+omit [DecidableEq σ] in
 lemma coeff_pthRootSeries (r : R → R) (I : σ → Fin p) (f : MvPowerSeries σ R) (J : σ →₀ ℕ) :
     coeff J (pthRootSeries r I f) = r (coeff (finsuppOfFin I + p • J) f) := rfl
 
@@ -43,7 +46,7 @@ lemma eq_sum_monomial_mul_pthRootSeries_pow [Fact p.Prime] [CharP R p] (r : R �
       generalize p * (K m / p) = c at *
       omega
     have hK' : finsuppOfFin I0 + p • J0 = K := by rw [← hK]; exact add_tsub_cancel_of_le hle
-    rw [if_pos hle, hK, coeff_expand_smul, one_mul, coeff_pthRootSeries, hK', frobenius_def, hr]
+    rw [ite_eq_left hle, hK, coeff_expand_smul, one_mul, coeff_pthRootSeries, hK', frobenius_def, hr]
   · intro I _ hI
     split_ifs with hle
     · obtain ⟨m, hm⟩ : ∃ m, I m ≠ I0 m := by

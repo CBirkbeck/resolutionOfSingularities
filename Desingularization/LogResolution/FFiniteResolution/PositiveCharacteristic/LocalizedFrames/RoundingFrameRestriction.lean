@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 namespace InductionStepData
 variable {A : LocalizedFrame k} {t W : IdealSheaf k A.K} (D : InductionStepData A t W)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_point_roundingFrame_isRestriction (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (h4 : RoundTubeProperties k) {u : D.B.Point} (hu : u ∈ D.B.F.normalizedTube)
     (hgs : IsLogRegularAtCenter D.B.F D.s u) {ys y' : Subalgebra k D.B.K} (hys : IsCenterOnBlowup D.B.F D.s u ys) (gys : IsLogRegular D.B.boundaryIdeal ys)
     (hy' : IsCenterOnBlowup D.B.F D.s' u y') (dy'ys : Dominates y' ys) :

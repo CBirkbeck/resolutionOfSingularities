@@ -9,16 +9,19 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} [hp : Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n j : ℕ}
 variable (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p n P)
 
+omit [CharP P p] hp in
 lemma constantCoeff_tensorLiftTangent (x : P ⊗[k] K) (r : ℕ) (c : Fin r → P) (h : Fin r → K)
     (hx : x = ∑ a, c a ⊗ₜ h a) : constantCoeff (tensorLiftTangent T x) = ∑ a, c a * η (h a) := by
   rw [hx, map_sum, map_sum]
   refine Fintype.sum_congr _ _ fun a => ?_
   rw [tensorLiftTangent_tmul, MvPowerSeries.smul_eq_C_mul, map_mul, constantCoeff_C, T.vc.const]
 
+omit [IsUltrametricDist P] in
 lemma tensorCongrLeft_sum_tmul (g : P ≃ₐ[k] P) (r : ℕ) (c : Fin r → P) (h : Fin r → K) :
     tensorCongrLeft g (∑ a, c a ⊗ₜ[k] h a) = ∑ a, g (c a) ⊗ₜ[k] h a := by
   rw [map_sum]; rfl
 
+omit [CharP P p] hp in
 lemma norm_sum_sub_lt_one_of_norm_tensorToField_sub_lt_one (g g' : P ≃ₐ[k] P) (r : ℕ) (c : Fin r → P) (h : Fin r → K)
     (hlt : ‖tensorToField T G (tensorCongrLeft g (∑ a, c a ⊗ₜ[k] h a)) - tensorToField T G (tensorCongrLeft g' (∑ a, c a ⊗ₜ[k] h a))‖ < 1) :
     ‖∑ a, g (c a) * η (h a) - ∑ a, g' (c a) * η (h a)‖ < 1 := by
@@ -58,7 +61,7 @@ theorem exists_finset_norm_sub_lt_one_of_supNorm_le_one (hFin : FiniteOrbitsOnRe
   have hopb' : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (Sum.elim (fun a => thetaCoeffField T G G' tay' htl (Δ.Fr.u a))
       (Fin.elim0 : Fin 0 → extensionHomRange T G G')) := by
     have := orthogonalPBasis_comp_equiv (Equiv.sumEmpty (Fin Δ.Fr.j) (Fin 0))
-      (isOrthonormalPBasis_thetaCoeffField_pBasis T F Δ G G' tay' htl hte htu hbig)
+      (isOrthonormalPBasis_thetaCoeffField_pBasis T F Δ G G' tay' htl htu hbig)
     convert this using 2 with x
     rcases x with x | x
     · rfl
@@ -119,7 +122,7 @@ theorem exists_finset_norm_sub_lt_one_of_supNorm_le_one (hFin : FiniteOrbitsOnRe
   have hex : ∃ γ : Γ, ‖((A γ ⟨tensorToField T G x₀, hmem x₀⟩ : ↥(constFieldMap T G G' ⊔ thetaImageField T G)) : G.E) - t‖ < 1 :=
     ⟨⟨g, hg⟩, hlt⟩
   refine ⟨f t, Finset.mem_image_of_mem f ht, ?_⟩
-  have hft : f t = ∑ a, (hex.choose : P ≃ₐ[k] P) (c a) * η (h a) := dif_pos hex
+  have hft : f t = ∑ a, (hex.choose : P ≃ₐ[k] P) (c a) * η (h a) := dite_eq_left hex
   rw [hft]
   have h2 := hex.choose_spec
   have e1 := supFieldAutHom_apply_tensorToField T G _ _ hPc hL Γ hΓW ⟨g, hg⟩ x₀ (hmem x₀)

@@ -15,16 +15,17 @@ section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
 lemma coeffNormLeOne_bind₁ {σ τ' : Type} (f : σ → MvPolynomial τ' Q) (hf : ∀ b, Desingularization.LogResolution.ArtinSchreierFlows.DoubleTaylorSubstitution.CoeffNormLeOne (f b))
-    (G : MvPolynomial σ Q) (hG : Desingularization.LogResolution.ArtinSchreierFlows.DoubleTaylorSubstitution.CoeffNormLeOne G) : Desingularization.LogResolution.ArtinSchreierFlows.DoubleTaylorSubstitution.CoeffNormLeOne (MvPolynomial.bind₁ f G) := by
+    (G : MvPolynomial σ Q) (hG : Desingularization.LogResolution.ArtinSchreierFlows.DoubleTaylorSubstitution.CoeffNormLeOne G) : Desingularization.LogResolution.ArtinSchreierFlows.DoubleTaylorSubstitution.CoeffNormLeOne (MvPolynomial.aeval f G) := by
   classical
-  have e : MvPolynomial.bind₁ f G =
+  have e : MvPolynomial.aeval f G =
       ∑ α ∈ G.support, MvPolynomial.C (G.coeff α) * ∏ b ∈ α.support, f b ^ α b := by
     conv_lhs => rw [G.as_sum]
     rw [map_sum]
-    exact Finset.sum_congr rfl fun α _ => MvPolynomial.bind₁_monomial f α _
+    exact Finset.sum_congr rfl fun α _ => MvPolynomial.aeval_monomial f α _
   rw [e]
   exact coeffNormLeOne_sum _ _ fun α _ => coeffNormLeOne_mul (coeffNormLeOne_C (hG α)) (coeffNormLeOne_prod _ _ fun b _ => coeffNormLeOne_pow (hf b) _)
 
+omit [IsUltrametricDist Q] in
 lemma aeval_map_map {P : Type u} [NormedField P] {σ τ' : Type} (i : P →+* Q)
     (g : σ → MvPowerSeries τ' P) (G : MvPolynomial σ P) :
     MvPolynomial.aeval (fun b => MvPowerSeries.map i (g b)) (G.map i) =
@@ -102,7 +103,7 @@ theorem independentReductions_of_isFiberSystem [Fact p.Prime] [CharP k p] (hT3 :
     obtain ⟨Gl, hGl, hGapp⟩ := hyapp l'
     let subs : Fin F.M → MvPolynomial (Fin Δ.Fr.m) Z.E.Q := fun b =>
       ∑ a, MvPolynomial.C ((V (Fin.cast Δ.em.symm b) a : Z.Kb) : Z.E.Q) * MvPolynomial.X a
-    refine ⟨MvPolynomial.bind₁ subs (Gl.map (Z.E.i : P →+* Z.E.Q)), ?_, fun I => ?_⟩
+    refine ⟨MvPolynomial.aeval subs (Gl.map (Z.E.i : P →+* Z.E.Q)), ?_, fun I => ?_⟩
     · exact coeffNormLeOne_bind₁ subs (fun b => coeffNormLeOne_sum _ _ fun a _ => coeffNormLeOne_mul (coeffNormLeOne_C (hV _ a)) (coeffNormLeOne_X a))
         _ (fun I => by rw [MvPolynomial.coeff_map]; exact (Z.E.iso _).trans_le (hGl I).2)
     · have hsubs : ∀ b, MvPolynomial.aeval (fun a => (subst τ (R (x a)) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - (j + 1)) Z.E.Q))
@@ -120,7 +121,7 @@ theorem independentReductions_of_isFiberSystem [Fact p.Prime] [CharP k p] (hT3 :
         rw [doubleSubstTaylor_of_mem_coeffSubfield Z Ψ l hl τ hτ hτΨ _ (V b' a).2, doubleSubstTaylor_apply]
         simp [MvPowerSeries.algebraMap_apply]
         rfl
-      rw [MvPolynomial.aeval_bind₁, funext hsubs, aeval_map_map, ← map_sub, coeff_map]
+      rw [MvPolynomial.comp_aeval_apply, funext hsubs, aeval_map_map, ← map_sub, coeff_map]
       show ‖Z.E.i _‖ < 1
       rw [Z.E.iso]; exact hGapp I
   obtain ⟨z, hz, hzind⟩ := hAbs Z.E.Q Z.κ.fieldRange Z.N (groundImageSubring Z) (n - (j + 1)) Δ.Fr.m R τ Z.b₀ x

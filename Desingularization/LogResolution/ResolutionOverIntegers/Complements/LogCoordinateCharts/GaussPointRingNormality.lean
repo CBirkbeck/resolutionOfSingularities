@@ -25,7 +25,7 @@ variable {w T hT hρ}
 
 theorem isLocalization_gaussPointRing :
     @IsLocalization _ _ (gaussDenominators w hρ) (gaussPointRing w T hT hρ) _ (evalToGaussPointRing w T hT hρ).toAlgebra := by
-  letI := (evalToGaussPointRing w T hT hρ).toAlgebra
+  let := (evalToGaussPointRing w T hT hρ).toAlgebra
   refine ⟨fun y => ?_, fun z => ?_, fun {x y} h => ?_⟩
   · obtain ⟨Q, hQ⟩ := y
     refine isUnit_iff_exists_inv.2 ⟨⟨(evalAtT w T Q)⁻¹, ⟨1, Q, hQ, by rw [map_one, one_div]⟩⟩, ?_⟩
@@ -42,11 +42,12 @@ theorem isLocalization_gaussPointRing :
     exact ⟨1, rfl⟩
 
 theorem isIntegrallyClosed_gaussPointRing [IsIntegrallyClosed w.R] : IsIntegrallyClosed (gaussPointRing w T hT hρ) := by
-  letI := (evalToGaussPointRing w T hT hρ).toAlgebra
-  haveI := isLocalization_gaussPointRing (w := w) (T := T) (hT := hT) (hρ := hρ)
+  let := (evalToGaussPointRing w T hT hρ).toAlgebra
+  have := isLocalization_gaussPointRing (w := w) (T := T) (hT := hT) (hρ := hρ)
   exact isIntegrallyClosed_of_isLocalization (R := (w.R)[X]) (gaussPointRing w T hT hρ) (gaussDenominators w hρ)
     (fun Q hQ => mem_nonZeroDivisors_of_ne_zero (ne_zero_of_gaussNorm_ne_zero hQ))
 
+omit [IsLocalRing ↥w.R] [Algebra k K'] [IsScalarTower k K K'] in
 theorem exists_aeval_eq_evalAtT_div [IsFractionRing w.R K] (r : K[X]) :
     ∃ P : (w.R)[X], ∃ b : w.R, b ≠ 0 ∧ aeval T r = evalAtT w T P / evalAtT w T (C b) := by
   obtain ⟨b, hb, hP⟩ := IsLocalization.integerNormalization_spec (nonZeroDivisors w.R) r
@@ -59,7 +60,7 @@ theorem exists_aeval_eq_evalAtT_div [IsFractionRing w.R K] (r : K[X]) :
 
 theorem isFractionRing_gaussPointRing [IsFractionRing w.R K] (hTK : IntermediateField.adjoin K {T} = ⊤) :
     IsFractionRing (gaussPointRing w T hT hρ) K' := by
-  haveI : FaithfulSMul (gaussPointRing w T hT hρ) K' := ⟨fun {a b} h => Subtype.ext (by simpa using h 1)⟩
+  have : FaithfulSMul (gaussPointRing w T hT hρ) K' := ⟨fun {a b} h => Subtype.ext (by simpa using h 1)⟩
   refine IsFractionRing.of_field _ _ (fun z => ?_)
   have hz : z ∈ IntermediateField.adjoin K {T} := by rw [hTK]; exact IntermediateField.mem_top
   obtain ⟨r, s, rfl⟩ := (IntermediateField.mem_adjoin_simple_iff K z).1 hz
@@ -72,8 +73,8 @@ theorem isFractionRing_gaussPointRing [IsFractionRing w.R K] (hTK : Intermediate
 theorem mem_gaussPointRing_of_isIntegral [IsIntegrallyClosed w.R] [IsFractionRing w.R K] (hTK : IntermediateField.adjoin K {T} = ⊤) :
     ∀ x : K', IsIntegral (gaussPointRing w T hT hρ) x → x ∈ gaussPointRing w T hT hρ := by
   intro x hx
-  haveI := isIntegrallyClosed_gaussPointRing (w := w) (T := T) (hT := hT) (hρ := hρ)
-  haveI := isFractionRing_gaussPointRing (w := w) (T := T) (hT := hT) (hρ := hρ) hTK
+  have := isIntegrallyClosed_gaussPointRing (w := w) (T := T) (hT := hT) (hρ := hρ)
+  have := isFractionRing_gaussPointRing (w := w) (T := T) (hT := hT) (hρ := hρ) hTK
   obtain ⟨y, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.1 hx
   exact y.2
 

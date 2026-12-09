@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} {A : FormalFlow L}
 
+omit [IsUltrametricDist Ω] in
 theorem map_eval_eq_eval_map {R : Type u} [CommRing R] (φ : R →+* Ω) (Q : Polynomial R) (x : R) :
     φ (Q.eval x) = (Q.map φ).eval (φ x) := by
   rw [Polynomial.eval_map, Polynomial.eval₂_at_apply]

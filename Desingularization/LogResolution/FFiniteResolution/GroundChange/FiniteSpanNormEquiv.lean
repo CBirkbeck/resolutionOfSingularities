@@ -20,7 +20,7 @@ private theorem exists_norm_coeff_le_mul_norm_sum {𝕜 V : Type*} [Nontrivially
     rw [Module.Basis.equivFun_symm_apply, Submodule.coe_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [Submodule.coe_smul, Module.Basis.span_apply]
-  calc ‖a i‖₊ ≤ ‖a‖₊ := nnnorm_le_pi_nnnorm a i
+  calc ‖a i‖₊ ≤ ‖a‖₊ := nnNorm_le_pi_nnNorm a i
     _ = ‖f (B.equivFun.symm a)‖₊ := by rw [h1]
     _ ≤ ‖f‖₊ * ‖B.equivFun.symm a‖₊ := f.le_opNNNorm _
     _ = ‖f‖₊ * ‖∑ j, a j • b j‖₊ := by rw [← h2]; rfl
@@ -36,9 +36,9 @@ private noncomputable def absoluteValueOfValuation {Ω : Type u} [Field Ω] (w :
 
 theorem finiteSpanNormEquivClosed : FiniteSpanNormEquivClosed.{u} := by
   intro Ω _ w hw E hE hnt ι _ b
-  letI : NormedField Ω := (absoluteValueOfValuation w).toNormedField
+  let : NormedField Ω := (absoluteValueOfValuation w).toNormedField
   have hn : ∀ z : Ω, ‖z‖ = (w z : ℝ) := fun z => rfl
-  letI : NontriviallyNormedField E := NontriviallyNormedField.ofNormNeOne (by
+  let : NontriviallyNormedField E := NontriviallyNormedField.ofNormNeOne (by
     refine hnt.elim fun x hx => ⟨⟨x, hx.1⟩, ?_, ?_⟩
     · intro h0
       apply hx.2.1
@@ -47,12 +47,12 @@ theorem finiteSpanNormEquivClosed : FiniteSpanNormEquivClosed.{u} := by
     · show ‖x‖ ≠ 1
       rw [hn]
       exact_mod_cast hx.2.2)
-  letI : NormedSpace E Ω :=
+  let : NormedSpace E Ω :=
     { norm_smul_le := fun e x => by
         show ‖(e : Ω) * x‖ ≤ ‖(e : Ω)‖ * ‖x‖
         exact (norm_mul _ _).le }
   have hd : ∀ x y : Ω, dist x y = (w (x - y) : ℝ) := fun x y => by rw [dist_eq_norm]; rfl
-  haveI : CompleteSpace E := by
+  have : CompleteSpace E := by
     refine Metric.complete_of_cauchySeq_tendsto fun u hu => ?_
     rw [Metric.cauchySeq_iff] at hu
     have hc := hw (fun n => (u n : Ω)) (fun ε hε => by
@@ -79,10 +79,10 @@ theorem finiteSpanNormEquivClosed : FiniteSpanNormEquivClosed.{u} := by
     rw [h2, h3] at h1
     rw [inv_mul_le_iff₀ (by positivity)]
     exact h1.trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (by positivity))
-  · haveI : FiniteDimensional E (Submodule.span E (Set.range b)) :=
+  · have : FiniteDimensional E (Submodule.span E (Set.range b)) :=
       FiniteDimensional.span_of_finite E (Set.finite_range b)
     have hcl : IsClosed ((Submodule.span E (Set.range b) : Submodule E Ω) : Set Ω) :=
-      Submodule.closed_of_finiteDimensional _
+      Submodule.isClosed_of_finiteDimensional _
     refine hcl.closure_subset (Metric.mem_closure_iff.2 fun ε hε => ?_)
     refine (hx ε.toNNReal (Real.toNNReal_pos.2 hε)).elim fun y hy => ⟨y, hy.1, ?_⟩
     rw [hd]

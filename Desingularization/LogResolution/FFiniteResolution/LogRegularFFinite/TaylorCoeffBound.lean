@@ -100,7 +100,7 @@ theorem fst_eq_of_mem_antidiagonal_of_snd_eq_zero {β : Fin D →₀ ℕ} {x : (
   rw [h, add_zero] at this
   exact this
 
-theorem memDegreeBoundMulJ_coeff_mul_coeff (hJ : J ∈ O) (hrJ : r * J = lam) {n : ℕ} {u v : MvPowerSeries (Fin D) L}
+theorem memDegreeBoundMulJ_coeff_mul_coeff (_ : J ∈ O) (hrJ : r * J = lam) {n : ℕ} {u v : MvPowerSeries (Fin D) L}
     (hu : ∀ β : Fin D →₀ ℕ, β ≠ 0 → β.degree ≤ n → MemDegreeBound O lam r β.degree (coeff β u))
     (hv : ∀ β : Fin D →₀ ℕ, β ≠ 0 → β.degree ≤ n → MemDegreeBound O lam r β.degree (coeff β v))
     {β : Fin D →₀ ℕ} (hβ : β.degree ≤ n + 1) {x : (Fin D →₀ ℕ) × (Fin D →₀ ℕ)} (hx : x ∈ Finset.HasAntidiagonal.antidiagonal β)
@@ -126,17 +126,17 @@ def coeffsBoundedSubring (hJ : J ∈ O) (hrJ : r * J = lam) (n : ℕ) : Subring 
       (by omega) hx h1 h2)
   one_mem' := by
     classical
-    refine ⟨by simpa using O.one_mem, fun β hβ0 _ => ?_⟩
-    rw [coeff_one, if_neg hβ0]; exact memDegreeBound_zero _
+    refine ⟨by simp, fun β hβ0 _ => ?_⟩
+    rw [coeff_one, ite_eq_right hβ0]; exact memDegreeBound_zero _
   add_mem' {u v} hu hv := ⟨by rw [map_add]; exact O.add_mem hu.1 hv.1,
     fun β h h' => by rw [map_add]; exact memDegreeBound_add (hu.2 β h h') (hv.2 β h h')⟩
-  zero_mem' := ⟨by simpa using O.zero_mem, fun β _ _ => by simpa using memDegreeBound_zero (O := O) (lam := lam) (r := r) _⟩
+  zero_mem' := ⟨by simp, fun β _ _ => by simpa using memDegreeBound_zero (O := O) (lam := lam) (r := r) _⟩
   neg_mem' {u} hu := ⟨by rw [map_neg]; exact O.neg_mem hu.1, fun β h h' => by rw [map_neg]; exact memDegreeBound_neg (hu.2 β h h')⟩
 
 theorem coeffsBounded_C (n : ℕ) {x : L} (hx : x ∈ O) : CoeffsBounded O lam r n (C x : MvPowerSeries (Fin D) L) := by
   classical
   refine ⟨by simpa using hx, fun β hβ0 _ => ?_⟩
-  rw [coeff_C, if_neg hβ0]
+  rw [coeff_C, ite_eq_right hβ0]
   exact memDegreeBound_zero _
 
 theorem coeffsBounded_succ {n : ℕ} {w : MvPowerSeries (Fin D) L} (hw : CoeffsBounded O lam r n w)
@@ -346,7 +346,7 @@ theorem aeval_pderiv_mul_X (h : MvPolynomial (Fin q) k) (i i' : Fin q) :
   rw [MvPolynomial.pderiv_mul, MvPolynomial.pderiv_X]
   by_cases hi : i' = i
   · subst hi; simp
-  · simp [Pi.single_apply, Ne.symm hi, hi]
+  · simp [Ne.symm hi, hi]
 
 theorem polynomialLinearTerm_C (c : k) : polynomialLinearTerm tay s δ θ (MvPolynomial.C c) = groundLinearTerm tay s δ c := by
   simp [polynomialLinearTerm, groundLinearTerm, coeffDeriv_C]
@@ -358,7 +358,7 @@ theorem polynomialLinearTerm_mul_X (h : MvPolynomial (Fin q) k) (i : Fin q) : po
     MvPowerSeries.C (algebraMap K L (aeval θ h)) * thetaIncrement tay θ i + MvPowerSeries.C (algebraMap K L (θ i)) * polynomialLinearTerm tay s δ θ h := by
   simp only [polynomialLinearTerm, aeval_pderiv_mul_X, coeffDeriv_mul_X, map_mul, aeval_X, map_add, add_mul, Finset.sum_add_distrib,
     apply_ite (algebraMap K L), apply_ite (MvPowerSeries.C (σ := Fin D) (R := L)), map_zero, ite_mul, zero_mul,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true, mul_add, Finset.mul_sum]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true, mul_add, Finset.mul_sum]
   have e1 : ∀ x, MvPowerSeries.C (algebraMap K L (aeval θ (pderiv x h))) * MvPowerSeries.C (algebraMap K L (θ i)) * thetaIncrement tay θ x =
       MvPowerSeries.C (algebraMap K L (θ i)) * (MvPowerSeries.C (algebraMap K L (aeval θ (pderiv x h))) * thetaIncrement tay θ x) := fun x => by ring
   have e2 : ∀ x, MvPowerSeries.C (algebraMap K L (aeval θ (coeffDeriv (δ x) h))) * MvPowerSeries.C (algebraMap K L (θ i)) * groundIncrement tay s x =
@@ -412,10 +412,10 @@ theorem polynomialLinearTerm_eq_sum_jacobianAt {ρ : ℕ} (h : Fin ρ → MvPoly
     polynomialLinearTerm tay s δ θ (h a) = ∑ c, MvPowerSeries.C (algebraMap K L (jacobianAt δ θ h a c)) * Sum.elim (thetaIncrement tay θ) (groundIncrement tay s) c := by
   simp [polynomialLinearTerm, jacobianAt, Fintype.sum_sum_type]
 
-theorem coeffsBounded_C_mul_X (n : ℕ) (hl : lam ∈ O) (t : Fin D) :
+theorem coeffsBounded_C_mul_X (n : ℕ) (_ : lam ∈ O) (t : Fin D) :
     CoeffsBounded O lam r n (MvPowerSeries.C lam * MvPowerSeries.X t : MvPowerSeries (Fin D) L) := by
   classical
-  refine ⟨by simpa using O.zero_mem, fun β hβ0 _ => ?_⟩
+  refine ⟨by simp, fun β hβ0 _ => ?_⟩
   rw [MvPowerSeries.coeff_C_mul, MvPowerSeries.coeff_X]
   split_ifs with h
   · subst h
@@ -475,7 +475,7 @@ theorem coeffsBounded_succ_of_mem_adjoin (p : ℕ) [Fact p.Prime] [CharP L p] (h
     congr 1
     ext a c
     by_cases hc : c = i
-    · subst hc; simp [Matrix.updateCol_apply, col]
+    · subst hc; simp [col]
     · rw [Matrix.updateCol_ne hc]; simp [Function.update_of_ne hc, Mm]
   have key : ∀ β : Fin D →₀ ℕ, β ≠ 0 → β.degree = n + 1 → ∀ i,
       MemDegreeBound O lam r β.degree (MvPowerSeries.coeff β (W (σv (Sum.inl i)))) := by
@@ -574,19 +574,19 @@ theorem derivation_algebraMap_eq_sum_pBasis (p : ℕ) [Fact p.Prime] [CharP k p]
     { carrier := {c | Dc (algebraMap k K c) = ∑ m, algebraMap k K (δ m c) * Dc (algebraMap k K (s m))}
       mul_mem' := by
         intro a b ha hb
-        simp only [Set.mem_setOf_eq] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq] at ha hb ⊢
         rw [map_mul, Derivation.leibniz, smul_eq_mul, smul_eq_mul, ha, hb]
         simp only [Derivation.leibniz, smul_eq_mul, map_add, map_mul, add_mul, Finset.sum_add_distrib,
           Finset.mul_sum, mul_assoc, add_comm]
       one_mem' := by simp
       add_mem' := by
         intro a b ha hb
-        simp only [Set.mem_setOf_eq] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq] at ha hb ⊢
         rw [map_add, map_add, ha, hb]; simp only [map_add, add_mul, Finset.sum_add_distrib]
       zero_mem' := by simp
       neg_mem' := by
         intro a ha
-        simp only [Set.mem_setOf_eq] at ha ⊢
+        simp only [Set.mem_ofPred_eq] at ha ⊢
         rw [map_neg, map_neg, ha]; simp only [map_neg, neg_mul, Finset.sum_neg_distrib] }
   have hsS : ∀ m, s m ∈ S := by
     intro m
@@ -618,7 +618,7 @@ theorem derivation_aeval_eq_sum (p : ℕ) [Fact p.Prime] [CharP k p] [CharP K p]
     have e1 : ∑ i', aeval θ (pderiv i' (a * MvPolynomial.X i)) * Dc (θ i') =
         θ i * ∑ i', aeval θ (pderiv i' a) * Dc (θ i') + aeval θ a * Dc (θ i) := by
       simp only [aeval_pderiv_mul_X, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Finset.sum_ite_eq',
-        Finset.mem_univ, if_true, Finset.mul_sum]
+        Finset.mem_univ, ite_true, Finset.mul_sum]
       congr 1; exact Finset.sum_congr rfl fun x _ => by ring
     have e2 : ∑ m, aeval θ (coeffDeriv (δ m) (a * MvPolynomial.X i)) * Dc (algebraMap k K (s m)) =
         θ i * ∑ m, aeval θ (coeffDeriv (δ m) a) * Dc (algebraMap k K (s m)) := by
@@ -641,8 +641,8 @@ theorem isPBasis_of_jacobianAt_det_ne_zero (p : ℕ) [Fact p.Prime] [CharP k p] 
     (hj0 : ((jacobianAt δ θ g).submatrix id (fun i => σv (Sum.inl i))).det ≠ 0) :
     Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar K) (fun i => Sum.elim θ (fun m => algebraMap k K (s m)) (σv (Sum.inr i))) := by
   classical
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : ExpChar K p := ExpChar.prime (Fact.out)
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : ExpChar K p := ExpChar.prime (Fact.out)
   have hpd := hG.pdeg
   rw [ringExpChar.eq K p] at hpd ⊢
   obtain ⟨t, ht⟩ := hpd
@@ -657,10 +657,10 @@ theorem isPBasis_of_jacobianAt_det_ne_zero (p : ℕ) [Fact p.Prime] [CharP k p] 
     let Dc : Derivation ℤ K K := ∑ j, c j • d j
     have hDc : ∀ x, Dc x = ∑ j, c j * d j x := by
       intro x
-      have := congrFun (map_sum (Derivation.coeFnAddMonoidHom (R := ℤ) (A := K) (M := K)) (fun j => c j • d j)
+      have := congrFun (map_sum (FunLike.coeAddMonoidHom (Derivation ℤ K K) K K) (fun j => c j • d j)
         Finset.univ) x
-      simp only [Derivation.coeFnAddMonoidHom_apply, Finset.sum_apply] at this
-      rw [this]; exact Finset.sum_congr rfl fun j _ => by rw [Derivation.smul_apply, smul_eq_mul]
+      simp only [FunLike.coeAddMonoidHom_apply, Finset.sum_apply] at this
+      rw [this]; exact Finset.sum_congr rfl fun j _ => by rw [smul_apply, smul_eq_mul]
     have hDτ : ∀ t', Dc (τ t') = 0 := by
       intro t'
       rw [hDc]
@@ -711,7 +711,7 @@ theorem isPBasis_of_jacobianAt_det_ne_zero (p : ℕ) [Fact p.Prime] [CharP k p] 
     have := hDK (t i)
     rw [hDc] at this
     simpa [hdt] using this
-  letI : Algebra (ZMod p) K := ZMod.algebra K p
+  let : Algebra (ZMod p) K := ZMod.algebra K p
   have hW : Desingularization.LogResolution.PBasisDerivation.IsPBasisPowUnique p τ :=
     Desingularization.LogResolution.PBasisDerivation.isPBasisPowUnique_of_isUnit_det (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.isPBasisPowUnique_of_isPBasis (Equiv.refl _) t ht')
       (fun j => Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.derivationZModOfInt (d j)) (fun i j => hdt i j) (isUnit_iff_ne_zero.2 hdet)
@@ -755,9 +755,9 @@ theorem charP_of_ringExpChar_prime (hp : (ringExpChar k).Prime) : CharP k (ringE
 
 theorem taylorCoeffBoundOfCharPrime : TaylorCoeffBoundOfCharPrime k := by
   intro hp K L _ _ _ _ e q l D s δ θ g σv lam O N hG _hdim hg v τ j hj0 hA hl hr hmin h0 hτ _hlam f hf β hβ
-  haveI : Fact (ringExpChar k).Prime := ⟨hp⟩
-  haveI : CharP k (ringExpChar k) := charP_of_ringExpChar_prime k hp
-  haveI : CharP L (ringExpChar k) :=
+  have : Fact (ringExpChar k).Prime := ⟨hp⟩
+  have : CharP k (ringExpChar k) := charP_of_ringExpChar_prime k hp
+  have : CharP L (ringExpChar k) :=
     charP_of_injective_ringHom ((algebraMap K L).comp (algebraMap k K)).injective (ringExpChar k)
   have hpk : ((ringExpChar k : ℕ) : k) = 0 := CharP.cast_eq_zero k _
   set J := algebraMap K L j with hJdef
@@ -786,8 +786,8 @@ theorem taylorCoeffBoundOfCharPrime : TaylorCoeffBoundOfCharPrime k := by
 theorem pBasisAndCoeffBoundOfMinorNeZero : PBasisAndCoeffBoundOfMinorNeZero k := by
   intro hp K L _ _ _ _ e q l D s δ θ g σv lam O N hG hdim hg hchart v τ j hj0 hA hl hr hmin h0 hτ hlam
   refine ⟨?_, taylorCoeffBoundOfCharPrime k hp K L e q l D s δ θ g σv lam O N hG hdim hg hj0 hA hl hr hmin h0 hτ hlam⟩
-  haveI : Fact (ringExpChar k).Prime := ⟨hp⟩
-  haveI : CharP k (ringExpChar k) := charP_of_ringExpChar_prime k hp
+  have : Fact (ringExpChar k).Prime := ⟨hp⟩
+  have : CharP k (ringExpChar k) := charP_of_ringExpChar_prime k hp
   exact RatFuncTaylorDegreeBound.isPBasis_of_jacobianAt_det_ne_zero (ringExpChar k) g σv hG (fun c => (hG.basis c).exists) hg hchart hj0
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes

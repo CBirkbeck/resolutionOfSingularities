@@ -12,6 +12,7 @@ noncomputable def equivFractionChart : D ≃ₐ[Λ] fractionChart Λ D :=
 
 variable {Λ D}
 
+omit [IsDomain D] in
 @[simp] theorem coe_equivFractionChart (d : D) : ((equivFractionChart Λ D d : fractionChart Λ D) : FractionRing D) = algebraMap D (FractionRing D) d := rfl
 
 theorem isIntegrallyClosed_of_isRegularLocalRing_localization (h : ∀ (Q : Ideal D) [Q.IsPrime], IsRegularLocalRing (Localization.AtPrime Q)) :
@@ -49,8 +50,8 @@ theorem exists_localization_equiv_of_mem_spec_fractionChart (hB : ChartAxioms Λ
       (∀ d : D, d ∈ Q ↔ ¬ IsUnitIn R (algebraMap D (FractionRing D) d)) := by
   have hle : fractionChart Λ D ≤ R := (hB.spec_iff.1 hR).2.1
   obtain ⟨p, hp, hpU, -, hloc⟩ := hB.atPrime hle hR
-  letI : Algebra (fractionChart Λ D) R := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI : IsLocalization.AtPrime R p := hloc
+  let : Algebra (fractionChart Λ D) R := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have : IsLocalization.AtPrime R p := hloc
   let Q : Ideal D := p.comap ((equivFractionChart Λ D : D ≃ₐ[Λ] fractionChart Λ D) : D →+* fractionChart Λ D)
   have H : Q.primeCompl.map (equivFractionChart Λ D).toRingEquiv.toMonoidHom = p.primeCompl := by
     ext y

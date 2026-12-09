@@ -41,7 +41,7 @@ theorem leadingCoeffsAlgIndep_of_ratiosAlgIndependentAt {σ : Type} {w : Desingu
       rw [Finset.sum_eq_single b]
       · simp
       · intro b' _ hb'
-        rw [if_neg (fun h => hb' (boxExponent_injective h))]
+        rw [ite_eq_right (fun h => hb' (boxExponent_injective h))]
       · simp
     have hqc0 : ∀ α, (∀ b : Fin ρ → Fin (D + 1), boxExponent b ≠ α) → qc.coeff α = 0 := by
       intro α hα
@@ -92,7 +92,7 @@ theorem leadingCoeffsAlgIndep_of_ratiosAlgIndependentAt {σ : Type} {w : Desingu
     rw [coeff_sum_support_eq_sum_boxExponent F G D q hdeg d]
     exact sum_mem_and_v_le _ _ 1 zero_le_one fun b _ => ⟨w.R.mul_mem (hq _).1 (hc.1 (hHz _ _)), by
       rw [w.mul _ (hq _).1 _ (hc.1 (hHz _ _))]
-      exact mul_le_one₀ (hq _).2 (w.nonneg _) (v_le_one_of_mem hc (hHz _ _))⟩
+      exact (mul_le_of_le_one_left (w.nonneg _) (hq _).2).trans (v_le_one_of_mem hc (hHz _ _))⟩
   by_contra hne
   have hlt : ∀ d, w.v (coeff d (∑ α ∈ q.support, C (q.coeff α) * pairMonomial F G D α)) < 1 := by
     intro d
@@ -115,7 +115,7 @@ theorem leadingCoeffsAlgIndep_of_ratiosAlgIndependentAt {σ : Type} {w : Desingu
       rw [← hadj b₀ b, Finset.mul_sum]
       exact Finset.sum_congr rfl fun β _ => by ring
     simp_rw [this]
-    simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     ring
   have hv1 : w.v (((P.det : z) : K) * q.coeff (boxExponent b₀)) = 1 := by
     rw [w.mul _ (hc.1 hdetU.1) _ (hq _).1, v_eq_one_of_isUnitIn hc hdetU, hb₀, hα₀, one_mul]

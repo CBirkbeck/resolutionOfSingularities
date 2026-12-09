@@ -10,6 +10,7 @@ universe u
 namespace TaylorCoeffSpans
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isUnitIn_coeffSpansStabilizeFrom_localizationAway (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) {j : ℕ} (F : TorusVarietyWithBoundary k K j) {s J : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s)
     (hJ : F.IsAdmissibleIdeal F.X J) {A R : Subalgebra k K} (hAc : GlobalPresentations.IsAffineChart A) (hAW : spec A ⊆ normalizedBlowup F.X s) (hRA : R ∈ spec A)
     (hg : IsLogRegular (pullback F.X F.π) R) : ∃ t ∈ A, IsUnitIn R t ∧ ∃ n, ∀ R' ∈ spec (localizationAway A t), CoeffSpansStabilizeFrom F J R' n := by
@@ -27,6 +28,7 @@ theorem exists_isUnitIn_coeffSpansStabilizeFrom_localizationAway (L : Commutativ
   obtain ⟨n, hn⟩ := exists_coeffSpansStabilizeFrom_of_isLogChart L FC F hLC hSJA hSJ
   exact ⟨t, htA, htu, n, hn⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_coeffSpansStabilizeFrom_of_isLogRegular (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) {j : ℕ} (F : TorusVarietyWithBoundary k K j) {s J : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s)
     (hJ : F.IsAdmissibleIdeal F.X J) : ∃ ν, ∀ R ∈ normalizedBlowup F.X s, IsLogRegular (pullback F.X F.π) R → CoeffSpansStabilizeFrom F J R ν := by
   have hW : F.IsNormalizedBlowup (normalizedBlowup F.X s) := ⟨s, hs, rfl⟩
@@ -56,6 +58,7 @@ theorem exists_coeffSpansStabilizeFrom_of_isLogRegular (L : CommutativeAlgebraHy
   obtain ⟨A, hA, hRA⟩ := hRW'
   exact coeffSpansStabilizeFrom_mono (hNA A hA R hRA hg) (hM ⟨A, hA, rfl⟩)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logOrderEventuallyEqBound (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) : LogOrderEventuallyEqBound k := by
   intro K _ _ j F s J hs hJ
   obtain ⟨ν, hν⟩ := exists_coeffSpansStabilizeFrom_of_isLogRegular L FC F hs hJ
@@ -82,6 +85,7 @@ end TaylorCoeffSpans
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logOrderEventuallyEqBound_of_familyHypotheses (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) : LogOrderEventuallyEqBound k := TaylorCoeffSpans.logOrderEventuallyEqBound L FC
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending

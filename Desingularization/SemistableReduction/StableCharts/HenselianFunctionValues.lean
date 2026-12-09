@@ -17,7 +17,7 @@ theorem isHenselianFunctionWithResidue_henselSolution_coord {A : Type u} [CommRi
   have hU := Desingularization.HenselianFunctions.henselian_function_axioms.1 A F I p π hπ
   have h : ∃ y, p.IsHenselSolution π y := ⟨y, hy⟩
   show (if h : ∃ y, p.IsHenselSolution π y then h.choose l else 0) = _
-  rw [dif_pos h, hU.unique h.choose_spec hy]
+  rw [dite_eq_left h, hU.unique h.choose_spec hy]
   simp
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
@@ -30,7 +30,7 @@ theorem exists_mem_localHenselization_apply_henselianFunction [CompleteSpace Ω]
     ∃ h : F ((S.val : S →+* Ω).comp ψ) ∈ S, σ ⟨_, h⟩ = F ((σ : S →+* Ω).comp ψ) := by
   have hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => by
     show ‖algebraMap k Ω c‖₊ = 1
-    rw [← NNReal.coe_eq_one, coe_nnnorm]; exact hB.triv c hc
+    rw [← NNReal.coe_eq_one, coe_nnNorm]; exact hB.triv c hc
   obtain ⟨p, z, -, hval⟩ := hF
   set ψΩ : A →+* Ω := (S.val : S →+* Ω).comp ψ with hψΩ
   obtain ⟨y, hy, -⟩ := Desingularization.HenselianFunctions.henselian_function_axioms.1 A Ω I p ψΩ hψ
@@ -39,7 +39,7 @@ theorem exists_mem_localHenselization_apply_henselianFunction [CompleteSpace Ω]
       (fun z => by rw [← hS]; exact (ψ z).2) hψ.2).1
     have h : ∃ y, p.IsHenselSolution ψΩ y := ⟨y, hy⟩
     have e : (if h : ∃ y, p.IsHenselSolution ψΩ y then h.choose l else 0) = y l := by
-      rw [dif_pos h, (Desingularization.HenselianFunctions.henselian_function_axioms.1 A Ω I p ψΩ hψ).unique h.choose_spec hy]
+      rw [dite_eq_left h, (Desingularization.HenselianFunctions.henselian_function_axioms.1 A Ω I p ψΩ hψ).unique h.choose_spec hy]
     rw [e] at hL
     rw [← SetLike.mem_coe, hS]; exact hL
   let yS : Fin p.m → S := fun l => ⟨y l, hyS l⟩

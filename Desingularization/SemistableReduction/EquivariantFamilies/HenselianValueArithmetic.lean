@@ -18,7 +18,7 @@ theorem norm_eval₂_le_one {σ R : Type*} [CommRing R] (φ : R →+* F) (x : σ
   | add p q hp hq =>
     rw [eval₂_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp hq)
   | mul_X p i hp =>
-    rw [eval₂_mul, eval₂_X, norm_mul]; exact mul_le_one₀ hp (norm_nonneg _) (hx i)
+    rw [eval₂_mul, eval₂_X, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp).trans (hx i)
 
 theorem norm_lt_one_of_mem_span {A : Type*} [CommRing A] (π : A →+* F) (S : Set A) (h1 : ∀ a, ‖π a‖ ≤ 1)
     (h2 : ∀ s ∈ S, ‖π s‖ < 1) : ∀ a ∈ Ideal.span S, ‖π a‖ < 1 := by

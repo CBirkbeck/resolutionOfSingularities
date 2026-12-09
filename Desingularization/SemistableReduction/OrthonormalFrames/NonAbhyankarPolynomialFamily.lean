@@ -22,7 +22,7 @@ theorem hasPolynomialFamilyOfNotAbhyankar_of_towerProperties (h0 : ExistsInitial
     intro Q _ _ _ η j hj κ Y hsj hη
     obtain ⟨o, f⟩ := hA K Q v η hv hth hη _ _ _ _ Y.T
     obtain ⟨F, -⟩ := f 0 (fun _ => 1) rfl (by
-      haveI : Unique (Fin (0 + 1)) := inferInstanceAs (Unique (Fin 1))
+      have : Unique (Fin (0 + 1)) := inferInstanceAs (Unique (Fin 1))
       rw [linearIndependent_unique_iff]; simp)
     obtain ⟨Δ⟩ := hD κ K Q v η n t s j hj hη fr hsj Y F
     refine ⟨o, F, Δ, ?_⟩

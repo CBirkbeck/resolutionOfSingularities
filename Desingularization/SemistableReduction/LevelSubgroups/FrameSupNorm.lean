@@ -25,12 +25,13 @@ end
 lemma map_smul_eq {τ : Type} {P Q : Type u} [CommRing P] [CommRing Q] (φ : P →+* Q) (a : P)
     (f : MvPowerSeries τ P) : map φ (a • f) = φ a • map φ f := by
   ext I
-  simp [coeff_map, MvPowerSeries.coeff_smul]
+  simp [coeff_map]
 
 section
 variable {σ : Type} {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q]
   [IsUltrametricDist Q]
 
+omit [IsUltrametricDist P] in
 theorem supNorm_sum_smul_map_le_iff (ι : P →+* Q) (hι : ∀ x, ‖ι x‖ = ‖x‖) (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) {d : ℕ}
     (Z : Fin d → MvPowerSeries σ P) (hZ : ∀ b I, ‖coeff I (Z b)‖ ≤ 1)
     (hlow : ∀ (y : Fin d → P) a, ‖y a‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ b, y b • Z b)) (μ : Fin d → Q) (ρ : ℝ) (hρ : 0 ≤ ρ) :

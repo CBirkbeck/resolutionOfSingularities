@@ -9,6 +9,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {p : ℕ}
   [hp : Fact p.Prime] [CharP P p]
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma subst_eq_comp {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 w) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : subst w g = Desingularization.NonarchimedeanAnalysis.Polydisc.comp w g :=
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (constantCoeff_eq_zero_of_admissible_zero hw) g).symm
 
@@ -20,6 +21,7 @@ structure TowerProperties (w : Fin j → Desingularization.NonarchimedeanAnalysi
   rad : ∃ e c, IsRadicial p w e c
   iso : IsPullbackIsometry w
 
+omit [CharP P p] [CompleteSpace P] in
 lemma subst_subst_artinSchreierSubst_eq_comp_comp {w v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 w) (a : Fin j) {π : P} (hπ : ‖π‖ ≤ 1) :
     (fun m => (subst w (subst (artinSchreierSubst p a π) (v m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) =
       fun m => Desingularization.NonarchimedeanAnalysis.Polydisc.comp w (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (artinSchreierSubst p a π) (v m)) := by
@@ -48,6 +50,7 @@ theorem towerProperties_of_isArtinSchreierTower {r : ℕ} {w : Fin j → Desingu
     · obtain ⟨e, c, hr⟩ := ih.rad
       exact ⟨_, _, isRadicial_comp ih.adm hu hr (isRadicial_comp hA hV (isRadicial_artinSchreierSubst hπ1) (isRadicial_of_isAutFixingOrigin hv))⟩
 
+omit [CharP P p] [CompleteSpace P] hp [IsUltrametricDist P] in
 theorem isQuotient_of_towerProperties {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : TowerProperties p w) : Desingularization.NonarchimedeanAnalysis.Polydisc.IsQuotientPolydisc p w := by
   have hs : ∀ g, subst w g = Desingularization.NonarchimedeanAnalysis.Polydisc.comp w g := subst_eq_comp h.adm
   refine ⟨fun m => admissible_zero_iff.1 h.adm m, h.jac, ?_, ?_⟩
@@ -60,6 +63,7 @@ theorem isQuotient_of_towerProperties {w : Fin j → Desingularization.Nonarchim
     refine ⟨e, c, hr.2.1, fun f hf => ?_⟩
     simp only [hs]; exact hr.2.2 f hf
 
+omit [CharP P p] [CompleteSpace P] hp in
 theorem supNorm_subst_eq_of_towerProperties {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : TowerProperties p w) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst w g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (subst w g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Desingularization.NonarchimedeanAnalysis.supNorm g := by
   rw [subst_eq_comp h.adm]

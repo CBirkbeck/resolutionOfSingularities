@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X}
 
+omit [IsUltrametricDist Ω] in
 theorem comp_inclusion_trans {B₁ B₂ B₃ : Subalgebra k Ω} (h12 : B₁ ≤ B₂) (h23 : B₂ ≤ B₃) (π : B₃ →ₐ[k] Ω) :
     π.comp (Subalgebra.inclusion (h12.trans h23)) = (π.comp (Subalgebra.inclusion h23)).comp (Subalgebra.inclusion h12) :=
   AlgHom.ext fun _ => rfl

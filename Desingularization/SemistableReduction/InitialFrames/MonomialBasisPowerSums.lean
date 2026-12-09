@@ -42,7 +42,7 @@ omit [IsAlgClosed P] [IsUltrametricDist Q] [PerfectRing Q p] in
 lemma coe_sum_boundedSubst_pow_mul_monomialMulPow {d : ℕ} (bas : Fin d → O) (f : (Fin n → Fin p) × Fin d → O) :
     ((∑ r, boundedSubst hO hc (f r) ^ p * monomialMulPow hO bas r.1 r.2 : O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) =
       Desingularization.NonarchimedeanAnalysis.BoundedSeriesField.seriesPBasisSum (fun J => ∑ i, subst c (f (J, i) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) * (bas i : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) := by
-  haveI := charP_mvPowerSeries (n := n) (P := P) (p := p)
+  have := charP_mvPowerSeries (n := n) (P := P) (p := p)
   rw [AddSubmonoidClass.coe_finsetSum, Desingularization.NonarchimedeanAnalysis.BoundedSeriesField.seriesPBasisSum, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun J _ => ?_
   rw [sum_pow_char, Finset.mul_sum]

@@ -14,7 +14,7 @@ theorem isMonomial_monomialCoord {η : Desingularization.LogRegularModels.Semino
     rw [Finset.prod_eq_single l]
     · simp
     · intro j _ hj
-      rw [if_neg (Ne.symm hj), zpow_zero]
+      rw [ite_eq_right (Ne.symm hj), zpow_zero]
     · intro h
       exact absurd (Finset.mem_univ l) h
   rw [hprod, div_self (C0.x_ne l)]

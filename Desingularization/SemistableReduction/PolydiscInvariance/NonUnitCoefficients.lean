@@ -60,7 +60,7 @@ theorem hasCoeffsIn_inv_and_coeff_inv_mem_nonUnits (hA : CoeffSpanProperties k) 
   classical
   obtain ⟨hi, hii⟩ := hA.coefIn_inv hF h0
   refine ⟨hi, fun d hd => ?_⟩
-  have h1 : coeff d (F * F⁻¹) = 0 := by rw [hii, coeff_one, if_neg hd]
+  have h1 : coeff d (F * F⁻¹) = 0 := by rw [hii, coeff_one, ite_eq_right hd]
   rw [coeff_mul] at h1
   have hmem : ((0 : ι →₀ ℕ), d) ∈ Finset.HasAntidiagonal.antidiagonal d := by rw [Finset.HasAntidiagonal.mem_antidiagonal, zero_add]
   rw [← Finset.add_sum_erase _ _ hmem] at h1
@@ -98,7 +98,7 @@ theorem hasCoeffsIn_nonUnits_subst_sub_subst (hB : SubalgebraSpectrumProperties 
     (hc : ∀ i, HasCoeffsIn (R : Set K) (c i)) (hc0 : ∀ i, constantCoeff (c i) = 0)
     (hc' : ∀ i, HasCoeffsIn (R : Set K) (c' i)) (hc0' : ∀ i, constantCoeff (c' i) = 0)
     (hcc : ∀ i, HasCoeffsIn (Desingularization.LogRegularModels.nonUnits R) (c i - c' i)) : HasCoeffsIn (Desingularization.LogRegularModels.nonUnits R) (subst c F - subst c' F) := by
-  haveI : IsLocalRing R := hB.loc_iff.mp hR
+  have : IsLocalRing R := hB.loc_iff.mp hR
   have ha : HasSubst (fun i => liftToSubalgebra (c i) (hc i)) := hasSubst_of_constantCoeff_zero fun i => by
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_liftToSubalgebra]; apply Subtype.ext
     show coeff 0 (c i) = 0; rw [coeff_zero_eq_constantCoeff_apply]; exact hc0 i

@@ -7,7 +7,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields.TensorSpectrumP
 
 theorem uniquePointOverMax_of_tensorNormMultiplicative {p : ℕ} (hT : Desingularization.SemistableReduction.UniversalPolydiscs.TensorNormMultiplicative.{u}) : UniquePointOverMax.{u} p := by
   intro C B K N' _ _ _ _ _ _ _ _ _ _ _ _ _ _ hbase hsph η hη hmax y₁ hy₁ y₂ hy₂ h1 h2
-  haveI := hbase.um
+  have := hbase.um
   obtain ⟨τ, hτ, hlow⟩ := exists_mem_tensorSpectrum_norm_le (M := K) (N' := N') hT hbase.ac hsph hbase.onto
   have hup : ∀ x ∈ tensorSpectrum C K N', ∀ z, x z ≤ τ z := by
     intro x hx z
@@ -59,16 +59,16 @@ theorem uniquePointOverMax_of_tensorNormMultiplicative {p : ℕ} (hT : Desingula
     have := hlowA a d m c hc hz r
     rw [← h] at this
     rw [norm_le_zero_iff.1 this, TensorProduct.zero_tmul]
-  haveI : Nontrivial (K ⊗[C] N') := ⟨⟨0, 1, fun h => by
+  have : Nontrivial (K ⊗[C] N') := ⟨⟨0, 1, fun h => by
     have := congrArg τ h; rw [apply_zero_of_mem_tensorSpectrum hτ, apply_one_of_mem_tensorSpectrum hτ] at this; exact zero_ne_one this⟩⟩
-  haveI : NoZeroDivisors (K ⊗[C] N') := ⟨fun {a b} hab => by
+  have : NoZeroDivisors (K ⊗[C] N') := ⟨fun {a b} hab => by
     have := congrArg τ hab
     rw [hτ.1, apply_zero_of_mem_tensorSpectrum hτ] at this
     rcases mul_eq_zero.1 this with h | h
     · exact Or.inl (hzero a h)
     · exact Or.inr (hzero b h)⟩
-  haveI : IsDomain (K ⊗[C] N') := NoZeroDivisors.to_isDomain _
-  haveI : Nontrivial (B ⊗[C] N') := ⟨⟨0, 1, fun h => by
+  have : IsDomain (K ⊗[C] N') := NoZeroDivisors.to_isDomain _
+  have : Nontrivial (B ⊗[C] N') := ⟨⟨0, 1, fun h => by
     have := congrArg η h; rw [apply_zero_of_mem_tensorSpectrum hη, apply_one_of_mem_tensorSpectrum hη] at this; exact zero_ne_one this⟩⟩
   have key : ∀ y ∈ tensorSpectrum C K N', restrictTensor C B K N' y = η → y = τ := fun y hy hyr =>
     eq_of_isIntegral_of_le f (finite_tensorProduct_map C B K N').to_isIntegral y τ (nonneg_of_mem_tensorSpectrum hy) (nonneg_of_mem_tensorSpectrum hτ) hy.1 hτ.1

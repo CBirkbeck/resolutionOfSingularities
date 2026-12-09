@@ -66,21 +66,25 @@ end
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_algHom_compExpansion : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} (τ₁ : PowerSeriesHom k K σ) (τ₂ : PowerSeriesHom k K σ'),
     ∃ τ : PowerSeriesHom k K (σ ⊕ σ'), ∀ f, τ f = compExpansion τ₁ τ₂ f := by
   intro K _ _ σ σ' τ₁ τ₂
   exact ⟨(mapCoeffsFlatten τ₁).comp τ₂, fun f => (compExpansion_eq_mapCoeffsFlatten τ₁ τ₂ f).symm⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isConstantCoeffSection_compExpansion_of_isConstantCoeffSection : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} {τ₁ : K → MvPowerSeries σ K} {τ₂ : K → MvPowerSeries σ' K},
     IsConstantCoeffSection τ₁ → IsConstantCoeffSection τ₂ → IsConstantCoeffSection (compExpansion τ₁ τ₂) := by
   intro K _ _ σ σ' τ₁ τ₂ h1 h2
   exact isConstantCoeffSection_compExpansion h1 h2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem preserves_compExpansion_of_preserves : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} {τ₁ : K → MvPowerSeries σ K} {τ₂ : K → MvPowerSeries σ' K} {S : Set K},
     Preserves τ₁ S → Preserves τ₂ S → Preserves (compExpansion τ₁ τ₂) S := by
   intro K _ _ σ σ' τ₁ τ₂ S h1 h2
   exact preserves_compExpansion h1 h2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_algHom_wordExpansion : ∀ {K : Type u} [Field K] [Algebra k K] (l : List (LocalPresentation k K)),
     ∃ τ : PowerSeriesHom k K (wordExpansion l).σ, (∀ f, τ f = (wordExpansion l).τ f) ∧ IsConstantCoeffSection τ := by
   intro K _ _ l
@@ -92,6 +96,7 @@ theorem exists_algHom_wordExpansion : ∀ {K : Type u} [Field K] [Algebra k K] (
     have hw : IsConstantCoeffSection (wordExpansion l).τ := fun f => by rw [← h1]; exact h2 f
     exact exists_algHom_compExpansion_isConstantCoeffSection p.τ p.id0 (wordExpansion l).τ τ h1 hw
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem preserves_wordExpansion_of_zero_mem : ∀ {K : Type u} [Field K] [Algebra k K] (l : List (LocalPresentation k K)) {S : Set K}, (0 : K) ∈ S → (∀ p ∈ l, Preserves p.τ S) →
     Preserves (wordExpansion l).τ S := by
   intro K _ _ l S h0 hl
@@ -107,6 +112,7 @@ theorem preserves_wordExpansion_of_zero_mem : ∀ {K : Type u} [Field K] [Algebr
   | cons p l ih =>
     exact preserves_compExpansion (hl p (by simp)) (ih (fun q hq => hl q (by simp [hq])))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_wordExpansion : ∀ {K : Type u} [Field K] [Algebra k K] (l : List (LocalPresentation k K)) {R : Subalgebra k K} {m : K}, (∀ p ∈ l, Preserves p.τ R) →
     (∀ p ∈ l, IsUnitMultiple R p.τ m) → IsUnitMultiple R (wordExpansion l).τ m := by
   intro K _ _ l R m hk hs
@@ -116,22 +122,26 @@ theorem isUnitMultiple_wordExpansion : ∀ {K : Type u} [Field K] [Algebra k K] 
     exact isUnitMultiple_compExpansion p.τ (wordExpansion l).τ (hk p (by simp)) (hs p (by simp))
       (ih (fun q hq => hk q (by simp [hq])) (fun q hq => hs q (by simp [hq])))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCoeffsIn_mul : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} {R : Subalgebra k K} {S : Set K} {F G : MvPowerSeries σ K},
     HasCoeffsIn R F → HasCoeffsIn (spanIn R S) G → HasCoeffsIn (spanIn R S) (F * G) := by
   intro K _ _ σ R S F G hF hG
   exact hasCoeffsIn_spanIn_mul hF hG
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCoeffsIn_inv_of_isUnit_constantCoeff : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} {R : Subalgebra k K} {F : MvPowerSeries σ K},
     HasCoeffsIn R F → IsUnitIn R (constantCoeff F) → HasCoeffsIn R F⁻¹ ∧ F * F⁻¹ = 1 := by
   intro K _ _ σ R F hF hu
   exact hasCoeffsIn_inv_of_isUnitIn_constantCoeff hF hu
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCoeffsIn_subst : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} [Finite σ] {R : Subalgebra k K} {S : Set K}
     {c : σ → MvPowerSeries σ' K} {F : MvPowerSeries σ K}, HasZeroConstantCoeffIn R c → HasCoeffsIn (spanIn R S) F →
     HasCoeffsIn (spanIn R S) (subst c F) := by
   intro K _ _ σ σ' _ R S c F hc hF
   exact hasCoeffsIn_spanIn_subst hc hF
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem subst_constantCoeff_and_coeff_single_one : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} [Fintype σ] {c : σ → MvPowerSeries σ' K} (F : MvPowerSeries σ K) (j : σ'),
     (∀ i, constantCoeff (c i) = 0) → constantCoeff (subst c F) = constantCoeff F ∧
     coeff (Finsupp.single j 1) (subst c F) = ∑ i, coeff (Finsupp.single i 1) F * coeff (Finsupp.single j 1) (c i) := by

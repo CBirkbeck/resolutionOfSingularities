@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem composeList_preservesCoeffs_and_mapsToUnitMultiple (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hch : PresentationChainWordProperties k) (hA : CoeffSpanProperties k) {K : Type u} [Field K] [Algebra k K] {j : ℕ}
     {C : Desingularization.LogRegularModels.TorusInvariantPair k K j} {c : PresentationChain C C.X} {z : Subalgebra k K} (hz : z ∈ C.X) {l : List (LocalPresentation k K)}
     (hl : c.IsPresentationWordAt z l) :
@@ -18,6 +19,7 @@ theorem composeList_preservesCoeffs_and_mapsToUnitMultiple (hM : BirationalAlgeb
   refine ⟨hA.word_keeps l z.zero_mem hk, fun m hm => hA.word_scales l hk fun p hp => ?_⟩
   exact ((hch.pi c (hM.self C).1 (isOpenIn_self C.var) C.inv).2 z hz p (hmem p hp)).2 m hm
 
+omit [Desingularization.PerfectBaseField k] in
 theorem coeff_composeList_ballPresentation_mem_nonunits (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hch : PresentationChainWordProperties k) (hA : CoeffSpanProperties k) (hBS : BallRankConditions.BallPresentationCoeffSmall k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K}
     {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c : PresentationChain C C.X} {J' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hset : IsBallLocalization A B i T N s V C c J')
@@ -45,11 +47,11 @@ theorem coeff_composeList_ballPresentation_mem_nonunits (hb : BirationalAlgebra.
       rw [map_mul, map_mul, hWn, hWPresentation, map_mul MvPowerSeries.C]; ring
     rw [e, coeff_C_mul, ← mul_assoc, ← mul_assoc, inv_mul_cancel₀ hne, one_mul]
     have hc : coeff d₁ (Un * UT * W a) ∈ z :=
-      hasCoeffsIn_mul hb hzl (hasCoeffsIn_mul hb hzl hUn hUT) hWa d₁
+      hasCoeffsIn_mul (hasCoeffsIn_mul hUn hUT) hWa d₁
     rw [mul_comm]
     exact nonunit_mul hb hzl hc ⟨hTz, hT⟩
   · have hpT : p.T = T := hp.1.choose_spec.2.1
-    rw [mul_one, hnT, ← hpT, p.expand_radius, coeff_C, if_neg hd₂, hWe, map_zero, map_zero, mul_zero]
+    rw [mul_one, hnT, ← hpT, p.expand_radius, coeff_C, ite_eq_right hd₂, hWe, map_zero, map_zero, mul_zero]
     exact ⟨z.zero_mem, fun h => h.2.1 rfl⟩
 
 end Desingularization.SemistableReduction.BallFamilies.BallCodimension

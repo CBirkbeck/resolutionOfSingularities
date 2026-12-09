@@ -61,7 +61,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.existsDivisorPointOverLift_of_modelProperties (hM : ModelProperties Λ) (hOff : LiftOffBoundary Λ p κ red s t φ) (hS : SliceIsStrictNormalCrossings Λ p κ red s t φ) (hG : SliceSncGeneralization Λ p κ red s t φ) :
     ExistsDivisorPointOverLift Λ p κ red s t φ := by
   intro hb
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hb; haveI := hb.isDomain; haveI := hb.isNoetherianRing_of_frobeniusLiftBase; haveI := hb.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hb; have := hb.isDomain; have := hb.isNoetherianRing_of_frobeniusLiftBase; have := hb.charZero
   intro D P w₀ hw₀ w' hw' wHp hR hover hcen hord
   have hoff := hOff hb D P w₀ hw₀ w' hw' wHp hR hover
   have hmod : D.Hp.F.IsBlowupModel D.blowupSpace := hM.isModel_blowup (hM.self D.Hp.F).1 D.q

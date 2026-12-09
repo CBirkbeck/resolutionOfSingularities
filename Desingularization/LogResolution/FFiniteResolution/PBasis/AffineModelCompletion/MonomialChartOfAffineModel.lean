@@ -12,6 +12,7 @@ universe u
 section
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 
+omit [Fact (Nat.Prime p)] in
 theorem isPBasis_comp_ringEquiv {R R' : Type u} [CommRing R] [CommRing R'] (φ : R ≃+* R') {ι : Type} [Fintype ι]
     [DecidableEq ι] (t : ι → R) (ht : IsPBasis p t) : IsPBasis p (φ ∘ t) := by
   have hm : ∀ I, φ (pMonomial p t I) = pMonomial p (φ ∘ t) I := fun I => by
@@ -94,7 +95,7 @@ theorem exists_common_denominator_of_fg {k : Type u} [Field k] [Algebra k Ω] (A
     refine ⟨1, ?_⟩
     rw [pow_one, ← Finset.mul_prod_erase s d hx, mul_comm (d x), mul_assoc]
     exact A.mul_mem (Subalgebra.prod_mem _ (fun f hf => hdA f (Finset.mem_of_mem_erase hf))) (hdf x hx)
-  | algebraMap c => exact ⟨0, by simpa using A.algebraMap_mem c⟩
+  | algebraMap c => exact ⟨0, by simp⟩
   | add x y _ _ hx hy =>
     obtain ⟨n, hn⟩ := hx
     obtain ⟨m, hm⟩ := hy

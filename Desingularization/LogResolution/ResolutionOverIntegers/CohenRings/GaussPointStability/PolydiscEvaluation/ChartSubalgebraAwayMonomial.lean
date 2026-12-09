@@ -14,6 +14,7 @@ variable {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart 
 
 noncomputable def chartSubalgebraAwayMonomial : Subalgebra k K' := Algebra.adjoin k (Set.range (toExtensionField (K' := K') c) ∪ {(toExtensionField (K' := K') c (boundaryMonomial c))⁻¹})
 
+omit [IsScalarTower k K K'] in
 theorem chartSubalgebraAwayMonomial_le_laurentSubalgebra : chartSubalgebraAwayMonomial (k := k) (K' := K') c ≤ laurentSubalgebra (k := k) c v := by
   unfold chartSubalgebraAwayMonomial laurentSubalgebra
   exact Algebra.adjoin_mono (fun x hx => Or.inl (Or.inl hx))
@@ -36,6 +37,7 @@ variable {v} (hv : ∀ i, v i ≠ 0)
 noncomputable def laurentEval : AddMonoidAlgebra (chartSubalgebraAwayMonomial (k := k) (K' := K') c) (Fin l →₀ ℤ) →ₐ[chartSubalgebraAwayMonomial (k := k) (K' := K') c] K' :=
   AddMonoidAlgebra.lift (chartSubalgebraAwayMonomial (k := k) (K' := K') c) K' (Fin l →₀ ℤ) (character (coordinateUnits hv))
 
+omit [IsScalarTower k K K'] in
 theorem laurentSubalgebra_le_range_laurentEval : laurentSubalgebra (k := k) c v ≤ (laurentEval c hv).range.restrictScalars k := by
   unfold laurentSubalgebra
   rw [Algebra.adjoin_le_iff]
@@ -110,6 +112,7 @@ noncomputable def varUnits : Fin l → (laurentSubalgebra (k := k) c v)ˣ := fun
   ⟨⟨v i, var_mem_laurentSubalgebra c i⟩, ⟨(v i)⁻¹, inv_var_mem_laurentSubalgebra c i⟩, Subtype.ext (mul_inv_cancel₀ (hv i)),
     Subtype.ext (inv_mul_cancel₀ (hv i))⟩
 
+omit [IsScalarTower k K K'] in
 theorem map_mul_unitMonomial {F : Type*} [CommRing F] (e : laurentSubalgebra (k := k) c v →+* F) {x : K'} (hx : x ∈ laurentSubalgebra (k := k) c v)
     {b : K'} (hb : b ∈ chartSubalgebraAwayMonomial (k := k) (K' := K') c) (d : Fin l →₀ ℤ) (hxe : x = b * (unitMonomial (coordinateUnits hv) d : K')) :
     e ⟨x, hx⟩ = e ⟨b, chartSubalgebraAwayMonomial_le_laurentSubalgebra c v hb⟩ * (unitMonomial (fun i => Units.map e.toMonoidHom (varUnits c hv i)) d : F) := by

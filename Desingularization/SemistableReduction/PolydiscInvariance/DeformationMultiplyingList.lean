@@ -33,8 +33,8 @@ theorem exists_isDeformation_multiplying_list_by_one_add (hA : CoeffSpanProperti
     refine ⟨ψ, hψ, fun x hx => by rw [hψx x (hx b), hΦx x hx], fun b' => ?_, fun z hz hcz hθz => ?_⟩
     · by_cases e : b' = b
       · subst e
-        rw [hψy _ (by rw [hy, if_pos rfl]), hΦy, if_neg hb, if_pos List.mem_cons_self]
-      · rw [hψx _ (by rw [hy, if_neg e]), hΦy]
+        rw [hψy _ (by rw [hy, ite_eq_left rfl]), hΦy, ite_eq_right hb, ite_eq_left List.mem_cons_self]
+      · rw [hψx _ (by rw [hy, ite_eq_right e]), hΦy]
         simp only [List.mem_cons, e, false_or]
     · obtain ⟨hk, hm, hn⟩ := hΦz z hz hcz hθz
       obtain ⟨hk', hf', hm'⟩ := hψz z hk (hcz b) (hθz b)

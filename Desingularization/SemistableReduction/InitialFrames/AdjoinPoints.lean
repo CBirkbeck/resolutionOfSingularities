@@ -84,7 +84,7 @@ theorem isAlgebraic_residue_of_isIntegral (hv : ∀ r : ℝ, 0 < r → ∃ c ∈
     simp only [u, mul_assoc, ← Finset.mul_sum, h1, mul_zero]
   have hres : ∑ i : Fin (d + 1), residue (u i) * residue v ^ (i : ℕ) = 0 := by
     have hn : ∀ i, ‖u i * v ^ (i : ℕ)‖ ≤ 1 := fun i => by
-      rw [norm_mul, norm_pow]; exact mul_le_one₀ (hu1 i) (pow_nonneg (norm_nonneg _) _) (pow_le_one₀ (norm_nonneg _) hv1)
+      rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (hu1 i)).trans (pow_le_one₀ (norm_nonneg _) hv1)
     rw [← residue_zero, ← hsum, residue_sum_of_norm_le_one _ _ fun i _ => hn i]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [residue_mul (hu1 i) (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hv1), residue_pow hv1]
@@ -96,8 +96,8 @@ theorem isAlgebraic_residue_of_isIntegral (hv : ∀ r : ℝ, 0 < r → ∃ c ∈
     intro h0
     have := congrArg (fun f => Polynomial.coeff f (i0 : ℕ)) h0
     simp only [Pa, finsetSum_coeff, coeff_C_mul_X_pow, coeff_zero] at this
-    rw [Finset.sum_eq_single i0 (fun k _ hk => if_neg (fun h => hk (Fin.ext h.symm)))
-      (fun h => absurd (Finset.mem_univ _) h), if_pos rfl] at this
+    rw [Finset.sum_eq_single i0 (fun k _ hk => ite_eq_right (fun h => hk (Fin.ext h.symm)))
+      (fun h => absurd (Finset.mem_univ _) h), ite_eq_left rfl] at this
     have h2 : residue (u i0) = 0 := congrArg Subtype.val this
     rw [residue_eq_zero_iff_norm_lt_one (hu1 i0), hu0] at h2
     exact lt_irrefl _ h2

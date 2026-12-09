@@ -12,14 +12,17 @@ variable {j : ℕ} {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
 noncomputable def scaleVars (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q := fun I => π ^ I.degree * coeff I g
 
+omit [IsUltrametricDist Q] in
 lemma coeff_scaleVars (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (I : Fin j →₀ ℕ) : coeff I (scaleVars π g) = π ^ I.degree * coeff I g := rfl
 
+omit [IsUltrametricDist Q] in
 lemma evalTsum_scaleVars (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (b : Fin j → Q) :
     Desingularization.NonarchimedeanAnalysis.evalTsum b (scaleVars π g) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => π * b m) g := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]
   congr 1; funext I
   rw [coeff_scaleVars, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_const_mul]; ring
 
+omit [IsUltrametricDist Q] in
 lemma isRestricted_scaleVars {π : Q} (hπ : ‖π‖ < 1) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : Desingularization.NonarchimedeanAnalysis.IsRestricted (scaleVars π g) := by
   obtain ⟨C, hC⟩ := hg
   intro ε hε
@@ -31,14 +34,15 @@ lemma isRestricted_scaleVars {π : Q} (hπ : ‖π‖ < 1) {g : Desingularizatio
     exact ⟨D, by rwa [lt_div_iff₀' h] at hD⟩
   apply (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) D).subset
   intro I hI
-  simp only [Set.mem_setOf_eq, coeff_scaleVars, norm_mul, norm_pow] at hI ⊢
+  simp only [Set.mem_ofPred_eq, coeff_scaleVars, norm_mul, norm_pow] at hI ⊢
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have h1 : ‖π‖ ^ I.degree ≤ ‖π‖ ^ D := pow_le_pow_of_le_one (norm_nonneg _) hπ.le hlt.le
   have : ‖π‖ ^ I.degree * ‖coeff I g‖ ≤ C * ‖π‖ ^ D := by
     rw [mul_comm]; exact mul_le_mul (hC I) h1 (by positivity) hC0
   linarith
 
+omit [IsUltrametricDist Q] in
 lemma formalPartialDeriv_scaleVars (π : Q) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (scaleVars π g) = C π * scaleVars π (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m g) := by
   ext I
   rw [coeff_C_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_scaleVars, coeff_scaleVars, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]
@@ -48,9 +52,10 @@ lemma evalTsum_C_mul (π : Q) (S : Desingularization.NonarchimedeanAnalysis.Poly
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, ← tsum_mul_left]
   congr 1; funext I; rw [coeff_C_mul, mul_assoc]
 
+omit [IsUltrametricDist Q] in
 lemma formalPartialDeriv_sub_C (m : Fin j) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (c : Q) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (g - C c) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m g := by
   ext I
-  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_sub, coeff_C, if_neg, sub_zero]
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_sub, coeff_C, ite_eq_right, sub_zero]
   intro h
   have := congrArg (fun J : Fin j →₀ ℕ => J m) h
   simp at this

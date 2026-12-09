@@ -21,7 +21,7 @@ theorem inHenselization (R' : Subalgebra k K')
     (i (Polynomial.eval θ (Polynomial.derivative g))) (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g))
     (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree,
     Cx.weightedPowerSum_mem_mvPowerSeriesCoeffIn, monicEquation_monic _ _ Cx.one_le_equationDegree, monicEquation_coeff_mem _ _ _ Cx.equationCoeff_mem_polynomialSubalgebra, monicEquation_eval_weightedPowerSum _ _ _ Cx.one_le_equationDegree Cx.scaledDisplacement_mul_weightedPowerSum, ?_,
-    Cx.equationCoeff_mem_polynomialSubalgebra 1, Subalgebra.one_mem _, ⟨0, by rw [coeff_one, if_pos rfl]; exact isUnitIn_one R'⟩,
+    Cx.equationCoeff_mem_polynomialSubalgebra 1, Subalgebra.one_mem _, ⟨0, by rw [coeff_one, ite_eq_left rfl]; exact isUnitIn_one R'⟩,
     Cx.hasCoeffsIn_nonUnits_weightedPowerSum_sub hSR hu, ?_⟩
   · exact ⟨0, by rw [coeff_zero_eq_constantCoeff_apply, Cx.constantCoeff_derivative_monicEquation_eval]; exact isUnitIn_one R'⟩
   · intro f hf

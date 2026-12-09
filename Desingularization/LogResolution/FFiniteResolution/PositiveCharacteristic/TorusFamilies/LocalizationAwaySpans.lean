@@ -13,10 +13,10 @@ theorem spanIn_union_eq_of_subset {R : Subalgebra k K} {X Y : Set K} (hXY : X �
     spanIn R (X ∪ Y) = Y := by
   rw [Set.union_eq_self_of_subset_left hXY, hY]
 
-theorem setOf_mul_eq_mul (R : Subalgebra k K) (X Y : Set K) :
+theorem setOf_mul_eq_mul (_ : Subalgebra k K) (X Y : Set K) :
     {x | ∃ p ∈ X, ∃ q ∈ Y, x = p * q} = X * Y := by
   ext x
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨p, hp, q, hq, rfl⟩
     exact ⟨p, hp, q, hq, rfl⟩
@@ -57,6 +57,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_pullback_eq_spanIn_of_mem_quotientOpen (hI : IdealSheafProperties k) (hB : SubalgebraSpecProperties k) (hN : NormalizedBlowupProperties k) {A : LocalizedFrame k} {N M : ℕ} {a b : IdealSheaf k A.K}
     (hsI : IsCoherentIdeal A.space (quotientCenterIdeal A N M a b)) {R : Subalgebra k A.K} (hR : R ∈ quotientOpen A N M a b) :
     (∃ f, f ≠ 0 ∧ pullback A.space a R = spanIn R {f}) ∧ (∃ g, g ≠ 0 ∧ pullback A.space b R = spanIn R {g}) := by

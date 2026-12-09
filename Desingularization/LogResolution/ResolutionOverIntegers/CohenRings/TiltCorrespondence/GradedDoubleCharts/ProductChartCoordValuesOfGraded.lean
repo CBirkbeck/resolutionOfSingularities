@@ -22,9 +22,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · obtain ⟨g, hg⟩ : ∃ g, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc₁ (μ ⟨i, hi⟩).1 ∈ F₁.G.pc g :=
         hzc.2.elim fun 𝒢 h => ⟨_, h.1 _ (hJ (μ ⟨i, hi⟩).2)⟩
       refine ⟨torusWeight jj r i + -extendWeight jj r g, ?_⟩
-      simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate, dif_pos hi, div_eq_mul_inv]
+      simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate, dite_eq_left hi, div_eq_mul_inv]
       exact F₂.G.mul _ _ _ _ (hg2 i) (F₂.G.inv _ _ (hg1 _ _ hg))
-    · exact ⟨torusWeight jj r i, by simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate, dif_neg hi]; exact hg2 i⟩
+    · exact ⟨torusWeight jj r i, by simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate, dite_eq_right hi]; exact hg2 i⟩
   have hcompat : ∀ (m : Fin (jj + r) → ℤ) (x : K₁), x ∈ (boundaryVarietyExtendByZero (r := r) F₁).G.pc m →
       algebraMap K₁ K₂ x ∈ F₂.G.pc m := by
     intro m x hx
@@ -62,7 +62,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     simp only [hT, hZ]
     rcases v with i | l | i
     · by_cases hi : i ∈ I
-      · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, dif_pos hi, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate, Sum.elim_inl]
+      · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, dite_eq_left hi, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate, Sum.elim_inl]
         exact mul_div_cancel₀ _ ((map_ne_zero _).2 (hx0 i hi))
       · simp [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, hi, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate]
     · simp [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue]

@@ -9,6 +9,7 @@ universe u
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem coefficientFieldExchange : CoefficientFieldExchange.{u} p := by
   intro Ω _ _ w κ L _hκ D hDfg hD ρ₀ hρ₀ hcen κ' ι₀ ρ hρ hsurj hker hmove hκ' L'
   constructor

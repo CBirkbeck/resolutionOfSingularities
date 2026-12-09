@@ -14,7 +14,7 @@ theorem norm_map_eq_of_norm_algebraMap_eq {B K Ω : Type u} [NormedField B] [IsU
     (hB : ∃ c : B, c ≠ 0 ∧ ‖c‖ < 1) (f : K →+* Ω) (hf : ∀ b, ‖f (algebraMap B K b)‖ = ‖b‖)
     (a : K) : ‖f a‖ = ‖a‖ := by
   obtain ⟨c, hc0, hc1⟩ := hB
-  letI : NontriviallyNormedField B :=
+  let : NontriviallyNormedField B :=
     { ‹NormedField B› with
       non_trivial := ⟨c⁻¹, by
         rw [norm_inv]; exact (one_lt_inv₀ (norm_pos_iff.2 hc0)).2 hc1⟩ }
@@ -37,12 +37,12 @@ noncomputable def liftOfRoot (pb : PowerBasis B K) (β : B →+* Ω) (z : Ω)
 
 theorem liftOfRoot_algebraMap (pb : PowerBasis B K) (β : B →+* Ω) (z : Ω)
     (hz : (minpoly B pb.gen).eval₂ β z = 0) (b : B) : liftOfRoot pb β z hz (algebraMap B K b) = β b := by
-  letI := β.toAlgebra
+  let := β.toAlgebra
   exact (pb.lift z (by rw [Polynomial.aeval_def]; exact hz)).commutes b
 
 theorem liftOfRoot_gen (pb : PowerBasis B K) (β : B →+* Ω) (z : Ω)
     (hz : (minpoly B pb.gen).eval₂ β z = 0) : liftOfRoot pb β z hz pb.gen = z := by
-  letI := β.toAlgebra
+  let := β.toAlgebra
   exact pb.lift_gen z _
 
 end
@@ -62,6 +62,7 @@ structure IsFiberPoints (pb : PowerBasis B K) (x : B ⊗[C] N' → ℝ) {Ω : Ty
   fac : (minpoly B pb.gen).map (ψ.comp Algebra.TensorProduct.includeLeftRingHom) =
     ∏ j, (X - Polynomial.C (ρ j))
 
+omit [IsUltrametricDist K] [IsUltrametricDist N'] in
 theorem exists_isFiberPoints [CompleteSpace B] [FiniteDimensional B K] [Algebra.IsSeparable B K]
     (hB : ∃ c : B, c ≠ 0 ∧ ‖c‖ < 1) (pb : PowerBasis B K) {x : B ⊗[C] N' → ℝ}
     (hx : x ∈ tensorSpectrum C B N') :
@@ -70,8 +71,8 @@ theorem exists_isFiberPoints [CompleteSpace B] [FiniteDimensional B K] [Algebra.
       (φ : Fin pb.dim → (K ⊗[C] N' →+* Ω)), IsFiberPoints pb x ψ ρ φ := by
   classical
   have hx' := isMultiplicativeUltrametricSeminorm_of_mem_tensorSpectrum hx
-  letI : NormedField (FractionRing ((B ⊗[C] N') ⧸ kerIdeal x hx')) := instNormedFieldFractionField hx'
-  haveI : IsUltrametricDist (FractionRing ((B ⊗[C] N') ⧸ kerIdeal x hx')) := instIsUltrametricDistFractionField hx'
+  let : NormedField (FractionRing ((B ⊗[C] N') ⧸ kerIdeal x hx')) := instNormedFieldFractionField hx'
+  have : IsUltrametricDist (FractionRing ((B ⊗[C] N') ⧸ kerIdeal x hx')) := instIsUltrametricDistFractionField hx'
   obtain ⟨Ω, _, _, _, _, f, hf⟩ := existsIsometricCompleteAlgClosed (FractionRing ((B ⊗[C] N') ⧸ kerIdeal x hx'))
   let ψ := f.comp (toResidueField hx')
   have hψ : ∀ r, ‖ψ r‖ = x r := fun r => by simp [ψ, hf, norm_toResidueField]
@@ -119,8 +120,8 @@ theorem exists_isFiberPoints [CompleteSpace B] [FiniteDimensional B K] [Algebra.
   · intro j
     simp [φ, tensorProductLift_tmul, liftOfRoot_gen, ← Algebra.TensorProduct.one_def]
   · intro j a
-    simp only [φ, tensorProductLift_tmul, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-      Algebra.TensorProduct.includeRight_apply, map_one, mul_one]
+    simp only [φ, tensorProductLift_tmul, AlgHom.toRingHom_eq_coe, 
+      map_one, mul_one]
     exact norm_map_eq_of_norm_algebraMap_eq hB _ (fun b => by rw [liftOfRoot_algebraMap, hβ]) a
   · change (minpoly B pb.gen).map β = _
     rw [hspl.eq_prod_roots_of_monic ((minpoly.monic (Algebra.IsIntegral.isIntegral pb.gen)).map β)]

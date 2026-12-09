@@ -20,12 +20,15 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 variable {p : ℕ} {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'}
 
+omit [FaithfulSMul k K] [Algebra k K'] [FaithfulSMul k K'] [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.chartBoundaryGenerator_eq_prod_coordinate_pow (c : ZariskiChart p F₀.π F₀.X) : chartBoundaryGenerator (K' := K') c = ∏ i, algebraMap K K' (coordinate c i) ^ c.C.α i := by
   simp [chartBoundaryGenerator, chartElement, coordinate, map_prod, map_pow]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.chartBoundaryGenerator_mem_of_le (c : ZariskiChart p F₀.π F₀.X) {A : Subalgebra k K'} (hcA : mapToExtensionField (K' := K') c.A ≤ A) :
     chartBoundaryGenerator (K' := K') c ∈ A := hcA (Subalgebra.mem_map.2 ⟨_, (Subtype.prop _), rfl⟩)
 
+omit [Algebra k K'] [FaithfulSMul k K'] [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.chartBoundaryGenerator_ne_zero (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (c : ZariskiChart p F₀.π F₀.X) : chartBoundaryGenerator (K' := K') c ≠ 0 :=
   (map_ne_zero_iff _ (algebraMap K K').injective).2 (prod_coordinate_pow_exponent_ne_zero hB c)
 

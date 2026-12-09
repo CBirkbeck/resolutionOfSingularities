@@ -6,6 +6,7 @@ open MvPowerSeries Desingularization.NonarchimedeanAnalysis.PolydiscSeriesCompos
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {n : ℕ}
 
+omit [CompleteSpace P] in
 lemma norm_monomial_sub_le {a a' : Fin n → P} {r δ : ℝ} (hr0 : 0 ≤ r) (hδ : 0 ≤ δ) (ha : ∀ m, ‖a m‖ ≤ r)
     (ha' : ∀ m, ‖a' m‖ ≤ r) (hd : ∀ m, ‖a m - a' m‖ ≤ δ) :
     ∀ d (I : Fin n →₀ ℕ), I.degree = d + 1 → ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I - Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a' I‖ ≤ r ^ d * δ := by
@@ -26,7 +27,7 @@ lemma norm_monomial_sub_le {a a' : Fin n → P} {r δ : ℝ} (hr0 : 0 ≤ r) (h�
     have hle : Finsupp.single m 1 ≤ I := by
       intro i; by_cases h : i = m
       · subst h; simp; omega
-      · simp [Finsupp.single_apply, Ne.symm h]
+      · simp [Ne.symm h]
     have hII : I = I' + Finsupp.single m 1 := (tsub_add_cancel_of_le hle).symm
     have hdeg : I'.degree = d + 1 := by
       have := congrArg Finsupp.degree hII; rw [map_add, Finsupp.degree_single] at this; omega
@@ -122,8 +123,8 @@ theorem exists_solution_linear_sub_higherOrder (H : Fin n → MvPowerSeries (Fin
     calc ‖M i j‖ * ‖Desingularization.NonarchimedeanAnalysis.evalTsum a (H j) - Desingularization.NonarchimedeanAnalysis.evalTsum a' (H j)‖ ≤ β * (r * ‖a - a'‖) :=
           mul_le_mul (hM i j) this (norm_nonneg _) hβ0
       _ = β * r * ‖a - a'‖ := by ring
-  haveI : CompleteSpace S := Metric.isClosed_closedBall.completeSpace_coe
-  haveI : Nonempty S := ⟨⟨0, Metric.mem_closedBall_self hr0⟩⟩
+  have : CompleteSpace S := Metric.isClosed_closedBall.completeSpace_coe
+  have : Nonempty S := ⟨⟨0, Metric.mem_closedBall_self hr0⟩⟩
   let f : S → S := fun a => ⟨T a, hTS a a.2⟩
   have hf : ContractingWith (β * r).toNNReal f := by
     refine ⟨Real.toNNReal_lt_one.2 hβr, LipschitzWith.of_dist_le_mul fun a a' => ?_⟩

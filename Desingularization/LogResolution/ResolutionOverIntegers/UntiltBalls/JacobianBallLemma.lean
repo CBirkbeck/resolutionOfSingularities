@@ -11,6 +11,7 @@ noncomputable def constantCoeffAlgHom (n : ℕ) : MvPowerSeries (Fin n) (WittVec
   { (constantCoeff : MvPowerSeries (Fin n) (WittVector p O) →+* WittVector p O) with
     commutes' := fun a => by simp [← MvPowerSeries.c_eq_algebraMap] }
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeffAlgHom_apply (n : ℕ) (f : MvPowerSeries (Fin n) (WittVector p O)) :
     constantCoeffAlgHom n f = constantCoeff f := rfl
 
@@ -19,6 +20,7 @@ theorem isOpenUnitBallPoint_constantCoeffAlgHom (V : PerfectCompleteValuation p 
   · simp
   · rw [constantCoeffAlgHom_apply]; simp
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_distinguishedPowerSeries {n : ℕ} (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     ψ (distinguishedPowerSeries π₀ h) = (p : WittVector p O) - WittVector.teichmuller p π₀ * ψ h := by

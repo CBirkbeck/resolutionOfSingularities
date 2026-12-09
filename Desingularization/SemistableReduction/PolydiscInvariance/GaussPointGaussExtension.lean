@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem gaussPointIsGaussExtension_of_familyResults (hL : Cubes.LocalAlgebraInputs k) (hFc : Cubes.FamilyResults k) (hWeightedBoundProperties : WeightedBoundProperties k) (hGE : GaussExtensionProperties k) (hW : BallFamilies.CubeWordsLift k)
     (hQ : BallFamilies.CubePointLiesOverUniquePoint k) (hGaussPointUnique : BallPresentations.GaussPointUnique k) : CubeGaussPoints.GaussPointIsGaussExtension k := by
   intro A B i ι _ v N hc z hz w η ζ hr hη hζ

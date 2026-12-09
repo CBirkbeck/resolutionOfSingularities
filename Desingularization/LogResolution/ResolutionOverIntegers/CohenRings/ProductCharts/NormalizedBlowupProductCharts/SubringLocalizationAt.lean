@@ -61,7 +61,7 @@ theorem isLocalization_atPrime_localizationAt {A : Subalgebra Λ K} {P : Ideal A
 theorem isLocalRing_localizationAt {A : Subalgebra Λ K} {P : Ideal A} (hp : P.IsPrime) :
     IsLocalRing (localizationAt A P) := by
   let _ : Algebra A (localizationAt A P) := (Subalgebra.inclusion (le_localizationAt A P)).toRingHom.toAlgebra
-  haveI := isLocalization_atPrime_localizationAt hp
+  have := isLocalization_atPrime_localizationAt hp
   exact IsLocalization.AtPrime.isLocalRing (localizationAt A P) P
 
 end

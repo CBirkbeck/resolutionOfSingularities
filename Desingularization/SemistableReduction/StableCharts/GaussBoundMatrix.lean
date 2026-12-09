@@ -7,6 +7,7 @@ section
 variable {F : Type u} [NormedField F] [IsUltrametricDist F]
 variable {R : Type*} [CommRing R] (ι : R →+* F)
 
+omit [IsUltrametricDist F] in
 theorem sum_mul_sum_eq_of_mul_eq_one {e : ℕ} (M N : Matrix (Fin e) (Fin e) R) (hMulEqOne : N * M = 1) (x : Fin e → F) :
     (fun i => ∑ j, ι (N i j) * ∑ l, ι (M j l) * x l) = x := by
   funext i
@@ -26,10 +27,11 @@ theorem gaussBound_of_mulVec_eq_add {e : ℕ} {y z δ : Fin e → F} {r : ℝ} (
     (M N : Matrix (Fin e) (Fin e) R) (hMulEqOne : N * M = 1) (hM : ∀ i j, ‖ι (M i j)‖ ≤ 1)
     (hz : ∀ i, ∑ j, ι (M i j) * z j = y i + δ i) (P : MvPolynomial (Fin e) R) (d : Fin e →₀ ℕ) :
     ‖ι (P.coeff d)‖ * ∏ i, r ^ d i ≤ ‖eval₂ ι z P‖ := by
-  set H := bind₁ (fun i => ∑ j, C (N i j) * X j) P with hH
+  set H := aeval (fun i => ∑ j, C (N i j) * X j) P with hH
   have hev : ∀ x : Fin e → F, eval₂ ι x H = eval₂ ι (fun i => ∑ j, ι (N i j) * x j) P := by
     intro x
-    have := eval₂Hom_bind₁ ι x (fun i => ∑ j, C (N i j) * X j) P
+    have := map_aeval (fun i => ∑ j, C (N i j) * X j) (eval₂Hom ι x) P
+    rw [algebraMap_eq, eval₂Hom_comp_C] at this
     simp only [coe_eval₂Hom] at this
     rw [hH, this]
     congr 1; funext i
@@ -55,6 +57,7 @@ theorem gaussBound_of_mulVec_eq_add {e : ℕ} {y z δ : Fin e → F} {r : ℝ} (
     _ = ‖eval₂ ι (y + δ) H‖ := h4.symm
     _ = ‖eval₂ ι z P‖ := by rw [h1]
 
+omit [IsUltrametricDist F] in
 theorem gaussBound_of_gaussBound_pow {e q : ℕ} (hq : q ≠ 0) {s : Fin e → F} {r : ℝ} (hr : 0 ≤ r) (φR : R →+* R) (Φ : F →+* F)
     (hΦ : ∀ x, Φ x = x ^ q) (hc : ∀ c, ι (φR c) = Φ (ι c))
     (hG : ∀ (P : MvPolynomial (Fin e) R) d,
@@ -74,6 +77,7 @@ theorem gaussBound_of_gaussBound_pow {e q : ℕ} (hq : q ≠ 0) {s : Fin e → F
   exact (pow_le_pow_iff_left₀ (mul_nonneg (norm_nonneg _) (Finset.prod_nonneg fun i _ => pow_nonneg hr _))
     (norm_nonneg _) hq).1 h
 
+omit [IsUltrametricDist F] in
 theorem gaussBound_pow_of_gaussBound {e q : ℕ} (hq : q ≠ 0) {s : Fin e → F} {r : ℝ}
     (hG : ∀ (P : MvPolynomial (Fin e) R) d, ‖ι (P.coeff d)‖ * ∏ i, r ^ d i ≤ ‖eval₂ ι s P‖)
     (P : MvPolynomial (Fin e) R) (d : Fin e →₀ ℕ) :

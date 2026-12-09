@@ -27,8 +27,8 @@ theorem maximalIdeal_eq_bot_of_isPIndependent_residue {C : Type*} [CommRing C] [
       rw [← pow_succ', ← pow_succ']; congr 1; omega
     rw [this]
     exact Ideal.mul_mem_mul (hcm β) (Ideal.mul_mem_right _ _ (hcm β))
-  exact Submodule.eq_bot_of_le_smul_of_le_jacobson_bot _ _
-    (IsNoetherian.noetherian _) hle (maximalIdeal_le_jacobson ⊥)
+  exact Submodule.eq_bot_of_le_smul_of_le_jacobson _ _
+    (IsNoetherian.noetherian _) hle (((maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot)
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
@@ -42,10 +42,12 @@ theorem charP_quotient {R : Type*} [CommRing R] [CharP R p] (J : Ideal R) (hJ : 
     simpa using this
   exact hJ (Ideal.eq_top_of_isUnit_mem _ hx hu)
 
+omit hp in
 theorem map_pMonomial {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) {ι : Type} [Fintype ι] [DecidableEq ι]
     (t : ι → R) (I : ι → Fin p) : f (pMonomial p t I) = pMonomial p (fun i => f (t i)) I := by
   simp [pMonomial, map_prod, map_pow]
 
+omit hp in
 theorem map_sum_pMonomial_mul_pow {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) {ι : Type} [Fintype ι] [DecidableEq ι]
     (t : ι → R) (a : (ι → Fin p) → R) :
     f (∑ I, pMonomial p t I * a I ^ p) = ∑ I, pMonomial p (fun i => f (t i)) I * f (a I) ^ p := by
@@ -115,7 +117,7 @@ theorem exists_subset_pMonomial_basis_mod_maximalIdeal {R : Type*} [CommRing R] 
         rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, h1, map_one, sub_self]
       have h3 : (1 : R) ∈ maximalIdeal R := by
         have := (maximalIdeal R).sub_mem ((maximalIdeal R).mul_mem_right y hx) (hJm h2)
-        simpa using this
+        simp at this
       exact (maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).2 h3)
   let d := Fintype.card s
   let eq : s ≃ Fin d := Fintype.equivFin s

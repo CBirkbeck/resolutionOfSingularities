@@ -11,7 +11,7 @@ theorem existsDenseOrthonormalFamilyOfSeparable_of_degreeBound {p : ℕ} [Fact p
   classical
   intro M _ _ _ K' F K1 hsph honto j e u s θ hAlmostOrthogonalPBasis hG hs1 hsep hF hK1
   obtain ⟨Ω, iNF, iU, iC, iAC, ι, hι⟩ := hA M
-  haveI : CharP Ω p := charP_of_injective_ringHom ι.injective p
+  have : CharP Ω p := charP_of_injective_ringHom ι.injective p
   have hp0 : 0 < p := (Fact.out : p.Prime).pos
   set K₀ := K'.map ι
   set sΩ : Fin e → Ω := fun i => ι (s i)

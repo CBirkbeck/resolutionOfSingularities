@@ -28,6 +28,7 @@ theorem le_iff_of_mem_spec {A R' O : Subalgebra k K} (hR' : R' ∈ spec A) :
     rw [div_eq_mul_inv]
     exact O.mul_mem (hAO ha) hbO.2.2
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_isUnitIn_mem_nonUnitsIn_of_finset {A R' : Subalgebra k K} (s : Finset (Subalgebra k K))
     (h : ∀ O ∈ s, A ≤ O ∧ ∃ c ∈ A, c ∈ nonUnitsIn O ∧ IsUnitIn R' c) :
     ∃ c ∈ A, IsUnitIn R' c ∧ ∀ O ∈ s, c ∈ nonUnitsIn O := by
@@ -48,7 +49,7 @@ end
 theorem reducedDivisorIdealFinitelyGenerated (k : Type u) [CommRing k] [IsNoetherianRing k] : ReducedDivisorIdealFinitelyGenerated k := by
   intro K _ _ _ m D A hA hDf hDv
   classical
-  haveI : IsNoetherianRing A := ((chartAxioms_of_isNoetherianRing k).chart hA).1
+  have : IsNoetherianRing A := ((chartAxioms_of_isNoetherianRing k).chart hA).1
   have hUf : (⋃ i, D i).Finite := Set.finite_iUnion hDf
   have hval : ∀ O ∈ ⋃ i, D i, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsValuationSubalgebra O := by
     intro O hO

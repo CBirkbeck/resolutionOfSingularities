@@ -24,8 +24,8 @@ theorem exists_isometry_conj_at_of_det_ne_zero (hV : UniversalPolydiscFiberBaseC
       ‖Desingularization.NonarchimedeanAnalysis.evalTsum a (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian fun m => map i (β m))‖ =
         ‖(Matrix.of fun m l : Fin j => coeff (Finsupp.single l 1) (β m)).det‖ := by
   classical
-  haveI : CompleteSpace Q := completeSpace_of_sphericallyComplete hsph
-  letI : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
+  have : CompleteSpace Q := completeSpace_of_sphericallyComplete hsph
+  let : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
   have hQ : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k Q := big_comp_of_norm_eq hP i hi hac hsph honto
   let iA : P →ₐ[k] Q := { i with commutes' := fun c => rfl }
   have hiA : IsIsometric (iA : P → Q) := hi
@@ -60,7 +60,7 @@ theorem exists_isometry_conj_at_of_det_ne_zero (hV : UniversalPolydiscFiberBaseC
     intro l
     rw [hτ', constantCoeff_killCompl, hτc]
     simp only [ha']
-    rw [dif_pos (show ((baseEmbedding hj l : Fin n) : ℕ) < j from l.2)]; rfl
+    rw [dite_eq_left (show ((baseEmbedding hj l : Fin n) : ℕ) < j from l.2)]; rfl
   set T : Matrix (Fin n) (Fin n) Q := Matrix.of fun l c => coeff (Finsupp.single c 1) (τ l) with hT
   have hTint : ∀ l c, ‖T l c‖ ≤ 1 := fun l c => (hτ.1 l).1 _
   have hdT : ‖T.det‖ = 1 := by rw [hT, ← constantCoeff_jac]; exact hτ.2
@@ -70,14 +70,13 @@ theorem exists_isometry_conj_at_of_det_ne_zero (hV : UniversalPolydiscFiberBaseC
   have hBdet : B.det = ((g : Q →+* Q).comp i) Dβ.det := by
     rw [RingHom.map_det]
     congr 1
-    try (ext m l; simp [hB, hDβ, hβQ, coeff_map])
   have hBne : B.det ≠ 0 := by
     rw [hBdet]; exact (map_ne_zero _).2 hlin
   have hτint : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (τ m) := fun m => (hτ.1 m).1
   have hτlt : ∀ m, ‖constantCoeff (τ m)‖ < 1 := fun m => (hτ.1 m).2
   have hca : (fun m => constantCoeff (τ (baseEmbedding hj m))) = a := by
     funext m
-    rw [hτc]; simp only [ha']; rw [dif_pos (show ((baseEmbedding hj m : Fin n) : ℕ) < j from m.2)]; rfl
+    rw [hτc]; simp only [ha']; rw [dite_eq_left (show ((baseEmbedding hj m : Fin n) : ℕ) < j from m.2)]; rfl
   have H : ∀ m (c : Fin n), ∑ l, A m l * T (baseEmbedding hj l) c =
       if h : (c : ℕ) < j then B m ⟨c, h⟩ else 0 := by
     intro m c

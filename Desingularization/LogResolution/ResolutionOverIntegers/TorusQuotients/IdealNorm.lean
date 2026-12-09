@@ -9,7 +9,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
-theorem exists_idealNorm_eq_seminorm_and_le (hIs : IdealSheafProperties k) (hP : ValuativePointProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) {J : IdealSheaf k K} (hJ : IsCoherentIdeal X J)
+theorem exists_idealNorm_eq_seminorm_and_le (_ : IdealSheafProperties k) (hP : ValuativePointProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) {J : IdealSheaf k K} (hJ : IsCoherentIdeal X J)
     {R₀ : Subalgebra k K} (h0 : R₀ ∈ X) {w : LocalSeminorm k K} (c0 : w.IsCentredAt R₀) :
     J R₀ ⊆ R₀ ∧ (∃ g ∈ J R₀, idealNorm X J w = w.v g) ∧ ∀ f ∈ J R₀, w.v f ≤ idealNorm X J w := by
   obtain ⟨T, tf, tR, ⟨f, hf, -⟩, e⟩ := exists_finite_generators (isOpenSubspace_self hX) hJ h0
@@ -43,12 +43,14 @@ theorem below (hP : ValuativePointProperties k) {X : PointSpace k K} (hX : IsNor
   obtain rfl := hP.cen_uniq hX h1 h0 (isCentredAt_of_dominates c d) c0
   exact d
 
+omit [FaithfulSMul k K] in
 theorem isSeenMonomiallyAt_congr {j : ℕ} {F : EquivariantBoundaryVariety k K j} {I J J' : IdealSheaf k K} {w : LocalSeminorm k K} (h : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsSeenMonomiallyAt F I J w)
     (e : ∀ R ∈ Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.blowupLogRegularLocus F I, w.IsCentredAt R → pullback F.X J R = pullback F.X J' R)
     (n : idealNorm F.X J w = idealNorm F.X J' w) : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsSeenMonomiallyAt F I J' w := by
   obtain ⟨R, hR, c, T, hT, hs, hv⟩ := h
   exact ⟨R, hR, c, T, hT, e R hR c ▸ hs, fun m hm => n ▸ hv m hm⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) {A : Set K} {x : K} (hx : x ∈ spanIn R A) : x ∈ spanIn S A := by
   show x ∈ span S A
   rw [← span_span_of_le h A]
@@ -127,10 +129,10 @@ theorem le_of_seminorm_mul_maximal (hB : Desingularization.LogResolution.Existen
   apply mul_right_cancel₀ c0'
   rw [mul_assoc, e2]
 
-theorem le_of_isNormal_of_span_eq_singleton (hIs : IdealSheafProperties k) (hP : ValuativePointProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) {r : IdealSheaf k K} (hri : IsCoherentIdeal X r)
+theorem le_of_isNormal_of_span_eq_singleton (_ : IdealSheafProperties k) (hP : ValuativePointProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) {r : IdealSheaf k K} (hri : IsCoherentIdeal X r)
     {w : LocalSeminorm k K} {R₀ S R₁ : Subalgebra k K} (h0 : R₀ ∈ X) (c0 : w.IsCentredAt R₀) (hR₁ : R₁ ∈ normalizedBlowup X r)
     (c₁ : w.IsCentredAt R₁) (cS : w.IsCentredAt S) (le : R₀ ≤ S) (hn : IsNormal S) {f : K} (hf : f ∈ r R₀)
     (hp : 0 < w.v f) {g : K} (hg : span S (r R₀) = span S {g}) : R₁ ≤ S :=
-  le_of_mem_normalizedBlowup_of_isCentredAt (fun R'' h c'' => hP.cen_uniq hX h h0 c'' c0) hR₁ c₁ cS le hn (ideal_subset (isOpenSubspace_self hX) hri h0) hf hp hg
+  le_of_mem_normalizedBlowup_of_isCentredAt (fun _ h c'' => hP.cen_uniq hX h h0 c'' c0) hR₁ c₁ cS le hn (ideal_subset (isOpenSubspace_self hX) hri h0) hf hp hg
 end
 end Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.MonomialAtPoint

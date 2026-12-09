@@ -10,6 +10,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem powerSeriesHomExtensionLaws_of_powerSeriesMapProperties (hA : PowerSeriesMapProperties k) : PowerSeriesHomExtensionLaws k :=
   ⟨PowerSeriesHomExtension.eq_of_generatesOverPthPowers k, PowerSeriesHomExtension.exists_powerSeriesHom_extending k, PowerSeriesHomExtension.algHom_ext_of_adjoin_eq_top k, InverseSubstitution.exists_leftInverse_subst_of_isUnitIn_det k, InverseSubstitution.algebraicIndependent_of_linearCoeffDet_ne_zero, InverseSubstitution.exists_algEquiv_eq_coeffLinearExtension k,
     PowerSeriesHomExtension.eq_subst_of_translates k, PowerSeriesHomExtension.isGroupLaw_of_translates k hA,

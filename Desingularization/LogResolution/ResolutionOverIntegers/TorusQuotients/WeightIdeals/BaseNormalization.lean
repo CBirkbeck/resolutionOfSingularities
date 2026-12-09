@@ -27,6 +27,7 @@ theorem comapBase_away (hB : Desingularization.LogResolution.ExistenceOfResoluti
     have h : algebraMap K' K'' (s ^ n * x) ∈ A := hn
     rw [map_mul, map_pow] at h; exact h
 
+omit [FaithfulSMul k K'] [FaithfulSMul k K''] in
 theorem isNormal_comapBase (N : Subalgebra k K'') (hN : IsNormal N) : IsNormal (comapBase (K := K') N) := by
   intro x hx
   show IsScalarTower.toAlgHom k K' K'' x ∈ N
@@ -35,15 +36,18 @@ theorem isNormal_comapBase (N : Subalgebra k K'') (hN : IsNormal N) : IsNormal (
     ((IsScalarTower.toAlgHom k K' K'').comp (comapBase (K := K') N).val).codRestrict N (fun a => a.2)
   exact hx.map_of_comp_eq ψ.toRingHom (IsScalarTower.toAlgHom k K' K'').toRingHom (by ext; rfl)
 
+omit [FaithfulSMul k K'] in
 theorem isIntegral_of_le {A B : Subalgebra k K'} (h : A ≤ B) {x : K'} (hx : IsIntegral A x) :
     IsIntegral B x :=
   hx.map_of_comp_eq (Subalgebra.inclusion h).toRingHom (RingHom.id K') (by ext; rfl)
 
+omit [FaithfulSMul k K''] in
 theorem isIntegral_of_mem_normalization (A : Subalgebra k K'') {x : K''} (hx : x ∈ normalization A) :
     IsIntegral A x := by
   have h : normalization A ≤ (integralClosure A K'').restrictScalars k := Algebra.adjoin_le fun y hy => hy
   exact h hx
 
+omit [FaithfulSMul k K'] [FaithfulSMul k K''] in
 theorem comapBase_normalization_le {T : K''} (hT : Transcendental K' T) {A : Subalgebra k K''}
     (hA : IsWeightInvariant (K' := K') T A)
     {X : Subalgebra k K'} (hAX : comapBase (K := K') A ≤ X) (hX : IsNormal X) :

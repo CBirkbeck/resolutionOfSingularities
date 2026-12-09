@@ -20,7 +20,7 @@ theorem isUnit_iff_valuation_eq_one (R : Subalgebra k Ω) (h1 : ∀ f ∈ R, w f
     rw [map_mul, map_one] at hw
     by_contra hne
     have hlt : w ((u : R) : Ω) < 1 := lt_of_le_of_ne a hne
-    have := mul_lt_one_of_nonneg_of_lt_one_left (by positivity) hlt b
+    have := (mul_le_of_le_one_right (by positivity) b).trans_lt hlt
     rw [hw] at this
     exact lt_irrefl _ this
   · intro hf
@@ -37,7 +37,7 @@ theorem isLocalRing_of_valuation_le_one (R : Subalgebra k Ω) (h1 : ∀ f ∈ R,
   · right
     have : w (1 - (a : Ω)) = 1 := by
       rw [Valuation.map_sub_swap, ← map_one w] at *
-      exact Valuation.map_sub_eq_of_lt_right w (by rwa [map_one] at h ⊢)
+      exact Valuation.map_sub_eq_of_lt_right w (by rw [map_one] at h ⊢; assumption)
     simpa using this
   · exact Or.inl h
 

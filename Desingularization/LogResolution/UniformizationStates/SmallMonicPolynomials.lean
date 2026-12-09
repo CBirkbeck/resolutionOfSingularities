@@ -58,6 +58,7 @@ theorem norm_le_norm_sum_of_forall_lt_not_hasSmallMonic (hθ : ‖θ‖ ≤ 1) {
     · exact (le_max_right _ _).trans key
     · exact ((hIH j).trans (le_max_left _ _)).trans key
 
+omit [IsUltrametricDist M] in
 theorem norm_coeff_le_norm_eval_of_natDegree_lt {r : ℕ}
     (hon : ∀ b : Fin r → M, (∀ i, b i ∈ E) → ∀ i, ‖b i‖ ≤ ‖∑ j, b j * θ ^ (j : ℕ)‖)
     {f : M[X]} (hf : f.natDegree < r) (hfE : ∀ i, f.coeff i ∈ E) :

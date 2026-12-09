@@ -23,11 +23,13 @@ lemma substAtYZero_X (F : FrobeniusFiniteFrame p E κ) (i) : substAtYZero F (MvP
 
 lemma isRestricted_substAtYZero (F : FrobeniusFiniteFrame p E κ) (Q) : Desingularization.NonarchimedeanAnalysis.IsRestricted (substAtYZero F Q) := isRestricted_restrictYZero_eval₂ F Q
 
+omit [IsUltrametricDist E] in
 lemma restrictYZero_frameLinearForms_inl {m M1 : ℕ} (M : Matrix (Fin m) (Fin m) E) (a : Matrix (Fin M1) (Fin m) E) (l : Fin m) :
     restrictYZero (frameLinearForms M a (Sum.inl l)) = ∑ l', C (M⁻¹ l l') * frameCoord l' := by
   rw [restrictYZero_eq_setYZeroRingHom]
   simp only [frameLinearForms, Sum.elim_inl, map_sum, map_mul, setYZeroRingHom_C, setYZeroRingHom_frameCoordInl]
 
+omit [IsUltrametricDist E] in
 lemma exists_restrictYZero_frameLinearForms_eq_linear {m M1 : ℕ} (M : Matrix (Fin m) (Fin m) E) (a : Matrix (Fin M1) (Fin m) E) (i : Fin m ⊕ Fin M1) :
     ∃ b : Fin m → E, restrictYZero (frameLinearForms M a i) = ∑ l', C (b l') * frameCoord l' := by
   rcases i with l | r
@@ -70,7 +72,7 @@ def IsLinearCombinationModIdeal (F : FrobeniusFiniteFrame p E κ) (G : MvPowerSe
 
 lemma isRestricted_sum_C_mul_substAtYZero (F : FrobeniusFiniteFrame p E κ) {ι : Type} [Fintype ι] (c : ι → E) (Q : ι → MvPolynomial (Fin F.m ⊕ Fin F.M1) κ) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (∑ i, C (c i) * substAtYZero F (Q i)) :=
-  isRestricted_sum _ _ fun i _ => isRestricted_mul (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C _) (isRestricted_substAtYZero F _)
+  isRestricted_sum _ _ fun _ _ => isRestricted_mul (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C _) (isRestricted_substAtYZero F _)
 
 lemma isLinearCombinationModIdeal_coe (F : FrobeniusFiniteFrame p E κ) (P : MvPolynomial (Fin F.m) E) : IsLinearCombinationModIdeal F (P : MvPowerSeries (Fin F.m) E) := by
   induction P using MvPolynomial.induction_on with
@@ -102,6 +104,7 @@ lemma isLinearCombinationModIdeal_coe (F : FrobeniusFiniteFrame p E κ) (P : MvP
     have h2 := memSpanRestrictedMultipliers_mul _ (isRestricted_sum_C_mul_substAtYZero F c R) (memSpanRestrictedMultipliers_X_sub_frameCoord F l)
     convert memSpanRestrictedMultipliers_add h1 h2 using 1; ring
 
+omit [IsUltrametricDist E] in
 lemma supNorm_rename_le {m m' : ℕ} (e : Fin m ↪ Fin m') {G : MvPowerSeries (Fin m) E} {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ I, ‖coeff I G‖ ≤ c) : Desingularization.NonarchimedeanAnalysis.supNorm (rename e G) ≤ c :=
   supNorm_le_of_forall_norm_coeff_le fun K => by
@@ -123,24 +126,26 @@ lemma supNorm_sum_C_mul_frameCoord_le {m : ℕ} (b : Fin m → E) {c : ℝ} (hc 
     calc _ ≤ c * 1 := mul_le_mul (h l) this (norm_nonneg _) hc
       _ = c := mul_one c
 
+omit [IsUltrametricDist E] in
 lemma restrictYZero_rename_inl {m M1 : ℕ} (G : MvPowerSeries (Fin m) E) :
     restrictYZero (rename (⟨Sum.inl, Sum.inl_injective⟩ : Fin m ↪ Fin m ⊕ Fin M1) G) = G := by
   ext J
   change coeff (Finsupp.mapDomain Sum.inl J) (rename _ G) = _
-  rw [coeff_rename_of_embedding, if_pos]
+  rw [coeff_rename_of_embedding, ite_eq_left]
   · congr 2
     ext l
     simp [Finsupp.comapDomain_apply, Finsupp.mapDomain_apply_of_injective Sum.inl_injective]
   · intro t ht
-    exact Finsupp.mapDomain_notin_range _ _ ht
+    exact Finsupp.mapDomain_of_notMem_range _ _ ht
 
+omit [IsUltrametricDist E] in
 lemma isWeightedRestricted_rename_inl {m M1 : ℕ} {G : MvPowerSeries (Fin m) E} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) :
     IsWeightedRestricted 1 ε (rename (⟨Sum.inl, Sum.inl_injective⟩ : Fin m ↪ Fin m ⊕ Fin M1) G) := by
   classical
   intro δ hδ
   apply ((hG δ hδ).image (Finsupp.mapDomain Sum.inl)).subset
   intro K hK
-  simp only [Set.mem_setOf_eq, one_pow, mul_one] at hK
+  simp only [Set.mem_ofPred_eq, one_pow, mul_one] at hK
   have hle : δ ≤ ‖coeff K (rename (⟨Sum.inl, Sum.inl_injective⟩ : Fin m ↪ Fin m ⊕ Fin M1) G)‖ :=
     hK.trans (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ h0 h1))
   rw [coeff_rename_of_embedding] at hle
@@ -149,7 +154,7 @@ lemma isWeightedRestricted_rename_inl {m M1 : ℕ} {G : MvPowerSeries (Fin m) E}
     ext t
     rcases t with l | r
     · simp [Finsupp.mapDomain_apply_of_injective Sum.inl_injective, Finsupp.comapDomain_apply]
-    · rw [Finsupp.mapDomain_notin_range _ _ (by rintro ⟨l, hl⟩; cases hl)]
+    · rw [Finsupp.mapDomain_of_notMem_range _ _ (by rintro ⟨l, hl⟩; cases hl)]
       exact (h _ (by rintro ⟨l, hl⟩; cases hl)).symm
   · simp at hle; linarith
 

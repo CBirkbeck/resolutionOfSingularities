@@ -53,18 +53,19 @@ def IsCoeffLiftOfAction (D : ℕ → C → C) (x : C) (p : Polynomial P) : Prop 
 variable (hD : IsLiftedGaAction K' C D)
 include hD
 
+omit [IsUltrametricDist P] in
 lemma isCoeffLiftOfAction_one : IsCoeffLiftOfAction D 1 1 := by
   refine ⟨by simp, coeffsNormLeOne_one, fun m => ?_⟩
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · rw [hD.zero]; simp
-  · rw [Polynomial.coeff_one, if_neg hm.ne', zero_sub, norm_neg]
-    exact hD.base m 1 hm (by simpa using K'.one_mem) (by simp)
+  · rw [Polynomial.coeff_one, ite_eq_right hm.ne', zero_sub, norm_neg]
+    exact hD.base m 1 hm (by simp) (by simp)
 
 lemma isCoeffLiftOfAction_mul {x y : C} {p p' : Polynomial P} (h : IsCoeffLiftOfAction D x p) (h' : IsCoeffLiftOfAction D y p') :
     IsCoeffLiftOfAction D (x * y) (p * p') := by
   obtain ⟨hx, hp, hxp⟩ := h
   obtain ⟨hy, hp', hyp⟩ := h'
-  refine ⟨by rw [Subring.coe_mul, norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy,
+  refine ⟨by rw [Subring.coe_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy,
     coeffsNormLeOne_mul hp hp', fun m => ?_⟩
   have h1 := hD.mul m x y hx hy
   push_cast at h1
@@ -115,8 +116,7 @@ lemma norm_apply_mul_sub_mul_apply_lt_one (m : ℕ) (g x : C) (hg : (g : P) ∈ 
   rw [Finset.sum_range_succ', hD.zero, Nat.sub_zero, add_sub_cancel_right]
   exact norm_sum_lt_one _ _ fun i _ => by
     rw [norm_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _)
-      (hD.base (i + 1) g (Nat.succ_pos i) hg hg1) (hD.le _ _ hx).1
+    exact (mul_le_of_le_one_right (norm_nonneg _) (hD.le _ _ hx).1).trans_lt (hD.base (i + 1) g (Nat.succ_pos i) hg hg1)
 
 end
 

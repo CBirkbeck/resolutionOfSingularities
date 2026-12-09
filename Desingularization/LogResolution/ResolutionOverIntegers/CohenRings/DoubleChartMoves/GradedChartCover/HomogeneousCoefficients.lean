@@ -47,6 +47,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [hinj h, coeff_coeffComponent]
   exact SetLike.coe_mem _
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.exists_toReducedPoly_coeff_eq_mk_of_mem_zero (𝒢 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GradedChart (p := p) C l) (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁)
     (𝒢₁ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedModPowers S₁ (Ideal.span {(p : S₁), G.ι₁ C.monomial}) l) (hN : 1 ≤ N)
     (hι : ∀ w s, s ∈ 𝒢.𝒜 w → G.ι₁ s ∈ 𝒢₁.𝒜 w) (hb : ∀ i, G.bv i ∈ 𝒢₁.𝒜 0) {z : S₁} (hz : z ∈ 𝒢₁.𝒜 0)

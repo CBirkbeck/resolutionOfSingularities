@@ -11,11 +11,12 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {K : IntermediateField k Ω} {D : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem expansionCoeff_mem_of_mem (p : ℕ) [hp : Fact p.Prime] [CharP K p] (U : Subalgebra k Ω) (τ : K →ₐ[k] PowerSeries K)
     (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (tt : Fin D → K) (hτt : ∀ i, τ (tt i) ∈ coeffSubring U)
     (hsp : ∀ f : K, (f : Ω) ∈ U → ∃ c : (Fin D → Fin p) → K, (∀ I, ((c I : K) : Ω) ∈ U) ∧
       f = ∑ I, (∏ i, tt i ^ (I i : ℕ)) * c I ^ p) (f : K) (hf : (f : Ω) ∈ U) (e : ℕ) : expansionCoeff τ e f ∈ U := by
-  haveI : CharP (PowerSeries K) p := charP_of_injective_ringHom (PowerSeries.C_injective (R := K)) p
+  have : CharP (PowerSeries K) p := charP_of_injective_ringHom (PowerSeries.C_injective (R := K)) p
   have key : ∀ n : ℕ, ∀ f : K, (f : Ω) ∈ U → ∃ P ∈ coeffSubring (K := K) U, PowerSeries.X ^ (n + 1) ∣ τ f - P := by
     intro n
     induction n with
@@ -69,7 +70,7 @@ theorem hasPBasisComponentsIn_coords [Fact (ringExpChar Ω).Prime] [CharP Ω (ri
   obtain ⟨κ, B, hB, hS⟩ := σ.aff
   have hR : σ.R = centerSubalgebra (normValuation Ω) B := SetLike.coe_injective (hS.trans (coe_centerSubalgebra (w := normValuation Ω) B).symm)
   have hT : ∀ i, (σ.coords ∘ e) i ∈ σ.R := fun i => coords_mem_ring σ _
-  have h := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.FrobeniusFiniteness.mem_closure_pow_union_range_of_isAffineModel hk hB (x := σ.x) (y := σ.y) (W := σ.W)
+  have h := Desingularization.LogResolution.LocalUniformizationCharts.FrobeniusFiniteness.mem_closure_pow_union_range_of_isAffineModel hk hB (x := σ.x) (y := σ.y) (W := σ.W)
     (fun i => ⟨hR ▸ (σ.x_mem i).1, normValuation_lt_one_iff.2 (σ.x_mem i).2.2⟩) (fun j => ⟨hR ▸ (σ.y_mem j).1, normValuation_lt_one_iff.2 (σ.y_mem j).2⟩)
     (fun l => hR ▸ σ.W_mem l) (fun f hf h1 => hR ▸ σ.max_eq f (hR ▸ hf) (normValuation_lt_one_iff.1 h1))
     (fun f hf => by
@@ -97,11 +98,11 @@ open Desingularization.LogResolution.LocalMonomialization Desingularization.LogR
 theorem existsTranslationOfChartTranslation_of_charP {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
     (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) : ExistsTranslationOfChartTranslation k Ω := by
   have hq : p = ringExpChar Ω := by
-    haveI : ExpChar Ω p := ExpChar.prime Fact.out
+    have : ExpChar Ω p := ExpChar.prime Fact.out
     exact (ringExpChar.eq Ω p).symm
   subst hq
   intro K Ax
-  haveI : CharP K (ringExpChar Ω) := (RingHom.charP_iff_charP K.val.toRingHom _).2 inferInstance
+  have : CharP K (ringExpChar Ω) := (RingHom.charP_iff_charP K.val.toRingHom _).2 inferInstance
   let idx : Fin (Fintype.card Ax.σ.CoordIndex) ≃ Ax.σ.CoordIndex := (Fintype.equivFin _).symm
   let tI : Ax.σ.CoordIndex → K := fun i => ⟨Ax.σ.coords i, mem_field_of_mem_ring Ax.σ (coords_mem_ring Ax.σ i)⟩
   let ttK : Fin (Fintype.card Ax.σ.CoordIndex) → K := tI ∘ idx
@@ -117,20 +118,20 @@ theorem existsTranslationOfChartTranslation_of_charP {k Ω : Type u} [Field k] [
   have hνl : Ax.τ (νK Ax.l) = PowerSeries.C (νK Ax.l) + PowerSeries.C (c * νK Ax.l) * PowerSeries.X := by
     rcases hl : Ax.l with a | b
     · have := Ax.taylor_coord (Sum.inl a) (νK (Sum.inl a)) (νK (Sum.inl a)) rfl rfl
-      rw [hl, if_pos rfl] at this
+      rw [hl, ite_eq_left rfl] at this
       rw [this]; simp [c, hl]
     · have h1 : νK (Sum.inr b) = 1 := Subtype.ext rfl
       rw [h1]; simp [c, hl]
   have hτt : ∀ i, Ax.τ (ttK i) ∈ coeffSubring Ax.σ.R := by
     intro i
     by_cases h : idx i = Ax.l
-    · rw [hcoord, if_pos h]
+    · rw [hcoord, ite_eq_left h]
       intro e; rw [coeff_C_add_C_mul_X]
       split_ifs
       · exact coords_mem_ring Ax.σ _
       · exact monomialCoordsOrOne_mem_ring Ax.σ _
       · exact zero_mem _
-    · rw [hcoord, if_neg h, add_zero]
+    · rw [hcoord, ite_eq_right h, add_zero]
       intro e; rw [PowerSeries.coeff_C]
       split_ifs
       · exact coords_mem_ring Ax.σ _
@@ -140,14 +141,14 @@ theorem existsTranslationOfChartTranslation_of_charP {k Ω : Type u} [Field k] [
     refine ⟨1, fun e he => ?_⟩
     simp only [expansionCoeff]
     by_cases h : idx i = Ax.l
-    · rw [hcoord, if_pos h, coeff_C_add_C_mul_X, if_neg (by omega), if_neg (by omega)]; rfl
-    · rw [hcoord, if_neg h, add_zero, PowerSeries.coeff_C, if_neg (by omega)]; rfl
+    · rw [hcoord, ite_eq_left h, coeff_C_add_C_mul_X, ite_eq_right (by omega), ite_eq_right (by omega)]; rfl
+    · rw [hcoord, ite_eq_right h, add_zero, PowerSeries.coeff_C, ite_eq_right (by omega)]; rfl
   have hlaw : ∀ i, SatisfiesLawAt Ax.τ c (ttK i) := by
     intro i
     by_cases h : idx i = Ax.l
-    · refine satisfiesLawAt_of_eq_C_add_C_mul_X Ax.τ c (ttK i) (νK (idx i)) (by rw [hcoord, if_pos h]) ?_
+    · refine satisfiesLawAt_of_eq_C_add_C_mul_X Ax.τ c (ttK i) (νK (idx i)) (by rw [hcoord, ite_eq_left h]) ?_
       rw [h]; exact hνl
-    · exact satisfiesLawAt_of_eq_C Ax.τ c (by rw [hcoord, if_neg h, add_zero])
+    · exact satisfiesLawAt_of_eq_C Ax.τ c (by rw [hcoord, ite_eq_right h, add_zero])
   have hpI : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis (ringExpChar Ω) tI := by
     intro f
     obtain ⟨a, ⟨ha, hf⟩, hu⟩ := Ax.σ.pb f f.2
@@ -163,7 +164,7 @@ theorem existsTranslationOfChartTranslation_of_charP {k Ω : Type u} [Field k] [
         exact h⟩
       funext I
       exact Subtype.ext (congrFun this I)
-  have hpb : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis (ringExpChar Ω) ttK := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_comp_equiv idx hpI
+  have hpb : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis (ringExpChar Ω) ttK := Desingularization.LogResolution.LocalUniformizationCharts.isPBasis_comp_equiv idx hpI
   have hsp : ∀ f : K, (f : Ω) ∈ Ax.σ.R → ∃ c : (Fin (Fintype.card Ax.σ.CoordIndex) → Fin (ringExpChar Ω)) → K,
       (∀ I, ((c I : K) : Ω) ∈ Ax.σ.R) ∧ f = ∑ I, (∏ i, ttK i ^ (I i : ℕ)) * c I ^ ringExpChar Ω := by
     intro f hf

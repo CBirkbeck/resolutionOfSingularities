@@ -10,6 +10,7 @@ section
 variable {k P : Type u} [Field k] [NormedField P] [Algebra k P] [IsUltrametricDist P] [CompleteSpace P]
   {σ : Type} [LinearOrder σ] [Finite σ]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma continuous_of_norm_eq (g : P ≃ₐ[k] P) (hg : ∀ x, ‖g x‖ = ‖x‖) : Continuous g :=
   (AddMonoidHomClass.isometry_of_norm g hg).continuous
 
@@ -49,35 +50,38 @@ lemma eval_extendVars (hj : j ≤ n) (b : Fin n → P) (f : Desingularization.No
     intro I hI
     by_cases hr : SupportInBase j I
     · exact ⟨restrictBase hj I, mapDomain_castLE_restrictBase hj hr⟩
-    · exfalso; apply hI; simp only; rw [coeff_extendVars, if_neg hr, zero_mul]
+    · exfalso; apply hI; simp only; rw [coeff_extendVars, ite_eq_right hr, zero_mul]
   rw [← (Finsupp.mapDomain_injective (castLE_injective hj)).tsum_eq hs]
   congr 1; funext d; rw [coeff_mapDomain_castLE_extendVars, monomialEval_mapDomain_castLE]
 
-noncomputable def joinCoords (hj : j ≤ n) (y : Fin j → P) (w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) : Fin n → P :=
+noncomputable def joinCoords (_ : j ≤ n) (y : Fin j → P) (w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) : Fin n → P :=
   fun i => if h : (i : ℕ) < j then y ⟨i, h⟩ else w ⟨i, not_lt.1 h⟩
 
+omit [NormedField P] in
 lemma joinCoords_castLE (hj : j ≤ n) (y : Fin j → P) (w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) (m : Fin j) :
     joinCoords hj y w (Fin.castLE hj m) = y m := by
   simp [joinCoords, m.2]
 
+omit [NormedField P] in
 lemma joinCoords_val (hj : j ≤ n) (y : Fin j → P) (w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) (v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j) :
     joinCoords hj y w v.1 = w v := by
   have : ¬ ((v.1 : ℕ) < j) := not_lt.2 v.2
   simp [joinCoords, this]
 
+omit [NormedField P] in
 lemma joinCoords_self (hj : j ≤ n) (c : Fin n → P) :
     joinCoords hj (fun m => c (Fin.castLE hj m)) (fun v => c v.1) = c := by
   funext i
   by_cases h : (i : ℕ) < j
-  · simp only [joinCoords, dif_pos h]; rfl
-  · simp only [joinCoords, dif_neg h]
+  · simp only [joinCoords, dite_eq_left h]; rfl
+  · simp only [joinCoords, dite_eq_right h]
 
 lemma norm_joinCoords_lt_one (hj : j ≤ n) {y : Fin j → P} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) {w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P} (hw : ∀ v, ‖w v‖ < 1) :
     ∀ i, ‖joinCoords hj y w i‖ < 1 := by
   intro i
   by_cases h : (i : ℕ) < j
-  · simp only [joinCoords, dif_pos h]; exact hy _
-  · simp only [joinCoords, dif_neg h]; exact hw _
+  · simp only [joinCoords, dite_eq_left h]; exact hy _
+  · simp only [joinCoords, dite_eq_right h]; exact hw _
 
 lemma monomialEval_joinCoords (hj : j ≤ n) (y : Fin j → P) (w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) (I : Fin n →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (joinCoords hj y w) I = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval y (restrictBase hj I) * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w (restrictFrameIndex I) := by

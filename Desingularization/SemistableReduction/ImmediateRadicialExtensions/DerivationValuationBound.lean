@@ -90,7 +90,7 @@ theorem exists_aeval_eq_of_mem_sup_adjoin_simple {F : IntermediateField k Ω} {g
 theorem exists_valuation_derivation_le_sup_adjoin [IsAlgClosed Ω] {F N : IntermediateField k Ω} (hF : IsConjugateIsometric w F) {g : Ω}
     (hg : IsSeparable F g) (hFN : F ≤ N) (hgN : g ∈ N) (D : Derivation k N Ω) (C : ℝ≥0)
     (hC : ∀ a (ha : a ∈ F), w (D ⟨a, hFN ha⟩) ≤ C * w a) :
-    ∃ C' : ℝ≥0, ∀ a (ha : a ∈ F ⊔ k⟮g⟯) (haN : a ∈ N), w (D ⟨a, haN⟩) ≤ C' * w a := by
+    ∃ C' : ℝ≥0, ∀ a (_ : a ∈ F ⊔ k⟮g⟯) (haN : a ∈ N), w (D ⟨a, haN⟩) ≤ C' * w a := by
   have hint : IsIntegral F g := hg.isIntegral
   obtain ⟨K, hK⟩ := exists_coeff_le_mul_aeval_of_isSeparable F hF g hg
   set d := (minpoly F g).natDegree

@@ -93,6 +93,7 @@ end
 section
 variable {σ ι : Type} [Fintype σ] [DecidableEq σ] {R : Type u} [Field R]
 
+omit [Fintype σ] in
 lemma exists_eq_single_of_degree_eq_one {K : σ →₀ ℕ} (h : K.degree = 1) : ∃ b, K = Finsupp.single b 1 := by
   have hK : K ≠ 0 := by rintro rfl; simp at h
   obtain ⟨b, hb⟩ := Finsupp.support_nonempty_iff.2 hK
@@ -104,7 +105,7 @@ lemma exists_eq_single_of_degree_eq_one {K : σ →₀ ℕ} (h : K.degree = 1) :
   ext i
   by_cases hi : i = b
   · subst hi; simp [hKb]
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hi)]
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hi)]
     by_contra hne
     have hmem : i ∈ K.support.erase b := Finset.mem_erase.2 ⟨hi, Finsupp.mem_support_iff.2 hne⟩
     exact hne (Finset.sum_eq_zero_iff.1 hrest i hmem)

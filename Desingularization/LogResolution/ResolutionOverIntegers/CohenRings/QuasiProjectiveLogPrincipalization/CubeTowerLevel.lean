@@ -80,6 +80,7 @@ section
 variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k]
   {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {m : ℕ} {t : Fin m → k}
 
+omit [IsLocalRing k] [CharZero k] [IsDomain k] in
 theorem exists_next (hOC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeIsFrameOverBase k t) {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (hsc : BoundaryContainsParameters B.F t) {i : ℕ} (L : TowerLevel B i) :
     let _ := ratFuncAlgebraGroundField (k := k) L.T; let _ := ratFuncAlgebraFunctionField (K := K) L.T
     have := isScalarTower_groundField_functionField_ratFunc (k := k) (K := K) L.T; have := isScalarTower_groundField_ratFunc (k := k) L.T; have := isScalarTower_functionField_ratFunc (K := K) L.T
@@ -101,13 +102,14 @@ noncomputable def tower (hFN : FiniteNormalization k) (hOC : Desingularization.L
   | 0 => { T := K, X := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTowerFrames.levelZeroFrameOverBase hFN B }
   | i + 1 => succLevel hOC hsc (tower hFN hOC B hsc i)
 
+omit [IsLocalRing k] [CharZero k] [IsDomain k] in
 theorem isCubeOf_next (hCO : ToricExtensionDominatesUnique k) (hVa : VarietyProperties k) (hBa : ChartAxioms k) (hOC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeIsFrameOverBase k t)
     {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (hsc : BoundaryContainsParameters B.F t) {i : ℕ} (L : TowerLevel B i) :
     letI := ratFuncAlgebraGroundField (k := k) L.T; letI := ratFuncAlgebraFunctionField (K := K) L.T
     haveI := isScalarTower_groundField_functionField_ratFunc (k := k) (K := K) L.T; haveI := isScalarTower_groundField_ratFunc (k := k) L.T; haveI := isScalarTower_functionField_ratFunc (K := K) L.T
     IsCubeFrame L.X.F 1 (RatFunc.X : RatFunc L.T) (exists_next hOC hsc L).choose.F := by
-  letI := ratFuncAlgebraGroundField (k := k) L.T; letI := ratFuncAlgebraFunctionField (K := K) L.T
-  haveI := isScalarTower_groundField_functionField_ratFunc (k := k) (K := K) L.T; haveI := isScalarTower_groundField_ratFunc (k := k) L.T; haveI := isScalarTower_functionField_ratFunc (K := K) L.T
+  let := ratFuncAlgebraGroundField (k := k) L.T; let := ratFuncAlgebraFunctionField (K := K) L.T
+  have := isScalarTower_groundField_functionField_ratFunc (k := k) (K := K) L.T; have := isScalarTower_groundField_ratFunc (k := k) L.T; have := isScalarTower_functionField_ratFunc (K := K) L.T
   exact isCubeOf_of_eq_cube hCO hVa hBa B.F L.X _ 1 _ one_pos RatFunc.transcendental_X RatFunc.adjoin_X
     (exists_next hOC hsc L).choose_spec.1 (exists_next hOC hsc L).choose_spec.2
 end
@@ -116,7 +118,7 @@ theorem existsCubeTower_of_overCube {Λ : Type u} [CommRing Λ] [IsLocalRing Λ]
     [CharP κ p] {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ}
     (hB : FrobeniusLiftBase Λ p κ red s t φ) (hFN : FiniteNormalization Λ) (hOC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeIsFrameOverBase Λ t) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ExistsCubeTower Λ p t := by
-  haveI := hB.isNoetherianRing_of_frobeniusLiftBase; haveI := hB.isDomain; haveI := hB.charZero
+  have := hB.isNoetherianRing_of_frobeniusLiftBase; have := hB.isDomain; have := hB.charZero
   intro K _ _ _ B hok
   have hsc : BoundaryContainsParameters B.F t := hok.2.1
   have hCO := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.toricExtensionDominatesUnique Λ hB

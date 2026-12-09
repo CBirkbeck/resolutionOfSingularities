@@ -49,13 +49,13 @@ theorem span_homogeneousCofactorChart_definingEquation : Ideal.span {(homogeneou
     rw [this]; unfold StrictLogChart.definingEquation; ring
   have := isAdicComplete_completionIdeal (C := C)
   have hu : IsUnit (C.monomial * (-e) + 1) :=
-    Ideal.mem_jacobson_bot.1 (IsAdicComplete.le_jacobson_bot C.completionIdeal (monomial_mem_completionIdeal C)) _
+    Ring.mem_jacobson_iff.1 (IsAdicComplete.le_jacobson C.completionIdeal (monomial_mem_completionIdeal C)) _
   rw [h2, add_comm, Ideal.span_singleton_mul_right_unit hu]
 
 theorem homogeneousCofactorChart_definingEquation_mem : (homogeneousCofactorChart H).definingEquation p ∈ homogeneousPiece H.toHomogeneousChartData 0 := by
   rw [mem_homogeneousPiece_iff_forall_mk_mem_weightPiece]
   intro N
-  haveI : SetLike.GradedMonoid (fun l => weightPiece (quotientCoaction H.toHomogeneousChartData N) l) :=
+  have : SetLike.GradedMonoid (fun l => weightPiece (quotientCoaction H.toHomogeneousChartData N) l) :=
     { one_mem := one_mem_weightPiece _, mul_mem := fun _ _ _ _ ha hb => mul_mem_weightPiece _ ha hb }
   have hx : Ideal.Quotient.mk (C.completionIdeal ^ N) C.monomial ∈ weightPiece (quotientCoaction H.toHomogeneousChartData N) (∑ i, C.α i • H.wt i) := by
     simp only [StrictLogChart.monomial, map_prod, map_pow]

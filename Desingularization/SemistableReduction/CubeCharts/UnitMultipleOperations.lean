@@ -35,7 +35,7 @@ theorem mapsToUnitMultiple_inv (hA : CoeffSpanProperties k) {S : Subalgebra k K}
   obtain ⟨u, hu, hu1, hτ⟩ := h
   have hU : Desingularization.LogRegularModels.IsUnitIn S (constantCoeff u) := by
     rw [hu1]
-    exact ⟨S.one_mem, one_ne_zero, by simpa using S.one_mem⟩
+    exact ⟨S.one_mem, one_ne_zero, by simp⟩
   obtain ⟨hinv, hmul⟩ := hA.coefIn_inv (R := S) hu hU
   refine ⟨u⁻¹, hinv, ?_, ?_⟩
   · rw [MvPowerSeries.constantCoeff_inv, hu1, inv_one]
@@ -62,7 +62,7 @@ theorem mapsToUnitMultiple_zpow (hA : CoeffSpanProperties k) {S : Subalgebra k K
   · rw [zpow_negSucc]
     exact mapsToUnitMultiple_inv hA (pow_ne_zero _ hm) (hn _)
 
-theorem mapsToUnitMultiple_prod (hA : CoeffSpanProperties k) {S : Subalgebra k K} {τ : SeriesAlgHom k K σ} {ι : Type} (s : Finset ι) (f : ι → K)
+theorem mapsToUnitMultiple_prod (_ : CoeffSpanProperties k) {S : Subalgebra k K} {τ : SeriesAlgHom k K σ} {ι : Type} (s : Finset ι) (f : ι → K)
     (h : ∀ i ∈ s, MapsToUnitMultiple (S : Set K) τ (f i)) : MapsToUnitMultiple (S : Set K) τ (∏ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with

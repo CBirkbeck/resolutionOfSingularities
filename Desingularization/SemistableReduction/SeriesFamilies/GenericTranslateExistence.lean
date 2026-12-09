@@ -53,10 +53,10 @@ theorem isUnitIn_localizationAt_iff_not_mem {A : Subalgebra k K} {p : Ideal A} (
 
 theorem exists_isGenericTranslate (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (τ : SeriesAlgHom k K σ) {z : Subalgebra k K} (hz : IsPoint z) (hk : PreservesCoeffs τ z) :
     ∃ ξ, IsGenericTranslate τ z ξ := by
-  haveI : IsLocalRing z := hB.loc_iff.mp (hB.pt hz).1
+  have : IsLocalRing z := hB.loc_iff.mp (hB.pt hz).1
   let ψ : z →+* MvPowerSeries σ (IsLocalRing.ResidueField z) :=
     (MvPowerSeries.map (IsLocalRing.residue z)).comp (liftRingHom τ hk)
-  haveI : IsDomain (MvPowerSeries σ (IsLocalRing.ResidueField z)) := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries σ (IsLocalRing.ResidueField z)) := NoZeroDivisors.to_isDomain _
   have hp : (RingHom.ker ψ).IsPrime := RingHom.ker_isPrime ψ
   have hc : ∀ (f : z) (d : σ →₀ ℕ), coeff d (ψ f) = 0 ↔ ¬ Desingularization.LogRegularModels.IsUnitIn z (coeff d (τ f)) := by
     intro f d
@@ -70,7 +70,7 @@ theorem exists_isGenericTranslate (hB : BirationalAlgebra.SubalgebraSpectrumProp
   constructor
   · intro h
     by_contra hn
-    push_neg at hn
+    push Not at hn
     apply h
     ext d
     rw [coeff_zero]

@@ -49,7 +49,7 @@ theorem coeffsBounded_one : CoeffsBounded v 1 (1 : MvPolynomial σ Kf) := by
 
 theorem coeffsBounded_X (i : σ) : CoeffsBounded v 1 (MvPolynomial.X i : MvPolynomial σ Kf) := fun β => by
   classical
-  rw [MvPolynomial.coeff_X']
+  rw [MvPolynomial.coeff_X]
   split_ifs <;> simp
 
 theorem coeffsBounded_pow (hna : IsNonarchimedean v) {P : MvPolynomial σ Kf} (hP : CoeffsBounded v 1 P) : ∀ n : ℕ, CoeffsBounded v 1 (P ^ n)

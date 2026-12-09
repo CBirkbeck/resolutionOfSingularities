@@ -37,7 +37,7 @@ theorem taylorPartialDeriv_basis_eq_ite {τ : Fin n → K} (hτ : ∀ i, T (τ i
   show MvPowerSeries.coeff _ (T (τ i)) = _
   rw [hτ, map_add, MvPowerSeries.coeff_C, MvPowerSeries.coeff_X]
   have h1 : (Finsupp.single j 1 : Fin n →₀ ℕ) ≠ 0 := by simp
-  simp only [h1, if_false, zero_add]
+  simp only [h1, ite_false, zero_add]
   by_cases hij : i = j
   · simp [hij]
   · have : (Finsupp.single j 1 : Fin n →₀ ℕ) ≠ Finsupp.single i 1 := by

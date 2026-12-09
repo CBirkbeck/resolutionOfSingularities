@@ -53,7 +53,7 @@ variable [CompleteSpace P] [CharP P p]
 theorem evalTaylorAtPoint_eq_deckExtension (hUU : UniversalPolydiscs.TaylorMapUniquenessDisplacement.{u} p) {δ₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hδ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism δ₀) (hdisp : displacementNorm δ₀ < 1)
     {a : Fin j → P} (hval : IsDeckValue Y δ₀ a) {d : Y.Kj ≃+* Y.Kj} (hd : IsIsometricDeckExtension Y δ₀ d) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) (x : Y.Kj) :
     evalTaylorAtPoint Y a ha (Subfield.inclusion Y.Kj_le x) = d x := by
-  haveI := charP_subfield p Y.Kj
+  have := charP_subfield p Y.Kj
   set ρ := displacementNorm δ₀
   have hρ0 : 0 ≤ ρ := Real.iSup_nonneg fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
   let φ : Y.Kj →+* P := Y.Kj.subtype.comp d.toRingHom
@@ -72,6 +72,7 @@ theorem evalTaylorAtPoint_eq_deckExtension (hUU : UniversalPolydiscs.TaylorMapUn
   have := (hUU Y.Kj (Fin j) Y.uj Y.opbj P φ hφle).1 φ' ρ hdisp hclose hag
   exact congrArg (fun f : Y.Kj →+* P => f x) this
 
+omit [CharP P p] in
 theorem exists_isometry_algEquiv_eq_evalTaylorAtPoint (hUE : UniversalPolydiscs.IsometryExtends.{u}) (hT : TaylorProperties Y) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) {ρ : ℝ} (hρ0 : 0 ≤ ρ)
     (hρ1 : ρ < 1) (haρ : ∀ m, ‖a m‖ ≤ ρ) :
     ∃ g : P ≃ₐ[k] P, (∀ x, ‖g x‖ = ‖x‖) ∧ ∀ x : Y.KKj, g x = evalTaylorAtPoint Y a ha x := by

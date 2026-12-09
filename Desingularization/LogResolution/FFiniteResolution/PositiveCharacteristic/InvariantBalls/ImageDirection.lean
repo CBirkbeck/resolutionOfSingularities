@@ -17,14 +17,18 @@ noncomputable def equivImage : K ≃+* L :=
     ⟨fun a b h => (P : K →+* Ω).injective (congrArg Subtype.val h),
      fun z => by obtain ⟨f, hf⟩ := (hL z).1 z.2; exact ⟨f, Subtype.ext hf⟩⟩
 
+omit [IsUltrametricDist Ω] in
 theorem coe_equivImage_apply (f : K) : ((equivImage P L hL f : L) : Ω) = P f := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem equivImage_symm_apply_of_eq {f : K} {z : L} (hz : (z : Ω) = P f) : (equivImage P L hL).symm z = f := by
   rw [RingEquiv.symm_apply_eq]; exact Subtype.ext (by rw [coe_equivImage_apply, hz])
 
+omit [IsUltrametricDist Ω] in
 theorem apply_equivImage_symm (z : L) : P ((equivImage P L hL).symm z) = z := by
   rw [← coe_equivImage_apply P L hL, RingEquiv.apply_symm_apply]
 
+omit [IsUltrametricDist Ω] in
 theorem exists_mem_bot_algebraMap_eq (c : PrimeField Ω) : ∃ c0 ∈ (⊥ : Subfield k), algebraMap k Ω c0 = c := by
   have : (c : Ω) ∈ (⊥ : Subfield k).map (algebraMap k Ω) := by rw [Subfield.map_bot]; exact c.2
   exact Subfield.mem_map.1 this
@@ -32,9 +36,11 @@ theorem exists_mem_bot_algebraMap_eq (c : PrimeField Ω) : ∃ c0 ∈ (⊥ : Sub
 noncomputable def transportRingHom (α : PowerSeriesHom k K Unit) : L →+* PowerSeries L :=
   (MvPowerSeries.map (σ := Unit) (equivImage P L hL).toRingHom).comp ((α : K →+* MvPowerSeries Unit K).comp (equivImage P L hL).symm.toRingHom)
 
+omit [IsUltrametricDist Ω] in
 theorem transportRingHom_apply (α : PowerSeriesHom k K Unit) (z : L) :
     transportRingHom P L hL α z = MvPowerSeries.map (σ := Unit) (equivImage P L hL).toRingHom (α ((equivImage P L hL).symm z)) := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem coeff_transportRingHom (α : PowerSeriesHom k K Unit) (z : L) (n : ℕ) :
     PowerSeries.coeff n (transportRingHom P L hL α z) = equivImage P L hL (coeff (Finsupp.single () n) (α ((equivImage P L hL).symm z))) := rfl
 
@@ -53,17 +59,21 @@ noncomputable def transportAlgHom (α : PowerSeriesHom k K Unit) : L →ₐ[Prim
       congr 1
       exact Subtype.ext ((P.commutes c0).trans e) }
 
+omit [IsUltrametricDist Ω] in
 theorem transportAlgHom_apply (α : PowerSeriesHom k K Unit) (z : L) :
     transportAlgHom P L hL α z = MvPowerSeries.map (σ := Unit) (equivImage P L hL).toRingHom (α ((equivImage P L hL).symm z)) := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem coeff_transportAlgHom (α : PowerSeriesHom k K Unit) (f : K) (z : L) (hz : (z : Ω) = P f) (n : ℕ) :
     ((PowerSeries.coeff n (transportAlgHom P L hL α z) : L) : Ω) = P (coeff (Finsupp.single () n) (α f)) := by
   change ((PowerSeries.coeff n (transportRingHom P L hL α z) : L) : Ω) = _
   rw [coeff_transportRingHom, coe_equivImage_apply, equivImage_symm_apply_of_eq P L hL hz]
 
+omit [IsUltrametricDist Ω] in
 theorem isImageDirection_transportAlgHom (α : PowerSeriesHom k K Unit) : IsImageDirection P α (transportAlgHom P L hL α) :=
   fun f z hz n => coeff_transportAlgHom P L hL α f z hz n
 
+omit [IsUltrametricDist Ω] in
 theorem transport_eq_C_of_eq_C (α : PowerSeriesHom k K Unit) (f : K) (z : L) (hz : (z : Ω) = P f) (hf : α f = C f) :
     transportAlgHom P L hL α z = PowerSeries.C z := by
   rw [transportAlgHom_apply, equivImage_symm_apply_of_eq P L hL hz, hf, MvPowerSeries.map_C]
@@ -76,8 +86,10 @@ section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
   [Algebra k Ω] {η : SeminormPoint k K} {P : K →ₐ[k] Ω} {L : IntermediateField (PrimeField Ω) Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem mem_imageSubalgebra {A : Subalgebra k K} {z : Ω} : z ∈ imageSubalgebra P A ↔ ∃ f ∈ A, P f = z := Subalgebra.mem_map
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mem_imageSubalgebra {A : Subalgebra k K} {f : K} (hf : f ∈ A) : P f ∈ imageSubalgebra P A := mem_imageSubalgebra.2 ⟨f, hf, rfl⟩
 
 theorem normValuation_lt_one_iff (z : Ω) : normValuation Ω z < 1 ↔ ‖z‖ < 1 := by
@@ -111,12 +123,13 @@ theorem logCoord_mem_nonUnitsIn (C : LogRegularLocalRing η) (i : Fin C.r) : C.x
 theorem freeCoord_mem_nonUnitsIn (C : LogRegularLocalRing η) (j : Fin C.c) : C.y j ∈ nonUnitsIn C.R := by
   rw [C.maxl]; exact Submodule.subset_span (Or.inr ⟨j, rfl⟩)
 
+omit [IsUltrametricDist Ω] in
 theorem groundField_frobenius_finite [Desingularization.LogResolution.FFiniteCharPos k] : ∃ _ : ExpChar (groundField k Ω) (ringExpChar Ω), (frobenius (groundField k Ω) (ringExpChar Ω)).Finite := by
   rw [Desingularization.LogResolution.ringExpChar_eq_of_algebra k Ω]
   obtain ⟨hp, hch⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos
   have : Fact (ringExpChar k).Prime := ⟨hp⟩
   let e : k ≃+* groundField k Ω := (algebraMap k Ω).rangeRestrictFieldEquiv
-  haveI : CharP (groundField k Ω) (ringExpChar k) := charP_of_injective_ringHom (f := e.toRingHom) e.injective _
+  have : CharP (groundField k Ω) (ringExpChar k) := charP_of_injective_ringHom (f := e.toRingHom) e.injective _
   refine ⟨inferInstance, ?_⟩
   have h : (frobenius k (ringExpChar k)).Finite := (Desingularization.LogResolution.FFiniteRings.FFiniteFrobeniusFinite.fFiniteCharPos_iff_isFFinite k (ringExpChar k)).1 inferInstance
   have e2 : frobenius (groundField k Ω) (ringExpChar k) = e.toRingHom.comp ((frobenius k (ringExpChar k)).comp e.symm.toRingHom) :=
@@ -168,6 +181,7 @@ theorem exists_isAffineModel_imageSubalgebra_eq_centerLocalization [Desingulariz
     have hbu : IsUnitIn C.R b := (isUnitIn_localRing_iff C (hAR hb)).2 (by rw [← hP.2]; exact (normValuation_eq_one_iff _).1 h1)
     exact mem_imageSubalgebra.2 ⟨a * b⁻¹, mul_mem (hAR ha) hbu.2.2, by rw [map_mul, map_inv₀, div_eq_mul_inv]⟩
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_sum_mul_coords_of_norm_lt_one (hP : IsIsometricEmbedding η P) (C : LogRegularLocalRing η) : ∀ f ∈ imageSubalgebra P C.R, ‖f‖ < 1 →
     ∃ a : Fin C.r ⊕ Fin C.c → Ω, (∀ i, a i ∈ imageSubalgebra P C.R) ∧
       f = ∑ i, a i * Sum.elim (fun i => P (C.x i)) (fun j => P (C.y j)) i := by
@@ -185,6 +199,7 @@ theorem exists_eq_sum_mul_coords_of_norm_lt_one (hP : IsIsometricEmbedding η P)
     exacts [apply_mem_imageSubalgebra (a i).2, apply_mem_imageSubalgebra (b j).2]
   · simp [Subalgebra.smul_def, map_add, map_sum, map_mul, Fintype.sum_sum_type]
 
+omit [IsUltrametricDist Ω] in
 theorem exists_norm_sub_residue_pBasis_sum_lt_one (hP : IsIsometricEmbedding η P) (C : LogRegularLocalRing η) (hq : ringExpChar K = ringExpChar Ω) : ∀ f ∈ imageSubalgebra P C.R,
     ∃ g : (Fin C.d → Fin (ringExpChar Ω)) → Ω, (∀ I, g I ∈ imageSubalgebra P C.R) ∧
       ‖f - ∑ I, (∏ l, P (C.W l) ^ (I l : ℕ)) * g I ^ ringExpChar Ω‖ < 1 := by
@@ -199,6 +214,7 @@ theorem exists_norm_sub_residue_pBasis_sum_lt_one (hP : IsIsometricEmbedding η 
     simp [map_sub, map_sum, map_mul, map_prod, map_pow]
   rw [e, hP.2]; exact ((mem_nonUnit_iff_toFun_lt_one C).1 hn).2
 
+omit [IsUltrametricDist Ω] in
 theorem norm_coeff_lt_one_of_norm_residue_pBasis_sum_lt_one (hP : IsIsometricEmbedding η P) (C : LogRegularLocalRing η) (hq : ringExpChar K = ringExpChar Ω) :
     ∀ g : (Fin C.d → Fin (ringExpChar Ω)) → Ω, (∀ I, g I ∈ imageSubalgebra P C.R) →
       ‖∑ I, (∏ l, P (C.W l) ^ (I l : ℕ)) * g I ^ ringExpChar Ω‖ < 1 → ∀ I, ‖g I‖ < 1 := by
@@ -216,6 +232,7 @@ theorem norm_coeff_lt_one_of_norm_residue_pBasis_sum_lt_one (hP : IsIsometricEmb
   have := (mem_nonUnit_iff_toFun_lt_one C).1 (hres c hc hsum I)
   rw [← hcg I, hP.2]; exact this.2
 
+omit [IsUltrametricDist Ω] in
 theorem pDegree_of_isImageOf (hL : IsImageOf P L) (hq : ringExpChar K = ringExpChar Ω) {n : ℕ} (h : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.HasPDegree (ringExpChar K) K n) :
     Desingularization.LogResolution.ThickLocalUniformization.ChartProperties.HasPDegree L n := by
   rw [hq] at h
@@ -301,6 +318,7 @@ theorem imageRegularChart_coordinate [Desingularization.LogResolution.FFiniteCha
     (imageRegularChart hP hL C).coordinate i = P (C.coord i) := by
   rcases i with i | i | i <;> rfl
 
+omit [IsUltrametricDist Ω] in
 theorem transportAlgHom_coord_of_isCoordinateTranslation (hL : IsImageOf P L) (C : LogRegularLocalRing η) (l : C.CoordinateIndex) (α : PowerSeriesHom k K Unit) (hax : C.IsCoordinateTranslation l α) (i : C.CoordinateIndex)
     (f n : L) (hf2 : (f : Ω) = P (C.coord i)) (hn : (n : Ω) = Sum.elim (fun i => P (C.x i)) (fun _ => 1) i) :
     transportAlgHom P L hL α f = PowerSeries.C f + (if i = l then PowerSeries.C n * PowerSeries.X else 0) := by
@@ -308,24 +326,24 @@ theorem transportAlgHom_coord_of_isCoordinateTranslation (hL : IsImageOf P L) (C
   have hfe : f = equivImage P L hL (C.coord i) := by rw [← hf', RingEquiv.apply_symm_apply]
   rw [transportAlgHom_apply, hf', hax.2 i]
   by_cases h : i = l
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     rcases i with i | i | i
-    · rw [if_pos (show C.isLogCoord (Sum.inl i) = true from rfl)]
+    · rw [ite_eq_left (show C.isLogCoord (Sum.inl i) = true from rfl)]
       have hne : n = f := by
         apply Subtype.ext; rw [hn, hf2]; rfl
       rw [hne, map_mul, map_add, map_one, MvPowerSeries.map_C, MvPowerSeries.map_X, mul_add, mul_one, hfe]
       rfl
-    · rw [if_neg (show ¬ (C.isLogCoord (Sum.inr (Sum.inl i)) = true) from Bool.false_ne_true)]
+    · rw [ite_eq_right (show ¬ (C.isLogCoord (Sum.inr (Sum.inl i)) = true) from Bool.false_ne_true)]
       have hne : n = 1 := by
         apply Subtype.ext; rw [hn]; rfl
       rw [hne, map_add, MvPowerSeries.map_C, MvPowerSeries.map_X, hfe, map_one, one_mul]
       rfl
-    · rw [if_neg (show ¬ (C.isLogCoord (Sum.inr (Sum.inr i)) = true) from Bool.false_ne_true)]
+    · rw [ite_eq_right (show ¬ (C.isLogCoord (Sum.inr (Sum.inr i)) = true) from Bool.false_ne_true)]
       have hne : n = 1 := by
         apply Subtype.ext; rw [hn]; rfl
       rw [hne, map_add, MvPowerSeries.map_C, MvPowerSeries.map_X, hfe, map_one, one_mul]
       rfl
-  · rw [if_neg h, if_neg h, add_zero, MvPowerSeries.map_C, hfe]
+  · rw [ite_eq_right h, ite_eq_right h, add_zero, MvPowerSeries.map_C, hfe]
     rfl
 
 noncomputable def imageDirection [Desingularization.LogResolution.FFiniteCharPos k] (hP : IsIsometricEmbedding η P) (hL : IsImageOf P L) (C : LogRegularLocalRing η) (l : C.CoordinateIndex)
@@ -375,6 +393,7 @@ end
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem directionExtendsAlongGaussExtension : DirectionExtendsAlongGaussExtension k := by
   intro K K' _ _ _ _ Ω _ _ _ s i v P P' L L' h u α α' Ax hL hL' hPi hPv hAx hE
   refine ⟨transportAlgHom P' L' hL' α', ⟨fun f a => ?_, fun b f hf => ?_⟩, isImageDirection_transportAlgHom P' L' hL' α'⟩

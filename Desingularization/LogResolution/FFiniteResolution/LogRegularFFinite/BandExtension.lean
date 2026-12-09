@@ -95,6 +95,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem jacobianIdeal_subset (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {e : ℕ}
     (δ : Fin e → Derivation ℤ k k) (D : ℕ) (R : Subalgebra k K) : jacobianIdeal δ D R ⊆ R := by
   apply spanIn_subset
@@ -107,6 +108,7 @@ open Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.NullBand
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem nearOnWallExtendsToBand_of_familyProperties (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) : NearOnWallExtendsToBand k := by
   intro e s δ D A M M₀ N₁ C i lam sl F' c' c'' hpp hNP cval _hlo hhi a b x' x P ha hb hxx hwall
   have hNE := hNP.1
@@ -230,7 +232,7 @@ theorem nearOnWallExtendsToBand_of_familyProperties (L : CommutativeAlgebraHypot
     have hπw : A.idealNorm A.F.π w = Real.exp (-1) := hπ.symm.trans hu.2
     have e1 : C.idealNorm (pullbackIdeal i A.space (powIdeal A.F.π (2 * M₀ + M))) u =
         Real.exp (-(2 * M₀ + M : ℝ)) := by
-      rw [hn _ hidl, TubeGluing.idealNorm_powIdeal L A.F.idl hw, hπw, ← Real.exp_nat_mul]
+      rw [hn _ hidl, TubeGluing.idealNorm_powIdeal L A.F.idl hw, hπw, ← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring

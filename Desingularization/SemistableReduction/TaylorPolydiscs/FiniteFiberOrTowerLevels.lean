@@ -13,9 +13,9 @@ theorem finiteFiberOrTowerLevels_of_towerProperties {k : Type u} [Field k] [Desi
   classical
   right
   have hbig := hβ.big
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hbig.sph
-  haveI : CharP P p := charP_of_algebra k
-  haveI : IsAlgClosed P := hbig.ac
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hbig.sph
+  have : CharP P p := charP_of_algebra k
+  have : IsAlgClosed P := hbig.ac
   have hmaxi : IsMaximalValuedField P := ⟨hbig.ac, hbig.sph, hbig.onto⟩
   choose nxt wn rn htw hwn hlin using fun S : TowerSubstDecomposition k p G β => exists_subst_towerMap_norm_jacobianAtOrigin_le G hBD hExistsTowerQuotient hQuotientHomogeneous hFE hTL S
   let sq : ℕ → TowerSubstDecomposition k p G β := fun n => nxt^[n] (trivialDecomposition G β hβ)

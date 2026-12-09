@@ -75,7 +75,7 @@ theorem preservesCoeffs_rad (τ : SeriesAlgHom k K σ) {R : Subalgebra k K} {I :
       exact (hP.radical_le_iff.mpr hJP) (mem_rad_iff_mem_radical.mp (h s hs e))
     obtain ⟨n, hn⟩ := hx
     have h0 : ψ x ^ n = 0 := by rw [← map_pow]; exact hker hn
-    haveI := hP
+    have := hP
     have h1 : ψ x = 0 := eq_zero_of_pow_eq_zero h0
     have := congrArg (coeff d) h1
     change coeff d (MvPowerSeries.map (Ideal.Quotient.mk P) (liftRingHom τ hR x)) = _ at this

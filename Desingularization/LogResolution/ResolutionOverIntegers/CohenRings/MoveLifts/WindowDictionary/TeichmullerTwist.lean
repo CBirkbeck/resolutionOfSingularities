@@ -111,7 +111,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hFF : jc (c.C.definingEquation p) = jQ (c.C.definingEquation p))
     (hLc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift Vp c.C jc τ) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c (AlgHom.id k K) (teichmullerTwist hC G c hInv c₀ Q (fun a ha => (hL.1 a ha).1)) jc τ := by
-  haveI := (hC Q.ξ Q.dist).2.1
+  have := (hC Q.ξ Q.dist).2.1
   have hcQ : c.A ≤ Q.R := fun a ha => (hL.1 a ha).1
   have hle : ∀ x ∈ c.A, Q.seminorm x ≤ 1 := fun a ha => (hL.1 a ha).2
   have hχ1 := norm_unitCharacter_sub_one_lt_one hC Q.dist _ (liftedUnit_mem_oneUnits hC Q.dist c₀ hc₀)

@@ -43,7 +43,7 @@ theorem norm_coeff_subst_lt_one {σ : Type} [Fintype σ] [DecidableEq σ]
   intro I _
   by_cases hI : I = 0
   · subst hI
-    rw [monomialOfFamily_zero, PowerSeries.coeff_one, if_neg hm.ne']
+    rw [monomialOfFamily_zero, PowerSeries.coeff_one, ite_eq_right hm.ne']
     simp
   · obtain ⟨s, hs⟩ : ∃ s, I s ≠ 0 := by
       by_contra h

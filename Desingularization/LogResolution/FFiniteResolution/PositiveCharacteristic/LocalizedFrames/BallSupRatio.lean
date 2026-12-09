@@ -8,17 +8,18 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 variable {A : LocalizedFrame k} {s W' g₁ g₂ : IdealSheaf k A.K} {ν : ℕ} {D : ℕ → IdealSheaf k A.K} {d : ℕ → ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma idealNorm_pos (C : OrderCalculus k) {J : IdealSheaf k A.K} (hs : A.IsStable s) (hJ : A.IsStable J) {x : A.Point} (hx : x ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenter A.F s x) : 0 < A.idealNorm J x :=
   ((C.num A.K A.j A.F s J hs.1 hJ.1 x hx).2 hG).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isMaxOfRange_idealNorm_radicalDenomIdeal_ballSup (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenter A.F s x) (h2 : 0 < A.idealNorm g₂ x) (h12 : A.idealNorm g₁ x ≤ A.idealNorm g₂ x) :
     IsMaxOfRange (A.idealNorm (radicalDenomIdeal s g₁ g₂ ν D d) x) (fun n => (A.idealNorm s x ^ partialDegreeSum d ν * A.idealNorm g₂ x ^ ν) ^ ν.factorial *
       (maxDerivNorm A.F s W' n x ^ (ν.factorial / n) * ballSup A.F s W' (A.idealNorm g₁ x / A.idealNorm g₂ x) x ^
         (ν.factorial - ν.factorial / n))) ν := by
   refine (isMaxOfRange_idealNorm_radicalDenomIdeal L C S hx hG).congr fun n _ => ?_
-  beta_reduce
   rw [idealNorm_radicalSumIdeal L C S hx hG h2 h12]
   set P := A.idealNorm s x ^ partialDegreeSum d ν * A.idealNorm g₂ x ^ ν
   set M := ν.factorial
@@ -28,6 +29,7 @@ lemma isMaxOfRange_idealNorm_radicalDenomIdeal_ballSup (L : CommutativeAlgebraHy
   conv_rhs => rw [hM, pow_add]
   rw [← hM]; ring
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma ballSup_le_ballSup_ratio_iff_le (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenter A.F s x) (h12 : A.idealNorm g₁ x ≤ A.idealNorm g₂ x) {Λ : ℝ} (hΛ : 0 ≤ Λ)
     (hab : Λ ^ ν.factorial * A.idealNorm (radicalDenomIdeal s g₁ g₂ ν D d) x = A.idealNorm (radicalPowIdeal s g₁ g₂ ν D d) x) {r : ℝ} (hr0 : 0 ≤ r)

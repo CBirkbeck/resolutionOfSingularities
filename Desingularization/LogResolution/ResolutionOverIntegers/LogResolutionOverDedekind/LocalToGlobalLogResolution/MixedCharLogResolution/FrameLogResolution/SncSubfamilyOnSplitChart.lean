@@ -78,12 +78,12 @@ theorem sncOfSncSubfamilyOnSplitChart : SncOfSncSubfamilyOnSplitChart.{u} p := b
         simp only [Fin.append_right]
         by_cases hj : j ∈ B
         · obtain ⟨k₀, rfl⟩ := hsurj _ hj
-          rw [if_pos hj, zero_add, Finset.sum_eq_single k₀]
+          rw [ite_eq_left hj, zero_add, Finset.sum_eq_single k₀]
           · simp [Int.toNat_of_nonneg (ha'.2 _)]
-          · intro k _ hk; rw [if_neg]; exact fun h => hk (hinj h.symm)
+          · intro k _ hk; rw [ite_eq_right]; exact fun h => hk (hinj h.symm)
           · intro h; exact absurd (Finset.mem_univ k₀) h
-        · rw [if_neg hj, Finset.sum_eq_zero, add_zero]
-          intro k _; rw [if_neg]; intro h; exact hj (h ▸ hmemB k)
+        · rw [ite_eq_right hj, Finset.sum_eq_zero, add_zero]
+          intro k _; rw [ite_eq_right]; intro h; exact hj (h ▸ hmemB k)
   · have hz : ∀ x, IsUnitIn R₁ (unitMonomial e x) → ∀ j ∈ B, x (Fin.natAdd r₁ j) = 0 := fun x hx j hj =>
       apply_natAdd_eq_zero_of_isUnitIn hsplit hmem hshift hx ((hBiff j).1 hj)
     have h₂ : ∀ k, c (Fin.natAdd n k) = c' (Fin.natAdd n k) := by

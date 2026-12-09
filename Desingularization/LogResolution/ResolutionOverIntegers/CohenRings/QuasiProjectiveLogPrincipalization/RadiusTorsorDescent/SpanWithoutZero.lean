@@ -42,6 +42,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization D
 section
 variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SubfieldRestriction.spanIn_diff_singleton_zero {L : Type u} [Field L] [Algebra k L] (R : Subalgebra k L) (S : Set L) :
     spanIn R (S \ {0}) = spanIn R S := by
   unfold spanIn

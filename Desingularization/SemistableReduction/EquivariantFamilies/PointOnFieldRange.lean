@@ -53,7 +53,7 @@ theorem norm_pointOnRange (Y : PushedEmbedding X) (Q' : adjoinTuple K ![Y.u] →
 
 theorem nnnorm_pointOnRange (Y : PushedEmbedding X) (Q' : adjoinTuple K ![Y.u] →ₐ[k] Ω) (hQ' : ∀ f, ‖Q' f‖ = ‖Y.Q f‖)
     (z : (restrictAdjoinEmpty Y).fieldRange) : ‖pointOnRange Y Q' z‖₊ = ‖(z : Ω)‖₊ := by
-  rw [← NNReal.coe_inj, coe_nnnorm, coe_nnnorm]
+  rw [← NNReal.coe_inj, coe_nnNorm, coe_nnNorm]
   exact norm_pointOnRange Y Q' hQ' z
 
 end

@@ -4,7 +4,7 @@ open scoped NNReal
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
 open Desingularization.LogResolution.PushedBall (normValuation adjoinTuple IsGaussTuple)
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
@@ -101,7 +101,7 @@ theorem isGaussVariable_zero_of_isGaussTuple {N : ℕ} {a : Fin (N + 1) → Ω} 
     rw [← MvPolynomial.finSuccEquiv_coeff_coeff]
     simp only [F, map_sum, map_mul, map_pow, finSuccEquiv_rename_succ, MvPolynomial.finSuccEquiv_X_zero,
       Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
-    rw [Finset.sum_eq_single i (fun j _ hji => if_neg (Ne.symm hji)) (fun h => absurd hiT h), if_pos rfl]
+    rw [Finset.sum_eq_single i (fun j _ hji => ite_eq_right (Ne.symm hji)) (fun h => absurd hiT h), ite_eq_left rfl]
   have hP : w (evt (Pt i)) ≤ w (evalTuple K a F) := by
     refine evalTuple_le_of_coeff_le hta _ _ fun m => ?_
     have := hG.2 F (m.cons i)
@@ -112,6 +112,7 @@ theorem isGaussVariable_zero_of_isGaussTuple {N : ℕ} {a : Fin (N + 1) → Ω} 
     rw [← map_mul, hcoef i hiT, ← map_mul, mul_comm, ← hFev]; exact hP
   exact le_of_mul_le_mul_right h1 (pos_iff_ne_zero.2 hw0)
 
+omit [Field Ω] in
 theorem range_append {N M : ℕ} (a : Fin N → Ω) (c : Fin M → Ω) :
     Set.range (Fin.append a c) = Set.range a ∪ Set.range c := by
   ext x; constructor
@@ -123,6 +124,7 @@ theorem range_append {N M : ℕ} (a : Fin N → Ω) (c : Fin M → Ω) :
     · exact ⟨Fin.castAdd M j, Fin.append_left a c j⟩
     · exact ⟨Fin.natAdd N j, Fin.append_right a c j⟩
 
+omit [Field Ω] in
 theorem range_snoc {n : ℕ} (v : Fin n → Ω) (l : Ω) :
     Set.range (Fin.snoc v l : Fin (n + 1) → Ω) = insert l (Set.range v) := by
   rw [Fin.snoc_eq_cons_rotate]

@@ -43,6 +43,7 @@ universe u
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ]
 variable {L M : Type u} [Field L] [Algebra Λ L] [FaithfulSMul Λ L] [Field M] [Algebra Λ M] [FaithfulSMul Λ M]
 
+omit [IsDomain Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.normalizedBlowup_normalizedClosure_subset {V : PointSpace Λ L} {J : IdealSheaf Λ L} {ξ : Subalgebra Λ L} {ρ : ξ →ₐ[Λ] M} (hV : IsNormalVariety V)
     (hJ : IsCoherentIdeal V J) (hξV : ξ ∈ V) (hker : ∀ x : ξ, ρ x = 0 ↔ ¬ IsUnitIn ξ (x : L)) :
     normalizedBlowup (normalizedClosure V ξ ρ) (pullbackAlong V ξ ρ J) ⊆ normalizedClosure (normalizedBlowup V J) ξ ρ := by

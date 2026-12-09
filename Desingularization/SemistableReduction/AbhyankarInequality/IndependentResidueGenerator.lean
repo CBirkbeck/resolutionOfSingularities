@@ -21,7 +21,7 @@ theorem exists_algebraicIndependentResidues_separable_generator [Desingularizati
       (∀ (m : ℕ) (W' : Fin m → Ω), (∀ l, W' l ∈ K) → Desingularization.AlgebraicIndependentResidues k w W' → m ≤ s) := by
   obtain ⟨s, Wb, α, hWb, hsep, hgen, halg⟩ := exists_separable_generator_residueSubfield hw K
   obtain ⟨W, hWK, hW1, hWr, hW⟩ := exists_lift_algebraicIndependentResidues hw Wb hWb
-  obtain ⟨ψ, hψ⟩ := exists_ringEquiv_adjoin_residue hw Wb hWb hW1 hWr hW
+  obtain ⟨ψ, hψ⟩ := exists_ringEquiv_adjoin_residue hw Wb hW1 hWr hW
   have hle : ∀ f : adjoin k (Set.range W), w (f : Ω) ≤ 1 := fun f => (valuation_eq_one_of_mem_adjoin hW f.2).1
   have hF'K : adjoin k (Set.range W) ≤ K := adjoin_le_iff.2 (by rintro _ ⟨l, rfl⟩; exact hWK l)
   have hint : IsIntegral (adjoin k (Set.range Wb)) α := hsep.isIntegral

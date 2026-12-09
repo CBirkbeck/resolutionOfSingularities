@@ -10,6 +10,7 @@ namespace PushedInductionDatum
 section
 variable {k κ : Type u} [Field k] [Desingularization.PerfectBaseField k] [Field κ] [Algebra k κ] [IsAlgClosed κ]
 
+omit [Desingularization.PerfectBaseField k] [IsAlgClosed κ] in
 theorem exists_finset_mem_witnessing_radius [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)] [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] {L : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)} (A : FormalFlow L)
     (hth : 0 < A.radius) {γ : ℝ≥0} (hγ : 1 < γ) :
     ∃ W : Finset (Desingularization.AbsorbingWords.RealHahnSeries κ), (∀ x ∈ W, x ∈ L) ∧

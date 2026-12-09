@@ -9,6 +9,7 @@ variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 
 namespace SpaceOpenInSelf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) : IsOpenIn X X := by
   obtain ⟨⟨s, -, -, hch, hXs⟩, -⟩ := hX
   refine ⟨le_rfl, fun R hR => ?_⟩
@@ -21,10 +22,12 @@ theorem isOpenIn_self {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace 
 
 end SpaceOpenInSelf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem RhoCriteria.gaussPoint_exists (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (hSpaceIsNormalizedBlowup : CubeVariables.ResolutionPredicates.SpaceIsNormalizedBlowup k) : RhoCriteria.ExistsGaussPoint k := by
   intro A w hw
   exact (hGaussPointExistsUnique A.K A.j A.F A.space A.space A.c (hSpaceIsNormalizedBlowup A.K A.j A.F) (SpaceOpenInSelf.isOpenIn_self k A.F.var) A.F.inv w hw).1.exists
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem RhoCriteria.gaussPoint_mem_tube (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (hSpaceIsNormalizedBlowup : CubeVariables.ResolutionPredicates.SpaceIsNormalizedBlowup k) : RhoCriteria.GaussPointMemTube k := by
   intro A w u hw hu
   exact ((hGaussPointExistsUnique A.K A.j A.F A.space A.space A.c (hSpaceIsNormalizedBlowup A.K A.j A.F) (SpaceOpenInSelf.isOpenIn_self k A.F.var) A.F.inv w hw).2 u hu).1

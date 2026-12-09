@@ -12,6 +12,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 noncomputable def divisionQuotient (F : Polynomial P) (u : PowerSeries P) (a : ℕ) : PowerSeries P :=
   PowerSeries.mk fun j => ∑' n, PowerSeries.coeff n u * (powDivisionCoeff F n a).coeff j
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeff_divisionQuotient (F : Polynomial P) (u : PowerSeries P) (a j : ℕ) :
     PowerSeries.coeff j (divisionQuotient F u a) = ∑' n, PowerSeries.coeff n u * (powDivisionCoeff F n a).coeff j :=
   PowerSeries.coeff_mk _ _
@@ -19,6 +20,7 @@ lemma coeff_divisionQuotient (F : Polynomial P) (u : PowerSeries P) (a j : ℕ) 
 variable {F : Polynomial P} (hqb : ∀ n a, CoeffsNormLeOneDegreeLe n (powDivisionCoeff F n a))
 include hqb
 
+omit [CompleteSpace P] in
 lemma norm_coeff_divisionQuotient_le {u : PowerSeries P} {θ : ℝ} (hθ : 0 ≤ θ) (hu : ∀ n, ‖PowerSeries.coeff n u‖ ≤ θ)
     (a j : ℕ) : ‖PowerSeries.coeff j (divisionQuotient F u a)‖ ≤ θ := by
   rw [coeff_divisionQuotient]
@@ -26,6 +28,7 @@ lemma norm_coeff_divisionQuotient_le {u : PowerSeries P} {θ : ℝ} (hθ : 0 ≤
   rw [norm_mul]
   exact (mul_le_of_le_one_right (norm_nonneg _) (hqb n a j).1).trans (hu n)
 
+omit [CompleteSpace P] in
 lemma coeffTendstoZero_divisionQuotient {u : PowerSeries P} (hu : CoeffTendstoZero u) (a : ℕ) : CoeffTendstoZero (divisionQuotient F u a) := by
   rw [CoeffTendstoZero, Metric.tendsto_atTop]
   intro ε hε

@@ -6,6 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem ringKrullDim_quotient_span_eq {R : Subalgebra k K} [IsLocalRing R] [IsNoetherianRing R] {t c : ℕ} (xR : Fin t → R)
     (yR : Fin c → R) (hspan : Ideal.span (Set.range (Sum.elim xR yR)) = maximalIdeal R)
     (hdim : ringKrullDim R = ((t + c : ℕ) : WithBot ℕ∞)) :
@@ -54,6 +55,7 @@ theorem ringKrullDim_quotient_span_eq {R : Subalgebra k K} [IsLocalRing R] [IsNo
     gcongr
     exact_mod_cast (Finset.card_image_le.trans (by simp))
 
+omit [FaithfulSMul k K] in
 theorem isSncAt_of_regularSystemOfParameters {π : IdealSheaf k K} {R : Subalgebra k K} (hpt : IsChartPoint R) {t c : ℕ} (x : Fin t → K) (y : Fin c → K)
     (hxR : ∀ i, x i ∈ R) (hyR : ∀ j, y j ∈ R) (hx0 : ∀ i, x i ≠ 0)
     (hmax : nonUnitsIn R = spanIn R (Set.range x ∪ Set.range y))

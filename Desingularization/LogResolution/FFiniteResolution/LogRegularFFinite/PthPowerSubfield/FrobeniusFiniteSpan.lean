@@ -9,7 +9,7 @@ theorem iterateFrobenius_finite (k : Type u) [Field k] [Desingularization.LogRes
     (iterateFrobenius k (ringExpChar k) n).Finite := by
   induction n with
   | zero =>
-    have : iterateFrobenius k (ringExpChar k) 0 = RingHom.id k := by ext x; simp [iterateFrobenius_def]
+    have : iterateFrobenius k (ringExpChar k) 0 = RingHom.id k := by ext x; simp
     rw [this]; exact RingHom.Finite.id k
   | succ n ih =>
     have : iterateFrobenius k (ringExpChar k) (n + 1) =
@@ -20,7 +20,7 @@ theorem iterateFrobenius_finite (k : Type u) [Field k] [Desingularization.LogRes
 theorem exists_finset_eq_sum_range_mul (k : Type u) [Field k] (f : k →+* k) (hf : f.Finite) :
     ∃ S : Finset k, ∀ c : k, ∃ g : k → k, c = ∑ s ∈ S, f (g s) * s := by
   classical
-  letI i : Algebra k k := f.toAlgebra
+  let i : Algebra k k := f.toAlgebra
   have hfin : @Module.Finite k k _ _ i.toModule := hf
   obtain ⟨S, hS⟩ := @Module.Finite.fg_top k k _ _ i.toModule hfin
   refine ⟨S, fun c => ?_⟩

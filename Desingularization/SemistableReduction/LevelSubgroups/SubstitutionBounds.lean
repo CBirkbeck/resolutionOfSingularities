@@ -12,6 +12,7 @@ variable {σ : Type} {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {j : ℕ
 
 def IsCoeffNormLeOne (f : MvPowerSeries σ Q) : Prop := ∀ I, ‖coeff I f‖ ≤ 1
 
+omit [IsUltrametricDist Q] in
 lemma isCoeffNormLeOne_one : IsCoeffNormLeOne (1 : MvPowerSeries σ Q) := fun I => by
   classical
   rw [coeff_one]; split_ifs <;> simp
@@ -38,6 +39,7 @@ lemma isCoeffNormLeOne_finsupp_prod_pow (ha1 : ∀ i, IsCoeffNormLeOne (a i)) (d
     IsCoeffNormLeOne (d.prod fun s e => a s ^ e) :=
   isCoeffNormLeOne_prod _ _ fun i => isCoeffNormLeOne_pow (ha1 i) _
 
+omit [IsUltrametricDist Q] in
 lemma coeff_prod_pow_eq_zero_of_degree_lt (ha0 : ∀ i, constantCoeff (a i) = 0) {d : Fin j →₀ ℕ} {e : σ →₀ ℕ}
     (h : e.degree < d.degree) : coeff e (d.prod fun s e => a s ^ e) = 0 := by
   apply coeff_of_lt_order
@@ -61,6 +63,7 @@ lemma norm_coeff_subst_le (ha0 : ∀ i, constantCoeff (a i) = 0) (ha1 : ∀ i, I
         mul_le_mul (hg d) (isCoeffNormLeOne_finsupp_prod_pow a ha1 d e) (norm_nonneg _) hC
     _ = C := mul_one C
 
+omit [IsUltrametricDist Q] in
 lemma coeff_subst_eq_zero_of_degree_lt (ha0 : ∀ i, constantCoeff (a i) = 0) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} {N : ℕ}
     (hg : ∀ I : Fin j →₀ ℕ, I.degree < N → coeff I g = 0) {e : σ →₀ ℕ} (he : e.degree < N) :
     coeff e (subst a g) = 0 := by
@@ -94,6 +97,7 @@ section
 variable {σ : Type} [LinearOrder σ] [Finite σ] {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
   [CompleteSpace Q] {j : ℕ}
 
+omit [LinearOrder σ] [Finite σ] [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma isBdd_of_isCoeffNormLeOne {f : MvPowerSeries σ Q} (hf : IsCoeffNormLeOne f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, hf⟩
 
 lemma isBdd_aeval_and_evalAt_aeval {b : σ → Q} (hb : ∀ m, ‖b m‖ < 1) {a : Fin j → MvPowerSeries σ Q}
@@ -128,6 +132,7 @@ lemma coeff_sub_truncTotalDegree (N : ℕ) (c : Desingularization.Nonarchimedean
   rw [map_sub, MvPolynomial.coeff_coe, coeff_truncTotalDegree]
   split_ifs <;> simp
 
+omit [LinearOrder σ] [Finite σ] [CompleteSpace Q] in
 lemma norm_evalAt_le_of_constantCoeff_eq_zero {a : MvPowerSeries σ Q} (ha0 : constantCoeff a = 0) (ha1 : IsCoeffNormLeOne a)
     {b : σ → Q} {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hb : ∀ m, ‖b m‖ ≤ ρ) : ‖Desingularization.NonarchimedeanAnalysis.evalTsum b a‖ ≤ ρ := by
   have := norm_evalAt_le_of_coeff_eq_zero_of_degree_lt hρ0 hρ1 hb zero_le_one ha1 (N := 1) fun I hI => by
@@ -153,7 +158,7 @@ theorem evalAt_subst {a : Fin j → MvPowerSeries σ Q} (ha0 : ∀ i, constantCo
     · simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg]
     · exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hc I
   have hRz : ∀ I : Fin j →₀ ℕ, I.degree < N + 1 → coeff I R = 0 := fun I hI => by
-    rw [hR, coeff_sub_truncTotalDegree, if_pos (by omega)]
+    rw [hR, coeff_sub_truncTotalDegree, ite_eq_left (by omega)]
   have hRb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs R := ⟨Desingularization.NonarchimedeanAnalysis.supNorm c, hRc⟩
   have hpb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) := by
     have : (p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) = c - R := by rw [hR]; abel

@@ -17,13 +17,16 @@ noncomputable def frobeniusSubstPreimage (hO : ∀ f, f ∈ O ↔ Desingularizat
 variable (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hc : ArtinSchreierDiscs.IsCoeffwiseInjectiveSubst c) (e : ℕ)
   (hroot : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∃ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g ∧ f ^ p ^ e = subst c g)
 
+omit hp in
 include hO hc in
+omit [CharP P p] in
 lemma frobeniusSubstPreimage_eq (f g : O) (h : (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ^ p ^ e = subst c (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) : frobeniusSubstPreimage hO e hroot f = g := by
   have hs := (Classical.choose_spec (hroot f ((hO f).1 f.2))).2
   apply Subtype.ext
   exact eq_of_subst_eq hc (Classical.choose_spec (hroot f ((hO f).1 f.2))).1 ((hO g).1 g.2)
     (hs.symm.trans h)
 
+omit [IsUltrametricDist P] [CharP P p] hp in
 lemma pow_prime_pow_eq_subst_frobeniusSubstPreimage (f : O) : (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ^ p ^ e = subst c (frobeniusSubstPreimage hO e hroot f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) :=
   (Classical.choose_spec (hroot f ((hO f).1 f.2))).2
 
@@ -31,6 +34,7 @@ variable (ξ : O →+* Q)
 
 noncomputable def frobeniusRootFun (f : O) : Q := (iterateFrobeniusEquiv Q p e).symm (ξ (frobeniusSubstPreimage hO e hroot f))
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma frobeniusRootFun_pow_prime_pow (f : O) : frobeniusRootFun hO e hroot ξ f ^ p ^ e = ξ (frobeniusSubstPreimage hO e hroot f) := by
   rw [frobeniusRootFun, ← iterateFrobeniusEquiv_def, RingEquiv.apply_symm_apply]
 
@@ -39,6 +43,7 @@ lemma eq_of_pow_prime_pow_eq {x y : Q} (h : x ^ p ^ e = y ^ p ^ e) : x = y := by
   exact (iterateFrobeniusEquiv Q p e).injective h
 
 include hc in
+omit [CharP P p] in
 lemma frobeniusRootFun_pow_prime_pow_of_eq_subst (f g : O) (h : (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ^ p ^ e = subst c (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) :
     frobeniusRootFun hO e hroot ξ f ^ p ^ e = ξ g := by
   rw [frobeniusRootFun_pow_prime_pow, frobeniusSubstPreimage_eq hO hc e hroot f g h]
@@ -62,7 +67,7 @@ noncomputable def frobeniusRootRingHom : O →+* Q where
       rw [ZeroMemClass.coe_zero, zero_pow (pow_pos hp.out.pos _).ne',
         ← MvPowerSeries.substAlgHom_apply (hasSubst_of_isCoeffwiseInjectiveSubst hc), map_zero]), map_zero, zero_pow (pow_pos hp.out.pos _).ne']
   map_add' f f' := by
-    haveI := charP_mvPowerSeries (n := n) (P := P) (p := p)
+    have := charP_mvPowerSeries (n := n) (P := P) (p := p)
     apply eq_of_pow_prime_pow_eq e
     rw [add_pow_char_pow, frobeniusRootFun_pow_prime_pow_of_eq_subst hO hc e hroot ξ (f + f') (frobeniusSubstPreimage hO e hroot f + frobeniusSubstPreimage hO e hroot f') (by
       rw [AddMemClass.coe_add, AddMemClass.coe_add, subst_add (hasSubst_of_isCoeffwiseInjectiveSubst hc), ← pow_prime_pow_eq_subst_frobeniusSubstPreimage, ← pow_prime_pow_eq_subst_frobeniusSubstPreimage,

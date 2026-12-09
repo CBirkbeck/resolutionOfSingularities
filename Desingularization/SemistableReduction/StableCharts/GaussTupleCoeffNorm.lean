@@ -23,9 +23,9 @@ theorem norm_coeff_mul_pow_le_norm_eval_of_isGaussTuple {F : IntermediateField k
   by_cases hi : i ≤ P.natDegree
   · have hc : p.coeff (Finsupp.single 0 i) = cF i := by
       rw [MvPolynomial.coeff_sum, Finset.sum_eq_single i]
-      · rw [MvPolynomial.coeff_monomial, if_pos rfl]
+      · rw [MvPolynomial.coeff_monomial, ite_eq_left rfl]
       · intro j _ hj
-        rw [MvPolynomial.coeff_monomial, if_neg]
+        rw [MvPolynomial.coeff_monomial, ite_eq_right]
         intro h; exact hj (Finsupp.single_injective 0 h)
       · intro h; exact absurd (Finset.mem_range.2 (Nat.lt_succ_of_le hi)) h
     have h := hG.2 p (Finsupp.single 0 i)

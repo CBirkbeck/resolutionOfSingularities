@@ -30,7 +30,7 @@ theorem exists_vecMul_eq_sub_and_norm_le_of_orthonormal {P : Type u} [NormedFiel
     have : ∀ l, (((β l - if l = o then sg else 0 : E)) : P) * y l =
         ((β l : E) : P) * y l - if l = o then (sg : P) * y o else 0 := fun l => by
       split_ifs with h <;> simp [h, sub_mul]
-    simp_rw [this, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true, hy0, mul_one]
+    simp_rw [this, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true, hy0, mul_one]
   calc ‖(((w ᵥ* M⁻¹) a : E) : P)‖ ≤ ‖∑ b, (((w ᵥ* M⁻¹) b : E) : P) * x b‖ := horth _ a
     _ = ‖∑ l, ((β l : E) : P) * y l - (sg : P)‖ := by rw [hsum]
     _ ≤ ρ := hss
@@ -38,6 +38,7 @@ theorem exists_vecMul_eq_sub_and_norm_le_of_orthonormal {P : Type u} [NormedFiel
 variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K P : Type u} [Field K] [Algebra k K] [NormedField P]
   [IsUltrametricDist P] [Algebra k P] {η : K →ₐ[k] P} {n n' j : ℕ}
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_norm_le_groundRadius_vecMul_frameMatrix_eq (T : Desingularization.LogResolution.DeckTransformations.UltrametricSetting p η n n' j) (F : Desingularization.LogResolution.DeckTransformations.OrthonormalFlagFrame T) (Δ : Desingularization.LogResolution.DeckTransformations.FrobeniusFiniteFrameDatum F) :
     ∃ ze : Fin Δ.Fr.e'' → Fin Δ.Fr.m → T.K',
       (∀ b l, ‖ze b l‖ ≤ Δ.Fr.ρ) ∧
@@ -83,7 +84,7 @@ theorem exists_norm_le_groundRadius_vecMul_frameMatrix_eq (T : Desingularization
       · rw [hI] at hid
         simp only [Sum.map_inl, Sum.elim_inl] at hid
         simp only [hβd, hI, Sum.elim_inl]
-        rw [← hid, Finset.sum_eq_single l0 (fun l _ hl => by simp [Pi.single_apply, hl]) (by simp)]
+        rw [← hid, Finset.sum_eq_single l0 (fun l _ hl => by simp [hl]) (by simp)]
         simp [hy']
       · rw [hI] at hid
         simp only [Sum.map_inr, Sum.elim_inr] at hid
@@ -106,6 +107,7 @@ end
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem existsSmallFrameCoordsAtFlatLevels : ExistsSmallFrameCoordsAtFlatLevels.{u} p k := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hk F Δ hW
   exact exists_norm_le_groundRadius_vecMul_frameMatrix_eq Y.T.toUltrametricSetting F Δ

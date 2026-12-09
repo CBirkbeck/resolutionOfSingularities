@@ -37,7 +37,7 @@ lemma coeffMatrixInv_mul_coeffMatrix : coeffMatrixInv U * coeffMatrix U = 1 :=
   Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 (det_coeffMatrix_ne_zero U))
 
 lemma blockTriangular_coeffMatrixInv : (coeffMatrixInv U).BlockTriangular OrderDual.toDual := by
-  letI := Matrix.invertibleOfIsUnitDet _ (isUnit_iff_ne_zero.2 (det_coeffMatrix_ne_zero U))
+  let := Matrix.invertibleOfIsUnitDet _ (isUnit_iff_ne_zero.2 (det_coeffMatrix_ne_zero U))
   exact Matrix.blockTriangular_inv_of_blockTriangular (blockTriangular_coeffMatrix U)
 
 lemma coeffMatrix_eq_zero_of_lt {a l : Fin U.M} (h : a < l) : coeffMatrix U a l = 0 :=

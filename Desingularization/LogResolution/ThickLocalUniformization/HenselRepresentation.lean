@@ -25,6 +25,7 @@ def HasHenselRepresentation (B : LetterSetup.GaussBase k κ v (rename Fin.castSu
 theorem evalPoint_C (P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (s : Fin 1 → Desingularization.AbsorbingWords.RealHahnSeries κ) (r : v'.integer) :
     Desingularization.HenselianFunctions.evalPoint (restrictPoint P v'.integer) s (C r) = P r := by simp [Desingularization.HenselianFunctions.evalPoint, restrictPoint]
 
+omit [Algebra k g] in
 theorem valuation_le_one_and_mem_preimageClosure_of_mem_adjoin [IsAlgClosed κ] (hv : ∀ f, v f = v' f)
     (B : LetterSetup.GaussBase k κ v (rename Fin.castSucc (map v'.integer.subtype U₀))) {A : Finset K}
     {p e : ℕ} [Fact p.Prime] [CharP g p] (t : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.TaylorDatum g p e) (hsA : ∀ b, algebraMap g K (t.s b) ∈ A)
@@ -34,12 +35,12 @@ theorem valuation_le_one_and_mem_preimageClosure_of_mem_adjoin [IsAlgClosed κ] 
     (hAG : ∀ a ∈ A, v' a ≤ 1 ∧ B.W₀ a ∈ B.closureSubring ∧ HasHenselRepresentation (g := g) B α a) (x : K)
     (hx : x ∈ Algebra.adjoin g (A : Set K)) : v' x ≤ 1 ∧ x ∈ B.preimageClosure ∧ HasHenselRepresentation (g := g) B α x := by
   classical
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hVg : ∀ c : g, v' (algebraMap g K c) ≤ 1 := fun c => by
     have := gP c; rw [B.adm.norm_Q, hv] at this; exact_mod_cast this
   have hPr : ∀ {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ}, (∀ f, ‖P f‖ = v f) → ∀ c : g, ‖P (algebraMap g K c)‖ ≤ 1 := fun hP c => by
     rw [hP, ← B.adm.norm_Q]; exact gP c
-  haveI : CharP (Desingularization.AbsorbingWords.RealHahnSeries κ) p := charP_of_injective_ringHom
+  have : CharP (Desingularization.AbsorbingWords.RealHahnSeries κ) p := charP_of_injective_ringHom
     (f := (B.P₀ : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ).comp (algebraMap g K)) ((B.P₀ : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ).comp (algebraMap g K)).injective p
   have hT : ∀ c : g, B.W₀ (algebraMap g K c) ∈ B.closureSubring :=
     apply_mem_closedSubring_of_pBasis_mem t (Desingularization.AbsorbingWords.ContinuousExtensionToClosure.isClosed_rangeClosure _) (π := (B.P₀ : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ).comp (algebraMap g K))
@@ -57,7 +58,7 @@ theorem valuation_le_one_and_mem_preimageClosure_of_mem_adjoin [IsAlgClosed κ] 
   have h₁ := isAdmissible_chartParams hv U₀ α hα B.adm.norm_Q (B.adm.norm_c (Fin.last n))
   have hσm : ∀ b, a b + -C ⟨algebraMap g K (t.s b), hVg _⟩ ∈ Desingularization.HenselianFunctions.maximalIdealMvPolynomial v' v'.integer 1 := fun b => by
     have hP₀ : ∀ r : v'.integer, ‖restrictPoint B.P₀ v'.integer r‖₊ = v' r := fun r =>
-      NNReal.eq (by rw [coe_nnnorm]; exact (B.adm.norm_Q r).trans (hv r))
+      NNReal.eq (by rw [coe_nnNorm]; exact (B.adm.norm_Q r).trans (hv r))
     refine mem_maximalIdealMvPolynomial_of_isGaussPoint _ hP₀ _ (isGaussPoint_restrictPoint_baseParams_last B) (hσ b) ?_
     have e1 : σ b (Desingularization.HenselianFunctions.evalPoint (restrictPoint B.P₀ v'.integer) fun _ => B.c₀ (Fin.last n)) =
         B.pointOf h₁ (algebraMap g K (t.s b)) - B.P₀ (algebraMap g K (t.s b)) := by
@@ -91,6 +92,7 @@ theorem valuation_le_one_and_mem_preimageClosure_of_mem_adjoin [IsAlgClosed κ] 
       ⟨_, IsPresentedFunction.mul hGx hGy⟩, fun P s h => ?_⟩
     rw [map_mul, hxG P s h, hyG P s h]
 
+omit [Algebra k g] in
 theorem exists_pointOf_eq_mul_one_add_of_mem_adjoin [IsAlgClosed κ] (hv : ∀ f, v f = v' f) (hr : ∃ r : K, r ≠ 0 ∧ v' r < 1)
     (B : LetterSetup.GaussBase k κ v (rename Fin.castSucc (map v'.integer.subtype U₀))) {A : Finset K}
     {p e : ℕ} [Fact p.Prime] [CharP g p] (t : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.TaylorDatum g p e) (hsA : ∀ b, algebraMap g K (t.s b) ∈ A)
@@ -108,7 +110,7 @@ theorem exists_pointOf_eq_mul_one_add_of_mem_adjoin [IsAlgClosed κ] (hv : ∀ f
   let f : (MvPolynomial (Fin 1) v'.integer →+* Desingularization.AbsorbingWords.RealHahnSeries κ) → Desingularization.AbsorbingWords.RealHahnSeries κ := fun π => G π - π (C ϖ)
   have hf : IsPresentedFunction (groundPolynomial (algebraMap g K).fieldRange v'.integer 1) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v' v'.integer 1) f :=
     ⟨_, IsPresentedFunction.congr (IsPresentedFunction.add hG (IsPresentedFunction.neg (IsPresentedFunction.const (C ϖ)))) (fun π _ => sub_eq_add_neg _ _)⟩
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hO : PresentedFunctionOverconvergence.{u} := presentedFunctionOverconvergence_of_descendsToCharts fun K _ v γ hγ _ F _ _ _ _ e f hf =>
     Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.Overconvergence.hasOverconvergenceRescaling K v γ hγ F e f hf
   have hVg : ∀ c : g, v' (algebraMap g K c) ≤ 1 := fun c => by
@@ -124,10 +126,10 @@ theorem exists_pointOf_eq_mul_one_add_of_mem_adjoin [IsAlgClosed κ] (hv : ∀ f
   have hγV : (algebraMap g K).fieldRange.toSubring ≤ v'.integer := by
     rintro _ ⟨c, rfl⟩; exact hVg c
   have hP₀ : ∀ r : v'.integer, ‖restrictPoint B.P₀ v'.integer r‖₊ = v' r := fun r =>
-    NNReal.eq (by rw [coe_nnnorm]; exact (B.adm.norm_Q r).trans (hv r))
+    NNReal.eq (by rw [coe_nnNorm]; exact (B.adm.norm_Q r).trans (hv r))
   have h₁ := isAdmissible_chartParams hv U₀ α hα B.adm.norm_Q (B.adm.norm_c (Fin.last n))
   have hθ' : ‖f (Desingularization.HenselianFunctions.evalPoint (restrictPoint B.P₀ v'.integer) fun _ => B.c₀ (Fin.last n))‖₊ ≤ ‖B.W₀ x - B.P₀ x‖₊ := by
-    rw [← NNReal.coe_le_coe, coe_nnnorm, coe_nnnorm]
+    rw [← NNReal.coe_le_coe, coe_nnNorm, coe_nnNorm]
     have e : f (Desingularization.HenselianFunctions.evalPoint (restrictPoint B.P₀ v'.integer) fun _ => B.c₀ (Fin.last n)) = B.pointOf h₁ x - B.P₀ x := by
       simp only [f]
       rw [← hGv B.P₀ _ h₁]
@@ -135,7 +137,7 @@ theorem exists_pointOf_eq_mul_one_add_of_mem_adjoin [IsAlgClosed κ] (hv : ∀ f
     rw [e]
     exact norm_pointOf_sub_le_of_endPoint_mem (k := k) B hMemPreimageClosure h₁
   have hθϖ : ‖B.W₀ x - B.P₀ x‖₊ < v' (ϖ : K) := by
-    rw [← NNReal.coe_lt_coe, coe_nnnorm]
+    rw [← NNReal.coe_lt_coe, coe_nnNorm]
     have := B.sg x hx0
     rwa [B.adm.norm_Q, hv] at this
   obtain ⟨ρ, hρ, hν⟩ := hO K v' (algebraMap g K).fieldRange hγ (Desingularization.AbsorbingWords.RealHahnSeries κ) 1 f hf _ _ _ ϖ hP₀ (isGaussPoint_restrictPoint_baseParams_last B) hθ'
@@ -144,7 +146,7 @@ theorem exists_pointOf_eq_mul_one_add_of_mem_adjoin [IsAlgClosed κ] (hv : ∀ f
   obtain ⟨f', hf'0, hf'⟩ := hR v'.integer le_rfl hγV (fun r hr => hS r hr)
   refine ⟨f', hf'0, fun P s hP hs => ?_⟩
   have hiso : ∀ r : v'.integer, ‖restrictPoint P v'.integer r‖₊ = v' r := fun r =>
-    NNReal.eq (by rw [coe_nnnorm]; exact (hP r).trans (hv r))
+    NNReal.eq (by rw [coe_nnNorm]; exact (hP r).trans (hv r))
   have hs' : ∀ i, ‖s i‖ ≤ 1 := fun i => by
     have : i = 0 := Subsingleton.elim _ _
     subst this; exact hs

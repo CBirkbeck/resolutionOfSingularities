@@ -1,9 +1,0 @@
-import Foliation.Compat.SlicingLemmas.ConormalGeneratorOfDeltaPrincipal
-import Foliation.Compat.SlicingLemmas.StableSncModelDefs
-import Desingularization.SemistableReduction.SncBlowups.ResidueCoeffVector
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

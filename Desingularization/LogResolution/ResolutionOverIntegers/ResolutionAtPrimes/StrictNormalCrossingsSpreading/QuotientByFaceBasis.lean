@@ -48,7 +48,7 @@ theorem exists_isFacetFunctional_dual_basis {r n : ℕ} (Q F : AddSubmonoid (Fin
   have hχ : ∀ m, χ m = π (∑ i, m i • t i) := fun _ => rfl
   have hπW : ∀ f ∈ F, π f = 0 := fun f hf => (QuotientAddGroup.eq_zero_iff _).2 (AddSubgroup.subset_closure hf)
   have hcast : ∀ d : Fin n → ℕ, ∑ i, d i • t i = ∑ i, ((d i : ℤ)) • t i := fun d => by
-    simp [natCast_zsmul]
+    simp
   have hdecπ : ∀ a ∈ Q, ∃ d : Fin n → ℕ, π a = χ (fun i => (d i : ℤ)) := by
     intro a ha
     obtain ⟨d, f₁, f₂, h₁, h₂, hs⟩ := hdec a ha
@@ -93,7 +93,7 @@ theorem exists_isFacetFunctional_dual_basis {r n : ℕ} (Q F : AddSubmonoid (Fin
     obtain ⟨d, hd⟩ := hdecπ a ha
     rw [hφ, hd, hEχ]
     exact Int.natCast_nonneg _
-  · exact ⟨t i, ht i, by rw [hφt, if_pos rfl]⟩
+  · exact ⟨t i, ht i, by rw [hφt, ite_eq_left rfl]⟩
   · intro b hb
     set m := E.symm (π b) with hmdef
     have hm : χ m = π b := E.apply_symm_apply (π b)
@@ -109,7 +109,7 @@ theorem exists_isFacetFunctional_dual_basis {r n : ℕ} (Q F : AddSubmonoid (Fin
       intro f hf d
       rw [map_add, hφF i f hf, zero_add, map_sum]
       simp_rw [map_nsmul, hφt i]
-      rw [Finset.sum_eq_single i (fun j _ hj => by rw [if_neg (Ne.symm hj), smul_zero]) (by simp)]
+      rw [Finset.sum_eq_single i (fun j _ hj => by rw [ite_eq_right (Ne.symm hj), smul_zero]) (by simp)]
       simp
     refine ⟨f₁ + ∑ j, (m j).toNat • t j, Q.add_mem (hFQ h₁) (Q.sum_mem fun j _ => Q.nsmul_mem (ht j) _),
       f₂ + ∑ j, (-m j).toNat • t j, Q.add_mem (hFQ h₂) (Q.sum_mem fun j _ => Q.nsmul_mem (ht j) _),

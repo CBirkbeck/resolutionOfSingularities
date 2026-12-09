@@ -200,7 +200,7 @@ theorem chartUpDownValueOutsideGroup_of_descendChart_toricRefinement {k : Type u
   have hψ0 : ψ'.eval ζ ≠ 0 := hC2ψ.ne_zero
   have hQ1 : w ((∏ i, x' i) ^ N / ψ'.eval ζ) < 1 := by
     rw [map_div₀, map_pow]
-    exact (div_lt_one (zero_lt_iff.2 ((w.ne_zero_iff).2 hψ0))).2 hN
+    exact (div_lt_one (pos_iff_ne_zero.2 ((w.ne_zero_iff).2 hψ0))).2 hN
   have hQR := (hQS _ (Finset.mem_singleton_self _)).2.1 hQ1.le
   have hS4 : S.R ≤ C4.R := hS3.trans h34
   have hx4 : ∀ i, C4.IsMonomial (S.x i) := fun i => hM4 _ (hxM3 i)

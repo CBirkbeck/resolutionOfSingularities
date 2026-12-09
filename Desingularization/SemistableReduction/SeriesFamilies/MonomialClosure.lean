@@ -61,7 +61,7 @@ end
 section
 variable {k : Type u} [Field k] {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {σ σ' : Type}
 
-theorem C_inv_mul_mul_mul_eq_of_eq_mul (T : K →ₐ[k] MvPowerSeries σ K) {a b x UN UD : K} (hb : b ≠ 0) (hx : a = x * b) :
+theorem C_inv_mul_mul_mul_eq_of_eq_mul (T : K →ₐ[k] MvPowerSeries σ K) {a b x UN UD : K} (_ : b ≠ 0) (hx : a = x * b) :
     C a⁻¹ * T a * T UN * T UD = C x⁻¹ * T x * (C b⁻¹ * T b * T UD) * T UN := by
   subst hx
   rw [mul_inv, map_mul, map_mul]

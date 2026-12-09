@@ -27,16 +27,19 @@ theorem unitMonomial_add_zsmul_add_zsmul {r : ℕ} (e : Fin r → Kˣ) (b α q�
     unitMonomial e (b + s • α + t • q₀) = unitMonomial e b * unitMonomial e α ^ s * unitMonomial e q₀ ^ t := by
   rw [unitMonomial_add, unitMonomial_add, unitMonomial_zsmul, unitMonomial_zsmul]
 
+omit [FaithfulSMul k K] in
 theorem zpow_mem_of_isUnitIn {R : Subalgebra k K} {x : K} (hx : IsUnitIn R x) (s : ℤ) : x ^ s ∈ R := by
   rcases s with n | n
-  · rw [Int.ofNat_eq_coe, zpow_natCast]; exact R.pow_mem hx.1 n
+  · rw [Int.ofNat_eq_natCast, zpow_natCast]; exact R.pow_mem hx.1 n
   · rw [zpow_negSucc, ← inv_pow]; exact R.pow_mem hx.2.2 _
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_dominates {R' R'' : Subalgebra k K} (hd : Dominates R' R'') {x : K} (hx : x ∈ R'')
     (hu : IsUnitIn R' x) : IsUnitIn R'' x := by
   by_contra h
   exact (hd.2 ⟨hx, h⟩).2 hu
 
+omit [FaithfulSMul k K] in
 theorem dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, subset_rfl⟩
 
 theorem mem_spec_of_isUnitIn_unitMonomial (hB : ChartAxioms k) {A₂ A' : Subalgebra k K} {r : ℕ} {Q Q' : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ}
@@ -70,13 +73,14 @@ theorem mem_spec_of_isUnitIn_unitMonomial (hB : ChartAxioms k) {A₂ A' : Subalg
   have heq : R' = R'' := (hB.centre hloc hA'R').unique ⟨hR', dominates_refl R'⟩ ⟨hR''A', hdom⟩
   rw [heq]; exact hR''
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_singleton_of_forall_mem_spec {R : Subalgebra k K} {x g : K} (hx : x ∈ R) (hg : g ∈ R)
     (h : ∀ R₂ ∈ spec R, g ∈ nonUnitsIn R₂ → x ∈ nonUnitsIn R₂) : x ∈ radicalIn R {g} := by
   by_contra hn
   have hn' : (⟨x, hx⟩ : R) ∉ (Ideal.span {(⟨g, hg⟩ : R)}).radical := by
     intro h'; exact hn ((Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LogRegularLocus.mem_radicalIn_singleton_iff (⟨g, hg⟩ : R) ⟨x, hx⟩).2 h')
   rw [Ideal.radical_eq_sInf, Ideal.mem_sInf] at hn'
-  push_neg at hn'
+  push Not at hn'
   obtain ⟨P, ⟨hgP, hP⟩, hxP⟩ := hn'
   have hR₂ : localizationAt R P ∈ spec R := ⟨P, hP, rfl⟩
   have hgP' : (⟨g, hg⟩ : R) ∈ P := hgP (Ideal.subset_span rfl)
@@ -85,6 +89,7 @@ theorem mem_radicalIn_singleton_of_forall_mem_spec {R : Subalgebra k K} {x g : K
     exact ((Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnitFace.isUnitIn_localizationAt_iff hP (⟨g, hg⟩ : R)).1 hu) hgP'
   exact (h _ hR₂ hgN).2 ((Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnitFace.isUnitIn_localizationAt_iff hP (⟨x, hx⟩ : R)).2 hxP)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_mono {B R : Subalgebra k K} (h : B ≤ R) {X Y : Set K} (hXY : X ⊆ Y) :
     spanIn B X ⊆ spanIn R Y := by
   intro x hx
@@ -99,9 +104,11 @@ theorem spanIn_mono {B R : Subalgebra k K} (h : B ≤ R) {X Y : Set K} (hXY : X 
     have e : (a • z : K) = ((⟨a.1, h a.2⟩ : R) • z) := rfl
     rw [e]; exact Submodule.smul_mem _ _ hz
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn (R : Subalgebra k K) (X : Set K) : spanIn R (spanIn R X) = spanIn R X := by
   unfold spanIn; rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_radicalIn_singleton {R : Subalgebra k K} {X : Set K} {g : K} (hX : X ⊆ radicalIn R {g}) :
     spanIn R X ⊆ radicalIn R {g} := by
   intro x hx
@@ -114,14 +121,16 @@ theorem spanIn_subset_radicalIn_singleton {R : Subalgebra k K} {X : Set K} {g : 
   | smul a z _ hz =>
     rw [Subalgebra.smul_def]; exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CubeExtension.mul_mem_radicalIn a.2 hz
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_of_pow_mem {R : Subalgebra k K} {I : Set K} {f : K} (hf : f ∈ R) {n : ℕ}
     (hn : f ^ n ∈ radicalIn R I) : f ∈ radicalIn R I := by
   obtain ⟨-, m, hm⟩ := hn
   exact ⟨hf, n * m, by rw [pow_mul]; exact hm⟩
 
+omit [FaithfulSMul k K] in
 theorem allDivisorsIdeal_mono {m : ℕ} {D : Fin m → Set (Subalgebra k K)} {R R' : Subalgebra k K} (h : R ≤ R') :
     Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal D R ⊆ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal D R' :=
-  fun f hf => ⟨h hf.1, fun O hO hRO => hf.2 O hO (h.trans hRO)⟩
+  fun _ hf => ⟨h hf.1, fun O hO hRO => hf.2 O hO (h.trans hRO)⟩
 
 end
 

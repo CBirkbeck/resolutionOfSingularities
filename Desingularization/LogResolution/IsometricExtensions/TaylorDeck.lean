@@ -37,14 +37,18 @@ variable {p : ℕ} [Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [IsUltr
 noncomputable def taylorDeck (δ : Fin j → G.O) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E :=
   fun m => G.taylor (G.ψ (δ m)) - C (G.ψ (G.u m))
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [PerfectRing P p] in
 lemma taylor_hasBoundedCoeffs (x : G.E) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (G.taylor x) := ⟨‖x‖, G.norm_coeff_taylor_le x⟩
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [PerfectRing P p] in
 lemma supNorm_taylor_le (x : G.E) : Desingularization.NonarchimedeanAnalysis.supNorm (G.taylor x) ≤ ‖x‖ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg x) (G.norm_coeff_taylor_le x)
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [PerfectRing P p] in
 lemma norm_embedding_sub_embedding_coordinate (δ : Fin j → G.O) (m : Fin j) :
     ‖G.ψ (δ m) - G.ψ (G.u m)‖ = Desingularization.NonarchimedeanAnalysis.supNorm ((δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - X m) := by
   rw [← map_sub, G.iso, ← G.u_eq m]; rfl
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [PerfectRing P p] in
 lemma isAdmissibleSubst_taylorDeck (δ : Fin j → G.O) {ρ : ℝ} (hρ1 : ρ ≤ 1) (hδ : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
     (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.supNorm ((δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - X m) ≤ ρ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (taylorDeck G δ) := fun m => by
   have hc : ‖constantCoeff (taylorDeck G δ m)‖ ≤ ρ := by
@@ -52,7 +56,7 @@ lemma isAdmissibleSubst_taylorDeck (δ : Fin j → G.O) {ρ : ℝ} (hρ1 : ρ �
   refine ⟨fun I => ?_, hc⟩
   by_cases hI : I = 0
   · subst hI; rw [coeff_zero_eq_constantCoeff_apply]; exact hc.trans hρ1
-  · rw [taylorDeck, map_sub, coeff_C, if_neg hI, sub_zero]
+  · rw [taylorDeck, map_sub, coeff_C, ite_eq_right hI, sub_zero]
     exact (G.norm_coeff_taylor_le _ I).trans (by rw [G.iso]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one (hδ m))
 
 noncomputable def substTaylorRingHom (T : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) {ρ : ℝ} (hT : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ T) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) :
@@ -76,6 +80,7 @@ noncomputable def substBoundedRingHom (δ : Fin j → G.O) {ρ : ℝ} (hA : Desi
   map_add' f g := Subtype.ext (show Desingularization.NonarchimedeanAnalysis.Polydisc.comp _ ((f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) + (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp _ (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) + Desingularization.NonarchimedeanAnalysis.Polydisc.comp _ (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     from Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hA hρ0 hρ1 ((G.O_eq _).1 f.2) ((G.O_eq _).1 g.2))
 
+omit [Fact (Nat.Prime p)] [CharP P p] [PerfectRing P p] in
 lemma substBoundedRingHom_coordinate (δ : Fin j → G.O) {ρ : ℝ} (hA : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (fun m => (δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)))
     (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (m : Fin j) : substBoundedRingHom G δ hA hρ0 hρ1 (G.u m) = δ m :=
   Subtype.ext (by

@@ -15,19 +15,24 @@ namespace IsUltrametricSeminorm
 variable {ν : V → ℝ} (h : IsUltrametricSeminorm (P := P) ν)
 include h
 
+omit [IsUltrametricDist P] in
 lemma map_zero : ν 0 = 0 := by simpa using h.smul 0 0
 
+omit [IsUltrametricDist P] in
 lemma map_neg (x : V) : ν (-x) = ν x := by
   have := h.smul (-1) x; simpa using this
 
+omit [IsUltrametricDist P] in
 lemma nonneg (x : V) : 0 ≤ ν x := by
   have h1 := h.add x (-x)
   rw [add_neg_cancel, h.map_zero, h.map_neg] at h1
   simpa using h1
 
+omit [IsUltrametricDist P] in
 lemma map_sub_comm (x y : V) : ν (x - y) = ν (y - x) := by
   rw [← neg_sub, h.map_neg]
 
+omit [IsUltrametricDist P] in
 lemma map_sub_le_max (x y z : V) : ν (x - z) ≤ max (ν (x - y)) (ν (y - z)) := by
   have := h.add (x - y) (y - z); rwa [sub_add_sub_cancel] at this
 
@@ -37,6 +42,7 @@ def IsSphericallyCompleteOn (ν : V → ℝ) (S : Set V) : Prop :=
   ∀ T : Set (V × ℝ), T.Nonempty → (∀ a ∈ T, a.1 ∈ S) →
     (∀ a ∈ T, ∀ b ∈ T, ν (a.1 - b.1) ≤ max a.2 b.2) → ∃ x ∈ S, ∀ a ∈ T, ν (x - a.1) ≤ a.2
 
+omit [IsUltrametricDist P] in
 theorem exists_mem_forall_le_of_isSphericallyCompleteOn {ν : V → ℝ} (h : IsUltrametricSeminorm (P := P) ν) (W : Submodule P V) (hW : IsSphericallyCompleteOn ν (W : Set V))
     (x : V) : ∃ s₀ ∈ W, ∀ s ∈ W, ν (x - s₀) ≤ ν (x - s) := by
   obtain ⟨s₀, hs₀, hT⟩ := hW ((fun s => (s, ν (x - s))) '' (W : Set V))
@@ -50,6 +56,7 @@ theorem exists_mem_forall_le_of_isSphericallyCompleteOn {ν : V → ℝ} (h : Is
   calc ν (x - s₀) ≤ max (ν (x - s)) (ν (s - s₀)) := h.map_sub_le_max _ _ _
     _ ≤ ν (x - s) := max_le le_rfl (by rw [h.map_sub_comm]; exact h1)
 
+omit [IsUltrametricDist P] in
 lemma apply_add_smul_eq_max_of_forall_le {ν : V → ℝ} (h : IsUltrametricSeminorm (P := P) ν) (W : Submodule P V) (f : V)
     (hmin : ∀ s ∈ W, ν f ≤ ν (f - s)) (w : V) (hw : w ∈ W) (a : P) :
     ν (w + a • f) = max (ν w) (‖a‖ * ν f) := by
@@ -67,6 +74,7 @@ lemma apply_add_smul_eq_max_of_forall_le {ν : V → ℝ} (h : IsUltrametricSemi
     rw [add_neg_cancel_right, h.map_neg, h.smul] at this
     exact this.trans (max_le le_rfl h1)
 
+omit [IsUltrametricDist P] in
 lemma isSphericallyCompleteOn_norm_univ (hP : Desingularization.AbsorbingWords.SphericallyComplete P) : IsSphericallyCompleteOn (fun x : P => ‖x‖) (Set.univ : Set P) := by
   intro T hT _ hpair
   obtain ⟨x, hx⟩ := hP T hT (by
@@ -84,6 +92,7 @@ lemma isSphericallyCompleteOn_norm_univ (hP : Desingularization.AbsorbingWords.S
   have := Set.mem_iInter₂.1 hx a ha
   simpa [Metric.mem_closedBall, dist_eq_norm] using this
 
+omit [IsUltrametricDist P] in
 lemma mem_span_range_iff_exists_add_smul_last {d : ℕ} (e : Fin (d + 1) → V) (y : V) :
     y ∈ Submodule.span P (Set.range e) ↔
       ∃ w ∈ Submodule.span P (Set.range (fun i : Fin d => e i.castSucc)), ∃ a : P,
@@ -96,6 +105,7 @@ lemma mem_span_range_iff_exists_add_smul_last {d : ℕ} (e : Fin (d + 1) → V) 
     refine ⟨Fin.snoc c a, ?_⟩
     rw [Fin.sum_univ_castSucc]; simp
 
+omit [IsUltrametricDist P] in
 theorem isSphericallyCompleteOn_span (hP : Desingularization.AbsorbingWords.SphericallyComplete P) {ν : V → ℝ} (h : IsUltrametricSeminorm (P := P) ν) :
     ∀ (d : ℕ) (e : Fin d → V), IsSphericallyCompleteOn ν (Submodule.span P (Set.range e) : Set V) := by
   intro d
@@ -163,6 +173,7 @@ theorem isSphericallyCompleteOn_span (hP : Desingularization.AbsorbingWords.Sphe
     rw [this, apply_add_smul_eq_max_of_forall_le h W f hmin' _ (W.sub_mem hw' (hwf _ (hS a ha)))]
     exact max_le (hw'T _ ⟨a, ha, rfl⟩) (hl a ha)
 
+omit [IsUltrametricDist P] in
 theorem exists_orthogonal_spanning_family (hP : Desingularization.AbsorbingWords.SphericallyComplete P) {ν : V → ℝ} (h : IsUltrametricSeminorm (P := P) ν) :
     ∀ (d : ℕ) (e : Fin d → V), ∃ f : Fin d → V,
       Submodule.span P (Set.range f) = Submodule.span P (Set.range e) ∧

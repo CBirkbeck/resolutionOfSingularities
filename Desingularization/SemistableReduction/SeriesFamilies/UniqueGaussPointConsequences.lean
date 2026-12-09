@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem GaussCenters.gaussFormula_and_isGenericTranslate_on_normalizedBlowup (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hA : CoeffSpanProperties k) (hG : GaussNormProperties k) (hC : PresentationChainWordProperties k) (hP : SeminormPointProperties k) (hM : NormalizedBlowupModelProperties k)
     (hN : NormalizedBlowupChartDescription k) :
     ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {V : Desingularization.LogRegularModels.Model k K} {W : Desingularization.LogRegularModels.Model k K} (c : PresentationChain F V), F.IsNormalizedBlowupModel W → Desingularization.LogRegularModels.IsOpenSubspace V W → F.G.IsCoveredByInvariantCharts V → ∀ w ∈ F.tube V, ∀ η, c.IsGaussPoint w η → ∀ J, IsStable c V J → Desingularization.LogRegularModels.IsCosupportedIn V J (Desingularization.LogRegularModels.pullback F.X F.π) →
@@ -15,6 +16,7 @@ theorem GaussCenters.gaussFormula_and_isGenericTranslate_on_normalizedBlowup (hB
   intro K _ _ j F V W c hW ho hI w hw η hg J hJ _ z hz ξ hξ hwz hηξ l hl
   exact GaussCenters.gaussFormula_and_isGenericTranslate_of_mem_normalizedBlowup hB hV hA hG hC hP hM hN c hW ho hI hw hg hJ hz hξ hwz hηξ hl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem GaussCenters.forall_gaussCenter_mem_spec_and_descends (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hA : CoeffSpanProperties k) (hG : GaussNormProperties k) (hC : PresentationChainWordProperties k) (hP : SeminormPointProperties k)
     (hM : NormalizedBlowupModelProperties k) (hId : CoherentIdealProperties k) (hIc : IntegralClosureProperties k) (hKp : CoeffPreservationProperties k) (hKr : KrullProperty k) (hS : StableIdealSheafProperties k)
     (hGD : GoodDescendsFromGenericTranslate k) :
@@ -26,6 +28,7 @@ theorem GaussCenters.forall_gaussCenter_mem_spec_and_descends (hB : SubalgebraSp
   intro K _ _ j F V W c hW ho hI w _ η hg z hz ξ hξ hwz hηξ
   exact GaussCenters.gaussCenter_mem_spec_and_descends hB hV hA hG hC hP hM hId hIc hKp hKr hS hGD c hW ho hI hg hz hξ hwz hηξ
 
+omit [Desingularization.PerfectBaseField k] in
 theorem GaussCenters.isGaussPoint_iff_of_samePresentations (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hA : CoeffSpanProperties k) (hG : GaussNormProperties k) (hC : PresentationChainWordProperties k) (hP : SeminormPointProperties k)
     (hM : NormalizedBlowupModelProperties k) (hId : CoherentIdealProperties k) (hT : HasTorusPresentations k) (hGaussPointUnique : BallPresentations.GaussPointUnique k) :
     ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {V : Desingularization.LogRegularModels.Model k K} {W : Desingularization.LogRegularModels.Model k K} {F' : Desingularization.LogRegularModels.TorusInvariantPair k K j} {V' : Desingularization.LogRegularModels.Model k K} (c : PresentationChain F V) (c' : PresentationChain F' V'), F.IsNormalizedBlowupModel W →

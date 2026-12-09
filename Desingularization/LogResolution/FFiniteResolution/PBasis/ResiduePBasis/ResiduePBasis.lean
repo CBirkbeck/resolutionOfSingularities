@@ -66,7 +66,7 @@ theorem ne_zero_of_isPIndependent {R : Type*} [CommRing R] [Nontrivial R] {ι : 
     simp [I0, h0, hp.out.ne_one]
   have := ht (fun I => if I = I0 then 1 else 0) (by
     simp only [ite_pow, one_pow, zero_pow hp.out.ne_zero, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true, hm]) I0
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true, hm]) I0
   simp at this
 
 section
@@ -77,6 +77,7 @@ theorem residue_eq_zero_iff (a : v.valuationSubring) :
   rw [IsLocalRing.residue_eq_zero_iff, ValuationSubring.valuation_lt_one_iff,
     ← (Valuation.isEquiv_valuation_valuationSubring v).lt_one_iff_lt_one]
 
+omit hp in
 theorem coe_sum_pMonomial_mul_pow {ι : Type} [Fintype ι] [DecidableEq ι] (U : ι → v.valuationSubring)
     (A : (ι → Fin p) → v.valuationSubring) :
     ((∑ I, pMonomial p U I * A I ^ p : v.valuationSubring) : K) =
@@ -85,6 +86,7 @@ theorem coe_sum_pMonomial_mul_pow {ι : Type} [Fintype ι] [DecidableEq ι] (U :
   simp only [map_mul, map_pow, map_pMonomial] at this
   exact this
 
+omit hp in
 theorem valuation_lt_one_of_sum_pMonomial_lt_one {ι : Type} [Fintype ι] [DecidableEq ι] (U : ι → v.valuationSubring)
     (h : IsPIndependent p (fun i => residue v.valuationSubring (U i))) :
     ∀ a : (ι → Fin p) → K, (∀ I, v (a I) ≤ 1) →
@@ -98,6 +100,7 @@ theorem valuation_lt_one_of_sum_pMonomial_lt_one {ι : Type} [Fintype ι] [Decid
   have := h (fun I => residue _ (A I)) h0 I
   rwa [residue_eq_zero_iff] at this
 
+omit hp in
 theorem exists_valuation_sub_sum_pMonomial_lt_one_of_span {ι : Type} [Fintype ι] [DecidableEq ι] (U : ι → v.valuationSubring)
     (h : ∀ f : ResidueField v.valuationSubring, ∃ c : (ι → Fin p) → ResidueField v.valuationSubring,
       f = ∑ I, pMonomial p (fun i => residue v.valuationSubring (U i)) I * c I ^ p) :
@@ -147,7 +150,7 @@ theorem residueField_card_le_finrank (hf : Module.Finite (frobeniusFieldRange p 
 theorem exists_isResiduePBasis (hf : Module.Finite (frobeniusFieldRange p K) K) :
     ∃ (a : ℕ) (U : Fin a → v.valuationSubring), IsPBasis p (fun i => residue v.valuationSubring (U i)) ∧
       Desingularization.LogResolution.FFiniteRings.GroundFieldChange.IsResiduePBasis p v (fun i => (U i : K)) := by
-  haveI := charP_residueField p v
+  have := charP_residueField p v
   obtain ⟨a, t, ht⟩ := exists_isPBasis_of_card_le p _ (residueField_card_le_finrank p v hf)
   choose U hU using fun i => residue_surjective (R := v.valuationSubring) (t i)
   have htU : (fun i => residue v.valuationSubring (U i)) = t := funext hU

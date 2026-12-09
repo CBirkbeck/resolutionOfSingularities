@@ -8,6 +8,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {p : ℕ} [hp : Fact p.Prime] [CharP P p] {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a₀ : Fin j}
 
+omit [CompleteSpace P] in
 lemma coe_fallingBinomial_eq_prod (S : Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure.DividedDifferenceData (BoundedSeries j P) p) (h : BoundedSeries j P) (hπS : ((S.π : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (constantCoeff (τ a₀)))
     {m : ℕ} (hm : m < p) :
     ((S.fallingBinomial h m : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = (∏ k ∈ Finset.range m, ((h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - C ((k : P) * constantCoeff (τ a₀)))) *
@@ -30,6 +31,7 @@ lemma coe_fallingBinomial_eq_prod (S : Desingularization.NonarchimedeanAnalysis.
   show (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - ((k : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * ((S.π : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = _
   rw [hπS, show ((k : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (k : P) from by rw [map_natCast]; rfl, ← map_mul]
 
+omit [CharP P p] hp in
 lemma IsPeriodicContraction.coe_π (H : IsPeriodicContraction p τ a₀) : ((H.ordP.π : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (constantCoeff (τ a₀)) := by
   show ((algebraMap P (BoundedSeries j P) (constantCoeff (τ a₀)) : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = _
   rw [Subalgebra.coe_algebraMap, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
@@ -44,9 +46,10 @@ lemma IsPeriodicContraction.hasIntegralCoeffs_fallingBinomial (H : IsPeriodicCon
     rw [map_neg, norm_neg]
     refine Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.hasIntegralCoeffs_C ?_ I
     rw [norm_mul]
-    exact mul_le_one₀ (norm_natCast_le_one k) (norm_nonneg _) H.lt.le
+    exact (mul_le_of_le_one_left (norm_nonneg _) (norm_natCast_le_one k)).trans H.lt.le
   · rw [norm_inv, Desingularization.NonarchimedeanAnalysis.DividedDifferenceEstimates.norm_natCast_eq_one (Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure.DividedDifferenceData.isUnit_factorial_of_lt (A := P) (p := p) hm).ne_zero, inv_one]
 
+omit [CharP P p] hp in
 lemma IsPeriodicContraction.hasIntegralCoeffs_divDiff_iterate (H : IsPeriodicContraction p τ a₀) (k : ℕ) (f : BoundedSeries j P) (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs ((H.ordP.D^[k] f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   induction k generalizing f with
@@ -72,13 +75,13 @@ lemma IsPeriodicContraction.hasIntegralCoeffs_components_of_eq_sum (H : IsPeriod
         refine Finset.sum_congr rfl (fun i hi => ?_)
         rw [H.ordP.iterate_divDiff_mul_fallingBinomial hDh (hz i) m (Finset.mem_range.1 hi)]
         by_cases hlt : m < i
-        · rw [if_pos hlt.le, if_pos hlt, if_neg (by omega), add_zero]
+        · rw [ite_eq_left hlt.le, ite_eq_left hlt, ite_eq_right (by omega), add_zero]
         · by_cases heq : i = m
-          · subst heq; rw [if_pos le_rfl, if_neg (lt_irrefl _), if_pos rfl, zero_add, Nat.sub_self,
+          · subst heq; rw [ite_eq_left le_rfl, ite_eq_right (lt_irrefl _), ite_eq_left rfl, zero_add, Nat.sub_self,
               H.ordP.fallingBinomial_zero, mul_one]
-          · rw [if_neg (by omega), if_neg hlt, if_neg heq, add_zero]
+          · rw [ite_eq_right (by omega), ite_eq_right hlt, ite_eq_right heq, add_zero]
       rw [Finset.sum_add_distrib, Finset.sum_ite_eq' (Finset.range p) m (fun _ => z m),
-        if_pos (Finset.mem_range.2 h2)] at e1
+        ite_eq_left (Finset.mem_range.2 h2)] at e1
       have e2 : z m = H.ordP.D^[m] x - ∑ i ∈ Finset.range p, (if m < i then z i * H.ordP.fallingBinomial h (i - m) else 0) := by
         rw [e1]; ring
       rw [e2]
@@ -171,13 +174,13 @@ lemma IsPeriodicContraction.norm_coeff_single_component_zero_sub_le (H : IsPerio
   have hsum : coeff e (z 0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - (coeff e (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) -
       constantCoeff (z 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * (if c = a₀ then 1 else 0)) = ∑ i ∈ Finset.range p, s i := by
     simp only [s, Finset.sum_add_distrib, Finset.sum_ite_eq' (Finset.range p) 1,
-      if_pos (Finset.mem_range.2 (show 1 < p by omega))]
+      ite_eq_left (Finset.mem_range.2 (show 1 < p by omega))]
     have : ∑ i ∈ Finset.range p, (if i = 0 then (0 : P) else -t i) = -(∑ i ∈ Finset.range p, t i) + t 0 := by
       rw [← Finset.sum_neg_distrib]
       have hpt : ∀ i ∈ Finset.range p, (if i = 0 then (0 : P) else -t i) = -t i + (if i = 0 then t 0 else 0) :=
         fun i _ => by split_ifs with h <;> simp [h]
       rw [Finset.sum_congr rfl hpt, Finset.sum_add_distrib, Finset.sum_ite_eq' (Finset.range p) 0,
-        if_pos (Finset.mem_range.2 (by omega))]
+        ite_eq_left (Finset.mem_range.2 (by omega))]
     rw [this, hx, ht0]; ring
   rw [hsum]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) (fun i hi => ?_)
@@ -187,14 +190,14 @@ lemma IsPeriodicContraction.norm_coeff_single_component_zero_sub_le (H : IsPerio
   · subst h0i; simp
   by_cases h1i : i = 1
   · subst h1i
-    rw [if_neg (by omega), if_pos rfl, hti 1 le_rfl (by omega), (H.coeff_single_fallingBinomial_le hh h0 le_rfl (by omega) c).2.1 rfl]
+    rw [ite_eq_right (by omega), ite_eq_left rfl, hti 1 le_rfl (by omega), (H.coeff_single_fallingBinomial_le hh h0 le_rfl (by omega) c).2.1 rfl]
     rw [show -(constantCoeff (z 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * coeff e (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) +
       constantCoeff (z 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * (if c = a₀ then 1 else 0) =
       -(constantCoeff (z 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * (coeff e (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - (if c = a₀ then 1 else 0))) by ring,
       norm_neg, norm_mul]
     exact (mul_le_of_le_one_left (norm_nonneg _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_constantCoeff_le_one_of_hasIntegralCoeffs (hzi 1 (by omega)))).trans
       (hlin c)
-  · rw [if_neg h0i, if_neg h1i, add_zero, norm_neg, hti i (by omega) hip, norm_mul]
+  · rw [ite_eq_right h0i, ite_eq_right h1i, add_zero, norm_neg, hti i (by omega) hip, norm_mul]
     exact (mul_le_of_le_one_left (norm_nonneg _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_constantCoeff_le_one_of_hasIntegralCoeffs (hzi i hip))).trans
       ((H.coeff_single_fallingBinomial_le hh h0 (by omega) hip c).2.2 (by omega))
 

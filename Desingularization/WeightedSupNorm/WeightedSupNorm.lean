@@ -10,26 +10,33 @@ variable {n : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E] {r : ℝ}
 noncomputable def weightedSupNorm (r : ℝ) (f : MvPowerSeries (Fin n) E) : ℝ :=
   ⨆ I : Fin n →₀ ℕ, ‖coeff I f‖ * r ^ I.degree
 
+omit [IsUltrametricDist E] in
 lemma norm_coeff_mul_pow_le_supNorm {f : MvPowerSeries (Fin n) E} (hf : HasBoundedCoeffs f) (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
     (I : Fin n →₀ ℕ) : ‖coeff I f‖ * r ^ I.degree ≤ supNorm f :=
   (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ hr0 hr1)).trans (norm_coeff_le_supNorm hf I)
 
+omit [IsUltrametricDist E] in
 lemma bddAbove_range_norm_coeff_mul_pow {f : MvPowerSeries (Fin n) E} (hf : HasBoundedCoeffs f) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
     BddAbove (Set.range fun I : Fin n →₀ ℕ => ‖coeff I f‖ * r ^ I.degree) :=
   ⟨supNorm f, by rintro _ ⟨I, rfl⟩; exact norm_coeff_mul_pow_le_supNorm hf hr0 hr1 I⟩
 
+omit [IsUltrametricDist E] in
 lemma le_weightedSupNorm {f : MvPowerSeries (Fin n) E} (hf : HasBoundedCoeffs f) (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
     (I : Fin n →₀ ℕ) : ‖coeff I f‖ * r ^ I.degree ≤ weightedSupNorm r f :=
   le_ciSup (bddAbove_range_norm_coeff_mul_pow hf hr0 hr1) I
 
+omit [IsUltrametricDist E] in
 lemma weightedSupNorm_le {f : MvPowerSeries (Fin n) E} {C : ℝ} (h : ∀ I : Fin n →₀ ℕ, ‖coeff I f‖ * r ^ I.degree ≤ C) :
     weightedSupNorm r f ≤ C := ciSup_le h
 
+omit [IsUltrametricDist E] in
 lemma weightedSupNorm_nonneg (hr0 : 0 ≤ r) (f : MvPowerSeries (Fin n) E) : 0 ≤ weightedSupNorm r f :=
   Real.iSup_nonneg fun _ => mul_nonneg (norm_nonneg _) (pow_nonneg hr0 _)
 
+omit [IsUltrametricDist E] in
 lemma weightedSupNorm_zero : weightedSupNorm r (0 : MvPowerSeries (Fin n) E) = 0 := by simp [weightedSupNorm]
 
+omit [IsUltrametricDist E] in
 lemma weightedSupNorm_eq_zero {f : MvPowerSeries (Fin n) E} (hf : HasBoundedCoeffs f) (hr0 : 0 < r) (hr1 : r ≤ 1) :
     weightedSupNorm r f = 0 ↔ f = 0 := by
   constructor
@@ -70,9 +77,11 @@ lemma weightedSupNorm_mul_le {f g : MvPowerSeries (Fin n) E} (hf : HasBoundedCoe
     _ ≤ weightedSupNorm r f * weightedSupNorm r g := mul_le_mul (le_weightedSupNorm hf hr0.le hr1 _) (le_weightedSupNorm hg hr0.le hr1 _)
         (mul_nonneg (norm_nonneg _) (pow_nonneg hr0.le _)) (weightedSupNorm_nonneg hr0.le f)
 
+omit [IsUltrametricDist E] in
 lemma weightedSupNorm_one_eq_supNorm (f : MvPowerSeries (Fin n) E) : weightedSupNorm 1 f = supNorm f := by
   simp [weightedSupNorm, supNorm]
 
+omit [IsUltrametricDist E] in
 lemma weightedSupNorm_eq_weightedCoeffNorm {f : MvPowerSeries (Fin n) E} (hf : HasBoundedCoeffs f) (hr0 : 0 < r) (hr1 : r ≤ 1) {I : Fin n →₀ ℕ}
     (hI : ∀ J, weightedCoeffNorm r f J ≤ weightedCoeffNorm r f I) : weightedSupNorm r f = weightedCoeffNorm r f I :=
   le_antisymm (weightedSupNorm_le hI) (le_weightedSupNorm hf hr0.le hr1 I)

@@ -20,7 +20,7 @@ lemma div_mem_of_mem_spanIn_singleton {R : Subalgebra k K} {t f : K} (hf : f ≠
   rwa [mul_div_cancel_right₀ r hf]
 
 lemma exists_mem_generates_near (hB : SubalgebraSpectrumProperties k) {C₀ R₀ : Subalgebra k K} (hR₀ : R₀ ∈ Desingularization.LogRegularModels.spec C₀) {J : Desingularization.LogRegularModels.IdealSheaf k K} {Sa : Set K}
-    (hSa : Sa ⊆ C₀) (hgen : ∀ R ∈ Desingularization.LogRegularModels.spec C₀, J R = Desingularization.LogRegularModels.spanIn R Sa) {f' : K} (hf' : f' ≠ 0)
+    (_ : Sa ⊆ C₀) (hgen : ∀ R ∈ Desingularization.LogRegularModels.spec C₀, J R = Desingularization.LogRegularModels.spanIn R Sa) {f' : K} (hf' : f' ≠ 0)
     (hp : J R₀ = Desingularization.LogRegularModels.spanIn R₀ {f'}) :
     ∃ f ∈ Sa, f ≠ 0 ∧ (∀ t ∈ Sa, t / f ∈ R₀) ∧
       ∀ C : Subalgebra k K, C₀ ≤ C → (∀ t ∈ Sa, t / f ∈ C) → ∀ R ∈ Desingularization.LogRegularModels.spec C, R ∈ Desingularization.LogRegularModels.spec C₀ → J R = Desingularization.LogRegularModels.spanIn R {f} := by
@@ -37,6 +37,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 lemma exists_chart_isGeneratedOn_singletons (hB : SubalgebraSpectrumProperties k) (hI : CoherentIdealProperties k) (hV : NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) {A : LocalizedFrame k} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (ha : Desingularization.LogRegularModels.IsCoherentIdeal A.space a) (hb : Desingularization.LogRegularModels.IsCoherentIdeal A.space b) (hs : Desingularization.LogRegularModels.IsCoherentIdeal A.space (wallQuotientIdeal A N M a b))
     (hU : Desingularization.LogRegularModels.IsOpenSubspace (wallQuotientOpen A N M a b) (Desingularization.LogRegularModels.normalizedBlowup A.space (wallQuotientIdeal A N M a b))) {R₀ : Subalgebra k A.K} (hR₀ : R₀ ∈ wallQuotientOpen A N M a b) :

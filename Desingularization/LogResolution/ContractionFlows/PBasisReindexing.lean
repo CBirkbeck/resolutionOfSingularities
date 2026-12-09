@@ -62,7 +62,7 @@ theorem isPBasis_of_isRelativePBasis_bot {k M : Type u} [Field k] [Field M] [Alg
     have hm : tb m ∈ (⊥ : IntermediateField k M) := by
       rw [hB]; exact IntermediateField.subset_adjoin _ _ ⟨m, rfl⟩
     obtain ⟨c, hc⟩ := IntermediateField.mem_bot.1 hm
-    haveI : PerfectRing k (ringExpChar k) := PerfectField.toPerfectRing (ringExpChar k)
+    have : PerfectRing k (ringExpChar k) := PerfectField.toPerfectRing (ringExpChar k)
     obtain ⟨d, hd⟩ := surjective_frobenius k (ringExpChar k) c
     refine ⟨algebraMap k M d, ?_⟩
     rw [← hc, ← hd, frobenius_def, map_pow, hqk]
@@ -89,7 +89,7 @@ theorem isPBasis_of_isRelativePBasis_bot {k M : Type u} [Field k] [Field M] [Alg
       refine hu _ ?_
       beta_reduce
       rw [Fintype.sum_eq_single I0 (fun I hI => by simp [hI, hq0])]
-      simp only [if_true, one_pow, mul_one]
+      simp only [ite_true, one_pow, mul_one]
       rw [Fintype.prod_eq_single (Sum.inl m0) (fun i hi => by simp [I0, Iz, Function.update_of_ne hi])]
       simp [I0]
     have h2 : (fun I => if I = Iz then c else 0) = a := by

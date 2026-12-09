@@ -119,7 +119,7 @@ theorem isSimpleNormalCrossingsComplementAt_sigmaDesc {X : Scheme.{u}} {m : ℕ}
   intro i y
   refine isSimpleNormalCrossingsComplementAt_of_isOpenImmersion (Sigma.ι W i) _ _ (fun x => ?_) y (hsnc i y)
   have hc : Sigma.ι W i ≫ (Sigma.desc fun i => π i ≫ (q i).subschemeι) = π i ≫ (q i).subschemeι :=
-    Sigma.ι_desc _ _
+    Sigma.ι_comp_desc _ _
   change (q i).subschemeι.base ((π i).base x) ∈ U ↔
     (Sigma.desc fun i => π i ≫ (q i).subschemeι).base ((Sigma.ι W i).base x) ∈ U
   rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hc]

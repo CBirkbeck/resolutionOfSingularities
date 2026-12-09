@@ -9,11 +9,13 @@ variable {k : Type u} [Field k] {j : ℕ} {P : Type u} [NormedField P] [IsUltram
   [Algebra k P] [CompleteSpace P] {p : ℕ} [Fact p.Prime]
 open Desingularization.SemistableReduction.UniversalPolydiscs.SubstitutionGroup
 
+omit [Fact (Nat.Prime p)] in
 lemma isBdd_of_mem_pullbackImageSubring {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hQ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsQuotientPolydisc p W) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {g : P ≃+* P}
     {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : ConjugatesToSelf β g τ) {y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hy : y ∈ pullbackImageSubring g τ W) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs y := by
   obtain ⟨f, hf, rfl⟩ := (mem_pullbackImageSubring (isIntegralOpenDiscTuple_of_isAut h.aut) (isIntegralOpenDiscTuple_of_isQuot hQ)).1 hy
   exact isBdd_pullbackSeries h.iso (isIntegralOpenDiscTuple_of_isAut h.aut) (isBounded_comp (isIntegralOpenDiscTuple_of_isQuot hQ) hf)
 
+omit [Fact (Nat.Prime p)] in
 lemma mem_compImageSubring_levelCoords_zero (T : ArtinSchreierTower j P) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : f ∈ compImageSubring (T.levelCoords p 0) := by
   have hv := T.aut 0
   obtain ⟨u, hu, h1, -⟩ := ArtinSchreierTower.exists_inverse_of_isAutFixingOrigin hv

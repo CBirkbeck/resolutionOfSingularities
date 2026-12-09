@@ -31,7 +31,7 @@ theorem exists_eq_div_adjoinVars_of_spansFractionField (A₀ : Subalgebra k K) (
 
 theorem isIntegrallyClosed_adjoinVars (A₀ : Subalgebra k K) [IsIntegrallyClosed A₀] (i : K →ₐ[k] K') {ι : Type} [Fintype ι]
     (v : ι → K') (hv : AlgebraicIndependent i.fieldRange v) : IsIntegrallyClosed (adjoinVars A₀ i v) := by
-  haveI := isIntegrallyClosed_mvPolynomial A₀ ι
+  have := isIntegrallyClosed_mvPolynomial A₀ ι
   let f : MvPolynomial ι A₀ →+* adjoinVars A₀ i v :=
     (evalVars A₀ i v).codRestrict (adjoinVars A₀ i v) (fun p => (mem_adjoinVars_iff_exists_evalVars A₀ i v _).2 ⟨p, rfl⟩)
   have hbij : Function.Bijective f := by
@@ -47,7 +47,7 @@ theorem isIntegrallyClosed_adjoinVars (A₀ : Subalgebra k K) [IsIntegrallyClose
 
 theorem isNormal_of_isIntegrallyClosed (A : Subalgebra k K') [IsIntegrallyClosed A]
     (hfrac : ∀ z : K', ∃ a ∈ A, ∃ b ∈ A, b ≠ 0 ∧ z = a / b) : IsNormal A := by
-  haveI : IsFractionRing A K' := IsFractionRing.of_field A K' fun z => by
+  have : IsFractionRing A K' := IsFractionRing.of_field A K' fun z => by
     obtain ⟨a, ha, b, hb, -, hz⟩ := hfrac z
     exact ⟨⟨a, ha⟩, ⟨b, hb⟩, hz⟩
   intro x hx
@@ -57,13 +57,13 @@ theorem isNormal_of_isIntegrallyClosed (A : Subalgebra k K') [IsIntegrallyClosed
 theorem isIntegrallyClosed_away (hB : SubalgebraSpectrumProperties k) (D : Subalgebra k K') [IsIntegrallyClosed D] {m : K'} (hm : m ∈ D) (hm0 : m ≠ 0) :
     IsIntegrallyClosed (away D m) := by
   have hle : D ≤ away D m := fun x hx => Algebra.subset_adjoin (Or.inl hx)
-  letI : Algebra D (away D m) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  let : Algebra D (away D m) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   let M : Submonoid D := Submonoid.powers ⟨m, hm⟩
   have hM : M ≤ nonZeroDivisors D := by
     rintro _ ⟨n, rfl⟩
     exact mem_nonZeroDivisors_of_ne_zero (pow_ne_zero _ (fun h => hm0 (congrArg Subtype.val h)))
   have hinv : m⁻¹ ∈ away D m := Algebra.subset_adjoin (Or.inr rfl)
-  haveI : IsLocalization M (away D m) := by
+  have : IsLocalization M (away D m) := by
     rw [isLocalization_iff]
     refine ⟨fun y => ?_, fun z => ?_, @fun x y hxy => ⟨1, ?_⟩⟩
     · obtain ⟨n, hn⟩ := y.2
@@ -88,15 +88,15 @@ theorem isLocalizationOf_adjoinVars_of_mem_spec_normalization {k K K' : Type u} 
     IsLocalizationOf (adjoinVars R i v) Z := by
   classical
   have hp := hB.pt hR
-  haveI : IsIntegrallyClosed R := hp.2.2.2.2.2.1
-  haveI := isIntegrallyClosed_adjoinVars R i v hV.1
+  have : IsIntegrallyClosed R := hp.2.2.2.2.2.1
+  have := isIntegrallyClosed_adjoinVars R i v hV.1
   have hfr := exists_eq_div_adjoinVars_of_spansFractionField R i v hp.2.2.1 hV.2
   set m : K' := ∏ a, v a with hmdef
   have hv0 : ∀ a, v a ≠ 0 := fun a => (hvZ a).2.1
   have hmA : m ∈ adjoinVars R i v := Subalgebra.prod_mem _ fun a _ => var_mem_adjoinVars R i v a
   have hm0 : m ≠ 0 := Finset.prod_ne_zero_iff.2 fun a _ => hv0 a
   have hAL : adjoinVars R i v ≤ away (adjoinVars R i v) m := fun x hx => Algebra.subset_adjoin (Or.inl hx)
-  haveI := isIntegrallyClosed_away hB (adjoinVars R i v) hmA hm0
+  have := isIntegrallyClosed_away hB (adjoinVars R i v) hmA hm0
   have hLn : IsNormal (away (adjoinVars R i v) m) := isNormal_of_isIntegrallyClosed _ fun z => by
     obtain ⟨a, ha, b, hb, hb0, hz⟩ := hfr z
     exact ⟨a, hAL ha, b, hAL hb, hb0, hz⟩

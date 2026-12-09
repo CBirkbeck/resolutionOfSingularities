@@ -51,10 +51,10 @@ lemma setYZero_X_inl (l : Fin m) : setYZero (X (Sum.inl l) : MvPowerSeries (Fin 
 
 lemma setYZero_X_inr (r : Fin M1) : setYZero (X (Sum.inr r) : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0 := by
   ext I
-  rw [coeff_setYZero, coeff_X, map_zero, if_neg]
+  rw [coeff_setYZero, coeff_X, map_zero, ite_eq_right]
   intro h
   have : (Finsupp.mapDomain Sum.inl I : Fin m ⊕ Fin M1 →₀ ℕ) (Sum.inr r) = 1 := by rw [h]; simp
-  rw [Finsupp.mapDomain_notin_range] at this
+  rw [Finsupp.mapDomain_of_notMem_range] at this
   · exact zero_ne_one this
   · rintro ⟨a, ha⟩; exact Sum.inl_ne_inr ha
 
@@ -155,7 +155,7 @@ lemma coeff_reindexSeries_mapDomain (e : Fin a ↪ Fin b) (c : MvPowerSeries (Fi
   classical
   have hex : ∃ I' : Fin a →₀ ℕ, Finsupp.mapDomain e I' = Finsupp.mapDomain e I := ⟨I, rfl⟩
   show (if h : ∃ I' : Fin a →₀ ℕ, Finsupp.mapDomain e I' = Finsupp.mapDomain e I then c h.choose else 0) = c I
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact congrArg c (mapDomain_embedding_injective e hex.choose_spec)
 
 lemma coeff_reindexSeries_of_not_mem_range (e : Fin a ↪ Fin b) (c : MvPowerSeries (Fin a) P) (J : Fin b →₀ ℕ)
@@ -163,7 +163,7 @@ lemma coeff_reindexSeries_of_not_mem_range (e : Fin a ↪ Fin b) (c : MvPowerSer
     coeff J (reindexSeries e c) = 0 := by
   classical
   show (if h : ∃ I : Fin a →₀ ℕ, Finsupp.mapDomain e I = J then c h.choose else 0) = 0
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨I, hI⟩; exact hJ ⟨I, hI⟩
 
 lemma evalTsum_reindexSeries (e : Fin a ↪ Fin b) (x' : Fin b → P) (c : MvPowerSeries (Fin a) P) :
@@ -189,9 +189,9 @@ lemma isRestricted_reindexSeries (e : Fin a ↪ Fin b) {c : MvPowerSeries (Fin a
   by_cases hr : J ∈ Set.range (fun I : Fin a →₀ ℕ => (Finsupp.mapDomain e I : Fin b →₀ ℕ))
   · obtain ⟨I, rfl⟩ := hr
     refine ⟨I, ?_, rfl⟩
-    simp only [Set.mem_setOf_eq] at hJ ⊢
+    simp only [Set.mem_ofPred_eq] at hJ ⊢
     rwa [coeff_reindexSeries_mapDomain] at hJ
-  · simp only [Set.mem_setOf_eq, coeff_reindexSeries_of_not_mem_range e c J hr, norm_zero] at hJ
+  · simp only [Set.mem_ofPred_eq, coeff_reindexSeries_of_not_mem_range e c J hr, norm_zero] at hJ
     exact absurd hJ (not_le.mpr hε)
 
 lemma coeff_reindexSeries_mem_and_norm_le (e : Fin a ↪ Fin b) {c : MvPowerSeries (Fin a) P} (S : Subfield P) (r : ℝ) (hr : 0 ≤ r)
@@ -216,7 +216,7 @@ lemma enlargedGenerators_sumMap {e : Fin F.M ↪ Fin F'.m} {e1 : Fin F.M1 ↪ Fi
   rw [enlargedGenerators, hψ]; rcases i with l | r <;> simp [evalGenerators]
 
 lemma det_frameMatrix_ne_zero (G : WoundFrames.FFiniteGroundFrame p T.K' T.an.kst) : G.M.det ≠ 0 := by
-  rw [Matrix.det_of_lowerTriangular G.M (fun i l h => G.tri i l h)]
+  rw [Matrix.det_of_isLowerTriangular G.M (fun i l h => G.tri i l h)]
   exact Finset.prod_ne_zero_iff.mpr fun a _ => (G.diag a).2
 
 lemma frameMatrix_mul_inv_apply (G : WoundFrames.FFiniteGroundFrame p T.K' T.an.kst) (a l' : Fin G.m) :
@@ -237,7 +237,7 @@ lemma eq_sum_frameMatrix_mul_enlargedGenerators (x' : Fin F'.m → P) (hx0 : x' 
   simp only [hv, Finset.mul_sum, ← mul_assoc]
   rw [Finset.sum_comm]
   simp only [← Finset.sum_mul, frameMatrix_mul_inv_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ,
-    if_true]
+    ite_true]
 
 lemma enlargedGenerators_inr_eq_sum_dependentCoeff (x' : Fin F'.m → P) (hx0 : x' ⟨0, F'.m_pos⟩ = 1)
     (hval : ∀ i, evalMap T.K'.subtype x' (setYZero (generatorSeries F'.M F'.a i)) = η (enlargedGenerators F ψ i)) (r : Fin F'.M1) :
@@ -339,7 +339,7 @@ structure EnlargedFrameHyp : Prop where
 
 variable {F F' x' e e1 ψ}
 
-lemma EnlargedFrameHyp.sumElim_enlargedGenerators (H : EnlargedFrameHyp F F' x' e e1 ψ) (z : Fin F'.m ⊕ Fin F'.M1) :
+lemma EnlargedFrameHyp.sumElim_enlargedGenerators (_ : EnlargedFrameHyp F F' x' e e1 ψ) (z : Fin F'.m ⊕ Fin F'.M1) :
     Sum.elim (fun l => enlargedGenerators F ψ (Sum.inl l)) (fun r => enlargedGenerators F ψ (Sum.inr r)) z = enlargedGenerators F ψ z := by
   rcases z with l | r <;> rfl
 
@@ -517,12 +517,12 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 theorem frameEnlargesToDatum_of_frameValuesProperties {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p] (hV : FrameValuesProperties.{u} k p)
     (hN : ExistsNormalFrameExtension.{u} p) (κ : QuotientKind) : FrameEnlargesToDatum k p κ := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hiso hFr hsj Y hsF heF hkap F
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   obtain ⟨hFV, hInd, hF0, hAFF, hSph, hTay⟩ := hV K P η n 0 j (n - j) Y.T F
-  haveI := charP_coeffField (T := Y.T.toUltrametricSetting) (p := p)
-  haveI := completeSpace_coeffField (T := Y.T.toUltrametricSetting)
-  haveI : CompleteSpace P := Desingularization.AbsorbingWords.GaussPointIsometries.completeSpace_of_sphericallyComplete Y.T.big.sph
+  have := charP_coeffField (T := Y.T.toUltrametricSetting) (p := p)
+  have := completeSpace_coeffField (T := Y.T.toUltrametricSetting)
+  have : CompleteSpace P := Desingularization.AbsorbingWords.GaussPointIsometries.completeSpace_of_sphericallyComplete Y.T.big.sph
   obtain ⟨F', x', e, e1, ψ, hx'e, hFV', -, -, hiff, hP, hρ, hal, hj', h0', h1', hnt', he0, -, -, -, -, hτ, hψ, hker,
     hlast⟩ := hN Y.T.K' P Y.T.an.kst (fFiniteGroundFrame F) Y.T.K'.subtype F.x hSph (fun _ => rfl) hFV hInd hF0 hAFF
   have H : EnlargedFrame.EnlargedFrameHyp F F' x' e e1 ψ :=

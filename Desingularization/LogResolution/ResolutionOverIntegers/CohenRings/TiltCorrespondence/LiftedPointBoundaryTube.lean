@@ -30,12 +30,12 @@ theorem mem_boundaryTube_of_liesOver_liftedUntiltPoint (hB : ChartAxioms Λ) (hV
   obtain ⟨hwX, hwπ, R, ⟨hRO, hRz⟩, hc⟩ := hw
   have hRX : R ∈ F.X := hO'X hRO
   have hvA : ∀ a : A, vv (untiltHomRestrict P A hA a) = w.v a := by
-    intro a; rw [hPw.2 a]; unfold UntiltPoint.seminorm; rw [dif_pos (hA a.2)]; rfl
+    intro a; rw [hPw.2 a]; unfold UntiltPoint.seminorm; rw [dite_eq_left (hA a.2)]; rfl
   have hval : ∀ m, wh.v (mvPolynomialEvalCoords A z m) = vv (MvPolynomial.eval t (MvPolynomial.map (untiltHomRestrict P A hA) m)) := by
     intro m
     have hm : mvPolynomialEvalCoords A z m ∈ liftedPointSupport P A hA z hz t := le_localizationAt _ _ (mvPolynomialEvalCoords_mem_adjoinCoords A z m)
     rw [hwh.2]; unfold UntiltPoint.seminorm
-    rw [dif_pos (show mvPolynomialEvalCoords A z m ∈ (liftedUntiltPoint P A hA z hz t).R from hm)]
+    rw [dite_eq_left (show mvPolynomialEvalCoords A z m ∈ (liftedUntiltPoint P A hA z hz t).R from hm)]
     exact congrArg (fun y => (untiltFieldNorm V P.ξ y : ℝ)) (liftedPointEval_mvPolynomialEvalCoords P A hA z hz t m hm)
   have hle1 : ∀ m, wh.v (mvPolynomialEvalCoords A z m) ≤ 1 := by
     intro m; rw [hval]

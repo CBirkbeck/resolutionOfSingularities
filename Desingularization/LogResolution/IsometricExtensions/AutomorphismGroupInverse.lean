@@ -11,11 +11,14 @@ def ExistsInverseOfIsAut : Prop :=
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma idTuple_eq : (idTuple : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = fun m => X m := rfl
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma isIntegralConstantCoeffLtOne_of_mem {Δ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} {ρ : ℝ} (hΔ : IsFreeAutGroup Δ ρ) {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hδ : δ ∈ Δ) : IsIntegralConstantCoeffLtOne δ := isIntegralConstantCoeffLtOne_of_isPolydiscAutomorphism (hΔ.aut δ hδ).1
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma comp_mem {Δ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} {ρ : ℝ} (hΔ : IsFreeAutGroup Δ ρ) {δ ε : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hδ : δ ∈ Δ) (hε : ε ∈ Δ) : comp δ ε ∈ Δ := hΔ.mul δ hδ ε hε
 

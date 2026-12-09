@@ -24,7 +24,9 @@ variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedFi
   (hτβ : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (baseMap Y.S hj m) = map (h : P →+* P) (baseMap Y.S hj m))
   (hjac : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap Y.S hj)))
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma norm_apply_of_isIsometryFixing (hh : IsIsometryFixing (η.fieldRange : Set P) h) : ∀ x, ‖h.toRingEquiv x‖ = ‖x‖ := hh.1
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma norm_symm_apply_of_isIsometryFixing (hh : IsIsometryFixing (η.fieldRange : Set P) h) : ∀ x, ‖h.toRingEquiv.symm x‖ = ‖x‖ := fun x => by
   have := hh.1 (h.symm x); rw [AlgEquiv.apply_symm_apply] at this; exact this.symm
 

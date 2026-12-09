@@ -26,6 +26,7 @@ theorem isRestrictedWeighted_add {w : (σ →₀ ℕ) → ℝ} (hw : ∀ I, 0 �
   have h3 := lt_of_le_of_lt h2 (max_lt hc.1 hc.2)
   linarith
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_neg {w : (σ →₀ ℕ) → ℝ} {f : MvPowerSeries σ E} (hf : IsRestrictedWeighted w f) : IsRestrictedWeighted w (-f) := by
   intro δ hδ
   refine (hf δ hδ).subset ?_
@@ -38,6 +39,7 @@ theorem isRestrictedWeighted_sub {w : (σ →₀ ℕ) → ℝ} (hw : ∀ I, 0 �
     (hg : IsRestrictedWeighted w g) : IsRestrictedWeighted w (f - g) := by
   rw [sub_eq_add_neg]; exact isRestrictedWeighted_add hw hf (isRestrictedWeighted_neg hg)
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_zero {w : (σ →₀ ℕ) → ℝ} : IsRestrictedWeighted w (0 : MvPowerSeries σ E) := by
   intro δ hδ
   refine Set.finite_empty.subset ?_
@@ -54,6 +56,7 @@ theorem isRestrictedWeighted_sum {w : (σ →₀ ℕ) → ℝ} (hw : ∀ I, 0 �
   | empty => simpa using (isRestrictedWeighted_zero (w := w) (E := E))
   | insert a s ha ih => rw [Finset.sum_insert ha]; exact isRestrictedWeighted_add hw (hf a) ih
 
+omit [IsUltrametricDist E] in
 theorem exists_bound_of_isRestrictedWeighted {w : (σ →₀ ℕ) → ℝ} (hw : ∀ I, 0 ≤ w I) {f : MvPowerSeries σ E} (hf : IsRestrictedWeighted w f) :
     ∃ B : ℝ, 0 < B ∧ ∀ I, ‖f I‖ * w I ≤ B := by
   have hS := hf 1 one_pos
@@ -100,6 +103,7 @@ theorem isRestrictedWeighted_mul {w : (σ →₀ ℕ) → ℝ} (hw : ∀ I, 0 �
         mul_le_mul_of_nonneg_right (hfA _) (mul_nonneg (norm_nonneg _) (hw _))
     _ = _ := mul_comm _ _
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_coe (w : (σ →₀ ℕ) → ℝ) (φ : MvPolynomial σ E) : IsRestrictedWeighted w (φ : MvPowerSeries σ E) := by
   classical
   intro δ hδ
@@ -116,14 +120,15 @@ theorem isRestrictedWeighted_coe (w : (σ →₀ ℕ) → ℝ) (φ : MvPolynomia
 noncomputable def truncOn (S : Finset (σ →₀ ℕ)) (f : MvPowerSeries σ E) : MvPolynomial σ E :=
   ∑ I ∈ S, MvPolynomial.monomial I (MvPowerSeries.coeff I f)
 
+omit [IsUltrametricDist E] in
 theorem coeff_truncOn [DecidableEq σ] (S : Finset (σ →₀ ℕ)) (f : MvPowerSeries σ E) (J : σ →₀ ℕ) :
     MvPowerSeries.coeff J (truncOn S f : MvPowerSeries σ E) = if J ∈ S then MvPowerSeries.coeff J f else 0 := by
   classical
   rw [MvPolynomial.coeff_coe, truncOn, MvPolynomial.coeff_sum]
   simp only [MvPolynomial.coeff_monomial]
   by_cases hJ : J ∈ S
-  · rw [Finset.sum_eq_single_of_mem J hJ (fun b _ hb => if_neg hb), if_pos rfl, if_pos hJ]
-  · rw [Finset.sum_eq_zero (fun b hb => if_neg (fun (e : b = J) => hJ (e ▸ hb))), if_neg hJ]
+  · rw [Finset.sum_eq_single_of_mem J hJ (fun b _ hb => ite_eq_right hb), ite_eq_left rfl, ite_eq_left hJ]
+  · rw [Finset.sum_eq_zero (fun b hb => ite_eq_right (fun (e : b = J) => hJ (e ▸ hb))), ite_eq_right hJ]
 
 theorem norm_coeff_mul_le_mul {f g : MvPowerSeries σ E} {A B : ℝ} (hA : 0 ≤ A) (hf : ∀ I, ‖f I‖ ≤ A)
     (hg : ∀ I, ‖g I‖ ≤ B) (I : σ →₀ ℕ) : ‖(f * g) I‖ ≤ A * B := by
@@ -157,6 +162,7 @@ theorem exists_mvPolynomial_norm_coeff_sub_mul_le {q F : MvPowerSeries σ E} (hq
   refine (norm_coeff_mul_le_mul (by positivity) hd (fun J => (hF J).trans (le_max_left B 1)) I).trans ?_
   rw [div_mul_cancel₀ _ hB1.ne']
 
+omit [IsUltrametricDist E] in
 theorem exists_lt_one_bound_of_isRestricted {h : MvPowerSeries σ E} (hr : Desingularization.NonarchimedeanAnalysis.IsRestricted h) (h1 : ∀ I, ‖h I‖ < 1) :
     ∃ c : ℝ, 0 < c ∧ c < 1 ∧ ∀ I, ‖h I‖ ≤ c := by
   have hS := hr (1 / 2) (by norm_num)
@@ -199,6 +205,7 @@ theorem pow_degree_add {m : ℕ} (R : ℝ) (I J : Fin m →₀ ℕ) :
     R ^ (I + J).degree = R ^ I.degree * R ^ J.degree := by
   rw [map_add, pow_add]
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_weight_of_isWeightedRestricted {m M1 : ℕ} {R ε : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (h : IsWeightedRestricted R ε f) :
     IsRestrictedWeighted (weight R ε) f := by
   intro δ hδ
@@ -208,6 +215,7 @@ theorem isRestrictedWeighted_weight_of_isWeightedRestricted {m M1 : ℕ} {R ε :
   rw [weight, ← mul_assoc] at h2
   exact h2
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_restrictYZero {m M1 : ℕ} {R : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (h : IsRestrictedWeighted (weight R 0) f) :
     IsRestrictedWeighted (fun I : Fin m →₀ ℕ => R ^ I.degree) (restrictYZero f) := by
   intro δ hδ
@@ -226,12 +234,15 @@ theorem isRestrictedWeighted_restrictYZero {m M1 : ℕ} {R : ℝ} {f : MvPowerSe
   rw [weight, hx, hy, pow_zero, mul_one]
   exact hJ'
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_C {σ : Type} (w : (σ →₀ ℕ) → ℝ) (c : E) : IsRestrictedWeighted w (MvPowerSeries.C c : MvPowerSeries σ E) := by
   rw [← MvPolynomial.coe_C]; exact isRestrictedWeighted_coe w _
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_X {σ : Type} (w : (σ →₀ ℕ) → ℝ) (s : σ) : IsRestrictedWeighted w (MvPowerSeries.X s : MvPowerSeries σ E) := by
   rw [← MvPolynomial.coe_X]; exact isRestrictedWeighted_coe w _
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_one {σ : Type} (w : (σ →₀ ℕ) → ℝ) : IsRestrictedWeighted w (1 : MvPowerSeries σ E) := by
   rw [← MvPolynomial.coe_one]; exact isRestrictedWeighted_coe w _
 
@@ -244,6 +255,7 @@ theorem isRestrictedWeighted_eval₂ {σ τ : Type} {κ : Type u} [CommSemiring 
   | add p q hp hq => rw [MvPolynomial.eval₂_add]; exact isRestrictedWeighted_add hw hp hq
   | mul_X p n hp => rw [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_X]; exact isRestrictedWeighted_mul hw hwm hp (hv n)
 
+omit [IsUltrametricDist E] in
 theorem isRestrictedWeighted_frameCoordInl {m M1 : ℕ} (w : (Fin m ⊕ Fin M1 →₀ ℕ) → ℝ) (l : Fin m) :
     IsRestrictedWeighted w (frameCoordInl l : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   unfold frameCoordInl; split_ifs
@@ -260,6 +272,7 @@ theorem isRestrictedWeighted_frameLinearForms {m M1 : ℕ} {w : (Fin m ⊕ Fin M
   | inr r =>
     exact isRestrictedWeighted_add hw (isRestrictedWeighted_X w _) (isRestrictedWeighted_sum hw _ _ fun l => isRestrictedWeighted_mul hw hwm (isRestrictedWeighted_C w _) (hl l))
 
+omit [IsUltrametricDist E] in
 theorem exists_one_lt_radius_bound_lt_one {m : ℕ} {g : MvPowerSeries (Fin m) E} {R0 c : ℝ} (hR0 : 1 < R0)
     (hg : IsRestrictedWeighted (fun I : Fin m →₀ ℕ => R0 ^ I.degree) g) (hc1 : c < 1) (hgc : ∀ I, ‖g I‖ ≤ c) :
     ∃ r : ℝ, 1 < r ∧ r ≤ R0 ∧ ∃ b : ℝ, b < 1 ∧ ∀ I, ‖g I‖ * r ^ I.degree ≤ b := by
@@ -305,6 +318,7 @@ theorem norm_lt_one_of_residue_eq_zero (a : (NormedField.valuation (K := E)).val
   have hu : IsUnit a := ⟨⟨a, ⟨_, hinv⟩, hmul, by rw [mul_comm]; exact hmul⟩, rfl⟩
   exact ((IsLocalRing.mem_maximalIdeal a).1 hm) hu
 
+omit [IsUltrametricDist E] in
 theorem exists_truncation_totalDegree_le {m : ℕ} (G : MvPowerSeries (Fin m) E) (d : ℕ) :
     ∃ G0 : MvPolynomial (Fin m) E, G0.totalDegree ≤ d ∧ ∀ I, MvPowerSeries.coeff I (G0 : MvPowerSeries (Fin m) E) =
       if I.degree ≤ d then MvPowerSeries.coeff I G else 0 := by
@@ -317,13 +331,13 @@ theorem exists_truncation_totalDegree_le {m : ℕ} (G : MvPowerSeries (Fin m) E)
       by_contra hn
       apply hc
       have := coeff_truncOn hfin.toFinset G s
-      rw [MvPolynomial.coeff_coe, if_neg hn] at this
+      rw [MvPolynomial.coeff_coe, ite_eq_right hn] at this
       exact this
     exact hfin.mem_toFinset.1 hs'
   · rw [coeff_truncOn]
     by_cases hI : I.degree ≤ d
-    · rw [if_pos (hfin.mem_toFinset.2 hI), if_pos hI]
-    · rw [if_neg (fun h => hI (hfin.mem_toFinset.1 h)), if_neg hI]
+    · rw [ite_eq_left (hfin.mem_toFinset.2 hI), ite_eq_left hI]
+    · rw [ite_eq_right (fun h => hI (hfin.mem_toFinset.1 h)), ite_eq_right hI]
 
 end
 
@@ -429,8 +443,8 @@ theorem exists_lowDegree_lift_add_small_of_isReduction (F : FrobeniusFiniteFrame
   · intro I
     by_cases hd : I.degree ≤ F.dg
     · obtain ⟨a, ha, hres⟩ := hGIsReduction I
-      exact ⟨a, by rw [hG0c I, if_pos hd]; exact ha, hres⟩
-    · refine ⟨0, by rw [hG0c I, if_neg hd]; rfl, ?_⟩
+      exact ⟨a, by rw [hG0c I, ite_eq_left hd]; exact ha, hres⟩
+    · refine ⟨0, by rw [hG0c I, ite_eq_right hd]; rfl, ?_⟩
       rw [map_zero, MvPolynomial.coeff_eq_zero_of_totalDegree_lt
         (by rw [← Finsupp.degree_apply]; exact lt_of_le_of_lt hGbd (not_le.1 hd))]
   · intro R''

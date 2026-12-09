@@ -14,10 +14,12 @@ variable {k : Type u} [Field k] {P : Type u} [NormedField P] [IsUltrametricDist 
   {u : P} (hu : IsGaussPointOver k (N : Set P) u)
 include hφ hCN hKC hu
 
+omit hCN hKC in
 lemma pointOfLift_pow_sub (y : CC) (e : ℕ) :
     pointOfLift hφ u hu.1.le (y ^ p ^ e) - ((y ^ p ^ e : CC) : P) = (pointOfLift hφ u hu.1.le y - y) ^ p ^ e := by
   rw [map_pow, sub_pow_char_pow]; push_cast; rfl
 
+omit hCN in
 lemma eq_C_of_mem_of_forall_exists_pow_eq {P₀ : Subfield P} (hP₀ : ∀ x ∈ P₀, ∃ y ∈ P₀, y ^ p = x) (hle : P₀ ≤ K') (y : CC)
     (hy : (y : P) ∈ P₀) : φ₀ y = PowerSeries.C (y : P) := by
   obtain ⟨c, hc1, hc⟩ := hφ.2.2
@@ -29,8 +31,8 @@ lemma eq_C_of_mem_of_forall_exists_pow_eq {P₀ : Subfield P} (hP₀ : ∀ x ∈
     obtain ⟨z, hz, hzy⟩ := exists_pow_pow_eq_of_exists_pow_eq hP₀ e y hy
     let zC : CC := ⟨z, hKC (hle hz)⟩
     have hyz : y = zC ^ p ^ e := Subtype.ext (by simp [zC, hzy])
-    refine (norm_coeff_le_norm_pointOfLift_sub hφ hCN hu y m hm).trans ?_
-    rw [hyz, pointOfLift_pow_sub hφ hCN hKC hu, norm_pow]
+    refine (norm_coeff_le_norm_pointOfLift_sub hφ hu y m hm).trans ?_
+    rw [hyz, pointOfLift_pow_sub hφ hu, norm_pow]
     have h1 := norm_pointOfLift_sub_le hφ hu.1.le hc zC (hle hz)
     calc ‖pointOfLift hφ u hu.1.le zC - zC‖ ^ p ^ e ≤ (c' * ‖(zC : P)‖) ^ p ^ e :=
           pow_le_pow_left₀ (norm_nonneg _) h1 _
@@ -43,14 +45,15 @@ lemma eq_C_of_mem_of_forall_exists_pow_eq {P₀ : Subfield P} (hP₀ : ∀ x ∈
   ext m
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · simpa using (hφ.1 y).2
-  · rw [PowerSeries.coeff_C, if_neg hm.ne']
+  · rw [PowerSeries.coeff_C, ite_eq_right hm.ne']
     exact norm_le_zero_iff.1 (ge_of_tendsto' ht (key m hm))
 
+omit hCN in
 lemma norm_coeff_lt_of_norm_pow_sub_lt {y : CC} (hy : (y : P) ≠ 0) (e : ℕ) (c : P) (hc : c ∈ K')
     (h : ‖(y : P) ^ p ^ e - c‖ < ‖(y : P)‖ ^ p ^ e) (m : ℕ) (hm : 0 < m) :
     ‖PowerSeries.coeff m (φ₀ y)‖ < ‖(y : P)‖ := by
   obtain ⟨c₀, hc1, hc₀⟩ := hφ.2.2
-  refine lt_of_le_of_lt (norm_coeff_le_norm_pointOfLift_sub hφ hCN hu y m hm) ?_
+  refine lt_of_le_of_lt (norm_coeff_le_norm_pointOfLift_sub hφ hu y m hm) ?_
   set Y : CC := y ^ p ^ e
   let cC : CC := ⟨c, hKC hc⟩
   have hY : (Y : P) = (y : P) ^ p ^ e := by simp [Y]
@@ -72,7 +75,7 @@ lemma norm_coeff_lt_of_norm_pow_sub_lt {y : CC} (hy : (y : P) ≠ 0) (e : ℕ) (
           mul_le_mul_of_nonneg_left hcY (le_max_right _ _)
       _ < 1 * ‖(Y : P)‖ := mul_lt_mul_of_pos_right (max_lt hc1 one_pos) hYpos
       _ = _ := one_mul _
-  rw [pointOfLift_pow_sub hφ hCN hKC hu, norm_pow, hY, norm_pow] at e2
+  rw [pointOfLift_pow_sub hφ hu, norm_pow, hY, norm_pow] at e2
   exact lt_of_pow_lt_pow_left₀ _ (norm_nonneg _) e2
 
 end

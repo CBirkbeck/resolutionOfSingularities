@@ -7,19 +7,21 @@ open MvPowerSeries
 section
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {j : ℕ}
 
+omit [IsUltrametricDist K] in
 theorem monomialEval_add_single (x : Fin j → K) (J : Fin j →₀ ℕ) (n : Fin j) :
     monomialEval x (J + Finsupp.single n 1) = monomialEval x J * x n := by
   unfold monomialEval
   rw [Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)]
   simp [Finsupp.prod_single_index]
 
+omit [IsUltrametricDist K] in
 theorem leibniz_monomialEval_add_single (x : Fin j → K) (J : Fin j →₀ ℕ) (m n : Fin j) :
     (((J + Finsupp.single n 1 : Fin j →₀ ℕ) m : ℕ) : K) * monomialEval x (J + Finsupp.single n 1 - Finsupp.single m 1) =
       x n * ((J m : K) * monomialEval x (J - Finsupp.single m 1)) + (if m = n then monomialEval x J else 0) := by
   by_cases hmn : m = n
   · subst hmn
     simp only [add_tsub_cancel_right, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
-      if_true, Nat.cast_add, Nat.cast_one]
+      ite_true, Nat.cast_add, Nat.cast_one]
     by_cases h0 : J m = 0
     · simp [h0]
     · have hJ : J = (J - Finsupp.single m 1) + Finsupp.single m 1 := by
@@ -30,8 +32,8 @@ theorem leibniz_monomialEval_add_single (x : Fin j → K) (J : Fin j →₀ ℕ)
       rw [← hJ] at this
       rw [this]; ring
   · have hc : (J + Finsupp.single n 1 : Fin j →₀ ℕ) m = J m := by
-      simp [Finsupp.single_apply, Ne.symm hmn]
-    rw [hc, if_neg hmn, add_zero]
+      simp [Ne.symm hmn]
+    rw [hc, ite_eq_right hmn, add_zero]
     by_cases h0 : J m = 0
     · simp [h0]
     · have hJ : J + Finsupp.single n 1 - Finsupp.single m 1 =
@@ -44,6 +46,7 @@ theorem leibniz_monomialEval_add_single (x : Fin j → K) (J : Fin j →₀ ℕ)
 noncomputable def monomialLinearTerm (a t : Fin j → K) (J : Fin j →₀ ℕ) : K :=
   ∑ m, (J m : K) * monomialEval a (J - Finsupp.single m 1) * t m
 
+omit [IsUltrametricDist K] in
 theorem monomialLinearTerm_add_single (a t : Fin j → K) (J : Fin j →₀ ℕ) (n : Fin j) :
     monomialLinearTerm a t (J + Finsupp.single n 1) = a n * monomialLinearTerm a t J + monomialEval a J * t n := by
   unfold monomialLinearTerm
@@ -80,7 +83,7 @@ theorem monomialEval_taylor_bound (a b : Fin j → K) (ha : ∀ m, ‖a m‖ ≤
     {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : ∀ m, ‖b m - a m‖ ≤ δ) (J : Fin j →₀ ℕ) :
     ‖monomialEval b J - monomialEval a J‖ ≤ δ ∧ ‖monomialEval b J - monomialEval a J - monomialLinearTerm a (b - a) J‖ ≤ δ ^ 2 := by
   induction J using Finsupp.induction with
-  | zero => simp [monomialEval, monomialLinearTerm, hδ0, sq_nonneg]
+  | zero => simp [monomialEval, monomialLinearTerm, hδ0]
   | single_add n k J _ _ ih =>
     clear * - ih ha hb hδ0 hδ
     induction k with
@@ -110,6 +113,7 @@ theorem norm_tsum_le_of_forall_norm_le {ι : Type*} [Nonempty ι] (u : ι → K)
     ‖∑' J, u J‖ ≤ B :=
   (IsUltrametricDist.norm_tsum_le _).trans (ciSup_le hu)
 
+omit [IsUltrametricDist K] in
 theorem evalTsum_formalPartialDeriv (F : MvPowerSeries (Fin j) K) (a : Fin j → K) (m : Fin j) :
     evalTsum a (formalPartialDeriv m F) = ∑' J, coeff J F * ((J m : K) * monomialEval a (J - Finsupp.single m 1)) := by
   rw [evalTsum_eq_tsum]

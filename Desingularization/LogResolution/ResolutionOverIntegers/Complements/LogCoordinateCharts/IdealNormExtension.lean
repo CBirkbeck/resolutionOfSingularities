@@ -9,6 +9,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_unitIdeal {X : PointSpace k K} {w : LocalSeminorm k K} (h : ∃ R ∈ X, w.IsCentredAt R) : idealNorm X unitIdeal w = 1 := by
   obtain ⟨R, hR, hc⟩ := h
   unfold idealNorm
@@ -22,6 +23,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [Algebra K K'] [IsScalarTower k K K'] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K'] in
 theorem idealNorm_congr {W : PointSpace k K'} {J J' : IdealSheaf k K'} (h : ∀ R ∈ W, J R = J' R) (w : LocalSeminorm k K') :
     idealNorm W J w = idealNorm W J' w := by
   unfold idealNorm
@@ -33,6 +35,7 @@ theorem idealNorm_congr {W : PointSpace k K'} {J J' : IdealSheaf k K'} (h : ∀ 
   · rintro ⟨R, hR, hc, f, hf, rfl⟩
     exact ⟨R, hR, hc, f, (h R hR).symm ▸ hf, rfl⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem pullToExtension_congr {X : PointSpace k K} {J J' : IdealSheaf k K} (h : ∀ R ∈ X, J R = J' R) (R' : Subalgebra k K') :
     pullToExtension X J R' = pullToExtension X J' R' := by
   unfold pullToExtension
@@ -44,6 +47,7 @@ theorem pullToExtension_congr {X : PointSpace k K} {J J' : IdealSheaf k K} (h : 
   · rintro ⟨R, hR, hd, hf⟩
     exact ⟨R, hR, hd, (h R hR).symm ▸ hf⟩
 
+omit [FaithfulSMul k K'] [FaithfulSMul k K] in
 theorem idealNorm_pullToExtension (X₀ : PointSpace k K) (X' : PointSpace k K') (J : IdealSheaf k K) (w' : LocalSeminorm k K') (w : LocalSeminorm k K)
     (hX₀ : IsNormalVariety X₀) (hJ : IsCoherentIdeal X₀ J) (hlies : ∀ R' ∈ X', IsLocalSubalgebra R' ∧ ∃ R ∈ X₀, Dominates (comapBase R') R)
     (hex : ∃ R' ∈ X', w'.IsCentredAt R') (hres : w'.RestrictsTo w) : idealNorm X' (pullToExtension X₀ J) w' = idealNorm X₀ J w := by
@@ -66,6 +70,7 @@ theorem idealNorm_pullToExtension (X₀ : PointSpace k K) (X' : PointSpace k K')
     exact (hb f hf).2
   exact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.toFun_le_of_mem_span c₂' (fun y hy => (hset y hy).1) (w.nonneg g) (fun y hy => (hset y hy).2) h hh).2
 
+omit [FaithfulSMul k K'] in
 theorem idealNorm_eq_of_boundaryIdeal_eq_pullToExtension (hI : IdealSheafProperties k) {j j' : ℕ} (F : EquivariantBoundaryVariety k K j) (F' : EquivariantBoundaryVariety k K' j')
     (hπ : ∀ R' ∈ F'.X, F'.π R' = pullToExtension F.X (pullback F.X F.π) R') (hpt : ∀ R' ∈ F'.X, IsLocalSubalgebra R' ∧ comapBase R' ∈ F.X)
     {w' : LocalSeminorm k K'} {w : LocalSeminorm k K} (hc : ∃ R' ∈ F'.X, w'.IsCentredAt R') (hres : w'.RestrictsTo w) :

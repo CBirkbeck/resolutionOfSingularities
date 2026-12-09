@@ -80,7 +80,7 @@ theorem laurentMonomial_mem_monomials_of_subset : ∀ (K : Type u) [Field K] [Al
   intro K _ _ π R _ hπ C a ha
   exact ⟨⟨MonomialNonUnits.laurentMonomial_mem_of_mem_monoid C ha, MonomialNonUnits.laurentMonomial_ne_zero _ _, MonomialNonUnits.subset_radicalIn_laurentMonomial C hπ ha⟩, MonomialNonUnits.laurentMonomial_mem_nonUnitsIn_iff C ha⟩
 
-theorem monomialsMemMono_of_finiteCharPos (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hB : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) : MonomialsMemMono k :=
+theorem monomialsMemMono_of_finiteCharPos (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) : MonomialsMemMono k :=
   laurentMonomial_mem_monomials_of_subset k
 
 end

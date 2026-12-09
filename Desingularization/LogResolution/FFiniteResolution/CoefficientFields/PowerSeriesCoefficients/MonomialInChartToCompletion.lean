@@ -32,7 +32,7 @@ theorem isMonomialInCompletion_pow {m : Ω} (hm : IsMonomialInCompletion w R x m
 include hw hx0 in
 theorem isMonomialInCompletion_zpow {m : Ω} (hm : IsMonomialInCompletion w R x m) (z : ℤ) : IsMonomialInCompletion w R x (m ^ z) := by
   cases z with
-  | ofNat k => rw [Int.ofNat_eq_coe, zpow_natCast]; exact isMonomialInCompletion_pow w R hw x hx0 hm k
+  | ofNat k => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact isMonomialInCompletion_pow w R hw x hx0 hm k
   | negSucc k => rw [zpow_negSucc]; exact isMonomialInCompletion_inv w R x (isMonomialInCompletion_pow w R hw x hx0 hm _)
 
 include hw hx0 in
@@ -92,15 +92,15 @@ theorem exists_mul_pow_mem_of_mem_sup_adjoin_div {Ω : Type u} [Field Ω] {κ : 
         refine ⟨k1 + k2, ?_⟩
         have : (z * y) * b ^ (k1 + k2) = (z * b ^ k1) * (y * b ^ k2) := by ring
         rw [this]; exact A.mul_mem h1 h2
-      one_mem' := ⟨0, by simpa using A.one_mem⟩
+      one_mem' := ⟨0, by simp⟩
       add_mem' := by
         rintro z y ⟨k1, h1⟩ ⟨k2, h2⟩
         refine ⟨k1 + k2, ?_⟩
         have : (z + y) * b ^ (k1 + k2) = z * b ^ k1 * b ^ k2 + y * b ^ k2 * b ^ k1 := by ring
         rw [this]
         exact A.add_mem (A.mul_mem h1 (A.pow_mem hb _)) (A.mul_mem h2 (A.pow_mem hb _))
-      zero_mem' := ⟨0, by simpa using A.zero_mem⟩
-      algebraMap_mem' := fun c => ⟨0, by simpa using A.algebraMap_mem c⟩ }
+      zero_mem' := ⟨0, by simp⟩
+      algebraMap_mem' := fun c => ⟨0, by simp⟩ }
   have hAP : A ≤ P := fun z hz => ⟨0, by simpa using hz⟩
   have hadj : Algebra.adjoin κ ((fun a => a / b) '' (s : Set l)) ≤ P := by
     refine Algebra.adjoin_le ?_
@@ -150,15 +150,18 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) : C.boundary p w i ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨((C.x i : C.S) : l), (C.x i).2, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_ne_zero {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) : C.boundary p w i ≠ 0 := by
   intro h
   apply C.chart.2.1.1 i
   show ((C.x i : C.S) : l) = 0
   exact Subtype.ext h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem adicCompletion_subset_monomialFractionClosure {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l)
     {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ) (A : Set Ω)
     (hCD : (C.ambientSubring : Set Ω) ⊆ monomialFractionClosure w A d.R.toSubring (fun i => ((d.x i : d.R) : Ω)))
@@ -250,6 +253,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_units_inv_mul {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (e : C.Sˣ) :
     ((((e⁻¹ : C.Sˣ) : C.S) : l) : Ω) * (((e : C.S) : l) : Ω) = 1 := by
   have h : ((e⁻¹ : C.Sˣ) : C.S) * (e : C.S) = 1 := e.inv_mul
@@ -257,10 +261,12 @@ theorem coe_units_inv_mul {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : 
       = (((((e⁻¹ : C.Sˣ) : C.S) * (e : C.S) : C.S) : l) : Ω) := by push_cast; rfl
     _ = 1 := by rw [h]; simp
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem localization_coe_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (z : C.S) :
     (((z : C.S) : l) : Ω) ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨(z : l), z.2, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomialInCompletion_of_isMonomialInChart {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (R : Subring Ω)
     (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω) (hx0 : ∀ i, x i ≠ 0)
     (hCR : ∀ f ∈ C.ambientSubring, f ∈ adicCompletion w R) (hbd : ∀ i, IsMonomialInCompletion w R x (C.boundary p w i)) {g : Ω} (hg : IsMonomialInChart p w C g) :
@@ -410,6 +416,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_adicCompletion_of_tendsto_boundaryProd_series {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ) (e : ℕ → Ω)
     (he : ∀ k, e k ∈ adicCompletion w d.R.toSubring) (F : Ω)
     (hF : ∀ ε : ℝ≥0, 0 < ε → ∃ N₀, ∀ M, N₀ ≤ M → w (F - ∑ k ∈ Finset.range M, d.boundaryProd ^ k * e k) < ε) :
@@ -447,6 +454,7 @@ theorem mem_adicCompletion_of_tendsto_boundaryProd_series {κ' : Subfield Ω} {N
     exact regularLocalChartData_valuation_prod_lt_one d
   exact AdicCompletionSeries.series_mem_adicCompletion w d.R.toSubring hwS hc hI μS hμI e he F hF
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem sub_partialSum_div_boundaryProd_pow_mem_adicCompletion {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ) (a : ℕ → Ω)
     (ha : ∀ i, a i ∈ adicCompletion w d.R.toSubring) (ε : Ω) (hεμ : ε / d.boundaryProd ∈ adicCompletion w d.R.toSubring) (s : Ω)
     (hs : ValuationHasSum w (fun i => a i * ε ^ i) s) (J : ℕ) :
@@ -499,6 +507,7 @@ namespace HasseDerivationMonomialClosure.BoundaryCoordinates
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_ne_param  {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) (k) :
     C.boundary p w i ≠ ((C.y k : C.S) : Ω) := by
   classical
@@ -536,6 +545,7 @@ theorem boundary_ne_param  {κ : Subfield Ω} {l : IntermediateField κ Ω} (C :
   have h2 : Desingularization.rationalRank (Desingularization.restrict w l) + C.c ≤ (Finset.univ.image z).card := by exact_mod_cast h1
   omega
 
+omit [CharP Ω p] in
 theorem boundary_ne_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l))) (j : Fin C.s) :
     C.boundary p w i ≠ (((C.W j : C.S) : l) : Ω) := by
   classical
@@ -552,7 +562,7 @@ theorem boundary_ne_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω
   have hres := C.resInd a ⟨I0, by simp [a]⟩
   have hsum : (∑ I, (∏ k, ((C.W k : C.S) : l) ^ (I k : ℕ)) * ((a I : C.S) : l) ^ p) = ((C.W j : C.S) : l) := by
     rw [Finset.sum_eq_single I0]
-    · simp only [a, if_pos rfl]
+    · simp only [a, ite_eq_left rfl]
       rw [Finset.prod_eq_single j]
       · simp [I0]
       · intro k _ hk; simp [I0, hk]
@@ -585,6 +595,7 @@ theorem zpow_eq_pow_toNat_div_pow_neg_toNat {x : Ω} (hx : x ≠ 0) (b : ℤ) : 
   rw [eq_div_iff (pow_ne_zero _ hx), ← zpow_natCast, ← zpow_natCast, ← zpow_add₀ hx]
   congr 1; omega
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_of_isDenRefinement {κ : Subfield Ω} {l : IntermediateField κ Ω} (C C' : CoordinateChart p w κ l)
     (href : C.IsDenRefinement p w C') (R : Subring Ω) {r : ℕ} (x : Fin r → Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1)
     (hx0 : ∀ i, x i ≠ 0) (Ds : Subring Ω)
@@ -620,6 +631,7 @@ theorem mem_of_isDenRefinement {κ : Subfield Ω} {l : IntermediateField κ Ω} 
   obtain ⟨g, hg, rfl⟩ := Subalgebra.mem_map.mp hf
   exact mem_of_mem_localization_of_div_mem w R x C'.S _ hloc (Ds : Set Ω) hSph hBn hQs g hg
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_of_baseLeMonomialFractionRing {κ : Subfield Ω} {l : IntermediateField κ Ω} (C' : CoordinateChart p w κ l) (A : Set Ω)
     (R : Subring Ω) {r : ℕ} (x : Fin r → Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) (hx0 : ∀ i, x i ≠ 0) (Ds : Subring Ω)
     (hQs : ∀ f g : Ω, f ∈ (Ds : Set Ω) → g ∈ (Ds : Set Ω) → IsMonomialInCompletion w R x g → f / g ∈ adicCompletion w R →
@@ -649,6 +661,7 @@ theorem mem_of_baseLeMonomialFractionRing {κ : Subfield Ω} {l : IntermediateFi
   obtain ⟨g, hg, rfl⟩ := Subalgebra.mem_map.mp hf
   exact mem_of_mem_localization_of_div_mem w R x C'.S C'.B C'.loc (Ds : Set Ω) hS'h hB'D hQs g hg
 
+omit [CharP Ω p] in
 theorem isMonomialInCompletion_of_isMonomialInChart_of_hasseDeriv {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ)
     {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l)
     {wc : Ω} {wlog : Bool} {DD : ℕ → Ω → Ω} (hH : IsHasseDerivationAlong p w C wc wlog DD) {δ U' : Ω} {sig : Ω → Ω}
@@ -690,6 +703,7 @@ theorem isMonomialInCompletion_of_isMonomialInChart_of_hasseDeriv {κ' : Subfiel
         rw [Finset.sum_range_succ, ih, hH.2.2.2.2.1 M hM _ ht (Or.inl ⟨i, rfl⟩), zero_mul, add_zero]
     rw [← hsig]; exact hsM
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coord_div_boundaryProd_mem_adicCompletion {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ)
     {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l)
     {wc : Ω} {wlog : Bool} {DD : ℕ → Ω → Ω} (hH : IsHasseDerivationAlong p w C wc wlog DD) {δ U' : Ω} {sig : Ω → Ω}
@@ -792,7 +806,7 @@ theorem map_mem_monomialFractionClosure_of_isHasseDerivationAlong {κ' : Subfiel
         · rw [hwl] at h; exact absurd h (by decide)
       have hwc0 : wc ≠ 0 := by rw [hi]; exact boundary_ne_zero C i
       rw [hU2 hwl, hsigwc, hD1, hwl]
-      simp only [if_true]
+      simp only [ite_true]
       field_simp
       ring
     · left; refine ⟨hwl, ?_⟩
@@ -876,12 +890,12 @@ theorem map_mem_monomialFractionClosure_of_isHasseDerivationAlong {κ' : Subfiel
     rcases Nat.lt_or_ge i 2 with hi | hi
     · interval_cases i
       · simp [e]
-      · simp only [e, hXdef, if_true, one_ne_zero, if_false]
+      · simp only [e, hXdef, ite_true, one_ne_zero, ite_false]
         rw [← hhdef]
         field_simp
     · obtain ⟨m, rfl⟩ : ∃ m, i = m + 2 := ⟨i - 2, by omega⟩
       have h1 : e (m + 2) = DD (m + 2) a' * hl ^ m := by simp [e]
-      rw [h1, if_neg (by omega), hXdef, div_pow, show hl ^ (m + 2) = hl ^ m * hl ^ 2 from pow_add _ m 2]
+      rw [h1, ite_eq_right (by omega), hXdef, div_pow, show hl ^ (m + 2) = hl ^ m * hl ^ 2 from pow_add _ m 2]
       field_simp
   set Γ := (T ^ q - a') / hl ^ 2 with hΓdef
   have hl2 : hl ^ 2 ≠ 0 := pow_ne_zero _ hh0

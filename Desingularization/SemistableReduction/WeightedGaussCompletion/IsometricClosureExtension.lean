@@ -95,7 +95,7 @@ theorem exists_algEquiv_isometry_eq_evalAt_expansion (hU : Desingularization.Sem
   have hRAA : ∀ y ∈ R, y ∈ T.adjoinClosure := fun y hy => subset_closure hy
   have hRKK : ∀ y ∈ R, y ∈ T.KK := fun y hy => hAAKK y (hRAA y hy)
   let ψ : P → P := fun y => if hy : y ∈ T.KK then Desingularization.NonarchimedeanAnalysis.evalTsum z (T.restriction ⟨y, hy⟩) else 0
-  have hψ : ∀ y (hy : y ∈ T.KK), ψ y = Desingularization.NonarchimedeanAnalysis.evalTsum z (T.restriction ⟨y, hy⟩) := fun y hy => dif_pos hy
+  have hψ : ∀ y (hy : y ∈ T.KK), ψ y = Desingularization.NonarchimedeanAnalysis.evalTsum z (T.restriction ⟨y, hy⟩) := fun y hy => dite_eq_left hy
   have hK'ψ : ∀ y ∈ T.K', ψ y = y := fun y hy => by
     rw [hψ y (T.le₂ hy), hK' ⟨y, T.le₂ hy⟩ hy, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C]
   have h1 : ψ 1 = 1 := hK'ψ 1 (one_mem _)

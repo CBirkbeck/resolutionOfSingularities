@@ -69,7 +69,7 @@ theorem powerSeries_algHom_ext_of_formallyEtale [Algebra.FormallyEtale (monomial
     (RingHom.ext fun p => hP p.2) (fun s => by
       change constantCoeff (τ s) = constantCoeff (τ' s)
       rw [h0, h0'])
-  exact AlgHom.coe_ringHom_injective this
+  exact AlgHom.toRingHom_injective this
 
 end
 end Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.TaylorMaps

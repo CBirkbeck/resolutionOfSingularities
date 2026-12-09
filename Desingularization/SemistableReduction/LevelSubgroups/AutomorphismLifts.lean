@@ -28,10 +28,12 @@ def AutomorphismLiftData.residueMatrix : Matrix (Fin U.M) (Fin U.M) E := Matrix.
 variable (hred : IsReductionHom U red) (φ₁ : Desingularization.NonarchimedeanAnalysis.NormResidueField U.K' →+* E) (hL : ReductionDetectsIdeal U red φ₁)
 include hred hL
 
+omit hred hL in
 lemma AutomorphismLiftData.eval₂_substitutedPolynomial_eq_ringEquiv (Y : MvPolynomial (Fin U.M) (valuationSubring U.K')) :
     eval₂ (U.jO.comp (integralSubring U).subtype) (fun a => U.jA (frameCoord U a)) (substitutedPolynomial Dh.Θ Dh.cc Y) = Dh.H (U.jA (evalFrame U Y)) :=
   eval₂_substitutedPolynomial Dh.H Dh.Θ Dh.cc Dh.hΘ Dh.hcc Y
 
+omit hL in
 lemma AutomorphismLiftData.map_reductionHom_eq_residueMatrix (Y : MvPolynomial (Fin U.M) (valuationSubring U.K')) :
     map (reductionHom hred) (substitutedPolynomial Dh.Θ Dh.cc Y) = linearSubst Dh.residueMatrix (map φ₂ (reduceIntegral U.K' Y)) :=
   map_reductionHom_eq_of_residue_coeffLift Dh.Θ Dh.cc hred φ₂ Dh.hcc_red Y
@@ -40,7 +42,7 @@ theorem AutomorphismLiftData.linearSubst_map_mem_map_residueIdeal (hI : Describe
     linearSubst Dh.residueMatrix (map φ₂ G) ∈ U.I.map (map φ₁) := by
   obtain ⟨G', hR, hlt⟩ := (hI.2 G).1 hG
   obtain ⟨Y, rfl, rfl⟩ := exists_integral_of_reduction U.K' hR
-  rw [← Dh.map_reductionHom_eq_residueMatrix hred φ₁ hL, ← norm_eval₂_lt_one_iff_map_mem hred φ₁ hL, Dh.eval₂_substitutedPolynomial_eq_ringEquiv hred φ₁ hL, Dh.iso]
+  rw [← Dh.map_reductionHom_eq_residueMatrix hred, ← norm_eval₂_lt_one_iff_map_mem hred φ₁ hL, Dh.eval₂_substitutedPolynomial_eq_ringEquiv, Dh.iso]
   refine (norm_affinoidEmbedding_le U _).trans_lt ?_
   rw [coe_evalFrame, evalIntegral_eq_evalCoeffField]; exact hlt
 end
@@ -71,12 +73,12 @@ theorem AutomorphismLiftData.linearSubst_map_mem_span_reduction (hI : DescribesI
   let T : MvPolynomial (Fin U.M) (integralSubring U) :=
     substitutedPolynomial Dh.Θ Dh.cc Y - ∑ i, C (cI i) * map (taylorHom U) (Yk i)
   have hT : ‖eval₂ (U.jO.comp (integralSubring U).subtype) (fun a => U.jA (frameCoord U a)) T‖ < 1 := by
-    simp only [T, eval₂_sub, eval₂_sum, eval₂_mul, eval₂_C, Dh.eval₂_substitutedPolynomial_eq_ringEquiv hred φ₁ hL, eval₂_map_taylorHom]
+    simp only [T, eval₂_sub, eval₂_sum, eval₂_mul, eval₂_C, Dh.eval₂_substitutedPolynomial_eq_ringEquiv, eval₂_map_taylorHom]
     refine norm_map_sub_sum_lt_one_of_norm_sub_lt_one Dh.H Dh.iso cI ⟨y, hCCA hyC⟩ (evalFrame U Y) m (fun i => evalFrame U (Yk i)) ?_ (fun i => ?_) hlt
     · push_cast; rw [coe_evalFrame, norm_sub_rev]; exact hy
     · push_cast; rw [coe_evalFrame, norm_sub_rev]; exact hYk1 i
   have hmem := (norm_eval₂_lt_one_iff_map_mem hred φ₁ hL T).1 hT
-  simp only [T, RingHom.map_sub, RingHom.map_finsetSum, map_mul, map_C, Dh.map_reductionHom_eq_residueMatrix hred φ₁ hL, map_reductionHom_map_taylorHom hred φ₁ hφ] at hmem
+  simp only [T, RingHom.map_sub, RingHom.map_finsetSum, map_mul, map_C, Dh.map_reductionHom_eq_residueMatrix hred, map_reductionHom_map_taylorHom hred φ₁ hφ] at hmem
   have e : linearSubst Dh.residueMatrix (map φ₂ (reduceIntegral U.K' Y)) =
       (linearSubst Dh.residueMatrix (map φ₂ (reduceIntegral U.K' Y)) - ∑ i, C (reductionHom hred (cI i)) * map φ₁ (reduceIntegral U.K' (Yk i))) +
         ∑ i, C (reductionHom hred (cI i)) * map φ₁ (reduceIntegral U.K' (Yk i)) := by ring

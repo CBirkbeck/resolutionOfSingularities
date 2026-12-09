@@ -9,7 +9,7 @@ def adjoinMonomials (A : Subalgebra k K) (e : Fin r → Kˣ) (Q' : AddSubmonoid 
   Algebra.adjoin k ((A : Set K) ∪ {f | ∃ a ∈ Q', f = laurentMonomial e a})
 
 theorem le_adjoinMonomials (A : Subalgebra k K) (e : Fin r → Kˣ) (Q' : AddSubmonoid (Fin r → ℤ)) : A ≤ adjoinMonomials A e Q' :=
-  fun x hx => Algebra.subset_adjoin (Or.inl hx)
+  fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem laurentMonomial_mem_adjoinMonomials (A : Subalgebra k K) (e : Fin r → Kˣ) {Q' : AddSubmonoid (Fin r → ℤ)} {a : Fin r → ℤ}
     (ha : a ∈ Q') : laurentMonomial e a ∈ adjoinMonomials A e Q' :=
@@ -62,8 +62,7 @@ theorem isEtaleOver_of_le_adjoin_union (P P' L A A' : Subalgebra k K) (hPP' : P 
   have hι : Function.Injective ι := fun a b hab => Subtype.ext (congrArg Subtype.val hab :)
   have key : ∀ t, (ν t : K) = ν' (LinearMap.rTensor A ι t) := by
     intro t
-    induction t using TensorProduct.induction_on with
-    | zero => simp
+    induction t using TensorProduct.inductionOn with
     | tmul p a => rw [hν, LinearMap.rTensor_tmul, hν']; rfl
     | add t1 t2 h1 h2 => rw [map_add, map_add, map_add, Subalgebra.coe_add, h1, h2]
   have hinj : Function.Injective ν := by

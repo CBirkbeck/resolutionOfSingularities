@@ -40,12 +40,14 @@ theorem norm_aeval_lt_of_norm_coeff_lt (hy : ∀ a, ‖y a‖ ≤ 1) (G : MvPoly
     (h : ∀ I, ‖G.coeff I‖ < t) : ‖aeval y G‖ < t := by
   obtain ⟨I, hI⟩ := exists_norm_aeval_le_norm_coeff hy G; exact hI.trans_lt (h I)
 
+omit [IsUltrametricDist E] in
 theorem aeval_mem_of_forall_mem {R : Subalgebra P E} (hyR : ∀ a, y a ∈ R) (G : MvPolynomial (Fin m) P) :
     aeval y G ∈ R := by
   have : aeval y G ∈ Algebra.adjoin P (Set.range y) := by
     rw [Algebra.adjoin_range_eq_range_aeval]; exact ⟨G, rfl⟩
   exact Algebra.adjoin_le (Set.range_subset_iff.2 hyR) this
 
+omit [IsUltrametricDist E] in
 theorem exists_norm_sub_aeval_div_lt_of_mem_closure {x : E}
     (hx : x ∈ closure (IntermediateField.adjoin P (Set.range y) : Set E)) {ε : ℝ} (hε : 0 < ε) :
     ∃ a b : MvPolynomial (Fin m) P, aeval y b ≠ 0 ∧ ‖x - aeval y a / aeval y b‖ < ε := by

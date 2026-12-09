@@ -23,11 +23,11 @@ theorem existsLaterInductionDatum_of_torusStableOfLaterVariables (hT : TorusStab
     exact_mod_cast h
   have hb0 : ∀ i, b i ≠ 0 := fun i h0 => by
     have := hbn i
-    rw [h0, nnnorm_zero] at this
+    rw [h0, nnNorm_zero] at this
     exact (hrb i).1.ne this
   have hu0 : Y.u ≠ 0 := fun h0 => by
     have h := (MonomialElements.nnnorm_parameter_and_nnnorm_pushVariables Y).1
-    rw [h0, nnnorm_zero] at h
+    rw [h0, nnNorm_zero] at h
     exact Y.ru_pos.ne h
   have hEK : Algebra.EssFiniteType k (adjoinTuple K₀ T) := essFiniteType_adjoinTuple hS.1 T
   have hE1 : Algebra.EssFiniteType k (adjoinTuple (adjoinTuple K₀' T₁) (Fin.append a Y.c)) :=

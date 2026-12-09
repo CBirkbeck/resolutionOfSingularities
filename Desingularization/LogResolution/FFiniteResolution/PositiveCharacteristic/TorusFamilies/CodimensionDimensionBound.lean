@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem codDim_of_modelProperties (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (hResidueGradingTrdeg : GlobalPresentations.ResidueGradingTrdeg k) (hM : BirationalSubalgebras.ModelProperties k) :
     Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.HasCodimLEEffectiveDimAddRank k := by
   intro A w hw

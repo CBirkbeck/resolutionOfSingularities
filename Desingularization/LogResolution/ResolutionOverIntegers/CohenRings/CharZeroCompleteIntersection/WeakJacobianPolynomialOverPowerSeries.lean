@@ -80,11 +80,11 @@ theorem weakJacobianCondition_pderivOverPowerSeries_succ (m N : ℕ) [CharZero �
         · simp only [polynomialDerFamily, Option.elim, finSuccIndexMap]
           rw [polynomialCoeffDer_X, pderivOverPowerSeries_inl_X, map_zero]
         · simp only [polynomialDerFamily, Option.elim, finSuccIndexMap]
-          rw [polynomialCoeffDer_X, pderivOverPowerSeries_inr_X, Pi.single_apply, if_neg (Fin.succ_ne_zero i).symm, map_zero]
+          rw [polynomialCoeffDer_X, pderivOverPowerSeries_inr_X, Pi.single_apply, ite_eq_right (Fin.succ_ne_zero i).symm, map_zero]
       · rw [heS]
         rcases l with _ | i | i
         · simp only [polynomialDerFamily, Option.elim, finSuccIndexMap]
-          rw [polynomialDerivative_apply, Polynomial.derivative_C, pderivOverPowerSeries_inr_X, Pi.single_apply, if_neg (Fin.succ_ne_zero j),
+          rw [polynomialDerivative_apply, Polynomial.derivative_C, pderivOverPowerSeries_inr_X, Pi.single_apply, ite_eq_right (Fin.succ_ne_zero j),
             map_zero]
         · simp only [polynomialDerFamily, Option.elim, finSuccIndexMap]
           rw [polynomialCoeffDer_C, pderivOverPowerSeries_inl_X, pderivOverPowerSeries_inl_X, map_zero, map_zero]
@@ -92,7 +92,7 @@ theorem weakJacobianCondition_pderivOverPowerSeries_succ (m N : ℕ) [CharZero �
           rw [polynomialCoeffDer_C, pderivOverPowerSeries_inr_X, pderivOverPowerSeries_inr_X, Pi.single_apply, Pi.single_apply]
           by_cases hij : j = i
           · subst hij; simp
-          · rw [if_neg hij, if_neg (fun h => hij (Fin.succ_injective _ h)), map_zero, map_zero]
+          · rw [ite_eq_right hij, ite_eq_right (fun h => hij (Fin.succ_injective _ h)), map_zero, map_zero]
   · exact (weakJacobianCondition_iff_forall_weakJacobianConditionAt _).1 hpoly _ (Ideal.comap_isPrime _ _)
 
 theorem weakJacobianCondition_pderivOverPowerSeries (m N : ℕ) [CharZero κ] : WeakJacobianCondition (pderivOverPowerSeries κ m N) := by

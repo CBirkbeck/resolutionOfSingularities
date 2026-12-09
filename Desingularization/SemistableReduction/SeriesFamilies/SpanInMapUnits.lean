@@ -35,6 +35,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 lemma map_div_param_mem_of_mem_powIdeal (hI : CoherentIdealProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hM : 0 < M) {Pc R : Subalgebra k A.K} (hPc : Pc ∈ wallQuotientOpen A N M a b) (hR : R ∈ A.space) (hPl : IsLocalSubalgebra Pc)
     (hdR : Desingularization.LogRegularModels.Dominates Pc R) {f₀ g₀ : A.K} (hf0 : f₀ ≠ 0) (hg0 : g₀ ≠ 0)
@@ -68,6 +69,7 @@ lemma map_div_param_mem_of_mem_powIdeal (hI : CoherentIdealProperties k) {A B : 
   rw [hid]
   exact Q.mul_mem (hPQ _ hq) huQ
 
+omit [Desingularization.PerfectBaseField k] in
 lemma spanIn_map_eq_iff_isUnit {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
     {R₀ : Subalgebra k A.K} {O : Subalgebra k B.K} (hle : R₀ ≤ O.comap i) {f₀ g₀ : A.K} (hf0 : f₀ ≠ 0)
     (hg0 : g₀ ≠ 0) (hμ0 : μ ≠ 0)

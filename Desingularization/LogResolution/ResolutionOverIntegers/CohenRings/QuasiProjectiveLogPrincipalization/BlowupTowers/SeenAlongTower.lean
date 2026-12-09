@@ -51,8 +51,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hsLo : IsOpenSubspace (W L) (normalizedBlowup D.X2.F.X sL)) (hsbo : IsOpenSubspace (W 0) (normalizedBlowup D.X2.F.X sb))
     (hps : IsSeenMonomiallyAt (T.X' i).F s₀ I w) :
     IsDominatedByMonomials D.X2.F sL sb w₂ ∧ IsDominatedByMonomials D.X2.F sb sL w₂ := by
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
-  haveI : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
   have hπ := isPrincipalAt_boundaryIdeal hB (T.X' i)
   obtain ⟨P, hP⟩ := hBE₂ w₂ ⟨hw₂L.1, idealNorm_boundaryIdeal_lt_one hw₂L⟩
   have hPi : ∀ j ≤ L, P ∈ boundaryPoints (Vp := V) (t := tb) D.X2.F (W j) := fun j hj => by

@@ -121,7 +121,7 @@ lemma eq_sum_coeff_smul_of_mem_span {d : ℕ} (F : Fin d → MvPolynomial (Fin m
   obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun H).1 hQ
   refine Finset.sum_congr rfl fun s _ => ?_
   congr 1
-  simp [coeff_sum, AddMonoidAlgebra.coeff_smul_apply, hp]
+  simp [hp]
 
 lemma map_mul_map_inv_eq_one (T : E →+* H) (M : Matrix (Fin m) (Fin m) E) (huM : IsUnit M.det) :
     M.map T * M⁻¹.map T = 1 := by

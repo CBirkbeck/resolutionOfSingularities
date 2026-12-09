@@ -156,6 +156,7 @@ theorem exists_isUnitTimesMonomial_conductor (hκ : IsFrobeniusFinite p κ) (t :
   rw [hc J, Finset.mul_sum]
   exact Finset.sum_congr rfl fun I _ => by ring
 
+omit [CharP κ p] in
 theorem isPIndependent_and_pSpansWithin_of_sub_mem_pow (hv : ∀ f ∈ S, v f ≤ 1) (hinv : ∀ f ∈ S, v f = 1 → f⁻¹ ∈ S) {t' t : ι → F} (hI : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPIndependent p t')
     (ht' : ∀ i, t' i ∈ S) (hS : PSpansWithin p (S : Set F) t') {μ : F} (hμS : μ ∈ S) (hμ : v μ < 1)
     (ht : ∀ i, ∃ z ∈ S, t i = t' i + μ ^ p * z) : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPIndependent p t ∧ PSpansWithin p (S : Set F) t := by

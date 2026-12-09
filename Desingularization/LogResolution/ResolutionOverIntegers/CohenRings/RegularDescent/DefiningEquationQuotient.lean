@@ -46,25 +46,29 @@ variable {p : ℕ} [hp : Fact p.Prime] {A S : Type u} [CommRing A] [CommRing S] 
   (fch : ChartOfAffine C A (Ideal.span {x})) (hxι : fch.ι x = Ideal.Quotient.mk _ C.monomial)
 include hxι
 
+omit hp in
 theorem exists_sub_toQuotient_eq_pow_mul (m : ℕ) (b : S ⧸ Ideal.span {StrictLogChart.definingEquation p C}) :
     ∃ (r : A) (y : S ⧸ Ideal.span {StrictLogChart.definingEquation p C}), b - fch.ι r = fch.ι x ^ m * y := by
   obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective b
   obtain ⟨r, y, h⟩ := (fch.modπ m).1 s
   exact ⟨r, Ideal.Quotient.mk _ y, by rw [h, hxι, map_mul, map_pow]⟩
 
+omit hp in
 theorem mem_span_pow_of_toQuotient_eq_pow_mul (m : ℕ) (r : A) (h : ∃ y : S ⧸ Ideal.span {StrictLogChart.definingEquation p C}, fch.ι r = fch.ι x ^ m * y) :
     r ∈ Ideal.span {x} ^ m := by
   obtain ⟨y, hy⟩ := h
   obtain ⟨y', rfl⟩ := Ideal.Quotient.mk_surjective y
   exact (fch.modπ m).2 r ⟨y', by rw [hy, hxι, map_mul, map_pow]⟩
 
+omit hp in
 theorem quotientMk_natCast_eq_toQuotient_mul_cofactor : (Ideal.Quotient.mk (Ideal.span {StrictLogChart.definingEquation p C}) (p : S)) =
     fch.ι x * Ideal.Quotient.mk _ C.g := by
   rw [hxι, ← map_mul, Ideal.Quotient.mk_eq_mk_iff_sub_mem]
   exact Ideal.mem_span_singleton_self _
 
+omit hp in
 theorem isAdicComplete_quotient_definingEquation : IsAdicComplete (Ideal.span {fch.ι x}) (S ⧸ Ideal.span {StrictLogChart.definingEquation p C}) := by
-  haveI := C.noeth
+  have := C.noeth
   have h := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusIdealRefinement.isAdicComplete_map_quotient _ C.complete (Ideal.span {StrictLogChart.definingEquation p C})
   have e : (Ideal.span {(p : S), ∏ i, C.τ (MvPolynomial.X i) ^ C.α i}).map
       (Ideal.Quotient.mk (Ideal.span {StrictLogChart.definingEquation p C})) = Ideal.span {fch.ι x} := by
@@ -79,13 +83,15 @@ theorem isAdicComplete_quotient_definingEquation : IsAdicComplete (Ideal.span {f
   rw [e] at h
   exact h
 
+omit hp in
 theorem natCast_mem_span_singleton : (p : A) ∈ Ideal.span {x} := by
   have := mem_span_pow_of_toQuotient_eq_pow_mul fch hxι 1 (p : A) ⟨Ideal.Quotient.mk _ C.g, by rw [map_natCast, pow_one, ← quotientMk_natCast_eq_toQuotient_mul_cofactor fch hxι]; rfl⟩
   rwa [pow_one] at this
 
+omit hp in
 theorem flat_quotient_definingEquation [IsNoetherianRing A] :
     letI := fch.ι.toAlgebra; Module.Flat A (S ⧸ Ideal.span {StrictLogChart.definingEquation p C}) := by
-  letI := fch.ι.toAlgebra
+  let := fch.ι.toAlgebra
   exact flat_of_isAdicComplete (x := x) (fun m b => exists_sub_toQuotient_eq_pow_mul fch hxι m b) (fun m r h => mem_span_pow_of_toQuotient_eq_pow_mul fch hxι m r h)
     (isAdicComplete_quotient_definingEquation fch hxι)
 

@@ -79,7 +79,7 @@ def IsCancellableDenominator (R : Subalgebra k K) (H : MvPowerSeries σ K) (y : 
     HasCoeffsIn (R : Set K) (F * C y⁻¹)
 
 theorem isCancellableDenominator_of_isUnitIn {R : Subalgebra k K} {H : MvPowerSeries σ K} {u : K} (hu : Desingularization.LogRegularModels.IsUnitIn R u) : IsCancellableDenominator R H u :=
-  ⟨hu.1, hu.2.1, fun F _ hF _ _ => hasCoeffsIn_mul hF (hasCoeffsIn_C hu.2.2)⟩
+  ⟨hu.1, hu.2.1, fun _ _ hF _ _ => hasCoeffsIn_mul hF (hasCoeffsIn_C hu.2.2)⟩
 
 theorem isCancellableDenominator_mul {R : Subalgebra k K} {H : MvPowerSeries σ K} {y₁ y₂ : K} (h₁ : IsCancellableDenominator R H y₁)
     (h₂ : IsCancellableDenominator R H y₂) : IsCancellableDenominator R H (y₁ * y₂) := by
@@ -96,7 +96,7 @@ theorem isCancellableDenominator_mul {R : Subalgebra k K} {H : MvPowerSeries σ 
 theorem isCancellableDenominator_pow {R : Subalgebra k K} {H : MvPowerSeries σ K} {y : K} (h : IsCancellableDenominator R H y) (n : ℕ) :
     IsCancellableDenominator R H (y ^ n) := by
   induction n with
-  | zero => simpa using isCancellableDenominator_of_isUnitIn (H := H) (R := R) ⟨Subalgebra.one_mem _, one_ne_zero, by simpa using Subalgebra.one_mem R⟩
+  | zero => simpa using isCancellableDenominator_of_isUnitIn (H := H) (R := R) ⟨Subalgebra.one_mem _, one_ne_zero, by simp⟩
   | succ n ih => rw [pow_succ]; exact isCancellableDenominator_mul ih h
 
 theorem isCancellableDenominator_of_prime (m : MonomialOrder σ) {R : Subalgebra k K} {H : MvPowerSeries σ K} {x : K}
@@ -110,7 +110,7 @@ theorem isCancellableDenominator_of_prime (m : MonomialOrder σ) {R : Subalgebra
 theorem isCancellableDenominator_prod_pow {R : Subalgebra k K} {H : MvPowerSeries σ K} {r : ℕ} (x : Fin r → K)
     (hx : ∀ i, IsCancellableDenominator R H (x i)) (β : Fin r → ℕ) : IsCancellableDenominator R H (∏ i, x i ^ β i) := by
   refine Finset.prod_induction _ (IsCancellableDenominator R H) (fun a b ha hb => isCancellableDenominator_mul ha hb) ?_ fun i _ => isCancellableDenominator_pow (hx i) _
-  exact isCancellableDenominator_of_isUnitIn ⟨Subalgebra.one_mem _, one_ne_zero, by simpa using Subalgebra.one_mem R⟩
+  exact isCancellableDenominator_of_isUnitIn ⟨Subalgebra.one_mem _, one_ne_zero, by simp⟩
 
 theorem zpow_mul_pow_neg_toNat {x : K} (hx : x ≠ 0) (n : ℤ) : x ^ n * x ^ (-n).toNat = x ^ n.toNat := by
   rcases le_or_gt 0 n with h | h

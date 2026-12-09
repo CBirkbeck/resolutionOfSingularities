@@ -13,6 +13,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {σ : Type}
 
 def CoeffsNormLeOne (F : MvPowerSeries σ Q) : Prop := ∀ I, ‖coeff I F‖ ≤ 1
 
+omit [IsUltrametricDist Q] in
 lemma coeffsNormLeOne_C {a : Q} (ha : ‖a‖ ≤ 1) : CoeffsNormLeOne (C a : MvPowerSeries σ Q) := fun I => by
   classical
   rw [coeff_C]
@@ -20,9 +21,11 @@ lemma coeffsNormLeOne_C {a : Q} (ha : ‖a‖ ≤ 1) : CoeffsNormLeOne (C a : Mv
   · exact ha
   · simp
 
+omit [IsUltrametricDist Q] in
 lemma coeffsNormLeOne_one : CoeffsNormLeOne (1 : MvPowerSeries σ Q) := by
   simpa using coeffsNormLeOne_C (σ := σ) (a := (1 : Q)) (by simp)
 
+omit [IsUltrametricDist Q] in
 lemma coeffsNormLeOne_zero : CoeffsNormLeOne (0 : MvPowerSeries σ Q) := fun I => by simp
 
 lemma coeffsNormLeOne_add {F G : MvPowerSeries σ Q} (hF : CoeffsNormLeOne F) (hG : CoeffsNormLeOne G) : CoeffsNormLeOne (F + G) := fun I => by

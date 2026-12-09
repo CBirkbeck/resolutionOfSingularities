@@ -45,7 +45,7 @@ theorem isUnitIn_of_isUnitIn_restrictResidue (hB : IsLocalSubalgebra B) (hρ : I
     · simpa using h4
   exact Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LocalSubalgebras.IsUnitIn.of_mul_left h3 b.2 g.2
 
-theorem isUnitIn_restrictResidue (hρ : IsResidueMap ξ ρ) (h : B ≤ ξ) (b : B) (hu : IsUnitIn B b) :
+theorem isUnitIn_restrictResidue (_ : IsResidueMap ξ ρ) (h : B ≤ ξ) (b : B) (hu : IsUnitIn B b) :
     IsUnitIn (residueImage ρ B) (restrictResidue ρ h b) := by
   have hb' : (⟨(b : K)⁻¹, hu.2.2⟩ : B) * b = 1 := Subtype.ext (inv_mul_cancel₀ hu.2.1)
   have e : restrictResidue ρ h ⟨(b : K)⁻¹, hu.2.2⟩ * restrictResidue ρ h b = 1 := by rw [← map_mul, hb', map_one]

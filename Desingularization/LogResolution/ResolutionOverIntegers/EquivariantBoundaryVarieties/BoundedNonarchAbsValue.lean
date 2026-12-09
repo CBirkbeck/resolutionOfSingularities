@@ -28,13 +28,16 @@ def ker (hv : IsBoundedNonarchAbsValue v) : Ideal A where
     simp only [Set.mem_ofPred_eq, smul_eq_mul] at ha ⊢
     rw [hv.mul, ha, mul_zero]
 
+omit [FaithfulSMul k K] in
 theorem mem_ker (hv : IsBoundedNonarchAbsValue v) {a : A} : a ∈ ker hv ↔ v a = 0 := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem ker_isPrime (hv : IsBoundedNonarchAbsValue v) : (ker hv).IsPrime := by
   refine ⟨?_, fun {a b} h => ?_⟩
   · rw [Ne, Ideal.eq_top_iff_one, mem_ker, hv.one]; exact one_ne_zero
   · rw [mem_ker, hv.mul] at h; exact mul_eq_zero.1 h
 
+omit [FaithfulSMul k K] in
 theorem coe_ne_zero_of_ne_zero (hv : IsBoundedNonarchAbsValue v) {b : A} (hb : v b ≠ 0) : (b : K) ≠ 0 :=
   fun h => hb (by rw [show b = 0 from Subtype.ext h]; exact hv.zero)
 
@@ -42,10 +45,11 @@ noncomputable def extendDiv (v : A → ℝ) (x : K) : ℝ := by
   classical
   exact if h : ∃ a b : A, v b ≠ 0 ∧ x = a / b then v h.choose / v h.choose_spec.choose else 0
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_div (hv : IsBoundedNonarchAbsValue v) (a b : A) (hb : v b ≠ 0) : extendDiv v ((a : K) / b) = v a / v b := by
   have h : ∃ a' b' : A, v b' ≠ 0 ∧ (a : K) / b = a' / b' := ⟨a, b, hb, rfl⟩
   unfold extendDiv
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   obtain ⟨hb', e⟩ := h.choose_spec.choose_spec
   rw [div_eq_div_iff (coe_ne_zero_of_ne_zero hv hb) (coe_ne_zero_of_ne_zero hv hb')] at e
   have e' : a * h.choose_spec.choose = h.choose * b := Subtype.ext (by push_cast; exact e)
@@ -54,22 +58,27 @@ theorem extendDiv_div (hv : IsBoundedNonarchAbsValue v) (a b : A) (hb : v b ≠ 
   rw [div_eq_div_iff hb' hb]
   linarith
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_coe (hv : IsBoundedNonarchAbsValue v) (a : A) : extendDiv v a = v a := by
   have := extendDiv_div hv a 1 (by rw [hv.one]; exact one_ne_zero)
   simpa [hv.one] using this
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_one (hv : IsBoundedNonarchAbsValue v) : extendDiv v 1 = 1 := by
   have := extendDiv_coe hv 1
   simpa [hv.one] using this
 
+omit [FaithfulSMul k K] in
 theorem mem_localizationAt_ker_iff (hv : IsBoundedNonarchAbsValue v) {x : K} : x ∈ localizationAt A (ker hv) ↔ ∃ a b : A, v b ≠ 0 ∧ x = a / b :=
   SeparatedLocalization.mem_localizationAt_iff (ker_isPrime hv)
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_nonneg (hv : IsBoundedNonarchAbsValue v) (x : K) : 0 ≤ extendDiv v x := by
   unfold extendDiv; split_ifs
   · exact div_nonneg (hv.nonneg _) (hv.nonneg _)
   · exact le_rfl
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_eq_zero_iff (hv : IsBoundedNonarchAbsValue v) (x : K) (hx : x ∈ localizationAt A (ker hv)) :
     extendDiv v x = 0 ↔ ¬ IsUnitIn (localizationAt A (ker hv)) x := by
   obtain ⟨a, b, hb, rfl⟩ := (mem_localizationAt_ker_iff hv).1 hx
@@ -89,6 +98,7 @@ theorem extendDiv_eq_zero_iff (hv : IsBoundedNonarchAbsValue v) (x : K) (hx : x 
     refine ⟨hx, div_ne_zero (coe_ne_zero_of_ne_zero hv ha) (coe_ne_zero_of_ne_zero hv hb), ?_⟩
     rw [inv_div]; exact (mem_localizationAt_ker_iff hv).2 ⟨b, a, ha, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_mul (hv : IsBoundedNonarchAbsValue v) (x : K) (hx : x ∈ localizationAt A (ker hv)) (y : K) (hy : y ∈ localizationAt A (ker hv)) :
     extendDiv v (x * y) = extendDiv v x * extendDiv v y := by
   obtain ⟨a, b, hb, rfl⟩ := (mem_localizationAt_ker_iff hv).1 hx
@@ -98,6 +108,7 @@ theorem extendDiv_mul (hv : IsBoundedNonarchAbsValue v) (x : K) (hx : x ∈ loca
     push_cast; rw [div_mul_div_comm]
   rw [e, extendDiv_div hv _ _ hbd, extendDiv_div hv _ _ hb, extendDiv_div hv _ _ hd, hv.mul, hv.mul, div_mul_div_comm]
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_add_le (hv : IsBoundedNonarchAbsValue v) (x : K) (hx : x ∈ localizationAt A (ker hv)) (y : K) (hy : y ∈ localizationAt A (ker hv)) :
     extendDiv v (x + y) ≤ max (extendDiv v x) (extendDiv v y) := by
   obtain ⟨a, b, hb, rfl⟩ := (mem_localizationAt_ker_iff hv).1 hx
@@ -117,7 +128,7 @@ noncomputable def toPoint (hv : IsBoundedNonarchAbsValue v) : LocalSeminorm k K 
   R := localizationAt A (ker hv)
   v := extendDiv v
   junk := fun x hx => by
-    unfold extendDiv; rw [dif_neg]; exact fun h => hx ((mem_localizationAt_ker_iff hv).2 h)
+    unfold extendDiv; rw [dite_eq_right]; exact fun h => hx ((mem_localizationAt_ker_iff hv).2 h)
   nonneg := extendDiv_nonneg hv
   one := extendDiv_one hv
   mul := extendDiv_mul hv
@@ -127,8 +138,11 @@ noncomputable def toPoint (hv : IsBoundedNonarchAbsValue v) : LocalSeminorm k K 
       _ ≤ 1 := hv.le_one _
   supp := extendDiv_eq_zero_iff hv
 
+omit [FaithfulSMul k K] in
 theorem toPoint_point (hv : IsBoundedNonarchAbsValue v) : (toPoint hv).R = localizationAt A (ker hv) := rfl
+omit [FaithfulSMul k K] in
 theorem toPoint_toFun_coe (hv : IsBoundedNonarchAbsValue v) (a : A) : (toPoint hv).v a = v a := extendDiv_coe hv a
+omit [FaithfulSMul k K] in
 theorem toPoint_point_mem_spec (hv : IsBoundedNonarchAbsValue v) : (toPoint hv).R ∈ spec A := ⟨ker hv, ker_isPrime hv, rfl⟩
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IdealNormsSeparatePoints

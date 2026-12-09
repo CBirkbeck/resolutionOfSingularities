@@ -114,6 +114,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     algebraMap _ (UntiltField Vp (j (c.C.definingEquation p))) (liftSpecializationOnChart Vp c j (algebraMap k c.A x)) :=
   liftSpecialization_mk Vp c j (algebraMap k c.A x)
 
+omit [IsDomain (UntiltRing Vp (j (StrictLogChart.definingEquation p c.C)))] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.LiftSpecialization.untiltRingNorm_le_one (hC : UntiltFieldIsValued Vp) (hD : IsDistinguished Vp (j (c.C.definingEquation p))) (x : UntiltRing Vp (j (c.C.definingEquation p))) :
     untiltRingNorm Vp (j (c.C.definingEquation p)) x ≤ 1 := by
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
@@ -185,7 +186,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨fun a ha => ⟨hAP a ha, ?_⟩, hL, fun a s hs => ⟨hAP _ a.2, ?_⟩⟩
   · show (liftPoint Vp c j hC hL hD t hsc).seminorm a ≤ 1
     unfold UntiltPoint.seminorm
-    rw [dif_pos (hAP _ ha)]
+    rw [dite_eq_left (hAP _ ha)]
     show (untiltFieldNorm Vp _ (liftSpecialization Vp c j ⟨_, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ (⟨a, ha⟩ : c.A).2⟩) : ℝ) ≤ 1
     rw [liftSpecialization_mk, (hC _ hD).2.2.2.2.2.1]
     exact_mod_cast untiltRingNorm_le_one Vp c j hC hD _

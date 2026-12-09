@@ -36,7 +36,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (τ : Fin c.n → O) (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift Vp c.C j τ) (hD : IsDistinguished Vp (j (c.C.definingEquation p))) :
     ∃ P : UntiltPoint Vp k K t, P ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltTube F V ∧ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c (AlgHom.id k K) P j τ := by
   have hC : UntiltFieldIsValued Vp := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued Vp
-  haveI : IsDomain (UntiltRing Vp (j (c.C.definingEquation p))) := (hC _ hD).2.1
+  have : IsDomain (UntiltRing Vp (j (c.C.definingEquation p))) := (hC _ hD).2.1
   have hsc' : ∀ R ∈ spec c.A, ∀ i, algebraMap k K (t i) ∈ pullback F.X F.π R := by
     intro R hR i
     obtain ⟨W, ⟨J, -, hWJ⟩, hVW⟩ := hM
@@ -65,10 +65,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have := Submodule.smul_mem (Submodule.span P.R {g}) (⟨g⁻¹, hgU.2.2⟩ : P.R) (Submodule.subset_span rfl)
     have e : ((⟨g⁻¹, hgU.2.2⟩ : P.R) : K) * g = 1 := inv_mul_cancel₀ hgU.2.1
     rwa [Subalgebra.smul_def, smul_eq_mul, e] at this
-  haveI := isLocalRing_support hC P
+  have := isLocalRing_support hC P
   obtain ⟨hPX, hP1⟩ := mem_space_of_mem_normalizedBlowup F hJ (S := P.R) (hVW.1 (c.sub hsp)) h1
   have hAball : c.A ≤ unitBall hC P := fun a ha => hA a ha
-  haveI := isLocalRing_unitBall hC P
+  have := isLocalRing_unitBall hC P
   let q' : Ideal c.A := Ideal.comap (Subalgebra.inclusion hAball).toRingHom
     (IsLocalRing.maximalIdeal (unitBall hC P))
   have hq' : q'.IsPrime := Ideal.IsPrime.comap _
@@ -141,8 +141,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
     (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ)
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.untiltPointsInTubeUnderPointHyp : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.UntiltPointsInTubeUnderPointHyp Λ p κ red s t φ := by
-  intro hW K K' _ _ _ _ _ _ _ _ F₀ N l X' V O _ _ _ Vp hs
-  intro c P₀ j₀ j τ₀ τ _ _ hL hD _ _
+  intro hW K K' _ _ _ _ _ _ _ _ F₀ N l X' V O _ _ _ Vp hs c P₀ j₀ j τ₀ τ _ _ hL hD _ _
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.LiftSpecialization.exists_untiltPoint_mem_untiltTube_isChartLift X'.F (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PrincipalBoundaryIdeal.boundaryContainsParameters_frameOverBase (by have := hW.noeth; exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.chartAxioms_of_isNoetherianRing Λ) F₀.algebraMap_mem_boundaryIdeal X') V hs.2.2.1.2.2.2 c j τ hL hD
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.tubePointsLiftUnderPointHyp : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.TubePointsLiftUnderPointHyp Λ p κ red s t φ := by
@@ -151,8 +150,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ballReadOfResidueStandingHyp_of_existsLiftNear (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SeparatedLiftNearBall.ExistsLiftNearOfMemBallOfSeparated Λ) (hN : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupIsVariety Λ) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BallReadOfResidueStandingHyp Λ p κ red s t φ := by
-  intro _ K K' _ _ _ _ _ _ _ _ F₀ N l X' V O _ _ _ Vp hs
-  intro c P Q j τ r strict hP hr hs' hQ
+  intro _ K K' _ _ _ _ _ _ _ _ F₀ N l X' V O _ _ _ Vp hs c P Q j τ r strict hP hr hs' hQ
   obtain ⟨W, ⟨J, hJ, hWJ⟩, hVW⟩ := hs.2.2.1.2.2.2
   have hW : IsNormalVariety W := by
     rw [hWJ]

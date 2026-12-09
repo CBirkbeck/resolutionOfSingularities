@@ -20,13 +20,14 @@ theorem prod_unitMonomial_pow_eq_laurentMonomial (m : Fin D.c' →₀ ℕ) : ∏
   rw [laurentMonomial_zsmul, zpow_natCast]
   rfl
 
+omit hu in
 theorem laurentMonomial_unitMonomialExponent_eq_mul (m : Fin D.c' →₀ ℕ) : laurentMonomial (Sum.elim x T) (unitMonomialExponent D m) =
     laurentMonomial x (fun j => unitMonomialExponent D m (Sum.inl j)) * laurentMonomial T (fun i => unitMonomialExponent D m (Sum.inr i)) := by
   rw [laurentMonomial_sum_eq_prod_mul_prod]; rfl
 
 theorem norm_laurentMonomial_unitMonomialExponent (m : Fin D.c' →₀ ℕ) : ‖laurentMonomial (Sum.elim x T) (unitMonomialExponent D m)‖ = 1 := by
   rw [← prod_unitMonomial_pow_eq_laurentMonomial D hu, norm_prod]
-  exact Finset.prod_eq_one fun l _ => by rw [norm_pow, D.norm_unitMonomial hu l, one_pow]
+  exact Finset.prod_eq_one fun l _ => by rw [norm_pow, D.norm_unitMonomial l, one_pow]
 
 theorem unitMonomialExponent_injective (hVx : Desingularization.MultiplicativelyIndependentValues (normValuation (Ω)) x) {m m' : Fin D.c' →₀ ℕ}
     (h : (fun i => unitMonomialExponent D m (Sum.inr i)) = (fun i => unitMonomialExponent D m' (Sum.inr i))) : m = m' := by
@@ -34,7 +35,7 @@ theorem unitMonomialExponent_injective (hVx : Desingularization.Multiplicatively
   have hT : ∀ i, T i ≠ 0 := fun i => hu (Sum.inr i)
   have e1 := norm_laurentMonomial_unitMonomialExponent D hu m
   have e2 := norm_laurentMonomial_unitMonomialExponent D hu m'
-  rw [laurentMonomial_unitMonomialExponent_eq_mul D hu, norm_mul] at e1 e2
+  rw [laurentMonomial_unitMonomialExponent_eq_mul D, norm_mul] at e1 e2
   rw [h] at e1
   have hTn : ‖laurentMonomial T (fun i => unitMonomialExponent D m' (Sum.inr i))‖ ≠ 0 := norm_ne_zero_iff.2 (laurentMonomial_ne_zero hT _)
   have h1 : ‖laurentMonomial x (fun j => unitMonomialExponent D m (Sum.inl j))‖ = ‖laurentMonomial x (fun j => unitMonomialExponent D m' (Sum.inl j))‖ :=
@@ -46,7 +47,7 @@ theorem unitMonomialExponent_injective (hVx : Desingularization.Multiplicatively
     rw [hm, norm_mul, norm_inv, h1]
     exact mul_inv_cancel₀ (norm_ne_zero_iff.2 (laurentMonomial_ne_zero hx _))
   have hw : ∏ i, normValuation (Ω) (x i) ^ a i = 1 := by
-    have : normValuation (Ω) (laurentMonomial x a) = 1 := NNReal.eq (by rw [normValuation_apply, coe_nnnorm, NNReal.coe_one]; exact hn)
+    have : normValuation (Ω) (laurentMonomial x a) = 1 := NNReal.eq (by rw [normValuation_apply, coe_nnNorm, NNReal.coe_one]; exact hn)
     rw [← this, laurentMonomial, map_prod]
     exact Finset.prod_congr rfl fun i _ => (map_zpow₀ _ _ _).symm
   have ha0 := hVx.2 a hw
@@ -68,7 +69,7 @@ end UnitMonomialExponent
 
 theorem isGaussTuple_unitMonomial {K : IntermediateField k Ω} (C₀ : ValuationChart (normValuation Ω) K) {jT : ℕ} {T : Fin jT → Ω} (hT0 : ∀ i, T i ≠ 0)
     (hG : IsGaussTuple (normValuation Ω) K.val T (fun i => ‖T i‖₊)) (D : MonomialBasisChange C₀.x T) (hu : ∀ o, Sum.elim C₀.x T o ≠ 0) :
-    Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K D.unitMonomial := by
+    Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K D.unitMonomial := by
   classical
   refine ⟨D.unitMonomial_ne_zero hu, fun P d => ?_⟩
   have h1 : ∀ i, normValuation Ω (D.unitMonomial i) = 1 := D.heq1
@@ -80,7 +81,7 @@ theorem isGaussTuple_unitMonomial {K : IntermediateField k Ω} (C₀ : Valuation
     prod_mem fun j _ => zpow_mem (C₀.mem_of_mem_centerRing (C₀.x_mem j).1) _
   let c : (Fin D.c' →₀ ℕ) → K := fun m => P.coeff m * ⟨_, hxK m⟩
   have ht : ∀ m, (c m : Ω) * laurentMonomial T (fun i => UnitMonomialExponent.unitMonomialExponent D m (Sum.inr i)) = (P.coeff m : K) * ∏ l, D.unitMonomial l ^ m l := fun m => by
-    rw [UnitMonomialExponent.prod_unitMonomial_pow_eq_laurentMonomial D hu, UnitMonomialExponent.laurentMonomial_unitMonomialExponent_eq_mul D hu]; simp only [c]; push_cast; ring
+    rw [UnitMonomialExponent.prod_unitMonomial_pow_eq_laurentMonomial D hu, UnitMonomialExponent.laurentMonomial_unitMonomialExponent_eq_mul D]; simp only [c]; push_cast; ring
   have h := norm_term_le_norm_sum_of_isGaussTuple hT0 hG P.support c (fun m i => UnitMonomialExponent.unitMonomialExponent D m (Sum.inr i))
     (fun m _ m' _ h => UnitMonomialExponent.unitMonomialExponent_injective D hu C₀.valIndep h) d hd
   simp only [ht] at h

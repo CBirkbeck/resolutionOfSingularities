@@ -6,8 +6,8 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 
 theorem stratumResolutionOfCodimZero_of_hasRelativeResolution {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k)
-    (hIc : IntegralClosureProperties k) (hN2 : NormalizedBlowupUniversalProperties k) (hSO : StableUnderIdealOps k) (hRE : ExistsRestrictionToClosure k) (hRestrictResolvable : RestrictionIsResolvableOfCoherent k) (hRS : StableIdealsRestrict k)
-    (hES : SncModelOfResolvable k) (hSG : RestrictionLogRegularNearNbhd k) (hGS : SncOnFiniteChartCover k) (hStrictlyStableIdeal : StrictlyStableIdealProperties k) (hCB : TransverseCutProperties k)
+    (hIc : IntegralClosureProperties k) (hN2 : NormalizedBlowupUniversalProperties k) (hSO : StableUnderIdealOps k) (hRE : ExistsRestrictionToClosure k) (_ : RestrictionIsResolvableOfCoherent k) (hRS : StableIdealsRestrict k)
+    (hES : SncModelOfResolvable k) (hSG : RestrictionLogRegularNearNbhd k) (hGS : SncOnFiniteChartCover k) (hStrictlyStableIdeal : StrictlyStableIdealProperties k) (_ : TransverseCutProperties k)
     (hMonomialIdeal : MonomialIdealProperties k) (hAll : ∀ B : LocalizedFrame k, B.HasRelativeResolution) : StratumResolutionOfCodimZero k := by
   intro A ξ r c m s E φ σ hS hc0 hcod hsm
   have hX : IsNormalSeparatedVariety A.space := A.F.var

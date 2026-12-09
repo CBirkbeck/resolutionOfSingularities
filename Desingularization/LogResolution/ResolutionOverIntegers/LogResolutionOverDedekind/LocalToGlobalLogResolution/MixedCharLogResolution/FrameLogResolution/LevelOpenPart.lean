@@ -40,6 +40,7 @@ end
 
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem levelOpenPartIsOpen : LevelOpenPartIsOpen.{u} p := by
   intro K _ _ F _ a b ha hb W V hW hVW r n
   have hI := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.idealSheafAxioms p
@@ -67,6 +68,7 @@ theorem levelOpenPartIsOpen : LevelOpenPartIsOpen.{u} p := by
 section
 variable {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem mem_and_one_mem_boundaryIdeal_of_mem_normalizedBlowup {F : EquivariantBoundaryVariety (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K 0} {V : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} {J : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K}
     (hVX : IsOpenSubspace V F.X) (hVv : IsNormalVariety V) (hJ : IsCoherentIdeal V J) (hJc : IsCosupportedIn V J (pullback F.X F.π))
     {S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hS : S ∈ normalizedBlowup V J) (h1 : (1 : K) ∈ pullback F.X F.π S) :
@@ -108,13 +110,14 @@ theorem mem_and_one_mem_boundaryIdeal_of_mem_normalizedBlowup {F : EquivariantBo
 
 end
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem unionOffBoundaryIsOpen : UnionOffBoundaryIsOpen.{u} p := by
   intro K _ _ F _ m D _ j0 hj0 V V₁ V₀ hVX hlog hV01 hV0n
   obtain ⟨J, hJi, -, hJc, rfl⟩ := hlog
   rcases V.eq_empty_or_nonempty with hE | hne
   · have h0 : {S | S ∈ normalizedBlowup V J ∧ (1 : K) ∈ pullback F.X F.π S} = ∅ := by
       ext S
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨⟨R, hR, -⟩, -⟩
       rw [hE] at hR; exact hR
     rw [h0, Set.union_empty]; exact ⟨hV0n, hV01⟩

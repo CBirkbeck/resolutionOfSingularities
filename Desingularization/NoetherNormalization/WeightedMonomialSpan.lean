@@ -37,7 +37,7 @@ theorem monomialSpan_mul_le (P Q R : ℕ → Prop) (h : ∀ i j, P i → Q j →
   exact ⟨e + e', by simp only [Set.mem_ofPred_eq, weight_add]; exact h _ _ he he', monomial_add a e e'⟩
 
 theorem monomialSpan_mono {P Q : ℕ → Prop} (h : ∀ i, P i → Q i) : monomialSpan (κ := κ) a P ≤ monomialSpan a Q :=
-  span_mono (Set.image_mono fun e he => h _ he)
+  span_mono (Set.image_mono fun _ he => h _ he)
 
 theorem monomialSpan_false : monomialSpan (κ := κ) a (fun _ => False) = ⊥ := by simp [monomialSpan]
 

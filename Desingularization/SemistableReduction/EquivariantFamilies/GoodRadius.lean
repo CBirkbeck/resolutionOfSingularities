@@ -46,6 +46,7 @@ section
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   {K : IntermediateField k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem norm_symm_apply_of_isometry {j' : Ω ≃ₐ[k] Ω} (hj : ∀ z, ‖j' z‖ = ‖z‖) (x : Ω) : ‖j'.symm x‖ = ‖x‖ := by
   rw [← hj (j'.symm x), AlgEquiv.apply_symm_apply]
 
@@ -84,7 +85,7 @@ open Desingularization.SemistableReduction.EquivariantActions.TranslatedPoint De
 
 theorem existsGoodRadius : ExistsGoodRadius.{u} := by
   intro k κ _ _ _ _ _ p _ _ hinf K hValuedFunctionField hLocalMonomialization hFull C j
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hw : ImmediateExtensions.IsTrivialOnBase k (Desingularization.AbsorbingWords.RealHahnSeries κ) (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) := fun c hc => normValuation_eq_one_iff.2 (norm_algebraMap_realHahnSeries_eq_one c hc)
   have htriv : ∀ c : k, ‖algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c‖ ≤ 1 := fun c => by
     by_cases hc : c = 0
@@ -135,7 +136,7 @@ theorem existsGoodRadius : ExistsGoodRadius.{u} := by
       have hfR : (f : Desingularization.AbsorbingWords.RealHahnSeries κ) ∈ C.R := by rw [hf]; exact coordinates_mem_localRing C i
       have := hQ₀' ⟨f, hfR⟩
       rw [this, (isTranslatedPoint_translatedPoint hb1).1 i ⟨f, hfR⟩ hf, translatedCoordinates, map_add, ← hjP f, hf]
-      split_ifs <;> (try simp [b'])
+      split_ifs <;> (simp [b'])
     · change ‖j' (Q₀' f) - P f‖ < ‖P f‖
       rw [← hjP f, ← map_sub, hj', hj']
       exact norm_extension_sub_lt_of_forall_norm_sub_lt hgood' hQ₀' f (fun h => hf (Subtype.ext h))
@@ -153,7 +154,7 @@ theorem existsGoodRadius : ExistsGoodRadius.{u} := by
       refine ⟨fun i f hf => ?_, fun f => ?_⟩
       · change j'.symm (Q ⟨f, mem_of_mem_localRing C f.2⟩) = translatedCoordinates C j b' i
         rw [hShift.2 i ⟨f, mem_of_mem_localRing C f.2⟩ hf, map_add, hsymm, translatedCoordinates, hf]
-        split_ifs <;> (try simp [b'])
+        split_ifs <;> (simp [b'])
       · change ‖j'.symm (Q ⟨f, mem_of_mem_localRing C f.2⟩) - f‖ < 1
         have e : ‖j'.symm (Q ⟨f, mem_of_mem_localRing C f.2⟩) - f‖ = ‖Q ⟨f, mem_of_mem_localRing C f.2⟩ - P ⟨f, mem_of_mem_localRing C f.2⟩‖ := by
           rw [← norm_symm_apply_of_isometry hj' (Q ⟨f, mem_of_mem_localRing C f.2⟩ - P ⟨f, mem_of_mem_localRing C f.2⟩), map_sub, hsymm f]

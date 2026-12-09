@@ -17,6 +17,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {p : ℕ} {m : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 private theorem charP_mvPowerSeries [CharP P p] : CharP (MvPowerSeries (Fin m) P) p :=
   charP_of_injective_ringHom (f := (C : P →+* MvPowerSeries (Fin m) P))
     (fun a b hab => by simpa using congrArg (coeff 0) hab) p
@@ -49,6 +50,7 @@ private theorem norm_coeff_mul_lt_one {f g : MvPowerSeries (Fin m) P} (hf : ∀ 
   rw [norm_mul]
   exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans_lt (hg _)
 
+omit [IsUltrametricDist P] in
 private theorem coeff_pow_eq_zero_of_degree_lt {δ : MvPowerSeries (Fin m) P} (h0 : constantCoeff δ = 0) :
     ∀ (n : ℕ) (J : Fin m →₀ ℕ), J.degree < n → coeff J (δ ^ n) = 0 := by
   intro n
@@ -200,6 +202,7 @@ private theorem norm_coeff_polynomialEval_le_one {ξ : Fin m → MvPowerSeries (
   exact norm_coeff_mul_le_one (fun J => by
     simpa only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe] using norm_coeff_aeval_le hξ (Q.coeff n) zero_le_one (hQ n) J) (norm_coeff_pow_le_one hw n) J
 
+omit [IsUltrametricDist P] in
 private theorem aeval_fin_cons_eq_eval_finSuccEquiv (ξ : Fin m → MvPowerSeries (Fin m) P) (w : MvPowerSeries (Fin m) P)
     (G0 : MvPolynomial (Fin (m + 1)) P) :
     MvPolynomial.aeval (Fin.cons w ξ : Fin (m + 1) → MvPowerSeries (Fin m) P) G0 =
@@ -332,15 +335,18 @@ variable {k : Type u} [Field k] {p : ℕ} {L P : Type u} [Field L] [Algebra k L]
 
 noncomputable def hullBaseEmbedding : P →+* G.E := G.ψ.comp (algebraMap P G.O)
 
+omit [IsUltrametricDist P] in
 theorem coe_algebraMap (a : P) : ((algebraMap P G.O a : G.O) : MvPowerSeries (Fin m) P) = C a := by
   rw [Subalgebra.coe_algebraMap, MvPowerSeries.algebraMap_apply]; rfl
 
+omit [IsUltrametricDist P] in
 theorem norm_hullBaseEmbedding (a : P) : ‖hullBaseEmbedding G a‖ = ‖a‖ := by
   show ‖G.ψ (algebraMap P G.O a)‖ = ‖a‖
   rw [G.iso, coe_algebraMap, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]
 
 noncomputable def hullBaseRange : Subfield G.E := (hullBaseEmbedding G).fieldRange
 
+omit [IsUltrametricDist P] in
 theorem isClosed_hullBaseRange [CompleteSpace P] : IsClosed (hullBaseRange G : Set G.E) := by
   have hiso : Isometry (hullBaseEmbedding G) := AddMonoidHomClass.isometry_of_norm (hullBaseEmbedding G) (norm_hullBaseEmbedding G)
   have e : (hullBaseRange G : Set G.E) = Set.range (hullBaseEmbedding G) := by
@@ -350,12 +356,14 @@ theorem isClosed_hullBaseRange [CompleteSpace P] : IsClosed (hullBaseRange G : S
 noncomputable def hullSeriesHom (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (hO : ∀ h, Ψ h ∈ G.O) : L →+* G.E :=
   G.ψ.comp ((Ψ : L →+* MvPowerSeries (Fin m) P).codRestrict G.O hO)
 
+omit [IsUltrametricDist P] in
 theorem hullSeriesHom_apply (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (hO : ∀ h, Ψ h ∈ G.O) (h : L) :
     hullSeriesHom G Ψ hO h = G.ψ ⟨Ψ h, hO h⟩ := rfl
 
 noncomputable def hullApproxHom (η : L →ₐ[k] P) (κM : Subfield L) : κM →+* G.E :=
   (hullBaseEmbedding G).comp ((η : L →+* P).comp κM.subtype)
 
+omit [IsUltrametricDist P] in
 theorem hullSeriesHom_apply_of_mem {B : IntermediateField k L} {η : L →ₐ[k] P} {Ψ : L →ₐ[k] MvPowerSeries (Fin m) P}
     (hctr : Desingularization.LogResolution.FiberSystems.IsContractingPolydisc B η Ψ) (hO : ∀ h, Ψ h ∈ G.O) (b : L) (hb : b ∈ B) :
     hullSeriesHom G Ψ hO b = hullBaseEmbedding G (η b) := by
@@ -669,12 +677,12 @@ theorem denseOrbit_of_card_lt_normResidueField (hTM : TensorNormMultiplicative.{
     DenseOrbit B (i.comp η) Ψ' := by
   classical
   intro r c h
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : IsAlgClosed P := hbig.ac
-  haveI : IsAlgClosed Q := hQ.ac
-  haveI : PerfectRing P p := PerfectField.toPerfectRing p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : IsAlgClosed P := hbig.ac
+  have : IsAlgClosed Q := hQ.ac
+  have : PerfectRing P p := PerfectField.toPerfectRing p
   obtain ⟨G⟩ := hGaussField m P hbig
-  haveI : CharP G.E p := charP_of_injective_ringHom (G.ψ.comp (algebraMap P G.O)).injective p
+  have : CharP G.E p := charP_of_injective_ringHom (G.ψ.comp (algebraMap P G.O)).injective p
   have hΨb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h) := fun h => ⟨_, hfib.ctr.contr h⟩
   have hΨO : ∀ h, Ψ h ∈ G.O := fun h => (G.O_eq _).2 (hΨb h)
   let ΨO : L →+* G.O := (Ψ : L →+* MvPowerSeries (Fin m) P).codRestrict G.O hΨO
@@ -699,13 +707,13 @@ theorem denseOrbit_of_card_lt_normResidueField (hTM : TensorNormMultiplicative.{
     rw [e1, G.iso, hsumO]
     obtain ⟨J, hJ'⟩ := ho c0 s
     exact hJ'.trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun b _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ ⟨1, h1 b⟩) J)
-  haveI : Infinite (MvPowerSeries (Fin m) P) := by
-    haveI := infinite_finsupp_fin hm
+  have : Infinite (MvPowerSeries (Fin m) P) := by
+    have := infinite_finsupp_fin hm
     refine Infinite.of_injective (fun I : Fin m →₀ ℕ => (MvPowerSeries.monomial I (1 : P) : MvPowerSeries (Fin m) P))
       fun I J hImageEq => ?_
     have := congrArg (coeff I) hImageEq
     simp only at this
-    rw [coeff_monomial, coeff_monomial, if_pos rfl] at this
+    rw [coeff_monomial, coeff_monomial, ite_eq_left rfl] at this
     split_ifs at this with h'
     · exact h'
     · exact absurd this one_ne_zero
@@ -775,7 +783,7 @@ theorem denseOrbit_of_card_lt_normResidueField (hTM : TensorNormMultiplicative.{
         rw [map_sum]
         refine Finset.sum_congr rfl fun s _ => ?_
         ext I
-        simp [coeff_map, hΨρ, hΨ', coeff_smul, i']
+        simp [coeff_map, hΨρ, hΨ', i']
       calc Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, ρ (c₀ s) • Ψ' (h₀ s))
           = Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, ρ (c₀ s) • map (i : P →+* Q) (Ψ (h₀ s))) := by simp only [hΨ']
         _ = Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, ρ (c₀ s) • Ψ₁ (h₀ s)) := hMaxContactCover.symm
@@ -854,6 +862,7 @@ private theorem sum_mul_mul_eq_sum_mul_sub_add_sum {R : Type*} [CommRing R] {r d
 
 variable {p m : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p m P)
 
+omit [IsUltrametricDist P] in
 theorem embedding_aeval {n : ℕ} (ξO : Fin n → G.O) (G0 : MvPolynomial (Fin n) P) :
     G.ψ (MvPolynomial.aeval ξO G0) = MvPolynomial.eval (fun i => G.ψ (ξO i)) (G0.map (hullBaseEmbedding G)) := by
   rw [MvPolynomial.eval_map, MvPolynomial.aeval_def, MvPolynomial.eval₂_comp_left]; rfl
@@ -863,6 +872,7 @@ theorem embedding_aeval_map_subtype {n : ℕ} (ξO : Fin n → G.O) (G0 : MvPoly
       MvPolynomial.eval (fun i => G.ψ (ξO i)) (G0.map ((hullBaseEmbedding G).comp (normValuationSubring P).subtype)) := by
   rw [embedding_aeval, MvPolynomial.map_map]
 
+omit [IsUltrametricDist P] in
 theorem coe_aeval {n : ℕ} (ξO : Fin n → G.O) (G0 : MvPolynomial (Fin n) P) :
     ((MvPolynomial.aeval ξO G0 : G.O) : MvPowerSeries (Fin m) P) =
       MvPolynomial.aeval (fun i => (ξO i : MvPowerSeries (Fin m) P)) G0 :=
@@ -1023,8 +1033,7 @@ theorem exists_bound_of_linearIndependentOverPolynomials {k : Type u} [Field k] 
     rw [← hredT]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [reduction_mul (reduction_aeval (fun i => hcw.1 i) _).1 (hzI j), (reduction_aeval (fun i => hcw.1 i) _).2, hzr j,
-      map_mul (MvPolynomial.map (IsLocalRing.residue (normValuationSubring P))), hΛ' j, map_mul (MvPolynomial.aeval _)]
-    try rfl) j0
+      map_mul (MvPolynomial.map (IsLocalRing.residue (normValuationSubring P))), hΛ' j, map_mul (MvPolynomial.aeval _)]) j0
   have hQne : (Q0 j0).map (IsLocalRing.residue (normValuationSubring P)) ≠ 0 := by
     obtain ⟨I, hI⟩ := hQu j0
     intro h
@@ -1363,7 +1372,7 @@ theorem exists_mvPolynomial_supNorm_sub_aeval_lt {k : Type u} [Field k] {p : ℕ
   have hM : IsMaximalValuedField P := ⟨hbig.ac, hbig.sph, hbig.onto⟩
   obtain ⟨G⟩ := hGaussField m P hbig
   have : CharP G.E p := charP_of_injective_ringHom (hullBaseEmbedding G).injective p
-  letI := hullNormedAlgebra G
+  let := hullNormedAlgebra G
   have hamap : ∀ c : P, algebraMap P G.E c = hullBaseEmbedding G c := fun c => rfl
   have hO : ∀ h, Ψ h ∈ G.O := fun h => (G.O_eq _).2 ⟨_, hctr.contr h⟩
   obtain ⟨κM, e, ss, hpbs, hfg, hal1, ρ0, hρ0, hlnk⟩ := exists_isPBasis_subfield_of_isContractingPolydisc G hctr hO hAP
@@ -1468,7 +1477,7 @@ theorem exists_mvPolynomial_supNorm_sub_aeval_lt {k : Type u} [Field k] {p : ℕ
         rw [Algebra.smul_def, norm_mul]
         exact le_of_eq (by
           rw [show ‖algebraMap P LN c‖ = ‖hullBaseEmbedding G c‖ from rfl, norm_hullBaseEmbedding]) }
-  letI := NA
+  let := NA
   let yL : Fin m → LN := fun i => ⟨v' i, hv'LN i⟩
   have hcoeA : ∀ A : MvPolynomial (Fin m) P,
       ((MvPolynomial.aeval yL A : LN) : G.E) = MvPolynomial.eval₂ (hullBaseEmbedding G) v' A := by
@@ -1705,8 +1714,8 @@ theorem existsHullOfCoeffSubfield_of_gaussFieldExists {k : Type u} [Field k] {p 
       · rw [coeff_zero_eq_constantCoeff_apply, map_sub, hctr.const h, constantCoeff_C, sub_self,
           norm_zero]
         exact norm_pos_iff.2 (hη0 h hh)
-      · rw [map_sub, coeff_C, if_neg hI0', sub_zero]; exact hcc h hh I0 hI0'
-    have e1 : coeff I (ex h) = coeff I (ex h - C (η h)) := by rw [map_sub, coeff_C, if_neg hI, sub_zero]
+      · rw [map_sub, coeff_C, ite_eq_right hI0', sub_zero]; exact hcc h hh I0 hI0'
+    have e1 : coeff I (ex h) = coeff I (ex h - C (η h)) := by rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
     rw [e1]
     refine (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (hasBoundedCoeffs_of_isRestricted hd) I).trans_lt ?_
     rw [← supNorm_subst hs hc hd, hsd]; exact hlt
@@ -1721,7 +1730,7 @@ theorem existsHullOfCoeffSubfield_of_gaussFieldExists {k : Type u} [Field k] {p 
     have hid : IsContractingPolydisc B ((AlgHom.id k P).comp η) ex := by rw [AlgHom.id_comp]; exact hctr'
     obtain ⟨τ, hτ, hτe⟩ := hfib.univ P (AlgHom.id k P) (fun x => rfl) (Fin m) ex hid
     have hmap : ∀ f : MvPowerSeries (Fin m) P, map ((AlgHom.id k P : P →+* P)) f = f := fun f => by
-      ext I; simp [coeff_map]
+      ext I; simp
     have hτ0 : ∀ l, constantCoeff (τ l) = 0 := fun l => (hτ l).2
     have hσ0 : ∀ l, constantCoeff (subst hv (τ l)) = 0 := fun l => by
       rw [constantCoeff_subst_of_constantCoeff_eq_zero hs.zero, hτ0]

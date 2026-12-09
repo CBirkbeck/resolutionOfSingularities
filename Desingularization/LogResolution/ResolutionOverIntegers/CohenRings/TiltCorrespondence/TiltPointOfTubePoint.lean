@@ -31,12 +31,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     isUnitIn_of_toFun_ne_zero w (hAR _ (heA i)) (by intro h0; rw [h0] at h; exact h zero_le_one)
   have hb : ∀ i, b i ∈ w.R := fun i => by
     by_cases h : w.v (e i) ≤ 1
-    · simp only [b, if_pos h]; exact hAR _ (heA i)
-    · simp only [b, if_neg h]; exact (hunit i h).2.2
+    · simp only [b, ite_eq_left h]; exact hAR _ (heA i)
+    · simp only [b, ite_eq_right h]; exact (hunit i h).2.2
   have hb1 : ∀ i, w.v (b i) ≤ 1 := fun i => by
     by_cases h : w.v (e i) ≤ 1
-    · simp only [b, if_pos h]; exact h
-    · simp only [b, if_neg h]
+    · simp only [b, ite_eq_left h]; exact h
+    · simp only [b, ite_eq_right h]
       have hu := hunit i h
       have hm := w.mul _ hu.1 _ hu.2.2
       rw [mul_inv_cancel₀ hu.2.1, w.one] at hm
@@ -53,12 +53,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     by_cases h : w.v (e i) ≤ 1
     · have h2 := hasFractionRepresentation_eval w b (MvPolynomial.X i : MvPolynomial (Fin T.card) kb)
       rw [eval_X] at h2
-      simp only [b, if_pos h, hei] at h2
+      simp only [b, ite_eq_left h, hei] at h2
       exact h2
     · have hv : w.v (eval b (MvPolynomial.X i : MvPolynomial (Fin T.card) kb)) ≠ 0 := by
-        rw [eval_X]; simp only [b, if_neg h]; exact toFun_ne_zero_of_isUnitIn w (isUnitIn_inv (hunit i h))
+        rw [eval_X]; simp only [b, ite_eq_right h]; exact toFun_ne_zero_of_isUnitIn w (isUnitIn_inv (hunit i h))
       refine ⟨1, MvPolynomial.X i, hv, ?_⟩
-      rw [map_one, eval_X]; simp only [b, if_neg h, hei, one_div, inv_inv]
+      rw [map_one, eval_X]; simp only [b, ite_eq_right h, hei, one_div, inv_inv]
   have hAS : A ≤ fractionSubalgebra w b hb := by rw [← hT]; exact Algebra.adjoin_le hTS
   have hRS : w.R ≤ fractionSubalgebra w b hb := by
     rw [hR]
@@ -119,10 +119,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨⟨w.R, toFractionRingHom V w b τ hτ hrep hb, toFractionRingHom_eq_zero_iff V w b τ hτ hrep hb⟩, rfl, fun f => ?_⟩
   by_cases h : f ∈ w.R
   · simp only [TiltPoint.seminorm]
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact (fractionNorm_toFractionRingHom V w b τ hτ hrep hb ⟨f, h⟩).symm
   · simp only [TiltPoint.seminorm]
-    rw [dif_neg h]
+    rw [dite_eq_right h]
     exact w.junk f h
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsTiltPointOfTubePoint (V : PerfectCompleteValuation p O) (kb : Type u) [Field kb] [CharP kb p] : ExistsTiltPointOfTubePoint V kb :=

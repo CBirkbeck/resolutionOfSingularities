@@ -23,9 +23,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) (hb : ChartAxioms Λ) (hgr : GradingProperties Λ) (hv : VarietyProperties Λ) (hm : ModelProperties Λ) (hk : KrullDomainProperty Λ)
     (hnf : NormalizationFinite Λ) (hI : IdealSheafProperties Λ) (hN : NormalizedBlowupProperties Λ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorChartExists Λ p κ red s t φ := by
   intro hW K K₂ _ _ _ _ _ _ _ _ j F F₂ V T r₀ mm _ _ hDom hPr hr hRad hmm _ _ _ cV z hz R' hR' W' hW'v hW'R' hW'z
-  haveI := hW.isDomain
-  haveI := hW.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hW.charZero
+  have := hW.isDomain
+  have := hW.isNoetherianRing_of_frobeniusLiftBase
+  have := hW.charZero
   obtain ⟨R₀, A, m₁, m₂, hdom, hD, hR₀s, hz0⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorChartPoints.exists_radiusTorsorChart_point_over hb hv hm hk hI hN hDom hPr hr hRad (cV.sub hz) hR' hW'v hW'R' hW'z
   have hDom' := hDom
   obtain ⟨⟨W, ⟨J, hJ, rfl⟩, hVo⟩, hVne, -, hVinv, -⟩ := hDom'

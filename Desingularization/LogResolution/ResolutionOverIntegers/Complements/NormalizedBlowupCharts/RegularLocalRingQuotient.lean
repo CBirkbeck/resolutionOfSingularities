@@ -65,9 +65,9 @@ theorem spanFinrank_maximalIdeal_le_quotient_of_mem_sq {R : Type*} [CommRing R] 
   classical
   obtain ⟨L, hL, he⟩ := exists_maximalIdeal_eq_span_sup_span_singleton hx
   have hle : maximalIdeal R ≤ Ideal.span (L : Set R) := by
-    refine Submodule.le_of_le_smul_of_le_jacobson_bot (I := maximalIdeal R)
+    refine Submodule.le_of_le_smul_of_le_jacobson (I := maximalIdeal R)
       (IsNoetherian.noetherian _)
-      (by rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]) ?_
+      (by rw [← Ideal.jacobson_bot, IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]) ?_
     conv_lhs => rw [he]
     refine sup_le_sup_left ?_ _
     rw [Ideal.span_le, Set.singleton_subset_iff, smul_eq_mul, ← pow_two]; exact hx2

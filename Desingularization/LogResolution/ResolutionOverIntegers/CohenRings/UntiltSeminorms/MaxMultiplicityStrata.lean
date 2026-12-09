@@ -25,7 +25,7 @@ theorem exists_mem_strata_maxMultiplicity_ne_top (hI : IdealSheafProperties k) (
   exact (hL.snc K X π₀ V hG hτ R hR).2 hdvd
 
 theorem exists_ord_sub_of_mem_monomialLattice (hI : IdealSheafProperties k) (hL : LocalToricStructure k τ) {V : PointSpace k K} (hG : IsGoodLogSetting X π₀ V)
-    (hτ : ∀ R ∈ X, ∀ i, algebraMap k K (τ i) ∈ π₀ R) {R : Subalgebra k K} (hR : R ∈ V) :
+    (_ : ∀ R ∈ X, ∀ i, algebraMap k K (τ i) ∈ π₀ R) {R : Subalgebra k K} (hR : R ∈ V) :
     ∀ l ∈ monomialLattice V (pullback X π₀) R, ∃ m₁ ∈ boundaryMonoid (pullback X π₀) R, ∃ m₂ ∈ boundaryMonoid (pullback X π₀) R,
       ∀ ξ : components V (pullback X π₀) R, l ξ = ord (pullback X π₀) ξ.1 m₁ - ord (pullback X π₀) ξ.1 m₂ := by
   have h1 := one_mem_boundaryMonoid hI hG hR
@@ -58,7 +58,7 @@ theorem exists_stratum_weights_of_monomialLattice_ne_top (hI : IdealSheafPropert
       (∀ ξ, w ξ < 1) ∧ (∀ m ∈ boundaryMonoid (pullback X π₀) η, ∃ z : ℤ, weightedOrderSum V (pullback X π₀) η w m = z) ∧
       2 ≤ (components V (pullback X π₀) η).ncard := by
   classical
-  letI : Fintype (components V (pullback X π₀) R₀) := (hL.fin K X π₀ V hG hτ R₀ hR₀).fintype
+  let : Fintype (components V (pullback X π₀) R₀) := (hL.fin K X π₀ V hG hτ R₀ hR₀).fintype
   obtain ⟨w, hwd, hw0, hwb⟩ := exists_nonzero_weight_of_finiteIndex_ne_top hE (monomialLattice V (pullback X π₀) R₀) hS₀ hne
   obtain ⟨l, hl, hl0, hlT⟩ := exists_nonneg_mem_zero_set_eq (monomialLattice V (pullback X π₀) R₀) hS₀ {j | w j ≠ 0}
   obtain ⟨m₁, h₁, m₂, h₂, hl12⟩ := exists_ord_sub_of_mem_monomialLattice hI hL hG hτ hR₀ l hl

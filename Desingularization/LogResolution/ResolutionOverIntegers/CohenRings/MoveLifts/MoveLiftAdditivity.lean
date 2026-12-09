@@ -64,11 +64,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     j₁ (CB.logFactor i) = j (CB.logFactor i) * (1 + j (∏ m, CB.coord m ^ (N * CB.α m)) *
       (if i ∈ CB.xs then WittVector.teichmuller p (β i) else 0)) := by
   by_cases hi : i ∈ CB.xs
-  · rw [if_pos hi]
-    have e : CB.logFactor i = CB.coord i := by simp only [StrictLogChart.logFactor, if_pos hi]
+  · rw [ite_eq_left hi]
+    have e : CB.logFactor i = CB.coord i := by simp only [StrictLogChart.logFactor, ite_eq_left hi]
     rw [e, h.2 i, e]; ring
-  · rw [if_neg hi]
-    simp only [StrictLogChart.logFactor, if_neg hi, map_one]; ring
+  · rw [ite_eq_right hi]
+    simp only [StrictLogChart.logFactor, ite_eq_right hi, map_one]; ring
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveLiftAdditive.exists_map_monomial_pow_eq_of_isMoveLift (V : PerfectCompleteValuation p O) (CB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p nB SB) (N : ℕ)
     (j j₁ : SB →+* WittVector p O) (β : Fin nB → O)
@@ -81,8 +81,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     intro m
     by_cases hm : m ∈ CB.xs
     · rw [← mul_pow]; congr 1
-      simp only [f, if_pos hm]
-      rw [h.2 m]; simp only [StrictLogChart.logFactor, if_pos hm]; ring
+      simp only [f, ite_eq_left hm]
+      rw [h.2 m]; simp only [StrictLogChart.logFactor, ite_eq_left hm]; ring
     · rw [CB.α_zero m hm]; simp
   have hprod : j₁ (∏ m, CB.coord m ^ (N * CB.α m)) = P * ∏ m, f m ^ (N * CB.α m) := by
     rw [hP, map_prod, map_prod]
@@ -94,7 +94,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     refine Finset.prod_eq_one fun m _ => ?_
     rw [map_pow]
     by_cases hm : m ∈ CB.xs
-    · simp only [f, if_pos hm]
+    · simp only [f, ite_eq_left hm]
       rw [map_add, map_one, map_mul, Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self _),
         zero_mul, add_zero, one_pow]
     · simp [f, hm]
@@ -142,7 +142,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       ((W : WittVector p O) * WittVector.teichmuller p (β i))),
     hw.mul (Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.ExistsMoveLift.isUnit_one_add_teichmuller_mul V _ hlt _), ?_⟩
   rw [h.2 i, hW]
-  have e : CB.logFactor i = CB.coord i := by simp only [StrictLogChart.logFactor, if_pos hi]
+  have e : CB.logFactor i = CB.coord i := by simp only [StrictLogChart.logFactor, ite_eq_left hi]
   rw [e, he]; ring
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveLiftAdditive.untiltNorm_p_le_of_isLift (V : PerfectCompleteValuation p O) (CB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p nB SB) (j : SB →+* WittVector p O)

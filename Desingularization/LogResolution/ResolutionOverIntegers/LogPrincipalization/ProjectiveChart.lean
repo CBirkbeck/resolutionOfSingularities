@@ -7,21 +7,26 @@ universe u
 namespace ExistsClosedEmbeddingIntoAmbient
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {O R S : Subalgebra k K} (h1 : Dominates O R) (h2 : Dominates R S) : Dominates O S :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul_of_chartAxioms (_hB : ChartAxioms k) {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x * y) := by
   refine ⟨R.mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, ?_⟩
   rw [mul_inv]; exact R.mul_mem hx.2.2 hy.2.2
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_pow (hB : ChartAxioms k) {R : Subalgebra k K} {x : K} (hx : IsUnitIn R x) (n : ℕ) : IsUnitIn R (x ^ n) := by
   induction n with
-  | zero => simpa using (⟨R.one_mem, one_ne_zero, by simp⟩ : _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsUnitIn R 1)
+  | zero => simp
   | succ n ih => rw [pow_succ]; exact isUnitIn_mul_of_chartAxioms hB ih hx
 
+omit [FaithfulSMul k K] in
 theorem div_mem_projectiveChart {N : ℕ} (s : Fin (N + 1) → K) (a i : Fin (N + 1)) : s i / s a ∈ projectiveChart (k := k) s a :=
   Algebra.subset_adjoin ⟨i, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_pow_mul_mem_projectiveChart {N : ℕ} (s : Fin (N + 1) → K) (hs : ∀ a, s a ≠ 0) (a c : Fin (N + 1)) {x : K}
     (hx : x ∈ projectiveChart (k := k) s a) : ∃ n : ℕ, (s a / s c) ^ n * x ∈ projectiveChart (k := k) s c := by
   have ht : s a / s c ∈ projectiveChart (k := k) s c := div_mem_projectiveChart s c a
@@ -83,6 +88,7 @@ theorem mem_spec_projectiveChart_of_dominates (hB : ChartAxioms k) {N : ℕ} {s 
 def toValuationSubring (O : Subalgebra k K) (h : ∀ z : K, z ∈ O ∨ z⁻¹ ∈ O) : ValuationSubring K :=
   { O.toSubring with mem_or_inv_mem' := h }
 
+omit [FaithfulSMul k K] in
 theorem exists_forall_div_mem_of_isValuationSubalgebra {N : ℕ} (s : Fin (N + 1) → K) (hs : ∀ a, s a ≠ 0) {O : Subalgebra k K} (hO : IsValuationSubalgebra O) :
     ∃ c, ∀ i, s i / s c ∈ O := by
   let V := toValuationSubring O hO
@@ -91,7 +97,7 @@ theorem exists_forall_div_mem_of_isValuationSubalgebra {N : ℕ} (s : Fin (N + 1
   have : s i / s c ∈ V := by
     rw [← ValuationSubring.valuation_le_one_iff, map_div₀]
     have hne : V.valuation (s c) ≠ 0 := by simp [hs c]
-    exact (div_le_one₀ (zero_lt_iff.2 hne)).2 (hc i (Finset.mem_univ _))
+    exact (div_le_one₀ (pos_iff_ne_zero.2 hne)).2 (hc i (Finset.mem_univ _))
   exact this
 
 theorem eq_of_dominates_of_mem_projectiveClosure (hB : ChartAxioms k) {N : ℕ} {s : Fin (N + 1) → K} (hs : ∀ a, s a ≠ 0) {R R' O : Subalgebra k K}
@@ -134,6 +140,7 @@ theorem spec_subset_spec_of_le (hB : ChartAxioms k) {N : ℕ} {s : Fin (N + 1) �
   have := eq_of_dominates_of_mem_projectiveClosure hB hs (hD hR) (hC hR0) hO hOR (dominates_trans hOR hdom)
   rw [this]; exact hR0
 
+omit [FaithfulSMul k K] in
 theorem spec_projectiveChart_subset {N : ℕ} (s : Fin (N + 1) → K) (a : Fin (N + 1)) :
     spec (projectiveChart (k := k) s a) ⊆ projectiveClosure (k := k) s :=
   Set.subset_iUnion (fun a => spec (projectiveChart (k := k) s a)) a

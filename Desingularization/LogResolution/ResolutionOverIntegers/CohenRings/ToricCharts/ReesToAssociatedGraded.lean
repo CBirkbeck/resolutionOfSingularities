@@ -119,7 +119,7 @@ theorem isCompletelyIntegrallyClosedDvd_of_bijective [IsDomain O] (hQ : Q.FG) (h
   classical
   have hF1 := weightFiltration_ideal_one_le_maximalIdeal χ lam hlam0 hχ
   have : AddMonoid.FG Q := (AddMonoid.fg_iff_addSubmonoid_fg Q).2 hQ
-  haveI := isDomain_addMonoidAlgebra (Q := Q) (O ⧸ (weightFiltration χ lam).F 1)
+  have := isDomain_addMonoidAlgebra (Q := Q) (O ⧸ (weightFiltration χ lam).F 1)
   intro a b d hb hd h
   have hnz : ∀ {k : ℕ} {y : O} (hy : y ∈ (weightFiltration χ lam).F k), y ∉ (weightFiltration χ lam).F (k + 1) →
       reesToAssociatedGraded χ lam (reesMonomial χ lam k y hy) ≠ 0 := fun hy hy' h0 => hy' ((reesToAssociatedGraded_reesMonomial_eq_zero_iff χ lam _ _ hy).1 h0)

@@ -8,6 +8,7 @@ open Desingularization.LogResolution.PushedBall.IsPresentedFunction
 section
 variable {A : Type u} [CommRing A] {gA : Subring A} {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] {I : Ideal A}
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 theorem isPresentedFunction_pow {f : (A →+* F) → F} (hf : IsPresentedFunction gA I f) (n : ℕ) : IsPresentedFunction gA I (fun π => f π ^ n) := by
   induction n with
   | zero => exact ⟨1, Desingularization.LogResolution.PushedBall.IsPresentedFunction.congr (const 1) fun π _ => by simp⟩
@@ -16,6 +17,7 @@ theorem isPresentedFunction_pow {f : (A →+* F) → F} (hf : IsPresentedFunctio
     obtain ⟨b, hb⟩ := hf
     exact ⟨_, Desingularization.LogResolution.PushedBall.IsPresentedFunction.congr (mul ha hb) fun π _ => by simp only [pow_succ]⟩
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 theorem isPresentedFunction_sum {ι : Type} (s : Finset ι) (g : ι → (A →+* F) → F) (hg : ∀ j, IsPresentedFunction gA I (g j)) :
     IsPresentedFunction gA I (fun π => ∑ j ∈ s, g j π) := by
   classical

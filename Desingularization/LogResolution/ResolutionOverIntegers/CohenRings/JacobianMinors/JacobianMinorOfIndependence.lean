@@ -69,7 +69,7 @@ theorem existsJacobianMinorNotMemOfPNotMem_of_memSq_of_independent (h2 : MemSqOf
     rw [← derivativeRowDerivation_apply]
     simp only [f, map_sum, Derivation.leibniz, smul_eq_mul, Finset.sum_add_distrib]
     refine Q'.add_mem ?_ (Q'.sum_mem fun k _ => by
-      first | exact Q'.mul_mem_left _ (hQQ' (hGQ k)) | exact Q'.mul_mem_right _ (hQQ' (hGQ k)))
+      first | exact Q'.mul_mem_right _ (hQQ' (hGQ k)))
     rw [← hι, map_sum]
     have : ∑ k, ι (l k) * ι (derivativeRowDerivation Dt j (G k)) = ι B * ∑ k, Mx j k * μ k := by
       rw [Finset.mul_sum]

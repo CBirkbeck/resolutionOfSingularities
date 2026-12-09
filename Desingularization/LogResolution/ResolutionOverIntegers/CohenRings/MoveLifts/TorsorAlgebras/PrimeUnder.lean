@@ -81,16 +81,16 @@ theorem exists_monomial_eq_mul_unit (H : TwoChartsAtPoint C₁ C₂ R T) [IsLoca
 theorem defineSamePoint_torsorAlgebraToResidueQuotient (H : TwoChartsAtPoint C₁ C₂ R T) :
     DefineSamePoint C₁.zc C₂.zc C₁.P.J C₂.P.J C₁.P.componentLabel C₂.P.componentLabel (torsorAlgebraToResidueQuotient H C₁ H.tiltAffineRing_left_le) (torsorAlgebraToResidueQuotient H C₂ H.tiltAffineRing_right_le) := by
   by_cases hTu : IsUnit T
-  · haveI : Subsingleton (R ⧸ Ideal.span {T}) :=
+  · have : Subsingleton (R ⧸ Ideal.span {T}) :=
       Ideal.Quotient.subsingleton_iff.2 (Ideal.span_singleton_eq_top.2 hTu)
     exact ⟨torsorAlgebraToResidueQuotient_ofSubalgebra_mul_eq H, torsorAlgebraToResidueQuotient_label_mul_eq H, fun _ => ⟨0, 0, isUnit_of_subsingleton _, by simp [chartElement]⟩,
       fun _ => ⟨0, 0, isUnit_of_subsingleton _, by simp [chartElement]⟩,
       fun _ => ⟨0, 0, isUnit_of_subsingleton _, isUnit_of_subsingleton _, by simp [chartElement]⟩,
       ⟨0, 0, isUnit_of_subsingleton _, by simp [chartElement]⟩⟩
-  · haveI : IsLocalRing R := isLocalRing_of_mem_spec H.h1
-    haveI : Nontrivial (R ⧸ Ideal.span {T}) :=
+  · have : IsLocalRing R := isLocalRing_of_mem_spec H.h1
+    have : Nontrivial (R ⧸ Ideal.span {T}) :=
       Ideal.Quotient.nontrivial_iff.2 (by rwa [Ne, Ideal.span_singleton_eq_top])
-    haveI : IsLocalRing (R ⧸ Ideal.span {T}) :=
+    have : IsLocalRing (R ⧸ Ideal.span {T}) :=
       IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
     exact ⟨torsorAlgebraToResidueQuotient_ofSubalgebra_mul_eq H, torsorAlgebraToResidueQuotient_label_mul_eq H, exists_firstChart_fraction_of_secondChart H, exists_secondChart_fraction_of_firstChart H, exists_componentEquation_eq_mul_unit H, exists_monomial_eq_mul_unit H⟩
 

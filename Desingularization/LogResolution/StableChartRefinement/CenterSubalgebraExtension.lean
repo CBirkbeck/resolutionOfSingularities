@@ -17,7 +17,7 @@ theorem exists_extend_to_centerSubalgebra (B : Subalgebra k Ω) (φ : B →ₐ[k
         have hx' : ‖(x : Ω)‖₊ = 1 := hx
         have hy' : ‖(y : Ω)‖₊ = 1 := hy
         show ‖(x : Ω) * y‖₊ = 1
-        rw [nnnorm_mul, hx', hy', one_mul] }
+        rw [nnNorm_mul, hx', hy', one_mul] }
   let _ : Algebra B (centerSubalgebra (normValuation Ω) B) := (Subalgebra.inclusion (le_centerSubalgebra B)).toRingHom.toAlgebra
   have hloc : IsLocalization M (centerSubalgebra (normValuation Ω) B) := by
     rw [isLocalization_iff]
@@ -25,7 +25,7 @@ theorem exists_extend_to_centerSubalgebra (B : Subalgebra k Ω) (φ : B →ₐ[k
     · have hy1 : ‖((y : B) : Ω)‖₊ = 1 := y.2
       have hy0 : ((y : B) : Ω) ≠ 0 := by
         intro h
-        rw [h, nnnorm_zero] at hy1
+        rw [h, nnNorm_zero] at hy1
         exact zero_ne_one hy1
       refine IsUnit.of_mul_eq_one (⟨((y : B) : Ω)⁻¹, 1, one_mem _, (y : B), (y : B).2, hy1, by simp⟩ :
         centerSubalgebra (normValuation Ω) B) (Subtype.ext ?_)
@@ -46,10 +46,11 @@ theorem exists_extend_to_centerSubalgebra (B : Subalgebra k Ω) (φ : B →ₐ[k
     fun g => IsLocalization.lift_eq (M := M) (S := centerSubalgebra (normValuation Ω) B) hg g⟩
   have e : algebraMap k (centerSubalgebra (normValuation Ω) B) c = algebraMap B (centerSubalgebra (normValuation Ω) B) (algebraMap k B c) := rfl
   simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-    MonoidHom.coe_coe]
+    MonoidHom.coe_ofClass]
   rw [e, IsLocalization.lift_eq]
   exact φ.commutes c
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eval₂_eq_of_mem_sup_adjoin (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) {g : Ω}
     (hg : g ∈ R ⊔ Algebra.adjoin k (Set.range a)) :
     ∃ P : MvPolynomial (Fin N) R, g = eval₂ (R.val : R →+* Ω) a P := by

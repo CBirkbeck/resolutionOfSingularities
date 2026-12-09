@@ -17,11 +17,11 @@ variable {Vp : PerfectCompleteValuation p O} {mt : ℕ} {tt : Fin mt → k}
 
 theorem one_mem_spanIn_iff_exists_isUnitIn (hC : UntiltFieldIsValued Vp) (P : UntiltPoint Vp k K' tt) {S : Set K'} (hS : S ⊆ P.R) :
     (1 : K') ∈ spanIn P.R S ↔ ∃ s ∈ S, IsUnitIn P.R s := by
-  haveI := LiftSpecialization.isLocalRing_support hC P
+  have := LiftSpecialization.isLocalRing_support hC P
   constructor
   · intro h1
     by_contra hn
-    push_neg at hn
+    push Not at hn
     have := (LiftSpecialization.not_isUnitIn_of_mem_spanIn le_rfl (fun t ht => ⟨hS ht, hn t ht⟩)) 1 h1
     exact this.2 (LiftSpecialization.isUnitIn_one _)
   · rintro ⟨s, hs, hU⟩
@@ -99,10 +99,9 @@ end TwistedMoveLift.TeichmullerTwist
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.TwistedMoveLift.TeichmullerTwist in
 theorem existsTwistedUntiltPointOfStandingHyp (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
     (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) : ExistsTwistedUntiltPointOfStandingHyp Λ p κ red s t φ := by
-  intro hW K K' _ _ _ _ _ _ _ _ F₀ N l X' V O _ _ _ Vp hs
-  intro Q γ hQX hγ
+  intro hW K K' _ _ _ _ _ _ _ _ F₀ N l X' V O _ _ _ Vp hs Q γ hQX hγ
   have hC : UntiltFieldIsValued Vp := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp
-  haveI : IsDomain (UntiltRing Vp Q.ξ) := (hC Q.ξ Q.dist).2.1
+  have : IsDomain (UntiltRing Vp Q.ξ) := (hC Q.ξ Q.dist).2.1
   obtain ⟨A, hAc, hAi, hQA, hAX⟩ := X'.F.inv Q.R hQX
   have hAQ := LiftSpecialization.le_of_mem_spec hQA
   exact ⟨twistedPoint X'.F.G A hAi Q hAQ γ, rfl, hAX ⟨_, inferInstance, rfl⟩,

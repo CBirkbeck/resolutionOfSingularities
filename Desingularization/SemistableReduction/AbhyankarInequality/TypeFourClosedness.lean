@@ -12,7 +12,7 @@ theorem separableExtTypeFourClosed_of_isTrivialOnBase {k : Type u} [Field k] [De
     (hHIso : HenselizationIsConjugateIsometric k Ω w) (hIsoUp : ConjugateIsometricHenselianAndGoesUp k Ω w) (hT4Facts : TypeFourPointApprox k Ω w)
     (hPGrp : LocalMonomialization.ArtinSchreierSubextensionExists k Ω w p) (hASStep : LocalMonomialization.ArtinSchreierTypeFourPoint k Ω w p) : SeparableExtTypeFourClosed k Ω w := by
   intro C F T s hC hT hF hs
-  haveI := hC
+  have := hC
   obtain ⟨M, hM⟩ : ∃ M : IntermediateField k Ω,
       M = (adjoin F (s : Set Ω)).restrictScalars k := ⟨_, rfl⟩
   have hMeq : M = F ⊔ adjoin k (s : Set Ω) := by
@@ -24,7 +24,7 @@ theorem separableExtTypeFourClosed_of_isTrivialOnBase {k : Type u} [Field k] [De
     ext x
     rw [mem_extendScalars, hM]
     exact Iff.rfl
-  haveI : FiniteDimensional F (extendScalars hBaseLe) := by
+  have : FiniteDimensional F (extendScalars hBaseLe) := by
     rw [hext]
     exact finiteDimensional_adjoin fun x hx => (hs x hx).isIntegral
   have hsepM : ∀ a ∈ M, IsSeparable F a := by

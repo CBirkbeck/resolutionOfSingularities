@@ -11,10 +11,12 @@ variable {κg : Subfield Ω} [Desingularization.LogResolution.IsPerfectPrimeFiel
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem centerSubalgebraAdjoin_apply_ne_zero_of_norm_eq_one {L : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) L) (φ : centerSubalgebraSupAdjoin C a →ₐ[k] Ω) (f : centerSubalgebraSupAdjoin C a)
     (hf : ‖(f : Ω)‖ = 1) : φ f ≠ 0 :=
   centerSubalgebra_apply_ne_zero_of_norm_eq_one _ φ f hf
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isCentredPoint_of_near (C : ValuationChart (normValuation Ω) K) (π₀ π' : centerSubalgebraSupAdjoin C a →ₐ[k] Ω) (hπ₀ : IsCentredPoint (centerSubalgebraSupAdjoin C a) C.x π₀)
     (Λ : C.R →ₐ[k] Ω) (hR : ∀ f : C.R, π' (Subalgebra.inclusion (MonomialElements.centerRing_le_centerSubalgebraAdjoin C a) f) = Λ f)
     (hΛx : ∀ i, ‖Λ ⟨C.x i, (C.x_mem i).1⟩‖ = ‖C.x i‖) (hc : ∀ f, ‖π' f - π₀ f‖ < 1) :
@@ -29,6 +31,7 @@ theorem isCentredPoint_of_near (C : ValuationChart (normValuation Ω) K) (π₀ 
     rw [e, hR]
     exact hΛx i
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem comp_inclusion_eq_of_eq_on_centerRing (X : ChartTower p K a FF ℓA) (π' : centerSubalgebraSupAdjoin X.C₂ a →ₐ[k] Ω) (Λ : X.C₂.R →ₐ[k] Ω) (v : Fin N → Ω)
     (hR : ∀ f : X.C₂.R, π' (Subalgebra.inclusion (MonomialElements.centerRing_le_centerSubalgebraAdjoin X.C₂ a) f) = Λ f)
     (ha : ∀ i (f : centerSubalgebraSupAdjoin X.C₂ a), (f : Ω) = a i → π' f = v i) (P₁ : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω)
@@ -62,6 +65,7 @@ variable {κg : Subfield Ω} [Desingularization.LogResolution.IsPerfectPrimeFiel
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isRestrictionSecondChart_of_near (X : ChartTower p K a FF ℓA) (hG : IsGaussTuple (normValuation Ω) K.val a 1) (π₀ : centerSubalgebraSupAdjoin X.C₂ a →ₐ[k] Ω)
     (hπ₀ : IsCentredPoint (centerSubalgebraSupAdjoin X.C₂ a) X.C₂.x π₀) (Λ : X.C₂.R →ₐ[k] Ω)
     (hΛ : ∀ f : X.C₂.R, ‖Λ f - π₀ (Subalgebra.inclusion (MonomialElements.centerRing_le_centerSubalgebraAdjoin X.C₂ a) f)‖ < 1)

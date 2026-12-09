@@ -22,9 +22,10 @@ theorem eq_span_singleton_of_le_of_ne_bot [IsNoetherianRing T] {P : Ideal T} (hP
     have hb : b ∈ P := (hP.mem_or_mem ha).resolve_right hxP
     rw [mul_comm]
     exact Submodule.smul_mem_smul hxm hb
-  exact hP0 (Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal T) P (IsNoetherian.noetherian P) key
-    (by rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]))
+  exact hP0 (Submodule.eq_bot_of_le_smul_of_le_jacobson (maximalIdeal T) P (IsNoetherian.noetherian P) key
+    (by rw [← Ideal.jacobson_bot, IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]))
 
+omit [IsLocalRing T] in
 theorem prod_mem_radical_span_unit_mul_prod_pow {r : ℕ} (e : Fin r → T) (c : Tˣ) (na : Fin r → ℕ) (s : Finset (Fin r))
     (hs : ∀ k ∉ s, na k = 0) : ∏ k ∈ s, e k ∈ (Ideal.span {(c : T) * ∏ k, e k ^ na k}).radical := by
   refine ⟨∑ k, na k, ?_⟩
@@ -37,6 +38,7 @@ theorem prod_mem_radical_span_unit_mul_prod_pow {r : ℕ} (e : Fin r → T) (c :
   intro k _
   exact pow_dvd_pow _ (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ k))
 
+omit [IsLocalRing T] in
 theorem dvd_unit_mul_prod_pow_of_ne_zero {r : ℕ} (e : Fin r → T) (c : Tˣ) (na : Fin r → ℕ) {k : Fin r} (hk : na k ≠ 0) :
     e k ∣ (c : T) * ∏ l, e l ^ na l :=
   dvd_mul_of_dvd_right ((dvd_pow_self _ hk).trans (Finset.dvd_prod_of_mem (fun l => e l ^ na l) (Finset.mem_univ k))) _
@@ -70,7 +72,7 @@ theorem centerIdeal_isPrime (T S : Subalgebra k K) (hv : ∀ x : K, x ∈ S ∨ 
     (centerIdeal T S hv hTS).IsPrime := by
   refine ⟨fun h => ?_, fun {a b} hab => ?_⟩
   · have h1 : (1 : T) ∈ centerIdeal T S hv hTS := h ▸ Submodule.mem_top
-    exact h1.2 ⟨one_mem _, by simp, by simpa using one_mem S⟩
+    exact h1.2 ⟨one_mem _, by simp, by simp⟩
   · by_contra hn
     push Not at hn
     have hua : IsUnitIn S (a : K) := by

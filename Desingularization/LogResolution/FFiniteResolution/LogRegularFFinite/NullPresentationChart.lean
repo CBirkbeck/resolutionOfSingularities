@@ -86,7 +86,7 @@ theorem _root_.Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.
   classical
   let A : Subalgebra k K := Algebra.adjoin k (Set.range θ)
   have hAfg : A.FG := ⟨Finset.univ.image θ, by rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]⟩
-  haveI : IsNoetherianRing A := isNoetherianRing_of_fg hAfg
+  have : IsNoetherianRing A := isNoetherianRing_of_fg hAfg
   let R : Set L := {lam, lam / (i j ^ 2 * i ϖ ^ M), i ϖ ^ N₁ / lam}
   obtain ⟨T, hTf, hTSubsetMinors, hT⟩ := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.NullPresentationChart.exists_finite_subset_forall_of_isNoetherianRing A (jacobianMinors δ θ D) (Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.NullPresentationChart.jacobianMinors_subset_adjoin_range δ θ D)
   let O' : Subalgebra k L := Algebra.adjoin k ((i '' (A : Set K)) ∪ ((fun x => i x / i j) '' T) ∪ R)
@@ -128,8 +128,8 @@ theorem nullPresentationChart_of_pBasisAndCoeffBoundOfMinorNeZero (hPBasisAndCoe
     have := hpk.two_le; omega
   have hpK : (ringExpChar K).Prime := hKk ▸ hpk
   have hcK : CharP K (ringExpChar K) := hKk ▸ hcK0
-  haveI : Fact (ringExpChar K).Prime := ⟨hpK⟩
-  haveI : CharP L (ringExpChar K) := charP_of_injective_algebraMap (algebraMap K L).injective _
+  have : Fact (ringExpChar K).Prime := ⟨hpK⟩
+  have : CharP L (ringExpChar K) := charP_of_injective_algebraMap (algebraMap K L).injective _
   have hτ : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar K) τ :=
     (hPBasisAndCoeffBound hpk K K e q l D s δ θ g σv 0 ⊤ (C : K →+* MvPowerSeries (Fin D) K) hG hlD hg hch hj
       (fun _ _ => Subring.mem_top _) (Subring.mem_top _) (Subring.mem_top _) (fun _ _ => Subring.mem_top _)
@@ -144,9 +144,9 @@ theorem nullPresentationChart_of_pBasisAndCoeffBoundOfMinorNeZero (hPBasisAndCoe
   let O₃ : Subalgebra k L := Algebra.adjoin k ((algebraMap K L '' (A : Set K)) ∪ Q ∪ R)
   have hChartSubalgebraEq : nullChartSubalgebra k δ D M N₁ (IsScalarTower.toAlgHom k K L) θ j ϖ lam = O₃ := rfl
   have hO3noeth : IsNoetherianRing O₃ := by
-    haveI := isNoetherianRing_of_fg (nullChartSubalgebra_fg k δ D M N₁ (IsScalarTower.toAlgHom k K L) θ j ϖ lam)
+    have := isNoetherianRing_of_fg (nullChartSubalgebra_fg k δ D M N₁ (IsScalarTower.toAlgHom k K L) θ j ϖ lam)
     exact isNoetherianRing_of_eq hChartSubalgebraEq.symm
-  haveI := hO3noeth
+  have := hO3noeth
   have hAO : ∀ a ∈ A, algebraMap K L a ∈ O₃ := fun a ha =>
     Algebra.subset_adjoin (Or.inl (Or.inl ⟨a, ha, rfl⟩))
   have hlO : lam ∈ O₃ := Algebra.subset_adjoin (Or.inr (Set.mem_insert _ _))

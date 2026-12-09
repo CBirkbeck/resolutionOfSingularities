@@ -7,12 +7,15 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_trans {a b c : Subalgebra k K} (h1 : Dominates a b) (h2 : Dominates b c) : Dominates a c :=
   ⟨h2.1.trans h1.1, fun _ hf => h1.2 (h2.2 hf)⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_of_dominates {R S : Subalgebra k K} (hd : Dominates S R) {b : K} (hb : b ∈ R) (hu : IsUnitIn S b) : IsUnitIn R b := by
   by_contra h; exact (hd.2 ⟨hb, h⟩).2 hu
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem monomials_subset_of_dominates {π : IdealSheaf k K} {x y : Subalgebra k K} (hd : Dominates x y) (hπ : π x ⊆ spanIn x (π y)) :
     monomials π y ⊆ monomials π x := by
   rintro m ⟨hm, hm0, hr⟩
@@ -22,6 +25,7 @@ theorem monomials_subset_of_dominates {π : IdealSheaf k K} {x y : Subalgebra k 
 variable (L : CommutativeAlgebraHypotheses k)
 include L
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem eq_of_mem_spec_of_dominates {R S : Subalgebra k K} (hs : S ∈ spec R) (hd : Dominates S R) : S = R := by
   have h := (L.base.spec_iff.1 hs).2
   refine le_antisymm (fun z hz => ?_) hd.1
@@ -29,26 +33,30 @@ theorem eq_of_mem_spec_of_dominates {R S : Subalgebra k K} (hs : S ∈ spec R) (
   have u' := isUnitIn_of_dominates hd hb u
   rw [div_eq_mul_inv]; exact mul_mem ha u'.2.2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogBlowupPoint_refl {π : IdealSheaf k K} {R : Subalgebra k K} (hR : IsPoint R) : IsLogBlowupPoint π R R := by
   obtain ⟨h1, h2, -⟩ := L.base.pt hR
   refine ⟨⟨le_rfl, subset_rfl⟩, ∅, Set.finite_empty, by simp, ?_⟩
   rw [Set.union_empty, Algebra.adjoin_eq, normalization_eq_self L.base h2]
   exact L.base.self h1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPoint_of_mem_normalizedBlowup {X : BirationalSpace k K} {J : IdealSheaf k K} (hX : IsNormalSeparatedVariety X) (hJ : IsCoherentIdeal X J) {R} (hR : R ∈ normalizedBlowup X J) :
     IsPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := L.var.pt (L.normalizedBlowup.var hX hJ).1 hR
   exact ⟨A, hA, hRA⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_of_mem_normalizedBlowup {X : BirationalSpace k K} {J : IdealSheaf k K} (hX : IsNormalSeparatedVariety X) {w : SeminormPoint k K} {R R'} (hR : R ∈ X)
     (hc : w.HasCenterOn R) (hc' : w.HasCenterOn R') (hR' : R' ∈ normalizedBlowup X J) : Dominates R' R := by
   obtain ⟨R1, h1, -, -, -, -, -, -, hd⟩ := hR'
   obtain rfl := L.valuation_point.cen_uniq hX h1 hR (hasCenter_of_dominates hc' hd) hc
   exact hd
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogBlowupPoint_of_isLogBlowupPoint_of_dominates {j} {F : TorusVarietyWithBoundary k K j} {s s' W : IdealSheaf k K} {w : SeminormPoint k K}
-    {y y' x x' : Subalgebra k K} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s') (hW : F.IsAdmissibleIdeal F.X W)
-    (hw : w ∈ F.tube F.X) (cy : IsCenterOnBlowup F s w y) (cy' : IsCenterOnBlowup F s' w y') (cx : IsCenterOnBlowup F W w x) (cx' : IsCenterOnBlowup F (mulIdeal W s') w x')
+    {y y' x x' : Subalgebra k K} (_ : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s') (hW : F.IsAdmissibleIdeal F.X W)
+    (_ : w ∈ F.tube F.X) (cy : IsCenterOnBlowup F s w y) (cy' : IsCenterOnBlowup F s' w y') (cx : IsCenterOnBlowup F W w x) (cx' : IsCenterOnBlowup F (mulIdeal W s') w x')
     (hLogBlowupPoint : IsLogBlowupPoint (pullback F.X F.π) y y') (hxy : Dominates x y) : IsLogBlowupPoint (pullback F.X F.π) x x' := by
   have hX := F.var
   have hB := L.base

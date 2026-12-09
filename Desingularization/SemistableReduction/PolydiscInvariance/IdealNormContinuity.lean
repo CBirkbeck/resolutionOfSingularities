@@ -24,13 +24,13 @@ theorem isClosed_setOf_mem_ring_toFun_le_one (hS : IsClosed S) (hpos : ∀ c ∈
   by_cases h : ∃ c₀ ∈ S, g ∈ (ζ c₀).R
   · obtain ⟨c₀, hc₀, hg⟩ := h
     have e : {c | c ∈ S ∧ g ∈ (ζ c).R ∧ (ζ c).v g ≤ 1} = S ∩ (fun c => (ζ c).v g) ⁻¹' Set.Iic 1 := by
-      ext c; simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage, Set.mem_Iic]
+      ext c; simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage, Set.mem_Iic]
       exact ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, mem_ring_of_isGaussExtension hpos hG hc₀ h.1 hg, h.2⟩⟩
     rw [e]
     exact (continuousOn_toFun_of_isGaussExtension hpos hG g).preimage_isClosed_of_isClosed hS isClosed_Iic
   · push Not at h
     have e : {c | c ∈ S ∧ g ∈ (ζ c).R ∧ (ζ c).v g ≤ 1} = ∅ := by
-      ext c; simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+      ext c; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
       exact fun hc hg => absurd hg (h c hc)
     rw [e]; exact isClosed_empty
 
@@ -45,7 +45,7 @@ theorem exists_isClosed_continuousOn_idealNorm_chart (hB : SubalgebraSpectrumPro
   refine ⟨{c | c ∈ S ∧ ∀ g ∈ G, g ∈ (ζ c).R ∧ (ζ c).v g ≤ 1}, ?_, fun c hc => hc.1, ?_, ?_⟩
   · have e : {c | c ∈ S ∧ ∀ g ∈ G, g ∈ (ζ c).R ∧ (ζ c).v g ≤ 1} =
         S ∩ ⋂ g ∈ G, {c | c ∈ S ∧ g ∈ (ζ c).R ∧ (ζ c).v g ≤ 1} := by
-      ext c; simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter]
+      ext c; simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter]
       exact ⟨fun h => ⟨h.1, fun g hg => ⟨h.1, h.2 g hg⟩⟩, fun h => ⟨h.1, fun g hg => (h.2 g hg).2⟩⟩
     rw [e]
     exact hS.inter (isClosed_biInter fun g _ => isClosed_setOf_mem_ring_toFun_le_one hS hpos hG g)

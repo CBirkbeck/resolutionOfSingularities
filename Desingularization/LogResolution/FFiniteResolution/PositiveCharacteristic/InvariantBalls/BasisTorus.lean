@@ -52,7 +52,7 @@ lemma basisTorus_apply_of_mem_component (hB : PowerSeriesHomExtensionLaws k) (a 
       ψ (Units.mk0 (basisCharacter G b) (basisCharacter_ne_zero G b)) * oneAddX 0 ^ (if b = a then (1 : ℤ) else 0) := by
     intro b
     ext1
-    simp only [φ, ψ, Units.coe_map, MonoidHom.coe_coe, Units.val_mk0, Units.val_mul]
+    simp only [φ, ψ, Units.coe_map, MonoidHom.coe_ofClass, Units.val_mk0, Units.val_mul]
     rw [basisTorus_basisCharacter]
     split_ifs <;> simp [oneAddX]
   let u : Kˣ := ∏ b, Units.mk0 (basisCharacter G b) (basisCharacter_ne_zero G b) ^ n b

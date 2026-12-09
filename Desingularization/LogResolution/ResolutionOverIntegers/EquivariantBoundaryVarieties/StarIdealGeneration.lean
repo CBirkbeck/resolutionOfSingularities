@@ -11,6 +11,7 @@ variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [Faithfu
   {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} {y : Fin c → K} {W : Fin d → K}
   {a₀ : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn_of_le {R₀ R₁ : Subalgebra k K} (hle : R₀ ≤ R₁) (S : Set K) :
     spanIn R₁ (spanIn R₀ S) = spanIn R₁ S := by
   apply Set.Subset.antisymm

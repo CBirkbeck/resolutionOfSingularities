@@ -9,12 +9,12 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 
 theorem seminorm_eq_untiltFieldNorm (P : UntiltPoint V Λ K t) {f : K} (h : f ∈ P.R) :
     P.seminorm f = (untiltFieldNorm V P.ξ (P.η ⟨f, h⟩) : ℝ) := by
-  unfold UntiltPoint.seminorm; rw [dif_pos h]
+  unfold UntiltPoint.seminorm; rw [dite_eq_left h]
 
 noncomputable def toLocalSeminorm (hC : UntiltFieldIsValued V) (P : UntiltPoint V Λ K t) : LocalSeminorm Λ K where
   R := P.R
   v := P.seminorm
-  junk x hx := by unfold UntiltPoint.seminorm; rw [dif_neg hx]
+  junk x hx := by unfold UntiltPoint.seminorm; rw [dite_eq_right hx]
   nonneg x := by unfold UntiltPoint.seminorm; split_ifs <;> simp
   one := by
     obtain ⟨-, hD, hmul, -, h0, -, -⟩ := hC P.ξ P.dist

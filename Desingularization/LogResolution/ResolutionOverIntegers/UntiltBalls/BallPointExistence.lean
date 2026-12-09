@@ -67,7 +67,7 @@ theorem exists_eq_sum_X_pow_mul_of_coeff_eq_zero {R : Type*} [CommRing R] {n : �
     intro i
     rw [MvPowerSeries.X_pow_dvd_iff]
     intro m hm
-    rw [hP, if_neg]
+    rw [hP, ite_eq_right]
     rintro ⟨h1, -⟩
     omega
   choose q hq using hdvd
@@ -79,7 +79,7 @@ theorem exists_eq_sum_X_pow_mul_of_coeff_eq_zero {R : Type*} [CommRing R] {n : �
   by_cases hall : ∀ i, m i ≤ N
   · rw [hg m hall, Finset.sum_eq_zero]
     intro i _
-    rw [hP, if_neg]
+    rw [hP, ite_eq_right]
     rintro ⟨h1, -⟩
     exact absurd (hall i) (by omega)
   · push Not at hall
@@ -88,9 +88,9 @@ theorem exists_eq_sum_X_pow_mul_of_coeff_eq_zero {R : Type*} [CommRing R] {n : �
       by_contra h
       exact hmin j (by simp only [Set.mem_ofPred_eq]; omega) hj
     rw [Finset.sum_eq_single i0]
-    · rw [hP, if_pos ⟨hi0, hmin'⟩]
+    · rw [hP, ite_eq_left ⟨hi0, hmin'⟩]
     · intro j _ hj
-      rw [hP, if_neg]
+      rw [hP, ite_eq_right]
       rintro ⟨h1, h2⟩
       rcases lt_or_gt_of_ne hj with h | h
       · exact hmin j h1 h
@@ -100,6 +100,7 @@ theorem exists_eq_sum_X_pow_mul_of_coeff_eq_zero {R : Type*} [CommRing R] {n : �
     · intro h
       exact absurd (Finset.mem_univ i0) h
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_coe_mvPolynomial_eq {n : ℕ}
     (ψ ψ' : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (hX : ∀ i, ψ (MvPowerSeries.X i) = ψ' (MvPowerSeries.X i))
@@ -111,6 +112,7 @@ theorem map_coe_mvPolynomial_eq {n : ℕ}
   | add P Q hP hQ => rw [MvPolynomial.coe_add, map_add, map_add, hP, hQ]
   | mul_X P i h => rw [MvPolynomial.coe_mul, MvPolynomial.coe_X, map_mul, map_mul, h, hX i]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_mem_pow_of_coeff_eq_zero {n : ℕ} (I : Ideal (WittVector p O))
     (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (hX : ∀ i, ψ (MvPowerSeries.X i) ∈ I) (g : MvPowerSeries (Fin n) (WittVector p O)) (N : ℕ)

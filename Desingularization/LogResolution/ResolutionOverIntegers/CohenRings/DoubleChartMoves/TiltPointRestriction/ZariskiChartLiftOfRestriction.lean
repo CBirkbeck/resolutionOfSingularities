@@ -16,6 +16,7 @@ theorem v_le_of_untiltNorm_teichmuller_mul_unit_sub_le {ξ w : WittVector p O} (
   rw [sub_add_cancel, u2, u1, u10 w hw, mul_one, u1] at this
   exact this.trans (max_le (h.trans (mul_le_of_le_one_left' (Vp.le_one _))) le_rfl)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_mem_span_of_mem_span_pair {ξ x : WittVector p O} {ϖ : O}
     (h : WittVector.constantCoeff (p := p) (R := O) ξ ∈ Ideal.span {ϖ})
     (hx : x ∈ Ideal.span ({WittVector.teichmuller p ϖ, ξ} : Set (WittVector p O))) :
@@ -119,6 +120,6 @@ theorem exists_zariskiChart_isChartLift_of_isRestriction (hAC : Desingularizatio
   obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (CD.zc.fch.ι ⟨a, ha⟩)
   obtain ⟨h1, h2⟩ := key ⟨a, ha⟩ s hs
   refine ⟨h1, ?_⟩
-  refine (dif_pos h1).le.trans ?_
+  refine (dite_eq_left h1).le.trans ?_
   exact_mod_cast ((Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp _ hξ).2.2.2.2.2.2 _).2 ⟨_, h2⟩
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.DictionaryWithoutBase.RestrictionToZariskiChart

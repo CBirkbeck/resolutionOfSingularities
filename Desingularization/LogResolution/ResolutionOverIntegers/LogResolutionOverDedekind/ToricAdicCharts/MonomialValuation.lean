@@ -10,17 +10,17 @@ variable {k K : Type u} [CommRing k] [IsLocalRing k] [Field K] [Algebra k K] [Fa
   {κd : Type u} [Field κd] [CharP κd p] {redd : k →+* κd} {eed md : ℕ} {sbd : Fin eed → k} {td : Fin md → k} {phd : k →+* k} {A : Subalgebra k K}
   {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α β : Fin r → ℤ}
 
+omit [IsLocalRing k] [FaithfulSMul k K] [Fact (Nat.Prime p)] in
 theorem unitMonomial_mem (T : ToricAdicChart p A Q e α β) {q : Fin r → ℤ} (hq : q ∈ Q) : unitMonomial e q ∈ A := T.emem q hq
 
+omit [IsLocalRing k] [FaithfulSMul k K] [Fact (Nat.Prime p)] in
 theorem unitMonomial_mem_of_mem_spec (T : ToricAdicChart p A Q e α β) {R : Subalgebra k K} (hR : R ∈ spec A) {q : Fin r → ℤ}
     (hq : q ∈ Q) : unitMonomial e q ∈ R := by
   obtain ⟨P, -, rfl⟩ := hR
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P (unitMonomial_mem T hq)
 
-variable (hM : ChartMonomialProperties k) (hB : FrobeniusLiftBase k p κd redd sbd td phd) (hpu : ¬ IsUnit (p : k)) (T : ToricAdicChart p A Q e α β)
-include hM hB hpu T
-
-theorem exists_isMonomialValuation {R : Subalgebra k K} (hR : R ∈ spec A) (hαR : unitMonomial e α ∈ nonUnitsIn R) (lam : (Fin r → ℤ) →+ ℤ)
+theorem exists_isMonomialValuation (hM : ChartMonomialProperties k) (hB : FrobeniusLiftBase k p κd redd sbd td phd) (hpu : ¬ IsUnit (p : k)) (T : ToricAdicChart p A Q e α β)
+    {R : Subalgebra k K} (hR : R ∈ spec A) (hαR : unitMonomial e α ∈ nonUnitsIn R) (lam : (Fin r → ℤ) →+ ℤ)
     (h0 : ∀ q ∈ Q, 0 ≤ lam q) (hU : ∀ q ∈ Q, IsUnitIn R (unitMonomial e q) → lam q = 0)
     (hN : ∀ q ∈ Q, unitMonomial e q ∈ nonUnitsIn R → 0 < lam q) : ∃ v, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnitFace.IsMonomialValuation R e Q lam v := by
   obtain ⟨ha, hb, -⟩ := hM p κd redd eed md sbd td phd hB K A Q e α β hpu T R hR hαR
@@ -42,6 +42,9 @@ theorem exists_isMonomialValuation {R : Subalgebra k K} (hR : R ∈ spec A) (hα
     have := hexp {m} (fun _ => 1) hE
     simpa using this
   exact ⟨v, ⟨fun f hf g hg => (hv f hf g hg).1, fun f hf g hg => (hv f hf g hg).2, htop, hnn, hmono, hexp⟩⟩
+
+variable (hM : ChartMonomialProperties k) (hB : FrobeniusLiftBase k p κd redd sbd td phd) (hpu : ¬ IsUnit (p : k)) (T : ToricAdicChart p A Q e α β)
+include hM hB hpu T
 
 theorem nonunitMonomialIdeal_mem_or_mem {R : Subalgebra k K} (hR : R ∈ spec A) (hαR : unitMonomial e α ∈ nonUnitsIn R) {x y : K} (hx : x ∈ R)
     (hy : y ∈ R) (hxy : x * y ∈ nonunitMonomialIdeal R e Q) : x ∈ nonunitMonomialIdeal R e Q ∨ y ∈ nonunitMonomialIdeal R e Q := by

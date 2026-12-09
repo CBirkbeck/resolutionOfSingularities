@@ -68,13 +68,13 @@ theorem isTorus_and_toAlgEquiv_parameter_of_isCompatibleFamily (Y : PushedEmbedd
     split_ifs with hi
     · have hh : T i' * (1 + a l) ∈ adjoinTuple (adjoinTuple (adjoinTuple K₀ T) ![Y.u]) a :=
         mul_mem (hmemKua _ hTu) (add_mem (one_mem _) (ha l))
-      have e1 := hind ⟨T i', hTu⟩ ⟨_, hh⟩ (hTK i') (by rw [if_pos hi] at hT'; exact hT')
+      have e1 := hind ⟨T i', hTu⟩ ⟨_, hh⟩ (hTK i') (by rw [ite_eq_left hi] at hT'; exact hT')
       have e2 : (⟨T i' * (1 + a l), hh⟩ : adjoinTuple (adjoinTuple (adjoinTuple K₀ T) ![Y.u]) a) =
           ⟨T i', hmemKua _ hTu⟩ * (1 + ⟨a l, ha l⟩) := Subtype.ext (by simp)
       rw [e2, map_mul, map_add, map_one, h1 ⟨T i', hTu⟩ _ rfl, h2 l _ rfl] at e1
       show Φ₁.g (Y.Q ⟨T i', _⟩) = Y.Q ⟨T i', _⟩ * (1 + Fin.append a Y.c (Fin.castAdd X.e l))
       rw [Fin.append_left]; exact e1
-    · have e1 := hind ⟨T i', hTu⟩ ⟨T i', hmemKua _ hTu⟩ (hTK i') (by rw [if_neg hi] at hT'; exact hT')
+    · have e1 := hind ⟨T i', hTu⟩ ⟨T i', hmemKua _ hTu⟩ (hTK i') (by rw [ite_eq_right hi] at hT'; exact hT')
       rw [h1 ⟨T i', hTu⟩ _ rfl] at e1
       exact e1
 

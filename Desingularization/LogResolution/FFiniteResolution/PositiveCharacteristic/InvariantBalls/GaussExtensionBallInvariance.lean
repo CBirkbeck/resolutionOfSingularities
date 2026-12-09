@@ -114,13 +114,13 @@ theorem pDegree_add_card (i : K →ₐ[k] K') {ι : Type} [Fintype ι] (v : ι �
   have hLn : HasPDegree (ringExpChar i.fieldRange) i.fieldRange n :=
     IsPDegree.of_ringEquiv (AlgEquiv.ofInjectiveField i).toRingEquiv h
   obtain ⟨hp, -⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt K h.1
-  haveI : Fact (ringExpChar K).Prime := ⟨hp⟩
+  have : Fact (ringExpChar K).Prime := ⟨hp⟩
   have hc1 := (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt K' (by rw [hpe]; exact h.1)).2
   rw [hpe] at hc1
-  haveI := hc1
+  have := hc1
   have hc2 := (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt i.fieldRange (by rw [hpL]; exact h.1)).2
   rw [hpL] at hc2
-  haveI := hc2
+  have := hc2
   have hL2 : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree (ringExpChar K) i.fieldRange n := by
     have := hLn.2; rwa [hpL] at this
   have htop : IntermediateField.adjoin i.fieldRange ((Finset.univ.image v : Finset K') : Set K') = ⊤ := by
@@ -202,7 +202,7 @@ theorem gaussExtensionInvariantUnderBall_of_gaussBoundRules (hGaussBoundRules : 
           rw [hqa, hq]; simp [map_C, map_X]
         rw [apply_eq_C_add_X_inl qe tor _ a (hti' _) h1, hsub2, map_one, one_mul]
         simp [he]
-    · simp only [Sum.elim_inr, if_true]
+    · simp only [Sum.elim_inr, ite_true]
       rw [hQ, hD, apply_eq_C_mul_one_add_X_inr qe tor (v b) b (htv b) (hqeE.2 b), hsub1, map_one, one_mul]
   · intro j hj
     obtain ⟨j', rfl⟩ := e.surjective j

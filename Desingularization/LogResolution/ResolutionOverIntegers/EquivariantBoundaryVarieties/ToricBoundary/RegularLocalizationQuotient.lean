@@ -10,6 +10,7 @@ include hJ
 theorem isPrime_map_quotient_mk : (z.map (Ideal.Quotient.mk J)).IsPrime :=
   Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective (by rwa [Ideal.mk_ker])
 
+omit [z.IsPrime] in
 theorem mk_mem_map_quotient_mk_iff (x : S) : Ideal.Quotient.mk J x ∈ z.map (Ideal.Quotient.mk J) ↔ x ∈ z := by
   refine ⟨fun h => ?_, Ideal.mem_map_of_mem _⟩
   obtain ⟨y, hy, hxy⟩ := (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).1 h

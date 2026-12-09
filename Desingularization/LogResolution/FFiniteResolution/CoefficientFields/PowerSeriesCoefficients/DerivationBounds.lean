@@ -61,6 +61,7 @@ theorem algebraMap_neg_nextCoeff_eq_sum_aroots {K L : Type*} [Field K] [Field L]
   rw [nextCoeff_map (algebraMap K L).injective] at h
   rw [map_neg, h, neg_neg]
 
+omit hp in
 theorem natCast_ne_zero_of_pos_of_lt_char {L : Type*} [Field L] [CharP L p] {m : ℕ} (h0 : 0 < m) (hm : m < p) :
     (m : L) ≠ 0 := by
   rw [Ne, CharP.cast_eq_zero_iff L p]
@@ -124,10 +125,11 @@ theorem isIntegral_of_pow_mem (E : Subfield Ω) {z : Ω} (hzp : z ^ p ∈ E) : I
     have : z ^ p = algebraMap E Ω ⟨z ^ p, hzp⟩ := rfl
     rw [this]; exact isIntegral_algebraMap)
 
+omit [CharP Ω p] hp in
 theorem norm_pow_sub_eq_of_mem_aroots_minpoly (F : Subfield (ValuationCompletion w)) [CompleteSpace F] (x0 : F) (h1 : 1 < ‖(x0 : ValuationCompletion w)‖)
     {α : ValuationCompletion w} (hα : IsIntegral F α) {r : ValuationCompletion w} (hr : r ∈ (minpoly F α).aroots (ValuationCompletion w)) (c : F) :
     ‖r ^ p - (c : ValuationCompletion w)‖ = ‖α ^ p - (c : ValuationCompletion w)‖ := by
-  letI : NontriviallyNormedField F :=
+  let : NontriviallyNormedField F :=
     { (inferInstance : NormedField F) with non_trivial := ⟨x0, h1⟩ }
   have hK : ∀ c : F, ‖algebraMap F (ValuationCompletion w) c‖ = ‖c‖ := fun c => rfl
   let σ := (IntermediateField.algHomAdjoinIntegralEquiv F hα).symm ⟨r, hr⟩
@@ -148,11 +150,11 @@ theorem infDist_le_sub_root_of_one_lt [IsAlgClosed Ω] (E : Subfield Ω) (z : Ω
     (hτ : P.eval τ = 0) : infDist w z E ≤ w (z - τ) := by
   by_contra hlt
   push Not at hlt
-  haveI : CharP (ValuationCompletion w) p := charP_of_injective_ringHom (toCompletion w).injective p
+  have : CharP (ValuationCompletion w) p := charP_of_injective_ringHom (toCompletion w).injective p
   let F : Subfield (ValuationCompletion w) := (E.map (toCompletion w)).topologicalClosure
   have hιF : ∀ x ∈ E, toCompletion w x ∈ F := fun x hx =>
     Subfield.le_topologicalClosure _ (Subfield.mem_map.2 ⟨x, hx, rfl⟩)
-  haveI : CompleteSpace F := (Subfield.isClosed_topologicalClosure _).completeSpace_coe
+  have : CompleteSpace F := (Subfield.isClosed_topologicalClosure _).completeSpace_coe
   have hl : P.map (toCompletion w) ∈ lifts (algebraMap F (ValuationCompletion w)) := by
     rw [lifts_iff_coeff_lifts]; intro n; rw [coeff_map]; exact ⟨⟨_, hιF _ (hc n)⟩, rfl⟩
   obtain ⟨PF, hPF⟩ := (mem_lifts _).1 hl
@@ -244,7 +246,7 @@ theorem eval_derivative_prod_mul_le_eval_prod (z : Ω) (δ : ℝ≥0) (s : Multi
     have ht := ih (fun τ h => hs τ (Multiset.mem_cons_of_mem h))
     set T := (t.map (fun τ => X - C τ)).prod with hT
     rw [Multiset.map_cons, Multiset.prod_cons, derivative_mul]
-    simp only [derivative_sub, derivative_X, derivative_C, sub_zero, eval_add, eval_mul, eval_one,
+    simp only [derivative_sub, derivative_X, derivative_C, sub_zero, eval_add, eval_mul, 
       one_mul, eval_sub, eval_X, eval_C]
     refine (mul_le_mul_of_nonneg_right (w.map_add _ _) zero_le).trans ?_
     rw [max_mul_of_nonneg _ _ zero_le]
@@ -268,7 +270,7 @@ theorem inseparableRootFreeAndDerivBound : InseparableRootFreeAndDerivBound.{u} 
   have hG'z : (derivative G).eval z = ∑ j : Fin p, ((j : ℕ) : Ω) * c j * z ^ ((j : ℕ) - 1) := by
     simp only [G, derivative_sum, derivative_C_mul_X_pow, eval_finsetSum, eval_mul, eval_C, eval_pow,
       eval_X]
-    refine Finset.sum_congr rfl (fun j _ => by push_cast; ring)
+    refine Finset.sum_congr rfl (fun j _ => by ring)
   rw [← hGz, ← hG'z]
   by_cases hG0 : G = 0
   · simp [hG0]
@@ -298,6 +300,7 @@ namespace DerivationPBasis
 
 variable {p} {K : Type u} [Field K] [CharP K p]
 
+omit [Fact (Nat.Prime p)] in
 theorem apply_eq_zero_of_isPBasis {m : ℕ} {t : Fin m → K} (hB : PBasisAndFrobeniusFiniteness.IsPBasis p t) (D : Derivation ℤ K K)
     (hD : ∀ i, D (t i) = 0) (f : K) : D f = 0 := by
   obtain ⟨c, hc, -⟩ := hB f
@@ -320,10 +323,11 @@ theorem derivation_sum_apply {ι : Type*} (s : Finset ι) (D : ι → Derivation
   classical
   induction s using Finset.induction_on with
   | empty => simp
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Derivation.add_apply, ih]
+  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, add_apply, ih]
 
 end DerivationPBasis
 
+omit [Fact (Nat.Prime p)] in
 theorem distToPthPowersLeSupDerivation_of_existsDerivationBound (hExistsDerivationBound : ExistsDerivationBoundOfDistToPthPowers.{u} p) : DistToPthPowersLeSupDerivation.{u} p := by
   intro K _ _ v m t isLog hB hlog hle d hd a
   set S := Finset.univ.sup (fun i => v (d i a))
@@ -341,25 +345,25 @@ theorem distToPthPowersLeSupDerivation_of_existsDerivationBound (hExistsDerivati
   have hDeq : ∀ f, D f = ∑ i, coef i * d i f := by
     intro f
     have h0 := DerivationPBasis.apply_eq_zero_of_isPBasis hB (D - ∑ i, coef i • d i) (fun j => by
-      rw [Derivation.sub_apply, DerivationPBasis.derivation_sum_apply]
-      simp only [Derivation.smul_apply, smul_eq_mul, hd]
-      simp only [mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, coef]
+      rw [sub_apply, DerivationPBasis.derivation_sum_apply]
+      simp only [smul_apply, smul_eq_mul, hd]
+      simp only [mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, coef]
       by_cases hj : isLog j = true
-      · simp only [hj, if_true]
+      · simp only [hj, ite_true]
         rw [div_mul_cancel₀ _ (hlog j hj).2, sub_self]
-      · simp only [hj, if_false, Bool.false_eq_true, mul_one, sub_self])
+      · simp only [hj, ite_false, Bool.false_eq_true, mul_one, sub_self])
       f
-    rw [Derivation.sub_apply, DerivationPBasis.derivation_sum_apply, sub_eq_zero] at h0
-    simpa only [Derivation.smul_apply, smul_eq_mul] using h0
+    rw [sub_apply, DerivationPBasis.derivation_sum_apply, sub_eq_zero] at h0
+    simpa only [smul_apply, smul_eq_mul] using h0
   have hcoef : ∀ i, v (coef i) ≤ c⁻¹ / δ := by
     intro i
     rw [le_div_iff₀ hδpos]
     by_cases hi : isLog i = true
     · have ht0 : v (t i) ≠ 0 := (Valuation.ne_zero_iff v).2 (hlog i hi).2
-      simp only [coef, hi, if_true, map_div₀]
+      simp only [coef, hi, ite_true, map_div₀]
       rw [div_mul_eq_mul_div, div_le_iff₀ (pos_iff_ne_zero.2 ht0)]
       exact hDt i
-    · simp only [coef, hi, if_false, Bool.false_eq_true]
+    · simp only [coef, hi, ite_false, Bool.false_eq_true]
       exact (hDt i).trans (mul_le_of_le_one_right zero_le (hle i))
   have h1 : (1 : ℝ≥0) ≤ c⁻¹ / δ * S := by
     have := hDeq a

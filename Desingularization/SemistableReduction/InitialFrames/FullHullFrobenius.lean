@@ -68,7 +68,7 @@ theorem supN_sum_smul_smoothModelHull_le_fullHull [hp : Fact p.Prime] [CharP k p
     { ΨR.comp ((⊤ : IntermediateField k K).val : (⊤ : IntermediateField k K) →+* K) with
       commutes' := fun c => by
         simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-          MonoidHom.coe_coe, RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe,
+          MonoidHom.coe_ofClass, RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe,
           AlgHom.commutes]
         rw [hΨR]
         have : (⟨(algebraMap k K c) ^ q, Y.S.pow_mem _⟩ : Y.S.M) = algebraMap k Y.S.M (c ^ q) :=

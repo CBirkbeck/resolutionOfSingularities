@@ -19,7 +19,7 @@ theorem baseMapHomogeneous_of_fiberSystemHomogeneous {k : Type u} [Field k] [Des
   intro Q _ _ instQ i hQ hi a ha
   obtain ⟨hac, hsph, hon, -, -⟩ := hQ
   clear instQ
-  letI : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
+  let : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
   let i' : P →ₐ[k] Q := { i with commutes' := fun _ => rfl }
   have hQ' : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k Q := big_of_isometry hP i' hi hac hsph hon
   obtain ⟨g, τ, hc, hconj⟩ := exists_isConjugatePair_map_baseMap_constantCoeff_eq hVol hFH S hj hP y hR hF hCN i' hi hQ' a ha
@@ -28,11 +28,11 @@ theorem baseMapHomogeneous_of_fiberSystemHomogeneous {k : Type u} [Field k] [Des
 theorem flatBaseMapEtaleInjective_of_quotientBaseChange {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
     (hPts : QuotientPolydiscSurjectiveIsometric k p) (hQBC : QuotientBaseChange k p) (hBC : AffinoidFrames.StateBaseChangeExists k p) : FlatBaseMapEtaleInjective k p := by
   intro K P _ _ _ _ _ v η hV hT hη n t j hj S w β' hP hJ hSt
-  haveI : CompleteSpace P := completeSpace_of_sphericallyComplete hP.sph
+  have : CompleteSpace P := completeSpace_of_sphericallyComplete hP.sph
   have hfac : (fun m => subst w (β' m)) = AffinoidFrames.baseMap S hj := funext fun m => ((hSt.fac m).2).symm
   refine ⟨constNorm_jacobian_of_subst_quot hSt.quot (fun m => (hSt.fac m).1) (by rw [hfac]; exact hJ), ?_⟩
   intro E a a' ha ha' heq
-  haveI : CompleteSpace E.Q := completeSpace_of_sphericallyComplete E.big.sph
+  have : CompleteSpace E.Q := completeSpace_of_sphericallyComplete E.big.sph
   have hQ := hQBC j P w E hP hSt.quot
   obtain ⟨⟨b, hb, hbw⟩, -⟩ := (hPts j E.Q _ E.big hQ).2 a ha
   obtain ⟨⟨b', hb', hbw'⟩, -⟩ := (hPts j E.Q _ E.big hQ).2 a' ha'
@@ -64,14 +64,14 @@ theorem flatQuotientCoordsHomogeneous_of_fiberConstantDescends {k : Type u} [Fie
     rw [modelBasis_eq_sumElim_comp S y hj]; exact isSeparatingTranscendenceBasisOver_comp_equiv hy _
   have hF := (hVC S.M P n _ S.Φ S.vc).1 _ (isSeparatingTranscendenceBasis_of_bot hR)
   have hCN := constNorm_jacobian_baseMap hVC hFH S hj hP y hy
-  haveI : CompleteSpace P := completeSpace_of_sphericallyComplete hP.sph
+  have : CompleteSpace P := completeSpace_of_sphericallyComplete hP.sph
   have hfac : (fun m => subst w (β' m)) = AffinoidFrames.baseMap S hj := funext fun m => ((hSt.fac m).2).symm
   have hJ' : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β') :=
     constNorm_jacobian_of_subst_quot hSt.quot (fun m => (hSt.fac m).1) (by rw [hfac]; exact hCN)
   intro Q _ _ instQ i hQ hi a ha
   obtain ⟨hac, hsph, hon, -, -⟩ := hQ
   clear instQ
-  letI : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
+  let : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
   let i' : P →ₐ[k] Q := { i with commutes' := fun _ => rfl }
   have hQ' : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k Q := big_of_isometry hP i' hi hac hsph hon
   let E : AffinoidFrames.BigIsometricExtension k P := ⟨Q, hQ', i', hi⟩

@@ -42,7 +42,7 @@ theorem flat_of_isPullback {R O : Type u} [CommRing R] [CommRing O] (φ : R →+
     (hP : IsPullback g h f (Spec.map (CommRingCat.ofHom φ))) : Flat g := by
   have hFl : Flat (Spec.map (CommRingCat.ofHom φ)) := by
     rw [HasRingHomProperty.Spec_iff (P := @Flat)]
-    letI := φ.toAlgebra
+    let := φ.toAlgebra
     exact RingHom.flat_algebraMap_iff.mpr hfl
   exact MorphismProperty.of_isPullback (P := @Flat) hP.flip hFl
 
@@ -51,7 +51,7 @@ theorem hasRegularLocalFibers_stalkMap {R O : Type u} [CommRing R] [CommRing O] 
     {Y Y' : Scheme.{u}} {f : Y ⟶ Spec (CommRingCat.of R)} {g : Y' ⟶ Y} {h : Y' ⟶ Spec (CommRingCat.of O)}
     (hP : IsPullback g h f (Spec.map (CommRingCat.ofHom φ))) [LocallyOfFiniteType f] (y' : Y') :
     CohenStructureAndGRings.HasRegularLocalFibers (g.stalkMap y').hom := by
-  letI := φ.toAlgebra
+  let := φ.toAlgebra
   exact Desingularization.LogResolution.SeparableExtensions.FlatRegularFibers.hasRegularLocalFibers_stalkMap_of_isPullback (A := R) (B := O) ⟨hfl, hg⟩ hP y'
 
 theorem isReduced_of_isPullback {R O : Type u} [CommRing R] [CommRing O] [IsNoetherianRing R] [IsNoetherianRing O] (φ : R →+* O)
@@ -94,7 +94,6 @@ theorem bijOn_closedFiber_and_isClosed_image {R O : Type u} [CommRing R] [CommRi
     obtain ⟨za, rfl⟩ := hrange a ha
     obtain ⟨zb, rfl⟩ := hrange b hb
     refine congrArg _ (hemb.injective ?_)
-    change (pullback.fst h Sm ≫ g).base za = (pullback.fst h Sm ≫ g).base zb
     rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply]
     exact hab
   · intro y hy

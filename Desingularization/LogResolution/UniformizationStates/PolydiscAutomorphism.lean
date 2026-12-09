@@ -31,14 +31,14 @@ lemma norm_det_eq_one_of_norm_sub_one_lt {n : ℕ} (M : Matrix (Fin n) (Fin n) F
       have h3 := (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.residue_ne_zero_iff_norm_eq_one (M' a b - 1)).1 hne
       have h4 : ‖M a b - 1‖ = 1 := by simpa [hM'] using h3
       have h2 := h a b
-      rw [if_pos hab] at h2
+      rw [ite_eq_left hab] at h2
       linarith
     · rw [map_zero, sub_zero]
       by_contra hne
       have h3 := (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.residue_ne_zero_iff_norm_eq_one (M' a b)).1 hne
       have h4 : ‖M a b‖ = 1 := h3
       have h2 := h a b
-      rw [if_neg hab, sub_zero] at h2
+      rw [ite_eq_right hab, sub_zero] at h2
       linarith
   have h1 : IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers F) M'.det ≠ 0 := by
     rw [RingHom.map_det, hres, Matrix.det_one]; exact one_ne_zero
@@ -49,6 +49,7 @@ end
 section
 variable {j : ℕ} {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
 
+omit [CompleteSpace F] in
 lemma isPolydiscAutomorphism_of_supNorm_sub_X_le {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j F} (hδ : Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.IsIntegralConstantCoeffLtOne δ) {ρ : ℝ} (hρ1 : ρ < 1)
     (hdisp : ∀ m, Desingularization.NonarchimedeanAnalysis.supNorm (δ m - X m) ≤ ρ) : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism δ := by
   refine ⟨hδ, ?_⟩
@@ -65,10 +66,11 @@ lemma isPolydiscAutomorphism_of_supNorm_sub_X_le {δ : Fin j → Desingularizati
     rw [coeff_X]
     by_cases hab : a = b
     · subst hab; simp
-    · rw [if_neg hab, if_neg]; intro h; exact hab (Finsupp.single_left_injective one_ne_zero h).symm
+    · rw [ite_eq_right hab, ite_eq_right]; intro h; exact hab (Finsupp.single_left_injective one_ne_zero h).symm
   rw [hX, ← map_sub]
   exact ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub (hδ.hasBoundedCoeffs a) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a)) _).trans (hdisp a)).trans_lt hρ1
 
+omit [CompleteSpace F] [IsUltrametricDist F] in
 lemma isPolydiscAutomorphism_X : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j F)) :=
   ⟨Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.isIntegralConstantCoeffLtOne_X, by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X, map_one, norm_one]⟩
 

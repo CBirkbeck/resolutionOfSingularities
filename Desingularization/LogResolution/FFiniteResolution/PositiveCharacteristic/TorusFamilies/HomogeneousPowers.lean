@@ -5,6 +5,7 @@ universe u
 variable {k : Type u} [Field k] {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 variable {ι : Type*} [Fintype ι]
 
+omit [Fintype ι] in
 theorem normalizedPow_eq (i : K →ₐ[k] K') {μ : K'} (hμ : μ ≠ 0) {h : ι → K'} {η : ι → K} {d : ι → ℤ}
     (hh : ∀ t, h t = i (η t) * μ ^ d t) (M : ℕ) (c : K) (t : ι) :
     normalizedPow h d (μ ^ M * i c) M t = i (η t ^ M * c ^ (-d t)) := by
@@ -12,6 +13,7 @@ theorem normalizedPow_eq (i : K →ₐ[k] K') {μ : K'} (hμ : μ ≠ 0) {h : ι
   rw [hh t]
   exact pow_mul_zpow_neg_eq_apply i hμ _ _ _ _
 
+omit [Fintype ι] in
 theorem normalizedPow_mem {h : ι → K'} {d : ι → ℤ} {E : Subalgebra k K'} (hE : ∀ t, h t ∈ E) {u : K'}
     (hu : IsUnitIn E u) (M : ℕ) (t : ι) : normalizedPow h d u M t ∈ E :=
   E.mul_mem (E.pow_mem (hE t) _) (zpow_mem_of_isUnitIn hu _)

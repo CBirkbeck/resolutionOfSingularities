@@ -55,6 +55,7 @@ def PushedPropertyOfUncountable : Prop := ∀ {k κ : Type u} [Field k] [Field �
 section
 variable {k κ : Type u} [Field k] [Desingularization.LogResolution.IsPerfectPrimeField k] [Field κ] [Algebra k κ] [IsAlgClosed κ]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem localUniformizationInduction_of_uncountable (hUp : ExistsInvariantPointOfCorankPos.{u}) (hStartM : ExistsGaussStartVariable.{u}) (hOutputInvariantPointCorankSucc : OutputOfInvariantPointOfCorankSucc.{u})
     (hTP : ExistsLettersChartAndPushedTower k κ) (hExistsLevelAtPushedValuation : ExistsLevelAtPushedValuation k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hLM : ExistsRefinementDataAfterPush k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hOB : ChartConditionsFromPushedChart k (Desingularization.AbsorbingWords.RealHahnSeries κ))
     (hTA : RingConditionsOfTightTranslation k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hBA : BallConditionsOfLooseTranslation k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hTo : ExistsToricRefinementRingConditions k (Desingularization.AbsorbingWords.RealHahnSeries κ))

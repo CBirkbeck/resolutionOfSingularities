@@ -31,7 +31,7 @@ theorem mapPointByAut_symm_mem_disc_of_mem [CompleteSpace Ω] [IsAlgClosed Ω] (
     rw [AlgEquiv.symm_apply_eq]; exact (hjs i).symm
   have hj' : ∀ z, ‖j.symm z‖ = ‖z‖ := fun z => by
     rw [← hj (j.symm z), AlgEquiv.apply_symm_apply]
-  simp only [Desingularization.HenselianFunctions.TranslationDynamics.disc, hT, hTi, hb, Set.mem_image, Set.mem_setOf_eq] at hD ⊢
+  simp only [Desingularization.HenselianFunctions.TranslationDynamics.disc, hT, hTi, hb, Set.mem_image, Set.mem_ofPred_eq] at hD ⊢
   obtain ⟨Q, hQ, rfl⟩ := hD
   have hQ6 : Q ∈ D.Lev 6 := D.b1_lev _ Q (hE ▸ hE1) (hb ▸ hQ)
   rw [hL] at hQ6

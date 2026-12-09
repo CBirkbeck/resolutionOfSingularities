@@ -33,7 +33,7 @@ theorem comp_factor_eq_of_reductionEq (V : PerfectCompleteValuation p O) (C : De
         simp only [RingHom.comp_apply]
         rw [hρ, hρ', Ideal.Quotient.factor_mk, Ideal.Quotient.factor_mk, Ideal.Quotient.eq]
         obtain ⟨z, hz⟩ := Ideal.mem_span_singleton'.1 (hE.2 i hi)
-        haveI := PowerSeriesReductionMap.isDomain_of_perfectCompleteValuation V
+        have := PowerSeriesReductionMap.isDomain_of_perfectCompleteValuation V
         have key : (l - l' - l' * z * ϖ) * WittVector.constantCoeff (j (C.coord i)) = 0 := by
           linear_combination hl - hl' - l' * hz
         have h2 := (mul_eq_zero.mp key).resolve_right (theta_coord_ne_zero V C hL hi)

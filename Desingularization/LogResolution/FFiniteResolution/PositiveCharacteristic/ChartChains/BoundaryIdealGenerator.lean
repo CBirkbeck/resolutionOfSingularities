@@ -47,6 +47,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_boundaryIdeal_generator (L : BallAppending.CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {s : IdealSheaf k A.K} {R : Subalgebra k A.K} (hR : R ∈ normalizedBlowup A.space s) :
     ∃ p : A.K, ∀ S : Subalgebra k A.K, IsLocalSubalgebra S → Dominates S R → A.boundaryIdeal S = spanIn S {p} := by
   obtain ⟨R₀, hR₀, -, -, -, -, -, -, hd⟩ := hR

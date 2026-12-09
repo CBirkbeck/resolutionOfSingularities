@@ -76,7 +76,7 @@ theorem unitClassSumNotMemNonunitMonomialIdeal_of_adjoinToricMonoidRelationsComp
   have hrel : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnitFace.evalMonomials A Q' e (fd * fX - fR) = 0 := by
     rw [map_sub, map_mul, map_mul, hfd, hX, hfR0, evalMonomials_single]
     ring
-  haveI := monomialMaxIdeal_isPrime hM hB hpu T (contractIdeal_isPrime (le_of_eq_adjoin_union_unitMonomial hA') hP') hαR1
+  have := monomialMaxIdeal_isPrime hM hB hpu T (contractIdeal_isPrime (le_of_eq_adjoin_union_unitMonomial hA') hP') hαR1
   have hwd := monoidAlgebraLift_eq_zero_of_evalMonomials_eq_zero hBC hB hpu T T'.toric hQQ' hA' hP' hαR' (constantMapOfChart (dd := dd) hA' (P' := P') (Q := Q) (e := e))
     (localizedFaceCharacterHom hA' hP' hAQ hQQ' κ sec hker hκs) (localizedFaceCharacterHom_ofAdd_eq_constantMapOfChart hA' hP' hAQ hQQ' κ sec hker hκs)
     (fun g hg => monoidAlgebraLift_ne_zero_of_isUnitIn_evalMonomials hA' hP' hAQ hQQ' κ sec hker hκs g hg) _ hrel

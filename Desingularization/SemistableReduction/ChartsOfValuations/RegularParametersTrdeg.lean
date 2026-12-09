@@ -10,7 +10,7 @@ namespace Desingularization.SemistableReduction.Charts
 open Desingularization.SemistableReduction.LocalMonomialization
 
 theorem trdegEqOfRegularParameters_of_existsMonogenicPresentation {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hP : ExistsMonogenicPresentation k Ω w) : TrdegEqOfRegularParameters k Ω w := by
   classical
   intro K B hB ι _ z s W hz hW hWi hmax hsep hdim
@@ -33,7 +33,7 @@ theorem trdegEqOfRegularParameters_of_existsMonogenicPresentation {k Ω : Type u
     obtain ⟨F, hF, hF0⟩ := hinj
     have : IsLocalRing R := RegularChartDimension.isLocalRing_of_le_one_of_inv_mem R hR1 hR2
     let zw' : ι ⊕ Fin s → R := fun i => ⟨zw i, hzwR i⟩
-    letI : Algebra (MvPolynomial (ι ⊕ Fin s) k) R := (MvPolynomial.aeval (R := k) zw').toRingHom.toAlgebra
+    let : Algebra (MvPolynomial (ι ⊕ Fin s) k) R := (MvPolynomial.aeval (R := k) zw').toRingHom.toAlgebra
     have hal : ∀ F, algebraMap (MvPolynomial (ι ⊕ Fin s) k) R F = MvPolynomial.aeval zw' F := fun F => rfl
     have hint := RegularChartDimension.isIntegral_mvPolynomial_of_mem_adjoin R zw hzwR hal θ hθR G hGm hroot
     have hmem := RegularChartDimension.mem_maximalIdeal_iff_valuation_lt_one R hR1 hR2

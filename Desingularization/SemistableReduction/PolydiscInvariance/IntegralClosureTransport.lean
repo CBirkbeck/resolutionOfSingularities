@@ -45,6 +45,7 @@ section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {K K₁ K₂ : Type u} [Field K] [Algebra k K] [Field K₁] [Algebra k K₁] [Field K₂] [Algebra k K₂]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_numVars_eq_coeff_expand_apply (hDeformationExtensionProperties : BallFamilies.DeformationExtensionProperties k) (κ : K₁ ≃ₐ[k] K₂) {ι ι' : Type} (e : ι ≃ ι') {i : K →ₐ[k] K₁}
     {i' : K →ₐ[k] K₂} {v : ι → K₁} {v' : ι' → K₂}
     (hgen : IntermediateField.adjoin k (Set.range i ∪ Set.range v) = ⊤)
@@ -64,19 +65,19 @@ theorem exists_numVars_eq_coeff_expand_apply (hDeformationExtensionProperties : 
     refine hDeformationExtensionProperties.hom_ext (Set.range i ∪ Set.range v) _ _ hgen ?_
     rintro _ (⟨f, rfl⟩ | ⟨a, rfl⟩)
     · ext d
-      simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom, MvPowerSeries.mapAlgHom_apply, MvPowerSeries.coeff_map]
+      simp only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, MvPowerSeries.mapAlgHom_apply, MvPowerSeries.coeff_map]
       rw [hi]
       have e2 := (hc2 ⟨f, trivial⟩ d).2
       have e1 := (hc1 ⟨f, trivial⟩ d).2
       simp only [AlgHom.comp_apply, Subalgebra.coe_val] at e1 e2
       rw [e2, e1]
       simp [hi]
-    · simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom, MvPowerSeries.mapAlgHom_apply]
+    · simp only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, MvPowerSeries.mapAlgHom_apply]
       rw [hv, hv2, hv1, MvPowerSeries.map_C]
       simp [hv]
   intro x d
   have := congrArg (fun φ => coeff d (φ x)) hΦ
-  simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom, MvPowerSeries.mapAlgHom_apply,
+  simp only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, MvPowerSeries.mapAlgHom_apply,
     MvPowerSeries.coeff_map] at this
   simpa using this
 

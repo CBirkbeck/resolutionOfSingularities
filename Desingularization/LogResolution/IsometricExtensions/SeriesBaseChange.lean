@@ -11,6 +11,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   [NormedField Q] [IsUltrametricDist Q] {σ : Type} [Finite σ] [LinearOrder σ]
 
+omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist Q] [Finite σ] [LinearOrder σ] in
 lemma monomialEval_map (i : P →+* Q) (a : σ → P) (I : σ →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => i (a m)) I = i (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I) := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, map_prod, map_pow]
@@ -26,11 +27,13 @@ lemma evalTsum_map (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) {a : σ →
   funext I
   simp [coeff_map, monomialEval_map]
 
+omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist Q] [Finite σ] [LinearOrder σ] in
 lemma hasBoundedCoeffs_map (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map i f) := by
   obtain ⟨B, hB⟩ := hf
   exact ⟨B, fun I => by rw [coeff_map, hi]; exact hB I⟩
 
+omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist Q] [Finite σ] [LinearOrder σ] in
 lemma supNorm_map (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) (f : MvPowerSeries σ P) :
     Desingularization.NonarchimedeanAnalysis.supNorm (map i f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   simp only [Desingularization.NonarchimedeanAnalysis.supNorm, coeff_map, hi]

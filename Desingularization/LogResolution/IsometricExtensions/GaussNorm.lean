@@ -13,17 +13,21 @@ noncomputable def weightedCoeffNorm (F : MvPolynomial (Fin j) S) (I : Fin j →�
 
 noncomputable def gaussNorm (F : MvPolynomial (Fin j) S) : ℝ≥0 := F.support.sup (weightedCoeffNorm l F)
 
+omit [IsUltrametricDist S] in
 lemma weightedCoeffNorm_le_gaussNorm (F : MvPolynomial (Fin j) S) (I : Fin j →₀ ℕ) : weightedCoeffNorm l F I ≤ gaussNorm l F := by
   by_cases h : I ∈ F.support
   · exact Finset.le_sup (f := weightedCoeffNorm l F) h
   · rw [MvPolynomial.notMem_support_iff] at h
     simp [weightedCoeffNorm, h]
 
+omit [IsUltrametricDist S] in
 lemma gaussNorm_le_of_forall_weightedCoeffNorm_le (F : MvPolynomial (Fin j) S) (C : ℝ≥0) (h : ∀ I, weightedCoeffNorm l F I ≤ C) : gaussNorm l F ≤ C :=
   Finset.sup_le fun I _ => h I
 
+omit [IsUltrametricDist S] in
 lemma gaussNorm_zero : gaussNorm l (0 : MvPolynomial (Fin j) S) = 0 := by simp [gaussNorm]
 
+omit [IsUltrametricDist S] in
 lemma gaussNorm_one : gaussNorm l (1 : MvPolynomial (Fin j) S) = 1 := by
   apply le_antisymm
   · apply gaussNorm_le_of_forall_weightedCoeffNorm_le
@@ -41,7 +45,7 @@ lemma gaussNorm_add_le_max (F G : MvPolynomial (Fin j) S) : gaussNorm l (F + G) 
   rw [weightedCoeffNorm, MvPolynomial.coeff_add_apply]
   calc ‖F.coeff I + G.coeff I‖₊ * l ^ I.degree
       ≤ max ‖F.coeff I‖₊ ‖G.coeff I‖₊ * l ^ I.degree :=
-        mul_le_mul_left (IsUltrametricDist.nnnorm_add_le_max _ _) _
+        mul_le_mul_left (IsUltrametricDist.nnNorm_add_le_max _ _) _
     _ = max (weightedCoeffNorm l F I) (weightedCoeffNorm l G I) := by rw [weightedCoeffNorm, weightedCoeffNorm]; exact max_mul_of_nonneg _ _ (by positivity)
     _ ≤ max (gaussNorm l F) (gaussNorm l G) := max_le_max (weightedCoeffNorm_le_gaussNorm l F I) (weightedCoeffNorm_le_gaussNorm l G I)
 
@@ -52,27 +56,30 @@ lemma gaussNorm_mul_le (F G : MvPolynomial (Fin j) S) : gaussNorm l (F * G) ≤ 
   have hne : (Finset.HasAntidiagonal.antidiagonal n).Nonempty := ⟨(n, 0), by simp⟩
   obtain ⟨x, hx, hxe⟩ := Finset.exists_mem_eq_sup (Finset.HasAntidiagonal.antidiagonal n) hne
     (fun x => ‖F.coeff x.1 * G.coeff x.2‖₊)
-  have h1 := Finset.nnnorm_sum_le_sup_nnnorm (Finset.HasAntidiagonal.antidiagonal n)
+  have h1 := Finset.nnNorm_sum_le_sup_nnNorm (Finset.HasAntidiagonal.antidiagonal n)
     (fun x => F.coeff x.1 * G.coeff x.2)
   rw [hxe] at h1
   replace hx := Finset.HasAntidiagonal.mem_antidiagonal.1 hx
   calc ‖∑ x ∈ Finset.HasAntidiagonal.antidiagonal n, F.coeff x.1 * G.coeff x.2‖₊ * l ^ n.degree
       ≤ ‖F.coeff x.1 * G.coeff x.2‖₊ * l ^ n.degree := mul_le_mul_left h1 _
     _ = weightedCoeffNorm l F x.1 * weightedCoeffNorm l G x.2 := by
-        rw [weightedCoeffNorm, weightedCoeffNorm, ← hx, map_add, pow_add, nnnorm_mul]; ring
+        rw [weightedCoeffNorm, weightedCoeffNorm, ← hx, map_add, pow_add, nnNorm_mul]; ring
     _ ≤ gaussNorm l F * gaussNorm l G := mul_le_mul' (weightedCoeffNorm_le_gaussNorm l F _) (weightedCoeffNorm_le_gaussNorm l G _)
 
+omit [IsUltrametricDist S] in
 lemma gaussNorm_pos {F : MvPolynomial (Fin j) S} (hl : 0 < l) (hF : F ≠ 0) : 0 < gaussNorm l F := by
   obtain ⟨I, hI⟩ := (MvPolynomial.support_nonempty).2 hF
   refine lt_of_lt_of_le ?_ (weightedCoeffNorm_le_gaussNorm l F I)
   rw [MvPolynomial.mem_support_iff] at hI
-  exact mul_pos (nnnorm_pos.2 hI) (pow_pos hl _)
+  exact mul_pos (nnNorm_pos.2 hI) (pow_pos hl _)
 
+omit [IsUltrametricDist S] in
 lemma mem_support_of_weightedCoeffNorm_pos {F : MvPolynomial (Fin j) S} {I : Fin j →₀ ℕ} (h : 0 < weightedCoeffNorm l F I) : I ∈ F.support := by
   rw [MvPolynomial.mem_support_iff]
   intro h0
   simp [weightedCoeffNorm, h0] at h
 
+omit [IsUltrametricDist S] in
 lemma exists_weightedCoeffNorm_eq_gaussNorm_lex_max (hl : 0 < l) {F : MvPolynomial (Fin j) S} (hF : F ≠ 0) :
     ∃ I₀, weightedCoeffNorm l F I₀ = gaussNorm l F ∧ ∀ I, weightedCoeffNorm l F I = gaussNorm l F →
       (MonomialOrder.lex : MonomialOrder (Fin j)).toSyn I ≤
@@ -102,14 +109,14 @@ lemma mul_gaussNorm_le_gaussNorm_mul (hl : 0 < l) (F G : MvPolynomial (Fin j) S)
   have hmem : (I₀, J₀) ∈ Finset.HasAntidiagonal.antidiagonal n :=
     Finset.HasAntidiagonal.mem_antidiagonal.2 rfl
   have hWeightedNormMul : weightedCoeffNorm l F I₀ * weightedCoeffNorm l G J₀ = ‖f (I₀, J₀)‖₊ * l ^ n.degree := by
-    simp only [hf, weightedCoeffNorm, hn, map_add, pow_add, nnnorm_mul]; ring
+    simp only [hf, weightedCoeffNorm, hn, map_add, pow_add, nnNorm_mul]; ring
   have hlt : ∀ x ∈ (Finset.HasAntidiagonal.antidiagonal n).erase (I₀, J₀),
       ‖f x‖₊ < ‖f (I₀, J₀)‖₊ := by
     intro x hx
     obtain ⟨hne, hx⟩ := Finset.mem_erase.1 hx
     replace hx := Finset.HasAntidiagonal.mem_antidiagonal.1 hx
     have e : ‖f x‖₊ * l ^ n.degree = weightedCoeffNorm l F x.1 * weightedCoeffNorm l G x.2 := by
-      simp only [hf, weightedCoeffNorm, ← hx, map_add, pow_add, nnnorm_mul]; ring
+      simp only [hf, weightedCoeffNorm, ← hx, map_add, pow_add, nnNorm_mul]; ring
     refine lt_of_mul_lt_mul_right (a := l ^ n.degree) ?_ bot_le
     rw [e, ← hWeightedNormMul, hI₀, hJ₀]
     by_contra hge
@@ -145,18 +152,18 @@ lemma mul_gaussNorm_le_gaussNorm_mul (hl : 0 < l) (F G : MvPolynomial (Fin j) S)
     exact hne (Prod.ext e1' e2')
   have hpos : (⊥ : ℝ≥0) < ‖f (I₀, J₀)‖₊ := by
     rw [bot_eq_zero]
-    apply nnnorm_pos.2
+    apply nnNorm_pos.2
     apply mul_ne_zero
     · exact MvPolynomial.mem_support_iff.1 (mem_support_of_weightedCoeffNorm_pos l (by rw [hI₀]; exact pF))
     · exact MvPolynomial.mem_support_iff.1 (mem_support_of_weightedCoeffNorm_pos l (by rw [hJ₀]; exact pG))
   have hrest : ‖∑ x ∈ (Finset.HasAntidiagonal.antidiagonal n).erase (I₀, J₀), f x‖₊ <
       ‖f (I₀, J₀)‖₊ :=
-    lt_of_le_of_lt (Finset.nnnorm_sum_le_sup_nnnorm _ _) ((Finset.sup_lt_iff hpos).2 hlt)
+    lt_of_le_of_lt (Finset.nnNorm_sum_le_sup_nnNorm _ _) ((Finset.sup_lt_iff hpos).2 hlt)
   have hc : ‖(F * G).coeff n‖₊ = ‖f (I₀, J₀)‖₊ := by
     rw [MvPolynomial.coeff_mul]
     change ‖∑ x ∈ Finset.HasAntidiagonal.antidiagonal n, f x‖₊ = _
     rw [← Finset.add_sum_erase _ _ hmem,
-      IsUltrametricDist.nnnorm_add_eq_max_of_nnnorm_ne_nnnorm (ne_of_gt hrest), max_eq_left hrest.le]
+      IsUltrametricDist.nnNorm_add_eq_max_of_nnNorm_ne_nnNorm (ne_of_gt hrest), max_eq_left hrest.le]
   calc gaussNorm l F * gaussNorm l G = weightedCoeffNorm l (F * G) n := by rw [← hI₀, ← hJ₀, hWeightedNormMul, weightedCoeffNorm, hc]
     _ ≤ gaussNorm l (F * G) := weightedCoeffNorm_le_gaussNorm l _ n
 

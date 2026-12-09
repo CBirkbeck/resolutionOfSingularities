@@ -13,12 +13,15 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_eq_of_span_eq {R : Subalgebra k K} {S T : Set K} (h : span R S = span R T) : spanIn R S = spanIn R T := by
   unfold spanIn; rw [h]
 
+omit [FaithfulSMul k K] in
 theorem span_eq_of_spanIn_eq {R : Subalgebra k K} {S T : Set K} (h : spanIn R S = spanIn R T) : span R S = span R T :=
   SetLike.coe_injective h
 
+omit [FaithfulSMul k K] in
 theorem mem_span_singleton_iff {R : Subalgebra k K} {a x : K} : x ∈ span R {a} ↔ ∃ r ∈ R, x = r * a := by
   rw [mem_span_singleton]
   constructor

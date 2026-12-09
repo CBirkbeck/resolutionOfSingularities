@@ -26,9 +26,10 @@ noncomputable def liftedMatrixEntry (i i' : Fin F.m) : integralSubring U :=
 
 include hred hL hφ
 
+omit hL in
 lemma reductionHom_liftedMatrixEntry (hY : ∀ i, reduceCoeffs U.K' (Yx i) = F.y i) (i i' : Fin F.m) :
     reductionHom hred (liftedMatrixEntry Dh F l Yx i i') = coeffPairing φ₁ (l i') (linearSubst Dh.residueMatrix (map φ₂ (F.y i))) := by
-  rw [liftedMatrixEntry, coeffPairing, Finsupp.sum, (reductionHom hred).map_finsetSum, ← hY i, ← Dh.map_reductionHom_eq_linearSubst_residueMatrix hred φ₁ hL]
+  rw [liftedMatrixEntry, coeffPairing, Finsupp.sum, (reductionHom hred).map_finsetSum, ← hY i, ← Dh.map_reductionHom_eq_linearSubst_residueMatrix hred]
   refine Finset.sum_congr rfl fun β _ => ?_
   simp only []
   rw [map_mul, coeff_map, reductionHom_apply, coe_integralTaylorHom, ← hφ, residue_residueLift]
@@ -41,11 +42,11 @@ theorem norm_equiv_sub_liftedMatrixEntry_lt_one (hI : IsReductionKernelIdeal U.K
   let T : MvPolynomial (Fin U.M) (integralSubring U) :=
     substitutedPolynomial Dh.Θ Dh.cc (Yx i) - ∑ i', C (liftedMatrixEntry Dh F l Yx i i') * map (integralTaylorHom U) (Yx i')
   have hmem : map (reductionHom hred) T ∈ U.I.map (map φ₁) := by
-    simp only [T, RingHom.map_sub, (MvPolynomial.map (reductionHom hred)).map_finsetSum, map_mul, map_C, Dh.map_reductionHom_eq_linearSubst_residueMatrix hred φ₁ hL, map_reductionHom_map_integralTaylorHom hred φ₁ hφ, hY,
-      reductionHom_liftedMatrixEntry Dh hred φ₁ hL hφ F l Yx hY, ← hΘ']
+    simp only [T, RingHom.map_sub, (MvPolynomial.map (reductionHom hred)).map_finsetSum, map_mul, map_C, Dh.map_reductionHom_eq_linearSubst_residueMatrix hred, map_reductionHom_map_integralTaylorHom hred φ₁ hφ, hY,
+      reductionHom_liftedMatrixEntry Dh hred φ₁ hφ F l Yx hY, ← hΘ']
     exact h3 i
   have hT := (norm_eval₂_frame_lt_one_iff_mem_map_residueIdeal hred φ₁ hL T).2 hmem
-  simp only [T, eval₂_sub, eval₂_sum, eval₂_mul, eval₂_C, Dh.eval₂_substitutedPolynomial hred φ₁ hL, eval₂_map_integralTaylorHom] at hT
+  simp only [T, eval₂_sub, eval₂_sum, eval₂_mul, eval₂_C, Dh.eval₂_substitutedPolynomial, eval₂_map_integralTaylorHom] at hT
   have hc : ∀ i, ‖((evalFrame U (Yx i) - yt i : U.AA) : P)‖ < 1 := fun i => by
     push_cast; rw [coe_evalFrame]
     have h1 := IsCongrLiftModIdeal.evalIntegral hI (Yx i)

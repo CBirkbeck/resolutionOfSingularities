@@ -96,10 +96,10 @@ theorem existsPolydiscPointAgreeingOnSubalgebra (V : PerfectCompleteValuation p 
     rw [map_prod]
     refine Finset.prod_induction _ IsUnit (fun a b ha hb => ha.mul hb) isUnit_one (fun s _ => ?_)
     rcases s with i | i | k
-    · rw [if_pos (show inv (Sum.inl i) from trivial), Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UntiltFieldNormLaurent.polynomialEvalHom_X]; exact (hlam i.1 i.2).1
-    · rw [if_pos (show inv (Sum.inr (Sum.inl i)) from trivial), Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UntiltFieldNormLaurent.polynomialEvalHom_X]
+    · rw [ite_eq_left (show inv (Sum.inl i) from trivial), Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UntiltFieldNormLaurent.polynomialEvalHom_X]; exact (hlam i.1 i.2).1
+    · rw [ite_eq_left (show inv (Sum.inr (Sum.inl i)) from trivial), Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UntiltFieldNormLaurent.polynomialEvalHom_X]
       exact (hXu i.1 i.2).choose_spec.2
-    · rw [if_neg (show ¬ inv (Sum.inr (Sum.inr k)) from fun h => h), map_one]; exact isUnit_one
+    · rw [ite_eq_right (show ¬ inv (Sum.inr (Sum.inr k)) from fun h => h), map_one]; exact isUnit_one
   have hψH : ψ H = ψ (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UntiltFieldNormLaurent.invertibleMonomialPolynomial inv) ^ N0 * ⟨h₀, hh₀R⟩ := by
     apply Subtype.ext
     rw [hψc, ← eH, MulMemClass.coe_mul, SubmonoidClass.coe_pow, hψc, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UntiltFieldNormLaurent.eval_invertibleMonomialPolynomial]
@@ -333,7 +333,7 @@ theorem existsPolydiscPointAgreeingOnSubalgebra (V : PerfectCompleteValuation p 
     have finQ : l ∈ I1 ∪ I2 ∪ I3 → η'' w = algebraMap (UntiltRing V Q.ξ) (UntiltField V Q.ξ) (Ideal.Quotient.mk _ (j' (D.C.coord l))) →
         (untiltFieldNorm V Q.ξ (η'' w - algebraMap (UntiltRing V Q.ξ) (UntiltField V Q.ξ) (Ideal.Quotient.mk _ (j (D.C.coord l)))) : ℝ) <
           P.seminorm Th * untiltNorm V Q.ξ (j (D.C.logFactor l)) := fun hl h => by
-      rw [h, UntiltFieldNorm.untiltFieldNorm_sub_algebraMap_mk V hdQ]; have h2 := hpolyQ l; rwa [if_pos hl] at h2
+      rw [h, UntiltFieldNorm.untiltFieldNorm_sub_algebraMap_mk V hdQ]; have h2 := hpolyQ l; rwa [ite_eq_left hl] at h2
     rcases hσl : σ l with i | l' | i | k
     · rw [hσl] at hw2
       simp only [Sum.elim_inl] at hw2
@@ -382,9 +382,9 @@ theorem existsPolydiscPointAgreeingOnSubalgebra (V : PerfectCompleteValuation p 
           refine (hsub _ _).trans ?_
           rw [UntiltFieldNorm.untiltFieldNorm_mul V hdQ, UntiltFieldNorm.untiltFieldNorm_mul V hdQ, hB2, mul_one]
         have x1 : (untiltFieldNorm V Q.ξ (A1 - B1) : ℝ) < P.seminorm Th * untiltNorm V Q.ξ (j (D.C.logFactor l)) := by
-          rw [UntiltFieldNorm.untiltFieldNorm_sub_algebraMap_mk V hdQ]; have h2 := hpolyQ l; rwa [if_pos hlI1] at h2
+          rw [UntiltFieldNorm.untiltFieldNorm_sub_algebraMap_mk V hdQ]; have h2 := hpolyQ l; rwa [ite_eq_left hlI1] at h2
         have x3 : (untiltFieldNorm V Q.ξ (A2 - B2) : ℝ) < P.seminorm Th := by
-          rw [UntiltFieldNorm.untiltFieldNorm_sub_algebraMap_mk V hdQ]; have h2 := hpolyQ (lv (Sum.inl ⟨i, hi⟩)); rw [if_pos hl1I3] at h2
+          rw [UntiltFieldNorm.untiltFieldNorm_sub_algebraMap_mk V hdQ]; have h2 := hpolyQ (lv (Sum.inl ⟨i, hi⟩)); rw [ite_eq_left hl1I3] at h2
           refine lt_of_lt_of_le h2 ?_
           exact mul_le_of_le_one_right hρpos.le (by exact_mod_cast hνle _)
         have x2 : (untiltFieldNorm V Q.ξ B1 : ℝ) ≤ untiltNorm V Q.ξ (j (D.C.logFactor l)) := by
@@ -433,7 +433,7 @@ theorem existsPolydiscPointAgreeingOnSubalgebra (V : PerfectCompleteValuation p 
     have hxl : η'' (x l) = 0 := (pow_eq_zero_iff hαl).1 hl
     have hd := hdist l (x l) (hx l)
     rw [hxl, zero_sub, UntiltFieldNorm.untiltFieldNorm_neg V hdQ, UntiltFieldNorm.untiltFieldNorm_algebraMap_mk V hdQ] at hd
-    have hνt : D.C.logFactor l = D.C.coord l := by unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor; rw [if_pos hxs]
+    have hνt : D.C.logFactor l = D.C.coord l := by unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor; rw [ite_eq_left hxs]
     rw [hνt] at hd
     have : (untiltNorm V Q.ξ (j (D.C.coord l)) : ℝ) < untiltNorm V Q.ξ (j (D.C.coord l)) :=
       lt_of_lt_of_le hd (mul_le_of_le_one_left (NNReal.coe_nonneg _) hρle)
@@ -442,7 +442,7 @@ theorem existsPolydiscPointAgreeingOnSubalgebra (V : PerfectCompleteValuation p 
       untiltFieldNorm V Q.ξ (η'' z) := by
     intro z
     unfold UntiltPoint.seminorm
-    rw [dif_pos (hmem'' z)]
+    rw [dite_eq_left (hmem'' z)]
     exact congrArg (fun y => (untiltFieldNorm V Q.ξ y : ℝ)) (hval z)
   refine ⟨⟨Q.ξ, d'', R'', ηP'', k'', a'', b''⟩, rfl, ⟨RingHom.ker η'', RingHom.ker_isPrime _, hR''⟩, hmem'', ?_, ?_, ?_, ?_,
     ⟨ϖ₀, hϖ₀, ?_⟩, ?_⟩

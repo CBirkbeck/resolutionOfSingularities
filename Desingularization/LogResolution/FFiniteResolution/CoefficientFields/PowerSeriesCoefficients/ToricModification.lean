@@ -17,6 +17,7 @@ def chartField {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} 
     (d0 : RegularLocalChartData p w κ₀ τ) : IntermediateField d0.κ'' Ω :=
   IntermediateField.adjoin d0.κ'' (d0.R : Set Ω)
 
+omit [Fact (Nat.Prime p)] in
 theorem chartField_subset_of_ring_subset {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ₀ : Subfield Ω} {N : ℕ}
     {τ : Fin N → Ω} (d0 : RegularLocalChartData p w κ₀ τ) (T : Subfield Ω) (hF : ∀ f : d0.R, (f : Ω) ∈ T) :
     ∀ g ∈ chartField d0, g ∈ T := by
@@ -28,6 +29,7 @@ theorem chartField_subset_of_ring_subset {Ω : Type u} [Field Ω] [CharP Ω p] {
   · exact hF ⟨_, d0.R.algebraMap_mem c⟩
   · exact hF ⟨x, hx⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem rationalRank_restrict_chartField {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) {κ₀ : Subfield Ω}
     (K : IntermediateField κ₀ Ω) {N : ℕ} {τ : Fin N → Ω} (d0 : RegularLocalChartData p w κ₀ τ) (hRk : HasRankAndResidueCoords p w K d0)
     (hF : ∀ f : d0.R, (f : Ω) ∈ closureSubfield w (K : Set Ω)) : Desingularization.rationalRank (Desingularization.restrict w (chartField d0)) = d0.r := by
@@ -85,6 +87,7 @@ theorem pSpansWithin_of_pMonomial_change (F : Subfield Ω) {ι ι' : Type} [Fint
   refine Finset.sum_congr rfl fun I hI => ?_
   rw [(Finset.mem_filter.1 hI).2, mul_pow]; ring
 
+omit [CharP Ω p] in
 theorem pIndependentWithin_of_injective_pMonomial_change (F : Subfield Ω) {n n' : ℕ} (t : Fin n → Ω) (t' : Fin n' → Ω)
     (hpi : PIndependentWithin p (F : Set Ω) t) (ψ : (Fin n' → Fin p) → (Fin n → Fin p)) (hψ : Function.Injective ψ)
     (q : (Fin n' → Fin p) → Ω) (hq : ∀ J, q J ∈ F) (hq0 : ∀ J, q J ≠ 0)
@@ -96,7 +99,7 @@ theorem pIndependentWithin_of_injective_pMonomial_change (F : Subfield Ω) {n n'
   have haψ : ∀ J, a (ψ J) = q J * b J := by
     intro J
     have h : ∃ J', ψ J' = ψ J := ⟨J, rfl⟩
-    simp only [a, dif_pos h]
+    simp only [a, dite_eq_left h]
     rw [hψ h.choose_spec]
   have ha : ∀ I, a I ∈ F := by
     intro I
@@ -108,7 +111,7 @@ theorem pIndependentWithin_of_injective_pMonomial_change (F : Subfield Ω) {n n'
     have hout : ∀ I ∉ Finset.univ.image ψ, (∏ i, t i ^ (I i : ℕ)) * a I ^ p = 0 := by
       intro I hI
       have : ¬ ∃ J, ψ J = I := fun ⟨J, hJ⟩ => hI (Finset.mem_image.2 ⟨J, Finset.mem_univ _, hJ⟩)
-      simp only [a, dif_neg this, zero_pow (Fact.out : p.Prime).ne_zero, mul_zero]
+      simp only [a, dite_eq_right this, zero_pow (Fact.out : p.Prime).ne_zero, mul_zero]
     rw [← Finset.sum_subset (Finset.subset_univ _) (fun I _ hI => hout I hI),
       Finset.sum_image (fun J _ J' _ h => hψ h)]
     rw [← hsum]
@@ -120,6 +123,7 @@ theorem pIndependentWithin_of_injective_pMonomial_change (F : Subfield Ω) {n n'
 
 end
 
+omit [Fact (Nat.Prime p)] in
 theorem valuation_boundaryCoord_lt_one {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ₀ : Subfield Ω} {N : ℕ} {τ : Fin N → Ω}
     (d : RegularLocalChartData p w κ₀ τ) (i : Fin d.r) : w ((d.x i : d.R) : Ω) < 1 := by
   have : IsLocalRing d.R := d.reg.toIsLocalRing
@@ -189,6 +193,7 @@ variable {Ω : Type u} [Field Ω] [CharP Ω p]
 def blockCoords {r c s : ℕ} (a : Fin r → Ω) (y : Fin c → Ω) (W : Fin s → Ω) : Fin (r + c + s) → Ω :=
   Fin.append (Fin.append a y) W
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem prod_blockCoords_pow {r c s : ℕ} (a : Fin r → Ω) (y : Fin c → Ω) (W : Fin s → Ω) (I : Fin (r + c + s) → Fin p) :
     ∏ i, blockCoords a y W i ^ (I i : ℕ) = (∏ i, a i ^ (I (Fin.castAdd s (Fin.castAdd c i)) : ℕ)) *
       (∏ i, y i ^ (I (Fin.castAdd s (Fin.natAdd r i)) : ℕ)) * ∏ i, W i ^ (I (Fin.natAdd (r + c) i) : ℕ) := by
@@ -202,6 +207,7 @@ theorem prod_zpow_eq_zpow_sum {ι : Type} (s : Finset ι) (X : Ω) (hX : X ≠ 0
   | empty => simp
   | cons j s hj ih => rw [Finset.prod_cons, Finset.sum_cons, ih, zpow_add₀ hX]
 
+omit [Fact (Nat.Prime p)] in
 theorem ext_threeBlocks {r c s : ℕ} {I J : Fin (r + c + s) → Fin p}
     (h1 : ∀ i, I (Fin.castAdd s (Fin.castAdd c i)) = J (Fin.castAdd s (Fin.castAdd c i)))
     (h2 : ∀ i, I (Fin.castAdd s (Fin.natAdd r i)) = J (Fin.castAdd s (Fin.natAdd r i)))
@@ -257,7 +263,7 @@ theorem pBasis_blockCoords_of_monomialChange (F : Subfield Ω) {r c s : ℕ} (X 
         intro j
         rw [← hBA j k, Finset.mul_sum]
         exact Finset.sum_congr rfl fun i _ => by ring
-      simp_rw [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      simp_rw [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     have hψ : Function.Injective ψ := by
       intro J J' h
       have hl : ∀ i, v J i % (p : ℤ) = v J' i % (p : ℤ) := by

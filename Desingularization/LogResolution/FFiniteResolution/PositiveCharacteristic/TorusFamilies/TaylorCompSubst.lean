@@ -9,6 +9,7 @@ universe u
 
 variable {k K K' : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogCoordinateSystem_of_isLogTaylorTranslation (hBallTranslationProperties : BallTranslationProperties k) {L : Type u} [Field L] [Algebra k L] (π : IdealSheaf k L) (R : Subalgebra k L) (g : L)
     (hR : IsPoint R) (hg : g ∈ R) (hg0 : g ≠ 0) (hπ : π R = spanIn R {g}) (C₀ : LogCoordinates R (π R))
     (τ : L →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin C₀.r ⊕ Fin C₀.c ⊕ Fin C₀.d) L)
@@ -20,6 +21,7 @@ theorem isLogCoordinateSystem_of_isLogTaylorTranslation (hBallTranslationPropert
   have hex : ∃ f ∈ π R, f ≠ 0 := ⟨g, by rw [hπ]; exact self_mem_spanIn g, hg0⟩
   exact ((hBallTranslationProperties.pt π R C₀ hR hsub hex).2 τ hτ0).mp hτT
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_taylor_comp_eq_subst_mapCoeffs (hSA : PowerSeriesMapProperties k) (hPowerSeriesHomExt : PowerSeriesHomExtensionLaws k) (hBallTranslationProperties : BallTranslationProperties k) (i : K →ₐ[k] K') (R : Subalgebra k K)
     (π : IdealSheaf k K) (g : K) (R' : Subalgebra k K') (π' : IdealSheaf k K') (hR : IsPoint R) (hg : g ∈ R) (hg0 : g ≠ 0)
     (hπ : π R = spanIn R {g}) (hR' : IsPoint R') (hd : Dominates R' (R.map i)) (hπ' : π' R' = spanIn R' {i g})
@@ -46,7 +48,7 @@ theorem exists_taylor_comp_eq_subst_mapCoeffs (hSA : PowerSeriesMapProperties k)
   have hcR : ∀ l, HasCoeffsIn (R' : Set K') (c l) := by
     rintro (j | j | j)
     · have hm := hL.mem (Sum.inl j)
-      simp only [logCoordFlags, logCoords, Sum.elim_inl, if_true] at hm
+      simp only [logCoordFlags, logCoords, Sum.elim_inl, ite_true] at hm
       obtain ⟨m, hm, m', hm', hem⟩ := hm
       obtain ⟨u, hu, hu1, hum⟩ := hL'.scales (i m) (apply_mem_monomials i hd.1 hπ hπ' hm)
       obtain ⟨u', hu', hu'1, hum'⟩ := hL'.scales (i m') (apply_mem_monomials i hd.1 hπ hπ' hm')

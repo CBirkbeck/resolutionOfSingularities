@@ -43,6 +43,7 @@ end
 
 variable {A : LocalizedFrame k}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem logNorm_sub_eq (L : LocalAlgebraInputs k) (a b : StableQIdeal A) (w : LocusPoint A) : logNorm a w - logNorm b w =
     (Real.log (A.idealNorm (powIdeal a.1.1 b.1.2) w.1) - Real.log (A.idealNorm (powIdeal b.1.1 a.1.2) w.1)) / ((a.1.2 * b.1.2 : ℕ) : ℝ) := by
   have na := stableQIdeal_denom_pos a
@@ -62,23 +63,27 @@ theorem le_log_sub_log_iff {P Q c : ℝ} (hP : 0 < P) (hQ : 0 < Q) : c ≤ Real.
     Real.log_exp]
   constructor <;> intro h <;> linarith
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_powIdeal_pos (L : LocalAlgebraInputs k) (a : StableQIdeal A) (n : ℕ) (w : LocusPoint A) : 0 < A.idealNorm (powIdeal a.1.1 n) w.1 := by
   rw [idealNorm_powIdeal L (isAdmissibleIdeal_stableQIdeal a).1 w.2.1]
   exact pow_pos (idealNorm_pos L (isAdmissibleIdeal_stableQIdeal a) w.2.1) _
 
+omit [Desingularization.PerfectBaseField k] in
 theorem logNorm_sub_le_iff (L : LocalAlgebraInputs k) (a b : StableQIdeal A) (w : LocusPoint A) (y : ℝ) : logNorm a w - logNorm b w ≤ y ↔
     A.idealNorm (powIdeal a.1.1 b.1.2) w.1 ≤ Real.exp (y * ((a.1.2 * b.1.2 : ℕ) : ℝ)) * A.idealNorm (powIdeal b.1.1 a.1.2) w.1 := by
   have hM : (0 : ℝ) < ((a.1.2 * b.1.2 : ℕ) : ℝ) := Nat.cast_pos.2 (Nat.mul_pos a.2.2 b.2.2)
   rw [logNorm_sub_eq L, div_le_iff₀ hM]
   exact log_sub_log_le_iff (idealNorm_powIdeal_pos L a _ w) (idealNorm_powIdeal_pos L b _ w)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem le_logNorm_sub_iff (L : LocalAlgebraInputs k) (a b : StableQIdeal A) (w : LocusPoint A) (y : ℝ) : y ≤ logNorm a w - logNorm b w ↔
     Real.exp (y * ((a.1.2 * b.1.2 : ℕ) : ℝ)) * A.idealNorm (powIdeal b.1.1 a.1.2) w.1 ≤ A.idealNorm (powIdeal a.1.1 b.1.2) w.1 := by
   have hM : (0 : ℝ) < ((a.1.2 * b.1.2 : ℕ) : ℝ) := Nat.cast_pos.2 (Nat.mul_pos a.2.2 b.2.2)
   rw [logNorm_sub_eq L, le_div_iff₀ hM]
   exact le_log_sub_log_iff (idealNorm_powIdeal_pos L a _ w) (idealNorm_powIdeal_pos L b _ w)
 
-theorem modelBoundsTaylorNorm_congr (L : LocalAlgebraInputs k) (C : NormCalculus k) (s : StableModel A) {J₁ J₂ : Desingularization.LogRegularModels.IdealSheaf k A.K} (h₁ : A.F.IsAdmissibleIdeal A.space J₁)
+omit [Desingularization.PerfectBaseField k] in
+theorem modelBoundsTaylorNorm_congr (_ : LocalAlgebraInputs k) (C : NormCalculus k) (s : StableModel A) {J₁ J₂ : Desingularization.LogRegularModels.IdealSheaf k A.K} (h₁ : A.F.IsAdmissibleIdeal A.space J₁)
     (h₂ : A.F.IsAdmissibleIdeal A.space J₂) (e : ∀ z : LocusPoint A, A.idealNorm J₁ z.1 = A.idealNorm J₂ z.1) (w : LocusPoint A) :
     A.ModelBoundsTaylorNorm s.1 J₁ w.1 → A.ModelBoundsTaylorNorm s.1 J₂ w.1 := by
   intro h
@@ -95,6 +100,7 @@ theorem linearIndependent_natCast_mul {r : ℕ} (c : Fin r → ℕ) (hc : ∀ l,
   funext l
   simp [Units.smul_def, Rat.smul_def]
 
+@[instance_reducible]
 def uniqueSdiff {S T : Finset Desingularization.Patching.Variable} {v : Desingularization.Patching.Variable} (hv : v ∈ T) (hvS : v ∉ S) (hT : ∀ x ∈ T, x ∈ S ∨ x = v) :
     Unique ↥(T \ S) where
   default := ⟨v, Finset.mem_sdiff.2 ⟨hv, hvS⟩⟩

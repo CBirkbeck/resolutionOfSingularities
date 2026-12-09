@@ -58,6 +58,7 @@ structure WallCenterData (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (μ : 
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b r : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ X₁ X₂ X₃ : Desingularization.LogRegularModels.IdealSheaf k B.K} {d : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_wallCenterData (L : LocalAlgebraInputs k) (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i μ N) (hM : 0 < M)
     (m : IsWallModelSequence A B i μ M a b Ξ X₁ X₂ X₃ d r) {u : B.Point} {w : A.Point} (ws : IsOverWallDominatingIdeals A B i μ M a b Ξ u w) :
     ∃ R₀ R₁ R' R'', WallCenterData A B i μ M a b Ξ X₁ X₂ X₃ r u w R₀ R₁ R' R'' := by

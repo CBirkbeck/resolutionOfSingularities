@@ -14,6 +14,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 
 namespace NormOneMultiplier
 
+omit [IsUltrametricDist Ω] in
 theorem essFiniteType_adjoinTuple {K : IntermediateField k Ω} (hK : Algebra.EssFiniteType k K) {N : ℕ} (a : Fin N → Ω) :
     Algebra.EssFiniteType k (adjoinTuple K a) :=
   essFiniteType_iff.2 (fg_sup (essFiniteType_iff.1 hK) (fg_adjoin_of_finite (Set.finite_range a)))
@@ -40,7 +41,7 @@ theorem exists_norm_one_multiplier_mem_adjoinTuple {K K' : IntermediateField k �
       have := hGa.2 (MvPolynomial.C 1 + MvPolynomial.X l) 0
       simpa [MvPolynomial.coeff_X] using this
     change ‖1 + a l‖₊ = 1 at h1
-    rw [← coe_nnnorm, h1, NNReal.coe_one]
+    rw [← coe_nnNorm, h1, NNReal.coe_one]
 
 end NormOneMultiplier
 

@@ -370,9 +370,9 @@ theorem localizedPolynomialChart : LocalizedPolynomialChart.{u} p := by
   have hesymm : ∀ z, ((e.symm z : L) : Ω) = ψ z := fun z => by
     show (((e0 z : ψ.range)) : Ω) = ψ z
     rfl
-  haveI hregL' := hregL
+  have hregL' := hregL
   have hreg2 : IsRegularLocalRing S2 := IsRegularLocalRing.of_ringEquiv e.symm
-  haveI : IsLocalRing S2 := inferInstance
+  have : IsLocalRing S2 := inferInstance
   let mkφ : Sp.S[X] → S2 := fun G => ⟨⟨G.eval₂ ι T, hctrL _ (hφctr G)⟩, hφctr G⟩
   have hemk : ∀ G, e (mkφ G) = algebraMap Sp.S[X] (Localization.AtPrime P) G := by
     intro G
@@ -598,6 +598,7 @@ theorem localizedPolynomialChart : LocalizedPolynomialChart.{u} p := by
     · rw [mul_comm]; exact hcl _ H (le_max_right _ _)
     · rw [mul_comm (H.eval₂ ι T), mul_div_mul_left _ _ (pow_ne_zero _ hb0)]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_monic_valuation_lt_one_of_residueTrdeg_eq {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) (κ : Subfield Ω)
     (l L : IntermediateField κ Ω) (Sp : CoordinateChart p w κ l) (hlL : l ≤ L)
     (hB : BddAbove {m | ∃ W : Fin m → L, Desingularization.AlgebraicIndependentResidues κ (Desingularization.restrict w L) W})
@@ -605,7 +606,7 @@ theorem exists_monic_valuation_lt_one_of_residueTrdeg_eq {Ω : Type u} [Field Ω
     ∃ (n : ℕ) (a : Fin n → Ω), (∀ i, a i ∈ Sp.ambientSubring) ∧ w (T ^ n + ∑ i, a i * T ^ (i : ℕ)) < 1 := by
   classical
   by_contra hno
-  push_neg at hno
+  push Not at hno
   set d := Desingularization.residueTrdeg κ (Desingularization.restrict w l) with hdd
   obtain ⟨W0, hW0⟩ := Sp.chart.2.2
   obtain ⟨hregS, -, -, hleS, hmaxS, -, -⟩ := Sp.regm
@@ -665,7 +666,6 @@ theorem exists_monic_valuation_lt_one_of_residueTrdeg_eq {Ω : Type u} [Field Ω
       · refine Finset.sum_congr rfl fun i _ => ?_
         simp only [a, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
         field_simp
-        try ring
     have h1 := hno m a ha
     have h2 : w (T ^ m + ∑ i : Fin m, a i * T ^ (i : ℕ)) ≤ 1 := by
       refine le_trans (Valuation.map_add _ _ _) (max_le (by rw [map_pow]; exact pow_le_one' hT1 _) ?_)

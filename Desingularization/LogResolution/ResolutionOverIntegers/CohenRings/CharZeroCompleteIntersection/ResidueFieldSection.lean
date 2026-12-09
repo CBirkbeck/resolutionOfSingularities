@@ -12,7 +12,7 @@ noncomputable def subringAsFieldToResidueField {S : Subring A} (h : IsFieldSubri
 
 theorem mem_of_residue_transcendental {S : Subring A} (hS : Maximal (fun T => IsFieldSubring T) S) (α : A)
     (hα : letI := fieldSubringAsField hS.1; ∀ p : (SubringAsField S)[X], p ≠ 0 → p.eval₂ (subringAsFieldToResidueField hS.1) (residue A α) ≠ 0) : α ∈ S := by
-  letI := fieldSubringAsField hS.1
+  let := fieldSubringAsField hS.1
   let ev : (SubringAsField S)[X] →+* A := Polynomial.eval₂RingHom (subringAsFieldInclusion hS.1) α
   have hu : ∀ p : nonZeroDivisors (SubringAsField S)[X], IsUnit (ev p) := by
     intro p
@@ -30,10 +30,10 @@ theorem exists_of_residue_isAlgebraic [IsAdicComplete (maximalIdeal A) A] [CharZ
     {S : Subring A} (hS : Maximal (fun T => IsFieldSubring T) S) (α : A) :
     letI := fieldSubringAsField hS.1; ∀ (p : (SubringAsField S)[X]), p ≠ 0 → p.eval₂ (subringAsFieldToResidueField hS.1) (residue A α) = 0 →
     ∃ a ∈ S, residue A a = residue A α := by
-  letI := fieldSubringAsField hS.1
+  let := fieldSubringAsField hS.1
   intro p hp0 hp
-  letI : Algebra (SubringAsField S) (ResidueField A) := (subringAsFieldToResidueField hS.1).toAlgebra
-  haveI : CharZero (SubringAsField S) := RingHom.charZero (subringAsFieldToResidueField hS.1)
+  let : Algebra (SubringAsField S) (ResidueField A) := (subringAsFieldToResidueField hS.1).toAlgebra
+  have : CharZero (SubringAsField S) := RingHom.charZero (subringAsFieldToResidueField hS.1)
   have hint : IsIntegral (SubringAsField S) (residue A α) :=
     IsAlgebraic.isIntegral (show IsAlgebraic (SubringAsField S) (residue A α) from ⟨p, hp0, by rw [aeval_def]; exact hp⟩)
   have hirr := minpoly.irreducible hint
@@ -52,7 +52,7 @@ theorem exists_of_residue_isAlgebraic [IsAdicComplete (maximalIdeal A) A] [CharZ
       change IsUnit (residue A _)
       rw [isUnit_iff_ne_zero, derivative_map, eval_map, hom_eval₂]
       exact hae')
-  haveI : Fact (Irreducible (minpoly (SubringAsField S) (residue A α))) := ⟨hirr⟩
+  have : Fact (Irreducible (minpoly (SubringAsField S) (residue A α))) := ⟨hirr⟩
   have hroot : eval₂ (subringAsFieldInclusion hS.1) a (minpoly (SubringAsField S) (residue A α)) = 0 := by
     rw [← eval_map]; exact ha
   let g : AdjoinRoot (minpoly (SubringAsField S) (residue A α)) →+* A := AdjoinRoot.lift (subringAsFieldInclusion hS.1) a hroot
@@ -65,7 +65,7 @@ theorem subringAsFieldToResidueField_surjective [IsAdicComplete (maximalIdeal A)
     {S : Subring A} (hS : Maximal (fun T => IsFieldSubring T) S) : Function.Surjective (subringAsFieldToResidueField hS.1) := by
   intro x
   obtain ⟨α, rfl⟩ := residue_surjective x
-  letI := fieldSubringAsField hS.1
+  let := fieldSubringAsField hS.1
   by_cases h : ∃ p : (SubringAsField S)[X], p ≠ 0 ∧ p.eval₂ (subringAsFieldToResidueField hS.1) (residue A α) = 0
   · obtain ⟨p, hp0, hp⟩ := h
     obtain ⟨a, ha, e⟩ := exists_of_residue_isAlgebraic hS α p hp0 hp
@@ -75,12 +75,12 @@ theorem subringAsFieldToResidueField_surjective [IsAdicComplete (maximalIdeal A)
 
 theorem exists_residueField_section_of_charZero (hc : IsAdicComplete (maximalIdeal A) A) (h0 : CharZero (ResidueField A)) :
     ∃ σ : ResidueField A →+* A, ∀ x, residue A (σ x) = x := by
-  haveI := hc; haveI := h0
+  have := hc; have := h0
   have hQ : Nonempty (Algebra ℚ A) := (EqualCharZero.nonempty_algebraRat_iff A).2 fun I hI =>
     @RingHom.charZero _ _ _ _ (Ideal.Quotient.factor (le_maximalIdeal hI)) h0
-  letI := hQ.some
+  let := hQ.some
   obtain ⟨S, -, hS⟩ := exists_maximal_isFieldSubring_ge _ (isFieldSubring_range (algebraMap ℚ A))
-  letI := fieldSubringAsField hS.1
+  let := fieldSubringAsField hS.1
   have hbij : Function.Bijective (subringAsFieldToResidueField hS.1) := ⟨(subringAsFieldToResidueField hS.1).injective, subringAsFieldToResidueField_surjective hS⟩
   let e := RingEquiv.ofBijective (subringAsFieldToResidueField hS.1) hbij
   refine ⟨(subringAsFieldInclusion hS.1).comp e.symm.toRingHom, fun x => ?_⟩

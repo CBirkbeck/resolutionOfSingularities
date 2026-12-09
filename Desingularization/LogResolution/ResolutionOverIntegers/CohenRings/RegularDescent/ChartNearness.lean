@@ -43,6 +43,7 @@ theorem untiltRingNorm_mk_le (V : PerfectCompleteValuation p O) {ξ y : WittVect
   have := Ideal.add_mem _ (hle hd) hy
   rwa [sub_add_cancel] at this
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mk_mem_span_singleton_of_mem_span_pair {ξ t y : WittVector p O} (h : y ∈ Ideal.span ({t, ξ} : Set (WittVector p O))) :
     Ideal.Quotient.mk (Ideal.span {ξ}) y ∈ Ideal.span {Ideal.Quotient.mk (Ideal.span {ξ}) t} := by
   obtain ⟨a, b, rfl⟩ := Ideal.mem_span_pair.mp h

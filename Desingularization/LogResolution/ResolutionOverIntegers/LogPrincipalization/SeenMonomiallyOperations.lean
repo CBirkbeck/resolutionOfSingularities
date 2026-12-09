@@ -60,6 +60,7 @@ theorem isSeenMonomiallyAt_idealMul (hP : ValuativePointProperties k) (hM : Mode
     rw [w.mul x hxR y hyR]
     exact mul_le_mul (hva x hx) (hvb y hy) (w.nonneg y) (EmptyNormSphere.idealNorm_nonneg _ _ _)
 
+omit [FaithfulSMul k K] in
 theorem isSeenMonomiallyAt_of_subset_spanIn {j : ℕ} {F : EquivariantBoundaryVariety k K j} {s J1 J2 : IdealSheaf k K} {w : LocalSeminorm k K}
     (h21 : ∀ R0 ∈ F.X, J2 R0 ⊆ spanIn R0 (J1 R0)) (h12 : ∀ R0 ∈ F.X, J1 R0 ⊆ spanIn R0 (J2 R0))
     (h2 : ∀ R0 ∈ F.X, J2 R0 ⊆ R0) (h : IsSeenMonomiallyAt F s J1 w) : IsSeenMonomiallyAt F s J2 w := by
@@ -68,6 +69,7 @@ theorem isSeenMonomiallyAt_of_subset_spanIn {j : ℕ} {F : EquivariantBoundaryVa
   intro m hm
   exact le_trans (hv m hm) (idealNorm_le_of_subset_spanIn h2 h12 w)
 
+omit [FaithfulSMul k K] in
 theorem isSeenMonomiallyAt_idealPow_iff {j : ℕ} (F : EquivariantBoundaryVariety k K j) (s : IdealSheaf k K) {w : LocalSeminorm k K} (P : IdealSheaf k K → Prop)
     (hPpow : ∀ a n, P a → P (idealPow a n)) (hPsub : ∀ a, P a → ∀ R0 ∈ F.X, a R0 ⊆ R0)
     (hmul : ∀ a b : IdealSheaf k K, P a → P b → (IsSeenMonomiallyAt F s (idealMul a b) w ↔ IsSeenMonomiallyAt F s a w ∧ IsSeenMonomiallyAt F s b w))

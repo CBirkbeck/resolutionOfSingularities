@@ -16,6 +16,7 @@ theorem singleVar_mem_singleton : singleVar ∈ ({singleVar} : Finset Variable) 
 end SingleVariableCube
 
 open Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.EmbeddedCubes Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.SingleVariableCube in
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsCubeOneVariable_of_familyProperties (Fm : FamilyProperties k) : ExistsCubeOneVariable k := by
   intro A N hN
   let S : Finset Variable := {singleVar}

@@ -9,26 +9,34 @@ variable {R : Type u} [CommRing R] {σ : Type} [Fintype σ] [DecidableEq σ]
 def OrderGE (d : ℕ) (f : MvPowerSeries σ R) : Prop :=
   ∀ K : σ →₀ ℕ, K.degree < d → coeff K f = 0
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma OrderGE.mono {d e : ℕ} {f : MvPowerSeries σ R} (h : OrderGE d f) (he : e ≤ d) : OrderGE e f :=
   fun K hK => h K (lt_of_lt_of_le hK he)
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma OrderGE.add {d : ℕ} {f g : MvPowerSeries σ R} (hf : OrderGE d f) (hg : OrderGE d g) :
     OrderGE d (f + g) := fun K hK => by rw [map_add, hf K hK, hg K hK, add_zero]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma OrderGE.sub {d : ℕ} {f g : MvPowerSeries σ R} (hf : OrderGE d f) (hg : OrderGE d g) :
     OrderGE d (f - g) := fun K hK => by rw [map_sub, hf K hK, hg K hK, sub_zero]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma OrderGE.smul {d : ℕ} {f : MvPowerSeries σ R} (hf : OrderGE d f) (c : R) :
     OrderGE d (c • f) := fun K hK => by rw [coeff_smul, hf K hK, mul_zero]
 
-lemma orderGE_zero_right (d : ℕ) : OrderGE d (0 : MvPowerSeries σ R) := fun K _ => map_zero _
+omit [Fintype σ] [DecidableEq σ] in
+lemma orderGE_zero_right (d : ℕ) : OrderGE d (0 : MvPowerSeries σ R) := fun _ _ => map_zero _
 
-lemma orderGE_zero_left (f : MvPowerSeries σ R) : OrderGE 0 f := fun K hK => absurd hK (Nat.not_lt_zero _)
+omit [Fintype σ] [DecidableEq σ] in
+lemma orderGE_zero_left (f : MvPowerSeries σ R) : OrderGE 0 f := fun _ hK => absurd hK (Nat.not_lt_zero _)
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma OrderGE.sum {d : ℕ} {ι : Type*} (s : Finset ι) {f : ι → MvPowerSeries σ R}
     (h : ∀ i ∈ s, OrderGE d (f i)) : OrderGE d (∑ i ∈ s, f i) := fun K hK => by
   rw [map_sum]; exact Finset.sum_eq_zero fun i hi => h i hi K hK
 
+omit [Fintype σ] in
 lemma OrderGE.mul {a b : ℕ} {f g : MvPowerSeries σ R} (hf : OrderGE a f) (hg : OrderGE b g) :
     OrderGE (a + b) (f * g) := by
   intro K hK
@@ -40,6 +48,7 @@ lemma OrderGE.mul {a b : ℕ} {f g : MvPowerSeries σ R} (hf : OrderGE a f) (hg 
   · rw [hf _ h1, zero_mul]
   · rw [hg _ (by omega), mul_zero]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma orderGE_one_of_constantCoeff_eq_zero {f : MvPowerSeries σ R} (h : constantCoeff f = 0) : OrderGE 1 f := by
   intro K hK
   have : K = 0 := by
@@ -47,10 +56,12 @@ lemma orderGE_one_of_constantCoeff_eq_zero {f : MvPowerSeries σ R} (h : constan
     exact (Finsupp.degree_eq_zero_iff K).1 h0
   subst this; simpa using h
 
+omit [Fintype σ] in
 lemma OrderGE.pow {f : MvPowerSeries σ R} (hf : OrderGE 1 f) : ∀ e : ℕ, OrderGE e (f ^ e)
   | 0 => orderGE_zero_left _
   | e + 1 => by rw [pow_succ, add_comm]; exact (OrderGE.pow hf e).mul hf |>.mono (by omega)
 
+omit [Fintype σ] in
 lemma orderGE_pow_sub_pow {d : ℕ} {x y : MvPowerSeries σ R} (hd : OrderGE (d + 1) (x - y))
     (hx : OrderGE 1 x) (hy : OrderGE 1 y) : ∀ e : ℕ, OrderGE (d + e) (x ^ e - y ^ e)
   | 0 => by simpa using orderGE_zero_right (R := R) (σ := σ) d
@@ -61,6 +72,7 @@ lemma orderGE_pow_sub_pow {d : ℕ} {x y : MvPowerSeries σ R} (hd : OrderGE (d 
     rw [this]
     exact (h1.mono (by omega)).add (h2.mono (by omega))
 
+omit [Fintype σ] in
 lemma orderGE_prod_pow_sub_prod_pow {d : ℕ} {a b : σ → MvPowerSeries σ R}
     (hd : ∀ i, OrderGE (d + 1) (a i - b i)) (ha : ∀ i, OrderGE 1 (a i)) (hb : ∀ i, OrderGE 1 (b i))
     (J : σ →₀ ℕ) (s : Finset σ) :
@@ -84,14 +96,16 @@ lemma orderGE_prod_pow_sub_prod_pow {d : ℕ} {a b : σ → MvPowerSeries σ R}
     rw [this]
     exact (h1.mono (by omega)).add (h2.mono (by omega))
 
+omit [DecidableEq σ] in
 lemma hasSubst_of_constantCoeff_eq_zero {a : σ → MvPowerSeries σ R} (h : ∀ i, constantCoeff (a i) = 0) :
     HasSubst a := ⟨fun s => by rw [h s]; exact IsNilpotent.zero, fun _ => Set.toFinite _⟩
 
+omit [DecidableEq σ] in
 lemma finsuppProd_pow_eq_prod (a : σ → MvPowerSeries σ R) (J : σ →₀ ℕ) :
     (J.prod fun s e => a s ^ e) = ∏ i, a i ^ J i :=
   Finsupp.prod_fintype _ _ (fun _ => pow_zero _)
 
-lemma orderGE_subst_sub_subst {d m : ℕ} (hm : 1 ≤ m) {a b : σ → MvPowerSeries σ R}
+lemma orderGE_subst_sub_subst {d m : ℕ} (_ : 1 ≤ m) {a b : σ → MvPowerSeries σ R}
     (ha0 : ∀ i, constantCoeff (a i) = 0) (hb0 : ∀ i, constantCoeff (b i) = 0)
     (hd : ∀ i, OrderGE (d + 1) (a i - b i)) (f : MvPowerSeries σ R)
     (hf : ∀ J : σ →₀ ℕ, J ≠ 0 → J.degree < m → coeff J f = 0) :
@@ -122,7 +136,7 @@ lemma exists_eq_single_of_degree_eq_one (J : σ →₀ ℕ) (h : J.degree = 1) :
   refine ⟨i, Finsupp.ext fun j => ?_⟩
   by_cases hj : j = i
   · subst hj; simp [hJi]
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hj)]
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hj)]
     exact hrest j (Finset.mem_erase.2 ⟨hj, Finset.mem_univ _⟩)
 
 section
@@ -142,6 +156,7 @@ variable (hE0 : ∀ m, constantCoeff (E m) = 0)
   (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l)
 include hE0 hE1
 
+omit hE0 in
 lemma coeff_nonlinearPart_of_degree_lt_two (m : σ) (J : σ →₀ ℕ) (hJ : J ≠ 0) (hJ2 : J.degree < 2) :
     coeff J (nonlinearPart E A m) = 0 := by
   classical
@@ -153,53 +168,57 @@ lemma coeff_nonlinearPart_of_degree_lt_two (m : σ) (J : σ →₀ ℕ) (hJ : J 
   rw [Finset.sum_eq_single l]
   · simp
   · intro b _ hb
-    rw [if_neg]; · simp
+    rw [ite_eq_right]; · simp
     intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
   · simp
 
+omit [DecidableEq σ] hE1 in
 lemma constantCoeff_nonlinearPart (m : σ) : constantCoeff (nonlinearPart E A m) = 0 := by
   simp [nonlinearPart, hE0, map_sum]
 
 lemma orderGE_two_subst_nonlinearPart (m : σ) (G : σ → MvPowerSeries σ R) (hG : ∀ i, constantCoeff (G i) = 0) :
     OrderGE 2 (subst G (nonlinearPart E A m)) := by
   have := orderGE_subst_sub_subst (d := 0) (m := 2) (by norm_num) hG (fun _ => map_zero _)
-    (fun i => by simpa using orderGE_one_of_constantCoeff_eq_zero (hG i)) (nonlinearPart E A m) (coeff_nonlinearPart_of_degree_lt_two hE0 hE1 m)
+    (fun i => by simpa using orderGE_one_of_constantCoeff_eq_zero (hG i)) (nonlinearPart E A m) (coeff_nonlinearPart_of_degree_lt_two hE1 m)
   intro K hK
   have h0 : coeff K (subst (fun _ : σ => (0 : MvPowerSeries σ R)) (nonlinearPart E A m)) = 0 := by
     rw [coeff_subst HasSubst.zero]
     refine finsum_eq_zero_of_forall_eq_zero fun J => ?_
     by_cases hJ : J = 0
-    · subst hJ; simp [coeff_zero_eq_constantCoeff_apply, constantCoeff_nonlinearPart hE0 hE1]
+    · subst hJ; simp [coeff_zero_eq_constantCoeff_apply, constantCoeff_nonlinearPart hE0]
     · obtain ⟨i, hi⟩ : ∃ i, J i ≠ 0 := by
         by_contra hc; push Not at hc; exact hJ (Finsupp.ext hc)
       rw [finsuppProd_pow_eq_prod, Finset.prod_eq_zero (Finset.mem_univ i) (zero_pow hi), map_zero, smul_zero]
   have := this K (by omega)
   rwa [map_sub, h0, sub_zero] at this
 
+omit [DecidableEq σ] hE1 in
 lemma constantCoeff_newtonStep (G : σ → MvPowerSeries σ R) (hG : ∀ i, constantCoeff (G i) = 0) (m : σ) :
     constantCoeff (newtonStep E A B G m) = 0 := by
   simp only [newtonStep, map_sum]
   refine Finset.sum_eq_zero fun l _ => ?_
   rw [smul_eq_C_mul, map_mul, map_sub, constantCoeff_X,
-    constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_eq_zero hG) hG (constantCoeff_nonlinearPart hE0 hE1 _), sub_zero, mul_zero]
+    constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_eq_zero hG) hG (constantCoeff_nonlinearPart hE0 _), sub_zero, mul_zero]
 
+omit [DecidableEq σ] hE1 in
 lemma constantCoeff_newtonIterate : ∀ k m, constantCoeff (newtonIterate E A B k m) = 0
   | 0, m => by simp [newtonIterate]
-  | k + 1, m => constantCoeff_newtonStep hE0 hE1 _ (constantCoeff_newtonIterate k) m
+  | k + 1, m => constantCoeff_newtonStep hE0 _ (constantCoeff_newtonIterate k) m
 
+omit hE0 in
 lemma orderGE_newtonStep_sub {d : ℕ} (G G' : σ → MvPowerSeries σ R) (hG : ∀ i, constantCoeff (G i) = 0)
     (hG' : ∀ i, constantCoeff (G' i) = 0) (hd : ∀ i, OrderGE (d + 1) (G i - G' i)) (m : σ) :
     OrderGE (d + 2) (newtonStep E A B G m - newtonStep E A B G' m) := by
   simp only [newtonStep, ← Finset.sum_sub_distrib, ← smul_sub]
   refine OrderGE.sum _ fun l _ => OrderGE.smul ?_ _
-  have := orderGE_subst_sub_subst (m := 2) (by norm_num) hG hG' hd (nonlinearPart E A l) (coeff_nonlinearPart_of_degree_lt_two hE0 hE1 l)
+  have := orderGE_subst_sub_subst (m := 2) (by norm_num) hG hG' hd (nonlinearPart E A l) (coeff_nonlinearPart_of_degree_lt_two hE1 l)
   have h : X l - subst G (nonlinearPart E A l) - (X l - subst G' (nonlinearPart E A l)) =
       -(subst G (nonlinearPart E A l) - subst G' (nonlinearPart E A l)) := by ring
   rw [h]; intro K hK; rw [map_neg, this K hK, neg_zero]
 
 lemma orderGE_newtonIterate_sub_succ : ∀ k m, OrderGE (k + 1) (newtonIterate E A B (k + 1) m - newtonIterate E A B (k + 2) m)
-  | 0, m => (orderGE_one_of_constantCoeff_eq_zero (constantCoeff_newtonIterate hE0 hE1 1 m)).sub (orderGE_one_of_constantCoeff_eq_zero (constantCoeff_newtonIterate hE0 hE1 2 m))
-  | k + 1, m => orderGE_newtonStep_sub hE0 hE1 _ _ (constantCoeff_newtonIterate hE0 hE1 _) (constantCoeff_newtonIterate hE0 hE1 _) (orderGE_newtonIterate_sub_succ k) m
+  | 0, m => (orderGE_one_of_constantCoeff_eq_zero (constantCoeff_newtonIterate hE0 1 m)).sub (orderGE_one_of_constantCoeff_eq_zero (constantCoeff_newtonIterate hE0 2 m))
+  | k + 1, m => orderGE_newtonStep_sub hE1 _ _ (constantCoeff_newtonIterate hE0 _) (constantCoeff_newtonIterate hE0 _) (orderGE_newtonIterate_sub_succ k) m
 
 lemma coeff_newtonIterate_eq_of_degree_lt (K : σ →₀ ℕ) (m : σ) :
     ∀ j, K.degree + 1 ≤ j → coeff K (newtonIterate E A B j m) = coeff K (newtonIterate E A B (K.degree + 1) m) := by
@@ -225,8 +244,9 @@ lemma sum_smul_sum_smul_of_mul_eq_one {A B : Matrix σ σ R} (hAB : A * B = 1) (
   simp only [← Finset.sum_smul]
   have : ∀ l', ∑ l, A m l * B l l' = (A * B) m l' := fun l' => (Matrix.mul_apply).symm
   simp only [this, hAB, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
+omit [DecidableEq σ] in
 lemma subst_sum_smul_X_add {G : σ → MvPowerSeries σ R} (hG : ∀ i, constantCoeff (G i) = 0)
     (c : σ → R) (f : MvPowerSeries σ R) :
     subst G (∑ l, c l • X l + f) = ∑ l, c l • G l + subst G f := by
@@ -237,10 +257,12 @@ lemma subst_sum_smul_X_add {G : σ → MvPowerSeries σ R} (hG : ∀ i, constant
 noncomputable def newtonInverse (E : σ → MvPowerSeries σ R) (A B : Matrix σ σ R)
     (m : σ) : MvPowerSeries σ R := fun K => coeff K (newtonIterate E A B (K.degree + 1) m)
 
+omit [DecidableEq σ] in
 lemma coeff_newtonInverse (E : σ → MvPowerSeries σ R) (A B : Matrix σ σ R) (m : σ)
     (K : σ →₀ ℕ) : coeff K (newtonInverse E A B m) = coeff K (newtonIterate E A B (K.degree + 1) m) := by
   rw [coeff_apply]; unfold newtonInverse; exact rfl
 
+omit [DecidableEq σ] in
 lemma newtonIterate_succ (E : σ → MvPowerSeries σ R) (A B : Matrix σ σ R) (k : ℕ) :
     newtonIterate E A B (k + 1) = newtonStep E A B (newtonIterate E A B k) := rfl
 
@@ -257,28 +279,28 @@ theorem exists_subst_eq_X_of_mul_eq_one (E : σ → MvPowerSeries σ R) (A B : M
     have := hGj 0 m 0 (by simp)
     rw [map_sub, sub_eq_zero, coeff_zero_eq_constantCoeff_apply,
       coeff_zero_eq_constantCoeff_apply] at this
-    rw [this, constantCoeff_newtonIterate hE0 hE1]
+    rw [this, constantCoeff_newtonIterate hE0]
   refine ⟨newtonInverse E A B, hG0, fun m l => ?_, fun m => ?_⟩
   · have h2 : ∀ l', coeff (Finsupp.single l 1) (subst (newtonIterate E A B 1) (nonlinearPart E A l')) = 0 := fun l' =>
-      orderGE_two_subst_nonlinearPart hE0 hE1 l' _ (constantCoeff_newtonIterate hE0 hE1 1) _ (by rw [Finsupp.degree_single]; norm_num)
+      orderGE_two_subst_nonlinearPart hE0 hE1 l' _ (constantCoeff_newtonIterate hE0 1) _ (by rw [Finsupp.degree_single]; norm_num)
     have := hGj 1 m (Finsupp.single l 1) (by rw [Finsupp.degree_single]; norm_num)
     rw [map_sub, sub_eq_zero] at this
     rw [this, newtonIterate_succ]
     simp only [newtonStep, map_sum, coeff_smul, map_sub, coeff_X, h2, sub_zero]
     rw [Finset.sum_eq_single l]
     · simp
-    · intro b _ hb; rw [if_neg]; · simp
+    · intro b _ hb; rw [ite_eq_right]; · simp
       intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
     · simp
   · ext K
     set j := K.degree
-    have h1 := orderGE_subst_sub_subst (d := j) (m := 1) le_rfl hG0 (constantCoeff_newtonIterate hE0 hE1 (j + 1))
+    have h1 := orderGE_subst_sub_subst (d := j) (m := 1) le_rfl hG0 (constantCoeff_newtonIterate hE0 (j + 1))
       (fun i => hGj j i) (E m) (fun J hJ hJ1 => absurd ((Finsupp.degree_eq_zero_iff J).1 (by omega)) hJ)
       K (by omega)
     rw [map_sub, sub_eq_zero] at h1
     rw [h1]
     have hE : E m = ∑ l, A m l • X l + nonlinearPart E A m := by simp [nonlinearPart]
-    rw [hE, subst_sum_smul_X_add (constantCoeff_newtonIterate hE0 hE1 (j + 1))]
+    rw [hE, subst_sum_smul_X_add (constantCoeff_newtonIterate hE0 (j + 1))]
     have hX : X m = ∑ l, A m l • newtonIterate E A B (j + 2) l + subst (newtonIterate E A B (j + 1)) (nonlinearPart E A m) := by
       rw [newtonIterate_succ]
       simp only [newtonStep]

@@ -7,10 +7,12 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem eq_of_isRestriction {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {w' : Desingularization.LogRegularModels.SeminormPoint k K'} {w₁ w₂ : Desingularization.LogRegularModels.SeminormPoint k K} (h1 : IsRestriction i w' w₁) (h2 : IsRestriction i w' w₂) : w₁ = w₂ :=
   seminormPoint_ext (h1.1.trans h2.1.symm) (funext fun f => (h1.2 f).trans (h2.2 f).symm)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isStable_isInvariantUnderUnitBall (hFL : Cubes.CubeTorusBallProperties k) (hG : GaussExtensionProperties k) (hGC : CubeGaussPoints k) (hCubeRelabelling : CubeRelabelling k)
     {A₀ Ac : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K} {η : A₀.Point} {Ξ : Desingularization.LogRegularModels.IdealSheaf k Ac.K}
     {J₀ : Desingularization.LogRegularModels.IdealSheaf k A₀.K} {Q : Set (ι → ℝ)} (hin : CubeHypotheses A₀ Ac ic μ η Ξ J₀ Q) {r₀ : ι → ℝ} (hr₀ : r₀ ∈ Q)
@@ -52,6 +54,7 @@ theorem exists_isStable_isInvariantUnderUnitBall (hFL : Cubes.CubeTorusBallPrope
   have := hcB.2 η' ζ r hη't (fun b => by rw [pow_one, hπη']; exact ⟨(hr b).1.le, (hr b).2.le⟩) hζ'
   exact ⟨this.1, this.2.2 s' hs'St.1 hSA'⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPoint_of_mem {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) {R : Subalgebra k K}
     (hR : R ∈ W) : IsPoint R := by
   obtain ⟨⟨s, -, -, hs, hWs⟩, -⟩ := hW
@@ -60,6 +63,7 @@ theorem isPoint_of_mem {K : Type u} [Field K] [Algebra k K] {W : Desingularizati
   obtain ⟨A, hA, hRA⟩ := hR
   exact ⟨A, hs A hA, hRA⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_pullAlong_of_isGaussExtension (hL : Cubes.LocalAlgebraInputs k) (hFL : Cubes.CubeTorusBallProperties k) (hG : GaussExtensionProperties k)
     {A₀ Ac : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K} {η : A₀.Point} {Ξ : Desingularization.LogRegularModels.IdealSheaf k Ac.K}
     {J₀ : Desingularization.LogRegularModels.IdealSheaf k A₀.K} {Q : Set (ι → ℝ)} (hin : CubeHypotheses A₀ Ac ic μ η Ξ J₀ Q) {r₀ : ι → ℝ} (hr₀ : r₀ ∈ Q)

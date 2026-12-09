@@ -42,6 +42,7 @@ theorem boundaryMonoid_subset_of_dominates (hB : ChartAxioms k) (hVar : VarietyP
   · rw [e2]
     exact spanIn_subset (fun x hx => hd.1 (h0.1 (hsub hx)))
 
+omit [FaithfulSMul k K] in
 theorem idealMul_eq_spanIn_mul {A B : IdealSheaf k K} {R : Subalgebra k K} {MA MB : Set K} (hA : A R = spanIn R MA)
     (hB : B R = spanIn R MB) : idealMul A B R = spanIn R (MA * MB) := by
   unfold idealMul

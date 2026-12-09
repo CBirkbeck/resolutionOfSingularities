@@ -6,7 +6,8 @@ namespace GaussNormEstimates
 
 variable {F : Type u} [NormedField F] [IsUltrametricDist F]
 
-theorem norm_prod_pow_le_pow_degree {e : ℕ} (σ : Fin e → F) (r : ℝ) (hr : 0 ≤ r) (hσ : ∀ i, ‖σ i‖ ≤ r) (d : Fin e →₀ ℕ) :
+omit [IsUltrametricDist F] in
+theorem norm_prod_pow_le_pow_degree {e : ℕ} (σ : Fin e → F) (r : ℝ) (_ : 0 ≤ r) (hσ : ∀ i, ‖σ i‖ ≤ r) (d : Fin e →₀ ℕ) :
     ‖∏ i, σ i ^ d i‖ ≤ r ^ d.degree := by
   rw [norm_prod, Finsupp.degree_eq_sum, ← Finset.prod_pow_eq_pow_sum]
   refine Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) (fun i _ => ?_)
@@ -88,7 +89,7 @@ theorem restrictedPowerSeriesGaussNorm : RestrictedPowerSeriesGaussNorm.{u} := b
     let p : MvPolynomial (Fin e) F := ∑ d ∈ T, monomial d (s d)
     have hpc : ∀ d, p.coeff d = if d ∈ T then s d else 0 := by
       intro d
-      simp [p, coeff_sum, coeff_monomial]
+      simp [p, coeff_monomial]
     have hpS : ∀ d, p.coeff d ∈ (S : Set F) := by
       intro d
       rw [hpc]
@@ -97,14 +98,14 @@ theorem restrictedPowerSeriesGaussNorm : RestrictedPowerSeriesGaussNorm.{u} := b
       · exact S.zero_mem
     have hps : HasSum (fun d => p.coeff d * ∏ i, σ i ^ d i) (eval σ p) := by
       have h1 : HasSum (fun d => p.coeff d * ∏ i, σ i ^ d i) (∑ d ∈ T, p.coeff d * ∏ i, σ i ^ d i) :=
-        hasSum_sum_of_ne_finset_zero (fun d hd => by rw [hpc, if_neg hd, zero_mul])
+        hasSum_sum_of_ne_finset_zero (fun d hd => by rw [hpc, ite_eq_right hd, zero_mul])
       convert h1 using 1
       simp only [p, map_sum, eval_monomial]
       refine Finset.sum_congr rfl (fun d hd => ?_)
-      rw [hpc, if_pos hd, Finsupp.prod_fintype]
+      rw [hpc, ite_eq_left hd, Finsupp.prod_fintype]
       simp
     have hG0 := hG p hpS d₀
-    rw [hpc, if_pos hd₀T] at hG0
+    rw [hpc, ite_eq_left hd₀T] at hG0
     have hs0 : ‖s d₀‖ = ‖c d₀‖ := by
       refine norm_eq_of_norm_sub_lt ?_
       have := hsd d₀
@@ -117,11 +118,11 @@ theorem restrictedPowerSeriesGaussNorm : RestrictedPowerSeriesGaussNorm.{u} := b
       rw [← sub_mul, norm_mul]
       have hp1 : ‖∏ i, σ i ^ d i‖ ≤ 1 := (hmono d).trans (hrd d)
       by_cases hd : d ∈ T
-      · rw [hpc, if_pos hd]
+      · rw [hpc, ite_eq_left hd]
         have := hsd d
         rw [dist_eq_norm] at this
         exact (mul_le_of_le_one_right (norm_nonneg _) hp1).trans this.le
-      · rw [hpc, if_neg hd, sub_zero]
+      · rw [hpc, ite_eq_right hd, sub_zero]
         have := hnotT d hd
         have h2 := mul_le_of_le_one_right (norm_nonneg (c d)) hp1
         linarith

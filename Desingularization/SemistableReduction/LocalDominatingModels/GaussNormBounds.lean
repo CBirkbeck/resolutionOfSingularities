@@ -11,8 +11,10 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ]
 
+omit [Desingularization.PerfectBaseField k] [Finite σ] in
 theorem gaussNorm_eq_gaussNorm_toFun (u : Desingularization.LogRegularModels.SeminormPoint k K) (F : MvPowerSeries σ K) : Desingularization.SemistableReduction.BallPresentations.gaussNorm u F = BallFamilies.gaussNorm u.v F := rfl
 
+omit [Desingularization.PerfectBaseField k] [Finite σ] in
 theorem hasCoeffsIn_mul {z : Subalgebra k K} {F G : MvPowerSeries σ K} (hF : HasCoeffsIn (z : Set K) F)
     (hG : HasCoeffsIn (z : Set K) G) : HasCoeffsIn (z : Set K) (F * G) := by
   classical
@@ -20,6 +22,7 @@ theorem hasCoeffsIn_mul {z : Subalgebra k K} {F G : MvPowerSeries σ K} (hF : Ha
   rw [coeff_mul]
   exact Subalgebra.sum_mem _ (fun x _ => z.mul_mem (hF _) (hG _))
 
+omit [Desingularization.PerfectBaseField k] [Finite σ] in
 theorem hasCoeffsIn_add {z : Subalgebra k K} {F G : MvPowerSeries σ K} (hF : HasCoeffsIn (z : Set K) F)
     (hG : HasCoeffsIn (z : Set K) G) : HasCoeffsIn (z : Set K) (F + G) := by
   intro d
@@ -31,31 +34,38 @@ variable {z : Subalgebra k K} {u : Desingularization.LogRegularModels.SeminormPo
 def MapsIntoWithGaussNormLE (z : Subalgebra k K) (u : Desingularization.LogRegularModels.SeminormPoint k K) (τ : K →ₐ[k] MvPowerSeries σ K) (t : ℝ) (x : K) : Prop :=
   HasCoeffsIn (z : Set K) (τ x) ∧ Desingularization.SemistableReduction.BallPresentations.gaussNorm u (τ x) ≤ t
 
+omit [Desingularization.PerfectBaseField k] [Finite σ] in
 theorem gaussNorm_nonneg (FC : FamilyResults k) (hu : u.HasCenter z) {F : MvPowerSeries σ K} (hF : HasCoeffsIn (z : Set K) F) : 0 ≤ Desingularization.SemistableReduction.BallPresentations.gaussNorm u F :=
   (FC.gauss.le_gaussNorm (FC.gauss.isNonarchimedeanMulSeminorm_toFun_of_hasCenter hu) hF).2.2
 
+omit [Desingularization.PerfectBaseField k] [Finite σ] in
 theorem gaussNorm_le_one (FC : FamilyResults k) (hu : u.HasCenter z) {F : MvPowerSeries σ K} (hF : HasCoeffsIn (z : Set K) F) : Desingularization.SemistableReduction.BallPresentations.gaussNorm u F ≤ 1 :=
   (FC.gauss.le_gaussNorm (FC.gauss.isNonarchimedeanMulSeminorm_toFun_of_hasCenter hu) hF).2.1
 
+omit [Desingularization.PerfectBaseField k] [Finite σ] in
 theorem mapsIntoWithGaussNormLE_one_of_hasCoeffsIn (FC : FamilyResults k) (hu : u.HasCenter z) {x : K} (hx : HasCoeffsIn (z : Set K) (τ x)) : MapsIntoWithGaussNormLE z u τ 1 x :=
   ⟨hx, gaussNorm_le_one FC hu hx⟩
 
+omit [Desingularization.PerfectBaseField k] [Finite σ] in
 theorem mapsIntoWithGaussNormLE_mono {t t' : ℝ} (h : t ≤ t') {x : K} (hx : MapsIntoWithGaussNormLE z u τ t x) : MapsIntoWithGaussNormLE z u τ t' x :=
   ⟨hx.1, hx.2.trans h⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsIntoWithGaussNormLE_mul (FC : FamilyResults k) (hN : IsNoetherianRing z) (hu : u.HasCenter z) {t t' : ℝ} {x y : K} (hx : MapsIntoWithGaussNormLE z u τ t x)
     (hy : MapsIntoWithGaussNormLE z u τ t' y) : MapsIntoWithGaussNormLE z u τ (t * t') (x * y) := by
   refine ⟨by rw [map_mul]; exact hasCoeffsIn_mul hx.1 hy.1, ?_⟩
   rw [map_mul, gaussNorm_eq_gaussNorm_toFun, (FC.gauss.gs_mul hN (FC.gauss.isNonarchimedeanMulSeminorm_toFun_of_hasCenter hu) hx.1 hy.1).1, ← gaussNorm_eq_gaussNorm_toFun, ← gaussNorm_eq_gaussNorm_toFun]
   exact mul_le_mul hx.2 hy.2 (gaussNorm_nonneg FC hu hy.1) ((gaussNorm_nonneg FC hu hx.1).trans hx.2)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsIntoWithGaussNormLE_add (FC : FamilyResults k) (hN : IsNoetherianRing z) (hu : u.HasCenter z) {t : ℝ} {x y : K} (hx : MapsIntoWithGaussNormLE z u τ t x)
     (hy : MapsIntoWithGaussNormLE z u τ t y) : MapsIntoWithGaussNormLE z u τ t (x + y) := by
   refine ⟨by rw [map_add]; exact hasCoeffsIn_add hx.1 hy.1, ?_⟩
   rw [map_add, gaussNorm_eq_gaussNorm_toFun]
   exact (FC.gauss.gs_mul hN (FC.gauss.isNonarchimedeanMulSeminorm_toFun_of_hasCenter hu) hx.1 hy.1).2.trans (max_le hx.2 hy.2)
 
-theorem mapsIntoWithGaussNormLE_zero (FC : FamilyResults k) (hu : u.HasCenter z) {t : ℝ} (ht : 0 ≤ t) : MapsIntoWithGaussNormLE z u τ t 0 := by
+omit [Desingularization.PerfectBaseField k] [Finite σ] in
+theorem mapsIntoWithGaussNormLE_zero (_ : FamilyResults k) (_ : u.HasCenter z) {t : ℝ} (ht : 0 ≤ t) : MapsIntoWithGaussNormLE z u τ t 0 := by
   have h0 : HasCoeffsIn (z : Set K) (τ 0) := by
     rw [map_zero]
     intro d
@@ -67,6 +77,7 @@ theorem mapsIntoWithGaussNormLE_zero (FC : FamilyResults k) (hu : u.HasCenter z)
   simp only [map_zero, hv, ciSup_const]
   exact ht
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsIntoWithGaussNormLE_of_mem_spanIn (FC : FamilyResults k) (hN : IsNoetherianRing z) (hu : u.HasCenter z) {R₀ : Subalgebra k K}
     (hR₀ : ∀ r ∈ R₀, HasCoeffsIn (z : Set K) (τ r)) {t : ℝ} (ht : 0 ≤ t) {S : Set K} (hS : ∀ x ∈ S, MapsIntoWithGaussNormLE z u τ t x) :
     ∀ f ∈ Desingularization.LogRegularModels.spanIn R₀ S, MapsIntoWithGaussNormLE z u τ t f := by
@@ -84,9 +95,11 @@ end
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem taylorBalls_of_familyResults (L : LocalAlgebraInputs k) (FC : FamilyResults k) : BallFamilies.LogChartBallPresentationProperties k :=
   BallFamilies.taylorBall_of_logChartTaylor k L.taylorPt L.sepBasis L.monoForm L.chartTaylor L.chartGood L.base FC.keep FC.hDeformationExtension
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_logCoordinates_of_isBallPresentation (L : LocalAlgebraInputs k) (FC : FamilyResults k) (i : K →ₐ[k] K') (π : Desingularization.LogRegularModels.IdealSheaf k K) {y : Subalgebra k K}
     (hy : BirationalAlgebra.IsPoint y) {T : K'} {p : LocalPresentation k K'} (hp : IsBallPresentation i π y ![T] T p) :
     ∃ (c : Desingularization.LogRegularModels.LogCoordinates y (π y)) (τ₀ : K →ₐ[k] MvPowerSeries (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) K)

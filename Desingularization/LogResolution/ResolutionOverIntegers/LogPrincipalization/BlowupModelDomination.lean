@@ -9,6 +9,7 @@ section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S S' : Scheme.{u}} [IsIntegral S] [IsIntegral S']
   (M : FunctionFieldModel S k K) (f : S' ⟶ S) (U0 : S.Opens) (hU0 : Dense (U0 : Set S)) [IsIso (f ∣_ U0)] [IsProper f]
 
+omit [FaithfulSMul k K] in
 theorem dominates_birationalModel_point (x' : S') : Dominates ((birationalModel M f U0 hU0).point x') (M.point (f.base x')) := by
   let β : S.presheaf.stalk (f.base x') →+* (birationalModel M f U0 hU0).point x' :=
     (StalkImages.stalkEquivPoint (birationalModel M f U0 hU0) x').toRingHom.comp (f.stalkMap x').hom
@@ -19,6 +20,7 @@ theorem dominates_birationalModel_point (x' : S') : Dominates ((birationalModel 
     exact IsLocalHom.map_nonunit _ h2⟩
   exact dominates_point_of_isLocalHom M β (fun a => isFunctionFieldCompatible_birationalModel M f U0 hU0 x' a)
 
+omit [IsIntegral S] [IsIntegral S'] [IsProper f] in
 theorem germ_appLE (V : S.Opens) (W : S'.Opens) (e : W ≤ f ⁻¹ᵁ V) (x' : S') (hx : x' ∈ W) (a : Γ(S, V)) :
     (S'.presheaf.germ W x' hx).hom ((f.appLE V W e).hom a) =
       (f.stalkMap x').hom ((S.presheaf.germ V (f.base x') (show f.base x' ∈ V from e hx)).hom a) := by
@@ -100,14 +102,14 @@ theorem idealOfSheaf_point_subset (hDU : DominatesUniquePoint k) (hPL : PointIsL
   rw [idealOfSheaf_point_eq_spanIn_affineGermImage M hDU hPL I x ⟨U, hU⟩ hxU]
   exact GermGenerators.spanIn_subset (affineGermImage_subset_point M I x _ hxU)
 
-omit [IsIntegral S] in
+omit [IsIntegral S] [FaithfulSMul k K] in
 theorem spanIn_eq_spanIn_singleton {L : Subalgebra k K} {J : Set K} {t : K} (hJ : J ⊆ spanIn L {t}) (ht : t ∈ J) :
     spanIn L J = spanIn L {t} := by
   apply le_antisymm
   · exact SetLike.coe_subset_coe.mpr (Submodule.span_le.mpr hJ)
   · exact SetLike.coe_subset_coe.mpr (Submodule.span_mono (Set.singleton_subset_iff.mpr ht))
 
-omit [IsIntegral S] in
+omit [IsIntegral S] [FaithfulSMul k K] in
 theorem subset_spanIn_singleton_of_adjoin_div_le {L : Subalgebra k K} {R : Set K} {J : Set K} {t : K} (ht0 : t ≠ 0)
     (hT : Algebra.adjoin k (R ∪ (fun f => f / t) '' J) ≤ L) : J ⊆ spanIn L {t} := by
   intro z hz

@@ -15,26 +15,31 @@ variable (T : AffinoidFrames.TangentSetting p η n 0 j) (F : AffinoidFrames.Orth
 
 noncomputable def evalPolynomialsAtSum (l : Fin d.i) : T.KK := MvPolynomial.eval₂ (coeffFieldInclusion T) (matrixGenSum T F Δ) (d.Y l)
 
+omit [CharP P p] hp in
 lemma coe_matrixGenSum_eq_sum (a : Fin Δ.Fr.m) :
     (matrixGenSum T F Δ a : P) = ∑ l', (Δ.Fr.M a l' : P) * η (F.h (Fin.cast Δ.em l')) := by
   rw [matrixGenSum]; push_cast; rfl
 
+omit [CharP P p] hp in
 lemma coe_evalPolynomialsAtSum (l : Fin d.i) : (evalPolynomialsAtSum T F Δ d l : P) = MvPolynomial.eval₂ T.K'.subtype
     (fun a => ∑ l', (Δ.Fr.M a l' : P) * η (F.h (Fin.cast Δ.em l'))) (d.Y l) := by
   rw [evalPolynomialsAtSum, coe_eval₂_coeffFieldInclusion]
   congr 1
   funext a; exact coe_matrixGenSum_eq_sum T F Δ a
 
+omit [CharP P p] hp in
 lemma evalPolynomialsAtSum_mem_adjoinImageSubring (l : Fin d.i) : (evalPolynomialsAtSum T F Δ d l : P) ∈ adjoinImageSubring T := by
   rw [evalPolynomialsAtSum, coe_eval₂_coeffFieldInclusion]
   exact eval₂_mem_subring _ _ _ (fun r => mem_adjoinImageSubring_of_mem_coeffField T r.2) (fun a => matrixGenSum_mem_adjoinImageSubring T F Δ a) _
 
+omit [CharP P p] hp in
 lemma norm_evalPolynomialsAtSum_le_one (l : Fin d.i) : ‖evalPolynomialsAtSum T F Δ d l‖ ≤ 1 := by
   change ‖(evalPolynomialsAtSum T F Δ d l : P)‖ ≤ 1
   rw [evalPolynomialsAtSum, coe_eval₂_coeffFieldInclusion]
   exact norm_eval₂_le_one _ _ _ (fun β => d.Y_le l β) (fun a => norm_matrixGenSum_le_one T F Δ a)
 
 include hte in
+omit [CharP P p] in
 theorem norm_coeff_le_norm_eval₂_polynomials (hO : T.OrthonormalPreserved) (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (G₁ : MvPolynomial (Fin d.i) (extensionHomRange T G G'))
     (β : Fin d.i →₀ ℕ) : ‖G₁.coeff β‖ ≤ ‖MvPolynomial.eval₂ (extensionHomRange T G G').subtype
       (fun l => MvPolynomial.eval₂ (extensionHomRange T G G').subtype (fun a => ∑ l',
@@ -64,16 +69,16 @@ theorem norm_coeff_le_norm_eval₂_polynomials (hO : T.OrthonormalPreserved) (hb
     let Q : MvPolynomial (Fin d.i) T.K' := ∑ b ∈ G₁.support, MvPolynomial.monomial b (c' b)
     have hQc : Q.coeff s = c' s := by
       simp only [Q, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-      rw [Finset.sum_ite_eq' G₁.support s, if_pos hs]
+      rw [Finset.sum_ite_eq' G₁.support s, ite_eq_left hs]
     have key := d.Y_ind Q s
     rw [hQc] at key
-    simp only [c', dif_pos hs] at key
+    simp only [c', dite_eq_left hs] at key
     refine key.trans (le_of_eq ?_)
     congr 1
     rw [show Q = ∑ b ∈ G₁.support, MvPolynomial.monomial b (c' b) from rfl, MvPolynomial.eval₂_sum]
     refine Finset.sum_congr rfl fun b hb => ?_
     rw [MvPolynomial.eval₂_monomial]
-    simp only [c', dif_pos hb, hy]
+    simp only [c', dite_eq_left hb, hy]
     push_cast
     rw [Finsupp.prod]
     congr 1

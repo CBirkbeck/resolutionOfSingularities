@@ -20,6 +20,7 @@ variable {tay} (htc : ∀ x, constantCoeff (tay x) = x) {u : Fin j → E}
   (htu : ∀ m, tay (u m) = C (u m) + X m)
 include htc htu
 
+omit htu in
 lemma isDerivationOver_firstHasseDeriv (m : Fin j) : IsDerivationOver (RingHom.id E) (firstHasseDeriv tay m) where
   add x y := by simp [firstHasseDeriv]
   mul x y := by simp [firstHasseDeriv, Derivation.leibniz, htc]
@@ -32,7 +33,7 @@ lemma pderiv_taylor_eq_taylor_firstHasseDeriv (hu : IsOrthonormalPBasis p u) (m 
   have hδ : IsDerivationOver tay δ := by
     refine ⟨fun x y => ?_, fun x y => ?_⟩
     · simp only [δ, map_add, firstHasseDeriv_add]; abel
-    · simp only [δ, map_mul, Derivation.leibniz, smul_eq_mul, (isDerivationOver_firstHasseDeriv htc htu m).mul,
+    · simp only [δ, map_mul, Derivation.leibniz, smul_eq_mul, (isDerivationOver_firstHasseDeriv htc m).mul,
         RingHom.id_apply, map_add]; ring
   have h0 : ∀ m', δ (u m') = 0 := by
     classical
@@ -57,6 +58,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] {j : ℕ}
   {S : E →+* H} (hS : ∀ x, ‖S x‖ = ‖x‖)
 include htle hS
 
+omit [IsUltrametricDist E] [IsUltrametricDist H] [CompleteSpace H] in
 lemma hasBoundedCoeffs_map (x : E) : HasBoundedCoeffs (map S (tay x)) :=
   ⟨‖x‖, fun I => by rw [coeff_map, hS]; exact htle x I⟩
 
@@ -71,17 +73,21 @@ noncomputable def taylorPointHom {a : Fin j → H} (ha : ∀ m, ‖a m‖ < 1) :
 
 variable {a : Fin j → H} (ha : ∀ m, ‖a m‖ < 1)
 
+omit [IsUltrametricDist E] in
 lemma taylorPointHom_apply (x : E) : taylorPointHom htle hS ha x = evalTsum a (map S (tay x)) := rfl
 
+omit [IsUltrametricDist E] in
 lemma taylorPointHom_apply_of_taylor_eq {u : Fin j → E} (htu : ∀ m, tay (u m) = C (u m) + X m) (m : Fin j) :
     taylorPointHom htle hS ha (u m) = S (u m) + a m := by
   rw [taylorPointHom_apply, htu, map_add, map_C, map_X,
     PolydiscSeriesComposition.evalTsum_add ha (PolydiscSeriesComposition.hasBoundedCoeffs_C _) (PolydiscSeriesComposition.hasBoundedCoeffs_X _), PolydiscSeriesComposition.evalTsum_C, PolydiscSeriesComposition.evalTsum_X]
 
+omit [IsUltrametricDist E] in
 lemma norm_taylorPointHom_le (x : E) : ‖taylorPointHom htle hS ha x‖ ≤ ‖x‖ :=
   (PolydiscSeriesComposition.norm_evalTsum_le_supNorm (fun m => (ha m).le) _ (hasBoundedCoeffs_map htle hS x)).trans
     (PolydiscSeriesComposition.supNorm_le (norm_nonneg _) fun I => by rw [coeff_map, hS]; exact htle x I)
 
+omit [IsUltrametricDist E] in
 lemma norm_taylorPointHom_sub_le (htc : ∀ x, constantCoeff (tay x) = x) {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1)
     (haρ : ∀ m, ‖a m‖ ≤ ρ) (x : E) : ‖taylorPointHom htle hS ha x - S x‖ ≤ ρ * ‖x‖ := by
   classical
@@ -91,7 +97,7 @@ lemma norm_taylorPointHom_sub_le (htc : ∀ x, constantCoeff (tay x) = x) {ρ : 
   by_cases hI : I = 0
   · subst hI
     simp [coeff_zero_eq_constantCoeff_apply, htc]; positivity
-  · rw [map_sub, coeff_C, if_neg hI, sub_zero, coeff_map, norm_mul, hS]
+  · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero, coeff_map, norm_mul, hS]
     have hdeg : I.degree ≠ 0 := by
       intro h; exact hI ((Finsupp.degree_eq_zero_iff I).mp h)
     calc ‖coeff I (tay x)‖ * ‖PolydiscSeriesComposition.monomialEval a I‖ ≤ ‖x‖ * ρ ^ I.degree :=
@@ -99,9 +105,10 @@ lemma norm_taylorPointHom_sub_le (htc : ∀ x, constantCoeff (tay x) = x) {ρ : 
       _ ≤ ‖x‖ * ρ := mul_le_mul_of_nonneg_left (pow_le_of_le_one hρ0 hρ1 hdeg) (norm_nonneg _)
       _ = ρ * ‖x‖ := mul_comm _ _
 
+omit [IsUltrametricDist E] in
 lemma exists_eq_taylorPointHom {p : ℕ} [Fact p.Prime] [CharP E p] (htc : ∀ x, constantCoeff (tay x) = x)
     {u : Fin j → E} (hu : IsOrthonormalPBasis p u) (htu : ∀ m, tay (u m) = C (u m) + X m)
-    (T : E →+* H) (hT : ∀ x, ‖T x‖ ≤ ‖x‖) {d : ℝ} (hd0 : 0 ≤ d) (hd1 : d < 1)
+    (T : E →+* H) (_ : ∀ x, ‖T x‖ ≤ ‖x‖) {d : ℝ} (hd0 : 0 ≤ d) (hd1 : d < 1)
     (hd : ∀ x, ‖T x - S x‖ ≤ d * ‖x‖) :
     ∃ ha : ∀ m, ‖T (u m) - S (u m)‖ < 1, T = taylorPointHom htle hS ha := by
   have hu1 : ∀ m, ‖u m‖ ≤ 1 := (hu.2 (fun _ => 0) (fun _ => 0)).2

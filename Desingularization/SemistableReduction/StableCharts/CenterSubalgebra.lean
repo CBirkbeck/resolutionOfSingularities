@@ -41,7 +41,7 @@ theorem mem_centerSubalgebra_iff (X : Subalgebra k Ω) (y : Ω) : y ∈ localiza
 
 def closedUnitBall (hk : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1) : Subalgebra k Ω where
   carrier := {x | ‖x‖ ≤ 1}
-  mul_mem' {a b} ha hb := by simp only [Set.mem_setOf_eq, norm_mul] at *; exact mul_le_one₀ ha (norm_nonneg _) hb
+  mul_mem' {a b} ha hb := by simp only [Set.mem_ofPred_eq, norm_mul] at *; exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans hb
   add_mem' {a b} ha hb := (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
   algebraMap_mem' := hk
 
@@ -72,6 +72,7 @@ theorem isAffineModel_of_fg {K : IntermediateField k Ω} {B : Subalgebra k Ω} (
   ⟨hfg, fun f hf => normValuation_le_one_iff.2 (hle f hf), fun f => ⟨fun h => hK h, by
     rintro ⟨g, hg, h, hh, rfl⟩; exact div_mem (hBK hg) (hBK hh)⟩⟩
 
+omit [IsUltrametricDist Ω] in
 theorem isSeparable_of_le {F F' : IntermediateField k Ω} (h : F ≤ F') {x : Ω} (hx : IsSeparable F x) : IsSeparable F' x := by
   let i : F →+* F' := (IntermediateField.inclusion h).toRingHom
   have hq : ((minpoly F x).map i).Separable := Polynomial.Separable.map (show (minpoly F x).Separable from hx)
@@ -81,6 +82,7 @@ theorem isSeparable_of_le {F F' : IntermediateField k Ω} (h : F ≤ F') {x : Ω
     rw [hc, ← Polynomial.aeval_def, minpoly.aeval]
   exact hq.of_dvd (minpoly.dvd _ _ h0)
 
+omit [IsUltrametricDist Ω] in
 theorem isSeparable_of_mem {F : IntermediateField k Ω} {x : Ω} (hx : x ∈ F) : IsSeparable F x := by
   have := isSeparable_algebraMap (F := F) (K := Ω) ⟨x, hx⟩
   exact this

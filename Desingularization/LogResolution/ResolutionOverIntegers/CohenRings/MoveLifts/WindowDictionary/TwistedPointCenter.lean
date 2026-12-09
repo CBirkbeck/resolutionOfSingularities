@@ -25,7 +25,7 @@ variable {Vp : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 variable {j : ℕ} (G : TorusGrading k K j) (P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint Vp k K t) (χ : (Fin j → ℤ) → UntiltField Vp P.ξ)
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusTwistLocalization.seminorm_eq_norm_eval {x : K} (hx : x ∈ P.R) : P.seminorm x = (untiltFieldNorm Vp P.ξ (P.η ⟨x, hx⟩) : ℝ) := by
-  rw [UntiltPoint.seminorm, dif_pos hx]
+  rw [UntiltPoint.seminorm, dite_eq_left hx]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusTwistLocalization.norm_twist_sub_eval_lt_one (hC : UntiltFieldIsValued Vp) (B : Subalgebra k K) (hB : G.IsHomogeneous B) (hBP : B ≤ P.R)
     (hχ1 : ∀ l, untiltFieldNorm Vp P.ξ (χ l - 1) < 1) (hle : ∀ x ∈ B, P.seminorm x ≤ 1) {x : K} (hx : x ∈ B) :

@@ -14,6 +14,7 @@ section
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
   {w : Valuation Ω ℝ≥0}
 
+omit [IsAlgClosed Ω] in
 theorem dense_of_dense_of_forall_eq_div (L F0 : IntermediateField k Ω) (A : Subalgebra k L)
     (hfrac : ∀ g : L, ∃ a ∈ A, ∃ b ∈ A, g = a / b)
     (hd : ∀ g ∈ A, ∀ ε : ℝ≥0, 0 < ε → ∃ f ∈ F0, w ((g : Ω) - f) < ε) :
@@ -76,6 +77,7 @@ theorem forall_isSeparable_sup_adjoin_of_dense [Desingularization.PerfectBaseFie
     ∀ x ∈ L, IsSeparable (l ⊔ k⟮W⟯ : IntermediateField k Ω) x :=
   isSeparable_sup_adjoin_of_dense hDE hHenselImmediateIdempotent L l hL hT hl hsub hW hd
 
+omit [IsAlgClosed Ω] in
 theorem henselization_eq_of_isSeparable_of_dense (hHenselImmediateIdempotent : ImmediateExtensions.HenselizationIsImmediateIdempotent k Ω w) (L F0 l : IntermediateField k Ω) {W : Ω} (hF0 : F0 = l ⊔ k⟮W⟯)
     (hsub : (l : Set Ω) ⊆ Desingularization.henselization w L) (hW : W ∈ L) (hs : ∀ x ∈ L, IsSeparable F0 x)
     (hd : ∀ x ∈ L, ∀ ε : ℝ≥0, 0 < ε → ∃ f ∈ F0, w (x - f) < ε) : Desingularization.henselization w F0 = Desingularization.henselization w L := by
@@ -96,6 +98,7 @@ theorem henselization_eq_of_isSeparable_of_dense (hHenselImmediateIdempotent : I
     exact hle hx
   · exact hmono0 L fun x hx => ⟨hs x hx, hd x hx⟩
 
+omit [IsAlgClosed Ω] in
 theorem trdeg_add_one_eq_of_isSeparable (L l : IntermediateField k Ω) {n : ℕ} (ut : Fin n → Ω) {W : Ω} (hW : W ∈ L)
     (hut : ∀ i, ut i ∈ L) (htr : Algebra.trdeg k l = n)
     (halg : ∀ t ∈ l, IsAlgebraic (adjoin k (Set.range ut)) t)

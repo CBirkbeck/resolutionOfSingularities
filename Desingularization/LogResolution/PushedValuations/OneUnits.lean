@@ -38,6 +38,7 @@ theorem isOneUnit_inv {u : Ω} (hu : IsOneUnit u) : IsOneUnit u⁻¹ := by
   rw [e, norm_mul, norm_neg, norm_inv, hn, inv_one, mul_one]
   exact hu
 
+omit [IsUltrametricDist Ω] in
 theorem isOneUnit_one : IsOneUnit (1 : Ω) := by simp [IsOneUnit]
 
 theorem isOneUnit_pow {u : Ω} (hu : IsOneUnit u) (n : ℕ) : IsOneUnit (u ^ n) := by
@@ -48,6 +49,7 @@ theorem isOneUnit_pow {u : Ω} (hu : IsOneUnit u) (n : ℕ) : IsOneUnit (u ^ n) 
 theorem isOneUnit_prod {ι : Type*} (s : Finset ι) (f : ι → Ω) (h : ∀ i ∈ s, IsOneUnit (f i)) : IsOneUnit (∏ i ∈ s, f i) :=
   Finset.prod_induction f IsOneUnit (fun _ _ => isOneUnit_mul) isOneUnit_one h
 
+omit [IsUltrametricDist Ω] in
 theorem norm_sub_lt_norm_iff_isOneUnit_div {f g : Ω} (hf : f ≠ 0) : ‖g - f‖ < ‖f‖ ↔ IsOneUnit (g / f) := by
   unfold IsOneUnit
   have e : g / f - 1 = (g - f) / f := by field_simp
@@ -55,11 +57,11 @@ theorem norm_sub_lt_norm_iff_isOneUnit_div {f g : Ω} (hf : f ≠ 0) : ‖g - f�
 
 theorem normValuation_lt_iff_norm_lt {a b : Ω} : normValuation Ω a < normValuation Ω b ↔ ‖a‖ < ‖b‖ := by
   show ‖a‖₊ < ‖b‖₊ ↔ _
-  rw [← NNReal.coe_lt_coe, coe_nnnorm, coe_nnnorm]
+  rw [← NNReal.coe_lt_coe, coe_nnNorm, coe_nnNorm]
 
 theorem normValuation_lt_one_iff {a : Ω} : normValuation Ω a < 1 ↔ ‖a‖ < 1 := by
   show ‖a‖₊ < 1 ↔ _
-  rw [← NNReal.coe_lt_coe, coe_nnnorm, NNReal.coe_one]
+  rw [← NNReal.coe_lt_coe, coe_nnNorm, NNReal.coe_one]
 
 theorem normValuation_sub_lt_one_of_isInUnitBall {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π : S →ₐ[k] Ω}
     (hπ : IsInUnitBall (normValuation Ω) S x π) (f : S) : normValuation Ω (π f - f) < 1 := by
@@ -68,7 +70,7 @@ theorem normValuation_sub_lt_one_of_isInUnitBall {S : Subalgebra k Ω} {r : ℕ}
 
 theorem norm_le_one_of_mem_centerRing {L : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) L) {f : Ω} (hf : f ∈ C.R) : ‖f‖ ≤ 1 := by
   have h : ‖f‖₊ ≤ 1 := C.valuation_le_one hf
-  rw [← coe_nnnorm]
+  rw [← coe_nnNorm]
   exact_mod_cast h
 
 theorem norm_sub_lt_norm_of_isMonomial {L : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) L) {π : C.R →ₐ[k] Ω}
@@ -96,7 +98,7 @@ theorem norm_sub_lt_norm_of_isMonomial {L : IntermediateField k Ω} (C : Valuati
   simp only [map_mul, map_prod, map_pow] at hπk
   have hE1 : ‖e‖ = 1 := by
     have : ‖e‖₊ = 1 := hw
-    rw [← coe_nnnorm, this, NNReal.coe_one]
+    rw [← coe_nnNorm, this, NNReal.coe_one]
   have he0 : e ≠ 0 := by
     intro h0
     rw [h0, norm_zero] at hE1

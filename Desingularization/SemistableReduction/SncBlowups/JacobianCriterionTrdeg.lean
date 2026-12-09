@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_satisfiesJacobianCriterion_and_trdeg_eq_add (hS : SncLogCoordProperties k) (hJC : JacobianCriterionIffCut k) (hV : NormalVarietyProperties k) (hM : MonomialIdealProperties k) (A : LocalizedFrame k) {ξ : Subalgebra k A.K}
     (hξX : ξ ∈ A.space) (h1 : (1 : A.K) ∈ A.F.π ξ) (hξt : ξ ≠ ⊤) :
     ∃ c : ℕ, 0 < c ∧ SatisfiesJacobianCriterion ξ (closureIdeal ξ ξ) c ∧ ∃ (K' : Type u) (_ : Field K') (_ : Algebra k K') (ρ : ξ →ₐ[k] K'),
@@ -24,7 +25,7 @@ theorem exists_satisfiesJacobianCriterion_and_trdeg_eq_add (hS : SncLogCoordProp
   have hcl : closureIdeal ξ ξ = Desingularization.LogRegularModels.nonUnits ξ := by
     ext f; exact ⟨fun h => h.2 le_rfl, fun h => ⟨h.1, fun _ => h⟩⟩
   have hcut : IsCutOutByBoundary A.F.π ξ ξ 0 C.c := ⟨C, Function.Embedding.refl _, hC, hr0, by rw [hcl]; exact hmem⟩
-  haveI : IsLocalRing ξ := hB.loc_iff.1 hξloc
+  have : IsLocalRing ξ := hB.loc_iff.1 hξloc
   obtain ⟨K', _, _, ρ, hρ⟩ := JacobianCriterionIffCut.exists_isResidueMap hB (ξ := ξ)
   have hξs : ξ ∈ Desingularization.LogRegularModels.spec ξ := hB.self hξloc
   obtain ⟨ξ', hξ', hcl', -, -, htr⟩ := hS.face C hess hC ∅ Finset.univ

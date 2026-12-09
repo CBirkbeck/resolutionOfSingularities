@@ -169,7 +169,7 @@ theorem foldCaseOfZetaExpansion : FoldCaseOfZetaExpansion.{u} p := by
     have h := hδeq'; rw [hHw, mul_one] at h; rw [h]; exact hb1
   obtain ⟨sg, hsg, -⟩ := existsTwistedRingHom p Ω w hc κ1 l1 S1p wc wlog DD hDD hpres δ hδ1
   let sig1 : Ω → Ω := fun g => if hg : g ∈ S1p.ambientSubring then sg ⟨g, hg⟩ else 0
-  have hsig : ∀ g (hg : g ∈ S1p.ambientSubring), sig1 g = sg ⟨g, hg⟩ := fun g hg => dif_pos hg
+  have hsig : ∀ g (hg : g ∈ S1p.ambientSubring), sig1 g = sg ⟨g, hg⟩ := fun g hg => dite_eq_left hg
   have ha1e : (b1 - (0 : Ω) ^ p ^ j1) / (1 : Ω) ^ p ^ j1 = b1 := by
     rw [zero_pow (pow_ne_zero _ hp.ne_zero), sub_zero, one_pow, div_one]
   refine ⟨S1p, j1, b1, (wc : Ω), DD 1 b1, δ, wlog, DD, sig1, hRp, hj1, hb1l, hb1p, hb1, hmin, wc.2, hDD, rfl,

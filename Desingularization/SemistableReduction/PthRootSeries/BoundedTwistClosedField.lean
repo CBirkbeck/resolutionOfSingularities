@@ -57,11 +57,14 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {R : Type u} [CommRi
 
 def closedFieldOfImage : Subfield Q := (Subfield.closure (Set.range ρ)).topologicalClosure
 
+omit [IsUltrametricDist Q] in
 lemma isClosed_closedFieldOfImage : IsClosed (closedFieldOfImage ρ : Set Q) := Subfield.isClosed_topologicalClosure _
 
+omit [IsUltrametricDist Q] in
 lemma mem_closedFieldOfImage (f : R) : ρ f ∈ closedFieldOfImage ρ :=
   Subfield.le_topologicalClosure _ (Subfield.subset_closure ⟨f, rfl⟩)
 
+omit [IsUltrametricDist Q] in
 lemma exists_norm_sub_div_lt_of_mem_closedFieldOfImage (x : Q) (hx : x ∈ closedFieldOfImage ρ) (ε : ℝ) (hε : 0 < ε) : ∃ f g, ‖x - ρ f / ρ g‖ < ε := by
   have hx' : x ∈ closure (Subfield.closure (Set.range ρ) : Set Q) := hx
   obtain ⟨y, hy, hxy⟩ := Metric.mem_closure_iff.1 hx' ε hε
@@ -73,6 +76,7 @@ lemma exists_norm_sub_div_lt_of_mem_closedFieldOfImage (x : Q) (hx : x ∈ close
   obtain ⟨g, rfl⟩ := hb
   exact ⟨f, g, by rw [← dist_eq_norm]; exact hxy⟩
 
+omit [IsUltrametricDist Q] in
 lemma closedFieldOfImage_le (N : Subfield Q) (hN : IsClosed (N : Set Q)) (h : ∀ f, ρ f ∈ N) : closedFieldOfImage ρ ≤ N := by
   intro x hx
   have hx' : x ∈ closure (Subfield.closure (Set.range ρ) : Set Q) := hx

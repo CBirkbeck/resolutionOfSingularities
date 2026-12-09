@@ -13,6 +13,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 def TendsToZeroCofinite {ι : Type*} (t : ι → P) : Prop := ∀ δ : ℝ, 0 < δ → {i | δ ≤ ‖t i‖}.Finite
 
+omit [IsUltrametricDist P] in
 lemma exists_norm_le_of_tendsToZeroCofinite {ι : Type*} {t : ι → P} (h : TendsToZeroCofinite t) : ∃ A, 0 < A ∧ ∀ i, ‖t i‖ ≤ A := by
   classical
   set S := (h 1 one_pos).toFinset
@@ -25,6 +26,7 @@ lemma exists_norm_le_of_tendsToZeroCofinite {ι : Type*} {t : ι → P} (h : Ten
     have : 0 ≤ ∑ i ∈ S, ‖t i‖ := Finset.sum_nonneg fun j _ => norm_nonneg _
     linarith [not_le.1 h1]
 
+omit [IsUltrametricDist P] in
 lemma tendsToZeroCofinite_mul_of_bounded {ι : Type*} {t s : ι → P} (h : TendsToZeroCofinite t) {B : ℝ} (hs : ∀ i, ‖s i‖ ≤ B) :
     TendsToZeroCofinite fun i => t i * s i := by
   intro δ hδ
@@ -37,6 +39,7 @@ lemma tendsToZeroCofinite_mul_of_bounded {ι : Type*} {t s : ι → P} (h : Tend
   calc δ ≤ ‖t i‖ * ‖s i‖ := hi
     _ ≤ ‖t i‖ * B' := mul_le_mul_of_nonneg_left ((hs i).trans (le_max_left _ _)) (norm_nonneg _)
 
+omit [IsUltrametricDist P] in
 lemma tendsToZeroCofinite_prod_mul {ι κ : Type*} {f : ι → P} {g : κ → P} (hf : TendsToZeroCofinite f) (hg : TendsToZeroCofinite g) :
     TendsToZeroCofinite fun x : ι × κ => f x.1 * g x.2 := by
   intro δ hδ
@@ -63,6 +66,7 @@ lemma norm_tsum_sub_sum_le [CompleteSpace P] {ι : Type*} {t : ι → P} (ht : S
   rw [← ht.sum_add_tsum_compl (s := S), add_sub_cancel_left]
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le hc fun x => h x.1 x.2
 
+omit [IsUltrametricDist P] in
 lemma tsum_mem_subfield_of_isClosed {ι : Type*} {N : Subfield P} (hN : IsClosed (N : Set P)) {t : ι → P}
     (h : ∀ i, t i ∈ N) : ∑' i, t i ∈ N := by
   classical
@@ -71,6 +75,7 @@ lemma tsum_mem_subfield_of_isClosed {ι : Type*} {N : Subfield P} (hN : IsClosed
       N.sum_mem fun i _ => h i)
   · rw [tsum_eq_zero_of_not_summable hs]; exact N.zero_mem
 
+omit [IsUltrametricDist P] in
 lemma tsum_mem_subring_of_isClosed {ι : Type*} {C : Subring P} (hN : IsClosed (C : Set P)) {t : ι → P}
     (h : ∀ i, t i ∈ C) : ∑' i, t i ∈ C := by
   classical
@@ -111,6 +116,7 @@ lemma isRestricted_add {f g : MvPowerSeries σ P} (hf : Desingularization.Nonarc
   have : max ‖coeff I f‖ ‖coeff I g‖ < δ := max_lt h.1 h.2
   linarith
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_neg {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (-f) := by
   intro δ hδ; simpa using hf δ hδ
 
@@ -118,11 +124,13 @@ lemma isRestricted_sub {f g : MvPowerSeries σ P} (hf : Desingularization.Nonarc
     Desingularization.NonarchimedeanAnalysis.IsRestricted (f - g) := by
   rw [sub_eq_add_neg]; exact isRestricted_add hf (isRestricted_neg hg)
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_smul (c : P) {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (c • f) := by
   have := tendsToZeroCofinite_mul_of_bounded (t := fun I => coeff I f) (s := fun _ => c) hf (B := ‖c‖) (fun _ => le_rfl)
   intro δ hδ
   simpa [coeff_smul, mul_comm] using this δ hδ
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_C (c : P) : Desingularization.NonarchimedeanAnalysis.IsRestricted (C c : MvPowerSeries σ P) := by
   classical
   intro δ hδ

@@ -4,7 +4,7 @@ namespace Desingularization.SemistableReduction.BirationalAlgebra.LogCharts
 open Desingularization.SemistableReduction.BallPresentations Desingularization.LogRegularModels Desingularization.SemistableReduction.BirationalAlgebra
 universe u
 
-theorem sncIffMonoidFree (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hMonomialDivisorUnit : MonomialDivisorUnitTimesMonomial k)
+theorem sncIffMonoidFree (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (_ : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hMonomialDivisorUnit : MonomialDivisorUnitTimesMonomial k)
     (hMonoidMonomialsAreMonomial : MonoidMonomialsAreMonomial k) (hMonomialUnitExponentZero : MonomialUnitExponentZero k) : SncIffMonoidFree k := by
   intro K _ _ π R hR C
   constructor

@@ -58,10 +58,14 @@ variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ)
 theorem isometryExtends : IsometryExtends.{u} := Desingularization.LogResolution.FiberSystems.isometryExtends
 theorem smallExtensionEmbeds : SmallExtensionEmbeds.{u} := smallExtensionEmbeds_of_existsIsometricCompleteAlgClosed existsIsometricCompleteAlgClosed
 theorem tensorNormMultiplicative : TensorNormMultiplicative.{u} := Desingularization.LogResolution.FiberSystems.tensorNormMultiplicative
+omit [Desingularization.PerfectBaseField k] in
 theorem existsBigIsometricExtension : ExistsBigIsometricExtension k := existsBigIsometricExtension_of_smallExtensionEmbeds smallExtensionEmbeds
 theorem existsUniqueTaylorMap : ExistsUniqueTaylorMap.{u} p := Desingularization.LogResolution.FiberSystems.existsUniqueTaylorMap
+omit [Desingularization.PerfectBaseField k] in
 theorem tangentSystemIsFiberSystem : VirtualCoordinatesIsFiberSystem k p := virtualCoordinatesIsFiberSystem
+omit [Desingularization.PerfectBaseField k] in
 theorem fiberSystemBaseChangeAndVolume : FiberSystemBaseChangeAndVolume k p := Desingularization.LogResolution.FiberSystems.fiberSystemBaseChangeAndVolume
+omit [Desingularization.PerfectBaseField k] in
 include p in
 theorem fiberSystemHomogeneous : FiberSystemHomogeneous k := fiberSystemHomogeneous_of_baseChangeAndVolume (fiberSystemBaseChangeAndVolume k p) Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv
 include p in
@@ -70,8 +74,10 @@ theorem towerProperties : TowerProperties.{u} p := Desingularization.LogResoluti
 theorem constantDisplacementOnQuotient : ConstantDisplacementOnQuotient k p := constantDisplacementOnQuotient_of_towerProperties (towerProperties p)
 
 include p in
+omit [Desingularization.PerfectBaseField k] in
 theorem hasseDerivNormAtOriginEqSupNorm : HasseDerivNormAtOriginEqSupNorm k := hasseDerivNormAtOriginEqSupNorm_of_charP (p := p)
 theorem invariantsBaseChange : InvariantsBaseChange.{u} p := invariantsBaseChange_of_towerProperties (towerProperties p)
+omit [Desingularization.PerfectBaseField k] in
 theorem existsTowerFieldMap : ExistsTowerFieldMap k p := existsTowerFieldMap_of_towerProperties (towerProperties p)
 theorem quotientHomogeneous : QuotientHomogeneous k p := quotientHomogeneous_of_towerProperties (towerProperties p) (invariantsBaseChange p) (existsTowerFieldMap k p)
 theorem quotientIsTower_of_orderPAutIsTranslation (hC : OrderPAutIsTranslation.{u} p) : QuotientIsTower k p := quotientIsTower_of_towerProperties (towerProperties p) hC (constantDisplacementOnQuotient k p)
@@ -86,7 +92,7 @@ theorem unipotentDenseOrbitIsPolynomial_of_existsOneParameterSubgroup (hU : Woun
 theorem fibersUnderBaseChange : FibersUnderBaseChange k p := fibersUnderBaseChange_of_finiteSeparableCommonZeros (Desingularization.NonarchimedeanAnalysis.finiteSeparableCommonZeros_of_perfectBaseField (k := k) (p := p))
 theorem tangentIsHomogeneousPolydisc : TangentIsHomogeneousPolydisc k p :=
   tangentIsHomogeneousPolydisc_of_thickOfPowMem (tangentSystemIsFiberSystem k p) (fiberSystemBaseChangeAndVolume k p) (fiberSystemHomogeneous k p) isometryExtends (existsBigIsometricExtension k)
-    (ArtinSchreierFlows.thickOfPowMem_of_existsOrthoPBasisOfThick (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p))
+    (ArtinSchreierFlows.thickOfPowMem_of_existsOrthoPBasisOfThick (AlgClosedValuedFields.existsOrthoPBasisOfThick p))
 theorem quotientIsTower : QuotientIsTower k p := quotientIsTower_of_orderPAutIsTranslation k p orderPAutIsTranslation
 theorem existsInvariantDescentLevel_via_quotientIsTower : DeckTransformations.ExistsInvariantDescentLevel k p := existsInvariantDescentLevel_of_orderPAutIsTranslation k p orderPAutIsTranslation
 theorem existsFlatDescentLevel_of_firstBreakFiniteDeckGroup (hB : Desingularization.NonarchimedeanAnalysis.Polydisc.FirstBreakFiniteDeckGroup k p) : DeckTransformations.ExistsFlatDescentLevel k p :=

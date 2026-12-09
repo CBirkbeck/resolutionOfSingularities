@@ -17,6 +17,7 @@ noncomputable def baseChartExtension {j0 j1 : 𝒜.ι} (h01 : 𝒜.R j0 ≤ 𝒜
   fun s Q => if h : ∃ π ∈ 𝒜.centredPoints F j1, π.comp (Subring.inclusion h01) = Q then
     T0 (Desingularization.HenselianFunctions.evalPoint h.choose fun a => h.choose ν0 * s a) else Q
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem baseChartExtension_comp_inclusion {j0 j1 : 𝒜.ι} (h01 : 𝒜.le j0 j1) {e : ℕ} (ν0 : 𝒜.R j1)
     (T0 : (MvPolynomial (Fin e) (𝒜.R j1) →+* F) → (𝒜.R j0 →+* F)) {π : 𝒜.R j1 →+* F}
     (hπ : π ∈ 𝒜.centredPoints F j1) (s : Fin e → F) :
@@ -25,7 +26,7 @@ theorem baseChartExtension_comp_inclusion {j0 j1 : 𝒜.ι} (h01 : 𝒜.le j0 j1
   have hex : ∃ π' ∈ 𝒜.centredPoints F j1, π'.comp (Subring.inclusion (𝒜.le_R j0 j1 h01)) =
       π.comp (Subring.inclusion (𝒜.le_R j0 j1 h01)) := ⟨π, hπ, rfl⟩
   unfold baseChartExtension
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   have := PointExtension.centredPoints_ext_of_le 𝒜 h01 hex.choose_spec.1 hex.choose_spec.2
   rw [this]
 
@@ -50,7 +51,7 @@ theorem baseChartExtension_eq_of_isLetterExtension_above {e : ℕ} (ℓ : Parame
   rw [hQ, baseChartExtension_comp_inclusion 𝒜 h01 _ T0 hπ1 s]
   have hσ : ∀ a, ‖π ⟨νl, hνl⟩ * s a‖ ≤ 1 := fun a => by
     rw [norm_mul]
-    have h1 : ‖π ⟨νl, hνl⟩‖ = v νl := by rw [← coe_nnnorm, hνln π hπ]
+    have h1 : ‖π ⟨νl, hνl⟩‖ = v νl := by rw [← coe_nnNorm, hνln π hπ]
     have h2 : ‖s a‖ ≤ ρ := by exact_mod_cast hs a
     calc ‖π ⟨νl, hνl⟩‖ * ‖s a‖ ≤ v νl * ρ := by
           rw [h1]; exact mul_le_mul_of_nonneg_left h2 (by positivity)

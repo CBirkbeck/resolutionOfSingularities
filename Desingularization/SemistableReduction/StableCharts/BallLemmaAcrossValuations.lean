@@ -128,19 +128,19 @@ theorem ballLemmaAcrossValuationsAt_of_isTrivialOnBase {k : Type u} [Field k] [D
   have huq : ∀ i, normValuation Ω (P ⟨uu i, huu i⟩ - q i) ≤ δ := by
     intro i
     by_cases h : (τ i : Ω) ∈ R₁.R
-    · simp only [hqdef, if_pos h]
+    · simp only [hqdef, ite_eq_left h]
       obtain ⟨Nv, hNv, hb⟩ := hbound i h
       refine valuation_sub_mul_div_le _ _ (P ⟨τ i, h⟩) (P Nv) _ _ _ δ (hMP0 _) (hunit i)
         (map_mul_prod_pow_eq_of_mul_prod_pow_eq R₁ P ⟨τ i, h⟩ ⟨uu i, huu i⟩ (aa i) (bb i) (htt i))
         (map_mul_prod_pow_eq_of_mul_prod_pow_eq R₁ P Nv ⟨cc i, hcc i⟩ (aa i) (bb i) (by rw [hNv]; exact hnn i)) hb
-    · simp only [hqdef, if_neg h, sub_self, map_zero]; exact zero_le
+    · simp only [hqdef, ite_eq_right h, sub_self, map_zero]; exact zero_le
   obtain ⟨Q', hQu, hQx, hQ1, hQb⟩ := exists_point_near_of_dist_lt_jacobian_sq hw (TrivialOnBase.chartHasMonicStandardPresentation_of_isTrivialOnBase hw) (TrivialOnBase.dualDerivationsExistUnique_of_isTrivialOnBase hw) (TrivialOnBase.existsUniquePointOfCoordinates_of_isTrivialOnBase hw) hH
     R₁ e d hd τ ν uu cc aa bb huu hcc hcc1 htt hnn J hJ P hPc hPx q δ huq hδ
   have hval : ∀ i (h : (τ i : Ω) ∈ R₁.R), Q' ⟨τ i, h⟩ = tgt i := by
     intro i h
     refine eq_of_mul_eq_of_eq_mul_div (Q' ⟨τ i, h⟩) (Q' ⟨uu i, huu i⟩) (∏ l, Q' ⟨R₁.x l, (R₁.x_mem l).1⟩ ^ aa i l)
       (∏ l, Q' ⟨R₁.x l, (R₁.x_mem l).1⟩ ^ bb i l) (MP (aa i)) (MP (bb i)) (q i) (tgt i)
-      (map_mul_prod_pow_eq_of_mul_prod_pow_eq R₁ Q' ⟨τ i, h⟩ ⟨uu i, huu i⟩ (aa i) (bb i) (htt i)) (hQu i) (by simp only [hqdef, if_pos h])
+      (map_mul_prod_pow_eq_of_mul_prod_pow_eq R₁ Q' ⟨τ i, h⟩ ⟨uu i, huu i⟩ (aa i) (bb i) (htt i)) (hQu i) (by simp only [hqdef, ite_eq_left h])
       (hMP0 _) (hMP0 _) (Finset.prod_ne_zero_iff.2 fun l _ => pow_ne_zero _ (hQx l))
   have hCVs : X.C₁.R ≤ (adjoinTuple (adjoinTuple K ![Y.u]) b).toSubalgebra := fun f hf => hCV f hf
   let ιR : X.C₁.R →ₐ[k] R₁.R :=

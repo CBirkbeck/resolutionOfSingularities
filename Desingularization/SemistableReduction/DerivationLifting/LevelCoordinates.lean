@@ -11,8 +11,10 @@ open Desingularization.SemistableReduction.UniversalPolydiscs.ArtinSchreierTower
 
 instance instIsDomainPolydiscSeries : IsDomain (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := NoZeroDivisors.to_isDomain _
 
+omit [CompleteSpace P] [IsUltrametricDist P] hp in
 lemma adm_zero_of_isQuot {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hQ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsQuotientPolydisc p W) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 W := admissible_zero_iff.2 hQ.1
 
+omit [IsUltrametricDist P] [CompleteSpace P] hp in
 lemma levelCoords_succ (T : ArtinSchreierTower j P) (l : ℕ) : T.levelCoords p (l + 1) =
     fun m => subst (T.levelCoords p l) (subst (artinSchreierSubst p (T.a l) (T.π l) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (T.v (l + 1) m)) := rfl
 

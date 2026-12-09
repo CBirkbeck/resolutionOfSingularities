@@ -28,7 +28,7 @@ lemma supNorm_le {f : MvPowerSeries σ E} {C : ℝ} (hC : 0 ≤ C) (h : ∀ I, �
 
 lemma hasBoundedCoeffs_of_norm_coeff_le {f : MvPowerSeries σ E} {C : ℝ} (h : ∀ I, ‖coeff I f‖ ≤ C) : HasBoundedCoeffs f := ⟨C, h⟩
 
-lemma exists_lt_norm_coeff_of_lt_supNorm {f : MvPowerSeries σ E} (hf : HasBoundedCoeffs f) {c : ℝ} (hc : c < supNorm f) :
+lemma exists_lt_norm_coeff_of_lt_supNorm {f : MvPowerSeries σ E} (_ : HasBoundedCoeffs f) {c : ℝ} (hc : c < supNorm f) :
     ∃ I, c < ‖coeff I f‖ := exists_lt_of_lt_ciSup hc
 
 lemma supNorm_zero : supNorm (0 : MvPowerSeries σ E) = 0 :=

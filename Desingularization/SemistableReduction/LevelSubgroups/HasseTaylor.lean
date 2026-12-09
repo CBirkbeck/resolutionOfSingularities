@@ -19,6 +19,7 @@ def CoeffNormBounded (ρ : ℝ) (N : ℕ) (F : MvPowerSeries (Option σ) P) : Pr
   ∀ e : Option σ →₀ ℕ, ‖MvPowerSeries.coeff e F‖ ≤ 1 ∧
     (0 < e none → e none ≤ N → ‖MvPowerSeries.coeff e F‖ ≤ ρ)
 
+omit [IsUltrametricDist P] in
 lemma coeffNormBounded_one {ρ : ℝ} {N : ℕ} (hρ : 0 ≤ ρ) : CoeffNormBounded ρ N (1 : MvPowerSeries (Option σ) P) := by
   classical
   intro e
@@ -28,7 +29,7 @@ lemma coeffNormBounded_one {ρ : ℝ} {N : ℕ} (hρ : 0 ≤ ρ) : CoeffNormBoun
     simp
   · simp [hρ]
 
-lemma CoeffNormBounded.mul {ρ : ℝ} {N : ℕ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) {F G : MvPowerSeries (Option σ) P}
+lemma CoeffNormBounded.mul {ρ : ℝ} {N : ℕ} (hρ0 : 0 ≤ ρ) (_ : ρ ≤ 1) {F G : MvPowerSeries (Option σ) P}
     (hF : CoeffNormBounded ρ N F) (hG : CoeffNormBounded ρ N G) : CoeffNormBounded ρ N (F * G) := by
   classical
   intro e
@@ -36,7 +37,7 @@ lemma CoeffNormBounded.mul {ρ : ℝ} {N : ℕ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤
   constructor
   · refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_
     rw [norm_mul]
-    exact mul_le_one₀ (hF _).1 (norm_nonneg _) (hG _).1
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hF _).1).trans (hG _).1
   · intro h0 hN
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hρ0 fun x hx => ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
@@ -71,6 +72,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma coeff_optionEquiv_symm (F : PowerSeries (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (e : Option (Fin j) →₀ ℕ) :
     MvPowerSeries.coeff e ((MvPowerSeries.optionEquivLeft (Fin j) P).symm F) =
       MvPowerSeries.coeff e.some (PowerSeries.coeff (e none) F) := by
@@ -87,6 +89,7 @@ variable (w : Fin j → PowerSeries (Desingularization.NonarchimedeanAnalysis.Po
   (hw0 : ∀ i, PowerSeries.coeff 0 (w i) = MvPowerSeries.C (c i) + MvPowerSeries.X i)
 
 include hw0 in
+omit [IsUltrametricDist P] in
 lemma constantCoeff_shiftedVariable (i : Fin j) : MvPowerSeries.constantCoeff (shiftedVariable w c i) = 0 := by
   rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, shiftedVariable, coeff_optionEquiv_symm]
   simp
@@ -94,6 +97,7 @@ lemma constantCoeff_shiftedVariable (i : Fin j) : MvPowerSeries.constantCoeff (s
   simp
 
 include hw0 in
+omit [IsUltrametricDist P] in
 lemma hasSubst_shiftedVariable : MvPowerSeries.HasSubst (shiftedVariable w c) :=
   MvPowerSeries.hasSubst_of_constantCoeff_zero (constantCoeff_shiftedVariable w c hw0)
 
@@ -101,24 +105,29 @@ noncomputable def hasseTaylor : Desingularization.NonarchimedeanAnalysis.Polydis
   (MvPowerSeries.optionEquivLeft (Fin j) P).toRingHom.comp
     (MvPowerSeries.substAlgHom (hasSubst_shiftedVariable w c hw0)).toRingHom
 
+omit [IsUltrametricDist P] in
 lemma hasseTaylor_apply (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     hasseTaylor w c hw0 f = MvPowerSeries.optionEquivLeft (Fin j) P (MvPowerSeries.subst (shiftedVariable w c) f) := by
   simp [hasseTaylor, MvPowerSeries.coe_substAlgHom]
 
+omit [IsUltrametricDist P] in
 lemma hasseTaylor_C (a : P) : hasseTaylor w c hw0 (MvPowerSeries.C a) = PowerSeries.C (MvPowerSeries.C a) := by
   rw [hasseTaylor_apply, MvPowerSeries.subst_C]
   simp
 
+omit [IsUltrametricDist P] in
 lemma hasseTaylor_X (i : Fin j) :
     hasseTaylor w c hw0 (MvPowerSeries.X i) = w i - PowerSeries.C (MvPowerSeries.C (c i)) := by
   rw [hasseTaylor_apply, MvPowerSeries.subst_X (hasSubst_shiftedVariable w c hw0)]
   simp [shiftedVariable]
 
+omit [IsUltrametricDist P] in
 lemma hasseTaylor_C_add_X (i : Fin j) :
     hasseTaylor w c hw0 (MvPowerSeries.C (c i) + MvPowerSeries.X i) = w i := by
   rw [map_add, hasseTaylor_C, hasseTaylor_X]
   ring
 
+omit [IsUltrametricDist P] in
 lemma coeff_coeff_hasseTaylor (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (n : ℕ) (I : Fin j →₀ ℕ) :
     MvPowerSeries.coeff I (PowerSeries.coeff n (hasseTaylor w c hw0 f)) =
       ∑ᶠ d, MvPowerSeries.coeff d f •
@@ -133,6 +142,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 variable (w : Fin j → PowerSeries (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (c : Fin j → P)
   (hw0 : ∀ i, PowerSeries.coeff 0 (w i) = MvPowerSeries.C (c i) + MvPowerSeries.X i)
 
+omit [IsUltrametricDist P] in
 lemma coeff_shiftedVariable (i : Fin j) (e : Option (Fin j) →₀ ℕ) :
     MvPowerSeries.coeff e (shiftedVariable w c i) = if e none = 0 then
       MvPowerSeries.coeff e.some (PowerSeries.coeff 0 (w i)) - MvPowerSeries.coeff e.some
@@ -141,6 +151,7 @@ lemma coeff_shiftedVariable (i : Fin j) (e : Option (Fin j) →₀ ℕ) :
   split_ifs with h <;> simp [h]
 
 include hw0 in
+omit [IsUltrametricDist P] in
 lemma coeffNormBounded_shiftedVariable (hw1 : ∀ i n I, 0 < n → ‖MvPowerSeries.coeff I (PowerSeries.coeff n (w i))‖ ≤ 1)
     {ρ : ℝ} {N : ℕ} (hρ : ∀ i n I, 0 < n → n ≤ N →
       ‖MvPowerSeries.coeff I (PowerSeries.coeff n (w i))‖ ≤ ρ) (i : Fin j) :
@@ -176,6 +187,7 @@ lemma norm_coeff_hasseTaylor_le (hw1 : ∀ i n I, 0 < n → ‖MvPowerSeries.coe
     refine mul_le_mul (hf d) ((hg d _).2 ?_ ?_) (norm_nonneg _) hC <;>
       rw [Finsupp.optionElim_apply_none] <;> assumption
 
+omit [IsUltrametricDist P] in
 lemma coeff_zero_hasseTaylor (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : PowerSeries.coeff 0 (hasseTaylor w c hw0 f) = f := by
   classical
   ext I
@@ -205,7 +217,7 @@ lemma coeff_zero_hasseTaylor (f : Desingularization.NonarchimedeanAnalysis.Polyd
       simp
     rw [this, MvPolynomial.coeff_coe, MvPolynomial.coeff_monomial]
   simp only [hm, smul_eq_mul, mul_ite, mul_one, mul_zero]
-  rw [finsum_eq_single _ I (fun d hd => if_neg hd), if_pos rfl]
+  rw [finsum_eq_single _ I (fun d hd => ite_eq_right hd), ite_eq_left rfl]
 
 end
 

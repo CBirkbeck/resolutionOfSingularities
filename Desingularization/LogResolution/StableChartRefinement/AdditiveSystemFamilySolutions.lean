@@ -19,6 +19,7 @@ theorem additiveSystem_coeff_mem_localHenselization (t : Fin n) {S₂ : Subalgeb
   exact mem_localHenselization_of_mem _ _ (fun c hc => le_centerSubalgebra _ _ ((le_sup_left : X.C₂.R ≤ _) (mem_centerRing_of_isCenterOfFiniteType X.secondChart_isCenterOfFiniteType c hc))) _
     (X.ψ_mem t l j' i).1
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem targetCoeffTable_degreeBound_eq_one (t : Fin n) (c : Ω → Ω) (h0 : c 0 = 0) (h1 : c 1 = 1) :
     (Matrix.of fun l j => targetCoeffTable X t c l j X.D) = 1 := by
   ext l j
@@ -33,8 +34,8 @@ theorem exists_isAdditiveSystemSolution_mapByFamily (hP1 : ExistsProductChart k 
     ∃ s t₀, D.Gen (mapByFamily Z true t P) s ∧ D.Gen P t₀ ∧ X.Psi t P.1 s t₀ ∧
       ∀ P' ∈ D.disc P t₀, ∃ t', X.Psi t P'.1 s t' ∧ t₀ - t' ∈ D.tiny := by
   obtain ⟨hLev, -, -, -, hE0, -, hGen, -, -, htiny, -, -, -, -, hGa, hp, hch, -⟩ := id hH
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
+  have : Fact p.Prime := ⟨hp⟩
+  have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   have hPl : P.1 ∈ X.Lev 6 := by
     have := D.E0_lev P hP; rw [hLev] at this; exact this.1
   rw [hE0] at hP

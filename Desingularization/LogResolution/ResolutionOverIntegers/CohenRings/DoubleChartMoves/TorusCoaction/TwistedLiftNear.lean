@@ -76,7 +76,7 @@ theorem exists_twistedLift_near_of_isMove {Λ : Type u} [CommRing Λ] [IsLocalRi
   obtain ⟨j', τ', hLQ', hsc', hd'⟩ := hBS K K' p O Vp hAC hC F₀.π F₀.X
     (fun R hR R' hR' O hO d d' => F₀.var.2 R hR R' hR' O hO d d') (IsScalarTower.toAlgHom Λ K K') D.cB P Q
     (jP.comp D.B.L.Φ) _ _ true hBaseChartLift (hrle.trans (pow_le_one₀ zero_le hπ1.le)) (by simp) hball
-  rw [if_pos rfl] at hd'
+  rw [ite_eq_left rfl] at hd'
   have hspQ' : Ideal.span {(jQ.comp D.B.L.Φ) (D.cB.C.definingEquation p)} = Ideal.span {j' (D.cB.C.definingEquation p)} := by
     rw [span_definingEquation_eq_span_untiltGenerator hC hLQB, span_definingEquation_eq_span_untiltGenerator hC hLQ']
   have hdiff : ∀ s, (jQ.comp D.B.L.Φ) s - j' s ∈ Ideal.span {j' (D.cB.C.definingEquation p)} := fun s => by

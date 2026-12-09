@@ -52,9 +52,9 @@ theorem exists_generators_flag_of_isUnipotentFiltration [Algebra.FiniteType κ A
   let gf : ℕ → ℕ → A := fun w i => if h : i < D w then (bas w ⟨i, h⟩ : A) else 0
   have hgf : ∀ w i, gf w i ∈ F w := fun w i => by
     by_cases h : i < D w
-    · simp only [gf, dif_pos h]
+    · simp only [gf, dite_eq_left h]
       exact (bas w ⟨i, h⟩).2
-    · simp only [gf, dif_neg h]
+    · simp only [gf, dite_eq_right h]
       exact zero_mem _
   have hDpos : 0 < Dm := by omega
   let a : Fin ((W + 1) * Dm) → A := fun s => gf ((s : ℕ) / Dm) ((s : ℕ) % Dm)

@@ -42,8 +42,8 @@ lemma taylorCurried_C (a : P) : taylorCurried (C a : MvPowerSeries (Fin j) P) = 
   classical
   rw [coeff_C, coeff_C]
   by_cases hI : I = 0
-  · subst hI; rw [if_pos rfl, coeff_C, prodChoose_zero, one_mul, add_zero]
-  · rw [if_neg hI, map_zero, if_neg, mul_zero]
+  · subst hI; rw [ite_eq_left rfl, coeff_C, prodChoose_zero, one_mul, add_zero]
+  · rw [ite_eq_right hI, map_zero, ite_eq_right, mul_zero]
     intro h; apply hI
     exact (add_eq_zero.1 h).2
 
@@ -64,17 +64,17 @@ theorem constantCoeff_compInverse_eq_zero_and_subst_eq_X (hE0 : ∀ m, constantC
     have := hGj 0 m 0 (by simp)
     rw [map_sub, sub_eq_zero, coeff_zero_eq_constantCoeff_apply,
       coeff_zero_eq_constantCoeff_apply] at this
-    rw [this, constantCoeff_newtonIterate hE0 hE1]
+    rw [this, constantCoeff_newtonIterate hE0]
   refine ⟨hG0, fun m => ?_⟩
   ext K
   set j := K.degree
-  have h1 := vanishesBelowDegree_subst_sub (d := j) (m := 1) le_rfl hG0 (constantCoeff_newtonIterate hE0 hE1 (j + 1))
+  have h1 := vanishesBelowDegree_subst_sub (d := j) (m := 1) le_rfl hG0 (constantCoeff_newtonIterate hE0 (j + 1))
     (fun i => hGj j i) (E m) (fun J hJ hJ1 => absurd ((Finsupp.degree_eq_zero_iff J).1 (by omega)) hJ)
     K (by omega)
   rw [map_sub, sub_eq_zero] at h1
   rw [h1]
   have hE : E m = ∑ l, A m l • X l + nonlinearPart E A m := by simp [nonlinearPart]
-  rw [hE, subst_sum_smul_X_add (constantCoeff_newtonIterate hE0 hE1 (j + 1))]
+  rw [hE, subst_sum_smul_X_add (constantCoeff_newtonIterate hE0 (j + 1))]
   have hX : X m = ∑ l, A m l • newtonIterate E A B (j + 2) l + subst (newtonIterate E A B (j + 1)) (nonlinearPart E A m) := by
     rw [newtonIterate_succ]
     simp only [newtonStep]
@@ -86,8 +86,7 @@ theorem constantCoeff_compInverse_eq_zero_and_subst_eq_X (hE0 : ∀ m, constantC
     rw [coeff_smul, coeff_smul, this]
   rw [hX, map_add, map_add, map_sum, map_sum, hsum]
 
-lemma coeffsMem_compInverse (S : Subring R) (hE0 : ∀ m, constantCoeff (E m) = 0)
-    (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l) (hE : ∀ m, CoeffsMem S (E m))
+lemma coeffsMem_compInverse (S : Subring R) (hE0 : ∀ m, constantCoeff (E m) = 0) (hE : ∀ m, CoeffsMem S (E m))
     (hA : ∀ m l, A m l ∈ S) (hB : ∀ m l, B m l ∈ S) (m : Fin n) : CoeffsMem S (compInverse E A B m) := by
   have hsq : ∀ k m, CoeffsMem S (newtonIterate E A B k m) := by
     intro k
@@ -98,7 +97,7 @@ lemma coeffsMem_compInverse (S : Subring R) (hE0 : ∀ m, constantCoeff (E m) = 
       rw [newtonIterate_succ]
       simp only [newtonStep]
       refine coeffsMem_sum _ fun l _ => coeffsMem_smul (hB m l) (coeffsMem_sub (coeffsMem_X l) ?_)
-      refine coeffsMem_subst (constantCoeff_newtonIterate hE0 hE1 k) ih ?_
+      refine coeffsMem_subst (constantCoeff_newtonIterate hE0 k) ih ?_
       simp only [nonlinearPart]
       exact coeffsMem_sub (hE l) (coeffsMem_sum _ fun l' _ => coeffsMem_smul (hA l l') (coeffsMem_X l'))
   intro K

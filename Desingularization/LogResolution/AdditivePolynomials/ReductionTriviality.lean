@@ -22,8 +22,8 @@ theorem eq_one_of_eval_reduction_eq (hU : Desingularization.LogResolution.FiberS
       MvPolynomial.eval (fun l => residue (z₀ l)) (reduction (∑ s, (δ (c s) : P) • S.ex (h s))) =
         MvPolynomial.eval (fun l => residue (z₀ l)) (reduction (∑ s, (c s : P) • S.ex (h s)))) : δ = 1 := by
   classical
-  haveI : IsAlgClosed P := S.ac
-  haveI : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_normResidueField
+  have : IsAlgClosed P := S.ac
+  have : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_normResidueField
   have hc0 : ℵ₀ ≤ max (Cardinal.mk S.N) ℵ₀ := le_max_right _ _
   have hT₀ : Cardinal.mk ((S.N : Set P) ∪ S.expansionCoeffSet : Set P) ≤ max (Cardinal.mk S.N) ℵ₀ :=
     mk_union_le_of_le (le_max_left _ _) S.card_expansionCoeffSet_le hc0
@@ -42,7 +42,7 @@ theorem eq_one_of_eval_reduction_eq (hU : Desingularization.LogResolution.FiberS
   have hE : Cardinal.mk E ≤ max (Cardinal.mk S.N) ℵ₀ := by
     have hcount : E.Countable := (Set.countable_iUnion fun l => Set.countable_range _).union
       (Set.countable_iUnion fun l => Set.countable_range _)
-    haveI := hcount.to_subtype
+    have := hcount.to_subtype
     exact (Cardinal.mk_le_aleph0_iff.2 inferInstance).trans hc0
   obtain ⟨A, hAT, hgA, hgA', hAc⟩ := exists_subfield_map_mem_card_le ge (((S.N : Set P) ∪ S.expansionCoeffSet) ∪ E)
   have hA : S.IsSmallSubfield A := S.isSmallSubfield_of_card_le A (fun x hx => hAT (Or.inl (Or.inl hx))) (fun x hx => hAT (Or.inl (Or.inr hx)))
@@ -109,7 +109,7 @@ theorem eq_one_of_eval_reduction_eq (hU : Desingularization.LogResolution.FiberS
   have hgen : IsGeneric (residueSubfieldOfUnitBall A) (fun l => residue (z l)) := by
     intro q hq h0
     rw [hzr] at h0
-    have h1 : MvPolynomial.bind₁ H q = 0 := ht _ (hasCoeffsIn_bind₁ hHF hq) (by rw [eval_bind₁]; exact h0)
+    have h1 : MvPolynomial.aeval H q = 0 := ht _ (hasCoeffsIn_bind₁ hHF hq) (by rw [eval_bind₁]; exact h0)
     apply MvPolynomial.funext; intro v
     have hv : v = fun l => MvPolynomial.eval (fun i => gb (G' v i)) (H l) := by
       funext l; rw [← hGH, hG'G]
@@ -134,8 +134,8 @@ theorem eq_one_of_eval_reduction_eq (hU : Desingularization.LogResolution.FiberS
     fun l => S.residue_eq_eval_frameActionPolynomial hA C hδ' hz''1 hw''1 hmov' l
   have hwG : (fun l => residue (w l)) = G (fun l => residue (w'' l)) :=
     hG hw''1 hw1 fun h => by rw [← hww h, RingEquiv.apply_symm_apply]
-  have hpoly : ∀ l, MvPolynomial.bind₁ H (S.frameActionPolynomial C δ l) =
-      MvPolynomial.bind₁ (fun i => MvPolynomial.map gb (S.frameActionPolynomial C δ' i)) (H l) := by
+  have hpoly : ∀ l, MvPolynomial.aeval H (S.frameActionPolynomial C δ l) =
+      MvPolynomial.aeval (fun i => MvPolynomial.map gb (S.frameActionPolynomial C δ' i)) (H l) := by
     intro l
     refine ht.eq_of_eval_eq (hasCoeffsIn_bind₁ hHF (S.hasCoeffsIn_frameActionPolynomial hA C hqA hδ l))
       (hasCoeffsIn_bind₁ (fun i => hasCoeffsIn_map gb hFs (S.hasCoeffsIn_frameActionPolynomial hA C hqA hδ' i)) (hHF l)) ?_

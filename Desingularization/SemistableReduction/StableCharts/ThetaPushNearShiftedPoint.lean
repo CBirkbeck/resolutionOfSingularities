@@ -11,9 +11,11 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {k : Type u} [Fie
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
+omit [IsUltrametricDist Ω] in
 theorem intermediateField_val_comp_inclusion {L : IntermediateField k Ω} (h : K ≤ L) : (L.val).comp (IntermediateField.inclusion h) = K.val :=
   AlgHom.ext fun _ => rfl
 
+omit [IsUltrametricDist Ω] in
 theorem intermediateField_val_inclusion_apply {L : IntermediateField k Ω} (h : K ≤ L) (f : K) : L.val (IntermediateField.inclusion h f) = f :=
   rfl
 
@@ -59,7 +61,7 @@ theorem thetaPushOnChart_close_at_basePoint (hB : LargeField k Ω) [CompleteSpac
     rw [hV1, hV2 b g hg, norm_sub_rev] at this
     exact this
   · have := hc2 i ⟨((b : K) : Ω), localRing_le_productChartRing X.C₁ b.2⟩ hb
-    rw [hV1, hV2 b g hg, ← nnnorm_neg, neg_sub] at this
+    rw [hV1, hV2 b g hg, ← nnNorm_neg, neg_sub] at this
     exact this
 
 theorem exists_algHom_eq_thetaPushOnChart [CompleteSpace Ω] (Y : PushedEmbedding X) (hF : PushedEmbeddingSpec Y) (hga : IsGaussTuple (normValuation Ω) K.val a 1) (c₀ : Fin X.e → Ω)

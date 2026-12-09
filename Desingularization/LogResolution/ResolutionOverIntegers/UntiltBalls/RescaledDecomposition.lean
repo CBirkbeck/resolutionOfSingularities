@@ -7,6 +7,7 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByTeichmuller_algebraMap {n : ℕ} (ρ : O) (c : WittVector p O) :
     rescaleByTeichmuller ρ (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) c) =
       algebraMap (WittVector p O) _ c := by

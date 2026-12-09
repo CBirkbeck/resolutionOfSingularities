@@ -26,8 +26,8 @@ theorem compExpansion_self_eq_subst_mixedFormalGroupLaw (hLogCoordIsPBasis : Log
     rw [e]; exact Desingularization.LogResolution.FFiniteRings.PDegree.isPGenerating_top_of_pBasis c.dim.1 _ hsep
   · intro i
     rcases i with i | i | i
-    · simp only [isLogDirection, Sum.elim_inl, if_true]; exact hτ.1 i
-    · simp only [isLogDirection, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, if_false]; exact hτ.2.1 i
-    · simp only [isLogDirection, Sum.elim_inr, Bool.false_eq_true, if_false]; exact hτ.2.2 i
+    · simp only [isLogDirection, Sum.elim_inl, ite_true]; exact hτ.1 i
+    · simp only [isLogDirection, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, ite_false]; exact hτ.2.1 i
+    · simp only [isLogDirection, Sum.elim_inr, Bool.false_eq_true, ite_false]; exact hτ.2.2 i
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.WeightedGaussNorm

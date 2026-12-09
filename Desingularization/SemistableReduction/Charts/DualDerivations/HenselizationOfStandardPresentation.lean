@@ -105,7 +105,7 @@ private def unitBallSubalgebra {k Ω : Type u} [Field k] [Field Ω] [Algebra k �
 
 private theorem valuation_le_one_of_mem_algebra_adjoin {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω]
     {w : Valuation Ω ℝ≥0} (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) {T : Set Ω}
-    (hT : ∀ x ∈ T, w x ≤ 1) : ∀ y ∈ Algebra.adjoin k T, w y ≤ 1 := fun y hy =>
+    (hT : ∀ x ∈ T, w x ≤ 1) : ∀ y ∈ Algebra.adjoin k T, w y ≤ 1 := fun _ hy =>
   (Algebra.adjoin_le (S := unitBallSubalgebra w hw) (fun x hx => hT x hx)) hy
 
 theorem henselizationEqOfStandardPresentation {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}

@@ -111,7 +111,7 @@ theorem span_kaehlerD_quotient_eq_top_of_monomial_generators {R B : Type*} [Comm
       Ideal.Quotient.mk J ((∏ i, v i ^ k i : Bˣ) : B)) ∨ ∃ j, z = Ideal.Quotient.mk J (ws j)) :
     letI := θ.toAlgebra
     Submodule.span (B ⧸ J) (Set.range fun j => KaehlerDifferential.D R (B ⧸ J) (Ideal.Quotient.mk J (ws j))) = ⊤ := by
-  letI := θ.toAlgebra
+  let := θ.toAlgebra
   refine eq_top_of_span_kaehlerD_int_eq_top G hG _ fun z hz => ?_
   rcases hGen z hz with ⟨r, k, rfl⟩ | ⟨j, rfl⟩
   · rw [show Ideal.Quotient.mk J (θ r) = algebraMap R (B ⧸ J) r from rfl, Derivation.leibniz,

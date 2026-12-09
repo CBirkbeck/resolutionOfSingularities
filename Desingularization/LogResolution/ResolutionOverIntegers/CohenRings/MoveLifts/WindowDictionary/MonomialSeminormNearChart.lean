@@ -58,7 +58,7 @@ theorem untiltIdealNorm_eq_of_inBall (hB : ChartAxioms k) (hV : VarietyPropertie
     (hJ : ∀ R ∈ V, ∃ m ∈ boundaryMonoid (pullback F.X F.π) R, J R = spanIn R {m}) (Q : UntiltPoint Vp k K t)
     (hQ : InBall (p := p) (π := pullback F.X F.π) (U := V) (AlgHom.id k K) P Q r false) : untiltIdealNorm V J Q = untiltIdealNorm V J P := by
   obtain ⟨c, jP, jQ, τP, τQ, hlP, hlQ, hsc, hd⟩ := hQ
-  simp only [Bool.false_eq_true, if_false] at hd
+  simp only [Bool.false_eq_true, ite_false] at hd
   have hd1 : chartDistance Vp c.C jP jQ < 1 := lt_of_le_of_lt hd hr
   obtain ⟨W, hWm, hVW⟩ := hW
   have hWv : IsNormalVariety W := (hM.var hWm).1

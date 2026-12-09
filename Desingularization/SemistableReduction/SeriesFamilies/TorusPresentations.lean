@@ -5,6 +5,7 @@ namespace Desingularization.SemistableReduction.BallFamilies
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasTorusPresentations (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hG : BirationalAlgebra.GradingProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) (hA : CoeffSpanProperties k) : HasTorusPresentations k where
   ex G := ⟨_, HasTorusPresentations.isTorusPresentation_torusPresentation G⟩
   grp hp := HasTorusPresentations.isGroupLaw_of_isTorusPresentation hA hp

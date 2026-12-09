@@ -8,7 +8,7 @@ variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [Faithfu
 
 lemma setOf_exists_mem_mul_eq (P Q : Set K) :
     {f | ∃ a ∈ P, ∃ b ∈ Q, f = a * b} = P * Q := by
-  ext f; simp only [Set.mem_setOf_eq, Set.mem_mul]
+  ext f; simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩

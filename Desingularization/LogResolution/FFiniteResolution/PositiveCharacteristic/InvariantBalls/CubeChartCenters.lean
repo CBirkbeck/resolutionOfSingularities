@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem center_mem_spec_adjoin_div_of_le (hL : BallAppending.CommutativeAlgebraHypotheses k) (hC : BallAppending.OrderCalculus k) (A : LocalizedFrame k) (s a b : IdealSheaf k A.K) (w : A.Point)
     (y y' : Subalgebra k A.K) (f g : A.K) (hs : A.F.IsAdmissibleIdeal A.space s) (ha : A.F.IsAdmissibleIdeal A.space a) (hb : A.F.IsAdmissibleIdeal A.space b)
     (hw : w ∈ A.F.tube A.space) (hy : IsCenterOnBlowup A.F s w y) (hy' : IsCenterOnBlowup A.F (mulIdeal s (addIdeal a b)) w y')
@@ -116,6 +117,7 @@ theorem center_mem_spec_adjoin_div_of_le (hL : BallAppending.CommutativeAlgebraH
   rw [eq_of_mem_spec_of_dominates hL.base hy'Rs hRsd]
   exact hRsT
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem boundaryIdeal_eq_and_center_mem_spec_cubeChart (hF : BallAppending.FamilyProperties k) (hQ : BallFamilies.CubeBlowupLiesOver k) (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι]
     (v : ι → B.K) (N : ι → ℕ) (hc : IsCube A B i v N) (s : IdealSheaf k A.K) (hs : A.F.IsAdmissibleIdeal A.space s) (z : B.Point)
     (hz : z ∈ B.F.tube B.space) (w : A.Point) (y : Subalgebra k A.K) (y' : Subalgebra k B.K) (p : A.K) (hzw : IsRestriction i z w)
@@ -186,6 +188,7 @@ theorem boundaryIdeal_eq_and_center_mem_spec_cubeChart (hF : BallAppending.Famil
       unfold cubeChartOfGenerator; rw [e2]
     exact this ▸ hspec
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem centersOnCubesAndBlowups_of_familyProperties (hL : BallAppending.CommutativeAlgebraHypotheses k) (hF : BallAppending.FamilyProperties k) (hC : BallAppending.OrderCalculus k) (hQ : BallFamilies.CubeBlowupLiesOver k) : CentersOnCubesAndBlowups k :=
   ⟨fun A B i ι _ v N hc s hs z hz w y y' p hzw hy hy' hp => boundaryIdeal_eq_and_center_mem_spec_cubeChart hF hQ A B i ι v N hc s hs z hz w y y' p hzw hy hy' hp,
    fun A s a b w y y' f g hs ha hb hw hy hy' hfa hgb hfg => center_mem_spec_adjoin_div_of_le hL hC A s a b w y y' f g hs ha hb hw hy hy' hfa hgb hfg⟩

@@ -22,6 +22,7 @@ def AdmitsRadicalCoordinates (N : IntermediateField k M') : Prop :=
     IsSeparatingTranscendenceBasisOver (B.map (codRestrictField ι N hN)) yN ∧ IsUniversalPolydiscFiber (B.map (codRestrictField ι N hN)) yN (η.comp N.val) ΨN ∧ IsRadicialFreeSubst p c ∧
     (∀ h, ΨN (codRestrictField ι N hN h) = subst c (Ψ h)) ∧ SpansBounded c ΨN
 
+omit [IsUltrametricDist P] in
 theorem admitsRadicalCoordinates_fieldRange {y : Fin m → M} (hy : IsSeparatingTranscendenceBasisOver B y) (hf : IsUniversalPolydiscFiber B y (η.comp ι) Ψ) :
     AdmitsRadicalCoordinates p ι B η Ψ ι.fieldRange := by
   let e : M ≃ₐ[k] ι.fieldRange := AlgEquiv.ofInjectiveField ι
@@ -94,13 +95,14 @@ variable {k : Type u} [Field k] {M M' P : Type u} [Field M] [Field M'] [Algebra 
   [NormedField P] [IsUltrametricDist P] [Algebra k P] (p : ℕ) [hp : Fact p.Prime] [CharP M' p]
   (ι : M →ₐ[k] M') {m : ℕ} (B : IntermediateField k M) (η : M' →ₐ[k] P) (Ψ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P)
 
+omit [CharP M' p] in
 theorem finiteDimensional_of_pow_mem_fieldRange [Algebra.EssFiniteType k M'] {a : ℕ} (hpow : ∀ g : M', g ^ p ^ a ∈ ι.fieldRange)
     (N : IntermediateField k M') (hN : ι.fieldRange ≤ N) : FiniteDimensional N M' := by
   obtain ⟨s, hs⟩ := IntermediateField.fg_top k M'
   have hint : ∀ x ∈ (s : Set M'), IsIntegral N x := fun x _ =>
     ⟨Polynomial.X ^ (p ^ a) - Polynomial.C ⟨x ^ p ^ a, hN (hpow x)⟩,
       Polynomial.monic_X_pow_sub_C _ (pow_ne_zero _ hp.out.ne_zero), by simp⟩
-  haveI := finiteDimensional_adjoin hint
+  have := finiteDimensional_adjoin hint
   have htop : adjoin N (s : Set M') = ⊤ := by
     rw [eq_top_iff]; intro x _
     have hx : x ∈ adjoin k (s : Set M') := by rw [hs]; trivial
@@ -122,7 +124,7 @@ theorem admitsRadicalCoordinates_top [Algebra.EssFiniteType k M'] (hR : FiberSys
   by_cases htop : N = ⊤
   · rw [← htop]; exact hN
   obtain ⟨N', hlt, hN'⟩ := exists_gt_admitsRadicalCoordinates p ι B η Ψ hR hBig hy' hpow N hN htop
-  haveI := finiteDimensional_of_pow_mem_fieldRange p ι hpow N hN.1
+  have := finiteDimensional_of_pow_mem_fieldRange p ι hpow N hN.1
   exact ih _ (hn ▸ finrank_lt_of_gt hlt) N' hN' rfl
 end
 end Desingularization.SemistableReduction.ArtinSchreierDiscs.RadicalCoordinates

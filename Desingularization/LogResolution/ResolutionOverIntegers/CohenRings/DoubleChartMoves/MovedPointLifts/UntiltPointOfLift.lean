@@ -26,7 +26,7 @@ set_option synthInstance.maxHeartbeats 400000 in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.existsUntiltPointOfLift (k : Type u) [CommRing k] [IsLocalRing k] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.ExistsUntiltPointOfLift k := by
   intro K _ _ p _ O _ _ _ Vp κ _ _ red e m s t φ _ π U c hsc j τ hL hD
   have hC : UntiltFieldIsValued Vp := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued Vp
-  haveI : IsDomain (UntiltRing Vp (j (c.C.definingEquation p))) := (hC _ hD).2.1
+  have : IsDomain (UntiltRing Vp (j (c.C.definingEquation p))) := (hC _ hD).2.1
   exact ⟨_, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.LiftSpecialization.liftPoint_isChartLift Vp c j hC hL hD t hsc⟩
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition

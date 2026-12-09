@@ -4,7 +4,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -74,7 +74,7 @@ theorem SpannedModMaximal.pMonomial_mul_pow {R : Subalgebra k Ω} {n : ℕ} {W :
   classical
   refine ⟨Pi.single I g, fun J => ?_, ?_⟩
   · rw [Pi.single_apply]; split_ifs; exacts [hg, zero_mem _]
-  · rw [Finset.sum_eq_single I (fun J _ hJ => by simp [Pi.single_apply, hJ, hq.out.ne_zero]) (by simp)]
+  · rw [Finset.sum_eq_single I (fun J _ hJ => by simp [hJ, hq.out.ne_zero]) (by simp)]
     simp
 
 omit hq [CharP Ω (ringExpChar Ω)] in
@@ -129,7 +129,7 @@ theorem exists_chart_extension_of_isGaussTuple (hw : ∀ c : k, c ≠ 0 → w (a
       · rw [MvPolynomial.aeval_C]; rfl
       · rintro a (⟨i, rfl⟩ | ha)
         · refine ⟨hzR i, z i, ⟨MvPolynomial.X i, fun d => ?_, by simp⟩, by rw [sub_self]; exact MemIdealSpan.zero⟩
-          rw [MvPolynomial.coeff_X']; split_ifs; exacts [one_mem _, zero_mem _]
+          rw [MvPolynomial.coeff_X]; split_ifs; exacts [one_mem _, zero_mem _]
         · exact ⟨hTR a (Or.inr ha), 0, zero_mem _, by rw [sub_zero]; exact hsI a ha⟩
     obtain ⟨-, _, ⟨P, hP, rfl⟩, h⟩ := this hg
     exact ⟨P, hP, h⟩
@@ -195,7 +195,7 @@ theorem exists_chart_extension_of_isGaussTuple (hw : ∀ c : k, c ≠ 0 → w (a
       rw [hH, ← Finset.mul_prod_erase _ _ (Finset.mem_univ I), e I, ← mul_assoc, div_mul_cancel₀ _ h0]
       exact mul_mem (hn I) (prod_mem fun J _ => hh J)
     choose P hP hd using fun I => hcong _ (hgB I)
-    haveI : CharP l (ringExpChar Ω) := (RingHom.charP_iff_charP l.val.toRingHom (ringExpChar Ω)).2 inferInstance
+    have : CharP l (ringExpChar Ω) := (RingHom.charP_iff_charP l.val.toRingHom (ringExpChar Ω)).2 inferInstance
     let b : (Fin C.s → Fin (ringExpChar Ω)) → l := fun I =>
       ⟨pMonomial (ringExpChar Ω) C.W I, C.mem_of_mem_centerRing (prod_mem fun j _ => pow_mem (C.W_mem j) _)⟩
     let Q : MvPolynomial (Fin N) l := ∑ t : (Fin C.s → Fin (ringExpChar Ω)) × (Fin N → Fin (ringExpChar Ω)),
@@ -252,4 +252,4 @@ theorem exists_chart_extension_of_isGaussTuple (hw : ∀ c : k, c ≠ 0 → w (a
   · rintro κ ⟨B₁, hB₁, h⟩
     exact haff κ B₁ hB₁ (SetLike.coe_injective (h.trans (coe_centerSubalgebra (w := w) B₁).symm))
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

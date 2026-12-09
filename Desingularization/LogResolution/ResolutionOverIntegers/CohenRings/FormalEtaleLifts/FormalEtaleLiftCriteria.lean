@@ -11,7 +11,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
 theorem formalEtaleLiftUnique (p : ℕ) : FormalEtaleLiftUnique.{u} p := by
   intro S _ d t hS D _ dd I hT f g ht hI
   obtain ⟨-, hc, ⟨N, hN⟩, hIdd, -⟩ := hT
-  haveI : IsHausdorff dd D := hc.toIsHausdorff
+  have : IsHausdorff dd D := hc.toIsHausdorff
   apply NilpotentLifting.injective_toReductionWithLiftedGenerators (NilpotentLifting.isPBasisSpanningModPrime_of_isPBasis hS.2.2) dd hN I hIdd
   exact Subtype.ext (Prod.ext (RingHom.ext fun s => Ideal.Quotient.eq.mpr (hI s)) (funext ht))
 

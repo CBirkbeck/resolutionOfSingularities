@@ -29,10 +29,11 @@ structure IsQuotientBasis : Prop where
 
 variable {w bas}
 
+omit [IsUltrametricDist P] in
 lemma isCoordinates_coordinates (h : IsQuotientBasis w bas) {f : PolydiscSeries j P} (hf : HasBoundedCoeffs f) : IsCoordinates w bas f (coordinates w bas f) := by
   have e := h.hdec f hf
   unfold coordinates
-  rw [dif_pos e]
+  rw [dite_eq_left e]
   exact Classical.choose_spec e
 
 end

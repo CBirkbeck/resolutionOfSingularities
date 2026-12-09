@@ -73,7 +73,7 @@ theorem exists_away_exists_ge_nonUnitsIn {k : Type u} [CommRing k] [IsNoetherian
     ∃ c : A₀, c ∉ P ∧ ∀ E ∈ 𝓔, ∀ R' ∈ spec (away A₀ c), (∀ x ∈ E, (x : K) ∈ nonUnitsIn R') →
       ∃ η ∈ spec (away A₀ c), R' ≤ η ∧ localizationAt A₀ P ≤ η ∧ ∀ x ∈ E, (x : K) ∈ nonUnitsIn η := by
   classical
-  haveI : IsNoetherianRing A₀ := ((chartAxioms_of_isNoetherianRing k).chart hA₀).1
+  have : IsNoetherianRing A₀ := ((chartAxioms_of_isNoetherianRing k).chart hA₀).1
   have hfin : ∀ E : Set A₀, (Ideal.span E).minimalPrimes.Finite := fun E =>
     Ideal.finite_minimalPrimes_of_isNoetherianRing A₀ _
   obtain ⟨c, hcP, hc⟩ := exists_notMem_forall_mem_of_not_le hP (𝓔.biUnion (fun E => (hfin E).toFinset))
@@ -82,7 +82,7 @@ theorem exists_away_exists_ge_nonUnitsIn {k : Type u} [CommRing k] [IsNoetherian
   have hspec := ((chartAxioms_of_isNoetherianRing k).away_chart hA₀ c.2 hc0).2
   rw [hspec] at hR'
   obtain ⟨⟨P', hP', rfl⟩, hcu⟩ := hR'
-  haveI := hP'
+  have := hP'
   have hcP' : c ∉ P' := (isUnitIn_localizationAt_iff hP' c).1 hcu
   have hJ : Ideal.span E ≤ P' := Ideal.span_le.2 (fun x hx => by
     by_contra hxP; exact (hER' x hx).2 ((isUnitIn_localizationAt_iff hP' x).2 hxP))

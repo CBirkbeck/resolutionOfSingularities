@@ -5,6 +5,7 @@ universe u
 
 variable {Λ Kh : Type u} [CommRing Λ] [Field Kh] [Algebra Λ Kh] [FaithfulSMul Λ Kh]
 
+omit [FaithfulSMul Λ Kh] in
 theorem isIntegral_of_le {B C : Subalgebra Λ Kh} (h : B ≤ C) {x : Kh} (hx : IsIntegral B x) : IsIntegral C x := by
   obtain ⟨P, hP, hPx⟩ := hx
   refine ⟨P.map (Subalgebra.inclusion h).toRingHom, hP.map _, ?_⟩
@@ -30,8 +31,10 @@ theorem isNormalAffineChart_of_spec_subset (hB : ChartAxioms Λ) (hVar : Variety
     have hCR : C ≤ R := ((hB.spec_iff (A := C) (R := R)).mp hR).2.1
     exact (hB.pt (hpt R hR)).2.1 x (isIntegral_of_le hCR hx)
 
+omit [FaithfulSMul Λ Kh] in
 theorem inv_self_mem_away (B : Subalgebra Λ Kh) (D : Kh) : D⁻¹ ∈ away B D := Algebra.subset_adjoin (Or.inr rfl)
 
+omit [FaithfulSMul Λ Kh] in
 theorem le_away (B : Subalgebra Λ Kh) (D : Kh) : B ≤ away B D := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem spec_away_subset (hB : ChartAxioms Λ) {B : Subalgebra Λ Kh} {f : Kh} (hf : f ∈ B) (hf0 : f ≠ 0) :
@@ -51,6 +54,7 @@ theorem spec_away_subset (hB : ChartAxioms Λ) {B : Subalgebra Λ Kh} {f : Kh} (
     have hf0'' : f ^ l ≠ 0 := pow_ne_zero _ hf0
     field_simp
 
+omit [FaithfulSMul Λ Kh] in
 theorem away_mul (B : Subalgebra Λ Kh) {x y : Kh} (hx : x ∈ B) (hy : y ∈ B) (hx0 : x ≠ 0) (hy0 : y ≠ 0) :
     away B (x * y) = away (away B x) y := by
   apply le_antisymm
@@ -71,6 +75,7 @@ theorem away_mul (B : Subalgebra Λ Kh) {x y : Kh} (hx : x ∈ B) (hy : y ∈ B)
     · have : y⁻¹ = x * (x * y)⁻¹ := by field_simp
       rw [this]; exact Subalgebra.mul_mem _ (le_away _ _ hx) (inv_self_mem_away _ _)
 
+omit [FaithfulSMul Λ Kh] in
 theorem fg_adjoin_union {S : Subalgebra Λ Kh} (hS : S.FG) {F : Set Kh} (hF : F.Finite) :
     (Algebra.adjoin Λ ((S : Set Kh) ∪ F)).FG := by
   classical
@@ -89,6 +94,7 @@ theorem fg_adjoin_union {S : Subalgebra Λ Kh} (hS : S.FG) {F : Set Kh} (hF : F.
       exact this hu
     · exact Algebra.subset_adjoin (by simp [hu])
 
+omit [FaithfulSMul Λ Kh] in
 theorem fg_away {B : Subalgebra Λ Kh} (hB : B.FG) (D : Kh) : (away B D).FG :=
   fg_adjoin_union hB (Set.finite_singleton _)
 

@@ -51,6 +51,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem carrierOfBall_of_carrierOfBirationalCharts (hA : CoeffSpanProperties k) (h2 : CarrierOfBirationalCharts k) : CarrierOfBall k := by
   intro K _ _ ι P A₀ A hPA p x v hChart hA0A hTA hKeep hT hv hadj hSex hx hFU hFT
   obtain ⟨S, hPS, hS⟩ := hSex

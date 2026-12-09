@@ -8,7 +8,7 @@ namespace Desingularization.SemistableReduction.Charts
 open Desingularization.SemistableReduction.LocalMonomialization Desingularization.SemistableReduction.Charts.MonomialLocalization
 
 theorem localUniformizationToRestrict_of_chartIsRegularLocalRing {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hC : ChartIsRegularLocalRing k Ω w) : LocalUniformizationToRestrict k Ω w := by
   classical
   intro K hK hE A' hfg hfr hle Ψ' h0

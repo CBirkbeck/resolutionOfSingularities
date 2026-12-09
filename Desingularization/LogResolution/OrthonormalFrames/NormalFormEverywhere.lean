@@ -41,7 +41,7 @@ lemma hasNormDetectingFibers_at_full_level {ι : K →ₐ[k] P} {t : Fin n → K
   simp [MvPowerSeries.algebraMap_apply]
 
 lemma fiberCloseToConstant_at_full_level {ι : K →ₐ[k] P} {t : Fin n → K} (S : TangentModelData p ι t n) (s e' : ℕ) : HasFiberCloseToConstant k p S s e' :=
-  ⟨0, one_pos, fun b hb _ hj => absurd hb (not_lt.2 hj)⟩
+  ⟨0, one_pos, fun _ hb _ hj => absurd hb (not_lt.2 hj)⟩
 end
 
 section
@@ -120,16 +120,16 @@ variable {K : Type u} [Field K]
 lemma seqOfFin_finAppend_of_lt {m m' : ℕ} (x : Fin m → K) (y : Fin m' → K) (i : ℕ) (hi : i < m) :
     seqOfFin (Fin.append x y) i = x ⟨i, hi⟩ := by
   unfold seqOfFin
-  rw [dif_pos (by omega)]
+  rw [dite_eq_left (by omega)]
   exact Fin.append_left x y ⟨i, hi⟩
 
 lemma seqOfFin_finAppend_add {m m' : ℕ} (x : Fin m → K) (y : Fin m' → K) (i : ℕ) :
     seqOfFin (Fin.append x y) (m + i) = seqOfFin y i := by
   unfold seqOfFin
   by_cases hi : i < m'
-  · rw [dif_pos (by omega), dif_pos hi]
+  · rw [dite_eq_left (by omega), dite_eq_left hi]
     exact Fin.append_right x y ⟨i, hi⟩
-  · rw [dif_neg (by omega), dif_neg hi]
+  · rw [dite_eq_right (by omega), dite_eq_right hi]
 end
 
 section
@@ -170,14 +170,14 @@ theorem existsInitialState_of_existsVirtualCoordinatesPolydisc [Fact p.Prime] [C
       if (i : ℕ) < a then seqOfFin tt i else seqOfFin tt (a + b + c + ((i : ℕ) - a)) := by
     intro i
     refine Fin.addCases (fun i => ?_) (fun i => ?_) i
-    · simp only [G', Fin.append_left, Fin.val_castAdd, i.2, if_true, tt, seqOfFin_finAppend_of_lt _ _ _ i.2]
+    · simp only [G', Fin.append_left, Fin.val_castAdd, i.2, ite_true, tt, seqOfFin_finAppend_of_lt _ _ _ i.2]
     · have h0 : ¬ ((Fin.natAdd a i : ℕ) < a) := by simp
-      rw [if_neg h0]
+      rw [ite_eq_right h0]
       have h1 : a + b + c + ((Fin.natAdd a i : ℕ) - a) = a + (b + (c + (i : ℕ))) := by simp; omega
       simp only [G', Fin.append_right, h1, tt, seqOfFin_finAppend_add, seqOfFin_finAppend_of_lt _ _ _ i.2]
   have hM : 0 < M := by
-    haveI : CharP K p := Desingularization.LogResolution.FrameConstructions.PFiniteValuedField.charP_of_charP (k := k)
-    haveI : CharP G.kap p := (RingHom.charP_iff_charP (algebraMap G.kap K) p).2 inferInstance
+    have : CharP K p := Desingularization.LogResolution.FrameConstructions.PFiniteValuedField.charP_of_charP (k := k)
+    have : CharP G.kap p := (RingHom.charP_iff_charP (algebraMap G.kap K) p).2 inferInstance
     have hK : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p K (a + d + b + c + M) := by
       have h : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p K (a + (b + (c + (d + M)))) := ⟨tt, hsep⟩
       rwa [show a + (b + (c + (d + M))) = a + d + b + c + M by omega] at h
@@ -189,7 +189,7 @@ theorem existsInitialState_of_existsVirtualCoordinatesPolydisc [Fact p.Prime] [C
         ((finSumFinEquiv.symm.trans (Equiv.sumCongr finSumFinEquiv.symm (Equiv.refl _))) j) := by
       have hv : ∀ j : Fin (a + b + c), tt (Fin.castLE hsn j) = seqOfFin tt (j : ℕ) := fun j => by
         unfold seqOfFin
-        rw [dif_pos (lt_of_lt_of_le j.2 hsn)]
+        rw [dite_eq_left (lt_of_lt_of_le j.2 hsn)]
         rfl
       intro j
       rw [hv]

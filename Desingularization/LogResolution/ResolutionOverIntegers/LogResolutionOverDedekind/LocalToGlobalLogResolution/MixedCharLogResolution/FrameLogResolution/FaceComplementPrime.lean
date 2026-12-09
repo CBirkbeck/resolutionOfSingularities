@@ -11,7 +11,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
   {R : Subalgebra k K} {π : IdealSheaf k K} {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ}
 
-omit [IsNoetherianRing k] in
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_unitMonomial_eq_mul_monomial (C : LogCoordinates R (π R)) (t : Fin C.r → Fin r → ℤ) (φs : Fin C.r → ((Fin r → ℤ) →+ ℤ))
     (hCt : ∀ i, IsUnitIn R ((C.e i : K) / unitMonomial e (t i))) (hδ : ∀ i j, φs i (t j) = if i = j then 1 else 0)
     (hφsU : ∀ i, ∀ q ∈ Q, IsUnitIn R (unitMonomial e q) → φs i q = 0)
@@ -79,7 +79,7 @@ theorem isPrime_span_faceComplementMonomials (hpt : IsChartPoint R) (C : LogCoor
       rintro y ⟨j, hj, rfl⟩
       rw [Set.mem_singleton_iff] at hj; subst hj
       have hti : unitMonomial e (t j) ∈ faceComplementMonomials Q e (φs j) := ⟨t j, ht j, fun h => by
-        have h2 := h.2; rw [hδ j j, if_pos rfl] at h2; exact one_ne_zero h2, rfl⟩
+        have h2 := h.2; rw [hδ j j, ite_eq_left rfl] at h2; exact one_ne_zero h2, rfl⟩
       have hxe : (⟨C.boundaryEquation j, hx j⟩ : R) =
           ⟨(C.e j : K) / unitMonomial e (t j), (hCt j).1⟩ * ⟨unitMonomial e (t j), hQR _ (ht j)⟩ := by
         apply Subtype.ext

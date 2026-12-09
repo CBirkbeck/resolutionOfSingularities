@@ -18,6 +18,7 @@ theorem laurentMonomial_sub {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) 
 variable {π : IdealSheaf k K} {A : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)}
   {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_laurentMonomial_of_neg_mem (h : IsToricLogChart T π A e Q y W a₀) {R : Subalgebra k K} (hR : R ∈ spec A) {a : Fin r → ℤ}
     (ha : a ∈ Q) (hna : -a ∈ Q) : IsUnitIn R (laurentMonomial e a) :=
   ⟨le_of_mem_spec hR (laurentMonomial_mem_of_isToricLogChart h ha), Desingularization.LogResolution.BirationalAlgebra.LogCharts.MonomialRadicals.laurentMonomial_ne_zero e a, by
@@ -53,6 +54,7 @@ section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {X : PointSpace k K} {π₀ : IdealSheaf k K} {T : EtaleChartStructure k}
   {V : PointSpace k K} {η : Subalgebra k K}
 
+omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_nonUnitsIn_of_ne_zero {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) {a : Fin C.r → ℤ} (ha : a ∈ C.Q)
     (h0 : a ≠ 0) : laurentMonomial C.e a ∈ nonUnitsIn R := by
   rw [C.maxl]; exact Submodule.subset_span (Or.inl ⟨a, ha, h0, rfl⟩)

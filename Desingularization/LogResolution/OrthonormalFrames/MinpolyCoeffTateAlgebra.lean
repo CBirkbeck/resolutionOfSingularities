@@ -51,6 +51,7 @@ lemma restrictTaylorCompletion_mem_closure_adjoinVariables (wK : Fin m → T.KK)
   rw [dist_eq_norm] at hd
   exact hd
 
+omit hR in
 lemma mem_ambientField_of_mem_closure_adjoinVariables (wK : Fin m → T.KK) (Kc : Subfield P)
     (hKc : (Kc : Set P) = closure (adjoinVariables T.K' (fun i => (wK i : P)) : Set P)) {x : P} (hx : x ∈ Kc) :
     x ∈ T.KK := by
@@ -67,7 +68,7 @@ lemma isAlgebraic_restrictTaylorCompletion (wK : Fin m → T.KK) (Kc : Subfield 
   have hyN : ((y ^ N : T.KK) : P) ∈ T.toUltrametricSetting.adjoinRangeClosure := by
     push_cast; exact (adjoinRangeClosureSubring T.toUltrametricSetting).pow_mem hy N
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 (hspan _ hyN)
-  have hcK : ∀ i, ((c i : Kc) : P) ∈ T.KK := fun i => mem_ambientField_of_mem_closure_adjoinVariables hR wK Kc hKc (c i).2
+  have hcK : ∀ i, ((c i : Kc) : P) ∈ T.KK := fun i => mem_ambientField_of_mem_closure_adjoinVariables wK Kc hKc (c i).2
   have hyN' : y ^ N = ∑ i, (⟨(c i : P), hcK i⟩ : T.KK) * e i := by
     apply Subtype.ext
     rw [← hc]
@@ -89,7 +90,7 @@ variable {T : SettingWithHull p η n n' j m} (hR : RestrictTaylorProperties T)
 include hR
 
 set_option maxHeartbeats 800000 in
-theorem minpoly_coeff_memTateAlgebra_of_norm_le_one [hp : Fact p.Prime] [CharP k p] (hMT : MinpolyCoeffMemTate.{u}) (hMinpolyMemTateOfMaximal : MinpolyCoeffMemTateDescent.{u} p)
+theorem minpoly_coeff_memTateAlgebra_of_norm_le_one [Fact p.Prime] [CharP k p] (hMT : MinpolyCoeffMemTate.{u}) (hMinpolyMemTateOfMaximal : MinpolyCoeffMemTateDescent.{u} p)
     (wK : Fin m → T.KK) (hw1 : ∀ i, ‖(wK i : P)‖ ≤ 1) (hwA : ∀ i, (wK i : P) ∈ T.toUltrametricSetting.adjoinRangeClosure)
     (wb : Fin m → MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P))
     (hwr : ∀ i, (wb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restrictTaylor (wK i)))
@@ -100,9 +101,9 @@ theorem minpoly_coeff_memTateAlgebra_of_norm_le_one [hp : Fact p.Prime] [CharP k
     (hspan : ∀ y ∈ T.toUltrametricSetting.adjoinRangeClosure, y ∈ Submodule.span Kc (Set.range fun i => (e i : P))) :
     ∀ y ∈ T.toUltrametricSetting.adjoinRangeClosure, ‖y‖ ≤ 1 → ∀ i, MemTateAlgebra T.K' (fun i => (wK i : P)) 1 ((minpoly Kc y).coeff i : Kc) := by
   classical
-  haveI : CharP P p := charP_of_charP_baseField (k := k)
-  haveI : IsAlgClosed P := T.big.ac
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
+  have : CharP P p := charP_of_charP_baseField (k := k)
+  have : IsAlgClosed P := T.big.ac
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
   set f : Fin m → Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P := fun i => restrictTaylorBounded hR (wK i) with hfdef
   have hf : ∀ i, Desingularization.NilpotentDerivations.Reduction.HasIntegralCoeffs (f i : MvPowerSeries (Fin m) P) := fun i => hasIntegralCoeffs_restrictTaylor hR (hw1 i)
   have hfr : ∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (f i : MvPowerSeries (Fin m) P) := fun i => hR.restr (wK i) (hwA i)
@@ -199,6 +200,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {m : ℕ}
 
+omit [CompleteSpace P] in
 lemma memTateAlgebra_mul_of_mem {K' : Subfield P} {w : Fin m → P} {ρ : ℝ} {x : P} (hx : MemTateAlgebra K' w ρ x) {a : P}
     (ha : a ∈ K') : MemTateAlgebra K' w (‖a‖ * ρ) (a * x) := by
   obtain ⟨c, hr, hc, rfl⟩ := hx
@@ -210,6 +212,7 @@ lemma memTateAlgebra_mul_of_mem {K' : Subfield P} {w : Fin m → P} {ρ : ℝ} {
     refine tsum_congr fun I => ?_
     rw [MvPowerSeries.coeff_smul, mul_assoc]
 
+omit [CompleteSpace P] in
 lemma exists_radius_memTateAlgebra_minpoly_coeff (K' : Subfield P) (hK' : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ K', ‖x‖ = r) (w : Fin m → P)
     (Kc : Subfield P) (hKK : K' ≤ Kc) (A : Subring P) (hKA : ∀ c ∈ K', c ∈ A)
     (hunit : ∀ y ∈ A, ‖y‖ ≤ 1 → ∀ i, MemTateAlgebra K' w 1 ((minpoly Kc y).coeff i : Kc)) :

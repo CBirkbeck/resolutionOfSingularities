@@ -12,7 +12,7 @@ theorem isometricEvaluationExists_of_weightedBoundProperties (hG : WeightedBound
   have := hEss
   obtain ⟨ι0, hι0⟩ := hEmb (BoundedFractionField η (Fin N)) (trdeg_boundedFractionField_finite hR) (gaussValuationFractionField hG hR) (fun c hc => gaussValuationFractionField_algebraMap_base_eq_one hG hR c hc)
   have hnE : ∀ x : boundedAlgebraicSeriesAlgebra η (Fin N), ‖ι0 (algebraMap _ (BoundedFractionField η (Fin N)) x)‖ = gaussNorm η x.1 := fun x => by
-    rw [← gaussValuationFractionField_algebraMap hG hR x, ← hι0, coe_nnnorm]
+    rw [← gaussValuationFractionField_algebraMap hG hR x, ← hι0, coe_nnNorm]
   let φ1 : MvPolynomial (Fin N) K →ₐ[k] Ω := ι0.comp (polynomialToFractionField hR)
   have n1 : ∀ p, ‖φ1 p‖ = gaussNorm η (p : MvPowerSeries (Fin N) K) := fun p => hnE (polynomialToBounded hR p)
   have n2 : ∀ p, ‖evalAt P a p‖ = gaussNorm η (p : MvPowerSeries (Fin N) K) :=

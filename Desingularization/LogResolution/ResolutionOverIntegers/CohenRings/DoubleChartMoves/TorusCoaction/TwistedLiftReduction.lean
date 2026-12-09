@@ -32,6 +32,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.TwistedMoveLift.reductionEq_of_mem_span {n : ℕ} {S : Type u} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) {j j' : S →+* WittVector p O} {ϖ₁ ϖ₂ : O}
     (h : ϖ₁ ∈ Ideal.span {ϖ₂}) (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.ReductionEq C j j' ϖ₁) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.ReductionEq C j j' ϖ₂ := by
   obtain ⟨y, rfl⟩ := Ideal.mem_span_singleton'.1 h

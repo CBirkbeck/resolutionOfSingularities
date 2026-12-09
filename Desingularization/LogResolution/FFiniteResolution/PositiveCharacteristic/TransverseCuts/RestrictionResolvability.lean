@@ -23,7 +23,7 @@ theorem restrictionIsResolvableOfCoherent_of_properties {k : Type u} [Field k] [
   obtain ⟨-, htr0⟩ := hL A.K A.K A.j A.F A.F.G ⊤ (Subalgebra.val ⊤) (hV.top A.F.var)
     (fun x => ⟨⟨x, Algebra.mem_top⟩, rfl⟩) (fun l x hx => ⟨⟨x, Algebra.mem_top⟩, hx, rfl⟩)
   have hfin : Algebra.trdeg k A.K < Cardinal.aleph0 := by
-    haveI := Desingularization.LogResolution.FFiniteRings.PDegree.essFiniteType_of_fg_of_isFractionSubalgebra hO.1 hO.2.1
+    have := Desingularization.LogResolution.FFiniteRings.PDegree.essFiniteType_of_fg_of_isFractionSubalgebra hO.1 hO.2.1
     exact trdeg_lt_aleph0 k A.K
   obtain ⟨N, hdim⟩ := Cardinal.lt_aleph0.1 hfin
   have hE : A.F.G.effectiveDimension < Cardinal.aleph0 := by

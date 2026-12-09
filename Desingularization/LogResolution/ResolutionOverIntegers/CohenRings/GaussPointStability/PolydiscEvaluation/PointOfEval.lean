@@ -12,10 +12,12 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] [IsScalarTower k K K'] [Fact (Nat.Prime p)] in
 theorem toExtensionField_mem_laurentSubalgebra {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (a : c.A) :
     toExtensionField (K' := K') c a ∈ laurentSubalgebra (k := k) c v := by
   unfold laurentSubalgebra; exact Algebra.subset_adjoin (Or.inl (Or.inl (Or.inl ⟨a, rfl⟩)))
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] [IsScalarTower k K K'] [Fact (Nat.Prime p)] in
 theorem var_mem_laurentSubalgebra {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (i : Fin l) :
     v i ∈ laurentSubalgebra (k := k) c v := by
   unfold laurentSubalgebra; exact Algebra.subset_adjoin (Or.inl (Or.inr ⟨i, rfl⟩))
@@ -23,6 +25,7 @@ theorem var_mem_laurentSubalgebra {π : IdealSheaf k K} {U : PointSpace k K} (c 
 variable {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K'} {m : ℕ} {t : Fin m → k}
   {P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem toExtensionField_mem_chartRing (S : PolydiscData V F₀ N X' P) (a : S.c.A) : toExtensionField (K' := K') S.c a ∈ S.chartRing :=
   le_normalization _ (Algebra.subset_adjoin (Or.inl ⟨_, a.2, rfl⟩))
 
@@ -36,15 +39,19 @@ variable (hadm : ∀ i, untiltFieldNorm V ξ (evalChartRing S hRL ξ e (algebraM
 
 noncomputable def pointOfEval : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t := pointOfRingHom ξ hξ (evalChartRing S hRL ξ e) t hadm hbdd
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem pointOfEval_support : (pointOfEval S hRL ξ hξ e hadm hbdd).R = localizationAt S.chartRing (RingHom.ker (evalChartRing S hRL ξ e)) := rfl
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem pointOfEval_eval_of_mem_laurentSubalgebra {x : K'} (hx : x ∈ (pointOfEval S hRL ξ hξ e hadm hbdd).R) (hx' : x ∈ laurentSubalgebra (k := k) S.c X'.v) :
     (pointOfEval S hRL ξ hξ e hadm hbdd).η ⟨x, hx⟩ = e ⟨x, hx'⟩ :=
   pointOfRingHom_eval_eq_of_extension ξ hξ _ t hadm hbdd hRL e (fun a => comp_inclusion_apply hRL e a) hx hx'
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem pointOfEval_support_mem_space (hfU : IsUnitIn (pointOfEval S hRL ξ hξ e hadm hbdd).R S.f) : (pointOfEval S hRL ξ hξ e hadm hbdd).R ∈ X'.F.X :=
   S.spec_le _ ⟨_, RingHom.ker_isPrime _, rfl⟩ hfU
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem one_mem_boundaryIdeal_pointOfEval_support (hfU : IsUnitIn (pointOfEval S hRL ξ hξ e hadm hbdd).R S.f)
     (hπ : e ⟨toExtensionField S.c (boundaryMonomial S.c), toExtensionField_mem_laurentSubalgebra S.c X'.v _⟩ ≠ 0) :
     (1 : K') ∈ X'.F.π (pointOfEval S hRL ξ hξ e hadm hbdd).R := by
@@ -69,6 +76,7 @@ theorem one_mem_boundaryIdeal_pointOfEval_support (hfU : IsUnitIn (pointOfEval S
   rw [inv_mul_cancel₀ hne] at h'
   exact h'
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem pointOfEval_eval_toExtensionField {q : PolydiscPoint p O S.c.n l} (he : IsEvalAt V S.c S.J S.vb X'.v q ξ e) (a : S.c.A) (s : S.c.S)
     (hs : Ideal.Quotient.mk _ s = S.c.fch.ι a) (h : toExtensionField (K' := K') S.c a ∈ (pointOfEval S hRL ξ hξ e hadm hbdd).R) :
     (pointOfEval S hRL ξ hξ e hadm hbdd).η ⟨toExtensionField S.c a, h⟩ =
@@ -76,6 +84,7 @@ theorem pointOfEval_eval_toExtensionField {q : PolydiscPoint p O S.c.n l} (he : 
   rw [pointOfEval_eval_of_mem_laurentSubalgebra S hRL ξ hξ e hadm hbdd h (toExtensionField_mem_laurentSubalgebra S.c X'.v a), he.1 a s hs]
   rfl
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isChartLift_pointOfEval (hCy : UntiltFieldIsValued V) {q : PolydiscPoint p O S.c.n l} (he : IsEvalAt V S.c S.J S.vb X'.v q ξ e)
     (hlψ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift V S.c.C (q.2.1.toRingHom.comp S.J) S.τ) :
     IsChartLift S.c (IsScalarTower.toAlgHom k K K') (pointOfEval S hRL ξ hξ e hadm hbdd) (q.2.1.toRingHom.comp S.J) S.τ := by
@@ -86,7 +95,7 @@ theorem isChartLift_pointOfEval (hCy : UntiltFieldIsValued V) {q : PolydiscPoint
   refine ⟨hRaQ (toExtensionField_mem_chartRing S ⟨a, ha⟩), ?_⟩
   show (pointOfEval S hRL ξ hξ e hadm hbdd).seminorm (toExtensionField S.c ⟨a, ha⟩) ≤ 1
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-  rw [dif_pos (hRaQ (toExtensionField_mem_chartRing S ⟨a, ha⟩)), pointOfEval_eval_toExtensionField S hRL ξ hξ e hadm hbdd he ⟨a, ha⟩ s hs]
+  rw [dite_eq_left (hRaQ (toExtensionField_mem_chartRing S ⟨a, ha⟩)), pointOfEval_eval_toExtensionField S hRL ξ hξ e hadm hbdd he ⟨a, ha⟩ s hs]
   exact_mod_cast (hle1 _).2 ⟨_, rfl⟩
 end
 

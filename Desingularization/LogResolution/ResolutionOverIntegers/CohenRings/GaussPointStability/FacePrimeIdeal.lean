@@ -9,6 +9,7 @@ variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ 
   {ee mt : ℕ} {sb : Fin ee → k} {t : Fin mt → k} {ph : k →+* k}
 variable {K : Type u} [Field K] [Algebra k K]
 
+omit [IsLocalRing k] [Fact (Nat.Prime p)] in
 theorem monomial_mem_of_mem_spec {A R : Subalgebra k K} {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α : Fin r → ℤ}
     (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.SubalgebraToricChart p A Q e α) (hR : R ∈ spec A) {q : Fin r → ℤ} (hq : q ∈ Q) : unitMonomial e q ∈ R :=
   le_of_mem_spec hR (T.emem q hq)

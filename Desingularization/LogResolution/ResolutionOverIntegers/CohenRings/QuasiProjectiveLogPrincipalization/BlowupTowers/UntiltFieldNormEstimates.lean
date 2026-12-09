@@ -58,6 +58,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [(ChartDistanceProperties.untiltNormIsValuation V ξ hξ).2.2.2.2.2.2.2.2.2.1 x hu] at h
   exact lt_irrefl _ h
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.CommonApproximation.prod_pow_eq_teichmuller_mul_prod_units {n : ℕ} (s : Finset (Fin n)) (e : Fin n → WittVector p O) (τ : Fin n → O)
     (w : Fin n → (WittVector p O)ˣ)
     (he : ∀ i ∈ s, e i = WittVector.teichmuller p (τ i) * w i) (k : Fin n → ℕ)
@@ -70,6 +71,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rw [he i hi, mul_pow, map_pow, Units.val_pow_eq_pow_val]
   · rw [hk i hi, pow_zero, pow_zero, pow_zero, map_one, Units.val_one, mul_one]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.CommonApproximation.isLaurentMonomialEq_teichmuller_mul_prod_units {n : ℕ} (s : Finset (Fin n)) (e : Fin n → WittVector p O) (τ : Fin n → O)
     (w : Fin n → (WittVector p O)ˣ)
     (he : ∀ i ∈ s, e i = WittVector.teichmuller p (τ i) * w i) (a : Fin n → ℤ)

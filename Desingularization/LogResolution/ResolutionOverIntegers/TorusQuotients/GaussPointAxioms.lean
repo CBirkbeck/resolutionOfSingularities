@@ -6,6 +6,7 @@ universe u
 section
 variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K'] in
 theorem isOpenSubspace_self {X : PointSpace k K'} (hX : IsNormalVariety X) : IsOpenSubspace X X := by
   refine ⟨fun _ h => h, fun R hR => ?_⟩
   obtain ⟨⟨s, -, -, hc, hXs⟩, -⟩ := hX
@@ -13,12 +14,14 @@ theorem isOpenSubspace_self {X : PointSpace k K'} (hX : IsNormalVariety X) : IsO
   obtain ⟨A, hA, hRA⟩ := Set.mem_iUnion₂.1 hR
   exact ⟨A, hc A hA, hRA, Set.subset_biUnion_of_mem (u := fun A => spec A) hA⟩
 
+omit [FaithfulSMul k K'] in
 theorem exists_dominates_of_isBlowupModel {j : ℕ} {F : EquivariantBoundaryVariety k K' j} {W : PointSpace k K'} (hW : F.IsBlowupModel W) {R : Subalgebra k K'}
     (hR : R ∈ W) : ∃ R₀ ∈ F.X, Dominates R R₀ := by
   obtain ⟨J, -, rfl⟩ := hW
   obtain ⟨R₀, hR₀, j, -, -, A, -, -, hd⟩ := hR
   exact ⟨R₀, hR₀, hd⟩
 
+omit [FaithfulSMul k K'] in
 theorem isCenteredAt_of_dominates {w : LocalSeminorm k K'} {R R' : Subalgebra k K'} (hc : w.IsCentredAt R') (hd : Dominates R' R) :
     w.IsCentredAt R := by
   refine ⟨hd.1.trans hc.1, fun f hf => ⟨(hc.2 f (hd.1 hf)).1, ?_⟩⟩

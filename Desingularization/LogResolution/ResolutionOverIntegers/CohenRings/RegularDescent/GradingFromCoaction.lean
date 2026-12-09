@@ -13,9 +13,11 @@ variable {B : Type*} [CommRing B] {G : Type*} [AddCommGroup G] [DecidableEq G]
 noncomputable def counit : AddMonoidAlgebra B G →+* B :=
   AddMonoidAlgebra.liftNCRingHom (RingHom.id B) (1 : Multiplicative G →* B) (fun _ _ => Commute.all _ _)
 
+omit [DecidableEq G] in
 @[simp] theorem counit_single (l : G) (b : B) : counit (single l b : AddMonoidAlgebra B G) = b := by
   simp [counit]
 
+omit [DecidableEq G] in
 theorem counit_eq_sum (f : AddMonoidAlgebra B G) : counit f = f.coeff.sum (fun _ b => b) := by
   conv_lhs => rw [← sum_coeff_single f]
   rw [Finsupp.sum, Finsupp.sum, map_sum]
@@ -33,11 +35,14 @@ def weightPiece (ρ : B →+* AddMonoidAlgebra B G) (l : G) : AddSubgroup B wher
     simp only [Set.mem_ofPred_eq] at *
     rw [map_neg, ha, single_neg]
 
+omit [DecidableEq G] in
 theorem mem_weightPiece_iff {ρ : B →+* AddMonoidAlgebra B G} {l : G} {b : B} : b ∈ weightPiece ρ l ↔ ρ b = single l b := Iff.rfl
 
+omit [DecidableEq G] in
 theorem one_mem_weightPiece (ρ : B →+* AddMonoidAlgebra B G) : (1 : B) ∈ weightPiece ρ 0 := by
   rw [mem_weightPiece_iff, map_one]; rfl
 
+omit [DecidableEq G] in
 theorem mul_mem_weightPiece (ρ : B →+* AddMonoidAlgebra B G) {l l' : G} {a b : B} (ha : a ∈ weightPiece ρ l)
     (hb : b ∈ weightPiece ρ l') : a * b ∈ weightPiece ρ (l + l') := by
   rw [mem_weightPiece_iff] at *
@@ -57,8 +62,9 @@ theorem coeff_mem_weightPiece (hco : IsCoassociative ρ) (b : B) (l : G) : (ρ b
   rw [hco b l k, coeff_single, Finsupp.single_apply]
   by_cases h : l = k
   · subst h; simp
-  · rw [if_neg h, if_neg (Ne.symm h)]
+  · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
 
+omit [DecidableEq G] in
 theorem sum_coeff_eq_of_isCounital (hε : IsCounital ρ) (b : B) : (ρ b).coeff.sum (fun _ c => c) = b := by
   rw [← counit_eq_sum, hε b]
 
@@ -93,6 +99,7 @@ theorem isInternal_weightPiece (hε : IsCounital ρ) (hco : IsCoassociative ρ) 
     conv_rhs => rw [← sum_coeff_eq_of_isCounital hε b]
     rfl
 
+@[instance_reducible]
 noncomputable def gradedRingOfCoaction (hε : IsCounital ρ) (hco : IsCoassociative ρ) : GradedRing (fun l => weightPiece ρ l) :=
   { (isInternal_weightPiece hε hco).chooseDecomposition with
     one_mem := one_mem_weightPiece ρ

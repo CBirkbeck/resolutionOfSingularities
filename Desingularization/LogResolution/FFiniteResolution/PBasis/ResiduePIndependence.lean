@@ -259,8 +259,8 @@ theorem apply_zero_not_mem_maximalIdeal_sq {R : Type u} [CommRing R] [IsLocalRin
   intro h
   set N := Ideal.span (Set.range (Fin.tail u)) with hN
   have hle : maximalIdeal R ≤ N := by
-    refine Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-      (maximalIdeal_le_jacobson ⊥) ?_
+    refine Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+      (((maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot) ?_
     rw [← hspan, Ideal.span_le]
     rintro _ ⟨i, rfl⟩
     cases i using Fin.cases with
@@ -389,10 +389,10 @@ theorem exists_sub_sum_pMonomial_sum_elim_mem_span_pow {p : ℕ} (d : ℕ) : ∀
             (if i = k then b' else b i) J ^ p =
             ∑ i ∈ Finset.range k, x ^ i * ∑ J, pMonomial p t J * b i J ^ p +
               x ^ k * ∑ J, pMonomial p t J * b' J ^ p := by
-          rw [Finset.sum_range_succ, if_pos rfl]
+          rw [Finset.sum_range_succ, ite_eq_left rfl]
           congr 1
           refine Finset.sum_congr rfl (fun i hi => ?_)
-          rw [if_neg (Finset.mem_range.mp hi).ne]
+          rw [ite_eq_right (Finset.mem_range.mp hi).ne]
         rw [hs]
         linear_combination hf + x ^ k * hr
     have hO : ∀ f : R, ∃ a : (Option (Fin d ⊕ κ) → Fin p) → R,
@@ -432,8 +432,10 @@ variable {p R}
 
 def toFrobeniusModule (x : R) : FrobeniusModule p R := x
 
+omit [ExpChar R p] in
 theorem toFrobeniusModule_add (x y : R) : (toFrobeniusModule (x + y) : FrobeniusModule p R) = toFrobeniusModule x + toFrobeniusModule y := rfl
 
+omit [ExpChar R p] in
 theorem toFrobeniusModule_sum {ι : Type*} (s : Finset ι) (f : ι → R) : (toFrobeniusModule (∑ i ∈ s, f i) : FrobeniusModule p R) = ∑ i ∈ s, toFrobeniusModule (f i) := by
   classical
   induction s using Finset.induction_on with
@@ -444,6 +446,7 @@ theorem smul_toFrobeniusModule (c x : R) : c • (toFrobeniusModule x : Frobeniu
   show frobenius R p c * x = c ^ p * x
   rw [frobenius_def]
 
+omit [CommRing R] [ExpChar R p] in
 theorem eq_of_toFrobeniusModule_eq {x y : R} (h : (toFrobeniusModule x : FrobeniusModule p R) = toFrobeniusModule y) : x = y := h
 
 end
@@ -495,7 +498,7 @@ theorem exists_eq_sum_pMonomial_of_sub_mem_span_pow {p : ℕ} [Fact p.Prime] {R 
     rw [show (∑ I, a I ^ p * pMonomial p t I) = ∑ I, pMonomial p t I * a I ^ p from
       Finset.sum_congr rfl (fun _ _ => mul_comm _ _)]
     ring
-  have hle := Submodule.le_of_le_smul_of_le_jacobson_bot (fg_top_frobeniusModule hF) (maximalIdeal_le_jacobson ⊥) htop
+  have hle := Submodule.le_of_le_smul_of_le_jacobson (fg_top_frobeniusModule hF) (((maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot) htop
   intro f
   have hf : (toFrobeniusModule f : FrobeniusModule p R) ∈ N := hle Submodule.mem_top
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun R).mp hf

@@ -43,30 +43,38 @@ noncomputable def constHom : Q →+* O :=
 noncomputable def carrierEmbedding : Q →+* H := ζ.comp (constHom hO)
 
 include hζ in
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_carrierEmbedding (a : Q) : ‖carrierEmbedding hO ζ a‖ = ‖a‖ := by
   rw [carrierEmbedding, RingHom.comp_apply, hζ]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C a
 
 include hζ in
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_boundedSeriesHom (f : MvPowerSeries (Fin m) Q) (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : ‖boundedSeriesHom hO ζ f hf‖ = Desingularization.NonarchimedeanAnalysis.supNorm f := hζ _
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma boundedSeriesHom_add {f g : MvPowerSeries (Fin m) Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     boundedSeriesHom hO ζ (f + g) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add hf hg) = boundedSeriesHom hO ζ f hf + boundedSeriesHom hO ζ g hg := by
   rw [boundedSeriesHom, boundedSeriesHom, boundedSeriesHom, ← map_add]; rfl
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma boundedSeriesHom_sub {f g : MvPowerSeries (Fin m) Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     boundedSeriesHom hO ζ (f - g) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg) = boundedSeriesHom hO ζ f hf - boundedSeriesHom hO ζ g hg := by
   rw [boundedSeriesHom, boundedSeriesHom, boundedSeriesHom, ← map_sub]; rfl
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma boundedSeriesHom_mul {f g : MvPowerSeries (Fin m) Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     boundedSeriesHom hO ζ (f * g) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul hf hg) = boundedSeriesHom hO ζ f hf * boundedSeriesHom hO ζ g hg := by
   rw [boundedSeriesHom, boundedSeriesHom, boundedSeriesHom, ← map_mul]; rfl
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma boundedSeriesHom_C (a : Q) : boundedSeriesHom hO ζ (MvPowerSeries.C a) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C a) = carrierEmbedding hO ζ a := rfl
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma boundedSeriesHom_congr {f g : MvPowerSeries (Fin m) Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (h : f = g) :
     boundedSeriesHom hO ζ f hf = boundedSeriesHom hO ζ g (h ▸ hf) := by subst h; rfl
 
 include hζ in
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma eq_of_boundedSeriesHom_eq {f g : MvPowerSeries (Fin m) Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g)
     (h : boundedSeriesHom hO ζ f hf = boundedSeriesHom hO ζ g hg) : f = g := by
   have h0 : boundedSeriesHom hO ζ (f - g) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg) = 0 := by rw [boundedSeriesHom_sub hO ζ hf hg, h, sub_self]
@@ -79,9 +87,11 @@ variable {τ : Fin m → MvPowerSeries (Fin m) Q} (hτ : ∀ l, CoeffNormLeOne (
 noncomputable def basisSeriesImage (l : Fin m) : H := boundedSeriesHom hO ζ (τ l) (FiberSystems.TranslationComposition.IsRestricted.hasBoundedCoeffs (hτR l))
 
 include hζ hτ in
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_basisSeriesImage_le_one (l : Fin m) : ‖basisSeriesImage hO ζ hτR l‖ ≤ 1 := by
   rw [basisSeriesImage, norm_boundedSeriesHom hO ζ hζ]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one (hτ l)
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma boundedSeriesHom_aeval (p : MvPolynomial (Fin m) Q) :
     boundedSeriesHom hO ζ (MvPolynomial.aeval τ p) (FiberSystems.TranslationComposition.IsRestricted.hasBoundedCoeffs (FiberSystems.TranslationComposition.isRestricted_aeval hτR p)) =
       MvPolynomial.eval₂ (carrierEmbedding hO ζ) (basisSeriesImage hO ζ hτR) p := by

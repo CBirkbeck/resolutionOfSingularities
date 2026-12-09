@@ -18,6 +18,7 @@ theorem norm_sum_lt_one {ι : Type*} (s : Finset ι) (f : ι → P) (h : ∀ i �
       (max_lt (h a (Finset.mem_insert_self a s))
         (ih fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
+omit [IsUltrametricDist P] in
 theorem det_mul_eq_sum_prod_mul_det {T α : Type*} [Fintype T] [DecidableEq T] [Fintype α] [DecidableEq α]
     (A : Matrix T α P) (B : Matrix α T P) :
     (A * B).det = ∑ r : T → α, (∏ τ, B (r τ) τ) * (Matrix.of fun σ τ => A σ (r τ)).det := by
@@ -74,8 +75,8 @@ theorem norm_coeff_le_norm_sum_of_one_le_norm_det {T : Type*} [Fintype T] [Decid
   let c' : T → P := fun τ => algebraMap E P (c τ)
   have hy : ∀ σ, e σ x = (M.mulVec c') σ := by
     intro σ
-    simp only [x, map_sum, map_smul, Matrix.mulVec, dotProduct, M, Matrix.of_apply, c',
-      Algebra.smul_def, mul_comm, AlgHom.commutes]
+    simp only [x, map_sum, Matrix.mulVec, dotProduct, M, Matrix.of_apply, c',
+      Algebra.smul_def, mul_comm]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_mul, AlgHom.commutes]; exact mul_comm _ _
   have hadj : M.adjugate.mulVec (M.mulVec c') = M.det • c' := by
@@ -103,6 +104,7 @@ theorem linearIndependent_of_one_le_norm_det {T : Type*} [Fintype T] [DecidableE
   rw [hc] at this
   simpa using this
 
+omit [IsUltrametricDist P] in
 theorem det_entrywise_pow_char {T : Type*} [Fintype T] [DecidableEq T] (p : ℕ) [Fact p.Prime] [CharP P p]
     (M : Matrix T T P) : (Matrix.of fun σ τ => M σ τ ^ p).det = M.det ^ p := by
   have := RingHom.map_det (frobenius P p) M

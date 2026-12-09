@@ -12,7 +12,7 @@ instance instPerfectFieldBot : PerfectField (⊥ : Subfield K) := by
   rcases CharP.char_is_prime_or_zero K q with hp | h0
   · have : Fact q.Prime := ⟨hp⟩
     let _ : Algebra (ZMod q) K := ZMod.algebra K q
-    have hb := Subfield.bot_eq_of_zMod_algebra (K := K) q
+    have hb := Subfield.bot_eq_of_zmod_algebra (K := K) q
     have : Finite ((algebraMap (ZMod q) K).fieldRange) :=
       (show ((algebraMap (ZMod q) K).fieldRange : Set K).Finite by
         rw [RingHom.coe_fieldRange]; exact Set.finite_range _).to_subtype

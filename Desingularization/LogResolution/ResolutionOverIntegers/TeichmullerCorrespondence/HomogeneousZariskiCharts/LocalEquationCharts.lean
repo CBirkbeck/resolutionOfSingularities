@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {j : ℕ}
 
+omit [FaithfulSMul Λ K] in
 theorem isHomogeneous_of_cover (G : TorusGrading Λ K j) (A₀ : Subalgebra Λ K)
     (hX : ∀ R ∈ spec A₀, ∃ A, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A ∧ G.IsHomogeneous A ∧ R ∈ spec A ∧ spec A ⊆ spec A₀) : G.IsHomogeneous A₀ := by
   intro x hx
@@ -98,7 +99,7 @@ theorem exists_away_isLocalEquationChart (hm0 : MonomialIdealIntersectColonPrime
         Set.Subset.antisymm (spanIn_subset_spanIn (h3 i hi))
           (spanIn_subset_spanIn (Set.singleton_subset_iff.2 (mem_spanIn_of_mem (hyg i hi).1.1)))
       refine ⟨fun hle => by rw [localizationAt_inter_nonUnitsIn_eq_spanIn hp' hPi hle, hspan], fun hnle => ?_⟩
-      obtain ⟨a, ha, hap⟩ := SetLike.not_le_iff_exists.1 hnle
+      obtain ⟨a, ha, hap⟩ := IsConcreteLE.not_le_iff_exists.1 hnle
       have hau := isUnitIn_localizationAt hap
       have hain : (a : K) ∈ spanIn (localizationAt A p') {y i} := hspan ▸ mem_spanIn_of_mem ⟨a, ha, rfl⟩
       obtain ⟨s, hs, hse⟩ := mem_spanIn_singleton_iff.1 hain

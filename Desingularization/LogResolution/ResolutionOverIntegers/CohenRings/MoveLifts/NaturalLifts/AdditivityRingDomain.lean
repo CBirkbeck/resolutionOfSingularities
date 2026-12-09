@@ -32,11 +32,12 @@ theorem coordinate_ne_zero [Nontrivial (universalRing τL.h τL.tau)] [IsDomain 
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.UniversalQuotientRing.mk_coord_ne_zero Ch i h1
 
 theorem boundaryMonomial_ne_zero [Nontrivial (universalRing τL.h τL.tau)] [IsDomain (modP p S)] : boundaryMonomial Ch τL ≠ 0 := by
-  haveI := isDomain_localizedRing Ch τL
+  have := isDomain_localizedRing Ch τL
   rw [boundaryMonomial, Finset.prod_ne_zero_iff]
   intro i _
   exact pow_ne_zero _ (coordinate_ne_zero Ch τL i)
 
+omit [Fact (Nat.Prime p)] in
 theorem isPrime_span_mk_coord (i : Fin n) (hi : IsDomain (S ⧸ Ideal.span {(p : S), Ch.coord i})) :
     (Ideal.span {Ideal.Quotient.mk (Ideal.span {(p : S)}) (Ch.coord i)}).IsPrime := by
   have e := DoubleQuot.quotQuotEquivQuotSup (Ideal.span {(p : S)}) (Ideal.span {Ch.coord i})
@@ -47,9 +48,9 @@ theorem isPrime_span_mk_coord (i : Fin n) (hi : IsDomain (S ⧸ Ideal.span {(p :
 
 theorem prime_or_isUnit_coordinate [Nontrivial (universalRing τL.h τL.tau)] [IsDomain (modP p S)] (i : Fin n)
     (hi : IsDomain (S ⧸ Ideal.span {(p : S), Ch.coord i})) : Prime (coordinate Ch τL i) ∨ IsUnit (coordinate Ch τL i) := by
-  haveI := isDomain_localizedRing Ch τL
+  have := isDomain_localizedRing Ch τL
   set J := Ideal.span {Ideal.Quotient.mk (Ideal.span {(p : S)}) (Ch.coord i)}
-  haveI hJ : J.IsPrime := isPrime_span_mk_coord Ch i hi
+  have hJ : J.IsPrime := isPrime_span_mk_coord Ch i hi
   have hJ' : (Ideal.map (MvPolynomial.C : modP p S →+* modPPolyRing p n r' nB S) J).IsPrime := by
     rw [← Ideal.Quotient.isDomain_iff_prime]
     have e := (MvPolynomial.quotientEquivQuotientMvPolynomial (σ := PolyVars n r' nB) J).symm

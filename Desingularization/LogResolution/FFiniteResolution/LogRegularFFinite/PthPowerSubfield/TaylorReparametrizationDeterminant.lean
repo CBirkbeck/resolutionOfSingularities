@@ -26,22 +26,22 @@ theorem derivation_eq_zero_of_det_ne_zero {r c d : ℕ} {e : Fin r → Kˣ} {y :
     intro s f x
     induction s using Finset.cons_induction with
     | empty => simp
-    | cons a s ha ih => rw [Finset.sum_cons, Finset.sum_cons, Derivation.add_apply, ih]
+    | cons a s ha ih => rw [Finset.sum_cons, Finset.sum_cons, add_apply, ih]
   have hD₂ : ∀ x, D₂ x = ∑ m, cv m * δ m x := fun x => by
     rw [hsum]; rfl
   have hE : D - D₂ = 0 := by
     refine hker _ (fun i => ?_) (fun i => ?_) (fun i => ?_)
-    · rw [Derivation.sub_apply, hD₂, Finset.sum_eq_single (Sum.inl i)]
-      · rw [linearCoeffDerivation_apply_inl hτ, if_pos rfl]; simp [cv, div_mul_cancel₀ _ (e i).ne_zero]
-      · intro m _ hm; rw [linearCoeffDerivation_apply_inl hτ, if_neg hm, mul_zero]
+    · rw [sub_apply, hD₂, Finset.sum_eq_single (Sum.inl i)]
+      · rw [linearCoeffDerivation_apply_inl hτ, ite_eq_left rfl]; simp [cv, div_mul_cancel₀ _ (e i).ne_zero]
+      · intro m _ hm; rw [linearCoeffDerivation_apply_inl hτ, ite_eq_right hm, mul_zero]
       · simp
-    · rw [Derivation.sub_apply, hD₂, Finset.sum_eq_single (Sum.inr (Sum.inl i))]
-      · rw [linearCoeffDerivation_apply_inr_inl hτ, if_pos rfl]; simp [cv]
-      · intro m _ hm; rw [linearCoeffDerivation_apply_inr_inl hτ, if_neg hm, mul_zero]
+    · rw [sub_apply, hD₂, Finset.sum_eq_single (Sum.inr (Sum.inl i))]
+      · rw [linearCoeffDerivation_apply_inr_inl hτ, ite_eq_left rfl]; simp [cv]
+      · intro m _ hm; rw [linearCoeffDerivation_apply_inr_inl hτ, ite_eq_right hm, mul_zero]
       · simp
-    · rw [Derivation.sub_apply, hD₂, Finset.sum_eq_single (Sum.inr (Sum.inr i))]
-      · rw [linearCoeffDerivation_apply_inr_inr hτ, if_pos rfl]; simp [cv]
-      · intro m _ hm; rw [linearCoeffDerivation_apply_inr_inr hτ, if_neg hm, mul_zero]
+    · rw [sub_apply, hD₂, Finset.sum_eq_single (Sum.inr (Sum.inr i))]
+      · rw [linearCoeffDerivation_apply_inr_inr hτ, ite_eq_left rfl]; simp [cv]
+      · intro m _ hm; rw [linearCoeffDerivation_apply_inr_inr hτ, ite_eq_right hm, mul_zero]
       · simp
   have hDD : ∀ x, D x = ∑ m, cv m * δ m x := fun x => by
     rw [← hD₂]; exact sub_eq_zero.1 (congrArg (fun E : Derivation k K K => E x) hE)
@@ -133,7 +133,7 @@ theorem isUnitIn_det_taylorReparametrization {r c d : ℕ} {e : Fin r → Kˣ} {
     rw [Matrix.mul_apply, Fintype.sum_sum_type]
     rcases i with j | j | j
     · simp only [X, Y, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂, Matrix.one_apply,
-        Matrix.zero_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+        Matrix.zero_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true,
         Finset.sum_const_zero, add_zero, Matrix.of_apply]
       rw [linearCoeff_taylorReparametrization_inl τ hτ.1]; rfl
     · simp only [X, Y, Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.zero_apply, zero_mul,
@@ -183,7 +183,7 @@ theorem isUnitIn_det_taylorReparametrization {r c d : ℕ} {e : Fin r → Kˣ} {
       · exact isUnitIn_one R
     · rcases Int.isUnit_iff.1 (Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonomialMatrix.isUnit_det_monomialRowMatrix_submatrix P Pinv hP ε) with h1 | h1 <;> rw [h1]
       · simpa using isUnitIn_one R
-      · simpa using isUnitIn_inv (R := R) (x := -1) ⟨R.neg_mem R.one_mem, by simp, by simpa using R.neg_mem R.one_mem⟩
+      · simpa using isUnitIn_inv (R := R) (x := -1) ⟨R.neg_mem R.one_mem, by simp, by simp⟩
 
 theorem exists_derivation_prod_pow_eq_sum {k₀ : Type u} [Field k₀] [Algebra k₀ K] (R : Subalgebra k K) {ι : Type} [Fintype ι]
     [DecidableEq ι] (F : Finset ι) (x : ι → K) (hx : ∀ i, x i ∈ R) (n : ι → ℕ) :
@@ -202,7 +202,7 @@ theorem exists_derivation_prod_pow_eq_sum {k₀ : Type u} [Field k₀] [Algebra 
       · exact R.zero_mem
     · rw [Finset.prod_insert ha, Derivation.leibniz, hD, Derivation.leibniz_pow, smul_eq_mul, smul_eq_mul,
         nsmul_eq_mul, smul_eq_mul]
-      simp only [add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+      simp only [add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
         Finset.mul_sum]
       congr 1
       · exact Finset.sum_congr rfl fun i _ => by ring

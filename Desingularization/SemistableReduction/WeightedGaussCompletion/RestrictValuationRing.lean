@@ -18,10 +18,12 @@ variable (Z : ReductionSetup p KK) (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Mon
 
 include hσ hτ
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem norm_map_eq_norm (c : K1) : ‖τ c‖ = ‖c‖ := by
   have : ‖subfieldEmbedding Z K1 (τ c)‖ = ‖subfieldEmbedding Z K1 c‖ := by rw [hτ, hσ.iso]; rfl
   exact this
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem norm_map_sub_lt_one (c : K1) (hc : ‖c‖ ≤ 1) : ‖τ c - c‖ < 1 := by
   have h := hσ.kres (subfieldToAdjoinRoot Z θ g hm hg1 hg0 hgd K1 hK1 c) (subfieldEmbedding_mem_baseClosureAdjoinRoot Z θ g hm hg1 hg0 hgd K1 hK1 c) hc
   have : ‖subfieldEmbedding Z K1 (τ c - c)‖ < 1 := by rw [map_sub, hτ]; exact h
@@ -34,6 +36,7 @@ noncomputable def restrictValuationRing : normValuationSubring K1 →+* normValu
   map_zero' := Subtype.ext (map_zero τ)
   map_add' a b := Subtype.ext (map_add τ _ _)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem residue_comp_restrictValuationRing : (IsLocalRing.residue (normValuationSubring K1)).comp (restrictValuationRing Z θ g hm hg1 hg0 hgd K1 hK1 hσ τ hτ) =
     IsLocalRing.residue (normValuationSubring K1) := by
   ext x
@@ -53,6 +56,7 @@ variable (Z : ReductionSetup p KK) (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Mon
 
 include hσ hτ
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem map_mem_relations (G : MvPolynomial (Fin Z.F.m) K1) (hG : G ∈ relations Z K1) :
     MvPolynomial.map τ G ∈ relations Z K1 := by
   have hhH : ∀ l, Z.h l ∈ (simpleRootSetup Z θ g hm hg1 hg0 hgd).compositumClosureAdjoinRoot := fun l =>
@@ -80,6 +84,7 @@ theorem map_mem_relations (G : MvPolynomial (Fin Z.F.m) K1) (hG : G ∈ relation
       rw [hσ.lfix (hH l) (Z.h_mem l)]
   rw [e2, h0, map_zero]
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem map_mem_span_relations (Q : MvPolynomial (Fin Z.F.m) K1) (hQ : Q ∈ Submodule.span K1 (relations Z K1)) :
     MvPolynomial.map τ Q ∈ Submodule.span K1 (relations Z K1) := by
   induction hQ using Submodule.span_induction with
@@ -88,6 +93,7 @@ theorem map_mem_span_relations (Q : MvPolynomial (Fin Z.F.m) K1) (hQ : Q ∈ Sub
   | add x y _ _ hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
   | smul r x _ hx => rw [map_smul_eq]; exact Submodule.smul_mem _ _ hx
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem linearSubst_mem_initialReductions {M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K'} (hM' : IsLowerTriangularWithDiagIn K1 (fun a => Z.F.M a a) M')
     (A1 : Matrix (Fin Z.F.m) (Fin Z.F.m) (normValuationSubring K1))
     (hAM : A1.map (normValuationSubring K1).subtype * frameMatrix hM' = (frameMatrix hM').map τ) :

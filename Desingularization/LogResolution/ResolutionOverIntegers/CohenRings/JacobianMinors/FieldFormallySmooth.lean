@@ -86,7 +86,7 @@ theorem exists_lift_of_sq_eq_bot : ∃ f : K →+* B, (Ideal.Quotient.mk I).comp
       have : b ^ p = algebraMap F K (frobeniusEquivFieldRange b) := (frobeniusEquivFieldRange_coe b).symm
       rw [this]; exact M.algebraMap_mem _
     let c : M := ⟨b ^ p, hbp⟩
-    have hirr : Irreducible (X ^ p - C c : M[X]) := X_pow_sub_C_irreducible_of_prime hp.out fun d hd ↦ hb (by
+    have hirr : Irreducible (X ^ p - C c : M[X]) := irreducible_X_pow_sub_C_of_prime hp.out fun d hd ↦ hb (by
       have h1 : (d : K) ^ p = b ^ p := congrArg Subtype.val hd
       have h2 : (d : K) = b := frobenius_inj K p (by simpa [frobenius_def] using h1)
       exact h2 ▸ d.2)

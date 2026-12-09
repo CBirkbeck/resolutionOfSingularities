@@ -14,6 +14,7 @@ variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLog
   {π : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} {nD : ℕ} {D : Fin nD → Set (Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K)}
   {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α β : Fin r → ℤ}
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem isUnitIn_unitMonomial_of_isUnitIn_of_le (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) (hb : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsBoundaryCompatibleChart π D A e α β) {u ρ : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K}
     (hu : u ∈ spec A) (hπu : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D u ⊆ u) (huρ : u ≤ ρ) (Cu : LogCoordinates u (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D u))
     (hnon : ∀ a ∈ Cu.Q, a ≠ 0 → Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial Cu.e a ∈ nonUnitsIn ρ) {q : Fin r → ℤ} (hq : q ∈ Q)
@@ -34,6 +35,7 @@ theorem isUnitIn_unitMonomial_of_isUnitIn_of_le (T : Desingularization.LogResolu
     rw [this]
     exact isUnitIn_div h (isUnitIn_of_le huρ hau)
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] in
 theorem single_eq_sum_toNat_smul_of_isUnitIn {u ρ : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (huρ : u ≤ ρ) {πu πρ : Set K} (Cu : LogCoordinates u πu)
     (Cρ : LogCoordinates ρ πρ) (hCuQ : ∀ a, a ∈ Cu.Q ↔ ∀ i, 0 ≤ a i) (hCρQ : ∀ a, a ∈ Cρ.Q ↔ ∀ i, 0 ≤ a i)
     (b : Fin Cu.r → Fin Cρ.r → ℤ) (hbQ : ∀ l, b l ∈ Cρ.Q)
@@ -61,6 +63,7 @@ theorem single_eq_sum_toNat_smul_of_isUnitIn {u ρ : Subalgebra (Desingularizati
   rw [unitMonomial_nsmul]
   exact isUnitIn_pow_div_pow (hbu l) _
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem exists_exponent_ne_zero_of_isBoundaryCompatibleChart (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) (hb : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsBoundaryCompatibleChart π D A e α β) {u : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K}
     (hu : u ∈ spec A) (hπu : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D u ⊆ u) (Cu : LogCoordinates u (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D u)) (hCuQ : ∀ a, a ∈ Cu.Q ↔ ∀ i, 0 ≤ a i)
     {n : ℕ} (t : Fin n → Fin r → ℤ) (a : Fin n → Fin Cu.r → ℤ) (ha : ∀ i, a i ∈ Cu.Q)

@@ -12,6 +12,7 @@ universe u
 namespace GoodIdealOnSquareExists
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_det_jacobian_of_isTranslationBall {σ : Type} [Fintype σ] [DecidableEq σ] {q : PowerSeriesHom k K σ} {s : σ → K} {ε : σ → Bool}
     (hb : IsTranslationBall k q s ε) (R : Subalgebra k K) :
     IsUnitIn R (Matrix.det (Matrix.of fun i l => coeff (Finsupp.single (id l) 1)
@@ -22,22 +23,23 @@ theorem isUnitIn_det_jacobian_of_isTranslationBall {σ : Type} [Fintype σ] [Dec
     have ht := hb.2.2.2.1 i
     simp only [Matrix.of_apply, id, Matrix.one_apply]
     by_cases he : ε i = true
-    · rw [if_pos he, ht, if_pos he, ← mul_assoc, ← map_mul, inv_mul_cancel₀ (hb.2.2.2.2 i he), map_one, one_mul,
+    · rw [ite_eq_left he, ht, ite_eq_left he, ← mul_assoc, ← map_mul, inv_mul_cancel₀ (hb.2.2.2.2 i he), map_one, one_mul,
         one_mul, map_add, coeff_one, coeff_X]
       by_cases hil : i = l
       · subst hil; simp
-      · rw [if_neg hil, if_neg (by intro h; exact (Finsupp.single_ne_zero.2 one_ne_zero) h),
-          if_neg (by intro h; exact hil ((Finsupp.single_left_inj one_ne_zero).1 h).symm)]
+      · rw [ite_eq_right hil, ite_eq_right (by intro h; exact (Finsupp.single_ne_zero.2 one_ne_zero) h),
+          ite_eq_right (by intro h; exact hil ((Finsupp.single_left_inj one_ne_zero).1 h).symm)]
         simp
-    · rw [if_neg he, ht, if_neg he, map_one, one_mul, map_add, coeff_C, coeff_X]
+    · rw [ite_eq_right he, ht, ite_eq_right he, map_one, one_mul, map_add, coeff_C, coeff_X]
       by_cases hil : i = l
       · subst hil; simp
-      · rw [if_neg hil, if_neg (by intro h; exact (Finsupp.single_ne_zero.2 one_ne_zero) h),
-          if_neg (by intro h; exact hil ((Finsupp.single_left_inj one_ne_zero).1 h).symm)]
+      · rw [ite_eq_right hil, ite_eq_right (by intro h; exact (Finsupp.single_ne_zero.2 one_ne_zero) h),
+          ite_eq_right (by intro h; exact hil ((Finsupp.single_left_inj one_ne_zero).1 h).symm)]
         simp
   rw [hm, Matrix.det_one]
   exact ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCoeffsIn_radicalIn_rescaleComp (hSA : PowerSeriesMapProperties k) {A : LocalizedFrame k} {x y : Subalgebra k A.K} {p v : A.K} {σ : Type} (τ : PowerSeriesHom k A.K σ)
     (hkx : Preserves (rescaleComp v τ) (x : Set A.K)) (hyx : y ≤ x) (hv : v ∈ x) (hpx : p ∈ x)
     (hπx : A.boundaryIdeal x = spanIn x {p}) (hτp : HasCoeffsIn (spanIn y {p}) (τ p)) :
@@ -104,7 +106,7 @@ theorem logBallCriterion_of_rhoCriteria (k : Type u) [Field k] [Desingularizatio
   obtain ⟨⟨g, hg, hqg⟩, -, hLS'⟩ := hFC.taylorSubstitutionOfLogSubmersive A.boundaryIdeal y c τ₀ hyPt hπsub hπne hτ₀m hτ₀t S₀ q (fun f => rfl)
     hball.1 hqy hqrad
   obtain ⟨⟨g', hg', hτg'⟩, -⟩ := hLS' hLS
-  haveI : Finite S₀.σ := S₀.fin
+  have : Finite S₀.σ := S₀.fin
   set v := m₁ / m₂ with hvdef
   have hv0 : v ≠ 0 := div_ne_zero hm₁.2.1 hm₂.2.1
   have hyx : y ≤ x := hxy.1

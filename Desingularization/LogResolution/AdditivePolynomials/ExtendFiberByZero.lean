@@ -11,13 +11,13 @@ def extendFiberByZero (v : Desingularization.NonarchimedeanAnalysis.FrameIndex n
 
 lemma extendFiberByZero_castLE (hj : j ≤ n) (v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) (m : Fin j) : extendFiberByZero v (Fin.castLE hj m) = 0 := by
   simp only [extendFiberByZero, Fin.castLE, Fin.val_mk]
-  rw [dif_neg (not_le.2 m.2)]
+  rw [dite_eq_right (not_le.2 m.2)]
 
 lemma evalTsum_extendFiberByZero (v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) : Desingularization.NonarchimedeanAnalysis.evalTsum (extendFiberByZero v) f = Desingularization.NonarchimedeanAnalysis.evalTsum v (restrictToFiber (j := j) f) := by
   have h1 : extendFiberByZero v ∘ Subtype.val = v := funext fun i => by simp [extendFiberByZero, i.2]
   rw [Desingularization.PolydiscAutomorphisms.SeriesInTwoVariableSets.evalTsum_eq_evalTsum_comp_of_injective Subtype.val_injective _ (fun i hi => ?_) f, h1]
   · rfl
-  · unfold extendFiberByZero; rw [dif_neg]; intro h; exact hi ⟨⟨i, h⟩, rfl⟩
+  · unfold extendFiberByZero; rw [dite_eq_right]; intro h; exact hi ⟨⟨i, h⟩, rfl⟩
 
 lemma norm_extendFiberByZero_lt_one {v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P} (hv : ∀ i, ‖v i‖ < 1) (i : Fin n) : ‖extendFiberByZero v i‖ < 1 := by
   unfold extendFiberByZero; split_ifs

@@ -9,9 +9,11 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Algebra k P]
   [IsUltrametricDist P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K}
 
+omit [IsUltrametricDist P] in
 lemma charP_of_algebra [CharP k p] : CharP P p :=
   charP_of_injective_algebraMap (algebraMap k P).injective p
 
+omit [IsUltrametricDist P] in
 lemma isMaximalValuedField_of_isLargeValuedField (h : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) : IsMaximalValuedField P := ⟨h.ac, h.sph, h.onto⟩
 
 theorem setOf_sameBetaValues_finite [CharP k p] (hT : TowerProperties.{u} p) (hb : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (S : TangentModelData p ι t j) (hj : j ≤ n)
@@ -26,7 +28,7 @@ theorem setOf_sameBetaValues_finite [CharP k p] (hT : TowerProperties.{u} p) (hb
       {a | InOpenUnitPolydisc a ∧ ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a (map (RingHom.id P) (w m)) = (z : Fin j → P) m} := by
     intro a ha
     obtain ⟨-, ha1, ha2⟩ := ha
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
     refine ⟨mapPoint w a, ⟨inOpenUnitPolydisc_mapPoint (ArtinSchreierTowerFiber.isIntegralConstantCoeffLtOne_of_hasIntegralCoeffs hw) ha1, fun m => ?_⟩, ha1, fun m => by simp [mapPoint]⟩
     have h1 := ha2 m
     rw [(hst.fac m).2, ArtinSchreierTowerFiber.evalTsum_subst hw inOpenUnitPolydisc_zero (hst.fac m).1,

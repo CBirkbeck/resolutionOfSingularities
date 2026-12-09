@@ -22,6 +22,7 @@ theorem extendedEmbedding_eq_variables (Z : LaterGaussExtension Y) (j : Fin (Z.m
   · rw [Z.Qb_b i f (by simpa [TowerExtensions.parameterAndGaussVariables] using hf)]
     simp [TowerExtensions.parameterAndGaussVariables]
 
+omit [IsUltrametricDist Ω] in
 theorem norm_laurentMonomial {ι : Type} [Fintype ι] (u : ι → Ω) (e : ι → ℤ) : ‖laurentMonomial u e‖ = ∏ i, ‖u i‖ ^ e i := by
   simp only [laurentMonomial, norm_prod, norm_zpow]
 

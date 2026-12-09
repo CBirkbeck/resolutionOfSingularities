@@ -11,14 +11,17 @@ noncomputable def germGenerators (I : S.IdealSheafData) (y : S) : Set K :=
   ⋃ U : S.affineOpens, ⋃ h : y ∈ (U : S.Opens),
     (fun a => M.φ ((stalkToFunctionField y).hom ((S.presheaf.germ (U : S.Opens) y h).hom a))) '' (I.ideal U : Set Γ(S, U))
 
+omit [FaithfulSMul k K] in
 theorem mem_idealOfSheaf (I : S.IdealSheafData) (R : Subalgebra k K) (f : K) :
     f ∈ M.idealOfSheaf I R ↔ ∃ y, M.point y = R ∧ f ∈ spanIn R (germGenerators M I y) := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem mem_germGenerators (I : S.IdealSheafData) (y : S) (z : K) :
     z ∈ germGenerators M I y ↔ ∃ U : S.affineOpens, ∃ h : y ∈ (U : S.Opens), ∃ a ∈ I.ideal U,
       stalkToField M y ((S.presheaf.germ (U : S.Opens) y h).hom a) = z := by
   simp only [germGenerators, Set.mem_iUnion, Set.mem_image, SetLike.mem_coe]; rfl
 
+omit [FaithfulSMul k K] in
 theorem isSpanAtPoints_of_isCoherentIdeal (J : IdealSheaf k K) (hV : IsNormalVariety M.pointSpace) (hJ : IsCoherentIdeal M.pointSpace J) : IsSpanAtPoints M J := fun x => by
   obtain ⟨U, hU, hx⟩ := exists_isAffineOpen_mem x
   obtain ⟨T, -, -, -, hT⟩ := exists_finite_generators_sectionsImage M J hV hJ hU (genericPoint_mem hx)
@@ -26,6 +29,7 @@ theorem isSpanAtPoints_of_isCoherentIdeal (J : IdealSheaf k K) (hV : IsNormalVar
 
 variable {J : IdealSheaf k K} (hV : IsNormalVariety M.pointSpace) (hJ : IsCoherentIdeal M.pointSpace J)
 
+omit [FaithfulSMul k K] in
 theorem sectionsIdeal_map_basicOpen (U : S.affineOpens) (f : Γ(S, U)) :
     (sectionsIdeal M (isSpanAtPoints_of_isCoherentIdeal M J hV hJ) U).map (S.presheaf.map (homOfLE <| S.basicOpen_le f).op).hom =
       sectionsIdeal M (isSpanAtPoints_of_isCoherentIdeal M J hV hJ) (S.affineBasicOpen f) := by
@@ -62,6 +66,7 @@ def idealSheaf : S.IdealSheafData where
   ideal U := sectionsIdeal M (isSpanAtPoints_of_isCoherentIdeal M J hV hJ) U
   map_ideal_basicOpen U f := sectionsIdeal_map_basicOpen M hV hJ U f
 
+omit [FaithfulSMul k K] in
 theorem idealSheaf_ne_bot : idealSheaf M hV hJ ≠ ⊥ := by
   intro h
   obtain ⟨U, hU, hη⟩ := exists_isAffineOpen_mem (genericPoint S)
@@ -75,6 +80,7 @@ theorem idealSheaf_ne_bot : idealSheaf M hV hJ ≠ ⊥ := by
   have : a = 0 := ha
   exact ht0 (by rw [this, map_zero])
 
+omit [FaithfulSMul k K] in
 theorem spanIn_germGenerators_idealSheaf (y : S) : spanIn (M.point y) (germGenerators M (idealSheaf M hV hJ) y) = J (M.point y) := by
   obtain ⟨U, hU, hy⟩ := exists_isAffineOpen_mem y
   obtain ⟨T, -, hTA, -, hJEqSpan⟩ := exists_finite_generators_sectionsImage M J hV hJ hU (genericPoint_mem hy)
@@ -96,6 +102,7 @@ theorem spanIn_germGenerators_idealSheaf (y : S) : spanIn (M.point y) (germGener
     rw [sectionsIdeal_eq_span M (isSpanAtPoints_of_isCoherentIdeal M J hV hJ) hU (genericPoint_mem hy) hTA hJEqSpan]
     exact Ideal.subset_span ht
 
+omit [FaithfulSMul k K] in
 theorem idealOfSheaf_idealSheaf (x : S) : M.idealOfSheaf (idealSheaf M hV hJ) (M.point x) = J (M.point x) := by
   ext f
   rw [mem_idealOfSheaf]

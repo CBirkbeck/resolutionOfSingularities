@@ -12,9 +12,11 @@ variable {U : S.Opens} (hne : genericPoint S ∈ U)
 
 noncomputable def sectionsToField : Γ(S, U) →+* K := M.φ.comp (S.presheaf.germ U _ hne).hom
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_injective : Function.Injective (sectionsToField M hne) :=
   M.bij.1.comp (germ_injective_of_isIntegral S _ hne)
 
+omit [FaithfulSMul k K] in
 theorem exists_eq_div_sectionsToField (hU : IsAffineOpen U) (z : K) :
     ∃ a b : Γ(S, U), sectionsToField M hne b ≠ 0 ∧ z = sectionsToField M hne a / sectionsToField M hne b := by
   have : Nonempty U := ⟨⟨_, hne⟩⟩
@@ -28,20 +30,22 @@ theorem exists_eq_div_sectionsToField (hU : IsAffineOpen U) (z : K) :
   · rw [map_div₀]
     rfl
 
+omit [FaithfulSMul k K] in
 theorem isFractionRing_sectionsToField (hU : IsAffineOpen U) : letI := (sectionsToField M hne).toAlgebra; IsFractionRing Γ(S, U) K := by
-  letI := (sectionsToField M hne).toAlgebra
+  let := (sectionsToField M hne).toAlgebra
   have : FaithfulSMul Γ(S, U) K := (faithfulSMul_iff_algebraMap_injective _ _).2 (sectionsToField_injective M hne)
   refine IsFractionRing.of_field Γ(S, U) K fun z => ?_
   obtain ⟨a, b, -, rfl⟩ := exists_eq_div_sectionsToField M hne hU z
   exact ⟨a, b, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_fg_subalgebra_range_sectionsToField (hU : IsAffineOpen U) : ∃ A : Subalgebra k K, (∀ y, y ∈ A ↔ ∃ a, sectionsToField M hne a = y) ∧ A.FG := by
   have hft := HasRingHomProperty.appLE (P := @LocallyOfFiniteType) M.s M.ft ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩
     (by simp)
   set ψ : k →+* Γ(S, U) := (M.s.appLE ⊤ U (by simp)).hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
   have hψ : ψ.FiniteType := hft.comp (RingHom.FiniteType.of_surjective _ fun y =>
     ⟨(Scheme.ΓSpecIso (CommRingCat.of k)).hom.hom y, by simp⟩)
-  letI := ψ.toAlgebra
+  let := ψ.toAlgebra
   have hc : ∀ c, sectionsToField M hne (ψ c) = algebraMap k K c := by
     intro c
     rw [← M.kcomp c]
@@ -56,13 +60,13 @@ theorem exists_fg_subalgebra_range_sectionsToField (hU : IsAffineOpen U) : ∃ A
 
 theorem moduleFinite_sections_preimage (hNF : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k) (hU : IsAffineOpen U) :
     letI := (sectionsToField M hne).toAlgebra; Module.Finite Γ(S, U) (integralClosure Γ(S, U) K) := by
-  letI := (sectionsToField M hne).toAlgebra
+  let := (sectionsToField M hne).toAlgebra
   obtain ⟨A, hA, hfg⟩ := exists_fg_subalgebra_range_sectionsToField M hne hU
   have hfrac : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsFractionField A := fun z => by
     obtain ⟨a, b, hb, rfl⟩ := exists_eq_div_sectionsToField M hne hU z
     exact ⟨_, (hA _).2 ⟨a, rfl⟩, _, (hA _).2 ⟨b, rfl⟩, hb, rfl⟩
   obtain ⟨-, T, hT, hTeq⟩ := hNF hfg hfrac
-  letI : Algebra Γ(S, U) A := ((sectionsToField M hne).codRestrict A.toSubring fun a => (hA _).2 ⟨a, rfl⟩).toAlgebra
+  let : Algebra Γ(S, U) A := ((sectionsToField M hne).codRestrict A.toSubring fun a => (hA _).2 ⟨a, rfl⟩).toAlgebra
   have : IsScalarTower Γ(S, U) A K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have hsurj : Function.Surjective (algebraMap Γ(S, U) A) := fun y => by
     obtain ⟨a, ha⟩ := (hA _).1 y.2
@@ -87,9 +91,11 @@ end
 section
 variable [QuasiSeparatedSpace S] {U : S.Opens} (hne : genericPoint S ∈ U)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromSpecFunctionField_closedPoint : fromSpecFunctionField S (IsLocalRing.closedPoint S.functionField) = genericPoint S :=
   Scheme.fromSpecStalk_closedPoint
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromSpecFunctionField_closedPoint_mem (hne : genericPoint S ∈ U) : fromSpecFunctionField S (IsLocalRing.closedPoint S.functionField) ∈ U := by
   rw [fromSpecFunctionField_closedPoint]
   exact hne
@@ -98,6 +104,7 @@ noncomputable def sectionsPreimageIso : Γ(Spec S.functionField, fromSpecFunctio
   (Spec S.functionField).presheaf.mapIso
     (eqToIso (Scheme.preimage_eq_top_of_closedPoint_mem (fromSpecFunctionField S) (fromSpecFunctionField_closedPoint_mem hne)).symm).op ≪≫ Scheme.ΓSpecIso _
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem sectionsPreimageIso_app_eq_germ (a : Γ(S, U)) : (sectionsPreimageIso hne).hom.hom (((fromSpecFunctionField S).app U).hom a) = (S.presheaf.germ U _ hne).hom a := by
   have h := Scheme.germ_stalkClosedPointTo (fromSpecFunctionField S) U (fromSpecFunctionField_closedPoint_mem hne)
   have h2 := congrArg (fun φ => φ.hom a) h
@@ -111,15 +118,18 @@ theorem sectionsPreimageIso_app_eq_germ (a : Γ(S, U)) : (sectionsPreimageIso hn
 noncomputable def sectionsPreimageEquivField : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃+* K :=
   (sectionsPreimageIso hne).commRingCatIsoToRingEquiv.trans (RingEquiv.ofBijective M.φ M.bij)
 
+omit [FaithfulSMul k K] [QuasiSeparatedSpace S] in
 theorem sectionsPreimageEquivField_apply (w : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) : sectionsPreimageEquivField M hne w = M.φ ((sectionsPreimageIso hne).hom.hom w) := rfl
 
+omit [FaithfulSMul k K] [QuasiSeparatedSpace S] in
 theorem sectionsPreimageEquivField_app_eq_sectionsToField (a : Γ(S, U)) : sectionsPreimageEquivField M hne (((fromSpecFunctionField S).app U).hom a) = sectionsToField M hne a := by
   rw [sectionsPreimageEquivField_apply]
   exact congrArg M.φ (sectionsPreimageIso_app_eq_germ hne a)
 
+omit [QuasiSeparatedSpace S] in
 theorem finite_fromNormalization_app (M : FunctionFieldModel S k K) (hne : genericPoint S ∈ U) (hNF : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k) (hU : IsAffineOpen U) : ((fromNormalization S).app U).hom.Finite := by
-  letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
-  letI := (sectionsToField M hne).toAlgebra
+  let := ((fromSpecFunctionField S).app U).hom.toAlgebra
+  let := (sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
     AlgEquiv.ofRingEquiv (f := sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_app_eq_sectionsToField M hne a)
   have := moduleFinite_sections_preimage M hne hNF hU
@@ -138,7 +148,7 @@ theorem isFinite_fromNormalization [QuasiSeparatedSpace S] (M : FunctionFieldMod
   · have hU0 : U = ⊥ := eq_bot_iff.2 fun x hx => (hne (genericPoint_mem hx)).elim
     subst hU0
     have : Subsingleton Γ(normalization S, fromNormalization S ⁻¹ᵁ ⊥) := inferInstanceAs (Subsingleton Γ(normalization S, ⊥))
-    letI := ((fromNormalization S).app ⊥).hom.toAlgebra
+    let := ((fromNormalization S).app ⊥).hom.toAlgebra
     exact ⟨⟨∅, by
       ext z
       rw [Subsingleton.elim z 0]

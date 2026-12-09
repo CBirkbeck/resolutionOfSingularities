@@ -23,7 +23,7 @@ private lemma map_sub_smul_single_eq_vecMul_map {E H : Type u} [NormedField E] [
   congr 2
   by_cases hi : l = i0
   · subst hi; simp
-  · simp [Pi.single_apply, hi]
+  · simp [hi]
 
 theorem anchorDist_le_of_rowIdentity (p : ℕ) : AnchorDistLEOfRowIdentity.{u} p := by
   intro E _ _ κ _ F H _ _ T₁ T₂ c ze hT₁ hT₂ ha hc hN hze hrow b
@@ -35,7 +35,7 @@ theorem anchorDist_le_of_rowIdentity (p : ℕ) : AnchorDistLEOfRowIdentity.{u} p
     · simp only [hv, hsb, Sum.elim_inl]
       by_cases h : l = l'
       · subst h; simp
-      · simp [Pi.single_apply, h]
+      · simp [h]
     · simp only [hv, hsb, Sum.elim_inr]; exact ha r l
   have h1 := map_sub_smul_single_eq_vecMul_map T₁ F.M v (ze b) (F.al (F.ss b)) i0 (hrow b)
   have h2 := map_sub_smul_single_eq_vecMul_map T₂ F.M v (ze b) (F.al (F.ss b)) i0 (hrow b)
@@ -45,7 +45,7 @@ theorem anchorDist_le_of_rowIdentity (p : ℕ) : AnchorDistLEOfRowIdentity.{u} p
   set z₂ : Fin F.m → H := fun i => T₂ (ze b i)
   set e0 : Fin F.m → H := Pi.single i0 1
   have hdet : F.M.det ≠ 0 := by
-    rw [Matrix.det_of_lowerTriangular F.M (Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.blockTriangular_of_isLowerTriangular (fun a c h => F.tri a c h))]
+    rw [Matrix.det_of_isLowerTriangular F.M (Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.blockTriangular_of_isLowerTriangular (fun a c h => F.tri a c h))]
     exact Finset.prod_ne_zero_iff.mpr fun a _ => (F.diag a).2
   have hdet2 : M₂.det ≠ 0 := by
     rw [show M₂.det = T₂ F.M.det from (RingHom.map_det T₂ F.M).symm]; exact (map_ne_zero T₂).mpr hdet
@@ -61,7 +61,7 @@ theorem anchorDist_le_of_rowIdentity (p : ℕ) : AnchorDistLEOfRowIdentity.{u} p
         rcases lt_or_gt_of_ne h with h' | h'
         · exact absurd h' (by simp [Fin.lt_def, hi0])
         · exact h'
-      rw [F.tri i0 l hlt, map_zero, Pi.single_apply, if_neg h]
+      rw [F.tri i0 l hlt, map_zero, Pi.single_apply, ite_eq_right h]
   have he0I : Matrix.vecMul e0 M₂⁻¹ = e0 := by
     conv_lhs => rw [← he0M]
     rw [Matrix.vecMul_vecMul, Matrix.mul_nonsing_inv _ hu2, Matrix.vecMul_one]
@@ -95,7 +95,7 @@ variable {p j : ℕ} {P : Type u} [NormedField P] {G : Desingularization.Nonarch
   {M : Matrix (Fin m₀) (Fin m₀) G.E}
 
 private lemma det_ne_zero_of_isFramed (hF : IsFramed G M) : M.det ≠ 0 := by
-  rw [Matrix.det_of_lowerTriangular M (Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.blockTriangular_of_isLowerTriangular (fun a c h => hF.1 a c h))]
+  rw [Matrix.det_of_isLowerTriangular M (Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.blockTriangular_of_isLowerTriangular (fun a c h => hF.1 a c h))]
   refine Finset.prod_ne_zero_iff.mpr fun a _ => ?_
   obtain ⟨c, hc, hM⟩ := hF.2 a
   rw [hM]; exact (map_ne_zero (G.ψ.comp (algebraMap P G.O))).mpr hc
@@ -126,8 +126,8 @@ theorem separatedOfSeparatedAtOne_of_finiteSeparableCommonZeros {k : Type u} [Fi
     (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (hFB : Desingularization.NonarchimedeanAnalysis.OrthoPBasisPreservedBySeparableAdjoin.{u} p) : SeparatedOfSeparatedAtOne k p := by
   intro j P _ _ _ G β hH An m₀ r M b hFr hWin _hRel hSep1
   have hbig := hH.big
-  haveI : IsAlgClosed P := hbig.ac
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : IsAlgClosed P := hbig.ac
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   have hon := hbig.onto
   have hM : M.det ≠ 0 := det_ne_zero_of_isFramed hFr
   obtain ⟨a₀, C₀, t₀, hC₀, ht₀, hW⟩ := hWin
@@ -135,7 +135,7 @@ theorem separatedOfSeparatedAtOne_of_finiteSeparableCommonZeros {k : Type u} [Fi
   have hs1 : 1 < s := by
     rw [hs_def, ← Real.exp_zero]; exact Real.exp_lt_exp.mpr (by positivity)
   have hsm : s ^ m₀ < Real.exp t₀ := by
-    rw [hs_def, ← Real.exp_nat_mul]
+    rw [hs_def, ← Real.exp_natCast_mul]
     apply Real.exp_lt_exp.mpr
     rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
     nlinarith
@@ -149,17 +149,17 @@ theorem separatedOfSeparatedAtOne_of_finiteSeparableCommonZeros {k : Type u} [Fi
   rcases Nat.eq_zero_or_pos j with hj0 | hj0
   · subst hj0
     exact hne (Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.eq_of_norm_sub_le_of_eq_on_basis G.opb T₂ T₁ (fun x => (hT₂ x).le) hd0 hd hPart.2 (fun m => m.elim0)).symm
-  haveI : Nonempty (Fin j) := ⟨⟨0, hj0⟩⟩
+  have : Nonempty (Fin j) := ⟨⟨0, hj0⟩⟩
   have h12 : Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.IsAdmissiblePair G β M b s T₁ T₂ :=
     ⟨hPart.1, ⟨d, hd0, hd, hPart.2⟩, hb, hasPowerBoundedTransition_of_isFramed (s := s) hFr hPart.1 hDl le_rfl hs1.le⟩
   obtain ⟨Q, _, _, _, ξ, g, τ, hQ, hξ, -⟩ := hH.gen
-  haveI : IsAlgClosed Q := hQ.ac
-  haveI : CompleteSpace Q := Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.completeSpace_of_sphericallyComplete hQ.sph
+  have : IsAlgClosed Q := hQ.ac
+  have : CompleteSpace Q := Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.completeSpace_of_sphericallyComplete hQ.sph
   have hAdmissiblePairClosed : ∀ L : Subfield Q, IsClosed (L : Set Q) → ∀ A B : G.E →+* L, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.IsAdmissiblePair G β M b s A B →
       Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun m => A (G.ψ (G.u m))) → Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun m => B (G.ψ (G.u m))) → A = B := by
     intro L hcl A B hAB hoA hoB
-    haveI : CompleteSpace L := hcl.completeSpace_coe
-    haveI : CharP L p := charP_of_injective_ringHom A.injective p
+    have : CompleteSpace L := hcl.completeSpace_coe
+    have : CharP L p := charP_of_injective_ringHom A.injective p
     have hDl1 : Desingularization.NonarchimedeanAnalysis.Polydisc.MatrixDistanceLE G M A B (Real.exp (C₀ * 0)) :=
       hW L A B 0 hAB.1 (isAnchorLinked_of_isAdmissiblePair An hAB) hAB.2.2.1 le_rfl
         (fun T hT x => by
@@ -180,14 +180,14 @@ theorem separatedOfSeparatedAtOne_of_finiteSeparableCommonZeros {k : Type u} [Fi
   obtain ⟨π₀, hπ₀, -⟩ := Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.exists_norm_eq_embedding_algebraMap (G := G) hon hρ₀pos.le
   have hπ0 : 0 < ‖π₀‖ := by rw [hπ₀]; exact hρ₀pos
   have hπ1 : ‖π₀‖ < 1 := by rw [hπ₀]; exact hρ₀1
-  letI nnf : NontriviallyNormedField G.E :=
+  let nnf : NontriviallyNormedField G.E :=
     NontriviallyNormedField.ofNormNeOne ⟨π₀, norm_pos_iff.mp hπ0, hπ1.ne⟩
   have hβ21 : ∀ i, T₂ (G.ψ (β i)) = T₁ (G.ψ (β i)) := fun i => (hPart.1.2.2 i).symm
   have hzz := Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.zero_differenceSystem_of_close β hT₁ π₀ hπ0 T₂ (fun x => (hT₂ x).le) hd0 hd hPart.2 hβ21
     (fun m => by rw [hπ₀]; exact Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.norm_sub_le_pBasisDist T₁ T₂ m)
   set z : Fin j → H := fun m => (T₂ (G.ψ (G.u m)) - T₁ (G.ψ (G.u m))) / T₁ π₀ with hz
   have hsep := (Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.zeros_differenceSystem_finite_and_isSeparable β hT₁ hFZ hH.jc π₀ hπ0 hπ1).2 z hzz.1 hzz.2
-  letI : Algebra G.E H := T₁.toAlgebra
+  let : Algebra G.E H := T₁.toAlgebra
   have hint : ∀ m, IsIntegral G.E (z m) := fun m => (hsep m).isIntegral
   obtain ⟨hcl, -⟩ := Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.isClosed_and_isIntegral_subfieldAdjoin T₁ hT₁ z hint
   have hT₁π : T₁ π₀ ≠ 0 := by rw [← norm_pos_iff, hT₁]; exact hπ0

@@ -15,7 +15,7 @@ theorem isUnitIn_or_isUnitIn_of_isUnitIn_add (hB : SubalgebraSpecProperties k) {
     (h : IsUnitIn R ((a + b : A) : K)) : IsUnitIn R (a : K) ∨ IsUnitIn R (b : K) := by
   obtain ⟨p, -, hmem, -, -⟩ := hB.atPrime (hB.spec_iff.1 hR).2.1 hR
   by_contra hc
-  push_neg at hc
+  push Not at hc
   exact (hmem (a + b)).1 (p.add_mem ((hmem a).2 hc.1) ((hmem b).2 hc.2)) h
 
 theorem isUnitIn_right_of_isUnitIn_mul (hB : SubalgebraSpecProperties k) {A R : Subalgebra k K} (hR : R ∈ spec A) (c a : A)
@@ -47,7 +47,7 @@ theorem spanIn_subset_self {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) : span
 def nonvanishingLocusIdeal (hB : SubalgebraSpecProperties k) (A : Subalgebra k K) (P : Subalgebra k K → Prop) : Ideal A where
   carrier := {a | ∀ R ∈ spec A, IsUnitIn R (a : K) → P R}
   add_mem' := fun {a b} ha hb R hR h => (isUnitIn_or_isUnitIn_of_isUnitIn_add hB hR a b h).elim (ha R hR) (hb R hR)
-  zero_mem' := fun R _ h => (h.2.1 rfl).elim
+  zero_mem' := fun _ _ h => (h.2.1 rfl).elim
   smul_mem' := fun c {a} ha R hR h => ha R hR (isUnitIn_right_of_isUnitIn_mul hB hR c a h)
 
 theorem spanIn_subset_ideal {A : Subalgebra k K} (J : Ideal A) {S : Set K}
@@ -169,7 +169,7 @@ theorem isCoveredByCharts_setOf_isLogRegular_of_isNormalizedBlowup (hB : Subalge
 end
 
 theorem goodLocusIsOpen_of_torusPresentationProperties (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hB : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (hG2 : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.GradedSubalgebraProperties k)
-    (hN : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.NormalizedBlowupProperties k) (hN2 : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.NormalizedBlowupUniversalProperties k) (hMo : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ModelProperties k) (hPt : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ValuativePointProperties k) (hGC : LogChartOnBasicOpen k)
+    (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.NormalizedBlowupProperties k) (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.NormalizedBlowupUniversalProperties k) (hMo : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ModelProperties k) (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ValuativePointProperties k) (hGC : LogChartOnBasicOpen k)
     (hCG : LogChartPointHasLogCoord k) (hSI : SncIffFreeMonoid k) (hUnitExponentMemUnitFace : LogChartUnitExponentMemUnitFace k) (hT : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.TorusPresentationProperties k) (hK : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PreservationProperties k)
     (hGD : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.GoodnessDescendsFromGenericTranslate k) : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.GoodLocusIsOpen k := by
   intro K _ _ j F W hW

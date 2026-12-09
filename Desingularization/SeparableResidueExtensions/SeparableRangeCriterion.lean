@@ -50,7 +50,7 @@ lemma mem_range_algebraMap_of_isAlgebraic_of_mem_adjoin (u : L) (hu : Transcende
   · intro hP
     have hs0 : s ≠ 0 := by rintro rfl; simp at hs
     obtain ⟨i, hi⟩ : ∃ i, s.coeff i ≠ 0 := by
-      by_contra hc; push Not at hc; exact hs0 (Polynomial.ext fun i => by simp [hc i])
+      by_contra hc; push Not at hc; exact hs0 (AddMonoidAlgebra.ext <| Finsupp.ext fun i => by simp [hc i])
     have hc := congrArg (fun q : K[X] => q.coeff i) hP
     simp only [Pol, coeff_sub, coeff_map, coeff_C_mul, coeff_zero] at hc
     have hc' := congrArg K.val hc

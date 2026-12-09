@@ -12,8 +12,10 @@ instance (priority := 50) instNonarchimedeanRing : NonarchimedeanRing Ω :=
 
 def monomialValue (σ : Fin e → Ω) (d : Fin e →₀ ℕ) : Ω := ∏ i, σ i ^ d i
 
+omit [IsUltrametricDist Ω] in
 theorem monomialValue_zero (σ : Fin e → Ω) : monomialValue σ 0 = 1 := by simp [monomialValue]
 
+omit [IsUltrametricDist Ω] in
 theorem monomialValue_add (σ : Fin e → Ω) (d d' : Fin e →₀ ℕ) : monomialValue σ (d + d') = monomialValue σ d * monomialValue σ d' := by
   simp only [monomialValue, Finsupp.coe_add, Pi.add_apply, pow_add, Finset.prod_mul_distrib]
 
@@ -23,6 +25,7 @@ def IsNullSeriesValue (T : Subring Ω) (σ : Fin e → Ω) (y c₀ : Ω) : Prop 
 
 variable {T : Subring Ω} {σ : Fin e → Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem isNullSeriesValue_of_mem {c : Ω} (hc : c ∈ T) : IsNullSeriesValue T σ c c := by
   classical
   refine ⟨fun d => if d = 0 then c else 0, ?_, fun d => ?_, by simp, ?_⟩

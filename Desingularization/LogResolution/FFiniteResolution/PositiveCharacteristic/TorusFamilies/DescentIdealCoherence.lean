@@ -7,6 +7,7 @@ open scoped Pointwise
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem descentIdealIsCoherent (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hIc : IntegralClosureProperties k) (hGr : GradedSubalgebraProperties k)
     (hNF : NormalizationFinite k) (hNI : NormalizationInvariant k) (hMG : WeightGradingExists k) (hGL : InvariantChartDescends k) (hQU : QuotientOpenLiesOver k) : DescentIdeals.DescentIdealIsCoherent k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ
@@ -60,7 +61,7 @@ theorem descentIdealIsCoherent (hB : SubalgebraSpecProperties k) (hV : VarietyPr
   have hT : spanIn D T = J := hTspan.trans hJspan
   have hTne : ∃ t ∈ T, t ≠ 0 := by
     by_contra hne
-    push_neg at hne
+    push Not at hne
     have hdT : d ∈ spanIn D T := by rw [hT]; exact ⟨hdD, hdI⟩
     have hT0 : spanIn D T ⊆ spanIn D {0} := spanIn_mono (fun t ht => hne t ht)
     obtain ⟨r, -, hr⟩ := mem_spanIn_singleton.1 (hT0 hdT)

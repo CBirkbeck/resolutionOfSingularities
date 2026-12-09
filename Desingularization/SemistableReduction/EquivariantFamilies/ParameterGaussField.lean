@@ -45,7 +45,7 @@ theorem restrictedValuation_apply (Z : LaterGaussExtension Y) (x : parameterGaus
   simp [restrictedValuation, Desingularization.restrict, NormedField.valuation_apply]
 
 theorem mem_restrictedValuation_integer_iff (Z : LaterGaussExtension Y) (x : parameterGaussField Z) : x ∈ (restrictedValuation Z).integer ↔ ‖(x : Ω)‖ ≤ 1 := by
-  rw [Valuation.mem_integer_iff, restrictedValuation_apply, ← NNReal.coe_le_coe, coe_nnnorm, NNReal.coe_one]
+  rw [Valuation.mem_integer_iff, restrictedValuation_apply, ← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]
 
 theorem norm_le_one_of_mem_localRing {L : IntermediateField k Ω} (Ch : MonomialChart (normValuation Ω) L) {x : Ω} (hx : x ∈ Ch.R) : ‖x‖ ≤ 1 := by
   obtain ⟨B, hB, hR⟩ := Ch.aff
@@ -54,7 +54,7 @@ theorem norm_le_one_of_mem_localRing {L : IntermediateField k Ω} (Ch : Monomial
   have hg1 := hB.2.1 g hg
   rw [NormedField.valuation_apply] at hg1 h1
   have hg1' : ‖g‖ ≤ 1 := by exact_mod_cast hg1
-  have h1' : ‖h‖ = 1 := by rw [← coe_nnnorm, h1, NNReal.coe_one]
+  have h1' : ‖h‖ = 1 := by rw [← coe_nnNorm, h1, NNReal.coe_one]
   rw [norm_div, h1', div_one]; exact hg1'
 
 noncomputable def chartSubringToInteger (Z : LaterGaussExtension Y) (Ch : MonomialChart (normValuation Ω) K) : chartSubring Ch →+* (restrictedValuation Z).integer :=

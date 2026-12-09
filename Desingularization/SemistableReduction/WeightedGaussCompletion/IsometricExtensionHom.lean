@@ -12,6 +12,7 @@ lemma norm_coeff_mul_le_one {σ : Type} {f g : MvPowerSeries σ P} (hf : ∀ I, 
   classical
   simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_mul_le zero_le_one zero_le_one hf hg I
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_one_le_one {σ : Type} (I : σ →₀ ℕ) : ‖coeff I (1 : MvPowerSeries σ P)‖ ≤ 1 := by
   classical
   rw [coeff_one]
@@ -85,7 +86,7 @@ theorem exists_isometric_extension {R E F : Type u} [CommRing R] [IsDomain R] [N
     rfl
   have hu : UniformContinuous σ := (AddMonoidHomClass.isometry_of_norm σ hσn).uniformContinuous
   have hi : IsUniformInducing A.fieldRange.subtype :=
-    isUniformEmbedding_subtype_val.isUniformInducing
+    isUniformEmbedding_subtypeVal.isUniformInducing
   have hd' : DenseRange A.fieldRange.subtype := by
     rw [Metric.denseRange_iff]
     intro x ε hε
@@ -123,6 +124,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
 lemma norm_baseCoords_le_one (T : AffinoidFrames.TangentSetting p η n 0 j) (i : Fin j) : ‖(T.u i : P)‖ ≤ 1 :=
   (T.opb.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2 i
 
+omit hp in
 lemma constantCoeff_toDisc (T : AffinoidFrames.TangentSetting p η n 0 j) (i : Fin j) : constantCoeff (T.st i) = 0 := by
   rw [T.st_eq, map_sub, T.constantCoeff_taylor, constantCoeff_C, sub_self]
 
@@ -135,6 +137,7 @@ lemma norm_coeff_toDisc_le_one (T : AffinoidFrames.TangentSetting p η n 0 j) (i
   · rw [norm_neg, coeff_C]
     split_ifs <;> simp [norm_baseCoords_le_one T i]
 
+omit hp in
 lemma hasSubst_toDisc (T : AffinoidFrames.TangentSetting p η n 0 j) : HasSubst T.st :=
   hasSubst_of_constantCoeff_zero (constantCoeff_toDisc T)
 
@@ -163,6 +166,7 @@ lemma norm_substHom (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingul
   have hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := (G'.O_eq f).1 f.2
   rw [substHom_apply, G.iso, G'.iso, supNorm_renameSumEmpty (isBounded_subst (constantCoeff_toDisc T) (norm_coeff_toDisc_le_one T) hf), T.st_iso _ hf]
 
+omit [IsUltrametricDist P] hp in
 lemma psi_injective {m : ℕ} (G' : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p m P) : Function.Injective G'.ψ := by
   rw [injective_iff_map_eq_zero]
   intro f hf

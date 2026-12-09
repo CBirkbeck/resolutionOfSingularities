@@ -11,14 +11,18 @@ variable (ι : P →+* Q)
 
 noncomputable def polynomialClosure (t : Q) : Subring Q := ((Polynomial.eval₂RingHom ι t).range).topologicalClosure
 
+omit [IsUltrametricDist P] in
 lemma isClosed_polynomialClosure (t : Q) : IsClosed (polynomialClosure ι t : Set Q) := Subring.isClosed_topologicalClosure _
 
+omit [IsUltrametricDist P] in
 lemma eval₂_mem_polynomialClosure (t : Q) (W : P[X]) : W.eval₂ ι t ∈ polynomialClosure ι t :=
   Subring.le_topologicalClosure _ ⟨W, rfl⟩
 
+omit [IsUltrametricDist P] in
 lemma map_mem_polynomialClosure (t : Q) (c : P) : ι c ∈ polynomialClosure ι t := by
   simpa using eval₂_mem_polynomialClosure ι t (C c)
 
+omit [IsUltrametricDist P] in
 lemma exists_norm_sub_eval₂_lt_of_mem_polynomialClosure {t y : Q} (hy : y ∈ polynomialClosure ι t) {δ : ℝ} (hδ : 0 < δ) :
     ∃ W : P[X], ‖y - W.eval₂ ι t‖ < δ := by
   have hcl : y ∈ closure (((Polynomial.eval₂RingHom ι t).range : Subring Q) : Set Q) := hy
@@ -29,15 +33,17 @@ lemma exists_norm_sub_eval₂_lt_of_mem_polynomialClosure {t y : Q} (hy : y ∈ 
 
 variable [CompleteSpace Q]
 
+omit [IsUltrametricDist P] [CompleteSpace Q] in
 lemma inv_mem_polynomialClosure_of_norm_sub_one_lt {t u : Q} (hu : u ∈ polynomialClosure ι t) (h1 : ‖u - 1‖ < 1) : u⁻¹ ∈ polynomialClosure ι t :=
   inv_mem_of_norm_sub_lt (polynomialClosure ι t) (isClosed_polynomialClosure ι t) (c₀ := 1) (by rw [inv_one]; exact (polynomialClosure ι t).one_mem) hu
     (by rwa [norm_one])
 
+omit [IsUltrametricDist P] [CompleteSpace Q] in
 lemma inv_prod_mem_polynomialClosure (hι : ∀ x, ‖ι x‖ = ‖x‖) {t : Q} (α β : P → P)
     (s : Multiset P) (hs : ∀ z ∈ s, α z ≠ 0 ∧ ‖β z‖ * ‖t‖ < ‖α z‖) :
     (s.map fun z => ι (α z) + ι (β z) * t).prod⁻¹ ∈ polynomialClosure ι t := by
   induction s using Multiset.induction_on with
-  | empty => simpa using (baseSubalgebra ι t).one_mem
+  | empty => simp
   | cons z s ih =>
     rw [Multiset.map_cons, Multiset.prod_cons, mul_inv]
     refine (polynomialClosure ι t).mul_mem ?_ (ih fun w hw => hs w (Multiset.mem_cons_of_mem hw))
@@ -60,6 +66,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [IsAlgClosed P] [NormedField Q]
   [IsUltrametricDist Q] {ι : P →+* Q}
 
+omit [IsAlgClosed P] in
 lemma gaussNorm_le_gaussNorm_add_mul_of_monic {G Q' W : P[X]} (hQm : Q'.Monic) {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1)
     (hQc : ∀ n < Q'.natDegree, ‖Q'.coeff n‖ ≤ θ) (hG : G.natDegree < Q'.natDegree) :
     gaussNorm G ≤ gaussNorm (G + Q' * W) := by
@@ -69,7 +76,7 @@ lemma gaussNorm_le_gaussNorm_add_mul_of_monic {G Q' W : P[X]} (hQm : Q'.Monic) {
     rcases eq_or_lt_of_le (gaussNorm_nonneg G) with h0 | hpos
     · rw [← h0]; exact gaussNorm_nonneg _
     have hid : i < d := by
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       rw [coeff_eq_zero_of_natDegree_lt (hG.trans_le hc), norm_zero] at hi; linarith
     have hsmall : ‖(Q' * W).coeff i‖ ≤ θ * gaussNorm G := by
       rw [coeff_mul]
@@ -108,6 +115,7 @@ lemma gaussNorm_le_gaussNorm_add_mul_of_monic {G Q' W : P[X]} (hQm : Q'.Monic) {
     refine hWG.le.trans (le_of_eq_of_le ?_ (norm_coeff_le_gaussNorm _ (d + n)))
     rw [coeff_add, hG0, zero_add, hbig]
 
+omit [IsAlgClosed P] [IsUltrametricDist P] in
 lemma gaussNorm_eq_one_of_monic_of_norm_coeff_le {Q' : P[X]} (hQm : Q'.Monic) {θ : ℝ} (hθ : θ < 1)
     (hQc : ∀ n < Q'.natDegree, ‖Q'.coeff n‖ ≤ θ) : gaussNorm Q' = 1 := by
   refine le_antisymm (gaussNorm_le fun n => ?_) ?_
@@ -120,6 +128,7 @@ lemma gaussNorm_eq_one_of_monic_of_norm_coeff_le {Q' : P[X]} (hQm : Q'.Monic) {�
 
 variable [CompleteSpace Q]
 
+omit [CompleteSpace Q] in
 theorem gaussNorm_le_norm_div_add_of_mem_polynomialClosure (hι : ∀ x, ‖ι x‖ = ‖x‖) {T : Q} (hT : IsGaussPoint ι T) {G Q' : P[X]} (hQm : Q'.Monic)
     {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1) (hQc : ∀ n < Q'.natDegree, ‖Q'.coeff n‖ ≤ θ)
     (hG : G.natDegree < Q'.natDegree) {y : Q} (hy : y ∈ polynomialClosure ι T) :

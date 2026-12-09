@@ -54,10 +54,11 @@ theorem aeval_eq_sum_laurentMonomial {n : ℕ} (x : Fin n → K) (P : MvPolynomi
   rw [map_sum]
   exact Finset.sum_congr rfl fun γ _ => aeval_monomial_eq_laurentMonomial x γ _
 
+omit [Algebra k K] in
 theorem exists_mem_support_valuation_laurentMonomial_lt {n : ℕ} {x : Fin n → K} (hx : Desingularization.MultiplicativelyIndependentValues v x) {P : MvPolynomial (Fin n) k} (hP : P ≠ 0) :
     ∃ α ∈ P.support, ∀ γ ∈ P.support, γ ≠ α → v (laurentMonomial x (toIntExponents γ)) < v (laurentMonomial x (toIntExponents α)) := by
   obtain ⟨α, hα, hmax⟩ := P.support.exists_max_image (fun γ => v (laurentMonomial x (toIntExponents γ)))
-    (Finset.nonempty_iff_ne_empty.2 fun h => hP (MvPolynomial.support_eq_empty.1 h))
+    (Finset.ne_empty_iff_nonempty.1 fun h => hP (MvPolynomial.support_eq_empty.1 h))
   refine ⟨α, hα, fun γ hγ hne => lt_of_le_of_ne (hmax γ hγ) fun h => hne (eq_of_toIntExponents_eq (eq_of_valuation_laurentMonomial_eq hx h))⟩
 
 theorem valuation_coeff_mul_laurentMonomial (hk : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) {n : ℕ} (x : Fin n → K)
@@ -138,7 +139,7 @@ theorem valuation_aeval_lt_one_of_constantCoeff_eq_zero {r : ℕ} (y : Fin r →
   rw [map_sum]
   refine Valuation.map_sum_lt _ one_ne_zero fun i _ => ?_
   rw [smul_eq_mul, map_mul, MvPolynomial.aeval_X, map_mul]
-  exact mul_lt_one_of_nonneg_of_lt_one_right (valuation_aeval_le_one y hk hy1 _) zero_le (hy1 i)
+  exact (mul_le_of_le_one_left zero_le (valuation_aeval_le_one y hk hy1 _)).trans_lt (hy1 i)
 
 theorem valuation_aeval_eq_one_of_constantCoeff_ne_zero {r : ℕ} (y : Fin r → K) (hk : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1)
     (hy1 : ∀ j, v (y j) < 1) (G : MvPolynomial (Fin r) k) (hG : MvPolynomial.constantCoeff G ≠ 0) :
@@ -166,8 +167,8 @@ theorem exists_isRegularLocalRing_centerSubalgebra_adjoin {r : ℕ} (y : Fin r �
     (MvPolynomial.aeval y).codRestrict R (fun G => le_centerSubalgebra (w := v) _ (aeval_mem_adjoin_range y G))
   have hphi : ∀ G, ((phi G : R) : K) = MvPolynomial.aeval y G := fun _ => rfl
   let P0 : Ideal (MvPolynomial (Fin r) k) := RingHom.ker (MvPolynomial.constantCoeff (R := k) (σ := Fin r))
-  haveI hP0m : P0.IsMaximal := RingHom.ker_isMaximal_of_surjective _ (fun c => ⟨MvPolynomial.C c, MvPolynomial.constantCoeff_C _ _⟩)
-  haveI hP0p : P0.IsPrime := hP0m.isPrime
+  have hP0m : P0.IsMaximal := RingHom.ker_isMaximal_of_surjective _ (fun c => ⟨MvPolynomial.C c, MvPolynomial.constantCoeff_C _ _⟩)
+  have hP0p : P0.IsPrime := hP0m.isPrime
   have hRle : ∀ f : R, v f ≤ 1 := fun f =>
     centerSubalgebra_le_one (AdjoinFractions.valuation_le_one_of_mem_adjoin hk (by rintro _ ⟨j, rfl⟩; exact (hy1 j).le)) _ f.2
   have hunit1 : ∀ f : R, v f = 1 → IsUnit f := by
@@ -186,13 +187,13 @@ theorem exists_isRegularLocalRing_centerSubalgebra_adjoin {r : ℕ} (y : Fin r �
       rw [hu] at h1
       have h2 := hRle ((u⁻¹ : Rˣ) : R)
       have : v (f : K) * v (((u⁻¹ : Rˣ) : R) : K) < 1 :=
-        mul_lt_one_of_nonneg_of_lt_one_left zero_le h h2
+        (mul_le_of_le_one_right zero_le h2).trans_lt h
       exact this.ne h1
-  letI : Algebra (MvPolynomial (Fin r) k) R := phi.toRingHom.toAlgebra
+  let : Algebra (MvPolynomial (Fin r) k) R := phi.toRingHom.toAlgebra
   have halg : ∀ G, algebraMap (MvPolynomial (Fin r) k) R G = phi G := fun _ => rfl
-  haveI : IsScalarTower k (MvPolynomial (Fin r) k) R :=
+  have : IsScalarTower k (MvPolynomial (Fin r) k) R :=
     IsScalarTower.of_algebraMap_eq (fun c => by rw [halg]; exact (phi.commutes c).symm)
-  haveI hloc : IsLocalization.AtPrime R P0 := by
+  have hloc : IsLocalization.AtPrime R P0 := by
     refine (isLocalization_iff _ _).2 ⟨?_, ?_, ?_⟩
     · rintro ⟨G, hG⟩
       refine hunit1 _ ?_
@@ -216,12 +217,12 @@ theorem exists_isRegularLocalRing_centerSubalgebra_adjoin {r : ℕ} (y : Fin r �
       refine ⟨1, ?_⟩
       have : a = b := hinj (by rw [halg, halg] at h; exact congrArg Subtype.val h)
       rw [this]
-  haveI : IsLocalRing R := IsLocalization.AtPrime.isLocalRing R P0
+  have : IsLocalRing R := IsLocalization.AtPrime.isLocalRing R P0
   have hreg : IsRegularLocalRing R :=
     IsRegularLocalRing.of_ringEquiv
       (IsLocalization.algEquiv P0.primeCompl (Localization.AtPrime P0) R).toRingEquiv
   refine ⟨hreg, ?_, hRle, ?_, ?_, ?_⟩
-  · haveI : Algebra.EssFiniteType (MvPolynomial (Fin r) k) R :=
+  · have : Algebra.EssFiniteType (MvPolynomial (Fin r) k) R :=
       Algebra.EssFiniteType.of_isLocalization R P0.primeCompl
     exact Algebra.EssFiniteType.comp k (MvPolynomial (Fin r) k) R
   · exact hmax
@@ -402,7 +403,9 @@ theorem one_add_sum_mem_adjoin_and_valuation_eq_one (hk : ∀ c : k, c ≠ 0 →
       have h0 : v (laurentMonomial x (toIntExponents α)) ≠ 0 := by simpa using laurentMonomial_ne_zero hx.1 (toIntExponents α)
       rw [map_mul, hk _ hc, one_mul, laurentMonomial_sub hx.1, map_div₀, div_lt_one (pos_iff_ne_zero.2 h0)]
       exact hd γ hγP (Finset.ne_of_mem_erase hγ)
-    rw [Valuation.map_add_eq_of_lt_left] <;> simpa using hlt
+    rw [Valuation.map_add_eq_of_lt_left]
+    · simp
+    · simpa using hlt
 
 theorem aeval_div_aeval_eq_unit_mul_laurentMonomial (hk : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) {r rr : ℕ} {x : Fin r → K}
     (hx : Desingularization.MultiplicativelyIndependentValues v x) (y : Fin rr → K) (ρ : (Fin r → ℤ) → (Fin rr → ℤ)) (hρ : ∀ a, laurentMonomial x a = laurentMonomial y (ρ a))
@@ -533,7 +536,7 @@ theorem monomialChartUniformization_of_multiplicativelyIndependentValues (hk : �
       rcases ha with ha | ha | ⟨h, rfl⟩
       · exact Finset.mem_union_left _ (Finset.mem_union_left _ ha)
       · exact Finset.mem_union_left _ (Finset.mem_union_right _ ha)
-      · exact Finset.mem_union_right _ (by rw [if_pos h]; exact Finset.mem_singleton_self _)
+      · exact Finset.mem_union_right _ (by rw [ite_eq_left h]; exact Finset.mem_singleton_self _)
     have hpP : ∀ γ ∈ (P f).support, γ ≠ dα (P f) → ∀ j, 0 ≤ ρ (toIntExponents γ - toIntExponents (dα (P f))) j :=
       fun γ hγ hne j => (hinS _ (Or.inl (Finset.mem_image.2 ⟨γ, Finset.mem_erase.2 ⟨hne, hγ⟩, rfl⟩)) j).le
     have hpQ : ∀ γ ∈ (Q f).support, γ ≠ dα (Q f) → ∀ j, 0 ≤ ρ (toIntExponents γ - toIntExponents (dα (Q f))) j :=

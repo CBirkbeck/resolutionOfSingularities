@@ -63,7 +63,7 @@ theorem exists_mul_pullbackMulDenominator_sub_one_mem {U₀ : MvPolynomial (Fin 
     rw [← Desingularization.AbsorbingWords.GaussPointIsometries.coeff_zero_mul hPi.le hP1.le, inv_mul_cancel₀ hP0, coeff_zero_one]
   have hQP : ‖Qv * P⁻¹‖ ≤ 1 := by rw [norm_mul, hPi, mul_one]; exact hqn
   have hx : ‖Qv * P⁻¹ * G.gaussPoint U₀ a‖ ≤ 1 := by
-    rw [norm_mul]; exact mul_le_one₀ hQP (norm_nonneg _) hπa
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hQP).trans hπa
   refine Desingularization.AbsorbingWords.GaussPointIsometries.norm_sub_lt_one_of_coeff_zero_eq hx norm_one.le ?_
   rw [Desingularization.AbsorbingWords.GaussPointIsometries.coeff_zero_mul hQP hπa, Desingularization.AbsorbingWords.GaussPointIsometries.coeff_zero_mul hqn hPi.le, coeff_zero_one, ← hwa]
   calc Qv.coeff 0 * (P⁻¹).coeff 0 * w.coeff 0 = (P⁻¹).coeff 0 * (w.coeff 0 * Qv.coeff 0) := by ring

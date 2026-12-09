@@ -21,6 +21,7 @@ def coeffsInRangeSubring : Subring (Desingularization.NonarchimedeanAnalysis.Pol
   mul_mem' := fun ha hb I => by
     rw [coeff_mul]; exact sum_mem fun x _ => mul_mem (ha _) (hb _)
 
+omit [IsUltrametricDist K] in
 lemma monomialSubst_mem_coeffsInRangeSubring {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K} (h : ∀ m, τ m ∈ coeffsInRangeSubring i) (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I ∈ coeffsInRangeSubring i := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod]
@@ -28,9 +29,11 @@ lemma monomialSubst_mem_coeffsInRangeSubring {τ : Fin j → Desingularization.N
 
 noncomputable def truncDegreeLe (N : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K := fun I => if I.degree ≤ N then coeff I f else 0
 
+omit [IsUltrametricDist K] in
 lemma coeff_truncDegreeLe (N : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K) (I : Fin j →₀ ℕ) :
     coeff I (truncDegreeLe N f) = if I.degree ≤ N then coeff I f else 0 := rfl
 
+omit [IsUltrametricDist K] in
 theorem coeff_mem_range_of_coeff_comp_map_mem_range {ε : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K} (h0 : ∀ m, constantCoeff (ε m) = 0) (H0 : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (hL : (Matrix.of fun x b => coeff (Finsupp.single b 1) (H0 x)).det ≠ 0)
     (he : ∀ x J, coeff J (Desingularization.NonarchimedeanAnalysis.Polydisc.comp ε (map i (H0 x))) ∈ i.range) : ∀ m J, coeff J (ε m) ∈ i.range := by
@@ -48,10 +51,10 @@ theorem coeff_mem_range_of_coeff_comp_map_mem_range {ε : Fin j → Desingulariz
       have hJe : J.degree = N + 1 := by omega
       set ε' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K := fun m => truncDegreeLe N (ε m) with hε'
       have h0' : ∀ m, constantCoeff (ε' m) = 0 := fun m => by
-        rw [← coeff_zero_eq_constantCoeff_apply, hε', coeff_truncDegreeLe, if_pos (by simp),
+        rw [← coeff_zero_eq_constantCoeff_apply, hε', coeff_truncDegreeLe, ite_eq_left (by simp),
           coeff_zero_eq_constantCoeff_apply, h0]
       have hd : ∀ m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (N + 1) (ε m - ε' m) := fun m J hJ => by
-        rw [map_sub, hε', coeff_truncDegreeLe, if_pos (by omega), sub_self]
+        rw [map_sub, hε', coeff_truncDegreeLe, ite_eq_left (by omega), sub_self]
       have hrng : ∀ m, ε' m ∈ coeffsInRangeSubring i := fun m I => by
         rw [hε', coeff_truncDegreeLe]; split_ifs with h
         · exact ih m I h
@@ -60,7 +63,7 @@ theorem coeff_mem_range_of_coeff_comp_map_mem_range {ε : Fin j → Desingulariz
         intro x
         have := coeff_comp_sub_coeff_comp_of_degree_eq_succ h0 h0' hd (map i (H0 x)) J hJe
         have hz : ∀ b, coeff J (ε b - ε' b) = coeff J (ε b) := fun b => by
-          rw [map_sub, hε', coeff_truncDegreeLe, if_neg hJ', sub_zero]
+          rw [map_sub, hε', coeff_truncDegreeLe, ite_eq_right hJ', sub_zero]
         simp only [hz, coeff_map] at this
         rw [← this]
         refine sub_mem (he x J) ?_

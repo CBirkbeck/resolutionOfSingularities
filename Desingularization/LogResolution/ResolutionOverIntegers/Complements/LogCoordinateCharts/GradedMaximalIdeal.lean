@@ -27,8 +27,8 @@ theorem mem_closure_of_mem_maxHomogeneousSubideal (hG : GradingProperties k) {j 
       letI : GradedRing (LexGrading.lexGrading G A) := gradedRingOfIsHomogeneous hG G hA; (P.homogeneousCore (LexGrading.lexGrading G A)).toIdeal)) :
     (z : K) ∈ AddSubmonoid.closure {x | x ∈ A ∧ Q x ∧ ∃ l, x ∈ G.pc l} := by
   classical
-  letI : DecidableEq (Lex (Fin j → ℤ)) := fun a b => LinearOrder.toDecidableEq a b
-  letI : GradedRing (LexGrading.lexGrading G A) := gradedRingOfIsHomogeneous hG G hA
+  let : DecidableEq (Lex (Fin j → ℤ)) := fun a b => LinearOrder.toDecidableEq a b
+  let : GradedRing (LexGrading.lexGrading G A) := gradedRingOfIsHomogeneous hG G hA
   have hhom := (P.homogeneousCore (LexGrading.lexGrading G A)).isHomogeneous
   have e := DirectSum.sum_support_decompose (LexGrading.lexGrading G A) z
   have e' : (z : K) = ∑ i ∈ (DirectSum.decompose (LexGrading.lexGrading G A) z).support,
@@ -45,6 +45,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem maximalIdeal_eq_span_singleton {R : Subalgebra k K} [IsLocalRing R] {f : K} (hf : f ∈ R) (hmax : nonUnitsIn R = spanIn R {f}) :
     maximalIdeal R = Ideal.span {(⟨f, hf⟩ : R)} := by
   ext y
@@ -57,6 +58,7 @@ theorem maximalIdeal_eq_span_singleton {R : Subalgebra k K} [IsLocalRing R] {f :
   · rintro ⟨a, ha⟩; exact ⟨a, a.2, by rw [← ha, Subalgebra.smul_def, smul_eq_mul]⟩
   · rintro ⟨c, hc, e⟩; exact ⟨⟨c, hc⟩, by rw [Subalgebra.smul_def, smul_eq_mul]; exact e.symm⟩
 
+omit [FaithfulSMul k K] in
 theorem comapMaximalIdeal_le_of_ne_zero_mem {A R : Subalgebra k K} (hRpt : IsChartPoint R) (hloc : IsLocalSubalgebra R) (hAR : IsLocalizationOf A R) {f : K}
     (hfN : f ∈ nonUnitsIn R) (hmax : nonUnitsIn R = spanIn R {f}) {P' : Ideal A} (hP' : P'.IsPrime)
     (hle : P' ≤ NormalAffineChart.comapMaximalIdeal hAR.1 hloc) {g : A} (hg : g ∈ P') (hg0 : (g : K) ≠ 0) : NormalAffineChart.comapMaximalIdeal hAR.1 hloc ≤ P' := by

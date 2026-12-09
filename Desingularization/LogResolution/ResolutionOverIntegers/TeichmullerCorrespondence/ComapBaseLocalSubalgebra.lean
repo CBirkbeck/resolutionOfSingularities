@@ -10,6 +10,7 @@ universe u
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_isNormalAffineChart_mem_spec {W : PointSpace Λ K} (hW : IsNormalVariety W) {R : Subalgebra Λ K} (hR : R ∈ W) :
     ∃ A : Subalgebra Λ K, IsNormalAffineChart A ∧ R ∈ spec A ∧ spec A ⊆ W := by
   obtain ⟨⟨s, -, -, hc, e⟩, -⟩ := hW
@@ -17,10 +18,12 @@ theorem exists_isNormalAffineChart_mem_spec {W : PointSpace Λ K} (hW : IsNormal
   obtain ⟨A, hA, hRA⟩ := Set.mem_iUnion₂.1 hR
   exact ⟨A, hc A hA, hRA, by rw [e]; exact Set.subset_biUnion_of_mem hA⟩
 
+omit [FaithfulSMul Λ K] in
 theorem isLocalSubalgebra_of_mem {W : PointSpace Λ K} (hW : IsNormalVariety W) {R : Subalgebra Λ K} (hR : R ∈ W) : IsLocalSubalgebra R := by
   obtain ⟨A, -, hRA, -⟩ := exists_isNormalAffineChart_mem_spec hW hR
   exact (NormalAffineChart.mem_spec_iff.1 hRA).1
 
+omit [FaithfulSMul Λ K] in
 theorem ideal_subset_of_isCoherentIdeal {W : PointSpace Λ K} (hW : IsNormalVariety W) {J : IdealSheaf Λ K} (hJ : IsCoherentIdeal W J) {R : Subalgebra Λ K}
     (hR : R ∈ W) : J R ⊆ R := by
   obtain ⟨A, hA, hRA, hAW⟩ := exists_isNormalAffineChart_mem_spec hW hR
@@ -34,11 +37,13 @@ theorem ideal_subset_of_isCoherentIdeal {W : PointSpace Λ K} (hW : IsNormalVari
   | add a b _ _ ha hb => exact add_mem ha hb
   | smul r a _ ha => rw [Subalgebra.smul_def, smul_eq_mul]; exact mul_mem r.2 ha
 
+omit [FaithfulSMul Λ K] in
 theorem eq_of_dominates {W : PointSpace Λ K} (hW : IsNormalVariety W) {R R' S : Subalgebra Λ K}
     (hR : R ∈ W) (hR' : R' ∈ W) (hS : IsLocalSubalgebra S) (h1 : Dominates S R) (h2 : Dominates S R') : R = R' := by
   obtain ⟨O, hO, hOS⟩ := AwayLocalization.exists_isValuationSubalgebra_dominates hS
   exact hW.2 R hR R' hR' O hO (NormalAffineChart.dominates_trans hOS h1) (NormalAffineChart.dominates_trans hOS h2)
 
+omit [FaithfulSMul Λ K] in
 theorem mem_spec_of_le {W : PointSpace Λ K} (hW : IsNormalVariety W) {A R : Subalgebra Λ K}
     (hA : spec A ⊆ W) (hR : R ∈ W) (hAR : A ≤ R) : R ∈ spec A := by
   have hL := isLocalSubalgebra_of_mem hW hR
@@ -46,6 +51,7 @@ theorem mem_spec_of_le {W : PointSpace Λ K} (hW : IsNormalVariety W) {A R : Sub
   have := eq_of_dominates hW (hA h1) hR hL h2 (NormalAffineChart.dominates_refl R)
   rw [← this]; exact h1
 
+omit [FaithfulSMul Λ K] in
 theorem pullback_subset {X : PointSpace Λ K} {J : IdealSheaf Λ K} (hJ : ∀ R ∈ X, J R ⊆ R) (R : Subalgebra Λ K) :
     pullback X J R ⊆ R := by
   intro x hx
@@ -56,6 +62,7 @@ theorem pullback_subset {X : PointSpace Λ K} {J : IdealSheaf Λ K} (hJ : ∀ R 
   | add a b _ _ ha hb => exact add_mem ha hb
   | smul r a _ ha => rw [Subalgebra.smul_def, smul_eq_mul]; exact mul_mem r.2 ha
 
+omit [FaithfulSMul Λ K] in
 theorem pullback_subset_nonUnitsIn {X : PointSpace Λ K} {J : IdealSheaf Λ K} (hJ : ∀ R ∈ X, J R ⊆ R) {R : Subalgebra Λ K}
     (h1 : (1 : K) ∉ pullback X J R) : pullback X J R ⊆ nonUnitsIn R := by
   intro x hx
@@ -97,6 +104,7 @@ theorem algebraMap_mem_nonUnitsIn_of_mem_comapBase {R' : Subalgebra Λ K'} {x : 
 
 variable [FaithfulSMul Λ K] [FaithfulSMul Λ K']
 
+omit [FaithfulSMul Λ K'] [FaithfulSMul Λ K] in
 theorem one_not_mem_pullToExtension {X : PointSpace Λ K} (hX : IsNormalVariety X) {J : IdealSheaf Λ K}
     {R : Subalgebra Λ K} (hR : R ∈ X) {R' : Subalgebra Λ K'} (hR' : IsLocalSubalgebra R') (hd : Dominates (comapBase R') R)
     (hJn : J R ⊆ nonUnitsIn R) : (1 : K') ∉ pullToExtension X J R' := by
@@ -110,6 +118,7 @@ theorem one_not_mem_pullToExtension {X : PointSpace Λ K} (hX : IsNormalVariety 
   rw [NormalAffineChart.spanIn_nonUnitsIn_eq hR'] at h2
   exact h2.2 ⟨one_mem _, one_ne_zero, by simp⟩
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ K'] in
 theorem one_mem_pullToExtension {X : PointSpace Λ K} {J : IdealSheaf Λ K} {R : Subalgebra Λ K} (hR : R ∈ X) {R' : Subalgebra Λ K'}
     (hd : Dominates (comapBase R') R) (h1 : (1 : K) ∈ J R) : (1 : K') ∈ pullToExtension X J R' :=
   Submodule.subset_span ⟨1, ⟨R, hR, hd, h1⟩, map_one _⟩

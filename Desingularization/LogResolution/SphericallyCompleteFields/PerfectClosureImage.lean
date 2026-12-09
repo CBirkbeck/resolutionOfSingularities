@@ -30,11 +30,12 @@ lemma isTrivialOn_primeSubfield : Desingularization.LogResolution.Henselization.
       (by have := (Fact.out : p.Prime).two_le; omega)).1 this
   rw [NormedField.valuation_apply]
   ext
-  simp only [coe_nnnorm, NNReal.coe_one]
+  simp only [coe_nnNorm, NNReal.coe_one]
   exact hn
 
 variable {Ω} {N : Type u} [NormedField N]
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist Ω] [CharP Ω p] in
 lemma pow_char_pow_add_mem {K' : Subfield Ω} {x : Ω} {e : ℕ} (h : x ^ (p ^ e) ∈ K') (d : ℕ) :
     x ^ (p ^ (e + d)) ∈ K' := by
   rw [pow_add, pow_mul]; exact K'.pow_mem h _
@@ -64,9 +65,11 @@ def perfectClosureImage (f : N →+* Ω) (K : Subfield N) : Subfield Ω where
     rintro x ⟨e, he⟩
     exact ⟨e, by rw [inv_pow]; exact Subfield.inv_mem _ he⟩
 
+omit [IsUltrametricDist Ω] in
 lemma map_le_perfectClosureImage (f : N →+* Ω) (K : Subfield N) : K.map f ≤ perfectClosureImage p f K :=
   fun x hx => ⟨0, by simpa using hx⟩
 
+omit [IsUltrametricDist Ω] in
 lemma exists_pow_char_pow_eq_of_mem_perfectClosureImage [IsAlgClosed Ω] (f : N →+* Ω) (K : Subfield N) {c : Ω} (hc : c ∈ perfectClosureImage p f K)
     (j : ℕ) : ∃ d ∈ perfectClosureImage p f K, d ^ (p ^ j) = c := by
   obtain ⟨e, he⟩ := hc
@@ -74,6 +77,7 @@ lemma exists_pow_char_pow_eq_of_mem_perfectClosureImage [IsAlgClosed Ω] (f : N 
   refine ⟨d, ⟨j + e, ?_⟩, hd⟩
   rw [pow_add, pow_mul, hd]; exact he
 
+omit [IsUltrametricDist Ω] in
 lemma algebraMap_primeSubfield_mem_perfectClosureImage (f : N →+* Ω) (K : Subfield N) (x : primeSubfield p Ω) :
     algebraMap (primeSubfield p Ω) Ω x ∈ perfectClosureImage p f K := by
   obtain ⟨y, hy⟩ := RingHom.mem_fieldRange.1 x.2

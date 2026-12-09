@@ -44,10 +44,10 @@ theorem exists_adic_expansion_of_monic (G : S[X]) (hG : G.Monic) :
     obtain ⟨Pi', hd, he⟩ := ih _ hQ
     refine ⟨fun k => if k = 0 then ψ %ₘ G else Pi' (k - 1), fun k => ?_, ?_⟩
     · by_cases hk : k = 0
-      · simp only [hk, if_true]; exact degree_modByMonic_lt _ hG
-      · simp only [hk, if_false]; exact hd _
+      · simp only [hk, ite_true]; exact degree_modByMonic_lt _ hG
+      · simp only [hk, ite_false]; exact hd _
     · rw [Finset.sum_range_succ']
-      simp only [if_true, pow_zero, mul_one, Nat.add_one_ne_zero, if_false, Nat.add_sub_cancel]
+      simp only [ite_true, pow_zero, mul_one, Nat.add_one_ne_zero, ite_false, Nat.add_sub_cancel]
       conv_lhs => rw [← modByMonic_add_div ψ G, he]
       rw [Finset.mul_sum, add_comm]
       congr 1

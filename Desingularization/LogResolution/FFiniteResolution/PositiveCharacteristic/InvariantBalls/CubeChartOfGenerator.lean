@@ -11,6 +11,7 @@ section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
   {v : ι → B.K} {N : ι → ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_of_mul_monomial_mem_cubeChartOfGenerator (L : CommutativeAlgebraHypotheses k) (hG : GaussExtensionProperties k) (hc : IsCube A B i v N) {affineChart : Subalgebra k A.K} {g : A.K}
     (hg : g ∈ affineChart) {R1 : Subalgebra k A.K} (hR1 : BirationalSubalgebras.IsPoint R1) (hA0 : affineChart ≤ R1) {f : A.K} {e : ι → ℤ}
     (hmem : i f * ∏ t, v t ^ e t ∈ BallFamilies.cubeChartOfGenerator i affineChart g v N) : f ∈ R1 := by

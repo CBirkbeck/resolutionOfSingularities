@@ -9,6 +9,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ}
 
+omit [IsLocalRing Λ] in
 theorem cokernelBoundOnChart_mono {S : EmbeddedPointData.{u} Λ p e t} {j : ℕ} {H : BundledBoundaryVariety.{u} Λ p t j} {ym : EquivariantMapToProductAffineSpace S H}
     {b : Fin (S.N + 1)} {a a' : ℕ} (haa : a ≤ a') {ch : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p H.F.π H.F.X}
     (h : CokernelBoundOnChart Λ p s t ym b a ch) : CokernelBoundOnChart Λ p s t ym b a' ch := by
@@ -44,22 +45,22 @@ theorem existsUniformCokernelBound_of_existsChartContainingCoordinates (hCh : Ex
       (hLF hB S c fd XT j H ym xm C hst b yb hyb ch hY hT)⟩
   choose Gch hGx Ga hGa using hG
   let U : Subalgebra Λ H.K → Subalgebra Λ H.K := fun x => if hx : Rel x then (Gch x hx).A else ⊤
-  haveI := hB.noeth
+  have := hB.noeth
   obtain ⟨sQ, hs, hcov⟩ := Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.boundaryPointsFiniteChartCover Λ inferInstance H.K j H.F (S.N + 1)
     (fun i => ym.ρ (yb i)) U (by
       intro x hx hZx hρ
       have hR : Rel x := ⟨hx, hZx, hρ⟩
-      simp only [U, dif_pos hR]
+      simp only [U, dite_eq_left hR]
       exact ⟨(Gch x hR).chart, (Gch x hR).sub, hGx x hR⟩)
   let f : Subalgebra Λ H.K → ℕ := fun y => if hy : Rel y then Ga y hy else 0
   refine ⟨sQ.sup f, fun x hx hZx hρ => ?_⟩
   obtain ⟨y, hys, hxy⟩ := hcov x hx hZx (hrel x hρ)
   have hy : Rel y := hs y hys
-  have hUy : U y = (Gch y hy).A := by simp only [U, dif_pos hy]
+  have hUy : U y = (Gch y hy).A := by simp only [U, dite_eq_left hy]
   rw [hUy] at hxy
   have hle : Ga y hy ≤ sQ.sup f := by
     have hsup := Finset.le_sup (f := f) hys
-    simp only [f, dif_pos hy] at hsup
+    simp only [f, dite_eq_left hy] at hsup
     exact hsup
   exact ⟨Gch y hy, hxy, cokernelBoundOnChart_mono hle (hGa y hy)⟩
 

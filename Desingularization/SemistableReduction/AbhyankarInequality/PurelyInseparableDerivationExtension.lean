@@ -65,6 +65,7 @@ lemma extendOnPoly_sub (P Q : K[X]) : extendOnPoly K D z v (P - Q) = extendOnPol
 
 variable {p : ℕ} [hp : Fact p.Prime] [CharP k p]
 
+omit hp in
 lemma natCast_char_eq_zero : (p : K) = 0 := by
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   apply Subtype.ext
@@ -74,7 +75,7 @@ lemma X_pow_sub_C_eq_minpoly (hz : z ∉ K) (hzp : z ^ p ∈ K) :
     (X ^ p - C (⟨z ^ p, hzp⟩ : K) : K[X]) = minpoly K z := by
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   apply minpoly.eq_of_irreducible_of_monic
-  · apply X_pow_sub_C_irreducible_of_prime hp.out
+  · apply irreducible_X_pow_sub_C_of_prime hp.out
     intro b hb
     apply hz
     have h1 : ((b : Ω) - z) ^ p = 0 := by
@@ -87,7 +88,8 @@ lemma X_pow_sub_C_eq_minpoly (hz : z ∉ K) (hzp : z ^ p ∈ K) :
   · simp
   · exact monic_X_pow_sub_C _ hp.out.ne_zero
 
-lemma isAlgebraic_of_pow_mem (hz : z ∉ K) (hzp : z ^ p ∈ K) : IsAlgebraic K z := by
+omit [CharP k p] in
+lemma isAlgebraic_of_pow_mem (_ : z ∉ K) (hzp : z ^ p ∈ K) : IsAlgebraic K z := by
   refine ⟨X ^ p - C (⟨z ^ p, hzp⟩ : K), X_pow_sub_C_ne_zero hp.out.pos _, ?_⟩
   simp
 
@@ -104,6 +106,7 @@ lemma extendOnPoly_eq_zero_of_aeval_eq_zero (hz : z ∉ K) (hzp : z ^ p ∈ K) (
     simp [hD]
   rw [h0, h1]; ring
 
+omit [CharP k p] in
 lemma mem_adjoin_simple_iff_exists_aeval (hz : z ∉ K) (hzp : z ^ p ∈ K) (x : Ω) :
     x ∈ K⟮z⟯ ↔ ∃ P : K[X], aeval z P = x := by
   rw [← IntermediateField.mem_toSubalgebra,

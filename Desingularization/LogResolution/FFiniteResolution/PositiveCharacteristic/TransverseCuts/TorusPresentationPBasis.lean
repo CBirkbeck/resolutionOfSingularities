@@ -20,7 +20,7 @@ theorem exists_mvPolynomial_of_mem_polynomialSubalgebra {S : Subalgebra k K} {σ
       · exact hf
       · exact S.zero_mem
     · refine ⟨MvPolynomial.X i, fun d => ?_, MvPolynomial.coe_X i⟩
-      rw [MvPolynomial.coeff_X']
+      rw [MvPolynomial.coeff_X]
       split_ifs
       · exact S.one_mem
       · exact S.zero_mem
@@ -79,5 +79,5 @@ theorem isPGenerating_top_of_union_component (hp : 1 < ringExpChar K) {j : ℕ} 
 
 theorem movesPBasisRationally_of_isTorusPresentation (hp : 1 < ringExpChar K) {j : ℕ} {G : TorusGrading k K j} {tor : LocalPresentation k K} (h : IsTorusPresentation G tor) :
     MovesPBasisRationally k tor.τ :=
-  ⟨_, isPGenerating_top_of_union_component hp G, fun f ⟨_, hf⟩ => isRationalModulo_expansion_of_mem_component h hf⟩
+  ⟨_, isPGenerating_top_of_union_component hp G, fun _ ⟨_, hf⟩ => isRationalModulo_expansion_of_mem_component h hf⟩
 end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.TorusCarriedAndCubeTorusProduct

@@ -12,6 +12,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable (V : PerfectCompleteValuation p O)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem exists_isUnit_map_monomial_eq_teichmuller_mul {n : ℕ} {S : Type w} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (j : S →+* WittVector p O) (τ : Fin n → O)
     (hx : ∀ i ∈ C.xs, ∃ w : WittVector p O, IsUnit w ∧ j (C.coord i) = WittVector.teichmuller p (τ i) * w)
     (e : Fin n → ℕ) (he : ∀ l ∉ C.xs, e l = 0) :
@@ -137,9 +138,9 @@ theorem untiltNorm_eq_of_isJacobianElement {π : IdealSheaf Λ K} {U U' : PointS
       obtain ⟨z, hz⟩ := lift_monomial_dvd_of_sub_eq_mul_definingEquation Vp c''.C j'' τ'' hlift (L.a i) (L'.a i) (fun l hl => L.a_zero i l hl)
         (fun l hl => L'.a_zero i l hl) (L.u i) (L'.u i) (L.u_unit i) (L'.u_unit i) _ hk
       refine ⟨z, ?_⟩
-      rw [hz, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, if_pos hi, L.hx i hi, sub_self]; exact zero_mem _
+      rw [hz, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, ite_eq_left hi, L.hx i hi, sub_self]; exact zero_mem _
     · refine ⟨j'' (kf i), ?_⟩
-      rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, if_neg hi]; simp only [map_one, one_mul, sub_self]; exact zero_mem _
+      rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, ite_eq_right hi]; simp only [map_one, one_mul, sub_self]; exact zero_mem _
   choose z hz using hz
   have h1 : ∀ i (l : Fin c''.n), j'' (L'.Φ (c.C.logFactor i)) * coeff (Finsupp.single l 1) (E' i) -
       (j'' (L.Φ (c.C.logFactor i)) * coeff (Finsupp.single l 1) (E i) +
@@ -154,8 +155,8 @@ theorem untiltNorm_eq_of_isJacobianElement {π : IdealSheaf Λ K} {U U' : PointS
   have h2 : ∀ i, j'' (L'.Φ (c.C.logFactor i)) - j'' (L.Φ (c.C.logFactor i)) ∈ Ideal.span {ξ} := by
     intro i
     by_cases hi : i ∈ c.C.xs
-    · rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, if_pos hi, ← map_sub, ← hkf, map_mul]; exact hξm _
-    · rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, if_neg hi]; simp only [map_one, sub_self]; exact zero_mem _
+    · rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, ite_eq_left hi, ← map_sub, ← hkf, map_mul]; exact hξm _
+    · rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, ite_eq_right hi]; simp only [map_one, sub_self]; exact zero_mem _
   have h3 : ∀ l : Fin c''.n, j'' L.v * coeff (Finsupp.single l 1) (J'' (c''.C.definingEquation p)) +
       WittVector.teichmuller p (∏ i, τ i ^ c.C.α i) *
         ∑ m, coeff (Finsupp.single m 1) hh * coeff (Finsupp.single l 1) (E m) ∈ Ideal.span {ξ} := by
@@ -174,13 +175,13 @@ theorem untiltNorm_eq_of_isJacobianElement {π : IdealSheaf Λ K} {U U' : PointS
     have h0 := (hzero _).2 hmem
     by_cases hi : i ∈ c.C.xs
     · obtain ⟨w, hw, hjw⟩ := hτ.1 i hi
-      rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, if_pos hi] at h0
+      rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, ite_eq_left hi] at h0
       have : (j''.comp L.Φ) (c.C.coord i) = j'' (L.Φ (c.C.coord i)) := rfl
       rw [← this, hjw, hmul, hTm, hunit _ hw, mul_one] at h0
       apply hτ.2.1
       exact Finset.prod_eq_zero (Finset.mem_univ i)
         (by rw [Vp.eq_zero _ h0]; exact zero_pow (by have := c.C.α_pos i hi; omega))
-    · rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, if_neg hi] at h0; simp only [map_one, hunit _ isUnit_one] at h0; exact one_ne_zero h0
+    · rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, ite_eq_right hi] at h0; simp only [map_one, hunit _ isUnit_one] at h0; exact one_ne_zero h0
   exact_mod_cast (untiltNorm_jacobianDet_eq_of_linear_congr Vp h hξ E E' (fun i => j'' (L.Φ (c.C.logFactor i))) (fun i => j'' (L'.Φ (c.C.logFactor i)))
     (fun i => j'' (kf i)) z (fun m => coeff (Finsupp.single m 1) hh)
     (fun l => coeff (Finsupp.single l 1) (J'' (c''.C.definingEquation p))) (j'' L.v) (∏ i, τ i ^ c.C.α i)

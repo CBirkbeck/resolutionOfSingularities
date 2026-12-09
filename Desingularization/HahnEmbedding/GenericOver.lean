@@ -74,9 +74,11 @@ theorem sup_adjoin_subset_closure_union (L : IntermediateField k κ) (B : Set κ
       exact (algebraicMatroid k κ).subset_closure _ (subset_univ _) (Or.inr hx)
   exact this
 
+omit [Field κ] in
 theorem isRkFinite_range [Finite J] (M : Matroid κ) (a : J → κ) : M.IsRkFinite (range a) :=
   Matroid.isRkFinite_of_finite _ (finite_range a)
 
+omit [Field κ] in
 theorem rkNat_range_le_card [Fintype J] (M : Matroid κ) (a : J → κ) :
     rkNat M (range a) ≤ Fintype.card J := by
   have h1 := M.eRk_le_encard (range a)
@@ -86,6 +88,7 @@ theorem rkNat_range_le_card [Fintype J] (M : Matroid κ) (a : J → κ) :
   rw [← cast_rkNat (isRkFinite_range M a)] at h1
   exact_mod_cast h1.trans h2
 
+omit [Field κ] in
 theorem relRkNat_range_le_card [Fintype J] {M : Matroid κ} (hB : M.IsRkFinite B) (a : J → κ) :
     relRkNat M (range a) B ≤ Fintype.card J :=
   (relRkNat_le_rkNat (isRkFinite_range M a) hB).trans (rkNat_range_le_card M a)

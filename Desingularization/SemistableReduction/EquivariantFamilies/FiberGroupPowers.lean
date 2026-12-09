@@ -19,9 +19,11 @@ variable {k K κ I : Type*} [Field k] [Field K] [Field κ] [Algebra k K] [Algebr
 
 namespace WordBaseData
 
+omit [IsAlgClosed κ] in
 theorem wordOnClasses_append {ι : Type} (A B : List (ParameterLetter ι (M * N))) (x : ι → κ) (y : Desingularization.AbsorbingWords.PointClassOver k κ v) :
     St.wordOnClasses hc (A ++ B) x y = St.wordOnClasses hc A x (St.wordOnClasses hc B x y) := List.foldr_append ..
 
+omit [IsAlgClosed κ] in
 theorem wordOnClasses_replicate {ι : Type} (k' : ℕ) (l : ParameterLetter ι (M * N)) (x : ι → κ) (y : Desingularization.AbsorbingWords.PointClassOver k κ v) :
     St.wordOnClasses hc (List.replicate k' l) x y = (St.classMap hc (x ∘ l.1) (aeval x l.2))^[k'] y := by
   induction k' with
@@ -51,10 +53,10 @@ theorem fiberGroupElement_zpow_apply {y₀ : Desingularization.AbsorbingWords.Po
     (((St.fiberGroupElement hc hsh hinf hn y₀ α s) ^ n).1 y).1 =
       (St.classMap hc α (if n < 0 then -s else s))^[n.natAbs] y.1 := by
   rcases n with k' | k'
-  · rw [Int.ofNat_eq_natCast, zpow_natCast, St.fiberGroupElement_pow_apply hc hsh hinf hn hα, if_neg (by omega)]
+  · rw [Int.ofNat_eq_natCast, zpow_natCast, St.fiberGroupElement_pow_apply hc hsh hinf hn hα, ite_eq_right (by omega)]
     rfl
   · rw [zpow_negSucc, ← inv_pow, St.fiberGroupElement_inv_pow_apply hc hsh hinf hn hα,
-      if_pos (Int.negSucc_lt_zero k')]
+      ite_eq_left (Int.negSucc_lt_zero k')]
     rfl
 
 variable {m : ℕ} (ε : Fin m → ℤ)

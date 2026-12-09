@@ -55,6 +55,7 @@ theorem chartUpDownValueOutsideGroup_of_isTrivialOnBase (hw : IsTrivialOnBase k 
 theorem chartUpDownSameValueGroup_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : ChartUpDownSameValueGroup k Ω w :=
   chartUpDownSameValueGroup_of_descendChart_toricRefinement hw (Charts.TrivialOnBase.existsChartOfAdjoinHenselRoot_of_isTrivialOnBase hw) (descendChart_of_isTrivialOnBase hw) (Charts.TrivialOnBase.toricRefinement_of_isTrivialOnBase hw)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsFarPrimitiveElement_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : ExistsFarPrimitiveElement k Ω w :=
   Desingularization.SemistableReduction.GoodCharts.existsFarPrimitiveElement_of_isTrivialOnBase hw
 

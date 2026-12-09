@@ -7,6 +7,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
 namespace AbhyankarInequalityForAllFrames
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_mem_ring_idealNorm_eq_of_isStable (L : LocalAlgebraInputs k) (A : LocalizedFrame k) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.IsStable J) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     ∃ f ∈ w.R, A.idealNorm J w = w.v f ∧ 0 < w.v f := by
   obtain ⟨hwX, h1, R, hR, c⟩ := hw
@@ -17,6 +18,7 @@ theorem exists_mem_ring_idealNorm_eq_of_isStable (L : LocalAlgebraInputs k) (A :
   have hpos := L.model.pos (L.model.self A.F).1 (NormalizedBlowup.isOpenSubspace_self L hv) hJ.1.1 hJ.1.2.2 ⟨hwX, h1, R, hR, c⟩
   exact ⟨g, c.1 (hTR hgT), hg, hg ▸ hpos⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_inv {K : Type u} [Field K] [Algebra k K] (w : Desingularization.LogRegularModels.SeminormPoint k K) {f : K} (hf : f ∈ w.R) (hp : 0 < w.v f) :
     w.v f⁻¹ = (w.v f)⁻¹ := by
   have hu : Desingularization.LogRegularModels.IsUnitIn w.R f := by
@@ -25,6 +27,7 @@ theorem toFun_inv {K : Type u} [Field K] [Algebra k K] (w : Desingularization.Lo
   rw [mul_inv_cancel₀ hu.2.1, w.one] at e
   exact eq_inv_of_mul_eq_one_right e.symm
 
+omit [Desingularization.PerfectBaseField k] in
 theorem trdeg_eq_effectiveDim_add_rank (L : LocalAlgebraInputs k) (A : LocalizedFrame k) : Algebra.trdeg k A.K = ((A.effectiveDim + A.rank : ℕ) : Cardinal) := by
   have h11 := (L.trdegResidueEqEffPlusRank A.K A.K A.j A.F A.F.G ⊤ (Subalgebra.topEquiv : (⊤ : Subalgebra k A.K) ≃ₐ[k] A.K).toAlgHom
     (NormalizedBlowup.top_mem_variety L A.F) (Subalgebra.topEquiv : (⊤ : Subalgebra k A.K) ≃ₐ[k] A.K).surjective
@@ -40,6 +43,7 @@ theorem trdeg_eq_effectiveDim_add_rank (L : LocalAlgebraInputs k) (A : Localized
 end AbhyankarInequalityForAllFrames
 
 open Desingularization.SemistableReduction.Cubes.AbhyankarInequalityForAllFrames in
+omit [Desingularization.PerfectBaseField k] in
 theorem abhyankarInequalityForAllFrames_of_localAlgebraInputs (L : LocalAlgebraInputs k) (_C : NormCalculus k) : AbhyankarInequalityForAllFrames k := by
   intro A w hw r a b hab hli
   choose f hfR hf hfpos using fun l => exists_mem_ring_idealNorm_eq_of_isStable L A (hab l).1 hw.1

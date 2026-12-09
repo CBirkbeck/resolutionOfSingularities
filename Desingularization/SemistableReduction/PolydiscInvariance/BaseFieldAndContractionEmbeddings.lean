@@ -10,27 +10,32 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] (hWeightedBoundPropert
   [Finite σ]
 include hWeightedBoundProperties hR
 
+omit [Finite σ] in
 theorem C_mem_boundedSeries (f : K) : (C f : MvPowerSeries σ K) ∈ boundedSeries hWeightedBoundProperties η hR σ :=
   ⟨_, (hWeightedBoundProperties.const (w := η) (ρ := fun _ : σ => (1 : ℝ)) (fun _ => zero_le_one)).1 f (by simp [hR])⟩
 
+omit [Finite σ] in
 theorem X_mem_boundedSeries (i : σ) : (X i : MvPowerSeries σ K) ∈ boundedSeries hWeightedBoundProperties η hR σ :=
   ⟨_, (hWeightedBoundProperties.const (w := η) (ρ := fun _ : σ => (1 : ℝ)) (fun _ => zero_le_one)).2 i⟩
 
 noncomputable def constBounded : K →+* boundedSeries hWeightedBoundProperties η hR σ :=
   (C : K →+* MvPowerSeries σ K).codRestrict (boundedSeries hWeightedBoundProperties η hR σ).toSubring (C_mem_boundedSeries hWeightedBoundProperties η hR)
 
+omit [Finite σ] in
 theorem coe_constBounded (f : K) : ((constBounded hWeightedBoundProperties η hR f : boundedSeries hWeightedBoundProperties η hR σ) : MvPowerSeries σ K) = C f := rfl
 
 noncomputable def contractionBounded (ω : SeriesAlgHom k K σ) (hfix : IsInvariantUnderUnitPolydisc η ω) : K →+* boundedSeries hWeightedBoundProperties η hR σ :=
   (ω : K →+* MvPowerSeries σ K).codRestrict (boundedSeries hWeightedBoundProperties η hR σ).toSubring
     (fun f => ⟨_, hfix f (by simp [hR])⟩)
 
+omit [Finite σ] in
 theorem coe_contractionBounded (ω : SeriesAlgHom k K σ) (hfix : IsInvariantUnderUnitPolydisc η ω) (f : K) :
     ((contractionBounded hWeightedBoundProperties η hR ω hfix f : boundedSeries hWeightedBoundProperties η hR σ) : MvPowerSeries σ K) = ω f := rfl
 
+omit [Finite σ] in
 theorem gaussNorm_apply_of_isDeformation (ω : SeriesAlgHom k K σ) (hω : IsDeformation ω) (hfix : IsInvariantUnderUnitPolydisc η ω) (f : K) : Desingularization.SemistableReduction.BallPresentations.gaussNorm η (ω f) = η.v f := by
   apply le_antisymm
-  · exact gaussNorm_le_of_isBoundedOnPolydisc hWeightedBoundProperties η hR (hfix f (by simp [hR]))
+  · exact gaussNorm_le_of_isBoundedOnPolydisc hWeightedBoundProperties η (hfix f (by simp [hR]))
   · have := le_gaussNorm hWeightedBoundProperties η hR (⟨_, hfix f (by simp [hR])⟩ : ω f ∈ boundedSeries hWeightedBoundProperties η hR σ) 0
     rwa [coeff_zero_eq_constantCoeff_apply, hω f] at this
 

@@ -12,6 +12,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {p : ℕ} [hp : Fact
 
 def targetMonomial (w : σ → Q) (I : σ → Fin p) : Q := ∏ m, w m ^ (I m : ℕ)
 
+omit [IsUltrametricDist Q] in
 lemma exists_common_denominator (R : Subring Q) {ι : Type} [Fintype ι] [DecidableEq ι] (a : ι → Q)
     (h : ∀ i, ∃ r ∈ R, ∃ s ∈ R, a i = r / s) : ∃ t ∈ R, t ≠ 0 ∧ ∀ i, a i * t ∈ R := by
   classical
@@ -82,7 +83,7 @@ theorem isAlmostOrthogonalPBasis_of_dense_subring (R : Subring Q) (F : Subfield 
     have hG : Continuous G := by fun_prop
     have hcl : IsClosed {b | 0 ≤ G b} := isClosed_le continuous_const hG
     have hsub : Set.pi Set.univ (fun _ => D) ⊆ {b | 0 ≤ G b} := fun b hb => by
-      simp only [Set.mem_setOf_eq, G, sub_nonneg]
+      simp only [Set.mem_ofPred_eq, G, sub_nonneg]
       exact forth b (fun I => hb I (Set.mem_univ _)) J
     have hmem : a ∈ closure (Set.pi Set.univ (fun _ => D)) := by
       rw [closure_pi_set]; exact fun I _ => hFD _ (ha I)

@@ -55,7 +55,7 @@ theorem exists_gaussPoint_of_card_lt (N : Subfield P) (hN : #N < #(Desingulariza
   by_cases hG0 : G = 0
   · simp [hG0]
   obtain ⟨I₀, hI₀, hmax⟩ := G.support.exists_max_image (fun I => ‖G.coeff I‖)
-    (by rw [Finset.nonempty_iff_ne_empty, Ne, MvPolynomial.support_eq_empty]; exact hG0)
+    (by rw [← Finset.ne_empty_iff_nonempty, Ne, MvPolynomial.support_eq_empty]; exact hG0)
   set c := G.coeff I₀ with hc
   have hc0 : c ≠ 0 := mem_support_iff.1 hI₀
   have hle : ∀ J, ‖G.coeff J‖ ≤ ‖c‖ := by
@@ -77,13 +77,13 @@ theorem exists_gaussPoint_of_card_lt (N : Subfield P) (hN : #N < #(Desingulariza
     rw [eval_eq, Finset.mul_sum]; refine Finset.sum_congr rfl fun J _ => ?_
     simp only [a, Finsupp.prod]; ring
   have hterm : ∀ J ∈ G.support, ‖a J * J.prod fun l e => z l ^ e‖ ≤ 1 := fun J _ => by
-    rw [norm_mul]; exact mul_le_one₀ (ha1 J) (norm_nonneg _) (hmono J)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (ha1 J)).trans (hmono J)
   let q : (Fin m →₀ ℕ) → F :=
     fun J => ⟨residue (a J), Subfield.subset_closure ⟨a J, ⟨haN J, ha1 J⟩, rfl⟩⟩
   let Q : MvPolynomial (Fin m) F := ∑ J ∈ G.support, monomial J (q J)
   have hQ : Q.coeff I₀ = 1 := by
     simp only [Q, coeff_sum, coeff_monomial]
-    rw [Finset.sum_eq_single I₀ (fun J _ hJ => if_neg hJ) (fun h => absurd hI₀ h), if_pos rfl]
+    rw [Finset.sum_eq_single I₀ (fun J _ hJ => ite_eq_right hJ) (fun h => absurd hI₀ h), ite_eq_left rfl]
     apply Subtype.ext
     show residue (c⁻¹ * c) = _
     rw [inv_mul_cancel₀ hc0, residue_one]; rfl

@@ -44,6 +44,7 @@ end Henselization
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem representingAutPreservesHenselization_of_isometricEvaluationExists (hEv : IsometricEvaluationExists k) (hInvRepresentsInv : InverseAutRepresentsInverse k) : RepresentingAutPreservesHenselization k := by
   intro K _ _ Ω _ _ _ _ N η P L a R₀ S p e g hEmb hBig hP hL hfin hg hloc hc hm hF hgiso hga hRep
   have hR : η.R = ⊤ := hP.1

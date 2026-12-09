@@ -9,11 +9,11 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs
 
 theorem tensorNormMultiplicative : TensorNormMultiplicative.{u} := by
   intro P E N _ _ _ _ _ _ i j hP hi hj
-  letI : Algebra P E := i.toAlgebra
-  letI : Algebra P N := j.toAlgebra
+  let : Algebra P E := i.toAlgebra
+  let : Algebra P N := j.toAlgebra
   have hE : ∀ c : P, ‖algebraMap P E c‖ = ‖c‖ := hi
   have hN : ∀ c : P, ‖algebraMap P N c‖ = ‖c‖ := hj
-  haveI := hP.ac
+  have := hP.ac
   obtain ⟨H, nH, uH, ψ, hψ, hcard⟩ := exists_ultrametric_field_ringHom_norm_eq hE hN hP.sph hP.onto
   refine ⟨H, nH, uH, ψ.comp Algebra.TensorProduct.includeLeftRingHom,
     ψ.comp (Algebra.TensorProduct.includeRight (R := P) (A := E) (B := N)).toRingHom,
@@ -54,7 +54,7 @@ theorem existsBigExtension_of_smallExtensionEmbeds {k : Type u} [Field k] (hU : 
   have hX0 : ℵ₀ ≤ #X := by
     have := Cardinal.mk_le_of_injective
       (Sum.inl_injective (α := ULift.{u} ℕ) (β := E ⊕ Quotient.out c))
-    simpa using this
+    simp
   have hXE : #E ≤ #X := Cardinal.mk_le_of_injective
     (Sum.inr_injective.comp Sum.inl_injective : Function.Injective
       (fun e : E => (Sum.inr (Sum.inl e) : X)))

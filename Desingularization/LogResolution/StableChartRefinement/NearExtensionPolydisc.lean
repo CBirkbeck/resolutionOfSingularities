@@ -37,10 +37,11 @@ theorem isGaussTuple_add {L : IntermediateField k F} {b : Fin N → F} {ρ : Fin
     IsGaussTuple (normValuation F) L.val (fun i => b i + t i) ρ := by
   have hb := (norm_eq_and_le_of_isGaussTuple hG).1
   have hq : ∀ (p : MvPolynomial (Fin N) L) (z : Fin N → F),
-      eval₂ (L.val : L →+* F) z (bind₁ (fun i => X i + C (t i)) p) =
+      eval₂ (L.val : L →+* F) z (aeval (fun i => X i + C (t i)) p) =
         eval₂ (L.val : L →+* F) (fun i => z i + t i) p := by
     intro p z
-    have := eval₂Hom_bind₁ (L.val : L →+* F) z (fun i => X i + C (t i)) p
+    have := map_aeval (fun i => X i + C (t i)) (eval₂Hom (L.val : L →+* F) z) p
+    rw [algebraMap_eq, eval₂Hom_comp_C] at this
     simp only [coe_eval₂Hom] at this
     rw [this]
     congr 1
@@ -50,7 +51,7 @@ theorem isGaussTuple_add {L : IntermediateField k F} {b : Fin N → F} {ρ : Fin
       ‖eval₂ (L.val : L →+* F) b p‖ ≤ ‖eval₂ (L.val : L →+* F) (fun i => b i + t i) p‖ := by
     intro p
     have h1 : eval₂ (L.val : L →+* F) b p =
-        eval₂ (L.val : L →+* F) (fun i => b i - t i) (bind₁ (fun i => X i + C (t i)) p) := by
+        eval₂ (L.val : L →+* F) (fun i => b i - t i) (aeval (fun i => X i + C (t i)) p) := by
       rw [hq]; simp
     rw [h1, ← hq]
     refine norm_eval₂_le_of_mem_polydisc hG (fun i => ?_) _

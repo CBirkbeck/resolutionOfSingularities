@@ -15,10 +15,12 @@ variable {P : Type u} [NormedField P] {n j : ℕ}
 noncomputable def appendPoint (a : Fin j → P) (x : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) : Fin n → P := fun m =>
   if h : (m : ℕ) < j then a ⟨m, h⟩ else x ⟨m, not_lt.1 h⟩
 
+omit [NormedField P] in
 lemma appendPoint_castLE (hj : j ≤ n) (a : Fin j → P) (x : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) (m : Fin j) :
     appendPoint a x (Fin.castLE hj m) = a m := by
   simp [appendPoint, m.2]
 
+omit [NormedField P] in
 lemma appendPoint_val (a : Fin j → P) (x : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) (m : Desingularization.NonarchimedeanAnalysis.FrameIndex n j) : appendPoint a x m.1 = x m := by
   have : ¬ ((m.1 : ℕ) < j) := not_lt.2 m.2
   simp [appendPoint, this]
@@ -79,6 +81,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {σ : Type}
   [LinearOrder σ] [Finite σ]
 
+omit [IsUltrametricDist P] [CompleteSpace P] [LinearOrder σ] [Finite σ] in
 lemma monomialEval_const_mul (c : P) (u : σ → P) (I : σ →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => c * u m) I = c ^ I.degree * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval u I := by
   classical
@@ -128,7 +131,7 @@ lemma exists_supNorm_sub_lt_norm_evalTsum (honto : ∀ r : ℝ, 0 ≤ r → ∃ 
     rw [hQc]; split_ifs
     · rw [hna, div_le_one hw1]; exact hmax I
     · simp
-  have hQI1 : ‖Q.coeff I1‖ = 1 := by rw [hQc, if_pos hI1F, hna, div_self hw1.ne']
+  have hQI1 : ‖Q.coeff I1‖ = 1 := by rw [hQc, ite_eq_left hI1F, hna, div_self hw1.ne']
   obtain ⟨u, hu1, hQu⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_norm_eval_eq_one Q hQ1 hQI1
   set x : σ → P := fun m => lam * u m with hx
   have hxr : ∀ m, ‖x m‖ ≤ r := fun m => by

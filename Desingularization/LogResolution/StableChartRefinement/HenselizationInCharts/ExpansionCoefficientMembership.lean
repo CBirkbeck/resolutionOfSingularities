@@ -7,6 +7,7 @@ namespace ExpansionCoefficients
 open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem expansionCoeff_algebraMap {E : IntermediateField k Ω} (τ : E →ₐ[k] PowerSeries E) (e : ℕ) (c : k) :
     expansionCoeff τ e (algebraMap k E c) = if e = 0 then algebraMap k Ω c else 0 := by
   simp only [expansionCoeff, AlgHom.commutes, PowerSeries.algebraMap_apply, PowerSeries.coeff_C]

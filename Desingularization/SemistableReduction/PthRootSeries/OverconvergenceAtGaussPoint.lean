@@ -15,7 +15,7 @@ theorem isOverconvergent_of_rational_approx_at_gaussPoint {P Q : Type u} [Normed
     (φ : Fin j → MvPowerSeries (Option (Fin j)) P)
     {B : ℝ} (hB1 : 1 ≤ B) (hB : ∀ m I, ‖MvPowerSeries.coeff I (β m)‖ ≤ B) (hlam : ‖lam‖ ≤ B)
     (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β))
-    (hinjQ : ∀ x x' : Fin j → Q, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x' →
+    (_ : ∀ x x' : Fin j → Q, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x' →
       (∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum x (MvPowerSeries.map ι (β m)) = Desingularization.NonarchimedeanAnalysis.evalTsum x' (MvPowerSeries.map ι (β m))) → x = x')
     (hinjP : ∀ x x' : Fin j → P, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x' → (∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum x (β m) = Desingularization.NonarchimedeanAnalysis.evalTsum x' (β m)) → x = x')
     (hflowP : ∀ b : P, ‖b‖ < 1 →
@@ -224,12 +224,12 @@ theorem isOverconvergent_of_rational_approx_at_gaussPoint {P Q : Type u} [Normed
             MvPowerSeries.coeff (Finsupp.single none (n / q)) (φ l) else 0) * t ^ n) (U (t ^ q) l) := by
           refine (hinj.hasSum_iff ?_).1 ?_
           · intro n hn
-            rw [if_neg, zero_mul]
+            rw [ite_eq_right, zero_mul]
             rintro ⟨k, rfl⟩
             exact hn ⟨k, rfl⟩
           · convert s2 using 1
             funext e
-            simp only [Function.comp_apply, dvd_mul_right, if_true, Nat.mul_div_cancel_left e hq0,
+            simp only [Function.comp_apply, dvd_mul_right, ite_true, Nat.mul_div_cancel_left e hq0,
               pow_mul]
         have := s1.sub s3
         rw [congrFun (hZU t ht) l, sub_self] at this
@@ -239,7 +239,7 @@ theorem isOverconvergent_of_rational_approx_at_gaussPoint {P Q : Type u} [Normed
         rw [e]; exact this
     intro e
     have := congrFun hd0 (q * e)
-    simp only [hdd, Pi.zero_apply, dvd_mul_right, if_true, Nat.mul_div_cancel_left e hq0,
+    simp only [hdd, Pi.zero_apply, dvd_mul_right, ite_true, Nat.mul_div_cancel_left e hq0,
       sub_eq_zero] at this
     exact this.symm
   refine ⟨‖πR‖ ^ q, ρ₂, one_lt_pow₀ (by rw [hπR]; exact hR1) (by omega), hρ₂1, fun l e => ?_⟩

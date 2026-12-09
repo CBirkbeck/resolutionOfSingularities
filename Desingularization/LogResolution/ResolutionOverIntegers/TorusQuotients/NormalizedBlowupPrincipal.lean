@@ -24,7 +24,7 @@ theorem isMonomialIdealAt_pullback_of_liesOver (hB : Desingularization.LogResolu
 theorem dominatesSpace_normalizedBlowup_of_isPrincipalAt (hVa : VarietyProperties k) (hN2 : NormalizedBlowupCalculus k) {V W' : PointSpace k K} {c : IdealSheaf k K} (hV : IsNormalVariety V)
     (hc : IsCoherentIdeal V c) (hW' : IsNormalVariety W') (hWV : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver W' V) (h : ∀ R ∈ W', IsPrincipalAt (pullback V c) R) :
     DominatesSpace W' (normalizedBlowup V c) :=
-  (hN2.over_iff hV hc (fun R hR => isChartPoint_of_mem hVa hW' hR) hWV).1 h
+  (hN2.over_iff hV hc (fun _ hR => isChartPoint_of_mem hVa hW' hR) hWV).1 h
 
 theorem isNormalVariety_and_liesOver_of_isRegularLogBlowup (hM : ModelProperties k) (hVa : VarietyProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hN2 : NormalizedBlowupCalculus k) {j : ℕ} {F : EquivariantBoundaryVariety k K j}
     {I : IdealSheaf k K} {V S : PointSpace k K} (hl : IsRegularInvariantOpenOfModel F I V) (hS : IsRegularLogBlowup F V S) :

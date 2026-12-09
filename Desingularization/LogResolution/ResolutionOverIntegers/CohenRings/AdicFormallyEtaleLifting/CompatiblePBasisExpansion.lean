@@ -96,10 +96,10 @@ theorem hasCompatiblePBasisExpansion_pow_mul_prod (hp : 0 < p) (hb : ∀ i, π (
     fun α => if α = γ0 then xh * ∏ i, b i ^ (γ i / p) else 0, 0, 0, fun α => ?_, by simp, ?_, ?_⟩
   · dsimp only; split_ifs <;> simp [map_prod, hx, hb]
   · rw [prod_pow_eq_pow_mul_monomial hp t γ]
-    simp only [ite_pow, zero_pow hp.ne', ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [ite_pow, zero_pow hp.ne', ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     ring
   · rw [prod_pow_eq_pow_mul_monomial hp b γ]
-    simp only [ite_pow, zero_pow hp.ne', ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [ite_pow, zero_pow hp.ne', ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     ring
 
 theorem hasCompatiblePBasisExpansion_sum (hp : p.Prime) (hb : ∀ i, π (b i) = φ (t i)) {ι : Type*} (F : Finset ι) (x : ι → S)

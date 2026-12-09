@@ -27,7 +27,7 @@ omit [PerfectRing P p] in
 lemma coeff_pow_char_pow_eq_coeff_expand (g : MvPowerSeries (Fin m) P) (L : Fin m →₀ ℕ) :
     coeff L (g ^ p ^ N) = (coeff L (expand (p ^ N)
       (pow_ne_zero N (Fact.out : p.Prime).ne_zero) g)) ^ p ^ N := by
-  haveI : ExpChar P p := ExpChar.prime (Fact.out : p.Prime)
+  have : ExpChar P p := ExpChar.prime (Fact.out : p.Prime)
   rw [← map_iterateFrobenius_expand p (Fact.out : p.Prime).ne_zero g N, coeff_map,
     iterateFrobenius_def]
 
@@ -49,7 +49,7 @@ lemma eq_sum_monomial_mul_iterateRootComponent_pow (f : MvPowerSeries (Fin m) P)
     omega
   have hI : expVectorOfFin N K0 + p ^ N • Jq = I := by rw [← hIq]; exact add_tsub_cancel_of_le hK0
   rw [Finset.sum_eq_single K0]
-  · rw [coeff_monomial_mul, if_pos hK0, one_mul, coeff_pow_char_pow_eq_coeff_expand, hIq, coeff_expand_smul, coeff_iterateRootComponent, hI,
+  · rw [coeff_monomial_mul, ite_eq_left hK0, one_mul, coeff_pow_char_pow_eq_coeff_expand, hIq, coeff_expand_smul, coeff_iterateRootComponent, hI,
       iterateFrobeniusEquiv_symm_pow]
   · intro K _ hK
     rw [coeff_monomial_mul]
@@ -96,13 +96,14 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [Fact p.Pr
 omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma coeff_map_pow_char_pow_eq_zero (tay : E →+* MvPowerSeries (Fin m) E) (N : ℕ) (a : E) (J : Fin m →₀ ℕ)
     (hJ0 : J ≠ 0) (hJ : ∀ l, J l < p ^ N) : coeff J (tay (a ^ p ^ N)) = 0 := by
-  haveI : ExpChar E p := ExpChar.prime (Fact.out : p.Prime)
+  have : ExpChar E p := ExpChar.prime (Fact.out : p.Prime)
   rw [map_pow, ← map_iterateFrobenius_expand p (Fact.out : p.Prime).ne_zero (tay a) N, coeff_map]
   obtain ⟨l, hl⟩ : ∃ l, J l ≠ 0 := by
     by_contra h; push Not at h; exact hJ0 (Finsupp.ext h)
   have hnd : ¬ p ^ N ∣ J l := fun hd => hl (Nat.eq_zero_of_dvd_of_lt hd (hJ l))
   rw [coeff_expand_of_not_dvd _ _ _ hnd, map_zero]
 
+omit [IsUltrametricDist P] in
 lemma isBdd_iterateRootComponent {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (N : ℕ) (K : Fin m → Fin (p ^ N)) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (iterateRootComponent N f K) := by
   obtain ⟨C0, hC⟩ := hf
@@ -117,6 +118,7 @@ lemma isBdd_iterateRootComponent {f : MvPowerSeries (Fin m) P} (hf : Desingulari
     exact ((le_self_pow₀ h1.le (pow_ne_zero N (Fact.out : p.Prime).ne_zero)).trans ht).trans
       (le_max_right _ _)
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLe_iterateRootComponent {f : MvPowerSeries (Fin m) P} (hf : CoeffNormLe 1 f) (N : ℕ) (K : Fin m → Fin (p ^ N)) :
     CoeffNormLe 1 (iterateRootComponent N f K) := by
   intro J
@@ -141,6 +143,7 @@ noncomputable def taylorCoeff (N : ℕ) (f : O) (J : Fin m →₀ ℕ) : O :=
 
 variable {hO u}
 
+omit [IsUltrametricDist P] in
 lemma eq_sum_prod_pow_mul_iterateRootComponentBounded_pow (hu : ∀ l, (u l : MvPowerSeries (Fin m) P) = X l) (N : ℕ) (f : O) :
     f = ∑ K : Fin m → Fin (p ^ N), (∏ l, u l ^ (K l : ℕ)) * iterateRootComponentBounded hO N f K ^ p ^ N := by
   apply Subtype.ext
@@ -161,7 +164,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [Fact p.Pr
 omit [NormedField P] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma coeff_pow_char_pow_eq_zero (g : MvPowerSeries (Fin m) E) (N : ℕ) (J : Fin m →₀ ℕ)
     (hJ0 : J ≠ 0) (hJ : ∀ l, J l < p ^ N) : coeff J (g ^ p ^ N) = 0 := by
-  haveI : ExpChar E p := ExpChar.prime (Fact.out : p.Prime)
+  have : ExpChar E p := ExpChar.prime (Fact.out : p.Prime)
   rw [← map_iterateFrobenius_expand p (Fact.out : p.Prime).ne_zero g N, coeff_map]
   obtain ⟨l, hl⟩ : ∃ l, J l ≠ 0 := by
     by_contra h; push Not at h; exact hJ0 (Finsupp.ext h)
@@ -171,6 +174,7 @@ lemma coeff_pow_char_pow_eq_zero (g : MvPowerSeries (Fin m) E) (N : ℕ) (J : Fi
 variable (hu : ∀ l, (u l : MvPowerSeries (Fin m) P) = X l)
 include hu
 
+omit [IsUltrametricDist P] in
 theorem coeff_map_eq_taylorCoeff (ψ : O →+* E) (tay : E →+* MvPowerSeries (Fin m) E)
     (htc : ∀ x, constantCoeff (tay x) = x) (htu : ∀ l, tay (ψ (u l)) = C (ψ (u l)) + X l)
     (N : ℕ) (f : O) (J : Fin m →₀ ℕ) (hJ : ∀ l, J l < p ^ N) :
@@ -195,6 +199,7 @@ theorem coeff_map_eq_taylorCoeff (ψ : O →+* E) (tay : E →+* MvPowerSeries (
     rw [coeff_pow_char_pow_eq_zero _ N J2 hJ2 hle, mul_zero]
   · intro h; exact absurd (Finset.HasAntidiagonal.mem_antidiagonal.2 (add_zero J)) h
 
+omit [IsUltrametricDist P] in
 theorem constantCoeff_taylorCoeff (N : ℕ) (f : O) (J : Fin m →₀ ℕ) (hJ : ∀ l, J l < p ^ N) :
     constantCoeff (taylorCoeff hO u N f J : MvPowerSeries (Fin m) P) =
       coeff J (f : MvPowerSeries (Fin m) P) := by
@@ -215,11 +220,11 @@ theorem constantCoeff_taylorCoeff (N : ℕ) (f : O) (J : Fin m →₀ ℕ) (hJ :
   set KJ : Fin m → Fin (p ^ N) := fun l => ⟨J l, hJ l⟩ with hKJdef
   have hKJ : expVectorOfFin N KJ = J := by ext l; simp [expVectorOfFin, KJ]
   rw [Finset.sum_eq_single KJ]
-  · rw [if_pos hKJ.symm, one_mul]
+  · rw [ite_eq_left hKJ.symm, one_mul]
     show (constantCoeff (iterateRootComponent N (f : MvPowerSeries (Fin m) P) KJ)) ^ p ^ N = _
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_iterateRootComponent, smul_zero, add_zero, iterateFrobeniusEquiv_symm_pow, hKJ]
   · intro K _ hK
-    rw [if_neg, zero_mul]
+    rw [ite_eq_right, zero_mul]
     intro h; apply hK
     funext l; apply Fin.ext
     have := congrArg (fun F => F l) h
@@ -238,7 +243,7 @@ lemma coeffsCoeffNormLeOne_mul {A B : MvPowerSeries (Fin m) O} (hA : CoeffsCoeff
   rw [MulMemClass.coe_mul]
   simpa using (hA q.1).mul zero_le_one zero_le_one (hB q.2)
 
-omit hu in
+omit hu [IsUltrametricDist P] in
 lemma coeffsCoeffNormLeOne_one : CoeffsCoeffNormLeOne (1 : MvPowerSeries (Fin m) O) := by
   classical
   intro J

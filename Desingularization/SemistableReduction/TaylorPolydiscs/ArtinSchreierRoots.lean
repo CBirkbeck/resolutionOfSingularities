@@ -71,6 +71,7 @@ theorem norm_artinSchreier_root_le {p : ℕ} (hp : 2 ≤ p) {π y : H} {c : ℝ}
       _ < ‖y‖ ^ p := pow_lt_pow_left₀ h2 (Real.rpow_nonneg hc _) hp0
   linarith
 
+omit [IsUltrametricDist H] in
 lemma max_norm_rpow_inv_lt_one {p : ℕ} (hp : 2 ≤ p) {π : H} (hπ : ‖π‖ < 1) {c : ℝ} (hc : 0 ≤ c) (hc1 : c < 1) :
     max ‖π‖ (c ^ ((p : ℝ)⁻¹)) < 1 :=
   max_lt hπ (Real.rpow_lt_one hc hc1 (inv_pos.2 (by exact_mod_cast (by omega : 0 < p))))
@@ -79,6 +80,7 @@ lemma norm_lt_one_of_artinSchreier_root {p : ℕ} (hp : 2 ≤ p) {π y d : H} (h
     (h : y ^ p - π ^ (p - 1) * y = d) : ‖y‖ < 1 :=
   (norm_artinSchreier_root_le hp (norm_nonneg d) (h ▸ le_rfl)).trans_lt (max_norm_rpow_inv_lt_one hp hπ (norm_nonneg d) hd)
 
+omit [IsUltrametricDist H] in
 theorem norm_sub_eq_of_artinSchreier_eq {p : ℕ} [Fact p.Prime] [CharP H p] {π y y' : H}
     (h : y ^ p - π ^ (p - 1) * y = y' ^ p - π ^ (p - 1) * y') (hne : y ≠ y') : ‖y - y'‖ = ‖π‖ := by
   have hp := (Fact.out : p.Prime).two_le
@@ -95,9 +97,11 @@ theorem norm_sub_eq_of_artinSchreier_eq {p : ℕ} [Fact p.Prime] [CharP H p] {π
 
 noncomputable def artinSchreierPoly (p : ℕ) (π d : H) : H[X] := X ^ p - C (π ^ (p - 1)) * X - C d
 
+omit [IsUltrametricDist H] in
 lemma eval_artinSchreierPoly (p : ℕ) (π d y : H) : (artinSchreierPoly p π d).eval y = y ^ p - π ^ (p - 1) * y - d := by
   simp [artinSchreierPoly]
 
+omit [IsUltrametricDist H] in
 lemma natDegree_artinSchreierPoly {p : ℕ} (hp : 2 ≤ p) (π d : H) : (artinSchreierPoly p π d).natDegree = p := by
   unfold artinSchreierPoly
   rw [sub_eq_add_neg, natDegree_add_eq_left_of_natDegree_lt, sub_eq_add_neg,
@@ -110,11 +114,13 @@ lemma natDegree_artinSchreierPoly {p : ℕ} (hp : 2 ≤ p) (π d : H) : (artinSc
     · rw [natDegree_neg, natDegree_X_pow]
       exact ((natDegree_C_mul_le _ _).trans natDegree_X_le).trans_lt (by omega)
 
+omit [IsUltrametricDist H] in
 lemma artinSchreierPoly_ne_zero {p : ℕ} (hp : 2 ≤ p) (π d : H) : artinSchreierPoly p π d ≠ 0 := by
   intro h
   have := natDegree_artinSchreierPoly hp π d
   rw [h, natDegree_zero] at this; omega
 
+omit [IsUltrametricDist H] in
 lemma separable_artinSchreierPoly {p : ℕ} [Fact p.Prime] [CharP H p] {π : H} (hπ : π ≠ 0) (d : H) :
     (artinSchreierPoly p π d).Separable := by
   rw [separable_def]
@@ -141,10 +147,10 @@ lemma inOpenPolydisc_artinSchreierMap {p : ℕ} (hp : 2 ≤ p) {a : Fin j} {π :
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
     · rw [norm_pow]; exact pow_lt_one₀ (norm_nonneg _) (hy a) (by omega)
     · rw [norm_neg, norm_mul, norm_pow]
-      exact mul_lt_one_of_nonneg_of_lt_one_left (pow_nonneg (norm_nonneg _) _)
-        (pow_lt_one₀ (norm_nonneg _) hπ (by omega)) (hy a).le
+      exact (mul_le_of_le_one_right (pow_nonneg (norm_nonneg _) _) (hy a).le).trans_lt (pow_lt_one₀ (norm_nonneg _) hπ (by omega))
   · exact hy m
 
+omit [IsUltrametricDist H] in
 lemma encard_preimage_artinSchreierMap_le {p : ℕ} (hp : 2 ≤ p) (a : Fin j) (π : H) (t : Fin j → H) :
     {y | Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y ∧ artinSchreierMap p a π y = t}.encard ≤ p := by
   classical
@@ -160,7 +166,7 @@ lemma encard_preimage_artinSchreierMap_le {p : ℕ} (hp : 2 ≤ p) (a : Fin j) (
     by_cases hm : m = a
     · rw [hm, e]
     · have h1 := congrFun hy m; have h2 := congrFun hy' m
-      simp only [artinSchreierMap, if_neg hm] at h1 h2
+      simp only [artinSchreierMap, ite_eq_right hm] at h1 h2
       rw [h1, h2]
   refine (Set.encard_le_encard_of_injOn hmaps hinj).trans ?_
   rw [Set.encard_coe_eq_coe_finsetCard]
@@ -178,7 +184,7 @@ lemma encard_preimage_artinSchreierMap_eq_of_isAlgClosed {p : ℕ} [Fact p.Prime
     by_cases hm : m = a
     · rw [hm, e]
     · have h1 := congrFun hy m; have h2 := congrFun hy' m
-      simp only [artinSchreierMap, if_neg hm] at h1 h2
+      simp only [artinSchreierMap, ite_eq_right hm] at h1 h2
       rw [h1, h2]
   have himg : (fun y : Fin j → H => y a) '' {y | Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y ∧ artinSchreierMap p a π y = t} =
       ((artinSchreierPoly p π (t a)).roots.toFinset : Set H) := by

@@ -29,7 +29,7 @@ theorem existsIndexDivisorCharP (p : ℕ) [Fact p.Prime] : ExistsIndexDivisorCha
         have hc : c = (n : (⊥ : Subfield K)) := Subtype.ext (by rw [hn]; simp)
         subst hc
         simp only [map_natCast, RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-          MonoidHom.coe_coe] }
+          MonoidHom.coe_ofClass] }
   have hco : ∀ m g, Desingularization.LogResolution.AlgClosedValuedFields.familyCoeff θ' m g = powerSeriesCoeff θ m g := fun _ _ => rfl
   have hS' : Desingularization.LogResolution.AlgClosedValuedFields.AlmostIterativeTaylorExpansion v θ' ρ (toSubalgebraPrimeSubfield p A) c :=
     ⟨hS.pos, hS.lt, fun g => by rw [hco]; exact hS.const g, hS.irr, hS.conv, hS.stab, hS.unit, hS.characterDegree,

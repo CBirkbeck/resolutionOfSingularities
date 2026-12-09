@@ -43,8 +43,8 @@ lemma eq_zero_of_sum_mul_pow_lt_natDegree_eq_zero (hx : IsIntegral K x) (a : ℕ
   intro j hj
   have := congrArg (fun q : K[X] => q.coeff j) hq0
   simp only [hq, finsetSum_coeff, coeff_C_mul_X_pow, Polynomial.coeff_zero] at this
-  rw [Finset.sum_eq_single j (fun b _ hb => if_neg (Ne.symm hb)) (fun h' => absurd (Finset.mem_range.2 hj) h'),
-    if_pos rfl] at this
+  rw [Finset.sum_eq_single j (fun b _ hb => ite_eq_right (Ne.symm hb)) (fun h' => absurd (Finset.mem_range.2 hj) h'),
+    ite_eq_left rfl] at this
   exact congrArg Subtype.val this
 
 end
@@ -131,7 +131,7 @@ theorem exists_ringEquiv_point_evalTsum_eq_of_isRoot {p : ℕ} [CharP Q p] (hMT 
   set mc : ℕ → MvPowerSeries (Fin m) (carrierImage hO ζ) := fun j => map ((eι : Q →+* carrierImage hO ζ).comp i) (mk j)
     with hmc_def
   have hmcmap : ∀ j, map (carrierImage hO ζ).subtype (mc j) = map ((carrierEmbedding hO ζ).comp i) (mk j) := by
-    intro j; ext I; simp only [hmc_def, coeff_map]; try rfl
+    intro j; ext I; simp only [hmc_def, coeff_map]; rfl
   have hmc : ∀ j, Desingularization.NonarchimedeanAnalysis.IsRestricted (mc j) ∧ Desingularization.NonarchimedeanAnalysis.evalTsum (basisSeriesImage hO ζ hτR) (map (carrierImage hO ζ).subtype (mc j)) =
       ((minpoly (coeffFieldAdjoinClosure i hO ζ ψ hwA (K' := K')) y').coeff j : H) := fun j =>
     ⟨isRestricted_map _ (fun x => (heιn (i x)).trans (hi x)) (hmk j).1, by rw [hmcmap, hev j]⟩
@@ -217,7 +217,7 @@ theorem exists_ringEquiv_point_evalTsum_eq_of_isRoot {p : ℕ} [CharP Q p] (hMT 
     conv_rhs => rw [← σ'.apply_symm_apply x]
     rw [hσ'n]
   have hfc1 : fc dP = 1 := by
-    refine eq_one_of_evalTsum_map_eq_one (hO := hO) (ζ := ζ) (hζ := hζ) (ψ := ψ) (hwA := hwA) (carrierImage hO ζ).subtype hG
+    refine eq_one_of_evalTsum_map_eq_one (hO := hO) (ζ := ζ) (ψ := ψ) (hwA := hwA) (carrierImage hO ζ).subtype hG
       (fun x => x.2) (fun x => rfl) (hfcR dP) ?_
     rw [hfc dP, hge dP, hdP, (minpoly.monic hintP).coeff_natDegree]; rfl
   have hω'n : ∀ l, ‖ω' l‖ ≤ 1 := fun l => by rw [hω', heιn]; exact hω l

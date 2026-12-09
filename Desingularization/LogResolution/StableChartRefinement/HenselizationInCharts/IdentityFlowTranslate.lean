@@ -16,7 +16,7 @@ variable {L : IntermediateField k Ω} (A : PowerSeriesFlow L) (C : ValuationChar
   (hα : ScaledCoeffsMemCenterRing A C (z : Ω)) {c : Ω}
 
 theorem isInUnitBall_translateIdentityAlgHom (hnull : ∀ f : C.R, TendsToZero (fun e => (scaledCoeff A C z hα e f : Ω))) (hc : ‖c‖ = 1)
-    (hβ : ¬ ExistsScaledCoeffNormOne A C (z : Ω)) (hU : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.UniformlyCloseOfGroundClose k Ω (normValuation Ω)) (κ : Subfield Ω) (hG : C.IsCenterOfFiniteType κ)
+    (hβ : ¬ ExistsScaledCoeffNormOne A C (z : Ω)) (hU : Desingularization.LogResolution.LocalUniformizationCharts.UniformlyCloseOfGroundClose k Ω (normValuation Ω)) (κ : Subfield Ω) (hG : C.IsCenterOfFiniteType κ)
     (hκ : ∀ y ∈ κ, y ∈ A.Sg) (hSg : (A.Sg : Set Ω) ⊆ C.R) (hz1 : ‖(z : Ω)‖ < 1) :
     IsInUnitBall C.R C.x (translateIdentityAlgHom A C z hα hnull hc.le) := by
   have hlink : ∀ f : C.R, (f : Ω) ∈ κ → ‖translateIdentityAlgHom A C z hα hnull hc.le f - f‖ ≤ ‖(z : Ω)‖ := by
@@ -97,7 +97,7 @@ theorem isFlowTranslate_translateIdentityAlgHom (hnull : ∀ f : C.R, TendsToZer
     rw [translateIdentityAlgHom_apply]
     refine translateIdentityEval_eq_self_of_scaledCoeff_eq_zero A C z hα f (fun e he => ?_)
     apply Subtype.ext
-    rw [coe_scaledCoeff, hgf, coeff_of_eq_C A e g hτ, if_neg he, mul_zero]
+    rw [coe_scaledCoeff, hgf, coeff_of_eq_C A e g hτ, ite_eq_right he, mul_zero]
     rfl
   · let co : ℕ → C.R := fun e => ⟨A.coeff e f, hSg (A.Sg_co f e hf)⟩
     refine ⟨co, fun e => rfl, ?_⟩

@@ -24,7 +24,7 @@ theorem exists_supNorm_le_one_algebraicIndependent_reduction [Fact p.Prime] [Cha
       AlgebraicIndependent (Desingularization.NonarchimedeanAnalysis.NormResidueField E.Q) (fun l => reduction (tensorLiftThroughFieldHull Y E (y' l))) := by
   classical
   have hiso : ∀ x, ‖(E.i : P →+* E.Q) x‖ = ‖x‖ := fun x => E.iso x
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P) p :=
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P) p :=
     charP_of_injective_algebraMap (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P)).injective p
   obtain ⟨y, hy1, hg⟩ := Y.T.indep
   have rep : ∀ l, ∃ (N : ℕ) (a : Fin N → Y.T.K') (hh : Fin N → (⊤ : IntermediateField k K)),

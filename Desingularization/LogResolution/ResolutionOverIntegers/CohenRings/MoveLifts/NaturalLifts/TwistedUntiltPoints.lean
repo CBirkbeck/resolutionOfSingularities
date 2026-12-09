@@ -53,7 +53,7 @@ theorem definingEquation_mem_span_untiltGenerator (hC : UntiltFieldIsValued Vp) 
     {c : ZariskiChart p π U} {Q : UntiltPoint Vp k K' tt} {j : c.S →+* WittVector p O} {τ : Fin c.n → O}
     (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c ι Q j τ) :
     j (c.C.definingEquation p) ∈ Ideal.span {Q.ξ} := by
-  haveI : IsDomain (UntiltRing Vp Q.ξ) := (hC Q.ξ Q.dist).2.1
+  have : IsDomain (UntiltRing Vp Q.ξ) := (hC Q.ξ Q.dist).2.1
   obtain ⟨h, e⟩ := hL.2.2 0 (c.C.definingEquation p)
     (by rw [map_zero]; exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _))
   have e0 : (⟨_, h⟩ : Q.R) = 0 := Subtype.ext (by simp)

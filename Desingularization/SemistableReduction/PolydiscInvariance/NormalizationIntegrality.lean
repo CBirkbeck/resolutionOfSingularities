@@ -83,7 +83,7 @@ theorem exists_mul_mem_forall_le {P : K → Prop} (hPm : ∀ a b, P a → P b �
     · rw [mul_comm H H', mul_assoc]; exact B'.mul_mem (hPB _ hP') (hH i (by omega))
     · rw [show i = d + 1 by omega, mul_assoc]; exact B'.mul_mem (hPB _ hP) hH'
 
-theorem exists_isIntegral_mul_of_denominators {P : K → Prop} (hP1 : P 1) (hPm : ∀ a b, P a → P b → P (a * b))
+theorem exists_isIntegral_mul_of_denominators {P : K → Prop} (_ : P 1) (hPm : ∀ a b, P a → P b → P (a * b))
     {B B' : Subalgebra k K} (hPB : ∀ a, P a → a ∈ B') (hden : ∀ c ∈ B, ∃ H, P H ∧ H * c ∈ B')
     {x : K} (hx : IsIntegral B x) : ∃ H, P H ∧ IsIntegral B' (H * x) := by
   obtain ⟨p, hm, hp⟩ := hx

@@ -57,6 +57,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.LocalizedDoubleChart.coordMonomial_mem_affineRing (H : IsLocalizedDoubleChart TD D g hb) : ∏ i, TD.coord i ^ TD.α i ∈ D.R :=
   le_of_eq_away H.affineRing_eq_away (prod_mem (fun i _ => pow_mem (TD.XA i).2 _))
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.LocalizedDoubleChart.mem_span_monomial_of_reductionModPMonomial_eq_zero {K : Type u} [Field K] [Algebra Λ K] {π : IdealSheaf Λ K} {U : PointSpace Λ K} (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U)
     {r : c.A} (h : reductionModPMonomial c r = 0) : r ∈ Ideal.span {∏ i, c.xA i ^ c.C.α i} := by
   obtain ⟨z, hz⟩ := Ideal.Quotient.mk_surjective (c.fch.ι r)

@@ -8,7 +8,7 @@ universe u
 section
 variable {k : Type u} [Field k] {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
-theorem isUnitIn_one (R : Subalgebra k K) : Desingularization.LogRegularModels.IsUnitIn R 1 := ⟨R.one_mem, one_ne_zero, by simpa using R.one_mem⟩
+theorem isUnitIn_one (R : Subalgebra k K) : Desingularization.LogRegularModels.IsUnitIn R 1 := ⟨R.one_mem, one_ne_zero, by simp⟩
 
 theorem isUnitIn_pow {R : Subalgebra k K} {x : K} (hx : Desingularization.LogRegularModels.IsUnitIn R x) (n : ℕ) : Desingularization.LogRegularModels.IsUnitIn R (x ^ n) := by
   induction n with
@@ -119,7 +119,7 @@ theorem trdeg_eq_of_isResidueMap (hBase : SubalgebraSpectrumProperties k) (hSncL
       (Desingularization.LogRegularModels.nonUnits ξ ∩ Set.range fun i => (C.e i : K)) := by
     ext x
     simp only [Finset.coe_empty, Set.image_empty, Set.union_empty, Set.mem_image, Finset.coe_filter,
-      Finset.mem_univ, true_and, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_range, A]
+      Finset.mem_univ, true_and, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_range, A]
     constructor
     · rintro ⟨i, hi, rfl⟩; exact ⟨⟨hRξ (hmem i).1, hi⟩, i, rfl⟩
     · rintro ⟨hx, i, rfl⟩; exact ⟨i, hx.2, rfl⟩

@@ -5,9 +5,11 @@ open scoped Pointwise
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
-theorem toFun_zero_of_isCentredAt {w : LocalSeminorm k K} {S} (h : w.IsCentredAt S) : w.v 0 = 0 :=
+omit [FaithfulSMul k K] in
+theorem toFun_zero_of_isCentredAt {w : LocalSeminorm k K} {S} (_ : w.IsCentredAt S) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl
 
+omit [FaithfulSMul k K] in
 theorem toFun_le_of_mem_span {w : LocalSeminorm k K} {S} (h : w.IsCentredAt S) {A : Set K} (hA : A ⊆ S) {t : ℝ} (ht : 0 ≤ t)
     (hv : ∀ f ∈ A, w.v f ≤ t) : ∀ f ∈ span S A, f ∈ S ∧ w.v f ≤ t := by
   intro f hf
@@ -22,6 +24,7 @@ theorem toFun_le_of_mem_span {w : LocalSeminorm k K} {S} (h : w.IsCentredAt S) {
     have := (h.2 r r.2).1
     nlinarith [w.nonneg r, w.nonneg x, a.2]
 
+omit [FaithfulSMul k K] in
 theorem mem_of_mem_span_of_subset {S : Subalgebra k K} {A : Set K} (hA : A ⊆ S) : ∀ f ∈ span S A, f ∈ S := by
   intro f hf
   induction hf using span_induction with
@@ -30,14 +33,17 @@ theorem mem_of_mem_span_of_subset {S : Subalgebra k K} {A : Set K} (hA : A ⊆ S
   | add x y _ _ a b => exact add_mem a b
   | smul r x _ a => exact mul_mem r.2 a
 
+omit [FaithfulSMul k K] in
 theorem dominates_of_isCentredAt_of_le {w : LocalSeminorm k K} {R S} (hR : w.IsCentredAt R) (hS : w.IsCentredAt S) (h : R ≤ S) : Dominates S R :=
   ⟨h, fun f hf => ⟨h hf.1, (hS.2 f (h hf.1)).2.1 ((hR.2 f hf.1).2.2 hf.2)⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem isCentredAt_of_dominates {w : LocalSeminorm k K} {R S} (hS : w.IsCentredAt S) (h : Dominates S R) : w.IsCentredAt R := by
   refine ⟨h.1.trans hS.1, fun f hf => ⟨(hS.2 f (h.1 hf)).1, ?_⟩⟩
   rw [(hS.2 f (h.1 hf)).2]
   exact ⟨fun a b => a ⟨h.1 hf, b.2.1, h.1 b.2.2⟩, fun a => (h.2 ⟨hf, a⟩).2⟩
 
+omit [FaithfulSMul k K] in
 theorem span_span_of_le {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) :
     span S ((span R A : Submodule R K) : Set K) = span S A := by
   apply le_antisymm _ (span_mono subset_span)
@@ -49,24 +55,28 @@ theorem span_span_of_le {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) :
   | add x y _ _ a b => exact add_mem a b
   | smul r x _ a => exact smul_mem (span S A) ⟨r, h r.2⟩ a
 
+omit [FaithfulSMul k K] in
 theorem span_idealMul {R S : Subalgebra k K} (h : R ≤ S) (I J : IdealSheaf k K) :
     span S (idealMul I J R) = span S (I R) * span S (J R) := by
   rw [span_mul_span]
   refine (span_span_of_le h _).trans (congrArg _ ?_)
-  ext x; simp only [Set.mem_setOf_eq, Set.mem_mul]
+  ext x; simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem span_idealAdd {R S : Subalgebra k K} (h : R ≤ S) (I J : IdealSheaf k K) :
     span S (idealAdd I J R) = span S (I R) ⊔ span S (J R) := by
   rw [← span_union]; exact span_span_of_le h _
 
+omit [FaithfulSMul k K] in
 theorem span_idealPow {R S : Subalgebra k K} (h : R ≤ S) (I : IdealSheaf k K) (n : ℕ) :
     span S (idealPow I n R) = span S (I R) ^ n := by
   unfold idealPow
   rw [span_pow, span_pow]; exact span_span_of_le h _
 
+omit [FaithfulSMul k K] in
 theorem span_singleton_eq_of_toFun_le {w : LocalSeminorm k K} {S} (h : w.IsCentredAt S) {N : Submodule S K} {g f : K} (hN : N = span S {g})
     (hg : g ∈ S) (hf : f ∈ N) (hp : 0 < w.v f) (hm : w.v g ≤ w.v f) : N = span S {f} := by
   subst hN
@@ -87,8 +97,10 @@ theorem span_singleton_eq_of_toFun_le {w : LocalSeminorm k K} {S} (h : w.IsCentr
   show (s : K)⁻¹ * ((s : K) * g) = g
   rw [inv_mul_cancel_left₀ hu.2.1]
 
+omit [FaithfulSMul k K] in
 theorem le_localizationAt (A : Subalgebra k K) (p) : A ≤ localizationAt A p := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_normalizedBlowup_of_isCentredAt {w : LocalSeminorm k K} {W : PointSpace k K} {J : IdealSheaf k K} {R R' S : Subalgebra k K}
     (hu : ∀ R₁ ∈ W, w.IsCentredAt R₁ → R₁ = R) (hR' : R' ∈ normalizedBlowup W J) (c' : w.IsCentredAt R') (cS : w.IsCentredAt S) (hRS : R ≤ S)
     (hn : ∀ x : K, IsIntegral S x → x ∈ S) (hJ : J R ⊆ R) {f : K} (hf : f ∈ J R) (hp : 0 < w.v f)
@@ -128,14 +140,17 @@ theorem le_of_mem_normalizedBlowup_of_isCentredAt {w : LocalSeminorm k K} {W : P
 
 def IsPrincipalSubmodule (S : Subalgebra k K) (N : Submodule S K) : Prop := ∃ g, N = span S {g}
 
+omit [FaithfulSMul k K] in
 theorem IsPrincipalSubmodule.mul {S : Subalgebra k K} {N N' : Submodule S K} (h : IsPrincipalSubmodule S N) (h' : IsPrincipalSubmodule S N') : IsPrincipalSubmodule S (N * N') := by
   obtain ⟨g, rfl⟩ := h; obtain ⟨g', rfl⟩ := h'
   exact ⟨g * g', by rw [span_mul_span, Set.singleton_mul_singleton]⟩
 
+omit [FaithfulSMul k K] in
 theorem IsPrincipalSubmodule.pow {S : Subalgebra k K} {N : Submodule S K} (h : IsPrincipalSubmodule S N) (n : ℕ) : IsPrincipalSubmodule S (N ^ n) := by
   obtain ⟨g, rfl⟩ := h
   exact ⟨g ^ n, by rw [span_pow, Set.singleton_pow]⟩
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {S : Subalgebra k K} {a b : K} (ha : a ∈ boundaryMonoid π S) (hb : b ∈ boundaryMonoid π S) :
     a * b ∈ boundaryMonoid π S := by
   refine ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, fun f hf => ?_⟩

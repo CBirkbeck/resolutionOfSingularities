@@ -1,9 +1,0 @@
-import Foliation.Compat.Families.LinearExtension
-import Desingularization.SemistableReduction.SeriesFamilies.VanishesBelowDegree
-import Desingularization.Statements
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

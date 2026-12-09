@@ -22,7 +22,7 @@ lemma norm_le_one_of_norm_evalAdditivePolynomial_le_one {p : ℕ} (hp : 1 < p) {
       ‖∑ l, algebraMap κ E (α l (d l)) * y l ^ p ^ d l‖)
     (y : Fin r → E) (hy : ‖evalAdditivePolynomial p d α y‖ ≤ 1) : ∀ l, ‖y l‖ ≤ 1 := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨l₁, hl₁⟩ := hcon
   set P := ∑ l, algebraMap κ E (α l (d l)) * y l ^ p ^ d l with hPdef
   set R := ∑ l, ∑ i ∈ range (d l), algebraMap κ E (α l i) * y l ^ p ^ i with hRdef
@@ -38,7 +38,7 @@ lemma norm_le_one_of_norm_evalAdditivePolynomial_le_one {p : ℕ} (hp : 1 < p) {
     refine lt_of_le_of_lt ht ?_
     by_cases hyl : ‖y l‖ ≤ 1
     · exact lt_of_le_of_lt (pow_le_one₀ (norm_nonneg _) hyl) hP1
-    · push_neg at hyl
+    · push Not at hyl
       exact lt_of_lt_of_le (pow_lt_pow_right₀ hyl (Nat.pow_lt_pow_right hp (mem_range.mp hi)))
         (hAN y l)
   have hRP : ‖R + P‖ = ‖P‖ := by

@@ -9,10 +9,12 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 variable {k : Type u} [Field k] {L Q : Type u} [Field L] [Algebra k L] [NormedField Q]
   [IsUltrametricDist Q] [Algebra k Q] {n j : ℕ}
 
+omit [IsUltrametricDist Q] in
 lemma baseToAll_fiberCoeff_zero_of_varsSubset (hj : j ≤ n) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (hf : Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} f) :
     DeckTransformations.baseToAll hj (DeckTransformations.fiberCoeff hj f 0) = f := by
   rw [ArtinSchreierFlows.BaseChangeConjugation.baseToAll_eq_rename, ArtinSchreierFlows.BaseChangeConjugation.fiberCoeff_zero, ArtinSchreierFlows.BaseChangeConjugation.rename_killCompl_of_varsSubset hj hf]
 
+omit [IsUltrametricDist Q] in
 lemma map_baseToAll (hj : j ≤ n) (g : Q →+* Q) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) : map g (DeckTransformations.baseToAll hj f) = DeckTransformations.baseToAll hj (map g f) := by
   unfold DeckTransformations.baseToAll
   rw [map_subst (hasSubst_of_constantCoeff_zero fun m => constantCoeff_X _)]

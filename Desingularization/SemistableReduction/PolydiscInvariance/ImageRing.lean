@@ -57,8 +57,10 @@ theorem toFun_residueCoord_eq_one (l : Fin C.d) : η.v (C.W l) = 1 := (isUnitIn_
 
 def imageRing (P : K →ₐ[k] Ω) (C : LogCoordinateSystem η) : Subalgebra k Ω := C.R.map P
 
+omit [IsUltrametricDist Ω] in
 theorem mem_imageRing {z : Ω} : z ∈ imageRing P C ↔ ∃ f ∈ C.R, P f = z := Subalgebra.mem_map
 
+omit [IsUltrametricDist Ω] in
 theorem map_mem_imageRing {f : K} (hf : f ∈ C.R) : P f ∈ imageRing P C := (mem_imageRing C).2 ⟨f, hf, rfl⟩
 
 theorem exists_isAffineModel_imageRing_eq (hP : IsIsometricEmbedding η P) (hL : IsImageField P L) :

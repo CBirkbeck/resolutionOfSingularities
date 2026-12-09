@@ -83,7 +83,7 @@ theorem polyKill_X_mem (k : Type u) [Field k] (m : ℕ) (S : Finset (Fin m)) {j 
   have h1 : polyKill k m S (MvPolynomial.X (ULift.up.{u} j)) = killFun k m S (ULift.up.{u} j) :=
     MvPolynomial.aeval_X _ _
   rw [h1]
-  exact dif_pos hj
+  exact dite_eq_left hj
 
 theorem polyKill_X_complEmb (k : Type u) [Field k] (m : ℕ) (S : Finset (Fin m))
     (i : Fin (m - S.card)) :
@@ -94,7 +94,7 @@ theorem polyKill_X_complEmb (k : Type u) [Field k] (m : ℕ) (S : Finset (Fin m)
       = killFun k m S (ULift.up.{u} (complEmb m S i)) := MvPolynomial.aeval_X _ _
   have h2 : killFun k m S (ULift.up.{u} (complEmb m S i))
       = MvPolynomial.X (ULift.up.{u} (Classical.choose (exists_complEmb m S hnot))) :=
-    dif_neg hnot
+    dite_eq_right hnot
   have h3 : Classical.choose (exists_complEmb m S hnot) = i :=
     (complEmb m S).injective (Classical.choose_spec (exists_complEmb m S hnot))
   rw [h1, h2, h3]
@@ -347,10 +347,7 @@ theorem EtaleChart.coord_restrict {X : Scheme.{u}} {k : Type u} [Field k]
           (X.presheaf.map_comp γ δ))
     exact congrArg (fun g : X.presheaf.obj A ⟶ X.presheaf.obj D => g.hom (f.hom z)) h
   simp [EtaleChart.restrict, EtaleChart.coord]
-  all_goals
-    first
-      | rfl
-      | exact key _ _ _ _ _ _
+  exact key _ _ _ _ _ _
 
 variable {X : Scheme.{u}} {k : Type u} [Field k] {p : X ⟶ Spec (CommRingCat.of k)}
   {U : X.Opens} {m : ℕ}
@@ -736,8 +733,8 @@ theorem EtaleChart.exists_derivation_basis [Algebra k Γ(X, U)]
   by_cases hij : j = i
   · subst hij
     simp
-  · rw [if_neg (fun hh : (ULift.up i : ULift.{u} (Fin m)) = ULift.up j =>
-      hij (congrArg ULift.down hh).symm), if_neg hij]
+  · rw [ite_eq_right (fun hh : (ULift.up i : ULift.{u} (Fin m)) = ULift.up j =>
+      hij (congrArg ULift.down hh).symm), ite_eq_right hij]
 
 theorem EtaleChart.restrictToSubscheme_derivation_descend (c : EtaleChart p U m)
     (hU : IsAffineOpen U) (Z : X.IdealSheafData) (S : Finset (Fin m))
@@ -768,7 +765,7 @@ theorem EtaleChart.restrictToSubscheme_derivation_descend (c : EtaleChart p U m)
       have hzero : (Z.subschemeι.appLE U (Z.subschemeι ⁻¹ᵁ U) le_rfl).hom (c.coord j) = 0 := by
         rw [subschemeι_appLE_apply Z U hU, Ideal.Quotient.eq_zero_iff_mem.mpr hmemI, map_zero]
       have hne : j ≠ complEmb m S i := fun hh => complEmb_notMem m S i (hh ▸ hj)
-      rw [hD j, if_neg hne, hzero]
+      rw [hD j, ite_eq_right hne, hzero]
       simp
     · obtain ⟨l, rfl⟩ := exists_complEmb m S hj
       have hcl : (Z.subschemeι.appLE U (Z.subschemeι ⁻¹ᵁ U) le_rfl).hom
@@ -778,7 +775,7 @@ theorem EtaleChart.restrictToSubscheme_derivation_descend (c : EtaleChart p U m)
       by_cases hli : l = i
       · subst hli
         simp
-      · rw [if_neg hli, if_neg (fun hh : complEmb m S l = complEmb m S i =>
+      · rw [ite_eq_right hli, ite_eq_right (fun hh : complEmb m S l = complEmb m S i =>
           hli ((complEmb m S).injective hh))]
         exact map_zero _
   refine map_derivation_eq_of_formallyEtale c.chartRingHom (c.algebra_formallyEtale hU)

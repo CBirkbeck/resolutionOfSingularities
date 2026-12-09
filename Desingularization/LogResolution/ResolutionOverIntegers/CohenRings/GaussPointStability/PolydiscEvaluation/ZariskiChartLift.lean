@@ -45,6 +45,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K] in
 theorem exists_ringHom_subalgebra_untiltField {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) (j : c.S →+* WittVector p O) :
     ∃ f : c.A →+* UntiltField V (j (c.C.definingEquation p)), ∀ (a : c.A) (s : c.S), Ideal.Quotient.mk _ s = c.fch.ι a →
       f a = algebraMap (UntiltRing V (j (c.C.definingEquation p))) (UntiltField V (j (c.C.definingEquation p))) (Ideal.Quotient.mk _ (j s)) := by
@@ -63,6 +64,7 @@ theorem exists_ringHom_subalgebra_untiltField {π : IdealSheaf k K} {U : PointSp
   rw [← hs]
   exact Ideal.Quotient.lift_mk _ _ _
 
+omit [FaithfulSMul k K] in
 theorem exists_untiltPoint_isChartLift (hCy : UntiltFieldIsValued V) {π : IdealSheaf k K} {U : PointSpace k K}
     (c : ZariskiChart p π U) (j' : c.S →+* WittVector p O) (τ' : Fin c.n → O) (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift V c.C j' τ')
     (hd : IsDistinguished V (j' (c.C.definingEquation p)))
@@ -235,11 +237,11 @@ theorem zariskiChartLiftIsClosedMove {k : Type u} [CommRing k] [IsLocalRing k] (
   have hIsChartLiftRestrict := RestrictedUntiltPoint.isChartLift_restrictUntiltPoint S.c S.lift
   have hball : InBall (p := p) (π := F₀.π) (U := F₀.X) (IsScalarTower.toAlgHom k K K) (RestrictedUntiltPoint.restrictUntiltPoint (K := K) P) QB
       (Real.toNNReal (untiltIdealNorm X'.F.X X'.F.π P ^ N)) false :=
-    ⟨c, j, j', τ, τ', hPB, hQB, hsc, by rw [if_neg Bool.false_ne_true]; exact hd⟩
+    ⟨c, j, j', τ, τ', hPB, hQB, hsc, by rw [ite_eq_right Bool.false_ne_true]; exact hd⟩
   have hsep : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.IsSeparatedSpace F₀.X := F₀.var.2
   obtain ⟨j'S, τ'S, hQS, hscS, hdS⟩ := hBR K K p O V hac hCy F₀.π F₀.X hsep _
     S.c (RestrictedUntiltPoint.restrictUntiltPoint (K := K) P) QB S.j S.τ _ false hIsChartLiftRestrict hr1.le (fun _ => hr1) hball
-  rw [if_neg Bool.false_ne_true] at hdS
+  rw [ite_eq_right Bool.false_ne_true] at hdS
   have hd1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance V S.c.C S.j j'S < 1 := hdS.trans_lt hr1
   obtain ⟨ε, ψ, hε, hspan, hdiff⟩ :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.ballPointSurjective V S.c.n S.c.S hac S.c.C S.j j'S S.τ τ'S S.J S.lift.2.1 hQS.2.1 S.isFormalExpansionMap hscS hd1

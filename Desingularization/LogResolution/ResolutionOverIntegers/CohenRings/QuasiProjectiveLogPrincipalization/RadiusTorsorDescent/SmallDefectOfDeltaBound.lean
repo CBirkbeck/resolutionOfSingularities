@@ -44,14 +44,16 @@ variable (k : Type u) [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRin
 variable {mm : ℕ} {tt : Fin mm → k}
 variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb : Fin eb → k} {φb : k →+* k}
 
+omit [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.AllBasesReduction.smallDefectInputsOnAllBases_of_deltaBound
     (hδ : ∀ (K : Type u) [Field K] [Algebra k K] [FaithfulSMul k K] (B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K) (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F),
       Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.IsAdmissibleBase k p tt B → Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.DimAddPDegreeBounded (p := p) T) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.SmallDefectInputsOnAllBases k p κ red sb tt φb := by
   intro hR K _ _ _ O _ _ _ V B T hX hGV hB
-  haveI : Fact (BoundaryContainsParameters B.F tt) := ⟨hB.2.1⟩
+  have : Fact (BoundaryContainsParameters B.F tt) := ⟨hB.2.1⟩
   obtain ⟨a, b, c⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.smallDefectInputs (tt := tt) V T
   exact ⟨a, b, c, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.cubeTower_baseDimFinite T, hδ K B T hB⟩
 
+omit [IsDomain k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.AllBasesReduction.jacobianConditionWithAssumptions_of_jacobianCondition (hS2a : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.JacobianIdealPropertyOnAllBases k p κ red sb tt φb) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.JacobianConditionAllLevels k p κ red sb tt φb := by
   intro hR K _ _ _ O _ _ _ V B T hX hGV hB i
   exact hS2a hR K O V B T hX hGV hB (i+1)

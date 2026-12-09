@@ -12,23 +12,27 @@ variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
   (hPc : (Pc : Set H) = closure (AffinoidFrames.adjoinSubfield P w : Set H))
 
 include hK'P hKc hPc in
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma closure_adjoinSubfield_le : Kc ≤ Pc := by
   intro x hx
   rw [← SetLike.mem_coe, hKc] at hx
   rw [← SetLike.mem_coe, hPc]
   exact closure_mono (fun z hz => (sup_le_sup_right hK'P _ : AffinoidFrames.adjoinSubfield K' w ≤ AffinoidFrames.adjoinSubfield P w) hz) hx
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma monic_of_mem_normalizedFactors {f q : Pc[X]} (h : q ∈ normalizedFactors f) : q.Monic := by
   classical
   exact (normalize_eq_self_iff_monic (ne_zero_of_mem_normalizedFactors h)).1
     (normalize_normalized_factor q h)
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma mem_normalizedFactors_of_dvd {f q : Pc[X]} (hf : f ≠ 0) (hq : q.Monic) (hirr : Irreducible q)
     (hdvd : q ∣ f) : q ∈ normalizedFactors f := by
   obtain ⟨q', hq', hassoc⟩ := exists_mem_normalizedFactors_of_dvd hf hirr hdvd
   rw [eq_of_monic_of_associated hq (monic_of_mem_normalizedFactors hq') hassoc]
   exact hq'
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma coeff_prod_mem_of_forall (S : Subring H) {ι : Type*} (s : Finset ι) (f : ι → Pc[X])
     (h : ∀ q ∈ s, ∀ i, (((f q).coeff i : Pc) : H) ∈ S) (i : ℕ) :
     (((∏ q ∈ s, f q).coeff i : Pc) : H) ∈ S := by
@@ -45,6 +49,7 @@ lemma coeff_prod_mem_of_forall (S : Subring H) {ι : Type*} (s : Finset ι) (f :
     exact S.sum_mem fun x _ => S.mul_mem (h a (Finset.mem_insert_self _ _) _)
       (ih (fun q hq => h q (Finset.mem_insert_of_mem hq)) _)
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma coeff_multiset_prod_mem_of_forall (S : Subring H) (s : Multiset Pc[X])
     (h : ∀ q ∈ s, ∀ i, ((q.coeff i : Pc) : H) ∈ S) (i : ℕ) :
     ((s.prod.coeff i : Pc) : H) ∈ S := by
@@ -74,8 +79,10 @@ variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
 noncomputable def minpolyMap : Pc[X] := (minpoly Kc y).map (Subfield.inclusion hle)
 
 include hy in
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma minpolyMap_monic : (minpolyMap hle y).Monic := (minpoly.monic hy).map _
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma aeval_minpolyMap_eq_zero : aeval y (minpolyMap hle y) = 0 := by
   unfold minpolyMap
   rw [aeval_def, eval₂_map]
@@ -83,8 +90,10 @@ lemma aeval_minpolyMap_eq_zero : aeval y (minpolyMap hle y) = 0 := by
   rw [this, ← aeval_def, minpoly.aeval]
 
 include hle hy in
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma isIntegral_over_closure : IsIntegral Pc y := ⟨minpolyMap hle y, minpolyMap_monic hle y hy, aeval_minpolyMap_eq_zero hle y⟩
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma minpoly_dvd_minpolyMap : minpoly Pc y ∣ minpolyMap hle y := minpoly.dvd Pc y (aeval_minpolyMap_eq_zero hle y)
 
 include hK'P hKc in

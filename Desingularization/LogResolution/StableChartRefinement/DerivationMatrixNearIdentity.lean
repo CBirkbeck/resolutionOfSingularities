@@ -3,7 +3,7 @@ open IntermediateField Matrix
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall.DerivationExtension
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)]
@@ -14,15 +14,15 @@ theorem norm_derivationMatrix_sub_one_le {K E : IntermediateField k Ω} (hKE : K
     (hP : ∀ f : K, ‖P f - f‖ ≤ θ * ‖(f : Ω)‖)
     (Dr : C₁.CoordinateIndex → Derivation k E Ω) (hDr : ∀ i (f : K), Dr i ⟨f, hKE f.2⟩ = d (chartIdxEquiv C₁ C'' i) f)
     (hb : ∀ i (g : E), ‖Dr i g‖ * ε ≤ ‖(g : Ω)‖) (i i' : C₁.CoordinateIndex) :
-    ‖Dr i ⟨P (coordInField C'' (chartIdxEquiv C₁ C'' i')), hPE _⟩ / P (nuInField C'' (chartIdxEquiv C₁ C'' i')) -
+    ‖Dr i ⟨P (LogJacobian.coordInField C'' (chartIdxEquiv C₁ C'' i')), hPE _⟩ / P (nuInField C'' (chartIdxEquiv C₁ C'' i')) -
       (1 : Matrix C₁.CoordinateIndex C₁.CoordinateIndex Ω) i i'‖ ≤ θ / ε := by
   set e := chartIdxEquiv C₁ C''
   set l := e i'
-  set t : K := coordInField C'' l
+  set t : K := LogJacobian.coordInField C'' l
   set nn : K := nuInField C'' l
   have hε0 : 0 < ε := hθ0.trans_lt hθε
   have hθ1 : θ < 1 := hθε.trans_le hε1
-  have hn0 : (nn : Ω) ≠ 0 := logNormalizer_ne_zero C'' l
+  have hn0 : (nn : Ω) ≠ 0 := LogJacobian.logNormalizer_ne_zero C'' l
   have hnpos : 0 < ‖(nn : Ω)‖ := norm_pos_iff.2 hn0
   have hPn : ‖P nn‖ = ‖(nn : Ω)‖ := Desingularization.HenselianFunctions.DualNumberJacobian.norm_eq_of_norm_sub_le_mul hθ1 (hP nn)
   have hPn0 : P nn ≠ 0 := fun h => by rw [h, norm_zero] at hPn; exact hnpos.ne hPn

@@ -83,7 +83,7 @@ theorem mem_coeffStableSubalgebra_of_simple_root (θ : K →ₐ[k] PowerSeries K
   have hcc : MvPowerSeries.constantCoeff (P.derivative.eval (truncate d f)) = Δ := by
     rw [constantCoeff_eval, constantCoeff_truncate hd, hfdef, hP, Polynomial.derivative_map,
       Polynomial.map_map, ← RingHom.comp_apply, hcomp, Polynomial.map_id, RingHom.id_apply]
-  rw [add_sub_cancel, hf, hcc, map_sub, coeff_truncate, if_neg (by omega), sub_zero, map_zero] at h1
+  rw [add_sub_cancel, hf, hcc, map_sub, coeff_truncate, ite_eq_right (by omega), sub_zero, map_zero] at h1
   have h2 : MvPowerSeries.coeff n f = -(Δ⁻¹ * MvPowerSeries.coeff n (P.eval (truncate d f))) := by
     have hΔc : Δ * MvPowerSeries.coeff n f = -MvPowerSeries.coeff n (P.eval (truncate d f)) := by
       linear_combination (-1 : K) * h1
@@ -97,12 +97,12 @@ theorem inv_mem_coeffStableSubalgebra (θ : K →ₐ[k] PowerSeries K) (hconst :
     {h : K} (hh : h ∈ coeffStableSubalgebra θ A) (hi : h⁻¹ ∈ A) : h⁻¹ ∈ coeffStableSubalgebra θ A := by
   classical
   by_cases h0 : h = 0
-  · subst h0; simpa using Subalgebra.zero_mem (_root_.Desingularization.SemistableReduction.AlgClosedValuedFields.OverconvergentSeries.coeffStableSubalgebra θ A)
+  · subst h0; simp
   refine mem_coeffStableSubalgebra_of_simple_root θ hconst A (Polynomial.C h * Polynomial.X - 1) h⁻¹ (by simp [h0]) (by simp [h0])
     (by simpa using hi) hi ?_
   intro i
   rcases i with _ | _ | i
-  · simpa using Subalgebra.neg_mem _ (Subalgebra.one_mem (_root_.Desingularization.SemistableReduction.AlgClosedValuedFields.OverconvergentSeries.coeffStableSubalgebra θ A))
+  · simp
   · simpa [Polynomial.coeff_one] using hh
   · have : (Polynomial.C h * Polynomial.X - 1).coeff (i + 2) = 0 := by
       rw [Polynomial.coeff_sub, Polynomial.coeff_C_mul_X, Polynomial.coeff_one]; simp

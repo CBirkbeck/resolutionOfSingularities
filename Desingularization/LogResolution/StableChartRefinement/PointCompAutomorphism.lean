@@ -20,6 +20,7 @@ def AutomorphismPreservesGaussNorm (Y : PushedValuation X) : Prop := ∀ (t : Fi
 
 abbrev firstChartRingAdjoin (X : ChartTower p K a FF ℓA) : Subalgebra k Ω := X.C₁.R ⊔ Algebra.adjoin k (range a)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mem_centerSubalgebraAdjoin_secondChart (X : ChartTower p K a FF ℓA) (i : Fin N) : a i ∈ centerSubalgebraSupAdjoin X.C₂ a :=
   ⟨a i, (le_sup_right : Algebra.adjoin k (range a) ≤ _) (Algebra.subset_adjoin ⟨i, rfl⟩), 1, Subalgebra.one_mem _,
     by simp, by simp⟩
@@ -44,6 +45,7 @@ theorem pointCompAutomorphism_apply (X : ChartTower p K a FF ℓA) (t : Fin n) (
     (hS : (S : Set Ω) = localHenselization κg (normValuation Ω) (centerSubalgebraSupAdjoin X.C₂ a)) (π : S →ₐ[k] Ω) (z : firstChartRingAdjoin X) :
     pointCompAutomorphism X t S hS π z = π ⟨(FF t).g z, toAlgEquiv_mem_of_mem_firstChartRingAdjoin X t S hS z z.2⟩ := rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_eq_div_of_mem_firstChartRingAdjoin (X : ChartTower p K a FF ℓA) :
     ∀ x ∈ adjoinTuple K a, ∃ y ∈ firstChartRingAdjoin X, ∃ z ∈ firstChartRingAdjoin X, z ≠ 0 ∧ x = y / z := by
   classical

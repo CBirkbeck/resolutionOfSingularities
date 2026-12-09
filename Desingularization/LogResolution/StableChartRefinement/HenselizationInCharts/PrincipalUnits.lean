@@ -3,7 +3,7 @@ open IntermediateField
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall.GroundAdjunction
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.ThickLocalUniformization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.ThickLocalUniformization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] {κ : Subfield Ω}
   {K L : IntermediateField k Ω}
@@ -41,7 +41,7 @@ theorem norm_le_one_on_adjoin_groundUnionSet {H₀ : Finset L} (hk : ∀ c : k, 
   | mem x hx => exact hx.elim (hκ1 x) (h0 x)
   | algebraMap c => exact hκ1 _ ((bot_le : (⊥ : Subfield Ω) ≤ κ) (hk c))
   | add x y _ _ hx hy => rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx hy)
-  | mul x y _ _ hx hy => rw [map_mul, norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+  | mul x y _ _ hx hy => rw [map_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
 
 theorem div_mem_centerSubalgebra_of_norm_eq_one {H₀ : Finset L} (ϑ : L →ₐ[k] Ω) {a b : L} (ha : a ∈ Algebra.adjoin k (groundUnionSet κ H₀))
     (hb : b ∈ Algebra.adjoin k (groundUnionSet κ H₀)) (h1 : ‖ϑ b‖ = 1) :
@@ -78,7 +78,7 @@ theorem exists_finset_mem_centerSubalgebra_of_centerRing (hle : K ≤ L) (C : Va
   rw [this, map_div₀, div_eq_mul_inv]
   exact mul_mem hg' (inv_mem_centerSubalgebra hh' (NNReal.eq (hu h' (hBR _ hh) (congrArg NNReal.toReal hh1))))
 
-theorem exists_finset_monomial_mem_centerSubalgebra (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {ι : Type} [Fintype ι] (e : ι → L) (he : ∀ i, R₁.IsMonomial (Qb (e i))) :
+theorem exists_finset_monomial_mem_centerSubalgebra (_ : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {ι : Type} [Fintype ι] (e : ι → L) (he : ∀ i, R₁.IsMonomial (Qb (e i))) :
     ∃ H : Finset L, ∀ ϑ : L →ₐ[k] Ω, (∀ f ∈ H, ‖ϑ f‖ = ‖Qb f‖) → ∀ β : ι → ℤ, ‖∏ i, ϑ (e i) ^ β i‖ = 1 →
       ∏ i, ϑ (e i) ^ β i ∈ centerSubalgebra (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' groundUnionSet κ H₀)) := by
   classical
@@ -120,13 +120,13 @@ theorem exists_finset_monomial_mem_centerSubalgebra (hk : ∀ c : k, algebraMap 
   · rw [h, zpow_natCast]; exact pow_mem (hum i) m
   · rw [h, zpow_neg, zpow_natCast, ← inv_pow]; exact pow_mem (inv_mem_centerSubalgebra (hum i) (hu1 i)) m
 
-theorem exists_finset_residueIntegral (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {M : ℕ} (z : Fin M → Ω) (hz : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K z)
+theorem exists_finset_residueIntegral (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {M : ℕ} (z : Fin M → Ω) (hz : Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K z)
     (hL : L = K ⊔ adjoin k (Set.range z)) (C : ValuationChart (normValuation Ω) K) (hC : C.IsCenterOfFiniteType κ) (hQ : ∀ f : L, (f : Ω) ∈ C.R → Qb f ∈ R₁.R)
     (hx : ∀ i (f : L), (f : Ω) = C.x i → R₁.IsMonomial (Qb f)) (hzm : ∀ i (f : L), (f : Ω) = z i → R₁.IsMonomial (Qb f)) :
     ∃ H : Finset L, ∀ ϑ : L →ₐ[k] Ω, (∀ f ∈ H, ‖ϑ f‖ = ‖Qb f‖) → (∀ f : L, (f : Ω) ∈ C.R → ‖ϑ f - f‖ < 1) →
       (∀ i (f : L), (f : Ω) = C.x i → ‖ϑ f / f - 1‖ < 1) → (∀ i (f : L), (f : Ω) = z i → ϑ f = f) →
       (∀ f, ϑ f ∈ closure (L : Set Ω)) →
-      Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ResidueIntegral (normValuation Ω) ϑ.fieldRange (centerSubalgebra (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' groundUnionSet κ H₀))) := by
+      Desingularization.LogResolution.LocalUniformizationCharts.ResidueIntegral (normValuation Ω) ϑ.fieldRange (centerSubalgebra (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' groundUnionSet κ H₀))) := by
   classical
   have hle : K ≤ L := hL ▸ le_sup_left
   have hzL : ∀ i, z i ∈ L := fun i => hL ▸ (le_sup_right : adjoin k (Set.range z) ≤ _) (subset_adjoin k _ ⟨i, rfl⟩)
@@ -146,12 +146,12 @@ theorem exists_finset_residueIntegral (hk : ∀ c : k, algebraMap k Ω c ∈ (�
       exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hn c (hκC _ hc)).le (C.valuation_le_one (hκC _ hc) : ‖(c : Ω)‖₊ ≤ 1)))
   have hi : ∀ f ∈ R, normValuation Ω f = 1 → f⁻¹ ∈ R := fun f hf h => inv_mem_centerSubalgebra hf h
   have hCR := h1 ϑ (fun f hf => hK f (by simp [hf])) fun f hf h => norm_eq_one_of_norm_sub_lt_one h (hn f hf)
-  have hKi : ∀ f ∈ K, normValuation Ω f ≤ 1 → Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsResidueIntegral (normValuation Ω) R f := fun f hf h => ⟨h,
+  have hKi : ∀ f ∈ K, normValuation Ω f ≤ 1 → Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsResidueIntegral (normValuation Ω) R f := fun f hf h => ⟨h,
     CenterLocalizationPSpan.isResidueIntegralOfTower Ω (normValuation Ω) K K R.toSubring C.R.toSubring hR (fun f hf => C.valuation_le_one hf)
       (fun a ha ε hε => ⟨a, ha, by simpa using hε⟩) C.res_int (fun τ hτ => Or.inl ⟨ϑ ⟨τ, hle (C.mem_of_mem_centerRing hτ)⟩, hCR _ hτ, by
         have := hn ⟨τ, hle (C.mem_of_mem_centerRing hτ)⟩ hτ
         rw [norm_sub_rev] at this; exact this⟩) f hf h⟩
-  have hLi : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ResidueIntegral (normValuation Ω) L R := residueIntegral_sup_adjoin_of_isGaussTuple hz hL hR hi fun h hh β h1 => by
+  have hLi : Desingularization.LogResolution.LocalUniformizationCharts.ResidueIntegral (normValuation Ω) L R := residueIntegral_sup_adjoin_of_isGaussTuple hz hL hR hi fun h hh β h1 => by
     have h0 : h ≠ 0 := by rintro rfl; simp at h1
     obtain ⟨n, hn0, α, hα⟩ := monomialValuesSpan_monomialCoords_of_algebraMap_mem_bot hk C h hh h0
     have hm0 : laurentMonomial C.x α ≠ 0 := laurentMonomial_ne_zero C.monomialCoords_ne_zero α

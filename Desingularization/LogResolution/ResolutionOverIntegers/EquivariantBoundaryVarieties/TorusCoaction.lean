@@ -43,10 +43,12 @@ noncomputable def coaction : HomogeneousDirectSum G →+* RationalFunctionField 
   DirectSum.toSemiring (componentToLaurent G) (by simp [componentToLaurent, laurentMonomial_zero]) (fun {l l'} ai aj => by
     simp only [componentToLaurent, AddMonoidHom.mk'_apply, SetLike.coe_gMul, map_mul, laurentMonomial_add]; ring)
 
+omit [FaithfulSMul k K] in
 theorem coaction_of (l : Fin j → ℤ) (y : G.pc l) :
     coaction G (of (fun l => G.pc l) l y) = algebraMap (MvPolynomial (Fin j) K) _ (C (y : K)) * laurentMonomial l :=
   DirectSum.toSemiring_of _ _ _ _ _
 
+omit [FaithfulSMul k K] in
 theorem of_apply_coe (a l : Fin j → ℤ) (y : G.pc a) :
     (((of (fun l => G.pc l) a y) l : G.pc l) : K) = if a = l then (y : K) else 0 := by
   by_cases h : a = l
@@ -67,6 +69,7 @@ open Classical in
 noncomputable def negDegreeBound (r : HomogeneousDirectSum G) : ℕ := r.support.sup (fun l => Finset.univ.sup (fun i => (-(l i)).toNat))
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem neg_negDegreeBound_le (r : HomogeneousDirectSum G) {l : Fin j → ℤ} (hl : l ∈ r.support) (i : Fin j) : -(negDegreeBound G r : ℤ) ≤ l i := by
   have h1 : (-(l i)).toNat ≤ negDegreeBound G r :=
     le_trans (Finset.le_sup (f := fun i => (-(l i)).toNat) (Finset.mem_univ i))
@@ -74,6 +77,7 @@ theorem neg_negDegreeBound_le (r : HomogeneousDirectSum G) {l : Fin j → ℤ} (
   have h2 : -(l i) ≤ ((-(l i)).toNat : ℤ) := Int.self_le_toNat _
   omega
 
+omit [FaithfulSMul k K] in
 theorem exists_polynomial_coaction_sum_eq (M : ℕ) (s : Finset (Fin j → ℤ)) (c : (l : Fin j → ℤ) → G.pc l)
     (hM : ∀ l ∈ s, ∀ i, -(M : ℤ) ≤ l i) :
     ∃ p : MvPolynomial (Fin j) K, algebraMap _ (RationalFunctionField K j) p = laurentMonomial (constDegree M) * coaction G (∑ l ∈ s, of _ l (c l)) ∧
@@ -93,14 +97,15 @@ theorem exists_polynomial_coaction_sum_eq (M : ℕ) (s : Finset (Fin j → ℤ))
         of_apply_coe]
       congr 1
       by_cases h : a = expToDegree m - constDegree M
-      · rw [if_pos h, if_pos]
+      · rw [ite_eq_left h, ite_eq_left]
         apply expToDegree_inj; rw [expToDegree_degreeToExp ha, h]; abel
-      · rw [if_neg h, if_neg]
+      · rw [ite_eq_right h, ite_eq_right]
         intro e; apply h; rw [← e, expToDegree_degreeToExp ha]; abel
     · rw [map_add, h3, Finset.sum_insert has, map_add, eval_monomial, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationInvariant.coeRingHom_of]
       simp
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem exists_polynomial_coaction_eq (r : HomogeneousDirectSum G) (M : ℕ) (hM : ∀ l ∈ r.support, ∀ i, -(M : ℤ) ≤ l i) :
     ∃ p : MvPolynomial (Fin j) K, algebraMap _ (RationalFunctionField K j) p = laurentMonomial (constDegree M) * coaction G r ∧
       (∀ m, p.coeff m = ((r (expToDegree m - constDegree M) : G.pc _) : K)) ∧ eval (fun _ => (1 : K)) p = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationInvariant.coeRingHom G r := by

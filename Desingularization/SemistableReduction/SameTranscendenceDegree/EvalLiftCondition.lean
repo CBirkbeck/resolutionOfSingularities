@@ -49,6 +49,7 @@ section
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
   {σ : Type} [Finite σ] {P : Type*} [CommRing P] [Algebra k P]
 
+omit [Finite σ] in
 theorem exists_evalPoint_eq_of_mem_adjoin (t : σ → Ω) (θ : Ω) {g : Ω} (hg : g ∈ Algebra.adjoin k (insert θ (Set.range t))) :
     ∃ H : (MvPolynomial σ k)[X], evalPoint t θ H = g := by
   induction hg using Algebra.adjoin_induction with
@@ -62,6 +63,7 @@ theorem exists_evalPoint_eq_of_mem_adjoin (t : σ → Ω) (θ : Ω) {g : Ω} (hg
   | mul x y _ _ hx hy =>
     obtain ⟨H, rfl⟩ := hx; obtain ⟨K, rfl⟩ := hy; exact ⟨H * K, map_mul _ _ _⟩
 
+omit [Finite σ] in
 theorem exists_mul_evalPoint_eq (t : σ → Ω) (θ : Ω) {x : Ω} (hx : x ∈ localizationAtCenterSubalgebra w (Algebra.adjoin k (insert θ (Set.range t)))) :
     ∃ H1 H2 : (MvPolynomial σ k)[X], w (evalPoint t θ H2) = 1 ∧ x * evalPoint t θ H2 = evalPoint t θ H1 := by
   obtain ⟨g, hg, h, hh, h1, rfl⟩ := hx
@@ -93,7 +95,7 @@ noncomputable def liftFun (w : Valuation Ω ℝ≥0) (t : σ → Ω) (θ : Ω) (
     Ring.inverse (evalPoint φ Y (Classical.choose (Classical.choose_spec (exists_mul_evalPoint_eq t θ x.2))))
 
 theorem liftFun_mul_evalPoint (hd : EvalLiftCondition w t θ G φ Y) (x : localizationAtCenterSubalgebra w (Algebra.adjoin k (insert θ (Set.range t))))
-    {H1 H2 : (MvPolynomial σ k)[X]} (h2 : w (evalPoint t θ H2) = 1) (hx : (x : Ω) * evalPoint t θ H2 = evalPoint t θ H1) :
+    {H1 H2 : (MvPolynomial σ k)[X]} (_ : w (evalPoint t θ H2) = 1) (hx : (x : Ω) * evalPoint t θ H2 = evalPoint t θ H1) :
     liftFun w t θ φ Y x * evalPoint φ Y H2 = evalPoint φ Y H1 := by
   obtain ⟨hK2, hK⟩ := Classical.choose_spec (Classical.choose_spec (exists_mul_evalPoint_eq t θ x.2))
   set K1 := Classical.choose (exists_mul_evalPoint_eq t θ x.2)

@@ -47,7 +47,7 @@ theorem div_approx_sq_of_approx_pow (hS1 : ∀ s ∈ S, w s ≤ 1) (hinv : ∀ s
 
 theorem exists_approx_sq_of_mem_centerLocalization_adjoin (hS1 : ∀ s ∈ S, w s ≤ 1) (hinv : ∀ s ∈ S, w s = 1 → s⁻¹ ∈ S) (C : Subalgebra k Ω)
     (hCS : Desingularization.LogResolution.LocalMonomialization.centerLocalization w C ⊆ S) {ζ : Ω} (hζ : ζ ∈ S) (hζ1 : w ζ < 1) (κ₂ : Subfield Ω) (G : Set Ω)
-    (hκS : ∀ a : κ₂, (a : Ω) ∈ S) (hGS : G ⊆ S)
+    (_ : ∀ a : κ₂, (a : Ω) ∈ S) (_ : G ⊆ S)
     (hκ : ∀ a : κ₂, ∃ c ∈ Desingularization.LogResolution.LocalMonomialization.centerLocalization w C, ∃ d ∈ S, (a : Ω) = c + ζ ^ 2 * d)
     (hG : ∀ g ∈ G, ∃ c ∈ Desingularization.LogResolution.LocalMonomialization.centerLocalization w C, ∃ d ∈ S, g = c + ζ ^ 2 * d) :
     ∀ f ∈ Desingularization.LogResolution.LocalMonomialization.centerLocalization w (Algebra.adjoin κ₂ G), ∃ c ∈ Desingularization.LogResolution.LocalMonomialization.centerLocalization w C, ∃ d ∈ S, f = c + ζ ^ 2 * d := by

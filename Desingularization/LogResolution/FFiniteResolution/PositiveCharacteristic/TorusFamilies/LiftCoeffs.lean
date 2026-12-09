@@ -77,7 +77,7 @@ theorem preserves_radicalIn_of_hasCoeffsIn (τ : PowerSeriesHom k K σ) {R : Sub
       exact (hP.radical_le_iff.mpr hJP) (mem_radicalIn_iff.mp (h s hs e))
     obtain ⟨n, hn⟩ := hx
     have h0 : ψ x ^ n = 0 := by rw [← map_pow]; exact hker hn
-    haveI := hP
+    have := hP
     have h1 : ψ x = 0 := eq_zero_of_pow_eq_zero h0
     have h2 := congrArg (coeff d) h1
     change coeff d (MvPowerSeries.map (Ideal.Quotient.mk P) (liftRingHom τ hR x)) = _ at h2

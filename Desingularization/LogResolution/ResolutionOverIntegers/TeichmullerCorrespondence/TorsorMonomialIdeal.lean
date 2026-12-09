@@ -23,6 +23,7 @@ theorem isHomogeneous_laurentChart {B' : Subalgebra Λ K₁} {x' : Fin r → K�
     (h : IsLocalEquationChart F₁.G (spec A₁) (pullback F₁.X F₁.π) E α B' x') : G₂.IsHomogeneous (laurentChart B' (torusFiberCoords x' lam)) :=
   Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsTorsorWithMonomialBoundaryNoetherian.isHomogeneous_laurentChart c.hg (isHomogeneous_mapToExtensionField c.hg c.g1 h.2.1) (exists_torusFiberCoords_mem_piece c.g1 c.g2 (fun i => (h.2.2.2.1 i).2.2))
 
+omit [FaithfulSMul Λ K₁] in
 theorem pullback_monomialIdeal_eq_spanIn {R : Subalgebra Λ K₂} (hR : R ∈ spec AA₀) :
     pullback (spec AA₀) (monomialIdeal lam α) R = spanIn R {∏ i, lam i ^ α i} :=
   pullback_eq_spanIn c.hv (c.hv.spec_var c.aa) _ hR (c.hb.spec_iff.1 hR).1 rfl
@@ -49,6 +50,7 @@ theorem isSurjectiveOnLocalRings : IsSurjectiveOnLocalRings F₁.X (spec AA₀) 
     obtain ⟨R', hR', hd⟩ := (c.isNormalAffineChart_laurentChart_of_isLocalEquationChart (c.isLocalEquationChart a)).2.2.1 R ha
     exact ⟨R', c.spec_laurentChart_subset a hR', hd ▸ dominates_refl _⟩
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem isLocallyProductAffineTorusGraded : IsLocallyProductAffineTorusGraded F₁.G G₂ F₁.X (spec AA₀) := by
   intro R' hR'
   obtain ⟨a, ha⟩ := c.exists_mem_spec_laurentChart hR'
@@ -61,21 +63,24 @@ theorem isCoveredByHomogeneousCharts : G₂.IsCoveredByHomogeneousCharts (spec A
   obtain ⟨a, ha⟩ := c.exists_mem_spec_laurentChart hR
   exact ⟨_, (c.isNormalAffineChart_laurentChart_of_isLocalEquationChart (c.isLocalEquationChart a)).1, c.isHomogeneous_laurentChart (c.isLocalEquationChart a), ha, c.spec_laurentChart_subset a⟩
 
+omit [FaithfulSMul Λ K₁] in
 theorem prod_pow_mem_of_spec_subset {A : Subalgebra Λ K₂} (hsub : spec A ⊆ spec AA₀) : ∏ i, lam i ^ α i ∈ A :=
   (c.hb.mem_local).2 (fun _ hR => le_of_mem_spec (hsub hR) c.prod_pow_mem)
 
+omit [FaithfulSMul Λ K₁] in
 theorem isCoherentIdeal_monomialIdeal : IsCoherentIdeal (spec AA₀) (monomialIdeal lam α) := by
   intro A _ hsub
   exact ⟨{∏ i, lam i ^ α i}, Set.finite_singleton _, Set.singleton_subset_iff.2 (c.prod_pow_mem_of_spec_subset hsub),
     ⟨_, rfl, c.prod_pow_ne_zero⟩, fun _ _ => rfl⟩
 
+omit [FaithfulSMul Λ K₁] in
 theorem isHomogeneousIdeal_monomialIdeal : G₂.IsHomogeneousIdeal (spec AA₀) (monomialIdeal lam α) := by
   intro A _ _ hsub
   refine ⟨{∏ i, lam i ^ α i}, Set.singleton_subset_iff.2 (c.prod_pow_mem_of_spec_subset hsub), ?_, fun _ _ => rfl⟩
   rintro f rfl
   exact exists_prod_pow_mem_piece G₂ lam α (fun i => ⟨_, c.g2 i⟩)
 
-theorem isLogRegular_monomialIdeal_of_one_mem : ∀ R ∈ spec AA₀, (1 : K₂) ∈ monomialIdeal lam α R → IsLogRegular (monomialIdeal lam α) R := fun R hR _ =>
+theorem isLogRegular_monomialIdeal_of_one_mem : ∀ R ∈ spec AA₀, (1 : K₂) ∈ monomialIdeal lam α R → IsLogRegular (monomialIdeal lam α) R := fun _ hR _ =>
   isLogRegular_of_isStrictNormalCrossingsPrincipal (isStrictNormalCrossingsPrincipal_congr (c.pullback_monomialIdeal_eq_spanIn hR) (c.isStrictNormalCrossingsPrincipal_pullback_monomialIdeal hR))
 
 theorem residueChar_mem_monomialIdeal : ∀ R ∈ spec AA₀, ((F₁.p : ℕ) : K₂) ∈ monomialIdeal lam α R := by

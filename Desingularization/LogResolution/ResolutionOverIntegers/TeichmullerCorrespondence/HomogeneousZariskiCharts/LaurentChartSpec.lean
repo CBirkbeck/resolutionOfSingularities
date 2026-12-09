@@ -12,6 +12,7 @@ variable {Λ K₁ K₂ : Type u} [CommRing Λ] [Field K₁] [Field K₂] [Algebr
   {A₁ : Subalgebra Λ K₁} {π : IdealSheaf Λ K₁} {E : Fin r → Subalgebra Λ K₁} {α : Fin r → ℕ} {B : Fin N → Subalgebra Λ K₁}
   {x : Fin N → Fin r → K₁} {lam : Fin r → K₂} {f : Fin m → K₁} {c : Fin m → Fin N}
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem isUnitIn_algebraMap_of_isUnitIn_comapBase {R : Subalgebra Λ K₂} {g : K₁} (h : IsUnitIn (comapBase R) g) : IsUnitIn R (algebraMap K₁ K₂ g) :=
   ⟨h.1, (map_ne_zero _).2 h.2.1, by rw [← map_inv₀]; exact h.2.2⟩
 

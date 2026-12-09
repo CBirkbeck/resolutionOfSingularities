@@ -9,6 +9,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 
 namespace TeichmullerTorusLift
 
+omit [CharP O p] [PerfectRing O p] in
 theorem prod_teichmuller_zpow {n : ℕ} (gg : Fin n → Oˣ) (u : Fin n → ℤ) :
     ((∏ k, (Units.map (WittVector.teichmuller p : O →* WittVector p O) (gg k)) ^ u k : (WittVector p O)ˣ) :
         WittVector p O) =
@@ -18,6 +19,7 @@ theorem prod_teichmuller_zpow {n : ℕ} (gg : Fin n → Oˣ) (u : Fin n → ℤ)
         simp [map_prod, map_zpow]]
   rfl
 
+omit [CharP O p] [PerfectRing O p] in
 theorem prod_teichmuller_zpow_zero {n : ℕ} (gg : Fin n → Oˣ) :
     ((∏ k, (Units.map (WittVector.teichmuller p : O →* WittVector p O) (gg k)) ^ (0 : Fin n → ℤ) k :
         (WittVector p O)ˣ) : WittVector p O) = 1 := by

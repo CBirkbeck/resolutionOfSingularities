@@ -10,6 +10,7 @@ section
 variable {σ : Type} [LinearOrder σ] [Finite σ] {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
   [CompleteSpace Q] {j : ℕ}
 
+omit [LinearOrder σ] [Finite σ] [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma hasBoundedCoeffs_of_isIntegralSeries {f : MvPowerSeries σ Q} (hf : IsIntegralSeries f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, hf⟩
 
 lemma hasBoundedCoeffs_aeval_and_evalTsum_aeval {b : σ → Q} (hb : ∀ m, ‖b m‖ < 1) {a : Fin j → MvPowerSeries σ Q}
@@ -44,6 +45,7 @@ lemma coeff_sub_truncTotalDegree (N : ℕ) (c : Desingularization.Nonarchimedean
   rw [map_sub, MvPolynomial.coeff_coe, coeff_truncTotalDegree]
   split_ifs <;> simp
 
+omit [LinearOrder σ] [Finite σ] [CompleteSpace Q] in
 lemma norm_evalTsum_le_of_constantCoeff_eq_zero {a : MvPowerSeries σ Q} (ha0 : constantCoeff a = 0) (ha1 : IsIntegralSeries a)
     {b : σ → Q} {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hb : ∀ m, ‖b m‖ ≤ ρ) : ‖Desingularization.NonarchimedeanAnalysis.evalTsum b a‖ ≤ ρ := by
   have := norm_evalTsum_le_mul_pow_of_coeff_eq_zero hρ0 hρ1 hb zero_le_one ha1 (N := 1) fun I hI => by
@@ -69,7 +71,7 @@ theorem evalTsum_subst {a : Fin j → MvPowerSeries σ Q} (ha0 : ∀ i, constant
     · simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg]
     · exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hc I
   have hRz : ∀ I : Fin j →₀ ℕ, I.degree < N + 1 → coeff I R = 0 := fun I hI => by
-    rw [hR, coeff_sub_truncTotalDegree, if_pos (by omega)]
+    rw [hR, coeff_sub_truncTotalDegree, ite_eq_left (by omega)]
   have hRb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs R := ⟨Desingularization.NonarchimedeanAnalysis.supNorm c, hRc⟩
   have hpb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) := by
     have : (p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) = c - R := by rw [hR]; abel

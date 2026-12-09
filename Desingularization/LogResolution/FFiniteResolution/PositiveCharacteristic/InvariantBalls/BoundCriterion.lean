@@ -15,11 +15,13 @@ def BoundCriterionIff : Prop := ∀ (A : LocalizedFrame k) (t W : IdealSheaf k A
 
 variable {k}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_eq_one_of_isUnitIn {K : Type u} [Field K] [Algebra k K] {u : SeminormPoint k K} {ξ : Subalgebra k K} (hu : u.HasCenterOn ξ) {f : K}
     (hf : IsUnitIn ξ f) : u.v f = 1 := by
   have h := hu.2 f hf.1
   exact le_antisymm h.1 (not_lt.1 (fun hlt => h.2.1 hlt hf))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem rho_of_isGaussPoint (hiff : BoundCriterionIff k) (hL : BallAppending.CommutativeAlgebraHypotheses k) (hF : BallAppending.FamilyHypotheses k) (hC : BallAppending.OrderCalculus k) (hTS : TaylorMapsSubstitute k)
     (hCB : CommuteMovesBounded k) (hGE : ExistsGaussPoint k) (hGT : GaussPointMemTube k) (hCond : NormConstantOnBallIff k) (hGaussBoundRules : GaussBoundRules k) (A : LocalizedFrame k)
     (t W : IdealSheaf k A.K) (z ζ : A.Point) (ht : A.IsStable t) (hW : A.IsStable W) (hz : z ∈ A.F.tube A.space) (hg : A.c.IsGaussPoint z ζ)

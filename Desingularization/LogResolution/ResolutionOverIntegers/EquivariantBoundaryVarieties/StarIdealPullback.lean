@@ -9,6 +9,7 @@ section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {X : PointSpace k K} {π₀ : IdealSheaf k K} {T : EtaleChartStructure k}
   {V : PointSpace k K}
 
+omit [FaithfulSMul k K] in
 theorem pullback_subset_of_isGoodLogSetting (hGS : IsGoodLogSetting X π₀ V) (R : Subalgebra k K) : pullback X π₀ R ⊆ R :=
   pullback_subset hGS.1 hGS.2.1 R
 
@@ -23,6 +24,7 @@ theorem boundaryMonoid_pullback_subset_of_le (hI : IdealSheafProperties k) (hGS 
     (hle : R ≤ R') : boundaryMonoid (pullback X π₀) R ⊆ boundaryMonoid (pullback X π₀) R' :=
   boundaryMonoid_subset_of_le hle (pullback_eq_spanIn_of_le hI hGS hR hR' hle)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_le {A R : Subalgebra k K} (hle : A ≤ R) (S : Set K) : spanIn A S ⊆ spanIn R S := by
   intro x hx
   change x ∈ Submodule.span A S at hx
@@ -35,6 +37,7 @@ theorem spanIn_subset_spanIn_of_le {A R : Subalgebra k K} (hle : A ≤ R) (S : S
     rw [h]
     exact Submodule.smul_mem _ _ hx
 
+omit [FaithfulSMul k K] in
 theorem subset_spanIn_of_isUnitIn_mem {R : Subalgebra k K} {S : Set K} {t : K} (ht : t ∈ spanIn R S) (hu : IsUnitIn R t) :
     (R : Set K) ⊆ spanIn R S := by
   intro x hx
@@ -45,10 +48,12 @@ theorem subset_spanIn_of_isUnitIn_mem {R : Subalgebra k K} {S : Set K} {t : K} (
   rw [h]
   exact Submodule.smul_mem _ _ ht
 
+omit [FaithfulSMul k K] in
 theorem spanIn_boundaryMonoid_eq {π : IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) : spanIn R (boundaryMonoid π R) = R := by
   apply Set.Subset.antisymm (spanIn_subset_self fun m (hm : m ∈ boundaryMonoid π R) => hm.1)
   exact subset_spanIn_of_isUnitIn_mem (Submodule.subset_span (one_mem_boundaryMonoid hπ)) (NormalAffineChart.isUnitIn_one R)
 
+omit [FaithfulSMul k K] in
 theorem starIdeal_of_not_le {π : IdealSheaf k K} {η R : Subalgebra k K} {w : components V π η → ℚ} {N : ℕ} (hπ : π R ⊆ R)
     (h : ¬ R ≤ η) : starIdeal V π η w N R = R := by
   unfold starIdeal
@@ -57,6 +62,7 @@ theorem starIdeal_of_not_le {π : IdealSheaf k K} {η R : Subalgebra k K} {w : c
     simp [h]
   rw [hs, spanIn_boundaryMonoid_eq hπ]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_pow {R : Subalgebra k K} {x : K} (h : IsUnitIn R x) (n : ℕ) : IsUnitIn R (x ^ n) := by
   induction n with
   | zero => rw [pow_zero]; exact NormalAffineChart.isUnitIn_one R

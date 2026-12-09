@@ -31,6 +31,7 @@ section
 variable {k K : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Field K] [Algebra k K]
   [FaithfulSMul k K] {K' : Type u} [Field K'] [Algebra k K'] [Algebra K K'] [IsScalarTower k K K'] [FaithfulSMul k K']
 
+omit [IsDomain k] [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.EquivariantNormalizedBlowup.exists_dominates_base_point {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K') {R₁ : Subalgebra k K'} (hR₁ : R₁ ∈ X.F.X) :
     ∃ R₀ ∈ F₀.X, Dominates (comapBase (K := K) R₁) R₀ := by
   obtain ⟨I0, -, -, -, hopen⟩ := X.exists_isOpenSubspace_normalizedBlowup
@@ -44,6 +45,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨R₀, ⟨hR₀A, hd₀⟩, -⟩ := (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.chartAxioms_of_isNoetherianRing k).centre (isLocalSubalgebra_comapBase hloc) hle
   exact ⟨R₀, hAX hR₀A, hd₀⟩
 
+omit [IsDomain k] [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.EquivariantNormalizedBlowup.isPrincipalAt_boundaryIdeal_over {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} (hB : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.IsBase F₀ (some N)) (X : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K') :
     ∀ R₁ ∈ X.F.X, IsPrincipalAt X.F.π R₁ := by
   obtain ⟨-, hsnc⟩ := hB

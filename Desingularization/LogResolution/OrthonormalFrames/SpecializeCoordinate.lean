@@ -16,12 +16,15 @@ noncomputable def specializeCoord (a : Fin j) (b : P) (f : Desingularization.Non
 noncomputable def divByXSub (a : Fin j) (b : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   fun I => ∑' k : ℕ, coeff (I + Finsupp.single a (k + 1)) f * b ^ k
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeff_specializeCoord (a : Fin j) (b : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) : coeff I (specializeCoord a b f) =
     if I a = 0 then ∑' k : ℕ, coeff (I + Finsupp.single a k) f * b ^ k else 0 := rfl
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeff_divByXSub (a : Fin j) (b : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) : coeff I (divByXSub a b f) =
     ∑' k : ℕ, coeff (I + Finsupp.single a (k + 1)) f * b ^ k := rfl
 
+omit [IsUltrametricDist P] in
 lemma summable_coeff_mul_pow {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) {b : P} (hb : ‖b‖ < 1) (c : ℕ → Fin j →₀ ℕ) :
     Summable (fun k => coeff (c k) f * b ^ k) := by
   refine Summable.of_norm_bounded
@@ -29,6 +32,7 @@ lemma summable_coeff_mul_pow {f : Desingularization.NonarchimedeanAnalysis.Polyd
   rw [norm_mul, norm_pow]
   exact mul_le_mul_of_nonneg_right (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf _) (by positivity)
 
+omit [CompleteSpace P] in
 lemma norm_tsum_coeff_mul_pow_le_supNorm {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) {b : P} (hb : ‖b‖ ≤ 1) (c : ℕ → Fin j →₀ ℕ) :
     ‖∑' k, coeff (c k) f * b ^ k‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := by
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) (fun k => ?_)
@@ -37,6 +41,7 @@ lemma norm_tsum_coeff_mul_pow_le_supNorm {f : Desingularization.NonarchimedeanAn
         mul_le_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf _) (pow_le_one₀ (norm_nonneg _) hb) (by positivity) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f)
     _ = Desingularization.NonarchimedeanAnalysis.supNorm f := mul_one _
 
+omit [CompleteSpace P] in
 lemma norm_coeff_specializeCoord_le_supNorm {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (a : Fin j) {b : P} (hb : ‖b‖ ≤ 1) (I : Fin j →₀ ℕ) :
     ‖coeff I (specializeCoord a b f)‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := by
   rw [coeff_specializeCoord]
@@ -44,24 +49,29 @@ lemma norm_coeff_specializeCoord_le_supNorm {f : Desingularization.Nonarchimedea
   · exact norm_tsum_coeff_mul_pow_le_supNorm hf hb _
   · simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_specializeCoord {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (a : Fin j) {b : P} (hb : ‖b‖ ≤ 1) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (specializeCoord a b f) :=
   ⟨_, norm_coeff_specializeCoord_le_supNorm hf a hb⟩
 
+omit [CompleteSpace P] in
 lemma supNorm_specializeCoord_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (a : Fin j) {b : P} (hb : ‖b‖ ≤ 1) :
     Desingularization.NonarchimedeanAnalysis.supNorm (specializeCoord a b f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) (norm_coeff_specializeCoord_le_supNorm hf a hb)
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_divByXSub {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (a : Fin j) {b : P} (hb : ‖b‖ ≤ 1) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (divByXSub a b f) :=
   ⟨_, fun I => by rw [coeff_divByXSub]; exact norm_tsum_coeff_mul_pow_le_supNorm hf hb _⟩
 
+omit [CompleteSpace P] in
 lemma supNorm_divByXSub_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (a : Fin j) {b : P} (hb : ‖b‖ ≤ 1) :
     Desingularization.NonarchimedeanAnalysis.supNorm (divByXSub a b f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) (fun I => by rw [coeff_divByXSub]; exact norm_tsum_coeff_mul_pow_le_supNorm hf hb _)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma free_specializeCoord (a : Fin j) (b : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : IsFreeOfVar a (specializeCoord a b f) := by
   intro I hI
-  rw [coeff_specializeCoord, if_neg hI]
+  rw [coeff_specializeCoord, ite_eq_right hI]
 
 lemma tsum_coeff_add_single_mul_pow_eq {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) {b : P} (hb : ‖b‖ < 1) (I : Fin j →₀ ℕ)
     (a : Fin j) :
@@ -82,7 +92,7 @@ theorem eq_specializeCoord_add_mul_divByXSub {f : Desingularization.Nonarchimede
   · have hle : ¬ Finsupp.single a 1 ≤ I := fun h => by
       have := h a
       simp [hI] at this
-    rw [if_pos hI, if_neg hle, coeff_divByXSub, tsum_coeff_add_single_mul_pow_eq hf hb]
+    rw [ite_eq_left hI, ite_eq_right hle, coeff_divByXSub, tsum_coeff_add_single_mul_pow_eq hf hb]
     ring
   · have hle : Finsupp.single a 1 ≤ I := fun m => by
       rcases eq_or_ne m a with rfl | h
@@ -95,11 +105,12 @@ theorem eq_specializeCoord_add_mul_divByXSub {f : Desingularization.Nonarchimede
       rcases eq_or_ne m a with rfl | h
       · simp; omega
       · simp [Ne.symm h]
-    rw [if_neg hI, if_pos hle, one_mul, coeff_divByXSub]
+    rw [ite_eq_right hI, ite_eq_left hle, one_mul, coeff_divByXSub]
     simp only [key]
     rw [tsum_coeff_add_single_mul_pow_eq hf hb]
     ring
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma inOpenUnitPolydisc_update {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) (a : Fin j) {b : P} (hb : ‖b‖ < 1) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (Function.update x a b) := by
   intro m
@@ -108,6 +119,7 @@ lemma inOpenUnitPolydisc_update {x : Fin j → P} (hx : Desingularization.Nonarc
   · rw [Function.update_of_ne h]
     exact hx m
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_eq_of_free {a : Fin j} {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hF : IsFreeOfVar a f) {x x' : Fin j → P}
     (h : ∀ m, m ≠ a → x m = x' m) : Desingularization.NonarchimedeanAnalysis.evalTsum x f = Desingularization.NonarchimedeanAnalysis.evalTsum x' f := by
   unfold Desingularization.NonarchimedeanAnalysis.evalTsum

@@ -13,10 +13,12 @@ noncomputable def substInverseIterate : ℕ → MvPowerSeries σ R
 
 noncomputable def substInverseLimit : MvPowerSeries σ R := fun J => coeff J (substInverseIterate i u J.degree)
 
+omit [Fintype σ] in
 lemma coeff_substInverseLimit (J : σ →₀ ℕ) : coeff J (substInverseLimit i u) = coeff J (substInverseIterate i u J.degree) := rfl
 
 variable {i u}
 
+omit [Fintype σ] in
 lemma updateVariable_X : updateVariable i (X i : MvPowerSeries σ R) = X := by
   funext m; unfold updateVariable; split_ifs with h <;> simp [h]
 
@@ -61,23 +63,26 @@ lemma coeffEqZeroBelowTotalDegree_substInverseLimit_sub (n : ℕ) : CoeffEqZeroB
     rw [h1, h2]
   · rw [show I.degree = n by omega]
 
+omit [Fintype σ] hu0 hu in
 lemma constantCoeff_substInverseLimit : constantCoeff (substInverseLimit i u) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_substInverseLimit]
   simp [substInverseIterate]
 
+omit [Fintype σ] [DecidableEq σ] hu0 in
 lemma coeff_single_one_eq_zero : coeff (Finsupp.single i 1) u = 0 := by
   by_contra h
   have h2 := hu _ h (by simp)
   simp [Finsupp.degree_single] at h2
 
+omit [Fintype σ] hu0 in
 lemma coeff_single_one_substInverseLimit : coeff (Finsupp.single i 1) (substInverseLimit i u) = 1 := by
   rw [coeff_substInverseLimit, Finsupp.degree_single]
   simp only [substInverseIterate]
-  rw [map_sub, updateVariable_X, subst_self, id, coeff_single_one_eq_zero hu0 hu]
+  rw [map_sub, updateVariable_X, subst_self, id, coeff_single_one_eq_zero hu]
   simp
 
 lemma subst_updateVariable_substInverseLimit : subst (updateVariable i (substInverseLimit i u)) (X i + u) = X i := by
-  have hs := hasSubst_updateVariable (i := i) (constantCoeff_substInverseLimit hu0 hu)
+  have hs := hasSubst_updateVariable (i := i) (constantCoeff_substInverseLimit (i := i) (u := u))
   have hx : subst (updateVariable i (substInverseLimit i u)) (X i : MvPowerSeries σ R) = substInverseLimit i u := by
     rw [subst_X hs]; simp [updateVariable]
   rw [subst_add hs, hx]
@@ -89,7 +94,7 @@ lemma subst_updateVariable_substInverseLimit : subst (updateVariable i (substInv
         (substInverseIterate i u (n + 1) - substInverseIterate i u n) := by
     rw [substInverseIterate]; ring
   rw [e]
-  exact ((coeffEqZeroBelowTotalDegree_substInverseLimit_sub hu0 hu n).add ((coeffEqZeroBelowTotalDegree_subst_updateVariable_sub i u hu (constantCoeff_substInverseLimit hu0 hu) (constantCoeff_substInverseIterate hu0 n)
+  exact ((coeffEqZeroBelowTotalDegree_substInverseLimit_sub hu0 hu n).add ((coeffEqZeroBelowTotalDegree_subst_updateVariable_sub i u hu (constantCoeff_substInverseLimit) (constantCoeff_substInverseIterate hu0 n)
     (coeffEqZeroBelowTotalDegree_substInverseLimit_sub hu0 hu n)).mono (by omega))).sub (coeffEqZeroBelowTotalDegree_substInverseIterate_succ_sub hu0 hu n)
 
 end
@@ -101,6 +106,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] 
 lemma norm_sub_le_max (x y : P) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
   rw [sub_eq_add_neg, ← norm_neg y]; exact IsUltrametricDist.norm_add_le_max x (-y)
 
+omit [Fintype σ] [IsUltrametricDist P] in
 lemma norm_coeff_X_le_one (m : σ) : ∀ I, ‖coeff I (X m : MvPowerSeries σ P)‖ ≤ 1 := by
   intro I; rw [coeff_X]; split_ifs <;> simp
 

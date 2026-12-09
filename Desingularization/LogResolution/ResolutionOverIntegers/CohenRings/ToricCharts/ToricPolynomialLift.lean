@@ -10,6 +10,7 @@ universe u
 section
 variable {Λ : Type u} [CommRing Λ] [IsNoetherianRing Λ] {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [IsNoetherianRing Λ] [FaithfulSMul Λ K] in
 theorem away_le_of_le_of_isUnitIn {A R : Subalgebra Λ K} (hAR : A ≤ R) {s : K} (hs : IsUnitIn R s) : away A s ≤ R := by
   unfold away
   rw [Algebra.adjoin_le_iff]
@@ -19,7 +20,7 @@ theorem away_le_of_le_of_isUnitIn {A R : Subalgebra Λ K} (hAR : A ≤ R) {s : K
     subst hx
     exact hs.2.2
 
-theorem exists_away_le_away_inv_mem {A R : Subalgebra Λ K} (hR : R ∈ spec A) {s : K} (hsA : s ∈ A) (hsR : IsUnitIn R s) {b : K}
+theorem exists_away_le_away_inv_mem {A R : Subalgebra Λ K} (_ : R ∈ spec A) {s : K} (hsA : s ∈ A) (hsR : IsUnitIn R s) {b : K}
     (hb : b ∈ away A s) (hbR : IsUnitIn R b) :
     ∃ s' ∈ A, IsUnitIn R s' ∧ away A s ≤ away A s' ∧ b⁻¹ ∈ away A s' ∧ ∀ w ∈ away A s', ∃ N : ℕ, b ^ N * w ∈ away A s := by
   have hs0 : s ≠ 0 := hsR.2.1

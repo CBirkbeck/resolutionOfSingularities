@@ -19,8 +19,8 @@ theorem flowFamilyIsEntireLetter (k Ω : Type u) [Field k] [NormedField Ω] [IsU
       rw [hBS]
       exact le_centerSubalgebra B (hκB c hc)
     exact hmem
-  letI : Algebra κ L := (κ.subtype.codRestrict L.toSubring fun c => hκL c c.2 : κ →+* L).toAlgebra
-  letI : Algebra κ (Desingularization.restrict (normValuation Ω) L).integer :=
+  let : Algebra κ L := (κ.subtype.codRestrict L.toSubring fun c => hκL c c.2 : κ →+* L).toAlgebra
+  let : Algebra κ (Desingularization.restrict (normValuation Ω) L).integer :=
     ((algebraMap κ L).codRestrict (Desingularization.restrict (normValuation Ω) L).integer fun c => hκ1 c c.2).toAlgebra
   obtain ⟨x, hxL, hx0, hx1⟩ := hV.2
   obtain ⟨act, h1, h2, h3, h4⟩ := Desingularization.LogResolution.FormalFlows.TranslationAutomorphism.exists_action_hasSum_of_isTranslationAutomorphism p hk (isCardinalSaturated_residueFieldCard hk hB) L hV.1.2

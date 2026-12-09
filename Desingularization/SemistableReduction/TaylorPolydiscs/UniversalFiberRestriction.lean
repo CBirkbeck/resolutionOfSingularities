@@ -9,6 +9,7 @@ variable {k : Type u} [Field k] {L P : Type u} [Field L] [Algebra k L] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {p : ℕ} [hp : Fact p.Prime] {n : ℕ}
   {η : L →ₐ[k] P} {Φ : L →ₐ[k] MvPowerSeries (Fin n) P}
 
+omit [IsUltrametricDist P] in
 theorem exists_restrictFiber_isUniversalPolydiscFiber (hVC : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (j : ℕ) (b : Desingularization.NonarchimedeanAnalysis.FinBelow n j → L) (y : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → L)
     (hrel : IsSeparatingTranscendenceBasisOver (⊥ : IntermediateField k L) (Sum.elim b y))
     (hb : ∀ m, Desingularization.NonarchimedeanAnalysis.VarsSubset {m' : Fin n | (m' : ℕ) < j} (Φ (b m))) :

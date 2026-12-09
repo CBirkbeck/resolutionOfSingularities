@@ -24,7 +24,7 @@ variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {p
     (((minpoly Pc y).coeff i : Pc) : H) = Desingularization.NonarchimedeanAnalysis.evalTsum w (MvPowerSeries.map P.subtype (fc i)))
 
 lemma minpolyOrbitProd_monic : (minpolyOrbitProd hG hPc hle y (K' := K')).Monic :=
-  monic_prod_of_monic _ _ fun q hq =>
+  monic_prod_of_monic _ _ fun _ hq =>
     monic_of_mem_normalizedFactors (Multiset.mem_toFinset.1 ((mem_minpolyOrbit_iff hG hPc hle y).1 hq).1)
 
 include hU hmaxi hK'P hsph hcard1 hcard2 hKc hy hfc in
@@ -32,12 +32,12 @@ lemma exists_minpolyOrbitProd_coeff_pow_mem (i : ℕ) :
     ∃ e : ℕ, (((minpolyOrbitProd hG hPc hle y (K' := K')).coeff i : Pc) : H) ^ p ^ e ∈ Kc := by
   set z := (minpolyOrbitProd hG hPc hle y (K' := K')).coeff i
   have happ := exists_mem_purelyInseparableClosure_dist_lt_of_forall_eq (p := p) hU hmaxi hK'P hsph hcard1 hcard2 hG hKc hPc z
-    (minpolyOrbitProd_coeff_mem_integralTateSubring hG hK'P hKc hPc hle y hy fc hfc i)
+    (minpolyOrbitProd_coeff_mem_integralTateSubring hG hPc hle y fc hfc i)
     (fun τ hτ => closureExtensionEquiv_coeff_minpolyOrbitProd hG hK'P hKc hPc hle y hy fc hfc τ hτ i)
   let _ : Algebra Kc Pc := (Subfield.inclusion hle).toAlgebra
   have hint : IsIntegral Kc z :=
     isIntegral_coeff_of_dvd (minpoly Kc y) _ (minpoly.monic hy) (minpolyOrbitProd_monic hG hPc hle y)
-      (minpolyOrbitProd_dvd_minpolyMap hG hK'P hKc hPc hle y hy fc hfc) i
+      (minpolyOrbitProd_dvd_minpolyMap hG hPc hle y hy) i
   let f : Pc →ₐ[Kc] H := { Pc.subtype with commutes' := fun _ => rfl }
   have hintH : IsIntegral Kc (z : H) := hint.map f
   have hcl : IsClosed (Kc : Set H) := by rw [hKc]; exact isClosed_closure
@@ -112,7 +112,7 @@ lemma mem_minpolyOrbit_of_mem_normalizedFactors (q : Pc[X]) (hq : q ∈ normaliz
   rw [eq_of_monic_of_associated (monic_of_mem_normalizedFactors hq) (monic_of_mem_normalizedFactors ho') hassoc]
   exact ho
 
-omit hU hmaxi hK'P hsph hcard1 hcard2 hKc hfc hpf hch hPc in
+omit hU hmaxi hK'P hsph hcard1 hcard2 hKc hfc hpf hch hPc [IsUltrametricDist H] [CompleteSpace H] in
 lemma minpolyMap_eq_prod_normalizedFactors : minpolyMap hle y = (normalizedFactors (minpolyMap hle y)).prod := by
   have hm : ((normalizedFactors (minpolyMap hle y)).prod).Monic := by
     have := monic_multiset_prod_of_monic (normalizedFactors (minpolyMap hle y)) (fun q => q)
@@ -123,7 +123,7 @@ lemma minpolyMap_eq_prod_normalizedFactors : minpolyMap hle y = (normalizedFacto
 
 lemma minpolyMap_coeff_mem_integralTateSubring (i : ℕ) : (((minpolyMap hle y).coeff i : Pc) : H) ∈ integralTateSubring P w hG.1 := by
   rw [minpolyMap_eq_prod_normalizedFactors hle y hy]
-  exact multiset_prod_coeff_mem _ _ (fun q hq j => coeff_mem_integralTateSubring_of_mem_minpolyOrbit hG hK'P hKc hPc hle y hy fc hfc q
+  exact multiset_prod_coeff_mem _ _ (fun q hq j => coeff_mem_integralTateSubring_of_mem_minpolyOrbit hG hPc hle y fc hfc q
     (mem_minpolyOrbit_of_mem_normalizedFactors (p := p) hU hmaxi hK'P hsph hcard1 hcard2 hG hKc hPc hle y hy fc hfc q hq) j) i
 
 end

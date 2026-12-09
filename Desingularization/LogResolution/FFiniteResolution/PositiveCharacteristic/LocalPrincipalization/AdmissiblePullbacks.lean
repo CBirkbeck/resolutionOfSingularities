@@ -6,22 +6,28 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K] {j : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self (L : CommutativeAlgebraHypotheses k) {W : BirationalSpace k K} (hv : IsNormalSeparatedVariety W) : IsOpenIn W W :=
   ⟨subset_rfl, fun _ hR => L.var.pt hv hR⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_of_isOpenIn_of_subset {V U W : BirationalSpace k K} (h : IsOpenIn V U) (hU : U ⊆ W) : IsOpenIn V W :=
   ⟨h.1.trans hU, h.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isNormalizedBlowup_normalizedBlowup (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) {s} (hs : F.IsAdmissibleIdeal F.X s) : F.IsNormalizedBlowup (normalizedBlowup F.X s) :=
   L.model.isModel_normalizedBlowup (L.model.self F).1 hs
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isNormalSeparatedVariety_normalizedBlowup (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) {s} (hs : F.IsAdmissibleIdeal F.X s) : IsNormalSeparatedVariety (normalizedBlowup F.X s) :=
   (L.model.var (isNormalizedBlowup_normalizedBlowup L F hs)).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isAdmissibleIdeal_pullback (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) {s a} (hs : F.IsAdmissibleIdeal F.X s) (ha : F.IsAdmissibleIdeal F.X a) :
     F.IsAdmissibleIdeal (normalizedBlowup F.X s) (pullback F.X a) :=
   L.model.pullbackIdealQuasiCoherent K j F _ _ a (isNormalizedBlowup_normalizedBlowup L F hs) (isOpenIn_self L (isNormalSeparatedVariety_normalizedBlowup L F hs)) ha
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_top_of_isCoherentIdeal {W : BirationalSpace k K} {J : IdealSheaf k K} (L : CommutativeAlgebraHypotheses k) (hv : IsNormalSeparatedVariety W) (hJ : IsCoherentIdeal W J)
     (ht : (⊤ : Subalgebra k K) ∈ W) (x : K) : x ∈ J ⊤ := by
   obtain ⟨-, -, T, -, ⟨f, hfT, hf0⟩, hT⟩ := L.idls.at_pt (isOpenIn_self L hv) hJ ht
@@ -33,20 +39,25 @@ theorem mem_top_of_isCoherentIdeal {W : BirationalSpace k K} {J : IdealSheaf k K
     simpa [smul_eq_mul, div_mul_cancel₀ x hf0] using h
   exact h2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem top_mem_space (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) : (⊤ : Subalgebra k K) ∈ F.X := L.var.top F.var
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem one_mem_boundaryIdeal_top (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) : (1 : K) ∈ F.π ⊤ :=
   mem_top_of_isCoherentIdeal L F.var F.idl (top_mem_space L F) 1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_tube_of_support_eq_top (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) {w : SeminormPoint k K} {R} (h : w.R = ⊤) (c : w.HasCenterOn R) :
     w ∈ F.tube {R} :=
   ⟨by rw [h]; exact top_mem_space L F, by rw [h]; exact one_mem_boundaryIdeal_top L F, R, rfl, c⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegular_pullback_boundaryIdeal_top (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) : IsLogRegular (pullback F.X F.π) ⊤ := by
   show Nonempty (LogCoordinates ⊤ (pullback F.X F.π ⊤))
   rw [L.idls.pull_self F.var F.idl (top_mem_space L F)]
   exact F.reg ⊤ (top_mem_space L F) (one_mem_boundaryIdeal_top L F)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_isPrincipalAt_locus (L : CommutativeAlgebraHypotheses k) (G : TorusGrading k K j) {W : BirationalSpace k K} {J : IdealSheaf k K} (hv : IsNormalSeparatedVariety W)
     (hG : G.IsCoveredByGradedCharts W) (hJ : IsCoherentIdeal W J) (hJG : G.IsHomogeneousIdeal W J) :
     IsOpenIn {R ∈ W | IsPrincipalAt J R} W ∧ G.IsCoveredByGradedCharts {R ∈ W | IsPrincipalAt J R} ∧
@@ -66,27 +77,33 @@ section
 variable {w : SeminormPoint k K} (h : w.R = ⊤)
 include h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_support (x : K) : x ∈ w.R := by rw [h]; exact Algebra.mem_top
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_mul (x y : K) : w.v (x * y) = w.v x * w.v y :=
   w.mul x (mem_support h x) y (mem_support h y)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_pos {x : K} (hx : x ≠ 0) : 0 < w.v x := by
   refine lt_of_le_of_ne (w.nonneg x) (Ne.symm fun h0 => ?_)
   have := ((w.supp x (mem_support h x)).1 h0)
   rw [h] at this
   exact this ⟨Algebra.mem_top, hx, Algebra.mem_top⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_inv {x : K} (hx : x ≠ 0) : w.v x⁻¹ = (w.v x)⁻¹ := by
   have h1 : w.v x * w.v x⁻¹ = 1 := by rw [← toFun_mul h, mul_inv_cancel₀ hx, w.one]
   field_simp [(toFun_pos h hx).ne'] at h1 ⊢
   linarith
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_pow (x : K) (n : ℕ) : w.v (x ^ n) = w.v x ^ n := by
   induction n with
   | zero => simp [w.one]
   | succ n ih => rw [pow_succ, toFun_mul h, ih, pow_succ]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_div {x y : K} (hy : y ≠ 0) : w.v (x / y) = w.v x / w.v y := by
   rw [div_eq_mul_inv, toFun_mul h, toFun_inv h hy, div_eq_mul_inv]
 

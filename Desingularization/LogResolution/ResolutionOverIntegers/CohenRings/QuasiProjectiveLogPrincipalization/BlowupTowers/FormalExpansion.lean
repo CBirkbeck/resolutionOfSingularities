@@ -47,7 +47,7 @@ theorem exists_formalExpansion_monomial_eq (C : Desingularization.LogResolution.
       obtain ⟨w, hwu, hjw⟩ := hL.1 i hi
       refine ⟨w, hwu, ?_⟩
       congr 1
-      rw [hG.2 i, show C.logFactor i = C.coord i from if_pos hi, hjw, MvPowerSeries.algebraMap_apply,
+      rw [hG.2 i, show C.logFactor i = C.coord i from ite_eq_left hi, hjw, MvPowerSeries.algebraMap_apply,
         Algebra.algebraMap_self, RingHom.id_apply, mul_add, mul_one]
   choose w hwu hwe using hw
   refine ⟨∏ i, w i ^ b i, ⟨∏ i, (hwu i).unit ^ b i, by simp [Units.coe_prod]⟩, ?_⟩
@@ -65,6 +65,7 @@ theorem residue_eq_zero_iff (x : WittVector p O) :
   rw [RingHom.comp_apply, IsLocalRing.residue_eq_zero_iff, IsLocalRing.mem_maximalIdeal,
     UntiltLocalRing.mem_nonunits_iff_v_lt_one]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem algHom_apply_C (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (x : WittVector p O) : ψ (MvPowerSeries.C x) = x := by
   simpa [MvPowerSeries.algebraMap_apply] using ψ.commutes x

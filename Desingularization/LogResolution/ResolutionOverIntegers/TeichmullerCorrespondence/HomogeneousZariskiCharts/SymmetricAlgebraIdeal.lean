@@ -49,7 +49,7 @@ theorem symmetricAlgebraIdeal_le_ker (hidem : ∀ i j, (E * E - E) i j ∈ II) :
 
 noncomputable def polynomialToBundle : MvPolynomial (Fin m') (PresentationRing Λ r N₀ ⧸ II) →+* PresentationRing Λ r (N₀ + m') ⧸ symmetricAlgebraIdeal II E :=
   eval₂Hom (Ideal.Quotient.lift II ((Ideal.Quotient.mk (symmetricAlgebraIdeal II E)).comp (symInclusion (m' := m')).toRingHom)
-      (fun a ha => Ideal.Quotient.eq_zero_iff_mem.2
+      (fun _ ha => Ideal.Quotient.eq_zero_iff_mem.2
         (Ideal.mem_sup_left (Ideal.mem_map_of_mem _ ha))))
     (fun j => Ideal.Quotient.mk (symmetricAlgebraIdeal II E) (symVar j))
 
@@ -140,9 +140,9 @@ theorem matrixSubstitution_injective [IsDomain D] (A : Matrix ι ι D) (J : Fins
     simp only [sK, tK, matrixSubstitution, eval₂Hom_X', map_sum, map_mul, eval₂Hom_C]
     rw [← Fintype.sum_subtype_add_sum_subtype (fun l => l ∈ J)]
     have h2 : ∑ l : {l // l ∉ J}, C (Ak l j.1) * (if hl : (l : ι) ∈ J then (X ⟨l, hl⟩ : MvPolynomial J K) else 0)
-        = 0 := Finset.sum_eq_zero fun l _ => by rw [dif_neg l.2, mul_zero]
+        = 0 := Finset.sum_eq_zero fun l _ => by rw [dite_eq_right l.2, mul_zero]
     rw [h2, add_zero]
-    simp only [Finset.coe_mem, dif_pos, Subtype.coe_eta]
+    simp only [Finset.coe_mem, dite_eq_left, Subtype.coe_eta]
     convert rfl using 3
     rfl
   have hleft : ∀ x, nK (tK (sK x)) = x := by
@@ -205,7 +205,7 @@ theorem exists_localFrame_of_le [II.IsPrime] (hidem : ∀ i j, (E * E - E) i j �
     rw [show ∑ j : J, C (Ideal.Quotient.mk II (if hj : (j : Fin m') ∈ J then lift ⟨j, hj⟩ else 0)) *
         (C (Ideal.Quotient.mk II (E l j)) * (X l : MvPolynomial (Fin m') (PresentationRing Λ r N₀ ⧸ II))) =
         ∑ j : J, C (c j * Eb l j) * X l from Finset.sum_congr rfl fun j _ => by
-          rw [dif_pos j.2, hlift, ← mul_assoc, ← map_mul]; rfl]
+          rw [dite_eq_left j.2, hlift, ← mul_assoc, ← map_mul]; rfl]
     rw [← Finset.sum_mul, ← (MvPolynomial.C).map_finsetSum, ← hc l, hdetmap]
     rfl
   · exact matrixSubstitution_injective Eb J (fun h0 => hJ (h0 ▸ Ideal.zero_mem _))

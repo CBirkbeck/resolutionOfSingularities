@@ -16,11 +16,11 @@ theorem derivation_aeval_eq_sum_pderiv {E K M : Type*} [CommRing E] [CommRing K]
       intro j
       rw [Derivation.leibniz, pderiv_X]
       by_cases h : k = j
-      · subst h; simp [mul_comm]
-      · simp [h, Pi.single_apply, Ne.symm h, mul_comm]
+      · subst h; simp
+      · simp [h]
     rw [map_mul, aeval_X, Derivation.leibniz, hp]
     simp only [e, add_smul, Finset.sum_add_distrib, ite_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ,
-      if_true, Finset.smul_sum, smul_smul]
+      ite_true, Finset.smul_sum, smul_smul]
 
 theorem eq_zero_of_isUnit_det_of_sum_smul_eq_zero {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M] {σ : Type*} [Fintype σ] [DecidableEq σ]
     (A : Matrix σ σ K) (hA : IsUnit A.det) (v : σ → M)
@@ -32,7 +32,7 @@ theorem eq_zero_of_isUnit_det_of_sum_smul_eq_zero {K M : Type*} [CommRing K] [Ad
     simp only [← Finset.sum_smul]
     have : ∀ j, (∑ i, A⁻¹ k i * A i j) = (A⁻¹ * A) k j := fun j => by simp [Matrix.mul_apply]
     simp only [this, Matrix.nonsing_inv_mul A hA, Matrix.one_apply, ite_smul, one_smul, zero_smul,
-      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   rw [← h1]; simp [hv]
 
 theorem isIntegral_and_isSeparable_of_jacobian_det_ne_zero {K E : Type*} [Field K] [Field E] [Algebra K E] {σ : Type*} [Fintype σ] [DecidableEq σ]
@@ -43,7 +43,7 @@ theorem isIntegral_and_isSeparable_of_jacobian_det_ne_zero {K E : Type*} [Field 
   set F := IntermediateField.adjoin K (Set.range x) with hF
   have hx : ∀ i, x i ∈ F := fun i => IntermediateField.subset_adjoin K _ ⟨i, rfl⟩
   set xk : σ → F := fun i => ⟨x i, hx i⟩ with hxk
-  haveI : Algebra.EssFiniteType K F := by
+  have : Algebra.EssFiniteType K F := by
     rw [IntermediateField.essFiniteType_iff]
     exact IntermediateField.fg_def.2 ⟨Set.range x, Set.finite_range x, rfl⟩
   have hval : ∀ P : MvPolynomial σ K, ((aeval xk P : F) : E) = aeval x P := fun P => by
@@ -103,8 +103,8 @@ theorem isIntegral_and_isSeparable_of_jacobian_det_ne_zero {K E : Type*} [Field 
         simpa using hall a
       simpa using hle hm
     rw [key a, key b]
-  haveI : Algebra.FormallyUnramified K F := ⟨hsub⟩
-  haveI : Algebra.IsSeparable K F :=
+  have : Algebra.FormallyUnramified K F := ⟨hsub⟩
+  have : Algebra.IsSeparable K F :=
     (Algebra.FormallyUnramified.iff_isSeparable (K := K) F).1 inferInstance
   intro i
   have h1 : IsSeparable K (xk i) := Algebra.IsSeparable.isSeparable K (xk i)

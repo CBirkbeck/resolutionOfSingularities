@@ -7,18 +7,22 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 variable {r : ℕ} {κ : Type} [Fintype κ]
 
+omit [Fintype κ] in
 theorem sumElim_apply_mem_adjoin_range (x : Fin r → Ω) (u : κ → Ω) (i : Fin r ⊕ κ) :
     Sum.elim x u i ∈ Algebra.adjoin k (Set.range (Sum.elim x u)) := Algebra.subset_adjoin ⟨i, rfl⟩
 
+omit [Fintype κ] in
 theorem left_mem_adjoin_range_sumElim (x : Fin r → Ω) (u : κ → Ω) (i : Fin r) :
     x i ∈ Algebra.adjoin k (Set.range (Sum.elim x u)) := sumElim_apply_mem_adjoin_range x u (Sum.inl i)
 
+omit [Fintype κ] in
 theorem adjoin_range_le_adjoin_range_sumElim (x : Fin r → Ω) (u : κ → Ω) :
     Algebra.adjoin k (Set.range u) ≤ Algebra.adjoin k (Set.range (Sum.elim x u)) := by
   rw [Algebra.adjoin_le_iff]
   rintro _ ⟨l, rfl⟩
   exact sumElim_apply_mem_adjoin_range x u (Sum.inr l)
 
+omit [Fintype κ] in
 theorem memIdealSpan_aeval_sub_aeval_evalZeroFirst (x : Fin r → Ω) (u : κ → Ω) (F : MvPolynomial (Fin r ⊕ κ) k) :
     MemIdealSpan (Algebra.adjoin k (Set.range (Sum.elim x u))) x (aeval (Sum.elim x u) F - aeval u (evalZeroFirst k r κ F)) := by
   induction F using MvPolynomial.induction_on with
@@ -48,6 +52,7 @@ theorem memIdealSpan_sumElim_of_right {R : Subalgebra k Ω} {d : ℕ} {x : Fin r
     MemIdealSpan R (Sum.elim x z) f :=
   MemIdealSpan.trans le_rfl (fun i => (MemIdealSpan.self (R := R) (z := Sum.elim x z) (Sum.inr i) : _)) h
 
+omit [Fintype κ] in
 theorem memIdealSpan_sumElim_centerSubalgebra_of_lt_one (x : Fin r → Ω) (u : κ → Ω) (hx : ∀ i, w (x i) < 1)
     (hP : ∀ f ∈ Algebra.adjoin k (Set.range (Sum.elim x u)), w f ≤ 1) {d : ℕ} (z : Fin d → Ω)
     (hzI : ∀ f ∈ localizationAtCenterSubalgebra w (Algebra.adjoin k (Set.range u)), w f < 1 → MemIdealSpan (localizationAtCenterSubalgebra w (Algebra.adjoin k (Set.range u))) z f) :

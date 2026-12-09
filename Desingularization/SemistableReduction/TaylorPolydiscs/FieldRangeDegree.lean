@@ -60,7 +60,7 @@ theorem finrank_fieldRange_artinSchreierSubst [PerfectRing P p] {a : Fin j} {π 
     rw [natDegree_X_pow]; omega
   have hqroot : aeval ua q = 0 := by
     have h := apply_psi_pBasis_of_artinSchreierSubst hσ a
-    rw [if_pos rfl] at h
+    rw [ite_eq_left rfl] at h
     simp only [q, map_sub, map_add, map_mul, aeval_X_pow, aeval_X, aeval_C]
     show ua ^ p - ((gaussFieldConst G π ^ (p - 1)) * ua + σ ua) = 0
     rw [h]; ring
@@ -73,7 +73,7 @@ theorem finrank_fieldRange_artinSchreierSubst [PerfectRing P p] {a : Fin j} {π 
     by_cases hm : m = a
     · subst hm; exact IntermediateField.subset_adjoin K {ua} (Set.mem_singleton _)
     · have h := apply_psi_pBasis_of_artinSchreierSubst hσ m
-      rw [if_neg hm] at h
+      rw [ite_eq_right hm] at h
       exact hKF ⟨_, h⟩
   have hadj : IntermediateField.adjoin K {ua} = ⊤ := by
     ext x

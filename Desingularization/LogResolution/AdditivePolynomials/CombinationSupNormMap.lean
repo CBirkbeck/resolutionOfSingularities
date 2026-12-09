@@ -9,7 +9,7 @@ variable {E : Type*} [NormedField E] [IsUltrametricDist E] {ι : Type*} [Nonempt
 include hB
 
 theorem combinationSupNorm_map_le (F : Subfield E) (hF : IsComplete (F : Set E)) (e : E ≃+* E)
-    (hiso : ∀ x, ‖e x‖ = ‖x‖) (heF : ∀ x ∈ F, e x ∈ F) (hAF : ∀ s I, A s I ∈ F)
+    (hiso : ∀ x, ‖e x‖ = ‖x‖) (_ : ∀ x ∈ F, e x ∈ F) (hAF : ∀ s I, A s I ∈ F)
     (hinv : ∀ x : Fin r → E, (∀ s, x s ∈ F) → combinationSupNorm A (fun s => e (x s)) = combinationSupNorm A x) (c : Fin r → E) :
     combinationSupNorm A (fun s => e (c s)) ≤ combinationSupNorm A c := by
   have key : ∀ θ : ℝ, 0 < θ → θ < 1 → θ * combinationSupNorm A (fun s => e (c s)) ≤ combinationSupNorm A c := by
@@ -36,7 +36,7 @@ theorem combinationSupNorm_map_le (F : Subfield E) (hF : IsComplete (F : Set E))
       · rw [hk, norm_zero, zero_mul, zero_mul]; exact hN0
       · have hpk : 0 < θ * ‖π k‖ := mul_pos h0 (norm_pos_iff.2 hk)
         have : combinationSupNorm A (x k) ≤ combinationSupNorm A c / (θ * ‖π k‖) := by
-          refine combinationSupNorm_le hB fun I => ?_
+          refine combinationSupNorm_le fun I => ?_
           rw [le_div_iff₀ hpk]
           have := ho (fun k => y k I) (fun k => hyF k I) k
           rw [← hsplit] at this
@@ -45,7 +45,7 @@ theorem combinationSupNorm_map_le (F : Subfield E) (hF : IsComplete (F : Set E))
         rw [le_div_iff₀ hpk] at this
         nlinarith
     have h2 : combinationSupNorm A (fun s => e (c s)) ≤ combinationSupNorm A c / θ := by
-      refine combinationSupNorm_le hB fun I => ?_
+      refine combinationSupNorm_le fun I => ?_
       rw [hsplit']
       refine norm_sum_le_of_ultrametric _ _ (div_nonneg hN0 h0.le) fun k _ => ?_
       rw [norm_mul, hiso]
@@ -94,7 +94,7 @@ theorem combinationSupNorm_map_of_mem_closure (hB0 : 0 ≤ B) (e : E ≃+* E) (h
       exact R.mul_mem (ha s) (R.prod_mem fun t _ => hb t)
     have h1 := hinv (fun s => P * x s) hPR
     simp only [map_mul] at h1
-    rw [combinationSupNorm_mul_left hB (e P) (fun s => e (x s)), combinationSupNorm_mul_left hB P x, hiso] at h1
+    rw [combinationSupNorm_mul_left (e P) (fun s => e (x s)), combinationSupNorm_mul_left P x, hiso] at h1
     exact mul_left_cancel₀ (norm_ne_zero_iff.2 hP0) h1
   have hle : ∀ x : Fin r → E, (∀ s, x s ∈ (Subfield.closure (R : Set E)).topologicalClosure) →
       ∀ ε : ℝ, 0 < ε → combinationSupNorm A (fun s => e (x s)) ≤ max (combinationSupNorm A x) (ε * B) ∧

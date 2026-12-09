@@ -11,12 +11,14 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 noncomputable def evalPowerSeries (t : P) (f : PowerSeries P) : P := ∑' n, PowerSeries.coeff n f * t ^ n
 
+omit [IsUltrametricDist P] in
 lemma finite_setOf_le_norm_coeff_of_coeffTendstoZero {f : PowerSeries P} (hf : CoeffTendstoZero f) {ε : ℝ} (hε : 0 < ε) :
     {n | ε ≤ ‖PowerSeries.coeff n f‖}.Finite := by
   obtain ⟨N, hN⟩ := (hf.eventually (gt_mem_nhds hε)).exists_forall_of_atTop
   exact (Set.finite_Iio N).subset fun n hn => by
     by_contra h; exact absurd (hN n (not_lt.1 h)) (not_lt.2 hn)
 
+omit [IsUltrametricDist P] in
 lemma finite_setOf_le_norm_coeff_mul_pow {f : PowerSeries P} (hf : CoeffTendstoZero f) {t : P} (ht : ‖t‖ ≤ 1) {ε : ℝ} (hε : 0 < ε) :
     {n | ε ≤ ‖PowerSeries.coeff n f * t ^ n‖}.Finite :=
   (finite_setOf_le_norm_coeff_of_coeffTendstoZero hf hε).subset fun n hn => by
@@ -29,6 +31,7 @@ lemma summable_coeff_mul_pow {f : PowerSeries P} (hf : CoeffTendstoZero f) {t : 
     Summable fun n => PowerSeries.coeff n f * t ^ n :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.summable_of_finite_setOf_le_norm fun _ hε => finite_setOf_le_norm_coeff_mul_pow hf ht hε
 
+omit [CompleteSpace P] in
 lemma norm_evalPowerSeries_le {f : PowerSeries P} {B : ℝ} (hB : 0 ≤ B) (hf : ∀ n, ‖PowerSeries.coeff n f‖ ≤ B)
     {t : P} (ht : ‖t‖ ≤ 1) : ‖evalPowerSeries t f‖ ≤ B :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le hB fun n => by
@@ -39,6 +42,7 @@ lemma evalPowerSeries_add {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : 
     evalPowerSeries t (f + g) = evalPowerSeries t f + evalPowerSeries t g := by
   simp only [evalPowerSeries, map_add, add_mul]; exact (summable_coeff_mul_pow hf ht).tsum_add (summable_coeff_mul_pow hg ht)
 
+omit [CompleteSpace P] in
 lemma evalPowerSeries_neg {f : PowerSeries P} {t : P} : evalPowerSeries t (-f) = -evalPowerSeries t f := by
   simp only [evalPowerSeries, map_neg, neg_mul, tsum_neg]
 
@@ -46,25 +50,30 @@ lemma evalPowerSeries_sub {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : 
     evalPowerSeries t (f - g) = evalPowerSeries t f - evalPowerSeries t g := by
   rw [sub_eq_add_neg, evalPowerSeries_add hf (coeffTendstoZero_neg hg) ht, evalPowerSeries_neg, sub_eq_add_neg]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalPowerSeries_eq_sum_range_of_coeff_eq_zero {f : PowerSeries P} {N : ℕ} (hf : ∀ n, N < n → PowerSeries.coeff n f = 0) (t : P) :
     evalPowerSeries t f = ∑ n ∈ Finset.range (N + 1), PowerSeries.coeff n f * t ^ n :=
   tsum_eq_sum fun n hn => by
     rw [Finset.mem_range, not_lt] at hn; rw [hf n (by omega), zero_mul]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalPowerSeries_coe (F : Polynomial P) (t : P) : evalPowerSeries t (F : PowerSeries P) = F.eval t := by
   rw [evalPowerSeries_eq_sum_range_of_coeff_eq_zero (N := F.natDegree) (fun n hn => by
     rw [Polynomial.coeff_coe, Polynomial.coeff_eq_zero_of_natDegree_lt hn]),
     Polynomial.eval_eq_sum_range]
   simp [Polynomial.coeff_coe]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalPowerSeries_C (c : P) (t : P) : evalPowerSeries t (PowerSeries.C c) = c := by
   have := evalPowerSeries_coe (Polynomial.C c) t
   simpa using this
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalPowerSeries_X (t : P) : evalPowerSeries t (PowerSeries.X : PowerSeries P) = t := by
   have := evalPowerSeries_coe (Polynomial.X) t
   simpa using this
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalPowerSeries_zero_eq_coeff_zero (f : PowerSeries P) : evalPowerSeries 0 f = PowerSeries.coeff 0 f := by
   rw [evalPowerSeries, tsum_eq_single 0 (fun n hn => by simp [zero_pow hn])]; simp
 
@@ -85,8 +94,10 @@ lemma evalPowerSeries_mul {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : 
   change ∑' K, PowerSeries.coeff K (f * g) * t ^ K = (∑' n, F n) * ∑' n, G n
   rw [e]; exact tsum_congr e2
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalPowerSeries_one (t : P) : evalPowerSeries t (1 : PowerSeries P) = 1 := by simpa using evalPowerSeries_C (1 : P) t
 
+omit [CompleteSpace P] in
 lemma coeffTendstoZero_pow {f : PowerSeries P} (hf : CoeffTendstoZero f) (k : ℕ) : CoeffTendstoZero (f ^ k) := by
   induction k with
   | zero => simpa using coeffTendstoZero_one
@@ -121,6 +132,7 @@ lemma tsum_comm_of_finite_setOf_le_norm {α β : Type*} (h : α → β → P)
 
 variable {σ : Type} [Fintype σ] [DecidableEq σ]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma prod_pow_evalPowerSeries_eq_monomialOfFamily {X : σ → PowerSeries P} (hX : ∀ s, CoeffTendstoZero (X s)) {t : P} (ht : ‖t‖ ≤ 1) (I : σ →₀ ℕ) :
     (I.prod fun m e => evalPowerSeries t (X m) ^ e) = evalPowerSeries t (monomialOfFamily X I) := by
   rw [monomialOfFamily_eq_prod_pow, evalPowerSeries_prod _ _ (fun s _ => coeffTendstoZero_pow (hX s) _) ht, Finsupp.prod]

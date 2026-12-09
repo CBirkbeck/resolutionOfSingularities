@@ -23,12 +23,12 @@ lemma weightedCoeffBound_of_mul_eq_one {r : ℝ} (hr : 0 < r) {φ ψ : PowerSeri
     rcases Nat.eq_zero_or_pos n with hn | hn
     · subst hn
       rw [Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton, PowerSeries.coeff_one,
-        if_pos rfl] at h1
+        ite_eq_left rfl] at h1
       have h0 : PowerSeries.coeff 0 ψ = c⁻¹ := by
         have h1' : c * PowerSeries.coeff 0 ψ = 1 := by simpa [hcdef] using h1
         exact eq_inv_of_mul_eq_one_right h1'
       rw [h0, norm_inv, pow_zero, mul_one]
-    · rw [PowerSeries.coeff_one, if_neg hn.ne', ← Finset.add_sum_erase _ _
+    · rw [PowerSeries.coeff_one, ite_eq_right hn.ne', ← Finset.add_sum_erase _ _
         (Finset.HasAntidiagonal.mem_antidiagonal.2 (show (0, n).1 + (0, n).2 = n from zero_add n))] at h1
       have hψn : PowerSeries.coeff n ψ = -c⁻¹ * ∑ x ∈ (Finset.HasAntidiagonal.antidiagonal n).erase (0, n),
           PowerSeries.coeff x.1 φ * PowerSeries.coeff x.2 ψ := by
@@ -44,7 +44,7 @@ lemma weightedCoeffBound_of_mul_eq_one {r : ℝ} (hr : 0 < r) {φ ψ : PowerSeri
         rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
         have hx1 : 1 ≤ x.1 := by
           rcases Nat.eq_zero_or_pos x.1 with h | h
-          · exfalso; apply hx0; ext <;> simp [h] <;> omega
+          · exfalso; apply hx0; ext <;> simp [h]; omega
           · exact h
         rw [le_div_iff₀ (pow_pos hr n), norm_mul, ← hx, pow_add]
         have a1 := hφ x.1 hx1
@@ -90,6 +90,7 @@ end
 section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [DecidableEq σ] [IsUltrametricDist P] in
 lemma linearTerm_sub (X Y Y' : σ → PowerSeries P) (G : MvPowerSeries σ P) :
     linearTerm X Y G - linearTerm X Y' G = linearTerm X (Y - Y') G := by
   simp only [linearTerm, ← Finset.sum_sub_distrib, Pi.sub_apply, mul_sub]

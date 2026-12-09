@@ -47,9 +47,9 @@ theorem exists_chart_ratios_mem_productChartRing (ν : K) : ∃ Cν : MonomialCh
   have hne : ∀ {x y : Ω}, x ≠ 0 → y ≠ 0 → x / y ≠ 0 := fun hx hy => div_ne_zero hx hy
   have hnorm : ∀ {x y : Ω}, y ≠ 0 → ‖x‖ ≤ ‖y‖ → ‖x / y‖₊ ≤ 1 := by
     intro x y hy hxy
-    rw [nnnorm_div]
+    rw [nnNorm_div]
     refine div_le_one_of_le₀ ?_ (by positivity)
-    rw [← NNReal.coe_le_coe, coe_nnnorm, coe_nnnorm]; exact hxy
+    rw [← NNReal.coe_le_coe, coe_nnNorm, coe_nnNorm]; exact hxy
   constructor
   · intro h0 hle'
     by_cases hν0 : (ν : Ω) = 0

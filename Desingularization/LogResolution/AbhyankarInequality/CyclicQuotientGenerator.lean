@@ -5,7 +5,7 @@ theorem exists_generator_of_surjective_of_ker_isCoatom {G Q : Type*} [Group G] [
     (hPG : IsPGroup p G) (ρ : G →* Q) (hsurj : Function.Surjective ρ) (N : Subgroup G)
     (hN : IsCoatom N) (hker : ρ.ker = N) :
     ∃ τ : Q, orderOf τ = p ∧ ∀ σ : Q, ∃ n, n < p ∧ τ ^ n = σ := by
-  haveI : Finite Q := Finite.of_surjective ρ hsurj
+  have : Finite Q := Finite.of_surjective ρ hsurj
   obtain ⟨g, hg⟩ : ∃ g, g ∉ N := by
     by_contra h; push Not at h; exact hN.1 (eq_top_iff.mpr fun x _ => h x)
   have hρg : ρ g ≠ 1 := by

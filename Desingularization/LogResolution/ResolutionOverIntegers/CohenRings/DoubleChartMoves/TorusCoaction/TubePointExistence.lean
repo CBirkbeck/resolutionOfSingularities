@@ -34,12 +34,14 @@ variable {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [Fie
   [IsScalarTower Λ K₀ KV] {l : ℕ} {FV : EquivariantBoundaryVariety Λ KV l} {TD : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltProductData Vp Λ kb red KV t l FV} {ek : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.IsSurjectiveReductionWithKernel p red t}
   {F₀ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.InvertibleBoundaryVariety Λ K₀ 0 p t} {N : ℕ} {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀.toEquivariantBoundaryVariety l KV} {V : PointSpace Λ KV} {r₀ : ℕ} {KY : Type u} [Field KY] [Algebra kb KY]
 
+omit [CharP kb p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.TubePointExistence.tiltEmbedding_prod_pow_eq_uniformizer (Y : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.LinkedChartProductData TD ek F₀ N X' V r₀ KY) (a : Fin Y.m) :
     Y.ib (∏ k, TD.tiltCoord k ^ TD.α k) = (Y.πA a : KY) := by
   rw [(Y.hπA a).2, map_prod]
   push_cast
   simp only [map_pow, Y.hXA]
 
+omit [CharP kb p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.TubePointExistence.exists_tubePoint_of_integral_of_uniformizer_lt_one (Y : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.LinkedChartProductData TD ek F₀ N X' V r₀ KY) (a : Fin Y.m) (ζ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint Vp kb KY)
     (hs : ζ.R ∈ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spec (Y.A a)) (hval : ∀ x : Y.A a, ∃ c : O, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.HasValue Vp ζ x c) (c : O)
     (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.HasValue Vp ζ (Y.πA a : KY) c) (hc0 : c ≠ 0) (hc1 : Vp.v c < 1) : ∃ ζ' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.TubePoint Y, ζ'.1 = ζ := by
@@ -54,7 +56,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨w0, hw0⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_liesOver_of_seminorm_le_one Vp ζ fun c => by
     show ζ.seminorm ((algebraMap kb A c : A) : KY) ≤ 1
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm
-    rw [dif_pos (hA (algebraMap kb A c).2), ← hespec, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
+    rw [dite_eq_left (hA (algebraMap kb A c).2), ← hespec, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
     exact_mod_cast Vp.le_one _
   let w : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.SeminormPoint kb KY :=
     ⟨w0.R, w0.v, w0.junk, w0.nonneg, w0.one, w0.mul, w0.add, w0.triv, w0.supp⟩
@@ -64,7 +66,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hwA : ∀ x : A, w.v x = (Vp.v (e x) : ℝ) := by
     intro x
     rw [hwv]; unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm
-    rw [dif_pos (hA x.2), ← hespec, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
+    rw [dite_eq_left (hA x.2), ← hespec, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
   have hXeq : Y.FY.X = ⋃ a, Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spec (Y.A a) := Y.FY_X
   have hζX : ζ.R ∈ Y.FY.X := by rw [hXeq]; exact Set.mem_iUnion.2 ⟨a, hs⟩
   have hwX : w.R ∈ Y.FY.X := by rw [hwR]; exact hζX
@@ -145,6 +147,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     linarith
   exact ⟨⟨ζ, w, ⟨hwX, hw1, R₀, ⟨hR₀X, hpull⟩, hcent⟩, hw0⟩, rfl⟩
 
+omit [CharP kb p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.TubePointExistence.exists_tubePoint_of_uniformizer_eq (Y : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.LinkedChartProductData TD ek F₀ N X' V r₀ KY) (a : Fin Y.m) (E : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ProductExtension (Y.L a).doubleChart KY) (ζ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint Vp kb KY)
     (hAEq : E.A = Y.A a) (hπ : (E.πA : KY) = (Y.πA a : KY)) (hZ : E.IsIntegralCentredPoint ζ) : ∃ ζ' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.TubePoint Y, ζ'.1 = ζ := by
   obtain ⟨hs, hval, c, hc, hc0, hc1⟩ := hZ
@@ -152,6 +155,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hc' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.HasValue Vp ζ (Y.πA a : KY) c := by rw [← hπ]; exact hc
   exact exists_tubePoint_of_integral_of_uniformizer_lt_one Y a ζ hs' (fun x => hval ⟨x, by rw [hAEq]; exact x.2⟩) c hc' hc0 hc1
 
+omit [CharP kb p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.TubePointExistence.exists_tubePoint_of_tiltFieldEmbedding_eq (Y : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.LinkedChartProductData TD ek F₀ N X' V r₀ KY) (a : Fin Y.m) (E : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ProductExtension (Y.L a).doubleChart KY) (ζ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint Vp kb KY)
     (hAEq : E.A = Y.A a) (hib : E.ib = Y.ib) (hZ : E.IsIntegralCentredPoint ζ) : ∃ ζ' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.TubePoint Y, ζ'.1 = ζ :=
   exists_tubePoint_of_uniformizer_eq Y a E ζ hAEq (by rw [E.hπA, (Y.hπA a).1, hib]) hZ

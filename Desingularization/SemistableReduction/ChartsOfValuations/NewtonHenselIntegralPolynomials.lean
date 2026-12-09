@@ -23,7 +23,7 @@ theorem derivation_aeval_eq_sum_pderiv {σ : Type*} [Fintype σ] {A M : Type*} [
       MvPolynomial.aeval_X, add_smul, Finset.sum_add_distrib, Finset.smul_sum, mul_smul, Pi.single_apply]
     congr 1
     simp only [apply_ite (MvPolynomial.aeval s), map_one, map_zero, ite_smul, one_smul, zero_smul,
-      smul_ite, smul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      smul_ite, smul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 end
 
 section
@@ -40,7 +40,7 @@ theorem valuation_prod_sub_prod_le {α : Type*} (s : Finset α) (f g : α → F)
     have e : f a * ∏ i ∈ s, f i - g a * ∏ i ∈ s, g i =
         f a * (∏ i ∈ s, f i - ∏ i ∈ s, g i) + (f a - g a) * ∏ i ∈ s, g i := by ring
     have hgs : v (∏ i ∈ s, g i) ≤ 1 := by
-      rw [map_prod]; exact Finset.prod_le_one' fun i hi => hg i (Finset.mem_insert_of_mem hi)
+      rw [map_prod]; exact Finset.prod_le_one fun i hi => hg i (Finset.mem_insert_of_mem hi)
     rw [e]
     refine Valuation.map_add_le v ?_ ?_
     · rw [map_mul]

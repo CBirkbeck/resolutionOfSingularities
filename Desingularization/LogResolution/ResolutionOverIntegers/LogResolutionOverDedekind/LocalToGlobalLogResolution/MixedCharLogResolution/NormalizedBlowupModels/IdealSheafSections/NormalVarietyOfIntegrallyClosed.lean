@@ -58,13 +58,16 @@ theorem isNormalAffineChart_sectionImageSubalgebra (hB : Desingularization.LogRe
     (hU : IsAffineOpen U) (h : genericPoint S ∈ U) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (sectionImageSubalgebra M U h) :=
   ⟨fg_sectionImageSubalgebra M hU h, isFractionField_sectionImageSubalgebra M hU h, mem_sectionImageSubalgebra_of_isIntegral M hB hN hU h⟩
 
+omit [IsIntegral S] in
 theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x ∈ U := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   exact ⟨U, hU, hxU⟩
 
 noncomputable def affineOpenNhd (x : S) : S.Opens := (exists_isAffineOpen_mem x).choose
+omit [IsIntegral S] in
 theorem isAffineOpen_affineOpenNhd (x : S) : IsAffineOpen (affineOpenNhd x) := (exists_isAffineOpen_mem x).choose_spec.1
+omit [IsIntegral S] in
 theorem mem_affineOpenNhd (x : S) : x ∈ affineOpenNhd x := (exists_isAffineOpen_mem x).choose_spec.2
 end LocalGenerators
 

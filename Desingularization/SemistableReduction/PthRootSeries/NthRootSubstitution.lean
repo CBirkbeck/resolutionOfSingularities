@@ -10,9 +10,11 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n : ℕ}
 noncomputable def nthRoot (p : ℕ) (hp : 0 < p) [IsAlgClosed P] (x : P) : P :=
   Classical.choose (IsAlgClosed.exists_pow_nat_eq x hp)
 
+omit [IsUltrametricDist P] in
 lemma nthRoot_pow {p : ℕ} (hp : 0 < p) [IsAlgClosed P] (x : P) : nthRoot p hp x ^ p = x :=
   Classical.choose_spec (IsAlgClosed.exists_pow_nat_eq x hp)
 
+omit [IsUltrametricDist P] in
 lemma norm_nthRoot_le_max {p : ℕ} (hp : 0 < p) [IsAlgClosed P] (x : P) {S : ℝ} (hS : ‖x‖ ≤ S) :
     ‖nthRoot p hp x‖ ≤ max 1 S := by
   by_cases h : ‖nthRoot p hp x‖ ≤ 1
@@ -22,7 +24,7 @@ lemma norm_nthRoot_le_max {p : ℕ} (hp : 0 < p) [IsAlgClosed P] (x : P) {S : �
     rw [← norm_pow, nthRoot_pow] at hle
     exact hle.trans (hS.trans (le_max_right _ _))
 
-lemma exists_smul_eq_of_dvd {p : ℕ} (hp : 0 < p) (K : Fin n →₀ ℕ) (hK : ∀ l, p ∣ K l) :
+lemma exists_smul_eq_of_dvd {p : ℕ} (_ : 0 < p) (K : Fin n →₀ ℕ) (hK : ∀ l, p ∣ K l) :
     ∃ J, p • J = K := by
   refine ⟨Finsupp.mapRange (fun x => x / p) (by simp) K, ?_⟩
   ext l
@@ -35,23 +37,26 @@ lemma powVarExponent_single_self (p : ℕ) (hp : 1 ≤ p) (i : Fin n) : powVarEx
   by_cases ht : t = i
   · subst ht
     simp
-  · simp [ht, Finsupp.single_apply, Ne.symm ht]
+  · simp [ht]
 
 variable {p : ℕ} [Fact p.Prime] [CharP P p] {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} {i : Fin n}
   {c0 : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P}
 
+omit [IsUltrametricDist P] in
 lemma coeff_subst_eq_zero_of_not_dvd_of_pow_eq (hg : g ^ p = subst (substPowVar p i) (subst c0 F)) (J : Fin n →₀ ℕ) (l : Fin n) (hl : l ≠ i)
     (hJ : ¬ p ∣ J l) : coeff J (subst c0 F) = 0 := by
   have hp1 : 1 ≤ p := (Fact.out : p.Prime).one_le
   rw [← coeff_powVarExponent_subst_substPowVar hp1, ← hg]
   apply coeff_pow_eq_zero_of_not_dvd p g (i := l)
-  rwa [powVarExponent_apply hp1, if_neg hl]
+  rwa [powVarExponent_apply hp1, ite_eq_right hl]
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_subst_eq_pow_of_pow_eq (hg : g ^ p = subst (substPowVar p i) (subst c0 F)) :
     coeff (Finsupp.single i 1) (subst c0 F) = coeff (Finsupp.single i 1) g ^ p := by
   have hp1 : 1 ≤ p := (Fact.out : p.Prime).one_le
   rw [← coeff_powVarExponent_subst_substPowVar hp1, ← hg, powVarExponent_single_self p hp1, coeff_smul_index_pow]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma norm_coeff_subst_le_of_not_dvd {k : Type u} [Field k] [Algebra k P] [CharP k p] (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F)
     (hc0 : ∀ m, CoeffsNormLeOne (c0 m) ∧ constantCoeff (c0 m) = 0) {B : ℝ} (hB : 0 ≤ B)
     (hHN : ∀ l I, ‖coeff I (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l F)‖ ≤ B) (J : Fin n →₀ ℕ) (hJ : ¬ p ∣ J i) :
@@ -69,7 +74,7 @@ lemma norm_coeff_subst_le_of_not_dvd {k : Type u} [Field k] [Algebra k P] [CharP
     by_cases ht : t = i
     · subst ht
       simpa using hJi
-    · simp [Finsupp.single_apply, Ne.symm ht]
+    · simp [Ne.symm ht]
   have hKi : K i + 1 = J i := by
     have := congrArg (fun L => L i) hKJ
     simpa using this

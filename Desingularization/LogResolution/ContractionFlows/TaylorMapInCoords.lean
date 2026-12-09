@@ -13,23 +13,27 @@ variable (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.Polyd
 
 noncomputable def jacobianMatrix : Matrix (Fin j) (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := Matrix.of fun m l => MvPowerSeries.pderiv (R := P) l (β m)
 
+omit [IsUltrametricDist P] in
 lemma det_jacobianMatrix : (jacobianMatrix β).det = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian jacobianMatrix
   congr 1; ext a b; simp only [Matrix.of_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv]
 
 noncomputable def taylorDifference (m : Fin j) : MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := Desingularization.NilpotentDerivations.OrderIdeals.taylorCurried (β m) - C (β m)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_taylorDifference (m : Fin j) : constantCoeff (taylorDifference β m) = 0 := by
   simp [taylorDifference, Desingularization.NilpotentDerivations.OrderIdeals.constantCoeff_taylorCurried]
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_taylorDifference (m l : Fin j) : coeff (Finsupp.single l 1) (taylorDifference β m) = jacobianMatrix β m l := by
   classical
-  rw [taylorDifference, map_sub, Desingularization.NilpotentDerivations.OrderIdeals.coeff_single_taylorCurried, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), sub_zero]
+  rw [taylorDifference, map_sub, Desingularization.NilpotentDerivations.OrderIdeals.coeff_single_taylorCurried, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), sub_zero]
   rfl
 
 noncomputable def jacobianRightInverse : Matrix (Fin j) (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)⁻¹ • (jacobianMatrix β).adjugate
 
 variable {β} in
+omit [IsUltrametricDist P] in
 lemma jacobianMatrix_mul_jacobianRightInverse (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) : jacobianMatrix β * jacobianRightInverse β = 1 := by
   rw [jacobianRightInverse, Matrix.mul_smul, Matrix.mul_adjugate, det_jacobianMatrix, smul_smul,
     MvPowerSeries.inv_mul_cancel _ hJ.1, one_smul]
@@ -38,10 +42,12 @@ noncomputable def taylorInverseCoords : Fin j → MvPowerSeries (Fin j) (Desingu
 
 variable {β}
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_taylorInverseCoords_and_subst_eq_X (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) :
     (∀ m, constantCoeff (taylorInverseCoords β m) = 0) ∧ ∀ m, subst (taylorInverseCoords β) (taylorDifference β m) = X m :=
   Desingularization.NilpotentDerivations.OrderIdeals.constantCoeff_compInverse_eq_zero_and_subst_eq_X (constantCoeff_taylorDifference β) (coeff_single_taylorDifference β) (jacobianMatrix_mul_jacobianRightInverse hJ)
 
+omit [IsUltrametricDist P] in
 lemma algebraMap_eq_C_C (a : P) :
     algebraMap P (MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) a = C (C a) := by
   rw [MvPowerSeries.algebraMap_apply, MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self,
@@ -60,9 +66,11 @@ noncomputable def taylorMap (hJ : Desingularization.NonarchimedeanAnalysis.Polyd
     rw [algebraMap_eq_C_C, MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
       Desingularization.NilpotentDerivations.OrderIdeals.taylorCurried_C, MvPowerSeries.subst_C]
 
+omit [IsUltrametricDist P] in
 lemma taylorMap_apply (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     taylorMap hJ f = subst (taylorInverseCoords β) (Desingularization.NilpotentDerivations.OrderIdeals.taylorCurried f) := rfl
 
+omit [IsUltrametricDist P] in
 theorem isTaylorExpansionInCoords_taylorMap (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) : IsTaylorExpansionInCoords β (taylorMap hJ) := by
   refine ⟨fun f => ?_, fun m => ?_⟩
   · rw [taylorMap_apply, Desingularization.NilpotentDerivations.OrderIdeals.constantCoeff_subst_of_constantCoeff_eq_zero (constantCoeff_taylorInverseCoords_and_subst_eq_X hJ).1, Desingularization.NilpotentDerivations.OrderIdeals.constantCoeff_taylorCurried]
@@ -70,6 +78,7 @@ theorem isTaylorExpansionInCoords_taylorMap (hJ : Desingularization.Nonarchimede
     have e : Desingularization.NilpotentDerivations.OrderIdeals.taylorCurried (β m) = C (β m) + taylorDifference β m := by rw [taylorDifference]; ring
     rw [taylorMap_apply, e, subst_add hs, MvPowerSeries.subst_C, (constantCoeff_taylorInverseCoords_and_subst_eq_X hJ).2 m]
 
+omit [IsUltrametricDist P] in
 theorem eq_taylorMap_of_isTaylorExpansionInCoords (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) (T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
     (hT : IsTaylorExpansionInCoords β T) : T = taylorMap hJ := by
   have hT' := isTaylorExpansionInCoords_taylorMap hJ
@@ -115,7 +124,7 @@ theorem hasBoundedCoeffs_coeff_taylorMap (hb : ∀ m, Desingularization.Nonarchi
   have hE : ∀ m, Desingularization.NilpotentDerivations.OrderIdeals.CoeffsMem (boundedSubring j P) (taylorDifference β m) := fun m =>
     Desingularization.NilpotentDerivations.OrderIdeals.coeffsMem_sub (coeffsMem_taylorCurried (hb m)) (Desingularization.NilpotentDerivations.OrderIdeals.coeffsMem_C (hb m))
   have hG : ∀ m, Desingularization.NilpotentDerivations.OrderIdeals.CoeffsMem (boundedSubring j P) (taylorInverseCoords β m) :=
-    Desingularization.NilpotentDerivations.OrderIdeals.coeffsMem_compInverse (boundedSubring j P) (constantCoeff_taylorDifference β) (coeff_single_taylorDifference β) hE hA hB
+    Desingularization.NilpotentDerivations.OrderIdeals.coeffsMem_compInverse (boundedSubring j P) (constantCoeff_taylorDifference β) hE hA hB
   rw [taylorMap_apply]
   exact Desingularization.NilpotentDerivations.OrderIdeals.coeffsMem_subst (constantCoeff_taylorInverseCoords_and_subst_eq_X hJ).1 hG (coeffsMem_taylorCurried hf) K
 

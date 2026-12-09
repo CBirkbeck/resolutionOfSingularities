@@ -16,6 +16,7 @@ theorem residueSeries_monomialProduct {ρ D : ℕ} {F G : Fin ρ → MvPowerSeri
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [residueSeries_mul z (hasCoeffsIn_pow z (hF i) _) (hasCoeffsIn_pow z (hG i) _), residueSeries_pow z (hF i), residueSeries_pow z (hG i)]
 
+omit [IsLocalRing ↥z] in
 theorem hasCoeffsIn_monomialProduct {ρ D : ℕ} {F G : Fin ρ → MvPowerSeries σ K} (hF : ∀ i, HasCoeffsIn (z : Set K) (F i))
     (hG : ∀ i, HasCoeffsIn (z : Set K) (G i)) (α : Fin ρ →₀ ℕ) : HasCoeffsIn (z : Set K) (monomialProduct D F G α) :=
   hasCoeffsIn_prod z _ _ fun i _ => hasCoeffsIn_mul z (hasCoeffsIn_pow z (hF i) _) (hasCoeffsIn_pow z (hG i) _)
@@ -43,10 +44,10 @@ theorem coeff_residuePolynomial {ρ : ℕ} (q : MvPolynomial (Fin ρ) K) (hq : �
   simp only [MvPolynomial.coeff_monomial]
   by_cases hα : α ∈ q.support
   · rw [Finset.sum_eq_single α]
-    · rw [if_pos rfl, dif_pos (hq α)]
-    · intro b _ hb; rw [if_neg hb]
+    · rw [ite_eq_left rfl, dite_eq_left (hq α)]
+    · intro b _ hb; rw [ite_eq_right hb]
     · intro h; exact absurd hα h
-  · rw [Finset.sum_eq_zero fun b hb => if_neg (fun (h : b = α) => hα (h ▸ hb))]
+  · rw [Finset.sum_eq_zero fun b hb => ite_eq_right (fun (h : b = α) => hα (h ▸ hb))]
     have h0 : q.coeff α = 0 := MvPolynomial.notMem_support_iff.mp hα
     have : (⟨q.coeff α, hq α⟩ : z) = 0 := Subtype.ext h0
     rw [this, map_zero]
@@ -60,7 +61,7 @@ theorem support_residuePolynomial_subset {ρ : ℕ} (q : MvPolynomial (Fin ρ) K
   unfold residuePolynomial
   rw [MvPolynomial.coeff_sum]
   exact Finset.sum_eq_zero fun b hb => by
-    rw [MvPolynomial.coeff_monomial, if_neg (fun (h' : b = α) => h (h' ▸ hb))]
+    rw [MvPolynomial.coeff_monomial, ite_eq_right (fun (h' : b = α) => h (h' ▸ hb))]
 
 noncomputable def liftResiduePolynomial {ρ : ℕ} (qb : MvPolynomial (Fin ρ) (IsLocalRing.ResidueField z)) : MvPolynomial (Fin ρ) K :=
   ∑ α ∈ qb.support, MvPolynomial.monomial α
@@ -75,10 +76,10 @@ theorem coeff_liftResiduePolynomial {ρ : ℕ} (qb : MvPolynomial (Fin ρ) (IsLo
   simp only [MvPolynomial.coeff_monomial]
   split_ifs with hα
   · rw [Finset.sum_eq_single α]
-    · rw [if_pos rfl]
-    · intro b _ hb; rw [if_neg hb]
+    · rw [ite_eq_left rfl]
+    · intro b _ hb; rw [ite_eq_right hb]
     · intro h; exact absurd hα h
-  · exact Finset.sum_eq_zero fun b hb => if_neg (fun (h : b = α) => hα (h ▸ hb))
+  · exact Finset.sum_eq_zero fun b hb => ite_eq_right (fun (h : b = α) => hα (h ▸ hb))
 
 theorem coeff_liftResiduePolynomial_mem {ρ : ℕ} (qb : MvPolynomial (Fin ρ) (IsLocalRing.ResidueField z)) (α : Fin ρ →₀ ℕ) :
     (liftResiduePolynomial z qb).coeff α ∈ z := by
@@ -92,17 +93,17 @@ theorem coeff_eq_residue_coeff_liftResiduePolynomial {ρ : ℕ} (qb : MvPolynomi
   by_cases hα : α ∈ qb.support
   · have e : (⟨(liftResiduePolynomial z qb).coeff α, coeff_liftResiduePolynomial_mem z qb α⟩ : z) =
         (IsLocalRing.residue_surjective (R := z) (qb.coeff α)).choose :=
-      Subtype.ext (by show (liftResiduePolynomial z qb).coeff α = _; rw [coeff_liftResiduePolynomial, if_pos hα])
+      Subtype.ext (by show (liftResiduePolynomial z qb).coeff α = _; rw [coeff_liftResiduePolynomial, ite_eq_left hα])
     rw [e, (IsLocalRing.residue_surjective (R := z) (qb.coeff α)).choose_spec]
   · have e : (⟨(liftResiduePolynomial z qb).coeff α, coeff_liftResiduePolynomial_mem z qb α⟩ : z) = 0 :=
-      Subtype.ext (by show (liftResiduePolynomial z qb).coeff α = ((0 : z) : K); rw [coeff_liftResiduePolynomial, if_neg hα]; rfl)
+      Subtype.ext (by show (liftResiduePolynomial z qb).coeff α = ((0 : z) : K); rw [coeff_liftResiduePolynomial, ite_eq_right hα]; rfl)
     rw [e, map_zero, MvPolynomial.notMem_support_iff.mp hα]
 
 theorem support_liftResiduePolynomial_subset {ρ : ℕ} (qb : MvPolynomial (Fin ρ) (IsLocalRing.ResidueField z)) :
     (liftResiduePolynomial z qb).support ⊆ qb.support := by
   intro α hα
   by_contra h
-  rw [MvPolynomial.mem_support_iff, coeff_liftResiduePolynomial, if_neg h] at hα
+  rw [MvPolynomial.mem_support_iff, coeff_liftResiduePolynomial, ite_eq_right h] at hα
   exact hα rfl
 
 theorem ratiosAlgebraicallyIndependent_residueSeries {ρ : ℕ} {F G : Fin ρ → MvPowerSeries σ K} (h : RatiosAlgIndependent z F G) :

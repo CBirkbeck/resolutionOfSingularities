@@ -18,7 +18,7 @@ theorem isUnit_of_isUnit_quotient_mk {R : Type u} [CommRing R] [IsLocalRing R] {
   rw [← map_mul, ← map_one (Ideal.Quotient.mk J), Ideal.Quotient.eq] at hy
   have h1 : x * y0 ∈ maximalIdeal R := Ideal.mul_mem_right _ _ ((mem_maximalIdeal _).mpr hx)
   exact (maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).mpr (by
-    have := Ideal.sub_mem _ h1 (hJ hy); simpa using this))
+    have := Ideal.sub_mem _ h1 (hJ hy); simp at this))
 
 variable {Λ : Type u} [CommRing Λ] {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
@@ -27,6 +27,7 @@ theorem unitMonomial_add {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) : u
 
 theorem unitMonomial_zero {r : ℕ} (e : Fin r → Kˣ) : unitMonomial e 0 = 1 := by simp [unitMonomial]
 
+omit [FaithfulSMul Λ K] in
 theorem isSharp_monoid {R : Subalgebra Λ K} {πR : Set K} (C : LogCoordinates R πR) : IsSharp C.Q := by
   intro a ha ha'
   have e1 : unitMonomial C.e a * unitMonomial C.e (-a) = 1 := by rw [← unitMonomial_add, add_neg_cancel, unitMonomial_zero]
@@ -36,6 +37,7 @@ theorem isSharp_monoid {R : Subalgebra Λ K} {πR : Set K} (C : LogCoordinates R
     change unitMonomial C.e a = unitMonomial C.e a * unitMonomial C.e 0
     rw [unitMonomial_zero, mul_one])
 
+omit [FaithfulSMul Λ K] in
 theorem nonzeroMonomialIdeal_unitMonomialHom {R : Subalgebra Λ K} {πR : Set K} (C : LogCoordinates R πR) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatToricModelOfRegularQuotient.nonzeroMonomialIdeal (unitMonomialHom C.e C.Q R C.mem) = nonUnitMonomialIdeal R C.e C.Q := by
   rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatToricModelOfRegularQuotient.nonzeroMonomialIdeal, nonUnitMonomialIdeal]
@@ -45,6 +47,7 @@ theorem nonzeroMonomialIdeal_unitMonomialHom {R : Subalgebra Λ K} {πR : Set K}
   · rintro ⟨a, ha, ha0, hx⟩
     exact ⟨⟨a, ha⟩, fun h => ha0 (congrArg Subtype.val h), Subtype.ext hx⟩
 
+omit [FaithfulSMul Λ K] in
 theorem exists_away_containing_logCoordinates {A R : Subalgebra Λ K} (hloc : IsLocalizationOf A R) {πR : Set K} (C : LogCoordinates R πR) (e : K) {ι : Type} [Fintype ι]
     (g : ι → K) (hg : ∀ i, g i ∈ spanIn R {e}) : ∃ s ∈ A, IsUnitIn R s ∧ (∀ q ∈ C.Q, unitMonomial C.e q ∈ away A s) ∧
       (∀ i, C.y i ∈ away A s) ∧ ∀ i, ∃ c ∈ away A s, g i = c * e := by
@@ -131,7 +134,7 @@ theorem logRegularFlatSpread (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : Tori
   obtain ⟨v1, hv1⟩ := hψ (Ideal.Quotient.mk _ (⟨s, AwayLocalization.le_away A s hs⟩ ^ N))
   have hle := away_le_away_mul (A := A) hb hsb.2.1
   have hsR2 : away A (s * (s ^ N * β)) ≤ R := AwayLocalization.away_le hloc.1 hsb.2.2
-  letI := (awayQuotientMapOfLe A hle he).toAlgebra
+  let := (awayQuotientMapOfLe A hle he).toAlgebra
   have hAw := isLocalization_away_awayQuotientMapOfLe A hs hb hsb.2.1 he
   have e1 : ψ (u0 * v1) = Ideal.Quotient.mk _ ⟨s ^ N * β, AwayLocalization.le_away A s hb⟩ := by
     rw [map_mul, hv1, ← hβ, ← map_mul]; congr 1; exact Subtype.ext (by simp [mul_comm])

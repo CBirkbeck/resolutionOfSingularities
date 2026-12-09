@@ -50,7 +50,7 @@ lemma exists_subst_seriesEmbedding_eq (hψle : ∀ y m, ‖PowerSeries.coeff m (
         MvPowerSeries.algebraMap_apply]
   obtain ⟨τ, hτ, hrep⟩ := hfib.univ Q (AlgHom.id k Q) (fun x => rfl) Unit (seriesAlgHom T ψ hψ0) hctr
   refine ⟨τ, hτ, fun h => ?_⟩
-  have e : map ((AlgHom.id k Q) : Q →+* Q) (T.Φ h) = T.Φ h := by ext I; simp [coeff_map]
+  have e : map ((AlgHom.id k Q) : Q →+* Q) (T.Φ h) = T.Φ h := by ext I; simp
   rw [← seriesAlgHom_apply T ψ hψ0, hrep h, e]
 
 omit [Desingularization.PerfectBaseField k] [CharP k p] [CharP Q p] in

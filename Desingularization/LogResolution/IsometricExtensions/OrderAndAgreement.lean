@@ -7,15 +7,18 @@ namespace Desingularization.LogResolution.FiberSystems.TranslateCoordinate
 section
 variable {j : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma hasOrderAtLeast_mono {n m : ℕ} {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n g) (hm : m ≤ n) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast m g :=
   fun J hJ => h J (lt_of_lt_of_le hJ hm)
 
 def HasOrderAndAgrees (n k : ℕ) (x y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) : Prop :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast k x ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast k y ∧ (k = 0 → x = y) ∧ (1 ≤ k → Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (n + k - 1) (x - y))
 
+omit [IsUltrametricDist E] in
 lemma hasOrderAndAgrees_one (n : ℕ) : HasOrderAndAgrees n 0 (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) 1 :=
   ⟨Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_zero_one, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_zero_one, fun _ => rfl, fun h => absurd h (by omega)⟩
 
+omit [IsUltrametricDist E] in
 lemma HasOrderAndAgrees.mul {n k l : ℕ} {x y x' y' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (h : HasOrderAndAgrees n k x y) (h' : HasOrderAndAgrees n l x' y') :
     HasOrderAndAgrees n (k + l) (x * x') (y * y') := by
   refine ⟨h.1.mul h'.1, h.2.1.mul h'.2.1, fun hk => ?_, fun hk => ?_⟩
@@ -33,12 +36,14 @@ lemma HasOrderAndAgrees.mul {n k l : ℕ} {x y x' y' : Desingularization.Nonarch
     · exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast.add (hasOrderAtLeast_mono (h.1.mul (h'.2.2.2 hl0)) (by omega))
         (hasOrderAtLeast_mono ((h.2.2.2 hk0).mul h'.2.1) (by omega))
 
+omit [IsUltrametricDist E] in
 lemma HasOrderAndAgrees.pow {n k : ℕ} {x y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (h : HasOrderAndAgrees n k x y) (e : ℕ) :
     HasOrderAndAgrees n (k * e) (x ^ e) (y ^ e) := by
   induction e with
   | zero => simpa using hasOrderAndAgrees_one (j := j) (E := E) n
   | succ e ih => rw [pow_succ, pow_succ, Nat.mul_succ]; exact ih.mul h
 
+omit [IsUltrametricDist E] in
 lemma hasOrderAndAgrees_prod {n : ℕ} {ι : Type*} (s : Finset ι) (k : ι → ℕ) (x y : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E)
     (h : ∀ i ∈ s, HasOrderAndAgrees n (k i) (x i) (y i)) :
     HasOrderAndAgrees n (∑ i ∈ s, k i) (∏ i ∈ s, x i) (∏ i ∈ s, y i) := by
@@ -49,10 +54,12 @@ lemma hasOrderAndAgrees_prod {n : ℕ} {ι : Type*} (s : Finset ι) (k : ι → 
     rw [Finset.sum_insert ha, Finset.prod_insert ha, Finset.prod_insert ha]
     exact (h a (Finset.mem_insert_self a s)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist E] in
 lemma hasOrderAtLeast_one_of_constantCoeff_eq_zero {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (h : constantCoeff g = 0) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast 1 g := fun J hJ => by
   rw [Nat.lt_one_iff, Finsupp.degree_eq_zero_iff] at hJ
   rw [hJ, coeff_zero_eq_constantCoeff_apply, h]
 
+omit [IsUltrametricDist E] in
 lemma hasOrderAndAgrees_monomialSubst {n : ℕ} {u u' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hu : ∀ m, constantCoeff (u m) = 0)
     (hu' : ∀ m, constantCoeff (u' m) = 0) (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (u m - u' m)) (I : Fin j →₀ ℕ) :
     HasOrderAndAgrees n I.degree (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst u I) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst u' I) := by
@@ -70,12 +77,13 @@ end
 section
 variable {j : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma summable_coeff_mul_coeff_monomialSubst {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E)
     (J : Fin j →₀ ℕ) : Summable fun I => coeff I f * coeff J (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I) := by
   apply summable_of_hasFiniteSupport
   apply (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) J.degree).subset
   intro I hI
-  simp only [Function.mem_support, Set.mem_setOf_eq] at hI ⊢
+  simp only [Function.mem_support, Set.mem_ofPred_eq] at hI ⊢
   by_contra hlt
   exact hI (by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 I J (by omega), mul_zero])
 

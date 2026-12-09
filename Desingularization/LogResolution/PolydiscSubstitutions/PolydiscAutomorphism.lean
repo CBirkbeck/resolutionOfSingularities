@@ -9,6 +9,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {m : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_subst {c : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hc : ∀ l, constantCoeff (c l) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     constantCoeff (subst c f) = constantCoeff f := by
   have hs : HasSubst c := hasSubst_of_constantCoeff_zero hc
@@ -17,9 +18,11 @@ lemma constantCoeff_subst {c : Fin m → Desingularization.NonarchimedeanAnalysi
   have h2 := constantCoeff_subst_eq_zero hs hc (f := f - C (constantCoeff f)) (by simp)
   rw [h1, map_add, h2]; simp
 
+omit [IsUltrametricDist P] in
 lemma subst_X (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : subst (fun l => (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P)) f = f := by
   rw [show (fun l => (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P)) = X from rfl, subst_self]; rfl
 
+omit [IsUltrametricDist P] in
 lemma subst_subst_of_subst_eq_X {c d : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hc : ∀ l, constantCoeff (c l) = 0)
     (hd : ∀ l, constantCoeff (d l) = 0) (h : ∀ l, subst d (c l) = X l) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     subst d (subst c f) = f := by

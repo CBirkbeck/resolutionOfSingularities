@@ -11,6 +11,7 @@ variable {p : ℕ} [Fact p.Prime] {KK : Type u} [NormedField KK] [IsUltrametricD
 namespace ResidueFieldFrameSetup
 variable (Z : ReductionSetup p KK)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem frameMatrix_sum_mul_generators_eq (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K') (hdet : M'.det ≠ 0) (a : Fin Z.F.m) :
     ∑ l, ((Z.F.M a l : Z.K') : KK) * Z.h l =
       ∑ b, (((Z.F.M * M'⁻¹) a b : Z.K') : KK) * ∑ l, ((M' b l : Z.K') : KK) * Z.h l := by
@@ -24,6 +25,7 @@ theorem frameMatrix_sum_mul_generators_eq (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z
   refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun l _ => ?_
   ring
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem residue_frame_mem_adjoin_frameVector (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Monic) (hg1 : ∀ i, ‖g.coeff i‖ ≤ 1)
     (hg0 : aeval θ g = 0) (hgd : ‖aeval θ (derivative g)‖ = 1) (K1 : Subfield Z.K')
     (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ})
@@ -36,7 +38,7 @@ theorem residue_frame_mem_adjoin_frameVector (θ : Z.K') (g : Polynomial Z.Kc) (
   rw [frameMatrix_sum_mul_generators_eq Z M' hdet a]
   have hD1 : ∀ b, ‖(((Z.F.M * M'⁻¹) a b : Z.K') : KK)‖ ≤ 1 := fun b => (hWi a b).2
   have hx1 : ∀ b, ‖∑ l, ((M' b l : Z.K') : KK) * Z.h l‖ ≤ 1 := fun b => norm_sum_le_one_of_matrixDistLe Z M' hWi b
-  rw [residue_sum _ _ fun b _ => by rw [norm_mul]; exact mul_le_one₀ (hD1 b) (norm_nonneg _) (hx1 b)]
+  rw [residue_sum _ _ fun b _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hD1 b)).trans (hx1 b)]
   refine Subalgebra.sum_mem _ fun b _ => ?_
   rw [residue_mul (hD1 b) (hx1 b)]
   refine Subalgebra.mul_mem _ ?_ (Algebra.subset_adjoin ⟨b, rfl⟩)

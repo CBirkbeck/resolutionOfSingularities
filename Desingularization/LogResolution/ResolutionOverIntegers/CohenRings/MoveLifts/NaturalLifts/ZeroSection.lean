@@ -9,6 +9,7 @@ universe w w'
 variable {p : ℕ} [Fact p.Prime] {n nB l : ℕ} {S : Type w} [CommRing S] {SB : Type w'} [CommRing SB]
   {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} {CB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p nB SB} {B : BaseLogLift p CB l C} {N : ℕ} {S₁ : Type w} [CommRing S₁]
 
+omit [Fact (Nat.Prime p)] in
 theorem constantCoeff_mk_eq_of_eval₂Hom_sub_mem_pow (G : NaturalPolydiscAlgebra p B N S₁) (M : ℕ) (y y' : MvPolynomial (Fin nB) S)
     (h : MvPolynomial.eval₂Hom G.ι₁ G.bv y - MvPolynomial.eval₂Hom G.ι₁ G.bv y' ∈
       Ideal.span {(p : S₁), G.ι₁ C.monomial} ^ M) :
@@ -27,6 +28,7 @@ theorem constantCoeff_mk_eq_of_eval₂Hom_sub_mem_pow (G : NaturalPolydiscAlgebr
 noncomputable def zeroSectionModFun (G : NaturalPolydiscAlgebra p B N S₁) (M : ℕ) (z : S₁) : S ⧸ Ideal.span {(p : S), C.monomial} ^ M :=
   Ideal.Quotient.mk _ (MvPolynomial.constantCoeff (Classical.choose (G.c3 M z)))
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSectionModFun_eq_of_sub_mem_pow (G : NaturalPolydiscAlgebra p B N S₁) (M : ℕ) (z : S₁) (y : MvPolynomial (Fin nB) S)
     (hy : z - MvPolynomial.eval₂Hom G.ι₁ G.bv y ∈ Ideal.span {(p : S₁), G.ι₁ C.monomial} ^ M) :
     zeroSectionModFun G M z = Ideal.Quotient.mk _ (MvPolynomial.constantCoeff y) := by
@@ -76,11 +78,13 @@ noncomputable def zeroSectionMod (G : NaturalPolydiscAlgebra p B N S₁) (M : �
     rw [zeroSectionModFun_eq_of_sub_mem_pow G M _ _ hzw, map_add, map_add]
     rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSectionMod_eq_of_sub_mem_pow (G : NaturalPolydiscAlgebra p B N S₁) (M : ℕ) (z : S₁) (y : MvPolynomial (Fin nB) S)
     (hy : z - MvPolynomial.eval₂Hom G.ι₁ G.bv y ∈ Ideal.span {(p : S₁), G.ι₁ C.monomial} ^ M) :
     zeroSectionMod G M z = Ideal.Quotient.mk _ (MvPolynomial.constantCoeff y) :=
   zeroSectionModFun_eq_of_sub_mem_pow G M z y hy
 
+omit [Fact (Nat.Prime p)] in
 theorem factorPow_comp_zeroSectionMod (G : NaturalPolydiscAlgebra p B N S₁) {m M : ℕ} (hle : m ≤ M) :
     (Ideal.Quotient.factorPow (Ideal.span {(p : S), C.monomial}) hle).comp (zeroSectionMod G M) = zeroSectionMod G m := by
   ext z
@@ -92,11 +96,13 @@ noncomputable def zeroSection (G : NaturalPolydiscAlgebra p B N S₁) : S₁ →
   haveI : IsAdicComplete (Ideal.span {(p : S), C.monomial}) S := C.complete
   IsAdicComplete.liftRingHom (Ideal.span {(p : S), C.monomial}) (zeroSectionMod G) (fun hle => factorPow_comp_zeroSectionMod G hle)
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_zeroSection (G : NaturalPolydiscAlgebra p B N S₁) (M : ℕ) (z : S₁) :
     Ideal.Quotient.mk (Ideal.span {(p : S), C.monomial} ^ M) (zeroSection G z) = zeroSectionMod G M z := by
   have : IsAdicComplete (Ideal.span {(p : S), C.monomial}) S := C.complete
   exact IsAdicComplete.mk_liftRingHom _ _ _ M z
 
+omit [Fact (Nat.Prime p)] in
 theorem eq_of_forall_mk_pow_eq (a b : S)
     (h : ∀ M, Ideal.Quotient.mk (Ideal.span {(p : S), C.monomial} ^ M) a = Ideal.Quotient.mk (Ideal.span {(p : S), C.monomial} ^ M) b) :
     a = b := by
@@ -105,26 +111,32 @@ theorem eq_of_forall_mk_pow_eq (a b : S)
     (fun M _ => h M)
   exact congrFun hf ()
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSection_eval₂Hom (G : NaturalPolydiscAlgebra p B N S₁) (y : MvPolynomial (Fin nB) S) :
     zeroSection G (MvPolynomial.eval₂Hom G.ι₁ G.bv y) = MvPolynomial.constantCoeff y := by
   refine eq_of_forall_mk_pow_eq (C := C) _ _ (fun M => ?_)
   rw [mk_zeroSection, zeroSectionMod_eq_of_sub_mem_pow G M _ y (by simp)]
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSection_chartMap (G : NaturalPolydiscAlgebra p B N S₁) (s : S) : zeroSection G (G.ι₁ s) = s := by
   simpa using zeroSection_eval₂Hom G (MvPolynomial.C s)
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSection_polydiscVar (G : NaturalPolydiscAlgebra p B N S₁) (i : Fin nB) : zeroSection G (G.bv i) = 0 := by
   simpa using zeroSection_eval₂Hom G (MvPolynomial.X i)
 
 noncomputable def zeroSectionModMonomial (G : NaturalPolydiscAlgebra p B N S₁) : S₁ →+* S ⧸ Ideal.span {C.definingEquation p} :=
   (Ideal.Quotient.mk _).comp (zeroSection G)
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSectionModMonomial_chartMap (G : NaturalPolydiscAlgebra p B N S₁) (s : S) : zeroSectionModMonomial G (G.ι₁ s) = Ideal.Quotient.mk _ s := by
   simp [zeroSectionModMonomial, zeroSection_chartMap]
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSectionModMonomial_polydiscVar (G : NaturalPolydiscAlgebra p B N S₁) (i : Fin nB) : zeroSectionModMonomial G (G.bv i) = 0 := by
   simp [zeroSectionModMonomial, zeroSection_polydiscVar]
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSectionModMonomial_naturalEquation (G : NaturalPolydiscAlgebra p B N S₁) : zeroSectionModMonomial G G.FFn = 0 := by
   have h := Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.ZeroSectionRestriction.map_eq_zero_of_mem_span_range (zeroSectionModMonomial G) _ (fun i => by rw [map_mul, zeroSectionModMonomial_polydiscVar, mul_zero]) G.hFFmod
   rw [map_sub, zeroSectionModMonomial_chartMap, sub_eq_zero] at h
@@ -136,6 +148,7 @@ noncomputable def zeroSectionQuotient (G : NaturalPolydiscAlgebra p B N S₁) : 
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp ha
     rw [map_mul, zeroSectionModMonomial_naturalEquation, mul_zero])
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSectionQuotient_mk (G : NaturalPolydiscAlgebra p B N S₁) (z : S₁) : zeroSectionQuotient G (Ideal.Quotient.mk _ z) = zeroSectionModMonomial G z := rfl
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection

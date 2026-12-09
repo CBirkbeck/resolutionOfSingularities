@@ -17,11 +17,14 @@ noncomputable def coeffTaylorMap (ξ : G.E →+* Q) : boundedSubring G →+* Des
     { toFun := fun x => ⟨x.1, x.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl,
       map_zero' := rfl, map_add' := fun _ _ => rfl })
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] in
 lemma coeffTaylorMap_apply (ξ : G.E →+* Q) (x : boundedSubring G) : coeffTaylorMap G ξ x = map ξ (G.taylor (G.ψ ⟨x.1, x.2⟩)) := rfl
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_fiberCoeff {f : MvPowerSeries (Fin n) P} {C : ℝ} (hf : ∀ I, ‖coeff I f‖ ≤ C)
     (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (DeckTransformations.fiberCoeff hj f I) := ⟨C, fun J => by rw [coeff_fiberCoeff]; exact hf _⟩
 
+omit [IsUltrametricDist P] in
 lemma supNorm_fiberCoeff_le {f : MvPowerSeries (Fin n) P} {C : ℝ} (hC : 0 ≤ C) (hf : ∀ I, ‖coeff I f‖ ≤ C)
     (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.supNorm (DeckTransformations.fiberCoeff hj f I) ≤ C :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le hC fun J => by rw [coeff_fiberCoeff]; exact hf _
@@ -29,6 +32,7 @@ lemma supNorm_fiberCoeff_le {f : MvPowerSeries (Fin n) P} {C : ℝ} (hC : 0 ≤ 
 variable (η : L →ₐ[k] P) (Φ : L →ₐ[k] MvPowerSeries (Fin n) P) (hctr : IsContractingPolydisc ⊥ η Φ)
 include hctr
 
+omit [Fact (Nat.Prime p)] [CharP P p] [IsUltrametricDist P] in
 lemma mem_fiberCoeffSubring (h : L) : Φ h ∈ fiberCoeffSubring hj (boundedSubring G) := fun I =>
   (G.O_eq _).2 (hasBoundedCoeffs_fiberCoeff hj (hctr.contr h) I)
 
@@ -52,14 +56,17 @@ noncomputable def genericTaylorMap (hac : IsAlgClosed P) : L →ₐ[k] MvPowerSe
       show rename (baseEmbedding hj) (map ξ (G.taylor (G.ψ ⟨(C (algebraMap k P c) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), hC⟩))) = _
       rw [h3, taylor_embedding_algebraMap hac, map_C, hξk, rename_C, MvPowerSeries.algebraMap_apply] }
 
+omit [IsUltrametricDist P] in
 lemma genericTaylorMap_apply (hac : IsAlgClosed P) (h : L) :
     genericTaylorMap hj G η Φ hctr ξ hξk hac h = flattenRingHom hj (coeffTaylorMap G ξ) ⟨Φ h, mem_fiberCoeffSubring hj G η Φ hctr h⟩ := rfl
 
+omit [IsUltrametricDist P] in
 lemma coeff_genericTaylorMap (hac : IsAlgClosed P) (h : L) (K : Fin n →₀ ℕ) :
     coeff K (genericTaylorMap hj G η Φ hctr ξ hξk hac h) = ξ (coeff (baseExponent hj K)
       (G.taylor (G.ψ ⟨DeckTransformations.fiberCoeff hj (Φ h) (verticalExponent j K), mem_fiberCoeffSubring hj G η Φ hctr h (verticalExponent j K)⟩))) := by
   rw [genericTaylorMap_apply, flattenRingHom_apply, coeff_flatten, coeffTaylorMap_apply, coeff_map]; rfl
 
+omit [IsUltrametricDist P] in
 lemma genericTaylorMap_rename (hac : IsAlgClosed P) (h : L) (β : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hβ : β ∈ G.O)
     (hh : Φ h = rename (baseEmbedding hj) β) :
     genericTaylorMap hj G η Φ hctr ξ hξk hac h = rename (baseEmbedding hj) (map ξ (G.taylor (G.ψ ⟨β, hβ⟩))) := by
@@ -71,6 +78,7 @@ lemma genericTaylorMap_rename (hac : IsAlgClosed P) (h : L) (β : Desingularizat
 variable (hξ : ∀ x, ‖ξ x‖ = ‖x‖)
 include hξ
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_genericTaylorMap_le (hac : IsAlgClosed P) (h : L) (K : Fin n →₀ ℕ) :
     ‖coeff K (genericTaylorMap hj G η Φ hctr ξ hξk hac h)‖ ≤ ‖η h‖ := by
   rw [coeff_genericTaylorMap, hξ]
@@ -78,6 +86,7 @@ lemma norm_coeff_genericTaylorMap_le (hac : IsAlgClosed P) (h : L) (K : Fin n �
   rw [G.iso]
   exact supNorm_fiberCoeff_le hj (norm_nonneg _) (hctr.contr h) _
 
+omit [IsUltrametricDist P] in
 lemma norm_constantCoeff_genericTaylorMap (hac : IsAlgClosed P) (h : L) :
     ‖constantCoeff (genericTaylorMap hj G η Φ hctr ξ hξk hac h)‖ = ‖η h‖ := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_genericTaylorMap, hξ, baseExponent_zero, coeff_zero_eq_constantCoeff_apply,
@@ -90,7 +99,7 @@ lemma norm_constantCoeff_genericTaylorMap (hac : IsAlgClosed P) (h : L) :
   rw [h0] at this
   exact this
 
-omit hξ in
+omit hξ [Fact (Nat.Prime p)] [CharP P p] in
 lemma killCompl_formalPartialDeriv_mem_boundedSubalgebra (h : L) (c : Fin n) : killCompl (baseEmbedding hj) (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv c (Φ h)) ∈ G.O := by
   refine (G.O_eq _).2 ⟨‖η h‖, fun J => ?_⟩
   rw [coeff_killCompl, coeff_formalPartialDeriv, norm_mul]
@@ -138,7 +147,7 @@ lemma jacobianAtOrigin_genericTaylorMap (hac : IsAlgClosed P) (t' : Fin n → L)
   simp only [Matrix.of_apply, RingHom.mapMatrix_apply, Matrix.map_apply, linearTermMatrix]
   exact coeff_single_genericTaylorMap hj G η Φ hctr ξ hξk hac (t' a) c
 
-omit hξ in
+omit hξ [Fact (Nat.Prime p)] [CharP P p] in
 lemma coe_det_linearTermMatrix (t' : Fin n → L) :
     ((linearTermMatrix hj G η Φ hctr t').det : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = killCompl (baseEmbedding hj) (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian fun a => Φ (t' a)) := by
   have h1 : ((linearTermMatrix hj G η Φ hctr t').det : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = G.O.val (linearTermMatrix hj G η Φ hctr t').det := rfl

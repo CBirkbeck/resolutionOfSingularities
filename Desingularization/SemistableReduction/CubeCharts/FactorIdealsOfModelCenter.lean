@@ -21,6 +21,7 @@ noncomputable def factorIdealList (X : CellDecomposition A₀ Ac ic μ η Ξ Q) 
   pullAlong i₁ A₀.space J₀ :: ((X.S.toList.map fun d => pullAlong i₁ A₀.space (X.J d)) ++
     (Finset.univ.toList.map fun γ => homogeneousIdealAt X i₁ v γ))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_of_mem_factorIdealList (hFL : CubeTorusBallProperties k) (hC : NormCalculus k) {J₀ : Desingularization.LogRegularModels.IdealSheaf k A₀.K} (hin : CubeHypotheses A₀ Ac ic μ η Ξ J₀ Q)
     (X : CellDecomposition A₀ Ac ic μ η Ξ Q) {A₁ : LocalizedFrame k} {i₁ : A₀.K →ₐ[k] A₁.K} {v : X.Γ × ι → A₁.K}
     (hcube : IsCube A₀ A₁ i₁ v (fun _ => 1)) : ∀ I ∈ factorIdealList X J₀ i₁ v, A₁.IsStable I := by
@@ -32,6 +33,7 @@ theorem isStable_of_mem_factorIdealList (hFL : CubeTorusBallProperties k) (hC : 
   · exact hCF.2.2.2.1 _ (X.J_st d)
   · exact isStable_homogeneousIdeal hFL hC hcube (fun b => v (γ, b)) (fun b => ⟨(γ, b), rfl⟩) X.S X.S_ne X.J X.J_st
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isModelCenter_isPrincipalAt_factors (hL : LocalAlgebraInputs k) (hFL : CubeTorusBallProperties k) (hC : NormCalculus k) (hGC : CubeGaussPoints k) {J₀ : Desingularization.LogRegularModels.IdealSheaf k A₀.K}
     (hin : CubeHypotheses A₀ Ac ic μ η Ξ J₀ Q) (X : CellDecomposition A₀ Ac ic μ η Ξ Q) {A₁ : LocalizedFrame k} {i₁ : A₀.K →ₐ[k] A₁.K}
     {v : X.Γ × ι → A₁.K} {η₁ : A₁.Point} (hcube : IsCube A₀ A₁ i₁ v (fun _ => 1))

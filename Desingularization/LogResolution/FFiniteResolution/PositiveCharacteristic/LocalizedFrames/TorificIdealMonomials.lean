@@ -8,13 +8,16 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b r : IdealSheaf k A.K} {Ξ X₁ X₂ X₃ : IdealSheaf k B.K} {d : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem weightIdeal_subset (R : Subalgebra k B.K) (l : ℕ) : weightIdeal i μ l R ⊆ R :=
   fun f hf => mem_of_mem_span_of_subset (fun g (h : g ∈ {f : B.K | f ∈ R ∧ ∃ x, f = i x * μ ^ l}) => h.1) f hf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem torificIdeal_subset (R : Subalgebra k B.K) : torificIdeal i μ M R ⊆ R := fun f hf =>
   mem_of_mem_span_of_subset (by rintro _ ⟨a, ha, rfl⟩; exact prod_mem fun l _ => weightIdeal_subset R _ (ha l)) f hf
 
-theorem exists_span_torificIdeal_eq_span_monomials (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N)
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
+theorem exists_span_torificIdeal_eq_span_monomials (_ : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N)
     (m : MemberModels A B i μ M a b Ξ X₁ X₂ X₃ d r) {u : B.Point} {w : A.Point} {R₀ R₁ R' R'' : Subalgebra k B.K}
     (t : WallPointCenters A B i μ M a b Ξ X₁ X₂ X₃ r u w R₀ R₁ R' R'')
     (hcond : u.v μ = 1 ∨ ∃ s, A.IsStable s ∧ Ξ = pullbackIdeal i A.space s ∧ IsLogRegularAtCenter A.F s w) :
@@ -57,6 +60,7 @@ theorem exists_span_torificIdeal_eq_span_monomials (L : CommutativeAlgebraHypoth
     · rw [span_le]; rintro _ ⟨q, hq, rfl⟩
       exact subset_span (subset_span ⟨q, fun l => (hq l (Finset.mem_univ _)).1, rfl⟩)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogBlowupPoint_of_wallPointCenters (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N)
     (m : MemberModels A B i μ M a b Ξ X₁ X₂ X₃ d r) {u : B.Point} {w : A.Point} {R₀ R₁ R' R'' : Subalgebra k B.K}
     (t : WallPointCenters A B i μ M a b Ξ X₁ X₂ X₃ r u w R₀ R₁ R' R'')
@@ -78,6 +82,7 @@ theorem isLogBlowupPoint_of_wallPointCenters (L : CommutativeAlgebraHypotheses k
     exact mul_mem_monomials (pow_mem_monomials h1m hgm d) (hT₀ hy)
   exact C.lb.mono m.s2.1 m.s3.1 t.hu t.c2 t.c3 t.d32 hTm hic
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isSlice_of_memberModels (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) (hM : 0 < M)
     (m : MemberModels A B i μ M a b Ξ X₁ X₂ X₃ d r) : IsSlice A B i μ M a b Ξ r := by
   refine ⟨m.sr, fun u w ws => ?_⟩

@@ -10,6 +10,7 @@ variable {ξ : Subalgebra k K} {g : K} (hgξ : g ∈ ξ) (hg0 : g ≠ 0) (hgu : 
   (hall : ∀ y : K, y ≠ 0 → ∃ n : ℤ, IsUnitIn ξ (y / g ^ n))
 
 include hgξ hgu in
+omit [FaithfulSMul k K] in
 theorem nonneg_of_isUnitIn_div_zpow {x : K} (hx : x ∈ ξ) {n : ℤ} (h : IsUnitIn ξ (x / g ^ n)) : 0 ≤ n := by
   by_contra hn
   push Not at hn
@@ -19,6 +20,7 @@ theorem nonneg_of_isUnitIn_div_zpow {x : K} (hx : x ∈ ξ) {n : ℤ} (h : IsUni
   omega
 
 include hgξ hg0 hgu hall in
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_singleton_of_mem_nonUnitsIn {f : K} (hf : f ∈ nonUnitsIn ξ) : f ∈ spanIn ξ {g} := by
   by_cases hf0 : f = 0
   · rw [hf0]; exact (Submodule.span ξ {g}).zero_mem
@@ -31,6 +33,7 @@ theorem mem_spanIn_singleton_of_mem_nonUnitsIn {f : K} (hf : f ∈ nonUnitsIn ξ
   rw [mul_assoc, ← zpow_add_one₀ hg0, sub_add_cancel, div_mul_cancel₀ _ (zpow_ne_zero _ hg0)]
 
 include hgξ hall in
+omit [FaithfulSMul k K] in
 theorem subset_of_radicalIn_eq_radicalIn_singleton {π : IdealSheaf k K} {c : K} (hcξ : c ∈ ξ) (hcu : ¬ IsUnitIn ξ c) (hrad : radicalIn ξ (π ξ) = radicalIn ξ {c}) :
     π ξ ⊆ ξ := by
   intro x hx
@@ -58,6 +61,7 @@ theorem subset_of_radicalIn_eq_radicalIn_singleton {π : IdealSheaf k K} {c : K}
   exact hcu (LocalToricChart.isUnitIn_of_mem_radicalIn hcξ h1r (LocalToricChart.isUnitIn_one ξ))
 
 include hgξ hgu hall in
+omit [FaithfulSMul k K] in
 theorem isMonomialGenerator_of_mem_boundaryMonoid {π : IdealSheaf k K} (hgM : g ∈ boundaryMonoid π ξ) : LocalToricChart.IsMonomialGenerator π ξ g := by
   refine ⟨hgM, hgu, fun m hm => ?_⟩
   obtain ⟨n, hn⟩ := hall m hm.2.1
@@ -65,6 +69,7 @@ theorem isMonomialGenerator_of_mem_boundaryMonoid {π : IdealSheaf k K} (hgM : g
   exact ⟨n.toNat, by rw [← zpow_natCast, Int.toNat_of_nonneg h]; exact hn⟩
 
 include hgξ hg0 hgu hall in
+omit [FaithfulSMul k K] in
 theorem isBoundaryComponent_of_mem_boundaryMonoid {π : IdealSheaf k K} (hgM : g ∈ boundaryMonoid π ξ) (hgood : IsLogRegular π ξ) : IsBoundaryComponent π ξ := by
   refine ⟨⟨hgood, fun f hf => ⟨hf.1, 1, ?_⟩⟩, g, hgM, hgu, (isMonomialGenerator_of_mem_boundaryMonoid hgξ hgu hall hgM).2.2⟩
   rw [pow_one]

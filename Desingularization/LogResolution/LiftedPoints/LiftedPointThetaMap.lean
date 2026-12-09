@@ -15,11 +15,13 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
 open Desingularization.LogResolution.AdditiveWords.PulledPointFunction in
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mem_centerRing_firstChart_of_mem_affineModel (Z : GaussExtension Y) {f : Ω} (hf : f ∈ Z.A₁) : f ∈ X.C₁.R := by
   have h : f ∈ centerLocalization (normValuation Ω) Z.A₁ := le_centerSubalgebra Z.A₁ hf
   rw [← Z.hA₁.2] at h
   exact h
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem map_eq_on_centerRing_of_eq_on_affineModel (Z : GaussExtension Y) (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω) (S : Subalgebra k Ω) (π : S →ₐ[k] Ω)
     (P1 : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω) (hϑS : ∀ f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b, (f : Ω) ∈ X.C₁.R → ϑ f ∈ S)
     (hA : ∀ (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (f₀ : centerSubalgebraSupAdjoin X.C₁ a) (z : S), (f : Ω) ∈ Z.A₁ → (f : Ω) = f₀ →

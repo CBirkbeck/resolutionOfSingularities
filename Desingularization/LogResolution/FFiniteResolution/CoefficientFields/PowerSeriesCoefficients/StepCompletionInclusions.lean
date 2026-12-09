@@ -374,6 +374,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
   {κ : Subfield Ω} {l : IntermediateField κ Ω}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_ne_param (C : CoordinateChart p w κ l) (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l))) (j : Fin C.c) :
     C.boundary p w i ≠ (((C.y j : C.S) : l) : Ω) := by
   classical
@@ -405,6 +406,7 @@ theorem boundary_ne_param (C : CoordinateChart p w κ l) (i : Fin (Desingulariza
   have : (IsLocalRing.maximalIdeal C.S).spanFinrank = Desingularization.rationalRank (Desingularization.restrict w l) + C.c := by exact_mod_cast hsf
   omega
 
+omit [CharP Ω p] in
 theorem boundary_ne_residueCoord (C : CoordinateChart p w κ l) (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l))) (j : Fin C.s) :
     C.boundary p w i ≠ (((C.W j : C.S) : l) : Ω) := by
   classical
@@ -421,7 +423,7 @@ theorem boundary_ne_residueCoord (C : CoordinateChart p w κ l) (i : Fin (Desing
   have hres := C.resInd a ⟨I0, by simp [a]⟩
   have hsum : (∑ I, (∏ k, ((C.W k : C.S) : l) ^ (I k : ℕ)) * ((a I : C.S) : l) ^ p) = ((C.W j : C.S) : l) := by
     rw [Finset.sum_eq_single I0]
-    · simp only [a, if_pos rfl]
+    · simp only [a, ite_eq_left rfl]
       rw [Finset.prod_eq_single j]
       · simp [I0]
       · intro k _ hk; simp [I0, hk]
@@ -438,6 +440,7 @@ namespace StepCompletionInclusions
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomialInCompletion_of_isMonomialInChart {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {R : Subring Ω}
     (hC : C.ambientSubring ≤ R) {g : Ω} (hg : IsMonomialInChart p w C g) : IsMonomialInCompletion w R (C.boundary p w) g := by
   obtain ⟨gl, rfl, e, a, hgl⟩ := hg
@@ -458,6 +461,7 @@ theorem isMonomialInCompletion_of_isMonomialInChart {κ : Subfield Ω} {l : Inte
   refine ⟨(((e : C.S) : l) : Ω), hmem _, he0, by rw [hinv]; exact hmem _, a, ?_⟩
   rw [hgl]; push_cast; rfl
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem ambientSubring_subset_of_isDenRefinement {κ : Subfield Ω} {l : IntermediateField κ Ω} {C C' : CoordinateChart p w κ l}
     (h : C.IsDenRefinement p w C') : (C.ambientSubring : Set Ω) ⊆ C'.ambientSubring := by
   intro y hy
@@ -466,7 +470,7 @@ theorem ambientSubring_subset_of_isDenRefinement {κ : Subfield Ω} {l : Interme
 
 variable {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω}
 
-def StepCompletionInclusions (σ σ' : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState) : Prop :=
+def _root_.Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.StepCompletionInclusions (σ σ' : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState) : Prop :=
   adicCompletion w σ.centerSubring ⊆ adicCompletion w σ'.centerSubring ∧
       (∀ g : Ω, IsMonomialInChart p w σ.ch g → IsMonomialInCompletion w σ'.centerSubring (σ'.ch.boundary p w) g) ∧
       adicCompletion w rc.Sp.ambientSubring ⊆ adicCompletion w σ'.centerSubring ∧ ∀ g : Ω, IsMonomialInChart p w rc.Sp g → IsMonomialInCompletion w σ'.centerSubring (σ'.ch.boundary p w) g
@@ -565,6 +569,7 @@ theorem inv_mem_centerRing_of_valuation_eq_one (σ : UniformizationState p w κ�
     rwa [map_div₀, hw1, div_one] at this
   exact Subring.subset_closure ⟨h, hh, g, hg, hg1, by rw [inv_div]⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (x : κ) :
     (x : Ω) ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨algebraMap κ l x, C.S.algebraMap_mem x, rfl⟩
@@ -665,7 +670,7 @@ end StepCompletionInclusions
 variable (p : ℕ) [Fact p.Prime]
 
 def CoordMemNextCompletion : Prop :=
-  ForallStateContext.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ σ' : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState),
+  ForallStateContext.{u} p fun _ _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ σ' : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState),
     (IsRamifiedStepFull p w σ σ' rc ∨ IsExchangeStepFull p w σ σ' rc) → σ.U ∈ adicCompletion w σ'.centerSubring
 
 variable {p}

@@ -18,8 +18,7 @@ theorem exists_eq_aeval_div_aeval_ne_zero (hN : ∀ n : N, ∃ P Q : C[X], n = a
 theorem exists_mul_evalAtTmulOne_eq_evalAtTmulOne (hN : ∀ n : N, ∃ P Q : C[X], n = aeval a P / aeval a Q) (z : N ⊗[C] N') :
     ∃ Q : C[X], aeval a Q ≠ 0 ∧ ∃ f : N'[X],
       z * evalAtTmulOne (C := C) (N' := N') a (Q.map (algebraMap C N')) = evalAtTmulOne a f := by
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨1, by simp, 0, by simp⟩
+  induction z using TensorProduct.inductionOn with
   | tmul n b =>
     obtain ⟨P, Q, hQ, rfl⟩ := exists_eq_aeval_div_aeval_ne_zero a hN n
     refine ⟨Q, hQ, P.map (algebraMap C N') * Polynomial.C b, ?_⟩
@@ -44,8 +43,7 @@ theorem evalAtTmulOne_injective (ha : Transcendental C a) :
   let M := Algebra.TensorProduct.map (AlgHom.id C N') (aeval (R := C) a)
   have hML : ∀ w, M w = L w := by
     intro w
-    induction w using TensorProduct.induction_on with
-    | zero => simp
+    induction w using TensorProduct.inductionOn with
     | tmul b q => simp [M, L]
     | add w w' h h' => rw [map_add, map_add, h, h']
   have hM : Function.Injective M := fun w w' h => hL (by rw [← hML, ← hML, h])

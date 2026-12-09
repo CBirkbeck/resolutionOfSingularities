@@ -24,7 +24,7 @@ theorem exists_gradedChartAtPoint_of_gradedLogLiftAtPoint {Λ K K' : Type u} [Co
   have hxq : ∀ i ∈ D.c.C.xs, D.c.xA i ∈ q := fun i hi => by
     exact not_not.1 fun hn => (D.xsR i hi).2 ((hU _ _ hq hRq _).2 hn)
   obtain ⟨Q, hQ, hcQ, hQq⟩ := exists_isPrime_comap_of_monomial_mem D.c.fch D.c.hx q (hprod hq hxq)
-  letI := subalgebraGradedRing X'.F.G D.c.A D.inv
+  let := subalgebraGradedRing X'.F.G D.c.A D.inv
   obtain ⟨d, f, hf, hfq, hP⟩ := exists_homogeneous_away_span_isPrime (fun l => (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.GradedEtalePresentation.subalgebraPiece X'.F.G D.c.A l).toAddSubgroup)
     D.c.C.xs D.c.xA D.𝒢.wt D.hwt q hxq (fun i hi => isPrime_map_span_of_isPrime_map_span_natCast_coord D.c.fch D.c.hx hi q Q hcQ hQq (hxq i hi)
       (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartPrimeIdeals.isPrime_map_span_natCast_coord p (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.RegularLocalization.localizationIsRegular_of_kunzRegularity hK) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.RegularLocalization.cotangentLinearIndependentOfCoordsMem_of_kunzRegularity hK) D.c.C Q i
@@ -39,8 +39,8 @@ theorem exists_gradedChartAtPoint_of_gradedLogLiftAtPoint {Λ K K' : Type u} [Co
   let c' := adjoinInvZariskiChart D.c f h0 ∅ (by simp) C' E' hα hx'
   have hmem : R ∈ spec (adjoinInv D.c.A (f : K')) := by
     rw [(isNormalAffineChart_adjoinInv_and_spec_eq D.c.chart f.2 h0).2]; exact ⟨D.mem, hfu⟩
-  letI alg1 : Algebra D.c.A (adjoinInv D.c.A f) := adjoinInvAlgebra D.c.A f
-  haveI : IsLocalization.Away f (adjoinInv D.c.A f) := isLocalization_away_adjoinInv f.2 h0
+  let alg1 : Algebra D.c.A (adjoinInv D.c.A f) := adjoinInvAlgebra D.c.A f
+  have : IsLocalization.Away f (adjoinInv D.c.A f) := isLocalization_away_adjoinInv f.2 h0
   have hPi : ∀ i ∈ C'.xs, (Ideal.span {(p : S'), C'.coord i}).IsPrime := fun i hi =>
     isPrime_span_natCast_coord_of_isPrime_span E' hx' hi (hP (adjoinInv D.c.A f) i (hxs ▸ hi))
   obtain ⟨q', hq', hRq'⟩ := id hmem
@@ -89,7 +89,7 @@ theorem exists_gradedChartAtPoint_var_mem_homogeneous_single [IsNoetherianRing �
   have := isDomain_chartRing_quotient_span_definingEquation D
   have : Nontrivial D.c.S := (Ideal.Quotient.mk (Ideal.span {D.c.C.definingEquation p})).domain_nontrivial
   have hinj := ZeroSectionFraction.toQuotient_injective D.c
-  haveI : SetLike.GradedMonoid D.𝒢.𝒜 := gradedMonoid_homogeneous ⟨D.𝒢.𝒜, D.𝒢.graded, D.𝒢.closed⟩
+  have : SetLike.GradedMonoid D.𝒢.𝒜 := gradedMonoid_homogeneous ⟨D.𝒢.𝒜, D.𝒢.graded, D.𝒢.closed⟩
   have key : ∀ a, ∃ u' : D.c.S, IsUnit u' ∧ (∏ i, D.c.C.coord i ^ D.B.av a i) * u' ∈ D.𝒢.𝒜 (Pi.single a 1) ∧
       Ideal.Quotient.mk (Ideal.span {D.c.C.definingEquation p}) ((∏ i, D.c.C.coord i ^ D.B.av a i) * u') = Ideal.Quotient.mk _ (D.B.v a) := fun a => by
     obtain ⟨a', ha1, ha2⟩ := D.hv a
@@ -138,10 +138,10 @@ theorem exists_gradedChartAtPoint_var_mem_homogeneous_single [IsNoetherianRing �
       have hF : D.c.C.definingEquation p ∈ Ideal.span {(p : D.c.S), ∏ i, D.c.C.τ (MvPolynomial.X i) ^ D.c.C.α i} :=
         sub_mem (Ideal.subset_span (Set.mem_insert _ _))
           (Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_insert_of_mem _ rfl)))
-      have hj : u' - D.B.uv a ∈ Ideal.jacobson ⊥ := IsAdicComplete.le_jacobson_bot _
-        ((Ideal.span_singleton_le_iff_mem _).2 hF (Ideal.Quotient.eq.1 h2))
+      have hj : u' - D.B.uv a ∈ Ideal.jacobson ⊥ := Ideal.jacobson_bot.ge (IsAdicComplete.le_jacobson _
+        ((Ideal.span_singleton_le_iff_mem _).2 hF (Ideal.Quotient.eq.1 h2)))
       obtain ⟨v, hv⟩ := (D.B.uv_unit a).exists_right_inv
-      have := Ideal.mem_jacobson_bot.1 hj v
+      have := Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le hj) v
       rw [sub_mul, hv, sub_add_cancel] at this
       exact isUnit_of_mul_isUnit_left this
     · have h3 : (∏ i, D.c.C.coord i ^ D.B.av a i) ∈ D.𝒢.𝒜 (∑ i, D.B.av a i • D.𝒢.wt i) :=

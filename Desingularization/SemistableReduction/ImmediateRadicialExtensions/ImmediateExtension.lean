@@ -30,7 +30,7 @@ theorem isConnectedTensorSpectrum_ambient_of_hereditary {p : ℕ} (hAm : Desingu
 def IsImmediate (C : Type u) [NormedField C] [NormedAlgebra C M] : Prop :=
   ∀ x : M, x ≠ 0 → ∃ c : C, ‖x - algebraMap C M c‖ < ‖x‖
 
-omit [CompleteSpace M] [IsAlgClosed M] in
+omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem isImmediate_intermediateField {C : Type u} [NormedField C] [NormedAlgebra C M] (C₁ : IntermediateField C M)
     (h : IsImmediate (M := M) C) : @IsImmediate M _ C₁ _ (normedAlgebraIntermediateField C₁) := by
   intro x hx
@@ -48,8 +48,8 @@ theorem isConnectedTensorSpectrum_singleton_of_isImmediate {p : ℕ} (hOne : Con
 theorem isConnectedTensorSpectrum_of_isImmediate {p : ℕ} (hOne : ConnAtOfSimpleAlgebraic.{u} p) (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (hCl : Desingularization.NonarchimedeanAnalysis.IsAlgClosedClosure.{u})
     {C : Type u} [NormedField C] [NormedAlgebra C M] (hC : IsCompleteAlgClosedBase p C) (h : IsImmediate (M := M) C) :
     IsConnectedTensorSpectrum C M :=
-  isConnectedTensorSpectrum_ambient_of_hereditary hAm hCl (fun C _ _ => IsImmediate (M := M) C) (fun C _ _ C₁ hc => isImmediate_intermediateField C₁ hc)
-    (fun C _ _ hC hc a => isConnectedTensorSpectrum_singleton_of_isImmediate hOne hC hc a) hC h
+  isConnectedTensorSpectrum_ambient_of_hereditary hAm hCl (fun C _ _ => IsImmediate (M := M) C) (fun _ _ _ C₁ hc => isImmediate_intermediateField C₁ hc)
+    (fun _ _ _ hC hc a => isConnectedTensorSpectrum_singleton_of_isImmediate hOne hC hc a) hC h
 
 end
 end Desingularization.SemistableReduction.AlgClosedValuedFields.ConnectedSpectrumTower

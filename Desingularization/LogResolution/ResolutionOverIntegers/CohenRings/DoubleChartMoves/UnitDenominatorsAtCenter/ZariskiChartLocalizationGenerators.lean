@@ -30,6 +30,7 @@ def invertedCoordIndices (P : ProductDoubleChartOverData F FGh ι X D zc) : Set 
 def localizationGenerators (P : ProductDoubleChartOverData F FGh ι X D zc) : Set Kh :=
   (ι '' (zc.A : Set K)) ∪ Set.range (coords P) ∪ (fun i => (coords P i)⁻¹) '' invertedCoordIndices P
 
+omit [Fact (Nat.Prime p)] in
 theorem embedding_union_subset_generators (P : ProductDoubleChartOverData F FGh ι X D zc) :
     ((fun a : zc.A => ι (a : K)) '' Set.univ ∪
         {x | ∃ i ∈ P.I, x = (P.lam i : Kh) ∨ x = (P.lam i : Kh)⁻¹} ∪ {x | ∃ i ∉ P.I, x = X i ∨ x = (X i)⁻¹} ∪
@@ -42,17 +43,21 @@ theorem embedding_union_subset_generators (P : ProductDoubleChartOverData F FGh 
   · exact Or.inr ⟨Sum.inr (Sum.inl ⟨i, hi⟩), Or.inr ⟨_, rfl⟩, rfl⟩
   · exact Or.inl (Or.inr ⟨Sum.inr (Sum.inr k), rfl⟩)
 
+omit [Fact (Nat.Prime p)] in
 theorem baseSubalgebra_le_adjoin_generators (P : ProductDoubleChartOverData F FGh ι X D zc) : P.B₀ ≤ Algebra.adjoin Λ (localizationGenerators P) := by
   rw [P.hB₀]
   exact Algebra.adjoin_mono (embedding_union_subset_generators P)
 
+omit [Fact (Nat.Prime p)] in
 theorem baseSubalgebra_le_affineRing (P : ProductDoubleChartOverData F FGh ι X D zc) : P.B₀ ≤ D.R := by
   rw [P.hR]
   exact fun x hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [Fact (Nat.Prime p)] in
 theorem embedding_subalgebra_mem_affineRing (P : ProductDoubleChartOverData F FGh ι X D zc) (a : zc.A) : ι (a : K) ∈ D.R :=
   baseSubalgebra_le_affineRing P (by rw [P.hB₀]; exact Algebra.subset_adjoin (Or.inl (Or.inl (Or.inl ⟨a, trivial, rfl⟩))))
 
+omit [Fact (Nat.Prime p)] in
 theorem generators_union_inv_subset_affineRing (P : ProductDoubleChartOverData F FGh ι X D zc) : localizationGenerators P ∪ {P.h₀⁻¹} ⊆ (D.R : Set Kh) := by
   rintro x (((⟨a, ha, rfl⟩ | ⟨z, rfl⟩) | ⟨z, hz, rfl⟩) | rfl)
   · exact embedding_subalgebra_mem_affineRing P ⟨a, ha⟩
@@ -72,6 +77,7 @@ theorem generators_union_inv_subset_affineRing (P : ProductDoubleChartOverData F
   · rw [P.hR]
     exact Algebra.subset_adjoin (Or.inr rfl)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_eq_div_not_mem_of_mul_mem (hL : ExistsFractionOfGaussContent.{u}) (P : ProductDoubleChartOverData F FGh ι X D zc) (𝔮 : Ideal D.R) (h𝔮 : 𝔮.IsPrime)
     (x : K) (w : D.R) (hw : w ∉ 𝔮) (hxw : ι x * (w : Kh) ∈ D.R) :
     ∃ a ∈ zc.A, ∃ b ∈ zc.A, ∃ hb : ι b ∈ D.R, (⟨ι b, hb⟩ : D.R) ∉ 𝔮 ∧ x = a / b :=
@@ -93,11 +99,13 @@ def embeddingZariskiChart (P : ProductDoubleChartOverData F FGh ι X D zc) : zc.
 
 def comapZariskiChart (P : ProductDoubleChartOverData F FGh ι X D zc) (𝔮 : Ideal D.R) : Ideal zc.A := 𝔮.comap (embeddingZariskiChart P)
 
+omit [Fact (Nat.Prime p)] in
 theorem isPrime_comap (P : ProductDoubleChartOverData F FGh ι X D zc) {𝔮 : Ideal D.R} (h : 𝔮.IsPrime) : (comapZariskiChart P 𝔮).IsPrime :=
   Ideal.comap_isPrime _ _
 
 variable {AA : Subalgebra Λ Kh} {𝔭 : Ideal AA} {g : AA} {hg0 : (g : Kh) ≠ 0} {hD : D.R = adjoinInverse AA (g : Kh)}
 
+omit [Fact (Nat.Prime p)] in
 theorem mem_localizationAt_comap_iff (hL : ExistsFractionOfGaussContent.{u}) (P : ProductDoubleChartOverData F FGh ι X D zc) (h𝔭 : 𝔭.IsPrime) (hg : g ∉ 𝔭) (y : K) :
     y ∈ localizationAt zc.A (comapZariskiChart P (idealAway 𝔭 g hg0 hD)) ↔ MemLocalization 𝔭 (ι y) := by
   have hq := isPrime_idealAway (hg0 := hg0) (hD := hD) h𝔭 hg
@@ -137,17 +145,20 @@ variable {p : ℕ} [Fact p.Prime] {Λ K Kh kb Kb : Type u} [CommRing Λ] [Field 
   {ι : K →ₐ[Λ] Kh} {X : Fin r → Kh} {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ Kh kb Kb}
   {zc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F.X F.π) F.X}
 
+omit [Fact (Nat.Prime p)] in
 theorem componentEquation_of_mem_matchedSet (P : ProductDoubleChartOverData F FGh ι X D zc) {k : Fin r} (hk : k ∈ P.I) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.componentEquation zc P.J P.componentLabel k = (zc.xA (P.μ ⟨k, hk⟩).1 : K) := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.componentEquation ProductDoubleChartOverData.componentLabel
   rw [Equiv.trans_apply, Equiv.sumCompl_symm_apply_of_pos hk]
   rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem componentEquation_of_not_mem_matchedSet (P : ProductDoubleChartOverData F FGh ι X D zc) {k : Fin r} (hk : k ∉ P.I) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.componentEquation zc P.J P.componentLabel k = 1 := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.componentEquation ProductDoubleChartOverData.componentLabel
   rw [Equiv.trans_apply, Equiv.sumCompl_symm_apply_of_neg hk]
   rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_isUnit_componentEquation_mul_eq_coord (P : ProductDoubleChartOverData F FGh ι X D zc) (k : Fin r) :
     ∃ L : D.R, IsUnit L ∧ ι (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.componentEquation zc P.J P.componentLabel k) * (L : Kh) = X k := by
   by_cases hk : k ∈ P.I

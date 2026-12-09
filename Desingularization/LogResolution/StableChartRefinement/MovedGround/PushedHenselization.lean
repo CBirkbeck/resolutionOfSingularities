@@ -13,6 +13,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [CompleteSpace Ω] in
 theorem groundField_ite_letter_inverseLetter (X : ChartTower p K a FF ℓA) (bb : Bool) : (if bb then X.Θ else X.Θi).gr = groundComapSubfield κg K := by
   cases bb
   · exact X.grΘ.2.1
@@ -40,9 +41,11 @@ theorem thetaPush_mem_henselizationOver (hw : ∀ c : k, c ≠ 0 → normValuati
     rw [eval₂_C]
     exact ⟨(r : K), hr, rfl⟩
 
+omit [CompleteSpace Ω] in
 theorem movedGround_pushedPoint (Y : PushedValuation X) : movedGround κg (pushedPoint Y) = Y.pushedGround :=
   (PushedHenselization.MovedGround.movedGround_comp_inclusion le_sup_left X.mem_of_mem_ground Y.Q).symm
 
+omit [CompleteSpace Ω] in
 theorem exists_norm_sub_le_on_pushedGround_of_thetaPush (Y : PushedValuation X) (hF : PushedHasSmallerCorank Y) (ϑ : K →ₐ[k] Ω)
     (hϑR : ∀ b : centerSubring X.C₁, ϑ b = thetaPush X true (pushedPoint Y) Y.u Y.c b) (g : Ω ≃ₐ[k] Ω) (hgq : ∀ f : K, g (pushedPoint Y f) = ϑ f)
     (hcn : ∀ i, ‖Y.c i‖ ≤ 1) : ∃ ρ : ℝ, ρ < 1 ∧ ∀ c ∈ Y.pushedGround, ‖g c - c‖ ≤ ρ := by

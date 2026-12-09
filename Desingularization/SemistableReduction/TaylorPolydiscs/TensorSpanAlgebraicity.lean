@@ -151,6 +151,7 @@ lemma isBdd_of_mem_tensorSpan {η : L →ₐ[k] P} {Ψ : L →ₐ[k] MvPowerSeri
   | add x y _ _ hx hy => exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add hx hy
   | smul c x _ hx => exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul c hx
 
+omit [IsUltrametricDist P] in
 lemma algebraicIndependent_of_reductionsAlgIndependent {x : Fin m → MvPowerSeries (Fin m) P} (hx : ReductionsAlgIndependent x) :
     AlgebraicIndependent P x := by
   rw [algebraicIndependent_iff]
@@ -161,6 +162,7 @@ lemma algebraicIndependent_of_reductionsAlgIndependent {x : Fin m → MvPowerSer
   rw [hG, map_zero, norm_zero] at hJ
   exact hI (norm_le_zero_iff.1 hJ)
 
+omit [IsUltrametricDist P] in
 lemma mem_range_algebraMap_of_isContractivePolydiscMap {B : IntermediateField k L} {η : L →ₐ[k] P}
     {Ψ : L →ₐ[k] MvPowerSeries (Fin m) P}
     (hctr : IsContractivePolydiscMap B η Ψ) :

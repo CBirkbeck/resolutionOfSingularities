@@ -25,6 +25,7 @@ def SncComponentOtherMonomialsUnits : Prop := ∀ (K : Type u) [Field K] [Algebr
     (∀ i, t i ∈ Q) → (∀ i, IsUnitIn R ((C.e i : K) / unitMonomial e (t i))) → (∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a i) →
     ∀ j, ∀ O ∈ D j, R ≤ O → ∀ i, unitMonomial e (t i) ∈ nonUnitsIn O → ∀ l, l ≠ i → IsUnitIn O (unitMonomial e (t l))
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem unitPointsOfLargerMonoidChartMemSpec_of_dvr_of_snc (hW : ExistsDvrLocalizationWithNonUnit.{u} p) (hS : SncComponentOtherMonomialsUnits.{u} p) : UnitPointsOfLargerMonoidChartMemSpec.{u} p := by
   classical
   intro K _ _ _ F m D A r Q Q' e α β hFOK hDD hOver hA hQT hβ T hB hU hPts hQ'T hQQ' hA'c hrad R' hR' hu
@@ -49,7 +50,7 @@ theorem unitPointsOfLargerMonoidChartMemSpec_of_dvr_of_snc (hW : ExistsDvrLocali
   have key : ∀ i, ∀ q ∈ Q', 0 ≤ φ i q := by
     intro i q hq
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     obtain ⟨j₀, O₀, hO₀, hRO₀, hti₀, -⟩ := hc1 i
     have hxR : unitMonomial e (t i) ∈ nonUnitsIn R := ⟨hAR (hQA _ (ht i)), fun h => hti₀.2 (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.StarSubdivisionBlowup.isUnitIn_of_le hRO₀ h)⟩
     have hxR' : unitMonomial e (t i) ∈ nonUnitsIn R' := hd.2 hxR
@@ -67,12 +68,12 @@ theorem unitPointsOfLargerMonoidChartMemSpec_of_dvr_of_snc (hW : ExistsDvrLocali
     have hhnu : ¬ IsUnitIn O' (unitMonomial e β) := fun h => hhN.2 (by rw [unitMonomial_nsmul]; exact isUnitIn_pow h N)
     have hcomp : ∃ j, O' ∈ D j := by
       by_contra hno
-      push_neg at hno
+      push Not at hno
       have hsep : ∀ O ∈ ⋃ j, D j, R' ≤ O → ∃ f, f ∈ nonUnitsIn O ∧ f ∈ R' ∧ IsUnitIn O' f := by
         intro O hO hRO
         obtain ⟨j, hOj⟩ := Set.mem_iUnion.1 hO
         by_contra hall
-        push_neg at hall
+        push Not at hall
         have hle : O' ≤ O := by
           intro y hy
           obtain ⟨a, ha, s, hs, hsu, rfl⟩ := hloc y hy
@@ -94,7 +95,7 @@ theorem unitPointsOfLargerMonoidChartMemSpec_of_dvr_of_snc (hW : ExistsDvrLocali
         if h : O ∈ ⋃ j, D j ∧ R' ≤ O then Classical.choose (hsep O h.1 h.2) else 1
       have hg : ∀ O (h : O ∈ ⋃ j, D j ∧ R' ≤ O), g O ∈ nonUnitsIn O ∧ g O ∈ R' ∧ IsUnitIn O' (g O) := by
         intro O h
-        have : g O = Classical.choose (hsep O h.1 h.2) := dif_pos h
+        have : g O = Classical.choose (hsep O h.1 h.2) := dite_eq_left h
         rw [this]
         exact Classical.choose_spec (hsep O h.1 h.2)
       have hfR' : (∏ O ∈ hfin.toFinset, g O) ∈ R' :=
@@ -110,8 +111,6 @@ theorem unitPointsOfLargerMonoidChartMemSpec_of_dvr_of_snc (hW : ExistsDvrLocali
       have hfB : (∏ O ∈ hfin.toFinset, g O) ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D R' := by
         first
           | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul spanIn
-             exact Submodule.subset_span ⟨1, h1π, _, hfI, (one_mul _).symm⟩)
-          | (unfold _root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors
              exact Submodule.subset_span ⟨1, h1π, _, hfI, (one_mul _).symm⟩)
       have hfrad : (∏ O ∈ hfin.toFinset, g O) ∈ radicalIn R' (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D R') :=
         ⟨hfR', 1, by rw [pow_one]; exact Submodule.subset_span hfB⟩

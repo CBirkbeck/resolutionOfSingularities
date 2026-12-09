@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsCubeTranslationData_of_existsCubePointChart (hRS : RegularChartLogCoordCorrespondence k) (hGE : GaussExtensionProperties k) (hB : DeformationExtensionProperties k) (hA : CoeffSpanProperties k) (hGrad : GradingProperties k) (hBase : SubalgebraSpectrumProperties k)
     (hKeep : CoeffPreservationProperties k) (hVar : NormalVarietyProperties k) (hTS : TorusSplitsIntoCoordinateTori k) (hCentredPointDataAtGaussPoint : CentredPointDataAtGaussPoint k) (hFixesSeminorm : FixesSeminormOfScalesHomogeneous k) (hRM : IsMonomialOfRadicalEqBoundary k)
     (hPt : ExistsCubePointChart k) (hCK : ChainPreservesAdjoinCube k) : ExistsCubeTranslationData k := by

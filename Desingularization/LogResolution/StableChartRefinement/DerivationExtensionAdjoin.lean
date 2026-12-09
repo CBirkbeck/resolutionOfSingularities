@@ -15,7 +15,7 @@ theorem exists_derivation_adjoinTuple_extend_of_isGaussTuple {x : Fin N → Ω} 
       (∀ i (g : adjoinTuple F x), (g : Ω) = x i → D' g = l i * x i) ∧
       ∀ g : adjoinTuple F x, ‖D' g‖₊ ≤ M * ‖(g : Ω)‖₊ := by
   classical
-  letI : Algebra (MvPolynomial (Fin N) F) (adjoinTuple F x) := (evalAdjoin x).toAlgebra
+  let : Algebra (MvPolynomial (Fin N) F) (adjoinTuple F x) := (evalAdjoin x).toAlgebra
   have halg : ∀ p : MvPolynomial (Fin N) F, algebraMap (MvPolynomial (Fin N) F) (adjoinTuple F x) p = evalAdjoin x p :=
     fun _ => rfl
   have hev0 : ∀ p : MvPolynomial (Fin N) F, eval₂ (algebraMap F Ω) x p = 0 → p = 0 :=
@@ -26,9 +26,9 @@ theorem exists_derivation_adjoinTuple_extend_of_isGaussTuple {x : Fin N → Ω} 
       rw [(evalAdjoin (F := F) x).map_sub, ← halg, ← halg, hpq, sub_self]; rfl
     rw [coe_evalAdjoin] at h1
     exact sub_eq_zero.1 (hev0 _ h1)
-  haveI : FaithfulSMul (MvPolynomial (Fin N) F) (adjoinTuple F x) :=
+  have : FaithfulSMul (MvPolynomial (Fin N) F) (adjoinTuple F x) :=
     (faithfulSMul_iff_algebraMap_injective _ _).2 hinj
-  haveI : IsFractionRing (MvPolynomial (Fin N) F) (adjoinTuple F x) := IsFractionRing.of_field _ _ fun z => by
+  have : IsFractionRing (MvPolynomial (Fin N) F) (adjoinTuple F x) := IsFractionRing.of_field _ _ fun z => by
     obtain ⟨p, q, h⟩ := LogNormalizer.exists_eq_aeval_div_aeval_of_mem_adjoinTuple x z.2
     refine ⟨p, q, Subtype.ext ?_⟩
     rw [IntermediateField.coe_div, halg, halg, coe_evalAdjoin, coe_evalAdjoin]
@@ -101,14 +101,14 @@ theorem exists_derivation_adjoinTuple_extend_of_isGaussTuple {x : Fin N → Ω} 
     have hbq := Desingularization.HenselianFunctions.DualNumberJacobian.nnnorm_dualNumberEval_snd_le D x l M ‖qx‖₊ hD hl (q : MvPolynomial (Fin N) F) (nnnorm_coeff_mul_prod_le_nnnorm_eval₂ hG _)
     have key : D' g * qx = (Desingularization.HenselianFunctions.DualNumberJacobian.dualNumberEval D x l p).snd - (g : Ω) * (Desingularization.HenselianFunctions.DualNumberJacobian.dualNumberEval D x l q).snd := by
       rw [hD'v]; linear_combination hsnd
-    have hqpos : 0 < ‖qx‖₊ := nnnorm_pos.2 hq0
-    have hpx : ‖px‖₊ = ‖(g : Ω)‖₊ * ‖qx‖₊ := by rw [← hfs, nnnorm_mul]
+    have hqpos : 0 < ‖qx‖₊ := nnNorm_pos.2 hq0
+    have hpx : ‖px‖₊ = ‖(g : Ω)‖₊ * ‖qx‖₊ := by rw [← hfs, nnNorm_mul]
     have h1 : ‖D' g‖₊ * ‖qx‖₊ ≤ M * ‖(g : Ω)‖₊ * ‖qx‖₊ := by
-      rw [← nnnorm_mul, key]
+      rw [← nnNorm_mul, key]
       rw [sub_eq_add_neg]
-      refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ?_ ?_)
+      refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le ?_ ?_)
       · rw [hpx, ← mul_assoc] at hbp; exact hbp
-      · rw [nnnorm_neg, nnnorm_mul]
+      · rw [nnNorm_neg, nnNorm_mul]
         calc ‖(g : Ω)‖₊ * ‖(Desingularization.HenselianFunctions.DualNumberJacobian.dualNumberEval D x l q).snd‖₊ ≤ ‖(g : Ω)‖₊ * (M * ‖qx‖₊) :=
               mul_le_mul_of_nonneg_left hbq bot_le
           _ = M * ‖(g : Ω)‖₊ * ‖qx‖₊ := by ring

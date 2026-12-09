@@ -16,9 +16,9 @@ theorem exists_generator_monic_norm_derivative_eq_one [CompleteSpace Kb] (p : �
       (∀ i, g.coeff i ∈ L ∧ ‖g.coeff i‖ ≤ 1) ∧ g.eval θ = 0 ∧ ‖g.derivative.eval θ‖ = 1 := by
   have h : Kc ≤ K1 := hK1 ▸ le_sup_left
   have hK1c : IsClosed (K1 : Set Kb) := hK1 ▸ Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions.isClosed_sup_closure_of_isIntegral Kc hc hnt hθ₁
-  haveI := (finrank_residueField_eq h hob).1
+  have := (finrank_residueField_eq h hob).1
   have hr := (finrank_residueField_eq h hob).2
-  haveI := isSeparable_residueField p h hob z hz hzc
+  have := isSeparable_residueField p h hob z hz hzc
   obtain ⟨α, hα⟩ := Field.exists_primitive_element (residueSubfield Kc K1 h) (residueField K1)
   have hαs : IsSeparable (residueSubfield Kc K1 h) α := Algebra.IsSeparable.isSeparable _ α
   have hd : (minpoly (residueSubfield Kc K1 h) α).natDegree = r := by
@@ -31,8 +31,8 @@ theorem exists_generator_monic_norm_derivative_eq_one [CompleteSpace Kb] (p : �
   have hmem1 : ∀ x, x ∈ K1 → x ∈ E1 := fun x hx => by rw [hK1, Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions.sup_closure_singleton_eq_adjoin] at hx; exact hx
   have hθE1 : θ ∈ E1 := hmem1 θ (mem_valuationSubring.1 hθO).1
   have hθint : IsIntegral Kc θ := Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions.isIntegral_of_mem_sup_closure Kc hθ₁ (by rw [← hK1]; exact (mem_valuationSubring.1 hθO).1)
-  haveI : FiniteDimensional Kc E1 := IntermediateField.adjoin.finiteDimensional hθ₁
-  haveI : FiniteDimensional Kc E := IntermediateField.adjoin.finiteDimensional hθint
+  have : FiniteDimensional Kc E1 := IntermediateField.adjoin.finiteDimensional hθ₁
+  have : FiniteDimensional Kc E := IntermediateField.adjoin.finiteDimensional hθint
   have hle : E ≤ E1 := IntermediateField.adjoin_simple_le_iff.2 hθE1
   have h1 : Module.finrank Kc E1 ≤ r := by
     set β' : Fin r → E1 := fun i => ⟨β i, hmem1 _ (hob.1 i).1⟩

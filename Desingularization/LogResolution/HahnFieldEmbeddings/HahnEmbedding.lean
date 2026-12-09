@@ -36,7 +36,7 @@ theorem existsHahnEmbedding : Desingularization.AbsorbingWords.ExistsHahnEmbeddi
   have hg : ∀ a, ‖g a‖ = v a := fun a => by
     simp only [g, RingHom.comp_apply, hf, Henselization.SpectralValuation.norm_withValuationAbs]
     rfl
-  letI : Algebra k S := (g.comp (algebraMap k K)).toAlgebra
+  let : Algebra k S := (g.comp (algebraMap k K)).toAlgebra
   let gA : K →ₐ[k] S := { g with commutes' := fun c => rfl }
   have hS : ∀ c : k, c ≠ 0 → ‖algebraMap k S c‖ = 1 := fun c hc => by
     change ‖g (algebraMap k K c)‖ = 1
@@ -49,7 +49,7 @@ theorem existsHahnEmbedding : Desingularization.AbsorbingWords.ExistsHahnEmbeddi
   obtain ⟨σ, hσ⟩ := IsometricHahnEmbedding.exists_isometric_algHom_realHahnSeries_of_trdeg_lt (IsometricHahnEmbedding.not_isRkFinite_algebraicClosure_mvPolynomial k) hS gA.fieldRange hE₀
   refine ⟨σ.comp e, fun a => ?_⟩
   apply NNReal.coe_injective
-  rw [coe_nnnorm]
+  rw [coe_nnNorm]
   change ‖σ (e a)‖ = (v a : ℝ)
   rw [hσ]
   exact hg a

@@ -18,24 +18,30 @@ def OrdIsAdditiveAlong (π : IdealSheaf k K) (ξ : Subalgebra k K) : Prop :=
 section
 variable {π : IdealSheaf k K} {ξ : Subalgebra k K}
 
+omit [FaithfulSMul k K] in
 theorem ord_isUnitIn_mul (hO : OrdIsAdditiveAlong π ξ) {u : K} (hu : IsUnitIn ξ u) (x : K) : ord π ξ (u * x) = ord π ξ x :=
   hO.2 u hu x
 
+omit [FaithfulSMul k K] in
 theorem ord_div (hO : OrdIsAdditiveAlong π ξ) {m m' : K} (hm : m ∈ boundaryMonoid π ξ) (hm' : m' ∈ boundaryMonoid π ξ) :
     ord π ξ (m / m') = ord π ξ m - ord π ξ m' := (hO.1 m hm m' hm').2.1
 
+omit [FaithfulSMul k K] in
 theorem ord_nonneg (hO : OrdIsAdditiveAlong π ξ) {m : K} (hm : m ∈ boundaryMonoid π ξ) : 0 ≤ ord π ξ m :=
   (hO.1 m hm m hm).2.2.1
 
+omit [FaithfulSMul k K] in
 theorem ord_eq_zero_iff_isUnitIn (hO : OrdIsAdditiveAlong π ξ) {m : K} (hm : m ∈ boundaryMonoid π ξ) : ord π ξ m = 0 ↔ IsUnitIn ξ m :=
   (hO.1 m hm m hm).2.2.2
 
+omit [FaithfulSMul k K] in
 theorem ord_eq_of_isUnitIn_div (hO : OrdIsAdditiveAlong π ξ) {m m' : K} (hm : m ≠ 0) (hu : IsUnitIn ξ (m' / m)) :
     ord π ξ m' = ord π ξ m := by
   have : m' = m' / m * m := by field_simp
   rw [this, ord_isUnitIn_mul hO hu]
 end
 
+omit [FaithfulSMul k K] in
 theorem two_le_ncard_components_of_not_isSimplicial {V : PointSpace k K} {π : IdealSheaf k K} {η : Subalgebra k K} (hfin : (components V π η).Finite)
     (hprim : ∀ ξ : components V π η, ∃ l ∈ monomialLattice V π η, l ξ = 1) (hns : ¬ IsSimplicial V π η) :
     2 ≤ (components V π η).ncard := by
@@ -45,12 +51,14 @@ theorem two_le_ncard_components_of_not_isSimplicial {V : PointSpace k K} {π : I
   have : Subsingleton (components V π η) := hs.coe_sort
   exact hns (finiteIndex_of_subsingleton _ hprim)
 
+omit [FaithfulSMul k K] in
 theorem exists_weightedOrderSum_eq_intCast {V : PointSpace k K} {π : IdealSheaf k K} {η : Subalgebra k K} (hfin : (components V π η).Finite) (m : K) :
     ∃ z : ℤ, weightedOrderSum V π η (fun _ => 1) m = z := by
   let := hfin.fintype
   refine ⟨∑ ξ : components V π η, ord π ξ.1 m, ?_⟩
   rw [weightedOrderSum, finsum_eq_sum_of_fintype]; push_cast; simp
 
+omit [FaithfulSMul k K] in
 theorem isSimplicial_of_monomialLattice_eq_top {V : PointSpace k K} {π : IdealSheaf k K} {R η : Subalgebra k K} (hle : R ≤ η)
     (hmono : boundaryMonoid π R ⊆ boundaryMonoid π η) (htop : monomialLattice V π R = ⊤) : IsSimplicial V π η := by
   classical
@@ -121,7 +129,7 @@ theorem isSimplicial_of_components_eq_insert (hVr : VarietyProperties k) (hR : D
       refine ⟨hmRR' hm, funext fun ξ => ?_⟩
       show ∑ x, Φ ξ x * (ord π x.1 m : ℚ) = (ord π ξ.1 m : ℚ)
       by_cases hξ : ξ = o
-      · have hΦ : Φ ξ = v := if_pos hξ
+      · have hΦ : Φ ξ = v := ite_eq_left hξ
         rw [hΦ, hξ]
         show ∑ x, v x * (ord π x.1 m : ℚ) = (ord π ζ m : ℚ)
         have hfη : (components V π η).Finite := hfC.subset hηR
@@ -136,7 +144,7 @@ theorem isSimplicial_of_components_eq_insert (hVr : VarietyProperties k) (hR : D
         rw [← e2, ← hord m hm]
         have : (c : ℚ) ≠ 0 := by exact_mod_cast hc.ne'
         field_simp
-      · have hΦ : Φ ξ = Pi.single (g ξ) 1 := if_neg hξ
+      · have hΦ : Φ ξ = Pi.single (g ξ) 1 := ite_eq_right hξ
         rw [hΦ]
         simp [Pi.single_apply, hg ξ hξ]
     · intro m' hm'
@@ -153,7 +161,7 @@ theorem isSimplicial_of_components_eq_insert (hVr : VarietyProperties k) (hR : D
         have := h1x.2.1; have := h2x.2.1; field_simp
       rw [this]; exact isUnitIn_of_le hx.2.1 hu
   have h2 : IsStarShape Φ o g v := by
-    refine ⟨if_pos rfl, fun ξ hξ => if_neg hξ, fun ξ ξ₂ hξ hξ₂ he => ?_, hv0⟩
+    refine ⟨ite_eq_left rfl, fun ξ hξ => ite_eq_right hξ, fun ξ ξ₂ hξ hξ₂ he => ?_, hv0⟩
     apply Subtype.ext; rw [← hg ξ hξ, ← hg ξ₂ hξ₂, he]
   let e : {ξ : components W π R' // ξ ≠ o} ≃ components W π ρ :=
     { toFun := fun ξ => ⟨ξ.1.1, by rw [hρeq]; exact memρ ξ.1 ξ.2⟩
@@ -175,7 +183,7 @@ theorem isSimplicial_of_components_eq_insert (hVr : VarietyProperties k) (hR : D
     · intro m hm
       refine ⟨hgV _ hRV _ hρV hRρ hm, funext fun ξ => ?_⟩
       show ∑ x, Φ ξ.1 x * (ord π x.1 m : ℚ) = (ord π ξ.1.1 m : ℚ)
-      have hΦ : Φ ξ.1 = Pi.single (g ξ.1) 1 := if_neg ξ.2
+      have hΦ : Φ ξ.1 = Pi.single (g ξ.1) 1 := ite_eq_right ξ.2
       rw [hΦ]
       simp [Pi.single_apply, hg ξ.1 ξ.2]
     · intro m' hm'
@@ -200,7 +208,7 @@ theorem isSimplicial_of_components_eq_insert (hVr : VarietyProperties k) (hR : D
         exact_mod_cast ord_nonneg (hOrd _ (isChartPoint_of_mem hV x.2.1) x.2.2.2) (hmx _ x.2 hmρ)
       · refine ⟨⟨j, hjR⟩, Finset.mem_univ _, ?_⟩
         show 0 < v ⟨j, hjR⟩ * (ord π j mρ : ℚ)
-        have hv : v ⟨j, hjR⟩ = 1 / c := if_pos hjη
+        have hv : v ⟨j, hjR⟩ = 1 / c := ite_eq_left hjη
         have hne : ord π j mρ ≠ 0 := fun h0 => hjρ ⟨hjη.1, (hmρz j hjR).2 h0, hjη.2.2⟩
         have hnn := ord_nonneg (hOrd _ (isChartPoint_of_mem hV hjR.1) hjR.2.2) (hmx _ hjR hmρ)
         rw [hv]

@@ -87,24 +87,24 @@ theorem exists_shiftAction_factor_of_actsThroughHenselianFunction {y : Desingula
     ext; rw [valuationAdjoin_apply]; rfl
   have hs0 : ‖s₀ 0‖ ≤ 1 := hs₀.1 0
   have hval := hact _ s₀ isPointOverValuation_val hs0
-  have hsg := sameGraded_shiftAction (C := Ch) (j := j) (r := r) H isPointOverValuation_val (norm_mul_le_one_of_norm_le_one H he hs0)
+  have hsg := sameGraded_shiftAction (C := Ch) (j := j) (r := r) H isPointOverValuation_val (norm_mul_le_one_of_norm_le_one he hs0)
   have hy0' : (⟨y, hx⟩ : (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ))) ≠ 0 := fun h0 =>
     hy0 (congrArg Subtype.val h0)
   have hθ : ‖f (Desingularization.HenselianFunctions.evalPoint P₀ s₀)‖₊ < valuationAdjoin K u yV := by
-    rw [← NNReal.coe_lt_coe, coe_nnnorm, valuationAdjoin_apply]
+    rw [← NNReal.coe_lt_coe, coe_nnNorm, valuationAdjoin_apply]
     have := hsg _ hy0'
     simp only [f, P₀] at this ⊢
     rw [← hval, evalPoint_restrictPoint_C, ← sub_eq_add_neg]
     exact this
   have hu0 : ∃ x : (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)), x ≠ 0 ∧ valuationAdjoin K u x < 1 := by
     refine ⟨⟨u, mem_sup_adjoin u⟩, fun h0 => ?_, ?_⟩
-    · have h1 := norm_adjoined_eq H he
+    · have h1 := norm_adjoined_eq H
       have h2 : u = 0 := congrArg Subtype.val h0
       rw [h2, norm_zero] at h1
       exact absurd H.r0 (by rw [← NNReal.coe_pos, ← h1]; exact lt_irrefl 0)
     · rw [← NNReal.coe_lt_coe, valuationAdjoin_apply, NNReal.coe_one]
       change ‖u‖ < 1
-      rw [norm_adjoined_eq H he]; exact_mod_cast H.r1
+      rw [norm_adjoined_eq H]; exact_mod_cast H.r1
   obtain ⟨ρ, hρ, hApprox⟩ := hO (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (valuationAdjoin K u) (Desingularization.AbsorbingWords.RealHahnSeries κ) 1 f hf P₀ s₀ _ yV
     hP₀ hs₀ le_rfl hθ hu0
   obtain ⟨S, hS1, hS2⟩ := hApprox 1 (by simpa using hρ)

@@ -36,11 +36,11 @@ def tuneExp (m : ℕ) : ℕ := if m ≤ 1 then 1 else (m - 1) * lcmUpTo m
 
 theorem tuneExp_of_le_one {m : ℕ} (h : m ≤ 1) : tuneExp m = 1 := by
   show (if m ≤ 1 then 1 else (m - 1) * lcmUpTo m) = 1
-  exact if_pos h
+  exact ite_eq_left h
 
 theorem tuneExp_of_two_le {m : ℕ} (h : 2 ≤ m) : tuneExp m = (m - 1) * lcmUpTo m := by
   show (if m ≤ 1 then 1 else (m - 1) * lcmUpTo m) = (m - 1) * lcmUpTo m
-  exact if_neg (by omega)
+  exact ite_eq_right (by omega)
 
 theorem tuneExp_one : tuneExp 1 = 1 := tuneExp_of_le_one le_rfl
 

@@ -21,6 +21,7 @@ theorem completeSpace_of_sphericallyComplete {F : Type*} [PseudoMetricSpace F] (
 section
 variable {P : Type u} [Field P] (p : ℕ) [hp : Fact p.Prime] [CharP P p]
 
+omit hp in
 theorem charP_powerSeries : CharP (PowerSeries P) p :=
   charP_of_injective_algebraMap (algebraMap P (PowerSeries P)).injective p
 
@@ -44,15 +45,15 @@ theorem coeff_pow_char (n : ℕ) : ∀ f : PowerSeries P,
   rw [h2, map_add, coeff_mul_X_pow', coeff_C]
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp [hp.out.ne_zero]
-  · rw [if_neg hn.ne', add_zero]
+  · rw [ite_eq_right hn.ne', add_zero]
     by_cases hpn : p ≤ n
-    · rw [if_pos hpn, ih (n - p) (by omega) f₁]
+    · rw [ite_eq_left hpn, ih (n - p) (by omega) f₁]
       have hd : p ∣ n - p ↔ p ∣ n := by
         constructor
         · intro h; have := Nat.dvd_add h (dvd_refl p); rwa [Nat.sub_add_cancel hpn] at this
         · intro h; exact Nat.dvd_sub h (dvd_refl p)
       by_cases h : p ∣ n
-      · rw [if_pos (hd.2 h), if_pos h]
+      · rw [ite_eq_left (hd.2 h), ite_eq_left h]
         obtain ⟨q, rfl⟩ := h
         have hq : 1 ≤ q := by
           rcases Nat.eq_zero_or_pos q with rfl | hq
@@ -63,18 +64,20 @@ theorem coeff_pow_char (n : ℕ) : ∀ f : PowerSeries P,
           exact Nat.mul_div_cancel_left _ (by omega)
         rw [e1, Nat.mul_div_cancel_left _ (by omega)]
         simp only [f₁, coeff_mk, Nat.sub_add_cancel hq]
-      · rw [if_neg (fun h' => h (hd.1 h')), if_neg h]
-    · rw [if_neg hpn]
+      · rw [ite_eq_right (fun h' => h (hd.1 h')), ite_eq_right h]
+    · rw [ite_eq_right hpn]
       have : ¬ p ∣ n := fun h => hpn (Nat.le_of_dvd hn h)
-      rw [if_neg this]
+      rw [ite_eq_right this]
 
 noncomputable def artinSchreierSolutionCoeff (K : ℕ → P) (z0 : P) : ℕ → P
   | 0 => z0
   | n + 1 => (if _h : 1 < p ∧ p ∣ n + 1 then artinSchreierSolutionCoeff K z0 ((n + 1) / p) ^ p else 0) - K (n + 1)
 decreasing_by exact Nat.div_lt_self (Nat.succ_pos n) _h.1
 
+omit [CharP P p] hp in
 theorem artinSchreierSolutionCoeff_zero (K : ℕ → P) (z0 : P) : artinSchreierSolutionCoeff p K z0 0 = z0 := by rw [artinSchreierSolutionCoeff]
 
+omit [CharP P p] in
 theorem artinSchreierSolutionCoeff_of_pos (K : ℕ → P) (z0 : P) {n : ℕ} (hn : 0 < n) :
     artinSchreierSolutionCoeff p K z0 n = (if p ∣ n then artinSchreierSolutionCoeff p K z0 (n / p) ^ p else 0) - K n := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'

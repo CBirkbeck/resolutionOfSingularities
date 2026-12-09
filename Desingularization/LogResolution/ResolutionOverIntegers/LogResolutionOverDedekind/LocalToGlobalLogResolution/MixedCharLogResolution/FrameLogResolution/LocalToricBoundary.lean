@@ -6,6 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 universe u
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem localToricBoundary_of_monomialsCospecialize (hC : MonomialsCospecialize.{u} p) (hF : FaceStrataIrreducible.{u} p) (hK1 : LogBlowupPreservesGoodChartSpace.{u} p) : ChartToricBoundaryLocalProperties.{u} p :=
   have hS := boundaryIsLogStratified_of_monomialsCospecialize p hC hF
   { ordF := ord_boundaryMonoid_mul_div_and_ord_unit_mul p

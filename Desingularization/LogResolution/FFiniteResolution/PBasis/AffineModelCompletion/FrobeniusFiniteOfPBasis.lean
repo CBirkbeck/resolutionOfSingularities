@@ -20,7 +20,7 @@ theorem span_eq_maximalIdeal_of_sub_mem_sq {S : Type*} [CommRing S] [IsLocalRing
   · have hfg : (maximalIdeal S).FG := IsNoetherian.noetherian _
     have hjac : maximalIdeal S ≤ Ideal.jacobson ⊥ := by
       rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
-    refine Submodule.le_of_le_smul_of_le_jacobson_bot hfg hjac ?_
+    refine Submodule.le_of_le_smul_of_le_jacobson hfg ((hjac).trans_eq Ideal.jacobson_bot) ?_
     have hmm : maximalIdeal S • maximalIdeal S = maximalIdeal S ^ 2 := by
       rw [Ideal.smul_eq_mul, pow_two]
     rw [hmm]

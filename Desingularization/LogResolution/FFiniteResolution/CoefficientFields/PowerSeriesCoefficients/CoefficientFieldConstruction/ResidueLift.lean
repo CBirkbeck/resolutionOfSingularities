@@ -35,7 +35,7 @@ theorem exists_isResidueLift {K : Type u} [Field K] [CharP K p] {v : Valuation K
   have hϑ1 : ϑ < 1 := max_lt hϑ0 (by norm_num)
   have hϑpos : 0 < ϑ := lt_of_lt_of_le (by norm_num) (le_max_right _ _)
   obtain ⟨c, hc1, hc3⟩ := exists_one_lt_pow_three_mul_lt_one hϑpos hϑ1
-  letI := fieldQuotient h
+  let := fieldQuotient h
   obtain ⟨n, u, hPB, hdec⟩ := hO c hc1
   let e : subalgebraOfSubring p A ⧸ residueZeroIdeal h → (Fin n → Fin p) → subalgebraOfSubring p A ⧸ residueZeroIdeal h := fun y => (hdec y).choose
   have he : ∀ y, y = ∑ I, evalMonomial u I * e y I ^ p := fun y => (hdec y).choose_spec.1
@@ -45,9 +45,9 @@ theorem exists_isResidueLift {K : Type u} [Field K] [CharP K p] {v : Valuation K
     have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
     refine (hPB 0).unique (y₁ := a) (y₂ := 0) ha.symm ?_
     simp [zero_pow hp0]
-  haveI : CharP (subalgebraOfSubring p A) p :=
+  have : CharP (subalgebraOfSubring p A) p :=
     (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 (Subtype.ext (by simp))
-  haveI : CharP (subalgebraOfSubring p A ⧸ residueZeroIdeal h) p :=
+  have : CharP (subalgebraOfSubring p A ⧸ residueZeroIdeal h) p :=
     (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 (by
       rw [← map_natCast (Ideal.Quotient.mk (residueZeroIdeal h)) p, CharP.cast_eq_zero, map_zero])
   let σ : subalgebraOfSubring p A →+* F := σ0.comp (algebraMap (subalgebraOfSubring p A) K)
@@ -95,7 +95,7 @@ theorem exists_isResidueLift {K : Type u} [Field K] [CharP K p] {v : Valuation K
           σ d := by
       rw [hσd, TeichmullerLimitData.liftRingHom_apply]; ring
     rw [e1]
-    refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le h1 (h2.trans ?_))
+    refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le h1 (h2.trans ?_))
     rw [mul_assoc]; exact mul_le_mul' le_rfl (le_mul_of_one_le_left zero_le hc1')
   refine ⟨ρ', ϑ * c, J.liftRingHom, hϑc, ⟨J.nnnorm_teichmullerLift, fun s hs => ?_, fun y δ hδ => ?_, hρ'le, hρ'0, hWlt'⟩, closeLe,
     n, u, hPB, fun i => ⟨residueLift h (u i), (mk_residueLift_and_isIndexZero h _).1, ?_⟩⟩
@@ -106,7 +106,7 @@ theorem exists_isResidueLift {K : Type u} [Field K] [CharP K p] {v : Valuation K
   · obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 (J.tendsto_teichmullerLift y) δ (by exact_mod_cast hδ)
     refine ⟨(teichmullerApprox (residueLift h) p u e N y : subalgebraOfSubring p A), map_teichmullerApprox _ T.hπ T.he N y, ?_, ?_⟩
     · have := hN N le_rfl
-      rw [dist_comm, dist_eq_norm, ← coe_nnnorm] at this
+      rw [dist_comm, dist_eq_norm, ← coe_nnNorm] at this
       exact le_of_lt (by exact_mod_cast this)
     · have := T.teichmullerApprox_sub_le N y
       have h3 : gaussNorm v (primeFieldAlgHom p θ) ρ' ((teichmullerApprox (residueLift h) p u e N y : subalgebraOfSubring p A) : K) ≤

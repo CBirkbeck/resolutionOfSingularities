@@ -20,6 +20,7 @@ section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
   {v : ι → B.K} {N : ι → ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_coeff_expand_mul_monomial_eq {p : LocalPresentation k A.K} {p' : LocalPresentation k B.K} (hp : InducesFixing i v p p') (f : A.K) (d : ι → ℕ) (α) :
     ∃ β, coeff β (p'.τ (i f * ∏ t, v t ^ d t)) = i (coeff α (p.τ f)) * ∏ t, v t ^ d t := by
   obtain ⟨⟨h, -, -, hco⟩, hv⟩ := hp
@@ -33,6 +34,7 @@ theorem exists_coeff_expand_mul_monomial_eq {p : LocalPresentation k A.K} {p' : 
   rw [show i f = (i.comp (Subalgebra.val ⊤)) ⟨f, Algebra.mem_top⟩ from rfl, e]
   rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_exponentComponent (L : LocalAlgebraInputs k) (FC : FamilyResults k) (hCubeChartsOverPrincipalChart : BallFamilies.CubeChartsOverPrincipalChart k) (hc : IsCube A B i v N) {Φ : Desingularization.LogRegularModels.IdealSheaf k B.K}
     (hΦi : Desingularization.LogRegularModels.IsCoherentIdeal B.space Φ) (hΦv : B.F.G.IsInvariantIdeal B.space Φ)
     (hΦs : ∀ R'' ∈ B.space, ∀ p', BallFamilies.IsMember B.c R'' p' → BallFamilies.PreservesCoeffs p'.τ (Φ R'')) (d : ι → ℕ)

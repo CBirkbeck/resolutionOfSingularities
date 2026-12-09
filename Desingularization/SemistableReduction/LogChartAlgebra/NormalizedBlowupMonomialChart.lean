@@ -137,7 +137,7 @@ theorem good_and_isTaylorCoeffIdeal_of_mem_normalizedBlowup (hB : SubalgebraSpec
   classical
   let af : K → Fin c.r → ℤ := fun t => if h : ∃ a ∈ c.Q, Desingularization.LogRegularModels.IsUnitIn R (t / laurentMonomial c.e a) then h.choose else 0
   have haf : ∀ t ∈ T0, af t ∈ c.Q ∧ Desingularization.LogRegularModels.IsUnitIn R (t / laurentMonomial c.e (af t)) := fun t ht => by
-    simp only [af, dif_pos (hmf t ht)]; exact (hmf t ht).choose_spec
+    simp only [af, dite_eq_left (hmf t ht)]; exact (hmf t ht).choose_spec
   obtain ⟨q, n, hq, hblc⟩ := normalizedBlowupChart_eq_normalize_adjoin_laurentMonomial c hT0f hsT af haf
   rw [hblc] at hSs
   have hπS := hpull R S hRV hSl hdom

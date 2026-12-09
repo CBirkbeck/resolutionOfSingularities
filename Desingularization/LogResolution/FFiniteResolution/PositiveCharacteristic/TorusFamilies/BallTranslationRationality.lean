@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem comap_dominates_of_dominates_map {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] (i : K →ₐ[k] K')
     {y : Subalgebra k K} {z : Subalgebra k K'} (h : Dominates z (y.map i)) : Dominates (z.comap i) y := by
   refine ⟨fun f hf => h.1 ⟨f, hf, rfl⟩, fun f hf => ⟨h.1 ⟨f, hf.1, rfl⟩, fun hu => ?_⟩⟩
@@ -16,6 +17,7 @@ theorem comap_dominates_of_dominates_map {K K' : Type u} [Field K] [Algebra k K]
   have : g = f⁻¹ := i.injective (e.trans (map_inv₀ i f).symm)
   exact this ▸ hg
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isRationalAt_of_isBallTranslation (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hCF : BallAppending.CubeProperties k) (hBallTranslationProperties : BallTranslationProperties k)
     (hCubeBlowupLiesOver : CubeBlowupLiesOver k) (hCubePointGoodOfGood : CubePointGoodOfGood k) (hQM : MonomialOverCubePoints k) (hML : MonomialOverNormalizedChart k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
     {s : IdealSheaf k A.K} {V : BirationalSpace k A.K} {C : TorusVarietyWithBoundary k B.K B.j} {c : PresentationChain C C.X} {J' : IdealSheaf k B.K}

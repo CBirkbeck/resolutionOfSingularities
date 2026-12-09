@@ -37,14 +37,14 @@ theorem eq_zero_of_eval_algebraMap_eq_zero [Infinite κ] (P : A[X]) (h : ∀ t :
   by_cases hj : j ≤ P.natDegree
   · have := congrArg (fun Q => Q.coeff j) h0
     simp only [hPl, finsetSum_coeff, Polynomial.coeff_monomial_apply, coeff_zero] at this
-    rw [Finset.sum_eq_single j (fun b _ hb => if_neg hb) (fun hn => absurd (Finset.mem_range.2 (by omega)) hn),
-      if_pos rfl] at this
+    rw [Finset.sum_eq_single j (fun b _ hb => ite_eq_right hb) (fun hn => absurd (Finset.mem_range.2 (by omega)) hn),
+      ite_eq_left rfl] at this
     exact this
   · rw [coeff_eq_zero_of_natDegree_lt (by omega), map_zero]
 
 theorem eq_zero_of_eval_eval_eq_zero [Infinite κ] (P : κ[X][X])
     (h : ∀ s t : κ, (P.map (evalRingHom t)).eval s = 0) : P = 0 := by
-  apply Polynomial.ext
+  refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
   intro n
   rw [coeff_zero]
   refine Polynomial.funext fun t => ?_
@@ -55,7 +55,7 @@ theorem eq_zero_of_eval_eval_eq_zero [Infinite κ] (P : κ[X][X])
 theorem coeff_coeff_comp_X_add_C_X (p : A[X]) (n l : ℕ) :
     (((p.map C).comp (X + C X)).coeff n).coeff l = ((l + n).choose l : A) * p.coeff (l + n) := by
   have hm : hasseDeriv n (p.map C) = (hasseDeriv n p).map C := by
-    apply Polynomial.ext
+    refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
     intro m
     rw [hasseDeriv_coeff, coeff_map, coeff_map, hasseDeriv_coeff, map_mul, map_natCast]
   rw [← taylor_apply, taylor_coeff, hm, eval_map, eval₂_C_X, hasseDeriv_coeff, Nat.choose_symm_add]

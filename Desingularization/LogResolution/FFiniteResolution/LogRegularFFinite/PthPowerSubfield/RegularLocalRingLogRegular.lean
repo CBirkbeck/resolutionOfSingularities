@@ -9,7 +9,7 @@ open Desingularization.LogResolution.BallPresentations Desingularization.LogRegu
 private theorem exists_finset_forall_mem_closure_pow_mul (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p] [Desingularization.LogResolution.FrobeniusFinite k] :
     ∃ B : Finset k, ∀ l : k, l ∈ AddSubmonoid.closure {x | ∃ μ : k, ∃ b ∈ B, x = μ ^ p * b} := by
   have h := Desingularization.LogResolution.FrobeniusFinite.finite_frobenius_of_charP k p
-  letI M : Module k k := (frobenius k p).toAlgebra.toModule
+  let M : Module k k := (frobenius k p).toAlgebra.toModule
   have h' : @Module.Finite k k _ _ M := h
   obtain ⟨B, hB⟩ := h'.fg_top
   refine ⟨B, fun l => ?_⟩
@@ -53,7 +53,7 @@ private theorem mem_closure_of_mem_adjoin {s : Set K} {Z : Subring K} (h1 : ∀ 
   · exact h1 l
   · exact h2 hy
 
-private theorem mem_closure_pow_union_of_eq_localizationAt (p : ℕ) [Fact p.Prime] (R A : Subalgebra k K) (P : Ideal A) (hP : P.IsPrime)
+private theorem mem_closure_pow_union_of_eq_localizationAt (p : ℕ) [Fact p.Prime] (R A : Subalgebra k K) (P : Ideal A) (_ : P.IsPrime)
     (hR : R = Desingularization.LogRegularModels.localizationAt A P) (t : Finset K) (ht : Algebra.adjoin k (t : Set K) = A) (B : Finset k)
     (hB : ∀ l : k, l ∈ AddSubmonoid.closure {x | ∃ μ : k, ∃ b ∈ B, x = μ ^ p * b}) :
     ∀ x ∈ R, x ∈ Subring.closure ({y | ∃ a ∈ R, y = a ^ p} ∪ (algebraMap k K '' (B : Set k)) ∪ (t : Set K)) := by
@@ -240,9 +240,9 @@ theorem exists_pBasis_lifts_hasPDegree_add (p : ℕ) [Fact p.Prime] [CharP k p] 
     (hFF : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasUniquePDegreeOfFrobeniusFinite.{u} p) (R : Subalgebra k K) (hR : IsPoint R) [hRR : IsRegularLocalRing R] :
     ∃ (d : ℕ) (Wl : Fin d → R), Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p (fun i => residue R (Wl i)) ∧
       ∀ n : ℕ, ringKrullDim R = n → HasPDegree (ringExpChar K) K (n + d) := by
-  haveI : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP (ResidueField R) p :=
+  have : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP (ResidueField R) p :=
     charP_of_injective_algebraMap (algebraMap k (ResidueField R)).injective p
   have hFR := isFrobeniusFinite_of_isPoint p R hR
   have hFk := isFrobeniusFinite_residueField p R hFR
@@ -252,7 +252,7 @@ theorem exists_pBasis_lifts_hasPDegree_add (p : ℕ) [Fact p.Prime] [CharP k p] 
   · have : (fun i => residue R (Wl i)) = Wb := funext hWl
     rw [this]; exact hWb
   · obtain ⟨t, ht⟩ := hReg R hRR hFR n d hn ⟨Wb, hWb⟩
-    haveI := isFractionRing_of_isPoint R hR
+    have := isFractionRing_of_isPoint R hR
     rw [ringExpChar.eq K p]
     exact ⟨_, isPBasis_map_ringEquiv p (FractionRing.algEquiv R K).toRingEquiv t ht⟩
 
@@ -278,7 +278,7 @@ theorem radical_eq_of_one_mem_spanIn (R : Subalgebra k K) (S : Set K) (h : (1 : 
 theorem isLogRegularFFinite_of_isRegularLocalRing_of_one_mem (p : ℕ) [Fact p.Prime] [CharP k p] [Desingularization.LogResolution.FrobeniusFinite k] (hReg : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PDegreeFractionRingRegularLocal.{u} p)
     (hFF : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasUniquePDegreeOfFrobeniusFinite.{u} p) (π : Desingularization.LogRegularModels.IdealSheaf k K) (R : Subalgebra k K) (hR : IsPoint R)
     [IsRegularLocalRing R] (h1 : (1 : K) ∈ π R) : IsLogRegularFFinite π R := by
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   obtain ⟨d, Wl, hW, hcnt⟩ := exists_pBasis_lifts_hasPDegree_add p hReg hFF R hR
   obtain ⟨n, z, hz, hn⟩ := exists_regularSystemOfParameters R
   have hpK : ringExpChar K = p := ringExpChar.eq K p
@@ -299,7 +299,7 @@ theorem isLogRegularFFinite_of_isRegularLocalRing_of_one_mem (p : ℕ) [Fact p.P
         f = ((∏ i, (fun i : Fin 0 => (i.elim0 : Kˣ)) i ^ a i : Kˣ) : K)} ∪ Set.range (fun i => (z i : K))) =
         (fun x : R => (x : K)) '' Set.range z := by
       ext f
-      simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_image, Set.mem_range]
+      simp only [Set.mem_union, Set.mem_ofPred_eq, Set.mem_image, Set.mem_range]
       constructor
       · rintro (⟨a, -, ha, -⟩ | ⟨i, rfl⟩)
         · exact absurd (Subsingleton.elim a 0) ha
@@ -331,7 +331,7 @@ theorem nonnegOrthant_eq_closure_single (r : ℕ) :
   · intro a ha
     have : a = ∑ i, (a i).toNat • Pi.single i (1 : ℤ) := by
       ext j
-      simp [Finset.sum_apply, Pi.single_apply, Int.toNat_of_nonneg (ha j)]
+      simp [Finset.sum_apply, Pi.single_apply]
       exact ha j
     rw [this]
     exact sum_mem fun i _ => nsmul_mem (AddSubmonoid.subset_closure (Set.mem_range_self i)) _
@@ -339,7 +339,7 @@ theorem nonnegOrthant_eq_closure_single (r : ℕ) :
     rintro _ ⟨i, rfl⟩ j
     by_cases h : j = i
     · subst h; simp
-    · simp [Pi.single_apply, h]
+    · simp [h]
 
 theorem nonnegOrthant_fg (r : ℕ) : (nonnegOrthant r).FG :=
   (AddSubmonoid.fg_iff _).2 ⟨_, (nonnegOrthant_eq_closure_single r).symm, Set.finite_range _⟩
@@ -349,7 +349,7 @@ theorem mem_nonnegOrthant_of_nsmul_mem (r : ℕ) : ∀ a, ∀ n : ℕ, 0 < n →
   have := ha i
   simp only [Pi.smul_apply, nsmul_eq_mul] at this
   by_contra h
-  push_neg at h
+  push Not at h
   have : (n : ℤ) * a i < 0 := mul_neg_of_pos_of_neg (by exact_mod_cast hn) h
   omega
 
@@ -369,10 +369,10 @@ theorem ne_zero_of_span_eq_maximalIdeal_of_ringKrullDim_eq (R : Type u) [CommRin
     rw [hd] at this; exact_mod_cast this
   have h2 : Submodule.span R (Set.range z \ {0}) = maximalIdeal R := by
     rw [Submodule.span_sdiff_singleton_zero]; exact hz
-  have h3 := Submodule.spanFinrank_span_le_ncard_of_finite (R := R) ((Set.finite_range z).diff (s := Set.range z) (t := {0}))
+  have h3 := Submodule.spanFinrank_span_le_ncard_of_finite (R := R) ((Set.finite_range z).sdiff (s := Set.range z) (t := {0}))
   rw [h2, h1] at h3
   have h4 : (Set.range z \ {0}).ncard = (Set.range z).ncard - 1 :=
-    Set.ncard_diff_singleton_of_mem ⟨j, h0⟩
+    Set.ncard_sdiff_singleton_of_mem ⟨j, h0⟩
   have h5 : (Set.range z).ncard ≤ m := by
     rw [← Set.image_univ]
     refine (Set.ncard_image_le).trans ?_
@@ -390,10 +390,10 @@ theorem coe_prod_zpow_of_nonneg {r : ℕ} (e : Fin r → Kˣ) (b : Fin r → ℤ
 
 theorem coe_prod_zpow_single {r : ℕ} (e : Fin r → Kˣ) (i : Fin r) :
     ((∏ l, e l ^ (Pi.single i (1 : ℤ) : Fin r → ℤ) l : Kˣ) : K) = e i := by
-  rw [coe_prod_zpow_of_nonneg e _ (fun l => by by_cases h : l = i <;> simp [Pi.single_apply, h])]
+  rw [coe_prod_zpow_of_nonneg e _ (fun l => by by_cases h : l = i <;> simp [h])]
   rw [Finset.prod_eq_single i]
   · simp
-  · intro l _ hl; simp [Pi.single_apply, hl]
+  · intro l _ hl; simp [hl]
   · simp
 
 theorem isStrictNormalCrossingsFFinite_of_isRegularLocalRing (p : ℕ) [Fact p.Prime] [CharP k p] [Desingularization.LogResolution.FrobeniusFinite k] (hReg : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PDegreeFractionRingRegularLocal.{u} p)
@@ -401,7 +401,7 @@ theorem isStrictNormalCrossingsFFinite_of_isRegularLocalRing (p : ℕ) [Fact p.P
     [IsRegularLocalRing R] {m : ℕ} (z : Fin m → R) (S : Finset (Fin m))
     (hz : Ideal.span (Set.range z) = maximalIdeal R) (hd : ringKrullDim R = m)
     (hrad : Desingularization.LogRegularModels.radical R (π R) = Desingularization.LogRegularModels.radical R {((∏ i ∈ S, z i : R) : K)}) : IsStrictNormalCrossingsFFinite π R := by
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   obtain ⟨d, Wl, hW, hcnt⟩ := exists_pBasis_lifts_hasPDegree_add p hReg hFF R hR
   have hpK : ringExpChar K = p := ringExpChar.eq K p
   have hne : ∀ j, (z j : K) ≠ 0 := fun j h => ne_zero_of_span_eq_maximalIdeal_of_ringKrullDim_eq R z hz hd j (Subtype.ext h)
@@ -431,7 +431,7 @@ theorem isStrictNormalCrossingsFFinite_of_isRegularLocalRing (p : ℕ) [Fact p.P
       rintro _ ⟨_, ⟨j, rfl⟩, rfl⟩
       by_cases hj : j ∈ S
       · refine Submodule.subset_span (Or.inl ⟨Pi.single (S.equivFin ⟨j, hj⟩) 1, fun l => ?_, ?_, ?_⟩)
-        · by_cases h : l = S.equivFin ⟨j, hj⟩ <;> simp [Pi.single_apply, h]
+        · by_cases h : l = S.equivFin ⟨j, hj⟩ <;> simp [h]
         · intro h
           have := congrFun h (S.equivFin ⟨j, hj⟩)
           simp at this
@@ -443,14 +443,14 @@ theorem isStrictNormalCrossingsFFinite_of_isRegularLocalRing (p : ℕ) [Fact p.P
     · rw [Submodule.span_le]
       rintro f (⟨a, ha, ha0, rfl⟩ | ⟨i, rfl⟩)
       · obtain ⟨i, hi⟩ : ∃ i, a i ≠ 0 := by
-          by_contra h; push_neg at h; exact ha0 (funext h)
+          by_contra h; push Not at h; exact ha0 (funext h)
         have hpos : 0 < a i := lt_of_le_of_ne (ha i) (Ne.symm hi)
         set b : Fin S.card → ℤ := a - Pi.single i 1 with hb
         have hb0 : ∀ l, 0 ≤ b l := by
           intro l
           by_cases h : l = i
           · subst h; simp [hb]; omega
-          · simp [hb, Pi.single_apply, h]; exact ha l
+          · simp [hb, h]; exact ha l
         have hsplit : (∏ l, e l ^ a l : Kˣ) = (∏ l, e l ^ b l) * ∏ l, e l ^ (Pi.single i (1 : ℤ) : Fin S.card → ℤ) l := by
           rw [← Finset.prod_mul_distrib]
           refine Finset.prod_congr rfl fun l _ => ?_
@@ -506,7 +506,7 @@ theorem regularPointIsGood_of_pDegreeFractionRingRegularLocal (k : Type u) [Fiel
 theorem regularImpliesSnc_of_pDegreeFractionRingRegularLocal (k : Type u) [Field k] [Desingularization.LogResolution.FrobeniusFinite k] (p : ℕ) [Fact p.Prime] [CharP k p]
     (hReg : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PDegreeFractionRingRegularLocal.{u} p) (hFF : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasUniquePDegreeOfFrobeniusFinite.{u} p) : RegularImpliesSnc.{u} k := by
   intro K _ _ π R _ hR h
-  haveI := h.1
+  have := h.1
   obtain ⟨m, z, S, hz, hd, hrad⟩ := h.2
   exact isStrictNormalCrossingsFFinite_of_isRegularLocalRing p hReg hFF π R hR z S hz hd hrad
 

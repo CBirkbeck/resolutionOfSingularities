@@ -14,6 +14,7 @@ def adjoinUnitInverses : Subalgebra k K' :=
 
 variable {i C chart R1}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_eq_div_of_mem_adjoinUnitInverses (hAC : chart.map i ≤ C) {y : K'} (hy : y ∈ adjoinUnitInverses i C chart R1) :
     ∃ c ∈ C, ∃ s ∈ chart, Desingularization.LogRegularModels.IsUnitIn R1 s ∧ y = c / i s := by
   unfold adjoinUnitInverses at hy
@@ -37,11 +38,13 @@ theorem exists_eq_div_of_mem_adjoinUnitInverses (hAC : chart.map i ≤ C) {y : K
     refine ⟨c1 * c2, C.mul_mem hc1 hc2, s1 * s2, chart.mul_mem hs1 hs2, isUnitIn_mul hU1 hU2, ?_⟩
     rw [map_mul]; field_simp
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_map_of_adjoinUnitInverses_le (hAC : chart.map i ≤ C) {Q : Subalgebra k K'} (hQ : adjoinUnitInverses i C chart R1 ≤ Q) {s : K} (hs : s ∈ chart)
     (hU : Desingularization.LogRegularModels.IsUnitIn R1 s) : Desingularization.LogRegularModels.IsUnitIn Q (i s) := by
   refine ⟨hQ (Algebra.subset_adjoin (Or.inl (hAC ⟨s, hs, rfl⟩))), by simpa using hU.2.1, ?_⟩
   exact hQ (Algebra.subset_adjoin (Or.inr ⟨s, hs, hU, rfl⟩))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_spec_and_map_le_of_mem_spec_adjoinUnitInverses (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hR1 : R1 ∈ Desingularization.LogRegularModels.spec chart) (hAC : chart.map i ≤ C) {Q : Subalgebra k K'}
     (hQ : Q ∈ Desingularization.LogRegularModels.spec (adjoinUnitInverses i C chart R1)) : Q ∈ Desingularization.LogRegularModels.spec C ∧ R1.map i ≤ Q := by
   obtain ⟨hQl, hCQ, hfrac⟩ := hB.spec_iff.1 hQ
@@ -67,6 +70,7 @@ theorem mem_spec_and_map_le_of_mem_spec_adjoinUnitInverses (hB : BirationalAlgeb
     exact hCQ (Subalgebra.mul_mem _ (Algebra.subset_adjoin (Or.inl (hAC ⟨a, ha, rfl⟩)))
       (Algebra.subset_adjoin (Or.inr ⟨b, hb, hbU, rfl⟩)))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_mul_mem_spanIn_of_mem_spanIn_adjoinUnitInverses (hAC : chart.map i ≤ C) {S : Set K'} {x : K'} (hx : x ∈ Desingularization.LogRegularModels.spanIn (adjoinUnitInverses i C chart R1) S) :
     ∃ s ∈ chart, Desingularization.LogRegularModels.IsUnitIn R1 s ∧ i s * x ∈ Desingularization.LogRegularModels.spanIn C S := by
   unfold Desingularization.LogRegularModels.spanIn at hx
@@ -96,6 +100,7 @@ theorem exists_mul_mem_spanIn_of_mem_spanIn_adjoinUnitInverses (hAC : chart.map 
     unfold Desingularization.LogRegularModels.spanIn at *
     exact smul_mem _ _ h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_unit_mul_mem_spanIn_of_forall_mem_spanIn (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hR1 : R1 ∈ Desingularization.LogRegularModels.spec chart) (hAC : chart.map i ≤ C) {S : Set K'} {x : K'}
     (hx : ∀ Q ∈ Desingularization.LogRegularModels.spec C, R1.map i ≤ Q → x ∈ Desingularization.LogRegularModels.spanIn Q S) : ∃ s ∈ chart, Desingularization.LogRegularModels.IsUnitIn R1 s ∧ i s * x ∈ Desingularization.LogRegularModels.spanIn C S := by
   apply exists_mul_mem_spanIn_of_mem_spanIn_adjoinUnitInverses hAC

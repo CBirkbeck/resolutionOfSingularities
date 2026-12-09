@@ -26,6 +26,7 @@ theorem normAt_comp_logLift {S' : Type u} [CommRing S'] {C : StrictLogChart p n 
   refine untiltNorm_congr V ?_ _
   rw [RingHom.comp_apply, L.map_equation_eq_unit_mul, map_mul, span_singleton_isUnit_mul (L.v_unit.map j)]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem liesOver_comp_logLift {S' : Type u} [CommRing S'] {C : StrictLogChart p n S} {C' : StrictLogChart p n S'} (L : LogLift p C C')
     {j' : S' →+* WittVector p O}
     {j : S →+* WittVector p O} (h : LiesOver C C' L.Φ j' j) : LiesOver C C (RingHom.id S) (j'.comp L.Φ) j :=
@@ -100,7 +101,9 @@ end
 
 variable {b : Bool} {Co Cs : StrictLogChart p n S}
 
+omit [Fact (Nat.Prime p)] in
 theorem IsTiltRelated.monomial_eq (h : IsTiltRelated b Co Cs) : Co.monomial = Cs.monomial := by cases b <;> (obtain rfl : _ = _ := h; rfl)
+omit [Fact (Nat.Prime p)] in
 theorem IsTiltRelated.symm (h : IsTiltRelated b Co Cs) : IsTiltRelated (!b) Cs Co := by cases b <;> exact h
 theorem AreCorrespondingPoints.symm {jo js : S →+* WittVector p O} (h : AreCorrespondingPoints V b Co Cs jo js) : AreCorrespondingPoints V (!b) Cs Co js jo := by
   cases b <;> exact ⟨h.2.1, h.1, h.2.2⟩

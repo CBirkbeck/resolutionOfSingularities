@@ -55,6 +55,7 @@ end KernelLocalization
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem kerLeKerReductionOfBoundary (Λ : Type u) [CommRing Λ] : KerLeKerReductionOfBoundary p Λ := by
   intro kb _ red m t K _ _ π U c ek ht
   have hzero : ∀ s : c.S, s ∈ Ideal.span {(p : c.S), ∏ i, c.C.coord i ^ c.C.α i} →

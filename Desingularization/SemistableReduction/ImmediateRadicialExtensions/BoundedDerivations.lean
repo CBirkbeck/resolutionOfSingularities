@@ -99,6 +99,6 @@ theorem derivation_eq_zero_of_dense (w : Valuation Ω ℝ≥0) (hDE : ImmediateE
         _ < (C + 1) * (w (D ⟨a, hLM a.2⟩) / (C + 1)) := mul_lt_mul_of_pos_left hwf hC1
         _ = w (D ⟨a, hLM a.2⟩) := by field_simp
     exact lt_irrefl _ hlt
-  exact hDE'.2.1 D 0 (fun a => by rw [hL0 a, Derivation.zero_apply])
+  exact hDE'.2.1 D 0 (fun a => by rw [hL0 a, zero_apply])
 
 end Desingularization.SemistableReduction.AlgClosedValuedFields.CoefficientFields

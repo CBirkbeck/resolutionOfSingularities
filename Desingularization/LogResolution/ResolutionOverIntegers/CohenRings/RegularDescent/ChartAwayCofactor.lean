@@ -77,7 +77,7 @@ theorem exists_chartOfAffine_logLift_refine_away {p : ℕ} [hp : Fact p.Prime] (
         · exact hũ2 i
         · exact isUnit_one
       hx := fun i hi => by
-        simp only [hi, if_true]
+        simp only [hi, ite_true]
         exact hΦ2t i hi
       v := refinementMap C1 h2 v1
       v_unit := hv2

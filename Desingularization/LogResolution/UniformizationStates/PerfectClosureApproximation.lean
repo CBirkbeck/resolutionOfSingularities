@@ -31,14 +31,14 @@ def perfectClosure (M : IntermediateField k P) (p : ℕ) [Fact p.Prime] [CharP P
     refine ⟨e + f, ?_⟩
     rw [mul_pow]
     exact M.mul_mem (pow_char_pow_add_mem M he f) (by rw [Nat.add_comm]; exact pow_char_pow_add_mem M hf e)
-  one_mem' := ⟨0, by simpa using M.one_mem⟩
+  one_mem' := ⟨0, by simp⟩
   add_mem' := by
     rintro x y ⟨e, he⟩ ⟨f, hf⟩
     refine ⟨e + f, ?_⟩
     rw [add_pow_char_pow]
     exact M.add_mem (pow_char_pow_add_mem M he f) (by rw [Nat.add_comm]; exact pow_char_pow_add_mem M hf e)
-  zero_mem' := ⟨0, by simpa using M.zero_mem⟩
-  algebraMap_mem' r := ⟨0, by simpa using M.algebraMap_mem r⟩
+  zero_mem' := ⟨0, by simp⟩
+  algebraMap_mem' r := ⟨0, by simp⟩
   inv_mem' := by
     rintro x ⟨e, he⟩
     exact ⟨e, by rw [inv_pow]; exact M.inv_mem he⟩
@@ -51,8 +51,8 @@ theorem almostInvariantNearPerfectClosure_of_powerApproximationOfStableDiscs {k 
       Henselization.IsTrivialOn k Ω w → LocalMonomialization.PowerApproximationOfStableDiscs k Ω w p)
     (hU : IsometricEmbeddingExtends.{u}) : AlmostInvariantNearPerfectClosure k p := by
   intro P _ _ _ hBig M τ r r' hrr hyp
-  haveI := hBig.ac
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have := hBig.ac
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   let w := NormedField.valuation (K := P)
   have hw : Henselization.IsTrivialOn k P w := fun c hc =>
     NNReal.eq (by rw [valuation_eq_norm, NNReal.coe_one]; exact hBig.triv c hc)
@@ -88,7 +88,7 @@ theorem almostInvariantNearPerfectClosure_of_powerApproximationOfStableDiscs {k 
     have h4 := pow_le_pow_left₀ zero_le h3 (p ^ j)
     rw [h2] at h4
     exact absurd h1 (not_lt.2 h4)
-  · push_neg at key
+  · push Not at key
     obtain ⟨c', hc', hdc'⟩ := key
     obtain ⟨h, hh, hhc⟩ := exists_isIsometryFixing_apply_eq_of_minpoly hU hBig E hG c c' hcI hc'
     have h1 := hyp h ⟨hh.1, fun x hx => hh.2 x (hME hx)⟩

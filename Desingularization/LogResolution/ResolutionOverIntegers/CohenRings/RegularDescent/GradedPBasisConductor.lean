@@ -15,6 +15,7 @@ variable (p : ℕ) [hp : Fact p.Prime] {C : Type*} [CommRing C] [CharP C p] {D :
 
 def monomialWeight (a : Fin D → Fin p) : Fin j → ℤ := ∑ i, (a i : ℕ) • w i
 
+omit [CharP C p] hp in
 theorem monomial_mem_monomialWeight (ht : ∀ i, t i ∈ 𝒞 (w i)) (a : Fin D → Fin p) : NilpotentLifting.monomial t a ∈ 𝒞 (monomialWeight p w a) := by
   unfold NilpotentLifting.monomial monomialWeight
   exact SetLike.prod_pow_mem_graded 𝒞 w t (fun i => (a i : ℕ)) (fun i _ => ht i)
@@ -67,7 +68,7 @@ theorem decompose_pow_nsmul_eq_pow (x : C) (l : Fin j → ℤ) :
     rw [GradedRing.proj_apply, coe_decompose_of_mem_eq_ite 𝒞 (SetLike.pow_mem_graded p (SetLike.coe_mem _))]
     by_cases h : l' = l
     · simp [h]
-    · rw [if_neg (fun h' => h (eq_of_nsmul_eq_nsmul p h')), if_neg h]
+    · rw [ite_eq_right (fun h' => h (eq_of_nsmul_eq_nsmul p h')), ite_eq_right h]
   rw [Finset.sum_congr rfl h2, Finset.sum_ite_eq']
   split_ifs with h
   · rfl
@@ -105,9 +106,9 @@ theorem annihilator_pBasisKernel_isHomogeneous (ht : ∀ i, t i ∈ 𝒞 (w i)) 
   have h2 : twistedComponent p 𝒞 w c m a = (decompose 𝒞 (c a) l'' : C) := by
     unfold twistedComponent
     rw [Finset.sum_eq_single l'']
-    · rw [if_pos rfl]
+    · rw [ite_eq_left rfl]
     · intro l' _ hne
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h'
       exact hne (eq_of_nsmul_eq_nsmul p (add_right_cancel h'))
     · intro hn; exact absurd hl'' hn

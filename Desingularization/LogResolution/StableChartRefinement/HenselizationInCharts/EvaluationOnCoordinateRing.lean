@@ -44,7 +44,7 @@ theorem truncPolynomialAt_coeff (A : PowerSeriesFlow L) {N : ℕ} (z' : L) (j : 
   rw [Finset.sum_eq_single e]
   · simp
   · intro b _ hb
-    rw [if_neg]
+    rw [ite_eq_right]
     exact fun h => hb (Finsupp.single_injective j h)
   · intro h
     exact absurd (Finset.mem_range.mpr he) h
@@ -65,7 +65,7 @@ theorem coeff_mul_pow_le_nnnorm_evalSeries (A : PowerSeriesFlow L) {N : ℕ} {a 
     {t M r : ℝ≥0} (hr : r < 1) (hb : ‖(z' : Ω) * a j‖₊ ≤ t * r) {f : L} (hf : CoeffBounded A t M f) (e : ℕ) :
     ‖A.coeff e f‖₊ * ‖(z' : Ω)‖₊ ^ e ≤ ‖evalSeries A ((z' : Ω) * a j) f‖₊ := by
   have hs := hasSum_evalSeries A hf hb hr
-  have ht := (continuous_nnnorm.tendsto _).comp hs.tendsto_sum_nat
+  have ht := (continuous_nnNorm.tendsto _).comp hs.tendsto_sum_nat
   refine ge_of_tendsto ht ?_
   filter_upwards [Filter.eventually_gt_atTop e] with E hE
   have h := hG.2 (truncPolynomialAt A z' j f E) (Finsupp.single j e)
@@ -86,34 +86,38 @@ variable (A : PowerSeriesFlow L) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussPoint
   (hz : ‖(z' : Ω)‖₊ ≤ A.radius)
 
 include hG in
+omit [CompleteSpace Ω] in
 theorem nnnorm_mul_coord_eq : ‖(z' : Ω) * a j‖₊ = ‖(z' : Ω)‖₊ := by
   have : ‖a j‖₊ = 1 := hG.1 j
-  rw [nnnorm_mul, this, mul_one]
+  rw [nnNorm_mul, this, mul_one]
 
 include hz in
+omit [CompleteSpace Ω] in
 theorem nnnorm_param_lt_one : ‖(z' : Ω)‖₊ < 1 := hz.trans_lt ((radius_le_radiusCap A).trans_lt A.cap_lt)
 
-include hG hz in
+include hG in
+omit [CompleteSpace Ω] A in
 theorem nnnorm_mul_coord_le_one_mul : ‖(z' : Ω) * a j‖₊ ≤ 1 * ‖(z' : Ω)‖₊ := by rw [nnnorm_mul_coord_eq hG, one_mul]
 
 include hG hz in
 theorem evalSeries_mul_of_mem_axisRing {f g : L} (hf : (f : Ω) ∈ A.Sg) (hg : (g : Ω) ∈ A.Sg) :
     evalSeries A ((z' : Ω) * a j) (f * g) = evalSeries A ((z' : Ω) * a j) f * evalSeries A ((z' : Ω) * a j) g :=
-  evalSeries_mul A (coeffBounded_of_mem_axisRing A hf) (coeffBounded_of_mem_axisRing A hg) (nnnorm_mul_coord_le_one_mul A hG z' j hz) (nnnorm_param_lt_one A z' hz)
+  evalSeries_mul A (coeffBounded_of_mem_axisRing A hf) (coeffBounded_of_mem_axisRing A hg) (nnnorm_mul_coord_le_one_mul hG z' j) (nnnorm_param_lt_one A z' hz)
 
 include hG hz in
 theorem evalSeries_add_of_mem_axisRing {f g : L} (hf : (f : Ω) ∈ A.Sg) (hg : (g : Ω) ∈ A.Sg) :
     evalSeries A ((z' : Ω) * a j) (f + g) = evalSeries A ((z' : Ω) * a j) f + evalSeries A ((z' : Ω) * a j) g :=
-  evalSeries_add A (coeffBounded_of_mem_axisRing A hf) (coeffBounded_of_mem_axisRing A hg) (nnnorm_mul_coord_le_one_mul A hG z' j hz) (nnnorm_param_lt_one A z' hz)
+  evalSeries_add A (coeffBounded_of_mem_axisRing A hf) (coeffBounded_of_mem_axisRing A hg) (nnnorm_mul_coord_le_one_mul hG z' j) (nnnorm_param_lt_one A z' hz)
 
 include hG hz in
 theorem nnnorm_evalSeries_of_mem_axisRing {f : L} (hf : (f : Ω) ∈ A.Sg) : ‖evalSeries A ((z' : Ω) * a j) f‖₊ = ‖(f : Ω)‖₊ := by
   refine le_antisymm ?_ ?_
-  · refine nnnorm_le_of_hasSum_of_le (hasSum_evalSeries A (coeffBounded_of_mem_axisRing A hf) (nnnorm_mul_coord_le_one_mul A hG z' j hz) (nnnorm_param_lt_one A z' hz)) _ fun e => ?_
-    rw [nnnorm_mul, nnnorm_pow, nnnorm_mul_coord_eq hG]
+  · refine nnnorm_le_of_hasSum_of_le (hasSum_evalSeries A (coeffBounded_of_mem_axisRing A hf) (nnnorm_mul_coord_le_one_mul hG z' j) (nnnorm_param_lt_one A z' hz)) _ fun e => ?_
+    rw [nnNorm_mul, nnNorm_pow, nnnorm_mul_coord_eq hG]
     exact isNormNonincreasingOnDisc_mono A (isNormNonincreasingOnDisc_radius A) hz f e
-  · simpa [coeff_zero_apply] using coeff_mul_pow_le_nnnorm_evalSeries A hG z' j (nnnorm_param_lt_one A z' hz) (nnnorm_mul_coord_le_one_mul A hG z' j hz) (coeffBounded_of_mem_axisRing A hf) 0
+  · simpa [coeff_zero_apply] using coeff_mul_pow_le_nnnorm_evalSeries A hG z' j (nnnorm_param_lt_one A z' hz) (nnnorm_mul_coord_le_one_mul hG z' j) (coeffBounded_of_mem_axisRing A hf) 0
 
+omit [CompleteSpace Ω] in
 theorem exists_num_den_mem_axisRing (f : L) : ∃ n d : L, (n : Ω) ∈ A.Sg ∧ (d : Ω) ∈ A.Sg ∧ (d : Ω) ≠ 0 ∧ f * d = n := by
   obtain ⟨κg, B, hB, hS⟩ := A.Sg_aff
   have hBS : ∀ x ∈ B, x ∈ A.Sg := fun x hx => by

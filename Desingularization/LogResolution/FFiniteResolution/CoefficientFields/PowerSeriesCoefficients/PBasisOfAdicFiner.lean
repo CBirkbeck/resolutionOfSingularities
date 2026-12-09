@@ -66,9 +66,11 @@ end
 section
 variable (p : ℕ) [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {n : ℕ} (R : Subring Ω) (t : Fin n → Ω)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem pMonomial_mem (htR : ∀ i, t i ∈ R) (I : Fin n → Fin p) : PBasisAndFrobeniusFiniteness.pMonomial p t I ∈ R :=
   Subring.prod_mem _ fun i _ => Subring.pow_mem _ (htR i) _
 
+omit [CharP Ω p] in
 theorem valuation_sum_pMonomial_mul_pow_le (w : Valuation Ω ℝ≥0) (ht : ∀ i, w (t i) ≤ 1) (d : (Fin n → Fin p) → Ω) (b : ℝ≥0)
     (hb1 : b ≤ 1) (hd : ∀ I, w (d I) ≤ b) : w (∑ I, PBasisAndFrobeniusFiniteness.pMonomial p t I * d I ^ p) ≤ b := by
   refine w.map_sum_le fun I _ => ?_

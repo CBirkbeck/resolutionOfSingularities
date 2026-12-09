@@ -53,11 +53,11 @@ theorem exists_eq_toField_div (f : K) : ∃ n d : C.R, (d : Ω) ≠ 0 ∧ f = to
   exact ⟨⟨g, hg⟩, ⟨h, hh⟩, h0, Subtype.ext (by simpa [toField] using e)⟩
 
 theorem exists_restrictToCenterRing_eq (Q : C.R →ₐ[k] Ω) (hQ : ∀ f : C.R, (f : Ω) ≠ 0 → Q f ≠ 0) : ∃ Q' : K →ₐ[k] Ω, restrictToCenterRing C Q' = Q := by
-  letI : Algebra C.R K := (Subalgebra.inclusion (centerRing_le_toSubalgebra C)).toRingHom.toAlgebra
+  let : Algebra C.R K := (Subalgebra.inclusion (centerRing_le_toSubalgebra C)).toRingHom.toAlgebra
   have ha : ∀ f : C.R, algebraMap C.R K f = toField C f := fun _ => rfl
-  haveI : IsScalarTower k C.R K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : FaithfulSMul C.R K := (faithfulSMul_iff_algebraMap_injective _ _).2 (Subalgebra.inclusion_injective (centerRing_le_toSubalgebra C))
-  haveI : IsFractionRing C.R K := IsFractionRing.of_field _ _ fun z => by
+  have : IsScalarTower k C.R K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : FaithfulSMul C.R K := (faithfulSMul_iff_algebraMap_injective _ _).2 (Subalgebra.inclusion_injective (centerRing_le_toSubalgebra C))
+  have : IsFractionRing C.R K := IsFractionRing.of_field _ _ fun z => by
     obtain ⟨n, d, -, e⟩ := exists_eq_toField_div C z; exact ⟨n, d, e⟩
   have hi : Function.Injective Q := (injective_iff_map_eq_zero Q).2 fun f h => by
     by_contra h0; exact hQ f (fun e => h0 (Subtype.ext e)) h
@@ -71,7 +71,7 @@ theorem eq_of_restrictToCenterRing_eq {Q Q' : K →ₐ[k] Ω} (h : restrictToCen
 theorem norm_restrictToCenterRing_apply {P : K →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) (f : C.R) : ‖restrictToCenterRing C P f‖ = ‖(f : Ω)‖ :=
   congrArg NNReal.toReal (hP (toField C f))
 
-theorem isCentred_of_norm_eq {P : C.R →ₐ[k] Ω} (hP : ∀ f : C.R, ‖P f‖ = ‖(f : Ω)‖) : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsCentred (normValuation Ω) C P := fun f =>
+theorem isCentred_of_norm_eq {P : C.R →ₐ[k] Ω} (hP : ∀ f : C.R, ‖P f‖ = ‖(f : Ω)‖) : Desingularization.LogResolution.LocalUniformizationCharts.IsCentred' (normValuation Ω) C P := fun f =>
   ⟨normValuation_le_iff.2 ((hP f).trans_le (normValuation_le_iff.1 (C.valuation_le_one f.2))), fun h => normValuation_lt_iff.2 ((hP f).trans_lt (normValuation_lt_iff.1 h))⟩
 
 theorem sameGraded_of_norm_sub_lt {P Q : K →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P)
@@ -122,7 +122,7 @@ theorem norm_toField_sub_lt_of_isCenterRingShift {Q : K →ₐ[k] Ω} {b : Ω} {
   have hfK : fK ≠ 0 := fun e => hf (congrArg Subtype.val e)
   let q : Polynomial K := ∑ e ∈ Finset.range (m + 1), monomial e (toField C (F.coeff e) / fK)
   have hqc : q.coeff m = toField C (F.coeff m) / fK := by
-    simp only [q, finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range, Nat.lt_succ_self, if_pos]
+    simp only [q, finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range, Nat.lt_succ_self, ite_eq_left]
   have hqn : ‖((q.coeff m : K) : Ω)‖ * r ^ m = 1 := by
     rw [hqc]; push_cast; rw [norm_div, div_mul_eq_mul_div]; exact (div_eq_one_iff_eq hf0.ne').2 hmeq
   have hqd : q.natDegree = m := natDegree_eq_of_le_of_coeff_ne_zero
@@ -134,14 +134,14 @@ theorem norm_toField_sub_lt_of_isCenterRingShift {Q : K →ₐ[k] Ω} {b : Ω} {
       refine Finset.sum_congr rfl fun e _ => ?_
       simp [fK, toField, div_mul_eq_mul_div]
     rw [this, ← sub_div, norm_div, div_lt_one hf0]; exact happ
-  obtain ⟨n, hn, α, hα⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.monomialValuesSpan_monomialCoords_of_algebraMap_mem_bot hk C f (C.mem_of_mem_centerRing f.2) hf
+  obtain ⟨n, hn, α, hα⟩ := Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.monomialValuesSpan_monomialCoords_of_algebraMap_mem_bot hk C f (C.mem_of_mem_centerRing f.2) hf
   have hx0 : laurentMonomial C.x α ≠ 0 := laurentMonomial_ne_zero C.monomialCoords_ne_zero α
-  let μ : K := ∏ i, toField C (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C (Sum.inl i)) ^ α i
+  let μ : K := ∏ i, toField C (Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C (Sum.inl i)) ^ α i
   have hμ : (μ : Ω) = laurentMonomial C.x α := by
     show K.val μ = _
     simp only [μ, map_prod, map_zpow₀]; rfl
   have hQμ : Q μ = μ := by
-    have : ∀ i, Q (toField C (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C (Sum.inl i))) = toField C (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C (Sum.inl i)) := fun i => by
+    have : ∀ i, Q (toField C (Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C (Sum.inl i))) = toField C (Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C (Sum.inl i)) := fun i => by
       have := h.2 (Sum.inl i); simpa [restrictToCenterRing_apply] using this
     rw [hμ]; simp only [μ, map_prod, map_zpow₀, this]; rfl
   let φ : K := fK ^ n / μ

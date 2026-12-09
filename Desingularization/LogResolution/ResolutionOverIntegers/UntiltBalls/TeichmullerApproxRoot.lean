@@ -64,6 +64,7 @@ theorem exists_teichmuller_approx_pow_sub_eq (V : Desingularization.LogResolutio
     rw [← hφM, ← hm0, map_mul, map_natCast, mul_comm]
   rw [key]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem teichmuller_eq_mul_and_natCast_eq_mul_mod_span (ξ : WittVector p O) (a : O) (w : WittVector p O) (hw : IsUnit w)
     (hξ : ξ = WittVector.teichmuller p a + (p : WittVector p O) * w) :
     Ideal.Quotient.mk (Ideal.span {ξ}) (WittVector.teichmuller p a) =
@@ -83,6 +84,7 @@ theorem teichmuller_eq_mul_and_natCast_eq_mul_mod_span (ξ : WittVector p O) (a 
   · linear_combination (φ (↑hw.unit⁻¹ : WittVector p O)) * h0 -
       (p : WittVector p O ⧸ Ideal.span {ξ}) * hu
 
+omit [CharP O p] [PerfectRing O p] in
 theorem exists_newton_step_lift_mod_span (ξ : WittVector p O) (a τ : O) (w : WittVector p O) (hw : IsUnit w)
     (hξ : ξ = WittVector.teichmuller p a + (p : WittVector p O) * w)
     (y yi : WittVector p O ⧸ Ideal.span {ξ}) (hy : y * yi = 1) (X : WittVector p O)

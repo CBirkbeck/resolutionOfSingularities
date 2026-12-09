@@ -82,7 +82,7 @@ theorem exists_common_isometric_extension (hA : Desingularization.Nonarchimedean
       (∀ x, ‖fb x‖ = ‖x‖) ∧ (∀ c, fa (Ea.i c) = E₁.i c) ∧ (∀ c, fb (Eb.i c) = E₁.i c) := by
   obtain ⟨S, _, _, _, _, f₁, f₂, hf₁, hf₂, hcomp⟩ :=
     hA P Ea.Q Eb.Q (Ea.i : P →+* Ea.Q) (Eb.i : P →+* Eb.Q) (fun x => ⟨Ea.iso x, Eb.iso x⟩)
-  letI : Algebra k S := (f₁.comp (algebraMap k Ea.Q)).toAlgebra
+  let : Algebra k S := (f₁.comp (algebraMap k Ea.Q)).toAlgebra
   have hc : ∀ x, f₂ (Eb.i x) = f₁ (Ea.i x) := fun x =>
     (congrArg (fun F : P →+* S => F x) hcomp).symm
   let fa : Ea.Q →ₐ[k] S := { f₁ with commutes' := fun c => rfl }

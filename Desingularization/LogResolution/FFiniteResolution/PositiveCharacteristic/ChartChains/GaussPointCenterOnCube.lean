@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsCenterOfGaussPointOnCube_of_gaussPointsOfCubes (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFL : BallAppending.FamilyProperties k) (hC : BallAppending.OrderCalculus k) (hGE : GaussExtensionProperties k) (hGC : GaussPointsOfCubes k)
     (hUM : UnitRadiusInvariantUnderUnitBall k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) (hRS : RegularChartLogCoord k) : ExistsCenterOfGaussPointOnCube k := by
   intro A₀ Ac ι _ ic μ η Ξ J₀ Q hin hns X A₁ i₁ v η₁ κ hcube hg hκ1 hκ2

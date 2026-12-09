@@ -13,12 +13,14 @@ noncomputable def finsuppOfFin {p : ℕ} (I : Fin j → Fin p) : Fin j →₀ �
 
 lemma finsuppOfFin_apply {p : ℕ} (I : Fin j → Fin p) (m : Fin j) : finsuppOfFin I m = I m := rfl
 
+omit [IsUltrametricDist H] in
 lemma norm_prod_pow_eq_pow_degree (hx : ∀ m, ‖x m‖ = l) (K : Fin j →₀ ℕ) :
     ‖K.prod fun m e => x m ^ e‖ = l ^ K.degree := by
   rw [Finsupp.prod, norm_prod, Finsupp.degree]
   simp_rw [norm_pow, hx]
   exact Finset.prod_pow_eq_pow_sum _ _ _
 
+omit [IsUltrametricDist H] in
 lemma aeval_eq_sum_support (P : MvPolynomial (Fin j) Om) :
     aeval x P = ∑ K ∈ P.support, ((P.coeff K : Om) : H) * K.prod fun m e => x m ^ e := by
   rw [aeval_def, eval₂_eq]; rfl
@@ -27,11 +29,12 @@ lemma exists_norm_aeval_le_norm_coeff_mul_pow (hx : ∀ m, ‖x m‖ = l) (P : M
     ∃ K ∈ P.support, ‖aeval x P‖ ≤ ‖((P.coeff K : Om) : H)‖ * l ^ K.degree := by
   rw [aeval_eq_sum_support]
   have hne : P.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty, Ne, MvPolynomial.support_eq_empty]; exact hP
+    rw [← Finset.ne_empty_iff_nonempty, Ne, MvPolynomial.support_eq_empty]; exact hP
   obtain ⟨K, hK, h⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty hne
     (fun K => ((P.coeff K : Om) : H) * K.prod fun m e => x m ^ e)
   exact ⟨K, hK, by rw [norm_mul, norm_prod_pow_eq_pow_degree hx] at h; exact h⟩
 
+omit [IsUltrametricDist H] in
 lemma norm_coeff_mul_pow_le_norm_aeval (hg : IsGaussPoint Om l x) (P : MvPolynomial (Fin j) Om) (I : Fin j →₀ ℕ) :
     ‖((P.coeff I : Om) : H)‖ * l ^ I.degree ≤ ‖aeval x P‖ := by
   have h := hg.2 (P.map Om.subtype) (fun I => by rw [coeff_map]; exact (P.coeff I).2) I
@@ -39,6 +42,7 @@ lemma norm_coeff_mul_pow_le_norm_aeval (hg : IsGaussPoint Om l x) (P : MvPolynom
 
 variable {p : ℕ} [Fact p.Prime] [CharP Om p]
 
+omit [IsUltrametricDist H] in
 lemma dvd_of_coeff_pow_ne_zero (G : MvPolynomial (Fin j) Om) {K : Fin j →₀ ℕ} (h : (G ^ p).coeff K ≠ 0)
     (m : Fin j) : p ∣ K m := by
   classical
@@ -49,6 +53,7 @@ lemma dvd_of_coeff_pow_ne_zero (G : MvPolynomial (Fin j) Om) {K : Fin j →₀ �
   · rw [← h']; simp
   · exact absurd rfl hd
 
+omit [IsUltrametricDist H] in
 lemma mod_eq_of_coeff_monomial_mul_pow_ne_zero (I : Fin j → Fin p) (c : Om) (G : MvPolynomial (Fin j) Om) {K : Fin j →₀ ℕ}
     (h : (monomial (finsuppOfFin I) c * G ^ p).coeff K ≠ 0) (m : Fin j) : K m % p = I m := by
   classical
@@ -153,7 +158,7 @@ lemma exists_eq_sum_monomial_mul_pow (hperf : ∀ c : Om, ∃ d : Om, d ^ p = c)
       rw [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, finsuppOfFin_apply]
       show K m % p + p * (K m / p) = K m
       exact Nat.mod_add_div (K m) p
-    rw [Pi.single_eq_same, monomial_pow, monomial_mul, one_mul, hd, hK]
+    rw [Pi.single_eq_same, monomial_pow, monomial_mul_monomial, one_mul, hd, hK]
   | add P Q hP hQ =>
     obtain ⟨G, hG⟩ := hP
     obtain ⟨G', hG'⟩ := hQ

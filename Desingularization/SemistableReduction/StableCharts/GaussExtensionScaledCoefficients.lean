@@ -133,7 +133,7 @@ theorem exists_gaussExtension_chart_scaledCoeffs [Desingularization.PerfectBaseF
     · exact ⟨hT' ▸ mem_adjoinTuple_of_mem _ b (hΨ ψ h).1, (hΨ ψ h).2⟩
     · obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 h
       refine ⟨hbmem i, fun h0 => ?_⟩
-      have := hnb i; rw [h0, nnnorm_zero] at this; exact (hr i).1.ne this
+      have := hnb i; rw [h0, nnNorm_zero] at this; exact (hr i).1.ne this
   obtain ⟨s, u', c', z, C, FF'', hc, hGu, hDen, hSΨ, hSu, -, hFam, hTorS, hAxes⟩ :=
     hInd p hB K₀ (j + (m + 1)) (Fin.append T b) hEssFiniteType hAI' hLocalMonomialization hRankOneFunctionField hFull' N a hN hGa' _ St
       (adjoinTuple (adjoinTuple K₀ (Fin.append T b)) a) le_rfl htrM g hg _ hA' _ hΨ'

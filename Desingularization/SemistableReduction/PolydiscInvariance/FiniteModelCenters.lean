@@ -30,7 +30,7 @@ theorem finite_setOf_mem_spec_hasCenter (hB : SubalgebraSpectrumProperties k) (h
   have hU : ∀ t ∈ T, (Desingularization.LogRegularModels.IsUnitIn R₁ t ↔ Desingularization.LogRegularModels.IsUnitIn R₂ t) := by
     intro t ht
     have e := congrArg (fun s : Set K' => t ∈ s) hf
-    simp only [f, Set.mem_setOf_eq, eq_iff_iff] at e
+    simp only [f, Set.mem_ofPred_eq, eq_iff_iff] at e
     exact ⟨fun h => (e.1 ⟨ht, h⟩).2, fun h => (e.2 ⟨ht, h⟩).2⟩
   have hT : ∀ t ∈ T, (t ∈ w.R ∧ w.v t ≤ 1) ∧ (t ∈ w'.R ∧ w'.v t ≤ 1) := fun t ht =>
     ⟨⟨hcen₁.1 (hAR₁ (hTA ht)), (hcen₁.2 t (hAR₁ (hTA ht))).1⟩,
@@ -75,6 +75,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_eq_mul_prod_zpow_of_isHomogeneous (hCubeGradingDetermined : BallFamilies.CubeGradingDetermined k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K}
     {N : ι → ℕ} (hcube : IsCube A B i v N) {t : B.K} (ht : Desingularization.SemistableReduction.BirationalAlgebra.IsHomogeneous B.F.G t) :
     ∃ (g : A.K) (e : ι → ℤ), t = i g * ∏ a, v a ^ e a := by
@@ -93,6 +94,7 @@ theorem exists_eq_mul_prod_zpow_of_isHomogeneous (hCubeGradingDetermined : BallF
   obtain ⟨f, -, rfl⟩ := h2
   exact ⟨f, e, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem finite_setOf_isModelCenter_radiusBox (hL : Cubes.LocalAlgebraInputs k) (hCubeGradingDetermined : BallFamilies.CubeGradingDetermined k) (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι]
     (v : ι → B.K) (N : ι → ℕ) (hcube : IsCube A B i v N) (η : A.Point) (hη : η ∈ A.F.tube A.space) (ζ : (ι → ℝ) → B.Point)
     (hG : ∀ c ∈ radiusBox η N, IsGaussExtension i v c η (ζ c)) (s : Desingularization.LogRegularModels.IdealSheaf k B.K) (hs : B.F.IsAdmissibleIdeal B.space s) :

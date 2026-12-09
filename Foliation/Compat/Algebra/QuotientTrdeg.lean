@@ -1,8 +1,0 @@
-import Foliation.Compat.Algebra.TrdegAlgebraicIndependence
-import Desingularization.SemistableReduction.LogChartAlgebra.QuotientTrdeg
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

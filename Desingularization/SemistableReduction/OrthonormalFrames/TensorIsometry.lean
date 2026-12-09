@@ -6,8 +6,7 @@ open MvPowerSeries Desingularization.SemistableReduction.AlgClosedValuedFields D
 
 theorem tensorIsometric {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p] :
     TensorIsometric k p := by
-  intro K P _ _ _ _ _ η n n' j m T hfin _ D
-  intro r x y hx hy c hc
+  intro K P _ _ _ _ _ η n n' j m T hfin _ D r x y hx hy c hc
   classical
   set L := η.fieldRange.toSubfield with hL
   set c₁ := Real.sqrt c

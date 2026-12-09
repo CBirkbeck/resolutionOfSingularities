@@ -27,6 +27,7 @@ theorem mem_spec_chartRing_and_one_mem_pullback (h : ComponentSetting p K) (MM :
   have := (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.varietyProperties p).dom_eq hvar (hc.inWa hRA) hOW hloc hd (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.dominates_refl O)
   exact ⟨this ▸ hRA, hOp⟩
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] in
 theorem boundaryGenerator_notMem_nonUnitsIn (h : ComponentSetting p K) (MM : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH) (c : ChartDatum p K h.m) (hc : IsAdaptedChartDatum h MM c)
     {O : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hOA : O ∈ spec c.A) (h1 : (1 : K) ∈ pullback h.F.X h.F.π O) :
     c.π₀ ∉ nonUnitsIn O := by
@@ -35,7 +36,7 @@ theorem boundaryGenerator_notMem_nonUnitsIn (h : ComponentSetting p K) (MM : Ide
   obtain ⟨r, hr, hr1⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricExtensionLocalChart.mem_spanIn_singleton_iff.1 h1
   have := mul_mem_nonUnitsIn hr hn
   rw [← hr1] at this
-  exact this.2 ⟨O.one_mem, one_ne_zero, by simpa using O.one_mem⟩
+  exact this.2 ⟨O.one_mem, one_ne_zero, by simp⟩
 
 theorem eq_span_of_mem_minimalPrimes_of_prime_dvd {R : Type u} [CommRing R] {q : Ideal R} {w t : R}
     (hmin : q ∈ (Ideal.span {w}).minimalPrimes) (ht : Prime t) (htw : t ∣ w) (htq : t ∈ q) :

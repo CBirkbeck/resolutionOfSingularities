@@ -489,9 +489,9 @@ theorem orderAlong_transform_add_mult_of_exceptionalIndex_mem (hGeom : MonomialG
         simp [hi]
     have hεval : ε = (if i ∈ lexMaxIndices T.ideal T.mult T.boundary then 1 else 0) := by
       by_cases hi : i ∈ lexMaxIndices T.ideal T.mult T.boundary
-      · rw [if_pos hi]
+      · rw [ite_eq_left hi]
         exact hεiff.2 ⟨⊤, trivial, fun y hy => hmaxIdx i hi hy.1⟩
-      · rw [if_neg hi]
+      · rw [ite_eq_right hi]
         rcases hε01 with h0 | h1
         · exact h0
         · exfalso

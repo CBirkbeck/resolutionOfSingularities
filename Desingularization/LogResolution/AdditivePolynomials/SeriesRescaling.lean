@@ -21,9 +21,11 @@ lemma mk_residueSubfieldOfUnitBall_le (A : Subfield P) : #(residueSubfieldOfUnit
 
 noncomputable def rescale (c : P) (f : MvPowerSeries (Fin m) P) : MvPowerSeries (Fin m) P := fun I => c ^ I.degree * coeff I f
 
+omit [IsUltrametricDist P] in
 lemma coeff_rescale (c : P) (f : MvPowerSeries (Fin m) P) (I : Fin m →₀ ℕ) :
     coeff I (rescale c f) = c ^ I.degree * coeff I f := rfl
 
+omit [IsUltrametricDist P] in
 lemma monomialEval_const_mul (c : P) (z : Fin m → P) (I : Fin m →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun l => c * z l) I = c ^ I.degree * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval z I := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, Finsupp.prod, Finsupp.degree]
@@ -31,11 +33,13 @@ lemma monomialEval_const_mul (c : P) (z : Fin m → P) (I : Fin m →₀ ℕ) :
   rw [Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
   rfl
 
+omit [IsUltrametricDist P] in
 lemma evalTsum_mul_point_eq_evalTsum_rescale (c : P) (z : Fin m → P) (f : MvPowerSeries (Fin m) P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => c * z l) f = Desingularization.NonarchimedeanAnalysis.evalTsum z (rescale c f) := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]
   exact tsum_congr fun I => by rw [monomialEval_const_mul, coeff_rescale]; ring
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_rescale {c : P} (hc : ‖c‖ ≤ 1) {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (rescale c f) := fun ε hε => by
   refine (hf ε hε).subset fun I hI => ?_

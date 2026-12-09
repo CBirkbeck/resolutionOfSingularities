@@ -10,6 +10,7 @@ universe u
 namespace TaylorCoeffSpans
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem coeff_mem_spanIn_of_isLogTaylorTranslation (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) {j : ℕ} (F : TorusVarietyWithBoundary k K j) {J : IdealSheaf k K} {R : Subalgebra k K}
     (hpt : IsPoint R) (hπ : pullback F.X F.π R ⊆ R) (c : LogCoordinates R (pullback F.X F.π R))
     (τ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) K) (h0 : ∀ f, constantCoeff (τ f) = f)
@@ -24,6 +25,7 @@ theorem coeff_mem_spanIn_of_isLogTaylorTranslation (L : CommutativeAlgebraHypoth
   rintro x ⟨e, he, rfl⟩
   exact ⟨f, hf, e, he, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem derivNormAndBallSupViaTaylor_of_familyHypotheses (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) : DerivNormAndBallSupViaTaylor k := by
   intro K _ _ j F s J hs hJ w hw R hR c τ h0 hT
   obtain ⟨huniq, hpt, hπ, hJR⟩ := isCenterOnModel_unique_isPoint_pullback_subset L F hs hJ hw hR
@@ -76,6 +78,7 @@ end TaylorCoeffSpans
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem derivNormAndBallSupViaTaylor_of_familyHypotheses (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) : DerivNormAndBallSupViaTaylor k := Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.TaylorCoeffSpans.derivNormAndBallSupViaTaylor_of_familyHypotheses L FC
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending

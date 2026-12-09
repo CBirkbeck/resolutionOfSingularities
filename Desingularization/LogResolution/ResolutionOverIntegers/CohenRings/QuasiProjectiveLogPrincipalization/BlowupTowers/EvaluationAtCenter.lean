@@ -91,6 +91,7 @@ theorem algebraMap_eq_eval_of_mem_support (hCy : UntiltFieldIsValued Vp) (P : Un
     (h : (x : K) ∈ P.R) : algebraMap _ (UntiltField Vp P.ξ) (evalAtCenterRingHom hCy P hc x) = P.η ⟨x, h⟩ :=
   algebraMap_eq_eval_inclusion hCy P hc x
 
+omit [Fact (Nat.Prime p)] in
 theorem toQuotient_prod_pow_eq_mk (c : ZariskiChart p π U) :
     c.fch.ι (∏ i, c.xA i ^ c.C.α i) = Ideal.Quotient.mk _ c.C.monomial := by
   rw [map_prod, StrictLogChart.monomial, map_prod]

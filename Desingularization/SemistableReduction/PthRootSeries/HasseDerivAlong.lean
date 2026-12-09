@@ -101,10 +101,10 @@ lemma hasseDerivAlong_coord {β : Fin j → Desingularization.NonarchimedeanAnal
       simp at this
     simp [this]
   · have h1 : Finsupp.single i n ≠ 0 := by simpa using hn
-    simp only [h1, if_false, zero_add, hn, Finsupp.single_eq_single_iff]
+    simp only [h1, ite_false, zero_add, hn, Finsupp.single_eq_single_iff]
     by_cases h : n = 1 ∧ m = i
-    · rw [if_pos (Or.inl ⟨h.2.symm, h.1⟩), if_pos h]
-    · rw [if_neg, if_neg h]
+    · rw [ite_eq_left (Or.inl ⟨h.2.symm, h.1⟩), ite_eq_left h]
+    · rw [ite_eq_right, ite_eq_right h]
       rintro (⟨h2, h3⟩ | ⟨h2, _⟩)
       · exact h ⟨h3, h2.symm⟩
       · exact h2
@@ -114,7 +114,7 @@ variable {p : ℕ} [Fact p.Prime] [CharP P p]
 
 lemma hasseDerivAlong_pow_char_pow (i : Fin j) (e n : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     hasseDerivAlong T i (p ^ e * n) (f ^ p ^ e) = (hasseDerivAlong T i n f) ^ p ^ e := by
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := mvPowerSeries_charP p
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := mvPowerSeries_charP p
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   simp only [hasseDerivAlong, hasseDeriv, map_pow]
   rw [← map_iterateFrobenius_expand p hp (T f) e, coeff_map]
@@ -124,7 +124,7 @@ lemma hasseDerivAlong_pow_char_pow (i : Fin j) (e n : ℕ) (f : Desingularizatio
 
 lemma hasseDerivAlong_pow_char_pow_of_not_dvd (i : Fin j) (e m : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (h : ¬ p ^ e ∣ m) :
     hasseDerivAlong T i m (f ^ p ^ e) = 0 := by
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := mvPowerSeries_charP p
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := mvPowerSeries_charP p
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   simp only [hasseDerivAlong, hasseDeriv, map_pow]
   rw [← map_iterateFrobenius_expand p hp (T f) e, coeff_map,

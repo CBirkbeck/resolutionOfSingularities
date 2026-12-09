@@ -15,10 +15,12 @@ theorem algebraMap_apply_eq_algebraMap_C (x : K) : algebraMap K (RationalFunctio
 
 noncomputable def inclusionAlgHom : K →ₐ[k] RationalFunctionField K j := IsScalarTower.toAlgHom k K (RationalFunctionField K j)
 
+omit [FaithfulSMul k K] in
 theorem inclusionAlgHom_apply (x : K) : inclusionAlgHom (k := k) (j := j) x = algebraMap K (RationalFunctionField K j) x := rfl
 
 variable (G : TorusGrading k K j)
 
+omit [FaithfulSMul k K] in
 theorem coaction_homogeneousDirectSum_injective : Function.Injective (coaction G) := by
   classical
   rw [injective_iff_map_eq_zero]
@@ -38,14 +40,17 @@ theorem coaction_homogeneousDirectSum_injective : Function.Injective (coaction G
 
 noncomputable def coaction : K →+* RationalFunctionField K j := IsFractionRing.lift (A := HomogeneousDirectSum G) (K := K) (g := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.coaction G) (coaction_homogeneousDirectSum_injective G)
 
+omit [FaithfulSMul k K] in
 theorem coaction_coeRingHom (r : HomogeneousDirectSum G) : coaction G (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationInvariant.coeRingHom G r) = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.coaction G r :=
   IsFractionRing.lift_algebraMap (A := HomogeneousDirectSum G) (K := K) _ r
 
+omit [FaithfulSMul k K] in
 theorem coaction_of_mem_piece {l : Fin j → ℤ} {y : K} (hy : y ∈ G.pc l) : coaction G y = algebraMap K (RationalFunctionField K j) y * laurentMonomial l := by
   have := coaction_coeRingHom G (of (fun l => G.pc l) l ⟨y, hy⟩)
   rw [Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationInvariant.coeRingHom_of, coaction_of] at this
   rw [this]; rfl
 
+omit [FaithfulSMul k K] in
 theorem coaction_algebraMap (c : k) : coaction G (algebraMap k K c) = algebraMap k (RationalFunctionField K j) c := by
   have h0 : algebraMap k K c ∈ G.pc 0 := by
     rw [Algebra.algebraMap_eq_smul_one]; exact (G.pc 0).smul_mem c G.one
@@ -53,6 +58,7 @@ theorem coaction_algebraMap (c : k) : coaction G (algebraMap k K c) = algebraMap
 
 noncomputable def coactionAlgHom : K →ₐ[k] RationalFunctionField K j := { coaction G with commutes' := coaction_algebraMap G }
 
+omit [FaithfulSMul k K] in
 theorem coactionAlgHom_apply (x : K) : coactionAlgHom G x = coaction G x := rfl
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.GaussPointCoaction

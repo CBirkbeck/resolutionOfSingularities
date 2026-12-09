@@ -12,6 +12,7 @@ variable {p n : ℕ} [hp : Fact p.Prime] {S : Type w} [CommRing S]
 def completionChartMap (C : StrictLogChart p n S) (γ : Fin n → ℕ) : MvPolynomial (Fin (n + n)) ℤ →+* completedBallRing C γ :=
   MvPolynomial.eval₂Hom (Int.castRingHom _) (fun k => polynomialToCompletion C γ (chartCoordinates C k))
 
+omit hp in
 theorem coordinateMap_X (C : StrictLogChart p n S) (γ : Fin n → ℕ) (k : Fin (n + n)) :
     completionChartMap C γ (MvPolynomial.X k) = polynomialToCompletion C γ (chartCoordinates C k) := MvPolynomial.eval₂Hom_X' _ _ _
 

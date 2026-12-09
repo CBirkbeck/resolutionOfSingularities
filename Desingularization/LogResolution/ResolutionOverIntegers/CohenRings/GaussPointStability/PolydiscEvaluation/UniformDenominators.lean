@@ -31,7 +31,7 @@ theorem regularFunctionsHaveUniformDenominators {k : Type u} [CommRing k] [IsLoc
     obtain ⟨hm, he⟩ := S.tilt i
     apply S.vne i
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-    rw [dif_pos hm, he, h0, WittVector.teichmuller_zero, map_zero, map_zero]
+    rw [dite_eq_left hm, he, h0, WittVector.teichmuller_zero, map_zero, map_zero]
     exact_mod_cast ((hCy _ P.dist).2.2.2.2.1 0).2 rfl
   have hLQ : ∀ (Q : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t₀) (q : PolydiscPoint p O S.c.n l), IsOpenUnitBallPoint V q.1 q.2.1 →
       IsPolydiscPointOf S.c S.J S.tiltUniformizer S.h S.vb X'.v Q q → laurentSubalgebra (k := k) S.c X'.v ≤ Q.R := by

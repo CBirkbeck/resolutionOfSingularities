@@ -11,11 +11,13 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 theorem log_sub_log_le_iff_le_exp_mul {α β t : ℝ} (ha : 0 < α) (hb : 0 < β) : Real.log α - Real.log β ≤ t ↔ α ≤ Real.exp t * β := by
   rw [sub_le_iff_le_add, Real.log_le_iff_le_exp ha, Real.exp_add, Real.exp_log hb]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_pos (L : CommutativeAlgebraHypotheses k) {A : LocalizedFrame k} {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) {w : A.Point} (hw : w ∈ A.F.tube A.space) :
     0 < A.idealNorm J w := by
   obtain ⟨R₀, C⟩ := exists_hasUniqueCenter L.localResolutionHypotheses hw
   exact (C.exists_eq_idealNorm_and_pos_and_le L.localResolutionHypotheses hJ).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_powIdeal (C : OrderCalculus k) {A : LocalizedFrame k} {s a : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) (ha : A.F.IsAdmissibleIdeal A.space a) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h : A.IsDominatedAt s a w) (n : ℕ) : A.IsDominatedAt s (powIdeal a n) w := by
   have o := C.see.ops A s a a hs ha ha w hw
@@ -24,6 +26,7 @@ theorem isDominatedAt_powIdeal (C : OrderCalculus k) {A : LocalizedFrame k} {s a
     exact o.2.2.2.1.2 (o.2.2.2.2.1 h)
   · exact (o.2.2.1 n hn).2 h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_powMulBoundaryPow (C : OrderCalculus k) {A : LocalizedFrame k} {s a : IdealSheaf k A.K} (hs : A.IsStable s) (ha : A.IsStable a) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (h : A.IsDominatedAt s a w) (N U : ℕ) : A.IsDominatedAt s (powMulBoundaryPow A.F a N U) w := by
   have st := C.see.st A
@@ -37,9 +40,11 @@ def localizingOpen (A : LocalizedFrame k) (s₂ E a' b' : IdealSheaf k A.K) : Bi
   {R ∈ normalizedBlowup A.space s₂ | pullback A.space b' R ⊆ pullback A.space a' R} ∪
     ({R ∈ normalizedBlowup A.space s₂ | IsLogRegular A.boundaryIdeal R} ∩ {R ∈ normalizedBlowup A.space s₂ | IsPrincipalAt (pullback A.space E) R})
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_tube_singleton {A : LocalizedFrame k} {w : A.Point} (hw : w ∈ A.F.tube A.space) {R} (c : w.HasCenterOn R) : w ∈ A.F.tube {R} :=
   ⟨hw.1, hw.2.1, R, rfl, c⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_mem_localizingOpen_isCenterOnModel (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) {A : LocalizedFrame k} {J a b I₀ s₁ : IdealSheaf k A.K} {x : ℝ} {N U U' : ℕ}
     (hJ : A.IsStable J) (ha : A.IsStable a) (hb : A.IsStable b) (h₀ : A.IsStable I₀) (h₁ : A.IsStable s₁) (hr : IsLogRefinement A.F I₀ s₁)
     (hst : ∀ w ∈ A.F.tube A.space, A.IsDominatedAt I₀ (mulIdeal (mulIdeal J (mulIdeal a b)) (addIdeal (powMulBoundaryPow A.F a N U') (powMulBoundaryPow A.F b N U))) w →

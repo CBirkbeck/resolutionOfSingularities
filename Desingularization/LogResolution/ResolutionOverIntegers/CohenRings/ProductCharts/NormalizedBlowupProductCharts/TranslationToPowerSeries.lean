@@ -59,14 +59,14 @@ theorem exists_translation_to_mvPowerSeries (ib : Kb →ₐ[kb] K) (β : Fin N �
     (gen : IntermediateField.adjoin kb (Set.range ib ∪ Set.range β) = ⊤) {σ : Type} (Y : Fin N → MvPowerSeries σ K)
     (hY : ∀ b, constantCoeff (Y b) = 0) : ∃ ψ : K →+* MvPowerSeries σ K, (∀ f, constantCoeff (ψ f) = f) ∧
       (∀ x, ψ (ib x) = C (ib x)) ∧ ∀ b, ψ (β b) = C (β b) + Y b := by
-  letI : Algebra (MvPolynomial (Fin N) Kb) K := (evalVars ib β).toAlgebra
-  haveI : FaithfulSMul (MvPolynomial (Fin N) Kb) K := (faithfulSMul_iff_algebraMap_injective _ _).2 (evalVars_injective ib β indep)
+  let : Algebra (MvPolynomial (Fin N) Kb) K := (evalVars ib β).toAlgebra
+  have : FaithfulSMul (MvPolynomial (Fin N) Kb) K := (faithfulSMul_iff_algebraMap_injective _ _).2 (evalVars_injective ib β indep)
   have hsub : Algebra.adjoin kb (Set.range ib ∪ Set.range β) ≤
       { (evalVars ib β).range with algebraMap_mem' := fun c => ⟨MvPolynomial.C (algebraMap kb Kb c), by simp [evalVars]⟩ } :=
     Algebra.adjoin_le (by
       rintro _ (⟨x, rfl⟩ | ⟨b, rfl⟩)
       exacts [⟨MvPolynomial.C x, by simp [evalVars]⟩, ⟨MvPolynomial.X b, by simp [evalVars]⟩])
-  haveI : IsFractionRing (MvPolynomial (Fin N) Kb) K := IsFractionRing.of_field _ _ fun z => by
+  have : IsFractionRing (MvPolynomial (Fin N) Kb) K := IsFractionRing.of_field _ _ fun z => by
     obtain ⟨r, hr, s, hs, rfl⟩ := IntermediateField.mem_adjoin_iff_div.1 (gen ▸ IntermediateField.mem_top (x := z))
     obtain ⟨P, rfl⟩ := hsub hr
     obtain ⟨Q, rfl⟩ := hsub hs

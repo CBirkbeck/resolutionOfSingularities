@@ -6,6 +6,7 @@ open scoped Pointwise
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem weightZeroIdealIsCoherent_of_gradingProperties (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k) (hIc : IntegralClosureProperties k) (hGr : GradingProperties k)
     (hNF : NormalizationFinite k) (hNI : NormalizationInvariant k) (hMG : ExistsMuPowerGrading k) (hGL : MuInvariantChartDescends k) (hQU : WallQuotientLiesOverOpen k) : WallValuations.WeightZeroIdealIsCoherent k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ
@@ -62,7 +63,7 @@ theorem weightZeroIdealIsCoherent_of_gradingProperties (hB : SubalgebraSpectrumP
   have hT : Desingularization.LogRegularModels.spanIn D T = J := hTspan.trans hJspan
   have hTne : ∃ t ∈ T, t ≠ 0 := by
     by_contra hne
-    push_neg at hne
+    push Not at hne
     have hdT : d ∈ Desingularization.LogRegularModels.spanIn D T := by rw [hT]; exact ⟨hdD, hdI⟩
     have hT0 : Desingularization.LogRegularModels.spanIn D T ⊆ Desingularization.LogRegularModels.spanIn D {0} := spanIn_mono (fun t ht => hne t ht)
     obtain ⟨r, -, hr⟩ := mem_spanIn_singleton.1 (hT0 hdT)

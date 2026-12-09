@@ -47,11 +47,14 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem away_le {A R : Subalgebra k K} {f : K} (hA : A ≤ R) (hf : f⁻¹ ∈ R) : away A f ≤ R :=
   Algebra.adjoin_le (Set.union_subset hA (by simpa using hf))
 
+omit [FaithfulSMul k K] in
 theorem le_away (A : Subalgebra k K) (f : K) : A ≤ away A f := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem inv_mem_away (A : Subalgebra k K) (f : K) : f⁻¹ ∈ away A f := Algebra.subset_adjoin (Or.inr rfl)
 
 theorem exists_isUnitIn_isChartGeneratedBy_subset_spec (hB : ChartAxioms k) {X : PointSpace k K} {J : IdealSheaf k K} (hJ : IsCoherentIdeal X J) {N : ℕ}

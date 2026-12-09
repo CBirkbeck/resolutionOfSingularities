@@ -13,10 +13,12 @@ variable (R : Subalgebra k Ω)
 
 def convolution (s t : ℕ → Ω) (e : ℕ) : Ω := ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, s p.1 * t p.2
 
+omit [IsUltrametricDist Ω] in
 theorem convolution_eq_sum_range (s t : ℕ → Ω) (e : ℕ) : convolution s t e = ∑ i ∈ Finset.range (e + 1), s i * t (e - i) := by
   unfold convolution
   exact Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk _ e |>.trans rfl
 
+omit [IsUltrametricDist Ω] in
 theorem convolution_mem {s t : ℕ → Ω} (hs : ∀ e, s e ∈ R) (ht : ∀ e, t e ∈ R) (e : ℕ) : convolution s t e ∈ R :=
   Subalgebra.sum_mem _ (fun _ _ => Subalgebra.mul_mem _ (hs _) (ht _))
 
@@ -35,6 +37,7 @@ theorem norm_convolution_lt_one {s t : ℕ → Ω} (hs : ∀ e, ‖s e‖ ≤ 1)
   · calc ‖s p.1‖ * ‖t p.2‖ ≤ ‖s p.1‖ * 1 := by gcongr; exact ht _
       _ < 1 := by rw [mul_one]; exact hs' _ h1
 
+omit [IsUltrametricDist Ω] in
 theorem inverse_mem_of_convolution {s t : ℕ → Ω} (hs0 : s 0 = 1) (hs : ∀ e, s e ∈ R)
     (hst : ∀ e, convolution s t e = if e = 0 then 1 else 0) : ∀ e, t e ∈ R := by
   intro e
@@ -69,7 +72,7 @@ theorem norm_inverse_lt_one_of_convolution {s t : ℕ → Ω} (hs0 : s 0 = 1) (_
       rw [norm_mul]
       calc ‖s (i + 1)‖ * ‖t (e - (i + 1))‖ ≤ ‖s (i + 1)‖ * 1 := by gcongr; exact (ih _ (by omega)).1
         _ < 1 := by rw [mul_one]; exact hs' _ (Nat.succ_pos i)
-    rw [key, if_neg (by omega), zero_sub, norm_neg]
+    rw [key, ite_eq_right (by omega), zero_sub, norm_neg]
     exact ⟨hsum.le, fun _ => hsum⟩
 
 end

@@ -32,6 +32,7 @@ namespace MappedIdealSheafPullback
 variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {m : ℕ} {t : Fin m → k} {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsLocalRing k] in
 theorem isCoherentIdeal_and_isCosupportedIn_mapIdealSheaf_pullback (hI : IdealSheafProperties k) (hMd : ModelProperties k) (F : EquivariantBoundaryVariety k K 0) (b : BaseGermData k p κ t K) (I : IdealSheaf k K)
     (hBI : IsBaseIn F b I) (J : IdealSheaf k K) (hJ : IsCoherentIdeal F.X J ∧ IsCosupportedIn F.X J F.π) :
     IsCoherentIdeal (b.T.X' 0).F.X (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.mapIdealSheaf (K' := b.T.Kf 0) (pullback F.X J)) ∧
@@ -47,13 +48,14 @@ theorem isCoherentIdeal_and_isCosupportedIn_mapIdealSheaf_pullback (hI : IdealSh
   refine ⟨(Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.isCoherentIdeal_mapIdealSheaf_iff b.T.base_bij).2 hP.1, ?_⟩
   intro R' hR'
   obtain ⟨R, hR, rfl⟩ := hR'
-  have h := (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.isCosupportedIn_mapIdealSheaf_iff b.T.base_bij (W := b.B.F.X) (J := pullback F.X J) (π := b.B.F.π)).2 hcos
+  have h := (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.isCosupportedIn_mapIdealSheaf_iff (K' := b.T.Kf 0) (W := b.B.F.X) (J := pullback F.X J) (π := b.B.F.π)).2 hcos
     (mapToExtensionField R) ⟨R, hR, rfl⟩
   change (b.T.X' 0).F.π (mapToExtensionField R) ⊆ radicalIn (mapToExtensionField R) (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.mapIdealSheaf (pullback F.X J) (mapToExtensionField R))
   rw [ZeroRadiusTube.boundaryIdeal_zero_mapToExtensionField hI b hR]
   simp only [Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.mapIdealSheaf_apply_mapToExtensionField] at h ⊢
   exact h
 
+omit [IsLocalRing k] in
 theorem idealNorm_restrictToSubfield (hPt : ValuativePointProperties k) (hMd : ModelProperties k) (F : EquivariantBoundaryVariety k K 0) (b : BaseGermData k p κ t K) (I : IdealSheaf k K)
     (hBI : IsBaseIn F b I) (J : IdealSheaf k K) (hJ : IsCoherentIdeal F.X J) (u : CubeNormSphere b.T 0) :
     idealNorm F.X J (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K) u.1) =

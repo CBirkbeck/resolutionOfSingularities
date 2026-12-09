@@ -36,7 +36,7 @@ theorem exists_laurentMonomial_eq_mul {ι : Type} [Fintype ι] [DecidableEq ι] 
 end ToricMonomials
 
 theorem existsToricRefinement_of_perronMultiplicative {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hP : PerronMultiplicative Ω w) (hE : ChartExtendsSameResidueField k Ω w) : ExistsToricRefinement k Ω w := by
   classical
   intro K C Ψ hΨ

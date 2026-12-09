@@ -33,7 +33,7 @@ theorem monomialNormLeSupOnBall_of_existsChartWithBallPoints (Λ : Type u) [Comm
     (hCh : ChartWithBallPoints.ExistsChartWithBallPoints Λ p κ red s t φ) : MonomialNormBound.MonomialNormLeSupOnBall Λ p κ red s t φ := by
   intro hB O _ _ _ Vp hAC hBoundedSeminormsArePullbacks K _ _ _ jF F W V P R C hW hVo hsnc hP hRV hPR hCs f hfR hf0 a ha
   classical
-  haveI := hB.noeth
+  have := hB.noeth
   have hCy := ChartDistanceProperties.untiltFieldIsValued Vp
   obtain ⟨c, jj, τ, e, hRA, hL, he_inj, he_small, he_onto, hxw, hball⟩ :=
     hCh hB O Vp hAC hBoundedSeminormsArePullbacks K jF F W V P R C hW hVo hsnc hP hRV hPR hCs
@@ -69,7 +69,6 @@ theorem monomialNormLeSupOnBall_of_existsChartWithBallPoints (Λ : Type u) [Comm
     rw [hF1, hfeq, Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun b hb => ?_
     have h1 := hG b hb
-    push_cast at h1
     rw [h1, hconv b]
     push_cast
     ring
@@ -85,7 +84,7 @@ theorem monomialNormLeSupOnBall_of_existsChartWithBallPoints (Λ : Type u) [Comm
   have hfS : ∀ b ∈ ms, fS (fiberSum e b) = fl b := by
     intro b hb
     have h : ∃ b' ∈ ms, fiberSum e b' = fiberSum e b := ⟨b, hb, rfl⟩
-    simp only [fS, dif_pos h]
+    simp only [fS, dite_eq_left h]
     rw [fiberSum_injective he_inj h.choose_spec.2]
   have hinj : Set.InjOn (fiberSum e) (ms : Set (Fin C.r → ℕ)) := fun x _ y _ h => fiberSum_injective he_inj h
   have heq : 1 * s1 = (∑ β ∈ E, (∏ i, c.C.coord i ^ β i) * fS β) + c.C.definingEquation p * u := by
@@ -138,7 +137,7 @@ theorem monomialNormLeSupOnBall_of_existsChartWithBallPoints (Λ : Type u) [Comm
       apply ht'
       have e2 : WittVector.constantCoeff (jj t') =
           WittVector.constantCoeff (jj s') + WittVector.constantCoeff (jj (t' - s')) := by
-        rw [← map_add, ← map_add]; congr 1; ring
+        rw [← map_add, ← map_add]; congr 1; ring_nf
       rw [e2]
       exact lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt hlt (v_constantCoeff_lt_one_of_mem_vanishingLogCoordinateIdeal Vp c.C jj τ hL.2.1 hts'))
     have hUat : IsUnitIn R (at' : K) := isUnitIn_of_not_v_constantCoeff_lt_one Vp hL hPR hAR at' s' hs' hs'1

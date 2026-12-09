@@ -48,7 +48,7 @@ lemma mem_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} {z : K
   | add a b _ _ ha hb => exact add_mem ha hb
   | smul r a _ ha =>
     have := Submodule.smul_mem _ (⟨r, h r.2⟩ : R') ha
-    rwa [Subalgebra.smul_def] at this ⊢
+    rw [Subalgebra.smul_def] at this ⊢; assumption
 
 lemma spanIn_spanIn {R : Subalgebra k K} {S : Set K} : spanIn R (spanIn R S) = spanIn R S := by
   unfold spanIn; rw [Submodule.span_eq]

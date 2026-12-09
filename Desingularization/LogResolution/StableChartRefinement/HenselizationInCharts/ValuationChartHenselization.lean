@@ -4,7 +4,7 @@ open scoped NNReal
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
 open Desingularization.LogResolution.PushedBall (normValuation adjoinTuple IsGaussTuple)
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
@@ -14,7 +14,7 @@ theorem exists_valuationChart_localHenselization_eq [CompleteSpace Ω] [IsAlgClo
     (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {κ κ' : Subfield Ω} {K : IntermediateField k Ω} {A₁ A₂ A' : Subalgebra k Ω}
     {C₂ C₀ : ValuationChart (normValuation Ω) K} {ϑ : K →ₐ[k] Ω} {hκ : ∀ c : κ, (c : Ω) ∈ K} {C' : ValuationChart (normValuation Ω) ϑ.fieldRange} {S' : Finset Ω}
     (hκ' : ∀ z, z ∈ κ' ↔ ∃ c : κ, ϑ ⟨c, hκ c⟩ = z) (hlk : ∃ ρ : ℝ, ρ < 1 ∧ ∀ c : κ, ‖ϑ ⟨c, hκ c⟩ - c‖ ≤ ρ)
-    (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) (hT' : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) ϑ.fieldRange) (hr0 : 0 < C'.r) (hA₂ : IsAffineModel κ (normValuation Ω) K A₂)
+    (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) (hT' : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) ϑ.fieldRange) (hr0 : 0 < C'.r) (_ : IsAffineModel κ (normValuation Ω) K A₂)
     (hR₂ : C₂.R = centerSubalgebra (normValuation Ω) A₂) (hG' : C'.IsCenterOfFiniteType κ') (hG₀ : C₀.IsCenterOfFiniteType κ) (h20 : C₂.R ≤ C₀.R) (hr : C'.r = C₀.r)
     (hϑ : ∀ f : K, (f : Ω) ∈ A₁ → ϑ f ∈ localHenselization κ C₂.R) (h2l : C₂.R ≤ (isBoundedAlgebraOverGround_centerRing (p := ringExpChar Ω) hG').henselizationSubalgebra)
     (hDen : C'.HasMonomialDenominators ((A₁.comap K.val).map ϑ)) (hS' : A' = Algebra.adjoin k ((κ' : Set Ω) ∪ S'))
@@ -44,7 +44,7 @@ theorem exists_valuationChart_localHenselization_eq [CompleteSpace Ω] [IsAlgClo
         { carrier := {f | ‖f‖ ≤ 1 ∧ ∃ g ∈ C₀.R, ‖f - g‖ < 1}
           mul_mem' := by
             rintro a b ⟨a1, g, hg, a2⟩ ⟨b1, g', hg', b2⟩
-            refine ⟨by rw [norm_mul]; exact mul_le_one₀ a1 (norm_nonneg _) b1, g * g', mul_mem hg hg', ?_⟩
+            refine ⟨by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) a1).trans b1, g * g', mul_mem hg hg', ?_⟩
             rw [show a * b - g * g' = a * (b - g') + (a - g) * g' by ring]
             refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_) <;> rw [norm_mul]
             exacts [(mul_le_of_le_one_left (norm_nonneg _) a1).trans_lt b2,

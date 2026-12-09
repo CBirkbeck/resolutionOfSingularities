@@ -9,6 +9,7 @@ universe u
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mem_adjoinTuple (K : IntermediateField k Ω) (a : Fin N → Ω) (i : Fin N) : a i ∈ adjoinTuple K a :=
   (le_sup_right : adjoin k (Set.range a) ≤ adjoinTuple K a) (subset_adjoin k _ ⟨i, rfl⟩)
 
@@ -41,7 +42,7 @@ theorem extendAct_spec (hG : IsGaussTuple (normValuation Ω) K.val a 1) {e : ℕ
         ℓ.act (P.comp (inclusion (le_sup_left : K ≤ adjoinTuple K a))) s x) ∧
       (∀ i, extendAct hG ℓ hℓ P s ⟨a i, apply_mem_adjoinTuple K a i⟩ = P ⟨a i, apply_mem_adjoinTuple K a i⟩) ∧
       ∀ x, ‖extendAct hG ℓ hℓ P s x‖ = ‖(x : Ω)‖ := by
-  rw [extendAct, dif_pos h]
+  rw [extendAct, dite_eq_left h]
   exact Classical.choose_spec (exists_isometric_algHom_extending_act_of_isClose hG ℓ hℓ P s h)
 
 end Desingularization.SemistableReduction.EquivariantActions.ActionExtension

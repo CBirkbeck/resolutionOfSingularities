@@ -34,7 +34,7 @@ theorem spanIn_mono_subalgebra {R R' : Subalgebra k K} (h : R ≤ R') {T : Set K
   | add a b _ _ ha hb => exact Submodule.add_mem _ ha hb
   | smul r a _ ha =>
     have := Submodule.smul_mem _ (⟨r, h r.2⟩ : R') ha
-    rwa [Subalgebra.smul_def] at this ⊢
+    rw [Subalgebra.smul_def] at this ⊢; assumption
 
 theorem dominates_trans {O R R' : Subalgebra k K} (h1 : Dominates O R) (h2 : Dominates R R') : Dominates O R' :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
@@ -65,6 +65,7 @@ theorem eq_base_of_dominates (y : S) (x' : S') (hC : IsCompatible M M' f) (h : D
   obtain ⟨O, hO, hd⟩ := ValuativeSeparatedness.exists_valuationSubalgebra_dominates_stalkSubalgebra M' x'
   exact eq_of_valuationRing_dominates k K S M y (f.base x') O hO (dominates_trans hd h) (dominates_trans hd (dominates_of_isCompatible M M' f hC x'))
 
+omit [IsIntegral S] [IsIntegral S'] in
 theorem germ_appLE_eq_stalkMap_germ {V : S.Opens} {U' : S'.Opens} (e : U' ≤ f ⁻¹ᵁ V) {x' : S'} (hx' : x' ∈ U') (a : Γ(S, V)) :
     (S'.presheaf.germ U' x' hx').hom ((f.appLE V U' e).hom a) =
       (f.stalkMap x').hom ((S.presheaf.germ V (f.base x') (show f.base x' ∈ V from e hx')).hom a) := by

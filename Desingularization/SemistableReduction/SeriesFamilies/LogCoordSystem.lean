@@ -48,16 +48,16 @@ theorem isLogCoordSystem_of_isLogTranslation (hLogCoordSepTrBasis : LogCharts.Lo
     have h := mapsToUnitMultiple_mul (mapsToUnitMultiple_of_isUnit hmove hk hu) (mapsToUnitMultiple_laurentMonomial c.e (fun i => mapsToUnitMultiple_of_eq_mul_one_add_X (Sum.inl i) (hT.1 i)) a)
     rwa [div_mul_cancel₀ _ (laurentMonomial_ne_zero c.e a)] at h
   · rintro (i | i | i)
-    · simp only [logChartFlags, logChartCoords, Sum.elim_inl, if_true]
+    · simp only [logChartFlags, logChartCoords, Sum.elim_inl, ite_true]
       obtain ⟨a, ha, b, hb', hab⟩ := exists_eq_sub_of_closure_eq_top c.gen (Pi.single i 1)
       refine ⟨_, hMono a ha, _, hMono b hb', ?_⟩
       rw [← laurentMonomial_sub, ← hab, laurentMonomial_single]
-    · simp only [logChartFlags, logChartCoords, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, if_false]
+    · simp only [logChartFlags, logChartCoords, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, ite_false]
       have : c.y i ∈ Desingularization.LogRegularModels.nonUnits R := by
         rw [c.maxl]
         exact Submodule.subset_span (Or.inr ⟨i, rfl⟩)
       exact this.1
-    · simp only [logChartFlags, logChartCoords, Sum.elim_inr, Bool.false_eq_true, if_false]
+    · simp only [logChartFlags, logChartCoords, Sum.elim_inr, Bool.false_eq_true, ite_false]
       have := c.res.1 (MvPolynomial.X i) (MvPolynomial.X_ne_zero i)
       rw [MvPolynomial.aeval_X] at this
       exact this.1

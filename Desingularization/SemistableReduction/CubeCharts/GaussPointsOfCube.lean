@@ -70,12 +70,15 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A₀ Ac : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K} {η : A₀.Point}
   {Ξ : Desingularization.LogRegularModels.IdealSheaf k Ac.K} {J₀ : Desingularization.LogRegularModels.IdealSheaf k A₀.K} {Q : Set (ι → ℝ)}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cellRadius_mem_Ioo (hin : CubeHypotheses A₀ Ac ic μ η Ξ J₀ Q) (X : CellDecomposition A₀ Ac ic μ η Ξ Q) (γ : X.Γ) (b : ι) :
     Real.exp (-1) < X.r γ b ∧ X.r γ b < 1 :=
   hin.rng _ (X.cell γ).1 b
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_uniformizerIdeal_eq_exp_neg_one (hin : CubeHypotheses A₀ Ac ic μ η Ξ J₀ Q) : A₀.idealNorm A₀.F.π η = Real.exp (-1) := hin.mem.2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGaussPoint_and_idealNorm_eq_exp_neg_one_of_isCube (hFL : CubeTorusBallProperties k) (hGC : CubeGaussPoints k) (hin : CubeHypotheses A₀ Ac ic μ η Ξ J₀ Q)
     (X : CellDecomposition A₀ Ac ic μ η Ξ Q) {A₁ : LocalizedFrame k} {i₁ : A₀.K →ₐ[k] A₁.K} {v : X.Γ × ι → A₁.K} {η₁ : A₁.Point}
     (hcube : IsCube A₀ A₁ i₁ v (fun _ => 1)) (hg : IsGaussExtension i₁ v (fun a => X.r a.1 a.2) η η₁) :

@@ -92,9 +92,9 @@ theorem boundaryNormEqMonomialOnModel : BoundaryNormEqMonomialOnModel.{u} := by
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm
     by_cases hgm : g ∈ τP.R
     · have hg' : yy.ib g ∈ z.1.R := by rw [hτR] at hgm; exact hgm
-      rw [dif_pos hg', dif_pos hgm, hτη g hgm hg']
+      rw [dite_eq_left hg', dite_eq_left hgm, hτη g hgm hg']
     · have hg' : yy.ib g ∉ z.1.R := fun h => hgm (by rw [hτR]; exact h)
-      rw [dif_neg hg', dif_neg hgm]
+      rw [dite_eq_right hg', dite_eq_right hgm]
   obtain ⟨-, -, R0, hR0, hc0⟩ := hζ
   show Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.idealNorm _ _ ζ = _
   unfold Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.idealNorm

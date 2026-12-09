@@ -16,7 +16,7 @@ theorem norm_le_norm_gaussVariable_of_radius_mul_le_one {ν : K} (hν : X.ρ * �
     rwa [NormedField.valuation_apply] at this
   have h : X.ρ * ‖(ν : Ω)‖₊ < X.ρ * Y.ru := lt_of_le_of_lt hν Y.ru_gt
   have h2 : ‖(ν : Ω)‖₊ < Y.ru := lt_of_mul_lt_mul_left h (by positivity)
-  rw [← coe_nnnorm, ← coe_nnnorm (Y.u), hu]
+  rw [← coe_nnNorm, ← coe_nnNorm (Y.u), hu]
   exact_mod_cast h2.le
 
 noncomputable def secondScaleDivGaussVariable (Z : GaussExtension Y) : (extensionValuation Z).integer := divGaussVariable Z (X.ν₂ : K) (norm_le_norm_gaussVariable_of_radius_mul_le_one X.ν_le.1)
@@ -37,15 +37,18 @@ theorem isPresentedFunction_fourthPointMapAtScaled (Z : GaussExtension Y) (b : c
   let b' : centerSubring X.C₄ := ⟨(b : K), X.h₄.le.1.1 b.2⟩
   exact ⟨_, isPresentedFunctionWithResidue_comp_scaleVarsHom Z X.C₄ X.e (fourthScaleDivGaussVariable Z) (GroundSubfield.isPresentedFunctionWithResidue_fourthChart X b b' rfl)⟩
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isIsometricPoint_val : IsIsometricPoint (Desingularization.restrict (normValuation Ω) K) (K.val) := fun f => by
   simp [Desingularization.restrict, NormedField.valuation_apply]
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem gaussVariable_ne_zero (Y : PushedValuationWithFamilies X) : Y.u ≠ 0 := by
   intro h0
   have := normValuation_gaussVariable Y
   rw [h0, map_zero] at this
   exact (ne_of_lt Y.ru_pos) this
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem secondPointMapAtScaled_evalPoint_gaussVariable_mul (Z : GaussExtension Y) (b : centerSubring X.C₁) :
     secondPointMapAtScaled Z b (Desingularization.HenselianFunctions.evalPoint (integerInclusion Z) fun i => Y.u * Y.s' i) = X.Θ.act K.val Y.s' (b : K) := by
   have hs : ∀ i, ‖Y.s' i‖ ≤ 1 := (isGaussPoint_integerInclusion_scaledParams Z).1
@@ -60,6 +63,7 @@ theorem secondPointMapAtScaled_evalPoint_gaussVariable_mul (Z : GaussExtension Y
   rw [secondPointMapAtScaled, e1, h]
   rfl
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem fourthPointMapAtScaled_evalPoint_gaussVariable_mul (Z : GaussExtension Y) (b : centerSubring X.C₃) :
     fourthPointMapAtScaled Z b (Desingularization.HenselianFunctions.evalPoint (integerInclusion Z) fun i => Y.u * Y.s' i) = X.Θ.act K.val Y.s' (b : K) := by
   have hs : ∀ i, ‖Y.s' i‖ ≤ 1 := (isGaussPoint_integerInclusion_scaledParams Z).1

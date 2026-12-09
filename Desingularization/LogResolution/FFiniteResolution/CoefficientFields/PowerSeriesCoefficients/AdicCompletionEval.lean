@@ -159,6 +159,7 @@ open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 
 variable {p : ℕ} [hp : Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [CharP Ω p] in
 theorem isPBasis_residue_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) [IsLocalRing C.S]
     [CharP C.S p] (hle : ∀ x : C.S, Desingularization.restrict w l (x : l) ≤ 1)
     (hmax : ∀ x : C.S, x ∈ IsLocalRing.maximalIdeal C.S ↔ Desingularization.restrict w l (x : l) < 1) :
@@ -450,6 +451,7 @@ open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness D
 variable (p : ℕ) [Fact p.Prime]
 
 set_option maxHeartbeats 1000000 in
+omit [Fact (Nat.Prime p)] in
 theorem existsAdicCompletionEval : ExistsAdicCompletionEval.{u} p := by
   intro Ω _ _ w hc κ l S _ hmax
   classical

@@ -17,12 +17,15 @@ theorem unitMonomial_nsmul {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) (m 
 
 theorem unitMonomial_ne_zero {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : unitMonomial e a ≠ 0 := Units.ne_zero _
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mem_radicalIn_of_mem {R : Subalgebra k K} {X : Set K} {f : K} (hX : X ⊆ R) (hf : f ∈ X) : f ∈ radicalIn R X :=
   ⟨hX hf, 1, by rw [pow_one]; exact Submodule.subset_span hf⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem radicalIn_spanIn_singleton (R : Subalgebra k K) (g : K) : radicalIn R (spanIn R {g}) = radicalIn R {g} := by
   unfold radicalIn; rw [spanIn_spanIn]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_isInterior_radicalIn_eq_unitMonomial {π : IdealSheaf k K} {R : Subalgebra k K} (C : LogCoordinates R (π R)) (hsub : π R ⊆ R) {p : K}
     (hp : p ∈ π R) (hp0 : p ≠ 0) :
     ∃ α : Fin C.r → ℤ, IsInterior C.Q α ∧ radicalIn R (π R) = radicalIn R {unitMonomial C.e α} ∧

@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvari
 
 variable {K : Type u} [NormedField K] [IsUltrametricDist K]
 
+omit [IsUltrametricDist K] in
 theorem exists_polynomial_tendsto_coeff (F : ℕ → K[X]) (d : ℕ) (hd : ∀ n, (F n).natDegree ≤ d)
     (hc : ∀ i, ∃ c : K, Tendsto (fun n => (F n).coeff i) atTop (𝓝 c)) :
     ∃ L : K[X], L.natDegree ≤ d ∧ ∀ i, Tendsto (fun n => (F n).coeff i) atTop (𝓝 (L.coeff i)) := by
@@ -28,12 +29,14 @@ theorem exists_polynomial_tendsto_coeff (F : ℕ → K[X]) (d : ℕ) (hd : ∀ n
       simp only [this]
       exact tendsto_const_nhds
 
+omit [IsUltrametricDist K] in
 theorem exists_tendsto_of_norm_sub_le_pow [CompleteSpace K] (c : ℕ → K) {q : ℝ} (hq : q < 1)
     (h : ∀ n, ‖c (n + 1) - c n‖ ≤ q ^ (n + 1)) : ∃ L, Tendsto c atTop (𝓝 L) := by
   refine cauchySeq_tendsto_of_complete (cauchySeq_of_le_geometric q q hq fun n => ?_)
   rw [dist_eq_norm, norm_sub_rev, ← pow_succ']
   exact h n
 
+omit [IsUltrametricDist K] in
 theorem tendsto_coeff_mul {F G : ℕ → K[X]} {A B : K[X]}
     (hF : ∀ i, Tendsto (fun n => (F n).coeff i) atTop (𝓝 (A.coeff i)))
     (hG : ∀ i, Tendsto (fun n => (G n).coeff i) atTop (𝓝 (B.coeff i))) (k : ℕ) :

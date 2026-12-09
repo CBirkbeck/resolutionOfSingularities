@@ -9,7 +9,7 @@ theorem exists_ne_zero_mulVec_eq_zero_of_minors_eq_zero {κ : Type u} [Field κ]
     ∃ μ : Fin c → κ, μ ≠ 0 ∧ ∀ i, ∑ k, M i k * μ k = 0 := by
   classical
   by_contra H
-  push_neg at H
+  push Not at H
   have hspan : Submodule.span κ (Set.range M) = ⊤ := by
     by_contra hne
     obtain ⟨φ, hφ0, hφ⟩ :=
@@ -37,7 +37,7 @@ theorem exists_ne_zero_mulVec_eq_zero_of_minors_eq_zero {κ : Type u} [Field κ]
     exact hmem
   obtain ⟨b, hbsub, hbspan, hbli⟩ := exists_linearIndependent κ (Set.range M)
   let B := Module.Basis.mk hbli (by rw [Subtype.range_coe, hbspan, hspan])
-  haveI : Fintype b := FiniteDimensional.fintypeBasisIndex B
+  have : Fintype b := FiniteDimensional.fintypeBasisIndex B
   have hcard : Fintype.card b = c := by
     rw [← Module.finrank_eq_card_basis B, Module.finrank_fin_fun]
   let e : Fin c ≃ b := (Fintype.equivFinOfCardEq hcard).symm
@@ -47,7 +47,7 @@ theorem exists_ne_zero_mulVec_eq_zero_of_minors_eq_zero {κ : Type u} [Field κ]
     rw [he]
     exact hbli.comp e e.injective
   have hu :=
-    (Matrix.linearIndependent_rows_iff_isUnit (A := Matrix.of fun a k => M (idx a) k)).1 hli
+    (Matrix.linearIndependent_row_iff_isUnit (A := Matrix.of fun a k => M (idx a) k)).1 hli
   exact ((Matrix.isUnit_iff_isUnit_det _).1 hu).ne_zero (h idx)
 
 end MinorsAndDehomogenization

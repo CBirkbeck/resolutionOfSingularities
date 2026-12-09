@@ -37,6 +37,7 @@ theorem linearIndependent_evalMonomial_mul_basis_pow (hκ : ∀ c : κ, ∃ c', 
 section
 variable [IsDomain (M ⊗[κ] A)] (hR : Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.IsTrivialNormWithResidueField κ M)
 
+omit [Fact (Nat.Prime p)] in
 theorem charP_fractionField : CharP (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.GaussField A hR) p :=
   charP_of_injective_ringHom (((Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.rightToGaussField hR).comp (algebraMap κ A)).injective) p
 
@@ -80,13 +81,14 @@ theorem norm_pow_le_norm_sum_evalMonomial_mul_pow (hκ : ∀ c : κ, ∃ c', c' 
   obtain ⟨r0, hr0⟩ := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.exists_supNorm_eq_nnnorm _ hc
   have hr0S : r0 ∈ S := by
     refine Finset.mem_biUnion.mpr ⟨J, Finset.mem_univ _, Finsupp.mem_support_iff.mpr ?_⟩
-    intro h; rw [h, nnnorm_zero] at hr0; exact hc (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.supNorm_eq_zero.mp hr0)
+    intro h; rw [h, nnNorm_zero] at hr0; exact hc (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.supNorm_eq_zero.mp hr0)
   have := horth (J, ⟨r0, hr0S⟩)
   rw [Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_tensorToGaussField]
   calc ((Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm b (N J) : NNReal) : ℝ) ^ p = ‖c J r0 ^ p‖ := by
         rw [norm_pow]; congr 1; unfold Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm; rw [hr0]; rfl
     _ ≤ _ := this
 
+omit [Fact (Nat.Prime p)] [CharP κ p] [DecidableEq σ] in
 theorem prod_rightEmbedding_pow_eq_evalMonomial (u : σ → A) (I : σ → Fin p) :
     ∏ m, Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.rightToGaussField hR (u m) ^ (I m : ℕ) = Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.rightToGaussField hR (evalMonomial u I) := by
   simp [evalMonomial, map_prod, map_pow]
@@ -96,8 +98,7 @@ theorem exists_tensorEmbedding_eq_sum_evalMonomial_mul_pow (hM : ∀ m : M, ∃ 
   classical
   have : CharP (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.GaussField A hR) p := charP_fractionField hR
   have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
-  induction t using TensorProduct.induction_on with
-  | zero => exact ⟨fun _ => 0, by simp [zero_pow hp0]⟩
+  induction t using TensorProduct.inductionOn with
   | tmul m x =>
     obtain ⟨ax, hax, -⟩ := hu x
     obtain ⟨m', hm'⟩ := hM m

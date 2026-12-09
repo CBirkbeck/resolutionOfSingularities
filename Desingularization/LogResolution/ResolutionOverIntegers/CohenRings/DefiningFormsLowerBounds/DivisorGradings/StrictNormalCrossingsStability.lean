@@ -36,20 +36,20 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hQuotRegular : QuotientByHomogeneousPartIsRegular Λ) : StrictNormalCrossingsOfHomogeneousPart Λ := by
   intro K _ _ _ n G B π S hBfg hBfrac hBinv hSfin hgen hShom q q0 hq hq0 hle hhom hsum hsnc
   classical
-  haveI := hq
-  haveI := hq0
-  haveI : IsNoetherianRing B :=
+  have := hq
+  have := hq0
+  have : IsNoetherianRing B :=
     have : Algebra.FiniteType Λ B := (Subalgebra.fg_iff_finiteType _).1 hBfg
     Algebra.FiniteType.isNoetherianRing Λ _
-  haveI := isLocalRing_localizationAt q0
-  haveI := isNoetherianRing_localizationAt q0
-  haveI := isLocalRing_localizationAt q
-  haveI := isNoetherianRing_localizationAt q
+  have := isLocalRing_localizationAt q0
+  have := isNoetherianRing_localizationAt q0
+  have := isLocalRing_localizationAt q
+  have := isNoetherianRing_localizationAt q
   have hπ0 : π (localizationAt B q0) = spanIn (localizationAt B q0) S := hgen.2 _ ⟨q0, hq0, rfl⟩
   have hπ0sub : π (localizationAt B q0) ⊆ localizationAt B q0 := by
     rw [hπ0]; exact spanIn_subset (hgen.1.trans (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsTiltPointOfChartTilt.le_localizationAt B q0))
   obtain ⟨hreg0, s, x0, α, hx0, hα, hπx0⟩ := exists_monomial_generator_of_isStrictNormalCrossingsPrincipal π (localizationAt B q0) hπ0sub hsnc
-  haveI := hreg0
+  have := hreg0
   obtain ⟨hp, -⟩ := prime_and_not_dvd_of_isPartOfRegularSystemOfParameters x0 hx0
   set X0 : localizationAt B q0 := ∏ l, x0 l ^ α l with hX0def
   have hX0 : X0 ≠ 0 := Finset.prod_ne_zero_iff.2 fun l _ => pow_ne_zero _ (hp l).ne_zero
@@ -69,7 +69,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hxt : IsPartOfRegularSystemOfParameters (fun i => toLocalization B q0 (tt i)) := isPartOfRegularSystemOfParameters_of_eq_unit_mul hx0 v hv htv
   have hfib := hQuotRegular K n G B hBfg hBfrac hBinv q q0 hq hq0 hle hhom hsum
   obtain ⟨hreg, hxR⟩ := isRegularLocalRing_localizationAt_of_homogeneous_le G hBinv hle hhom hsum hfib tt htG hxt
-  haveI := hreg
+  have := hreg
   let X : K := ∏ l, (tt l : K) ^ α l
   have hXhom : IsHomogeneous G X := isHomogeneous_prod_pow G _ htG α
   have hx0e : ∀ l, x0 l = ↑((hv l).unit⁻¹) * toLocalization B q0 (tt l) := fun l => by

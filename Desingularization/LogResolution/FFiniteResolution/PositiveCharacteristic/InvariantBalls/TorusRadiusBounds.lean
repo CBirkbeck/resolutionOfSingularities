@@ -19,7 +19,7 @@ theorem exists_mvPolynomial_of_mem_adjoin (i : K →ₐ[k] K') (v : Fin s → K'
       · exact hr
       · exact R₀.zero_mem
     · refine ⟨MvPolynomial.X a, fun d => ?_, by rw [MvPolynomial.eval₂_X]⟩
-      rw [MvPolynomial.coeff_X']; split_ifs
+      rw [MvPolynomial.coeff_X]; split_ifs
       · exact R₀.one_mem
       · exact R₀.zero_mem
   | algebraMap r =>
@@ -53,7 +53,7 @@ end
 
 variable {η : SeminormPoint k K} {η' : SeminormPoint k K'} {i : K →ₐ[k] K'} {v : Fin s → K'} {c : Fin s → ℝ}
 
-theorem toFun_eval_le (hg : IsGaussExtension i v c η η') (hR' : η'.R = ⊤) (hc0 : ∀ a, 0 ≤ c a)
+theorem toFun_eval_le (hg : IsGaussExtension i v c η η') (hR' : η'.R = ⊤) (_ : ∀ a, 0 ≤ c a)
     (P : MvPolynomial (Fin s) K) (t : ℝ) (ht : 0 ≤ t) (h : ∀ d, η.v (P.coeff d) * radiusPow c d ≤ t) :
     η'.v (MvPolynomial.eval₂ (i : K →+* K') v P) ≤ t := by
   rw [MvPolynomial.eval₂_eq]

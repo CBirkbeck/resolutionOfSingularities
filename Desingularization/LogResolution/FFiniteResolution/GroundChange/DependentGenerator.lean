@@ -11,8 +11,10 @@ variable {E : Type u} [NormedField E] {m M1 : ℕ}
 noncomputable def relCoeffAddRow (a : Matrix (Fin M1) (Fin m) E) (w : Fin m → E) : Matrix (Fin (M1 + 1)) (Fin m) E :=
   fun r l => Fin.lastCases (w l) (fun r0 => a r0 l) r
 
+omit [NormedField E] in
 @[simp] lemma relCoeffAddRow_castSucc (a : Matrix (Fin M1) (Fin m) E) (w : Fin m → E) (r : Fin M1) (l : Fin m) :
     relCoeffAddRow a w (Fin.castSucc r) l = a r l := by simp [relCoeffAddRow]
+omit [NormedField E] in
 @[simp] lemma relCoeffAddRow_last (a : Matrix (Fin M1) (Fin m) E) (w : Fin m → E) (l : Fin m) :
     relCoeffAddRow a w (Fin.last M1) l = w l := by simp [relCoeffAddRow]
 
@@ -110,7 +112,7 @@ lemma evalFrame_restrictYZero_relCoeffAddRow_last {m M1 : ℕ} (M : Matrix (Fin 
     simp only [Finset.sum_mul]
     rw [Finset.sum_comm]
     simp only [mul_assoc, ← Finset.mul_sum, ← Matrix.mul_apply, hM, Matrix.one_apply, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   have hP : ∀ l', ∑ l, ι (∑ k, β k * M k l) * ι (M⁻¹ l l') = ι (β l') := by
     intro l'; rw [← hE l', map_sum]; simp only [map_mul]
   change evalFrame ι x (restrictYZero ((X (Sum.inr (Fin.last M1)) : MvPowerSeries (Fin m ⊕ Fin (M1 + 1)) E) +

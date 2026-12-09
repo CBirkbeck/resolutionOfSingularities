@@ -50,10 +50,10 @@ theorem linearCoeffDerivation_paramCoord {r : ℕ} {C : MixedCoordinates K r} {T
       MvPowerSeries.C (paramCoord C e i) + MvPowerSeries.C (paramRadius C T e i) * MvPowerSeries.X i) (j i : Fin p.N) :
     linearCoeffDerivation p.τ p.id0 j (paramCoord C e i) = if j = i then paramRadius C T e i else 0 := by
   classical
-  rw [linearCoeffDerivation_apply, hy, map_add, coeff_C, if_neg (by simp), zero_add, coeff_C_mul, coeff_X]
+  rw [linearCoeffDerivation_apply, hy, map_add, coeff_C, ite_eq_right (by simp), zero_add, coeff_C_mul, coeff_X]
   by_cases hji : j = i
   · subst hji
     simp
-  · rw [if_neg (fun h => hji (Finsupp.single_left_injective one_ne_zero h)), if_neg hji, mul_zero]
+  · rw [ite_eq_right (fun h => hji (Finsupp.single_left_injective one_ne_zero h)), ite_eq_right hji, mul_zero]
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MixedReparametrization

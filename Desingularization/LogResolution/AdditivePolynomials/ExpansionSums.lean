@@ -9,7 +9,7 @@ variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K] {P : Type u
   (S : ExpansionData k P η M m)
 
 lemma isRestricted_sum_smul_expansion {r : ℕ} (c : Fin r → P) (h : Fin r → M) : Desingularization.NonarchimedeanAnalysis.IsRestricted (∑ s, c s • S.ex (h s)) :=
-  isRestricted_sum _ _ fun s _ => isRestricted_smul _ (S.restr _)
+  isRestricted_sum _ _ fun _ _ => isRestricted_smul _ (S.restr _)
 
 lemma hasBoundedCoeffs_sum_smul_expansion {r : ℕ} (c : Fin r → P) (h : Fin r → M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • S.ex (h s)) :=
   hasBoundedCoeffs_of_isRestricted (S.isRestricted_sum_smul_expansion c h)

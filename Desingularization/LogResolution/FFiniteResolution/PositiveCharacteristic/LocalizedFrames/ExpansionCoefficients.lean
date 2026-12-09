@@ -12,17 +12,21 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPoint_of_mem_variety (hV : BirationalSubalgebras.VarietyProperties k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {R : Subalgebra k K} (hR : R ∈ X) :
     BirationalSubalgebras.IsPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := hV.pt hX hR
   exact ⟨A, hA, hRA⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem le_of_mem_spec (hB : BirationalSubalgebras.SubalgebraSpecProperties k) {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R :=
   (hB.spec_iff.1 h).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ normalization A := fun x hx =>
   Algebra.subset_adjoin (isIntegral_algebraMap (x := (⟨x, hx⟩ : A)))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem span_pow_le_one {R : Subalgebra k K} {S : Set K} (hS : S ⊆ R) (n : ℕ) :
     (Submodule.span R S) ^ n ≤ (1 : Submodule R K) := by
   have h1 : Submodule.span R S ≤ 1 := by
@@ -34,6 +38,7 @@ theorem span_pow_le_one {R : Subalgebra k K} {S : Set K} (hS : S ⊆ R) (n : ℕ
   | zero => simp
   | succ n ih => rw [pow_succ]; exact (mul_le_mul' ih h1).trans (by rw [one_mul])
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_of_mem_powIdeal {R : Subalgebra k K} {I : IdealSheaf k K} (hI : I R ⊆ R) {n : ℕ} {f : K} (hf : f ∈ powIdeal I n R) :
     f ∈ R := by
   have := span_pow_le_one hI n hf
@@ -41,6 +46,7 @@ theorem mem_of_mem_powIdeal {R : Subalgebra k K} {I : IdealSheaf k K} (hI : I R 
   obtain ⟨r, rfl⟩ := this
   exact r.2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isFractionSubalgebra_of_adjoin_eq_top {D : Subalgebra k K} (h : IntermediateField.adjoin k (D : Set K) = ⊤) : BirationalSubalgebras.IsFractionSubalgebra D := by
   intro x
   have hx : x ∈ IntermediateField.adjoin k (D : Set K) := by rw [h]; trivial
@@ -50,10 +56,12 @@ theorem isFractionSubalgebra_of_adjoin_eq_top {D : Subalgebra k K} (h : Intermed
   · exact ⟨0, D.zero_mem, 1, D.one_mem, one_ne_zero, by simp [h0]⟩
   · exact ⟨r, hr, s, hs, h0, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem apply_subset_of_isCoherentIdeal (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {J : IdealSheaf k K} (hJ : IsCoherentIdeal X J)
     {R : Subalgebra k K} (hR : R ∈ X) : J R ⊆ R :=
   (L.idls.at_pt (isOpenIn_self L.var hX) hJ hR).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem expansion_inv_eq_C (p : LocalPresentation k K) {T : K} (hT : T ≠ 0) (h : p.τ T = C T) : p.τ T⁻¹ = C T⁻¹ := by
   have h1 : p.τ T⁻¹ * C T = 1 := by rw [← h, ← map_mul, inv_mul_cancel₀ hT, map_one]
   calc p.τ T⁻¹ = p.τ T⁻¹ * (C T * C T⁻¹) := by rw [← map_mul, mul_inv_cancel₀ hT, map_one, mul_one]
@@ -63,6 +71,7 @@ end
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_of_dominates_map (L : CommutativeAlgebraHypotheses k) {s : IdealSheaf k A.K} {y : Subalgebra k A.K} (hy : y ∈ normalizedBlowup A.space s) {z : Subalgebra k B.K}
     (hzl : BirationalSubalgebras.IsLocalSubalgebra z) (hyz : Dominates z (y.map i)) {R₁ : Subalgebra k A.K} (hR₁ : R₁ ∈ A.space)
     (h1 : Dominates z (R₁.map i)) : Dominates y R₁ := by
@@ -70,6 +79,7 @@ theorem dominates_of_dominates_map (L : CommutativeAlgebraHypotheses k) {s : Ide
   have := L.var.dom_eq A.F.var hR₂ hR₁ (isLocalSubalgebra_comap hzl) (dominates_trans (dominates_comap_of_dominates_map hyz) hd) (dominates_comap_of_dominates_map h1)
   rw [← this]; exact hd
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCoeffsIn_expansion_of_mem_dominated (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) (Fm : FamilyProperties k) (hcube : IsCubeOneVariable A B i T N) {s : IdealSheaf k A.K}
     {y : Subalgebra k A.K} (hyV : y ∈ normalizedBlowup A.space s) (hyPt : BirationalSubalgebras.IsPoint y) {p : LocalPresentation k B.K}
     (hp : IsBallPresentation i A.boundaryIdeal y ![T] T p) {z : Subalgebra k B.K} (hzPt : BirationalSubalgebras.IsPoint z) (hyz : Dominates z (y.map i))
@@ -97,7 +107,7 @@ theorem hasCoeffsIn_expansion_of_mem_dominated (L : CommutativeAlgebraHypotheses
         ((map_mem_map_iff (i := i)).2 hr))))) (IntermediateField.subset_adjoin _ _ (Algebra.subset_adjoin
         (Or.inl (Or.inl ((map_mem_map_iff (i := i)).2 ht)))))
     · exact IntermediateField.subset_adjoin _ _ (Algebra.subset_adjoin (Or.inl (Or.inr ⟨(), rfl⟩)))
-  · apply FC.keep.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) p.τ
+  · apply FC.keep.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)))) p.τ
     rintro x ((hx | hx) | hx)
     · obtain ⟨r, hr, rfl⟩ := Subalgebra.mem_map.1 hx
       intro d

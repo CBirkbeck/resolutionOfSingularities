@@ -40,7 +40,7 @@ theorem isUnitIn_of_isUnitIn_restrictTo (hB : IsLocalSubalgebra B) (hρ : IsResi
     · simpa using h4
   exact Desingularization.SemistableReduction.BirationalAlgebra.Localizations.IsUnitIn.of_mul_left h3 b.2 g.2
 
-theorem isUnitIn_restrictTo (hρ : IsResidueMap ξ ρ) (h : B ≤ ξ) (b : B) (hu : Desingularization.LogRegularModels.IsUnitIn B b) :
+theorem isUnitIn_restrictTo (_ : IsResidueMap ξ ρ) (h : B ≤ ξ) (b : B) (hu : Desingularization.LogRegularModels.IsUnitIn B b) :
     Desingularization.LogRegularModels.IsUnitIn (residueImage ρ B) (restrictTo ρ h b) := by
   have hb' : (⟨(b : K)⁻¹, hu.2.2⟩ : B) * b = 1 := Subtype.ext (inv_mul_cancel₀ hu.2.1)
   have e : restrictTo ρ h ⟨(b : K)⁻¹, hu.2.2⟩ * restrictTo ρ h b = 1 := by rw [← map_mul, hb', map_one]

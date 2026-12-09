@@ -13,7 +13,7 @@ theorem eq_iSup_finset_of_le_of_forall_le (T : Finset K) (φ : K → ℝ) (hφ :
     have hlt := h2 (E - 1) (by rw [hT]; simp)
     linarith
   obtain ⟨g, hg, hmax⟩ := T.exists_max_image φ hT
-  haveI : Nonempty K := ⟨g⟩
+  have : Nonempty K := ⟨g⟩
   have hE : E = φ g := le_antisymm (h2 _ hmax) (h1 g hg)
   have hin : ∀ f : K, (⨆ (_ : f ∈ T), φ f) ≤ φ g := by
     intro f
@@ -35,6 +35,7 @@ end
 variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [Algebra Λ Kh] [Algebra K Kh]
   [IsScalarTower Λ K Kh] [FaithfulSMul Λ K] [FaithfulSMul Λ Kh]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_isUnitIn_coeff_of_isUnitIn_mvPolynomialEvalCoords (hB : ChartAxioms Λ) (A : Subalgebra Λ K) {n : ℕ} (z : Fin n → Kh) (m : MvPolynomial (Fin n) A)
     {R' : Subalgebra Λ Kh} (hloc : IsLocalSubalgebra R') (hLR : adjoinCoords A z ≤ R') (hu : IsUnitIn R' (mvPolynomialEvalCoords A z m))
     {R : Subalgebra Λ K} (hAR : A ≤ R) (hd : Dominates (comapBase R') R) : ∃ β, IsUnitIn R ((m.coeff β : A) : K) := by

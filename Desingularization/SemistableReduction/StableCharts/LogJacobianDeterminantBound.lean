@@ -18,7 +18,7 @@ theorem infLogJacobianValuation_le_nnnorm_det (hD : DualDerivationsExistUnique k
   set e := indexEquiv C₁ C''
   have hθ1 : θ < 1 := hθε.trans_le (by exact_mod_cast hε1)
   have hbR : ∀ i (g : E), ‖Dr i g‖ * ε ≤ ‖(g : Ω)‖ := fun i g => by exact_mod_cast hb i g
-  rw [derivationMatrix_eq_mul hD C₁ C'' hd P hPE Dr, det_mul, nnnorm_mul]
+  rw [derivationMatrix_eq_mul hD C₁ C'' hd P hPE Dr, det_mul, nnNorm_mul]
   set c : ℝ≥0 := θ.toNNReal / ε
   have hεpos : (0 : ℝ≥0) < ε := by
     have : (0 : ℝ) < ε := hθ0.trans_lt hθε
@@ -31,7 +31,7 @@ theorem infLogJacobianValuation_le_nnnorm_det (hD : DualDerivationsExistUnique k
     have := norm_derivationMatrix_sub_one_le hKE C₁ C'' hd P hPE θ ε hθ0 hθε (by exact_mod_cast hε1) hP Dr hDr hbR i i'
     have h2 : ((‖Dr i ⟨P (coordInField C'' (e i')), hPE _⟩ / P (chartNu C'' (e i')) - (1 : Matrix C₁.CoordinateIndex C₁.CoordinateIndex Ω) i i'‖₊ : ℝ≥0) : ℝ)
         ≤ ((c : ℝ≥0) : ℝ) := by
-      simp only [coe_nnnorm, c, NNReal.coe_div, Real.coe_toNNReal _ hθ0]; exact this
+      simp only [coe_nnNorm, c, NNReal.coe_div, Real.coe_toNNReal _ hθ0]; exact this
     exact_mod_cast h2
   rw [hB, one_mul]
   set Jk : Matrix C₁.CoordinateIndex C₁.CoordinateIndex K :=

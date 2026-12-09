@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {σ : Type} {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist Q] in
 theorem coeffsNormLeOne_powerSeries_iff (f : PowerSeries Q) : CoeffsNormLeOne f ↔ ∀ n, ‖PowerSeries.coeff n f‖ ≤ 1 := by
   constructor
   · intro h n; exact h (Finsupp.single () n)
@@ -28,6 +29,7 @@ theorem norm_coeff_mul_le_of_coeffsNormLeOne {a b : MvPowerSeries σ Q} {A : ℝ
 theorem coeffsNormLeOne_mul {a b : MvPowerSeries σ Q} (ha : CoeffsNormLeOne a) (hb : CoeffsNormLeOne b) : CoeffsNormLeOne (a * b) :=
   norm_coeff_mul_le_of_coeffsNormLeOne zero_le_one ha hb
 
+omit [IsUltrametricDist Q] in
 theorem coeffsNormLeOne_one : CoeffsNormLeOne (1 : MvPowerSeries σ Q) := by
   classical
   intro I
@@ -44,11 +46,13 @@ theorem norm_coeff_sub_le {a b : MvPowerSeries σ Q} {A : ℝ} (ha : ∀ I, ‖M
   intro I; rw [map_sub, sub_eq_add_neg]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (ha I) (by rw [norm_neg]; exact hb I))
 
+omit [IsUltrametricDist Q] in
 theorem norm_coeff_C_mul_le {a : MvPowerSeries σ Q} {A : ℝ} (c : Q) (ha : ∀ I, ‖MvPowerSeries.coeff I a‖ ≤ A) :
     ∀ I, ‖MvPowerSeries.coeff I (MvPowerSeries.C c * a)‖ ≤ ‖c‖ * A := by
   intro I; rw [MvPowerSeries.coeff_C_mul, norm_mul]
   exact mul_le_mul_of_nonneg_left (ha I) (norm_nonneg _)
 
+omit [IsUltrametricDist Q] in
 theorem norm_coeff_C_le {A : ℝ} (c : Q) (hc : ‖c‖ ≤ A) (hA : 0 ≤ A) :
     ∀ I, ‖MvPowerSeries.coeff I (MvPowerSeries.C c : MvPowerSeries σ Q)‖ ≤ A := by
   classical
@@ -76,6 +80,7 @@ end
 section
 variable {σ : Type} {Q : Type u} [Field Q] (p : ℕ) [hp : Fact p.Prime] [CharP Q p]
 
+omit hp in
 theorem charP_mvPowerSeries : CharP (MvPowerSeries σ Q) p :=
   charP_of_injective_algebraMap (algebraMap Q (MvPowerSeries σ Q)).injective p
 

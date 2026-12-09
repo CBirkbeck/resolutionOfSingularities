@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mulIdeal_addIdeal_center_mem_spec_adjoin_div (hL : Cubes.LocalAlgebraInputs k) (hC : Cubes.NormCalculus k) (A : LocalizedFrame k) (s a b : Desingularization.LogRegularModels.IdealSheaf k A.K) (w : A.Point)
     (y y' : Subalgebra k A.K) (f g : A.K) (hs : A.F.IsAdmissibleIdeal A.space s) (ha : A.F.IsAdmissibleIdeal A.space a) (hb : A.F.IsAdmissibleIdeal A.space b)
     (hw : w ∈ A.F.tube A.space) (hy : IsCenterOnNormalizedBlowup A.F s w y) (hy' : IsCenterOnNormalizedBlowup A.F (mulIdeal s (addIdeal a b)) w y')
@@ -115,6 +116,7 @@ theorem mulIdeal_addIdeal_center_mem_spec_adjoin_div (hL : Cubes.LocalAlgebraInp
   rw [eq_of_mem_spec_of_dominates hL.base hy'Rs hRsd]
   exact hRsT
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isCube_center_mem_spec_adjoin (hF : Cubes.CubeTorusBallProperties k) (hQ : BallFamilies.CubeBlowupLiesOverBlowup k) (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι]
     (v : ι → B.K) (N : ι → ℕ) (hc : IsCube A B i v N) (s : Desingularization.LogRegularModels.IdealSheaf k A.K) (hs : A.F.IsAdmissibleIdeal A.space s) (z : B.Point)
     (hz : z ∈ B.F.tube B.space) (w : A.Point) (y : Subalgebra k A.K) (y' : Subalgebra k B.K) (p : A.K) (hzw : IsRestriction i z w)
@@ -185,6 +187,7 @@ theorem isCube_center_mem_spec_adjoin (hF : Cubes.CubeTorusBallProperties k) (hQ
       unfold cubeChartOfGenerator; rw [e2]
     exact this ▸ hspec
 
+omit [Desingularization.PerfectBaseField k] in
 theorem centersOnCubesAndBlowups_of_normCalculus (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.CubeTorusBallProperties k) (hC : Cubes.NormCalculus k) (hQ : BallFamilies.CubeBlowupLiesOverBlowup k) : CentersOnCubesAndBlowups k :=
   ⟨fun A B i ι _ v N hc s hs z hz w y y' p hzw hy hy' hp => isCube_center_mem_spec_adjoin hF hQ A B i ι v N hc s hs z hz w y y' p hzw hy hy' hp,
    fun A s a b w y y' f g hs ha hb hw hy hy' hfa hgb hfg => mulIdeal_addIdeal_center_mem_spec_adjoin_div hL hC A s a b w y y' f g hs ha hb hw hy hy' hfa hgb hfg⟩

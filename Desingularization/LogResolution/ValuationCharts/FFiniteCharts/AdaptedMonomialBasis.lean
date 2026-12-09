@@ -3,7 +3,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -98,4 +98,4 @@ theorem isMonomial_and_isAdaptedMonomial_of_basis {K L : IntermediateField k Ω}
     obtain ⟨g, hg, h, hh, hh1, rfl⟩ := mem_centerSubalgebra.1 hf
     exact ValuationChart.HasMonomialDenIn.div ((hD g).1 (hle hg)) ((hD h).1 (hle hh)) (C'.isMonomial_of_valuation_eq_one (hBR hh) hh1)
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

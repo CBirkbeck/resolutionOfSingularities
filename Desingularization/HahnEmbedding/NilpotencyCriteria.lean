@@ -28,7 +28,7 @@ lemma top_le_of_le_sup_range_nilpotent {V : Type*} [AddCommGroup V] {s : Set (Mo
         obtain ⟨w, hw, _, ⟨b, rfl⟩, rfl⟩ := Submodule.mem_sup.1 (h1 (Submodule.mem_top (x := a)))
         obtain ⟨w', hw', c, rfl⟩ := ihk b
         refine ⟨w + T w', add_mem hw (hW T (mem_insert _ _) ⟨w', hw', rfl⟩), c, ?_⟩
-        rw [pow_succ', map_add, add_assoc, Module.End.mul_apply]
+        rw [pow_succ', map_add, add_assoc, mul_apply_eq_comp]
     obtain ⟨k, hk⟩ := hn T (mem_insert _ _)
     intro a _
     obtain ⟨w, hw, b, rfl⟩ := h2 k a
@@ -49,7 +49,7 @@ lemma eq_bot_of_le_closure_commutator {Q : Type*} [Group Q] {p m : ℕ} (hp : p.
     (A : Subgroup Q) [A.Normal] (hA : ⁅A, A⁆ = ⊥) {s : Set Q} (hs : s.Finite)
     (hc : ∀ b ∈ s, ∀ c ∈ s, ∀ a ∈ A, ⁅a, ⁅b, c⁆⁆ = 1)
     (h : A ≤ Subgroup.closure {z | ∃ a ∈ A, ∃ b ∈ s, z = ⁅a, b⁆}) : A = ⊥ := by
-  letI : CommGroup A := { (inferInstance : Group A) with
+  let : CommGroup A := { (inferInstance : Group A) with
     mul_comm := fun a b => Subtype.ext (commutatorElement_eq_one_iff_mul_comm.1
       (Subgroup.mem_bot.1 (hA ▸ Subgroup.commutator_mem_commutator a.2 b.2))) }
   let φ : Q →* Module.End ℤ (Additive A) :=
@@ -62,7 +62,7 @@ lemma eq_bot_of_le_closure_commutator {Q : Type*} [Group Q] {p m : ℕ} (hp : p.
   have h0 : ((p : ℕ) : Module.End ℤ (Additive A)) ^ m = 0 := by
     rw [← Nat.cast_pow]
     refine LinearMap.ext fun a => ?_
-    rw [Module.End.natCast_apply, LinearMap.zero_apply]
+    rw [natCast_apply_eq_smul, LinearMap.zero_apply]
     apply Additive.toMul.injective
     rw [toMul_nsmul]
     exact Subtype.ext (hexp _)
@@ -119,12 +119,12 @@ lemma eq_bot_of_le_commutator_top {K : Type*} [Group K] [hK : Group.IsSolvable K
     | succ i ih =>
       have : (Subgroup.derivedSeries K (i + 1)).Normal := Subgroup.derivedSeries_normal K _
       set M := ⁅N, Subgroup.derivedSeries K (i + 1)⁆ ⊔ ⁅N, N⁆ with hM
-      haveI : M.Normal := by rw [hM]; infer_instance
+      have : M.Normal := by rw [hM]; infer_instance
       obtain ⟨s, fs, hs, hle⟩ := hfin (Subgroup.derivedSeries K i)
       let f := QuotientGroup.mk' M
       have hf : Function.Surjective f := QuotientGroup.mk'_surjective M
       have hk : f.ker = M := QuotientGroup.ker_mk' M
-      haveI : (N.map f).Normal := Subgroup.Normal.map inferInstance f hf
+      have : (N.map f).Normal := Subgroup.Normal.map inferInstance f hf
       have hNN : (⁅N, N⁆ : Subgroup K).map f = ⊥ := by
         rw [Subgroup.map_eq_bot_iff, hk]; exact le_sup_right
       rw [← hk, ← Subgroup.map_eq_bot_iff]

@@ -40,6 +40,7 @@ private theorem pairwise_of_forall₂_of_pairwise {α β : Type*} {P : α → β
     obtain ⟨b, hb, hbb⟩ := exists_mem_of_forall₂_of_mem_right hrest hb'
     exact hT _ _ _ _ hab hbb (hS.1 b hb)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem chainLiftsToEquivariant_of_chainProperties (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hM : ModelProperties k) (hCh : ChainProperties k) (hSA : PowerSeriesMapProperties k)
     (hK : PreservationProperties k) (hAlg : CarrierBaseChange k) (hSubm : LogSubmersiveOfLogJacobianUnit k) : ChainLiftsToEquivariant k := by
   intro K _ _ j F V W F' V' c hW hVW hinv _hV'o hV'v hover heqv hG hyp

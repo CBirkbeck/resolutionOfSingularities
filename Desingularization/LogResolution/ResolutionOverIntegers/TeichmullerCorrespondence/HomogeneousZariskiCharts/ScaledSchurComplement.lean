@@ -92,7 +92,7 @@ theorem exists_principal_minor_ne_zero (W : Matrix ι ι K) (hW : W * W = W) (h0
     ext k
     rcases k with _ | k
     · simp
-    · rw [coeff_C, if_neg (by omega), hcoeff _ (by omega)]
+    · rw [coeff_C, ite_eq_right (by omega), hcoeff _ (by omega)]
   have e0 := hev 0
   have e1 := hev (-1)
   rw [hpC, eval_C] at e0 e1
@@ -126,6 +126,7 @@ theorem scaledSchurComplement_mul_self (A : Matrix ι ι R) (hA : A * A = A) (J 
   rw [hA] at e1 e2 e3 e4
   exact blockSchurComplement_mul_self (topLeftBlock A J) (topRightBlock A J) (bottomLeftBlock A J) (bottomRightBlock A J) e1.symm e2.symm e3.symm e4.symm
 
+omit [Fintype ι] in
 theorem map_scaledSchurComplement {R' : Type*} [CommRing R'] (φ : R →+* R') (A : Matrix ι ι R) (J : Finset ι) :
     (scaledSchurComplement A J).map φ = scaledSchurComplement (A.map φ) J := by
   have hP : (topLeftBlock A J).map φ = topLeftBlock (A.map φ) J := rfl
@@ -147,6 +148,7 @@ end
 section
 variable {K : Type*} [Field K] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+omit [Fintype ι] in
 theorem det_union_eq_mul_det_scaledSchurComplement (A : Matrix ι ι K) (J : Finset ι) (hJ : (topLeftBlock A J).det ≠ 0) (I : Finset {x // x ∉ J}) :
     (topLeftBlock A (J ∪ I.map (Function.Embedding.subtype _))).det =
       (topLeftBlock A J).det * (((topLeftBlock A J).det⁻¹ • scaledSchurComplement A J).submatrix (Subtype.val : I → _) Subtype.val).det := by
@@ -194,7 +196,7 @@ theorem exists_scaledSchurComplement_eq_zero (A : Matrix ι ι K) (hA : A * A = 
     have : IsEmpty {x // x ∈ (∅ : Finset ι)} := ⟨fun x => absurd x.2 (Finset.notMem_empty _)⟩
     rw [Matrix.det_isEmpty]; exact one_ne_zero
   obtain ⟨J, hJ, hmax⟩ := Finset.exists_max_image
-    (Finset.univ.filter fun J : Finset ι => (topLeftBlock A J).det ≠ 0) Finset.card ⟨∅, by simpa using h0⟩
+    (Finset.univ.filter fun J : Finset ι => (topLeftBlock A J).det ≠ 0) Finset.card ⟨∅, by simp⟩
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hJ hmax
   refine ⟨J, hJ, ?_⟩
   by_contra hW

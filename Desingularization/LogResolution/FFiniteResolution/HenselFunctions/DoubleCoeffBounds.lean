@@ -208,13 +208,13 @@ theorem aeval_truncatedSystem {κ A : Type u} {B : Type*} [Field κ] [CommRing A
     (P : HenselianFunctions.ImplicitPresentation κ I) (M : ℕ) (Y : Fin P.m → B) (j : Fin P.m) :
     aeval Y (truncatedSystem P M j) = aeval (Sum.elim Y fun l =>
       aeval (fun i => Y (P.arg l i)) (MvPolynomial.map (algebraMap κ A) (truncatedSeries P M l))) (P.G j) := by
-  rw [truncatedSystem, aeval_bind₁]
+  rw [truncatedSystem, comp_aeval_apply]
   congr 2
   funext x
   rcases x with a | l
   · simp [truncationSubst]
   · simp only [truncationSubst, Sum.elim_inr]
-    rw [aeval_bind₁]
+    rw [comp_aeval_apply]
     simp only [aeval_X]
 
 end
@@ -391,7 +391,7 @@ theorem doubleCoeffSmall_add {τ σ : Type*} {p q : MvPolynomial τ (MvPolynomia
 
 theorem doubleCoeffSmall_neg {τ σ : Type*} {p : MvPolynomial τ (MvPolynomial σ v.integer)} (hp : DoubleCoeffSmall v p) :
     DoubleCoeffSmall v (-p) := fun d d' => by
-  rw [MvPolynomial.coeff_neg, MvPolynomial.coeff_neg, Subring.coe_neg, Valuation.map_neg]; exact hp d d'
+  rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, Subring.coe_neg, Valuation.map_neg]; exact hp d d'
 
 theorem doubleCoeffSmall_zero {τ σ : Type*} : DoubleCoeffSmall v (0 : MvPolynomial τ (MvPolynomial σ v.integer)) := fun d d' => by simp
 
@@ -405,7 +405,7 @@ theorem doubleCoeffSmall_mul_left {τ σ : Type*} (p : MvPolynomial τ (MvPolyno
   push_cast
   refine v.map_sum_lt one_ne_zero fun y _ => ?_
   rw [map_mul]
-  exact mul_lt_one_of_nonneg_of_lt_one_right ((p.coeff x.1).coeff y.1).2 bot_le (hq x.2 y.2)
+  exact (mul_le_of_le_one_left bot_le ((p.coeff x.1).coeff y.1).2).trans_lt (hq x.2 y.2)
 
 theorem doubleCoeffSmall_C {τ σ : Type*} (p : MvPolynomial σ v.integer) (hp : ∀ d, v ((p.coeff d : v.integer) : K) < 1) :
     DoubleCoeffSmall v (C p : MvPolynomial τ (MvPolynomial σ v.integer)) := fun d d' => by
@@ -461,7 +461,7 @@ theorem coeff_coeff_mem_of_doubleCoeffValues_subset {τ σ : Type*} (q : MvPolyn
       simp only [doubleCoeffValues, Finset.coe_biUnion, Finset.coe_image, Set.mem_iUnion, Set.mem_image, Finset.mem_coe]
       exact ⟨d, hd, d', hd', rfl⟩
     · rw [notMem_support_iff.1 hd']; exact R.zero_mem
-  · rw [notMem_support_iff.1 hd]; simpa using R.zero_mem
+  · rw [notMem_support_iff.1 hd]; simp
 
 end
 
@@ -470,7 +470,7 @@ theorem hasCaptureDecomposition : HasCaptureDecomposition.{u} := by
   intro K _ v κ hκ F _ _ _ _ e f hf μ hμ0 hμ1
   classical
   obtain ⟨a₀, hf⟩ := hf
-  letI := algebraSubfieldMvPolynomial κ v.integer (toSubring_le_integer_of_valuation_eq_one v κ hκ) e
+  let := algebraSubfieldMvPolynomial κ v.integer (toSubring_le_integer_of_valuation_eq_one v κ hκ) e
   obtain ⟨P, z, -, hsol⟩ := hf
   obtain ⟨l, c, M, y₁, hl, hc, hM, hlM, hy₁0, hy₁arg, hdet, θ₀, hθ₀, hov⟩ := exists_overconvergent_truncatedSystem v P μ hμ0 hμ1
   let N := Fintype.card (Σ l : Fin P.r, Fin (P.n l))
@@ -564,7 +564,7 @@ theorem hasCaptureDecomposition : HasCaptureDecomposition.{u} := by
     hsmall _ (by
       rw [map_sub, hGR j, map_mul, map_C, map_C, map_X]
       exact hGs j)
-  letI := algebraSubfieldMvPolynomial κ R hκR e
+  let := algebraSubfieldMvPolynomial κ R hκR e
   let P'' : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ImplicitPresentation κ (spanSmallConstants v R e) := presentationAtZero (spanSmallConstants v R e) (P.m + N) N (fun k => P.n (eσ.symm k).1)
     (fun k j => finSumFinEquiv (Sum.inr (eσ ⟨(eσ.symm k).1, j⟩)))
     (fun k => Desingularization.LogResolution.ThickLocalUniformization.CoefficientNormBounds.tailSeries M (P.φ (eσ.symm k).1 : (Fin (P.n (eσ.symm k).1) →₀ ℕ) → κ) (eσ.symm k).2)
@@ -574,7 +574,7 @@ theorem hasCaptureDecomposition : HasCaptureDecomposition.{u} := by
   let sol : (MvPolynomial (Fin e) R →+* F) → Fin P''.m → F := fun π =>
     if h : IsAdmissible (spanSmallConstants v R e) π then (hS'' π h).exists.choose else 0
   have hsolS : ∀ π (h : IsAdmissible (spanSmallConstants v R e) π), P''.IsSolutionAt π (sol π) := fun π h => by
-    simp only [sol, dif_pos h]; exact (hS'' π h).exists.choose_spec
+    simp only [sol, dite_eq_left h]; exact (hS'' π h).exists.choose_spec
   refine ⟨fun π => eval₂ π (Sum.elim (sol π) (P''.seriesValue π (sol π))) ZR,
     aeval (Sum.elim P''.y₀ fun k => algebraMap κ _ (P''.φ k 0)) ZR,
     ⟨P'', ZR, by rw [sub_self]; exact Ideal.zero_mem _, fun π hπ y hy => by
@@ -583,7 +583,7 @@ theorem hasCaptureDecomposition : HasCaptureDecomposition.{u} := by
     rw [norm_mul]
     have : ‖PV ν‖ ≤ 1 := by
       have h := hP ν; have : ‖PV ν‖₊ ≤ 1 := h ▸ ν.2; exact this
-    exact mul_le_one₀ this (norm_nonneg _) (hs i)
+    exact (mul_le_of_le_one_left (norm_nonneg _) this).trans (hs i)
   set π := evalPoint (PV.comp (Subring.inclusion hR)) fun i => PV ν * s i with hπdef
   have hπ : IsAdmissible (spanSmallConstants v R e) π := isAdmissible_evalPoint v R hR _ (fun r => hP _) _ hνs
   have hsl := hsolS π hπ
@@ -604,14 +604,14 @@ theorem hasCaptureDecomposition : HasCaptureDecomposition.{u} := by
         PV (μ ^ 2) * y'' (finSumFinEquiv (Sum.inl (P.arg (eσ.symm k).1 (eσ.symm k).2))) := fun k => by
     have h := hK1 (finSumFinEquiv (Sum.inr k))
     simp only [GV, Equiv.symm_apply_apply, Sum.elim_inr, Equiv.symm_apply_apply, eval₂_mul, eval₂_sub, eval₂_C,
-      eval₂_X, Uv, wv, hx, Sum.elim_inl] at h
+      eval₂_X, Uv, wv, hx] at h
     have h2 : π₀ (y₁ (P.arg (eσ.symm k).1 (eσ.symm k).2)) = evalPoint PV (fun i => PV ν * s i) (yt (eσ.symm k)) := by
       rw [hyt2 (eσ.symm k), map_one, one_mul, hπ₀, ← evalPoint_scaleVariables]
     rw [h2]
     have h3 := (mul_eq_zero.1 h).resolve_left (by simpa [evalPoint] using hPc)
     have : evalPoint PV (fun i => PV ν * s i) (C (μ ^ 2)) = PV (μ ^ 2) := by simp [evalPoint]
     rw [this] at h3
-    simp only [evalPoint, coe_eval₂Hom, eval₂_C] at h3 ⊢
+    simp only [evalPoint, coe_eval₂Hom] at h3 ⊢
     have h3' : y'' (finSumFinEquiv (Sum.inr k)) - eval₂ PV (fun i => PV ν * s i) (yt (eσ.symm k)) -
         PV (μ ^ 2) * y'' (finSumFinEquiv (Sum.inl (P.arg (eσ.symm k).1 (eσ.symm k).2))) = 0 := h3
     linear_combination h3'

@@ -14,7 +14,7 @@ lemma hasOrderGE_iff_le_order (n : ℕ) (f : MvPowerSeries σ R) : HasOrderGE n 
   · intro h; exact nat_le_order h
   · intro h I hI; exact coeff_of_lt_order (lt_of_lt_of_le (by exact_mod_cast hI) h)
 
-lemma hasOrderGE_zero_left (f : MvPowerSeries σ R) : HasOrderGE 0 f := fun I h => absurd h (Nat.not_lt_zero _)
+lemma hasOrderGE_zero_left (f : MvPowerSeries σ R) : HasOrderGE 0 f := fun _ h => absurd h (Nat.not_lt_zero _)
 
 lemma hasOrderGE_zero (n : ℕ) : HasOrderGE n (0 : MvPowerSeries σ R) := fun I _ => by simp
 

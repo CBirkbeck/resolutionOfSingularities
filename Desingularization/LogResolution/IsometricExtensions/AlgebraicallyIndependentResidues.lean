@@ -11,10 +11,10 @@ variable {P : Type*} [NormedField P] [IsUltrametricDist P]
 def normLeOneSubring {K : Type*} [Field K] (φ : K →+* P) : Subring K where
   carrier := {a | ‖φ a‖ ≤ 1}
   mul_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq, map_mul] at *; exact norm_mul_le_one ha hb
+    simp only [Set.mem_ofPred_eq, map_mul] at *; exact norm_mul_le_one ha hb
   one_mem' := by simp
   add_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq, map_add] at *; exact norm_add_le_one ha hb
+    simp only [Set.mem_ofPred_eq, map_add] at *; exact norm_add_le_one ha hb
   zero_mem' := by simp
   neg_mem' {a} ha := by simpa using ha
 
@@ -59,7 +59,7 @@ lemma exists_norm_eval₂_eq_max_norm_coeff {K : Type*} [Field K] (φ : K →+* 
     ∃ I, ‖eval₂ φ t f‖ = ‖φ (coeff I f)‖ ∧ ∀ J, ‖φ (coeff J f)‖ ≤ ‖φ (coeff I f)‖ := by
   classical
   obtain ⟨I, hI, hmax⟩ := Finset.exists_max_image f.support (fun J => ‖φ (coeff J f)‖)
-    (Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, support_eq_empty]))
+    (Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, support_eq_empty]))
   have hmax' : ∀ J, ‖φ (coeff J f)‖ ≤ ‖φ (coeff I f)‖ := fun J => by
     by_cases hJ : J ∈ f.support
     · exact hmax J hJ

@@ -32,6 +32,7 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {m : ℕ}
 
+omit [IsUltrametricDist Q] in
 lemma subst_mem_span_range_subst (F : Subfield Q) {ι : Type*} (g : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q) {d : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q}
     (hd : ∀ l, constantCoeff (d l) = 0) {x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q} (hx : x ∈ Submodule.span F (Set.range g)) :
     subst d x ∈ Submodule.span F (Set.range fun i => subst d (g i)) := by

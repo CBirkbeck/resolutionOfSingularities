@@ -21,7 +21,7 @@ noncomputable def coeffPushforward {O : Type*} [CommRing O] (R : Subalgebra Λ K
 theorem coeffPushforward_of_mem {O : Type*} [CommRing O] (R : Subalgebra Λ K) (φ : R →+* O) (h : (Fin r → ℤ) → K)
     (q : Fin r → ℤ) (hq : h q ∈ R) : coeffPushforward R φ h q = φ ⟨h q, hq⟩ := by
   unfold coeffPushforward
-  rw [dif_pos hq]
+  rw [dite_eq_left hq]
 
 section
 variable {Q : AddSubmonoid (Fin r → ℤ)} {pz : ULiftInt.{u}} {S : Type u} [CommRing S]
@@ -29,7 +29,7 @@ variable {Q : AddSubmonoid (Fin r → ℤ)} {pz : ULiftInt.{u}} {S : Type u} [Co
 
 theorem monomialOrZero_of_mem (q : Fin r → ℤ) (hq : q ∈ Q) : monomialOrZero ULiftInt.{u} Q (LocalizationQuotient z FF) q = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial ULiftInt.{u} Q (LocalizationQuotient z FF) ⟨q, hq⟩ := by
   unfold monomialOrZero
-  rw [dif_pos hq]
+  rw [dite_eq_left hq]
 
 theorem exists_expansion_map_eq_sum (R : Subalgebra Λ K) (e : Fin r → Kˣ) (φ : R →+* LocalizationQuotient z FF) (hQR : ∀ q ∈ Q, unitMonomial e q ∈ R)
     (hchi : ∀ q : Q, φ ⟨unitMonomial e q, hQR q q.2⟩ = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial ULiftInt.{u} Q (LocalizationQuotient z FF) q) (s : Finset (Fin r → ℤ))
@@ -40,11 +40,11 @@ theorem exists_expansion_map_eq_sum (R : Subalgebra Λ K) (e : Fin r → Kˣ) (�
   refine ⟨∑ q ∈ s, (if hq : q ∈ Q ∧ h q ∈ R then (⟨unitMonomial e q, hQR q hq.1⟩ : R) * ⟨h q, hq.2⟩ else 0), ?_, ?_⟩
   · rw [AddSubmonoidClass.coe_finsetSum]
     refine Finset.sum_congr rfl fun q hq => ?_
-    rw [dif_pos ⟨hsQ hq, hR q hq⟩]
+    rw [dite_eq_left ⟨hsQ hq, hR q hq⟩]
     rfl
   · rw [map_sum]
     refine Finset.sum_congr rfl fun q hq => ?_
-    rw [dif_pos ⟨hsQ hq, hR q hq⟩, map_mul, monomialOrZero_of_mem q (hsQ hq), coeffPushforward_of_mem R φ h q (hR q hq)]
+    rw [dite_eq_left ⟨hsQ hq, hR q hq⟩, map_mul, monomialOrZero_of_mem q (hsQ hq), coeffPushforward_of_mem R φ h q (hR q hq)]
     congr 1
     exact hchi ⟨q, hsQ hq⟩
 
@@ -53,7 +53,8 @@ variable (H : FlatToricBoundaryHypotheses ULiftInt.{u} Q pz S z FF) (R : Subalge
   (hchi : ∀ q : Q, φ ⟨unitMonomial e q, hQR q q.2⟩ = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial ULiftInt.{u} Q (LocalizationQuotient z FF) q)
 
 include H hchi in
-theorem isAntichainModFace_of_isMonomialAntichain {s : Finset (Fin r → ℤ)} (hsQ : ↑s ⊆ (Q : Set (Fin r → ℤ))) (hs : IsMonomialAntichain R e s) :
+omit [IsLocalRing ↥R] in
+theorem isAntichainModFace_of_isMonomialAntichain {s : Finset (Fin r → ℤ)} (_ : ↑s ⊆ (Q : Set (Fin r → ℤ))) (hs : IsMonomialAntichain R e s) :
     IsAntichainModFace Q (unitFace ULiftInt.{u} Q S z) s := by
   rintro q hq q' hq' ⟨b, hb, f, hf, hqf⟩
   apply hs q hq q' hq'
@@ -98,6 +99,7 @@ theorem unitMonomial_mem_monomialSpanOfSet_iff_at_boundary : ∀ E, IsMonoidIdea
   · rintro ⟨b, hb, hu, hqb⟩
     exact ⟨b, (isUnitIn_unitMonomial_iff_mem_unitFace H R e φ hQR hchi ⟨b, hb⟩).1 hu, hqb⟩
 
+omit [IsLocalRing ↥R] in
 theorem mem_of_mem_monomialSpanOfSet (hQR : ∀ q ∈ Q, unitMonomial e q ∈ R) {E : Set (Fin r → ℤ)} (hE : E ⊆ Q) {x : K}
     (hx : x ∈ monomialSpanOfSet R e E) : x ∈ R := by
   rw [monomialSpanOfSet_eq_image_val_monomialIdeal R e hQR hE] at hx
@@ -188,13 +190,13 @@ theorem exists_valuation_at_boundary : ∀ lam : (Fin r → ℤ) →+ ℤ, (∀ 
   classical
   refine ⟨fun x => if hx : x ∈ R then vl (φ ⟨x, hx⟩) else ⊤, ?_, ?_, ?_⟩
   · intro f hfR g hgR
-    simp only [dif_pos hfR, dif_pos hgR, dif_pos (R.mul_mem hfR hgR), dif_pos (R.add_mem hfR hgR)]
+    simp only [dite_eq_left hfR, dite_eq_left hgR, dite_eq_left (R.mul_mem hfR hgR), dite_eq_left (R.add_mem hfR hgR)]
     have e1 : (⟨f * g, R.mul_mem hfR hgR⟩ : R) = ⟨f, hfR⟩ * ⟨g, hgR⟩ := rfl
     have e2 : (⟨f + g, R.add_mem hfR hgR⟩ : R) = ⟨f, hfR⟩ + ⟨g, hgR⟩ := rfl
     rw [e1, e2, map_mul, map_add]
     exact hmul _ _
   · intro f hfR
-    simp only [dif_pos hfR]
+    simp only [dite_eq_left hfR]
     rw [htop]
     constructor
     · intro h
@@ -205,7 +207,7 @@ theorem exists_valuation_at_boundary : ∀ lam : (Fin r → ℤ) →+ ℤ, (∀ 
   · intro s h hEx
     obtain ⟨y, hy, hφy⟩ := exists_expansion_map_eq_sum R e φ hQR hchi s h hEx.1 (fun q hq => (hEx.2.2 q hq).1)
     rw [← hy]
-    simp only [dif_pos y.2]
+    simp only [dite_eq_left y.2]
     rw [show (⟨(y : K), y.2⟩ : R) = y from rfl, hφy]
     exact hexp s _ hEx.1 (isAntichainModFace_of_isMonomialAntichain H R e φ hQR hchi hEx.1 hEx.2.1) (coeffPushforward_notMem_monomialIdeal H R e φ hf hQR hchi hEx)
 

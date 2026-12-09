@@ -20,12 +20,12 @@ theorem isIso_chart_of_functionField_generated (hK : ∀ r : R, algebraMap R K r
     haveI := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
     ∃ σ : (Proj (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range)).functionField ≃+* K,
       ∀ a, σ (chartToFunctionField (Away.map (toHomogeneousIntegralClosure (toUnivariatePolynomial i ρ) (toUnivariatePolynomial_mem i ρ)) (MvPolynomial.X i) a)) = ρ a := by
-  haveI := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
-  haveI : Nonempty (Proj.basicOpen (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range) (imageOfChartVariable (i := i) (ρ := ρ))) :=
+  have := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
+  have : Nonempty (Proj.basicOpen (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range) (imageOfChartVariable (i := i) (ρ := ρ))) :=
     ⟨⟨_, mem_basicOpen_imageOfChartVariable⟩⟩
   have hD := Proj.isAffineOpen_basicOpen (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range) _
     (imageOfChartVariable_mem (i := i) (ρ := ρ)) one_pos
-  haveI hfr := functionField_isFractionRing_of_isAffineOpen _ _ hD
+  have hfr := functionField_isFractionRing_of_isAffineOpen _ _ hD
   let e := Proj.basicOpenIsoAway (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range) _ (imageOfChartVariable_mem (i := i) (ρ := ρ)) one_pos
   let g := (awayHomogeneousIntegralClosureToField (evalOne_imageOfChartVariable_ne_zero (i := i) (ρ := ρ))).comp e.inv.hom
   have hg : Function.Injective g :=
@@ -54,7 +54,7 @@ theorem genericPoint_comp_projMapToProjectiveSpace_eq (hK : ∀ r : R, algebraMa
       E.hom ≫ Spec.map (CommRingCat.ofHom ρ) ≫
           Proj.awayι (totalDegreeGrading R N) (MvPolynomial.X i) (X_mem_totalDegreeGrading_one R N i) one_pos =
         (Proj (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range)).fromSpecStalk (genericPoint _) ≫ projMapToProjectiveSpace (i := i) (ρ := ρ) := by
-  haveI := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
+  have := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
   obtain ⟨σ, hσ⟩ := isIso_chart_of_functionField_generated hK hGen
   let f : CommRingCat.of K ⟶ (Proj (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range)).functionField :=
     CommRingCat.ofHom σ.symm.toRingHom

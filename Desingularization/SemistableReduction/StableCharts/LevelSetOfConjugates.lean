@@ -46,6 +46,7 @@ theorem productChartRing_firstChart_le_secondChart : productChartRing X.C₁ a �
     sup_le_sup_right h2 _
   exact localizationAtCenterSubalgebra_mono h3
 
+omit [IsUltrametricDist Ω] in
 theorem eq_comp_inclusion_of_forall_eq {A B : Subalgebra k Ω} (h : A ≤ B) (π : A →ₐ[k] Ω) (j : Ω →ₐ[k] Ω)
     (h1 : ∀ f : A, π f = j f) : π = (j.comp B.val).comp (Subalgebra.inclusion h) :=
   AlgHom.ext fun f => h1 f

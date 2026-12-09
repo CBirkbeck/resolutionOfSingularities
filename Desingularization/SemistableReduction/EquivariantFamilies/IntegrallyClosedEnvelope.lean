@@ -19,7 +19,7 @@ theorem targetMemInverseDomain_of_existsIntegrallyClosedEnvelope (hSp : Henselia
   intro Z j hj D H₀ hC Dq hDq
   have hC' := hC
   obtain ⟨-, hΘ, -, -, -, -, -, -, -, -, hB, hCS, hAC, hAk, -, ⟨g, hg⟩, -, hGQd, -⟩ := hC'
-  haveI := hCS; haveI := hAC; haveI := hAk
+  have := hCS; have := hAC; have := hAk
   have hRd1 : ∀ f ∈ productChartRing Z.R₁ (Fin.append a Y.c), ‖f‖ ≤ 1 := fun f hf =>
     BallPointLevels.norm_le_one_of_mem_productChartRing Z.R₁ hGQd ⟨f, hf⟩
   obtain ⟨E⟩ := nonempty_stableHenselization hB Z g hg

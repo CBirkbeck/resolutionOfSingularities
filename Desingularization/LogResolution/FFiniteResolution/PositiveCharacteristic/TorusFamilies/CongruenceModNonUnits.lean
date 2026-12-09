@@ -52,6 +52,7 @@ section
 variable {σ : Type} (hb : BirationalSubalgebras.SubalgebraSpecProperties k) {z : Subalgebra k K} (hz : BirationalSubalgebras.IsLocalSubalgebra z)
 include hb hz
 
+omit hb hz in
 theorem hasCoeffsIn_mul {F G : MvPowerSeries σ K} (hF : HasCoeffsIn z F) (hG : HasCoeffsIn z G) :
     HasCoeffsIn z (F * G) := by
   classical
@@ -66,6 +67,7 @@ theorem coeff_mul_mem_nonUnitsIn {F G : MvPowerSeries σ K} (hF : HasCoeffsIn z 
   rw [coeff_mul]
   exact sum_mem_nonUnitsIn hb hz _ _ fun p _ => mul_mem_nonUnitsIn hb hz (hF _) (hG _)
 
+omit hb hz in
 theorem isCongrModNonUnits_refl {F : MvPowerSeries σ K} (hF : HasCoeffsIn z F) : IsCongrModNonUnits z F F :=
   ⟨hF, hF, fun d => by
     simp only [sub_self, map_zero]
@@ -74,7 +76,7 @@ theorem isCongrModNonUnits_refl {F : MvPowerSeries σ K} (hF : HasCoeffsIn z F) 
 theorem isCongrModNonUnits_mul {F F' G G' : MvPowerSeries σ K} (hF : IsCongrModNonUnits z F F') (hG : IsCongrModNonUnits z G G') :
     IsCongrModNonUnits z (F * G) (F' * G') := by
   classical
-  refine ⟨hasCoeffsIn_mul hb hz hF.1 hG.1, hasCoeffsIn_mul hb hz hF.2.1 hG.2.1, fun d => ?_⟩
+  refine ⟨hasCoeffsIn_mul hF.1 hG.1, hasCoeffsIn_mul hF.2.1 hG.2.1, fun d => ?_⟩
   have : F' * G' - F * G = F' * (G' - G) + G * (F' - F) := by ring
   rw [this, map_add]
   exact add_mem_nonUnitsIn hb hz (coeff_mul_mem_nonUnitsIn hb hz hF.2.1 hG.2.2 d) (coeff_mul_mem_nonUnitsIn hb hz hG.1 hF.2.2 d)
@@ -93,7 +95,7 @@ theorem isCongrModNonUnits_pow {F F' : MvPowerSeries σ K} (hF : IsCongrModNonUn
   induction n with
   | zero =>
     simp only [pow_zero]
-    exact isCongrModNonUnits_refl hb hz fun d => by
+    exact isCongrModNonUnits_refl fun d => by
       rw [coeff_one]
       split_ifs
       · exact z.one_mem
@@ -109,7 +111,7 @@ theorem isCongrModNonUnits_prod {ι : Type*} (s : Finset ι) (F F' : ι → MvPo
   induction s using Finset.induction_on with
   | empty =>
     simp only [Finset.prod_empty]
-    exact isCongrModNonUnits_refl hb hz fun d => by
+    exact isCongrModNonUnits_refl fun d => by
       rw [coeff_one]
       split_ifs
       · exact z.one_mem
@@ -126,7 +128,7 @@ theorem isCongrModNonUnits_sum {ι : Type*} (s : Finset ι) (F F' : ι → MvPow
   induction s using Finset.induction_on with
   | empty =>
     simp only [Finset.sum_empty]
-    exact isCongrModNonUnits_refl hb hz fun d => by
+    exact isCongrModNonUnits_refl fun d => by
       simp only [map_zero]
       exact z.zero_mem
   | insert a s ha ih =>
@@ -134,6 +136,7 @@ theorem isCongrModNonUnits_sum {ι : Type*} (s : Finset ι) (F F' : ι → MvPow
     exact isCongrModNonUnits_add hb hz (h a (Finset.mem_insert_self a s))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit hb hz in
 theorem hasCoeffsIn_C {c : K} (hc : c ∈ z) : HasCoeffsIn z (C c : MvPowerSeries σ K) := by
   classical
   intro d
@@ -156,7 +159,7 @@ theorem isCongrModNonUnits_homogenizedSum {ρ : ℕ} (q : MvPolynomial (Fin ρ) 
     IsCongrModNonUnits z (homogenizedSum q D F G) (homogenizedSum q D F' G') := by
   unfold homogenizedSum
   refine isCongrModNonUnits_sum hb hz _ _ _ fun α _ =>
-    isCongrModNonUnits_mul hb hz (isCongrModNonUnits_refl hb hz (hasCoeffsIn_C hb hz (hq α))) ?_
+    isCongrModNonUnits_mul hb hz (isCongrModNonUnits_refl (hasCoeffsIn_C (hq α))) ?_
   exact isCongrModNonUnits_prod hb hz _ _ _ fun i _ =>
     isCongrModNonUnits_mul hb hz (isCongrModNonUnits_pow hb hz (hF i) _) (isCongrModNonUnits_pow hb hz (hG i) _)
 

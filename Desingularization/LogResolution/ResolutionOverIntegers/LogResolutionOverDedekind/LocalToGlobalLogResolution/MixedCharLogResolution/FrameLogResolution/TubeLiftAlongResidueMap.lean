@@ -25,6 +25,7 @@ theorem idealNorm_congr {k L : Type u} [CommRing k] [Field L] [Algebra k L] {V :
   · rintro ⟨R, hR, hc, f, hf, rfl⟩; exact ⟨R, hR, hc, f, by rwa [← h R hR], rfl⟩
   · rintro ⟨R, hR, hc, f, hf, rfl⟩; exact ⟨R, hR, hc, f, by rwa [h R hR], rfl⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem exists_isUnitIn_of_one_mem_spanIn {L : Type u} [Field L] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) L]
     {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) L} (hR : IsLocalSubalgebra R) {G : Set L} (hG : G ⊆ R) (h1 : (1 : L) ∈ spanIn R G) :
     ∃ g ∈ G, IsUnitIn R g := by
@@ -35,6 +36,7 @@ theorem exists_isUnitIn_of_one_mem_spanIn {L : Type u} [Field L] [Algebra (Desin
   rw [(Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.specAxioms p).nonU_add hR] at h2
   exact (h2 h1).2 ⟨R.one_mem, one_ne_zero, by simp⟩
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) KH] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem exists_liftAlongResidueMap_of_mem_tube {F : EquivariantBoundaryVariety (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K 0} {W : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hW : F.IsBlowupModel W)
     {O : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (ρ : O →ₐ[Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p] KH) (hρ : IsResidueMap O ρ)
     (FH : EquivariantBoundaryVariety (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) KH 0) (hH : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.IsComponentFrame F W O ρ FH) (w' : LocalSeminorm (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) KH)

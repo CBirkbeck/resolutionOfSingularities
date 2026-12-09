@@ -8,6 +8,7 @@ variable {Λ K K' : Type u} [CommRing Λ] [Field K] [Field K'] [Algebra Λ K] [A
   [IsScalarTower Λ K K'] [FaithfulSMul Λ K'] {j j' : ℕ} {G : TorusGrading Λ K j} {G' : TorusGrading Λ K' j'}
   {X : PointSpace Λ K} {X' : PointSpace Λ K'}
 
+omit [FaithfulSMul Λ K'] in
 theorem exists_awayMixedLaurentExtension_chart_over (hX' : IsNormalVariety X') (hLocTrivial : IsLocallyTrivialOverEveryChart G G' X X') (hOn : ∀ R ∈ X, ∃ R' ∈ X', Dominates (comapBase R') R)
     (θ : (Fin j → ℤ) → (Fin j' → ℤ)) (hθ : ∀ l x, x ∈ G.pc l → algebraMap K K' x ∈ G'.pc (θ l))
     {C R : Subalgebra Λ K} (hC : IsNormalAffineChart C) (hCi : G.IsHomogeneous C) (hCX : spec C ⊆ X) (hR : R ∈ spec C) :

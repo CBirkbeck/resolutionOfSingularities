@@ -11,11 +11,13 @@ variable {p : ℕ} [Fact p.Prime] {σ : Type} [Fintype σ] [DecidableEq σ] {R :
 
 noncomputable def residueExponent {q : ℕ} (J : σ → Fin q) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun i => (J i : ℕ)
 
+omit [DecidableEq σ] in
 lemma residueExponent_apply {q : ℕ} (J : σ → Fin q) (i : σ) : residueExponent J i = J i := by simp [residueExponent]
 
 noncomputable def rootComponent (q : ℕ) (root : R → R) (f : MvPowerSeries σ R) {q' : ℕ} (J : σ → Fin q') :
     MvPowerSeries σ R := fun K => root (coeff (residueExponent J + q • K) f)
 
+omit [Fact (Nat.Prime p)] [CharP R p] in
 lemma forall_exists_pow_prime_pow_eq (hroot : ∀ x : R, ∃ y, y ^ p = x) (N : ℕ) : ∀ x : R, ∃ y, y ^ p ^ N = x := by
   induction N with
   | zero => exact fun x => ⟨x, by simp⟩
@@ -34,7 +36,7 @@ lemma eq_sum_monomial_mul_rootComponent_pow (N : ℕ) (root : R → R) (hroot : 
   rw [Finset.sum_eq_single J₀]
   · have hle : residueExponent J₀ ≤ L := Finsupp.le_def.2 fun i => by
       rw [residueExponent_apply]; exact Nat.mod_le _ _
-    rw [coeff_monomial_mul, if_pos hle, one_mul]
+    rw [coeff_monomial_mul, ite_eq_left hle, one_mul]
     set K₀ : σ →₀ ℕ := Finsupp.mapRange (fun e => e / p ^ N) (by simp) L with hK₀
     have hK : L - residueExponent J₀ = p ^ N • K₀ := by
       ext i
@@ -73,6 +75,7 @@ lemma norm_le_max_one_of_pow_eq {q : ℕ} (hq : q ≠ 0) {x y : R} (h : y ^ q = 
     rw [← h, norm_pow]
     exact (le_self_pow₀ hy.le hq).trans (le_max_right _ _)
 
+omit [DecidableEq σ] in
 lemma isBoundedCoeff_rootComponent {q : ℕ} (hq : q ≠ 0) (root : R → R) (hroot : ∀ x, root x ^ q = x) {f : MvPowerSeries σ R}
     (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) {q' : ℕ} (J : σ → Fin q') : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (rootComponent q root f J) := by
   obtain ⟨C, hC⟩ := hf
@@ -80,6 +83,7 @@ lemma isBoundedCoeff_rootComponent {q : ℕ} (hq : q ≠ 0) (root : R → R) (hr
   rw [coeff_apply]
   exact (norm_le_max_one_of_pow_eq hq (hroot _)).trans (max_le_max le_rfl (hC _))
 
+omit [Fintype σ] in
 lemma isBoundedCoeff_monomial (J : σ →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (monomial J (1 : R)) := by
   classical
   refine ⟨1, fun K => ?_⟩
@@ -95,22 +99,25 @@ section
 variable {p : ℕ} [Fact p.Prime] {σ : Type} [Fintype σ] [DecidableEq σ] {R : Type u} [NormedField R]
   [CharP R p]
 
+omit [DecidableEq σ] in
 lemma coeff_hasseDeriv (I M : σ →₀ ℕ) (f : MvPowerSeries σ R) :
     coeff M (Desingularization.SemistableReduction.AffinoidFrames.hasseDeriv I f) = (∏ s, (((M s + I s).choose (I s) : ℕ) : R)) * coeff (M + I) f := rfl
 
+omit [DecidableEq σ] in
 lemma hasseDeriv_sum {ι : Type*} (s : Finset ι) (I : σ →₀ ℕ) (f : ι → MvPowerSeries σ R) :
     Desingularization.SemistableReduction.AffinoidFrames.hasseDeriv I (∑ i ∈ s, f i) = ∑ i ∈ s, Desingularization.SemistableReduction.AffinoidFrames.hasseDeriv I (f i) := by
   ext M
   rw [coeff_hasseDeriv, map_sum, map_sum, Finset.mul_sum]
   rfl
 
+omit [DecidableEq σ] in
 lemma hasseDeriv_monomial_mul_pow_prime_pow (N : ℕ) (J L : σ →₀ ℕ) (hL : ∀ s, L s < p ^ N) (g : MvPowerSeries σ R) :
     Desingularization.SemistableReduction.AffinoidFrames.hasseDeriv L (monomial J 1 * g ^ p ^ N) = if L ≤ J then
       C (∏ s, (((J s).choose (L s) : ℕ) : R)) * (monomial (J - L) 1 * g ^ p ^ N) else 0 := by
   ext M
   rw [coeff_hasseDeriv, coeff_monomial_mul, one_mul]
   by_cases hA : L ≤ J
-  · rw [if_pos hA, coeff_C_mul, coeff_monomial_mul, one_mul]
+  · rw [ite_eq_left hA, coeff_C_mul, coeff_monomial_mul, one_mul]
     have hA' := Finsupp.le_def.1 hA
     by_cases hB : J ≤ M + L
     · have hB' := Finsupp.le_def.1 hB
@@ -118,7 +125,7 @@ lemma hasseDeriv_monomial_mul_pow_prime_pow (N : ℕ) (J L : σ →₀ ℕ) (hL 
       have hle : J - L ≤ M := Finsupp.le_def.2 fun s => by
         have := hB' s; have := hA' s
         simp only [Finsupp.coe_tsub, Pi.sub_apply]; omega
-      rw [if_pos hB, if_pos hle]
+      rw [ite_eq_left hB, ite_eq_left hle]
       have hD : M + L - J = M - (J - L) := by
         ext s
         have := hA' s
@@ -142,12 +149,12 @@ lemma hasseDeriv_monomial_mul_pow_prime_pow (N : ℕ) (J L : σ →₀ ℕ) (hL 
         have := Finsupp.le_def.1 h s; have := hA' s
         simp only [Finsupp.coe_tsub, Pi.sub_apply] at *
         simp only [Finsupp.coe_add, Pi.add_apply]; omega)
-      rw [if_neg hB, if_neg hle, mul_zero, mul_zero]
-  · rw [if_neg hA, coeff_zero]
+      rw [ite_eq_right hB, ite_eq_right hle, mul_zero, mul_zero]
+  · rw [ite_eq_right hA, coeff_zero]
     obtain ⟨s₀, hs₀⟩ : ∃ s, J s < L s := by
       by_contra hc; push Not at hc; exact hA (Finsupp.le_def.2 hc)
     by_cases hB : J ≤ M + L
-    · rw [if_pos hB]
+    · rw [ite_eq_left hB]
       by_cases hd : ∀ s, p ^ N ∣ (M + L - J) s
       · obtain ⟨c, hc⟩ := hd s₀
         have h1 := Finsupp.le_def.1 hB s₀
@@ -159,7 +166,7 @@ lemma hasseDeriv_monomial_mul_pow_prime_pow (N : ℕ) (J L : σ →₀ ℕ) (hL 
       · push Not at hd
         obtain ⟨s, hs⟩ := hd
         rw [coeff_pow_prime_pow_eq_zero_of_not_dvd (p := p) g N (i := s) hs, mul_zero]
-    · rw [if_neg hB, mul_zero]
+    · rw [ite_eq_right hB, mul_zero]
 
 end
 end Desingularization.SemistableReduction.AnalyticFrames.AnalyticFrameExtension

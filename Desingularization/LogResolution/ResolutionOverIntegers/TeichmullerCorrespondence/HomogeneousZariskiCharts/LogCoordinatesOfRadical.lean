@@ -8,6 +8,7 @@ universe u
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_extendsToRegularSystem_of_logCoordinates (R : Subalgebra Λ K) [IsLocalRing R] {πR : Set K} (C : LogCoordinates R πR)
     (hC : ∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a i) :
     ∃ x : Fin C.r → R, ExtendsToRegularSystem x ∧ (∀ i, (x i : K) = C.e i) ∧ ∃ α : Fin C.r → ℕ, (∀ i, 1 ≤ α i) ∧
@@ -103,6 +104,7 @@ section
 variable {Λ K K₁ : Type u} [CommRing Λ] [Field K] [Field K₁] [Algebra Λ K] [Algebra K K₁] [Algebra Λ K₁]
   [IsScalarTower Λ K K₁]
 
+omit [IsScalarTower Λ K K₁] in
 theorem spanIn_image_spanIn_singleton (R : Subalgebra Λ K) (R₁ : Subalgebra Λ K₁) (hRR : ∀ a ∈ R, algebraMap K K₁ a ∈ R₁) (g : K) :
     spanIn R₁ (algebraMap K K₁ '' spanIn R {g}) = spanIn R₁ {algebraMap K K₁ g} := by
   show ((Submodule.span R₁ (algebraMap K K₁ '' spanIn R {g}) : Submodule R₁ K₁) : Set K₁) =

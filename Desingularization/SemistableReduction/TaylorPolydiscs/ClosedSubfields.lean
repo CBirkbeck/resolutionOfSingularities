@@ -12,13 +12,13 @@ noncomputable abbrev subfieldNontriviallyNormedField (Kc : Subfield Kb) (h : ∃
   non_trivial := by obtain ⟨x, hx, h1⟩ := h; exact ⟨⟨x, hx⟩, h1⟩
 
 instance instContinuousSMulSubfield (Kc : Subfield Kb) : ContinuousSMul Kc Kb :=
-  ⟨(continuous_subtype_val.comp continuous_fst).mul continuous_snd⟩
+  ⟨(continuous_subtypeVal.comp continuous_fst).mul continuous_snd⟩
 
 theorem isClosed_finiteDimensional_submodule [CompleteSpace Kb] (Kc : Subfield Kb) (hc : IsClosed (Kc : Set Kb))
     (h : ∃ x ∈ Kc, 1 < ‖x‖) (W : Submodule Kc Kb) [FiniteDimensional Kc W] :
     IsClosed (W : Set Kb) := by
-  refine @Submodule.closed_of_finiteDimensional Kc Kb (subfieldNontriviallyNormedField Kc h) ?_ _ _ _ _ _ _ W ?_
-  · letI := subfieldNontriviallyNormedField Kc h
+  refine @Submodule.isClosed_of_finiteDimensional Kc Kb (subfieldNontriviallyNormedField Kc h) ?_ _ _ _ _ _ _ W ?_
+  · let := subfieldNontriviallyNormedField Kc h
     have hi : Isometry (Subtype.val : Kc → Kb) := Isometry.of_dist_eq fun x y => rfl
     rw [completeSpace_iff_isComplete_range hi.isUniformInducing]
     rw [Subtype.range_coe]
@@ -28,9 +28,9 @@ theorem isClosed_finiteDimensional_submodule [CompleteSpace Kb] (Kc : Subfield K
 theorem isClosed_adjoin_integral [CompleteSpace Kb] (Kc : Subfield Kb) (hc : IsClosed (Kc : Set Kb))
     (h : ∃ x ∈ Kc, 1 < ‖x‖) {θ : Kb} (hθ : IsIntegral Kc θ) :
     IsClosed ((IntermediateField.adjoin Kc {θ}).toSubfield : Set Kb) := by
-  haveI : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}) :=
+  have : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}) :=
     IntermediateField.adjoin.finiteDimensional hθ
-  haveI : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule := this
+  have : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule := this
   exact isClosed_finiteDimensional_submodule Kc hc h (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule
 
 end
@@ -41,15 +41,18 @@ variable {p : ℕ} [hp : Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [I
 section
 variable {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {σ : G.E →+* G.E}
 
+omit [IsUltrametricDist P] [CharP P p] hp in
 lemma isClosed_fieldRange (hσ : IsIsometricSubstitution G W σ) : IsClosed (σ.fieldRange : Set G.E) := by
   rw [RingHom.coe_fieldRange]
   exact (AddMonoidHomClass.isometry_of_norm σ hσ.1).isUniformInducing.isComplete_range.isClosed
 
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma exists_one_lt_norm_mem_fieldRange (hσ : IsIsometricSubstitution G W σ) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) :
     ∃ x ∈ σ.fieldRange, 1 < ‖x‖ := by
   obtain ⟨l, hl⟩ := hon 2 (by norm_num)
   exact ⟨gaussFieldConst G l, ⟨gaussFieldConst G l, apply_gaussFieldConst_of_subst hσ.2 l⟩, by rw [norm_gaussFieldConst, hl]; norm_num⟩
 
+omit [IsUltrametricDist P] in
 lemma exists_radicialApprox_fieldRange (hσ : IsIsometricSubstitution G W σ) (hb : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst W g))
     (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
     (hrad : ∃ (e : ℕ) (c : ℝ), c < 1 ∧ ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f → ∃ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g ∧
@@ -70,6 +73,7 @@ lemma exists_radicialApprox_fieldRange (hσ : IsIsometricSubstitution G W σ) (h
     (radicialApprox_of_forall_psi e hc'1 hc'2 hO) z
   rwa [← pow_succ] at h2
 
+omit [IsUltrametricDist P] in
 lemma eq_top_of_fieldRange_le_of_isClosed (hσ : IsIsometricSubstitution G W σ) (hb : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst W g))
     (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
     (hrad : ∃ (e : ℕ) (c : ℝ), c < 1 ∧ ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f → ∃ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g ∧

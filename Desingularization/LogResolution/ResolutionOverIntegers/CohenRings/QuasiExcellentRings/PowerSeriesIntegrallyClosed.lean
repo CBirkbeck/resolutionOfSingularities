@@ -99,7 +99,7 @@ theorem mem_range_map_of_forall_mul_pow_mem {A K : Type*} [CommRing A] [IsDomain
     refine ⟨coeff (m + k * n) e, ?_⟩
     have h1 : D * f' ^ n = X ^ (m + k * n) * (D' * H ^ n) := by
       rw [hD', hH, pow_add, pow_mul]; ring
-    rw [← coeff_map, he, h1, coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self,
+    rw [← coeff_map, he, h1, coeff_X_pow_mul', ite_eq_left le_rfl, Nat.sub_self,
       coeff_zero_eq_constantCoeff_apply, map_mul, map_pow, hHk, ← hDm, hDm']
   choose a ha using key
   exact ⟨mk a, ext fun k => by rw [coeff_map, coeff_mk, ha]⟩

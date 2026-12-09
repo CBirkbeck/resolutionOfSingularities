@@ -10,10 +10,12 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 
 namespace OneVariableSlices
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_pos (L : CommutativeAlgebraHypotheses k) {A : LocalizedFrame k} {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) : 0 < A.idealNorm J w :=
   (HasUniqueCenter.exists_eq_idealNorm_and_pos_and_le L.localResolutionHypotheses (exists_hasUniqueCenter L.localResolutionHypotheses hw).choose_spec hJ).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem eq_of_isRestriction {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : GlobalPresentations.SeminormPoint k K'} {w w' : GlobalPresentations.SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' := by
   rcases w with ⟨R, v⟩
@@ -26,6 +28,7 @@ theorem eq_of_isRestriction {K K' : Type u} [Field K] [Algebra k K] [Field K'] [
   subst hvv
   rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCubeOneVariable_of_isCube {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] [Unique ι] {v : ι → B.K}
     {N : ι → ℕ} (hc : IsCube A B i v N) : IsCubeOneVariable A B i (v default) (N default) := by
   have hr : Set.range (fun _ : Unit => v default) = Set.range v := by

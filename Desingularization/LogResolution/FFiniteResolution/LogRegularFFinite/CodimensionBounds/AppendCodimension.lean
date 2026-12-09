@@ -30,7 +30,7 @@ theorem inrDegreeZeroPart_C {σ β : Type} (c : K) :
   rw [DegreeZeroParts.coeff_inrDegreeZeroPart]
   split_ifs with h
   · rfl
-  · rw [coeff_C, if_neg]
+  · rw [coeff_C, ite_eq_right]
     rintro rfl
     exact h fun b => rfl
 
@@ -56,9 +56,9 @@ theorem inrDegreeZeroPart_compExpansion {σ β : Type} (τ₁ : K → MvPowerSer
   by_cases h : ∀ b, d (Sum.inr b) = 0
   · have h2 : (Finsupp.sumFinsuppEquivProdFinsupp d).2 = 0 := by
       ext b; simpa using h b
-    rw [if_pos h, CongruenceModNonUnits.coeff_compExpansion, h2, coeff_zero_eq_constantCoeff_apply, h0,
+    rw [ite_eq_left h, CongruenceModNonUnits.coeff_compExpansion, h2, coeff_zero_eq_constantCoeff_apply, h0,
       CongruenceModNonUnits.coeff_renameVars_inl_of_snd_eq_zero _ _ h2]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have h2 : (Finsupp.sumFinsuppEquivProdFinsupp d).2 ≠ 0 := by
       intro h2; apply h; intro b
       have := congrArg (fun g => g b) h2
@@ -77,7 +77,7 @@ theorem hasUnitCoeff_of_inrDegreeZeroPart_eq {k : Type u} [Field k] [Algebra k K
     rintro ⟨a, ha⟩
     exact Sum.inl_ne_inr ha
   have := congrArg (coeff (Finsupp.mapDomain Sum.inl d)) h
-  rw [DegreeZeroParts.coeff_inrDegreeZeroPart, if_pos hz, MonomialProductsOnBoxes.coeff_renameVars_mapDomain Sum.inl_injective] at this
+  rw [DegreeZeroParts.coeff_inrDegreeZeroPart, ite_eq_left hz, MonomialProductsOnBoxes.coeff_renameVars_mapDomain Sum.inl_injective] at this
   rw [this]; exact hd
 
 theorem hasCoeffsIn_mul {k : Type u} [Field k] [Algebra k K] {σ : Type} {z : Subalgebra k K}

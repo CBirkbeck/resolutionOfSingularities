@@ -13,6 +13,7 @@ variable {ξ : Subalgebra k K} {g : K} (hgξ : g ∈ ξ) (hg0 : g ≠ 0) (hgu : 
   (hall : ∀ y : K, y ≠ 0 → ∃ n : ℤ, IsUnitIn ξ (y / g ^ n))
 
 include hgξ hgu hall in
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_div_pow {x : K} (hx : x ∈ ξ) (hx0 : x ≠ 0) : ∃ n : ℕ, IsUnitIn ξ (x / g ^ n) := by
   obtain ⟨n, hn⟩ := hall x hx0
   have h0 := nonneg_of_isUnitIn_div_zpow hgξ hgu hx hn
@@ -21,6 +22,7 @@ theorem exists_isUnitIn_div_pow {x : K} (hx : x ∈ ξ) (hx0 : x ≠ 0) : ∃ n 
   exact hn
 
 include hgξ hg0 hgu hall in
+omit [FaithfulSMul k K] in
 theorem isDiscreteValuationRing_of_exists_isUnitIn_div_pow : IsDiscreteValuationRing ξ := by
   apply IsDiscreteValuationRing.ofHasUnitMulPowIrreducibleFactorization
   have hval : ∀ x : ξ, x ≠ 0 → ∃ n : ℕ, ∃ u : ξˣ, (x : K) = (u : K) * g ^ n := by

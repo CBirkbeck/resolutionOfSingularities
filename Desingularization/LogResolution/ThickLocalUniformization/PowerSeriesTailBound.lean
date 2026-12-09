@@ -33,6 +33,7 @@ theorem summable_of_norm_le_mul_pow_degree {θ C : ℝ} (h0 : 0 ≤ θ) (h1 : θ
   rw [mul_zero] at h
   exact squeeze_zero_norm hf h
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem norm_prod_pow_le_pow_sum {θ : ℝ} (z : Fin n → Ω) (hz : ∀ i, ‖z i‖ ≤ θ) (d : Fin n →₀ ℕ) :
     ‖∏ i, z i ^ d i‖ ≤ θ ^ (∑ i, d i) := by
   rw [norm_prod, ← Finset.prod_pow_eq_pow_sum]
@@ -50,7 +51,7 @@ theorem summable_coeff_mul_prod_pow_sub_single {θ : ℝ} (h0 : 0 < θ) (h1 : θ
   refine summable_of_norm_le_mul_pow_degree (C := θ⁻¹) h0.le h1 _ fun d => ?_
   have h2 : ‖c d * (d i : Ω)‖ ≤ 1 := by
     rw [norm_mul]
-    exact mul_le_one₀ (hc d) (norm_nonneg _) (IsUltrametricDist.norm_natCast_le_one Ω _)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hc d)).trans (IsUltrametricDist.norm_natCast_le_one Ω _)
   have h3 := norm_prod_pow_le_pow_sum z hz (d - Finsupp.single i 1)
   have h4 : ∑ b, d b ≤ (∑ b, (d - Finsupp.single i 1 : Fin n →₀ ℕ) b) + 1 := by
     have : ∑ b, (Finsupp.single i 1 : Fin n →₀ ℕ) b = 1 := by
@@ -94,19 +95,19 @@ theorem tsum_eq_sum_box_add_tailSeries {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 1) 
       · simp only [norm_zero]; positivity
   have hsplit : ∀ d, f d = (if d ∈ box n M then f d else 0) + ∑ i, g i d := fun d => by
     by_cases hd : d ∈ box n M
-    · rw [if_pos hd, Finset.sum_eq_zero, add_zero]
+    · rw [ite_eq_left hd, Finset.sum_eq_zero, add_zero]
       intro i _
-      exact if_neg fun h => absurd (mem_box_iff.1 hd i) (not_le.2 h.lt_apply)
+      exact ite_eq_right fun h => absurd (mem_box_iff.1 hd i) (not_le.2 h.lt_apply)
     · have h : ∃ j, M < d j := by
         by_contra h; push Not at h; exact hd (mem_box_iff.2 h)
-      rw [if_neg hd, zero_add, Finset.sum_eq_single (Classical.choose h)]
-      · exact (if_pos ⟨h, rfl⟩).symm
-      · intro i _ hi; exact if_neg fun ⟨_, h'⟩ => hi h'.symm
+      rw [ite_eq_right hd, zero_add, Finset.sum_eq_single (Classical.choose h)]
+      · exact (ite_eq_left ⟨h, rfl⟩).symm
+      · intro i _ hi; exact ite_eq_right fun ⟨_, h'⟩ => hi h'.symm
       · simp
   have hb : HasSum (fun d => if d ∈ box n M then f d else 0) (∑ d ∈ box n M, f d) := by
     have := hasSum_sum_of_ne_finset_zero (f := fun d => if d ∈ box n M then f d else 0) (s := box n M)
-      (fun d hd => if_neg hd) (L := SummationFilter.unconditional _)
-    rwa [Finset.sum_congr rfl fun d hd => if_pos hd] at this
+      (fun d hd => ite_eq_right hd) (L := SummationFilter.unconditional _)
+    rwa [Finset.sum_congr rfl fun d hd => ite_eq_left hd] at this
   have hall : HasSum f (∑ d ∈ box n M, f d + ∑ i, ∑' d, g i d) := by
     have := hb.add (hasSum_sum (s := Finset.univ) fun i _ => (hgs i).hasSum)
     rwa [← funext hsplit] at this
@@ -124,7 +125,7 @@ theorem tsum_eq_sum_box_add_tailSeries {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 1) 
         have e2 : ∏ j, z j ^ (Finsupp.single i (M + 1) : Fin n →₀ ℕ) j = z i ^ (M + 1) := by
           rw [Finset.prod_eq_single i]
           · simp
-          · intro b _ hb; simp [Finsupp.single_apply, hb.symm]
+          · intro b _ hb; simp [hb.symm]
           · simp
         rw [← e2, mul_comm, ← Finset.prod_mul_distrib]
         exact Finset.prod_congr rfl fun j _ => by rw [Finsupp.add_apply, pow_add]
@@ -132,7 +133,7 @@ theorem tsum_eq_sum_box_add_tailSeries {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 1) 
     · simp
   · intro d hd
     have hp : IsChosenExceedingIndex M d i := by
-      by_contra h; exact hd (if_neg h)
+      by_contra h; exact hd (ite_eq_right h)
     refine ⟨d - Finsupp.single i (M + 1), ?_⟩
     exact tsub_add_cancel_of_le (Finsupp.single_le_iff.2 hp.lt_apply)
 

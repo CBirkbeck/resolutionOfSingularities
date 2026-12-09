@@ -218,7 +218,7 @@ theorem hasPointLetters_of_existsLetterOfBase (h2 : ExistsLetterOfBase.{u}) [IsA
       | cast j => rw [paramsAtPoint_castSucc]; exact hPα hQ j
     · rw [evalAt_paramsAtPoint_rename, hQ, hv, hα1]; simp
   have isoP : ∀ {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ}, PushedBall.IsIsometricPoint v' P → ∀ f, ‖P f‖ = v f := fun hP f => by
-    rw [hv, ← hP f, coe_nnnorm]
+    rw [hv, ← hP f, coe_nnNorm]
   obtain ⟨ℓ, hℓgr, hℓ⟩ := exists_parametrizedPointMap_act_eq_pointOf h2 tay ι₀ hcard hv hr St.Ũ St.B hŨ A hG (fun f hf => (hHV f hf).1) hsA
     St.gP₀ hl1 α hαle hα1
   obtain ⟨ℓi, hℓigr, hℓi⟩ := exists_parametrizedPointMap_act_eq_pointOf h2 tay ι₀ hcard hv hr St.Ũ B' hŨ A hG

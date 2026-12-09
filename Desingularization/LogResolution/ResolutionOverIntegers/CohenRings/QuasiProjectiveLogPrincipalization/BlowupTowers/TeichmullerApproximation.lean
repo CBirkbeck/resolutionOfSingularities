@@ -95,7 +95,7 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBas
       rw [UntiltFieldNorm.untiltFieldNorm_sub_comm hCy hN hξ]; exact hP
     exact UntiltFieldNorm.untiltFieldNorm_eq_of_sub_lt hCy hN hξ _ _ h1
   have hTne : T.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]; intro hT
+    rw [← Finset.ne_empty_iff_nonempty]; intro hT
     have e0 : z = 0 := by rw [hz, hT, Finset.sum_empty]
     have s0 : UntiltFieldNorm.wittToUntiltField Vp ξ 0 = 0 := by simp [UntiltFieldNorm.wittToUntiltField]
     rw [e0, s0, (h0 0).2 rfl] at hzP

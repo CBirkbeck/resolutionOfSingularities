@@ -13,10 +13,12 @@ noncomputable def inverseIterate : ℕ → MvPowerSeries σ R
 
 noncomputable def inverseSeries : MvPowerSeries σ R := fun J => coeff J (inverseIterate i u J.degree)
 
+omit [Fintype σ] in
 lemma coeff_inverseSeries (J : σ →₀ ℕ) : coeff J (inverseSeries i u) = coeff J (inverseIterate i u J.degree) := rfl
 
 variable {i u}
 
+omit [Fintype σ] in
 lemma replaceVariable_X : replaceVariable i (X i : MvPowerSeries σ R) = X := by
   funext m; unfold replaceVariable; split_ifs with h <;> simp [h]
 
@@ -61,23 +63,26 @@ lemma hasOrderAtLeast_inverseSeries_sub_inverseIterate (n : ℕ) : HasOrderAtLea
     rw [h1, h2]
   · rw [show I.degree = n by omega]
 
+omit [Fintype σ] hu0 hu in
 lemma constantCoeff_inverseSeries : constantCoeff (inverseSeries i u) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_inverseSeries]
   simp [inverseIterate]
 
+omit [Fintype σ] [DecidableEq σ] hu0 in
 lemma coeff_single_one_eq_zero : coeff (Finsupp.single i 1) u = 0 := by
   by_contra h
   have h2 := hu _ h (by simp)
   simp [Finsupp.degree_single] at h2
 
+omit [Fintype σ] hu0 in
 lemma coeff_single_one_inverseSeries : coeff (Finsupp.single i 1) (inverseSeries i u) = 1 := by
   rw [coeff_inverseSeries, Finsupp.degree_single]
   simp only [inverseIterate]
-  rw [map_sub, replaceVariable_X, subst_self, id, coeff_single_one_eq_zero hu0 hu]
+  rw [map_sub, replaceVariable_X, subst_self, id, coeff_single_one_eq_zero hu]
   simp
 
 lemma subst_inverseSeries_X_add : subst (replaceVariable i (inverseSeries i u)) (X i + u) = X i := by
-  have hs := hasSubst_replaceVariable (i := i) (constantCoeff_inverseSeries hu0 hu)
+  have hs := hasSubst_replaceVariable (i := i) (constantCoeff_inverseSeries (i := i) (u := u))
   have hx : subst (replaceVariable i (inverseSeries i u)) (X i : MvPowerSeries σ R) = inverseSeries i u := by
     rw [subst_X hs]; simp [replaceVariable]
   rw [subst_add hs, hx]
@@ -89,7 +94,7 @@ lemma subst_inverseSeries_X_add : subst (replaceVariable i (inverseSeries i u)) 
         (inverseIterate i u (n + 1) - inverseIterate i u n) := by
     rw [inverseIterate]; ring
   rw [e]
-  exact ((hasOrderAtLeast_inverseSeries_sub_inverseIterate hu0 hu n).add ((hasOrderAtLeast_subst_replaceVariable_sub i u hu (constantCoeff_inverseSeries hu0 hu) (constantCoeff_inverseIterate hu0 n)
+  exact ((hasOrderAtLeast_inverseSeries_sub_inverseIterate hu0 hu n).add ((hasOrderAtLeast_subst_replaceVariable_sub i u hu (constantCoeff_inverseSeries) (constantCoeff_inverseIterate hu0 n)
     (hasOrderAtLeast_inverseSeries_sub_inverseIterate hu0 hu n)).mono (by omega))).sub (hasOrderAtLeast_inverseIterate_succ_sub hu0 hu n)
 
 end
@@ -101,6 +106,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] 
 lemma norm_sub_le_max_norm (x y : P) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
   rw [sub_eq_add_neg, ← norm_neg y]; exact IsUltrametricDist.norm_add_le_max x (-y)
 
+omit [Fintype σ] [IsUltrametricDist P] in
 lemma norm_coeff_X_le_one (m : σ) : ∀ I, ‖coeff I (X m : MvPowerSeries σ P)‖ ≤ 1 := by
   intro I; rw [coeff_X]; split_ifs <;> simp
 

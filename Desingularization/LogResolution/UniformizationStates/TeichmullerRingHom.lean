@@ -38,10 +38,13 @@ variable {A : Type*} [CommRing A] {H : Type*} [Field H] {ℓ : H → A} {p : ℕ
   {F : Type*} [NormedField F] [CompleteSpace F] [IsUltrametricDist F] {σ : A →+* F}
   [CharP A p] [Fact p.Prime] [CharP H p] [CharP F p]
 
+omit [CharP H p] in
 theorem evalMonomial_zeroExponent : evalMonomial u (zeroExponent (p := p)) = 1 := by simp [evalMonomial, zeroExponent]
 
+omit [CharP A p] in
 theorem ringMonomial_zeroExponent (ut : Fin n → A) : ringMonomial p ut zeroExponent = 1 := by simp [ringMonomial, zeroExponent]
 
+omit [CharP F p] [CompleteSpace F] [IsUltrametricDist F] [CharP A p] in
 theorem TeichmullerLimitData.teichmullerApprox_one (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (N : ℕ) : teichmullerApprox ℓ p u e N 1 = 1 := by
   have he1 : e 1 = Pi.single zeroExponent 1 := by
     have := apply_evalMonomial_mul_pow_of_unique_expansion J.T.he J.huniq (zeroExponent (p := p)) (1 : H)
@@ -53,11 +56,13 @@ theorem TeichmullerLimitData.teichmullerApprox_one (J : TeichmullerLimitData ℓ
       rw [Pi.single_eq_of_ne hI, J.teichmullerApprox_zero, zero_pow (Fact.out : p.Prime).ne_zero, mul_zero])
       (fun h => absurd (Finset.mem_univ _) h), Pi.single_eq_same, ih, one_pow, mul_one, ringMonomial_zeroExponent]
 
+omit [CharP F p] in
 theorem TeichmullerLimitData.teichmullerLift_one (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) : teichmullerLift ℓ p u e σ 1 = 1 := by
   have := J.tendsto_teichmullerLift 1
   simp only [J.teichmullerApprox_one, map_one] at this
   exact tendsto_nhds_unique this tendsto_const_nhds
 
+omit [CharP F p] in
 theorem TeichmullerLimitData.teichmullerLift_evalMonomial (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (E : Fin n → Fin p) :
     teichmullerLift ℓ p u e σ (evalMonomial u E) = σ (ringMonomial p (ℓ ∘ u) E) := by
   have := J.teichmullerLift_evalMonomial_mul_pow E 1
@@ -70,9 +75,11 @@ theorem TeichmullerLimitData.teichmullerLift_sum (J : TeichmullerLimitData ℓ p
   | empty => rw [Finset.sum_empty, Finset.sum_empty, J.teichmullerLift_zero]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, J.teichmullerLift_add, ih]
 
+omit [CharP H p] in
 theorem evalMonomial_mul_evalMonomial (I J : Fin n → Fin p) :
     evalMonomial u I * evalMonomial u J = evalMonomial u (addDigit I J) * evalMonomial u (addCarry I J) ^ p := prod_pow_mul_prod_pow_addDigit_addCarry u I J
 
+omit [CharP A p] in
 theorem ringMonomial_mul_ringMonomial (ut : Fin n → A) (I J : Fin n → Fin p) :
     ringMonomial p ut I * ringMonomial p ut J = ringMonomial p ut (addDigit I J) * ringMonomial p ut (addCarry I J) ^ p := prod_pow_mul_prod_pow_addDigit_addCarry ut I J
 
@@ -132,14 +139,14 @@ theorem TeichmullerLimitData.teichmullerLift_mul (J : TeichmullerLimitData ℓ p
       · refine (J.T.hN.mul _ _).trans ((mul_le_mul' (J.T.hNℓ _) (J.T.hNℓ _)).trans ?_)
         exact le_mul_of_one_le_left zero_le J.T.hc
     rw [e1]
-    refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ?_ h4)
-    refine (nnnorm_sub_le_max _ _).trans (max_le ?_ ((IsUltrametricDist.nnnorm_add_le_max _ _).trans
+    refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le ?_ h4)
+    refine (nnnorm_sub_le_max _ _).trans (max_le ?_ ((IsUltrametricDist.nnNorm_add_le_max _ _).trans
       (max_le ?_ ?_)))
     · exact (J.nnnorm_teichmullerLift_sub_le _).trans (by rw [map_mul])
-    · rw [nnnorm_mul, J.nnnorm_teichmullerLift]
+    · rw [nnNorm_mul, J.nnnorm_teichmullerLift]
       calc ‖teichmullerLift ℓ p u e σ y - σ (ℓ y)‖₊ * vH z ≤ ϑ * c * vH y * vH z := mul_le_mul' (J.nnnorm_teichmullerLift_sub_le y) le_rfl
         _ = _ := by ring
-    · rw [nnnorm_mul, J.hσℓ]
+    · rw [nnNorm_mul, J.hσℓ]
       calc vH y * ‖teichmullerLift ℓ p u e σ z - σ (ℓ z)‖₊ ≤ vH y * (ϑ * c * vH z) := mul_le_mul' le_rfl (J.nnnorm_teichmullerLift_sub_le z)
         _ = _ := by ring
   have hfin : ∀ y z, ‖D y z‖₊ = 0 := by
@@ -150,9 +157,9 @@ theorem TeichmullerLimitData.teichmullerLift_mul (J : TeichmullerLimitData ℓ p
     rintro ⟨y, z⟩
     simp only
     rw [hstep]
-    refine IsUltrametricDist.nnnorm_sum_le_of_forall_le fun I _ => ?_
-    refine IsUltrametricDist.nnnorm_sum_le_of_forall_le fun I' _ => ?_
-    rw [nnnorm_mul, nnnorm_pow]
+    refine IsUltrametricDist.nnNorm_sum_le_of_forall_le fun I _ => ?_
+    refine IsUltrametricDist.nnNorm_sum_le_of_forall_le fun I' _ => ?_
+    rw [nnNorm_mul, nnNorm_pow]
     have hK := (J.hσ _).trans (apply_ringMonomial_le_evalMonomial (u := u) J.T.hν vH J.T.hνℓ (addDigit I I'))
     have hE := (J.hσ _).trans (apply_ringMonomial_le_evalMonomial (u := u) J.T.hν vH J.T.hνℓ (addCarry I I'))
     have h1 := hB (evalMonomial u (addCarry I I'), e y I * e z I')
@@ -160,9 +167,9 @@ theorem TeichmullerLimitData.teichmullerLift_mul (J : TeichmullerLimitData ℓ p
     simp only at h1 h2
     have hin : ‖D (evalMonomial u (addCarry I I')) (e y I * e z I') + σ (ringMonomial p ut (addCarry I I')) * D (e y I) (e z I')‖₊
         ≤ B * vH (evalMonomial u (addCarry I I')) * (vH (e y I) * vH (e z I')) := by
-      refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ?_ ?_)
+      refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le ?_ ?_)
       · refine h1.trans (le_of_eq ?_); rw [map_mul]; ring
-      · rw [nnnorm_mul]
+      · rw [nnNorm_mul]
         refine (mul_le_mul' hE h2).trans (le_of_eq ?_); ring
     have hcar : vH (evalMonomial u I) * vH (evalMonomial u I') = vH (evalMonomial u (addDigit I I')) * vH (evalMonomial u (addCarry I I')) ^ p := by
       rw [← map_mul, evalMonomial_mul_evalMonomial, map_mul, map_pow]
@@ -178,7 +185,7 @@ theorem TeichmullerLimitData.teichmullerLift_mul (J : TeichmullerLimitData ℓ p
           linear_combination (B ^ p * vH (e y I) ^ p * vH (e z I') ^ p) * hcar.symm
       _ ≤ B ^ p * ((c * vH y) * (c * vH z)) := mul_le_mul' le_rfl (mul_le_mul' hy hz)
       _ = c ^ 2 * B ^ p * (vH y * vH z) := by ring
-  have := nnnorm_eq_zero.1 (hfin y z)
+  have := nnNorm_eq_zero.1 (hfin y z)
   simp only [hD] at this
   linear_combination this
 

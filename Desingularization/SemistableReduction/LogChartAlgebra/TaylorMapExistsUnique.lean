@@ -63,7 +63,7 @@ theorem hasCoeffsIn_of_isEtaleInclusion [Algebra.FormallyEtale (monomialSubalgeb
 end
 end TaylorMaps
 
-theorem logChartTaylorExistsUnique_of_subalgebraSpectrumProperties (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) : LogChartTaylorExistsUnique k := by
+theorem logChartTaylorExistsUnique_of_subalgebraSpectrumProperties (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (_ : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) : LogChartTaylorExistsUnique k := by
   intro K _ _ π A r c d e Q y W a₀ hL
   obtain ⟨hCh, -, -, hcl, ⟨hPA, hEt⟩, hLI, -⟩ := hL
   let _ : Algebra (monomialSubalgebra (k := k) e Q y W) A := (Subalgebra.inclusion hPA).toRingHom.toAlgebra

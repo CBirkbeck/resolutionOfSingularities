@@ -15,7 +15,7 @@ open Classical in
 noncomputable def residue (v : Valuation K ℝ≥0) (x : K) : ValuationResidueField v :=
   if h : v x ≤ 1 then IsLocalRing.residue _ ⟨x, h⟩ else 0
 
-lemma residue_eq_isLocalRing_residue (x : K) (h : v x ≤ 1) : residue v x = IsLocalRing.residue _ ⟨x, h⟩ := dif_pos h
+lemma residue_eq_isLocalRing_residue (x : K) (h : v x ≤ 1) : residue v x = IsLocalRing.residue _ ⟨x, h⟩ := dite_eq_left h
 
 lemma residue_eq_zero_iff {x : K} (h : v x ≤ 1) : residue v x = 0 ↔ v x < 1 := by
   rw [residue_eq_isLocalRing_residue x h, IsLocalRing.residue_eq_zero_iff, ValuationSubring.valuation_lt_one_iff]
@@ -62,7 +62,7 @@ lemma residue_prod {ι : Type*} (s : Finset ι) (f : ι → K) (hf : ∀ i ∈ s
     rw [Finset.prod_insert ha, Finset.prod_insert ha, residue_mul (hf a (Finset.mem_insert_self _ _)),
       ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
     rw [map_prod]
-    exact Finset.prod_le_one' fun i hi => hf i (Finset.mem_insert_of_mem hi)
+    exact Finset.prod_le_one fun i hi => hf i (Finset.mem_insert_of_mem hi)
 
 lemma exists_residue_eq (ξ : ValuationResidueField v) : ∃ x, v x ≤ 1 ∧ residue v x = ξ := by
   obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective ξ
@@ -77,6 +77,7 @@ theorem charP_valuationResidueField [CharP K p] (v : Valuation K ℝ≥0) : Char
   have : (p : v.valuationSubring) = 0 := Subtype.ext (by simp)
   rw [this, map_zero]
 
+omit hp in
 lemma residue_basisMonomial {b : ℕ} {Y : Fin b → K} (hY : ∀ i, v (Y i) ≤ 1) (I : Fin b → Fin p) :
     residue v (basisMonomial Y I) = basisMonomial (fun i => residue v (Y i)) I := by
   rw [basisMonomial, residue_prod _ _ (fun i _ => by rw [map_pow]; exact pow_le_one₀ zero_le (hY i))]

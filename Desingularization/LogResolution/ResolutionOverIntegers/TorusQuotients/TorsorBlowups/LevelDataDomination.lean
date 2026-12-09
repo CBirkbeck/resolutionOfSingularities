@@ -66,7 +66,7 @@ theorem exists_dominates_comapBase_of_ne_zero {X : PointSpace k K} {J : IdealShe
   push Not at hno
   have hempty : {f | ∃ R2 ∈ X, Dominates (comapBase (K := K) R) R2 ∧ f ∈ J R2} = ∅ := by
     ext f
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
     rintro ⟨R2, hR2, hd2, -⟩
     exact hno R2 hR2 hd2
   unfold pullToExtension at hx

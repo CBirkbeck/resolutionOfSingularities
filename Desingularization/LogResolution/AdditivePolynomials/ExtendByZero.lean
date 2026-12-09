@@ -50,7 +50,7 @@ lemma norm_evalTsum_sub_constantCoeff_le {σ : Type} [LinearOrder σ] [Finite σ
   by_cases hI : I = 0
   · subst hI
     simpa using mul_nonneg hρ0 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg F)
-  · rw [map_sub, coeff_C, if_neg hI, sub_zero, norm_mul]
+  · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero, norm_mul]
     have hdeg : 1 ≤ I.degree := by
       rw [Nat.one_le_iff_ne_zero]
       intro h0

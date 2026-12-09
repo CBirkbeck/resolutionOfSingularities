@@ -30,8 +30,8 @@ theorem isRegularLocalRing_adjoinMonomials_of_isUnitIn (hU : ∀ R ∈ spec A, I
   have hAA' : A ≤ (adjoinMonomials A Q' e) := le_adjoinMonomials A Q' e
   let ι : A →+* (adjoinMonomials A Q' e) := (Subalgebra.inclusion hAA').toRingHom
   set P := P'.comap ι with hP
-  haveI : P'.IsPrime := hP'
-  haveI hPp : P.IsPrime := Ideal.comap_isPrime ι P'
+  have : P'.IsPrime := hP'
+  have hPp : P.IsPrime := Ideal.comap_isPrime ι P'
   have hαA' : unitMonomial e α ∈ (adjoinMonomials A Q' e) := unitMonomial_mem_adjoinMonomials A e (hQQ' hαQ)
   have hq₀A' : unitMonomial e q₀ ∈ (adjoinMonomials A Q' e) := unitMonomial_mem_adjoinMonomials A e (hQQ' hq₀)
   have hαP' : (⟨unitMonomial e α, hαA'⟩ : (adjoinMonomials A Q' e)) ∉ P' := not_mem_of_inv_mem_localizationAt hP' _ hu.2.2 hu.2.1

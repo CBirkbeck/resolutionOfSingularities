@@ -21,7 +21,7 @@ theorem completeSpace_of_sphericallyComplete {F : Type*} [PseudoMetricSpace F] (
 
 theorem orderPAutIsTranslation {p : ℕ} [Fact p.Prime] : Desingularization.LogResolution.FiberSystems.OrderPAutIsTranslation.{u} p := by
   intro j P _ _ _ hM τ a₀ hτ hne hdisp hper
-  haveI : CompleteSpace P := completeSpace_of_sphericallyComplete hM.sph
+  have : CompleteSpace P := completeSpace_of_sphericallyComplete hM.sph
   have H : DifferenceQuotients.IsPeriodicContraction p τ a₀ := ⟨fun m => (hτ.1 m).1, hne, (hτ.1 a₀).2, hdisp, hper⟩
   exact ⟨H.coordinates, a₀, constantCoeff (τ a₀), H.isAutFixingOrigin_coordinates, rfl, H.comp_coordinates, H.invariantsAreSeriesIn⟩
 

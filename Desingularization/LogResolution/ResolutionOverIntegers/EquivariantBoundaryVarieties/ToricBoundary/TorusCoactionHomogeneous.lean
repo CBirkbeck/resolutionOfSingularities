@@ -6,9 +6,11 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} (G : TorusGrading k K j)
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_eq_coaction_mul_laurentMonomial {l : Fin j → ℤ} {y : K} (hy : y ∈ G.pc l) : algebraMap K (RationalFunctionField K j) y = coaction G y * Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.laurentMonomial (-l) := by
   rw [coaction_of_mem_piece G hy, mul_assoc, ← laurentMonomial_add, add_neg_cancel, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.laurentMonomial_zero, mul_one]
 
+omit [FaithfulSMul k K] in
 theorem exists_homogeneous_decomposition_coaction {A : Subalgebra k K} (hA : G.IsHomogeneous A) {a : K} (ha : a ∈ A) :
     ∃ (s : Finset (Fin j → ℤ)) (c : (Fin j → ℤ) → K), (∀ l, c l ∈ G.pc l ∧ c l ∈ A) ∧ a = ∑ l ∈ s, c l ∧
       coaction G a = ∑ l ∈ s, algebraMap K (RationalFunctionField K j) (c l) * Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.laurentMonomial l := by
@@ -17,6 +19,7 @@ theorem exists_homogeneous_decomposition_coaction {A : Subalgebra k K} (hA : G.I
   rw [map_sum]
   exact Finset.sum_congr rfl fun l _ => coaction_of_mem_piece G (hc l).1
 
+omit [FaithfulSMul k K] in
 theorem laurentExtension_coactionAlgHom_eq_inclusionAlgHom {A : Subalgebra k K} (hA : G.IsHomogeneous A) : laurentExtension (coactionAlgHom G) torusVar A = laurentExtension (inclusionAlgHom (k := k)) torusVar A := by
   apply le_antisymm
   · refine laurentExtension_le (fun x hx => ?_) (torusVar_mem_laurentExtension _) (inv_torusVar_mem_laurentExtension _)
@@ -30,6 +33,7 @@ theorem laurentExtension_coactionAlgHom_eq_inclusionAlgHom {A : Subalgebra k K} 
     rw [inclusionAlgHom_apply, algebraMap_eq_coaction_mul_laurentMonomial G (hc l).1]
     exact mul_mem (apply_mem_laurentExtension (φ := coactionAlgHom G) (hc l).2) (laurentMonomial_mem_laurentExtension _ _)
 
+omit [FaithfulSMul k K] in
 theorem extendBoundary_coactionAlgHom_eq_inclusionAlgHom {S : Set K} (hS : ∀ f ∈ S, ∃ l, f ∈ G.pc l) {R' : Subalgebra k (RationalFunctionField K j)}
     (h1 : ∀ i, torusVar i ∈ R') (h2 : ∀ i, (torusVar i)⁻¹ ∈ R') : extendBoundary (coactionAlgHom G) S R' = extendBoundary (inclusionAlgHom (k := k)) S R' := by
   unfold extendBoundary spanIn
@@ -59,6 +63,7 @@ theorem exists_bound_neg_le (s : Finset (Fin j → ℤ)) : ∃ M : ℕ, ∀ l �
   have h2 : -(l i) ≤ ((-(l i)).toNat : ℤ) := Int.self_le_toNat _
   omega
 
+omit [FaithfulSMul k K] in
 theorem evalPolynomial_monomial {R : Subalgebra k K} (e : Fin j →₀ ℕ) (r : R) :
     evalPolynomial R (MvPolynomial.monomial e r) = algebraMap K (RationalFunctionField K j) (r : K) * Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.laurentMonomial (expToDegree e) := by
   rw [evalPolynomial_eq_algebraMap_map, map_monomial, algebraMap_monomial]; rfl

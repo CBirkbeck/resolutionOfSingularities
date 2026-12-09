@@ -14,9 +14,9 @@ theorem forall_exists_eq_sum_sub_mul_of_sum_mul_eq_zero : ∀ (n : ℕ) (R : Typ
   | succ n ih =>
     intro R _ _ x hx a ha
     have hx0 : x 0 ∈ maximalIdeal R := hx.1 0
-    haveI := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isLocalRing_quotient_span_singleton hx0
+    have := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isLocalRing_quotient_span_singleton hx0
     obtain ⟨hx02, htail⟩ := isPartRegularSystemOfParameters_quotient_of_cons x hx
-    haveI : IsRegularLocalRing (R ⧸ Ideal.span {x 0}) :=
+    have : IsRegularLocalRing (R ⧸ Ideal.span {x 0}) :=
       Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isRegularLocalRing_quotient_span_singleton hx0 hx02
     have hπ0 : Ideal.Quotient.mk (Ideal.span {x 0}) (x 0) = 0 :=
       Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self _)

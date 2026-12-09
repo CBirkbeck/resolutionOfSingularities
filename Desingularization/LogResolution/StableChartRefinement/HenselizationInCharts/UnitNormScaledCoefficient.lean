@@ -8,6 +8,7 @@ namespace RingAlphaBetaBallCriterion
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem exists_norm_eq_one_norm_sub_eq_one [IsAlgClosed Ω] (S : Finset Ω) (hS : ∀ s ∈ S, ‖s‖ ≤ 1) :
     ∃ c : Ω, ‖c‖ = 1 ∧ ∀ s ∈ S, ‖c - s‖ = 1 := by
   classical
@@ -51,13 +52,13 @@ theorem exists_norm_eq_one_norm_sub_eq_one [IsAlgClosed Ω] (S : Finset Ω) (hS 
     have h2 : ∏ x ∈ T.erase s, ‖c - x‖ ≤ 1 :=
       Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun x hx => hle x (Finset.mem_of_mem_erase hx))
     have : ‖c - s‖ * ∏ x ∈ T.erase s, ‖c - x‖ < 1 :=
-      mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hlt h2
+      (mul_le_of_le_one_right (norm_nonneg _) h2).trans_lt hlt
     exact absurd hprod this.ne
   exact ⟨c, by simpa using heq 0 (Finset.mem_insert_self _ _), fun s hs => heq s (Finset.mem_insert_of_mem hs)⟩
 
 variable {L : IntermediateField k Ω} (A : PowerSeriesFlow L) (C : ValuationChart (normValuation Ω) L) (z : C.R)
 
-theorem existsScaledCoeffNormOne_of_exists_finset [IsAlgClosed Ω] (hU : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.UniformlyCloseOfGroundClose k Ω (normValuation Ω)) (κ : Subfield Ω) (hG : C.IsCenterOfFiniteType κ)
+theorem existsScaledCoeffNormOne_of_exists_finset [IsAlgClosed Ω] (hU : Desingularization.LogResolution.LocalUniformizationCharts.UniformlyCloseOfGroundClose k Ω (normValuation Ω)) (κ : Subfield Ω) (hG : C.IsCenterOfFiniteType κ)
     (hκ : ∀ y ∈ κ, y ∈ A.Sg) (Z : Set Ω) (hSg : (A.Sg : Set Ω) ⊆ C.R)
     (hz1 : ‖(z : Ω)‖ < 1) (A₀ : Subalgebra k Ω) (hA₀ : (A₀ : Set Ω) ⊆ A.Sg) (hDen : C.HasMonomialDenominators A₀)
     (hZ : ∀ y ∈ Z, ∃ f : L, (f : Ω) = y ∧ A.τ f = PowerSeries.C f ∧ y ∈ C.R)

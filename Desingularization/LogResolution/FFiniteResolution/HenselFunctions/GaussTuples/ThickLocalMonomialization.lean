@@ -41,6 +41,7 @@ theorem algebraicIndependent_of_isGaussTuple {R : Type*} [CommRing R] [Algebra R
   rw [MvPolynomial.coeff_zero_apply]
   exact hinj (by rw [h3, map_zero])
 
+omit [IsUltrametricDist Ω] in
 theorem movedGround_val_eq_self {κ : Subfield Ω} {K : IntermediateField k Ω} (h : ∀ c ∈ κ, c ∈ K) :
     Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.movedGround κ K.val = κ := by
   ext x

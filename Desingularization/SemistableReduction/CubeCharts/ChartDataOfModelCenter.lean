@@ -11,16 +11,19 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_dominated_of_mem_normalizedBlowup {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} {S : Subalgebra k K}
     (hS : S ∈ Desingularization.LogRegularModels.normalizedBlowup W J) : ∃ R ∈ W, Desingularization.LogRegularModels.Dominates S R := by
   obtain ⟨R, hR, -, -, -, -, -, -, hd⟩ := hS
   exact ⟨R, hR, hd⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem le_of_mem_spec {K : Type u} [Field K] [Algebra k K] {A R : Subalgebra k K} (h : R ∈ Desingularization.LogRegularModels.spec A) : A ≤ R := by
   obtain ⟨p, -, rfl⟩ := h
   intro x hx
   exact Algebra.subset_adjoin (Or.inl hx)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_chart_data_of_isModelCenter (hL : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     (hw : w ∈ A.F.tube A.space) {s : Desingularization.LogRegularModels.IdealSheaf k B.K} {R : Subalgebra k B.K} (hR : IsCenterOnNormalizedBlowup B.F s w' R) :
@@ -57,6 +60,7 @@ theorem exists_mem_of_forall₂_left {α β : Type*} {P : α → β → Prop} {l
     · exact ⟨_, List.mem_cons_self, hab⟩
     · obtain ⟨b, hb, h⟩ := ih ha; exact ⟨b, List.mem_cons_of_mem _ hb, h⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_wordAt_of_dominates (A : LocalizedFrame k) {R R₁ : Subalgebra k A.K} (hR₁ : R₁ ∈ A.space) (hd : Desingularization.LogRegularModels.Dominates R R₁) :
     ∃ l, A.c.IsPresentationWordAt R (A.c.tor :: l) ∧ ∀ q ∈ l, q.T ∈ R := by
   classical
@@ -72,6 +76,7 @@ theorem exists_wordAt_of_dominates (A : LocalizedFrame k) {R R₁ : Subalgebra k
     obtain ⟨m, -, rfl⟩ := List.mem_map.1 hq
     exact (hf m).2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem T_mem_of_mem_at {K : Type u} [Field K] [Algebra k K] {V : Desingularization.LogRegularModels.Model k K} (m : PresentationFamily V) {R : Subalgebra k K} {q : LocalPresentation k K}
     (hq : q ∈ m.presentationsAt R) : q.T ∈ R := by
   obtain ⟨i, rfl, R₀, h, hd⟩ := hq

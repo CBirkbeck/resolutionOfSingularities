@@ -10,6 +10,7 @@ universe u
 variable {k : Type u} {F : Type u} [Field k] [NormedField F] [IsUltrametricDist F] [Algebra k F]
   {N : ℕ}
 
+omit [IsUltrametricDist F] in
 theorem norm_prod_pow_pos {b : Fin N → F} {ρ : Fin N → ℝ≥0} (hb : ∀ i, ‖b i‖ = ρ i)
     (hρ : ∀ i, 0 < ρ i) (d : Fin N →₀ ℕ) : 0 < ‖∏ i, b i ^ d i‖ := by
   rw [norm_prod]

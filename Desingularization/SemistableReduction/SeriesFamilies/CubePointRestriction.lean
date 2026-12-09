@@ -43,6 +43,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeRestrictionOfPoints (hCubePointOverUniquePoint : CubePointLiesOverUniquePoint k) (hCubeBlowupLiesOverBlowup : CubeBlowupLiesOverBlowup k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hP : SeminormPointProperties k) (hN : NormalizedBlowupChartDescription k) :
     CubeRestrictionOfPoints k := by
   intro A B i ι _ v N hc u hu

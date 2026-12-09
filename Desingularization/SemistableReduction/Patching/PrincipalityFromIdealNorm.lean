@@ -5,9 +5,11 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K] {j : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPoint_of_mem (L : LocalAlgebraInputs k) {W : Desingularization.LogRegularModels.Model k K} (hv : Desingularization.LogRegularModels.IsNormalVariety W) {R} (hR : R ∈ W) : IsPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := L.var.pt hv hR; exact ⟨A, hA, hRA⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_of_idealNorm_pow_mul_eq (L : LocalAlgebraInputs k) {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s a R} {N : ℕ} {m₁ m₂ : K} (hs : F.IsAdmissibleIdeal F.X s)
     (ha : F.IsAdmissibleIdeal F.X a) (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s) (hN : 0 < N) (hm₁ : m₁ ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback F.X F.π) R)
     (hm₂ : m₂ ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback F.X F.π) R)
@@ -76,6 +78,7 @@ theorem isPrincipalAt_of_idealNorm_pow_mul_eq (L : LocalAlgebraInputs k) {F : De
   · rw [hT]
     exact SetLike.coe_subset_coe.2 (Submodule.span_mono (Set.singleton_subset_iff.2 ht0))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_eq_of_idealNorm_le_of_eq (L : LocalAlgebraInputs k) {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s a b R w} (hs : F.IsAdmissibleIdeal F.X s) (ha : F.IsAdmissibleIdeal F.X a)
     (hb : F.IsAdmissibleIdeal F.X b) (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s) (hpb : IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X b) R)
     (hle : ∀ w' ∈ F.tube {R}, Desingularization.LogRegularModels.idealNorm F.X a w' ≤ Desingularization.LogRegularModels.idealNorm F.X b w') (hw : w ∈ F.tube {R})

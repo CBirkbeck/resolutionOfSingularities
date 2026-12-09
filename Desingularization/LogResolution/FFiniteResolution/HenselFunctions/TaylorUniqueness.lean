@@ -7,7 +7,7 @@ open Filter Topology
 theorem eq_of_eq_on_pBasis_of_norm_sub_le_decidableEq {R F : Type*} [CommRing R] [NormedField F] [IsUltrametricDist F] (p : ℕ)
     [Fact p.Prime] [CharP R p] [CharP F p] {ι : Type*} [Fintype ι] [DecidableEq ι] (t : ι → R)
     (ht : ∀ a : R, ∃ c : (ι → Fin p) → R, a = ∑ I, (∏ i, t i ^ (I i : ℕ)) * c I ^ p)
-    (P Q : R →+* F) (hP : ∀ r, ‖P r‖ ≤ 1) (hQ : ∀ r, ‖Q r‖ ≤ 1) (hPQ : ∀ i, Q (t i) = P (t i))
+    (P Q : R →+* F) (hP : ∀ r, ‖P r‖ ≤ 1) (_ : ∀ r, ‖Q r‖ ≤ 1) (hPQ : ∀ i, Q (t i) = P (t i))
     (c : ℝ) (hc : c < 1) (hcl : ∀ r, ‖Q r - P r‖ ≤ c) : Q = P := by
   have hp2 : 2 ≤ p := (Fact.out : p.Prime).two_le
   set c' := max c 0 with hc'

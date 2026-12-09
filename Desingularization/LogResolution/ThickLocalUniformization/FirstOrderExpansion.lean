@@ -15,33 +15,40 @@ theorem norm_add_le_of_norm_le {x y : Ω} {r : ℝ} (hx : ‖x‖ ≤ r) (hy : �
 theorem norm_sum_le_of_forall_norm_le {ι : Type*} (s : Finset ι) (f : ι → Ω) {r : ℝ} (hr : 0 ≤ r) (h : ∀ i ∈ s, ‖f i‖ ≤ r) :
     ‖∑ i ∈ s, f i‖ ≤ r := IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hr h
 
+omit [IsUltrametricDist Ω] in
 theorem norm_mul_le_mul_of_norm_le {x y : Ω} {r s : ℝ} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ s) : ‖x * y‖ ≤ r * s := by
   rw [norm_mul]; exact mul_le_mul hx hy (norm_nonneg _) ((norm_nonneg _).trans hx)
 
 def CoeffNormLe (c : ℝ) (P : MvPolynomial σ Ω) : Prop := ∀ d, ‖coeff d P‖ ≤ c
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffNormLe.nonneg {c : ℝ} {P : MvPolynomial σ Ω} (h : CoeffNormLe c P) : 0 ≤ c := (norm_nonneg _).trans (h 0)
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffNormLe.mono {c c' : ℝ} {P : MvPolynomial σ Ω} (h : CoeffNormLe c P) (hc : c ≤ c') : CoeffNormLe c' P :=
   fun d => (h d).trans hc
 
+omit [IsUltrametricDist Ω] in
 theorem coeffNormLe_C {c : ℝ} {x : Ω} (h : ‖x‖ ≤ c) : CoeffNormLe c (C x : MvPolynomial σ Ω) := fun d => by
   classical
   rw [coeff_C]; split_ifs
   · exact h
   · rw [norm_zero]; exact (norm_nonneg _).trans h
 
+omit [IsUltrametricDist Ω] in
 theorem coeffNormLe_zero {c : ℝ} (h : 0 ≤ c) : CoeffNormLe c (0 : MvPolynomial σ Ω) := fun d => by simpa using h
 
+omit [IsUltrametricDist Ω] in
 theorem coeffNormLe_X (i : σ) : CoeffNormLe 1 (X i : MvPolynomial σ Ω) := fun d => by
   classical
-  rw [coeff_X']; split_ifs <;> simp
+  rw [coeff_X]; split_ifs <;> simp
 
 theorem CoeffNormLe.add {c : ℝ} {P Q : MvPolynomial σ Ω} (h : CoeffNormLe c P) (h' : CoeffNormLe c Q) : CoeffNormLe c (P + Q) := fun d => by
   rw [MvPolynomial.coeff_add_apply]; exact norm_add_le_of_norm_le (h d) (h' d)
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffNormLe.neg {c : ℝ} {P : MvPolynomial σ Ω} (h : CoeffNormLe c P) : CoeffNormLe c (-P) := fun d => by
-  rw [MvPolynomial.coeff_neg, norm_neg]; exact h d
+  rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, norm_neg]; exact h d
 
 theorem CoeffNormLe.mul {c c' : ℝ} {P Q : MvPolynomial σ Ω} (h : CoeffNormLe c P) (h' : CoeffNormLe c' Q) :
     CoeffNormLe (c * c') (P * Q) := fun d => by
@@ -72,6 +79,7 @@ theorem coeffNormLe_linearForm (hW : ∀ a, CoeffNormLe 1 (W a)) {c : ℝ} (hc :
     CoeffNormLe c (linearForm W ℓ) :=
   coeffNormLe_sum _ _ hc fun a _ => by simpa using (coeffNormLe_C (h a)).mul (hW a)
 
+omit [IsUltrametricDist Ω] in
 theorem IsFirstOrderExpansion.mono {c c' : ℝ} {T : MvPolynomial σ Ω} {v : Ω} {ℓ : Fin m → Ω} (h : IsFirstOrderExpansion lam W c T v ℓ)
     (hc : c ≤ c') : IsFirstOrderExpansion lam W c' T v ℓ :=
   ⟨h.1.trans hc, fun a => (h.2.1 a).trans hc,
@@ -93,6 +101,7 @@ theorem IsFirstOrderExpansion.coeffNormLe (hl : ‖lam‖ ≤ 1) (hW : ∀ a, Co
   rw [e]
   exact ((h.coeffNormLe_sub_C hl hW).mono (mul_le_of_le_one_right hc hl)).add (coeffNormLe_C h.1)
 
+omit [IsUltrametricDist Ω] in
 theorem isFirstOrderExpansion_C {c : ℝ} {x : Ω} (h : ‖x‖ ≤ c) : IsFirstOrderExpansion lam W c (C x) x 0 := by
   have hc : 0 ≤ c := (norm_nonneg _).trans h
   refine ⟨h, fun a => by simpa using hc, ?_⟩
@@ -124,6 +133,7 @@ theorem IsFirstOrderExpansion.mul (hl : ‖lam‖ ≤ 1) (hW : ∀ a, CoeffNormL
     ((((coeffNormLe_C h.1).mul h'.2.2).mono (le_of_eq (by ring))).add
       (((coeffNormLe_C h'.1).mul h.2.2).mono (le_of_eq (by ring))))
 
+omit [IsUltrametricDist Ω] in
 theorem IsCloseWithin.mono {c c' η : ℝ} (hη : 0 ≤ η) {T T' : MvPolynomial σ Ω} (h : IsCloseWithin c η T T') (hc : c ≤ c') :
     IsCloseWithin c' η T T' :=
   ⟨h.1.mono hc, h.2.1.mono hc, h.2.2.mono (mul_le_mul_of_nonneg_right hc hη)⟩
@@ -168,7 +178,7 @@ theorem chainRuleValue_X (v : ι → Ω) (ℓ : ι → Fin m → Ω) (j : ι) : 
   simp only [chainRuleValue, pderiv_X]
   rw [Finset.sum_eq_single j]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb.symm]
+  · intro b _ hb; simp [hb.symm]
   · simp
 
 theorem exists_isFirstOrderExpansion_and_isCloseWithin_aeval (G : MvPolynomial ι Ω) (c₀ : ℝ) (hc₀ : 1 ≤ c₀) : ∃ c : ℝ, 1 ≤ c ∧

@@ -51,7 +51,7 @@ noncomputable def twist (x : K) : UntiltField Vp P.ξ :=
 
 theorem twist_gradedSum (a : Π₀ l, homogeneousPiece G P l) : twist G P χ (gradedSum G P a) = twistSum G P χ a := by
   have h := gradedSum_mem_gradedSupport G P a
-  rw [twist, dif_pos h]
+  rw [twist, dite_eq_left h]
   congr 1
   exact gradedSum_injective G P (Classical.choose_spec (exists_gradedSum_eq G P h))
 

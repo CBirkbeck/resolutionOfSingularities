@@ -21,10 +21,11 @@ def PointsNearExtend : Prop := ∀ (Z : GaussExtension Y) (g : Ω ≃ₐ[k] Ω) 
     (∀ i, ‖t i - σ₀ (E.parameter i)‖ < 1) →
     ∃ σ, E.IsPoint σ ∧ E.restrictToAdjoin σ = π ∧ (∀ i, σ (E.parameter i) = t i) ∧ ∃ θ : ℝ, θ < 1 ∧ ∀ f, ‖σ f - σ₀ f‖ ≤ θ
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem familyMapsUnitBalls_of_pointsNearExtend (hQP : ExistsPointOfHenselization (X := X) (Y := Y)) (hEN : PointsNearExtend (X := X) (Y := Y)) : FamilyMapsUnitBalls (X := X) (Y := Y) := by
   intro Z D J R₀ A₀ hH t ht g hG Q Q' hQ hb
   obtain ⟨hLev, -, -, -, -, hE1, -, hb1, -, -, hB, hCo, hAΩ, hAk, hGa, -, -, hJ, -⟩ := id hH
-  haveI := hCo; haveI := hAΩ; haveI := hAk
+  have := hCo; have := hAΩ; have := hAk
   rcases hb with rfl | ⟨π, π', hπ, ho, ho', hs⟩
   · exact ⟨Or.inl rfl, Or.inl rfl⟩
   obtain ⟨g₁, hg₁⟩ := hJ t ht

@@ -8,7 +8,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 
 def natMonoid : AddSubmonoid (Fin 1 → ℤ) where
   carrier := {a | 0 ≤ a 0}
-  add_mem' {a b} ha hb := by simp only [Set.mem_setOf_eq, Pi.add_apply] at *; omega
+  add_mem' {a b} ha hb := by simp only [Set.mem_ofPred_eq, Pi.add_apply] at *; omega
   zero_mem' := by simp
 
 theorem mem_natMonoid_iff {a : Fin 1 → ℤ} : a ∈ natMonoid ↔ 0 ≤ a 0 := Iff.rfl
@@ -20,11 +20,11 @@ theorem eq_apply_zero_smul_one (a : Fin 1 → ℤ) : a = a 0 • (fun _ => (1 : 
 
 theorem dvrPointIsLogRegular (k : Type u) [CommRing k] : DVRPointIsLogRegular k := by
   intro K _ _ _ π ξ g _ hgξ hg0 hgu hall hrad
-  haveI := isDiscreteValuationRing_of_exists_isUnitIn_div_pow hgξ hg0 hgu hall
+  have := isDiscreteValuationRing_of_exists_isUnitIn_div_pow hgξ hg0 hgu hall
   let e : Fin 1 → Kˣ := fun _ => Units.mk0 g hg0
   have hprod : ∀ a : Fin 1 → ℤ, ((∏ i, e i ^ a i : Kˣ) : K) = g ^ (a 0) := by
     intro a
-    simp [e, Fin.prod_univ_one]
+    simp [e]
   have hone : (fun _ => (1 : ℤ)) ∈ natMonoid := by
     rw [mem_natMonoid_iff]
     norm_num

@@ -47,6 +47,7 @@ def pPowerSpanLocalizedBoundarySubring (R : Subring Ω) (hw : ∀ y : R, w (y : 
         ((∏ j, x j) ^ (p * m) * a) * ((∏ j, x j) ^ (p * m') * b) := by ring
     rw [e]; exact mul_mem_pPowerSpan R hw τ hτ hm hm'
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_pPowerSpanLocalizedBoundary_of_pow_mul_mem (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω) {N : ℕ} (τ : Fin N → Ω)
     {y a : Ω} (hy0 : y ≠ 0) (k : ℕ) (hk : (∏ j, x j) ^ k / y ∈ adicCompletion w R)
     (ha : y ^ p * a ∈ pPowerSpanLocalizedBoundary (p := p) (w := w) R x τ) : a ∈ pPowerSpanLocalizedBoundary (p := p) (w := w) R x τ := by
@@ -81,6 +82,7 @@ theorem closure_centerLocalization_le {κ : Subfield Ω} (D : Subalgebra κ Ω) 
   rintro _ ⟨g, hg, h, hh, hwh, rfl⟩
   rw [div_eq_mul_inv]; exact G.mul_mem (hD g hg) (hinv h hh hwh)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_le_one_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {g : Ω} (hg : g ∈ C.ambientSubring) :
     w g ≤ 1 := by
   obtain ⟨z, hz, rfl⟩ := (show g ∈ C.S.map l.val from hg)

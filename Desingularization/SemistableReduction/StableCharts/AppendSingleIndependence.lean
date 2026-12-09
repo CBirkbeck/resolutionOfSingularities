@@ -14,6 +14,7 @@ theorem normValuation_algebraMap_eq_one_of_largeField (hB : LargeField k Ω) : �
   have h := hB.triv c hc
   ext; simpa using h
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem option_elim_comp_finSuccEquiv_last_eq_append {j : ℕ} (T : Fin j → Ω) (u₀ : Ω) :
     (fun o : Option (Fin j) => o.elim u₀ T) ∘ (finSuccEquiv' (Fin.last j)) = Fin.append T ![u₀] := by
   funext i
@@ -22,6 +23,7 @@ theorem option_elim_comp_finSuccEquiv_last_eq_append {j : ℕ} (T : Fin j → Ω
   · simp only [Function.comp_apply, finSuccEquiv'_last_apply_castSucc, Option.elim_some]
     exact (Fin.append_left T ![u₀] l).symm
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple_of_mem_adjoin (K₀ : IntermediateField k Ω) {j : ℕ} (T : Fin j → Ω) {x : Ω}
     (hx : x ∈ Algebra.adjoin K₀ (Set.range T)) : x ∈ adjoinTuple K₀ T := by
   induction hx using Algebra.adjoin_induction with
@@ -31,6 +33,7 @@ theorem mem_adjoinTuple_of_mem_adjoin (K₀ : IntermediateField k Ω) {j : ℕ} 
   | add y z _ _ hy hz => exact add_mem hy hz
   | mul y z _ _ hy hz => exact mul_mem hy hz
 
+omit [IsUltrametricDist Ω] in
 theorem algebraicIndependent_append_single (K₀ : IntermediateField k Ω) {j : ℕ} {T : Fin j → Ω} (hT : AlgebraicIndependent K₀ T)
     {u₀ : Ω} (hu : Transcendental (adjoinTuple K₀ T) u₀) : AlgebraicIndependent K₀ (Fin.append T ![u₀]) := by
   have htr : Transcendental (Algebra.adjoin K₀ (Set.range T)) u₀ := by

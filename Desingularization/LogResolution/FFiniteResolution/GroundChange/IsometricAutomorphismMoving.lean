@@ -26,7 +26,7 @@ noncomputable def residueSubfield (K' : Subfield N) : Subfield (Desingularizatio
       residue_add ha1 hb1⟩
   mul_mem' := by
     rintro _ _ ⟨a, ⟨ha, ha1⟩, rfl⟩ ⟨b, ⟨hb, hb1⟩, rfl⟩
-    exact ⟨a * b, ⟨K'.mul_mem ha hb, by rw [norm_mul]; exact mul_le_one₀ ha1 (norm_nonneg _) hb1⟩,
+    exact ⟨a * b, ⟨K'.mul_mem ha hb, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha1).trans hb1⟩,
       residue_mul ha1 hb1⟩
   neg_mem' := by
     rintro _ ⟨a, ⟨ha, ha1⟩, rfl⟩
@@ -51,12 +51,12 @@ theorem isAlgebraic_residue_of_norm_sum_lt_one {A : Type*} [Field A] [Algebra A 
   · intro h
     have := congrArg (fun q => q.coeff j₀) h
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range,
-      if_pos hj₀, Polynomial.coeff_zero] at this
+      ite_eq_left hj₀, Polynomial.coeff_zero] at this
     have h2 := ha j₀
     rw [this, map_zero] at h2
     exact ((residue_ne_zero_iff (hu j₀)).2 hu1) h2.symm
   · have hle : ∀ j ∈ Finset.range n, ‖u j * x ^ j‖ ≤ 1 := fun j _ => by
-      rw [norm_mul, norm_pow]; exact mul_le_one₀ (hu j) (by positivity) (pow_le_one₀ (norm_nonneg _) hx)
+      rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (by positivity) (hu j)).trans (pow_le_one₀ (norm_nonneg _) hx)
     have hs0 := (residue_eq_zero_iff (hs.le)).2 hs
     rw [residue_sum _ _ hle] at hs0
     rw [map_sum]
@@ -128,7 +128,7 @@ theorem transcendental_residue_of_not_exists_monic (K : Subfield N) {t : N} (ht 
     · simp only [zero_add]; exact ⟨haK i, ha1 i⟩
     · simp
   · have hle : ∀ k ∈ Finset.range d, ‖a k * t ^ k‖ ≤ 1 := fun k _ => by
-      rw [norm_mul, norm_pow]; exact mul_le_one₀ (ha1 k) (by positivity) (pow_le_one₀ (norm_nonneg _) ht)
+      rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (by positivity) (ha1 k)).trans (pow_le_one₀ (norm_nonneg _) ht)
     have hs1 : ‖∑ k ∈ Finset.range d, a k * t ^ k‖ ≤ 1 := Desingularization.LogResolution.FiberSystems.ProjectiveTensorNorm.norm_sum_le_of_forall_norm_le _ _ zero_le_one hle
     have htd : ‖t ^ d‖ ≤ 1 := by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) ht
     have hev : (Polynomial.X ^ d + g).eval t = t ^ d + ∑ k ∈ Finset.range d, a k * t ^ k := by
@@ -160,20 +160,20 @@ theorem norm_sum_mul_pow_eq_of_transcendental (K K1 : Subfield N) (hK1 : ∀ y �
   set u : ℕ → N := fun i => if i < n then b i / b j else 0 with hu_def
   have hu : ∀ i, ‖u i‖ ≤ 1 := by
     intro i; by_cases hi : i < n
-    · simp only [hu_def, if_pos hi, norm_div]; exact div_le_one_of_le₀ (hmax i hi) (norm_nonneg _)
+    · simp only [hu_def, ite_eq_left hi, norm_div]; exact div_le_one_of_le₀ (hmax i hi) (norm_nonneg _)
     · simp [hu_def, hi]
-  have hu1 : ‖u j‖ = 1 := by simp only [hu_def, if_pos hj, norm_div]; exact div_self hbj.ne'
+  have hu1 : ‖u j‖ = 1 := by simp only [hu_def, ite_eq_left hj, norm_div]; exact div_self hbj.ne'
   have huA : ∀ i, ∃ a : algebraicClosure (residueSubfield K) (Desingularization.NonarchimedeanAnalysis.NormResidueField N), algebraMap _ (Desingularization.NonarchimedeanAnalysis.NormResidueField N) a = residue (u i) := by
     intro i
     have hmem : u i ∈ K1 := by
       by_cases hi : i < n
-      · simp only [hu_def, if_pos hi]; exact K1.div_mem (hb i) (hb j)
-      · simp only [hu_def, if_neg hi]; exact K1.zero_mem
+      · simp only [hu_def, ite_eq_left hi]; exact K1.div_mem (hb i) (hb j)
+      · simp only [hu_def, ite_eq_right hi]; exact K1.zero_mem
     exact ⟨⟨residue (u i), mem_algebraicClosure_iff.2 (isAlgebraic_residue_of_isAlgebraic K (hK1 _ hmem) (hu i))⟩, rfl⟩
   have hsum : ∑ i ∈ Finset.range n, u i * s ^ i = (b j)⁻¹ * ∑ i ∈ Finset.range n, b i * s ^ i := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun i hi => ?_
-    simp only [hu_def, if_pos (Finset.mem_range.1 hi), div_eq_mul_inv]; ring
+    simp only [hu_def, ite_eq_left (Finset.mem_range.1 hi), div_eq_mul_inv]; ring
   exact htr.algebraicClosure (isAlgebraic_residue_of_norm_sum_lt_one n u s hs hu huA j hj hu1 (by
     rw [hsum, norm_mul, norm_inv, inv_mul_lt_iff₀ hbj, mul_one]; exact hlt))
 

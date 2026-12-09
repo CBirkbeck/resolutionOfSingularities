@@ -147,9 +147,9 @@ theorem ringHom_apply_coord_mem_of_pow_mem {κ : Subfield Ω} {l : IntermediateF
         rw [hDwS]; split_ifs <;> simp [hx]
       rw [hsD] at hsh
       cases hwl : wlog
-      · simp only [hwl, if_false, mul_one, Bool.false_eq_true] at hsh ⊢
+      · simp only [hwl, ite_false, mul_one, Bool.false_eq_true] at hsh ⊢
         rw [← hsh, one_mul, ← mul_pow, inv_mul_cancel₀ hsh0, one_pow]
-      · simp only [hwl, if_true] at hsh ⊢
+      · simp only [hwl, ite_true] at hsh ⊢
         have hx0' := hx0 hwl
         have e : (Polynomial.derivative Q).eval₂ L.subtype x = sig hl / x := by
           rw [hsh]; field_simp
@@ -367,7 +367,7 @@ theorem foldedNextCoordInInvariantSet_of_completionPBasis (hHat : CompletionPBas
     intro z
     show rc.sig1 (z : Ω) ^ p ∈ L
     have hy : rc.sig1 (z : Ω) ∈ adicCompletion w R' := mem_adicCompletion_of_mem w R' (MonomialCompletionOfClosure.mem_centerRing_of_mem_ambientSubring (hsigR ⟨z, z.2, rfl⟩))
-    refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ ?_
+    refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ ?_
     have := frobenius_mul_mem_pPowerSpan R' hw' τ ((pPowerSpanSubring (p := p) R' hw' τ hτ').one_mem) hy
     simpa using this
   have hcL : ∀ i, S1p.absoluteCoords p w i ≠ rc.w1 →

@@ -17,25 +17,32 @@ lemma monomial_zero {r : ℕ} (e : Fin r → Kˣ) : Desingularization.LogResolut
 
 lemma monomial_ne_zero {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e a ≠ 0 := Units.ne_zero _
 
-lemma isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 := ⟨R.one_mem, one_ne_zero, by simpa using R.one_mem⟩
+omit [FaithfulSMul k K] in
+lemma isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 := ⟨R.one_mem, one_ne_zero, by simp⟩
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_mul {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x * y) :=
   ⟨R.mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact R.mul_mem hx.2.2 hy.2.2⟩
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_inv {R : Subalgebra k K} {x : K} (hx : IsUnitIn R x) : IsUnitIn R x⁻¹ :=
   ⟨hx.2.2, inv_ne_zero hx.2.1, by rw [inv_inv]; exact hx.1⟩
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_div {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x / y) := by
   rw [div_eq_mul_inv]; exact isUnitIn_mul hx (isUnitIn_inv hy)
 
+omit [FaithfulSMul k K] in
 lemma spanIn_mono {R : Subalgebra k K} {S S' : Set K} (h : S ⊆ S') : spanIn R S ⊆ spanIn R S' :=
   Submodule.span_mono h
 
+omit [FaithfulSMul k K] in
 lemma mul_mem_spanIn {R : Subalgebra k K} {S : Set K} {x z : K} (hx : x ∈ R) (hz : z ∈ spanIn R S) :
     x * z ∈ spanIn R S := by
   have h3 := Submodule.smul_mem (Submodule.span R S) (⟨x, hx⟩ : R) hz
   rwa [Subalgebra.smul_def] at h3
 
+omit [FaithfulSMul k K] in
 lemma mem_span_of_mem_spanIn {A : Subalgebra k K} {S : Set A} {z : A}
     (h : (z : K) ∈ spanIn A ((↑) '' S)) : z ∈ Ideal.span S := by
   have e1 : Submodule.span A ((↑) '' S : Set K) = (Submodule.span A S).map (Algebra.linearMap A K) := by
@@ -45,11 +52,13 @@ lemma mem_span_of_mem_spanIn {A : Subalgebra k K} {S : Set A} {z : A}
   have : w = z := Subtype.val_injective (by simpa using hwz)
   rw [← this]; exact hw
 
+omit [FaithfulSMul k K] in
 lemma monomial_mem {π : IdealSheaf k K} {A : Subalgebra k K} {r : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)}
     (hL : IsToricChart π A e Q) {a : Fin r → ℤ}
     (ha : a ∈ Q) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e a ∈ A := by
   exact hL.2.2.1 a ha
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_or_mem_spanIn_of_mem_closure {R : Subalgebra k K} {r : ℕ} {e : Fin r → Kˣ} {Gs : Finset (Fin r → ℤ)}
     (hR : ∀ a ∈ AddSubmonoid.closure (Gs : Set (Fin r → ℤ)), Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e a ∈ R) {a : Fin r → ℤ}
     (ha : a ∈ AddSubmonoid.closure (Gs : Set (Fin r → ℤ))) :

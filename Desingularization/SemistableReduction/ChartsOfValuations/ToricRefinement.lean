@@ -10,7 +10,7 @@ namespace Desingularization.SemistableReduction.Charts
 open Desingularization.SemistableReduction.LocalMonomialization
 
 theorem toricRefinement_of_existsToricRefinement {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hT : ExistsToricRefinement k Ω w) (hM : ChartMonomialProperties k Ω w) : Desingularization.SemistableReduction.GoodCharts.ToricRefinement k Ω w := by
   intro K C Ψ hΨ
   obtain ⟨C', hLE, hS, -, -, -, -, -⟩ := hT K C Ψ hΨ

@@ -109,7 +109,7 @@ theorem seminorm_pos_of_near_teichmuller {Q : UntiltPoint V k K t} {m : K} (hm :
   have hc : untiltFieldNorm V Q.ξ (algebraMap (UntiltRing V Q.ξ) (UntiltField V Q.ξ) (Ideal.Quotient.mk _ (WittVector.teichmuller p c))) =
       V.v c := by rw [h6, h1]; exact (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V Q.ξ Q.dist).1 c
   unfold UntiltPoint.seminorm
-  rw [dif_pos hm]
+  rw [dite_eq_left hm]
   by_contra hle'
   have hle := not_lt.1 hle'
   have h0 : untiltFieldNorm V Q.ξ (Q.η ⟨m, hm⟩) = 0 := by
@@ -134,8 +134,8 @@ theorem fractionNorm_neg (z : FractionRing O) : fractionNorm V (-z) = fractionNo
 theorem seminorm_pos_of_fractionNorm_sub_lt {τ τ' : TiltPoint V kb Kb} {m : Kb} (h : m ∈ τ.R) (h' : m ∈ τ'.R)
     (hlt : (fractionNorm V (τ'.η ⟨m, h'⟩ - τ.η ⟨m, h⟩) : ℝ) < τ.seminorm m) : 0 < τ'.seminorm m := by
   unfold TiltPoint.seminorm at hlt ⊢
-  rw [dif_pos h] at hlt
-  rw [dif_pos h']
+  rw [dite_eq_left h] at hlt
+  rw [dite_eq_left h']
   by_contra hle'
   have hle := not_lt.1 hle'
   have h0 : fractionNorm V (τ'.η ⟨m, h'⟩) = 0 := by

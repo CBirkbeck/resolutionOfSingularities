@@ -7,6 +7,7 @@ open MvPowerSeries Desingularization.NonarchimedeanAnalysis.PolydiscSeriesCompos
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] [CompleteSpace P] {n : ℕ}
 
+omit [CompleteSpace P] in
 lemma exists_isAdmissibleSubst_translateSubst {a : Fin n → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) ∧
     ∀ m, ‖a m‖ ≤ ρ := by
   obtain ⟨ρ, h0, h1, h⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le ha
@@ -30,7 +31,8 @@ noncomputable def recentre (Φ : K →ₐ[k] MvPowerSeries (Fin n) P) (hb : ∀ 
 lemma recentre_apply (Φ : K →ₐ[k] MvPowerSeries (Fin n) P) (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Φ h))
     (a : Fin n → P) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) (h : K) : recentre Φ hb a ha h = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) (Φ h) := rfl
 
-lemma evalTsum_zero {f : MvPowerSeries (Fin n) P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
+omit [IsUltrametricDist P] [CompleteSpace P] in
+lemma evalTsum_zero {f : MvPowerSeries (Fin n) P} (_ : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin n → P) f = constantCoeff f := by
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0]
@@ -67,7 +69,7 @@ lemma degree_le_of_isInBox {p N : ℕ} {J : Fin n →₀ ℕ} (hJ : Desingulariz
     _ = n * p ^ N := by simp
 
 omit [Algebra k P] [CompleteSpace P] in
-theorem exists_coeffEqOnBox_X_sum_smul_prod_pow {p N : ℕ} (hp : 1 ≤ p) (Y : Fin n → MvPowerSeries (Fin n) P) {δ : ℝ}
+theorem exists_coeffEqOnBox_X_sum_smul_prod_pow {p N : ℕ} (_ : 1 ≤ p) (Y : Fin n → MvPowerSeries (Fin n) P) {δ : ℝ}
     (hδ0 : 0 ≤ δ) (hδ : δ < 1) (hY : ∀ K, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.IsInBox p N K → ∀ i, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasWeightedCoeffBound (Y i - X i) δ 1 K) (m : Fin n) :
     ∃ σ : {J // J ∈ Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.boxExponents p N n} → P, (∀ J, ‖σ J‖ ≤ 1) ∧
       Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.CoeffEqOnBox p N (X m) (∑ J, σ J • ∏ i, Y i ^ J.1 i) := by
@@ -81,7 +83,7 @@ theorem exists_coeffEqOnBox_X_sum_smul_prod_pow {p N : ℕ} (hp : 1 ≤ p) (Y : 
       rw [← Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.monomial_one_eq_prod_X_pow, coeff_monomial, Matrix.one_apply]
       by_cases h : K = J
       · subst h; simp
-      · rw [if_neg h, if_neg (fun h' => h (Subtype.ext h'))]
+      · rw [ite_eq_right h, ite_eq_right (fun h' => h (Subtype.ext h'))]
     rw [h1]
     show ‖coeff K.1 (∏ i, Y i ^ J.1 i) - coeff K.1 (∏ i, (X i : MvPowerSeries (Fin n) P) ^ J.1 i)‖ ≤ δ
     rw [← map_sub]
@@ -98,11 +100,11 @@ theorem exists_coeffEqOnBox_X_sum_smul_prod_pow {p N : ℕ} (hp : 1 ≤ p) (Y : 
   · simp only [σ, Matrix.mulVec, dotProduct]
     refine Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.norm_sum_le_of_forall_norm_le _ _ zero_le_one fun K _ => ?_
     rw [norm_mul]
-    refine mul_le_one₀ (hinv J K) (norm_nonneg _) ?_
+    refine (mul_le_of_le_one_left (norm_nonneg _) (hinv J K)).trans ?_
     simp only [e, coeff_X]; split_ifs <;> simp
   · set K' : ι := ⟨K, (Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.mem_boxExponents K).2 hK⟩
     have h1 : coeff K (∑ J, σ J • ∏ i, Y i ^ J.1 i) = (Matrix.mulVec Ψ σ) K' := by
-      simp only [map_sum, coeff_smul, smul_eq_mul, Matrix.mulVec, dotProduct, Ψ]
+      simp only [map_sum, coeff_smul, Matrix.mulVec, dotProduct, Ψ]
       exact Finset.sum_congr rfl fun J _ => mul_comm _ _
     rw [h1]
     simp only [σ, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv Ψ hunit, Matrix.one_mulVec, e]

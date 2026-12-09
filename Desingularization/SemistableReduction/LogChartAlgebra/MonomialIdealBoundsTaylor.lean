@@ -84,9 +84,9 @@ theorem hasCoeffsIn_spanIn_taylor_of_mem_mono (hSA : Desingularization.Semistabl
 end UnitsWithCoeffs
 open Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.UnitsWithCoeffs
 
-theorem monomialIdealBoundsTaylor_of_taylorPreservesMonomialDivisor (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hPt : Desingularization.SemistableReduction.BirationalAlgebra.SeminormPointProperties k)
-    (hMod : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties k) (hTP : ExistsUniqueTaylorMapAtPoint k) (hMonoidMonomialsAreMonomial : MonoidMonomialsAreMonomial k) (hTaylorPreservesMonomialDivisor : TaylorPreservesMonomialDivisor k) (hSA : Desingularization.SemistableReduction.BallFamilies.CoeffSpanProperties k)
-    (hDeformationExtension : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k) (hGs : Desingularization.SemistableReduction.BallFamilies.GaussNormProperties k) : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.MonomialIdealBoundsTaylor k := by
+theorem monomialIdealBoundsTaylor_of_taylorPreservesMonomialDivisor (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (_ : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (_ : Desingularization.SemistableReduction.BirationalAlgebra.SeminormPointProperties k)
+    (hMod : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties k) (hTP : ExistsUniqueTaylorMapAtPoint k) (_ : MonoidMonomialsAreMonomial k) (hTaylorPreservesMonomialDivisor : TaylorPreservesMonomialDivisor k) (hSA : Desingularization.SemistableReduction.BallFamilies.CoeffSpanProperties k)
+    (_ : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k) (hGs : Desingularization.SemistableReduction.BallFamilies.GaussNormProperties k) : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.MonomialIdealBoundsTaylor k := by
   intro K _ _ j F W R T hW hRW hgood hT
   have hpt : IsPoint R := Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties.isPoint_of_mem_variety (hMod.var hW).1 hRW
   have hmono : ∀ c : Desingularization.LogRegularModels.LogCoordinates R (Desingularization.LogRegularModels.pullback F.X F.π R),

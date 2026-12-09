@@ -43,7 +43,7 @@ theorem exists_isCentredPoint_liesOver_translate (Z : LaterGaussExtension Y) (j 
     (hC : StandingHypotheses Z D H₀) (c : Fin X.e → Polynomial k) (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω) (S : Subalgebra k Ω)
     (hϑS : ∀ f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b, (f : Ω) ∈ X.C₁.R → ϑ f ∈ S) (hvS : ∀ i, parameterAndGaussVariables Z i ∈ S)
     (hid : IsPointOverComp Z ϑ S S.val (D.Θ (specializedParam Z j c (identityPoint Z)) (identityPoint Z)))
-    (P₀ : Point Z) (hP₀ : IsPointOverComp Z ϑ S S.val P₀) (hR2 : BallPointLevels.IsRestrictionOfPoint X P₀.1)
+    (P₀ : Point Z) (hP₀ : IsPointOverComp Z ϑ S S.val P₀) (_ : BallPointLevels.IsRestrictionOfPoint X P₀.1)
     (hP₀a : ∀ i (f : productChartRing X.C₁ a), (f : Ω) = a i → P₀.1 f = a i) :
     ∃ π₁ : productChartRing Z.R₁ a →ₐ[k] Ω, IsCentredPoint (productChartRing Z.R₁ a) Z.R₁.x π₁ ∧ LiesOver Z π₁ (D.Θ (shiftedParam Z j c) P₀) := by
   obtain ⟨hLev, hΘ, -, -, hE0, hE1, hGen, hb1, hsmall, -, hB, -⟩ := hC

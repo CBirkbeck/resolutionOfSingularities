@@ -35,8 +35,8 @@ theorem prime_of_span_eq_maximalIdeal {S : Type u} [CommRing S] [IsRegularLocalR
       · refine Submodule.mem_sup_left (Ideal.subset_span ?_)
         exact Finset.mem_image.2 ⟨l, Finset.mem_erase.2 ⟨hl, Finset.mem_univ _⟩, rfl⟩
     have hMle : M ≤ Ideal.span (T : Set S) :=
-      Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian M)
-        (maximalIdeal_le_jacobson _) hle
+      Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian M)
+        (((maximalIdeal_le_jacobson _)).trans_eq Ideal.jacobson_bot) hle
     have heq : M = Ideal.span (T : Set S) := le_antisymm hMle hTle
     have hc : M.spanFinrank ≤ T.card := by
       rw [heq]; exact Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.spanFinrank_span_finset_le T

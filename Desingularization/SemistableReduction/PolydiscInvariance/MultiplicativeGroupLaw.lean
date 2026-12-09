@@ -34,12 +34,12 @@ lemma coeff_one_add_X_add_X_add_X_mul_X (d : (Fin 1 ⊕ Fin 1) →₀ ℕ) :
       MvPowerSeries (Fin 1 ⊕ Fin 1) K) =
       (if d (Sum.inl 0) = 0 ∨ d (Sum.inl 0) = 1 then 1 else 0) * (if d (Sum.inr 0) = 0 ∨ d (Sum.inr 0) = 1 then 1 else 0) := by
   rw [map_one, one_mul, X_mul_X_eq_monomial, map_add, map_add, map_add, coeff_one, coeff_X, coeff_X, coeff_monomial]
-  simp only [finsupp_sum_fin_one_eq_iff, Finsupp.coe_zero, Pi.zero_apply, Finsupp.single_apply, Finsupp.add_apply, Finsupp.coe_add,
-    Pi.add_apply, reduceCtorEq, if_true, if_false, Sum.inl.injEq, Sum.inr.injEq]
+  simp only [finsupp_sum_fin_one_eq_iff, Finsupp.coe_zero, Pi.zero_apply, Finsupp.single_apply, Finsupp.add_apply, 
+    reduceCtorEq, ite_true, ite_false]
   generalize d (Sum.inl 0) = a
   generalize d (Sum.inr 0) = b
   by_cases ha0 : a = 0 <;> by_cases ha1 : a = 1 <;> by_cases hb0 : b = 0 <;> by_cases hb1 : b = 1 <;>
-    simp_all <;> omega
+    simp_all
 end
 
 section
@@ -51,12 +51,12 @@ lemma doubleDeformation_eq_C (τ₁ : SeriesAlgHom k K (Fin 1)) (τ₂ : K → M
   show coeff (finsuppSumFinOneEquivProd d).1 (τ₁ (coeff (finsuppSumFinOneEquivProd d).2 (τ₂ y))) = coeff d (C y)
   rw [h₂, coeff_C, coeff_C]
   by_cases h2 : (finsuppSumFinOneEquivProd d).2 = 0
-  · rw [if_pos h2, h₁, coeff_C]
+  · rw [ite_eq_left h2, h₁, coeff_C]
     congr 1
     simp only [finsupp_fin_one_eq_iff, finsupp_sum_fin_one_eq_iff, Finsupp.fst_sumFinsuppEquivProdFinsupp, Finsupp.snd_sumFinsuppEquivProdFinsupp,
       Finsupp.coe_zero, Pi.zero_apply] at h2 ⊢
     simp [h2]
-  · rw [if_neg h2, map_zero, map_zero, if_neg]
+  · rw [ite_eq_right h2, map_zero, map_zero, ite_eq_right]
     rintro rfl; exact h2 (by simp [finsuppSumFinOneEquivProd])
 
 lemma doubleDeformation_eq_C_mul_multiplicative_law (τ₁ : SeriesAlgHom k K (Fin 1)) (τ₂ : K → MvPowerSeries (Fin 1) K) (y : K) (h₁ : τ₁ y = C y * (1 + X 0))
@@ -75,8 +75,8 @@ lemma doubleDeformation_eq_C_mul_multiplicative_law (τ₁ : SeriesAlgHom k K (F
   have hs2 : (finsuppSumFinOneEquivProd d).2 0 = d (Sum.inr 0) := Finsupp.snd_sumFinsuppEquivProdFinsupp d 0
   rw [h₂, coeff_C_mul, coeff_C_mul, coeff_one_add_X_add_X_add_X_mul_X, cx, hs2]
   by_cases H : d (Sum.inr 0) = 0 ∨ d (Sum.inr 0) = 1
-  · rw [if_pos H, mul_one, mul_one, h₁, coeff_C_mul, cx, hs1]
-  · rw [if_neg H, mul_zero, mul_zero, map_zero, map_zero, mul_zero]
+  · rw [ite_eq_left H, mul_one, mul_one, h₁, coeff_C_mul, cx, hs1]
+  · rw [ite_eq_right H, mul_zero, mul_zero, map_zero, map_zero, mul_zero]
 
 lemma grp_torusPresentation (hA : CoeffSpanProperties k) (hB : DeformationExtensionProperties k) {j : ℕ} (G : Desingularization.LogRegularModels.TorusGrading k K j) (a : Fin (weightLatticeRank G)) : (basisTorusPresentation G hB a).IsGroupLaw := by
   intro f
@@ -85,7 +85,7 @@ lemma grp_torusPresentation (hA : CoeffSpanProperties k) (hB : DeformationExtens
   have hgg : ∀ i, constantCoeff (gg i) = 0 := by intro i; simp [gg, basisTorusPresentation]
   show compExpand (basisTorus G hB a) (basisTorus G hB a) f = subst gg (basisTorus G hB a f)
   obtain ⟨τ2, hτ2⟩ := hA.exists_powerSeriesHom_compose (basisTorus G hB a) (basisTorus G hB a)
-  haveI : IsDomain (MvPowerSeries (Fin 1 ⊕ Fin 1) K) := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries (Fin 1 ⊕ Fin 1) K) := NoZeroDivisors.to_isDomain _
   have hgen : IntermediateField.adjoin k ((adjoinDegreeZero G : Set K) ∪ Set.range (basisHomogeneousElement G)) = ⊤ := by
     have := (isPureTranscendentalExtension_basisHomogeneousElement G).2
     have e : Set.range (adjoinDegreeZero G).val = (adjoinDegreeZero G : Set K) := by ext z; simp
@@ -98,10 +98,10 @@ lemma grp_torusPresentation (hA : CoeffSpanProperties k) (hB : DeformationExtens
     · rw [hτ2, LocalRingAtCenter.subst_apply]
       by_cases hba : b = a
       · subst hba
-        have h1 : basisTorus G hB b (basisHomogeneousElement G b) = C (basisHomogeneousElement G b) * (1 + X 0) := by rw [basisDeformation_basisHomogeneousElement, if_pos rfl]
+        have h1 : basisTorus G hB b (basisHomogeneousElement G b) = C (basisHomogeneousElement G b) * (1 + X 0) := by rw [basisDeformation_basisHomogeneousElement, ite_eq_left rfl]
         rw [doubleDeformation_eq_C_mul_multiplicative_law _ _ _ h1 h1, h1, subst_mul ha, subst_C, subst_add ha, subst_X ha, LocalRingAtCenter.subst_one gg hgg]
         simp [gg, basisTorusPresentation]
-      · have h1 : basisTorus G hB a (basisHomogeneousElement G b) = C (basisHomogeneousElement G b) := by rw [basisDeformation_basisHomogeneousElement, if_neg hba]
+      · have h1 : basisTorus G hB a (basisHomogeneousElement G b) = C (basisHomogeneousElement G b) := by rw [basisDeformation_basisHomogeneousElement, ite_eq_right hba]
         rw [doubleDeformation_eq_C _ _ _ h1 h1, h1, subst_C])
   rw [← hτ2, this, LocalRingAtCenter.subst_apply]
 end

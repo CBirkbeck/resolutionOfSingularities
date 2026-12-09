@@ -41,8 +41,8 @@ theorem isPartRegularSystemOfParameters_of_span_eq_maximalIdeal {R : Type*} [Com
     · exact Ideal.mem_sup_left (Ideal.subset_span (by
         simp only [S, Finset.coe_union]; exact Or.inr hy))
   have hmN : maximalIdeal R ≤ N :=
-    Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-      (maximalIdeal_le_jacobson ⊥) hle
+    Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+      (((maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot) hle
   have hNm : N ≤ maximalIdeal R := by
     rw [Ideal.span_le]
     intro y hy

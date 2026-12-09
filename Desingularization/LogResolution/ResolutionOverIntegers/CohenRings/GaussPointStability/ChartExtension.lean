@@ -9,6 +9,7 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_quotient_lift_of_isAdicComplete {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] {π : IdealSheaf Λ K} {U : PointSpace Λ K}
     (c : ZariskiChart p π U) {B : Type u} [CommRing B] (π' : B) [IsAdicComplete (Ideal.span {π'}) B]
     (g : c.A →+* B) (hπ : g (∏ i, c.xA i ^ c.C.α i) = π') :
@@ -111,7 +112,7 @@ theorem pointChartExtension (k : Type u) [CommRing k] : PointExtendsToCompletedC
   have hf₀ : ∀ x : c.A, f₀ x = P.η ⟨algebraMap K K' (x : K), (hA x x.2).1⟩ := fun x => rfl
   have hnC : ∀ x : c.A, P.seminorm (algebraMap K K' (x : K)) = (untiltFieldNorm V P.ξ (f₀ x) : ℝ) := by
     intro x
-    rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm, dif_pos (hA x x.2).1, hf₀]
+    rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm, dite_eq_left (hA x x.2).1, hf₀]
   have hrange : ∀ x, f₀ x ∈ (algebraMap (UntiltRing V P.ξ) (UntiltField V P.ξ)).range := by
     intro x
     have h1 := (hA x x.2).2

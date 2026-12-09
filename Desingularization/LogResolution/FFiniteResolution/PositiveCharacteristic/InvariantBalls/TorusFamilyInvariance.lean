@@ -25,7 +25,7 @@ theorem exists_isInvariantUnderUnitPolydisc_mul_of_isTorusFamily (hGaussBoundRul
   have hα : ∀ f, α f = subst c (q.τ f) := fun f => by
     simp only [α, AlgHom.comp_apply, AlgHom.restrictScalars_apply, coe_substAlgHom]
   have hsC : ∀ f : K, subst c (C f : MvPowerSeries (Fin q.N) K) = C f := fun f => subst_C f
-  refine ⟨α, ?_, fun f hf => by rw [hα, hq0 f hf, hsC], ?_, fun i hi => by rw [hα, hqχ i, if_neg hi, hsC]⟩
+  refine ⟨α, ?_, fun f hf => by rw [hα, hq0 f hf, hsC], ?_, fun i hi => by rw [hα, hqχ i, ite_eq_right hi, hsC]⟩
   · intro f hf
     rw [hα]
     refine hGaussBoundRules.subst (fun _ => zero_le_one) (fun _ => zero_le_one) (hqfix f hf) (fun l' => ⟨hc0 l', ?_, ?_⟩)
@@ -38,10 +38,10 @@ theorem exists_isInvariantUnderUnitPolydisc_mul_of_isTorusFamily (hGaussBoundRul
       · obtain ⟨c', hc'⟩ := mem_bot_primeSubfield_iff.1 (hasCoeffsIn_bot_sub_one hu d)
         rw [← hc']; exact η.triv c'
       · rw [map_zero, seminormPoint_apply_zero]; exact zero_le_one
-  · rw [hα, hqχ i₀, if_pos rfl, subst_mul hcs, hsC, subst_add hcs, subst_X hcs]
+  · rw [hα, hqχ i₀, ite_eq_left rfl, subst_mul hcs, hsC, subst_add hcs, subst_X hcs]
     have h1 : subst c (1 : MvPowerSeries (Fin q.N) K) = 1 := by
       rw [← map_one (C : K →+* MvPowerSeries (Fin q.N) K), hsC, map_one]
-    rw [h1]; simp only [c, if_pos rfl]; ring
+    rw [h1]; simp only [c, ite_eq_left rfl]; ring
 
 theorem isInvariantUnderUnitPolydisc_of_isTorusFamily (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k) (hGaussBoundRules : GaussBoundRules k) {j : ℕ} (K₀ : IntermediateField k K) (χ : Fin j → K)
     (hV : IsPureTranscendentalBy K₀.val χ) (η : SeminormPoint k K) (hT : ∀ i, ∃ q : LocalPresentation k K, IsInvariantUnderUnitPolydisc η q.τ ∧ IsTorusFamily K₀ χ i q)
@@ -100,8 +100,8 @@ theorem isInvariantUnderUnitPolydisc_of_isTorusFamily (hPowerSeriesHomExtensionL
         by_cases hi : i = i₀
         · subst hi
           rw [hαχ, map_mul, hθC, hβ₀, hθ, coeffLinearExtension_eq_self_of_hasCoeffsIn_bot β' u₀ hu₀, hβ'v]
-          simp only [w, if_pos rfl]
-        · rw [hαχ' i hi, hθC, hβ'v]; simp only [w, if_neg hi]
+          simp only [w, ite_eq_left rfl]
+        · rw [hαχ' i hi, hθC, hβ'v]; simp only [w, ite_eq_right hi]
     intro f hf
     have e : β f = coeffLinearExtension β' (α f) := by rw [key, ← hθ]; rfl
     rw [e]

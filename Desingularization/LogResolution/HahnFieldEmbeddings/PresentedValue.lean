@@ -20,6 +20,7 @@ theorem norm_sub_lt_one_of_three {x y z w : Ω} (h1 : ‖x - y‖ < 1) (h2 : ‖
   exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt h1
     ((IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt h2 h3)))
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_sub_lt_one_and_norm_le_one_of_near [CompleteSpace Ω] (A : Subalgebra k Ω) (ψ ψ₀ : A →ₐ[k] Ω)
     (hψ : Desingularization.HenselianFunctions.IsAdmissible (normLtOneIdeal A) (ψ : A →+* Ω)) (hψ₀ : Desingularization.HenselianFunctions.IsAdmissible (normLtOneIdeal A) (ψ₀ : A →+* Ω)) (hcl : ∀ f, ‖ψ f - ψ₀ f‖ < 1)
     (Hs : Set Ω) (g' : Ω ≃ₐ[k] Ω) (Γ Γ₀ : Algebra.adjoin k Hs →ₐ[k] Ω) (hΓ : IsPresentedValueAt κg A ψ Hs g' Γ)
@@ -31,6 +32,7 @@ theorem norm_sub_lt_one_and_norm_le_one_of_near [CompleteSpace Ω] (A : Subalgeb
   obtain ⟨c1, c2⟩ := IsPresentedFunction.norm_sub_lt_one_and_norm_le_one hF _ hψ₀
   refine ⟨norm_sub_lt_one_of_three b1 (hcl a₀) (by rw [norm_sub_rev]; exact c1), b2, c2⟩
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isPresentedValueAt_eq_mul_and_norm_sub_lt [CompleteSpace Ω] (A : Subalgebra k Ω) (ψ ψ₀ : A →ₐ[k] Ω)
     (hψ : Desingularization.HenselianFunctions.IsAdmissible (normLtOneIdeal A) (ψ : A →+* Ω)) (hψ₀ : Desingularization.HenselianFunctions.IsAdmissible (normLtOneIdeal A) (ψ₀ : A →+* Ω)) (hcl : ∀ f, ‖ψ f - ψ₀ f‖ < 1)
     (Hs : Set Ω) (g' : Ω ≃ₐ[k] Ω) (Γ Γ₀ : Algebra.adjoin k Hs →ₐ[k] Ω) (hΓ : IsPresentedValueAt κg A ψ Hs g' Γ)

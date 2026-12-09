@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem wallPointIsTorsorLocalization (hBase : SubalgebraSpecProperties k) (hGrad : GradedSubalgebraProperties k) (hMu : WeightGradingExists k) (hWO : WallIsOpenInvariant k) : WallPointIsTorsorLocalization k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ R' hR' f g _ _ hu
   obtain ⟨-, hinv⟩ := hWO A B i μ N M a b Ξ hc hM ha hb hΞ

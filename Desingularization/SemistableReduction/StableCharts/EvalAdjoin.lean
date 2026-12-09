@@ -20,19 +20,20 @@ theorem eq_zero_of_eval₂_eq_zero_of_isGaussTuple {x : Fin N → Ω} {r : Fin N
     (p : MvPolynomial (Fin N) F) (hp : eval₂ (algebraMap F Ω) x p = 0) : p = 0 := by
   ext d
   have h := nnnorm_coeff_mul_prod_le_of_isGaussTuple hG p d
-  rw [hp, nnnorm_zero] at h
+  rw [hp, nnNorm_zero] at h
   have hx : ∀ i, ‖x i‖₊ = r i := fun i => hG.1 i
   simp only [hx] at h
   have hpos : 0 < ∏ i, r i ^ d i := Finset.prod_pos fun i _ => pow_pos (hr i) _
   have h0 : ‖((p.coeff d : F) : Ω)‖₊ = 0 := by
     by_contra hne
     exact absurd h (not_le.2 (mul_pos (pos_iff_ne_zero.2 hne) hpos))
-  simpa using nnnorm_eq_zero.1 h0
+  simpa using nnNorm_eq_zero.1 h0
 
 noncomputable def evalAdjoin (x : Fin N → Ω) : MvPolynomial (Fin N) F →+* adjoinTuple F x :=
   eval₂Hom (inclusion (le_sup_left : F ≤ adjoinTuple F x)).toRingHom fun i =>
     ⟨x i, (le_sup_right : adjoin k _ ≤ adjoinTuple F x) (subset_adjoin k _ ⟨i, rfl⟩)⟩
 
+omit [IsUltrametricDist Ω] in
 theorem coe_evalAdjoin (x : Fin N → Ω) (p : MvPolynomial (Fin N) F) :
     ((evalAdjoin x p : adjoinTuple F x) : Ω) = eval₂ (algebraMap F Ω) x p := by
   have h := comp_eval₂Hom (inclusion (le_sup_left : F ≤ adjoinTuple F x)).toRingHom

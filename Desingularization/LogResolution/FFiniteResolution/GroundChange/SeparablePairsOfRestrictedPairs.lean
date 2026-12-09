@@ -183,7 +183,7 @@ private theorem pairAgreesWithRelationCoeffs_of_eqOn_inf {P : Type u} [NormedFie
   obtain ⟨φ, hφiso, hφ⟩ := (Desingularization.LogResolution.FiberSystems.smallExtensionEmbeds_of_existsIsometricCompleteAlgClosed Desingularization.LogResolution.AlgClosedValuedFields.existsIsometricCompleteAlgClosed) Q hQ K' KK ψ₁ (Subfield.inclusion hle)
     (fun x => (hiso x).1) (fun x => rfl) hcard.1 hcard.2
   have hφψ : φ.comp (Subfield.inclusion hle) = ψ₁ := RingHom.ext hφ
-  letI : Algebra B Q := (ψ₁.comp B.subtype).toAlgebra
+  let : Algebra B Q := (ψ₁.comp B.subtype).toAlgebra
   have hψ₂B : ∀ b : B, ψ₂ b = ψ₁ b := fun b =>
     (hag b ⟨(le_sup_left : B ≤ K₁) b.2, hBL b.2⟩).symm
   let f₁ : K' →ₐ[B] Q := { ψ₁ with commutes' := fun b => rfl }
@@ -196,10 +196,10 @@ private theorem pairAgreesWithRelationCoeffs_of_eqOn_inf {P : Type u} [NormedFie
     rw [Polynomial.mem_rootSet']
     exact ⟨Polynomial.map_ne_zero hpol0, by rw [Polynomial.aeval_algHom_apply, minpoly.aeval, map_zero]⟩
   let E : IntermediateField B Q := IntermediateField.adjoin B ((minpoly B θ₁).rootSet Q)
-  haveI : Polynomial.IsSplittingField B E (minpoly B θ₁) :=
+  have : Polynomial.IsSplittingField B E (minpoly B θ₁) :=
     IntermediateField.adjoin_rootSet_isSplittingField (IsAlgClosed.splits _)
-  haveI : FiniteDimensional B E := Polynomial.IsSplittingField.finiteDimensional E (minpoly B θ₁)
-  haveI : IsGalois B E := IsGalois.of_separable_splitting_field (p := minpoly B θ₁) hsep
+  have : FiniteDimensional B E := Polynomial.IsSplittingField.finiteDimensional E (minpoly B θ₁)
+  have : IsGalois B E := IsGalois.of_separable_splitting_field (p := minpoly B θ₁) hsep
   let xθ : E := ⟨f₁ θ₁, IntermediateField.subset_adjoin B _ (hroot f₁)⟩
   let yθ : E := ⟨f₂ θ₁, IntermediateField.subset_adjoin B _ (hroot f₂)⟩
   have hmpE : ∀ z : E, minpoly B z = minpoly B (z : Q) := fun z =>
@@ -340,7 +340,7 @@ section
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
-def ExistsClosedSeparableSimpleExtensionPairs : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η _ t j hj} s e' Y => e' = 0 → j = s →
+def ExistsClosedSeparableSimpleExtensionPairs : Prop := ForallDescentLevel k p .top fun {_ P _ _ _ _ _ _ G η _ t j hj} s e' Y => e' = 0 → j = s →
   DeckTransformProperties Y.S₀ hj → ∀ (F : CoeffFrame Y.T.toGroundSetting) (Δ : FrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → Δ.IsWound →
     ∀ (B : Subfield Y.T.K') (tK : Fin j → Y.T.K') (aK : Matrix (Fin F.M1) (Fin F.M) Y.T.K')
       (mmK : Matrix (Fin F.M) (Fin F.M) Y.T.K'),
@@ -351,7 +351,7 @@ def ExistsClosedSeparableSimpleExtensionPairs : Prop := ForallDescentLevel k p .
     ∃ θ₁ : Y.T.K', IsSeparable B θ₁ ∧ IsClosed ((B ⊔ Subfield.closure {θ₁} : Subfield Y.T.K') : Set Y.T.K') ∧
       ForallIsometricEmbeddingPairs (B ⊔ Subfield.closure {θ₁}) fun _ _ i₁ i₂ => PairAgreesWithRelationCoeffs tK aK (fun a => ‖F.A a a‖⁻¹) mmK i₁ i₂
 
-def RestrictedPairsOfAmbientFieldSatisfyCondition : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η _ t j hj} s e' Y => e' = 0 → j = s →
+def RestrictedPairsOfAmbientFieldSatisfyCondition : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ _ η _ t j hj} s e' Y => e' = 0 → j = s →
   DeckTransformProperties Y.S₀ hj → ∀ (F : CoeffFrame Y.T.toGroundSetting) (Δ : FrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → Δ.IsWound →
     ∀ (tK : Fin j → Y.T.K') (aK : Matrix (Fin F.M1) (Fin F.M) Y.T.K') (mmK : Matrix (Fin F.M) (Fin F.M) Y.T.K'),
       (∀ a, (tK a : P) = η (t (Fin.castLE hj a))) → (∀ r l, (aK r l : P) = F.a r l) →
@@ -361,9 +361,10 @@ def RestrictedPairsOfAmbientFieldSatisfyCondition : Prop := ForallDescentLevel k
       PairAgreesWithRelationCoeffs tK aK (fun a => ‖F.A a a‖⁻¹) mmK (φ₁.comp (Subfield.inclusion Y.T.le₂))
         (φ₂.comp (Subfield.inclusion Y.T.le₂))
 
-def KappaImageSubsetCoeffField : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η _ t j hj} s e' Y => e' = 0 → j = s →
+def KappaImageSubsetCoeffField : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ G η _ _ j _} s e' Y => e' = 0 → j = s →
   ∀ x ∈ G.kap, η x ∈ Y.T.K'
 
+omit [Fact (Nat.Prime p)] in
 theorem existsSeparableSubfieldPairCondition_of_restrictedPairs (hK1 : ExistsClosedSeparableSimpleExtensionPairs k p) (hNu : RestrictedPairsOfAmbientFieldSatisfyCondition k p) (hKap : KappaImageSubsetCoeffField k p) (hGaloisExtendsIsometric : GaloisAutomorphismExtendsIsometrically.{u}) :
     ExistsSeparableSubfieldPairCondition k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hDk F Δ hO hW B tK aK mmK htK haK hmmK hB
@@ -387,7 +388,7 @@ theorem existsSeparableSubfieldPairCondition_of_restrictedPairs (hK1 : ExistsClo
   have hLh : ∀ y : Y.T.K', y ∈ Lh ↔ ∀ ε > 0, ∃ h, ‖Subfield.inclusion Y.T.le₂ y - ηX h‖ < ε := fun y =>
     hLmem y
   have hLcl : IsClosed (Lh : Set Y.T.K') :=
-    (Subfield.isClosed_topologicalClosure _).preimage continuous_subtype_val
+    (Subfield.isClosed_topologicalClosure _).preimage continuous_subtypeVal
   let S : Set Y.T.K' := {y : Y.T.K' | ∃ x ∈ G.kap, (y : P) = η x} ∪
     {y : Y.T.K' | ∃ i : Fin j, G.e ≤ (i : ℕ) ∧ (i : ℕ) < s ∧ (y : P) = η (t (Fin.castLE hj i))}
   have hSB : ∀ y ∈ S, y ∈ B := fun y hy => by
@@ -416,15 +417,15 @@ theorem existsSeparableSubfieldPairCondition_of_restrictedPairs (hK1 : ExistsClo
     · obtain ⟨e0, d0, r, he0, -, -, hGs, -⟩ := hF.lay
       have ha0 : (a : ℕ) < e0 := by omega
       have hGi := hGs ⟨a, by omega⟩
-      rw [if_pos ha0] at hGi
+      rw [ite_eq_left ha0] at hGi
       refine Or.inl ⟨_, (G.s ⟨a, by omega⟩).2, ?_⟩
       rw [htK a, hGi]
       simp only [extendByZero]
-      rw [dif_pos (show (a : ℕ) < n by omega)]
+      rw [dite_eq_left (show (a : ℕ) < n by omega)]
       rfl
   · intro Ω _ _ ι₁ ι₂ hiso hag
     let kK : k →+* Y.T.K' := (algebraMap k P).codRestrict Y.T.K' fun c => Y.T.le₁ (Y.T.P₀_k c)
-    letI : Algebra k Ω := (ι₁.comp kK).toAlgebra
+    let : Algebra k Ω := (ι₁.comp kK).toAlgebra
     have htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1 := fun c hc => by
       rw [show algebraMap k Ω c = ι₁ (kK c) from rfl, (hiso _).1]
       exact Y.T.big.triv c hc

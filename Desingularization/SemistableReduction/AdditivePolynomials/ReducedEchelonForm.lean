@@ -18,7 +18,7 @@ noncomputable def echelonReduce {r : ℕ} (G : Fin r → MvPolynomial (Fin m) κ
 
 theorem coeff_echelonReduce_pivot {r : ℕ} {G : Fin r → MvPolynomial (Fin m) κ} {π : Fin r → Fin m →₀ ℕ}
     (h : IsReducedEchelon mo G π) (f : MvPolynomial (Fin m) κ) (t : Fin r) : (echelonReduce G π f).coeff (π t) = 0 := by
-  simp [echelonReduce, coeff_sum, h.piv]
+  simp [echelonReduce, h.piv]
 
 theorem sum_smul_mem_span {r : ℕ} (G : Fin r → MvPolynomial (Fin m) κ) (S : Set (MvPolynomial (Fin m) κ))
     (hG : ∀ s, G s ∈ Submodule.span κ S) (c : Fin r → κ) : ∑ s, c s • G s ∈ Submodule.span κ S :=

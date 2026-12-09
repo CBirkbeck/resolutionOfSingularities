@@ -15,8 +15,10 @@ noncomputable abbrev substTaylorSubring : Subring (Desingularization.Nonarchimed
 noncomputable def generatedClosedSubring : Subring P :=
   (Subring.closure ((T.K' : Set P) ∪ Set.range η)).topologicalClosure
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma coe_generatedClosedSubring : (generatedClosedSubring T : Set P) = T.adjoinClosure := rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma mem_ambientField_of_mem_generatedClosedSubring {y : P} (hy : y ∈ generatedClosedSubring T) : y ∈ T.KK := by
   have h1 : Subring.closure ((T.K' : Set P) ∪ Set.range η) ≤ T.KK.toSubring :=
     Subring.closure_le.2 (by
@@ -28,6 +30,7 @@ lemma mem_ambientField_of_mem_generatedClosedSubring {y : P} (hy : y ∈ generat
 noncomputable def boundedToSubstTaylor : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P →+* substTaylorSubring T :=
   RingHom.codRestrict (substBounded T) (substTaylorSubring T) fun c => Desingularization.PolydiscAutomorphisms.SubstitutionInverse.imagesSubring_le_imagesClosure _ _ (Desingularization.PolydiscAutomorphisms.SubstitutionInverse.mem_imagesSubring_left _ _ c)
 
+omit [CharP P p] in
 lemma coe_boundedToSubstTaylor (c : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) : (boundedToSubstTaylor T c : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin n ⊕ Fin n') P) = substBounded T c := rfl
 
 section
@@ -99,6 +102,7 @@ def reflExtension (hBig : Desingularization.NonarchimedeanAnalysis.IsLargeValued
   i := AlgHom.id k P
   iso := fun _ => rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma subst_map_subst_toDisc {τ : Fin n ⊕ Fin n' → MvPowerSeries (Fin n ⊕ Fin n') P}
     (hτ0 : ∀ m, constantCoeff (τ m) = 0) (g : P →+* P) {σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hσ0 : ∀ i, constantCoeff (σ i) = 0)

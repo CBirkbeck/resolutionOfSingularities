@@ -5,7 +5,7 @@ open scoped Pointwise
 universe u
 variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K]
 
-theorem toFun_zero {w : SeminormPoint k K} {S} (h : w.HasCenterOn S) : w.v 0 = 0 :=
+theorem toFun_zero {w : SeminormPoint k K} {S} (_ : w.HasCenterOn S) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl
 
 theorem mem_and_toFun_le_of_mem_span {w : SeminormPoint k K} {S} (h : w.HasCenterOn S) {A : Set K} (hA : A ⊆ S) {t : ℝ} (ht : 0 ≤ t)
@@ -53,7 +53,7 @@ theorem span_mulIdeal {R S : Subalgebra k K} (h : R ≤ S) (I J : IdealSheaf k K
     span S (mulIdeal I J R) = span S (I R) * span S (J R) := by
   rw [span_mul_span]
   refine (span_span_of_le h _).trans (congrArg _ ?_)
-  ext x; simp only [Set.mem_setOf_eq, Set.mem_mul]
+  ext x; simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩

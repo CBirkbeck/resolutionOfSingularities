@@ -71,8 +71,8 @@ noncomputable def liftLocalization (B : Subalgebra Λ K) (q : Ideal B) (hq : q.I
 theorem liftLocalization_apply (B : Subalgebra Λ K) (q : Ideal B) (hq : q.IsPrime) {S : Type u} [CommRing S]
     (θ : B →+* S) (hu : ∀ s : B, s ∉ q → IsUnit (θ s)) (b : B) :
     liftLocalization B q hq θ hu ⟨b, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ b.2⟩ = θ b := by
-  letI := algebraLocalizationAt B q
-  haveI := isLocalization_localizationAt B q hq
+  let := algebraLocalizationAt B q
+  have := isLocalization_localizationAt B q hq
   exact IsLocalization.lift_eq (M := q.primeCompl) (fun y => hu y y.2) b
 
 theorem isDistinguished_distinguishedPowerSeries {π₀ : O} {h : MvPowerSeries (Fin n) (WittVector p O)} (hv : Vp.v π₀ < 1)

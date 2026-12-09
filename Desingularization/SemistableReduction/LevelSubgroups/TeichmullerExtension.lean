@@ -16,16 +16,19 @@ variable [CharP P p] [Fact p.Prime] {P₀ N : Subfield P} {A : Subring P} {s : �
   {zs : Fin s → PowerSeries P} {φ₁ : P → PowerSeries P} {ε : ℝ} (H : TeichmullerLiftHypotheses p P₀ N A z zs φ₁ ε)
 include H
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [Fact (Nat.Prime p)] in
 theorem TeichmullerLiftHypotheses.normRepresentative_mem_and_norm_eq (y : P) : normRepresentative P₀ y ∈ P₀ ∧ ‖normRepresentative P₀ y‖ = ‖y‖ := by
   have h : ∃ c ∈ P₀, ‖c‖ = ‖y‖ := H.scal.2 ‖y‖ (norm_nonneg y)
-  unfold normRepresentative; rw [dif_pos h]; exact h.choose_spec
+  unfold normRepresentative; rw [dite_eq_left h]; exact h.choose_spec
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [Fact (Nat.Prime p)] in
 theorem TeichmullerLiftHypotheses.exists_ne_zero_norm_le (y : P) : ∃ c ∈ P₀, c ≠ 0 ∧ ‖y‖ ≤ ‖c‖ := by
   obtain ⟨c, hc, hn⟩ := H.scal.2 (max ‖y‖ 1) (le_max_of_le_right zero_le_one)
   refine ⟨c, hc, fun h0 => ?_, hn ▸ le_max_left _ _⟩
   rw [h0, norm_zero] at hn
   linarith [le_max_right ‖y‖ 1]
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [Fact (Nat.Prime p)] in
 theorem TeichmullerLiftHypotheses.exists_ne_zero_norm_le_both (y y' : P) : ∃ c ∈ P₀, c ≠ 0 ∧ ‖y‖ ≤ ‖c‖ ∧ ‖y'‖ ≤ ‖c‖ := by
   obtain ⟨c, hc, hn⟩ := H.scal.2 (max (max ‖y‖ ‖y'‖) 1) (le_max_of_le_right zero_le_one)
   refine ⟨c, hc, fun h0 => ?_, hn ▸ (le_max_left _ _).trans (le_max_left _ _),
@@ -33,12 +36,13 @@ theorem TeichmullerLiftHypotheses.exists_ne_zero_norm_le_both (y y' : P) : ∃ c
   rw [h0, norm_zero] at hn
   linarith [le_max_right (max ‖y‖ ‖y'‖) 1]
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [Fact (Nat.Prime p)] in
 theorem TeichmullerLiftHypotheses.inUnitBall_div {y c : P} (hy : y ∈ A) (hc : c ∈ P₀) (hyc : ‖y‖ ≤ ‖c‖) : InUnitBall A (y / c) := by
   refine ⟨?_, ?_⟩
   · rw [div_eq_mul_inv]; exact A.mul_mem hy (H.h0A (P₀.inv_mem hc))
   · rw [norm_div]; exact div_le_one_of_le₀ hyc (norm_nonneg _)
 
-noncomputable def extension (H : TeichmullerLiftHypotheses p P₀ N A z zs φ₁ ε) (y : P) : PowerSeries P :=
+noncomputable def extension (_ : TeichmullerLiftHypotheses p P₀ N A z zs φ₁ ε) (y : P) : PowerSeries P :=
   PowerSeries.C (normRepresentative P₀ y) * liftLimit p A z zs φ₁ (y / normRepresentative P₀ y)
 
 theorem TeichmullerLiftHypotheses.extension_eq {y c : P} (hy : y ∈ A) (hc : c ∈ P₀) (hc0 : c ≠ 0) (hyc : ‖y‖ ≤ ‖c‖) :
@@ -47,7 +51,7 @@ theorem TeichmullerLiftHypotheses.extension_eq {y c : P} (hy : y ∈ A) (hc : c 
   unfold extension
   by_cases hy0 : y = 0
   · have : normRepresentative P₀ y = 0 := by rw [← norm_eq_zero, hdn, hy0, norm_zero]
-    simp [this, hy0, H.liftLimit_zero]
+    simp [hy0, H.liftLimit_zero]
   · have hd0 : normRepresentative P₀ y ≠ 0 := by rw [← norm_ne_zero_iff, hdn]; exact norm_ne_zero_iff.2 hy0
     have hdc : normRepresentative P₀ y / c ∈ P₀ := P₀.div_mem hd hc
     have hdc1 : ‖normRepresentative P₀ y / c‖ ≤ 1 := by rw [norm_div, hdn]; exact div_le_one_of_le₀ hyc (norm_nonneg _)

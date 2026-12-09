@@ -12,6 +12,7 @@ universe u
 section
 variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [PerfectRing O p] in
 theorem frobenius_teichmuller (b : O) :
     WittVector.frobenius (WittVector.teichmuller p b) = WittVector.teichmuller p b ^ p := by
   rw [WittVector.frobenius_eq_map_frobenius, WittVector.map_teichmuller, frobenius_def, map_pow]

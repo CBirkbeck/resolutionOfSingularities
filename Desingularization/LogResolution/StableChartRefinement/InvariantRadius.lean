@@ -104,7 +104,7 @@ theorem exists_finset_radius_le_of_isTightAt (A : FormalFlow L) (hT : A.IsTightA
   refine ⟨{f, coeffInField A e f}, fun Q L' hQ A' hTr hS => ?_⟩
   have hf := hS f (by simp)
   have hc := hS (coeffInField A e f) (by simp)
-  have hfpos : 0 < ‖(f : Ω)‖₊ := nnnorm_pos.mpr hf0
+  have hfpos : 0 < ‖(f : Ω)‖₊ := nnNorm_pos.mpr hf0
   refine (radius_le_sSup_invariantRadiiLeOne A').trans (csSup_le (invariantRadiiLeOne_nonempty A') fun t ht => ?_)
   have h := coeff_mul_pow_le_of_isPushforward hTr f e hf hc ht.2
   rw [← heq] at h

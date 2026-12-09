@@ -19,7 +19,7 @@ theorem eval_le_one {RP : Subalgebra k Ω} (hRP1 : ∀ f ∈ RP, w f ≤ 1) {θ 
   rw [map_mul, map_pow]
   exact mul_le_one' (hRP1 _ (hP i)) (pow_le_one' hθ1 _)
 
-theorem eval_lt_one {RP : Subalgebra k Ω} (hRP1 : ∀ f ∈ RP, w f ≤ 1) {θ : Ω} (hθ1 : w θ ≤ 1)
+theorem eval_lt_one {RP : Subalgebra k Ω} (_ : ∀ f ∈ RP, w f ≤ 1) {θ : Ω} (hθ1 : w θ ≤ 1)
     {P : Polynomial Ω} (hP : ∀ i, w (P.coeff i) < 1) : w (P.eval θ) < 1 := by
   rw [eval_eq_sum_range]
   refine w.map_sum_lt one_ne_zero fun i _ => ?_

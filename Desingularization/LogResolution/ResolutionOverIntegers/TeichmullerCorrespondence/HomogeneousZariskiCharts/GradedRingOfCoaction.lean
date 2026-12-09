@@ -39,7 +39,7 @@ theorem coeff_coaction_coeAddMonoidHom (ψ : S →+* AddMonoidAlgebra S M) (y : 
     rw [DirectSum.coeAddMonoidHom_of, (mem_coactionComponent_iff ψ i x).1 x.2, coeff_single]
     by_cases h : i = m
     · subst h; simp
-    · rw [Finsupp.single_apply, if_neg h, DirectSum.of_eq_of_ne _ _ _ (Ne.symm h)]; rfl
+    · rw [Finsupp.single_apply, ite_eq_right h, DirectSum.of_eq_of_ne _ _ _ (Ne.symm h)]; rfl
   | add y z hy hz =>
     rw [map_add, map_add, coeff_add, Finsupp.add_apply, hy, hz, DirectSum.add_apply,
       AddSubgroup.coe_add]
@@ -61,6 +61,7 @@ theorem isInternal_coactionComponent (ψ : S →+* AddMonoidAlgebra S M)
     simp only [DirectSum.coeAddMonoidHom_of]
     exact hε x
 
+@[instance_reducible]
 noncomputable def gradedRingOfCoaction (ψ : S →+* AddMonoidAlgebra S M)
     (hε : ∀ x, (ψ x).coeff.sum (fun _ a => a) = x)
     (hΔ : ∀ x m, ψ ((ψ x).coeff m) = single m ((ψ x).coeff m)) : GradedRing (coactionComponent ψ) :=

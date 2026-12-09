@@ -66,7 +66,6 @@ theorem isStrictNormalCrossingsDivisorAt_of_stalkIdeal_eq_span_prod [IsLocallyNo
   have hmap : (D.ideal U).map (Y.presheaf.germ U.1 y hyU).hom =
       (Ideal.span {∏ i ∈ J, a i}).map (Y.presheaf.germ U.1 y hyU).hom := by
     rw [← stalkIdeal_eq_map_germ D y U hyU, hD, hprod, Ideal.map_span, Set.image_singleton]
-    try rfl
   obtain ⟨t, ht, h₁, h₂⟩ := exists_mul_mem_of_map_germ_eq U y hyU _ _ hmap
   have hyt : y ∈ Y.basicOpen t := mem_basicOpen_of_mem_primeCompl U y hyU t ht
   refine ⟨hreg, Y.affineBasicOpen t, hyt, n,

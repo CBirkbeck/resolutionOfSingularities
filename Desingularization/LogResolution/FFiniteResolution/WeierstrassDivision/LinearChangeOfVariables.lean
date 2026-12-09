@@ -92,10 +92,12 @@ noncomputable def substInl {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω) (
     MvPowerSeries (Fin a) Ω :=
   fun m => ∑' n : ι →₀ ℕ, ((coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (n, m)) G : F₁) : Ω) * monomialValue y n
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeff_substInl {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω) (G : MvPowerSeries (ι ⊕ Fin a) F₁)
     (m : Fin a →₀ ℕ) : coeff m (substInl F₁ y G) =
       ∑' n : ι →₀ ℕ, ((coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (n, m)) G : F₁) : Ω) * monomialValue y n := rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma substPoint_eq_substInl {k a : ℕ} (y : Fin k → Ω) (G : MvPowerSeries (Fin k ⊕ Fin a) F₁) :
     substPoint F₁ y G = substInl F₁ y G := rfl
 
@@ -105,6 +107,7 @@ noncomputable def reindexInl {ι κ : Type*} {a : ℕ} (e : ι ≃ κ) (G : MvPo
     MvPowerSeries (κ ⊕ Fin a) F₁ :=
   fun p => coeff (Finsupp.equivMapDomain (Equiv.sumCongr e.symm (Equiv.refl _)) p) G
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma memIntegralSubstSeries_substInl {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω) (hy : ∀ i, ‖y i‖ < 1)
     (G : MvPowerSeries (ι ⊕ Fin a) F₁) : MemIntegralSubstSeries F₁ (substInl F₁ y G) := by
   classical
@@ -186,10 +189,12 @@ section
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω]
   {F₁ : Subfield Ω}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma prodLinearFormsPow_map_subtype {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁) (d : Fin a →₀ ℕ) :
     prodLinearFormsPow (A.map (↑) : Matrix (Fin a) (Fin a) Ω) d = MvPolynomial.map F₁.subtype (prodLinearFormsPow A d) := by
   rw [← prodLinearFormsPow_map]; rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma norm_coeff_prodLinearFormsPow_le_one (hF : IsCoefficientField F₁) {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁)
     (d n : Fin a →₀ ℕ) :
     ‖MvPolynomial.coeff n (prodLinearFormsPow (A.map (↑) : Matrix (Fin a) (Fin a) Ω) d)‖ ≤ 1 := by
@@ -202,6 +207,7 @@ noncomputable def linearChangeInr {ι : Type*} {a : ℕ} (A : Matrix (Fin a) (Fi
     coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm ((Finsupp.sumFinsuppEquivProdFinsupp p).1, d)) G *
       MvPolynomial.coeff (Finsupp.sumFinsuppEquivProdFinsupp p).2 (prodLinearFormsPow A d)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeff_linearChangeInr {ι : Type*} {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁) (G : MvPowerSeries (ι ⊕ Fin a) F₁)
     (ν : ι →₀ ℕ) (m : Fin a →₀ ℕ) :
     coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (ν, m)) (linearChangeInr A G) =
@@ -228,10 +234,11 @@ lemma linearSubst_substInl (hF : IsCoefficientField F₁) {ι : Type*} [Fintype 
     have := summable_mul_monomialValue_of_norm_le y hy
       (fun n => ((coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (n, d)) G : F₁) : Ω) *
         ((MvPolynomial.coeff m (prodLinearFormsPow A d) : F₁) : Ω)) (C := 1)
-      (fun n => by rw [norm_mul]; exact mul_le_one₀ (norm_coe_le_one hF _) (norm_nonneg _) (norm_coe_le_one hF _))
+      (fun n => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (norm_coe_le_one hF _)).trans (norm_coe_le_one hF _))
     refine this.congr (fun n => ?_)
     ring
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma eval_eq_tsum_monomialValue {a : ℕ} (f : MvPowerSeries (Fin a) Ω) (z : Fin a → Ω) :
     eval f z = ∑' m, coeff m f * monomialValue z m := rfl
 
@@ -294,6 +301,7 @@ lemma memIntegralSubstSeries_linearSubst (hF : IsCoefficientField F₁) {a : ℕ
   rw [substPoint_eq_substInl, linearSubst_substInl hF y hy]
   exact memIntegralSubstSeries_substInl y hy _
 
+omit [CompleteSpace Ω] in
 lemma norm_coeff_substInl_le_one (hF : IsCoefficientField F₁) {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω)
     (hy : ∀ i, ‖y i‖ < 1) (G : MvPowerSeries (ι ⊕ Fin a) F₁) (m : Fin a →₀ ℕ) :
     ‖coeff m (substInl F₁ y G)‖ ≤ 1 := by
@@ -301,8 +309,7 @@ lemma norm_coeff_substInl_le_one (hF : IsCoefficientField F₁) {ι : Type*} [Fi
   rw [coeff_substInl]
   refine IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg zero_le_one (fun n => ?_)
   rw [norm_mul]
-  exact mul_le_one₀ (norm_coe_le_one hF _) (norm_nonneg _)
-    ((norm_monomialValue_le_pow_degree y h0 hle n).trans (pow_le_one₀ h0 h1.le))
+  exact (mul_le_of_le_one_left (norm_nonneg _) (norm_coe_le_one hF _)).trans ((norm_monomialValue_le_pow_degree y h0 hle n).trans (pow_le_one₀ h0 h1.le))
 
 end
 
@@ -383,7 +390,7 @@ lemma summable_prod_mul_monomialValue {ι κ : Type*} [Fintype ι] [Fintype κ] 
 
 lemma summable_coeff_mul_monomialValue (hF : IsCoefficientField F₁) {ι : Type*} [Fintype ι] (y : ι → Ω) (hy : ∀ i, ‖y i‖ < 1)
     (P : MvPowerSeries ι F₁) : Summable fun n => ((coeff n P : F₁) : Ω) * monomialValue y n :=
-  summable_mul_monomialValue_of_norm_le y hy _ (C := 1) (fun n => norm_coe_le_one hF _)
+  summable_mul_monomialValue_of_norm_le y hy _ (C := 1) (fun _ => norm_coe_le_one hF _)
 
 lemma evalSeries_mul (hF : IsCoefficientField F₁) {ι : Type*} [Fintype ι] (y : ι → Ω) (hy : ∀ i, ‖y i‖ < 1)
     (P Q : MvPowerSeries ι F₁) : evalSeries y (P * Q) = evalSeries y P * evalSeries y Q := by
@@ -414,6 +421,7 @@ lemma evalSeries_sum (hF : IsCoefficientField F₁) {ι α : Type*} [Fintype ι]
   simp_rw [Finset.sum_mul]
   exact Summable.tsum_finsetSum (fun j _ => summable_coeff_mul_monomialValue hF y hy (P j))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma tsum_coeff_mul_monomialValue_eq_eval₂ {κ : Type*} [Fintype κ] (w : κ → Ω) (p : MvPolynomial κ F₁) :
     ∑' ξ, ((MvPolynomial.coeff ξ p : F₁) : Ω) * monomialValue w ξ = MvPolynomial.eval₂ F₁.subtype w p := by
   classical
@@ -452,6 +460,7 @@ noncomputable def coeffInr {ι : Type*} {a : ℕ} (G : MvPowerSeries (ι ⊕ Fin
     MvPowerSeries ι F₁ :=
   fun ν => coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (ν, m)) G
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeff_substInl_eq_evalSeries_coeffInr {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω) (G : MvPowerSeries (ι ⊕ Fin a) F₁)
     (m : Fin a →₀ ℕ) : coeff m (substInl F₁ y G) = evalSeries y (coeffInr G m) := rfl
 
@@ -476,8 +485,7 @@ lemma coeff_substInl_normalizedSeries (hF : IsCoefficientField F₁) {ι J : Typ
     intro x
     have hmono : monomialValue (Sum.elim y w) (Finsupp.sumFinsuppEquivProdFinsupp.symm x) =
         monomialValue y x.1 * monomialValue w x.2 := by
-      simp [monomialValue, Fintype.prod_sum_type, Finsupp.sumFinsuppEquivProdFinsupp_symm_inl,
-        Finsupp.sumFinsuppEquivProdFinsupp_symm_inr]
+      simp [monomialValue, Fintype.prod_sum_type]
     unfold normalizedSeries
     rw [coeff_mk, Equiv.apply_symm_apply, Equiv.apply_symm_apply, hmono]
     push_cast
@@ -583,7 +591,7 @@ lemma infinite_of_isCoefficientField {Ω : Type u} [NontriviallyNormedField Ω] 
     {F₁ : Subfield Ω} (hF : IsCoefficientField F₁) : Infinite F₁ := by
   by_contra hfin
   rw [not_infinite_iff_finite] at hfin
-  haveI := Fintype.ofFinite F₁
+  have := Fintype.ofFinite F₁
   set q := Fintype.card F₁ with hqdef
   have hq : 1 < q := Fintype.one_lt_card
   obtain ⟨θ, hθ⟩ := IsAlgClosed.exists_root
@@ -634,27 +642,27 @@ lemma coeff_aevalLastVar {K : Type*} [Field K] {a : ℕ} (p : MvPolynomial (Fin 
         ext k
         by_cases hk : k = Fin.last a
         · subst hk; simp
-        · rw [hu k hk]; simp [Finsupp.single_apply, Ne.symm hk]
+        · rw [hu k hk]; simp [Ne.symm hk]
       rw [Fintype.prod_eq_single (Fin.last a) (fun k hk => by rw [hu k hk, pow_zero])]
       simp only [↓reduceIte, Polynomial.algebraMap_eq, Polynomial.coeff_C_mul_X_pow]
       by_cases hj : j = u (Fin.last a)
-      · rw [if_pos hj, if_pos]
+      · rw [ite_eq_left hj, ite_eq_left]
         rw [hj]
         exact hu'
-      · rw [if_neg hj, if_neg]
+      · rw [ite_eq_right hj, ite_eq_right]
         intro h
         apply hj
         rw [h]
         simp
     · push Not at hu
       obtain ⟨k, hk, huk⟩ := hu
-      rw [Finset.prod_eq_zero (Finset.mem_univ k) (by rw [if_neg hk, zero_pow huk]), mul_zero,
-        Polynomial.coeff_zero, if_neg]
+      rw [Finset.prod_eq_zero (Finset.mem_univ k) (by rw [ite_eq_right hk, zero_pow huk]), mul_zero,
+        Polynomial.coeff_zero, ite_eq_right]
       intro h
       apply huk
       rw [h]
-      simp [Finsupp.single_apply, Ne.symm hk]
-  | add p q hp hq => simp [map_add, Polynomial.coeff_add, hp, hq]
+      simp [Ne.symm hk]
+  | add p q hp hq => simp [map_add, hp, hq]
 
 lemma aevalLastVar_prodLinearFormsPow {K : Type*} [Field K] {a : ℕ} (A : Matrix (Fin (a + 1)) (Fin (a + 1)) K)
     (d : Fin (a + 1) →₀ ℕ) :
@@ -705,7 +713,7 @@ lemma exists_isRegularInLastVar_linearChangeSeries {K : Type u} [Field K] [Infin
     have h1 : MvPolynomial.coeff m₀ P = coeff m₀ H := by
       simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
       rw [Finset.sum_ite_eq']
-      rw [if_pos]
+      rw [ite_eq_left]
       rw [hS, Finset.mem_filter, mem_degreeLE]
       exact ⟨le_of_eq hm₀d, hm₀d⟩
     rw [h0, MvPolynomial.coeff_zero_apply] at h1
@@ -745,8 +753,8 @@ lemma exists_isRegularInLastVar_linearChangeSeries {K : Type u} [Field K] [Infin
       refine Finset.sum_congr rfl (fun d _ => ?_)
       rw [Finsupp.prod_fintype _ _ (fun i => pow_zero _)]
       by_cases h : d.degree = D₀
-      · rw [if_pos h, if_pos h.symm]
-      · rw [if_neg h, if_neg (Ne.symm h), mul_zero]
+      · rw [ite_eq_left h, ite_eq_left h.symm]
+      · rw [ite_eq_right h, ite_eq_right (Ne.symm h), mul_zero]
     constructor
     · rw [hcoef, ← hevalP]
       exact hvP
@@ -764,6 +772,7 @@ section
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω]
   {F₁ : Subfield Ω}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma evalInlZero_linearChangeInr {ι : Type*} {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁) (G : MvPowerSeries (ι ⊕ Fin a) F₁) :
     evalInlZero (linearChangeInr A G) = linearChangeSeries A (evalInlZero G) := by
   refine MvPowerSeries.ext (fun n => ?_)

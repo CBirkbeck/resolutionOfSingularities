@@ -55,7 +55,7 @@ theorem exists_dominant_coeff_valuation_sub_lt {r s : ℕ} {x : Fin r → L} {W 
   let T : (Fin r →₀ ℕ) → L := fun d => aeval W (P.coeff d) * ∏ i, x i ^ d i
   have hT : ∀ d ∈ P.support, v (T d) = ∏ i, v (x i) ^ d i := fun d hd => by
     simp only [T, map_mul, map_prod, map_pow, hW _ (MvPolynomial.mem_support_iff.1 hd), one_mul]
-  have hne : P.support.Nonempty := Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
+  have hne : P.support.Nonempty := Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, MvPolynomial.support_eq_empty])
   obtain ⟨d, hd, hmax⟩ := P.support.exists_max_image (fun d => v (T d)) hne
   have heq : eval₂ (aeval W).toRingHom x P = ∑ d ∈ P.support, T d := by
     rw [MvPolynomial.eval₂_eq']; rfl
@@ -149,7 +149,7 @@ theorem ResiduallyIndependent.linearIndependent {K0 : IntermediateField k L} {n 
   have h1 := h.2 c j
   have : ∑ i, (c i : L) * u i = 0 := by
     rw [← hc]; refine Finset.sum_congr rfl fun i _ => ?_; rw [Algebra.smul_def]; rfl
-  rw [this, map_zero, le_zero_iff, map_eq_zero] at h1
+  rw [this, map_zero, nonpos_iff_eq_zero, map_eq_zero] at h1
   exact Subtype.ext h1
 
 theorem exists_maximal_residuallyIndependent {K0 : IntermediateField k L} [FiniteDimensional K0 L] :
@@ -271,6 +271,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem isPBasis_map_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S) {N : ℕ} {t : Fin N → R}
     (ht : ThickLocalUniformization.IsPBasis p t) : ThickLocalUniformization.IsPBasis p (fun j => e (t j)) := by
   intro f
@@ -774,7 +775,7 @@ theorem ne_zero_of_isPBasis {R : Type u} [CommRing R] [Nontrivial R] {N : ℕ} {
   have h1 : (0 : R) = ∑ I, (∏ i, u i ^ (I i : ℕ)) * a' I ^ p := by
     rw [Finset.sum_eq_single I0 (fun I _ hI => by simp [a', hI, zero_pow (Fact.out : p.Prime).ne_zero])
       (by simp)]
-    simp only [a', if_pos rfl, one_pow, mul_one]
+    simp only [a', ite_eq_left rfl, one_pow, mul_one]
     rw [Finset.prod_eq_zero (Finset.mem_univ j) (by simp [I0, hj])]
   have h2 : (0 : R) = ∑ I, (∏ i, u i ^ (I i : ℕ)) * (0 : (Fin N → Fin p) → R) I ^ p := by
     simp [zero_pow (Fact.out : p.Prime).ne_zero]

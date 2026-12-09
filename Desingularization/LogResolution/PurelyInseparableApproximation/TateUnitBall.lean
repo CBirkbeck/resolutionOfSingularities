@@ -18,19 +18,19 @@ noncomputable def tateUnitBallInClosure (P : Subfield H) (w : Fin m → H) (Pc :
   neg_mem' := fun ha => ⟨by push_cast; exact (tateAlgebra P w).neg_mem ha.1, by
     push_cast; rw [norm_neg]; exact ha.2⟩
   mul_mem' := fun ha hb => ⟨by push_cast; exact (tateAlgebra P w).mul_mem ha.1 hb.1, by
-    push_cast; rw [norm_mul]; exact mul_le_one₀ ha.2 (norm_nonneg _) hb.2⟩
+    push_cast; rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha.2).trans hb.2⟩
 
 noncomputable abbrev algebraTateUnitBall (P : Subfield H) (w : Fin m → H) (Pc : Subfield H) : Algebra (tateUnitBallInClosure P w Pc) H :=
   ((algebraMap Pc H).comp (tateUnitBallInClosure P w Pc).subtype).toAlgebra
 
 lemma isScalarTower_tateUnitBallInClosure (P : Subfield H) (w : Fin m → H) (Pc : Subfield H) :
     @IsScalarTower (tateUnitBallInClosure P w Pc) Pc H _ _ (algebraTateUnitBall P w Pc).toSMul := by
-  letI := algebraTateUnitBall P w Pc
+  let := algebraTateUnitBall P w Pc
   exact IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
 lemma norm_le_one_of_monic_root {Pc : Subfield H} (p : (tateUnitBallInClosure P w Pc)[X]) (hp : p.Monic) {x : H}
     (hx : @aeval (tateUnitBallInClosure P w Pc) H _ _ (algebraTateUnitBall P w Pc) x p = 0) : ‖x‖ ≤ 1 := by
-  letI := algebraTateUnitBall P w Pc
+  let := algebraTateUnitBall P w Pc
   by_contra hlt
   push Not at hlt
   set D := p.natDegree
@@ -58,7 +58,7 @@ lemma norm_le_one_of_monic_root {Pc : Subfield H} (p : (tateUnitBallInClosure P 
 lemma exists_mul_pow_mem_tateAlgebra_of_monic_root {Pc : Subfield H} {x : H} (hxF : x ∈ tateFractionField P w) (p : (tateUnitBallInClosure P w Pc)[X])
     (hp : p.Monic) (hx : @aeval (tateUnitBallInClosure P w Pc) H _ _ (algebraTateUnitBall P w Pc) x p = 0) :
     ∃ c ∈ tateAlgebra P w, c ≠ 0 ∧ ∀ N : ℕ, c * x ^ N ∈ tateAlgebra P w := by
-  letI := algebraTateUnitBall P w Pc
+  let := algebraTateUnitBall P w Pc
   obtain ⟨a, ha, d, hd, rfl⟩ := Subfield.mem_closure_iff.1 hxF
   rw [Subring.closure_eq] at ha hd
   by_cases hd0 : d = 0

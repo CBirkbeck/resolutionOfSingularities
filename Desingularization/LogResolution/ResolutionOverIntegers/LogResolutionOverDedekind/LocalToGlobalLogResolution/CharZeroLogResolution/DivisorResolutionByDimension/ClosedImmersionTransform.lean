@@ -67,8 +67,8 @@ theorem isPrincipalTransform_comap_of_isClosedImmersion {S S' W W' : Scheme.{u}}
   rw [e1, e1, InvertibleIdealPullback.stalkIdeal_comap, InvertibleIdealPullback.stalkIdeal_comap j' H', h (j'.base x'), Ideal.map_mul]
   congr 1
   by_cases hh : stalkIdeal H (f.base (j'.base x')) ≤ stalkIdeal C (f.base (j'.base x'))
-  · rw [if_pos hh, if_pos (hc.1 hh), InvertibleIdealPullback.stalkIdeal_comap j']
-  · rw [if_neg hh, if_neg (mt hc.2 hh), Ideal.map_top]
+  · rw [ite_eq_left hh, ite_eq_left (hc.1 hh), InvertibleIdealPullback.stalkIdeal_comap j']
+  · rw [ite_eq_right hh, ite_eq_right (mt hc.2 hh), Ideal.map_top]
 
 theorem exists_isIso_comp_eq_of_isBlowupAlongIdealSheaf {X Y Y' : Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X} {I : X.IdealSheafData}
     (h : Desingularization.Blowup.IsBlowupAlongIdealSheaf f I) (h' : Desingularization.Blowup.IsBlowupAlongIdealSheaf f' I) : ∃ b : Y ⟶ Y', IsIso b ∧ b ≫ f' = f := by

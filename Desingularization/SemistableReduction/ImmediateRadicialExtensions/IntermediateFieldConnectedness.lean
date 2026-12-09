@@ -17,17 +17,17 @@ theorem exists_intermediateField_isConnected_tensorSpectrum (hAm : Desingulariza
     ∃ H : IntermediateField C S, T ∈ H ∧ (∀ x ∈ s, x ∈ H) ∧
       ∀ (N' : Type u) [NormedField N'] [IsUltrametricDist N'] [NormedAlgebra C N'],
         IsConnected (tensorSpectrum C H N') := by
-  letI : CharP S p := charP_of_injective_algebraMap (algebraMap C S).injective p
-  letI : Algebra (ZMod p) S := ZMod.algebra S p
-  letI : Algebra (ZMod p) C := ZMod.algebra C p
+  let : CharP S p := charP_of_injective_algebraMap (algebraMap C S).injective p
+  let : Algebra (ZMod p) S := ZMod.algebra S p
+  let : Algebra (ZMod p) C := ZMod.algebra C p
   set k := algebraicClosure (ZMod p) S
-  haveI : Desingularization.PerfectBaseField k := @Desingularization.PerfectBaseField.instPerfectBaseFieldOfIsAlgClosed k _ (IsAlgClosure.isAlgClosed (ZMod p))
-  haveI : CharP k p := (algebraMap k S).charP (algebraMap k S).injective p
+  have : Desingularization.PerfectBaseField k := @Desingularization.PerfectBaseField.instPerfectBaseFieldOfIsAlgClosed k _ (IsAlgClosure.isAlgClosed (ZMod p))
+  have : CharP k p := (algebraMap k S).charP (algebraMap k S).injective p
   set w : Valuation S ℝ≥0 := NormedField.valuation
   have hw : IsTrivialOnBase k S w := isTrivialOnBase_algebraicClosure (p := p)
   have hTow : SeparableExtTypeFourClosed k S w := separableExtTypeFourClosed_of_isTrivialOnBase hw (HenselizationPropositions.henselizationIsConjugateIsometric p hw) (HenselizationPropositions.conjugateIsometricHenselianAndGoesUp hw)
     (HenselizationPropositions.typeFourPointApprox_of_isTrivialOnBase hw) (artinSchreierSubextensionExists_of_isTrivialOnBase hw) (HenselizationPropositions.artinSchreierTypeFourPoint p hw)
-  haveI hC' : IsAlgClosed (baseFieldImage p C S) := isAlgClosed_baseFieldImage
+  have hC' : IsAlgClosed (baseFieldImage p C S) := isAlgClosed_baseFieldImage
   set L := baseFieldImage p C S ⊔ IntermediateField.adjoin k {T}
   set F := HenselizationClosureDistance.henselization w L
   have hLF : ∀ y ∈ L, y ∈ F := fun y hy => HenselizationClosureDistance.self_subset_henselization w L hy
@@ -58,7 +58,7 @@ theorem exists_intermediateField_isConnected_tensorSpectrum (hAm : Desingulariza
     have h1 : IsAlgebraic C T₁ := by
       obtain ⟨P, hP, e⟩ := halg
       exact ⟨P, hP, by rw [← hval, e]; rfl⟩
-    haveI : Algebra.IsAlgebraic C (IntermediateField.adjoin C {T₁}) :=
+    have : Algebra.IsAlgebraic C (IntermediateField.adjoin C {T₁}) :=
       isAlgebraic_adjoin_simple h1.isIntegral
     have hbot := IntermediateField.eq_bot_of_isAlgClosed_of_isAlgebraic
       (IntermediateField.adjoin C {T₁})

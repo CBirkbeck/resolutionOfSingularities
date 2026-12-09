@@ -51,8 +51,8 @@ theorem coeff_shiftedLaurentPoly_shiftedExponent {l : ℕ} (S : Finset (Fin l �
     (hJ0 : J0 ∈ S) : (shiftedLaurentPoly S a).coeff (shiftedExponent S J0) = a J0 := by
   classical
   simp only [shiftedLaurentPoly, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-  rw [Finset.sum_eq_single J0 (fun J hJ hne => if_neg (fun h => hne (shiftedExponent_injOn S hJ hJ0 h)))
-    (fun h => absurd hJ0 h), if_pos rfl]
+  rw [Finset.sum_eq_single J0 (fun J hJ hne => ite_eq_right (fun h => hne (shiftedExponent_injOn S hJ hJ0 h)))
+    (fun h => absurd hJ0 h), ite_eq_left rfl]
 
 theorem v_eval_shiftedLaurentPoly (V : PerfectCompleteValuation p O) {l : ℕ} (S : Finset (Fin l →₀ ℤ)) (a : (Fin l →₀ ℤ) → O)
     (γ : Fin l → Oˣ) : V.v (MvPolynomial.eval (fun i => (γ i : O)) (shiftedLaurentPoly S a)) =

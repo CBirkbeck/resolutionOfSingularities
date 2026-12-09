@@ -116,7 +116,7 @@ theorem mainFunctor_isPushforwardSeq
       rw [MarkedTriple.subst_ideal, MarkedTriple.subst_mult, hJtop, hmult]
       exact coSupport_top_eq_empty 1 le_rfl
     exact IsPushforwardSeq.of_length_eq_zero e _ _ hS hlen0
-  · have hne : (coSupport T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hemp
+  · have hne : (coSupport T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hemp
     have hH : Hyp P T := ⟨hP, hord', hne, hv⟩
     have hHS : Hyp P (MaxContactBody.trim T) := hH.trim hdes
     have hSb : (MaxContactBody.trim T).boundary = [] := trim_boundary_nil T hbdry

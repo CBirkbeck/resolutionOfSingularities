@@ -131,7 +131,7 @@ theorem apply_eq_sum_matrixOnSpan_smul (hb : LinearIndependent κ b) (g : A ≃�
     (hg : ∀ i, g (b i) ∈ span κ (Set.range b)) (i : Fin n) : g (b i) = ∑ j, matrixOnSpan hb g i j • b j := by
   have := hb.linearCombination_repr ⟨g (b i), hg i⟩
   rw [Finsupp.linearCombination_apply, Finsupp.sum_fintype _ _ (by simp)] at this
-  simp only [matrixOnSpan, dif_pos (hg i)]
+  simp only [matrixOnSpan, dite_eq_left (hg i)]
   exact this.symm
 
 theorem matrixOnSpan_eq (hb : LinearIndependent κ b) (g : A ≃ₐ[κ] A) (c : Matrix (Fin n) (Fin n) κ)
@@ -172,12 +172,12 @@ theorem isStrictlyLowerTriangularOfDepth_matrixOnSpan_sub_one (hb : LinearIndepe
     simp [add_smul, Finset.sum_add_distrib, Matrix.one_apply, add_comm]
   intro i j hij
   have h0 : l i j = 0 := (Finsupp.mem_supported' κ _).1 (hl i) j (by
-    simp only [Set.mem_setOf_eq, not_lt]; exact Fin.le_def.2 (by omega))
+    simp only [Set.mem_ofPred_eq, not_lt]; exact Fin.le_def.2 (by omega))
   rw [e]
   show (1 : Matrix (Fin n) (Fin n) κ) i j + l i j - (1 : Matrix (Fin n) (Fin n) κ) i j = 0
   rw [h0]; ring
 
-theorem apply_mem_span_of_sub_mem_span_lt (hb : LinearIndependent κ b) (g : A ≃ₐ[κ] A)
+theorem apply_mem_span_of_sub_mem_span_lt (_ : LinearIndependent κ b) (g : A ≃ₐ[κ] A)
     (hΓ : ∀ i, g (b i) - b i ∈ span κ (b '' {j | j < i})) (i : Fin n) :
     g (b i) ∈ span κ (Set.range b) := by
   rw [← sub_add_cancel (g (b i)) (b i)]

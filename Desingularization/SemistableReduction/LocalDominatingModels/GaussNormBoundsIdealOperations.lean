@@ -11,6 +11,7 @@ section
 variable {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] {z : Subalgebra k K} {u : Desingularization.LogRegularModels.SeminormPoint k K}
   (τ : K →ₐ[k] MvPowerSeries σ K)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsIntoWithGaussNormLE_mulIdeal (FC : FamilyResults k) (hN : IsNoetherianRing z) (hu : u.HasCenter z) {R₀ : Subalgebra k K}
     (hR₀ : ∀ r ∈ R₀, HasCoeffsIn (z : Set K) (τ r)) {X Y : Desingularization.LogRegularModels.IdealSheaf k K} {t₁ t₂ : ℝ} (h₁ : 0 ≤ t₁) (h₂ : 0 ≤ t₂)
     (hX : ∀ x ∈ X R₀, MapsIntoWithGaussNormLE z u τ t₁ x) (hY : ∀ y ∈ Y R₀, MapsIntoWithGaussNormLE z u τ t₂ y) :
@@ -19,6 +20,7 @@ theorem mapsIntoWithGaussNormLE_mulIdeal (FC : FamilyResults k) (hN : IsNoetheri
   rintro _ ⟨x, hx, y, hy, rfl⟩
   exact mapsIntoWithGaussNormLE_mul τ FC hN hu (hX x hx) (hY y hy)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsIntoWithGaussNormLE_addIdeal (FC : FamilyResults k) (hN : IsNoetherianRing z) (hu : u.HasCenter z) {R₀ : Subalgebra k K}
     (hR₀ : ∀ r ∈ R₀, HasCoeffsIn (z : Set K) (τ r)) {X Y : Desingularization.LogRegularModels.IdealSheaf k K} {t₁ t₂ : ℝ} (h₁ : 0 ≤ t₁)
     (hX : ∀ x ∈ X R₀, MapsIntoWithGaussNormLE z u τ t₁ x) (hY : ∀ y ∈ Y R₀, MapsIntoWithGaussNormLE z u τ t₂ y) :
@@ -28,7 +30,8 @@ theorem mapsIntoWithGaussNormLE_addIdeal (FC : FamilyResults k) (hN : IsNoetheri
   · exact mapsIntoWithGaussNormLE_mono τ (le_max_left _ _) (hX x hx)
   · exact mapsIntoWithGaussNormLE_mono τ (le_max_right _ _) (hY x hx)
 
-theorem mapsIntoWithGaussNormLE_of_expand_eq_C (hu : u.HasCenter z) {x t : K} (hx : x ∈ z) (h : τ t = C x) : MapsIntoWithGaussNormLE z u τ (u.v x) t := by
+omit [Desingularization.PerfectBaseField k] [Finite σ] in
+theorem mapsIntoWithGaussNormLE_of_expand_eq_C (_ : u.HasCenter z) {x t : K} (hx : x ∈ z) (h : τ t = C x) : MapsIntoWithGaussNormLE z u τ (u.v x) t := by
   classical
   have hv0 : u.v 0 = 0 := (u.supp 0 u.R.zero_mem).2 (fun h => h.2.1 rfl)
   refine ⟨?_, ?_⟩
@@ -50,6 +53,7 @@ end
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsIntoWithGaussNormLE_idealNorm_of_ballSup_le (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (FC : FamilyResults k) (hcube : IsOneVariableCube A B i T N)
     {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) {V : Desingularization.LogRegularModels.Model k A.K} (hVs : V ⊆ Desingularization.LogRegularModels.normalizedBlowup A.space s) {y : Subalgebra k A.K} (hyV : y ∈ V)
     {p : LocalPresentation k B.K} (hp : IsBallPresentation i A.uniformizerIdeal y ![T] T p)

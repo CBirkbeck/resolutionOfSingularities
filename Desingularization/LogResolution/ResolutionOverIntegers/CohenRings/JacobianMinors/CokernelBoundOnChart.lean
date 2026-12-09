@@ -29,6 +29,7 @@ section
 
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] {p : ℕ} [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem toQuotient_prod_coordinate_pow {π : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IdealSheaf Λ K} {U : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.PointSpace Λ K} (ch : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) :
     ch.fch.ι (∏ i, ch.xA i ^ ch.C.α i) = Ideal.Quotient.mk (Ideal.span {ch.C.definingEquation p}) ch.C.monomial := by
   classical
@@ -49,7 +50,7 @@ theorem exists_cokernelBoundOnChart [IsLocalRing Λ] {κ : Type u} [Field κ] [C
       ∃ G' ∈ (coordinateEvalHom Λ p t ym b yb ch.A hY hT).range, G' ∉ q ∧ G' * h ∈ (coordinateEvalHom Λ p t ym b yb ch.A hY hT).range) :
     ∃ a' : ℕ, CokernelBoundOnChart Λ p s t ym b a' ch := by
   classical
-  haveI := ch.C.noeth
+  have := ch.C.noeth
   set ι := ch.fch.ι
   let Lt : Fin (e + m) → ch.S := fun i => quotientSurjInv (ι (algebraMap Λ ch.A (Fin.append s t i)))
   let Yt : Fin S.N → ch.S := fun i => quotientSurjInv (ι ⟨ym.ρ (yb (b.succAbove i)), hY _⟩)
@@ -67,7 +68,7 @@ theorem exists_cokernelBoundOnChart [IsLocalRing Λ] {κ : Type u} [Field κ] [C
   have hΛ : ∀ l : Λ, PowSmulDerivMem (D := ch.C.logDerivation Fact.out) N w 0 (ψP (MvPolynomial.C l)) := by
     intro l
     have e1 : ψP (MvPolynomial.C l) = (ι.comp (algebraMap Λ ch.A)) l := by
-      simp [ψP, φY, coordinateEvalHom, MvPolynomial.aeval_C]
+      simp [ψP, φY, coordinateEvalHom]
     rw [e1]
     refine powSmulDerivMem_zero_of_isPAdicPBasisPair hFF p (Fact.out : p.Prime).pos (Fin.append s t) (isPBasisPair_append_of_frobeniusLiftBase hB) _ w (fun i => ?_) hsep l
     have := hct (Fin.castAdd _ i)
@@ -95,7 +96,7 @@ theorem exists_cokernelBoundOnChart [IsLocalRing Λ] {κ : Type u} [Field κ] [C
     rw [← Subalgebra.mem_toSubring, Algebra.adjoin_eq_ring_closure] at ha
     refine Subring.closure_mono (Set.union_subset_union ?_ le_rfl) ha
     rintro _ ⟨l, rfl⟩
-    exact ⟨MvPolynomial.C l, by simp [φY, coordinateEvalHom, MvPolynomial.aeval_C]⟩
+    exact ⟨MvPolynomial.C l, by simp [φY, coordinateEvalHom]⟩
   obtain ⟨a', ha'⟩ := exists_pow_monomial_smul_mem_of_subring ch.C ch.fch N hFF φY.range.toSubring
     (by rintro z ⟨P, rfl⟩; exact powSmulDerivMem_zero_of_mvPolynomial hFF ψP w hΛ hX P)
     (∏ i, ch.xA i ^ ch.C.α i) (toQuotient_prod_coordinate_pow ch) gs hgen

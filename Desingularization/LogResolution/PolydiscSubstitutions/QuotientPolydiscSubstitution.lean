@@ -8,9 +8,11 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {p : ℕ}
 open Desingularization.LogResolution.FiberSystems.AdmissibleSeriesGroup
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isAdmissible_of_isQuotientPolydisc {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hQ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsQuotientPolydisc p W) : IsAdmissible W := fun m =>
   ⟨(hQ.1 m).1, by rw [(hQ.1 m).2, norm_zero]; exact zero_lt_one⟩
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma subst_eq_comp_of_isQuotientPolydisc {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hQ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsQuotientPolydisc p W) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : subst W f = Desingularization.NonarchimedeanAnalysis.Polydisc.comp W f :=
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (fun m => (hQ.1 m).2) f).symm
 

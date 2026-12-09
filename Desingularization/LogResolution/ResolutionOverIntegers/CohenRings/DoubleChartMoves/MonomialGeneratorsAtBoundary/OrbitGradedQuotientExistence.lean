@@ -19,6 +19,7 @@ variable {p : ℕ} [Fact p.Prime] {m : ℕ} {t : Fin m → Λ} {F₀ : Invertibl
 section
 variable (D : NaturalChartAtPoint p F₀ N X' V R) (M₀ : ℕ) (O : OrbitNaturalData p D M₀)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_span_lastWeightGenerators_of_mem_monomials (l : ℤ) (μ : OrbitRing D M₀) (hμ : μ ∈ monomials (orbitGenerators D M₀ O) (orbitUnit D M₀ O)) (hμl : μ ∈ orbitRingGrading D M₀ l) :
     ∃ g ∈ Ideal.span (lastWeightGenerators p D l), ∃ c, IsZeroSectionUnitAt p D c ∧ toOrbitRing D M₀ g = μ * toOrbitRing D M₀ c := by
   by_cases h0 : μ = 0
@@ -31,17 +32,17 @@ theorem exists_span_lastWeightGenerators_of_mem_monomials (l : ℤ) (μ : OrbitR
     refine Finset.prod_image' (f := fun y => y ^ a y) (fun x => toOrbitRing D M₀ x ^ a' x) ?_
     intro x hx
     have hex : ∃ x' ∈ O.Xs, toOrbitRing D M₀ x' = toOrbitRing D M₀ x := ⟨x, hx, rfl⟩
-    have hr : rep (toOrbitRing D M₀ x) = hex.choose := dif_pos hex
+    have hr : rep (toOrbitRing D M₀ x) = hex.choose := dite_eq_left hex
     obtain ⟨hc1, hc2⟩ := hex.choose_spec
     rw [Finset.prod_eq_single hex.choose]
     · have : a' hex.choose = a (toOrbitRing D M₀ x) := by
-        simp only [a', hc2, hr, if_true]
+        simp only [a', hc2, hr, ite_true]
       simp only [this, hc2]
     · intro b hb hne
       rw [Finset.mem_filter] at hb
       have : a' b = 0 := by
         simp only [a', hb.2, hr]
-        rw [if_neg (Ne.symm hne)]
+        rw [ite_eq_right (Ne.symm hne)]
       simp only [this, pow_zero]
     · intro hn; exact absurd (Finset.mem_filter.2 ⟨hc1, hc2⟩) hn
   have hk : ((k.toNat : ℕ) : ℤ) - ((-k).toNat : ℕ) = k := Int.toNat_sub_toNat_neg k
@@ -74,6 +75,7 @@ theorem exists_span_lastWeightGenerators_of_mem_monomials (l : ℤ) (μ : OrbitR
   · rw [hk']
     linear_combination (-(toOrbitRing D M₀ g')) * hNU + U * e1
 
+omit [Fact p.Prime] in
 include O in
 theorem nonempty_orbitGradedQuotient : Nonempty (OrbitGradedQuotient p D M₀) :=
   ⟨{ A := OrbitRing D M₀

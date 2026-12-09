@@ -19,7 +19,9 @@ variable {P Q H : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P
   (hψK : ∀ x (hx : x ∈ K'), ψ ⟨x, hKA x hx⟩ = algebraMap Q (TateAlgebra m Q) (i x))
   {w : Fin m → P} (hwA : ∀ l, w l ∈ A)
 
+omit [CompleteSpace Q] [CompleteSpace H] in
 include hi hζ in
+omit [CompleteSpace P] in
 lemma cardinal_coeffFieldImage_lt_normResidueField (hcard : Cardinal.mk K' < Cardinal.mk (Desingularization.NonarchimedeanAnalysis.NormResidueField P))
     (hcard0 : Cardinal.aleph0 < Cardinal.mk (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) :
     Cardinal.mk (coeffFieldImage i hO ζ (K' := K')) < Cardinal.mk (Desingularization.NonarchimedeanAnalysis.NormResidueField (carrierImage hO ζ)) ∧
@@ -82,14 +84,17 @@ theorem exists_minpoly_coeff_eq_evalTsum_restricted {p : ℕ} [CharP Q p] (hMT :
       ext I; rw [coeff_map, ← hcoeff]
     rw [this, hce j]
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 include hζ hψ in
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma eq_of_evalMapRestrictTaylorHom_eq {x y : A} (h : evalMapRestrictTaylorHom hO ζ ψ x = evalMapRestrictTaylorHom hO ζ ψ y) : x = y := by
   have h0 : evalMapRestrictTaylorHom hO ζ ψ (x - y) = 0 := by rw [map_sub, h, sub_self]
   have := norm_evalMapRestrictTaylorHom hO ζ hζ ψ hψ (x - y)
   rw [h0, norm_zero] at this
   exact sub_eq_zero.1 (Subtype.ext (by simpa using (norm_eq_zero.1 this.symm)))
 
-include hi hζ hψ hψK in
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
+include hζ hψ hψK in
 lemma sum_evalTsum_mul_pow_eq_zero (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖w l‖ ≤ 1) (y : A)
     (mk : ℕ → MvPowerSeries (Fin m) P)
     (hmk : ∀ j, Desingularization.NonarchimedeanAnalysis.IsRestricted (mk j) ∧ ∀ I, coeff I (mk j) ∈ K' ∧ ‖coeff I (mk j)‖ ≤ 1)
@@ -113,7 +118,7 @@ lemma sum_evalTsum_mul_pow_eq_zero (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖
   have := congrArg (fun a : A => (a : P)) hsum
   simpa using this
 
-include hζ in
+omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma eq_one_of_evalTsum_map_eq_one {E : Type u} [NormedField E] (j : E →+* H) (hG : IsGaussVariables (carrierImage hO ζ) (basisSeriesImage hO ζ (isRestricted_basisSeries ψ hwA)))
     (hj : ∀ x, j x ∈ carrierImage hO ζ) (hjn : ∀ x, ‖j x‖ = ‖x‖)
     {c : MvPowerSeries (Fin m) E} (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) (h1 : Desingularization.NonarchimedeanAnalysis.evalTsum (basisSeriesImage hO ζ (isRestricted_basisSeries ψ hwA)) (map j c) = 1) :

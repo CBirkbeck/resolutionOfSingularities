@@ -102,6 +102,7 @@ theorem isCentredPoint_of_inUnitBallOf {S : Subalgebra k Ω} {r : ℕ} {x : Fin 
   · rw [e]
     exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt (h2 hl) (hS.1 f))
 
+omit [IsUltrametricDist Ω] in
 theorem isCentredPoint_of_range_subset {S : Subalgebra k Ω} {r r' : ℕ} {x : Fin r → Ω} {y : Fin r' → Ω}
     (h : ∀ i, ∃ j, x i = y j)
     {π : S →ₐ[k] Ω} (hπ : IsCentredPoint S y π) : IsCentredPoint S x π :=

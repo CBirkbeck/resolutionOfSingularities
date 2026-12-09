@@ -163,7 +163,7 @@ theorem faceDerivation_eq_div (hmul : ∀ a ∈ Q, ∀ b ∈ Q, κ (a + b) = κ 
   have hex : ∃ p : (Fin r → ℤ) × (Fin r → ℤ), MemFace Q κ p.1 ∧ MemFace Q κ p.2 ∧ q + p.1 = t + p.2 :=
     ⟨(f, f'), hf, hf', h⟩
   unfold faceDerivation
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   obtain ⟨h1, h2, h3⟩ := hex.choose_spec
   set p := hex.choose
   rw [div_eq_div_iff h1.2 hf.2, ← hmul _ h2.1 _ hf.1, ← hmul _ hf'.1 _ h1.1]
@@ -181,7 +181,7 @@ theorem faceDerivation_eq_zero_of_not_exists {t q : Fin r → ℤ}
     faceDerivation Q κ t q = 0 := by
   classical
   unfold faceDerivation
-  rw [dif_neg hn]
+  rw [dite_eq_right hn]
 
 theorem faceDerivation_eq_zero_of_memFace (hmul : ∀ a ∈ Q, ∀ b ∈ Q, κ (a + b) = κ a * κ b) {t q : Fin r → ℤ} (ht : t ∈ Q)
     (hκt : κ t = 0) (hq : MemFace Q κ q) : faceDerivation Q κ t q = 0 := by
@@ -266,7 +266,7 @@ theorem faceDerivation_eq_zero_of_ne (hmul : ∀ a ∈ Q, ∀ b ∈ Q, κ (a + b
   have := (coeff_eq_single_of_add_eq_add_sum hmul h0 hT hmin ht h2 h1 _ heq).1
   by_cases htu : t = u
   · exact hne htu.symm
-  · rw [if_neg htu] at this; exact absurd this zero_ne_one
+  · rw [ite_eq_right htu] at this; exact absurd this zero_ne_one
 
 theorem exists_isGeneratingOffFace_dual_derivations (hmul : ∀ a ∈ Q, ∀ b ∈ Q, κ (a + b) = κ a * κ b) (h0 : κ 0 = 1) (hQ : Q.FG) :
     ∃ T : Finset (Fin r → ℤ), IsGeneratingOffFace Q κ T ∧

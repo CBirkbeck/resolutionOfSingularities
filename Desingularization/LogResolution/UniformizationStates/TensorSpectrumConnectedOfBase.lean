@@ -7,7 +7,7 @@ theorem tensorSpectrumConnectedOfBase_of_tensorConnected {p : ℕ} (hAm : Desing
     (hOne : TensorConnectedOfSimpleAdjoin.{u} p) (hMax : ExistsMaximalImmediate.{u}) : TensorSpectrumConnectedOfBase.{u} p := by
   intro C N _ _ _ _ hC
   obtain ⟨S, _, _, _, _, f, hf⟩ := hAmb N
-  letI nCS : NormedAlgebra C S :=
+  let nCS : NormedAlgebra C S :=
     { (f.comp (algebraMap C N)).toAlgebra with
       norm_smul_le := fun c s => by
         show ‖f (algebraMap C N c) * s‖ ≤ ‖c‖ * ‖s‖

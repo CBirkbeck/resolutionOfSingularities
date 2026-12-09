@@ -174,12 +174,12 @@ def ForallSmallIsometricPoint (X : ∀ {K P : Type u} [Field K] [Algebra k K] [N
       (∀ g, ‖η g‖ = v g) → CardLtResidueField (Set.range η) → X G η
 
 def ForallDescentLevel (κ : QuotientKind) (X : ∀ {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
-    [Algebra k P] {v : Valuation K ℝ≥0} {G : GroundField p K v} {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ}
-    {hj : j ≤ n}, ℕ → ℕ → DescentLevel p η t j hj κ → Prop) : Prop :=
+    [Algebra k P] {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ}
+    {hj : j ≤ n}, Valuation K ℝ≥0 → ℕ → ℕ → DescentLevel p η t j hj κ → Prop) : Prop :=
   ∀ (K P : Type u) [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
     (v : Valuation K ℝ≥0) (G : GroundField p K v) (η : K →ₐ[k] P) (n : ℕ) (t : Fin n → K) (s e' j : ℕ) (hj : j ≤ n),
     (∀ g, ‖η g‖ = v g) → ValuedPBasisFrame k p v G t s e' → s ≤ j → ∀ Y : DescentLevel p η t j hj κ, Y.sF = s → Y.eF = e' →
-      Y.T.an.kap = G.kap → X (G := G) s e' Y
+      Y.T.an.kap = G.kap → X v s e' Y
 
 def ExistsInitialState [Fact p.Prime] : Prop :=
   ∀ (K : Type u) [Field K] [Algebra k K] (v : Valuation K ℝ≥0) (G : GroundField p K v),
@@ -205,10 +205,10 @@ def OrthonormalFrameExtension : Prop := ForallSmallIsometricPoint k p fun {K _ _
     LinearIndependent T.K' (fun s => η (h₀ s)) →
     ∃ (F : OrthonormalFlagFrame T.toUltrametricSetting) (hr : r + 1 ≤ F.M), ∀ s, F.h (Fin.castLE hr s) = h₀ s
 
-def FrameEnlargesToDatum (κ : QuotientKind) : Prop := ForallDescentLevel k p κ fun _ _ Y => ∀ F : OrthonormalFlagFrame Y.T.toUltrametricSetting, ∃ F' : OrthonormalFlagFrame Y.T.toUltrametricSetting,
+def FrameEnlargesToDatum (κ : QuotientKind) : Prop := ForallDescentLevel k p κ fun _ _ _ Y => ∀ F : OrthonormalFlagFrame Y.T.toUltrametricSetting, ∃ F' : OrthonormalFlagFrame Y.T.toUltrametricSetting,
   (∃ e : Fin F.M ↪ Fin F'.M, ∀ l, F'.h (e l) = F.h l) ∧ Nonempty (FrobeniusFiniteFrameDatum F')
 
-def FinitePairsOfWound : Prop := ForallDescentLevel k p .inv fun {_ _ _ _ _ _ _ _ _ _ _ _ _ hj} _ _ Y => DeckTransformProperties Y.S₀ hj →
+def FinitePairsOfWound : Prop := ForallDescentLevel k p .inv fun {_ _ _ _ _ _ _ _ _ _ _ hj} _ _ _ Y => DeckTransformProperties Y.S₀ hj →
   ∀ (F : OrthonormalFlagFrame Y.T.toUltrametricSetting) (Δ : FrobeniusFiniteFrameDatum F), Δ.IsWound → {a | SameBetaValues Y.S hj 0 a}.Finite
 
 def ExistsHull : Prop := ForallSmallIsometricPoint k p fun {K P _ _ _ _ _ _} _ η => Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P →
@@ -230,9 +230,9 @@ def ExistsFlatDescentLevel : Prop := ForallSmallIsometricPoint k p fun {K P _ _ 
 def PolyActOfCountable [Fact p.Prime] : Prop := ForallSmallIsometricPoint k p fun {_ _ _ _ _ _ _ v} _ η => ∀ (n n' j m : ℕ) (T : SettingWithHull p η n n' j m) (F : OrthonormalFlagFrame T.toUltrametricSetting)
   (Δ : FrobeniusFiniteFrameDatum F), T.toUltrametricSetting.OrthonormalOverUnitBall → T.HasCountableFiberComponents → ¬ Δ.IsWound → Desingularization.LogResolution.FFiniteRings.GroundFieldChange.HasPolynomialFamily p v
 
-def DeckTransformPropertiesAtAllLevels : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ _ _ _ hj} _ _ Y => DeckTransformProperties Y.S hj
+def DeckTransformPropertiesAtAllLevels : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ _ hj} _ _ _ Y => DeckTransformProperties Y.S hj
 
-def PolynomialFamilyOfDeckTransformationProperties [Fact p.Prime] : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ v _ _ _ _ _ hj} _ _ Y => DeckTransformProperties Y.S₀ hj →
+def PolynomialFamilyOfDeckTransformationProperties [Fact p.Prime] : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ _ hj} v _ _ Y => DeckTransformProperties Y.S₀ hj →
   DeckTransformProperties Y.S hj → ¬ DeckTransformationsFinite Y.S₀ hj → Y.T.toUltrametricSetting.OrthonormalOverUnitBall → Nonempty (OrthonormalFlagFrame Y.T.toUltrametricSetting) →
     Desingularization.LogResolution.FFiniteRings.GroundFieldChange.HasPolynomialFamily p v
 
@@ -248,7 +248,7 @@ def PolyActOrNextState [Fact p.Prime] : Prop := ForallSmallIsometricPoint k p fu
     (Δ : FrobeniusFiniteFrameDatum F), Y.sF = s → Y.eF = e' → Y.T.an.kap = G.kap → Y.T.toUltrametricSetting.OrthonormalOverUnitBall → FrobeniusFiniteFrameDatum.IsWound Δ →
     Desingularization.LogResolution.FFiniteRings.GroundFieldChange.HasPolynomialFamily p v ∨ ExistsTangentModelState k p v t j s e'
 
-def NotWoundAtEnd : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ n _ j hj} s _ Y => j = s → j < n →
+def NotWoundAtEnd : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ n _ j hj} _ s _ Y => j = s → j < n →
   DeckTransformProperties Y.S₀ hj → ∀ (F : OrthonormalFlagFrame Y.T.toUltrametricSetting) (Δ : FrobeniusFiniteFrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → ¬ Δ.IsWound
 
 end Desingularization.LogResolution.DeckTransformations

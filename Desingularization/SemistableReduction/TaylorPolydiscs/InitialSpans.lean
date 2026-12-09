@@ -23,9 +23,11 @@ noncomputable def reductionOfSpanOfFirst (h : ℕ → L) (l : ℕ) : Submodule (
     have hc : ‖(c0 : P)‖ ≤ 1 := mem_normValuationSubring_iff.1 c0.2
     exact ⟨(c0 : P) • x, Submodule.smul_mem _ _ hx, coeffsNormLeOne_smul hc hxi, reduction_smul hc hxi⟩
 
+omit [IsUltrametricDist P] in
 lemma spanOfFirst_le_tensorSpan (h : ℕ → L) (l : ℕ) : spanOfFirst Ψ h l ≤ tensorSpan Ψ :=
   Submodule.span_mono (by rintro _ ⟨i, _, rfl⟩; exact ⟨h i, rfl⟩)
 
+omit [IsUltrametricDist P] in
 lemma spanOfFirst_mono (h : ℕ → L) {l l' : ℕ} (hl : l ≤ l') : spanOfFirst Ψ h l ≤ spanOfFirst Ψ h l' :=
   Submodule.span_mono (Set.image_mono (Set.Iio_subset_Iio hl))
 
@@ -48,6 +50,7 @@ lemma reductionOfSpanOfFirst_zero (h : ℕ → L) : reductionOfSpanOfFirst Ψ h 
   rw [this, reduction_zero]
   exact Submodule.zero_mem _
 
+omit [IsUltrametricDist P] in
 lemma exists_smul_add_of_mem_spanOfFirst_succ (h : ℕ → L) (l : ℕ) {x : MvPowerSeries (Fin m) P} (hx : x ∈ spanOfFirst Ψ h (l + 1)) :
     ∃ β : P, ∃ x' ∈ spanOfFirst Ψ h l, x = β • Ψ (h l) + x' := by
   have e : (fun i => Ψ (h i)) '' Set.Iio (l + 1) =
@@ -70,7 +73,7 @@ lemma exists_reductionOfSpanOfFirst_succ_le_sup_span (h : ℕ → L) (l : ℕ) :
     ∃ a ∈ reductionOfSpanOfFirst Ψ h (l + 1), reductionOfSpanOfFirst Ψ h (l + 1) ≤ reductionOfSpanOfFirst Ψ h l ⊔ Submodule.span (Desingularization.NonarchimedeanAnalysis.NormResidueField P) {a} := by
   by_cases hsub : reductionOfSpanOfFirst Ψ h (l + 1) ≤ reductionOfSpanOfFirst Ψ h l
   · exact ⟨0, Submodule.zero_mem _, hsub.trans le_sup_left⟩
-  rw [SetLike.not_le_iff_exists] at hsub
+  rw [IsConcreteLE.not_le_iff_exists] at hsub
   obtain ⟨_, ⟨u, hu, hui, rfl⟩, hnot⟩ := hsub
   refine ⟨reduction u, ⟨u, hu, hui, rfl⟩, ?_⟩
   obtain ⟨α, u', hu', hue⟩ := exists_smul_add_of_mem_spanOfFirst_succ Ψ h l hu
@@ -180,7 +183,7 @@ lemma reducedAction_sub_mem_reductionOfSpanOfFirst (hb : ∀ h, Desingularizatio
 
 lemma Iio_succ_eq_insert (l : ℕ) : Set.Iio (l + 1) = insert l (Set.Iio l) := by
   ext i
-  simp [Nat.lt_succ_iff_lt_or_eq, or_comm]
+  simp
 
 lemma exists_flag_reductionOfSpanOfFirst (h : ℕ → L) :
     ∃ a : ℕ → MvPowerSeries (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P), (∀ l, reductionOfSpanOfFirst Ψ h l = Submodule.span (Desingularization.NonarchimedeanAnalysis.NormResidueField P) (a '' Set.Iio l)) ∧

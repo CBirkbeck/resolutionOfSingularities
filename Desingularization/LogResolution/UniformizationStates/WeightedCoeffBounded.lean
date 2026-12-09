@@ -24,7 +24,7 @@ theorem weightedCoeffBounded_neg {ρ : ℝ≥0} {f : PowerSeries K} {B : ℝ≥0
 
 theorem weightedCoeffBounded_mul {ρ : ℝ≥0} {f g : PowerSeries K} {A B : ℝ≥0} (hf : WeightedCoeffBounded v ρ f A) (hg : WeightedCoeffBounded v ρ g B) :
     WeightedCoeffBounded v ρ (f * g) (A * B) := fun m =>
-  weightedValue_mul_le ρ f g m _ (fun p _ => mul_le_mul (hf _) (hg _) zero_le zero_le)
+  weightedValue_mul_le ρ f g m _ (fun _ _ => mul_le_mul (hf _) (hg _) zero_le zero_le)
 
 theorem weightedCoeffBounded_sum {ι : Type*} (s : Finset ι) {ρ : ℝ≥0} (f : ι → PowerSeries K) {B : ℝ≥0}
     (h : ∀ i ∈ s, WeightedCoeffBounded v ρ (f i) B) : WeightedCoeffBounded v ρ (∑ i ∈ s, f i) B := by
@@ -129,7 +129,7 @@ theorem smallWithZeroConstantCoeff_det_one_add_sub_one {n : ℕ} {ρ s : ℝ≥0
 theorem constantCoeffStrictlyDominates_of_smallWithZeroConstantCoeff {ρ s : ℝ≥0} (hs : s < 1) {f : PowerSeries K} (hf : SmallWithZeroConstantCoeff v ρ s (f - 1)) :
     ConstantCoeffStrictlyDominates v ρ f := by
   have h0 : coeff 0 f = 1 := by
-    have := hf.1; rw [map_sub, coeff_one, if_pos rfl, sub_eq_zero] at this; exact this
+    have := hf.1; rw [map_sub, coeff_one, ite_eq_left rfl, sub_eq_zero] at this; exact this
   refine ⟨by rw [h0]; exact one_ne_zero, fun m hm => ?_⟩
   rw [weightedValue_zero_eq, h0, map_one]
   have := hf.2 m

@@ -500,14 +500,14 @@ private def coprodRotateIso (A F T : Scheme.{u}) : A ⨿ (T ⨿ F) ≅ (A ⨿ F)
   inv := coprodRotateInv A F T
   hom_inv_id := by
     refine coprod.hom_ext ?_ ?_
-    · simp [coprodRotateHom, coprodRotateInv, coprod.inl_desc, coprod.inr_desc]
+    · simp [coprodRotateHom, coprodRotateInv]
     · refine coprod.hom_ext ?_ ?_ <;>
-        simp [coprodRotateHom, coprodRotateInv, coprod.inl_desc, coprod.inr_desc]
+        simp [coprodRotateHom, coprodRotateInv]
   inv_hom_id := by
     refine coprod.hom_ext ?_ ?_
     · refine coprod.hom_ext ?_ ?_ <;>
-        simp [coprodRotateHom, coprodRotateInv, coprod.inl_desc, coprod.inr_desc]
-    · simp [coprodRotateHom, coprodRotateInv, coprod.inl_desc, coprod.inr_desc]
+        simp [coprodRotateHom, coprodRotateInv]
+    · simp [coprodRotateHom, coprodRotateInv]
 
 private theorem coprodRotateIso_hom (A F T : Scheme.{u}) :
     (coprodRotateIso A F T).hom = coprodRotateHom A F T := rfl
@@ -539,11 +539,9 @@ theorem isBlowup_transition_of_isBlowup_aliveStep (i : ℕ)
           coprod.map (coprod.desc (S.aliveMap i) (S.frozenι i)) (𝟙 (S.frozenTotal i)) =
         S.transition i := by
     refine coprod.hom_ext ?_ ?_
-    · simp [coprodRotateIso_hom, coprodRotateHom, ChartSetup.transition,
-        coprod.inl_desc, coprod.inr_desc]
+    · simp [coprodRotateIso_hom, coprodRotateHom, ChartSetup.transition]
     · refine coprod.hom_ext ?_ ?_ <;>
-        simp [coprodRotateIso_hom, coprodRotateHom, ChartSetup.transition,
-          coprod.inl_desc, coprod.inr_desc]
+        simp [coprodRotateIso_hom, coprodRotateHom, ChartSetup.transition]
   have hfin := hmap.iso_hom_comp
     (coprodRotateIso (S.aliveScheme (i + 1)) (S.frozenScheme i) (S.frozenTotal i))
   rw [hcomp] at hfin

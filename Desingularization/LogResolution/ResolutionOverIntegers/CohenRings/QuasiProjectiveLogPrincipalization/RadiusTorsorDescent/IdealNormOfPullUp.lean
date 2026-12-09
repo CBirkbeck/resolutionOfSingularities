@@ -80,6 +80,7 @@ variable {K K₂ : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] [Field K�
   [Algebra K K₂] [IsScalarTower k K K₂]
 variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {F₂ : EquivariantBoundaryVariety k K₂ (j + 1)} {T : K₂} {r₀ : ℕ}
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.PullUpTrace.trace_mem_isLoc_and_unique (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) (hr : 0 < r₀) (hPr : ∀ R ∈ F.X, IsPrincipalAt F.π R)
     {R'₁ : Subalgebra k K₂} (hR'₁ : R'₁ ∈ F₂.X) :
     comapBase (K := K) R'₁ ∈ F.X ∧ IsLocalSubalgebra (comapBase (K := K) R'₁) ∧
@@ -92,6 +93,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   intro R hR hd
   exact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.varietyProperties k).dom_eq F.var hR hmem hl hd (RadiusTorsor.dominates_refl _)
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.PullUpTrace.idealNorm_pullUp_eq_idealNorm_restriction (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) (hr : 0 < r₀) (hPr : ∀ R ∈ F.X, IsPrincipalAt F.π R)
     {J : IdealSheaf k K} (hJ : IsCoherentIdeal F.X J) {w' : LocalSeminorm k K₂} {R'₁ : Subalgebra k K₂} (hR'₁ : R'₁ ∈ F₂.X)
     (hc' : w'.IsCentredAt R'₁) : idealNorm F₂.X (pullToExtension F.X J) w' = idealNorm F.X J (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K) w') := by
@@ -127,6 +129,7 @@ variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRin
 variable {mm : ℕ} {tt : Fin mm → k}
 variable {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} (F : EquivariantBoundaryVariety k K j)
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.PullUpTrace.exists_generator_boundaryIdeal_of_mem_model (hPr : ∀ R ∈ F.X, IsPrincipalAt F.π R) {J : IdealSheaf k K} (hJ : F.IsAdmissibleIdeal F.X J) {R : Subalgebra k K}
     (hR : R ∈ normalizedBlowup F.X J) : ∃ R₁ ∈ F.X, Dominates R R₁ ∧ (∀ R₂ ∈ F.X, Dominates R R₂ → R₂ = R₁) ∧ IsLocalSubalgebra R ∧
       ∃ g : K, F.π R₁ = spanIn R₁ {g} ∧ pullback F.X F.π R = spanIn R {g} := by

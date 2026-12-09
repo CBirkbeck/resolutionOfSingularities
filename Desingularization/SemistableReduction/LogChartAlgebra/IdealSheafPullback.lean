@@ -5,7 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k]
 
-theorem isIdealSheaf_of_locally_generated (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
+theorem isIdealSheaf_of_locally_generated (hB : SubalgebraSpectrumProperties k) (_ : GradingProperties k) (_ : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
     {J : Desingularization.LogRegularModels.IdealSheaf k K}, (∀ R ∈ W, ∃ A S, Desingularization.LogRegularModels.IsAffineChart A ∧ R ∈ Desingularization.LogRegularModels.spec A ∧ IsGeneratedOn A J S ∧ ∃ f ∈ S, f ≠ 0) → Desingularization.LogRegularModels.IsCoherentIdeal W J := by
   intro K _ _ W J h chart hA0 hW
   have hgen := eq_spanIn_sections_of_isLocallyGeneratedBy hB (P := fun _ => True) hA0 (fun _ _ _ _ => trivial) trivial (fun R hR => by
@@ -32,7 +32,7 @@ theorem isIdealSheaf_of_locally_generated (hB : SubalgebraSpectrumProperties k) 
   rw [e] at hfJ'
   exact hf0 ((Submodule.mem_bot _).1 hfJ')
 
-theorem sections_eq_spanIn_of_isGeneratedOn (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K]
+theorem sections_eq_spanIn_of_isGeneratedOn (hB : SubalgebraSpectrumProperties k) (_ : GradingProperties k) (_ : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K]
     {A : Subalgebra k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} {S}, IsGeneratedOn A J S → sections A J = Desingularization.LogRegularModels.spanIn A S ∧ IsGeneratedOn A J (sections A J) := by
   intro K _ _ A J S h
   have e : sections A J = Desingularization.LogRegularModels.spanIn A S := by
@@ -47,7 +47,7 @@ theorem sections_eq_spanIn_of_isGeneratedOn (hB : SubalgebraSpectrumProperties k
   · rw [e]; exact spanIn_subset_of_subset h.1
   · rw [e, spanIn_spanIn_of_le (le_of_mem_spec hB hR)]; exact h.2 R hR
 
-theorem exists_finite_generators_at_mem (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
+theorem exists_finite_generators_at_mem (hB : SubalgebraSpectrumProperties k) (_ : GradingProperties k) (_ : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
     {J : Desingularization.LogRegularModels.IdealSheaf k K} {R}, Desingularization.LogRegularModels.IsOpenSubspace W W → Desingularization.LogRegularModels.IsCoherentIdeal W J → R ∈ W →
     J R ⊆ R ∧ Desingularization.LogRegularModels.spanIn R (J R) = J R ∧ ∃ T : Set K, T.Finite ∧ (∃ f ∈ T, f ≠ 0) ∧ J R = Desingularization.LogRegularModels.spanIn R T := by
   intro K _ _ W J R hW hJ hR
@@ -57,7 +57,7 @@ theorem exists_finite_generators_at_mem (hB : SubalgebraSpectrumProperties k) (h
   rw [hS R hRA]
   exact ⟨spanIn_subset_of_subset (fun x hx => hAR (hSA hx)), spanIn_spanIn_of_le le_rfl S, S, hSf, hS0, rfl⟩
 
-theorem isInvariantIdeal_of_locally_generated_by_homogeneous (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {j}
+theorem isInvariantIdeal_of_locally_generated_by_homogeneous (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (_ : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {j}
     {G : Desingularization.LogRegularModels.TorusGrading k K j} {W : Desingularization.LogRegularModels.Model k K} {J : Desingularization.LogRegularModels.IdealSheaf k K},
     (∀ R ∈ W, ∃ A S, Desingularization.LogRegularModels.IsAffineChart A ∧ G.IsInvariant A ∧ R ∈ Desingularization.LogRegularModels.spec A ∧ IsGeneratedOn A J S ∧ ∀ f ∈ S, IsHomogeneous G f) → G.IsInvariantIdeal W J := by
   intro K _ _ j G W J h chart hA0 hGA0 hW
@@ -93,7 +93,7 @@ theorem exists_finite_homogeneous_generators_of_inv (hB : SubalgebraSpectrumProp
     rw [e] at hfT'
     exact hf0 ((Submodule.mem_bot _).1 hfT')
 
-theorem eq_span_of_le (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
+theorem eq_span_of_le (hB : SubalgebraSpectrumProperties k) (_ : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
     {J : Desingularization.LogRegularModels.IdealSheaf k K} {R R'}, Desingularization.LogRegularModels.IsNormalVariety W → Desingularization.LogRegularModels.IsCoherentIdeal W J →
     R ∈ W → R' ∈ W → R ≤ R' → J R' = Desingularization.LogRegularModels.spanIn R' (J R) := by
   intro K _ _ W J R R' hW hJ hR hR' hle
@@ -105,7 +105,7 @@ theorem eq_span_of_le (hB : SubalgebraSpectrumProperties k) (hG : GradingPropert
 theorem isOpenSubspace_self (hV : NormalVarietyProperties k) {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) :
     Desingularization.LogRegularModels.IsOpenSubspace W W := ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
-theorem pull_eq_spanIn_of_dominates (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
+theorem pull_eq_spanIn_of_dominates (_ : SubalgebraSpectrumProperties k) (_ : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
     {J : Desingularization.LogRegularModels.IdealSheaf k K} {R S}, Desingularization.LogRegularModels.IsNormalVariety W → R ∈ W → IsLocalSubalgebra S →
     Desingularization.LogRegularModels.Dominates S R → Desingularization.LogRegularModels.pullback W J S = Desingularization.LogRegularModels.spanIn S (J R) := by
   intro K _ _ W J R S hW hR hS hSR

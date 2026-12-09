@@ -35,7 +35,7 @@ theorem isLocalRing_quotient (q : Ideal Λ) [q.IsPrime] : IsLocalRing (Λ ⧸ q)
 theorem ker_quotientResidueMap (hB : FrobeniusLiftBase Λ p κ red s t φ) (q : Ideal Λ) [q.IsPrime] :
     letI := isLocalRing_quotient q
     RingHom.ker (quotientResidueMap hB q) = maximalIdeal (Λ ⧸ q) := by
-  letI := isLocalRing_quotient q
+  let := isLocalRing_quotient q
   have hmax : (RingHom.ker (quotientResidueMap hB q)).IsMaximal :=
     RingHom.ker_isMaximal_of_surjective _ (quotientResidueMap_surjective hB q)
   exact IsLocalRing.eq_maximalIdeal hmax
@@ -52,7 +52,7 @@ theorem finite_frobenius_of_frobeniusLiftBase (hB : FrobeniusLiftBase Λ p κ re
 theorem isAdicComplete_quotient (hB : FrobeniusLiftBase Λ p κ red s t φ) (q : Ideal Λ) [q.IsPrime] :
     letI := isLocalRing_quotient q
     IsAdicComplete (maximalIdeal (Λ ⧸ q)) (Λ ⧸ q) := by
-  letI := isLocalRing_quotient q
+  let := isLocalRing_quotient q
   have := hB.noeth
   have h := FrobeniusIdealRefinement.isAdicComplete_map_quotient (maximalIdeal Λ) hB.complete q
   rwa [map_maximalIdeal_of_surjective _ Ideal.Quotient.mk_surjective] at h

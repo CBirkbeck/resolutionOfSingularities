@@ -53,6 +53,7 @@ theorem isInternal_weightSubmodule {T : K''} (E : Subalgebra k K'') (ht : Transc
     rw [← hz, ← ha]
     rfl
 
+@[instance_reducible]
 noncomputable def gradedRing {T : K''} (E : Subalgebra k K'') (ht : Transcendental K' T)
     (hinv : IsWeightInvariant (K' := K') T E) : GradedRing (weightSubmodule (K' := K') T E) :=
   { (isInternal_weightSubmodule E ht hinv).chooseDecomposition with

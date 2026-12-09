@@ -9,7 +9,7 @@ open Desingularization.LogResolution.ExistenceOfResolution Desingularization.Log
 
 theorem residueField_fg : ResidueFieldFinitelyGenerated.{u} := by
   intro X Y f _ x
-  letI := (f.residueFieldMap x).hom.toAlgebra
+  let := (f.residueFieldMap x).hom.toAlgebra
   rw [IntermediateField.fg_top_iff]
   exact RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap f x)
 

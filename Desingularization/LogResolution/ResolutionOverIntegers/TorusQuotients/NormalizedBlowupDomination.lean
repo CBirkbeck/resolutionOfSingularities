@@ -8,6 +8,7 @@ theorem isChartPoint_of_mem (hV : VarietyProperties Λ) {W : PointSpace Λ K} (h
   obtain ⟨A, hA, hRA, -⟩ := hV.pt hW hR
   exact ⟨A, hA, hRA⟩
 
+omit [FaithfulSMul Λ K] in
 theorem dominates_trans {A B C : Subalgebra Λ K} (h1 : Dominates A B) (h2 : Dominates B C) : Dominates A C :=
   ⟨le_trans h2.1 h1.1, fun _ hx => h1.2 (h2.2 hx)⟩
 
@@ -17,6 +18,7 @@ theorem dominates_of_isCentredAt (hP : ValuativePointProperties Λ) {X : PointSp
   obtain rfl := hP.cen_uniq hX hR1 hR0 (EmptyNormSphere.isCentredAt_of_dominates hcS hd) hc0
   exact hd
 
+omit [FaithfulSMul Λ K] in
 theorem pullback_subset_of_dominates {X : PointSpace Λ K} {J : IdealSheaf Λ K} {S R : Subalgebra Λ K} (hd : Dominates R S) :
     pullback X J S ⊆ pullback X J R := by
   refine NormSphereGermAxioms.spanIn_subset_spanIn_of_le hd.1 ?_

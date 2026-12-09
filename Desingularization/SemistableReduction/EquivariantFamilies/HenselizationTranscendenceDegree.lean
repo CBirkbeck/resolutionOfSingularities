@@ -9,6 +9,7 @@ universe u
 
 variable {k : Type u} {F : Type u} [Field k] [NormedField F] [IsUltrametricDist F] [Algebra k F]
 
+omit [IsUltrametricDist F] in
 theorem isSeparable_map (g : F ≃ₐ[k] F) (L : IntermediateField k F) {z : F} (hz : IsSeparable L z) :
     IsSeparable (L.map (g : F →ₐ[k] F)) (g z) := by
   let φ := L.equivMap (g : F →ₐ[k] F)
@@ -58,6 +59,7 @@ theorem image_henselization_eq_of_map_eq (g : F ≃ₐ[k] F) (hg : ∀ z, ‖g z
 section
 open Cardinal
 
+omit [IsUltrametricDist F] in
 theorem trdeg_sup_adjoin_finset_finite (l : IntermediateField k F) (hl : Algebra.trdeg k l < ℵ₀) (s : Finset F) :
     Algebra.trdeg k (l ⊔ adjoin k (s : Set F) : IntermediateField k F) < ℵ₀ := by
   classical
@@ -70,12 +72,14 @@ theorem trdeg_sup_adjoin_finset_finite (l : IntermediateField k F) (hl : Algebra
     rw [e]
     exact (Desingularization.SemistableReduction.Charts.TranscendenceDegreeBounds.trdeg_sup_adjoin_le_add_one _ a).trans_lt (add_lt_aleph0 ih one_lt_aleph0)
 
+omit [IsUltrametricDist F] in
 theorem trdeg_sup_adjoin_range_finite (l : IntermediateField k F) (hl : Algebra.trdeg k l < ℵ₀) {n : ℕ}
     (x : Fin n → F) : Algebra.trdeg k (l ⊔ adjoin k (range x) : IntermediateField k F) < ℵ₀ := by
   classical
   have : range x = ((Finset.univ.image x : Finset F) : Set F) := by simp
   rw [this]; exact trdeg_sup_adjoin_finset_finite l hl _
 
+omit [IsUltrametricDist F] in
 theorem isIntegral_of_le {l₁ l₂ : IntermediateField k F} (h : l₁ ≤ l₂) {z : F}
     (hz : IsIntegral l₁ z) : IsIntegral l₂ z := by
   obtain ⟨p, hm, hp⟩ := hz
@@ -83,6 +87,7 @@ theorem isIntegral_of_le {l₁ l₂ : IntermediateField k F} (h : l₁ ≤ l₂)
   rw [Polynomial.eval₂_map]
   exact hp
 
+omit [IsUltrametricDist F] in
 theorem isIntegral_of_mem_sup_adjoin (l E : IntermediateField k F) {m : ℕ} (b : Fin m → F) (hb : ∀ i, b i ∈ l)
     (hE : ∀ z ∈ E, IsIntegral l z) : ∀ z ∈ E ⊔ adjoin k (range b), IsIntegral l z := by
   have hle : E ⊔ adjoin k (range b) ≤ (algebraicClosure l F).restrictScalars k := by
@@ -93,6 +98,7 @@ theorem isIntegral_of_mem_sup_adjoin (l E : IntermediateField k F) {m : ℕ} (b 
   intro z hz
   exact (mem_algebraicClosure_iff.1 (hle hz)).isIntegral
 
+omit [IsUltrametricDist F] in
 theorem trdeg_finite_of_isIntegral {l M : IntermediateField k F} (hle : l ≤ M) (h : ∀ z ∈ M, IsIntegral l z)
     (hl : Algebra.trdeg k l < ℵ₀) : Algebra.trdeg k M < ℵ₀ := by
   rw [← Desingularization.SemistableReduction.LocalMonomialization.trdeg_eq_of_isIntegral hle h]; exact hl

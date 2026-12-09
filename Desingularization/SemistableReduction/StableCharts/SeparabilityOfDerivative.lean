@@ -7,6 +7,7 @@ namespace CompositionLaw
 open Desingularization.SemistableReduction.LocalMonomialization Desingularization.SemistableReduction.FormalFlows.LawPowerSeries
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] {D : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem isSeparable_of_derivative_ne_zero (tt : Fin D → Ω) (θ : Ω) (G : Polynomial (MvPolynomial (Fin D) k)) (hG : G.Monic)
     (hroot : (G.map (MvPolynomial.aeval tt).toRingHom).eval θ = 0)
     (hder : (Polynomial.derivative (G.map (MvPolynomial.aeval tt).toRingHom)).eval θ ≠ 0) :
@@ -18,7 +19,7 @@ theorem isSeparable_of_derivative_ne_zero (tt : Fin D → Ω) (θ : Ω) (G : Pol
       (MvPolynomial.aeval (R := k) tt).toRingHom := by
     apply MvPolynomial.ringHom_ext
     · intro c
-      simp [MvPolynomial.aeval_C]
+      simp
     · intro i
       simp [ttF]
   have hmap : QF.map (algebraMap F Ω) = G.map (MvPolynomial.aeval tt).toRingHom := by
@@ -42,6 +43,7 @@ theorem isSeparable_of_derivative_ne_zero (tt : Fin D → Ω) (θ : Ω) (G : Pol
   apply hd'
   rw [h0, map_zero]
 
+omit [IsUltrametricDist Ω] in
 theorem isSeparable_of_mem_fractionField_adjoin (tt : Fin D → Ω) (θ : Ω) (hθ : IsSeparable (IntermediateField.adjoin k (Set.range tt)) θ)
     {x : Ω} (hx : x ∈ fractionField (Algebra.adjoin k (insert θ (Set.range tt)))) :
     IsSeparable (IntermediateField.adjoin k (Set.range tt)) x := by

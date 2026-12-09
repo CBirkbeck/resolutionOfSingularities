@@ -15,7 +15,7 @@ theorem isPoint_apply_eq_presentedFunction_of_isChartRing {κ : Subfield Ω} {R 
     (σ : subring κ R hC.hκ →+* Ω) (hσ : IsPoint _ σ) (z : subring κ R hC.hκ)
     (hz : (z : Ω) = F ((subring κ R hC.hκ).subtype.comp ψ)) : σ z = F (σ.comp ψ) := by
   classical
-  letI := algebraOfLE hC.hκ
+  let := algebraOfLE hC.hκ
   have hR := hC.loc.le
   let S := subring κ R hC.hκ
   let inc : R →+* S := Subring.inclusion (le_subring hC.hκ)
@@ -23,7 +23,7 @@ theorem isPoint_apply_eq_presentedFunction_of_isChartRing {κ : Subfield Ω} {R 
   have hptS : IsPoint S S.subtype := fun z => ⟨hS1 z, id⟩
   let ext : (R →+* Ω) → (S →+* Ω) := fun ρ => if h : IsPoint R ρ then (existsUnique_isPoint_extension hC ρ h).choose else S.subtype
   have hext : ∀ ρ, IsPoint R ρ → IsPoint S (ext ρ) ∧ (ext ρ).comp inc = ρ := fun ρ h => by
-    simp only [ext, dif_pos h]; exact (existsUnique_isPoint_extension hC ρ h).choose_spec.1
+    simp only [ext, dite_eq_left h]; exact (existsUnique_isPoint_extension hC ρ h).choose_spec.1
   have huniq : ∀ τ : S →+* Ω, IsPoint S τ → ext (τ.comp inc) = τ := fun τ hτ => by
     have h0 : IsPoint R (τ.comp inc) := fun r => hτ (inc r)
     exact (existsUnique_isPoint_extension hC _ h0).unique (hext _ h0) ⟨hτ, rfl⟩
@@ -45,8 +45,8 @@ theorem isPoint_apply_eq_presentedFunction_of_isChartRing {κ : Subfield Ω} {R 
           push_cast; ring
         rw [this]
         refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_) <;> rw [norm_mul]
-        · exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hr0 x) (hS1 y)
-        · exact mul_lt_one_of_nonneg_of_lt_one_right (hR _ (r0 x).2) (norm_nonneg _) (hr0 y)
+        · exact (mul_le_of_le_one_right (norm_nonneg _) (hS1 y)).trans_lt (hr0 x)
+        · exact (mul_le_of_le_one_left (norm_nonneg _) (hR _ (r0 x).2)).trans_lt (hr0 y)
       map_add' := fun x y => by
         rw [← map_add]; refine hq _ _ ?_
         have : ((x + y : S) : Ω) - ((r0 x + r0 y : R) : Ω) = ((x : Ω) - r0 x) + ((y : Ω) - r0 y) := by push_cast; ring
@@ -124,7 +124,7 @@ theorem presentedFunction_mem_and_point_apply_eq {κ : Subfield Ω} {L : Interme
     ∃ h : F ((S.val : S →+* Ω).comp ψ) ∈ S, σ ⟨_, h⟩ = F ((σ : S →+* Ω).comp ψ) := by
   have hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => by
     obtain ⟨p, _, _, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
-    exact Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.FrobeniusFiniteness.valuation_algebraMap_eq_one_of_ne_zero hk p c hc
+    exact Desingularization.LogResolution.LocalUniformizationCharts.FrobeniusFiniteness.valuation_algebraMap_eq_one_of_ne_zero hk p c hc
   have hm : F ((S.val : S →+* Ω).comp ψ) ∈ S := by
     rw [← SetLike.mem_coe, hS]
     exact (henselianFunctionValuesMemHenselization hw κ L C hG A gA I F a₀ _ hF (fun z => by rw [← hS]; exact (ψ z).2) hψ hl).1

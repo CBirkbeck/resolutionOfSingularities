@@ -11,7 +11,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω]
 
-lemma aeval_eq_zero_of_minpoly_root (F : IntermediateField k Ω) (τ τ' : Ω) (hτ : IsIntegral F τ)
+lemma aeval_eq_zero_of_minpoly_root (F : IntermediateField k Ω) (τ τ' : Ω) (_ : IsIntegral F τ)
     (hτ' : aeval τ' (minpoly F τ) = 0) (g : F[X]) (hg : aeval τ g = 0) : aeval τ' g = 0 := by
   obtain ⟨r, rfl⟩ := minpoly.dvd F τ hg
   rw [map_mul, hτ', zero_mul]
@@ -24,10 +24,12 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
   {w : Valuation Ω ℝ≥0} {p : ℕ} [Fact p.Prime] [CharP k p]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem frobeniusApproxOfStableDiscs_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : LocalMonomialization.FrobeniusApproxOfStableDiscs k Ω w p := by
   intro E T τ _ hτ h
   exact exists_pow_approx_of_roots_lt_infDist w p hw E T τ hτ h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem infDistLeRootOfPPowApprox_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : InfDistLeRootOfPPowApprox k Ω w p := by
   intro E T a j hE ha hlt hmin G hG0 hGE hdeg τ hτ
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
@@ -64,7 +66,8 @@ theorem infDistLeRootOfPPowApprox_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω 
     omega
   exact absurd (hmin j' hjj a'' ha'') (not_le.mpr hlt'')
 
-theorem pPowApproxFarFromPPowers_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : PPowApproxFarFromPPowers k Ω w p := by
+omit [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] in
+theorem pPowApproxFarFromPPowers_of_isTrivialOnBase (_ : IsTrivialOnBase k Ω w) : PPowApproxFarFromPPowers k Ω w p := by
   intro E T a j hlt ha hmin b hb
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   by_contra hcon
@@ -81,6 +84,7 @@ theorem pPowApproxFarFromPPowers_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w
     rw [e2, map_pow, pow_succ, pow_mul] at h1
     exact absurd (hmin i (by omega) b hb) (not_le.mpr (lt_of_pow_lt_pow_left₀ p zero_le h1))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pthRootInfDistLe_of_henselizationIsConjugateIsometric (hw : IsTrivialOnBase k Ω w) (hHBasic : HenselizationIsImmediateIdempotent k Ω w) (hHIso : HenselizationIsConjugateIsometric k Ω w) :
     LocalMonomialization.PthRootInfDistLe k Ω w p := by
   classical
@@ -155,7 +159,7 @@ theorem pthRootInfDistLe_of_henselizationIsConjugateIsometric (hw : IsTrivialOnB
   rcases eq_zero_or_pos (LocalMonomialization.infDist w z E) with h0 | hpos
   · have hzτ : z = τ := sub_eq_zero.mp ((Valuation.zero_iff w).mp (h0 ▸ heq).symm)
     have hirr : Irreducible (X ^ p - C (⟨z ^ p, hzp⟩ : E)) := by
-      refine X_pow_sub_C_irreducible_of_prime hp fun b hb => hz ?_
+      refine irreducible_X_pow_sub_C_of_prime hp fun b hb => hz ?_
       have h5 : (b : Ω) ^ p = z ^ p := by simpa using congrArg Subtype.val hb
       have h6 : ((b : Ω) - z) ^ p = 0 := by rw [sub_pow_char, h5, sub_self]
       have h7 : (b : Ω) = z := sub_eq_zero.mp ((pow_eq_zero_iff hp.ne_zero).mp h6)

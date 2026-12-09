@@ -47,7 +47,7 @@ theorem coeff_mul_mem_and_mul_pow_le {σ : Type} {w : Desingularization.LogRegul
   have h7 : 0 ≤ r ^ Finsupp.degree p.2 := pow_nonneg hr0 _
   calc w.v (coeff p.1 P) * w.v (coeff p.2 U) * (r ^ Finsupp.degree p.1 * r ^ Finsupp.degree p.2)
       = (w.v (coeff p.1 P) * r ^ Finsupp.degree p.1) * (w.v (coeff p.2 U) * r ^ Finsupp.degree p.2) := by ring
-    _ ≤ B * 1 := mul_le_mul h1 (mul_le_one₀ h2 h7 h3) (mul_nonneg h4 h7) hB
+    _ ≤ B * 1 := mul_le_mul h1 ((mul_le_of_le_one_left h7 h2).trans h3) (mul_nonneg h4 h7) hB
     _ = B := mul_one B
 
 theorem le_of_forall_mul_pow_le {a t : ℝ} (N : ℕ) (h : ∀ r : ℝ, 0 ≤ r → r < 1 → a * r ^ N ≤ t) : a ≤ t := by
@@ -58,6 +58,7 @@ theorem le_of_forall_mul_pow_le {a t : ℝ} (N : ℕ) (h : ∀ r : ℝ, 0 ≤ r 
   filter_upwards [Ioo_mem_nhdsLT (zero_lt_one' ℝ)] with r hr
   exact h r hr.1.le hr.2
 
+omit [Field K] in
 theorem monotone_and_sup_of_attained_bounds {σ : Type} (P : Set K) (a : K → (σ →₀ ℕ) → ℝ) (ha : ∀ f d, 0 ≤ a f d) (D : ℕ → ℝ) (B : ℝ → ℝ)
     (hD : ∀ n, (∀ f ∈ P, ∀ d, Finsupp.degree d ≤ n → a f d ≤ D n) ∧
       ∃ f ∈ P, ∃ d, Finsupp.degree d ≤ n ∧ a f d = D n)

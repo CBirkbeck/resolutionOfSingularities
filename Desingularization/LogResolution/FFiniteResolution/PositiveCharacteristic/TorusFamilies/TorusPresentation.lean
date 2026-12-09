@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem torusPresentationProperties_of_powerSeriesMapProperties (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hG : BirationalSubalgebras.GradedSubalgebraProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (hA : PowerSeriesMapProperties k) : TorusPresentationProperties k where
   ex G := ⟨_, TorusPresentationProperties.isTorusPresentation_torusPresentation G⟩
   grp hp := TorusPresentationProperties.isGroupLaw_of_isTorusPresentation hA hp

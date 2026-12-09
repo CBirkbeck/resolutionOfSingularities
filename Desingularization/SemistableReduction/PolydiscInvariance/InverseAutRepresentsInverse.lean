@@ -9,6 +9,7 @@ namespace InverseSubstitution
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
   [Algebra k Ω] {η : Desingularization.LogRegularModels.SeminormPoint k K} {σ : Type}
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mk_eq_apply_mk (ι : boundedAlgebraicSeriesAlgebra η σ →ₐ[k] Ω) {x y : MvPowerSeries σ K} (hx : x ∈ boundedAlgebraicSeriesAlgebra η σ) (hy : y ∈ boundedAlgebraicSeriesAlgebra η σ)
     (h : x = y) : ι ⟨x, hx⟩ = ι ⟨y, hy⟩ := by subst h; rfl
 end InverseSubstitution

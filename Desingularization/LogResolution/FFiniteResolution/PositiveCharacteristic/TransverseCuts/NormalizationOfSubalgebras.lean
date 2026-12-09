@@ -12,14 +12,14 @@ theorem normalization_le_of_isValuation (hB : SubalgebraSpecProperties k) {A O :
   Algebra.adjoin_le (fun _ hy => (hB.normal_val.1 hy) O hO hAO)
 
 theorem mem_normalization_iff (hB : SubalgebraSpecProperties k) {A : Subalgebra k L} {x : L} : x ∈ GlobalPresentations.normalization A ↔ IsIntegral A x :=
-  ⟨fun hx => hB.normal_val.2 (fun O hO hAO => normalization_le_of_isValuation hB hO hAO hx),
+  ⟨fun hx => hB.normal_val.2 (fun _ hO hAO => normalization_le_of_isValuation hB hO hAO hx),
     fun hx => Algebra.subset_adjoin hx⟩
 
-theorem le_normalization (hB : SubalgebraSpecProperties k) (A : Subalgebra k L) : A ≤ GlobalPresentations.normalization A := fun x hx =>
+theorem le_normalization (hB : SubalgebraSpecProperties k) (A : Subalgebra k L) : A ≤ GlobalPresentations.normalization A := fun _ hx =>
   (mem_normalization_iff hB).2 (hB.normal_val.2 (fun _ _ hAO => hAO hx))
 
 theorem normalization_mono (hB : SubalgebraSpecProperties k) {A B : Subalgebra k L} (h : A ≤ B) : GlobalPresentations.normalization A ≤ GlobalPresentations.normalization B :=
-  fun x hx => (mem_normalization_iff hB).2 (hB.normal_val.2 (fun O hO hBO =>
+  fun _ hx => (mem_normalization_iff hB).2 (hB.normal_val.2 (fun O hO hBO =>
     (hB.normal_val.1 ((mem_normalization_iff hB).1 hx)) O hO (h.trans hBO)))
 
 theorem normalization_le_of_normal (hB : SubalgebraSpecProperties k) {A R : Subalgebra k L} (h : A ≤ R) (hR : IsNormal R) :
@@ -115,7 +115,7 @@ theorem isNormalSeparatedVariety_restrictSpace (hB : SubalgebraSpecProperties k)
   · rintro _ ⟨A, ⟨hA, hAξ⟩, rfl⟩
     exact (mem_spec_and_isAffineChart_normalization_map hV hN hρ hX hξX (hsc A hA) (hsX A hA) hAξ).2
   · ext R'
-    simp only [Set.mem_iUnion, Set.mem_image, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_iUnion, Set.mem_image, Set.mem_ofPred_eq, exists_prop]
     constructor
     · intro h
       obtain ⟨R, hb, -⟩ := id h

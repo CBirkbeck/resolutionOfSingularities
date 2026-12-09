@@ -12,6 +12,7 @@ section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q]
   {σ : Type} [Fintype σ] [LinearOrder σ] {A : Type*} [Field A]
 
+omit [CompleteSpace Q] in
 lemma norm_sub_le_max (a b : Q) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
   rw [sub_eq_add_neg, ← norm_neg b]; exact IsUltrametricDist.norm_add_le_max _ _
 
@@ -184,7 +185,7 @@ theorem simpleRootsNearRange_of_series (B : Subfield Q) (N : Set Q) (ζ : MvPowe
     Polynomial.C (⟨residue (ι (f₀.coeff i)), hιmem i⟩ : residueSubfield B.subtype) * Polynomial.X ^ i with hPolBdef
   have hPolB : Polynomial.aeval (residue y) PolB = residue ((f₀.map ι).eval y) := by
     rw [hev, residue_sum _ _ (fun i _ => by
-      rw [norm_mul, norm_pow]; exact mul_le_one₀ (hfι i) (pow_nonneg (norm_nonneg _) _) (pow_le_one₀ (norm_nonneg _) hyle))]
+      rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (hfι i)).trans (pow_le_one₀ (norm_nonneg _) hyle))]
     simp only [PolB, map_sum, map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [residue_mul (hfι i) (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hyle), residue_pow hyle]; rfl
@@ -194,7 +195,7 @@ theorem simpleRootsNearRange_of_series (B : Subfield Q) (N : Set Q) (ζ : MvPowe
     simp only [PolB, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
       Polynomial.coeff_zero] at hc
     rw [Finset.sum_eq_single e] at hc
-    · simp only [if_true, mul_one] at hc
+    · simp only [ite_true, mul_one] at hc
       have hc' := congrArg Subtype.val hc
       simp only [hcoe, map_one, residue_one, ZeroMemClass.coe_zero] at hc'
       exact one_ne_zero hc'

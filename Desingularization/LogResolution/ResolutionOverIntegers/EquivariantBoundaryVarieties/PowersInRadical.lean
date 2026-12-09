@@ -33,12 +33,15 @@ theorem exists_pow_spanIn_subset_of_subset_radicalIn (hB : ChartAxioms k) {A : S
     exact h2 h1
   exact spanIn_subset_spanIn_of_le le_rfl fun x hx => spanIn_subset_spanIn_of_le (le_of_mem_spec hR) (subset_spanIn R SJ) (hsub hx)
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_mono {R : Subalgebra k K} {X Y : Set K} (h : X ⊆ spanIn R Y) : radicalIn R X ⊆ radicalIn R Y :=
   fun _ ⟨hf, n, hn⟩ => ⟨hf, n, spanIn_subset_spanIn_of_le le_rfl h hn⟩
 
+omit [FaithfulSMul k K] in
 theorem subset_radicalIn {R : Subalgebra k K} {X : Set K} (h : X ⊆ R) : X ⊆ radicalIn R X :=
   fun f hf => ⟨h hf, 1, by simpa using subset_spanIn R X hf⟩
 
+omit [FaithfulSMul k K] in
 theorem isCoherentIdeal_apply_subset {W : PointSpace k K} {I : IdealSheaf k K} (hW : IsOpenSubspace W W) (hI : IsCoherentIdeal W I) {R} (hR : R ∈ W) :
     I R ⊆ R := by
   obtain ⟨A, hA, hRA, hAW⟩ := hW.2 R hR

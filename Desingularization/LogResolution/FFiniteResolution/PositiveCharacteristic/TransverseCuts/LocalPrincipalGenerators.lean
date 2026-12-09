@@ -58,7 +58,7 @@ theorem exists_isUnitIn_forall_spanIn_singleton_of_isPrincipalAt (hB : Subalgebr
     fun R' hR' hU i => ht i R' hR' ?_⟩
   exact isUnitIn_of_isUnitIn_prod Finset.univ f (fun j _ => le_of_mem_spec hR' (hfA j)) hU (Finset.mem_univ i)
 
-theorem le_localizationAway (A : Subalgebra k K) (f : K) : A ≤ localizationAway A f := fun x hx => Algebra.subset_adjoin (Or.inl hx)
+theorem le_localizationAway (A : Subalgebra k K) (f : K) : A ≤ localizationAway A f := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem exists_affineChart_isGeneratedOn_singleton (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) {R : Subalgebra k K}
     (hRW : R ∈ W) {φ π : IdealSheaf k K} {r : ℕ} {E : Fin r → IdealSheaf k K} (hφ : IsCoherentIdeal W φ) (hπ : IsCoherentIdeal W π)
@@ -105,10 +105,12 @@ end
 section
 variable {k K K' : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem apply_mem_normalization_residueImage {O ξ : Subalgebra k K} (ρ : ξ →ₐ[k] K') {f : K} (hfO : f ∈ O) (hf : f ∈ ξ) :
     ρ ⟨f, hf⟩ ∈ GlobalPresentations.normalization (residueImage ρ O) :=
   le_normalize _ (Subalgebra.mem_map.2 ⟨⟨f, hf⟩, hfO, rfl⟩)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGeneratedOn_preimageIdeal_chartPreimagePowIdeal (hB : SubalgebraSpecProperties k) (hI : IntegralClosureProperties k) (hRB : ClosureNormalizationProperties k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X)
     {ξ : Subalgebra k K} (hξ : ξ ∈ X) {ρ : ξ →ₐ[k] K'} (hρ : IsResidueMap ξ ρ) {π' a : IdealSheaf k K'} {s d : ℕ}
     (hJ' : IsCoherentIdeal (restrictSpace X ρ) (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal (mulIdeal (powIdeal π' s) (powIdeal a d)))) {O : Subalgebra k K} (hO : GlobalPresentations.IsAffineChart O)

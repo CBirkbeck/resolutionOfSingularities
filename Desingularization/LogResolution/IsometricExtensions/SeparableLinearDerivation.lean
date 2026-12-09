@@ -30,7 +30,7 @@ lemma linearDerivation_eq_zero_of_eq_C (Φ : L →ₐ[k] MvPowerSeries σ P) (c 
   classical
   rw [linearDerivation_apply, hh]
   refine Finset.sum_eq_zero fun m _ => ?_
-  rw [coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), mul_zero]
+  rw [coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), mul_zero]
 
 end
 

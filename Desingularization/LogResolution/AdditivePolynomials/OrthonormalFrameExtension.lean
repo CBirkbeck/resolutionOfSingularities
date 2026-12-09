@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.AnalyticFrames.GenericExpansion
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {K' : Subfield P}
 
+omit [IsUltrametricDist P] in
 lemma linearIndependent_of_isOrthonormal {t : ℕ} {b : Fin t → P} (hb : IsOrthonormal K' b) : LinearIndependent K' b := by
   rw [Fintype.linearIndependent_iff]
   intro g hg i
@@ -15,6 +16,7 @@ lemma linearIndependent_of_isOrthonormal {t : ℕ} {b : Fin t → P} (hb : IsOrt
   rw [h0, norm_zero] at hle
   exact Subtype.ext (norm_le_zero_iff.1 hle)
 
+omit [IsUltrametricDist P] in
 lemma mem_span_of_inSpan {t : ℕ} {b : Fin t → P} {z : P} (hz : InSpan K' b z) :
     z ∈ Submodule.span K' (Set.range b) :=
   mem_of_inSpan (V := Submodule.span K' (Set.range b)) (fun l => Submodule.subset_span ⟨l, rfl⟩) hz
@@ -43,7 +45,7 @@ theorem exists_orthonormal_frame_extending {r : ℕ} (h : Fin r → M) {d : ℕ}
     · rintro _ ⟨s, rfl⟩; exact mem_span_of_inSpan (hsp s)
   obtain ⟨b, hbsub, hbspan, hbli⟩ := exists_linearIndependent S.K' (Set.range fun s => η (h s))
   have hbfin : b.Finite := (Set.finite_range _).subset hbsub
-  haveI : Fintype b := hbfin.fintype
+  have : Fintype b := hbfin.fintype
   have hcard : Fintype.card b = D := by
     have h1 := finrank_span_eq_card hbli
     have h2 := finrank_span_eq_card (linearIndependent_of_isOrthonormal hx)

@@ -28,7 +28,7 @@ lemma norm_coeff_mul_le_one {f g : MvPowerSeries σ Q} (hf : ∀ I, ‖coeff I f
   classical
   rw [coeff_mul]
   exact norm_sum_le_one _ _ fun x _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
 lemma norm_coeff_pow_le_one {f : MvPowerSeries σ Q} (hf : ∀ I, ‖coeff I f‖ ≤ 1) :
     ∀ (n : ℕ) (I : σ →₀ ℕ), ‖coeff I (f ^ n)‖ ≤ 1 := by
@@ -41,6 +41,7 @@ lemma norm_coeff_pow_le_one {f : MvPowerSeries σ Q} (hf : ∀ I, ‖coeff I f�
     split_ifs <;> simp
   | succ n ih => intro I; rw [pow_succ]; exact norm_coeff_mul_le_one ih hf I
 
+omit [IsUltrametricDist Q] in
 lemma coeff_pow_eq_zero_of_degree_lt {A : MvPowerSeries σ Q} (hA : constantCoeff A = 0) :
     ∀ (n : ℕ) (I : σ →₀ ℕ), I.degree < n → coeff I (A ^ n) = 0 := by
   classical
@@ -73,9 +74,10 @@ lemma add_lt_add_of_lt_of_le {a b c d : mo.syn} (h1 : c < a) (h2 : d ≤ b) : c 
 def IsLeadingUnitIndex (f : MvPowerSeries σ Q) (K : σ →₀ ℕ) : Prop :=
   (∀ I, ‖coeff I f‖ ≤ 1) ∧ ‖coeff K f‖ = 1 ∧ ∀ I, mo.toSyn I < mo.toSyn K → ‖coeff I f‖ < 1
 
+omit [IsUltrametricDist Q] in
 lemma isLeadingUnitIndex_one : IsLeadingUnitIndex mo (1 : MvPowerSeries σ Q) 0 := by
   classical
-  refine ⟨fun I => ?_, by rw [coeff_one, if_pos rfl, norm_one], fun I hI => ?_⟩
+  refine ⟨fun I => ?_, by rw [coeff_one, ite_eq_left rfl, norm_one], fun I hI => ?_⟩
   · rw [coeff_one]; split_ifs <;> simp
   · exfalso
     rw [map_zero, ← MonomialOrder.bot_eq_zero] at hI
@@ -134,6 +136,7 @@ lemma isLeadingUnitIndex_pow {A : MvPowerSeries σ Q} {K : σ →₀ ℕ} (hA : 
   | zero => rw [pow_zero, zero_smul]; exact isLeadingUnitIndex_one mo
   | succ n ih => rw [pow_succ, succ_nsmul]; exact isLeadingUnitIndex_mul mo ih hA
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_subst_of_constantCoeff_eq_zero {τ : Type} {A : MvPowerSeries τ Q} (hA : constantCoeff A = 0) (g : PowerSeries Q) :
     constantCoeff (PowerSeries.subst A g) = PowerSeries.constantCoeff g := by
   rw [PowerSeries.constantCoeff_subst (PowerSeries.HasSubst.of_constantCoeff_zero hA),
@@ -203,7 +206,7 @@ theorem norm_coeff_lt_one_of_norm_coeff_subst_lt_one [LinearOrder σ] [WellFound
     rw [smul_eq_mul, norm_mul]
     rcases Nat.lt_or_gt_of_ne hdn with h | h
     · rcases Nat.eq_zero_or_pos d with h0 | h0
-      · rw [h0, pow_zero, coeff_one, if_neg hM0, norm_zero, mul_zero]; exact zero_lt_one
+      · rw [h0, pow_zero, coeff_one, ite_eq_right hM0, norm_zero, mul_zero]; exact zero_lt_one
       · exact mul_lt_one_of_nonneg_of_lt_one_of_le_one (norm_nonneg _) (hmin d h0 h) (norm_coeff_pow_le_one hAint d M)
     · have hlt : mo.toSyn M < mo.toSyn (d • K) := by
         have e : d • K = n1 • K + (d - n1) • K := by

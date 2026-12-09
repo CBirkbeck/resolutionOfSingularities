@@ -34,6 +34,7 @@ universe u w'
 
 variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [PerfectRing O p] in
 theorem isAdicClosed_span_teichmuller (d : O) :
     NilpotentLifting.IsAdicClosed (Ideal.span ({(p : WittVector p O), WittVector.teichmuller p d} : Set (WittVector p O)))
       (Ideal.span {WittVector.teichmuller p d}) := by
@@ -173,7 +174,7 @@ theorem moveLiftExists {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP
     simp only [tgt]
     rw [hW]
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor
-    rw [if_pos hi, he]
+    rw [ite_eq_left hi, he]
     ring
   have hD := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.liftEquationIsDistinguished V nB SB CB η τ hlift
   obtain ⟨hTm, hmul, -, -, -, -, -, -, -, hunit, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V _ hD

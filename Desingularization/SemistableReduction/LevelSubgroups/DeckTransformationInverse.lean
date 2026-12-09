@@ -16,6 +16,7 @@ lemma subst_subst_of_isAut {τ σ : Fin j → Desingularization.NonarchimedeanAn
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_of_le a1 (le_max_left ρ1 ρ2)) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_of_le a2 (le_max_right ρ1 ρ2))
     (le_trans h01 (le_max_left _ _)) (max_lt h11 h12) hf
 
+omit [CompleteSpace Q] in
 lemma isBounded_subst_of_isAut {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) := by
   obtain ⟨ρ, h0, h1, a⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hτ
@@ -27,12 +28,14 @@ lemma subst_subst_eq_self_of_inverse {τ σ : Fin j → Desingularization.Nonarc
   simp only [hinv]
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self f
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma isBounded_baseMap (S : PowerSeriesModel p ι t j) (hj : j ≤ n) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseMap S hj m) := by
   refine ⟨‖ι (t (Fin.castLE hj m))‖, fun J => ?_⟩
   unfold baseMap
   rw [coeff_fiberCoeff]
   exact S.vc.contr _ _
 
+omit [CompleteSpace Q] [IsUltrametricDist Q] in
 lemma isDeckTransformation_X (S : PowerSeriesModel p ι t j) (hj : j ≤ n) : IsDeckTransformation S hj (fun m => X m) := by
   refine ⟨⟨fun m => ⟨fun I => ?_, by simp⟩, by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X]; simp⟩, fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self _, fun r c h _ => ?_⟩
   · rw [coeff_X]

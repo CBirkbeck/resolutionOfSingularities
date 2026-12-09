@@ -88,7 +88,7 @@ theorem isFrobeniusFinite_chart_ring (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥
   have hBR : B ≤ C.R := by rw [hR]; exact le_centerSubalgebra B
   obtain ⟨S, hS⟩ := hB.exists_finset_eq_adjoin
   let ι : κ →+* C.R := κ.subtype.codRestrict C.R.toSubring fun c => hBR (hB.ground_mem c c.2)
-  letI : Algebra κ C.R := ι.toAlgebra
+  let : Algebra κ C.R := ι.toAlgebra
   have hSR : ∀ s ∈ S, s ∈ C.R := fun s hs => hBR (hS ▸ Algebra.subset_adjoin (Or.inr hs))
   let σ : Finset C.R := S.attach.image fun s => ⟨s.1, hSR s.1 s.2⟩
   have key : ∀ f (hf : f ∈ Algebra.adjoin κ (S : Set Ω)), ∃ g ∈ Algebra.adjoin κ (σ : Set C.R), (g : Ω) = f := by
@@ -131,7 +131,7 @@ theorem paramIndex_injective : Function.Injective (paramIndex C) := by
 theorem params_eq_coordinates_paramIndex (j : Fin C.r ⊕ Fin C.c) : C.params j = C.coordinates (paramIndex C j) := by rcases j with a | a <;> rfl
 
 theorem span_paramInRing : letI := isLocalRing_chart_ring C; Ideal.span (Set.range (paramInRing C)) = IsLocalRing.maximalIdeal C.R := by
-  letI := isLocalRing_chart_ring C
+  let := isLocalRing_chart_ring C
   have hz : ∀ i, C.params i ∈ C.R := fun i => (C.params_mem_and_valuation_lt_one i).1
   have hr : Set.range (paramInRing C) = Set.range fun i => (⟨C.params i, hz i⟩ : C.R) :=
     (finSumFinEquiv.symm.surjective.range_comp fun i => (⟨C.params i, hz i⟩ : C.R))
@@ -141,13 +141,14 @@ theorem span_paramInRing : letI := isLocalRing_chart_ring C; Ideal.span (Set.ran
   exact ⟨fun h => ((memIdealSpan_iff_mem_span hz f).2 h).valuation_lt_one (fun _ hf => C.valuation_le_one hf) fun i => (C.params_mem_and_valuation_lt_one i).2,
     fun h => (memIdealSpan_iff_mem_span hz f).1 (C.memIdealSpan_params f.2 h)⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_sum_pMonomial_mul_pow {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → C.R) (a : (ι → Fin p) → C.R) :
     ((∑ I, pMonomial p t I * a I ^ p : C.R) : Ω) = ∑ I, pMonomial p (fun i => (t i : Ω)) I * (a I : Ω) ^ p := by
   simp [pMonomial]
 
 theorem exists_sum_pMonomial_coordInRing (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (f : C.R) :
     ∃ a : (C.CoordinateIndex → Fin p) → C.R, f = ∑ I, pMonomial p (coordInRing C) I * a I ^ p := by
-  letI := isLocalRing_chart_ring C
+  let := isLocalRing_chart_ring C
   let W : Fin C.s → C.R := fun l => ⟨C.W l, C.W_mem l⟩
   have hRS : ResiduePIndependence.IsResiduePSpanning p W := by
     intro f

@@ -24,7 +24,7 @@ theorem toFun_le_one_of_mem_adjoin (w : Desingularization.LogRegularModels.Semin
   | mul x y _ _ a b =>
     refine ⟨w.R.mul_mem a.1 b.1, ?_⟩
     rw [w.mul x a.1 y b.1]
-    exact mul_le_one₀ a.2 (w.nonneg y) b.2
+    exact (mul_le_of_le_one_left (w.nonneg y) a.2).trans b.2
 
 theorem toFun_le_one_of_isIntegral (hB : SubalgebraSpectrumProperties k) (hI : IntegralClosureProperties k) {w : Desingularization.LogRegularModels.SeminormPoint k K} {R : Subalgebra k K} (hc : w.HasCenter R) {x : K}
     (hxw : x ∈ w.R) (hx : IsIntegral R x) : w.v x ≤ 1 := by
@@ -43,9 +43,11 @@ def cubeChartGenerators (A : LocalizedFrame k) {B : LocalizedFrame k} (i : A.K �
     Set B.K :=
   (R.map i : Set B.K) ∪ Set.range v ∪ ⋃ a, (fun f => i f / v a) '' powIdeal A.F.π (N a) R
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeChart_eq_normalization (A : LocalizedFrame k) {B : LocalizedFrame k} (i : A.K →ₐ[k] B.K) {ι : Type} (v : ι → B.K) (N : ι → ℕ) (R : Subalgebra k A.K) :
     cubeChart i R A.F.π v N = Desingularization.LogRegularModels.normalization (Algebra.adjoin k (cubeChartGenerators A i v N R)) := rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGaussExtension_mem_tube_and_center (hL : Cubes.LocalAlgebraInputs k) (hGE : GaussExtensionProperties k) (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι]
     (v : ι → B.K) (N : ι → ℕ) (hc : IsCube A B i v N) (η : A.Point) (ζ : B.Point) (c : ι → ℝ)
     (hη : η ∈ A.F.tube A.space) (hcb : ∀ a, A.idealNorm A.F.π η ^ N a ≤ c a ∧ c a ≤ 1) (hG : IsGaussExtension i v c η ζ) :

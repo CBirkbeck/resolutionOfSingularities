@@ -12,9 +12,11 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem le_localizationAt (S : Subalgebra k K) (P : Ideal S) : S ≤ localizationAt S P :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_mul_mem_of_mem_localizationAt {S : Subalgebra k K} (P : Ideal S) (hP : P.IsPrime) {y : K} (hy : y ∈ localizationAt S P) :
     ∃ c : S, c ∉ P ∧ (c : K) * y ∈ S := by
   have h1 : (1 : S) ∉ P := fun h => hP.ne_top ((Ideal.eq_top_iff_one _).2 h)
@@ -44,6 +46,7 @@ theorem exists_mul_mem_of_mem_localizationAt {S : Subalgebra k K} (P : Ideal S) 
     rw [e]
     exact S.mul_mem hcx hdy
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem isUnitIn_localizationAt_iff_notMem {S : Subalgebra k K} (P : Ideal S) (hP : P.IsPrime) (s : S) :
     IsUnitIn (localizationAt S P) s ↔ s ∉ P := by
   constructor

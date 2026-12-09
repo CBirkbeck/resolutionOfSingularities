@@ -15,7 +15,7 @@ theorem existsDictRelOfLocalRing_of_ballConditions (hS : MemBallOfLiesOverSamePo
     (hOm : ExistsTorusMovesOfMoveRel Vp Λ kb) (hF : FiberConnectedByOpenAndTorusMoves Vp Λ kb) (hBR : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SeparatedLiftNearBall.ExistsLiftNearOfMemBallOfSeparated Λ) : ExistsDictRelOfLocalRing Vp Λ kb := by
   intro red mt tl KV _ _ _ j F V Tv r₀ om I ⟨e, s, φ, hB⟩ hAC hr hOC
   have hCy : UntiltFieldIsValued Vp := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp
-  haveI := hB.isNoetherianRing_of_frobeniusLiftBase
+  have := hB.isNoetherianRing_of_frobeniusLiftBase
   refine ⟨{ lies := I.LiesOver, tball := InUntiltNormBall Vp F V Tv, om := fun P P' => om P.1 P'.1, omY := I.OpenMove, torY := I.TorusMove,
             fwd := ?_, conv_ball := hBall red tl F V Tv r₀ om I hAC hCy hBR hr,
             conv_om := hOm red tl F V Tv r₀ om I hAC hCy hr hOC,

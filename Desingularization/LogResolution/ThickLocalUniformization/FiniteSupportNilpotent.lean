@@ -10,7 +10,7 @@ universe u v w x
 
 theorem finiteSupportAndNilpotentOfFibers : FiniteSupportAndNilpotentOfCountableFibers.{u, v, w, x} := by
   intro k K κ₀ κ _ _ _ _ _ _ _ _ _ _ p hp _ n t hinf P hP hfib
-  letI : MulDistribMulAction (κ ≃ₐ[κ₀] κ) (Desingularization.AbsorbingWords.equivariantPerm P) :=
+  let : MulDistribMulAction (κ ≃ₐ[κ₀] κ) (Desingularization.AbsorbingWords.equivariantPerm P) :=
     MulDistribMulAction.compHom (Desingularization.AbsorbingWords.equivariantPerm P) (Desingularization.AbsorbingWords.RealHahnSeries.coeffAutHomToStabilizer P hP)
   have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hS := Desingularization.AbsorbingWords.hahnSeriesSphericallyComplete κ

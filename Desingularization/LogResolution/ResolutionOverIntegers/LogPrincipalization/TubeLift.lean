@@ -7,6 +7,7 @@ section
 variable {k K KY : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
   [Field KY] [Algebra k KY] [FaithfulSMul k KY] {F : EquivariantBoundaryVariety k K 0} {FY : EquivariantBoundaryVariety k KY 0}
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem exists_lift_of_mem_tube (e : ClosedEmbedding F FY) {w : LocalSeminorm k K} (hw : w ∈ F.tube F.X) :
     ∃ RY ∈ FY.X, RY ≤ e.η ∧ imageSubalgebra e RY = w.R ∧ ∃ RY0 ∈ FY.X, RY0 ≤ RY ∧ w.IsCentredAt (imageSubalgebra e RY0) := by
   obtain ⟨hwX, -, R0, hR0, c0⟩ := hw

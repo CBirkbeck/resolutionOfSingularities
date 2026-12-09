@@ -5,9 +5,9 @@ open IntermediateField Matrix
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0} {K : IntermediateField k Ω}
 
 theorem infLogJacobianNorm_eq_sInf (C : ValuationChart w K) : C.infLogJacobianNorm =
@@ -15,7 +15,7 @@ theorem infLogJacobianNorm_eq_sInf (C : ValuationChart w K) : C.infLogJacobianNo
 
 theorem exists_valuation_derivation_le_mul_of_isThick [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)] {n : ℕ} (hn : HasPDegree K n) (hT : IsThick w K)
     (D : Derivation k K Ω) : ∃ M : ℝ≥0, ∀ f : K, w (D f) ≤ M * w f := by
-  haveI : CharP K (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap K Ω) _).2 inferInstance
+  have : CharP K (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap K Ω) _).2 inferInstance
   obtain ⟨t, ht⟩ := hn
   obtain ⟨d, M, hd, hM⟩ := existsBoundedDualDerivationsOfThick (ringExpChar Ω) K (Desingularization.restrict w K) n t ht hT
   have hsp : DualDerivations.SpansByPMonomials (ringExpChar Ω) t := fun f => (ht f).exists
@@ -25,7 +25,7 @@ theorem exists_valuation_derivation_le_mul_of_isThick [Fact (ringExpChar Ω).Pri
       simp only [map_add, hx, hy, IntermediateField.coe_add, mul_add, Finset.sum_add_distrib]
     · intro x y hx hy
       rw [Derivation.leibniz, hx, hy]
-      simp only [Derivation.leibniz, Algebra.smul_def, IntermediateField.algebraMap_apply, smul_eq_mul,
+      simp only [Derivation.leibniz, Algebra.smul_def, IntermediateField.algebraMap_apply, 
         IntermediateField.coe_add, IntermediateField.coe_mul, Finset.mul_sum, ← Finset.sum_add_distrib,
         Algebra.algebraMap_self, RingHom.id_apply]
       exact Finset.sum_congr rfl fun j _ => by ring
@@ -50,7 +50,7 @@ theorem valuation_det_le_pow_card {ι : Type} [Fintype ι] [DecidableEq ι] (B :
   have e : w (Equiv.Perm.sign σ • ∏ i, B (σ i) i) = w (∏ i, B (σ i) i) := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
   rw [e, map_prod, ← Finset.card_univ, ← Finset.prod_const]
-  exact Finset.prod_le_prod' fun i _ => h _ _
+  exact Finset.prod_le_prod fun i _ => h _ _
 
 theorem infLogJacobianNorm_pos [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)] (hS : ChartCoordsSpanPBasis k Ω w) (hD : ExistsUniqueDualDerivations k Ω w)
     (hT : IsThick w K) (C : ValuationChart w K) : 0 < C.infLogJacobianNorm := by
@@ -123,4 +123,4 @@ theorem expNegEpsBounds_of_chartCoordsSpanPBasis (p : ℕ) [Fact p.Prime] [CharP
     rw [hw, lt_div_iff₀ hθ0, e] at hlt'
     exact ⟨C', hCC', lt_of_mul_lt_mul_left hlt' (by positivity)⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

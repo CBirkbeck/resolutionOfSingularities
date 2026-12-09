@@ -36,7 +36,7 @@ theorem isInvertibleIdeal_of_localization_atPrime [IsNoetherianRing O] (I : Idea
     (hmem : ∀ f : O, (∀ t, algebraMap O (R t) f ∈ I.map (algebraMap O (R t))) → f ∈ I)
     (hinv : ∀ t, IsInvertibleIdeal (R t) (I.map (algebraMap O (R t)))) : IsInvertibleIdeal O I := by
   classical
-  letI : NormalizedGCDMonoid O := Classical.arbitrary _
+  let : NormalizedGCDMonoid O := Classical.arbitrary _
   obtain ⟨F, hF⟩ := (IsNoetherian.noetherian I : I.FG)
   have hIg : I ≤ Ideal.span {F.gcd id} := by
     rw [← hF]
@@ -110,7 +110,7 @@ theorem exists_specializes_of_mem_closure_image {Z X : Type*} [TopologicalSpace 
       b ∈ ((k : TopologicalSpace.Closeds B) : Set B) → z ⤳ (b : Z) := by
     rintro ⟨k, hk⟩
     have hirr : IsIrreducible (((↑) : B → Z) '' (k : Set B)) :=
-      (hS ⟨k, hk⟩).image _ continuous_subtype_val.continuousOn
+      (hS ⟨k, hk⟩).image _ continuous_subtypeVal.continuousOn
     obtain ⟨z, hz⟩ := QuasiSober.sober hirr.closure isClosed_closure
     have hzP : z ∈ P := by
       rw [hz.mem_open_set_iff hP]

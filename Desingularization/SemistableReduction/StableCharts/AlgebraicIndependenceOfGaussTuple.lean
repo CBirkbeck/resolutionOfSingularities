@@ -40,7 +40,7 @@ theorem coeff_eq_mul_of_evalAt_eq_mul {L : IntermediateField k Ω} (hBL : ∀ f 
     (hz : IsAlgebraic L z) {pg ph : MvPolynomial (Fin N) B} (h : evalAt B a pg = z * evalAt B a ph) (d : Fin N →₀ ℕ) :
     ((pg.coeff d : B) : Ω) = z * ((ph.coeff d : B) : Ω) := by
   let F : IntermediateField L Ω := IntermediateField.adjoin L {z}
-  haveI : Algebra.IsAlgebraic L F := IntermediateField.isAlgebraic_adjoin_simple hz.isIntegral
+  have : Algebra.IsAlgebraic L F := IntermediateField.isAlgebraic_adjoin_simple hz.isIntegral
   have hind : AlgebraicIndependent F a := (algebraicIndependent_of_isGaussTuple hG).extendScalars F
   let zF : F := ⟨z, IntermediateField.mem_adjoin_simple_self L z⟩
   let ιF : B →+* F :=

@@ -7,11 +7,13 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_dominates_of_mem_normalizedBlowup {W : PointSpace k K} {J : IdealSheaf k K} {R : Subalgebra k K} (h : R ∈ normalizedBlowup W J) :
     ∃ R₀ ∈ W, Dominates R R₀ := by
   obtain ⟨R₀, hR₀, -, -, -, -, -, -, hd⟩ := h
   exact ⟨R₀, hR₀, hd⟩
 
+omit [FaithfulSMul k K] in
 theorem toFun_pow_of_mem (w : LocalSeminorm k K) {y : K} (hy : y ∈ w.R) (n : ℕ) : w.v (y ^ n) = w.v y ^ n := by
   induction n with
   | zero => simp [w.one]

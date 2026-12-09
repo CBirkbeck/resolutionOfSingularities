@@ -10,24 +10,25 @@ variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K] {P : Type u
   {S : ExpansionData k P η M m} [CompleteSpace P] {A : Subfield P} (hA : S.IsSmallSubfield A)
 include hA
 
+omit [CompleteSpace P] hA in
 lemma single_apply_mem_baseField {d : ℕ} (i j : Fin d) : (Pi.single i (1 : P) : Fin d → P) j ∈ S.K' := by
   classical
   by_cases h : j = i
   · subst h; simp [S.K'.one_mem]
-  · simp [Pi.single_apply, h, S.K'.zero_mem]
+  · simp [h, S.K'.zero_mem]
 
 theorem linearIndependent_reduction_expansion {d : ℕ} (z : Fin d → S.BaseCombination) (hz1 : ∀ i, ‖(z i).value‖ ≤ 1)
     (hli : LinearIndependent (residueSubfield S.K') (fun i => residue (z i).value)) :
     LinearIndependent (Desingularization.NonarchimedeanAnalysis.NormResidueField P) (fun i => reduction (z i).expansion) := by
   classical
   have hor := isOrthonormal_of_linearIndependent_residue z hz1 hli
-  set ρ : Fin d → S.BaseCombination := fun i => BaseCombination.linearCombination (Pi.single i 1) (single_apply_mem_baseField hA i) z
+  set ρ : Fin d → S.BaseCombination := fun i => BaseCombination.linearCombination (Pi.single i 1) (single_apply_mem_baseField i) z
   have hy : ∀ i, (ρ i).value = (z i).value := fun i => by
     simp only [ρ, BaseCombination.linearCombination_value, Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
   have he : ∀ i, (ρ i).expansion = (z i).expansion := fun i => by
     simp only [ρ, BaseCombination.linearCombination_expansion, Pi.single_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
   set hh := (BaseCombination.linearCombination (fun _ => (0 : P)) (fun _ => S.K'.zero_mem) z).h
   have key : ∀ (q : Fin d → P) i, ‖q i‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ i, q i • (z i).expansion) := by
     intro q i
@@ -51,7 +52,7 @@ theorem linearIndependent_reduction_expansion {d : ℕ} (z : Fin d → S.BaseCom
     rw [← hg]
     exact Finset.sum_congr rfl fun j _ => by
       rw [reduction_smul (hq1 j) (z j).isRestricted_expansion ((z j).hasIntegralCoeffs_expansion hA (hz1 j)), hq, MvPolynomial.C_mul']
-  have hlt := supNorm_lt_one hA hfr ((reduction_eq_zero_iff hfr hfi).1 hred)
+  have hlt := supNorm_lt_one hfr ((reduction_eq_zero_iff hfr hfi).1 hred)
   have hqi : ‖q i‖ = 1 := (residue_ne_zero_iff (hq1 i)).1 (by rw [hq]; exact hgi)
   have := key q i
   rw [hqi] at this

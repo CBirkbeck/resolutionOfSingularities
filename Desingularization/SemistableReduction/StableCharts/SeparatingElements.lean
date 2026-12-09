@@ -12,8 +12,8 @@ theorem algHom_trace_eq_sum_extensions {F L M E : Type*} [Field F] [Field L] [Fi
     ∃ S : Finset (M →ₐ[F] E), (∀ ρ, ρ ∈ S ↔ ρ.comp (IsScalarTower.toAlgHom F L M) = σ) ∧
       σ (Algebra.trace L M x) = ∑ ρ ∈ S, ρ x := by
   classical
-  letI : Algebra L E := σ.toRingHom.toAlgebra
-  haveI : IsScalarTower F L E := IsScalarTower.of_algebraMap_eq fun c => (σ.commutes c).symm
+  let : Algebra L E := σ.toRingHom.toAlgebra
+  have : IsScalarTower F L E := IsScalarTower.of_algebraMap_eq fun c => (σ.commutes c).symm
   have h := trace_eq_sum_embeddings (K := L) (L := M) (E := E) (x := x)
   refine ⟨Finset.univ.image fun τ : M →ₐ[L] E => τ.restrictScalars F, fun ρ => ?_, ?_⟩
   · simp only [Finset.mem_image, Finset.mem_univ, true_and]
@@ -35,11 +35,11 @@ theorem exists_separating_element_of_le {K : IntermediateField k Ω} (C : Monomi
     (h1 : w ((Θ : Ω) - 1) < 1) (hρ : ∀ ρ : M →ₐ[K] Ω, ρ ≠ M.val → w (ρ Θ) < 1) :
     ∃ θ : L, IsIntegral C.R (θ : Ω) ∧ w ((θ : Ω) - 1) < 1 ∧ ∀ σ : L →ₐ[K] Ω, σ ≠ L.val → w (σ θ) < 1 := by
   classical
-  letI : Algebra L M := (inclusion hLM).toAlgebra
-  letI : Module L M := Algebra.toModule
-  haveI : IsScalarTower K L M := IsScalarTower.of_algebraMap_eq fun c => rfl
-  haveI : FiniteDimensional L M := FiniteDimensional.right K L M
-  haveI : Algebra.IsSeparable L M := Algebra.isSeparable_tower_top_of_isSeparable K L M
+  let : Algebra L M := (inclusion hLM).toAlgebra
+  let : Module L M := Algebra.toModule
+  have : IsScalarTower K L M := IsScalarTower.of_algebraMap_eq fun c => rfl
+  have : FiniteDimensional L M := FiniteDimensional.right K L M
+  have : Algebra.IsSeparable L M := Algebra.isSeparable_tower_top_of_isSeparable K L M
   have hmin : minpoly K (Θ : Ω) = minpoly K Θ := minpoly.algHom_eq M.val M.val.injective Θ
   have hconj : ∀ ρ : M →ₐ[K] Ω, IsIntegral C.R (ρ Θ) := fun ρ => by
     refine isIntegral_of_aeval_minpoly_eq_zero C hint ?_

@@ -12,13 +12,13 @@ def orderIdeal (n : ℕ) : Ideal (MvPowerSeries τ R) where
   carrier := {F | ∀ K : τ →₀ ℕ, K.degree < n → coeff K F = 0}
   add_mem' := by
     intro a b ha hb K hK
-    simp only [Set.mem_setOf_eq] at ha hb
+    simp only [Set.mem_ofPred_eq] at ha hb
     rw [map_add, ha K hK, hb K hK, add_zero]
   zero_mem' := by intro K _; simp
   smul_mem' := by
     intro c F hF K hK
     classical
-    simp only [Set.mem_setOf_eq] at hF
+    simp only [Set.mem_ofPred_eq] at hF
     rw [smul_eq_mul, coeff_mul]
     refine Finset.sum_eq_zero fun x hx => ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx

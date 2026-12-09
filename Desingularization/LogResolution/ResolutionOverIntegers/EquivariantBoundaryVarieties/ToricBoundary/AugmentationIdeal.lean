@@ -67,9 +67,9 @@ theorem sub_extraVarsInclusion_augmentationPoly_mem (hQ : IsSharp Q) (f : ToricP
           simp [augmentationPoly, extraVarsInclusion, augmentation_single]
         · intro q
           by_cases hq : q = 0
-          · subst hq; simp [augmentationPoly, extraVarsInclusion, augmentation_single, ← AddMonoidAlgebra.one_def]
+          · subst hq; simp [augmentationPoly, extraVarsInclusion, ← AddMonoidAlgebra.one_def]
           · simp only [RingHom.coe_comp, Function.comp_apply, augmentationPoly, extraVarsInclusion, eval₂Hom_C, AlgHom.toRingHom_eq_coe,
-              RingHom.coe_coe, augmentation_single, if_neg hq, map_zero]
+              RingHom.coe_coe, augmentation_single, ite_eq_right hq, map_zero]
             symm
             rw [Ideal.Quotient.eq_zero_iff_mem]
             exact Submodule.subset_span (Or.inl ⟨q, fun h => hq (Subtype.ext h), rfl⟩)

@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem wallIdealsPrincipal (hB : SubalgebraSpectrumProperties k) : WallIdealsPrincipal k := by
   intro A B i μ N M a b Ξ _ _ _ _ _ R' hR'
   obtain ⟨hnbl, f', g', hf, hg, hu⟩ := hR'

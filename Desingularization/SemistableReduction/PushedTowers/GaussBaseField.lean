@@ -16,6 +16,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 noncomputable abbrev gaussBaseField (Y : PushedValuation X) : IntermediateField k Ω :=
   adjoinTuple (adjoinTuple K a) (Fin.append ![Y.u] (Fin.append Y.s' Y.c)) ⊔ Y.Q.fieldRange
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple (L : IntermediateField k Ω) {m : ℕ} (b : Fin m → Ω) (i : Fin m) : b i ∈ adjoinTuple L b :=
   (le_sup_right : adjoin k (Set.range b) ≤ adjoinTuple L b) (subset_adjoin k _ ⟨i, rfl⟩)
 
@@ -44,6 +45,7 @@ theorem apply_eq_embedding_of_apply_inclusion (Y : PushedValuation X) {m : ℕ} 
     Subtype.ext (by rw [IntermediateField.coe_inclusion]; exact e.symm)
   rw [h, h1]
 
+omit [IsUltrametricDist Ω] in
 theorem apply_eq_tuple_of_coe_eq {m : ℕ} {L : IntermediateField k Ω} {b : Fin m → Ω} (ψ : adjoinTuple L b →ₐ[k] Ω)
     (h2 : ∀ i, ψ ⟨b i, mem_adjoinTuple _ b i⟩ = b i) :
     ∀ i (f' : adjoinTuple L b), (f' : Ω) = b i → ψ f' = b i := by

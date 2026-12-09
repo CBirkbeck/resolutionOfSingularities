@@ -50,6 +50,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j d : ℕ}
 variable {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {bas : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
 
+omit [IsUltrametricDist P] in
 lemma eq_zero_of_sum_subst_mul_eq_zero (hQ : Desingularization.NilpotentDerivations.OrderIdeals.IsQuotientBasis w bas) {c : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hc : ∀ i, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c i))
     (h : ∑ i, subst w (c i) * bas i = 0) : c = 0 := by
   funext i
@@ -71,6 +72,7 @@ lemma eq_of_sum_subst_mul_eq (hQ : Desingularization.NilpotentDerivations.OrderI
 noncomputable def substRingHom (w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hw : ∀ m, constantCoeff (w m) = 0) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   (MvPowerSeries.substAlgHom (Desingularization.NilpotentDerivations.OrderIdeals.hasSubst_of_constantCoeff_eq_zero hw)).toRingHom
 
+omit [IsUltrametricDist P] in
 lemma substRingHom_apply (hw : ∀ m, constantCoeff (w m) = 0) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : substRingHom w hw g = subst w g := by
   simp [substRingHom, MvPowerSeries.substAlgHom_apply]
 
@@ -84,6 +86,7 @@ lemma coeffIsBounded_mul {φ ψ : PowerSeries (Desingularization.NonarchimedeanA
     rw [PowerSeries.coeff_mul]
     exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun x _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (h1 _) (h2 _)
 
+omit [IsUltrametricDist P] in
 lemma coeffIsBounded_C {a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (ha : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs a) : CoeffIsBounded (PowerSeries.C a) :=
   fun n => by rw [PowerSeries.coeff_C]; split_ifs; exacts [ha, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_zero]
 
@@ -91,6 +94,7 @@ lemma coeffIsBounded_sum {ι : Type*} (s : Finset ι) (f : ι → PowerSeries (D
     CoeffIsBounded (∑ i ∈ s, f i) := fun n => by
   rw [map_sum]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun i hi => h i hi n
 
+omit [IsUltrametricDist P] in
 lemma quotient_mk_eq_zero_of_sum_map_mul_eq_zero (hQ : Desingularization.NilpotentDerivations.OrderIdeals.IsQuotientBasis w bas) (q : ℕ) (z : Fin d → PowerSeries (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (hz : ∀ r, CoeffIsBounded (z r))
     (h : ∑ r, Ideal.Quotient.mk (idealSpanXPow q) (PowerSeries.map (substRingHom w fun m => (hQ.hw m).2) (z r)) *
       Ideal.Quotient.mk (idealSpanXPow q) (PowerSeries.C (bas r)) = 0) :
@@ -127,11 +131,13 @@ noncomputable def taylorBasisCoordMatrix (w : Fin j → Desingularization.Nonarc
 
 variable {T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} {i : Fin j}
 
+omit [IsUltrametricDist P] in
 lemma coeffIsBounded_taylorBasisCoordMatrix (hQ : Desingularization.NilpotentDerivations.OrderIdeals.IsQuotientBasis w bas) (hTb : ∀ f, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∀ K, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (coeff K (T f))) (s t : Fin d) :
     CoeffIsBounded (taylorBasisCoordMatrix w bas T i s t) := fun n => by
   simp only [taylorBasisCoordMatrix, Matrix.of_apply, PowerSeries.coeff_mk]
   exact (Desingularization.NilpotentDerivations.OrderIdeals.isCoordinates_coordinates hQ (hTb _ (Desingularization.NilpotentDerivations.OrderIdeals.hasBoundedCoeffs_of_hasIntegralCoeffs (hQ.hbas t)) _)).1 s
 
+omit [IsUltrametricDist P] in
 lemma axisRestrictionRingHom_apply_basis (hQ : Desingularization.NilpotentDerivations.OrderIdeals.IsQuotientBasis w bas) (hTb : ∀ f, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∀ K, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (coeff K (T f))) (t : Fin d) :
     axisRestrictionRingHom i (T (bas t)) = ∑ s, PowerSeries.map (substRingHom w fun m => (hQ.hw m).2) (taylorBasisCoordMatrix w bas T i s t) *
       PowerSeries.C (bas s) := by
@@ -193,8 +199,8 @@ theorem isKilledByHasseDerivatives_subst_relNorm {p : ℕ} {w : Fin j → Desing
     intro n hn
     rw [coeff_axisRestrictionRingHom, PowerSeries.coeff_C]
     rcases Nat.eq_zero_or_pos n with rfl | hn0
-    · rw [if_pos rfl, Finsupp.single_zero, coeff_zero_eq_constantCoeff_apply, hT0]
-    · rw [if_neg hn0.ne', hk n hn0 hn]
+    · rw [ite_eq_left rfl, Finsupp.single_zero, coeff_zero_eq_constantCoeff_apply, hT0]
+    · rw [ite_eq_right hn0.ne', hk n hn0 hn]
   have hβ : ∀ t, π (axisRestrictionRingHom i (T (bas t))) = ∑ s, ω (B s t) * γ s := fun t => by
     rw [axisRestrictionRingHom_apply_basis hQ hTb t, map_sum]
     simp only [map_mul]
@@ -252,7 +258,7 @@ theorem isKilledByHasseDerivatives_subst_relNorm {p : ℕ} {w : Fin j → Desing
     exact hu.mul_right_cancel hdet
   rw [quotient_mk_idealSpanXPow_eq_iff] at hN
   intro n hn0 hnq
-  rw [← coeff_axisRestrictionRingHom, hcomp', PowerSeries.coeff_map, ← hN n hnq, PowerSeries.coeff_C, if_neg hn0.ne',
+  rw [← coeff_axisRestrictionRingHom, hcomp', PowerSeries.coeff_map, ← hN n hnq, PowerSeries.coeff_C, ite_eq_right hn0.ne',
     map_zero]
 
 end

@@ -32,9 +32,9 @@ theorem coeff_zero_mul {x y : RealHahnSeries κ} (hx : ‖x‖ ≤ 1) (hy : ‖y
   rw [← RealHahnSeries.coeff_C_zero (x.coeff 0 * y.coeff 0), map_mul]
   refine coeff_zero_eq_of_norm_sub_lt_one (norm_sub_lt_of_lt_of_lt (b := x * RealHahnSeries.C (y.coeff 0)) ?_ ?_)
   · rw [← mul_sub, norm_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_right hx (norm_nonneg _) (norm_sub_C_coeff_zero_lt_one hy)
+    exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans_lt (norm_sub_C_coeff_zero_lt_one hy)
   · rw [← sub_mul, norm_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (norm_sub_C_coeff_zero_lt_one hx) (RealHahnSeries.norm_C_le_one _)
+    exact (mul_le_of_le_one_right (norm_nonneg _) (RealHahnSeries.norm_C_le_one _)).trans_lt (norm_sub_C_coeff_zero_lt_one hx)
 
 theorem coeff_zero_one : (1 : RealHahnSeries κ).coeff 0 = 1 := by
   rw [← map_one RealHahnSeries.C, RealHahnSeries.coeff_C_zero]
@@ -45,7 +45,7 @@ def valuationRing : Subring (RealHahnSeries κ) where
   mul_mem' := fun {a b} ha hb => by
     change ‖a * b‖ ≤ 1
     rw [norm_mul]
-    exact mul_le_one₀ ha (norm_nonneg _) hb
+    exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans hb
   one_mem' := norm_one.le
   add_mem' := fun {a b} ha hb => (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
   zero_mem' := by simp
@@ -176,7 +176,7 @@ theorem exists_grTrivialAut_coeff_mem_closure_finite [IsAlgClosed κ] {n : ℕ} 
       obtain ⟨γ, h1, h2⟩ := exists_grTrivialAut_map_eq_of_coeff_not_mem_closure k h
       let b' : RealHahnSeries κ := RealHahnSeries.mk (fun δ => if δ ≤ γ then (ρ₀ (P a)).coeff δ else 0)
         ((ρ₀ (P a)).isWF_support_coeff.mono fun δ hδ e => hδ (by simp [e]))
-      obtain ⟨ρ, hρ, h3, h4⟩ := h2 b' fun δ hδ => if_pos hδ
+      obtain ⟨ρ, hρ, h3, h4⟩ := h2 b' fun δ hδ => ite_eq_left hδ
       have hsub : (algebraicMatroid k κ).closure S ⊆ (algebraicMatroid k κ).closure (insert ((ρ₀ (P a)).coeff γ) S) :=
         (algebraicMatroid k κ).closure_subset_closure (subset_insert _ _)
       refine ⟨ρ * ρ₀, mul_mem hρ hρ₀, insert ((ρ₀ (P a)).coeff γ) S, hS.insert _,

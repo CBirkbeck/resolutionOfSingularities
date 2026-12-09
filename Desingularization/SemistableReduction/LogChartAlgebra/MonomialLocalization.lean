@@ -60,8 +60,7 @@ theorem monomialLocalization_injective_of_le_of_le (e : Fin r → Kˣ) {Q : AddS
     ∀ t : monomialSubalgebra (k := k) e ⊤ y W ⊗[R] X, ∃ b ∈ Q, ∃ x : X, t = laurentMonomial (k := k) e y W (-b) ⊗ₜ[R] x := by
   let _ := (Subalgebra.inclusion hRL).toRingHom.toAlgebra
   intro t
-  induction t using TensorProduct.induction_on with
-  | zero => exact ⟨0, Q.zero_mem, 0, by rw [TensorProduct.tmul_zero]⟩
+  induction t using TensorProduct.inductionOn with
   | tmul l x =>
     obtain ⟨b, hb, hbl⟩ := exists_laurentMonomial_mul_mem_monomialSubalgebra e y W hQ l.2
     let p : R := ⟨Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.laurentMonomial e b * l, hPR hbl⟩

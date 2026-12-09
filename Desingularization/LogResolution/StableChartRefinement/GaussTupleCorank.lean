@@ -3,7 +3,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 section
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0} {K : IntermediateField k Ω}
 
@@ -14,14 +14,14 @@ theorem finSuccEquiv_rename_succ {R : Type u} [CommRing R] {n : ℕ} (p : MvPoly
   | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p j hp => simp only [map_mul, MvPolynomial.rename_X, hp, MvPolynomial.finSuccEquiv_X_succ]
 
-theorem isGaussTuple_tail {N : ℕ} {a : Fin (N + 1) → Ω} (hG : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple w K a) : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple w K (Fin.tail a) := by
+theorem isGaussTuple_tail {N : ℕ} {a : Fin (N + 1) → Ω} (hG : Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsGaussTuple w K a) : Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsGaussTuple w K (Fin.tail a) := by
   refine ⟨fun i => hG.1 i.succ, fun P d => ?_⟩
   have h := hG.2 (MvPolynomial.rename Fin.succ P) (d.cons 0)
   rw [← MvPolynomial.finSuccEquiv_coeff_coeff, finSuccEquiv_rename_succ, MvPolynomial.aeval_rename, Fin.prod_univ_succ] at h
   simp only [Finsupp.cons_zero, Finsupp.cons_succ, pow_zero, one_mul, coeff_C_zero] at h
   exact h
 
-theorem isGaussVariable_head_of_isGaussTuple {N : ℕ} {a : Fin (N + 1) → Ω} (hG : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple w K a) :
+theorem isGaussVariable_head_of_isGaussTuple {N : ℕ} {a : Fin (N + 1) → Ω} (hG : Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsGaussTuple w K a) :
     IsGaussVariable w (K ⊔ adjoin k (Set.range (Fin.tail a))) (a 0) := by
   classical
   refine ⟨hG.1 0, fun G hGK i => ?_⟩
@@ -57,7 +57,7 @@ theorem isGaussVariable_head_of_isGaussTuple {N : ℕ} {a : Fin (N + 1) → Ω} 
     rw [← MvPolynomial.finSuccEquiv_coeff_coeff]
     simp only [F, map_sum, map_mul, map_pow, finSuccEquiv_rename_succ, MvPolynomial.finSuccEquiv_X_zero,
       Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
-    rw [Finset.sum_eq_single i (fun j _ hji => if_neg (Ne.symm hji)) (fun h => absurd hiT h), if_pos rfl]
+    rw [Finset.sum_eq_single i (fun j _ hji => ite_eq_right (Ne.symm hji)) (fun h => absurd hiT h), ite_eq_left rfl]
   have hP : w (evt (Pt i)) * w (a 0) ^ i ≤ w (MvPolynomial.aeval a F) := by
     by_cases h0 : evt (Pt i) = 0
     · rw [h0, map_zero, zero_mul]; exact bot_le
@@ -66,7 +66,7 @@ theorem isGaussVariable_head_of_isGaussTuple {N : ℕ} {a : Fin (N + 1) → Ω} 
     rw [hFc, Fin.prod_univ_succ] at this
     refine le_of_eq_of_le ?_ this
     rw [show w (evt (Pt i)) = _ from hm]
-    simp [monomialTerm, valuation_laurentMonomial, Fin.tail, mul_comm, mul_left_comm, mul_assoc]
+    simp [monomialTerm, valuation_laurentMonomial, Fin.tail, mul_comm, mul_assoc]
   have hw0 : w (evt (∏ j ∈ T, Q j)) ≠ 0 := (map_ne_zero w).2 hQt
   refine le_of_mul_le_mul_right ?_ (pos_iff_ne_zero.2 hw0)
   rw [mul_right_comm, ← map_mul, hcoef i hiT, ← map_mul, mul_comm (G.eval _), ← hFev]; exact hP
@@ -75,7 +75,7 @@ end
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] [Desingularization.LogResolution.IsPerfectPrimeField k]
   {κ : Subfield Ω} {K : IntermediateField k Ω}
 
-theorem corank_adjoinTuple_eq_and_exists_chart {C : ValuationChart (normValuation Ω) K} (h : C.IsCenterOfFiniteType κ) : ∀ {N : ℕ} {a : Fin N → Ω}, Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K a →
+theorem corank_adjoinTuple_eq_and_exists_chart {C : ValuationChart (normValuation Ω) K} (h : C.IsCenterOfFiniteType κ) : ∀ {N : ℕ} {a : Fin N → Ω}, Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K a →
     corank κ (adjoinTuple K a) = corank κ K ∧ ∃ C' : ValuationChart (normValuation Ω) (adjoinTuple K a), C'.IsCenterOfFiniteType κ := by
   intro N
   induction N with

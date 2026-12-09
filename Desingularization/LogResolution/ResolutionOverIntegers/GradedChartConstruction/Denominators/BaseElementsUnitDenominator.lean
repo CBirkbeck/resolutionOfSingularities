@@ -84,10 +84,12 @@ noncomputable def comapMaximalIdeal (A : Subalgebra k K) (R : Subalgebra k K') (
     [IsLocalRing R] : Ideal A :=
   (IsLocalRing.maximalIdeal R).comap (codRestrictAlgebraMap A R h)
 
+omit [IsScalarTower k K K'] in
 theorem comapMaximalIdeal_isPrime (A : Subalgebra k K) (R : Subalgebra k K') (h : ∀ a ∈ A, algebraMap K K' a ∈ R)
     [IsLocalRing R] : (comapMaximalIdeal A R h).IsPrime := by
   unfold comapMaximalIdeal; infer_instance
 
+omit [IsScalarTower k K K'] in
 theorem not_mem_comapMaximalIdeal_iff {A : Subalgebra k K} {R : Subalgebra k K'} {h : ∀ a ∈ A, algebraMap K K' a ∈ R}
     [IsLocalRing R] {b : A} : b ∉ comapMaximalIdeal A R h ↔ IsUnitIn R (algebraMap K K' b) := by
   rw [comapMaximalIdeal, Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not]

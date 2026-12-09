@@ -60,7 +60,7 @@ theorem mem_of_sum_mem_of_le_sumHomogeneousComponents (G : TorusGrading k K j) {
         sub_self])
   intro l hl
   have := key l (Finset.mem_union_left _ hl)
-  simp only [hl, if_true, sub_eq_zero] at this
+  simp only [hl, ite_true, sub_eq_zero] at this
   rw [this]; exact (hd l).2
 
 theorem span_le_sumHomogeneousComponents (G : TorusGrading k K j) {A : Subalgebra k K} {S : Set K} (hA : G.IsHomogeneous A)

@@ -24,8 +24,8 @@ theorem exists_isAffineModel {w : Valuation Ω ℝ≥0} (hw : ∀ c : k, c ≠ 0
   let g' : Ω → Ω := fun z => if w z ≤ 1 then z else z⁻¹
   have hg' : ∀ z, w (g' z) ≤ 1 := by
     intro z; by_cases hz : w z ≤ 1
-    · simp only [g', if_pos hz]; exact hz
-    · simp only [g', if_neg hz, map_inv₀]; exact inv_le_one_of_one_le₀ (le_of_lt (not_le.mp hz))
+    · simp only [g', ite_eq_left hz]; exact hz
+    · simp only [g', ite_eq_right hz, map_inv₀]; exact inv_le_one_of_one_le₀ (le_of_lt (not_le.mp hz))
   refine ⟨Algebra.adjoin k ((t.image g' ∪ s : Finset Ω) : Set Ω),
     ⟨Subalgebra.fg_adjoin_finset _, valuation_le_one_of_mem_adjoin hw ?_, forall_mem_iff_exists_div_iff_adjoin_eq.2 ?_⟩,
     fun z hz => Algebra.subset_adjoin (by simp [hz])⟩
@@ -43,8 +43,8 @@ theorem exists_isAffineModel {w : Valuation Ω ℝ≥0} (hw : ∀ c : k, c ≠ 0
     · have hyK : y ∈ K := ht ▸ IntermediateField.subset_adjoin k _ hy
       show g' y ∈ K
       by_cases hy1 : w y ≤ 1
-      · simp only [g', if_pos hy1]; exact hyK
-      · simp only [g', if_neg hy1]; exact K.inv_mem hyK
+      · simp only [g', ite_eq_left hy1]; exact hyK
+      · simp only [g', ite_eq_right hy1]; exact K.inv_mem hyK
     · exact (hs z hz).1
   · rw [← ht, IntermediateField.adjoin_le_iff]
     intro y hy
@@ -52,7 +52,7 @@ theorem exists_isAffineModel {w : Valuation Ω ℝ≥0} (hw : ∀ c : k, c ≠ 0
       IntermediateField.subset_adjoin k _ (by simp only [Finset.coe_union, Finset.coe_image,
         Set.mem_union, Set.mem_image, Finset.mem_coe]; exact Or.inl ⟨y, hy, rfl⟩)
     by_cases hy1 : w y ≤ 1
-    · simp only [g', if_pos hy1] at hmem; exact hmem
-    · simp only [g', if_neg hy1] at hmem; simpa using inv_mem hmem
+    · simp only [g', ite_eq_left hy1] at hmem; exact hmem
+    · simp only [g', ite_eq_right hy1] at hmem; simpa using inv_mem hmem
 
 end Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion

@@ -14,6 +14,7 @@ variable {KY HK M : Type u} [Field KY] [Algebra Λ KY] [FaithfulSMul Λ KY] [Fie
 
 def compositeValuationRing : Subalgebra Λ KY := (xη.comap ρ).map yη.val
 
+omit [FaithfulSMul Λ KY] in
 theorem mem_compositeValuationRing {z : KY} : z ∈ compositeValuationRing ρ (xη := xη) ↔ ∃ hz : z ∈ yη, ρ ⟨z, hz⟩ ∈ xη := by
   constructor
   · rintro ⟨w, hw, rfl⟩
@@ -24,6 +25,7 @@ theorem mem_compositeValuationRing {z : KY} : z ∈ compositeValuationRing ρ (x
 variable (hρ : ∀ x : yη, ρ x = 0 ↔ ¬ IsUnitIn yη (x : KY)) (hxρ : ∀ x : xη, xρ x = 0 ↔ ¬ IsUnitIn xη (x : HK))
 include hρ hxρ
 
+omit [FaithfulSMul Λ KY] in
 theorem isUnitIn_compositeValuationRing_of_ne_zero {z : KY} (hz : z ∈ yη) (hzx : ρ ⟨z, hz⟩ ∈ xη) (hne : xρ ⟨_, hzx⟩ ≠ 0) :
     IsUnitIn (compositeValuationRing ρ (xη := xη)) z := by
   have hu : IsUnitIn xη (ρ ⟨z, hz⟩) := by
@@ -42,7 +44,7 @@ theorem isUnitIn_compositeValuationRing_of_ne_zero {z : KY} (hz : z ∈ yη) (hz
   rw [hinv]
   exact hu.2.2
 
-omit hρ in
+omit hρ [FaithfulSMul Λ KY] hxρ in
 theorem not_isUnitIn_compositeValuationRing_of_eq_zero {z : KY} (hz : z ∈ yη) (hzx : ρ ⟨z, hz⟩ ∈ xη) (h0 : xρ ⟨_, hzx⟩ = 0) :
     ¬ IsUnitIn (compositeValuationRing ρ (xη := xη)) z := by
   rintro ⟨-, hne, hinv⟩
@@ -57,6 +59,7 @@ theorem not_isUnitIn_compositeValuationRing_of_eq_zero {z : KY} (hz : z ∈ yη)
   rw [map_mul, map_one, h0, zero_mul] at this
   exact zero_ne_one this
 
+omit [FaithfulSMul Λ KY] in
 theorem isLocalSubalgebra_compositeValuationRing : IsLocalSubalgebra (compositeValuationRing ρ (xη := xη)) := by
   intro z hz
   obtain ⟨hz1, hzx⟩ := (mem_compositeValuationRing ρ).1 hz
@@ -90,7 +93,7 @@ theorem le_of_forall_mem_compositeValuationRing (hb : ChartAxioms Λ) {Y : Point
     · obtain ⟨h1, h2, -⟩ := hE x hx
       exact (mem_compositeValuationRing ρ).2 ⟨h1, h2⟩
     · obtain ⟨h1, h2, h3⟩ := hE x hx.1
-      exact ⟨(mem_compositeValuationRing ρ).2 ⟨h1, h2⟩, not_isUnitIn_compositeValuationRing_of_eq_zero ρ xρ hxρ h1 h2 (h3 hx.2)⟩
+      exact ⟨(mem_compositeValuationRing ρ).2 ⟨h1, h2⟩, not_isUnitIn_compositeValuationRing_of_eq_zero ρ xρ h1 h2 (h3 hx.2)⟩
   have heq : eη = R3 := VarietyProperties.eq_of_dominates_common hb hY he (hAY h3) hL hde hd3
   rw [heq]
   intro x hx

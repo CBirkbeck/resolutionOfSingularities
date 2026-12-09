@@ -82,17 +82,19 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       (hP'.1.symm.trans hQw.1) (fun x => (hP'.2 x).symm.trans (hQw.2 x)) R hR ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.isCenter_iff_isCenteredAt hP').2 hc) f hf]
     exact (hgX Q hQ R hR ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.isCenter_iff_isCenteredAt hQw).2 hc) f hf).symm
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.isGaussPoint_unique [IsLocalRing k] (H : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.GaussPointAssumptions k) {w g g' : LocalSeminorm k K'} (hw : w ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.boundaryTube X'.F X'.F.X)
     (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsGaussPoint V t N X' w g) (h' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsGaussPoint V t N X' w g') : g = g' := by
   obtain ⟨⟨-, -, R, hR, hc⟩, -⟩ := hw
   obtain ⟨A, hA, hRA, -⟩ := (isOpenSubspace_self X'.F.var).2 R hR
   exact eq_of_toFun_eq_on_mem_spec H.base h.1 h'.1 hA hRA fun f hf => (h.2 R hR hc f hf).trans (h'.2 R hR hc f hf).symm
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.gaussPoint_eq_of_isGaussPoint [IsLocalRing k] (H : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.GaussPointAssumptions k) {w g : LocalSeminorm k K'} (hw : w ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.boundaryTube X'.F X'.F.X) (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsGaussPoint V t N X' w g) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint V t N X' w = g := by
   have hex : ∃ g, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsGaussPoint V t N X' w g := ⟨g, h⟩
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPoint.isGaussPoint_unique H hw hex.choose_spec h
 end
 

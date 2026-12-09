@@ -54,7 +54,7 @@ theorem norm_pointThroughImage (Y : PushedValuation X) (Q' : adjoinTuple K ![Y.u
 
 theorem nnnorm_pointThroughImage (Y : PushedValuation X) (Q' : adjoinTuple K ![Y.u] →ₐ[k] Ω) (hQ' : ∀ f, ‖Q' f‖ = ‖Y.Q f‖)
     (z : (imageOnEmptyAdjoin Y).fieldRange) : ‖pointThroughImage Y Q' z‖₊ = ‖(z : Ω)‖₊ := by
-  rw [← NNReal.coe_inj, coe_nnnorm, coe_nnnorm]
+  rw [← NNReal.coe_inj, coe_nnNorm, coe_nnNorm]
   exact norm_pointThroughImage Y Q' hQ' z
 
 end

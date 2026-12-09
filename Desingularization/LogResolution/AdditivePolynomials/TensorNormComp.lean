@@ -51,7 +51,7 @@ lemma tensorNorm_comp_map_le (hA : HasAnalyticFrames S hj) {δ : Fin j → Desin
   have hsplit : ∀ l, f l - tupleOfFrameCoords γ A' l = ∑ k0, f k0 * map i (R k0 l) := by
     intro l
     simp only [tupleOfFrameCoords, hγ, hR, map_sub, map_sum, map_mul, apply_ite (map i), map_one, map_zero, mul_sub,
-      Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+      Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
       Finset.sum_mul, Finset.mul_sum, hA', hB', mul_assoc]
     rw [Finset.sum_comm]
   have step1 : liftCombination S' hj (fun l => Desingularization.NonarchimedeanAnalysis.Polydisc.comp D (f l)) h' = liftCombination S' hj (fun l => Desingularization.NonarchimedeanAnalysis.Polydisc.comp D (tupleOfFrameCoords γ A' l)) h' := by

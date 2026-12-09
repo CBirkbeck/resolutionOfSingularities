@@ -34,11 +34,11 @@ theorem exists_isPBasis_residueField_krullDim_add_eq (hK : KunzRegularity.{u} p)
     ∃ (_ : CharP q.ResidueField p) (c : ℕ) (b : Fin c → q.ResidueField), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsPBasis p b ∧
       ringKrullDim (Localization.AtPrime q) + (c : WithBot ℕ∞) = (n : WithBot ℕ∞) := by
   classical
-  haveI := C.noeth
-  haveI hQ : (q.map fch.ι).IsPrime := isPrime_map_toQuotient fch hxι q hxq
+  have := C.noeth
+  have hQ : (q.map fch.ι).IsPrime := isPrime_map_toQuotient fch hxι q hxq
   set IF : Ideal S := Ideal.span {StrictLogChart.definingEquation p C} with hIF
   set Q' : Ideal S := (q.map fch.ι).comap (Ideal.Quotient.mk IF) with hQ'
-  haveI hQ'p : Q'.IsPrime := Ideal.comap_isPrime _ _
+  have hQ'p : Q'.IsPrime := Ideal.comap_isPrime _ _
   have hpA : (p : A) ∈ q := (Ideal.span_singleton_le_iff_mem _).2 hxq (natCast_mem_span_singleton fch hxι)
   have hpQ' : (p : S) ∈ Q' := by
     show Ideal.Quotient.mk IF (p : S) ∈ q.map fch.ι
@@ -51,26 +51,26 @@ theorem exists_isPBasis_residueField_krullDim_add_eq (hK : KunzRegularity.{u} p)
     show Ideal.Quotient.mk IF (StrictLogChart.definingEquation p C) ∈ q.map fch.ι
     rw [Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _)]; exact zero_mem _
   let T := Localization.AtPrime Q'
-  haveI : IsNoetherianRing T := IsLocalization.isNoetherianRing Q'.primeCompl T inferInstance
+  have : IsNoetherianRing T := IsLocalization.isNoetherianRing Q'.primeCompl T inferInstance
   set Ip : Ideal S := Ideal.span {(p : S)} with hIp
-  haveI : (Q'.map (Ideal.Quotient.mk Ip)).IsPrime := Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective
+  have : (Q'.map (Ideal.Quotient.mk Ip)).IsPrime := Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective
     (by rw [Ideal.mk_ker]; exact (Ideal.span_singleton_le_iff_mem _).2 hpQ')
-  haveI hLp : IsLocalization.AtPrime (T ⧸ Ip.map (algebraMap S T)) (Q'.map (Ideal.Quotient.mk Ip)) :=
+  have hLp : IsLocalization.AtPrime (T ⧸ Ip.map (algebraMap S T)) (Q'.map (Ideal.Quotient.mk Ip)) :=
     isLocalization_atPrime_quotient Q' (p : S) hpQ'
-  haveI : IsLocalRing (T ⧸ Ip.map (algebraMap S T)) :=
+  have : IsLocalRing (T ⧸ Ip.map (algebraMap S T)) :=
     IsLocalization.AtPrime.isLocalRing _ (Q'.map (Ideal.Quotient.mk Ip))
   have hp0 : ((p : ℕ) : T ⧸ Ip.map (algebraMap S T)) = 0 := by
     rw [← map_natCast (Ideal.Quotient.mk (Ip.map (algebraMap S T))), ← map_natCast (algebraMap S T),
       Ideal.Quotient.eq_zero_iff_mem]
     exact Ideal.mem_map_of_mem _ (Ideal.mem_span_singleton_self _)
-  haveI : CharP (T ⧸ Ip.map (algebraMap S T)) p := (CharP.charP_iff_prime_eq_zero hp.out).2 hp0
-  haveI : CharP (ResidueField (T ⧸ Ip.map (algebraMap S T))) p := (CharP.charP_iff_prime_eq_zero hp.out).2
+  have : CharP (T ⧸ Ip.map (algebraMap S T)) p := (CharP.charP_iff_prime_eq_zero hp.out).2 hp0
+  have : CharP (ResidueField (T ⧸ Ip.map (algebraMap S T))) p := (CharP.charP_iff_prime_eq_zero hp.out).2
     (by rw [← map_natCast (residue _), hp0, map_zero])
   have ht : IsPBasisOfRing p (fun i => algebraMap (S ⧸ Ip) (T ⧸ Ip.map (algebraMap S T))
       (Ideal.Quotient.mk Ip (C.coord i))) :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.PBasisLocalization.isPBasisOfRing_localization (p := p) (Q'.map (Ideal.Quotient.mk Ip)).primeCompl C.fpair.2.2
   obtain ⟨hdomTp, c, b, hb, hdim⟩ := exists_residueField_isPBasis_krullDim_add_eq hK (T ⧸ Ip.map (algebraMap S T)) _ ht
-  haveI := hdomTp
+  have := hdomTp
   let pT : T := algebraMap S T (p : S)
   have hIpT : Ip.map (algebraMap S T) = Ideal.span {pT} := by rw [hIp, Ideal.map_span, Set.image_singleton]
   have hpreg : IsSMulRegular T pT := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusIdealRefinement.isSMulRegular_algebraMap_of_flat C.fpair.1
@@ -100,8 +100,8 @@ theorem exists_isPBasis_residueField_krullDim_add_eq (hK : KunzRegularity.{u} p)
     rw [hIF, Ideal.map_span, Set.image_singleton]
   have hQQ : Q'.map (Ideal.Quotient.mk IF) = q.map fch.ι :=
     Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective _
-  haveI : (Q'.map (Ideal.Quotient.mk IF)).IsPrime := by rw [hQQ]; exact hQ
-  haveI hLF : IsLocalization.AtPrime (T ⧸ IF.map (algebraMap S T)) (Q'.map (Ideal.Quotient.mk IF)) :=
+  have : (Q'.map (Ideal.Quotient.mk IF)).IsPrime := by rw [hQQ]; exact hQ
+  have hLF : IsLocalization.AtPrime (T ⧸ IF.map (algebraMap S T)) (Q'.map (Ideal.Quotient.mk IF)) :=
     isLocalization_atPrime_quotient Q' (StrictLogChart.definingEquation p C) hFQ'
   have dTF : ringKrullDim (T ⧸ IF.map (algebraMap S T)) = (q.height : WithBot ℕ∞) := by
     rw [IsLocalization.AtPrime.ringKrullDim_eq_height (Q'.map (Ideal.Quotient.mk IF)) (T ⧸ IF.map (algebraMap S T))]
@@ -116,8 +116,8 @@ theorem exists_isPBasis_residueField_krullDim_add_eq (hK : KunzRegularity.{u} p)
   let e2 : ResidueField (T ⧸ Ip.map (algebraMap S T)) ≃+* Q'.ResidueField := (residueFieldQuotientEquiv T _).symm
   let e1 : A ⧸ q ≃+* S ⧸ Q' := (quotEquivQuotMap fch hxι q hxq).trans (quotComapEquivQuotMap fch q).symm
   let eK : q.ResidueField ≃+* Q'.ResidueField := IsFractionRing.ringEquivOfRingEquiv e1
-  haveI : CharP Q'.ResidueField p := charP_of_ringEquiv e2
-  haveI : CharP q.ResidueField p := charP_of_ringEquiv eK.symm
+  have : CharP Q'.ResidueField p := charP_of_ringEquiv e2
+  have : CharP q.ResidueField p := charP_of_ringEquiv eK.symm
   refine ⟨inferInstance, c, fun i => eK.symm (e2 (b i)), isPBasis_map_ringEquiv eK.symm (isPBasis_map_ringEquiv e2 hb), ?_⟩
   rw [← hdimeq]; exact hdim
 

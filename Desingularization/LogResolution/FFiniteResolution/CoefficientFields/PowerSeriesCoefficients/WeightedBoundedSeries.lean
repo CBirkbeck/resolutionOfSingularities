@@ -73,9 +73,9 @@ theorem exists_isWeightedStrictlyBounded_of_valuation_lt (R : Subring Ω) (U : �
   let J : ℝ≥0 → Ideal R := fun a =>
     { carrier := {g | IsWeightedBounded w (w U) a (φ g)}
       zero_mem' := fun n => by simp
-      add_mem' := fun hx hy => by simpa only [Set.mem_setOf_eq, map_add] using IsWeightedBounded.add hx hy
+      add_mem' := fun hx hy => by simpa only [Set.mem_ofPred_eq, map_add] using IsWeightedBounded.add hx hy
       smul_mem' := fun x y hy => by
-        simpa only [Set.mem_setOf_eq, smul_eq_mul, map_mul, one_mul] using IsWeightedBounded.mul hr (isWeightedBounded_one_of_isCoeffBounded hr1 (hb x)) hy }
+        simpa only [Set.mem_ofPred_eq, smul_eq_mul, map_mul, one_mul] using IsWeightedBounded.mul hr (isWeightedBounded_one_of_isCoeffBounded hr1 (hb x)) hy }
   have hge : ∀ (g : R) n, w (coeff (n + 1) (φ g)) * w U ^ (n + 1) ≤ w U := fun g n => by
     rw [pow_succ, ← mul_assoc]
     exact mul_le_of_le_one_left zero_le (mul_le_one' (hb g _) (pow_le_one' hr1.le n))

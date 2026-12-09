@@ -9,6 +9,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_subset_radicalIn_of_forall_prime {S : Subalgebra k K} {G : Set K} (hG : G ⊆ S) {x : K} (hxS : x ∈ S)
     (h : ∀ P : Ideal S, P.IsPrime → (⟨x, hxS⟩ : S) ∈ P → ∀ f (hf : f ∈ G), (⟨f, hG hf⟩ : S) ∈ P) :
     spanIn S G ⊆ radicalIn S {x} := by

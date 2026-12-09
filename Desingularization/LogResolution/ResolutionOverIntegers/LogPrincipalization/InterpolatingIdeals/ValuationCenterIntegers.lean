@@ -34,7 +34,7 @@ theorem mem_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrim
 theorem isUnitIn_localizationAt {A : Subalgebra k K} {p : Ideal A} {b : A} (hb : b ∉ p) : IsUnitIn (localizationAt A p) (b : K) :=
   ⟨le_localizationAt _ p b.2, coe_ne_zero_of_not_mem hb, Algebra.subset_adjoin (Or.inr ⟨b, hb, rfl⟩)⟩
 
-theorem toFun_zero_of_isCenteredAt {w : LocalSeminorm k K} {S} (h : w.IsCentredAt S) : w.v 0 = 0 :=
+theorem toFun_zero_of_isCenteredAt {w : LocalSeminorm k K} {S} (_ : w.IsCentredAt S) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl
 
 theorem toFun_le_of_mem_span {w : LocalSeminorm k K} {S} (h : w.IsCentredAt S) {A : Set K} (hA : A ⊆ S) {t : ℝ} (ht : 0 ≤ t)

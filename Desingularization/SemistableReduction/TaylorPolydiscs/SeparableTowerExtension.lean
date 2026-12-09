@@ -11,15 +11,15 @@ theorem isClosed_of_finiteDimensional {H : Type u} [NormedField H] [IsUltrametri
     (F : IntermediateField K H) [FiniteDimensional K F] : IsClosed (F : Set H) := by
   have : CompleteSpace K := hK.completeSpace_coe
   obtain ⟨c, hcK, hc0, hc1⟩ := hK1
-  letI : NontriviallyNormedField K :=
+  let : NontriviallyNormedField K :=
     { (inferInstance : NormedField K) with
       non_trivial := ⟨(⟨c, hcK⟩ : K)⁻¹, by
         rw [norm_inv]; exact (one_lt_inv₀ hc0).2 hc1⟩ }
-  letI : NormedSpace K H :=
+  let : NormedSpace K H :=
     { (inferInstance : Module K H) with
       norm_smul_le := fun a x => by rw [Algebra.smul_def, norm_mul]; rfl }
   have : FiniteDimensional K (Subalgebra.toSubmodule F.toSubalgebra) := ‹FiniteDimensional K F›
-  exact Submodule.closed_of_finiteDimensional (Subalgebra.toSubmodule F.toSubalgebra)
+  exact Submodule.isClosed_of_finiteDimensional (Subalgebra.toSubmodule F.toSubalgebra)
 
 open IntermediateField Desingularization.SemistableReduction.UniversalPolydiscs.ArtinSchreierFibers in
 theorem exists_separable_extension_of_tower_eval_mem_separable {j p : ℕ} [Fact p.Prime] {E H : Type u} [NormedField E] [IsUltrametricDist E]
@@ -70,7 +70,7 @@ theorem exists_separable_extension_of_tower_eval_mem_separable {j p : ℕ} [Fact
     rcases eq_or_ne m a with rfl | hm
     · exact le_sup_right (a := L) (mem_adjoin_simple_self K (y m))
     · have := hxL m
-      simp only [artinSchreierMap, if_neg hm] at this
+      simp only [artinSchreierMap, ite_eq_right hm] at this
       exact le_sup_left (b := K⟮y a⟯) this
 
 theorem exists_separable_extension_of_tower_eval_mem {j p : ℕ} [Fact p.Prime] {E H : Type u} [NormedField E] [IsUltrametricDist E]

@@ -14,14 +14,17 @@ theorem genericPoint_mem {U : S.Opens} {x : S} (hx : x ∈ U) : genericPoint S �
 noncomputable def sectionsToField (U : S.Opens) (h : genericPoint S ∈ U) : Γ(S, U) →+* K :=
   M.φ.comp (S.presheaf.germ U (genericPoint S) h).hom
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_germ (U : S.Opens) (x : S) (hx : x ∈ U) (a : Γ(S, U)) :
     stalkToField M x ((S.presheaf.germ U x hx).hom a) = sectionsToField M U (genericPoint_mem hx) a := by
   simp only [stalkToField, sectionsToField, RingHom.comp_apply]
   exact congrArg M.φ (stalkToFunctionField_germ x U hx a)
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_injective (U : S.Opens) (h : genericPoint S ∈ U) : Function.Injective (sectionsToField M U h) :=
   M.bij.1.comp (germ_injective_of_isIntegral S _ h)
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_range_sectionsToField (U : S.Opens) (h : genericPoint S ∈ U) (c : k) : algebraMap k K c ∈ (sectionsToField M U h).range := by
   rw [← M.kcomp c]
   refine ⟨(S.presheaf.map (homOfLE le_top : U ⟶ ⊤).op).hom
@@ -32,11 +35,14 @@ theorem algebraMap_mem_range_sectionsToField (U : S.Opens) (h : genericPoint S �
 noncomputable def chartOfOpen (U : S.Opens) (h : genericPoint S ∈ U) : Subalgebra k K :=
   { (sectionsToField M U h).range with algebraMap_mem' := algebraMap_mem_range_sectionsToField M U h }
 
+omit [FaithfulSMul k K] in
 theorem mem_chartOfOpen_iff {U : S.Opens} {h : genericPoint S ∈ U} {z : K} : z ∈ chartOfOpen M U h ↔ ∃ a, sectionsToField M U h a = z := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem mem_point_iff {x : S} {z : K} : z ∈ M.point x ↔ ∃ t, stalkToField M x t = z := by
   rw [point_eq_stalkImage]; exact Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_point_stalkToField_iff (x : S) (t : S.presheaf.stalk x) :
     IsUnitIn (M.point x) (stalkToField M x t) ↔ IsUnit t := by
   have h1 := NormalAffineChart.isUnitIn_coe_iff (R := M.point x) (stalkEquivImage M x t)
@@ -48,11 +54,13 @@ theorem isUnitIn_point_stalkToField_iff (x : S) (t : S.presheaf.stalk x) :
 instance instIsLocalRingPoint (x : S) : IsLocalRing (M.point x) :=
   (stalkEquivImage M x).isLocalRing
 
+omit [FaithfulSMul k K] in
 theorem chartOfOpen_le_point (U : S.Opens) (x : S) (hx : x ∈ U) : chartOfOpen M U (genericPoint_mem hx) ≤ M.point x := by
   intro z hz
   obtain ⟨a, rfl⟩ := (mem_chartOfOpen_iff M).1 hz
   exact (mem_point_iff M).2 ⟨_, stalkToField_germ M U x hx a⟩
 
+omit [FaithfulSMul k K] in
 theorem point_mem_spec_and_isUnitIn_iff (U : S.Opens) (x : S) (hx : x ∈ U) (P : Ideal Γ(S, U)) [P.IsPrime]
     (hL : @IsLocalization.AtPrime _ _ (S.presheaf.stalk x) _
       (S.presheaf.algebra_section_stalk (U := U) ⟨x, hx⟩) P _) :
@@ -73,6 +81,7 @@ theorem point_mem_spec_and_isUnitIn_iff (U : S.Opens) (x : S) (hx : x ∈ U) (P 
   congr 1
   exact IsLocalization.mk'_spec _ a s
 
+omit [FaithfulSMul k K] in
 theorem point_mem_spec_chartOfOpen {U : S.Opens} (hU : IsAffineOpen U) (x : S) (hx : x ∈ U) :
     M.point x ∈ spec (chartOfOpen M U (genericPoint_mem hx)) :=
   (point_mem_spec_and_isUnitIn_iff M U x hx (hU.primeIdealOf ⟨x, hx⟩).asIdeal (hU.isLocalization_stalk ⟨x, hx⟩)).1
@@ -80,6 +89,7 @@ theorem point_mem_spec_chartOfOpen {U : S.Opens} (hU : IsAffineOpen U) (x : S) (
 noncomputable def sectionsToChart (U : S.Opens) (h : genericPoint S ∈ U) : Γ(S, U) →+* chartOfOpen M U h :=
   (sectionsToField M U h).codRestrict (chartOfOpen M U h) (fun a => (mem_chartOfOpen_iff M).2 ⟨a, rfl⟩)
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_eq_point_of_mem_spec {U : S.Opens} (hU : IsAffineOpen U) (h : genericPoint S ∈ U)
     (R : Subalgebra k K) (hR : R ∈ spec (chartOfOpen M U h)) : ∃ x, x ∈ U ∧ R = M.point x := by
   obtain ⟨p, hp, rfl⟩ := hR
@@ -103,6 +113,7 @@ theorem exists_mem_eq_point_of_mem_spec {U : S.Opens} (hU : IsAffineOpen U) (h :
   rw [this, not_not]
   exact Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem isFractionField_chartOfOpen {U : S.Opens} (hU : IsAffineOpen U) (h : genericPoint S ∈ U) : IsFractionField (chartOfOpen M U h) := by
   have : Nonempty U := ⟨⟨_, h⟩⟩
   have := functionField_isFractionRing_of_isAffineOpen S U hU

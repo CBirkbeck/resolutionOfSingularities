@@ -22,10 +22,12 @@ lemma aux_sub_le {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x - y�
   rw [sub_eq_add_neg]
   exact aux_add_le hx (by rwa [norm_neg])
 
+omit [IsUltrametricDist F] in
 lemma aux_mul_le {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 := by
   rw [norm_mul]
   nlinarith [norm_nonneg x, norm_nonneg y]
 
+omit [IsUltrametricDist F] in
 lemma aux_pow_le {x : F} (hx : ‖x‖ ≤ 1) (n : ℕ) : ‖x ^ n‖ ≤ 1 := by
   induction n with
   | zero => simp
@@ -37,6 +39,7 @@ lemma aux_sum_le {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈ s, �
     ‖∑ i ∈ s, f i‖ ≤ 1 :=
   Finset.sum_induction f (fun z => ‖z‖ ≤ 1) (fun _ _ ha hb => aux_add_le ha hb) (by simp) h
 
+omit [IsUltrametricDist F] in
 lemma aux_prod_le {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ s, f i‖ ≤ 1 :=
   Finset.prod_induction f (fun z => ‖z‖ ≤ 1) (fun _ _ ha hb => aux_mul_le ha hb) (by simp) h
@@ -54,7 +57,7 @@ lemma aux_eval₂_le {R : Type*} [CommSemiring R] {σ : Type*} (f : R →+* F) (
 lemma mem_valuationSubring_iff {x : F} : x ∈ (NormedField.valuation (K := F)).valuationSubring ↔ ‖x‖ ≤ 1 := by
   rw [Valuation.mem_valuationSubring_iff]
   show ‖x‖₊ ≤ 1 ↔ _
-  rw [← NNReal.coe_le_coe, coe_nnnorm, NNReal.coe_one]
+  rw [← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]
 
 lemma isUnit_iff_norm_eq_one (a : (NormedField.valuation (K := F)).valuationSubring) :
     IsUnit a ↔ ‖(a : F)‖ = 1 := by
@@ -92,7 +95,7 @@ noncomputable def residue (x : F) : Desingularization.NonarchimedeanAnalysis.Nor
   if h : ‖x‖ ≤ 1 then IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff.2 h⟩ else 0
 
 lemma residue_eq_residue_mk {x : F} (h : ‖x‖ ≤ 1) : residue x = IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff.2 h⟩ := by
-  rw [ReductionLiftModIdeal.residue, dif_pos h]
+  rw [ReductionLiftModIdeal.residue, dite_eq_left h]
 
 lemma residue_coe (a : (NormedField.valuation (K := F)).valuationSubring) :
     residue (a : F) = IsLocalRing.residue _ a := by
@@ -138,6 +141,7 @@ lemma norm_sum_le_one {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈
     ‖∑ i ∈ s, f i‖ ≤ 1 :=
   aux_sum_le s f h
 
+omit [IsUltrametricDist F] in
 lemma norm_prod_le_one {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ s, f i‖ ≤ 1 :=
   aux_prod_le s f h
@@ -209,18 +213,22 @@ lemma norm_add_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x
 lemma norm_sub_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x - y‖ ≤ 1 :=
   aux_sub_le hx hy
 
+omit [IsUltrametricDist F] in
 lemma norm_mul_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 :=
   aux_mul_le hx hy
 
+omit [IsUltrametricDist F] in
 lemma norm_pow_le_one {x : F} (hx : ‖x‖ ≤ 1) (n : ℕ) : ‖x ^ n‖ ≤ 1 :=
   aux_pow_le hx n
 
+omit [IsUltrametricDist F] in
 lemma norm_mul_lt_one_of_lt_of_le {x y : F} (hx : ‖x‖ < 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ < 1 := by
   rw [norm_mul]
   calc ‖x‖ * ‖y‖ ≤ ‖x‖ * 1 := mul_le_mul_of_nonneg_left hy (norm_nonneg x)
     _ = ‖x‖ := mul_one _
     _ < 1 := hx
 
+omit [IsUltrametricDist F] in
 lemma norm_mul_lt_one_of_le_of_lt {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ < 1) : ‖x * y‖ < 1 := by
   rw [norm_mul]
   calc ‖x‖ * ‖y‖ ≤ 1 * ‖y‖ := mul_le_mul_of_nonneg_right hx (norm_nonneg y)

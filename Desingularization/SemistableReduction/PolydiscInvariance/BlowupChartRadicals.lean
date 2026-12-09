@@ -94,7 +94,7 @@ theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {x g : K} : x ∈ Desingul
 theorem mem_radical_singleton_iff {R : Subalgebra k K} {f g : K} :
     f ∈ Desingularization.LogRegularModels.radical R {g} ↔ f ∈ R ∧ ∃ (n : ℕ) (r : K), r ∈ R ∧ f ^ n = r * g := by
   unfold Desingularization.LogRegularModels.radical
-  simp only [Set.mem_setOf_eq, mem_spanIn_singleton_iff]
+  simp only [Set.mem_ofPred_eq, mem_spanIn_singleton_iff]
 
 theorem mem_radical_singleton_trans {R : Subalgebra k K} {p q m : K} (h1 : p ∈ Desingularization.LogRegularModels.radical R {q}) (h2 : q ∈ Desingularization.LogRegularModels.radical R {m}) :
     p ∈ Desingularization.LogRegularModels.radical R {m} := by
@@ -123,7 +123,7 @@ theorem radical_spanIn (R : Subalgebra k K) (S : Set K) : Desingularization.LogR
 theorem mem_monomials_principalIdeal_iff {R : Subalgebra k K} {p m : K} (hp : p ∈ R) :
     m ∈ Desingularization.LogRegularModels.monomials (principalIdeal p) R ↔ m ∈ R ∧ m ≠ 0 ∧ p ∈ Desingularization.LogRegularModels.radical R {m} := by
   unfold Desingularization.LogRegularModels.monomials principalIdeal
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   rw [spanIn_singleton_subset_radical_iff hp]
 
 theorem mem_monomials_principalIdeal_congr {R : Subalgebra k K} {p q m : K} (hp : p ∈ R) (hq : q ∈ R) (hpq : p ∈ Desingularization.LogRegularModels.radical R {q})

@@ -91,8 +91,8 @@ theorem eq_bot_of_le_maximalIdeal_sq {R : Type*} [CommRing R] [IsRegularLocalRin
     [IsRegularLocalRing (R ⧸ I)] (hI : I ≤ maximalIdeal R ^ 2) : I = ⊥ := by
   obtain ⟨k, y, hk, hy, hle⟩ := exists_lift_minimal_generators_maximalIdeal I
   have hm : maximalIdeal R ≤ Ideal.span (Set.range y) := by
-    apply Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-      (IsLocalRing.jacobson_eq_maximalIdeal _ bot_ne_top).ge
+    apply Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+      (((IsLocalRing.jacobson_eq_maximalIdeal _ bot_ne_top).ge).trans_eq Ideal.jacobson_bot)
     refine hle.trans (sup_le_sup_left (hI.trans (le_of_eq ?_)) _)
     rw [pow_two, smul_eq_mul]
   have hmeq : maximalIdeal R = Ideal.span (Set.range y) :=

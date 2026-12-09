@@ -15,6 +15,7 @@ variable {T : SettingWithHull p η n n' j m}
 variable (hR : RestrictTaylorProperties T)
 include hR
 
+omit hR in
 lemma memTateAlgebra_eval_of_coeff_norm_le_one [CompleteSpace P] (C' : MvPolynomial (Fin m) P) (hC : ∀ I, C'.coeff I ∈ T.K' ∧ ‖C'.coeff I‖ ≤ 1)
     (w : Fin m → P) : MemTateAlgebra T.K' w 1 (MvPolynomial.eval w C') := by
   refine ⟨C', Desingularization.LogResolution.FiberSystems.TranslationComposition.isRestricted_coe C', fun I => ?_, ?_⟩
@@ -50,7 +51,7 @@ lemma exists_memTateAlgebra_norm_sub_sum_lt_one [CompleteSpace P] (wb : Fin m �
   have hcK1 : ∀ i, ‖(cK i : P)‖ ≤ 1 := fun i => by
     rw [hcK, coe_evalAmbient]; exact norm_eval_le_of_norm_coeff_le hw1 _ zero_le_one fun I => (hC' i I).2
   refine ⟨fun i => (cK i : P), fun i => ?_, ?_⟩
-  · have := memTateAlgebra_eval_of_coeff_norm_le_one hR (C' i) (hC' i) (fun i => (wK i : P))
+  · have := memTateAlgebra_eval_of_coeff_norm_le_one (C' i) (hC' i) (fun i => (wK i : P))
     rw [← coe_evalAmbient (C' i) (fun I => (hC' i I).1) wK] at this
     exact this
   set d : T.KK := yK - ∑ i, cK i * yb i with hd
@@ -61,7 +62,7 @@ lemma exists_memTateAlgebra_norm_sub_sum_lt_one [CompleteSpace P] (wb : Fin m �
     exact (adjoinRangeClosureSubring T.toUltrametricSetting).sub_mem hy (Subring.sum_mem _ fun i _ => (adjoinRangeClosureSubring T.toUltrametricSetting).mul_mem
       (evalAmbient_mem_adjoinRangeClosure _ _ _ hwA) (hbA i))
   have hterm1 : ∀ i, ‖(cK i : P) * (yb i : P)‖ ≤ 1 := fun i => by
-    rw [norm_mul]; exact mul_le_one₀ (hcK1 i) (norm_nonneg _) (hb1 i)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hcK1 i)).trans (hb1 i)
   have hd1 : ‖(d : P)‖ ≤ 1 := by
     rw [hdc, sub_eq_add_neg]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hy1 ?_)

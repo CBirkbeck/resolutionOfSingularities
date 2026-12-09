@@ -15,10 +15,12 @@ def laurentMonomialsOfDegree (K : Type u) [Field K] [Algebra K K'] (T : K') (S :
 def spanLaurentMonomialsOfDegree (K : Type u) [Field K] [Algebra K K'] (T : K') (S : Set K') (R' B₀ : Subalgebra k K') (n : ℤ) : Submodule B₀ K' :=
   Submodule.span B₀ (laurentMonomialsOfDegree K T S R' n)
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem mul_mem_laurentMonomialsOfDegree_add (hT0 : T ≠ 0) {n m : ℤ} {x y : K'} (hx : x ∈ laurentMonomialsOfDegree K T S R' n) (hy : y ∈ laurentMonomialsOfDegree K T S R' m) :
     x * y ∈ laurentMonomialsOfDegree K T S R' (n + m) :=
   ⟨mul_mem_laurentMonomials hx.1 hy.1, mul_mem hx.2.1 hy.2.1, mul_mem_degreePiece_add hT0 hx.2.2 hy.2.2⟩
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem mul_mem_spanLaurentMonomialsOfDegree_add (hT0 : T ≠ 0) {n m : ℤ} {x y : K'} (hx : x ∈ spanLaurentMonomialsOfDegree K T S R' B₀ n) (hy : y ∈ spanLaurentMonomialsOfDegree K T S R' B₀ m) :
     x * y ∈ spanLaurentMonomialsOfDegree K T S R' B₀ (n + m) := by
   induction hx using Submodule.span_induction with
@@ -32,6 +34,7 @@ theorem mul_mem_spanLaurentMonomialsOfDegree_add (hT0 : T ≠ 0) {n m : ℤ} {x 
   | add a b _ _ ha hb => rw [add_mul]; exact Submodule.add_mem _ ha hb
   | smul c a _ ha => rw [smul_mul_assoc]; exact Submodule.smul_mem _ c ha
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem mul_mem_iSup_spanLaurentMonomialsOfDegree (hT0 : T ≠ 0) {x y : K'} (hx : x ∈ ⨆ n, spanLaurentMonomialsOfDegree K T S R' B₀ n) (hy : y ∈ ⨆ n, spanLaurentMonomialsOfDegree K T S R' B₀ n) :
     x * y ∈ ⨆ n, spanLaurentMonomialsOfDegree K T S R' B₀ n := by
   induction hx using Submodule.iSup_induction' with
@@ -43,6 +46,7 @@ theorem mul_mem_iSup_spanLaurentMonomialsOfDegree (hT0 : T ≠ 0) {x y : K'} (hx
   | zero => rw [zero_mul]; exact Submodule.zero_mem _
   | add a b _ _ ha hb => rw [add_mul]; exact Submodule.add_mem _ ha hb
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem mem_iSup_spanLaurentMonomialsOfDegree_of_mem_adjoin (hT0 : T ≠ 0) (hS : ∀ χ ∈ laurentMonomials S, ∃ a, χ ∈ degreePiece (K := K) T a) {x : K'}
     (hx : x ∈ adjoinLaurentMonomials B₀ S R') : x ∈ ⨆ n, spanLaurentMonomialsOfDegree K T S R' B₀ n := by
   have h1 : (1 : K') ∈ laurentMonomialsOfDegree K T S R' 0 := ⟨one_mem_laurentMonomials, one_mem _, one_mem_degreePiece_zero T⟩
@@ -61,6 +65,7 @@ theorem mem_iSup_spanLaurentMonomialsOfDegree_of_mem_adjoin (hT0 : T ≠ 0) (hS 
   | add a b _ _ ha hb => exact Submodule.add_mem _ ha hb
   | mul a b _ _ ha hb => exact mul_mem_iSup_spanLaurentMonomialsOfDegree hT0 ha hb
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem mem_of_mem_spanLaurentMonomialsOfDegree (hB : B₀ ≤ R') {n : ℤ} {x : K'} (hx : x ∈ spanLaurentMonomialsOfDegree K T S R' B₀ n) : x ∈ R' := by
   induction hx using Submodule.span_induction with
   | mem x hx => exact hx.2.1
@@ -68,6 +73,7 @@ theorem mem_of_mem_spanLaurentMonomialsOfDegree (hB : B₀ ≤ R') {n : ℤ} {x 
   | add a b _ _ ha hb => exact add_mem ha hb
   | smul c a _ ha => rw [Subalgebra.smul_def, smul_eq_mul]; exact mul_mem (hB c.2) ha
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem mem_degreePiece_of_mem_spanLaurentMonomialsOfDegree (hT0 : T ≠ 0) (hBK : ∀ b ∈ B₀, b ∈ degreePiece (K := K) T 0) {n : ℤ} {x : K'} (hx : x ∈ spanLaurentMonomialsOfDegree K T S R' B₀ n) : x ∈ degreePiece (K := K) T n := by
   induction hx using Submodule.span_induction with
   | mem x hx => exact hx.2.2

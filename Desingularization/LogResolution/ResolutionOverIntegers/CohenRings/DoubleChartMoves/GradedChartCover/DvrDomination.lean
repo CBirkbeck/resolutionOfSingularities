@@ -15,7 +15,7 @@ universe u
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.RegularityAtChartPrime.valuation_lt_one_iff_inv_not_mem {F : Type*} [Field F] (W : ValuationSubring F) {z : F} (hz : z ≠ 0) :
     W.valuation z < 1 ↔ z⁻¹ ∉ W := by
   have hpos : 0 < W.valuation z := by
-    rw [zero_lt_iff]
+    rw [pos_iff_ne_zero]
     exact (Valuation.ne_zero_iff _).mpr hz
   rw [← W.valuation_le_one_iff, map_inv₀, inv_le_one₀ hpos, not_le]
 

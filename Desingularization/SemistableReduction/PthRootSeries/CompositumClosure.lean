@@ -10,9 +10,9 @@ theorem exists_primitive_element_of_isSeparable {L : Type u} [Field L] (Kc : Sub
     (hx : ∀ s, IsSeparable Kc (x s) ∧ IsIntegral Kc (x s)) :
     ∃ θ₀ : L, IsSeparable Kc θ₀ ∧ ∀ s, x s ∈ Kc ⊔ Subfield.closure {θ₀} := by
   set E := IntermediateField.adjoin Kc (Set.range x) with hE
-  haveI : FiniteDimensional Kc E := IntermediateField.finiteDimensional_adjoin (by
+  have : FiniteDimensional Kc E := IntermediateField.finiteDimensional_adjoin (by
     rintro _ ⟨s, rfl⟩; exact (hx s).2)
-  haveI : Algebra.IsSeparable Kc E := (IntermediateField.isSeparable_adjoin_iff_isSeparable Kc L).2 (by
+  have : Algebra.IsSeparable Kc E := (IntermediateField.isSeparable_adjoin_iff_isSeparable Kc L).2 (by
     rintro _ ⟨s, rfl⟩; exact (hx s).1)
   obtain ⟨α, hα⟩ := Field.exists_primitive_element Kc E
   refine ⟨E.val α, ?_, fun s => ?_⟩
@@ -44,7 +44,7 @@ lemma embedding_mem_baseField (x : Y.T.K') : Z.E.i x ∈ Z.Kb := by
   have h2 := Z.Kb_mem ⟨PowerSeries.C ⟨Z.E.i x, embedding_mem_coeffField Z (Y.T.le₂ x.2)⟩, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _⟩ (fun m => by
     rcases m with _ | m
     · exact ⟨x, by simp⟩
-    · exact ⟨0, by simp [PowerSeries.coeff_C]⟩)
+    · exact ⟨0, by simp⟩)
   rw [hc] at h2; exact h2
 
 noncomputable def coeffFieldInclusionHom : Y.T.K' →+* Z.Kb where
@@ -205,7 +205,7 @@ lemma variableValue_mem_compositumField : (Z.b₀ : Z.E.Q) ∈ compositumField Z
 
 lemma closureAdjoinPoint_coe_mem_compositumClosure : ∀ z ∈ closureAdjoinPoint Z, ((z : Z.Kb) : Z.E.Q) ∈ compositumClosure Z := by
   have hcl : IsClosed (((compositumClosure Z).comap Z.Kb.subtype : Subfield Z.Kb) : Set Z.Kb) :=
-    (Subfield.isClosed_topologicalClosure _).preimage continuous_subtype_val
+    (Subfield.isClosed_topologicalClosure _).preimage continuous_subtypeVal
   have hle : coeffFieldImage Z ⊔ Subfield.closure (Set.range fun _ : Fin 1 => basePointInClosure Z) ≤ (compositumClosure Z).comap Z.Kb.subtype := by
     refine sup_le ?_ (Subfield.closure_le.2 ?_)
     · rintro _ ⟨x, rfl⟩
@@ -220,10 +220,10 @@ theorem exists_isUnit_det_matrixDistLe_isAlgebraic [Fact p.Prime] [CharP k p] (h
     (hw : Δ.IsWound) :
     ∃ M' : Matrix (Fin Δ.Fr.m) (Fin Δ.Fr.m) Z.Kb, IsUnit M'.det ∧
       UnipotentFrames.MatrixDistLe M' (Δ.Fr.M.map (coeffFieldInclusionHom Z)) 1 ∧ ∀ a l, IsAlgebraic (compositumClosure Z) ((M' a l : Z.Kb) : Z.E.Q) := by
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : CharP Y.T.K' p := Y.T.K'.subtype.charP Subtype.val_injective p
-  haveI : CompleteSpace Z.E.Q := Desingularization.SemistableReduction.UniversalPolydiscs.TateAlgebraEvaluation.completeSpace_of_sphericallyComplete Z.E.big.sph
-  haveI : CompleteSpace Z.Kb := Z.Kb_closed.completeSpace_coe
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP Y.T.K' p := Y.T.K'.subtype.charP Subtype.val_injective p
+  have : CompleteSpace Z.E.Q := Desingularization.SemistableReduction.UniversalPolydiscs.TateAlgebraEvaluation.completeSpace_of_sphericallyComplete Z.E.big.sph
+  have : CompleteSpace Z.Kb := Z.Kb_closed.completeSpace_coe
   obtain ⟨θ₀, hθs, hθ⟩ := exists_primitive_element_of_isSeparable (closureAdjoinPoint Z) (fun s => coeffFieldInclusionHom Z (Δ.b s)) (isSeparable_isIntegral_separableGenerator Z F Δ)
   let F' : UnipotentFrames.TriangularFrame p Y.T.K' := { Δ.Fr with j := j + 1, u := Y.T.u, opb := Y.T.opb }
   let φ : Y.T.K' →+* coeffFieldImage Z :=

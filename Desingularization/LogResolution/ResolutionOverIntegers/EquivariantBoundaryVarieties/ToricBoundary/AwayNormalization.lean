@@ -8,9 +8,11 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ normalization A := fun x hx =>
   Algebra.subset_adjoin (show IsIntegral A x from (isIntegral_algebraMap : IsIntegral A (algebraMap A K ⟨x, hx⟩)))
 
+omit [FaithfulSMul k K] in
 theorem exists_unitIn_mul_mem_adjoin_of_isLocalizationOf {A₁ R : Subalgebra k K} (hloc : IsLocalizationOf A₁ R) (X : Set K) :
     ∀ y ∈ Algebra.adjoin k ((R : Set K) ∪ X), ∃ d, (d ∈ A₁ ∧ IsUnitIn R d) ∧
       d * y ∈ Algebra.adjoin k ((A₁ : Set K) ∪ X) := by

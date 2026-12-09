@@ -19,7 +19,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1}
 
-def InverseLaw (X : ChartTowerData p K a FF ℓA) : Prop := ∀ P : K →ₐ[k] Ω, IsPointOverValuation (Desingularization.restrict (normValuation Ω) K) P →
+def _root_.Desingularization.SemistableReduction.SingularLocusIdeals.InverseLaw (X : ChartTowerData p K a FF ℓA) : Prop := ∀ P : K →ₐ[k] Ω, IsPointOverValuation (Desingularization.restrict (normValuation Ω) K) P →
   ∀ s : Fin X.e → Ω, (∀ i, ‖s i‖ ≤ 1) → X.Θi.act (X.Θ.act P s) s = P
 
 theorem isGaussTuple_of_fieldRange_le (Q : K →ₐ[k] Ω) (M : IntermediateField k Ω) (hQM : Q.fieldRange ≤ M) {x : Fin N → Ω}
@@ -40,6 +40,7 @@ theorem norm_apply_eq_of_isPointOverValuation {P : K →ₐ[k] Ω} (hP : IsPoint
   rw [ExistsLetterExtension.restrict_normValuation_apply] at h
   exact congrArg (fun r : ℝ≥0 => (r : ℝ)) h
 
+omit [IsUltrametricDist Ω] in
 theorem isCentredPoint_algEquiv_comp_of_norm_eq (B : Subalgebra k Ω) {r : ℕ} (x : Fin r → Ω) (hB : IsCentredPoint B x B.val) (ι : Ω ≃ₐ[k] Ω)
     (hι : ∀ z, ‖ι z‖ = ‖z‖) : IsCentredPoint B x ((ι : Ω →ₐ[k] Ω).comp B.val) := by
   refine ⟨fun f => ?_, fun i f hf => ?_⟩
@@ -111,7 +112,7 @@ theorem inverseLaw_of_isGaussTuple (hB : LargeField k Ω) (hK : Desingularizatio
     intro b
     have h3 := congrArg (fun g => g b) e2
     exact h3.symm.trans ((hQv _).trans (hι₁K (b : K)))
-  simp only [if_neg Bool.false_ne_true] at hC1
+  simp only [ite_eq_right Bool.false_ne_true] at hC1
   ext f
   obtain ⟨g, h, rfl⟩ := ProductChartPushforward.ThetaPushExtension.exists_eq_div_chartSubring X.C₁ f
   rw [map_div₀, map_div₀, hC1, hC1]

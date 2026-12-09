@@ -7,7 +7,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 
 def nonnegMonoid : AddSubmonoid (Fin 1 → ℤ) where
   carrier := {a | 0 ≤ a 0}
-  add_mem' {a b} ha hb := by simp only [Set.mem_setOf_eq, Pi.add_apply] at *; omega
+  add_mem' {a b} ha hb := by simp only [Set.mem_ofPred_eq, Pi.add_apply] at *; omega
   zero_mem' := by simp
 
 theorem mem_nonnegMonoid_iff {a : Fin 1 → ℤ} : a ∈ nonnegMonoid ↔ 0 ≤ a 0 := Iff.rfl
@@ -17,10 +17,10 @@ theorem eq_apply_zero_smul_one (a : Fin 1 → ℤ) : a = a 0 • (fun _ => (1 : 
 
 theorem logRegularOfDVR (k : Type u) [CommRing k] : LogRegularOfDVR k := by
   intro K _ _ _ π ξ g _ hgξ hg0 hgu hall hrad
-  haveI := isDiscreteValuationRing hgξ hg0 hgu hall
+  have := isDiscreteValuationRing hgξ hg0 hgu hall
   let e : Fin 1 → Kˣ := fun _ => Units.mk0 g hg0
   have hprod : ∀ a : Fin 1 → ℤ, ((∏ i, e i ^ a i : Kˣ) : K) = g ^ (a 0) := by
-    intro a; simp [e, Fin.prod_univ_one]
+    intro a; simp [e]
   have hone : (fun _ => (1 : ℤ)) ∈ nonnegMonoid := by rw [mem_nonnegMonoid_iff]; norm_num
   have hspan : spanIn ξ {g} ⊆ nonUnitsIn ξ := by
     intro x hx

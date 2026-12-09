@@ -27,6 +27,7 @@ theorem exists_scaled_int_gap_of_lt {x y : ℝ} (hxy : x < y) : ∃ (N U U' : �
   · have := Int.ceil_lt_add_one ((N : ℝ) * x)
     rw [hk]; push_cast; nlinarith
 
+omit [FaithfulSMul Λ K] in
 theorem mem_interior_setOf_of_isOpen {P : NormSphere F → Prop} {w₀ : NormSphere F} (U : Set (NormSphere F)) (hU : IsOpen U) (hw : w₀ ∈ U)
     (hP' : ∀ w ∈ U, P w) : w₀ ∈ interior {w | P w} :=
   mem_interior.2 ⟨U, hP', hU, hw⟩

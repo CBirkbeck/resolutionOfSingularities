@@ -146,11 +146,13 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [FaithfulSMul k K]
   [FaithfulSMul k K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isUnitIn_comap (φ : K →ₐ[k] K') {R'' : Subalgebra k K'} {x : K} (h : IsUnitIn R'' (φ x)) : IsUnitIn (R''.comap φ) x := by
   refine ⟨(Subalgebra.mem_comap _ _ _).2 h.1, fun hx => h.2.1 (by rw [hx, map_zero]), (Subalgebra.mem_comap _ _ _).2 ?_⟩
   rw [map_inv₀]
   exact h.2.2
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isLocalSubalgebra_comap (φ : K →ₐ[k] K') {R'' : Subalgebra k K'} (hL : IsLocalSubalgebra R'') : IsLocalSubalgebra (R''.comap φ) := by
   intro x hx
   rcases hL _ ((Subalgebra.mem_comap _ _ _).1 hx) with h | h
@@ -158,6 +160,7 @@ theorem isLocalSubalgebra_comap (φ : K →ₐ[k] K') {R'' : Subalgebra k K'} (h
   · refine Or.inr (isUnitIn_comap φ ?_)
     rwa [map_sub, map_one]
 
+omit [FaithfulSMul k K'] in
 theorem radicalIn_spanIn_image_eq_of_isLocalSubalgebra (hB : ChartAxioms k) (φ : K →ₐ[k] K') {B : Subalgebra k K} {S : Set K} {g : K} (hS : S ⊆ B) (hg : g ∈ B)
     (hrad : ∀ R ∈ spec B, radicalIn R (spanIn R S) = radicalIn R {g}) {R'' : Subalgebra k K'} (hL : IsLocalSubalgebra R'')
     (hBR : ∀ b ∈ B, φ b ∈ R'') : radicalIn R'' (spanIn R'' (φ '' S)) = radicalIn R'' {φ g} := by

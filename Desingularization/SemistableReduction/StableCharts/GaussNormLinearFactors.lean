@@ -5,11 +5,13 @@ namespace Desingularization.SemistableReduction.FormalFlows
 namespace ScaledCoeffsInChartIffBall
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem normFun_apply (x : Ω) : (NormedField.toAbsoluteValue Ω) x = ‖x‖ := rfl
 
 theorem isNonarchimedean_normFun : IsNonarchimedean (NormedField.toAbsoluteValue Ω) :=
   IsUltrametricDist.isNonarchimedean_norm
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNorm_X_sub_C (ρ : Ω) :
     (X - C ρ).gaussNorm (NormedField.toAbsoluteValue Ω) 1 = max 1 ‖ρ‖ := by
   apply le_antisymm
@@ -36,6 +38,7 @@ theorem gaussNorm_prod_X_sub_C (m : Multiset Ω) :
     rw [Multiset.map_cons, Multiset.prod_cons, Polynomial.gaussNorm_mul isNonarchimedean_normFun zero_lt_one, ih,
       gaussNorm_X_sub_C, Multiset.map_cons, Multiset.prod_cons]
 
+omit [IsUltrametricDist Ω] in
 theorem norm_eval_prod_X_sub_C (m : Multiset Ω) (c : Ω) :
     ‖((m.map (fun ρ => X - C ρ)).prod).eval c‖ = (m.map (fun ρ => ‖c - ρ‖)).prod := by
   induction m using Multiset.induction_on with

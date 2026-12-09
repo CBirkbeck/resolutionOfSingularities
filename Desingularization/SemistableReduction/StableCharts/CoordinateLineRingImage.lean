@@ -50,6 +50,7 @@ theorem centerSubalgebra_map_eq_centerSubalgebra_axisRingImage (A : FormalFlow L
   have hQh : ‖Q h‖ = 1 := norm_apply_eq_one_of_mem_localSubalgebra Q A hQ (hBS hh) (normValuation_eq_one_iff.1 h1)
   exact ⟨Q g, ⟨g, hg, rfl⟩, Q h, ⟨h, hh, rfl⟩, normValuation_eq_one_iff.2 hQh, by rw [hsgh, map_div₀]; rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem map_comap_val {B : Subalgebra k Ω} (hB : ∀ x ∈ B, x ∈ L) : (B.comap L.val).map L.val = B := by
   ext x
   constructor

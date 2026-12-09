@@ -91,7 +91,7 @@ theorem coeff_pow_lex_lowest (O : Subring K) (M : AddSubmonoid K) (hM : ∀ x �
       ∃ m ∈ M, coeff (n • e) (Q ^ n) = coeff e Q ^ n + m := by
   induction n with
   | zero =>
-    refine ⟨fun c hc => absurd (by simpa using hc) (not_toLex_lt_zero c), 0, M.zero_mem, ?_⟩
+    refine ⟨fun c hc => absurd (by simp at hc) (not_toLex_lt_zero c), 0, M.zero_mem, ?_⟩
     classical
     simp
   | succ n ih =>

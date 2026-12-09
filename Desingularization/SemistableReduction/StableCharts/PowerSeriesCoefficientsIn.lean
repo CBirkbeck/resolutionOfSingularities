@@ -15,7 +15,7 @@ def powerSeriesCoeffsIn (U : Subalgebra k Ω) : Subring (PowerSeries K) where
     rw [PowerSeries.coeff_mul, map_sum]
     exact sum_mem fun x _ => by rw [map_mul]; exact mul_mem (ha _) (hb _)
   one_mem' e := by
-    simp only [Set.mem_ofPred_eq, PowerSeries.coeff_one]
+    simp only [PowerSeries.coeff_one]
     split_ifs
     · simp [one_mem]
     · simp [zero_mem]
@@ -27,6 +27,7 @@ def powerSeriesCoeffsIn (U : Subalgebra k Ω) : Subring (PowerSeries K) where
 
 variable {D : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem apply_aeval_mem_powerSeriesCoeffsIn (U : Subalgebra k Ω) (τ : K →ₐ[k] PowerSeries K) (tt : Fin D → K)
     (hτt : ∀ i, τ (tt i) ∈ powerSeriesCoeffsIn U) (p : MvPolynomial (Fin D) k) : τ (MvPolynomial.aeval tt p) ∈ powerSeriesCoeffsIn U := by
   induction p using MvPolynomial.induction_on with
@@ -41,11 +42,13 @@ theorem apply_aeval_mem_powerSeriesCoeffsIn (U : Subalgebra k Ω) (τ : K →ₐ
   | add p q hp hq => rw [map_add, map_add]; exact add_mem hp hq
   | mul_X p i hp => rw [map_mul, map_mul, MvPolynomial.aeval_X]; exact mul_mem hp (hτt i)
 
+omit [IsUltrametricDist Ω] in
 theorem eval_mem_powerSeriesCoeffsIn (U : Subalgebra k Ω) (P : Polynomial (PowerSeries K)) (hP : ∀ i, P.coeff i ∈ powerSeriesCoeffsIn U)
     (x : PowerSeries K) (hx : x ∈ powerSeriesCoeffsIn U) : P.eval x ∈ powerSeriesCoeffsIn U := by
   rw [Polynomial.eval_eq_sum_range]
   exact sum_mem fun i _ => mul_mem (hP i) (pow_mem hx i)
 
+omit [IsUltrametricDist Ω] in
 theorem apply_root_mem_powerSeriesCoeffsIn (U : Subalgebra k Ω) (τ : K →ₐ[k] PowerSeries K)
     (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (tt : Fin D → K) (θ : K)
     (G : Polynomial (MvPolynomial (Fin D) k)) (hτt : ∀ i, τ (tt i) ∈ powerSeriesCoeffsIn U) (hθU : (θ : Ω) ∈ U)
@@ -66,7 +69,7 @@ theorem apply_root_mem_powerSeriesCoeffsIn (U : Subalgebra k Ω) (τ : K →ₐ[
     · simp [zero_mem]
   have hdiv : PowerSeries.X ^ m ∣ a - a' := by
     rw [PowerSeries.X_pow_dvd_iff]
-    intro d hd; rw [map_sub, hca', if_pos hd, sub_self]
+    intro d hd; rw [map_sub, hca', ite_eq_left hd, sub_self]
   obtain ⟨b, hb⟩ := hdiv
   have hab : a = a' + PowerSeries.X ^ m * b := by rw [← hb]; ring
   set Q : Polynomial (PowerSeries K) := (mapAevalCoordinates G tt).map (τ : K →+* PowerSeries K) with hQ
@@ -85,12 +88,12 @@ theorem apply_root_mem_powerSeriesCoeffsIn (U : Subalgebra k Ω) (τ : K →ₐ[
     have h1 : (PowerSeries.constantCoeff).comp (τ : K →+* PowerSeries K) = RingHom.id K := by
       exact RingHom.ext fun f => hτ0 f
     have h2 : PowerSeries.constantCoeff a' = θ := by
-      rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, hca', if_pos hm,
+      rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, hca', ite_eq_left hm,
         PowerSeries.coeff_zero_eq_constantCoeff_apply, ha, hτ0]
     rw [h1, h2]; rfl
   have hbm : PowerSeries.constantCoeff b = PowerSeries.coeff m a := by
     have := congrArg (PowerSeries.coeff m) hb
-    rw [map_sub, hca', if_neg (lt_irrefl m), sub_zero, PowerSeries.coeff_X_pow_mul', if_pos le_rfl,
+    rw [map_sub, hca', ite_eq_right (lt_irrefl m), sub_zero, PowerSeries.coeff_X_pow_mul', ite_eq_left le_rfl,
       Nat.sub_self, PowerSeries.coeff_zero_eq_constantCoeff_apply] at this
     exact this.symm
   have hkey := congrArg (PowerSeries.coeff m) hc
@@ -98,11 +101,11 @@ theorem apply_root_mem_powerSeriesCoeffsIn (U : Subalgebra k Ω) (τ : K →ₐ[
       (Polynomial.derivative (mapAevalCoordinates G tt)).eval θ * PowerSeries.coeff m a := by
     rw [show (Polynomial.derivative Q).eval a' * (PowerSeries.X ^ m * b) =
       PowerSeries.X ^ m * ((Polynomial.derivative Q).eval a' * b) by ring,
-      PowerSeries.coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self, PowerSeries.coeff_zero_eq_constantCoeff_apply,
+      PowerSeries.coeff_X_pow_mul', ite_eq_left le_rfl, Nat.sub_self, PowerSeries.coeff_zero_eq_constantCoeff_apply,
       map_mul, hcc, hbm]
   have e3 : PowerSeries.coeff m (c * (PowerSeries.X ^ m * b) ^ 2) = 0 := by
     rw [show c * (PowerSeries.X ^ m * b) ^ 2 = PowerSeries.X ^ m * (PowerSeries.X ^ m * (c * b ^ 2)) by ring,
-      PowerSeries.coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self, PowerSeries.coeff_X_pow_mul', if_neg (by omega)]
+      PowerSeries.coeff_X_pow_mul', ite_eq_left le_rfl, Nat.sub_self, PowerSeries.coeff_X_pow_mul', ite_eq_right (by omega)]
   rw [map_add, map_add, e2, e3, add_zero, map_zero] at hkey
   have hsol : PowerSeries.coeff m a = -((Polynomial.derivative (mapAevalCoordinates G tt)).eval θ)⁻¹ * PowerSeries.coeff m (Q.eval a') := by
     apply mul_left_cancel₀ hder0

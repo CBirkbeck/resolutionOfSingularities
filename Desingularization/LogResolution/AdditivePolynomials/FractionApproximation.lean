@@ -16,6 +16,7 @@ noncomputable def extendToLocalization (C : Subring P) (φ₁ : P → PowerSerie
 lemma norm_sub_le_max (a b : P) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
   rw [sub_eq_add_neg, ← norm_neg b]; exact IsUltrametricDist.norm_add_le_max _ _
 
+omit [IsUltrametricDist P] in
 lemma norm_div_pow_eq_norm_of_norm_eq_one {f : P} (hf1 : ‖f‖ = 1) (x : P) (e : ℕ) : ‖x / f ^ e‖ = ‖x‖ := by
   rw [norm_div, norm_pow, hf1, one_pow, div_one]
 
@@ -26,12 +27,14 @@ lemma norm_le_one_of_isFracApprox {f : P} (hf1 : ‖f‖ = 1) {E : ℝ} (hE : E 
   rw [this]
   exact (norm_sub_le_max _ _).trans (max_le hy (ha.2.trans hE))
 
+omit [IsUltrametricDist P] in
 lemma apply_mul_inv_eq_one (h : IsApproxTaylorHom N K' C φ₁ ε) {f : P} (hfC : f ∈ C) (hf1 : ‖f‖ = 1) :
     φ₁ f * (φ₁ f)⁻¹ = 1 := by
   apply PowerSeries.mul_inv_cancel
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, (h.one f hfC hf1.le).2]
   intro h0; rw [h0, norm_zero] at hf1; exact zero_ne_one hf1
 
+omit [IsUltrametricDist P] in
 lemma apply_pow_mul_inv_pow_eq_one (h : IsApproxTaylorHom N K' C φ₁ ε) {f : P} (hfC : f ∈ C) (hf1 : ‖f‖ = 1) (n : ℕ) :
     φ₁ f ^ n * (φ₁ f)⁻¹ ^ n = 1 := by
   rw [← mul_pow, apply_mul_inv_eq_one h hfC hf1, one_pow]

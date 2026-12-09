@@ -7,9 +7,11 @@ variable {G B : Type u} [Group G] [Fintype G] [CommRing B] [MulSemiringAction G 
 
 def IsFiniteSumMulSmul (F : G → B) : Prop := ∃ (ι : Type) (_ : Fintype ι) (x y : ι → B), ∀ g, F g = ∑ i, x i * g • y i
 
+omit [Fintype G] in
 lemma isFiniteSumMulSmul_one : IsFiniteSumMulSmul (fun _ : G => (1 : B)) :=
   ⟨Unit, inferInstance, fun _ => 1, fun _ => 1, fun g => by simp⟩
 
+omit [Fintype G] in
 lemma isFiniteSumMulSmul_mul {F F' : G → B} (h : IsFiniteSumMulSmul F) (h' : IsFiniteSumMulSmul F') : IsFiniteSumMulSmul (fun g => F g * F' g) := by
   obtain ⟨ι, _, x, y, hF⟩ := h
   obtain ⟨ι', _, x', y', hF'⟩ := h'
@@ -19,6 +21,7 @@ lemma isFiniteSumMulSmul_mul {F F' : G → B} (h : IsFiniteSumMulSmul F) (h' : I
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun i' _ => ?_
   rw [smul_mul']; ring
 
+omit [Fintype G] in
 lemma isFiniteSumMulSmul_prod (s : Finset G) (F : G → G → B) (h : ∀ d ∈ s, IsFiniteSumMulSmul (F d)) :
     IsFiniteSumMulSmul (fun g => ∏ d ∈ s, F d g) := by
   classical

@@ -59,6 +59,7 @@ noncomputable def taylorSeries (x : Y.Kj) : Desingularization.NonarchimedeanAnal
 lemma baseToAll_taylorSeries (hT : TaylorExpansionProperties Y) (x : Y.Kj) : baseToAll hj (taylorSeries Y x) = Y.tayj (Subfield.inclusion Y.Kj_le x) :=
   (eq_baseToAll_fiberCoeff_zero_of_varsSubset hj (hT.only _ x.2)).symm
 
+omit [IsUltrametricDist P] in
 lemma baseToAll_mul {n : ℕ} (hj : j ≤ n) (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : baseToAll hj (f * g) = baseToAll hj f * baseToAll hj g := by
   rw [← baseInclusionAlgHom_apply, ← baseInclusionAlgHom_apply, ← baseInclusionAlgHom_apply, map_mul]
 
@@ -74,12 +75,12 @@ lemma taylorSeries_add (hT : TaylorExpansionProperties Y) (x y : Y.Kj) : taylorS
   show fiberCoeff hj (Y.tayj (Subfield.inclusion Y.Kj_le (x + y))) 0 = taylorSeries Y x + taylorSeries Y y
   rw [map_add, map_add, ← hx, ← hy, ← baseToAll_add, fiberCoeff_baseToAll_zero]
 
-lemma taylorSeries_one (hT : TaylorExpansionProperties Y) : taylorSeries Y 1 = 1 := by
+lemma taylorSeries_one (_ : TaylorExpansionProperties Y) : taylorSeries Y 1 = 1 := by
   unfold taylorSeries
   have : (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) = baseToAll hj 1 := by rw [← baseInclusionAlgHom_apply, map_one]
   rw [map_one, map_one, this, fiberCoeff_baseToAll_zero]
 
-lemma taylorSeries_zero (hT : TaylorExpansionProperties Y) : taylorSeries Y 0 = 0 := by
+lemma taylorSeries_zero (_ : TaylorExpansionProperties Y) : taylorSeries Y 0 = 0 := by
   unfold taylorSeries
   have : (0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) = baseToAll hj 0 := by rw [← baseInclusionAlgHom_apply, map_zero]
   rw [map_zero, map_zero, this, fiberCoeff_baseToAll_zero]

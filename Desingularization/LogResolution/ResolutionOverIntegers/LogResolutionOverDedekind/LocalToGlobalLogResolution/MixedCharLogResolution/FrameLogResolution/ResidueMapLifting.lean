@@ -13,6 +13,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_residueSubalgebra_iff (hρ : IsResidueMap O ρ) {R : Subalgebra k K} (hRO : R ≤ O) (hl : IsLocalSubalgebra R) {x : K} (hx : x ∈ R) :
     IsUnitIn (residueSubalgebra O ρ R) (ρ ⟨x, hRO hx⟩) ↔ IsUnitIn R x := by
   constructor
@@ -68,6 +69,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem map_mem_point_of_residueSubalgebra_eq {Rw : Subalgebra k K} (hRO : Rw ≤ O) {w' : LocalSeminorm k KH} (hres : residueSubalgebra O ρ Rw = w'.R) {x : K}
     (hx : x ∈ Rw) : ρ ⟨x, hRO hx⟩ ∈ w'.R := by
   rw [← hres]
@@ -84,35 +86,39 @@ noncomputable def liftAlongResidueMap (hρ : IsResidueMap O ρ) {Rw : Subalgebra
     · exact w'.nonneg _
     · exact le_rfl
   one := by
-    rw [dif_pos (one_mem Rw)]
+    rw [dite_eq_left (one_mem Rw)]
     show w'.v (ρ 1) = 1
     rw [map_one]; exact w'.one
   mul x hx y hy := by
-    rw [dif_pos (mul_mem hx hy), dif_pos hx, dif_pos hy]
+    rw [dite_eq_left (mul_mem hx hy), dite_eq_left hx, dite_eq_left hy]
     show w'.v (ρ (⟨x, hRO hx⟩ * ⟨y, hRO hy⟩)) = _
     rw [map_mul]; exact w'.mul _ (map_mem_point_of_residueSubalgebra_eq hRO hres hx) _ (map_mem_point_of_residueSubalgebra_eq hRO hres hy)
   add x hx y hy := by
-    rw [dif_pos (add_mem hx hy), dif_pos hx, dif_pos hy]
+    rw [dite_eq_left (add_mem hx hy), dite_eq_left hx, dite_eq_left hy]
     show w'.v (ρ (⟨x, hRO hx⟩ + ⟨y, hRO hy⟩)) ≤ _
     rw [map_add]; exact w'.add _ (map_mem_point_of_residueSubalgebra_eq hRO hres hx) _ (map_mem_point_of_residueSubalgebra_eq hRO hres hy)
   triv c := by
-    rw [dif_pos (Subalgebra.algebraMap_mem Rw c)]
+    rw [dite_eq_left (Subalgebra.algebraMap_mem Rw c)]
     show w'.v (ρ (algebraMap k O c)) ≤ 1
     rw [AlgHom.commutes]; exact w'.triv c
   supp x hx := by
-    rw [dif_pos hx, w'.supp _ (map_mem_point_of_residueSubalgebra_eq hRO hres hx), ← isUnitIn_residueSubalgebra_iff hρ hRO hl hx, hres]
+    rw [dite_eq_left hx, w'.supp _ (map_mem_point_of_residueSubalgebra_eq hRO hres hx), ← isUnitIn_residueSubalgebra_iff hρ hRO hl hx, hres]
 
+omit [FaithfulSMul k K] in
 theorem liftAlongResidueMap_point (hρ : IsResidueMap O ρ) {Rw : Subalgebra k K} (hRO : Rw ≤ O) (hl : IsLocalSubalgebra Rw) (w' : LocalSeminorm k KH)
     (hres : residueSubalgebra O ρ Rw = w'.R) : (liftAlongResidueMap hρ hRO hl w' hres).R = Rw := rfl
 
+omit [FaithfulSMul k K] in
 theorem liftAlongResidueMap_apply (hρ : IsResidueMap O ρ) {Rw : Subalgebra k K} (hRO : Rw ≤ O) (hl : IsLocalSubalgebra Rw) (w' : LocalSeminorm k KH)
     (hres : residueSubalgebra O ρ Rw = w'.R) {x : K} (hx : x ∈ Rw) : (liftAlongResidueMap hρ hRO hl w' hres).v x = w'.v (ρ ⟨x, hRO hx⟩) :=
-  dif_pos hx
+  dite_eq_left hx
 
+omit [FaithfulSMul k K] in
 theorem liftAlongResidueMap_pointOverResidue (hρ : IsResidueMap O ρ) {Rw : Subalgebra k K} (hRO : Rw ≤ O) (hl : IsLocalSubalgebra Rw) (w' : LocalSeminorm k KH)
     (hres : residueSubalgebra O ρ Rw = w'.R) : PointOverResidue O ρ (liftAlongResidueMap hρ hRO hl w' hres) w' :=
-  ⟨hRO, hres.symm, fun x hx => liftAlongResidueMap_apply hρ hRO hl w' hres hx⟩
+  ⟨hRO, hres.symm, fun _ hx => liftAlongResidueMap_apply hρ hRO hl w' hres hx⟩
 
+omit [FaithfulSMul k K] in
 theorem liftAlongResidueMap_isCentredAt_of_dominates (hρ : IsResidueMap O ρ) (hO : IsValuationSubalgebra O) {W : PointSpace k K} (hW : IsNormalVariety W) {Rw : Subalgebra k K}
     (hRwW : Rw ∈ W) (hRO : Rw ≤ O) (hl : IsLocalSubalgebra Rw) (w' : LocalSeminorm k KH) (hres : residueSubalgebra O ρ Rw = w'.R) (hl' : IsLocalSubalgebra w'.R)
     {R : Subalgebra k K} (hR : R ∈ W) (hRO' : R ≤ O) (hlR : IsLocalSubalgebra R) {S : Subalgebra k KH}

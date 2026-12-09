@@ -17,8 +17,8 @@ theorem deckValuesEqualSameBlock_of_isometryExtends {k : Type u} [Field k] [Desi
       forallDescentLevel_sameBlock_and_norm_eq_displacement hDE hST hFibersPermutedByIsometries hUU hUE K P v G η n t s e' j hj hv hF hsj Y hsF heF hkap hS₀
         δ₀ a hδ hval,
     fun a ha => ?_⟩
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.T.big.sph
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.T.big.sph
   have hST' := hST K P v G η n t s e' j hj hv hF hsj Y hsF heF hkap
   have hT : TaylorExpansionProperties Y := ⟨hST'.1, hST'.2.1, hST'.2.2⟩
   have hFiberPreserving : IsometriesPermuteFibers Y.S hj :=

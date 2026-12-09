@@ -8,6 +8,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 universe u
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mem_radicalIn_iff {R : Subalgebra k K} {Y : Set K} {f : K} (hf : f ∈ R) :
     f ∈ radicalIn R Y ↔ (⟨f, hf⟩ : R) ∈ Ideal.radical (Submodule.comap (Algebra.linearMap R K) (Submodule.span R Y)) := by
   constructor
@@ -16,6 +17,7 @@ theorem mem_radicalIn_iff {R : Subalgebra k K} {Y : Set K} {f : K} (hf : f ∈ R
   · rintro ⟨n, hn⟩
     exact ⟨hf, n, by simpa [Submodule.mem_comap, spanIn] using hn⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_subset_radicalIn {R : Subalgebra k K} {X Y : Set K} (hX : X ⊆ radicalIn R Y) : spanIn R X ⊆ radicalIn R Y := by
   intro x hx
   unfold spanIn at hx
@@ -30,11 +32,13 @@ theorem spanIn_subset_radicalIn {R : Subalgebra k K} {X Y : Set K} (hX : X ⊆ r
     have h := Ideal.mul_mem_left _ a ((mem_radicalIn_iff hy.1).1 hy)
     exact (mem_radicalIn_iff (R.mul_mem a.2 hy.1)).2 h
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mem_radicalIn_of_pow_mem {R : Subalgebra k K} {Y : Set K} {f : K} {n : ℕ} (hf : f ∈ R) (h : f ^ n ∈ radicalIn R Y) :
     f ∈ radicalIn R Y := by
   obtain ⟨-, m, hm⟩ := h
   exact ⟨hf, n * m, by rw [pow_mul]; exact hm⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_subset {R : Subalgebra k K} {X : Set K} (hX : X ⊆ R) : spanIn R X ⊆ R := by
   intro x hx
   unfold spanIn at hx
@@ -45,6 +49,7 @@ theorem spanIn_subset {R : Subalgebra k K} {X : Set K} (hX : X ⊆ R) : spanIn R
   | add a b _ _ ha hb => exact R.add_mem ha hb
   | smul a y _ hy => exact R.mul_mem a.2 hy
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mul_mem_spanIn_mul {R : Subalgebra k K} {X Y : Set K} {x y : K} (hx : x ∈ spanIn R X) (hy : y ∈ spanIn R Y) :
     x * y ∈ spanIn R (X * Y) := by
   unfold spanIn at *
@@ -61,6 +66,7 @@ theorem finite_finset_prod {ι : Type*} (F : Finset ι) (T : ι → Set K) (hT :
     rw [Finset.prod_insert ha]
     exact (hT a (Finset.mem_insert_self a F)).mul (ih fun i hi => hT i (Finset.mem_insert_of_mem hi))
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem finset_prod_subset {ι : Type*} (F : Finset ι) (T : ι → Set K) (A : Subalgebra k K) (hT : ∀ i ∈ F, T i ⊆ A) :
     (∏ i ∈ F, T i) ⊆ A := by
   classical
@@ -90,6 +96,7 @@ theorem finset_prod_mem_nonUnitsIn {ι : Type*} (F : Finset ι) (T : ι → Set 
         (ih (fun j hj => hv j (Finset.mem_insert_of_mem hj)) (fun j hj => hT j (Finset.mem_insert_of_mem hj))
           (fun j hj => hTn j (Finset.mem_insert_of_mem hj)) y hy i hi hle)
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem pow_card_mem_spanIn_finset_prod {ι : Type*} (F : Finset ι) (T : ι → Set K) (R' : Subalgebra k K) {b : K}
     (hb : ∀ i ∈ F, b ∈ spanIn R' (T i)) : b ^ F.card ∈ spanIn R' (∏ i ∈ F, T i) := by
   classical

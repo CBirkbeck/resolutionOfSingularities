@@ -15,7 +15,7 @@ theorem exists_polynomial_untiltNorm_sum_eq_sup {V : PerfectCompleteValuation p 
   classical
   obtain ⟨hT, hmul, -, -, hzero, -, hcong, hdiv, hex, -, -⟩ := hN ξ hξ
   have h1 : ∃ I, V.v ((1 : MvPolynomial (Fin l) O).coeff I) = 1 :=
-    ⟨0, by rw [MvPolynomial.coeff_zero_one, map_one]⟩
+    ⟨0, by rw [AddMonoidAlgebra.coeff_one_zero, map_one]⟩
   rcases S.eq_empty_or_nonempty with hS | hS
   · refine ⟨1, h1, fun γ _ => ?_⟩
     subst hS

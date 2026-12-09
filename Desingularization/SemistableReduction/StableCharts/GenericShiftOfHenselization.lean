@@ -54,11 +54,11 @@ theorem genericShiftMapsInto_of_thetaMapsIntoHenselization (hQ : BallPointLevels
   obtain ⟨H5, e5⟩ := hB Z j hj D H₀ hc
   classical
   refine ⟨H1 ∪ H2 ∪ H3 ∪ H4 ∪ H5, fun c ϑ C' S hG hn Q hQ => ?_⟩
-  have L1 := e1 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, true_or, or_true])
+  have L1 := e1 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, true_or])
   have T2 := e2 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, true_or, or_true])
   have S3 := e3 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, true_or, or_true])
   have A4 := e4 c ϑ C' S hG (fun h hh => hn h (by simp only [Finset.mem_union, hh, true_or, or_true])) S3
-  have hShiftBound := e5 c ϑ C' S hG (fun h hh => hn h (by simp only [Finset.mem_union, hh, true_or, or_true])) S3
+  have hShiftBound := e5 c ϑ C' S hG (fun h hh => hn h (by simp only [Finset.mem_union, hh, or_true])) S3
   have hΘ : D.Θ = actParameter Z true := hc.2.1
   obtain ⟨lcsm, -, -, -, -, -, -, -⟩ := SpecializedParameterTranslation.specializedParam_mem_small_and_translate_snd_eq hc hj c
   have hsm : ∀ s, s ∈ D.small ↔ ∀ i, ‖s i‖₊ ≤ X.ρ := hc.2.2.2.2.2.2.2.2.1
@@ -97,12 +97,12 @@ theorem genericShiftMapsOnto_of_thetaMapsIntoHenselization (hQ : BallPointLevels
   obtain ⟨H6, e6⟩ := hB Z j hj D H₀ hc
   classical
   refine ⟨H1 ∪ H2 ∪ H3 ∪ H4 ∪ H5 ∪ H6, fun c ϑ C' S hG hn Q'' hQ'' => ?_⟩
-  have L1 := e1 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, true_or, or_true])
+  have L1 := e1 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, true_or])
   have T2 := e2 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, true_or, or_true])
   have S3 := e3 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, true_or, or_true])
   have A4 := e4 c ϑ C' S hG (fun h hh => hn h (by simp only [Finset.mem_union, hh, true_or, or_true])) S3
   have A5 := e5 c ϑ C' S hG (fun h hh => hn h (by simp only [Finset.mem_union, hh, true_or, or_true])) S3
-  have B6 := e6 c ϑ C' S hG (fun h hh => hn h (by simp only [Finset.mem_union, hh, true_or, or_true])) S3
+  have B6 := e6 c ϑ C' S hG (fun h hh => hn h (by simp only [Finset.mem_union, hh, or_true])) S3
   have hL : D.Lev = levelSet Z := hc.1
   have hΘ : D.Θ = actParameter Z true := hc.2.1
   obtain ⟨lcsm, -, -, thi2, -, -, -, -⟩ := SpecializedParameterTranslation.specializedParam_mem_small_and_translate_snd_eq hc hj c

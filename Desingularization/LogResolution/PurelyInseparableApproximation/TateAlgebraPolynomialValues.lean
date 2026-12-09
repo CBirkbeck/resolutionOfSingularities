@@ -44,12 +44,15 @@ noncomputable def tateAlgebra : Subring H := (polynomialValues P w).topologicalC
 
 variable {P w}
 
+omit [IsUltrametricDist H] in
 lemma mem_polynomialValues_iff {x : H} : x ∈ polynomialValues P w ↔ ∃ A : MvPolynomial (Fin m) P, MvPolynomial.eval₂ P.subtype w A = x :=
   Iff.rfl
 
+omit [IsUltrametricDist H] in
 lemma mem_polynomialValues_of_mem {c : H} (hc : c ∈ P) : c ∈ polynomialValues P w :=
   ⟨MvPolynomial.C ⟨c, hc⟩, by simp⟩
 
+omit [IsUltrametricDist H] in
 lemma apply_mem_polynomialValues (i : Fin m) : w i ∈ polynomialValues P w := ⟨MvPolynomial.X i, by simp⟩
 
 lemma polynomialValues_le_tateAlgebra : polynomialValues P w ≤ tateAlgebra P w := Subring.le_topologicalClosure _
@@ -58,22 +61,26 @@ lemma coe_tateAlgebra_eq_closure : (tateAlgebra P w : Set H) = closure (polynomi
 
 lemma isClosed_tateAlgebra : IsClosed (tateAlgebra P w : Set H) := Subring.isClosed_topologicalClosure _
 
+omit [IsUltrametricDist H] in
 lemma eval_map_subtype (A : MvPolynomial (Fin m) P) :
     MvPolynomial.eval w (MvPolynomial.map P.subtype A) = MvPolynomial.eval₂ P.subtype w A :=
   MvPolynomial.eval_map _ _ _
 
+omit [IsUltrametricDist H] in
 lemma norm_coeff_le_norm_eval₂_of_isGaussVariables (hG : IsGaussVariables P w) (A : MvPolynomial (Fin m) P) (I : Fin m →₀ ℕ) :
     ‖((A.coeff I : P) : H)‖ ≤ ‖MvPolynomial.eval₂ P.subtype w A‖ := by
   have := hG.2 (MvPolynomial.map P.subtype A)
     (fun I => by rw [MvPolynomial.coeff_map]; exact (A.coeff I).2) I
   rwa [MvPolynomial.coeff_map, eval_map_subtype] at this
 
+omit [IsUltrametricDist H] in
 lemma eval₂_eq_tsum_coeff_mul_monomialEval (A : MvPolynomial (Fin m) P) :
     MvPolynomial.eval₂ P.subtype w A = ∑' I, ((A.coeff I : P) : H) * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w I := by
   rw [tsum_eq_sum (s := A.support) (fun I hI => by
     rw [MvPolynomial.notMem_support_iff.1 hI]; simp), MvPolynomial.eval₂_eq]
   rfl
 
+omit [IsUltrametricDist H] in
 lemma polynomialValues_subset_adjoinVariables : (polynomialValues P w : Set H) ⊆ (adjoinVariables P w : Set H) := by
   rintro _ ⟨A, rfl⟩
   exact MvPolynomial.eval₂_mem (fun I _ => (le_sup_left : P ≤ adjoinVariables P w) (A.coeff I).2)
@@ -83,6 +90,7 @@ lemma tateAlgebra_subset_closure_adjoinVariables {Pc : Subfield H} (hPc : (Pc : 
     (tateAlgebra P w : Set H) ⊆ Pc := by
   rw [coe_tateAlgebra_eq_closure, hPc]; exact closure_mono polynomialValues_subset_adjoinVariables
 
+omit [IsUltrametricDist H] in
 lemma exists_div_eq_of_mem_adjoinVariables {r : H} (hr : r ∈ adjoinVariables P w) : ∃ a ∈ polynomialValues P w, ∃ b ∈ polynomialValues P w, a / b = r := by
   have hsub : Subring.closure ((P : Set H) ∪ Set.range w) ≤ polynomialValues P w := by
     rw [Subring.closure_le]
@@ -97,6 +105,7 @@ lemma exists_div_eq_of_mem_adjoinVariables {r : H} (hr : r ∈ adjoinVariables P
 
 variable [CompleteSpace H]
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_monomialEval_le_one (hw : ∀ i, ‖w i‖ ≤ 1) (I : Fin m →₀ ℕ) : ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w I‖ ≤ 1 := by
   simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree zero_le_one hw I
 
@@ -108,6 +117,7 @@ lemma summable_coeff_mul_monomialEval_of_isRestricted (hw : ∀ i, ‖w i‖ ≤
     _ ≤ ‖coeff I c‖ := by
       rw [norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (norm_monomialEval_le_one hw I)
 
+omit [CompleteSpace H] in
 lemma norm_le_of_memTateAlgebra {ρ : ℝ} {y : H} (hw : ∀ i, ‖w i‖ ≤ 1) (h : MemTateAlgebra P w ρ y) : ‖y‖ ≤ ρ := by
   obtain ⟨c, -, hc, rfl⟩ := h
   have h0 : 0 ≤ ρ := (norm_nonneg _).trans (hc 0).2
@@ -156,7 +166,7 @@ lemma memTateAlgebra_norm_of_mem_tateAlgebra (hP : IsClosed (P : Set H)) (hG : I
   have hcoef : ∀ n k I, ‖(((A n).coeff I : P) : H) - (((A k).coeff I : P) : H)‖ ≤ max (ε n) (ε k) := by
     intro n k I
     have h1 := norm_coeff_le_norm_eval₂_of_isGaussVariables hG (A n - A k) I
-    rw [MvPolynomial.coeff_sub, MvPolynomial.eval₂_sub, hA', hA'] at h1
+    rw [AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.eval₂_sub, hA', hA'] at h1
     push_cast at h1
     refine h1.trans ?_
     rw [← dist_eq_norm]
@@ -210,6 +220,7 @@ lemma memTateAlgebra_norm_of_mem_tateAlgebra (hP : IsClosed (P : Set H)) (hG : I
         (fun n => by rw [dist_comm, dist_eq_norm]; exact hev n) hεlim
     exact tendsto_nhds_unique ht2 htend
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma memTateAlgebra_mono {ρ ρ' : ℝ} {y : H} (h : MemTateAlgebra P w ρ y) (hρ : ρ ≤ ρ') : MemTateAlgebra P w ρ' y := by
   obtain ⟨c, hr, hc, hy⟩ := h
   exact ⟨c, hr, fun I => ⟨(hc I).1, (hc I).2.trans hρ⟩, hy⟩

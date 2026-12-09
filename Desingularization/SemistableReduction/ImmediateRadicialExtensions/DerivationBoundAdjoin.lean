@@ -34,7 +34,7 @@ theorem exists_derivation_bound_on_sup_adjoin [IsAlgClosed Ω] (hIsoUp : Conjuga
     (hF : IsConjugateIsometric w F) (hFN : F ≤ N) (D : Derivation k N Ω) (C : ℝ≥0)
     (hC : ∀ a (ha : a ∈ F), w (D ⟨a, hFN ha⟩) ≤ C * w a) (G : Finset Ω)
     (hGs : ∀ g ∈ G, IsSeparable F g) (hGN : ∀ g ∈ G, g ∈ N) :
-    ∃ C' : ℝ≥0, ∀ a (ha : a ∈ F ⊔ adjoin k (G : Set Ω)) (haN : a ∈ N), w (D ⟨a, haN⟩) ≤ C' * w a := by
+    ∃ C' : ℝ≥0, ∀ a (_ : a ∈ F ⊔ adjoin k (G : Set Ω)) (haN : a ∈ N), w (D ⟨a, haN⟩) ≤ C' * w a := by
   classical
   induction G using Finset.induction_on with
   | empty =>
@@ -129,9 +129,9 @@ theorem hasBoundedDerivations_of_dual_basis (hDerExt : DerivationExtendsToSepara
   let E : Derivation k L Ω := ∑ x ∈ T, D x • dd x
   have hE : ∀ a, E a = ∑ x ∈ T, (D x : Ω) * dd x a := by
     intro a
-    rw [← Derivation.coeFnAddMonoidHom_apply, map_sum, Finset.sum_apply]
+    rw [← FunLike.coeAddMonoidHom_apply, map_sum, Finset.sum_apply]
     refine Finset.sum_congr rfl fun x _ => ?_
-    rw [Derivation.coeFnAddMonoidHom_apply, Derivation.smul_apply, Algebra.smul_def]
+    rw [FunLike.coeAddMonoidHom_apply, smul_apply, Algebra.smul_def]
     rfl
   have heq : D' = E := by
     apply (hDerExt K0 L hK0L hsep).2.1
@@ -140,8 +140,8 @@ theorem hasBoundedDerivations_of_dual_basis (hDerExt : DerivationExtendsToSepara
     rintro _ hx ⟨y, hy, rfl⟩
     have : (⟨(y : Ω), hx⟩ : L) = y := rfl
     rw [this, hD', hE, Finset.sum_eq_single y]
-    · rw [hdd y hy y hy, if_pos rfl, mul_one]
-    · intro z hz hzy; rw [hdd z hz y hy, if_neg (Ne.symm hzy), mul_zero]
+    · rw [hdd y hy y hy, ite_eq_left rfl, mul_one]
+    · intro z hz hzy; rw [hdd z hz y hy, ite_eq_right (Ne.symm hzy), mul_zero]
     · intro h; exact absurd hy h
   refine ⟨∑ x ∈ T, w (D x : Ω) * C x, fun g => ?_⟩
   rw [restrict_apply, restrict_apply, ← hD', heq, hE]

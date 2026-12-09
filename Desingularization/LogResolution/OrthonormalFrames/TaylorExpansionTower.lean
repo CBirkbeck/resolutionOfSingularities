@@ -19,11 +19,11 @@ theorem taylorExpansionIsTower {p : ℕ} [Fact p.Prime] : TaylorExpansionIsTower
         rw [coeff_zero_eq_constantCoeff_apply, ArtinSchreierIteration.constantCoeff_taylorSubConst])
     rw [this, map_zero]
   · have hm := hwm m I
-    rw [ArtinSchreierIteration.coeff_taylorSubConst, if_neg hI, sub_zero] at hm
+    rw [ArtinSchreierIteration.coeff_taylorSubConst, ite_eq_right hI, sub_zero] at hm
     rw [hw' m I ⟨hasseDeriv I (w m), hm⟩ hI rfl, ArtinSchreierIteration.coeff_pushCoeffs O ξ (hwm m I)]
     congr 1
     apply Subtype.ext
     show hasseDeriv I (w m) = coeff I (ArtinSchreierIteration.taylorSubConst w m)
-    rw [ArtinSchreierIteration.coeff_taylorSubConst, if_neg hI, sub_zero]
+    rw [ArtinSchreierIteration.coeff_taylorSubConst, ite_eq_right hI, sub_zero]
 
 end Desingularization.LogResolution.DeckTransformations

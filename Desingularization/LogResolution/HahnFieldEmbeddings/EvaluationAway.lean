@@ -31,7 +31,7 @@ theorem norm_pow_sub_pow_le {a b : F} {θ : ℝ} (hθ : 0 ≤ θ) (ha : ‖a‖ 
     (fun _ => ha) (fun _ => hb) (fun _ => hab)
   simpa using this
 
-theorem norm_div_sub_div_le_of_norm_sub_le {x₁ x₂ y₁ y₂ : F} {θ : ℝ} (hθ : 0 ≤ θ) (h₁ : ‖x₁ - y₁‖ ≤ θ * ‖y₁‖)
+theorem norm_div_sub_div_le_of_norm_sub_le {x₁ x₂ y₁ y₂ : F} {θ : ℝ} (_ : 0 ≤ θ) (h₁ : ‖x₁ - y₁‖ ≤ θ * ‖y₁‖)
     (h₂ : ‖x₂ - y₂‖ ≤ θ * ‖y₂‖) (hn : ‖x₂‖ = ‖y₂‖) :
     ‖x₁ / x₂ - y₁ / y₂‖ ≤ θ * ‖y₁ / y₂‖ := by
   by_cases hy : y₂ = 0

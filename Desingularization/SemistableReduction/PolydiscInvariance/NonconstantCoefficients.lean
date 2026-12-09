@@ -80,7 +80,7 @@ theorem mem_mvPowerSeriesCoeffIn_of_eval_eq_self (M : Subalgebra k L) (Q : Polyn
       · simpa using hZ0
       · rfl
     have hdiff : ∀ e, Finsupp.degree e < n → coeff e (Z - Z') = 0 := by
-      intro e he; rw [map_sub, hZ'c, if_pos he, sub_self]
+      intro e he; rw [map_sub, hZ'c, ite_eq_left he, sub_self]
     have key : ∀ m, ∀ e, Finsupp.degree e < n + 1 → coeff e (Q.coeff m * (Z ^ m - Z' ^ m)) = 0 := by
       intro m
       rcases m with _ | m
@@ -167,7 +167,7 @@ def nonconstCoeffMulSubalgebra (M : Subalgebra k L) (c : L) (σ : Type) : Subalg
     intro r
     classical
     refine ⟨fun d => (Subalgebra.algebraMap_mem (mvPowerSeriesCoeffIn M σ) r : _) d, fun d hd => ?_⟩
-    rw [MvPowerSeries.algebraMap_apply, coeff_C, if_neg hd]
+    rw [MvPowerSeries.algebraMap_apply, coeff_C, ite_eq_right hd]
     exact isMulOfMem_zero M c
 
 theorem nonconstCoeffMulSubalgebra_le_mvPowerSeriesCoeffIn (M : Subalgebra k L) (c : L) : nonconstCoeffMulSubalgebra M c σ ≤ mvPowerSeriesCoeffIn M σ := fun _ h => h.1
@@ -181,7 +181,7 @@ theorem C_mem_nonconstCoeffMulSubalgebra {M : Subalgebra k L} (c : L) {a : L} (h
   · rw [coeff_C]; split_ifs
     · exact ha
     · exact Subalgebra.zero_mem _
-  · rw [coeff_C, if_neg hd]; exact isMulOfMem_zero M c
+  · rw [coeff_C, ite_eq_right hd]; exact isMulOfMem_zero M c
 
 theorem C_mem_mvPowerSeriesCoeffIn {M : Subalgebra k L} {a : L} (ha : a ∈ M) : (C a : MvPowerSeries σ L) ∈ mvPowerSeriesCoeffIn M σ :=
   nonconstCoeffMulSubalgebra_le_mvPowerSeriesCoeffIn M 1 (C_mem_nonconstCoeffMulSubalgebra 1 ha)
@@ -226,9 +226,9 @@ theorem inv_mem_nonconstCoeffMulSubalgebra_and_mul_inv {M : Subalgebra k L} {c :
     intro d
     by_cases hd : d = 0
     · subst hd
-      rw [hWdef, map_sub, coeff_zero_eq_constantCoeff_apply, h1, coeff_one, if_pos rfl, sub_self]
+      rw [hWdef, map_sub, coeff_zero_eq_constantCoeff_apply, h1, coeff_one, ite_eq_left rfl, sub_self]
       exact isMulOfMem_zero M c
-    · rw [hWdef, map_sub, coeff_one, if_neg hd, sub_zero]; exact hU.2 d hd
+    · rw [hWdef, map_sub, coeff_one, ite_eq_right hd, sub_zero]; exact hU.2 d hd
   have hWM : W ∈ mvPowerSeriesCoeffIn M σ := Subalgebra.sub_mem _ (nonconstCoeffMulSubalgebra_le_mvPowerSeriesCoeffIn M c hU) (Subalgebra.one_mem _)
   have hW0 : constantCoeff W = 0 := by rw [hWdef, map_sub, h1, map_one, sub_self]
   have hV0 : constantCoeff V = 0 := by
@@ -250,7 +250,7 @@ theorem inv_mem_nonconstCoeffMulSubalgebra_and_mul_inv {M : Subalgebra k L} {c :
   refine ⟨⟨fun d => ?_, fun d hd => ?_⟩, hmul⟩
   · have : U⁻¹ = 1 + V := by rw [hVdef]; ring
     rw [this]; exact (Subalgebra.add_mem _ (Subalgebra.one_mem _) hVM) d
-  · have : coeff d U⁻¹ = coeff d V := by rw [hVdef, map_sub, coeff_one, if_neg hd, sub_zero]
+  · have : coeff d U⁻¹ = coeff d V := by rw [hVdef, map_sub, coeff_one, ite_eq_right hd, sub_zero]
     rw [this, heq, map_sub, map_neg, sub_eq_add_neg]
     exact isMulOfMem_add (isMulOfMem_neg (hWc d)) (isMulOfMem_neg (isMulOfMem_coeff_mul_of_mem_mvPowerSeriesCoeffIn hWc hVM d))
 

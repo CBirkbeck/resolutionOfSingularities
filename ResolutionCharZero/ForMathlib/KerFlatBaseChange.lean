@@ -10,10 +10,7 @@ namespace Hironaka
 private theorem mem_map_rTensor {R A' : Type*} [CommRing R] [CommRing A'] [Algebra R A']
     (K : Ideal R) (y : K ⊗[R] A') :
     (TensorProduct.lid R A') (LinearMap.rTensor A' K.subtype y) ∈ K.map (algebraMap R A') := by
-  induction y using TensorProduct.induction_on with
-  | zero =>
-      rw [map_zero, map_zero]
-      exact Submodule.zero_mem _
+  induction y using TensorProduct.inductionOn with
   | tmul k a =>
       have hka : (TensorProduct.lid R A') (LinearMap.rTensor A' K.subtype (k ⊗ₜ[R] a))
           = (k : R) • a := by simp

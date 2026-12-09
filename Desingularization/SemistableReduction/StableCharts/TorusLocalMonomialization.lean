@@ -27,11 +27,11 @@ theorem hasLocalMonomialization_adjoinTuple_of_isTorus {k Ω : Type u} [Field k]
         refine sup_le (fun y hy => hK y hy) ((adjoin_le_iff).2 ?_)
         rintro _ ⟨i', hi', rfl⟩
         show Φ.g (T i') = T i'
-        rw [hT i', if_neg (fun h => hi' (Set.mem_singleton_iff.2 h))]
+        rw [hT i', ite_eq_right (fun h => hi' (Set.mem_singleton_iff.2 h))]
       exact fun y hy => this hy
     have hTL : T i ∈ adjoinTuple K₀ T :=
       (le_sup_right : adjoin k (Set.range T) ≤ adjoinTuple K₀ T) (subset_adjoin k _ ⟨i, rfl⟩)
-    have hgt : Φ.g (T i) = T i * (1 + a l) := by rw [hT i, if_pos rfl]
+    have hgt : Φ.g (T i) = T i * (1 + a l) := by rw [hT i, ite_eq_left rfl]
     exact coeff_mul_pow_le_eval_of_map_eq_mul_one_add (fun c hc => hw c hc) hGa l Φ.g hg hFL hfix hTL hgt G (fun e => hF (hG e)) e
   refine hasLocalMonomialization_sup_adjoin_of_isGaussVariable (fun c hc => hw c hc) hEssFiniteType T (fun m hm => ⟨hne _, fun G hG e => ?_⟩) hE
   refine key ⟨m, hm⟩ (adjoinInitial K₀ T m) (sup_le_sup_left (adjoin.mono _ _ _ ?_) K₀) G hG e
@@ -44,7 +44,7 @@ theorem nnnorm_det_submatrix {F : Type*} [NormedField F] {I n : Type*} [Fintype 
     [DecidableEq n] (M : Matrix n n F) (σ τ : I ≃ n) : ‖(M.submatrix σ τ).det‖₊ = ‖M.det‖₊ := by
   have h : M.submatrix σ τ = (M.submatrix (τ.symm.trans σ) id).submatrix τ τ := by
     ext i j; simp
-  rw [h, Matrix.det_submatrix_equiv_self, Matrix.det_permute, nnnorm_mul]
+  rw [h, Matrix.det_submatrix_equiv_self, Matrix.det_permute, nnNorm_mul]
   rcases Int.units_eq_one_or (Equiv.Perm.sign (τ.symm.trans σ)) with h1 | h1 <;> simp [h1]
 
 theorem apply_mem_of_mem_sup_adjoin {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {L : IntermediateField k Ω}

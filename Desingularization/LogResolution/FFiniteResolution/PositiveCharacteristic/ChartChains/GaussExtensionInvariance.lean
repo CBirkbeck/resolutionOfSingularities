@@ -8,10 +8,12 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {w' : GlobalPresentations.SeminormPoint k K'} {w₁ w₂ : GlobalPresentations.SeminormPoint k K} (h1 : IsRestriction i w' w₁) (h2 : IsRestriction i w' w₂) : w₁ = w₂ :=
   seminormPoint_ext (h1.1.trans h2.1.symm) (funext fun f => (h1.2 f).trans (h2.2 f).symm)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isInvariantUnderUnitBall_of_isGaussExtension (hFL : BallAppending.FamilyProperties k) (hG : GaussExtensionProperties k) (hGC : GaussPointsOfCubes k) (hCubeUniqueUpToRelabelling : CubeUniqueUpToRelabelling k)
     {A₀ Ac : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K} {η : A₀.Point} {Ξ : IdealSheaf k Ac.K}
     {J₀ : IdealSheaf k A₀.K} {Q : Set (ι → ℝ)} (hin : LocalHypotheses A₀ Ac ic μ η Ξ J₀ Q) {r₀ : ι → ℝ} (hr₀ : r₀ ∈ Q)
@@ -57,6 +59,7 @@ theorem exists_isInvariantUnderUnitBall_of_isGaussExtension (hFL : BallAppending
     rw [pow_one, hπη']; exact ⟨(hr b).1.le, (hr b).2.le⟩) hζ'
   exact ⟨this.1, this.2.2 s' hs'St.1 hSA'⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPoint_of_mem {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) {R : Subalgebra k K}
     (hR : R ∈ W) : IsPoint R := by
   obtain ⟨⟨s, -, -, hs, hWs⟩, -⟩ := hW
@@ -65,6 +68,7 @@ theorem isPoint_of_mem {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace
   obtain ⟨A, hA, hRA⟩ := hR
   exact ⟨A, hs A hA, hRA⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegularAtCenter_pullbackIdeal_of_isGaussExtension (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFL : BallAppending.FamilyProperties k) (hG : GaussExtensionProperties k)
     {A₀ Ac : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K} {η : A₀.Point} {Ξ : IdealSheaf k Ac.K}
     {J₀ : IdealSheaf k A₀.K} {Q : Set (ι → ℝ)} (hin : LocalHypotheses A₀ Ac ic μ η Ξ J₀ Q) {r₀ : ι → ℝ} (hr₀ : r₀ ∈ Q)

@@ -56,12 +56,14 @@ def restrictAway (i : C) : (C → ℤ) →+ ({j // j ≠ i} → ℤ) where
   map_zero' := rfl
   map_add' _ _ := rfl
 
+omit [Fintype C] in
 theorem restrictAway_surjective (i : C) : Function.Surjective (restrictAway i) := by
   intro y
   refine ⟨fun j => if h : j = i then 0 else y ⟨j, h⟩, ?_⟩
   ext j
-  simp [restrictAway, dif_neg j.2]
+  simp [restrictAway, dite_eq_right j.2]
 
+omit [Fintype C] in
 theorem range_single_eq_ker_restrictAway (i : C) :
     (AddMonoidHom.single (fun _ : C => ℤ) i).range = (restrictAway i).ker := by
   ext x
@@ -79,6 +81,7 @@ theorem range_single_eq_ker_restrictAway (i : C) :
       simp only [restrictAway, AddMonoidHom.coe_mk, ZeroHom.coe_mk, Pi.zero_apply] at this
       simp [hj, this]
 
+omit [Fintype C] in
 theorem index_eq_index_map_restrictAway_mul_index_comap (i : C) (L : AddSubgroup (C → ℤ)) :
     L.index = (L.map (restrictAway i)).index * (L.comap (AddMonoidHom.single (fun _ : C => ℤ) i)).index := by
   have h1 := AddSubgroup.relIndex_mul_index (le_sup_left : L ≤ L ⊔ (restrictAway i).ker)
@@ -168,6 +171,7 @@ def starConeCoords {C' : Type} [DecidableEq C'] (o : C') (g : C' → C) (i : C) 
     simp only [Pi.add_apply]
     split_ifs <;> rfl
 
+omit [Fintype C] in
 theorem starConeCoords_surjective {C' : Type} [DecidableEq C'] (o : C') (g : C' → C) (i : C)
     (hinj : ∀ ξ ξ', ξ ≠ o → ξ' ≠ o → g ξ = g ξ' → ξ = ξ') (hgi : ∀ ξ, ξ ≠ o → g ξ ≠ i) :
     Function.Surjective (starConeCoords o g i) := by
@@ -179,15 +183,15 @@ theorem starConeCoords_surjective {C' : Type} [DecidableEq C'] (o : C') (g : C' 
   show (if ξ = o then y i else y (g ξ)) = μ ξ
   by_cases hξ : ξ = o
   · subst hξ
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     show (if i = i then μ ξ else _) = μ ξ
-    rw [if_pos rfl]
-  · rw [if_neg hξ]
+    rw [ite_eq_left rfl]
+  · rw [ite_eq_right hξ]
     have hex : ∃ ξ', ξ' ≠ o ∧ g ξ' = g ξ := ⟨ξ, hξ, rfl⟩
     have hc := hex.choose_spec
     have he : hex.choose = ξ := hinj _ _ hc.1 hξ hc.2
     show (if g ξ = i then μ o else if h : ∃ ξ', ξ' ≠ o ∧ g ξ' = g ξ then μ h.choose else 0) = μ ξ
-    rw [if_neg (hgi ξ hξ), dif_pos hex, he]
+    rw [ite_eq_right (hgi ξ hξ), dite_eq_left hex, he]
 
 end
 
@@ -204,7 +208,7 @@ theorem starSubdivisionFiniteIndexIff : StarSubdivisionFiniteIndexIff := by
     obtain ⟨l, hl, he⟩ := (hI _).1 hm
     refine ⟨n, hn, (hI0 _).2 ⟨l, hl, fun ξ => ?_⟩⟩
     have := he ξ.1
-    simpa [dif_neg ξ.2] using this
+    simpa [dite_eq_right ξ.2] using this
   · intro h μ
     obtain ⟨n, hn, hm⟩ := h (fun ξ => μ ξ.1)
     obtain ⟨l, hl, he⟩ := (hI0 _).1 hm
@@ -244,11 +248,11 @@ theorem starSubdivisionIndexLT : StarSubdivisionIndexLT := by
       show (if ξ = o then Function.update l i z i else Function.update l i z (g ξ)) = μ ξ
       by_cases hξ : ξ = o
       · subst hξ
-        rw [if_pos rfl, Function.update_self]
+        rw [ite_eq_left rfl, Function.update_self]
         have := he ξ
         rw [hS.1, ← hz] at this
         exact_mod_cast this.symm
-      · rw [if_neg hξ, Function.update_of_ne (hgi ξ hξ)]
+      · rw [ite_eq_right hξ, Function.update_of_ne (hgi ξ hξ)]
         have := he ξ
         rw [sum_mul_eq_apply_of_ne_of_isStarSubdivisionCone hS ξ hξ] at this
         exact_mod_cast this.symm
@@ -256,8 +260,8 @@ theorem starSubdivisionIndexLT : StarSubdivisionIndexLT := by
       refine ⟨l, hl, fun ξ => ?_⟩
       show ((if ξ = o then y i else y (g ξ) : ℤ) : ℚ) = _
       by_cases hξ : ξ = o
-      · subst hξ; rw [if_pos rfl, hS.1, h2]
-      · rw [if_neg hξ, sum_mul_eq_apply_of_ne_of_isStarSubdivisionCone hS ξ hξ, h1 _ (hgi ξ hξ)]
+      · subst hξ; rw [ite_eq_left rfl, hS.1, h2]
+      · rw [ite_eq_right hξ, sum_mul_eq_apply_of_ne_of_isStarSubdivisionCone hS ξ hξ, h1 _ (hgi ξ hξ)]
   have hsurj := starConeCoords_surjective o g i hS.2.2.1 hgi
   have hdvd : Λ'.index ∣ (replaceCoordBySum Λ v i).index := by
     rw [hΛ']; exact AddSubgroup.index_map_dvd _ hsurj

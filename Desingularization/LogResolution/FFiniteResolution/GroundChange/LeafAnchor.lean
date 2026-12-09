@@ -17,6 +17,7 @@ variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
 variable {k p}
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_pow_pow_mem_subground {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
     {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ} {hj : j + 1 ≤ n} (Y : DescentLevel p η t (j + 1) hj .flat) :
     ∀ m : Fin n, max j Y.sF ≤ (m : ℕ) → (m : ℕ) < Y.sF + Y.eF → (m : ℕ) ≠ j →
@@ -39,6 +40,7 @@ theorem exists_pow_pow_mem_subground {K P : Type u} [Field K] [Algebra k K] [Nor
 
 variable (k p)
 
+omit [Fact (Nat.Prime p)] in
 theorem fiberSystemCloseToConstantAtFlowStartOfWound_of_flowMovesApproxHomBounded (hH : FiberSystemCloseToConstantAtFlowStart k p) (hA : FlowMovesApproxHomBounded k p) (hL : NormSlopeLtOneOfRemovedCoord k p) : FiberSystemCloseToConstantAtFlowStartOfWound k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hkap F Δ hO hW W Z y Ψ l hGroundFieldMem hIL
   obtain ⟨ρ₃, hρ₃, hbd⟩ := hA K P v G η n t s e' j hj hη hFr hsj Y hs he hkap F Δ hO hW W
@@ -52,7 +54,7 @@ theorem fiberCloseToConstantOfRelativePBasis_of_fiberSystemEqSubstRestrictToFibe
   obtain ⟨c, hc, hciso, hΨ⟩ := hL K P v G η h1 h2 h3 h4 n t s e' j hj S y Ψ hF hsj hB hRS hFib
   obtain ⟨ρ, hρ, hP⟩ := hH
   have hp : 0 < p := (Fact.out : p.Prime).pos
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   refine ⟨max ρ 0, max_lt hρ one_pos, fun b hb hbe hjb => ?_⟩
   have hc0 : ∀ l, constantCoeff (c l) = 0 := fun l => (hc l).2
   have hs : HasSubst c := hasSubst_of_constantCoeff_zero hc0
@@ -61,12 +63,12 @@ theorem fiberCloseToConstantOfRelativePBasis_of_fiberSystemEqSubstRestrictToFibe
   have hbd : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ x - C (η x)) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub ⟨‖η x‖, fun I => hFib.ctr.contr _ I⟩ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _)
   have hz : subst c (fiberSubConstant S ⟨_, S.pow_mem x⟩) = Ψ (x ^ p ^ S.a) - C (η (x ^ p ^ S.a)) := by
     rw [fiberSubConstant, ← coe_substAlgHom hs, map_sub, coe_substAlgHom, subst_C, ← hΨ]
-    all_goals rfl
   show Desingularization.NonarchimedeanAnalysis.supNorm (fiberSubConstant S ⟨_, S.pow_mem x⟩) ≤ max ρ 0
   rw [← hciso _ (hasBoundedCoeffs_fiberSubConstant S _), hz, algHom_sub_C_pow_char_pow, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_pow hbd]
   have h0 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg (Ψ x - C (η x))
   exact (pow_le_of_le_one h0 (key.trans hρ.le) (pow_pos hp _).ne').trans (key.trans (le_max_left _ _))
 
+omit [Fact (Nat.Prime p)] in
 theorem anchorFlowCoeff_of_anchorStart_of_movingCoordMem (hA : FlowMovesApproxHomBounded k p) (hLay : LastCoordMemExactBasis k p) : NormSlopeLtOneOfRemovedCoord k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hkap F Δ hO hW W hmax hlt
   have hsj' : Y.sF ≤ j := le_of_max_le_right hmax
@@ -78,9 +80,10 @@ theorem anchorFlowCoeff_of_anchorStart_of_movingCoordMem (hA : FlowMovesApproxHo
   have h1 := hbd (Y.T.an.s0 i) 1 one_pos
   rw [hmv] at h1
   simp only [map_add, PowerSeries.coeff_C, PowerSeries.coeff_C_mul, PowerSeries.coeff_one_X, mul_one,
-    one_ne_zero, if_false, zero_add] at h1
+    one_ne_zero, ite_false, zero_add] at h1
   exact lt_of_le_of_lt h1 hρ₃
 
+omit [Fact (Nat.Prime p)] in
 theorem leafStep_of_leaf_of_anchorStart_of_movingCoordMem (hH : FiberSystemCloseToConstantAtFlowStart k p) (hA : FlowMovesApproxHomBounded k p) (hLay : LastCoordMemExactBasis k p) : FiberSystemCloseToConstantAtFlowStartOfWound k p :=
   fiberSystemCloseToConstantAtFlowStartOfWound_of_flowMovesApproxHomBounded k p hH hA (anchorFlowCoeff_of_anchorStart_of_movingCoordMem k p hA hLay)
 
@@ -91,6 +94,7 @@ variable {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDi
   {Y : DescentLevel p η t (j + 1) hj .flat} {W : Desingularization.LogResolution.ArtinSchreierFlows.LineFlow Y}
 
 open Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition in
+omit [Fact (Nat.Prime p)] in
 theorem startEmbedding_eq_of_flow_eq_C (Z : Desingularization.LogResolution.ArtinSchreierFlows.FlowStartData W) (x : Y.T.K') (hx : W.ψ x = PowerSeries.C x) :
     Z.κ x = Z.E.i x := by
   have hmem : Z.E.i (x : P) ∈ Z.N₀ := by
@@ -101,10 +105,11 @@ theorem startEmbedding_eq_of_flow_eq_C (Z : Desingularization.LogResolution.Arti
     rw [hx]
     rcases m with _ | m
     · simp [f, c]
-    · simp [f, c, PowerSeries.coeff_C])
+    · simp [f, c])
   rw [h1]; exact Z.Z.cst c f rfl
 
 open Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition in
+omit [Fact (Nat.Prime p)] in
 theorem norm_startEmbedding_sub_le (Z : Desingularization.LogResolution.ArtinSchreierFlows.FlowStartData W) (x : Y.T.K') {ρ : ℝ} (hρ : 0 ≤ ρ)
     (hx : ∀ m, 0 < m → ‖PowerSeries.coeff m (W.ψ x)‖ ≤ ρ) :
     ‖Z.κ x - Z.E.i x‖ ≤ ρ := by
@@ -153,6 +158,7 @@ theorem norm_startEmbedding_sub_le (Z : Desingularization.LogResolution.ArtinSch
 
 end
 
+omit [Fact (Nat.Prime p)] in
 theorem leafAnchor_of_anchorStart_of_orthonormalFlat (hA : FlowMovesApproxHomBounded k p) (hO : FlatLevelOrthonormalOverUnitBall k p) : ExistsLeafAnchor k p := by
   classical
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hkap F Δ hW W Z
@@ -216,7 +222,7 @@ theorem leafAnchor_of_anchorStart_of_orthonormalFlat (hA : FlowMovesApproxHomBou
     · exfalso; apply hnp
       show (A.s0 (σ0 i).1 : K) = Desingularization.LogResolution.ArtinSchreierFlows.lastCoord t hj
       have hlt' := (Fin.cast Y.l_eq i').isLt
-      have hce : ((Fin.cast Y.l_eq i' : Fin (j + 1)) : ℕ) = (i' : ℕ) := Fin.coe_cast Y.l_eq i'
+      have hce : ((Fin.cast Y.l_eq i' : Fin (j + 1)) : ℕ) = (i' : ℕ) := Fin.val_cast Y.l_eq i'
       rw [hi']; unfold Desingularization.LogResolution.ArtinSchreierFlows.lastCoord; congr 1; ext; simp; omega
   have has0 : ∀ i, ((al' (s0' i) : Z.κ.fieldRange) : Z.E.Q) = (Z.E.i.comp η).toRingHom (s0' i) := by
     intro i
@@ -230,10 +236,12 @@ theorem leafAnchor_of_anchorStart_of_orthonormalFlat (hA : FlowMovesApproxHomBou
   exact ⟨Desingularization.LogResolution.DeckTransformations.GroundFieldApproximation.mk A.kap A.e A.s A.pb A.fg hkt A.a A.kst _ _ s0' ss' hpb A.fin htr al' hle' has0 ρ' ρ'
     hρ'lt hρ'lt (fun b => hlnk _) hlnk A.kapq_le A.kst_le_kap, rfl, fun c hc hc' => rfl, hnotj⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem orthonormalFlat_of_orthonormality (hO : Desingularization.LogResolution.DeckTransformations.ForallOrthonormal k p) : FlatLevelOrthonormalOverUnitBall k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y hs he hkap
   exact hO K P η n 0 (j + 1) (n - (j + 1)) Y.T
 
+omit [Fact (Nat.Prime p)] in
 theorem leafAnchor_of_anchorStart_of_orthonormality (hA : FlowMovesApproxHomBounded k p) (hO : Desingularization.LogResolution.DeckTransformations.ForallOrthonormal k p) : ExistsLeafAnchor k p :=
   leafAnchor_of_anchorStart_of_orthonormalFlat k p hA (orthonormalFlat_of_orthonormality k p hO)
 
@@ -252,11 +260,11 @@ theorem movingCoord_mem_anchorBasis [CharP k p] : LastCoordMemExactBasis k p := 
     have hi := i.2
     rw [hGs i]
     by_cases h : (i : ℕ) < e0g
-    · rw [if_pos h, seqOfFin, dif_pos (by omega)]
+    · rw [ite_eq_left h, seqOfFin, dite_eq_left (by omega)]
       congr 1
       ext
       simp [g, h]
-    · rw [if_neg h, seqOfFin, dif_pos (by omega)]
+    · rw [ite_eq_right h, seqOfFin, dite_eq_left (by omega)]
       congr 1
       ext
       simp [g, h]

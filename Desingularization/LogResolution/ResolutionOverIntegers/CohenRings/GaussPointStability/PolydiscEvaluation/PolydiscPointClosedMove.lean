@@ -21,7 +21,7 @@ theorem polydiscPointIsClosedMove_of_evalParameterNormLtOne {k : Type u} [CommRi
   have hRL : S.chartRing ≤ laurentSubalgebra (k := k) S.c X'.v := hR K K' p O V κ red e₀ mt s₀ t₀ φ₀ hFrobeniusLiftBase hac hCy F₀ N l X' hb P hP S
   obtain ⟨E, hE⟩ := hL K K' p O V κ red e₀ mt s₀ t₀ φ₀ hFrobeniusLiftBase hac hCy F₀ N l X' hb P hP S
   obtain ⟨hnO, hdom, -, -, -, hOC, hle1⟩ := hCy ξ hξ
-  haveI := hdom
+  have := hdom
   have hu : untiltIdealNorm X'.F.X X'.F.π P = ((V.v (∏ i, S.τ i ^ S.c.C.α i) : NNReal) : ℝ) := by
     have e1 := UntiltChartLift.seminorm_eq_untiltNorm_lift hCy S.lift (boundaryMonomial S.c) S.c.C.monomial (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.toQuotient_boundaryMonomial S.c).symm
     simp only [IsScalarTower.coe_toAlgHom'] at e1
@@ -70,8 +70,8 @@ theorem polydiscPointIsClosedMove_of_evalParameterNormLtOne {k : Type u} [CommRi
     ⟨hspan, fun a s hs => ⟨hRaQ (toExtensionField_mem_chartRing S a), (pointOfEval_eval_of_mem_laurentSubalgebra S hRL ξ hξ e hadm hbdd _ (toExtensionField_mem_laurentSubalgebra S.c X'.v a)).trans (he.1 a s hs _)⟩,
       htilt⟩, hRaQ, ?_, ?_, ?_⟩
   · exact ⟨S.c, S.j, _, S.τ, S.τ, S.lift, hlQ, hsc, by
-      rw [if_neg Bool.false_ne_true, hdψ, hr]; exact hq.2⟩
-  · exact ⟨S.vb i, q.2.2 i, S.tilt i, htilt i, by rw [if_neg Bool.false_ne_true]; exact hγ i⟩
+      rw [ite_eq_right Bool.false_ne_true, hdψ, hr]; exact hq.2⟩
+  · exact ⟨S.vb i, q.2.2 i, S.tilt i, htilt i, by rw [ite_eq_right Bool.false_ne_true]; exact hγ i⟩
   · intro e' he' a _ hQ hLa
     rw [pointOfEval_eval_of_mem_laurentSubalgebra S hRL ξ hξ e hadm hbdd hQ hLa]
     exact DFunLike.congr_fun (isEvalAt_unique V S.c S.J S.vb X'.v q ξ e e' he he') ⟨a, hLa⟩
@@ -83,7 +83,7 @@ theorem polydiscPointIsClosedMove_of_evalParameterNormLtOne {k : Type u} [CommRi
     exact hinj a a.2 (hRL a.2) h
   · intro hrad hγ1
     exact ⟨hP, hQt, ⟨S.c, S.j, _, S.τ, S.τ, S.lift, hlQ, hsc, by
-      rw [if_pos rfl, hdψ, hr]; exact hrad⟩,
-      fun i => ⟨S.vb i, q.2.2 i, S.tilt i, htilt i, by rw [if_pos rfl]; exact hγ1 i⟩⟩
+      rw [ite_eq_left rfl, hdψ, hr]; exact hrad⟩,
+      fun i => ⟨S.vb i, q.2.2 i, S.tilt i, htilt i, by rw [ite_eq_left rfl]; exact hγ1 i⟩⟩
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation

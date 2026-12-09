@@ -10,15 +10,19 @@ namespace TowerExtensions
 namespace GaussBaseField
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_le {F M : IntermediateField k Ω} {m : ℕ} {x : Fin m → Ω} (hF : F ≤ M) (hx : ∀ i, x i ∈ M) :
     adjoinTuple F x ≤ M :=
   sup_le hF (IntermediateField.adjoin_le_iff.2 (by rintro _ ⟨i, rfl⟩; exact hx i))
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple (F : IntermediateField k Ω) {m : ℕ} (x : Fin m → Ω) (i : Fin m) : x i ∈ adjoinTuple F x :=
   (le_sup_right : adjoin k (Set.range x) ≤ adjoinTuple F x) (subset_adjoin k _ ⟨i, rfl⟩)
 
+omit [IsUltrametricDist Ω] in
 theorem le_adjoinTuple (F : IntermediateField k Ω) {m : ℕ} (x : Fin m → Ω) : F ≤ adjoinTuple F x := le_sup_left
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_comm (F : IntermediateField k Ω) {s N : ℕ} (v : Fin s → Ω) (a : Fin N → Ω) :
     adjoinTuple (adjoinTuple F v) a = adjoinTuple (adjoinTuple F a) v := by
   simp only [adjoinTuple]

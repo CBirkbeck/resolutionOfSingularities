@@ -144,7 +144,7 @@ theorem exists_monomial_mul_unit_of_mul_eq_monomial (hbb : KrullDimAssociatedGra
     refine ⟨∑ q ∈ A, (if hq : (q : Fin r → ℤ) - a ∈ Q then monomial H ⟨_, hq⟩ else 0) * h q, ?_⟩
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun q hq => ?_
-    rw [dif_pos (hd q hq), ← mul_assoc, ← monomial_add]
+    rw [dite_eq_left (hd q hq), ← mul_assoc, ← monomial_add]
     congr 2; apply Subtype.ext; simp
   obtain ⟨w, hw⟩ := factor A h a (hle A a hamin)
   obtain ⟨w', hw'⟩ := factor B h' b (hle B b hbmin)

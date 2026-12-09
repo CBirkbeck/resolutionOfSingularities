@@ -155,7 +155,7 @@ theorem exists_mem_centerSubalgebra_valuation_sub_lt_one (κ : Subfield Ω) (G :
 
 theorem exists_eq_sum_mul_coords_of_valuation_lt_one (κ : Subfield Ω) (G : Set Ω) {r' r₀ c₀ : ℕ} (x' : Fin r' → Ω) (hx : ∀ j, w (x' j) < 1)
     (h1 : ∀ f ∈ Algebra.adjoin κ (G ∪ Set.range x'), w f ≤ 1) (X : Fin r₀ → Ω) (y : Fin c₀ → Ω)
-    (hy : ∀ k, y k ∈ centerSubalgebra w (Algebra.adjoin κ G))
+    (_ : ∀ k, y k ∈ centerSubalgebra w (Algebra.adjoin κ G))
     (hm0 : ∀ g ∈ centerSubalgebra w (Algebra.adjoin κ G), w g < 1 → ∃ a : Fin r₀ → Ω, ∃ b : Fin c₀ → Ω,
       (∀ i, a i ∈ centerSubalgebra w (Algebra.adjoin κ G)) ∧ (∀ k, b k ∈ centerSubalgebra w (Algebra.adjoin κ G)) ∧
       g = ∑ i, X i * a i + ∑ k, y k * b k)
@@ -281,7 +281,7 @@ theorem exists_pos_exponent_of_valuation_lt_one {r r' : ℕ} (X : Fin r → Ω) 
     (hA : ∀ i, X i = ∏ j, x' j ^ A i j) (w : Valuation Ω ℝ≥0) (hlt : ∀ i, w (X i) < 1) (i : Fin r) :
     ∃ j, 0 < A i j := by
   by_contra h
-  push_neg at h
+  push Not at h
   have h1 : X i = 1 := by
     rw [hA i]; exact Finset.prod_eq_one fun j _ => by rw [Nat.le_zero.1 (h j), pow_zero]
   have h2 := hlt i
@@ -330,8 +330,8 @@ theorem ringKrullDim_centerSubalgebra_eq_of_valuation_sub_lt_one {k L : Type u} 
       exact ⟨z, Subtype.ext hz⟩
     rw [← ringKrullDim_eq_of_ringEquiv (RingEquiv.ofBijective f hbij),
       IsLocalization.AtPrime.ringKrullDim_eq_height (centerIdeal (w := v) C hC) (Localization.AtPrime (centerIdeal (w := v) C hC))]
-  haveI : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hAfg
-  haveI : Algebra.FiniteType k B := (Subalgebra.fg_iff_finiteType B).1 hBfg
+  have : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hAfg
+  have : Algebra.FiniteType k B := (Subalgebra.fg_iff_finiteType B).1 hBfg
   have hfA : IsFractionRing A L := isFractionRing_of_forall_eq_div hfrac
   have hfB : IsFractionRing B L := isFractionRing_of_forall_eq_div fun f => by
     obtain ⟨g, hg, h, hh, h0, rfl⟩ := hfrac f

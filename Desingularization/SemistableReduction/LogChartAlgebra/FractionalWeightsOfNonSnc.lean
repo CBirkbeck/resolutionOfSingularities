@@ -51,7 +51,7 @@ theorem exists_stratum_fractional_weights_of_ne_top (hI : CoherentIdealPropertie
       (∀ ξ, w ξ < 1) ∧ (∀ m ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π₀) η, ∃ z : ℤ, weightedOrderSum V (Desingularization.LogRegularModels.pullback X π₀) η w m = z) ∧
       2 ≤ (components V (Desingularization.LogRegularModels.pullback X π₀) η).ncard := by
   classical
-  letI : Fintype (components V (Desingularization.LogRegularModels.pullback X π₀) R₀) := (hL.fin K X π₀ V hG R₀ hR₀).fintype
+  let : Fintype (components V (Desingularization.LogRegularModels.pullback X π₀) R₀) := (hL.fin K X π₀ V hG R₀ hR₀).fintype
   obtain ⟨w, hwd, hw0, hwb⟩ := exists_fractional_weight_of_finiteIndex_ne_top hE (monomialLattice V (Desingularization.LogRegularModels.pullback X π₀) R₀) hS₀ hne
   obtain ⟨l, hl, hl0, hlT⟩ := exists_mem_nonneg_zero_set_eq (monomialLattice V (Desingularization.LogRegularModels.pullback X π₀) R₀) hS₀ {j | w j ≠ 0}
   obtain ⟨m₁, h₁, m₂, h₂, hl12⟩ := exists_mono_ord_sub_of_mem_monomialLattice hI hL hG hR₀ l hl

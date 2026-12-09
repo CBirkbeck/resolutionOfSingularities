@@ -8,7 +8,7 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] [Fact (ringExpChar Ω).Prime]
 variable {L : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} {r : Fin m → ℝ≥0}
 
-omit [Fact (ringExpChar Ω).Prime] in
+omit [Fact (ringExpChar Ω).Prime] [IsUltrametricDist Ω] in
 theorem hasSum_ite_zero_mul_pow (v Y : Ω) : HasSum (fun e : ℕ => (if e = 0 then v else 0) * Y ^ e) v := by
   convert hasSum_ite_eq 0 v using 1
   funext e

@@ -84,7 +84,7 @@ lemma restriction_flagBasisAmbient (a : Fin M) : T.restriction (flagBasisAmbient
     apply Subtype.ext; simp [flagBasisAmbient, flagBasis]
   rw [this, map_sum, HullSetting.restrictCoord]
   refine Finset.sum_congr rfl fun l _ => ?_
-  rw [map_mul, restrictionRingHom_apply hR, restrictionRingHom_apply hR, hR.cst _ (hOrthonormalFlag.mem a l), restriction_map_eq_hull_expansion hR, smul_eq_C_mul]
+  rw [map_mul, restrictionRingHom_apply hR, restrictionRingHom_apply hR, hR.cst _ (hOrthonormalFlag.mem a l), restriction_map_eq_hull_expansion, smul_eq_C_mul]
 
 noncomputable def flagBasisReduction (a : Fin M) : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P) :=
   Classical.choose (exists_mvPolynomial_eq_reduction_restriction hR (flagBasis_mem_adjoinClosure hOrthonormalFlag a) (norm_flagBasis_le_one hOrthonormalFlag a) (x := flagBasisAmbient hOrthonormalFlag a))

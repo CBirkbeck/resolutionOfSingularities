@@ -53,9 +53,9 @@ theorem valuation_det_dualDerivation_eq_one_of_unimodular {L : IntermediateField
     ext i j
     rw [Matrix.of_apply, hD, Matrix.mul_diagonal, Matrix.map_apply]
     rw [Finset.sum_eq_single j]
-    · rw [hd (E j) (E j) (σ j) (hσ j), if_pos rfl]
+    · rw [hd (E j) (E j) (σ j) (hσ j), ite_eq_left rfl]
     · intro l _ hl
-      rw [hd (E j) (E l) (σ l) (hσ l), if_neg (fun h => hl (E.injective h).symm)]
+      rw [hd (E j) (E l) (σ l) (hσ l), ite_eq_right (fun h => hl (E.injective h).symm)]
       simp
     · simp
   rw [hM, Matrix.det_mul, Matrix.det_diagonal, map_mul, map_prod]

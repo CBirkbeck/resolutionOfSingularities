@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem presentationChainWordProperties_of_torusPresentations (hB : SubalgebraSpectrumProperties k) (hVar : NormalVarietyProperties k) (hCoherentIdealProperties : CoherentIdealProperties k) (hIcl : IntegralClosureProperties k) (hNormalizedBlowupChartDescription : NormalizedBlowupChartDescription k) (hMod : NormalizedBlowupModelProperties k)
     (hA : CoeffSpanProperties k) (hT : HasTorusPresentations k) (hK : CoeffPreservationProperties k) : PresentationChainWordProperties k where
   at_iff := by

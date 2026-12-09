@@ -33,18 +33,18 @@ theorem mem_localHenselization_of_isHenselianRoot_adjoin (hw : ∀ c : k, c ≠ 
       (Algebra.adjoin_le (Set.singleton_subset_iff.2 (mem_adjoin_simple_self K θ₁)))
   have hR₁E : R₁ ≤ (E₁.restrictScalars k).toSubalgebra := localizationAtCenterSubalgebra_le_intermediateField hB₁E
   have hsep₁ : IsSeparable K θ₁ := h₁.isSeparable hKR
-  haveI : Algebra.IsSeparable K E₁ := (isSeparable_adjoin_iff_isSeparable _ _).2 fun x hx => by
+  have : Algebra.IsSeparable K E₁ := (isSeparable_adjoin_iff_isSeparable _ _).2 fun x hx => by
     rw [Set.mem_singleton_iff.1 hx]; exact hsep₁
   have hd0 : (derivative G).eval θ ≠ 0 := fun h0 => by
     have := h.2.2.2.2.1; rw [h0, map_zero] at this; exact zero_ne_one this
   have hsepE : IsSeparable E₁ θ :=
     isSeparable_of_simple_root h.1 (fun i => ⟨⟨G.coeff i, hR₁E (h.2.1 i)⟩, rfl⟩) h.2.2.2.1 hd0
   have hsep : IsSeparable K θ := IsSeparable.of_algebra_isSeparable_of_isSeparable (F := K) hsepE
-  haveI : FiniteDimensional K M := finiteDimensional_adjoin fun x hx => by
+  have : FiniteDimensional K M := finiteDimensional_adjoin fun x hx => by
     rcases hx with rfl | hx
     · exact hsep₁.isIntegral
     · rw [Set.mem_singleton_iff.1 hx]; exact hsep.isIntegral
-  haveI : Algebra.IsSeparable K M := (isSeparable_adjoin_iff_isSeparable _ _).2 fun x hx => by
+  have : Algebra.IsSeparable K M := (isSeparable_adjoin_iff_isSeparable _ _).2 fun x hx => by
     rcases hx with rfl | hx
     · exact hsep₁
     · rw [Set.mem_singleton_iff.1 hx]; exact hsep

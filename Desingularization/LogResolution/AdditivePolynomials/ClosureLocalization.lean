@@ -18,6 +18,7 @@ lemma norm_sum_lt_of_forall_lt {ι : Type*} [Fintype ι] [Nonempty ι] (t : ι �
   obtain ⟨i, -, hi⟩ := IsUltrametricDist.exists_norm_finsetSum_le (Finset.univ : Finset ι) t
   exact hi.trans_lt (h i)
 
+omit [IsUltrametricDist P] in
 lemma norm_evalMonomial_le_one {s N : ℕ} (z : Fin s → P) (hz : ∀ i, ‖z i‖ ≤ 1) (I : Fin s → Fin N) :
     ‖evalMonomial z I‖ ≤ 1 := by
   rw [evalMonomial, norm_prod]
@@ -34,7 +35,7 @@ def localizationSubring (C : Subring P) (f : C) (hf : (f : P) ≠ 0) : Subring P
   add_mem' := by
     rintro _ _ ⟨x, e, rfl⟩ ⟨x', e', rfl⟩
     refine ⟨x * f ^ e' + x' * f ^ e, e + e', ?_⟩
-    push_cast; rw [pow_add]; field_simp; try ring
+    push_cast; rw [pow_add]; field_simp
   zero_mem' := ⟨0, 0, by simp⟩
   neg_mem' := by
     rintro _ ⟨x, e, rfl⟩

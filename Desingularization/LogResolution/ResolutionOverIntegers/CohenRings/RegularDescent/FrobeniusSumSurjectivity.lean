@@ -11,6 +11,7 @@ section
 
 variable (p : ℕ) [Fact p.Prime] {κ : Type*} [Field κ] [CharP κ p] {A : Type*} [CommRing A] [CharP A p] {e m : ℕ}
 
+omit [Fact (Nat.Prime p)] [CharP A p] in
 theorem exists_monomial_eq_pow_mul_and_update {m : ℕ} (t : Fin m → A) (b : Fin m → Fin p) (j : Fin m) (v : Fin p) :
     ∃ R : A, NilpotentLifting.monomial t b = t j ^ (b j : ℕ) * R ∧ NilpotentLifting.monomial t (Function.update b j v) = t j ^ (v : ℕ) * R := by
   refine ⟨∏ i ∈ Finset.univ.erase j, t i ^ (b i : ℕ), ?_, ?_⟩
@@ -63,7 +64,7 @@ theorem exists_sub_frobeniusSum_mem_ker (red : A →+* κ) (s : Fin e → A) (t 
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [Fintype.sum_eq_single b0 (fun b hb => by simp [hb, zero_pow (Fact.out : p.Prime).ne_zero])]
   have hm0 : NilpotentLifting.monomial t b0 = 1 := by simp [NilpotentLifting.monomial, b0]
-  simp only [ite_true, if_true, weight]
+  simp only [ite_true, ite_true, weight]
   rw [hm0, mul_one, map_mul, map_pow, hd0, hk]
   simp only [NilpotentLifting.monomial, map_prod, map_pow]
   rfl

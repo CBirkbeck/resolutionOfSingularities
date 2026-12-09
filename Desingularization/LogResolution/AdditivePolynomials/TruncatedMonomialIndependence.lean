@@ -18,6 +18,7 @@ theorem order_prod {ι : Type*} (s : Finset ι) (f : ι → E⟦X⟧) :
   | empty => simp
   | insert a s ha ih => rw [Finset.prod_insert ha, order_mul, ih, Finset.sum_insert ha]
 
+omit [CharP E p] in
 theorem eq_zero_of_sum_mul_truncMonomial_mem_xPowPPowSubalgebra (M : ℕ) {m : ℕ} (χ : Fin m → E⟦X⟧) (hχ : ∀ l, χ l ∈ xPowPPowSubalgebra (E := E) p M) {r : ℕ}
     (β : Fin r → E⟦X⟧) (ex : Fin r → ℕ) (hinj : Function.Injective ex) (hexM : ∀ j, ex j < M)
     (hlead : ∀ j, coeff (p ^ ex j) (β j) ≠ 0) (hlow : ∀ j n, n < p ^ ex j → coeff n (β j) = 0)
@@ -32,7 +33,7 @@ theorem eq_zero_of_sum_mul_truncMonomial_mem_xPowPPowSubalgebra (M : ℕ) {m : �
     rw [Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.truncMonomial, order_prod]
     simp only [order_pow, hordβ, weight, Nat.cast_sum, Nat.cast_mul, nsmul_eq_mul]
   have hon : ∀ f : E⟦X⟧, f ≠ 0 → order f = ((order f).toNat : ℕ∞) :=
-    fun f hf => (ENat.coe_toNat (fun h => hf (order_eq_top.1 h))).symm
+    fun f hf => (ENat.natCast_toNat (fun h => hf (order_eq_top.1 h))).symm
   have hdivx : ∀ k, x k ≠ 0 → p ^ M ∣ (order (x k)).toNat := fun k hk => hxV k _ (coeff_order hk)
   let o : (Fin r → Fin p) → ℕ := fun k => (order (x k)).toNat + weight p ex k
   have hot : ∀ k, x k ≠ 0 → order (x k * Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.truncMonomial p β k) = ((o k : ℕ) : ℕ∞) := by

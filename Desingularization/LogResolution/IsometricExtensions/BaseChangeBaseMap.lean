@@ -28,11 +28,13 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma isPolydiscAutomorphism_X : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :=
   ⟨fun m => ⟨hasIntegralCoeffs_X m, by simp⟩, by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X]; simp⟩
 
 variable [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isIntegralConstantCoeffLtOne_of_constantCoeff_eq_zero {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (w m) ∧ constantCoeff (w m) = 0) : IsIntegralConstantCoeffLtOne w :=
   fun m => ⟨(hw m).1, by rw [(hw m).2, norm_zero]; exact one_pos⟩
 
@@ -67,6 +69,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K}
 
+omit [IsUltrametricDist P] in
 lemma isDeckTransformation_X (S : TangentModelData p ι t j) (hj : j ≤ n) : DeckTransformations.IsDeckTransformation S hj (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :=
   ⟨isPolydiscAutomorphism_X, fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self _, fun r c h _ => by simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self]⟩
 

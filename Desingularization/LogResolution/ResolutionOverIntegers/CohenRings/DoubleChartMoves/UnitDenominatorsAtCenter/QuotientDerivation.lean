@@ -31,6 +31,7 @@ include hN hL hDπ
 theorem quotientDerivation_mk (a : A) : onQuotient D (Ideal.Quotient.mk (Ideal.span {π}) a) = D a :=
   map_eq_of_mk_eq hN D hL hDπ (Function.surjInv_eq (f := Ideal.Quotient.mk (Ideal.span {π})) Ideal.Quotient.mk_surjective _)
 
+omit hN hDπ in
 theorem map_one_eq_zero : D 1 = 0 := by
   have h := hL 1 1
   rw [one_mul, one_smul] at h
@@ -44,7 +45,7 @@ theorem quotientDerivation_add (f g : A ⧸ Ideal.span {π}) : onQuotient D (f +
 theorem quotientDerivation_mul (f g : A ⧸ Ideal.span {π}) :
     letI := quotientModule π hN
     onQuotient D (f * g) = f • onQuotient D g + g • onQuotient D f := by
-  letI := quotientModule π hN
+  let := quotientModule π hN
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective f
   obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective g
   rw [← map_mul, quotientDerivation_mk hN D hL hDπ, quotientDerivation_mk hN D hL hDπ, quotientDerivation_mk hN D hL hDπ, hL]
@@ -53,12 +54,12 @@ theorem quotientDerivation_mul (f g : A ⧸ Ideal.span {π}) :
 def kerSubring : Subring (A ⧸ Ideal.span {π}) where
   carrier := {f | onQuotient D f = 0}
   mul_mem' {f g} hf hg := by
-    letI := quotientModule π hN
+    let := quotientModule π hN
     simp only [Set.mem_ofPred_eq] at *
     rw [quotientDerivation_mul hN D hL hDπ, hf, hg, smul_zero, smul_zero, add_zero]
   one_mem' := by
     show onQuotient D 1 = 0
-    rw [← map_one (Ideal.Quotient.mk (Ideal.span {π})), quotientDerivation_mk hN D hL hDπ, map_one_eq_zero hN D hL hDπ]
+    rw [← map_one (Ideal.Quotient.mk (Ideal.span {π})), quotientDerivation_mk hN D hL hDπ, map_one_eq_zero D hL]
   add_mem' {f g} hf hg := by
     simp only [Set.mem_ofPred_eq] at *
     rw [quotientDerivation_add hN D hL hDπ, hf, hg, add_zero]
@@ -78,7 +79,7 @@ theorem mk_mem_constants_iff (a : A) : Ideal.Quotient.mk (Ideal.span {π}) a ∈
 
 theorem mem_constants_of_mul_unit_mem {f w : A ⧸ Ideal.span {π}} (hw : IsUnit w) (h1 : f * w ∈ kerSubring hN D hL hDπ)
     (h2 : w ∈ kerSubring hN D hL hDπ) : f ∈ kerSubring hN D hL hDπ := by
-  letI := quotientModule π hN
+  let := quotientModule π hN
   rw [mem_constants_iff] at *
   have h := quotientDerivation_mul hN D hL hDπ f w
   rw [h1, h2, smul_zero, zero_add] at h
@@ -107,13 +108,13 @@ theorem map_eq_zero_of_formallyUnramified [Algebra.FormallyUnramified (IntegralC
     (hP : ∀ p, D (MvPolynomial.aeval (R := ℤ) (Sum.elim X (Sum.elim θB ω)) p) = 0)
     (hπ : ∃ p, MvPolynomial.aeval (R := ℤ) (Sum.elim X (Sum.elim θB ω)) p = π) (a : A) : D a = 0 := by
   have hDπ : D π = 0 := by obtain ⟨p, rfl⟩ := hπ; exact hP p
-  letI := quotientModule π hN
+  let := quotientModule π hN
   have hz : ∀ p, Ideal.Quotient.mk (Ideal.span {π}) (MvPolynomial.aeval (R := ℤ) (Sum.elim X (Sum.elim θB ω)) p) ∈
       kerSubring hN D hL hDπ := fun p => (mk_mem_constants_iff hN D hL hDπ _).mpr (hP p)
   let t : E →+* A ⧸ Ideal.span {π} := sb.comp τ.tau
-  letI : Module E N := Module.compHom N t
-  letI : Module (IntegralCoordinateRing kb r M) N := Module.compHom N (t.comp (algebraMap (IntegralCoordinateRing kb r M) E))
-  haveI : IsScalarTower (IntegralCoordinateRing kb r M) E N := ⟨fun p e n => by
+  let : Module E N := Module.compHom N t
+  let : Module (IntegralCoordinateRing kb r M) N := Module.compHom N (t.comp (algebraMap (IntegralCoordinateRing kb r M) E))
+  have : IsScalarTower (IntegralCoordinateRing kb r M) E N := ⟨fun p e n => by
     show t (p • e) • n = t (algebraMap _ E p) • (t e • n)
     rw [Algebra.smul_def, map_mul, mul_smul]⟩
   have htP : ∀ p, onQuotient D (t (algebraMap (IntegralCoordinateRing kb r M) E p)) = 0 := fun p => by

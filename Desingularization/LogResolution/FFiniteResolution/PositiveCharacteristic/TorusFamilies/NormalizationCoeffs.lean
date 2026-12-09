@@ -51,7 +51,7 @@ theorem hasCoeffsIn_of_mem_spec_normalization (hK : PreservationProperties k) (h
     refine hK.cic hzN hzn hD (fun n => ?_)
     rw [← map_pow, ← map_mul]
     exact hAz _ (hdn n)
-  have hnorm : ∀ x ∈ GlobalPresentations.normalization A, HasCoeffsIn (z : Set K) (τ x) := hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) τ hint
+  have hnorm : ∀ x ∈ GlobalPresentations.normalization A, HasCoeffsIn (z : Set K) (τ x) := hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) τ hint
   obtain ⟨-, -, hloc⟩ := hB.spec_iff.1 hR
   intro f hf
   obtain ⟨a, ha, b, hb, hbU, rfl⟩ := hloc f hf

@@ -13,6 +13,7 @@ section
 variable {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [Field kb] {red : Λ →+* kb} {mt : ℕ} {t : Fin mt → Λ} {KV : Type u} [Field KV] [Algebra Λ KV] {jj : ℕ} {FV : EquivariantBoundaryVariety Λ KV jj}
   {TD : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltProductData Vp Λ kb red KV t jj FV} {ek : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.IsSurjectiveReductionWithKernel p red t}
 
+omit [Fact (Nat.Prime p)] in
 theorem definingEquation_mem_span_p_prod_coord_pow {n : ℕ} {S : Type u} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) :
     C.definingEquation p ∈ Ideal.span ({(p : S), ∏ i, C.coord i ^ C.α i} : Set S) :=
   Ideal.mem_span_pair.2 ⟨1, -C.g, by simp only [StrictLogChart.definingEquation, StrictLogChart.monomial]; ring⟩

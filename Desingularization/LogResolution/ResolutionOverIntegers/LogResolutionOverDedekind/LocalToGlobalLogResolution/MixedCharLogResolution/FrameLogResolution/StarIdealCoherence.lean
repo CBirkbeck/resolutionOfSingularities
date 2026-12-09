@@ -11,10 +11,12 @@ section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {πb : IdealSheaf k K} {T : EtaleChartStructure k}
   {V : PointSpace k K}
 
+omit [FaithfulSMul k K] in
 theorem spanIn_singleton_one (R : Subalgebra k K) : spanIn R {1} = R :=
   Set.Subset.antisymm (spanIn_subset_self (Set.singleton_subset_iff.mpr R.one_mem))
     (subset_spanIn_of_isUnitIn_mem (Submodule.subset_span rfl) (NormalAffineChart.isUnitIn_one R))
 
+omit [FaithfulSMul k K] in
 theorem ne_top_of_two_le_ncard_components {π : IdealSheaf k K} {η : Subalgebra k K} (h : 2 ≤ (components V π η).ncard) : η ≠ ⊤ := by
   rintro rfl
   have hsub : components V π ⊤ ⊆ {⊤} := fun ξ hξ => by
@@ -40,6 +42,7 @@ theorem isOpenSubspace_setOf_not_le_finite (hI : IdealSheafProperties k) (hVar :
 
 variable {η : Subalgebra k K} {w : components V (πb) η → ℚ}
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_one_mem {π : IdealSheaf k K} {R : Subalgebra k K} {m : K} (h1 : (1 : K) ∈ π R) (hm : m ∈ boundaryMonoid π R) :
     IsUnitIn R m := by
   obtain ⟨-, n, hn⟩ := hm.2.2 h1
@@ -50,7 +53,8 @@ theorem isUnitIn_of_one_mem {π : IdealSheaf k K} {R : Subalgebra k K} {m : K} (
   have : m⁻¹ = (g : K) := by rw [eq_comm, ← mul_eq_one_iff_eq_inv₀ hm.2.1]; exact hg'
   rw [this]; exact g.2
 
-theorem one_notMem_boundaryIdeal_of_le (hL : OrdIsMonoidValuation k) (hGS : StarSubdivisionSetting T πb V η) {R : Subalgebra k K} (hR : R ∈ V) (hRη : R ≤ η)
+omit [FaithfulSMul k K] in
+theorem one_notMem_boundaryIdeal_of_le (_ : OrdIsMonoidValuation k) (hGS : StarSubdivisionSetting T πb V η) {R : Subalgebra k K} (hR : R ∈ V) (hRη : R ≤ η)
     (hne : (components V (πb) η).Nonempty) : (1 : K) ∉ πb R := by
   obtain ⟨ξ, hξV, hηξ, hc⟩ := hne
   obtain ⟨-, g, hg, hgu, -⟩ := hc

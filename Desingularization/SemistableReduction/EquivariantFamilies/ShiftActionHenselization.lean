@@ -12,6 +12,7 @@ variable {k κ : Type u} [Field k] [Field κ] [Algebra k κ]
   {u : Desingularization.AbsorbingWords.RealHahnSeries κ} {e : Desingularization.AbsorbingWords.RealHahnSeries κ} {θ : Desingularization.AbsorbingWords.RealHahnSeries κ} {G : Polynomial (MvPolynomial Ch.CoordinateIndex k)}
   {N : ℕ} {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)]
 
+omit [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem evalPoint_mem_adjoinTuple (b : Desingularization.AbsorbingWords.RealHahnSeries κ) (hb : b ∈ adjoinTuple (K ⊔ k⟮u⟯) a) (q : ValuationIntegerPolynomialRing K u) :
     Desingularization.HenselianFunctions.evalPoint (restrictPoint (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)).val (valuationAdjoin K u).integer) ![b] q ∈
       adjoinTuple (K ⊔ k⟮u⟯) a := by
@@ -21,6 +22,7 @@ theorem evalPoint_mem_adjoinTuple (b : Desingularization.AbsorbingWords.RealHahn
   | mul_X p i hp =>
     rw [map_mul, Subsingleton.elim i 0, evalPoint_restrictPoint_X]; exact mul_mem hp hb
 
+omit [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem shiftAction_theta_mem_henselization (hHenselizationIsImmediateIdempotent : ImmediateExtensions.HenselizationIsImmediateIdempotent k (Desingularization.AbsorbingWords.RealHahnSeries κ) (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)))
     (hHF : LocalMonomialization.HenselizationProperties k (Desingularization.AbsorbingWords.RealHahnSeries κ) (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ))) (H : ShiftHypotheses Ch j r u) (he : e = 1 ∨ e = -1)
     (htriv : ∀ c : k, ‖algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c‖ ≤ 1) (hstd : Ch.IsStandardEtale θ G)
@@ -37,7 +39,7 @@ theorem shiftAction_theta_mem_henselization (hHenselizationIsImmediateIdempotent
   have hAdm : Desingularization.HenselianFunctions.IsAdmissible (maxIdealPolynomial K u) π :=
     Desingularization.HenselianFunctions.Overconvergence.isAdmissible_evalPoint (valuationAdjoin K u) (valuationAdjoin K u).integer le_rfl _ (fun x => isPointOverValuation_val x.1) _
       (fun i => by rw [Subsingleton.elim i 0]; exact hb1)
-  set Gp := G.map (shiftedCoordinateEval Ch j htriv e (mul_mem_sup_adjoin H he) (norm_mul_lt_one H he).le)
+  set Gp := G.map (shiftedCoordinateEval Ch j htriv e (mul_mem_sup_adjoin he) (norm_mul_lt_one H he).le)
   have hLh : (L : Set (Desingularization.AbsorbingWords.RealHahnSeries κ)) ⊆ Desingularization.henselization (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) L := (hHenselizationIsImmediateIdempotent L).2.1
   have hθπ : π (C (rootInInteger Ch u hstd)) = θ := by rw [evalPoint_restrictPoint_C]; rfl
   have hev : ∀ (p : Polynomial (ValuationIntegerPolynomialRing K u)) y, (p.map π).eval (π y) = π (p.eval y) := fun p y =>
@@ -52,9 +54,9 @@ theorem shiftAction_theta_mem_henselization (hHenselizationIsImmediateIdempotent
     rw [normValuation_apply, ← NNReal.coe_le_coe]; exact norm_root_le_one Ch hstd
   have hval : ‖(Gp.map π).eval θ‖ < 1 := by
     rw [← hθπ, hev]
-    exact hAdm.2 _ (eval_map_shiftedCoordinateEval_mem_maxIdealPolynomial Ch j u htriv hstd e (mul_mem_sup_adjoin H he) (norm_mul_lt_one H he))
+    exact hAdm.2 _ (eval_map_shiftedCoordinateEval_mem_maxIdealPolynomial Ch j u htriv hstd e (mul_mem_sup_adjoin he) (norm_mul_lt_one H he))
   have hder : ‖(Polynomial.derivative (Gp.map π)).eval θ‖ = 1 := by
-    obtain ⟨c, hc⟩ := exists_mul_derivative_eval_sub_one_mem_maxIdealPolynomial Ch j u htriv hstd e (mul_mem_sup_adjoin H he) (norm_mul_lt_one H he)
+    obtain ⟨c, hc⟩ := exists_mul_derivative_eval_sub_one_mem_maxIdealPolynomial Ch j u htriv hstd e (mul_mem_sup_adjoin he) (norm_mul_lt_one H he)
     rw [Polynomial.derivative_map, ← hθπ, hev]
     have h2 := hAdm.2 _ hc
     rw [RingHom.map_sub, map_mul, map_one] at h2
@@ -68,16 +70,17 @@ theorem shiftAction_theta_mem_henselization (hHenselizationIsImmediateIdempotent
     nlinarith [norm_nonneg (π c), norm_nonneg (π ((Polynomial.derivative Gp).eval (C (rootInInteger Ch u hstd))))]
   obtain ⟨θ', hθ', hroot', hnear⟩ := (hHF L).2.2.1 (Gp.map π) θ hc1 (hLh hθL) hθ1 (by
     rw [normValuation_apply, normValuation_apply, ← NNReal.coe_lt_coe]
-    simp only [coe_nnnorm, NNReal.coe_pow]
+    simp only [coe_nnNorm, NNReal.coe_pow]
     rw [hder]; simpa using hval)
   have hnear' : ‖θ' - π (C (rootInInteger Ch u hstd))‖ < 1 := by
     rw [hθπ]
-    rw [normValuation_apply, normValuation_apply, ← NNReal.coe_lt_coe, coe_nnnorm, coe_nnnorm, hder] at hnear
+    rw [normValuation_apply, normValuation_apply, ← NNReal.coe_lt_coe, coe_nnNorm, coe_nnNorm, hder] at hnear
     exact hnear
   unfold shiftedRootPresentation
   rw [rootOfPoint_eq hS π hAdm θ' hroot' hnear']
   exact hθ'
 
+omit [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem apply_mem_henselization_adjoinTuple (hHenselizationIsImmediateIdempotent : ImmediateExtensions.HenselizationIsImmediateIdempotent k (Desingularization.AbsorbingWords.RealHahnSeries κ) (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)))
     (hHF : LocalMonomialization.HenselizationProperties k (Desingularization.AbsorbingWords.RealHahnSeries κ) (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ))) (H : ShiftHypotheses Ch j r u) (he : e = 1 ∨ e = -1)
     (htriv : ∀ c : k, ‖algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c‖ ≤ 1) (hstd : Ch.IsStandardEtale θ G)
@@ -114,7 +117,7 @@ theorem apply_mem_henselization_adjoinTuple (hHenselizationIsImmediateIdempotent
     · exact adjoin_le_iff.2 fun y hy => by
         rw [mem_singleton_iff.1 hy]; exact subset_adjoin k _ (Or.inr (mem_insert _ _))
     · exact adjoin_le_iff.2 fun y hy => subset_adjoin k _ (Or.inr (Or.inr hy))
-  have hs1 : ‖(e * b)‖ ≤ 1 := norm_mul_le_one_of_norm_le_one H he hb1
+  have hs1 : ‖(e * b)‖ ≤ 1 := norm_mul_le_one_of_norm_le_one he hb1
   have heb : e * b ∈ adjoinTuple (K ⊔ k⟮u⟯) a := by
     rcases he with he | he <;> rw [he]
     · simpa using hb

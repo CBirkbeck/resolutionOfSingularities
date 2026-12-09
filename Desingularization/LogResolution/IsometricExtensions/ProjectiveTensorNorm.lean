@@ -15,8 +15,7 @@ theorem contract_tmul (φ : V →ₗ[K] K) (x : V) (w : W) : contract φ (x ⊗�
 
 theorem exists_eq_sum_tmul (z : V ⊗[K] W) :
     ∃ (m : ℕ) (y : Fin m → V) (n : Fin m → W), z = ∑ t, y t ⊗ₜ[K] n t := by
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, Fin.elim0, Fin.elim0, by simp⟩
+  induction z using TensorProduct.inductionOn with
   | tmul a b => exact ⟨1, fun _ => a, fun _ => b, by simp⟩
   | add x y hx hy =>
     obtain ⟨m, y1, n1, rfl⟩ := hx
@@ -46,12 +45,14 @@ section
 variable {P E N : Type*} [NormedField P] [IsUltrametricDist P] [NormedField E] [IsUltrametricDist E]
   [NormedField N] [IsUltrametricDist N] [Algebra P E] [Algebra P N]
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] in
 theorem isOrthonormal_right_of_sumElim {a b : ℕ} {u : Fin a → E} {w : Fin b → E} (h : IsOrthonormal (P := P) (Sum.elim u w)) :
     IsOrthonormal (P := P) w := by
   refine ⟨fun i => h.1 (Sum.inr i), fun c i => ?_⟩
   have := h.2 (Sum.elim 0 c) (Sum.inr i)
   simpa [Fintype.sum_sum_type] using this
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] in
 theorem norm_coord_le_of_mem_span {ι : Type*} [Fintype ι] {U : ι → E}
     (hU : ∀ (c : ι → P) i, ‖c i‖ ≤ ‖∑ j, c j • U j‖) {φ : E →ₗ[P] P} {r : ι}
     [DecidableEq ι] (hφ : ∀ q, φ (U q) = if q = r then 1 else 0) {y : E}
@@ -65,6 +66,7 @@ noncomputable def projectiveTensorNorm (z : E ⊗[P] N) : ℝ :=
   sInf {C : ℝ | 0 ≤ C ∧ ∃ (m : ℕ) (y : Fin m → E) (n : Fin m → N),
     z = ∑ t, y t ⊗ₜ[P] n t ∧ ∀ t, ‖y t‖ * ‖n t‖ ≤ C}
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] [IsUltrametricDist N] in
 theorem projectiveTensorNorm_bound_set_nonempty (z : E ⊗[P] N) : {C : ℝ | 0 ≤ C ∧ ∃ (m : ℕ) (y : Fin m → E)
     (n : Fin m → N), z = ∑ t, y t ⊗ₜ[P] n t ∧ ∀ t, ‖y t‖ * ‖n t‖ ≤ C}.Nonempty := by
   obtain ⟨m, y, n, h⟩ := exists_eq_sum_tmul z
@@ -73,11 +75,13 @@ theorem projectiveTensorNorm_bound_set_nonempty (z : E ⊗[P] N) : {C : ℝ | 0 
   exact Finset.single_le_sum (f := fun t => ‖y t‖ * ‖n t‖) (fun t _ => by positivity)
     (Finset.mem_univ t)
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] [IsUltrametricDist N] in
 theorem projectiveTensorNorm_le_of_eq_sum_tmul {z : E ⊗[P] N} {m : ℕ} {y : Fin m → E} {n : Fin m → N}
     (h : z = ∑ t, y t ⊗ₜ[P] n t) {C : ℝ} (hC : 0 ≤ C) (hb : ∀ t, ‖y t‖ * ‖n t‖ ≤ C) :
     projectiveTensorNorm P z ≤ C :=
   csInf_le ⟨0, fun _ hx => hx.1⟩ ⟨hC, m, y, n, h, hb⟩
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] [IsUltrametricDist N] in
 theorem projectiveTensorNorm_nonneg (z : E ⊗[P] N) : 0 ≤ projectiveTensorNorm P z :=
   le_csInf (projectiveTensorNorm_bound_set_nonempty z) fun _ hx => hx.1
 
@@ -85,6 +89,7 @@ variable (hE : ∀ c : P, ‖algebraMap P E c‖ = ‖c‖) (hN : ∀ c : P, ‖
   (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
 include hE hN hsph hon
 
+omit [IsUltrametricDist P] in
 theorem norm_coeff_le_of_sum_tmul_eq {a : ℕ} (v : Fin a → E) (hv : IsOrthonormal (P := P) v) (mm : Fin a → N) {m : ℕ}
     (y : Fin m → E) (n : Fin m → N) (h : ∑ r, v r ⊗ₜ[P] mm r = ∑ t, y t ⊗ₜ[P] n t) {C : ℝ}
     (hC : 0 ≤ C) (hb : ∀ t, ‖y t‖ * ‖n t‖ ≤ C) (r : Fin a) : ‖mm r‖ ≤ C := by
@@ -104,11 +109,13 @@ theorem norm_coeff_le_of_sum_tmul_eq {a : ℕ} (v : Fin a → E) (hv : IsOrthono
   calc ‖φ (y t)‖ * ‖n t‖ ≤ ‖y t‖ * ‖n t‖ := mul_le_mul_of_nonneg_right hφt (norm_nonneg _)
     _ ≤ C := hb t
 
+omit [IsUltrametricDist P] in
 theorem norm_coeff_le_projectiveTensorNorm {a : ℕ} (v : Fin a → E) (hv : IsOrthonormal (P := P) v) (mm : Fin a → N) {z : E ⊗[P] N}
     (h : z = ∑ r, v r ⊗ₜ[P] mm r) (r : Fin a) : ‖mm r‖ ≤ projectiveTensorNorm P z :=
   le_csInf (projectiveTensorNorm_bound_set_nonempty z) fun _ ⟨hC, _, y, n, h', hb⟩ =>
     norm_coeff_le_of_sum_tmul_eq hE hN hsph hon v hv mm y n (h.symm.trans h') hC hb r
 
+omit [IsUltrametricDist N] [IsUltrametricDist P] hN in
 theorem exists_isOrthonormal_eq_sum_tmul (z : E ⊗[P] N) : ∃ (d : ℕ) (v : Fin d → E) (mm : Fin d → N),
     IsOrthonormal (P := P) v ∧ z = ∑ r, v r ⊗ₜ[P] mm r := by
   obtain ⟨m, y, n, rfl⟩ := exists_eq_sum_tmul z

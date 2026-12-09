@@ -169,6 +169,7 @@ theorem blowup_identification :
     BlowupIdentification k :=
   blowupIdentification (k := k) (BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k) (BirationalAlgebra.ChartProperties.integralClosureAxioms k)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem conormalGenOfDeltaPrincipal :
     ConormalGenOfDeltaPrincipal k :=
   Desingularization.SemistableReduction.SingularLocusIdeals.conormalGenOfDeltaPrincipal (k := k) (BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k)
@@ -252,6 +253,7 @@ theorem existsRefinementOfSmallerCodim (hChF : Desingularization.SemistableReduc
     (sncLogCoordProperties hGoodChart hMonoForm) hLocEx hFacts.so (BirationalAlgebra.ChartProperties.normalVarietyProperties k) (BirationalAlgebra.ChartProperties.idealSheafAxioms k)
     (BirationalAlgebra.ChartProperties.normalizedBlowupChartDescription k) (BirationalAlgebra.ChartProperties.normalizedBlowupProperties k) (BirationalAlgebra.ChartProperties.valuationPointAxioms k) (BirationalAlgebra.ChartProperties.normalizedBlowupModelProperties k) (BirationalAlgebra.ChartProperties.tubeTopology k)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem jacobianFailureLocusIsStable :
     JacobianFailureLocusIsStable k :=
   Desingularization.SemistableReduction.SingularLocusIdeals.jacobianFailureLocusIsStable (k := k) (BirationalAlgebra.ChartProperties.subalgebraSpectrumProperties k)

@@ -11,11 +11,14 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F]
 
 noncomputable def monomialValue {e : ℕ} (σ : Fin e → F) (n : Fin e →₀ ℕ) : F := ∏ b, σ b ^ n b
 
+omit [IsUltrametricDist F] in
 lemma monomialValue_add {e : ℕ} (σ : Fin e → F) (i j : Fin e →₀ ℕ) : monomialValue σ (i + j) = monomialValue σ i * monomialValue σ j := by
   simp [monomialValue, pow_add, Finset.prod_mul_distrib]
 
+omit [IsUltrametricDist F] in
 lemma monomialValue_zero {e : ℕ} (σ : Fin e → F) : monomialValue σ 0 = 1 := by simp [monomialValue]
 
+omit [IsUltrametricDist F] in
 lemma monomialValue_single {e : ℕ} (σ : Fin e → F) (b : Fin e) : monomialValue σ (Finsupp.single b 1) = σ b := by
   unfold monomialValue
   rw [Finset.prod_eq_single b]
@@ -23,6 +26,7 @@ lemma monomialValue_single {e : ℕ} (σ : Fin e → F) (b : Fin e) : monomialVa
   · intro c _ hc; simp [Ne.symm hc]
   · simp
 
+omit [IsUltrametricDist F] in
 lemma norm_monomialValue_le {e : ℕ} (σ : Fin e → F) (r : ℝ) (hr : ∀ b, ‖σ b‖ ≤ r)
     (n : Fin e →₀ ℕ) : ‖monomialValue σ n‖ ≤ r ^ (∑ b, n b) := by
   unfold monomialValue
@@ -58,6 +62,7 @@ variable {k : Type u} [Field k] {p e : ℕ}
 noncomputable def taylorTerm (t : TaylorDatum k p e) (π : k →+* F) (σ : Fin e → F) (c : k) (n : Fin e →₀ ℕ) : F :=
   π (t.T c n) * monomialValue σ n
 
+omit [IsUltrametricDist F] in
 lemma norm_taylorTerm_le (t : TaylorDatum k p e) (π : k →+* F) (σ : Fin e → F) (hπ : ∀ c, ‖π c‖ ≤ 1)
     (r : ℝ) (hr : ∀ b, ‖σ b‖ ≤ r) (c : k) (n : Fin e →₀ ℕ) :
     ‖taylorTerm t π σ c n‖ ≤ r ^ (∑ b, n b) := by
@@ -158,10 +163,10 @@ theorem Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.twis
     rw [hs, Finset.sup_lt_iff (by norm_num)]
     intro b _
     have := hσ b
-    rw [← coe_nnnorm] at this
+    rw [← coe_nnNorm] at this
     exact_mod_cast this
   have hr : ∀ b, ‖σ b‖ ≤ (s : ℝ) := fun b => by
-    rw [← coe_nnnorm]
+    rw [← coe_nnNorm]
     exact_mod_cast Finset.le_sup (f := fun b => ‖σ b‖₊) (Finset.mem_univ b)
   have hr0 : (0 : ℝ) ≤ s := s.2
   have hr1 : (s : ℝ) < 1 := by exact_mod_cast hs1

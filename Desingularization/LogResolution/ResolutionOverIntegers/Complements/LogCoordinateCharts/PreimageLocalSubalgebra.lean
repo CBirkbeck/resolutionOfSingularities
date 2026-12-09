@@ -16,25 +16,31 @@ def preimage (S : Subalgebra k L') : Subalgebra k L := (S.comap ρ).map η.val
 
 variable {η ρ}
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem mem_preimage_iff {S : Subalgebra k L'} {z : L} : z ∈ preimage η ρ S ↔ ∃ x : η, ρ x ∈ S ∧ (x : L) = z := by
   simp only [preimage, Subalgebra.mem_map, Subalgebra.mem_comap]; rfl
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem mem_preimage_of_mem {S : Subalgebra k L'} {x : η} (h : ρ x ∈ S) : (x : L) ∈ preimage η ρ S := mem_preimage_iff.2 ⟨x, h, rfl⟩
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem mem_of_mem_preimage {S : Subalgebra k L'} {x : η} (h : (x : L) ∈ preimage η ρ S) : ρ x ∈ S := by
   obtain ⟨x', hx', e'⟩ := mem_preimage_iff.1 h
   rwa [show x = x' from Subtype.ext e'.symm]
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem isUnitIn_of_ne_zero (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {x : η} (h : ρ x ≠ 0) : IsUnitIn η (x : L) := by
   by_contra h'
   exact h ((hker x).2 h')
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem map_inv_of_isUnitIn {x : η} (hu : IsUnitIn η (x : L)) : ρ ⟨(x : L)⁻¹, hu.2.2⟩ = (ρ x)⁻¹ := by
   have h1 : x * ⟨(x : L)⁻¹, hu.2.2⟩ = 1 := Subtype.ext (mul_inv_cancel₀ hu.2.1)
   have h2 := congrArg ρ h1
   rw [map_mul, map_one] at h2
   exact eq_inv_of_mul_eq_one_right h2
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem isUnitIn_preimage (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {S : Subalgebra k L'} {x : η} (h : IsUnitIn S (ρ x)) :
     IsUnitIn (preimage η ρ S) (x : L) := by
   have hu := isUnitIn_of_ne_zero hker h.2.1
@@ -42,6 +48,7 @@ theorem isUnitIn_preimage (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L
   rw [map_inv_of_isUnitIn hu]
   exact h.2.2
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem isLocalSubalgebra_preimage (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {S : Subalgebra k L'} (hS : IsLocalSubalgebra S) :
     IsLocalSubalgebra (preimage η ρ S) := by
   intro z hz
@@ -52,6 +59,7 @@ theorem isLocalSubalgebra_preimage (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn 
     have : IsUnitIn S (ρ (1 - x)) := by rwa [map_sub, map_one]
     simpa using isUnitIn_preimage hker this
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem not_isUnitIn_preimage {S : Subalgebra k L'} {x : η} (hx : (x : L) ∈ preimage η ρ S) (hn : ¬ IsUnitIn S (ρ x)) :
     ¬ IsUnitIn (preimage η ρ S) (x : L) := by
   rintro ⟨-, h0, hi⟩
@@ -61,6 +69,7 @@ theorem not_isUnitIn_preimage {S : Subalgebra k L'} {x : η} (hx : (x : L) ∈ p
   have hx0 : ρ x ≠ 0 := left_ne_zero_of_mul_eq_one hxy
   exact hn ⟨mem_of_mem_preimage hx, hx0, by rw [inv_eq_of_mul_eq_one_right hxy]; exact hyS⟩
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem isUnitIn_of_isUnitIn_map (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {T : Subalgebra k L} (hT : T ≤ η) (hl : IsLocalSubalgebra T)
     (x : η) (hx : (x : L) ∈ T) (hu : IsUnitIn ((T.comap η.val).map ρ) (ρ x)) : IsUnitIn T (x : L) := by
   obtain ⟨y, hyT, hy⟩ := Subalgebra.mem_map.1 hu.2.2
@@ -87,6 +96,7 @@ theorem isUnitIn_of_isUnitIn_map (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η
     have h0 : ρ (1 - x * y) = 0 := by rw [map_sub, map_one, hxy, sub_self]
     exact ((hker _).1 h0) h1
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem dominates_preimage (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {T : Subalgebra k L} {S : Subalgebra k L'}
     (hT : T ≤ η) (hl : IsLocalSubalgebra T) (hS : S = (T.comap η.val).map ρ) : Dominates (preimage η ρ S) T := by
   have hin : ∀ z ∈ T, z ∈ preimage η ρ S := fun z hz =>

@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem roundCentersAgree_of_familyHypotheses (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (_C : OrderCalculus k) (FC : FamilyHypotheses k) : RoundCentersAgreeOnOverlap k := by
   intro A B i T N s₀ V₀ C₀ c₀ J₀ c₀' s₁ V₁ C₁ c₁ J₁ c₁' hb₀ ha₀ hb₁ ha₁ ht₀ ht₁ σ hσ
   have var0 : IsNormalSeparatedVariety C₀.X := C₀.var

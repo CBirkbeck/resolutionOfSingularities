@@ -82,7 +82,7 @@ theorem sublevelSet_modelFrame_pullback (hI : IdealSheafProperties k) (hM : Mode
     (w ∈ F.normSphere ∧ idealNorm F.X a w ≤ x * idealNorm F.X b w)
   rw [modelFrame_normSphere hI hM F W hW hP]
   refine and_congr_right fun hw => ?_
-  have hc := exists_isCentredAt_of_mem_normSphere hI hM F W hW hw
+  have hc := exists_isCentredAt_of_mem_normSphere hM F W hW hw
   rw [hP.norm_pull F.var (hM.var hW).1 (hM.var hW).2.2.1.1 ha hc,
     hP.norm_pull F.var (hM.var hW).1 (hM.var hW).2.2.1.1 hb hc]
 

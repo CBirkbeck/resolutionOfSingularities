@@ -4,7 +4,6 @@ universe u
 
 namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization
 
-namespace FiniteNormalization
 
 section
 
@@ -15,9 +14,9 @@ theorem exists_finset_isIntegral_span_of_finiteNormalization (hFN : Desingulariz
     ∃ Y : Finset K, (∀ y ∈ Y, IsIntegral A y) ∧
       ∀ x : K, IsIntegral A x → x ∈ Submodule.span A (Y : Set K) := by
   classical
-  haveI : Algebra.FiniteType Λ A := (Subalgebra.fg_iff_finiteType A).1 hA
-  haveI : FaithfulSMul A K := (faithfulSMul_iff_algebraMap_injective A K).2 Subtype.val_injective
-  haveI : IsFractionRing A K := IsFractionRing.of_field A K (fun z => by
+  have : Algebra.FiniteType Λ A := (Subalgebra.fg_iff_finiteType A).1 hA
+  have : FaithfulSMul A K := (faithfulSMul_iff_algebraMap_injective A K).2 Subtype.val_injective
+  have : IsFractionRing A K := IsFractionRing.of_field A K (fun z => by
     obtain ⟨a, ha, b, hb, -, rfl⟩ := hF z
     exact ⟨⟨a, ha⟩, ⟨b, hb⟩, rfl⟩)
   have hfin : Module.Finite A (integralClosure A (FractionRing A)) := hFN A
@@ -55,9 +54,8 @@ theorem mem_normalization_iff_isIntegral {A : Subalgebra Λ K} {x : K} : x ∈ D
 
 end
 
-end FiniteNormalization
 
-open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization.FiniteNormalization in
+open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization in
 theorem normalization_isNormalAffineChart_and_finite_of_finiteNormalization (Λ : Type u) [CommRing Λ] (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) {K : Type u} [Field K]
     [Algebra Λ K] {A : Subalgebra Λ K} (hA : A.FG) (hF : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsFractionField A) :
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) ∧

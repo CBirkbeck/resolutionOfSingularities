@@ -10,6 +10,7 @@ section
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] {k : Type u} [Field k] [Algebra k Ω]
 variable {K : IntermediateField k Ω}
 
+omit [CompleteSpace Ω] in
 theorem isAdmissible_span_restrict_lt_one (C : ValuationChart (normValuation Ω) K) :
     Desingularization.HenselianFunctions.IsAdmissible (Ideal.span {r : centerSubring C | restrict (normValuation Ω) K (r : K) < 1}) (restrictPoint K.val (centerSubring C)) := by
   have hval : ∀ r : centerSubring C, restrictPoint K.val (centerSubring C) r = ((r : K) : Ω) := fun _ => rfl
@@ -47,6 +48,7 @@ theorem exists_tendsto_hasSum_evalPoint (hT : PresentedFunctionTateExpansion.{u}
   exact PushedFamilies.apply_mem_of_isClosed_subfield (hc d) E (Subfield.isClosed_topologicalClosure _) _ hπ₀
     (fun z => Subfield.le_topologicalClosure _ (z : K).2)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem prod_mul_pow_eq_pow_degree_mul {e : ℕ} (ν : Ω) (s : Fin e → Ω) (d : Fin e →₀ ℕ) :
     ∏ i, (ν * s i) ^ d i = ν ^ d.degree * ∏ i, s i ^ d i := by
   rw [Finsupp.degree_eq_sum]

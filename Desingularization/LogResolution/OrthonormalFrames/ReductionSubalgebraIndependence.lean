@@ -34,6 +34,7 @@ lemma exists_polynomial_lift_of_mem_adjoin_frameVectorReduction {r : ℕ} (wb : 
       (fun I => ⟨by rw [MvPolynomial.coeff_map]; exact hQ'K i I,
         by rw [MvPolynomial.coeff_map]; exact Desingularization.NilpotentDerivations.Reduction.norm_coe_unitBall_le_one _⟩) (Q' i) (Q i) rfl (hQ'r i), hQ i]
 
+omit hR in
 lemma norm_evalAmbient_le_one (W : MvPolynomial (Fin M) P) (hW : ∀ I, W.coeff I ∈ T.K' ∧ ‖W.coeff I‖ ≤ 1) :
     ‖(evalAmbient W (fun I => (hW I).1) (frameVectorAmbient hOrthonormalFlag) : P)‖ ≤ 1 := by
   rw [coe_evalAmbient]
@@ -76,6 +77,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n n' j m : ℕ}
 variable {T : SettingWithHull p η n n' j m}
 
+omit [IsUltrametricDist P] in
 lemma charP_of_charP_baseField [CharP k p] : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
 
 lemma charP_residueField [hp : Fact p.Prime] [CharP P p] : CharP (Desingularization.NilpotentDerivations.Reduction.residueField P) p := by

@@ -13,7 +13,7 @@ theorem exists_isArtinSchreierTower_succ {k : Type u} [Field k] {p : ℕ} [Fact 
     (hord : ∀ m, (Desingularization.NonarchimedeanAnalysis.Polydisc.comp σ)^[p] (w m) = w m)
     (hK : ∀ f, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ((∀ δ ∈ Γ', Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ f = f) ↔ (∀ δ ∈ Γ, Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ f = f) ∧ Desingularization.NonarchimedeanAnalysis.Polydisc.comp σ f = f)) :
     ∃ w' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, IsArtinSchreierTower p (r + 1) w' ∧ InvariantsGeneratedBy Γ' w' ∧ ‖jacobianAtOrigin w'‖ ≤ ρ ^ (p - 1) := by
-  haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
+  have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
   have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   have hM : IsMaximalValuedField P := ⟨hP.ac, hP.sph, hP.onto⟩
   obtain ⟨τ, a₀, hτA, hτw, hτ0, hτρ, hτd⟩ :=

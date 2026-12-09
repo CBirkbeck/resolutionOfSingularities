@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem roundExtendsToCube_of_roundTubeDescription (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (h4 : RoundTubeDescription k) : RoundExtendsToCube k := by
   intro A B i T N s V H a b c M e C c₀ c₁ hR σ hσ
   have hσ01 := isStable_of_appendsBallFamily hR.app hσ

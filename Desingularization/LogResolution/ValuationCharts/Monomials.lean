@@ -37,7 +37,7 @@ theorem exists_eq_div (hf : f ∈ K) : ∃ g ∈ C.R, ∃ h ∈ C.R, h ≠ 0 ∧
   · exact ⟨g, hBR hg, h, hBR hh, h0, rfl⟩
 private lemma isNoetherianRing_subringClosure_range_union (A : Type u) [Field A] (ψ : A →+* Ω) (s : Finset Ω) :
     IsNoetherianRing (Subring.closure (Set.range ψ ∪ (s : Set Ω))) := by
-  letI := ψ.toAlgebra
+  let := ψ.toAlgebra
   have h : Subring.closure (Set.range ψ ∪ (s : Set Ω)) = (Algebra.adjoin A (s : Set Ω)).toSubring := by
     rw [Algebra.adjoin_eq_ring_closure]; rfl
   rw [h]
@@ -66,7 +66,7 @@ theorem isNoetherianRing_centerRing (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ 
     have h := isNoetherianRing_subringClosure_range_union (↥κ) κ.subtype S
     rw [← hcl] at h
     exact h
-  letI : Algebra B C.R := (Subalgebra.inclusion hBR).toRingHom.toAlgebra
+  let : Algebra B C.R := (Subalgebra.inclusion hBR).toRingHom.toAlgebra
   let M : Submonoid B :=
     { carrier := {h | w (h : Ω) = 1}
       mul_mem' := fun {a b} ha hb => by

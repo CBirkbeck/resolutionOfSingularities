@@ -23,7 +23,7 @@ theorem exists_monomial_denominator_laurentMonomial (A₀ : Subalgebra k Ω) {ι
     split_ifs with hc
     · obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le hc
       rw [hn, Int.toNat_natCast, zpow_natCast, ← mul_pow, hug]
-    · push_neg at hc
+    · push Not at hc
       obtain ⟨n, hn⟩ := Int.exists_eq_neg_ofNat hc.le
       rw [hn, neg_neg, Int.toNat_natCast, zpow_neg, zpow_natCast, ← hug, mul_pow, ← mul_assoc,
         inv_mul_cancel₀ (pow_ne_zero _ (hu o)), one_mul]

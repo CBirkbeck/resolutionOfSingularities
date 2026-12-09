@@ -9,6 +9,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_eq_of_integralClosure_eq (hL : BallAppending.CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W)
     {I J : IdealSheaf k K} (hI : IsCoherentIdeal W I) (hJ : IsCoherentIdeal W J) (h : ∀ R ∈ W, Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R (I R) = Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R (J R)) (w : SeminormPoint k K)
     (hw : ∃ R ∈ W, w.HasCenterOn R) : idealNorm W I w = idealNorm W J w := by
@@ -16,6 +17,7 @@ theorem idealNorm_eq_of_integralClosure_eq (hL : BallAppending.CommutativeAlgebr
     ← (hL.valuation_point.norm_ops (I := J) (J := J) hW hJ hJ hw).2.2.2.1]
   exact idealNorm_congr (fun R hR => h R hR) w
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem controlsIdeal_iff_of_integralClosure_eq (hL : BallAppending.CommutativeAlgebraHypotheses k) (hC : BallAppending.OrderCalculus k) (A : LocalizedFrame k) {s I J : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s)
     (hI : A.F.IsAdmissibleIdeal A.space I) (hJ : A.F.IsAdmissibleIdeal A.space J) (h : ∀ R ∈ A.space, Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R (I R) = Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R (J R)) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (hGd : IsLogRegularAtCenter A.F s w) : A.IsDominatedAt s I w ↔ A.IsDominatedAt s J w := by
@@ -31,6 +33,7 @@ theorem controlsIdeal_iff_of_integralClosure_eq (hL : BallAppending.CommutativeA
   rw [(hC.num A.K A.j A.F s I hs hI w hw).1, (hC.num A.K A.j A.F s J hs hJ w hw).1, e2]
   rw [e1]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isAdmissibleIdeal_principalIdeal_monomial (hF : BallAppending.FamilyProperties k) (hC : BallAppending.OrderCalculus k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) (d : ι → ℕ) : B.F.IsAdmissibleIdeal B.space (principalIdeal (monomial v d)) := by
   have hc0 := isCube_withEmptyChain hc

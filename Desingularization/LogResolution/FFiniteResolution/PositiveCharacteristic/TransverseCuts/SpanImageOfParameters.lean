@@ -7,12 +7,14 @@ universe u
 section
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {n : ℕ} {z : Fin n → R}
 
+omit [IsNoetherianRing R] in
 theorem span_image_le_maximalIdeal (hspan : Ideal.span (Set.range z) = maximalIdeal R) (S : Finset (Fin n)) :
     Ideal.span (z '' (S : Set (Fin n))) ≤ maximalIdeal R := by
   rw [Ideal.span_le]
   rintro _ ⟨l, -, rfl⟩
   exact mem_maximalIdeal_of_span_range_eq hspan l
 
+omit [IsNoetherianRing R] in
 theorem span_image_ne_top (hspan : Ideal.span (Set.range z) = maximalIdeal R) (S : Finset (Fin n)) :
     Ideal.span (z '' (S : Set (Fin n))) ≠ ⊤ := fun h =>
   (maximalIdeal.isMaximal R).ne_top (top_le_iff.1 (h ▸ span_image_le_maximalIdeal hspan S))
@@ -22,8 +24,8 @@ theorem isPrime_span_image (hspan : Ideal.span (Set.range z) = maximalIdeal R) (
   classical
   set I := Ideal.span (z '' (S : Set (Fin n))) with hI
   have hIm : I ≤ maximalIdeal R := span_image_le_maximalIdeal hspan S
-  haveI : Nontrivial (R ⧸ I) := Ideal.Quotient.nontrivial_iff.2 (span_image_ne_top hspan S)
-  haveI : IsLocalRing (R ⧸ I) :=
+  have : Nontrivial (R ⧸ I) := Ideal.Quotient.nontrivial_iff.2 (span_image_ne_top hspan S)
+  have : IsLocalRing (R ⧸ I) :=
     IsLocalRing.of_surjective' (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
   have hd1 := ringKrullDim_le_ringKrullDim_quotient_add_card (S.image z) (by
     rw [ringJacobson_eq_maximalIdeal]
@@ -47,7 +49,7 @@ theorem isPrime_span_image (hspan : Ideal.span (Set.range z) = maximalIdeal R) (
         rw [← Set.image_union, ← Set.image_univ]
         congr 1
         ext i
-        by_cases hi : i ∈ S <;> simp [T, hi]
+        by_cases hi : i ∈ S <;> simp [T]
       rw [hsplit, Ideal.span_union] at hx
       have := Ideal.mem_map_of_mem g hx
       rw [Ideal.map_sup, ← hI, Ideal.map_quotient_self, bot_sup_eq, Ideal.map_span] at this
@@ -64,7 +66,7 @@ theorem isPrime_span_image (hspan : Ideal.span (Set.range z) = maximalIdeal R) (
         exact sub_eq_zero.2 hy
       have h1 : (1 : R) ∈ maximalIdeal R := by
         have := Ideal.sub_mem _ (Ideal.mul_mem_right y' _ (mem_maximalIdeal_of_span_range_eq hspan l)) (hIm hm)
-        simpa using this
+        simp at this
       exact (maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).2 h1)
   have hsf : (maximalIdeal (R ⧸ I)).spanFinrank ≤ n - S.card := by
     rw [hmax]
@@ -78,11 +80,11 @@ theorem isPrime_span_image (hspan : Ideal.span (Set.range z) = maximalIdeal R) (
     (ringKrullDim_le_spanFinrank_maximalIdeal (R := R ⧸ I))
   rw [hm] at hd1
   have hnm : n ≤ m + (S.image z).card := by exact_mod_cast hd1
-  haveI : IsRegularLocalRing (R ⧸ I) :=
+  have : IsRegularLocalRing (R ⧸ I) :=
     IsRegularLocalRing.of_spanFinrank_maximalIdeal_le (R ⧸ I) (by
       rw [hm]
       exact_mod_cast (show (maximalIdeal (R ⧸ I)).spanFinrank ≤ m by omega))
-  haveI := Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels.IntegrallyClosedOfRegularModelPoint.IsRegularLocalRing.isDomain (R ⧸ I)
+  have := Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels.IntegrallyClosedOfRegularModelPoint.IsRegularLocalRing.isDomain (R ⧸ I)
   exact (Ideal.Quotient.isDomain_iff_prime I).1 this
 
 theorem height_span_image_eq_card (hspan : Ideal.span (Set.range z) = maximalIdeal R) (hdim : ringKrullDim R = n)
@@ -96,8 +98,8 @@ theorem height_span_image_eq_card (hspan : Ideal.span (Set.range z) = maximalIde
   · induction S using Finset.induction_on with
     | empty => simp
     | insert a S ha ih =>
-      haveI := isPrime_span_image hspan hdim S
-      haveI := isPrime_span_image hspan hdim (insert a S)
+      have := isPrime_span_image hspan hdim S
+      have := isPrime_span_image hspan hdim (insert a S)
       have hlt : Ideal.span (z '' (S : Set (Fin n))) <
           Ideal.span (z '' ((insert a S : Finset (Fin n)) : Set (Fin n))) := by
         refine lt_of_le_of_ne (Ideal.span_mono (Set.image_mono (by simp))) ?_

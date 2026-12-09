@@ -49,6 +49,7 @@ theorem taylorCoeffSpanStabilizesFrom_mono {j : ℕ} {F : Desingularization.LogR
 
 variable [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_taylorCoeffSpanStabilizesFrom_of_isEtaleLogChart (L : LocalAlgebraInputs k) (FC : FamilyResults k) {j : ℕ} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) {J : Desingularization.LogRegularModels.IdealSheaf k K} {A : Subalgebra k K}
     {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
     (hLC : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.IsEtaleLogChart (Desingularization.LogRegularModels.pullback F.X F.π) A e Q y W a₀) {S : Set K} (hSA : S ⊆ A)

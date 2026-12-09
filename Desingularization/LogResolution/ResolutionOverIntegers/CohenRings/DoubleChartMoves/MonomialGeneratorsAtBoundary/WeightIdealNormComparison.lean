@@ -38,7 +38,7 @@ theorem seminorm_nonneg (P : UntiltPoint Vp Λ K' t) (x : K') : 0 ≤ P.seminorm
 theorem seminorm_mul (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp Λ K' t) {x y : K'} (hx : x ∈ P.R) (hy : y ∈ P.R) :
     P.seminorm (x * y) = P.seminorm x * P.seminorm y := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (P.R.mul_mem hx hy), dif_pos hx, dif_pos hy]
+  rw [dite_eq_left (P.R.mul_mem hx hy), dite_eq_left hx, dite_eq_left hy]
   have : (⟨x * y, P.R.mul_mem hx hy⟩ : P.R) = ⟨x, hx⟩ * ⟨y, hy⟩ := rfl
   rw [this, map_mul, (hCy P.ξ P.dist).2.2.1]
   push_cast; rfl
@@ -46,7 +46,7 @@ theorem seminorm_mul (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp Λ K' t)
 theorem seminorm_add_le_max (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp Λ K' t) {x y : K'} (hx : x ∈ P.R) (hy : y ∈ P.R) :
     P.seminorm (x + y) ≤ max (P.seminorm x) (P.seminorm y) := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (P.R.add_mem hx hy), dif_pos hx, dif_pos hy]
+  rw [dite_eq_left (P.R.add_mem hx hy), dite_eq_left hx, dite_eq_left hy]
   have : (⟨x + y, P.R.add_mem hx hy⟩ : P.R) = ⟨x, hx⟩ + ⟨y, hy⟩ := rfl
   rw [this, map_add]
   have h := (hCy P.ξ P.dist).2.2.2.1 (P.η ⟨x, hx⟩) (P.η ⟨y, hy⟩)
@@ -56,7 +56,7 @@ theorem seminorm_add_le_max (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp �
 
 theorem seminorm_zero (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp Λ K' t) : P.seminorm 0 = 0 := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos P.R.zero_mem]
+  rw [dite_eq_left P.R.zero_mem]
   have : (⟨0, P.R.zero_mem⟩ : P.R) = 0 := rfl
   rw [this, map_zero, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl]; rfl
 
@@ -64,7 +64,7 @@ theorem seminorm_one (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp Λ K' t)
   have h1 : P.seminorm 1 = P.seminorm 1 * P.seminorm 1 := by rw [← seminorm_mul hCy P P.R.one_mem P.R.one_mem, one_mul]
   have h0 : P.seminorm 1 ≠ 0 := by
     unfold UntiltPoint.seminorm
-    rw [dif_pos P.R.one_mem]
+    rw [dite_eq_left P.R.one_mem]
     have : (⟨1, P.R.one_mem⟩ : P.R) = 1 := rfl
     rw [this, map_one]
     intro h
@@ -163,13 +163,16 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Vp : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → Λ}
 variable {F₀ : InvertibleBoundaryVariety Λ K 0 p t} {l : ℕ} {X' : FrameOverBase F₀.toEquivariantBoundaryVariety l K'} {V : PointSpace Λ K'} {R : Subalgebra Λ K'}
 
+omit [Fact (Nat.Prime p)] in
 theorem coe_chart_subalgebra_mem (D : GradedChartAtPoint p F₀ X' V R) (a : D.c.A) : ((a : D.c.A) : K') ∈ R :=
   Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TorsorLiftUniqueness.WeightIdealNormBound.mem_of_mem_spec D.mem a.2
 
+omit [Fact (Nat.Prime p)] in
 theorem toQuotient_prod_coordinate_pow (D : GradedChartAtPoint p F₀ X' V R) (a : Fin D.c.n → ℕ) :
     D.c.fch.ι (∏ i, D.c.xA i ^ a i) = Ideal.Quotient.mk _ (∏ i, D.c.C.coord i ^ a i) := by
   simp only [map_prod, map_pow, D.c.hx]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_eq_monomial_pow_mul_of_toQuotient_eq (D : GradedChartAtPoint p F₀ X' V R) (r : D.c.A) (M : ℕ)
     (hr : ∃ y : D.c.S, D.c.fch.ι r = Ideal.Quotient.mk _ (D.c.C.monomial ^ M * y)) :
     ∃ c : D.c.A, r = (∏ i, D.c.xA i ^ D.c.C.α i) ^ M * c := by
@@ -187,6 +190,7 @@ theorem seminorm_monomial_pow_mul_le (hCy : UntiltFieldIsValued Vp) (D : GradedC
     seminorm_pow hCy P (hc.1 hx)]
   exact mul_le_of_le_one_right (pow_nonneg (seminorm_nonneg _ _) _) (hc.2 _ hcR).1
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnitAtPointInChartRing_one (D : GradedChartAtPoint p F₀ X' V R) : IsUnitAtPointInChartRing p D 1 :=
   ⟨1, by
     rw [show ((1 : D.c.A) : K') = 1 from rfl]

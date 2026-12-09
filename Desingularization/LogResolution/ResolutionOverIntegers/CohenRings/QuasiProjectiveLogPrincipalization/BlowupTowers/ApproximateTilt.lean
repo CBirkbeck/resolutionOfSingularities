@@ -74,7 +74,7 @@ theorem exists_unit_formalExpansion_monomial_eq_teichmuller_mul {n : ℕ} {S : T
       have hJt : J (C.coord i) = algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O))
           (WittVector.teichmuller p (τ i)) *
           (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) w * (1 + MvPowerSeries.X i)) := by
-        rw [hGG.2 i, StrictLogChart.logFactor, if_pos hx, hj, map_mul]; ring
+        rw [hGG.2 i, StrictLogChart.logFactor, ite_eq_left hx, hj, map_mul]; ring
       refine ⟨hU.unit ^ C.α i, ?_⟩
       rw [hJt, mul_pow, Units.val_pow_eq_pow_val, IsUnit.unit_spec, map_pow, map_pow]
     · refine ⟨1, ?_⟩

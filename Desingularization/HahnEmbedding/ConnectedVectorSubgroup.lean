@@ -13,6 +13,7 @@ variable {L : Type u} {κ : Type v} [Field L] [Field κ] [Algebra L κ] [IsAlgCl
 noncomputable def elementaryMatrix (i j : ι) (q : κ[X]) : ι → ι → κ[X] :=
   fun l => Pi.single l 1 + if l = i then Pi.single j q else 0
 
+omit [IsAlgClosed κ] in
 lemma additivePolyMatrixHom_elementaryMatrix_apply (i j : ι) (q : κ[X]) (z : Multiplicative (ι → κ)) :
     (additivePolyMatrixHom p (elementaryMatrix i j q) z).toAdd = z.toAdd + Pi.single i (additivePolyEval p q (z.toAdd j)) := by
   funext l
@@ -20,11 +21,13 @@ lemma additivePolyMatrixHom_elementaryMatrix_apply (i j : ι) (q : κ[X]) (z : M
   · subst h; simp [elementaryMatrix, characterEval_add_left, characterEval_single_left]
   · simp [elementaryMatrix, characterEval_single_left, h]
 
+omit [IsAlgClosed κ] in
 lemma characterEval_elementaryMatrix (i j : ι) (q : κ[X]) (ψ : ι → κ[X]) (z : Multiplicative (ι → κ)) :
     characterEval p ψ (additivePolyMatrixHom p (elementaryMatrix i j q) z).toAdd =
       characterEval p (ψ + Pi.single j (additiveComp p (ψ i) q)) z.toAdd := by
   rw [additivePolyMatrixHom_elementaryMatrix_apply, characterEval_add_right, characterEval_add_left, characterEval_single_left, characterEval_single_right, additivePolyEval_additiveComp]
 
+omit [IsAlgClosed κ] in
 lemma additivePolyMatrixHom_elementaryMatrix_injective {i j : ι} (h : i ≠ j) (q : κ[X]) :
     Function.Injective (additivePolyMatrixHom p (elementaryMatrix i j q) : Multiplicative (ι → κ) → _) := by
   intro x y e
@@ -126,7 +129,7 @@ lemma memOfCharactersVanishOnSupport_of_not_isRkFinite (hinf : ¬ (AlgebraicInde
   · obtain ⟨χ, h0, hχ⟩ := exists_characterEval_eq_zero_of_not_algebraicIndependent p hinf hB o hx (fun j : s => j) h
     refine mem_of_forall_erase_memOfCharactersVanishOnSupport p hinf (fun i hi => ih _ (Finset.erase_ssubset hi))
       (fun k => if h : k ∈ s then χ ⟨k, h⟩ else 0) (fun h => h0 (funext fun j => ?_))
-      (fun k hk => dif_neg hk) C hC hCs (fun c hc => ?_) z hz
+      (fun k hk => dite_eq_right hk) C hC hCs (fun c hc => ?_) z hz
     · simpa using congrFun h j
     · rw [← hχ c hc, characterEval, characterEval, ← Finset.sum_subset (Finset.subset_univ s)
         (fun k _ hk => by simp [hk]), ← Finset.sum_coe_sort]

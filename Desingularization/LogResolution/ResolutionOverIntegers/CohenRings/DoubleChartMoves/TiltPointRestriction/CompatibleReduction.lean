@@ -23,7 +23,7 @@ theorem reductionLink_of_liesOver {p : ℕ} [Fact p.Prime] {O : Type u} [CommRin
   have hφ' : ∀ x, algebraMap O (FractionRing O) (φ x) = τP.η ⟨x, hR x⟩ := fun x => by
     rw [hφ, hζA]; exact (hIsRestriction.2 _ _ _).symm
   have hv : ∀ x : CD.D.Rb, τP.seminorm x = Vp.v (φ x) := fun x => by
-    rw [TiltPoint.seminorm, dif_pos (hR x), ← ExistsChartFormOfTiltPoint.norm_algebraMap, hφ']
+    rw [TiltPoint.seminorm, dite_eq_left (hR x), ← ExistsChartFormOfTiltPoint.norm_algebraMap, hφ']
   have hπA : ζA E.πA = φ CD.D.πRb := by rw [hφ]; exact congrArg ζA (Subtype.ext E.hπA)
   obtain ⟨c, ⟨_, hc⟩, hc0, hc1⟩ := hζ.2.2
   have hπ : φ CD.D.πRb = c := hπA.symm.trans (inj ((hζA _).trans hc))
@@ -49,7 +49,7 @@ theorem reductionLink_of_liesOver {p : ℕ} [Fact p.Prime] {O : Type u} [CommRin
   have hxs : ∀ k, coordIndex CD k ∈ CD.D.C.xs := fun k => (CD.P.hσX _ k (CD.P.σ.apply_symm_apply _)).2
   obtain ⟨ξ, h1, hJ⟩ : ∃ ξ : Fin CD.zc.n → O, (∀ l ∉ CD.P.J, ξ l = 1) ∧
       ∀ k hk, ξ (CD.P.μ ⟨k, hk⟩).1 = τ (CD.D.C.coord (coordIndex CD k)) :=
-    ⟨fun l => if h : l ∈ CD.P.J then τ (CD.D.C.coord (coordIndex CD (CD.P.μ.symm ⟨l, h⟩).1)) else 1, fun l h => dif_neg h,
+    ⟨fun l => if h : l ∈ CD.P.J then τ (CD.D.C.coord (coordIndex CD (CD.P.μ.symm ⟨l, h⟩).1)) else 1, fun l h => dite_eq_right h,
       fun k hk => by simp⟩
   have hvv := valuation_uniformizer_eq_valuation_monomial CD hT ξ h1 hJ
   have hsp : Ideal.span {boundaryMonomialAt CD.D.C τ} = Ideal.span {admissibleMonomial CD.zc.C ξ} :=

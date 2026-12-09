@@ -13,7 +13,9 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LogRegularLocus in
+omit [IsNoetherianRing k] in
 theorem isSncAt_of_span_eq_nonUnitsIn {π : IdealSheaf k K} {R : Subalgebra k K} [IsLocalRing R] [IsNoetherianRing R] {t c : ℕ}
     (x : Fin t → K) (y : Fin c → K)
     (hxR : ∀ i, x i ∈ R) (hyR : ∀ j, y j ∈ R) (hx0 : ∀ i, x i ≠ 0)
@@ -88,6 +90,7 @@ theorem isSncAt_of_span_eq_nonUnitsIn {π : IdealSheaf k K} {R : Subalgebra k K}
     · rw [hrad, coe_prod_unitsOfNeZero_zpow_of_mem_nonnegOrthant x hx0 _ (fun i => zero_le_one)]
       simp [Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LogRegularLocus.monomial]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_isNormalAffineChart_mem_spec {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) :
     ∃ A : Subalgebra k K, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A ∧ R ∈ spec A ∧ spec A ⊆ W := by
   obtain ⟨⟨s, -, -, hch, hWeq⟩, -⟩ := hW
@@ -99,6 +102,7 @@ theorem exists_isNormalAffineChart_mem_spec {W : PointSpace k K} (hW : IsNormalV
   simp only [Set.mem_iUnion]
   exact ⟨A, hA, hR'⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem isChartPoint_of_mem {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) :
     IsChartPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := exists_isNormalAffineChart_mem_spec hW hR

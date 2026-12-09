@@ -89,7 +89,7 @@ theorem isCoherentIdeal_taylorCoefficientIdeal (hB : SubalgebraSpecProperties k)
     rw [hsec R hR, ← spanIn_spanIn_of_le hAR, ← hT0, spanIn_spanIn_of_le hAR]
   refine ⟨T0, hT0f, fun x hx => hSxA (hT0S hx), ?_, hgen⟩
   by_contra hne
-  push_neg at hne
+  push Not at hne
   have htop : (⊤ : Subalgebra k K) ∈ spec chart := hB.top hA0.2.1
   obtain ⟨SI, -, -, ⟨f, hfS, hf0⟩, hSI⟩ := hIV chart hA0 hA0V
   have hf : f ∈ I ⊤ := by rw [hSI ⊤ htop]; exact Submodule.subset_span hfS

@@ -29,7 +29,7 @@ import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorresp
 import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.QuasiProjectiveRadiusTorsor
 import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.HomogeneousClosedSubspaceQuasiProjective
 import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.ReesSpecializationCriterion
-namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence
 
 universe u
 
@@ -119,18 +119,18 @@ theorem rationalIdealNormTransferInChart_of_monicPolynomialsHaveRoots (hAC : Des
     [Algebra κ Kb] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.RationalIdealNormTransferInChart V Λ K κ Kb hB :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.rationalIdealNormTransferInChart V Λ K κ Kb hB (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V)
     (fun n S _ => untiltNormPowEqTiltNorm V n S) (fun n S _ => existsSplitPolynomialApproximatingTilts_of_monicPolynomialsHaveRoots V hAC n S)
-    (fun n S _ => existsUniqueTeichmullerLift n S) (fun n S _ => teichmullerLiftIsChartLift V n S) (fun n S _ => correspondenceIffNearTeichmullerLift V n S)
-    (existsUntiltPointOfLiftOfBoundaryParameters V Λ K κ Kb hB) (existsTiltPointOfChartPoint V Λ K κ Kb)
+    (fun n S _ => existsUniqueTeichmullerLift' n S) (fun n S _ => teichmullerLiftIsChartLift' V n S) (fun n S _ => correspondenceIffNearTeichmullerLift V n S)
+    (existsUntiltPointOfLiftOfBoundaryParameters V Λ K κ Kb hB) (existsTiltPointOfChartPoint' V Λ K κ Kb)
 
 theorem normFunctionTransfer_of_monicPolynomialsHaveRoots (hAC : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.MonicPolynomialsHaveRoots V) (hF1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundedSeminormsArePullbacks V κ) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer V Λ κ hB :=
   haveI := hB.noeth
-  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.normFunctionTransfer_of_rationalIdealNormTransferInChart V Λ κ hB hF1 (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.seminormPointLiftsToUntiltPoint_of_frobeniusLiftBase Λ p κ red s t φ hB) (existsTiltPointOfTubePoint V κ)
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.normFunctionTransfer_of_rationalIdealNormTransferInChart V Λ κ hB hF1 (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.seminormPointLiftsToUntiltPoint_of_frobeniusLiftBase Λ p κ red s t φ hB) (existsTiltPointOfTubePoint' V κ)
     (idealNormGeneratedOnChart Λ) (idealNormGeneratedOnChart κ) (existsIdealOfLocalRootsOfMaxNorm Λ) (existsIdealOfLocalRootsOfMaxNorm κ)
     (fun K Kb _ _ _ _ => rationalIdealNormTransferInChart_of_monicPolynomialsHaveRoots V Λ κ hB hAC K Kb) (fun K Kb _ _ _ _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsChartFormOfTiltPoint V Λ K κ Kb)
     (fun K Kb _ _ _ _ => existsChartLiftOfUntiltPoint V Λ K κ Kb hB) (fun K Kb _ _ _ _ => existsUntiltPointOfLiftOfBoundaryParameters V Λ K κ Kb hB)
-    (fun K Kb _ _ _ _ => existsTiltPointOfChartPoint V Λ K κ Kb) (fun n S _ => everyPointCorrespondsToTilt V n S)
-    (fun n S _ => teichmullerLiftIsChartLift V n S) (fun n S _ => correspondenceIffNearTeichmullerLift V n S) (fun n S _ => existsUniqueTeichmullerLift n S)
+    (fun K Kb _ _ _ _ => existsTiltPointOfChartPoint' V Λ K κ Kb) (fun n S _ => everyPointCorrespondsToTilt V n S)
+    (fun n S _ => teichmullerLiftIsChartLift' V n S) (fun n S _ => correspondenceIffNearTeichmullerLift V n S) (fun n S _ => existsUniqueTeichmullerLift' n S)
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.varietyProperties Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties Λ hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties Λ hB)
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.chartAxioms κ) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.varietyProperties κ) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.idealSheafProperties κ) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundations.valuativePointProperties κ)
 
@@ -157,4 +157,4 @@ theorem centerLeIffTiltCenterLe_of_finiteNormalization (hFN : Desingularization.
 
 end
 
-end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence

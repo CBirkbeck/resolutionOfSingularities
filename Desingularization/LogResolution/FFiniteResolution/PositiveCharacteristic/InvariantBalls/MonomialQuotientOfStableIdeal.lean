@@ -8,6 +8,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem of_gaussExtensionProperties (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (FC : FamilyHypotheses k) (C : OrderCalculus k) (hG : GaussExtensionProperties k) (hCubeGradingCharacterization : BallFamilies.CubeGradingCharacterization k)
     (hCubeChartsOverChart : BallFamilies.CubeChartsOverChart k) : HomogeneousComponentsOfStableIdeal k := by
   intro A B i ι _ v N hc Ξ hΞ

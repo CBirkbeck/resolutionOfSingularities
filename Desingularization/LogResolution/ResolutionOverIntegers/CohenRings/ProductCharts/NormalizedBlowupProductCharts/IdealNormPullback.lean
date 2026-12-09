@@ -60,7 +60,7 @@ variable {kb : Type u} [Field kb]
 
 theorem seminorm_eq_fractionNorm_residueMap {Kb : Type u} [Field Kb] [Algebra kb Kb] (τ : TiltPoint Vp kb Kb) {f : Kb} (h : f ∈ τ.R) :
     τ.seminorm f = (fractionNorm Vp (τ.η ⟨f, h⟩) : ℝ) := by
-  unfold TiltPoint.seminorm; rw [dif_pos h]
+  unfold TiltPoint.seminorm; rw [dite_eq_left h]
 
 theorem isCentredAt_of_liesOver {Kb : Type u} [Field Kb] [Algebra kb Kb] {τ : TiltPoint Vp kb Kb} {w w' : LocalSeminorm kb Kb}
     (h : τ.LiesOver w) (h' : τ.LiesOver w') {R : Subalgebra kb Kb} (hc : w.IsCentredAt R) : w'.IsCentredAt R := by

@@ -23,9 +23,11 @@ noncomputable def reductionSpanBelow (h : ℕ → L) (l : ℕ) : Submodule (Desi
     have hc : ‖(c0 : P)‖ ≤ 1 := mem_normValuationSubring.1 c0.2
     exact ⟨(c0 : P) • x, Submodule.smul_mem _ _ hx, coeffNormLeOne_smul hc hxi, reduction_smul hc hxi⟩
 
+omit [IsUltrametricDist P] in
 lemma spanBelow_le_spanRange (h : ℕ → L) (l : ℕ) : spanBelow Ψ h l ≤ spanRange Ψ :=
   Submodule.span_mono (by rintro _ ⟨i, _, rfl⟩; exact ⟨h i, rfl⟩)
 
+omit [IsUltrametricDist P] in
 lemma spanBelow_mono (h : ℕ → L) {l l' : ℕ} (hl : l ≤ l') : spanBelow Ψ h l ≤ spanBelow Ψ h l' :=
   Submodule.span_mono (Set.image_mono (Set.Iio_subset_Iio hl))
 
@@ -48,6 +50,7 @@ lemma reductionSpanBelow_zero (h : ℕ → L) : reductionSpanBelow Ψ h 0 = ⊥ 
   rw [this, reduction_zero]
   exact Submodule.zero_mem _
 
+omit [IsUltrametricDist P] in
 lemma exists_eq_smul_add_of_mem_spanBelow_succ (h : ℕ → L) (l : ℕ) {x : MvPowerSeries (Fin m) P} (hx : x ∈ spanBelow Ψ h (l + 1)) :
     ∃ β : P, ∃ x' ∈ spanBelow Ψ h l, x = β • Ψ (h l) + x' := by
   have e : (fun i => Ψ (h i)) '' Set.Iio (l + 1) =
@@ -70,7 +73,7 @@ lemma exists_reductionSpanBelow_succ_le_sup_span (h : ℕ → L) (l : ℕ) :
     ∃ a ∈ reductionSpanBelow Ψ h (l + 1), reductionSpanBelow Ψ h (l + 1) ≤ reductionSpanBelow Ψ h l ⊔ Submodule.span (Desingularization.NonarchimedeanAnalysis.NormResidueField P) {a} := by
   by_cases hsub : reductionSpanBelow Ψ h (l + 1) ≤ reductionSpanBelow Ψ h l
   · exact ⟨0, Submodule.zero_mem _, hsub.trans le_sup_left⟩
-  rw [SetLike.not_le_iff_exists] at hsub
+  rw [IsConcreteLE.not_le_iff_exists] at hsub
   obtain ⟨_, ⟨u, hu, hui, rfl⟩, hnot⟩ := hsub
   refine ⟨reduction u, ⟨u, hu, hui, rfl⟩, ?_⟩
   obtain ⟨α, u', hu', hue⟩ := exists_eq_smul_add_of_mem_spanBelow_succ Ψ h l hu
@@ -180,7 +183,7 @@ lemma reductionAction_sub_self_mem_reductionSpanBelow (hb : ∀ h, Desingulariza
 
 lemma Iio_succ_eq_insert (l : ℕ) : Set.Iio (l + 1) = insert l (Set.Iio l) := by
   ext i
-  simp [Nat.lt_succ_iff_lt_or_eq, or_comm]
+  simp
 
 lemma exists_reductionSpanBelow_eq_span_image_Iio (h : ℕ → L) :
     ∃ a : ℕ → MvPowerSeries (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P), (∀ l, reductionSpanBelow Ψ h l = Submodule.span (Desingularization.NonarchimedeanAnalysis.NormResidueField P) (a '' Set.Iio l)) ∧

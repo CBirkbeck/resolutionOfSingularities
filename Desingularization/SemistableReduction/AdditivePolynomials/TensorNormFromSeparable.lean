@@ -10,7 +10,7 @@ theorem tensorNormFromSeparable_of_existsTaylorMap {p : ℕ} [Fact p.Prime] (hOm
     UnipotentFrames.TensorNormFromSeparable.{u} p := by
   intro E Kb _ _ _ _ _ _ F T Kc e n b z hWin hT hKc hBP hz hzc hf
   obtain ⟨C₀, t₀, hC₀, ht₀, hW⟩ := (hasLinearDistanceBound_iff F e).mp hWin
-  haveI : CharP Kb p := charP_of_injective_ringHom T.injective p
+  have : CharP Kb p := charP_of_injective_ringHom T.injective p
   obtain ⟨tay, htay0, htayz, htay, htayK⟩ := hTay Kb n (fun s => (z s : Kb)) hzc
   have hrep : ∀ x ∈ Kc, ∃ a : (Fin n → Fin p) → Kb, (∀ I, a I ∈ Kc) ∧
       x = ∑ I, (∏ s, (z s : Kb) ^ (I s : ℕ)) * a I ^ p := by
@@ -24,11 +24,11 @@ theorem tensorNormFromSeparable_of_existsTaylorMap {p : ℕ} [Fact p.Prime] (hOm
       hT := hT, embedding_mem_of_mem := hBP, z := fun s => (z s : Kb), hz := hzc, b := b, hf := hf, taylor := tay,
       htay := htay, htay0 := htay0, htayz := htayz,
       hK := fun x hx I Ω _ ι₁ ι₂ hag => htayK Kc (fun s => (z s).2) hrep x hx I Ω ι₁ ι₂ hag }
-  haveI : CompleteSpace Kc := hKc.completeSpace_coe
-  haveI : CharP Kc p := Kc.subtype.charP Subtype.val_injective p
-  haveI : IsUltrametricDist Kc :=
+  have : CompleteSpace Kc := hKc.completeSpace_coe
+  have : CharP Kc p := Kc.subtype.charP Subtype.val_injective p
+  have : IsUltrametricDist Kc :=
     ⟨fun x y w => IsUltrametricDist.dist_triangle_max (x : Kb) (y : Kb) (w : Kb)⟩
-  letI iNA : NormedAlgebra Kc Kb :=
+  let iNA : NormedAlgebra Kc Kb :=
     { (inferInstance : Algebra Kc Kb) with
       norm_smul_le := fun c x => by rw [Algebra.smul_def, norm_mul]; exact le_rfl }
   have hfull : ∀ r : ℝ, 0 ≤ r → ∃ c : Kc, ‖c‖ = r := by

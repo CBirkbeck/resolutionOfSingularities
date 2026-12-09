@@ -161,6 +161,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
     rw [RingHom.comp_apply, map_mul, Ideal.Quotient.eq_zero_iff_mem]
     exact Ideal.mul_mem_left _ _ h
 
+omit [CharP O p] [PerfectRing O p] in
 lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LocalToricForm.UnitBallCongruence.reductionModUniformizer_mk (ξ : WittVector p O) (ϖ : O) (h : WittVector.constantCoeff ξ ∈ Ideal.span {ϖ}) (w : WittVector p O) :
     reductionModUniformizer ξ ϖ h (Ideal.Quotient.mk _ w) = Ideal.Quotient.mk _ (WittVector.constantCoeff w) := rfl
 

@@ -69,7 +69,7 @@ lemma norm_evalAt_sub_constantCoeff_le {b : σ → Q} {r : ℝ} (hr0 : 0 ≤ r) 
       · rw [h, coeff_zero_eq_constantCoeff_apply, sub_self, norm_zero]; exact hB
       · rw [sub_zero]; exact hf I) (fun I hI => by
       have : I = 0 := (Finsupp.degree_eq_zero_iff I).1 (by omega)
-      rw [this, map_sub, coeff_C, if_pos rfl, coeff_zero_eq_constantCoeff_apply, sub_self])
+      rw [this, map_sub, coeff_C, ite_eq_left rfl, coeff_zero_eq_constantCoeff_apply, sub_self])
   simpa using this
 
 end
@@ -78,6 +78,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n n' j m : ℕ}
 
+@[instance_reducible]
 def linearOrderSum (n n' : ℕ) : LinearOrder (Fin n ⊕ Fin n') :=
   LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
 
@@ -102,10 +103,10 @@ theorem supN_le_supN_sum_subst_mul_prod_taylor_pow (hp : 0 < p) (hTP : TaylorPoi
     Desingularization.NonarchimedeanAnalysis.supNorm (c I₀) ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ J ∈ s, subst (fun i => map (E.i : P →+* E.Q) (T.st i)) (c J) *
       ∏ l, map (E.i : P →+* E.Q) (T.taylor (Y l)) ^ J l) := by
   classical
-  letI := linearOrderSum n n'
+  let := linearOrderSum n n'
   have hbig := E.big
-  haveI : CompleteSpace E.Q := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete hbig.sph
-  haveI : Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E.Q)) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hbig
+  have : CompleteSpace E.Q := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete hbig.sph
+  have : Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E.Q)) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hbig
   have hon := hbig.onto
   set ι : P →+* E.Q := (E.i : P →+* E.Q) with hιdef
   have hι : ∀ x, ‖ι x‖ = ‖x‖ := E.iso
@@ -142,7 +143,7 @@ theorem supN_le_supN_sum_subst_mul_prod_taylor_pow (hp : 0 < p) (hTP : TaylorPoi
   set Gd : MvPolynomial (Fin m) E.Q := ∑ J ∈ s, MvPolynomial.monomial J (d J) with hGd
   have hGd0 : MvPolynomial.coeff I₀ Gd = d I₀ := by
     simp only [hGd, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq',
-      if_pos hI₀]
+      ite_eq_left hI₀]
   have hind' := norm_coeff_le_supN_aeval_map ι hι y (fun l => isRestr_of_mem_span_expansion T (hyS l)) hyI hind Gd I₀
   rw [hGd0, hd, hgsn] at hind'
   have hGb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (MvPolynomial.aeval yQ Gd) := isBdd_aeval (fun l => isBdd_of_hasCoeffNormLeOne (hyQI l)) Gd

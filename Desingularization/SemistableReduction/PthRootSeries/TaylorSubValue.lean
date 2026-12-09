@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [CompleteSpace P] in
 lemma coeffsNormLeOne_subst_of_constantCoeff_eq_zero {G : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hG : ∀ m, CoeffsNormLeOne (G m) ∧ constantCoeff (G m) = 0)
     {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hF : CoeffsNormLeOne F) : CoeffsNormLeOne (subst G F) := by
   rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (fun m => (hG m).2)]
@@ -24,12 +25,15 @@ lemma substVariable_taylorSubValue_eq_mvTaylorSubValue {S₀ : P} {x : Fin j →
   refine ⟨?_, h2⟩
   rw [taylorSubValue, substVariable_sub, substVariable_C, mvTaylorSubValue, h1, h2]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma const_mem_disc_of_norm_lt_one {S₀ : P} (h : ‖S₀‖ < 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (fun _ : Fin j => S₀) := fun _ => h
 
+omit [CompleteSpace P] in
 lemma taylorExpansionAt_C (s c : P) : taylorExpansionAt s (PowerSeries.C c) = PowerSeries.C c := by
   apply substVariable_injective (0 : Fin 1)
   rw [← comp_translate_substVariable (fun _ : Fin 1 => s) 0, substVariable_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma substVariable_powerSeriesSubst (i : Fin j) {a : PowerSeries P} (ha : PowerSeries.constantCoeff a = 0)
     (h : PowerSeries P) : substVariable i (PowerSeries.subst a h) = PowerSeries.subst (substVariable i a) h := by
   rw [PowerSeries.subst_def, substVariable_subst i (fun _ => ha)]; rfl
@@ -43,6 +47,7 @@ theorem taylorSubValue_coeffsNormLeOne_and_norm_valueAt_le {S₀ : P} (h : ‖S�
   refine ⟨coeffsNormLeOne_of_substVariable 0 (k1 ▸ r1), ?_, k2 ▸ r3, fun h0 => k2 ▸ r4 (by rw [constantCoeff_substVariable, h0])⟩
   rw [← constantCoeff_substVariable (0 : Fin 1), k1, r2]
 
+omit [CompleteSpace P] in
 theorem taylorSubValue_zero_and_valueAt_zero (g : PowerSeries P) : taylorSubValue 0 g = g - PowerSeries.C (PowerSeries.constantCoeff g) ∧
     valueAt 0 g = PowerSeries.constantCoeff g := by
   have hr : taylorExpansionAt (0 : P) g = g := by

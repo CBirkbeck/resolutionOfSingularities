@@ -10,6 +10,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {ρ : ℝ} {τ : Fin j → Polydisc.PolydiscSeries j P}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma eq_zero_of_norm_le_mul_pow {x : P} {A : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
     (h : ∀ N, ‖x‖ ≤ A * ρ ^ N) : x = 0 := by
   rw [← norm_le_zero_iff]
@@ -18,6 +19,7 @@ lemma eq_zero_of_norm_le_mul_pow {x : P} {A : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ 
   rw [mul_zero] at ht
   exact ge_of_tendsto' ht h
 
+omit [CompleteSpace P] in
 lemma norm_evalTsum_le_of_isCoeffBoundedPow {a : Fin j → P} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (ha : ∀ m, ‖a m‖ ≤ ρ) {C : ℝ}
     (hC : 0 ≤ C) {n : ℕ} {g : Polydisc.PolydiscSeries j P} (hg : IsCoeffBoundedPow ρ C n g) : ‖evalTsum a g‖ ≤ C * ρ ^ n := by
   rw [evalTsum_eq]
@@ -38,6 +40,7 @@ noncomputable def evalAlgHom (a : Fin j → P) (ha : Polydisc.InOpenUnitPolydisc
     show evalTsum a (algebraMap P (Polydisc.PolydiscSeries j P) c) = _
     rw [algebraMap_mvPowerSeries_eq_C, evalTsum_C]; rfl
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_coe (a : Fin j → P) (p : MvPolynomial (Fin j) P) :
     evalTsum a (p : Polydisc.PolydiscSeries j P) = MvPolynomial.aeval a p := by
   rw [evalTsum_eq, tsum_eq_sum (s := p.support) (fun I hI => by
@@ -55,6 +58,7 @@ lemma evalTsum_aeval {a : Fin j → P} (ha : Polydisc.InOpenUnitPolydisc a) {σ'
   rw [h1]
   exact MvPolynomial.comp_aeval_apply (f := s) (φ := evalAlgHom a ha) (p := p)
 
+omit [CompleteSpace P] in
 lemma norm_evalTsum_apply_le (hτ : IsAdmissibleSubst ρ τ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) {a : Fin j → P}
     (ha : ∀ m, ‖a m‖ ≤ ρ) (m : Fin j) : ‖evalTsum a (τ m)‖ ≤ ρ := by
   simpa using norm_evalTsum_le_of_isCoeffBoundedPow hρ0 hρ1 ha zero_le_one (isCoeffBoundedPow_of_isAdmissibleSubst hτ m)
@@ -110,6 +114,7 @@ lemma isAdmissibleSubst_translateSubst {ρ : ℝ} {a : Fin j → P} (hρ1 : ρ �
 
 variable [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_lt_one_norm_le_of_two_inOpenUnitPolydisc {a b : Fin j → P} (ha : Polydisc.InOpenUnitPolydisc a) (hb : Polydisc.InOpenUnitPolydisc b) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ (∀ m, ‖a m‖ ≤ ρ) ∧ ∀ m, ‖b m‖ ≤ ρ := by
   obtain ⟨ρ₁, h0, h1, h⟩ := exists_lt_one_forall_norm_le ha
@@ -134,6 +139,7 @@ theorem comp_translateSubst_neg {a : Fin j → P} (ha : Polydisc.InOpenUnitPolyd
   rw [translateSubst, comp_add (isAdmissibleSubst_translateSubst h1.le hr') h0 h1 (hasBoundedCoeffs_C _) (hasBoundedCoeffs_X m), comp_C, comp_X, translateSubst, map_neg]
   ring
 
+omit [CompleteSpace P] in
 theorem hasBoundedCoeffs_comp_translateSubst {a : Fin j → P} (ha : Polydisc.InOpenUnitPolydisc a) {f : Polydisc.PolydiscSeries j P} (hf : HasBoundedCoeffs f) :
     HasBoundedCoeffs (Polydisc.comp (translateSubst a) f) := by
   obtain ⟨ρ, h0, h1, hr⟩ := exists_lt_one_forall_norm_le ha

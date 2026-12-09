@@ -16,6 +16,7 @@ def CodimLEAtNonunitCenter (k : Type u) [Field k] : Prop := ∀ (A B : Localized
       u.v (coeff d (p.τ (i f))) = B.idealNorm E u) →
   CodimLEAt c' z m
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_tube_of_hasCenter (hlf : LocalizationProperties k) {B : LocalizedFrame k} {J' : Desingularization.LogRegularModels.IdealSheaf k B.K} {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c : PresentationChain C C.X}
     (hloc : IsFrameLocalization B.F C B.c c J') {u : Desingularization.LogRegularModels.SeminormPoint k B.K} (hu : u ∈ C.tube C.X) {z : Subalgebra k B.K} (hcz : u.HasCenter z) :
     u ∈ B.F.tube {z} := by
@@ -23,6 +24,7 @@ theorem mem_tube_of_hasCenter (hlf : LocalizationProperties k) {B : LocalizedFra
   rw [h] at hu
   exact ⟨hu.1, hu.2.1, z, rfl, hcz⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_of_isBallLocalization (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K}
     {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c : PresentationChain C C.X} {J' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hset : IsBallLocalization A B i T N s V C c J')
     {z : Subalgebra k B.K} (hz : z ∈ C.X) : T ∈ z := by
@@ -40,6 +42,7 @@ theorem mem_of_isBallLocalization (hb : BirationalAlgebra.SubalgebraSpectrumProp
     simpa using this
   exact Algebra.subset_adjoin hint
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballFamilyCodimLE_of_codimLEAtNonunitCenter (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hlf : LocalizationProperties k) (hCodimZeroOfUnitRadius : CodimZeroOfUnitRadius k) (hrtc : CodimLEOfCodAt k)
     (hstep : CodimLEAtNonunitCenter k) : BallFamilyCodimLE k := by
   intro A B i T N s V C c J' c' E m hset happ hcod hE hEpr hyp u hu

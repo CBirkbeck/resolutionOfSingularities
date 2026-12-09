@@ -6,6 +6,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.SubfieldImag
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem exists_norm_eq_with_pPowRoots {E Kb : Type u} [NormedField E] [NormedField Kb] (F : TriangularFrame p E) (T : E →+* Kb)
     (hT : ∀ x, ‖T x‖ = ‖x‖) (K'' : Subfield Kb) (hP : ∀ x ∈ F.P, T x ∈ K'') :
     ∀ r : ℝ, 0 ≤ r → ∃ x ∈ K'', ‖x‖ = r ∧ ∀ e : ℕ, ∃ y ∈ K'', y ^ p ^ e = x := by
@@ -22,6 +23,7 @@ theorem exists_norm_eq_with_pPowRoots {E Kb : Type u} [NormedField E] [NormedFie
   obtain ⟨y, hy, hye⟩ := this
   exact ⟨T y, hP y hy, by rw [← map_pow, hye]⟩
 
+omit hp in
 theorem exists_simpleRoot_generator_and_close_lowerTriangular_matrix (hDistanceBoundOfWound : DistanceBoundOfWound.{u} p) (hTens : TensorNormFromSeparable.{u} p) (hUn : SeparableSubextensionUnramified.{u} p) (hPB : OrthonormalPBasisTransfer.{u} p)
     (E Kb : Type u) [NormedField E] [IsUltrametricDist E] [CharP E p] [NormedField Kb]
     [IsUltrametricDist Kb] [CompleteSpace Kb] (F : TriangularFrame p E) (T : E →+* Kb) (K'' Kc : Subfield Kb)
@@ -38,7 +40,7 @@ theorem exists_simpleRoot_generator_and_close_lowerTriangular_matrix (hDistanceB
       (∀ x ∈ Kc ⊔ Subfield.closure {θ}, IsSeparable Kc x) ∧
       ∀ ρ : ℝ, 1 < ρ → ∃ M', IsLowerTriangularWithDiagIn (Kc ⊔ Subfield.closure {θ}) (fun a => T (F.M a a)) M' ∧
         MatrixDistLe M' (F.M.map T) ρ := by
-  haveI : CharP Kb p := charP_of_injective_ringHom T.injective p
+  have : CharP Kb p := charP_of_injective_ringHom T.injective p
   have hvals := exists_norm_eq_with_pPowRoots F T hT K'' hP
   have hK''c : ∀ x ∈ K'', x ∈ Kc := fun x hx => by
     rw [← SetLike.mem_coe, hKc]; exact subset_closure ((le_sup_left : K'' ≤ K'' ⊔ Subfield.closure (Set.range s)) hx)
@@ -59,8 +61,8 @@ theorem exists_simpleRoot_generator_and_close_lowerTriangular_matrix (hDistanceB
   have hzc : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun i => (z i : Kb)) :=
     orthoPBasis_comp_equiv finSumFinEquiv.symm (Sum.elim (fun a => (u'' a : Kb)) s) hus
   let I0 := adjoin Kc {θ₀}
-  haveI : FiniteDimensional Kc I0 := adjoin.finiteDimensional hsep.isIntegral
-  haveI : Algebra.IsSeparable Kc I0 := (isSeparable_adjoin_simple_iff_isSeparable Kc Kb).2 hsep
+  have : FiniteDimensional Kc I0 := adjoin.finiteDimensional hsep.isIntegral
+  have : Algebra.IsSeparable Kc I0 := (isSeparable_adjoin_simple_iff_isSeparable Kc Kb).2 hsep
   have hcl0 : IsClosed (I0.toSubfield : Set Kb) := isClosed_of_finiteDimensional Kc hcl hnt I0
   have hle0 : Kc ≤ I0.toSubfield := fun x hx => I0.algebraMap_mem ⟨x, hx⟩
   have hsep0 : ∀ x ∈ I0.toSubfield, IsSeparable Kc x := fun x hx => isSeparable_of_mem Kc I0 hx
@@ -78,8 +80,8 @@ theorem exists_simpleRoot_generator_and_close_lowerTriangular_matrix (hDistanceB
   let E' := adjoin Kc {θ₀, θ₁}
   have hK1 : Kc ⊔ Subfield.closure {θ} = E'.toSubfield := by
     rw [heq, ← adjoin_toSubfield_eq_sup_closure, he2]
-  haveI : Algebra.IsSeparable Kc E' := isSeparable_adjoin_pair_of_isSeparable Kc Kb hsep hsep1'
-  haveI : FiniteDimensional Kc E' := by
+  have : Algebra.IsSeparable Kc E' := isSeparable_adjoin_pair_of_isSeparable Kc Kb hsep hsep1'
+  have : FiniteDimensional Kc E' := by
     refine finiteDimensional_adjoin fun y hy => ?_
     rcases hy with rfl | hy
     · exact hsep.isIntegral

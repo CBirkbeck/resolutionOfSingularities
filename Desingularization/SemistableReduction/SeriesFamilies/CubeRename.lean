@@ -24,7 +24,7 @@ theorem coeff_rename_mapDomain {σ σ' : Type} {e : σ → σ'} (he : Function.I
   classical
   rw [coeff_rename]
   have h : ∃ d₀ : σ →₀ ℕ, Finsupp.mapDomain e d₀ = Finsupp.mapDomain e d := ⟨d, rfl⟩
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have hc := Finsupp.mapDomain_injective he h.choose_spec
   simp only [hc]
 end
@@ -60,9 +60,9 @@ theorem composeList_expand_one : ∀ l : List (LocalPresentation k K), (composeL
     by_cases h2 : (Finsupp.sumFinsuppEquivProdFinsupp d).2 = 0
     · rw [h2, coeff_zero_one, map_one, coeff_one]
       by_cases h1 : (Finsupp.sumFinsuppEquivProdFinsupp d).1 = 0
-      · rw [if_pos h1, if_pos (hs.1 ⟨h1, h2⟩)]
-      · rw [if_neg h1, if_neg (fun h => h1 (hs.2 h).1)]
-    · rw [coeff_one, if_neg h2, map_zero, map_zero, if_neg (fun h => h2 (hs.2 h).2)]
+      · rw [ite_eq_left h1, ite_eq_left (hs.1 ⟨h1, h2⟩)]
+      · rw [ite_eq_right h1, ite_eq_right (fun h => h1 (hs.2 h).1)]
+    · rw [coeff_one, ite_eq_right h2, map_zero, map_zero, ite_eq_right (fun h => h2 (hs.2 h).2)]
 end
 
 section

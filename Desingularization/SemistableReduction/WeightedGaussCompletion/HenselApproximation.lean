@@ -9,21 +9,27 @@ variable {K : Type u} [NormedField K] [IsUltrametricDist K]
 
 def CoeffsMem (H : Subfield K) (F : K[X]) : Prop := ∀ i, F.coeff i ∈ H
 
+omit [IsUltrametricDist K] in
 theorem coeffsMem_add {H : Subfield K} {F G : K[X]} (hF : CoeffsMem H F) (hG : CoeffsMem H G) : CoeffsMem H (F + G) :=
   fun i => by rw [coeff_add]; exact H.add_mem (hF i) (hG i)
 
+omit [IsUltrametricDist K] in
 theorem coeffsMem_sub {H : Subfield K} {F G : K[X]} (hF : CoeffsMem H F) (hG : CoeffsMem H G) : CoeffsMem H (F - G) :=
   fun i => by rw [coeff_sub]; exact H.sub_mem (hF i) (hG i)
 
+omit [IsUltrametricDist K] in
 theorem coeffsMem_mul {H : Subfield K} {F G : K[X]} (hF : CoeffsMem H F) (hG : CoeffsMem H G) : CoeffsMem H (F * G) :=
   fun i => by rw [coeff_mul]; exact H.sum_mem fun x _ => H.mul_mem (hF _) (hG _)
 
+omit [IsUltrametricDist K] in
 theorem mem_lifts_of_coeffsMem {H : Subfield K} {F : K[X]} (hF : CoeffsMem H F) : F ∈ lifts H.subtype :=
   (lifts_iff_coeff_lifts F).2 fun n => ⟨⟨_, hF n⟩, rfl⟩
 
+omit [IsUltrametricDist K] in
 theorem coeffsMem_map_subtype (H : Subfield K) (F : H[X]) : CoeffsMem H (F.map H.subtype) := fun i => by
   rw [coeff_map]; exact (F.coeff i).2
 
+omit [IsUltrametricDist K] in
 theorem coeffsMem_modByMonic {H : Subfield K} {F G : K[X]} (hF : CoeffsMem H F) (hG : CoeffsMem H G) (hm : G.Monic) :
     CoeffsMem H (F %ₘ G) := by
   obtain ⟨F', hF'⟩ := mem_lifts_of_coeffsMem hF
@@ -31,6 +37,7 @@ theorem coeffsMem_modByMonic {H : Subfield K} {F G : K[X]} (hF : CoeffsMem H F) 
   rw [← hF', coe_mapRingHom, ← hG', ← map_modByMonic _ hm']
   exact coeffsMem_map_subtype H _
 
+omit [IsUltrametricDist K] in
 theorem coeffsMem_divByMonic {H : Subfield K} {F G : K[X]} (hF : CoeffsMem H F) (hG : CoeffsMem H G) (hm : G.Monic) :
     CoeffsMem H (F /ₘ G) := by
   obtain ⟨F', hF'⟩ := mem_lifts_of_coeffsMem hF
@@ -38,6 +45,7 @@ theorem coeffsMem_divByMonic {H : Subfield K} {F G : K[X]} (hF : CoeffsMem H F) 
   rw [← hF', coe_mapRingHom, ← hG', ← map_divByMonic _ hm']
   exact coeffsMem_map_subtype H _
 
+omit [IsUltrametricDist K] in
 theorem exists_coeffNormLe_lt_one (F : K[X]) (h : ∀ i, ‖F.coeff i‖ < 1) : ∃ q, 0 ≤ q ∧ q < 1 ∧ CoeffNormLe F q := by
   obtain ⟨i₀, -, hi₀⟩ := Finset.exists_max_image (Finset.range (F.natDegree + 1))
     (fun i => ‖F.coeff i‖) ⟨0, Finset.mem_range.2 (Nat.succ_pos _)⟩
@@ -64,6 +72,7 @@ structure HenselApproximation (H : Subfield K) (g μ₀ ν₀ : K[X]) (q : ℝ) 
   s2 : CoeffNormLe (x.2 - ν₀) q
   se : CoeffNormLe (g - x.1 * x.2) (q ^ (n + 1))
 
+omit [IsUltrametricDist K] in
 theorem degree_mul_lt_degree_mul {R μ ν : K[X]} (h : R.degree < μ.degree) (hν : ν ≠ 0) :
     (R * ν).degree < (μ * ν).degree := by
   have hμ0 : μ ≠ 0 := by rintro rfl; rw [degree_zero] at h; exact absurd h (not_lt_bot)
@@ -95,7 +104,7 @@ theorem henselStep_spec {H : Subfield K} {g μ₀ ν₀ a b : K[X]} {q : ℝ} (h
   have hed : e.degree < (μ * ν).degree := by
     rcases eq_or_ne e 0 with h0 | h0
     · rw [h0, degree_zero]; exact bot_lt_iff_ne_bot.2 (by rw [Ne, degree_eq_bot]; exact hmn.ne_zero)
-    · have := degree_sub_lt (p := g) (q := μ * ν)
+    · have := degree_sub_lt_left (p := g) (q := μ * ν)
         (by rw [degree_eq_natDegree hg.ne_zero, degree_eq_natDegree hmn.ne_zero, hmnd])
         hg.ne_zero (by rw [hg.leadingCoeff, hmn.leadingCoeff])
       rwa [← he, degree_eq_natDegree hg.ne_zero, ← hmnd, ← degree_eq_natDegree hmn.ne_zero] at this

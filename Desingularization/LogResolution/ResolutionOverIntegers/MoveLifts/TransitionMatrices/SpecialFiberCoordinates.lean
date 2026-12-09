@@ -20,10 +20,10 @@ theorem hasWeightInLocalization_prod {ι : Type*} (s : Finset ι) (c : ι → W)
     HasWeightInLocalization H h (∑ i ∈ s, c i) (∏ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using hasWeightInLocalization_one hmul hh h0
+  | empty => simpa using hasWeightInLocalization_one hh h0
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.sum_insert ha]
-    exact hasWeightInLocalization_mul hmul hh h0 (hf a (Finset.mem_insert_self a s))
+    exact hasWeightInLocalization_mul hmul (hf a (Finset.mem_insert_self a s))
       (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
 theorem exists_prod_inv_hasWeightInLocalization {ι : Type*} (s : Finset ι) (c : ι → W) (f : ι → Localization.Away h)
@@ -31,7 +31,7 @@ theorem exists_prod_inv_hasWeightInLocalization {ι : Type*} (s : Finset ι) (c 
     ∃ Y, (∏ i ∈ s, f i) * Y = 1 ∧ HasWeightInLocalization H h (∑ i ∈ s, c i) Y := by
   classical
   induction s using Finset.induction_on with
-  | empty => exact ⟨1, by simp, by simpa using hasWeightInLocalization_one hmul hh h0⟩
+  | empty => exact ⟨1, by simp, by simpa using hasWeightInLocalization_one hh h0⟩
   | insert a s ha ih =>
     obtain ⟨Y, hY, hYT⟩ := ih fun i hi => hf i (Finset.mem_insert_of_mem hi)
     obtain ⟨y', hy', hy'T⟩ := hf a (Finset.mem_insert_self a s)
@@ -39,7 +39,7 @@ theorem exists_prod_inv_hasWeightInLocalization {ι : Type*} (s : Finset ι) (c 
     · rw [Finset.prod_insert ha]
       linear_combination (Y * (∏ i ∈ s, f i)) * hy' + hY
     · rw [Finset.sum_insert ha]
-      exact hasWeightInLocalization_mul hmul hh h0 hy'T hYT
+      exact hasWeightInLocalization_mul hmul hy'T hYT
 
 end
 

@@ -6,7 +6,7 @@ open scoped NNReal
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
 open Desingularization.LogResolution.PushedBall (normValuation adjoinTuple IsGaussTuple)
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
@@ -39,7 +39,7 @@ theorem exists_finiteType_center_with_pBasis (p : ℕ) [Fact p.Prime] [CharP Ω 
         f * b ∈ Algebra.adjoin κ (T₂ : Set Ω) := by
   classical
   have hκF : κ ≤ F := fun c hc => hSLeF c (S.algebraMap_mem ⟨c, hc⟩)
-  letI : Algebra κ F := (Subfield.inclusion hκF).toAlgebra
+  let : Algebra κ F := (Subfield.inclusion hκF).toAlgebra
   let j : F →ₐ[κ] Ω := { F.subtype with commutes' := fun _ => rfl }
   have hj : Function.Injective j := Subtype.val_injective
   let v : Valuation F ℝ≥0 := (normValuation Ω).comap F.subtype

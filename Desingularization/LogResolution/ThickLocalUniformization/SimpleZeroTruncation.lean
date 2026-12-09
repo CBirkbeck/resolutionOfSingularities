@@ -26,7 +26,7 @@ theorem linearForm_piSingle_one {σ : Type} {m : ℕ} (W : Fin m → MvPolynomia
   unfold linearForm
   rw [Finset.sum_eq_single i]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro b _ hb; simp [hb]
   · simp
 
 theorem sum_C_adjugate_mul_linearForm {σ : Type} {m : ℕ} (W : Fin m → MvPolynomial σ Ω) (A : Matrix (Fin m) (Fin m) Ω) (j : Fin m) :

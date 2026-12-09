@@ -26,6 +26,7 @@ lemma norm_le_one_of_pow_add_sum_eq_zero {u : P} {d : ℕ} {c : ℕ → P} (hc :
   have h3 : ‖u‖ ^ (d - 1) < ‖u‖ ^ d := pow_lt_pow_right₀ h1 (by omega)
   linarith
 
+omit [IsUltrametricDist P] in
 lemma pow_natDegree_add_sum_eq_zero_of_monic {f : Polynomial P} (hmon : f.Monic) {u : P} (hroot : f.eval u = 0) :
     u ^ f.natDegree + ∑ i ∈ Finset.range f.natDegree, f.coeff i * u ^ i = 0 := by
   rw [← hroot, Polynomial.eval_eq_sum_range, Finset.sum_range_succ, hmon.coeff_natDegree, one_mul,
@@ -62,7 +63,7 @@ theorem exists_extension_isGoodPoint {M D : ℕ} (x : Fin M → P) (hxA : ∀ a,
       SubmonoidClass.coe_pow]
     exact hz
   have hφint : φ.IsIntegral := by
-    letI := φ.toAlgebra
+    let := φ.toAlgebra
     intro z
     obtain ⟨t, -, hz⟩ := hdecA' z
     have hxi : ∀ a, IsIntegral CC (xA a) := fun a => by
@@ -72,7 +73,7 @@ theorem exists_extension_isGoodPoint {M D : ℕ} (x : Fin M → P) (hxA : ∀ a,
       · rw [Polynomial.degree_lt_iff_coeff_zero]
         intro m hm
         simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
-        exact Finset.sum_eq_zero fun i hi => if_neg (by have := Finset.mem_range.1 hi; omega)
+        exact Finset.sum_eq_zero fun i hi => ite_eq_right (by have := Finset.mem_range.1 hi; omega)
       · simp only [Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finsetSum,
           Polynomial.eval₂_mul, Polynomial.eval₂_C]
         exact heqA a
@@ -111,7 +112,7 @@ theorem exists_extension_isGoodPoint {M D : ℕ} (x : Fin M → P) (hxA : ∀ a,
   have h1 : ‖(z : P) - ι gz‖ ≤ cι * ‖(z : P)‖ := by rw [norm_sub_rev]; exact hι gz
   have hsplit : g z - z = g (z - iA) + (xg iC - ι gz) + (ι gz - z) := by
     have : g iA = xg iC := hgC iC
-    rw [map_sub, this]; simp only [iA, iC]; ring
+    rw [map_sub, this]; simp only [iC]; ring
   rw [hsplit]
   have hm : 0 ≤ ‖(z : P)‖ := norm_nonneg _
   refine (Desingularization.LogResolution.AnalyticFrames.ResidueActionPolynomial.norm_add_le_max _ _).trans
@@ -125,6 +126,7 @@ theorem exists_extension_isGoodPoint {M D : ℕ} (x : Fin M → P) (hxA : ∀ a,
     exact this.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hm)
   · rw [norm_sub_rev]; exact h1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hm)
 
+omit [IsAlgClosed P] hιC in
 theorem isGoodPoint_comp_inclusion (hKA : K'.toSubring ≤ AA) (x' : AA →+* P) (hx' : IsGoodPoint K' AA x') :
     IsGoodPoint ι.fieldRange CC (x'.comp (Subring.inclusion hle)) := by
   refine ⟨fun y => hx'.1 _, ?_⟩

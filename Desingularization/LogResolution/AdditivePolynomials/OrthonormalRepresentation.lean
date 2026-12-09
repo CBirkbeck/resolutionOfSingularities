@@ -74,7 +74,7 @@ lemma exists_orthonormal_representation : ∀ (t : ℕ) (w : Fin t → M), (∀ 
         | cast i =>
           simp only [Fin.lastCases_castSucc]
           induction l using Fin.lastCases with
-          | last => simpa using K'.zero_mem
+          | last => simp
           | cast l => simpa using ha i l
       · intro c' hc' l'
         rw [Fin.sum_univ_castSucc]
@@ -91,7 +91,7 @@ lemma exists_orthonormal_representation : ∀ (t : ℕ) (w : Fin t → M), (∀ 
             simp only [sub_mul, Finset.sum_sub_distrib, mul_sub, Finset.mul_sum]
             have : ∀ l, e * lam * (c' (Fin.castSucc l) / (e * lam) * m l) = c' (Fin.castSucc l) * m l := by
               intro l; field_simp
-            simp only [this]; ring
+            simp only [this]; ring_nf
           have hmem : ∀ l, c l - c' (Fin.castSucc l) / (e * lam) ∈ K' := fun l =>
             K'.sub_mem (hcK l) (K'.div_mem (hc' _) (K'.mul_mem (hc' _) hlK))
           rw [hrw, norm_mul, norm_mul]

@@ -9,6 +9,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsWallQuotient (hExtUp : StrictStableIdealExtends k) (hWP : WallIdealsPrincipal k) (hU : QuotientOpenLiesOver k) (hR : QuotientModelDescends k) (hWallIsBlowupOfPullback : WallIsBlowupOfPullback k) :
     Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.ExistsWallQuotient k := by
   intro A B i μ N M a b Ξ hC hM ha hb hΞ

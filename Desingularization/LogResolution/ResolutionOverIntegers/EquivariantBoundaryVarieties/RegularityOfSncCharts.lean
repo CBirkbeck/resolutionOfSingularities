@@ -54,13 +54,16 @@ end
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isLocalRing_of_isChartPoint {R : Subalgebra k K} (h : IsChartPoint R) : IsLocalRing R := NormalAffineChart.isLocalSubalgebra_iff.1 (NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint h).1
+omit [FaithfulSMul k K] in
 theorem isNoetherianRing_of_isChartPoint {R : Subalgebra k K} (h : IsChartPoint R) : IsNoetherianRing R := (NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint h).2.2.2.1
 end
 
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem span_maximalIdealGenerators {R : Subalgebra k K} [IsLocalRing R] {πR : Set K} (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) :
     Ideal.span (Set.range (maximalIdealGenerators C (boundaryEquation_mem C hS))) = maximalIdeal R := by
   set G : Set K := {f | ∃ a ∈ C.Q, a ≠ 0 ∧ f = ((∏ i, C.e i ^ a i : Kˣ) : K)} ∪ Set.range C.y with hGdef
@@ -95,6 +98,7 @@ theorem span_maximalIdealGenerators {R : Subalgebra k K} [IsLocalRing R] {πR : 
   have h1 : (z : K) ∈ nonUnitsIn R ↔ ¬ IsUnitIn R z := ⟨fun h => h.2, fun h => ⟨z.2, h⟩⟩
   rw [← h1, C.maxl, spanIn, hG, ← spanIn, coe_mem_spanIn_iff]
 
+omit [FaithfulSMul k K] in
 theorem maximalIdealGenerators_mem_maximalIdeal {R : Subalgebra k K} [IsLocalRing R] {πR : Set K} (C : LogCoordinates R πR) (hS : IsPositiveOrthant C)
     (i : Fin C.r ⊕ Fin C.c) : maximalIdealGenerators C (boundaryEquation_mem C hS) i ∈ maximalIdeal R := by
   rw [← span_maximalIdealGenerators C hS]; exact Ideal.subset_span ⟨i, rfl⟩
@@ -105,6 +109,6 @@ theorem isRegularLocalRingOfSnc (k : Type u) [CommRing k] [IsNoetherianRing k] :
   intro K _ _ _ π R hR ⟨C, hS⟩
   have := isLocalRing_of_isChartPoint hR
   have := isNoetherianRing_of_isChartPoint hR
-  exact isRegularLocalRing (maximalIdealGenerators C (boundaryEquation_mem C hS)) (maximalIdealGenerators_mem_maximalIdeal C hS) (span_maximalIdealGenerators C hS) C.dim
+  exact isRegularLocalRing (maximalIdealGenerators C (boundaryEquation_mem C hS)) (span_maximalIdealGenerators C hS) C.dim
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal

@@ -9,6 +9,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {σ τ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 theorem hasBoundedCoeffs_of_isRestricted {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := by
   classical
   refine ⟨max 1 (∑ I ∈ (hf 1 one_pos).toFinset, ‖coeff I f‖), fun I => ?_⟩
@@ -32,6 +33,7 @@ theorem coeffNormLeOne_mul {f g : MvPowerSeries τ P} (hf : CoeffNormLeOne f) (h
   intro I
   simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_mul_le zero_le_one zero_le_one hf hg I
 
+omit [IsUltrametricDist P] in
 theorem coeffNormLeOne_one : CoeffNormLeOne (1 : MvPowerSeries τ P) := by
   intro I
   classical
@@ -58,11 +60,13 @@ theorem norm_coeff_subst_le [Finite σ] {a : σ → MvPowerSeries τ P} (ha0 : �
   rw [smul_eq_mul, norm_mul]
   simpa using mul_le_mul (hf d) (coeffNormLeOne_finsuppProd a ha d e) (norm_nonneg _) hB
 
+omit [IsUltrametricDist P] in
 theorem supNorm_map_of_isometry {Q : Type u} [NormedField Q] (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖)
     (f : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.supNorm (map i f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm
   simp [coeff_map, hi]
 
+omit [IsUltrametricDist P] in
 theorem hasBoundedCoeffs_map_of_isometry {Q : Type u} [NormedField Q] (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖)
     {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map i f) := by
   obtain ⟨C, hC⟩ := hf
@@ -88,7 +92,7 @@ theorem norm_evalTsum_sub_constantCoeff_le {a : σ → P} {ρ : ℝ} (hρ0 : 0 �
       · exact absurd ((Finsupp.degree_eq_zero_iff I).1 h) hI
       · exact h
     have h1 : ‖coeff I (f - C (constantCoeff f))‖ ≤ B := by
-      rw [map_sub, coeff_C, if_neg hI, sub_zero]
+      rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
       exact hf I
     rw [norm_mul, mul_comm ρ B]
     refine mul_le_mul h1 ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree hρ0 ha I).trans ?_) (norm_nonneg _) hB
@@ -101,6 +105,7 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {τ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
   [CharP P p]
 
+omit [IsUltrametricDist P] in
 theorem hasOrderAtLeast_sum {ι : Type*} (s : Finset ι) {n : ℕ} (g : ι → MvPowerSeries τ P)
     (h : ∀ i ∈ s, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (g i)) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (∑ i ∈ s, g i) := by
   classical
@@ -110,12 +115,14 @@ theorem hasOrderAtLeast_sum {ι : Type*} (s : Finset ι) {n : ℕ} (g : ι → M
     rw [Finset.sum_insert ha]
     exact (h a (Finset.mem_insert_self _ _)).add (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist P] hp in
 theorem charP_mvPowerSeries : CharP (MvPowerSeries τ P) p := by
   refine charP_of_injective_algebraMap (R := P) ?_ p
   intro a b h
   have := congrArg (constantCoeff (σ := τ) (R := P)) h
   simpa [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C] using this
 
+omit [IsUltrametricDist P] in
 theorem eq_C_of_pBasis {E : Type u} [Field E] {j : ℕ} (u : Fin j → E)
     (hpb : ∀ x : E, ∃ a : (Fin j → Fin p) → E, x = ∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p)
     (ι : E →+* P) (Λ : E →+* MvPowerSeries τ P) (hu : ∀ i, Λ (u i) = C (ι (u i)))

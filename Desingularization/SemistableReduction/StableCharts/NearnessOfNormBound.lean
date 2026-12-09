@@ -93,7 +93,7 @@ theorem isNear_of_norm_sub_le [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → norm
   set δ' : ℝ≥0 := X.θ / ‖P J‖₊ with hδ'def
   have hNear : Desingularization.SemistableReduction.Charts.IsNear (normValuation Ω) R₁ ((Q₂.comp incL).comp (Subalgebra.inclusion hR₁L)) P' δ' := by
     refine ⟨fun f => ?_, fun i f n hf hn => ?_⟩
-    · rw [MonomialElements.normValuation_eq_nnnorm, ← NNReal.coe_lt_coe, coe_nnnorm]; exact hP'1 f
+    · rw [MonomialElements.normValuation_eq_nnnorm, ← NNReal.coe_lt_coe, coe_nnNorm]; exact hP'1 f
     · rw [MonomialElements.normValuation_eq_nnnorm, MonomialElements.normValuation_eq_nnnorm]
       have := hP'co i f n hf hn
       rw [hδ'def, div_mul_eq_mul_div, le_div_iff₀ hPJpos]; exact this
@@ -104,7 +104,7 @@ theorem isNear_of_norm_sub_le [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → norm
       _ < R₁.infLogJacobianValuation ^ 2 := pow_lt_pow_left₀ hR₁e (by positivity) two_ne_zero
   have hiso : ∀ f : (restrictAdjoinEmpty Y).fieldRange, normValuation Ω ((Q₂.comp incL) f) = normValuation Ω (f : Ω) := fun f => by
     rw [MonomialElements.normValuation_eq_nnnorm, MonomialElements.normValuation_eq_nnnorm, AlgHom.comp_apply]
-    exact NNReal.eq (by rw [coe_nnnorm, coe_nnnorm, h₂, IntermediateField.coe_inclusion])
+    exact NNReal.eq (by rw [coe_nnNorm, coe_nnNorm, h₂, IntermediateField.coe_inclusion])
   obtain ⟨Q', hQ'P', hQ'b⟩ := hCor (restrictAdjoinEmpty Y).fieldRange hE R₁ hR₁L Ω (normValuation Ω) (Q₂.comp incL) P' δ' hiso hNear hδ'
   have hKL : ∀ x ∈ K, x ∈ adjoinTuple (adjoinTuple K ![Y.u]) (![] : Fin 0 → Ω) := fun x hx =>
     (le_sup_left : adjoinTuple K ![Y.u] ≤ _) ((le_sup_left : K ≤ adjoinTuple K ![Y.u]) hx)

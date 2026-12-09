@@ -20,7 +20,7 @@ lemma pderiv_rescale (π : E) (g : MvPowerSeries (Fin j) E) (m : Fin j) :
   rw [coeff_pderiv, coeff_C_mul, coeff_rescale, coeff_rescale, coeff_pderiv, map_add]
   have : Finsupp.degree (Finsupp.single m 1) = 1 := by
     show ∑ i ∈ (Finsupp.single m 1).support, (Finsupp.single m 1) i = 1
-    rw [Finsupp.support_single_ne_zero _ one_ne_zero]; simp
+    rw [Finsupp.support_single _ one_ne_zero]; simp
   rw [this, pow_succ]
   ring
 
@@ -58,23 +58,27 @@ noncomputable def differenceSystem (π : G.E) (i : Fin j) : MvPowerSeries (Fin j
 variable {G} {S : G.E →+* Q} (hS : ∀ x, ‖S x‖ = ‖x‖)
 include hS
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma evalTsum_map_differenceSystem (π : G.E) {z : Fin j → Q} (hz : ∀ m, ‖S π * z m‖ < 1) (i : Fin j) :
     evalTsum z (map S (differenceSystem G β π i)) = taylorPointHom G.norm_coeff_taylor_le hS hz (G.ψ (β i)) - S (G.ψ (β i)) := by
   rw [differenceSystem, map_rescale, evalTsum_rescale, map_sub, map_C,
     PolydiscSeriesComposition.evalTsum_sub hz (hasBoundedCoeffs_map G.norm_coeff_taylor_le hS _) (PolydiscSeriesComposition.hasBoundedCoeffs_C _), PolydiscSeriesComposition.evalTsum_C, taylorPointHom_apply]
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist P] [PerfectRing P p] hS in
 lemma formalPartialDeriv_differenceSystem (π : G.E) (i m : Fin j) :
     formalPartialDeriv m (differenceSystem G β π i) = C π * rescale π (G.taylor (firstHasseDeriv G.taylor m (G.ψ (β i)))) := by
   have := charP_field G
   rw [formalPartialDeriv_eq_pderiv, differenceSystem, pderiv_rescale, map_sub, pderiv_C, sub_zero,
     pderiv_taylor_eq_taylor_firstHasseDeriv G.constantCoeff_taylor (u := fun m => G.ψ (G.u m)) G.taylor_coordinate G.opb]
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist P] [PerfectRing P p] hS in
 lemma evalTsum_map_formalPartialDeriv_differenceSystem (π : G.E) {z : Fin j → Q} (i m : Fin j) :
     evalTsum z (map S (formalPartialDeriv m (differenceSystem G β π i))) =
       S π * evalTsum (fun m => S π * z m) (map S (G.taylor (firstHasseDeriv G.taylor m (G.ψ (β i))))) := by
-  rw [show formalPartialDeriv m (differenceSystem G β π i) = _ from formalPartialDeriv_differenceSystem β hS π i m, map_mul, map_C, evalTsum_C_mul, map_rescale,
+  rw [show formalPartialDeriv m (differenceSystem G β π i) = _ from formalPartialDeriv_differenceSystem β π i m, map_mul, map_C, evalTsum_C_mul, map_rescale,
     evalTsum_rescale]
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] [IsUltrametricDist Q] [CompleteSpace Q] hS in
 lemma isRestricted_differenceSystem (π : G.E) (hπ1 : ‖π‖ < 1) (i : Fin j) : IsRestricted (differenceSystem G β π i) := by
   classical
   intro ε hε
@@ -88,8 +92,8 @@ lemma zeros_differenceSystem_finite_and_isSeparable (hFZ : FiniteSeparableCommon
     {z : Fin j → Q | (∀ m, ‖z m‖ ≤ 1) ∧ ∀ i, evalTsum z (map S (differenceSystem G β π i)) = 0}.Finite ∧
     ∀ z : Fin j → Q, (∀ m, ‖z m‖ ≤ 1) → (∀ i, evalTsum z (map S (differenceSystem G β π i)) = 0) →
       ∀ m, @IsSeparable G.E Q _ _ S.toAlgebra (z m) := by
-  letI : Algebra G.E Q := S.toAlgebra
-  letI : NormedAlgebra G.E Q :=
+  let : Algebra G.E Q := S.toAlgebra
+  let : NormedAlgebra G.E Q :=
     { norm_smul_le := fun r x => by
         rw [Algebra.smul_def, norm_mul]; exact le_of_eq (by rw [RingHom.algebraMap_toAlgebra, hS]) }
   have hmap : (algebraMap G.E Q) = S := rfl
@@ -111,7 +115,7 @@ lemma zeros_differenceSystem_finite_and_isSeparable (hFZ : FiniteSeparableCommon
       ext i m
       rw [Matrix.smul_apply, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
         Matrix.of_apply, smul_eq_mul, taylorPointHom_apply]
-      exact evalTsum_map_formalPartialDeriv_differenceSystem β hS π i m
+      exact evalTsum_map_formalPartialDeriv_differenceSystem β π i m
     rw [e1, Matrix.det_smul, ← RingHom.map_det, Fintype.card_fin, norm_mul, norm_pow, hS]
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
     have h1 := norm_taylorPointHom_sub_le G.norm_coeff_taylor_le hS hz G.constantCoeff_taylor hπ0.le hπ1.le hzρ δ
@@ -126,7 +130,7 @@ lemma zeros_differenceSystem_finite_and_isSeparable (hFZ : FiniteSeparableCommon
       have : ‖π‖ * ‖δ‖ < ‖δ‖ := by
         have := norm_pos_iff.mpr hδ; nlinarith
       linarith
-  have := hFZ G.E Q j (differenceSystem G β π) (‖π‖ ^ j * ‖δ‖) hc (fun i => isRestricted_differenceSystem β hS π hπ1 i) hjac
+  have := hFZ G.E Q j (differenceSystem G β π) (‖π‖ ^ j * ‖δ‖) hc (fun i => isRestricted_differenceSystem β π hπ1 i) hjac
   rw [hmap] at this
   exact this
 

@@ -43,10 +43,10 @@ theorem norm_coeff_le_one_of_norm_roots_le_one [IsAlgClosed Ω] :
     rw [← hfac]
     rcases i with _ | a
     · rw [mul_coeff_zero, coeff_sub, coeff_X_zero, coeff_C_zero, zero_sub, norm_mul, norm_neg]
-      exact mul_le_one₀ hr1 (norm_nonneg _) (hQc 0)
+      exact (mul_le_of_le_one_left (norm_nonneg _) hr1).trans (hQc 0)
     · rw [coeff_X_sub_C_mul]
       refine (norm_sub_le_max_norm _ _).trans (max_le (hQc a) ?_)
-      rw [norm_mul]; exact mul_le_one₀ hr1 (norm_nonneg _) (hQc _)
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hr1).trans (hQc _)
 
 end ClosureOfAdjoinRange
 end Desingularization.LogResolution.AlgClosedValuedFields

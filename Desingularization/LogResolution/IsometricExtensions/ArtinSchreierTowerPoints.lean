@@ -21,6 +21,7 @@ lemma exists_evalPoint_eq_of_isArtinSchreierTower (hT : TowerProperties.{u} p) (
   refine ⟨x, hx, funext fun m => ?_⟩
   simpa [map_id, evalPoint] using hx2 m
 
+omit [CompleteSpace Q] in
 lemma inOpenUnitPolydisc_single_add (a : Fin j) {π : Q} (hπ : ‖π‖ < 1) {b : Fin j → Q} (hb : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc b) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => (Pi.single a π : Fin j → Q) m + b m := fun m => by
   refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ (hb m))
@@ -34,7 +35,7 @@ lemma evalPoint_artinSchreierSubst_single_add (a : Fin j) {π : Q} (hπ : ‖π�
   funext m
   by_cases h : m = a
   · subst h
-    simp only [if_pos, Pi.single_eq_same]
+    simp only [ite_eq_left, Pi.single_eq_same]
     rw [add_pow_char]
     have := pow_sub_one_mul hp.out.ne_zero π
     linear_combination (-1 : Q) * this
@@ -44,8 +45,8 @@ theorem exists_eq_comp_of_isArtinSchreierTower (hT : TowerProperties.{u} p) (hQ 
     (hw : IsArtinSchreierTower p r w) : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f →
       (∀ x y, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y → evalPoint w x = evalPoint w y → Desingularization.NonarchimedeanAnalysis.evalTsum x f = Desingularization.NonarchimedeanAnalysis.evalTsum y f) →
       ∃ g, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g ∧ f = Desingularization.NonarchimedeanAnalysis.Polydisc.comp w g := by
-  haveI : Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers Q)) := by
-    haveI := hQ.ac; exact infinite_residueField_ringOfIntegers
+  have : Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers Q)) := by
+    have := hQ.ac; exact infinite_residueField_ringOfIntegers
   induction hw with
   | base v hv =>
     intro f hf _

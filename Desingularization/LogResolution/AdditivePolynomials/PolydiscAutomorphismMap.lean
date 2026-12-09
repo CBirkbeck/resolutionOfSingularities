@@ -28,7 +28,7 @@ lemma norm_evalTsum_of_hasConstantNorm {f : Desingularization.NonarchimedeanAnal
     rw [map_sub, coeff_C]
     by_cases hJ : J = 0
     · subst hJ; simp [coeff_zero_eq_constantCoeff_apply]; positivity
-    · rw [if_neg hJ, sub_zero]
+    · rw [ite_eq_right hJ, sub_zero]
       have : 1 - J.degree = 0 := by
         have : J.degree ≠ 0 := fun h => hJ ((Finsupp.degree_eq_zero_iff J).1 h)
         omega
@@ -61,6 +61,7 @@ theorem jacobian_comp {ρ : ℝ} {τ : Fin j → Desingularization.Nonarchimedea
   show _ = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.substAlgHom hτ hρ0 hρ1 M0.det
   rw [AlgHom.map_det]; rfl
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_jacobian {σ' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hσ : ∀ a, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (σ' a)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian σ') := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian; rw [Matrix.det_apply]
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => by
@@ -72,10 +73,12 @@ end
 
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_X (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   classical
   rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_C {c : P} (hc : ‖c‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   classical
   rw [coeff_C]; split_ifs
@@ -86,6 +89,7 @@ lemma hasIntegralCoeffs_sub {f g : Desingularization.NonarchimedeanAnalysis.Poly
   rw [map_sub, sub_eq_add_neg]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (by rw [norm_neg]; exact hg I))
 
+omit [IsUltrametricDist P] in
 lemma isCoeffBoundedPow_one_one_of_constantCoeff_eq_zero {h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hh : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs h) (h0 : constantCoeff h = 0) {ρ : ℝ} (hρ0 : 0 ≤ ρ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ 1 1 h := fun J => by
   by_cases hJ : J = 0

@@ -9,8 +9,8 @@ def finSumVerticalEquiv {n j : ℕ} (hj : j ≤ n) : Fin n ≃ Fin j ⊕ Desingu
   invFun := Sum.elim (Fin.castLE hj) Subtype.val
   left_inv i := by
     by_cases h : (i : ℕ) < j
-    · simp only [dif_pos h, Sum.elim_inl]; exact Fin.ext rfl
-    · simp only [dif_neg h, Sum.elim_inr]
+    · simp only [dite_eq_left h, Sum.elim_inl]; exact Fin.ext rfl
+    · simp only [dite_eq_right h, Sum.elim_inr]
   right_inv s := by
     rcases s with m | v
     · dsimp only [Sum.elim_inl]

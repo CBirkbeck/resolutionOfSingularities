@@ -136,7 +136,7 @@ lemma isWeightedRestricted_of_support_subset_finite {f : MvPowerSeries (Fin m �
 lemma isWeightedRestricted_C (c : E) : IsWeightedRestricted R ε (C c : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine isWeightedRestricted_of_support_subset_finite {0} (Set.finite_singleton _) fun I hI => ?_
-  rw [coeff_C] at hI; by_contra h; exact hI (if_neg h)
+  rw [coeff_C] at hI; by_contra h; exact hI (ite_eq_right h)
 
 lemma isWeightedRestricted_zero : IsWeightedRestricted R ε (0 : MvPowerSeries (Fin m ⊕ Fin M1) E) := by simpa using isWeightedRestricted_C (R := R) (ε := ε) (0 : E)
 
@@ -145,12 +145,12 @@ lemma isWeightedRestricted_one : IsWeightedRestricted R ε (1 : MvPowerSeries (F
 lemma isWeightedRestricted_X (v : Fin m ⊕ Fin M1) : IsWeightedRestricted R ε (X v : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine isWeightedRestricted_of_support_subset_finite {Finsupp.single v 1} (Set.finite_singleton _) fun I hI => ?_
-  rw [coeff_X] at hI; by_contra h; exact hI (if_neg h)
+  rw [coeff_X] at hI; by_contra h; exact hI (ite_eq_right h)
 
 lemma isWeightedRestricted_monomial (d : Fin m ⊕ Fin M1 →₀ ℕ) (c : E) : IsWeightedRestricted R ε (MvPowerSeries.monomial d c : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine isWeightedRestricted_of_support_subset_finite {d} (Set.finite_singleton _) fun I hI => ?_
-  rw [coeff_monomial] at hI; by_contra h; exact hI (if_neg h)
+  rw [coeff_monomial] at hI; by_contra h; exact hI (ite_eq_right h)
 
 lemma isWeightedRestricted_add [IsUltrametricDist E] {f g : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : IsWeightedRestricted R ε f) (hg : IsWeightedRestricted R ε g) :
     IsWeightedRestricted R ε (f + g) := by
@@ -348,6 +348,7 @@ lemma isWeightedRestricted_eval₂Hom (hR : 0 < R) (hε : 0 < ε) {K : Type*} [C
   | add P Q hP hQ => rw [map_add]; exact isWeightedRestricted_add hP hQ
   | mul_X P v hP => rw [map_mul, MvPolynomial.eval₂Hom_X']; exact isWeightedRestricted_mul hR hε hP (hg v)
 
+omit [IsUltrametricDist E] in
 lemma isWeightedRestricted_frameCoordInl {m M1 : ℕ} (l : Fin m) : IsWeightedRestricted R ε (frameCoordInl (E := E) (M1 := M1) l) := by
   unfold frameCoordInl; split_ifs
   · exact isWeightedRestricted_one
@@ -414,7 +415,7 @@ lemma sum_matrix_mul_frameLinearForms (l : Fin F.m) : ∑ l', C (F.M l l') * fra
   simp only [← Finset.sum_mul, ← map_sum, ← Matrix.mul_apply, matrix_mul_inv, Matrix.one_apply]
   rw [Finset.sum_eq_single l]
   · simp
-  · intro b _ hb; rw [if_neg (Ne.symm hb), map_zero, zero_mul]
+  · intro b _ hb; rw [ite_eq_right (Ne.symm hb), map_zero, zero_mul]
   · simp
 
 end
@@ -556,9 +557,11 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {p : ℕ} [hp : Fact p.Prime]
 
 noncomputable def finToFinsupp (S : σ → Fin p) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm (fun v => (S v : ℕ))
 
+omit [DecidableEq σ] hp in
 lemma digitAddPMul_eq (S : σ → Fin p) (N : σ →₀ ℕ) : digitAddPMul S N = finToFinsupp S + p • N := by
   ext v; simp [digitAddPMul_apply, finToFinsupp]
 
+omit [IsUltrametricDist E] in
 lemma eq_sum_pBasisCoeffSeries_pow (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (G : MvPowerSeries σ E) :
     G = ∑ S : σ → Fin p, ∑ I0, C (evalMonomial u I0) * (MvPowerSeries.monomial (finToFinsupp S) 1 * pBasisCoeffSeries hu G I0 S ^ p) := by
   have : ExpChar E p := ExpChar.prime hp.out
@@ -574,7 +577,7 @@ lemma eq_sum_pBasisCoeffSeries_pow (hu : Desingularization.NonarchimedeanAnalysi
       omega
     conv_lhs => rw [eq_sum_mul_pBasisCoords_pow hu (coeff n G)]
     refine Finset.sum_congr rfl fun I0 _ => ?_
-    rw [if_pos hle, hsub, ← map_frobenius_expand p hp0 (f := pBasisCoeffSeries hu G I0 (modMultiIndex n)), coeff_map,
+    rw [ite_eq_left hle, hsub, ← map_frobenius_expand p hp0 (f := pBasisCoeffSeries hu G I0 (modMultiIndex n)), coeff_map,
       coeff_expand_smul, coeff_pBasisCoeffSeries, digitAddPMul_modMultiIndex_divMultiIndex, frobenius_def]
   · intro S _ hS
     apply Finset.sum_eq_zero
@@ -641,10 +644,12 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {E : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p]
   {κ : Type u} [Field κ] (F : FrobeniusFiniteFrame p E κ) {R ε : ℝ}
 
+omit [CharP E p] hp in
 lemma weightedGaussNorm_nonneg (hR : 0 < R) (hε : 0 < ε) {f : MvPowerSeries (Fin F.m ⊕ Fin F.M1) E} (hf : IsWeightedRestricted R ε f) :
     0 ≤ weightedGaussNorm R ε f :=
   le_trans (mul_nonneg (norm_nonneg _) (weight_pos hR hε 0).le) (le_weightedGaussNorm hf 0)
 
+omit [CharP E p] hp in
 lemma pow_le_weight_finToFinsupp (hR : 1 ≤ R) (hε : 0 < ε) (hε1 : ε < 1) (S : Fin F.m ⊕ Fin F.M1 → Fin p) :
     ε ^ (p * Fintype.card (Fin F.m ⊕ Fin F.M1)) ≤ weight R ε (finToFinsupp S) := by
   unfold weight
@@ -653,12 +658,13 @@ lemma pow_le_weight_finToFinsupp (hR : 1 ≤ R) (hε : 0 < ε) (hε1 : ε < 1) (
     calc ∑ i, Sum.elim (fun _ => 0) (fun _ => finToFinsupp S i) i ≤ ∑ _i : Fin F.m ⊕ Fin F.M1, p :=
           Finset.sum_le_sum fun i _ => by
             have : finToFinsupp S i < p := by simp [finToFinsupp]
-            cases i <;> simp <;> omega
+            cases i <;> simp; omega
       _ = p * Fintype.card (Fin F.m ⊕ Fin F.M1) := by simp [mul_comm]
   calc ε ^ (p * Fintype.card (Fin F.m ⊕ Fin F.M1)) ≤ 1 * ε ^ ((finToFinsupp S).sum fun i n => Sum.elim (fun _ => 0) (fun _ => n) i) := by
         rw [one_mul]; exact pow_le_pow_of_le_one hε.le hε1.le hb
     _ ≤ _ := mul_le_mul_of_nonneg_right (one_le_pow₀ hR) (by positivity)
 
+omit [CharP E p] hp in
 lemma norm_coeff_pBasisCoeffSeries_mul_weight_pow_le (hR : 1 ≤ R) (hε : 0 < ε) (hε1 : ε < 1) (G : MvPowerSeries (Fin F.m ⊕ Fin F.M1) E)
     (S : Fin F.m ⊕ Fin F.M1 → Fin p) (I0 : Fin F.j → Fin p) (N : Fin F.m ⊕ Fin F.M1 →₀ ℕ) :
     (‖coeff N (pBasisCoeffSeries F.opb G I0 S)‖ * weight R ε N) ^ p * ε ^ (p * Fintype.card (Fin F.m ⊕ Fin F.M1)) ≤
@@ -674,6 +680,7 @@ lemma norm_coeff_pBasisCoeffSeries_mul_weight_pow_le (hR : 1 ≤ R) (hε : 0 < �
         apply mul_le_mul (mul_le_mul_of_nonneg_right h1 hwp) h2 (by positivity) (by positivity)
     _ = _ := by ring
 
+omit [CharP E p] in
 lemma isWeightedRestricted_pBasisCoeffSeries (hR : 1 ≤ R) (hε : 0 < ε) (hε1 : ε < 1) {G : MvPowerSeries (Fin F.m ⊕ Fin F.M1) E}
     (hG : IsWeightedRestricted R ε G) (S : Fin F.m ⊕ Fin F.M1 → Fin p) (I0 : Fin F.j → Fin p) : IsWeightedRestricted R ε (pBasisCoeffSeries F.opb G I0 S) := by
   rw [isWeightedRestricted_iff] at hG ⊢
@@ -684,6 +691,7 @@ lemma isWeightedRestricted_pBasisCoeffSeries (hR : 1 ≤ R) (hε : 0 < ε) (hε1
   refine le_trans ?_ (norm_coeff_pBasisCoeffSeries_mul_weight_pow_le F hR hε hε1 G S I0 N)
   gcongr
 
+omit [CharP E p] in
 lemma weightedBounded_pBasisCoeffSeries (hR : 1 ≤ R) (hε : 0 < ε) (hε1 : ε < 1) {G : MvPowerSeries (Fin F.m ⊕ Fin F.M1) E}
     (hG : IsWeightedRestricted R ε G) (S : Fin F.m ⊕ Fin F.M1 → Fin p) (I0 : Fin F.j → Fin p) :
     WeightedBounded R ε (((ε ^ (p * Fintype.card (Fin F.m ⊕ Fin F.M1)))⁻¹ * weightedGaussNorm R ε G) ^ ((p : ℝ)⁻¹)) (pBasisCoeffSeries F.opb G I0 S) := by
@@ -802,7 +810,7 @@ theorem existsPthPowerComponentsModRelationsAndUnit (p : ℕ) : ExistsPthPowerCo
       obtain ⟨y, -, hy⟩ := F.perf 0 F.P.zero_mem
       rw [h, pow_zero] at hy
       exact one_ne_zero hy
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   exact exists_pthPower_decomposition_memRelationIdealWithUnit F hR hε hε1 hρ
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis

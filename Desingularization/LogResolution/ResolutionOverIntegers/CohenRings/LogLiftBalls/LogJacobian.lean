@@ -17,6 +17,7 @@ theorem isDomain (V : PerfectCompleteValuation p O) : IsDomain O := by
     · exact Or.inr (V.eq_zero _ h)⟩
   exact NoZeroDivisors.to_isDomain O
 
+omit [CharP O p] [PerfectRing O p] in
 theorem teichmuller_ne_zero {a : O} (ha : a ≠ 0) : (WittVector.teichmuller p a) ≠ 0 := by
   intro h
   apply ha
@@ -35,7 +36,7 @@ theorem logFactor_mul_partialDeriv_toRingHom_coord (C : StrictLogChart p n S) (C
     (l : Fin n) : C'.logFactor l * partialDeriv C' l (L.Φ (C.coord i)) = L.Φ (C.coord i) * logJacobianMatrix C C' L i l := by
   have hu : L.u i * ↑((L.u_unit i).unit⁻¹) = 1 := (L.u_unit i).mul_val_inv
   have hP := logFactor_mul_partialDeriv_prod C' l (L.a i) (fun m hm => L.a_zero i m hm)
-  simp only [logJacobianMatrix, Matrix.of_apply, if_pos hi]
+  simp only [logJacobianMatrix, Matrix.of_apply, ite_eq_left hi]
   rw [L.hx i hi, partialDeriv_mul]
   linear_combination (L.u i) * hP -
     (∏ m, C'.coord m ^ L.a i m) * C'.logFactor l * partialDeriv C' l (L.u i) * hu
@@ -81,7 +82,7 @@ theorem jacobianDetIsIntrinsic (V : PerfectCompleteValuation p O) (n : ℕ) (S :
     have h := congrArg (coeff (Finsupp.single l 1)) (hE i)
     rw [coeff_single_eq_logFactor_mul_partialDeriv C' j' J' hJ.1 hJ.2 l] at h
     rw [← MvPowerSeries.c_eq_algebraMap, map_add, coeff_C, coeff_C_mul] at h
-    simp only [Finsupp.single_eq_zero, one_ne_zero, if_false, zero_add] at h
+    simp only [Finsupp.single_eq_zero, one_ne_zero, ite_false, zero_add] at h
     by_cases hi : i ∈ C.xs
     · have hν : C.logFactor i = C.coord i := by simp [StrictLogChart.logFactor, hi]
       rw [hν, logFactor_mul_partialDeriv_toRingHom_coord C C' L i hi l, map_mul] at h

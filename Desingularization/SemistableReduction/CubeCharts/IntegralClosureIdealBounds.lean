@@ -11,6 +11,7 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem map_mem_spanIn_singleton_of_mem_integralClosureIdeal (hL : LocalAlgebraInputs k) (κ : K →ₐ[k] K') {Rc : Subalgebra k K} {R : Subalgebra k K'} (hRn : IsNormal R)
     (hRcR : ∀ x ∈ Rc, κ x ∈ R) {I : Set K} {h : K'} (hI : ∀ x ∈ I, κ x ∈ Desingularization.LogRegularModels.spanIn R {h}) :
     ∀ F ∈ Desingularization.LogRegularModels.integralClosureIdeal Rc I, κ F ∈ Desingularization.LogRegularModels.spanIn R {h} := by
@@ -24,9 +25,11 @@ theorem map_mem_spanIn_singleton_of_mem_integralClosureIdeal (hL : LocalAlgebraI
   rintro _ ⟨x, hx, rfl⟩
   exact spanIn_subset_spanIn_of_le hRO (hI x hx)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem seminormPoint_toFun_mul (w : Desingularization.LogRegularModels.SeminormPoint k K) {x y : K} (hx : x ∈ w.R) (hy : y ∈ w.R) : w.v (x * y) = w.v x * w.v y :=
   w.mul x hx y hy
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_le_mul_of_mem_mulIdeal_principalIdeal {ζ : Desingularization.LogRegularModels.SeminormPoint k K} {Rc y : Subalgebra k K} {Ξ₁ : Desingularization.LogRegularModels.IdealSheaf k K} {j m : K} (hcRc : ζ.HasCenter Rc)
     (hcy : ζ.HasCenter y) (hj : j ∈ Rc) (hj0 : j ≠ 0) (hm : m ∈ Rc) (hΞ : Ξ₁ Rc ⊆ Rc)
     (hyj : ∀ a ∈ Ξ₁ Rc, a / j ∈ y) :
@@ -50,6 +53,7 @@ theorem toFun_le_mul_of_mem_mulIdeal_principalIdeal {ζ : Desingularization.LogR
             (mul_nonneg (ζ.nonneg _) (ζ.nonneg _)) (ζ.nonneg _)
       _ = ζ.v j * ζ.v m := by ring
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_le_mul_of_mem_integralClosureIdeal (hL : LocalAlgebraInputs k) {ζ : Desingularization.LogRegularModels.SeminormPoint k K} {Rc y : Subalgebra k K} {Ξ₁ : Desingularization.LogRegularModels.IdealSheaf k K} {j m : K}
     (hRcn : IsNormal Rc) (hcRc : ζ.HasCenter Rc) (hcy : ζ.HasCenter y) (hj : j ∈ Rc) (hj0 : j ≠ 0) (hm : m ∈ Rc)
     (hΞ : Ξ₁ Rc ⊆ Rc) (hyj : ∀ a ∈ Ξ₁ Rc, a / j ∈ y) :

@@ -29,6 +29,7 @@ lemma le_of_forall_mul_pow_le {a b : ℝ} {n : ℕ} (h : ∀ r : ℝ, 0 < r → 
 
 noncomputable def weightedCoeffNorm (r : ℝ) (f : MvPowerSeries σ E) (I : σ →₀ ℕ) : ℝ := ‖coeff I f‖ * r ^ I.degree
 
+omit [IsUltrametricDist E] in
 lemma exists_max_weightedCoeffNorm {f : MvPowerSeries σ E} (hf : HasBoundedCoeffs f) (hne : f ≠ 0) {r : ℝ} (hr0 : 0 < r)
     (hr : r < 1) : ∃ I, 0 < weightedCoeffNorm r f I ∧ (∀ J, weightedCoeffNorm r f J ≤ weightedCoeffNorm r f I) ∧
       ∀ J, weightedCoeffNorm r f J = weightedCoeffNorm r f I → toLex J ≤ toLex I := by
@@ -68,6 +69,7 @@ lemma exists_max_weightedCoeffNorm {f : MvPowerSeries σ E} (hf : HasBoundedCoef
     exact absurd (hI₀ I₁ hI₁S) (not_le.2 this)
   exact hI J (by simp [A, hJS, hJ, hIA.2])
 
+omit [Finite σ] [IsUltrametricDist E] in
 lemma norm_coeff_mul_lt_of_weightedCoeffNorm_max {f g : MvPowerSeries σ E} {r : ℝ} (hr0 : 0 < r) {I J : σ →₀ ℕ}
     (hI : 0 < weightedCoeffNorm r f I ∧ (∀ K, weightedCoeffNorm r f K ≤ weightedCoeffNorm r f I) ∧ ∀ K, weightedCoeffNorm r f K = weightedCoeffNorm r f I → toLex K ≤ toLex I)
     (hJ : 0 < weightedCoeffNorm r g J ∧ (∀ K, weightedCoeffNorm r g K ≤ weightedCoeffNorm r g J) ∧ ∀ K, weightedCoeffNorm r g K = weightedCoeffNorm r g J → toLex K ≤ toLex J)

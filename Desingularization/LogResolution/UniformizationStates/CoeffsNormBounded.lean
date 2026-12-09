@@ -15,7 +15,7 @@ theorem norm_sub_le_max (x y : M) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
 def integerRing (E : Subfield M) : Subring M where
   carrier := {x | x ∈ E ∧ ‖x‖ ≤ 1}
   mul_mem' {a b} ha hb := ⟨E.mul_mem ha.1 hb.1, by
-    rw [norm_mul]; exact mul_le_one₀ ha.2 (norm_nonneg _) hb.2⟩
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha.2).trans hb.2⟩
   one_mem' := ⟨E.one_mem, by rw [norm_one]⟩
   add_mem' {a b} ha hb := ⟨E.add_mem ha.1 hb.1, (norm_add_le_max a b).trans (max_le ha.2 hb.2)⟩
   zero_mem' := ⟨E.zero_mem, by rw [norm_zero]; exact zero_le_one⟩
@@ -30,6 +30,7 @@ theorem coeffsMemNormLE_one_iff_mem_lifts {f : M[X]} : CoeffsMemNormLE E 1 f ↔
   refine forall_congr' fun i => ⟨fun h => ⟨⟨_, h⟩, rfl⟩, ?_⟩
   rintro ⟨x, hx⟩; rw [← hx]; exact x.2
 
+omit [IsUltrametricDist M] in
 theorem exists_map_subtype_eq (A : Subring M) {f : M[X]} (h : ∀ i, f.coeff i ∈ A) :
     ∃ f₀ : A[X], f₀.map A.subtype = f := by
   have hc : (↑f.coeffs : Set M) ⊆ A := by
@@ -50,9 +51,11 @@ theorem norm_eval_le_of_norm_coeff_le {δ : ℝ} (hδ : 0 ≤ δ) {θ : M} (hθ 
 theorem CoeffsMemNormLE.norm_eval_le {δ : ℝ} (hδ : 0 ≤ δ) {θ : M} (hθ : ‖θ‖ ≤ 1) {f : M[X]} (hf : CoeffsMemNormLE E δ f) :
     ‖f.eval θ‖ ≤ δ := norm_eval_le_of_norm_coeff_le hδ hθ fun i => (hf i).2
 
+omit [IsUltrametricDist M] in
 theorem CoeffsMemNormLE.mono {δ δ' : ℝ} (h : δ ≤ δ') {f : M[X]} (hf : CoeffsMemNormLE E δ f) : CoeffsMemNormLE E δ' f :=
   fun i => ⟨(hf i).1, (hf i).2.trans h⟩
 
+omit [IsUltrametricDist M] in
 theorem coeffsMemNormLE_zero {δ : ℝ} (hδ : 0 ≤ δ) : CoeffsMemNormLE E δ (0 : M[X]) := fun i => by
   simp only [coeff_zero, norm_zero]; exact ⟨E.zero_mem, hδ⟩
 
@@ -61,6 +64,7 @@ theorem CoeffsMemNormLE.add {δ : ℝ} {f g : M[X]} (hf : CoeffsMemNormLE E δ f
     rw [coeff_add]
     exact ⟨E.add_mem (hf i).1 (hg i).1, (norm_add_le_max _ _).trans (max_le (hf i).2 (hg i).2)⟩
 
+omit [IsUltrametricDist M] in
 theorem coeffsMemNormLE_C {δ : ℝ} (hδ : 0 ≤ δ) {a : M} (ha : a ∈ E) (ha1 : ‖a‖ ≤ δ) : CoeffsMemNormLE E δ (C a) :=
   fun i => by
     rw [coeff_C]
@@ -87,6 +91,7 @@ theorem CoeffsMemNormLE.derivative {δ : ℝ} {f : M[X]} (hf : CoeffsMemNormLE E
           mul_le_mul_of_nonneg_left this h0
       _ ≤ δ := by rw [mul_one]; exact (hf _).2
 
+omit [IsUltrametricDist M] in
 theorem CoeffsMemNormLE.nonneg {δ : ℝ} {f : M[X]} (hf : CoeffsMemNormLE E δ f) : 0 ≤ δ := (norm_nonneg _).trans (hf 0).2
 
 theorem coeffsMemNormLE_divByMonic_and_modByMonic {f q : M[X]} (hq : q.Monic) (hq1 : CoeffsMemNormLE E 1 q) (hf : CoeffsMemNormLE E 1 f) :

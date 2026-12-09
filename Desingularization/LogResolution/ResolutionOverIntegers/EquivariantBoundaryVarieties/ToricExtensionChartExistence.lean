@@ -7,7 +7,7 @@ universe u
 variable {k K K' : Type u} [CommRing k] [Field K] [Field K'] [Algebra k K] [Algebra K K'] [Algebra k K']
   [IsScalarTower k K K']
 
-theorem exists_toricExtensionChart (hB : ChartAxioms k) (hV : VarietyProperties k) (hX : ToricExtensionIsVariety k) [FaithfulSMul k K] {j : ℕ} (F : EquivariantBoundaryVariety k K j) {c₀ : ℕ}
+theorem exists_toricExtensionChart (_ : ChartAxioms k) (_ : VarietyProperties k) (hX : ToricExtensionIsVariety k) [FaithfulSMul k K] {j : ℕ} (F : EquivariantBoundaryVariety k K j) {c₀ : ℕ}
     (hc : 0 < c₀) {μ : K'} (htr : Transcendental K μ) (hadj : IntermediateField.adjoin K {μ} = ⊤)
     {R : Subalgebra k K} (hR : R ∈ F.X) : ∃ (A : Subalgebra k K) (S : Set K), IsNormalAffineChart A ∧ R ∈ spec A ∧
       spec A ⊆ F.X ∧ S ⊆ A ∧ (∀ R₂ ∈ spec A, F.π R₂ = spanIn R₂ S) ∧ IsNormalAffineChart (toricExtensionChart A S c₀ μ) ∧

@@ -26,10 +26,11 @@ theorem imageField_properties_of_torusInvariantData {K : Type u} [Field K] [Alge
     rw [← (IntermediateField.equivMap K₀ P).trdeg_eq]
     exact hn
   have hne : ∀ i, P (χ i) ≠ 0 := fun i => (map_ne_zero P).2 (hS.vars.1.ne_zero i)
-  exact ⟨hL, hEL, hK₀', GaussTupleEmbedding.algebraicIndependent_of_isGaussTuple hG (fun i => nnnorm_ne_zero_iff.2 (hne i)),
+  exact ⟨hL, hEL, hK₀', GaussTupleEmbedding.algebraicIndependent_of_isGaussTuple hG (fun i => nnNorm_ne_zero_iff.2 (hne i)),
     h5 htr hMonomialChartUniformization (K₀.map P) hK₀' hn', trdeg_lt_alephZero_of_isImageField P _ hL hK,
     GaussTupleEmbedding.isAffineModel_map hP hL A hS.fg hle hS.frac⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isFullValuation_of_isInvariantUnderBall {K : Type u} [Field K] [Algebra k K] {Ω : Type u} [NormedField Ω]
     [IsUltrametricDist Ω] [Algebra k Ω] [IsAlgClosed Ω] (η : Desingularization.LogRegularModels.SeminormPoint k K) (P : K →ₐ[k] Ω)
     (L : IntermediateField k Ω) (A : Subalgebra k Ω) (hFO : FullOfInvariantBall k) (hP : IsIsometricEmbedding η P) (hL : IsImageField P L)
@@ -38,6 +39,7 @@ theorem isFullValuation_of_isInvariantUnderBall {K : Type u} [Field K] [Algebra 
   obtain ⟨C, -, -⟩ := hEL A hA ∅ (by simp)
   exact ⟨C, hFO η P L hP hL hK hFB C⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isGaussTuple {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] (hBig : LargeField k Ω)
     (L : IntermediateField k Ω) (hL : Algebra.trdeg k L < Cardinal.aleph0) (N : ℕ) :
     ∃ a : Fin N → Ω, IsGaussTuple (normValuation Ω) L.val a 1 :=

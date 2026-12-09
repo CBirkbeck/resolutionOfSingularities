@@ -72,7 +72,7 @@ theorem coordinateMonomialWeight_add_single (α : Fin H.s ⊕ Fin H.cc → ℕ) 
   congr 1
   rw [Finset.sum_eq_single i]
   · simp
-  · intro j _ hj; simp [Pi.single_apply, hj]
+  · intro j _ hj; simp [hj]
   · simp
 
 theorem sum_add_single (α : Fin H.s ⊕ Fin H.cc → ℕ) (i : Fin H.s ⊕ Fin H.cc) :
@@ -82,7 +82,7 @@ theorem sum_add_single (α : Fin H.s ⊕ Fin H.cc → ℕ) (i : Fin H.s ⊕ Fin 
   congr 1
   rw [Finset.sum_eq_single i]
   · simp
-  · intro j _ hj; simp [Pi.single_apply, hj]
+  · intro j _ hj; simp [hj]
   · simp
 
 def monomialGeneratorsOfWeight (l : ℤ) : Set K'' := {h | ∃ a ∈ Desingularization.LogResolution.Torification.extendedMonoid (positiveOrthant H.s) H.cc, exponentWeight H a = l ∧ h = character H a}

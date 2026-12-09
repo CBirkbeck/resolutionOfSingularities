@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem RhoCriteria.taylorMapsSubstitute (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hM : BirationalSubalgebras.ModelProperties k) (hVT : BirationalSubalgebras.ValuativeCriterion k)
     (hGC : BirationalSubalgebras.LogCharts.LogChartOnBasicOpen k) (hCG : BirationalSubalgebras.LogCharts.LogChartPointHasLogCoord k) (hTP : BirationalSubalgebras.LogCharts.TaylorMapExistsUniqueAtPoint k) (hRp : BirationalSubalgebras.LogCharts.ReparamGaussNormLE k) :
     RhoCriteria.TaylorMapsSubstitute k := by

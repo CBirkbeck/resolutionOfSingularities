@@ -47,14 +47,17 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F} {i : ℕ} [FaithfulSMul k (T.Kf i)]
   {nb : ℕ} {tb : Fin nb → k} {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb : Fin eb → k} {φ : k →+* k}
 
+omit [IsLocalRing k] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogGeometryFoundations k] [FaithfulSMul k K] [FaithfulSMul k (T.Kf i)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.StableExtensionAtLevel.isEquivariant_empty : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsEquivariant V tb (some B.N) (T.X' i) (∅ : PointSpace k (T.Kf i)) := by
   refine ⟨fun _ h => by simp at h, fun P hP => ?_⟩
   obtain ⟨-, -, ⟨R, hR, -⟩, -⟩ := hP
   simp at hR
 
+omit [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogGeometryFoundations k] [FaithfulSMul k K] [FaithfulSMul k (T.Kf i)] [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.StableExtensionAtLevel.isStableAdmissibleIdeal_stableAtLevel {s : IdealSheaf k (T.Kf i)} (h : IsStableOnCube V tb B T i s) : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.IsStableAdmissibleIdeal (T.X' i).F (stableAtLevel V tb B T i) s :=
   ⟨DescentDomains.idealCondition_of_stableOnTower h, h⟩
 
+omit [IsLocalRing k] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogGeometryFoundations k] [FaithfulSMul k K] [FaithfulSMul k (T.Kf i)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.StableExtensionAtLevel.isStableOn_blowupLogRegularLocus {s : IdealSheaf k (T.Kf i)} (h : IsStableOnCube V tb B T i s) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsStableOn V tb (some B.N) (T.X' i) (T.X' i).F.X (blowupLogRegularLocus (T.X' i).F s) s :=
   ⟨h.1, h.2.1, h.2.2.1, fun P hP Q hQ =>

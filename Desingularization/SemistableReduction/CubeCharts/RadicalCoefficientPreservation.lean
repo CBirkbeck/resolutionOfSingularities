@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 variable (i : K →ₐ[k] K')
 
+omit [Desingularization.PerfectBaseField k] in
 theorem preservesCoeffs_adjoin_image_union (hSA : CoeffSpanProperties k) (hK : CoeffPreservationProperties k) {σ υ : Type} [Finite σ] {R : Subalgebra k K} {q₀ : SeriesAlgHom k K σ}
     (hq0 : PreservesCoeffs q₀ (R : Set K)) {p : K} (hps : MapsToUnitMultiple (R : Set K) q₀ p) (v : υ → K') (N : υ → ℕ)
     (hv0 : ∀ a, v a ≠ 0) (q : SeriesAlgHom k K' (σ ⊕ υ)) (hqi : ∀ f, q (i f) = renameInlMap i σ υ (q₀ f))
@@ -47,12 +48,14 @@ theorem preservesCoeffs_adjoin_image_union (hSA : CoeffSpanProperties k) (hK : C
     exact hasCoeffsIn_mul (hasCoeffsIn_C_of_mem (hsub (Or.inr (Or.inr ⟨a, rfl⟩))))
       (hasCoeffsIn_mul (hasCoeffsIn_pow hu _) hinv)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem map_mem_radical {R : Subalgebra k K} {S : Subalgebra k K'} (hRS : ∀ g ∈ R, i g ∈ S) {f m : K}
     (h : f ∈ Desingularization.LogRegularModels.radical R {m}) : i f ∈ Desingularization.LogRegularModels.radical S {i m} := by
   obtain ⟨hf, n, hn⟩ := h
   obtain ⟨a, ha, e⟩ := mem_spanIn_singleton.1 hn
   exact ⟨hRS f hf, n, mem_spanIn_singleton.2 ⟨i a, hRS a ha, by rw [← map_pow, e, map_mul]⟩⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_radical_of_mem_radical_of_mem_spanIn {R : Subalgebra k K} {f m m' : K} (h : f ∈ Desingularization.LogRegularModels.radical R {m}) (hm : m ∈ Desingularization.LogRegularModels.spanIn R {m'}) :
     f ∈ Desingularization.LogRegularModels.radical R {m'} := by
   obtain ⟨hf, n, hn⟩ := h

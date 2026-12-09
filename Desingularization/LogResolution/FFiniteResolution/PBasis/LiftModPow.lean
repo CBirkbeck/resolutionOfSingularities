@@ -206,8 +206,8 @@ theorem exists_reducesToRingHomModPow_succ (τ : ι → A) (j : A) (hind : IsPIn
     exact dvd_add ((pow_dvd_pow ζ a3).trans (hclose j)) ((pow_dvd_pow ζ (by omega)).trans hfj)
   obtain ⟨z, hz⟩ := hd
   have hunit : IsUnit (ζ * (u * z) + 1) := by
-    have hmem := IsAdicComplete.le_jacobson_bot (I := Ideal.span {ζ}) (Ideal.mem_span_singleton_self ζ)
-    exact Ideal.mem_jacobson_bot.1 hmem (u * z)
+    have hmem := IsAdicComplete.le_jacobson (I := Ideal.span {ζ}) (Ideal.mem_span_singleton_self ζ)
+    exact Ring.mem_jacobson_iff.1 hmem (u * z)
   obtain ⟨w, hw⟩ := hunit
   have hf1j : f₁ j = js * ↑w := by
     rw [hw, mul_add, mul_one]; linear_combination hz + z * ζ * hu

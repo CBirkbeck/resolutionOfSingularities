@@ -12,11 +12,14 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 noncomputable abbrev closureSubring (K : IntermediateField k Ω) : Subring Ω := K.toSubfield.topologicalClosure.toSubring
 
+omit [CompleteSpace Ω] in
 theorem fourthScale_mem_adjoinParameters (Y : PushedValuation X) : ((X.ν₄ : K) : Ω) ∈ adjoinParameters Y := (le_sup_left : K ≤ adjoinParameters Y) (X.ν₄ : K).2
 
+omit [CompleteSpace Ω] in
 theorem scaledParams_div_gaussVariable_mem_closureAdjoinParameters (Y : PushedValuation X) (i : Fin X.e) : Y.s' i / Y.u ∈ closureAdjoinParameters Y :=
   le_topologicalClosure _ ((adjoinParameters Y).div_mem (scaledParams_mem_adjoinParameters Y i) (gaussVariable_mem_adjoinParameters Y))
 
+omit [CompleteSpace Ω] in
 theorem scaledParameter_mem_closureAdjoinParameters (Y : PushedValuation X) (i : Fin X.e) : scaledParameter Y i ∈ closureAdjoinParameters Y :=
   le_topologicalClosure _ ((adjoinParameters Y).mul_mem (fourthScale_mem_adjoinParameters Y) ((adjoinParameters Y).div_mem (scaledParams_mem_adjoinParameters Y i) (gaussVariable_mem_adjoinParameters Y)))
 
@@ -47,7 +50,7 @@ theorem isNullSeriesValue_derivation_embedding_thetaAtZero (hT : PresentedFuncti
   have hw : ∀ i, D ⟨Y.s' i / Y.u, scaledParams_div_gaussVariable_mem_closureAdjoinParameters Y i⟩ = 0 := by
     intro i
     have hu0 : Y.u ≠ 0 := fun h => by
-      have := (PushedFamilies.nnnorm_gaussVariable_scaledParams_familyParams Y).1; rw [h, nnnorm_zero] at this; exact Y.ru_pos.ne this
+      have := (PushedFamilies.nnnorm_gaussVariable_scaledParams_familyParams Y).1; rw [h, nnNorm_zero] at this; exact Y.ru_pos.ne this
     have e1 : (⟨Y.s' i / Y.u, scaledParams_div_gaussVariable_mem_closureAdjoinParameters Y i⟩ : closureAdjoinParameters Y) * ⟨Y.u, le_topologicalClosure _ (gaussVariable_mem_adjoinParameters Y)⟩ =
         ⟨Y.s' i, le_topologicalClosure _ (scaledParams_mem_adjoinParameters Y i)⟩ := Subtype.ext (by simp [div_mul_cancel₀ _ hu0])
     have h2 := congrArg D e1

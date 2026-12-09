@@ -45,6 +45,7 @@ def LiftsToBddSubst (M : IntermediateField k K) (Φ : M →ₐ[k] Desingularizat
 
 variable {M : IntermediateField k K} {Φ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} {C : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P}
 
+omit [IsUltrametricDist P] in
 theorem hasSubst_of_isCoeffwiseInjectiveSubst (hC : IsCoeffwiseInjectiveSubst C) : HasSubst C :=
   hasSubst_of_constantCoeff_zero fun m => (hC.1 m).2
 
@@ -73,7 +74,8 @@ theorem liftsToBddSubst_mul (hC : IsCoeffwiseInjectiveSubst C) {x y : K} (hx : L
   rw [subst_mul (hasSubst_of_isCoeffwiseInjectiveSubst hC), ← e, ← e', ← map_mul]
   rfl
 
-theorem liftsToBddSubst_algebraMap (hC : IsCoeffwiseInjectiveSubst C) (c : k) : LiftsToBddSubst M Φ C (algebraMap k K c) := by
+omit [IsUltrametricDist P] in
+theorem liftsToBddSubst_algebraMap (_ : IsCoeffwiseInjectiveSubst C) (c : k) : LiftsToBddSubst M Φ C (algebraMap k K c) := by
   refine ⟨M.algebraMap_mem c, MvPowerSeries.C (algebraMap k P c), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _, ?_⟩
   rw [subst_C]
   have : (⟨algebraMap k K c, M.algebraMap_mem c⟩ : M) = algebraMap k M c := rfl
@@ -132,8 +134,10 @@ variable (M' : IntermediateField k K) (hlift : ∀ x : M', LiftsToBddSubst M Φ 
 
 noncomputable def descendedSeries (x : M') : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P := Classical.choose (hlift x).2
 
+omit [IsUltrametricDist P] in
 theorem hasBoundedCoeffs_descendedSeries (x : M') : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (descendedSeries M' hlift x) := (Classical.choose_spec (hlift x).2).1
 
+omit [IsUltrametricDist P] in
 theorem subst_descendedSeries (x : M') (hx : (x : K) ∈ M) : Φ ⟨x, hx⟩ = subst C (descendedSeries M' hlift x) :=
   (Classical.choose_spec (hlift x).2).2
 

@@ -16,7 +16,7 @@ theorem exists_idealNorm_sublevel_subset_tube (hB : ChartAxioms k) (hP : Valuati
     ∃ ν₀ : ℕ, ∀ ν : ℕ, ν₀ ≤ ν →
       {w | w ∈ F.normSphere ∧ idealNorm Wa (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal Ds) w ≤ Real.exp (1 - (ν : ℝ))} ⊆ F.tube V' := by
   classical
-  letI := F.topology
+  let := F.topology
   have hvWa := (hM.var hWa).1
   have hvWb := (hM.var hWb).1
   set V2 : PointSpace k K := {R ∈ Wb | ∀ O ∈ Ds, ¬ R ≤ O} with hV2
@@ -105,6 +105,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem normSublevelSet_subset_tube : NormSublevelSetSubsetTube.{u} p := by
   intro K _ _ _ F _ m D hDD _ Wa Wb V' hWa hWb _ _ hV'
   exact TubeNeighborhood.exists_idealNorm_sublevel_subset_tube (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.chartAxioms p) (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.valuativePointProperties p)

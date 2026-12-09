@@ -12,6 +12,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) : spanIn R A ⊆ spanIn S A := by
   intro z hz
   unfold spanIn at *
@@ -47,8 +48,7 @@ theorem exists_mem_le_of_isSncAt_boundaryIdeal {X : PointSpace k K} (hX : IsNorm
   have hbd : ∀ O', (∃ i, O' ∈ D i) → R ≤ O' → Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback X π) D R ⊆ nonUnitsIn O' := by
     rintro O' ⟨i, hi⟩ hRO'
     unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors
-    try unfold idealMul
-    try unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI
+    unfold idealMul
     apply spanIn_subset_nonUnitsIn hRO' (hcomp O' ⟨i, hi⟩ hRO').2.2.2
     rintro _ ⟨a, ha, b, hb, rfl⟩
     have hb' : b ∈ R ∧ ∀ O ∈ ⋃ i, D i, R ≤ O → b ∈ nonUnitsIn O := hb
@@ -68,7 +68,7 @@ theorem exists_mem_le_of_isSncAt_boundaryIdeal {X : PointSpace k K} (hX : IsNorm
       ∀ z ∈ R, z ∈ nonUnitsIn O' ↔ z ∈ spanIn R {C.boundaryEquation l} := by
     intro O' hi hRO' l hl z hz
     obtain ⟨hOA, hval, hnoe, -⟩ := hcomp O' hi hRO'
-    haveI := hnoe
+    have := hnoe
     constructor
     · exact mem_spanIn_singleton_of_mem_nonUnitsIn hRO' hval (exists_isUnitIn_mul_mem_of_mem_spec hOA hAR) hl (hx0 l) (hpr l) (hnu l) hz
     · intro h; obtain ⟨r, hr, rfl⟩ := mem_spanIn_singleton_iff.1 h; exact mul_mem_nonUnitsIn (hRO' hr) hl
@@ -78,8 +78,8 @@ theorem exists_mem_le_of_isSncAt_boundaryIdeal {X : PointSpace k K} (hX : IsNorm
     isUnitIn_of_pullback_eq_spanIn hI hA0 hsubA hR0A hR0X hdom (hcomp O1 ⟨i1, hO1⟩ hR1).1 hR1 (hDO i1 O1 hO1).2.2 hgR hg
   have hgU2 : IsUnitIn O2 g :=
     isUnitIn_of_pullback_eq_spanIn hI hA0 hsubA hR0A hR0X hdom (hcomp O2 ⟨i2, hO2⟩ hR2).1 hR2 (hDO i2 O2 hO2).2.2 hgR hg
-  haveI := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
-  haveI := MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hpt
+  have := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
+  have := MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hpt
   set f := MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS) with hf
   set T : Set (Fin C.r) := {l1, l2} with hT
   set P : Ideal R := Ideal.span ((fun i => f (Sum.inl i)) '' T) with hP
@@ -96,8 +96,7 @@ theorem exists_mem_le_of_isSncAt_boundaryIdeal {X : PointSpace k K} (hX : IsNorm
     rw [e']; exact P.mul_mem_left _ (hxP l hlT)
   have hbdg : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback X π) D R ⊆ radicalIn R {g} := by
     unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors
-    try unfold idealMul
-    try unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI
+    unfold idealMul
     apply Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.SncOpenLocalization.spanIn_subset_radicalIn
     rintro _ ⟨a, ha, c, hc, rfl⟩
     have hc' : c ∈ R ∧ ∀ O ∈ ⋃ i, D i, R ≤ O → c ∈ nonUnitsIn O := hc

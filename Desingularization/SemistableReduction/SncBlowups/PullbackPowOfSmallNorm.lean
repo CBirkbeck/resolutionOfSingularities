@@ -50,5 +50,5 @@ theorem self_subset_of_one_mem (hI : BirationalAlgebra.CoherentIdealProperties k
   exact Submodule.smul_mem _ _ (Submodule.subset_span h1)
 
 theorem exp_neg_one_pow (M : ℕ) : Real.exp (-1) ^ M = Real.exp (-(M : ℝ)) := by
-  rw [← Real.exp_nat_mul]; ring_nf
+  rw [← Real.exp_natCast_mul]; ring_nf
 end Desingularization.SemistableReduction.SingularLocusIdeals.ChartsOfGaussPointSupport

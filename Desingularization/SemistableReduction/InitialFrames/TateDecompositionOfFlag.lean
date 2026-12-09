@@ -15,14 +15,14 @@ theorem tateDecompositionOfFlag_of_restrictionIsometric {k : Type u} [Field k] [
   have hR : RestrictionProperties T := by
     obtain ⟨h1, h2, h3, h4, h5⟩ := hRF K P η n n' j m T hK
     exact ⟨h1, h2, h3, h4, h5⟩
-  haveI : CharP P p := charP_of_charP_base (k := k)
-  haveI : IsAlgClosed P := T.big.ac
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
+  have : CharP P p := charP_of_charP_base (k := k)
+  have : IsAlgClosed P := T.big.ac
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
   obtain ⟨wb, s, bb, hwb, hind, hfin, hbbR, hspan⟩ := exists_noetherNormalization_reductionSubalgebra hR hOrthonormalFlag hIF hReductionFinite
   obtain ⟨W, hW, hWr⟩ := exists_evalAmbient_lift_of_mem_adjoin_flagBasisReduction hR hOrthonormalFlag wb hwb
   set wK : Fin m → T.KK := fun i => evalAmbient (W i) (fun I => (hW i I).1) (flagBasisAmbient hOrthonormalFlag) with hwK
   set w : Fin m → P := fun i => (wK i : P) with hw
-  have hw1 : ∀ i, ‖w i‖ ≤ 1 := fun i => norm_evalAmbient_flagBasisAmbient_le_one hR hOrthonormalFlag (W i) (hW i)
+  have hw1 : ∀ i, ‖w i‖ ≤ 1 := fun i => norm_evalAmbient_flagBasisAmbient_le_one hOrthonormalFlag (W i) (hW i)
   have hwS : ∀ i, w i ∈ generatedSubring T.toTangentSetting := fun i => evalAmbient_flagBasisAmbient_mem_generatedSubring hOrthonormalFlag (W i) _
   have hwA : ∀ i, w i ∈ T.toTangentSetting.adjoinClosure := fun i => mem_adjoinClosure_of_mem_generatedSubring (hwS i)
   have hwr : ∀ i, (wb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restriction (wK i)) :=

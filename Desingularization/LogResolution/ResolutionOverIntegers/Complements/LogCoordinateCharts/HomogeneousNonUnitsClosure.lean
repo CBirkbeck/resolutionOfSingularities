@@ -25,7 +25,7 @@ theorem exists_homogeneous_decomposition_nonUnitsIn_of_mem_closure {η : Subalge
     refine ⟨Finsupp.single l x, fun d => ?_, by simp [Finsupp.sum_single_index]⟩
     by_cases hd : d = l
     · subst hd; simpa using ⟨hxl, hxN⟩
-    · rw [Finsupp.single_apply, if_neg (Ne.symm hd)]
+    · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hd)]
       exact ⟨Submodule.zero_mem _, zero_mem_nonUnitsIn⟩
   | zero => exact ⟨0, fun d => ⟨Submodule.zero_mem _, zero_mem_nonUnitsIn⟩, by simp⟩
   | add x y _ _ hx hy =>

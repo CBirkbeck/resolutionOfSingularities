@@ -23,17 +23,19 @@ theorem isHomogeneous_prod {G : TorusGrading k K j} {ι : Type*} (s : Finset ι)
 
 variable [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_prod {R : Subalgebra k K} {ι : Type*} (s : Finset ι) (f : ι → K) (h : ∀ i ∈ s, IsUnitIn R (f i)) :
     IsUnitIn R (∏ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with
   | empty =>
-    have h1 : IsUnitIn R 1 := ⟨R.one_mem, one_ne_zero, by simpa using R.one_mem⟩
-    simpa using h1
+    have h1 : IsUnitIn R 1 := ⟨R.one_mem, one_ne_zero, by simp⟩
+    simp
   | insert a s ha ih =>
     rw [Finset.prod_insert ha]
     exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_mul (h a (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_of_le {A R : Subalgebra k K} (hle : A ≤ R) {S : Set K} : spanIn A S ⊆ spanIn R S := by
   intro x hx
   rw [← spanIn_spanIn_of_le hle S]

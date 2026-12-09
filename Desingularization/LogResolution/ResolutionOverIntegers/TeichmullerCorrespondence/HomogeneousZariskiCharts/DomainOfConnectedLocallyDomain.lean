@@ -17,7 +17,7 @@ theorem isDomainOfConnectedLocallyDomain : IsDomainOfConnectedLocallyDomain.{u} 
   have hkerP : ∀ (Q : Ideal R) [Q.IsPrime],
       (RingHom.ker (algebraMap R (Localization.AtPrime Q))).IsPrime := by
     intro Q _
-    haveI := hloc Q
+    have := hloc Q
     exact RingHom.ker_isPrime _
   have hmin_eq : ∀ P ∈ minimalPrimes R, ∀ (Q : Ideal R) [Q.IsPrime], P ≤ Q →
       P = RingHom.ker (algebraMap R (Localization.AtPrime Q)) := by
@@ -28,7 +28,7 @@ theorem isDomainOfConnectedLocallyDomain : IsDomainOfConnectedLocallyDomain.{u} 
     intro P hP P' hP' hne
     by_contra h
     obtain ⟨Q, hQ, hle⟩ := Ideal.exists_le_maximal _ h
-    haveI := hQ.isPrime
+    have := hQ.isPrime
     exact hne ((hmin_eq P hP Q (le_sup_left.trans hle)).trans
       (hmin_eq P' hP' Q (le_sup_right.trans hle)).symm)
   have hred : ∀ x : R, IsNilpotent x → x = 0 := by
@@ -41,14 +41,14 @@ theorem isDomainOfConnectedLocallyDomain : IsDomainOfConnectedLocallyDomain.{u} 
       rw [Submodule.mem_annihilator_span_singleton, one_smul] at h1
       exact hx h1
     obtain ⟨Q, hQ, hIQ⟩ := Ideal.exists_le_maximal I hI
-    haveI := hQ.isPrime
-    haveI := hloc Q
+    have := hQ.isPrime
+    have := hloc Q
     have h0 : algebraMap R (Localization.AtPrime Q) x = 0 := (hxn.map _).eq_zero
     rw [IsLocalization.map_eq_zero_iff Q.primeCompl] at h0
     obtain ⟨⟨s, hs⟩, hsx⟩ := h0
     exact hs (hIQ ((Submodule.mem_annihilator_span_singleton _ _).2 hsx))
   obtain ⟨M, hM⟩ := Ideal.exists_maximal R
-  haveI := hM.isPrime
+  have := hM.isPrime
   obtain ⟨P, hP, -⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal R)) (J := M) bot_le
   have hfin := (minimalPrimes.finite_of_isNoetherianRing R).sdiff (t := {P})
   set s := hfin.toFinset
@@ -86,7 +86,7 @@ theorem isDomainOfConnectedLocallyDomain : IsDomainOfConnectedLocallyDomain.{u} 
       rw [eq_bot_iff]
       intro x hx
       exact hbot x hx (by simpa using I'.mul_mem_left x hb)
-    haveI : (⊥ : Ideal R).IsPrime := hPbot ▸ hP.1.1
+    have : (⊥ : Ideal R).IsPrime := hPbot ▸ hP.1.1
     exact IsDomain.of_bot_isPrime R
   · exact absurd ((Ideal.eq_top_iff_one P).2 ha) hP.1.1.ne_top
 

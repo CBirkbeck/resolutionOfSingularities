@@ -9,6 +9,7 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields.GaussNormP
 
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] {K' : Subfield M} {e : ℕ} {s : Fin e → M}
 
+omit [IsUltrametricDist M] in
 lemma totalDegree_monomial_exponentVector {B : ℕ} (J : Fin e → Fin B) :
     (monomial (exponentVector J) (1 : K')).totalDegree = ∑ a, (J a : ℕ) := by
   rw [totalDegree_monomial _ one_ne_zero, Finsupp.sum_fintype _ _ (by simp)]
@@ -22,6 +23,7 @@ noncomputable def monomialQuotientCoord {N r t m' : ℕ} (lt : Fin t → Fin (N 
     aeval s (monomial (exponentVector k.2) 1 * lt k.1 (finProdFinEquiv (l, i'))) / aeval s (Δt * h ^ m)
   else 0
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_monomialQuotientCoord {N r t m₀ C m' δ : ℕ} (lt : Fin t → Fin (N * r) → MvPolynomial (Fin e) K')
     (lev : Fin t → ℕ) (hdeg : ∀ i a, (lt i a).totalDegree ≤ lev i + C)
     (hn h0 Δt : MvPolynomial (Fin e) K') (hδ : hn.totalDegree + h0.totalDegree ≤ δ)
@@ -30,7 +32,7 @@ lemma isBoundedDegreeQuotient_monomialQuotientCoord {N r t m₀ C m' δ : ℕ} (
     IsBoundedDegreeQuotient K' s (hn * h0 * Δt) δ (m + 1) (m₀ + C) (monomialQuotientCoord s lt lev Δt (hn * h0 * Δt) m k l i') := by
   unfold monomialQuotientCoord
   by_cases hok : (∑ a, (k.2 a : ℕ)) + lev k.1 ≤ m'
-  · rw [if_pos hok]
+  · rw [ite_eq_left hok]
     refine ⟨monomial (exponentVector k.2) 1 * lt k.1 (finProdFinEquiv (l, i')) * (hn * h0), ?_, ?_⟩
     · have h1 := totalDegree_mul (monomial (exponentVector k.2) (1 : K') * lt k.1 (finProdFinEquiv (l, i')))
         (hn * h0)
@@ -44,8 +46,9 @@ lemma isBoundedDegreeQuotient_monomialQuotientCoord {N r t m₀ C m' δ : ℕ} (
       omega
     · rw [div_eq_div_iff (by simp [map_mul, hΔ, hhn, hh0]) (by simp [map_mul, hΔ, hhn, hh0])]
       simp only [map_mul, map_pow]; ring
-  · rw [if_neg hok]; exact isBoundedDegreeQuotient_zero _ _
+  · rw [ite_eq_right hok]; exact isBoundedDegreeQuotient_zero _ _
 
+omit [IsUltrametricDist M] in
 lemma hasIntegralCoeffs_monomial_exponentVector {B : ℕ} (J : Fin e → Fin B) : HasIntegralCoeffs K' (monomial (exponentVector J) (1 : K')) := by
   intro I; rw [coeff_monomial]; split_ifs <;> simp
 
@@ -68,7 +71,7 @@ lemma IsGaussNormPoint.isIntegralUnitDenominatorFraction_monomialQuotientCoord (
       reduceFraction K' s (monomialQuotientCoord s lt lev Δt h m k l i') = residueMonomialQuotient K' e lam lev Δ (reduceCoeffs K' h) m k l i' := by
   unfold monomialQuotientCoord residueMonomialQuotient
   by_cases hok : (∑ a, (k.2 a : ℕ)) + lev k.1 ≤ m'
-  · rw [if_pos hok, if_pos hok]
+  · rw [ite_eq_left hok, ite_eq_left hok]
     have hI := hasIntegralCoeffs_mul K' (hasIntegralCoeffs_monomial_exponentVector (K' := K') k.2) (hlt k.1 (finProdFinEquiv (l, i'))).1
     have hd : ‖aeval s (Δt * h ^ m)‖ = 1 := by
       rw [map_mul, map_pow, norm_mul, norm_pow, hΔt, hh, one_pow, one_mul]
@@ -77,7 +80,7 @@ lemma IsGaussNormPoint.isIntegralUnitDenominatorFraction_monomialQuotientCoord (
     have hIΔ := ((H.norm_aeval_eq_one_iff Δt).1 hΔt).1
     rw [H.reduceFraction_eq_div hI hd rfl, reduceCoeffs_mul K' (hasIntegralCoeffs_monomial_exponentVector k.2) (hlt _ _).1, reduceCoeffs_mul K' hIΔ (hasIntegralCoeffs_pow K' hIh m),
       reduceCoeffs_pow K' hIh, reduceCoeffs_monomial_exponentVector, (hlt _ _).2, hΔr, map_mul, map_mul, map_pow]
-  · rw [if_neg hok, if_neg hok]; exact H.reduceFraction_zero
+  · rw [ite_eq_right hok, ite_eq_right hok]; exact H.reduceFraction_zero
 
 lemma IsGaussNormPoint.norm_sum_mul_pow_monomialQuotientCoord_sub_le (H : IsGaussNormPoint K' s) {N r t m' : ℕ} {β : Fin r → M} {p : ℕ} [Fact p.Prime] [CharP M p] (d : ℕ)
     (lt : Fin t → Fin (N * r) → MvPolynomial (Fin e) K') (lev : Fin t → ℕ)
@@ -111,13 +114,14 @@ lemma IsGaussNormPoint.norm_sum_mul_pow_monomialQuotientCoord_sub_le (H : IsGaus
   · simp only [hok, ↓reduceIte, mul_zero, Finset.sum_const_zero, zero_pow hD, sub_zero, norm_zero]
     exact le_trans (norm_nonneg _) hθ
 
+omit [IsUltrametricDist M] in
 lemma isBoundedDegreeQuotient_ite_monomial_div_pow_mul {t m' m m₀ δ : ℕ} (lev : Fin t → ℕ) (h : MvPolynomial (Fin e) K') (D : ℕ)
     (hm' : m' = m * δ + m₀) (k : Fin t × (Fin e → Fin (m' + 1))) (πt : MvPolynomial (Fin e) K')
     (hπ : πt.totalDegree ≤ D * lev k.1) :
     IsBoundedDegreeQuotient K' s h δ (D * m) (D * m₀) (if (∑ a, (k.2 a : ℕ)) + lev k.1 ≤ m' then
       (aeval s (monomial (exponentVector k.2) (1 : K')) / aeval s h ^ m) ^ D * aeval s πt else 0) := by
   by_cases hok : (∑ a, (k.2 a : ℕ)) + lev k.1 ≤ m'
-  · rw [if_pos hok]
+  · rw [ite_eq_left hok]
     refine ⟨monomial (exponentVector k.2) 1 ^ D * πt, ?_, ?_⟩
     · have h1 := totalDegree_mul (monomial (exponentVector k.2) (1 : K') ^ D) πt
       have h2 := totalDegree_pow (monomial (exponentVector k.2) (1 : K')) D
@@ -127,8 +131,9 @@ lemma isBoundedDegreeQuotient_ite_monomial_div_pow_mul {t m' m m₀ δ : ℕ} (l
       have h4 : D * m' = D * m * δ + D * m₀ := by rw [hm']; ring
       omega
     · rw [map_mul, map_pow, div_pow, ← pow_mul, mul_comm m D]; ring
-  · rw [if_neg hok]; exact isBoundedDegreeQuotient_zero _ _
+  · rw [ite_eq_right hok]; exact isBoundedDegreeQuotient_zero _ _
 
+omit [IsUltrametricDist M] in
 lemma exists_monomialQuotientCoord_eq_div {N r t m' : ℕ} (lt : Fin t → Fin (N * r) → MvPolynomial (Fin e) K') (lev : Fin t → ℕ)
     (Δt h : MvPolynomial (Fin e) K') (m : ℕ) (k : Fin t × (Fin e → Fin (m' + 1))) (l : Fin N)
     (i' : Fin r) : ∃ g : MvPolynomial (Fin e) K',

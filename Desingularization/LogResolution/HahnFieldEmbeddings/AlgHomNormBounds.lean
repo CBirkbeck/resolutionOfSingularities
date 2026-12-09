@@ -11,7 +11,7 @@ namespace LocalHenselizationCharts
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {κg : Subfield Ω}
 
-theorem norm_algHom_le_max {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (hπ : ∀ f : S, ‖π f - f‖ < 1) (f : S) :
+theorem norm_algHom_le_max {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (_ : ∀ f : S, ‖π f - f‖ < 1) (f : S) :
     ‖π f‖ ≤ max ‖π f - f‖ ‖(f : Ω)‖ := by
   have h : π f = (π f - (f : Ω)) + (f : Ω) := by rw [sub_add_cancel]
   rw [h]

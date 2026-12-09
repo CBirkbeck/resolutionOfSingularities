@@ -11,15 +11,17 @@ section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
   [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeffsNormLeOneDegreeLe_natDegree_of_norm_coeff_le_one {F : Polynomial P} (hc : ∀ j, ‖F.coeff j‖ ≤ 1) : CoeffsNormLeOneDegreeLe F.natDegree F := fun j =>
   ⟨hc j, fun h => coeff_eq_zero_of_natDegree_lt h⟩
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma natDegree_sub_C_eq_and_norm_coeff_le_one {F : Polynomial P} {e' : ℕ} (he : F.natDegree = e' + 1) (hlead : ‖F.leadingCoeff‖ = 1)
     (hc : ∀ j, ‖F.coeff j‖ ≤ 1) (hF0 : F.coeff 0 = 0) {s : P} (hs : ‖s‖ ≤ 1) :
     (F - Polynomial.C s).natDegree = e' + 1 ∧ ‖(F - Polynomial.C s).leadingCoeff‖ = 1 ∧
       ∀ j, ‖(F - Polynomial.C s).coeff j‖ ≤ 1 := by
   refine ⟨by rw [natDegree_sub_C, he], ?_, fun j => ?_⟩
-  · rw [leadingCoeff, natDegree_sub_C, coeff_sub, Polynomial.coeff_C, if_neg (by omega), sub_zero]
+  · rw [leadingCoeff, natDegree_sub_C, coeff_sub, Polynomial.coeff_C, ite_eq_right (by omega), sub_zero]
     exact hlead
   · rw [coeff_sub, Polynomial.coeff_C]
     split_ifs with h
@@ -29,6 +31,7 @@ lemma natDegree_sub_C_eq_and_norm_coeff_le_one {F : Polynomial P} {e' : ℕ} (he
     · rw [sub_zero]
       exact hc j
 
+omit [Fintype σ] in
 lemma tsumEval_subst_of_subst_eq_C_add {β : σ → MvPowerSeries σ P} {i : σ} {lam : P} {F : Polynomial P} {u' : σ → PowerSeries P}
     (hsol : ∀ m, subst u' (β m) = PowerSeries.C (constantCoeff (β m)) +
       if m = i then PowerSeries.C lam * (F : PowerSeries P) else 0) (m : σ) {t : P} (ht : ‖t‖ ≤ 1) :
@@ -87,7 +90,7 @@ theorem divisionQuotient_eq_zero_of_subst_eq [IsAlgClosed P] [DecidableEq P] {S 
       rw [hcard, Nat.lt_succ_iff, natDegree_le_iff_coeff_eq_zero]
       intro j hj
       have hj' : e' < j := by exact_mod_cast hj
-      rw [hRc, if_neg (by omega), if_neg (by omega), sub_zero]
+      rw [hRc, ite_eq_right (by omega), ite_eq_right (by omega), sub_zero]
     have hR0 : R = 0 := by
       refine eq_zero_of_natDegree_lt_card_of_eval_eq_zero' R T (fun t ht => ?_) hRdeg
       have h1 := tsumEval_eq_sum_tsumEval_divisionQuotient_mul_pow hqb he (hur m) (hroot t ht).2 (hFt t (hroot t ht).2)
@@ -96,7 +99,7 @@ theorem divisionQuotient_eq_zero_of_subst_eq [IsAlgClosed P] [DecidableEq P] {S 
       simp only [eval_mul, eval_C, eval_pow, eval_X]
       rw [h1, sub_self]
     have := hRc a
-    rw [hR0, Polynomial.coeff_zero, if_pos (by omega), if_neg (by omega), sub_zero] at this
+    rw [hR0, Polynomial.coeff_zero, ite_eq_left (by omega), ite_eq_right (by omega), sub_zero] at this
     exact this.symm
   intro m a ha1 ha2
   exact eq_zero_of_tsumEval_eq_zero_on_infinite hS hS1 hSd (coeffTendstoZero_divisionQuotient hqb (hur m) a) (by rw [hBad]; exact Finset.finite_toSet _)

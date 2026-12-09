@@ -7,12 +7,14 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma subst_X (f : PowerSeries P) : PowerSeries.subst (PowerSeries.X : PowerSeries P) f = f := by
   show MvPowerSeries.subst (fun _ : Unit => (MvPowerSeries.X () : MvPowerSeries Unit P)) f = f
   rw [show (fun _ : Unit => (MvPowerSeries.X () : MvPowerSeries Unit P)) = MvPowerSeries.X from
     funext fun _ => rfl, MvPowerSeries.subst_self]
   rfl
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isUniversalLeafDisc_X {U : Fin j → PowerSeries P} (hU : ∀ m, CoeffNormLeOne (U m) ∧ PowerSeries.constantCoeff (U m) = 0) :
     IsUniversalLeafDisc (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) U U PowerSeries.X := by
   refine ⟨hU, coeffNormLeOne_X (), PowerSeries.constantCoeff_X, ⟨1, by simp⟩, by simp, fun m => ?_, ?_⟩
@@ -32,6 +34,7 @@ theorem isUniversalLeaf_X {U : Fin j → PowerSeries P} (hU : ∀ m, CoeffNormLe
   rw [e1, (taylorShiftSubConst_X hS).1, (taylorShiftSubConst_X hS).2]
   exact isUniversalLeafDisc_X fun m => ⟨(coeffNormLeOne_taylorShiftSubConst hS (hU m).1).1, (coeffNormLeOne_taylorShiftSubConst hS (hU m).1).2.1⟩
 
+omit [CompleteSpace P] in
 theorem isUniversalLeafDisc_of_isUniversalLeaf {F : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {U u : Fin j → PowerSeries P} {A : PowerSeries P}
     (hF : ∀ m, constantCoeff (F m) = 0) (hU : ∀ m, PowerSeries.constantCoeff (U m) = 0) (h : IsUniversalLeaf F U u A) :
     IsUniversalLeafDisc F U u A := by
@@ -48,6 +51,7 @@ theorem isUniversalLeafDisc_of_isUniversalLeaf {F : Fin j → Desingularization.
   rw [e1, e2, e3, e4] at H
   exact H
 
+omit [CompleteSpace P] in
 theorem isUniversalLeafDisc_subst {F v d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {U u : Fin j → PowerSeries P} {A : PowerSeries P}
     (hv0 : ∀ m, constantCoeff (v m) = 0) (hvI : ∀ m, CoeffNormLeOne (v m)) (hd0 : ∀ m, constantCoeff (d m) = 0)
     (hdI : ∀ m, CoeffNormLeOne (d m)) (hvd : ∀ m, subst v (d m) = X m) (hdv : ∀ m, subst d (v m) = X m)
@@ -79,6 +83,7 @@ theorem isUniversalLeafDisc_subst {F v d : Fin j → Desingularization.Nonarchim
     rfl
   rw [← K, K']
 
+omit [CompleteSpace P] in
 lemma taylorShift_zero (g : PowerSeries P) : taylorShift 0 g = g := by
   have h1 : taylorShift 0 g = taylorShiftSubConst 0 g + PowerSeries.C (evalViaTaylorShift 0 g) := by unfold taylorShiftSubConst; ring
   rw [h1, (taylorShiftSubConst_zero g).1, (taylorShiftSubConst_zero g).2, sub_add_cancel]
@@ -118,8 +123,8 @@ theorem isUniversalLeaf_subst_artinSchreierLevelMap {p : ℕ} [Fact p.Prime] [Ch
   have K1 : ∀ n, subst uu (artinSchreierSubst p a π n : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst (fun _ : Unit => e) (subst u' (d n)) := fun n => by
     rw [subst_artinSchreierSubst hu0]
     split_ifs with h
-    · subst h; simp only [huu, if_pos rfl]; exact hyeq
-    · simp only [huu, if_neg h]; rfl
+    · subst h; simp only [huu, ite_eq_left rfl]; exact hyeq
+    · simp only [huu, ite_eq_right h]; rfl
   have K2 : ∀ m, subst uu (artinSchreierLevelMap p v a π m) = subst (fun _ : Unit => e) (u' m) := fun m => by
     unfold artinSchreierLevelMap
     rw [subst_subst (constantCoeff_artinSchreier hp a π) hu0, funext K1, ← subst_subst hut0 he0', ← subst_subst hd0 hu'0, hdv m, subst_X_of_constantCoeff_eq_zero hu'0]
@@ -178,8 +183,8 @@ theorem isUniversalLeaf_subst_artinSchreierLevelMap {p : ℕ} [Fact p.Prime] [Ch
   · rw [(taylorShiftSubConst_subst hS heI he0 hA'I).2]
   · funext m
     by_cases h : m = a
-    · simp only [huu, if_pos h]
-    · simp only [huu, if_neg h]
+    · simp only [huu, ite_eq_left h]
+    · simp only [huu, ite_eq_right h]
       rw [(taylorShiftSubConst_subst hS heI he0 (coeffNormLeOne_subst_of_constantCoeff_eq_zero hu'0 hu'I (hdI m))).1, (taylorShiftSubConst_mvSubst hT hu' (hdI m)).1]
   · exact (taylorShiftSubConst_subst hS heI he0 hA'I).1
 

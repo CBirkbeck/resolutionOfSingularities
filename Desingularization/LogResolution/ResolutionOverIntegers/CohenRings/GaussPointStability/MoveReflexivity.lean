@@ -44,6 +44,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenMoveReflexivity.coordinate_mem_support_seminorm_le_one [IsLocalRing k] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X' : FrameOverBase F₀ l K') {P : UntiltPoint V k K' t}
     (hP : P ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltTube (V := V) (t := t) X'.F X'.F.X) (i : Fin l) : X'.v i ∈ P.R ∧ P.seminorm (X'.v i) ≤ 1 := by
   obtain ⟨R, hR, hc⟩ := hP.2.2.1
@@ -54,6 +55,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h2 : X'.v i ∈ R := hdom.1 h1
   exact ⟨hc.1 h2, (hc.2 _ h2).1⟩
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenMoveReflexivity.exists_isTiltAt (hCy : UntiltFieldIsValued V) (hSh : SharpSurjective V) {P : UntiltPoint V k K' t} {x : K'} (hx : x ∈ P.R)
     (h1 : P.seminorm x ≤ 1) : ∃ c : O, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsTiltAt P x c := by
   have hv : P.seminorm x = (untiltFieldNorm V P.ξ (P.η ⟨x, hx⟩) : ℝ) := by simp [UntiltPoint.seminorm, hx]

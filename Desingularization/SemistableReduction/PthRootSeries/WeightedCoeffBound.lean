@@ -36,11 +36,14 @@ def WeightedCoeffBound (r : ℝ) (f : PowerSeries P) (B : ℝ) : Prop := ∀ n, 
 def WeightedCoeffBoundUpToDegree (r : ℝ) (d : ℕ) (f : PowerSeries P) (B : ℝ) : Prop :=
   ∀ n, n ≤ d → ‖PowerSeries.coeff n f‖ * r ^ n ≤ B
 
+omit [IsUltrametricDist P] in
 lemma WeightedCoeffBound.weightedCoeffBoundUpToDegree {r B : ℝ} {f : PowerSeries P} (h : WeightedCoeffBound r f B) (d : ℕ) : WeightedCoeffBoundUpToDegree r d f B := fun n _ => h n
 
+omit [IsUltrametricDist P] in
 lemma WeightedCoeffBound.mono {r B B' : ℝ} {f : PowerSeries P} (h : WeightedCoeffBound r f B) (hB : B ≤ B') : WeightedCoeffBound r f B' :=
   fun n => (h n).trans hB
 
+omit [IsUltrametricDist P] in
 lemma weightedCoeffBound_zero (r : ℝ) {B : ℝ} (hB : 0 ≤ B) : WeightedCoeffBound r (0 : PowerSeries P) B := fun n => by simpa using hB
 
 lemma weightedCoeffBound_add {r B : ℝ} {f g : PowerSeries P} (hf : WeightedCoeffBound r f B) (hg : WeightedCoeffBound r g B) (hr : 0 ≤ r) :
@@ -51,6 +54,7 @@ lemma weightedCoeffBound_add {r B : ℝ} {f g : PowerSeries P} (hf : WeightedCoe
         mul_le_mul_of_nonneg_right (IsUltrametricDist.norm_add_le_max _ _) (pow_nonneg hr _)
     _ ≤ B := by rw [max_mul_of_nonneg _ _ (pow_nonneg hr _)]; exact max_le (hf n) (hg n)
 
+omit [IsUltrametricDist P] in
 lemma weightedCoeffBound_neg {r B : ℝ} {f : PowerSeries P} (hf : WeightedCoeffBound r f B) : WeightedCoeffBound r (-f) B := fun n => by
   rw [map_neg, norm_neg]; exact hf n
 
@@ -62,6 +66,7 @@ lemma weightedCoeffBoundUpToDegree_add {r B : ℝ} {d : ℕ} {f g : PowerSeries 
         mul_le_mul_of_nonneg_right (IsUltrametricDist.norm_add_le_max _ _) (pow_nonneg hr _)
     _ ≤ B := by rw [max_mul_of_nonneg _ _ (pow_nonneg hr _)]; exact max_le (hf n hn) (hg n hn)
 
+omit [IsUltrametricDist P] in
 lemma weightedCoeffBoundUpToDegree_neg {r B : ℝ} {d : ℕ} {f : PowerSeries P} (hf : WeightedCoeffBoundUpToDegree r d f B) : WeightedCoeffBoundUpToDegree r d (-f) B :=
   fun n hn => by rw [map_neg, norm_neg]; exact hf n hn
 
@@ -103,11 +108,13 @@ lemma weightedCoeffBound_mul {r A B : ℝ} (hr : 0 < r) (hA : 0 ≤ A) (hB : 0 �
     (hf : WeightedCoeffBound r f A) (hg : WeightedCoeffBound r g B) : WeightedCoeffBound r (f * g) (A * B) := fun n =>
   weightedCoeffBoundUpToDegree_mul hr hA hB hf (hg.weightedCoeffBoundUpToDegree n) n le_rfl
 
+omit [IsUltrametricDist P] in
 lemma weightedCoeffBound_one {r : ℝ} : WeightedCoeffBound r (1 : PowerSeries P) 1 := fun n => by
   rw [PowerSeries.coeff_one]; split_ifs with h
   · subst h; simp
   · simp
 
+omit [IsUltrametricDist P] in
 lemma weightedCoeffBound_C {r : ℝ} (c : P) : WeightedCoeffBound r (PowerSeries.C c) ‖c‖ := fun n => by
   rw [PowerSeries.coeff_C]; split_ifs with h
   · subst h; simp

@@ -77,6 +77,7 @@ def coactionGrading (l : Γ) : AddSubgroup T where
     simp only [Set.mem_ofPred_eq] at *
     rw [map_neg, ha, single_neg]
 
+omit [DecidableEq Γ] in
 theorem mem_coactionGrading {l : Γ} {x : T} : x ∈ coactionGrading ρ l ↔ ρ x = single l x := Iff.rfl
 
 instance instGradedMonoidCoactionGrading : SetLike.GradedMonoid (coactionGrading ρ) where
@@ -87,6 +88,7 @@ instance instGradedMonoidCoactionGrading : SetLike.GradedMonoid (coactionGrading
 
 variable {ρ}
 
+omit [DecidableEq Γ] in
 theorem coeff_mem_coactionGrading (hco : (mapCoeffRingHom ρ).comp ρ = (comul T).comp ρ) (x : T) (l : Γ) : (ρ x).coeff l ∈ coactionGrading ρ l := by
   have h := congrArg (fun y => y.coeff l) (RingHom.congr_fun hco x)
   simp only [RingHom.comp_apply, coeff_mapCoeffRingHom, coeff_comul] at h
@@ -100,8 +102,8 @@ theorem coeff_coactionGrading_coeAddMonoidHom (d : DirectSum Γ (fun l => coacti
     rw [DirectSum.coeAddMonoidHom_of, show ρ (x : T) = single i (x : T) from x.2, coeff_single,
       Finsupp.single_apply]
     by_cases h : i = l
-    · subst h; rw [if_pos rfl, DirectSum.of_eq_same]
-    · rw [if_neg h, DirectSum.of_eq_of_ne]
+    · subst h; rw [ite_eq_left rfl, DirectSum.of_eq_same]
+    · rw [ite_eq_right h, DirectSum.of_eq_of_ne]
       · rfl
       · exact Ne.symm h
   | add a b ha hb =>

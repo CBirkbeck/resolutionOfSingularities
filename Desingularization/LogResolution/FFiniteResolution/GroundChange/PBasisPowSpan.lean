@@ -18,25 +18,29 @@ theorem add_mem_pBasisPowSpan {f g : L} (hf : f ∈ pBasisPowSpan p τ R) (hg : 
   refine ⟨fun I => e I + e' I, fun I => R.add_mem (he I) (he' I), ?_⟩
   simp only [add_pow_char, mul_add, Finset.sum_add_distrib]
 
+omit [CharP L p] in
 theorem zero_mem_pBasisPowSpan : (0 : L) ∈ pBasisPowSpan p τ R :=
   ⟨fun _ => 0, fun _ => R.zero_mem, by simp [zero_pow hp.out.ne_zero]⟩
 
+omit [CharP L p] hp in
 theorem mul_pow_mem_pBasisPowSpan {f r : L} (hf : f ∈ pBasisPowSpan p τ R) (hr : r ∈ R) : f * r ^ p ∈ pBasisPowSpan p τ R := by
   obtain ⟨e, he, rfl⟩ := hf
   refine ⟨fun I => e I * r, fun I => R.mul_mem (he I) hr, ?_⟩
   rw [Finset.sum_mul]
   exact Finset.sum_congr rfl fun I _ => by rw [mul_pow]; ring
 
+omit [CharP L p] in
 theorem monomial_mul_pow_mem_pBasisPowSpan (I0 : Fin N → Fin p) {x : L} (hx : x ∈ R) : (∏ i, τ i ^ (I0 i : ℕ)) * x ^ p ∈ pBasisPowSpan p τ R := by
   classical
   refine ⟨fun I => if I = I0 then x else 0, fun I => ?_, ?_⟩
   · by_cases hI : I = I0
-    · simp only [hI, if_true]; exact hx
-    · simp only [hI, if_false]; exact R.zero_mem
+    · simp only [hI, ite_true]; exact hx
+    · simp only [hI, ite_false]; exact R.zero_mem
   · rw [Finset.sum_eq_single I0 (fun I _ hI => by simp [hI, zero_pow hp.out.ne_zero])
       (fun h => absurd (Finset.mem_univ _) h)]
     simp
 
+omit [CharP L p] in
 theorem prod_pow_mem_pBasisPowSpan (hτ : ∀ i, τ i ∈ R) (K : Fin N → ℕ) : (∏ i, τ i ^ K i) ∈ pBasisPowSpan p τ R := by
   have hp0 := hp.out.pos
   have key : ∏ i, τ i ^ K i =

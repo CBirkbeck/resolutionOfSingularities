@@ -12,6 +12,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t₀ : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem isUnitIn_of_eval_ne_zero {Q : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t₀} {x : K'} (h : x ∈ Q.R) (h0 : Q.η ⟨x, h⟩ ≠ 0) : IsUnitIn Q.R x :=
   not_not.1 (mt (Q.ker ⟨x, h⟩).2 h0)
 
@@ -27,11 +28,11 @@ theorem exists_isOpenUnitBallPoint_correspondsToBallPoint_of_isMove (hac : Monic
     (hu : ∀ b : D.A, b ∉ 𝔭 → untiltFieldNorm V P.ξ (P.η ⟨b, D.subalgebra_le_supportRing b.2⟩) = 1)
     {F₀ : EquivariantBoundaryVariety k K 0} (X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K') (hvX : D.v = X'.v) (Q : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t₀) (hQ : IsMove none X' P Q true) :
     ∃ ε ψ, IsOpenUnitBallPoint V ε ψ ∧ CorrespondsToBallPoint (localizationAt D.A 𝔭) ((quotientDistinguishedEquiv hξ).symm.toRingHom.comp θL) Q ψ := by
-  haveI := (hC P.ξ P.dist).2.1
-  haveI := (hC Q.ξ Q.dist).2.1
+  have := (hC P.ξ P.dist).2.1
+  have := (hC Q.ξ Q.dist).2.1
   obtain ⟨-, -, ⟨hspan, hK⟩, htilt⟩ := hQ
   choose vb c hvbP hvbQ hc using htilt
-  simp only [if_true] at hc
+  simp only [ite_true] at hc
   have hSO := ChartDistanceProperties.sharpSurjectiveOfAlgClosed V hac
   choose ε hε using fun i => hSO P.ξ P.dist (WittVector.teichmuller p (c i) - 1)
   have hεv : ∀ i, V.v (ε i) < 1 := by

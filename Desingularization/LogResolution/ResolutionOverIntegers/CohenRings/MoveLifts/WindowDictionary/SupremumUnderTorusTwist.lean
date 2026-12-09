@@ -145,7 +145,7 @@ theorem supremumInvariantUnderTorusTwist_of_finiteNormalization (hFN : FiniteNor
     rw [teichmullerTwist_eval_of_mem_piece hC F.G c hcinv c₀ P hcP (hfl l.1 l.2).2 (hRl l.1 l.2) (hflPg l.1 l.2)]
     unfold torusCharacter
     simp only [hgam]
-    try rfl
+    rfl
   rw [Finset.sum_congr rfl e2]
   rfl
 

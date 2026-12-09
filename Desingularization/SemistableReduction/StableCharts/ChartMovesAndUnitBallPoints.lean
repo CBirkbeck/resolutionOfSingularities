@@ -89,7 +89,7 @@ theorem exists_point_extending_of_inUnitBall_localHenselization (Z : LaterGaussE
       (isAlgebraic_of_mem_localHenselization (fun _ hf => mem_of_mem_localRing R₀ hf) (by rw [← hS]; exact z.2)) hfz
   · have h : parameterAndGaussVariables Z i ∈ S := by rw [← hz]; exact z.2
     show (if h : parameterAndGaussVariables Z i ∈ S then πS ⟨_, h⟩ else parameterAndGaussVariables Z i) = πS z
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact congrArg πS (Subtype.ext hz.symm)
 
 end

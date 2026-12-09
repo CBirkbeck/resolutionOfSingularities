@@ -9,8 +9,8 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 
 universe u
 
-theorem taylorMapUniqueUpToReparametrization (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hTP : ExistsUniqueTaylorMapAtPoint k)
-    (hTaylorPreservesMonomialDivisor : TaylorPreservesMonomialDivisor k) (hMonoidMonomialsAreMonomial : MonoidMonomialsAreMonomial k) (hSA : Desingularization.SemistableReduction.BallFamilies.CoeffSpanProperties k) (hDeformationExtension : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k) : TaylorMapUniqueUpToReparametrization k := by
+theorem taylorMapUniqueUpToReparametrization (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (_ : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hTP : ExistsUniqueTaylorMapAtPoint k)
+    (hTaylorPreservesMonomialDivisor : TaylorPreservesMonomialDivisor k) (hMonoidMonomialsAreMonomial : MonoidMonomialsAreMonomial k) (hSA : Desingularization.SemistableReduction.BallFamilies.CoeffSpanProperties k) (_ : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k) : TaylorMapUniqueUpToReparametrization k := by
   intro K _ _ π R hR hπ C C' τ τ' hτ hτ'
   classical
   obtain ⟨cc, hcc, hf⟩ := TaylorCoordinateChange.exists_subst_eq_of_isLogTranslation hTP hMonoidMonomialsAreMonomial hTaylorPreservesMonomialDivisor π R hR hπ C C' τ τ' hτ.1 hτ.2 hτ'.1 hτ'.2

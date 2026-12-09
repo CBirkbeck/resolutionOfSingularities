@@ -12,8 +12,8 @@ variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K] {v : Valuat
 include hc in
 theorem essFiniteType_strictDenominatorSubalgebra (hFG : A.FG) : Algebra.EssFiniteType k (strictDenominatorSubalgebra (v := v) θ A ρ) := by
   have hle : A ≤ strictDenominatorSubalgebra (v := v) θ A ρ := fun a ha => mem_strictDenominatorSubalgebra_of_mem ha
-  letI : Algebra A (strictDenominatorSubalgebra (v := v) θ A ρ) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI : IsScalarTower k A (strictDenominatorSubalgebra (v := v) θ A ρ) :=
+  let : Algebra A (strictDenominatorSubalgebra (v := v) θ A ρ) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have : IsScalarTower k A (strictDenominatorSubalgebra (v := v) θ A ρ) :=
     IsScalarTower.of_algebraMap_eq (fun c => Subtype.ext rfl)
   let U : Submonoid A :=
     { carrier := {h | ConstantCoeffStrictlyDominates v ρ (θ (h : K))}
@@ -25,7 +25,7 @@ theorem essFiniteType_strictDenominatorSubalgebra (hFG : A.FG) : Algebra.EssFini
         show ConstantCoeffStrictlyDominates v ρ (θ ((1 : A) : K))
         rw [OneMemClass.coe_one, map_one]
         exact constantCoeffStrictlyDominates_one ρ }
-  haveI : IsLocalization U (strictDenominatorSubalgebra (v := v) θ A ρ) := by
+  have : IsLocalization U (strictDenominatorSubalgebra (v := v) θ A ρ) := by
     refine (isLocalization_iff_isLocalizationMap _ _).2
       ⟨fun y => ?_, fun z => ?_, fun {x y} h => ?_⟩
     · refine isUnit_iff_exists_inv.2 ⟨⟨((y : A) : K)⁻¹, inv_mem_strictDenominatorSubalgebra (y : A).2 y.2⟩, ?_⟩
@@ -41,9 +41,9 @@ theorem essFiniteType_strictDenominatorSubalgebra (hFG : A.FG) : Algebra.EssFini
         congrArg (fun z : strictDenominatorSubalgebra (v := v) θ A ρ => (z : K)) h
       have hxy : x = y := Subtype.ext h'
       rw [hxy]
-  haveI : Algebra.EssFiniteType A (strictDenominatorSubalgebra (v := v) θ A ρ) :=
+  have : Algebra.EssFiniteType A (strictDenominatorSubalgebra (v := v) θ A ρ) :=
     Algebra.EssFiniteType.of_isLocalization (S := strictDenominatorSubalgebra (v := v) θ A ρ) U
-  haveI : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hFG
+  have : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hFG
   exact Algebra.EssFiniteType.comp k A (strictDenominatorSubalgebra (v := v) θ A ρ)
 
 theorem exists_eq_div_strictDenominatorSubalgebra (hfrac : ∀ g : K, ∃ a ∈ A, ∃ h ∈ A, g = a / h) :

@@ -32,7 +32,7 @@ theorem constSeriesAlgHom_mapsToUnitMultiple (S : Subalgebra k K) (m : K) : Maps
   · exact S.zero_mem
 
 theorem constSeriesAlgHom_preservesChart {η : Desingularization.LogRegularModels.SeminormPoint k K} (C₁ : LogCoordinateSystem η) : C₁.PreservesChart (constSeriesAlgHom k σ : K → MvPowerSeries σ K) :=
-  ⟨constSeriesAlgHom_preservesCoeffs C₁.R, fun i => constSeriesAlgHom_mapsToUnitMultiple C₁.R _⟩
+  ⟨constSeriesAlgHom_preservesCoeffs C₁.R, fun _ => constSeriesAlgHom_mapsToUnitMultiple C₁.R _⟩
 
 theorem le_normalization (A : Subalgebra k K) : A ≤ Desingularization.LogRegularModels.normalization A := by
   intro x hx
@@ -54,6 +54,7 @@ section
 variable {η : Desingularization.LogRegularModels.SeminormPoint k K} (hRS : RegularChartLogCoordCorrespondence k) (C₁ : LogCoordinateSystem η)
 include hRS
 
+omit hRS in
 theorem isMonomial_one : C₁.IsMonomial 1 :=
   ⟨0, by simp only [Pi.zero_apply, zpow_zero, Finset.prod_const_one, div_one]; exact isUnitIn_one _⟩
 
@@ -65,7 +66,7 @@ theorem isMonomial_inv {f : K} (hf : C₁.IsMonomial f) : C₁.IsMonomial f⁻¹
 
 theorem isMonomial_pow {f : K} (hf : C₁.IsMonomial f) (n : ℕ) : C₁.IsMonomial (f ^ n) := by
   induction n with
-  | zero => rw [pow_zero]; exact isMonomial_one hRS C₁
+  | zero => rw [pow_zero]; exact isMonomial_one C₁
   | succ n ih => rw [pow_succ]; exact isMonomial_mul hRS C₁ ih hf
 
 theorem isMonomial_zpow {f : K} (hf : C₁.IsMonomial f) (n : ℤ) : C₁.IsMonomial (f ^ n) := by
@@ -76,7 +77,7 @@ theorem isMonomial_zpow {f : K} (hf : C₁.IsMonomial f) (n : ℤ) : C₁.IsMono
 theorem isMonomial_prod {ι : Type*} (s : Finset ι) (f : ι → K) (h : ∀ i ∈ s, C₁.IsMonomial (f i)) : C₁.IsMonomial (∏ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => rw [Finset.prod_empty]; exact isMonomial_one hRS C₁
+  | empty => rw [Finset.prod_empty]; exact isMonomial_one C₁
   | @insert a s ha ih =>
     rw [Finset.prod_insert ha]
     exact isMonomial_mul hRS C₁ (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))

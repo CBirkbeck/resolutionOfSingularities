@@ -91,7 +91,7 @@ lemma jacobianAtOrigin_sub_C [Fintype (Fin j)] (f : Fin j → Desingularization.
   congr 1
   ext a b
   simp only [Matrix.of_apply, map_sub, coeff_C]
-  rw [if_neg (fun h => by simpa using (Finsupp.single_eq_zero.1 h)), sub_zero]
+  rw [ite_eq_right (fun h => by simpa using (Finsupp.single_eq_zero.1 h)), sub_zero]
 
 lemma comp_C_add [IsUltrametricDist H] {Z : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H} (h0 : ∀ m, constantCoeff (Z m) = 0) (c : H) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp Z (C c + g) = C c + Desingularization.NonarchimedeanAnalysis.Polydisc.comp Z g := by
@@ -103,6 +103,7 @@ variable {H : Type u} [NormedField H] [IsUltrametricDist H] {j : ℕ}
 
 def IsBoundedAtRadius (ν : ℝ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) : Prop := ∃ C : ℝ, ∀ I, ‖coeff I f‖ * ν ^ I.degree ≤ C
 
+omit [IsUltrametricDist H] in
 lemma IsBoundedAtRadius.add {ν : ℝ} {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H} (hf : IsBoundedAtRadius ν f) (hg : IsBoundedAtRadius ν g) (hν : 0 ≤ ν) :
     IsBoundedAtRadius ν (f + g) := by
   obtain ⟨C, hC⟩ := hf
@@ -131,6 +132,7 @@ lemma IsBoundedAtRadius.mul {ν : ℝ} {f g : Desingularization.NonarchimedeanAn
       = (‖coeff x.1 f‖ * ν ^ x.1.degree) * (‖coeff x.2 g‖ * ν ^ x.2.degree) := by ring
     _ ≤ C * D := mul_le_mul (hC _) (hD _) (by positivity) hC0
 
+omit [IsUltrametricDist H] in
 lemma isBoundedAtRadius_C (ν : ℝ) (c : H) : IsBoundedAtRadius ν (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) := by
   classical
   refine ⟨‖c‖, fun I => ?_⟩
@@ -139,6 +141,7 @@ lemma isBoundedAtRadius_C (ν : ℝ) (c : H) : IsBoundedAtRadius ν (C c : Desin
   · subst h; simp
   · simp
 
+omit [IsUltrametricDist H] in
 lemma isBoundedAtRadius_X {ν : ℝ} (hν : 0 ≤ ν) (m : Fin j) : IsBoundedAtRadius ν (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) := by
   classical
   refine ⟨ν, fun I => ?_⟩

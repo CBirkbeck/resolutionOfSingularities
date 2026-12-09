@@ -41,9 +41,9 @@ theorem exists_finite_affine_cover (hb : SubalgebraSpecProperties k) {W V : Bira
   have hU : ∀ A, IsOpenIn (U A) W := by
     intro A
     by_cases h : IsAffineChart A ∧ P A ∧ spec A ⊆ V
-    · simp only [U, if_pos h]
+    · simp only [U, ite_eq_left h]
       exact ⟨h.2.2.trans hVW, fun R hR => ⟨A, h.1, hR, le_rfl⟩⟩
-    · simp only [U, if_neg h]
+    · simp only [U, ite_eq_right h]
       exact ⟨Set.empty_subset _, fun R hR => absurd hR (Set.notMem_empty R)⟩
   obtain ⟨s, hs, heq⟩ := exists_finite_subcover_of_isOpenIn hb U hW hU
   refine ⟨{A ∈ s | IsAffineChart A ∧ P A ∧ spec A ⊆ V}, hs.subset (Set.sep_subset _ _),
@@ -52,13 +52,13 @@ theorem exists_finite_affine_cover (hb : SubalgebraSpecProperties k) {W V : Bira
   · intro R hR
     obtain ⟨A, hA, hPA, hRA, hAV⟩ := hP R hR
     have h3 : IsAffineChart A ∧ P A ∧ spec A ⊆ V := ⟨hA, hPA, hAV⟩
-    have : R ∈ ⋃ A, U A := Set.mem_iUnion.mpr ⟨A, by simp only [U, if_pos h3]; exact hRA⟩
+    have : R ∈ ⋃ A, U A := Set.mem_iUnion.mpr ⟨A, by simp only [U, ite_eq_left h3]; exact hRA⟩
     rw [heq] at this
     obtain ⟨B, hBs, hRB⟩ := Set.mem_iUnion₂.mp this
     by_cases h : IsAffineChart B ∧ P B ∧ spec B ⊆ V
-    · simp only [U, if_pos h] at hRB
+    · simp only [U, ite_eq_left h] at hRB
       exact Set.mem_iUnion₂.mpr ⟨B, ⟨hBs, h⟩, hRB⟩
-    · simp only [U, if_neg h] at hRB
+    · simp only [U, ite_eq_right h] at hRB
       exact absurd hRB (Set.notMem_empty R)
   · exact Set.iUnion₂_subset fun A hA => hA.2.2.2
 

@@ -8,20 +8,24 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   {G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P}
 
+omit [IsUltrametricDist P] hp in
 lemma coe_algebraMap_eq_C (a : P) : ((algebraMap P G.O a : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C a := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
 
+omit [IsUltrametricDist P] hp in
 lemma norm_gaussFieldConst (a : P) : ‖gaussFieldConst G a‖ = ‖a‖ := by
   rw [gaussFieldConst, G.iso, coe_algebraMap_eq_C]
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C a
 
 variable {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
 
+omit [IsUltrametricDist P] hp in
 lemma apply_gaussFieldConst_of_subst {σ : G.E →+* G.E}
     (hσ2 : ∀ f f' : G.O, (f' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst W (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) → σ (G.ψ f) = G.ψ f') (a : P) :
     σ (gaussFieldConst G a) = gaussFieldConst G a :=
   hσ2 _ _ (by rw [coe_algebraMap_eq_C, MvPowerSeries.subst_C])
 
+omit [IsUltrametricDist P] hp in
 lemma radicialApprox_psi_of_subst {σ : G.E →+* G.E}
     (hb : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst W g))
     (hσ2 : ∀ f f' : G.O, (f' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst W (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) → σ (G.ψ f) = G.ψ f')
@@ -72,7 +76,7 @@ lemma norm_eq_of_sub_lt {x y : E} (h : ‖x - y‖ < ‖x‖) : ‖y‖ = ‖x�
 
 variable {K : Subfield E} {q : ℕ} {c : ℝ}
 
-lemma radicialApprox_div (hq : 0 < q) (hc0 : 0 ≤ c) (hc : c < 1) {A B : E} (hB : B ≠ 0)
+lemma radicialApprox_div (_ : 0 < q) (_ : 0 ≤ c) (hc : c < 1) {A B : E} (hB : B ≠ 0)
     (hA : ∃ s ∈ K, ‖A ^ q - s‖ ≤ c * ‖A‖ ^ q) (hB' : ∃ s ∈ K, ‖B ^ q - s‖ ≤ c * ‖B‖ ^ q) :
     ∃ s ∈ K, ‖(A / B) ^ q - s‖ ≤ c * ‖A / B‖ ^ q := by
   obtain ⟨sA, hsA, hA⟩ := hA
@@ -101,6 +105,7 @@ lemma radicialApprox_div (hq : 0 < q) (hc0 : 0 ≤ c) (hc : c < 1) {A B : E} (hB
             _ = c * ‖A‖ ^ q * ‖B‖ ^ q := by ring
     _ = c * (‖A‖ ^ q / ‖B‖ ^ q) * (‖B‖ ^ q * ‖B‖ ^ q) := by field_simp
 
+omit [IsUltrametricDist E] in
 lemma radicialApprox_pow_mul_char {p : ℕ} [Fact p.Prime] [CharP E p] (hc0 : 0 ≤ c) (hc1 : c ≤ 1)
     (h : ∀ z : E, ∃ s ∈ K, ‖z ^ q - s‖ ≤ c * ‖z‖ ^ q) (z : E) :
     ∃ s ∈ K, ‖z ^ (q * p) - s‖ ≤ c * ‖z‖ ^ (q * p) := by
@@ -118,6 +123,7 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   [CharP P p] {G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P}
 
+omit [IsUltrametricDist P] in
 lemma radicialApprox_of_forall_psi {K : Subfield G.E} (N : ℕ) {c : ℝ} (hc1 : c < 1) (hc2 : 1 / 2 ≤ c)
     (h : ∀ f : G.O, ∃ s ∈ K, ‖G.ψ f ^ p ^ N - s‖ ≤ c * ‖G.ψ f‖ ^ p ^ N) (z : G.E) :
     ∃ s ∈ K, ‖z ^ p ^ N - s‖ ≤ c * ‖z‖ ^ p ^ N := by
@@ -145,6 +151,7 @@ lemma radicialApprox_of_forall_psi {K : Subfield G.E} (N : ℕ) {c : ℝ} (hc1 :
     _ ≤ max _ _ := IsUltrametricDist.norm_add_le_max _ _
     _ ≤ c * ‖z‖ ^ p ^ N := max_le h2 h1
 
+omit [IsUltrametricDist P] in
 theorem eq_top_of_isClosed_of_radicialApprox {K F : Subfield G.E} (hKF : K ≤ F) (hu : ∀ m, G.ψ (G.u m) ∈ F)
     (hF : IsClosed (F : Set G.E)) {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) (e : ℕ)
     (hrad : ∀ z : G.E, ∃ s ∈ K, ‖z ^ p ^ (e + 1) - s‖ ≤ c * ‖z‖ ^ p ^ (e + 1)) : F = ⊤ := by

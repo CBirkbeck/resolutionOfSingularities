@@ -27,6 +27,7 @@ theorem completeSpace_of_sphericallyComplete {F : Type*} [PseudoMetricSpace F] (
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma norm_tsum_sub_sum_le {ι : Type*} {t : ι → P} (hs : Summable t) (F : Finset ι) {B : ℝ}
     (hB : 0 ≤ B) (h : ∀ i ∉ F, ‖t i‖ ≤ B) : ‖∑' i, t i - ∑ i ∈ F, t i‖ ≤ B := by
   rw [← hs.sum_add_tsum_compl (s := F), add_sub_cancel_left]
@@ -55,6 +56,7 @@ variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
 def evalSeq (R : Subring (ℕ → P)) (n : ℕ) : R →+* P := (Pi.evalRingHom (fun _ : ℕ => P) n).comp R.subtype
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalSeq_apply (n : ℕ) (x : R) : evalSeq R n x = (x : ℕ → P) n := rfl
 
 lemma evalTsum_map_eq_apply_of_tendsto (Ψ : R →+* Q) (U : Ultrafilter ℕ) (ι : P →+* Q)

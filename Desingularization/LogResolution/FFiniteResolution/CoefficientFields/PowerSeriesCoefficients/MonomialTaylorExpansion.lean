@@ -401,6 +401,7 @@ theorem isTriviallyValued_of_subset_adicCompletion {R : Subring Ω} (hw : ∀ x 
   have hpos : 0 < w (a : Ω) := lt_of_le_of_ne zero_le (fun h => ha ((map_eq_zero w).1 h.symm))
   exact le_antisymm h1 (by rwa [inv_le_one₀ hpos] at h2)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_baseField_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {f : Ω} (hf : f ∈ S.ambientSubring) :
     f ∈ l := by
   obtain ⟨g, -, rfl⟩ := hf
@@ -453,7 +454,7 @@ theorem algebraicIndependent_of_hasPDegree_add (K : Subfield Ω) {s m : ℕ} (hK
   have hCL : CharP L p := ⟨fun n => by
     rw [← (algebraMap L Ω).injective.eq_iff, map_natCast, map_zero]; exact CharP.cast_eq_zero_iff Ω p n⟩
   have hfg : L.FG := IntermediateField.fg_adjoin_of_finite (Set.finite_range z)
-  haveI : Algebra.EssFiniteType K L := IntermediateField.essFiniteType_iff.2 hfg
+  have : Algebra.EssFiniteType K L := IntermediateField.essFiniteType_iff.2 hfg
   obtain ⟨D, hD⟩ := Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 K L)
   have hPDegreeAddTrdeg := Desingularization.LogResolution.PBasisDegree.PDegree.pDegreeAddTrdeg p K L s D hK hD
   have hDm : D = m := by have := hasPDegree_unique hPDegreeAddTrdeg hL; omega
@@ -480,7 +481,7 @@ theorem algebraicIndependent_of_hasPDegree_add (K : Subfield Ω) {s m : ℕ} (hK
       · intro h0
         have h1 := congrArg (Polynomial.coeff · 1) h0
         simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X_one, mul_one,
-          Polynomial.coeff_C, if_neg one_ne_zero, sub_zero, Polynomial.coeff_zero] at h1
+          Polynomial.coeff_C, ite_eq_right one_ne_zero, sub_zero, Polynomial.coeff_zero] at h1
         apply hb0
         rw [← hbe]
         have : (b' : L) = 0 := congrArg Subtype.val h1
@@ -503,9 +504,11 @@ end
 section
 variable {p : ℕ} [hp : Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit hp in
 theorem charP_subfield (K : Subfield Ω) : CharP K p := ⟨fun n => by
   rw [← (algebraMap K Ω).injective.eq_iff, map_natCast, map_zero]; exact CharP.cast_eq_zero_iff Ω p n⟩
 
+omit [CharP Ω p] hp in
 theorem coe_pMonomial (K : Subfield Ω) {s : ℕ} (t : Fin s → K) (I : Fin s → Fin p) :
     ((PBasisAndFrobeniusFiniteness.pMonomial p t I : K) : Ω) = ∏ k, ((t k : K) : Ω) ^ (I k : ℕ) := by
   simp [PBasisAndFrobeniusFiniteness.pMonomial]
@@ -528,7 +531,7 @@ theorem isPBasis_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω} (
     (hres : ∀ f ∈ adicCompletion w S.ambientSubring, ∃ g ∈ κS, w (f - g) < 1) :
     PBasisAndFrobeniusFiniteness.IsPBasis p (fun k => (⟨((S.W k : S.S) : Ω), hW k⟩ : κS)) := by
   classical
-  haveI := charP_subfield (p := p) κS
+  have := charP_subfield (p := p) κS
   obtain ⟨_, _, _, hle, _, _, _⟩ := S.regm
   have hS1 : ∀ x : S.S, w (((x : S.S) : l) : Ω) ≤ 1 := fun x => hle x
   have hW1 : ∀ k, w (((S.W k : S.S) : l) : Ω) ≤ 1 := fun k => hS1 _

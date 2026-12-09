@@ -13,6 +13,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K} {S₀ : PowerSeriesModel p ι t j} {hj : j ≤ n}
   {w₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {E : BigIsometricExtension k P}
 
+omit [IsUltrametricDist P] in
 lemma subtowerCompletedField_le_completedField (L : FieldTower S₀ hj w₀ E) : L.KKj ≤ L.KK := by
   rw [L.KK_eq]
   exact le_sup_left
@@ -33,9 +34,10 @@ lemma coeffsNormLeOne_sub_C {σ : Type} {F : Type u} [NormedField F] (f : MvPowe
   · subst hI
     rw [coeff_zero_eq_constantCoeff_apply, map_sub, h0, constantCoeff_C, sub_self, norm_zero]
     exact zero_le_one
-  · rw [map_sub, coeff_C, if_neg hI, sub_zero]
+  · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
     exact h I
 
+omit [IsUltrametricDist P] in
 theorem taylorMap_eq_subst_taylorCoordSubCoord [Fact p.Prime] [CharP k p] (L : FieldTower S₀ hj w₀ E)
     (tay : L.KK →+* MvPowerSeries (Fin n ⊕ Fin 0) E.Q) (htc : ∀ x, constantCoeff (tay x) = x)
     (htle : ∀ x I, ‖coeff I (tay x)‖ ≤ ‖x‖)
@@ -73,6 +75,7 @@ theorem taylorMap_eq_subst_taylorCoordSubCoord [Fact p.Prime] [CharP k p] (L : F
   rw [← hψ, ← heq]
   rfl
 
+omit [IsUltrametricDist P] in
 theorem exists_taylorMap_baseField [Fact p.Prime] [CharP k p] (hExistsUniqueTaylorMap : UniversalPolydiscs.ExistsUniqueTaylorMap.{u} p) (L : FieldTower S₀ hj w₀ E)
     (tay : L.KK →+* MvPowerSeries (Fin n ⊕ Fin 0) E.Q) (htc : ∀ x, constantCoeff (tay x) = x) :
     ∃ tay' : L.K' →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E.Q, (∀ x, constantCoeff (tay' x) = x) ∧

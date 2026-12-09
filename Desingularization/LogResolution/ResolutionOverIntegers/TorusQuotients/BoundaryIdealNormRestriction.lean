@@ -12,6 +12,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} [Algebra k (WittVector p O)]
 
+omit [FaithfulSMul k K'] in
 theorem idealNorm_congr {W : PointSpace k K'} {J J' : IdealSheaf k K'} (h : ∀ R ∈ W, J R = J' R) (w : LocalSeminorm k K') :
     idealNorm W J w = idealNorm W J' w := by
   unfold idealNorm
@@ -23,6 +24,7 @@ theorem idealNorm_congr {W : PointSpace k K'} {J J' : IdealSheaf k K'} (h : ∀ 
   · rintro ⟨R, hR, hc, f, hf, rfl⟩
     exact ⟨R, hR, hc, f, by rw [h R hR]; exact hf, rfl⟩
 
+omit [FaithfulSMul k K'] in
 theorem idealNorm_boundaryIdeal_eq_of_restrictsTo (hIP : IdealNormPullToExtension k) (hOL : FramePointsLieOverBase k) {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X' : FrameOverBase F₀ l K')
     {w' : LocalSeminorm k K'} (hw' : w' ∈ X'.F.tube X'.F.X) {w : LocalSeminorm k K} (hres : w'.RestrictsTo w) :
     idealNorm X'.F.X X'.F.π w' = idealNorm F₀.X F₀.π w := by

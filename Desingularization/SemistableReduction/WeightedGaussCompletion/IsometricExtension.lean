@@ -11,6 +11,7 @@ variable {S : SimpleRootSetup K} {γ : S.compositum ≃+* S.compositum} (hγ : I
 namespace IsResiduallyTrivialIsometry
 include hγ
 
+omit [IsUltrametricDist K] in
 theorem coeffsMem_conjPoly (P : S.compositumClosure[X]) : CoeffsMem S.compositumClosure (hγ.conjPoly P) := fun i => by rw [coeff_conjPoly]; exact Subtype.prop _
 
 theorem exists_isometric_extension (hst : ∀ i, ‖(hγ.extension (S.liftedCofactor.coeff i) : K) - S.liftedCofactor.coeff i‖ < 1) :

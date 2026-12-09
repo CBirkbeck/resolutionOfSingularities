@@ -24,6 +24,7 @@ section
 variable {κ R : Type u} [Field κ] [CommRing R] [IsDomain R] [Algebra κ R] {p : ℕ} [hp : Fact p.Prime]
   [CharP R p]
 
+omit [IsDomain R] in
 lemma isPowCombination_pow_mul_mul_pow_cons {s : ℕ} (A : Subring R) (w : Fin s → R) (S d : R)
     (hsp : ∀ y ∈ A, IsPowCombination p w A (d ^ p * y)) (e : ℕ) {c : R} (hc : c ∈ A) (k : ℕ) :
     IsPowCombination p (Fin.cons S w : Fin (s + 1) → R) (⊤ : Subring R) (d ^ (p * (e + 1)) * c * S ^ k) := by
@@ -41,6 +42,7 @@ lemma isPowCombination_pow_mul_mul_pow_cons {s : ℕ} (A : Subring R) (w : Fin s
   rw [e3]
   exact isPowCombination_monomialProd_mul_pow _ _ (Subring.mem_top _)
 
+omit [IsDomain R] in
 lemma exists_pow_mul_eq_sum_monomial_mul_pow {s : ℕ} (T : Subalgebra κ R) (w : Fin s → R) (S a d : R) (ha : a ∈ T)
     (hsp : ∀ y ∈ T.toSubring, IsPowCombination p w T.toSubring (d ^ p * y)) (hgood : ∀ g, PowMulIsPolynomialIn T a S g) (y : R) :
     ∃ (e : ℕ) (c : (Fin (s + 1) → Fin p) → R),

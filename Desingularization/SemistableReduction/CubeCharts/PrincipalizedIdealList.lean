@@ -26,15 +26,18 @@ section
 variable (hC : Cubes.NormCalculus k) (A : LocalizedFrame k) {t W₁ J : Desingularization.LogRegularModels.IdealSheaf k A.K} {D : ℕ → Desingularization.LogRegularModels.IdealSheaf k A.K} (d : ℕ → ℕ)
 include hC
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_powMulIdeal (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (L n : ℕ) : A.IsStable (powMulIdeal t W₁ d L n) := by
   have h := (hC.see.st A).2.2
   have hp := (h t t ht ht).2.2 (d n)
   have hm := (h W₁ _ hW₁ hp).1
   exact (h _ _ hm hm).2.2 _
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_powDivIdeal (hD : ∀ n, A.IsStable (D n)) (L n : ℕ) : A.IsStable (powDivIdeal D L n) :=
   ((hC.see.st A).2.2 _ _ (hD n) (hD n)).2.2 _
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_crossSumIdeal (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hD : ∀ n, A.IsStable (D n)) (L n m : ℕ) :
     A.IsStable (crossSumIdeal t W₁ D d L n m) := by
   have h := (hC.see.st A).2.2
@@ -42,26 +45,30 @@ theorem isStable_crossSumIdeal (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hD
   have h2 := (h _ _ (isStable_powMulIdeal hC A d ht hW₁ L n) (isStable_powDivIdeal hC A hD L m)).1
   exact (h _ _ h1 h2).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_of_mem_principalizedIdealList (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hJ : A.IsStable J) (hD : ∀ n, A.IsStable (D n)) (ν : ℕ) :
     ∀ I ∈ principalizedIdealList t W₁ J D d ν, A.IsStable I := by
   intro I hI
   simp only [principalizedIdealList, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_map] at hI
   rcases hI with rfl | ⟨n, -, hn⟩ | ⟨n, -, m, -, rfl⟩
   · exact hJ
-  · simp only [List.mem_cons, List.not_mem_nil, or_false] at hn
+  · simp only [List.not_mem_nil, or_false] at hn
     rcases hn with rfl | rfl
     · exact isStable_powMulIdeal hC A d ht hW₁ _ _
     · exact isStable_powDivIdeal hC A hD _ _
   · exact isStable_crossSumIdeal hC A d ht hW₁ hD _ _ _
 
+omit [Desingularization.PerfectBaseField k] hC in
 theorem powMulIdeal_mem_principalizedIdealList (ν : ℕ) {n : ℕ} (hn : n ≤ ν) : powMulIdeal t W₁ d ν.factorial n ∈ principalizedIdealList t W₁ J D d ν := by
   simp only [principalizedIdealList, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_range]
   exact Or.inr (Or.inl ⟨n, by omega, by simp⟩)
 
+omit [Desingularization.PerfectBaseField k] hC in
 theorem powDivIdeal_mem_principalizedIdealList (ν : ℕ) {n : ℕ} (hn : n ≤ ν) : powDivIdeal D ν.factorial n ∈ principalizedIdealList t W₁ J D d ν := by
   simp only [principalizedIdealList, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_range]
   exact Or.inr (Or.inl ⟨n, by omega, by simp⟩)
 
+omit [Desingularization.PerfectBaseField k] hC in
 theorem crossSumIdeal_mem_principalizedIdealList (ν : ℕ) {n m : ℕ} (hn : n ≤ ν) (hm : m ≤ ν) :
     crossSumIdeal t W₁ D d ν.factorial n m ∈ principalizedIdealList t W₁ J D d ν := by
   simp only [principalizedIdealList, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_range, List.mem_map]

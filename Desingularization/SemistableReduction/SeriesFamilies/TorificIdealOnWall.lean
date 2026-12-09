@@ -31,6 +31,7 @@ lemma liesOver_normalizedBlowup {k K : Type u} [Field k] [Field K] [Algebra k K]
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 lemma exists_dominates_mu_mem_of_mem_wall (hB : SubalgebraSpectrumProperties k) (hCF : CubeProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ}
     {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K} (hc : IsOneVariableCube A B i μ N) {R' : Subalgebra k B.K}
     (hR' : R' ∈ wall A B i μ M a b Ξ) :
@@ -40,9 +41,11 @@ lemma exists_dominates_mu_mem_of_mem_wall (hB : SubalgebraSpectrumProperties k) 
   have hm := (hv ()).2 R0 hR0
   exact ⟨R0, hR0, hd, hl, hd.1 hm.1, hm.2.1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 lemma isEquivariant_normalizedBlowup (hChF : PresentationChainWordProperties k) {B : LocalizedFrame k} {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K} (hΞ : B.IsStable Ξ) : IsEquivariant B.c (Desingularization.LogRegularModels.normalizedBlowup B.space Ξ) :=
   (hChF.eqv_of_inv_blowup B.c B.F.var B.F.inv ⟨hΞ.1.1, hΞ.1.2.1, hΞ.2⟩).2
 
+omit [Desingularization.PerfectBaseField k] in
 lemma isAdmissible_of_isMember (hS : CoeffSpanProperties k) (hChF : PresentationChainWordProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N : ℕ}
     (hc : IsOneVariableCube A B i μ N) {R' R0 : Subalgebra k B.K} (hR0 : R0 ∈ B.space) (hd : Desingularization.LogRegularModels.Dominates R' R0)
     (hl : BirationalAlgebra.IsLocalSubalgebra R') {p : LocalPresentation k B.K} (hp : IsMember B.c R' p) : IsAdmissible i μ p.τ := by
@@ -53,6 +56,7 @@ lemma isAdmissible_of_isMember (hS : CoeffSpanProperties k) (hChF : Presentation
     obtain ⟨pA, -, hind⟩ := (hP R0 hR0).1 p hpm
     exact isAdmissible_of_inducesFixing i (fun _ : Unit => μ) () hind
 
+omit [Desingularization.PerfectBaseField k] in
 lemma preservesCoeffs_torificIdeal_of_mem_wall (hK : CoeffPreservationProperties k) (hS : CoeffSpanProperties k) (hB : SubalgebraSpectrumProperties k) (hCF : CubeProperties k) (hChF : PresentationChainWordProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K}
     (hc : IsOneVariableCube A B i μ N) (hΞ : B.IsStable Ξ) {R' : Subalgebra k B.K} (hR' : R' ∈ wall A B i μ M a b Ξ)
@@ -60,6 +64,7 @@ lemma preservesCoeffs_torificIdeal_of_mem_wall (hK : CoeffPreservationProperties
   obtain ⟨R0, hR0, hd, hl, -, -⟩ := exists_dominates_mu_mem_of_mem_wall hB hCF hc hR'
   exact preservesCoeffs_torificIdeal hK (isAdmissible_of_isMember hS hChF hc hR0 hd hl hp) (isEquivariant_normalizedBlowup hChF hΞ R' hR'.1 p hp) M
 
+omit [Desingularization.PerfectBaseField k] in
 lemma exists_generator_mapsToUnitMultiple (hK : CoeffPreservationProperties k) (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hNormalizedBlowupChartDescription : NormalizedBlowupChartDescription k) (hCoherentIdealProperties : CoherentIdealProperties k) (hIcl : IntegralClosureProperties k)
     (hStab : StableIdealSheafProperties k) (hTor : HasTorusPresentations k) (hChF : PresentationChainWordProperties k) {B : LocalizedFrame k} {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K} (hΞ : B.IsStable Ξ)
     {R' : Subalgebra k B.K} (hR' : R' ∈ Desingularization.LogRegularModels.normalizedBlowup B.space Ξ) {p : LocalPresentation k B.K} (hp : IsMember B.c R' p) :
@@ -90,6 +95,7 @@ lemma exists_generator_mapsToUnitMultiple (hK : CoeffPreservationProperties k) (
   · have h1 := hInvN.2.2 m hm R' hR' p hpm g hgmem
     rwa [hg] at h1
 
+omit [Desingularization.PerfectBaseField k] in
 lemma preservesCoeffs_mulIdeal_pull_torificIdeal (hK : CoeffPreservationProperties k) (hS : CoeffSpanProperties k) (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hNormalizedBlowupChartDescription : NormalizedBlowupChartDescription k) (hCoherentIdealProperties : CoherentIdealProperties k)
     (hIcl : IntegralClosureProperties k) (hStab : StableIdealSheafProperties k) (hTor : HasTorusPresentations k) (hCF : CubeProperties k) (hChF : PresentationChainWordProperties k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K}

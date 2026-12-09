@@ -38,14 +38,14 @@ theorem isChart_localizationAway (A : Subalgebra k K) (h : A) (h0 : (h : K) ≠ 
     exact ⟨a, hle ha, b, hle hb, hb0, rfl⟩
   · let _ : Algebra A (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A (h : K)) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
     have hL : IsLocalization.Away h (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A (h : K)) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.LocalizedDoubleChart.isLocalization_away h0 rfl
-    haveI : IsFractionRing A K := IsFractionRing.of_field A K (fun z => by
+    have : IsFractionRing A K := IsFractionRing.of_field A K (fun z => by
       obtain ⟨a, ha, b, hb, -, rfl⟩ := frac z
       exact ⟨⟨a, ha⟩, ⟨b, hb⟩, rfl⟩)
-    haveI : IsIntegrallyClosed A := (isIntegrallyClosed_iff K).2 (fun {x} hx => ⟨⟨x, hA.2.2 x hx⟩, rfl⟩)
+    have : IsIntegrallyClosed A := (isIntegrallyClosed_iff K).2 (fun {x} hx => ⟨⟨x, hA.2.2 x hx⟩, rfl⟩)
     have hM : Submonoid.powers h ≤ nonZeroDivisors A :=
       powers_le_nonZeroDivisors_of_noZeroDivisors (fun h' => h0 (by rw [h']; rfl))
     have hIC := isIntegrallyClosed_of_isLocalization (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A (h : K)) (Submonoid.powers h) hM
-    haveI : IsFractionRing (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A (h : K)) K := IsFractionRing.of_field _ K (fun z => by
+    have : IsFractionRing (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A (h : K)) K := IsFractionRing.of_field _ K (fun z => by
       obtain ⟨a, ha, b, hb, -, rfl⟩ := frac z
       exact ⟨⟨a, hle ha⟩, ⟨b, hle hb⟩, rfl⟩)
     obtain ⟨y, hy⟩ := (isIntegrallyClosed_iff K).1 hIC hx
@@ -86,8 +86,8 @@ theorem congrMod_of_formallyUnramified (A : Subalgebra k K) (T : A) (p : LocalPr
     (σ : E' →+* A ⧸ Ideal.span {T}) (hT : p.τ (T : K) = MvPowerSeries.C (T : K))
     (hP : ∀ x : P', ∃ a : A, Ideal.Quotient.mk _ a = σ (φ x) ∧ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.CoeffsCongrMod A T (p.τ a) a) :
     ∀ a : A, Ideal.Quotient.mk _ a ∈ σ.range → Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.CoeffsCongrMod A T (p.τ a) a := by
-  letI := φ.toAlgebra
-  haveI : Algebra.FormallyUnramified P' E' := hφ
+  let := φ.toAlgebra
+  have : Algebra.FormallyUnramified P' E' := hφ
   exact unramifiedRigidityModT k K A T p hp P' E' σ hT hP
 end
 

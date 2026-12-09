@@ -21,7 +21,7 @@ lemma pow_mul_two_le_pow_of_lt {i d : ℕ} (hi : i < d) : p ^ i * 2 ≤ p ^ d :=
     _ ≤ p ^ (d - i) := Nat.pow_le_pow_right (by omega) (by omega)
 
 theorem IsGaussNormPoint.isNearBoundedDegreeCombination_of_sub_combination (H : IsGaussNormPoint K' s) (hβ : IsDenseOrthonormalFamily K' K1 s β) {N c d t T Q C Gd m m₀ m' δ : ℕ}
-    (α : Fin N → ℕ → Fin c → M) (hα : ∀ l i b, ‖α l i b‖ ≤ 1)
+    (α : Fin N → ℕ → Fin c → M) (_ : ∀ l i b, ‖α l i b‖ ≤ 1)
     (hn h0 Δt : MvPolynomial (Fin e) K') (hhn : ‖aeval s hn‖ = 1) (hh0 : ‖aeval s h0‖ = 1)
     (hΔ : ‖aeval s Δt‖ = 1) (hδ : δ = hn.totalDegree + h0.totalDegree + Δt.totalDegree)
     (hm : 2 ≤ m) (hm₀ : Q + C + Gd ≤ m₀) (hm' : m' = m * δ + m₀)

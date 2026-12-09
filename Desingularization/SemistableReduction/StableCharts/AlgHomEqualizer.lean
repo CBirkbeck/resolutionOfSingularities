@@ -26,6 +26,7 @@ def equalizer {T : Subalgebra k Ω} (φ₁ φ₂ : T →ₐ[k] Ω) : Subalgebra 
     have : (⟨algebraMap k Ω c, T.algebraMap_mem c⟩ : T) = algebraMap k T c := rfl
     rw [this, AlgHom.commutes, AlgHom.commutes]⟩
 
+omit [IsUltrametricDist Ω] in
 theorem algHom_centerSubalgebra_ext (w : Valuation Ω ℝ≥0) (B : Subalgebra k Ω) (φ₁ φ₂ : localizationAtCenterSubalgebra w B →ₐ[k] Ω)
     (h : ∀ b (hb : b ∈ B), φ₁ ⟨b, le_centerSubalgebra w B hb⟩ = φ₂ ⟨b, le_centerSubalgebra w B hb⟩) : φ₁ = φ₂ := by
   ext ⟨f, hf⟩
@@ -41,6 +42,7 @@ theorem algHom_centerSubalgebra_ext (w : Valuation Ω ℝ≥0) (B : Subalgebra k
     Subtype.ext (div_eq_mul_inv x y)
   rw [e1, map_mul, map_mul, inv, inv, h x hx, h y hy]
 
+omit [IsUltrametricDist Ω] in
 theorem sup_adjoin_le_equalizer (B₀ : Subalgebra k Ω) {ι : Type} (z : ι → Ω) (T : Subalgebra k Ω)
     (hT : B₀ ⊔ Algebra.adjoin k (Set.range z) ≤ T) (φ₁ φ₂ : T →ₐ[k] Ω)
     (h₀ : ∀ f : T, (f : Ω) ∈ B₀ → φ₁ f = φ₂ f) (hz : ∀ i (f : T), (f : Ω) = z i → φ₁ f = φ₂ f) :

@@ -41,7 +41,7 @@ theorem isGaussTuple_mul_of_norm_eq_one {K L : IntermediateField k (Desingulariz
     refine Finset.sum_congr rfl fun d' _ => ?_
     rw [eval₂_monomial, Finsupp.prod_fintype _ _ (fun i => pow_zero _), Fin.prod_univ_one,
       Fin.prod_univ_one]
-    simp only [Matrix.cons_val_zero, map_mul, map_pow, RingHom.coe_coe, AlgHom.coe_toRingHom,
+    simp only [Matrix.cons_val_zero, map_mul, map_pow, RingHom.coe_coe, 
       IntermediateField.coe_val, IntermediateField.coe_inclusion]
     rw [mul_pow]; ring
   have h1 := (norm_eq_and_norm_coeff_le_of_isGaussTuple hu).2 p' d

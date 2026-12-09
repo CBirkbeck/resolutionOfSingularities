@@ -11,6 +11,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsHomogeneousSncChart (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hM : ModelProperties k) (hGaussBoundRules : GaussBoundRules k) (hCh : ChainProperties k) (hT : TorusPresentationProperties k)
     (hQ : CubeGradingCharacterization k) (hExistsHomogeneousLogCoord : ExistsHomogeneousLogCoord k) (hRS : RegularChartLogCoord k) : ExistsCellDecomposition.ExistsHomogeneousSncChart k := by
   intro A₀ Ac ι _ ic μ Ξ₁ ζ x hcube hst hG hCn hsnc

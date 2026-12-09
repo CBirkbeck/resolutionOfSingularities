@@ -59,10 +59,12 @@ theorem evalValues_scaledPoint {ℓ : HenselianPointAction k v F e} {i j : 𝒜.
 section
 variable [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F]
 
+omit [CompleteSpace F] [IsAlgClosed F] in
 theorem norm_sub_lt_one {a b : F} (ha : ‖a‖ < 1) (hb : ‖b‖ < 1) : ‖a - b‖ < 1 := by
   rw [sub_eq_add_neg]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ha (by rwa [norm_neg]))
 
+omit [Algebra k F] in
 theorem henselianFunctionRingOps_chartRing (j : 𝒜.ι) : Desingularization.HenselianFunctions.HenselianFunctionRingOps (MvPolynomial (Fin e) (𝒜.R j)) F (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) :=
   Desingularization.HenselianFunctions.henselian_function_axioms.2.1 _ F _
 
@@ -86,17 +88,19 @@ theorem isHenselianFunctionWithResidue_evalValues {ℓ : HenselianPointAction k 
     simp only [map_mul, e1, e2]
     exact (hR.2.1 _ _ _ _ hp (D.hz g g.2)).2.1
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem exists_isPointOverValuation_isGaussPoint (hL : HasGaussPointsOverValuation k v F) :
     ∃ P : K →ₐ[k] F, IsPointOverValuation v P ∧ ∃ s : Fin e → F, Desingularization.HenselianFunctions.IsGaussPoint (restrictPoint P v.integer) s := by
   obtain ⟨⟨P, hP⟩, h2⟩ := hL
   obtain ⟨s, hs⟩ := h2 P hP e
   exact ⟨P, hP, s, hs⟩
 
+omit [CompleteSpace F] [IsAlgClosed F] in
 theorem isAdmissible_scaledPoint (j : 𝒜.ι) (ν : 𝒜.R j) {P : K →ₐ[k] F} (hP : IsPointOverValuation v P) {σ : Fin e → F}
     (hσ : ∀ l, ‖σ l‖ ≤ 1) : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) (scaledPoint 𝒜 j ν P σ) := by
   refine isAdmissible_evalPoint_of_mem_centredPoints 𝒜 (restrictPoint_mem_centredPoints 𝒜 hP j) _ fun l => ?_
   rw [norm_mul]
-  exact mul_le_one₀ (norm_restrictPoint_le_one hP (𝒜.R j) (𝒜.R_le j) ν) (norm_nonneg _) (hσ l)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (norm_restrictPoint_le_one hP (𝒜.R j) (𝒜.R_le j) ν)).trans (hσ l)
 
 theorem evalValues_eq_zero_of_aevalGenerators_eq_zero (hL : HasGaussPointsOverValuation k v F) {ℓ : HenselianPointAction k v F e} {i j : 𝒜.ι} (D : ExtensionData 𝒜 ℓ i j)
     (p : MvPolynomial D.s k) (hp : aevalGenerators D.s p = 0) (π : MvPolynomial (Fin e) (𝒜.R j) →+* F)
@@ -119,6 +123,7 @@ theorem norm_apply_scaledPoint_sub_lt_one (j : 𝒜.ι) (ν : 𝒜.R j) {f : (Mv
   have h := ((henselianFunctionRingOps_chartRing (𝒜 := 𝒜) (e := e) (F := F) j).2.2.2.2.1 f _ hf _ (isAdmissible_scaledPoint j ν hP hσ)).1
   rwa [scaledPoint_C] at h
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem norm_apply_eq_valuation {P : K →ₐ[k] F} (hP : IsPointOverValuation v P) (x : K) : ‖P x‖ = v x := by
   have := congrArg (fun r : ℝ≥0 => (r : ℝ)) (hP x)
   simpa using this

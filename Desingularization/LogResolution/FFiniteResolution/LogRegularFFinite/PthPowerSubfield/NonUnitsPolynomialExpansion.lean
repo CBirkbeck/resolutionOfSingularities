@@ -164,7 +164,9 @@ theorem sum_map_mul_pow_mem_nonUnits (s : Finset ℕ) (a : ℕ → K) (ha : ∀ 
   rw [mul_comm]
   exact HomogeneousLogCoords.mul_mem_nonUnits hb hlocS (S.pow_mem hν.1 n) (map_mem_nonUnits i R₀ S ν hmap hU (ha n hn))
 
+omit hp in
 include hmap hν hW in
+omit [CharP K' p] in
 theorem prod_cons_pow_mem (γ : Fin (d + 1) → Fin p) :
     ∏ j, (Fin.cons ν (fun l => i (W l)) : Fin (d + 1) → K') j ^ (γ j : ℕ) ∈ S := by
   rw [prod_cons_pow]

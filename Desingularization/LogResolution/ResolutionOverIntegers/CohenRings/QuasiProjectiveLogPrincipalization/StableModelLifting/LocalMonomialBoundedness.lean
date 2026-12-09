@@ -20,15 +20,18 @@ namespace ExtensionFieldLocalization
 variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {m : ℕ} {t : Fin m → k} {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsLocalRing k] in
 theorem faithfulSMul_field (b : BaseGermData k p κ t K) : FaithfulSMul k (b.T.Kf 0) :=
   (faithfulSMul_iff_algebraMap_injective k _).2 (by
     rw [IsScalarTower.algebraMap_eq k K (b.T.Kf 0)]
     exact (algebraMap K (b.T.Kf 0)).injective.comp (FaithfulSMul.algebraMap_injective k K))
 
+omit [IsLocalRing k] [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_mem_isNormalVariety {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsLocalSubalgebra R := by
   obtain ⟨A, -, hA, -⟩ := exists_isNormalAffineChart_of_mem hW hR
   exact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mem_spec_iff.1 hA).1
 
+omit [IsLocalRing k] in
 theorem pullback_mapToExtensionField_eq_image (hI : IdealSheafProperties k) (F : EquivariantBoundaryVariety k K 0) (b : BaseGermData k p κ t K) (I : IdealSheaf k K) (hBI : IsBaseIn F b I) (J : IdealSheaf k K)
     (J0 : IdealSheaf k (b.T.Kf 0)) (hJ : ∀ R0 ∈ b.B.F.X, J0 (mapToExtensionField R0) = algebraMap K (b.T.Kf 0) '' pullback F.X J R0)
     {R R0 : Subalgebra k K} (hloc : IsLocalSubalgebra R) (hR0 : R0 ∈ b.B.F.X) (hd : Dominates R R0) :
@@ -49,7 +52,7 @@ variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ 
 theorem monomialBoundednessLocalOverBase_of_normalizationFinite (hNF : NormalizationFinite k) : MonomialBoundednessLocalOverBase k p κ red s t φ := by
   intro hB K _ _ _ F h hP hM hFX b I hBI c cB a u w ha hw hCA
   classical
-  haveI := hB.isNoetherianRing_of_frobeniusLiftBase
+  have := hB.isNoetherianRing_of_frobeniusLiftBase
   have := ExtensionFieldLocalization.faithfulSMul_field b
   have hb := b.T.base_bij
   obtain ⟨R, hRc, hcR, hRB, hcuR⟩ := hCA

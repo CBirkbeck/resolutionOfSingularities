@@ -9,11 +9,13 @@ universe u
 namespace SliceConditionOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem principalIdeal_pow {K : Type u} [Field K] [Algebra k K] (T : K) (M : ℕ) : (principalIdeal (T ^ M) : IdealSheaf k K) = powIdeal (principalIdeal T) M := by
   funext R
   unfold principalIdeal powIdeal spanIn
   rw [Submodule.span_eq, Submodule.span_pow, Set.singleton_pow]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_pullbackIdeal_mulIdeal_iff (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) {B B' : LocalizedFrame k} {i' : B.K →ₐ[k] B'.K}
     (hXd : ∀ R' ∈ B'.space, ∃ R ∈ B.space, Dominates R' (R.map i')) {s : IdealSheaf k B'.K} (hs : B'.F.IsAdmissibleIdeal B'.space s)
     {S : Subalgebra k B'.K} (hS : S ∈ normalizedBlowup B'.space s) (hloc : BirationalSubalgebras.IsLocalSubalgebra S) {I J : IdealSheaf k B.K}
@@ -32,9 +34,11 @@ theorem isPrincipalAt_pullbackIdeal_mulIdeal_iff (L : CommutativeAlgebraHypothes
 namespace InductionStepData
 variable {A : LocalizedFrame k} {t W : IdealSheaf k A.K} (D : InductionStepData A t W)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_pullbackIdeal (Fm : FamilyProperties k) {J : IdealSheaf k D.B.K} (h : D.B.IsStable J) : D.B'.IsStable (pullbackIdeal D.i' D.B.space J) :=
   (Fm.cubeProperties D.B D.B' D.i' Unit (fun _ => D.T) (fun _ => D.N') D.cube').2.2.2.1 J h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_roundedIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) : D.B'.IsStable D.roundedIdeal := by
   have hT : D.B'.IsStable (principalIdeal (D.T ^ D.M)) := by
     rw [principalIdeal_pow]

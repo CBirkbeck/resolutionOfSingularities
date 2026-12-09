@@ -11,7 +11,7 @@ def closedUnitBall (w : Desingularization.LogRegularModels.SeminormPoint k K') (
   mul_mem' {a b} ha hb := by
     show w.v (a * b) ≤ 1
     rw [map_mul w hw]
-    exact mul_le_one₀ ha (w.nonneg b) hb
+    exact (mul_le_of_le_one_left (w.nonneg b) ha).trans hb
   add_mem' {a b} ha hb := (map_add_le_max w hw a b).trans (max_le ha hb)
   algebraMap_mem' c := w.triv c
 

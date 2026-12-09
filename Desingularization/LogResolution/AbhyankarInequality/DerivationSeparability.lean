@@ -87,7 +87,7 @@ theorem exists_eq_pow_of_derivation_eq_zero (p : ℕ) [Fact p.Prime] [CharP k p]
     rw [map_zero]
     simp only [map_sub, map_mul]
     linear_combination (aeval (S : Ω) Q) * h2 - (aeval (S : Ω) (derivative Q)) * hPa
-  haveI : CharP C p := charP_of_injective_algebraMap (algebraMap k C).injective p
+  have : CharP C p := charP_of_injective_algebraMap (algebraMap k C).injective p
   obtain ⟨m, rfl⟩ : ∃ m, p = m + 2 := ⟨p - 2, by have := (Fact.out : p.Prime).two_le; omega⟩
   set R := P * Q ^ (m + 1)
   have hQ0 : Q ≠ 0 := fun h => hq (by rw [h, map_zero])
@@ -121,7 +121,7 @@ theorem isSeparable_sup_adjoin_of_derivation_ne_zero (p : ℕ) [Fact p.Prime] [C
     IsSeparable (C ⊔ k⟮(S : Ω)⟯ : IntermediateField k Ω) (T : Ω) := by
   set K : IntermediateField k Ω := C ⊔ k⟮(S : Ω)⟯
   have hKF : K ≤ F := sup_le hCF (adjoin_simple_le_iff.2 S.2)
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   by_contra hns
   set m := minpoly K (T : Ω)
@@ -161,7 +161,7 @@ theorem isSeparable_sup_adjoin_of_derivation_ne_zero (p : ℕ) [Fact p.Prime] [C
     intro j
     simp only [q, finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
   have hqdeg : q.degree < N := (degree_lt_iff_coeff_zero q N).2 fun j hj => by
-    rw [hqc, if_neg (by omega)]
+    rw [hqc, ite_eq_right (by omega)]
   have hq0 : q = 0 := by
     by_contra hne
     have := minpoly.degree_le_of_ne_zero K (T : Ω) hne hqa
@@ -171,7 +171,7 @@ theorem isSeparable_sup_adjoin_of_derivation_ne_zero (p : ℕ) [Fact p.Prime] [C
     intro j
     rcases lt_trichotomy j N with h | h | h
     · have := congrArg (fun f => Polynomial.coeff f j) hq0
-      simp only [hqc, if_pos h, coeff_zero] at this
+      simp only [hqc, ite_eq_left h, coeff_zero] at this
       rw [hr j, this]; simp
     · rw [h]; exact htop
     · rw [coeff_eq_zero_of_natDegree_lt (by omega), map_zero]

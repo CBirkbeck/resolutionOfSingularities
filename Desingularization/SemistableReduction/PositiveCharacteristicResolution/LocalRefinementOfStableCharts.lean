@@ -41,6 +41,6 @@ universe u
 
 theorem localRefinementUpToDim_of_existsStableChart (hExistsStableChartAdapted : Desingularization.SemistableReduction.CubeTranslations.ExistsStableChartAdaptedToAxesInAllAmbients.{u}) (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
     (n : ℕ) (hE : Desingularization.SemistableReduction.HasMonomialChartUniformizationOfTrdegLE k n) : Desingularization.SemistableReduction.Cubes.LocalRefinementUpToDim k n :=
-  Desingularization.SemistableReduction.LocalRefinement.localRefinementUpToDim_of_hasLocalDominatingModels k p n hE (Desingularization.SemistableReduction.SingularLocusIdeals.ProjectiveResolution.hasLocalDominatingModelsUpToDim k p n hE hExistsStableChartAdapted) (Desingularization.SemistableReduction.CubeTranslations.LocalInduction.allLocalCases k p n hE hExistsStableChartAdapted)
+  Desingularization.SemistableReduction.LocalRefinement.localRefinementUpToDim_of_hasLocalDominatingModels k p n (Desingularization.SemistableReduction.SingularLocusIdeals.ProjectiveResolution.hasLocalDominatingModelsUpToDim k p n hE hExistsStableChartAdapted) (Desingularization.SemistableReduction.CubeTranslations.LocalInduction.allLocalCases k p n hE hExistsStableChartAdapted)
 
 end Desingularization.SemistableReduction.LocalRefinement

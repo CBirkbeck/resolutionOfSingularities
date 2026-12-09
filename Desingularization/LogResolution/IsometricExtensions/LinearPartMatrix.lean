@@ -38,7 +38,7 @@ lemma constantCoeff_jacobian (τ : Fin j → Desingularization.NonarchimedeanAna
   ext a b
   simp [RingHom.mapMatrix_apply, constantCoeff_formalPartialDeriv]
 
-lemma norm_det_le (M : Matrix (Fin j) (Fin j) E) {C : ℝ} (hC : 0 ≤ C) (h : ∀ a b, ‖M a b‖ ≤ C) :
+lemma norm_det_le (M : Matrix (Fin j) (Fin j) E) {C : ℝ} (_ : 0 ≤ C) (h : ∀ a b, ‖M a b‖ ≤ C) :
     ‖M.det‖ ≤ (Nat.factorial j : ℝ) * C ^ j := by
   rw [Matrix.det_apply]
   refine (norm_sum_le _ _).trans ?_
@@ -79,18 +79,21 @@ lemma eq_zero_or_eq_single_of_degree_le_one {J : Fin j →₀ ℕ} (h : J.degree
   refine ⟨b, Finsupp.ext fun c => ?_⟩
   by_cases hc : c = b
   · subst hc; simp [hb1]
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hc)]
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hc)]
     exact (Finset.sum_eq_zero_iff.1 hrest) c (Finset.mem_erase.2 ⟨hc, Finset.mem_univ c⟩)
 
 variable {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E}
 
+omit [IsUltrametricDist E] in
 lemma coeff_subst_eq_tsum (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E)
     (J : Fin j →₀ ℕ) : coeff J (subst τ f) = ∑' I, coeff I f * coeff J (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I) := by
   rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst h0, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp]
 
+omit [IsUltrametricDist E] in
 lemma monomialSubst_single (m : Fin j) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ (Finsupp.single m 1) = τ m := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst; rw [Finsupp.prod_single_index (by simp), pow_one]
 
+omit [IsUltrametricDist E] in
 lemma constantCoeff_subst (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) :
     constantCoeff (subst τ f) = constantCoeff f := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_subst_eq_tsum h0, tsum_eq_single 0]
@@ -99,13 +102,14 @@ lemma constantCoeff_subst (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Desingular
     have : 0 < I.degree := Nat.pos_of_ne_zero (by rwa [Ne, Finsupp.degree_eq_zero_iff])
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 I 0 (by simpa using this), mul_zero]
 
+omit [IsUltrametricDist E] in
 lemma coeff_single_one_subst (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) (m : Fin j) :
     coeff (Finsupp.single m 1) (subst τ f) =
       ∑ b, coeff (Finsupp.single b 1) f * coeff (Finsupp.single m 1) (τ b) := by
   classical
   rw [coeff_subst_eq_tsum h0, tsum_eq_sum (s := insert 0 (Finset.univ.image fun b => Finsupp.single b 1))]
   · rw [Finset.sum_insert, Finset.sum_image]
-    · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, if_neg (by simp), mul_zero, zero_add]
+    · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, ite_eq_right (by simp), mul_zero, zero_add]
       exact Finset.sum_congr rfl fun b _ => by rw [monomialSubst_single]
     · intro a _ b _ hab; exact Finsupp.single_left_injective one_ne_zero hab
     · simp only [Finset.mem_image, Finset.mem_univ, true_and, not_exists]
@@ -120,16 +124,19 @@ lemma coeff_single_one_subst (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Desingu
       · exact hI.2 b hb.symm
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 I _ (by simpa using this), mul_zero]
 
+omit [IsUltrametricDist E] in
 lemma linearPartMatrix_subst (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) :
     linearPartMatrix (fun a => subst τ (f a)) = linearPartMatrix f * linearPartMatrix τ := by
   ext a m
   simp only [linearPartMatrix, Matrix.of_apply, Matrix.mul_apply]
   exact coeff_single_one_subst h0 (f a) m
 
+omit [IsUltrametricDist E] in
 lemma jacobianAtOrigin_subst (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) :
     jacobianAtOrigin (fun a => subst τ (f a)) = jacobianAtOrigin f * jacobianAtOrigin τ := by
   rw [jacobianAtOrigin_eq_det, jacobianAtOrigin_eq_det, jacobianAtOrigin_eq_det, linearPartMatrix_subst h0, Matrix.det_mul]
 
+omit [IsUltrametricDist E] in
 lemma coeff_subst_eq_of_coeff_eq_of_degree_le (h0 : ∀ m, constantCoeff (τ m) = 0) {f f' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} {J : Fin j →₀ ℕ}
     (h : ∀ I : Fin j →₀ ℕ, I.degree ≤ J.degree → coeff I f = coeff I f') :
     coeff J (subst τ f) = coeff J (subst τ f') := by

@@ -9,7 +9,7 @@ theorem exists_cols_det_ne_zero_of_linearIndependent_rows {K : Type u} [Field K]
   have hrow : Module.finrank K (Submodule.span K (Set.range Q.row)) = m := by
     rw [finrank_span_eq_card h, Fintype.card_fin]
   have hcol : Module.finrank K (Submodule.span K (Set.range Q.col)) = m := by
-    rw [Matrix.finrank_span_range_col, Matrix.rank_eq_finrank_span_row, hrow]
+    rw [Matrix.finrank_span_range_col, ← Matrix.finrank_span_range_row, hrow]
   obtain ⟨κ', a, ha, hsp, hli⟩ := exists_linearIndependent' K Q.col
   have : Finite κ' := Finite.of_injective a ha
   have : Fintype κ' := Fintype.ofFinite κ'
@@ -21,7 +21,7 @@ theorem exists_cols_det_ne_zero_of_linearIndependent_rows {K : Type u} [Field K]
     have : (Matrix.of fun l k => Q l ((a ∘ e) k)).col = (Q.col ∘ a) ∘ e := by
       ext k l; rfl
     rw [this]; exact hli.comp e e.injective
-  exact ((Matrix.isUnit_iff_isUnit_det _).mp (Matrix.linearIndependent_cols_iff_isUnit.mp hli')).ne_zero
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp (Matrix.linearIndependent_col_iff_isUnit.mp hli')).ne_zero
 
 theorem exists_cols_eventually_det_ne_zero_and_cramer {K : Type u} [Field K] {Γ : Type u} (U : Ultrafilter Γ) {m : ℕ} {ιB : Type*} [Fintype ιB]
     (q : Γ → Matrix (Fin m) (ιB) K) (pv : Γ → ιB → K) (A : Γ → Fin m → K)

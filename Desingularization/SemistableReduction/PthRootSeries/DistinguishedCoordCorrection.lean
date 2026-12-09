@@ -23,12 +23,12 @@ include H hst
 lemma exists_eq_add_distinguished_coord_pow_mul (l : ℕ) (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hx : x ∈ integralLevelSubring T i p (N₀ + l)) :
     ∃ c r : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, c ∈ integralLevelSubring T i p (N₀ + (l + 1)) ∧ r ∈ integralLevelSubring T i p (N₀ + l) ∧
       x = c + L.e L.m₀ ^ p ^ l * r := by
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := mvPowerSeries_charP p
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := mvPowerSeries_charP p
   obtain ⟨c, r, hc, hdc, hr, hx'⟩ := exists_eq_add_mul_of_deriv_eq_one (integralLevelSubring T i p (N₀ + l))
-    (normalizedIterDeriv T i p (N₀ + l) (L.κ ^ p ^ l)) (normalizedIterDeriv_mem_integralLevelSubring _ _ H.isTaylor H.uniq (norm_coeff_hasseDerivAlong_le_normalizingConstant_pow H i N₀ L hst l))
+    (normalizedIterDeriv T i p (N₀ + l) (L.κ ^ p ^ l)) (normalizedIterDeriv_mem_integralLevelSubring _ _ H.isTaylor H.uniq (norm_coeff_hasseDerivAlong_le_normalizingConstant_pow i N₀ L hst l))
     (fun x hx y hy => normalizedIterDeriv_mul _ _ H.isTaylor x y hx hy) (fun x _ => normalizedIterDeriv_iterate_p_eq_zero _ _ H.isTaylor H.uniq x) _
-    (distinguished_coord_pow_mem_integralLevelSubring H i N₀ L hst l) (normalizedIterDeriv_distinguished_coord_pow H i N₀ L hst l) x hx
-  exact ⟨c, r, mem_integralLevelSubring_succ_of_normalizedIterDeriv_eq_zero H i N₀ L hst l c hc hdc, hr, hx'⟩
+    (distinguished_coord_pow_mem_integralLevelSubring i N₀ L l) (normalizedIterDeriv_distinguished_coord_pow i N₀ L l) x hx
+  exact ⟨c, r, mem_integralLevelSubring_succ_of_normalizedIterDeriv_eq_zero H i N₀ L l c hc hdc, hr, hx'⟩
 
 theorem exists_add_distinguished_coord_mul_mem_forall_level (W : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hW : W ∈ integralLevelSubring T i p (N₀ + 1)) :
     ∃ t : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, t ∈ integralLevelSubring T i p N₀ ∧ ∀ l, W + L.e L.m₀ * t ∈ integralLevelSubring T i p (N₀ + l) := by
@@ -63,7 +63,7 @@ theorem exists_add_distinguished_coord_mul_mem_forall_level (W : Desingularizati
     | succ l ih => rw [hstep, ih]; simp only [TT, Finset.sum_range_succ]; ring
   have httmem : ∀ l, tt l ∈ integralLevelSubring T i p N₀ := fun l =>
     (integralLevelSubring T i p N₀).neg_mem ((integralLevelSubring T i p N₀).mul_mem ((integralLevelSubring T i p N₀).pow_mem hHmem _)
-      (mem_integralLevelSubring_base_of_mem_add H i N₀ L hst (l + 1) _ (hrF (l + 1) (w l) (hwmem l))))
+      (mem_integralLevelSubring_base_of_mem_add i N₀ (l + 1) _ (hrF (l + 1) (w l) (hwmem l))))
   have hTTmem : ∀ l, TT l ∈ integralLevelSubring T i p N₀ := fun l =>
     (integralLevelSubring T i p N₀).sum_mem (fun k _ => httmem k)
   have httord : ∀ l, ∀ I : Fin j →₀ ℕ, I.degree < l → coeff I (tt l) = 0 := by

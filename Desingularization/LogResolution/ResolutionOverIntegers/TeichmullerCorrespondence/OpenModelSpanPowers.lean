@@ -53,7 +53,7 @@ theorem exists_uniform_pow_mul_mem_spanIn {ι : Type*} [Finite ι] (s : ι → K
   refine ⟨N, fun i l g hg => ?_⟩
   have hle : c i l g ≤ N := hN (Set.mem_iUnion.2 ⟨i, Set.mem_iUnion.2 ⟨l, ⟨g, hg, rfl⟩⟩⟩)
   have hc : (s l / s i) ^ (c i l g) * g ∈ spanIn (A i) (S i) := by
-    simp only [c, dif_pos hg]
+    simp only [c, dite_eq_left hg]
     exact Classical.choose_spec (h i l g hg)
   exact pow_mul_mem_spanIn_of_le (hA i l) hle hc
 

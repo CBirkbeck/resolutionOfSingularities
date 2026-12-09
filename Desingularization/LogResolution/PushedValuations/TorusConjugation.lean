@@ -132,7 +132,7 @@ theorem movesTo_of_conjByAlgEquiv_movesTo (τ : AutomorphismFamily κg L b) (j :
   · change j₁ (j (b i)) = a' (σ i)
     rw [hjb, ha]
   · have := hQ' f
-    simp only [if_true] at this ⊢
+    simp only [ite_true] at this ⊢
     rw [this, conjByAlgEquiv_toAlgEquiv_apply]
     change j₁ (j (τ.g (j.symm f))) = j₁ (j (τ.g f))
     rw [Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.GaussTupleMonomialization.GaussTupleAppend.symm_apply_eq_self_of_apply_eq_self (hjL f f.2)]

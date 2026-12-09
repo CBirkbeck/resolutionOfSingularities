@@ -17,7 +17,7 @@ noncomputable def normOfMemOrZero (Vp : PerfectCompleteValuation p O) {R : Subal
 
 theorem normOfMemOrZero_of_mem (Vp : PerfectCompleteValuation p O) {R : Subalgebra κ K} (φ : R →+* O) {x : K} (h : x ∈ R) :
     normOfMemOrZero Vp φ x = Vp.v (φ ⟨x, h⟩) := by
-  unfold normOfMemOrZero; rw [dif_pos h]
+  unfold normOfMemOrZero; rw [dite_eq_left h]
 
 theorem normOfMemOrZero_le_one (Vp : PerfectCompleteValuation p O) {R : Subalgebra κ K} (φ : R →+* O) (x : K) : normOfMemOrZero Vp φ x ≤ 1 := by
   unfold normOfMemOrZero; split_ifs

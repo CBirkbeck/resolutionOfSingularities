@@ -12,9 +12,9 @@ theorem stableActionImpliesFamily_of_perfectBaseField {k : Type u} [Field k] [De
     (hRep : TriangularSubstActsOnEchelonBasis.{u}) (hUE : Desingularization.LogResolution.FiberSystems.IsometryExtends.{u}) : StableActionImpliesFamily k p := by
   intro K P _ _ _ _ _ _ v η j U hv hG
   obtain ⟨G⟩ := hG
-  haveI : CompleteSpace P := completeSpace_of_sphericallyComplete U.big.sph
+  have : CompleteSpace P := completeSpace_of_sphericallyComplete U.big.sph
   have hI : IsReductionKernelIdeal U.K' U.x U.I := ⟨fun a => (U.aff.1 a).2, U.I_eq⟩
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') p := charP_normResidueField U.big.triv U.K'
+  have : CharP (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') p := charP_normResidueField U.big.triv U.K'
   obtain ⟨hcl1, hopb, hP0, hint, ⟨r, gen, haff⟩, hext, hres⟩ := hGA K P v η j U hv G.toCurveSubring
   obtain ⟨E, hE, red, φ₁, hred, hφ₁, ⟨ub, hub, hub₁, hper⟩, hL⟩ := hUT K P v η j U hv
   have hCbI : ∀ Gb ∈ U.I, Gb ∈ G.Cb := fun Gb hGb => by

@@ -121,7 +121,7 @@ theorem HasSmallNormalizedCoeffs.inv {g : L} (hg : HasSmallNormalizedCoeffs A z 
 
 theorem HasSmallNormalizedCoeffs.one : HasSmallNormalizedCoeffs A z C 1 := by
   refine ⟨Desingularization.LogResolution.FormalFlows.RingAlphaBetaBallCriterion.HasNormalizedCoeffsInChart.one A z C, fun n hn => ?_⟩
-  rw [normalizedCoeff_one, if_neg (by omega), norm_zero]; exact one_pos
+  rw [normalizedCoeff_one, ite_eq_right (by omega), norm_zero]; exact one_pos
 
 theorem HasSmallNormalizedCoeffs.pow {g : L} (hg : HasSmallNormalizedCoeffs A z C g) (n : ℕ) : HasSmallNormalizedCoeffs A z C (g ^ n) := by
   induction n with
@@ -156,7 +156,7 @@ theorem hasSmallNormalizedCoeffs_of_isMonomial (hα : ScaledCoeffsMemCenterRing 
     rfl
   have hE1 : ‖e‖ = 1 := by
     have : ‖e‖₊ = 1 := hw
-    rw [← coe_nnnorm, this, NNReal.coe_one]
+    rw [← coe_nnNorm, this, NNReal.coe_one]
   have hE : HasSmallNormalizedCoeffs A z C eL := by
     refine ⟨hasNormalizedCoeffsInChart_of_isMonomial A C z hα eL (ValuationChart.isMonomial_of_valuation_eq_one C he hw), fun n hn => ?_⟩
     have hle : ‖z ^ n * A.coeff n eL‖ ≤ 1 := norm_le_one_of_mem_centerRing C (hα.1 eL he n)

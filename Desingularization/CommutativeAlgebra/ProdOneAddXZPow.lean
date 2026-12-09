@@ -8,18 +8,22 @@ universe u
 section
 variable {k : Type u} [Field k] {ι : Type} [Fintype ι] [DecidableEq ι]
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem isUnit_one_add_X (i : ι) : IsUnit (1 + X i : MvPowerSeries ι k) := by
   rw [MvPowerSeries.isUnit_iff_constantCoeff]; simp
 
 noncomputable def oneAddXUnit (i : ι) : (MvPowerSeries ι k)ˣ := (isUnit_one_add_X i).unit
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem coe_oneAddXUnit (i : ι) : ((oneAddXUnit i : (MvPowerSeries ι k)ˣ) : MvPowerSeries ι k) = 1 + X i := rfl
 
 noncomputable def prodOneAddXZPow (p : ι → ℤ) : (MvPowerSeries ι k)ˣ := ∏ i, oneAddXUnit i ^ p i
 
+omit [DecidableEq ι] in
 theorem prodOneAddXZPow_add (p q : ι → ℤ) : (prodOneAddXZPow (p + q) : (MvPowerSeries ι k)ˣ) = prodOneAddXZPow p * prodOneAddXZPow q := by
   simp only [prodOneAddXZPow, Pi.add_apply, zpow_add, Finset.prod_mul_distrib]
 
+omit [DecidableEq ι] in
 theorem coe_prodOneAddXZPow_natCast (q : ι → ℕ) : ((prodOneAddXZPow (fun i => (q i : ℤ)) : (MvPowerSeries ι k)ˣ) : MvPowerSeries ι k) =
     ((∏ i, (1 + MvPolynomial.X i) ^ q i : MvPolynomial ι k) : MvPowerSeries ι k) := by
   have hX : ∀ i, MvPolynomial.coeToMvPowerSeries.ringHom (MvPolynomial.X i : MvPolynomial ι k) = X i :=
@@ -69,7 +73,7 @@ theorem eq_zero_of_sum_smul_prodOneAddXZPow_eq_zero (F : Finset (ι → ℤ)) (c
       rw [MvPolynomial.monomial_eq, map_one, one_mul, Finsupp.prod_fintype]
       · simp
       · intro i; simp
-    rw [MvPolynomial.coeff_smul, hm, MvPolynomial.coeff_monomial, if_pos rfl, smul_eq_mul, mul_one] at h6
+    rw [AddMonoidAlgebra.coeff_smul_apply, hm, MvPolynomial.coeff_monomial, ite_eq_left rfl, smul_eq_mul, mul_one] at h6
     exact h6
   · intro p hp hne
     have hm : (∏ i, (MvPolynomial.X i : MvPolynomial ι k) ^ q p i) =
@@ -77,7 +81,7 @@ theorem eq_zero_of_sum_smul_prodOneAddXZPow_eq_zero (F : Finset (ι → ℤ)) (c
       rw [MvPolynomial.monomial_eq, map_one, one_mul, Finsupp.prod_fintype]
       · simp
       · intro i; simp
-    rw [MvPolynomial.coeff_smul, hm, MvPolynomial.coeff_monomial, if_neg, smul_zero]
+    rw [AddMonoidAlgebra.coeff_smul_apply, hm, MvPolynomial.coeff_monomial, ite_eq_right, smul_zero]
     intro heq
     apply hne
     have : q p = q p0 := by
@@ -92,7 +96,7 @@ theorem eq_zero_of_sum_smul_prodOneAddXZPow_eq_zero (F : Finset (ι → ℤ)) (c
     linarith
   · intro h; exact absurd hp0 h
 
-theorem exists_finsupp_sum_coeff_prodOneAddXZPow_eq_ite (F : Finset (ι → ℤ)) (p0 : ι → ℤ) (hp0 : p0 ∈ F) :
+theorem exists_finsupp_sum_coeff_prodOneAddXZPow_eq_ite (F : Finset (ι → ℤ)) (p0 : ι → ℤ) (_ : p0 ∈ F) :
     ∃ c : (ι →₀ ℕ) →₀ k, ∀ p ∈ F,
       (c.sum fun N a => a * coeff N ((prodOneAddXZPow p : (MvPowerSeries ι k)ˣ) : MvPowerSeries ι k)) =
         if p = p0 then 1 else 0 := by
@@ -107,7 +111,7 @@ theorem exists_finsupp_sum_coeff_prodOneAddXZPow_eq_ite (F : Finset (ι → ℤ)
       intro w
       rw [LinearMap.pi_apply_eq_sum_univ f w]
       refine Finset.sum_congr rfl fun p _ => ?_
-      simp only [cc, p.2, dif_pos, smul_eq_mul]
+      simp only [cc, p.2, dite_eq_left, smul_eq_mul]
     have hz : ∑ p ∈ F, cc p • ((prodOneAddXZPow p : (MvPowerSeries ι k)ˣ) : MvPowerSeries ι k) = 0 := by
       ext N
       have h1 : f (v N) = 0 := hker (Submodule.subset_span ⟨N, rfl⟩)

@@ -57,6 +57,7 @@ theorem evalTsum_taylorCompleted_eq_of_isTaylorExpansionOfDeck (Y : DescentLevel
   have : (fun m => b (Fin.castLE hj m)) = fun m => constantCoeff (δ₁ m) := funext hb
   rw [this, ← constantCoeff_comp, e1, constantCoeff_fiberCoeff, Y.tayj_c]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 theorem map_eq_evalTsum_seriesMap (Y : DescentLevel p η t j hj .top)
     (hT1 : ∀ (h : Y.S.M) (x : Y.KKj), (x : P) = η h → Y.tayj x = Y.S.Φ h)
     (hT2 : ∀ h : Y.S.M, η h ∈ Y.KKj) (g : P ≃+* P) (b : Fin n → P)

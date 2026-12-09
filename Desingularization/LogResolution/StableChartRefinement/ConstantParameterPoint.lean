@@ -63,7 +63,7 @@ theorem gaussVariable_ne_zero (Y : PushedValuationWithFamilies X) : Y.u ≠ 0 :=
 theorem norm_gaussVariable (Y : PushedValuationWithFamilies X) : ‖Y.u‖ = Y.ru := by
   have h := normValuation_gaussVariable Y
   rw [normValuation_eq_nnnorm] at h
-  rw [← coe_nnnorm, h]
+  rw [← coe_nnNorm, h]
 
 theorem inv_gaussRadius_le_radius (Y : PushedValuationWithFamilies X) : (Y.ru : ℝ)⁻¹ ≤ X.ρ := by
   have h := Y.ru_gt

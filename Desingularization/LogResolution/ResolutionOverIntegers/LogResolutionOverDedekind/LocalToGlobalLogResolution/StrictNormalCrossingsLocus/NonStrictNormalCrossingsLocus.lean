@@ -38,7 +38,7 @@ theorem nonRegularLocus_subset_preimageCloseds {X X' : Scheme.{u}} {π : X' ⟶ 
   intro y hy
   by_contra hyB
   have hyJ : π y ∉ J.support := fun h => hyB (hJ h)
-  haveI := isIso_stalkMap_off_center hπ y hyJ
+  have := isIso_stalkMap_off_center hπ y hyJ
   exact hyB (hsing ((mem_nonRegularLocus_iff_of_isIso π y).mp hy))
 
 theorem interior_preimageCloseds_eq_empty_of_isBlowupAlongIdealSheaf {X X' : Scheme.{u}} [IsReduced X] {π : X' ⟶ X} {J : X.IdealSheafData} (hπ : Desingularization.Blowup.IsBlowupAlongIdealSheaf π J)
@@ -51,7 +51,7 @@ theorem interior_preimageCloseds_eq_empty_of_isBlowupAlongIdealSheaf {X X' : Sch
 theorem mem_nonStrictNormalCrossingsLocus_of_not_mem_support {X X' X'' : Scheme.{u}} (hI : StrictNormalCrossingsReduction.StrictNormalCrossingsAtIffOfIsIsoStalkMap.{u}) [IsLocallyNoetherian X']
     [IsLocallyNoetherian X''] {π' : X'' ⟶ X'} {J' : X'.IdealSheafData} (hπ' : Desingularization.Blowup.IsBlowupAlongIdealSheaf π' J') (π : X' ⟶ X)
     (B : Closeds X) (w : X'') (hw : w ∈ nonStrictNormalCrossingsLocus (π' ≫ π) B) (hc : π' w ∉ J'.support) : π' w ∈ nonStrictNormalCrossingsLocus π B := by
-  haveI := isIso_stalkMap_off_center hπ' w hc
+  have := isIso_stalkMap_off_center hπ' w hc
   intro h
   apply hw
   rw [preimageCloseds_comp]

@@ -18,7 +18,7 @@ lemma exists_eq_single_of_degree_eq_one {σ : Type} (F : σ →₀ ℕ) (h : F.d
   ext m
   by_cases hm : m = b
   · subst hm; simp [hb1]
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hm)]
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hm)]
     by_contra hc
     have h2 : F b + F m ≤ F.degree := by
       rw [hdeg, ← Finset.sum_pair (f := fun m => F m) (Ne.symm hm)]
@@ -30,6 +30,7 @@ lemma exists_eq_single_of_degree_eq_one {σ : Type} (F : σ →₀ ℕ) (h : F.d
 
 variable {σ τ : Type} [Fintype σ] [DecidableEq σ] [DecidableEq τ] {R : Type u} [NormedField R]
 
+omit [Fintype σ] in
 lemma supp_mul_degree_prod_pow (d : ℕ) (γ : σ → MvPowerSeries τ R) (hγ : ∀ b, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast d (γ b)) (I : σ →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (d * I.degree) (I.prod fun s e => γ s ^ e) := by
   classical
@@ -64,7 +65,7 @@ theorem eq_zero_of_subst_eq_C_of_det_ne_zero [Finite τ] (F : σ → MvPowerSeri
           have hlin : ∀ a, ∑ b, coeff (Finsupp.single b 1) (F a) * coeff K (γ b) = 0 := by
             intro a
             have e := congrArg (coeff K) (hF a)
-            rw [coeff_C, if_neg hK0, coeff_subst hs] at e
+            rw [coeff_C, ite_eq_right hK0, coeff_subst hs] at e
             rw [← e]
             rw [finsum_eq_sum_of_support_subset (s := Finset.univ.image fun b => Finsupp.single b 1)]
             · rw [Finset.sum_image (fun b _ b' _ h => by

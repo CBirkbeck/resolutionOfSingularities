@@ -97,7 +97,7 @@ theorem thirdPointMap_evalPoint_fourthPointMap_apply_eq (hInv : Desingularizatio
       exact_mod_cast this
     · rw [norm_mul]
       have : ‖P (X.ν₄ : K)‖₊ ≤ 1 := (hP _).trans_le (centerSubring_le_integer X.C₄ X.ν₄.2)
-      exact mul_le_one₀ (by exact_mod_cast this) (norm_nonneg _) (hs₀.1 l)
+      exact (mul_le_of_le_one_left (norm_nonneg _) (by exact_mod_cast this)).trans (hs₀.1 l)
   have hzT : ∀ (ρ₀ : centerSubring X.C₄ →+* Ω) (σ : Fin X.e → Ω), Desingularization.HenselianFunctions.IsAdmissible I (Desingularization.HenselianFunctions.evalPoint ρ₀ fun i => ρ₀ X.ν₄ * σ i) →
       z (Desingularization.HenselianFunctions.evalPoint ρ₀ fun i => ρ₀ X.ν₄ * σ i) = fun i => X.T₄ (Desingularization.HenselianFunctions.evalPoint ρ₀ fun i => ρ₀ X.ν₄ * σ i) X.ν₃ * σ i := by
     intro ρ₀ σ hadm
@@ -120,7 +120,7 @@ theorem thirdPointMap_evalPoint_fourthPointMap_apply_eq (hInv : Desingularizatio
     rw [ez, e4, e3]
     rw [show π₀ (C b') = P (b' : K) from eval₂Hom_C _ _ _]
     show ((if false = true then X.Θ else X.Θi).act P' s₀) (b : K) = P (b' : K)
-    rw [if_neg Bool.false_ne_true, hP', hInv P hP s₀ hs₀.1, hbb]
+    rw [ite_eq_right Bool.false_ne_true, hP', hInv P hP s₀ hs₀.1, hbb]
   have key := eq_of_isPresentedFunction_of_eq_at_gaussPoint X.C₄ X.full hP hs₀ X.ν₄ hν4K ⟨_, hG⟩ ⟨_, hF⟩ h0
   let π' := Desingularization.HenselianFunctions.evalPoint π fun i => π X.ν₄ * s i
   have hadm : Desingularization.HenselianFunctions.IsAdmissible I π' := by

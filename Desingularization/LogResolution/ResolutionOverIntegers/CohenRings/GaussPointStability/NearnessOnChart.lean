@@ -173,7 +173,7 @@ theorem openMoveNearAtCenterOfSameGeomCenter (k : Type u) [CommRing k] [IsLocalR
       ((le_max_of_le_right (le_max_of_le_right (le_max_left _ _)) : V.v cΛ ≤ r0).trans hr0ϖ) c0)
     (fun f h hf => hcf2 ⟨f, h⟩ ϖ hPϖ hQϖ (by
       have h1 : g f ≤ s₀.sup g := Finset.le_sup (f := g) (Finset.mem_coe.mp hf)
-      have h2 : g f = V.v (cf ⟨f, h⟩) := by simp only [g]; rw [dif_pos h]
+      have h2 : g f = V.v (cf ⟨f, h⟩) := by simp only [g]; rw [dite_eq_left h]
       rw [h2] at h1
       exact (h1.trans (le_max_of_le_right (le_max_of_le_right (le_max_right _ _)) : s₀.sup g ≤ r0)).trans hr0ϖ))
   have hbound : ∀ (P' : UntiltPoint V k K' t) (hc' : IsCenter P' (localizationAt A q)),

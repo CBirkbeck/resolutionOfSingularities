@@ -32,7 +32,7 @@ theorem reduction_mul {σ : Type} [DecidableEq σ] {F G : MvPowerSeries σ Q} (h
   rw [residue_mul (hF _) (hG _)]
   rfl
 
-theorem reduction_C {σ : Type} {a : Q} (ha : ‖a‖ ≤ 1) : reduction (C a : MvPowerSeries σ Q) = C (residue a) := by
+theorem reduction_C {σ : Type} {a : Q} (_ : ‖a‖ ≤ 1) : reduction (C a : MvPowerSeries σ Q) = C (residue a) := by
   classical
   ext I
   change residue (coeff I (C a : MvPowerSeries σ Q)) = coeff I (C (residue a))
@@ -76,10 +76,10 @@ theorem algebraicIndependent_residue_of_orthonormal (F : Subfield Q) {s : ℕ} (
     intro c
     by_cases h : c = 0
     · subst h
-      simp only [L, if_pos rfl]
+      simp only [L, ite_eq_left rfl]
       exact ⟨F.zero_mem, by simp, by rw [residue_zero]; rfl⟩
     · have hs := Classical.choose_spec ((mem_residueSubfield_iff _ _).1 c.2)
-      simp only [L, if_neg h]
+      simp only [L, ite_eq_right h]
       exact ⟨(Classical.choose ((mem_residueSubfield_iff _ _).1 c.2)).2, hs.1, hs.2⟩
   have hL0 : L 0 = 0 := by simp [L]
   let G : MvPolynomial (Fin s) Q := ∑ e ∈ p.support, MvPolynomial.monomial e (L (p.coeff e))

@@ -38,9 +38,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     w'.R ≤ polynomialFractionRing w'' (XT.T j) (evalAtT w'' (XT.T j)) w'.R (XT.isRadiusTorsorFrame j).1 := by
   have hb : ChartAxioms Λ := chartAxioms_of_isNoetherianRing Λ
   obtain ⟨hIL, -, -, -, hFr, hIC, -⟩ := hb.pt (isChartPoint_of_mem_of_isNormalVariety (XT.FX j).var hw'')
-  haveI : IsLocalRing w''.R := hb.loc_iff.1 hIL
-  haveI := hFr
-  haveI := hIC
+  have : IsLocalRing w''.R := hb.loc_iff.1 hIL
+  have := hFr
+  have := hIC
   have hTr : IsUnitIn w'.R (XT.T j ^ S.radiusExponent) := by
     induction S.radiusExponent with
     | zero => simp only [pow_zero]; exact ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩

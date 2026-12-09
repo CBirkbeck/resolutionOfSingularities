@@ -15,12 +15,14 @@ def MonomialValuationLeNorm : Prop := ∀ (A : LocalizedFrame k), A.CodimLE 0 �
   ∀ μ ∈ MI R ∩ Desingularization.LogRegularModels.monomials A.uniformizerIdeal R, w.v μ ≤ A.idealNorm J w
 
 variable {k}
+omit [Desingularization.PerfectBaseField k] in
 theorem hasLogTaylorExpansion_mono {K : Type u} [Field K] [Algebra k K] {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K}
     {P Q : ∀ σ : Type, (K → MvPowerSeries σ K) → Prop} (h : HasLogTaylorExpansion π R P)
     (hPQ : ∀ σ τ, P σ τ → Q σ τ) : HasLogTaylorExpansion π R Q := by
   obtain ⟨c, τ, h0, hT, hP⟩ := h
   exact ⟨c, τ, h0, hT, hPQ _ _ hP⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem subset_of_isTaylorCoeffIdeal {K : Type u} [Field K] [Algebra k K] {π I MI : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K}
     (h : IsTaylorCoeffIdeal π I MI R) : I R ⊆ MI R := by
   obtain ⟨c, τ, h0, -, hM⟩ := h
@@ -30,6 +32,7 @@ theorem subset_of_isTaylorCoeffIdeal {K : Type u} [Field K] [Algebra k K] {π I 
   refine ⟨f, hf, 0, ?_⟩
   rw [coeff_zero_eq_constantCoeff_apply, h0]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_nonneg {K : Type u} [Field K] [Algebra k K] (W : Desingularization.LogRegularModels.Model k K) (J : Desingularization.LogRegularModels.IdealSheaf k K) (w : Desingularization.LogRegularModels.SeminormPoint k K) :
     0 ≤ Desingularization.LogRegularModels.idealNorm W J w := by
   unfold Desingularization.LogRegularModels.idealNorm
@@ -38,6 +41,7 @@ theorem idealNorm_nonneg {K : Type u} [Field K] [Algebra k K] (W : Desingulariza
   exact w.nonneg f
 
 variable (k)
+omit [Desingularization.PerfectBaseField k] in
 theorem detectsOfCodimZero_of_monomialValuationLeNorm (hB : MonomialValuationLeNorm k) (hGO : GoodLocusIsOpen k) (hPQ : PullbackIsQuasiCoherent k) (hMM : TaylorCoeffIdealMonomial k)
     (hMS : MonomialIdealBoundsTaylor k) : DetectsOfCodimZero k := by
   intro A hcod s J hs hJ w hw hGd
@@ -58,6 +62,7 @@ theorem detectsOfCodimZero_of_monomialValuationLeNorm (hB : MonomialValuationLeN
   rw [← hMono]
   exact subset_of_isTaylorCoeffIdeal hMOf hf
 
+omit [Desingularization.PerfectBaseField k] in
 theorem valuation_le_idealNorm_of_mem_integralClosure (hV : BirationalAlgebra.NormalVarietyProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hPt : BirationalAlgebra.SeminormPointProperties k) (hG : GaussNormProperties k)
     (A : LocalizedFrame k) {s J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal A.space J) {w : A.Point} {z : Subalgebra k A.K}
     (hz : z ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) (hw : w.HasCenter z) {μ : A.K} (hμ : μ ∈ Desingularization.LogRegularModels.integralClosureIdeal z (Desingularization.LogRegularModels.pullback A.space J z)) (hμz : μ ∈ z) :

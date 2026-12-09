@@ -90,7 +90,7 @@ theorem norm_familyParams_eq_one (Y : PushedValuationWithFamilies X) (i : Fin X.
 
 theorem norm_secondChartRingHom_secondScale_mul_div_le_one [CompleteSpace Ω] (Y : PushedValuationWithFamilies X) (i : Fin X.e) : ‖secondChartRingHom Y X.ν₂ * (Y.c i / Y.u)‖ ≤ 1 := by
   rw [norm_mul, norm_div, norm_secondChartRingHom_secondScale, norm_familyParams_eq_one]
-  have hu : ‖Y.u‖ = Y.ru := by rw [← coe_nnnorm, nnnorm_gaussVariable]
+  have hu : ‖Y.u‖ = Y.ru := by rw [← coe_nnNorm, nnnorm_gaussVariable]
   rw [hu]
   have h1 := X.ν_le.1
   have hr : (0 : ℝ) < Y.ru := by exact_mod_cast Y.ru_pos

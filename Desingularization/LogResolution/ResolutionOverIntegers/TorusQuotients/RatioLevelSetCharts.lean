@@ -7,6 +7,7 @@ universe u
 namespace AdmissibleIdealProducts
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_dominates_of_mem_normalizedBlowup {W : PointSpace k K} {J : IdealSheaf k K} {R' : Subalgebra k K} (h : R' ∈ normalizedBlowup W J) :
     ∃ R ∈ W, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.Dominates R' R := by
   obtain ⟨R, hR, -, -, -, -, -, -, hd⟩ := h

@@ -16,6 +16,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p n j : ℕ} {η : K →ₐ[k] P} {t : Fin n → K} {hj : j + 1 ≤ n}
 
+omit [IsUltrametricDist P] in
 lemma charP_normedField [CharP k p] : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
 
 lemma charP_coeffField [CharP k p] (Y : DescentLevel p η t (j + 1) hj .flat) : CharP Y.T.K' p :=
@@ -87,7 +88,7 @@ theorem existsFlow_of_baseMapHomogeneous {k : Type u} [Field k] [Desingularizati
   have hψu : ∀ i, ψ (u i) = PowerSeries.C (u i) + z i := fun i => flowMap_eq_C_add_of_eq_C_add_X z hz (u i) i (hT.gen i)
   have hψu' : ∀ i m, 0 < m → PowerSeries.coeff m (ψ (u i)) = PowerSeries.coeff m (z i) := by
     intro i m hm
-    rw [hψu, map_add, PowerSeries.coeff_C, if_neg hm.ne', zero_add]
+    rw [hψu, map_add, PowerSeries.coeff_C, ite_eq_right hm.ne', zero_add]
   have hψu1 : ∀ i m, 0 < m → ‖PowerSeries.coeff m (ψ (u i))‖ ≤ 1 := fun i m hm => by
     rw [hψu' i m hm]; exact hz1 i m
   have hTlam : T lam = C lam := hTS lam hlS
@@ -119,11 +120,11 @@ theorem existsFlow_of_baseMapHomogeneous {k : Type u} [Field k] [Desingularizati
       (fun c' x hx => flowMap_eq_C_of_eq_C z hz x (hTS x (by show (x : P) ∈ Y.T.P₀; rw [hx]; exact Y.T.P₀_k c')))
       (fun m hm x hx => by
         have hxt : x = HasseExpansion.baseCoordImage Y ⟨m, by omega⟩ := Subtype.ext (by rw [hx, HasseExpansion.coe_baseCoordImage]; rfl)
-        rw [hxt, hψbv, if_neg (fun h => by
+        rw [hxt, hψbv, ite_eq_right (fun h => by
           have := congrArg Fin.val h; simp [hi₀] at this; omega), add_zero])
     mv := fun x hx => by
       have hxt : x = HasseExpansion.baseCoordImage Y i₀ := Subtype.ext (by rw [hx, HasseExpansion.coe_baseCoordImage]; rfl)
-      rw [hxt, hψbv, if_pos rfl]
+      rw [hxt, hψbv, ite_eq_left rfl]
     iter := fun x l m => coeff_flowMap_coeff_flowMap T hT.const u hT.gen hdec (HasseExpansion.baseCoordImage Y) lam κ c hκ hκc hTlam i₀ D hD0
       hDE hED x l m
     max := by

@@ -9,6 +9,7 @@ universe u
 variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ}
   {ee mt : ℕ} {sb : Fin ee → k} {t : Fin mt → k} {ph : k →+* k}
 
+omit [IsLocalRing k] in
 theorem away_away_eq_away_mul {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {A : Subalgebra k K} {d s : K} (hd : d ∈ A) (hd0 : d ≠ 0) (hs0 : s ≠ 0)
     {N : ℕ} (hN : d ^ N * s ∈ A) : away (away A d) s = away A (d * (d ^ N * s)) := by
   have ha : d * (d ^ N * s) ∈ A := A.mul_mem hd hN

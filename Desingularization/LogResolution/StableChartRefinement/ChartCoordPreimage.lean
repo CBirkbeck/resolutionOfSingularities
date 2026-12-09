@@ -25,10 +25,10 @@ theorem inv_mem_centerRing_of_norm_eq_one {L : IntermediateField k Ω} (C : Valu
   obtain ⟨κ, B, -, hR⟩ := C.aff
   rw [← SetLike.mem_coe, hR] at hf ⊢
   obtain ⟨g, hg, h, hh, hh1, rfl⟩ := hf
-  have hhn : ‖h‖ = 1 := by rw [← coe_nnnorm, ← normValuation_eq_nnnorm, hh1]; rfl
+  have hhn : ‖h‖ = 1 := by rw [← coe_nnNorm, ← normValuation_eq_nnnorm, hh1]; rfl
   have hgn : ‖g‖ = 1 := by rw [norm_div, hhn, div_one] at h1; exact h1
   refine ⟨h, hh, g, hg, ?_, by rw [inv_div]⟩
-  rw [normValuation_eq_nnnorm]; exact NNReal.eq (by rw [coe_nnnorm]; exact hgn)
+  rw [normValuation_eq_nnnorm]; exact NNReal.eq (by rw [coe_nnNorm]; exact hgn)
 
 theorem norm_eq_one_of_norm_sub_lt_one {x y : Ω} (hx : ‖x‖ = 1) (h : ‖y - x‖ < 1) : ‖y‖ = 1 := by
   have h1 : ‖y - x‖ < ‖x‖ := by rw [hx]; exact h
@@ -106,7 +106,7 @@ theorem exists_preservesNormsOn_isMonomial {Z : GaussExtension Y} {H₀ : Finset
       Finset.prod_ne_zero_iff.2 (fun l _ => zpow_ne_zero _ (Z.R₁.valIndep.1 l))
     rw [mul_div_cancel_right₀ _ hne]
     have := h1 i; rw [normValuation_eq_nnnorm] at this
-    rw [← coe_nnnorm, this]; rfl
+    rw [← coe_nnNorm, this]; rfl
   · rw [prod_monomialCoords_zpow_eq_apply hr hX, ← map_mul, div_mul_cancel₀]
     exact Finset.prod_ne_zero_iff.2 (fun l _ => zpow_ne_zero _ (chartCoordPreimage_ne_zero Z l))
 

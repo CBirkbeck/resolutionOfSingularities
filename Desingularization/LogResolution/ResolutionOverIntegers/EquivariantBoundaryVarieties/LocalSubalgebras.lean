@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_iff_isUnit {R : Subalgebra k K} (x : R) : IsUnitIn R (x : K) ↔ IsUnit x := by
   constructor
   · rintro ⟨-, h0, hi⟩
@@ -18,6 +19,7 @@ theorem inv_mem_of_isUnit {S : Subring K} {a : S} (h : IsUnit a) : (a : K)⁻¹ 
   have e : ((u : S) : K) * ((u⁻¹ : Sˣ) : S) = 1 := by exact_mod_cast congrArg Subtype.val u.mul_inv
   rw [inv_eq_of_mul_eq_one_right e]; exact ((u⁻¹ : Sˣ) : S).2
 
+omit [FaithfulSMul k K] in
 theorem isLocalRing_of_isLocalSubalgebra {R : Subalgebra k K} (h : IsLocalSubalgebra R) : IsLocalRing R :=
   IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => by
     rcases h a a.2 with h | h
@@ -35,16 +37,19 @@ def mulMaximalIdeal (R : Subalgebra k K) [IsLocalRing R] (g : K) : Submodule R K
     exact ⟨c * r, Ideal.mul_mem_left _ c hr, by
       show (c : K) * (g * r) = g * ((c * r : R) : K); push_cast; ring⟩
 
+omit [FaithfulSMul k K] in
 theorem not_mem_mulMaximalIdeal {R : Subalgebra k K} [IsLocalRing R] {g : K} (h0 : g ≠ 0) : g ∉ mulMaximalIdeal R g := by
   rintro ⟨r, hr, e⟩
   have : r = 1 := Subtype.ext (mul_left_cancel₀ h0 (e.symm.trans (mul_one g).symm))
   rw [this] at hr
   exact (IsLocalRing.maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).2 hr)
 
+omit [FaithfulSMul k K] in
 theorem isUnit_of_not_mem_maximalIdeal {R : Subalgebra k K} [IsLocalRing R] {a : R} (ha : a ∉ IsLocalRing.maximalIdeal R) :
     IsUnit a := by
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not] at ha; exact ha
 
+omit [FaithfulSMul k K] in
 theorem exists_generator_mem_of_spanIn_eq_singleton {R : Subalgebra k K} {T : Set K} {g : K} (hR : IsLocalSubalgebra R) (h0 : g ≠ 0)
     (h : spanIn R T = spanIn R {g}) : ∃ t ∈ T, t ≠ 0 ∧ spanIn R T = spanIn R {t} := by
   have := isLocalRing_of_isLocalSubalgebra hR
@@ -68,6 +73,7 @@ theorem exists_generator_mem_of_spanIn_eq_singleton {R : Subalgebra k K} {T : Se
   apply hle
   rw [h']; exact mem_span_singleton_self g
 
+omit [FaithfulSMul k K] in
 theorem exists_eq_span_singleton_of_mul_eq_span_singleton {R : Subalgebra k K} {I J : Submodule R K} {g : K} (hR : IsLocalSubalgebra R) (h0 : g ≠ 0)
     (h : I * J = span R {g}) : ∃ a, a ≠ 0 ∧ I = span R {a} := by
   have := isLocalRing_of_isLocalSubalgebra hR

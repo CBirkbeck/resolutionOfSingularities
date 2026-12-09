@@ -35,7 +35,7 @@ theorem exists_mem_pointAndOpenMoves_correspondsToBallPoint (hac : MonicPolynomi
     (ε : Fin l → O) (ψ : MvPowerSeries (Fin l) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (hψ : IsOpenUnitBallPoint V ε ψ) :
     ∃ Q ∈ pointAndOpenMoves none X' P, CorrespondsToBallPoint (localizationAt D.A 𝔭) ((quotientDistinguishedEquiv hξ).symm.toRingHom.comp θL) Q ψ := by
-  haveI := (hC P.ξ P.dist).2.1
+  have := (hC P.ξ P.dist).2.1
   have hSO := ChartDistanceProperties.sharpSurjectiveOfAlgClosed V hac
   set δ := Finset.univ.sup fun i => V.v (ε i)
   have hδ : δ < 1 := sup_v_lt_one ε hψ.1
@@ -128,7 +128,7 @@ theorem exists_mem_pointAndOpenMoves_correspondsToBallPoint (hac : MonicPolynomi
     rw [hπS _ hPspec] at h1P
     have hex : ∃ s ∈ S, ∃ h : s ∈ P.R, P.η ⟨s, h⟩ ≠ 0 := by
       by_contra hall
-      push_neg at hall
+      push Not at hall
       obtain ⟨h1m, h10⟩ := exists_eval_eq_zero_of_mem_spanIn (le_refl P.R) (fun s hs => D.subalgebra_le_supportRing (hSA hs)) (fun s h hs => hall s hs h) h1P
       rw [show (⟨1, h1m⟩ : P.R) = 1 from rfl, map_one] at h10
       exact one_ne_zero h10

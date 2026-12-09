@@ -20,6 +20,7 @@ theorem norm_translatedPoint_eq_of_norm_sub_le (hS : Charts.ExistsUniquePointOfC
   simp only [sub_zero] at h
   exact h.trans (max_le (hle g) le_rfl)
 
+omit [IsAlgClosed Ω] in
 theorem exists_isometric_algHom_extending_localRing {Q : C.R →ₐ[k] Ω} (hQ : ∀ g : C.R, ‖Q g‖ = ‖(g : Ω)‖) :
     ∃ Q' : K →ₐ[k] Ω, (∀ f : C.R, Q' ⟨f, mem_of_mem_localRing C f.2⟩ = Q f) ∧ ∀ z : K, ‖Q' z‖ = ‖(z : Ω)‖ := by
   have hinj : Function.Injective Q := (injective_iff_map_eq_zero Q).2 fun g hg => by
@@ -71,7 +72,7 @@ theorem norm_translatedPoint_sub_lt_of_norm_sub_le (hS : Charts.ExistsUniquePoin
     fun i hi => by
       rw [hQ' ⟨C.coordinates i, coordinates_mem_localRing C i⟩]
       have h := translatedPoint_coordinates (hS := hS) (j := j) (hu.1.trans_lt hr) i
-      rw [h, translatedCoordinates, if_neg hi, add_zero]
+      rw [h, translatedCoordinates, ite_eq_right hi, add_zero]
   have hfK : (f : Ω) ∈ K := mem_of_mem_localRing C f.2
   have hfp : 0 < ‖(f : Ω)‖ := norm_pos_iff.2 hf
   obtain ⟨m, hm, a, ha⟩ := hV f hfK hf
@@ -125,8 +126,8 @@ theorem norm_translatedPoint_sub_lt_of_norm_sub_le (hS : Charts.ExistsUniquePoin
       rw [h3, norm_neg, norm_div, div_le_iff₀ hfp]; linarith
     have hlt1 : ‖(ζ - 1).eval u‖ < 1 := norm_eval_lt_one_of_weightedCoeff_lt_one hr0 (fun i => by
       rcases Nat.eq_zero_or_pos i with rfl | hi
-      · rw [weightedCoeff, pow_zero, mul_one, coeff_sub, Polynomial.coeff_one_zero]; linarith
-      · rw [weightedCoeff, coeff_sub, coeff_one, if_neg (by omega), sub_zero]
+      · rw [weightedCoeff, pow_zero, mul_one, coeff_sub, AddMonoidAlgebra.coeff_one_zero]; linarith
+      · rw [weightedCoeff, coeff_sub, coeff_one, ite_eq_right (by omega), sub_zero]
         exact lt_of_le_of_ne (hwt i) (hno i hi)) hu.1
     have hz1' : ‖z - 1‖ = 1 := by
       have h4 : z - 1 = (Q f - f) / f := by rw [hz]; field_simp

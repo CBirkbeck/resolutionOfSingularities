@@ -11,6 +11,7 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Alge
   {nA : ℕ} {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {e : ℕ} {Θ Θi : HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω e} {p : ℕ}
   [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω]
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem ProductChartAtlas.productChartRing_mono (S : ProductChartAtlas K a) {C C' : MonomialChart (normValuation Ω) K} (h : C.IsDominatedBy C') : productChartRing C a ≤ productChartRing C' a := by
   intro x hx
   have h1 := ((S.sameElements_chartRing_productChartRing C).mem ⟨x, mem_adjoinTuple_of_mem_productChartRing _ x hx⟩).2 hx
@@ -24,6 +25,7 @@ def SatisfiesFamilyConstraint (t : Fin n) (Q : productChartRing D.baseChart a �
   ∃ π5 ∈ S.𝒜.centredPoints Ω (D.j 5), ∃ h : S.𝒜.R (D.j 0) ≤ S.𝒜.R (D.j 5), π5.comp (Subring.inclusion h) = pointRingHom D.baseIdentification Q ∧
     ∀ l, s' l ^ (p ^ TH.D) + eval₂ (Desingularization.HenselianFunctions.evalPoint π5 (Fin.append s 0)) s' (D.Lo' (nearIndexFamilySwap n nA t) l) = 0
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem pointRingHom_eq_comp_of_isDominatedBy {C : MonomialChart (normValuation Ω) K} (hC : D.Ctop.IsDominatedBy C) (S' : Subalgebra k Ω) (hCS : productChartRing C a ≤ S')
     (h : productChartRing D.baseChart a ≤ S') (π : S' →ₐ[k] Ω) {l : ℕ} (hl : l ≤ 31) (h0l : S.𝒜.R (D.j 0) ≤ S.𝒜.R (D.j l)) :
     pointRingHom D.baseIdentification (π.comp (Subalgebra.inclusion h)) =
@@ -32,6 +34,7 @@ theorem pointRingHom_eq_comp_of_isDominatedBy {C : MonomialChart (normValuation 
   rw [algHom_comp_inclusion_eq_comp π (D.mem_productChartRing_of_isDominatedBy hC) hCS h,
     pointRingHom_comp_inclusion D.baseIdentification (S.sameElements_chartRing_productChartRing C) (D.mem_productChartRing_of_isDominatedBy hC) (S.𝒜.le_R _ _ (D.chartIndex_isDominatedBy_of_isDominatedBy hC (Nat.zero_le 31))), ringHom_comp_inclusion_comp_inclusion]
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem pointRingHom_comp_inclusion_apply {C : MonomialChart (normValuation Ω) K} (hC : D.Ctop.IsDominatedBy C) (S' : Subalgebra k Ω) (hCS : productChartRing C a ≤ S')
     (π : S' →ₐ[k] Ω) {l : ℕ} (hl : l ≤ 31) (f : S.𝒜.R (D.j l)) (hf : ((f : adjoinTuple K a) : Ω) ∈ S') :
     ((pointRingHom (S.sameElements_chartRing_productChartRing C) (π.comp (Subalgebra.inclusion hCS))).comp

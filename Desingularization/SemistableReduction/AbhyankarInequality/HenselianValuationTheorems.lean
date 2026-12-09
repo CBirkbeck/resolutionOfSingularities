@@ -38,8 +38,11 @@ theorem memHenselizationOfFinitelyGenerated (hw : IsTrivialOnBase k Ω w) : MemH
   memHenselizationOfFinitelyGenerated_of_isTrivialOnBase hw (henselizationIsImmediateIdempotent hw) (newtonHenselPolynomial p hw)
 theorem henselizationProperties (hw : IsTrivialOnBase k Ω w) : LocalMonomialization.HenselizationProperties k Ω w :=
   henselizationProperties_of_isTrivialOnBase hw (henselizationIsImmediateIdempotent hw) (newtonHenselPolynomial p hw) (henselizationIsConjugateIsometric p hw) (conjugateIsometricHenselianAndGoesUp hw)
+omit [Desingularization.PerfectBaseField k] in
 theorem frobeniusApproxOfStableDiscs (hw : IsTrivialOnBase k Ω w) : LocalMonomialization.FrobeniusApproxOfStableDiscs k Ω w p := frobeniusApproxOfStableDiscs_of_isTrivialOnBase hw
+omit [Desingularization.PerfectBaseField k] in
 theorem infDistLeRootOfPPowApprox (hw : IsTrivialOnBase k Ω w) : InfDistLeRootOfPPowApprox k Ω w p := infDistLeRootOfPPowApprox_of_isTrivialOnBase hw
+omit [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] in
 theorem pPowApproxFarFromPPowers (hw : IsTrivialOnBase k Ω w) : PPowApproxFarFromPPowers k Ω w p := pPowApproxFarFromPPowers_of_isTrivialOnBase hw
 theorem pthRootInfDistLe (hw : IsTrivialOnBase k Ω w) : LocalMonomialization.PthRootInfDistLe k Ω w p := pthRootInfDistLe_of_henselizationIsConjugateIsometric hw (henselizationIsImmediateIdempotent hw) (henselizationIsConjugateIsometric p hw)
 

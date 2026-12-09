@@ -12,14 +12,17 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem le_normalization {K : Type u} [Field K] [Algebra k K] (A : Subalgebra k K) : A ≤ GlobalPresentations.normalization A :=
   fun a ha => Algebra.subset_adjoin (isIntegral_algebraMap (R := A) (A := K) (x := ⟨a, ha⟩))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPoint_of_mem (hL : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W)
     {R : Subalgebra k K} (hR : R ∈ W) : IsPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := hL.var.pt hW hR
   exact ⟨A, hA, hRA⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem map_mem_of_isCenterOnModel_of_isPrincipalAt (hL : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k)
     {A₀ Ac A₁ : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K}
     (hcc : IsCube A₀ Ac ic μ (fun _ => 1)) {i₁ : A₀.K →ₐ[k] A₁.K} {υ : Type} [Fintype υ] {w : υ → A₁.K}

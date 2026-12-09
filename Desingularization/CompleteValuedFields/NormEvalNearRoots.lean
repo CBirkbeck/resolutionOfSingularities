@@ -61,6 +61,7 @@ lemma norm_prod_sub_lt_of_near (y m : Ω) (s : Multiset Ω) (h : ∀ z ∈ s, �
 
 variable [IsAlgClosed Ω]
 
+omit [IsUltrametricDist Ω] in
 lemma eval_eq_leadingCoeff_mul_prod_roots (q : Polynomial Ω) (x : Ω) :
     q.eval x = q.leadingCoeff * (q.roots.map (fun z => x - z)).prod := by
   have hq := C_leadingCoeff_mul_prod_multiset_X_sub_C (p := q) IsAlgClosed.card_roots_eq_natDegree

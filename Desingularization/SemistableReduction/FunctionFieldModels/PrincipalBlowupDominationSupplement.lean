@@ -19,7 +19,7 @@ theorem eq_of_mem_spec_of_le_of_dominates {T R' Q : Subalgebra k K} (hR' : R' �
     (hQ : Desingularization.SemistableReduction.BirationalAlgebra.IsLocalSubalgebra Q) : R' = Q :=
   eq_of_mem_spec_of_dominates hQ (Desingularization.SemistableReduction.BirationalAlgebra.Localizations.mem_spec_of_le_of_le hR' hTQ hd.1) hd
 
-theorem subset_spanIn_singleton_of_dominates {Q R' : Subalgebra k K} (hQ : Desingularization.SemistableReduction.BirationalAlgebra.IsLocalSubalgebra Q) (hd : _root_.Desingularization.LogRegularModels.Dominates R' Q) {J : Set K}
+theorem subset_spanIn_singleton_of_dominates {Q R' : Subalgebra k K} (_ : Desingularization.SemistableReduction.BirationalAlgebra.IsLocalSubalgebra Q) (hd : _root_.Desingularization.LogRegularModels.Dominates R' Q) {J : Set K}
     {t j : K} (ht : t ∈ J) (hj : j ∈ J) (hj0 : j ≠ 0) (hJQ : J ⊆ _root_.Desingularization.LogRegularModels.spanIn Q {t})
     (hJR : J ⊆ _root_.Desingularization.LogRegularModels.spanIn R' {j}) : J ⊆ _root_.Desingularization.LogRegularModels.spanIn Q {j} := by
   obtain ⟨w, hw, ejw⟩ := _root_.Desingularization.SemistableReduction.SchemeModels.ModelsOfBirational.NonUnits.mem_spanIn_singleton.1 (hJQ hj)

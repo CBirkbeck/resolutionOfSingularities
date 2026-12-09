@@ -88,15 +88,15 @@ lemma isIterativeAt_one : IsIterativeAt ψ 1 := by
   intro l m
   rw [map_one, PowerSeries.coeff_one, PowerSeries.coeff_one]
   rcases Nat.eq_zero_or_pos m with rfl | hm
-  · simp only [if_true, map_one, PowerSeries.coeff_one, add_zero, Nat.choose_self, Nat.cast_one, one_mul]
-  · rw [if_neg hm.ne', if_neg (by omega), map_zero, mul_zero, map_zero]
+  · simp only [ite_true, map_one, PowerSeries.coeff_one, add_zero, Nat.choose_self, Nat.cast_one, one_mul]
+  · rw [ite_eq_right hm.ne', ite_eq_right (by omega), map_zero, mul_zero, map_zero]
 
 lemma isIterativeAt_of_eq_C {a : R} (ha : ψ a = PowerSeries.C a) : IsIterativeAt ψ a := by
   intro l m
   rcases Nat.eq_zero_or_pos m with rfl | hm
-  · rw [ha, PowerSeries.coeff_C, if_pos rfl, ha, add_zero, Nat.choose_self, Nat.cast_one, one_mul]
-  · rw [ha, PowerSeries.coeff_C, if_neg hm.ne', map_zero, map_zero, PowerSeries.coeff_C,
-      if_neg (by omega), mul_zero]
+  · rw [ha, PowerSeries.coeff_C, ite_eq_left rfl, ha, add_zero, Nat.choose_self, Nat.cast_one, one_mul]
+  · rw [ha, PowerSeries.coeff_C, ite_eq_right hm.ne', map_zero, map_zero, PowerSeries.coeff_C,
+      ite_eq_right (by omega), mul_zero]
 
 def iterativeSubring (ψ : R →+* PowerSeries R) : Subring R where
   carrier := {y | IsIterativeAt ψ y}
@@ -139,6 +139,7 @@ lemma isClosed_eqOn (KK : Subfield P) (hK : IsClosed (KK : Set P)) {ι : Type*}
   have hpos : 0 < ‖f i ⟨y, hyK⟩ - g i ⟨y, hyK⟩‖ := norm_pos_iff.2 (sub_ne_zero.2 hne)
   exact lt_irrefl _ (key _ hpos)
 
+omit [IsUltrametricDist P] in
 lemma isClosed_memOn (KK : Subfield P) (hK : IsClosed (KK : Set P)) {ι : Type*} (C : Set P)
     (hC : IsClosed C) (f : ι → KK → P) (hf : ∀ i a b, ‖f i a - f i b‖ ≤ ‖(a : P) - b‖) :
     IsClosed {y : P | ∃ h : y ∈ KK, ∀ i, f i ⟨y, h⟩ ∈ C} := by
@@ -181,7 +182,7 @@ lemma lastVariablePartHom_subst_inl (g : α → β) (hg : Function.Injective g) 
       MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
     split_ifs <;> simp
   · intro d hd
-    rw [if_neg, smul_zero]
+    rw [ite_eq_right, smul_zero]
     intro he
     apply hd
     ext s

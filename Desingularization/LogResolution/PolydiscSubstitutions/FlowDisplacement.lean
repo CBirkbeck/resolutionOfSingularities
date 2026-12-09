@@ -49,8 +49,8 @@ lemma flowHom_eq_C_add_C_mul_X (m : Fin (j + 1)) :
     W.ψ (tt m) = PowerSeries.C (tt m) + PowerSeries.C (flowDisplacement (W := W) m) * PowerSeries.X := by
   unfold flowDisplacement
   by_cases h : m = Fin.last j
-  · subst h; rw [if_pos rfl]; exact W.mv _ (htt _)
-  · rw [if_neg h, map_zero, zero_mul, add_zero]
+  · subst h; rw [ite_eq_left rfl]; exact W.mv _ (htt _)
+  · rw [ite_eq_right h, map_zero, zero_mul, add_zero]
     refine W.apply_eq_C_of_base _ _ ?_ (htt m)
     exact IntermediateField.subset_adjoin k _ ⟨Fin.castLE hj m, Fin.val_lt_last h, rfl⟩
 
@@ -90,6 +90,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   {Y : DescentLevel p η t (j + 1) hj .flat} {W : LineFlow Y} (Z : FlowStartData W) [CharP Z.E.Q p] [Fact p.Prime]
   (hT : ExistsUniqueTaylorMap.{u} p)
 
+omit [CharP Z.E.Q p] [Fact (Nat.Prime p)] in
 theorem subst_flowSeriesSumZero_normalFormSeries (m : Fin (j + 1)) :
     subst (flowSeriesSumZero Z) (subst (fun l => (X (Sum.inl l) : MvPowerSeries (Fin (j + 1) ⊕ Fin 1) Z.E.Q))
       (map (Z.E.i : P →+* Z.E.Q) (Y.β' m))) =
@@ -117,7 +118,7 @@ theorem subst_flowSeriesSumZero_normalFormSeries (m : Fin (j + 1)) :
     funext fun l => by rw [subst_X hG]; rfl
   rw [e3]
   by_cases h : m = Fin.last j
-  · rw [if_pos h, map_mul, map_C, map_X, subst_mul hG, subst_C, subst_X hG]
+  · rw [ite_eq_left h, map_mul, map_C, map_X, subst_mul hG, subst_C, subst_X hG]
     simp [flowDisplacement, h, substNoneNegInr]
     ring
   · simp [flowDisplacement, h]

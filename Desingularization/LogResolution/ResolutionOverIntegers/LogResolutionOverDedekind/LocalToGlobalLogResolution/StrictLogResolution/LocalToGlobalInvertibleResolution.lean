@@ -22,7 +22,7 @@ end StalkIsoOfRestrictIso
 
 theorem hasLogResolutionInvertibleOfLocal_of_existsBlowup (hK : ExistsBlowupRemovingPointInvertibleOff.{u}) (hS : VanishingIdealIsInvertibleAtStrictNormalCrossings.{u}) : HasLogResolutionInvertibleOnStrictNormalCrossingsOfLocal.{u} := by
   intro X _ hQE hRed B hsing hint hLoc
-  haveI := hRed
+  have := hRed
   obtain ⟨X₀, π₀, hπ₀⟩ := Desingularization.Blowup.exists_isBlowupAlongIdealSheaf X (Scheme.IdealSheafData.vanishingIdeal B)
   have hsuppB : ((Scheme.IdealSheafData.vanishingIdeal B).support : Set X) = B := by simp
   have hGopen : IsOpen {x : X | AdmissibleModification.IsStrictNormalCrossingsDivisorAt (Scheme.IdealSheafData.vanishingIdeal B) x} :=
@@ -51,11 +51,11 @@ theorem hasLogResolutionInvertibleOfLocal_of_existsBlowup (hK : ExistsBlowupRemo
       fun y hy => hS X B y ((hmemPhi y).mp hy)⟩
     rintro _ ⟨y, hy, rfl⟩
     by_contra hyPhi
-    haveI : IsNoetherian X₀ := CohenRingPBasis.HironakaCharZero.SpecIdealSheaf.isNoetherian_of_isBlowupAlongIdealSheaf hπ₀
+    have : IsNoetherian X₀ := CohenRingPBasis.HironakaCharZero.SpecIdealSheaf.isNoetherian_of_isBlowupAlongIdealSheaf hπ₀
     let V : X.Opens := ⟨{x : X | AdmissibleModification.IsStrictNormalCrossingsDivisorAt (Scheme.IdealSheafData.vanishingIdeal B) x}, hGopen⟩
-    haveI : IsIso (π₀ ∣_ V) := ElkikReduction.isIso_restrict_of_isInvertibleAt X X₀ π₀ _ hπ₀ V (fun z hz => hS X B z hz)
+    have : IsIso (π₀ ∣_ V) := ElkikReduction.isIso_restrict_of_isInvertibleAt X X₀ π₀ _ hπ₀ V (fun z hz => hS X B z hz)
     have hyV : y ∈ π₀ ⁻¹ᵁ V := (hmemPhi _).mp hyPhi
-    haveI := StalkIsoOfRestrictIso.isIso_stalkMap_of_isIso_restrict π₀ V y hyV
+    have := StalkIsoOfRestrictIso.isIso_stalkMap_of_isIso_restrict π₀ V y hyV
     exact hy ((StrictNormalCrossingsReduction.strictNormalCrossingsAtIffOfIsIsoStalkMap X₀ X π₀ B y inferInstance).mpr ((hmemPhi _).mp hyPhi))
   obtain ⟨Z, hPZ, hmin⟩ :=
     WellFounded.has_min (wellFounded_lt (α := Closeds X)) {Z | P Z} ⟨_, hP0⟩
@@ -66,13 +66,13 @@ theorem hasLogResolutionInvertibleOfLocal_of_existsBlowup (hK : ExistsBlowupRemo
     obtain ⟨K, X'', π'', hKs, hb, hE'', hsub, hx, hInv''⟩ :=
       hK X B hsing hint J X' π hJ hπ hE Phi Z Z.isClosed (hZPhi.trans hPhiB) hZPhi hZ hInv x hxZ hmax
         (hLoc x (hPhiB (hZPhi hxZ)))
-    haveI : IsProper π'' := Desingularization.Blowup.isProper_of_isBlowupAlongIdealSheaf hb
-    haveI : LocallyOfFiniteType π'' := Desingularization.Blowup.locallyOfFiniteType_of_isBlowupAlongIdealSheaf hb
+    have : IsProper π'' := Desingularization.Blowup.isProper_of_isBlowupAlongIdealSheaf hb
+    have : LocallyOfFiniteType π'' := Desingularization.Blowup.locallyOfFiniteType_of_isBlowupAlongIdealSheaf hb
     have hTcl : IsClosed (nonStrictNormalCrossingsLocus π'' B) :=
       (StrictNormalCrossingsReduction.isOpenStrictNormalCrossingsLocusOfQuasiExcellent X X'' π'' hQE (preimageCloseds π'' B)).isClosed_compl
     have hcl : IsClosed (π''.base '' nonStrictNormalCrossingsLocus π'' B) := π''.isClosedMap _ hTcl
     refine hmin ⟨_, hcl⟩ ⟨hsub.trans hZPhi, K, X'', π'', hKs, hb, hE'', subset_rfl, hInv''⟩ ?_
-    exact SetLike.lt_iff_le_and_exists.mpr ⟨fun t ht => hsub ht, x, hxZ, hx⟩
+    exact IsConcreteLE.lt_iff_le_and_exists.mpr ⟨fun t ht => hsub ht, x, hxZ, hx⟩
   · have hZe : (Z : Set X) = ∅ := Set.not_nonempty_iff_eq_empty.mp hne
     have hsnc : ∀ y : X', AdmissibleModification.IsStrictNormalCrossingsDivisorAt (Scheme.IdealSheafData.vanishingIdeal (preimageCloseds π B)) y := by
       intro y

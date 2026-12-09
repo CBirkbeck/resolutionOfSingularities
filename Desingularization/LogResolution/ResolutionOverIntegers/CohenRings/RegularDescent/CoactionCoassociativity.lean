@@ -23,10 +23,12 @@ def comultiplication (M : ℕ) : QuotientPowGroupAlgebra C G M →+* IteratedGro
       ((algebraMap (QuotientPowGroupAlgebra C G M) (IteratedGroupAlgebra C G M) : QuotientPowGroupAlgebra C G M →+* IteratedGroupAlgebra C G M).toMonoidHom.comp (AddMonoidAlgebra.of (QuotientPow C M) G)))
     (fun _ _ => Commute.all _ _)
 
+omit [DecidableEq G] hp in
 theorem comultiplication_single (M : ℕ) (l : G) (b : QuotientPow C M) :
     comultiplication C G M (single l b) = single l (single l b) := by
   simp [comultiplication, AddMonoidAlgebra.coe_algebraMap, single_mul_single]
 
+omit hp in
 theorem coeff_comultiplication (M : ℕ) (f : QuotientPowGroupAlgebra C G M) (l : G) : (comultiplication C G M f).coeff l = single l (f.coeff l) := by
   induction f using AddMonoidAlgebra.induction_linear with
   | zero => simp
@@ -40,16 +42,20 @@ theorem coeff_comultiplication (M : ℕ) (f : QuotientPowGroupAlgebra C G M) (l 
 variable (C G) in
 def definingIdealIterated (M : ℕ) : Ideal (IteratedGroupAlgebra C G M) := (definingIdeal C M).map (algebraMap (QuotientPow C M) (IteratedGroupAlgebra C G M))
 
+omit [DecidableEq G] hp in
 theorem algebraMap_iteratedGroupAlgebra_comp (M : ℕ) : (algebraMap (QuotientPowGroupAlgebra C G M) (IteratedGroupAlgebra C G M)).comp (algebraMap (QuotientPow C M) (QuotientPowGroupAlgebra C G M)) =
     algebraMap (QuotientPow C M) (IteratedGroupAlgebra C G M) := by
   ext b; simp [AddMonoidAlgebra.coe_algebraMap]
 
+omit [DecidableEq G] hp in
 theorem map_definingIdealGroupAlgebra_eq_definingIdealIterated (M : ℕ) : (definingIdealGroupAlgebra C G M).map (algebraMap (QuotientPowGroupAlgebra C G M) (IteratedGroupAlgebra C G M)) = definingIdealIterated C G M := by
   rw [definingIdealGroupAlgebra, Ideal.map_map, algebraMap_iteratedGroupAlgebra_comp]; rfl
 
+omit [DecidableEq G] hp in
 theorem algebraMap_mem_definingIdealIterated (M : ℕ) {x : QuotientPowGroupAlgebra C G M} (hx : x ∈ definingIdealGroupAlgebra C G M) : algebraMap (QuotientPowGroupAlgebra C G M) (IteratedGroupAlgebra C G M) x ∈ definingIdealIterated C G M := by
   rw [← map_definingIdealGroupAlgebra_eq_definingIdealIterated]; exact Ideal.mem_map_of_mem _ hx
 
+omit [DecidableEq G] hp in
 theorem single_mem_definingIdealIterated (M : ℕ) (l : G) {x : QuotientPowGroupAlgebra C G M} (hx : x ∈ definingIdealGroupAlgebra C G M) : (single l x : IteratedGroupAlgebra C G M) ∈ definingIdealIterated C G M := by
   have : (single l x : IteratedGroupAlgebra C G M) = algebraMap (QuotientPowGroupAlgebra C G M) (IteratedGroupAlgebra C G M) x * single l 1 := by
     rw [AddMonoidAlgebra.coe_algebraMap, Function.comp_apply, single_mul_single, zero_add, mul_one]; rfl
@@ -71,6 +77,7 @@ theorem mapRingHom_quotientCoaction_mem_definingIdealIterated (M : ℕ) {x : Quo
     exact Ideal.map_mono (map_definingIdeal_quotientCoaction_le H M)
   exact h1 (Ideal.mem_map_of_mem _ hx)
 
+omit [DecidableEq G] hp in
 theorem comultiplication_mem_definingIdealIterated (M : ℕ) {x : QuotientPowGroupAlgebra C G M} (hx : x ∈ definingIdealGroupAlgebra C G M) : comultiplication C G M x ∈ definingIdealIterated C G M := by
   have h1 : (definingIdealGroupAlgebra C G M).map (comultiplication C G M) ≤ definingIdealIterated C G M := by
     rw [definingIdealGroupAlgebra, Ideal.map_map]
@@ -126,8 +133,9 @@ theorem isCoassociative_quotientCoaction (M : ℕ) : IsCoassociative (quotientCo
   rw [quotientCoaction_mk, this, coeff_single, Finsupp.single_apply]
   by_cases h : l = k
   · subst h; simp
-  · rw [if_neg h, if_neg (Ne.symm h)]
+  · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
 
+@[instance_reducible]
 def gradedRingQuotientPow (M : ℕ) : GradedRing (fun l => weightPiece (quotientCoaction H M) l) := gradedRingOfCoaction (isCounital_quotientCoaction H M) (isCoassociative_quotientCoaction H M)
 
 end

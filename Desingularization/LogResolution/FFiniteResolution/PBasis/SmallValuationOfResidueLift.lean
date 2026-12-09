@@ -91,6 +91,7 @@ end
 section
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem exists_pos_forall_lt_mem_pow_of_isPBasis {R : Type u} [CommRing R] {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → R) (ht : IsPBasis p t)
     (M : Ideal R) (v : R → ℝ≥0) (c : ℝ≥0) (hc : 0 < c)
     (hth : ∀ (a : (ι → Fin p) → R) (I : ι → Fin p), c * v (a I) ^ p ≤ v (∑ J, pMonomial p t J * a J ^ p))

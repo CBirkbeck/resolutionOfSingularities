@@ -8,11 +8,13 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self (hV : BirationalSubalgebras.VarietyProperties k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) :
     IsOpenIn W W := ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_frame_space_eq_normalizedBlowup (hE : ExistsLocalization k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (A : LocalizedFrame k) (J : IdealSheaf k A.K) (hJ : A.IsStable J) :
-    ∃ (F' : TorusVarietyWithBoundary k A.K A.j) (c' : PresentationChain F' F'.X) (pp : BoundaryIdealPrincipal F'), F'.X = normalizedBlowup A.space J ∧
+    ∃ (F' : TorusVarietyWithBoundary k A.K A.j) (c' : PresentationChain F' F'.X) (_ : BoundaryIdealPrincipal F'), F'.X = normalizedBlowup A.space J ∧
       BallAppending.IsLocalization A.F F' A.c c' J := by
   have hv := hN.var A.F.var hJ.1.1
   obtain ⟨F', c', hX, hL, pp⟩ := hE A J (normalizedBlowup A.space J) hJ (isOpenIn_self hV hv.1) ⟨⊤, hV.top hv.1⟩
@@ -41,6 +43,7 @@ theorem descend_of_isIsoOffLocus (hK : LocalizationPreservesProperties k) (hM : 
     have h := hResolved ξ r hsr ((hstr ξ r).2 ⟨hξX, hξ⟩) R hR hle
     exact (isSimpleNormalCrossingsAt_congr (hk.2.2.2.2.1 I' R hR hI'.1.1)).1 h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isSimpleNormalCrossingsAt_of_isBoundaryComponentIdeals (A : LocalizedFrame k) {N : ℕ} {φ : IdealSheaf k A.K} {E : Fin N → IdealSheaf k A.K} (hP : IsBoundaryComponentIdeals A φ E) :
     ∀ R ∈ A.space, (1 : A.K) ∈ φ R → GlobalPresentations.IsSimpleNormalCrossingsAt A.F.π R := by
   intro R hR h1

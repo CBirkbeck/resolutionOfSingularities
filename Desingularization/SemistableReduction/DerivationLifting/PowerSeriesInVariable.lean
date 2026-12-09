@@ -94,8 +94,8 @@ lemma coeff_single_one_powerSeriesInVariable (z b : Fin N) (g : PowerSeries R) :
     PowerSeries.subst (X z : MvPowerSeries (Fin N) R) g from rfl, this]
   by_cases hb : b = z
   · subst hb; simp
-  · rw [if_neg hb, if_neg]
-    rw [Finsupp.single_apply, if_neg hb, Finsupp.single_zero]
+  · rw [ite_eq_right hb, ite_eq_right]
+    rw [Finsupp.single_apply, ite_eq_right hb, Finsupp.single_zero]
     exact Finsupp.single_ne_zero.2 one_ne_zero
 
 end
@@ -105,11 +105,13 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 noncomputable def lineThroughOrigin {σ : Type} : Option σ → PowerSeries P := fun o => Option.elim o PowerSeries.X fun _ => 0
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_lineThroughOrigin {σ : Type} (o : Option σ) : constantCoeff (lineThroughOrigin (P := P) o) = 0 := by
   cases o
   · exact PowerSeries.constantCoeff_X
   · simp [lineThroughOrigin]
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_lineThroughOrigin {σ : Type} (o : Option σ) : CoeffsNormLeOne (lineThroughOrigin (P := P) o) := by
   cases o
   · exact coeffsNormLeOne_X ()

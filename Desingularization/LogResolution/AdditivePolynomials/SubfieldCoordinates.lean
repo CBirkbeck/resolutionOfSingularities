@@ -60,6 +60,7 @@ lemma apply_coeffCoords_of_isInducedByDeck (hK : Y.Kj = U.K') {δ : U.AA ≃+* U
   · rw [coe_ofBoundedBaseSeries, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X]
   · exact Y.uj_eq i _ (by rw [coe_ofBoundedBaseSeries, ← X_castLE_eq_baseToAll_X])
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma coeffCoords_eq_boundedEval_X (i : Fin j) : (Y.uj i : P) = Y.ξ (ofBoundedBaseSeries Y (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X (σ := Fin j) (E := Y.P₀) i)) :=
   Y.uj_eq i _ (by rw [coe_ofBoundedBaseSeries, ← X_castLE_eq_baseToAll_X])
 

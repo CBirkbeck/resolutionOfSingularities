@@ -10,6 +10,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 section
 variable {σ : Type} [Finite σ] {τ : SeriesAlgHom k K σ} {z ξ : Subalgebra k K} {π : Desingularization.LogRegularModels.IdealSheaf k K}
 
+omit [Finite σ] in
 theorem DescentHypotheses.exists_residueBasis_card_le_and_maximalIdeal_span [Desingularization.PerfectBaseField k] (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (H : DescentHypotheses τ z ξ π) (c : Desingularization.LogRegularModels.LogCoordinates ξ (π ξ)) (E : Set K)
     (hEz : E ⊆ Desingularization.LogRegularModels.nonUnits z) (hEs : ∀ f ∈ E, MapsToUnitMultiple z τ f) (hEξ : ∀ a ∈ c.Q, a ≠ 0 → laurentMonomial c.e a ∈ Desingularization.LogRegularModels.spanIn ξ E) :
     ∃ (d' : ℕ) (W' : Fin d' → K), Desingularization.LogRegularModels.IsResidueTranscendenceBasis z W' ∧ IsResidueSeparating z W' ∧ d' ≤ c.c + c.d ∧

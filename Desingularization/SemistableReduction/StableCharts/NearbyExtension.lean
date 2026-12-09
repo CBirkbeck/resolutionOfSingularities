@@ -22,7 +22,7 @@ def ExtendsNearby : Prop := ∀ (Z : LaterGaussExtension Y) (g : Ω ≃ₐ[k] Ω
 theorem familyPreservesUnitBalls_of_extendsNearby (hQP : ExistsSecondChartPoint (X := X) (Y := Y)) (hEN : ExtendsNearby (X := X) (Y := Y)) : FamilyPreservesUnitBalls (X := X) (Y := Y) := by
   intro Z D J R₀ A₀ hH t ht g hG Q Q' hQ hb
   obtain ⟨hLev, -, -, -, -, hE1, -, hb1, -, -, hB, hCo, hAΩ, hAk, hGa, -, -, hJ, -⟩ := id hH
-  haveI := hCo; haveI := hAΩ; haveI := hAk
+  have := hCo; have := hAΩ; have := hAk
   rcases hb with rfl | ⟨π, π', hπ, ho, ho', hs⟩
   · exact ⟨Or.inl rfl, Or.inl rfl⟩
   obtain ⟨g₁, hg₁⟩ := hJ t ht

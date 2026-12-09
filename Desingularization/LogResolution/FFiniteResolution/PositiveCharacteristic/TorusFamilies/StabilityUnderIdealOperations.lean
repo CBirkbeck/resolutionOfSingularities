@@ -16,7 +16,7 @@ theorem mulIdeal_eq_span_mul_span (I J : IdealSheaf k K) (R : Subalgebra k K) :
   unfold spanIn
   congr 2
   ext x
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨a, ha, b, hb, rfl⟩
     exact ⟨a, ha, b, hb, rfl⟩

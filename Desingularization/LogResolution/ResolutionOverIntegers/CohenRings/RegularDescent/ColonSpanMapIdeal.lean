@@ -15,7 +15,7 @@ theorem exists_homogeneous_mem_not_mem {J : Ideal A} (hJ : J.IsHomogeneous 𝒜)
     (hsP : s ∉ P) : ∃ (d : M) (h : A), h ∈ 𝒜 d ∧ h ∈ J ∧ h ∉ P := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   apply hsP
   rw [← DirectSum.sum_support_decompose 𝒜 s]
   exact P.sum_mem fun l _ => hcon l _ (decompose 𝒜 s l).2 (hJ l hs)

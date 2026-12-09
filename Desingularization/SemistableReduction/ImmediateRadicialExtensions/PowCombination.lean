@@ -36,6 +36,7 @@ lemma isPowCombination_basisMonomial (I : Fin b → Fin p) : IsPowCombination p 
     · exact Subfield.zero_mem _
   · simp
 
+omit [CharP L p] in
 lemma basisMonomial_zero : basisMonomial y (0 : Fin b → Fin p) = 1 := by simp [basisMonomial]
 
 lemma isPowCombination_of_mem_frobeniusImage {t : L} (ht : t ∈ frobeniusImage p (⊤ : Subfield L)) : IsPowCombination p y t := by
@@ -51,6 +52,7 @@ lemma isPowCombination_sum {ι : Type*} (s : Finset ι) (f : ι → L) (hf : ∀
     rw [Finset.sum_insert ha]
     exact (hf a (Finset.mem_insert_self _ _)).add (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
+omit [CharP L p] in
 lemma exists_basisMonomial_mul_eq_pow_mul (I J : Fin b → Fin p) : ∃ (K : Fin b → Fin p) (f : L), basisMonomial y I * basisMonomial y J = f ^ p * basisMonomial y K := by
   refine ⟨fun i => ⟨((I i : ℕ) + J i) % p, Nat.mod_lt _ hp.out.pos⟩,
     ∏ i, y i ^ (((I i : ℕ) + J i) / p), ?_⟩
@@ -117,7 +119,7 @@ lemma coeff_eq_zero_of_sum_mul_pow_eq_zero {E : Subfield L} {g : L} (hg : g ∉ 
     simp only [Q, map_sum, map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X]
     exact h0
   have hirr : Irreducible (Polynomial.X ^ p - Polynomial.C (⟨g ^ p, hgp⟩ : E)) := by
-    refine X_pow_sub_C_irreducible_of_prime hp.out fun e he => hg ?_
+    refine irreducible_X_pow_sub_C_of_prime hp.out fun e he => hg ?_
     have h1 : ((e : L) - g) ^ p = 0 := by
       rw [sub_pow_char, sub_eq_zero]
       exact congrArg Subtype.val he
@@ -138,9 +140,9 @@ lemma coeff_eq_zero_of_sum_mul_pow_eq_zero {E : Subfield L} {g : L} (hg : g ∉ 
   intro j
   have := congrArg (fun q : Polynomial E => q.coeff j) hQ0
   simp only [Q, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at this
-  rw [Finset.sum_eq_single j (fun j' _ hj' => if_neg (fun h => hj' (Fin.ext h).symm))
+  rw [Finset.sum_eq_single j (fun j' _ hj' => ite_eq_right (fun h => hj' (Fin.ext h).symm))
     (by simp)] at this
-  simp only [if_true] at this
+  simp only [ite_true] at this
   exact congrArg Subtype.val this
 
 lemma isOrthogonal_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ] {w : Valuation L ℝ≥0} {S : Subfield L}
@@ -151,6 +153,7 @@ lemma isOrthogonal_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ] {w : Val
   rw [← Equiv.sum_comp e] at this
   simpa using this
 
+omit [CharP L p] hp in
 lemma basisMonomial_snoc (g : L) (J : Fin (b + 1) → Fin p) :
     basisMonomial (Fin.snoc y g : Fin (b + 1) → L) J = g ^ (J (Fin.last b) : ℕ) * basisMonomial y (Fin.init J) := by
   simp only [basisMonomial, Fin.prod_univ_castSucc, Fin.snoc_castSucc, Fin.snoc_last, Fin.init]

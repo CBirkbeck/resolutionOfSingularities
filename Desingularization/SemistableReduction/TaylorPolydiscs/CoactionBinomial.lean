@@ -48,7 +48,7 @@ theorem coeff_coaction_coeff_eq_choose_mul [Infinite κ] (hgen : Algebra.adjoin 
     rintro _ ⟨i, rfl⟩
     ext m l
     rw [h1, h2, coeff_coaction_apply_basis hgb, map_sum, finsetSum_coeff, coeff_coaction_apply_basis hgb, Finset.mul_sum]
-    simp only [map_smul, Polynomial.coeff_smul, coeff_coaction_apply_basis hgb, Finset.smul_sum, smul_smul]
+    simp only [map_smul, AddMonoidAlgebra.coeff_smul_apply, coeff_coaction_apply_basis hgb, Finset.smul_sum, smul_smul]
     rw [Finset.sum_comm]
     simp only [← Finset.sum_smul]
     refine Finset.sum_congr rfl fun r _ => ?_

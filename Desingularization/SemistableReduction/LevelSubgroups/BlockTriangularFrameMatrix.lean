@@ -16,7 +16,7 @@ lemma frameMatrix_blockTriangular : (frameMatrix U).BlockTriangular OrderDual.to
   exact Subtype.ext (U.tri a l h)
 
 lemma isUnit_det_frameMatrix : IsUnit (frameMatrix U).det := by
-  rw [Matrix.det_of_lowerTriangular _ (frameMatrix_blockTriangular U), isUnit_iff_ne_zero]
+  rw [Matrix.det_of_isLowerTriangular _ (frameMatrix_blockTriangular U), isUnit_iff_ne_zero]
   refine Finset.prod_ne_zero_iff.2 fun a _ h => (U.diag a).2 ?_
   exact congrArg Subtype.val h
 

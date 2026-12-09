@@ -89,6 +89,7 @@ theorem exists_subst_map_eq {σ : Type} [Fintype σ] [DecidableEq σ] (Ψ : L �
 
 variable [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 theorem coeffsNormLeOne_of_approx {σ σ' : Type} [Fintype σ] (Ψ : L →ₐ[k] MvPowerSeries σ P) (η : L →ₐ[k] P)
     (Q : Type u) [NormedField Q] [IsUltrametricDist Q] [Algebra k Q] (i : P →ₐ[k] Q)
     (hi : Desingularization.SemistableReduction.UniversalPolydiscs.IsIsometric i) (ρ : σ → MvPowerSeries σ' Q) (hρ : ∀ m, IsOrderAtLeast 1 (ρ m))

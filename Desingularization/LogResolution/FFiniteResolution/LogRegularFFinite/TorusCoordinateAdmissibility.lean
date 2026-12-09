@@ -27,16 +27,16 @@ theorem exists_isInvariantUnderPolydisc_of_constantCoeffSection (hGaussBoundRule
   let w : σ → K := fun j => if ε j then (x j)⁻¹ else 1
   have hw : ∀ j, w j ≠ 0 := fun j => by
     by_cases h : ε j = true
-    · simp only [w, if_pos h]; exact inv_ne_zero (hx0 j h)
-    · simp only [w, if_neg h]; exact one_ne_zero
+    · simp only [w, ite_eq_left h]; exact inv_ne_zero (hx0 j h)
+    · simp only [w, ite_eq_right h]; exact one_ne_zero
   let h : σ → MvPowerSeries (Fin n) K := fun j =>
     if ε j then MvPowerSeries.C (x j)⁻¹ * q0 (x j) - 1 else q0 (x j) - MvPowerSeries.C (x j)
   have hh0 : ∀ j, constantCoeff (h j) = 0 := by
     intro j
     by_cases hε : ε j = true
-    · simp only [h, if_pos hε, map_sub, map_mul, constantCoeff_C, hq0 (x j), map_one,
+    · simp only [h, ite_eq_left hε, map_sub, map_mul, constantCoeff_C, hq0 (x j), map_one,
         inv_mul_cancel₀ (hx0 j hε), sub_self]
-    · simp only [h, if_neg hε, map_sub, constantCoeff_C, hq0 (x j), sub_self]
+    · simp only [h, ite_eq_right hε, map_sub, constantCoeff_C, hq0 (x j), sub_self]
   have hcoef : ∀ j d, d ≠ 0 → coeff d (h j) = w j * coeff d (q0 (x j)) := by
     intro j d hd
     by_cases hε : ε j = true
@@ -50,9 +50,9 @@ theorem exists_isInvariantUnderPolydisc_of_constantCoeffSection (hGaussBoundRule
   have hfac : ∀ f, q0 f = subst h (q f) := by
     refine hPowerSeriesHomExtensionLaws.fac q q0 x ε (Empty.elim : Empty → K) 1 h hb.1 hq0 hsep hb.2.2.2.1 (fun b => b.elim) hh0 (fun j => ?_)
     by_cases hε : ε j = true
-    · rw [if_pos hε]; simp only [h, if_pos hε, map_one, one_mul]
+    · rw [ite_eq_left hε]; simp only [h, ite_eq_left hε, map_one, one_mul]
       rw [add_sub_cancel, ← mul_assoc, ← map_mul, mul_inv_cancel₀ (hx0 j hε), map_one, one_mul]
-    · rw [if_neg hε]; simp only [h, if_neg hε, map_one, one_mul]
+    · rw [ite_eq_right hε]; simp only [h, ite_eq_right hε, map_one, one_mul]
       rw [add_sub_cancel]
   let L : Matrix σ σ K := Matrix.of fun j l => coeff (Finsupp.single (e l) 1) (h j)
   have hL : L = Matrix.of fun j l => w j * coeff (Finsupp.single (e l) 1) (q0 (x j)) := by
@@ -73,7 +73,7 @@ theorem exists_isInvariantUnderPolydisc_of_constantCoeffSection (hGaussBoundRule
     rw [hGaussBoundRules.rp_const] at hq
     rw [hcoef j d hd, toFun_mul η hR]
     by_cases hε : ε j = true
-    · simp only [w, if_pos hε]
+    · simp only [w, ite_eq_left hε]
       rw [toFun_inv η hR _ (hx0 j hε)]
       have hxp := toFun_pos η hR _ (hx0 j hε)
       calc (η.v (x j))⁻¹ * η.v (coeff d (q0 (x j))) * s0 ^ d.degree
@@ -81,7 +81,7 @@ theorem exists_isInvariantUnderPolydisc_of_constantCoeffSection (hGaussBoundRule
         _ ≤ (η.v (x j))⁻¹ * η.v (x j) := mul_le_mul_of_nonneg_left hq (inv_nonneg.2 hxp.le)
         _ = 1 := inv_mul_cancel₀ hxp.ne'
         _ ≤ M := hM1
-    · simp only [w, if_neg hε]
+    · simp only [w, ite_eq_right hε]
       rw [η.one, one_mul]; exact hq.trans (hxM j)
   set Nm : ℝ := 1 + ∑ i, ∑ l, η.v (N i l) with hNmdef
   have hNm : ∀ i l, η.v (N i l) ≤ Nm := fun i l =>
@@ -360,19 +360,19 @@ theorem gaussPointsStabilizeBallOfTorusCoordinate (k : Type u) [Field k] [Desing
     have h2 : ∀ l, coeff (Finsupp.single (Fin.castSucc j) 1)
         (if l = i0 then (X (Fin.last (m.p i').N) : MvPowerSeries (Fin ((m.p i').N + 1)) A.K) else 0) = 0 := by
       intro l; split_ifs
-      · rw [coeff_X, if_neg]; intro h; exact Fin.castSucc_ne_last j ((Finsupp.single_left_inj one_ne_zero).1 h)
+      · rw [coeff_X, ite_eq_right]; intro h; exact Fin.castSucc_ne_last j ((Finsupp.single_left_inj one_ne_zero).1 h)
       · exact map_zero _
     simp only [h2, mul_zero, Finset.sum_const_zero, add_zero, mul_ite, mul_one, Finset.sum_ite_eq,
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
   have q0Last : ∀ f, coeff (Finsupp.single (Fin.last _) 1) (q0 f) = coeff (Finsupp.single i0 1) (A.c.tor.τ f) := by
     intro f
     rw [lin, Fintype.sum_sum_type]
     simp only [z, Sum.elim_inl, Sum.elim_inr, dInl, dInr, coeff_X, Finsupp.single_left_inj one_ne_zero]
     have h1 : ∀ y : Fin (m.p i').N, (Fin.last (m.p i').N = Fin.castSucc y) ↔ False :=
       fun y => iff_false_intro (Fin.castSucc_ne_last y).symm
-    simp only [h1, if_false, mul_zero, Finset.sum_const_zero, zero_add]
-    rw [Finset.sum_eq_single i0 (fun b _ hb => by rw [if_neg hb, map_zero, mul_zero]) (by simp), if_pos rfl,
-      coeff_X, if_pos rfl, mul_one]
+    simp only [h1, ite_false, mul_zero, Finset.sum_const_zero, zero_add]
+    rw [Finset.sum_eq_single i0 (fun b _ hb => by rw [ite_eq_right hb, map_zero, mul_zero]) (by simp), ite_eq_left rfl,
+      coeff_X, ite_eq_left rfl, mul_one]
   have pLam : (m.p i').τ lam = C lam := by have h := (m.p i').apply_radius; rwa [hnp.T_eq] at h
   let Mx : Matrix (Fin ((m.p i').N + 1)) (Fin ((m.p i').N + 1)) A.K := Matrix.of fun j l =>
     (if ε j then (x j)⁻¹ else 1) * coeff (Finsupp.single ((Equiv.refl _) l) 1) (q0 (x j))
@@ -382,26 +382,26 @@ theorem gaussPointsStabilizeBallOfTorusCoordinate (k : Type u) [Field k] [Desing
     | last =>
       obtain ⟨j', rfl⟩ := Fin.exists_castSucc_eq.2 (Fin.ne_last_of_lt hji)
       simp only [Mx, Matrix.of_apply, Equiv.refl_apply, q0Cast, x, Fin.snoc_last, pLam, coeff_C,
-        Finsupp.single_eq_zero, one_ne_zero, if_false, mul_zero]
+        Finsupp.single_eq_zero, one_ne_zero, ite_false, mul_zero]
     | cast a =>
       have hj : j ≠ Fin.last _ := fun h => by
         rw [h] at hji; exact absurd hji (not_lt.2 (Fin.le_last _))
       obtain ⟨j', rfl⟩ := Fin.exists_castSucc_eq.2 hj
       have hji' : j' ≠ a := fun h => by rw [h] at hji; exact lt_irrefl _ hji
       simp only [Mx, Matrix.of_apply, Equiv.refl_apply, q0Cast, x, ε, Fin.snoc_castSucc, hτv, map_add, coeff_C,
-        coeff_C_mul, coeff_X, Finsupp.single_eq_zero, one_ne_zero, if_false,
+        coeff_C_mul, coeff_X, Finsupp.single_eq_zero, one_ne_zero, ite_false,
         Finsupp.single_left_inj one_ne_zero, hji', zero_add, mul_zero]
   have hdiag : ∀ i, Mx i i ≠ 0 := by
     intro i
     induction i using Fin.lastCases with
     | last =>
-      simp only [Mx, Matrix.of_apply, Equiv.refl_apply, q0Last, x, ε, Fin.snoc_last, hi0, if_true, coeff_C_mul,
-        map_add, coeff_X, coeff_one, Finsupp.single_eq_zero, one_ne_zero, if_false,
+      simp only [Mx, Matrix.of_apply, Equiv.refl_apply, q0Last, x, ε, Fin.snoc_last, hi0, ite_true, coeff_C_mul,
+        map_add, coeff_X, coeff_one, Finsupp.single_eq_zero, one_ne_zero, ite_false,
         zero_add, mul_one]
       rw [inv_mul_cancel₀ hlam0]; exact one_ne_zero
     | cast a =>
       simp only [Mx, Matrix.of_apply, Equiv.refl_apply, q0Cast, x, ε, Fin.snoc_castSucc, hτv, map_add, coeff_C,
-        coeff_C_mul, coeff_X, Finsupp.single_eq_zero, one_ne_zero, if_false, if_true,
+        coeff_C_mul, coeff_X, Finsupp.single_eq_zero, one_ne_zero, ite_false, ite_true,
         zero_add, mul_one, one_mul, Bool.false_eq_true]
       exact hlam0
   have hdet : Mx.det ≠ 0 := by
@@ -429,10 +429,10 @@ theorem exists_torus_expansion_eq_mul_one_add_X {k K : Type u} [Field k] [Field 
     intro i'
     by_cases hh : Fin.cast hN i' = i
     · have : i' = Fin.cast hN.symm i := by rw [← hh]; simp
-      rw [if_pos this, hh]; simp
+      rw [ite_eq_left this, hh]; simp
     · have : i' ≠ Fin.cast hN.symm i := fun h' => hh (by rw [h']; simp)
-      rw [if_neg this]; simp [hh]
-  simp only [h1, pow_zero, Finset.prod_const_one, mul_one, h2, Finset.prod_ite_eq', Finset.mem_univ, if_true] at e
+      rw [ite_eq_right this]; simp [hh]
+  simp only [h1, pow_zero, Finset.prod_const_one, mul_one, h2, Finset.prod_ite_eq', Finset.mem_univ, ite_true] at e
   exact e
 
 theorem exists_mem_component_single_of_isCubeOneVariable {k : Type u} [Field k] {B C : LocalizedFrame k} {i : B.K →ₐ[k] C.K} {lam : C.K} {N : ℕ}

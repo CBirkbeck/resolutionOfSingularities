@@ -22,18 +22,21 @@ def IsQuasiRegular (x : ι → A) (J : Ideal A) (V : Finset ι) : Prop :=
 
 variable (x : ι → A)
 
+omit [DecidableEq ι] in
 theorem monomial_add (a b : ι → ℕ) : monomial x (a + b) = monomial x a * monomial x b := by
   simp [monomial, pow_add, Finset.prod_mul_distrib]
 
+omit [DecidableEq ι] in
 theorem monomial_zero : monomial x 0 = 1 := by simp [monomial]
 
 theorem monomial_single (t : ι) : monomial x (Pi.single t 1) = x t := by
   unfold monomial
   rw [Finset.prod_eq_single t]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro b _ hb; simp [hb]
   · simp
 
+omit [DecidableEq ι] in
 theorem totalDegree_add (a b : ι → ℕ) : totalDegree (a + b) = totalDegree a + totalDegree b := by
   simp [totalDegree, Finset.sum_add_distrib]
 
@@ -41,19 +44,21 @@ theorem totalDegree_single (t : ι) : totalDegree (Pi.single t 1 : ι → ℕ) =
   unfold totalDegree
   rw [Finset.sum_eq_single t]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro b _ hb; simp [hb]
   · simp
 
+omit [DecidableEq ι] in
 theorem eq_zero_of_totalDegree_eq_zero {a : ι → ℕ} (h : totalDegree a = 0) : a = 0 := by
   funext i
   have := (Finset.sum_eq_zero_iff.mp h) i (Finset.mem_univ i)
   simpa using this
 
+omit [Fintype ι] in
 theorem sub_single_add_single {a : ι → ℕ} {t : ι} (h : a t ≠ 0) : a - Pi.single t 1 + Pi.single t 1 = a := by
   funext i
   by_cases hi : i = t
   · subst hi; simp; omega
-  · simp [Pi.single_apply, hi]
+  · simp [hi]
 
 theorem monomial_eq_mul_monomial_sub_single {a : ι → ℕ} {t : ι} (h : a t ≠ 0) : monomial x a = x t * monomial x (a - Pi.single t 1) := by
   conv_lhs => rw [← sub_single_add_single h]
@@ -63,33 +68,41 @@ theorem totalDegree_sub_single_add_one {a : ι → ℕ} {t : ι} (h : a t ≠ 0)
   conv_rhs => rw [← sub_single_add_single h]
   rw [totalDegree_add, totalDegree_single]
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem supportedIn_add {V : Finset ι} {a b : ι → ℕ} (ha : SupportedIn V a) (hb : SupportedIn V b) : SupportedIn V (a + b) := by
   intro i hi; simp [ha i hi, hb i hi]
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem supportedIn_mono {V W : Finset ι} (h : V ⊆ W) {a : ι → ℕ} (ha : SupportedIn V a) : SupportedIn W a :=
   fun i hi => ha i (fun h' => hi (h h'))
 
+omit [Fintype ι] in
 theorem supportedIn_sub_single {V : Finset ι} {a : ι → ℕ} (ha : SupportedIn V a) (t : ι) : SupportedIn V (a - Pi.single t 1) := by
   intro i hi; simp [ha i hi]
 
+omit [Fintype ι] in
 theorem supportedIn_single {V : Finset ι} {t : ι} (ht : t ∈ V) : SupportedIn V (Pi.single t 1) := by
   intro i hi
   have : i ≠ t := fun h => hi (h ▸ ht)
-  simp [Pi.single_apply, this]
+  simp [this]
 
+omit [DecidableEq ι] in
 theorem monomial_mem_monomialDegreeIdeal {V : Finset ι} {n : ℕ} {a : ι → ℕ} (ha : SupportedIn V a) (hn : n ≤ totalDegree a) : monomial x a ∈ monomialDegreeIdeal x V n :=
   Ideal.subset_span ⟨a, ⟨ha, hn⟩, rfl⟩
 
+omit [DecidableEq ι] in
 theorem monomialDegreeIdeal_le_of_subset_of_le {V W : Finset ι} {n m : ℕ} (hVW : V ⊆ W) (hnm : m ≤ n) : monomialDegreeIdeal x V n ≤ monomialDegreeIdeal x W m := by
   unfold monomialDegreeIdeal
   apply Ideal.span_mono
   rintro _ ⟨a, ⟨ha, hn⟩, rfl⟩
   exact ⟨a, ⟨supportedIn_mono hVW ha, le_trans hnm hn⟩, rfl⟩
 
+omit [DecidableEq ι] in
 theorem monomialDegreeIdeal_zero (V : Finset ι) : monomialDegreeIdeal x V 0 = ⊤ := by
   rw [Ideal.eq_top_iff_one, ← monomial_zero x]
   exact monomial_mem_monomialDegreeIdeal x (fun _ _ => rfl) (Nat.zero_le _)
 
+omit [DecidableEq ι] in
 theorem monomial_mul_mem_monomialDegreeIdeal {V : Finset ι} {a : ι → ℕ} (ha : SupportedIn V a) {m : ℕ} {g : A} (hg : g ∈ monomialDegreeIdeal x V m) :
     monomial x a * g ∈ monomialDegreeIdeal x V (m + totalDegree a) := by
   induction hg using Submodule.span_induction with
@@ -101,6 +114,7 @@ theorem monomial_mul_mem_monomialDegreeIdeal {V : Finset ι} {a : ι → ℕ} (h
   | add y z _ _ hy hz => rw [mul_add]; exact add_mem hy hz
   | smul r y _ hy => rw [smul_eq_mul, mul_left_comm]; exact Ideal.mul_mem_left _ _ hy
 
+omit [DecidableEq ι] in
 theorem monomial_mul_mem_sup_monomialDegreeIdeal {J : Ideal A} {V : Finset ι} {a : ι → ℕ} (ha : SupportedIn V a) {m : ℕ} {g : A}
     (hg : g ∈ J ⊔ monomialDegreeIdeal x V m) : monomial x a * g ∈ J ⊔ monomialDegreeIdeal x V (m + totalDegree a) := by
   obtain ⟨j, hj, d, hd, rfl⟩ := Submodule.mem_sup.mp hg
@@ -108,6 +122,7 @@ theorem monomial_mul_mem_sup_monomialDegreeIdeal {J : Ideal A} {V : Finset ι} {
   exact add_mem (Submodule.mem_sup_left (Ideal.mul_mem_left _ _ hj))
     (Submodule.mem_sup_right (monomial_mul_mem_monomialDegreeIdeal x ha hd))
 
+omit [DecidableEq ι] in
 theorem exists_finset_sum_of_mem_span_monomial {s : Set (ι → ℕ)} {g : A} (hg : g ∈ Ideal.span (monomial x '' s)) :
     ∃ T : Finset (ι → ℕ), (↑T ⊆ s) ∧ ∃ c : (ι → ℕ) → A, g = ∑ a ∈ T, monomial x a * c a := by
   obtain ⟨l, hl, rfl⟩ := (Finsupp.mem_span_image_iff_linearCombination A).mp hg
@@ -115,6 +130,7 @@ theorem exists_finset_sum_of_mem_span_monomial {s : Set (ι → ℕ)} {g : A} (h
   rw [Finsupp.linearCombination_apply, Finsupp.sum]
   exact Finset.sum_congr rfl fun a _ => by rw [smul_eq_mul, mul_comm]
 
+omit [DecidableEq ι] in
 theorem exists_sum_monomial_add_of_mem_sup_monomialDegreeIdeal {J : Ideal A} {V : Finset ι} {n : ℕ} {g : A} (hg : g ∈ J ⊔ monomialDegreeIdeal x V n) :
     ∃ j ∈ J, ∃ T : Finset (ι → ℕ), (∀ a ∈ T, SupportedIn V a ∧ totalDegree a = n) ∧ ∃ c : (ι → ℕ) → A,
       ∃ d ∈ monomialDegreeIdeal x V (n + 1), g = j + ∑ a ∈ T, monomial x a * c a + d := by

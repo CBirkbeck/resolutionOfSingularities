@@ -80,13 +80,13 @@ noncomputable def trivialPoint : Desingularization.LogRegularModels.SeminormPoin
   add := fun x _ y _ => by
     by_cases hx : x = 0
     · subst hx; simp
-    · simp only [hx, if_false]
+    · simp only [hx, ite_false]
       split_ifs <;> norm_num
   triv := fun c => by split_ifs <;> norm_num
   supp := fun x _ => by
     by_cases hx : x = 0
-    · simp only [hx, if_true, true_iff]; exact fun h => h.2.1 rfl
-    · simp only [hx, if_false, one_ne_zero, false_iff, not_not]; exact ⟨Algebra.mem_top, hx, Algebra.mem_top⟩
+    · simp only [hx, ite_true, true_iff]; exact fun h => h.2.1 rfl
+    · simp only [hx, ite_false, one_ne_zero, false_iff, not_not]; exact ⟨Algebra.mem_top, hx, Algebra.mem_top⟩
 
 open Classical in
 theorem trivialPoint_v_le_one (x : K) : (trivialPoint : Desingularization.LogRegularModels.SeminormPoint k K).v x ≤ 1 := by
@@ -94,6 +94,6 @@ theorem trivialPoint_v_le_one (x : K) : (trivialPoint : Desingularization.LogReg
 
 theorem trivialPoint_ring_eq_top_and_hasCenter_top : (trivialPoint : Desingularization.LogRegularModels.SeminormPoint k K).R = ⊤ ∧ (trivialPoint : Desingularization.LogRegularModels.SeminormPoint k K).HasCenter ⊤ :=
   ⟨rfl, hasCenter_of_subset_of_inv_notMem (O := Set.univ) rfl (fun x => iff_of_true (trivialPoint_v_le_one x) trivial) (Set.subset_univ _)
-    fun f _ hu h0 _ => hu ⟨Algebra.mem_top, h0, Algebra.mem_top⟩⟩
+    fun _ _ hu h0 _ => hu ⟨Algebra.mem_top, h0, Algebra.mem_top⟩⟩
 
 end Desingularization.SemistableReduction.BirationalAlgebra.ValuativeCriterion

@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) : Desingularization.LogRegularModels.IsOpenSubspace F.X F.X := by
   obtain ⟨⟨s, -, -, hch, hX⟩, -⟩ := F.var
   refine ⟨subset_rfl, fun R hR => ?_⟩
@@ -18,6 +19,7 @@ theorem isOpenSubspace_self {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F : 
   rw [hX]
   exact Set.mem_biUnion hA hx
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : Desingularization.LogRegularModels.SeminormPoint k K'} {w w' : Desingularization.LogRegularModels.SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' := by
   obtain ⟨R, v, _, _, _, _, _, _, _⟩ := w
@@ -27,10 +29,12 @@ theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] 
   subst hR hv
   rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isGaussPoint_of_mem_tube (hL : Cubes.LocalAlgebraInputs k) (hGaussPointUnique : BallPresentations.GaussPointUnique k) (A : LocalizedFrame k) (w : A.Point) (hw : w ∈ A.F.tube A.space) :
     ∃ η, A.c.IsGaussPoint w η :=
   (hGaussPointUnique A.K A.j A.F A.F.X A.F.X A.c (hL.resolutionHypotheses_of_logRegularChartProperties.sm A.K A.j A.F) (isOpenSubspace_self A.F) A.F.inv w hw).1.exists
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_link_and_isGaussPoint_of_isGaussPoint (hL : Cubes.LocalAlgebraInputs k) (hFC : Cubes.FamilyResults k) (hGaussPointUnique : BallPresentations.GaussPointUnique k) (hGaussPointSeparation : BallPresentations.GaussPointSeparation k) (A : LocalizedFrame k)
     (w : A.Point) (hw : w ∈ A.F.link) (η : A.Point) (hη : A.c.IsGaussPoint w η) :
     η ∈ A.F.link ∧ IsGaussPoint A η ∧ η ∈ A.levelSet w ∧ ∀ w' ∈ A.levelSet w, A.c.IsGaussPoint w' η := by
@@ -52,6 +56,7 @@ theorem exists_inl_of_mem_cubeVariables (i : ℕ) (x : Desingularization.Patchin
     · exact ⟨i, rfl⟩
     · exact ih hx
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isCube_incl_empty_cubeVariables (Y : CubeSystem k) (i : ℕ) : IsCube (Y.A ∅) (Y.A (Desingularization.Patching.cubeVariables i)) (Y.i (Finset.empty_subset _))
     (fun b : ↥(Desingularization.Patching.cubeVariables i) => Y.μ b.1 b.2) (fun _ => 1) :=
   isCube_incl_of_bijOn_sdiff Y (Finset.empty_subset _) Subtype.val (fun b => b.2) (fun b => Finset.notMem_empty _)

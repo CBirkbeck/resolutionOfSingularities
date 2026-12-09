@@ -13,10 +13,12 @@ universe u w
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceIffNearTeichmullerLift.constantCoeff_teichmuller (a : O) :
     WittVector.constantCoeff (WittVector.teichmuller p a) = a := by
   rw [WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero]
 
+omit [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceIffNearTeichmullerLift.constantCoeff_natCast_prime : WittVector.constantCoeff (p : WittVector p O) = 0 := by
   rw [map_natCast, CharP.cast_eq_zero]
 

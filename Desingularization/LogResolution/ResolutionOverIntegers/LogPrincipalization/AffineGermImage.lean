@@ -9,6 +9,7 @@ namespace DominatingMorphisms
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_image_eq_image_map_span (P : Subalgebra k K) {A : Type u} [CommRing A] (ρ : A →+* P) (s : Set A) :
     spanIn P ((fun a => (ρ a : K)) '' s) = (fun z : P => (z : K)) '' (Ideal.map ρ (Ideal.span s) : Set P) := by
   rw [Ideal.map_span]
@@ -17,6 +18,7 @@ theorem spanIn_image_eq_image_map_span (P : Subalgebra k K) {A : Type u} [CommRi
   rw [spanIn, e, Submodule.span_image, Submodule.map_coe]
   rfl
 
+omit [FaithfulSMul k K] in
 theorem map_eq_span_singleton_of_spanIn_image_eq (P : Subalgebra k K) {A : Type u} [CommRing A] (ρ : A →+* P) (s : Ideal A) (j : P)
     (h : spanIn P ((fun a => (ρ a : K)) '' (s : Set A)) = spanIn P {(j : K)}) : Ideal.map ρ s = Ideal.span {j} := by
   have h1 := spanIn_image_eq_image_map_span P ρ (s : Set A)
@@ -34,10 +36,12 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
 noncomputable def affineGermImage (I : S.IdealSheafData) (x : S) (U : S.affineOpens) (hx : x ∈ (U : S.Opens)) : Set K :=
   (fun a => M.φ ((stalkToFunctionField x).hom ((S.presheaf.germ (U : S.Opens) x hx).hom a))) '' (I.ideal U : Set Γ(S, (U : S.Opens)))
 
+omit [FaithfulSMul k K] in
 theorem affineGermImage_subset_point (I : S.IdealSheafData) (x : S) (U : S.affineOpens) (hx : x ∈ (U : S.Opens)) :
     affineGermImage M I x U hx ⊆ M.point x := by
   rintro _ ⟨a, -, rfl⟩; exact stalkToField_mem_point M x _
 
+omit [FaithfulSMul k K] in
 theorem affineGermImage_subset_spanIn_affineGermImage (I : S.IdealSheafData) (x : S) (U V : S.affineOpens) (hx : x ∈ (U : S.Opens))
     (hxV : x ∈ (V : S.Opens)) : affineGermImage M I x V hxV ⊆ spanIn (M.point x) (affineGermImage M I x U hx) := by
   rintro _ ⟨v, hv, rfl⟩

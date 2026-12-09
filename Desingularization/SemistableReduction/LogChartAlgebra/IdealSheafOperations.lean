@@ -5,7 +5,7 @@ open scoped Pointwise
 universe u
 variable (k : Type u) [Field k]
 
-theorem isIdealSheaf_mulIdeal_addIdeal_powIdeal (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
+theorem isIdealSheaf_mulIdeal_addIdeal_powIdeal (hB : SubalgebraSpectrumProperties k) (_ : GradingProperties k) (_ : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
     {I J : Desingularization.LogRegularModels.IdealSheaf k K}, Desingularization.LogRegularModels.IsCoherentIdeal W I → Desingularization.LogRegularModels.IsCoherentIdeal W J →
     Desingularization.LogRegularModels.IsCoherentIdeal W (mulIdeal I J) ∧ Desingularization.LogRegularModels.IsCoherentIdeal W (addIdeal I J) ∧ (∀ n, Desingularization.LogRegularModels.IsCoherentIdeal W (powIdeal I n)) ∧ Desingularization.LogRegularModels.IsCoherentIdeal W (radicalIdeal I) ∧ Desingularization.LogRegularModels.IsCoherentIdeal W oneIdeal := by
   intro K _ _ W I J hI hJ
@@ -26,7 +26,7 @@ theorem isIdealSheaf_mulIdeal_addIdeal_powIdeal (hB : SubalgebraSpectrumProperti
   · exact ⟨{1}, Set.finite_singleton 1, Set.singleton_subset_iff.2 (one_mem A), ⟨1, rfl, one_ne_zero⟩,
       fun R _ => (spanIn_singleton_one R).symm⟩
 
-theorem isInvariantIdeal_mulIdeal_addIdeal_powIdeal (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {j}
+theorem isInvariantIdeal_mulIdeal_addIdeal_powIdeal (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (_ : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {j}
     {G : Desingularization.LogRegularModels.TorusGrading k K j} {W : Desingularization.LogRegularModels.Model k K} {I J : Desingularization.LogRegularModels.IdealSheaf k K},
     Desingularization.LogRegularModels.IsCoherentIdeal W I → G.IsInvariantIdeal W I → G.IsInvariantIdeal W J → G.IsInvariantIdeal W (mulIdeal I J) ∧ G.IsInvariantIdeal W (addIdeal I J) ∧ (∀ n, G.IsInvariantIdeal W (powIdeal I n)) ∧
     G.IsInvariantIdeal W (radicalIdeal I) ∧ G.IsInvariantIdeal W oneIdeal := by
@@ -52,7 +52,7 @@ theorem isInvariantIdeal_mulIdeal_addIdeal_powIdeal (hB : SubalgebraSpectrumProp
   · exact ⟨{1}, Set.singleton_subset_iff.2 (one_mem A), fun f hf => ⟨0, (Set.mem_singleton_iff.1 hf) ▸ G.one⟩,
       fun R _ => (spanIn_singleton_one R).symm⟩
 
-theorem isCosupportedIn_mulIdeal_addIdeal_powIdeal_radicalIdeal (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
+theorem isCosupportedIn_mulIdeal_addIdeal_powIdeal_radicalIdeal (_ : SubalgebraSpectrumProperties k) (_ : GradingProperties k) (_ : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
     {I J π : Desingularization.LogRegularModels.IdealSheaf k K}, Desingularization.LogRegularModels.IsOpenSubspace W W → Desingularization.LogRegularModels.IsCoherentIdeal W I → Desingularization.LogRegularModels.IsCoherentIdeal W J →
     Desingularization.LogRegularModels.IsCosupportedIn W I π → (Desingularization.LogRegularModels.IsCosupportedIn W J π → Desingularization.LogRegularModels.IsCosupportedIn W (mulIdeal I J) π) ∧ Desingularization.LogRegularModels.IsCosupportedIn W (addIdeal I J) π ∧ Desingularization.LogRegularModels.IsCosupportedIn W (addIdeal J I) π ∧
     (∀ n, Desingularization.LogRegularModels.IsCosupportedIn W (powIdeal I n) π) ∧ Desingularization.LogRegularModels.IsCosupportedIn W (radicalIdeal I) π ∧ Desingularization.LogRegularModels.IsCosupportedIn W I I := by
@@ -75,7 +75,7 @@ theorem isCosupportedIn_mulIdeal_addIdeal_powIdeal_radicalIdeal (hB : Subalgebra
   · exact (hc R hR).trans (subset_rad fun x hx => hx.1)
   · exact subset_rad (subset_of_isIdealSheaf hW hI hR)
 
-theorem exists_powIdeal_subset_of_isCosupportedIn (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
+theorem exists_powIdeal_subset_of_isCosupportedIn (hB : SubalgebraSpectrumProperties k) (_ : GradingProperties k) (_ : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
     {J π : Desingularization.LogRegularModels.IdealSheaf k K}, Desingularization.LogRegularModels.IsNormalVariety W → Desingularization.LogRegularModels.IsCoherentIdeal W J → Desingularization.LogRegularModels.IsCoherentIdeal W π →
     Desingularization.LogRegularModels.IsCosupportedIn W J π → ∃ M₀ : ℕ, ∀ M ≥ M₀, ∀ R ∈ W, powIdeal π M R ⊆ J R := by
   intro K _ _ W J π hWv hJ hπ hc
@@ -94,7 +94,7 @@ theorem exists_powIdeal_subset_of_isCosupportedIn (hB : SubalgebraSpectrumProper
   obtain ⟨A, hA, hRA⟩ := Set.mem_iUnion₂.1 hR
   exact hN A hA M ((Finset.le_sup (hsf.mem_toFinset.2 hA)).trans hM) R hRA
 
-theorem isOpenIn_setOf_one_mem (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
+theorem isOpenIn_setOf_one_mem (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (_ : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
     {J : Desingularization.LogRegularModels.IdealSheaf k K}, Desingularization.LogRegularModels.IsOpenSubspace W W → Desingularization.LogRegularModels.IsCoherentIdeal W J →
     Desingularization.LogRegularModels.IsOpenSubspace {R ∈ W | (1 : K) ∈ J R} W ∧ Desingularization.LogRegularModels.IsOpenSubspace {R ∈ W | IsPrincipalAt J R} W ∧
     ∀ {j} (G : Desingularization.LogRegularModels.TorusGrading k K j), G.IsCoveredByInvariantCharts W → G.IsInvariantIdeal W J → G.IsCoveredByInvariantCharts {R ∈ W | (1 : K) ∈ J R} := by
@@ -140,7 +140,7 @@ theorem isOpenIn_setOf_one_mem (hB : SubalgebraSpectrumProperties k) (hG : Gradi
         (spanIn_subset_spanIn_of_le ((le_away A h).trans hle) (subset_spanIn _ _) hhS)
     exact ⟨_, c1, inv_away_of_isHomogeneous hG hGA hhom, c2, c3⟩
 
-theorem isOpenIn_setOf_subset (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
+theorem isOpenIn_setOf_subset (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (_ : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K}
     {I J : Desingularization.LogRegularModels.IdealSheaf k K}, Desingularization.LogRegularModels.IsOpenSubspace W W → Desingularization.LogRegularModels.IsCoherentIdeal W I → Desingularization.LogRegularModels.IsCoherentIdeal W J →
     Desingularization.LogRegularModels.IsOpenSubspace {R ∈ W | I R ⊆ J R} W ∧
     ∀ {j} (G : Desingularization.LogRegularModels.TorusGrading k K j), G.IsCoveredByInvariantCharts W → G.IsInvariantIdeal W I → G.IsInvariantIdeal W J → G.IsCoveredByInvariantCharts {R ∈ W | I R ⊆ J R} := by
@@ -212,7 +212,7 @@ theorem isIdealSheaf_compl_of_isOpenIn (hB : SubalgebraSpectrumProperties k) (hG
       ⟨hx.1, hx.2.2⟩) hcov hR).trans ((rad_spanIn_eq_of_mem_spec hB hR hTA).trans
       ((congrArg (Desingularization.LogRegularModels.spanIn R) (rad_eq_spanIn_homogeneous hG hGA hTA hTh)).trans (spanIn_spanIn_of_le (le_of_mem_spec hR) _)))
 
-theorem isIdealSheaf_closure_and_isOpenIn_compl (hB : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} {ξ},
+theorem isIdealSheaf_closure_and_isOpenIn_compl (hB : SubalgebraSpectrumProperties k) (_ : GradingProperties k) (hV : NormalVarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} {ξ},
     Desingularization.LogRegularModels.IsNormalVariety W → ξ ∈ W → ξ ≠ ⊤ →
     Desingularization.LogRegularModels.IsCoherentIdeal W (fun R => {f | f ∈ R ∧ (R ≤ ξ → f ∈ Desingularization.LogRegularModels.nonUnits ξ)}) ∧ Desingularization.LogRegularModels.IsOpenSubspace {R ∈ W | ¬ R ≤ ξ} W := by
   intro K _ _ W ξ hW hξW hne

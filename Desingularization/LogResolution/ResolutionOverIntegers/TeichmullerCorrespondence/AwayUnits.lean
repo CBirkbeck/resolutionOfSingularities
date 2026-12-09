@@ -22,9 +22,11 @@ end
 variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [Algebra Λ Kh] [Algebra K Kh]
   [IsScalarTower Λ K Kh] [FaithfulSMul Λ Kh]
 
+omit [FaithfulSMul Λ Kh] in
 theorem adjoinCoords_le_away (A : Subalgebra Λ K) {n : ℕ} (z : Fin n → Kh) (D : Kh) : adjoinCoords A z ≤ away (adjoinCoords A z) D :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul Λ Kh] in
 theorem inv_mem_away (B : Subalgebra Λ Kh) (D : Kh) : D⁻¹ ∈ away B D := Algebra.subset_adjoin (Or.inr rfl)
 
 theorem isUnitIn_of_mem_spec_away (hB : ChartAxioms Λ) {B : Subalgebra Λ Kh} {D : Kh} (hD : D ∈ B) (hD0 : D ≠ 0) {R' : Subalgebra Λ Kh}

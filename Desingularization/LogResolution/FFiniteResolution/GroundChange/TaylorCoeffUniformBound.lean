@@ -111,7 +111,7 @@ theorem exists_generic_point {Kb Om : Type u} [NormedField Kb] [NormedField Om] 
   have hQ0 : Q ≠ 0 := by
     intro h0
     have := congrArg (fun P => MvPolynomial.coeff I P) h0
-    simp only [hQc, if_pos hIs, MvPolynomial.coeff_zero_apply] at this
+    simp only [hQc, ite_eq_left hIs, MvPolynomial.coeff_zero_apply] at this
     rw [residueOfNormLeOne_eq_zero_iff (hξF I), hξ, hI] at this
     exact lt_irrefl _ this
   have hQF : ∀ d, Q.coeff d ∈ F0 := by
@@ -218,7 +218,7 @@ theorem exists_norm_tsum_ge_one_sub_le_pow {Om : Type u} [NormedField Om] [IsUlt
   have hQc : Qb.coeff (ms + 1) = 1 := by
     rw [hQb, finsetSum_coeff]
     simp only [coeff_C_mul_X_pow]
-    rw [Finset.sum_eq_single ms (fun m _ hm => by rw [if_neg (by omega)]) (fun h => absurd hms h), if_pos rfl,
+    rw [Finset.sum_eq_single ms (fun m _ hm => by rw [ite_eq_right (by omega)]) (fun h => absurd hms h), ite_eq_left rfl,
       hg, inv_mul_cancel₀ hfms0, residueOfNormLeOne_one]
   have hQ0 : Qb ≠ 0 := fun h => by rw [h, coeff_zero] at hQc; exact zero_ne_one hQc
   have hXQ : (X * Qb : (Desingularization.NonarchimedeanAnalysis.NormResidueField Om)[X]) ≠ 0 := mul_ne_zero X_ne_zero hQ0
@@ -376,7 +376,7 @@ theorem taylorCoeffUniformBound : TaylorCoeffUniformBound.{u} := by
   have hρ0 := V.ρ'_pos
   have hρ1 := V.ρ'_lt
   obtain ⟨x2, hx2⟩ := honto 2 (by norm_num)
-  letI : NontriviallyNormedField Om := { (inferInstance : NormedField Om) with
+  let : NontriviallyNormedField Om := { (inferInstance : NormedField Om) with
     non_trivial := ⟨x2, by rw [hx2]; norm_num⟩ }
   have hOmp : CharP Om p := (RingHom.charP_iff_charP ξ p).1 hchar
   have hkp : CharP V.kst p := (RingHom.charP_iff_charP V.al p).2 hchar
@@ -441,7 +441,7 @@ theorem taylorCoeffUniformBound : TaylorCoeffUniformBound.{u} := by
     rw [hptdef]; simp only [Fin.append_left]
   have hpt_n : ∀ de Y b', pt de Y (Fin.natAdd V.e0 b') = zz de b' + Y b' := fun de Y b' => by
     rw [hptdef]; simp only [Fin.append_right]
-  have hpt_j0 : ∀ de Y, pt de Y j0 = de := fun de Y => by rw [hj0, hpt_c, if_pos rfl]
+  have hpt_j0 : ∀ de Y, pt de Y j0 = de := fun de Y => by rw [hj0, hpt_c, ite_eq_left rfl]
   have hlv_c : ∀ i, lv (Fin.castAdd V.e'' i) = if i = i₀ then lam else 0 := fun i => by
     rw [hlvdef, Fin.append_left]
   have hlv_n : ∀ b', lv (Fin.natAdd V.e0 b') = 1 := fun b' => by rw [hlvdef, Fin.append_right]
@@ -482,8 +482,8 @@ theorem taylorCoeffUniformBound : TaylorCoeffUniformBound.{u} := by
           Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C, RingHom.comp_apply]
         rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add hw'1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X, hw']; beta_reduce; rw [hlv_c, hpt_c]
         by_cases hi : i = i₀
-        · subst hi; rw [if_pos rfl, if_pos rfl, hmove]; rfl
-        · rw [if_neg hi, if_neg hi, hfix de i hi, mul_zero, add_zero]; rfl
+        · subst hi; rw [ite_eq_left rfl, ite_eq_left rfl, hmove]; rfl
+        · rw [ite_eq_right hi, ite_eq_right hi, hfix de i hi, mul_zero, add_zero]; rfl
       · simp only [Sum.elim_inr, taylorAt_apply, V.tk_ss, hTss, map_add, MvPowerSeries.map_C, MvPowerSeries.map_X]
         rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add hY (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add hw'1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C,
           Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X, hw']; beta_reduce; rw [hlv_n, hpt_n, hzzdef]
@@ -543,7 +543,7 @@ theorem taylorCoeffUniformBound : TaylorCoeffUniformBound.{u} := by
     refine ⟨⟨hD0, ?_⟩, min δ0 V.ρ', lt_min hδ0 hρ0, ?_⟩
     · rintro f ((⟨i, rfl⟩ | ⟨i, rfl⟩) | hf)
       · rw [hsys de Y0 hY01 i, hY0.2 i, sub_self]
-      · rw [hevX _ hD0, hpt_c, if_neg i.2]
+      · rw [hevX _ hD0, hpt_c, ite_eq_right i.2]
       · rw [Set.mem_singleton_iff] at hf
         rw [hf, hevXC _ hD0, sub_self]
     · intro z' hz' hclose

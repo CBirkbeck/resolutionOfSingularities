@@ -29,7 +29,7 @@ theorem exists_finset_norm_sub_lt_one_orbit (S : SimpleRootSetup K) (Γ : Subgro
   have hrepF : ∀ dd, (∃ γ, ∃ hγ : γ ∈ Γ, (hgood γ hγ).reducedConjCofactor = dd) →
       ∃ h : repF dd ∈ Γ, (hgood _ h).reducedConjCofactor = dd := by
     intro dd h
-    simp only [repF, dif_pos h]
+    simp only [repF, dite_eq_left h]
     exact Classical.choose_spec h
   set aF : Desingularization.NonarchimedeanAnalysis.NormResidueField K → S.compositum := fun r =>
     if h : ∃ δ, ∃ hδ : δ ∈ Γ, (∀ i, ‖((hgood δ hδ).extension (S.liftedCofactor.coeff i) : K) - S.liftedCofactor.coeff i‖ < 1) ∧
@@ -37,7 +37,7 @@ theorem exists_finset_norm_sub_lt_one_orbit (S : SimpleRootSetup K) (Γ : Subgro
   have haF : ∀ r, (∃ δ, ∃ hδ : δ ∈ Γ, (∀ i, ‖((hgood δ hδ).extension (S.liftedCofactor.coeff i) : K) - S.liftedCofactor.coeff i‖ < 1) ∧
       residue (δ y : K) = r) → ∃ δ ∈ Γ, aF r = δ y ∧ residue (δ y : K) = r := by
     intro r h
-    simp only [aF, dif_pos h]
+    simp only [aF, dite_eq_left h]
     obtain ⟨hδ, -, hr⟩ := Classical.choose_spec h
     exact ⟨_, hδ, rfl, hr⟩
   refine ⟨(hDfin.toFinset ×ˢ hfinR.toFinset).image fun q => ((repF q.1) (aF q.2) : K), ?_⟩

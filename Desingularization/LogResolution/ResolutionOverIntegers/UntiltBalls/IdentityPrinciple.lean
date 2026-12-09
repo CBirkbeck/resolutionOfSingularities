@@ -20,6 +20,7 @@ theorem untiltNorm_eq_zero_of_mem_span (V : PerfectCompleteValuation p O) {ξ x 
   calc sInf _ ≤ V.v 0 := csInf_le (OrderBot.bddBelow _) (Set.mem_image_of_mem _ hm)
     _ = 0 := map_zero _
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_algebraMap_mul {n : ℕ} (m : Fin n →₀ ℕ) (a : WittVector p O)
     (g : MvPowerSeries (Fin n) (WittVector p O)) :
     MvPowerSeries.coeff m (algebraMap (WittVector p O) _ a * g) =

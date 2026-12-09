@@ -31,7 +31,7 @@ theorem nonempty_quasiProjectiveSections_of_chart_cover {k K' : Type u} [CommRin
     refine ⟨A, h1, h2, ?_⟩
     rw [h3]
     ext R
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [hall (fun q => s q / s (f i) ∈ R)]
   · obtain ⟨p, hp, h⟩ := hcov R hR
     obtain ⟨i, rfl⟩ := hsurj p hp

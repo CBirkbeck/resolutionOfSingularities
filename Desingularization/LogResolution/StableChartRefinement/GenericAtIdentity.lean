@@ -29,7 +29,7 @@ theorem varsMemHenselization_of_isGenericAtIdentity (hLF : ChartHenselizationClo
     · simp only [Subalgebra.coe_val, sub_self, map_zero]
       exact (Valuation.pos_iff _).mpr (R₀.valIndep.1 j)
     · show (if ChartDynamics.allGaussVars Z j ∈ S₀ then ChartDynamics.allGaussVars Z j else 0) = (z : Ω)
-      rw [if_pos (hz ▸ z.2)]; exact hz.symm
+      rw [ite_eq_left (hz ▸ z.2)]; exact hz.symm
   have hE0 : D.E0 (ChartDynamics.identityPoint Z) := by
     rw [h5]; exact ⟨AlgEquiv.refl, fun z => rfl, fun i => rfl, fun f => rfl, fun i => rfl⟩
   have hGen : D.Gen (ChartDynamics.identityPoint Z) (Y.s' / fun _ => Y.u) := by rw [h7]; exact hG Z
@@ -37,7 +37,7 @@ theorem varsMemHenselization_of_isGenericAtIdentity (hLF : ChartHenselizationClo
   rw [h1] at h5l
   have hn : ‖(if ChartDynamics.allGaussVars Z i ∈ S₀ then ChartDynamics.allGaussVars Z i else 0)‖ = ‖ChartDynamics.allGaussVars Z i‖ := h5l.2 i
   have hni' : ChartDynamics.allGaussVars Z i ∉ S₀ := hni
-  rw [if_neg hni', norm_zero] at hn
+  rw [ite_eq_right hni', norm_zero] at hn
   exact hni' (by rw [norm_eq_zero.mp hn.symm]; exact zero_mem _)
 
 theorem stableToricRefinementExists_of_isGenericAtIdentity (hStableToricRefinementOfBallBound : ExistsStableRefinementOfFull k Ω (normValuation Ω)) (hStabilityCriteriaHold : StabilityProperties k Ω) (hP1 : ExistsProductChart k Ω)

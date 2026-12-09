@@ -50,6 +50,7 @@ theorem unitMonomial_sum {n : ℕ} {L : Type u} [Field L] (e : Fin n → Lˣ) {�
   | empty => simp [unitMonomial]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.prod_insert ha, unitMonomial_add, ih]
 
+omit [Algebra Λ K₂] [IsScalarTower Λ K K₂] in
 theorem unitMonomial_restrictExponent (T : K₂) (hT : T ≠ 0) (z : (Fin c.n → ℤ) × ℤ) (hz : IsSupportedOnLogCoords c.C.xs z) :
     unitMonomial (appendUnits (logCoordinateUnit c) (unitOfNeZero T hT)) (restrictExponent c.C.xs z) = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.laurentMonomial c T z := by
   have e1 : restrictExponent c.C.xs z = Fin.append (fun j => z.1 (logCoord c.C.xs j)) (fun _ => z.2) := rfl
@@ -61,16 +62,18 @@ theorem unitMonomial_restrictExponent (T : K₂) (hT : T ≠ 0) (z : (Fin c.n �
   simp only [unitMonomial, logCoordinateUnit, Units.coe_prod, Units.val_zpow_eq_zpow_val, Units.val_mk0, map_prod, map_zpow₀]
   rfl
 
+omit [Algebra Λ K₂] [IsScalarTower Λ K K₂] in
 theorem boundaryMonomial_eq_unitMonomial (T : K₂) (hT : T ≠ 0) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.boundaryMonomial c = unitMonomial (appendUnits (logCoordinateUnit c) (unitOfNeZero T hT)) (Fin.append (fun j => (c.C.α (logCoord c.C.xs j) : ℤ)) 0) := by
   have e1 : (Fin.append (fun j => (c.C.α (logCoord c.C.xs j) : ℤ)) 0 : Fin (c.C.xs.card + 1) → ℤ) =
       restrictExponent c.C.xs ((fun i => (c.C.α i : ℤ)), 0) := rfl
   rw [e1, unitMonomial_restrictExponent c T hT _ (fun i hi => by simp [c.C.α_zero i hi]), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.laurentMonomial, zpow_zero, mul_one,
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.boundaryMonomial]
-  simp only [zpow_natCast, map_prod, map_pow]
+  simp only [zpow_natCast]
   push_cast
   rfl
 
+omit [CharZero Λ] in
 theorem zpow_mem_of_inv_mem {B : Subalgebra Λ K₂} {x : K₂} (hx : x ∈ B) (hx' : x⁻¹ ∈ B) (m : ℤ) : x ^ m ∈ B := by
   rcases Int.eq_nat_or_neg m with ⟨N, rfl | rfl⟩
   · rw [zpow_natCast]; exact pow_mem hx N
@@ -120,7 +123,7 @@ theorem isNoetherianRing_punit : IsNoetherianRing PUnit.{u+1} :=
 
 theorem isAdicComplete_punit (I : Ideal PUnit.{u+1}) : IsAdicComplete I PUnit.{u+1} :=
   { haus' := fun x _ => Subsingleton.elim x 0
-    prec' := fun f _ => ⟨0, fun _ => show Submodule.Quotient.mk _ = Submodule.Quotient.mk _ from
+    prec' := fun _ _ => ⟨0, fun _ => show Submodule.Quotient.mk _ = Submodule.Quotient.mk _ from
       congrArg _ (Subsingleton.elim _ _)⟩ }
 
 theorem subsingleton_quotient_punit (I : Ideal PUnit.{u+1}) : Subsingleton (PUnit.{u+1} ⧸ I) :=
@@ -134,13 +137,13 @@ noncomputable def zeroChart (p n : ℕ) (i0 : Fin n) : Desingularization.LogReso
   xs_ne := Finset.singleton_nonempty i0
   τ := MvPolynomial.eval₂Hom (Int.castRingHom _) (fun _ => 0)
   fpair := by
-    haveI := subsingleton_quotient_punit (Ideal.span {(p : PUnit.{u+1})})
+    have := subsingleton_quotient_punit (Ideal.span {(p : PUnit.{u+1})})
     exact ⟨fun a b _ => Subsingleton.elim a b, isAdicComplete_punit _,
       fun a => ⟨fun _ => 0, Subsingleton.elim _ _, fun _ _ => funext fun _ => Subsingleton.elim _ _⟩⟩
   noeth := isNoetherianRing_punit
   α := fun i => if i = i0 then 1 else 0
   α_pos := by intro i hi; rw [Finset.mem_singleton.1 hi]; simp
-  α_zero := by intro i hi; rw [if_neg (fun h => hi (Finset.mem_singleton.2 h))]
+  α_zero := by intro i hi; rw [ite_eq_right (fun h => hi (Finset.mem_singleton.2 h))]
   g := 0
   complete := isAdicComplete_punit _
 
@@ -162,13 +165,16 @@ variable {Λ K K₂ : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field K₂
   [IsScalarTower Λ K K₂] [FaithfulSMul Λ K] [FaithfulSMul Λ K₂] [CharZero Λ] {p : ℕ} [Fact p.Prime]
   {π : IdealSheaf Λ K} {U : PointSpace Λ K} (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U)
 
+omit [FaithfulSMul Λ K₂] [Algebra Λ K₂] [IsScalarTower Λ K K₂] in
 theorem laurentMonomial_neg (T : K₂) (hT : T ≠ 0) (z : (Fin c.n → ℤ) × ℤ) (hz : IsSupportedOnLogCoords c.C.xs z) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.laurentMonomial c T (-z) = (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.laurentMonomial c T z)⁻¹ := by
   rw [← unitMonomial_restrictExponent c T hT _ hz, ← unitMonomial_restrictExponent c T hT _ (fun i hi => by simp [hz i hi]), map_neg, unitMonomial_neg]
 
+omit [FaithfulSMul Λ K₂] [Algebra Λ K₂] [IsScalarTower Λ K K₂] in
 theorem laurentMonomial_ne_zero (T : K₂) (hT : T ≠ 0) (z : (Fin c.n → ℤ) × ℤ) (hz : IsSupportedOnLogCoords c.C.xs z) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.laurentMonomial c T z ≠ 0 := by
   rw [← unitMonomial_restrictExponent c T hT _ hz]; exact unitMonomial_ne_zero _ _
 
+omit [FaithfulSMul Λ K₂] [IsScalarTower Λ K K₂] in
 theorem exists_zariskiChart_adjoinInv_of_zero_coords (T : K₂) (hT : T ≠ 0) {k : ℕ} (q : Fin 0 → (Fin c.n → ℤ) × ℤ) (w : Fin k → (Fin c.n → ℤ) × ℤ)
     (hw : ∀ m, IsSupportedOnLogCoords c.C.xs (w m)) (hk : 0 < k) (v : Fin k → ℤ)
     (hα : ((fun i => (c.C.α i : ℤ)), (0 : ℤ)) = ∑ m, v m • w m) (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.monomialAlgebra c T q w))

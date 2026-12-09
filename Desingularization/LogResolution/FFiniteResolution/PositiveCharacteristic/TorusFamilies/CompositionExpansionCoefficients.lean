@@ -39,7 +39,7 @@ theorem coeff_renameVars_inl_of_snd_eq_zero {σ β : Type} (F : MvPowerSeries σ
     · rfl
     · rw [h2]
   show (if h : ∃ d₀ : σ →₀ ℕ, Finsupp.mapDomain Sum.inl d₀ = d then coeff h.choose F else 0) = _
-  rw [dif_pos hex, (eq_fst_and_snd_eq_zero_of_mapDomain_inl d _ hex.choose_spec).1]
+  rw [dite_eq_left hex, (eq_fst_and_snd_eq_zero_of_mapDomain_inl d _ hex.choose_spec).1]
 
 theorem coeff_renameVars_inl_eq_zero {σ β : Type} (F : MvPowerSeries σ K) (d : σ ⊕ β →₀ ℕ)
     (h2 : (Finsupp.sumFinsuppEquivProdFinsupp d).2 ≠ 0) : coeff d (renameVars (Sum.inl : σ → σ ⊕ β) F) = 0 := by
@@ -47,7 +47,7 @@ theorem coeff_renameVars_inl_eq_zero {σ β : Type} (F : MvPowerSeries σ K) (d 
   have hex : ¬ ∃ d₀ : σ →₀ ℕ, Finsupp.mapDomain Sum.inl d₀ = d :=
     fun ⟨d₀, h⟩ => h2 (eq_fst_and_snd_eq_zero_of_mapDomain_inl d d₀ h).2
   show (if h : ∃ d₀ : σ →₀ ℕ, Finsupp.mapDomain Sum.inl d₀ = d then coeff h.choose F else 0) = _
-  rw [dif_neg hex]
+  rw [dite_eq_right hex]
 
 theorem coeff_compExpansion {σ β : Type} (τ₁ : K → MvPowerSeries σ K) (τ₂ : K → MvPowerSeries β K) (x : K) (d : σ ⊕ β →₀ ℕ) :
     coeff d (compExpansion τ₁ τ₂ x) = coeff (Finsupp.sumFinsuppEquivProdFinsupp d).1

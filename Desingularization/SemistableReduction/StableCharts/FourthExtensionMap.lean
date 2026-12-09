@@ -12,6 +12,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 theorem prod_pow_eq_pow_degree {e : ℕ} (r : ℝ) (d : Fin e →₀ ℕ) : ∏ i, r ^ d i = r ^ d.degree := by
   rw [Finsupp.degree_eq_sum, Finset.prod_pow_eq_pow_sum]
 
+omit [IsUltrametricDist Ω] in
 theorem exists_map_eq_of_coeff_mem {e : ℕ} (q : MvPolynomial (Fin e) Ω) (hq : ∀ d, q.coeff d ∈ K) :
     ∃ q' : MvPolynomial (Fin e) K, map (K.val : K →+* Ω) q' = q := by
   classical
@@ -89,7 +90,7 @@ theorem exists_algHom_eq_fourthExtensionMap (X : ChartTowerData p K a FF ℓA) {
   refine ⟨{ f with commutes' := fun c => ?_ }, hf⟩
   have hm : algebraMap k K c ∈ chartSubring X.C₃ := by
     show ((algebraMap k K c : K) : Ω) ∈ X.C₃.R
-    simpa using X.C₃.R.algebraMap_mem c
+    simp
   have h1 := hf ⟨_, hm⟩
   have h2 := X.h₄.const _ (isAdmissible_evalPoint_restrictPoint X.C₄ hσ1) c ⟨_, hm⟩ (liftToRefinement X ⟨_, hm⟩) rfl rfl
   change f (algebraMap k K c) = algebraMap k Ω c

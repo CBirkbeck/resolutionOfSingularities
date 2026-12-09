@@ -64,13 +64,13 @@ theorem mem_adjoin_and_exists_monic_residue_root_of_norm_eq_one [CompleteSpace �
     refine sum_mem fun i _ => mul_mem ?_ (pow_mem (mem_adjoin_simple_self Kc t) _)
     have : φ (a i) = algebraMap Kc Ω (evalIntoClosure K₀ s (a i)) := (coe_evalIntoClosure (a i)).symm
     rw [this]; exact IntermediateField.algebraMap_mem (Kc⟮t⟯) _
-  haveI := IntermediateField.adjoin.finiteDimensional hti
+  have := IntermediateField.adjoin.finiteDimensional hti
   have hyi : IsIntegral Kc y := by
     have : IsIntegral Kc (⟨y, hymem⟩ : Kc⟮t⟯) := Algebra.IsIntegral.isIntegral _
     exact (isIntegral_algHom_iff (Kc⟮t⟯).val Subtype.val_injective).2 this
-  letI := nontriviallyNormedFieldOfExistsOneLtNorm Kc (exists_one_lt_norm_mem_closureAdjoinRange honto)
-  haveI : CompleteSpace Kc := isClosed_closureAdjoinRange.completeSpace_coe
-  haveI : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : Ω) b c⟩
+  let := nontriviallyNormedFieldOfExistsOneLtNorm Kc (exists_one_lt_norm_mem_closureAdjoinRange honto)
+  have : CompleteSpace Kc := isClosed_closureAdjoinRange.completeSpace_coe
+  have : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : Ω) b c⟩
   have hcoef1 := norm_charpoly_coeff_le_one (K := Kc) A₀ γ hγ y hyi hy1.le (by rw [hAA]; exact hA)
   rw [hAA, Matrix.charpoly_map] at hcoef1
   set χ := A.charpoly
@@ -99,7 +99,7 @@ theorem mem_adjoin_and_exists_monic_residue_root_of_norm_eq_one [CompleteSpace �
   have hyp : ∀ k : ℕ, ‖y ^ k‖ ≤ 1 := fun k => by rw [norm_pow, hy1, one_pow]
   have hφ1 : ∀ i, ‖φ (χ.coeff i)‖ ≤ 1 := fun i => norm_aeval_le_one K₀ hs1 (hχ1 i)
   have hterm : ∀ i : Fin n, ‖φ (χ.coeff i) * y ^ (i : ℕ)‖ ≤ 1 := fun i => by
-    rw [norm_mul]; exact mul_le_one₀ (hφ1 i) (norm_nonneg _) (hyp i)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hφ1 i)).trans (hyp i)
   refine ⟨hymem, X ^ n + ∑ i : Fin n, C (coeffReduction K₀ (χ.coeff i)) * X ^ (i : ℕ), monic_X_pow_add_sum_C_mul_X_pow n _, ?_, ?_⟩
   · rw [eval₂_eq_eval_map, eval_map_X_pow_add_sum_C_mul_X_pow]
     have h1 := congrArg residue hev
@@ -115,7 +115,7 @@ theorem mem_adjoin_and_exists_monic_residue_root_of_norm_eq_one [CompleteSpace �
     rw [natDegree_X_pow_add_sum_C_mul_X_pow, coeff_X_pow_add_sum_C_mul_X_pow]
     by_cases hin : i = n
     · subst hin; simp
-    · rw [if_neg hin, zero_add]
+    · rw [ite_eq_right hin, zero_add]
       split_ifs with hlt
       · exact (totalDegree_coeffReduction_le K₀ _).trans (hχdeg i)
       · simp

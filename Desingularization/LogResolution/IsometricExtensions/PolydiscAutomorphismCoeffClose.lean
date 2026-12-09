@@ -8,6 +8,7 @@ section
 variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] [hp : Fact p.Prime] [CharP P p]
   [PerfectRing P p] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [CompleteSpace P] in
 lemma constantCoeff_jacobian_taylor_sub_C (w : Fin j → G.O) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian fun m => G.taylor (G.ψ (w m)) - C (G.ψ (w m))) =
       toGaussField G (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian fun m => (w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (hasBoundedCoeffs_jacobian fun m => hasBoundedCoeffs_of_mem_boundedSubalgebra G (w m)) := by
@@ -23,7 +24,7 @@ lemma constantCoeff_jacobian_taylor_sub_C (w : Fin j → G.O) :
   congr 1; ext a b
   simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, M0]
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, zero_add, map_sub, coeff_C,
-    if_neg (by simp [Finsupp.single_eq_zero])]
+    ite_eq_right (by simp [Finsupp.single_eq_zero])]
   have := coeff_single_one_taylor_toGaussField G (hasBoundedCoeffs_of_mem_boundedSubalgebra G (w a)) b
   rw [sub_zero]
   simp only [Finsupp.coe_zero, Pi.zero_apply, zero_add, Nat.cast_one, one_mul]

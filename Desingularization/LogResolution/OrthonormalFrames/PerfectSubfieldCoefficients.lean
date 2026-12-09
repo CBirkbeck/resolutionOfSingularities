@@ -15,12 +15,14 @@ lemma apply_lt_pow_degree_succ (J : Fin j →₀ ℕ) : ∀ i, J i < p ^ (J.degr
   have h2 := Finsupp.le_degree i J
   omega
 
+omit [IsUltrametricDist P] in
 lemma coeff_pow_char_pow_eq_zero_of_lt (N : ℕ) (Q : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (J : Fin j →₀ ℕ) (hJ : ∀ i, J i < p ^ N) (h0 : J ≠ 0) :
     coeff J (Q ^ p ^ N) = 0 := by
   have := Desingularization.LogResolution.FiberSystems.TaylorLevelComponents.coeff_mul_pow_char_pow (p := p) N (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) Q J hJ
   rw [one_mul] at this
-  rw [this, coeff_one, if_neg h0, zero_mul]
+  rw [this, coeff_one, ite_eq_right h0, zero_mul]
 
+omit [CharP P p] hp in
 lemma exists_pow_pow_eq_of_mem_perfectSubfield (T : UltrametricSetting p η n n' j) : ∀ N : ℕ, ∀ x ∈ T.P₀, ∃ y ∈ T.P₀, y ^ p ^ N = x
   | 0 => fun x hx => ⟨x, hx, by simp⟩
   | N + 1 => fun x hx => by
@@ -36,7 +38,7 @@ theorem ringHom_apply_eq_C_of_mem_perfectSubfield (T : UltrametricSetting p η n
   · subst h0; rw [coeff_zero_eq_constantCoeff_apply, htc, coeff_zero_C]
   · obtain ⟨y, hy, hyx⟩ := exists_pow_pow_eq_of_mem_perfectSubfield T (J.degree + 1) _ hx
     have e : x = (⟨y, T.le₁ hy⟩ : T.K') ^ p ^ (J.degree + 1) := Subtype.ext (by simp [hyx])
-    rw [e, map_pow, coeff_pow_char_pow_eq_zero_of_lt _ _ J (apply_lt_pow_degree_succ J) h0, coeff_C, if_neg h0]
+    rw [e, map_pow, coeff_pow_char_pow_eq_zero_of_lt _ _ J (apply_lt_pow_degree_succ J) h0, coeff_C, ite_eq_right h0]
 
 theorem coeff_ringHom_apply_mem_coeffField (T : UltrametricSetting p η n n' j) (tay' : T.K' →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (htc : ∀ x, constantCoeff (tay' x) = x) (htu : ∀ m, tay' (T.u m) = C (T.u m : P) + X m)

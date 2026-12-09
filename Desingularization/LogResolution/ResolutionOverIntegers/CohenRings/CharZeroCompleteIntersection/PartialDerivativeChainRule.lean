@@ -26,7 +26,7 @@ theorem derivation_aeval {K : Type u} [CommRing K] {σ τ : Type*} [Fintype σ]
       · simp [Ne.symm h, h, mul_comm]
     rw [map_mul, MvPolynomial.aeval_X, Derivation.leibniz, hp]
     simp only [key, mul_add, Finset.sum_add_distrib, mul_ite, mul_zero, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true, smul_eq_mul]
+      Finset.mem_univ, ite_true, smul_eq_mul]
     rw [add_comm]
     congr 1
     · rw [Finset.mul_sum]

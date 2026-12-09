@@ -52,7 +52,7 @@ theorem map_mem_idealIntegralClosure (hIc : IntegralClosureProperties k) [Faithf
 theorem eq_of_dominates_of_mem_prodAffineSpace (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hV : VarietyProperties k) [FaithfulSMul k K] {X : PointSpace k K} (hX : IsNormalVariety X) {l : ℕ}
     {v : Fin l → K'} {R₁ R₂ S : Subalgebra k K'} (h₁ : R₁ ∈ prodAffineSpace X v) (h₂ : R₂ ∈ prodAffineSpace X v) (hS : IsLocalSubalgebra S)
     (d₁ : Dominates S R₁) (d₂ : Dominates S R₂) : R₁ = R₂ := by
-  haveI : FaithfulSMul k K' := RadiusTorsor.faithfulSMul_of_faithfulSMul (K := K)
+  have : FaithfulSMul k K' := RadiusTorsor.faithfulSMul_of_faithfulSMul (K := K)
   obtain ⟨A₁, -, hA₁X, hs₁⟩ := h₁
   obtain ⟨A₂, -, hA₂X, hs₂⟩ := h₂
   have hl₁ := (hB.spec_iff.1 hs₁).1

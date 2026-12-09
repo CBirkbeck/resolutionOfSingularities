@@ -9,16 +9,18 @@ section
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] {p : ℕ} [hp : Fact p.Prime] [CharP F p]
   {j : ℕ}
 
+omit [CharP F p] [IsUltrametricDist F] hp in
 lemma norm_prod_pow_le_one {u : Fin j → F} (hu : ∀ m, ‖u m‖ ≤ 1) (I : Fin j → Fin p) :
     ‖∏ m, u m ^ (I m : ℕ)‖ ≤ 1 :=
   norm_prod_le_one _ _ fun m _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hu m)
 
+omit [CharP F p] hp in
 lemma residue_sum_monomial_mul_pow {u : Fin j → F} (hu : ∀ m, ‖u m‖ ≤ 1) (a : (Fin j → Fin p) → F) (ha : ∀ I, ‖a I‖ ≤ 1) :
     residue (∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p) = ∑ I, (∏ m, residue (u m) ^ (I m : ℕ)) * residue (a I) ^ p := by
   have hap : ∀ I, ‖a I ^ p‖ ≤ 1 := fun I => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha I)
   rw [residue_sum _ _ fun I _ => by
-    rw [norm_mul]; exact mul_le_one₀ (norm_prod_pow_le_one hu I) (norm_nonneg _) (hap I)]
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (norm_prod_pow_le_one hu I)).trans (hap I)]
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [residue_mul (norm_prod_pow_le_one hu I) (hap I), residue_pow (ha I),
     residue_prod _ _ fun m _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hu m)]
@@ -27,7 +29,7 @@ lemma residue_sum_monomial_mul_pow {u : Fin j → F} (hu : ∀ m, ‖u m‖ ≤ 
 
 lemma isPBasis_residue {u : Fin j → F} (h : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) : UnipotentFrames.IsPBasis p (fun i => residue (u i)) := by
   have hp0 : p ≠ 0 := hp.out.ne_zero
-  haveI : NeZero p := ⟨hp0⟩
+  have : NeZero p := ⟨hp0⟩
   have hu : ∀ m, ‖u m‖ ≤ 1 := fun m => (h.2 (fun _ => 0) (fun _ => 0)).2 m
   have hle : ∀ (a : (Fin j → Fin p) → F) J, ‖∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p‖ ≤ 1 → ‖a J‖ ≤ 1 :=
     fun a J hz => (pow_le_one_iff_of_nonneg (norm_nonneg _) hp0).1 ((h.2 a J).1.trans hz)
@@ -50,7 +52,7 @@ lemma isPBasis_residue {u : Fin j → F} (h : Desingularization.NonarchimedeanAn
   have hb'z : ‖∑ I, (∏ m, u m ^ (I m : ℕ)) * b' I ^ p‖ ≤ 1 :=
     norm_sum_le_one _ _ fun I _ => by
       rw [norm_mul, norm_pow]
-      exact mul_le_one₀ (norm_prod_pow_le_one hu I) (by positivity) (pow_le_one₀ (norm_nonneg _) (hb'1 I))
+      exact (mul_le_of_le_one_left (by positivity) (norm_prod_pow_le_one hu I)).trans (pow_le_one₀ (norm_nonneg _) (hb'1 I))
   have hw1 : ‖w‖ ≤ 1 := by
     rw [hw', sub_eq_add_neg]
     exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hz (by rw [norm_neg]; exact hb'z))
@@ -61,7 +63,7 @@ lemma isPBasis_residue {u : Fin j → F} (h : Desingularization.NonarchimedeanAn
   have hJ : ‖a J - b' J‖ < 1 := by
     have h1 : ‖a J - b' J‖ ^ p < 1 := lt_of_le_of_lt (h.2 (fun I => a I - b' I) J).1 hlt
     by_contra hc
-    push_neg at hc
+    push Not at hc
     exact absurd h1 (not_lt.2 (one_le_pow₀ hc))
   rw [← hb'2 J]
   exact (residue_congr (hab J) (hb'1 J) hJ).symm

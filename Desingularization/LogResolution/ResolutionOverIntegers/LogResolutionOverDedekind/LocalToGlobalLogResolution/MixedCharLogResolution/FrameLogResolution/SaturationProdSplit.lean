@@ -58,9 +58,9 @@ theorem saturationAddProdSplit : SaturationAddProdSplit := by
     let g : (Fin r₁ → ℤ) → (Fin (r₁ + b) → ℤ) := fun s =>
       if hs : s ∈ T.image (projCastAdd r₁ b) then (hsec s hs).choose else 0
     have hgT : ∀ s ∈ T.image (projCastAdd r₁ b), g s ∈ T := fun s hs => by
-      simp only [g, dif_pos hs]; exact (hsec s hs).choose_spec.1
+      simp only [g, dite_eq_left hs]; exact (hsec s hs).choose_spec.1
     have hgp : ∀ s ∈ T.image (projCastAdd r₁ b), projCastAdd r₁ b (g s) = s := fun s hs => by
-      simp only [g, dif_pos hs]; exact (hsec s hs).choose_spec.2
+      simp only [g, dite_eq_left hs]; exact (hsec s hs).choose_spec.2
     let c : (Fin (r₁ + b) → ℤ) → ℕ := fun t => ∑ s ∈ T.image (projCastAdd r₁ b) with g s = t, c' s
     have hsum : ∑ t ∈ T, c t • t = ∑ s ∈ T.image (projCastAdd r₁ b), c' s • g s :=
       sum_sum_filter_nsmul_eq_sum_nsmul hgT c' id

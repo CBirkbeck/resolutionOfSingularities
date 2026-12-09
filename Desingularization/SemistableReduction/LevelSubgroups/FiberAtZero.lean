@@ -8,15 +8,18 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma coeff_fiberAt_zero (hj : j ≤ n) (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     coeff I (restrictFiberAt hj 0 F) = coeff (Finsupp.mapDomain Subtype.val I) F := by
   show Desingularization.NonarchimedeanAnalysis.evalTsum 0 (frameCoeff hj F I) = _
   rw [evalAt_zero_eq_constantCoeff, ← coeff_zero_eq_constantCoeff_apply, coeff_fiberCoeff_eq_coeff_add, Finsupp.mapDomain_zero, zero_add]
 
+omit [IsUltrametricDist P] in
 lemma fiberAt_zero_sum (hj : j ≤ n) {ι : Type*} (s : Finset ι) (F : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) :
     restrictFiberAt hj 0 (∑ i ∈ s, F i) = ∑ i ∈ s, restrictFiberAt hj 0 (F i) := by
   ext I; rw [map_sum, coeff_fiberAt_zero, map_sum]; simp only [coeff_fiberAt_zero]
 
+omit [IsUltrametricDist P] in
 lemma coeff_mul_of_onlyIn {F G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} F) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     coeff (Finsupp.mapDomain Subtype.val I) (F * G) =
       constantCoeff F * coeff (Finsupp.mapDomain Subtype.val I) G := by

@@ -27,7 +27,7 @@ theorem sumFinsuppEquivProdFinsupp_sumInrFinsupp_snd (d : β →₀ ℕ) : (Fins
   simp [sumInrFinsupp]
 
 theorem sumInrFinsupp_apply_inr (d : β →₀ ℕ) (b : β) : sumInrFinsupp (σ := σ) d (Sum.inr b) = d b := by
-  simp [sumInrFinsupp, Finsupp.sumFinsuppEquivProdFinsupp_symm_inr]
+  simp [sumInrFinsupp]
 
 theorem coeff_sumInrFinsupp_compExpansion {τ₁ : K → MvPowerSeries σ K} (h₁ : IsConstantCoeffSection τ₁) (τ₂ : K → MvPowerSeries β K) (f : K)
     (d : β →₀ ℕ) : coeff (sumInrFinsupp d) (compExpansion τ₁ τ₂ f) = coeff d (τ₂ f) := by
@@ -42,16 +42,16 @@ theorem compExpansion_one (τ₁ : PowerSeriesHom k K σ) (τ₂ : PowerSeriesHo
   ext D
   rw [coeff_compExpansion, map_one, coeff_one]
   by_cases h2 : (Finsupp.sumFinsuppEquivProdFinsupp D).2 = 0
-  · rw [if_pos h2, map_one, coeff_one, coeff_one]
+  · rw [ite_eq_left h2, map_one, coeff_one, coeff_one]
     by_cases h1 : (Finsupp.sumFinsuppEquivProdFinsupp D).1 = 0
     · have : D = 0 := by
         apply Finsupp.sumFinsuppEquivProdFinsupp.injective
         rw [sumFinsuppEquivProdFinsupp_zero]; exact Prod.ext h1 h2
-      rw [if_pos h1, if_pos this]
+      rw [ite_eq_left h1, ite_eq_left this]
     · have : D ≠ 0 := by rintro rfl; rw [sumFinsuppEquivProdFinsupp_zero] at h1; exact h1 rfl
-      rw [if_neg h1, if_neg this]
+      rw [ite_eq_right h1, ite_eq_right this]
   · have : D ≠ 0 := by rintro rfl; rw [sumFinsuppEquivProdFinsupp_zero] at h2; exact h2 rfl
-    rw [if_neg h2, map_zero, map_zero, coeff_one, if_neg this]
+    rw [ite_eq_right h2, map_zero, map_zero, coeff_one, ite_eq_right this]
 
 theorem hasCoeffsIn_C_inv_mul_compExpansion_mul {z : Subalgebra k K} (τ₁ : PowerSeriesHom k K σ) (τ₂ : PowerSeriesHom k K β) (hk₁ : Preserves τ₁ (z : Set K))
     (hk₂ : Preserves τ₂ (z : Set K)) {n : K} (hn : n ≠ 0) (hs₁ : IsUnitMultiple (z : Set K) τ₁ n)

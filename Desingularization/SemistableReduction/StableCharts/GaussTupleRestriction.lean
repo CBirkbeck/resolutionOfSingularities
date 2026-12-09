@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 namespace MonomialElements
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_aeval_div_aeval_of_mem_adjoinTuple {F : IntermediateField k Ω} {m : ℕ} (b : Fin m → Ω) {f : Ω} (hf : f ∈ adjoinTuple F b) :
     ∃ r s : MvPolynomial (Fin m) F, f = aeval b r / aeval b s := by
   rw [adjoinTuple, ← restrictScalars_adjoin_eq_sup] at hf

@@ -12,9 +12,11 @@ section
 variable {π : IdealSheaf k K} {A : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)}
   {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_of_isToricLogChart (h : IsToricLogChart T π A e Q y W a₀) {a : Fin r → ℤ} (ha : a ∈ Q) : laurentMonomial e a ∈ A :=
   h.2.2.2.2.2.1 a ha
 
+omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_boundaryMonoid_of_isToricLogChart (h : IsToricLogChart T π A e Q y W a₀) {R : Subalgebra k K} (hR : R ∈ spec A) (hπ : π R ⊆ R)
     {a : Fin r → ℤ} (ha : a ∈ Q) : laurentMonomial e a ∈ boundaryMonoid π R := by
   have hAR := le_of_mem_spec hR
@@ -165,7 +167,7 @@ theorem exists_isUnitIn_weightedOrderSum_pos_of_not_le (hL : OrdIsMonoidValuatio
   obtain ⟨⟨m, hm, hmu, hmc⟩, -⟩ := hGS.gen R hRV ρ₁ hρ₁V hRρ₁
   have hclaim : ∃ ξ₀ ∈ components V (πb) η, ¬ ρ₁ ≤ ξ₀ := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨⟨mη, hmη, -, hmηc⟩, -⟩ := hGS.gen R hRV η hηV hRη
     have hmηρ : mη ∈ boundaryMonoid (πb) ρ₁ := boundaryMonoid_subset_of_le hI hGS hRV hρ₁V hRρ₁ hmη
     obtain ⟨η'', hη''V, hρη'', hη''S, -, hη''c⟩ := hGS.face ρ₁ hρ₁V mη hmηρ

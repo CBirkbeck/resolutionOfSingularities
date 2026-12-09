@@ -11,6 +11,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.WeightedNorm
 section
 variable {n : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E] {r : ℝ}
 
+omit [IsUltrametricDist E] in
 lemma weightedNorm_C (hr0 : 0 < r) (hr1 : r ≤ 1) (c : E) : Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm r (C c : MvPowerSeries (Fin n) E) = ‖c‖ := by
   refine le_antisymm (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm_le fun I => ?_) ?_
   · rw [coeff_C]
@@ -19,9 +20,10 @@ lemma weightedNorm_C (hr0 : 0 < r) (hr1 : r ≤ 1) (c : E) : Desingularization.P
     · simp
   · simpa using Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.le_weightedSupNorm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C (σ := Fin n) c) hr0.le hr1 0
 
+omit [IsUltrametricDist E] in
 lemma weightedNorm_le_one_of_norm_coeff_le_one {f : MvPowerSeries (Fin n) E} (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
     (h : ∀ I, ‖coeff I f‖ ≤ 1) : Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm r f ≤ 1 :=
-  Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm_le fun I => mul_le_one₀ (h I) (pow_nonneg hr0 _) (pow_le_one₀ hr0 hr1)
+  Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm_le fun I => (mul_le_of_le_one_left (pow_nonneg hr0 _) (h I)).trans (pow_le_one₀ hr0 hr1)
 
 lemma weightedNorm_C_add_X_le_one (hr0 : 0 ≤ r) (hr1 : r ≤ 1) {c : E} (hc : ‖c‖ ≤ 1) (s : Fin n) :
     Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm r (C c + X s : MvPowerSeries (Fin n) E) ≤ 1 := by
@@ -38,24 +40,28 @@ variable {p : ℕ} [hp : Fact p.Prime] {Ω : Type u} [NormedField Ω] [IsUltrame
   {n : ℕ} {r : ℝ} {O : Subring (MvPowerSeries (Fin n) Ω)}
   {H : Type u} [NormedField H] [IsUltrametricDist H] [CharP H p] (ψ : O →+* H)
 
+omit [IsUltrametricDist Ω] in
 lemma X_mem (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (s : Fin n) : (X s : MvPowerSeries (Fin n) Ω) ∈ O :=
   (hO _).2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X s)
 
+omit [CharP Ω p] hp [IsUltrametricDist Ω] in
 lemma monomial_mem (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (J : Fin n → Fin p) :
     monomial (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent J) (1 : Ω) ∈ O := (hO _).2 (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.hasBoundedCoeffs_monomial _)
 
+omit [IsUltrametricDist Ω] [CharP Ω p] hp in
 lemma monomial_eq_prod_X_pow (J : Fin n → Fin p) :
     monomial (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent J) (1 : Ω) = ∏ s, (X s : MvPowerSeries (Fin n) Ω) ^ (J s : ℕ) := by
   rw [monomial_one_eq, Finsupp.prod_fintype _ _ (fun _ => pow_zero _)]
   simp [Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent_apply]
 
+omit [IsUltrametricDist H] [CharP H p] [CharP Ω p] hp [IsUltrametricDist Ω] in
 lemma map_monomial_eq_prod_pow (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (J : Fin n → Fin p) :
     ψ ⟨monomial (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent J) (1 : Ω), monomial_mem hO J⟩ = ∏ s, ψ ⟨X s, X_mem hO s⟩ ^ (J s : ℕ) := by
   have : (⟨monomial (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent J) (1 : Ω), monomial_mem hO J⟩ : O) = ∏ s, (⟨X s, X_mem hO s⟩ : O) ^ (J s : ℕ) := by
     apply Subtype.ext; push_cast; exact monomial_eq_prod_X_pow J
   rw [this, map_prod]; simp only [map_pow]
 
-include hp in
+omit [IsUltrametricDist Ω] [CharP Ω p] [IsUltrametricDist H] [CharP H p] in
 lemma exists_common_denominator (hfrac : ∀ x : H, ∃ f d : O, ψ d ≠ 0 ∧ x = ψ f / ψ d) {ι : Type} [Fintype ι]
     [DecidableEq ι] (b : ι → H) : ∃ D : O, ψ D ≠ 0 ∧ ∀ i, ∃ g : O, ψ g = ψ D * b i := by
   choose f d hd hb using fun i => hfrac (b i)
@@ -65,6 +71,7 @@ lemma exists_common_denominator (hfrac : ∀ x : H, ∃ f d : O, ψ d ≠ 0 ∧ 
   field_simp
   exact (mul_div_cancel_right₀ _ (hd i)).symm
 
+omit [IsUltrametricDist H] [CharP H p] in
 theorem pow_degree_mul_norm_pow_le_norm_sum (hr0 : 0 < r) (hr1 : r ≤ 1) (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f)
     (hψ : ∀ f : O, ‖ψ f‖ = Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm r (f : MvPowerSeries (Fin n) Ω))
     (hfrac : ∀ x : H, ∃ f d : O, ψ d ≠ 0 ∧ x = ψ f / ψ d)
@@ -91,6 +98,7 @@ theorem pow_degree_mul_norm_pow_le_norm_sum (hr0 : 0 < r) (hr1 : r ≤ 1) (hO : 
       = r ^ (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent K).degree * (‖ψ D‖ ^ p * ‖b K‖ ^ p) := by ring
     _ ≤ _ := h1
 
+omit [IsUltrametricDist H] [CharP H p] [IsUltrametricDist Ω] in
 theorem exists_eq_sum_monomial_mul_pow (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (rt : Ω → Ω) (hrt : ∀ c, rt c ^ p = c)
     (hfrac : ∀ x : H, ∃ f d : O, ψ d ≠ 0 ∧ x = ψ f / ψ d) (x : H) :
     ∃ c : (Fin n → Fin p) → H, x = ∑ J, (∏ s, ψ ⟨X s, X_mem hO s⟩ ^ (J s : ℕ)) * c J ^ p := by

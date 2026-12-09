@@ -49,25 +49,31 @@ noncomputable abbrev torsorCoordRingToAway (G : NaturalPolydiscChart p B N S₁)
 noncomputable abbrev lambdaVar (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) (k : Fin n ⊕ Fin r') : TorsorCoordRing p C r' :=
   algebraMap _ _ (MvPolynomial.X k : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C))
 
+omit [Fact (Nat.Prime p)] in
 theorem structureMap_apply (G : NaturalPolydiscChart p B N S₁) (y : S₁) :
     structureMap G y = G.φ (Ideal.Quotient.mk (Ideal.span {G.FFn}) y) := rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem reductionToAway_apply (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (x : localizedQuotient G) :
     reductionToAway G r' x = awayMapBaseChange G r' (G.modπ (Ideal.Quotient.mk _ x)) := rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem reductionToAway_chartMap_monomial_eq_zero (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : reductionToAway G r' (structureMap G (G.ι₁ (∏ k, C.coord k ^ C.α k))) = 0 := by
   rw [reductionToAway_apply]
   exact (congrArg (awayMapBaseChange G r') ((congrArg G.modπ (Ideal.Quotient.eq_zero_iff_mem.mpr
     (by rw [structureMap_apply]; exact Ideal.mem_span_singleton_self _))).trans (map_zero _))).trans (map_zero _)
 
+omit [Fact (Nat.Prime p)] in
 theorem awayMapBaseChange_algebraMap (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (z : MvPolynomial (Fin nB) (QuotientPMonomial p C)) :
     awayMapBaseChange G r' (algebraMap _ _ z) = algebraMap _ _ (MvPolynomial.map (algebraMap (QuotientPMonomial p C) (TorsorCoordRing p C r')) z) := by
   simp only [awayMapBaseChange, Localization.awayMap, IsLocalization.Away.map, IsLocalization.map_eq]
 
+omit [Fact (Nat.Prime p)] in
 theorem algebraMap_quotientPMonomial_eq_C (r' : ℕ) (x : QuotientPMonomial p C) :
     algebraMap (QuotientPMonomial p C) (TorsorCoordRing p C r') x = algebraMap _ _ (MvPolynomial.C x : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C)) :=
   rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem reductionToAway_chartMap (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (s : S) :
     reductionToAway G r' (structureMap G (G.ι₁ s)) = torsorCoordRingToAway G r' (ofChartRing (p := p) (r' := r') C s) := by
   have h : G.modπ (Ideal.Quotient.mk _ (structureMap G (G.ι₁ s))) =
@@ -75,12 +81,14 @@ theorem reductionToAway_chartMap (G : NaturalPolydiscChart p B N S₁) (r' : ℕ
   rw [reductionToAway_apply, h, awayMapBaseChange_algebraMap, MvPolynomial.map_C]
   rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem reductionToAway_polydiscVar (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (i : Fin nB) :
     reductionToAway G r' (structureMap G (G.bv i)) = algebraMap _ _ (MvPolynomial.X i : MvPolynomial (Fin nB) (TorsorCoordRing p C r')) := by
   have h : G.modπ (Ideal.Quotient.mk _ (structureMap G (G.bv i))) =
       algebraMap _ _ (MvPolynomial.X i : MvPolynomial (Fin nB) (QuotientPMonomial p C)) := G.hmod_b i
   rw [reductionToAway_apply, h, awayMapBaseChange_algebraMap, MvPolynomial.map_X]
 
+omit [Fact (Nat.Prime p)] in
 theorem lift_monomial (G : NaturalPolydiscChart p B N S₁) :
     G.tS (∏ k, C.coord k ^ C.α k) = structureMap G (G.ι₁ (∏ k, C.coord k ^ C.α k)) * ∏ k, G.u k ^ C.α k := by
   simp only [map_prod, map_pow, ← Finset.prod_mul_distrib]
@@ -92,11 +100,14 @@ theorem lift_monomial (G : NaturalPolydiscChart p B N S₁) :
 
 noncomputable def liftMap (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : S →+* Localization.Away (denominatorPoly G r') := (reductionToAway G r').comp G.tS
 
+omit [Fact (Nat.Prime p)] in
 theorem liftMap_apply (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (s : S) : liftMap G r' s = reductionToAway G r' (G.tS s) := rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem liftMap_monomial_eq_zero (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : liftMap G r' (∏ k, C.coord k ^ C.α k) = 0 := by
   rw [liftMap_apply, lift_monomial, map_mul, reductionToAway_chartMap_monomial_eq_zero, zero_mul]
 
+omit [Fact (Nat.Prime p)] in
 theorem liftMap_p_eq_zero (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : liftMap G r' (p : S) = 0 := by
   have h := G.lift_equation
   rw [StrictLogChart.definingEquation, StrictLogChart.monomial, map_sub, map_mul, sub_eq_zero] at h
@@ -112,9 +123,11 @@ noncomputable def liftMapModP (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) :
       · rw [Set.mem_singleton_iff] at hx; subst hx; exact liftMap_monomial_eq_zero G r'
     exact fun a ha => hle ha)
 
+omit [Fact (Nat.Prime p)] in
 theorem liftMapModP_mk (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (s : S) : liftMapModP G r' (Ideal.Quotient.mk _ s) = liftMap G r' s :=
   Ideal.Quotient.lift_mk _ _ _
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_reductionToAway_unit (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) {i : Fin n} (hi : i ∈ C.xs) : IsUnit (reductionToAway G r' (G.u i)) :=
   (G.hu i hi).1.map _
 
@@ -123,12 +136,14 @@ noncomputable def variableImage (G : NaturalPolydiscChart p B N S₁) (r' : ℕ)
       else torsorCoordRingToAway G r' (lambdaVar (p := p) C r' (Sum.inl i))
   | Sum.inr e => torsorCoordRingToAway G r' (lambdaVar (p := p) C r' (Sum.inr e))
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_lambdaVar_inl (r' : ℕ) {i : Fin n} (hi : i ∈ C.xs) : IsUnit (lambdaVar (p := p) C r' (Sum.inl i)) :=
   isUnit_of_dvd_unit (map_dvd (algebraMap _ (TorsorCoordRing p C r'))
     ((Finset.dvd_prod_of_mem (fun k => (MvPolynomial.X (Sum.inl k) : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C))) hi).mul_right
       (∏ e : Fin r', MvPolynomial.X (Sum.inr e))))
     (IsLocalization.Away.algebraMap_isUnit _)
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_lambdaVar_inr (r' : ℕ) (e : Fin r') : IsUnit (lambdaVar (p := p) C r' (Sum.inr e)) :=
   isUnit_of_dvd_unit (map_dvd (algebraMap _ (TorsorCoordRing p C r'))
     ((Finset.dvd_prod_of_mem (fun k => (MvPolynomial.X (Sum.inr k) : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C)))
@@ -139,11 +154,12 @@ noncomputable abbrev polynomialPart (G : NaturalPolydiscChart p B N S₁) (r' : 
     MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C) →+* Localization.Away (denominatorPoly G r') :=
   MvPolynomial.eval₂Hom (liftMapModP G r') (variableImage G r')
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_eval_prod_X_logCoords (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) :
     IsUnit (polynomialPart G r' ((∏ i ∈ C.xs, MvPolynomial.X (Sum.inl i)) * ∏ e : Fin r', MvPolynomial.X (Sum.inr e))) := by
   rw [map_mul, map_prod, map_prod]
   refine IsUnit.mul (IsUnit.prod_iff.mpr fun i hi => ?_) (IsUnit.prod_iff.mpr fun e _ => ?_)
-  · rw [MvPolynomial.eval₂Hom_X', variableImage, if_pos hi]
+  · rw [MvPolynomial.eval₂Hom_X', variableImage, ite_eq_left hi]
     exact ((isUnit_lambdaVar_inl r' hi).map _).mul
       (isUnit_reductionToAway_unit G r' hi).ringInverse
   · rw [MvPolynomial.eval₂Hom_X', variableImage]
@@ -152,9 +168,11 @@ theorem isUnit_eval_prod_X_logCoords (G : NaturalPolydiscChart p B N S₁) (r' :
 noncomputable def expansionMap (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : TorsorCoordRing p C r' →+* Localization.Away (denominatorPoly G r') :=
   IsLocalization.Away.lift _ (isUnit_eval_prod_X_logCoords G r')
 
+omit [Fact (Nat.Prime p)] in
 theorem expansionMap_ofChartRing (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (s : S) : expansionMap G r' (ofChartRing (p := p) (r' := r') C s) = liftMap G r' s := by
   rw [expansionMap, IsLocalization.Away.lift_eq, MvPolynomial.eval₂Hom_C, liftMapModP_mk]
 
+omit [Fact (Nat.Prime p)] in
 theorem expansionMap_lambdaVar (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (k : Fin n ⊕ Fin r') :
     expansionMap G r' (lambdaVar (p := p) C r' k) = variableImage G r' k := by
   rw [expansionMap, IsLocalization.Away.lift_eq, MvPolynomial.eval₂Hom_X']
@@ -175,11 +193,12 @@ theorem isTauOfNaturalChart_toLocalTranslation (G : NaturalPolydiscChart p B N S
     exact hμ _
   · have h2 : ev₀ (G.modπ (Ideal.Quotient.mk _ (G.u i))) = ev (reductionToAway G r' (G.u i)) := (hμ _).symm
     have h4 : expansionMap G r' (lambdaVar (p := p) C r' (Sum.inl i)) * reductionToAway G r' (G.u i) = torsorCoordRingToAway G r' (lambdaVar (p := p) C r' (Sum.inl i)) := by
-      rw [expansionMap_lambdaVar, variableImage, if_pos hi, mul_assoc, Ring.inverse_mul_cancel _ (isUnit_reductionToAway_unit G r' hi), mul_one]
+      rw [expansionMap_lambdaVar, variableImage, ite_eq_left hi, mul_assoc, Ring.inverse_mul_cancel _ (isUnit_reductionToAway_unit G r' hi), mul_one]
     have h3 : ev (expansionMap G r' (lambdaVar (p := p) C r' (Sum.inl i))) * ev (reductionToAway G r' (G.u i)) =
         ev (torsorCoordRingToAway G r' (lambdaVar (p := p) C r' (Sum.inl i))) := (map_mul ev _ _).symm.trans (congrArg ev h4)
     exact (congrArg (fun t => ev (expansionMap G r' (lambdaVar (p := p) C r' (Sum.inl i))) * t) h2).trans h3
 
+omit [Fact (Nat.Prime p)] in
 theorem definingEquation_mem_span_p_monomial : C.definingEquation p ∈ Ideal.span {(p : S), ∏ i, C.coord i ^ C.α i} := by
   rw [StrictLogChart.definingEquation]
   exact Ideal.sub_mem _ (Ideal.subset_span (Set.mem_insert _ _))
@@ -194,9 +213,11 @@ noncomputable def quotientToExpansionRing (C : Desingularization.LogResolution.E
         RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem.mpr definingEquation_mem_span_p_monomial, map_zero, map_zero]
     exact fun a ha => hle ha)
 
+omit [Fact (Nat.Prime p)] in
 theorem quotientToExpansionRing_mk (r' : ℕ) (s : S) : quotientToExpansionRing (p := p) C r' (Ideal.Quotient.mk _ s) = ofChartRing (p := p) (r' := r') C s :=
   Ideal.Quotient.lift_mk _ _ _
 
+omit [Fact (Nat.Prime p)] in
 theorem evaluation_comp_eq_of_section (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (ev : Localization.Away (denominatorPoly G r') →+* TorsorCoordRing p C r')
     (hev : ∀ x, ev (torsorCoordRingToAway G r' x) = x)
     (hb : ∀ b, ev (algebraMap _ _ (MvPolynomial.X b : MvPolynomial (Fin nB) (TorsorCoordRing p C r'))) = 0) :
@@ -247,6 +268,7 @@ theorem evaluation_comp_eq_of_section (G : NaturalPolydiscChart p B N S₁) (r' 
       exacts [(map_natCast ((ev.comp (reductionToAway G r')).comp G.φ) p).trans hp0, hx0]
   exact fun x => RingHom.congr_fun key2 x
 
+omit [Fact (Nat.Prime p)] in
 theorem comp_expansionMap_eq_id (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (ev : Localization.Away (denominatorPoly G r') →+* TorsorCoordRing p C r')
     (hev' : ∀ x, ev (torsorCoordRingToAway G r' x) = x)
     (hb : ∀ b, ev (algebraMap _ _ (MvPolynomial.X b : MvPolynomial (Fin nB) (TorsorCoordRing p C r'))) = 0) :
@@ -266,14 +288,15 @@ theorem comp_expansionMap_eq_id (G : NaturalPolydiscChart p B N S₁) (r' : ℕ)
         have h2 : ev (Ring.inverse (reductionToAway G r' (G.u i))) = 1 := by
           have := congrArg ev (Ring.inverse_mul_cancel _ (isUnit_reductionToAway_unit G r' hi))
           rwa [map_mul, h1, mul_one, map_one] at this
-        rw [variableImage, if_pos hi, map_mul, h2, mul_one, hev']
-      · rw [variableImage, if_neg hi, hev']
+        rw [variableImage, ite_eq_left hi, map_mul, h2, mul_one, hev']
+      · rw [variableImage, ite_eq_right hi, hev']
     · rw [variableImage, hev']
 
 theorem identityOnZeroSection_toLocalTranslation (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : IdentityOnZeroSection (toLocalTranslation G r') := by
   intro ev hev hb
   exact comp_expansionMap_eq_id G r' ev (fun x => RingHom.congr_fun hev x) hb
 
+omit [Fact (Nat.Prime p)] in
 theorem monomial_dvd_baseMonomialPow (B : BaseLogLift p CB l C) (hN : 1 ≤ N) : (∏ k, C.coord k ^ C.α k) ∣ baseMonomialPow p B N := by
   have h : (∏ i, CB.coord i ^ (N * CB.α i)) = (∏ i, CB.coord i ^ CB.α i) ^ N := by
     rw [← Finset.prod_pow]
@@ -289,7 +312,7 @@ theorem fixesTorsorCoords_toLocalTranslation (G : NaturalPolydiscChart p B N S�
   · show expansionMap G r' (ofChartRing (p := p) (r' := r') C (C.coord i) * lambdaVar (p := p) C r' (Sum.inl i)) =
       torsorCoordRingToAway G r' (ofChartRing (p := p) (r' := r') C (C.coord i) * lambdaVar (p := p) C r' (Sum.inl i))
     have h' : G.tS (C.coord i) = structureMap G (G.ι₁ (C.coord i)) * G.u i := (G.hu i hi).2
-    rw [map_mul, map_mul, expansionMap_ofChartRing, expansionMap_lambdaVar, liftMap_apply, h', map_mul, reductionToAway_chartMap, variableImage, if_pos hi,
+    rw [map_mul, map_mul, expansionMap_ofChartRing, expansionMap_lambdaVar, liftMap_apply, h', map_mul, reductionToAway_chartMap, variableImage, ite_eq_left hi,
       mul_mul_mul_comm, Ring.mul_inverse_cancel _ (isUnit_reductionToAway_unit G r' hi), mul_one]
   · show expansionMap G r' (lambdaVar (p := p) C r' (Sum.inr e)) = torsorCoordRingToAway G r' (lambdaVar (p := p) C r' (Sum.inr e))
     rw [expansionMap_lambdaVar, variableImage]
@@ -310,7 +333,7 @@ theorem fixesTorsorCoords_toLocalTranslation (G : NaturalPolydiscChart p B N S�
 theorem fixesUnusedVars_toLocalTranslation (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : FixesUnusedVars (toLocalTranslation G r') := by
   intro i hi
   show expansionMap G r' (lambdaVar (p := p) C r' (Sum.inl i)) = torsorCoordRingToAway G r' (lambdaVar (p := p) C r' (Sum.inl i))
-  rw [expansionMap_lambdaVar, variableImage, if_neg hi]
+  rw [expansionMap_lambdaVar, variableImage, ite_eq_right hi]
 
 end NaturalChartTranslation
 

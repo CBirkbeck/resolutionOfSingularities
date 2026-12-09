@@ -87,7 +87,7 @@ theorem norm_coeff_le_supNorm_aeval_of_isApproxRepresented {τ : Fin m → Desin
   by_cases hG : G = 0
   · subst hG; simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg]
   obtain ⟨I0, hI0, hmax⟩ := G.support.exists_max_image (fun I => ‖G.coeff I‖)
-    (Finset.nonempty_iff_ne_empty.2 (by simpa using hG))
+    (Finset.ne_empty_iff_nonempty.1 (by simpa using hG))
   set a := G.coeff I0
   have ha : a ≠ 0 := MvPolynomial.mem_support_iff.1 hI0
   have hle : ∀ I, ‖G.coeff I‖ ≤ ‖a‖ := fun I => by
@@ -97,7 +97,7 @@ theorem norm_coeff_le_supNorm_aeval_of_isApproxRepresented {τ : Fin m → Desin
   set G' := a⁻¹ • G with hG'
   have hG'c : ∀ I, ‖G'.coeff I‖ ≤ 1 := by
     intro I
-    rw [hG', MvPolynomial.coeff_smul, smul_eq_mul, norm_mul, norm_inv,
+    rw [hG', AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, norm_mul, norm_inv,
       inv_mul_le_iff₀ (norm_pos_iff.2 ha), mul_one]
     exact hle I
   obtain ⟨GO, hGO⟩ := exists_map_subtype_eq_of_norm_coeff_le_one hG'c
@@ -106,7 +106,7 @@ theorem norm_coeff_le_supNorm_aeval_of_isApproxRepresented {τ : Fin m → Desin
     have := congrArg (MvPolynomial.coeff I0) hGO
     rw [MvPolynomial.coeff_map] at this
     change ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers F).subtype (GO.coeff I0)) = _
-    rw [this, hG', MvPolynomial.coeff_smul, smul_eq_mul, inv_mul_cancel₀ ha]; rfl
+    rw [this, hG', AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, inv_mul_cancel₀ ha]; rfl
   have hGne : MvPolynomial.map (residueHom F) GO ≠ 0 := by
     intro h0
     have := congrArg (MvPolynomial.coeff I0) h0

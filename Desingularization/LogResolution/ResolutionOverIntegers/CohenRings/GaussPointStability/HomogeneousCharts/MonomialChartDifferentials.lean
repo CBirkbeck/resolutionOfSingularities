@@ -12,6 +12,7 @@ variable {p : ℕ} [Fact p.Prime] {T : K''} {E : Subalgebra k K''} {r : ℕ} {f 
 variable {r' f' : ℕ} (ψ : ExponentLattice H.s H.cc ≃+ (Fin r' → ℤ) × (Fin f' → ℤ)) (Q'' : AddSubmonoid (Fin r' → ℤ))
   (g : Fin r → ExponentLattice H.s H.cc)
 
+omit [FaithfulSMul k K''] in
 theorem character_symm_mem_adjoin {F : Set K''} (G : Set (Fin r' → ℤ)) (hG : AddSubmonoid.closure G = Q'')
     (hF : ∀ q ∈ G, H.χ (ψ.symm (q, 0)) ∈ F) {q : Fin r' → ℤ} (hq : q ∈ Q'') :
     H.χ (ψ.symm (q, 0)) ∈ Algebra.adjoin k F := by
@@ -23,6 +24,7 @@ theorem character_symm_mem_adjoin {F : Set K''} (G : Set (Fin r' → ℤ)) (hG :
     have e : ((a + b, (0 : Fin f' → ℤ)) : (Fin r' → ℤ) × (Fin f' → ℤ)) = (a, 0) + (b, 0) := by simp
     rw [e, map_add, H.χ_add]; exact Subalgebra.mul_mem _ ha hb
 
+omit [FaithfulSMul k K''] in
 theorem monomialChart_fg (hE0 : (weightZeroPart (K' := K') E).FG) (hQfg : Q''.FG) (hmem : TorificMonoidEqProdNat H ψ Q'' g) :
     (monomialChart H g).FG := by
   classical
@@ -53,6 +55,7 @@ theorem monomialChart_fg (hE0 : (weightZeroPart (K' := K') E).FG) (hQfg : Q''.FG
       exact Algebra.adjoin_mono Set.subset_union_left this
     · exact Algebra.adjoin_mono Set.subset_union_right (hQt y hy)
 
+omit [FaithfulSMul k K''] in
 theorem isFractionField_monomialChart {c : K'} (hT : InvariantChartSetting p T E r c f) : IsFractionField (monomialChart H g) := by
   intro x
   obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hT.chart.2.1 x
@@ -72,13 +75,14 @@ theorem mk_mul_mem_subring {k K : Type u} [CommRing k] [Field K] [Algebra k K] {
 def differentialMemSubring {A : Type u} [CommRing A] (I : Ideal A) (N : Submodule (A ⧸ I) (Ω[(A ⧸ I)⁄ℤ])) : Subring A where
   carrier := {a | KaehlerDifferential.D ℤ (A ⧸ I) (Ideal.Quotient.mk I a) ∈ N}
   mul_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq, map_mul, Derivation.leibniz] at *
+    simp only [Set.mem_ofPred_eq, map_mul, Derivation.leibniz] at *
     exact N.add_mem (N.smul_mem _ hb) (N.smul_mem _ ha)
   one_mem' := by simp
-  add_mem' {a b} ha hb := by simp only [Set.mem_setOf_eq, map_add] at *; exact N.add_mem ha hb
+  add_mem' {a b} ha hb := by simp only [Set.mem_ofPred_eq, map_add] at *; exact N.add_mem ha hb
   zero_mem' := by simp
-  neg_mem' {a} ha := by simp only [Set.mem_setOf_eq, map_neg] at *; exact N.neg_mem ha
+  neg_mem' {a} ha := by simp only [Set.mem_ofPred_eq, map_neg] at *; exact N.neg_mem ha
 
+omit [FaithfulSMul k K''] in
 theorem kaehlerDifferential_quotient_mem_span_D_generators {c : K'} (hT : InvariantChartSetting p T E r c f) (hmem : TorificMonoidEqProdNat H ψ Q'' g) (x : K'') (hxA : x ∈ monomialChart H g)
     (hfx : algebraMap K' K'' f / x ∈ monomialChart H g) (hx0 : x ≠ 0)
     (hQA : ∀ q ∈ Q'', unitMonomial (chartUnit H ψ) q ∈ monomialChart H g)
@@ -119,14 +123,14 @@ theorem kaehlerDifferential_quotient_mem_span_D_generators {c : K'} (hT : Invari
     intro a ha
     rw [← RingHom.mem_ker]
     revert a
-    rw [← SetLike.le_def, hJdef, Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
+    rw [← IsConcreteLE.le_iff, hJdef, Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
     have e2 : ι ⟨algebraMap K' K'' f, hfE0⟩ = ⟨algebraMap K' K'' f / x, hfx⟩ * ⟨x, hxA⟩ := by
       apply Subtype.ext; rw [hι, MulMemClass.coe_mul]; field_simp
     rw [RingHom.comp_apply, e2, Ideal.Quotient.eq_zero_iff_mem]
     exact I.mul_mem_left _ (Ideal.subset_span rfl)
   let φ : weightZeroPart (K' := K') E ⧸ J →+* monomialChart H g ⧸ I := Ideal.Quotient.lift J ((Ideal.Quotient.mk I).comp ι) hJ
   have hφ : ∀ e, φ (Ideal.Quotient.mk J e) = Ideal.Quotient.mk I (ι e) := fun e => Ideal.Quotient.lift_mk _ _ _
-  letI : Module (weightZeroPart (K' := K') E ⧸ J) ((Ω[(monomialChart H g ⧸ I)⁄ℤ]) ⧸ N) := Module.compHom _ φ
+  let : Module (weightZeroPart (K' := K') E ⧸ J) ((Ω[(monomialChart H g ⧸ I)⁄ℤ]) ⧸ N) := Module.compHom _ φ
   let Dl : (weightZeroPart (K' := K') E ⧸ J) →ₗ[ℤ] (Ω[(monomialChart H g ⧸ I)⁄ℤ]) ⧸ N :=
     (N.mkQ.restrictScalars ℤ).comp ((KaehlerDifferential.D ℤ (monomialChart H g ⧸ I)).toLinearMap.comp
       φ.toIntAlgHom.toLinearMap)

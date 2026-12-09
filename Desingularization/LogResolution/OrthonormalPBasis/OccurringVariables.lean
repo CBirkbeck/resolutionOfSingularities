@@ -11,6 +11,7 @@ open Classical in
 noncomputable def occurringDegreeSum (d : Fin s → ℕ) (α : Fin s → ℕ → κ) : ℕ :=
   ∑ l, if VariableOccurs d α l then d l + 1 else 0
 
+omit [CharP κ p] hp in
 lemma occurringDegreeSum_reduced_lt (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (x : Fin s → κ) (l₀ : Fin s)
     (hx0 : ∀ l, ¬ VariableOccurs d α l → x l = 0) (hxl₀ : x l₀ ≠ 0) (hb : pivotCoeff p d α x l₀ (d l₀) = 0) :
     occurringDegreeSum (reducedDegrees d l₀) (reducedCoeffs p d α x l₀) < occurringDegreeSum d α := by
@@ -21,21 +22,22 @@ lemma occurringDegreeSum_reduced_lt (d : Fin s → ℕ) (α : Fin s → ℕ → 
     by_cases h : l = l₀
     · subst h
       have ha : VariableOccurs d α l := by by_contra hc; exact hxl₀ (hx0 _ hc)
-      rw [if_pos ha]
-      split_ifs <;> simp [reducedDegrees] <;> omega
+      rw [ite_eq_left ha]
+      split_ifs <;> simp [reducedDegrees]
     · have e1 : VariableOccurs (reducedDegrees d l₀) (reducedCoeffs p d α x l₀) l ↔ VariableOccurs d α l := by simp [VariableOccurs, reducedDegrees, reducedCoeffs, h]
-      simp only [e1, reducedDegrees, if_neg h, le_refl]
+      simp only [e1, reducedDegrees, ite_eq_right h, le_refl]
   · refine ⟨l₀, Finset.mem_univ _, ?_⟩
     have ha : VariableOccurs d α l₀ := by by_contra hc; exact hxl₀ (hx0 _ hc)
-    rw [if_pos ha]
+    rw [ite_eq_left ha]
     split_ifs with h2
     · obtain ⟨i, hi, hne⟩ := h2
-      simp only [reducedDegrees, reducedCoeffs, if_true] at hi hne ⊢
+      simp only [reducedDegrees, reducedCoeffs, ite_true] at hi hne ⊢
       rcases Nat.eq_zero_or_pos (d l₀) with h0 | h0
       · exfalso; apply hne; rw [show i = d l₀ by omega]; exact hb
       · omega
     · omega
 
+omit [CharP κ p] hp in
 lemma evalAdditivePolynomial_eq_zero_of_not_variableOccurs (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (h : ∀ l, ¬ VariableOccurs d α l) {R : Type u}
     [CommRing R] [Algebra κ R] (y : Fin s → R) : evalAdditivePolynomial p d α y = 0 := by
   unfold evalAdditivePolynomial
@@ -44,6 +46,7 @@ lemma evalAdditivePolynomial_eq_zero_of_not_variableOccurs (d : Fin s → ℕ) (
     by_contra hc; exact h l ⟨i, Nat.lt_succ_iff.1 (Finset.mem_range.1 hi), hc⟩
   rw [this, map_zero, zero_mul]
 
+omit [CharP κ p] in
 lemma coeff_evalAdditivePolynomial_X (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (l : Fin s) (i : ℕ) (hi : i ≤ d l) :
     coeff (Finsupp.single l (p ^ i)) (evalAdditivePolynomial p d α (X : Fin s → MvPolynomial (Fin s) κ)) = α l i := by
   classical
@@ -51,9 +54,9 @@ lemma coeff_evalAdditivePolynomial_X (d : Fin s → ℕ) (α : Fin s → ℕ →
   unfold evalAdditivePolynomial
   simp only [algebraMap_eq, X_pow_eq_monomial, C_mul_monomial, coeff_sum, coeff_monomial, mul_one]
   rw [Finset.sum_eq_single l, Finset.sum_eq_single i]
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
   · intro j _ hj
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     rw [Finsupp.single_eq_single_iff] at h
     rcases h with ⟨-, h⟩ | ⟨h, -⟩
@@ -62,7 +65,7 @@ lemma coeff_evalAdditivePolynomial_X (d : Fin s → ℕ) (α : Fin s → ℕ →
   · intro h; exact absurd (Finset.mem_range.2 (Nat.lt_succ_of_le hi)) h
   · intro l' _ hl'
     refine Finset.sum_eq_zero fun j _ => ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     rw [Finsupp.single_eq_single_iff] at h
     rcases h with ⟨h, -⟩ | ⟨h, -⟩
@@ -70,11 +73,12 @@ lemma coeff_evalAdditivePolynomial_X (d : Fin s → ℕ) (α : Fin s → ℕ →
     · exact hq _ h
   · intro h; exact absurd (Finset.mem_univ l) h
 
+omit [CharP κ p] in
 lemma evalAdditivePolynomial_X_ne_zero (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (l : Fin s) (h : VariableOccurs d α l) :
     evalAdditivePolynomial p d α (X : Fin s → MvPolynomial (Fin s) κ) ≠ 0 := by
   obtain ⟨i, hi, hne⟩ := h
   intro h0; apply hne
-  rw [← coeff_evalAdditivePolynomial_X d α l i hi, h0, MvPolynomial.coeff_zero_apply]
+  rw [← coeff_evalAdditivePolynomial_X (p := p) d α l i hi, h0, MvPolynomial.coeff_zero_apply]
 
 theorem hasAdditiveNormalForm_of_exists_variableOccurs : ∀ (n : ℕ) (d : Fin s → ℕ) (α : Fin s → ℕ → κ), occurringDegreeSum d α ≤ n → (∃ l, VariableOccurs d α l) →
     HasAdditiveNormalForm p (evalAdditivePolynomial p d α (X : Fin s → MvPolynomial (Fin s) κ)) := by
@@ -105,7 +109,7 @@ theorem hasAdditiveNormalForm_of_exists_variableOccurs : ∀ (n : ℕ) (d : Fin 
       by_contra hno
       push Not at hno
       obtain ⟨l, hl⟩ := hnz
-      apply evalAdditivePolynomial_X_ne_zero d α l hl
+      apply evalAdditivePolynomial_X_ne_zero (p := p) d α l hl
       rw [← hback, evalAdditivePolynomial_eq_zero_of_not_variableOccurs _ _ hno, map_zero]
     have hG := ih _ (lt_of_lt_of_le hlt hμ) _ _ le_rfl hnz₂
     have hG2 := hasAdditiveNormalForm_aeval_of_isAdditive p _ hG (coordinateChangeInv p d x l₀) (coordinateChange p d x l₀) (aeval_coordinateChange_coordinateChangeInv d x l₀ hxl₀)

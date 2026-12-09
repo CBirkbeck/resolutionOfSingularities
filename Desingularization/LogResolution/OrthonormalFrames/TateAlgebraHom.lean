@@ -37,13 +37,16 @@ noncomputable def tateAlgebraHom : TateAlgebra m Q →+* H :=
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma tateAlgebraHom_apply (f : TateAlgebra m Q) : tateAlgebraHom hO ζ f = boundedSeriesHom hO ζ (f : MvPowerSeries (Fin m) Q)
     (FiberSystems.TranslationComposition.IsRestricted.hasBoundedCoeffs f.2) := rfl
 
 include hζ in
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_tateAlgebraHom (f : TateAlgebra m Q) : ‖tateAlgebraHom hO ζ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : MvPowerSeries (Fin m) Q) := hζ _
 
 include hζ in
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma eq_of_tateAlgebraHom_eq {f g : TateAlgebra m Q} (h : tateAlgebraHom hO ζ f = tateAlgebraHom hO ζ g) : f = g :=
   Subtype.ext (eq_of_boundedSeriesHom_eq hO ζ hζ (FiberSystems.TranslationComposition.IsRestricted.hasBoundedCoeffs f.2) (FiberSystems.TranslationComposition.IsRestricted.hasBoundedCoeffs g.2) h)
 
@@ -55,6 +58,7 @@ lemma tateAlgebraHom_compHom (c : TateAlgebra m Q) : tateAlgebraHom hO ζ (compH
   boundedSeriesHom_comp hO ζ hζ hτ hτR c.2
 
 include hζ hτ in
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma isGaussVariables_basisSeriesImage (hgE : ∀ (G : MvPolynomial (Fin m) Q) I, ‖G.coeff I‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (MvPolynomial.aeval τ G)) :
     IsGaussVariables (carrierEmbedding hO ζ).fieldRange (basisSeriesImage hO ζ hτR) := by
   refine ⟨norm_basisSeriesImage_le_one hO ζ hζ hτ hτR, fun G hG I => ?_⟩
@@ -75,6 +79,7 @@ variable {Q H : Type u} [NormedField Q] [IsUltrametricDist Q] [NormedField H] [I
   (ι : Q →+* H) (hι : ∀ x, ‖ι x‖ = ‖x‖)
 include hι
 
+omit [IsUltrametricDist Q] [IsUltrametricDist H] in
 lemma isMaximalValuedField_fieldRange (hac : IsAlgClosed Q) (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q)
     (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : Q, ‖a‖ = r) : FiberSystems.IsMaximalValuedField ι.fieldRange where
   ac := IsAlgClosed.of_ringEquiv Q _ ι.rangeRestrictFieldEquiv
@@ -83,13 +88,16 @@ lemma isMaximalValuedField_fieldRange (hac : IsAlgClosed Q) (hsph : Desingulariz
     obtain ⟨a, ha⟩ := honto r hr
     exact ⟨ι.rangeRestrictField a, by rw [← ha, ← hι a]; rfl⟩
 
+omit [IsUltrametricDist Q] [IsUltrametricDist H] in
 lemma completeSpace_fieldRange_of_sphericallyComplete (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q) : CompleteSpace ι.fieldRange :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete (CoefficientMaps.sphericallyComplete_fieldRange ι hι hsph)
 
+omit [IsUltrametricDist Q] [IsUltrametricDist H] in
 lemma isClosed_fieldRange_of_sphericallyComplete (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q) : IsClosed (ι.fieldRange : Set H) := by
   have := completeSpace_fieldRange_of_sphericallyComplete ι hι hsph
   exact (completeSpace_coe_iff_isComplete.1 this).isClosed
 
+omit [IsUltrametricDist Q] [IsUltrametricDist H] in
 lemma norm_rangeRestrictField (x : Q) : ‖ι.rangeRestrictField x‖ = ‖x‖ := hι x
 
 end

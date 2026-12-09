@@ -55,7 +55,7 @@ lemma coeff_sumElim_prod_X_add_X_pow (d I K : Fin j →₀ ℕ) :
       ext (x | x)
       · simp [Finsupp.finsetSum_apply, Finsupp.single_apply]
       · simp only [Finsupp.finsetSum_apply, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply,
-          Sum.inl.injEq, reduceCtorEq, if_false, zero_add, Sum.inr.injEq, Finsupp.sumElim_inr,
+          reduceCtorEq, ite_false, zero_add, Sum.inr.injEq, Finsupp.sumElim_inr,
           Finsupp.coe_tsub, Pi.sub_apply, Finsupp.equivFunOnFinite_symm_apply_apply]
         rw [Finset.sum_eq_single x]
         · simp
@@ -67,7 +67,7 @@ lemma coeff_sumElim_prod_X_add_X_pow (d I K : Fin j →₀ ℕ) :
   simp_rw [coeff_monomial, sumElim_inj]
   split_ifs with hd
   · rw [Finset.sum_eq_single (fun s => I s)]
-    · rw [if_pos]
+    · rw [ite_eq_left]
       · refine Finset.prod_congr rfl fun s _ => ?_
         rw [hd, Finsupp.add_apply, Nat.choose_symm_add]
       · constructor
@@ -76,7 +76,7 @@ lemma coeff_sumElim_prod_X_add_X_pow (d I K : Fin j →₀ ℕ) :
         · ext x
           simp [hd]
     · intro κ _ hκ
-      rw [if_neg]
+      rw [ite_eq_right]
       rintro ⟨h1, _⟩
       apply hκ
       funext s
@@ -90,7 +90,7 @@ lemma coeff_sumElim_prod_X_add_X_pow (d I K : Fin j →₀ ℕ) :
       rw [Finset.mem_range, hd, Finsupp.add_apply]
       omega
   · refine Finset.sum_eq_zero fun κ hκ => ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro ⟨h1, h2⟩
     apply hd
     rw [Fintype.mem_piFinset] at hκ
@@ -123,7 +123,7 @@ lemma coeff_sumElim_translateAlgHom (f : MvPowerSeries (Fin j) P) (I K : Fin j �
     split_ifs with h
     · rw [h]
     · rw [mul_zero]
-  rw [finsum_congr this, finsum_eq_single _ (I + K) (fun d hd => if_neg hd), if_pos rfl, mul_comm]
+  rw [finsum_congr this, finsum_eq_single _ (I + K) (fun d hd => ite_eq_right hd), ite_eq_left rfl, mul_comm]
 
 end
 

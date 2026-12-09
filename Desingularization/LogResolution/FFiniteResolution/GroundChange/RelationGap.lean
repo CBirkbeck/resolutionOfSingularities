@@ -72,6 +72,7 @@ theorem sphericallyComplete_top {E : Type u} [NormedField E] (h : Desingularizat
   have := hc ((a.1 : E), a.2) ⟨a, ha, rfl⟩
   simpa [Metric.mem_closedBall, Subtype.dist_eq] using this
 
+omit [Fact (Nat.Prime p)] in
 theorem embeddingPairsAgreeOnRelationCoeffs_of_anchorsEq (hR : AnchorsEqOfClosePIndepValues.{u} p) {E Pf κ : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p]
     [CompleteSpace E] [NormedField Pf] [IsUltrametricDist Pf] [CompleteSpace Pf] [Field κ] (F : FrobeniusFiniteFrame p E κ)
     (ι : E →+* Pf) (x : Fin F.m → Pf) (hsph : Desingularization.AbsorbingWords.SphericallyComplete (⊤ : Subfield E)) (hι : ∀ y, ‖ι y‖ = ‖y‖)
@@ -79,6 +80,7 @@ theorem embeddingPairsAgreeOnRelationCoeffs_of_anchorsEq (hR : AnchorsEqOfCloseP
     (hN : ∀ G : MvPowerSeries (Fin F.m) E, Desingularization.NonarchimedeanAnalysis.IsRestricted G → (evalFrame ι x G = 0 ↔ F.MemIdealRelationsAtZeroWithUnit G)) : EmbeddingPairsAgreeOnRelationCoeffs p F :=
   hR E Pf κ F ι x hsph hι hFV hInd hF0 hN
 
+omit [Fact (Nat.Prime p)] in
 theorem notWoundOfRemovedPos_of_anchorsEqOfClosePIndepValues (hCh : CharPBigField k p) (hEpp : NumVarPBasisEq k p) (hOrthoScaling : ExistsOrthoPBasisScaling k p) (hRelationGap : RelationGapHypotheses k p)
     (hKP : ExistsGaussExtensionInBigField k p) (hMP : ExistsIsometricPairMovingGaussElement.{u}) (hEx : NormAnchorValueDiffLeRadius k p) (hEP : SeparablePairAgreementDiagonalNormalized.{u} p) (hRG : AnchorsEqOfClosePIndepValues.{u} p)
     (hOS : OrthonormalXZeroEqOneOfIsometry.{u} p) : NotWoundOfRemovedPos k p := by

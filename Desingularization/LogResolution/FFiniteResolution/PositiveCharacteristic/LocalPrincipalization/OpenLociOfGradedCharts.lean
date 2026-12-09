@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_isCoveredByGradedCharts_top_mem_loci (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a b}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → F.IsAdmissibleIdeal F.X b → ∀ V ∈ [{R ∈ normalizedBlowup F.X s | IsLogRegular (pullback F.X F.π) R},
       {R ∈ normalizedBlowup F.X s | IsPrincipalAt (pullback F.X a) R}, {R ∈ normalizedBlowup F.X s | pullback F.X b R ⊆ pullback F.X a R}],
@@ -25,6 +26,7 @@ theorem isOpenIn_isCoveredByGradedCharts_top_mem_loci (L : CommutativeAlgebraHyp
     exact ⟨h1, h2 F.G hmv.2.1 hqb.2.1 hqa.2.1, L.var.top hv,
       fun x _ => PrincipalLocus.mem_top_of_isCoherentIdeal L hv hqa.1 (L.var.top hv) x⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_inter_union_of_isCoveredByGradedCharts (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s V V'}, F.IsAdmissibleIdeal F.X s →
     IsOpenIn V (normalizedBlowup F.X s) → F.G.IsCoveredByGradedCharts V → IsOpenIn V' (normalizedBlowup F.X s) → F.G.IsCoveredByGradedCharts V' →
     (IsOpenIn (V ∩ V') (normalizedBlowup F.X s) ∧ F.G.IsCoveredByGradedCharts (V ∩ V')) ∧ IsOpenIn (V ∪ V') (normalizedBlowup F.X s) ∧ F.G.IsCoveredByGradedCharts (V ∪ V') := by
@@ -37,6 +39,7 @@ theorem isOpenIn_inter_union_of_isCoveredByGradedCharts (L : CommutativeAlgebraH
     · obtain ⟨A, hA, hi, hRA, h⟩ := hGV R hR; exact ⟨A, hA, hi, hRA, h.trans Set.subset_union_left⟩
     · obtain ⟨A, hA, hi, hRA, h⟩ := hGV' R hR; exact ⟨A, hA, hi, hRA, h.trans Set.subset_union_right⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_dominating_preimage (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s s' V}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X s' → IsOpenIn V (normalizedBlowup F.X s) → F.G.IsCoveredByGradedCharts V →
     IsOpenIn {R ∈ normalizedBlowup F.X s' | ∃ y ∈ V, Dominates R y} (normalizedBlowup F.X s') ∧
@@ -74,12 +77,14 @@ theorem isOpenIn_dominating_preimage (L : CommutativeAlgebraHypotheses k) : ∀ 
       fun R hR => hne ⟨R, hR.1, hPU R hR.1 hR.2⟩
     exact ⟨⟨fun R hR => hR.1, fun R hR => (hE R hR).elim⟩, fun R hR => (hE R hR).elim⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_idealNorm_pow_mul_eq (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a R} {N : ℕ}
     {m₁ m₂ : K}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → R ∈ normalizedBlowup F.X s → 0 < N → m₁ ∈ monomials (pullback F.X F.π) R → m₂ ∈ monomials (pullback F.X F.π) R →
     (∀ w ∈ F.tube {R}, idealNorm F.X a w ^ N * w.v m₂ = w.v m₁) → IsPrincipalAt (pullback F.X a) R :=
   fun hs ha hR hN hm₁ hm₂ hn => Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.PrincipalLocus.isPrincipalAt_of_idealNorm_pow_mul_eq L hs ha hR hN hm₁ hm₂ hn
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_eq_of_idealNorm_le_of_eq (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a b R w},
     F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → F.IsAdmissibleIdeal F.X b → R ∈ normalizedBlowup F.X s → IsPrincipalAt (pullback F.X b) R →

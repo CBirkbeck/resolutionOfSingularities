@@ -9,37 +9,48 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma coeff_formalPartialDeriv (l : σ) (G : MvPowerSeries σ P) (J : σ →₀ ℕ) :
     coeff J (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l G) = ((J l + 1 : ℕ) : P) * coeff (J + Finsupp.single l 1) G := rfl
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma formalPartialDeriv_eq_pderiv (l : σ) (G : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l G = MvPowerSeries.pderiv (R := P) l G := by
   ext I; rw [coeff_pderiv, coeff_formalPartialDeriv]; push_cast; ring
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma formalPartialDeriv_mul (l : σ) (G H : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (G * H) = G * Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l H + H * Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l G := by
   rw [formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma formalPartialDeriv_add (l : σ) (G H : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (G + H) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l G + Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l H := by
   rw [formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, map_add]
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma formalPartialDeriv_smul (l : σ) (c : P) (G : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (c • G) = c • Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l G := by
   rw [formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, Derivation.map_smul]
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma formalPartialDeriv_one (l : σ) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (1 : MvPowerSeries σ P) = 0 := by rw [formalPartialDeriv_eq_pderiv, pderiv_one]
 
+omit [Fintype σ] [IsUltrametricDist P] in
 lemma formalPartialDeriv_X (l l' : σ) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (X l' : MvPowerSeries σ P) = if l' = l then 1 else 0 := by
   rw [formalPartialDeriv_eq_pderiv, pderiv_X, Pi.single_apply]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma norm_coeff_formalPartialDeriv_le {C : ℝ} (l : σ) {G : MvPowerSeries σ P} (hG : ∀ I, ‖coeff I G‖ ≤ C) (J : σ →₀ ℕ) :
     ‖coeff J (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l G)‖ ≤ C := by
   rw [coeff_formalPartialDeriv, norm_mul]
   exact (mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_natCast_le_one P _)).trans (hG _)
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma ConstantCoeffsZero.add {X Y : σ → PowerSeries P} (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZero Y) : ConstantCoeffsZero (X + Y) := fun s => by
   simp [Pi.add_apply, map_add, hX s, hY s]
 
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma subst_one_of_constantCoeffsZero {X : σ → PowerSeries P} (hX : ConstantCoeffsZero X) : subst X (1 : MvPowerSeries σ P) = 1 := by
   rw [← coe_substAlgHom hX.hasSubst, map_one]
 
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma subst_zero_of_constantCoeffsZero {X : σ → PowerSeries P} (hX : ConstantCoeffsZero X) : subst X (0 : MvPowerSeries σ P) = 0 := by
   rw [← coe_substAlgHom hX.hasSubst, map_zero]
 
@@ -51,24 +62,29 @@ noncomputable def firstOrderRemainder (X Y : σ → PowerSeries P) (G : MvPowerS
 
 variable {X Y : σ → PowerSeries P}
 
+omit [DecidableEq σ] [IsUltrametricDist P] in
 lemma linearTerm_mul (hX : ConstantCoeffsZero X) (G H : MvPowerSeries σ P) :
     linearTerm X Y (G * H) = subst X G * linearTerm X Y H + subst X H * linearTerm X Y G := by
   simp only [linearTerm, formalPartialDeriv_mul, subst_add hX.hasSubst, subst_mul hX.hasSubst, Finset.mul_sum,
     ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun l _ => by ring
 
+omit [DecidableEq σ] [IsUltrametricDist P] in
 lemma firstOrderRemainder_mul (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZero Y) (G H : MvPowerSeries σ P) :
     firstOrderRemainder X Y (G * H) = subst X G * firstOrderRemainder X Y H + linearTerm X Y G * linearTerm X Y H + linearTerm X Y G * firstOrderRemainder X Y H +
       firstOrderRemainder X Y G * subst (X + Y) H := by
   simp only [firstOrderRemainder, linearTerm_mul hX, subst_mul hX.hasSubst, subst_mul (hX.add hY).hasSubst]
   ring
 
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma linearTerm_one (hX : ConstantCoeffsZero X) : linearTerm X Y (1 : MvPowerSeries σ P) = 0 := by
   simp [linearTerm, formalPartialDeriv_one, subst_zero_of_constantCoeffsZero hX]
 
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma firstOrderRemainder_one (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZero Y) : firstOrderRemainder X Y (1 : MvPowerSeries σ P) = 0 := by
   simp [firstOrderRemainder, linearTerm_one hX, subst_one_of_constantCoeffsZero hX, subst_one_of_constantCoeffsZero (hX.add hY)]
 
+omit [IsUltrametricDist P] in
 lemma linearTerm_X (hX : ConstantCoeffsZero X) (l : σ) : linearTerm X Y (MvPowerSeries.X l) = Y l := by
   simp only [linearTerm, formalPartialDeriv_X]
   rw [Finset.sum_eq_single l]
@@ -76,23 +92,29 @@ lemma linearTerm_X (hX : ConstantCoeffsZero X) (l : σ) : linearTerm X Y (MvPowe
   · intro b _ hb; simp [Ne.symm hb, subst_zero_of_constantCoeffsZero hX]
   · simp
 
+omit [IsUltrametricDist P] in
 lemma firstOrderRemainder_X (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZero Y) (l : σ) : firstOrderRemainder X Y (MvPowerSeries.X l) = 0 := by
   simp [firstOrderRemainder, linearTerm_X hX, subst_X hX.hasSubst, subst_X (hX.add hY).hasSubst]
 
+omit [DecidableEq σ] [IsUltrametricDist P] in
 lemma linearTerm_add (hX : ConstantCoeffsZero X) (G H : MvPowerSeries σ P) : linearTerm X Y (G + H) = linearTerm X Y G + linearTerm X Y H := by
   simp only [linearTerm, formalPartialDeriv_add, subst_add hX.hasSubst, add_mul, Finset.sum_add_distrib]
 
+omit [DecidableEq σ] [IsUltrametricDist P] in
 lemma firstOrderRemainder_add (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZero Y) (G H : MvPowerSeries σ P) :
     firstOrderRemainder X Y (G + H) = firstOrderRemainder X Y G + firstOrderRemainder X Y H := by
   simp only [firstOrderRemainder, linearTerm_add hX, subst_add hX.hasSubst, subst_add (hX.add hY).hasSubst]; ring
 
+omit [DecidableEq σ] [IsUltrametricDist P] in
 lemma linearTerm_smul (hX : ConstantCoeffsZero X) (c : P) (G : MvPowerSeries σ P) : linearTerm X Y (c • G) = c • linearTerm X Y G := by
   simp only [linearTerm, formalPartialDeriv_smul, subst_smul hX.hasSubst, Finset.smul_sum, smul_mul_assoc]
 
+omit [DecidableEq σ] [IsUltrametricDist P] in
 lemma firstOrderRemainder_smul (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZero Y) (c : P) (G : MvPowerSeries σ P) :
     firstOrderRemainder X Y (c • G) = c • firstOrderRemainder X Y G := by
   simp only [firstOrderRemainder, linearTerm_smul hX, subst_smul hX.hasSubst, subst_smul (hX.add hY).hasSubst, smul_sub]
 
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma firstOrderRemainder_sum (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZero Y) {ι : Type*} (S : Finset ι) (G : ι → MvPowerSeries σ P) :
     firstOrderRemainder X Y (∑ i ∈ S, G i) = ∑ i ∈ S, firstOrderRemainder X Y (G i) := by
   classical
@@ -105,6 +127,7 @@ end
 section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma monomial_one_induction (Q : MvPowerSeries σ P → Prop) (h1 : Q 1) (hX : ∀ l, Q (X l))
     (hmul : ∀ G H, Q G → Q H → Q (G * H)) (I : σ →₀ ℕ) : Q (monomial I (1 : P)) := by
   induction I using Finsupp.induction_linear with
@@ -151,6 +174,7 @@ lemma weightedCoeffBounded_expansion_monomial {r δ : ℝ} (hr : 0 < r) (hδ : 0
       have t4 : WeightedCoeffBounded r (firstOrderRemainder X Y G * subst (X + Y) H) (δ ^ 2) := by simpa using weightedCoeffBounded_mul hr hδ2 zero_le_one g4 h2
       exact weightedCoeffBounded_add (weightedCoeffBounded_add (weightedCoeffBounded_add t1 t2 hr.le) t3 hr.le) t4 hr.le
 
+omit [IsUltrametricDist P] in
 lemma coeffVanishBelow_linearTerm_firstOrderRemainder_monomial {k : ℕ} (hX0 : ConstantCoeffsZero X) (hY0 : ConstantCoeffsZero Y) (hY : ∀ l, CoeffVanishBelow k (Y l)) (I : σ →₀ ℕ) :
     CoeffVanishBelow k (linearTerm X Y (monomial I (1 : P))) ∧ CoeffVanishBelow (2 * k) (firstOrderRemainder X Y (monomial I (1 : P))) := by
   apply monomial_one_induction (fun G => CoeffVanishBelow k (linearTerm X Y G) ∧ CoeffVanishBelow (2 * k) (firstOrderRemainder X Y G))
@@ -168,9 +192,11 @@ lemma coeffVanishBelow_linearTerm_firstOrderRemainder_monomial {k : ℕ} (hX0 : 
       rw [zero_add] at t1; rw [add_zero] at t4
       exact coeffVanishBelow_add (coeffVanishBelow_add (coeffVanishBelow_add t1 (t2.mono (by omega))) (t3.mono (by omega))) t4
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma monomial_eq_smul_monomial_one (I : σ →₀ ℕ) (c : P) : monomial I c = c • monomial I (1 : P) := by
   rw [← LinearMap.map_smul, smul_eq_mul, mul_one]
 
+omit [IsUltrametricDist P] in
 lemma coeff_firstOrderRemainder_eq_coeff_sum (hX0 : ConstantCoeffsZero X) (hY0 : ConstantCoeffsZero Y) (G : MvPowerSeries σ P) (d : ℕ) :
     PowerSeries.coeff d (firstOrderRemainder X Y G) =
       PowerSeries.coeff d (∑ I ∈ multiIndicesDegreeLe σ d, coeff I G • firstOrderRemainder X Y (monomial I (1 : P))) := by
@@ -206,6 +232,7 @@ lemma weightedCoeffBounded_firstOrderRemainder {r δ C : ℝ} (hr : 0 < r) (hδ 
   exact (weightedCoeffBounded_mul hr (norm_nonneg _) (by positivity) (weightedCoeffBounded_C (r := r) _)
     (weightedCoeffBounded_expansion_monomial hr hδ hδ1 hX0 hY0 hX hY I).2.2.2).mono (mul_le_mul_of_nonneg_right (hG I) (by positivity))
 
+omit [IsUltrametricDist P] in
 lemma coeffVanishBelow_two_mul_firstOrderRemainder {k : ℕ} (hX0 : ConstantCoeffsZero X) (hY0 : ConstantCoeffsZero Y) (hY : ∀ l, CoeffVanishBelow k (Y l)) (G : MvPowerSeries σ P) :
     CoeffVanishBelow (2 * k) (firstOrderRemainder X Y G) := by
   intro d hd
@@ -213,12 +240,14 @@ lemma coeffVanishBelow_two_mul_firstOrderRemainder {k : ℕ} (hX0 : ConstantCoef
   exact Finset.sum_eq_zero fun I _ => by
     rw [PowerSeries.coeff_smul, (coeffVanishBelow_linearTerm_firstOrderRemainder_monomial hX0 hY0 hY I).2 d hd, smul_zero]
 
+omit [IsUltrametricDist P] in
 lemma coeff_zero_subst (hX0 : ConstantCoeffsZero X) (H : MvPowerSeries σ P) :
     PowerSeries.coeff 0 (subst X H) = coeff 0 H := by
   rw [coeff_subst_eq_sum_of_subset hX0 H 0 {0} (fun I hI => by
     rw [mem_multiIndicesDegreeLe, Nat.le_zero, Finsupp.degree_eq_zero_iff] at hI; simp [hI])]
   simp [monomialOfFamily_zero]
 
+omit [IsUltrametricDist P] in
 lemma coeff_linearTerm_of_le {k : ℕ} {Z : σ → PowerSeries P} (hX0 : ConstantCoeffsZero X) (hZ : ∀ l, CoeffVanishBelow k (Z l))
     (G : MvPowerSeries σ P) : ∀ j, j ≤ k → PowerSeries.coeff j (linearTerm X Z G) =
       if j = k then ∑ l, coeff (Finsupp.single l 1) G * PowerSeries.coeff k (Z l) else 0 := by
@@ -243,6 +272,7 @@ lemma coeff_linearTerm_of_le {k : ℕ} {Z : σ → PowerSeries P} (hX0 : Constan
         rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
         rw [hZ l x.2 (by omega), mul_zero]
 
+omit [IsUltrametricDist P] in
 lemma coeffVanishBelow_subst_add_sub_and_coeff_eq_sum {k : ℕ} (hk : 1 ≤ k) {Z : σ → PowerSeries P} (hX0 : ConstantCoeffsZero X) (hZ0 : ConstantCoeffsZero Z)
     (hZ : ∀ l, CoeffVanishBelow k (Z l)) (G : MvPowerSeries σ P) :
     CoeffVanishBelow k (subst (X + Z) G - subst X G) ∧
@@ -252,9 +282,10 @@ lemma coeffVanishBelow_subst_add_sub_and_coeff_eq_sum {k : ℕ} (hk : 1 ≤ k) {
   have hT := coeffVanishBelow_two_mul_firstOrderRemainder hX0 hZ0 hZ G
   have hL := coeff_linearTerm_of_le hX0 hZ G
   refine ⟨fun j hj => ?_, ?_⟩
-  · rw [e, map_add, hL j hj.le, if_neg hj.ne, hT j (by omega), add_zero]
-  · rw [e, map_add, hL k le_rfl, if_pos rfl, hT k (by omega), add_zero]
+  · rw [e, map_add, hL j hj.le, ite_eq_right hj.ne, hT j (by omega), add_zero]
+  · rw [e, map_add, hL k le_rfl, ite_eq_left rfl, hT k (by omega), add_zero]
 
+omit [IsUltrametricDist P] in
 theorem eq_of_subst_eq_of_det_ne_zero {β : σ → MvPowerSeries σ P}
     (hdet : (Matrix.of fun m l => coeff (Finsupp.single l 1) (β m)).det ≠ 0) {X' : σ → PowerSeries P}
     (hX0 : ConstantCoeffsZero X) (hX'0 : ConstantCoeffsZero X') (h : ∀ m, subst X (β m) = subst X' (β m)) : X = X' := by

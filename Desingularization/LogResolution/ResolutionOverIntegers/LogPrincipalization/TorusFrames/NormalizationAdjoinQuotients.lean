@@ -55,7 +55,7 @@ theorem isFractionRing_of_forall_eq_div (R : Subalgebra Λ K) (h : ∀ x : K, �
 
 theorem isIntegrallyClosed_of_forall_eq_div (R : Subalgebra Λ K) (h : ∀ x : K, ∃ a ∈ R, ∃ b ∈ R, b ≠ 0 ∧ x = a / b)
     (hR : ∀ x : K, IsIntegral R x → x ∈ R) : IsIntegrallyClosed R := by
-  letI := isFractionRing_of_forall_eq_div R h
+  let := isFractionRing_of_forall_eq_div R h
   exact (isIntegrallyClosed_iff K).mpr fun {x} hx => ⟨⟨x, hR x hx⟩, rfl⟩
 
 theorem integrallyClosed_localizationAt (A : Subalgebra Λ K) (hA : ∀ x : K, IsIntegral A x → x ∈ A) (q : Ideal A)
@@ -119,7 +119,7 @@ theorem exists_mul_pow_mem_of_mem_normalize (R1 : Subalgebra Λ K) (hR1 : ∀ x 
         · simp [h0]
         · have e : f0 ^ 1 * (g / f0) = g := by field_simp
           rw [e]; exact hI1 hg
-    | algebraMap c => exact ⟨0, by simpa using R1.algebraMap_mem c⟩
+    | algebraMap c => exact ⟨0, by simp⟩
     | add y z _ _ hy hz =>
       obtain ⟨D1, h1⟩ := hy
       obtain ⟨D2, h2⟩ := hz
@@ -179,6 +179,7 @@ theorem fractionRingEquiv_symm_mem_adjoinQuotients : ∀ y ∈ adjoinQuotientsIn
   | add y z _ _ hy hz => rw [map_add]; exact Subalgebra.add_mem _ hy hz
   | mul y z _ _ hy hz => rw [map_mul]; exact Subalgebra.mul_mem _ hy hz
 
+omit [IsFractionRing (↥R1) K] in
 theorem div_mem_of_mem_spanIn {g : K} (hg : g ∈ spanIn R1 (Set.range fun i => (f i : K))) : g / (f 0 : K) ∈ adjoinQuotientsInField R1 f := by
   induction hg using Submodule.span_induction with
   | mem g hg =>
@@ -193,6 +194,7 @@ theorem div_mem_of_mem_spanIn {g : K} (hg : g ∈ spanIn R1 (Set.range fun i => 
 variable {I1 : Set K} (hI1 : I1 ⊆ spanIn R1 (Set.range fun i => (f i : K)))
 include hI1
 
+omit [IsFractionRing (↥R1) K] in
 theorem adjoin_div_le_restrictScalars : Algebra.adjoin Λ ((R1 : Set K) ∪ (fun g => g / (f 0 : K)) '' I1) ≤ (adjoinQuotientsInField R1 f).restrictScalars Λ := by
   apply Algebra.adjoin_le
   rintro x (hx | ⟨g, hg, rfl⟩)

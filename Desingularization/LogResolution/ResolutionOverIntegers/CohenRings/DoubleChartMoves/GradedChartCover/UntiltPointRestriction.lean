@@ -53,7 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hadm : ∀ i, untiltFieldNorm Vp ξ (η (algebraMap k L (t i))) < 1) (hb : ∀ c : k, untiltFieldNorm Vp ξ (η (algebraMap k L c)) ≤ 1) (f : L) :
     (untiltPointOfFieldMap ξ hξ hD η hadm hb).seminorm f = (untiltFieldNorm Vp ξ (η f) : ℝ) := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (show f ∈ (untiltPointOfFieldMap ξ hξ hD η hadm hb).R from Algebra.mem_top)]
+  rw [dite_eq_left (show f ∈ (untiltPointOfFieldMap ξ hξ hD η hadm hb).R from Algebra.mem_top)]
   rfl
 
 end
@@ -111,7 +111,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     P.seminorm x = (Vp.v c : ℝ) := by
   obtain ⟨hx, e⟩ := h
   unfold UntiltPoint.seminorm
-  rw [dif_pos hx, e, (hC P.ξ P.dist).2.2.2.2.2.1, (hC P.ξ P.dist).1, (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation Vp P.ξ P.dist).1]
+  rw [dite_eq_left hx, e, (hC P.ξ P.dist).2.2.2.2.2.1, (hC P.ξ P.dist).1, (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation Vp P.ξ P.dist).1]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.UntiltPointRestrictionToBase.seminorm_le_of_mem_of_isChartLift (hC : UntiltFieldIsValued Vp) {X : PointSpace k L} (hX : IsNormalVariety X) {π : IdealSheaf k L} (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π X)
     {P : UntiltPoint Vp k L t} {j : c.S →+* WittVector p O} {τ : Fin c.n → O} (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c (AlgHom.id k L) P j τ)
@@ -180,9 +180,9 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.UntiltPointRestrictionToBase.restrictUntiltPoint_seminorm (P : UntiltPoint Vp k K' t) (f : K) : (restrictUntiltPoint (K := K) P).seminorm f = P.seminorm (algebraMap K K' f) := by
   unfold UntiltPoint.seminorm
   by_cases h : f ∈ (restrictUntiltPoint (K := K) P).R
-  · rw [dif_pos h, dif_pos (show algebraMap K K' f ∈ P.R from h)]
+  · rw [dite_eq_left h, dite_eq_left (show algebraMap K K' f ∈ P.R from h)]
     rfl
-  · rw [dif_neg h, dif_neg (show algebraMap K K' f ∉ P.R from h)]
+  · rw [dite_eq_right h, dite_eq_right (show algebraMap K K' f ∉ P.R from h)]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.UntiltPointRestrictionToBase.isChartLift_restrictUntiltPoint {π : IdealSheaf k K} {U : PointSpace k K} (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {P : UntiltPoint Vp k K' t}
     {j : c.S →+* WittVector p O} {τ : Fin c.n → O} (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c (IsScalarTower.toAlgHom k K K') P j τ) :

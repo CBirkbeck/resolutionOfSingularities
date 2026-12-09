@@ -84,7 +84,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hη0 := (hGP2 K (T.Kf 0) p O V κ red _ _ sb tt φb hRing hAC hCy hRes.2 (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.invertibleBoundaryVarietyOfSncBase B hp) B.N 0 (T.X' 0) hbase hBig w hwz).1
   have hηR : (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint V tt B.N (T.X' 0) w).R = ⊤ := by
     have hex : ∃ g, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsGaussPoint V tt B.N (T.X' 0) w g := ⟨g, hg⟩
-    unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint; rw [dif_pos hex]; exact hex.choose_spec.1
+    unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint; rw [dite_eq_left hex]; exact hex.choose_spec.1
   set η := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint V tt B.N (T.X' 0) w with hηdef
   have hηL := hLγ hw
   have hηt : η ∈ (T.X' 0).F.tube (T.X' 0).F.X := hηL.1
@@ -235,11 +235,12 @@ variable (k : Type u) [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRin
 variable {mm : ℕ} {tt : Fin mm → k}
 variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb : Fin eb → k} {φb : k →+* k}
 
+omit [IsDomain k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.existsSncStableIdealWithSmallDefectOnAllBases_of_jacobian (hM : ModelProperties k) (hPt : ValuativePointProperties k) (hI : IdealSheafProperties k) (hNb : NormalizedBlowupProperties k) (hB0 : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k)
     (hGaussPointExistsUnique : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistsUnique k) (hGP2 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointIsHomogeneousValuation k) (hST : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ExistsStableIdealOfSupIdealNorm k) (hSTp : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PrincipalAtCenterOfStableIdeal k)
     (hJ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.JacobianPropertiesAtBaseFrames k p κ red sb tt φb) (hgl : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.SmallDefectInputsOnAllBases k p κ red sb tt φb) (h1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.ExistsSncStableIdealPrincipalizingOnAllBases k p κ red sb tt φb) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.ExistsSncStableIdealWithSmallDefectOnAllBases k p κ red sb tt φb := by
   intro hR K _ _ _ O _ _ _ V B T hG hGV hBO
-  haveI : Fact (BoundaryContainsParameters B.F tt) := ⟨(by assumption : _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.IsAdmissibleBase _ p tt B).2.1⟩
+  have : Fact (BoundaryContainsParameters B.F tt) := ⟨(by assumption : _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.IsAdmissibleBase _ p tt B).2.1⟩
   have : FaithfulSMul k (T.Kf 0) := (faithfulSMul_iff_algebraMap_injective k (T.Kf 0)).2 (by
     rw [IsScalarTower.algebraMap_eq k K (T.Kf 0)]
     exact (algebraMap K (T.Kf 0)).injective.comp ((faithfulSMul_iff_algebraMap_injective k K).1 inferInstance))

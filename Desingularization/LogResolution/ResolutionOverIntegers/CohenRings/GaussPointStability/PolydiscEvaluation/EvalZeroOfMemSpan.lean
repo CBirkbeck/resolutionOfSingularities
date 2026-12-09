@@ -16,6 +16,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t₀ : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem exists_eval_eq_zero_of_mem_spanIn {P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t₀} {R : Subalgebra k K'} (hRP : R ≤ P.R) {S : Set K'} (hSR : S ⊆ R)
     (hS : ∀ s (h : s ∈ P.R), s ∈ S → P.η ⟨s, h⟩ = 0) {x : K'} (hx : x ∈ spanIn R S) :
     ∃ h : x ∈ P.R, P.η ⟨x, h⟩ = 0 := by

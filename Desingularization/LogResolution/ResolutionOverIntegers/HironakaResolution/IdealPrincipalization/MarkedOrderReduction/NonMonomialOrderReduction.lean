@@ -273,7 +273,7 @@ theorem seqAtEnd_lastNonMonomialPart_length_pos (hG : PrincipalizationGeometryHy
       orderAtLeastLocus_comap_iso_nonempty ((A (nonMonomialTriple T s)).projectionToSpec 0) hsm0
         (A (nonMonomialTriple T s)).isoZero (nonMonomialTriple T s).ideal
         (nonMonomialTriple T s).mult (((nonMonomialOrderReductionContinues_iff T s).1 hcont).2)
-    exact absurd hres (Set.nonempty_iff_ne_empty.mp hne)
+    exact absurd hres (Set.ne_empty_iff_nonempty.mpr hne)
   exact key
 
 theorem extendByNonMonomialPart_eq_append (hG : PrincipalizationGeometryHypotheses.{u}) (hinv : ComapIsoInvariance.{u}) {n : ℕ}

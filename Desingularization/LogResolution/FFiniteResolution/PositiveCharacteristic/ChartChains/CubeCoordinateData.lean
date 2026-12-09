@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeCoordinateDataExists_of_existsCenterOfGaussPointOnCube (hRS : RegularChartLogCoord k) (hGE : GaussExtensionProperties k) (hB : PowerSeriesHomExtensionLaws k) (hA : PowerSeriesMapProperties k) (hGrad : GradedSubalgebraProperties k) (hBase : SubalgebraSpecProperties k)
     (hKeep : PreservationProperties k) (hVar : VarietyProperties k) (hTS : TorusSplitsHomogeneousCharacters k) (hChainMembersAtGaussPoint : ChainMembersAtGaussPoint k) (hScalingFixesTorus : ScalingMoveFixesTorusSeminorm k) (hRM : MonomialOfRadicalEqBoundary k)
     (hPt : ExistsCenterOfGaussPointOnCube k) (hCK : ChainPreservesChartAdjoin k) : CubeCoordinateDataExists k := by

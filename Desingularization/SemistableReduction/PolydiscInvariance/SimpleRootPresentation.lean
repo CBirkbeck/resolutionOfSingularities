@@ -105,7 +105,7 @@ theorem exists_compRescale_eq_mul_add_of_pow_mul_mem (q : SeriesAlgHom k K σ) (
     by_cases hd : d = 0
     · subst hd; rw [coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply, constantCoeff_compRescale q hq,
         constantCoeff_C, sub_self, mul_zero]; exact Subalgebra.zero_mem _
-    · rw [coeff_C, if_neg hd, sub_zero]
+    · rw [coeff_C, ite_eq_right hd, sub_zero]
       obtain ⟨b, hb, hbe⟩ := ha.2 d hd
       rw [hbe]
       have : h⁻¹ ^ m * (h ^ (N - 1) * b) = h ^ (N - 1 - m) * b := by

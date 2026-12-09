@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasTaylorRadiusFormula_iff_exists_monomial_bound (hL : LocalAlgebraInputs k) (hC : NormCalculus k) : ∀ (A : LocalizedFrame k) (t W : Desingularization.LogRegularModels.IdealSheaf k A.K) (z : A.Point), A.F.IsAdmissibleIdeal A.space t → A.F.IsAdmissibleIdeal A.space W →
     z ∈ A.F.tube A.space →
     (A.HasTaylorRadiusFormula t W z ↔ ∃ x y, IsCenterOnNormalizedBlowup A.F W z x ∧ IsCenterOnNormalizedBlowup A.F t z y ∧ Desingularization.LogRegularModels.IsLogRegular A.uniformizerIdeal x ∧ Desingularization.LogRegularModels.IsLogRegular A.uniformizerIdeal y ∧ Desingularization.LogRegularModels.Dominates x y ∧
@@ -32,6 +33,7 @@ theorem hasTaylorRadiusFormula_iff_exists_monomial_bound (hL : LocalAlgebraInput
       (coeff_bound_iff_ballSup_le_idealNorm hC A ht hW hwX ⟨hy.1, hasCenter_of_dominates hwx hxy⟩ c τ hτ hT hr0 hr1).trans
         ((hB w hw).2 r hr0 hr1)⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasTaylorRadiusFormula_of_isLogBlowupPoint (hL : LocalAlgebraInputs k) (hC : NormCalculus k) : ∀ (A : LocalizedFrame k) (t t' W : Desingularization.LogRegularModels.IdealSheaf k A.K) (z : A.Point) y y', A.F.IsAdmissibleIdeal A.space t →
     A.F.IsAdmissibleIdeal A.space t' → A.F.IsAdmissibleIdeal A.space W → z ∈ A.F.tube A.space → IsCenterOnNormalizedBlowup A.F t z y → IsCenterOnNormalizedBlowup A.F t' z y' → Desingularization.LogRegularModels.IsLogRegular A.uniformizerIdeal y →
     IsLogBlowupPoint A.uniformizerIdeal y y' → A.HasTaylorRadiusFormula t' W z → A.HasTaylorRadiusFormula t W z := by
@@ -54,6 +56,7 @@ theorem hasTaylorRadiusFormula_of_isLogBlowupPoint (hL : LocalAlgebraInputs k) (
     ← coeff_bound_iff_ballSup_le_idealNorm hC A ht' hW hwX hwy' c'' τ'' hτ'' hT'' hr0 hr1]
   exact hP2 r hr0 hr1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasTaylorRadiusFormula_of_movesVisibly (hL : LocalAlgebraInputs k) (hC : NormCalculus k) (hWeightedBoundProperties : WeightedBoundProperties k) (hBU : BoundednessLiftsToBlowup k) (hSA : CoeffSpanProperties k) :
     ∀ (A : LocalizedFrame k) (t W : Desingularization.LogRegularModels.IdealSheaf k A.K) (z : A.Point) (x y : Subalgebra k A.K) (c : Desingularization.LogRegularModels.LogCoordinates y (A.uniformizerIdeal y))
     (τ : SeriesAlgHom k A.K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d)) (m₁ m₂ : A.K), A.F.IsAdmissibleIdeal A.space t → A.F.IsAdmissibleIdeal A.space W → z ∈ A.F.tube A.space →

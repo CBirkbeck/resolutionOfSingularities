@@ -116,19 +116,19 @@ theorem exists_witness_hasUnitScaledCoeff_of_not_hasPosCorank [Desingularization
   by_cases hlt : A.radius < A.cap
   · rcases (hAx hBig L A).2.2.2.2.1 hLocalMonomialization hnp with ⟨f, e, he, hf0, heq⟩ | heq
     · have hn : ‖z ^ e * A.coeff e f‖₊ = ‖(f : Ω)‖₊ := by
-        rw [nnnorm_mul, nnnorm_pow, hz, mul_comm]; exact heq
+        rw [nnNorm_mul, nnNorm_pow, hz, mul_comm]; exact heq
       refine ⟨{(f : Ω), z ^ e * A.coeff e f}, ?_, ?_⟩
       · intro x hx
         simp only [Finset.mem_insert, Finset.mem_singleton] at hx
         rcases hx with rfl | rfl
         · exact ⟨f.2, hf0⟩
         · refine ⟨mul_mem (pow_mem hzL e) (coeff_mem A e f), fun h0 => hf0 ?_⟩
-          rw [h0, nnnorm_zero] at hn
-          exact nnnorm_eq_zero.mp hn.symm
+          rw [h0, nnNorm_zero] at hn
+          exact nnNorm_eq_zero.mp hn.symm
       · intro C hm hα _
         have hr : ‖z ^ e * A.coeff e f‖ = ‖(f : Ω)‖ := by
           have := congrArg NNReal.toReal hn
-          simpa only [coe_nnnorm] using this
+          simpa only [coe_nnNorm] using this
         exact hUnitScaledCoeffWitness L A C z hα f e he (hm _ (by simp)) (hm _ (by simp)) hr
     · exact absurd heq (ne_of_lt hlt)
   · refine ⟨∅, by simp, fun C _ _ h => ?_⟩

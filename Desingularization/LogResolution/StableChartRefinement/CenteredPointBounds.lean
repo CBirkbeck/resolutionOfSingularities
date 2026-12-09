@@ -50,7 +50,7 @@ theorem mem_henselizationOver_of_isCentredPoint [Desingularization.LogResolution
   obtain ⟨F, z₀, -, hF, hFz⟩ := h3 z
   rw [← hFz π hπ]
   have hg : IsGround (groundSubalgebra κg C.R) := (IsPresentedFunction.isGround_groundSubalgebra_iff (mem_centerRing_of_isCenterOfFiniteType hG)).2 (isFFiniteSubfield_of_isCenterOfFiniteType hG)
-  letI : Field (groundSubalgebra κg C.R) := hg.1.toField
+  let : Field (groundSubalgebra κg C.R) := hg.1.toField
   exact PushedHenselization.SharpClosure.apply_mem_sharpClosure ((IsPresentedFunction.iff_overGroundField_of_isGround hg).1 hF) _ (isAdmissible_span_norm_lt_one _ fun f => hπ.1 (Subalgebra.inclusion h f))
     (κ₁ ⊓ M.toSubfield) M.toSubfield (fun c => Subfield.mem_inf.2 ⟨hκ c c.2, hChartImageMem c⟩) hChartImageMem
 
@@ -61,7 +61,7 @@ theorem exists_lt_one_uniform_norm_bound_of_isCentredPoint [Desingularization.Lo
   classical
   obtain ⟨-, -, h3⟩ := hLH κg K C hG hF S h hS
   obtain ⟨p, _, _, hk⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  haveI := C.isNoetherianRing_centerRing hk
+  have := C.isNoetherianRing_centerRing hk
   let π₀ : C.R →+* Ω := ((π.comp (Subalgebra.inclusion h) : C.R →ₐ[k] Ω) : C.R →+* Ω)
   have h₀ : ∀ f : C.R, ‖π₀ f‖ ≤ 1 ∧ (‖(f : Ω)‖ < 1 → ‖π₀ f‖ < 1) := fun f => hπ.1 (Subalgebra.inclusion h f)
   let θ : ℝ≥0 := Finset.univ.sup fun i => ‖π₀ ⟨C.params i, (C.params_mem_and_valuation_lt_one i).1⟩‖₊
@@ -79,7 +79,7 @@ theorem exists_lt_one_uniform_norm_bound_of_isCentredPoint [Desingularization.Lo
   refine ⟨θ, hθ, fun z hz => ?_⟩
   obtain ⟨F, z₀, -, hF, hFz⟩ := h3 z
   have hg : IsGround (groundSubalgebra κg C.R) := (IsPresentedFunction.isGround_groundSubalgebra_iff (mem_centerRing_of_isCenterOfFiniteType hG)).2 (isFFiniteSubfield_of_isCenterOfFiniteType hG)
-  letI : Field (groundSubalgebra κg C.R) := hg.1.toField
+  let : Field (groundSubalgebra κg C.R) := hg.1.toField
   obtain ⟨s, hs⟩ := Desingularization.LogResolution.ThickLocalUniformization.LocalHenselization.exists_seq_tendsto_of_isHenselFunction (F := Ω) ⟨z₀, (IsPresentedFunction.iff_overGroundField_of_isGround hg).1 hF⟩
   have hid : IsCentredPoint S ![] S.val := ⟨fun f => ⟨hS1 f f.2, id⟩, fun i => Fin.elim0 i⟩
   have t1 := hs _ (isAdmissible_span_norm_lt_one ((S.val.comp (Subalgebra.inclusion h) : C.R →ₐ[k] Ω) : C.R →+* Ω)

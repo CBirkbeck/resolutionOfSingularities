@@ -30,12 +30,12 @@ def kerIdeal (x : R → ℝ) (hx : IsMultiplicativeUltrametricSeminorm x) : Idea
   carrier := {r | x r = 0}
   add_mem' := by
     intro a b ha hb
-    exact le_antisymm ((hx.add a b).trans (by simp only [Set.mem_setOf_eq] at ha hb; simp [ha, hb]))
+    exact le_antisymm ((hx.add a b).trans (by simp only [Set.mem_ofPred_eq] at ha hb; simp [ha, hb]))
       (hx.nonneg _)
   zero_mem' := hx.zero
   smul_mem' := by
     intro c a ha
-    simp only [Set.mem_setOf_eq] at ha ⊢
+    simp only [Set.mem_ofPred_eq] at ha ⊢
     rw [smul_eq_mul, hx.mul, ha, mul_zero]
 
 theorem mem_kerIdeal {x : R → ℝ} {hx : IsMultiplicativeUltrametricSeminorm x} {r : R} : r ∈ kerIdeal x hx ↔ x r = 0 := Iff.rfl

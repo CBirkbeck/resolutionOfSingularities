@@ -38,6 +38,6 @@ theorem isOpen_regularLocus_of_finiteType (h : RegularLocusOpenOfFiniteTypeInt) 
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ ℤ (RingHom.ker f))
       (Ideal.Quotient.mkₐ_surjective ℤ _)
   exact isOpen_regularLocus_of_ringEquiv (RingHom.quotientKerEquivOfSurjective hf)
-    (@h (MvPolynomial (Fin n) ℤ ⧸ RingHom.ker f) _ (by convert this <;> rfl))
+    (@h (MvPolynomial (Fin n) ℤ ⧸ RingHom.ker f) _ (by convert this; rfl))
 
 end Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.OpennessOfRegularLocus

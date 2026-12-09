@@ -5,8 +5,11 @@ open IsLocalRing
 
 namespace Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.MaximalIdealGenerators
 
+section
+
 variable {B : Type*} [CommRing B] [IsLocalRing B] [IsNoetherianRing B]
 
+omit [IsNoetherianRing B] in
 theorem linearIndependent_cotangent_of_forall {c : ℕ} (g : Fin c → B) (hg : ∀ k, g k ∈ maximalIdeal B)
     (hind : ∀ l : Fin c → B, ∑ k, l k * g k ∈ maximalIdeal B ^ 2 → ∀ k, l k ∈ maximalIdeal B) :
     LinearIndependent (ResidueField B) (fun k => (maximalIdeal B).toCotangent ⟨g k, hg k⟩) := by
@@ -23,6 +26,12 @@ theorem linearIndependent_cotangent_of_forall {c : ℕ} (g : Fin c → B) (hg : 
   rw [h1] at h0
   rw [← hl k, IsLocalRing.residue_eq_zero_iff]
   exact hind l h0 k
+
+end
+
+section
+
+variable {B : Type*} [CommRing B]
 
 theorem exists_span_eq_maximalIdeal_of_linearIndependent [IsRegularLocalRing B] {c : ℕ} (g : Fin c → B) (hg : ∀ k, g k ∈ maximalIdeal B)
     (hli : LinearIndependent (ResidueField B) (fun k => (maximalIdeal B).toCotangent ⟨g k, hg k⟩)) :
@@ -66,5 +75,13 @@ theorem exists_span_eq_maximalIdeal_of_linearIndependent [IsRegularLocalRing B] 
     have h2 : Module.finrank (ResidueField B) W = c := by
       rw [finrank_span_eq_card hli, Fintype.card_fin]
     rw [← h1, h2, add_comm]
+
+
+end
+
+section
+
+variable {B : Type*} [CommRing B] [IsLocalRing B] [IsNoetherianRing B]
+end
 
 end Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.MaximalIdealGenerators

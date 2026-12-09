@@ -18,7 +18,7 @@ theorem exists_norm_sub_lt_one_of_eval₂_eq_zero (himm : ∀ x : M, x ≠ 0 →
   let c : ℕ → C := fun k => if h : P.coeff k = 0 then 0 else Classical.choose (himm _ h)
   have hc0 : ∀ k, P.coeff k = 0 → c k = 0 := fun k h => by simp [c, h]
   have hc1 : ∀ k, P.coeff k ≠ 0 → ‖P.coeff k - algebraMap C M (c k)‖ < ‖P.coeff k‖ := by
-    intro k h; simp only [c, dif_neg h]; exact Classical.choose_spec (himm _ h)
+    intro k h; simp only [c, dite_eq_right h]; exact Classical.choose_spec (himm _ h)
   have hcn : ∀ k, ‖c k‖ = ‖P.coeff k‖ := by
     intro k
     by_cases h : P.coeff k = 0

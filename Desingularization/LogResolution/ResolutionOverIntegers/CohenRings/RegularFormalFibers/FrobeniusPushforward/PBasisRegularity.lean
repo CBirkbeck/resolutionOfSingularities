@@ -20,15 +20,16 @@ theorem isRegularLocalRing_of_isPBasis_span_eq_maximalIdeal {R : Type u} [CommRi
   let I : Fin (d + 1) → Ideal R := fun j => Ideal.span ((t ∘ e) '' {i | i.val < j.val})
   have hI : ∀ j, (I j).IsPrime := fun j => (Desingularization.LogResolution.ThickLocalUniformization.ChartPrimeIdeals.isPrime_span_image_and_not_mem t ht e he hm fun i => i.val < j.val).1
   have hs : ∀ j : Fin d, I j.castSucc < I j.succ := fun j => by
-    rw [SetLike.lt_iff_le_and_exists]
+    rw [IsConcreteLE.lt_iff_le_and_exists]
     refine ⟨Ideal.span_mono (Set.image_mono fun i hi => ?_), t (e j), Ideal.subset_span ⟨j, by simp, rfl⟩,
       (Desingularization.LogResolution.ThickLocalUniformization.ChartPrimeIdeals.isPrime_span_image_and_not_mem t ht e he hm fun i => i.val < j.castSucc.val).2 j (by simp)⟩
-    simp only [Set.mem_setOf_eq, Fin.val_castSucc, Fin.val_succ] at hi ⊢
+    simp only [Set.mem_ofPred_eq, Fin.val_castSucc, Fin.val_succ] at hi ⊢
     omega
   let l : LTSeries (PrimeSpectrum R) := { length := d, toFun := fun j => ⟨I j, hI j⟩, step := fun j => hs j }
   have hge : (d : WithBot ℕ∞) ≤ ringKrullDim R := Order.LTSeries.length_le_krullDim l
   exact IsRegularLocalRing.of_spanFinrank_maximalIdeal_le _ (hle.trans hge)
 
+omit hp in
 theorem isResiduePSpanning_of_isPBasis_residue {R : Type u} [CommRing R] [IsLocalRing R] {m : ℕ} (W : Fin m → R) (hW : IsPBasis p (residue R ∘ W)) :
     ResiduePIndependence.IsResiduePSpanning p W := fun f => by
   obtain ⟨c, hc, -⟩ := hW (residue R f)
@@ -70,7 +71,7 @@ theorem isRegularLocalRing_of_isPBasis {R : Type u} [CommRing R] [CharP R p] [Is
   have hsp := ResiduePIndependence.exists_eq_sum_pMonomial_of_sub_mem_span_pow hF (Sum.elim u W) u (fun k => hu ▸ Ideal.subset_span ⟨k, rfl⟩) (ResiduePIndependence.exists_sub_sum_pMonomial_sum_elim_mem_span_pow d R u hu W (isResiduePSpanning_of_isPBasis_residue W hW))
   obtain ⟨b, -⟩ := PBasisComponents.kaehlerBasisOfPBasis (p := p) R v hv
   have hfin : Module.Finite R Ω[R⁄ℤ] := Module.Finite.of_basis b
-  letI : Algebra (ZMod p) R := ZMod.algebra R p
+  let : Algebra (ZMod p) R := ZMod.algebra R p
   have h1 := PBasisComponents.KaehlerDifferentialPBasis.finrank_residueField_tensor_kaehlerDifferential p (PBasisComponents.formallySmoothOfPBasis (p := p)) R _ hW
   rw [PBasisComponents.KaehlerDifferentialPBasis.finrank_kaehlerDifferential_int_of_hasPDegree p (ResidueField R) m ⟨_, hW⟩, finrank_eq_card_basis (b.baseChange (ResidueField R))] at h1
   have hc : Fintype.card (Fin d ⊕ Fin m) = Fintype.card ι := by simp [h1, hd]

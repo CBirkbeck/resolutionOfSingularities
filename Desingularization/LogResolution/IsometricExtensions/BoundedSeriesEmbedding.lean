@@ -7,16 +7,19 @@ namespace Desingularization.LogResolution.FiberSystems.PartialDerivativeLeibniz
 section
 variable {p : ℕ} {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [IsUltrametricDist P] in
 lemma embedding_injective : Function.Injective G.ψ := by
   refine (injective_iff_map_eq_zero G.ψ).2 fun f hf => ?_
   have h1 := G.iso f
   rw [hf, norm_zero] at h1
   exact Subtype.ext (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_supNorm_eq_zero ((G.O_eq _).1 f.2) h1.symm)
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_coe (f : G.O) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := (G.O_eq _).1 f.2
 
 instance instIsDomainO : IsDomain G.O := Function.Injective.isDomain G.ψ (embedding_injective G)
 
+omit [IsUltrametricDist P] in
 theorem exists_ringHom_norm_eq_extends (s : G.O →+* G.O) (hs : ∀ f, Desingularization.NonarchimedeanAnalysis.supNorm (s f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :
     ∃ σ : G.E →+* G.E, (∀ x, ‖σ x‖ = ‖x‖) ∧ ∀ f, σ (G.ψ f) = G.ψ (s f) := by
   have hinj := embedding_injective G
@@ -42,7 +45,7 @@ theorem exists_ringHom_norm_eq_extends (s : G.O →+* G.O) (hs : ∀ f, Desingul
     rw [hσ, hαβ]
     rfl
   have hu : UniformContinuous σ := (AddMonoidHomClass.isometry_of_norm σ hσn).uniformContinuous
-  have hi : IsUniformInducing α.fieldRange.subtype := isUniformEmbedding_subtype_val.isUniformInducing
+  have hi : IsUniformInducing α.fieldRange.subtype := isUniformEmbedding_subtypeVal.isUniformInducing
   have hd : DenseRange α.fieldRange.subtype := by
     rw [Metric.denseRange_iff]
     intro x r hr
@@ -77,14 +80,18 @@ variable {p : ℕ} [hp : Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [I
 
 noncomputable def constantToField (c : P) : G.E := G.ψ (algebraMap P G.O c)
 
+omit [IsUltrametricDist P] hp in
 lemma charP_field : CharP G.E p :=
   charP_of_injective_ringHom (f := G.ψ.comp (algebraMap P G.O)) (RingHom.injective _) p
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma norm_embedding_coordinate_le_one (m : Fin j) : ‖G.ψ (G.u m)‖ ≤ 1 :=
   (G.opb.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2 m
 
+omit [IsUltrametricDist P] [CharP P p] hp in
 lemma constantCoeff_taylor (x : G.E) : constantCoeff (G.taylor x) = x := G.constantCoeff_taylor x
 
+omit [IsUltrametricDist P] in
 lemma taylor_constantToField [PerfectRing P p] (c : P) : G.taylor (constantToField G c) = C (constantToField G c) := by
   have := charP_field G
   have := charP_mvPowerSeries (j := j) (E := G.E) (p := p)
@@ -120,10 +127,12 @@ noncomputable def substRingHom {W : Fin j → Desingularization.NonarchimedeanAn
     show subst W (((f + g : G.O)) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst W (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) + subst W (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     rw [AddMemClass.coe_add, ← coe_substAlgHom (hasSubst_of_constantCoeff_zero h0), map_add])
 
+omit [CharP P p] hp [IsUltrametricDist P] in
 lemma coe_substRingHom {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h0 : ∀ m, constantCoeff (W m) = 0)
     (hb : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst W g)) (f : G.O) :
     ((substRingHom (G := G) h0 hb f : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst W (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := rfl
 
+omit [CharP P p] hp [IsUltrametricDist P] in
 theorem exists_ringHom_norm_eq_of_subst {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h0 : ∀ m, constantCoeff (W m) = 0)
     (hb : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst W g) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (subst W g) = Desingularization.NonarchimedeanAnalysis.supNorm g) :
     ∃ σ : G.E →+* G.E, (∀ x, ‖σ x‖ = ‖x‖) ∧
@@ -133,6 +142,7 @@ theorem exists_ringHom_norm_eq_of_subst {W : Fin j → Desingularization.Nonarch
   refine ⟨σ, hσ, fun f f' hf => ?_⟩
   rw [h1]; congr 1; exact Subtype.ext hf.symm
 
+omit [IsUltrametricDist P] in
 theorem taylor_map_eq_subst (σ : G.E →+* G.E) (x : G.E) :
     G.taylor (σ x) = subst (fun m => G.taylor (σ (G.ψ (G.u m))) - C (σ (G.ψ (G.u m))))
       (map σ (G.taylor x)) := by

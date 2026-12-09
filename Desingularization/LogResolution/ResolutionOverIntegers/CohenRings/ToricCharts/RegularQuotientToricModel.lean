@@ -13,7 +13,7 @@ variable {O : Type u} [CommRing O] {M : Type v} [AddCancelCommMonoid M]
 theorem degreeGeIdeal_mul_le (χ : Multiplicative M →* O) (lam : M →+ ℕ) (a b : ℕ) :
     degreeGeIdeal χ lam a * degreeGeIdeal χ lam b ≤ degreeGeIdeal χ lam (a + b) := by
   unfold degreeGeIdeal
-  rw [Ideal.span_mul_span', Ideal.span_le]
+  rw [Ideal.span_mul_span, Ideal.span_le]
   rintro _ ⟨_, ⟨q, hq, rfl⟩, _, ⟨q', hq', rfl⟩, rfl⟩
   exact Ideal.subset_span ⟨q + q', by rw [map_add]; omega, by rw [ofAdd_add, map_mul]⟩
 
@@ -48,7 +48,7 @@ theorem isGradedInjectiveOn_quotient_span_monomial (χ : Multiplicative M →* O
   intro s cb hcb hmem
   let f : M → O := fun q => if q ∈ cb.support then Function.surjInv Ideal.Quotient.mk_surjective (cb q) else 0
   let c : M →₀ O := Finsupp.onFinset cb.support f (fun q hq => by
-    by_contra h; exact hq (by simp only [f, if_neg h]))
+    by_contra h; exact hq (by simp only [f, ite_eq_right h]))
   have hcq : ∀ q, mk (c q) = cb q := by
     intro q
     simp only [c, Finsupp.onFinset_apply, f]

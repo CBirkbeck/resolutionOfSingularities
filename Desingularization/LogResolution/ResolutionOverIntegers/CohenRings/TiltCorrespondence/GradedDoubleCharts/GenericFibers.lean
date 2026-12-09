@@ -6,6 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {p : ℕ} [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem hasGenericFibers (Λ : Type u) [CommRing Λ] {m : ℕ} (t : Fin m → Λ) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.HasGenericPointOfFibersOfBoundaryTowers (p := p) Λ t := by
   intro K K₁ K₂ K₃ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ jj r F F₁ A₁ F₂ AA₀ α X F₃ AA ι X₃ hT hι _ i13 t13 h13

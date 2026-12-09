@@ -47,6 +47,7 @@ variable {p : ℕ} [Fact p.Prime] {T : K''} {E : Subalgebra k K''} {r : ℕ} {f 
 
 def weightZeroCharacterProducts : Set K'' := {z | ∃ e ∈ weightZeroPart (K' := K') E, ∃ a ∈ torificChartMonoid (positiveOrthant H.s) H.wt g, z = e * H.χ a}
 
+omit [FaithfulSMul k K''] in
 theorem mem_span_weightZeroCharacterProducts_of_mem : ∀ x ∈ monomialChart H g, x ∈ Submodule.span k (weightZeroCharacterProducts H g) := by
   set M := Submodule.span k (weightZeroCharacterProducts H g) with hM
   have hmul : ∀ a b, a ∈ M → b ∈ M → a * b ∈ M := by
@@ -77,16 +78,19 @@ theorem mem_span_weightZeroCharacterProducts_of_mem : ∀ x ∈ monomialChart H 
   | add x y _ _ hx hy => exact M.add_mem hx hy
   | mul x y _ _ hx hy => exact hmul x y hx hy
 
+omit [FaithfulSMul k K''] in
 theorem weightZeroCharacter_mem_comapBase {x : H.wt.ker} (hx : (x : ExponentLattice H.s H.cc) ∈ torificChartMonoid (positiveOrthant H.s) H.wt g) :
     weightZeroCharacter H x ∈ comapBase (K := K') (monomialChart H g) := by
   show IsScalarTower.toAlgHom k K' K'' (weightZeroCharacter H x) ∈ monomialChart H g
   rw [toAlgHom_apply, algebraMap_weightZeroCharacter]; exact TorificChartMonoid.character_mem_monomialChart H g hx
 
+omit [FaithfulSMul k K''] in
 theorem comapBase_le_comapBase_monomialChart (hinv : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.IsWeightInvariant (K' := K') T E) : comapBase (K := K') E ≤ comapBase (K := K') (monomialChart H g) :=
   fun _ hx => WeightIdeal.le_monomialChart H hinv g hx
 
 noncomputable def weightZeroChartGenerators : Set K' := (comapBase (K := K') E : Set K') ∪ weightZeroCharacter H '' {x | (x : ExponentLattice H.s H.cc) ∈ torificChartMonoid (positiveOrthant H.s) H.wt g}
 
+omit [FaithfulSMul k K''] in
 theorem comapBase_monomialChart_le_adjoin (hT : Transcendental K' T) :
     comapBase (K := K') (monomialChart H g) ≤ Algebra.adjoin k (weightZeroChartGenerators H g) := by
   intro x hx
@@ -128,10 +132,12 @@ variable {r₀ f₀ : ℕ} (ψ : H.wt.ker ≃+ (Fin r₀ → ℤ) × (Fin f₀ �
 
 def KernelChartMonoidSplits : Prop := ∀ x : H.wt.ker, (x : ExponentLattice H.s H.cc) ∈ torificChartMonoid (positiveOrthant H.s) H.wt g ↔ (ψ x).1 ∈ Q₀ ∧ ∀ j, 0 ≤ (ψ x).2 j
 
+omit [FaithfulSMul k K''] in
 theorem coe_symm_fst_mem_torificChartMonoid (hmem : KernelChartMonoidSplits H g ψ Q₀) {q : Fin r₀ → ℤ} (hq : q ∈ Q₀) :
     ((ψ.symm (q, 0) : H.wt.ker) : ExponentLattice H.s H.cc) ∈ torificChartMonoid (positiveOrthant H.s) H.wt g := by
   rw [hmem]; simp [hq]
 
+omit [FaithfulSMul k K''] in
 theorem coe_symm_single_mem_torificChartMonoid (hmem : KernelChartMonoidSplits H g ψ Q₀) (j : Fin f₀) :
     ((ψ.symm (0, Pi.single j 1) : H.wt.ker) : ExponentLattice H.s H.cc) ∈ torificChartMonoid (positiveOrthant H.s) H.wt g := by
   rw [hmem]; simp only [AddEquiv.apply_symm_apply]
@@ -140,6 +146,7 @@ theorem coe_symm_single_mem_torificChartMonoid (hmem : KernelChartMonoidSplits H
   · subst h; simp
   · simp [h]
 
+omit [FaithfulSMul k K''] in
 theorem weightZeroCharacter_symm_fst_mem_adjoin {F : Set K'} (G : Set (Fin r₀ → ℤ)) (hG : AddSubmonoid.closure G = Q₀)
     (hF : ∀ q ∈ G, weightZeroCharacter H (ψ.symm (q, 0)) ∈ F) {q : Fin r₀ → ℤ} (hq : q ∈ Q₀) :
     weightZeroCharacter H (ψ.symm (q, 0)) ∈ Algebra.adjoin k F := by
@@ -151,6 +158,7 @@ theorem weightZeroCharacter_symm_fst_mem_adjoin {F : Set K'} (G : Set (Fin r₀ 
     have e : ((a + b, (0 : Fin f₀ → ℤ)) : (Fin r₀ → ℤ) × (Fin f₀ → ℤ)) = (a, 0) + (b, 0) := by simp
     rw [e, map_add, weightZeroCharacter_add]; exact Subalgebra.mul_mem _ ha hb
 
+omit [FaithfulSMul k K''] in
 theorem comapBase_monomialChart_fg (hT : Transcendental K' T) (hinv : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.IsWeightInvariant (K' := K') T E) (hE0 : (comapBase (K := K') E).FG)
     (hQfg : Q₀.FG) (hmem : KernelChartMonoidSplits H g ψ Q₀) : (comapBase (K := K') (monomialChart H g)).FG := by
   classical

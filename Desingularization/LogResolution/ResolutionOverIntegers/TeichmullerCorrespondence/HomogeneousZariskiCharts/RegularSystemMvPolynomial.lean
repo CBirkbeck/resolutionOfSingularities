@@ -67,16 +67,16 @@ theorem Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.Regul
       simp only [Ideal.mem_comap, P', hjC]
     let T' := Localization.AtPrime P'
     have ih' := ih T' P' hP'
-    haveI : IsNoetherianRing T' := IsLocalization.isNoetherianRing P'.primeCompl T' inferInstance
-    letI alg1 : Algebra (Polynomial (MvPolynomial (Fin n) S)) (Polynomial T') :=
+    have : IsNoetherianRing T' := IsLocalization.isNoetherianRing P'.primeCompl T' inferInstance
+    let alg1 : Algebra (Polynomial (MvPolynomial (Fin n) S)) (Polynomial T') :=
       Polynomial.algebra (MvPolynomial (Fin n) S) T'
-    haveI loc1 : IsLocalization (P'.primeCompl.map (Polynomial.C : MvPolynomial (Fin n) S →+* _))
+    have loc1 : IsLocalization (P'.primeCompl.map (Polynomial.C : MvPolynomial (Fin n) S →+* _))
         (Polynomial T') := Polynomial.isLocalization _ _
-    letI alg2 : Algebra (MvPolynomial (Fin (n + 1)) S) (Polynomial T') :=
+    let alg2 : Algebra (MvPolynomial (Fin (n + 1)) S) (Polynomial T') :=
       ((algebraMap (Polynomial (MvPolynomial (Fin n) S)) (Polynomial T')).comp h.symm.toRingHom).toAlgebra
     let M : Submonoid (MvPolynomial (Fin (n + 1)) S) :=
       Submonoid.map h (P'.primeCompl.map (Polynomial.C : MvPolynomial (Fin n) S →+* _))
-    haveI loc2 : IsLocalization M (Polynomial T') := IsLocalization.isLocalization_of_base_ringEquiv
+    have loc2 : IsLocalization M (Polynomial T') := IsLocalization.isLocalization_of_base_ringEquiv
       (P'.primeCompl.map (Polynomial.C : MvPolynomial (Fin n) S →+* _)) (Polynomial T') h
     have halg : ∀ a : MvPolynomial (Fin n) S,
         algebraMap (MvPolynomial (Fin (n + 1)) S) (Polynomial T') (j a) =
@@ -91,16 +91,16 @@ theorem Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.Regul
       obtain ⟨a, ha, rfl⟩ := Submonoid.mem_map.1 hb
       exact ha hmP
     let p : Ideal (Polynomial T') := P.map (algebraMap (MvPolynomial (Fin (n + 1)) S) (Polynomial T'))
-    haveI hp : p.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint M (Polynomial T') P inferInstance hdisj
+    have hp : p.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint M (Polynomial T') P inferInstance hdisj
     have hcomap : p.comap (algebraMap (MvPolynomial (Fin (n + 1)) S) (Polynomial T')) = P :=
       IsLocalization.under_map_of_isPrime_disjoint M (Polynomial T') inferInstance hdisj
     let T'' := Localization.AtPrime p
-    haveI loc3 := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization M T'' p
+    have loc3 := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization M T'' p
     have key : (p.comap (algebraMap (MvPolynomial (Fin (n + 1)) S) (Polynomial T'))).primeCompl =
         P.primeCompl := by
       ext a
       rw [Ideal.mem_primeCompl_iff, Ideal.mem_primeCompl_iff, hcomap]
-    haveI loc4 : IsLocalization P.primeCompl T'' := by
+    have loc4 : IsLocalization P.primeCompl T'' := by
       have l3 : IsLocalization
           (p.comap (algebraMap (MvPolynomial (Fin (n + 1)) S) (Polynomial T'))).primeCompl T'' := loc3
       rw [key] at l3

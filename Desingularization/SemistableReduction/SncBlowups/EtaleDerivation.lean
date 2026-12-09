@@ -12,11 +12,11 @@ theorem derivation_eq_zero_of_etaleOver (P A : Subalgebra k K) (h : P ≤ A) (hE
     {M : Type u} [CommRing M] [Algebra k M] (σ : K →ₐ[k] M) (δ : K → M)
     (hadd : ∀ f g, δ (f + g) = δ f + δ g) (hmul : ∀ f g, δ (f * g) = σ f * δ g + σ g * δ f)
     (hP : ∀ p ∈ P, δ p = 0) : ∀ f, δ f = 0 := by
-  letI : Algebra P A := (Subalgebra.inclusion h).toRingHom.toAlgebra
-  haveI : Algebra.Etale P A := hE
-  letI : Algebra A M := ((σ : K →+* M).comp A.val.toRingHom).toAlgebra
-  letI : Algebra P M := ((σ : K →+* M).comp P.val.toRingHom).toAlgebra
-  haveI : IsScalarTower P A M := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra P A := (Subalgebra.inclusion h).toRingHom.toAlgebra
+  have : Algebra.Etale P A := hE
+  let : Algebra A M := ((σ : K →+* M).comp A.val.toRingHom).toAlgebra
+  let : Algebra P M := ((σ : K →+* M).comp P.val.toRingHom).toAlgebra
+  have : IsScalarTower P A M := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let D' : Derivation P A M :=
     { toFun := fun a => δ (a : K)
       map_add' := fun a b => by simp only [Subalgebra.coe_add, hadd]

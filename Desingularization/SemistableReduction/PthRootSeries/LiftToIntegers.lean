@@ -14,7 +14,7 @@ lemma eq_C_add_C_mul_X_add_X_sq_mul (f : PowerSeries R) : f = PowerSeries.C (Pow
   rcases n with _ | _ | n
   · simp
   · simp [PowerSeries.coeff_X_pow_mul']
-  · simp [PowerSeries.coeff_X_pow_mul', PowerSeries.coeff_C_mul, PowerSeries.coeff_X]
+  · simp [PowerSeries.coeff_X_pow_mul']
 
 lemma powerSeries_coeff_one_subst {e f : PowerSeries R} (he : PowerSeries.constantCoeff e = 0) :
     PowerSeries.coeff 1 (PowerSeries.subst e f) = PowerSeries.coeff 1 f * PowerSeries.coeff 1 e := by
@@ -29,7 +29,7 @@ lemma powerSeries_coeff_one_subst {e f : PowerSeries R} (he : PowerSeries.consta
       PowerSeries.C (PowerSeries.coeff 1 f) from PowerSeries.subst_C _]
   rw [mul_pow, mul_assoc, map_add, map_add, PowerSeries.coeff_X_pow_mul', PowerSeries.coeff_C,
     PowerSeries.coeff_C_mul]
-  simp [PowerSeries.coeff_succ_X_mul, mul_comm]
+  simp [mul_comm]
 
 lemma powerSeries_constantCoeff_subst {e f : PowerSeries R} (he : PowerSeries.constantCoeff e = 0) :
     PowerSeries.constantCoeff (PowerSeries.subst e f) = PowerSeries.constantCoeff f := by

@@ -8,9 +8,10 @@ universe u
 namespace AmbientProjectiveLift
 open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ExistsClosedEmbeddingIntoAmbient Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PolydiscFrobeniusLift.AmbientProjectiveLift
 
-variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsRegularLocalRing Λ] {N : ℕ} {K : Type u} [Field K]
+variable {Λ : Type u} [CommRing Λ] [IsRegularLocalRing Λ] {N : ℕ} {K : Type u} [Field K]
   [Algebra Λ K] [FaithfulSMul Λ K] {s : Fin (N + 1) → K}
 
+omit [FaithfulSMul Λ K] in
 theorem exists_isNormalAffineChart_not_le_localizationAtKernel (hB : ChartAxioms Λ) (hs : ∀ a, s a ≠ 0) {R : Subalgebra Λ (PolynomialFractionField Λ N)} {c : Fin (N + 1)}
     (hRc : R ∈ spec (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) c)) (hRη : ¬ R ≤ localizationAtKernel s) :
     ∃ A, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A ∧ R ∈ spec A ∧

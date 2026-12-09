@@ -15,6 +15,7 @@ lemma exists_pow_mul_lt {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1) (A : ℝ) {�
   obtain ⟨N, hN⟩ := (ht.eventually (gt_mem_nhds hδ)).exists_forall_of_atTop
   exact ⟨N, hN N le_rfl⟩
 
+omit [IsUltrametricDist P] in
 lemma tendsToZeroCofinite_of_norm_le_geom {t : ℕ → P} {θ A : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1) (hA : 0 ≤ A)
     (h : ∀ n, ‖t n‖ ≤ θ ^ n * A) : TendsToZeroCofinite t := by
   intro δ hδ
@@ -27,6 +28,7 @@ lemma tendsToZeroCofinite_of_norm_le_geom {t : ℕ → P} {θ A : ℝ} (hθ0 : 0
     mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one hθ0 hθ.le hc) hA
   linarith [h n]
 
+omit [IsUltrametricDist P] in
 lemma isRestr_coe {σ : Type} (q : MvPolynomial σ P) : Desingularization.NonarchimedeanAnalysis.IsRestricted (q : MvPowerSeries σ P) := by
   intro δ hδ
   refine q.support.finite_toSet.subset fun I hI => ?_
@@ -43,6 +45,7 @@ lemma norm_evalAt_le {σ : Type} {a : σ → P} (ha : ∀ ν, ‖a ν‖ ≤ 1) 
   rw [norm_mul]
   exact (mul_le_of_le_one_right (norm_nonneg _) this).trans (h I)
 
+omit [IsUltrametricDist P] in
 lemma evalAt_coe {r : ℕ} (a : Fin r → P) (q : MvPolynomial (Fin r) P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a (q : MvPowerSeries (Fin r) P) = MvPolynomial.eval a q := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_sum (s := q.support) (fun I hI => by

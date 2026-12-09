@@ -17,7 +17,7 @@ theorem eval_eval₂Hom_eq_aeval_eval (φ : ι → MvPolynomial (Fin 2) Ω) (y :
     MvPolynomial.eval y (MvPolynomial.eval₂Hom (MvPolynomial.C.comp (algebraMap k Ω)) φ c) =
       MvPolynomial.aeval (fun j => MvPolynomial.eval y (φ j)) c := by
   induction c using MvPolynomial.induction_on with
-  | C a => simp [MvPolynomial.aeval_C]
+  | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p j hp => simp only [map_mul, hp, MvPolynomial.eval₂Hom_X', MvPolynomial.aeval_X]
 
@@ -62,7 +62,7 @@ theorem pderiv_aeval_eq_sum (g : Fin 2 → MvPolynomial (Fin 2) Ω) (F : MvPolyn
     MvPolynomial.pderiv j (MvPolynomial.aeval g F) =
       ∑ m, MvPolynomial.aeval g (MvPolynomial.pderiv m F) * MvPolynomial.pderiv j (g m) := by
   induction F using MvPolynomial.induction_on with
-  | C a => simp [MvPolynomial.aeval_C]
+  | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq, Finset.sum_add_distrib, add_mul]
   | mul_X p n hp =>
     simp only [map_mul, MvPolynomial.aeval_X, Derivation.leibniz, smul_eq_mul, hp, MvPolynomial.pderiv_X,
@@ -145,7 +145,7 @@ theorem eval_pderiv_one_substRingHom {φ : ι → MvPolynomial (Fin 2) Ω} (hφ 
     | mul_X p j hp => rw [Polynomial.C_mul, map_mul, substRingHom_C_X, Derivation.leibniz, hp, hφ]; simp
   induction H using Polynomial.induction_on with
   | C c => simp only [hC c, specializeCoeffs, Polynomial.map_C, derivative_C, eval_zero, map_zero]
-  | add p q hp hq => simp only [map_add, specializeCoeffs, Polynomial.map_add, derivative_add, eval_add] at *; rw [hp, hq]
+  | add p q hp hq => simp only [map_add, specializeCoeffs, Polynomial.map_add, eval_add] at *; rw [hp, hq]
   | monomial n c ih =>
     have e : (Polynomial.C c * Polynomial.X ^ (n + 1) : (MvPolynomial ι k)[X]) =
         (Polynomial.C c * Polynomial.X ^ n) * Polynomial.X := by ring
@@ -168,7 +168,7 @@ theorem coe_evalInField (sl : ι → l) (θl : l) (H : (MvPolynomial ι k)[X]) :
   have h1 : (algebraMap l Ω).comp (MvPolynomial.eval₂Hom (algebraMap k l) sl) =
       (MvPolynomial.aeval (fun j => (sl j : Ω))).toRingHom := by
     apply MvPolynomial.ringHom_ext
-    · intro a; simp [MvPolynomial.aeval_C]
+    · intro a; simp
     · intro j; simp
   change algebraMap l Ω (evalInField sl θl H) = _
   simp only [evalInField, Polynomial.coe_eval₂RingHom, specializeCoeffs, Polynomial.eval_map]
@@ -190,11 +190,11 @@ theorem derivation_evalInField_eq_pderiv (D : Derivation k l Ω) (sl : ι → l)
   have hmul : ∀ A B, Pr A → Pr B → Pr (A * B) := by
     intro A B hA hB
     simp only [Pr, map_mul, Derivation.leibniz, smul_eq_mul, Algebra.smul_def,
-      IntermediateField.algebraMap_apply, MvPolynomial.eval_mul, map_add] at *
+      IntermediateField.algebraMap_apply, map_add] at *
     rw [hA, hB, ← hE A, ← hE B]; ring
   have hadd : ∀ A B, Pr A → Pr B → Pr (A + B) := by
     intro A B hA hB
-    simp only [Pr, map_add, MvPolynomial.eval_add] at *
+    simp only [Pr, map_add] at *
     rw [hA, hB]; ring
   have hC : ∀ c : MvPolynomial ι k, Pr (Polynomial.C c) := by
     intro c

@@ -5,7 +5,7 @@ open IntermediateField
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -37,7 +37,7 @@ theorem coordIdealIsPrime_of_charP {k Ω : Type u} [Field k] [Field Ω] [Algebra
     constructor
     · rintro ⟨j, hj, rfl⟩; exact ⟨⟨_, hj⟩, rfl⟩
     · rintro ⟨j, rfl⟩
-      exact ⟨finSumFinEquiv j.1, by simpa using j.2, Subtype.ext (by simp [paramInRing])⟩
+      exact ⟨finSumFinEquiv j.1, by simp, Subtype.ext (by simp [paramInRing])⟩
   rw [hset] at hP hN
   have hm : ∀ f : C.R, MemIdealSpan C.R (fun j : J => C.params j) f ↔ f ∈ Ideal.span (Set.range fun j : J => (⟨C.params j, hz j⟩ : C.R)) :=
     fun f => memIdealSpan_iff_mem_span (R := C.R) (z := fun j : J => C.params j) hz f
@@ -100,7 +100,7 @@ theorem chartIsRegularLocal_of_charP {k Ω : Type u} [Field k] [Field Ω] [Algeb
         exact (hC K C (J j)).1 a a.2 b b.2 ((hIm j _).1 hab)
     have hs : ∀ j : Fin n, I j.castSucc < I j.succ := by
       intro j
-      rw [SetLike.lt_iff_le_and_exists]
+      rw [IsConcreteLE.lt_iff_le_and_exists]
       refine ⟨?_, ⟨C.params (e j), hz _⟩, ?_, ?_⟩
       · refine Ideal.span_le.2 (Set.range_subset_iff.2 fun i => Ideal.subset_span ⟨⟨i, ?_⟩, rfl⟩)
         have := (hJ _ _).1 i.2
@@ -133,4 +133,4 @@ theorem chartIntegrallyClosed_of_charP {k Ω : Type u} [Field k] [Field Ω] [Alg
   rw [← hy, ← ha, hφ]
   exact a.2
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

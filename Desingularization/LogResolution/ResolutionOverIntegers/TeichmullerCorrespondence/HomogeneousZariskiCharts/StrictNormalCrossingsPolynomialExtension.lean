@@ -10,6 +10,7 @@ section
 variable {Λ K K₁ : Type u} [CommRing Λ] [Field K] [Field K₁] [Algebra Λ K] [Algebra K K₁] [Algebra Λ K₁]
   [IsScalarTower Λ K K₁] [FaithfulSMul Λ K] [FaithfulSMul Λ K₁] {M : ℕ}
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K] in
 theorem radicalIn_spanIn_algebraMap_eq_prod_pow (R : Subalgebra Λ K) [IsLocalRing R] [IsNoetherianRing R] (hpt : IsChartPoint R) (w : Fin M → K₁)
     (hw : AlgebraicIndependent K w) (P : Ideal (JouanolouTrick.adjoinCoords R w)) [hP : P.IsPrime]
     (hPm : ∀ (a : K) (ha : a ∈ R), (⟨algebraMap K K₁ a, algebraMap_mem_adjoinCoords R w ha⟩ : JouanolouTrick.adjoinCoords R w) ∈ P ↔

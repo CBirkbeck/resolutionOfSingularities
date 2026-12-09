@@ -9,6 +9,7 @@ universe u
 namespace TubeCenters
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominated_of_mem_normalizedBlowup (L : CommutativeAlgebraHypotheses k) {s : IdealSheaf k K} {R : Subalgebra k K} (hR : R ∈ normalizedBlowup F.X s) :
     ∃ R₀ ∈ F.X, Dominates R R₀ ∧ BirationalSubalgebras.IsLocalSubalgebra R ∧ R₀ ≤ R ∧
       ∀ J : IdealSheaf k K, GlobalPresentations.pullback F.X J R = ((span R (J R₀) : Submodule R K) : Set K) := by
@@ -16,6 +17,7 @@ theorem exists_dominated_of_mem_normalizedBlowup (L : CommutativeAlgebraHypothes
   have hl : BirationalSubalgebras.IsLocalSubalgebra R := (L.base.spec_iff.1 hA).1
   exact ⟨R₀, h0, d, hl, d.1, fun J => L.idls.pull_at F.var h0 hl d⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_iff_isPrincipalSubmodule {R : Subalgebra k K} {J : IdealSheaf k K} {N : Submodule R K} (e : J R = (N : Set K)) :
     IsPrincipalAt J R ↔ IsPrincipalSubmodule R N := by
   constructor
@@ -25,10 +27,12 @@ theorem isPrincipalAt_iff_isPrincipalSubmodule {R : Subalgebra k K} {J : IdealSh
   · rintro ⟨g, hg⟩
     exact ⟨g, by rw [e, hg]; rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_ne_zero_mem_of_isAdmissibleIdeal {J : IdealSheaf k K} (hJ : F.IsAdmissibleIdeal F.X J) {R₀ : Subalgebra k K} (h0 : R₀ ∈ F.X) : ∃ f ∈ J R₀, f ≠ 0 := by
   obtain ⟨T, -, -, ⟨f, hf, f0⟩, e⟩ := exists_finite_spanIn_eq F.inv hJ.1 h0
   exact ⟨f, e ▸ subset_span hf, f0⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasUniqueCenter_and_hasCenter_of_mem_tube (L : CommutativeAlgebraHypotheses k) {R R₀ : Subalgebra k K} (h0 : R₀ ∈ F.X) (d : Dominates R R₀) {w : SeminormPoint k K}
     (hw : w ∈ F.tube {R}) : HasUniqueCenter F w R₀ ∧ w.HasCenterOn R := by
   obtain ⟨h1, h2, R', hR', c⟩ := hw
@@ -37,6 +41,7 @@ theorem hasUniqueCenter_and_hasCenter_of_mem_tube (L : CommutativeAlgebraHypothe
   have c0 := hasCenter_of_dominates c d
   exact ⟨⟨⟨h1, h2, R₀, h0, c0⟩, h0, c0, fun R₁ hR₁ c1 => L.valuation_point.cen_uniq F.var hR₁ h0 c1 c0⟩, c⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem span_subset_radicalIn_of_pow_mem {R : Subalgebra k K} {A : Set K} {g : K} (hg : g ∈ R)
     (hA : ∀ p ∈ A, p ∈ R ∧ ∃ n : ℕ, p ^ n ∈ span R {g}) :
     ((span R A : Submodule R K) : Set K) ⊆ radicalIn R {g} := by
@@ -71,11 +76,13 @@ end TubeCenters
 open Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.TubeCenters
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsUnique_isCenterOnModel (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s w}, F.IsAdmissibleIdeal F.X s → w ∈ F.tube F.X →
     ∃! R, IsCenterOnBlowup F s w R := by
   intro K _ _ j F s w hs hw
   exact existsUnique_isCenterInBlowup L.localResolutionHypotheses hw hs
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_iff_isPrincipalAt_of_isCenterOnModel (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s s' w R S}, F.IsAdmissibleIdeal F.X s → F.IsAdmissibleIdeal F.X s' →
     w ∈ F.tube F.X → IsCenterOnBlowup F s w R → IsCenterOnBlowup F s' w S → (Dominates S R ↔ IsPrincipalAt (pullback F.X s) S) := by
   intro K _ _ j F s s' w R S hs hs' hw hR hS
@@ -86,6 +93,7 @@ theorem dominates_iff_isPrincipalAt_of_isCenterOnModel (L : CommutativeAlgebraHy
   · intro d; exact IsPrincipalSubmodule.of_le d.1 (C.isPrincipalSubmodule_of_isCenterInBlowup L.localResolutionHypotheses hs hR)
   · intro p; exact dominates_of_le hR.2 hS.2 (C.le_of_isPrincipalSubmodule L.localResolutionHypotheses hs hR hS p)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_mulIdeal_iff (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a b R}, F.IsAdmissibleIdeal F.X s → F.IsAdmissibleIdeal F.X a →
     F.IsAdmissibleIdeal F.X b → R ∈ normalizedBlowup F.X s → (IsPrincipalAt (pullback F.X (mulIdeal a b)) R ↔ IsPrincipalAt (pullback F.X a) R ∧ IsPrincipalAt (pullback F.X b) R) := by
   intro K _ _ j F s a b R hs ha hb hR
@@ -108,6 +116,7 @@ theorem isPrincipalAt_mulIdeal_iff (L : CommutativeAlgebraHypotheses k) : ∀ {K
     exact ⟨⟨x, hx⟩, ⟨y, hy⟩⟩
   · rintro ⟨p, q⟩; exact p.mul q
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_dominates (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s s' a R S}, F.IsAdmissibleIdeal F.X s → F.IsAdmissibleIdeal F.X s' →
     R ∈ normalizedBlowup F.X s → S ∈ normalizedBlowup F.X s' → Dominates S R → IsPrincipalAt (pullback F.X a) R → IsPrincipalAt (pullback F.X a) S := by
   intro K _ _ j F s s' a R S hs hs' hR hS d hp
@@ -119,6 +128,7 @@ theorem isPrincipalAt_of_dominates (L : CommutativeAlgebraHypotheses k) : ∀ {K
   rw [isPrincipalAt_iff_isPrincipalSubmodule eS]
   exact IsPrincipalSubmodule.of_le d.1 hp
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_monomial_pullback_eq_spanIn_of_isPrincipalAt (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a R}, F.IsAdmissibleIdeal F.X s → F.IsAdmissibleIdeal F.X a →
     R ∈ normalizedBlowup F.X s → IsPrincipalAt (pullback F.X a) R → ∃ m ∈ monomials (pullback F.X F.π) R, pullback F.X a R = spanIn R {m} ∧
       ∀ w ∈ F.tube {R}, idealNorm F.X a w = w.v m := by
@@ -157,6 +167,7 @@ theorem exists_monomial_pullback_eq_spanIn_of_isPrincipalAt (L : CommutativeAlge
       nlinarith [w.nonneg r, w.nonneg g]
     · exact (mem_and_toFun_le_of_mem_span c sub pos.le hle g gN).2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem modelControlsIdealAt_of_isPrincipalAtCenter (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a w}, BoundaryIdealPrincipal F → F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → w ∈ F.tube F.X → IsLogRegularAtCenter F s w → IsPrincipalAtCenter F s a w → ModelControlsIdealAt F s a w := by
   intro K _ _ j F s a w hπ hs ha hw hg hpa
@@ -168,6 +179,7 @@ theorem modelControlsIdealAt_of_isPrincipalAtCenter (L : CommutativeAlgebraHypot
   rw [isPrincipalAt_iff_isPrincipalSubmodule (C.pullback_eq_span hR'.2 le a)] at pR'
   exact C.modelControlsIdealAt_of_isMonomialSubmodule L.localResolutionHypotheses hs ha hR' gR (C.isMonomialSubmodule_of_isPrincipalSubmodule hπ ha hR'.2 le pR')
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_subset_iff_idealNorm_le (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a b R w}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → F.IsAdmissibleIdeal F.X b → R ∈ normalizedBlowup F.X s → IsPrincipalAt (pullback F.X (addIdeal a b)) R → w ∈ F.tube {R} →
     (pullback F.X b R ⊆ pullback F.X a R ↔ idealNorm F.X b w ≤ idealNorm F.X a w) := by

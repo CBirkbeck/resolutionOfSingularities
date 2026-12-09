@@ -29,9 +29,9 @@ theorem extendsFixing_torusPresentation_torusPresentationOfVar_zero (hDeformatio
     show C (i f) = C (i₁ (algebraMap K (RatFunc K) f)); rw [hi₁]
   · rw [Fin.fin_one_eq_zero a]
     simp only [Matrix.cons_val_fin_one]
-    rw [hi₁X, torusPresentationOfVar_expand_var hDeformationExtensionProperties hV, if_pos rfl, torusPresentation_expand_var hDeformationExtensionProperties isPureTranscendentalExtension_toRatFunc, map_mul, map_C, map_add, map_one, map_X,
+    rw [hi₁X, torusPresentationOfVar_expand_var hDeformationExtensionProperties hV, ite_eq_left rfl, torusPresentation_expand_var hDeformationExtensionProperties isPureTranscendentalExtension_toRatFunc, map_mul, map_C, map_add, map_one, map_X,
       show ((i₁ : RatFunc K →+* K') RatFunc.X) = v 0 from hi₁X]
-  · rw [torusPresentationOfVar_expand_var hDeformationExtensionProperties hV, if_neg (Fin.succ_ne_zero b)]
+  · rw [torusPresentationOfVar_expand_var hDeformationExtensionProperties hV, ite_eq_right (Fin.succ_ne_zero b)]
 
 theorem rename_torusPresentationOfVar_succ_apply (hDeformationExtensionProperties : DeformationExtensionProperties k) {s : ℕ} {i : K →ₐ[k] K'} {v : Fin (s + 1) → K'} (hV : IsPureTranscendentalExtension i v)
     {i₁ : RatFunc K →ₐ[k] K'} (hi₁ : ∀ f, i₁ (algebraMap K (RatFunc K) f) = i f) (hi₁X : i₁ RatFunc.X = v 0)
@@ -49,12 +49,12 @@ theorem rename_torusPresentationOfVar_succ_apply (hDeformationExtensionPropertie
         rw [hi₁, hT.1 f, show i₁ (toRatFunc k K f) = i f from hi₁ f]
       · rw [Fin.fin_one_eq_zero a]
         simp only [AlgHom.comp_apply, ExtendedPresentation.constSeriesAlgHom_apply, Matrix.cons_val_fin_one]
-        rw [hi₁X, hT.2 0, if_neg (Fin.succ_ne_zero b).symm]
+        rw [hi₁X, hT.2 0, ite_eq_right (Fin.succ_ne_zero b).symm]
     have := DFunLike.congr_fun e g
     simpa [ExtendedPresentation.constSeriesAlgHom_apply] using this
   · rw [hT.2 b'.succ]
     by_cases h : b' = b
     · subst h; simp
-    · rw [if_neg (fun h' => h (Fin.succ_injective _ h')), if_neg h]
+    · rw [ite_eq_right (fun h' => h (Fin.succ_injective _ h')), ite_eq_right h]
 
 end Desingularization.SemistableReduction.CubeTranslations.DirectionConclusionOfNotInvariantBall

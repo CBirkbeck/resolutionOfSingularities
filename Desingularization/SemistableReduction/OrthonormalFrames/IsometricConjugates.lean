@@ -34,6 +34,7 @@ lemma exists_isometric_algHom_adjoin_gen_eq (hK : ∀ c : K, ‖algebraMap K P c
     rw [norm_eq_one_of_isIntegral hK1 _ (hzI.map σ) hσz,
       norm_eq_one_of_isIntegral hK1 (z : P) (hzI.map (K⟮α⟯.val)) hz']
 
+omit [IsUltrametricDist P] in
 lemma norm_multiset_prod_map_congr (s : Multiset P) (u v : P → P) (h : ∀ a ∈ s, ‖u a‖ = ‖v a‖) :
     ‖(s.map u).prod‖ = ‖(s.map v).prod‖ := by
   induction s using Multiset.induction_on with
@@ -53,7 +54,7 @@ theorem exists_near_perfectClosureIn_of_isometry_invariant (hU : UniversalPolydi
     (hK : ∀ c : K, ‖algebraMap K P c‖ = ‖c‖) (x : P)
     (hx : ∀ g : P ≃+* P, UniversalPolydiscs.IsIsometric g → (∀ c : K, g (algebraMap K P c) = algebraMap K P c) → g x = x)
     (r' : ℝ) (hr' : 0 < r') : ∃ t ∈ perfectClosureIn p (algebraMap K P).fieldRange, ‖x - t‖ ≤ r' := by
-  haveI := hmaxi.ac
+  have := hmaxi.ac
   set r := r' / 2 with hrdef
   have hr : 0 < r := by positivity
   have ext : ∀ (M : IntermediateField K P), #M < #(Desingularization.NonarchimedeanAnalysis.NormResidueField P) → ∀ σ : M →ₐ[K] P,

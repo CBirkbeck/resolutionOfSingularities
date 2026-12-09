@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isEquivalentAt_of_seeEachOther (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (LF : LocalizationProperties k) {A : LocalizedFrame k} {I₀ s₁ e I I' : IdealSheaf k A.K} {d : ℕ}
     (h₀ : A.IsStable I₀) (h₁ : A.IsStable s₁) (he : A.IsStable e) (hI : A.IsStable I) {F' : TorusVarietyWithBoundary k A.K A.j} {c' : PresentationChain F' F'.X}
     (hl : IsLocalization A.F F' A.c c' (mulIdeal s₁ e)) (pp : BoundaryIdealPrincipal F') (hI' : c'.IsStableIdeal F'.X I')

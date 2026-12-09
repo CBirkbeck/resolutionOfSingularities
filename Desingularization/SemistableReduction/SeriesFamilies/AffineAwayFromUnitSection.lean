@@ -30,7 +30,7 @@ theorem exists_constantCoeff_eq_one_expand_sub_C_mem_prime (B : Subalgebra k (Mv
     push_cast at this
     exact this
   · intro q hq hh hT a ha
-    haveI := hq
+    have := hq
     have key := hS2 (D := B ⧸ q) ((Ideal.Quotient.mk q).comp cB) ((Ideal.Quotient.mk q).comp τB) ?_ ?_
     · have h1 := RingHom.congr_fun key ⟨a, ha⟩
       simp only [RingHom.comp_apply] at h1

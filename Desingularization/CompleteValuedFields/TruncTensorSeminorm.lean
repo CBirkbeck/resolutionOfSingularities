@@ -8,6 +8,7 @@ open MvPowerSeries
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {v : Valuation K ℝ≥0} {n : ℕ} {Θ : K →ₐ[k] MvPowerSeries (Fin n) P} {p : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma HasBoxPresentationLE.sum {N : ℕ} {c : ℝ} {ι : Type*} (s : Finset ι) {f : ι → MvPowerSeries (Fin n) P}
     (h : ∀ i ∈ s, HasBoxPresentationLE v Θ p N c (f i)) : HasBoxPresentationLE v Θ p N c (∑ i ∈ s, f i) := by
   classical
@@ -23,6 +24,7 @@ def HasUnitCostCoordinatePresentation (v : Valuation K ℝ≥0) (Θ : K →ₐ[k
 variable (hX : HasUnitCostCoordinatePresentation v Θ)
 include hX
 
+omit [IsUltrametricDist P] in
 lemma hasBoxPresentationLE_X (N : ℕ) (i : Fin n) : HasBoxPresentationLE v Θ p N 1 (X i) := by
   obtain ⟨g, a, b, he, ha, hb⟩ := hX i
   rw [he]
@@ -31,6 +33,7 @@ lemma hasBoxPresentationLE_X (N : ℕ) (i : Fin n) : HasBoxPresentationLE v Θ p
   rw [map_one] at h2
   exact h1.add h2
 
+omit [IsUltrametricDist P] in
 lemma hasBoxPresentationLE_prod_X_pow (N : ℕ) (I : Fin n →₀ ℕ) : HasBoxPresentationLE v Θ p N 1 (∏ i, X i ^ I i) := by
   classical
   have hone : HasBoxPresentationLE v Θ p N 1 (1 : MvPowerSeries (Fin n) P) := by
@@ -49,6 +52,7 @@ lemma hasBoxPresentationLE_prod_X_pow (N : ℕ) (I : Fin n →₀ ℕ) : HasBoxP
       rw [Finset.prod_insert ha]; simpa using (hpow a (I a)).mul zero_le_one zero_le_one ih
   exact this _
 
+omit [IsUltrametricDist P] in
 lemma hasBoxPresentationLE_monomial (N : ℕ) (I : Fin n →₀ ℕ) (c : P) : HasBoxPresentationLE v Θ p N ‖c‖ (monomial I c) := by
   have : (monomial I c : MvPowerSeries (Fin n) P) = c • ∏ i, X i ^ I i := by
     rw [← monomial_one_eq_prod_X_pow, ← map_smul, smul_eq_mul, mul_one]
@@ -56,12 +60,13 @@ lemma hasBoxPresentationLE_monomial (N : ℕ) (I : Fin n →₀ ℕ) (c : P) : H
 
 noncomputable def truncCostBound (p N : ℕ) (f : MvPowerSeries (Fin n) P) : ℝ := ∑ I ∈ boxExponents p N n, ‖coeff I f‖
 
+omit [IsUltrametricDist P] in
 lemma hasBoxPresentationLE_truncCostBound (N : ℕ) (f : MvPowerSeries (Fin n) P) : HasBoxPresentationLE v Θ p N (truncCostBound p N f) f := by
   refine HasBoxPresentationLE.congr ?_ (coeffEqOnBox_truncBox p N f).symm
   refine HasBoxPresentationLE.sum _ fun I hI => (hasBoxPresentationLE_monomial hX N I _).mono ?_
   exact Finset.single_le_sum (f := fun I => ‖coeff I f‖) (fun _ _ => norm_nonneg _) hI
 
-omit hX in
+omit hX [IsUltrametricDist P] in
 lemma truncCostBound_nonneg (N : ℕ) (f : MvPowerSeries (Fin n) P) : 0 ≤ truncCostBound p N f :=
   Finset.sum_nonneg fun _ _ => norm_nonneg _
 
@@ -70,7 +75,7 @@ lemma isInBox_one_single (hp : 2 ≤ p) (l : Fin n) : IsInBox p 1 (Finsupp.singl
   intro i
   by_cases h : i = l
   · subst h; simp; omega
-  · simp [Finsupp.single_apply, Ne.symm h]; omega
+  · simp [Ne.symm h]; omega
 
 omit hX in
 lemma isInBox_zero (hp : 1 ≤ p) (N : ℕ) : IsInBox p N (0 : Fin n →₀ ℕ) := fun i => by
@@ -80,45 +85,52 @@ variable (v Θ p) in
 noncomputable def truncTensorSeminorm (N : ℕ) (f : MvPowerSeries (Fin n) P) : ℝ :=
   sInf {c | 0 ≤ c ∧ HasBoxPresentationLE v Θ p N c f}
 
+omit [IsUltrametricDist P] in
 lemma presentationCosts_nonempty (N : ℕ) (f : MvPowerSeries (Fin n) P) : {c | 0 ≤ c ∧ HasBoxPresentationLE v Θ p N c f}.Nonempty :=
   ⟨_, truncCostBound_nonneg N f, hasBoxPresentationLE_truncCostBound hX N f⟩
 
-omit hX in
+omit hX [IsUltrametricDist P] in
 lemma bddBelow_presentationCosts (N : ℕ) (f : MvPowerSeries (Fin n) P) : BddBelow {c | 0 ≤ c ∧ HasBoxPresentationLE v Θ p N c f} :=
   ⟨0, fun _ hc => hc.1⟩
 
-omit hX in
+omit hX [IsUltrametricDist P] in
 lemma truncTensorSeminorm_le {N : ℕ} {c : ℝ} {f : MvPowerSeries (Fin n) P} (hc : 0 ≤ c) (h : HasBoxPresentationLE v Θ p N c f) :
     truncTensorSeminorm v Θ p N f ≤ c := csInf_le (bddBelow_presentationCosts N f) ⟨hc, h⟩
 
+omit [IsUltrametricDist P] in
 lemma truncTensorSeminorm_nonneg (N : ℕ) (f : MvPowerSeries (Fin n) P) : 0 ≤ truncTensorSeminorm v Θ p N f :=
   le_csInf (presentationCosts_nonempty hX N f) fun _ hc => hc.1
 
+omit [IsUltrametricDist P] in
 lemma hasBoxPresentationLE_of_truncTensorSeminorm_lt {N : ℕ} {c : ℝ} {f : MvPowerSeries (Fin n) P} (h : truncTensorSeminorm v Θ p N f < c) :
     HasBoxPresentationLE v Θ p N c f := by
   obtain ⟨c', ⟨_, hc'⟩, hlt⟩ := exists_lt_of_csInf_lt (presentationCosts_nonempty hX N f) h
   exact hc'.mono hlt.le
 
+omit [IsUltrametricDist P] hX in
 lemma truncTensorSeminorm_le_of_forall_lt {N : ℕ} {a : ℝ} {f : MvPowerSeries (Fin n) P} (ha : 0 ≤ a)
     (h : ∀ c, a < c → HasBoxPresentationLE v Θ p N c f) : truncTensorSeminorm v Θ p N f ≤ a :=
   le_of_forall_gt_imp_ge_of_dense fun c hc => truncTensorSeminorm_le (ha.trans hc.le) (h c hc)
 
+omit [IsUltrametricDist P] hX in
 lemma truncTensorSeminorm_congr {N : ℕ} {f g : MvPowerSeries (Fin n) P} (h : CoeffEqOnBox p N f g) :
     truncTensorSeminorm v Θ p N f = truncTensorSeminorm v Θ p N g := by
   unfold truncTensorSeminorm; congr 1; ext c
   exact ⟨fun ⟨h0, h1⟩ => ⟨h0, h1.congr h.symm⟩, fun ⟨h0, h1⟩ => ⟨h0, h1.congr h⟩⟩
 
+omit [IsUltrametricDist P] in
 lemma truncTensorSeminorm_smul_le (N : ℕ) (b : P) (f : MvPowerSeries (Fin n) P) :
     truncTensorSeminorm v Θ p N (b • f) ≤ ‖b‖ * truncTensorSeminorm v Θ p N f := by
-  refine truncTensorSeminorm_le_of_forall_lt hX (by have := truncTensorSeminorm_nonneg (p := p) hX N f; positivity) fun c hc => ?_
+  refine truncTensorSeminorm_le_of_forall_lt (by have := truncTensorSeminorm_nonneg (p := p) hX N f; positivity) fun c hc => ?_
   rcases eq_or_ne b 0 with rfl | hb
   · simpa using HasBoxPresentationLE.zero (v := v) (Θ := Θ) (p := p) N c
   have hb' : 0 < ‖b‖ := norm_pos_iff.2 hb
   have := (hasBoxPresentationLE_of_truncTensorSeminorm_lt hX (c := c / ‖b‖) (f := f) (by rwa [lt_div_iff₀ hb', mul_comm])).smul b
   rwa [mul_div_cancel₀ _ hb'.ne'] at this
 
+omit [IsUltrametricDist P] in
 lemma isUltrametricSeminorm_truncTensorSeminorm (N : ℕ) : IsUltrametricSeminorm (P := P) (truncTensorSeminorm v Θ p N) where
-  add f g := truncTensorSeminorm_le_of_forall_lt hX (le_max_of_le_left (truncTensorSeminorm_nonneg hX N f)) fun c hc =>
+  add f g := truncTensorSeminorm_le_of_forall_lt (le_max_of_le_left (truncTensorSeminorm_nonneg hX N f)) fun c hc =>
     (hasBoxPresentationLE_of_truncTensorSeminorm_lt hX (lt_of_le_of_lt (le_max_left _ _) hc)).add
       (hasBoxPresentationLE_of_truncTensorSeminorm_lt hX (lt_of_le_of_lt (le_max_right _ _) hc))
   smul b f := by
@@ -129,6 +141,7 @@ lemma isUltrametricSeminorm_truncTensorSeminorm (N : ℕ) : IsUltrametricSeminor
     rw [smul_smul, inv_mul_cancel₀ hb, one_smul, norm_inv] at this
     rwa [le_inv_mul_iff₀ (norm_pos_iff.2 hb)] at this
 
+omit [IsUltrametricDist P] in
 lemma truncTensorSeminorm_mono {N N' : ℕ} (hp : 1 ≤ p) (hN : N ≤ N') (f : MvPowerSeries (Fin n) P) :
     truncTensorSeminorm v Θ p N f ≤ truncTensorSeminorm v Θ p N' f :=
   csInf_le_csInf (bddBelow_presentationCosts N f) (presentationCosts_nonempty hX N' f) fun _ ⟨h0, h1⟩ => ⟨h0, h1.of_level_le hp hN⟩

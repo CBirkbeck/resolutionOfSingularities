@@ -7,6 +7,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 def lexGrading {j} (G : TorusGrading k K j) (A : Subalgebra k K) (l : Lex (Fin j → ℤ)) : Submodule k A :=
   (G.pc (ofLex l)).comap A.val.toLinearMap
 
+omit [FaithfulSMul k K] in
 theorem mem_lexGrading_iff {j} {G : TorusGrading k K j} {A : Subalgebra k K} {l} {x : A} : x ∈ lexGrading G A l ↔ (x : K) ∈ G.pc (ofLex l) :=
   Iff.rfl
 
@@ -16,6 +17,7 @@ instance instGradedMonoidLexGrading {j} (G : TorusGrading k K j) (A : Subalgebra
     rw [mem_lexGrading_iff] at *
     simpa using G.mul _ _ _ _ ha hb
 
+omit [FaithfulSMul k K] in
 theorem iSupIndep_lexGrading {j} (G : TorusGrading k K j) (A : Subalgebra k K) : iSupIndep (lexGrading G A) := by
   rw [iSupIndep_def]
   intro i

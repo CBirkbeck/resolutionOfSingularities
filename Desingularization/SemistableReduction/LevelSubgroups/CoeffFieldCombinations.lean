@@ -40,7 +40,7 @@ lemma CoeffFieldCombination.one_expansion : (CoeffFieldCombination.one S).expans
 noncomputable def CoeffFieldCombination.mul (ρ σ : S.CoeffFieldCombination) : S.CoeffFieldCombination :=
   ⟨ρ.r * σ.r, fun i => ρ.c (finProdFinEquiv.symm i).1 * σ.c (finProdFinEquiv.symm i).2,
     fun i => ρ.h (finProdFinEquiv.symm i).1 * σ.h (finProdFinEquiv.symm i).2,
-    fun i => S.K'.mul_mem (ρ.hc _) (σ.hc _)⟩
+    fun _ => S.K'.mul_mem (ρ.hc _) (σ.hc _)⟩
 
 lemma CoeffFieldCombination.mul_value (ρ σ : S.CoeffFieldCombination) : (ρ.mul σ).value = ρ.value * σ.value := by
   show ∑ i : Fin (ρ.r * σ.r), ρ.c (finProdFinEquiv.symm i).1 * σ.c (finProdFinEquiv.symm i).2 *
@@ -80,7 +80,7 @@ lemma CoeffFieldCombination.sub_expansion (ρ σ : S.CoeffFieldCombination) : (�
 noncomputable def CoeffFieldCombination.linearCombination {d : ℕ} (x : Fin d → P) (hx : ∀ i, x i ∈ S.K') (ρ : Fin d → S.CoeffFieldCombination) : S.CoeffFieldCombination :=
   ⟨∑ i, (ρ i).r, fun j => x (finSigmaFinEquiv.symm j).1 * (ρ _).c (finSigmaFinEquiv.symm j).2,
     fun j => (ρ _).h (finSigmaFinEquiv.symm j).2,
-    fun j => S.K'.mul_mem (hx _) ((ρ _).hc _)⟩
+    fun _ => S.K'.mul_mem (hx _) ((ρ _).hc _)⟩
 
 lemma CoeffFieldCombination.linearCombination_value {d : ℕ} (x : Fin d → P) (hx : ∀ i, x i ∈ S.K') (ρ : Fin d → S.CoeffFieldCombination) :
     (CoeffFieldCombination.linearCombination x hx ρ).value = ∑ i, x i * (ρ i).value := by
@@ -108,27 +108,28 @@ noncomputable def applyOrZero (δ : S.AA ≃+* S.AA) (x : P) : P := by
   classical exact if hx : x ∈ S.AA then (δ ⟨x, hx⟩ : P) else 0
 
 lemma applyOrZero_coe {δ : S.AA ≃+* S.AA} (c : S.AA) : applyOrZero δ (c : P) = (δ c : P) := by
-  rw [applyOrZero, dif_pos c.2]
+  rw [applyOrZero, dite_eq_left c.2]
 
 noncomputable def CoeffFieldCombination.mapCoeffs {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) (ρ : S.CoeffFieldCombination) : S.CoeffFieldCombination :=
   ⟨ρ.r, fun s => applyOrZero δ (ρ.c s), ρ.h, fun s => by
     have := S.base δ hδ ⟨ρ.c s, S.K'_AA _ (ρ.hc s)⟩ (ρ.hc s)
-    rw [applyOrZero, dif_pos (S.K'_AA _ (ρ.hc s))]; exact this⟩
+    rw [applyOrZero, dite_eq_left (S.K'_AA _ (ρ.hc s))]; exact this⟩
 
 lemma norm_applyOrZero {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) {x : P} (hx : x ∈ S.AA) : ‖applyOrZero δ x‖ = ‖x‖ := by
-  rw [applyOrZero, dif_pos hx, S.iso δ hδ]
+  rw [applyOrZero, dite_eq_left hx, S.iso δ hδ]
 
 variable [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma CoeffFieldCombination.mapCoeffs_value {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) (ρ : S.CoeffFieldCombination) : (ρ.mapCoeffs hδ).value = applyOrZero δ ρ.value := by
   have hy : (∑ s : Fin ρ.r, ρ.c s * η (ρ.h s)) ∈ S.AA := ρ.value_mem_actionRing
   show ∑ s : Fin ρ.r, applyOrZero δ (ρ.c s) * η (ρ.h s) = applyOrZero δ (∑ s : Fin ρ.r, ρ.c s * η (ρ.h s))
-  conv_rhs => rw [applyOrZero, dif_pos hy]
+  conv_rhs => rw [applyOrZero, dite_eq_left hy]
   have e : (⟨∑ s, ρ.c s * η (ρ.h s), hy⟩ : S.AA) =
       ∑ s, (⟨ρ.c s, S.K'_AA _ (ρ.hc s)⟩ : S.AA) * ⟨η (ρ.h s), S.hL _⟩ :=
     Subtype.ext (by push_cast; rfl)
   rw [e, ← S.sum_automorphism_mul_eq hδ (fun s => ⟨ρ.c s, S.K'_AA _ (ρ.hc s)⟩) ρ.h]
-  exact Finset.sum_congr rfl fun s _ => by rw [applyOrZero, dif_pos (S.K'_AA _ (ρ.hc s))]
+  exact Finset.sum_congr rfl fun s _ => by rw [applyOrZero, dite_eq_left (S.K'_AA _ (ρ.hc s))]
 
 lemma CoeffFieldCombination.supN_expansion {A : Subfield P} (hA : S.IsSmallSubfield A) (ρ : S.CoeffFieldCombination) : Desingularization.NonarchimedeanAnalysis.supNorm ρ.expansion = ‖ρ.value‖ :=
   S.supNorm_sum_smul_expansion_eq hA.K'A hA.exA hA.small _ ρ.hc _

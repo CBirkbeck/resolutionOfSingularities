@@ -17,6 +17,7 @@ open Desingularization.SemistableReduction.BallFamilies.CubePreimageInvariantOpe
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubePreimageInvariantOpen (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hG : GradingProperties k) (hI : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k) (hN2 : NormalizedBlowupProperties k)
     (hCubeBlowupLiesOverBlowup : CubeBlowupLiesOverBlowup k) (hQP : CubePullbackIdeals k) : CubePreimageInvariantOpen k := by
   intro A B i ι _ v N hc s V hs hVo hVi J' hJ' V'

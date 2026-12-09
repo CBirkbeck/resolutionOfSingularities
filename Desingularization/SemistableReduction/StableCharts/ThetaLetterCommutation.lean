@@ -36,7 +36,7 @@ theorem exists_norm_thetaLetter_twice_sub_add_le (hG : IsGaussTuple (normValuati
   refine exists_norm_sub_le_of_isNear hG h1 (fun i => ?_) ?_
   · rw [thetaLetter_act_tuple Lt true isIsometric_val hsc, thetaLetter_act_tuple Lt true hX hc, thetaLetter_act_tuple Lt true isIsometric_val hs]
   · rw [thetaLetter_act_val_comp_inclusionAdjoin Lt true hsc, thetaLetter_act_comp_inclusionAdjoin Lt true hX hc, thetaLetter_act_val_comp_inclusionAdjoin Lt true hs]
-    simp only [if_true]
+    simp only [ite_true]
     exact isNear_symm (TH.add K.val s c isOverValuation_val hs hc)
 
 theorem familyLetter_act_val_comp_inclusionAdjoin (t : Fin n) (u : Fin e → Ω) :

@@ -30,7 +30,7 @@ noncomputable def supNormValuation : Valuation (boundedSeriesSubring n Ω) ℝ�
     simp only [Subring.coe_mul]; exact supNorm_mul f.2 g.2)
   map_add_le_max' f g := by
     apply NNReal.coe_le_coe.mp
-    simp only [NNReal.coe_max, NNReal.coe_mk, Subring.coe_add]
+    simp only [Subring.coe_add]
     exact supNorm_add_le f.2 g.2
 
 lemma coe_supNormValuation (f : boundedSeriesSubring n Ω) : (supNormValuation n Ω f : ℝ) = supNorm (f : MvPowerSeries (Fin n) Ω) := rfl
@@ -91,12 +91,14 @@ noncomputable def boundedSeriesX (m : Fin n) : boundedSeriesSubring n Ω := ⟨X
 
 noncomputable def boundedSeriesMonomial (R : Fin n → Fin p) : boundedSeriesSubring n Ω := ⟨monomial (finsuppOfResidues R) 1, hasBoundedCoeffs_monomial _⟩
 
+omit [CharP Ω p] hp in
 lemma prod_boundedSeriesX_pow (R : Fin n → Fin p) : ∏ m, boundedSeriesX (Ω := Ω) m ^ (R m : ℕ) = boundedSeriesMonomial R := by
   apply Subtype.ext
   show _ = (monomial (finsuppOfResidues R) 1 : MvPowerSeries (Fin n) Ω)
   rw [← prod_X_pow_eq_monomial R]
   simp only [SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, boundedSeriesX]
 
+omit [CharP Ω p] hp in
 lemma prod_boundedSeriesToNormedFractionField_X_pow (R : Fin n → Fin p) :
     (∏ m, boundedSeriesToNormedFractionField n Ω (boundedSeriesX m) ^ (R m : ℕ)) = boundedSeriesToNormedFractionField n Ω (boundedSeriesMonomial R) := by
   rw [← prod_boundedSeriesX_pow, map_prod]; simp [map_pow]
@@ -107,6 +109,7 @@ lemma boundedSeriesToNormedFractionField_ne_zero {b : boundedSeriesSubring n Ω}
   rw [h, norm_zero] at this
   exact hb (Subtype.ext (eq_zero_of_supNorm_eq_zero b.2 this.symm))
 
+omit [CharP Ω p] hp in
 lemma coe_sum_boundedSeriesMonomial_mul_pow (c : (Fin n → Fin p) → boundedSeriesSubring n Ω) :
     ((∑ R, boundedSeriesMonomial R * c R ^ p : boundedSeriesSubring n Ω) : MvPowerSeries (Fin n) Ω) =
       ∑ R, monomial (finsuppOfResidues R) 1 * (c R : MvPowerSeries (Fin n) Ω) ^ p := by

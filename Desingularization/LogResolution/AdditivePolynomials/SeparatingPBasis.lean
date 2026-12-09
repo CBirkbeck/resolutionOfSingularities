@@ -65,7 +65,7 @@ theorem linearIndependent_pMonomial_castLE {K : Type u} [Field K] [CharP K p] {n
   let ext : (Fin j → Fin p) → (Fin n → Fin p) := fun I i =>
     if h : (i : ℕ) < j then I ⟨i, h⟩ else ⟨0, hp.out.pos⟩
   have hext : ∀ I (m : Fin j), ext I (Fin.castLE hj m) = I m := fun I m => by
-    simp only [ext, Fin.val_castLE, dif_pos m.2]
+    simp only [ext, Fin.val_castLE, dite_eq_left m.2]
   have hinj : Function.Injective ext := by
     intro I I' h; funext m; rw [← hext I m, ← hext I' m, h]
   have hmon : pMonomial p (t ∘ Fin.castLE hj) = pMonomial p t ∘ ext := by
@@ -74,7 +74,7 @@ theorem linearIndependent_pMonomial_castLE {K : Type u} [Field K] [CharP K p] {n
     refine Fintype.prod_of_injective (Fin.castLE hj) (Fin.castLE_injective hj) _ _ ?_ ?_
     · intro i hi
       have hij : ¬ (i : ℕ) < j := fun h => hi ⟨⟨i, h⟩, Fin.ext rfl⟩
-      simp [ext, dif_neg hij]
+      simp [ext, dite_eq_right hij]
     · intro m; rw [hext]
   rw [hmon]
   exact (linearIndependent_pMonomial_of_isPIndependent p (isPIndependent_of_isPBasis p ht)).comp ext hinj

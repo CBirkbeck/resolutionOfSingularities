@@ -10,13 +10,16 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] (Q : TaylorChartData k
 
 noncomputable def taylorModW : Q.R →+* MvPowerSeries Q.TaylorVars Q.R := (Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.zeroVarsRingHom (fun i => Q.isResidueVar i = true)).comp Q.taylorRingHom
 
+omit [IsLocalRing ↥Q.R] in
 theorem coeff_taylorModW (f : Q.R) (N : Q.TaylorVars →₀ ℕ) :
     coeff N (Q.taylorModW f) = if (∀ i, Q.isResidueVar i = true → N i = 0) then Q.hasseOperator N f else 0 := by
   rw [taylorModW, RingHom.comp_apply, Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.coeff_zeroVarsRingHom]; rfl
 
+omit [IsLocalRing ↥Q.R] in
 theorem taylorModW_algebraMap (c : k) : Q.taylorModW (algebraMap k Q.R c) = algebraMap k (MvPowerSeries Q.TaylorVars Q.R) c := by
   rw [taylorModW, RingHom.comp_apply, taylorRingHom_algebraMap, Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.zeroVarsRingHom_C, MvPowerSeries.algebraMap_apply]
 
+omit [IsLocalRing ↥Q.R] in
 theorem taylorModW_residueCoord (j : Fin Q.L.d) : Q.taylorModW ⟨Q.L.W j, Q.residueCoord_mem_subalgebra j⟩ = C ⟨Q.L.W j, Q.residueCoord_mem_subalgebra j⟩ := by
   classical
   ext N
@@ -24,15 +27,17 @@ theorem taylorModW_residueCoord (j : Fin Q.L.d) : Q.taylorModW ⟨Q.L.W j, Q.res
   have hτ := Q.hT.2.2 j
   split_ifs with h1 h2 h2
   · subst h2; rw [hasseOperator_zero]
-  · rw [coe_hasseOperator, hτ, map_add, coeff_C, if_neg h2, zero_add, coeff_C_mul, coeff_X, if_neg, mul_zero]
+  · rw [coe_hasseOperator, hτ, map_add, coeff_C, ite_eq_right h2, zero_add, coeff_C_mul, coeff_X, ite_eq_right, mul_zero]
     · rfl
     · intro h; have := h1 (Sum.inr (Sum.inr j)) rfl; rw [h, Finsupp.single_eq_same] at this; exact one_ne_zero this
   · exfalso; apply h1; subst h2; intro i _; rfl
   · rfl
 
+omit [IsLocalRing ↥Q.R] in
 theorem coeff_zero_taylorModW (f : Q.R) : coeff 0 (Q.taylorModW f) = f := by
-  simp only [coeff_taylorModW, Finsupp.coe_zero, Pi.zero_apply, implies_true, if_true, hasseOperator_zero]
+  simp only [coeff_taylorModW, Finsupp.coe_zero, Pi.zero_apply, implies_true, ite_true, hasseOperator_zero]
 
+omit [IsLocalRing ↥Q.R] in
 theorem parameterDegree_le_degree (N : Q.TaylorVars →₀ ℕ) : Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yDegree Q.isParameterVar N ≤ N.degree := by
   rw [Finsupp.degree_eq_sum, Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yDegree]
   exact Finset.sum_le_sum fun i _ => by split_ifs <;> omega
@@ -70,7 +75,7 @@ theorem hasseOperator_mem_maximalIdeal_pow (q : MvPolynomial (Option (Fin Q.L.d)
     | _ d ih =>
       intro N hNd hN0
       have h1 := hTq N
-      rw [hs, map_add, map_add, coeff_C, if_neg hN0, zero_add, coeff_mul_C, hNd] at h1
+      rw [hs, map_add, map_add, coeff_C, ite_eq_right hN0, zero_add, coeff_mul_C, hNd] at h1
       have h2 : coeff N (F ^ 2 * s) ∈ maximalIdeal Q.R ^ (n - d) := by
         rw [coeff_mul]
         refine Ideal.sum_mem _ fun xy hxy => Ideal.mul_mem_right _ _ ?_
@@ -101,7 +106,7 @@ theorem hasseOperator_mem_maximalIdeal_pow (q : MvPolynomial (Option (Fin Q.L.d)
   intro N hW hN0
   have h := key _ N rfl hN0
   have : coeff N F = Q.hasseOperator N l := by
-    rw [hF, map_sub, coeff_taylorModW, if_pos hW, coeff_C, if_neg hN0, sub_zero]
+    rw [hF, map_sub, coeff_taylorModW, ite_eq_left hW, coeff_C, ite_eq_right hN0, sub_zero]
   rwa [this] at h
 
 end TaylorChartData

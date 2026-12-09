@@ -33,7 +33,7 @@ theorem ringHom_ext_of_isLift_of_eq_on_homogeneous {n J : ℕ} {S : Type u} [Com
     {f g : S →+* WittVector p O} {τ₀ : Fin n → O} (hf : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift Vp C f τ₀) (hg : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift Vp C g τ₀)
     (h : ∀ u s, s ∈ 𝒢.𝒜 u → f s = g s) : f = g := by
   set I := Ideal.span ({(p : WittVector p O), WittVector.teichmuller p (∏ i, τ₀ i ^ C.α i)} : Set (WittVector p O))
-  haveI : IsAdicComplete I (WittVector p O) := TeichmullerAdicCompleteness.isAdicComplete_span_p_teichmuller Vp (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.wittIsAdicComplete Vp) _ hf.2.1 hf.2.2
+  have : IsAdicComplete I (WittVector p O) := TeichmullerAdicCompleteness.isAdicComplete_span_p_teichmuller Vp (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.wittIsAdicComplete Vp) _ hf.2.1 hf.2.2
   have hfI := completionIdeal_le_comap_of_isLift hf
   have hgI := completionIdeal_le_comap_of_isLift hg
   refine RingHom.ext fun s => ?_
@@ -52,7 +52,7 @@ theorem valuation_inv_sub_one_lt_one (c : Oˣ) (hc : Vp.v ((c : O) - 1) < 1) : V
   have h1 : Vp.v (c : O) * Vp.v ((c⁻¹ : Oˣ) : O) = 1 := by rw [← map_mul, Units.mul_inv, map_one]
   have hv1 : Vp.v (c : O) = 1 := by
     refine le_antisymm (Vp.le_one _) (not_lt.1 fun hlt => ?_)
-    have := mul_lt_one_of_nonneg_of_lt_one_left zero_le hlt (Vp.le_one ((c⁻¹ : Oˣ) : O))
+    have := (mul_le_of_le_one_right zero_le (Vp.le_one ((c⁻¹ : Oˣ) : O))).trans_lt hlt
     rw [h1] at this; exact lt_irrefl _ this
   have e : ((c⁻¹ : Oˣ) : O) - 1 = -(((c⁻¹ : Oˣ) : O) * ((c : O) - 1)) := by
     rw [mul_sub, Units.inv_mul, mul_one]; ring
@@ -62,6 +62,7 @@ theorem valuation_inv_sub_one_lt_one (c : Oˣ) (hc : Vp.v ((c : O) - 1) < 1) : V
 
 variable {j : ℕ}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem prod_teichmullerUnit_inv_zpow_mul (c₀ : Fin j → Oˣ) (u : Fin j → ℤ) :
     ((∏ k, teichmullerUnit (p := p) (fun k => (c₀ k)⁻¹) k ^ u k : (WittVector p O)ˣ) : WittVector p O) *
       ((∏ k, teichmullerUnit (p := p) c₀ k ^ u k : (WittVector p O)ˣ) : WittVector p O) = 1 := by

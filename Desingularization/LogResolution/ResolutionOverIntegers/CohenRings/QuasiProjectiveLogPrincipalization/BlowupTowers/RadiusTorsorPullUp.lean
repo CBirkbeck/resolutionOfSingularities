@@ -26,6 +26,7 @@ section
 variable {Λ K : Type u} [CommRing Λ] [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ)] [Field K] [Algebra Λ K]
   [FaithfulSMul Λ K]
 
+omit [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltRestriction.ne_zero_and_div_mem_of_isRadiusTorsorChartData {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {A : Subalgebra Λ K} {m₁ m₂ : K}
     (hD : IsRadiusTorsorChartData F.G F.X F.π unitIdeal A m₁ m₂) : m₁ ≠ 0 ∧ m₂ ≠ 0 ∧ m₁ / m₂ ∈ A := by
   have hb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.chartAxioms Λ
@@ -75,6 +76,7 @@ section
 variable {Λ K K₂ : Type u} [CommRing Λ] [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ)] [Field K] [Algebra Λ K]
   [FaithfulSMul Λ K] [Field K₂] [Algebra Λ K₂] [FaithfulSMul Λ K₂] [Algebra K K₂] [IsScalarTower Λ K K₂]
 
+omit [FaithfulSMul Λ K₂] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltRestriction.exists_homogeneous_chart_isGeneratedOn_pullToExtension {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {F₂ : EquivariantBoundaryVariety Λ K₂ (j + 1)} {T : K₂} {r₀ : ℕ}
     (hTo : IsRadiusTorsorFrame F F.X F.π unitIdeal r₀ T F₂) (hr : 0 < r₀) {J : IdealSheaf Λ K} (hJ : IsCoherentIdeal F.X J)
     (hJi : F.G.IsHomogeneousIdeal F.X J) {R' : Subalgebra Λ K₂} (hR' : R' ∈ F₂.X) :
@@ -101,6 +103,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · obtain ⟨s, hs⟩ := hSne
     exact ⟨_, ⟨s, hs, rfl⟩, (map_ne_zero _).2 (hne s hs)⟩
 
+omit [CharZero Λ] [FaithfulSMul Λ K₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltRestriction.exists_dominated_point_pullToExtension_eq_spanIn {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {F₂ : EquivariantBoundaryVariety Λ K₂ (j + 1)} {T : K₂} {r₀ : ℕ}
     (hTo : IsRadiusTorsorFrame F F.X F.π unitIdeal r₀ T F₂) (J : IdealSheaf Λ K) {R' : Subalgebra Λ K₂} (hR' : R' ∈ F₂.X) :
     ∃ A m₁ m₂, IsRadiusTorsorChartData F.G F.X F.π unitIdeal A m₁ m₂ ∧ ∃ R₀ ∈ spec A, Dominates (comapBase (K := K) R') R₀ ∧
@@ -117,6 +120,7 @@ end UntiltRestriction
 section
 variable (Λ : Type u) [CommRing Λ] [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ)]
 
+omit [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.pullUpAlongRadiusTorsor : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.PullToExtensionInvertibleOfTorsor Λ := by
   intro K K₂ _ _ _ _ _ _ _ _ j F F₂ T r₀ J hTo _ hr hJ hJi hJp
   have hV := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.varietyProperties Λ

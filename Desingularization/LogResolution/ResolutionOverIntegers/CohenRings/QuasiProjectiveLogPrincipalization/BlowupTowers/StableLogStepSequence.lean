@@ -30,6 +30,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F} {i r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorTower.RadiusTorsorFrame T i r₀) (V : PerfectCompleteValuation p O)
   {nb : ℕ} {tb : Fin nb → k} {κ : Type u} [Field κ] [CharP κ p]
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.of_stableLogStepSequence (hB : ChartAxioms k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hMo : ModelProperties k) (hPt : ValuativePointProperties k) (hTo : UntiltPointHasSeminorm k tb)
     (hEQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MonomialHullDescent.ExistsSncBlowupsCentringDominatedPoints k tb) (hPQ : TorusFrameHypotheses.PullToExtensionIsAdmissible k) (hConstOnUnitBallOfDominated : TorusFrameHypotheses.ConstOnUnitBallOfDominatedByMonomials k V tb) (hDominatedOfConstOnBall : TorusFrameHypotheses.DominatedByMonomialsOfConstOnUnitBallOfPrincipalBoundary k V tb) (hBO : IsAdmissibleBase k p tb B)
     (hCP : TorusFrameHypotheses.ConstOnUnitBallOfPrincipal k V tb) (hConstOnUnitBallOfRadiusTorsor : TorusFrameHypotheses.ConstOnUnitBallOfRadiusTorsor k V tb) (hTO : TorusFrameHypotheses.RadiusTorsorDominatesBase k) (hLC : TorusFrameHypotheses.NormalizedBlowupCompOnRadiusTorsor k tb)
@@ -47,8 +48,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hInv : ∀ j ≤ L, RadiusTorsorTower.TowerInvariant D V tb I ψn ψd Dn Dd U₀ U lift (x j) (d 0) (d j))
     (hStep : ∀ j < L, RadiusTorsorTower.IsTowerStep D V tb I (d 0) (d j) (d (j + 1))) (hne : (d L).W0.Nonempty) :
     ExistsRefinedDescentSpaces D V tb s₀ I ψn ψd m₀ Dn Dd a' U₀ U lift := by
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
-  haveI : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
   have hπ := isPrincipalAt_boundaryIdeal hB (T.X' i)
   have hr₀ : 0 < r₀ := hC.1
   have hIq := DescentDomains.idealCondition_of_stableOnTower hI'
@@ -69,7 +70,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hV0 : towerLeafFamily D (d L).W0 (d 0).W0 (fun l => (d L).W l) 0 = (d L).W0 := rfl
   have hV1 : towerLeafFamily D (d L).W0 (d 0).W0 (fun l => (d L).W l) (0 : Fin (n + 1)).succ = (d 0).W0 := rfl
   have hVl : ∀ l, ((d L).W l).Nonempty → towerLeafFamily D (d L).W0 (d 0).W0 (fun l => (d L).W l) l.succ.succ = (d L).W l :=
-    fun l h => by rw [family_succ_succ, if_pos h]
+    fun l h => by rw [family_succ_succ, ite_eq_left h]
   generalize towerLeafFamily D (d L).W0 (d 0).W0 (fun l => (d L).W l) = Vs at hLev hV0 hV1 hVl
   choose Vb hLOK hLne hLpr using hLev
   have hId : ∀ j, ∃ J, D.X2.F.IsAdmissibleIdeal D.X2.F.X J ∧ IsOpenSubspace (Vs j) (normalizedBlowup D.X2.F.X J) := fun j => by

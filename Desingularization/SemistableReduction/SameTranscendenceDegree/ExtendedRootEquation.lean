@@ -27,7 +27,7 @@ theorem valuation_derivative_eval_add_mul_eq_one (hw : ImmediateExtensions.IsTri
     rw [Polynomial.derivative_map, eval_map, ← evalPoint_apply, h.coe_evalPoint_coordInExtended]
   have h1 : w (evalPoint S.coordinates (x : Ω) (derivative G)) = 1 := by
     rw [← h.valuation_evalPoint_derivative_eq_one]; apply w.map_eq_of_sub_lt; rw [h.valuation_evalPoint_derivative_eq_one]
-    exact valuation_evalPoint_sub_lt_one (valuationSubalgebra hw) (fun _ hx => hx) (fun j => h.valuation_coordinates_le_one j) (fun j => h.valuation_coordinates_le_one j)
+    exact valuation_evalPoint_sub_lt_one (valuationSubalgebra hw) (fun _ hx => hx) (fun j => TaylorHypotheses.valuation_coordinates_le_one j) (fun j => TaylorHypotheses.valuation_coordinates_le_one j)
       (h.valuation_le_one_of_mem_extendedSubalgebra hw x x.2) h.valuation_root_le_one (fun j => by simp) hx _
   rw [Subalgebra.coe_add, hE, ← h1]
   apply w.map_eq_of_sub_lt
@@ -63,7 +63,7 @@ theorem approxByTruncation_θElem (hw : ImmediateExtensions.IsTrivialOnBase k Ω
     rw [map_zero, eval_zero, zero_add] at hr
     obtain ⟨r1, hr1⟩ := approxByTruncation_polynomial 1 u (PowerSeries.trunc (n + 1) F)
     rw [trunc_eval_eq_sum 1 u, Finset.sum_range_one, pow_zero, mul_one, Polynomial.coeff_coe,
-      PowerSeries.coeff_trunc, if_pos (Nat.succ_pos n), pow_one] at hr1
+      PowerSeries.coeff_trunc, ite_eq_left (Nat.succ_pos n), pow_one] at hr1
     have hAθ : w ((A : Ω) - θ) < 1 := by
       rw [hA, hr1, Subalgebra.coe_add, Subalgebra.coe_mul, hF, h.coeff_zero_mapToExtended_rootSeries hw]
       have : θ₀ + (u : Ω) * r1 - θ = -(θ - θ₀) + U' * r1 := by rw [hu]; simp [uPrimeElem]; ring

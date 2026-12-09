@@ -60,13 +60,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [← map_pow, ← map_mul]
     exact congrArg P₁.η (Subtype.ext (by simp))
   obtain ⟨c1, c2, -, -, c5, c6, -⟩ := hStd.2.2.2.2.2 P₁.ξ P₁.dist
-  haveI : IsDomain (UntiltRing Vp P₁.ξ) := c2
-  haveI : IsDomain (UntiltField Vp P₁.ξ) := IsFractionRing.isDomain (UntiltRing Vp P₁.ξ)
+  have : IsDomain (UntiltRing Vp P₁.ξ) := c2
+  have : IsDomain (UntiltField Vp P₁.ξ) := IsFractionRing.isDomain (UntiltRing Vp P₁.ξ)
   have hne : P₁.η ⟨f 0, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltNorm.baseChartAdjoinVariables_le_support D hL (hfA 0)⟩ ≠ 0 := by
     intro h0
     apply hfv (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltNorm.baseChartAdjoinVariables_le_support D hL (hfA 0))
     unfold UntiltPoint.seminorm
-    rw [dif_pos (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltNorm.baseChartAdjoinVariables_le_support D hL (hfA 0)), h0, (c5 0).2 rfl]
+    rw [dite_eq_left (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltNorm.baseChartAdjoinVariables_le_support D hL (hfA 0)), h0, (c5 0).2 rfl]
     rfl
   have key : algebraMap (UntiltRing Vp P₁.ξ) (UntiltField Vp P₁.ξ) (Ideal.Quotient.mk _ (MvPowerSeries.constantCoeff g)) =
       P₁.η ⟨x, hxR⟩ := by
@@ -76,7 +76,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact mul_right_cancel₀ (pow_ne_zero mm hne) ex
   have hu : untiltNorm Vp P₁.ξ (MvPowerSeries.constantCoeff g) = 1 := by
     have hv : P₁.seminorm x = (untiltFieldNorm Vp P₁.ξ (P₁.η ⟨x, hxR⟩) : ℝ) := by
-      unfold UntiltPoint.seminorm; rw [dif_pos hxR]
+      unfold UntiltPoint.seminorm; rw [dite_eq_left hxR]
     rw [hx1, ← key, c6, c1] at hv
     exact_mod_cast hv.symm
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltNorm.untiltNorm_eq_one_of_constantCoeff Vp P₁.dist hdist hψ g hu

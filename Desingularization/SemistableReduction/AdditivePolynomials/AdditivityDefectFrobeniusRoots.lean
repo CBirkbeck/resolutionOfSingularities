@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.AdditivePoly
 
 variable {p : ℕ} [hp : Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {r : ℕ}
 
+omit [CharP κ p] hp in
 lemma exists_eq_smul_of_frobeniusRootCoeff_ne_zero {σ : Type} (k : ℕ) (g : MvPolynomial σ κ) (m : σ →₀ ℕ) (h : frobeniusRootCoeff p k g m ≠ 0) :
     ∃ n, m = p ^ k • n ∧ coeff n g ≠ 0 := by
   unfold frobeniusRootCoeff at h
@@ -48,6 +49,7 @@ lemma exists_frobeniusRootCoeff_eq_coeff_additivityDefectPow_mul (d : Fin r → 
     have := hA _ ((key m hm).trans (by rw [hb m hm, mul_zero]))
     exact congrFun this l
 
+omit [CharP κ p] in
 lemma mul_div_eq_and_one_le_div_of_frobeniusRootCoeff_ne_zero (d : Fin r → ℕ) (f : Fin r → MvPolynomial (Fin 2) κ) (h0 : ∀ l, constantCoeff (f l) = 0)
     (N : ℕ) (l : Fin r) (m : Fin 2 →₀ ℕ) (hm : m.degree = N) (hx : frobeniusRootCoeff p (d l) (f l) m ≠ 0) :
     p ^ d l * (N / p ^ d l) = N ∧ 1 ≤ N / p ^ d l := by

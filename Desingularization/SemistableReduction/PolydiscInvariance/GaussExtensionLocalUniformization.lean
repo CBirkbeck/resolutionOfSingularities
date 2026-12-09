@@ -41,6 +41,7 @@ theorem consIndices_injective {j m : ℕ} (hm : m < j) : Function.Injective (con
   have := i.2
   omega
 
+omit [Field Ω] in
 theorem range_tail_comp_consIndices {j m : ℕ} (hm : m < j) (T : Fin j → Ω) :
     Set.range (Fin.tail (T ∘ consIndices hm)) = T '' {i | (i : ℕ) < m} := by
   ext z
@@ -62,6 +63,6 @@ open Desingularization.SemistableReduction.CubeTranslations.GaussVariableExtensi
 theorem localUniformizationGaussExtension_of_perfectBaseField (k : Type u) [Field k] [Desingularization.PerfectBaseField k] : LocalUniformizationGaussExtension k := by
   intro Ω _ _ _ _ K₀ j T hk hEssFiniteType _ hT0 hG hE
   have hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => Subtype.ext (hk c hc)
-  exact TorusInvariantField.hasLocalMonomialization_sup_adjoin_of_isGaussVariable hw hEssFiniteType T (isGaussVariable_adjoinInitial hG (fun i => nnnorm_ne_zero_iff.2 (hT0 i))) hE
+  exact TorusInvariantField.hasLocalMonomialization_sup_adjoin_of_isGaussVariable hw hEssFiniteType T (isGaussVariable_adjoinInitial hG (fun i => nnNorm_ne_zero_iff.2 (hT0 i))) hE
 
 end Desingularization.SemistableReduction.CubeTranslations

@@ -33,6 +33,7 @@ lemma norm_eval₂_mul_div_pow_le_mul_norm_div_pow (hι : ∀ x, ‖ι x‖ = �
 
 variable [CompleteSpace Q]
 
+omit [IsAlgClosed P] [IsUltrametricDist P] in
 theorem exists_solution_mem_polynomialClosure (hι : ∀ x, ‖ι x‖ = ‖x‖) {T : Q} {j : ℕ}
     (β : Fin j → MvPowerSeries (Fin j) P) {B : ℝ} (hB1 : 1 ≤ B)
     (hB : ∀ m I, ‖MvPowerSeries.coeff I (β m)‖ ≤ B) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) (i : Fin j)

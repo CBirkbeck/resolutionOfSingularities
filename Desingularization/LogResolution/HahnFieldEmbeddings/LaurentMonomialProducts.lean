@@ -11,6 +11,7 @@ universe u
 
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem prod_zpow_eq_zpow_sum {ι : Type*} (s : Finset ι) {Z : Ω} (hZ : Z ≠ 0) (f : ι → ℤ) :
     ∏ i ∈ s, Z ^ f i = Z ^ (∑ i ∈ s, f i) := by
   classical
@@ -43,7 +44,7 @@ theorem norm_term_le_norm_sum_of_isGaussTuple {K₀ : IntermediateField k (Ω)} 
     simp only [p, coeff_sum, coeff_monomial]
     rw [Finset.sum_eq_single m₀]
     · simp
-    · intro m hm hne; rw [if_neg]; exact fun h => hne (hd hm hm₀ h)
+    · intro m hm hne; rw [ite_eq_right]; exact fun h => hne (hd hm hm₀ h)
     · intro h; exact absurd hm₀ h
   have hmon : ∀ m ∈ M, ∏ i, T i ^ (d m) i = laurentMonomial T (β m) * laurentMonomial T γ := fun m hm => by
     rw [← laurentMonomial_add hT0]

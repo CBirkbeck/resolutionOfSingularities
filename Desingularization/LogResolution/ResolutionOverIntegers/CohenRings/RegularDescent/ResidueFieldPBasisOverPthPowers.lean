@@ -31,13 +31,13 @@ theorem exists_span_pMonomial_eq_top_finrank_eq_pow (p : ℕ) [hp : Fact p.Prime
         obtain ⟨c, rfl⟩ := hall w
         refine Submodule.smul_mem _ _ (Submodule.subset_span ⟨Fin.elim0, ?_⟩)
         simp [QuasiExcellentResolution.EmbeddedResolutionComparison.pMonomial]
-      · rw [pow_zero]; exact (finrank_eq_one_iff_of_nonzero' (1 : L) one_ne_zero).2 hall
+      · rw [pow_zero]; exact (finrank_eq_one_iff_of_ne_zero' (1 : L) one_ne_zero).2 hall
     · push Not at htop
       obtain ⟨g, hgH, hg⟩ := htop
       have hx : IsIntegral F g := IsIntegral.of_finite F g
       obtain ⟨a, ha⟩ := hpow g
       have hirr : Irreducible (X ^ p - C a) := by
-        refine X_pow_sub_C_irreducible_of_prime hp.out fun b hb => hg ?_
+        refine irreducible_X_pow_sub_C_of_prime hp.out fun b hb => hg ?_
         have h1 : frobenius L p (algebraMap F L b) = frobenius L p g := by
           rw [frobenius_def, frobenius_def, ← map_pow, hb, ha]
         rw [IntermediateField.mem_bot]

@@ -19,7 +19,7 @@ lemma coeff_single_subst_eq_sum {G : Fin n → MvPowerSeries (Fin n) P} (hG0 : �
   have hF : F = ∑ j, A l j • X j + Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.nonlinearPart E A l := by simp [Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.nonlinearPart, E]
   conv_lhs => rw [hF]
   rw [Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.subst_sum_smul_X_add hG0, map_add, h2 _ (by rw [Finsupp.degree_single]; norm_num), add_zero, map_sum]
-  simp [A, coeff_smul]
+  simp [A]
 
 end
 
@@ -39,7 +39,7 @@ theorem exists_isVirtualCoordinates (hP : Desingularization.AbsorbingWords.Spher
   have hp2 : 2 ≤ p := (Fact.out : p.Prime).two_le
   obtain ⟨τ₀, T₀, hT0, hT1, hτ0, -, hTb⟩ := hch 2 (by norm_num)
   set Θ := rescaledTaylorMap η T₀ τ₀
-  have hX : Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasUnitCostCoordinatePresentation v Θ := representsCoordinates_rescaledTaylorMap hT0 hT1 hη hτ0
+  have hX : Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasUnitCostCoordinatePresentation v Θ := representsCoordinates_rescaledTaylorMap hT1 hη hτ0
   have hΘc : ∀ g, constantCoeff (Θ g) = η g := constantCoeff_rescaledTaylorMap hT0
   have hΘb : ∀ g I, ‖coeff I (Θ g)‖ ≤ (4 : ℝ) ^ I.degree * v g := fun g I => by
     have := norm_coeff_rescaledTaylorMap_le hη hTb g I; norm_num at this; exact this
@@ -51,9 +51,9 @@ theorem exists_isVirtualCoordinates (hP : Desingularization.AbsorbingWords.Spher
     rw [Fintype.linearIndependent_iff]
     intro c hc m
     have := hxlow c m
-    rw [show (∑ j, c j • x j) = 0 from hc, (Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.isUltrametricSeminorm_linearPartSeminorm hX hp2).map_zero] at this
+    rw [show (∑ j, c j • x j) = 0 from hc, (Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.isUltrametricSeminorm_linearPartSeminorm hX).map_zero] at this
     exact norm_le_zero_iff.1 this
-  have hAu : IsUnit A := Matrix.linearIndependent_rows_iff_isUnit.1 hli
+  have hAu : IsUnit A := Matrix.linearIndependent_row_iff_isUnit.1 hli
   set B := A⁻¹
   have hAB : A * B = 1 := Matrix.mul_nonsing_inv A ((Matrix.isUnit_iff_isUnit_det A).1 hAu)
   have hBA : B * A = 1 := mul_eq_one_comm.1 hAB
@@ -116,7 +116,7 @@ theorem exists_isVirtualCoordinates (hP : Desingularization.AbsorbingWords.Spher
         simp only [mul_assoc, ← Finset.mul_sum]
         have : ∀ j', ∑ m, B j' m * x m j = (B * A) j' j := fun j' => (Matrix.mul_apply).symm
         simp only [this, hBA, Matrix.one_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-          Finset.mem_univ, if_true]
+          Finset.mem_univ, ite_true]
       have := hxlow y l
       rw [hzy] at this
       rw [hDF, coeff_single_subst_eq_sum hG0 hF0 l]
@@ -129,7 +129,7 @@ theorem exists_isVirtualCoordinates (hP : Desingularization.AbsorbingWords.Spher
           substAlgHom_apply, hΦ, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_subst_of_constantCoeff_eq_zero hG0, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_subst_of_constantCoeff_eq_zero hD0, hΘc, hΘcc])
         (fun i => by
           simp only [AlgHom.coe_comp, Function.comp_apply, AlgHom.coe_restrictScalars',
-            substAlgHom_apply, Θc, rescaledTaylorMap_apply_basisElement hTc0 hTc1, subst_add hsD, subst_C, subst_smul hsD,
+            substAlgHom_apply, Θc, rescaledTaylorMap_apply_basisElement hTc1, subst_add hsD, subst_C, subst_smul hsD,
             subst_X hsD, D, smul_smul, mul_inv_cancel₀ (hne i), one_smul]
           ring)
       have := congrArg (fun F : K →ₐ[k] MvPowerSeries (Fin n) P => F g) hU

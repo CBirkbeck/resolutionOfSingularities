@@ -110,10 +110,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hres : ∀ x : A', Vp.v (φ₁ x - φ₂ x) < 1) : SameReductionOn Vp A' z₁ z₂ := by
   refine ⟨fun f hf => h₁ hf, fun f hf => h₂ hf, fun f hf => ⟨?_, ?_, ?_⟩⟩
   · unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm
-    rw [dif_pos (h₁ hf), hη₁ f hf, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_algebraMap]
+    rw [dite_eq_left (h₁ hf), hη₁ f hf, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_algebraMap]
     exact_mod_cast Vp.le_one _
   · unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm
-    rw [dif_pos (h₂ hf), hη₂ f hf, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_algebraMap]
+    rw [dite_eq_left (h₂ hf), hη₂ f hf, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_algebraMap]
     exact_mod_cast Vp.le_one _
   · rw [hη₁ f hf, hη₂ f hf, ← map_sub, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_algebraMap]
     exact_mod_cast hres ⟨f, hf⟩

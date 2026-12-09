@@ -37,7 +37,7 @@ lemma baseMatrixInv_mul_baseMatrix : baseMatrixInv U * baseMatrix U = 1 :=
   Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 (det_baseMatrix_ne_zero U))
 
 lemma blockTriangular_baseMatrixInv : (baseMatrixInv U).BlockTriangular OrderDual.toDual := by
-  letI := Matrix.invertibleOfIsUnitDet _ (isUnit_iff_ne_zero.2 (det_baseMatrix_ne_zero U))
+  let := Matrix.invertibleOfIsUnitDet _ (isUnit_iff_ne_zero.2 (det_baseMatrix_ne_zero U))
   exact Matrix.blockTriangular_inv_of_blockTriangular (blockTriangular_baseMatrix U)
 
 lemma baseMatrix_eq_zero_of_lt {a l : Fin U.M} (h : a < l) : baseMatrix U a l = 0 :=

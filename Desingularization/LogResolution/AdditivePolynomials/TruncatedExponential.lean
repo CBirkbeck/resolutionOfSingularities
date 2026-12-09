@@ -71,6 +71,7 @@ structure IsAdaptedFiltration (p : ℕ) (L : ℕ → Submodule B R) (K : ℕ) (�
 
 variable {L : ℕ → Submodule B R} {K : ℕ} {ι : Fin K → Type} [∀ k, Fintype (ι k)] {b : ∀ k : Fin K, ι k → R}
 
+omit [Fact (Nat.Prime p)] [CharP κ p] in
 lemma IsAdaptedFiltration.isMultiplicativeFiltration (h : IsAdaptedFiltration p L K ι b) : IsMultiplicativeFiltration (κ := κ) (fun k => (L k).restrictScalars κ) K :=
   ⟨by simp [h.top], fun k => by simpa using h.anti k, fun i j x y hx hy => h.mul i j x y hx hy,
     by simp [h.bot]⟩
@@ -79,6 +80,7 @@ variable (p κ) in
 noncomputable def prodExpFamily (b : ∀ k : Fin K, ι k → R) (t : (Σ k, ι k) → B) : R :=
   ∏ i, truncatedExp p (κ := κ) (algebraMap B R (t i) * b i.1 i.2)
 
+omit [Algebra κ B] [IsScalarTower κ B R] in
 lemma prodExpFamily_add (h : IsAdaptedFiltration p L K ι b) (t t' : (Σ k, ι k) → B) :
     prodExpFamily p κ b (t + t') = prodExpFamily p κ b t * prodExpFamily p κ b t' := by
   unfold prodExpFamily
@@ -86,12 +88,15 @@ lemma prodExpFamily_add (h : IsAdaptedFiltration p L K ι b) (t t' : (Σ k, ι k
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [truncatedExp_mul_truncatedExp p _ (h.pz _ _), Pi.add_apply, map_add]
 
+omit [Algebra κ B] [IsScalarTower κ B R] [CharP κ p] in
 lemma prodExpFamily_zero : prodExpFamily p κ b (0 : (Σ k, ι k) → B) = 1 := by
   unfold prodExpFamily; simp [truncatedExp_zero]
 
+omit [Algebra κ B] [IsScalarTower κ B R] in
 lemma prodExpFamily_neg_mul (h : IsAdaptedFiltration p L K ι b) (t : (Σ k, ι k) → B) : prodExpFamily p κ b (-t) * prodExpFamily p κ b t = 1 := by
   rw [← prodExpFamily_add h, neg_add_cancel, prodExpFamily_zero]
 
+omit [CharP κ p] in
 lemma prodExpFamily_sub_one_sub_sum_mem (h : IsAdaptedFiltration p L K ι b) (k : Fin K) (t : (Σ k, ι k) → B)
     (ht : ∀ i : (Σ k, ι k), (i.1 : ℕ) < k → t i = 0) :
     prodExpFamily p κ b t - 1 - ∑ j, t ⟨k, j⟩ • b k j ∈ L (k + 2) := by
@@ -117,13 +122,13 @@ lemma prodExpFamily_sub_one_sub_sum_mem (h : IsAdaptedFiltration p L K ι b) (k 
     · exact Submodule.zero_mem _
   · intro i _
     split_ifs with hik
-    · have := hL.truncatedExp_sub_one_sub_mem (κ := κ) (hmem i)
+    · have := hL.truncatedExp_sub_one_sub_mem (p := p) (κ := κ) (hmem i)
       have hik' : ((i.1 : Fin K) : ℕ) = k := by rw [hik]
       rw [hik'] at this
       exact hL.le_of_le (by omega) this
     · rcases lt_or_gt_of_ne hik with h' | h'
       · rw [ht i h', map_zero, zero_mul, truncatedExp_zero]; simp
-      · have := hL.truncatedExp_sub_one_mem (κ := κ) (hmem i)
+      · have := hL.truncatedExp_sub_one_mem (p := p) (κ := κ) (hmem i)
         rw [sub_zero]
         exact hL.le_of_le (by have : (k : ℕ) < i.1 := h'; omega) this
 

@@ -105,7 +105,7 @@ theorem exists_mem_normalizedBlowup_dominated (ι : KV →ₐ[Λ] Kh) (V : Point
       Algebra.adjoin_le fun x hx => mem_comap_of_isIntegral ι hnorm x (isIntegral_of_le hB hx)
     exact fun x hx => hA hx
   let φA : A →ₐ[Λ] localizationAt A' p' := (ι.comp A.val).codRestrict _ (fun y => hAι y y.2)
-  haveI := nonUnitsIdeal_isPrime hp'
+  have := nonUnitsIdeal_isPrime hp'
   let p : Ideal A := (nonUnitsIdeal hp').comap φA
   have hp : p.IsPrime := Ideal.comap_isPrime _ _
   have hmemp : ∀ a : A, a ∈ p ↔ ι a ∈ nonUnitsIn (localizationAt A' p') := fun a => Iff.rfl

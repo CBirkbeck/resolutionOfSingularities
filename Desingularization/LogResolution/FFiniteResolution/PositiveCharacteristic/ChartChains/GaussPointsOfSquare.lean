@@ -14,6 +14,7 @@ namespace TubePoints
 
 variable {k}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isFractionSubalgebra_support_of_mem_tube (A : LocalizedFrame k) (η : A.Point) (h : η ∈ A.F.tube A.space) : IsFractionSubalgebra η.R := by
   obtain ⟨⟨s, -, -, hch, hX⟩, -⟩ := A.F.var
   have hm : η.R ∈ A.F.X := h.1
@@ -26,11 +27,12 @@ theorem isFractionSubalgebra_support_of_mem_tube (A : LocalizedFrame k) (η : A.
   exact ⟨a, Algebra.subset_adjoin (Or.inl ha), b, Algebra.subset_adjoin (Or.inl hb), hb0, rfl⟩
 
 theorem pow_le_of_exp_neg_lt (x : ℝ) (n : ℕ) (hx : x = Real.exp (-1)) (c : ℝ) (h : Real.exp (-(n : ℝ)) < c) : x ^ n ≤ c := by
-  rw [hx, ← Real.exp_nat_mul, show (n : ℝ) * -1 = -(n : ℝ) by ring]
+  rw [hx, ← Real.exp_natCast_mul, show (n : ℝ) * -1 = -(n : ℝ) by ring]
   exact h.le
 
 end TubePoints
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem GoodIdealOnSquareExists.gaussPointsOfSquare_of_gaussPointsOfCubes (hG : GaussExtensionProperties k) (hGC : GaussPointsOfCubes k) : GoodIdealOnSquareExists.GaussPointsOfSquare k := by
   intro A₀ Ac AU B ι υ _ _ ic μ iU u N jc jU c r η η' ζ hc hsq hη hcb hrb hη' hζ
   have hπ : A₀.idealNorm A₀.F.π η = Real.exp (-1) := hη.2
@@ -64,6 +66,7 @@ theorem GoodIdealOnSquareExists.gaussPointsOfSquare_of_gaussPointsOfCubes (hG : 
       (η := η) (η' := ζ') (η'' := ζ) hVc hVBc (fun _ => rfl) (fun _ => rfl) hpos
     exact (t2.2 hζ').2 hζ
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem GoodIdealOnSquareExists.complementVarsIndependent : GoodIdealOnSquareExists.ComplementVarsIndependent k := Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.TubePoints.complementVarsIndependent k
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts

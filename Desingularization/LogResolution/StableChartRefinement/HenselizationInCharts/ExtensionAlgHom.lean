@@ -8,18 +8,22 @@ namespace SpecializationExtension
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} {A : PowerSeriesFlow L} {z' : L} [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem series_one (P : L →ₐ[k] Ω) (x : Ω) : series A P x 1 = 1 := by
   have h := (termsTendstoZero_algebraMap A P x 1).2
   rwa [map_one, map_one] at h
 
+omit [CompleteSpace Ω] in
 theorem series_zero (P : L →ₐ[k] Ω) (x : Ω) : series A P x 0 = 0 := by
   have h := (termsTendstoZero_algebraMap A P x 0).2
   rwa [map_zero, map_zero] at h
 
+omit [CompleteSpace Ω] in
 theorem memCenter_one (A : PowerSeriesFlow L) : MemFlowSubalgebra A 1 := by
   have h := memCenter_algebraMap A 1
   rwa [map_one] at h
 
+omit [CompleteSpace Ω] in
 theorem memCenter_zero (A : PowerSeriesFlow L) : MemFlowSubalgebra A 0 := by
   have h := memCenter_algebraMap A 0
   rwa [map_zero] at h
@@ -92,6 +96,7 @@ theorem norm_extensionAlgHom_sub_lt (H : RadiusHypotheses A z') (P : L →ₐ[k]
   · rw [norm_apply_eq_of_preservesValuation hP]; exact norm_series_sub_lt_norm H hP hx (termsTendstoZero_of_mem_axisRing H hP hx hp) (coe_ne_zero hp0)
   · rw [norm_apply_eq_of_preservesValuation hP]; exact norm_series_sub_lt_norm H hP hx (termsTendstoZero_of_mem_axisRing H hP hx hq) (coe_ne_zero hq0)
 
+omit [CompleteSpace Ω] in
 theorem norm_apply_mul_le_norm {P : L →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) {s : Fin 1 → Ω} (hs : ‖s 0‖ ≤ 1) :
     ‖P z' * s 0‖ ≤ ‖(z' : Ω)‖ := by
   rw [norm_mul, norm_apply_eq_of_preservesValuation hP]
@@ -103,7 +108,7 @@ noncomputable def specializeAt (H : RadiusHypotheses A z') (P : L →ₐ[k] Ω) 
 
 theorem specializeAt_eq_extensionAlgHom (H : RadiusHypotheses A z') {P : L →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) {s : Fin 1 → Ω} (hs : ‖s 0‖ ≤ 1) :
     specializeAt H P s = extensionAlgHom H P hP (P z' * s 0) (norm_apply_mul_le_norm hP hs) := by
-  rw [specializeAt, dif_pos ⟨hP, hs⟩]
+  rw [specializeAt, dite_eq_left ⟨hP, hs⟩]
 
 end SpecializationExtension
 end Desingularization.LogResolution.FormalFlows.TranslationAutomorphism

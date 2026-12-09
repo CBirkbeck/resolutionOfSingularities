@@ -11,9 +11,11 @@ universe u
 namespace AdmissibleIdealProducts
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_idem (R : Subalgebra k K) (T : Set K) : spanIn R (spanIn R T) = spanIn R T := by
   unfold spanIn; rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_self_of_isPrincipalAt {J : IdealSheaf k K} {R : Subalgebra k K} (hsub : J R ⊆ R) (hJ : IsPrincipalAt J R) :
     IsMonomialIdealAt J J R := by
   obtain ⟨g, hg⟩ := hJ
@@ -37,6 +39,7 @@ theorem isMonomialIdealAt_self_of_isPrincipalAt {J : IdealSheaf k K} {R : Subalg
     have e : spanIn R (J R) = J R := by rw [hg, spanIn_idem]
     rwa [e] at this
 
+omit [FaithfulSMul k K] in
 theorem isOpenSubspace_self {A V : PointSpace k K} (h : IsOpenSubspace A V) : IsOpenSubspace A A := ⟨subset_rfl, h.2⟩
 
 theorem isCosupportedIn_of_isMonomialIdealAt (hi : IdealSheafProperties k) {V : PointSpace k K} {m π : IdealSheaf k K} (hV : IsOpenSubspace V V) (hm : IsCoherentIdeal V m)

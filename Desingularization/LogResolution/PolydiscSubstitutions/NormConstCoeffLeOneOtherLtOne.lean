@@ -102,14 +102,16 @@ lemma norm_coeff_pow_le {f : PowerSeries F} {A : ℝ} (hA : 0 ≤ A)
 def NormConstCoeffLeOneOtherLtOne (f : PowerSeries F) : Prop :=
   ‖PowerSeries.coeff 0 f‖ ≤ 1 ∧ ∀ k, 0 < k → ‖PowerSeries.coeff k f‖ < 1
 
+omit [IsUltrametricDist F] in
 lemma NormConstCoeffLeOneOtherLtOne.norm_coeff_le_one {f : PowerSeries F} (h : NormConstCoeffLeOneOtherLtOne f) (k : ℕ) : ‖PowerSeries.coeff k f‖ ≤ 1 := by
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · exact h.1
   · exact (h.2 k hk).le
 
+omit [IsUltrametricDist F] in
 lemma normConstCoeffLeOneOtherLtOne_one : NormConstCoeffLeOneOtherLtOne (1 : PowerSeries F) := by
   refine ⟨by simp, fun k hk => ?_⟩
-  rw [PowerSeries.coeff_one, if_neg hk.ne']
+  rw [PowerSeries.coeff_one, ite_eq_right hk.ne']
   simp
 
 lemma NormConstCoeffLeOneOtherLtOne.mul {f g : PowerSeries F} (hf : NormConstCoeffLeOneOtherLtOne f) (hg : NormConstCoeffLeOneOtherLtOne g) : NormConstCoeffLeOneOtherLtOne (f * g) := by
@@ -211,7 +213,7 @@ theorem norm_coeff_lt_of_norm_coeff_basis_lt_one {ι : Type} [Fintype ι] [Decid
       have hA : A = PowerSeries.C (a I) + D := by rw [hDdef]; ring
       rw [hA, add_pow_char, ← map_pow]
     have hDl : ∀ l, 0 < l → PowerSeries.coeff l D = PowerSeries.coeff l A := by
-      intro l hl; rw [hDdef, map_sub, PowerSeries.coeff_C, if_neg hl.ne', sub_zero]
+      intro l hl; rw [hDdef, map_sub, PowerSeries.coeff_C, ite_eq_right hl.ne', sub_zero]
     have hApn : ‖PowerSeries.coeff n (A ^ p)‖ < ‖a I‖ ^ p := by
       have hne : (Finset.range n).Nonempty := ⟨0, Finset.mem_range.2 hn⟩
       set ρ := (Finset.range n).sup' hne fun l => ‖PowerSeries.coeff l D‖ with hρdef
@@ -227,7 +229,7 @@ theorem norm_coeff_lt_of_norm_coeff_basis_lt_one {ι : Type} [Fintype ι] [Decid
       have hρ0 : 0 ≤ ρ := le_trans (norm_nonneg _) (hl 0 hn)
       have h2 := hp.out.two_le
       have := norm_coeff_pow_le_pow_of_constantCoeff_eq_zero hD0 hρ0 hl p hp.out.one_lt.le n (by omega)
-      rw [hAD, map_add, PowerSeries.coeff_C, if_neg hn.ne', zero_add]
+      rw [hAD, map_add, PowerSeries.coeff_C, ite_eq_right hn.ne', zero_add]
       exact lt_of_le_of_lt this (pow_lt_pow_left₀ hρlt hρ0 hp.out.ne_zero)
     have hAp : ∀ l, ‖PowerSeries.coeff l (A ^ p)‖ ≤ ‖x‖ := fun l =>
       (norm_coeff_pow_le (norm_nonneg _) (hle (a I)) p l).trans (haI I)

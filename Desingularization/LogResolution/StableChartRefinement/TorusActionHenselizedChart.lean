@@ -13,6 +13,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem comp_inclusion_trans {B₁ B₂ B₃ : Subalgebra k Ω} (h12 : B₁ ≤ B₂) (h23 : B₂ ≤ B₃) (π : B₃ →ₐ[k] Ω) :
     π.comp (Subalgebra.inclusion (h12.trans h23)) = (π.comp (Subalgebra.inclusion h23)).comp (Subalgebra.inclusion h12) :=
   AlgHom.ext fun _ => rfl

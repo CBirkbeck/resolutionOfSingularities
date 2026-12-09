@@ -9,27 +9,27 @@ section
 attribute [local instance] normedAlgebraIntermediateField
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] [CompleteSpace M] [IsAlgClosed M]
 
-omit [CompleteSpace M] [IsAlgClosed M] in
+omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem mem_relativeAlgebraicClosure_singleton_self {C : Type u} [NormedField C] [NormedAlgebra C M] (a : M) : a ∈ relativeAlgebraicClosure C M {a} := by
   rw [mem_relativeAlgebraicClosure_iff]
   have h := isAlgebraic_algebraMap (R := IntermediateField.adjoin C {a}) (A := M)
     ⟨a, IntermediateField.mem_adjoin_simple_self C a⟩
   exact h
 
-omit [CompleteSpace M] [IsAlgClosed M] in
+omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem relativeAlgebraicClosure_mono {C : Type u} [NormedField C] [NormedAlgebra C M] {S T : Set M}
     (h : IntermediateField.adjoin C S ≤ IntermediateField.adjoin C T) : relativeAlgebraicClosure C M S ≤ relativeAlgebraicClosure C M T := by
   intro x hx
   rw [mem_relativeAlgebraicClosure_iff, isAlgebraic_intermediateField_iff_toSubfield] at hx ⊢
   exact isAlgebraic_of_subfield_le (fun y hy => h hy) hx
 
-omit [CompleteSpace M] [IsAlgClosed M] in
+omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem mem_adjoin_of_mem_base {C : Type u} [NormedField C] [NormedAlgebra C M] (C₁ : IntermediateField C M)
     (T : Set M) {y : M} (hy : y ∈ C₁) :
     y ∈ IntermediateField.adjoin C₁ T :=
   (IntermediateField.adjoin C₁ T).algebraMap_mem ⟨y, hy⟩
 
-omit [CompleteSpace M] [IsAlgClosed M] in
+omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem mem_relativeAlgebraicClosure_of_adjoin_le {C : Type u} [NormedField C] [NormedAlgebra C M] (C₁ : IntermediateField C M)
     (S T : Set M) (hST : IntermediateField.adjoin C S ≤
       (IntermediateField.adjoin C₁ T).restrictScalars C) {x : M} (hx : x ∈ relativeAlgebraicClosure C M S) :
@@ -37,7 +37,7 @@ theorem mem_relativeAlgebraicClosure_of_adjoin_le {C : Type u} [NormedField C] [
   rw [mem_relativeAlgebraicClosure_iff, isAlgebraic_intermediateField_iff_toSubfield] at hx ⊢
   exact isAlgebraic_of_subfield_le (fun y hy => hST hy) hx
 
-omit [CompleteSpace M] [IsAlgClosed M] in
+omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem adjoin_range_le_adjoin_tail_restrictScalars {C : Type u} [NormedField C] [NormedAlgebra C M] (C₁ : IntermediateField C M)
     {m : ℕ} (a : Fin (m + 1) → M) (h0 : a 0 ∈ C₁) :
     IntermediateField.adjoin C (Set.range a) ≤
@@ -63,10 +63,11 @@ def inclusionOfMem {C : Type u} [NormedField C] [NormedAlgebra C M] (C₁ : Inte
       rw [IsScalarTower.algebraMap_apply C C₁ E]
       rfl) }
 
+omit [CompleteSpace M] [IsAlgClosed M] in
 theorem isConnectedTensorSpectrum_of_subset_tower (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) {C : Type u} [NormedField C] [NormedAlgebra C M]
     (C₁ : IntermediateField C M) (K : IntermediateField C M) (E : IntermediateField C₁ M)
     (h : ∀ x ∈ K, x ∈ E) (hE : letI := normedAlgebraOfIntermediateFieldTower C₁ E; IsConnectedTensorSpectrum C E) : IsConnectedTensorSpectrum C K := by
-  letI := normedAlgebraOfIntermediateFieldTower C₁ E
+  let := normedAlgebraOfIntermediateFieldTower C₁ E
   exact isConnected_tensorSpectrum_of_isometry hAm (inclusionOfMem C₁ K E h) (fun _ => rfl) hE
 
 theorem isConnectedTensorSpectrum_relativeAlgebraicClosure_range_succ {p : ℕ} (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (hCl : Desingularization.NonarchimedeanAnalysis.IsAlgClosedClosure.{u}) {C : Type u} [NormedField C]
@@ -83,7 +84,7 @@ theorem isConnectedTensorSpectrum_relativeAlgebraicClosure_range_succ {p : ℕ} 
     mem_relativeAlgebraicClosure_of_adjoin_le (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) (Set.range a) (Set.range (Fin.tail a))
       (adjoin_range_le_adjoin_tail_restrictScalars (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) a ha0) hx
   refine isConnectedTensorSpectrum_of_subset_tower hAm (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) (relativeAlgebraicClosure C M (Set.range a)) _ memE ?_
-  letI := normedAlgebraOfIntermediateFieldTower (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) (relativeAlgebraicClosure (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) M (Set.range (Fin.tail a)))
+  let := normedAlgebraOfIntermediateFieldTower (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) (relativeAlgebraicClosure (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) M (Set.range (Fin.tail a)))
   exact isConnectedTensorSpectrum_trans h0 (ih hB₁)
 
 theorem isConnectedTensorSpectrum_relativeAlgebraicClosure_range {p : ℕ} (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (hCl : Desingularization.NonarchimedeanAnalysis.IsAlgClosedClosure.{u})

@@ -58,6 +58,7 @@ variable {j : ℕ} {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedF
   [IsUltrametricDist Q] (φ : P →+* Q) (hφ : ∀ x, ‖φ x‖ = ‖x‖)
 include hφ
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma continuous_of_isometry : Continuous φ := (AddMonoidHomClass.isometry_of_norm φ hφ).continuous
 
 omit [IsUltrametricDist P] [IsUltrametricDist Q] hφ in

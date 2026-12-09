@@ -13,6 +13,7 @@ namespace InductionStepData
 variable {A : LocalizedFrame k} {t W : IdealSheaf k A.K} (D : InductionStepData A t W)
 
 set_option maxHeartbeats 1600000 in
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isLogRegular_center_roundedIdeal (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (h4 : RoundTubeProperties k) (ht : A.IsStable t) (hW : A.IsStable W) {u : D.B.Point}
     (hu : u ∈ D.B.F.tube D.B.space) (hlu : D.B.idealNorm (principalIdeal D.lam) u ≤ D.B.idealNorm D.B.F.π u ^ (D.M₀ + 1))
     (hgsB : IsLogRegularAtCenter D.B.F D.pullbackTargetIdeal u) {ys y' x3 : Subalgebra k D.B.K} (hys : IsCenterOnBlowup D.B.F D.s u ys) (gys : IsLogRegular D.B.boundaryIdeal ys)

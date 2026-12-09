@@ -17,6 +17,7 @@ end ChainLiftsToEquivariant
 open Desingularization.SemistableReduction.BallFamilies.ChainLiftsToEquivariant
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem chainLiftsToEquivariant (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hM : NormalizedBlowupModelProperties k) (hCh : PresentationChainWordProperties k) (hSA : CoeffSpanProperties k)
     (hK : CoeffPreservationProperties k) (hAlg : CarrierBaseChange k) (hSubm : LogSubmersiveOfIsUnitLogJacobian k) : ChainLiftsToEquivariant k := by
   intro K _ _ j F V W F' V' c hW hVW hinv _hV'o hV'v hover heqv hG hyp

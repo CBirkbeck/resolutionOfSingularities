@@ -32,6 +32,7 @@ end
 section
 variable {k : Type u} [Field k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
 
+omit hp in
 lemma charP_of_algebra (Q : Type u) [NormedField Q] [Algebra k Q] : CharP Q p :=
   charP_of_injective_algebraMap (algebraMap k Q).injective p
 
@@ -56,7 +57,7 @@ theorem homAll_empty_of_eq_subst_of_isArtinSchreierTower (hTL : TowerProperties.
   have hne : ∃ a₀ : Fin j → Q, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀ ∧ ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (map i (w m)) = a m := by
     by_contra hc
     have hempty : {a₀ : Fin j → Q | InOpenUnitPolydisc a₀ ∧ ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (map i (w m)) = a m} = ∅ := by
-      ext a₀; simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      ext a₀; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       exact fun h => hc ⟨a₀, h⟩
     have h2 := hpts hQ.ac a ha
     rw [hempty, Set.encard_empty] at h2

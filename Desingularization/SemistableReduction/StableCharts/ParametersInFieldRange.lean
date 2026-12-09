@@ -41,7 +41,7 @@ theorem isConjugateOfIdentity_actParameter [CompleteSpace Ω] [IsAlgClosed Ω] (
     rw [← this]; show j Y.u = j (parameterAndGaussVariables Z 0); rw [variables_zero]
   have hu0 : j Y.u ≠ 0 := by
     intro h; have := congrArg j.symm h; simp only [AlgEquiv.symm_apply_apply, map_zero] at this
-    have hn := nnnorm_parameter Y; rw [this, nnnorm_zero] at hn; exact Y.ru_pos.ne hn
+    have hn := nnnorm_parameter Y; rw [this, nnNorm_zero] at hn; exact Y.ru_pos.ne hn
   have hgu : g Y.u = Y.u := by rw [hgΘ _ (parameter_mem_adjoinTuple_fieldRange Y)]; exact Y.families_apply_generator_eq.2
   have hga : ∀ i, g (a i) = a i := fun i => by rw [hgΘ _ (param_mem_adjoinTuple_fieldRange Y i)]; exact thetaPlus_apply_param Y i
   have hgv : ∀ i, g (parameterAndGaussVariables Z i) = parameterAndGaussVariables Z i := by

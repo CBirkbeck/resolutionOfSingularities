@@ -24,7 +24,7 @@ theorem inBall_mono {π : IdealSheaf Λ K} {U : PointSpace Λ K} {P Q : UntiltPo
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.InBall (p := p) (π := π) (U := U) (AlgHom.id Λ K) P Q r' true := by
   obtain ⟨c, j, j', τ, τ', h1, h2, h3, h4⟩ := hb
   refine ⟨c, j, j', τ, τ', h1, h2, h3, ?_⟩
-  simp only [if_true] at h4 ⊢
+  simp only [ite_true] at h4 ⊢
   exact lt_of_lt_of_le h4 hr
 
 def ballSeminormValues (π : IdealSheaf Λ K) (U : PointSpace Λ K) (I : IdealSheaf Λ K) (P : UntiltPoint Vp Λ K t) (r : ℝ) : Set ℝ :=

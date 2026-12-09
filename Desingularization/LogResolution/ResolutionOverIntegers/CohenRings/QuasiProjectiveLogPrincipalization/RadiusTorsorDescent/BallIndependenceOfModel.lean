@@ -46,6 +46,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {κ : Type u} [Field κ] [CharP κ p] {red : Λ →+* κ} {eb : ℕ} {sb : Fin eb → Λ} {φb : Λ →+* Λ}
 variable (Vp : PerfectCompleteValuation p O) {j : ℕ} (F : EquivariantBoundaryVariety Λ K j)
 
+omit [IsLocalRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.ballIndependentOfChartOnSncOpen_of_modelProperties [FaithfulSMul Λ K] (hM : ModelProperties Λ) (hBR : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SeparatedLiftNearBall.ExistsLiftNearOfMemBallOfSeparated Λ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BallIndependentOfChartOnSncOpen Vp tt F := by
   intro hAC V hV c P Q jj τ r strict hj hr hs hin
   obtain ⟨⟨W, hW, hVW⟩, -⟩ := hV
@@ -53,7 +54,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.isSeparatedSpace_mono (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.isSeparatedSpace_of_isNormalVariety (hM.var hW).1) hVW.1
   exact hBR K K p O Vp hAC (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued Vp) (frameBoundaryIdeal F) V hsep (AlgHom.id Λ K) c P Q jj τ r strict hj hr hs hin
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.inUnitBallOfInChartBall_of_monomialEqProdChartCoordMulUnit [FaithfulSMul Λ K] (hk : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red sb tt φb) (hPt : ValuativePointProperties Λ)
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.inUnitBallOfInChartBall_of_monomialEqProdChartCoordMulUnit [FaithfulSMul Λ K] (hk : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red sb tt φb) (_ : ValuativePointProperties Λ)
     (hCM : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialEqProdChartCoordMulUnit Λ p κ red sb tt φb) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.InUnitBallOfInChartBall Vp tt F := by
   intro hAC W _ P _ Q hin
   obtain ⟨c, jj, jj', τ, τ', hj, hj', hsc, hd⟩ := hin

@@ -95,7 +95,7 @@ noncomputable def residue (x : E) : Desingularization.NonarchimedeanAnalysis.Nor
   if h : ‖x‖ ≤ 1 then IsLocalRing.residue (valuationSubring E) ⟨x, mem_valuationSubring_iff.2 h⟩ else 0
 
 lemma residue_coe (a : valuationSubring E) : residue (a : E) = IsLocalRing.residue (valuationSubring E) a := by
-  rw [residue, dif_pos (mem_valuationSubring_iff.1 a.2)]
+  rw [residue, dite_eq_left (mem_valuationSubring_iff.1 a.2)]
 
 lemma residue_add {x y : E} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residue (x + y) = residue x + residue y := by
   have := residue_coe (E := E) (⟨x, mem_valuationSubring_iff.2 hx⟩ + ⟨y, mem_valuationSubring_iff.2 hy⟩)
@@ -198,7 +198,7 @@ lemma residueFieldMap_residue (g : E →+* E) (hg : ∀ x, ‖g x‖ = ‖x‖) 
     simp only at h1 h2
     rw [h1, residueFieldMap, IsLocalRing.ResidueField.map_residue, ← h2]; rfl
   · have hx' : ¬ ‖g x‖ ≤ 1 := by rwa [hg]
-    rw [residue, dif_neg hx, residue, dif_neg hx', map_zero]
+    rw [residue, dite_eq_right hx, residue, dite_eq_right hx', map_zero]
 
 end
 

@@ -10,6 +10,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeChainLifts_of_cubePointGoodOfGood (hLF : CubeFamilyLifts k) (hIC : InducedPresentationsCommute k) (hTC : CubeTorusCommutesInduced k) (hU : CubeLogSubmersiveOfLogSubmersive k)
     (hCen : ExistsUniqueCenterOfMemMonomialCube k) (hGood : CubePointGoodOfGood k) (hTor : TorusPresentationProperties k) (hChF : ChainProperties k) (hKeep : PreservationProperties k) (hBase : SubalgebraSpecProperties k)
     (hVar : VarietyProperties k) (hIdealSheafProperties : IdealSheafProperties k) (hIcl : IntegralClosureProperties k) (hQM : MonomialOverCubePoints k) : CubeChainLifts k := by

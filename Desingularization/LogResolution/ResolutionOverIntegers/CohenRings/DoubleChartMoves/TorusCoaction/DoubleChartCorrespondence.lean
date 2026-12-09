@@ -78,7 +78,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hv : ∀ x : (Y.L a).doubleChart.D.Rb, τP.seminorm (x : TD.Kb) = (Vp.v (τO x) : ℝ) := fun x => by
     obtain ⟨h1, e1⟩ := hτO x
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm
-    rw [dif_pos h1, e1, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
+    rw [dite_eq_left h1, e1, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
   have hπ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.HasValue Vp ζ.1 (Y.πA a : KY) (τO (Y.L a).doubleChart.D.πRb) := by
     rw [ChartUniformizerGrading.chartUniformizer_eq_tiltEmbedding_prod, ← tiltUniformizer_eq_prod_tiltCoord_pow TD _ hD]
     exact hasValue_tiltEmbedding_of_isRestriction hIsRestriction _ _ (hτO _)

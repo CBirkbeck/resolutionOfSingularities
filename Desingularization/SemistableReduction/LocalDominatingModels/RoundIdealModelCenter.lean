@@ -9,12 +9,15 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K}
   {H a b c : Desingularization.LogRegularModels.IdealSheaf k A.K} {M e : ℕ} {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c₀ c₁ : PresentationChain C C.X}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_pullAlong (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (h : A.IsStable J) : B.IsStable (pullAlong i A.space J) :=
   (Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hc).2.2.2.1 J h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) : B.IsStable (principalIdeal T) :=
   ((Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hc).2.2.2.2.2.1 ()).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_wallIdeal (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (hc : IsOneVariableCube A B i T N) (ha : A.IsStable a) (hb : A.IsStable b) :
     B.IsStable (wallIdeal i A.space T M a b) := by
   unfold wallIdeal; rw [principalIdeal_pow]
@@ -22,15 +25,18 @@ theorem isStable_wallIdeal (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k
   have st := (Cc.see.st B).2.2
   exact (st _ _ (st _ _ ((st _ _ hT hT).2.2 M) (isStable_pullAlong Fm hc hb)).1 (isStable_pullAlong Fm hc ha)).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_mulIdeal_mulIdeal (Cc : NormCalculus k) (ha : A.IsStable a) (hb : A.IsStable b) (hc : A.IsStable c) : A.IsStable (mulIdeal a (mulIdeal b c)) :=
   ((Cc.see.st A).2.2 _ _ ha ((Cc.see.st A).2.2 _ _ hb hc).1).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCenter_iff_isModelCenter_roundIdeal (h4 : RoundTubeDescription k) (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {u : B.Point}
     (hu : u ∈ C.tube C.X) (z : Subalgebra k B.K) :
     (z ∈ C.X ∧ u.HasCenter z ↔ IsCenterOnNormalizedBlowup B.F (roundIdeal A B i T s a b c M) u z) ∧
     (z ∈ C.X ∧ u.HasCenter z ↔ IsCenterOnNormalizedBlowup C (fun R => (R : Set B.K)) u z) :=
   (h4 A B i T N s V H a b c M e C c₀ c₁ hR).2.2.2.2.2.2 u hu z
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_hasCenter_isPrincipalAt_pullback (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (h4 : RoundTubeDescription k)
     (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {u : B.Point} (hu : u ∈ C.tube C.X) :
     ∃ z, z ∈ C.X ∧ u.HasCenter z ∧ IsCenterOnNormalizedBlowup B.F (roundIdeal A B i T s a b c M) u z ∧
@@ -58,12 +64,14 @@ theorem exists_hasCenter_isPrincipalAt_pullback (L : LocalAlgebraInputs k) (Fm :
   · unfold IsPrincipalAt; rw [pullback_pullAlong_eq_of_isOneVariableCube L hR.set.cube hl hd]; exact ⟨f, hf⟩
   · unfold IsPrincipalAt; rw [pullback_pullAlong_eq_of_isOneVariableCube L hR.set.cube hl hd]; exact ⟨g, hg⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominates_of_isModelCenter_of_hasCenter (L : LocalAlgebraInputs k) {σ : Desingularization.LogRegularModels.IdealSheaf k B.K} {u : B.Point} {S z : Subalgebra k B.K} (h : IsCenterOnNormalizedBlowup C σ u S) (hz : z ∈ C.X)
     (hcz : u.HasCenter z) : Desingularization.LogRegularModels.Dominates S z := by
   obtain ⟨z', hz', d⟩ := exists_dominates_of_mem_normalizedBlowup h.1
   have := L.valuation_point.cen_uniq C.var hz' hz (hasCenter_of_dominates h.2 d) hcz
   subst this; exact d
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_of_isPrincipalAt (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (h4 : RoundTubeDescription k)
     (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {σ σ' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hσ' : B.IsStable σ') {u : B.Point}
     (hu : u ∈ C.tube C.X) (hc : ∀ R, IsCenterOnNormalizedBlowup C σ u R ↔ IsCenterOnNormalizedBlowup B.F σ' u R) (hg : IsLogRegularAtCenterOnBlowup B.F σ' u) {z : Subalgebra k B.K}
@@ -76,6 +84,7 @@ theorem modelBoundsTaylorNorm_of_isPrincipalAt (L : LocalAlgebraInputs k) (Fm : 
   have pS := Cc.cn.pr_up hq hσ'.1 hcn.1 hS.1 d hp
   exact Cc.cn.pr_see B.pp hσ'.1 hJ.1 (tube_subset_frame_tube_space Fm hR hu) ⟨S, hS, hgood⟩ ⟨S, hS, pS⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem boundsMutually_of_boundsMutually (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁)
     {σ σ' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hσ : c₀.IsStable C.X σ) (hσ' : B.IsStable σ') {u : B.Point} (hu : u ∈ C.tube C.X)
     (hc : ∀ R, IsCenterOnNormalizedBlowup C σ u R ↔ IsCenterOnNormalizedBlowup B.F σ' u R) {σ₂ : Desingularization.LogRegularModels.IdealSheaf k B.K} (h₂ : c₀.IsStable C.X σ₂) (hpe : BoundsMutually C σ σ₂ u)

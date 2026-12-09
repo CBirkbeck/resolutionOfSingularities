@@ -17,12 +17,14 @@ def ApproxIndependentSpan {r : ℕ} (y : Fin r → P) (δ c : ℝ) : Prop :=
     (∀ s, ‖y s - ∑ s', a s s' * y' s'‖ ≤ δ) ∧
     ∀ α : Fin r' → P, (∀ s', α s' ∈ A) → ∀ s', ‖α s'‖ * ‖y' s'‖ ≤ c * ‖∑ s'', α s'' * y' s''‖
 
+omit [IsUltrametricDist P] in
 lemma approxIndependentSpan_zero (y : Fin 0 → P) (δ c : ℝ) : ApproxIndependentSpan A y δ c :=
   ⟨0, Fin.elim0, fun s => Fin.elim0 s, fun s => Fin.elim0 s, fun s => Fin.elim0 s, fun s => Fin.elim0 s,
     fun s => Fin.elim0 s, fun s => Fin.elim0 s, fun _ _ s => Fin.elim0 s⟩
 
 variable {A}
 
+omit [IsUltrametricDist P] in
 lemma approxIndependentSpan_snoc_of_close {r : ℕ} (y : Fin (r + 1) → P) {δ c c' : ℝ} (hcc : c' ≤ c)
     {r' : ℕ} (y' : Fin r' → P) (a : Fin r → Fin r' → P) (b : Fin r' → Fin r → P)
     (ha : ∀ s s', a s s' ∈ A) (hb : ∀ s' s, b s' s ∈ A) (hy' : ∀ s', y' s' = ∑ s, b s' s * y s.castSucc)
@@ -36,7 +38,7 @@ lemma approxIndependentSpan_snoc_of_close {r : ℕ} (y : Fin (r + 1) → P) {δ 
     · simpa using hα₀ s'
     · simpa using ha i s'
   · refine Fin.lastCases ?_ (fun i => ?_) s
-    · simpa using A.zero_mem
+    · simp
     · simpa using hb s' i
   · rw [Fin.sum_univ_castSucc]; simp [hy' s']
   · refine Fin.lastCases ?_ (fun i => ?_) s

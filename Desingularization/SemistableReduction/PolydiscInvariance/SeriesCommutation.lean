@@ -52,11 +52,11 @@ theorem seriesCommute_of_preservesChart (hCB : TranslationBallCommutes k) (hRS :
     rwa [Set.Sum.elim_range, e, Set.union_empty]
   have hxi : ∀ i, if Cr.isMonomialIndex i then MapsToUnitMultiple (Cr.R : Set K) τ (Cr.coord i) else HasCoeffsIn (Cr.R : Set K) (τ (Cr.coord i)) := by
     rintro (j | j | j)
-    · simp only [LogCoordinateSystem.isMonomialIndex, LogCoordinateSystem.coord, Sum.elim_inl, if_true]
+    · simp only [LogCoordinateSystem.isMonomialIndex, LogCoordinateSystem.coord, Sum.elim_inl, ite_true]
       exact hkept.2 j
-    · simp only [LogCoordinateSystem.isMonomialIndex, LogCoordinateSystem.coord, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, if_false]
+    · simp only [LogCoordinateSystem.isMonomialIndex, LogCoordinateSystem.coord, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, ite_false]
       exact hkept.1 _ (regularCoord_mem Cr j)
-    · simp only [LogCoordinateSystem.isMonomialIndex, LogCoordinateSystem.coord, Sum.elim_inr, Bool.false_eq_true, if_false]
+    · simp only [LogCoordinateSystem.isMonomialIndex, LogCoordinateSystem.coord, Sum.elim_inr, Bool.false_eq_true, ite_false]
       exact hkept.1 _ (residueCoord_mem Cr j)
   have hsc1 : MapsToUnitMultiple (Cr.R : Set K) τ 1 := by
     refine ⟨1, fun d => ?_, by simp, by simp⟩

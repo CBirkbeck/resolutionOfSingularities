@@ -9,9 +9,11 @@ variable {κ A : Type u} [Field κ] [CommRing A] [IsDomain A] [Algebra κ A] {γ
 
 noncomputable def invariants (γ : A →ₐ[κ] A[X]) : Subalgebra κ A := AlgHom.equalizer γ (IsScalarTower.toAlgHom κ A A[X])
 
+omit [IsDomain A] in
 theorem mem_invariants_iff {x : A} : x ∈ invariants γ ↔ γ x = C x := by
   rw [invariants, AlgHom.mem_equalizer]; rfl
 
+omit [IsDomain A] in
 theorem natDegree_lt_of_coeff_eq_zero {P : A[X]} {d : ℕ} (hd : 0 < d) (hle : P.natDegree ≤ d) (hc : P.coeff d = 0) :
     P.natDegree < d := by
   refine lt_of_le_of_ne hle fun h => ?_
@@ -20,9 +22,10 @@ theorem natDegree_lt_of_coeff_eq_zero {P : A[X]} {d : ℕ} (hd : 0 < d) (hle : P
   rw [hlead, natDegree_zero] at h
   omega
 
+omit [IsDomain A] in
 theorem mem_of_invariants_subset_of_mem (h0 : ∀ f, (γ f).coeff 0 = f)
     (hH : ∀ f l n, (γ ((γ f).coeff n)).coeff l = ((l + n).choose l : A) * (γ f).coeff (l + n))
-    {S : A} {q : ℕ} (hq : 0 < q) (hS : (γ S).Monic) (hSd : (γ S).natDegree = q)
+    {S : A} {q : ℕ} (_ : 0 < q) (hS : (γ S).Monic) (hSd : (γ S).natDegree = q)
     (hdvd : ∀ f, q ∣ (γ f).natDegree) (T : Subalgebra κ A) (hT : (invariants γ : Set A) ⊆ T) (hST : S ∈ T) :
     ∀ f, f ∈ T := by
   intro f
@@ -52,6 +55,7 @@ theorem mem_of_invariants_subset_of_mem (h0 : ∀ f, (γ f).coeff 0 = f)
     rw [e]
     exact add_mem hmem (mul_mem (hT hc) (pow_mem hST k))
 
+omit [IsDomain A] in
 theorem apply_aeval_eq_comp {S : A} (P : (invariants γ)[X]) :
     γ (aeval S P) = (P.map (invariants γ).val.toRingHom).comp (γ S) := by
   rw [aeval_def, show γ (eval₂ (algebraMap (invariants γ) A) S P) = (γ : A →+* A[X]) (eval₂ (algebraMap (invariants γ) A) S P) from rfl,

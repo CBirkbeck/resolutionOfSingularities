@@ -8,15 +8,18 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 variable {r : ℕ} {κ : Type} [Fintype κ]
 
+omit [Fintype κ] in
 theorem adjoin_range_le_adjoin_insert (x : Fin r → Ω) (u : κ → Ω) (θ : Ω) :
     Algebra.adjoin k (Set.range (Sum.elim x u)) ≤ Algebra.adjoin k (insert θ (Set.range (Sum.elim x u))) :=
   Algebra.adjoin_mono (Set.subset_insert _ _)
 
+omit [Fintype κ] in
 theorem centerSubalgebra_adjoin_insert_eq (x : Fin r → Ω) (u : κ → Ω) (θ : Ω) :
     localizationAtCenterSubalgebra w (Algebra.adjoin k (insert θ (Set.range (Sum.elim x u)))) =
       localizationAtCenterSubalgebra w (localizationAtCenterSubalgebra w (Algebra.adjoin k (Set.range (Sum.elim x u))) ⊔ Algebra.adjoin k (insert θ (∅ : Set Ω))) := by
   rw [localizationAtCenterSubalgebra_sup_left, Set.insert_eq, Set.insert_eq, Set.union_empty, Algebra.adjoin_union, sup_comm]
 
+omit [Fintype κ] in
 theorem memIdealSpan_sumElim_adjoin_insert_root_of_lt_one (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) (x : Fin r → Ω) (u : κ → Ω) (θ : Ω)
     (G : (MvPolynomial (Fin r ⊕ κ) k)[X])
     (hD1 : ∀ f ∈ Algebra.adjoin k (insert θ (Set.range (Sum.elim x u))), w f ≤ 1) (hGm : G.Monic)

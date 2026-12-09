@@ -280,7 +280,7 @@ theorem isRegularLocalRing_mvPolynomial_and_parameters (e : ℕ) : ∀ (A : Type
       rw [this]
     refine isRegularLocalRing_and_parameters_of_ringEquiv φ Q q hQ' _ ⟨hreg, ?_⟩
     convert hx using 3 with l
-    simp only [φ, AlgEquiv.coe_ringEquiv, MvPolynomial.isEmptyAlgEquiv_apply]
+    simp only [φ, AlgEquiv.coe_toRingEquiv, MvPolynomial.isEmptyAlgEquiv_apply]
     exact MvPolynomial.coeff_zero_C _
   | succ e ih =>
     intro A _ q _ Q _ s x hQ hreg hx

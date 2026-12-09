@@ -19,9 +19,11 @@ noncomputable def toFractionRingAway [IsDomain (Localization.Away (Ideal.Quotien
 
 variable [IsDomain (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀))]
 
+omit [Fact (Nat.Prime p)] in
 theorem toFractionRingAway_apply (x : S₁) : toFractionRingAway G₀ g₀ x = algebraMap _ _ (algebraMap _
     (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀)) (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) x)) := rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem toFractionRingAway_eq_zero_iff (x : S₁) : toFractionRingAway G₀ g₀ x = 0 ↔ ∃ m : ℕ, g₀ ^ m * x ∈ Ideal.span {G₀.FFn} := by
   rw [toFractionRingAway_apply, IsFractionRing.to_map_eq_zero_iff,
     IsLocalization.map_eq_zero_iff (Submonoid.powers (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀))]
@@ -34,6 +36,7 @@ theorem toFractionRingAway_eq_zero_iff (x : S₁) : toFractionRingAway G₀ g₀
     have := Ideal.Quotient.eq_zero_iff_mem.mpr hm
     rwa [map_mul, map_pow] at this
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSectionModMonomial_eq_zero_of_toFractionRingAway_eq_zero (hg : ZeroSection.zeroSectionModMonomial G₀ g₀ = 1) (x : S₁) (hx : toFractionRingAway G₀ g₀ x = 0) : ZeroSection.zeroSectionModMonomial G₀ x = 0 := by
   obtain ⟨m, hm⟩ := (toFractionRingAway_eq_zero_iff G₀ g₀ x).mp hx
   obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.mp hm
@@ -52,24 +55,29 @@ def HasPowDenominator (g : S₁) (X : FractionRing (Localization.Away (Ideal.Quo
 
 variable {G₀ g₀}
 
+omit [Fact (Nat.Prime p)] in
 theorem HasPowDenominator.mul_right {g : S₁} {X} (h : HasPowDenominator G₀ g₀ g X) (f : S₁) : HasPowDenominator G₀ g₀ (g * f) X := by
   obtain ⟨z, n, h⟩ := h
   exact ⟨z * f ^ n, n, by rw [map_mul, mul_pow, ← mul_assoc, h, map_mul, map_pow]⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem HasPowDenominator.add {g : S₁} {X Y} (hX : HasPowDenominator G₀ g₀ g X) (hY : HasPowDenominator G₀ g₀ g Y) : HasPowDenominator G₀ g₀ g (X + Y) := by
   obtain ⟨z, n, hz⟩ := hX
   obtain ⟨z', n', hz'⟩ := hY
   refine ⟨z * g ^ n' + z' * g ^ n, n + n', ?_⟩
   simp only [map_add, map_mul, map_pow, pow_add, ← hz, ← hz']; ring
 
+omit [Fact (Nat.Prime p)] in
 theorem HasPowDenominator.mul {g : S₁} {X Y} (hX : HasPowDenominator G₀ g₀ g X) (hY : HasPowDenominator G₀ g₀ g Y) : HasPowDenominator G₀ g₀ g (X * Y) := by
   obtain ⟨z, n, hz⟩ := hX
   obtain ⟨z', n', hz'⟩ := hY
   refine ⟨z * z', n + n', ?_⟩
   simp only [map_mul, pow_add, ← hz, ← hz']; ring
 
+omit [Fact (Nat.Prime p)] in
 theorem HasPowDenominator.toFractionRingAway (g z : S₁) : HasPowDenominator G₀ g₀ g (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.AwayPullback.toFractionRingAway G₀ g₀ z) := ⟨z, 0, by simp⟩
 
+omit [Fact p.Prime] in
 theorem exists_mul_toFractionRingAway_eq_of_mul_eq (hg : ZeroSection.zeroSectionModMonomial G₀ g₀ = 1) (X : FractionRing
     (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀)))
     (x y : Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀)) (h : X * algebraMap _ _ y = algebraMap _ _ x) :
@@ -106,10 +114,12 @@ noncomputable def awayLiftToFractionRing : Localization.Away (Ideal.Quotient.mk 
       (algebraMap (S₁ ⧸ Ideal.span {G₀.FFn}) (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀))))
     (by exact Ne.isUnit hgι)
 
+omit [Fact (Nat.Prime p)] in
 theorem awayLiftToFractionRing_algebraMap_mk (z : S₁) : awayLiftToFractionRing G₀ g₀ g hgι (algebraMap _ _ (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) z)) =
     toFractionRingAway G₀ g₀ z :=
   IsLocalization.Away.lift_eq _ _ _
 
+omit [Fact (Nat.Prime p)] in
 theorem awayLiftToFractionRing_injective (hdiv : ∃ f, g = g₀ * f) : Function.Injective (awayLiftToFractionRing G₀ g₀ g hgι) := by
   rw [injective_iff_map_eq_zero]
   intro a ha
@@ -130,6 +140,7 @@ theorem awayLiftToFractionRing_injective (hdiv : ∃ f, g = g₀ * f) : Function
     (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g)) (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g)).pow m
   exact hu.mul_left_eq_zero.mp han
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_awayLiftToFractionRing_eq {X : FractionRing (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀))} {z : S₁}
     {m : ℕ} (h : X * toFractionRingAway G₀ g₀ g ^ m = toFractionRingAway G₀ g₀ z) :
     ∃ a, awayLiftToFractionRing G₀ g₀ g hgι a = X ∧ a * algebraMap _ _ (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g) ^ m =
@@ -153,6 +164,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {n nB l : ℕ} {S SB : Type u} [CommRing S] [CommRing SB] {C : StrictLogChart p n S}
   {CB : StrictLogChart p nB SB} {B : BaseLogLift p CB l C} {N : ℕ} {S₁ : Type u} [CommRing S₁] (G : NaturalPolydiscAlgebra p B N S₁)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_naturalEquation_eq_sub_monomial_mul : ∃ g', G.FFn = (p : S₁) - G.ι₁ C.monomial * g' := by
   have : Ideal.span (Set.range fun i => G.ι₁ (∏ k, C.coord k ^ C.α k) * G.ι₁ (baseMonomialPow p B N) * G.bv i) ≤ Ideal.span {G.ι₁ C.monomial} :=
     Ideal.span_le.2 (by
@@ -163,6 +175,7 @@ theorem exists_naturalEquation_eq_sub_monomial_mul : ∃ g', G.FFn = (p : S₁) 
   rw [StrictLogChart.definingEquation, map_sub, map_mul, map_natCast] at hc
   linear_combination -hc
 
+omit [Fact (Nat.Prime p)] in
 theorem adicIdeal_eq_span_monomial : adicIdeal p G = Ideal.span {Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ C.monomial)} := by
   obtain ⟨g', hg⟩ := exists_naturalEquation_eq_sub_monomial_mul G
   have h0 : Ideal.Quotient.mk (Ideal.span {G.FFn}) G.FFn = 0 :=
@@ -231,6 +244,7 @@ theorem isDomain_quotient_naturalEquation (hN : 1 ≤ N) (hd : ∀ i ∈ C.xs, I
     · obtain ⟨j, hj, rfl⟩ := Finset.mem_map.1 hi
       exact Or.inr ⟨j, hj, by rw [show C₁.coord (Fin.castAddEmb nB j) = G.ι₁ (C.coord j) from ht j, ZeroSection.zeroSection_chartMap]⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem mem_span_of_zeroSectionModMonomial_eq_zero {z : S₁} (hz : ZeroSection.zeroSectionModMonomial G z = 0) : z ∈ Ideal.span (insert (G.ι₁ (C.definingEquation p)) (Set.range G.bv)) := by
   set J := Ideal.span (insert (G.ι₁ (C.definingEquation p)) (Set.range G.bv))
   have := G.noeth

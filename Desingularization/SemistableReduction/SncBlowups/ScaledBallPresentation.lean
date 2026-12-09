@@ -36,7 +36,7 @@ theorem apply_coord_eq_add_C_mul_X_of_translatesCoords (i : K →ₐ[k] K') (w :
   classical
   ext d
   rw [hS.2.1, hT l]
-  simp only [Bool.false_eq_true, if_false, map_one, one_mul, map_add, coeff_C, coeff_X, coeff_C_mul]
+  simp only [Bool.false_eq_true, ite_false, map_one, one_mul, map_add, coeff_C, coeff_X, coeff_C_mul]
   by_cases h0 : d = 0
   · subst h0
     have : (0 : Fin N →₀ ℕ) ≠ Finsupp.single l 1 := fun h => by

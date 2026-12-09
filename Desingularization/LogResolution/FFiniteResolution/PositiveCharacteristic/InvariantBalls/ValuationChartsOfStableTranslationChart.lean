@@ -18,7 +18,7 @@ theorem valuationChartsOverFFinite_of_stableTranslationChart (hHahnFieldLargeCom
     Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.ValuationChartsOverFFiniteOfThickUniformization.{u} p :=
   fun hE k _ _ _ n =>
     charP_of_familyExtendsToGaussExtension k p hHahnFieldLargeComplete (@familyExtendsToGaussExtension k _ _) (localMonomializationOverGroundOfCharP_of_fFiniteCharPos k) (@ImageDirections.imageOfDirectionIsDirectionWithAffineCenter k _ _)
-      (@ImageDirections.directionExtendsAlongGaussExtension k _ _) (@chartOverGroundLifts k _ _) (@stableChartKeepsFamilyOfThick k _ _)
+      (@ImageDirections.directionExtendsAlongGaussExtension k _) (@chartOverGroundLifts k _ _) (@stableChartKeepsFamilyOfThick k _ _)
       (@representationExtends k _ _) (@torusOfVariableIsFamily k _ _) hExistsStableTranslationChart (Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.charP_ground_of_thick_fFinite p hE) n
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer

@@ -41,9 +41,9 @@ theorem isUnitIn_localizationAt {A : Subalgebra Λ K} {p : Ideal A} {b : A} (hb 
 
 theorem mem_localizationAt_of_isIntegral {A : Subalgebra Λ K} {p : Ideal A} (hp : p.IsPrime) (hA : ∀ x : K, IsIntegral A x → x ∈ A)
     (x : K) (hx : IsIntegral (localizationAt A p) x) : x ∈ localizationAt A p := by
-  letI : Algebra A (localizationAt A p) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt A p)).toRingHom.toAlgebra
-  haveI : IsScalarTower A (localizationAt A p) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : IsLocalization p.primeCompl (localizationAt A p) := by
+  let : Algebra A (localizationAt A p) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt A p)).toRingHom.toAlgebra
+  have : IsScalarTower A (localizationAt A p) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsLocalization p.primeCompl (localizationAt A p) := by
     refine ⟨⟨fun y => ?_, fun z => ?_, fun {a b} h => ⟨1, ?_⟩⟩⟩
     · have u := isUnitIn_localizationAt y.2
       exact IsUnit.of_mul_eq_one ⟨_, u.2.2⟩ (Subtype.ext (mul_inv_cancel₀ u.2.1))
@@ -70,17 +70,17 @@ theorem le_normalization (A : Subalgebra Λ K) : A ≤ Desingularization.LogReso
 
 theorem mem_normalization_of_isIntegral (A : Subalgebra Λ K) (x : K) (hx : IsIntegral (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) x) :
     x ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A := by
-  letI : Algebra A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) := (Subalgebra.inclusion (le_normalization A)).toRingHom.toAlgebra
-  haveI : IsScalarTower A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : Algebra.IsIntegral A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) := ⟨fun y => by
+  let : Algebra A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) := (Subalgebra.inclusion (le_normalization A)).toRingHom.toAlgebra
+  have : IsScalarTower A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : Algebra.IsIntegral A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) := ⟨fun y => by
     have hy : IsIntegral A (y : K) := mem_normalization_iff.1 y.2
     exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) K)
       (fun a b h => Subtype.ext h)).1 hy⟩
   exact mem_normalization_iff.2 (isIntegral_trans x hx)
 
 theorem isIntegral_mono {A B : Subalgebra Λ K} (h : A ≤ B) {x : K} (hx : IsIntegral A x) : IsIntegral B x := by
-  letI : Algebra A B := (Subalgebra.inclusion h).toRingHom.toAlgebra
-  haveI : IsScalarTower A B K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let : Algebra A B := (Subalgebra.inclusion h).toRingHom.toAlgebra
+  have : IsScalarTower A B K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   exact hx.tower_top
 
 theorem le_of_mem_spec {A R : Subalgebra Λ K} (h : R ∈ spec A) : A ≤ R := by

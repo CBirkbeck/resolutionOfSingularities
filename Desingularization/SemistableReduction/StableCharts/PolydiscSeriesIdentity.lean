@@ -12,10 +12,11 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 namespace MonomialActionSeries
 
+omit [CompleteSpace Ω] in
 theorem norm_fourthNormalizer_mul_normalizedParameter_le_one (Y : PushedEmbedding X) (i : Fin X.e) : ‖((X.ν₄ : K) : Ω) * normalizedParameter Y i‖ ≤ 1 := by
   have h1 := X.ν_le.2.2
   have h2 : ‖((X.ν₄ : K) : Ω) * normalizedParameter Y i‖₊ ≤ 1 := by
-    rw [nnnorm_mul]
+    rw [nnNorm_mul]
     calc ‖((X.ν₄ : K) : Ω)‖₊ * ‖normalizedParameter Y i‖₊ ≤ ‖((X.ν₄ : K) : Ω)‖₊ * X.ρ :=
           mul_le_mul_of_nonneg_left (nnnorm_normalizedParameter_le_radius Y i) zero_le
       _ = X.ρ * ‖((X.ν₄ : K) : Ω)‖₊ := mul_comm _ _
@@ -36,7 +37,7 @@ theorem mul_pow_degree_eq_of_hasSum_eq_on_polydisc (hB : LargeField k Ω) (hG : 
     simpa using PushedEmbedding.isGaussTupleOver_of_isGaussTuple hs₀
   have hn : ∀ i, ‖s₀ i‖ ≤ 1 := fun i => by simp [(EquivariantActions.ShiftAction.norm_eq_and_norm_coeff_le_of_isGaussTuple hs₀).1 i]
   have hnu : ∀ (ν : Ω), ‖ν‖ ≤ 1 → ∀ i, ‖ν * s₀ i‖ ≤ 1 := fun ν hν i => by
-    rw [norm_mul]; exact mul_le_one₀ hν (norm_nonneg _) (hn i)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hν).trans (hn i)
   let γ : (Fin X.e →₀ ℕ) → Ω := fun d => c₂ d * ν₂ ^ d.degree - c₄ d * ν₄ ^ d.degree
   have hpow : ∀ (ν : Ω), ‖ν‖ ≤ 1 → ∀ (c : Ω) (m : ℕ), ‖c * ν ^ m‖ ≤ ‖c‖ := fun ν hν c m => by
     rw [norm_mul, norm_pow]

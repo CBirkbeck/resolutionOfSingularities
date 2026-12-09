@@ -118,8 +118,8 @@ theorem hasUniformBoundedCoordinatesOfDisjoint_of_existsBoundedMonomialCoordinat
   have hyA : ∀ i, IsUnitMultipleOf (quotientStalkImage _ Q (y i)) (eφ.symm (yT i)) ∧ IsUnitMultipleOf (φ (quotientStalkImage _ Q (y i))) (yT i) := by
     intro i
     by_cases hi : i ∈ Set.range σ
-    · simp only [y, if_pos hi]; exact hL _
-    · simp only [y, if_neg hi]
+    · simp only [y, ite_eq_left hi]; exact hL _
+    · simp only [y, ite_eq_right hi]
       rw [hy1 i hi]
       unfold quotientStalkImage
       rw [map_one, map_one, map_one, map_one]
@@ -131,7 +131,7 @@ theorem hasUniformBoundedCoordinatesOfDisjoint_of_existsBoundedMonomialCoordinat
     exact isUnitMultipleOf_prod_pow _ _ (fun l => (hL (xT l)).2) δ
   refine ⟨r, s, fun l => L (xT l), y, σ, γ, α, b, fun i hi => by
     show (if i ∈ Set.range σ then L (yT i) else 1) = 1
-    rw [if_neg hi], hα1, hγ1, hαN, hbN,
+    rw [ite_eq_right hi], hα1, hγ1, hαN, hbN,
     ?_, ?_, ?_, ?_, ?_⟩
   · have := hreg
     exact IsRegularLocalRing.of_ringEquiv eφ.symm

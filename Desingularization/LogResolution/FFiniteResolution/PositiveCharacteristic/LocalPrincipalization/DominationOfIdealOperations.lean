@@ -12,11 +12,13 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 namespace IdealNormOfPowers
 variable {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isAdmissibleIdeal_mulIdeal_addIdeal_pow (L : CommutativeAlgebraHypotheses k) {I J : IdealSheaf k K} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J) :
     F.IsAdmissibleIdeal F.X (mulIdeal I J) ∧ F.IsAdmissibleIdeal F.X (addIdeal I J) ∧ ∀ n, F.IsAdmissibleIdeal F.X (powIdeal I n) := by
   obtain ⟨a, b, c, -, -⟩ := L.model.qops (L.model.self F).1 (isOpenIn_of_subset F.inv subset_rfl) hI hJ
   exact ⟨a, b, c⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_mulIdeal_addIdeal_pow (L : CommutativeAlgebraHypotheses k) {I J : IdealSheaf k K} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J) {w} (hw : w ∈ F.tube F.X) :
     idealNorm F.X (mulIdeal I J) w = idealNorm F.X I w * idealNorm F.X J w ∧
     idealNorm F.X (addIdeal I J) w = max (idealNorm F.X I w) (idealNorm F.X J w) ∧
@@ -24,6 +26,7 @@ theorem idealNorm_mulIdeal_addIdeal_pow (L : CommutativeAlgebraHypotheses k) {I 
   obtain ⟨a, b, c, -, d, -⟩ := L.valuation_point.norm_ops F.var hI.1 hJ.1 hw.2.2
   exact ⟨a, b, c, d⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_top (L : CommutativeAlgebraHypotheses k) {w} (hw : w ∈ F.tube F.X) : idealNorm F.X (fun R => (R : Set K)) w = 1 := by
   obtain ⟨R, hR, c⟩ := hw.2.2
   have hq : F.IsAdmissibleIdeal F.X (fun R => (R : Set K)) := isAdmissibleIdeal_top
@@ -41,6 +44,7 @@ theorem mul_eq_mul_iff_eq_and_eq_of_le {x y x' y' : ℝ} (hx : 0 < x) (hy : 0 < 
     linarith
   · rintro ⟨rfl, rfl⟩; rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_gaussPoint_idealNorm_eq_iff (D : LogOrderNumericalProperties k) (Bp : ExistsGaussPointOfBall k) (hπ : BoundaryIdealPrincipal F) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s)
     {w} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenter F s w) : ∃ η ∈ F.tube F.X, ∀ J, F.IsAdmissibleIdeal F.X J →
     (ModelControlsIdealAt F s J w ↔ idealNorm F.X J η = idealNorm F.X J w) ∧ idealNorm F.X J w ≤ idealNorm F.X J η ∧ 0 < idealNorm F.X J w := by
@@ -55,15 +59,18 @@ theorem exists_gaussPoint_idealNorm_eq_iff (D : LogOrderNumericalProperties k) (
   · rw [e]; exact (hiff.1 h).2
   · rw [← e, h]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAtCenter_self (L : CommutativeAlgebraHypotheses k) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w} (hg : IsLogRegularAtCenter F s w) : IsPrincipalAtCenter F s s w :=
   let ⟨R, hc, _⟩ := hg; ⟨R, hc, MonomialProductLists.isPrincipalAt_of_mem_normalizedBlowup L.localResolutionHypotheses hs hc.1⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAtCenter_boundaryIdeal (L : CommutativeAlgebraHypotheses k) (hπ : BoundaryIdealPrincipal F) {s : IdealSheaf k K} {w} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenter F s w) :
     IsPrincipalAtCenter F s F.π w := by
   obtain ⟨R, hc, _⟩ := hg
   obtain ⟨R₀, C⟩ := exists_hasUniqueCenter L.localResolutionHypotheses hw
   exact ⟨R, hc, MonomialProductLists.isPrincipalAt_of_isPrincipalSubmodule C hc.2 (C.le_of_isCenterInBlowup (I := s) hc) (C.isPrincipalSubmodule_boundaryIdeal hπ (C.le_of_isCenterInBlowup (I := s) hc))⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem one_eq_pow_zero (A : LocalizedFrame k) : A.oneIdeal = powIdeal A.F.π 0 := by
   funext R; ext x
   show x ∈ (R : Set A.K) ↔ x ∈ ((Submodule.span R (A.F.π R) ^ 0 : Submodule R A.K) : Set A.K)
@@ -72,6 +79,7 @@ theorem one_eq_pow_zero (A : LocalizedFrame k) : A.oneIdeal = powIdeal A.F.π 0 
   rw [Submodule.mem_one]
   exact ⟨fun h => ⟨⟨x, h⟩, rfl⟩, fun ⟨y, e⟩ => by rw [← e]; exact y.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem restriction_unique {K' : Type u} [Field K'] [Algebra k K'] {i : K →ₐ[k] K'} {u : SeminormPoint k K'} {w w' : SeminormPoint k K}
     (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' := by
   rcases w with ⟨R, v, _, _, _, _, _, _, _⟩
@@ -83,7 +91,8 @@ theorem restriction_unique {K' : Type u} [Field K'] [Algebra k K'] {i : K →ₐ
   subst ev eR; rfl
 end IdealNormOfPowers
 
-theorem isDominatedAt_mulIdeal_addIdeal_powIdeal (L : CommutativeAlgebraHypotheses k) (D : LogOrderNumericalProperties k) (Cn : CenterAndPrincipalityProperties k) (Bp : ExistsGaussPointOfBall k) (h1 : CubeProperties k) (h2 : CubePreservesLogRegular k) :
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
+theorem isDominatedAt_mulIdeal_addIdeal_powIdeal (L : CommutativeAlgebraHypotheses k) (D : LogOrderNumericalProperties k) (Cn : CenterAndPrincipalityProperties k) (Bp : ExistsGaussPointOfBall k) (_ : CubeProperties k) (_ : CubePreservesLogRegular k) :
     ∀ (A : LocalizedFrame k) s a b, A.F.IsAdmissibleIdeal A.space s → A.F.IsAdmissibleIdeal A.space a → A.F.IsAdmissibleIdeal A.space b → ∀ w ∈ A.F.tube A.space,
     (A.IsDominatedAt s (mulIdeal a b) w ↔ A.IsDominatedAt s a w ∧ A.IsDominatedAt s b w) ∧ (A.IsDominatedAt s a w → A.IsDominatedAt s b w → A.IsDominatedAt s (addIdeal a b) w) ∧
     (∀ n, 0 < n → (A.IsDominatedAt s (powIdeal a n) w ↔ A.IsDominatedAt s a w)) ∧ (A.IsDominatedAt s A.oneIdeal w ↔ IsLogRegularAtCenter A.F s w) ∧ (A.IsDominatedAt s a w → IsLogRegularAtCenter A.F s w) ∧
@@ -116,7 +125,8 @@ theorem isDominatedAt_mulIdeal_addIdeal_powIdeal (L : CommutativeAlgebraHypothes
       fun h => absurd (sg _ ha h) hg, fun n _ => ⟨fun h => absurd (sg _ (q.2.2 n) h) hg, fun h => absurd (sg _ ha h) hg⟩,
       ⟨fun h => absurd (sg _ q1 h) hg, fun h => absurd h hg⟩, sg a ha, last⟩
 
-theorem exists_isDominatedAt_iff_idealNorm_eq (L : CommutativeAlgebraHypotheses k) (D : LogOrderNumericalProperties k) (Cn : CenterAndPrincipalityProperties k) (Bp : ExistsGaussPointOfBall k) (h1 : CubeProperties k) (h2 : CubePreservesLogRegular k) :
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
+theorem exists_isDominatedAt_iff_idealNorm_eq (L : CommutativeAlgebraHypotheses k) (D : LogOrderNumericalProperties k) (Cn : CenterAndPrincipalityProperties k) (Bp : ExistsGaussPointOfBall k) (_ : CubeProperties k) (_ : CubePreservesLogRegular k) :
     ∀ (A : LocalizedFrame k) s, A.F.IsAdmissibleIdeal A.space s → ∀ w ∈ A.F.normalizedTube, IsLogRegularAtCenter A.F s w → ∃ η ∈ A.F.normalizedTube, ∀ J, A.F.IsAdmissibleIdeal A.space J →
     (A.IsDominatedAt s J w ↔ A.idealNorm J η = A.idealNorm J w) := by
   intro A s hs w hw hg
@@ -126,7 +136,8 @@ theorem exists_isDominatedAt_iff_idealNorm_eq (L : CommutativeAlgebraHypotheses 
   refine ⟨η, ⟨hη, ?_⟩, fun J hJ => (hk J hJ).1⟩
   rw [(hk _ hπq).1.1 hsee]; exact hw.2
 
-theorem isStable_oneIdeal_boundaryIdeal_mulIdeal_addIdeal (L : CommutativeAlgebraHypotheses k) (D : LogOrderNumericalProperties k) (Cn : CenterAndPrincipalityProperties k) (Bp : ExistsGaussPointOfBall k) (h1 : CubeProperties k) (h2 : CubePreservesLogRegular k) :
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
+theorem isStable_oneIdeal_boundaryIdeal_mulIdeal_addIdeal (L : CommutativeAlgebraHypotheses k) (_ : LogOrderNumericalProperties k) (_ : CenterAndPrincipalityProperties k) (_ : ExistsGaussPointOfBall k) (_ : CubeProperties k) (_ : CubePreservesLogRegular k) :
     ∀ (A : LocalizedFrame k), A.IsStable A.oneIdeal ∧ A.IsStable A.F.π ∧ ∀ a b, A.IsStable a → A.IsStable b → A.IsStable (mulIdeal a b) ∧ A.IsStable (addIdeal a b) ∧
     ∀ n, A.IsStable (powIdeal a n) := by
   intro A
@@ -134,7 +145,8 @@ theorem isStable_oneIdeal_boundaryIdeal_mulIdeal_addIdeal (L : CommutativeAlgebr
   refine ⟨?_, so.1, fun a b ha hb => ⟨(so.2 a b ha hb).2.1, (so.2 a b ha hb).1, (so.2 a b ha hb).2.2⟩⟩
   rw [IdealNormOfPowers.one_eq_pow_zero]; exact (so.2 _ _ so.1 so.1).2.2 0
 
-theorem isDominatedAt_pullbackIdeal_iff_of_isCube (L : CommutativeAlgebraHypotheses k) (D : LogOrderNumericalProperties k) (Cn : CenterAndPrincipalityProperties k) (Bp : ExistsGaussPointOfBall k) (h1 : CubeProperties k) (h2 : CubePreservesLogRegular k)
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
+theorem isDominatedAt_pullbackIdeal_iff_of_isCube (_ : CommutativeAlgebraHypotheses k) (D : LogOrderNumericalProperties k) (_ : CenterAndPrincipalityProperties k) (_ : ExistsGaussPointOfBall k) (h1 : CubeProperties k) (h2 : CubePreservesLogRegular k)
     (hq : ∀ (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι] (v : ι → B.K) (N : ι → ℕ), IsCube A B i v N →
       ∀ J, A.F.IsAdmissibleIdeal A.space J → B.F.IsAdmissibleIdeal B.space (pullbackIdeal i A.space J)) :
     ∀ (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι] (v : ι → B.K) (N : ι → ℕ), IsCube A B i v N →

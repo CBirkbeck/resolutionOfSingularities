@@ -40,9 +40,11 @@ noncomputable def wordProduct (h : (Fin N → κ) → κ → G) {m : ℕ} (β : 
 
 variable {h : (Fin N → κ) → κ → G}
 
+omit [Field κ] in
 @[simp] lemma wordProduct_of_fin_zero (β : Fin 0 → Fin N → κ) (z : Fin 0 → κ) : wordProduct h β z = 1 := by
   simp [wordProduct, valueWord]
 
+omit [Field κ] in
 lemma wordProduct_succ {m : ℕ} (β : Fin (m + 1) → Fin N → κ) (z : Fin (m + 1) → κ) :
     wordProduct h β z = h (β 0) (z 0) * wordProduct h (Fin.tail β) (Fin.tail z) := by
   simp [wordProduct, valueWord, List.ofFn_succ, Fin.tail]
@@ -52,6 +54,7 @@ variable {L : Type u} {κ : Type v} [Field L] [Field κ] [Algebra L κ] [IsAlgCl
 variable {G : Type w} [Group G] [MulDistribMulAction (κ ≃ₐ[L] κ) G] {N : ℕ}
 variable {h : (Fin N → κ) → κ → G}
 
+omit [IsAlgClosed κ] in
 lemma wordProduct_zero {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, IsAdditiveToMul (h (β j))) :
     wordProduct h β 0 = 1 := by
   induction m with
@@ -60,6 +63,7 @@ lemma wordProduct_zero {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, IsAd
     rw [wordProduct_succ, Pi.zero_apply, (hA 0).map_zero, one_mul]
     exact ih (β := Fin.tail β) fun j => hA j.succ
 
+omit [IsAlgClosed κ] [Field κ] in
 lemma commute_wordProduct {m : ℕ} {β : Fin m → Fin N → κ} {z : Fin m → κ} {x : G}
     (hc : ∀ j, Commute x (h (β j) (z j))) : Commute x (wordProduct h β z) := by
   induction m with
@@ -68,6 +72,7 @@ lemma commute_wordProduct {m : ℕ} {β : Fin m → Fin N → κ} {z : Fin m →
     rw [wordProduct_succ]
     exact (hc 0).mul_right (ih (β := Fin.tail β) (z := Fin.tail z) fun j => hc j.succ)
 
+omit [IsAlgClosed κ] in
 lemma isAdditiveToMul_wordProduct_of_commute {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, IsAdditiveToMul (h (β j)))
     (hC : ∀ i j s t, Commute (h (β i) s) (h (β j) t)) : IsAdditiveToMul (wordProduct h β) := by
   induction m with
@@ -82,6 +87,7 @@ lemma isAdditiveToMul_wordProduct_of_commute {m : ℕ} {β : Fin m → Fin N →
     simp only [mul_assoc]
     rw [← mul_assoc (h _ (t 0)), hc.eq, mul_assoc]
 
+omit [IsAlgClosed κ] in
 lemma wordProduct_single {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, IsAdditiveToMul (h (β j))) (j : Fin m)
     (s : κ) : wordProduct h β (Pi.single j s) = h (β j) s := by
   induction m with
@@ -91,16 +97,17 @@ lemma wordProduct_single {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, Is
     cases j using Fin.cases with
     | zero =>
       have e1 : Fin.tail (Pi.single (0 : Fin (m + 1)) s : Fin (m + 1) → κ) = 0 := by
-        funext k; simp [Fin.tail, Pi.single_apply, Fin.succ_ne_zero]
+        funext k; simp [Fin.tail, Fin.succ_ne_zero]
       rw [e1, wordProduct_zero (β := Fin.tail β) (fun j => hA j.succ), mul_one, Pi.single_eq_same]
     | succ j =>
       have e1 : Fin.tail (Pi.single j.succ s : Fin (m + 1) → κ) = Pi.single j s := by
         funext k; simp [Fin.tail, Pi.single_apply]
       have e2 : (Pi.single j.succ s : Fin (m + 1) → κ) 0 = 0 := by
-        simp [Pi.single_apply, (Fin.succ_ne_zero j).symm]
+        simp [(Fin.succ_ne_zero j).symm]
       rw [e1, e2, (hA 0).map_zero, one_mul, ih (β := Fin.tail β) (fun j => hA j.succ)]
       rfl
 
+omit [IsAlgClosed κ] in
 lemma smul_wordProduct (σ : κ ≃ₐ[L] κ) {m : ℕ} {β : Fin m → Fin N → κ}
     (hσ : ∀ j s, σ • h (β j) s = h (fun i => σ (β j i)) (σ s)) (z : Fin m → κ) :
     σ • wordProduct h β z = wordProduct h (fun j i => σ (β j i)) (fun j => σ (z j)) := by
@@ -110,6 +117,7 @@ lemma smul_wordProduct (σ : κ ≃ₐ[L] κ) {m : ℕ} {β : Fin m → Fin N �
     rw [wordProduct_succ, wordProduct_succ, smul_mul', hσ, ih (β := Fin.tail β) (fun j => hσ j.succ)]
     rfl
 
+omit [IsAlgClosed κ] in
 lemma wordProduct_update {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, IsAdditiveToMul (h (β j)))
     (hC : ∀ i j s t, Commute (h (β i) s) (h (β j) t)) (l : Fin m) (a : Fin N → κ)
     (ha : IsAdditiveToMul (h a)) (hC' : ∀ i j s t, Commute (h (Function.update β l a i) s)
@@ -137,7 +145,6 @@ lemma wordProduct_update {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, Is
   · intro s t; beta_reduce; rw [hup, isAdditiveToMul_wordProduct_of_commute hA' hC']
   · intro s t; beta_reduce; rw [hup, isAdditiveToMul_wordProduct_of_commute hA hC]
   · intro j s
-    beta_reduce
     by_cases hj : j = l
     · subst hj
       have : Function.update (Pi.single j s : Fin m → κ) j 0 = 0 := by
@@ -147,7 +154,7 @@ lemma wordProduct_update {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, Is
       rw [this, wordProduct_zero hA', wordProduct_zero hA]
     · have : Function.update (Pi.single j s : Fin m → κ) l 0 = Pi.single j s := by
         funext i; by_cases hi : i = l
-        · subst hi; simp [Pi.single_apply, Ne.symm hj]
+        · subst hi; simp [Ne.symm hj]
         · simp [hi]
       rw [this, wordProduct_single hA', wordProduct_single hA, Function.update_of_ne hj]
 

@@ -16,11 +16,13 @@ variable {V : PerfectCompleteValuation p O} (P : UntiltPoint V Λ K tt) (A : Sub
 
 noncomputable def untiltHomRestrict : A →+* UntiltField V P.ξ := P.η.comp (Subalgebra.inclusion hA).toRingHom
 
+omit [IsDomain (UntiltRing V P.ξ)] in
 theorem untiltHomRestrict_apply (a : A) : untiltHomRestrict P A hA a = P.η ⟨a, hA a.2⟩ := rfl
 
 noncomputable def evalCoordsHom (t : Fin n → UntiltField V P.ξ) : adjoinCoords A z →+* UntiltField V P.ξ :=
   (MvPolynomial.eval₂Hom (untiltHomRestrict P A hA) t).comp (mvPolynomialEquivAdjoin A z hz).symm.toRingHom
 
+omit [IsDomain (UntiltRing V P.ξ)] in
 theorem evalCoordsHom_algebraMap (t : Fin n → UntiltField V P.ξ) (r : Λ) :
     evalCoordsHom P A hA z hz t (algebraMap Λ (adjoinCoords A z) r) = P.η (algebraMap Λ P.R r) := by
   have e : (mvPolynomialEquivAdjoin A z hz).symm (algebraMap Λ (adjoinCoords A z) r) = MvPolynomial.C (algebraMap Λ A r) := by
@@ -31,6 +33,7 @@ theorem evalCoordsHom_algebraMap (t : Fin n → UntiltField V P.ξ) (r : Λ) :
   rw [e, MvPolynomial.eval₂Hom_C, untiltHomRestrict_apply]
   rfl
 
+omit [IsDomain (UntiltRing V P.ξ)] in
 theorem evalCoordsHom_mvPolynomialEvalCoords (t : Fin n → UntiltField V P.ξ) (m : MvPolynomial (Fin n) A) :
     evalCoordsHom P A hA z hz t ⟨mvPolynomialEvalCoords A z m, mvPolynomialEvalCoords_mem_adjoinCoords A z m⟩ = MvPolynomial.eval₂ (untiltHomRestrict P A hA) t m := by
   show MvPolynomial.eval₂Hom (untiltHomRestrict P A hA) t ((mvPolynomialEquivAdjoin A z hz).symm ⟨mvPolynomialEvalCoords A z m, mvPolynomialEvalCoords_mem_adjoinCoords A z m⟩) = _

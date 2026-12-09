@@ -59,7 +59,7 @@ theorem exists_countable_set_near_points_polydisc [Fact p.Prime] [CharP k p] [Ch
     rw [← hBj (t (Fin.castLE hj l)) (IntermediateField.subset_adjoin _ _ ⟨Fin.castLE hj l, l.2, rfl⟩)]
     exact e.symm
   have hgood : Good b := ⟨Q, ⟨hnear, hBj⟩, a, ha, hQa, fun l => rfl⟩
-  have hRep : Rep b = hgood.choose := dif_pos hgood
+  have hRep : Rep b = hgood.choose := dite_eq_left hgood
   obtain ⟨⟨hnear', -⟩, a', ha', hQa'', hb'⟩ := hgood.choose_spec
   set Q' := hgood.choose
   obtain ⟨hx'I, hQx'⟩ := inD_modelCoords_and_eq_evalAt hroot Y E' Q' a' ha' hQa''

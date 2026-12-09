@@ -10,11 +10,13 @@ variable {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {n : ℕ} {FF
   {nA : ℕ} {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {e : ℕ} {Θ Θi : HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω e}
   {p : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem sum_coordinateForm_mul {M : ℕ} (f : Fin e → Fin M) (z : Fin M → Ω) :
     (fun i => ∑ m, ((coordinateForm e M f i m : ℤ) : Ω) * z m) = fun i => z (f i) := by
   funext i
   simp [coordinateForm]
 
+omit [IsUltrametricDist Ω] in
 theorem sum_coordinateForm_add_mul {M : ℕ} (f g : Fin e → Fin M) (z : Fin M → Ω) :
     (fun i => ∑ m, (((coordinateForm e M f + coordinateForm e M g) i m : ℤ) : Ω) * z m) = fun i => z (f i) + z (g i) := by
   funext i
@@ -28,9 +30,9 @@ theorem letters_thetaLetterIndex (b : Bool) : letters Lt (thetaLetterIndex n nA 
 
 theorem letters_familyLetterIndex (b : Bool) (t : Fin n) : letters Lt (familyLetterIndex n nA b t) = Lt.φ' b t := by
   cases b
-  · simp only [letters, familyLetterIndex, Bool.false_eq_true, if_false]
+  · simp only [letters, familyLetterIndex, Bool.false_eq_true, ite_false]
     rw [Fin.append_left, Fin.append_right]
-  · simp only [letters, familyLetterIndex, if_true]
+  · simp only [letters, familyLetterIndex, ite_true]
     rw [Fin.append_left, Fin.append_left, Fin.append_right]
 
 theorem letters_extraLetterIndex (l : Fin nA) : letters Lt (extraLetterIndex n nA l) = Lt.A' l := by
@@ -46,9 +48,9 @@ theorem thetaLetter_act_not_act (hG : IsGaussTuple (normValuation Ω) K.val a 1)
     AlgHom.ext fun f => thetaLetter_act_inclusionAdjoin Lt b hP hs f
   rw [e1]
   cases b
-  · simp only [Bool.not_false, if_true, Bool.false_eq_true, if_false]
+  · simp only [Bool.not_false, ite_true, Bool.false_eq_true, ite_false]
     rw [(TH.inv _ s hP.isOverValuation_comp_inclusionAdjoin hs).2]; rfl
-  · simp only [Bool.not_true, if_true, Bool.false_eq_true, if_false]
+  · simp only [Bool.not_true, ite_true, Bool.false_eq_true, ite_false]
     rw [(TH.inv _ s hP.isOverValuation_comp_inclusionAdjoin hs).1]; rfl
 
 theorem familyLetter_act_not_act (hB : LargeField k Ω) (hK : Algebra.EssFiniteType k K) (b : Bool) (t : Fin n)

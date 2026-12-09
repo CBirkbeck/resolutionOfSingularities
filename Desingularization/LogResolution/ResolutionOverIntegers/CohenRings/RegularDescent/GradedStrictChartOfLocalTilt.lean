@@ -7,7 +7,6 @@ universe u
 
 namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
 namespace HomogeneousChartData
-namespace HomogeneousChartData
 
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent IsLocalRing Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.StrictNormalCrossingsMonomialGenerator Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.GradedEtalePresentation Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.HomogeneousChartData.HomogeneousPBasis
 
@@ -17,7 +16,7 @@ theorem existsHomogeneousChartData_of_homogeneousLogChartExistsAtPrime {Λ : Typ
     (hRing : HomogeneousLogChartExistsAtPrime Λ) : ExistsHomogeneousChartData Λ := by
   intro p _ κ _ _ red e m s t φ hB K _ _ _ j F W U R hW hU hInv hRU hs h1
   classical
-  haveI : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
+  have : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
   have hFp : F.p = p := F.pe
   have hb : ChartAxioms Λ := chartAxioms_of_isNoetherianRing Λ
   have hg : GradingProperties Λ := gradingProperties_of_chartAxioms (k := Λ) hb
@@ -144,7 +143,7 @@ theorem existsHomogeneousChartData_of_homogeneousLogChartExistsAtPrime {Λ : Typ
     have hπU : IsUnitIn R' Hπ := isUnitIn_left_of_mul hHR' (hA1R' HπA1) (hA1R' hgA1)
     rw [hS0gen R' hR'1, HπR R' hR'1 hπU, hm0K]
     push_cast; rfl
-  haveI := hqA
+  have := hqA
   have hxAd : ∀ i, xA i ∈ subalgebraPiece F.G A (dx i) := fun i => mem_subalgebraPiece_iff.2 (mem_subalgebraPiece_iff.1 (hx'd i))
   have hqAh : qA.IsHomogeneous (subalgebraPiece F.G A) := isHomogeneous_of_map_eq_span_homogeneous (subalgebraPiece F.G A) qA xA dx hxAd hxqA hmaxA
   have hpA' : (p : A) = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.monomial xA α * g1A := by unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.monomial; exact hpA
@@ -195,8 +194,8 @@ theorem existsHomogeneousChartData_of_homogeneousLogChartExistsAtPrime {Λ : Typ
   have hspA' : ∀ R' ∈ spec (away A (h : K)), R' ∈ spec A := fun R' hR' => (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.mem_spec_and_isUnitIn_of_mem_spec_away h.2 h0 hR').1
   have hA'U : spec (away A (h : K)) ⊆ U := fun R' hR' => hAU (hspA' R' hR')
   have hRA' : localizationAt A1 q ∈ spec (away A (h : K)) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.mem_spec_away_of_isUnitIn h.2 h0 hRA hhR
-  letI : Algebra A (away A (h : K)) := (Subalgebra.inclusion hleA).toRingHom.toAlgebra
-  haveI : IsLocalization.Away h (away A (h : K)) := isLocalization_away h.2 h0
+  let : Algebra A (away A (h : K)) := (Subalgebra.inclusion hleA).toRingHom.toAlgebra
+  have : IsLocalization.Away h (away A (h : K)) := isLocalization_away h.2 h0
   obtain ⟨Rb, i1, i2, i3, tb, eb, hreg, htb, heb, hδ⟩ := hBall (away A (h : K))
   have e1 : ∀ a : A, ((algebraMap A (away A (h : K)) a : away A (h : K)) : K) = (a : K) := fun a =>
     coe_algebraMap_inclusion hleA a
@@ -246,9 +245,9 @@ theorem existsHomogeneousChartData_of_homogeneousLogChartExistsAtPrime {Λ : Typ
   · intro R' hR' h1'
     have hA'R' : (away A (h : K)) ≤ R' := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec hR'
     obtain ⟨Q, hQ, hQU, -, hQloc⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.exists_isPrime_eq_localizationAt_of_mem_spec hA'R' hR'
-    letI : Algebra (away A (h : K)) R' := (Subalgebra.inclusion hA'R').toRingHom.toAlgebra
-    haveI := hQ
-    haveI := hQloc
+    let : Algebra (away A (h : K)) R' := (Subalgebra.inclusion hA'R').toRingHom.toAlgebra
+    have := hQ
+    have := hQloc
     have hmem : algebraMap A (away A (h : K)) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.monomial tA α') ∈ Q := by
       rw [map_monomial]
       show Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.monomial tA' α' ∈ Q
@@ -267,6 +266,5 @@ theorem existsHomogeneousChartData_of_homogeneousLocalTiltExists {Λ : Type u} [
     (hHomLocalTilt : HomogeneousLocalTiltExists Λ) : ExistsHomogeneousChartData Λ :=
   existsHomogeneousChartData_of_homogeneousLogChartExistsAtPrime hO (homogeneousLogChartExistsAtPrime_of_localTiltExists hHomLocalTilt (fun p _ => pBasisOfRegularLocalRing p) (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.kunzRegularity p))
 
-end HomogeneousChartData
 end HomogeneousChartData
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis

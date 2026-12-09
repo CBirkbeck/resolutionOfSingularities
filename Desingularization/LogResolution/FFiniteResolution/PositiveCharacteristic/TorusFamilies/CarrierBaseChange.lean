@@ -29,6 +29,7 @@ end RescaledSeries
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem carrierBaseChange : CarrierBaseChange k := by
   intro K K' _ _ _ _ ι A A' φ p p' v hAlg hChart hφ hInd hv htop hKeep
   obtain ⟨N, τ, id0, T, ε, fixT⟩ := p

@@ -76,6 +76,7 @@ theorem pullToExtension_eq_spanIn_image (hV : VarietyProperties Λ) {X : PointSp
   · intro hf
     exact ⟨R₁, hR₁, hd, hf⟩
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_image_spanIn (S : Subalgebra Λ K₂) {R₃ : Subalgebra Λ K} (h : R₃ ≤ comapBase (K := K) S) (X : Set K) :
     spanIn S ((algebraMap K K₂) '' spanIn R₃ X) = spanIn S ((algebraMap K K₂) '' X) := by
   apply le_antisymm
@@ -102,6 +103,7 @@ section
 variable {Λ K K₂ : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field K₂] [Algebra Λ K₂] [Algebra K K₂]
   [IsScalarTower Λ K K₂] [FaithfulSMul Λ K] [FaithfulSMul Λ K₂]
 
+omit [FaithfulSMul Λ K₂] in
 theorem pullToExtension_eq_spanIn_singleton_of_pullback (hV : VarietyProperties Λ) (hI : IdealSheafProperties Λ) {X : PointSpace Λ K} (hX : IsNormalVariety X) {J : IdealSheaf Λ K}
     {S : Subalgebra Λ K₂} (hS : IsLocalSubalgebra (comapBase (K := K) S)) {R₃ R₁ : Subalgebra Λ K} (hR₁ : R₁ ∈ X)
     (hd31 : Dominates R₃ R₁) (hloc3 : IsLocalSubalgebra R₃) (hd : Dominates (comapBase (K := K) S) R₃) {g : K}
@@ -109,12 +111,14 @@ theorem pullToExtension_eq_spanIn_singleton_of_pullback (hV : VarietyProperties 
   rw [pullToExtension_eq_spanIn_image hV hX hS hR₁ (dominates_trans hd hd31), hI.pull_at hX hR₁ hloc3 hd31] at *
   rw [← spanIn_image_spanIn S hd.1, hg, spanIn_image_spanIn S hd.1, Set.image_singleton]
 
+omit [FaithfulSMul Λ K₂] in
 theorem pullToExtension_eq_spanIn_of_dominates (hV : VarietyProperties Λ) {X : PointSpace Λ K} (hX : IsNormalVariety X) {J : IdealSheaf Λ K} {S S' : Subalgebra Λ K₂}
     (hSS : Dominates S S') (hS : IsLocalSubalgebra (comapBase (K := K) S)) (hS' : IsLocalSubalgebra (comapBase (K := K) S'))
     {R₁ : Subalgebra Λ K} (hR₁ : R₁ ∈ X) (hd : Dominates (comapBase (K := K) S') R₁) :
     pullToExtension X J S = spanIn S (pullToExtension X J S') := by
   rw [pullToExtension_eq_spanIn_image hV hX hS hR₁ (dominates_trans (dominates_comapBase hSS) hd), pullToExtension_eq_spanIn_image hV hX hS' hR₁ hd, spanIn_spanIn_of_le hSS.1]
 
+omit [FaithfulSMul Λ K₂] in
 theorem isPrincipalAt_pullToExtension_of_dominates (hV : VarietyProperties Λ) {X : PointSpace Λ K} (hX : IsNormalVariety X) {J : IdealSheaf Λ K} {S S' : Subalgebra Λ K₂}
     (hSS : Dominates S S') (hS : IsLocalSubalgebra (comapBase (K := K) S)) (hS' : IsLocalSubalgebra (comapBase (K := K) S'))
     {R₁ : Subalgebra Λ K} (hR₁ : R₁ ∈ X) (hd : Dominates (comapBase (K := K) S') R₁)

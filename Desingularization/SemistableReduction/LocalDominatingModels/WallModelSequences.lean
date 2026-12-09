@@ -7,12 +7,14 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isNormal_isLocalSubalgebra_of_mem_normalizedBlowup (L : LocalAlgebraInputs k) {F : LocalizedFrame k} {J : Desingularization.LogRegularModels.IdealSheaf k F.K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal F.space J) {R : Subalgebra k F.K} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup F.space J) :
     BirationalAlgebra.IsNormal R ∧ BirationalAlgebra.IsLocalSubalgebra R := by
   obtain ⟨A', hA, hs, -⟩ := L.var.pt (L.normalizedBlowupChartDescription.var F.F.var hJ).1 hR
   obtain ⟨h1, h2, -⟩ := L.base.pt ⟨A', hA, hs⟩
   exact ⟨h2, h1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullback_iff_torificIdeal (L : LocalAlgebraInputs k) (C : NormCalculus k) {a b r : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ X₁ X₂ X₃ : Desingularization.LogRegularModels.IdealSheaf k B.K} {d : ℕ}
     (m : IsWallModelSequence A B i μ M a b Ξ X₁ X₂ X₃ d r) {u : B.Point} {w : A.Point} {R₀ R₁ R' R'' : Subalgebra k B.K}
     (t : WallCenterData A B i μ M a b Ξ X₁ X₂ X₃ r u w R₀ R₁ R' R'') {S : Subalgebra k B.K} (hN : BirationalAlgebra.IsNormal S)
@@ -32,6 +34,7 @@ theorem isPrincipalAt_pullback_iff_torificIdeal (L : LocalAlgebraInputs k) (C : 
   have e := exists_spanIn_eq_singleton_iff_of_pow_mul L hN hL hgm.2.1 d hPQ
   unfold IsPrincipalAt; rw [eS]; exact e
 
+omit [Desingularization.PerfectBaseField k] in
 theorem boundsMutually_of_isWallModelSequence (L : LocalAlgebraInputs k) (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i μ N) (hM : 0 < M)
     {a₀ b₀ r₀ a b r : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ₀ Y₁ Y₂ Y₃ Ξ X₁ X₂ X₃ : Desingularization.LogRegularModels.IdealSheaf k B.K} {d₀ d : ℕ}
     (m0 : IsWallModelSequence A B i μ M a₀ b₀ Ξ₀ Y₁ Y₂ Y₃ d₀ r₀) (ml : IsWallModelSequence A B i μ M a b Ξ X₁ X₂ X₃ d r)

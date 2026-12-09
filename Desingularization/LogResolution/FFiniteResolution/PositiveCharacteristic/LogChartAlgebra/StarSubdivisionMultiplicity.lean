@@ -135,7 +135,7 @@ theorem starSubdivisionLowersMultiplicity_of_existsNonzeroDualPoint (k : Type u)
     by_cases hRη : R ≤ η
     · exfalso
       have htop := (hL.snc K X π₀ V hG R hR).1 hsnc
-      letI : Fintype (components V (pullback X π₀) R) := (hL.fin K X π₀ V hG R hR).fintype
+      let : Fintype (components V (pullback X π₀) R) := (hL.fin K X π₀ V hG R hR).fintype
       have hsubη : components V (pullback X π₀) η ⊆ components V (pullback X π₀) R :=
         fun ξ h => ⟨h.1, hRη.trans h.2.1, h.2.2⟩
       obtain ⟨ξ₀, hξ₀⟩ := Set.nonempty_of_ncard_ne_zero (by omega : (_root_.Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.components V (_root_.Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.pullback X π₀) η).ncard ≠ 0)

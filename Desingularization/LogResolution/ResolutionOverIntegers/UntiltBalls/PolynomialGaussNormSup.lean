@@ -103,7 +103,7 @@ theorem polynomialGaussNormLeSup (V : PerfectCompleteValuation p O) (n : ℕ) : 
     by_cases h : m' = m0
     · subst h
       simp [d', c]
-    · simp only [d', h, if_false]
+    · simp only [d', h, ite_false]
       exact hd m'
   let G : MvPolynomial (Fin n) O := ∑ m' ∈ g.support, MvPolynomial.monomial m' (d' m')
   have hG0 : G.coeff m0 = 1 := by

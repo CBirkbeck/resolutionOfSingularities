@@ -30,9 +30,9 @@ theorem normalization_mono {C D : Subalgebra k K} (h : C ≤ D) : normalization 
 
 theorem exists_mul_isIntegral_of_isIntegral_localizationAt {B : Subalgebra k K} {q : Ideal B} (hq : q.IsPrime) {x : K} (hx : IsIntegral (localizationAt B q) x) :
     ∃ m : B, m ∉ q ∧ IsIntegral B ((m : K) * x) := by
-  letI : Algebra B (localizationAt B q) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.BoundaryRegularOpen.CenterIntegerSubalgebra.le_localizationAt B q)).toRingHom.toAlgebra
-  haveI : IsScalarTower B (localizationAt B q) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : IsLocalization q.primeCompl (localizationAt B q) := by
+  let : Algebra B (localizationAt B q) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.BoundaryRegularOpen.CenterIntegerSubalgebra.le_localizationAt B q)).toRingHom.toAlgebra
+  have : IsScalarTower B (localizationAt B q) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsLocalization q.primeCompl (localizationAt B q) := by
     refine ⟨⟨fun y => ?_, fun z => ?_, fun {a b} h => ⟨1, ?_⟩⟩⟩
     · have u := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.BoundaryRegularOpen.CenterIntegerSubalgebra.isUnitIn_localizationAt y.2
       exact IsUnit.of_mul_eq_one ⟨_, u.2.2⟩ (Subtype.ext (mul_inv_cancel₀ u.2.1))
@@ -132,8 +132,8 @@ theorem exists_ne_zero_mem_conductor {B : Subalgebra k K} {T : Set K} (hT : (nor
 
 theorem one_mem_conductor_of_isRegularLocalRing (T : Subalgebra k K) [IsRegularLocalRing T]
     (hF : ∀ x : K, ∃ a ∈ T, ∃ b ∈ T, b ≠ 0 ∧ x = a / b) : (1 : K) ∈ conductor T := by
-  haveI : IsIntegrallyClosed T := Desingularization.LogResolution.SchemeModels.IsIntegrallyClosedOfIsRegular.isIntegrallyClosed_of_isRegularLocalRing T
-  haveI : IsFractionRing T K := IsFractionRing.of_field (R := T) (K := K) fun z => by
+  have : IsIntegrallyClosed T := Desingularization.LogResolution.SchemeModels.IsIntegrallyClosedOfIsRegular.isIntegrallyClosed_of_isRegularLocalRing T
+  have : IsFractionRing T K := IsFractionRing.of_field (R := T) (K := K) fun z => by
     obtain ⟨a, ha, b, hb, -, rfl⟩ := hF z
     exact ⟨⟨a, ha⟩, ⟨b, hb⟩, rfl⟩
   refine ⟨T.one_mem, fun y hy => ?_⟩

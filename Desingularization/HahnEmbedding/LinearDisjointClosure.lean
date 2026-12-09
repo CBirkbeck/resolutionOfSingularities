@@ -19,7 +19,7 @@ theorem injective_of_indep_image (ψ : P →ₐ[K] κ) {z : Set P} (hz : ∀ x, 
   rw [injective_iff_map_eq_zero]
   intro t ht
   by_contra h0
-  have := Ideal.comap_ne_bot_of_algebraic_mem (I := RingHom.ker ψ.toRingHom) h0 ht
+  have := Ideal.under_ne_bot_of_algebraic_mem (I := RingHom.ker ψ.toRingHom) h0 ht
     (mem_closure_iff_isAlgebraic_adjoin.mp (hz t))
   obtain ⟨⟨d, hd⟩, hd1, hd2⟩ := Submodule.exists_mem_ne_zero_of_ne_bot this
   have hd' : d ∈ adjoin K (range ((↑) : z → P)) := by rwa [Subtype.range_coe]
@@ -62,8 +62,7 @@ theorem productMap_injective [IsAlgClosed K] (f : P →ₐ[K] κ) (g : Q →ₐ[
     simpa [r] using congrArg (Algebra.TensorProduct.productMap f g) h)
   refine injective_of_indep_image _ (z := l '' u ∪ r '' w) (fun x => ?_) ?_ ?_
   · rw [← coe_closureSubalgebra, SetLike.mem_coe]
-    induction x using TensorProduct.induction_on with
-    | zero => exact zero_mem _
+    induction x using TensorProduct.inductionOn with
     | add a b ha hb => exact add_mem ha hb
     | tmul p q =>
       have : p ⊗ₜ[K] q = l p * r q := by simp [l, r]

@@ -64,6 +64,6 @@ theorem coeff_single_self (n : ℤ) (r : K) : (AddMonoidAlgebra.single n r : K[T
 
 theorem coeff_single_of_ne {n m : ℤ} (h : m ≠ n) (r : K) :
     (AddMonoidAlgebra.single n r : K[T;T⁻¹]).coeff m = 0 := by
-  rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, if_neg (Ne.symm h)]
+  rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (Ne.symm h)]
 
 end Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.GradedLocalization

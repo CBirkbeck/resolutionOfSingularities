@@ -27,15 +27,18 @@ theorem stalkToFunctionField_injective (x : S) : Function.Injective (stalkToFunc
 
 noncomputable def stalkToField (x : S) : S.presheaf.stalk x →+* K := M.φ.comp (stalkToFunctionField x).hom
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_injective (x : S) : Function.Injective (stalkToField M x) :=
   M.bij.1.comp (stalkToFunctionField_injective x)
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_range_stalkToField (x : S) (c : k) : algebraMap k K c ∈ Set.range (stalkToField M x) := by
   rw [← M.kcomp c]
   refine ⟨(S.presheaf.germ ⊤ x trivial).hom ((M.s.appTop).hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)), ?_⟩
   simp only [stalkToField, RingHom.comp_apply]
   exact congrArg M.φ (stalkToFunctionField_germ (show x ∈ (⊤ : S.Opens) from trivial) _)
 
+omit [FaithfulSMul k K] in
 theorem mem_point_iff {x : S} {y : K} : y ∈ M.point x ↔ ∃ a, stalkToField M x a = y := by
   constructor
   · intro hy
@@ -53,8 +56,10 @@ theorem mem_point_iff {x : S} {y : K} : y ∈ M.point x ↔ ∃ a, stalkToField 
   · rintro ⟨a, rfl⟩
     exact Algebra.subset_adjoin ⟨a, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_mem_point {x : S} (a : S.presheaf.stalk x) : stalkToField M x a ∈ M.point x := (mem_point_iff M).2 ⟨a, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_stalkToField_iff {x : S} (a : S.presheaf.stalk x) : IsUnitIn (M.point x) (stalkToField M x a) ↔ IsUnit a := by
   constructor
   · rintro ⟨-, h0, hinv⟩
@@ -68,6 +73,7 @@ theorem isUnitIn_stalkToField_iff {x : S} (a : S.presheaf.stalk x) : IsUnitIn (M
     rw [inv_eq_of_mul_eq_one_right hab]
     exact stalkToField_mem_point M b
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_point (x : S) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra (M.point x) := by
   intro y hy
   obtain ⟨a, rfl⟩ := (mem_point_iff M).1 hy
@@ -84,6 +90,7 @@ noncomputable def stalkEquivPoint (x : S) : S.presheaf.stalk x ≃+* M.point x :
       obtain ⟨a, ha⟩ := (mem_point_iff M).1 y.2
       exact ⟨a, Subtype.ext ha⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem isIntegrallyClosed_stalk_iff_point (x : S) : IsIntegrallyClosed (S.presheaf.stalk x) ↔ IsIntegrallyClosed (M.point x) :=
   ⟨fun _ => IsIntegrallyClosed.of_equiv (stalkEquivPoint M x), fun _ => IsIntegrallyClosed.of_equiv (stalkEquivPoint M x).symm⟩
 

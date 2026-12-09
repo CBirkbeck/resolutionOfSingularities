@@ -40,14 +40,14 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine isUnitIn_of_seminorm_ne_zero hCy Q hx ?_
   obtain ⟨h1, -, -, -, -, h6, -⟩ := hCy Q.ξ Q.dist
   unfold UntiltPoint.seminorm
-  rw [dif_pos hx, he, h6, h1, (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V Q.ξ Q.dist).1 c]
+  rw [dite_eq_left hx, he, h6, h1, (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V Q.ξ Q.dist).1 c]
   exact_mod_cast hc
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SameWittValue.seminorm_eq_of_isTiltAt (hCy : UntiltFieldIsValued V) (Q : UntiltPoint V k K' tB) {x : K'} {c : O} (h : IsTiltAt Q x c) : Q.seminorm x = V.v c := by
   obtain ⟨hx, he⟩ := h
   obtain ⟨h1, -, -, -, -, h6, -⟩ := hCy Q.ξ Q.dist
   unfold UntiltPoint.seminorm
-  rw [dif_pos hx, he, h6, h1, (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V Q.ξ Q.dist).1 c]
+  rw [dite_eq_left hx, he, h6, h1, (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V Q.ξ Q.dist).1 c]
 end
 
 section
@@ -67,7 +67,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hsep : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.IsSeparatedSpace F₀.X := F₀.var.2
   obtain ⟨j', τ', hj', hsc, hd⟩ := hB K K'' p O V hac hCy F₀.π F₀.X hsep ι c P Q j τ r true hl
     hr.le (fun h => absurd h (by decide)) hball
-  rw [if_pos rfl] at hd
+  rw [ite_eq_left rfl] at hd
   have hd1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance V c.C j j' < 1 := hd.trans hr
   obtain ⟨ε, ψ, hε, hspan, hdiff⟩ :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.ballPointSurjective V c.n c.S hac c.C j j' τ τ' J hl.2.1 hj'.2.1 gg hsc hd1

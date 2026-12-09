@@ -131,10 +131,10 @@ theorem exists_extension_of_isRadiusTorsorFrame {Λ : Type u} [CommRing Λ] (hb 
   obtain ⟨hTr, hTK, hX, -⟩ := hTor
   obtain ⟨A, m₁, m₂, hRadiusTorsorChartData, hwA, h12, h21⟩ := exists_isRadiusTorsorChartData_of_one_mem hb hgr hInv hTH hwV h1
   have hloc : IsLocalSubalgebra w.R := (hb.spec_iff.1 hwA).1
-  haveI : IsLocalRing w.R := hb.loc_iff.1 hloc
+  have : IsLocalRing w.R := hb.loc_iff.1 hloc
   obtain ⟨-, -, -, -, hFr, hIC, -⟩ := hb.pt ⟨A, hRadiusTorsorChartData.1, hwA⟩
-  haveI := hFr
-  haveI := hIC
+  have := hFr
+  have := hIC
   have hρ : 0 < c ^ ((r : ℝ)⁻¹) := Real.rpow_pos_of_pos hc _
   have hAw : A ≤ w.R := le_of_mem_spec hwA
   obtain ⟨hm₁, hm₂, -, -⟩ := ne_zero_and_div_mem_of_isRadiusTorsorChartData hTH.2.2.2.2.2 hTH.2.2.2.2.1 hRadiusTorsorChartData hwA

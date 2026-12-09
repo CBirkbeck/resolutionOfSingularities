@@ -9,6 +9,7 @@ section
 variable {kb : Type u} [Field kb] [Desingularization.LogResolution.FFiniteCharPos kb] (hin : CharPosWindowHypotheses kb) (A : LocalizedFrame kb)
 include hin
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_isStable_dominating_on_window (J I₀ a b : IdealSheaf kb A.K) (hJ : A.IsStable J) (hI₀ : A.IsStable I₀) (ha : A.IsStable a) (hb : A.IsStable b) (x' x : ℝ)
     (hx : x' < x) : ∃ I, A.IsStable I ∧ ∀ w ∈ A.F.normalizedTube,
       (A.idealNorm a w ≤ x * A.idealNorm b w → A.IsDominatedAt I₀ J w ∧ A.IsDominatedAt I₀ a w ∧ A.IsDominatedAt I₀ b w) →
@@ -43,7 +44,7 @@ theorem exists_isStable_dominating_on_window (J I₀ a b : IdealSheaf kb A.K) (h
     refine ⟨I, hI, fun w hw _ => ?_⟩
     have e1 : A.idealNorm A.F.π w = Real.exp (-1) := hw.2
     have e2 : A.idealNorm (powIdeal A.F.π 2) w = Real.exp (-1) ^ 2 := by
-      rw [idealNorm_powIdeal_of_isStable hin A hπ w (by norm_num), e1]
+      rw [idealNorm_powIdeal_of_isStable A hπ w (by norm_num), e1]
     have pa := idealNorm_pos hin A ha hw.1
     have pb := idealNorm_pos hin A hb hw.1
     obtain ⟨h1, -⟩ := hprop w hw (fun h => by
@@ -56,6 +57,7 @@ theorem exists_isStable_dominating_on_window (J I₀ a b : IdealSheaf kb A.K) (h
     have : x' * A.idealNorm b w < 0 := mul_neg_of_neg_of_pos (by linarith) pb
     linarith
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_isStable_simpleNormalCrossings_refinement (I J : IdealSheaf kb A.K) (hI : A.IsStable I) (hJ : A.IsStable J) : ∃ s, A.IsStable s ∧ ∀ w ∈ A.F.tube A.space,
     A.IsDominatedAt I J w → (∃ R, IsCenterOnBlowup A.F s w R ∧ IsSimpleNormalCrossingsAt A.boundaryIdeal R ∧ IsPrincipalAt (pullback A.space J) R) ∧ A.IsEquivalentAt I s w := by
   obtain ⟨s', hs', hLR, hpr⟩ := seeingPropertiesExtension hin A I J hI hJ
@@ -76,6 +78,7 @@ theorem exists_isStable_simpleNormalCrossings_refinement (I J : IdealSheaf kb A.
   obtain ⟨-, hEq, -⟩ := (logBlowupProperties hin).good A.pp hI.1 hs''.1 hw hRc hR''c hRg hLB3
   exact ⟨⟨R'', hR''c, hsnc, (centerProperties hin).pr_up hs'.1 hs''.1 hS0 hR''c.1 hD0 hSp⟩, hEq⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_isStable_principalization_on_window (J I₀ a b : IdealSheaf kb A.K) (hJ : A.IsStable J) (hI₀ : A.IsStable I₀) (ha : A.IsStable a) (hb : A.IsStable b)
     (x' x : ℝ) (hx : x' < x) : ∃ s, A.IsStable s ∧ ∀ w ∈ A.F.normalizedTube,
       (A.idealNorm a w ≤ x * A.idealNorm b w → A.IsDominatedAt I₀ J w ∧ A.IsDominatedAt I₀ a w ∧ A.IsDominatedAt I₀ b w) →

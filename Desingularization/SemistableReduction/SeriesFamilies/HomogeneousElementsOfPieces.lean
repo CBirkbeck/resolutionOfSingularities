@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_hasMuWeight_of_mem_piece (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (μ : B.K) (N : ℕ) (hc : IsOneVariableCube A B i μ N)
     (L : Fin B.j → ℤ) (x : B.K) (hx : x ∈ B.F.G.pc L) : ∃ e : ℤ, HasMuWeight i μ e x := by
   classical

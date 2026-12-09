@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeChainLifts_of_cubeFamilyLifts (hLF : CubeFamilyLifts k) (hIC : CubeCommutingLifts k) (hTC : CubeTorusCommutesLifted k) (hU : CubeLogSubmersiveLifts k)
     (hCen : CubePointLiesOverUniquePoint k) (hGood : CubeGoodOfGood k) (hTor : HasTorusPresentations k) (hChF : PresentationChainWordProperties k) (hKeep : CoeffPreservationProperties k) (hBase : SubalgebraSpectrumProperties k)
     (hVar : NormalVarietyProperties k) (hCoherentIdealProperties : CoherentIdealProperties k) (hIcl : IntegralClosureProperties k) : CubeChainLifts k := by

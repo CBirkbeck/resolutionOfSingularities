@@ -41,13 +41,13 @@ theorem valuativeCriterion_sigmaDesc {X : Scheme.{u}} (f : ∀ i, g i ⟶ X)
   have ha : a ≫ Sigma.ι g i = S.i₁ := IsOpenImmersion.lift_fac _ _ _
   let S' : ValuativeCommSq (f i) :=
     { R := S.R, K := S.K, i₁ := a, i₂ := S.i₂,
-      commSq := ⟨by rw [← Sigma.ι_desc f i, ← Category.assoc, ha]; exact S.commSq.w⟩ }
+      commSq := ⟨by rw [← Sigma.ι_comp_desc f i, ← Category.assoc, ha]; exact S.commSq.w⟩ }
   obtain ⟨hU⟩ := hf i S'
   let l' : S'.commSq.LiftStruct := default
   let L0 : S.commSq.LiftStruct :=
     { l := l'.l ≫ Sigma.ι g i
       fac_left := by rw [← Category.assoc, l'.fac_left]; exact ha
-      fac_right := by rw [Category.assoc, Sigma.ι_desc]; exact l'.fac_right }
+      fac_right := by rw [Category.assoc, Sigma.ι_comp_desc]; exact l'.fac_right }
   refine ⟨⟨⟨L0⟩, fun L => ?_⟩⟩
   have hL : Set.range L.l ⊆ Set.range (Sigma.ι g i) := by
     rintro _ ⟨p, rfl⟩
@@ -69,7 +69,7 @@ theorem valuativeCriterion_sigmaDesc {X : Scheme.{u}} (f : ∀ i, g i ⟶ X)
         rw [← cancel_mono (Sigma.ι g i), Category.assoc, hm, ha]; exact L.fac_left
       fac_right := by
         show m ≫ f i = S.i₂
-        rw [← Sigma.ι_desc f i, ← Category.assoc, hm]; exact L.fac_right }
+        rw [← Sigma.ι_comp_desc f i, ← Category.assoc, hm]; exact L.fac_right }
   have hM : M = l' := hU.uniq M
   apply CommSq.LiftStruct.ext
   show L.l = l'.l ≫ Sigma.ι g i

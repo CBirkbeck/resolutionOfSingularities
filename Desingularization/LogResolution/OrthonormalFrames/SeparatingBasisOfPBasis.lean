@@ -40,7 +40,7 @@ theorem isSeparatingBasis_of_isRelativePBasis_perfectField {k L : Type u} [Field
     [Field L] [Algebra k L] {ι : Type} [Fintype ι] [DecidableEq ι] {n : ℕ} (x : ι → L) (e : Fin n ≃ ι)
     (h : Desingularization.LogResolution.FiberSystems.IsRelativePBasis (⊥ : IntermediateField k L) x) : Desingularization.LogResolution.AlgClosedValuedFields.IsSeparatingBasis k (x ∘ e) := by
   classical
-  haveI : CharP L p := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.charP_of_algebra p k L
+  have : CharP L p := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.charP_of_algebra p k L
   obtain ⟨l, tb, htb, hpbf⟩ := h
   have hpb : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p (Sum.elim tb x) := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.isPBasis_char_of_isPBasis p hpbf
   have hl : l = 0 := by
@@ -49,8 +49,8 @@ theorem isSeparatingBasis_of_isRelativePBasis_perfectField {k L : Type u} [Field
     have hmem : tb i0 ∈ (⊥ : IntermediateField k L) := by
       rw [htb]; exact IntermediateField.subset_adjoin k _ ⟨i0, rfl⟩
     obtain ⟨c, hc⟩ := IntermediateField.mem_bot.1 hmem
-    haveI : ExpChar k p := ExpChar.prime hp.out
-    haveI : PerfectRing k p := PerfectField.toPerfectRing p
+    have : ExpChar k p := ExpChar.prime hp.out
+    have : PerfectRing k p := PerfectField.toPerfectRing p
     obtain ⟨d, hd⟩ := surjective_frobenius k p c
     refine isPBasis_apply_ne_pow p hpb (Sum.inl i0) (algebraMap k L d) ?_
     rw [Sum.elim_inl, ← hc, ← hd, frobenius_def, map_pow]

@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsCoordinateBallAtCubeCenter_of_centersOnCubesAndBlowups (hL : Cubes.LocalAlgebraInputs k) (hFL : Cubes.CubeTorusBallProperties k) (hFC : Cubes.FamilyResults k) (hC : Cubes.NormCalculus k) (hRS : RegularChartLogCoordCorrespondence k)
     (hCC : CentersOnCubesAndBlowups k) (hKN : PreservesNormalizationLocalizations k) : ExistsCoordinateBallAtCubeCenter k := by
   intro Ac B υ _ jc v N hcube Ξ₁ ζ' η₀ ζ C y hst hζ' hζ hres hCn hrad hy
@@ -79,18 +80,18 @@ theorem existsCoordinateBallAtCubeCenter_of_centersOnCubesAndBlowups (hL : Cubes
     fun m h1 h2 h3 => ⟨h1, h2, subset_radical_of_eq_spanIn_singleton hπy h3⟩
   refine ⟨hgood, q, hball, hky, hscales, ?_⟩
   rintro ((r | j | j) | a)
-  · simp only [Sum.elim_inl, LogCoordinateSystem.isMonomialIndex, LogCoordinateSystem.coord, if_true]
+  · simp only [Sum.elim_inl, LogCoordinateSystem.isMonomialIndex, LogCoordinateSystem.coord, ite_true]
     refine ⟨jc (C.x r), hmono _ (hCy _ (hxR r)) ((map_ne_zero jc).2 (C.x_ne r)) ?_, 1, hone, (div_one _).symm⟩
     refine map_mem_radical jc hCy (mem_radical_of_mem_radical_of_mem_spanIn hprad (mem_spanIn_singleton.2 ⟨∏ j ∈ Finset.univ.erase r, C.x j,
       prod_mem fun j _ => hxR j, (Finset.prod_erase_mul _ _ (Finset.mem_univ r)).symm⟩))
-  · simp only [Sum.elim_inl, Sum.elim_inr, LogCoordinateSystem.isMonomialIndex, LogCoordinateSystem.coord, Bool.false_eq_true, if_false]
+  · simp only [Sum.elim_inl, Sum.elim_inr, LogCoordinateSystem.isMonomialIndex, LogCoordinateSystem.coord, Bool.false_eq_true, ite_false]
     have : C.y j ∈ Desingularization.LogRegularModels.nonUnits C.R := by rw [C.maxl]; exact Submodule.subset_span (Or.inr ⟨j, rfl⟩)
     exact hCy _ this.1
-  · simp only [Sum.elim_inl, Sum.elim_inr, LogCoordinateSystem.isMonomialIndex, LogCoordinateSystem.coord, Bool.false_eq_true, if_false]
+  · simp only [Sum.elim_inl, Sum.elim_inr, LogCoordinateSystem.isMonomialIndex, LogCoordinateSystem.coord, Bool.false_eq_true, ite_false]
     have := C.res.1 (MvPolynomial.X j) (MvPolynomial.X_ne_zero j)
     rw [MvPolynomial.aeval_X] at this
     exact hCy _ this.1
-  · simp only [Sum.elim_inr, if_true]
+  · simp only [Sum.elim_inr, ite_true]
     refine ⟨v a, hmono _ (hvy a) (hv0 a) ⟨hjp, N a, mem_spanIn_singleton.2 ⟨jc p ^ N a / v a, hpvy a, ?_⟩⟩,
       1, hone, (div_one _).symm⟩
     rw [div_mul_cancel₀ _ (hv0 a)]

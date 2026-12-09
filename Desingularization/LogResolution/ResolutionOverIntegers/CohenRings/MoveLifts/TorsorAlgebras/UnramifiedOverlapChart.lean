@@ -17,7 +17,7 @@ theorem existsUnramifiedOverlapChart_of_existsOverlapLocalization (Vp : PerfectC
   obtain ⟨ovl, ut, h1, h2, hU⟩ := exists_formallyUnramified_overlap hO H
   have hnb := hn b
   subst hnb
-  letI : Algebra (IntegralCoordinateRing kb TD.r (CD b).zc.n) (LocalizationAtUnitImage H) :=
+  let : Algebra (IntegralCoordinateRing kb TD.r (CD b).zc.n) (LocalizationAtUnitImage H) :=
     (ovl.comp (polynomialToTorsorAlgebra p kb (CD b).zc.C (CD b).P.J (CD b).P.componentLabel)).toAlgebra
   have hval : ∀ x, ut (algebraMap (IntegralCoordinateRing kb TD.r (CD b).zc.n) (LocalizationAtUnitImage H) x) =
       torsorAlgebraToResidueQuotient H (CD b) H.tiltAffineRing_right_le (polynomialToTorsorAlgebra p kb (CD b).zc.C (CD b).P.J (CD b).P.componentLabel x) := fun x => by

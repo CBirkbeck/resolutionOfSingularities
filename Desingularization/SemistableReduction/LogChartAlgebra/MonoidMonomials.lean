@@ -79,7 +79,7 @@ theorem laurentMonomial_mem_mono_and_nonU_iff_of_subset : ∀ (K : Type u) [Fiel
   intro K _ _ π R _ hπ C a ha
   exact ⟨⟨ConeMonomials.laurentMonomial_mem_of_mem_cone C ha, ConeMonomials.laurentMonomial_ne_zero _ _, ConeMonomials.subset_rad_laurentMonomial C hπ ha⟩, ConeMonomials.laurentMonomial_mem_nonU_iff C ha⟩
 
-theorem monoidMonomialsAreMonomial_of_subalgebraSpectrumProperties (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) : MonoidMonomialsAreMonomial k :=
+theorem monoidMonomialsAreMonomial_of_subalgebraSpectrumProperties (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (_ : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) : MonoidMonomialsAreMonomial k :=
   laurentMonomial_mem_mono_and_nonU_iff_of_subset k
 
 end

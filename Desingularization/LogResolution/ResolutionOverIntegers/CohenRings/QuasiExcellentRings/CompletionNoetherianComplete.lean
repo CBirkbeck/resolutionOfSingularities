@@ -36,7 +36,7 @@ noncomputable def truncEvalQuotientPow {t : ℕ} (I : Ideal A) (a : Fin t → A)
   map_mul' F G := by
     rw [← map_mul, ← map_mul, Ideal.Quotient.mk_eq_mk_iff_sub_mem, ← map_sub]
     refine mvPolynomial_eval_mem_pow_of_coeff_eq_zero I a ha _ fun x hx => ?_
-    rw [MvPolynomial.coeff_sub, coeff_truncTotal _ hx, coeff_truncTotal_mul_truncTotal_eq_coeff_mul _ _ hx,
+    rw [AddMonoidAlgebra.coeff_sub_apply, coeff_truncTotal _ hx, coeff_truncTotal_mul_truncTotal_eq_coeff_mul _ _ hx,
       sub_self]
   map_zero' := by simp
   map_add' F G := by simp
@@ -51,14 +51,14 @@ lemma factorPow_comp_truncEvalQuotientPow {t : ℕ} (I : Ideal A) (a : Fin t →
   rw [RingHom.comp_apply, truncEvalQuotientPow_apply, truncEvalQuotientPow_apply, Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk,
     Ideal.Quotient.mk_eq_mk_iff_sub_mem, ← map_sub]
   refine mvPolynomial_eval_mem_pow_of_coeff_eq_zero I a ha _ fun x hx => ?_
-  rw [MvPolynomial.coeff_sub, coeff_truncTotal _ hx, coeff_truncTotal _ (lt_of_lt_of_le hx hle), sub_self]
+  rw [AddMonoidAlgebra.coeff_sub_apply, coeff_truncTotal _ hx, coeff_truncTotal _ (lt_of_lt_of_le hx hle), sub_self]
 
 lemma truncEvalQuotientPow_coe {t : ℕ} (I : Ideal A) (a : Fin t → A) (ha : ∀ i, a i ∈ I) (k : ℕ)
     (p : MvPolynomial (Fin t) A) :
     truncEvalQuotientPow I a ha k (p : MvPowerSeries (Fin t) A) = Ideal.Quotient.mk (I ^ k) (MvPolynomial.eval a p) := by
   rw [truncEvalQuotientPow_apply, Ideal.Quotient.mk_eq_mk_iff_sub_mem, ← map_sub]
   refine mvPolynomial_eval_mem_pow_of_coeff_eq_zero I a ha _ fun x hx => ?_
-  rw [MvPolynomial.coeff_sub, coeff_truncTotal _ hx, MvPolynomial.coeff_coe, sub_self]
+  rw [AddMonoidAlgebra.coeff_sub_apply, coeff_truncTotal _ hx, MvPolynomial.coeff_coe, sub_self]
 
 theorem isNoetherianRing_adicCompletion_maximalIdeal (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] :
     IsNoetherianRing (AdicCompletion (maximalIdeal A) A) := by

@@ -93,7 +93,7 @@ theorem schwarzLemmaOnRadiusBall_of_radiusIdealNormLtOne {Λ K : Type u} [CommRi
   have hTlt : untiltIdealNorm V T P < 1 := hT K Vp F eqv V T r₀ hAC hW P hP
   have hT0 : 0 ≤ untiltIdealNorm V T P := untiltIdealNorm_nonneg V T P
   obtain ⟨c, jP, jQ, τP, τQ, hChartLiftP, hLQ, hNear, hdV⟩ := hB
-  simp only [Bool.false_eq_true, if_false] at hdV
+  simp only [Bool.false_eq_true, ite_false] at hdV
   have hdVr : (chartDistance Vp c.C jP jQ : ℝ) ≤ untiltIdealNorm V T P := by
     have h := NNReal.coe_le_coe.2 hdV
     rwa [Real.coe_toNNReal _ hT0] at h

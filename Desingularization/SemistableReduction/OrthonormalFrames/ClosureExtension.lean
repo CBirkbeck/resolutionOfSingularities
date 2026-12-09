@@ -9,7 +9,9 @@ variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m
   {P : Subfield H} {w : Fin m → H} (hG : AffinoidFrames.IsGaussVariables P w) (Pc : Subfield H)
   (hPc : (Pc : Set H) = closure (AffinoidFrames.adjoinSubfield P w : Set H))
 
+omit [IsUltrametricDist H] in
 include hPc in
+omit [CompleteSpace H] in
 lemma coe_adjoinPoint_mem_closure (z : adjoinPoint P w) : (z : H) ∈ Pc := by
   rw [← SetLike.mem_coe, hPc]
   apply subset_closure
@@ -18,8 +20,10 @@ lemma coe_adjoinPoint_mem_closure (z : adjoinPoint P w) : (z : H) ∈ Pc := by
 
 def toClosure (z : adjoinPoint P w) : Pc := ⟨z, coe_adjoinPoint_mem_closure Pc hPc z⟩
 
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma isometry_toClosure : Isometry (toClosure Pc hPc) := Isometry.of_dist_eq fun _ _ => rfl
 
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma denseRange_toClosure : DenseRange (toClosure Pc hPc) := by
   rw [DenseRange, Subtype.dense_iff]
   intro x hx
@@ -30,20 +34,26 @@ lemma denseRange_toClosure : DenseRange (toClosure Pc hPc) := by
   exact ⟨toClosure Pc hPc ⟨y, hy⟩, ⟨⟨y, hy⟩, rfl⟩, rfl⟩
 
 include hPc in
+omit [IsUltrametricDist H] in
 lemma completeSpace_closure : CompleteSpace Pc := by
   have hcl : IsClosed (Pc : Set H) := by
     rw [hPc]
     exact isClosed_closure
   exact hcl.completeSpace_coe
 
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma toClosure_mul (a b : adjoinPoint P w) : toClosure Pc hPc (a * b) = toClosure Pc hPc a * toClosure Pc hPc b := rfl
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma toClosure_add (a b : adjoinPoint P w) : toClosure Pc hPc (a + b) = toClosure Pc hPc a + toClosure Pc hPc b := rfl
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma toClosure_one : toClosure Pc hPc (1 : adjoinPoint P w) = 1 := rfl
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma toClosure_zero : toClosure Pc hPc (0 : adjoinPoint P w) = 0 := rfl
 
 variable (g : P ≃+* P) (hg : ∀ c : P, ‖((g c : P) : H)‖ = ‖(c : H)‖)
 
 include hg in
+omit [CompleteSpace H] in
 lemma isometry_toClosure_adjoinAction : Isometry fun z => toClosure Pc hPc (adjoinAction hG g z) := by
   refine Isometry.of_dist_eq fun a b => ?_
   show dist ((adjoinAction hG g a : adjoinPoint P w) : H) (adjoinAction hG g b) = dist (a : H) b
@@ -110,6 +120,7 @@ noncomputable def closureExtensionRingHom : Pc →+* Pc where
   map_zero' := closureExtension_zero hG Pc hPc g hg
   map_add' := closureExtension_add hG Pc hPc g hg
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma norm_symm_apply_eq : ∀ c : P, ‖((g.symm c : P) : H)‖ = ‖(c : H)‖ := by
   intro c
   have h := hg (g.symm c)

@@ -86,7 +86,7 @@ theorem add_mul_pow_sub_eq_rescaledCoeff_sum {R : Type*} [CommRing R] {p : ℕ} 
     rw [mul_sum, mul_sum]
     refine sum_congr rfl (fun k hk => ?_)
     have hk' : k + 1 < p := by rw [mem_range] at hk; omega
-    simp only [rescaledCoeff, Nat.succ_ne_zero, if_false, Nat.add_sub_cancel]
+    simp only [rescaledCoeff, Nat.succ_ne_zero, ite_false, Nat.add_sub_cancel]
     have e2 : p - (k + 1) = p - 1 - k := by omega
     have e3 : s ^ (p - 1) * s ^ (k + 1) = s ^ p * s ^ k := by
       rw [← pow_add, ← pow_add]; congr 1; omega

@@ -133,8 +133,7 @@ theorem isRelativelyPerfect_of_isAdicComplete {B : Type u} {B' : Type u} [CommRi
   have hsq : ∀ t, AdicCompletion.of J (FrobeniusTwist p B') (relativeFrobenius (p := p) B B' t) =
       AdicCompletion.map J fM (AdicCompletion.ofTensorProduct J (FrobeniusTwist p B) (τ t)) := by
     intro t
-    induction t using TensorProduct.induction_on with
-    | zero => simp
+    induction t using TensorProduct.inductionOn with
     | tmul b' a =>
       rw [TensorProduct.congr_tmul, AdicCompletion.ofTensorProduct_tmul]
       exact adicCompletion_of_relativeFrobenius_tmul J b' (e b') (he b') a

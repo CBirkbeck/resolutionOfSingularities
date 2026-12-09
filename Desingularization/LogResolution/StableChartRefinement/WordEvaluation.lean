@@ -15,11 +15,13 @@ variable {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {n : ℕ} {FF
   {nA : ℕ} {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {e : ℕ} {Θ Θi : ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω e}
   {p : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem sum_coeff_mul_eq_comp {M : ℕ} (f : Fin e → Fin M) (z : Fin M → Ω) :
     (fun i => ∑ m, ((paramForm e M f i m : ℤ) : Ω) * z m) = fun i => z (f i) := by
   funext i
   simp [paramForm]
 
+omit [IsUltrametricDist Ω] in
 theorem sum_coeff_add_mul_eq_add {M : ℕ} (f g : Fin e → Fin M) (z : Fin M → Ω) :
     (fun i => ∑ m, (((paramForm e M f + paramForm e M g) i m : ℤ) : Ω) * z m) = fun i => z (f i) + z (g i) := by
   funext i
@@ -33,9 +35,9 @@ theorem letters_thetaIndex (b : Bool) : letters Lt (thetaLetterIndex n nA b) = L
 
 theorem letters_familyIndex (b : Bool) (t : Fin n) : letters Lt (phiLetterIndex n nA b t) = Lt.φ' b t := by
   cases b
-  · simp only [letters, phiLetterIndex, Bool.false_eq_true, if_false]
+  · simp only [letters, phiLetterIndex, Bool.false_eq_true, ite_false]
     rw [Fin.append_left, Fin.append_right]
-  · simp only [letters, phiLetterIndex, if_true]
+  · simp only [letters, phiLetterIndex, ite_true]
     rw [Fin.append_left, Fin.append_left, Fin.append_right]
 
 theorem letters_letterIndex (l : Fin nA) : letters Lt (letterIndex n nA l) = Lt.A' l := by
@@ -51,9 +53,9 @@ theorem thetaLetter_act_not_act (hG : IsGaussTuple (normValuation Ω) K.val a 1)
     AlgHom.ext fun f => thetaLetter_act_baseInclusion Lt b hP hs f
   rw [e1]
   cases b
-  · simp only [Bool.not_false, if_true, Bool.false_eq_true, if_false]
+  · simp only [Bool.not_false, ite_true, Bool.false_eq_true, ite_false]
     rw [(TH.inv _ s hP.preservesValuation_comp_baseInclusion hs).2]; rfl
-  · simp only [Bool.not_true, if_true, Bool.false_eq_true, if_false]
+  · simp only [Bool.not_true, ite_true, Bool.false_eq_true, ite_false]
     rw [(TH.inv _ s hP.preservesValuation_comp_baseInclusion hs).1]; rfl
 
 theorem familyLetter_act_not_act (hB : IsLargeHahnField k Ω) (hK : IsSmallFiniteTypeOverGround κg K) (b : Bool) (t : Fin n)

@@ -16,7 +16,7 @@ namespace ProjectiveSpaceCharts
 open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ExistsClosedEmbeddingIntoAmbient Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ProjectiveSpaceCharts
 open MvPolynomial
 
-variable (Λ : Type u) [CommRing Λ] [IsDomain Λ] (N : ℕ)
+variable (Λ : Type u) [CommRing Λ] (N : ℕ)
 
 variable {Λ N}
 
@@ -30,10 +30,10 @@ instance (priority := low) _root_.Desingularization.LogResolution.ExistenceOfRes
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ProjectiveSpaceCharts.isChart_projChart (a : Fin (N + 1)) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) a) := by
   classical
   refine ⟨⟨Finset.univ.image (fun i => homogeneousCoordinates Λ N i / homogeneousCoordinates Λ N a), by simp [projectiveChart]⟩, isFractionField_homogeneousCoordinates a, fun x hx => ?_⟩
-  haveI : IsFractionRing (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) a) (PolynomialFractionField Λ N) := IsFractionRing.of_field _ _ (fun z => by
+  have : IsFractionRing (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) a) (PolynomialFractionField Λ N) := IsFractionRing.of_field _ _ (fun z => by
     obtain ⟨p, hp, q, hq, -, rfl⟩ := isFractionField_homogeneousCoordinates a z
     exact ⟨⟨p, hp⟩, ⟨q, hq⟩, rfl⟩)
-  haveI : IsIntegrallyClosed (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) a) := IsIntegrallyClosed.of_equiv (chartEquivMvPolynomial a).toRingEquiv
+  have : IsIntegrallyClosed (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) a) := IsIntegrallyClosed.of_equiv (chartEquivMvPolynomial a).toRingEquiv
   obtain ⟨y, rfl⟩ := (IsIntegrallyClosed.isIntegral_iff).1 hx
   exact y.2
 
@@ -42,8 +42,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hB := chartAxioms_of_isNoetherianRing Λ
   have hle : projectiveChart (k := Λ) (homogeneousCoordinates Λ N) a ≤ R := ((hB.spec_iff).1 hR).2.1
   obtain ⟨p, hp, -, -, hloc⟩ := hB.atPrime hle hR
-  letI : Algebra (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) a) R := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI : IsLocalization.AtPrime R p := hloc
+  let : Algebra (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) a) R := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have : IsLocalization.AtPrime R p := hloc
   have hr : IsRegularRing (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) a) := IsRegularRing.of_ringEquiv (chartEquivMvPolynomial a).toRingEquiv
   have hl : IsRegularLocalRing (Localization.AtPrime p) := hr.isRegularLocalRing_localization p
   exact IsRegularLocalRing.of_ringEquiv (R := Localization.AtPrime p)

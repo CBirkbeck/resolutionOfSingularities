@@ -16,7 +16,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [IsAlgClosed Q] {σ 
   (hiso : ∀ f, ‖ζ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm f.1) (hfull : ∀ r : ℝ, 0 < r → ∃ c ∈ Kj, ‖c‖ = r)
   (hdense : ∀ (x : KKj) (e : ℝ), 0 < e → ∃ f g, ‖x - ζ f / ζ g‖ < e)
 
-omit [IsAlgClosed Q] [LinearOrder σ] [Finite σ] in
+omit [IsAlgClosed Q] [LinearOrder σ] [Finite σ] [IsUltrametricDist Q] in
 lemma eval_map_subtype (F : Polynomial Kj) (c : Kj) : (F.map Kj.subtype).eval (c : Q) = ((F.eval c : Kj) : Q) := by
   rw [Polynomial.eval_map]
   exact Polynomial.eval₂_at_apply Kj.subtype c
@@ -75,7 +75,7 @@ theorem exists_norm_sub_lt_one_of_norm_eval_lt_one : ∀ (d : ℕ) (F : Polynomi
         rw [hGdef, Polynomial.coeff_divByMonic_X_sub_C]
         refine norm_sum_le_of_norm_le _ _ zero_le_one fun l _ => ?_
         rw [norm_mul, norm_pow]
-        exact mul_le_one₀ (pow_le_one₀ (norm_nonneg _) hc1) (norm_nonneg _) (hF l)
+        exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hc1)).trans (hF l)
       have hdec : F = (Polynomial.X - Polynomial.C c) * G + Polynomial.C (F.eval c) := by
         have := Polynomial.modByMonic_add_div F (Polynomial.X - Polynomial.C c)
         rw [Polynomial.modByMonic_X_sub_C_eq_C_eval, ← hGdef] at this

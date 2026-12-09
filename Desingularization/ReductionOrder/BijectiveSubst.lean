@@ -7,12 +7,14 @@ namespace Desingularization.NilpotentDerivations.OrderFiltration
 
 variable {R : Type*} [CommRing R] {σ : Type*} [Fintype σ] [DecidableEq σ]
 
+omit [DecidableEq σ] in
 lemma subst_subst_eq_self_of_subst_eq_X {a b : σ → MvPowerSeries σ R} (ha : ∀ k, HasOrderGE 1 (a k)) (hb : ∀ k, HasOrderGE 1 (b k))
     (hab : ∀ k, subst b (a k) = X k) (f : MvPowerSeries σ R) : subst b (subst a f) = f := by
   rw [subst_comp_subst_apply (hasSubst_of_hasOrderGE_one ha) (hasSubst_of_hasOrderGE_one hb)]
   have : (fun s => subst b (a s)) = (X : σ → MvPowerSeries σ R) := funext hab
   rw [this, subst_self]; rfl
 
+omit [DecidableEq σ] in
 theorem bijective_subst_of_subst_eq_X {a b : σ → MvPowerSeries σ R} (ha : ∀ k, HasOrderGE 1 (a k)) (hb : ∀ k, HasOrderGE 1 (b k))
     (hab : ∀ k, subst b (a k) = X k) (hba : ∀ k, subst a (b k) = X k) :
     Function.Bijective (fun f : MvPowerSeries σ R => subst a f) :=
@@ -35,7 +37,7 @@ theorem bijective_subst_of_hasOrderGE_two_sub_X (T : σ → MvPowerSeries σ R) 
     rw [h, Matrix.one_apply]
     by_cases hkl : k = l
     · subst hkl; simp
-    · rw [if_neg, if_neg hkl]
+    · rw [ite_eq_right, ite_eq_right hkl]
       intro h'; exact hkl (Finsupp.single_left_injective one_ne_zero h').symm
   obtain ⟨G, hG0, hGl, hGT⟩ := NewtonInverse.exists_subst_eq_X_of_mul_eq_one T 1 1 hT0 hTl (by simp)
   obtain ⟨H, hH0, -, hHG⟩ := NewtonInverse.exists_subst_eq_X_of_mul_eq_one G 1 1 hG0 hGl (by simp)

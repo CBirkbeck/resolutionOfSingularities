@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem stabilityProperties (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hIc : IntegralClosureProperties k) (hT : TorusPresentationProperties k) (hK : PreservationProperties k)
     (hA : PowerSeriesMapProperties k) (hC : ChainProperties k) (hM : ModelProperties k) (hCG : ClosureExtensionOfIdeal k) : StabilityProperties k :=
   ⟨StrictStability.isStrictlyStable_iff_isStable_and_strictlyStabilizesIdeal k hT hIc,

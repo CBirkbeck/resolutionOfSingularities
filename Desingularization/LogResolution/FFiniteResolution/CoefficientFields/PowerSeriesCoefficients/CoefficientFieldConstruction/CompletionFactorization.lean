@@ -26,14 +26,14 @@ theorem exists_toCompletion_eq (hc : ThickLocalUniformization.IsCompleteValuatio
     rw [← nnnorm_toCompletion w, map_sub]
     have : toCompletion w (x m) - toCompletion w (x n) = -(z - toCompletion w (x m)) + (z - toCompletion w (x n)) := by ring
     rw [this]
-    refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans ?_
-    rw [nnnorm_neg]
+    refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans ?_
+    rw [nnNorm_neg]
     exact max_le_max (hx m) (hx n)
   obtain ⟨y, hy⟩ := hc x fun ε hε => by
     obtain ⟨N, hN⟩ := hsmall ε hε
     exact ⟨N, fun m hm n hn => lt_of_le_of_lt (hcau m n) (max_lt (hN m hm) (hN n hn))⟩
   refine ⟨y, ?_⟩
-  rw [eq_comm, ← sub_eq_zero, ← nnnorm_eq_zero]
+  rw [eq_comm, ← sub_eq_zero, ← nnNorm_eq_zero]
   refine le_antisymm (le_of_forall_pos_le_add fun ε hε => ?_) zero_le
   rw [zero_add]
   obtain ⟨N1, hN1⟩ := hsmall ε hε
@@ -41,7 +41,7 @@ theorem exists_toCompletion_eq (hc : ThickLocalUniformization.IsCompleteValuatio
   set n := max N1 N2
   have : z - toCompletion w y = (z - toCompletion w (x n)) + toCompletion w (x n - y) := by rw [map_sub]; ring
   rw [this]
-  refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans
+  refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans
     (max_le ((hx n).trans (hN1 n (le_max_left _ _)).le) ?_)
   rw [nnnorm_toCompletion]
   exact (hN2 n (le_max_right _ _)).le

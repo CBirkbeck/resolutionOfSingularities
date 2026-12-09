@@ -22,6 +22,7 @@ namespace ChartFormCorrespondence
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {Vp : PerfectCompleteValuation p O}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ChartFormCorrespondence.constantCoeff_teichmuller (c : O) : WittVector.constantCoeff (WittVector.teichmuller p c) = c := by
   rw [WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero]
 
@@ -32,6 +33,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rw [map_mul]; exact mul_le_of_le_one_left zero_le (Vp.le_one _)
   · rw [map_mul]; exact mul_le_of_le_one_left zero_le (Vp.le_one _)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ChartFormCorrespondence.constantCoeff_mem_span_pair {a ξ x : WittVector p O} (h : x ∈ Ideal.span ({a, ξ} : Set (WittVector p O))) :
     WittVector.constantCoeff x ∈
       Ideal.span ({WittVector.constantCoeff a, WittVector.constantCoeff ξ} : Set O) := by
@@ -79,7 +81,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hL : IsLift Vp C k τ₀) (hd : IsDistinguished Vp (k (C.definingEquation p))) (hc1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.Corresponds Vp C k s1) (hc2 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.Corresponds Vp C k s2)
     (l : Fin n) (hl : l ∈ C.xs) :
     Vp.v (s2 (C.coord l) - s1 (C.coord l)) ≤ Vp.v (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt C s1) * Vp.v (s1 (C.coord l)) := by
-  obtain ⟨-, h2⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.correspondenceDistanceOfUniformNear Vp n S hAC C k k τ₀ τ₀ s1 s2 hL hL hd hd hc1 hc2
+  obtain ⟨-, h2⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.correspondenceDistanceOfUniformNear Vp n S hAC C k k τ₀ τ₀ s1 s2 hL hL hd hd hc1 hc2
   have hsc := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.isNear_self Vp C k
   have h0 := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.chartDistance_self Vp C k
   have e := h2 hsc (by rw [h0]; exact zero_lt_one)
@@ -88,7 +90,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hterm : Vp.v (s2 (C.coord l) - s1 (C.coord l)) / Vp.v (s1 (C.logFactor l)) ≤ Vp.v (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt C s1) :=
     le_trans (Finset.le_sup (f := fun i => Vp.v (s2 (C.coord i) - s1 (C.coord i)) / Vp.v (s1 (C.logFactor i)))
       (Finset.mem_univ l)) hdB
-  have hν : C.logFactor l = C.coord l := if_pos hl
+  have hν : C.logFactor l = C.coord l := ite_eq_left hl
   rw [hν] at hterm
   have hne : s1 (C.coord l) ≠ 0 := fun h0 => hc1.1.1 (by
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt

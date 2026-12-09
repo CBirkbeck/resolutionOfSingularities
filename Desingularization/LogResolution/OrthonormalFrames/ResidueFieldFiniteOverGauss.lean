@@ -17,7 +17,7 @@ private lemma not_linearIndependent_of_mul_mem_span {R M S : Type*} [CommRing R]
     ¬ LinearIndependent R f := by
   classical
   intro hli
-  letI : Module R S := Module.compHom S (ψ.comp (algebraMap R M))
+  let : Module R S := Module.compHom S (ψ.comp (algebraMap R M))
   have hsm : ∀ (r : R) (s : S), r • s = ψ (algebraMap R M r) * s := fun _ _ => rfl
   set g : Fin (d + 1) → S := fun k => ψ (algebraMap R M (q k) * f k) with hg
   have hgli : LinearIndependent R g := by
@@ -78,16 +78,16 @@ theorem exists_not_linearIndependent_of_residueFieldFiniteOverGauss [Fact p.Prim
   classical
   obtain ⟨W, hW, hWr⟩ := exists_polynomial_lift_of_mem_adjoin_frameVectorReduction hR hFlagBasis wb hwb
   set wK : Fin m → T.KK := fun i => evalAmbient (W i) (fun I => (hW i I).1) (frameVectorAmbient hFlagBasis) with hwK
-  have hw1 : ∀ i, ‖(wK i : P)‖ ≤ 1 := fun i => norm_evalAmbient_le_one hR hFlagBasis (W i) (hW i)
+  have hw1 : ∀ i, ‖(wK i : P)‖ ≤ 1 := fun i => norm_evalAmbient_le_one hFlagBasis (W i) (hW i)
   have hwr : ∀ i, (wb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restrictTaylor (wK i)) := fun i => (hWr i).symm
   have hG : IsGaussVariables T.K' (fun i => (wK i : P)) := isGaussVariables_of_algebraicIndependent_reduction hR wK hw1 wb hwr hind
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
-  haveI : CompleteSpace T.KK := by exact T.closed.completeSpace_coe
-  haveI : CharP T.KK p := (RingHom.charP_iff_charP T.KK.subtype p).2 inferInstance
-  haveI : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
+  have : CompleteSpace T.KK := by exact T.closed.completeSpace_coe
+  have : CharP T.KK p := (RingHom.charP_iff_charP T.KK.subtype p).2 inferInstance
+  have : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
   have hK'c : IsClosed ((T.K'.comap T.KK.subtype : Subfield T.KK) : Set T.KK) := by
-    haveI : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
-    exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtype_val
+    have : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
+    exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtypeVal
   have hGE : IsGaussVariables (T.K'.comap T.KK.subtype) wK := by
     refine ⟨hw1, fun Q hQ I => ?_⟩
     have h1 := hG.2 (MvPolynomial.map T.KK.subtype Q) (fun J => by rw [MvPolynomial.coeff_map]; exact hQ J) I
@@ -144,9 +144,9 @@ theorem exists_not_linearIndependent_of_residueFieldFiniteOverGauss [Fact p.Prim
         MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) * β i := by
     intro k
     have hx1 : ‖((MvPolynomial.eval wK (Q k) * z k : T.KK) : P)‖ ≤ 1 := by
-      rw [Subfield.coe_mul, norm_mul]; exact mul_le_one₀ (hQn k) (norm_nonneg _) (hz1 k)
+      rw [Subfield.coe_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hQn k)).trans (hz1 k)
     have hterm : ∀ i, ‖((MvPolynomial.eval wK (Pp k i) * b i : T.KK) : P)‖ ≤ 1 := fun i => by
-      rw [Subfield.coe_mul, norm_mul]; exact mul_le_one₀ (hPn k i) (norm_nonneg _) (hbF i).2
+      rw [Subfield.coe_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hPn k i)).trans (hbF i).2
     have hy1 : ‖((∑ i, MvPolynomial.eval wK (Pp k i) * b i : T.KK) : P)‖ ≤ 1 := by
       have e : ((∑ i, MvPolynomial.eval wK (Pp k i) * b i : T.KK) : P) =
           ∑ i, ((MvPolynomial.eval wK (Pp k i) * b i : T.KK) : P) := map_sum T.KK.subtype _ _

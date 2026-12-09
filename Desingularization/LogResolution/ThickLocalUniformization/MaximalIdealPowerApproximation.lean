@@ -15,6 +15,7 @@ theorem exists_sub_algebraMap_mem_pow (c : AdicCompletion (maximalIdeal R) R) (n
   obtain ⟨s, rfl⟩ := AdicCompletion.mk_surjective (maximalIdeal R) R c
   exact ⟨s n, ExtensionToCompletion.mk_sub_algebraMap_mem_map_pow _ (IsNoetherian.noetherian _) s n⟩
 
+omit [IsNoetherianRing R] in
 theorem mem_maximalIdeal_pow_of_algebraMap_mem_pow (r : R) (n : ℕ)
     (h : algebraMap R (AdicCompletion (maximalIdeal R) R) r ∈
       (Ideal.map (algebraMap R (AdicCompletion (maximalIdeal R) R)) (maximalIdeal R)) ^ n) :
@@ -49,6 +50,7 @@ theorem isLocalRing_of_isUnit_coe (B : Subring (AdicCompletion (maximalIdeal R) 
 
 variable (B : Subring (AdicCompletion (maximalIdeal R) R)) (hB : ∀ r : R, algebraMap R _ r ∈ B)
 
+omit [IsNoetherianRing R] in
 theorem coe_mem_pow_of_mem_map_pow (n : ℕ) (b : B)
     (h : b ∈ ((maximalIdeal R).map ((algebraMap R _).codRestrict B hB)) ^ n) :
     (b : AdicCompletion (maximalIdeal R) R) ∈
@@ -56,6 +58,7 @@ theorem coe_mem_pow_of_mem_map_pow (n : ℕ) (b : B)
   have := Ideal.mem_map_of_mem B.subtype h
   rwa [Ideal.map_pow, Ideal.map_map] at this
 
+omit [IsNoetherianRing R] in
 theorem exists_sub_mem_map_maximalIdeal_pow (h1 : ∀ b : B, ∃ r : R, b - (algebraMap R _).codRestrict B hB r ∈
       (maximalIdeal R).map ((algebraMap R _).codRestrict B hB)) (k : ℕ) (b : B) :
     ∃ r : R, b - (algebraMap R _).codRestrict B hB r ∈
@@ -144,7 +147,7 @@ theorem dvd_of_coe_dvd [IsNoetherianRing B] [IsLocalRing B]
 end
 
 theorem mem_sup_sq_of_sub_initialValue_mem {κ A B : Type u} [Field κ] [CommRing A] [Algebra κ A] {I : Ideal A} [CommRing B] (ι : A →+* B)
-    (M K : Ideal B) (hMK : M ≤ K) (hι : ∀ a ∈ I, ι a ∈ M) (P : ImplicitPresentation κ I) (w : Fin P.m → B) (Φ : Fin P.r → B)
+    (M K : Ideal B) (_ : M ≤ K) (hι : ∀ a ∈ I, ι a ∈ M) (P : ImplicitPresentation κ I) (w : Fin P.m → B) (Φ : Fin P.r → B)
     (hw : ∀ a, w a ∈ K) (hΦ1 : ∀ l, Φ l - ι (algebraMap κ A (P.φ l 0)) ∈ K)
     (hΦ2 : ∀ l, Φ l - ι (algebraMap κ A (P.φ l 0)) - ∑ i, ι (algebraMap κ A (P.φ l (Finsupp.single i 1))) *
       (ι (P.y₀ (P.arg l i)) + w (P.arg l i)) ∈ K ^ 2)

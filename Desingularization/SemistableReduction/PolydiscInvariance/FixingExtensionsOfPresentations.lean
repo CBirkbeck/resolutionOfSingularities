@@ -56,6 +56,7 @@ theorem hasCoeffsIn_map_of_isVariableTorus {s : ℕ} {v : Fin s → K'} {b : Fin
   · exact hiB f hf
   · exact B.zero_mem
 
+omit hiB in
 theorem mapsToUnitMultiple_map_of_isVariableTorus {s : ℕ} {v : Fin s → K'} {b : Fin s} {τ' : SeriesAlgHom k K' Unit} (h : IsVariableTorus i v b τ') (a : K) :
     MapsToUnitMultiple (B : Set K') τ' (i a) := ⟨1, fun d => by
   classical
@@ -76,7 +77,7 @@ theorem mapsToUnitMultiple_var_of_isVariableTorus {s : ℕ} {v : Fin s → K'} {
     (h : IsVariableTorus i v b τ') (t : Fin s) : MapsToUnitMultiple (B : Set K') τ' (v t) := by
   classical
   by_cases hb : t = b
-  · refine ⟨1 + X (), fun d => ?_, by simp, by rw [h.2, if_pos hb]⟩
+  · refine ⟨1 + X (), fun d => ?_, by simp, by rw [h.2, ite_eq_left hb]⟩
     rw [map_add, coeff_one, coeff_X]; split_ifs
     · exact B.add_mem B.one_mem B.one_mem
     · exact B.add_mem B.one_mem B.zero_mem
@@ -85,7 +86,7 @@ theorem mapsToUnitMultiple_var_of_isVariableTorus {s : ℕ} {v : Fin s → K'} {
   · exact ⟨1, fun d => by
       rw [coeff_one]; split_ifs
       · exact B.one_mem
-      · exact B.zero_mem, map_one _, by rw [h.2, if_neg hb, mul_one]⟩
+      · exact B.zero_mem, map_one _, by rw [h.2, ite_eq_right hb, mul_one]⟩
 
 theorem preservesCoeffs_adjoin_image_union (hK : CoeffPreservationProperties k) (hSA : CoeffSpanProperties k) {s : ℕ} (i : K →ₐ[k] K') (v : Fin s → K') (hv0 : ∀ t, v t ≠ 0)
     {R : Subalgebra k K} {p : K} {E : Set K'}

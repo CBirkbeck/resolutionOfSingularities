@@ -60,6 +60,7 @@ theorem embedding_mem_of_isClosed (hT : HenselianFunctionsAreRestrictedPowerSeri
 theorem append_one_one {m e : ℕ} : Fin.append (1 : Fin m → ℝ≥0) (1 : Fin e → ℝ≥0) = 1 := by
   funext i; refine Fin.addCases (fun i => ?_) (fun i => ?_) i <;> simp
 
+omit [CompleteSpace Ω] in
 theorem isGaussTuple_append_extraVariables_adjoinTuple (Y : PushedEmbedding X) (hga : IsGaussTuple (normValuation Ω) K.val a 1) :
     IsGaussTuple (normValuation Ω) (adjoinTuple K (Fin.append ![Y.u] Y.s')).val (Fin.append a Y.c) 1 := by
   have h3 : IsGaussTuple (normValuation Ω) (adjoinTuple K a).val (Fin.append (Fin.append ![Y.u] Y.s') Y.c)

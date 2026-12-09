@@ -8,6 +8,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_isNormalAffineChart_of_mem {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) :
     ∃ A : Subalgebra k K, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A ∧ R ∈ spec A ∧ spec A ⊆ W := by
   obtain ⟨⟨s, -, -, hc, e⟩, -⟩ := hW
@@ -15,10 +16,12 @@ theorem exists_isNormalAffineChart_of_mem {W : PointSpace k K} (hW : IsNormalVar
   obtain ⟨A, hA, hRA⟩ := Set.mem_iUnion₂.1 hR
   exact ⟨A, hc A hA, hRA, by rw [e]; exact Set.subset_biUnion_of_mem hA⟩
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_mem {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsLocalSubalgebra R := by
   obtain ⟨A, -, hRA, -⟩ := exists_isNormalAffineChart_of_mem hW hR
   exact (NormalAffineChart.mem_spec_iff.1 hRA).1
 
+omit [FaithfulSMul k K] in
 theorem subset_of_isCoherentIdeal {W : PointSpace k K} (hW : IsNormalVariety W) {J : IdealSheaf k K} (hJ : IsCoherentIdeal W J) {R : Subalgebra k K}
     (hR : R ∈ W) : J R ⊆ R := by
   obtain ⟨A, hA, hRA, hAW⟩ := exists_isNormalAffineChart_of_mem hW hR
@@ -32,6 +35,7 @@ theorem subset_of_isCoherentIdeal {W : PointSpace k K} (hW : IsNormalVariety W) 
   | add a b _ _ ha hb => exact add_mem ha hb
   | smul r a _ ha => rw [Subalgebra.smul_def, smul_eq_mul]; exact mul_mem r.2 ha
 
+omit [FaithfulSMul k K] in
 theorem toFun_neg (w : LocalSeminorm k K) {x : K} (hx : x ∈ w.R) : w.v (-x) = w.v x := by
   have hm : (-1 : K) ∈ w.R := neg_mem (one_mem _)
   have h1 : w.v (-1) = 1 := by
@@ -40,6 +44,7 @@ theorem toFun_neg (w : LocalSeminorm k K) {x : K} (hx : x ∈ w.R) : w.v (-x) = 
     nlinarith [w.nonneg (-1)]
   rw [neg_eq_neg_one_mul, w.mul _ hm _ hx, h1, one_mul]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_point_of_toFun_ne_zero {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) (h : w.v x ≠ 0) : IsUnitIn w.R x := by
   by_contra h'; exact h ((w.supp x hx).2 h')
 
@@ -55,15 +60,18 @@ def unitBall (w : LocalSeminorm k K) : Subalgebra k K where
     exact ⟨add_mem ha hb, (w.add a ha b hb).trans (max_le ha1 hb1)⟩
   algebraMap_mem' c := ⟨w.R.algebraMap_mem c, w.triv c⟩
 
+omit [FaithfulSMul k K] in
 theorem toFun_inv_mul_toFun_of_isUnitIn {w : LocalSeminorm k K} {x : K} (hx : IsUnitIn w.R x) : w.v x⁻¹ * w.v x = 1 := by
   rw [← w.mul _ hx.2.2 _ hx.1, inv_mul_cancel₀ hx.2.1, w.one]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_unitBall_of_toFun_eq_one {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) (h1 : w.v x = 1) : IsUnitIn (unitBall w) x := by
   have hu := isUnitIn_point_of_toFun_ne_zero hx (by rw [h1]; exact one_ne_zero)
   have := toFun_inv_mul_toFun_of_isUnitIn hu
   rw [h1, mul_one] at this
   exact ⟨⟨hx, h1.le⟩, hu.2.1, ⟨hu.2.2, this.le⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_unitBall (w : LocalSeminorm k K) : IsLocalSubalgebra (unitBall w) := by
   rintro x ⟨hx, hx1⟩
   rcases hx1.lt_or_eq with h | h
@@ -82,6 +90,7 @@ theorem isLocalSubalgebra_unitBall (w : LocalSeminorm k K) : IsLocalSubalgebra (
     exact isUnitIn_unitBall_of_toFun_eq_one hm (le_antisymm e1 e2)
   · left; exact isUnitIn_unitBall_of_toFun_eq_one hx h
 
+omit [FaithfulSMul k K] in
 theorem unitBall_dominates_of_isCentredAt {w : LocalSeminorm k K} {R : Subalgebra k K} (c : w.IsCentredAt R) : Dominates (unitBall w) R := by
   refine ⟨fun x hx => ⟨c.1 hx, (c.2 x hx).1⟩, ?_⟩
   rintro x ⟨hx, hnu⟩
@@ -91,6 +100,7 @@ theorem unitBall_dominates_of_isCentredAt {w : LocalSeminorm k K} {R : Subalgebr
   have h2 := hu.2.2.2
   nlinarith [w.nonneg x, w.nonneg x⁻¹]
 
+omit [FaithfulSMul k K] in
 theorem eq_of_isCentredAt {W : PointSpace k K} (hW : IsNormalVariety W) {w : LocalSeminorm k K} {R R' : Subalgebra k K} (hR : R ∈ W)
     (hR' : R' ∈ W) (c : w.IsCentredAt R) (c' : w.IsCentredAt R') : R = R' := by
   obtain ⟨O, hO, hd⟩ := AwayLocalization.exists_isValuationSubalgebra_dominates (isLocalSubalgebra_unitBall w)

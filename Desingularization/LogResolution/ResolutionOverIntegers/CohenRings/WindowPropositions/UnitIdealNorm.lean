@@ -34,9 +34,9 @@ theorem toFun_restrict {Kb K : Type u} [Field Kb] [Algebra kb Kb] [Field K] [Alg
   unfold TiltPoint.seminorm
   by_cases hgm : f ∈ τ.R
   · have hg' : ib f ∈ z.R := by rw [hτR] at hgm; exact hgm
-    rw [dif_pos hg', dif_pos hgm, hτη f hgm hg']
+    rw [dite_eq_left hg', dite_eq_left hgm, hτη f hgm hg']
   · have hg' : ib f ∉ z.R := fun h => hgm (by rw [hτR]; exact h)
-    rw [dif_neg hg', dif_neg hgm]
+    rw [dite_eq_right hg', dite_eq_right hgm]
 
 theorem over_restrictPoint {Kb K : Type u} [Field Kb] [Algebra kb Kb] [Field K] [Algebra kb K] (ib : Kb →ₐ[kb] K)
     {z : TiltPoint Vp kb K} {ζ : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.SeminormPoint kb K} {τ : TiltPoint Vp kb Kb} (hzw : LiesOverSeminormPoint z ζ) (hτ : TiltPointRestriction.IsRestriction ib z τ) :
@@ -136,6 +136,7 @@ theorem eq_of_reflTransGen {PY : Type u} (R : PY → PY → Prop) (g : PY → �
 
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
+omit [FaithfulSMul k K] in
 theorem invariantIdeal_one {j : ℕ} (G : TorusGrading k K j) (V : PointSpace k K) : G.IsHomogeneousIdeal V (unitIdeal : IdealSheaf k K) := by
   intro A _ _ _
   refine ⟨{1}, ?_, ?_, ?_⟩
@@ -148,6 +149,7 @@ theorem invariantIdeal_one {j : ℕ} (G : TorusGrading k K j) (V : PointSpace k 
   · intro R _
     exact (ToricResolution.SimplicialReduction.spanIn_singleton_one R).symm
 
+omit [FaithfulSMul k K] in
 theorem cosupportedIn_one_pullback {j : ℕ} (F : EquivariantBoundaryVariety k K j) (V : PointSpace k K) :
     IsCosupportedIn V (unitIdeal : IdealSheaf k K) (pullback F.X F.π) := by
   intro R _ f hf
@@ -177,6 +179,7 @@ theorem unitNorm_one {W : PointSpace k K} {P : UntiltPoint Vp k K t} (h : ∃ R 
   refine ⟨⟨R, hR, hc, 1, R.one_mem, hv.symm⟩, ?_⟩
   rintro r' ⟨R', -, hc', f, hf, rfl⟩
   exact (hc'.2 f hf).1
+omit [FaithfulSMul k K] in
 theorem isStable_one {j : ℕ} (F : EquivariantBoundaryVariety k K j) (om : UntiltPointRel Vp k K t) (V : PointSpace k K) (T : IdealSheaf k K) :
     IsMonomialRadiusStable F om V T V (unitIdeal : IdealSheaf k K) := by
   refine ⟨ToricResolution.SimplicialReduction.isCoherentIdeal_unitIdeal V, invariantIdeal_one F.G V, cosupportedIn_one_pullback F V, ?_⟩
@@ -188,6 +191,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] {red : Λ →+* kb} {m : ℕ} {t : Fin m → Λ}
   {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j} {eqv : PointSpace Λ KV → Prop}
   {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om omD : UntiltPointRel Vp Λ KV t}
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] [FaithfulSMul Λ KV] in
 theorem exists_chain_of_lies (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) {ζ : yy.A.Point} {P : UntiltPoint Vp Λ KV t} (h : SeminormPointLiesOver yy ζ P) :
     ∃ (z : TubeTiltPoint Vp yy.A) (P' : UntiltPoint Vp Λ yy.tiltData.Kh t) (τ : TiltPoint Vp kb yy.tiltData.Kb) (wb : LocalSeminorm kb yy.tiltData.Kb),
       ζ ∈ yy.A.F.tube yy.A.space ∧ P ∈ boundaryPoints (Vp := Vp) (t := t) F V ∧ LiesOverSeminormPoint z.1 ζ ∧ UntiltPointRestriction.IsRestriction yy.tiltData.ι P' P ∧
@@ -196,6 +200,7 @@ theorem exists_chain_of_lies (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) {ζ : 
   obtain ⟨P', τ, h1, h2, h3⟩ := (yy.lies_eq z ⟨P, hP⟩).1 hl
   exact ⟨z, P', τ, _, hζ, hP, hz, h1, h2, h3, over_restrictPoint yy.ib hz h2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] [FaithfulSMul Λ KV] in
 theorem isConstOnUnitBall_iff_isDominatedAt_oneIdeal_of_forall (hstd : TiltStandingHypotheses Vp red F eqv V Tv r₀ om omD) (yy : TiltFrame Vp Λ kb red F V Tv r₀ omD)
     (hSt : yy.A.IsStable yy.A.oneIdeal) (hN : normalizedBlowup V (unitIdeal : IdealSheaf Λ KV) = V)
     (hB : ∀ (I J : IdealSheaf Λ KV) (I' J' : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IdealSheaf kb yy.A.K), IsMonomialRadiusStable F om V Tv V I → IsMonomialRadiusStable F om V Tv V J →

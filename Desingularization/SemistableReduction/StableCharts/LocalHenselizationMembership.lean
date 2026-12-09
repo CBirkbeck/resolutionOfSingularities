@@ -9,11 +9,13 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 
 section
 variable (w : Valuation Ω ℝ≥0)
+omit [IsUltrametricDist Ω] in
 theorem localHenselization_mono {B B' : Subalgebra k Ω} (h : B ≤ B') : localHenselization w B ⊆ localHenselization w B' := by
   rintro g ⟨G, θ₀, θ, hm, hco, h0, he, hd, hθ, hg⟩
   exact ⟨G, θ₀, θ, hm, fun i => localizationAtCenter_mono w h (hco i), localizationAtCenter_mono w h h0, he, hd, hθ,
     localizationAtCenter_mono w (sup_le_sup_right h _) hg⟩
 
+omit [IsUltrametricDist Ω] in
 theorem localizationAtCenter_subset_localHenselization (B : Subalgebra k Ω) : localizationSetAtCenter w B ⊆ localHenselization w B := by
   intro g hg
   refine ⟨Polynomial.X, 0, 0, Polynomial.monic_X, fun _ => ?_, ⟨0, zero_mem _, 1, one_mem _, map_one w, by simp⟩,
@@ -23,8 +25,9 @@ theorem localizationAtCenter_subset_localHenselization (B : Subalgebra k Ω) : l
   · exact ⟨1, one_mem _, 1, one_mem _, map_one w, by simp⟩
   · exact ⟨0, zero_mem _, 1, one_mem _, map_one w, by simp⟩
 
+omit [IsUltrametricDist Ω] in
 theorem mem_localHenselization_of_mem (B : Subalgebra k Ω) : ∀ f ∈ B, f ∈ localHenselization w B :=
-  fun f hf => localizationAtCenter_subset_localHenselization w B (le_centerSubalgebra w B hf)
+  fun _ hf => localizationAtCenter_subset_localHenselization w B (le_centerSubalgebra w B hf)
 end
 
 theorem symm_eq_isometricFamily_symm {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} (Φ : IsometricFamily K a) (h : Ω ≃ₐ[k] Ω)

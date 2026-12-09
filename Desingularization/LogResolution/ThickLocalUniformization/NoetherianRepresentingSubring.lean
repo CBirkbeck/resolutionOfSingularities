@@ -119,8 +119,8 @@ theorem existsNoetherianRepresentingSubring : ExistsNoetherianRepresentingSubrin
     · exact hwc a
     · exact (hevB _).trans (hΦ l).symm
   have hKM : K ≤ M := by
-    refine Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian K)
-      (IsLocalRing.maximalIdeal_le_jacobson ⊥) (sup_le le_sup_left (Ideal.span_le.2 ?_))
+    refine Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian K)
+      (((IsLocalRing.maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot) (sup_le le_sup_left (Ideal.span_le.2 ?_))
     rintro _ ⟨a, rfl⟩
     have hXl : ∀ l i, (evB.comp (ρ l)) (MvPowerSeries.X i) ∈ K := fun l i => by
       rw [RingHom.comp_apply, hρX]; exact hXK _

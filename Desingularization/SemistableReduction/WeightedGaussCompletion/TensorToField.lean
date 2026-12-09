@@ -17,8 +17,7 @@ lemma tensorLiftTangent_tmul (c : P) (h : K) : tensorLiftTangent T (c ⊗ₜ h) 
   simp [tensorLiftTangent, Algebra.smul_def]
 
 lemma isBdd_tensorLiftTangent (x : P ⊗[k] K) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (tensorLiftTangent T x) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_zero
+  induction x using TensorProduct.inductionOn with
   | tmul c h =>
     rw [tensorLiftTangent_tmul]
     exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul c (isBounded_tangent T h)
@@ -34,6 +33,7 @@ lemma tensorToField_apply (x : P ⊗[k] K) : tensorToField T G x = G.ψ ⟨tenso
 lemma norm_tensorToField (x : P ⊗[k] K) : ‖tensorToField T G x‖ = Desingularization.NonarchimedeanAnalysis.supNorm (tensorLiftTangent T x) := by
   rw [tensorToField_apply, G.iso]
 
+omit [IsUltrametricDist P] in
 lemma exists_eq_sum_tmul (x : P ⊗[k] K) : ∃ (r : ℕ) (c : Fin r → P) (h : Fin r → K),
     x = ∑ s, c s ⊗ₜ h s := by
   classical
@@ -45,6 +45,7 @@ lemma exists_eq_sum_tmul (x : P ⊗[k] K) : ∃ (r : ℕ) (c : Fin r → P) (h :
 noncomputable def tensorCongrLeft (g : P ≃ₐ[k] P) : P ⊗[k] K ≃ₐ[k] P ⊗[k] K :=
   Algebra.TensorProduct.congr g AlgEquiv.refl
 
+omit [IsUltrametricDist P] in
 lemma tensorCongrLeft_tmul (g : P ≃ₐ[k] P) (c : P) (h : K) : tensorCongrLeft g (c ⊗ₜ h) = g c ⊗ₜ h := rfl
 
 lemma norm_tensorToField_tensorCongrLeft (g : P ≃ₐ[k] P) (hW : PreservesSupNorm T.Φ g) (x : P ⊗[k] K) :
@@ -54,16 +55,16 @@ lemma norm_tensorToField_tensorCongrLeft (g : P ≃ₐ[k] P) (hW : PreservesSupN
   simp only [tensorCongrLeft_tmul, tensorLiftTangent_tmul]
   exact hW r c h
 
+omit [IsUltrametricDist P] in
 lemma tensorCongrLeft_mul (g g' : P ≃ₐ[k] P) (x : P ⊗[k] K) :
     tensorCongrLeft (g * g') x = tensorCongrLeft g (tensorCongrLeft g' x) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | tmul c h => rfl
   | add x y hx hy => simp only [map_add, hx, hy]
 
+omit [IsUltrametricDist P] in
 lemma tensorCongrLeft_one (x : P ⊗[k] K) : tensorCongrLeft (1 : P ≃ₐ[k] P) x = x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | tmul c h => rfl
   | add x y hx hy => simp only [map_add, hx, hy]
 end
@@ -130,14 +131,15 @@ end
 section
 variable {F : Type u} [Field F] (R : Subring F) (L : Subfield F) (hRL : ∀ x ∈ R, x ∈ L)
 
+@[instance_reducible]
 noncomputable def subringAlgebra : Algebra R L := (R.subtype.codRestrict L fun r => hRL r.1 r.2).toAlgebra
 
 lemma coe_algebraMap_subringAlgebra (r : R) : ((@algebraMap R L _ _ (subringAlgebra R L hRL) r : L) : F) = r := rfl
 
 lemma isFractionRing_subringAlgebra (hfrac : ∀ z ∈ L, ∃ a ∈ R, ∃ b ∈ R, z = a / b) :
     @IsFractionRing R _ L _ (subringAlgebra R L hRL) := by
-  letI := subringAlgebra R L hRL
-  haveI : FaithfulSMul R L := by
+  let := subringAlgebra R L hRL
+  have : FaithfulSMul R L := by
     rw [faithfulSMul_iff_algebraMap_injective]
     intro x y hxy
     apply Subtype.ext
@@ -154,8 +156,8 @@ noncomputable def fractionFieldAutHom (hfrac : ∀ z ∈ L, ∃ a ∈ R, ∃ b �
 
 lemma fractionFieldAutHom_apply_coe (hfrac : ∀ z ∈ L, ∃ a ∈ R, ∃ b ∈ R, z = a / b) (f : R ≃+* R) (r : R) :
     ((fractionFieldAutHom R L hRL hfrac f ⟨r.1, hRL r.1 r.2⟩ : L) : F) = (f r : F) := by
-  letI := subringAlgebra R L hRL
-  haveI := isFractionRing_subringAlgebra R L hRL hfrac
+  let := subringAlgebra R L hRL
+  have := isFractionRing_subringAlgebra R L hRL hfrac
   have e : (⟨r.1, hRL r.1 r.2⟩ : L) = algebraMap R L r := rfl
   rw [e]
   change ((IsFractionRing.ringEquivOfRingEquiv f (algebraMap R L r) : L) : F) = _

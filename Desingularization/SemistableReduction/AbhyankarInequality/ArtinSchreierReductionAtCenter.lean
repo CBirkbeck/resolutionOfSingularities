@@ -6,9 +6,11 @@ namespace Desingularization.SemistableReduction.ImmediateExtensions.ArtinSchreie
 
 variable {C : Type u} [Field C] [IsAlgClosed C] {p : ℕ} [hp : Fact p.Prime] [CharP C p]
 
+omit [IsAlgClosed C] in
 theorem coeff_one_pow_eq_zero (S : C[X]) : (S ^ p).coeff 1 = 0 := by
-  rw [← map_frobenius_expand p, coeff_map, coeff_expand hp.out.pos, if_neg hp.out.not_dvd_one, map_zero]
+  rw [← map_frobenius_expand p, coeff_map, coeff_expand hp.out.pos, ite_eq_right hp.out.not_dvd_one, map_zero]
 
+omit [IsAlgClosed C] in
 theorem coeff_pow_pow_succ (S : C[X]) (j : ℕ) : (S ^ p).coeff (p ^ (j + 1)) = S.coeff (p ^ j) ^ p := by
   rw [← map_frobenius_expand p, coeff_map, pow_succ, coeff_expand_mul hp.out.pos, frobenius_def]
 
@@ -17,6 +19,7 @@ theorem rootSumCoeff_pow_eq (N : ℕ) (S : C[X]) (hS : S.coeff (p ^ N) = 0) : ro
   rw [Finset.sum_range_succ', Finset.sum_range_succ]
   simp only [one_mul, pow_zero, coeff_one_pow_eq_zero, pPowRoot_zero, add_zero, hS, coeff_pow_pow_succ, pPowRoot_succ_pow]
 
+omit [IsAlgClosed C] [CharP C p] in
 theorem natDegree_le_of_natDegree_pow_sub_self_le {N : ℕ} (R : C[X]) (h : (R ^ p - R).natDegree ≤ N) : R.natDegree ≤ N := by
   by_cases h0 : R.natDegree = 0
   · omega
@@ -44,6 +47,7 @@ theorem exists_eq_sum_reducedCoeff_add_pow_sub_self (N : ℕ) (P : C[X]) (hP : P
   simp only [hback, add_comp, sub_comp, pow_comp, hQ] at h3
   rw [add_sub_assoc]; exact h3
 
+omit [IsAlgClosed C] in
 theorem natDegree_sum_C_mul_X_sub_C_pow_le (N : ℕ) (b : ℕ → C) (c : C) :
     (∑ i ∈ Finset.range (N + 1), Polynomial.C (b i) * (X - Polynomial.C c) ^ i).natDegree ≤ N := by
   refine natDegree_sum_le_of_forall_le _ _ fun i hi => ?_
@@ -77,7 +81,7 @@ theorem artinSchreierReductionAtCenter (p : ℕ) [hp : Fact p.Prime] : ArtinSchr
       conv_rhs => rw [← e]
       rw [← pow_mul, ← pow_add, Nat.add_sub_cancel' hjN]
   · intro i c h
-    simp only [reducedCoeff, if_pos h]
+    simp only [reducedCoeff, ite_eq_left h]
   · intro c
     exact exists_eq_sum_reducedCoeff_add_pow_sub_self N P hPN c
   · intro c c'
@@ -86,7 +90,7 @@ theorem artinSchreierReductionAtCenter (p : ℕ) [hp : Fact p.Prime] : ArtinSchr
       with hQ
     refine ⟨fun j => pPowRoot p j ((taylor c' Q).coeff (p ^ j)), ?_, fun j => by rw [pPowRoot_pow_pow_eq_self, taylor_coeff]⟩
     have hRdeg : R.natDegree ≤ N := by
-      refine natDegree_le_of_natDegree_pow_sub_self_le R ?_
+      refine natDegree_le_of_natDegree_pow_sub_self_le (p := p) R ?_
       have : R ^ p - R = P - Q := by rw [hR]; abel
       rw [this]
       exact (natDegree_sub_le _ _).trans (max_le hPN (natDegree_sum_C_mul_X_sub_C_pow_le N _ c))
@@ -98,7 +102,7 @@ theorem artinSchreierReductionAtCenter (p : ℕ) [hp : Fact p.Prime] : ArtinSchr
       conv_lhs => rw [hR]
       rw [map_sub, map_add, taylor_pow]
     have hb : reducedCoeff p N 1 (taylor c' P) = rootSumCoeff p N 1 (taylor c' P) := by
-      simp only [reducedCoeff]; rw [if_neg (by rw [not_or, not_lt]; exact ⟨hp.out.not_dvd_one, by omega⟩)]
+      simp only [reducedCoeff]; rw [ite_eq_right (by rw [not_or, not_lt]; exact ⟨hp.out.not_dvd_one, by omega⟩)]
     show reducedCoeff p N 1 (taylor c' P) = _
     rw [hb, htay, rootSumCoeff_sub, rootSumCoeff_add, rootSumCoeff_pow_eq N _ hcoeff, add_sub_cancel_right]
     simp only [rootSumCoeff, one_mul]

@@ -8,7 +8,7 @@ theorem existsLogChartNearPoint_of_etaleOverMonomialSubalgebra (k : Type u) [Fie
     (hE : EtaleLogCharts.EtaleOverMonomialSubalgebra k) : ExistsLogChartNearPoint k :=
   EtaleLogCharts.existsLogChartNearPoint_of_monomialsLinearIndependent k hB (EtaleLogCharts.monomialsLinearIndependent_of_dimensionFormula k hB hD) hE
 
-theorem existsLogChartNearPoint_of_dimensionFormula (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : Desingularization.SemistableReduction.BirationalAlgebra.NormalVarietyProperties k)
+theorem existsLogChartNearPoint_of_dimensionFormula (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (_ : Desingularization.SemistableReduction.BirationalAlgebra.NormalVarietyProperties k)
     (hD : DimensionFormula k) (hU : EtaleOfFormallyUnramifiedOverNormalDomain.{u}) (hN : SaturatedMonoidAlgebraIsNormal k) : ExistsLogChartNearPoint k :=
   existsLogChartNearPoint_of_etaleOverMonomialSubalgebra k hB hD (EtaleLogCharts.etaleOverMonomialSubalgebra_of_saturatedIsNormal k hB hU hN)
 

@@ -29,12 +29,15 @@ theorem div_pow_ne_zero : v / i h ^ N ≠ 0 := div_ne_zero Cx.ne_zero (pow_ne_ze
 theorem adjoin_root_le_adjoin : Algebra.adjoin k (insert θ (Set.range x)) ≤ Algebra.adjoin k (s : Set K) :=
   Algebra.adjoin_le (Set.insert_subset Cx.hθA (Set.range_subset_iff.2 Cx.hxA))
 theorem mem_adjoin_finset : h ∈ Algebra.adjoin k (s : Set K) := Cx.adjoin_root_le_adjoin Cx.D.mem_adjoin
+omit Cx in
 theorem map_adjoin_le : (Algebra.adjoin k (s : Set K)).map i ≤
     Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) := by
   rintro _ ⟨a, ha, rfl⟩; exact Algebra.subset_adjoin (Or.inl ⟨a, ha, rfl⟩)
+omit Cx in
 theorem map_mem_adjoin {a : K} (ha : a ∈ Algebra.adjoin k (s : Set K)) :
     i a ∈ Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) :=
-  Cx.map_adjoin_le ⟨a, ha, rfl⟩
+  SimpleRootRescaleData.map_adjoin_le ⟨a, ha, rfl⟩
+omit Cx in
 theorem div_pow_mem_adjoin : v / i h ^ N ∈ Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) :=
   Algebra.subset_adjoin (Or.inr rfl)
 
@@ -48,7 +51,7 @@ theorem apply_map_mem_nonconstCoeffMulSubalgebra {f : K} (hf : f ∈ Algebra.adj
     ψ (i f) ∈ nonconstCoeffMulSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) (v / i h ^ N) σ := by
   rw [Cx.apply_map_eq_rescale]
   have h1 := compRescale_pow_mem_mvPowerSeriesCoeffIn_adjoin q Cx.hq x ε Cx.hT s Cx.D Cx.hθA Cx.hxA m Cx.hm N (by have := Cx.hN; omega) f hf
-  exact rescale_mem_nonconstCoeffMulSubalgebra_of_mem (mvPowerSeriesCoeffIn_mono Cx.map_adjoin_le (map_mem_mvPowerSeriesCoeffIn i h1)) Cx.div_pow_mem_adjoin
+  exact rescale_mem_nonconstCoeffMulSubalgebra_of_mem (mvPowerSeriesCoeffIn_mono SimpleRootRescaleData.map_adjoin_le (map_mem_mvPowerSeriesCoeffIn i h1)) SimpleRootRescaleData.div_pow_mem_adjoin
 
 theorem map_mem_nonconstCoeffMulSubalgebra_of_mem_adjoin {b : K} (hb : b ∈ Algebra.adjoin k (insert θ (Set.range x))) :
     ψ (i b) ∈ nonconstCoeffMulSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}))
@@ -59,8 +62,8 @@ theorem map_mem_nonconstCoeffMulSubalgebra_of_mem_adjoin {b : K} (hb : b ∈ Alg
   rw [map_pow] at h2
   have hle : (Algebra.adjoin k (insert θ (Set.range x))).map i ≤
       Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) :=
-    le_trans (Subalgebra.map_mono Cx.adjoin_root_le_adjoin) Cx.map_adjoin_le
-  exact rescale_mem_nonconstCoeffMulSubalgebra_mul Cx.div_pow_mem_adjoin (nonconstCoeffMulSubalgebra_mono hle h2)
+    le_trans (Subalgebra.map_mono Cx.adjoin_root_le_adjoin) SimpleRootRescaleData.map_adjoin_le
+  exact rescale_mem_nonconstCoeffMulSubalgebra_mul SimpleRootRescaleData.div_pow_mem_adjoin (nonconstCoeffMulSubalgebra_mono hle h2)
 
 theorem C_inv_mul_mem_and_constantCoeff_eq_one :
     C (i h)⁻¹ * ψ (i h) ∈ nonconstCoeffMulSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}))
@@ -72,9 +75,9 @@ theorem C_inv_mul_mem_and_constantCoeff_eq_one :
   rw [e] at h1
   have hc : (v / i h ^ N) * (i h) ^ (N - 2) ∈
       Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) :=
-    Subalgebra.mul_mem _ Cx.div_pow_mem_adjoin (Subalgebra.pow_mem _ (Cx.map_mem_adjoin Cx.mem_adjoin_finset) _)
+    Subalgebra.mul_mem _ SimpleRootRescaleData.div_pow_mem_adjoin (Subalgebra.pow_mem _ (SimpleRootRescaleData.map_mem_adjoin Cx.mem_adjoin_finset) _)
   obtain ⟨h2, h3⟩ := C_inv_mul_mem_nonconstCoeffMulSubalgebra hc Cx.map_ne_zero h1 (Cx.hψ.1 _)
-  exact ⟨nonconstCoeffMulSubalgebra_mul_le (Subalgebra.pow_mem _ (Cx.map_mem_adjoin Cx.mem_adjoin_finset) _) h2, h3⟩
+  exact ⟨nonconstCoeffMulSubalgebra_mul_le (Subalgebra.pow_mem _ (SimpleRootRescaleData.map_mem_adjoin Cx.mem_adjoin_finset) _) h2, h3⟩
 
 theorem map_div_pow_eq : ψ (v / i h ^ N) = C (v / i h ^ N) * (C (i h)⁻¹ * ψ (i h))⁻¹ ^ N := by
   obtain ⟨hU, hU1⟩ := Cx.C_inv_mul_mem_and_constantCoeff_eq_one
@@ -103,10 +106,10 @@ theorem adjoin_le_comap_nonconstCoeffMulSubalgebra : Algebra.adjoin k (i '' (Alg
     refine (Subalgebra.mem_comap _ _ _).2 ?_
     rw [Cx.map_div_pow_eq]
     obtain ⟨hU, hU1⟩ := Cx.C_inv_mul_mem_and_constantCoeff_eq_one
-    exact Subalgebra.mul_mem _ (C_mem_nonconstCoeffMulSubalgebra _ Cx.div_pow_mem_adjoin) (Subalgebra.pow_mem _ (inv_mem_nonconstCoeffMulSubalgebra_and_mul_inv hU hU1).1 _)
+    exact Subalgebra.mul_mem _ (C_mem_nonconstCoeffMulSubalgebra _ SimpleRootRescaleData.div_pow_mem_adjoin) (Subalgebra.pow_mem _ (inv_mem_nonconstCoeffMulSubalgebra_and_mul_inv hU hU1).1 _)
 
 theorem preservesCoeffs : PreservesCoeffs ψ (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) : Set K') :=
-  fun f hf => (Cx.adjoin_le_comap_nonconstCoeffMulSubalgebra hf).1
+  fun _ hf => (Cx.adjoin_le_comap_nonconstCoeffMulSubalgebra hf).1
 
 theorem coeff_div_mem_adjoin : ∀ f ∈ Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}), ∀ d, d ≠ 0 →
     coeff d (ψ f) / (v / i h ^ N) ∈ Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) := by
@@ -146,8 +149,8 @@ theorem mapsToUnitMultiple_of_div_mem {f : K} (hf : f ∈ Algebra.adjoin k (s : 
         rw [hN1, mul_pow, mul_pow, hd1]
         field_simp
       rw [key]
-      refine Subalgebra.mul_mem _ (Subalgebra.pow_mem _ Cx.div_pow_mem_adjoin _) (Subalgebra.mul_mem _
-        (Subalgebra.mul_mem _ (Cx.map_mem_adjoin hhf) (Subalgebra.pow_mem _ (Cx.map_mem_adjoin Cx.mem_adjoin_finset) _)) (Cx.map_mem_adjoin h1))
+      refine Subalgebra.mul_mem _ (Subalgebra.pow_mem _ SimpleRootRescaleData.div_pow_mem_adjoin _) (Subalgebra.mul_mem _
+        (Subalgebra.mul_mem _ (SimpleRootRescaleData.map_mem_adjoin hhf) (Subalgebra.pow_mem _ (SimpleRootRescaleData.map_mem_adjoin Cx.mem_adjoin_finset) _)) (SimpleRootRescaleData.map_mem_adjoin h1))
   · rw [map_mul, constantCoeff_C, Cx.hψ.1, inv_mul_cancel₀ hif]
   · rw [← mul_assoc, ← map_mul, mul_inv_cancel₀ hif, map_one, one_mul]
 

@@ -13,6 +13,7 @@ lemma sum_eq_sum_equivFin_of_support_subset {M : Type*} [AddCommMonoid M] (S : F
   rw [Equiv.sum_comp S.equivFin.symm (fun x => g x), Finset.sum_coe_sort S g]
   exact (Finset.sum_subset (Finset.subset_univ S) (fun l _ h => hg l h)).symm
 
+omit [CharP κ p] in
 lemma hasAnisotropicNormalForm_of_anisotropic (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (hnz : ∃ l, VariableOccurs d α l)
     (hAn : ∀ x : Fin s → κ, (∀ l, ¬ VariableOccurs d α l → x l = 0) →
       ∑ l, α l (d l) * x l ^ p ^ d l = 0 → x = 0) :
@@ -42,9 +43,9 @@ lemma hasAnisotropicNormalForm_of_anisotropic (d : Fin s → ℕ) (α : Fin s �
   · intro x hx
     let y : Fin s → κ := fun l => if h : l ∈ S then x (S.equivFin ⟨l, h⟩) else 0
     have hy0 : ∀ l, ¬ VariableOccurs d α l → y l = 0 := fun l hl => by
-      simp only [y]; rw [dif_neg (fun h => hl ((hmem l).1 h))]
+      simp only [y]; rw [dite_eq_right (fun h => hl ((hmem l).1 h))]
     have hyu : ∀ l', y (u l') = x l' := fun l' => by
-      simp only [y, u]; rw [dif_pos (S.equivFin.symm l').2]; simp
+      simp only [y, u]; rw [dite_eq_left (S.equivFin.symm l').2]; simp
     have hsum : ∑ l, α l (d l) * y l ^ p ^ d l = 0 := by
       rw [sum_eq_sum_equivFin_of_support_subset S]
       · refine (Finset.sum_congr rfl fun l' _ => ?_).trans hx

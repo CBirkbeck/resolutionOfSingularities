@@ -64,6 +64,7 @@ theorem ne_bot_of_support_subset_of_not_mem {X : Scheme.{u}} (I : X.IdealSheafDa
 
 end
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsLogResolutionDominant_of_principalSaturated (hH : DivisorFrameSncOfLogSncOffClosed.{u} p) (hC : LogSncOfDominatingSncModel.{u} p) :
     ExistsPrincipalLogResolutionSaturated.{u} p → Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.ExistsLogResolutionDominant.{u} (p : ℕ) (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) := by
   intro hT X f hInt hNorm hp hinj hQP Z hZ0 hreg m D _ hD l I hI

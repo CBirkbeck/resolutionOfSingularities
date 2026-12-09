@@ -66,7 +66,7 @@ theorem exists_coords_basis_eq_sum_mul (Z : FlowStartData W) (F : OrthonormalFla
     have h2 : ‖ix b‖ ≤ 1 := by
       show ‖Z.E.i (F.x (Fin.cast Δ.em b))‖ ≤ 1
       rw [Z.E.iso]; exact F.x_le _
-    exact mul_le_one₀ h1 (norm_nonneg _) h2
+    exact (mul_le_of_le_one_left (norm_nonneg _) h1).trans h2
   · let S := (algebraicClosure (compositumClosure Z) Z.E.Q).toSubfield
     have hS : ∀ w ∈ compositumClosure Z, w ∈ S := fun w hw =>
       mem_algebraicClosure_iff.2 (isAlgebraic_algebraMap (⟨w, hw⟩ : compositumClosure Z))

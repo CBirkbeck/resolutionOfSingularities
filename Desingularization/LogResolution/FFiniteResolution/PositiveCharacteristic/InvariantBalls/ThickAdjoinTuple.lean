@@ -21,15 +21,15 @@ theorem stableChartKeepsFamilyOfThick (k : Type u) [Field k] [Desingularization.
   classical
   intro K _ _ Ω _ _ _ _ _ N η P L a R₀ S p e g C C' hP hL hT hG hc₀ hF hD hCG hRel hg hRep hst
   obtain ⟨hpr, hcp⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos
-  haveI : Fact (ringExpChar k).Prime := ⟨hpr⟩
-  haveI : CharP Ω (ringExpChar k) := charP_of_injective_algebraMap (algebraMap k Ω).injective _
+  have : Fact (ringExpChar k).Prime := ⟨hpr⟩
+  have : CharP Ω (ringExpChar k) := charP_of_injective_algebraMap (algebraMap k Ω).injective _
   have hk : ∀ c : PrimeField Ω, algebraMap (PrimeField Ω) Ω c ∈ (⊥ : Subfield Ω) := fun c => c.2
   let Lk : IntermediateField k Ω := P.fieldRange
   have hLk : IsImageField P Lk := fun z => AlgHom.mem_fieldRange
   have hGk : IsGaussTuple (normValuation Ω) Lk.val a 1 :=
     isGaussTuple_of_le_carrier L Lk (fun z hz => (hL z).2 (AlgHom.mem_fieldRange.1 hz)) a hG
   have hch := (Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.isNoetherianRing_centerRing_and_small_mem_pow hk (ringExpChar k) C' hT).2
-  obtain ⟨D, hDR, -⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.existsChartAdjoinGaussUnits (ringExpChar k) hk L C' N a hG.1 fun Q d => by simpa using hG.2 Q d
+  obtain ⟨D, hDR, -⟩ := Desingularization.LogResolution.LocalUniformizationCharts.existsChartAdjoinGaussUnits (ringExpChar k) hk L C' N a hG.1 fun Q d => by simpa using hG.2 Q d
   have hcs : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.centerSubring (normValuation Ω) (C'.R ⊔ Algebra.adjoin (PrimeField Ω) (Set.range a)) = D.R.toSubring := by
     rw [hDR]
     ext x

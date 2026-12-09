@@ -102,6 +102,7 @@ theorem eq_base_of_dominates (y : S) (x' : S') (hC : Desingularization.Semistabl
     _ = g₂ (IsLocalRing.closedPoint _) := by rw [hl]
     _ = f.base x' := SeparatedModels.fromSpecValuationSubring_closedPoint M (f.base x') O hO hz hVz
 
+omit [IsIntegral S] [IsIntegral S'] in
 theorem germ_appLE_apply {V : S.Opens} {U' : S'.Opens} (e : U' ≤ f ⁻¹ᵁ V) {x' : S'} (hx' : x' ∈ U') (a : Γ(S, V)) :
     (S'.presheaf.germ U' x' hx').hom ((f.appLE V U' e).hom a) =
       (f.stalkMap x').hom ((S.presheaf.germ V (f.base x') (show f.base x' ∈ V from e hx')).hom a) := by

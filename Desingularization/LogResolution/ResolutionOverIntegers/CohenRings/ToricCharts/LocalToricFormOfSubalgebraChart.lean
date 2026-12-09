@@ -52,6 +52,7 @@ theorem eq_residueChar_of_prime_of_not_isUnit {p₀ : ℕ} [Fact p₀.Prime] {κ
   have h2 : (p : κ) = 0 := by simpa using (RingHom.mem_ker.1 h1)
   exact ((Nat.prime_dvd_prime_iff_eq (Fact.out : p₀.Prime) hp).1 ((CharP.cast_eq_zero_iff κ p₀ p).1 h2)).symm
 
+omit [IsLocalRing Λ] in
 theorem one_mem_spanIn_of_isUnitIn {R : Subalgebra Λ K} {g : K} (hu : IsUnitIn R g) : (1 : K) ∈ spanIn R {g} := by
   refine Submodule.mem_span_singleton.2 ⟨⟨g⁻¹, hu.2.2⟩, ?_⟩
   show g⁻¹ * g = 1

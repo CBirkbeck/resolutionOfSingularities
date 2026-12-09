@@ -65,8 +65,9 @@ def chartSubalgebra {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ�
 
 noncomputable def chartRingEquivImage {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ : Subfield Ω}
     {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) : S.S ≃ₐ[κ] chartSubalgebra p S :=
-  Subalgebra.equivMapOfInjective S.S l.val (fun a b h => Subtype.ext h)
+  Subalgebra.equivMapOfInjective S.S l.val (fun _ _ h => Subtype.ext h)
 
+omit [Fact (Nat.Prime p)] in
 theorem coe_chartRingEquivImage {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ : Subfield Ω}
     {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (z : S.S) : ((chartRingEquivImage p S z : chartSubalgebra p S) : Ω) = ((z : l) : Ω) := rfl
 
@@ -76,14 +77,17 @@ section
 variable {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ : Subfield Ω} {l : IntermediateField κ Ω}
   (S : CoordinateChart p w κ l)
 
+omit [Fact (Nat.Prime p)] in
 theorem isRegularLocalRing_chartSubalgebra : IsRegularLocalRing (chartSubalgebra p S) := by
   obtain ⟨h, -⟩ := S.regm
   exact IsRegularLocalRing.of_ringEquiv (chartRingEquivImage p S).toRingEquiv
 
+omit [Fact (Nat.Prime p)] in
 theorem essFiniteType_chartSubalgebra : Algebra.EssFiniteType κ (chartSubalgebra p S) := by
   obtain ⟨_, h, -⟩ := S.regm
   exact (Algebra.EssFiniteType.iff_of_algEquiv (chartRingEquivImage p S)).1 h
 
+omit [Fact (Nat.Prime p)] in
 theorem valuation_le_one_and_mem_maximalIdeal_iff [IsLocalRing (chartSubalgebra p S)] : ∀ f : chartSubalgebra p S, w (f : Ω) ≤ 1 ∧ (f ∈ maximalIdeal (chartSubalgebra p S) ↔ w (f : Ω) < 1) := by
   obtain ⟨hreg, -, -, h1, h2, -⟩ := S.regm
   intro f
@@ -95,6 +99,7 @@ theorem valuation_le_one_and_mem_maximalIdeal_iff [IsLocalRing (chartSubalgebra 
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at this
   exact (not_congr (isUnit_map_iff (chartRingEquivImage p S).symm f)).symm.trans this
 
+omit [Fact (Nat.Prime p)] in
 theorem span_coords_eq_maximalIdeal_and_ringKrullDim_eq [IsLocalRing (chartSubalgebra p S)] :
     Ideal.span (Set.range (Fin.append (fun i => chartRingEquivImage p S (S.x i)) (fun i => chartRingEquivImage p S (S.y i)))) =
       maximalIdeal (chartSubalgebra p S) ∧
@@ -144,6 +149,7 @@ theorem isPBasis_residue_residueCoord [IsLocalRing (chartSubalgebra p S)] :
       show ∀ z : S.S, (chartSubalgebra p S).val.toRingHom (chartRingEquivImage p S z) = ((z : l) : Ω) from fun _ => rfl]
     push_cast; rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem multiplicativelyIndependentValues_boundaryCoord : Desingularization.MultiplicativelyIndependentValues w (fun i => ((chartRingEquivImage p S (S.x i) : chartSubalgebra p S) : Ω)) := by
   obtain ⟨-, hv, -⟩ := S.chart
   refine ⟨fun i h => hv.1 i (Subtype.ext h), fun a ha => hv.2 a ha⟩
@@ -168,11 +174,11 @@ noncomputable def dataOfChart (S : CoordinateChart p w κ l) (κ₀ : Subfield �
   res := hres
   reg := isRegularLocalRing_chartSubalgebra S
   eft := essFiniteType_chartSubalgebra S
-  dom := by letI := (isRegularLocalRing_chartSubalgebra S).toIsLocalRing; exact valuation_le_one_and_mem_maximalIdeal_iff S
-  rsp := by letI := (isRegularLocalRing_chartSubalgebra S).toIsLocalRing; exact span_coords_eq_maximalIdeal_and_ringKrullDim_eq S
+  dom := by let := (isRegularLocalRing_chartSubalgebra S).toIsLocalRing; exact valuation_le_one_and_mem_maximalIdeal_iff S
+  rsp := by let := (isRegularLocalRing_chartSubalgebra S).toIsLocalRing; exact span_coords_eq_maximalIdeal_and_ringKrullDim_eq S
   s := S.s
   W k := chartRingEquivImage p S (S.W k)
-  resP := by letI := (isRegularLocalRing_chartSubalgebra S).toIsLocalRing; exact isPBasis_residue_residueCoord S
+  resP := by let := (isRegularLocalRing_chartSubalgebra S).toIsLocalRing; exact isPBasis_residue_residueCoord S
   rpos := hr
   val := multiplicativelyIndependentValues_boundaryCoord S
   inv := hinv

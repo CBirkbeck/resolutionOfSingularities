@@ -12,7 +12,7 @@ lemma norm_det_le_one_of_norm_le_one {σ : Type} [Fintype σ] [DecidableEq σ] (
   rw [Matrix.det_apply]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun s _ => ?_
   rw [Units.smul_def, zsmul_eq_mul, norm_mul]
-  refine mul_le_one₀ (IsUltrametricDist.norm_intCast_le_one Q _) (norm_nonneg _) ?_
+  refine (mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_intCast_le_one Q _)).trans ?_
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
 
@@ -33,7 +33,7 @@ theorem det_mul_det_submatrix_eq_of_block_triangular (A B : Matrix (Fin j) (Fin 
     ext m b
     rw [Matrix.mul_apply]
     have := H m (baseEmbedding hj b)
-    rw [dif_pos (show ((baseEmbedding hj b : Fin n) : ℕ) < j from b.2)] at this
+    rw [dite_eq_left (show ((baseEmbedding hj b : Fin n) : ℕ) < j from b.2)] at this
     exact this
   have hdet : A.det * Tu.det = B.det := by rw [← Matrix.det_mul, hAB]
   refine ⟨?_, hdet⟩
@@ -47,7 +47,7 @@ theorem det_mul_det_submatrix_eq_of_block_triangular (A B : Matrix (Fin j) (Fin 
       ext m u
       rw [Matrix.mul_apply]
       have := H m b
-      rw [dif_neg hb] at this
+      rw [dite_eq_right hb] at this
       exact this
     have : v = 0 := by
       rw [← Matrix.nonsing_inv_mul_cancel_left A v hA, hv, Matrix.mul_zero]
@@ -81,6 +81,7 @@ end
 section
 variable {n j : ℕ} (hj : j ≤ n) {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_rename {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (rename (baseEmbedding hj) f) := by
   obtain ⟨C, hC⟩ := hf
   refine ⟨max C 0, fun K => ?_⟩
@@ -90,6 +91,7 @@ lemma hasBoundedCoeffs_rename {f : Desingularization.NonarchimedeanAnalysis.Poly
   · rw [coeff_rename_of_not_isBaseExponent hj _ hK, norm_zero]
     exact le_max_right _ _
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_comp {m : ℕ} (τ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => constantCoeff (τ l)) f := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp]
@@ -98,6 +100,7 @@ lemma constantCoeff_comp {m : ℕ} (τ : Fin m → Desingularization.Nonarchimed
   rw [coeff_zero_eq_constantCoeff_apply]
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod, map_prod, map_pow]
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_one_eq_constantCoeff_formalPartialDeriv {σ : Type} (b : σ) (g : MvPowerSeries σ P) :
     coeff (Finsupp.single b 1) g = constantCoeff (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b g) := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_formalPartialDeriv]

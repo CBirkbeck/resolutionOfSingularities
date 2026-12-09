@@ -18,7 +18,7 @@ include nc
 include hB in
 theorem reducedCompletion : ReducedCompletion Λ :=
   have := hB.noeth
-  ReducedCompletion.reducedCompletion_of_finiteNormalization (TiltCorrespondence.TiltCorrespondence.finiteNormalization Λ hB) nc
+  ReducedCompletion.reducedCompletion_of_finiteNormalization (TiltCorrespondence.finiteNormalization Λ hB) nc
 
 theorem sncIffTiltSncOnChart_of_frobeniusLiftBase : SncIffTiltSncOnChartOfBoundedSeminorms V Λ κ hB :=
   sncIffTiltSncOnChart_of_forall_pairs V hB (LocalTiltPresentation.localTiltExists Λ) nc (reducedCompletion hB nc)

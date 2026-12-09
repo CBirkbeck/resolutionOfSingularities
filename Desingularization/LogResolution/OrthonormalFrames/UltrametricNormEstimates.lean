@@ -71,7 +71,7 @@ lemma norm_evalTsum_sub_constantCoeff_le {z : σ → Q} {ρ B : ℝ} (hρ0 : 0 �
     exact mul_nonneg hρ0 hB
   · rw [norm_mul]
     have h1 : ‖coeff I (F - C (constantCoeff F))‖ ≤ B := by
-      rw [map_sub, coeff_C, if_neg hI, sub_zero]
+      rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
       exact hF I
     have h2 : ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval z I‖ ≤ ρ := by
       refine (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree hρ0 hz I).trans ?_

@@ -7,6 +7,7 @@ namespace AffineCharts
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_mul {R : Subalgebra k K} {f g : K} (hf : f ∈ R) (hg : g ∈ R) (h : IsUnitIn R (f * g)) : IsUnitIn R f := by
   obtain ⟨-, h0, hinv⟩ := h
   refine ⟨hf, left_ne_zero_of_mul h0, ?_⟩

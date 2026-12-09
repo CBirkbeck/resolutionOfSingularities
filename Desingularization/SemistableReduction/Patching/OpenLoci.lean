@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_and_top_mem_loci (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s a b}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → F.IsAdmissibleIdeal F.X b → ∀ V ∈ [{R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s | IsLogRegular (Desingularization.LogRegularModels.pullback F.X F.π) R},
       {R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s | IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X a) R}, {R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s | pullback F.X b R ⊆ Desingularization.LogRegularModels.pullback F.X a R}],
@@ -24,6 +25,7 @@ theorem isOpenSubspace_and_top_mem_loci (L : LocalAlgebraInputs k) : ∀ {K : Ty
     exact ⟨h1, h2 F.G hmv.2.1 hqb.2.1 hqa.2.1, L.var.top hv,
       fun x _ => NormalizedBlowup.mem_top_of_isCoherentIdeal L hv hqa.1 (L.var.top hv) x⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_inter_and_union (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s V V'}, F.IsAdmissibleIdeal F.X s →
     Desingularization.LogRegularModels.IsOpenSubspace V (Desingularization.LogRegularModels.normalizedBlowup F.X s) → F.G.IsCoveredByInvariantCharts V → Desingularization.LogRegularModels.IsOpenSubspace V' (Desingularization.LogRegularModels.normalizedBlowup F.X s) → F.G.IsCoveredByInvariantCharts V' →
     (Desingularization.LogRegularModels.IsOpenSubspace (V ∩ V') (Desingularization.LogRegularModels.normalizedBlowup F.X s) ∧ F.G.IsCoveredByInvariantCharts (V ∩ V')) ∧ Desingularization.LogRegularModels.IsOpenSubspace (V ∪ V') (Desingularization.LogRegularModels.normalizedBlowup F.X s) ∧ F.G.IsCoveredByInvariantCharts (V ∪ V') := by
@@ -40,6 +42,7 @@ theorem isOpenSubspace_inter_and_union (L : LocalAlgebraInputs k) : ∀ {K : Typ
     · obtain ⟨A, hA, hi, hRA, h⟩ := hGV' R hR
       exact ⟨A, hA, hi, hRA, h.trans Set.subset_union_right⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_setOf_dominates (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s s' V}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X s' → Desingularization.LogRegularModels.IsOpenSubspace V (Desingularization.LogRegularModels.normalizedBlowup F.X s) → F.G.IsCoveredByInvariantCharts V →
     Desingularization.LogRegularModels.IsOpenSubspace {R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s' | ∃ y ∈ V, Desingularization.LogRegularModels.Dominates R y} (Desingularization.LogRegularModels.normalizedBlowup F.X s') ∧
@@ -81,12 +84,14 @@ theorem isOpenSubspace_setOf_dominates (L : LocalAlgebraInputs k) : ∀ {K : Typ
       fun R hR => hne ⟨R, hR.1, hPU R hR.1 hR.2⟩
     exact ⟨⟨fun R hR => hR.1, fun R hR => (hE R hR).elim⟩, fun R hR => (hE R hR).elim⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_of_idealNorm_pow_mul_eq (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s a R} {N : ℕ}
     {m₁ m₂ : K}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s → 0 < N → m₁ ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback F.X F.π) R → m₂ ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback F.X F.π) R →
     (∀ w ∈ F.tube {R}, Desingularization.LogRegularModels.idealNorm F.X a w ^ N * w.v m₂ = w.v m₁) → IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X a) R :=
   fun hs ha hR hN hm₁ hm₂ hn => Desingularization.SemistableReduction.Cubes.NormalizedBlowup.isPrincipalAt_of_idealNorm_pow_mul_eq L hs ha hR hN hm₁ hm₂ hn
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_eq_of_idealNorm_le_of_eq (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s a b R w},
     F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → F.IsAdmissibleIdeal F.X b → R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s → IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X b) R →

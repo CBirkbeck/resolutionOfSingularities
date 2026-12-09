@@ -8,11 +8,13 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma mono_mem {σ : Type} (S : Subring P) (a : σ → P) (ha : ∀ ν, a ν ∈ S) (I : σ →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I ∈ S := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod]
   exact S.prod_mem fun ν _ => S.pow_mem (ha ν) _
 
+omit [IsUltrametricDist P] in
 lemma norm_mono_le_one {σ : Type} (a : σ → P) (ha : ∀ ν, ‖a ν‖ ≤ 1) (I : σ →₀ ℕ) :
     ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I‖ ≤ 1 := by
   have h := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree zero_le_one ha I
@@ -22,6 +24,7 @@ lemma summable_coeff_mul_mono {σ : Type} [CompleteSpace P] {a : σ → P} (ha :
     {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Summable fun I => coeff I f * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I :=
   summable_of_tendsToZeroCofinite (tendsToZeroCofinite_mul_of_bounded hf (norm_mono_le_one a ha))
 
+omit [IsUltrametricDist P] in
 lemma evalAt_mem_of_isClosed {σ : Type} (S : Subring P) (hS : IsClosed (S : Set P)) (a : σ → P)
     (ha : ∀ ν, a ν ∈ S) (f : MvPowerSeries σ P) (hf : ∀ I, coeff I f ∈ S) : Desingularization.NonarchimedeanAnalysis.evalTsum a f ∈ S := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]
@@ -46,6 +49,7 @@ lemma norm_evalAt_sub_finset_sum_le {σ : Type} [CompleteSpace P] {a : σ → P}
   rw [norm_mul]
   exact (mul_le_of_le_one_right (norm_nonneg _) (norm_mono_le_one a ha I)).trans hI.le
 
+omit [IsUltrametricDist P] in
 lemma mono_append {r t : ℕ} (a₀ : Fin r → P) (v : Fin t → P) (I : Fin r →₀ ℕ) (l : Fin t) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (Fin.append a₀ v) (I.mapDomain (Fin.castAdd t) + Finsupp.single (Fin.natAdd r l) 1) =
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a₀ I * v l := by

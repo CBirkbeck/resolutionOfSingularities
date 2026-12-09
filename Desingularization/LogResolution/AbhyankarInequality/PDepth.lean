@@ -9,6 +9,7 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 variable {κ₀ : IntermediateField k Ω} {p : ℕ} [hpf : Fact p.Prime] [CharP k p] {r : ℕ} {x : Fin r → Ω}
 
+omit hpf in
 theorem exists_near_of_simple_root_of_leading_terms [IsAlgClosed Ω] (hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1) (hx : Desingularization.MultiplicativelyIndependentValues w x)
     {E : IntermediateField k Ω} (hLeadE : ∀ a ∈ E, a ≠ 0 → ∃ t ∈ primeToPRootsOfTerms κ₀ p x, w (a - t) < w a)
     (hkE : separableClosureRestrictScalars κ₀ ≤ E) (hnat : ∀ n : ℕ, w (n : Ω) ≤ 1) :
@@ -38,15 +39,15 @@ theorem exists_near_of_simple_root_of_leading_terms [IsAlgClosed Ω] (hκ₀ : �
     · rw [h0, map_zero]; exact zero_le
     · rw [valuation_eq_one_of_mem_separableClosureRestrictScalars hκ₀ _ hm' h0]
   have hm₀ : G₀.Monic := (PGroupGalois.monic_and_natDegree_eq_of_coeff G₀ n (by rw [hc]; simp [cf'])
-    (fun i hi => by rw [hc, if_neg (by omega)])).1
+    (fun i hi => by rw [hc, ite_eq_right (by omega)])).1
   have hdiff : ∀ i, w ((G - G₀).coeff i) < 1 := by
     intro i
     rw [coeff_sub, hc]
     split_ifs with h1
     · by_cases h2 : i = n
-      · subst h2; simp only [cf', if_true]; rw [hm.coeff_natDegree, sub_self, map_zero]
+      · subst h2; simp only [cf', ite_true]; rw [hm.coeff_natDegree, sub_self, map_zero]
         exact zero_lt_one
-      · simp only [cf', if_neg h2]; exact hcfw i
+      · simp only [cf', ite_eq_right h2]; exact hcfw i
     · rw [coeff_eq_zero_of_natDegree_lt (by omega), sub_zero, map_zero]; exact zero_lt_one
   have hθ1 : w θ ≤ 1 := SeparableClosureField.valuation_root_le_one_of_monic hm (fun i => (hG i).2) hθ
   have hev : w (G₀.eval θ) < 1 := by
@@ -64,7 +65,7 @@ theorem exists_near_of_simple_root_of_leading_terms [IsAlgClosed Ω] (hκ₀ : �
     have h2 : w ((i : Ω) + 1) ≤ 1 := by
       have : ((i : Ω) + 1) = ((i + 1 : ℕ) : Ω) := by push_cast; ring
       rw [this]; exact hnat _
-    exact mul_lt_one_of_nonneg_of_lt_one_left zero_le (hdiff _) h2
+    exact (mul_le_of_le_one_right zero_le h2).trans_lt (hdiff _)
   obtain ⟨c, hc', hwc⟩ := PGroupGalois.exists_mem_valuation_sub_lt_one_of_approx_root (separableClosureRestrictScalars κ₀) hnat exists_near_separableClosureRestrictScalars_of_simple_root G₀ hm₀ hcoef₀ θ hθ1 hev hD0
   exact ⟨c, hkE hc', hwc⟩
 
@@ -72,6 +73,7 @@ noncomputable def pDepth (w : Valuation Ω ℝ≥0) (κ₀ : IntermediateField k
     (x : Fin r → Ω) (v : ℝ≥0) : ℕ :=
   sSup {j | ∃ s ∈ primeToPRootsOfTerms κ₀ p x, w s ^ p ^ j = v}
 
+omit [CharP k p] in
 theorem bddAbove_exponents_of_valuation_ne_one (hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1) (hx : Desingularization.MultiplicativelyIndependentValues w x) {t : Ω}
     (ht : t ∈ primeToPRootsOfTerms κ₀ p x) (h1 : w t ≠ 1) :
     BddAbove {j | ∃ s ∈ primeToPRootsOfTerms κ₀ p x, w s ^ p ^ j = w t} := by
@@ -111,6 +113,7 @@ theorem bddAbove_exponents_of_valuation_ne_one (hκ₀ : ∀ c ∈ κ₀, c ≠ 
   have hle := Nat.le_of_dvd (Int.natAbs_pos.2 hi) hdvd
   exact (Nat.lt_pow_self hpf.out.one_lt).le.trans hle
 
+omit [CharP k p] in
 theorem pDepth_lt_pDepth_pow (hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1) (hx : Desingularization.MultiplicativelyIndependentValues w x) {t : Ω}
     (ht : t ∈ primeToPRootsOfTerms κ₀ p x) (h1 : w t ≠ 1) :
     pDepth w κ₀ p x (w t) < pDepth w κ₀ p x (w t ^ p) := by

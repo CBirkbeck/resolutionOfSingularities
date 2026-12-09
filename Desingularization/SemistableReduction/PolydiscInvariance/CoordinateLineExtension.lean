@@ -31,16 +31,16 @@ theorem coordinateLineExtends : CoordinateLineExtends k := by
   · rw [ht, hmap, hα.2 l0, he]
     by_cases h : l0 = l
     · subst h
-      rw [if_pos rfl, if_pos rfl]
+      rw [ite_eq_left rfl, ite_eq_left rfl]
       split_ifs <;> simp [map_mul, map_add]
     · have h' : liftCoordinateIndex hr hc hd l0 ≠ liftCoordinateIndex hr hc hd l :=
         fun e => h (liftCoordinateIndex_injective hr hc hd e)
-      rw [if_neg h, if_neg h']
+      rw [ite_eq_right h, ite_eq_right h']
       simp
   · have hb : C'.coord (Sum.inl (Fin.cast hr.symm (Fin.natAdd C.r b))) = v b := by
       show C'.x _ = _
       rw [hx]
       simp
-    rw [hb, hE.2 b, if_neg (natAdd_ne_liftCoordinateIndex hr hc hd b l)]
+    rw [hb, hE.2 b, ite_eq_right (natAdd_ne_liftCoordinateIndex hr hc hd b l)]
 
 end Desingularization.SemistableReduction.CubeTranslations

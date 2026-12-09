@@ -9,7 +9,7 @@ noncomputable def logCoord (j : Fin xs.card) : Fin n := (xs.equivFin.symm j : Fi
 
 theorem logCoord_mem (j : Fin xs.card) : logCoord xs j ∈ xs := (xs.equivFin.symm j).2
 
-theorem logCoord_injective : Function.Injective (logCoord xs) := fun a b h =>
+theorem logCoord_injective : Function.Injective (logCoord xs) := fun _ _ h =>
   xs.equivFin.symm.injective (Subtype.ext h)
 
 theorem logCoord_equivFin_apply {i : Fin n} (hi : i ∈ xs) : logCoord xs (xs.equivFin ⟨i, hi⟩) = i := by

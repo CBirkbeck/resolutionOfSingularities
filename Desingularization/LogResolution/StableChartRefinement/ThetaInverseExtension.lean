@@ -39,14 +39,14 @@ theorem of_thetaInverseExtensionComp (hTowerExtensionInverse : ThetaInverseExten
   refine ⟨H1 ∪ H2 ∪ H3 ∪ H4 ∪ H5 ∪ H6 ∪ H7 ∪ H8, fun c ϑ hϑ hK C' hR hX => ?_⟩
   have sub : ∀ H' : Finset (adjoinTuple (adjoinTuple K ![Y.u]) Z.b), H' ⊆ H1 ∪ H2 ∪ H3 ∪ H4 ∪ H5 ∪ H6 ∪ H7 ∪ H8 → PreservesNormsOn Z H' ϑ :=
     fun H' hs h hh => hK h (hs hh)
-  have K1 := sub H1 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K1 := sub H1 (fun x hx => by simp only [Finset.mem_union, hx, true_or])
   have K2 := sub H2 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
   have K3 := sub H3 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
   have K4 := sub H4 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
   have K5 := sub H5 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
   have K6 := sub H6 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
   have K7 := sub H7 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
-  have K8 := sub H8 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K8 := sub H8 (fun x hx => by simp only [Finset.mem_union, hx, or_true])
   obtain ⟨S, hS, hRS, hS1, hSinv⟩ := exists_subalgebra_eq_localHenselization hB hc hΩ hk C' hR.2.2.2
   have hChartImageMem := k1 c ϑ hϑ K1 C' hR
   have h2 := k2 ϑ K2 C' hR hX
@@ -68,7 +68,7 @@ theorem of_thetaInverseExtensionComp (hTowerExtensionInverse : ThetaInverseExten
     have h0 := Y.gauss.1 (Fin.castAdd (X.e + X.e) 0)
     simp only [Fin.append_left] at h0
     have h0' : ‖Y.u‖₊ = Y.ru := h0
-    rw [← coe_nnnorm, ← coe_nnnorm Y.u, h1, h0']
+    rw [← coe_nnNorm, ← coe_nnNorm Y.u, h1, h0']
   have hom : Z.b j₀ / Y.u ∈ C'.R := by
     have := (Desingularization.LogResolution.AdditiveActions.GaussTupleNorms.div_mem_centerRing_of_isMonomial C' (hmono j₀.succ) (hmono 0) (by
       rw [Desingularization.LogResolution.AdditiveActions.GaussTupleNorms.normValuation_eq_nnnorm, Desingularization.LogResolution.AdditiveActions.GaussTupleNorms.normValuation_eq_nnnorm]; exact NNReal.eq (by simpa using hbu))).1

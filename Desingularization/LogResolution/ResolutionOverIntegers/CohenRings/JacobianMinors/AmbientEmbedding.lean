@@ -30,7 +30,7 @@ theorem exists_ambient_closedSubvarietyEmbedding (hD : Desingularization.LogReso
       (∀ x : KY, ∃ a ∈ Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.projectiveChart (k := Λ) y 0, ∃ b ∈ Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.projectiveChart (k := Λ) y 0, b ≠ 0 ∧ x = a / b) ∧
       ∀ i a, ∃ h : y i / y a ∈ e.η, e.ρ ⟨_, h⟩ = s₀ i / s₀ a := by
   have := hD.isDomain
-  haveI := CotangentIndependence.isRegularLocalRing_of_frobeniusLiftBase hD
+  have := CotangentIndependence.isRegularLocalRing_of_frobeniusLiftBase hD
   exact ⟨PolynomialFractionField Λ N, inferInstance, inferInstance, inferInstance, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PolydiscFrobeniusLift.AmbientProjectiveLift.ambientVariety F.toEquivariantBoundaryVariety hs hXo,
     ClosedSubvarietyEmbedding.toClosedSubvarietyEmbedding (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PolydiscFrobeniusLift.AmbientProjectiveLift.closedEmbedding F.toEquivariantBoundaryVariety hs hXo), homogeneousCoordinates Λ N, F.pe, homogeneousCoordinates_ne_zero,
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PolydiscFrobeniusLift.AmbientProjectiveLift.isOpenSubspace_projectiveLiftSpace F.toEquivariantBoundaryVariety hs hXo, algebraicIndependent_chartZeroCoordinates, isFractionField_homogeneousCoordinates_zero,

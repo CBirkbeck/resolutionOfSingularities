@@ -17,6 +17,7 @@ theorem spanIn_subset {A Q : Subalgebra k K} {S : Set K} (hAQ : A ≤ Q) (hS : S
     change (a : K) * x ∈ Q
     exact Q.mul_mem (hAQ a.2) hx
 
+omit [Field K] in
 theorem exists_fin_range_eq {U : Set K} (hU : U.Finite) (hne : U.Nonempty) :
     ∃ (N : ℕ) (u : Fin (N + 1) → K), Set.range u = U := by
   classical

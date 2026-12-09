@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k K' : Type u} [Field k] [Field K'] [Algebra k K'] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem one_mem_of_one_mem_restrictIdeal (hB : SubalgebraSpecProperties k) (hI : IdealSheafProperties k) (hV : VarietyProperties k) (hRB : ClosureNormalizationProperties k)
     (A : LocalizedFrame k) {ξ : Subalgebra k A.K} {ρ : ξ →ₐ[k] K'} {φ : IdealSheaf k A.K} (hξX : ξ ∈ A.space) (hρ : IsResidueMap ξ ρ)
     (hφ : A.IsStable φ) (R' : Subalgebra k K') (R : Subalgebra k A.K) (hBel : LiesOverInClosure A.space ρ R' R)
@@ -51,6 +52,7 @@ theorem one_mem_of_one_mem_restrictIdeal (hB : SubalgebraSpecProperties k) (hI :
     rw [← hB.nonU_add hloc]; exact Submodule.span_mono himg h1'
   exact this.2 (isUnitIn_one R')
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegular_restrictIdeal (hB : SubalgebraSpecProperties k) (hI : IdealSheafProperties k) (hV : VarietyProperties k) (hRB : ClosureNormalizationProperties k) (hCB : TransverseCutProperties k)
     (A : LocalizedFrame k) {ξ : Subalgebra k A.K} {ρ : ξ →ₐ[k] K'} {φ : IdealSheaf k A.K} {r c : ℕ} (hξX : ξ ∈ A.space)
     (hρ : IsResidueMap ξ ρ) (hφ : A.IsStable φ)

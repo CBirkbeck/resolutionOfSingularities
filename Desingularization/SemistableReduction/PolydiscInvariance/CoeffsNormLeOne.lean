@@ -37,7 +37,7 @@ theorem coeffsNormLeOne_mul {G H : MvPowerSeries τ' K} (hG : CoeffsNormLeOne η
   rw [coeff_mul]
   refine toFun_sum_le hR _ _ zero_le_one fun p _ => ?_
   rw [toFun_mul hR]
-  exact mul_le_one₀ (hG _) (η.nonneg _) (hH _)
+  exact (mul_le_of_le_one_left (η.nonneg _) (hG _)).trans (hH _)
 
 theorem coeffsNormLeOne_one : CoeffsNormLeOne η (1 : MvPowerSeries τ' K) := by
   classical

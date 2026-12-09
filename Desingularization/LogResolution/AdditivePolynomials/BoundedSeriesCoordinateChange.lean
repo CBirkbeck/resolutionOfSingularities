@@ -30,14 +30,15 @@ variable (hKj : Y.Kj = Y.T.K') (hw : Desingularization.NonarchimedeanAnalysis.Po
   (hOnly : ∀ x : Y.KKj, (x : P) ∈ Y.Kj → Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} (Y.tayj x))
 include Fr hKj hw hOnly
 
+omit hw hOnly in
 lemma coe_mem_completedField (x : U.K') : (x : P) ∈ Y.KKj := Y.Kj_le (by rw [hKj, ← Fr.K']; exact x.2)
 
 theorem comp_coordChange_substSeries_eq_comp {δ : U.AA ≃+* U.AA} (hδ : δ ∈ D.Γ) {δ₁ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hδ₁ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism δ₁)
     (hcorr : IsTaylorExpansionOfDeck Y U δ δ₁) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp Y.w (substSeries (isBoundedMove_displacement D hδ) m) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ₁ (Y.w m) := by
   have := completeSpace_of_framedSeriesSetting U
-  have hu := coe_mem_completedField Y Fr hKj hw hOnly (U.u m)
-  have hdu := coe_mem_completedField Y Fr hKj hw hOnly (restrictSubfield (isBoundedMove_displacement D hδ) (U.u m))
+  have hu := coe_mem_completedField Y Fr hKj (U.u m)
+  have hdu := coe_mem_completedField Y Fr hKj (restrictSubfield (isBoundedMove_displacement D hδ) (U.u m))
   have hc := hcorr (toAffinoid U (U.u m)) ⟨_, hu⟩ ⟨_, hdu⟩ (U.u m).2 rfl rfl
   rw [fiberCoeff_taylorCompleted_eq_comp_taylor Y Fr hw hKj hOnly (U.u m) _ rfl, fiberCoeff_taylorCompleted_eq_comp_taylor Y Fr hw hKj hOnly _ _ rfl] at hc
   obtain ⟨ρ1, h10, h11, ha1⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hw

@@ -74,7 +74,7 @@ theorem valuation_sum_pMonomial_mul_pow_eq_of_isResiduePBasis {ι : Type} [Finty
   rw [hsum, map_mul, map_pow, le_antisymm hle hge, mul_one]
 
 theorem eq_of_valuation_monomial_mul_pow_eq {κ : Type} [Fintype κ] {x : κ → K} (hx : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.IsValueGroupModPBasis p v x) {β β' : κ → Fin p}
-    {a a' : K} (ha : a ≠ 0) (ha' : a' ≠ 0)
+    {a a' : K} (ha : a ≠ 0) (_ : a' ≠ 0)
     (h : (∏ k, v (x k) ^ (β k : ℕ)) * v a ^ p = (∏ k, v (x k) ^ (β' k : ℕ)) * v a' ^ p) : β = β' := by
   classical
   obtain ⟨hx0, -, hx3⟩ := hx
@@ -228,7 +228,7 @@ theorem isValuationPBasis_sumElim {ι κ : Type} [Fintype ι] [DecidableEq ι] [
         (if (e (e.symm (I1, I2))).2 = α then z * B (e (e.symm (I1, I2))).1 else 0) ^ p) =
         X * z ^ p * ∑ I, Desingularization.LogResolution.FFiniteRings.GroundFieldChange.monomial p u I * B I ^ p := by
       rw [Finset.sum_eq_single α]
-      · simp only [Equiv.apply_symm_apply, if_true, mul_pow, Finset.mul_sum]
+      · simp only [Equiv.apply_symm_apply, ite_true, mul_pow, Finset.mul_sum]
         refine Finset.sum_congr rfl fun I _ => ?_
         simp only [X, pMonomial, Desingularization.LogResolution.FFiniteRings.GroundFieldChange.monomial]
         ring

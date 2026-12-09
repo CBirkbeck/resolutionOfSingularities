@@ -9,12 +9,14 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] (p : ℕ) [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] in
 theorem taylorShift_zero (f : PowerSeries P) : taylorShift 0 f = f := by
   apply powerSeriesAlgEquivMvFinOne.injective
   rw [powerSeriesAlgEquivMvFinOne_taylorShift]
   convert Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self (powerSeriesAlgEquivMvFinOne f) using 2
   funext m; fin_cases m; simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
 
+omit [IsUltrametricDist P] in
 theorem rescale_C (t a : P) : PowerSeries.rescale t (PowerSeries.C a) = PowerSeries.C a := by
   ext n; rw [PowerSeries.coeff_rescale, PowerSeries.coeff_C]; split_ifs with h
   · rw [h, pow_zero, one_mul]
@@ -60,12 +62,13 @@ theorem coeffNormLeOne_of_tendsto_norm_coeff_mul_pow (honto : ∀ r : ℝ, 0 ≤
   rw [PowerSeries.coeff_rescale, norm_mul, norm_pow, ht, mul_comm] at this
   exact this
 
+omit [IsUltrametricDist P] in
 theorem artinSchreier_add_C_sub_constantCoeff {π y₀ : P} {H y : PowerSeries P} (hy : y ^ p - PowerSeries.C (π ^ (p - 1)) * y = H)
     (hy₀ : y₀ ^ p - π ^ (p - 1) * y₀ = PowerSeries.constantCoeff H) :
     (y + PowerSeries.C (y₀ - PowerSeries.constantCoeff y)) ^ p -
       PowerSeries.C (π ^ (p - 1)) * (y + PowerSeries.C (y₀ - PowerSeries.constantCoeff y)) = H ∧
     PowerSeries.constantCoeff (y + PowerSeries.C (y₀ - PowerSeries.constantCoeff y)) = y₀ := by
-  haveI : CharP (PowerSeries P) p := charP_mvPowerSeries (σ := Unit) p
+  have : CharP (PowerSeries P) p := charP_mvPowerSeries (σ := Unit) p
   refine ⟨?_, by simp⟩
   have h0 := congrArg PowerSeries.constantCoeff hy
   simp only [map_sub, map_pow, map_mul, PowerSeries.constantCoeff_C] at h0

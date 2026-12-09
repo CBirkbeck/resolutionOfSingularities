@@ -50,11 +50,11 @@ lemma exists_norm_eq_one_far_from_graphSnd {S P : Type u} [NormedField S] [IsUlt
 theorem smallExtensionEmbeds (hA : Desingularization.NonarchimedeanAnalysis.ExistsIsometricCompleteAlgClosed.{u}) : SmallExtensionEmbeds.{u} := by
   intro P _ _ hP M E _ _ _ i j hi hj h0 hE
   obtain ⟨S, _, _, _, _, s, hs⟩ := hA E
-  haveI := hP.ac
-  haveI : CompleteSpace P := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete hP.sph
+  have := hP.ac
+  have : CompleteSpace P := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete hP.sph
   let F₀ : Subfield S := s.fieldRange
   let Ea : IntermediateField F₀ S := algebraicClosure F₀ S
-  haveI : IsAlgClosed Ea := IsAlgClosure.isAlgClosed F₀
+  have : IsAlgClosed Ea := IsAlgClosure.isAlgClosed F₀
   let F : Subfield S := Ea.toSubfield
   let B : Subfield S := F.topologicalClosure
   have hBc : (B : Set S) = closure (F : Set S) := rfl
@@ -67,9 +67,9 @@ theorem smallExtensionEmbeds (hA : Desingularization.NonarchimedeanAnalysis.Exis
     Subfield.le_topologicalClosure F (show s x ∈ Ea from
       IntermediateField.algebraMap_mem Ea (⟨s x, x, rfl⟩ : F₀))
   have hcard : #F < #(Desingularization.NonarchimedeanAnalysis.NormResidueField P) := by
-    haveI : Algebra.IsAlgebraic F₀ Ea := algebraicClosure.isAlgebraic F₀ S
-    letI : Algebra F₀ Ea := Ea.algebra
-    letI : Module.IsTorsionFree F₀ Ea := DivisionSemiring.to_moduleIsTorsionFree
+    have : Algebra.IsAlgebraic F₀ Ea := algebraicClosure.isAlgebraic F₀ S
+    let : Algebra F₀ Ea := Ea.algebra
+    let : Module.IsTorsionFree F₀ Ea := DivisionSemiring.to_moduleIsTorsionFree
     have h1 : #Ea ≤ max #F₀ ℵ₀ := Algebra.IsAlgebraic.cardinalMk_le_max F₀ Ea
     have h2 : #F₀ ≤ #E := Cardinal.mk_range_le
     exact lt_of_le_of_lt h1 (max_lt (h2.trans_lt hE) h0)

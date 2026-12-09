@@ -59,7 +59,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     P₁.seminorm y = (untiltNorm Vp P₁.ξ (MvPowerSeries.constantCoeff g) : ℝ) := by
   obtain ⟨c1, -, -, -, -, c6, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp P₁.ξ P₁.dist
   unfold UntiltPoint.seminorm
-  rw [dif_pos (baseChartAdjoinVariables_le_support D hL hy), eval_baseChartAdjoinVariables_eq_constantCoeff D hL hΦ hcc ι0 h1 h2 y hy g hg, c6, c1]
+  rw [dite_eq_left (baseChartAdjoinVariables_le_support D hL hy), eval_baseChartAdjoinVariables_eq_constantCoeff D hL hΦ hcc ι0 h1 h2 y hy g hg, c6, c1]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltNorm.untiltNorm_eval_mul_monomial (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (hIsMonomialBaseLift : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.IsMonomialBaseLift D.B) {j₁ : D.c.S →+* WittVector p O}
     {τ₁ : Fin D.c.n → O} (hj : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift Vp D.c.C j₁ τ₁) {τB : Fin D.cB.n → O}

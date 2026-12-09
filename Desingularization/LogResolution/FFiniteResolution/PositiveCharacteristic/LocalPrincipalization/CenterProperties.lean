@@ -8,6 +8,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem centerProperties (L : CommutativeAlgebraHypotheses k) : CenterAndPrincipalityProperties k :=
   ⟨existsUnique_isCenterOnModel L, dominates_iff_isPrincipalAt_of_isCenterOnModel L, isPrincipalAt_mulIdeal_iff L, isPrincipalAt_of_dominates L, exists_monomial_pullback_eq_spanIn_of_isPrincipalAt L, modelControlsIdealAt_of_isPrincipalAtCenter L,
     isPrincipalAt_of_idealNorm_pow_mul_eq L, pullback_eq_of_idealNorm_le_of_eq L, pullback_subset_iff_idealNorm_le L, isOpenIn_isCoveredByGradedCharts_top_mem_loci L, isOpenIn_inter_union_of_isCoveredByGradedCharts L, isOpenIn_dominating_preimage L⟩

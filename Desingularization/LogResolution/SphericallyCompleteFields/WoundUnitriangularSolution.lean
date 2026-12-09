@@ -33,7 +33,7 @@ theorem exists_isLowerUnitriangular_mul_eq_one_of_isWound (himm : ∀ x : M, x �
     ∀ (nT : ℕ) (T : UnipotentCoordinateTower (Desingularization.NonarchimedeanAnalysis.NormResidueField M) m nT) (h : Matrix (Fin m) (Fin m) KM), IsLowerUnitriangular h →
       EntriesMemSubring (limitSubringOfSubfield K1 RM πM) h → A.map πM * h ∈ T.points KM →
       ∃ h' : Matrix (Fin m) (Fin m) KM, IsLowerUnitriangular h' ∧ EntriesMemSubring (limitSubringOfSubfield K1 RM πM) h' ∧ A.map πM * h' = 1 := by
-  haveI := charP_normResidueField (E := M) p
+  have := charP_normResidueField (E := M) p
   obtain ⟨mo, hmo⟩ := hUnitriangularTowers.1 m
   have hJb := totalDegreeBounded_frameReduction Mx hMt hMd I hIb
   have hk : ∀ k, algebraMap (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM k ∈ limitSubringOfSubfield K1 RM πM := fun k => by

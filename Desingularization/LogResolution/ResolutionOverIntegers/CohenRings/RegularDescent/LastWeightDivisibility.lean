@@ -10,6 +10,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem zpow_mem_and_inv_mem_and_mem_piece {n : ℕ} {G : TorusGrading Λ K n} {C : Subalgebra Λ K} {ν : K} {wν : Fin n → ℤ} (hνC : ν ∈ C)
     (hνi : ν⁻¹ ∈ C) (hνw : ν ∈ G.pc wν) (k : ℤ) : ν ^ k ∈ C ∧ (ν ^ k)⁻¹ ∈ C ∧ ν ^ k ∈ G.pc (k • wν) := by
   obtain ⟨m, rfl | rfl⟩ := Int.eq_nat_or_neg k
@@ -18,6 +19,7 @@ theorem zpow_mem_and_inv_mem_and_mem_piece {n : ℕ} {G : TorusGrading Λ K n} {
   · simp only [zpow_neg, zpow_natCast, inv_inv, neg_smul, natCast_zsmul]
     exact ⟨by rw [← inv_pow]; exact C.pow_mem hνi m, C.pow_mem hνC m, G.inv _ _ (pow_mem_piece G hνw m)⟩
 
+omit [FaithfulSMul Λ K] in
 theorem dvd_last_weight_of_away {j : ℕ} {G : TorusGrading Λ K (j + 1)} {C x : Subalgebra Λ K} {d : ℤ}
     (hdiv : ∀ (l : Fin (j + 1) → ℤ) (a : K), a ∈ C → a ∈ G.pc l → IsUnitIn x a → d ∣ l (Fin.last j)) {h : K}
     (hhC : h ∈ C) (hh : IsHomogeneous G h) (hhx : IsUnitIn x h) :
@@ -28,12 +30,13 @@ theorem dvd_last_weight_of_away {j : ℕ} {G : TorusGrading Λ K (j + 1)} {C x :
   have h1 := hdiv _ _ hk (G.mul _ _ _ _ (pow_mem_piece G hwh k) hal)
     (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_mul (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_pow hhx k) hax)
   have h2 := hdiv _ _ hhC hwh hhx
-  simp only [Pi.add_apply, Pi.smul_apply, nsmul_eq_mul] at h1
+  simp only [Pi.add_apply, nsmul_eq_mul] at h1
   have := dvd_sub h1 (dvd_mul_of_dvd_right h2 (k : ℤ))
   simpa using this
 
+omit [FaithfulSMul Λ K] in
 theorem exists_sub_mul_zpow_mem_spanIn {j : ℕ} {G : TorusGrading Λ K (j + 1)} {C x : Subalgebra Λ K} {r : ℕ} {xp : Fin r → K} {d : ℕ}
-    (hd : 0 < d) (hdiv : ∀ (l : Fin (j + 1) → ℤ) (a : K), a ∈ C → a ∈ G.pc l → IsUnitIn x a → (d : ℤ) ∣ l (Fin.last j))
+    (_ : 0 < d) (hdiv : ∀ (l : Fin (j + 1) → ℤ) (a : K), a ∈ C → a ∈ G.pc l → IsUnitIn x a → (d : ℤ) ∣ l (Fin.last j))
     (hN : HomogeneousNonUnitsMemSpan G C x xp) {ν : K} {wν : Fin (j + 1) → ℤ} (hνC : ν ∈ C) (hνi : ν⁻¹ ∈ C) (hν0 : ν ≠ 0)
     (hνw : ν ∈ G.pc wν) (hνd : wν (Fin.last j) = d) (l : Fin (j + 1) → ℤ) (a : K) (ha : a ∈ C) (hal : a ∈ G.pc l) :
     ∃ (k : ℤ) (l₀ : Fin (j + 1) → ℤ) (c₀ : K), c₀ ∈ C ∧ l₀ (Fin.last j) = 0 ∧ c₀ ∈ G.pc l₀ ∧

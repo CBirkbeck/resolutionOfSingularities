@@ -31,7 +31,7 @@ theorem eq_of_norm_mul_radius_pow_eq (D : PushedEmbeddingData X L) {c₁ c₂ : 
   have hν0 : ((X.ν₄ : K) : Ω) ≠ 0 := fourthNormalizer_ne_zero X
   have hru : (0 : ℝ) < D.Y.ru := by exact_mod_cast D.Y.ru_pos
   have hrad : (radius D : ℝ) = ‖((X.ν₄ : K) : Ω)‖ / D.Y.ru := by
-    simp only [radius, NNReal.coe_mul, NNReal.coe_inv, coe_nnnorm]; ring
+    simp only [radius, NNReal.coe_mul, NNReal.coe_inv, coe_nnNorm]; ring
   rw [hrad, div_pow, div_pow] at heq
   have hA : 0 < ‖c₁‖ * ‖((X.ν₄ : K) : Ω)‖ ^ n₁ := mul_pos (norm_pos_iff.2 h₁0) (pow_pos (norm_pos_iff.2 hν0) _)
   have hB : 0 < ‖c₂‖ * ‖((X.ν₄ : K) : Ω)‖ ^ n₂ := mul_pos (norm_pos_iff.2 h₂0) (pow_pos (norm_pos_iff.2 hν0) _)

@@ -113,13 +113,13 @@ theorem hasLocalMonomialization_fieldRange_embedding [Desingularization.PerfectB
     · obtain ⟨x, rfl⟩ := AlgHom.mem_fieldRange.1 hf
       exact hfix _ ((le_sup_left : K₀ ≤ adjoinTuple K₀ T) x.2)
     · refine Fin.lastCases ?_ (fun i'' => ?_) i'
-      · rw [if_pos rfl, imageTupleSnocUnit_last]; exact hl
-      · rw [if_neg (Fin.castSucc_ne_last i''), imageTupleSnocUnit_castSucc]
+      · rw [ite_eq_left rfl, imageTupleSnocUnit_last]; exact hl
+      · rw [ite_eq_right (Fin.castSucc_ne_last i''), imageTupleSnocUnit_castSucc]
         exact hfix _ (Desingularization.SemistableReduction.EquivariantActions.GaussTupleAppend.mem_sup_adjoin_range_self K₀ T i'')
   · obtain ⟨Φ, ⟨l, hK, hT⟩, hu⟩ := htor i₀
     refine ⟨castField heq.symm Φ, l, hK, fun i' => ?_⟩
     refine Fin.lastCases ?_ (fun i'' => ?_) i'
-    · rw [if_neg (Fin.castSucc_ne_last i₀).symm, imageTupleSnocUnit_last]; exact hu
+    · rw [ite_eq_right (Fin.castSucc_ne_last i₀).symm, imageTupleSnocUnit_last]; exact hu
     · simp only [imageTupleSnocUnit_castSucc, Fin.castSucc_inj]
       exact hT i''
 

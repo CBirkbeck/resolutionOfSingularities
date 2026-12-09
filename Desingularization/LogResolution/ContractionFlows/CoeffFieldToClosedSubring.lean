@@ -44,7 +44,7 @@ theorem apply_coeffFieldToClosedSubring_eq_substTaylorHom [Fact p.Prime] [CharP 
         simp only [coeffFieldToSubring, RingHom.codRestrict_apply, htl, coeffFieldEmbedding_lastCoord]
         simp
       simp only [RingHom.comp_apply]
-      rw [hA, hN, map_sub, map_mul, map_sub, map_mul, apply_slope_eq_C hT hψ0 hτ, substTaylorHom_slope hT hψ0 hτ, hrep,
+      rw [hA, hN, map_sub, map_mul, map_sub, map_mul, apply_slope_eq_C hT hψ0, substTaylorHom_slope hT hψ0 hτ, hrep,
         substTaylorHom_apply, subst_arcCoords_taylor_eq_subst_seriesEmbedding hT hψ0 hτ, substTaylorHom_apply, subst_arcCoords_taylor_variableImage hT hψ0 hτ]
     · have hmj : (m : ℕ) < j := lt_of_le_of_ne (Nat.lt_succ_iff.1 m.2) (fun h => hm (Fin.ext h))
       have hmem : t (Fin.castLE hj m) ∈ baseSubfield k t j :=

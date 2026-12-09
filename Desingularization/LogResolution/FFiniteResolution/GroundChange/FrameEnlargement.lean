@@ -29,12 +29,15 @@ lemma isRestricted_restrictYZero_frameLinearForms (F : FrobeniusFiniteFrame p E 
     exact isRestricted_sum _ _ fun l _ => isRestricted_mul (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C _)
       (isRestricted_sum _ _ fun l' _ => isRestricted_mul (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C _) (isRestricted_frameCoord l'))
 
+omit [IsUltrametricDist E] in
 lemma restrictYZero_add {m M1 : ℕ} (a b : MvPowerSeries (Fin m ⊕ Fin M1) E) : restrictYZero (a + b) = restrictYZero a + restrictYZero b := by
   simp only [restrictYZero_eq_setYZeroRingHom, map_add]
 
+omit [IsUltrametricDist E] in
 lemma restrictYZero_mul {m M1 : ℕ} (a b : MvPowerSeries (Fin m ⊕ Fin M1) E) : restrictYZero (a * b) = restrictYZero a * restrictYZero b := by
   simp only [restrictYZero_eq_setYZeroRingHom, map_mul]
 
+omit [IsUltrametricDist E] in
 lemma restrictYZero_sub {m M1 : ℕ} (a b : MvPowerSeries (Fin m ⊕ Fin M1) E) : restrictYZero (a - b) = restrictYZero a - restrictYZero b := by
   simp only [restrictYZero_eq_setYZeroRingHom, map_sub]
 
@@ -109,10 +112,12 @@ variable {F : FrobeniusFiniteFrame p E κ} {ι : E →+* Pf} {x : Fin F.m → Pf
   {e : Fin F.m ↪ Fin F'.m} {e1 : Fin F.M1 ↪ Fin F'.M1}
   {ψ : Fin F'.m ⊕ Fin F'.M1 → MvPolynomial (Fin F.m ⊕ Fin F.M1) κ}
 
+omit [CompleteSpace Pf] [IsUltrametricDist Pf] in
 lemma coeffValue_eq_of_frameEnlargement (h : FrameEnlargement F ι x F' x' e e1 ψ) (c : κ) : coeffValue F' ι x' c = coeffValue F ι x c := by
   unfold coeffValue
   rw [h.ealT, restrictYZero_rename, evalFrame_rename ι e x x' h.xe]
 
+omit [IsUltrametricDist Pf] [CompleteSpace Pf] in
 lemma aeval_rename_of_frameEnlargement (h : FrameEnlargement F ι x F' x' e e1 ψ) (Q : MvPolynomial (Fin F.m ⊕ Fin F.M1) κ) :
     MvPolynomial.aeval ψ (MvPolynomial.rename (Sum.map e e1) Q) = Q := by
   rw [MvPolynomial.aeval_rename]

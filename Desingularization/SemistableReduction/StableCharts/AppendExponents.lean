@@ -50,10 +50,10 @@ theorem isGaussTuple_append {L : IntermediateField k F} {n m : ℕ} {x : Fin n �
     rw [Finset.sum_filter]
     refine Finset.sum_congr rfl fun D _ => ?_
     by_cases h1 : rightExponent D = rightExponent D₀
-    · rw [if_pos h1, if_pos h1]
+    · rw [ite_eq_left h1, ite_eq_left h1]
       show ((ι _ : Lx) : F) * ((xd _ : Lx) : F) = _
       rw [hxd]; rfl
-    · rw [if_neg h1, if_neg h1]; simp
+    · rw [ite_eq_right h1, ite_eq_right h1]; simp
   by_cases hD₀ : D₀ ∈ p.support
   swap
   · rw [notMem_support_iff.1 hD₀]; simp
@@ -63,7 +63,7 @@ theorem isGaussTuple_append {L : IntermediateField k F} {n m : ℕ} {x : Fin n �
     · simp
     · intro D hD hne
       rw [Finset.mem_filter] at hD
-      rw [if_neg]; exact fun h => hne (eq_of_leftExponent_eq_of_rightExponent_eq h hD.2)
+      rw [ite_eq_right]; exact fun h => hne (eq_of_leftExponent_eq_of_rightExponent_eq h hD.2)
     · intro h
       exact absurd (Finset.mem_filter.2 ⟨hD₀, rfl⟩ : D₀ ∈ p.support.filter (fun D => rightExponent D = rightExponent D₀)) h
   have h1 := (norm_eq_and_norm_coeff_le_of_isGaussTuple hx).2 qx (leftExponent D₀)

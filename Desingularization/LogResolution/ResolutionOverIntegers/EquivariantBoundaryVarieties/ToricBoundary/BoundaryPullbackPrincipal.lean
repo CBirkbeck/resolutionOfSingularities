@@ -13,13 +13,8 @@ theorem isPrincipalAt_pullback_of_subset_spanIn_singleton (hP : ValuativePointPr
   have hc1 : w.IsCentredAt R1 := by
     first
     | exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.EmptyNormSphere.isCentredAt_of_dominates hc' hd'
-    | exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.EmptyNormSphere.isCentredAt_of_dominates hc' hd'
-    | exact?
   first
   | obtain ⟨A, hA, hR1A, hAX⟩ := (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.NormSphereGermAxioms.isOpenSubspace_self F.var).2 R1 hR1
-  | obtain ⟨A, hA, hR1A, hAX⟩ := F.var.2 R1 hR1
-  | obtain ⟨A, hA, hR1A, hAX⟩ := F.var.1 R1 hR1
-  | obtain ⟨A, hA, hR1A, hAX⟩ := F.var R1 hR1
   obtain ⟨S, hSf, hSA, ⟨f0, hf0S, -⟩, hIS⟩ := hI.1 A hA hAX
   have hSR1 : S ⊆ (R1 : Set K) := by
     obtain ⟨q, -, hRq⟩ := hR1A
@@ -61,13 +56,8 @@ theorem nonempty_of_pullback_subset_spanIn (hP : ValuativePointProperties k) (hM
   have hc1 : w.IsCentredAt R1 := by
     first
     | exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.EmptyNormSphere.isCentredAt_of_dominates hc hd
-    | exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.EmptyNormSphere.isCentredAt_of_dominates hc hd
-    | exact?
   first
   | obtain ⟨A, hA, hR1A, hAX⟩ := (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.NormSphereGermAxioms.isOpenSubspace_self F.var).2 R1 hR1
-  | obtain ⟨A, hA, hR1A, hAX⟩ := F.var.2 R1 hR1
-  | obtain ⟨A, hA, hR1A, hAX⟩ := F.var.1 R1 hR1
-  | obtain ⟨A, hA, hR1A, hAX⟩ := F.var R1 hR1
   obtain ⟨S, hSf, hSA, ⟨f0, hf0S, -⟩, hIS⟩ := hI.1 A hA hAX
   have hSR1 : S ⊆ (R1 : Set K) := by
     obtain ⟨q, -, hRq⟩ := hR1A

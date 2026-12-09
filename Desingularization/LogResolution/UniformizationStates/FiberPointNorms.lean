@@ -25,7 +25,7 @@ theorem exists_isometric_factorization_fractionRing {S : Type u} [NormedField S]
     intro t
     simp only [θ, toResidueField, RingHom.comp_apply, IsFractionRing.lift_algebraMap, φb, Ideal.Quotient.lift_mk]
   refine ⟨θ, hθι, fun q => ?_⟩
-  letI := instNormedFieldFractionField hx
+  let := instNormedFieldFractionField hx
   obtain ⟨a, b, -, rfl⟩ := exists_eq_toResidueField_div hx q
   rw [← norm_eq_fractionFieldValue, map_div₀, hθι, hθι, norm_div, norm_div, hφ, hφ, norm_toResidueField, norm_toResidueField]
 
@@ -38,6 +38,7 @@ variable {C B K N' : Type u} [NormedField C] [NormedField B] [NormedField K] [No
   {pb : PowerBasis B K} {x : B ⊗[C] N' → ℝ} {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
   {ψ : B ⊗[C] N' →+* Ω} {ρ : Fin pb.dim → Ω} {φ : Fin pb.dim → (K ⊗[C] N' →+* Ω)}
 
+omit [IsUltrametricDist B] [IsUltrametricDist K] [IsUltrametricDist N'] in
 theorem norm_mem_tensorSpectrum_of_isFiberPoints (hx : x ∈ tensorSpectrum C B N') (hP : IsFiberPoints pb x ψ ρ φ) (j : Fin pb.dim) :
     (fun t => ‖φ j t‖) ∈ tensorSpectrum C K N' := by
   refine mem_tensorSpectrum_of_ringHom (φ j) fun a m => ?_
@@ -45,19 +46,21 @@ theorem norm_mem_tensorSpectrum_of_isFiberPoints (hx : x ∈ tensorSpectrum C B 
     simp [Algebra.TensorProduct.tmul_mul_tmul]
   rw [e, map_mul, norm_mul, hP.iso, hP.hι, hP.hψ, apply_tmul_of_mem_tensorSpectrum hx, norm_one, one_mul]
 
+omit [IsUltrametricDist B] [IsUltrametricDist K] [IsUltrametricDist N'] [IsUltrametricDist Ω] in
 theorem restrictTensor_norm_of_isFiberPoints (hP : IsFiberPoints pb x ψ ρ φ) (j : Fin pb.dim) :
     restrictTensor C B K N' (fun t => ‖φ j t‖) = x := by
   funext r
   exact (congrArg norm (hP.hι j r)).trans (hP.hψ r)
 
+omit [IsUltrametricDist B] [IsUltrametricDist K] [IsUltrametricDist N'] in
 theorem exists_eq_norm_of_isFiberPoints (hx : x ∈ tensorSpectrum C B N') (hP : IsFiberPoints pb x ψ ρ φ) {y : K ⊗[C] N' → ℝ}
     (hy : y ∈ tensorSpectrum C K N') (hyx : restrictTensor C B K N' y = x) : ∃ j, y = fun t => ‖φ j t‖ := by
   have hx' := isMultiplicativeUltrametricSeminorm_of_mem_tensorSpectrum hx
   have hy' := isMultiplicativeUltrametricSeminorm_of_mem_tensorSpectrum hy
-  letI := instNormedFieldFractionField hx'
-  haveI := instIsUltrametricDistFractionField hx'
-  letI := instNormedFieldFractionField hy'
-  haveI := instIsUltrametricDistFractionField hy'
+  let := instNormedFieldFractionField hx'
+  have := instIsUltrametricDistFractionField hx'
+  let := instNormedFieldFractionField hy'
+  have := instIsUltrametricDistFractionField hy'
   obtain ⟨g₂, hg₂ι, hg₂⟩ := exists_isometric_factorization_fractionRing hx' ψ hP.hψ
   obtain ⟨g₁, hg₁ι, hg₁⟩ := exists_isometric_factorization_fractionRing hx' ((toResidueField hy').comp (tensorInclusion C N').toRingHom) (fun r => by
     simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, norm_toResidueField]

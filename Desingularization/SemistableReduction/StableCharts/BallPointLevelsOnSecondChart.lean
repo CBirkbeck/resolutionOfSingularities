@@ -50,7 +50,7 @@ theorem thetaOfBallPointExtends_of_thetaOnSecondChart (hT : GenericSpecializatio
   intro Z j hj D H₀ hc
   obtain ⟨H1, e1⟩ := hT Z j hj D H₀ hc
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hBig, hCo, hAC, hkAC, -, -, hGa, -, -⟩ := hc
-  haveI := hCo; haveI := hAC; haveI := hkAC
+  have := hCo; have := hAC; have := hkAC
   have hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c h0 => by
     have := hBig.triv c h0
     show ‖algebraMap k Ω c‖₊ = 1

@@ -10,6 +10,7 @@ variable {k L P : Type u} [Field k] [Field L] [Algebra k L] [NormedField P] [IsU
 section
 variable (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P)
 
+omit [IsUltrametricDist P] in
 lemma mul_mem_spanRange {x y : MvPowerSeries (Fin m) P} (hx : x ∈ spanRange Ψ) (hy : y ∈ spanRange Ψ) : x * y ∈ spanRange Ψ := by
   have := Submodule.mul_mem_mul hx hy
   rw [spanRange, Submodule.span_mul_span] at this
@@ -17,8 +18,10 @@ lemma mul_mem_spanRange {x y : MvPowerSeries (Fin m) P} (hx : x ∈ spanRange Ψ
   rintro _ ⟨_, ⟨a, rfl⟩, _, ⟨b, rfl⟩, rfl⟩
   exact ⟨a * b, map_mul Ψ a b⟩
 
+omit [IsUltrametricDist P] in
 lemma one_mem_spanRange : (1 : MvPowerSeries (Fin m) P) ∈ spanRange Ψ := Submodule.subset_span ⟨1, map_one Ψ⟩
 
+omit [IsUltrametricDist P] in
 lemma mem_spanRange (h : L) : Ψ h ∈ spanRange Ψ := Submodule.subset_span ⟨h, rfl⟩
 
 noncomputable def tensorSubalgebra : Subalgebra P (MvPowerSeries (Fin m) P) :=
@@ -39,6 +42,7 @@ variable {p : ℕ} (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (G : Desingulariza
 
 noncomputable def gaussRingHom : tensorSubalgebra Ψ →+* G.E := G.ψ.comp (Subalgebra.inclusion hle).toRingHom
 
+omit [IsUltrametricDist P] in
 lemma norm_gaussRingHom (t : tensorSubalgebra Ψ) : ‖gaussRingHom Ψ G hle t‖ = Desingularization.NonarchimedeanAnalysis.supNorm (t : MvPowerSeries (Fin m) P) := G.iso _
 
 noncomputable def imageSubfield : Subfield G.E := Subfield.closure ((gaussRingHom Ψ G hle).range : Set G.E)
@@ -46,15 +50,19 @@ noncomputable def imageSubfield : Subfield G.E := Subfield.closure ((gaussRingHo
 noncomputable def gaussRingHomToImage : tensorSubalgebra Ψ →+* imageSubfield Ψ G hle :=
   (gaussRingHom Ψ G hle).codRestrict (imageSubfield Ψ G hle) fun t => Subfield.subset_closure ⟨t, rfl⟩
 
+omit [IsUltrametricDist P] in
 lemma coe_gaussRingHomToImage (t : tensorSubalgebra Ψ) : (gaussRingHomToImage Ψ G hle t : G.E) = gaussRingHom Ψ G hle t := rfl
 
+omit [IsUltrametricDist P] in
 lemma norm_gaussRingHomToImage (t : tensorSubalgebra Ψ) : ‖gaussRingHomToImage Ψ G hle t‖ = Desingularization.NonarchimedeanAnalysis.supNorm (t : MvPowerSeries (Fin m) P) := norm_gaussRingHom Ψ G hle t
 
 noncomputable instance instAlgebraImageSubfield : Algebra P (imageSubfield Ψ G hle) :=
   ((gaussRingHomToImage Ψ G hle).comp (algebraMap P (tensorSubalgebra Ψ))).toAlgebra
 
+omit [IsUltrametricDist P] in
 lemma algebraMap_imageSubfield (c : P) : algebraMap P (imageSubfield Ψ G hle) c = gaussRingHomToImage Ψ G hle (algebraMap P (tensorSubalgebra Ψ) c) := rfl
 
+omit [IsUltrametricDist P] in
 lemma norm_algebraMap_imageSubfield (c : P) : ‖algebraMap P (imageSubfield Ψ G hle) c‖ = ‖c‖ := by
   rw [algebraMap_imageSubfield, norm_gaussRingHomToImage]
   show Desingularization.NonarchimedeanAnalysis.supNorm (algebraMap P (MvPowerSeries (Fin m) P) c) = ‖c‖
@@ -66,10 +74,12 @@ noncomputable instance instNormedAlgebraImageSubfield : NormedAlgebra P (imageSu
       rw [Algebra.smul_def, norm_mul, norm_algebraMap_imageSubfield] }
 
 noncomputable def gaussAlgHom : tensorSubalgebra Ψ →ₐ[P] imageSubfield Ψ G hle :=
-  { gaussRingHomToImage Ψ G hle with commutes' := fun c => rfl }
+  { gaussRingHomToImage Ψ G hle with commutes' := fun _ => rfl }
 
+omit [IsUltrametricDist P] in
 lemma gaussAlgHom_apply (t : tensorSubalgebra Ψ) : gaussAlgHom Ψ G hle t = gaussRingHomToImage Ψ G hle t := rfl
 
+omit [IsUltrametricDist P] in
 lemma exists_eq_div_of_mem_range_gaussAlgHom (x : imageSubfield Ψ G hle) : ∃ a ∈ (gaussAlgHom Ψ G hle).range, ∃ b ∈ (gaussAlgHom Ψ G hle).range, x = a / b := by
   obtain ⟨y, hy, w, hw, e⟩ := Subfield.mem_closure_iff.1 x.2
   rw [Subring.closure_eq] at hy hw

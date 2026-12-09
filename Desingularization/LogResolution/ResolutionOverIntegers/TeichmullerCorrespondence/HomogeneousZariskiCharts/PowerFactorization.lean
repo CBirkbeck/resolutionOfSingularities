@@ -36,6 +36,7 @@ theorem exists_eq_pow_mul_not_dvd {T : Type*} [CommRing T] [IsLocalRing T] [IsNo
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_not_dvd_mul_eq_mul_of_radicalIn_eq (R : Subalgebra Λ K) [IsLocalRing R] [IsNoetherianRing R] (hpt : IsChartPoint R) {r : ℕ} (x : Fin r → R)
     (hp : ∀ i, Prime (x i)) (α : Fin r → ℕ) (hα : ∀ i, 1 ≤ α i) (g : K)
     (hrad : radicalIn R (spanIn R {g}) = radicalIn R {((∏ i, x i ^ α i : R) : K)}) (i : Fin r) :
@@ -97,6 +98,7 @@ section
 variable {Λ K K₁ : Type u} [CommRing Λ] [Field K] [Field K₁] [Algebra Λ K] [Algebra K K₁] [Algebra Λ K₁]
   [IsScalarTower Λ K K₁] [FaithfulSMul Λ K₁] {M : ℕ}
 
+omit [FaithfulSMul Λ K₁] in
 theorem algebraMap_ne_mul_of_not_dvd (R : Subalgebra Λ K) [IsLocalRing R] (w : Fin M → K₁) (hw : AlgebraicIndependent K w)
     (P : Ideal (JouanolouTrick.adjoinCoords R w)) [hP : P.IsPrime]
     (hPm : ∀ (a : K) (ha : a ∈ R), (⟨algebraMap K K₁ a, algebraMap_mem_adjoinCoords R w ha⟩ : JouanolouTrick.adjoinCoords R w) ∈ P ↔

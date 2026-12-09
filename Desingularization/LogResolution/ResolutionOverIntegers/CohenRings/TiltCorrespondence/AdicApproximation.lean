@@ -26,6 +26,7 @@ theorem exists_polynomial_map_eq (y : localizedPolynomialRing n S) : ∃ Q : MvP
   rw [hs1, map_one, mul_one] at e
   exact e.symm
 
+omit [PerfectRing O p] hp in
 theorem adicIdeal_le_comap_span_of_dvd (C : StrictLogChart p n S) (γ : Fin n → ℕ) (τ : S →+* O) (β : Fin n → O) (ϖ : O)
     (hα : ϖ ∣ τ C.monomial) (hg : ϖ ∣ τ (logMonomial C γ)) : completionIdeal C γ ≤ (Ideal.span {ϖ}).comap (localizationEval τ β) := by
   rw [completionIdeal, Ideal.span_le]
@@ -49,6 +50,7 @@ variable (C : StrictLogChart p n S) (γ : Fin n → ℕ) (τ : S →+* O) (β : 
   (h : completionIdeal C γ ≤ (Ideal.span {ϖ}).comap (localizationEval τ β))
 include h
 
+omit [CharP O p] [PerfectRing O p] hp in
 theorem adicIdeal_pow_le_comap_span_pow (m : ℕ) : completionIdeal C γ ^ m ≤ ((Ideal.span {ϖ}) ^ m).comap (localizationEval τ β) := by
   rw [← Ideal.map_le_iff_le_comap, Ideal.map_pow]
   exact Ideal.pow_right_mono (Ideal.map_le_iff_le_comap.2 h) m
@@ -57,6 +59,7 @@ def truncationMap (m : ℕ) : completedBallRing C γ →+* O ⧸ (Ideal.span {ϖ
   (Ideal.quotientMap ((Ideal.span {ϖ}) ^ m) (localizationEval τ β) (adicIdeal_pow_le_comap_span_pow C γ τ β ϖ h m)).comp
     (AdicCompletion.evalₐ (completionIdeal C γ) m).toRingHom
 
+omit [CharP O p] [PerfectRing O p] hp in
 theorem factorPow_comp_compatibleFamily {m k : ℕ} (hle : m ≤ k) :
     (Ideal.Quotient.factorPow (Ideal.span {ϖ}) hle).comp (truncationMap C γ τ β ϖ h k) = truncationMap C γ τ β ϖ h m := by
   ext x
@@ -66,6 +69,7 @@ theorem factorPow_comp_compatibleFamily {m k : ℕ} (hle : m ≤ k) :
   rw [← hy, Ideal.quotientMap_mk, Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk,
     Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk, Ideal.quotientMap_mk]
 
+omit [CharP O p] [PerfectRing O p] hp in
 theorem compatibleFamily_algebraMap (m : ℕ) (y : localizedPolynomialRing n S) :
     truncationMap C γ τ β ϖ h m (algebraMap (localizedPolynomialRing n S) (completedBallRing C γ) y) = Ideal.Quotient.mk _ (localizationEval τ β y) := by
   simp only [truncationMap, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
@@ -134,6 +138,7 @@ theorem exists_extendedPoint (V : PerfectCompleteValuation p O) (hCN : AdicCompl
     rw [← hc, map_mul, map_pow, hv]
     exact mul_le_of_le_one_left zero_le (V.le_one _)
 
+omit hp in
 theorem exists_polynomial_sub_mem_pow_map_adicIdeal (C : StrictLogChart p n S) (γ : Fin n → ℕ) (M : ℕ) (c : completedBallRing C γ) :
     ∃ Q : MvPolynomial (Fin n) S, c - polynomialToCompletion C γ Q ∈ ((completionIdeal C γ).map (algebraMap (localizedPolynomialRing n S) (completedBallRing C γ))) ^ M := by
   obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective _ (AdicCompletion.eval (completionIdeal C γ) (localizedPolynomialRing n S) M c)

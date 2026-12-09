@@ -8,11 +8,13 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem isPBasisOfRing_congr {A : Type*} [CommRing A] {d : ℕ} {t t' : Fin d → A} (ht : IsPBasisOfRing p t) (h : ∀ i, t i = t' i) :
     IsPBasisOfRing p t' := by
   have : t = t' := funext h
   exact this ▸ ht
 
+omit hp in
 theorem map_monomial {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) {d : ℕ} (t : Fin d → A) (α : Fin d → Fin p) :
     f (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.monomial t α) = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.monomial (fun i => f (t i)) α := by
   simp [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.monomial, map_prod, map_pow]
@@ -83,7 +85,7 @@ theorem frobenius_finite_of_isPBasisOfRing {K : Type*} [Field K] [CharP K p] {d 
   obtain ⟨c, hc, -⟩ := ht x
   rw [hc]
   refine Submodule.sum_mem _ fun α _ => ?_
-  letI : Module K K := (frobenius K p).toAlgebra.toModule
+  let : Module K K := (frobenius K p).toAlgebra.toModule
   exact Submodule.smul_mem _ (c α)
     (Submodule.subset_span (Finset.mem_coe.2 (Finset.mem_image_of_mem _ (Finset.mem_univ α))))
 
@@ -107,7 +109,7 @@ theorem isPBasisOfRing_rationalFunctionVar : IsPBasisOfRing p (![rationalFunctio
   rfl
 
 instance instFFiniteCharPosRationalFunctionField : Desingularization.LogResolution.FFiniteCharPos (RationalFunctionField p) := by
-  haveI : Desingularization.LogResolution.FrobeniusFinite (RationalFunctionField p) := (Desingularization.LogResolution.FrobeniusFinite.iff_finite_frobenius (RationalFunctionField p) p).2 (frobenius_finite_of_isPBasisOfRing (isPBasisOfRing_rationalFunctionVar p))
+  have : Desingularization.LogResolution.FrobeniusFinite (RationalFunctionField p) := (Desingularization.LogResolution.FrobeniusFinite.iff_finite_frobenius (RationalFunctionField p) p).2 (frobenius_finite_of_isPBasisOfRing (isPBasisOfRing_rationalFunctionVar p))
   exact Desingularization.LogResolution.FFiniteCharPos.of_charP_of_frobeniusFinite (RationalFunctionField p) p
 
 end

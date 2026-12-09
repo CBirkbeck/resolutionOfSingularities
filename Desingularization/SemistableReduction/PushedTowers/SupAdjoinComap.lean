@@ -12,6 +12,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 section
 variable {K L : IntermediateField k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem comap_val_sup_adjoin (A : Subalgebra k Ω) (hA : ∀ x ∈ A, x ∈ L) (S : Set Ω) (hS : ∀ s ∈ S, s ∈ L) :
     (A ⊔ Algebra.adjoin k S).comap L.val = A.comap L.val ⊔ Algebra.adjoin k (L.val ⁻¹' S) := by
   apply Subalgebra.map_injective (f := L.val) Subtype.val_injective
@@ -23,6 +24,7 @@ theorem comap_val_sup_adjoin (A : Subalgebra k Ω) (hA : ∀ x ∈ A, x ∈ L) (
   rw [map_comap_val_of_forall_mem hBL, Algebra.map_sup, map_comap_val_of_forall_mem hA, AlgHom.map_adjoin,
     Set.image_preimage_eq_of_subset (fun s hs => ⟨⟨s, hS s hs⟩, rfl⟩)]
 
+omit [IsUltrametricDist Ω] in
 theorem map_comap_sup_adjoin_eq_sup (hKL : K ≤ L) (φ : K →ₐ[k] Ω) (ψ : L →ₐ[k] Ω) (A : Subalgebra k Ω) (hA : ∀ x ∈ A, x ∈ K)
     (S : Set Ω) (hS : ∀ s ∈ S, s ∈ L) (hφ : ∀ (z : K) (f : L), (z : Ω) = f → ψ f = φ z)
     (hψS : ∀ s ∈ S, ∀ f : L, (f : Ω) = s → ψ f = s) :

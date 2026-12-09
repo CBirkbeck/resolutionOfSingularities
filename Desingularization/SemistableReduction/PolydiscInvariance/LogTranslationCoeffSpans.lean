@@ -9,6 +9,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {K : Type u} [Field K] [Algebra k K] {σ : Type}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCoeffsIn_mul {S : Subalgebra k K} {F G : MvPowerSeries σ K} (hF : HasCoeffsIn (S : Set K) F)
     (hG : HasCoeffsIn (S : Set K) G) : HasCoeffsIn (S : Set K) (F * G) := by
   classical
@@ -16,9 +17,11 @@ theorem hasCoeffsIn_mul {S : Subalgebra k K} {F G : MvPowerSeries σ K} (hF : Ha
   rw [coeff_mul]
   exact sum_mem fun e _ => mul_mem (hF _) (hG _)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsToUnitMultiple_one {S : Subalgebra k K} (τ : SeriesAlgHom k K σ) : MapsToUnitMultiple (S : Set K) τ 1 :=
   ⟨1, fun d => by classical rw [coeff_one]; split_ifs <;> simp [one_mem S, zero_mem S], by simp, by simp⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsToUnitMultiple_mul {S : Subalgebra k K} {τ : SeriesAlgHom k K σ} {m m' : K} (h : MapsToUnitMultiple (S : Set K) τ m)
     (h' : MapsToUnitMultiple (S : Set K) τ m') : MapsToUnitMultiple (S : Set K) τ (m * m') := by
   obtain ⟨u, hu, hu1, hτ⟩ := h
@@ -27,6 +30,7 @@ theorem mapsToUnitMultiple_mul {S : Subalgebra k K} {τ : SeriesAlgHom k K σ} {
   rw [map_mul, hτ, hτ', map_mul]
   ring
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsToUnitMultiple_inv (hSA : CoeffSpanProperties k) {S : Subalgebra k K} {τ : SeriesAlgHom k K σ} {m : K} (hm : m ≠ 0)
     (h : MapsToUnitMultiple (S : Set K) τ m) : MapsToUnitMultiple (S : Set K) τ m⁻¹ := by
   obtain ⟨u, hu, hu1, hτ⟩ := h
@@ -42,6 +46,7 @@ theorem mapsToUnitMultiple_inv (hSA : CoeffSpanProperties k) {S : Subalgebra k K
     calc τ m⁻¹ = τ m⁻¹ * (τ m * (C m⁻¹ * u⁻¹)) := by rw [h2, mul_one]
       _ = C m⁻¹ * u⁻¹ := by rw [← mul_assoc, h1, one_mul]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsToUnitMultiple_zpow (hSA : CoeffSpanProperties k) {S : Subalgebra k K} {τ : SeriesAlgHom k K σ} {m : K} (hm : m ≠ 0)
     (h : MapsToUnitMultiple (S : Set K) τ m) : ∀ n : ℤ, MapsToUnitMultiple (S : Set K) τ (m ^ n) := by
   have hnat : ∀ n : ℕ, MapsToUnitMultiple (S : Set K) τ (m ^ n) := by
@@ -57,12 +62,14 @@ theorem mapsToUnitMultiple_zpow (hSA : CoeffSpanProperties k) {S : Subalgebra k 
 theorem laurentMonomial_eq_prod {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : LogCharts.laurentMonomial e a = ∏ i, (e i : K) ^ a i := by
   simp [LogCharts.laurentMonomial]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsToUnitMultiple_laurentMonomial (hSA : CoeffSpanProperties k) {S : Subalgebra k K} {τ : SeriesAlgHom k K σ} {r : ℕ} (e : Fin r → Kˣ)
     (he : ∀ i, MapsToUnitMultiple (S : Set K) τ (e i)) (a : Fin r → ℤ) : MapsToUnitMultiple (S : Set K) τ (LogCharts.laurentMonomial e a) := by
   rw [laurentMonomial_eq_prod]
   exact Finset.prod_induction _ (fun m => MapsToUnitMultiple (S : Set K) τ m) (fun _ _ h h' => mapsToUnitMultiple_mul h h')
     (mapsToUnitMultiple_one τ) (fun i _ => mapsToUnitMultiple_zpow hSA (Units.ne_zero _) (he i) _)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsToUnitMultiple_of_eq_mul_one_add_X {S : Subalgebra k K} {τ : SeriesAlgHom k K σ} {f : K} (j : σ) (h : τ f = C f * (1 + C 1 * X j)) :
     MapsToUnitMultiple (S : Set K) τ f := by
   refine ⟨1 + C 1 * X j, fun d => ?_, ?_, h⟩
@@ -71,6 +78,7 @@ theorem mapsToUnitMultiple_of_eq_mul_one_add_X {S : Subalgebra k K} {τ : Series
     split_ifs <;> simp [one_mem S, zero_mem S, add_mem (one_mem S) (one_mem S)]
   · simp
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCoeffsIn_spanIn_of_mapsToUnitMultiple {S : Subalgebra k K} {τ : K → MvPowerSeries σ K} {m : K} (h : MapsToUnitMultiple (S : Set K) τ m) :
     HasCoeffsIn (Desingularization.LogRegularModels.spanIn S {m}) (τ m) := by
   obtain ⟨u, hu, -, hτ⟩ := h
@@ -78,6 +86,7 @@ theorem hasCoeffsIn_spanIn_of_mapsToUnitMultiple {S : Subalgebra k K} {τ : K �
   rw [hτ, coeff_C_mul, mem_spanIn_singleton]
   exact ⟨coeff d u, hu d, by ring⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isBoundedOnPolydisc_of_hasCoeffsIn_spanIn (hWeightedBoundProperties : WeightedBoundProperties k) {w : Desingularization.LogRegularModels.SeminormPoint k K} {R : Subalgebra k K} (hc : w.HasCenter R) {F : MvPowerSeries σ K}
     {p : K} (hF : HasCoeffsIn (Desingularization.LogRegularModels.spanIn R {p}) F) (hpR : p ∈ R) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
     IsBoundedOnPolydisc w (fun _ => r) F (w.v p) := by
@@ -91,6 +100,7 @@ theorem isBoundedOnPolydisc_of_hasCoeffsIn_spanIn (hWeightedBoundProperties : We
   have h5 : 0 ≤ r ^ Finsupp.degree d := pow_nonneg hr0 _
   nlinarith [mul_le_mul h2 h1 h5 zero_le_one]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem preservesCoeffs_of_isLogTranslation (hL : LocalAlgebraInputs k) {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (hR : IsPoint R) (c : Desingularization.LogRegularModels.LogCoordinates R (π R))
     (τ : SeriesAlgHom k K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d)) (hτ : IsDeformation τ) (ht : IsLogTranslation c 1 τ) : PreservesCoeffs τ (R : Set K) := by
   obtain ⟨τ₀, h₀, ht₀, hk₀⟩ := (hL.taylorPt K π R hR c).1 1
@@ -99,6 +109,7 @@ theorem preservesCoeffs_of_isLogTranslation (hL : LocalAlgebraInputs k) {π : De
   subst this
   exact hk₀ (one_mem R)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCoeffsIn_spanIn_apply_generator_of_isLogTranslation (hL : LocalAlgebraInputs k) (hSA : CoeffSpanProperties k) {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (hR : IsPoint R) (hπR : π R ⊆ R)
     (c : Desingularization.LogRegularModels.LogCoordinates R (π R)) (τ : SeriesAlgHom k K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d)) (hτ : IsDeformation τ) (ht : IsLogTranslation c 1 τ)
     {p : K} (hp : π R = Desingularization.LogRegularModels.spanIn R {p}) (hp0 : p ≠ 0) : HasCoeffsIn (Desingularization.LogRegularModels.spanIn R {p}) (τ p) := by

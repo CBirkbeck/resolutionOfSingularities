@@ -14,6 +14,7 @@ noncomputable def powDivisionCoeff (F : Polynomial P) : ℕ → ℕ → Polynomi
   | n + 1, a => (if a = 0 then 0 else powDivisionCoeff F n (a - 1)) + powDivisionCoeff F n (F.natDegree - 1) *
       ((if a = 0 then Polynomial.C F.leadingCoeff⁻¹ * X else 0) - Polynomial.C (F.leadingCoeff⁻¹ * F.coeff a))
 
+omit [IsUltrametricDist P] in
 lemma pow_eq_sum_eval_powDivisionCoeff_mul_pow (F : Polynomial P) {e' : ℕ} (he : F.natDegree = e' + 1) (n : ℕ) (t : P) :
     t ^ n = ∑ a ∈ Finset.range (e' + 1), (powDivisionCoeff F n a).eval (F.eval t) * t ^ a := by
   have hlc : F.leadingCoeff ≠ 0 := by
@@ -26,8 +27,8 @@ lemma pow_eq_sum_eval_powDivisionCoeff_mul_pow (F : Polynomial P) {e' : ℕ} (he
       = t ^ (e' + 1) := by
     simp only [eval_sub, eval_C, apply_ite (eval b), eval_mul, eval_X, eval_zero, sub_mul,
       Finset.sum_sub_distrib]
-    rw [Finset.sum_eq_single 0 (fun a _ ha => by rw [if_neg ha, zero_mul])
-      (fun h => absurd (Finset.mem_range.2 (Nat.succ_pos _)) h), if_pos rfl, pow_zero, mul_one, hb]
+    rw [Finset.sum_eq_single 0 (fun a _ ha => by rw [ite_eq_right ha, zero_mul])
+      (fun h => absurd (Finset.mem_range.2 (Nat.succ_pos _)) h), ite_eq_left rfl, pow_zero, mul_one, hb]
     simp only [mul_assoc, ← Finset.mul_sum]
     field_simp
     ring
@@ -59,26 +60,30 @@ lemma coeffsNormLeOneDegreeLe_add {n : ℕ} {p p' : Polynomial P} (hp : CoeffsNo
   ⟨by rw [coeff_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hp j).1 (hp' j).1),
    fun h => by rw [coeff_add, (hp j).2 h, (hp' j).2 h, add_zero]⟩
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOneDegreeLe_mono {n n' : ℕ} {p : Polynomial P} (hp : CoeffsNormLeOneDegreeLe n p) (h : n ≤ n') : CoeffsNormLeOneDegreeLe n' p := fun j =>
   ⟨(hp j).1, fun hj => (hp j).2 (by omega)⟩
 
 lemma coeffsNormLeOneDegreeLe_mul {n k : ℕ} {p c : Polynomial P} (hp : CoeffsNormLeOneDegreeLe n p) (hc : CoeffsNormLeOneDegreeLe k c) : CoeffsNormLeOneDegreeLe (n + k) (p * c) := fun j => by
   rw [coeff_mul]
   refine ⟨IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_, fun hj => ?_⟩
-  · rw [norm_mul]; exact mul_le_one₀ (hp x.1).1 (norm_nonneg _) (hc x.2).1
+  · rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hp x.1).1).trans (hc x.2).1
   · refine Finset.sum_eq_zero fun x hx => ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
     by_cases h1 : n < x.1
     · rw [(hp x.1).2 h1, zero_mul]
     · rw [(hc x.2).2 (by omega), mul_zero]
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOneDegreeLe_zero (n : ℕ) : CoeffsNormLeOneDegreeLe n (0 : Polynomial P) := fun j => by simp
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOneDegreeLe_C {c : P} (hc : ‖c‖ ≤ 1) (n : ℕ) : CoeffsNormLeOneDegreeLe n (Polynomial.C c) := fun j => by
   rw [coeff_C]; split_ifs with h
   · exact ⟨hc, fun hj => by omega⟩
   · simp
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOneDegreeLe_X : CoeffsNormLeOneDegreeLe 1 (X : Polynomial P) := fun j => by
   rw [coeff_X]; split_ifs with h
   · subst h; simp
@@ -113,7 +118,7 @@ lemma norm_eval_le_one {p : Polynomial P} {n : ℕ} (hp : CoeffsNormLeOneDegreeL
     ‖p.eval b‖ ≤ 1 := by
   rw [eval_eq_sum_range]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
-  rw [norm_mul, norm_pow]; exact mul_le_one₀ (hp i).1 (by positivity) (pow_le_one₀ (norm_nonneg _) hb)
+  rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (by positivity) (hp i).1).trans (pow_le_one₀ (norm_nonneg _) hb)
 
 end
 

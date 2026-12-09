@@ -106,8 +106,6 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     intro x hx
     first
     | exact Algebra.subset_adjoin (Or.inl hx)
-    | exact Algebra.subset_adjoin (Set.mem_union_left _ hx)
-    | exact?
   have hSR₁ : S ⊆ R₁ := fun x hx => hAR₁ (hSA hx)
   obtain ⟨jj, hjS, hjmax⟩ := hSfin.toFinset.exists_max_image w.v ⟨f0, hSfin.mem_toFinset.2 hf0S⟩
   rw [Set.Finite.mem_toFinset] at hjS
@@ -137,7 +135,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     obtain ⟨AX, hAXs, p, hp, hwp⟩ := Set.mem_iUnion₂.1 hwX
     rw [hwp]
     have hN := (hch AX hAXs).2.2
-    exact?
+    exact fun x a => mem_localizationAt_of_isIntegral hp hN x a
   have hAow := RadiusTorsor.normalization_le_valuationSubalgebra w (hCow.trans (fun x hx => hx.1)) (fun c hc => (hCow hc).2) hnorm
   obtain ⟨R', hR'sp, hcR'⟩ := hP.cen_ex (A := normalization (Algebra.adjoin k ((R₁ : Set K) ∪ (fun f => f / jj) '' mm R₁)))
     (fun x hx => (hAow hx).1) (fun x hx => (hAow hx).2)
@@ -152,8 +150,6 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
         Algebra.adjoin k ((R₁ : Set K) ∪ (fun f => f / jj) '' mm R₁))))
     first
     | exact Algebra.subset_adjoin (Or.inl hxN)
-    | exact Algebra.subset_adjoin (Set.mem_union_left _ hxN)
-    | exact?
   have hdom : Dominates R' R₁ := by
     refine ⟨hR₁R', ?_⟩
     rintro x ⟨hx, hn⟩

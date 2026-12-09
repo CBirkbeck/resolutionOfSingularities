@@ -13,7 +13,7 @@ variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra
 def cubeBase (i : K →ₐ[k] K') (A1 : Subalgebra k K) {m : ℕ} (v : Fin m → K') : Subalgebra k K' :=
   Algebra.adjoin k ((A1.map i : Set K') ∪ Set.range v)
 
-theorem isLogChart_cubeBase [Desingularization.LogResolution.FFiniteCharPos k] (hB : SubalgebraSpecProperties k) (i : K →ₐ[k] K') {m : ℕ} (v : Fin m → K') (hv : AlgebraicIndependent i.fieldRange v)
+theorem isLogChart_cubeBase [Desingularization.LogResolution.FFiniteCharPos k] (_ : SubalgebraSpecProperties k) (i : K →ₐ[k] K') {m : ℕ} (v : Fin m → K') (hv : AlgebraicIndependent i.fieldRange v)
     (hgen : IntermediateField.adjoin k (Set.range i ∪ Set.range v) = ⊤) (hv0 : ∀ b, v b ≠ 0)
     {π₀ : IdealSheaf k K} {A1 : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)}
     {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ} (h : IsLogChart π₀ A1 e Q y W a₀) :
@@ -42,15 +42,15 @@ theorem isLogChart_cubeBase [Desingularization.LogResolution.FFiniteCharPos k] (
       · simp only [Fin.append_right]
         by_cases hb : b' = b
         · subst hb; simp
-        · simp [Pi.single_apply, hb]
+        · simp [hb]
       · rw [laurentMonomial_appendUnits]
         simp only [Fin.append_left, Fin.append_right, Pi.zero_apply]
         rw [show laurentMonomial e (fun _ => (0 : ℤ)) = 1 by simp [laurentMonomial], map_one, one_mul,
-          Fintype.prod_eq_single b (fun b' hb' => by simp [Pi.single_apply, hb'])]
+          Fintype.prod_eq_single b (fun b' hb' => by simp [hb'])]
         simp
   have hdeg' : HasPDegree (ringExpChar K') K' (r + m + c + d) := by
-    haveI : Algebra.EssFiniteType k K := essFiniteType_of_fg_of_isFractionSubalgebra hch.1 hch.2.1
-    haveI : Algebra.EssFiniteType k K' := essFiniteType_of_fg_of_isFractionSubalgebra hch'.1 hch'.2.1
+    have : Algebra.EssFiniteType k K := essFiniteType_of_fg_of_isFractionSubalgebra hch.1 hch.2.1
+    have : Algebra.EssFiniteType k K' := essFiniteType_of_fg_of_isFractionSubalgebra hch'.1 hch'.2.1
     have e1 : Algebra.trdeg k K' = ((m : ℕ) : Cardinal.{u}) + Algebra.trdeg k K := by
       rw [Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeLogSubmersiveOfLogSubmersive.trdeg_eq_add_card_of_algebraicIndependent i v hv hgen, add_comm, Fintype.card_fin]
     have h1 := ((pDegreeEqTrdegAddPDegree k).hasPDegree_add_iff_of_trdeg_eq_add (K := K') (K' := K) (n := r + c + d) e1).2 hdeg

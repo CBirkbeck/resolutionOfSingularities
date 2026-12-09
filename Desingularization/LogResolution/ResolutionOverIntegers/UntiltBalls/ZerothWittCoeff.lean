@@ -12,6 +12,7 @@ noncomputable def zerothWittCoeff {n : ℕ} (G : MvPowerSeries (Fin n) (WittVect
     MvPowerSeries (Fin n) O :=
   fun J => (MvPowerSeries.coeff J G).coeff 0
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_zerothWittCoeff {n : ℕ} (G : MvPowerSeries (Fin n) (WittVector p O)) (J : Fin n →₀ ℕ) :
     MvPowerSeries.coeff J (zerothWittCoeff G) = (MvPowerSeries.coeff J G).coeff 0 := rfl
 
@@ -39,11 +40,11 @@ theorem eval_trunc_sub_teichmuller_eval_mem_span {n : ℕ} (ε : Fin n → O) (D
       d ∉ Finset.Iic (boxIndex n D) → (MvPowerSeries.trunc' R (boxIndex n D) H).coeff d = 0 := by
     intro R _ H d hd
     rw [Finset.mem_Iic] at hd
-    rw [MvPowerSeries.coeff_trunc', if_neg hd]
+    rw [MvPowerSeries.coeff_trunc', ite_eq_right hd]
   rw [eval_eq_sum_of_coeff_eq_zero _ _ _ (hz (WittVector p O) G), eval_eq_sum_of_coeff_eq_zero _ _ _ (hz O (zerothWittCoeff G)), map_sum]
   refine Finset.sum_congr rfl fun d hd => ?_
   rw [Finset.mem_Iic] at hd
-  rw [MvPowerSeries.coeff_trunc', MvPowerSeries.coeff_trunc', if_pos hd, if_pos hd, coeff_zerothWittCoeff,
+  rw [MvPowerSeries.coeff_trunc', MvPowerSeries.coeff_trunc', ite_eq_left hd, ite_eq_left hd, coeff_zerothWittCoeff,
     map_mul, map_prod]
   simp only [map_pow, WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero]
 

@@ -47,19 +47,22 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable (V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F)
 variable [Fact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters B.F tt)]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.StableOnCubePullback.frameIdeal_of_isStableOnCube {j : ℕ} {J : IdealSheaf k (T.Kf j)} (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.IsStableOnCube V tt B T j J) : (T.X' j).F.IsAdmissibleIdeal (T.X' j).F.X J :=
   ⟨h.1, h.2.1, h.2.2.1⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.StableOnCubePullback.isStableOnCube_pullback (hA : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms V tt B T) {Ψ : IdealSheaf k (T.Kf 0)} (hΨ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.IsStableOnCube V tt B T 0 Ψ) :
     ∀ j, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.IsStableOnCube V tt B T j (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.pullbackAlongTower T j Ψ)
   | 0 => hΨ
   | j + 1 => hA.stab_pull j _ (isStableOnCube_pullback hA hΨ j)
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.StableOnCubePullback.isSeenMonomiallyAt_self_pullback [FaithfulSMul k K] (hM : ModelProperties k) (hA : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms V tt B T) {Ψ : IdealSheaf k (T.Kf 0)}
     (hΨ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.IsStableOnCube V tt B T 0 Ψ) (hsnc : ∀ R ∈ normalizedBlowup (T.X' 0).F.X Ψ, IsStrictNormalCrossingsPrincipal (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.pulledBoundaryIdeal (T.X' 0)) R) :
     ∀ j, ∀ u ∈ (T.X' j).F.normSphere, IsSeenMonomiallyAt (T.X' j).F (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.pullbackAlongTower T j Ψ) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.pullbackAlongTower T j Ψ) u
   | 0, u, hu => by
-    haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.MonomialDomination.faithfulSMul_field T 0
+    have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.MonomialDomination.faithfulSMul_field T 0
     have hmod : (T.X' 0).F.IsBlowupModel (normalizedBlowup (T.X' 0).F.X Ψ) := ⟨Ψ, frameIdeal_of_isStableOnCube V T hΨ, rfl⟩
     obtain ⟨R, ⟨hR, hc⟩, -⟩ := hM.centre hmod hu.1
     obtain ⟨C, -⟩ := (hsnc R hR).1

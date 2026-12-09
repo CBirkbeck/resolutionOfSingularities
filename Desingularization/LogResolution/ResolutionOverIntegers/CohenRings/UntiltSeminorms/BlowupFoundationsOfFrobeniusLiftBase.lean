@@ -63,8 +63,10 @@ theorem monomialIdealIntersectColonPrime_of_frobeniusLiftBase (hB : FrobeniusLif
 theorem monomialExpansionMinimalExponents_of_frobeniusLiftBase (hB : FrobeniusLiftBase Λ p κ red s t φ) : MonomialExpansionMinimalExponents Λ :=
   haveI := hB.isNoetherianRing_of_frobeniusLiftBase; monomialExpansionMinimalExponents_of_isNoetherianRing Λ
 
+omit [IsLocalRing Λ] in
 theorem existsSeminormPointUnder : ExistsSeminormPointUnder Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.existsSeminormPointUnder Λ
 
+omit [IsLocalRing Λ] in
 theorem untiltPointHasSeminorm : UntiltPointHasSeminorm Λ t := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.untiltPointHasSeminorm Λ t
 
 variable (hNF : NormalizationFinite Λ)

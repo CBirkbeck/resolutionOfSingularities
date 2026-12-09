@@ -81,10 +81,10 @@ lemma mem_of_coeff_sum_C_mul_character_mem {n : ℕ} {ι : Type*} (M : AddSubgro
   have h3 := h2 (Finsupp.equivFunOnFinite.symm (e l))
   rw [hQdef, map_sum, MvPolynomial.coeff_sum, Finset.sum_eq_single l] at h3
   · rwa [map_mul, MvPolynomial.aeval_C, aeval_X_sub_one_prod_one_add_X_pow, MvPolynomial.algebraMap_eq, MvPolynomial.coeff_C_mul,
-      MvPolynomial.coeff_monomial, if_pos rfl, mul_one] at h3
+      MvPolynomial.coeff_monomial, ite_eq_left rfl, mul_one] at h3
   · intro l' hl' hne
     rw [map_mul, MvPolynomial.aeval_C, aeval_X_sub_one_prod_one_add_X_pow, MvPolynomial.algebraMap_eq, MvPolynomial.coeff_C_mul,
-      MvPolynomial.coeff_monomial, if_neg, mul_zero]
+      MvPolynomial.coeff_monomial, ite_eq_right, mul_zero]
     intro hh
     exact hne (einj l' hl' l hl (Finsupp.equivFunOnFinite.symm.injective hh))
   · intro hl'; exact absurd hl hl'

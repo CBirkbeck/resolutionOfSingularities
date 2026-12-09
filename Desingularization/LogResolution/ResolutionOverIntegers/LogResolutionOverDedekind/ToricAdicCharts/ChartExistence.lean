@@ -14,7 +14,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogReso
 set_option maxHeartbeats 1600000 in
 theorem existsChart (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : ExistsChart Λ := by
   intro p _ κ _ _ red ee m₀ sb t ph hB K _ _ _ π m D A R Sg _hpu hA hR hSg hgen hpπ htπ h1 hGood hDf hDv C
-  haveI : IsNoetherianRing Λ := hB.noeth
+  have : IsNoetherianRing Λ := hB.noeth
   have hAR : A ≤ R := ((chartAxioms_of_isNoetherianRing Λ).spec_iff.1 hR).2.1
   have hπR : π R = spanIn R Sg := hgen.2 R hR
   have hsub : π R ⊆ R := hπR ▸ EtaleToricBoundary.spanIn_subset (fun x hx => hAR (hgen.1 hx))
@@ -77,7 +77,7 @@ theorem existsChart (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : ExistsChart �
     localToricLiftExists Λ p κ red ee m₀ sb t ph hB K (away A u) R (boundaryIdealWithDivisors π D R) hA1 hR1 C α hα heNonU hp ht
   have hs0 : s ≠ 0 := hsR.2.1
   obtain ⟨hA2, -⟩ := (chartAxioms_of_isNoetherianRing Λ).away_chart hA1 hsA1 hs0
-  haveI : IsNoetherianRing (away (away A u) s) := ((chartAxioms_of_isNoetherianRing Λ).chart hA2).1
+  have : IsNoetherianRing (away (away A u) s) := ((chartAxioms_of_isNoetherianRing Λ).chart hA2).1
   have hA1A2 : away A u ≤ away (away A u) s := le_away _ _
   obtain ⟨T, -⟩ := exists_toricAdicChart_of_adicComplete_lift p (away (away A u) s) hα ⟨hβ, hβint⟩ hem y hy ⟨g1, hA1A2 g1.2⟩
     (Subtype.ext (by

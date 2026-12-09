@@ -36,6 +36,7 @@ noncomputable def frobeniusTwistLocalizationIncludeRight : A →+* FrobeniusTwis
 
 variable {A C z}
 
+omit [CharP C p] in
 theorem frobeniusTwistLocalizationIncludeLeft_algebraMap (c : C) : frobeniusTwistLocalizationIncludeLeft (p := p) A C z (algebraMap C _ c) = algebraMap _ (FrobeniusTwistLocalization (p := p) A C z) (frobeniusTwistIncludeLeft (p := p) A C c) :=
   IsLocalization.lift_eq _ c
 
@@ -48,7 +49,7 @@ theorem charP_localizationAtPrime : CharP (Localization.AtPrime z) p :=
     (by rw [← map_natCast (algebraMap C (Localization.AtPrime z)), CharP.cast_eq_zero, map_zero])
 
 theorem localizedRelativeFrobenius_includeLeft (d : Localization.AtPrime z) : localizedRelativeFrobenius (p := p) A C z (frobeniusTwistLocalizationIncludeLeft (p := p) A C z d) = d ^ p := by
-  haveI := charP_localizationAtPrime (p := p) (z := z)
+  have := charP_localizationAtPrime (p := p) (z := z)
   have : (localizedRelativeFrobenius (p := p) A C z).comp (frobeniusTwistLocalizationIncludeLeft (p := p) A C z) = frobenius (Localization.AtPrime z) p := by
     refine IsLocalization.ringHom_ext z.primeCompl (RingHom.ext fun c => ?_)
     simp only [RingHom.comp_apply, frobeniusTwistLocalizationIncludeLeft_algebraMap, localizedRelativeFrobenius_algebraMap, relativeFrobenius_frobeniusTwistIncludeLeft, map_pow, frobenius_def]
@@ -57,6 +58,7 @@ theorem localizedRelativeFrobenius_includeLeft (d : Localization.AtPrime z) : lo
 theorem localizedRelativeFrobenius_includeRight (a : A) : localizedRelativeFrobenius (p := p) A C z (frobeniusTwistLocalizationIncludeRight (p := p) A C z a) = algebraMap C _ (algebraMap A C a) := by
   rw [frobeniusTwistLocalizationIncludeRight, RingHom.comp_apply, localizedRelativeFrobenius_algebraMap, relativeFrobenius_frobeniusTwistIncludeRight]
 
+omit [CharP C p] in
 theorem frobeniusTwistLocalizationIncludeLeft_algebraMap_algebraMap (a : A) :
     frobeniusTwistLocalizationIncludeLeft (p := p) A C z (algebraMap C _ (algebraMap A C a)) = frobeniusTwistLocalizationIncludeRight (p := p) A C z (a ^ p) := by
   rw [frobeniusTwistLocalizationIncludeLeft_algebraMap, frobeniusTwistIncludeLeft_algebraMap, frobeniusTwistLocalizationIncludeRight, RingHom.comp_apply]
@@ -81,7 +83,7 @@ section
 
 theorem exists_finset_sum_pow_mul_of_frobenius_finite {C : Type u} [CommRing C] [CharP C p] (hffin : (frobenius C p).Finite) :
     ∃ S : Finset C, ∀ c : C, ∃ f : C → C, c = ∑ b ∈ S, f b ^ p * b := by
-  letI : Module C C := (frobenius C p).toAlgebra.toModule
+  let : Module C C := (frobenius C p).toAlgebra.toModule
   obtain ⟨S, hS⟩ := hffin.1
   refine ⟨S, fun c => ?_⟩
   have hc : c ∈ Submodule.span C (S : Set C) := by rw [hS]; exact Submodule.mem_top

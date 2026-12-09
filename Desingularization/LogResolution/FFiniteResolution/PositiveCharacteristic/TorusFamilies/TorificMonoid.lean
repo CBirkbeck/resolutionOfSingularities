@@ -11,7 +11,7 @@ def extendedMonoid {r : ℕ} (Q : AddSubmonoid (Fin r → ℤ)) (c : ℕ) : Set 
 def IsSaturated {Λ : Type} [AddCommGroup Λ] (Q : AddSubmonoid Λ) : Prop := ∀ a, ∀ n : ℕ, 0 < n → n • a ∈ Q → a ∈ Q
 section
 variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
-def IsCharacterSystem (k : Type u) [Field k] [Algebra k K] {Λ : Type} [AddCommGroup Λ] (χ : Λ → K) {d : ℕ} (W : Fin d → K) : Prop :=
+def IsCharacterSystem (k : Type u) [Field k] [Algebra k K] {Λ : Type} [AddCommGroup Λ] (χ : Λ → K) {d : ℕ} (_ : Fin d → K) : Prop :=
   χ 0 = 1 ∧ (∀ x y, χ (x + y) = χ x * χ y) ∧
   HasPDegree (ringExpChar K) K (Module.finrank ℤ Λ + d)
 structure HomogeneousLogCoords (i : K →ₐ[k] K') (μ : K') (M : ℕ) (g : K) (R' : Subalgebra k K') where

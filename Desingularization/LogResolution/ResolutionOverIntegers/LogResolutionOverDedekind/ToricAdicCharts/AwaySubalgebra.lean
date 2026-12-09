@@ -23,7 +23,7 @@ theorem mem_away_iff {A : Subalgebra Λ K} {f x : K} (hf : f ∈ A) (h0 : f ≠ 
       · exact ⟨0, by rw [pow_zero, one_mul]; exact hx⟩
       · rw [Set.mem_singleton_iff.1 hx]
         exact ⟨1, by rw [pow_one, mul_inv_cancel₀ h0]; exact one_mem _⟩
-    | algebraMap r => exact ⟨0, by simpa using A.algebraMap_mem r⟩
+    | algebraMap r => exact ⟨0, by simp⟩
     | add x y _ _ a b =>
       obtain ⟨n, hn⟩ := a
       obtain ⟨m, hm⟩ := b
@@ -44,6 +44,7 @@ theorem mem_away_iff {A : Subalgebra Λ K} {f x : K} (hf : f ∈ A) (h0 : f ≠ 
     rw [e]
     exact mul_mem (pow_mem (inv_mem_away A f) _) (le_away A f hn)
 
+@[instance_reducible]
 noncomputable def awayAlgebra (A : Subalgebra Λ K) (f : K) : Algebra A (away A f) :=
   (Subalgebra.inclusion (le_away A f)).toRingHom.toAlgebra
 
@@ -52,7 +53,7 @@ theorem awayAlgebra_apply (A : Subalgebra Λ K) (f : K) (a : A) :
 
 theorem isLocalization_away {A : Subalgebra Λ K} {f : K} (hf : f ∈ A) (h0 : f ≠ 0) :
     @IsLocalization.Away A _ ⟨f, hf⟩ (away A f) _ (awayAlgebra A f) := by
-  letI := awayAlgebra A f
+  let := awayAlgebra A f
   refine (isLocalization_iff _ _).2 ⟨?_, ?_, ?_⟩
   · rintro ⟨_, n, rfl⟩
     rw [map_pow]
@@ -71,8 +72,8 @@ theorem isLocalization_away {A : Subalgebra Λ K} {f : K} (hf : f ∈ A) (h0 : f
 
 theorem isNoetherianRing_away {A : Subalgebra Λ K} {f : K} (hf : f ∈ A) (h0 : f ≠ 0) (hA : IsNoetherianRing A) :
     IsNoetherianRing (away A f) := by
-  letI := awayAlgebra A f
-  haveI := isLocalization_away hf h0
+  let := awayAlgebra A f
+  have := isLocalization_away hf h0
   exact IsLocalization.isNoetherianRing (Submonoid.powers (⟨f, hf⟩ : A)) (away A f) hA
 
 end
@@ -86,7 +87,7 @@ theorem span_pair_pow_le_span_pow {S : Type*} [CommRing S] (F a : S) : ∀ m : �
   | m + 1 => by
     rw [pow_succ]
     refine (Ideal.mul_mono_left (span_pair_pow_le_span_pow F a m)).trans ?_
-    rw [Ideal.span_mul_span', Ideal.span_le]
+    rw [Ideal.span_mul_span, Ideal.span_le]
     rintro _ ⟨x, hx, y, hy, rfl⟩
     have hF : F ∈ Ideal.span {F, a ^ (m + 1)} := Ideal.subset_span (Set.mem_insert _ _)
     have ha : a ^ (m + 1) ∈ Ideal.span {F, a ^ (m + 1)} :=

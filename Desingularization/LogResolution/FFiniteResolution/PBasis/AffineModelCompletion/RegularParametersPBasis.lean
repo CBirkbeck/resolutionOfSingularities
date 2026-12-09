@@ -44,7 +44,7 @@ theorem regularParams_isPBasis_of_approx_sq {p : ℕ} [Fact p.Prime] (hK2 : IsPB
     rw [hmax]
     exact hW₀ l
   have hres0 : IsPBasis p (residue S ∘ W₀) := hres ▸ hWres
-  haveI : CharP S p := RingHom.charP (S.val : S →+* Ω) Subtype.val_injective p
+  have : CharP S p := RingHom.charP (S.val : S →+* Ω) Subtype.val_injective p
   exact ⟨hspan0, hres0, hK2 S hS (isFrobeniusFinite_of_isPBasis _ hb) (r + c) e (Fin.append x₀ y₀) W₀ hspan0 hdim hres0⟩
 
 end Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion

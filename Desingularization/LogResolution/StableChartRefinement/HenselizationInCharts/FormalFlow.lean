@@ -50,7 +50,7 @@ theorem corank_eq_numParamCoords (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : ∀
   have hL : ∀ f, f ∈ adjoin κ (L : Set Ω) ↔ f ∈ L := fun f =>
     ⟨fun hf => (adjoin_le_iff.2 (fun x hx => hx) :
       adjoin κ (L : Set Ω) ≤ L.toSubfield.toIntermediateField fun c : κ => hκ c c.2) hf, fun hf => subset_adjoin κ _ hf⟩
-  exact (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.trdeg_eq_numCoords_add_residueTrdeg p hk C hC _ hL).2.2.symm
+  exact (Desingularization.LogResolution.LocalUniformizationCharts.trdeg_eq_numCoords_add_residueTrdeg p hk C hC _ hL).2.2.symm
 
 theorem isInUnitBall_normValuation_iff {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π : S →ₐ[k] Ω} :
     IsInUnitBall (normValuation Ω) S x π ↔ Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.IsInUnitBall S x π := by

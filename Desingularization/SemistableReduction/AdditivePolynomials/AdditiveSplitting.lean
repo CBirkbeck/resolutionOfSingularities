@@ -44,7 +44,7 @@ theorem splitsAsAdditive_of_subTower (hp : p.Prime) [CharP κ p] (hPA : PolyMapT
       g ∈ T₁'.points R ↔ g ∈ T.points R ∧ aeval (entries g) (T.ξ (firstIndex n)) = 0 := by
     intro R _ _ g
     rw [(hIm R).1, hT₁ R]
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor
     · rintro ⟨h1, h2⟩; exact ⟨h1, h2 0⟩
     · rintro ⟨h1, h2⟩; exact ⟨h1, fun l => by rw [Subsingleton.elim l 0]; exact h2⟩
@@ -63,7 +63,7 @@ theorem splitsAsAdditive_of_subTower (hp : p.Prime) [CharP κ p] (hPA : PolyMapT
   · apply splitsAsAdditive_of_aeval_eq_zero
     intro R _ _ g hg
     rw [aeval_eq_additivePolyEval_combinedCharacters T T₁' hsub c hc d α hc1 hp hPA han e he hg]
-    push_neg at hnz
+    push Not at hnz
     simp only [additivePolyEval]
     refine Finset.sum_eq_zero fun l _ => Finset.sum_eq_zero fun i hi => ?_
     rw [hnz l i (by simp at hi; omega), map_zero, zero_mul]

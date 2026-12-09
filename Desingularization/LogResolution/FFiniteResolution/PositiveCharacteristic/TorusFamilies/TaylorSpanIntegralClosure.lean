@@ -3,6 +3,7 @@ import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.CubeFamily
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CodimensionUnderBlowup
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.RankCodimension
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.MonomialIntegralClosure
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.MonomialValuationBound
@@ -10,18 +11,15 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
-def MonomialValuationBound : Prop := ∀ (A : LocalizedFrame k), A.HasCodimLE 0 → ∀ s J, A.IsStable s → A.IsStable J → ∀ w ∈ A.F.tube A.space, ∀ R,
-  IsCenterOnBlowup A.F s w R → IsLogRegular A.boundaryIdeal R → ∀ MI : IdealSheaf k A.K, A.F.IsAdmissibleIdeal {R ∈ normalizedBlowup A.space s | IsLogRegular A.boundaryIdeal R} MI →
-  (∀ R' ∈ {R ∈ normalizedBlowup A.space s | IsLogRegular A.boundaryIdeal R}, Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsTaylorCoeffIdeal A.boundaryIdeal (pullback A.space J) MI R' ∧ IsMonomialIdeal A.boundaryIdeal MI R') →
-  ∀ μ ∈ MI R ∩ monomials A.boundaryIdeal R, w.v μ ≤ A.idealNorm J w
-
 variable {k}
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasTaylor_mono {K : Type u} [Field K] [Algebra k K] {π : IdealSheaf k K} {R : Subalgebra k K}
     {P Q : ∀ σ : Type, (K → MvPowerSeries σ K) → Prop} (h : HasTaylorFamily π R P)
     (hPQ : ∀ σ τ, P σ τ → Q σ τ) : HasTaylorFamily π R Q := by
   obtain ⟨c, τ, h0, hT, hP⟩ := h
   exact ⟨c, τ, h0, hT, hPQ _ _ hP⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem apply_subset_apply_of_isLogDerivativeClosure {K : Type u} [Field K] [Algebra k K] {π I MI : IdealSheaf k K} {R : Subalgebra k K}
     (h : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsTaylorCoeffIdeal π I MI R) : I R ⊆ MI R := by
   obtain ⟨c, τ, h0, -, hM⟩ := h
@@ -31,6 +29,7 @@ theorem apply_subset_apply_of_isLogDerivativeClosure {K : Type u} [Field K] [Alg
   refine ⟨f, hf, 0, ?_⟩
   rw [coeff_zero_eq_constantCoeff_apply, h0]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_nonneg {K : Type u} [Field K] [Algebra k K] (W : BirationalSpace k K) (J : IdealSheaf k K) (w : SeminormPoint k K) :
     0 ≤ idealNorm W J w := by
   unfold idealNorm
@@ -39,6 +38,7 @@ theorem idealNorm_nonneg {K : Type u} [Field K] [Algebra k K] (W : BirationalSpa
   exact w.nonneg f
 
 variable (k)
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem of_bound (hB : MonomialValuationBound k) (hGO : GoodLocusIsOpen k) (hPQ : PullbackIsAdmissible k) (hMM : TaylorCoeffIdealMonomial k)
     (hMS : MonomialIdealSeen k) : DominatesOfCodimZero k := by
   intro A hcod s J hs hJ w hw hGd
@@ -59,6 +59,7 @@ theorem of_bound (hB : MonomialValuationBound k) (hGO : GoodLocusIsOpen k) (hPQ 
   rw [← hMono]
   exact apply_subset_apply_of_isLogDerivativeClosure hMOf hf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_le_idealNorm_of_mem_integralClosure (hV : BirationalSubalgebras.VarietyProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (hM : BirationalSubalgebras.ModelProperties k) (hPt : BirationalSubalgebras.ValuativePointProperties k) (hG : GaussNormProperties k)
     (A : LocalizedFrame k) {s J : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) (hJ : IsCoherentIdeal A.space J) {w : A.Point} {z : Subalgebra k A.K}
     (hz : z ∈ normalizedBlowup A.space s) (hw : w.HasCenterOn z) {μ : A.K} (hμ : μ ∈ integralClosureIdeal z (pullback A.space J z)) (hμz : μ ∈ z) :

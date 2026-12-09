@@ -13,6 +13,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem eq_of_mem_spec_of_nonUnitsIn_iff {R ξ ξ' : Subalgebra k K} (hξ : ξ ∈ spec R) (hξ' : ξ' ∈ spec R)
     (h : ∀ z ∈ R, z ∈ nonUnitsIn ξ ↔ z ∈ nonUnitsIn ξ') : ξ = ξ' := by
   obtain ⟨P, hP, rfl⟩ := hξ
@@ -87,6 +88,7 @@ theorem ord_eq_one_of_generator_of_center (hB : ChartAxioms k) {π : IdealSheaf 
   apply hg.2.1
   exact isUnitIn_left_of_isUnitIn_mul hg.1.1 hmem (hbe ▸ hbu)
 
+omit [FaithfulSMul k K] in
 theorem unitMonomial_mem_boundaryMonoid_of_isBoundaryCompatibleChart {π : IdealSheaf k K} {m : ℕ} {D : Fin m → Set (Subalgebra k K)} {A : Subalgebra k K} {r : ℕ}
     {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α β : Fin r → ℤ} {p : ℕ} (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β)
     (hb : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsBoundaryCompatibleChart π D A e α β) {R : Subalgebra k K} (hRA : R ∈ spec A) {q : Fin r → ℤ} (hq : q ∈ Q)
@@ -148,6 +150,7 @@ theorem monomial_single {r : ℕ} (e : Fin r → Kˣ) (j : Fin r) : Desingulariz
   · intro b _ hb; simp [hb]
   · intro h; exact absurd (Finset.mem_univ j) h
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] in
 theorem hasDualMonomialsAt_of_le {π : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} {R u : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hδ : HasDualMonomialsAt π V R R) (hle : R ≤ u) :
     HasDualMonomialsAt π V R u := by
   have sub : ∀ ξ ∈ components V π u, ξ ∈ components V π R := fun ξ hξ => ⟨hξ.1, hle.trans hξ.2.1, hξ.2.2⟩
@@ -155,6 +158,7 @@ theorem hasDualMonomialsAt_of_le {π : IdealSheaf (Desingularization.LogResoluti
   obtain ⟨m, hm, ho⟩ := hδ ξ (sub ξ hξ)
   exact ⟨m, hm, fun ξ' hξ' => ho ξ' (sub ξ' hξ')⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem isSncWithDivisors_of_one_mem_pullback (h : IsGoodChartSpace p F D V) {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hR : R ∈ V)
     (h1 : (1 : K) ∈ pullback F.X F.π R) : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsSncWithDivisors (pullback F.X F.π) D R := by
   rcases (h.2.2.2.2 R hR).1.2 with ⟨-, hs⟩ | ⟨A, r, Q, e, α, β, -, hRA, -, hbdry, hα⟩
@@ -165,6 +169,7 @@ theorem isSncWithDivisors_of_one_mem_pullback (h : IsGoodChartSpace p F D V) {R 
     have hα0 : unitMonomial e α ≠ 0 := by intro h0; rw [h0, mul_zero] at e1; exact one_ne_zero e1
     exact hα.2 ⟨hα.1, hα0, by rw [← eq_inv_of_mul_eq_one_left e1.symm]; exact hc⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem hasDualMonomialsAt_self_of_one_mem_pullback (h : IsGoodChartSpace p F D V) {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hR : R ∈ V)
     (h1 : (1 : K) ∈ pullback F.X F.π R) : HasDualMonomialsAt (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) V R R := by
   have hB := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.chartAxioms.{u} p
@@ -209,6 +214,7 @@ theorem hasDualMonomialsAt_self_of_one_mem_pullback (h : IsGoodChartSpace p F D 
     exact isUnitIn_pow (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.CubeMonoid.ToricChartGenerization.isUnitIn_prod _ _ fun i _ => isUnitIn_zpow (hu i) _) n
   exact (subset_nonUnitsIn_of_isBoundaryComponent hξ.2.2 h2).2 h3
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem hasDualMonomialsOffCenter : HasDualMonomialsOffCenter.{u} p := fun _ _ _ _ _ _ _ _ h _ hR _ _ hle h1 =>
   hasDualMonomialsAt_of_le (hasDualMonomialsAt_self_of_one_mem_pullback h hR h1) hle
 

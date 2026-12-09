@@ -14,7 +14,7 @@ theorem exists_isPolydiscAutomorphism_comp_baseMap_eq (hUU : UniversalPolydiscs.
     (hval : IsDeckValue Y δ₀ a) :
     ∃ δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism δ ∧ (∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ (baseMap Y.S hj m) = baseMap Y.S hj m) ∧
       (∀ m, constantCoeff (δ m) = a m) ∧ displacementNorm δ ≤ displacementNorm δ₀ := by
-  haveI := charP_subfield p Y.Kj
+  have := charP_subfield p Y.Kj
   set ρ := displacementNorm δ₀ with hρdef
   have hρ0 : 0 ≤ ρ := Real.iSup_nonneg fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
   have haρ := norm_le_displacementNorm Y hδ.1 hval
@@ -40,7 +40,7 @@ theorem exists_isPolydiscAutomorphism_comp_baseMap_eq (hUU : UniversalPolydiscs.
       simp only [Matrix.of_apply, Matrix.add_apply, Matrix.one_apply, δ, map_add, coeff_X]
       by_cases hab : a = b
       · subst hab; simp
-      · rw [if_neg (fun h => hab (Finsupp.single_left_injective one_ne_zero h).symm), if_neg hab]
+      · rw [ite_eq_right (fun h => hab (Finsupp.single_left_injective one_ne_zero h).symm), ite_eq_right hab]
     rw [e]
     exact norm_det_one_add_eq_one _ fun a b => (hTa a _).trans_lt hdisp
   refine ⟨δ, hAut, fun m => ?_, hc, ?_⟩

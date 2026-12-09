@@ -49,10 +49,10 @@ theorem torusStableOnRefinedChart_of_familiesExtend (k Ω : Type u) [Field k] [N
     · rw [h1 f (hL0K f hf)]; exact hfixL f hf
     · refine Fin.addCases (fun j0 => ?_) (fun j1 => ?_) i'
       · obtain rfl : j0 = 0 := Subsingleton.elim _ _
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         simp only [Fin.append_left, Matrix.cons_val_fin_one]
         rw [h1 _ huK]; exact hu
-      · rw [if_neg (by intro h; have := congrArg Fin.val h; simp at this)]
+      · rw [ite_eq_right (by intro h; have := congrArg Fin.val h; simp at this)]
         simp only [Fin.append_right]
         refine Fin.addCases (fun j2 => ?_) (fun j3 => ?_) j1
         · rw [Fin.append_left, h1 _ (hbK j2), hbfix j2]
@@ -64,20 +64,20 @@ theorem torusStableOnRefinedChart_of_familiesExtend (k Ω : Type u) [Field k] [N
       · rw [h1 f (hL0K f hf)]; exact hfixQ f (TorusFamily.baseFieldImage_le_fieldRange Y hf)
       · refine Fin.addCases (fun j0 => ?_) (fun j1 => ?_) i'
         · obtain rfl : j0 = 0 := Subsingleton.elim _ _
-          rw [if_neg (by intro h; have := congrArg Fin.val h; simp at this; omega)]
+          rw [ite_eq_right (by intro h; have := congrArg Fin.val h; simp at this; omega)]
           simp only [Fin.append_left, Matrix.cons_val_fin_one]
           rw [h1 _ huK]; exact hfixQ _ (TorusFamily.gaussVariable_mem_fieldRange Y)
         · refine Fin.addCases (fun j2 => ?_) (fun j3 => ?_) j1
           · by_cases hj : j2 = i2
             · subst hj
-              rw [if_pos rfl]
+              rw [ite_eq_left rfl]
               simp only [Fin.append_right, Fin.append_left]
               rw [h1 _ (hbK j2)]; exact hbi
-            · rw [if_neg (by intro h; exact hj (Fin.ext (by simpa using congrArg Fin.val h)))]
+            · rw [ite_eq_right (by intro h; exact hj (Fin.ext (by simpa using congrArg Fin.val h)))]
               simp only [Fin.append_right, Fin.append_left]
               rw [h1 _ (hbK j2)]; exact hbo j2 hj
           · have := i2.isLt
-            rw [if_neg (by intro h; have := congrArg Fin.val h; simp at this; omega)]
+            rw [ite_eq_right (by intro h; have := congrArg Fin.val h; simp at this; omega)]
             simp only [Fin.append_right]
             exact h2 j3
     · obtain ⟨τ, ⟨l, hτK, hτu⟩, -⟩ := htoriA i3 hN
@@ -91,12 +91,12 @@ theorem torusStableOnRefinedChart_of_familiesExtend (k Ω : Type u) [Field k] [N
       · rw [hagree f (hKF f (hL0K f hf))]; exact hτK f (hL0K f hf)
       · refine Fin.addCases (fun j0 => ?_) (fun j1 => ?_) i'
         · obtain rfl : j0 = 0 := Subsingleton.elim _ _
-          rw [if_neg (by intro h; have := congrArg Fin.val h; simp at this; omega)]
+          rw [ite_eq_right (by intro h; have := congrArg Fin.val h; simp at this; omega)]
           simp only [Fin.append_left, Matrix.cons_val_fin_one]
           rw [hagree _ (hKF _ huK)]; exact hτK _ huK
         · refine Fin.addCases (fun j2 => ?_) (fun j3 => ?_) j1
           · have := j2.isLt
-            rw [if_neg (by intro h; have := congrArg Fin.val h; simp at this; omega)]
+            rw [ite_eq_right (by intro h; have := congrArg Fin.val h; simp at this; omega)]
             simp only [Fin.append_right, Fin.append_left]
             rw [hagree _ (hKF _ (hbK j2))]; exact hτK _ (hbK j2)
           · simp only [Fin.append_right]

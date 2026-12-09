@@ -40,7 +40,7 @@ theorem extendByZero_eq_zero_of_mem_nonUnitsIn (hρ : IsResidueMap ξ ρ) {f : K
   rw [extendByZero_of_mem hf.1]
   exact (hρ.2 _).2 hf.2
 
-theorem extendByZero_add_of_mem_nonUnitsIn (hξl : IsLocalSubalgebra ξ) (hρ : IsResidueMap ξ ρ) {f g : K} (hf : f ∈ ξ) (hg : g ∈ nonUnitsIn ξ) :
+theorem extendByZero_add_of_mem_nonUnitsIn (_ : IsLocalSubalgebra ξ) (hρ : IsResidueMap ξ ρ) {f g : K} (hf : f ∈ ξ) (hg : g ∈ nonUnitsIn ξ) :
     extendByZero ρ (f + g) = extendByZero ρ f := by
   rw [extendByZero_add hf hg.1, extendByZero_eq_zero_of_mem_nonUnitsIn hρ hg, add_zero]
 

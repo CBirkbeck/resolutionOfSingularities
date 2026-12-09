@@ -21,7 +21,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] {j : ℕ}
 theorem isCoherentIdeal_prod (hI : IdealSheafProperties k) [FaithfulSMul k K] {F : EquivariantBoundaryVariety k K j} :
     ∀ (n : ℕ) (J : Fin n → IdealSheaf k K), (∀ l, IsCoherentIdeal F.X (J l)) → IsCoherentIdeal F.X (idealFinProd n J)
   | 0, _, _ => (hI.ops F.idl F.idl).2.2.2.2
-  | n + 1, J, hJ => (hI.ops (hJ 0) (isCoherentIdeal_prod hI n _ (fun l => hJ l.succ))).1
+  | n + 1, _, hJ => (hI.ops (hJ 0) (isCoherentIdeal_prod hI n _ (fun l => hJ l.succ))).1
 
 theorem principal_pullback_of_principal_pullback_prod (hI : IdealSheafProperties k) (hP : ValuativePointProperties k) [FaithfulSMul k K] {F : EquivariantBoundaryVariety k K j} {R Rx : Subalgebra k K}
     {w : LocalSeminorm k K} (c : w.IsCentredAt R) (hRx : Rx ∈ F.X) (hd : Dominates R Rx) :

@@ -10,29 +10,35 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 namespace MonomialProductLists
 variable {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_mem_normalizedBlowup (H : LocalResolutionHypotheses k) {s R} (hs : F.IsAdmissibleIdeal F.X s) (h : R ∈ normalizedBlowup F.X s) : IsPrincipalAt (pullback F.X s) R :=
   (H.nv K j F F.X s F.var F.inv hs.1 hs.2.1).2.2.1 R h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_trans {R S T : Subalgebra k K} (h : Dominates S R) (h' : Dominates T S) : Dominates T R :=
   ⟨h.1.trans h'.1, h.2.trans h'.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem eq_of_isCenterOnModel_of_isPrincipalAt (Cf : CenterAndPrincipalityProperties k) {s s' : IdealSheaf k K} {w R S} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s')
     (hw : w ∈ F.tube F.X) (h : IsCenterOnBlowup F s w R) (h' : IsCenterOnBlowup F s' w S) (p : IsPrincipalAt (pullback F.X s) S)
     (p' : IsPrincipalAt (pullback F.X s') R) : R = S :=
   le_antisymm ((Cf.dom hs hs' hw h h').2 p).1 ((Cf.dom hs' hs hw h' h).2 p').1
 
 variable {w : SeminormPoint k K} {R₀ : Subalgebra k K}
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalSubmodule_of_isPrincipalAt (C : HasUniqueCenter F w R₀) {S} (c : w.HasCenterOn S) (h : R₀ ≤ S) {J} (p : IsPrincipalAt (pullback F.X J) S) :
     IsPrincipalSubmodule S (span S (J R₀)) := by
   obtain ⟨g, e⟩ := p
   rw [C.pullback_eq_span c h] at e
   exact ⟨g, SetLike.coe_injective e⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_isPrincipalSubmodule (C : HasUniqueCenter F w R₀) {S} (c : w.HasCenterOn S) (h : R₀ ≤ S) {J} (p : IsPrincipalSubmodule S (span S (J R₀))) :
     IsPrincipalAt (pullback F.X J) S := by
   obtain ⟨g, e⟩ := p
   exact ⟨g, by rw [C.pullback_eq_span c h, e]; rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogBlowupPoint_of_isMonomialSubmodule (Lb : LogBlowupProperties k) (C : HasUniqueCenter F w R₀) {s s' R S} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s')
     (h : IsCenterOnBlowup F s w R) (h' : IsCenterOnBlowup F s' w S) (d : Dominates S R)
     (m : IsMonomialSubmodule (pullback F.X F.π) R (span R (s' R₀))) : IsLogBlowupPoint (pullback F.X F.π) R S := by
@@ -42,6 +48,7 @@ theorem isLogBlowupPoint_of_isMonomialSubmodule (Lb : LogBlowupProperties k) (C 
   show integralClosureIdeal R ((span R T : Submodule R K) : Set K) = integralClosureIdeal R T
   simp only [integralClosureIdeal, Submodule.span_eq]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem maxDerivNorm_eq_of_isCenterOnModel (Cf : CenterAndPrincipalityProperties k) {s s' : IdealSheaf k K} {S} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s')
     (hw : w ∈ F.tube F.X) (h : IsCenterOnBlowup F s w S) (h' : IsCenterOnBlowup F s' w S) (J : IdealSheaf k K) (n : ℕ) :
     maxDerivNorm F s J n w = maxDerivNorm F s' J n w := by
@@ -50,6 +57,7 @@ theorem maxDerivNorm_eq_of_isCenterOnModel (Cf : CenterAndPrincipalityProperties
   · rintro ⟨R, hR, p⟩; obtain rfl := (Cf.ex hs hw).unique hR h; exact ⟨R, h', p⟩
   · rintro ⟨R, hR, p⟩; obtain rfl := (Cf.ex hs' hw).unique hR h'; exact ⟨R, h, p⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballSup_eq_of_isCenterOnModel (Cf : CenterAndPrincipalityProperties k) {s s' : IdealSheaf k K} {S} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s')
     (hw : w ∈ F.tube F.X) (h : IsCenterOnBlowup F s w S) (h' : IsCenterOnBlowup F s' w S) (J : IdealSheaf k K) (r : ℝ) :
     ballSup F s J r w = ballSup F s' J r w := by
@@ -58,6 +66,7 @@ theorem ballSup_eq_of_isCenterOnModel (Cf : CenterAndPrincipalityProperties k) {
   · rintro ⟨R, hR, p⟩; obtain rfl := (Cf.ex hs hw).unique hR h; exact ⟨R, h', p⟩
   · rintro ⟨R, hR, p⟩; obtain rfl := (Cf.ex hs' hw).unique hR h'; exact ⟨R, h, p⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isMonomialSubmodule_span_of_isCenterOnModel (H : LocalResolutionHypotheses k) (hπ : BoundaryIdealPrincipal F) (C : HasUniqueCenter F w R₀) {s R} (hs : F.IsAdmissibleIdeal F.X s) (h : IsCenterOnBlowup F s w R) :
     IsMonomialSubmodule (pullback F.X F.π) R (span R (s R₀)) :=
   C.isMonomialSubmodule_of_isPrincipalSubmodule hπ hs h.2 (C.le_of_isCenterInBlowup h) (C.isPrincipalSubmodule_of_isCenterInBlowup H hs h)
@@ -69,12 +78,14 @@ def mulList (s₀ : IdealSheaf k K) : List (IdealSheaf k K) → IdealSheaf k K
   | [] => s₀
   | b :: l => mulIdeal (mulList s₀ l) b
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStableIdeal_mulList (H : LocalResolutionHypotheses k) (c : PresentationChain F F.X) {s₀} (h₀ : c.IsStableIdeal F.X s₀) :
     ∀ l : List (IdealSheaf k K), (∀ b ∈ l, c.IsStableIdeal F.X b) → c.IsStableIdeal F.X (mulList s₀ l)
   | [], _ => h₀
   | b :: l, h => ((H.so _ _ F c).2 _ _ (isStableIdeal_mulList H c h₀ l fun b' hb' => h b' (by simp [hb']))
       (h b (by simp))).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_isPrincipalAt_mulList (H : LocalResolutionHypotheses k) (Cf : CenterAndPrincipalityProperties k) (c : PresentationChain F F.X) {s₀ m T} (hm : F.IsAdmissibleIdeal F.X m)
     (hT : T ∈ normalizedBlowup F.X m) (h₀ : c.IsStableIdeal F.X s₀) :
     ∀ l : List (IdealSheaf k K), (∀ b ∈ l, c.IsStableIdeal F.X b) → IsPrincipalAt (pullback F.X (mulList s₀ l)) T →
@@ -89,6 +100,7 @@ theorem isPrincipalAt_of_isPrincipalAt_mulList (H : LocalResolutionHypotheses k)
     · exact q.2
     · exact ih.2 b' hb'
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isMonomialSubmodule_span_mulList {R₀ R : Subalgebra k K} (hR : R₀ ≤ R) {s₀}
     (m₀ : IsMonomialSubmodule (pullback F.X F.π) R (span R (s₀ R₀))) :
     ∀ l : List (IdealSheaf k K), (∀ b ∈ l, IsMonomialSubmodule (pullback F.X F.π) R (span R (b R₀))) →
@@ -102,6 +114,7 @@ end
 end MonomialProductLists
 open Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.MonomialProductLists
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isLogRefinement_isPrincipalAtCenter (L : CommutativeAlgebraHypotheses k) (_D : LogOrderNumericalProperties k) (Cf : CenterAndPrincipalityProperties k) (Lb : LogBlowupProperties k) :
     ∀ (A : LocalizedFrame k) s J, A.IsStable s → A.IsStable J → ∃ s', A.IsStable s' ∧ IsLogRefinement A.F s s' ∧
       ∀ w ∈ A.F.tube A.space, A.IsDominatedAt s J w → IsPrincipalAtCenter A.F s' J w := by
@@ -125,6 +138,7 @@ theorem exists_isLogRefinement_isPrincipalAtCenter (L : CommutativeAlgebraHypoth
     have le : S₁ ≤ S := ((Cf.dom hI'.1 hs'.1 hw c₁ c).2 p.2).1
     exact ⟨S, c, isPrincipalAt_of_isPrincipalSubmodule C c.2 (C.le_of_isCenterInBlowup c) ((st.isPrincipalSubmodule H C hs.1 hJ.1 r c₁ see).of_le le)⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_trans (L : CommutativeAlgebraHypotheses k) (_D : LogOrderNumericalProperties k) (_Cf : CenterAndPrincipalityProperties k) (_Lb : LogBlowupProperties k) :
     ∀ (A : LocalizedFrame k) t s J, A.IsStable t → A.IsStable s → A.IsStable J → ∀ w ∈ A.F.tube A.space, A.IsDominatedAt t s w → A.IsDominatedAt s J w →
       A.IsDominatedAt t J w := by
@@ -141,6 +155,7 @@ theorem isDominatedAt_trans (L : CommutativeAlgebraHypotheses k) (_D : LogOrderN
   exact CubeVariables.ResolutionPredicates.modelControlsIdealAt_trans H A.pp u₂ C ht.1 hs₁.1 ht₂.1 hJ.1 e1 c₁
     (C.isMonomialSubmodule_of_isPrincipalSubmodule A.pp hJ.1 c₁.2 (C.le_of_isCenterInBlowup c₁) (st₁.isPrincipalSubmodule H C hs.1 hJ.1 r c₁ h2))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem maxDerivNorm_ballSup_eq_of_isEquivalentAt (L : CommutativeAlgebraHypotheses k) (_D : LogOrderNumericalProperties k) (Cf : CenterAndPrincipalityProperties k) (Lb : LogBlowupProperties k) :
     ∀ (A : LocalizedFrame k) s s' J, A.IsStable s → A.IsStable s' → A.F.IsAdmissibleIdeal A.space J → ∀ w ∈ A.F.tube A.space, A.IsEquivalentAt s s' w →
       (∀ n, maxDerivNorm A.F s' J n w = maxDerivNorm A.F s J n w) ∧ ∀ r, 0 ≤ r → r ≤ 1 → ballSup A.F s' J r w = ballSup A.F s J r w := by
@@ -164,6 +179,7 @@ theorem maxDerivNorm_ballSup_eq_of_isEquivalentAt (L : CommutativeAlgebraHypothe
   · rw [← G₂.1 n, ← G₁.1 n, maxDerivNorm_eq_of_isCenterOnModel Cf b₂.1 b₁.1 hw c₂ c₁]
   · rw [← G₂.2 x h0 h1, ← G₁.2 x h0 h1, ballSup_eq_of_isCenterOnModel Cf b₂.1 b₁.1 hw c₂ c₁]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isLogRefinement_common_center (L : CommutativeAlgebraHypotheses k) (_D : LogOrderNumericalProperties k) (Cf : CenterAndPrincipalityProperties k) (Lb : LogBlowupProperties k) :
     ∀ (A : LocalizedFrame k) (n : ℕ) s₀ (s : Fin n → IdealSheaf k A.K), A.IsStable s₀ → (∀ l, A.IsStable (s l)) →
     ∃ (s₀' : IdealSheaf k A.K) (s' : Fin n → IdealSheaf k A.K), A.IsStable s₀' ∧ IsLogRefinement A.F s₀ s₀' ∧ ∀ l, A.IsStable (s' l) ∧ IsLogRefinement A.F (s l) (s' l) ∧

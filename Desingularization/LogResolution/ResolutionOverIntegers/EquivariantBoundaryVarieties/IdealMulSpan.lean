@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_spanIn_singleton_mul {R : Subalgebra k K} {m m' f g : K} (hf : f ∈ spanIn R {m}) (hg : g ∈ spanIn R {m'}) :
     f * g ∈ spanIn R {m * m'} := by
   simp only [spanIn, SetLike.mem_coe, Submodule.mem_span_singleton] at hf hg ⊢
@@ -14,6 +15,7 @@ theorem mul_mem_spanIn_singleton_mul {R : Subalgebra k K} {m m' f g : K} (hf : f
   simp only [Subalgebra.smul_def, smul_eq_mul, Subalgebra.coe_mul]
   ring
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {m m' : K} (hm : m ∈ boundaryMonoid π R) (hm' : m' ∈ boundaryMonoid π R) :
     m * m' ∈ boundaryMonoid π R := by
   refine ⟨R.mul_mem hm.1 hm'.1, mul_ne_zero hm.2.1 hm'.2.1, fun f hf => ⟨(hm.2.2 hf).1, ?_⟩⟩
@@ -23,24 +25,27 @@ theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {m m' 
   rw [pow_add]
   exact mul_mem_spanIn_singleton_mul hn hn'
 
+omit [FaithfulSMul k K] in
 theorem idealMul_eq_span_mul (I J : IdealSheaf k K) (R : Subalgebra k K) :
     idealMul I J R = ((Submodule.span R (I R) * Submodule.span R (J R) : Submodule R K) : Set K) := by
   unfold idealMul spanIn
   rw [Submodule.span_mul_span]
   congr 2
   ext f
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨a, ha, b, hb, rfl⟩
     exact ⟨a, ha, b, hb, rfl⟩
   · rintro ⟨a, ha, b, hb, rfl⟩
     exact ⟨a, ha, b, hb, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem span_spanIn (R : Subalgebra k K) (S : Set K) :
     ((Submodule.span R (spanIn R S) : Submodule R K) : Set K) = spanIn R S := by
   unfold spanIn
   rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_idealMul {π I J : IdealSheaf k K} {R : Subalgebra k K} (hI : IsMonomialIdealAt π I R) (hJ : IsMonomialIdealAt π J R) :
     IsMonomialIdealAt π (idealMul I J) R := by
   unfold IsMonomialIdealAt
@@ -68,12 +73,14 @@ theorem isMonomialIdealAt_idealMul {π I J : IdealSheaf k K} {R : Subalgebra k K
       Submodule.span_le.mpr (fun x hx => hx.1)
     exact this hf
 
+omit [FaithfulSMul k K] in
 theorem idealMul_eq_spanIn_mul_of_eq_spanIn {I J : IdealSheaf k K} {R : Subalgebra k K} {a b : K} (hI : I R = spanIn R {a}) (hJ : J R = spanIn R {b}) :
     idealMul I J R = spanIn R {a * b} := by
   rw [idealMul_eq_span_mul, hI, hJ]
   unfold spanIn
   rw [Submodule.span_eq, Submodule.span_eq, Submodule.span_mul_span, Set.singleton_mul_singleton]
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_mem_spanIn_zero {R : Subalgebra k K} {x : K} (h : x ∈ spanIn R {(0:K)}) : x = 0 := by
   simp only [spanIn, SetLike.mem_coe, Submodule.mem_span_singleton, smul_zero] at h
   obtain ⟨_, rfl⟩ := h

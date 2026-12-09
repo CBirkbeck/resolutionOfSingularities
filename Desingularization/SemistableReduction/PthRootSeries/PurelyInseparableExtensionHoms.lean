@@ -17,6 +17,7 @@ lemma pow_ne_of_not_mem_fieldRange {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz : 
     exact this h1
   exact hzE (h2 ▸ b.2)
 
+omit [CharP M' p] in
 lemma isIntegral_of_pow_eq {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz : z ^ p = ι f) :
     IsIntegral ι.fieldRange z := by
   have hp0 : 0 < p := (Fact.out : p.Prime).pos
@@ -26,10 +27,11 @@ lemma isIntegral_of_pow_eq {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz : z ^ p = 
 lemma minpoly_eq_X_pow_sub_C {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz : z ^ p = ι f) (hzE : z ∉ ι.fieldRange) :
     minpoly ι.fieldRange z = X ^ p - C ⟨ι f, ⟨f, rfl⟩⟩ := by
   have hp : p.Prime := Fact.out
-  refine (minpoly.eq_of_irreducible_of_monic (X_pow_sub_C_irreducible_of_prime hp (pow_ne_of_not_mem_fieldRange hz hzE))
+  refine (minpoly.eq_of_irreducible_of_monic (irreducible_X_pow_sub_C_of_prime hp (pow_ne_of_not_mem_fieldRange hz hzE))
     ?_ (monic_X_pow_sub_C _ hp.pos.ne')).symm
   rw [aeval_def, eval₂_sub, eval₂_X_pow, eval₂_C, hz]; simp
 
+omit [CharP M' p] in
 lemma exists_aeval_eq_of_pow_eq {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz : z ^ p = ι f)
     (htop : ι.fieldRange ⊔ IntermediateField.adjoin k {z} = ⊤) (x : M') :
     ∃ q : (ι.fieldRange)[X], aeval z q = x := by
@@ -42,6 +44,7 @@ lemma exists_aeval_eq_of_pow_eq {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz : z ^
     Algebra.adjoin_singleton_eq_range_aeval] at this
   obtain ⟨q, hq⟩ := this; exact ⟨q, hq⟩
 
+omit [CharP M' p] in
 lemma ringHom_ext_of_pow_eq {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz : z ^ p = ι f)
     (htop : ι.fieldRange ⊔ IntermediateField.adjoin k {z} = ⊤) {T : Type u} [CommRing T]
     (h1 h2 : M' →+* T) (hι : ∀ h, h1 (ι h) = h2 (ι h)) (hzz : h1 z = h2 z) : h1 = h2 := by
@@ -76,7 +79,7 @@ theorem exists_algHom_extend_of_pow_eq (ι : M →ₐ[k] M') {z : M'} {f : M} (h
     (hG : G ^ p = φ0 f) : ∃ Ψ' : M' →ₐ[k] S, (∀ h, Ψ' (ι h) = φ0 h) ∧ Ψ' z = G := by
   set E := ι.fieldRange with hE
   let ψE : E →+* S := (φ0 : M →+* S).comp (fieldRangeInvRingHom ι)
-  letI : Algebra E S := ψE.toAlgebra
+  let : Algebra E S := ψE.toAlgebra
   have hint := isIntegral_of_pow_eq hz
   let pb := adjoin.powerBasis hint
   have hroot : aeval G (minpoly E pb.gen) = 0 := by

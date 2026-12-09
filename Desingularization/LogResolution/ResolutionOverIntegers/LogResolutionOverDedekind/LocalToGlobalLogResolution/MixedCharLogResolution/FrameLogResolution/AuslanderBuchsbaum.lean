@@ -72,17 +72,19 @@ theorem uniqueFactorizationMonoid_of_forall_ringKrullDim_lt (R : Type u) [CommRi
   exact Ideal.span_singleton_mul_right_unit hu _
 
 theorem uniqueFactorizationMonoid_of_ringKrullDim_le : ∀ (n : ℕ) (R : Type u) [CommRing R] [IsLocalRing R] [IsRegularRing R]
-    [IsDomain R], ringKrullDim R ≤ n → UniqueFactorizationMonoid R := by
+    [NoZeroDivisors R], ringKrullDim R ≤ n → UniqueFactorizationMonoid R := by
   intro n
   induction n with
   | zero =>
     intro R _ _ _ _ h
+    have : IsDomain R := NoZeroDivisors.to_isDomain R
     refine uniqueFactorizationMonoid_of_forall_ringKrullDim_lt R fun S _ _ _ _ hS => ?_
     exfalso
     have hlt : ringKrullDim S < 0 := lt_of_lt_of_le hS (by exact_mod_cast h)
     exact absurd hlt (not_lt.mpr ringKrullDim_nonneg_of_nontrivial)
   | succ n IH =>
     intro R _ _ _ _ h
+    have : IsDomain R := NoZeroDivisors.to_isDomain R
     refine uniqueFactorizationMonoid_of_forall_ringKrullDim_lt R fun S _ _ _ _ hS => IH S ?_
     have hlt : ringKrullDim S < ((n : ℕ) : WithBot ℕ∞) + 1 := by
       have h2 := lt_of_lt_of_le hS h

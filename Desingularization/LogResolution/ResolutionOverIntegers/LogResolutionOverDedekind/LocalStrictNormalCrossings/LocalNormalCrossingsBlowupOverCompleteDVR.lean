@@ -20,7 +20,7 @@ theorem interior_preimage_eq_empty_of_isNormalizationFamily (Y : Scheme.{u}) (ι
   obtain ⟨hXint, -, -⟩ := hnorm.1 i
   obtain ⟨V, -, hVd, hiso⟩ := hnorm.2
   by_contra hne
-  have hne' : (interior ((ν i).base ⁻¹' (Z : Set Y))).Nonempty := Set.nonempty_iff_ne_empty.mpr hne
+  have hne' : (interior ((ν i).base ⁻¹' (Z : Set Y))).Nonempty := Set.ne_empty_iff_nonempty.mp hne
   have hall : ∀ x : X i, (ν i).base x ∈ (Z : Set Y) := by
     have hd : Dense (interior ((ν i).base ⁻¹' (Z : Set Y))) := isOpen_interior.dense hne'
     have hc : IsClosed ((ν i).base ⁻¹' (Z : Set Y)) := Z.2.preimage (ν i).base.hom.continuous
@@ -28,7 +28,7 @@ theorem interior_preimage_eq_empty_of_isNormalizationFamily (Y : Scheme.{u}) (ι
     have : x ∈ closure (interior ((ν i).base ⁻¹' (Z : Set Y))) := hd.closure_eq ▸ Set.mem_univ x
     exact (closure_minimal interior_subset hc) this
   set q := Sigma.desc ν with hq
-  haveI := hiso
+  have := hiso
   have hφ : IsOpenImmersion ((q ⁻¹ᵁ V).ι ≫ q) := by
     rw [← morphismRestrict_ι]
     infer_instance
@@ -49,7 +49,7 @@ theorem interior_preimage_eq_empty_of_isNormalizationFamily (Y : Scheme.{u}) (ι
     have h1 : ((q ⁻¹ᵁ V).ι ≫ q).base s = q.base ((q ⁻¹ᵁ V).ι.base s) := rfl
     rw [h1, ← hx]
     have h2 : q.base ((Sigma.ι X i).base x) = (Sigma.ι X i ≫ q).base x := rfl
-    rw [h2, hq, Sigma.ι_desc]
+    rw [h2, hq, Sigma.ι_comp_desc]
     exact hall x
   have hmem : ((q ⁻¹ᵁ V).ι ≫ q).base s0 ∈ interior (Z : Set Y) :=
     interior_maximal hsub hopen ⟨s0, show (q ⁻¹ᵁ V).ι s0 ∈ S from hs0 ▸ hzS, rfl⟩

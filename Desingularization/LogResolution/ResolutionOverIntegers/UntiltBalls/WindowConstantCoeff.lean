@@ -7,6 +7,7 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_distinguishedPowerSeries {n : ℕ} (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     ψ (distinguishedPowerSeries π₀ h) = (p : WittVector p O) - WittVector.teichmuller p π₀ * ψ h := by
@@ -40,12 +41,14 @@ theorem map_mem_span_teichmuller_p_of_untiltNorm_le (V : PerfectCompleteValuatio
     rw [map_distinguishedPowerSeries]
     exact Ideal.sub_mem _ hp (Ideal.mul_mem_right _ _ (teichmuller_mem_of_v_le V a π₀ hπa _ ha))
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_aeval_teichmuller {n : ℕ} (ε : Fin n → O) (P : MvPolynomial (Fin n) (WittVector p O)) :
     WittVector.constantCoeff (MvPolynomial.aeval (fun i => WittVector.teichmuller p (ε i)) P) =
       MvPolynomial.eval ε (P.map WittVector.constantCoeff) := by
   rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_comp_left, MvPolynomial.eval_map]
   congr 1
 
+omit [PerfectRing O p] in
 theorem dvd_constantCoeff_of_mem_span (a : O) (x : WittVector p O)
     (hx : x ∈ Ideal.span ({WittVector.teichmuller p a, (p : WittVector p O)} : Set (WittVector p O))) :
     a ∣ WittVector.constantCoeff x := by

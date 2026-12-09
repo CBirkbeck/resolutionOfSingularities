@@ -11,6 +11,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] {m : ℕ}
 noncomputable def truncTotalDegree (d : ℕ) (G : MvPowerSeries (Fin m) E) : MvPolynomial (Fin m) E :=
   ∑ α ∈ (Finsupp.finite_of_degree_le (σ := Fin m) d).toFinset, MvPolynomial.monomial α (MvPowerSeries.coeff α G)
 
+omit [IsUltrametricDist E] in
 lemma coeff_truncTotalDegree (d : ℕ) (G : MvPowerSeries (Fin m) E) (α : Fin m →₀ ℕ) :
     MvPolynomial.coeff α (truncTotalDegree d G) = if α.degree ≤ d then MvPowerSeries.coeff α G else 0 := by
   classical
@@ -19,6 +20,7 @@ lemma coeff_truncTotalDegree (d : ℕ) (G : MvPowerSeries (Fin m) E) (α : Fin m
   rw [Finset.sum_ite_eq']
   simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
 
+omit [IsUltrametricDist E] in
 lemma totalDegree_truncTotalDegree_le (d : ℕ) (G : MvPowerSeries (Fin m) E) : (truncTotalDegree d G).totalDegree ≤ d := by
   rw [truncTotalDegree]
   refine (MvPolynomial.totalDegree_finsetSum _ _).trans (Finset.sup_le fun α hα => ?_)
@@ -26,11 +28,13 @@ lemma totalDegree_truncTotalDegree_le (d : ℕ) (G : MvPowerSeries (Fin m) E) : 
   simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hα
   exact hα
 
+omit [IsUltrametricDist E] in
 lemma coeff_coe_truncTotalDegree (d : ℕ) (G : MvPowerSeries (Fin m) E) (α : Fin m →₀ ℕ) :
     MvPowerSeries.coeff α ((truncTotalDegree d G : MvPolynomial (Fin m) E) : MvPowerSeries (Fin m) E) =
       if α.degree ≤ d then MvPowerSeries.coeff α G else 0 := by
   rw [MvPolynomial.coeff_coe, coeff_truncTotalDegree]
 
+omit [IsUltrametricDist E] in
 lemma exists_norm_coeff_le_lt_one_of_isRestricted {σ : Type} {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (P : (σ →₀ ℕ) → Prop)
     (h : ∀ I, P I → ‖MvPowerSeries.coeff I f‖ < 1) :
     ∃ c : ℝ, 0 ≤ c ∧ c < 1 ∧ ∀ I, P I → ‖MvPowerSeries.coeff I f‖ ≤ c := by
@@ -78,8 +82,8 @@ theorem exists_lift_totalDegree_le_of_mem_reducedIdeal (hI : F.ReducedIdealEqWit
   · intro J
     by_cases hJ : J.degree ≤ F.dg
     · obtain ⟨a, ha, hb⟩ := hRed J
-      exact ⟨a, by rw [ha, coeff_coe_truncTotalDegree, if_pos hJ], hb⟩
-    · refine ⟨0, by rw [coeff_coe_truncTotalDegree, if_neg hJ]; rfl, ?_⟩
+      exact ⟨a, by rw [ha, coeff_coe_truncTotalDegree, ite_eq_left hJ], hb⟩
+    · refine ⟨0, by rw [coeff_coe_truncTotalDegree, ite_eq_right hJ]; rfl, ?_⟩
       rw [map_zero, MvPolynomial.coeff_eq_zero_of_totalDegree_lt (lt_of_le_of_lt hdeg (not_le.1 hJ))]
   · rw [← hGe, map_sub, coeff_coe_truncTotalDegree]
     split_ifs with hJ
@@ -110,6 +114,7 @@ end
 section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H]
 
+omit [IsUltrametricDist H] in
 lemma isRestricted_coe_mvPolynomial {σ : Type} (g : MvPolynomial σ H) : Desingularization.NonarchimedeanAnalysis.IsRestricted (g : MvPowerSeries σ H) :=
   fun δ hδ => g.support.finite_toSet.subset fun I hI => by
     have hI' : δ ≤ ‖MvPowerSeries.coeff I (g : MvPowerSeries σ H)‖ := hI
@@ -177,7 +182,7 @@ theorem mem_spanMap_reducedIdeal_of_residueNorm_lt_one [CompleteSpace H] (hI : F
   set rem : MvPolynomial (Fin F.m) H :=
     g - ∑ s, MvPolynomial.C (cs s) * MvPolynomial.map τ (G0' s) with hrem
   have hremcoeff : ∀ α, rem.coeff α = g.coeff α - ∑ s, cs s * τ ((G0' s).coeff α) := fun α => by
-    rw [hrem, MvPolynomial.coeff_sub, MvPolynomial.coeff_sum]
+    rw [hrem, AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_sum]
     simp only [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map]
   have := instNonemptySubtypeProdMvPowerSeries F (H := H)
   have hres' := hres
@@ -242,7 +247,7 @@ theorem mem_spanMap_reducedIdeal_of_residueNorm_lt_one [CompleteSpace H] (hI : F
         -MvPowerSeries.coeff J ((G0 s : MvPowerSeries (Fin F.m) E) -
           (∑ i, q s i * F.relationsAtZero i + q0 s * (MvPowerSeries.X ⟨0, F.m_pos⟩ - 1))) +
         MvPolynomial.coeff J (G0 s - G0' s) := by
-      rw [MvPolynomial.coeff_sub, map_sub, map_sub, ← MvPolynomial.coeff_coe, ← MvPolynomial.coeff_coe]
+      rw [AddMonoidAlgebra.coeff_sub_apply, map_sub, map_sub, ← MvPolynomial.coeff_coe, ← MvPolynomial.coeff_coe]
       ring
     rw [h1]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
@@ -252,7 +257,7 @@ theorem mem_spanMap_reducedIdeal_of_residueNorm_lt_one [CompleteSpace H] (hI : F
     intro t
     rw [hremcoeff]
     simp only [hpiv', apply_ite τ, map_one, map_zero, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true, hcs, sub_self]
+      Finset.mem_univ, ite_true, hcs, sub_self]
   have hremdeg : rem.totalDegree ≤ F.dg := by
     rw [hrem]
     refine (MvPolynomial.totalDegree_sub _ _).trans (max_le hgd ?_)
@@ -304,7 +309,7 @@ theorem mem_spanMap_reducedIdeal_of_residueNorm_lt_one [CompleteSpace H] (hI : F
     have hgα : ‖MvPowerSeries.coeff α (g : MvPowerSeries (Fin F.m) H)‖ ≤ 1 := by
       rw [MvPolynomial.coeff_coe]; exact hg1 α
     rw [coeff_eq_residue_of_isReduction hR α hgα, MvPolynomial.coeff_sum]
-    simp only [MvPolynomial.coeff_smul, MvPolynomial.coeff_map, smul_eq_mul]
+    simp only [AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_map, smul_eq_mul]
     have hGα : ∀ s, (Gbs s).coeff α = IsLocalRing.residue (normValuationSubring E)
         ⟨(G0' s).coeff α, mem_normValuationSubring_iff.2 (hG0'i s α)⟩ := fun s => by
       have := coeff_eq_residue_of_isReduction (H := E) (hG0'r s) α (by rw [MvPolynomial.coeff_coe]; exact hG0'i s α)

@@ -41,7 +41,7 @@ lemma coeffPowRoot_pow {σ : Type} {κ : Type u} [Field κ] [CharP κ p] (g : Mv
 lemma coeffPowRoot_prime_pow_smul {σ : Type} {κ : Type u} [Field κ] (g : MvPolynomial σ κ) (k : ℕ) (n : σ →₀ ℕ) :
     coeffPowRoot p k g (p ^ k • n) = coeff n g := by
   unfold coeffPowRoot
-  rw [if_pos (fun i => by simp), divExponents_smul _ (pow_pos hp.out.pos _)]
+  rw [ite_eq_left (fun i => by simp), divExponents_smul _ (pow_pos hp.out.pos _)]
 
 lemma totalDegree_pos_of_constantCoeff_eq_zero {σ : Type} {κ : Type u} [Field κ] (g : MvPolynomial σ κ)
     (h0 : constantCoeff g = 0) (hg : g ≠ 0) : 0 < g.totalDegree := by

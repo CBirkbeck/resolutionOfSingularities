@@ -46,11 +46,13 @@ theorem totalDegree_le_of_coeff_eq_zero {R S : Type*} [CommSemiring R] [CommSemi
 theorem totalDegree_coeffReduction_le (a : MvPolynomial (Fin e) K₀) : (coeffReduction K₀ a).totalDegree ≤ a.totalDegree :=
   totalDegree_le_of_coeff_eq_zero a _ (fun I h => by rw [coeff_coeffReduction, h, subfieldResidue_zero])
 
+omit [IsUltrametricDist Ω] in
 theorem norm_prod_pow_le_one {s : Fin e → Ω} (hs : ∀ i, ‖s i‖ ≤ 1) (I : Fin e →₀ ℕ) :
     ‖I.prod fun i k => s i ^ k‖ ≤ 1 := by
   unfold Finsupp.prod
   exact norm_prod_le_one _ _ fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hs i)
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_eq_sum_support (s : Fin e → Ω) (a : MvPolynomial (Fin e) K₀) :
     aeval s a = ∑ I ∈ a.support, ((a.coeff I : K₀) : Ω) * I.prod fun i k => s i ^ k := by
   conv_lhs => rw [a.as_sum]
@@ -62,14 +64,14 @@ theorem norm_aeval_le_one {s : Fin e → Ω} (hs : ∀ i, ‖s i‖ ≤ 1) {a : 
     (ha : NormCoeffLeOne K₀ a) : ‖aeval s a‖ ≤ 1 := by
   rw [aeval_eq_sum_support]
   refine norm_sum_le_one _ _ fun I _ => ?_
-  rw [norm_mul]; exact mul_le_one₀ (ha I) (norm_nonneg _) (norm_prod_pow_le_one hs I)
+  rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (ha I)).trans (norm_prod_pow_le_one hs I)
 
 theorem residue_aeval {s : Fin e → Ω} (hs : ∀ i, ‖s i‖ ≤ 1) {a : MvPolynomial (Fin e) K₀}
     (ha : NormCoeffLeOne K₀ a) : residue (aeval s a) = aeval (fun i => residue (s i)) (coeffReduction K₀ a) := by
   classical
   have hred : coeffReduction K₀ a = ∑ I ∈ a.support, monomial I (subfieldResidue K₀ (a.coeff I)) := rfl
   rw [aeval_eq_sum_support, residue_sum _ _ fun I _ => by
-      rw [norm_mul]; exact mul_le_one₀ (ha I) (norm_nonneg _) (norm_prod_pow_le_one hs I),
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (ha I)).trans (norm_prod_pow_le_one hs I),
     hred, map_sum]
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [aeval_monomial, residue_mul (ha I) (norm_prod_pow_le_one hs I)]
@@ -80,7 +82,7 @@ theorem residue_aeval {s : Fin e → Ω} (hs : ∀ i, ‖s i‖ ≤ 1) {a : MvPo
     exact Finset.prod_congr rfl fun i _ => residue_pow (hs i) _
 
 noncomputable def liftResidue (z : residueSubfield K₀) : K₀ :=
-  if h : z = 0 then 0 else ⟨(z.2 : ∃ x ∈ K₀, ‖x‖ ≤ 1 ∧ residue x = z).choose,
+  if _ : z = 0 then 0 else ⟨(z.2 : ∃ x ∈ K₀, ‖x‖ ≤ 1 ∧ residue x = z).choose,
     (z.2 : ∃ x ∈ K₀, ‖x‖ ≤ 1 ∧ residue x = z).choose_spec.1⟩
 
 theorem liftResidue_spec (z : residueSubfield K₀) : ‖((liftResidue K₀ z : K₀) : Ω)‖ ≤ 1 ∧

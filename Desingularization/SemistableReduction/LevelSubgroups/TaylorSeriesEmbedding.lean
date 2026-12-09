@@ -36,6 +36,7 @@ lemma supNorm_taylor (a : U.K') : Desingularization.NonarchimedeanAnalysis.supNo
 lemma isIntegral_taylor {a : U.K'} (ha : ‖(a : P)‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (U.taylor a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
   fun I => (U.norm_coeff_taylor_le a I).trans ha
 
+omit [IsUltrametricDist P] [CharP P p] hp in
 lemma exists_pow_char_pow_eq {P₀ : Subfield P} (hP₀ : ∀ x ∈ P₀, ∃ y ∈ P₀, y ^ p = x) (n : ℕ) :
     ∀ x ∈ P₀, ∃ y ∈ P₀, y ^ (p ^ n) = x := by
   induction n with
@@ -47,7 +48,7 @@ lemma exists_pow_char_pow_eq {P₀ : Subfield P} (hP₀ : ∀ x ∈ P₀, ∃ y 
     exact ⟨z, hz, by rw [pow_succ', pow_mul]⟩
 
 lemma taylor_of_mem_perfectField (c : P) (hc : c ∈ U.P₀) : (U.taylor ⟨c, U.le₁ hc⟩ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C c := by
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p :=
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p :=
     charP_of_injective_algebraMap (R := P) (A := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (MvPowerSeries.C_injective (σ := Fin j)) p
   ext I
   by_cases hI : I = 0
@@ -68,7 +69,7 @@ lemma taylor_of_mem_perfectField (c : P) (hc : c ∈ U.P₀) : (U.taylor ⟨c, U
     rw [he, map_pow, SubmonoidClass.coe_pow]
     change T ^ (p ^ n) = _
     rw [show T = C d + g by simp [g], add_pow_char_pow, ← map_pow]
-  rw [hT, map_add, coeff_C, if_neg hI, zero_add]
+  rw [hT, map_add, coeff_C, ite_eq_right hI, zero_add]
   have := (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast.pow hg (p ^ n)) I (by rw [one_mul]; exact Nat.lt_pow_self hp.out.one_lt)
   exact this
 

@@ -21,13 +21,13 @@ theorem seminorm_nonneg (ζ : TiltPoint V κ K) (x : K) : 0 ≤ ζ.seminorm x :=
 
 theorem seminorm_zero (ζ : TiltPoint V κ K) : ζ.seminorm 0 = 0 := by
   unfold TiltPoint.seminorm
-  rw [dif_pos ζ.R.zero_mem]
+  rw [dite_eq_left ζ.R.zero_mem]
   have h0 : ζ.η ⟨0, ζ.R.zero_mem⟩ = 0 := map_zero ζ.η
   rw [h0, (fractionNorm_eq_zero_iff V 0).2 rfl]; simp
 
 theorem seminorm_eq_v_of_residueMap_eq_algebraMap (ζ : TiltPoint V κ K) {x : K} (hx : x ∈ ζ.R) {c : O}
     (h : ζ.η ⟨x, hx⟩ = algebraMap O (FractionRing O) c) : ζ.seminorm x = V.v c := by
-  unfold TiltPoint.seminorm; rw [dif_pos hx, h, fractionNorm_algebraMap]
+  unfold TiltPoint.seminorm; rw [dite_eq_left hx, h, fractionNorm_algebraMap]
 
 theorem seminorm_le_one_of_residueMap_eq_algebraMap (ζ : TiltPoint V κ K) {x : K} (hx : x ∈ ζ.R) {c : O}
     (h : ζ.η ⟨x, hx⟩ = algebraMap O (FractionRing O) c) : ζ.seminorm x ≤ 1 := by
@@ -45,7 +45,7 @@ theorem IsIntegralOnChart.seminorm_le_one {A : Subalgebra κ K} {ζ : TiltPoint 
 noncomputable def toSeminormPoint (A : Subalgebra κ K) (ζ : TiltPoint V κ K) (h : IsIntegralOnChart A ζ) : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.SeminormPoint κ K where
   R := ζ.R
   v := ζ.seminorm
-  junk x hx := by unfold TiltPoint.seminorm; rw [dif_neg hx]
+  junk x hx := by unfold TiltPoint.seminorm; rw [dite_eq_right hx]
   nonneg := seminorm_nonneg ζ
   one := by
     have h1 : ζ.η ⟨1, ζ.R.one_mem⟩ = algebraMap O (FractionRing O) 1 := by
@@ -53,19 +53,19 @@ noncomputable def toSeminormPoint (A : Subalgebra κ K) (ζ : TiltPoint V κ K) 
     rw [seminorm_eq_v_of_residueMap_eq_algebraMap ζ ζ.R.one_mem h1, map_one]; simp
   mul x hx y hy := by
     unfold TiltPoint.seminorm
-    rw [dif_pos (ζ.R.mul_mem hx hy), dif_pos hx, dif_pos hy]
+    rw [dite_eq_left (ζ.R.mul_mem hx hy), dite_eq_left hx, dite_eq_left hy]
     have e : ζ.η ⟨x * y, ζ.R.mul_mem hx hy⟩ = ζ.η ⟨x, hx⟩ * ζ.η ⟨y, hy⟩ := map_mul ζ.η ⟨x, hx⟩ ⟨y, hy⟩
     rw [e, fractionNorm_mul, NNReal.coe_mul]
   add x hx y hy := by
     unfold TiltPoint.seminorm
-    rw [dif_pos (ζ.R.add_mem hx hy), dif_pos hx, dif_pos hy]
+    rw [dite_eq_left (ζ.R.add_mem hx hy), dite_eq_left hx, dite_eq_left hy]
     have e : ζ.η ⟨x + y, ζ.R.add_mem hx hy⟩ = ζ.η ⟨x, hx⟩ + ζ.η ⟨y, hy⟩ := map_add ζ.η ⟨x, hx⟩ ⟨y, hy⟩
     rw [e]
     exact (NNReal.coe_le_coe.2 (fractionNorm_add_le_max V _ _)).trans_eq (NNReal.coe_max _ _)
   triv c := h.seminorm_le_one (A.algebraMap_mem c)
   supp x hx := by
     unfold TiltPoint.seminorm
-    rw [dif_pos hx, NNReal.coe_eq_zero, fractionNorm_eq_zero_iff]
+    rw [dite_eq_left hx, NNReal.coe_eq_zero, fractionNorm_eq_zero_iff]
     exact ζ.ker ⟨x, hx⟩
 
 theorem liesOverSeminormPoint_toSeminormPoint (A : Subalgebra κ K) (ζ : TiltPoint V κ K) (h : IsIntegralOnChart A ζ) : LiesOverSeminormPoint ζ (toSeminormPoint A ζ h) :=

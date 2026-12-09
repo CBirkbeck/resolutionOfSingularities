@@ -43,6 +43,7 @@ end FixesSeminormOfScalesHomogeneous
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem fixesSeminormOfScalesHomogeneous_of_weightedBound (hWeightedBoundProperties : WeightedBoundProperties k) (hB : SubalgebraSpectrumProperties k) : FixesSeminormOfScalesHomogeneous k := by
   intro K _ _ j σ _ G tor t η A R htor hmove hsc hfix hA hRA _ hloc
   classical

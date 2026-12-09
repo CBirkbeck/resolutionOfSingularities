@@ -58,6 +58,7 @@ lemma cmp_deck_baseMap (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Po
   rw [hzero x hx, norm_zero] at hgt
   linarith
 
+omit [Infinite (IsLocalRing.ResidueField ↥(ringOfIntegers P))] honto in
 lemma sameFiberNorm_evalTsum_deck (hρ : ∀ a₀ : Fin j → P, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀ → ∃ ρ : P ≃+* P, (∀ x, ‖ρ x‖ = ‖x‖) ∧
       ∀ y, ρ (ι y) = Desingularization.NonarchimedeanAnalysis.evalTsum (extendBasePoint hj a₀) (map ι (T y)))
     {a₀ : Fin j → P} (ha₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) : HasSameFiberSupNorms S hj a₀ fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (deck hj ι T a'H m) := by
@@ -97,9 +98,9 @@ theorem exists_deck_of_isometry_extending_taylor (hρ : ∀ a₀ : Fin j → P, 
       (∀ m, constantCoeff (δ m) = ι (a'H m) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (δ m - X m) ≤ ‖fun m => ι (a'H m)‖) ∧
       (∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ (baseMap S hj m) = baseMap S hj m) ∧
       ∀ a, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a → HasSameFiberSupNorms S hj a fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a (δ m) := by
-  refine ⟨deck hj ι T a'H, isAut_deck hj ι hι T hle hc a'H ha, fun m => ⟨constantCoeff_deck hj ι hι T hle hc a'H m,
+  refine ⟨deck hj ι T a'H, isAut_deck hj ι hι T hle hc a'H ha, fun m => ⟨constantCoeff_deck hj ι T hc a'H m,
     ?_⟩, cmp_deck_baseMap S hj ι hι T hle hc hiter hΦ a'H ha hsb honto,
-    fun a ha₀ => sameFiberNorm_evalTsum_deck S hj ι hι T hle hc hiter hΦ a'H ha hsb honto hρ ha₀⟩
+    fun a ha₀ => sameFiberNorm_evalTsum_deck S hj ι hι T hle hc hiter hΦ a'H ha hsb hρ ha₀⟩
   refine (supN_deck_sub_X_le hj ι hι T hle a'H m).trans ?_
   rw [← hι]
   exact norm_le_pi_norm (fun m => ι (a'H m)) m

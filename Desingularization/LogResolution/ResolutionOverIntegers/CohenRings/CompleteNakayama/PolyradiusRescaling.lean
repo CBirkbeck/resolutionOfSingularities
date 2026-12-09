@@ -15,6 +15,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 
 section
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescale_X {n : ℕ} (a : Fin n → WittVector p O) (i : Fin n) :
     MvPowerSeries.rescale a (MvPowerSeries.X i) = MvPowerSeries.C (a i) * MvPowerSeries.X i := by
   classical
@@ -24,6 +25,7 @@ theorem rescale_X {n : ℕ} (a : Fin n → WittVector p O) (i : Fin n) :
   · subst h; rw [Finsupp.prod_single_index (by simp)]; simp
   · simp
 
+omit [CharP O p] [PerfectRing O p] in
 theorem apply_rescaleByPolyradius {n : ℕ} (r : Fin n → O)
     (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (f : MvPowerSeries (Fin n) (WittVector p O)) :
@@ -42,6 +44,7 @@ theorem isOpenUnitBallPoint_comp_rescale {V : PerfectCompleteValuation p O} {n :
       Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.UnitBallSurjectivity.map_C, hψ.2 i]
     exact (map_mul (WittVector.teichmuller p) (r i) (ε i)).symm
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByPolyradius_distinguishedPowerSeries {n : ℕ} (r : Fin n → O) (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.rescaleByPolyradius r (distinguishedPowerSeries π₀ h) = distinguishedPowerSeries π₀ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.rescaleByPolyradius r h) := by
   have e : ∀ f, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.rescaleByPolyradius r f =
@@ -49,6 +52,7 @@ theorem rescaleByPolyradius_distinguishedPowerSeries {n : ℕ} (r : Fin n → O)
     fun f => (MvPowerSeries.rescaleAlgHom_apply _ _).symm
   rw [e, e]; simp only [distinguishedPowerSeries, map_sub, map_mul, AlgHom.commutes]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_rescaleByPolyradius {n : ℕ} (r : Fin n → O) (f : MvPowerSeries (Fin n) (WittVector p O)) :
     MvPowerSeries.constantCoeff (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.rescaleByPolyradius r f) = MvPowerSeries.constantCoeff f := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.rescaleByPolyradius

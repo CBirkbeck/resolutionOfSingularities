@@ -16,9 +16,11 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Alge
   {nA : ℕ} {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {e : ℕ} {Θ Θi : HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω e} {p : ℕ}
   [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω]
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem normValuation_algebraMap_eq_one (hB : LargeField k Ω) : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 :=
   Desingularization.SemistableReduction.EquivariantActions.ActionExtension.isTrivialOnBase_of_largeField hB
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isPointOverValuation_val : IsPointOverValuation (adjoinValuation K a) (adjoinTuple K a).val := fun _ => rfl
 
 namespace ProductChartAtlas
@@ -36,6 +38,7 @@ end ProductChartAtlas
 noncomputable def evalZeroOfLE {L : Type u} [Field L] {R R' : Subring L} (h : R ≤ R') : MvPolynomial (Fin e) R →+* R' :=
   (evalZero R').comp (MvPolynomial.map (Subring.inclusion h))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem comp_evalZeroInclusion_eq_evalPoint_zero {L : Type u} [Field L] {R R' : Subring L} (h : R ≤ R') (π : R' →+* Ω) :
     π.comp (evalZeroOfLE (e := e) h) = Desingularization.HenselianFunctions.evalPoint (π.comp (Subring.inclusion h)) 0 := by
   apply MvPolynomial.ringHom_ext

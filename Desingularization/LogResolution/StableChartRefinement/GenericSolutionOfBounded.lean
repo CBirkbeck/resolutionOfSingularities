@@ -13,18 +13,22 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem gaussRadius_inv_le_radius (Y : PushedValuation X) : Y.ru⁻¹ ≤ X.ρ := by
   rw [inv_le_iff_one_le_mul₀' Y.ru_pos, mul_comm]
   exact Y.ru_gt.le
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem existsGenericSolution_of_existsBounded (Y : PushedValuation X) (h1 : ExistsBoundedSolution Y) (h2 : SolutionIsGeneric Y) : ExistsGenericSolution Y := fun t => by
   obtain ⟨s, hs, hb⟩ := h1 t
   exact ⟨s, hs, fun i => (hb i).trans (gaussRadius_inv_le_radius Y), h2 t s hs hb⟩
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem existsGenericInverseSolution_of_existsBounded (Y : PushedValuation X) (h1 : ExistsBoundedInverseSolution Y) (h2 : InverseSolutionIsGeneric Y) : ExistsGenericInverseSolution Y := fun t => by
   obtain ⟨s, hs, hb⟩ := h1 t
   exact ⟨s, hs, fun i => (hb i).trans (gaussRadius_inv_le_radius Y), h2 t s hs hb⟩
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_eval₂_point_apply_eq_imageOnBase (Y : PushedValuation X) (S : Subalgebra k Ω) (h1S : centerSubalgebraSupAdjoin X.C₁ a ≤ S) (π : S →ₐ[k] Ω) (hπ : IsPointOfImage Y S π)
     (q : MvPolynomial (Fin N) K) (hq : ∀ d, ((q.coeff d : K) : Ω) ∈ X.C₁.R) :
     ∃ z : centerSubalgebraSupAdjoin X.C₁ a, (z : Ω) = eval₂ (K.val : K →+* Ω) a q ∧

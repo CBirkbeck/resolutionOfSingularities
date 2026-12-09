@@ -9,12 +9,14 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {p : ℕ}
   [hp : Fact p.Prime]
 
+omit [CompleteSpace P] in
 lemma subst_artinSchreierSubst_eq_comp_comp {w v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 w) (a : Fin j) {π : P} (hπ : ‖π‖ ≤ 1) :
     (fun m => (subst w (subst (artinSchreierSubst p a π) (v m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) =
       fun m => Desingularization.NonarchimedeanAnalysis.Polydisc.comp w (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (artinSchreierSubst p a π) (v m)) := by
   funext m
   rw [subst_eq_comp (isAdmissibleSubst_artinSchreierSubst p hp.out.one_lt.le a hπ), subst_eq_comp hw]
 
+omit [CompleteSpace P] in
 lemma isAdmissibleSubst_of_isArtinSchreierTower {r : ℕ} {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : IsArtinSchreierTower p r w) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 w := by
   induction h with
   | base v hv => exact isAdmissibleSubst_of_isAutFixingOrigin hv
@@ -108,6 +110,7 @@ lemma map_artinSchreierSubst (i : P →+* Q) (a m : Fin j) (π : P) : map i (art
   · subst h; simp [artinSchreierSubst, map_sub, map_pow, map_mul, map_C]
   · simp [artinSchreierSubst, h]
 
+omit [CompleteSpace P] in
 theorem isArtinSchreierTower_map {i : P →+* Q} (hi : IsIsometric i) {r : ℕ} {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : IsArtinSchreierTower p r w) :
     IsArtinSchreierTower p r fun m => map i (w m) := by
   induction h with

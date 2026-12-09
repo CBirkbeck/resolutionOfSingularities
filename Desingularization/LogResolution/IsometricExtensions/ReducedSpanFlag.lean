@@ -55,6 +55,7 @@ lemma eq_zero_of_forall_constantCoeffAlgHom_eq_zero (hb : ∀ h, Desingularizati
   exact hsup
 
 variable (Ψ) in
+omit [IsUltrametricDist P] in
 lemma exists_seq_mem_spanBelow (n : ℕ) (x : Fin n → MvPowerSeries (Fin m) P) (hx : ∀ i, x i ∈ spanRange Ψ) :
     ∃ (h : ℕ → L) (N : ℕ), ∀ i, x i ∈ spanBelow Ψ h N := by
   classical
@@ -68,7 +69,7 @@ lemma exists_seq_mem_spanBelow (n : ℕ) (x : Fin n → MvPowerSeries (Fin m) P)
       apply Submodule.span_mono
       rintro _ ⟨i, hi, rfl⟩
       refine ⟨i, lt_of_lt_of_le hi (Nat.le_add_right _ _), ?_⟩
-      simp only [h', if_pos (show i < N from hi)]
+      simp only [h', ite_eq_left (show i < N from hi)]
     refine ⟨h', N + r, fun i => ?_⟩
     refine Fin.lastCases ?_ (fun j => hle (hN j)) i
     rw [← hrep]
@@ -77,7 +78,7 @@ lemma exists_seq_mem_spanBelow (n : ℕ) (x : Fin n → MvPowerSeries (Fin m) P)
     refine ⟨N + s, by simp only [Set.mem_Iio]; omega, ?_⟩
     have h1 : ¬ (N + (s : ℕ) < N) := by omega
     have h2 : N + (s : ℕ) - N < r := by omega
-    simp only [h', if_neg h1, dif_pos h2]
+    simp only [h', ite_eq_right h1, dite_eq_left h2]
     congr 2; ext; simp
 
 lemma mem_span_subalgebra_of_coe_mem_span {κ R : Type*} [Field κ] [CommRing R] [Algebra κ R] (A : Subalgebra κ R)

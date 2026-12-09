@@ -40,8 +40,7 @@ theorem span_range_D_eq_top_of_formallyUnramified {σ : Type} (t : σ → R)
     | smul a x _ hx => rw [map_smul, ← algebraMap_smul R a]; exact N.smul_mem _ hx
   refine eq_top_iff.2 fun x _ => ?_
   obtain ⟨y, rfl⟩ := (exact_mapBaseChange_map ℤ (MvPolynomial σ ℤ) R x).1 (Subsingleton.elim _ _)
-  induction y using TensorProduct.induction_on with
-  | zero => rw [map_zero]; exact N.zero_mem
+  induction y using TensorProduct.inductionOn with
   | tmul r ω => rw [mapBaseChange_tmul]; exact N.smul_mem _ (h2 ω)
   | add x y hx hy => rw [map_add]; exact N.add_mem (hx trivial) (hy trivial)
 

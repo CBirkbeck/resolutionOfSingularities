@@ -12,6 +12,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {n : ℕ} {S : Type u} [CommRing S] {C : 
 
 namespace MonomialUniformizer
 
+omit hp in
 theorem exists_isPrime_completionIdeal_le_mem_iff_not_isUnitIn {A R : Subalgebra k K} {x : A} (fc : ChartOfAffine C A (Ideal.span {x}))
     (hx : fc.ι x = Ideal.Quotient.mk _ C.monomial) (hR : R ∈ spec A) (hu : ¬ IsUnitIn R (x : K)) :
     ∃ z : Ideal S, z.IsPrime ∧ C.completionIdeal ≤ z ∧ ∀ (a : A) (s : S), Ideal.Quotient.mk _ s = fc.ι a → (s ∈ z ↔ ¬ IsUnitIn R (a : K)) := by
@@ -38,17 +39,18 @@ theorem dimAddPDegreeEq_of_not_isUnitIn {A R : Subalgebra k K} [IsNoetherianRing
     by_contra h
     exact hu (isUnitIn_localizationAt_of_not_mem h)
   obtain ⟨hch, d, b, hb, hdim⟩ := DefiningEquationQuotient.exists_isPBasis_residueField_krullDim_add_eq (p := p) fc hx q hxq (FlatnessAndRegularity.kunzRegularity p)
-  letI : Algebra A (localizationAt A q) := (Subalgebra.inclusion (DefiningEquationQuotient.le_localizationAt A q)).toRingHom.toAlgebra
-  haveI := DefiningEquationQuotient.isLocalization_atPrime_localizationAt (Λ := k) (K := K) hq
-  haveI : IsLocalRing (localizationAt A q) := IsLocalization.AtPrime.isLocalRing _ q
+  let : Algebra A (localizationAt A q) := (Subalgebra.inclusion (DefiningEquationQuotient.le_localizationAt A q)).toRingHom.toAlgebra
+  have := DefiningEquationQuotient.isLocalization_atPrime_localizationAt (Λ := k) (K := K) hq
+  have : IsLocalRing (localizationAt A q) := IsLocalization.AtPrime.isLocalRing _ q
   let eR : Localization.AtPrime q ≃+* localizationAt A q :=
     (IsLocalization.algEquiv q.primeCompl (Localization.AtPrime q) (localizationAt A q)).toRingEquiv
   let eK : q.ResidueField ≃+* ResidueField (localizationAt A q) := ResidueField.mapEquiv eR
-  haveI : CharP (ResidueField (localizationAt A q)) p := DefiningEquationQuotient.charP_of_ringEquiv eK
+  have : CharP (ResidueField (localizationAt A q)) p := DefiningEquationQuotient.charP_of_ringEquiv eK
   refine ⟨inferInstance, inferInstance, d, fun i => eK (b i), DefiningEquationQuotient.isPBasis_map_ringEquiv eK hb, ?_⟩
   rw [← ringKrullDim_eq_of_ringEquiv eR]
   exact hdim
 
+omit hp in
 theorem exists_toQuotient_eq_sub_mem_completionIdeal {A : Type u} [CommRing A] {I : Ideal A} (fc : ChartOfAffine C A I) (s : S) :
     ∃ (a : A) (h : S), Ideal.Quotient.mk _ h = fc.ι a ∧ s - h ∈ C.completionIdeal := by
   obtain ⟨a, y, e⟩ := (fc.modπ 1).1 s
@@ -60,6 +62,7 @@ theorem exists_toQuotient_eq_sub_mem_completionIdeal {A : Type u} [CommRing A] {
     Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
   simpa using add_mem h1 h2
 
+omit hp in
 theorem toQuotient_prod_pow_exponent_eq_monomial {A : Type u} [CommRing A] {I : Ideal A} (fc : ChartOfAffine C A I) (x : Fin n → A)
     (hx : ∀ i ∈ C.xs, fc.ι (x i) = Ideal.Quotient.mk _ (C.coord i)) :
     fc.ι (∏ i, x i ^ C.α i) = Ideal.Quotient.mk _ C.monomial := by
@@ -80,8 +83,8 @@ theorem doubleChartSide_hasUnitAwayRefinement (sd : DoubleChartSide p C κ k K) 
     by_contra hn
     exact hhz ((sc.hz f h hh).2 hn)
   have hA1 := isNormalAffineChart_adjoinInv_and_spec_eq sc.chart f.2 hfU.2.1
-  letI : Algebra sc.A' (adjoinInv sc.A' (f : K)) := adjoinInvAlgebra sc.A' (f : K)
-  haveI : IsLocalization.Away f (adjoinInv sc.A' (f : K)) := isLocalization_away_adjoinInv f.2 hfU.2.1
+  let : Algebra sc.A' (adjoinInv sc.A' (f : K)) := adjoinInvAlgebra sc.A' (f : K)
+  have : IsLocalization.Away f (adjoinInv sc.A' (f : K)) := isLocalization_away_adjoinInv f.2 hfU.2.1
   obtain ⟨E1, hE1⟩ := exists_refine_chartOfAffine_away hp.out hCN sc.C' sc.familyProperties f h hh.symm (adjoinInv sc.A' (f : K))
   let C1 := FrobeniusIdealRefinement.refine hp.out hCN sc.C' h
   let θ1 := refinementMap sc.C' h

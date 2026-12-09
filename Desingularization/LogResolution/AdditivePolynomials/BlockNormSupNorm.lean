@@ -37,7 +37,7 @@ lemma norm_evalTsum_sub_constantCoeff_le {g : Desingularization.NonarchimedeanAn
     have hdeg : 1 ≤ I.degree := by
       rw [Nat.one_le_iff_ne_zero]; intro hd; exact hI ((Finsupp.degree_eq_zero_iff I).1 hd)
     have hcI : ‖coeff I (g - C (constantCoeff g))‖ ≤ 1 := by
-      rw [map_sub, coeff_C, if_neg hI, sub_zero]; exact hg I
+      rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]; exact hg I
     calc ‖coeff I (g - C (constantCoeff g))‖ * ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval x I‖ ≤ 1 * ρ ^ I.degree :=
           mul_le_mul hcI (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree h0 hx I) (norm_nonneg _) zero_le_one
       _ ≤ ρ := by rw [one_mul]; exact pow_le_of_le_one h0 h1.le (by omega)
@@ -48,7 +48,7 @@ include honto
 omit [Algebra k P] in
 lemma supNorm_le_of_forall_norm_evalTsum_le {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) {C' : ℝ} (hC : ∀ x, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → ‖Desingularization.NonarchimedeanAnalysis.evalTsum x g‖ ≤ C') :
     Desingularization.NonarchimedeanAnalysis.supNorm g ≤ C' := by
-  by_contra hlt; push_neg at hlt
+  by_contra hlt; push Not at hlt
   obtain ⟨x, hx, hgt⟩ := exists_supNorm_sub_lt_norm_evalTsum honto hg (ε := Desingularization.NonarchimedeanAnalysis.supNorm g - C') (by linarith)
   have := hC x hx; linarith
 
@@ -66,7 +66,7 @@ lemma hasIntegralCoeffs_fiberCoeff_liftCombination {r r' : ℕ} {h : Fin r → S
     rw [blockNorm_eq_supNorm_sum_smul_fiberAt hx hF.bA] at h2
     have e : (∑ b, (if b = a then (1 : P) else 0) • restrictToFiberAt hj x (liftCombination S hj (A b) h)) =
         restrictToFiberAt hj x (liftCombination S hj (A a) h) := by
-      simp only [ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      simp only [ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [e] at h2; linarith
   exact fun J => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hb J).trans hle
 

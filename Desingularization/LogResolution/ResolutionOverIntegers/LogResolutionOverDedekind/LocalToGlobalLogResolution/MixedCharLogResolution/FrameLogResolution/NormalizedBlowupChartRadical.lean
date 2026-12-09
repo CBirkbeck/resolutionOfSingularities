@@ -19,6 +19,7 @@ theorem spanIn_subset_nonUnitsIn (hB : ChartAxioms k) {R : Subalgebra k K} (hR :
   have h : x ∈ spanIn R (nonUnitsIn R) := Submodule.span_mono (fun s hs => hS s hs) hx
   rwa [hB.nonU_add hR] at h
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) : spanIn R S ⊆ R := by
   intro x hx
   have hx' : x ∈ Submodule.span R S := hx
@@ -75,7 +76,6 @@ theorem radicalIn_boundaryIdealWithDivisors_normalizedBlowupChart (hB : ChartAxi
         exact spanIn_mono hR₁R₂ subset_rfl ha
       have hbR₂ : b ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal D R₂ := by
         first
-          | exact Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IDall_mono hR₁R₂ hb
           | exact allDivisorsIdeal_mono hR₁R₂ hb
       by_cases hu : IsUnitIn R₂ (laurentMonomial e j)
       · obtain ⟨-, hR₂A⟩ := LogChartCombinatorics.mem_spec_of_mem_normalizedBlowup_of_isUnitIn hB hVar hN hV hJ hAV hGen hj (hspecN R₂ hR₂B) (hAB.trans hBR₂) hu
@@ -130,7 +130,6 @@ theorem radicalIn_boundaryIdealWithDivisors_normalizedBlowupChart (hB : ChartAxi
       rintro x ⟨a, ha, b, hb, rfl⟩
       have hb' : b ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal D R₁ := by
         first
-          | exact Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IDall_mono hd.1 hb
           | exact allDivisorsIdeal_mono hd.1 hb
       refine ⟨a, ?_, b, hb', rfl⟩
       rw [hpullB R₁ hR₁]; rw [hSπ RA hRA] at ha; exact spanIn_mono hd.1 subset_rfl ha

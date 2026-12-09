@@ -40,6 +40,7 @@ lemma hasBoundedCoeffs_subst_of_norm_coeff_le_one {ι τ : Type} [Fintype ι] {a
     (hf : HasBoundedCoeffs f) : HasBoundedCoeffs (subst a f) :=
   ⟨Desingularization.NonarchimedeanAnalysis.supNorm f, norm_coeff_subst_le_of_norm_coeff_le_one ha1 ha0 (supNorm_nonneg f) (norm_coeff_le_supNorm hf)⟩
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_map {τ : Type} (g : P →+* P) (hg : ∀ x, ‖g x‖ = ‖x‖) {f : MvPowerSeries τ P}
     (hf : HasBoundedCoeffs f) : HasBoundedCoeffs (map g f) := by
   obtain ⟨C, hC⟩ := hf
@@ -47,6 +48,7 @@ lemma hasBoundedCoeffs_map {τ : Type} (g : P →+* P) (hg : ∀ x, ‖g x‖ = 
   rw [coeff_map, hg]
   exact hC I
 
+omit [IsUltrametricDist P] in
 lemma supNorm_map {τ : Type} (g : P →+* P) (hg : ∀ x, ‖g x‖ = ‖x‖) (f : MvPowerSeries τ P) :
     Desingularization.NonarchimedeanAnalysis.supNorm (map g f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm
@@ -100,6 +102,7 @@ theorem exists_sum_eq_of_mem_imagesSubring {x : boundedSeries σY P} (hx : x ∈
 
 variable [CompleteSpace P] [Fintype σY]
 
+omit [Fintype σY] in
 theorem exists_ringEquiv_imagesClosure_of_isometry (Hb : boundedSeries σY P →+* boundedSeries σY P) (hiso : ∀ f, ‖Hb f‖ = ‖f‖)
     (hψ : ∀ g, Hb (ψ g) = ψ g) (hin : ∀ c, ∃ c', Hb (φ c) = φ c')
     (hon : ∀ c', ∃ c, Hb (φ c) = φ c') :

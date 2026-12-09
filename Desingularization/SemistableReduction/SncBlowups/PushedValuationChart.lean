@@ -22,8 +22,8 @@ noncomputable def trivialPoint (L : Type u) [Field L] [Algebra k L] : Desingular
       by_cases hx : x = 0 <;> by_cases hy : y = 0 <;> simp [hx, hy]
     add := fun x _ y _ => by
       by_cases hxy : x + y = 0
-      · simp only [hxy, if_true]; split_ifs <;> norm_num
-      · rw [if_neg hxy]
+      · simp only [hxy, ite_true]; split_ifs <;> norm_num
+      · rw [ite_eq_right hxy]
         by_cases hx : x = 0
         · subst hx; simp at hxy; simp [hxy]
         · simp [hx]

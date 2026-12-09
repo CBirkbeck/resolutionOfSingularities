@@ -9,9 +9,11 @@ variable {M : Type u} [NormedField M] [IsUltrametricDist M]
 def lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin N) : Set M :=
   {y | ∃ d : Fin N → P, (∀ l, i ≤ l → d l = 0) ∧ y = ∑ l, (d l : M) * h l}
 
+omit [IsUltrametricDist M] in
 theorem zero_mem_lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin N) : (0 : M) ∈ lowerSpan P h i :=
   ⟨0, fun _ _ => rfl, by simp⟩
 
+omit [IsUltrametricDist M] in
 theorem add_mem_lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin N) {x y : M}
     (hx : x ∈ lowerSpan P h i) (hy : y ∈ lowerSpan P h i) : x + y ∈ lowerSpan P h i := by
   obtain ⟨d, hd, rfl⟩ := hx
@@ -19,17 +21,20 @@ theorem add_mem_lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin 
   refine ⟨d + e, fun l hl => by simp [hd l hl, he l hl], ?_⟩
   simp only [Pi.add_apply, Subfield.coe_add, add_mul, Finset.sum_add_distrib]
 
+omit [IsUltrametricDist M] in
 theorem mul_mem_lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin N) {a y : M} (ha : a ∈ P)
     (hy : y ∈ lowerSpan P h i) : a * y ∈ lowerSpan P h i := by
   obtain ⟨d, hd, rfl⟩ := hy
   refine ⟨fun l => ⟨a, ha⟩ * d l, fun l hl => by simp [hd l hl], ?_⟩
   simp only [Subfield.coe_mul, Finset.mul_sum, mul_assoc]
 
+omit [IsUltrametricDist M] in
 theorem sub_mem_lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin N) {x y : M}
     (hx : x ∈ lowerSpan P h i) (hy : y ∈ lowerSpan P h i) : x - y ∈ lowerSpan P h i := by
   rw [sub_eq_add_neg, neg_eq_neg_one_mul]
   exact add_mem_lowerSpan P h i hx (mul_mem_lowerSpan P h i (P.neg_mem P.one_mem) hy)
 
+omit [IsUltrametricDist M] in
 theorem sum_mem_lowerSpan (P : Subfield M) {N : ℕ} (h : Fin N → M) (i : Fin N) {ι : Type*} (s : Finset ι)
     (f : ι → M) (hf : ∀ j ∈ s, f j ∈ lowerSpan P h i) : ∑ j ∈ s, f j ∈ lowerSpan P h i :=
   Finset.sum_induction f (· ∈ lowerSpan P h i) (fun _ _ => add_mem_lowerSpan P h i) (zero_mem_lowerSpan P h i) hf
@@ -64,6 +69,7 @@ theorem exists_best_approximation_lowerSpan (hB : Desingularization.SemistableRe
   rw [e1, e2, ← key, ← key]
   exact hc0 d
 
+omit [IsUltrametricDist M] in
 theorem sub_sum_ne_zero_of_linearIndependent (P : Subfield M) {N : ℕ} (h : Fin N → M) (hind : LinearIndependent P h)
     (d : Fin N → P) (i : Fin N) (hd : ∀ l, i ≤ l → d l = 0) : h i - ∑ l, (d l : M) * h l ≠ 0 := by
   classical
@@ -186,7 +192,7 @@ theorem exists_orthonormal_flag_basis {M : Type u} [NormedField M] [IsUltrametri
             · exact mul_mem_lowerSpan P h i (cc l).2 (hwS i l (Fin.lt_def.mpr (hi ▸ hl)))
             · exact zero_mem_lowerSpan P h i
           rw [Finset.sum_congr rfl (fun l _ => hpt l), Finset.sum_add_distrib,
-            Finset.sum_ite_eq' Finset.univ i, if_pos (Finset.mem_univ _)]
+            Finset.sum_ite_eq' Finset.univ i, ite_eq_left (Finset.mem_univ _)]
           set T := ∑ l : Fin N, if (l : ℕ) < k then (cc l : M) * w l else 0 with hTdef
           have hci : ‖(cc i : M)‖ ≤ ‖T + (cc i : M) * w i‖ := by
             by_cases hc0 : (cc i : M) = 0

@@ -34,9 +34,9 @@ theorem exists_artinSchreierTower_of_isArtinSchreierTower (hj : 0 < j) (π₀ : 
       fun i => by split_ifs; exacts [hv, T.aut i],
       fun i => by split_ifs; exacts [⟨hπ, hπ1⟩, T.π_lt i]⟩
     have hag : ∀ l ≤ r, T'.levelCoords p l = T.levelCoords p l := levelCoords_congr T' T r
-      (fun i hi => by simp only [T', if_neg (show i ≠ r + 1 by omega)])
-      (fun i hi => by simp only [T', if_neg (show i ≠ r by omega)])
-      (fun i hi => by simp only [T', if_neg (show i ≠ r by omega)])
+      (fun i hi => by simp only [T', ite_eq_right (show i ≠ r + 1 by omega)])
+      (fun i hi => by simp only [T', ite_eq_right (show i ≠ r by omega)])
+      (fun i hi => by simp only [T', ite_eq_right (show i ≠ r by omega)])
     have htop : T'.levelCoords p (r + 1) =
         fun m => (subst w (subst (artinSchreierSubst p a π : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (v m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
       funext m
@@ -57,7 +57,8 @@ open Desingularization.SemistableReduction.UniversalPolydiscs.ArtinSchreierTower
 
 variable {W W' v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a : Fin j} {π : P}
 
-lemma subst_artinSchreierSubst_eq_comp (hW : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 W) (hπ : ‖π‖ < 1) (hv : IsAutFixingOrigin v)
+omit [CompleteSpace P] in
+lemma subst_artinSchreierSubst_eq_comp (hW : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 W) (hπ : ‖π‖ < 1) (_ : IsAutFixingOrigin v)
     (hW' : W' = fun m => subst W (subst (artinSchreierSubst p a π : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (v m))) :
     W' = fun m => Desingularization.NonarchimedeanAnalysis.Polydisc.comp W (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (artinSchreierSubst p a π) (v m)) := by
   have hA : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 (artinSchreierSubst p a π) := admissible_zero_artinSchreierSubst p hp.out.one_lt.le a hπ.le

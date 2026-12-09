@@ -27,9 +27,11 @@ section
 variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {red : k →+* κ} {eb nb : ℕ} {sb : Fin eb → k} {tb : Fin nb → k} {φ : k →+* k}
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.StableExtensionAtLevel.isLocalSubalgebra_of_mem_of_isNormalVariety [LogGeometryFoundations k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {W : PointSpace k K} (hW : IsNormalVariety W)
     {R : Subalgebra k K} (hR : R ∈ W) : IsLocalSubalgebra R := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.PullbackUnderDomination.isLocalSubalgebra_of_mem (ModelAxioms.chartAxioms k) (ModelAxioms.varietyProperties k) hW hR
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.StableExtensionAtLevel.mem_tube_of_center_mem {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : EquivariantBoundaryVariety k K j} {w : LocalSeminorm k K} (hw : w ∈ F.normSphere)
     {A : PointSpace k K} {R : Subalgebra k K} (hR : R ∈ A) (hc : w.IsCentredAt R) : w ∈ F.tube A :=
   ⟨hw.1.1, hw.1.2.1, R, hR, hc⟩
@@ -144,11 +146,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     obtain ⟨R, hR, hc, hpr⟩ := cen0 w hw
     exact lift 0 w (hU₀ hw) R (by rw [hVb0]; exact hR) hc hpr
   · by_cases hl : (principalLocus (T.X' i).F (s l) (ml l) (idealMul ψn ψd)).Nonempty
-    · simp only [if_pos hl]
+    · simp only [ite_eq_left hl]
       have heSl := heS l.succ
       rw [← hVst l.succ] at heSl
-      have hVbl : Vb l.succ = principalLocus (T.X' i).F (s l) (ml l) (idealMul ψn ψd) := by rw [hVbs l, if_pos hl]
-      have hIbl : Ib l.succ = s' l := by rw [hIbs l, if_pos hl]
+      have hVbl : Vb l.succ = principalLocus (T.X' i).F (s l) (ml l) (idealMul ψn ψd) := by rw [hVbs l, ite_eq_left hl]
+      have hIbl : Ib l.succ = s' l := by rw [hIbs l, ite_eq_left hl]
       refine ⟨heSl.1, heSl.2.1, fun R hR => ⟨hVsnc _ R hR, prinAll l.succ (by rw [hVbl]; exact fun R hR => hR.2) R hR⟩,
         heSl.2.2.1, heSl.2.2.2, fun w hw => ?_, (hst2 l.succ).1, (hst2 l.succ).2.1, (hst2 l.succ).2.2,
         fun w hw hlg => ?_⟩
@@ -176,7 +178,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
         exact hst3 l.succ w hwL (mem_tube_of_center_mem hwL (by rw [hVb0]; exact hR₀) hc₀)
           (mem_tube_of_center_mem hwL (by rw [hVbl]; exact hRl) hcl) (by rw [hIb0, hIbl]; exact isDominatedByMonomials_of_isSeenMonomiallyAt P2)
           (by rw [hIb0, hIbl]; exact isDominatedByMonomials_of_isSeenMonomiallyAt P4)
-    · simp only [if_neg hl]
+    · simp only [ite_eq_right hl]
       refine ⟨hs₀, isOpenSubspace_empty _, fun _ h => by simp at h, isCoveredByHomogeneousCharts_empty _, isEquivariant_empty, fun w hw => ?_,
         isOpenSubspace_empty _, isOpenSubspace_empty _, isCoveredByHomogeneousCharts_empty _, fun w hw _ => ?_⟩
       · obtain ⟨R, hR, -⟩ := cenl l w hw

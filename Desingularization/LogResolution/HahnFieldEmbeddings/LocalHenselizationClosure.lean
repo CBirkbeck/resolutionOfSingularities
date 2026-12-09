@@ -47,7 +47,7 @@ theorem mem_centerRing_of_mem_closure {L F : IntermediateField k Ω} (C : Valuat
     rw [dist_eq_norm] at hfe'
     have h2 := hG.2 (MvPolynomial.C (⟨e, he⟩ : F) * MvPolynomial.map ψ H - MvPolynomial.map ψ G) d
     rw [MvPolynomial.eval₂_sub, MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C, MvPolynomial.eval₂_map,
-      MvPolynomial.eval₂_map, hψ, MvPolynomial.coeff_sub, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map,
+      MvPolynomial.eval₂_map, hψ, AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map,
       MvPolynomial.coeff_map, Finset.prod_eq_one fun i _ => by simp, mul_one] at h2
     have h3 : ‖e * (H.coeff d : C.R) - (G.coeff d : C.R)‖ ≤ ‖e * MvPolynomial.eval₂ (C.R.val : C.R →+* Ω) a H -
         MvPolynomial.eval₂ (C.R.val : C.R →+* Ω) a G‖ := NNReal.coe_le_coe.2 h2

@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_isValuationSubalgebra {O : Subalgebra k K} (hO : IsValuationSubalgebra O) : IsLocalSubalgebra O := by
   intro x hx
   by_cases h1 : x = 0
@@ -25,11 +26,13 @@ theorem isLocalSubalgebra_of_isValuationSubalgebra {O : Subalgebra k K} (hO : Is
     have : x⁻¹ = 1 + (1 - x) / x := by rw [one_add_div h1, show x + (1 - x) = 1 by ring, one_div]
     rw [this]; exact add_mem (one_mem _) h
 
+omit [FaithfulSMul k K] in
 theorem isNormal_of_isValuationSubalgebra {O : Subalgebra k K} (hO : IsValuationSubalgebra O) : IsNormal O := by
   intro x hx
   let V : ValuationSubring K := { O.toSubring with mem_or_inv_mem' := hO }
   exact LocalSubring.mem_of_isMax_of_isIntegral V.isMax_toLocalSubring hx
 
+omit [FaithfulSMul k K] in
 theorem exists_spanIn_eq_singleton_of_isValuationSubalgebra {O : Subalgebra k K} (hO : IsValuationSubalgebra O) (T : Set K) (hT : T.Finite) (hne : T.Nonempty) :
     ∃ g ∈ T, spanIn O T = spanIn O {g} := by
   classical
@@ -72,6 +75,7 @@ theorem exists_spanIn_eq_singleton_of_isValuationSubalgebra {O : Subalgebra k K}
   · rw [span_le]; exact hgF
   · rw [span_le, Set.singleton_subset_iff]; exact subset_span hg
 
+omit [FaithfulSMul k K] in
 theorem exists_isValuationSubalgebra_dominates {R : Subalgebra k K} (hR : IsLocalSubalgebra R) : ∃ O, IsValuationSubalgebra O ∧ Dominates O R := by
   have := isLocalRing_of_isLocalSubalgebra hR
   let L : LocalSubring K := ⟨R.toSubring⟩
@@ -84,11 +88,12 @@ theorem exists_isValuationSubalgebra_dominates {R : Subalgebra k K} (hR : IsLoca
     IsUnit.of_mul_eq_one (⟨x⁻¹, hu.2.2⟩ : B.toSubring) (Subtype.ext (mul_inv_cancel₀ hu.2.1))
   exact ⟨hxR, hu.2.1, inv_mem_of_isUnit (hloc.map_nonunit _ hunit)⟩
 
+omit [FaithfulSMul k K] in
 theorem isIntegral_iff_forall_isValuationSubalgebra {A : Subalgebra k K} {x : K} :
     IsIntegral A x ↔ ∀ O, IsValuationSubalgebra O → A ≤ O → x ∈ O := by
   constructor
   · intro hx O hO hAO
-    letI : Algebra A O := (Subalgebra.inclusion hAO).toRingHom.toAlgebra
+    let : Algebra A O := (Subalgebra.inclusion hAO).toRingHom.toAlgebra
     have : IsScalarTower A O K := IsScalarTower.of_algebraMap_eq fun _ => rfl
     exact isNormal_of_isValuationSubalgebra hO x hx.tower_top
   · intro h

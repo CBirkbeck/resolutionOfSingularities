@@ -165,6 +165,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 variable {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K'} {P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_laurentSubalgebra_le_support_isEvalAt (S : PolydiscData V F₀ N X' P) {Z : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t} {q : PolydiscPoint p O S.c.n l} (hq : IsOpenUnitBallPoint V q.1 q.2.1)
     (hZ : IsPolydiscPointOf S.c S.J S.tiltUniformizer S.h S.vb X'.v Z q) :
     ∃ hle : laurentSubalgebra (k := k) S.c X'.v ≤ Z.R,
@@ -191,6 +192,7 @@ theorem exists_laurentSubalgebra_le_support_isEvalAt (S : PolydiscData V F₀ N 
     · exact (isUnitIn_of_eval_ne_zero Z _ (hvη i (hZ.2.2 i).1)).2.2
   exact ⟨hle, fun a s hs _ => (hZ.2.1 a s hs).2, fun i _ => (hZ.2.2 i).2⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_eval_chartRing_eq_laurentEval (S : PolydiscData V F₀ N X' P) {E : K' → LaurentPowerSeries p O S.c.n l} (hE : IsLaurentRepresentation S E)
     (hRL : S.chartRing ≤ laurentSubalgebra (k := k) S.c X'.v) {Z : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t} {q : PolydiscPoint p O S.c.n l} (hq : IsOpenUnitBallPoint V q.1 q.2.1)
     (hZ : IsPolydiscPointOf S.c S.J S.tiltUniformizer S.h S.vb X'.v Z q) {b : K'} (hb : b ∈ S.chartRing) :
@@ -202,7 +204,6 @@ theorem exists_eval_chartRing_eq_laurentEval (S : PolydiscData V F₀ N X' P) {E
   have e : Z.η ⟨b, hle (hRL hb)⟩ = _ := hE b hb (hRL hb) q hq Z.ξ Z.dist hmem _ he
   refine ⟨hle (hRL hb), e, ?_⟩
   rw [ChartLiftSeminorm.seminorm_def Z (hle (hRL hb))]
-  change ((untiltFieldNorm V Z.ξ (Z.η ⟨b, hle (hRL hb)⟩) : NNReal) : ℝ) = _
   rw [e, (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V Z.ξ Z.dist).2.2.2.2.2.1, (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V Z.ξ Z.dist).1]
 end
 
@@ -213,12 +214,14 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 variable {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K'} {P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem seminorm_le_one_of_mem_chartRing (S : PolydiscData V F₀ N X' P) {E : K' → LaurentPowerSeries p O S.c.n l} (hE : IsLaurentRepresentation S E)
     (hRL : S.chartRing ≤ laurentSubalgebra (k := k) S.c X'.v) {Z : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t} {q : PolydiscPoint p O S.c.n l} (hq : IsOpenUnitBallPoint V q.1 q.2.1)
     (hZ : IsPolydiscPointOf S.c S.J S.tiltUniformizer S.h S.vb X'.v Z q) {b : K'} (hb : b ∈ S.chartRing) : Z.seminorm b ≤ 1 := by
   obtain ⟨-, -, e⟩ := exists_eval_chartRing_eq_laurentEval S hE hRL hq hZ hb
   rw [e]; exact_mod_cast (ChartDistanceProperties.untiltNormIsValuation V Z.ξ Z.dist).2.2.2.2.2.1 _
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem seminorm_eq_one_of_seminorm_eq_one_of_isPolydiscPointOf (S : PolydiscData V F₀ N X' P) {E : K' → LaurentPowerSeries p O S.c.n l} (hE : IsLaurentRepresentation S E)
     (hRL : S.chartRing ≤ laurentSubalgebra (k := k) S.c X'.v) {Z₁ Z₂ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t} {q₁ q₂ : PolydiscPoint p O S.c.n l}
     (hq₁ : IsOpenUnitBallPoint V q₁.1 q₁.2.1) (hγ₁ : ∀ i, V.v ((q₁.2.2 i : O) - 1) < 1)

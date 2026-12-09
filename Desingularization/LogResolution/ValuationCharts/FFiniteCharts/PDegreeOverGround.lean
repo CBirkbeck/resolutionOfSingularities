@@ -6,7 +6,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -42,6 +42,7 @@ theorem exists_hasPDegree_of_isAffineModel {κ : Subfield Ω} {K : IntermediateF
   obtain ⟨_, h⟩ := hA.1.2.1
   exact (hasUniquePDegreeOfFrobeniusFinite (ringExpChar Ω) κ h).1
 
+omit [CharP Ω (ringExpChar Ω)] in
 theorem hasPDegree_unique {F : Type u} [Field F] [CharP F (ringExpChar Ω)] {m n : ℕ}
     (h : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree (ringExpChar Ω) F m) (h' : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree (ringExpChar Ω) F n) : m = n :=
   (hasUniquePDegreeOfFrobeniusFinite (ringExpChar Ω) F (frobeniusFiniteOfHasPDegree (ringExpChar Ω) F m h)).2 m n h h'
@@ -50,9 +51,9 @@ theorem hasPDegree_add_trdeg_overGround (hk : ∀ c : k, algebraMap k Ω c ∈ (
     {A : Subalgebra k Ω} (hA : IsAffineModel κ w K A) {e : ℕ} (he : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree (ringExpChar Ω) κ e) : ∃ n : ℕ,
     Algebra.trdeg κ (overGround κ K (fun c hc => hA.le_toSubalgebra (hA.ground_subset c hc))) = n ∧
       Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree (ringExpChar Ω) K (e + n) := by
-  haveI := essFiniteType_overGround hk hA
+  have := essFiniteType_overGround hk hA
   set L := overGround κ K (fun c hc => hA.le_toSubalgebra (hA.ground_subset c hc))
-  haveI : CharP L (ringExpChar Ω) :=
+  have : CharP L (ringExpChar Ω) :=
     (RingHom.charP_iff_charP L.val.toRingHom (ringExpChar Ω)).2 inferInstance
   obtain ⟨n, hn⟩ := Desingularization.LogResolution.Henselization.AbhyankarIndependence.exists_trdeg_eq_nat L
   exact ⟨n, hn, Desingularization.LogResolution.PBasisDegree.PDegree.pDegreeAddTrdeg (ringExpChar Ω) κ L e n he hn⟩
@@ -66,4 +67,4 @@ theorem isThick_iff_of_isGaussTuple (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ 
   exact (isPBasis_append_and_isThick_iff_of_isGaussTuple (ringExpChar Ω) hG hK' (hK' ▸ le_sup_left)
     (fun i => hK' ▸ (le_sup_right : adjoin k (Set.range a) ≤ _) (subset_adjoin k _ ⟨i, rfl⟩)) t ht).2
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

@@ -32,7 +32,7 @@ theorem exists_compact_normalizedSeminorms_parametrization (hv : VarietyProperti
       funext key
     rw [e]
     exact Continuous.finset_sup'_apply (f := fun t (v : NormalizedSeminorms A S) => evalOrZero v.1 t) hne
-      fun t _ => (continuous_evalOrZero t).comp continuous_subtype_val
+      fun t _ => (continuous_evalOrZero t).comp continuous_subtypeVal
   have hrange : Set.range Φ = F.normSphere ∩ F.tube (spec A) := by
     ext u
     constructor

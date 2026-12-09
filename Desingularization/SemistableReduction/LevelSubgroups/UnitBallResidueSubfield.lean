@@ -78,6 +78,7 @@ lemma isOrthonormal_of_linearIndependent_residue {d : ℕ} (z : Fin d → S.Coef
 variable [CompleteSpace P] {A : Subfield P} (hA : S.IsSmallSubfield A)
 include hA
 
+omit [Field k] [Field K] [Algebra k K] [IsUltrametricDist P] [Algebra k P] [CompleteSpace P] hA in
 lemma supN_lt_one {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (h : ∀ I, ‖coeff I f‖ < 1) :
     Desingularization.NonarchimedeanAnalysis.supNorm f < 1 := by
   by_cases hf0 : f = 0

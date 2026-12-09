@@ -96,7 +96,7 @@ theorem seriesPoleDivisibility (k Ω : Type u) [Field k] [NormedField Ω] [IsUlt
       intro β hs hβ e
       obtain ⟨i, hi⟩ : ∃ i, β i ≠ 0 := by
         by_contra hno
-        push_neg at hno
+        push Not at hno
         have : ∑ l, β l = 0 := Finset.sum_eq_zero fun l _ => hno l
         omega
       set β' := Function.update β i (β i - 1) with hβ'def

@@ -72,7 +72,7 @@ theorem flat_of_quotient_pow_equiv_of_isAdicComplete {A B : Type*} [CommRing A] 
     (h2 : ∀ n : ℕ, ∀ b : B, ∃ a : A, b - ι a ∈ Ideal.span {t ^ n})
     (h3 : ∀ n : ℕ, ∀ a : A, ι a ∈ Ideal.span {t ^ n} → a ∈ Ideal.span {x} ^ n)
     (hB : IsAdicComplete (Ideal.span {t}) B) : ι.Flat := by
-  letI : Algebra A B := ι.toAlgebra
+  let : Algebra A B := ι.toAlgebra
   show Module.Flat A B
   have hι : ∀ a, algebraMap A B a = ι a := fun _ => rfl
   have : IsAdicComplete (Ideal.span {x}) B := by
@@ -121,7 +121,7 @@ theorem flat_of_quotient_pow_equiv_of_isAdicComplete {A B : Type*} [CommRing A] 
         exact (LinearMap.congr_fun
           (AdicCompletion.transitionMap_comp_reduceModIdeal (I := Ideal.span {x}) f hmn) (xn n)).symm
       · ext n
-        simp only [Φ, AdicCompletion.map_val_apply]
+        simp only [Φ]
         exact hxn n
   let e : AdicCompletion (Ideal.span {x}) A ≃ₗ[A] B :=
     (LinearEquiv.ofBijective (Φ.restrictScalars A) hbij).trans

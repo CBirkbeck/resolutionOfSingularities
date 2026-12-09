@@ -22,6 +22,7 @@ lemma norm_sum_lt_one {ι : Type*} (S : Finset ι) (f : ι → M) (hf : ∀ i �
     exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _)
       (max_lt (hf i (Finset.mem_insert_self i S)) (ih fun j hj => hf j (Finset.mem_insert_of_mem hj)))
 
+omit [IsUltrametricDist M] in
 lemma exists_common_denominator {r : ℕ} (σ : Fin r → M) (hσ : ∀ i, IsUnitFraction K' s (σ i)) :
     ∃ (a : Fin r → MvPolynomial (Fin e) K') (h : MvPolynomial (Fin e) K'),
       ‖aeval s h‖ = 1 ∧ ∀ i, σ i = aeval s (a i) / aeval s h := by
@@ -47,9 +48,11 @@ lemma norm_le_norm_sum_mul_of_isUnitFraction (hβ : IsOrthonormalDenseBasis K' K
   rw [this, ha i, norm_div, norm_div, hh, div_one, div_one]
   exact norm_aeval_le_norm_sum_mul hβ H a i
 
+omit [IsUltrametricDist M] in
 lemma IsIntegralUnitFraction.isUnitFraction {x : M} (hx : IsIntegralUnitFraction K' s x) : IsUnitFraction K' s x := by
   obtain ⟨a, h, -, hh, rfl⟩ := hx; exact ⟨a, h, hh, rfl⟩
 
+omit [IsUltrametricDist M] in
 lemma IsGaussGenerators.isIntegralUnitFraction_of_isUnitFraction (H : IsGaussGenerators K' s) {x : M} (hx : IsUnitFraction K' s x) (h1 : ‖x‖ ≤ 1) : IsIntegralUnitFraction K' s x := by
   obtain ⟨a, h, hh, rfl⟩ := hx
   refine ⟨a, h, H.isIntegralCoeffs_of_norm_aeval_le_one a ?_, hh, rfl⟩

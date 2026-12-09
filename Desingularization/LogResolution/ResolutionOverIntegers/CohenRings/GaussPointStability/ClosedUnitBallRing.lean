@@ -48,7 +48,7 @@ theorem seminorm_algebraMap_eq_untiltNorm_of_isChartLift {π : IdealSheaf k K} {
   obtain ⟨h, he⟩ := hL.2.2 a s hs
   have h' : algebraMap K K' ((a : c.A) : K) ∈ P.R := by simpa using h
   unfold UntiltPoint.seminorm
-  rw [dif_pos h']
+  rw [dite_eq_left h']
   have e1 : P.η ⟨algebraMap K K' ((a : c.A) : K), h'⟩ = P.η ⟨_, h⟩ := by congr 1
   rw [e1, ← he, (hCy P.ξ P.dist).2.2.2.2.2.1, (hCy P.ξ P.dist).1, SchwarzLemma.untiltNorm_congr_of_span_eq V (span_untiltGenerator_eq_of_isChartLift hL)]
 
@@ -58,7 +58,7 @@ def closedUnitBallRing (P : UntiltPoint V k K' t) {R₁ : Subalgebra k K'} (hR�
     rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
     refine ⟨by rw [map_mul]; exact P.R.mul_mem ha hb, ?_⟩
     rw [map_mul, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveSeminorm.seminorm_mul (ChartDistanceProperties.untiltFieldIsValued V) P ha hb]
-    exact mul_le_one₀ ha' (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveSeminorm.seminorm_nonneg P _) hb'
+    exact (mul_le_of_le_one_left (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveSeminorm.seminorm_nonneg P _) ha').trans hb'
   add_mem' := by
     rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
     refine ⟨by rw [map_add]; exact P.R.add_mem ha hb, ?_⟩
@@ -78,7 +78,7 @@ theorem isUnitIn_of_seminorm_eq_one {P : UntiltPoint V k K' t} {R₁ : Subalgebr
   have hne : P.η ⟨_, hx'⟩ ≠ 0 := by
     intro h0
     have : P.seminorm (algebraMap K K' x) = 0 := by
-      unfold UntiltPoint.seminorm; rw [dif_pos hx', h0, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl]; rfl
+      unfold UntiltPoint.seminorm; rw [dite_eq_left hx', h0, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl]; rfl
     rw [h1] at this; exact one_ne_zero this
   have hU : IsUnitIn P.R (algebraMap K K' x) := by
     by_contra hn; exact hne ((P.ker _).2 hn)

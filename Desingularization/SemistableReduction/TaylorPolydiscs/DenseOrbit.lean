@@ -9,6 +9,7 @@ variable {κ A : Type u} [Field κ] [CommRing A] [IsDomain A] [Algebra κ A]
 
 def HasDenseOrbit (Γ : Subgroup (A ≃ₐ[κ] A)) (o : A →ₐ[κ] κ) : Prop := ∀ f : A, (∀ g ∈ Γ, o (g f) = 0) → f = 0
 
+omit [IsDomain A] in
 theorem le_of_algebraicIndependent_of_adjoin_eq_top {N : ℕ} (a : Fin N → A) (hgen : Algebra.adjoin κ (Set.range a) = ⊤) {m : ℕ}
     {x : Fin m → A} (hx : AlgebraicIndependent κ x) : m ≤ N := by
   have hsurj : Function.Surjective (MvPolynomial.aeval a : MvPolynomial (Fin N) κ →ₐ[κ] A) := by
@@ -38,7 +39,7 @@ theorem algebraMap_surjective_of_finite [IsAlgClosed κ] (Γ : Subgroup (A ≃�
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := κ) (K := A)).2
 
 theorem hasDenseOrbit_of_finiteIndex {Γ Γ' : Subgroup (A ≃ₐ[κ] A)} (o : A →ₐ[κ] κ) (hd : HasDenseOrbit Γ o)
-    (hle : Γ' ≤ Γ) [hfi : (Γ'.subgroupOf Γ).FiniteIndex] : HasDenseOrbit Γ' o := by
+    (_ : Γ' ≤ Γ) [hfi : (Γ'.subgroupOf Γ).FiniteIndex] : HasDenseOrbit Γ' o := by
   classical
   intro f hf
   have : Finite (Γ ⧸ Γ'.subgroupOf Γ) := Subgroup.finite_quotient_of_finiteIndex

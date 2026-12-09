@@ -73,7 +73,7 @@ theorem iSup_opensRange_affineBlowupChart_coordIdealGen (R : Type u) [CommRing R
         (Desingularization.Blowup.affineBlowupChart (coordIdeal R S) (coordIdealGen R S i.1 i.2)))
       = (⊤ : (Desingularization.Blowup.affineBlowup (coordIdeal R S)).Opens) := by
   refine le_antisymm le_top ?_
-  rw [SetLike.le_def]
+  rw [IsConcreteLE.le_iff]
   intro x _
   have hxtop : x ∈ (⨆ a : ↥(coordIdeal R S),
       Proj.basicOpen (Desingularization.Blowup.reesGrading (coordIdeal R S)) (Desingularization.Blowup.reesGenerator (coordIdeal R S) a)) := by
@@ -119,19 +119,19 @@ theorem coordBlowupSubst_X (R : Type u) [CommRing R] {σ : Type v} [DecidableEq 
     (S : Finset σ) (s : σ) {i : σ} (hi : i ∈ S) (hne : i ≠ s) :
     coordBlowupSubst R S s (MvPolynomial.X i) =
       (MvPolynomial.X i : MvPolynomial σ R) * MvPolynomial.X s := by
-  rw [coordBlowupSubst_X, if_pos ⟨hi, hne⟩]
+  rw [coordBlowupSubst_X, ite_eq_left ⟨hi, hne⟩]
 
 @[simp] theorem coordBlowupSubst_X_self (R : Type u) [CommRing R] {σ : Type v} [DecidableEq σ]
     (S : Finset σ) (s : σ) :
     coordBlowupSubst R S s (MvPolynomial.X s) = (MvPolynomial.X s : MvPolynomial σ R) := by
-  rw [coordBlowupSubst_X, if_neg]
+  rw [coordBlowupSubst_X, ite_eq_right]
   rintro ⟨-, h⟩
   exact h rfl
 
 @[simp] theorem coordBlowupSubst_X_of_not_mem_erase (R : Type u) [CommRing R] {σ : Type v} [DecidableEq σ]
     (S : Finset σ) (s : σ) {i : σ} (h : ¬ (i ∈ S ∧ i ≠ s)) :
     coordBlowupSubst R S s (MvPolynomial.X i) = (MvPolynomial.X i : MvPolynomial σ R) := by
-  rw [coordBlowupSubst_X, if_neg h]
+  rw [coordBlowupSubst_X, ite_eq_right h]
 
 theorem coordBlowupSubst_C (R : Type u) [CommRing R] {σ : Type v} [DecidableEq σ]
     (S : Finset σ) (s : σ) (r : R) :
@@ -270,7 +270,7 @@ private theorem awayCoordGenEquivMvPolynomial_invFun_X_self (R : Type u) [CommRi
     (S : Finset σ) (s : σ) (hs : s ∈ S) :
     mvPolynomialToCoordBlowupChart R S s hs (MvPolynomial.X s)
       = Desingularization.Blowup.chartRingHom (coordIdeal R S) (coordIdealGen R S s hs) (MvPolynomial.X s) := by
-  rw [awayCoordGenEquivMvPolynomial_invFun_X, dif_neg]
+  rw [awayCoordGenEquivMvPolynomial_invFun_X, dite_eq_right]
   rintro ⟨-, h⟩
   exact h rfl
 
@@ -287,12 +287,12 @@ private theorem mvPolynomialToChart_coordBlowupSubst (R : Type u) [CommRing R] {
     · intro i
       show mvPolynomialToCoordBlowupChart R S s hs (coordBlowupSubst R S s (MvPolynomial.X i)) = _
       by_cases h : i ∈ S ∧ i ≠ s
-      · rw [coordBlowupSubst_X_of_mem R S s h.1 h.2, map_mul, awayCoordGenEquivMvPolynomial_invFun_X, dif_pos h, awayCoordGenEquivMvPolynomial_invFun_X_self]
+      · rw [coordBlowupSubst_X_of_mem R S s h.1 h.2, map_mul, awayCoordGenEquivMvPolynomial_invFun_X, dite_eq_left h, awayCoordGenEquivMvPolynomial_invFun_X_self]
         have hb := Desingularization.Blowup.chartRingHom_coe_eq_chartFraction_mul (coordIdeal R S) (coordIdealGen R S s hs)
           (coordIdealGen R S i h.1)
         rw [coe_coordIdealGen, coe_coordIdealGen] at hb
         exact hb.symm
-      · rw [coordBlowupSubst_X_of_not_mem_erase R S s h, awayCoordGenEquivMvPolynomial_invFun_X, dif_neg h]
+      · rw [coordBlowupSubst_X_of_not_mem_erase R S s h, awayCoordGenEquivMvPolynomial_invFun_X, dite_eq_right h]
   exact DFunLike.congr_fun key f
 
 private theorem chartToMvPolynomial_mvPolynomialToChart (R : Type u) [CommRing R] {σ : Type v} [DecidableEq σ]
@@ -306,7 +306,7 @@ private theorem chartToMvPolynomial_mvPolynomialToChart (R : Type u) [CommRing R
     · intro i
       show coordBlowupChartToMvPolynomial R S s hs (mvPolynomialToCoordBlowupChart R S s hs (MvPolynomial.X i)) = MvPolynomial.X i
       by_cases h : i ∈ S ∧ i ≠ s
-      · rw [awayCoordGenEquivMvPolynomial_invFun_X, dif_pos h]
+      · rw [awayCoordGenEquivMvPolynomial_invFun_X, dite_eq_left h]
         have hb := Desingularization.Blowup.chartRingHom_coe_eq_chartFraction_mul (coordIdeal R S) (coordIdealGen R S s hs)
           (coordIdealGen R S i h.1)
         rw [coe_coordIdealGen, coe_coordIdealGen] at hb
@@ -315,7 +315,7 @@ private theorem chartToMvPolynomial_mvPolynomialToChart (R : Type u) [CommRing R
           coordBlowupSubst_X_of_mem R S s h.1 h.2, coordBlowupSubst_X_self] at h2
         have hnzd := X_mem_nonZeroDivisors R s
         exact (mul_cancel_right_mem_nonZeroDivisors hnzd).mp h2.symm
-      · rw [awayCoordGenEquivMvPolynomial_invFun_X, dif_neg h, chartToMvPolynomial_chartRingHom, coordBlowupSubst_X_of_not_mem_erase R S s h]
+      · rw [awayCoordGenEquivMvPolynomial_invFun_X, dite_eq_right h, chartToMvPolynomial_chartRingHom, coordBlowupSubst_X_of_not_mem_erase R S s h]
   exact DFunLike.congr_fun key f
 
 private theorem mvPolynomialToChart_surjective (R : Type u) [CommRing R] {σ : Type v} [DecidableEq σ]

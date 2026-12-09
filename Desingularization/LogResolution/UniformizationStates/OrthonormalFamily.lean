@@ -18,7 +18,7 @@ noncomputable def residueSubfield (S : Subfield Ω) : Subfield (residueField Ω)
   mul_mem' := by
     rintro _ _ ⟨x, hx, hx1, rfl⟩ ⟨y, hy, hy1, rfl⟩
     refine ⟨x * y, S.mul_mem hx hy, ?_, residue_mul hx1 hy1⟩
-    rw [norm_mul]; exact mul_le_one₀ hx1 (norm_nonneg _) hy1
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx1).trans hy1
   neg_mem' := by
     rintro _ ⟨x, hx, hx1, rfl⟩
     exact ⟨-x, S.neg_mem hx, by rwa [norm_neg], residue_neg hx1⟩
@@ -43,12 +43,12 @@ theorem linearIndependent_residue_of_isOrthonormalFamily {K₀ : Subfield Ω} {D
   have hc : ∀ j, ∃ x : Ω, x ∈ K₀ ∧ ‖x‖ ≤ 1 ∧ residue x = (g j : residueField Ω) := fun j => (g j).2
   choose c hcK hc1 hcr using hc
   have hsum : residue (∑ j, c j * y j) = 0 := by
-    rw [residue_sum _ _ fun j _ => by rw [norm_mul]; exact mul_le_one₀ (hc1 j) (norm_nonneg _) (hy1 j)]
+    rw [residue_sum _ _ fun j _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 j)).trans (hy1 j)]
     rw [← hg]; refine Finset.sum_congr rfl fun j _ => ?_
     rw [residue_mul (hc1 j) (hy1 j), hcr j]; rfl
   have hlt : ‖∑ j, c j * y j‖ < 1 :=
     (residue_eq_zero_iff (norm_sum_le_one _ _ fun j _ => by
-      rw [norm_mul]; exact mul_le_one₀ (hc1 j) (norm_nonneg _) (hy1 j))).1 hsum
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 j)).trans (hy1 j))).1 hsum
   have hci : ‖c i‖ = 1 := norm_eq_one_of_residue_ne_zero (hc1 i) (by
     rw [hcr i]; intro h; exact hgi (Subtype.ext h))
   have := hy (fun j => ⟨c j, hcK j⟩) i
@@ -69,6 +69,7 @@ theorem exists_best_approximation_of_sphericallyComplete {K₀ : Subfield Ω} (h
     rw [this, pi_norm_const]
   rw [← key, ← key]; exact hc c'
 
+omit [IsUltrametricDist Ω] in
 theorem subfield_smul_eq_mul {K₀ : Subfield Ω} (c : K₀) (x : Ω) : c • x = (c : Ω) * x := rfl
 
 end ClosureOfAdjoinRange

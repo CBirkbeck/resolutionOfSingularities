@@ -47,6 +47,7 @@ theorem centerSubalgebra_map_eq_mappedCenter (A : PowerSeriesFlow L) (hQ : ∀ f
   have hQh : ‖Q h‖ = 1 := norm_apply_eq_one_of_mem_axisRing Q A hQ (hBS hh) (normValuation_eq_one_iff.1 h1)
   exact ⟨Q g, ⟨g, hg, rfl⟩, Q h, ⟨h, hh, rfl⟩, normValuation_eq_one_iff.2 hQh, by rw [hsgh, map_div₀]; rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem map_comap_val {B : Subalgebra k Ω} (hB : ∀ x ∈ B, x ∈ L) : (B.comap L.val).map L.val = B := by
   ext x
   constructor
@@ -55,6 +56,7 @@ theorem map_comap_val {B : Subalgebra k Ω} (hB : ∀ x ∈ B, x ∈ L) : (B.com
 
 def mappedGround (κ : Subfield Ω) : Subfield Ω := (κ.comap (L.val : L →+* Ω)).map (Q : L →+* Ω)
 
+omit [IsUltrametricDist Ω] in
 theorem frobenius_finite_mappedGround {κ : Subfield Ω} (hκ : ∀ c ∈ κ, c ∈ L)
     (h : ∃ _ : ExpChar κ (ringExpChar Ω), (frobenius κ (ringExpChar Ω)).Finite) :
     ∃ _ : ExpChar (mappedGround Q κ) (ringExpChar Ω), (frobenius (mappedGround Q κ) (ringExpChar Ω)).Finite := by

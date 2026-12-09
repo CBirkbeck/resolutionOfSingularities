@@ -61,6 +61,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (s : C.S) :
     ((s : l) : Ω) ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨_, s.2, rfl⟩
@@ -152,14 +153,14 @@ theorem isPPowerInvariant_of_closure_div_monomial [IsAlgClosed Ω] (hc : ThickLo
   have hμinv : μ⁻¹ ∈ L := by
     obtain ⟨m, hm⟩ := exists_prod_pow_mem_pPowerSpan_of_isPPowerInvariant (x := σ.ch.boundary p w) (fun i => boundary_mem_closure_centerLocalization w σ.ch σ.U i) hinv.1
     obtain ⟨k, hk⟩ := hden
-    have hy : μ ^ (p * m + 1) ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan C.ambientSubring hw hμp τ (pPowerSpan_mono hHat τ hm)
+    have hy : μ ^ (p * m + 1) ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan C.ambientSubring τ (pPowerSpan_mono hHat τ hm)
     have hyinv : (μ ^ (p * m + 1))⁻¹ ∈ L := by
       refine inv_mem_pPowerSpanLocalized C.ambientSubring hw hμp τ hτC hy (pow_ne_zero _ hμ0) (m := k * (p * m + 1)) ?_
       have e : μp ^ (k * (p * m + 1)) * (μ ^ (p * m + 1))⁻¹ = (μp ^ k * μ⁻¹) ^ (p * m + 1) := by
         rw [mul_pow, pow_mul, inv_pow]
       rw [e]; exact (completionSubring w C.ambientSubring hw).pow_mem hk _
     have hpow : (μ ^ m) ^ p ∈ L := by
-      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan C.ambientSubring hw hμp τ ?_
+      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan C.ambientSubring τ ?_
       have := frobenius_mul_mem_pPowerSpan C.ambientSubring hw τ ((pPowerSpanSubring (p := p) C.ambientSubring hw τ hτC).one_mem)
         ((completionSubring w C.ambientSubring hw).pow_mem (hHat (mem_adicCompletion_of_mem w σ.centerSubring hμR)) m)
       simpa using this
@@ -169,7 +170,7 @@ theorem isPPowerInvariant_of_closure_div_monomial [IsAlgClosed Ω] (hc : ThickLo
   have hRL : ∀ f ∈ adicCompletion w σ.centerSubring, f ∈ L := by
     intro f hf
     obtain ⟨K, a, ha, he⟩ := hinv.1 f hf
-    have h1 : μ ^ (p * K) * f ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan C.ambientSubring hw hμp τ (pPowerSpan_mono hHat τ ⟨a, ha, he⟩)
+    have h1 : μ ^ (p * K) * f ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan C.ambientSubring τ (pPowerSpan_mono hHat τ ⟨a, ha, he⟩)
     have e : f = (μ⁻¹) ^ (p * K) * (μ ^ (p * K) * f) := by
       rw [← mul_assoc, ← mul_pow, inv_mul_cancel₀ hμ0, one_pow, one_mul]
     rw [e]; exact L.mul_mem (L.pow_mem hμinv _) h1
@@ -226,6 +227,7 @@ section
 variable (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω) (hx0 : ∀ i, x i ≠ 0)
 include hw
 
+omit hw in
 theorem isMonomialInCompletion_one : IsMonomialInCompletion w R x 1 :=
   ⟨1, mem_adicCompletion_of_mem w R R.one_mem, one_ne_zero, by rw [inv_one]; exact mem_adicCompletion_of_mem w R R.one_mem, 0, by simp⟩
 
@@ -240,6 +242,7 @@ theorem isMonomialInCompletion_mul {f g : Ω} (hf : IsMonomialInCompletion w R x
       exact Finset.prod_congr rfl fun i _ => by rw [Pi.add_apply, zpow_add₀ (hx0 i)]
     rw [this]; ring
 
+omit hw in
 theorem isMonomialInCompletion_of_inv_mem {h : Ω} (hh : h ∈ R) (hh0 : h ≠ 0) (hhi : h⁻¹ ∈ R) : IsMonomialInCompletion w R x h :=
   ⟨h, mem_adicCompletion_of_mem w R hh, hh0, mem_adicCompletion_of_mem w R hhi, 0, by simp⟩
 
@@ -247,8 +250,8 @@ variable (A : Subring Ω)
 
 def monomialFractions : Subring Ω where
   carrier := {f | ∃ a ∈ A, ∃ m ∈ A, IsMonomialInCompletion w R x m ∧ f = a / m}
-  zero_mem' := ⟨0, A.zero_mem, 1, A.one_mem, isMonomialInCompletion_one R hw x, by simp⟩
-  one_mem' := ⟨1, A.one_mem, 1, A.one_mem, isMonomialInCompletion_one R hw x, by simp⟩
+  zero_mem' := ⟨0, A.zero_mem, 1, A.one_mem, isMonomialInCompletion_one R x, by simp⟩
+  one_mem' := ⟨1, A.one_mem, 1, A.one_mem, isMonomialInCompletion_one R x, by simp⟩
   add_mem' := by
     rintro _ _ ⟨a, ha, m, hm, hmm, rfl⟩ ⟨a', ha', m', hm', hmm', rfl⟩
     exact ⟨a * m' + m * a', A.add_mem (A.mul_mem ha hm') (A.mul_mem hm ha'), m * m', A.mul_mem hm hm',
@@ -263,7 +266,7 @@ def monomialFractions : Subring Ω where
     exact ⟨-a, A.neg_mem ha, m, hm, hmm, (neg_div _ _).symm⟩
 
 theorem mem_monomialFractions_of_mem {a : Ω} (ha : a ∈ A) : a ∈ monomialFractions R hw x hx0 A :=
-  ⟨a, ha, 1, A.one_mem, isMonomialInCompletion_one R hw x, (div_one a).symm⟩
+  ⟨a, ha, 1, A.one_mem, isMonomialInCompletion_one R x, (div_one a).symm⟩
 
 theorem div_mem_monomialFractions {a m : Ω} (ha : a ∈ A) (hm : m ∈ A) (hmm : IsMonomialInCompletion w R x m) : a / m ∈ monomialFractions R hw x hx0 A :=
   ⟨a, ha, m, hm, hmm, rfl⟩
@@ -280,15 +283,17 @@ theorem inv_mem_monomialFractions {y : Ω} (hy : y ∈ monomialFractions R hw x 
 include hx0 in
 theorem isMonomialInCompletion_pow {f : Ω} (hf : IsMonomialInCompletion w R x f) (N : ℕ) : IsMonomialInCompletion w R x (f ^ N) := by
   induction N with
-  | zero => rw [pow_zero]; exact isMonomialInCompletion_one R hw x
+  | zero => rw [pow_zero]; exact isMonomialInCompletion_one R x
   | succ N ih => rw [pow_succ]; exact isMonomialInCompletion_mul R hw x hx0 ih hf
 
 end
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem val_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (s : C.S) :
     ((s : l) : Ω) ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨_, s.2, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomialInCompletion_of_isUnitTimesMonomial {κ : Subfield Ω} {l L : IntermediateField κ Ω} (Sp : CoordinateChart p w κ l) (C : CoordinateChart p w κ L)
     (hr : Desingularization.rationalRank (Desingularization.restrict w L) = Desingularization.rationalRank (Desingularization.restrict w l)) (hSpC : (Sp.ambientSubring : Set Ω) ⊆ C.ambientSubring)
     (hbdC : ∀ i, C.boundary p w i = Sp.boundary p w (Fin.cast hr i)) {g : l} (hg : Desingularization.IsUnitTimesMonomial Sp.S Sp.x g) :
@@ -313,6 +318,7 @@ theorem isMonomialInCompletion_of_isUnitTimesMonomial {κ : Subfield Ω} {l L : 
     congr 1
     exact (Fintype.prod_equiv (finCongr hr) _ _ (fun j => rfl)).symm
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem closure_le_monomialFractions_of_isDenRefinement {κ : Subfield Ω} {l : IntermediateField κ Ω} (S0 Sp : CoordinateChart p w κ l)
     (href : S0.IsDenRefinement p w Sp) (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω)
     (hx0 : ∀ i, x i ≠ 0) (hSpR : (Sp.ambientSubring : Set Ω) ⊆ R) (hunitR : ∀ e ∈ R, w e = 1 → e⁻¹ ∈ R)
@@ -349,7 +355,7 @@ theorem closure_le_monomialFractions_of_isDenRefinement {κ : Subfield Ω} {l : 
     have e : ((s : l) : Ω) = ((g : l) : Ω) * ((h : l) : Ω)⁻¹ := by
       rw [he, IntermediateField.coe_div, div_eq_mul_inv]
     rw [e]
-    exact T.mul_mem (hB'L hg) (inv_mem_monomialFractions R hw x hx0 A (hB'L hh) (isMonomialInCompletion_of_inv_mem R hw x hhR hh0 hhi))
+    exact T.mul_mem (hB'L hg) (inv_mem_monomialFractions R hw x hx0 A (hB'L hh) (isMonomialInCompletion_of_inv_mem R x hhR hh0 hhi))
   refine Subring.closure_le.2 (Set.union_subset ?_ ?_)
   · intro z hz
     obtain ⟨s, hs, rfl⟩ := Subalgebra.mem_map.1 hz
@@ -357,6 +363,7 @@ theorem closure_le_monomialFractions_of_isDenRefinement {κ : Subfield Ω} {l : 
   · rintro _ rfl
     exact mem_monomialFractions_of_mem R hw x hx0 A (Subring.subset_closure (Or.inr rfl))
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_eq_div_of_isDenRefinement_of_eq_div_unit_mul_pow {κ : Subfield Ω} {l : IntermediateField κ Ω} (S0 Sp : CoordinateChart p w κ l)
     (href : S0.IsDenRefinement p w Sp) (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω)
     (hx0 : ∀ i, x i ≠ 0) (hSpR : (Sp.ambientSubring : Set Ω) ⊆ R) (hunitR : ∀ e ∈ R, w e = 1 → e⁻¹ ∈ R)
@@ -370,18 +377,20 @@ theorem exists_eq_div_of_isDenRefinement_of_eq_div_unit_mul_pow {κ : Subfield �
   obtain ⟨a, ha, e, he, hew, N, hm, rfl⟩ := hclosP f hf
   have he0 : e ≠ 0 := fun h0 => by rw [h0, map_zero] at hew; exact zero_ne_one hew
   have hmm : IsMonomialInCompletion w R x (e * b ^ N) :=
-    isMonomialInCompletion_mul R hw x hx0 (isMonomialInCompletion_of_inv_mem R hw x he he0 (hunitR e he hew)) (isMonomialInCompletion_pow R hw x hx0 hb N)
+    isMonomialInCompletion_mul R hw x hx0 (isMonomialInCompletion_of_inv_mem R x he he0 (hunitR e he hew)) (isMonomialInCompletion_pow R hw x hx0 hb N)
   have hT : a / (e * b ^ N) ∈ monomialFractions R hw x hx0 (Subring.closure ((S0.ambientSubring : Set Ω) ∪ {U})) := by
     rw [div_eq_mul_inv]
     exact Subring.mul_mem _ (hle ha) (inv_mem_monomialFractions R hw x hx0 _ (hle hm) hmm)
   exact hT
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_ne_zero {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) :
     C.boundary p w i ≠ 0 := by
   have h := C.chart.2.1.1 i
   intro h0; apply h
   exact Subtype.ext h0
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_ambientSubring_le_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) :
     ∀ y : C.ambientSubring, w (y : Ω) ≤ 1 := by
   rintro ⟨y, hy⟩
@@ -555,6 +564,7 @@ theorem valuation_series_eq_one {T su : Ω} {uu : ℕ → Ω} (hT : w T ≤ 1) (
   have e : su = (su - (S + uu 0 * T ^ 0)) + (S + uu 0 * T ^ 0) := by ring
   rw [e, Valuation.map_add_eq_of_lt_right w (h1.trans_le htot.symm.le), htot]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomialInCompletion_of_boundary_eq {κ : Subfield Ω} {l L : IntermediateField κ Ω} (Sp : CoordinateChart p w κ l) (C : CoordinateChart p w κ L)
     (hr : Desingularization.rationalRank (Desingularization.restrict w L) = Desingularization.rationalRank (Desingularization.restrict w l)) (hSpC : (Sp.ambientSubring : Set Ω) ⊆ C.ambientSubring)
     (hbdC : ∀ i, C.boundary p w i = Sp.boundary p w (Fin.cast hr i)) {f : Ω} (h : IsMonomialInCompletion w Sp.ambientSubring (Sp.boundary p w) f) :

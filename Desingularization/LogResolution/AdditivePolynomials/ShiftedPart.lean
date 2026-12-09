@@ -24,17 +24,21 @@ lemma add_single_ne_zero (l : Fin j) (J : Fin j →₀ ℕ) : J + Finsupp.single
 noncomputable def shiftedPart (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (l : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun J =>
   if supportVar (J + Finsupp.single l 1) (add_single_ne_zero l J) = l then coeff (J + Finsupp.single l 1) f else 0
 
+omit [IsUltrametricDist P] in
 lemma coeff_shiftedPart (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (l : Fin j) (J : Fin j →₀ ℕ) :
     coeff J (shiftedPart f l) = if supportVar (J + Finsupp.single l 1) (add_single_ne_zero l J) = l then
       coeff (J + Finsupp.single l 1) f else 0 := rfl
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_shiftedPart_le (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (l : Fin j) (J : Fin j →₀ ℕ) :
     ‖coeff J (shiftedPart f l)‖ ≤ ‖coeff (J + Finsupp.single l 1) f‖ := by
   rw [coeff_shiftedPart]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_shiftedPart {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (l : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (shiftedPart f l) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_of_norm_coeff_le fun J => (norm_coeff_shiftedPart_le f l J).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf _)
 
+omit [IsUltrametricDist P] in
 lemma supNorm_shiftedPart_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (l : Fin j) : Desingularization.NonarchimedeanAnalysis.supNorm (shiftedPart f l) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) fun J =>
     (norm_coeff_shiftedPart_le f l J).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf _)
@@ -43,18 +47,21 @@ lemma supportVar_single (l : Fin j) (h : Finsupp.single l 1 ≠ 0) : supportVar 
   have := supportVar_mem_support _ h
   rw [Finsupp.mem_support_iff, Finsupp.single_apply] at this
   by_contra h'
-  exact this (if_neg (Ne.symm h'))
+  exact this (ite_eq_right (Ne.symm h'))
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_shiftedPart (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (l : Fin j) :
     constantCoeff (shiftedPart f l) = coeff (Finsupp.single l 1) f := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_shiftedPart]
   simp only [zero_add]
-  rw [if_pos (supportVar_single l _)]
+  rw [ite_eq_left (supportVar_single l _)]
 
+omit [IsUltrametricDist P] in
 lemma coeff_X_mul (l : Fin j) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) :
     coeff I (X l * g) = if Finsupp.single l 1 ≤ I then coeff (I - Finsupp.single l 1) g else 0 := by
   rw [X_def, coeff_monomial_mul, one_mul]
 
+omit [IsUltrametricDist P] in
 theorem eq_C_add_sum_X_mul_shiftedPart (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     f = C (constantCoeff f) + ∑ l, X l * shiftedPart f l := by
   classical
@@ -63,24 +70,24 @@ theorem eq_C_add_sum_X_mul_shiftedPart (f : Desingularization.NonarchimedeanAnal
   simp_rw [coeff_X_mul, coeff_shiftedPart]
   by_cases hI : I = 0
   · subst hI
-    rw [if_pos rfl, coeff_zero_eq_constantCoeff_apply]
+    rw [ite_eq_left rfl, coeff_zero_eq_constantCoeff_apply]
     rw [Finset.sum_eq_zero, add_zero]
     intro l _
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     have := h l
     simp at this
-  · rw [if_neg hI, zero_add]
+  · rw [ite_eq_right hI, zero_add]
     have key : ∀ l, (if Finsupp.single l 1 ≤ I then
         (if supportVar (I - Finsupp.single l 1 + Finsupp.single l 1) (add_single_ne_zero l _) = l then
           coeff (I - Finsupp.single l 1 + Finsupp.single l 1) f else 0) else 0) =
         if supportVar I hI = l then coeff I f else 0 := by
       intro l
       by_cases hl : Finsupp.single l 1 ≤ I
-      · rw [if_pos hl]
+      · rw [ite_eq_left hl]
         have e : I - Finsupp.single l 1 + Finsupp.single l 1 = I := tsub_add_cancel_of_le hl
         simp only [e]
-      · rw [if_neg hl, if_neg]
+      · rw [ite_eq_right hl, ite_eq_right]
         rintro rfl
         apply hl
         have hm := supportVar_mem_support I hI
@@ -101,6 +108,7 @@ def IsContractive (ψ : O →+* P) : Prop :=
   (∀ f : O, ‖ψ f‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) ∧ ∀ b : P, ψ (algebraMap P O b) = b
 
 include hO in
+omit [IsUltrametricDist P] in
 lemma eq_algebraMap_add_sum_X_mul_shiftedPart (f : O) : f = algebraMap P O (constantCoeff (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) +
     ∑ l, (⟨X l, (hO _).2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X l)⟩ : O) *
       ⟨shiftedPart (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) l, (hO _).2 (hasBoundedCoeffs_shiftedPart ((hO _).1 f.2) l)⟩ := by
@@ -153,42 +161,45 @@ theorem norm_map_sub_firstOrder_le {ψ : O →+* P} (hψ : IsContractive ψ) {r 
 noncomputable def geometricSeries (b : P) (l : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun I =>
   if ∀ m, m ≠ l → I m = 0 then b ^ I l else 0
 
+omit [IsUltrametricDist P] in
 lemma coeff_geometricSeries (b : P) (l : Fin j) (I : Fin j →₀ ℕ) :
     coeff I (geometricSeries b l) = if ∀ m, m ≠ l → I m = 0 then b ^ I l else 0 := rfl
 
+omit [IsUltrametricDist P] in
 lemma one_sub_mul_geometricSeries (b : P) (l : Fin j) : (1 - C b * X l) * geometricSeries b l = 1 := by
   ext I
   rw [sub_mul, one_mul, mul_assoc, map_sub, coeff_C_mul, coeff_X_mul, coeff_one, coeff_geometricSeries,
     coeff_geometricSeries]
   have hsub : ∀ m, m ≠ l → (I - Finsupp.single l 1 : Fin j →₀ ℕ) m = I m := fun m hm => by
-    rw [Finsupp.tsub_apply, Finsupp.single_apply, if_neg (Ne.symm hm), Nat.sub_zero]
+    rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right (Ne.symm hm), Nat.sub_zero]
   by_cases hA : ∀ m, m ≠ l → I m = 0
   · have hA' : ∀ m, m ≠ l → (I - Finsupp.single l 1 : Fin j →₀ ℕ) m = 0 := fun m hm => by
       rw [hsub m hm, hA m hm]
-    rw [if_pos hA]
+    rw [ite_eq_left hA]
     by_cases hl : I l = 0
     · have hI : I = 0 := by
         ext m; by_cases hm : m = l
         · subst hm; simpa using hl
         · simpa using hA m hm
       subst hI
-      rw [if_neg, if_pos rfl]
+      rw [ite_eq_right, ite_eq_left rfl]
       · simp
       · intro h; have := h l; simp at this
     · have hle : Finsupp.single l 1 ≤ I := by
         intro m; by_cases hm : m = l
         · subst hm; simp; omega
-        · simp [Finsupp.single_apply, Ne.symm hm]
+        · simp [Ne.symm hm]
       have hI : I ≠ 0 := fun h => hl (by rw [h]; rfl)
-      rw [if_pos hle, if_pos hA', if_neg hI]
+      rw [ite_eq_left hle, ite_eq_left hA', ite_eq_right hI]
       have : (I - Finsupp.single l 1 : Fin j →₀ ℕ) l = I l - 1 := by simp
       rw [this, ← pow_succ', Nat.sub_add_cancel (by omega), sub_self]
   · have hA' : ¬ ∀ m, m ≠ l → (I - Finsupp.single l 1 : Fin j →₀ ℕ) m = 0 := fun h =>
       hA fun m hm => by rw [← hsub m hm]; exact h m hm
     have hI : I ≠ 0 := fun h => hA fun m _ => by rw [h]; rfl
-    rw [if_neg hA, if_neg hI, if_neg hA']
+    rw [ite_eq_right hA, ite_eq_right hI, ite_eq_right hA']
     split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_geometricSeries {b : P} (hb : ‖b‖ ≤ 1) (l : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (geometricSeries b l) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_of_norm_coeff_le (C := 1) fun I => by
     rw [coeff_geometricSeries]
@@ -197,6 +208,7 @@ lemma hasBoundedCoeffs_geometricSeries {b : P} (hb : ‖b‖ ≤ 1) (l : Fin j) 
     · simp
 
 include hO in
+omit [IsUltrametricDist P] in
 theorem norm_map_X_lt_one {ψ : O →+* P} (hC : ∀ b : P, ψ (algebraMap P O b) = b) (l : Fin j) :
     ‖ψ ⟨X l, (hO _).2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X l)⟩‖ < 1 := by
   set y := ψ ⟨X l, (hO _).2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X l)⟩

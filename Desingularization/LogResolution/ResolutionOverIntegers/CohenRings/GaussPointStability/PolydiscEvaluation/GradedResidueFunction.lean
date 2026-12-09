@@ -67,7 +67,7 @@ theorem residueFunction_eq_mul_unitMonomial_of_mem_piece (dd : Fin l → ℤ) {a
     have ev := he.2 i (var_mem_laurentSubalgebra S.c i)
     have ev1 := he1.2 i (var_mem_laurentSubalgebra S.c i)
     rw [ev, ev1]
-    simp only [f, centerTorusPoint, Pi.one_apply, Units.val_one, mul_one, map_mul, MonoidHom.coe_coe, RingHom.coe_comp,
+    simp only [f, centerTorusPoint, Pi.one_apply, Units.val_one, mul_one, map_mul, MonoidHom.coe_ofClass, RingHom.coe_comp,
       Function.comp_apply, RingHom.toMonoidHom_eq_coe]
   have hEvalEq : e ⟨a, hRaL ha⟩ =
       e1 ⟨a, hRaL ha⟩ * f ((unitMonomial (fun i => Units.map (WittVector.teichmuller p) (γ i)) d : _) : WittVector p O) := by
@@ -94,7 +94,7 @@ theorem residueFunction_eq_mul_unitMonomial_of_mem_piece (dd : Fin l → ℤ) {a
     simp [γ, wittResidue_teichmuller, liftResidueUnit, (Ideal.Quotient.mk_surjective ((t i : ResidueField V))).choose_spec]
   rw [residueFunction_eq_wittResidue_liftResidueUnit S, hres, hw]
   congr 1
-  rw [← residueFunction_residueUnits S hE hEvS hd0 1 a, residueUnits_one]
+  rw [← residueFunction_residueUnits S 1 a, residueUnits_one]
 
 theorem isGradedEvaluation_residueFunction : IsGradedEvaluation S.chartRing X'.F.G (residueFunction V E) :=
   ⟨fun _ ha _ hb t => residueFunction_add S hE hRaL hEvS hd0 ha hb t, fun _ ha _ hb t => residueFunction_mul S hE hRaL hEvS hd0 ha hb t,

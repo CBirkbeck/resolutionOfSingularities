@@ -14,7 +14,7 @@ theorem mul_mem_nonUnits (hB : SubalgebraSpectrumProperties k) {R : Subalgebra k
   exact Submodule.smul_mem _ _ (Submodule.subset_span hb)
 
 theorem one_not_mem_nonUnits {R : Subalgebra k K} : (1 : K) ∉ Desingularization.LogRegularModels.nonUnits R :=
-  fun h => h.2 ⟨R.one_mem, one_ne_zero, by simpa using R.one_mem⟩
+  fun h => h.2 ⟨R.one_mem, one_ne_zero, by simp⟩
 
 theorem prod_monomialBase_zpow_mem_nonUnits {R : Subalgebra k K} {πR : Set K} (C : Desingularization.LogRegularModels.LogCoordinates R πR) {a : Fin C.r → ℤ} (ha : a ∈ C.Q)
     (h0 : a ≠ 0) : ((∏ i, C.e i ^ a i : Kˣ) : K) ∈ Desingularization.LogRegularModels.nonUnits R := by

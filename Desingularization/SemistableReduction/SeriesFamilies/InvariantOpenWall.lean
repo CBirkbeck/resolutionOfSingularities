@@ -20,6 +20,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 lemma exists_invariant_chart_subset_wall (hB : SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hG : GradingProperties k) (hI : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k)
     {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K}
     (hc : IsOneVariableCube A B i μ N) (ha : A.IsStable a) (hb : A.IsStable b) (hΞ : B.IsStable Ξ)
@@ -107,6 +108,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem wallIsInvariantOpen (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hG : BirationalAlgebra.GradingProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) (hN : BirationalAlgebra.NormalizedBlowupChartDescription k) :
     WallIsInvariantOpen k := by
   intro A B i μ N M a b Ξ hc _ ha hb hΞ

@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem chainProperties_of_preservationProperties (hB : SubalgebraSpecProperties k) (hVar : VarietyProperties k) (hIdealSheafProperties : IdealSheafProperties k) (hIcl : IntegralClosureProperties k) (hNormalizedBlowupProperties : NormalizedBlowupProperties k) (hMod : ModelProperties k)
     (hA : PowerSeriesMapProperties k) (hT : TorusPresentationProperties k) (hK : PreservationProperties k) : ChainProperties k where
   at_iff := by

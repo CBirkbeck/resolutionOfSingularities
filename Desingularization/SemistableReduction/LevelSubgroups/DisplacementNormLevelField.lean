@@ -21,11 +21,11 @@ theorem exists_ringEquiv_levelField_of_displacementNorm_lt_one (hUU : UniversalP
     (hd1 : displacementNorm δ₀ < 1) :
     ∃ d : Y.Kj ≃+* Y.Kj, (∀ (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) (hg' : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ₀ g)),
       d (ofBoundedSeriesRingHom Y ⟨g, hg⟩) = ofBoundedSeriesRingHom Y ⟨Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ₀ g, hg'⟩) ∧ (∀ x, ‖d x - x‖ ≤ displacementNorm δ₀ * ‖x‖) := by
-  haveI : CompleteSpace Y.P₀ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.big₀.sph
-  haveI : CompleteSpace Y.Kj := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.Kj_sph
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : CharP Y.P₀ p := charP_of_injective_algebraMap (algebraMap k Y.P₀).injective p
-  haveI : IsAlgClosed Y.P₀ := Y.big₀.ac
+  have : CompleteSpace Y.P₀ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.big₀.sph
+  have : CompleteSpace Y.Kj := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.Kj_sph
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP Y.P₀ p := charP_of_injective_algebraMap (algebraMap k Y.P₀).injective p
+  have : IsAlgClosed Y.P₀ := Y.big₀.ac
   have root : ∀ a : Y.P₀, ∃ b : Y.P₀, b ^ p = a :=
     fun a => IsAlgClosed.exists_pow_nat_eq a hp.out.pos
   set c := displacementNorm δ₀ with hcdef

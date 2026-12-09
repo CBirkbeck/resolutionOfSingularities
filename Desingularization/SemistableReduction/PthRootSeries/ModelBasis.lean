@@ -12,7 +12,7 @@ noncomputable def modelBasis (S : AlgClosedValuedFields.PowerSeriesModel p η t 
   if h : (a : ℕ) < j then ⟨t a, S.base_mem ⟨a, h⟩⟩ else y ⟨a, not_lt.1 h⟩
 
 lemma modelBasis_of_lt (S : AlgClosedValuedFields.PowerSeriesModel p η t j) (y : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → S.M) (a : Fin n) (h : (a : ℕ) < j) :
-    modelBasis S y a = ⟨t a, S.base_mem ⟨a, h⟩⟩ := dif_pos h
+    modelBasis S y a = ⟨t a, S.base_mem ⟨a, h⟩⟩ := dite_eq_left h
 
 lemma modelBasis_eq_sumElim_comp (S : AlgClosedValuedFields.PowerSeriesModel p η t j) (y : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → S.M) (hj : j ≤ n) :
     modelBasis S y = Sum.elim (fun m : Desingularization.NonarchimedeanAnalysis.FinBelow n j => (⟨t m.1, S.base_mem m⟩ : S.M)) y ∘ baseSumVerticalEquiv hj := by
@@ -67,7 +67,7 @@ theorem constNorm_jacobian_baseMap (hVC : VirtualCoordinatesAreUniversalPolydisc
     congr 1
     ext a b
     simp only [Matrix.of_apply, AlgHom.mapMatrix_apply, Matrix.map_apply, Matrix.submatrix_apply,
-      Matrix.toSquareBlockProp_def, Matrix.toBlock_apply, A]
+      Matrix.toSquareBlockProp_def, A]
     rw [baseMap_eq S y hj, partialDeriv_restrictToRange]
     rfl
   rw [hjac]

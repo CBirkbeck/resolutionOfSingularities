@@ -17,16 +17,18 @@ noncomputable def choiceOrDefault {α β : Type u} {P : α → Prop} {Q : α →
 theorem choiceOrDefault_spec {α β : Type u} {P : α → Prop} {Q : α → β → Prop} (h : ∀ a, P a → ∃ b, Q a b) (d : β)
     {a : α} (ha : P a) : Q a (choiceOrDefault h d a) := by
   unfold choiceOrDefault
-  rw [dif_pos ha]
+  rw [dite_eq_left ha]
   exact Classical.choose_spec (h a ha)
 
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem isLocalSubalgebra_of_isOpenSubspace {V W : PointSpace Λ K} (h : IsOpenSubspace V W) {R : Subalgebra Λ K} (hR : R ∈ V) : IsLocalSubalgebra R := by
   obtain ⟨A, -, hRA, -⟩ := h.2 R hR
   exact (NormalAffineChart.mem_spec_iff.1 hRA).1
 
+omit [FaithfulSMul Λ K] in
 theorem exists_dominates_of_mem_normalizedBlowup {W : PointSpace Λ K} {J : IdealSheaf Λ K} {S : Subalgebra Λ K} (h : S ∈ normalizedBlowup W J) :
     ∃ R ∈ W, Dominates S R := by
   obtain ⟨R, hR, _, _, _, _, _, _, hd⟩ := h

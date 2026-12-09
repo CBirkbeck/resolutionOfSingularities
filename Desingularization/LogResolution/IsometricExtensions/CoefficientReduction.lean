@@ -22,7 +22,7 @@ noncomputable def reduction (x : MvPowerSeries (Fin m) P) : MvPowerSeries (Fin m
 lemma coeff_toIntegralSeries (x : MvPowerSeries (Fin m) P) (I) (h : ‖coeff I x‖ ≤ 1) :
     coeff I (toIntegralSeries x) = ⟨coeff I x, mem_normValuationSubring.2 h⟩ := by
   show (if h : ‖coeff I x‖ ≤ 1 then _ else _) = _
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 lemma coeff_integralInclusion (s : MvPowerSeries (Fin m) (normValuationSubring P)) (I) : coeff I (integralInclusion s) = ((coeff I s : normValuationSubring P) : P) := by
   simp [integralInclusion, coeff_map]
@@ -138,8 +138,10 @@ lemma reduction_aeval {ι : Type*} {z : ι → MvPowerSeries (Fin m) P} (hz : �
   · ext a I; simp only [RingHom.comp_apply, coeff_map, coeff_C, MvPowerSeries.algebraMap_apply,
       Algebra.algebraMap_self, RingHom.id_apply]; split_ifs <;> rfl
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_of_coeffNormLeOne {x : MvPowerSeries (Fin m) P} (hx : CoeffNormLeOne x) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs x := ⟨1, hx⟩
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_iff_supNorm_le_one {x : MvPowerSeries (Fin m) P} (hx : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs x) : CoeffNormLeOne x ↔ Desingularization.NonarchimedeanAnalysis.supNorm x ≤ 1 :=
   ⟨fun h => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one h, fun h I => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hx I).trans h⟩
 

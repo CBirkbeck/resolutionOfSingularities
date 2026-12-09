@@ -39,7 +39,7 @@ theorem exists_span_eq_singleton_of_span_image_eq_singleton (ι : K →ₐ[Λ] K
     rw [e2]; rfl
   obtain ⟨m, hm, hu⟩ : ∃ m ∈ c.support, c m * b m ∉ IsLocalRing.maximalIdeal R' := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have := Ideal.sum_mem (IsLocalRing.maximalIdeal R') hno
     rw [h2] at this
     exact (IsLocalRing.maximalIdeal.isMaximal R').ne_top ((Ideal.eq_top_iff_one _).2 this)
@@ -76,7 +76,7 @@ theorem isPrincipalIffAlongPolynomialLocalization : IsPrincipalIffAlongPolynomia
   intro Λ K K' _ _ _ _ _ ι R R' N z Q I _ _ _ hQ hR' hcom _
   have hRR : ∀ x ∈ R, ι x ∈ R' := fun x hx => by rw [← hcom] at hx; exact hx
   have hcom' : ∀ x : K, ι x ∈ R' → x ∈ R := fun x hx => by rw [← hcom]; exact hx
-  haveI : IsLocalRing R' := by subst hR'; exact isLocalRing_localizationAt hQ
+  have : IsLocalRing R' := by subst hR'; exact isLocalRing_localizationAt hQ
   constructor
   · rintro ⟨g, hg⟩
     refine ⟨ι g, ?_⟩

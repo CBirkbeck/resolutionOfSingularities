@@ -10,7 +10,7 @@ variable {p : ℕ} [Fact p.Prime]
 theorem mem_jacobson_bot_of_apply_mem_maximalIdeal {M D : Type*} [CommRing M] [CommRing D] [IsLocalRing D] (ρ : M →+* D) (lf : D →+* M)
     (hfr : ∀ x : M, x ^ p = lf (ρ x)) {x : M} (hx : ρ x ∈ maximalIdeal D) :
     x ∈ Ideal.jacobson (⊥ : Ideal M) := by
-  rw [Ideal.mem_jacobson_bot]
+  rw [Ideal.jacobson_bot, Ring.mem_jacobson_iff]
   intro y
   have h1 : IsUnit (ρ (x * y + 1)) := by
     rw [map_add, map_mul, map_one]
@@ -50,7 +50,7 @@ theorem surjective_of_finite_of_span_mod_maximalIdeal {M D : Type*} [CommRing M]
     rw [e]
     exact Submodule.add_mem_sup (Submodule.smul_mem _ _ (Submodule.subset_span rfl)) (hsm _ (hm hx))
   have hjac : J ≤ Ideal.jacobson ⊥ := fun x hx => mem_jacobson_bot_of_apply_mem_maximalIdeal ρ lf hfr (hJ x hx)
-  have htop := Submodule.le_of_le_smul_of_le_jacobson_bot hfg hjac hle
+  have htop := Submodule.le_of_le_smul_of_le_jacobson hfg ((hjac).trans_eq Ideal.jacobson_bot) hle
   intro d
   obtain ⟨x, hx⟩ := Submodule.mem_span_singleton.mp (htop Submodule.mem_top)
   refine ⟨x, ?_⟩
@@ -104,7 +104,7 @@ theorem injective_of_flat_of_surjective {A M D : Type*} [CommRing A] [CommRing M
       exact Finset.sum_congr rfl fun i _ => by rw [smul_eq_mul, ← hga i]
     rw [hxk, Ideal.smul_eq_mul]
     exact Ideal.sum_mem _ fun i _ => Ideal.mul_mem_mul (Ideal.mem_map_of_mem rg (ha i)) (hkK i)
-  have hK0 := Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (P.map rg) K hK hle hjac
+  have hK0 := Submodule.eq_bot_of_le_smul_of_le_jacobson (P.map rg) K hK hle ((hjac).trans_eq Ideal.jacobson_bot)
   exact (RingHom.injective_iff_ker_eq_bot ρ).mpr hK0
 
 theorem mem_map_of_apply_mem_maximalIdeal {A M D ι : Type*} [Fintype ι] [CommRing A] [CommRing M] [CommRing D] [IsLocalRing D]

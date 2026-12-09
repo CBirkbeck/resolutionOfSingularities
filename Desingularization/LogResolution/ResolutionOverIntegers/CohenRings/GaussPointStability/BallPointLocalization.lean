@@ -53,10 +53,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [hR₁eq]; exact NormalizedBlowupLocalization.mem_localizationAt_of_isIntegral hq hA₁.2.2
   have hIsub : J R₁ ⊆ R₁ := TubeSupremum.apply_subset_of_isCoherentIdeal X'.F.var hJ.1 hR₁X
   have hjR₁ : j ∈ R₁ := hIsub hjJ
-  haveI : IsFractionRing R₁ K' := IsFractionRing.of_field _ _ (fun z => by
+  have : IsFractionRing R₁ K' := IsFractionRing.of_field _ _ (fun z => by
     obtain ⟨a, ha, b, hb, -, rfl⟩ := hA₁.2.1 z
     exact ⟨⟨a, hA₁R₁ ha⟩, ⟨b, hA₁R₁ hb⟩, rfl⟩)
-  haveI : IsIntegrallyClosed R₁ := (isIntegrallyClosed_iff K').2 (fun {x} hx => ⟨⟨x, hN x hx⟩, rfl⟩)
+  have : IsIntegrallyClosed R₁ := (isIntegrallyClosed_iff K').2 (fun {x} hx => ⟨⟨x, hN x hx⟩, rfl⟩)
   obtain ⟨sF, hsF⟩ := hSfin.exists_finset_coe
   set m := sF.card
   let e0 : Fin m → R₁ := fun i => ⟨(sF.equivFin.symm i : K'),
@@ -169,7 +169,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     if hx : x ∈ A then Function.surjInv Ideal.Quotient.mk_surjective (κ ⟨eiso.symm x, hint x hx⟩) else 0 :=
     ⟨_, rfl⟩
   have hGx : ∀ x (hx : x ∈ A), Ideal.Quotient.mk _ (G x) = κ ⟨eiso.symm x, hint x hx⟩ := fun x hx => by
-    rw [hGdef]; simp only [dif_pos hx]; exact Function.surjInv_eq _ _
+    rw [hGdef]; simp only [dite_eq_left hx]; exact Function.surjInv_eq _ _
   have hG : ∀ x ∈ A, ∀ (m' : ℕ) (r : R₁), x * j ^ m' = r →
       Ideal.Quotient.mk _ (G x) * ι ⟨j, hjR₁⟩ ^ m' = ι r := by
     intro x hx m' r hr

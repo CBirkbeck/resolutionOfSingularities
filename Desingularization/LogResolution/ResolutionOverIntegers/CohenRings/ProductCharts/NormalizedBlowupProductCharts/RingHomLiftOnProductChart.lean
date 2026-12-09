@@ -39,7 +39,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   subst hA'
   have := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PowerSeriesReductionMap.isDomain_of_perfectCompleteValuation Vp
   have hvη : ∀ x (hx : x ∈ τ.R), τ.seminorm x = (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fractionNorm Vp (τ.η ⟨x, hx⟩) : ℝ) := fun x hx => by
-    unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm; rw [dif_pos hx]
+    unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm; rw [dite_eq_left hx]
   have hOb : ∀ x : Rb, ∃ c : O, τ.η ⟨x, hRb x.2⟩ = algebraMap O (FractionRing O) c := fun x => by
     have h1 := hle x x.2
     rw [hvη x (hRb x.2)] at h1

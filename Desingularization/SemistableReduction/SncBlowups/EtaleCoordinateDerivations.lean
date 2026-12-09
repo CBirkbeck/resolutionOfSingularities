@@ -40,7 +40,7 @@ theorem exists_derivations_isEtaleCoordinates (hGC : Desingularization.Semistabl
   have hDt : ∀ l m, D l (coordinates C m) = if l = m then 1 else 0 := by
     intro l m
     show coeff (Finsupp.single (freeChartIndex C l) 1) (τ (coordinates C m)) = _
-    rw [taylor_tOf_eq C hC τ hT m, map_add, coeff_C, coeff_X, if_neg (Finsupp.single_ne_zero.2 one_ne_zero)]
+    rw [taylor_tOf_eq C hC τ hT m, map_add, coeff_C, coeff_X, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero)]
     simp only [zero_add, Finsupp.single_left_inj (one_ne_zero' ℕ), (idx_injective C).eq_iff]
   refine ⟨D, tOf_mem C hC, ?_, hDt, ?_⟩
   · intro m g hg
@@ -102,7 +102,7 @@ theorem exists_derivations_isEtaleCoordinates (hGC : Desingularization.Semistabl
       refine Algebra.adjoin_le ?_
       rintro g ((⟨a, -, rfl⟩ | ⟨j, rfl⟩) | ⟨l, rfl⟩)
       · show δ' _ = 0
-        haveI : IsEmpty (Fin (forgetBoundary C hC).r) := by rw [free_r]; infer_instance
+        have : IsEmpty (Fin (forgetBoundary C hC).r) := by rw [free_r]; infer_instance
         have hm : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.laurentMonomial (forgetBoundary C hC).e a = 1 := by simp [Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.laurentMonomial]
         rw [hm]; simpa using hdk 1
       · show δ' _ = 0

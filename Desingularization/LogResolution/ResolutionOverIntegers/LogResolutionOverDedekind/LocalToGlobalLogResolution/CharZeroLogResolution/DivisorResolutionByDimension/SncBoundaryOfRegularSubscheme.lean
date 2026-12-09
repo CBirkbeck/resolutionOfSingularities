@@ -121,7 +121,7 @@ theorem false_of_isSncIdealFamily_of_le_of_ne {O : Type u} [CommRing O] [IsLocal
     simp [g, hij.symm, hc]
   have h3 := h1.2 (fun n => if ((({i, j} : Finset ι).equivFin.symm n : ({i, j} : Finset ι)) : ι) = i then 1 else -c)
     (by rw [hsum]; exact zero_mem _) (({i, j} : Finset ι).equivFin ⟨i, hiT⟩)
-  simp only [Equiv.symm_apply_apply, if_true] at h3
+  simp only [Equiv.symm_apply_apply, ite_true] at h3
   exact (mem_maximalIdeal _).1 h3 isUnit_one
 
 theorem isSimpleNormalCrossingsBoundaryAt_nil_iff {X : Scheme.{u}} {ι : Type} (M : ι → X.IdealSheafData) (x : X) :

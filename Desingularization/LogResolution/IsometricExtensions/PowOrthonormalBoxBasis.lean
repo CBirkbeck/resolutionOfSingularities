@@ -12,13 +12,16 @@ def monomial (u : σ → E) (e : σ → ℕ) : E := ∏ m, u m ^ e m
 
 def boxBasis (u : σ → E) (q : ℕ) (I : σ → Fin q) : E := monomial u fun m => (I m : ℕ)
 
+omit [IsUltrametricDist E] [DecidableEq σ] in
 lemma monomial_add (u : σ → E) (e f : σ → ℕ) : monomial u (e + f) = monomial u e * monomial u f := by
   simp [monomial, pow_add, Finset.prod_mul_distrib]
 
+omit [IsUltrametricDist E] [DecidableEq σ] in
 lemma monomial_nsmul (u : σ → E) (q : ℕ) (e : σ → ℕ) : monomial u (q • e) = monomial u e ^ q := by
   simp only [monomial, Pi.smul_apply, smul_eq_mul, ← Finset.prod_pow, ← pow_mul]
   exact Finset.prod_congr rfl fun m _ => by rw [mul_comm]
 
+omit [IsUltrametricDist E] in
 lemma isPowOrthonormalBasis_of_equiv {q : ℕ} {T T' : Type} [Fintype T] [Fintype T'] {β : T → E} {γ : T' → E}
     {F : Set E} (h : IsPowOrthonormalBasis q β F) (e : T ≃ T') (he : ∀ t, γ (e t) = β t) : IsPowOrthonormalBasis q γ F := by
   have hs : ∀ a : T' → E, ∑ t', γ t' * a t' ^ q = ∑ t, β t * a (e t) ^ q := by
@@ -53,6 +56,7 @@ def digitSplitEquiv (q r : ℕ) (hq : 0 < q) : (σ → Fin q) × (σ → Fin r) 
 
 variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma isPowOrthonormalBasis_boxBasis {u : σ → E} (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) : IsPowOrthonormalBasis (p ^ 1) (boxBasis u p) (⊤ : Subfield E) := by
   have hle : ∀ m, ‖u m‖ ≤ 1 := (hu.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2
   refine ⟨fun I => ?_, fun _ => trivial, fun x => ?_, fun a J => ?_, fun _ _ _ _ _ => trivial⟩
@@ -63,6 +67,7 @@ lemma isPowOrthonormalBasis_boxBasis {u : σ → E} (hu : Desingularization.Nona
     exact ⟨a, by simpa [boxBasis, monomial] using ha⟩
   · simpa [boxBasis, monomial] using (hu.2 a J).1
 
+omit [IsUltrametricDist E] in
 lemma isPowOrthonormalBasis_boxBasis_pow_succ {u : σ → E} (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) :
     ∀ N : ℕ, IsPowOrthonormalBasis (p ^ (N + 1)) (boxBasis u (p ^ (N + 1))) (⊤ : Subfield E)
   | 0 => isPowOrthonormalBasis_of_equiv (isPowOrthonormalBasis_boxBasis hu) (Equiv.arrowCongr (Equiv.refl σ) (finCongr (pow_one p).symm))
@@ -76,6 +81,7 @@ lemma isPowOrthonormalBasis_boxBasis_pow_succ {u : σ → E} (hu : Desingulariza
     simp only [boxBasis, ← monomial_nsmul, ← monomial_add]
     congr 1
 
+omit [IsUltrametricDist E] in
 lemma eq_of_sum_mul_pow_eq {q : ℕ} {T : Type} [Fintype T] {β : T → E} {F : Set E} (h : IsPowOrthonormalBasis q β F)
     (N : ℕ) (hqN : q = p ^ N) (a b : T → E)
     (hab : ∑ t, β t * a t ^ q = ∑ t, β t * b t ^ q) : a = b := by

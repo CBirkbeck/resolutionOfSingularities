@@ -30,9 +30,11 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
 
 noncomputable def stalkToField (x : S) : S.presheaf.stalk x →+* K := M.φ.comp (stalkToFunctionField x).hom
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_injective (x : S) : Function.Injective (stalkToField M x) :=
   M.bij.1.comp (stalkToFunctionField_injective x)
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_range_stalkToField (x : S) (c : k) : algebraMap k K c ∈ (stalkToField M x).range := by
   rw [← M.kcomp c]
   refine ⟨(S.presheaf.germ ⊤ x (show x ∈ (⊤ : S.Opens) from trivial)).hom
@@ -43,6 +45,7 @@ theorem algebraMap_mem_range_stalkToField (x : S) (c : k) : algebraMap k K c ∈
 noncomputable def stalkImage (x : S) : Subalgebra k K :=
   { (stalkToField M x).range with algebraMap_mem' := algebraMap_mem_range_stalkToField M x }
 
+omit [FaithfulSMul k K] in
 theorem point_eq_stalkImage (x : S) : M.point x = stalkImage M x := by
   rw [FunctionFieldModel.point]
   have : (Set.range fun a : S.presheaf.stalk x => M.φ ((stalkToFunctionField x).hom a)) = (stalkImage M x : Set K) := by

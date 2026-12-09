@@ -12,8 +12,9 @@ variable {P : Type u} [NormedField P] {σ τ : Type} [Finite σ] (e : σ → τ)
 noncomputable def rename (f : MvPowerSeries σ P) : MvPowerSeries τ P := subst (fun s => (X (e s) : MvPowerSeries τ P)) f
 
 lemma hasSubst_X_comp : HasSubst (fun s => (X (e s) : MvPowerSeries τ P)) :=
-  hasSubst_of_constantCoeff_zero (fun s => constantCoeff_X _)
+  hasSubst_of_constantCoeff_zero (fun _ => constantCoeff_X _)
 
+omit [Finite σ] in
 lemma prod_X_comp_pow_eq_monomial (d : σ →₀ ℕ) :
     (d.prod fun s k => (X (e s) : MvPowerSeries τ P) ^ k) = monomial (Finsupp.mapDomain e d) 1 := by
   classical
@@ -26,6 +27,7 @@ lemma prod_X_comp_pow_eq_monomial (d : σ →₀ ℕ) :
 variable {e}
 
 open Classical in
+omit [Finite σ] in
 lemma coeff_smul_coeff_prod_X_pow_eq_ite (f : MvPowerSeries σ P) (J : τ →₀ ℕ) (d : σ →₀ ℕ) :
     coeff d f • coeff J (d.prod fun s k => (X (e s) : MvPowerSeries τ P) ^ k) =
       if Finsupp.mapDomain e d = J then coeff d f else 0 := by
@@ -39,8 +41,8 @@ lemma coeff_rename_mapDomain (he : Function.Injective e) (f : MvPowerSeries σ P
   rw [coeff_subst (hasSubst_X_comp e)]
   simp_rw [coeff_smul_coeff_prod_X_pow_eq_ite]
   rw [finsum_eq_single _ d]
-  · rw [if_pos rfl]
-  · intro d' hd; rw [if_neg]; intro h; exact hd (Finsupp.mapDomain_injective he h)
+  · rw [ite_eq_left rfl]
+  · intro d' hd; rw [ite_eq_right]; intro h; exact hd (Finsupp.mapDomain_injective he h)
 
 lemma coeff_rename_eq_zero_of_forall_ne (f : MvPowerSeries σ P) (J : τ →₀ ℕ) (hJ : ∀ d, Finsupp.mapDomain e d ≠ J) :
     coeff J (rename e f) = 0 := by
@@ -49,7 +51,7 @@ lemma coeff_rename_eq_zero_of_forall_ne (f : MvPowerSeries σ P) (J : τ →₀ 
   rw [coeff_subst (hasSubst_X_comp e)]
   simp_rw [coeff_smul_coeff_prod_X_pow_eq_ite]
   rw [finsum_eq_zero_of_forall_eq_zero]
-  intro d; rw [if_neg (hJ d)]
+  intro d; rw [ite_eq_right (hJ d)]
 
 lemma norm_coeff_rename_le (he : Function.Injective e) {f : MvPowerSeries σ P} (J : τ →₀ ℕ) {C : ℝ}
     (hC : 0 ≤ C) (hf : ∀ d, ‖coeff d f‖ ≤ C) : ‖coeff J (rename e f)‖ ≤ C := by
@@ -88,6 +90,7 @@ end
 section
 variable {n : ℕ} {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 lemma evalTsum_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n F) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin n → F) f = constantCoeff f := by
   classical
   unfold Desingularization.NonarchimedeanAnalysis.evalTsum

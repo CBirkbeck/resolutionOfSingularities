@@ -23,7 +23,7 @@ namespace BallRepresentatives.RestrictedVariables
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.BallRepresentatives.RestrictedVariables.constantCoeff_restrictVarsAlgHom {k K : Type u} [Field k] [Field K] [Algebra k K] {σ : Type} (S : Set σ)
     (F : MvPowerSeries σ K) : constantCoeff (restrictVarsAlgHom (k := k) S F) = constantCoeff F := by
   rw [← coeff_zero_eq_constantCoeff_apply, ← coeff_zero_eq_constantCoeff_apply, coeff_restrictVarsAlgHom,
-    if_pos (supportedIn_zero S)]
+    ite_eq_left (supportedIn_zero S)]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.BallRepresentatives.RestrictedVariables.eq_sum_of_leftInverse_of_sum_mul_eq {K : Type u} [Field K] {n m : ℕ} (g gi : Matrix (Fin n) (Fin n) K)
     (hinv : ∀ b b', ∑ c, gi b c * g c b' = if b = b' then 1 else 0) (Φ : Fin n → MvPowerSeries (Fin m) K)

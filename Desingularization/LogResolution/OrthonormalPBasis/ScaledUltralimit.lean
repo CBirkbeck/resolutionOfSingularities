@@ -19,16 +19,20 @@ variable {H : ℕ → Type u} [∀ n, NormedField (H n)] [∀ n, IsUltrametricDi
 
 def evalRingHom (Rg : Subring (∀ n, H n)) (n : ℕ) : Rg →+* H n := (Pi.evalRingHom H n).comp Rg.subtype
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma evalRingHom_apply (n : ℕ) (x : Rg) : evalRingHom Rg n x = (x : ∀ n, H n) n := rfl
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma ext_evalRingHom {x y : Rg} (h : ∀ n, evalRingHom Rg n x = evalRingHom Rg n y) : x = y :=
   Subtype.ext (funext h)
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma norm_apply_eq_of_eventually_rpow_eq (hlim : ∀ x : Rg, Tendsto (fun n => ‖(x : ∀ n, H n) n‖ ^ (1 / t n)) U
       (𝓝 ‖π x‖)) (x : Rg) (c : ℝ) (h : ∀ᶠ n in U, ‖(x : ∀ n, H n) n‖ ^ (1 / t n) = c) :
     ‖π x‖ = c :=
   tendsto_nhds_unique (hlim x) (tendsto_const_nhds.congr' (h.mono fun _ hn => hn.symm))
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma norm_apply_le_of_rpow_le (hlim : ∀ x : Rg, Tendsto (fun n => ‖(x : ∀ n, H n) n‖ ^ (1 / t n)) U
       (𝓝 ‖π x‖)) (x : Rg) (c : ℝ) (h : ∀ n, ‖(x : ∀ n, H n) n‖ ^ (1 / t n) ≤ c) :
     ‖π x‖ ≤ c :=
@@ -41,6 +45,7 @@ lemma tendsto_one_div_atTop (htpos : ∀ n, 0 < t n) (ht0 : Tendsto t U (𝓝 0)
   simp only [one_div]
   exact tendsto_inv_nhdsGT_zero.comp this
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma apply_eq_zero_of_norm_le_lt_one (hlim : ∀ x : Rg, Tendsto (fun n => ‖(x : ∀ n, H n) n‖ ^ (1 / t n)) U
       (𝓝 ‖π x‖)) (htpos : ∀ n, 0 < t n) (ht0 : Tendsto t U (𝓝 0)) (x : Rg) (c : ℝ)
     (hc0 : 0 ≤ c) (hc1 : c < 1) (h : ∀ n, ‖(x : ∀ n, H n) n‖ ≤ c) : π x = 0 := by
@@ -71,6 +76,7 @@ structure ScaledUltralimitData (H : ℕ → Type u) [∀ n, NormedField (H n)] (
 def ofBound (hc : ScaledUltralimitData H t U K Rg π) (f : ∀ n, H n) (C : ℝ) (h : ∀ n, ‖f n‖ ≤ Real.exp (C * t n)) :
     Rg := ⟨f, (hc.mem f).2 ⟨C, h⟩⟩
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma evalRingHom_ofBound (hc : ScaledUltralimitData H t U K Rg π) (f : ∀ n, H n) (C : ℝ)
     (h : ∀ n, ‖f n‖ ≤ Real.exp (C * t n)) (n : ℕ) : evalRingHom Rg n (ofBound hc f C h) = f n := rfl
 
@@ -83,19 +89,23 @@ noncomputable def valuationSubringHom (hc : ScaledUltralimitData H t U K Rg π) 
       show ‖T n (a : E)‖ ≤ _
       rw [hT, zero_mul, Real.exp_zero]; exact mem_normValuationSubring_iff.1 a.2⟩
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma evalRingHom_valuationSubringHom (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (n : ℕ) (a : normValuationSubring E) : evalRingHom Rg n (valuationSubringHom hc T hT a) = T n a := rfl
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma comp_valuationSubringHom_eq_zero_of_norm_lt_one (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (a : normValuationSubring E) (ha : ‖(a : E)‖ < 1) : π (valuationSubringHom hc T hT a) = 0 :=
   apply_eq_zero_of_norm_le_lt_one hc.lim hc.tpos hc.t0 _ ‖(a : E)‖ (norm_nonneg _) ha fun n => by
     rw [← evalRingHom_apply, evalRingHom_valuationSubringHom, hT]
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma norm_comp_valuationSubringHom_of_norm_eq_one (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (a : normValuationSubring E) (ha : ‖(a : E)‖ = 1) : ‖π (valuationSubringHom hc T hT a)‖ = 1 :=
   norm_apply_eq_of_eventually_rpow_eq hc.lim _ 1 (Eventually.of_forall fun n => by
     rw [← evalRingHom_apply, evalRingHom_valuationSubringHom, hT, ha, Real.one_rpow])
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma isLocalHom_comp_valuationSubringHom (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n)
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) : IsLocalHom (π.comp (valuationSubringHom hc T hT)) := by
   refine ⟨fun a ha => (isUnit_normValuationSubring_iff a).2 ?_⟩
@@ -108,12 +118,15 @@ noncomputable def residueFieldHom (hc : ScaledUltralimitData H t U K Rg π) (T :
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) : Desingularization.NonarchimedeanAnalysis.NormResidueField E →+* K :=
   @IsLocalRing.ResidueField.lift _ _ _ _ _ (π.comp (valuationSubringHom hc T hT)) (isLocalHom_comp_valuationSubringHom hc T hT)
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma residueFieldHom_residue (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (a : normValuationSubring E) : residueFieldHom hc T hT (IsLocalRing.residue (normValuationSubring E) a) = π (valuationSubringHom hc T hT a) := rfl
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma residueFieldHom_comp_residue (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖) :
     (residueFieldHom hc T hT).comp (IsLocalRing.residue (normValuationSubring E)) = π.comp (valuationSubringHom hc T hT) := rfl
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma norm_residueFieldHom_of_ne_zero (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (x : Desingularization.NonarchimedeanAnalysis.NormResidueField E) (hx : x ≠ 0) : ‖residueFieldHom hc T hT x‖ = 1 := by
   obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective x

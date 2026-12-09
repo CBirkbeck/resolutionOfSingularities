@@ -33,7 +33,7 @@ theorem restrictionShrinksBalls_of_frobeniusLiftBase [FaithfulSMul k K] (hBR : D
     exact (algebraMap K D.K₂).injective.comp (FaithfulSMul.algebraMap_injective k K))
   have hr1' : r.toNNReal ≤ 1 := Real.toNNReal_le_one.mpr hr1
   obtain ⟨c', jP', jQ', τP', τQ', hLP', hLQ', hsc', hd'⟩ := id hin
-  rw [if_pos rfl] at hd'
+  rw [ite_eq_left rfl] at hd'
   have hUD : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.InUnitBall (boundaryIdeal D) (normalizedBlowup (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.radiusTorsor (T.X' (i+2)).F Uc r₀ D.Tt) m) P Q :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.inUnitBall_of_chartDistance_lt_one hBR (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.monomialEqProdChartCoordMulUnit k p κ red sb tt φb
       (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceBallPoints.logCoordIsUnitOrPrime k)) hac c' hLP' hLQ' hsc' (lt_of_lt_of_le hd' hr1')
@@ -49,7 +49,7 @@ theorem restrictionShrinksBalls_of_frobeniusLiftBase [FaithfulSMul k K] (hBR : D
     fun R₁ h₁ R₂ h₂ O' hO d₁ d₂ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.modelsSeparated k D.K₂ _ D.X2.F W hW R₁ (hYW.1 h₁) R₂ (hYW.1 h₂) O' hO d₁ d₂
   obtain ⟨jQ, τQ, hLQ'', hSC, hd⟩ := hExistsLiftNearBall D.K₂ D.K₂ p O V hac hcy (boundaryIdeal D) _ hsep
     (AlgHom.id k D.K₂) c'' P Q jP τP r.toNNReal true hLP'' hr1' (by simp) hin
-  rw [if_pos rfl] at hd
+  rw [ite_eq_left rfl] at hd
   have hd1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance V c''.C jP jQ < 1 := lt_of_lt_of_le hd hr1'
   obtain ⟨hSCc, hdc⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.logLiftContractsDistance V c.n c''.n c.S c''.S hac c.C c''.C L jP jQ τP τQ
     hLP''.2.1 hLQ''.2.1 hSC hd1
@@ -57,7 +57,7 @@ theorem restrictionShrinksBalls_of_frobeniusLiftBase [FaithfulSMul k K] (hBR : D
   obtain ⟨τ2, h2⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.BallShrinking.exists_isChartLift_comp_logLift (restrictionHom D) c c'' L hA hσ hLQ''
   refine ⟨c, jP.comp L.Φ, jQ.comp L.Φ, τ1, τ2, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.BallShrinking.isChartLift_of_untiltRestrictsTo (restrictionHom D) c h1 hrP,
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.BallShrinking.isChartLift_of_untiltRestrictsTo (restrictionHom D) c h2 hrQ, hSCc, ?_⟩
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   exact lt_of_le_of_lt hdc hd
 
 end

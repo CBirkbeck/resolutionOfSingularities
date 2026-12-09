@@ -61,17 +61,17 @@ theorem sumMonomialsSatisfying_degree_eq_le {K₀ : IntermediateField k Ω} {j :
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun d hd => ?_
     by_cases hP : P d
-    · rw [if_pos hP]
+    · rw [ite_eq_left hP]
       simp only [hP, true_and]
-      rw [Finset.sum_ite_eq, if_pos (Finset.mem_range.2 (Nat.lt_succ_of_le (hDle d hd)))]
-    · rw [if_neg hP]; simp [hP]
+      rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_range.2 (Nat.lt_succ_of_le (hDle d hd)))]
+    · rw [ite_eq_right hP]; simp [hP]
   by_cases heD : e ≤ D
   · have h1 := hgi G hCoeffMem e
-    rw [hGc, if_pos (Finset.mem_range.2 (Nat.lt_succ_of_le heD)), hGe] at h1
+    rw [hGc, ite_eq_left (Finset.mem_range.2 (Nat.lt_succ_of_le heD)), hGe] at h1
     rw [← hpart, map_mul, map_pow, mul_comm]; exact h1
   · have : (sumMonomialsSatisfying K₀ T p fun d => P d ∧ d i = e) = 0 := by
       refine Finset.sum_eq_zero fun d hd => ?_
-      rw [if_neg]; rintro ⟨-, hde⟩; exact heD (hde ▸ hDle d hd)
+      rw [ite_eq_right]; rintro ⟨-, hde⟩; exact heD (hde ▸ hDle d hd)
     rw [this, map_zero]; exact bot_le
 
 theorem isGaussTuple_of_coeff_mul_pow_le_eval {K₀ : IntermediateField k Ω} {j : ℕ} (T : Fin j → Ω)
@@ -100,12 +100,12 @@ theorem isGaussTuple_of_coeff_mul_pow_le_eval {K₀ : IntermediateField k Ω} {j
     rw [sumMonomialsSatisfying]
     by_cases hd : d ∈ p.support
     · refine (Finset.sum_eq_single_of_mem d hd ?_).trans ?_
-      · intro b _ hb; exact if_neg hb
-      · exact if_pos rfl
+      · intro b _ hb; exact ite_eq_right hb
+      · exact ite_eq_left rfl
     · refine (Finset.sum_eq_zero ?_).trans ?_
       · intro b hb
         have hbd : b ≠ d := fun hbd => hd (hbd ▸ hb)
-        exact if_neg hbd
+        exact ite_eq_right hbd
       · rw [MvPolynomial.notMem_support_iff.1 hd]; simp
   rw [hu, ht, hd, map_mul, map_prod] at h
   simp only [map_pow] at h

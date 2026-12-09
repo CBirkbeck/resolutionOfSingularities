@@ -10,6 +10,7 @@ universe u
 namespace LocalConclusionMonomial
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) : IsOpenIn W W := by
   refine ⟨le_rfl, fun R hR => ?_⟩
   obtain ⟨⟨s, -, -, hs, hWs⟩, -⟩ := hW
@@ -21,6 +22,7 @@ theorem isOpenIn_self {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace 
   rw [hWs]
   exact Set.mem_biUnion hA hR'
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_integralClosureIdeal_and_normalizedBlowup_eq (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFC : BallAppending.FamilyHypotheses k) (A : LocalizedFrame k) {I : IdealSheaf k A.K} (hI : A.IsStable I) :
     A.IsStable (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal I) ∧ IsStrictlyStable A.c A.space (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal I) ∧ normalizedBlowup A.space (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal I) = normalizedBlowup A.space I := by
   have hInv : IsStable A.c A.space I := ⟨hI.1.1, hI.1.2.1, hI.2⟩
@@ -30,10 +32,12 @@ theorem isStable_integralClosureIdeal_and_normalizedBlowup_eq (hL : BallAppendin
   refine ⟨⟨hQ, fun m hm => ((hFC.stability.sinv A.c A.F.var A.F.inv).1 hS).1.2.2 m hm⟩, hS, ?_⟩
   exact hL.nbl2.icl A.F.var hQ.1 hI.1.1 (fun R _ => hL.icl.span.2.2.2)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRefinement_congr {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j} {s s₁ s₂ : IdealSheaf k K}
     (he : normalizedBlowup F.X s₁ = normalizedBlowup F.X s₂) (h : IsLogRefinement F s s₂) : IsLogRefinement F s s₁ :=
   fun w hw R S hR hS => h w hw R S hR ⟨he ▸ hS.1, hS.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAtCenter_congr {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j} {s₁ s₂ J : IdealSheaf k K}
     {w : GlobalPresentations.SeminormPoint k K} (he : normalizedBlowup F.X s₁ = normalizedBlowup F.X s₂) (h : IsPrincipalAtCenter F s₂ J w) : IsPrincipalAtCenter F s₁ J w := by
   obtain ⟨R, hR, hp⟩ := h
@@ -42,6 +46,7 @@ end LocalConclusionMonomial
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem localConclusionMonomial_of_gaussExtensionProperties (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFL : BallAppending.FamilyProperties k) (hFC : BallAppending.FamilyHypotheses k) (hC : BallAppending.OrderCalculus k) (hG : GaussExtensionProperties k)
     (hGC : GaussPointsOfCubes k) (hCubeUniqueUpToRelabelling : CubeUniqueUpToRelabelling k) (hCB : NormConstantOnBallIff k) (hRF : RhoCriteria k) (hDE : BallFamilies.ExistsIdealOfDerivativeNorm k) : LocalConclusionMonomial k := by
   intro A₀ Ac ι _ ic μ η Ξ J₀ Q hin ⟨r₀, hr₀, ζ₀, h₀, hSA₀⟩

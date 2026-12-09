@@ -24,8 +24,8 @@ theorem finite_solutions_pow_add_eval₂ {q : ℕ} (hq : 0 < q) (Lo : Fin e → 
   set P : Fin e → MvPolynomial (Fin e) F := fun l => MvPolynomial.map π (Lo l) with hPdef
   set I : Ideal (MvPolynomial (Fin e) F) := Ideal.span (Set.range fun i => X i ^ q + P i) with hI
   obtain ⟨h1, h2⟩ := Desingularization.HenselianFunctions.quotientByMonicPowersFreeFinite F e q P hq (fun i => Or.inr (totalDegree_map_lt_of_isDegreeBounded hq (hLo i) π))
-  haveI := h1
-  haveI := h2
+  have := h1
+  have := h2
   set S := {z' : Fin e → F | ∀ l, z' l ^ q + eval₂ π z' (Lo l) = 0}
   have hker : ∀ z' ∈ S, ∀ x ∈ I, (aeval z' : MvPolynomial (Fin e) F →ₐ[F] F) x = 0 := by
     intro z' hz x hx
@@ -47,7 +47,7 @@ theorem finite_solutions_pow_add_eval₂ {q : ℕ} (hq : 0 < q) (Lo : Fin e → 
     funext i
     have hh := congrArg (fun g => g (Ideal.Quotient.mk I (X i))) h
     simpa [f, Ideal.Quotient.liftₐ_apply] using hh
-  haveI : Finite S := Finite.of_injective f hf
+  have : Finite S := Finite.of_injective f hf
   exact Set.toFinite S
 
 end

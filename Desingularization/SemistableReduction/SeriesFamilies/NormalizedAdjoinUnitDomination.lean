@@ -32,6 +32,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 lemma inv_div_mem_of_isGeneratedOn (hB : SubalgebraSpectrumProperties k) {A : LocalizedFrame k} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} {C₁ : Subalgebra k A.K}
     (hC₁U : Desingularization.LogRegularModels.spec C₁ ⊆ wallQuotientOpen A N M a b) {f₀ g₀ : A.K} (hg0 : g₀ ≠ 0)
     (hGa : IsGeneratedOn C₁ (Desingularization.LogRegularModels.pullback A.space a) {f₀}) (hGb : IsGeneratedOn C₁ (Desingularization.LogRegularModels.pullback A.space b) {g₀}) : (g₀ / f₀)⁻¹ ∈ C₁ := by
@@ -43,6 +44,7 @@ lemma inv_div_mem_of_isGeneratedOn (hB : SubalgebraSpectrumProperties k) {A : Lo
   rw [hGb.2 R hR] at h2
   exact div_mem_of_mem_spanIn_singleton hg0 h2
 
+omit [Desingularization.PerfectBaseField k] in
 lemma forall_mem_spec_normalizedAdjoinUnit_dominates (hB : SubalgebraSpectrumProperties k) (hNF : NormalizationFinite k) (hNI : NormalizationInvariant k) (hGrad : GradingProperties k) (hGL : MuInvariantChartDescends k)
     (hI : CoherentIdealProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hc : IsOneVariableCube A B i μ N) (hM : 0 < M) (G : Desingularization.LogRegularModels.TorusGrading k B.K 1)

@@ -53,7 +53,7 @@ lemma le_one_of_mem_adjoinVars (hres : IsRestriction i η' η) (hv : ∀ a, IsUn
   | mul x y _ _ hx hy =>
     refine ⟨η'.R.mul_mem hx.1 hy.1, ?_⟩
     rw [η'.mul x hx.1 y hy.1]
-    exact mul_le_one₀ hx.2 (η'.nonneg y) hy.2
+    exact (mul_le_of_le_one_left (η'.nonneg y) hx.2).trans hy.2
 
 variable (hres : IsRestriction i η' η) (hv : ∀ a, IsUnitIn η'.R (v a) ∧ η'.v (v a) < 1)
 include hres hv
@@ -89,7 +89,7 @@ lemma centerIdeal_isPrime : (centerIdeal C hres hv).IsPrime := by
     push_cast at h
     rw [η'.mul a (le_one_of_mem_adjoinVars C hres hv a a.2).1 b (le_one_of_mem_adjoinVars C hres hv b b.2).1] at h
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have ha1 : η'.v a = 1 := le_antisymm (le_one_of_mem_adjoinVars C hres hv a a.2).2 hc.1
     have hb1 : η'.v b = 1 := le_antisymm (le_one_of_mem_adjoinVars C hres hv b b.2).2 hc.2
     rw [ha1, hb1] at h; norm_num at h
@@ -98,7 +98,7 @@ def localRingAtCenter : Subalgebra k K' := localizationAt (adjoinVars C i v) (ce
 
 lemma localRingAtCenter_mem_spec : localRingAtCenter C hres hv ∈ spec (adjoinVars C i v) := ⟨centerIdeal C hres hv, centerIdeal_isPrime C hres hv, rfl⟩
 
-lemma adjoinVars_le_localRingAtCenter : adjoinVars C i v ≤ localRingAtCenter C hres hv := fun x hx => Algebra.subset_adjoin (Or.inl hx)
+lemma adjoinVars_le_localRingAtCenter : adjoinVars C i v ≤ localRingAtCenter C hres hv := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 lemma le_one_of_mem_localRingAtCenter : ∀ f ∈ localRingAtCenter C hres hv, f ∈ η'.R ∧ η'.v f ≤ 1 := by
   intro f hf
@@ -118,7 +118,7 @@ lemma le_one_of_mem_localRingAtCenter : ∀ f ∈ localRingAtCenter C hres hv, f
   | mul x y _ _ hx hy =>
     refine ⟨η'.R.mul_mem hx.1 hy.1, ?_⟩
     rw [η'.mul x hx.1 y hy.1]
-    exact mul_le_one₀ hx.2 (η'.nonneg y) hy.2
+    exact (mul_le_of_le_one_left (η'.nonneg y) hx.2).trans hy.2
 
 lemma isUnitIn_localRingAtCenter_of_apply_eq_one {b : K'} (hb : b ∈ adjoinVars C i v) (h1 : η'.v b = 1) : IsUnitIn (localRingAtCenter C hres hv) b := by
   have hb0 : b ≠ 0 := by rintro rfl; rw [apply_zero] at h1; norm_num at h1

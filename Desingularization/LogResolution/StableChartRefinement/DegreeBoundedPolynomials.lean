@@ -70,7 +70,7 @@ theorem good_C_mul_X_pow {q : ℕ} (c : MvPolynomial (Fin M) R) (j : Fin e) (m :
   rw [C_mul_X_pow_eq_monomial, mem_support_iff, coeff_monomial] at hd
   split_ifs at hd with h
   · subst h
-    rw [C_mul_X_pow_eq_monomial, coeff_monomial, if_pos rfl, Finsupp.degree_single]
+    rw [C_mul_X_pow_eq_monomial, coeff_monomial, ite_eq_left rfl, Finsupp.degree_single]
     exact ⟨hm, hc⟩
   · exact absurd rfl hd
 
@@ -105,7 +105,7 @@ theorem good_lowerTerms (hp : 2 ≤ p) (TH : ShiftLetterData k Ω p K a FF Θ Θ
           apply Subtype.ext
           apply Subtype.ext
           change (TH.ψ t l (Sum.inr j)).coeff TH.D = 0
-          rw [(TH.ψ_lead t).1 l j, if_neg (Ne.symm hjl)]
+          rw [(TH.ψ_lead t).1 l j, ite_eq_right (Ne.symm hjl)]
         rw [h0, map_zero, map_zero, zero_mul]
         exact good_zero _
 

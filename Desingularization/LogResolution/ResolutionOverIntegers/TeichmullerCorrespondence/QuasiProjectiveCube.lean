@@ -33,6 +33,7 @@ def withTrivialGrading (hV : VarietyProperties k) {j : ℕ} (F : EquivariantBoun
     obtain ⟨S, -, hSA, -, hgen⟩ := F.idl A hA hAX
     exact ⟨A, hA, trivialGrading_isHomogeneous A, hRA, hAX, S, hSA, fun f _ => Submodule.mem_top, hgen⟩
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_prod {j : ℕ} (G : TorusGrading k K j) {n : ℕ} (s : Fin n → K) (hs : ∀ i, IsHomogeneous G (s i)) :
     IsHomogeneous G (∏ i, s i) := by
   refine Finset.prod_induction _ (IsHomogeneous G) ?_ ⟨0, G.one⟩ (fun i _ => hs i)

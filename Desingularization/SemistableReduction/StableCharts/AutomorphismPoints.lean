@@ -26,6 +26,7 @@ theorem autPoint_symm_autPoint (Z : LaterGaussExtension Y) (j : Ω ≃ₐ[k] Ω)
 theorem autPoint_autPoint_symm (Z : LaterGaussExtension Y) (j : Ω ≃ₐ[k] Ω) (P : TowerExtensions.Point Z) : autPoint Z j (autPoint Z j.symm P) = P := by
   ext <;> simp [autPoint]
 
+omit [IsUltrametricDist Ω] in
 theorem isCenteredPoint_comp {B : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖)
     (π : B →ₐ[k] Ω) (h : IsCentredPoint B x π) : IsCentredPoint B x ((j : Ω →ₐ[k] Ω).comp π) := by
   have hj' : ∀ z, ‖(j : Ω →ₐ[k] Ω) z‖ = ‖z‖ := hj
@@ -33,6 +34,7 @@ theorem isCenteredPoint_comp {B : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} 
   · simp only [AlgHom.comp_apply, hj']; exact h.1 f
   · simp only [AlgHom.comp_apply, hj']; exact h.2 i f hf
 
+omit [IsUltrametricDist Ω] in
 theorem inUnitBallOf_comp {B : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖)
     (π π' : B →ₐ[k] Ω) (h : InUnitBallOf x π π') :
     InUnitBallOf x ((j : Ω →ₐ[k] Ω).comp π) ((j : Ω →ₐ[k] Ω).comp π') := by

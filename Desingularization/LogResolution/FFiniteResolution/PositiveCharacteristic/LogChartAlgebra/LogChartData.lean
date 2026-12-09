@@ -86,7 +86,7 @@ theorem ord_one_eq_zero_of_mem (hL : LocalToricProperties k) (hGS : IsGoodOver X
 theorem eq_zero_of_isUnitIn_of_components_subset (hL : LocalToricProperties k) (hCC : ComponentsEqChartFacets k) (hGS : IsGoodOver X π₀ V) {A : Subalgebra k K}
     {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} {y : Fin c → K} {W : Fin d → K}
     {a₀ : Fin r → ℤ} (hch : IsLogChart (pullback X π₀) A e Q y W a₀) (hAV : spec A ⊆ V) {R R₂ : Subalgebra k K}
-    (hRA : R ∈ spec A) (hR₂A : R₂ ∈ spec A) (hpt : ∀ a ∈ Q, IsUnitIn R (laurentMonomial e a) → a = 0)
+    (hRA : R ∈ spec A) (_ : R₂ ∈ spec A) (hpt : ∀ a ∈ Q, IsUnitIn R (laurentMonomial e a) → a = 0)
     (hc : components V (pullback X π₀) R ⊆ components V (pullback X π₀) R₂) :
     ∀ a ∈ Q, IsUnitIn R₂ (laurentMonomial e a) → a = 0 := by
   obtain ⟨h1, -, -, h4⟩ := hCC K X π₀ V A r c d e Q y W a₀ hGS hch hAV R hRA

@@ -14,7 +14,7 @@ noncomputable abbrev ringOfIntegers (P : Type u) [NormedField P] [IsUltrametricD
 
 lemma mem_ringOfIntegers {x : P} : x ∈ ringOfIntegers P ↔ ‖x‖ ≤ 1 := by
   rw [Valuation.mem_valuationSubring_iff, NormedField.valuation_apply, ← NNReal.coe_le_coe,
-    coe_nnnorm, NNReal.coe_one]
+    coe_nnNorm, NNReal.coe_one]
 
 lemma isUnit_ringOfIntegers_iff (x : ringOfIntegers P) : IsUnit x ↔ ‖(x : P)‖ = 1 := by
   constructor
@@ -81,9 +81,9 @@ lemma exists_norm_eval_eq_one {σ : Type} [Infinite (IsLocalRing.ResidueField (r
   let Qb : MvPolynomial σ κ := MvPolynomial.map (IsLocalRing.residue (ringOfIntegers P)) Q'
   have hcoeff : ∀ I, Q'.coeff I = c I := fun I => by
     simp only [Q', MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-    rw [Finset.sum_eq_single I (fun b _ hb => if_neg hb) (fun h => by
-      rw [if_pos rfl]; exact Subtype.ext (MvPolynomial.notMem_support_iff.1 h))]
-    rw [if_pos rfl]
+    rw [Finset.sum_eq_single I (fun b _ hb => ite_eq_right hb) (fun h => by
+      rw [ite_eq_left rfl]; exact Subtype.ext (MvPolynomial.notMem_support_iff.1 h))]
+    rw [ite_eq_left rfl]
   have hQb : Qb ≠ 0 := by
     intro h0
     have := congrArg (MvPolynomial.coeff I₀) h0

@@ -50,7 +50,7 @@ private theorem pow_X_dvd_of_pow_X_dvd_mul.{v, w} {σ : Type v} {K : Type w} [Fi
         (MvPolynomial.X t : MvPolynomial σ K) ^ b * r) :
     (MvPolynomial.X i : MvPolynomial σ K) ^ a ∣ r := by
   have hprime : Prime (MvPolynomial.X i : MvPolynomial σ K) := by
-    apply MvPolynomial.X_prime
+    apply MvPolynomial.prime_X
   have hnd : ¬ ((MvPolynomial.X i : MvPolynomial σ K) ∣
       (MvPolynomial.X t : MvPolynomial σ K) ^ b) :=
     fun hd => hit (MvPolynomial.X_dvd_X.mp (hprime.dvd_of_dvd_pow hd)).symm

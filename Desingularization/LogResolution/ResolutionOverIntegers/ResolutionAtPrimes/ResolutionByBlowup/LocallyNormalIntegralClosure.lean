@@ -85,7 +85,7 @@ theorem isIntegrallyClosed_localization_of_isLocallyNormal {X : Scheme.{u}} (hX 
   let y : PrimeSpectrum Γ(X, V) := ⟨m, hm.isPrime⟩
   have hy : hV.fromSpec y ∈ V := by
     rw [← SetLike.mem_coe, ← hV.range_fromSpec]; exact ⟨y, rfl⟩
-  letI := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨hV.fromSpec y, hy⟩
+  let := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨hV.fromSpec y, hy⟩
   have hloc : IsLocalization y.asIdeal.primeCompl (X.presheaf.stalk (hV.fromSpec y)) :=
     hV.isLocalization_stalk' y hy
   let e : Localization.AtPrime m ≃+* X.presheaf.stalk (hV.fromSpec y) :=

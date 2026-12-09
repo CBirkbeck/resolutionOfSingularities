@@ -15,6 +15,7 @@ open Desingularization.LogResolution.LocalMonomialization Desingularization.LogR
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
   {w : Valuation Ω ℝ≥0} {p : ℕ} [Fact p.Prime] [CharP k p]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem purelyInsepDistBound_of_henselization (hHBasic : HenselizationBasicProperties k Ω w) (hHIso : HenselizationHasIsometricConjugates k Ω w) :
     LocalMonomialization.PurelyInsepDistBound k Ω w p := by
   classical
@@ -101,7 +102,7 @@ theorem purelyInsepDistBound_of_henselization (hHBasic : HenselizationBasicPrope
   rcases eq_zero_or_pos (LocalMonomialization.valDist w z E) with h0 | hpos
   · have hzτ : z = τ := sub_eq_zero.mp ((Valuation.zero_iff w).mp (h0 ▸ heq).symm)
     have hirr : Irreducible (X ^ p - C (⟨z ^ p, hzp⟩ : E)) := by
-      refine X_pow_sub_C_irreducible_of_prime hp fun b hb => hz ?_
+      refine irreducible_X_pow_sub_C_of_prime hp fun b hb => hz ?_
       have h5 : (b : Ω) ^ p = z ^ p := by simpa using congrArg Subtype.val hb
       have h6 : ((b : Ω) - z) ^ p = 0 := by rw [sub_pow_char, h5, sub_self]
       have h7 : (b : Ω) = z := sub_eq_zero.mp ((pow_eq_zero_iff hp.ne_zero).mp h6)
@@ -120,14 +121,15 @@ theorem purelyInsepDistBound_of_henselization (hHBasic : HenselizationBasicPrope
 
 end Desingularization.LogResolution.Henselization
 
-namespace Desingularization.LogResolution.AlgClosedValuedFields.AlgClosedValuedFields
+namespace Desingularization.LogResolution.AlgClosedValuedFields
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
-theorem isTrueOverAlgClosedValuedFields_purelyInsepDistBound : IsTrueOverAlgClosedValuedFields k fun Ω _ _ w => LocalMonomialization.PurelyInsepDistBound k Ω w p := fun Ω _ _ _ w =>
+omit [Desingularization.PerfectBaseField k] in
+theorem isTrueOverAlgClosedValuedFields_purelyInsepDistBound : IsTrueOverAlgClosedValuedFields k fun Ω _ _ w => LocalMonomialization.PurelyInsepDistBound k Ω w p := fun _ _ _ _ w =>
   Henselization.purelyInsepDistBound_of_henselization (Henselization.HenselizationField.henselizationBasicProperties w) fun F E hE =>
     Henselization.IsometricConjugates.hasIsometricConjugates_of_henselization_eq w E p (((Henselization.HenselizationField.henselizationBasicProperties w) F).2.2.2 E hE).2.1
 
 theorem existsOrthoPBasisOfThick : ExistsOrthoPBasisOfThick k p := existsOrthoPBasisOfThick_of_purelyInsepDistBound existsAlgClosedIsometricEmbedding (isTrueOverAlgClosedValuedFields_purelyInsepDistBound p)
 theorem taylorMapBound : TaylorMapBound k p := taylorMapBound_of_perfectBaseField
 
-end Desingularization.LogResolution.AlgClosedValuedFields.AlgClosedValuedFields
+end Desingularization.LogResolution.AlgClosedValuedFields

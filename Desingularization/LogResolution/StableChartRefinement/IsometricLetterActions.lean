@@ -13,10 +13,12 @@ variable {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {n : ℕ} {FF
 
 def IsIsometric (P : adjoinTuple K a →ₐ[k] Ω) : Prop := ∀ x, ‖P x‖ = ‖(x : Ω)‖
 
+omit [IsUltrametricDist Ω] in
 theorem isIsometric_val : IsIsometric ((adjoinTuple K a).val) := fun _ => rfl
 
+omit [IsUltrametricDist Ω] in
 theorem IsIsometric.norm_comp_baseInclusion_apply {P : adjoinTuple K a →ₐ[k] Ω} (hP : IsIsometric P) : ∀ x : K, ‖(P.comp (baseInclusion K a)) x‖ = ‖(x : Ω)‖ :=
-  fun x => hP _
+  fun _ => hP _
 
 theorem IsIsometric.preservesValuation_comp_baseInclusion {P : adjoinTuple K a →ₐ[k] Ω} (hP : IsIsometric P) : PreservesValuation (normValuation Ω) (P.comp (baseInclusion K a)) :=
   preservesValuation_of_norm_apply_eq hP.norm_comp_baseInclusion_apply
@@ -58,7 +60,7 @@ theorem isIsometric_extraLetter_act (hG : IsGaussTuple (normValuation Ω) K.val 
 
 theorem norm_toAlgEquiv_ite_symm_apply (Φ : AutomorphismFamily κg K a) (b : Bool) (z : Ω) : ‖(if b then Φ.g else Φ.g.symm) z‖ = ‖z‖ := by
   cases b
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     have := Φ.iso (Φ.g.symm z)
     rw [AlgEquiv.apply_symm_apply] at this
     exact this.symm
@@ -66,7 +68,7 @@ theorem norm_toAlgEquiv_ite_symm_apply (Φ : AutomorphismFamily κg K a) (b : Bo
 
 theorem toAlgEquiv_ite_symm_apply_tuple (Φ : AutomorphismFamily κg K a) (b : Bool) (i : Fin N) : (if b then Φ.g else Φ.g.symm) (a i) = a i := by
   cases b
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     rw [AlgEquiv.symm_apply_eq]; exact (Φ.apply_param_eq i).symm
   · simpa using Φ.apply_param_eq i
 

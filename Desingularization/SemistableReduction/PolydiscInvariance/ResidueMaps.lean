@@ -46,6 +46,7 @@ noncomputable def residueAlgHom : R →ₐ[k] ResidueField R := IsScalarTower.to
 theorem residueAlgHom_apply (x : R) : residueAlgHom R x = residue R x := by
   simp [residueAlgHom, ResidueField.algebraMap_eq]
 
+omit [IsLocalRing ↥R] in
 theorem aeval_coe {σ : Type*} (g : σ → R) (p : MvPolynomial σ k) :
     aeval (fun i => (g i : K)) p = ((aeval g p : R) : K) :=
   (comp_aeval_apply (f := g) R.val p).symm
@@ -54,6 +55,7 @@ theorem residue_aeval {σ : Type*} (g : σ → R) (p : MvPolynomial σ k) :
     residue R (aeval g p) = aeval (fun i => residue R (g i)) p := by
   rw [← residueAlgHom_apply, comp_aeval_apply]; simp only [residueAlgHom_apply]
 
+omit [IsLocalRing ↥R] in
 theorem optionElim_coe {d : ℕ} (f : R) (w : Fin d → R) :
     (fun o : Option (Fin d) => Option.elim o (f : K) (fun i => (w i : K))) =
       fun o => ((Option.elim o f w : R) : K) := by

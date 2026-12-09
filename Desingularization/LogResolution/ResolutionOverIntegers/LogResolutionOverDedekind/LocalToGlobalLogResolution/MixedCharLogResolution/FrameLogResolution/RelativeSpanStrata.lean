@@ -7,17 +7,21 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_le {R ξ : Subalgebra k K} (h : R ≤ ξ) {a : K} (ha : IsUnitIn R a) : IsUnitIn ξ a :=
   ⟨h ha.1, ha.2.1, h ha.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_mem {R : Subalgebra k K} {S : Set K} {x : K} (hx : x ∈ S) : x ∈ spanIn R S :=
   Submodule.subset_span hx
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_spanIn {R : Subalgebra k K} {S : Set K} {x z : K} (hx : x ∈ R) (hz : z ∈ spanIn R S) :
     x * z ∈ spanIn R S := by
   have h3 := Submodule.smul_mem (Submodule.span R S) (⟨x, hx⟩ : R) hz
   rwa [Subalgebra.smul_def] at h3
 
+omit [FaithfulSMul k K] in
 theorem mem_ideal_span_of_coe_mem_spanIn {A : Subalgebra k K} {S : Set A} {z : A}
     (h : (z : K) ∈ spanIn A ((↑) '' S)) : z ∈ Ideal.span S := by
   have e1 : Submodule.span A ((↑) '' S : Set K) = (Submodule.span A S).map (Algebra.linearMap A K) := by
@@ -32,7 +36,7 @@ theorem setOf_isStratum_mem_spec_finite (hB : ChartAxioms k) (hVr : VarietyPrope
     {η | η ∈ spec A ∧ IsStratum bd η}.Finite := by
   classical
   obtain ⟨S, _, hSA, ⟨f, hfS, hf0⟩, hgen⟩ := hπ A hA hAV
-  haveI : IsNoetherianRing A := (hB.chart hA).1
+  have : IsNoetherianRing A := (hB.chart hA).1
   set Ξ : Set (Subalgebra k K) := {ξ | ξ ∈ spec A ∧ IsDiscreteValuationRing ξ ∧ ¬ IsUnitIn ξ f} with hΞdef
   have hΞ : Ξ.Finite := hK.fin (hB.chart hA).1 (hSA hfS) hf0
   let I : Set (Subalgebra k K) → Ideal A := fun T => Ideal.span {a : A | ∃ ξ ∈ T, (a : K) ∈ nonUnitsIn ξ}

@@ -12,10 +12,10 @@ theorem spanIn_union_of_subset {R : Subalgebra k K} {X Y : Set K} (hXY : X ⊆ Y
     Desingularization.LogRegularModels.spanIn R (X ∪ Y) = Y := by
   rw [Set.union_eq_self_of_subset_left hXY, hY]
 
-theorem setOf_exists_mul_eq_mul (R : Subalgebra k K) (X Y : Set K) :
+theorem setOf_exists_mul_eq_mul (_ : Subalgebra k K) (X Y : Set K) :
     {x | ∃ p ∈ X, ∃ q ∈ Y, x = p * q} = X * Y := by
   ext x
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨p, hp, q, hq, rfl⟩
     exact ⟨p, hp, q, hq, rfl⟩
@@ -60,6 +60,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pull_isPrincipal_of_mem_wallQuotientOpen (hI : CoherentIdealProperties k) (hB : SubalgebraSpectrumProperties k) (hN : NormalizedBlowupChartDescription k) {A : LocalizedFrame k} {N M : ℕ} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hsI : Desingularization.LogRegularModels.IsCoherentIdeal A.space (wallQuotientIdeal A N M a b)) {R : Subalgebra k A.K} (hR : R ∈ wallQuotientOpen A N M a b) :
     (∃ f, f ≠ 0 ∧ Desingularization.LogRegularModels.pullback A.space a R = Desingularization.LogRegularModels.spanIn R {f}) ∧ (∃ g, g ≠ 0 ∧ Desingularization.LogRegularModels.pullback A.space b R = Desingularization.LogRegularModels.spanIn R {g}) := by

@@ -53,14 +53,16 @@ end
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 variable (R : Subalgebra k K) [IsLocalRing R]
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnit_coeff_of_reduction_ne_zero {b : MvPolynomial (Fin j) R} (hb : reduction R b ≠ 0) : ∃ α, IsUnit (b.coeff α) := by
   by_contra h
-  push_neg at h
+  push Not at h
   apply hb
   ext α
   rw [reduction, coeff_map, MvPolynomial.coeff_zero_apply]
   exact (residue_eq_zero_iff _).2 (h α)
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_gaussPoint {x : K} (hx : x ∈ R) : algebraMap K (RationalFunctionField K j) x ∈ gaussPoint (j := j) R := by
   rw [algebraMap_eq_evalPolynomial_div hx]; exact div_mem_gaussPoint R (reduction_one_ne_zero R)
 
@@ -78,6 +80,7 @@ noncomputable def gaussExtendIdeal (I : Ideal R) : Submodule (gaussPoint (j := j
     show evalPolynomial R c / evalPolynomial R d * (evalPolynomial R a / evalPolynomial R b) = _
     rw [map_mul, map_mul, div_mul_div_comm]
 
+omit [FaithfulSMul k K] in
 theorem mem_ideal_of_algebraMap_mem_spanIn_gaussPoint (I : Ideal R) (x : R)
     (h : algebraMap K (RationalFunctionField K j) (x : K) ∈
       spanIn (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' ((↑) '' (I : Set R)))) : x ∈ I := by

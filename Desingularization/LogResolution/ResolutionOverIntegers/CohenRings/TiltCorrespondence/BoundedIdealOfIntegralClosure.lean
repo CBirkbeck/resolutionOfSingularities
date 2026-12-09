@@ -10,6 +10,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [Algebra Λ Kh] [Algebra K Kh]
   [IsScalarTower Λ K Kh] [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] {mm : ℕ} {tt : Fin mm → Λ}
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem descendedNorm_eq_idealNorm {V : PerfectCompleteValuation p O} {jj jj' : ℕ} {F : EquivariantBoundaryVariety Λ K jj} {Fh : EquivariantBoundaryVariety Λ Kh jj'} {O' : PointSpace Λ K}
     {J : IdealSheaf Λ Kh} (hLF : HasLocalMaxForm V tt F Fh O' J) {w : LocalSeminorm Λ K} (hw : w ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube F O') {P : UntiltPoint V Λ K tt}
     {Ph : UntiltPoint V Λ Kh tt} {wh : LocalSeminorm Λ Kh} (hq : IsImageUntiltPoint P Ph) (hPw : P.LiesOver w) (hPhw : Ph.LiesOver wh)
@@ -22,6 +23,7 @@ theorem descendedNorm_eq_idealNorm {V : PerfectCompleteValuation p O} {jj jj' : 
   rw [(hv w hwA).2] at hmem ⊢
   rw [csSup_singleton]; exact hmem.symm
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem exists_lift_mem_boundaryTube {V : PerfectCompleteValuation p O} {jj jj' : ℕ} {F : EquivariantBoundaryVariety Λ K jj} {Fh : EquivariantBoundaryVariety Λ Kh jj'} {O' : PointSpace Λ K}
     {J : IdealSheaf Λ Kh} (hLF : HasLocalMaxForm V tt F Fh O' J) {w : LocalSeminorm Λ K} (hw : w ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube F O') :
     ∃ (P : UntiltPoint V Λ K tt) (Ph : UntiltPoint V Λ Kh tt) (wh : LocalSeminorm Λ Kh), IsImageUntiltPoint P Ph ∧ P.LiesOver w ∧ Ph.LiesOver wh ∧
@@ -33,7 +35,7 @@ theorem exists_lift_mem_boundaryTube {V : PerfectCompleteValuation p O} {jj jj' 
   obtain ⟨P, Ph, wh, hq, hPw, hPhw, hwh, -⟩ := hc
   exact ⟨P, Ph, wh, hq, hPw, hPhw, hwh⟩
 
-theorem mem_boundedIdeal_of_mem_idealIntegralClosure (hB : ChartAxioms Λ) (hVar : VarietyProperties Λ) (hId : IdealSheafProperties Λ) (hI : IntegralClosureProperties Λ) (hPt : ValuativePointProperties Λ) {V : PerfectCompleteValuation p O}
+theorem mem_boundedIdeal_of_mem_idealIntegralClosure (hB : ChartAxioms Λ) (_ : VarietyProperties Λ) (hId : IdealSheafProperties Λ) (hI : IntegralClosureProperties Λ) (hPt : ValuativePointProperties Λ) {V : PerfectCompleteValuation p O}
     {jj jj' : ℕ} (F : EquivariantBoundaryVariety Λ K jj) (Fh : EquivariantBoundaryVariety Λ Kh jj') (O' : PointSpace Λ K) (J : IdealSheaf Λ Kh) (hO : IsOpenSubspace O' F.X)
     (hLF : HasLocalMaxForm V tt F Fh O' J) (hJ : IsCoherentIdeal (preimageSpace Fh.X O') J)
     (hpreOO : IsOpenSubspace (preimageSpace Fh.X O') (preimageSpace Fh.X O')) {A : Subalgebra Λ K} (hAO : spec A ⊆ O') {x : K}

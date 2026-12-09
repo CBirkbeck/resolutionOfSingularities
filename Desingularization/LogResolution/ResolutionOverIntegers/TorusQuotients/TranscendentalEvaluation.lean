@@ -17,10 +17,12 @@ noncomputable def evalAtResidue (P : UntiltPoint V k K') [IsDomain (UntiltRing V
 noncomputable def evalAtTranscendental (P : UntiltPoint V k K') [IsDomain (UntiltRing V P.ξ)] (T : K'') : P.R[X] →+* K'' :=
   eval₂RingHom ((algebraMap K' K'').comp (P.R.val : P.R →+* K')) T
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem evalAtTranscendental_eq_aeval (P : UntiltPoint V k K') [IsDomain (UntiltRing V P.ξ)] (T : K'') (g : P.R[X]) :
     evalAtTranscendental P T g = aeval T (g.map (P.R.val : P.R →+* K')) := by
   simp [evalAtTranscendental, aeval_def, eval₂_map]
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem evalAtTranscendental_injective (P : UntiltPoint V k K') [IsDomain (UntiltRing V P.ξ)] (T : K'') (hT : Transcendental K' T) :
     Function.Injective (evalAtTranscendental P T) := by
   intro a b h
@@ -40,6 +42,7 @@ theorem mem_evaluationNonvanishingSubmonoid {P : UntiltPoint V k K'} [IsDomain (
 
 abbrev localizationAtEvaluation (P : UntiltPoint V k K') [IsDomain (UntiltRing V P.ξ)] (t : UntiltField V P.ξ) := Localization (evaluationNonvanishingSubmonoid P t)
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem evalAtTranscendental_ne_zero (P : UntiltPoint V k K') [IsDomain (UntiltRing V P.ξ)] (T : K'') (hT : Transcendental K' T) (t : UntiltField V P.ξ)
     (g : evaluationNonvanishingSubmonoid P t) : evalAtTranscendental P T g ≠ 0 := by
   intro h
@@ -53,6 +56,7 @@ noncomputable def localizationEvalAtTranscendental (P : UntiltPoint V k K') [IsD
 noncomputable def localizationEvalAtResidue (P : UntiltPoint V k K') [IsDomain (UntiltRing V P.ξ)] (t : UntiltField V P.ξ) : localizationAtEvaluation P t →+* UntiltField V P.ξ :=
   IsLocalization.lift (M := evaluationNonvanishingSubmonoid P t) (g := evalAtResidue P t) (fun g => isUnit_iff_ne_zero.mpr (mem_evaluationNonvanishingSubmonoid.mp g.2))
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem localizationEvalAtTranscendental_injective (P : UntiltPoint V k K') [IsDomain (UntiltRing V P.ξ)] (T : K'') (hT : Transcendental K' T) (t : UntiltField V P.ξ) :
     Function.Injective (localizationEvalAtTranscendental P T hT t) := by
   rw [localizationEvalAtTranscendental, IsLocalization.lift_injective_iff]
@@ -71,6 +75,7 @@ variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} [Algebra k (WittVector p O)]
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem evalAtTranscendental_C (P : UntiltPoint V k K') [IsDomain (UntiltRing V P.ξ)] (T : K'') (f : P.R) :
     evalAtTranscendental P T (C f) = algebraMap K' K'' (f : K') := by
   simp [evalAtTranscendental]
@@ -127,6 +132,7 @@ theorem evalAtResidue_eq_mul_localizationEval (P : UntiltPoint V k K') [IsDomain
     evalAtResidue P t a = evalAtResidue P t s * localizationEvalAtResidue P t (IsLocalization.mk' (localizationAtEvaluation P t) a s) :=
   (IsLocalization.lift_mk'_spec _ a _ s).mp rfl
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem evalAtTranscendental_eq_mul_localizationEval (P : UntiltPoint V k K') [IsDomain (UntiltRing V P.ξ)] (T : K'') (hT : Transcendental K' T) (t : UntiltField V P.ξ)
     (a : P.R[X]) (s : evaluationNonvanishingSubmonoid P t) :
     evalAtTranscendental P T a = evalAtTranscendental P T s * localizationEvalAtTranscendental P T hT t (IsLocalization.mk' (localizationAtEvaluation P t) a s) :=

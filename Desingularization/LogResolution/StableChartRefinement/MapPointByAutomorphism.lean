@@ -29,6 +29,7 @@ theorem mapPointByAut_symm_mapPointByAut (Z : GaussExtension Y) (j : Ω ≃ₐ[k
 theorem mapPointByAut_mapPointByAut_symm (Z : GaussExtension Y) (j : Ω ≃ₐ[k] Ω) (P : ChartDynamics.Point Z) : mapPointByAut Z j (mapPointByAut Z j.symm P) = P := by
   ext <;> simp [mapPointByAut]
 
+omit [IsUltrametricDist Ω] in
 theorem isCentredPoint_comp {B : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖)
     (π : B →ₐ[k] Ω) (h : IsCentredPoint B x π) : IsCentredPoint B x ((j : Ω →ₐ[k] Ω).comp π) := by
   have hj' : ∀ z, ‖(j : Ω →ₐ[k] Ω) z‖ = ‖z‖ := hj
@@ -36,6 +37,7 @@ theorem isCentredPoint_comp {B : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} (
   · simp only [AlgHom.comp_apply, hj']; exact h.1 f
   · simp only [AlgHom.comp_apply, hj']; exact h.2 i f hf
 
+omit [IsUltrametricDist Ω] in
 theorem isInUnitBallOf_comp {B : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖)
     (π π' : B →ₐ[k] Ω) (h : IsInUnitBallOf x π π') :
     IsInUnitBallOf x ((j : Ω →ₐ[k] Ω).comp π) ((j : Ω →ₐ[k] Ω).comp π') := by

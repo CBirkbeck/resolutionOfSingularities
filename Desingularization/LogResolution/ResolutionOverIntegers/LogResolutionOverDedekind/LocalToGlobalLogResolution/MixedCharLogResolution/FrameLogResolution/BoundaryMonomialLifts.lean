@@ -12,13 +12,13 @@ theorem boundaryMonomial_lifts : BoundaryMonomialLifts.{u} p := by
   intro K _ _ _ h _ R hRW hRO _hoff _hZ hsnc hprin mb hmb
   obtain ⟨C, hS⟩ := hsnc.1
   obtain ⟨hOW, hvalO, hnO⟩ := mem_modelSpace_of_mem_divisors h h.hO
-  haveI := hnO
+  have := hnO
   have hps := MonomialBlowupCenter.pullback_boundaryIdeal_subset h.F R
   obtain ⟨i, hxiO, hiff, hcen⟩ := exists_boundaryEquation_center_of_le (isNormalVariety_modelSpace h) hRW C hS hOW hvalO hRO (spanIn_boundaryIdealWithDivisors_subset_nonUnitsIn hRO hvalO h.hO hps)
   obtain ⟨chart, hA0, hRA0, -⟩ := exists_isNormalAffineChart_of_mem (isNormalVariety_modelSpace h) hRW
   have hpt : IsChartPoint R := ⟨chart, hA0, hRA0⟩
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hpt
+  have := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
+  have := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hpt
   have hxm := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.boundaryEquation_mem C hS
   have hf := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS
   have hspan := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.span_maximalIdealGenerators C hS

@@ -12,11 +12,13 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 
 variable {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing kb] [Field Kb] [Algebra kb Kb]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_prod_coord_pow_eq_tiltUniformizer (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (φ : D.Rb →+* O) (τ : D.S →+* O)
     (hτ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ChartCompatibility.UnderlyingPoint.AgreesModP D φ τ) :
     τ (∏ i, D.C.coord i ^ D.C.α i) = φ D.πRb :=
   hτ D.πRb _ D.hπb.symm
 
+omit [CharP O p] [PerfectRing O p] in
 theorem boundaryMonomialAt_eq_tiltUniformizer (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (φ : D.Rb →+* O) (τ : D.S →+* O)
     (hτ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ChartCompatibility.UnderlyingPoint.AgreesModP D φ τ) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt D.C τ = φ D.πRb := by

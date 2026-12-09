@@ -120,15 +120,15 @@ theorem existsChartWithBallPoints_of_kunzRegularity (hFN : FiniteNormalization �
     have hl : (a₀ l).toNat ≠ 0 := by
       obtain ⟨n, hn⟩ := hint _ (h1 l)
       have := (hC _).1 hn l
-      simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same, nsmul_eq_mul] at this
+      simp only [Pi.sub_apply, Pi.single_eq_same, nsmul_eq_mul] at this
       intro h0
       have : a₀ l = 0 := le_antisymm (Int.toNat_eq_zero.1 h0) ((hC _).1 ha₀ l)
       simp_all
     obtain ⟨i, -, hi⟩ := ((hXp l).dvd_finsetProd_iff _).1 ((hXp l).dvd_of_dvd_pow
       (((dvd_pow_self _ hl).trans (Finset.dvd_prod_of_mem (fun l => X l ^ (a₀ l).toNat) (Finset.mem_univ l))).trans hN))
-    have hα : c.C.α i ≠ 0 := fun h => (hXp l).not_unit (isUnit_of_dvd_one (by simpa [h] using hi))
+    have hα : c.C.α i ≠ 0 := fun h => (hXp l).not_isUnit (isUnit_of_dvd_one (by simpa [h] using hi))
     have hd := (hXp l).dvd_of_dvd_pow hi
-    have hu : ¬ IsUnit (Y i) := fun h => (hXp l).not_unit (isUnit_of_dvd_unit hd h)
+    have hu : ¬ IsUnit (Y i) := fun h => (hXp l).not_isUnit (isUnit_of_dvd_unit hd h)
     exact ⟨i, ⟨hα, hu⟩, (hXp l).associated_of_dvd (hYp i hα hu) hd⟩
   choose ee hee hass using hex
   refine ⟨c, jj, τ, ee, hRA, hL, fun l l' h => ?_, fun l => (hsm _).2 (hee l), fun i hi => ?_, fun l => ?_,

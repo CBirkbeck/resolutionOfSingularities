@@ -30,12 +30,12 @@ theorem mem_coeffSubring {R : Subring κ} {x : Desingularization.AbsorbingWords.
     refine ⟨⟨fun γ => ⟨x.coeff γ, h γ⟩, x.isPWO_support_coeff.mono fun γ hγ e => hγ (Subtype.ext e)⟩, ?_⟩
     exact Desingularization.AbsorbingWords.RealHahnSeries.ext fun γ => rfl
 
-theorem hahnMap_subtype_injective (R : Subring κ) : Function.Injective (hahnMap R.subtype) := fun x y e =>
+theorem hahnMap_subtype_injective (R : Subring κ) : Function.Injective (hahnMap R.subtype) := fun _ _ e =>
   HahnSeries.ext (funext fun γ => Subtype.ext (congrArg (fun z : Desingularization.AbsorbingWords.RealHahnSeries κ => z.coeff γ) e))
 
 noncomputable def coeffSubringEquiv (R : Subring κ) : HahnSeries ℝ R ≃+* coeffSubring R :=
   RingEquiv.ofBijective (hahnMap R.subtype).rangeRestrict
-    ⟨fun x y e => hahnMap_subtype_injective R (congrArg Subtype.val e), (hahnMap R.subtype).rangeRestrict_surjective⟩
+    ⟨fun _ _ e => hahnMap_subtype_injective R (congrArg Subtype.val e), (hahnMap R.subtype).rangeRestrict_surjective⟩
 
 noncomputable def mapCoeffs (R : Subring κ) (φ : R →+* κ) : coeffSubring R →+* Desingularization.AbsorbingWords.RealHahnSeries κ :=
   (hahnMap φ).comp ((coeffSubringEquiv R).symm : coeffSubring R →+* HahnSeries ℝ R)
@@ -89,7 +89,7 @@ theorem mapCoeffs_C (R : Subring κ) (φ : R →+* κ) {c : κ} (hc : c ∈ R) :
     convert map_zero φ
     exact Desingularization.AbsorbingWords.RealHahnSeries.coeff_C_of_ne_zero h c
 
-theorem inv_mem_coeffSubring {R : Subring κ} {x : Desingularization.AbsorbingWords.RealHahnSeries κ} (hx : x ∈ coeffSubring R) (h0 : x ≠ 0) {d : κ} (hd : d ∈ R)
+theorem inv_mem_coeffSubring {R : Subring κ} {x : Desingularization.AbsorbingWords.RealHahnSeries κ} (hx : x ∈ coeffSubring R) (_ : x ≠ 0) {d : κ} (hd : d ∈ R)
     (hdx : d * x.coeff x.order = 1) : x⁻¹ ∈ coeffSubring R := by
   set s := Desingularization.AbsorbingWords.RealHahnSeries.single (-x.order) d
   have hs0 : s ≠ 0 := by

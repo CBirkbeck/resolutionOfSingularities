@@ -10,6 +10,7 @@ variable {L : IntermediateField k Ω} (Q : L →ₐ[k] Ω)
 
 noncomputable def equivFieldRange : L ≃ₐ[k] Q.fieldRange := AlgEquiv.ofInjectiveField Q
 
+omit [IsUltrametricDist Ω] in
 @[simp] theorem coe_equivFieldRange (f : L) : ((equivFieldRange Q f : Q.fieldRange) : Ω) = Q f := rfl
 
 noncomputable def transportedTaylor (τ : L →ₐ[k] PowerSeries L) : Q.fieldRange →ₐ[k] PowerSeries Q.fieldRange :=
@@ -21,14 +22,17 @@ noncomputable def transportedTaylor (τ : L →ₐ[k] PowerSeries L) : Q.fieldRa
       congr 1
       exact (equivFieldRange Q).commutes c }
 
+omit [IsUltrametricDist Ω] in
 theorem transportedTaylor_equivFieldRange (τ : L →ₐ[k] PowerSeries L) (f : L) :
     transportedTaylor Q τ (equivFieldRange Q f) = PowerSeries.map (equivFieldRange Q).toRingHom (τ f) := by
   simp [transportedTaylor]
 
+omit [IsUltrametricDist Ω] in
 theorem expansionCoeff_transportedTaylor (τ : L →ₐ[k] PowerSeries L) (e : ℕ) (f : L) :
     expansionCoeff (transportedTaylor Q τ) e (equivFieldRange Q f) = Q (PowerSeries.coeff e (τ f)) := by
   simp [expansionCoeff, transportedTaylor_equivFieldRange, PowerSeries.coeff_map]
 
+omit [IsUltrametricDist Ω] in
 theorem constantCoeff_transportedTaylor (τ : L →ₐ[k] PowerSeries L) (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (f' : Q.fieldRange) :
     PowerSeries.constantCoeff (transportedTaylor Q τ f') = f' := by
   obtain ⟨f, rfl⟩ : ∃ f, equivFieldRange Q f = f' := ⟨(equivFieldRange Q).symm f', by simp⟩

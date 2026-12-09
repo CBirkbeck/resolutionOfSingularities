@@ -32,7 +32,7 @@ theorem ringKrullDim_quotient_eq_of_flat {O A : Type u} [CommRing O] [IsLocalRin
     rw [← h1, ← h2, ← hm, Ideal.map_map, Ideal.map_map]
     congr 1
   have : IsLocalHom (algebraMap (O ⧸ I) (A ⧸ I.map (algebraMap O A))) :=
-    ((IsLocalRing.local_hom_TFAE _).out 1 3).2 h3.le
+    ((IsLocalRing.local_hom_tfae _).out 1 3).2 h3.le
   have h := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.ringKrullDim_eq_add_closedFiber_of_flat (O ⧸ I) (A ⧸ I.map (algebraMap O A))
   rw [h, h3]
   have hF := Ideal.Quotient.field (maximalIdeal (A ⧸ I.map (algebraMap O A)))
@@ -147,7 +147,7 @@ theorem residueFieldMap_finite_of_injectiveOnPrimesOver [IsLocalHom ρ] (hρ : �
     (hft : ((Ideal.Quotient.mk (Ideal.span {f π})).comp f).FiniteType) (hinj : InjectiveOnPrimesOver f π) :
     (ResidueField.map ρ).Finite := by
   classical
-  letI : Algebra (ResidueField O) (ResidueField O') := (ResidueField.map ρ).toAlgebra
+  let : Algebra (ResidueField O) (ResidueField O') := (ResidueField.map ρ).toAlgebra
   let β : B →+* ResidueField O' := (residue O').comp (algebraMap B O')
   let α : R →+* ResidueField O := (residue O).comp (algebraMap R O)
   have hβα : ∀ r, β (f r) = algebraMap (ResidueField O) (ResidueField O') (α r) := fun r => by
@@ -159,7 +159,7 @@ theorem residueFieldMap_finite_of_injectiveOnPrimesOver [IsLocalHom ρ] (hρ : �
     (residue_eq_zero_iff _).trans (IsLocalization.AtPrime.to_map_mem_maximal_iff O (z.comap f) r)
   let β' : B ⧸ Ideal.span {f π} →+* ResidueField O' :=
     Ideal.Quotient.lift _ β fun a ha => (hβ a).2 ((Ideal.span_singleton_le_iff_mem _).2 hπ ha)
-  letI : Algebra R (B ⧸ Ideal.span {f π}) := ((Ideal.Quotient.mk (Ideal.span {f π})).comp f).toAlgebra
+  let : Algebra R (B ⧸ Ideal.span {f π}) := ((Ideal.Quotient.mk (Ideal.span {f π})).comp f).toAlgebra
   obtain ⟨s, hs⟩ : (⊤ : Subalgebra R (B ⧸ Ideal.span {f π})).FG := hft.out
   let T : Subalgebra (ResidueField O) (ResidueField O') := Algebra.adjoin _ (s.image β' : Set (ResidueField O'))
   have hT : ∀ b, β b ∈ T := by

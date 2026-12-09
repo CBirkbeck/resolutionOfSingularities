@@ -54,6 +54,7 @@ variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRin
 variable {mm : ℕ} {tt : Fin mm → k}
 variable {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.isOpenSubspace_normalizedBlowup_idealAdd_of_principal_boundary {Y Vs : PointSpace k K} (hYv : IsNormalVariety Y) {Js π lam : IdealSheaf k K} (a : ℕ) {r₀ : ℕ} {t : K}
     (hπ : IsCoherentIdeal Y π) (hlam : IsCoherentIdeal Y lam) (hJs : IsCoherentIdeal Y Js)
     (hπp : ∀ R ∈ Y, π R = spanIn R {t ^ r₀})

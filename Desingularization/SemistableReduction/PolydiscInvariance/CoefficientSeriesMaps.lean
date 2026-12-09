@@ -76,12 +76,12 @@ lemma mapCoeffs_one (φ : K →+* MvPowerSeries σ K) : mapCoeffs φ (1 : MvPowe
   ext d
   rw [coeff_mapCoeffs, coeff_one, coeff_one]
   by_cases h2 : (splitMonomial d).2 = 0
-  · rw [if_pos h2, map_one, coeff_one]
+  · rw [ite_eq_left h2, map_one, coeff_one]
     have : d = 0 ↔ (splitMonomial d).1 = 0 := by rw [eq_zero_iff_splitMonomial_fst_and_snd_eq_zero, h2]; simp
     by_cases h1 : (splitMonomial d).1 = 0
-    · rw [if_pos h1, if_pos (this.2 h1)]
-    · rw [if_neg h1, if_neg (fun h => h1 (this.1 h))]
-  · rw [if_neg h2, map_zero, map_zero, if_neg]
+    · rw [ite_eq_left h1, ite_eq_left (this.2 h1)]
+    · rw [ite_eq_right h1, ite_eq_right (fun h => h1 (this.1 h))]
+  · rw [ite_eq_right h2, map_zero, map_zero, ite_eq_right]
     intro h; exact h2 ((eq_zero_iff_splitMonomial_fst_and_snd_eq_zero d).1 h).2
 
 lemma mapCoeffs_add (φ : K →+* MvPowerSeries σ K) (F G : MvPowerSeries σ' K) :
@@ -177,11 +177,11 @@ lemma mapCoeffsRingHom_X (φ : K →+* MvPowerSeries σ K) (j : σ') :
       show splitMonomial d = splitMonomial _
       rw [splitMonomial_single_inr]; exact Prod.ext h.1 h.2
   by_cases h2 : (splitMonomial d).2 = Finsupp.single j 1
-  · rw [if_pos h2, map_one, coeff_one]
+  · rw [ite_eq_left h2, map_one, coeff_one]
     by_cases h1 : (splitMonomial d).1 = 0
-    · rw [if_pos h1, if_pos (key.2 ⟨h1, h2⟩)]
-    · rw [if_neg h1, if_neg (fun h => h1 (key.1 h).1)]
-  · rw [if_neg h2, map_zero, map_zero, if_neg (fun h => h2 (key.1 h).2)]
+    · rw [ite_eq_left h1, ite_eq_left (key.2 ⟨h1, h2⟩)]
+    · rw [ite_eq_right h1, ite_eq_right (fun h => h1 (key.1 h).1)]
+  · rw [ite_eq_right h2, map_zero, map_zero, ite_eq_right (fun h => h2 (key.1 h).2)]
 
 noncomputable def mapCoeffsSwapRingHom (φ : K →+* MvPowerSeries σ' K) : MvPowerSeries σ K →+* MvPowerSeries (σ ⊕ σ') K :=
   (rename (Equiv.sumComm σ' σ)).toRingHom.comp (mapCoeffsRingHom φ)

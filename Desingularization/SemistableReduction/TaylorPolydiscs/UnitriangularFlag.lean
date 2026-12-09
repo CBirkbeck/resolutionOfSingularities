@@ -54,6 +54,7 @@ lemma eq_zero_of_constantCoeff_orbit_eq_zero (hb : ∀ h, Desingularization.Nona
   rw [e2, norm_apply_of_normPreserving (normPreserving_inv hg.1), hgn]
   exact hsup
 
+omit [IsUltrametricDist P] in
 lemma algebraicIndependent_of_reductionsAlgIndependent {ξ : Fin m → MvPowerSeries (Fin m) P} (hcw : ReductionsAlgIndependent ξ) :
     AlgebraicIndependent P ξ := by
   rw [algebraicIndependent_iff_injective_aeval, injective_iff_map_eq_zero]
@@ -79,6 +80,7 @@ lemma exists_bound_linearIndependentOverPolynomials_reductionSubalgebra {B : Int
   rw [e]; exact h1
 
 variable (Ψ) in
+omit [IsUltrametricDist P] in
 lemma exists_seq_mem_spanOfFirst (n : ℕ) (x : Fin n → MvPowerSeries (Fin m) P) (hx : ∀ i, x i ∈ tensorSpan Ψ) :
     ∃ (h : ℕ → L) (N : ℕ), ∀ i, x i ∈ spanOfFirst Ψ h N := by
   classical
@@ -92,7 +94,7 @@ lemma exists_seq_mem_spanOfFirst (n : ℕ) (x : Fin n → MvPowerSeries (Fin m) 
       apply Submodule.span_mono
       rintro _ ⟨i, hi, rfl⟩
       refine ⟨i, lt_of_lt_of_le hi (Nat.le_add_right _ _), ?_⟩
-      simp only [h', if_pos (show i < N from hi)]
+      simp only [h', ite_eq_left (show i < N from hi)]
     refine ⟨h', N + r, fun i => ?_⟩
     refine Fin.lastCases ?_ (fun j => hle (hN j)) i
     rw [← hrep]
@@ -101,7 +103,7 @@ lemma exists_seq_mem_spanOfFirst (n : ℕ) (x : Fin n → MvPowerSeries (Fin m) 
     refine ⟨N + s, by simp only [Set.mem_Iio]; omega, ?_⟩
     have h1 : ¬ (N + (s : ℕ) < N) := by omega
     have h2 : N + (s : ℕ) - N < r := by omega
-    simp only [h', if_neg h1, dif_pos h2]
+    simp only [h', ite_eq_right h1, dite_eq_left h2]
     congr 2; ext; simp
 
 lemma mem_span_subalgebra_of_coe_mem_span {κ R : Type*} [Field κ] [CommRing R] [Algebra κ R] (A : Subalgebra κ R)

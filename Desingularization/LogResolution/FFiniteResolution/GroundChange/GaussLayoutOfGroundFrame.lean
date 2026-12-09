@@ -29,6 +29,7 @@ def ClosureEqOfImmediateSeparable : Prop :=
 variable {k p}
 
 set_option maxHeartbeats 600000 in
+omit [Fact (Nat.Prime p)] in
 theorem exists_gaussLayout_of_gaussAndValueIndependence {K P : Type u} [Field K] [NormedField P] {v : Valuation K ℝ≥0} (G : Ground p K v)
     (η : K →+* P) (hη : ∀ g, ‖η g‖ = v g) {n : ℕ} (t : Fin n → K) (s : ℕ) (hL : GaussAndValueIndependence p G t s 0) :
     ∃ d0 r : ℕ, s = G.e + d0 + r ∧
@@ -56,7 +57,7 @@ theorem exists_gaussLayout_of_gaussAndValueIndependence {K P : Type u} [Field K]
       rw [hc, Finsupp.finsetSum_apply, Finset.sum_eq_single i]
       · simp
       · intro j _ hji
-        rw [Finsupp.single_apply, if_neg (fun h => hji (hkinj h))]
+        rw [Finsupp.single_apply, ite_eq_right (fun h => hji (hkinj h))]
       · simp
     have hcsupp : ∀ ab, c ab ≠ 0 → ∃ i, key i = ab := by
       intro ab hab0
@@ -64,7 +65,7 @@ theorem exists_gaussLayout_of_gaussAndValueIndependence {K P : Type u} [Field K]
       push Not at hno
       apply hab0
       rw [hc, Finsupp.finsetSum_apply]
-      exact Finset.sum_eq_zero fun i _ => by rw [Finsupp.single_apply, if_neg (hno i)]
+      exact Finset.sum_eq_zero fun i _ => by rw [Finsupp.single_apply, ite_eq_right (hno i)]
     have hcmem : ∀ ab, c ab ∈ G.kap := by
       intro ab
       rw [hc, Finsupp.finsetSum_apply]
@@ -125,6 +126,7 @@ theorem exists_gaussLayout_of_gaussAndValueIndependence {K P : Type u} [Field K]
     rw [hη] at this
     exact_mod_cast this
 
+omit [Fact (Nat.Prime p)] in
 theorem existsGaussLayoutIndependentValues_of_groundFrame (hFrame6 : ∀ (K : Type u) [Field K] (v : Valuation K ℝ≥0) (G : Ground p K v) (n : ℕ) (t : Fin n → K)
     (s e' : ℕ), GroundFrame p G t s e' → GaussAndValueIndependence p G t s e') : ExistsGaussLayoutIndependentValues k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he _ _

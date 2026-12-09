@@ -45,7 +45,7 @@ noncomputable def residueOfNormLeOne (x : F) : Desingularization.NonarchimedeanA
   if h : ‖x‖ ≤ 1 then IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff_norm_le_one.2 h⟩ else 0
 
 lemma residueOfNormLeOne_eq_residue {x : F} (h : ‖x‖ ≤ 1) : residueOfNormLeOne x = IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff_norm_le_one.2 h⟩ := by
-  rw [residueOfNormLeOne, dif_pos h]
+  rw [residueOfNormLeOne, dite_eq_left h]
 
 lemma residueOfNormLeOne_coe (a : (NormedField.valuation (K := F)).valuationSubring) :
     residueOfNormLeOne (a : F) = IsLocalRing.residue _ a := residueOfNormLeOne_eq_residue (mem_valuationSubring_iff_norm_le_one.1 a.2)

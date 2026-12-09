@@ -67,7 +67,7 @@ theorem exists_logResolution_extending_of_isMonomiallyBounded (p : Desingulariza
     have hJS : ∀ R ∈ normalizedBlowup F.X J.1, IsStrictNormalCrossingsPrincipal (pullback F.X F.π) R := fun R hR =>
       hVst0S R (by rw [hVst0, ← hJnbl]; exact hR)
     have hVsV : IsNormalVariety Vs := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.openSubsetIsVariety p K Vs _ hW0V hVs hne
-    letI : TopologicalSpace (LocalSeminorm (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K) := F.topology
+    let : TopologicalSpace (LocalSeminorm (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K) := F.topology
     obtain ⟨O', hO'o, hO'eq⟩ := isOpen_induced_iff.1 hOo
     refine ⟨J.1, hJmlog J hJS, Vst 1, Vst 0 ∩ Vst 1,
       ⟨mm1, hmm1I, fun R hR => (isMonomialAt_fin_zero_iff F.X F.π mm1 R).2 (hmm1M R hR), isCosupportedIn_of_isMonomialIdealAt hVsV hmm1I hmm1M,

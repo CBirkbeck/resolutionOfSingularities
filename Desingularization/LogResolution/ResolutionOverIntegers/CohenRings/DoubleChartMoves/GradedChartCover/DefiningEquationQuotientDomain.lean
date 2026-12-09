@@ -8,6 +8,7 @@ variable {Λ K K' : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field K'] [A
   [IsScalarTower Λ K K'] {p : ℕ} [Fact p.Prime] {m : ℕ} {t : Fin m → Λ} {F₀ : InvertibleBoundaryVariety Λ K 0 p t} {l : ℕ}
   {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀.toEquivariantBoundaryVariety l K'} {V : PointSpace Λ K'} {R : Subalgebra Λ K'}
 
+omit [Fact (Nat.Prime p)] in
 theorem span_insert_coord_ne_top (D : GradedChartAtPoint p F₀ X' V R) : Ideal.span (insert (p : D.c.S) (D.c.C.coord '' D.c.C.xs)) ≠ ⊤ := by
   obtain ⟨P, hP, hR⟩ := D.mem
   have hX : ∀ i ∈ D.c.C.xs, D.c.xA i ∈ P := fun i hi => by
@@ -56,7 +57,7 @@ theorem exists_var_mem_homogeneous_single [IsNoetherianRing Λ] (D : GradedChart
   have := isDomain_chartRing_quotient_span_definingEquation D
   have : Nontrivial D.c.S := (Ideal.Quotient.mk (Ideal.span {D.c.C.definingEquation p})).domain_nontrivial
   have hinj := ZeroSectionFraction.toQuotient_injective D.c
-  haveI : SetLike.GradedMonoid D.𝒢.𝒜 := gradedMonoid_homogeneous ⟨D.𝒢.𝒜, D.𝒢.graded, D.𝒢.closed⟩
+  have : SetLike.GradedMonoid D.𝒢.𝒜 := gradedMonoid_homogeneous ⟨D.𝒢.𝒜, D.𝒢.graded, D.𝒢.closed⟩
   have key : ∀ a, ∃ u' : D.c.S, IsUnit u' ∧ (∏ i, D.c.C.coord i ^ D.B.av a i) * u' ∈ D.𝒢.𝒜 (Pi.single a 1) ∧
       Ideal.Quotient.mk (Ideal.span {D.c.C.definingEquation p}) ((∏ i, D.c.C.coord i ^ D.B.av a i) * u') = Ideal.Quotient.mk _ (D.B.v a) := fun a => by
     obtain ⟨a', ha1, ha2⟩ := D.hv a
@@ -105,10 +106,10 @@ theorem exists_var_mem_homogeneous_single [IsNoetherianRing Λ] (D : GradedChart
       have hF : D.c.C.definingEquation p ∈ Ideal.span {(p : D.c.S), ∏ i, D.c.C.τ (MvPolynomial.X i) ^ D.c.C.α i} :=
         sub_mem (Ideal.subset_span (Set.mem_insert _ _))
           (Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_insert_of_mem _ rfl)))
-      have hj : u' - D.B.uv a ∈ Ideal.jacobson ⊥ := IsAdicComplete.le_jacobson_bot _
-        ((Ideal.span_singleton_le_iff_mem _).2 hF (Ideal.Quotient.eq.1 h2))
+      have hj : u' - D.B.uv a ∈ Ideal.jacobson ⊥ := Ideal.jacobson_bot.ge (IsAdicComplete.le_jacobson _
+        ((Ideal.span_singleton_le_iff_mem _).2 hF (Ideal.Quotient.eq.1 h2)))
       obtain ⟨v, hv⟩ := (D.B.uv_unit a).exists_right_inv
-      have := Ideal.mem_jacobson_bot.1 hj v
+      have := Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le hj) v
       rw [sub_mul, hv, sub_add_cancel] at this
       exact isUnit_of_mul_isUnit_left this
     · have h3 : (∏ i, D.c.C.coord i ^ D.B.av a i) ∈ D.𝒢.𝒜 (∑ i, D.B.av a i • D.𝒢.wt i) :=

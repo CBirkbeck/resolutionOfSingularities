@@ -14,6 +14,7 @@ theorem norm_eq_one_of_normValuation_eq_one {z : Ω} (h : normValuation Ω z = 1
   have := congrArg NNReal.toReal h
   simpa using this
 
+omit [IsUltrametricDist Ω] in
 theorem aevalOverSubalgebra_mem_sup_adjoin {B : Subalgebra k Ω} {N : ℕ} (a : Fin N → Ω) (p : MvPolynomial (Fin N) B) :
     aevalOverSubalgebra B a p ∈ B ⊔ Algebra.adjoin k (Set.range a) := by
   rw [aevalOverSubalgebra_eq_sum]
@@ -21,6 +22,7 @@ theorem aevalOverSubalgebra_mem_sup_adjoin {B : Subalgebra k Ω} {N : ℕ} (a : 
   exact Subalgebra.prod_mem _ fun i _ => Subalgebra.pow_mem _
     (Algebra.mem_sup_right (Algebra.subset_adjoin (Set.mem_range_self i))) _
 
+omit [IsUltrametricDist Ω] in
 theorem evalAlongAlgHom_mem_sup_adjoin {B S : Subalgebra k Ω} {N : ℕ} (a : Fin N → Ω) (φ : B →ₐ[k] Ω) (hφ : ∀ b, φ b ∈ S)
     (p : MvPolynomial (Fin N) B) : evalAlongAlgHom φ a p ∈ S ⊔ Algebra.adjoin k (Set.range a) := by
   rw [evalAlongAlgHom_eq_sum]

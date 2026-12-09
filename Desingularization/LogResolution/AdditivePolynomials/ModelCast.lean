@@ -41,12 +41,14 @@ lemma liftCombination_map {r : ℕ} (c : Fin r → Desingularization.Nonarchimed
   exact Finset.sum_congr rfl fun l _ => by rw [map_mul, baseToAll_map, hΦ (h l) _ rfl]
 
 include hi in
+omit [CompleteSpace Q] in
 lemma fiberAt_map {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) :
     restrictToFiberAt hj (fun m => i (x m)) (map i F) = map i (restrictToFiberAt hj x F) := by
   ext I
   rw [coeff_fiberAt, coeff_map, coeff_fiberAt, fiberCoeff_map, evalTsum_map i hi hx (hasBoundedCoeffs_fiberCoeff hj hF I)]
 
 include hi hΦ in
+omit [CompleteSpace Q] in
 lemma blockNorm_map {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {r : ℕ} (c : Fin r → P) (h : Fin r → S.M) :
     blockNorm S' hj (fun m => i (x m)) (fun s => i (c s)) (fun s => castModel hM (h s)) = blockNorm S hj x c h := by
   unfold blockNorm
@@ -58,6 +60,7 @@ lemma blockNorm_map {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnal
   rw [e, supNorm_map i hi]
 
 include hi hM hΦ in
+omit [CompleteSpace Q] in
 lemma sameBlock_of_sameBlock_map {x y : Fin j → P}
     (h : SameBlock S' hj (fun m => i (x m)) (fun m => i (y m))) : SameBlock S hj x y := by
   obtain ⟨⟨hx', hy', hp⟩, hb⟩ := h

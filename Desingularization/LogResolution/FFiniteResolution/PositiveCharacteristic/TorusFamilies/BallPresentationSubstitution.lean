@@ -21,7 +21,7 @@ theorem isAlgIndepGenerators_single (i : K →ₐ[k] K') (T : K') (h1 : Algebrai
   rw [e]
   exact h1.comp _ (fun a b _ => Subsingleton.elim a b)
 
-theorem pullback_subset_and_exists_ne_zero (hb : BirationalSubalgebras.SubalgebraSpecProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) {J : IdealSheaf k K}
+theorem pullback_subset_and_exists_ne_zero (_ : BirationalSubalgebras.SubalgebraSpecProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) {J : IdealSheaf k K}
     (hJ : IsCoherentIdeal W J) {R R₁ : Subalgebra k K} (hR₁ : R₁ ∈ W) (hloc : BirationalSubalgebras.IsLocalSubalgebra R) (hd : Dominates R R₁) :
     pullback W J R ⊆ R ∧ ∃ f ∈ pullback W J R, f ≠ 0 := by
   rw [hI.pull_at hW hR₁ hloc hd]
@@ -35,6 +35,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {A B : BallAppending.LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : IdealSheaf k A.K} {V : BirationalSpace k A.K}
   {C : TorusVarietyWithBoundary k B.K B.j} {c : PresentationChain C C.X} {J' : IdealSheaf k B.K}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_subst_expansion_eq_of_isBallPresentation (hb : BirationalSubalgebras.SubalgebraSpecProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (hNormalizedBlowupProperties : BirationalSubalgebras.NormalizedBlowupProperties k) (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k)
     (hBallTranslationProperties : BallTranslationProperties k) (hset : BallAppending.IsBallLocalization A B i T N s V C c J') {z : Subalgebra k B.K} (hz : z ∈ C.X)
     {p : LocalPresentation k B.K} (hp : IsBallPresentationAt i A.boundaryIdeal V ![T] T z p) {y : Subalgebra k A.K} (hy : y ∈ V)

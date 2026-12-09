@@ -9,7 +9,7 @@ open IntermediateField Matrix
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FormalFlows
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 
 namespace DerivationValuationBounds
 section
@@ -65,7 +65,7 @@ theorem valuation_logJacobian_eq_one (hD : ExistsUniqueDualDerivations k Ω w) (
     rw [Finset.sum_congr rfl fun i _ => mul_comm _ _, ← this, hd' (e j) (e l) _ rfl, Matrix.one_apply]
     by_cases h : j = l
     · subst h
-      simp [Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian.logNormalizer_ne_zero]
+      simp [Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian.logNormalizer_ne_zero]
     · simp [h]
   have hdet : A₀.det * B₀.det = 1 := by rw [← det_transpose A₀, ← det_mul, hAB, det_one]
   have hA : w A₀.det ≤ 1 := C'.valuation_le_one (det_mem_subalgebra _ _ fun i j => derivMatrix_entry_mem_centerRing hD C C' hle.centerRing_le hle.2 hd' i (e j))
@@ -73,7 +73,7 @@ theorem valuation_logJacobian_eq_one (hD : ExistsUniqueDualDerivations k Ω w) (
     have := valuation_det_le_pow_card (w := w) B₀ 1 fun i l => by
       show w (d i (LogJacobian.coordInField C' (e l)) / C'.logNormalizer (e l)) ≤ 1
       rw [map_div₀]
-      have hn : 0 < w (C'.logNormalizer (e l)) := (Valuation.pos_iff w).2 (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian.logNormalizer_ne_zero C' _)
+      have hn : 0 < w (C'.logNormalizer (e l)) := (Valuation.pos_iff w).2 (Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian.logNormalizer_ne_zero C' _)
       rw [div_le_one₀ hn]
       exact (valuation_derivation_le_of_le_on_centerRing C i (hR d hd i) _).trans (valuation_coords_le_logNormalizer C' (e l))
     simpa using this
@@ -155,6 +155,7 @@ theorem valuation_dualDerivation_le_of_mem_centerRing [CompleteSpace Ω] [IsAlgC
   refine ((normValuation Ω).map_add _ _).trans (max_le ?_ q2)
   rw [map_mul]; exact mul_le_one' q1 hld
 
+omit [IsUltrametricDist Ω] in
 theorem nnnorm_le_div_of_gap {K : IntermediateField k Ω} {a b : ℝ≥0} (hab : a < b) (hb : b ≤ 1)
     (h : ∀ r ∈ K, a < ‖r‖₊ → b ≤ ‖r‖₊) : ∀ r ∈ K, ‖r‖₊ < 1 → ‖r‖₊ ≤ a / b := by
   intro r hr hr1
@@ -174,12 +175,12 @@ theorem nnnorm_le_div_of_gap {K : IntermediateField k Ω} {a b : ℝ≥0} (hab :
     exact not_lt.1 this
   rw [hm'] at hnb
   have ha : a < ‖r ^ (m + 1)‖₊ := by
-    rw [nnnorm_pow, pow_succ]
+    rw [nnNorm_pow, pow_succ]
     calc a = b * (a / b) := (mul_div_cancel₀ a hb0.ne').symm
       _ < b * ‖r‖₊ := mul_lt_mul_of_pos_left hlt hb0
       _ ≤ ‖r‖₊ ^ m * ‖r‖₊ := mul_le_mul_of_nonneg_right hm zero_le
   have := h _ (pow_mem hr _) ha
-  rw [nnnorm_pow] at this
+  rw [nnNorm_pow] at this
   exact absurd hnb (not_lt.2 this)
 
 end DerivationValuationBounds
@@ -241,8 +242,8 @@ theorem denseValueGroupOfParamCoords_of_perfectBaseField [Desingularization.Perf
     intro i f hf
     rw [hP₀f, hf, hT]
     by_cases hi : i = i₀
-    · subst hi; simp only [if_true, zero_sub, Valuation.map_neg]; rw [hty]; exact hy1
-    · simp only [hi, if_false, sub_self, map_zero]; exact zero_lt_one
+    · subst hi; simp only [ite_true, zero_sub, Valuation.map_neg]; rw [hty]; exact hy1
+    · simp only [hi, ite_false, sub_self, map_zero]; exact zero_lt_one
   obtain ⟨Q, ⟨hQt, hQ1⟩, -⟩ := hPt K C Ω (normValuation Ω) hcv P₀ hcent T hTn
   have hnear : IsNear (normValuation Ω) C P₀ Q ‖C.y j‖₊ := by
     refine ⟨hQ1, fun i f n hf hn => ?_⟩
@@ -250,9 +251,9 @@ theorem denseValueGroupOfParamCoords_of_perfectBaseField [Desingularization.Perf
     by_cases hi : i = i₀
     · subst hi
       have hn1 : (n : Ω) = 1 := hn
-      simp only [if_true, zero_sub, Valuation.map_neg, hn1, map_one, mul_one]
+      simp only [ite_true, zero_sub, Valuation.map_neg, hn1, map_one, mul_one]
       rw [hty]; exact le_rfl
-    · simp only [hi, if_false, sub_self, map_zero]; exact zero_le
+    · simp only [hi, ite_false, sub_self, map_zero]; exact zero_le
   have hlt : ‖C.y j‖₊ < C.infLogJacobianNorm ^ 2 := by
     calc ‖C.y j‖₊ ≤ γ := hyγ
       _ = NNReal.sqrt γ ^ 2 := (NNReal.sq_sqrt γ).symm
@@ -267,7 +268,7 @@ theorem denseValueGroupOfParamCoords_of_perfectBaseField [Desingularization.Perf
   have h4 : ‖C.y j‖₊ * C.infLogJacobianNorm ≤ ‖C.y j‖₊ * ‖C.y j‖₊ := by
     have h3' : ‖(0 : Ω) - C.y j‖₊ * C.infLogJacobianNorm ≤ ‖C.y j‖₊ * ‖C.y j‖₊ := h3
     simpa using h3'
-  have hpos : 0 < ‖C.y j‖₊ := nnnorm_pos.2 hy0
+  have hpos : 0 < ‖C.y j‖₊ := nnNorm_pos.2 hy0
   have h5 : C.infLogJacobianNorm ≤ ‖C.y j‖₊ := le_of_mul_le_mul_left h4 hpos
   have h6 : C.infLogJacobianNorm ^ 2 ≤ C.infLogJacobianNorm := pow_le_of_le_one zero_le he1 two_ne_zero
   exact absurd (hlt.trans_le (h6.trans h5)) (lt_irrefl _)

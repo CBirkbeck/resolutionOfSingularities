@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem rankInAppendTranscendental : RankInAppendTranscendental k := by
   intro K _ _ σ β z hz ρ F G F₀ G₀ hR hF₀ hG₀ hbG hbt
   have hloc : IsLocalRing z := isLocalRing_of_isLocalSubalgebra hz
@@ -42,12 +43,12 @@ theorem rankInAppendTranscendental : RankInAppendTranscendental k := by
       · exact (y _).2
       · exact z.zero_mem
     have hu := hR.2 D _ hqz ⟨α₀, by
-      rw [coeff_polynomialOnBox, dif_pos hα₀]
+      rw [coeff_polynomialOnBox, dite_eq_left hα₀]
       exact isUnitIn_of_residue_ne_zero z (y α₀) (by rw [hy]; exact hg₀)⟩ (degreeOf_polynomialOnBox_le _)
     rw [homogeneousForm_eq_sum_box (support_polynomialOnBox_subset _)] at hu
     have hsum' : ∑ α ∈ box ρ D, C ((polynomialOnBox D (fun a : box ρ D => (y a.1 : K))).coeff α) * pairMonomial D F G α =
         ∑ α ∈ box ρ D, C ((y α : K)) * pairMonomial D F G α :=
-      Finset.sum_congr rfl fun α hα => by rw [coeff_polynomialOnBox, dif_pos hα]
+      Finset.sum_congr rfl fun α hα => by rw [coeff_polynomialOnBox, dite_eq_left hα]
     rw [hsum'] at hu
     have hS : HasCoeffsIn (z : Set K) (∑ α ∈ box ρ D, C ((y α : K)) * pairMonomial D F G α) :=
       hasCoeffsIn_sum z _ _ fun α _ => hasCoeffsIn_mul z (hasCoeffsIn_C z _ (y α).2) (hasCoeffsIn_pairMonomial z F G hFi hGi α)

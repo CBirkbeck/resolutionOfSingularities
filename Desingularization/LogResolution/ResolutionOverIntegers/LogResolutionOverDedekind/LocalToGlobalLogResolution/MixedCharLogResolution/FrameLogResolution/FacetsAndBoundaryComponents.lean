@@ -15,7 +15,7 @@ theorem exists_isBoundaryComponent_of_isFacetFunctional (hSR : IsRegularLocalRin
     (hBd : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsBoundaryCompatibleChart π D A e α β)
     (hUD : ∀ R ∈ spec A, IsUnitIn R (unitMonomial e α) → Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsSncWithDivisors π D R) {R : Subalgebra k K}
     (hR : R ∈ spec A) {φ : (Fin r → ℤ) →+ ℤ} (hφ : IsFacetFunctional (Q : Set (Fin r → ℤ)) φ)
-    (hφR : ∀ a ∈ Q, IsUnitIn R (unitMonomial e a) → φ a = 0) (hφα : φ α = 0)
+    (_ : ∀ a ∈ Q, IsUnitIn R (unitMonomial e a) → φ a = 0) (hφα : φ α = 0)
     (hI : (Ideal.span {x : R | (x : K) ∈ faceComplementMonomials Q e φ}).IsPrime)
     (hIn : ∀ a ∈ Q, ∀ x : R, (x : K) = unitMonomial e a → x ∈ Ideal.span {x : R | (x : K) ∈ faceComplementMonomials Q e φ} → φ a ≠ 0) :
     ∃ (P : Ideal A) (ξ : Subalgebra k K), P.IsPrime ∧ ξ = localizationAt A P ∧
@@ -79,7 +79,7 @@ theorem exists_isBoundaryComponent_of_isFacetFunctional (hSR : IsRegularLocalRin
   have hαu : IsUnitIn ξ (unitMonomial e α) := hunit α T.αmem hφα
   have hfr := isChartPoint_and_exists_eq_div_of_isNormalVariety hV (hAV hξA)
   have hsnc := hUD ξ hξA hαu
-  haveI : IsRegularLocalRing ξ := hSR K (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D) ξ hfr.1 hsnc.1
+  have : IsRegularLocalRing ξ := hSR K (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D) ξ hfr.1 hsnc.1
   have hnonspan : ∀ h ∈ ξ, ¬ IsUnitIn ξ h → h ∈ spanIn ξ {unitMonomial e a₁} := by
     intro h hh hhu
     have h1 := hmax h hh hhu
@@ -143,9 +143,9 @@ theorem exists_isFacetFunctional_of_mem_components (hB : ChartAxioms k) (hVar : 
   have hex : ∃ φ : (Fin r → ℤ) →+ ℤ, IsFacetFunctional (Q : Set (Fin r → ℤ)) φ ∧ ∀ u ∈ Q, u ∈ Uξ → φ u = 0 := by
     by_contra hno
     obtain ⟨a₁, ha₁, a₂, ha₂, hU₂, heq⟩ := convexDualityForFaces r Q Uξ T.toric
-      (by simp only [Uξ, Set.mem_setOf_eq, Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ToricChartComponents.unitMonomial_zero]; exact isUnitIn_one ξ)
+      (by simp only [Uξ, Set.mem_ofPred_eq, Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ToricChartComponents.unitMonomial_zero]; exact isUnitIn_one ξ)
       (fun a ha b hb => by
-        simp only [Uξ, Set.mem_setOf_eq, Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ToricChartComponents.unitMonomial_add]; exact isUnitIn_mul_iff (hQξ a ha) (hQξ b hb))
+        simp only [Uξ, Set.mem_ofPred_eq, Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ToricChartComponents.unitMonomial_add]; exact isUnitIn_mul_iff (hQξ a ha) (hQξ b hb))
       (-β) (fun φ hφ hφU => absurd ⟨φ, hφ, hφU⟩ hno)
     have ha₂' : a₂ = a₁ + β := by
       rw [← sub_eq_zero, show a₂ - (a₁ + β) = -(a₁ - a₂) - β by abel, ← heq]; abel

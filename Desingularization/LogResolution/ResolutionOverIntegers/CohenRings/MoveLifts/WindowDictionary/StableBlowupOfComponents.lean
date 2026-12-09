@@ -13,6 +13,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Vp : PerfectCompleteValuation p O} {mt : ℕ} {tt : Fin mt → k}
 variable {j n : ℕ} {F : EquivariantBoundaryVariety k K j} {W V : PointSpace k K} {C : Fin n → PointSpace k K} {om : UntiltPointRel Vp k K tt} {T : IdealSheaf k K}
 
+omit [FaithfulSMul k K] in
 theorem isCenter_of_dominates {P : UntiltPoint Vp k K tt} {R R' : Subalgebra k K} (hP : IsCenter P R') (hd : Dominates R' R) :
     IsCenter P R := by
   refine ⟨le_trans hd.1 hP.1, fun f hf => ⟨(hP.2 f (hd.1 hf)).1, ?_⟩⟩
@@ -21,10 +22,12 @@ theorem isCenter_of_dominates {P : UntiltPoint Vp k K tt} {R R' : Subalgebra k K
   · intro h hu; exact h ⟨hd.1 hu.1, hu.2.1, hd.1 hu.2.2⟩
   · intro h hu; exact (hd.2 ⟨hf, h⟩).2 hu
 
+omit [FaithfulSMul k K] in
 theorem normalizedBlowup_mono {V' : PointSpace k K} (h : V' ⊆ V) (J : IdealSheaf k K) : normalizedBlowup V' J ⊆ normalizedBlowup V J := by
   rintro R' ⟨R, hR, j, hj, hj0, A, hA, hR'A, hd⟩
   exact ⟨R, h hR, j, hj, hj0, A, hA, hR'A, hd⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_dominates_of_mem_normalizedBlowup {V' : PointSpace k K} {J : IdealSheaf k K} {R' : Subalgebra k K} (h : R' ∈ normalizedBlowup V' J) :
     ∃ R ∈ V', Dominates R' R ∧ ∃ A, R' ∈ spec A := by
   obtain ⟨R, hR, j, hj, hj0, A, hA, hR'A, hd⟩ := h
@@ -48,9 +51,11 @@ theorem pullback_eq_of_isOpenSubspace (E : ComponentSetting F om W V T) (hB : Ch
   have hV'v : IsNormalVariety V' := E.hV.openVar K V' W E.isNormalVariety (isOpenSubspace_trans hV' E.hVW) ⟨R, hR⟩
   rw [E.hI.pull_at hVv (hV'.1 hR) hloc hd, E.hI.pull_at hV'v hR hloc hd]
 
+omit [FaithfulSMul k K] in
 theorem isPrincipalAt_congr {J J' : IdealSheaf k K} {R : Subalgebra k K} (h : J R = J' R) : IsPrincipalAt J R ↔ IsPrincipalAt J' R := by
   unfold IsPrincipalAt; rw [h]
 
+omit [FaithfulSMul k K] in
 theorem isInvertibleMonomialIdeal_of_subset {V' : PointSpace k K} (h : V' ⊆ V) {a : IdealSheaf k K} (ha : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsInvertibleMonomialIdeal F V a) : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsInvertibleMonomialIdeal F V' a :=
   ⟨fun A hA hs => ha.1 A hA (hs.trans h), fun A hA hi hs => ha.2.1 A hA hi (hs.trans h),
     fun R hR => ha.2.2 R (h hR)⟩

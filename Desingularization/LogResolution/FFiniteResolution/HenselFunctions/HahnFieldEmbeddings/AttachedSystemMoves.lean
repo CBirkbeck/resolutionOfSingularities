@@ -19,7 +19,7 @@ noncomputable def move (l : I × Bool) (a : Fin N → κ) (y : PointClassOver K 
 theorem move_eq_of_movesToClass {l : I × Bool} {a : Fin N → κ} {y y' : PointClassOver K v ι₀} (h : MovesToClass T l a y.1 y'.1) :
     move T l a y = y' := by
   have h' : ∃ y' : PointClassOver K v ι₀, MovesToClass T l a y.1 y'.1 := ⟨y', h⟩
-  rw [move, dif_pos h']
+  rw [move, dite_eq_left h']
   exact Subtype.ext (h'.choose_spec.unique h)
 
 theorem ResidueMap.of_sameGraded {P Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (h : HasResidueMap ι₀ P) (hs : Desingularization.AbsorbingWords.SameGraded P Q) : HasResidueMap ι₀ Q := fun c =>

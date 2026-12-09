@@ -17,6 +17,7 @@ variable {M M' : ℕ} {j0 jt : 𝒜.ι} {μ : K} {hμ : μ ∈ 𝒜.R jt} {rm : 
     {U₁ U₂ : K → (MvPolynomial (Fin (M + M')) (𝒜.R jt) →+* F) → F}
     {Mk₁ Mk₂ : (Fin (M + M') → F) → (𝒜.R j0 →+* F) → (𝒜.R j0 →+* F)}
 
+omit [CompleteSpace F] [IsAlgClosed F] in
 theorem nnnorm_solution_le_one_of_degree_lt (P₀ : K →ₐ[k] F) (hP₀ : IsPointOverValuation v P₀) {R : Subring K} (hR : R ≤ v.integer) {q : ℕ}
     (Lo : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) R)) (hdeg : ∀ l, ∀ d ∈ (Lo l).support, d.degree < q)
     (z₀ : Fin M → F) (hz₀ : ∀ l, ‖z₀ l‖ ≤ 1) (z' : Fin M' → F)
@@ -47,7 +48,7 @@ theorem norm_chain_sub_lt_one_on_integral_solutions (hS₁ : LetterChainState (F
   by_cases hN : N = 0
   · subst hN; simp at hzr
   have hσ₀ : ∀ l, ‖P₀ μ * z₀ l‖ ≤ 1 := fun l => by
-    rw [norm_mul]; exact mul_le_one₀ (HenselianExtensionMap.norm_restrictPoint_le_one hP₀ _ (𝒜.R_le jt) ⟨μ, hμ⟩) (norm_nonneg _) (hz₀ l)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (HenselianExtensionMap.norm_restrictPoint_le_one hP₀ _ (𝒜.R_le jt) ⟨μ, hμ⟩)).trans (hz₀ l)
   have hadm0 : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R jt) M) (Desingularization.HenselianFunctions.evalPoint (restrictPoint P₀ (𝒜.R jt)) fun l => P₀ μ * z₀ l) :=
     HenselianExtensionMap.isAdmissible_evalPoint_of_mem_centredPoints 𝒜 (HenselianExtensionMap.restrictPoint_mem_centredPoints 𝒜 hP₀ jt) _ hσ₀
   obtain ⟨w₀, hw₀⟩ := IsAlgClosed.exists_root

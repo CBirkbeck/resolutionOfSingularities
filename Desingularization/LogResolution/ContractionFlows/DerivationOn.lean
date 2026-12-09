@@ -53,7 +53,7 @@ theorem derivation_eq_zero_of_isRelativePBasis {p : ℕ} [hp : Fact p.Prime] [Ch
     (hdB : ∀ b ∈ B, d b = 0) (hdy : ∀ s, d (y s) = 0) : ∀ x ∈ N, d x = 0 := by
   subst hN
   obtain ⟨l, tb, hBt, hpb⟩ := hsep
-  haveI : ExpChar M p := ExpChar.prime hp.out
+  have : ExpChar M p := ExpChar.prime hp.out
   have hpb' : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Sum.elim tb y) := by
     have := (Desingularization.LogResolution.ArtinSchreierFlows.PBasisRingExpChar.isPBasis_iff_isPBasis_ringExpChar _).1 hpb
     rwa [ringExpChar.eq M p] at this
@@ -110,6 +110,7 @@ theorem exists_eq_sum_mul_of_isDerivationOn {p : ℕ} [Fact p.Prime] [CharP M p]
 
 noncomputable def gradientCoords (y : Fin m → M) (δ : Fin m → M → P) (f : M) : Fin m → P := ((derivationMatrix y δ).transpose)⁻¹ *ᵥ fun l => δ l f
 
+omit [Field M] in
 lemma apply_eq_sum_gradientCoords_mul (hA : (derivationMatrix y δ).det ≠ 0) (f : M) (l : Fin m) :
     δ l f = ∑ b, gradientCoords y δ f b * δ l (y b) := by
   have hU : IsUnit ((derivationMatrix y δ).transpose).det := by

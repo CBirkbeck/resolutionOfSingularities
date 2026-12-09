@@ -15,7 +15,7 @@ def valuationLtOneIdeal : Ideal O where
   add_mem' := fun ha hb => lt_of_le_of_lt (V.v.map_add _ _) (max_lt ha hb)
   zero_mem' := by simp
   smul_mem' := fun c x hx => by
-    simp only [Set.mem_setOf_eq, smul_eq_mul, map_mul]
+    simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul]
     exact lt_of_le_of_lt (mul_le_of_le_one_left bot_le (V.le_one c)) hx
 
 theorem mem_valuationLtOneIdeal (c : O) : c ∈ valuationLtOneIdeal V ↔ V.v c < 1 := Iff.rfl
@@ -30,14 +30,14 @@ instance instIsPrimeValuationLtOneIdeal : (valuationLtOneIdeal V).IsPrime where
     rw [mem_valuationLtOneIdeal, mem_valuationLtOneIdeal]
     rw [mem_valuationLtOneIdeal, map_mul] at h
     by_contra hn
-    push_neg at hn
+    push Not at hn
     have ha : V.v a = 1 := le_antisymm (V.le_one a) hn.1
     have hb : V.v b = 1 := le_antisymm (V.le_one b) hn.2
     rw [ha, hb, mul_one] at h
     exact lt_irrefl _ h
 
 noncomputable def residueMap {ξ : WittVector p O} (hd : IsDistinguished V ξ) : UntiltRing V ξ →+* O ⧸ valuationLtOneIdeal V :=
-  Ideal.Quotient.lift _ ((Ideal.Quotient.mk (valuationLtOneIdeal V)).comp WittVector.constantCoeff) (fun a ha =>
+  Ideal.Quotient.lift _ ((Ideal.Quotient.mk (valuationLtOneIdeal V)).comp WittVector.constantCoeff) (fun _ ha =>
     Ideal.Quotient.eq_zero_iff_mem.2 (v_constantCoeff_lt_one_of_mem_span V hd ha))
 
 theorem residueMap_mk {ξ : WittVector p O} (hd : IsDistinguished V ξ) (a : WittVector p O) :
@@ -71,8 +71,8 @@ theorem exists_untiltPoint_of_ringHom (V : PerfectCompleteValuation p O) {ξ : W
   have : IsDomain (UntiltRing V ξ) := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V ξ hd).2.1
   let q : Ideal R := RingHom.ker φ
   have hq : q.IsPrime := RingHom.ker_isPrime φ
-  letI := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.algebraLocalizationAt R q
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.isLocalization_localizationAt R q hq
+  let := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.algebraLocalizationAt R q
+  have := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.isLocalization_localizationAt R q hq
   have hu : ∀ y : q.primeCompl, IsUnit (φ y) := fun y =>
     isUnit_iff_ne_zero.2 (fun h => y.2 (RingHom.mem_ker.2 h))
   let ηR : localizationAt R q →+* UntiltField V ξ := IsLocalization.lift (M := q.primeCompl) hu

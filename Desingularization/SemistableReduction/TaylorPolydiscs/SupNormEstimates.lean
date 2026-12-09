@@ -8,10 +8,12 @@ open Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma monomialSubst_single (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin j) (e : ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ (Finsupp.single m e) = τ m ^ e := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod_single_index]
 
+omit [IsUltrametricDist P] in
 lemma isIntegral_X (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I =>
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m) I).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_X m).le
 
@@ -72,6 +74,7 @@ lemma admissible_of_isIntegral_of_supNorm_sub_X_le {δ : Fin j → Desingulariza
   rw [coeff_zero_eq_constantCoeff_apply, map_sub, constantCoeff_X, sub_zero] at h
   exact h.trans (hd m)⟩
 
+omit [IsUltrametricDist P] in
 lemma admissible_X {ρ : ℝ} (hρ0 : 0 ≤ ρ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := fun m =>
   ⟨isIntegral_X m, by rw [constantCoeff_X, norm_zero]; exact hρ0⟩
 

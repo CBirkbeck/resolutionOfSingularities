@@ -9,6 +9,7 @@ universe u w
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {n : ℕ} {S : Type w} [CommRing S]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mk_mem_span_mk_iff (ξ z y : WittVector p O) :
     Ideal.Quotient.mk (Ideal.span {ξ}) y ∈ Ideal.span {Ideal.Quotient.mk (Ideal.span {ξ}) z} ↔
       y ∈ Ideal.span ({z, ξ} : Set (WittVector p O)) := by

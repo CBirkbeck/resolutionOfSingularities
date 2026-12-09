@@ -7,6 +7,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {p : ℕ}
   [Fact p.Prime] [CharP P p]
 
+omit [CompleteSpace P] in
 lemma isPowerCombinationApprox_mul_monomialEval (K' : Subfield P) (C : Subring P) {r : ℕ} (a : Fin r → P) (haff : IsAffinoidGenerated K' C a)
     {j : ℕ} (u : Fin j → K') (hopb : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (A : Subring P) (hCA : ∀ x ∈ C, x ∈ A)
     {s : ℕ} (z : Fin s → P) {ε : ℝ} (hε : 0 ≤ ε)
@@ -38,7 +39,7 @@ lemma isPowerCombinationApprox_mul_monomialEval (K' : Subfield P) (C : Subring P
       (evalMonomial (fun m => (u m : P)) I * evalMonomial a (fun ν => (⟨K ν % p, Nat.mod_lt _ hp⟩ : Fin p))) *
         ((b I : P) * W) ^ p by ring]
   refine isPowerCombinationApprox_mul_pow hε (hgen I _) _ (hCA _ (C.mul_mem (hKC _ (b I).2) hW)) ?_
-  rw [norm_mul]; exact mul_le_one₀ (hb1 I) (norm_nonneg _) hW1
+  rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hb1 I)).trans hW1
 
 lemma isPowerCombinationApprox_of_mem (K' : Subfield P) (C : Subring P) {r : ℕ} (a : Fin r → P) (haff : IsAffinoidGenerated K' C a)
     {j : ℕ} (u : Fin j → K') (hopb : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (A : Subring P) (hCA : ∀ x ∈ C, x ∈ A)
@@ -51,6 +52,7 @@ lemma isPowerCombinationApprox_of_mem (K' : Subfield P) (C : Subring P) {r : ℕ
   exact isPowerCombinationApprox_add (isPowerCombinationApprox_of_norm_le hxF) (isPowerCombinationApprox_sum hε.le _ _ fun K _ =>
     isPowerCombinationApprox_mul_monomialEval K' C a haff u hopb A hCA z hε.le hgen (c K) (hc K).1 ((hc K).2.trans hx1) K)
 
+omit [CompleteSpace P] in
 lemma isPowerCombinationApprox_of_mem_closureLocalization (C : Subring P) (f : C) (hf1 : ‖(f : P)‖ = 1) (hf : (f : P) ≠ 0) {s : ℕ}
     (z : Fin s → P) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
     (happ : ∀ x ∈ C, ‖x‖ ≤ 1 → IsPowerCombinationApprox p (closureLocalization C f hf) z ε x)

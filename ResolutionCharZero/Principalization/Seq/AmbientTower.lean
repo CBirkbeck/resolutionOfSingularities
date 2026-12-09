@@ -180,7 +180,7 @@ private theorem ambientStageStep_isBlowup (hres : Desingularization.Blowup.Stric
     (n : ℕ) (st : AmbientStage s n) (h : n < s.length) :
     Desingularization.Blowup.IsBlowupAlongIdealSheaf (ambientStageStep hres hno s hcen n st).2 (imageIdeal st.emb (s.center n)) := by
   unfold ambientStageStep
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Desingularization.Blowup.blowup.isBlowupAlongIdealSheaf_proj _
 
 private theorem ambientStageStep_emb_comp (hres : Desingularization.Blowup.StrictTransformIsBlowupOfClosedSubscheme.{u})
@@ -192,10 +192,10 @@ private theorem ambientStageStep_emb_comp (hres : Desingularization.Blowup.Stric
       s.map n ≫ st.emb := by
   unfold ambientStageStep
   by_cases h : n < s.length
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     exact ambientStepHom_comp hres hno s n h st.amb st.emb st.emb_isClosedImmersion
       (st.amb_isNoetherian (Nat.le_of_lt h)) (hcen n h)
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     exact Category.id_comp _
 
 private theorem ambientStageStep_ker (hres : Desingularization.Blowup.StrictTransformIsBlowupOfClosedSubscheme.{u})
@@ -207,7 +207,7 @@ private theorem ambientStageStep_ker (hres : Desingularization.Blowup.StrictTran
       Desingularization.Blowup.strictTransform (ambientStageStep hres hno s hcen n st).2
         (imageIdeal st.emb (s.center n)) st.emb.ker := by
   unfold ambientStageStep
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact ker_ambientStepHom hres hno s n h st.amb st.emb st.emb_isClosedImmersion
     (st.amb_isNoetherian (Nat.le_of_lt h)) (hcen n h)
 

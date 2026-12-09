@@ -7,16 +7,18 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvari
 variable {p : ℕ} [Fact p.Prime] {KK : Type u} [NormedField KK] [IsUltrametricDist KK]
   [CompleteSpace KK] [CharP KK p]
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem extensionBasis_mem_closedSubfield (Z : ReductionSetup p KK) (i : Fin Z.e) : Z.s i ∈ Z.Kc := by
   have h : (Z.s i) ∈ (Z.Kc : Set Z.K') := by
     rw [Z.Kc_eq]
     exact subset_closure (le_sup_right (a := Z.F.P) (Subfield.subset_closure ⟨i, rfl⟩))
   exact h
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem isSeparable_of_mem_sup_closure (Z : ReductionSetup p KK) (θ : Z.K') (hsep : IsSeparable Z.Kc θ) :
     ∀ x ∈ Z.Kc ⊔ Subfield.closure {θ}, IsSeparable Z.Kc x := by
   intro x hx
-  haveI : Algebra.IsSeparable Z.Kc (IntermediateField.adjoin Z.Kc ({θ} : Set Z.K')) :=
+  have : Algebra.IsSeparable Z.Kc (IntermediateField.adjoin Z.Kc ({θ} : Set Z.K')) :=
     (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable _ _).2 hsep
   have hle : Z.Kc ⊔ Subfield.closure {θ} ≤
       (IntermediateField.adjoin Z.Kc ({θ} : Set Z.K')).toSubfield := by
@@ -27,10 +29,11 @@ theorem isSeparable_of_mem_sup_closure (Z : ReductionSetup p KK) (θ : Z.K') (hs
       exact IntermediateField.mem_adjoin_simple_self Z.Kc θ
   exact IntermediateField.isSeparable_of_mem_isSeparable Z.Kc Z.K' (hle hx)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] in
 theorem isOrthonormalPBasis_extensionBasis_adjoin (hPB : OrthonormalPBasisTransfer.{u} p) (Z : ReductionSetup p KK) (θ : Z.K') (K1 : Subfield Z.K')
     (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ}) (hle : Z.Kc ≤ K1) (hsep : IsSeparable Z.Kc θ) :
     Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun i => (⟨Z.s i, hle (extensionBasis_mem_closedSubfield Z i)⟩ : K1)) := by
-  haveI : CompleteSpace Z.K' := Z.cpl.completeSpace_coe
+  have : CompleteSpace Z.K' := Z.cpl.completeSpace_coe
   have hP : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (Fin.elim0 : Fin 0 → Z.F.P) := isOrthonormalPBasis_empty fun x => by
     obtain ⟨y, hy, hyx⟩ := Z.F.perf x x.2
     exact ⟨⟨y, hy⟩, Subtype.ext hyx⟩
@@ -47,7 +50,8 @@ def frameMatrix {E : Type u} [NormedField E] {K1 : Subfield E} {m : ℕ} {c : Fi
 def relations (Z : ReductionSetup p KK) (K1 : Subfield Z.K') : Set (MvPolynomial (Fin Z.F.m) K1) :=
   {G | G.totalDegree ≤ Z.N ∧ MvPolynomial.eval₂ (Z.K'.subtype.comp K1.subtype) Z.h G = 0}
 
-theorem span_map_relations_eq (Z : ReductionSetup p KK) (θ : Z.K') (K1 : Subfield Z.K') (hle : Z.Kc ≤ K1)
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
+theorem span_map_relations_eq (Z : ReductionSetup p KK) (_ : Z.K') (K1 : Subfield Z.K') (hle : Z.Kc ≤ K1)
     (hθ₀ : Z.θ₀ ∈ K1) :
     Submodule.span Z.K' (MvPolynomial.map K1.subtype '' relations Z K1) = Submodule.span Z.K' Z.F.I := by
   apply le_antisymm
@@ -69,6 +73,7 @@ theorem span_map_relations_eq (Z : ReductionSetup p KK) (θ : Z.K') (K1 : Subfie
     · rw [MvPolynomial.eval₂_map] at he
       exact he
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] in
 theorem isWound_reductions_adjoin_root (hWoundInvariance : IsWoundInvariance.{u} p) (hPB : OrthonormalPBasisTransfer.{u} p) (Z : ReductionSetup p KK) (hW : IsWound (initialReductions Z.F.M Z.F.I))
     (θ : Z.K') (K1 : Subfield Z.K') (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ}) (hθ₀ : Z.θ₀ ∈ K1)
     (hsep : IsSeparable Z.Kc θ) (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K')

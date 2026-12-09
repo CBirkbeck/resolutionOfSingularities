@@ -9,9 +9,11 @@ variable {k K E : Type*} [Field k] [Field K] [Algebra k K] [NormedField E] [IsUl
 noncomputable def evalAtFamily (T : GaussFamily k E v N) (f : MvPolynomial (Fin N) K) : E :=
   eval₂ (T.ι : K →+* E) T.a f
 
+omit [IsUltrametricDist E] in
 theorem evalAtFamily_eq_eval₂ (T : GaussFamily k E v N) (f : MvPolynomial (Fin N) K) :
     evalAtFamily T f = eval₂ (T.ι : K →+* E) T.a f := rfl
 
+omit [IsUltrametricDist E] in
 theorem valuation_coeff_le_norm_evalAtFamily (T : GaussFamily k E v N) (f : MvPolynomial (Fin N) K) (m : Fin N →₀ ℕ) :
     v (f.coeff m) ≤ ‖evalAtFamily T f‖ := by
   rw [← T.norm_ι]; exact T.gauss.2 f m

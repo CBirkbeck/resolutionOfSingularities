@@ -22,9 +22,9 @@ theorem fstExponent_single_inl (i : σ) (m : ℕ) : fstExponent (Finsupp.single 
   classical
   ext j; rw [fstExponent_apply, Finsupp.single_apply, Finsupp.single_apply]; simp
 theorem sndExponent_single_inl (i : σ) (m : ℕ) : sndExponent (Finsupp.single (Sum.inl i : σ ⊕ σ') m) = 0 := by
-  ext j; simp [Finsupp.single_apply]
+  ext j; simp
 theorem fstExponent_single_inr (i : σ') (m : ℕ) : fstExponent (Finsupp.single (Sum.inr i : σ ⊕ σ') m) = 0 := by
-  ext j; simp [Finsupp.single_apply]
+  ext j; simp
 theorem sndExponent_single_inr (i : σ') (m : ℕ) : sndExponent (Finsupp.single (Sum.inr i : σ ⊕ σ') m) = Finsupp.single i m := by
   classical
   ext j; rw [sndExponent_apply, Finsupp.single_apply, Finsupp.single_apply]; simp

@@ -18,23 +18,26 @@ theorem norm_aeval_le_one (htriv : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1) {σ
     exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp hq)
   | mul_X p n hp =>
     rw [map_mul, MvPolynomial.aeval_X, norm_mul]
-    exact mul_le_one₀ hp (norm_nonneg _) (hW n)
+    exact (mul_le_of_le_one_left (norm_nonneg _) hp).trans (hW n)
 
+omit [IsUltrametricDist Ω] in
 theorem coeffsMem_sum {R : Subalgebra k Ω} {ι : Type*} (s : Finset ι) {F : ι → Polynomial Ω}
     (h : ∀ i ∈ s, CoeffsMem R (F i)) : CoeffsMem R (∑ i ∈ s, F i) :=
   coeffsMem_iff_mem_lifts.2 (Subsemiring.sum_mem _ fun i hi => coeffsMem_iff_mem_lifts.1 (h i hi))
 
+omit [IsUltrametricDist Ω] in
 theorem coeffsMem_pow {R : Subalgebra k Ω} {p : Polynomial Ω} (hp : CoeffsMem R p) (n : ℕ) :
     CoeffsMem R (p ^ n) :=
   coeffsMem_iff_mem_lifts.2 (pow_mem (coeffsMem_iff_mem_lifts.1 hp) n)
 
-theorem norm_eval_lt_one_of_weightedCoeff_lt_one {φ : Polynomial Ω} {r : ℝ} (hr : 0 < r) (h : ∀ i, weightedCoeff φ r i < 1) {u : Ω}
+theorem norm_eval_lt_one_of_weightedCoeff_lt_one {φ : Polynomial Ω} {r : ℝ} (_ : 0 < r) (h : ∀ i, weightedCoeff φ r i < 1) {u : Ω}
     (hu : ‖u‖ = r) : ‖φ.eval u‖ < 1 := by
   rw [eval_eq_sum_range]
   refine norm_sum_lt_of_forall_norm_lt _ _ zero_lt_one fun i _ => ?_
   rw [norm_mul, norm_pow, hu]
   exact h i
 
+omit [IsUltrametricDist Ω] in
 theorem exists_isLargestIndexOfWeightOne {φ : Polynomial Ω} {r : ℝ} (hlow : ∀ i, weightedCoeff φ r i ≤ 1)
     (hex : ∃ i, 1 ≤ i ∧ weightedCoeff φ r i = 1) : ∃ i₀, 1 ≤ i₀ ∧ IsLargestIndexOfWeightOne φ r i₀ := by
   classical
@@ -68,10 +71,12 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
   {K : IntermediateField k Ω} {C : MonomialChart (FormalFlows.normValuation Ω) K} {j : Fin C.c}
   {θ : Ω} {G : Polynomial (MvPolynomial C.CoordinateIndex k)} [IsAlgClosed Ω]
 
+omit [IsUltrametricDist Ω] [IsAlgClosed Ω] in
 theorem coe_aeval {σ : Type*} (W : σ → K) (g : MvPolynomial σ k) :
     ((MvPolynomial.aeval W g : K) : Ω) = MvPolynomial.aeval (fun l => (W l : Ω)) g :=
   congrArg (fun φ : MvPolynomial σ k →ₐ[k] Ω => φ g) (MvPolynomial.comp_aeval (R := k) (f := W) K.val)
 
+omit [IsUltrametricDist Ω] [IsAlgClosed Ω] in
 theorem algHom_eval₂_aeval_eq_eval_map {σ : Type*} (Q' : K →ₐ[k] Ω) (W : σ → K) (hW : ∀ l, Q' (W l) = W l)
     (H : Polynomial (MvPolynomial σ k)) (e : K) :
     Q' (H.eval₂ (MvPolynomial.aeval W).toRingHom e) =

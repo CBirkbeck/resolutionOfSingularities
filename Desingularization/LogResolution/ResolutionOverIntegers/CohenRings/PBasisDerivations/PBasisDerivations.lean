@@ -16,6 +16,7 @@ theorem isUnit_natCast_of_pos_of_lt_char {m : ℕ} (h0 : 0 < m) (hm : m < p) : I
   have := (isUnit_iff_ne_zero.mpr hz).map (ZMod.castHom (dvd_refl p) A)
   simpa using this
 
+omit hp in
 theorem derivation_apply_pow_char_eq_zero (D : Derivation ℤ A A) (a : A) : D (a ^ p) = 0 := by
   rw [Derivation.leibniz_pow]
   simp [nsmul_eq_mul, CharP.cast_eq_zero]
@@ -91,7 +92,7 @@ theorem coeff_eq_zero_of_sum_mul_monomial_eq_zero : ∀ (d : ℕ) (t : Fin d →
       have hm : D 0 (NilpotentLifting.monomial (fun j => t j.succ) α') = 0 := by
         unfold NilpotentLifting.monomial
         refine derivation_prod_eq_zero_of_forall _ _ _ (fun j _ => ?_)
-        rw [Derivation.leibniz_pow, hD, if_neg (Fin.succ_ne_zero j).symm]
+        rw [Derivation.leibniz_pow, hD, ite_eq_right (Fin.succ_ne_zero j).symm]
         simp
       rw [Derivation.leibniz, hc, hm]; simp
     have hs' : ∑ k : Fin p, t 0 ^ (k : ℕ) * g k = 0 := hsplit ▸ hs
@@ -99,7 +100,7 @@ theorem coeff_eq_zero_of_sum_mul_monomial_eq_zero : ∀ (d : ℕ) (t : Fin d →
       rw [← Fin.sum_univ_eq_sum_range (fun k => t 0 ^ k * (if h : k < p then g ⟨k, h⟩ else 0)) p, ← hs']
       refine sum_congr rfl (fun k _ => ?_)
       simp [k.2]
-    have hgz := coeff_eq_zero_of_sum_pow_mul_eq_zero p (D 0) (t 0) (by rw [hD, if_pos rfl]) p le_rfl
+    have hgz := coeff_eq_zero_of_sum_pow_mul_eq_zero p (D 0) (t 0) (by rw [hD, ite_eq_left rfl]) p le_rfl
       (fun k => if h : k < p then g ⟨k, h⟩ else 0)
       (fun k => by by_cases h : k < p <;> simp [h, hg0]) hsum
     have hgk : ∀ k : Fin p, g k = 0 := fun k => by simpa [k.2] using hgz k k.2
@@ -127,7 +128,7 @@ theorem exists_eq_sum_pow_mul_monomial_of_span_D {d : ℕ} (t : Fin d → A) (hF
     (hspan : Submodule.span A (Set.range fun i => KaehlerDifferential.D ℤ A (t i)) = ⊤) (a : A) :
     ∃ c : (Fin d → Fin p) → A, a = ∑ α, c α ^ p * NilpotentLifting.monomial t α := by
   classical
-  letI : Algebra (MvPolynomial (Fin d) ℤ) A := (MvPolynomial.aeval t).toRingHom.toAlgebra
+  let : Algebra (MvPolynomial (Fin d) ℤ) A := (MvPolynomial.aeval t).toRingHom.toAlgebra
   have ht : ∀ i, t i = algebraMap (MvPolynomial (Fin d) ℤ) A (MvPolynomial.X i) := by
     intro i; simp [RingHom.algebraMap_toAlgebra]
   have hD0 : ∀ x : A, KaehlerDifferential.D (MvPolynomial (Fin d) ℤ) A x = 0 := by

@@ -37,7 +37,7 @@ import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.Complet
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.CompleteNakayama.JacobianNormOfPolydiscSection
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.CompleteNakayama.JacobianNormLowerBound
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.CompleteNakayama.TiltChartComparison
-namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence
+namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence
 
 universe u w w'
 
@@ -47,10 +47,10 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 
 theorem existsTeichmullerApproximation : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsTeichmullerApproximation V := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.hasTeichmullerApproximation V
 
-theorem existsUniqueTeichmullerLift (n : ℕ) (S : Type w) [CommRing S] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsUniqueTeichmullerLift (p := p) (O := O) n S :=
+theorem existsUniqueTeichmullerLift' (n : ℕ) (S : Type w) [CommRing S] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsUniqueTeichmullerLift (p := p) (O := O) n S :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsUniqueTeichmullerLift n S
 
-theorem teichmullerLiftIsChartLift (n : ℕ) (S : Type w) [CommRing S] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TeichmullerLiftIsChartLift V n S :=
+theorem teichmullerLiftIsChartLift' (n : ℕ) (S : Type w) [CommRing S] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TeichmullerLiftIsChartLift V n S :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.teichmullerLiftIsChartLift V n S
 
 theorem distIsSymmetricUltrametric (n : ℕ) (S : Type w) [CommRing S] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.DistIsSymmetricUltrametric V n S :=
@@ -68,11 +68,11 @@ theorem correspondenceIffNearTeichmullerLift (n : ℕ) (S : Type w) [CommRing S]
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.correspondenceIffNearTeichmullerLift_of_untiltNormIsValuation V n S (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V)
 
 theorem everyPointCorrespondsToTilt (n : ℕ) (S : Type w) [CommRing S] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.EveryPointCorrespondsToTilt V n S :=
-  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.everyPointCorrespondsToTilt_of_untiltNormIsValuation V n S (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V) (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.isUnitOfDistinguishedDvd V) (teichmullerLiftIsChartLift V n S)
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.everyPointCorrespondsToTilt_of_untiltNormIsValuation V n S (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V) (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.isUnitOfDistinguishedDvd V) (teichmullerLiftIsChartLift' V n S)
 
 theorem correspondenceDistanceOfUniformNear (n : ℕ) (S : Type w) [CommRing S] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceDistanceOfUniformNear V n S :=
-  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.correspondenceDistanceOfUniformNear_of_untiltNormIsValuation V n S (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V) (distIsSymmetricUltrametric V n S) (existsUniqueTeichmullerLift n S)
-    (teichmullerLiftIsChartLift V n S) (correspondenceIffNearTeichmullerLift V n S)
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.correspondenceDistanceOfUniformNear_of_untiltNormIsValuation V n S (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V) (distIsSymmetricUltrametric V n S) (existsUniqueTeichmullerLift' n S)
+    (teichmullerLiftIsChartLift' V n S) (correspondenceIffNearTeichmullerLift V n S)
 
 theorem supOverOneUnitsGeCoeffUntilt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.SupOverOneUnitsGeCoeffUntilt V :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.supOverOneUnitsGeCoeffUntilt_of_untiltFieldIsValued V (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V) (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V)
@@ -131,7 +131,8 @@ theorem existsUntiltPointOfLiftOfBoundaryParameters : Desingularization.LogResol
 theorem existsChartLiftOfUntiltPoint : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartLiftOfUntiltPoint V Λ K κ Kb hB :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsChartLiftOfUntiltPoint_of_frobeniusLiftBase V Λ K κ Kb hB
 
-theorem existsTiltPointOfChartPoint : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsTiltPointOfChartPoint V Λ K κ Kb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsTiltPointOfChartPoint V Λ K κ Kb
+omit [IsLocalRing Λ] [CharP κ p] in
+theorem existsTiltPointOfChartPoint' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsTiltPointOfChartPoint V Λ K κ Kb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsTiltPointOfChartPoint V Λ K κ Kb
 
 end
 
@@ -139,8 +140,8 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
   (V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) (κ : Type u) [Field κ] [CharP κ p]
 
-theorem existsTiltPointOfTubePoint : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsTiltPointOfTubePoint V κ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsTiltPointOfTubePoint V κ
+theorem existsTiltPointOfTubePoint' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsTiltPointOfTubePoint V κ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsTiltPointOfTubePoint V κ
 
 end
 
-end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence
+end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence

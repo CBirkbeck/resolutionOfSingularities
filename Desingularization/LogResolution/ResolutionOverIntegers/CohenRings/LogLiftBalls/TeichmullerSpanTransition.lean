@@ -27,6 +27,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   unfold untiltNorm
   exact csInf_le (OrderBot.bddBelow _) ⟨c, hx, rfl⟩
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.UntiltNormSpanBounds.mem_span_teichmuller_one (ξ x : WittVector p O) :
     x ∈ Ideal.span ({WittVector.teichmuller p (1 : O), ξ} : Set (WittVector p O)) := by
   have h1 : (1 : WittVector p O) ∈
@@ -35,6 +36,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [Ideal.eq_top_of_isUnit_mem _ h1 isUnit_one]
   exact Submodule.mem_top
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.UntiltNormSpanBounds.mul_mem_span_teichmuller_mul (ξ D y : WittVector p O) (c d : O)
     (hD : D ∈ Ideal.span ({WittVector.teichmuller p d, ξ} : Set (WittVector p O)))
     (hy : y ∈ Ideal.span ({WittVector.teichmuller p c} : Set (WittVector p O))) :

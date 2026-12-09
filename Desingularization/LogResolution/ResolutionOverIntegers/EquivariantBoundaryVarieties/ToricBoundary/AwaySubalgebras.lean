@@ -5,12 +5,15 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem le_away (A : Subalgebra k K) (f : K) : A ≤ away A f :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem inv_mem_away (A : Subalgebra k K) (f : K) : f⁻¹ ∈ away A f :=
   Algebra.subset_adjoin (Or.inr rfl)
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem away_le_away_mul {A : Subalgebra k K} {b c : K} (hc : c ∈ A) (h0 : b * c ≠ 0) :
     away A b ≤ away A (b * c) := by
   unfold away
@@ -26,9 +29,11 @@ theorem away_le_away_mul {A : Subalgebra k K} {b c : K} (hc : c ∈ A) (h0 : b *
     exact Subalgebra.mul_mem _ (Algebra.subset_adjoin (Or.inl hc))
       (Algebra.subset_adjoin (Or.inr rfl))
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) :=
   ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact mul_mem ha.2.2 hb.2.2⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_isUnitIn_forall_finset_away {A R : Subalgebra k K} {ι : Type*} (s : Finset ι)
     (P : ι → Subalgebra k K → Prop) (hmono : ∀ i, ∀ B B' : Subalgebra k K, B ≤ B' → P i B → P i B')
     (hloc : ∀ i ∈ s, ∃ b ∈ A, IsUnitIn R b ∧ P i (away A b)) :

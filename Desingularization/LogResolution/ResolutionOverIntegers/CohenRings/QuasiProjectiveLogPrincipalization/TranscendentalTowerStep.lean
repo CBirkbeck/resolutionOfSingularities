@@ -47,6 +47,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} {F₀ : EquivariantBoundaryVariety k K 0} {N? : Option ℕ} {l : ℕ} (X' : FrameOverBase F₀ l K')
 variable {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.isAdmissibleIdeal_of_isStableOn {J : IdealSheaf k K'} (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsStableOn V t N? X' X'.F.X X'.F.X J) : X'.F.IsAdmissibleIdeal X'.F.X J :=
   ⟨h.1, h.2.1, h.2.2.1⟩
 
@@ -83,18 +84,18 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.isStableOnCube_idealMul_and_idealAdd (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization k) (hV : UntiltFieldIsValued V)
     (hAC : MonicPolynomialsHaveRoots V) (hBp : B.F.p = p) (i : ℕ) (a b : IdealSheaf k (T.Kf i))
     (ha : IsStableOnCube V t B T i a) (hb : IsStableOnCube V t B T i b) : IsStableOnCube V t B T i (idealMul a b) ∧ IsStableOnCube V t B T i (idealAdd a b) := by
-  haveI := faithfulSMul_field T i
+  have := faithfulSMul_field T i
   have h := stableClosedUnderMulAddIntegralClosure_of_frobeniusLiftBase hB hFN K (T.Kf i) p O V m t hAC hV B.F (some B.N) i (T.X' i) hBp ⟨B.N_pos, B.snc⟩ _ _ a b
     (((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.modelProperties k hB hFN).self _).1) (isOpenSubspace_self (T.X' i).F.var) ha hb
   exact ⟨h.1, h.2.1⟩
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.isStableOnCube_unitIdeal (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (hV : UntiltFieldIsValued V) (i : ℕ) : IsStableOnCube V t B T i unitIdeal := by
-  haveI := faithfulSMul_field T i
+  have := faithfulSMul_field T i
   exact isStableOn_unitIdeal (T.X' i) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties k hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.untiltPointHasSeminorm k t) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties k hB) hV
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.isStableOnCube_idealPow (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red s t φ) (hV : UntiltFieldIsValued V) (i : ℕ) (a : IdealSheaf k (T.Kf i)) (n : ℕ)
     (ha : IsStableOnCube V t B T i a) : IsStableOnCube V t B T i (idealPow a n) := by
-  haveI := faithfulSMul_field T i
+  have := faithfulSMul_field T i
   exact isStableOn_idealPow (T.X' i) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties k hB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.untiltPointHasSeminorm k t) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties k hB) hV ha n
 end
 

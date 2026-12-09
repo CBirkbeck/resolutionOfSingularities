@@ -52,7 +52,7 @@ theorem mem_map_C_of_X_mul_mem [DecidableEq σ] (i : σ) (f : MvPolynomial σ R)
   rw [MvPolynomial.mem_map_C_iff] at hf ⊢
   intro mm
   have h := hf (mm + Finsupp.single i 1)
-  rwa [coeff_X_mul', if_pos (by simp), add_tsub_cancel_right] at h
+  rwa [coeff_X_mul', ite_eq_left (by simp), add_tsub_cancel_right] at h
 end
 
 section

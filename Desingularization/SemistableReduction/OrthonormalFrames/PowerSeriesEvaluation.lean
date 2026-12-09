@@ -39,7 +39,7 @@ lemma norm_evalAt_sub_constantCoeff_le {a : σ → Q} {ρ : ℝ} (hρ0 : 0 ≤ �
     exact mul_nonneg hρ0 hc
   · rw [norm_mul]
     have h1 : ‖coeff I (f - C (constantCoeff f))‖ ≤ c := by
-      rw [map_sub, coeff_C, if_neg hI, sub_zero]; exact hf I
+      rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]; exact hf I
     have hdeg : I.degree ≠ 0 := by
       intro h
       exact hI ((Finsupp.degree_eq_zero_iff I).mp h)

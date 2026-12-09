@@ -22,12 +22,12 @@ theorem derivative_aeval_optionElim {R S : Type*} [CommRing R] [CommRing S] [Alg
       MvPolynomial.aeval (fun o => Option.elim o (X : S[X]) fun i => C (w i)) (MvPolynomial.pderiv none q) := by
   classical
   induction q using MvPolynomial.induction_on with
-  | C a => simp [MvPolynomial.pderiv_C, Polynomial.algebraMap_apply]
-  | add p q hp hq => simp only [map_add, derivative_add, hp, hq]
+  | C a => simp [Polynomial.algebraMap_apply]
+  | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p i hp =>
     rw [map_mul, derivative_mul, hp, MvPolynomial.pderiv_mul, map_add, map_mul, map_mul]
     cases i with
-    | none => simp [MvPolynomial.pderiv_X_self]
+    | none => simp
     | some j => simp [MvPolynomial.pderiv_X_of_ne (show (some j : Option σ) ≠ none by simp)]
 
 end Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.EtaleLogCharts

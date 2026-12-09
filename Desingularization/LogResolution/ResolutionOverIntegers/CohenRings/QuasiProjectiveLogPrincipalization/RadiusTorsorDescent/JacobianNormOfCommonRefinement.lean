@@ -80,6 +80,7 @@ theorem untiltNorm_isChartLift_map_logLift {π : IdealSheaf Λ K} {U U' : PointS
     (fun a ha ha'' s hs => hM a ha ha'' s hs) hj''
   rw [untiltNorm_isChartLift_eq h₀ hj' D, RingHom.comp_apply, RingHom.comp_apply, untiltNorm_logLift_definingEquation]
 
+omit [Fact (Nat.Prime p)] in
 theorem logLift_compatible_comp {π : IdealSheaf Λ K} {U U' U'' : PointSpace Λ K} {c : ZariskiChart p π U} {c' : ZariskiChart p π U'}
     {c'' : ZariskiChart p π U''} {L : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p c.C c'.C} {M : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p c'.C c''.C}
     {N : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.LogLift p c.C c''.C} (hN : N.Φ = M.Φ.comp L.Φ) (hA : c.A ≤ c'.A)
@@ -108,6 +109,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable (Vp : PerfectCompleteValuation p O) {m : ℕ} (t : Fin m → Λ) {j : ℕ} (F : EquivariantBoundaryVariety Λ K j)
 
 set_option maxHeartbeats 800000 in
+omit [FaithfulSMul Λ K] in
 theorem untiltNorm_jacobian_eq_of_common_refinement (hAC : MonicPolynomialsHaveRoots Vp) (hI : JacobianNormEqOneAtPoints (Vp := Vp) (t := t) F) {V W : PointSpace Λ K} (hV : IsSncInvariantOpen F V)
     (hW : IsSncInvariantOpen F W) {P : UntiltPoint Vp Λ K t} (hPW : P ∈ boundaryPoints (Vp := Vp) (t := t) F W)
     (hPV : P ∈ boundaryPoints (Vp := Vp) (t := t) F V)

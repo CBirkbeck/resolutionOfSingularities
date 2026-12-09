@@ -17,7 +17,7 @@ noncomputable def constantCoeffModPrime : polynomialChart A v →+* A ⧸ p₀ :
 noncomputable def adjoinPrime : Ideal (polynomialChart A v) := RingHom.ker (constantCoeffModPrime A hind p₀)
 
 theorem adjoinPrime_isPrime [hp : p₀.IsPrime] : (adjoinPrime A hind p₀).IsPrime := by
-  letI : Nontrivial (A ⧸ p₀) := Ideal.Quotient.nontrivial_iff.mpr hp.ne_top
+  let : Nontrivial (A ⧸ p₀) := Ideal.Quotient.nontrivial_iff.mpr hp.ne_top
   exact RingHom.ker_isPrime (constantCoeffModPrime A hind p₀)
 
 theorem mem_adjoinPrime_algebraMap_iff (a : A) : (⟨algebraMap K K' (a : K), algebraMap_mem_polynomialChart A v a⟩ : polynomialChart A v) ∈ adjoinPrime A hind p₀ ↔ a ∈ p₀ := by
@@ -55,17 +55,21 @@ variable [FaithfulSMul k K] [FaithfulSMul k K']
 theorem le_localizationAt {L : Type u} [Field L] [Algebra k L] (B : Subalgebra k L) (q : Ideal B) : B ≤ localizationAt B q :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isUnitIn_localizationAt_adjoinPrime_iff [p₀.IsPrime] (b : polynomialChart A v) :
     IsUnitIn (localizationAt (polynomialChart A v) (adjoinPrime A hind p₀)) (b : K') ↔ b ∉ adjoinPrime A hind p₀ :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnitFace.isUnitIn_localizationAt_iff (adjoinPrime_isPrime A hind p₀) b
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem localizationAt_adjoinPrime_mem_spec [p₀.IsPrime] : localizationAt (polynomialChart A v) (adjoinPrime A hind p₀) ∈ spec (polynomialChart A v) := ⟨_, adjoinPrime_isPrime A hind p₀, rfl⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isUnitIn_localizationAt_adjoinPrime_algebraMap_iff [p₀.IsPrime] (a : A) :
     IsUnitIn (localizationAt (polynomialChart A v) (adjoinPrime A hind p₀)) (algebraMap K K' (a : K)) ↔ a ∉ p₀ := by
   rw [← mem_adjoinPrime_algebraMap_iff A hind p₀ a]
   exact isUnitIn_localizationAt_adjoinPrime_iff A hind p₀ ⟨_, algebraMap_mem_polynomialChart A v a⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem comapBase_localizationAt_adjoinPrime_dominates [p₀.IsPrime] : Dominates (comapBase (K := K) (localizationAt (polynomialChart A v) (adjoinPrime A hind p₀))) (localizationAt A p₀) := by
   have hU : ∀ b : A, b ∉ p₀ → IsUnitIn (localizationAt (polynomialChart A v) (adjoinPrime A hind p₀)) (algebraMap K K' (b : K)) :=
     fun b hb => (isUnitIn_localizationAt_adjoinPrime_algebraMap_iff A hind p₀ b).2 hb

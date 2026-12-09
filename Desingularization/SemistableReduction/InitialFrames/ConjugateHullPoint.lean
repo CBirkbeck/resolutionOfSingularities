@@ -76,8 +76,8 @@ theorem boundedPointIsConjugateHullPoint_of_hasFiniteTatePresentation {k : Type 
     obtain ⟨mk, hmk, hev⟩ := exists_minpoly_coeff_eq_evalAt i hi hO ζ hζ hKA ψ hψ hψK hwA hMT hMI hac E.big.sph E.big.onto
       T.sph hcard T.small.2 hAc hw D.b hbA hspan hgE b' hb' hspanE ⟨y, hyA⟩ hy1
     have hint := isIntegral_of_isAlgebraic _ (isAlgebraic_pointEval i hi hO ζ hζ hKA ψ hψ hψK hwA hAc hw D.b hbA hspan ⟨y, hyA⟩)
-    refine ⟨_, mk, hmk, ?_, sum_evalAt_mul_pow_eq_zero i hi hO ζ hζ hKA ψ hψ hψK hwA hAc hw ⟨y, hyA⟩ mk hmk hev⟩
-    refine eq_one_of_evalAt_map_eq_one (hO := hO) (ζ := ζ) (hζ := hζ) (ψ := ψ) (hwA := hwA) ((constEmbedding hO ζ).comp i) hG
+    refine ⟨_, mk, hmk, ?_, sum_evalAt_mul_pow_eq_zero i hO ζ hζ hKA ψ hψ hψK hwA hAc hw ⟨y, hyA⟩ mk hmk hev⟩
+    refine eq_one_of_evalAt_map_eq_one (hO := hO) (ζ := ζ) (ψ := ψ) (hwA := hwA) ((constEmbedding hO ζ).comp i) hG
       (fun x => ⟨i x, rfl⟩) (fun x => by rw [RingHom.comp_apply, norm_constEmbedding hO ζ hζ, hi])
       (hmk _).1 ?_
     rw [hev, (minpoly.monic hint).coeff_natDegree]; rfl
@@ -88,7 +88,7 @@ theorem boundedPointIsConjugateHullPoint_of_hasFiniteTatePresentation {k : Type 
   set y₀' : A := ⟨y₀, hy₀A⟩ with hy₀'
   obtain ⟨mk, hmk, hev⟩ := exists_minpoly_coeff_eq_evalAt i hi hO ζ hζ hKA ψ hψ hψK hwA hMT hMI hac E.big.sph E.big.onto
     T.sph hcard T.small.2 hAc hw D.b hbA hspan hgE b' hb' hspanE y₀' hy₀1
-  have hrelP := sum_evalAt_mul_pow_eq_zero i hi hO ζ hζ hKA ψ hψ hψK hwA hAc hw y₀' mk hmk hev
+  have hrelP := sum_evalAt_mul_pow_eq_zero i hO ζ hζ hKA ψ hψ hψK hwA hAc hw y₀' mk hmk hev
   have hmemE : ∀ j, Desingularization.NonarchimedeanAnalysis.evalTsum w (mk j) ∈ A := fun j =>
     evalAt_mem_of_isClosed hAc hw hwA (hmk j).1 (fun I => hKA _ ((hmk j).2 I).1)
   have hχe : ∀ j, χ ⟨Desingularization.NonarchimedeanAnalysis.evalTsum w (mk j), hmemE j⟩ = Desingularization.NonarchimedeanAnalysis.evalTsum ω (map i (mk j)) := by

@@ -61,12 +61,12 @@ theorem exists_isCentredPoint_extend_restrictSecondChart [CompleteSpace Ω] (Z :
       rw [hf, div_mul_cancel₀ _ h0])
     have hhn : ‖h‖ = 1 := by
       have h1' : ‖h‖₊ = 1 := hh1
-      rw [← coe_nnnorm, h1', NNReal.coe_one]
+      rw [← coe_nnNorm, h1', NNReal.coe_one]
     have hn : ‖ρ₀ hR‖ = 1 := by
       rw [← hhn]; exact HenselianExtensionMap.norm_eq_of_norm_sub_lt (by rw [hhn]; exact h3 hR)
     have hnn : normValuation Ω (ρ₀ hR) = 1 := by
       show ‖ρ₀ hR‖₊ = 1
-      exact NNReal.eq (by rw [coe_nnnorm, hn, NNReal.coe_one])
+      exact NNReal.eq (by rw [coe_nnNorm, hn, NNReal.coe_one])
     have hρ0 : ρ₀ hR ≠ 0 := by intro e; rw [e, norm_zero] at hn; exact zero_ne_one hn
     have e : ρ₀ f = ρ₀ gR / ρ₀ hR := by rw [eq_div_iff hρ0, ← map_mul, hfe]
     show ρ₀ f ∈ localizationSetAtCenter (normValuation Ω) B'

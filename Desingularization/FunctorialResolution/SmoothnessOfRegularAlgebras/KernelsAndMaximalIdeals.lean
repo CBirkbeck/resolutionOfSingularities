@@ -12,10 +12,12 @@ variable {P S : Type u} [CommRing P] [IsLocalRing P] [IsNoetherianRing P] [CommR
   [IsRegularLocalRing S] (φ : P →+* S) (hφ : Function.Surjective φ)
 include hφ
 
+omit [IsNoetherianRing P] in
 theorem comap_maximalIdeal_eq : (maximalIdeal S).comap φ = maximalIdeal P := by
   have hmax : ((maximalIdeal S).comap φ).IsMaximal := Ideal.comap_isMaximal_of_surjective φ hφ
   exact IsLocalRing.eq_maximalIdeal hmax
 
+omit [IsNoetherianRing P] in
 theorem ker_le_maximalIdeal : RingHom.ker φ ≤ maximalIdeal P := by
   intro x hx
   rw [← comap_maximalIdeal_eq φ hφ, Ideal.mem_comap, (RingHom.mem_ker).1 hx]
@@ -28,10 +30,10 @@ theorem eq_ker_of_le_of_card_le (J : Ideal P) (hJ : J ≤ RingHom.ker φ) (G : F
   have hJm : J ≤ maximalIdeal P := hJ.trans (ker_le_maximalIdeal φ hφ)
   have hJtop : J ≠ ⊤ := fun h =>
     (IsLocalRing.maximalIdeal.isMaximal P).ne_top (top_le_iff.1 (h ▸ hJm))
-  haveI : Nontrivial (P ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr hJtop
+  have : Nontrivial (P ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr hJtop
   let π : P →+* P ⧸ J := Ideal.Quotient.mk J
   have hπ : Function.Surjective π := Ideal.Quotient.mk_surjective
-  haveI : IsLocalRing (P ⧸ J) := IsLocalRing.of_surjective' π hπ
+  have : IsLocalRing (P ⧸ J) := IsLocalRing.of_surjective' π hπ
   let ψ : P ⧸ J →+* S := Ideal.Quotient.lift J φ (fun a ha => hJ ha)
   have hψ : Function.Surjective ψ := Ideal.Quotient.lift_surjective_of_surjective J _ hφ
   have hmQ : maximalIdeal (P ⧸ J) = Ideal.span ((G.image π : Finset (P ⧸ J)) : Set (P ⧸ J)) := by
@@ -56,7 +58,7 @@ theorem eq_ker_of_le_of_card_le (J : Ideal P) (hJ : J ≤ RingHom.ker φ) (G : F
   have hdimS : ringKrullDim S ≤ ringKrullDim (P ⧸ J) := ringKrullDim_le_of_surjective ψ hψ
   have hregS : ((Submodule.spanFinrank (maximalIdeal S) : ℕ) : WithBot ℕ∞) = ringKrullDim S :=
     IsRegularLocalRing.spanFinrank_maximalIdeal
-  haveI hregQ : IsRegularLocalRing (P ⧸ J) :=
+  have hregQ : IsRegularLocalRing (P ⧸ J) :=
     IsRegularLocalRing.of_spanFinrank_maximalIdeal_le _ (hQS.trans (hregS ▸ hdimS))
   have hker : RingHom.ker ψ = ⊥ := by
     by_contra hne
@@ -167,8 +169,8 @@ theorem ker_inf_maximalIdeal_sq_le : RingHom.ker φ ⊓ maximalIdeal P ^ 2 ≤ m
         rw [Ideal.span_le, Set.singleton_subset_iff]
         exact hxmm
   have hmle' : maximalIdeal P ≤ Ideal.span (G : Set P) ⊔ J :=
-    Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-      (IsLocalRing.maximalIdeal_le_jacobson ⊥) hmle
+    Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+      (((IsLocalRing.maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot) hmle
   have hJeq : J = K := eq_ker_of_le_of_card_le φ hφ J hJK G hGcard hGm hmle'
   have hle : K.spanFinrank ≤ (Tf.erase t0).card := by
     rw [← hJeq]

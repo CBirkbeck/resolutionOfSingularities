@@ -62,10 +62,12 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
   Ideal.comap (RingHom.codRestrict ((algebraMap K K').comp (B.val : B →ₐ[k] K).toRingHom) S
     (fun x => hB x x.2)) (IsLocalRing.maximalIdeal S)
 
+omit [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltPointOfRingHom.comapMaximalIdeal_isPrime (S : Subalgebra k K') [IsLocalRing S] (B : Subalgebra k K)
     (hB : ∀ x ∈ B, algebraMap K K' x ∈ S) : (comapMaximalIdeal S B hB).IsPrime :=
   Ideal.IsPrime.comap _
 
+omit [IsScalarTower k K K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltPointOfRingHom.mem_comapMaximalIdeal {S : Subalgebra k K'} [IsLocalRing S] {B : Subalgebra k K}
     {hB : ∀ x ∈ B, algebraMap K K' x ∈ S} (b : B) : b ∈ comapMaximalIdeal S B hB ↔ ¬ IsUnitIn S (algebraMap K K' (b : K)) := by
   unfold comapMaximalIdeal

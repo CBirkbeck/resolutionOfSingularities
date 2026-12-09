@@ -68,6 +68,7 @@ theorem exists_ringHom_localization_comp_eq_evalOfSpanEq (z : Ideal (ChartQuotie
     rw [← hs] at hy
     exact y.2 (hs ▸ hz s ((untiltRingNorm_mk V hξ _).symm.trans_lt hy)), fun b => IsLocalization.lift_eq _ b⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_mem_quotientPrime_iff {z : Ideal S'} (hz : C.definingEquation p ∈ z) (s : S') : Ideal.Quotient.mk _ s ∈ quotientPrime C z ↔ s ∈ z := by
   rw [← Ideal.mem_comap, Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot, Ideal.mk_ker,
     sup_eq_left.2 ((Ideal.span_singleton_le_iff_mem z).2 hz)]

@@ -13,6 +13,7 @@ def UnitPolydiscAut : Type u := {τ : Fin j → PolydiscSeries j P // IsPolydisc
 
 variable {j P}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_isAdmissibleSubst_of_isPolydiscAutomorphism {τ σ' : Fin j → PolydiscSeries j P} (hτ : IsPolydiscAutomorphism τ) (hσ : IsPolydiscAutomorphism σ') :
     ∃ ρ, 0 ≤ ρ ∧ ρ < 1 ∧ IsAdmissibleSubst ρ τ ∧ IsAdmissibleSubst ρ σ' := by
   obtain ⟨ρ1, h10, h11, ha1⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hτ
@@ -34,6 +35,7 @@ noncomputable instance instOneAutomorphisms : One (UnitPolydiscAut j P) :=
 
 lemma unitPolydiscAut_mul_val (a b : UnitPolydiscAut j P) (m : Fin j) : (a * b).1 m = comp b.1 (a.1 m) := rfl
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma unitPolydiscAut_one_val (m : Fin j) : (1 : UnitPolydiscAut j P).1 m = X m := rfl
 
 lemma unitPolydiscAut_mul_assoc (a b c : UnitPolydiscAut j P) : a * b * c = a * (b * c) := by
@@ -78,7 +80,7 @@ lemma mapAutOfIsometry_symm_apply (g : P ≃+* P) (hg : ∀ x, ‖g x‖ = ‖x�
   funext m
   simp only [mapAutOfIsometry_val]
   ext J
-  simp [coeff_map]
+  simp
 
 lemma comp_unitPolydiscAut_mul (a b : UnitPolydiscAut j P) {f : PolydiscSeries j P} (hf : HasBoundedCoeffs f) :
     comp (a * b).1 f = comp b.1 (comp a.1 f) := (comp_comp b.2 a.2 hf).symm

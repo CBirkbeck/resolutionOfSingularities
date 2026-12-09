@@ -10,6 +10,7 @@ variable {K : Type u} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 namespace OrthonormalFlagBasis
 variable {S : SimpleRootSetup K} {N : ℕ} (W : OrthonormalFlagBasis S N)
 
+omit [CompleteSpace K] in
 theorem finite_residue_image_of_mem_span (hfin : ∀ i, {r : Desingularization.NonarchimedeanAnalysis.NormResidueField K | ∃ σ ∈ imageFixingIsometrySubgroup S, r = residue (σ ⟨W.w i, W.basis_mem i⟩ : K)}.Finite)
     {y : K} (hy : y ∈ Submodule.span S.P (Set.range W.w)) (hy1 : ‖y‖ ≤ 1) :
     {r : Desingularization.NonarchimedeanAnalysis.NormResidueField K | ∃ σ ∈ imageFixingIsometrySubgroup S, r = residue (σ ⟨y, W.mem_compositumClosureAdjoinRoot_of_mem_span hy⟩ : K)}.Finite := by
@@ -38,7 +39,7 @@ theorem finite_residue_image_of_mem_span (hfin : ∀ i, {r : Desingularization.N
   rw [hyH, map_sum, AddSubmonoidClass.coe_finsetSum,
     residue_sum _ _ fun k _ => by
       rw [map_mul, Subfield.coe_mul, norm_mul, hσ'.iso, hσ'.iso]
-      exact mul_le_one₀ (he1 k) (norm_nonneg _) (W.norm_basis_le_one k)]
+      exact (mul_le_of_le_one_left (norm_nonneg _) (he1 k)).trans (W.norm_basis_le_one k)]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [map_mul, Subfield.coe_mul, residue_mul (by rw [hσ'.iso]; exact he1 k) (by rw [hσ'.iso]; exact W.norm_basis_le_one k),
     hres]

@@ -27,39 +27,46 @@ section
 variable (hC : BallAppending.OrderCalculus k) (A : LocalizedFrame k) {t W₁ J : IdealSheaf k A.K} {D : ℕ → IdealSheaf k A.K} (d : ℕ → ℕ)
 include hC
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_weightedPowIdeal (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (L n : ℕ) : A.IsStable (weightedPowIdeal t W₁ d L n) := by
   have h := (hC.see.st A).2.2
   exact (h _ _ (h W₁ _ hW₁ ((h t t ht ht).2.2 (d n))).1 (h W₁ _ hW₁ ((h t t ht ht).2.2 (d n))).1).2.2 _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_powDivIdeal (hD : ∀ n, A.IsStable (D n)) (L n : ℕ) : A.IsStable (powDivIdeal D L n) :=
   ((hC.see.st A).2.2 _ _ (hD n) (hD n)).2.2 _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_pairIdeal (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hD : ∀ n, A.IsStable (D n)) (L n m : ℕ) :
     A.IsStable (crossSumIdeal t W₁ D d L n m) := by
   have h := (hC.see.st A).2.2
   exact (h _ _ (h _ _ (isStable_weightedPowIdeal hC A d ht hW₁ L m) (isStable_powDivIdeal hC A hD L n)).1
     (h _ _ (isStable_weightedPowIdeal hC A d ht hW₁ L n) (isStable_powDivIdeal hC A hD L m)).1).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_of_mem_principalizedIdeals (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hJ : A.IsStable J) (hD : ∀ n, A.IsStable (D n)) (ν : ℕ) :
     ∀ I ∈ principalizedIdeals t W₁ J D d ν, A.IsStable I := by
   intro I hI
   simp only [principalizedIdeals, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_map] at hI
   rcases hI with rfl | ⟨n, -, hn⟩ | ⟨n, -, m, -, rfl⟩
   · exact hJ
-  · simp only [List.mem_cons, List.not_mem_nil, or_false] at hn
+  · simp only [List.not_mem_nil, or_false] at hn
     rcases hn with rfl | rfl
     · exact isStable_weightedPowIdeal hC A d ht hW₁ _ _
     · exact isStable_powDivIdeal hC A hD _ _
   · exact isStable_pairIdeal hC A d ht hW₁ hD _ _ _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] hC in
 theorem weightedPowIdeal_mem_principalizedIdeals (ν : ℕ) {n : ℕ} (hn : n ≤ ν) : weightedPowIdeal t W₁ d ν.factorial n ∈ principalizedIdeals t W₁ J D d ν := by
   simp only [principalizedIdeals, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_range]
   exact Or.inr (Or.inl ⟨n, by omega, by simp⟩)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] hC in
 theorem powDivIdeal_mem_principalizedIdeals (ν : ℕ) {n : ℕ} (hn : n ≤ ν) : powDivIdeal D ν.factorial n ∈ principalizedIdeals t W₁ J D d ν := by
   simp only [principalizedIdeals, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_range]
   exact Or.inr (Or.inl ⟨n, by omega, by simp⟩)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] hC in
 theorem pairIdeal_mem_principalizedIdeals (ν : ℕ) {n m : ℕ} (hn : n ≤ ν) (hm : m ≤ ν) :
     crossSumIdeal t W₁ D d ν.factorial n m ∈ principalizedIdeals t W₁ J D d ν := by
   simp only [principalizedIdeals, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_range, List.mem_map]

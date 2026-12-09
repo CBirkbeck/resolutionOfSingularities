@@ -104,7 +104,7 @@ theorem exists_finset_radius_le_of_isTight (A : FormalFlow L) (hT : A.IsTight A.
   refine ⟨{f, axisCoeff A e f}, fun Q L' hQ A' hTr hS => ?_⟩
   have hf := hS f (by simp)
   have hc := hS (axisCoeff A e f) (by simp)
-  have hfpos : 0 < ‖(f : Ω)‖₊ := nnnorm_pos.mpr hf0
+  have hfpos : 0 < ‖(f : Ω)‖₊ := nnNorm_pos.mpr hf0
   refine (radius_le_sSup_invariantRadiusSet A').trans (csSup_le (invariantRadiusSet_nonempty A') fun t ht => ?_)
   have h := norm_coeff_mul_pow_le_of_isTransport hTr f e hf hc ht.2
   rw [← heq] at h

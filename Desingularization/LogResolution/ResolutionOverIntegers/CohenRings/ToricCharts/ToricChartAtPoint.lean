@@ -9,8 +9,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.Torus
 universe u
 
 theorem existsToricChartAtPointOfChartAxioms (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : ExistsToricChartAtPointOfToricChartIsLogRegular Λ := by
-  intro p _ κ _ _ red ee m sb t ph hW hB hE hG
-  intro K _ _ _ π A R p' hp hpu hA hR hS hpπ htπ hPS hgood C
+  intro p _ κ _ _ red ee m sb t ph hW hB hE hG K _ _ _ π A R p' hp hpu hA hR hS hpπ htπ hPS hgood C
   have hAR : A ≤ R := (hB.spec_iff.1 hR).2.1
   by_cases h1 : (1 : K) ∈ π R
   · obtain ⟨S, -, hSA, hgen⟩ := hS
@@ -61,8 +60,7 @@ theorem existsToricChartAtPointOfChartAxioms (Λ : Type u) [CommRing Λ] [IsLoca
       exact ⟨C', φ, hQ, hU⟩
 
 theorem existsFacePrimeOfChartAxioms (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : ExistsFacePrimeOfToricChartMonomial Λ := by
-  intro p _ κ _ _ red ee m sb t ph hW hB hE hM
-  intro K _ _ _ π A R p' hp hpu hA hR hS hpπ htπ hPS C F hFQ hface
+  intro p _ κ _ _ red ee m sb t ph hW hB hE hM K _ _ _ π A R p' hp hpu hA hR hS hpπ htπ hPS C F hFQ hface
   have hF := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.toricChartFaceIdealIsPrime_of_monomialProperties Λ hM
   by_cases h1 : (1 : K) ∈ π R
   · have hC0 : ∀ a ∈ C.Q, a = 0 := eq_zero_of_mem_monoid_of_one_mem_spanIn C (Submodule.subset_span h1)

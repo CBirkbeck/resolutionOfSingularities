@@ -58,7 +58,7 @@ theorem mem_span_of_sum_mul_mem_span_sq {B : Type*} [CommRing B] [IsRegularLocal
       exact absurd h' (notMem_span_image_of_linearIndependent_toCotangent r hr hli _ hkS)
     · exact Ideal.Quotient.eq_zero_iff_mem.mp h
   have hsq : Ideal.span (Set.range r) ^ 2 ≤ monomialDegreeIdeal r Finset.univ 2 := by
-    rw [pow_two, Ideal.span_mul_span', Ideal.span_le]
+    rw [pow_two, Ideal.span_mul_span, Ideal.span_le]
     rintro _ ⟨_, ⟨j, rfl⟩, _, ⟨k, rfl⟩, rfl⟩
     have : r j * r k = monomial r (Pi.single j 1 + Pi.single k 1) := by
       rw [monomial_add, monomial_single, monomial_single]
@@ -77,7 +77,7 @@ theorem mem_span_of_sum_mul_mem_span_sq {B : Type*} [CommRing B] [IsRegularLocal
     simp only [cf]
     rw [Finset.sum_eq_single j]
     · simp
-    · intro k _ hk; rw [if_neg (fun h => hk (hsingle _ _ h).symm)]
+    · intro k _ hk; rw [ite_eq_right (fun h => hk (hsingle _ _ h).symm)]
     · simp
   have hsum : ∑ a ∈ T, monomial r a * cf a = ∑ j, f j * r j := by
     rw [Finset.sum_image (fun j _ k _ h => hsingle j k h)]

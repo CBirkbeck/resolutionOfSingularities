@@ -13,6 +13,7 @@ variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω �
 
 namespace ChartEnlargement
 
+omit [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] in
 theorem isDominatedBy_of_monomial_denominators {K : IntermediateField k Ω} (C₁ C : MonomialChart w K) {B₁ A : Subalgebra k Ω} (t : Finset Ω)
     (hR₁ : C₁.R = localizationAtCenterSubalgebra w B₁) (hA : A = B₁ ⊔ Algebra.adjoin k (t : Set Ω)) (hCA : C.HasMonomialDenominatorsOver A)
     (hfr : ∀ g ∈ t, ∃ a ∈ B₁, ∃ b ∈ B₁, (b ≠ 0 → C.IsMonomial b) ∧ g = a / b)
@@ -34,6 +35,7 @@ theorem isDominatedBy_of_monomial_denominators {K : IntermediateField k Ω} (C�
 end ChartEnlargement
 open Desingularization.SemistableReduction.Charts.ChartEnlargement
 
+omit [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] in
 theorem localMonomializationSingleModelAndDirected_of_existsToricRefinement (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) (hT : ExistsToricRefinement k Ω w) :
     Desingularization.SemistableReduction.LocalMonomialization.LocalMonomializationSingleModelAndDirected k Ω w := by
   classical

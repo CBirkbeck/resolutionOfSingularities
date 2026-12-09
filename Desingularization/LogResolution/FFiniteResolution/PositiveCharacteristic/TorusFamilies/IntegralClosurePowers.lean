@@ -47,6 +47,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_wallValuationRings_iff (hB : SubalgebraSpecProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : IdealSheaf k A.K}
     (hc : IsCubeOneVariable A B i μ N) {D R₀ : Subalgebra k A.K} (hR₀ : R₀ ∈ spec D) {f g : A.K} (hf : f ≠ 0) (hg : g ≠ 0)
     (ha : pullback A.space a R₀ = spanIn R₀ {f}) (hb : pullback A.space b R₀ = spanIn R₀ {g}) (O : Subalgebra k B.K) :
@@ -77,6 +78,7 @@ theorem mem_wallValuationRings_iff (hB : SubalgebraSpecProperties k) {A B : Loca
     rw [ha, hb, spanIn_image_spanIn_singleton i i f hR (fun r => map_mul i r f), spanIn_image_spanIn_singleton i _ g hR hφ]
     rw [hwf, spanIn_singleton_unit_mul hwO]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_ne_zero_map_mem_integralClosureIdeal_pow (hIc : IntegralClosureProperties k) (hB : SubalgebraSpecProperties k) {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
     {i : K →ₐ[k] K'} {μ : K'} {G : TorusGrading k K' 1}
     (hG : ∀ l, (G.pc l : Set K') = {x | HasWeight i μ (l 0) x}) {D : Subalgebra k K} {M : ℕ} {c : K} (hc0 : c ≠ 0)

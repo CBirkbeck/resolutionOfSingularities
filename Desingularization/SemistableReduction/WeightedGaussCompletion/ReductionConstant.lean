@@ -26,7 +26,7 @@ theorem reductionConstant_of_existsFrameOverEtaleExtension {p : ℕ} [Fact p.Pri
     rw [e]
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun c _ => ?_
     rw [norm_mul]
-    exact mul_le_one₀ (hWM b c).1 (norm_nonneg _) (Z.x_le c)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hWM b c).1).trans (Z.x_le c)
   have hxN : ∀ b, x' b ∈ N := fun b =>
     N.sum_mem fun l _ => N.mul_mem (hKN (M' b l).2) (hLN (Z.h_mem l))
   have hFEN : Z.compositum ≤ N := by
@@ -44,7 +44,7 @@ theorem reductionConstant_of_existsFrameOverEtaleExtension {p : ℕ} [Fact p.Pri
       obtain ⟨x, _, rfl⟩ := Subfield.mem_map.1 hz
       exact hKN x.2
   have hHH : ∀ y : O, (y : KK) ∈ Z.compositum.topologicalClosure → ρ y ∈ C :=
-    reduction_mem_of_mem_topologicalClosure hO hC hsmall Z.compositum hFEN hFE
+    reduction_mem_of_mem_topologicalClosure hO hsmall Z.compositum hFEN hFE
   have hKc : ∀ z : Z.K', z ∈ Z.Kc → (z : KK) ∈ Z.compositum.topologicalClosure := by
     intro z hz
     have hz' : z ∈ closure ((Z.F.P ⊔ Subfield.closure (Set.range Z.s) : Subfield Z.K') : Set Z.K') := by
@@ -55,7 +55,7 @@ theorem reductionConstant_of_existsFrameOverEtaleExtension {p : ℕ} [Fact p.Pri
           ((le_sup_left : Z.F.P.map Z.K'.subtype ≤ Z.F.P.map Z.K'.subtype ⊔ Z.L)
             (Subfield.mem_map.2 ⟨w, hw, rfl⟩))
       · rintro _ ⟨i, rfl⟩; exact Subfield.mem_comap.2 (Z.s_mem i)
-    exact map_mem_closure continuous_subtype_val hz' fun w hw => Subfield.mem_comap.1 (hle hw)
+    exact map_mem_closure continuous_subtypeVal hz' fun w hw => Subfield.mem_comap.1 (hle hw)
   let φ : Z.Kc →+* Z.compositum.topologicalClosure :=
     { toFun := fun z => ⟨((z : Z.K') : KK), hKc z z.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl,
       map_zero' := rfl, map_add' := fun _ _ => rfl }

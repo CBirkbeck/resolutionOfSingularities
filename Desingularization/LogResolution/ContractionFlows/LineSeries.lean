@@ -11,14 +11,17 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] 
 
 noncomputable def lineSubst : Option σ → PowerSeries P := fun o => o.elim PowerSeries.X fun _ => 0
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma constantCoeffsZero_lineSubst : ConstantCoeffsZero (lineSubst (σ := σ) (P := P)) := fun o => by cases o <;> simp [lineSubst]
 
 noncomputable def lineSeries (φ : σ → MvPowerSeries (Option σ) P) (m : σ) : PowerSeries P :=
   PowerSeries.mk fun e => coeff (Finsupp.single none e) (φ m)
 
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma coeff_lineSeries (φ : σ → MvPowerSeries (Option σ) P) (m : σ) (e : ℕ) :
     PowerSeries.coeff e (lineSeries φ m) = coeff (Finsupp.single none e) (φ m) := PowerSeries.coeff_mk _ _
 
+omit [IsUltrametricDist P] in
 lemma coeff_subst_lineSubst (G : MvPowerSeries (Option σ) P) (e : ℕ) :
     PowerSeries.coeff e (subst (lineSubst (σ := σ)) G) = coeff (Finsupp.single none e) G := by
   classical
@@ -42,10 +45,12 @@ lemma coeff_subst_lineSubst (G : MvPowerSeries (Option σ) P) (e : ℕ) :
       rw [hJ', monomialOfFamily_single]; simp [lineSubst, PowerSeries.coeff_X_pow, hne.symm]
   · intro h; exact absurd (Finset.mem_insert_self _ _) h
 
+omit [IsUltrametricDist P] in
 lemma subst_lineSubst_eq_lineSeries (φ : σ → MvPowerSeries (Option σ) P) (m : σ) :
     subst (lineSubst (σ := σ)) (φ m) = lineSeries φ m := by
   ext e; rw [coeff_subst_lineSubst, coeff_lineSeries]
 
+omit [IsUltrametricDist P] in
 lemma subst_zero_eq_C_constantCoeff (G : MvPowerSeries σ P) :
     subst (fun _ : σ => (0 : PowerSeries P)) G = PowerSeries.C (constantCoeff G) := by
   classical
@@ -61,6 +66,7 @@ lemma subst_zero_eq_C_constantCoeff (G : MvPowerSeries σ P) :
     rw [this, map_zero, mul_zero]
   · intro h; exact absurd (Finset.mem_insert_self _ _) h
 
+omit [IsUltrametricDist P] in
 lemma subst_lineSeries_of_isFlow {β : σ → MvPowerSeries σ P} {i : σ} {lam : P} {φ : σ → MvPowerSeries (Option σ) P}
     (hF : IsFlow β i lam φ) (m : σ) :
     subst (lineSeries φ) (β m) = PowerSeries.C (constantCoeff (β m)) +

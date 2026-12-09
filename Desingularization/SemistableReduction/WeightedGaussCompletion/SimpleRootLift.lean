@@ -10,7 +10,7 @@ variable {K : Type u} [NormedField K] [IsUltrametricDist K]
 theorem norm_eval_le_one {G : K[X]} (hG : CoeffNormLe G 1) {r : K} (hr : ‖r‖ ≤ 1) : ‖G.eval r‖ ≤ 1 := by
   rw [eval_eq_sum_range]
   exact norm_sum_le_of_norm_le _ _ zero_le_one fun i _ => by
-    rw [norm_mul, norm_pow]; exact mul_le_one₀ (hG i) (by positivity) (pow_le_one₀ (norm_nonneg _) hr)
+    rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (by positivity) (hG i)).trans (pow_le_one₀ (norm_nonneg _) hr)
 
 theorem residue_eval {G : K[X]} (hG : CoeffNormLe G 1) {r : K} (hr : ‖r‖ ≤ 1) :
     residue (G.eval r) = (residuePolynomial G).eval (residue r) := by
@@ -20,14 +20,14 @@ theorem residue_eval {G : K[X]} (hG : CoeffNormLe G 1) {r : K} (hr : ‖r‖ ≤
       intro n hn; rw [coeff_residuePolynomial, coeff_eq_zero_of_natDegree_lt (by exact_mod_cast hn), residue_zero]
     omega
   rw [eval_eq_sum_range, eval_eq_sum_range' hle, residue_sum _ _ fun i _ => by
-    rw [norm_mul, norm_pow]; exact mul_le_one₀ (hG i) (by positivity) (pow_le_one₀ (norm_nonneg _) hr)]
+    rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (by positivity) (hG i)).trans (pow_le_one₀ (norm_nonneg _) hr)]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [residue_mul (hG i) (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hr), residue_pow hr, coeff_residuePolynomial]
 
 theorem norm_root_le_one {G : K[X]} (hm : G.Monic) (hG : CoeffNormLe G 1) {r : K} (h0 : G.eval r = 0) :
     ‖r‖ ≤ 1 := by
   by_contra hr
-  push_neg at hr
+  push Not at hr
   set n := G.natDegree
   have hsplit : G.eval r = r ^ n + ∑ i ∈ Finset.range n, G.coeff i * r ^ i := by
     rw [eval_eq_sum_range, Finset.sum_range_succ, hm.coeff_natDegree, one_mul, add_comm]
@@ -48,6 +48,7 @@ theorem norm_root_le_one {G : K[X]} (hm : G.Monic) (hG : CoeffNormLe G 1) {r : K
 
 noncomputable def polynomialOfCoeffs (z : ℕ → K) (n : ℕ) : K[X] := ∑ i ∈ Finset.range n, C (z i) * X ^ i
 
+omit [IsUltrametricDist K] in
 theorem coeff_polynomialOfCoeffs (z : ℕ → K) (n i : ℕ) : (polynomialOfCoeffs z n).coeff i = if i < n then z i else 0 := by
   unfold polynomialOfCoeffs
   rw [finsetSum_coeff]
@@ -59,9 +60,10 @@ theorem coeff_polynomialOfCoeffs (z : ℕ → K) (n i : ℕ) : (polynomialOfCoef
       have : i ≠ b := by intro h; subst h; exact hi (Finset.mem_range.1 hb)
       simp [this]
 
+omit [IsUltrametricDist K] in
 theorem degree_polynomialOfCoeffs_lt (z : ℕ → K) (n : ℕ) : (polynomialOfCoeffs z n).degree < n := by
   rw [degree_lt_iff_coeff_zero]
-  intro m hm; rw [coeff_polynomialOfCoeffs, if_neg (by exact_mod_cast (not_lt.2 hm))]
+  intro m hm; rw [coeff_polynomialOfCoeffs, ite_eq_right (by exact_mod_cast (not_lt.2 hm))]
 
 theorem exists_lift_residuePolynomial (S : Subfield K) (P : (Desingularization.NonarchimedeanAnalysis.NormResidueField K)[X]) (hP : ∀ i, P.coeff i ∈ residueSubfield S) :
     ∃ F : K[X], CoeffsMem S F ∧ CoeffNormLe F 1 ∧ residuePolynomial F = P ∧ F.degree < (P.natDegree + 1 : ℕ) := by
@@ -93,6 +95,7 @@ theorem exists_monic_lift_residuePolynomial (S : Subfield K) (P : (Desingulariza
     · subst h2; rw [residue_one, hm.coeff_natDegree]
     · rw [residue_zero, coeff_eq_zero_of_natDegree_lt (by omega)]
 
+omit [IsUltrametricDist K] in
 theorem eval_mem_of_coeffsMem {H : Subfield K} {G : K[X]} (hG : CoeffsMem H G) {t : K} (ht : t ∈ H) : G.eval t ∈ H := by
   rw [eval_eq_sum_range]; exact H.sum_mem fun i _ => H.mul_mem (hG i) (H.pow_mem ht i)
 

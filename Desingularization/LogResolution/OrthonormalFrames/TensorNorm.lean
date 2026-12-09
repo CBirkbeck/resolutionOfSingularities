@@ -45,12 +45,14 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Alg
   [IsUltrametricDist P] [CompleteSpace P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K}
   (S : TangentModelData p ι t j) (hj : j ≤ n)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma fiberCoeff_liftCombination {r : ℕ} (c : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (h : Fin r → S.M) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     fiberCoeff hj (liftCombination S hj c h) I = ∑ s, c s * fiberCoeff hj (S.Φ (h s)) I := by
   unfold liftCombination
   rw [← fiberCoeffLinearMap_apply, map_sum]
   exact Finset.sum_congr rfl fun s _ => by rw [fiberCoeffLinearMap_apply, fiberCoeff_baseToAll_mul]
 
+omit [CompleteSpace P] in
 lemma tensorNorm_le_iff {r : ℕ} {c : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hc : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c s)) (h : Fin r → S.M) (ρ : ℝ) :
     tensorNorm S hj c h ≤ ρ ↔ ∀ I, Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, c s * fiberCoeff hj (S.Φ (h s)) I) ≤ ρ := by
   have hE := hasBoundedCoeffs_liftCombination (S := S) (hj := hj) hc h

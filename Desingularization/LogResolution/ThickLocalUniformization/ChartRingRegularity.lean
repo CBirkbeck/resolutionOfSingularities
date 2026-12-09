@@ -30,7 +30,7 @@ private theorem coeff_mono {κ ι : Type*} [CommRing κ] [DecidableEq ι] (f : M
   rw [coeff_mul_monomial]
   by_cases hab : b = a
   · subst hab; simp
-  · rw [if_neg hab]
+  · rw [ite_eq_right hab]
     split_ifs with hle
     · exfalso
       apply hab
@@ -70,9 +70,9 @@ private theorem core {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] [CharP R
     by_cases hn : n = Finsupp.single (e j) 1
     · subst hn
       by_cases hj : J j
-      · have : a (e j) = 0 := if_pos ⟨j, hj, rfl⟩
+      · have : a (e j) = 0 := ite_eq_left ⟨j, hj, rfl⟩
         simp [hj, this]
-      · have : a (e j) = 1 := if_neg (by rintro ⟨j', hj', h⟩; exact hj (he h ▸ hj'))
+      · have : a (e j) = 1 := ite_eq_right (by rintro ⟨j', hj', h⟩; exact hj (he h ▸ hj'))
         simp [hj, this, coeff_X]
     · by_cases hj : J j <;> simp [hn, hj, coeff_X]
   set I := Ideal.span ((t ∘ e) '' {j | J j}) with hI
@@ -80,7 +80,7 @@ private theorem core {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] [CharP R
     have : I ≤ RingHom.ker φ := Ideal.span_le.2 (by
       rintro _ ⟨j, hj, rfl⟩
       show φ (t (e j)) = 0
-      rw [hφu, if_pos (show J j from hj)])
+      rw [hφu, ite_eq_left (show J j from hj)])
     exact this hf
   have hker : ∀ f, φ f = 0 → f ∈ I := fun f hf => by
     refine krull I f fun N => ?_
@@ -109,7 +109,7 @@ private theorem core {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] [CharP R
           refine Finset.prod_congr rfl fun j _ => ?_
           by_cases hj : J j
           · simp [hj, hα j hj]
-          · rw [if_neg hj, X_pow_eq]
+          · rw [ite_eq_right hj, X_pow_eq]
         have h2 : ∀ s : Finset (Fin d), ∏ j ∈ s, (monomial (Finsupp.single (e j) (α j)) 1 : MvPowerSeries ι (ResidueField R)) =
             monomial (∑ j ∈ s, Finsupp.single (e j) (α j)) 1 := fun s => by
           induction s using Finset.induction_on with
@@ -124,11 +124,11 @@ private theorem core {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] [CharP R
         have h0 : φ (f - b) = 0 := by rw [map_sub, hf, hIφ b hb, sub_zero]
         have h1 := congrArg (coeff (α.mapDomain e)) h0
         rw [hsum, map_sum, map_sum, map_zero, Finset.sum_eq_single α] at h1
-        · rw [map_mul, hφmo α hg, coeff_mono _ _ _ rfl, if_pos rfl, hφ0] at h1
+        · rw [map_mul, hφmo α hg, coeff_mono _ _ _ rfl, ite_eq_left rfl, hφ0] at h1
           exact (residue_eq_zero_iff _).1 h1
         · intro β hβ hne
           by_cases hgβ : good β
-          · rw [map_mul, hφmo β hgβ, coeff_mono _ _ _ (by rw [hdm, hdm, hdeg β hβ, hdeg α hα]), if_neg]
+          · rw [map_mul, hφmo β hgβ, coeff_mono _ _ _ (by rw [hdm, hdm, hdeg β hβ, hdeg α hα]), ite_eq_right]
             exact fun h => hne (Finsupp.mapDomain_injective he h)
           · rw [hIφ _ (I.mul_mem_left _ (hmoI β hgβ)), map_zero]
         · intro h; exact absurd hα h
@@ -147,7 +147,7 @@ private theorem core {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] [CharP R
   have hIk : I = RingHom.ker φ := le_antisymm hIφ hker
   refine ⟨hIk ▸ RingHom.ker_isPrime φ, fun i hi h => ?_⟩
   have := hIφ _ h
-  rw [hφu, if_neg hi] at this
+  rw [hφu, ite_eq_right hi] at this
   have h1 := congrArg (coeff (Finsupp.single (e i) 1)) this
   simp [coeff_X] at h1
 
@@ -182,7 +182,7 @@ theorem coordinateIdealsPrime_of_charP {k Ω : Type u} [Field k] [Field Ω] [Alg
     constructor
     · rintro ⟨j, hj, rfl⟩; exact ⟨⟨_, hj⟩, rfl⟩
     · rintro ⟨j, rfl⟩
-      exact ⟨finSumFinEquiv j.1, by simpa using j.2, Subtype.ext (by simp [paramInRing])⟩
+      exact ⟨finSumFinEquiv j.1, by simp, Subtype.ext (by simp [paramInRing])⟩
   rw [hset] at hP hN
   have hm : ∀ f : C.R, MemIdealSpan C.R (fun j : J => C.params j) f ↔ f ∈ Ideal.span (Set.range fun j : J => (⟨C.params j, hz j⟩ : C.R)) :=
     fun f => memIdealSpan_iff_mem_span (R := C.R) (z := fun j : J => C.params j) hz f
@@ -245,7 +245,7 @@ theorem chartRingIsRegularLocal_of_charP {k Ω : Type u} [Field k] [Field Ω] [A
         exact (hC K C (J j)).1 a a.2 b b.2 ((hIm j _).1 hab)
     have hs : ∀ j : Fin n, I j.castSucc < I j.succ := by
       intro j
-      rw [SetLike.lt_iff_le_and_exists]
+      rw [IsConcreteLE.lt_iff_le_and_exists]
       refine ⟨?_, ⟨C.params (e j), hz _⟩, ?_, ?_⟩
       · refine Ideal.span_le.2 (Set.range_subset_iff.2 fun i => Ideal.subset_span ⟨⟨i, ?_⟩, rfl⟩)
         have h4 := (hJ _ _).1 i.2

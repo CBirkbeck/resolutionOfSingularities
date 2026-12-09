@@ -94,7 +94,7 @@ theorem idealNorm_idealAdd_idealPow_mul (hP : ValuativePointProperties k) (hM : 
 theorem exp_neg_div_mul_pow (r n : ℕ) (hr : 0 < r) (y : ℝ) :
     (Real.exp (-((n : ℝ) / r)) * y) ^ r = y ^ r * Real.exp (-1) ^ n := by
   have hr' : (r : ℝ) ≠ 0 := by exact_mod_cast hr.ne'
-  rw [mul_pow, ← Real.exp_nat_mul, ← Real.exp_nat_mul, mul_comm]
+  rw [mul_pow, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, mul_comm]
   congr 2
   field_simp
 
@@ -107,6 +107,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricR
 
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem level_open_tube_neighborhood : LevelOpenTubeNeighborhood.{u} p := by
   intro K _ _ _ F hF a b ha hb W V hW hV r n n₃ hr hn hprin hnear
   have hP := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.valuativePointProperties.{u} p
@@ -161,7 +162,7 @@ theorem level_open_tube_neighborhood : LevelOpenTubeNeighborhood.{u} p := by
   constructor
   · unfold IsTubeNeighborhood at hnear ⊢
     obtain ⟨-, O₁, hO₁, hCO₁, hO₁L⟩ := hnear
-    letI := F.topology
+    let := F.topology
     refine ⟨fun w hw => hw.1, O₁ ∩ {w | idealNorm F.X a w < Real.exp (-((n : ℝ) / r)) * idealNorm F.X b w}, ?_, ?_, ?_⟩
     · exact hO₁.inter (isOpen_lt (NormSphereGermAxioms.continuous_idealNorm F ha.1 (NormSphereGermAxioms.isCosupportedIn_boundaryIdeal_of_pullback F ha.2.2))
         (continuous_const.mul (NormSphereGermAxioms.continuous_idealNorm F hb.1 (NormSphereGermAxioms.isCosupportedIn_boundaryIdeal_of_pullback F hb.2.2))))

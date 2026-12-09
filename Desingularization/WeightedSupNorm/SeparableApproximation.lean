@@ -7,27 +7,32 @@ namespace Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions
 
 variable {Kb : Type u} [NormedField Kb] [IsUltrametricDist Kb]
 
+omit [IsUltrametricDist Kb] in
 theorem sup_closure_eq_of_mem_of_mem (Kc : Subfield Kb) {θ θ' : Kb} (h1 : θ' ∈ Kc ⊔ Subfield.closure {θ})
     (h2 : θ ∈ Kc ⊔ Subfield.closure {θ'}) :
     Kc ⊔ Subfield.closure {θ'} = Kc ⊔ Subfield.closure {θ} :=
   le_antisymm (sup_le le_sup_left (Subfield.closure_le.2 (Set.singleton_subset_iff.2 h1)))
     (sup_le le_sup_left (Subfield.closure_le.2 (Set.singleton_subset_iff.2 h2)))
 
+omit [IsUltrametricDist Kb] in
 theorem mem_sup_closure_self (Kc : Subfield Kb) (θ : Kb) : θ ∈ Kc ⊔ Subfield.closure {θ} :=
   (le_sup_right : Subfield.closure {θ} ≤ Kc ⊔ Subfield.closure {θ}) (Subfield.subset_closure rfl)
 
+omit [IsUltrametricDist Kb] in
 theorem mem_sup_closure_of_mem (Kc : Subfield Kb) (θ : Kb) {x : Kb} (hx : x ∈ Kc) :
     x ∈ Kc ⊔ Subfield.closure {θ} := (le_sup_left : Kc ≤ Kc ⊔ Subfield.closure {θ}) hx
 
+omit [IsUltrametricDist Kb] in
 theorem isIntegral_of_mem_sup_closure (Kc : Subfield Kb) {θ : Kb} (hθ : IsIntegral Kc θ) {x : Kb}
     (hx : x ∈ Kc ⊔ Subfield.closure {θ}) : IsIntegral Kc x := by
   rw [sup_closure_singleton_eq_adjoin] at hx
-  haveI : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}) :=
+  have : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}) :=
     IntermediateField.adjoin.finiteDimensional hθ
   have := (Algebra.IsIntegral.isIntegral (R := Kc)
     (⟨x, hx⟩ : IntermediateField.adjoin Kc {θ})).algebraMap (B := Kb)
   simpa using this
 
+omit [IsUltrametricDist Kb] in
 theorem sup_closure_mul_eq (Kc : Subfield Kb) {c : Kb} (hc : c ∈ Kc) (hc0 : c ≠ 0) (θ : Kb) :
     Kc ⊔ Subfield.closure {c * θ} = Kc ⊔ Subfield.closure {θ} := by
   apply sup_closure_eq_of_mem_of_mem
@@ -37,6 +42,7 @@ theorem sup_closure_mul_eq (Kc : Subfield Kb) {c : Kb} (hc : c ∈ Kc) (hc0 : c 
       (mem_sup_closure_self Kc (c * θ))
     rwa [← e] at h
 
+omit [IsUltrametricDist Kb] in
 theorem isSeparable_of_isSimpleRoot (L : Subfield Kb) (f : Kb[X]) (hf : ∀ i, f.coeff i ∈ L) {x : Kb}
     (h0 : f.eval x = 0) (h1 : f.derivative.eval x ≠ 0) : IsSeparable L x := by
   have hl : f ∈ lifts (algebraMap L Kb) :=

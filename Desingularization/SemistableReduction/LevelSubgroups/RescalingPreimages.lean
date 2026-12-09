@@ -17,8 +17,8 @@ theorem exists_preimage_of_evalAt_map_eq_evalAt_zero {P Q : Type u} [NormedField
     (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) {z : Fin j → Q} (hz : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z)
     (hzβ : ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum z (map i (β m)) = i (Desingularization.NonarchimedeanAnalysis.evalTsum 0 (β m))) : ∀ m, ∃ y : P, i y = z m := by
   classical
-  letI alg : Algebra P Q := i.toAlgebra
-  letI : NormedAlgebra P Q := { alg with
+  let alg : Algebra P Q := i.toAlgebra
+  let : NormedAlgebra P Q := { alg with
     norm_smul_le := fun r x => by
       rw [Algebra.smul_def, norm_mul]
       exact le_of_eq (by rw [RingHom.algebraMap_toAlgebra, hi]) }
@@ -27,11 +27,11 @@ theorem exists_preimage_of_evalAt_map_eq_evalAt_zero {P Q : Type u} [NormedField
   have hs1 : (s : ℝ) < 1 := by
     have : s < 1 := (Finset.sup_lt_iff (by simp)).2 fun m _ => by
       have := hz m
-      rw [← coe_nnnorm] at this
+      rw [← coe_nnNorm] at this
       exact_mod_cast this
     exact_mod_cast this
   have hzs : ∀ m, ‖z m‖ ≤ s := fun m => by
-    rw [← coe_nnnorm]
+    rw [← coe_nnNorm]
     exact_mod_cast Finset.le_sup (f := fun m => ‖z m‖₊) (Finset.mem_univ m)
   set r : ℝ := max (s : ℝ) (1 / 2) with hrdef
   have hr0 : 0 < r := lt_max_of_lt_right (by norm_num)
@@ -53,9 +53,9 @@ theorem exists_preimage_of_evalAt_map_eq_evalAt_zero {P Q : Type u} [NormedField
     obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (div_pos hε (by linarith : (0:ℝ) < M + 1)) hr1
     apply (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) N).subset
     intro I hI
-    simp only [Set.mem_setOf_eq] at hI ⊢
+    simp only [Set.mem_ofPred_eq] at hI ⊢
     by_contra hdeg
-    push_neg at hdeg
+    push Not at hdeg
     have h1 : ‖coeff I (f l)‖ ≤ M * r ^ I.degree := by
       rw [hf, coeff_rescale, norm_mul, norm_pow, hlam]
       exact mul_le_mul_of_nonneg_right (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (hbd l) I) (pow_nonneg hr0.le _)
@@ -101,7 +101,7 @@ theorem exists_preimage_of_evalAt_map_eq_evalAt_zero {P Q : Type u} [NormedField
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_sub hzD (hβQ l) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C, hzβ l, sub_self]
   intro m
   have hsep := hFZ2 w hw1 hw0 m
-  haveI := hac
+  have := hac
   have hdeg := IsAlgClosed.degree_eq_one_of_irreducible P (minpoly.irreducible hsep.isIntegral)
   obtain ⟨y, hy⟩ := minpoly.mem_range_of_degree_eq_one P (w m) hdeg
   refine ⟨lam * y, ?_⟩

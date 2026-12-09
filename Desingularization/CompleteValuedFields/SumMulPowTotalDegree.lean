@@ -16,6 +16,7 @@ lemma totalDegree_C_mul_prod_X_pow_le (a : κ) {e : ℕ} (k : Fin e → ℕ) :
   refine (totalDegree_pow _ _).trans ?_
   rw [totalDegree_X, mul_one]
 
+omit [CharP κ p] in
 lemma exists_monomial_eq_sum_mul_pow {ι : Type} [Fintype ι] (w : ι → κ)
     (hspan : ∀ x : κ, ∃ c : ι → κ, x = ∑ I, w I * c I ^ p) {e : ℕ} (s : Fin e →₀ ℕ) (a : κ) :
     ∃ cc : ι × (Fin e → Fin p) → MvPolynomial (Fin e) κ,
@@ -47,7 +48,7 @@ lemma exists_monomial_eq_sum_mul_pow {ι : Type} [Fintype ι] (w : ι → κ)
       · rw [zero_pow hp.ne_zero, mul_zero]
     simp_rw [hterm]
     rw [Fintype.sum_prod_type]
-    simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [hmono, hCa, hprod, Finset.sum_mul]
     refine Finset.sum_congr rfl fun I _ => ?_
     ring

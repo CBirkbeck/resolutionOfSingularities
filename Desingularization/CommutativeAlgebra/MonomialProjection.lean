@@ -39,7 +39,7 @@ theorem projection_sum_sub_mem_maximalIdeal_pow (Fl : Finset (σ → ℤ)) (p0 :
     rw [← hc p (hF hp), Finsupp.sum, hSf, Finset.sum_filter_of_ne]
     intro N _ hne
     by_contra hw
-    push_neg at hw
+    push Not at hw
     obtain ⟨i, hi, hNi⟩ := hw
     exact hne (by rw [S.coeff_eq_zero_of_exists_isW p N (hl p hp).1 ⟨i, hi, hNi⟩, mul_zero])
   have hSumLogHasseDeriv : ∑ N ∈ Sf, ∑ p ∈ F, algebraMap k A (c N) * (l p * S.logHasseDeriv N (S.mon p)) = l p0 * S.mon p0 := by
@@ -53,7 +53,7 @@ theorem projection_sum_sub_mem_maximalIdeal_pow (Fl : Finset (σ → ℤ)) (p0 :
     rw [Finset.sum_congr rfl this]
     rw [Finset.sum_congr rfl fun p hp => by rw [hδ p hp]]
     simp only [apply_ite (algebraMap k A), map_one, map_zero, mul_ite, mul_one, mul_zero]
-    rw [Finset.sum_ite_eq' F p0, if_pos hp0]
+    rw [Finset.sum_ite_eq' F p0, ite_eq_left hp0]
   have hdiff : S.projection c (∑ p ∈ F, l p * S.mon p) - l p0 * S.mon p0 =
       ∑ N ∈ Sf, ∑ p ∈ F, algebraMap k A (c N) * (S.logHasseDeriv N (l p * S.mon p) - l p * S.logHasseDeriv N (S.mon p)) := by
     rw [← hSumLogHasseDeriv]
@@ -73,6 +73,7 @@ theorem monomialSpanSupMaxPow_le (I : Ideal A) (n : ℕ) : S.monomialSpanSupMaxP
 
 variable [IsNoetherianRing A]
 
+omit [IsNoetherianRing A] in
 theorem sup_maximalIdeal_pow_le_monomialSpanSupMaxPow_sup (hA : S.ExistsApproxConstantLift) (I : Ideal A) (hI : ∀ N, ∀ f ∈ I, S.D N f ∈ I) (n : ℕ) :
     ∀ j ≤ n, I ⊔ maximalIdeal A ^ n ≤ S.monomialSpanSupMaxPow I n ⊔ maximalIdeal A ^ j := by
   classical
@@ -164,7 +165,7 @@ theorem eq_span_yFree_monomial_of_hasseDeriv_mem (hA : S.ExistsApproxConstantLif
       by_cases h : S.mon p ∈ I
       · exact ⟨0, Or.inl h⟩
       · by_contra hne
-        push_neg at hne
+        push Not at hne
         exact h (HasseMonomialData.mem_of_forall_mem_sup_maximalIdeal_pow I fun n => (hne n).2)
     choose np hnp using hex
     set Ft := (S.finite_setOf_monomial_not_mem_maximalIdeal_pow t).toFinset with hFt

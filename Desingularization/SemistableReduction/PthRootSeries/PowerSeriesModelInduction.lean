@@ -98,7 +98,7 @@ theorem nonempty_powerSeriesModel_of_succ {k : Type u} [Field k] {p : ℕ} [hp :
   have hw : ∀ m : Fin n, ∃ ρm : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, subst τ (CCq m) = expand (p ^ N) hq ρm := by
     intro m
     by_cases hm : (m : ℕ) < j + 1
-    · have e1 : CCq m = AffinoidFrames.extendVars hj (c ⟨m, hm⟩) := by simp only [CCq, baseFiberSubst, dif_pos hm]
+    · have e1 : CCq m = AffinoidFrames.extendVars hj (c ⟨m, hm⟩) := by simp only [CCq, baseFiberSubst, dite_eq_left hm]
       rw [e1, subst_extendVars hj τ hτ0]
       refine exists_expand_subst_of_isKilledByHasseDerivs hTay (Fin.last j) N (c ⟨m, hm⟩) ?_ (fun l => τ (Fin.castLE hj l))
         (fun l => hτ0 _) ?_
@@ -110,7 +110,7 @@ theorem nonempty_powerSeriesModel_of_succ {k : Type u} [Field k] {p : ℕ} [hp :
         refine ⟨Φ0 ⟨t (Fin.castLE hj l), htM' _ hlj⟩, ?_⟩
         rw [← subst_extendVars hj τ hτ0, ← hΦt l (htS _ (by omega)), ← hτR',
           hRid _ ⟨t (Fin.castLE hj l), htM' _ hlj⟩ rfl]
-    · have e1 : CCq m = X m ^ p ^ N := by simp only [CCq, baseFiberSubst, dif_neg hm]
+    · have e1 : CCq m = X m ^ p ^ N := by simp only [CCq, baseFiberSubst, dite_eq_right hm]
       refine ⟨map (iterateFrobenius P p N) (τ m), ?_⟩
       rw [e1, subst_pow hsτ, subst_X hsτ, pow_eq_expand_map_iterateFrobenius (p := p) N]
   choose ρ hρ using hw

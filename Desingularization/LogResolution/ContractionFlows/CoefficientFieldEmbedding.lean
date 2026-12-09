@@ -7,9 +7,11 @@ namespace Desingularization.LogResolution.ArtinSchreierFlows.DoubleTaylorSubstit
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist Q] in
 lemma charP_mvPowerSeries {σ : Type} (p : ℕ) [CharP Q p] : CharP (MvPowerSeries σ Q) p :=
   charP_of_injective_algebraMap (algebraMap Q (MvPowerSeries σ Q)).injective p
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_subst_of_constantCoeff_eq_zero {σ τ : Type} [Finite σ] {a : σ → MvPowerSeries τ Q}
     (ha0 : ∀ s, constantCoeff (a s) = 0) (f : MvPowerSeries σ Q) :
     constantCoeff (subst a f) = constantCoeff f := by
@@ -19,13 +21,14 @@ lemma constantCoeff_subst_of_constantCoeff_eq_zero {σ τ : Type} [Finite σ] {a
   rw [subst_add ha, subst_C, map_add, constantCoeff_C,
     constantCoeff_subst_eq_zero ha ha0 (by rw [map_sub, constantCoeff_C, sub_self]), add_zero]
 
+omit [IsUltrametricDist Q] in
 theorem eq_C_of_eq_C_on_pBasis {p : ℕ} [Fact p.Prime] [CharP Q p] {F : Type u} [Field F] {τ : Type}
     (φ : F →+* MvPowerSeries τ Q) (ι : F →+* Q) (hc : ∀ x, constantCoeff (φ x) = ι x)
     {σ : Type} [Fintype σ] [DecidableEq σ] (u : σ → F)
     (hu : ∀ x : F, ∃ a : (σ → Fin p) → F, x = ∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p)
     (hfix : ∀ m, φ (u m) = C (ι (u m))) (x : F) : φ x = C (ι x) := by
   classical
-  haveI := charP_mvPowerSeries (σ := τ) (Q := Q) p
+  have := charP_mvPowerSeries (σ := τ) (Q := Q) p
   have key : ∀ N : ℕ, ∀ x : F, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (p ^ N) (φ x - C (ι x)) := by
     intro N
     induction N with
@@ -71,6 +74,7 @@ noncomputable def compSubst {R : Type*} [CommRing R] {σ τ : Type} [Finite σ] 
     (ha0 : ∀ s, constantCoeff (a s) = 0) (φ : R →+* MvPowerSeries σ Q) : R →+* MvPowerSeries τ Q :=
   (substAlgHom (hasSubst_of_constantCoeff_zero ha0)).toRingHom.comp φ
 
+omit [IsUltrametricDist Q] in
 lemma compSubst_apply {R : Type*} [CommRing R] {σ τ : Type} [Finite σ] {a : σ → MvPowerSeries τ Q}
     (ha0 : ∀ s, constantCoeff (a s) = 0) (φ : R →+* MvPowerSeries σ Q) (x : R) :
     compSubst ha0 φ x = subst a (φ x) := by
@@ -82,6 +86,7 @@ lemma norm_coeff_compSubst_le {R : Type*} [CommRing R] {σ τ : Type} [Finite σ
     ‖coeff I (compSubst ha0 φ x)‖ ≤ c := by
   rw [compSubst_apply]; exact Desingularization.LogResolution.FiberSystems.TranslationComposition.norm_coeff_subst_le ha0 ha hc hx I
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_compSubst {R : Type*} [CommRing R] {σ τ : Type} [Finite σ] {a : σ → MvPowerSeries τ Q}
     (ha0 : ∀ s, constantCoeff (a s) = 0) (φ : R →+* MvPowerSeries σ Q) (x : R) :
     constantCoeff (compSubst ha0 φ x) = constantCoeff (φ x) := by

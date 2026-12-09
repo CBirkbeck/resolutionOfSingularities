@@ -22,7 +22,7 @@ variable {κg : Subfield Ω}
 
 theorem restrict_apply (K : IntermediateField k Ω) (f : K) : Desingularization.restrict (normValuation Ω) K f = ‖(f : Ω)‖₊ := rfl
 
-theorem exists_multiplicativelyIndependentValues_maximal [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω] (hw : Henselization.IsTrivialOn k Ω (normValuation Ω)) {K : IntermediateField k Ω}
+theorem exists_multiplicativelyIndependentValues_maximal [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω] (_ : Henselization.IsTrivialOn k Ω (normValuation Ω)) {K : IntermediateField k Ω}
     (hK : IsSmallFiniteTypeOverGround κg K) :
     ∃ x : Fin (Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) K)) → K, Desingularization.MultiplicativelyIndependentValues (Desingularization.restrict (normValuation Ω) K) x ∧
       ∀ m (y : Fin m → K), Desingularization.MultiplicativelyIndependentValues (Desingularization.restrict (normValuation Ω) K) y → m ≤ Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) K) := by
@@ -83,7 +83,7 @@ theorem exists_radius_pow_ne_nnnorm [Desingularization.LogResolution.IsPerfectPr
   have hlt : (ρ : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (by exact_mod_cast hρ)
   obtain ⟨t, ⟨ht1, ht2⟩, htS⟩ : ∃ t ∈ Set.Ioo ((ρ : ℝ)⁻¹) 1, t ∉ S := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hc : (Set.Ioo ((ρ : ℝ)⁻¹) 1).Countable := hS.mono hcon
     have : Countable (Set.Ioo ((ρ : ℝ)⁻¹) 1) := hc.to_subtype
     have h1 := Cardinal.mk_le_aleph0 (α := Set.Ioo ((ρ : ℝ)⁻¹) 1)

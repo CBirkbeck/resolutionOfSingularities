@@ -7,6 +7,7 @@ namespace AffineCharts
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
+omit [FaithfulSMul k K] in
 theorem idealOfSheaf_point (I : S.IdealSheafData) (V : S.affineOpens) (y : S) (hyV : y ∈ (V : S.Opens)) :
     M.idealOfSheaf I (M.point y) = spanIn (M.point y) (sectionsToField M V (genericPoint_mem_of_mem hyV) '' (I.ideal V : Set Γ(S, (V : S.Opens)))) := by
   ext f

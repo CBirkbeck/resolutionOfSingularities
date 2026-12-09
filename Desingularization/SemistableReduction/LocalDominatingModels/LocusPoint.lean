@@ -19,18 +19,21 @@ variable {A : LocalizedFrame k}
 
 def LocusPoint.mk (w : A.Point) (h : w ∈ A.F.link) : LocusPoint A := ⟨w, h⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isCoherentIdeal_and_isCosupportedIn {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (h : A.F.IsAdmissibleIdeal A.space J) : Desingularization.LogRegularModels.IsCoherentIdeal A.space J ∧ Desingularization.LogRegularModels.IsCosupportedIn A.space J A.F.π :=
   ⟨h.1, fun R hR _ hf => h.2.2 R hR (subset_span ⟨R, hR, ⟨le_rfl, subset_rfl⟩, hf⟩)⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem continuous_idealNorm (J : Desingularization.LogRegularModels.IdealSheaf k A.K) (h : Desingularization.LogRegularModels.IsCoherentIdeal A.space J ∧ Desingularization.LogRegularModels.IsCosupportedIn A.space J A.F.π) :
     Continuous fun u : LocusPoint A => Desingularization.LogRegularModels.idealNorm A.space J u.1 := by
   have h1 : @Continuous _ _ A.F.normTopology _ (Desingularization.LogRegularModels.idealNorm A.space J) :=
     continuous_iInf_dom
       (i := (⟨J, h⟩ : {J : Desingularization.LogRegularModels.IdealSheaf k A.K // Desingularization.LogRegularModels.IsCoherentIdeal A.F.X J ∧ Desingularization.LogRegularModels.IsCosupportedIn A.F.X J A.F.π}))
       continuous_induced_dom
-  letI : TopologicalSpace A.Point := A.F.normTopology
+  let : TopologicalSpace A.Point := A.F.normTopology
   exact h1.comp continuous_induced_dom
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasNeighborhoodOnLink_iff_mem_interior (P : A.Point → Prop) (w : LocusPoint A) :
     HasNeighborhoodOnLink A.F P w.1 ↔ w ∈ interior {u : LocusPoint A | P u.1} := by
   rw [mem_interior]
@@ -44,34 +47,41 @@ theorem hasNeighborhoodOnLink_iff_mem_interior (P : A.Point → Prop) (w : Locus
     have : w ∈ Subtype.val ⁻¹' N := e.symm ▸ hw
     exact this
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_pos (L : LocalAlgebraInputs k) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) : 0 < A.idealNorm J w :=
   (IsUniqueCenterInTube.exists_eq_idealNorm_and_pos_and_le L.resolutionHypotheses_of_logRegularChartProperties (exists_hasUniqueCenter L.resolutionHypotheses_of_logRegularChartProperties hw).choose_spec hJ).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_le_one (L : LocalAlgebraInputs k) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal A.space J) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) : A.idealNorm J w ≤ 1 :=
   (L.valuation_point.norm_ops A.F.var hJ hJ hw.2.2).2.2.2.2.2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_mulIdeal (L : LocalAlgebraInputs k) {I J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hI : Desingularization.LogRegularModels.IsCoherentIdeal A.space I) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal A.space J) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) :
     A.idealNorm (mulIdeal I J) w = A.idealNorm I w * A.idealNorm J w :=
   (L.valuation_point.norm_ops A.F.var hI hJ hw.2.2).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_addIdeal (L : LocalAlgebraInputs k) {I J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hI : Desingularization.LogRegularModels.IsCoherentIdeal A.space I) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal A.space J) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) :
     A.idealNorm (addIdeal I J) w = max (A.idealNorm I w) (A.idealNorm J w) :=
   (L.valuation_point.norm_ops A.F.var hI hJ hw.2.2).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_powIdeal (L : LocalAlgebraInputs k) {I : Desingularization.LogRegularModels.IdealSheaf k A.K} (hI : Desingularization.LogRegularModels.IsCoherentIdeal A.space I) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (n : ℕ) :
     A.idealNorm (powIdeal I n) w = A.idealNorm I w ^ n :=
   (L.valuation_point.norm_ops A.F.var hI hI hw.2.2).2.2.1 n
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_unitIdeal (L : LocalAlgebraInputs k) {w : A.Point} (hw : w ∈ A.F.tube A.space) (h1 : Desingularization.LogRegularModels.IsCoherentIdeal A.space A.unitIdeal) :
     A.idealNorm A.unitIdeal w = 1 := by
   obtain ⟨R, hR, c⟩ := hw.2.2
   exact ((L.valuation_point.norm_ops A.F.var h1 h1 hw.2.2).2.2.2.2.2.2 R hR c).2 (one_mem R)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_eq_of_log_eq (L : LocalAlgebraInputs k) {I J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hI : A.F.IsAdmissibleIdeal A.space I) (hJ : A.F.IsAdmissibleIdeal A.space J)
     {w w' : A.Point} (hw : w ∈ A.F.tube A.space) (hw' : w' ∈ A.F.tube A.space)
     (h : Real.log (A.idealNorm I w) = Real.log (A.idealNorm J w')) :

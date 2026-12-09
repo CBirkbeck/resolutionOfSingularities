@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma partialDeriv_translate (x : Fin j → P) (a b : Fin j) :
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst x a) = if a = b then 1 else 0 := by
   classical
@@ -33,10 +34,11 @@ lemma partialDeriv_comp_translate {x : Fin j → P} (hx : Desingularization.Nona
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst x) F) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst x) (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b F) := by
   obtain ⟨ρ, h0, h1, hA, -⟩ := exists_admissible_translate hx
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_comp hA h0 h1 hF b, Finset.sum_eq_single b]
-  · rw [partialDeriv_translate, if_pos rfl, mul_one]
-  · intro a _ hab; rw [partialDeriv_translate, if_neg hab, mul_zero]
+  · rw [partialDeriv_translate, ite_eq_left rfl, mul_one]
+  · intro a _ hab; rw [partialDeriv_translate, ite_eq_right hab, mul_zero]
   · intro h; exact absurd (Finset.mem_univ b) h
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeff_single_one_eq_constantCoeff_partialDeriv (b : Fin j) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     coeff (Finsupp.single b 1) G = constantCoeff (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b G) := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]; simp
@@ -45,7 +47,7 @@ theorem coeff_single_one_mvTaylorSubValue {x : Fin j → P} (hx : Desingularizat
     coeff (Finsupp.single b 1) (mvTaylorSubValue x F) = Desingularization.NonarchimedeanAnalysis.evalTsum x (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b F) := by
   classical
   have hne : (Finsupp.single b 1 : Fin j →₀ ℕ) ≠ 0 := by simp
-  rw [mvTaylorSubValue, map_sub, coeff_C, if_neg hne, sub_zero, coeff_single_one_eq_constantCoeff_partialDeriv,
+  rw [mvTaylorSubValue, map_sub, coeff_C, ite_eq_right hne, sub_zero, coeff_single_one_eq_constantCoeff_partialDeriv,
     partialDeriv_comp_translate hx (isBdd_of_coeffsNormLeOne hF), constantCoeff_comp_translate hx (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (isBdd_of_coeffsNormLeOne hF) b)]
 
 end
@@ -53,6 +55,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [CompleteSpace P] in
 lemma exists_bdd_jacobian_eq_det (F : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hF : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (F m)) :
     ∃ D : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P, (D : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian F ∧
       D = (Matrix.of fun a b => (⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (F a), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hF a) b⟩ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P)).det := by
@@ -62,6 +65,7 @@ lemma exists_bdd_jacobian_eq_det (F : Fin j → Desingularization.Nonarchimedean
     (Matrix.of fun a b => (⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (F a), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hF a) b⟩ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P))
   exact this.trans rfl
 
+omit [CompleteSpace P] in
 lemma isBdd_jacobian (F : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hF : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (F m)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian F) := by
   obtain ⟨D, hD, -⟩ := exists_bdd_jacobian_eq_det F hF
   rw [← hD]; exact D.2

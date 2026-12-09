@@ -10,6 +10,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {σ τ : Type} [Fintype σ] [DecidableEq σ] [DecidableEq τ] {R : Type u} [NormedField R]
 
+omit [DecidableEq τ] in
 lemma supp_one_of_constantCoeff_eq_zero {g : MvPowerSeries τ R} (h : constantCoeff g = 0) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast 1 g := by
   intro K hK
   have : K = 0 := (Finsupp.degree_eq_zero_iff K).1 (by omega)
@@ -62,10 +63,12 @@ lemma hasSubst_renameSumFinZero (R : Type u) [CommRing R] : HasSubst (renameSumF
 
 noncomputable def modelCoordSeries (Y : TaylorData L) : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n E.Q := fun m => subst (renameSumFinZero n E.Q) (Y.c m)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_modelCoordSeries (Y : TaylorData L) (m : Fin n) : constantCoeff (modelCoordSeries Y m) = 0 := by
   unfold modelCoordSeries
   rw [Desingularization.SemistableReduction.AffinoidFrames.RestrictedSeries.constantCoeff_subst_of_constantCoeff_eq_zero (constantCoeff_renameSumFinZero E.Q), (Y.c_int m).2]
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_modelCoordSeries (Y : TaylorData L) (m : Fin n) : CoeffsNormLeOne (modelCoordSeries Y m) := by
   intro I
   refine Desingularization.SemistableReduction.AffinoidFrames.RestrictedSeries.norm_coeff_subst_le (fun s => ?_) (constantCoeff_renameSumFinZero E.Q) (Y.c_int m).1 I
@@ -73,10 +76,12 @@ lemma coeffsNormLeOne_modelCoordSeries (Y : TaylorData L) (m : Fin n) : CoeffsNo
   · intro J; simp only [renameSumFinZero, Sum.elim_inl, coeff_X]; split_ifs <;> simp
   · exact Fin.elim0 z
 
+omit [IsUltrametricDist P] in
 lemma hasSubst_coordSeries (Y : TaylorData L) : HasSubst Y.c := hasSubst_of_constantCoeff_zero fun m => (Y.c_int m).2
 
+omit [IsUltrametricDist P] in
 lemma hasSubst_X_inl : HasSubst (fun m : Fin n => (X (Sum.inl m) : MvPowerSeries (Fin n ⊕ Fin 0) E.Q)) :=
-  hasSubst_of_constantCoeff_zero fun m => constantCoeff_X _
+  hasSubst_of_constantCoeff_zero fun _ => constantCoeff_X _
 
 theorem pointExpansion_eq_subst_modelCoordSeries [Fact p.Prime] [CharP P p] [CharP E.Q p] (hroot : ∀ x : P, ∃ y, y ^ p = x)
     (Y : TaylorData L) (h : Y.S.M) : Y.Φ h = subst (modelCoordSeries Y) (Y.S.Φ h) := by
@@ -91,6 +96,7 @@ theorem pointExpansion_eq_subst_modelCoordSeries [Fact p.Prime] [CharP P p] [Cha
 
 def baseElement (Y : TaylorData L) (a : Fin j) : Y.S.M := ⟨t (Fin.castLE hj a), Y.S.base_mem ⟨Fin.castLE hj a, a.2⟩⟩
 
+omit [IsUltrametricDist P] in
 lemma embedding_baseElement_eq_extendVars (Y : TaylorData L) (a : Fin j) : Y.S.Φ (baseElement Y a) = extendVars hj (baseMap Y.S hj a) :=
   Desingularization.SemistableReduction.AnalyticFrames.FiberAtZeroTaylorSeries.eq_extendVars_of_varsSubset_lt hj (Y.S.base ⟨Fin.castLE hj a, a.2⟩)
 
@@ -108,6 +114,7 @@ lemma sum_eq_sum_castLE_of_eq_zero {R : Type*} [AddCommMonoid R] (hj : j ≤ n) 
   intro hlt
   exact hm ⟨⟨m, hlt⟩, rfl⟩
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_castLE_embedding_baseElement (Y : TaylorData L) (a : Fin j) (m : Fin j) :
     coeff (Finsupp.single (Fin.castLE hj m) 1) (Y.S.Φ (baseElement Y a)) =
       coeff (Finsupp.single m 1) (baseMap Y.S hj a) := by
@@ -115,6 +122,7 @@ lemma coeff_single_castLE_embedding_baseElement (Y : TaylorData L) (a : Fin j) (
   rw [Finsupp.mapDomain_single, Finsupp.mapDomain_zero, add_zero]
   rfl
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_embedding_baseElement_eq_zero (Y : TaylorData L) (a : Fin j) (m : Fin n) (hm : ¬ (m : ℕ) < j) :
     coeff (Finsupp.single m 1) (Y.S.Φ (baseElement Y a)) = 0 := by
   by_contra hc
@@ -149,7 +157,7 @@ theorem det_linearCoeff_baseMap_ne_zero [Fact p.Prime] [CharP P p] [CharP E.Q p]
       rw [e2, e, coeff_single_subst_eq_sum _ (constantCoeff_modelCoordSeries Y)]
       rw [sum_eq_sum_castLE_of_eq_zero hj _ (fun m hm => by rw [coeff_single_embedding_baseElement_eq_zero Y a m hm, zero_mul])]
       simp_rw [coeff_single_castLE_embedding_baseElement]
-    simp only [y', Fin.val_castLE, Fin.is_lt, dif_pos, Fin.eta]
+    simp only [y', Fin.val_castLE, Fin.is_lt, dite_eq_left, Fin.eta]
     simp_rw [hrow, Finset.mul_sum]
     rw [Finset.sum_comm]
     refine Finset.sum_eq_zero fun m _ => ?_

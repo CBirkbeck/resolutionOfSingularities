@@ -69,7 +69,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact mul_left_cancel₀ hMpos.ne' (e1.symm.trans (mul_one M).symm)
   let G : MvPolynomial (Fin N) O := ∑ d ∈ D, MvPolynomial.monomial d (b d)
   have hG : G.coeff ds = b ds := by
-    simp [G, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, hdsD]
+    simp [G, MvPolynomial.coeff_monomial, hdsD]
   obtain ⟨u, hu⟩ := exists_v_eval_eq_one V G ds (by rw [hG]; exact hbds)
   refine ⟨fun i => ρ * u i, fun i => ?_, fun ψ hψ => ?_⟩
   · rw [map_mul, hρ]; exact lt_of_le_of_lt (mul_le_of_le_one_right zero_le (V.le_one _)) hrr1
@@ -83,13 +83,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       mul_comm (ρ ^ _) (coeff d F), hb d hd, mul_assoc]
   have hHv : V.v (ψ (Hp : MvPowerSeries (Fin N) O)) = M := by rw [hH, map_mul, hγ, hu, mul_one]
   have hcoH : ∀ d, coeff d (Hp : MvPowerSeries (Fin N) O) = if d ∈ D then coeff d F else 0 := by
-    intro d; rw [MvPolynomial.coeff_coe]; simp [Hp, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
+    intro d; rw [MvPolynomial.coeff_coe]; simp [Hp, MvPolynomial.coeff_monomial]
   have hT : ∀ d : Fin N →₀ ℕ, ∑ i, d i < n + 1 → coeff d (F - (Hp : MvPowerSeries (Fin N) O)) = 0 := by
     intro d hd
     have hdD : d ∈ D := (memD d).2 fun i => by
       have := Finset.single_le_sum (f := fun j => d j) (fun j _ => Nat.zero_le _) (Finset.mem_univ i)
       omega
-    rw [map_sub, hcoH, if_pos hdD, sub_self]
+    rw [map_sub, hcoH, ite_eq_left hdD, sub_self]
   have hTv : V.v (ψ (F - (Hp : MvPowerSeries (Fin N) O))) < M := by
     calc V.v (ψ (F - (Hp : MvPowerSeries (Fin N) O)))
         ≤ (Finset.univ.sup fun i => V.v (ρ * u i)) ^ (n + 1) := hord _ _ hT

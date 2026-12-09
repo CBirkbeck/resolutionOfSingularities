@@ -40,7 +40,7 @@ noncomputable def toSplitMonoidHom : Multiplicative Q →* ToricPolynomialRing k
         (x.toAdd.1 (Fin.natAdd r₁ j)).toNat + (y.toAdd.1 (Fin.natAdd r₁ j)).toNat := fun j => by
       rw [AddMemClass.coe_add, Pi.add_apply, Int.toNat_add (natAdd_coord_nonneg hQ _ j) (natAdd_coord_nonneg hQ _ j)]
     simp only [h, pow_add, Finset.prod_mul_distrib]
-    ring
+    ring_nf
 
 end
 

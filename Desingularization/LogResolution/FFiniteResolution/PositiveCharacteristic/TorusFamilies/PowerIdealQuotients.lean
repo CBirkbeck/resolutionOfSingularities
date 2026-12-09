@@ -36,6 +36,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma map_div_mem_of_mem_powIdeal (hI : IdealSheafProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : IdealSheaf k A.K}
     (hM : 0 < M) {Pc R : Subalgebra k A.K} (hPc : Pc ∈ quotientOpen A N M a b) (hR : R ∈ A.space) (hPl : IsLocalSubalgebra Pc)
     (hdR : Dominates Pc R) {f₀ g₀ : A.K} (hf0 : f₀ ≠ 0) (hg0 : g₀ ≠ 0)
@@ -69,6 +70,7 @@ lemma map_div_mem_of_mem_powIdeal (hI : IdealSheafProperties k) {A B : Localized
   rw [hid]
   exact Q.mul_mem (hPQ _ hq) huQ
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma spanIn_map_pullback_eq_iff_isUnitIn {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {M : ℕ} {a b : IdealSheaf k A.K}
     {R₀ : Subalgebra k A.K} {O : Subalgebra k B.K} (hle : R₀ ≤ O.comap i) {f₀ g₀ : A.K} (hf0 : f₀ ≠ 0)
     (hg0 : g₀ ≠ 0) (hμ0 : μ ≠ 0)

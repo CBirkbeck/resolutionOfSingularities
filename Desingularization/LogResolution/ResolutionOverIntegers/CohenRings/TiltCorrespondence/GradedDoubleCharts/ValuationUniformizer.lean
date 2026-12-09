@@ -28,8 +28,8 @@ theorem valuationUniformizerEq (V : PerfectCompleteValuation p O) (Λ K κ Kb : 
     rw [boundaryMonomialAt, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, map_prod]; simp only [map_pow]
   have hT : τP.seminorm ((D.πRb : D.Rb) : Kb) = V.v (boundaryMonomialAt D.C τ) := by
     obtain ⟨hRb, -, hηb⟩ := hτ
-    rw [TiltPoint.seminorm, dif_pos (hRb D.πRb), hηb D.πRb D.C.monomial D.hπb.symm, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap V, hxa]
-  rw [hT, UntiltPoint.seminorm, dif_pos (hR D.πR), hη D.πR D.C.monomial D.hπ.symm,
+    rw [TiltPoint.seminorm, dite_eq_left (hRb D.πRb), hηb D.πRb D.C.monomial D.hπb.symm, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap V, hxa]
+  rw [hT, UntiltPoint.seminorm, dite_eq_left (hR D.πR), hη D.πR D.C.monomial D.hπ.symm,
     Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.UntiltFieldNorm.untiltFieldNorm_algebraMap V P.ξ hN P.dist, Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.UntiltFieldNorm.untiltRingNorm_mk V P.ξ hN P.dist]
   congr 1
   have e1 : untiltNorm V P.ξ (j D.C.monomial) = ∏ i, untiltNorm V P.ξ (j (D.C.coord i)) ^ D.C.α i := by

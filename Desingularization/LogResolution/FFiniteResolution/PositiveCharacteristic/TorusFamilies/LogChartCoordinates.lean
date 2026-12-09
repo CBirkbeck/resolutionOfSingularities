@@ -59,13 +59,13 @@ theorem exists_preserves_isLogCoordinateSystem_logCoords_of_isLogChart (hLogChar
       field_simp
     rwa [hm0] at h1
   · rintro (i | i | i)
-    · simp only [logCoordFlags, logCoords, Sum.elim_inl, if_true]
+    · simp only [logCoordFlags, logCoords, Sum.elim_inl, ite_true]
       obtain ⟨a, ha, b, hb', hab⟩ := exists_sub_eq_of_closure_eq_top hgen (Pi.single i 1)
       refine ⟨_, hMono a ha, _, hMono b hb', ?_⟩
       rw [← laurentMonomial_sub, ← hab, laurentMonomial_single]
-    · simp only [logCoordFlags, logCoords, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, if_false]
+    · simp only [logCoordFlags, logCoords, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, ite_false]
       exact hPR _ (Or.inl (Or.inr ⟨i, rfl⟩))
-    · simp only [logCoordFlags, logCoords, Sum.elim_inr, Bool.false_eq_true, if_false]
+    · simp only [logCoordFlags, logCoords, Sum.elim_inr, Bool.false_eq_true, ite_false]
       exact hPR _ (Or.inr ⟨i, rfl⟩)
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.LogCoordinateSystems

@@ -28,7 +28,7 @@ theorem supNorm_sum_smul_fiberAt_subst_map (hQ : Desingularization.Nonarchimedea
     (hFF : ∀ s, F' s = subst τ (map (g : Q →+* Q) (F s))) (c : Fin r → Q) {a : Fin j → Q} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) :
     Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, c s • AffinoidFrames.restrictFiberAt hj a (F' s)) =
       Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, g.symm (c s) • AffinoidFrames.restrictFiberAt hj (fun m => g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum a (σ m))) (F s)) := by
-  haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
+  have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
   have hgs := isIsometric_symm g hg
   have hF' : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (F' s) := fun s => by
     rw [hFF s]; exact isBdd_subst_map hτ hτ0 g hg (hF s)
@@ -73,8 +73,10 @@ section
 variable {k K Q : Type u} [Field k] [Field K] [Algebra k K] [NormedField Q] [IsUltrametricDist Q]
   [Algebra k Q] {p n j : ℕ} {t : Fin n → K} {η η' : K →ₐ[k] Q}
 
+omit [IsUltrametricDist Q] in
 lemma isBdd_embedding (S : PowerSeriesModel p η t j) (h : S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (S.Φ h) := ⟨_, S.vc.contr h⟩
 
+omit [IsUltrametricDist Q] in
 lemma isBdd_baseMap (S : PowerSeriesModel p η t j) (hj : j ≤ n) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (AffinoidFrames.baseMap S hj m) := by
   obtain ⟨C, hC⟩ := isBdd_embedding S ⟨t (Fin.castLE hj m), S.base_mem ⟨Fin.castLE hj m, m.2⟩⟩
   exact ⟨C, fun J => hC _⟩
@@ -86,7 +88,7 @@ theorem discQuotientRel_conj_iff (hQ : Desingularization.NonarchimedeanAnalysis.
     (hβ : ∀ m, AffinoidFrames.baseMap S' hj m = subst σ (map (g : Q →+* Q) (AffinoidFrames.baseMap S hj m))) :
     ∀ κ a a', Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a' → (AffinoidFrames.DiscQuotientRel S' hj κ a a' ↔
       AffinoidFrames.DiscQuotientRel S hj κ (fun m => g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum a (σ m))) fun m => g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum a' (σ m))) := by
-  haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
+  have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
   have hgs := isIsometric_symm g hg
   intro κ a a' ha ha'
   have hs : ∀ x : Fin j → Q, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum x (σ m)) := fun x hx m => by

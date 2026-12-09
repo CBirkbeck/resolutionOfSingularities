@@ -58,11 +58,12 @@ variable (k : Type u) [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRin
 variable {mm : ℕ} {tt : Fin mm → k}
 variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb : Fin eb → k} {φb : k →+* k}
 
+omit [IsDomain k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.monomialComparisonGeometric_of_hypotheses (hM : ModelProperties k) (h3 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.ExistsSncStableIdealWithSmallDefectOnAllBases k p κ red sb tt φb) (h4 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.JacobianNormLowerBoundOnAllBases k p κ red sb tt φb) (hCubeInterpIdeal : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeInterpolatingIdealExistsOnAllBases k p κ red sb tt φb) (hG2 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.LogBlowupConditionAllLevels k p κ red sb tt φb)
     (hS2a : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.JacobianConditionAllLevels k p κ red sb tt φb) (hAsm : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTowerRegularityHypotheses k p κ red sb tt φb) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.InterpolatingStableIdealExistsAll k p κ red sb tt φb := by
   intro hR K _ _ _ O _ _ _ V B T hA hGV hB
   obtain ⟨hAC, hBoundedSeminormsArePullbacks, -, -, hBig⟩ := id hGV
-  haveI : Fact (BoundaryContainsParameters B.F tt) := ⟨hB.2.1⟩
+  have : Fact (BoundaryContainsParameters B.F tt) := ⟨hB.2.1⟩
   have hg := hAsm hR K O V B T hA hGV hB
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.monomialComparison_all V T hM hR hA hAC hBoundedSeminormsArePullbacks (fun i => hBig i (T.Kf i) (T.X' i)) hg.1 (h3 hR K O V B T hA hGV hB)
     (h4 hR K O V B T hA hGV hB) (hCubeInterpIdeal hR K O V B T hA hGV hB) (hG2 hR K O V B T hA hGV hB)

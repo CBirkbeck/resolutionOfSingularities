@@ -35,17 +35,17 @@ theorem existsCenterSubalgebraAdaptedPBasis : ExistsCenterSubalgebraAdaptedPBasi
   intro hFF hPDegree Ω _ _ _ w _ κ L hκ hValFFinite _
   classical
   obtain ⟨hEss, hv, xnt, hxn0, hxn1⟩ := hValFFinite
-  haveI : Algebra.EssFiniteType κ L := hEss
+  have : Algebra.EssFiniteType κ L := hEss
   have hκF : IsFrobeniusFinite p κ := hκ
   obtain ⟨e, he⟩ := (hFF κ hκF).1
   obtain ⟨dL, hdL⟩ := Desingularization.LogResolution.Henselization.AbhyankarIndependence.exists_trdeg_eq_nat L
   have hL : HasPDegree p L (e + dL) := hPDegree κ L e dL he hdL
   have hfL : Module.Finite (frobeniusFieldRange p L) L := (isFrobeniusFinite_iff_moduleFinite p).1 (frobeniusFiniteOfHasPDegree p L (e + dL) hL)
   have hv' : ∀ c : κ, c ≠ 0 → (Desingularization.restrict w L) (algebraMap κ L c) = 1 := hv
-  letI : Algebra κ (Desingularization.restrict w L).valuationSubring := (toValuationSubringOfTrivial (Desingularization.restrict w L) hv').toAlgebra
-  haveI : IsScalarTower κ (Desingularization.restrict w L).valuationSubring L :=
+  let : Algebra κ (Desingularization.restrict w L).valuationSubring := (toValuationSubringOfTrivial (Desingularization.restrict w L) hv').toAlgebra
+  have : IsScalarTower κ (Desingularization.restrict w L).valuationSubring L :=
     IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI := charP_residueField p (Desingularization.restrict w L)
+  have := charP_residueField p (Desingularization.restrict w L)
   obtain ⟨a, U, hUpb, hUres⟩ := exists_isResiduePBasis p (Desingularization.restrict w L) hfL
   obtain ⟨c, x', hx'P, hx'1⟩ := exists_isValueGroupModPBasis_val_le_one p (Desingularization.restrict w L) hfL
   have hTriv : Desingularization.LogResolution.Henselization.IsTrivialOn κ Ω w := fun c hc => hv c hc
@@ -73,7 +73,7 @@ theorem existsCenterSubalgebraAdaptedPBasis : ExistsCenterSubalgebraAdaptedPBasi
   have hub : ∀ i, ub i ∈ k1 := fun i => IntermediateField.subset_adjoin _ _ (Or.inl ⟨i, rfl⟩)
   have hTb : ∀ i, Tb i ∈ k1 := fun i => IntermediateField.subset_adjoin _ _ (Or.inr ⟨i, rfl⟩)
   have htr : Algebra.trdeg κ k1 = m := trdeg_eq_of_maximal_algebraicIndependent (Desingularization.restrict w L) TO hTalg hmax k1 hTb
-  haveI : Algebra.EssFiniteType κ k1 := IntermediateField.essFiniteType_iff.2
+  have : Algebra.EssFiniteType κ k1 := IntermediateField.essFiniteType_iff.2
     (IntermediateField.fg_def.2 ⟨_, (Set.finite_range ub).union (Set.finite_range Tb), rfl⟩)
   have hk1 : HasPDegree p k1 (e + m) := hPDegree κ k1 e m he htr
   have hfk1 : Module.Finite (frobeniusFieldRange p k1) k1 := (isFrobeniusFinite_iff_moduleFinite p).1 (frobeniusFiniteOfHasPDegree p k1 _ hk1)

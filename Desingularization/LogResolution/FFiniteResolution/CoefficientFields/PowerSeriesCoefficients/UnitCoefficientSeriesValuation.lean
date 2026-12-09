@@ -56,7 +56,7 @@ theorem valuation_lt_of_hasSum_choose_mul_of_factorization (p : ℕ) [Fact p.Pri
       simp [hW, eval_finsetSum]
     rw [e, map_mul, map_mul, valuation_eq_one_of_hasSum_of_unit_coeffs w hu0 hu1 hω.le h1, mul_one] at h3
     exact (le_mul_of_one_le_right zero_le hWω).trans h3
-  have hM0 : 0 < M := lt_of_lt_of_le (by simpa [zero_lt_iff] using hψ0) hψM
+  have hM0 : 0 < M := lt_of_lt_of_le (by simpa [pos_iff_ne_zero] using hψ0) hψM
   have ht0 : ∀ ε : ℝ≥0, 0 < ε → ∃ N, ∀ t, N ≤ t → w (Ψ t) < ε := fun ε hε => by
     obtain ⟨sU, -, h2⟩ := hid 1 (by simp)
     obtain ⟨N, hN⟩ := eventually_valuation_lt_of_valuationHasSum w h2 ε hε

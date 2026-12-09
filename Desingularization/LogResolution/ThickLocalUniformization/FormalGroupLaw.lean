@@ -76,7 +76,7 @@ theorem IsBoundedConstantCoeffSection.coeffsBoundedBy_of_eval₂ (h : IsBoundedC
   obtain ⟨d₀, hmin⟩ := Finset.exists_minimal (s := S') ⟨d₁, Finset.mem_filter.2 ⟨hd₁, rfl⟩⟩
   have hd₀ := Finset.mem_filter.1 hmin.1
   refine (hle d).trans (le_trans (le_of_eq ?_) (hm d₀))
-  rw [coeff_eval₂_X, ← Finset.add_sum_erase _ _ hd₀.1, if_pos le_rfl, tsub_self,
+  rw [coeff_eval₂_X, ← Finset.add_sum_erase _ _ hd₀.1, ite_eq_left le_rfl, tsub_self,
     coeff_zero_eq_constantCoeff_apply, h.id0, map_add]
   have hrest : ‖P (∑ x ∈ Q.support.erase d₀, if x ≤ d₀ then coeff (d₀ - x) (τ (Q.coeff x)) else 0)‖ < M := by
     rw [map_sum]
@@ -146,6 +146,7 @@ theorem exists_small_subfield_isometry_extension [Finite σ] (hg : IsGaussPoint 
     show l2 (e.symm (e _)) = _
     rw [RingEquiv.symm_apply_apply, hl2]
 
+omit [IsUltrametricDist Ω] in
 theorem IsBoundedConstantCoeffSection.coeffsBoundedBy_mapCoeffsToSumHom {σ₂ : Type} (h : IsBoundedConstantCoeffSection P τ) (F : MvPowerSeries σ₂ K) (t : ℝ) (hF : CoeffsBoundedBy P F t) : CoeffsBoundedBy P (mapCoeffsToSumHom τ F) t :=
   fun d => by rw [mapCoeffsToSumHom_apply, coeff_mapCoeffsToSumFun]; exact (h.bounded_apply _ _).trans (hF _)
 
@@ -190,9 +191,9 @@ theorem formalGroupInverse_hasValueAt (hg : IsGaussPoint P b) (hT : ‖P T‖ �
   have h0 : 1 + P T * b i ≠ 0 := fun h0 => by rw [h0, norm_zero] at hn; exact zero_ne_one hn
   by_cases he : ε i = true
   · refine hasValueAt_of_approx_quotients hg.1 ⟨1, formalGroupInverse_coeffsBoundedBy_one hT i⟩ fun δ hδ => ⟨_, _, _, _, hu, (HasValueAt.hasValueAt_X i).neg, one_add_C_mul_X_coeffsBoundedBy_one hT i, by simp, ?_, ?_⟩
-    · rw [formalGroupInverse, if_pos he, mul_assoc, MvPowerSeries.inv_mul_cancel _ (by simp), mul_one, sub_self]; exact CoeffsBoundedBy.zero hδ.le
-    · rw [if_pos he, div_mul_cancel₀ _ h0, sub_self, norm_zero]; exact hδ.le
-  · rw [formalGroupInverse, if_neg he, if_neg he]; exact (HasValueAt.hasValueAt_X i).neg
+    · rw [formalGroupInverse, ite_eq_left he, mul_assoc, MvPowerSeries.inv_mul_cancel _ (by simp), mul_one, sub_self]; exact CoeffsBoundedBy.zero hδ.le
+    · rw [ite_eq_left he, div_mul_cancel₀ _ h0, sub_self, norm_zero]; exact hδ.le
+  · rw [formalGroupInverse, ite_eq_right he, ite_eq_right he]; exact (HasValueAt.hasValueAt_X i).neg
 
 theorem subst_formalGroupLaw_formalGroupInverse [Finite σ] (i : σ) : subst (Sum.elim X (formalGroupInverse T ε) : σ ⊕ σ → MvPowerSeries σ K) (formalGroupLaw T ε i) = 0 := by
   have hc : ∀ j, constantCoeff ((Sum.elim X (formalGroupInverse T ε) : σ ⊕ σ → MvPowerSeries σ K) j) = 0 := by
@@ -200,11 +201,11 @@ theorem subst_formalGroupLaw_formalGroupInverse [Finite σ] (i : σ) : subst (Su
   rw [← substRingHom_apply _ hc, formalGroupLaw]
   by_cases he : ε i = true
   · have hu := MvPowerSeries.inv_mul_cancel (1 + C T * X i : MvPowerSeries σ K) (by simp)
-    rw [if_pos he]
-    simp only [map_add, map_mul, substRingHom_X, substRingHom_C, Sum.elim_inl, Sum.elim_inr, formalGroupInverse, if_pos he]
+    rw [ite_eq_left he]
+    simp only [map_add, map_mul, substRingHom_X, substRingHom_C, Sum.elim_inl, Sum.elim_inr, formalGroupInverse, ite_eq_left he]
     linear_combination (-X i) * hu
-  · rw [if_neg he]
-    simp only [map_add, map_zero, substRingHom_X, Sum.elim_inl, Sum.elim_inr, formalGroupInverse, if_neg he]; ring
+  · rw [ite_eq_right he]
+    simp only [map_add, map_zero, substRingHom_X, Sum.elim_inl, Sum.elim_inr, formalGroupInverse, ite_eq_right he]; ring
 
 theorem IsBoundedConstantCoeffSection.exists_hasValueAt_subst_formalGroupInverse [Finite σ] [CompleteSpace Ω] (h : IsBoundedConstantCoeffSection P τ) (hg : IsGaussPoint P b) (hT : ‖P T‖ ≤ 1)
     (hgrp : ∀ f, mapCoeffsToSumHom τ (τ f) = subst (formalGroupLaw T ε) (τ f)) (g : Ω →+* Ω) (hgi : ∀ x, ‖g x‖ = ‖x‖) (hgb : ∀ i, g (b i) = b i)

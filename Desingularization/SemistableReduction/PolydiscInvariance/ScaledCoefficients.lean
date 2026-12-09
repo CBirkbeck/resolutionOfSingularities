@@ -15,6 +15,7 @@ theorem coeff_scaled (v : K) (τ : K → MvPowerSeries σ K) (f : K) (d : σ →
   simp only [rescaleSeries, coeff_rescale, Finsupp.prod, Finset.prod_pow_eq_pow_sum]
   rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_pow {w : Desingularization.LogRegularModels.SeminormPoint k K} {f : K} (hf : f ∈ w.R) (n : ℕ) : w.v (f ^ n) = w.v f ^ n := by
   induction n with
   | zero => simp [w.one]
@@ -29,11 +30,13 @@ theorem false_of_lt_of_pow_mul_eq {V r C M : ℝ} {n : ℕ} (hV : 0 ≤ V) (hr :
     · rw [← h, mul_zero] at h1; linarith
   nlinarith
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_pos_of_isUnitIn {w : Desingularization.LogRegularModels.SeminormPoint k K} {f : K} (hf : Desingularization.LogRegularModels.IsUnitIn w.R f) : 0 < w.v f := by
   rcases (w.nonneg f).lt_or_eq with h | h
   · exact h
   · exact absurd ((w.supp f hf.1).1 h.symm) (not_not.2 hf)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isUnitIn_div {R : Subalgebra k K} {a b : K} (ha : Desingularization.LogRegularModels.IsUnitIn R a) (hb : Desingularization.LogRegularModels.IsUnitIn R b) : Desingularization.LogRegularModels.IsUnitIn R (a / b) :=
   ⟨by rw [div_eq_mul_inv]; exact mul_mem ha.1 hb.2.2, div_ne_zero ha.2.1 hb.2.1,
     by rw [inv_div, div_eq_mul_inv]; exact mul_mem hb.1 ha.2.2⟩

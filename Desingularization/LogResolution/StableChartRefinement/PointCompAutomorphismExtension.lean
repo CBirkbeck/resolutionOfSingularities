@@ -11,6 +11,7 @@ variable {κg : Subfield Ω} [Desingularization.LogResolution.IsPerfectPrimeFiel
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mem_adjoinTuple_of_mem_firstChartRingAdjoin (X : ChartTower p K a FF ℓA) : ∀ z ∈ firstChartRingAdjoin X, z ∈ adjoinTuple K a := fun z hz =>
   (sup_le (fun f hf => (le_sup_left : K ≤ adjoinTuple K a) (mem_of_mem_centerRing X.C₁ hf))
     (Algebra.adjoin_le (by rintro _ ⟨i, rfl⟩; exact apply_mem_adjoinTuple i)) : firstChartRingAdjoin X ≤ (adjoinTuple K a).toSubalgebra) hz

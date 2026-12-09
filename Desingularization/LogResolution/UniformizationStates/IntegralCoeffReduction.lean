@@ -52,7 +52,7 @@ noncomputable def reduce (x : K') : residueField K' :=
 
 lemma reduce_coe (x : valuationSubring K') : reduce K' (x : K') = IsLocalRing.residue _ x := by
   have h : ‖((x : K') : M)‖ ≤ 1 := (mem_valuationSubring_iff K' x).1 x.2
-  simp only [reduce, h, dif_pos]
+  simp only [reduce, h, dite_eq_left]
 
 lemma reduce_zero : reduce K' 0 = 0 := by
   have := reduce_coe K' 0; simpa using this
@@ -167,6 +167,7 @@ end
 section
 variable {e : ℕ} (s : Fin e → M)
 
+omit [IsUltrametricDist M] in
 lemma norm_coeff_le_norm_aeval
     (hs : ∀ G : MvPolynomial (Fin e) M, (∀ I, G.coeff I ∈ K') → ∀ I, ‖G.coeff I‖ ≤ ‖MvPolynomial.eval s G‖)
     (a : MvPolynomial (Fin e) K') (I : Fin e →₀ ℕ) : ‖((a.coeff I : K') : M)‖ ≤ ‖aeval s a‖ := by

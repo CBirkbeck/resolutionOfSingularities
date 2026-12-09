@@ -20,9 +20,11 @@ def subringValuationLEIdeal (hv : ∀ c : C, v (c : K) ≤ 1) (γ : Γ₀) : Ide
 
 variable {C v}
 
+omit [IsNoetherianRing ↥C] in
 theorem mem_subringValuationLEIdeal_iff (hv : ∀ c : C, v (c : K) ≤ 1) {γ : Γ₀} {c : C} :
     c ∈ subringValuationLEIdeal C v hv γ ↔ v (c : K) ≤ γ := Iff.rfl
 
+omit [IsNoetherianRing ↥C] in
 theorem subringValuationLEIdeal_lt_of_lt (hv : ∀ c : C, v (c : K) ≤ 1) {γ γ' : Γ₀} (h : γ < γ') (c : C)
     (hc : v (c : K) = γ') : subringValuationLEIdeal C v hv γ < subringValuationLEIdeal C v hv γ' := by
   refine lt_of_le_of_ne (fun a ha => le_trans ((mem_subringValuationLEIdeal_iff hv).mp ha) h.le) ?_
@@ -96,9 +98,9 @@ theorem succ_le_length_quotient_span_of_lt_valuation_chain (hdim : ∀ q : Ideal
   let c : ℕ → C := fun i => if h : i ≤ r then e i h else 0
   have hc : ∀ i ≤ r, v (c i : K) = v (d : K) * v (w i) := by
     intro i hi
-    simp only [c, dif_pos hi, ← he i hi, map_mul]
+    simp only [c, dite_eq_left hi, ← he i hi, map_mul]
   have hvd : 0 < v (d : K) := by
-    rw [zero_lt_iff, Valuation.ne_zero_iff]
+    rw [pos_iff_ne_zero, Valuation.ne_zero_iff]
     exact fun h => hd (Subtype.ext h)
   refine succ_le_length_quotient_span_of_mul_lt_valuation_chain hdim hv x hx r c ?_ ?_
   · intro i hi
@@ -132,10 +134,10 @@ theorem isDiscreteValuationRing_of_subring_le (hdim : ∀ q : Ideal C, q.IsPrime
     obtain ⟨L, hL⟩ := ENat.ne_top_iff_exists.mp (length_quotient_ne_top_of_ne_bot hdim hne)
     exact ⟨L, hL.symm⟩
   obtain ⟨y, hy0, hy1⟩ := hy
-  have hvy0 : 0 < v y := by rw [zero_lt_iff, Valuation.ne_zero_iff]; exact hy0
+  have hvy0 : 0 < v y := by rw [pos_iff_ne_zero, Valuation.ne_zero_iff]; exact hy0
   obtain ⟨a0, ha0, hva0⟩ := hnum y hy0
   have hva0pos : 0 < v (a0 : K) := by
-    rw [zero_lt_iff, Valuation.ne_zero_iff]; exact fun h => ha0 (Subtype.ext h)
+    rw [pos_iff_ne_zero, Valuation.ne_zero_iff]; exact fun h => ha0 (Subtype.ext h)
   have hx0 : a0 * a0 ≠ 0 := mul_ne_zero ha0 ha0
   have hvx0 : v ((a0 * a0 : C) : K) < v y := by
     calc v ((a0 * a0 : C) : K) = v (a0 : K) * v (a0 : K) := by rw [Subring.coe_mul, map_mul]
@@ -152,7 +154,7 @@ theorem isDiscreteValuationRing_of_subring_le (hdim : ∀ q : Ideal C, q.IsPrime
     choose w hw using hfT
     let w' : ℕ → K := fun i => if h : i < L + 1 then w ⟨i, h⟩ else 0
     have hw' : ∀ i (h : i < L + 1), v (w' i) = f ⟨i, h⟩ := by
-      intro i h; simp only [w', dif_pos h]; exact (hw _).1
+      intro i h; simp only [w', dite_eq_left h]; exact (hw _).1
     have := succ_le_length_quotient_span_of_lt_valuation_chain hdim hfrac hv _ hx0 L w' ?_ ?_ ?_
     · rw [hL] at this
       have : L + 1 ≤ L := by exact_mod_cast this

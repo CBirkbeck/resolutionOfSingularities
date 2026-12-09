@@ -16,7 +16,7 @@ theorem eval₂_inv_ne_zero_of_forall_eval₂_ne_zero {κ M : Type u} [Field κ]
     exact this rfl
   have := hs f.reverse (by rwa [Ne, Polynomial.reverse_eq_zero])
   apply this
-  letI : Invertible s⁻¹ := invertibleOfNonzero (inv_ne_zero hs0)
+  let : Invertible s⁻¹ := invertibleOfNonzero (inv_ne_zero hs0)
   have h2 := Polynomial.eval₂_reverse_mul_pow i s⁻¹ f
   rw [h0, invOf_eq_inv, inv_inv] at h2
   exact (mul_eq_zero.mp h2).resolve_right (pow_ne_zero _ (inv_ne_zero hs0))

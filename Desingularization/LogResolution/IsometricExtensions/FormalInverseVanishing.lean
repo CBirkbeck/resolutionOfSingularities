@@ -136,7 +136,7 @@ lemma eq_single_of_degree_eq_one (J : σ →₀ ℕ) (h : J.degree = 1) :
   refine ⟨i, Finsupp.ext fun j => ?_⟩
   by_cases hj : j = i
   · subst hj; simp [hJi]
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hj)]
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hj)]
     exact hrest j (Finset.mem_erase.2 ⟨hj, Finset.mem_univ _⟩)
 
 variable (E : σ → MvPowerSeries σ R) (A B : Matrix σ σ R)
@@ -152,10 +152,13 @@ noncomputable def newtonIterate : ℕ → σ → MvPowerSeries σ R
 
 noncomputable def formalInverse (m : σ) : MvPowerSeries σ R := fun K => newtonIterate E A B (K.degree + 1) m K
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma coeff_eq_apply (f : MvPowerSeries σ R) (K : σ →₀ ℕ) : coeff K f = f K := rfl
 
+omit [DecidableEq σ] in
 lemma formalInverse_apply (m : σ) (K : σ →₀ ℕ) : formalInverse E A B m K = newtonIterate E A B (K.degree + 1) m K := rfl
 
+omit [DecidableEq σ] in
 lemma coeff_formalInverse (m : σ) (K : σ →₀ ℕ) :
     coeff K (formalInverse E A B m) = coeff K (newtonIterate E A B (K.degree + 1) m) := by
   rw [coeff_eq_apply, coeff_eq_apply, formalInverse_apply]
@@ -165,6 +168,7 @@ variable (hE0 : ∀ m, constantCoeff (E m) = 0)
   (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l)
 include hE0 hE1
 
+omit hE0 in
 lemma coeff_nonlinearPart_eq_zero_of_degree_lt_two (m : σ) (J : σ →₀ ℕ) (hJ : J ≠ 0) (hJ2 : J.degree < 2) :
     coeff J (nonlinearPart E A m) = 0 := by
   have h1 : J.degree = 1 := by
@@ -175,23 +179,24 @@ lemma coeff_nonlinearPart_eq_zero_of_degree_lt_two (m : σ) (J : σ →₀ ℕ) 
   rw [Finset.sum_eq_single l]
   · simp
   · intro b _ hb
-    rw [if_neg]; · simp
+    rw [ite_eq_right]; · simp
     intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
   · simp
 
+omit [DecidableEq σ] hE1 in
 lemma constantCoeff_nonlinearPart (m : σ) : constantCoeff (nonlinearPart E A m) = 0 := by
   simp [nonlinearPart, hE0, map_sum]
 
 lemma vanishesBelowDegree_two_subst_nonlinearPart (m : σ) (G : σ → MvPowerSeries σ R) (hG : ∀ i, VanishesBelowDegree 1 (G i)) :
     VanishesBelowDegree 2 (subst G (nonlinearPart E A m)) := by
   have := vanishesBelowDegree_subst_sub (k := 1) (m := 2) hG (fun _ => vanishesBelowDegree_zero_right 1) (by norm_num)
-    (fun i => by simpa using hG i) (nonlinearPart E A m) (coeff_nonlinearPart_eq_zero_of_degree_lt_two hE0 hE1 m)
+    (fun i => by simpa using hG i) (nonlinearPart E A m) (coeff_nonlinearPart_eq_zero_of_degree_lt_two hE1 m)
   intro K hK
   have h0 : coeff K (subst (fun _ : σ => (0 : MvPowerSeries σ R)) (nonlinearPart E A m)) = 0 := by
     rw [coeff_subst HasSubst.zero]
     refine finsum_eq_zero_of_forall_eq_zero fun J => ?_
     by_cases hJ : J = 0
-    · subst hJ; simp [coeff_zero_eq_constantCoeff_apply, constantCoeff_nonlinearPart hE0 hE1]
+    · subst hJ; simp [coeff_zero_eq_constantCoeff_apply, constantCoeff_nonlinearPart hE0]
     · obtain ⟨i, hi⟩ : ∃ i, J i ≠ 0 := by
         by_contra hc; push Not at hc; exact hJ (Finsupp.ext hc)
       rw [Finsupp.prod_fintype _ _ (fun _ => pow_zero _),
@@ -199,29 +204,32 @@ lemma vanishesBelowDegree_two_subst_nonlinearPart (m : σ) (G : σ → MvPowerSe
   have := this K (by omega)
   rwa [map_sub, h0, sub_zero] at this
 
+omit [DecidableEq σ] hE1 in
 lemma vanishesBelowDegree_one_newtonStep (G : σ → MvPowerSeries σ R) (hG : ∀ i, VanishesBelowDegree 1 (G i)) (m : σ) :
     VanishesBelowDegree 1 (newtonStep E A B G m) := by
   refine vanishesBelowDegree_sum _ _ fun l _ => VanishesBelowDegree.smul _ ((vanishesBelowDegree_one_X l).sub ?_)
   exact vanishesBelowDegree_one_iff.2 (constantCoeff_subst_eq_zero (hasSubst_of_vanishesBelowDegree_one hG)
-    (fun i => vanishesBelowDegree_one_iff.1 (hG i)) (constantCoeff_nonlinearPart hE0 hE1 _))
+    (fun i => vanishesBelowDegree_one_iff.1 (hG i)) (constantCoeff_nonlinearPart hE0 _))
 
+omit [DecidableEq σ] hE1 in
 lemma vanishesBelowDegree_one_newtonIterate : ∀ k m, VanishesBelowDegree 1 (newtonIterate E A B k m)
   | 0, m => by simpa [newtonIterate] using vanishesBelowDegree_zero_right 1
-  | k + 1, m => vanishesBelowDegree_one_newtonStep hE0 hE1 _ (vanishesBelowDegree_one_newtonIterate k) m
+  | k + 1, m => vanishesBelowDegree_one_newtonStep hE0 _ (vanishesBelowDegree_one_newtonIterate k) m
 
+omit hE0 in
 lemma vanishesBelowDegree_newtonStep_sub {d : ℕ} (G G' : σ → MvPowerSeries σ R) (hG : ∀ i, VanishesBelowDegree 1 (G i))
     (hG' : ∀ i, VanishesBelowDegree 1 (G' i)) (hd : ∀ i, VanishesBelowDegree (d + 1) (G i - G' i)) (m : σ) :
     VanishesBelowDegree (d + 2) (newtonStep E A B G m - newtonStep E A B G' m) := by
   simp only [newtonStep, ← Finset.sum_sub_distrib, ← smul_sub]
   refine vanishesBelowDegree_sum _ _ fun l _ => VanishesBelowDegree.smul _ ?_
-  have := vanishesBelowDegree_subst_sub (m := 2) hG hG' (by norm_num) hd (nonlinearPart E A l) (coeff_nonlinearPart_eq_zero_of_degree_lt_two hE0 hE1 l)
+  have := vanishesBelowDegree_subst_sub (m := 2) hG hG' (by norm_num) hd (nonlinearPart E A l) (coeff_nonlinearPart_eq_zero_of_degree_lt_two hE1 l)
   have h : X l - subst G (nonlinearPart E A l) - (X l - subst G' (nonlinearPart E A l)) =
       -(subst G (nonlinearPart E A l) - subst G' (nonlinearPart E A l)) := by ring
   rw [h]; exact (this.mono (by omega)).neg
 
 lemma vanishesBelowDegree_newtonIterate_sub_succ : ∀ k m, VanishesBelowDegree (k + 1) (newtonIterate E A B (k + 1) m - newtonIterate E A B (k + 2) m)
-  | 0, m => (vanishesBelowDegree_one_newtonIterate hE0 hE1 1 m).sub (vanishesBelowDegree_one_newtonIterate hE0 hE1 2 m)
-  | k + 1, m => vanishesBelowDegree_newtonStep_sub hE0 hE1 _ _ (vanishesBelowDegree_one_newtonIterate hE0 hE1 _) (vanishesBelowDegree_one_newtonIterate hE0 hE1 _) (vanishesBelowDegree_newtonIterate_sub_succ k) m
+  | 0, m => (vanishesBelowDegree_one_newtonIterate hE0 1 m).sub (vanishesBelowDegree_one_newtonIterate hE0 2 m)
+  | k + 1, m => vanishesBelowDegree_newtonStep_sub hE1 _ _ (vanishesBelowDegree_one_newtonIterate hE0 _) (vanishesBelowDegree_one_newtonIterate hE0 _) (vanishesBelowDegree_newtonIterate_sub_succ k) m
 
 lemma coeff_newtonIterate_eq_of_degree_lt (K : σ →₀ ℕ) (m : σ) :
     ∀ j, K.degree + 1 ≤ j → coeff K (newtonIterate E A B j m) = coeff K (newtonIterate E A B (K.degree + 1) m) := by

@@ -19,6 +19,7 @@ variable {Λ K K₁ K₂ K₃ : Type u} [CommRing Λ] [Field K] [Field K₁] [Fi
   {lam : Fin r → K₂} {σ₁ : Fin zc₁.n ≃ Fin zc.n ⊕ Fin (e₁ + e₂)}
   {σ₂ : Fin zc₂.n ≃ Fin r ⊕ {l // l ∉ J₁} ⊕ {i // i ∈ I}} {σ₃ : Fin zh.n ≃ Fin zc₂.n ⊕ Fin (e₃ + e₄)}
 
+omit [Algebra Λ K₁] [Algebra Λ K₂] [IsScalarTower Λ K K₁] [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
 theorem eq_zero_of_eval₂_eq_zero (hι : ∀ x : K, ι x = algebraMap K₂ K₃ (algebraMap K₁ K₂ (algebraMap K K₁ x)))
     (hfi : AlgebraicIndependent K f)
     (hind₂ : AlgebraicIndependent K₁ (fun i : Fin r => if i ∈ I then lam i else X i))
@@ -27,10 +28,10 @@ theorem eq_zero_of_eval₂_eq_zero (hι : ∀ x : K, ι x = algebraMap K₂ K₃
       MvPolynomial.eval₂ ι.toRingHom
         (Sum.elim (fun i => algebraMapFamily K₃ lam i.1) (Sum.elim (fun i => algebraMapFamily K₃ X i.1) (fiberCoords K₂ f z))) P = 0 → P = 0 := by
   classical
-  letI i02 : Algebra K K₂ := ((algebraMap K₁ K₂).comp (algebraMap K K₁)).toAlgebra
-  haveI t012 : IsScalarTower K K₁ K₂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  letI i03 : Algebra K K₃ := ((algebraMap K₂ K₃).comp (algebraMap K K₂)).toAlgebra
-  haveI t023 : IsScalarTower K K₂ K₃ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let i02 : Algebra K K₂ := ((algebraMap K₁ K₂).comp (algebraMap K K₁)).toAlgebra
+  have t012 : IsScalarTower K K₁ K₂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let i03 : Algebra K K₃ := ((algebraMap K₂ K₃).comp (algebraMap K K₂)).toAlgebra
+  have t023 : IsScalarTower K K₂ K₃ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h1 := hfi.sumElim_comp (A := K₂) hind₂
   have h2 := h1.sumElim_comp (A := K₃) hzi
   let g : ({i // i ∈ I} ⊕ {i // i ∉ I} ⊕ Fin (e₁ + e₂ + (e₃ + e₄))) → (Fin (e₃ + e₄) ⊕ (Fin r ⊕ Fin (e₁ + e₂))) :=
@@ -85,6 +86,7 @@ noncomputable def matchedLogCoordsEquiv (hσ₁x : ∀ l, l ∈ zc₁.C.xs ↔ �
       refine ⟨⟨l', Finset.mem_filter.2 ⟨Finset.mem_univ _, by rw [hs]; exact hl₁⟩⟩, ?_⟩
       exact Subtype.ext hs)
 
+omit [Algebra K K₁] [IsScalarTower Λ K K₁] in
 theorem matchedLogCoordsEquiv_apply (hσ₁x : ∀ l, l ∈ zc₁.C.xs ↔ ∃ l', σ₁ l = Sum.inl l' ∧ l' ∈ zc.C.xs) (hJ₁ : J₁ ⊆ zc₁.C.xs)
     (l : {l // l ∈ matchedLogCoords J₁ σ₁}) : ((matchedLogCoordsEquiv hσ₁x hJ₁ l : {l // l ∈ J₁}) : Fin zc₁.n) = σ₁.symm (Sum.inl l.1) := rfl
 

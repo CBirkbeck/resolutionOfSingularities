@@ -50,7 +50,7 @@ theorem abhyankarInequality : AbhyankarInequality := by
     exact Submodule.sub_mem _ (Submodule.subset_span ⟨_, rfl⟩) (Submodule.subset_span ⟨_, rfl⟩)
   obtain ⟨B, hBsub, hBspan, hBind⟩ := exists_linearIndependent ℚ (Set.range f)
   have hBfin : B.Finite := (Set.finite_range f).subset hBsub
-  letI : Fintype B := hBfin.fintype
+  let : Fintype B := hBfin.fintype
   have : Module.Finite ℚ (Submodule.span ℚ B) := FiniteDimensional.span_of_finite ℚ hBfin
   have hcard1 : Fintype.card ι ≤ Fintype.card B := by
     have hmem' : ∀ i, Real.log (v (x i : K) : ℝ) ∈ Submodule.span ℚ B := fun i =>

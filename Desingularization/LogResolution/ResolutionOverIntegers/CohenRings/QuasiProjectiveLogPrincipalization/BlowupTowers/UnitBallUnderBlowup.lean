@@ -53,6 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   show spanIn R'' {f | ∃ R ∈ X, Dominates R'' R ∧ f ∈ π R} ⊆ radicalIn R'' {m}
   exact h2
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UnitBallUnderBlowup.sameGeometricCenter_of_dominates {P Q : UntiltPoint Vp Λ K tb} {R'' R' : Subalgebra Λ K} (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.HasSameGeometricCenter P Q R'')
     (hd : Dominates R'' R') : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.HasSameGeometricCenter P Q R' :=
   ⟨PointShadow.isCenter_of_dominates h.1 hd, PointShadow.isCenter_of_dominates h.2.1 hd, fun f hP hQ hf a ha => h.2.2 f hP hQ (hd.1 hf) a ha⟩

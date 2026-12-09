@@ -57,6 +57,7 @@ theorem IsChartDatumWithUnitGenerator.isAdaptedChartDatum_withGenerator {h : Com
 section
 variable {k L : Type u} [CommRing k] [Field L] [Algebra k L] [FaithfulSMul k L]
 
+omit [FaithfulSMul k L] in
 theorem pullback_subset_of_dominates {X : PointSpace k L} {J : IdealSheaf k L} {R₁ R₂ : Subalgebra k L} (h : Dominates R₂ R₁) :
     pullback X J R₁ ⊆ pullback X J R₂ :=
   fun x hx => by
@@ -64,6 +65,7 @@ theorem pullback_subset_of_dominates {X : PointSpace k L} {J : IdealSheaf k L} {
     exact (Submodule.span_mono (s := {f | ∃ R ∈ X, Dominates R₁ R ∧ f ∈ J R}) (t := {f | ∃ R ∈ X, Dominates R₂ R ∧ f ∈ J R})
       (fun f hf => by obtain ⟨R₀, hR₀, hd, hf'⟩ := hf; exact ⟨R₀, hR₀, NormalizedBlowupProperties.dominates_trans hd h, hf'⟩)) h1
 
+omit [FaithfulSMul k L] in
 theorem mul_inv_pow_mem_of_mem_pow {C : Subalgebra k L} {S : Set L} {g : L} (hS : ∀ s ∈ S, s * g⁻¹ ∈ C) :
     ∀ (n : ℕ) (z : L), z ∈ S ^ n → z * (g ^ n)⁻¹ ∈ C := by
   intro n
@@ -79,6 +81,7 @@ theorem mul_inv_pow_mem_of_mem_pow {C : Subalgebra k L} {S : Set L} {g : L} (hS 
     rw [key]
     exact mul_mem (ih a ha) (hS b hb)
 
+omit [FaithfulSMul k L] in
 theorem mul_inv_pow_mem_of_mem_span_pow {R C : Subalgebra k L} (hRC : R ≤ C) {S : Set L} {g : L} (hS : ∀ s ∈ S, s * g⁻¹ ∈ C)
     (n : ℕ) {z : L} (hz : z ∈ ((span R S) ^ n : Submodule R L)) : z * (g ^ n)⁻¹ ∈ C := by
   rw [span_pow] at hz

@@ -12,6 +12,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable (Vp : PerfectCompleteValuation p O) {m : ℕ} {t : Fin m → Λ} {j : ℕ} (F : EquivariantBoundaryVariety Λ K j)
 
+omit [FaithfulSMul Λ K] in
 theorem untiltIdealNorm_eq_of_eq_spanIn_singleton (W : PointSpace Λ K) (J : IdealSheaf Λ K) (P : UntiltPoint Vp Λ K t) (R' : Subalgebra Λ K) (g : K)
     (hR' : R' ∈ W) (hc : IsCenter P R') (huniq : ∀ R₁ ∈ W, IsCenter P R₁ → R₁ = R') (hg : g ∈ R')
     (hJ : J R' = spanIn R' {g}) : untiltIdealNorm W J P = P.seminorm g := by

@@ -53,7 +53,7 @@ lemma coeff_monomialIndexWithLast_rename (G : MvPowerSeries β Q) (K : β →₀
     rintro ⟨K', hK'⟩
     have := congrArg (fun L => L (Sum.inr 0)) hK'
     simp only [monomialIndexWithLast_apply_inr] at this
-    rw [Finsupp.mapDomain_notin_range] at this
+    rw [Finsupp.mapDomain_of_notMem_range] at this
     · exact he this.symm
     · simp
 
@@ -73,13 +73,13 @@ lemma coeff_monomialIndexWithLast_X_pow_mul_rename (G : MvPowerSeries β Q) (K :
       rcases x with m | a
       · simp [monomialIndexWithLast_apply_inl]
       · rw [Subsingleton.elim a 0]; simp [monomialIndexWithLast_apply_inr]
-    rw [if_pos h1, h2, one_mul, coeff_monomialIndexWithLast_rename]
+    rw [ite_eq_left h1, h2, one_mul, coeff_monomialIndexWithLast_rename]
     by_cases he : e' = e
     · simp [he]
-    · rw [if_neg (by omega), if_neg he]
+    · rw [ite_eq_right (by omega), ite_eq_right he]
   · have h1 : ¬ Finsupp.single (Sum.inr 0) e' ≤ monomialIndexWithLast K e := by
       intro h; have := h (Sum.inr 0); rw [monomialIndexWithLast_apply_inr, Finsupp.single_eq_same] at this; omega
-    rw [if_neg h1, if_neg (by omega)]
+    rw [ite_eq_right h1, ite_eq_right (by omega)]
 
 end
 
@@ -94,22 +94,26 @@ lemma finsum_eq_finsum_comp_of_injective {γ δ M : Type*} [AddCommMonoid M] {f 
 noncomputable def optionIndex (e : ℕ) (I : α →₀ ℕ) : Option α →₀ ℕ :=
   Finsupp.embDomain ⟨some, Option.some_injective α⟩ I + Finsupp.single none e
 
+omit [Fintype α] in
 lemma optionIndex_some (e : ℕ) (I : α →₀ ℕ) (l : α) : optionIndex e I (some l) = I l := by
   simp only [optionIndex, Finsupp.add_apply]
   rw [Finsupp.single_eq_of_ne (by simp), add_zero]
   exact Finsupp.embDomain_apply_self (f := ⟨some, Option.some_injective α⟩) I l
 
+omit [Fintype α] in
 lemma optionIndex_none (e : ℕ) (I : α →₀ ℕ) : optionIndex e I none = e := by
   simp only [optionIndex, Finsupp.add_apply, Finsupp.single_eq_same]
   rw [Finsupp.embDomain_of_notMem_range]; · simp
   simp
 
+omit [Fintype α] in
 lemma optionIndex_injective (e : ℕ) : Function.Injective (optionIndex (α := α) e) := by
   intro I I' h
   ext l
   have := congrArg (fun d => d (some l)) h
   simpa [optionIndex_some] using this
 
+omit [Fintype α] in
 lemma eq_optionIndex_none_comapDomain (d : Option α →₀ ℕ) :
     d = optionIndex (d none) (Finsupp.comapDomain some d (Option.some_injective α).injOn) := by
   ext o
@@ -143,7 +147,7 @@ theorem coeff_subst_substWithLastVariable (S : α → MvPowerSeries β Q) (hS : 
   simp_rw [h1]
   rw [finsum_eq_finsum_comp_of_injective (optionIndex_injective e) (g := optionIndex e)]
   · refine finsum_congr fun I => ?_
-    rw [if_pos (optionIndex_none e I), coeff_coeffSliceOfNone]
+    rw [ite_eq_left (optionIndex_none e I), coeff_coeffSliceOfNone]
     congr 1
     rw [Finsupp.prod_fintype _ _ (fun l => pow_zero _)]
     simp only [optionIndex_some]

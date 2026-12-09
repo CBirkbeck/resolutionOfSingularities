@@ -12,16 +12,16 @@ theorem exists_isUnitIn_mem_ideal_of_forall_dominates (hB : SubalgebraSpecProper
     (hI : ∀ Q : Ideal N, Q.IsPrime → Dominates (localizationAt N Q) C → ¬ I ≤ Q) :
     ∃ m : A, IsUnitIn C (m : L) ∧ Subalgebra.inclusion hAN m ∈ I := by
   by_contra H
-  push_neg at H
+  push Not at H
   have hAC := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LocalSubalgebras.le_of_mem_spec hC
   obtain ⟨p, hp, hpu, -, -⟩ := hB.atPrime hAC hC
-  letI : Algebra A N := (Subalgebra.inclusion hAN).toRingHom.toAlgebra
-  haveI : Algebra.IsIntegral A N := ⟨fun n => by
+  let : Algebra A N := (Subalgebra.inclusion hAN).toRingHom.toAlgebra
+  have : Algebra.IsIntegral A N := ⟨fun n => by
     let g : N →ₐ[A] L :=
       { toFun := fun n => (n : L), map_one' := rfl, map_mul' := fun _ _ => rfl, map_zero' := rfl,
         map_add' := fun _ _ => rfl, commutes' := fun _ => rfl }
     exact (isIntegral_algHom_iff g Subtype.val_injective).1 (hint n n.2)⟩
-  haveI := hp
+  have := hp
   have hcomap : I.comap (algebraMap A N) ≤ p := by
     intro a ha
     rw [hpu]
@@ -85,7 +85,7 @@ theorem preimageIdeal_of_not_le {X : BirationalSpace k K} {J' : IdealSheaf k K'}
 theorem exists_isUnitIn_not_isUnitIn_of_not_le {O R : Subalgebra k K} (hOξ : O ≤ ξ) (hl : IsLocalizationOf O R) (hR : ¬ R ≤ ξ) :
     ∃ b ∈ O, IsUnitIn R b ∧ ¬ IsUnitIn ξ b := by
   by_contra H
-  push_neg at H
+  push Not at H
   apply hR
   intro x hx
   obtain ⟨a, ha, b, hb, hbu, rfl⟩ := hl.2 x hx
@@ -93,7 +93,7 @@ theorem exists_isUnitIn_not_isUnitIn_of_not_le {O R : Subalgebra k K} (hOξ : O 
   rw [div_eq_mul_inv]
   exact ξ.mul_mem (hOξ ha) hbξ.2.2
 
-theorem exists_residue_eq_mul_of_isUnitIn (hρ : IsResidueMap ξ ρ) {O R : Subalgebra k K} (hRξ : R ≤ ξ) (hl : IsLocalizationOf O R) {m : K'}
+theorem exists_residue_eq_mul_of_isUnitIn (_ : IsResidueMap ξ ρ) {O R : Subalgebra k K} (hRξ : R ≤ ξ) (hl : IsLocalizationOf O R) {m : K'}
     (hmu : IsUnitIn (residueImage ρ R) m) : ∃ t c : ξ, (t : K) ∈ O ∧ (c : K) ∈ O ∧ IsUnitIn R (t : K) ∧ ρ t = m * ρ c := by
   obtain ⟨r, hr, hre⟩ := mem_map.1 hmu.2.2
   obtain ⟨c, hc, t, ht, htu, hrct⟩ := hl.2 r hr

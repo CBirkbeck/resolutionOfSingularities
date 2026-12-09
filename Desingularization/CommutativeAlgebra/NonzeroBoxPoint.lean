@@ -9,8 +9,10 @@ variable {C : Type} [Fintype C]
 def CoversModSmul (Λ : AddSubgroup (C → ℤ)) (a : ℕ) : Prop :=
   ∀ x : C → ℤ, ∃ l ∈ Λ, ∃ y : C → ℤ, x = l + a • y
 
+omit [Fintype C] in
 lemma coversModSmul_one (Λ : AddSubgroup (C → ℤ)) : CoversModSmul Λ 1 := fun x => ⟨0, Λ.zero_mem, x, by simp⟩
 
+omit [Fintype C] in
 lemma coversModSmul_mul {Λ : AddSubgroup (C → ℤ)} {a b : ℕ} (ha : CoversModSmul Λ a) (hb : CoversModSmul Λ b) : CoversModSmul Λ (a * b) := by
   intro x
   obtain ⟨l, hl, y, rfl⟩ := ha x
@@ -18,6 +20,7 @@ lemma coversModSmul_mul {Λ : AddSubgroup (C → ℤ)} {a b : ℕ} (ha : CoversM
   refine ⟨l + a • l', Λ.add_mem hl (Λ.nsmul_mem hl' _), z, ?_⟩
   rw [smul_add, smul_smul, add_assoc]
 
+omit [Fintype C] in
 lemma exists_prime_not_coversModSmul {Λ : AddSubgroup (C → ℤ)} (hfi : Λ.FiniteIndex) (hne : Λ ≠ ⊤) :
     ∃ p : ℕ, p.Prime ∧ ¬ CoversModSmul Λ p := by
   by_contra h
@@ -42,8 +45,10 @@ def reduceMod (p : ℕ) : (C → ℤ) →+ (C → ZMod p) where
   map_zero' := by ext; simp
   map_add' x y := by ext; simp
 
+omit [Fintype C] in
 @[simp] lemma reduceMod_apply (p : ℕ) (x : C → ℤ) (j : C) : reduceMod p x j = (x j : ZMod p) := rfl
 
+omit [Fintype C] in
 lemma map_reduceMod_lt_top_of_not_coversModSmul {Λ : AddSubgroup (C → ℤ)} {p : ℕ} (h : ¬ CoversModSmul Λ p) :
     AddSubgroup.toZModSubmodule p (Λ.map (reduceMod p)) < ⊤ := by
   unfold CoversModSmul at h

@@ -34,7 +34,7 @@ theorem exists_isChartLift_teichmuller_of_isChartLift (hAC : MonicPolynomialsHav
       IsChartLift c (AlgHom.id Λ K) P j' τ' ∧ ∀ i, j' (c.C.coord i) = WittVector.teichmuller p (τ' i) := by
   have hd := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.liftEquationIsDistinguished Vp c.n c.S c.C j τ hL.2.1
   choose σ hσ using fun i => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.sharpSurjectiveOfAlgClosed Vp hAC _ hd (j (c.C.coord i))
-  obtain ⟨τ', -, hC, h⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.everyPointCorrespondsToTilt Vp c.n c.S hAC c.C j τ σ hL.2.1 hd hσ
+  obtain ⟨τ', -, hC, h⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.everyPointCorrespondsToTilt Vp c.n c.S hAC c.C j τ σ hL.2.1 hd hσ
   obtain ⟨j', hj', -⟩ := existsUniqueTeichmullerLift (p := p) (O := O) c.n c.S c.C τ'
   refine ⟨j', fun i => τ' (c.C.coord i), ⟨hL.1, (teichmullerLiftIsChartLift Vp c.n c.S c.C τ' j' hC.1 hj').1, fun a s hs => ?_⟩, hj'.2⟩
   obtain ⟨ha, e⟩ := hL.2.2 a s hs
@@ -85,6 +85,7 @@ theorem exists_mem_algebraMap_eq_of_isChartLift (L : Desingularization.LogResolu
   rw [Ideal.Quotient.eq, ← span_definingEquation_eq_span hL, h2, Ideal.span_singleton_mul_right_unit hU, ← hj', ← hj' s₀, ← map_sub, ← hd,
     map_mul]
   exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
+omit [Fact (Nat.Prime p)] in
 theorem quotient_mk_prod_pow_eq_toQuotient {π : IdealSheaf Λ KV} {U : PointSpace Λ KV} (c : ZariskiChart p π U) :
     Ideal.Quotient.mk _ (∏ i, c.C.coord i ^ c.C.α i) = c.fch.ι (∏ i, c.xA i ^ c.C.α i) := by
   simp only [map_prod, map_pow, c.hx]

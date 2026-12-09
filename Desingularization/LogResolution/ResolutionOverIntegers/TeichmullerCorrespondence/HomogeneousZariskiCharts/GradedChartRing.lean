@@ -85,9 +85,11 @@ variable (kb D) in
 noncomputable def equivChartRing : D ≃ₐ[kb] chartRing kb D :=
   AlgEquiv.ofInjective (toFractionField kb D) (IsFractionRing.injective D (FractionRing D))
 
+omit [IsDomain D] in
 theorem equivChartRing_apply (x : D) :
     ((equivChartRing kb D x : chartRing kb D) : FractionRing D) = algebraMap D (FractionRing D) x := rfl
 
+omit [IsDomain D] in
 theorem algebraMap_mem_chartRing (a : D) : algebraMap D (FractionRing D) a ∈ chartRing kb D := ⟨a, rfl⟩
 
 theorem isHomogeneous_chartRing : (grading 𝒟).IsHomogeneous (chartRing kb D) := by

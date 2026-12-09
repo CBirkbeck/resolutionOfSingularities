@@ -14,13 +14,16 @@ variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [A
 variable {V : PerfectCompleteValuation p O} (P : UntiltPoint V Λ K tt) (A : Subalgebra Λ K) (hA : A ≤ P.R) {n : ℕ} (z : Fin n → Kh)
   (hz : AlgebraicIndependent K z) [IsDomain (UntiltRing V P.ξ)]
 
+omit [IsDomain (UntiltRing V P.ξ)] in
 theorem evalCoordsHom_C (t : Fin n → UntiltField V P.ξ) (a : A) :
     evalCoordsHom P A hA z hz t ⟨mvPolynomialEvalCoords A z (MvPolynomial.C a), mvPolynomialEvalCoords_mem_adjoinCoords A z _⟩ = P.η ⟨a, hA a.2⟩ := by
   rw [evalCoordsHom_mvPolynomialEvalCoords, MvPolynomial.eval₂_C]; rfl
 
+omit [IsDomain (UntiltRing V P.ξ)] in
 theorem eval_ne_zero_of_isUnitIn {x : K} (hx : x ∈ P.R) (hu : IsUnitIn P.R x) : P.η ⟨x, hx⟩ ≠ 0 := fun h =>
   ((P.ker ⟨x, hx⟩).mp h) hu
 
+omit [IsDomain (UntiltRing V P.ξ)] in
 theorem isUnitIn_of_eval_ne_zero {x : K} (hx : x ∈ P.R) (h : P.η ⟨x, hx⟩ ≠ 0) : IsUnitIn P.R x := by
   by_contra hu; exact h ((P.ker ⟨x, hx⟩).mpr hu)
 

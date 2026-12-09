@@ -29,7 +29,7 @@ theorem IsMove.unique (h : IsMove T l a y y') (h' : IsMove T l a y y'') : y' = y
 
 theorem IsMove.moveClass_eq (h : IsMove T l a y y') : moveClass T l a y = y' := by
   have h' : ∃ y', IsMove T l a y y' := ⟨y', h⟩
-  rw [moveClass, dif_pos h']
+  rw [moveClass, dite_eq_left h']
   exact h'.choose_spec.unique h
 
 theorem IsMove.smul (h : IsMove T l a y y') (g : Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ)) :

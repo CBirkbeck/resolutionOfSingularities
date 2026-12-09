@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ratiosAlgIndependentMap : RatiosAlgIndependentMap k := by
   intro K K' _ _ _ _ σ φ z z' hD hz' ρ F G hR
   refine ⟨fun i => ⟨?_, ?_, ?_⟩, ?_⟩
@@ -48,6 +49,7 @@ theorem ratiosAlgIndependentMap : RatiosAlgIndependentMap k := by
     simp only [monomialProduct_map, coeff_map]
     exact hd
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ratiosAlgIndependentAppendVariables : RatiosAlgIndependentAppendVariables k := by
   intro K _ _ σ σ' z e s e' he he' hdis hz ρ F G hR
   classical
@@ -79,7 +81,7 @@ theorem ratiosAlgIndependentAppendVariables : RatiosAlgIndependentAppendVariable
       · exact hqz _
       · exact z.zero_mem
     have hgu : IsUnitIn z ((polynomialOnBox D g).coeff (leftExponent ν₁)) := by
-      rw [coeff_polynomialOnBox, dif_pos hαbox]
+      rw [coeff_polynomialOnBox, dite_eq_left hαbox]
       simp only [hg, hγ, finAppendExponent_leftExponent_rightExponent]
       exact hν₁U.2
     obtain ⟨d, hd⟩ := hR.2 D (polynomialOnBox D g) hgz ⟨leftExponent ν₁, hgu⟩ (degreeOf_polynomialOnBox_le g)

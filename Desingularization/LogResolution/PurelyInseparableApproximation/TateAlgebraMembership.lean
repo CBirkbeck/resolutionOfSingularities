@@ -11,17 +11,21 @@ section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {K' : Subfield E}
   {m : ℕ} {w : Fin m → E}
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma nonneg_of_memTateAlgebra {ρ : ℝ} {y : E} (h : MemTateAlgebra K' w ρ y) : 0 ≤ ρ := by
   obtain ⟨c, -, hc, -⟩ := h
   exact (norm_nonneg _).trans (hc 0).2
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma memTateAlgebra_mono {ρ ρ' : ℝ} {y : E} (h : MemTateAlgebra K' w ρ y) (hρ : ρ ≤ ρ') : MemTateAlgebra K' w ρ' y := by
   obtain ⟨c, hr, hc, he⟩ := h
   exact ⟨c, hr, fun I => ⟨(hc I).1, (hc I).2.trans hρ⟩, he⟩
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma memTateAlgebra_zero_of_nonneg {ρ : ℝ} (hρ : 0 ≤ ρ) : MemTateAlgebra K' w ρ 0 :=
   ⟨0, Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_zero, fun I => by simp [K'.zero_mem, hρ], Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_zero _⟩
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma memTateAlgebra_norm_of_mem {c : E} (hc : c ∈ K') : MemTateAlgebra K' w ‖c‖ c := by
   classical
   refine ⟨C c, Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C c, fun I => ?_, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C _ _⟩
@@ -29,13 +33,14 @@ lemma memTateAlgebra_norm_of_mem {c : E} (hc : c ∈ K') : MemTateAlgebra K' w �
   · exact ⟨hc, le_rfl⟩
   · exact ⟨K'.zero_mem, by simp⟩
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma memTateAlgebra_variable (i : Fin m) : MemTateAlgebra K' w 1 (w i) := by
   classical
   refine ⟨X i, ?_, fun I => ?_, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X _ _⟩
   · intro δ hδ
     apply (Set.finite_singleton (Finsupp.single i 1)).subset
     intro I hI
-    simp only [Set.mem_setOf_eq] at hI
+    simp only [Set.mem_ofPred_eq] at hI
     rw [coeff_X] at hI
     split_ifs at hI with h
     · exact h
@@ -88,17 +93,18 @@ lemma memTateAlgebra_sum_radius {ι : Type*} (s : Finset ι) {ρ : ℝ} (hρ : 0
     simpa using memTateAlgebra_add_max hw (h b (Finset.mem_insert_self _ _))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [CompleteSpace E] in
 lemma norm_le_of_memTateAlgebra {ρ : ℝ} {y : E} (h : MemTateAlgebra K' w ρ y) : ‖y‖ ≤ ρ := by
   have h0 := nonneg_of_memTateAlgebra h
   obtain ⟨c, hr, hc, rfl⟩ := h
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm hw c (hasBoundedCoeffs_of_isRestricted hr)).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le h0 fun I => (hc I).2)
 
-omit hw in
+omit hw [IsUltrametricDist E] [CompleteSpace E] in
 lemma monomialEval_mem (S : Subring E) (hwS : ∀ i, w i ∈ S) (I : Fin m →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w I ∈ S := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval Finsupp.prod
   exact S.prod_mem fun i _ => S.pow_mem (hwS i) _
 
-omit hw in
+omit hw [IsUltrametricDist E] [CompleteSpace E] in
 lemma mem_of_memTateAlgebra (S : Subring E) (hS : IsClosed (S : Set E)) (hK : ∀ x ∈ K', x ∈ S)
     (hwS : ∀ i, w i ∈ S) {ρ : ℝ} {y : E} (h : MemTateAlgebra K' w ρ y) : y ∈ S := by
   obtain ⟨c, hr, hc, rfl⟩ := h

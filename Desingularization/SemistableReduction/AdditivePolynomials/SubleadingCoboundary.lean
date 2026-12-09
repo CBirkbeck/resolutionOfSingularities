@@ -14,6 +14,7 @@ noncomputable def subLeadingCoboundary (p : ℕ) (d : Fin r → ℕ) (f : Fin r 
 
 variable (d : Fin r → ℕ) (f : Fin r → MvPolynomial (Fin 2) κ) (e : Fin r → κ) (N : ℕ)
 
+omit [CharP κ p] hp in
 lemma constantCoeff_subLeadingCoboundary (h0 : ∀ l, constantCoeff (f l) = 0)
     (hE : ∀ l, e l ≠ 0 → p ^ d l * (N / p ^ d l) = N ∧ 1 ≤ N / p ^ d l) (l : Fin r) :
     constantCoeff (subLeadingCoboundary p d f e N l) = 0 := by

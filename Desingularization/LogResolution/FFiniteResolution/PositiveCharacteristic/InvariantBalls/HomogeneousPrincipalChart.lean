@@ -9,23 +9,29 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem le_of_mem_spec (L : CommutativeAlgebraHypotheses k) {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R :=
   ((L.base.spec_iff.1 h).2).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) :=
   ⟨R.mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact R.mul_mem ha.2.2 hb.2.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R (1 : K) :=
   ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isHomogeneous_mul {j : ℕ} {G : TorusGrading k K j} {a b : K} (ha : BirationalSubalgebras.IsHomogeneous G a) (hb : BirationalSubalgebras.IsHomogeneous G b) :
     BirationalSubalgebras.IsHomogeneous G (a * b) := by
   obtain ⟨l, hl⟩ := ha
   obtain ⟨l', hl'⟩ := hb
   exact ⟨l + l', G.mul l l' a b hl hl'⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isHomogeneous_one {j : ℕ} (G : TorusGrading k K j) : BirationalSubalgebras.IsHomogeneous G (1 : K) := ⟨0, G.one⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isHomogeneous_inv {j : ℕ} {G : TorusGrading k K j} {a : K} (ha : BirationalSubalgebras.IsHomogeneous G a) : BirationalSubalgebras.IsHomogeneous G a⁻¹ := by
   obtain ⟨l, hl⟩ := ha
   exact ⟨-l, G.inv l a hl⟩
@@ -43,6 +49,7 @@ structure HomogeneousPrincipalChart (A : LocalizedFrame k) (affineChart : Subalg
   hom : BirationalSubalgebras.IsHomogeneous A.F.G g
   pi : ∀ R ∈ spec affineChart, A.F.π R = spanIn R {g}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_homogeneousPrincipalChart_mem_spec (L : CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {R : Subalgebra k A.K} (hR : R ∈ A.space) :
     ∃ affineChart g, HomogeneousPrincipalChart A affineChart g ∧ R ∈ spec affineChart := by
   classical

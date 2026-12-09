@@ -52,6 +52,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {Y W : PointSpace k K}
 variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb : Fin eb → k} {φb : k →+* k}
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.ExistsMutuallyConstantResolvingIdeal.stable_one_of_isModel (hCy : UntiltFieldIsValued Vp) (hW : F.IsBlowupModel W) (hYW : IsOpenSubspace Y W) (hne : Y.Nonempty)
     (om : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.UntiltPointRel Vp k K tt) (Tt : IdealSheaf k K) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.IsMonomialRadiusStable F om Y Tt Y unitIdeal := by
   obtain ⟨-, -, hoY⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.BlowupCenterLevels.isNormalVariety_and_liesOver_of_isBlowupModel hW hYW hne

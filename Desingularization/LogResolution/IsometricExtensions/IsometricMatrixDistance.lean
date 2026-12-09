@@ -61,6 +61,7 @@ lemma isGraphPoint_comp_of_isIsometric (φ : H →+* A) (hφ : IsIsometric φ) {
         map (φ.comp ι') f = map φ (map ι' f) := fun ι' f => by rw [MvPowerSeries.map_comp]; rfl
     rw [RingHom.comp_apply, h3 a, k1, evalTsum_map_of_isIsometric φ hφ]
 
+omit [CompleteSpace H] [CompleteSpace A] in
 lemma mul_inv_map_comp_apply {m₀ : ℕ} (M : Matrix (Fin m₀) (Fin m₀) G.E) (φ : H →+* A) (T₁ T₂ : G.E →+* H)
     (a b : Fin m₀) : (M.map (φ.comp T₂) * (M.map (φ.comp T₁))⁻¹) a b =
       φ ((M.map T₂ * (M.map T₁)⁻¹) a b) := by
@@ -68,6 +69,7 @@ lemma mul_inv_map_comp_apply {m₀ : ℕ} (M : Matrix (Fin m₀) (Fin m₀) G.E)
     rw [Matrix.map_map]; rfl
   rw [hm, hm, inv_map_eq_map_inv, ← Matrix.map_mul, Matrix.map_apply]
 
+omit [CompleteSpace H] [CompleteSpace A] in
 lemma matrixDistanceLE_comp_iff_of_isIsometric {m₀ : ℕ} (M : Matrix (Fin m₀) (Fin m₀) G.E) (φ : H →+* A) (hφ : IsIsometric φ)
     (T₁ T₂ : G.E →+* H) (c : ℝ) : Desingularization.NonarchimedeanAnalysis.Polydisc.MatrixDistanceLE G M (φ.comp T₁) (φ.comp T₂) c ↔ Desingularization.NonarchimedeanAnalysis.Polydisc.MatrixDistanceLE G M T₁ T₂ c := by
   have hφ' : ∀ x, ‖φ x‖ = ‖x‖ := hφ

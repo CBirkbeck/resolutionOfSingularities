@@ -28,10 +28,10 @@ theorem exists_isDistinguished_embedding_centered {Λ κ : Type u} [CommRing Λ]
     exact ⟨r, hq⟩
   have hker : RingHom.ker red ≤ RingHom.ker (g.comp (algebraMap k R)) := fun y hy =>
     Ideal.Quotient.eq_zero_iff_mem.2 (map_nonunit (algebraMap R A₀) _ (hnn y ((hk y).1 hy)))
-  letI a1 : Algebra κ X := (red.liftOfSurjective hs ⟨g.comp (algebraMap k R), hker⟩).toAlgebra
+  let a1 : Algebra κ X := (red.liftOfSurjective hs ⟨g.comp (algebraMap k R), hker⟩).toAlgebra
   have hess : Algebra.EssFiniteType κ X := by
-    letI : Algebra k κ := red.toAlgebra
-    letI : Algebra k X := (g.comp (algebraMap k R)).toAlgebra
+    let : Algebra k κ := red.toAlgebra
+    let : Algebra k X := (g.comp (algebraMap k R)).toAlgebra
     have : IsScalarTower k R X := IsScalarTower.of_algebraMap_eq fun _ => rfl
     have : IsScalarTower k κ X := IsScalarTower.of_algebraMap_eq fun y =>
       (red.liftOfSurjective_comp_apply hs ⟨g.comp (algebraMap k R), hker⟩ y).symm

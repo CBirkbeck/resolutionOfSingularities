@@ -18,7 +18,7 @@ theorem inrMultiIndex_ne_zero {d : β →₀ ℕ} (hd : d ≠ 0) : inrMultiIndex
 
 theorem coeff_inrMultiIndex_constantPartInAddedVars {d : β →₀ ℕ} (hd : d ≠ 0) (F : MvPowerSeries (σ ⊕ β) K) : coeff (inrMultiIndex d) (constantPartInAddedVars F) = 0 := by
   classical
-  rw [AddedVariables.constantPartInAddedVars_eq_inrDegreeZeroPart, AddedVariables.coeff_inrDegreeZeroPart, if_neg]
+  rw [AddedVariables.constantPartInAddedVars_eq_inrDegreeZeroPart, AddedVariables.coeff_inrDegreeZeroPart, ite_eq_right]
   intro hall
   apply hd
   ext b
@@ -27,7 +27,7 @@ theorem coeff_inrMultiIndex_constantPartInAddedVars {d : β →₀ ℕ} (hd : d 
 
 theorem coeff_zero_constantPartInAddedVars (F : MvPowerSeries (σ ⊕ β) K) : coeff 0 (constantPartInAddedVars F) = coeff 0 F := by
   classical
-  rw [AddedVariables.constantPartInAddedVars_eq_inrDegreeZeroPart, AddedVariables.coeff_inrDegreeZeroPart, if_pos (fun b => Finsupp.zero_apply)]
+  rw [AddedVariables.constantPartInAddedVars_eq_inrDegreeZeroPart, AddedVariables.coeff_inrDegreeZeroPart, ite_eq_left (fun b => Finsupp.zero_apply)]
 
 theorem hasUnitCoeff_of_isUnitIn_constantCoeff {z : Subalgebra k K} {F : MvPowerSeries σ K} (h : Desingularization.LogRegularModels.IsUnitIn z (coeff 0 F)) : HasUnitCoeff z F := ⟨0, h⟩
 

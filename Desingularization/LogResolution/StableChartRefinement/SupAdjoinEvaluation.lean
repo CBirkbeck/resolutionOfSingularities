@@ -37,20 +37,20 @@ theorem exists_mvPolynomial_eval₂_eq_of_mem_sup_adjoin {K : IntermediateField 
         refine ⟨C (algebraMap k K c), fun d => ?_, by simp⟩
         rw [coeff_C]
         split_ifs
-        · simpa using Ch.R.algebraMap_mem c
-        · simpa using Ch.R.zero_mem }
+        · simp
+        · simp }
   have h1 : Ch.R ≤ G := fun f hf =>
     ⟨MvPolynomial.C ⟨f, mem_of_mem_centerRing Ch hf⟩, fun d => by
       rw [coeff_C]; split_ifs
       · exact hf
-      · simpa using Ch.R.zero_mem, by simp⟩
+      · simp, by simp⟩
   have h2 : Algebra.adjoin k (range a) ≤ G := by
     rw [Algebra.adjoin_le_iff]
     rintro _ ⟨i, rfl⟩
     refine ⟨X i, fun d => ?_, by simp⟩
     rw [coeff_X]; split_ifs
-    · simpa using Ch.R.one_mem
-    · simpa using Ch.R.zero_mem
+    · simp
+    · simp
   exact (sup_le h1 h2) hg
 
 theorem norm_eval₂_le_one {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) {N : ℕ} {a : Fin N → Ω} (ha : ∀ i, ‖a i‖ ≤ 1)
@@ -58,7 +58,7 @@ theorem norm_eval₂_le_one {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) {
   rw [Desingularization.LogResolution.AdditiveWords.GaussTupleEvaluation.eval₂_eq_sum_support]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun d _ => ?_
   rw [norm_mul, norm_prod]
-  exact mul_le_one₀ (hp d) (Finset.prod_nonneg fun _ _ => norm_nonneg _) (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
+  exact (mul_le_of_le_one_left (Finset.prod_nonneg fun _ _ => norm_nonneg _) (hp d)).trans (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
     fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i))
 
 theorem norm_eval₂_lt_one {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) {N : ℕ} {a : Fin N → Ω} (ha : ∀ i, ‖a i‖ ≤ 1)

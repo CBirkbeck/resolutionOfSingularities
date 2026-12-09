@@ -28,18 +28,22 @@ noncomputable def weightedCoeff (f : AddMonoidAlgebra N ℝ) (γ : ℝ) : ℝ≥
 
 noncomputable def gaussNorm (f : AddMonoidAlgebra N ℝ) : ℝ≥0 := f.coeff.support.sup (weightedCoeff f)
 
+omit [IsUltrametricDist N] in
 lemma weightedCoeff_le_gaussNorm (f : AddMonoidAlgebra N ℝ) (γ : ℝ) : weightedCoeff f γ ≤ gaussNorm f := by
   by_cases h : γ ∈ f.coeff.support
   · exact Finset.le_sup (f := weightedCoeff f) h
   · rw [Finsupp.notMem_support_iff] at h; simp [weightedCoeff, h]
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_le {f : AddMonoidAlgebra N ℝ} {C : ℝ≥0} (h : ∀ γ, weightedCoeff f γ ≤ C) : gaussNorm f ≤ C :=
   Finset.sup_le fun γ _ => h γ
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_zero : gaussNorm (0 : AddMonoidAlgebra N ℝ) = 0 := by
   refine le_antisymm (gaussNorm_le fun γ => ?_) zero_le
   simp [weightedCoeff]
 
+omit [IsUltrametricDist N] in
 lemma weightedCoeff_single (γ δ : ℝ) (b : N) :
     weightedCoeff (AddMonoidAlgebra.single γ b) δ = if γ = δ then ‖b‖₊ * expWeight γ else 0 := by
   unfold weightedCoeff
@@ -48,12 +52,14 @@ lemma weightedCoeff_single (γ δ : ℝ) (b : N) :
   · rw [h]
   · simp
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_single (γ : ℝ) (b : N) : gaussNorm (AddMonoidAlgebra.single γ b) = ‖b‖₊ * expWeight γ := by
   refine le_antisymm (gaussNorm_le fun δ => ?_) ?_
   · rw [weightedCoeff_single]; split_ifs <;> simp
   · have := weightedCoeff_le_gaussNorm (AddMonoidAlgebra.single γ b) γ
-    rwa [weightedCoeff_single, if_pos rfl] at this
+    rwa [weightedCoeff_single, ite_eq_left rfl] at this
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_one : gaussNorm (1 : AddMonoidAlgebra N ℝ) = 1 := by
   rw [AddMonoidAlgebra.one_def, gaussNorm_single, expWeight_zero]; simp
 
@@ -62,20 +68,21 @@ lemma gaussNorm_add_le (f g : AddMonoidAlgebra N ℝ) : gaussNorm (f + g) ≤ ma
   unfold weightedCoeff
   rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
   calc ‖f.coeff γ + g.coeff γ‖₊ * expWeight γ ≤ max ‖f.coeff γ‖₊ ‖g.coeff γ‖₊ * expWeight γ :=
-        by gcongr; exact IsUltrametricDist.nnnorm_add_le_max _ _
+        by gcongr; exact IsUltrametricDist.nnNorm_add_le_max _ _
     _ = max (weightedCoeff f γ) (weightedCoeff g γ) := by rw [max_mul_of_nonneg _ _ zero_le]; rfl
     _ ≤ max (gaussNorm f) (gaussNorm g) := max_le_max (weightedCoeff_le_gaussNorm f γ) (weightedCoeff_le_gaussNorm g γ)
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_pos {f : AddMonoidAlgebra N ℝ} (hf : f ≠ 0) : 0 < gaussNorm f := by
   have : f.coeff ≠ 0 := fun h => hf (AddMonoidAlgebra.coeff_injective (by rw [h]; rfl))
   obtain ⟨γ, hγ⟩ := Finsupp.support_nonempty_iff.2 this
   refine lt_of_lt_of_le ?_ (weightedCoeff_le_gaussNorm f γ)
-  exact mul_pos (nnnorm_pos.2 (Finsupp.mem_support_iff.1 hγ)) (expWeight_pos γ)
+  exact mul_pos (nnNorm_pos.2 (Finsupp.mem_support_iff.1 hγ)) (expWeight_pos γ)
 
 lemma nnnorm_sum_mul_le_of_forall_le {ι : Type*} (s : Finset ι) (t : ι → N) {E C : ℝ≥0} (hE : 0 < E)
     (h : ∀ i ∈ s, ‖t i‖₊ * E ≤ C) : ‖∑ i ∈ s, t i‖₊ * E ≤ C := by
   have : ‖∑ i ∈ s, t i‖₊ ≤ C / E :=
-    IsUltrametricDist.nnnorm_sum_le_of_forall_le fun i hi => (le_div_iff₀ hE).2 (h i hi)
+    IsUltrametricDist.nnNorm_sum_le_of_forall_le fun i hi => (le_div_iff₀ hE).2 (h i hi)
   exact (le_div_iff₀ hE).1 this
 
 end
@@ -83,6 +90,7 @@ end
 section
 variable {N : Type u} [NormedField N] [IsUltrametricDist N]
 
+omit [IsUltrametricDist N] in
 lemma coeff_mul_eq_sum (f g : AddMonoidAlgebra N ℝ) (x : ℝ) :
     (f * g).coeff x = ∑ p ∈ f.coeff.support ×ˢ g.coeff.support,
       (if p.1 + p.2 = x then f.coeff p.1 * g.coeff p.2 else 0) := by
@@ -95,12 +103,13 @@ lemma gaussNorm_mul_le (f g : AddMonoidAlgebra N ℝ) : gaussNorm (f * g) ≤ ga
   rw [coeff_mul_eq_sum]
   refine nnnorm_sum_mul_le_of_forall_le _ _ (expWeight_pos x) fun p _ => ?_
   split_ifs with h
-  · rw [nnnorm_mul, ← h, expWeight_add]
+  · rw [nnNorm_mul, ← h, expWeight_add]
     calc ‖f.coeff p.1‖₊ * ‖g.coeff p.2‖₊ * (expWeight p.1 * expWeight p.2) = weightedCoeff f p.1 * weightedCoeff g p.2 := by
           unfold weightedCoeff; ring
       _ ≤ gaussNorm f * gaussNorm g := mul_le_mul' (weightedCoeff_le_gaussNorm f _) (weightedCoeff_le_gaussNorm g _)
   · simp
 
+omit [IsUltrametricDist N] in
 lemma exists_weightedCoeff_eq_gaussNorm (f : AddMonoidAlgebra N ℝ) (hf : f ≠ 0) :
     ∃ a0, weightedCoeff f a0 = gaussNorm f ∧ ∀ a, a0 < a → weightedCoeff f a < gaussNorm f := by
   have hc : f.coeff ≠ 0 := fun h => hf (AddMonoidAlgebra.coeff_injective (by rw [h]; rfl))
@@ -117,6 +126,7 @@ lemma exists_weightedCoeff_eq_gaussNorm (f : AddMonoidAlgebra N ℝ) (hf : f ≠
     have h0 : weightedCoeff f a = 0 := by simp [weightedCoeff, hs]
     rw [h0] at he; exact (gaussNorm_pos hf).ne he
 
+omit [IsUltrametricDist N] in
 lemma mem_support_of_weightedCoeff_eq_gaussNorm {f : AddMonoidAlgebra N ℝ} (hf : f ≠ 0) {a0 : ℝ} (h : weightedCoeff f a0 = gaussNorm f) :
     a0 ∈ f.coeff.support := by
   rw [Finsupp.mem_support_iff]
@@ -141,14 +151,14 @@ lemma gaussNorm_mul (f g : AddMonoidAlgebra N ℝ) : gaussNorm (f * g) = gaussNo
   have hcoef : (f * g).coeff (a0 + b0) = T (a0, b0) + ∑ p ∈ E, T p := by
     rw [coeff_mul_eq_sum, hE, Finset.add_sum_erase _ _ hmem]
   have hT0 : ‖T (a0, b0)‖₊ * expWeight (a0 + b0) = gaussNorm f * gaussNorm g := by
-    simp only [hT, if_pos rfl]
-    rw [nnnorm_mul, expWeight_add, ← ha0, ← hb0]; unfold weightedCoeff; ring
+    simp only [hT, ite_eq_left rfl]
+    rw [nnNorm_mul, expWeight_add, ← ha0, ← hb0]; unfold weightedCoeff; ring
   have hlt : ∀ p ∈ E, ‖T p‖₊ * expWeight (a0 + b0) < gaussNorm f * gaussNorm g := by
     intro p hp
     have hpne := Finset.ne_of_mem_erase hp
     simp only [hT]
     split_ifs with h
-    · rw [nnnorm_mul, ← h, expWeight_add]
+    · rw [nnNorm_mul, ← h, expWeight_add]
       have e : ‖f.coeff p.1‖₊ * ‖g.coeff p.2‖₊ * (expWeight p.1 * expWeight p.2) = weightedCoeff f p.1 * weightedCoeff g p.2 := by
         unfold weightedCoeff; ring
       rw [e]
@@ -161,10 +171,10 @@ lemma gaussNorm_mul (f g : AddMonoidAlgebra N ℝ) : gaussNorm (f * g) = gaussNo
         exact Prod.ext h1 h2
       · calc weightedCoeff f p.1 * weightedCoeff g p.2 ≤ weightedCoeff f p.1 * gaussNorm g := by gcongr; exact weightedCoeff_le_gaussNorm g _
           _ < gaussNorm f * gaussNorm g := mul_lt_mul_of_pos_right (hfa _ h1) hgp
-    · simp only [nnnorm_zero, zero_mul]; exact mul_pos hfp hgp
+    · simp only [nnNorm_zero, zero_mul]; exact mul_pos hfp hgp
   have hR : ‖∑ p ∈ E, T p‖₊ * expWeight (a0 + b0) < gaussNorm f * gaussNorm g := by
     rcases Finset.eq_empty_or_nonempty E with he | he
-    · rw [he, Finset.sum_empty, nnnorm_zero, zero_mul]; exact mul_pos hfp hgp
+    · rw [he, Finset.sum_empty, nnNorm_zero, zero_mul]; exact mul_pos hfp hgp
     · obtain ⟨i, hi, hle⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty he T
       have hle' : ‖∑ p ∈ E, T p‖₊ ≤ ‖T i‖₊ := hle
       exact lt_of_le_of_lt (by gcongr) (hlt i hi)
@@ -174,9 +184,10 @@ lemma gaussNorm_mul (f g : AddMonoidAlgebra N ℝ) : gaussNorm (f * g) = gaussNo
     exact lt_of_mul_lt_mul_right h' zero_le
   have hx : weightedCoeff (f * g) (a0 + b0) = gaussNorm f * gaussNorm g := by
     unfold weightedCoeff
-    rw [hcoef, IsUltrametricDist.nnnorm_add_eq_max_of_nnnorm_ne_nnnorm hne.ne', max_eq_left hne.le, hT0]
+    rw [hcoef, IsUltrametricDist.nnNorm_add_eq_max_of_nnNorm_ne_nnNorm hne.ne', max_eq_left hne.le, hT0]
   rw [← hx]; exact weightedCoeff_le_gaussNorm _ _
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_eq_zero {f : AddMonoidAlgebra N ℝ} : gaussNorm f = 0 ↔ f = 0 :=
   ⟨fun h => by_contra fun hf => (gaussNorm_pos hf).ne' h, fun h => by rw [h, gaussNorm_zero]⟩
 
@@ -257,13 +268,14 @@ noncomputable def const : N →+* AddMonoidAlgebra N ℝ where
   map_zero' := AddMonoidAlgebra.single_zero 0
   map_add' a b := AddMonoidAlgebra.single_add 0 a b
 
+omit [IsUltrametricDist N] in
 lemma const_apply (b : N) : const N b = AddMonoidAlgebra.single 0 b := rfl
 
 noncomputable def embedding : N →+* GaussCompletion N := (toCompletion N).comp (const N)
 
 lemma norm_embedding (x : N) : ‖embedding N x‖ = ‖x‖ := by
   show ‖toCompletion N (const N x)‖ = ‖x‖
-  rw [norm_toCompletion, const_apply, gaussNorm_single, expWeight_zero, mul_one, coe_nnnorm]
+  rw [norm_toCompletion, const_apply, gaussNorm_single, expWeight_zero, mul_one, coe_nnNorm]
 
 noncomputable def monomialSection : Multiplicative ℝ →* (GaussCompletion N)ˣ :=
   ((toCompletion N).toMonoidHom.comp (AddMonoidAlgebra.of N ℝ)).toHomUnits
@@ -273,28 +285,31 @@ lemma coe_monomialSection (a : Multiplicative ℝ) :
 
 lemma norm_monomialSection (a : Multiplicative ℝ) :
     ‖((monomialSection N a : (GaussCompletion N)ˣ) : GaussCompletion N)‖ = Real.exp (Multiplicative.toAdd a) := by
-  rw [coe_monomialSection, norm_toCompletion, gaussNorm_single, nnnorm_one, one_mul, coe_expWeight]
+  rw [coe_monomialSection, norm_toCompletion, gaussNorm_single, nnNorm_one, one_mul, coe_expWeight]
 
 end
 
 section
 variable (N : Type u) [NormedField N] [IsUltrametricDist N]
 
+omit [IsUltrametricDist N] in
 lemma coeff_sum_single_apply {n : ℕ} (b : Fin n → N) (γ : Fin n → ℝ) (hγ : Function.Injective γ) (j : Fin n) :
     (∑ i, AddMonoidAlgebra.single (γ i) (b i)).coeff (γ j) = b j := by
   rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
   rw [Finset.sum_eq_single j]
   · rw [AddMonoidAlgebra.coeff_single, Finsupp.single_eq_same]
   · intro i _ hij
-    rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, if_neg (fun h => hij (hγ h))]
+    rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (fun h => hij (hγ h))]
   · intro h; exact absurd (Finset.mem_univ j) h
 
+omit [IsUltrametricDist N] in
 lemma coeff_sum_single_eq_zero {n : ℕ} (b : Fin n → N) (γ : Fin n → ℝ) (δ : ℝ) (hδ : ∀ j, γ j ≠ δ) :
     (∑ i, AddMonoidAlgebra.single (γ i) (b i)).coeff δ = 0 := by
   rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
   refine Finset.sum_eq_zero fun i _ => ?_
-  rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, if_neg (hδ i)]
+  rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (hδ i)]
 
+omit [IsUltrametricDist N] in
 lemma gaussNorm_sum_single {n : ℕ} (b : Fin n → N) (γ : Fin n → ℝ) (hγ : Function.Injective γ) :
     (gaussNorm (∑ i, AddMonoidAlgebra.single (γ i) (b i)) : ℝ) = ⨆ i, ‖b i‖ * Real.exp (γ i) := by
   set S := ∑ i, AddMonoidAlgebra.single (γ i) (b i)
@@ -639,7 +654,7 @@ lemma evalSection_eq_sum (f : AddMonoidAlgebra K ℝ) (s : Finset ℝ) (hs : f.c
     evalSection K π f = ∑ γ ∈ s, (f.coeff γ : NT) * ((π (Multiplicative.ofAdd γ) : NTˣ) : NT) := by
   conv_lhs => rw [← f.sum_coeff_single]
   rw [map_finsuppSum]
-  rw [Finsupp.sum_of_support_subset f.coeff hs _ (fun γ _ => by simp [evalSection_single])]
+  rw [Finsupp.sum_of_support_subset f.coeff hs _ (fun γ _ => by simp)]
   exact Finset.sum_congr rfl fun γ _ => evalSection_single K π γ (f.coeff γ)
 
 lemma exists_eq_evalSection_div_of_mem_sup (x : NT)
@@ -678,7 +693,7 @@ lemma norm_sum_mul_eq_iSup_of_isGaussSection {NT : Type u} [NormedField NT] {N :
 theorem distToSubfieldLeSectionClosureCompositum : DistToSubfieldLeSectionClosureCompositum.{u} := by
   intro NT _ _ N K π hKN hπ hG a ha c hc δ hδ
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   set D := ‖a - c‖ + δ with hD
   have hD0 : 0 < D := by positivity
   have hall : ∀ x ∈ K ⊔ Subfield.closure (Set.range fun a => ((π a : NTˣ) : NT)), D ≤ ‖a - x‖ := by
@@ -720,7 +735,7 @@ theorem distToSubfieldLeSectionClosureCompositum : DistToSubfieldLeSectionClosur
       ⊆ {x | D ≤ ‖a - x‖} :=
     closure_minimal (fun x hx => hall x hx) (isClosed_le continuous_const (continuous_const.sub continuous_id).norm)
   have := hcl hc
-  simp only [Set.mem_setOf_eq] at this
+  simp only [Set.mem_ofPred_eq] at this
   linarith
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.GaussSectionEvaluation
@@ -891,9 +906,11 @@ end
 section
 variable {N : Type u} [NormedField N] [IsUltrametricDist N] {m : ℕ} {c : Fin m → ℝ}
 
+omit [IsUltrametricDist N] in
 private lemma isLowerTriangular_map {Ω : Type u} [Field Ω] (ι : N →+* Ω) {X : Matrix (Fin m) (Fin m) N} (h : IsLowerTriangular X) :
     IsLowerTriangular (X.map ι) := fun a l hal => by rw [Matrix.map_apply, h a l hal, map_zero]
 
+omit [IsUltrametricDist N] in
 private lemma forallIsometricEmbeddingPairs_norm_sub_mul_inv_le (hcp : ∀ a, 0 < c a) (K : Subfield N) (M B : Matrix (Fin m) (Fin m) N) (hMl : IsLowerTriangular M)
     (hMd : ∀ a, M a a ∈ K ∧ M a a ≠ 0) (hBl : IsLowerTriangular B) (hBK : ∀ a l, B a l ∈ K)
     (hdB : ∀ a, B a a = M a a)
@@ -939,13 +956,13 @@ private lemma exists_lowerTriangular_approx_succ_row (hcp : ∀ a, 0 < c a) (K :
   have hcB : ∀ a, B a a ≠ 0 := fun a => by rw [hdB]; exact (hMd a).2
   obtain ⟨hl, hdiag, hbd⟩ := norm_mul_inv_addRowCombination_le hcp (A := M) (B := B) hMl hBl hcB (fun a => (hdB a).symm) T y'
     (fun l hl => by simp [hy', not_lt.2 hl]) (one_le_pow₀ hδ.le) (one_le_pow₀ hδ.le) hG
-    (fun l hl => by simp only [hy', if_pos hl]; exact hy l)
+    (fun l hl => by simp only [hy', ite_eq_left hl]; exact hy l)
   refine ⟨addRowCombination T y' B, hl, ?_, fun a => by rw [hdiag, hdB], ?_⟩
   · refine mul_apply_mem_of_forall_mem K (fun a l => ?_) hBK
     rw [Matrix.add_apply, Matrix.one_apply, Matrix.of_apply]
     refine Subfield.add_mem _ ?_ ?_
-    · split_ifs <;> simp [Subfield.one_mem, Subfield.zero_mem]
-    · simp only [hy']; split_ifs <;> simp [hyK, Subfield.zero_mem]
+    · split_ifs <;> simp
+    · simp only [hy']; split_ifs <;> simp [hyK]
   · intro a ha l
     have := hbd a ha l
     rwa [← pow_add, show k + 1 + k = 2 * k + 1 by ring] at this
@@ -990,6 +1007,7 @@ theorem exists_unitriangular_approx_of_hasPairApproximation (K : Subfield N) (hA
   exact ⟨(hG a a.2 l).2.trans (mul_le_mul_of_nonneg_right hle hw),
     (hG a a.2 l).1.trans (mul_le_mul_of_nonneg_right hle hw)⟩
 
+omit [IsUltrametricDist N] in
 theorem mem_of_hasPairApproximation_of_isClosed (K : Subfield N) (hA : HasPairApproximation K) (hcl : IsClosed (K : Set N)) (a : N)
     (h : ForallIsometricEmbeddingPairs K (fun _ _ ι₁ ι₂ => ι₁ a = ι₂ a)) : a ∈ K := by
   have h0 : ForallIsometricEmbeddingPairs K (fun _ _ ι₁ ι₂ => ‖ι₁ a - ι₂ a‖ ≤ 0) := fun Ω _ _ ι₁ ι₂ hι hK => by
@@ -1070,7 +1088,7 @@ theorem hasPairApproximation_of_isPBasis (p : ℕ) [Fact p.Prime] (hGaussSection
     HasPairApproximation K₂ := by
   intro a r r' hr hrr hpair
   obtain ⟨NT, _, _, _, ι, π, hιn, hπ, hG, hden⟩ := hGaussSectionExt N
-  haveI : CharP NT p := charP_of_injective_ringHom ι.injective p
+  have : CharP NT p := charP_of_injective_ringHom ι.injective p
   have hιiso : Isometry ι := AddMonoidHomClass.isometry_of_norm ι hιn
   set K₂ι : Subfield NT := K₂.map ι with hK₂ι
   set L : Subfield NT := K₂ι ⊔ Subfield.closure (Set.range fun a => ((π a : NTˣ) : NT)) with hL
@@ -1099,15 +1117,15 @@ theorem hasPairApproximation_of_isPBasis (p : ℕ) [Fact p.Prime] (hGaussSection
     fun c J => PBasisIsometryMap.norm_monomial_mul_pow_le_norm_sum_map_of_isometry ι hιn (fun i => (t i : N)) hort (fun I => (c I : NT))
       (fun I => RingHom.mem_fieldRange.1 (c I).2) J
   have r1 := hO NT ι.fieldRange π n t1 hclN hPB1 hne1 hort1 hπ hG hden
-  haveI : CompleteSpace closureSubfield := (Subfield.isClosed_topologicalClosure L).completeSpace_coe
-  haveI : CharP closureSubfield p := ⟨fun x => by
+  have : CompleteSpace closureSubfield := (Subfield.isClosed_topologicalClosure L).completeSpace_coe
+  have : CharP closureSubfield p := ⟨fun x => by
     rw [← CharP.cast_eq_zero_iff NT p x, ← map_natCast closureSubfield.subtype x]
     exact (map_eq_zero_iff closureSubfield.subtype Subtype.val_injective).symm⟩
   set K₂' : Subfield closureSubfield := K₂ι.comap closureSubfield.subtype with hK₂'
   have hclK : IsClosed (K₂ι : Set NT) := by
     rw [hK₂ι, Subfield.coe_map]
     exact (hιiso.isUniformInducing.isComplete_iff.2 hcl.isComplete).isClosed
-  have hcl' : IsClosed (K₂' : Set closureSubfield) := hclK.preimage continuous_subtype_val
+  have hcl' : IsClosed (K₂' : Set closureSubfield) := hclK.preimage continuous_subtypeVal
   let π' : Multiplicative ℝ →* closureSubfieldˣ :=
     { toFun := fun a => Units.mk0 (⟨((π a : NTˣ) : NT), hπKT a⟩ : closureSubfield)
         (fun h => (π a).ne_zero (congrArg Subtype.val h))

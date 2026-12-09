@@ -33,7 +33,7 @@ theorem zero_mem_nonU (L : Subalgebra k K) : (0 : K) ∈ Desingularization.LogRe
 end NonUnits
 open Desingularization.SemistableReduction.SchemeModels.ModelsOfBirational.NonUnits
 
-theorem exists_mem_spanIn_eq_singleton_of_principal {L : Subalgebra k K} (hL : Desingularization.SemistableReduction.BirationalAlgebra.IsLocalSubalgebra L) {T : Set K} (hT : T ⊆ L) {g : K}
+theorem exists_mem_spanIn_eq_singleton_of_principal {L : Subalgebra k K} (hL : Desingularization.SemistableReduction.BirationalAlgebra.IsLocalSubalgebra L) {T : Set K} (_ : T ⊆ L) {g : K}
     (hg : g ≠ 0) (h : Desingularization.LogRegularModels.spanIn L T = Desingularization.LogRegularModels.spanIn L {g}) : ∃ t ∈ T, t ≠ 0 ∧ Desingularization.LogRegularModels.spanIn L T = Desingularization.LogRegularModels.spanIn L {t} := by
   have hTg : ∀ t ∈ T, t ∈ Desingularization.LogRegularModels.spanIn L {g} := fun t ht => h ▸ (Submodule.subset_span ht :
     t ∈ Submodule.span L T)

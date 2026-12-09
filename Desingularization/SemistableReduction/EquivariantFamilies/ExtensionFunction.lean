@@ -13,7 +13,7 @@ theorem norm_le_norm_parameter_of_radius_mul_le_one {ν : K} (hν : X.ρ * ‖(�
   have hu : ‖Y.u‖₊ = Y.ru := by have := normValuation_parameter Y; rwa [NormedField.valuation_apply] at this
   have h : X.ρ * ‖(ν : Ω)‖₊ < X.ρ * Y.ru := lt_of_le_of_lt hν Y.ru_gt
   have h2 : ‖(ν : Ω)‖₊ < Y.ru := lt_of_mul_lt_mul_left h (by positivity)
-  rw [← coe_nnnorm, ← coe_nnnorm (Y.u), hu]; exact_mod_cast h2.le
+  rw [← coe_nnNorm, ← coe_nnNorm (Y.u), hu]; exact_mod_cast h2.le
 
 noncomputable def secondNormalizerDivParameter (Z : LaterGaussExtension Y) : (restrictedValuation Z).integer := divParameterInteger Z (X.ν₂ : K) (norm_le_norm_parameter_of_radius_mul_le_one X.ν_le.1)
 noncomputable def fourthNormalizerDivParameter (Z : LaterGaussExtension Y) : (restrictedValuation Z).integer := divParameterInteger Z (X.ν₄ : K) (norm_le_norm_parameter_of_radius_mul_le_one X.ν_le.2.2)
@@ -34,12 +34,15 @@ theorem isHenselianFunction_fourthExtensionFunction (hB : Desingularization.Hens
   let b' : chartSubring X.C₄ := ⟨(b : K), X.h₄.le.1.1 b.2⟩
   exact ⟨_, isHenselianFunctionWithResidue_comp hB _ _ _ (maximalIdealMvPolynomial_le_comap_scaledVariablesHom Z X.C₄ X.e (fourthNormalizerDivParameter Z)) _ _ (X.h₄.hf b b' rfl)⟩
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isPointOverValuation_val : IsPointOverValuation (Desingularization.restrict (normValuation Ω) K) (K.val) := fun f => by
   simp [Desingularization.restrict, NormedField.valuation_apply]
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem parameter_ne_zero (Y : PushedValuation X) : Y.u ≠ 0 := by
   intro h0; have := normValuation_parameter Y; rw [h0, map_zero] at this; exact (ne_of_lt Y.ru_pos) this
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem secondExtensionFunction_apply_evalPoint (Z : LaterGaussExtension Y) (b : chartSubring X.C₁) :
     secondExtensionFunction Z b (Desingularization.HenselianFunctions.evalPoint (identityPoint Z) fun i => Y.u * Y.s' i) = X.Θ.act K.val Y.s' (b : K) := by
   have hs : ∀ i, ‖Y.s' i‖ ≤ 1 := (isGaussPoint_identityPoint Z).1
@@ -54,6 +57,7 @@ theorem secondExtensionFunction_apply_evalPoint (Z : LaterGaussExtension Y) (b :
   rw [secondExtensionFunction, e1, h]
   rfl
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem fourthExtensionFunction_apply_evalPoint (Z : LaterGaussExtension Y) (b : chartSubring X.C₃) :
     fourthExtensionFunction Z b (Desingularization.HenselianFunctions.evalPoint (identityPoint Z) fun i => Y.u * Y.s' i) = X.Θ.act K.val Y.s' (b : K) := by
   have hs : ∀ i, ‖Y.s' i‖ ≤ 1 := (isGaussPoint_identityPoint Z).1
@@ -74,7 +78,7 @@ theorem secondExtensionFunction_eq_fourthExtensionFunction (hB : Desingularizati
     rw [norm_mul]
     have hu : ‖Y.u‖ ≤ 1 := by
       have := (mem_restrictedValuation_integer_iff Z _).1 (parameterInteger Z).2; exact this
-    exact mul_le_one₀ hu (norm_nonneg _) ((isGaussPoint_identityPoint Z).1 i)
+    exact (mul_le_of_le_one_left (norm_nonneg _) hu).trans ((isGaussPoint_identityPoint Z).1 i)
   refine isHenselianFunction_ext_of_injective (restrictedValuation Z) hB _ _ (isHenselianFunction_secondExtensionFunction hB Z b) (isHenselianFunction_fourthExtensionFunction hB Z b₃) _
     (Desingularization.HenselianFunctions.Overconvergence.isAdmissible_evalPoint (restrictedValuation Z) _ le_rfl (identityPoint Z) (nnnorm_identityPoint Z) _ hs) (evalPoint_parameter_mul_pushVariables_injective Z) ?_
   rw [secondExtensionFunction_apply_evalPoint, fourthExtensionFunction_apply_evalPoint, hb]

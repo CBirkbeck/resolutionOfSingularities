@@ -44,8 +44,7 @@ theorem apply_le_max_sub_of_mem_tensorSpectrum {x : N ⊗[C] N' → ℝ} (hx : x
   rwa [add_sub_cancel] at h
 
 theorem exists_forall_apply_le_of_mem_tensorSpectrum (t : N ⊗[C] N') : ∃ B : ℝ, ∀ x ∈ tensorSpectrum C N N', x t ≤ B := by
-  induction t using TensorProduct.induction_on with
-  | zero => exact ⟨0, fun x hx => (apply_zero_of_mem_tensorSpectrum hx).le⟩
+  induction t using TensorProduct.inductionOn with
   | tmul a b => exact ⟨‖a‖ * ‖b‖, fun x hx => (apply_tmul_of_mem_tensorSpectrum hx a b).le⟩
   | add s t hs ht =>
     obtain ⟨B1, h1⟩ := hs

@@ -46,7 +46,7 @@ end TranscendenceDegreeBounds
 open TranscendenceDegreeBounds
 
 theorem existsRegularCenterMonomializing {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) :
+    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) :
     Desingularization.SemistableReduction.Charts.ExistsRegularCenterMonomializing k Ω w := by
   classical
   intro n hn K hK htr Ψ hΨ
@@ -58,7 +58,7 @@ theorem existsRegularCenterMonomializing {k Ω : Type u} [Field k] [Field Ω] [A
   obtain ⟨R, m, z, hRM, hmono⟩ := hn K (Desingularization.restrict w K) hK htr Ψ' h0
   unfold Desingularization.IsRegularLocalModel at hRM
   obtain ⟨hreg, hess, hfrac, hle, hmax, hspan, hdim⟩ := hRM
-  haveI := hreg
+  have := hreg
   let φ : R →ₐ[k] Ω := (IntermediateField.val K).comp R.val
   have hφ : ∀ r : R, φ r = ((r : K) : Ω) := fun r => rfl
   have hinj : Function.Injective φ := fun a b h => Subtype.val_injective (Subtype.val_injective h)

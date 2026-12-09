@@ -29,6 +29,7 @@ private noncomputable def localizationEquivAmbientSubring {κ : Subfield Ω} {l 
       obtain ⟨y, hy, hyf⟩ := Subalgebra.mem_map.1 f.2
       exact ⟨⟨y, hy⟩, Subtype.ext hyf⟩⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private theorem ambientSubring_isRegularLocalRing_and_dominated {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) :
     ∃ (_ : IsRegularLocalRing S.ambientSubring) (_ : ∀ f : S.ambientSubring, w (f : Ω) ≤ 1),
       (∀ f : S.ambientSubring, f ∈ maximalIdeal S.ambientSubring ↔ w (f : Ω) < 1) ∧
@@ -50,6 +51,7 @@ private theorem ambientSubring_isRegularLocalRing_and_dominated {κ : Subfield �
     exact map_ringEquiv_maximalIdeal e
   · rw [← ringKrullDim_eq_of_ringEquiv e, hdim]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isNoetherianRing_completionSubring (hc : ThickLocalUniformization.IsCompleteValuation w) {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) :
     ∃ hw : ∀ f : S.ambientSubring, w (f : Ω) ≤ 1, IsNoetherianRing (AdicCompletionMembership.completionSubring w S.ambientSubring hw) := by
   obtain ⟨hreg, hw, hdom, n, v, hsp, hdim⟩ := ambientSubring_isRegularLocalRing_and_dominated S
@@ -84,6 +86,7 @@ theorem exists_eq_sum_mul_of_isNoetherianRing {H : Type*} [CommRing H] [IsNoethe
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun H).1 hk
   exact ⟨c, by rw [← hc]; simp [smul_eq_mul]⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private theorem prod_boundaryCoord_zpow_ne_zero {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (a : Fin (Desingularization.rationalRank (Desingularization.restrict w l)) → ℤ) : (∏ i, ((S.x i : S.S) : l) ^ a i) ≠ 0 := by
   have hCH : RegularChartData.IsRegularChartData (Desingularization.restrict w l) S.S S.x := ⟨S.chart.1, S.chart.2.1⟩
@@ -196,21 +199,21 @@ theorem existsDominantCoeffInCompletion : ExistsDominantCoeffInCompletion.{u} p 
     · have h1 : e j ∈ Hs := ClosedBallIdeal.adicCompletion_mono w hle' (he j hj).1
       have h2 : (e j0)⁻¹ ∈ Hs := ClosedBallIdeal.adicCompletion_mono w hle' (he j0 hj0).2.2.1
       have h3 : ((monl j / monl j0 : l) : Ω) ∈ Hs := AdicCompletionMembership.mem_adicCompletion_of_mem w _ (hratio j hj)
-      have : q j = e j * (e j0)⁻¹ * ((monl j / monl j0 : l) : Ω) := if_pos hj
+      have : q j = e j * (e j0)⁻¹ * ((monl j / monl j0 : l) : Ω) := ite_eq_left hj
       rw [this]
       exact Hs.mul_mem (Hs.mul_mem h1 h2) h3
-    · have : q j = 0 := if_neg hj
+    · have : q j = 0 := ite_eq_right hj
       rw [this]
       exact Hs.zero_mem
   have hφq : ∀ j : Fin (N + 1), φ j = q j * φ j0 := by
     intro j
     by_cases hj : (j : ℕ) ∈ J
-    · have : q j = e j * (e j0)⁻¹ * ((monl j / monl j0 : l) : Ω) := if_pos hj
+    · have : q j = e j * (e j0)⁻¹ * ((monl j / monl j0 : l) : Ω) := ite_eq_left hj
       rw [this, (he j hj).2.2.2, (he j0 hj0).2.2.2, ← hmonl, ← hmonl, IntermediateField.coe_div]
       have h1 : (e j0) ≠ 0 := (he j0 hj0).2.1
       have h2 : ((monl j0 : l) : Ω) ≠ 0 := fun h => hmonl0 j0 (Subtype.ext h)
       field_simp
-    · have : q j = 0 := if_neg hj
+    · have : q j = 0 := ite_eq_right hj
       rw [this, zero_mul, hJ0 j hj]
   refine ⟨S'', hCS'', fun x hx => hS'S'' (hS1S' hx), j0, (Finset.mem_filter.1 hj0).2,
     hMh2 _ (Finset.mem_image.2 ⟨j0, hj0, rfl⟩), fun k => ?_⟩

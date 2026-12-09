@@ -9,6 +9,7 @@ variable {j : ℕ} {P : Type u} [Field P] {p : ℕ} [hp : Fact p.Prime] [CharP P
 
 noncomputable def toExponent (I : Fin j → Fin p) : Fin j →₀ ℕ := Finsupp.equivFunOnFinite.symm fun m => (I m : ℕ)
 
+omit hp in
 lemma toExponent_apply (I : Fin j → Fin p) (m : Fin j) : toExponent I m = (I m : ℕ) := by simp [toExponent]
 
 lemma prod_X_pow_eq_monomial (e : Fin j → ℕ) :
@@ -25,13 +26,13 @@ lemma prod_X_pow_eq_monomial (e : Fin j → ℕ) :
     ext i
     rw [Finsupp.finsetSum_apply, Finset.sum_eq_single i]
     · simp
-    · intro b _ hb; simp [Finsupp.single_apply, hb]
+    · intro b _ hb; simp [hb]
     · intro hi; exact absurd (Finset.mem_univ i) hi
   rw [h, hs]
 
 lemma pow_char_eq_map_frobenius_expand (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     h ^ p = map (frobenius P p) (expand p hp.out.ne_zero h) := by
-  haveI : ExpChar P p := ExpChar.prime hp.out
+  have : ExpChar P p := ExpChar.prime hp.out
   exact (map_frobenius_expand p hp.out.ne_zero).symm
 
 lemma coeff_smul_pow_char (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (K : Fin j →₀ ℕ) : coeff (p • K) (h ^ p) = coeff K h ^ p := by
@@ -80,7 +81,7 @@ theorem exists_frobenius_decomposition (g : Desingularization.NonarchimedeanAnal
       have := Nat.mod_add_div (K m) p; omega
     rw [Finset.sum_eq_single I₀]
     · show coeff K g = (if toExponent I₀ ≤ K then coeff (K - toExponent I₀) (h I₀ ^ p) else 0)
-      rw [if_pos hle, hsub, coeff_smul_pow_char, hh]
+      rw [ite_eq_left hle, hsub, coeff_smul_pow_char, hh]
       congr 1
       rw [← hsub, tsub_add_cancel_of_le hle]
     · intro I _ hI

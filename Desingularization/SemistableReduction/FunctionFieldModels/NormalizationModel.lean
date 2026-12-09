@@ -10,15 +10,17 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIn
 section
 variable {U : S.Opens} (hU : IsAffineOpen U) (hne : genericPoint S ∈ U)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem imageOfClosedPoint_mem_preimage (hne : genericPoint S ∈ U) : imageOfClosedPoint S ∈ fromNormalization S ⁻¹ᵁ U := by
   show fromNormalization S (imageOfClosedPoint S) ∈ U
   rw [fromNormalization_imageOfClosedPoint]; exact hne
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem stalkNormalizationToFunctionField_germ (b : Γ(normalization S, fromNormalization S ⁻¹ᵁ U)) :
     letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
     (stalkNormalizationToFunctionField S).hom (((normalization S).presheaf.germ _ (imageOfClosedPoint S) (imageOfClosedPoint_mem_preimage hne)).hom b) =
       (sectionsPreimageIsoFunctionField hne).hom.hom ((((fromSpecFunctionField S).normalizationObjIso hU).hom.hom b) : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) := by
-  letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
+  let := ((fromSpecFunctionField S).app U).hom.toAlgebra
   have h1 := congrArg (fun φ => φ.hom b) (Scheme.germ_stalkClosedPointTo (toNormalization S) (fromNormalization S ⁻¹ᵁ U) (imageOfClosedPoint_mem_preimage hne))
   have h2 := congrArg (fun φ => φ.hom b) ((fromSpecFunctionField S).normalizationObjIso_hom_val hU)
   simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h1 h2

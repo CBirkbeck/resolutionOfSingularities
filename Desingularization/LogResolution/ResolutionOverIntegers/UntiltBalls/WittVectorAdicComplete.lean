@@ -63,6 +63,7 @@ theorem mem_span_teichmuller_iff (c : O) (x : WittVector p O) :
     ext i
     rw [coeff_teichmuller_mul, coeff_mk, hy i]
 
+omit [CharP O p] in
 theorem map_quotientMk_eq_iff (J : Ideal O) (x y : WittVector p O) :
     map (Ideal.Quotient.mk J) x = map (Ideal.Quotient.mk J) y ↔
       ∀ i, x.coeff i - y.coeff i ∈ J := by
@@ -76,6 +77,7 @@ theorem map_quotientMk_eq_iff (J : Ideal O) (x y : WittVector p O) :
     rw [map_coeff, map_coeff]
     exact Ideal.Quotient.eq.mpr (h i)
 
+omit [CharP O p] in
 theorem map_quotientMk_eq_zero_iff (J : Ideal O) (x : WittVector p O) :
     map (Ideal.Quotient.mk J) x = 0 ↔ ∀ i, x.coeff i ∈ J := by
   rw [← map_zero (map (Ideal.Quotient.mk J) : WittVector p O →+* _), map_quotientMk_eq_iff]

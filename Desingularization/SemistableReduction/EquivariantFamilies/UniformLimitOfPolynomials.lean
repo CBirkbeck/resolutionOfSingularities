@@ -17,24 +17,30 @@ def IsUniformLimitOfPolynomials (F : Ω → Ω) : Prop :=
 
 variable {R s₀}
 
+omit [IsUltrametricDist Ω] in
 theorem coeffsMem_iff_mem_lifts {p : Polynomial Ω} : CoeffsMem R p ↔ p ∈ Polynomial.lifts (R.val : R →+* Ω) := by
   rw [Polynomial.lifts_iff_coeff_lifts]
   exact ⟨fun h n => ⟨⟨_, h n⟩, rfl⟩, fun h n => by obtain ⟨c, hc⟩ := h n; rw [← hc]; exact c.2⟩
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsMem.add {p q : Polynomial Ω} (hp : CoeffsMem R p) (hq : CoeffsMem R q) : CoeffsMem R (p + q) :=
   coeffsMem_iff_mem_lifts.2 (add_mem (coeffsMem_iff_mem_lifts.1 hp) (coeffsMem_iff_mem_lifts.1 hq))
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsMem.mul {p q : Polynomial Ω} (hp : CoeffsMem R p) (hq : CoeffsMem R q) : CoeffsMem R (p * q) :=
   coeffsMem_iff_mem_lifts.2 (mul_mem (coeffsMem_iff_mem_lifts.1 hp) (coeffsMem_iff_mem_lifts.1 hq))
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsMem.neg {p : Polynomial Ω} (hp : CoeffsMem R p) : CoeffsMem R (-p) := fun i => by
   rw [coeff_neg]; exact neg_mem (hp i)
 
+omit [IsUltrametricDist Ω] in
 theorem coeffsMem_C {c : Ω} (hc : c ∈ R) : CoeffsMem R (C c) := fun i => by
   rw [coeff_C]; split_ifs
   · exact hc
   · exact zero_mem _
 
+omit [IsUltrametricDist Ω] in
 theorem coeffsMem_X : CoeffsMem R (X : Polynomial Ω) := fun i => by
   rw [coeff_X]; split_ifs
   · exact one_mem _
@@ -50,9 +56,11 @@ theorem norm_eval_sub_eval_le_of_coeffsMem {p : Polynomial Ω} (hR : ∀ f ∈ R
   normValuation_le_iff.1 (Desingularization.SemistableReduction.LocalMonomialization.valuation_eval_sub_le (w := FormalFlows.normValuation Ω) (fun i => normValuation_le_one_iff.2 (hR _ (hp i)))
     (normValuation_le_one_iff.2 ha) (normValuation_le_one_iff.2 hb))
 
+omit [IsUltrametricDist Ω] in
 theorem isUniformLimitOfPolynomials_const {c : Ω} (hc : c ∈ R) : IsUniformLimitOfPolynomials R s₀ fun _ => c :=
   fun ε hε => ⟨C c, coeffsMem_C hc, fun b _ => by simpa using hε.le⟩
 
+omit [IsUltrametricDist Ω] in
 theorem isUniformLimitOfPolynomials_id : IsUniformLimitOfPolynomials R s₀ fun b => b :=
   fun ε hε => ⟨X, coeffsMem_X, fun b _ => by simpa using hε.le⟩
 
@@ -64,6 +72,7 @@ theorem isUniformLimitOfPolynomials_add {F G : Ω → Ω} (hF : IsUniformLimitOf
   rw [eval_add, add_sub_add_comm]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hp' b hb) (hq' b hb))
 
+omit [IsUltrametricDist Ω] in
 theorem isUniformLimitOfPolynomials_neg {F : Ω → Ω} (hF : IsUniformLimitOfPolynomials R s₀ F) : IsUniformLimitOfPolynomials R s₀ fun b => -F b := fun ε hε => by
   obtain ⟨p, hp, hp'⟩ := hF ε hε
   refine ⟨-p, hp.neg, fun b hb => ?_⟩
@@ -98,6 +107,7 @@ theorem isUniformLimitOfPolynomials_of_forall_approx {F : Ω → Ω} (h : ∀ ε
   rw [← sub_add_sub_cancel _ (G b)]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hFG b hb) (hp' b hb))
 
+omit [IsUltrametricDist Ω] in
 theorem isUniformLimitOfPolynomials_congr {F G : Ω → Ω} (hF : IsUniformLimitOfPolynomials R s₀ F) (h : ∀ b, ‖b‖ ≤ s₀ → G b = F b) :
     IsUniformLimitOfPolynomials R s₀ G := fun ε hε => by
   obtain ⟨p, hp, hp'⟩ := hF ε hε
@@ -109,7 +119,7 @@ theorem isUniformLimitOfPolynomials_pow (hR : ∀ f ∈ R, ‖f‖ ≤ 1) (hs : 
   | zero => simpa using isUniformLimitOfPolynomials_const (R := R) (s₀ := s₀) (one_mem R)
   | succ n ih => simpa [pow_succ, mul_comm] using isUniformLimitOfPolynomials_mul hR hs hF ih hF1
 
-theorem isUniformLimitOfPolynomials_sum (hR : ∀ f ∈ R, ‖f‖ ≤ 1) {ι : Type*} (s : Finset ι) {F : ι → Ω → Ω}
+theorem isUniformLimitOfPolynomials_sum (_ : ∀ f ∈ R, ‖f‖ ≤ 1) {ι : Type*} (s : Finset ι) {F : ι → Ω → Ω}
     (hF : ∀ i ∈ s, IsUniformLimitOfPolynomials R s₀ (F i)) : IsUniformLimitOfPolynomials R s₀ fun b => ∑ i ∈ s, F i b := by
   classical
   induction s using Finset.induction_on with
@@ -132,7 +142,7 @@ theorem norm_one_sub_eq_one {m : Ω} (hm : ‖m‖ < 1) : ‖1 - m‖ = 1 := by
   exact this
 
 theorem isUniformLimitOfPolynomials_inv (hR : ∀ f ∈ R, ‖f‖ ≤ 1) (hs : s₀ ≤ 1) {F : Ω → Ω} (hF : IsUniformLimitOfPolynomials R s₀ F) {h : Ω}
-    (hhi : h⁻¹ ∈ R) (h1 : ‖h‖ = 1) {c : ℝ} (hc0 : 0 ≤ c) (hc : c < 1)
+    (hhi : h⁻¹ ∈ R) (h1 : ‖h‖ = 1) {c : ℝ} (_ : 0 ≤ c) (hc : c < 1)
     (hFc : ∀ b, ‖b‖ ≤ s₀ → ‖F b - h‖ ≤ c) : IsUniformLimitOfPolynomials R s₀ fun b => (F b)⁻¹ := by
   have hh0 : h ≠ 0 := by rintro rfl; simp at h1
   have hhi1 : ‖h⁻¹‖ = 1 := by rw [norm_inv, h1, inv_one]

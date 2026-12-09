@@ -37,6 +37,7 @@ end QuotientUnramifiedOverMonomials
 
 open Desingularization.SemistableReduction.BallFamilies.QuotientUnramifiedOverMonomials in
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] in
 theorem quotientUnramifiedOverMonomials_of_existsLogChartNearPoint (hB : SubalgebraSpectrumProperties k) (hGr : MuInvariantChartDescends k) (hT : TorificationLatticeSplits) (hGC : LogCharts.ExistsLogChartNearPoint k) : QuotientUnramifiedOverMonomials k := by
   intro K K' _ _ _ _ i μ E M c g hS R' hR' D
   obtain ⟨⟨a, r₀, f, ψ, Q'', hfg, hsat, hgen, hmem, ha2, ha1, hun⟩, -, -⟩ :=
@@ -54,7 +55,7 @@ theorem quotientUnramifiedOverMonomials_of_existsLogChartNearPoint (hB : Subalge
       rw [← _root_.Desingularization.SemistableReduction.BallFamilies.QuotientUnramifiedOverMonomials.inj i he]
       exact hr'
     · rw [Set.mem_singleton_iff.mp hr]
-      exact Desingularization.SemistableReduction.BallFamilies.QuotientUnramifiedOverMonomials.weightZeroCharacter_mem_comap D ψ Q'' hmem' a haQ
+      exact Desingularization.SemistableReduction.BallFamilies.QuotientUnramifiedOverMonomials.weightZeroCharacter_mem_comap D a haQ
   obtain ⟨s', hs'E, hs'U, hTs'⟩ := hB.spread hR0
     ((hC.preimage (_root_.Desingularization.SemistableReduction.BallFamilies.QuotientUnramifiedOverMonomials.inj i).injOn).union (Set.finite_singleton _)) hTR
   obtain ⟨hAch, hAspec⟩ := hB.away_chart hE0 hs'E hs'U.2.1

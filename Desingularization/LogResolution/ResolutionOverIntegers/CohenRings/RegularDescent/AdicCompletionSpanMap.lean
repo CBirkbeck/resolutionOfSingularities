@@ -94,8 +94,8 @@ theorem exists_surjective_adicCompletion_ker_eq_span {S : Type u} [CommRing S] [
     refine le_antisymm ?_ (Ideal.span_mono (Set.subset_insert _ _))
     rw [Ideal.span_le, Set.insert_subset_iff]
     exact ⟨by rw [← spanMapAdicCompletion_eq]; exact hpdd, Ideal.subset_span⟩
-  haveI : IsPrecomplete cc S := hcS.toIsPrecomplete
-  haveI : IsHausdorff (cc.map ψ) D := by rw [hmapcc]; exact (isAdicComplete_spanMapAdicCompletion (monomial tR α)).toIsHausdorff
+  have : IsPrecomplete cc S := hcS.toIsPrecomplete
+  have : IsHausdorff (cc.map ψ) D := by rw [hmapcc]; exact (isAdicComplete_spanMapAdicCompletion (monomial tR α)).toIsHausdorff
   have hψsurj : Function.Surjective ψ := by
     refine surjective_of_mk_map_comp_surjective (I := cc) ψ ?_
     rw [hmapcc, hψ0]

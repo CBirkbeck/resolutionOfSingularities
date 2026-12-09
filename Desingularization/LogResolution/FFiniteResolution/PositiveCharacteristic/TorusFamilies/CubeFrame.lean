@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubePullbackIdeals_of_cubeChartsOverChart (hCen : ExistsUniqueCenterOfMemMonomialCube k) (hCh : CubeChartsOverChart k) (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hG : GradedSubalgebraProperties k) :
     CubePullbackIdeals k := by
   intro K K' _ _ _ _ i ι _ v N j F hQ hP
@@ -33,6 +34,7 @@ theorem cubePullbackIdeals_of_cubeChartsOverChart (hCen : ExistsUniqueCenterOfMe
     exact ⟨_, i '' S, (isAffineChart_and_spec_cubeChartOfGenerator hCh hQ (hgp p hp)).1, (isAffineChart_and_spec_cubeChartOfGenerator hCh hQ (hgp p hp)).2.2 G' hi hv, hRp,
       isGeneratedOn_pullbackIdeal hCen hCh hQ hP (hgp p hp) ⟨hSA, hS⟩, by rintro _ ⟨f, hf, rfl⟩; exact hi f (hSh f hf)⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeFrameExists_of_cubeChartsOverChart (hCen : ExistsUniqueCenterOfMemMonomialCube k) (hCh : CubeChartsOverChart k) (hGood : CubePointGoodOfGood k) (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k)
     (hI : IdealSheafProperties k) (hG : GradedSubalgebraProperties k) : CubeFrameExists k := by
   intro K K' _ _ _ _ i ι _ v N j F hQ hP j' G' hi hv

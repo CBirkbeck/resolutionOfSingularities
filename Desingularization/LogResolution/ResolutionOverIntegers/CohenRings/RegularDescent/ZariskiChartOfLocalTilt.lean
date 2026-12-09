@@ -19,9 +19,9 @@ theorem span_definingEquation_eq_span_natCast (C : StrictLogChart p n S) (hg : I
     Ideal.span {C.definingEquation p} = Ideal.span {(p : S)} := by
   obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.1 (Ideal.Quotient.eq_zero_iff_mem.1 hg)
   have hx : C.monomial ∈ (⊥ : Ideal S).jacobson :=
-    @IsAdicComplete.le_jacobson_bot S _ C.completionIdeal (LogLiftAtBoundaryPoint.isAdicComplete_completionIdeal C) C.monomial
-      (show C.monomial ∈ C.completionIdeal from Ideal.subset_span (Set.mem_insert_of_mem _ (Set.mem_singleton _)))
-  have hu : IsUnit (C.monomial * a + 1) := Ideal.mem_jacobson_bot.1 hx a
+    Ideal.jacobson_bot.ge (@IsAdicComplete.le_jacobson S _ C.completionIdeal (LogLiftAtBoundaryPoint.isAdicComplete_completionIdeal C) C.monomial
+      (show C.monomial ∈ C.completionIdeal from Ideal.subset_span (Set.mem_insert_of_mem _ (Set.mem_singleton _))))
+  have hu : IsUnit (C.monomial * a + 1) := Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le hx) a
   have hFF : C.definingEquation p = (p : S) - C.monomial * C.g := rfl
   have hp : (p : S) = C.definingEquation p * (C.monomial * a + 1) := by linear_combination -hFF - C.monomial * ha
   rw [hp, Ideal.span_singleton_mul_right_unit hu]
@@ -84,8 +84,8 @@ theorem exists_zariskiChart_of_logChartExistsOverBase {k K : Type u} [CommRing k
           (fun l : c.C.xs => (IsLocalRing.maximalIdeal R).toCotangent ⟨_, hm l⟩) := by
   obtain ⟨A, n, xs, α, tA, g, Rb, _, _, _, tb, eb, hchart, hsub, hRA, hxs, hpos, hzero, hpg, hreg, hpi, htb, heb, hg0,
     hloc, hmemR, hmm, hli⟩ := exists_isNormalAffineChart_of_isBlowupModel hRing F rfl hnn hW hU hRU hs h1
-  haveI : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hchart.1
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hchart.1
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   obtain ⟨S, _, C, E, hCxs, hCα, hι, hg⟩ := HomogeneousChartData.exists_strictLogChart_with_cofactor_of_isSMulRegular F.p hFL Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.adicCompletionNoetherian xs hxs α hpos
     hzero tA g hpg hreg tb htb eb heb
   subst hCxs hCα
@@ -122,11 +122,11 @@ theorem existsZariskiChartWithRegularLogCoords_of_localTiltExists {k : Type u} [
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ExistsZariskiChartWithRegularLogCoordsOfFaithful k := by
   intro K _ _ _ j F W U R _ hbase _ hnn hW hU hRU hs h1
   rcases hbase with ⟨hloc, κ, _, _, red, e, m, s, t, φ, hB⟩ | ⟨hF, hp0k, e, s, hsb⟩
-  · haveI : IsNoetherianRing k := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
+  · have : IsNoetherianRing k := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
     obtain ⟨c, hRc, hg, hLTc⟩ := exists_zariskiChart_of_logChartExistsOverBase F (hFL F.p) (logChartExistsOverBase_of_frobeniusLiftBase hB (hLocalTilt hloc) (hK2 F.p) (hN F.p)) hnn hW hU hRU hs h1
     exact ⟨c, hRc, fun _ => exists_lift_of_frobeniusLiftBase hB c, hg, hLTc⟩
-  · letI : Field k := hF.toField
-    haveI : CharP k F.p := (CharP.charP_iff_prime_eq_zero Fact.out).2 hp0k
+  · let : Field k := hF.toField
+    have : CharP k F.p := (CharP.charP_iff_prime_eq_zero Fact.out).2 hp0k
     have hk : (frobenius k F.p).Finite := MixedTaylorPresentation.PBasisKaehler.finite_frobenius_of_isPBasisOfRing F.p s hsb
     obtain ⟨c, hRc, hg, hLTc⟩ := exists_zariskiChart_of_logChartExistsOverBase F (hFL F.p) (logChartExistsOverBase_of_field hk (hK2 F.p) (hN F.p)) hnn hW hU hRU hs h1
     have hpK : (F.p : K) = 0 := by rw [← map_natCast (algebraMap k K), hp0k, map_zero]

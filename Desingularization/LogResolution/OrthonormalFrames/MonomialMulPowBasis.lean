@@ -16,18 +16,21 @@ noncomputable def monomialMulPowBasis {d : ℕ} (bas : Fin d → O) (J : Fin n �
   (∏ m, boundedCoeffsX hO m ^ (J m : ℕ)) * bas i ^ p
 
 include hc in
+omit [IsAlgClosed P] [IsUltrametricDist Q] in
 lemma frobeniusRootHom_monomialMulPowBasis {d : ℕ} (bas : Fin d → O) (J : Fin n → Fin p) (i : Fin d) :
     frobeniusRootHom hO hc e hroot ξ (monomialMulPowBasis hO bas J i) =
       Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval (fun m => frobeniusRootHom hO hc e hroot ξ (boundedCoeffsX hO m)) J * frobeniusRootHom hO hc e hroot ξ (bas i) ^ p := by
   simp only [monomialMulPowBasis, map_mul, map_prod, map_pow, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval]
 
 include hc in
+omit [IsAlgClosed P] [IsUltrametricDist Q] in
 lemma norm_frobeniusRootHom_X (hξ : ∀ f : O, ‖ξ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) (m : Fin n) :
     ‖frobeniusRootHom hO hc e hroot ξ (boundedCoeffsX hO m)‖ = 1 := by
   rw [norm_frobeniusRootHom hO hc e hroot ξ hξ]
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_X m
 
 include hc e hroot in
+omit [IsAlgClosed P] [IsUltrametricDist Q] in
 lemma supNorm_monomialMulPowBasis_le_one (hξ : ∀ f : O, ‖ξ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) {d : ℕ} (bas : Fin d → O)
     (hint : ∀ i, Desingularization.NonarchimedeanAnalysis.supNorm (bas i : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ≤ 1) (J : Fin n → Fin p) (i : Fin d) :
     Desingularization.NonarchimedeanAnalysis.supNorm (monomialMulPowBasis hO bas J i : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ≤ 1 := by
@@ -37,9 +40,10 @@ lemma supNorm_monomialMulPowBasis_le_one (hξ : ∀ f : O, ‖ξ f‖ = Desingul
   have h2 : ‖frobeniusRootHom hO hc e hroot ξ (bas i)‖ ≤ 1 := by
     rw [norm_frobeniusRootHom hO hc e hroot ξ hξ]
     exact hint i
-  exact mul_le_one₀ h1 (by positivity) (pow_le_one₀ (norm_nonneg _) h2)
+  exact (mul_le_of_le_one_left (by positivity) h1).trans (pow_le_one₀ (norm_nonneg _) h2)
 
 include hc in
+omit [IsUltrametricDist Q] in
 theorem exists_coeffs_monomialEval_mul_pow_eq_sum (hξ : ∀ f : O, ‖ξ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) {d : ℕ} (bas : Fin d → O)
     (hint : ∀ i, Desingularization.NonarchimedeanAnalysis.supNorm (bas i : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ≤ 1)
     (hdec : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∃ a : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, (∀ i, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (a i)) ∧

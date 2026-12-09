@@ -14,6 +14,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendsToLargerChartRing_of_mem_disc (hLF : ChartHenselizationClosed k Ω (normValuation Ω)) (Z : GaussExtension Y) (D : Desingularization.HenselianFunctions.TranslationDynamics (ChartDynamics.Point Z) (Fin X.e → Ω)) (J : Set (Fin n))
     (R₀ : ValuationChart (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b)) (A₀ : Subalgebra k Ω) (hH : StabilityHypotheses Z D J R₀ A₀)
     (R : ChartDynamics.Point Z) (hR : R ∈ D.disc (ChartDynamics.identityPoint Z) (Y.s' / fun _ => Y.u)) : AutomorphismAction.ExtendsToLargerChartRing X R.1 := by
@@ -56,6 +57,7 @@ theorem extendsToLargerChartRing_of_mem_disc (hLF : ChartHenselizationClosed k �
       show R.1 f = R.1 ⟨a i, hRa1 i⟩
       congr 1; exact Subtype.ext hf
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendsToLargerChartRing_identityPoint (Z : GaussExtension Y) (hGK : IsGaussTuple (normValuation Ω) K.val a 1) : AutomorphismAction.ExtendsToLargerChartRing X (ChartDynamics.identityPoint Z).1 := by
   refine ⟨AutomorphismAction.centerSubalgebraAdjoin_first_le_second X, (centerSubalgebraSupAdjoin X.C₂ a).val, ⟨fun f => ⟨CenterNormBounds.norm_le_one_of_mem_centerSubalgebraAdjoin X.C₂ hGK f f.2, id⟩,
     fun i f hf => by rw [Subalgebra.coe_val, hf]⟩, ?_⟩
@@ -63,6 +65,7 @@ theorem extendsToLargerChartRing_identityPoint (Z : GaussExtension Y) (hGK : IsG
     show (centerSubalgebraSupAdjoin X.C₁ a).val x = _
     rw [AlgHom.comp_apply, Subalgebra.val_apply, Subalgebra.val_apply, Subalgebra.coe_inclusion]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem disc_equivariant (_hP1 : ExistsProductChart k Ω) (hLF : ChartHenselizationClosed k Ω (normValuation Ω)) (hGI : IsGenericAtIdentity (X := X) (Y := Y)) :
     DomainEquivariant (X := X) (Y := Y) := by
   intro Z D J R₀ A₀ hH h hi ha s hs P' hP'

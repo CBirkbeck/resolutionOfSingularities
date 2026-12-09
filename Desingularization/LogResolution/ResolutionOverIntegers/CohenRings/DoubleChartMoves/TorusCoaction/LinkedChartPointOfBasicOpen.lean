@@ -44,6 +44,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (fun i => τ (Fin.cast h.symm (Fin.cast h i))) = τ :=
   funext fun i => by simp
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.PointOnChartComposition.isPoint_comp_of_isPointOn {n r' nB : ℕ} {S : Type u} [CommRing S] {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} (τL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.LocalTranslation p C r' nB) {E : Type u}
     [CommRing E] (g : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TorsorCoordRing p C r' →+* E) (τ : ZeroSectionNbhdMap E nB) (prh : Localization.Away τL.h →+* Localization.Away τ.h)
     (hprh : prh.comp (algebraMap (MvPolynomial (Fin nB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TorsorCoordRing p C r')) (Localization.Away τL.h)) =

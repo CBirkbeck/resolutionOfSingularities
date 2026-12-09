@@ -109,6 +109,7 @@ theorem isResiduePBasis_restrict_of_inValuationClosure {κ₁ κ₂ : Subfield �
     rw [restrict_apply, show ((a I : L₂) : Ω) = a₁ I + (((a I : L₂) : Ω) - a₁ I) by ring]
     exact w.map_add_lt this (hna I)
 
+omit [CharP Ω p] in
 theorem isValueGroupModPBasis_restrict_of_inValuationClosure {κ₁ κ₂ : Subfield Ω} (L₁ : IntermediateField κ₁ Ω) (L₂ : IntermediateField κ₂ Ω)
     (h12 : InValuationClosure w (L₁ : Set Ω) L₂) (h21 : InValuationClosure w (L₂ : Set Ω) L₁)
     {ι : Type} [Fintype ι] (u₁ : ι → L₁) (u₂ : ι → L₂) (hu : ∀ i, (u₁ i : Ω) = u₂ i)

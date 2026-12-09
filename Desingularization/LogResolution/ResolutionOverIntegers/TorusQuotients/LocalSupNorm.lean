@@ -24,6 +24,7 @@ theorem zpow_mem_piece_zero {j : ℕ} (G : TorusGrading k K' j) {x : K'} (hx : x
   · rw [zpow_natCast]; simpa using pow_mem_piece_nsmul G hx m
   · rw [zpow_neg, zpow_natCast]; simpa using G.inv _ _ (pow_mem_piece_nsmul G hx m)
 
+omit [Field K'] in
 theorem biSup_eq_of_le_of_exists_ge {T : Finset K'} (g : K' → ℝ) {x : ℝ} (hx : 0 ≤ x) (h1 : ∀ f ∈ T, g f ≤ x)
     (h2 : ∃ f ∈ T, x ≤ g f) : (⨆ f ∈ T, g f) = x := by
   have hin : ∀ f, (⨆ (_ : f ∈ T), g f) ≤ x := fun f => Real.iSup_le (fun hf => h1 f hf) hx

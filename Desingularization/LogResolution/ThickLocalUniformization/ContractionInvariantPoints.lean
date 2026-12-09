@@ -36,10 +36,10 @@ theorem finite_setOf_eq_eval_sum_C_mul_pow_char {Ω : Type*} [Field Ω] (p : ℕ
     have : Submodule.span B (Set.range (KaehlerDifferential.D Ω B)) ≤ ⊥ := by
       rw [Submodule.span_le]; rintro _ ⟨b, rfl⟩; exact hD b
     exact this hω
-  haveI : Algebra.FormallyUnramified Ω B := ⟨hsub⟩
-  haveI : Algebra.FiniteType Ω B := Algebra.FiniteType.of_surjective π hπ
-  haveI : Module.Finite Ω B := Algebra.FormallyUnramified.finite_of_free Ω B
-  haveI : Finite (B →ₐ[Ω] Ω) := Finite.of_fintype _
+  have : Algebra.FormallyUnramified Ω B := ⟨hsub⟩
+  have : Algebra.FiniteType Ω B := Algebra.FiniteType.of_surjective π hπ
+  have : Module.Finite Ω B := Algebra.FormallyUnramified.finite_of_free Ω B
+  have : Finite (B →ₐ[Ω] Ω) := Finite.of_fintype _
   refine (Set.finite_range fun φ : B →ₐ[Ω] Ω => fun i => φ (π (X i))).subset fun y hy => ?_
   have hk : ∀ a ∈ 𝔞, aeval y a = 0 := by
     intro a ha

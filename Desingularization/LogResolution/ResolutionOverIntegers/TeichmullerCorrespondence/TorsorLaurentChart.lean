@@ -66,6 +66,7 @@ theorem isHomogeneous_laurentChart [FaithfulSMul Λ K₂] (hg : GradingPropertie
   · obtain ⟨l, hl⟩ := hz i
     exact ⟨-l, G₂.inv _ _ hl⟩
 
+omit [IsScalarTower Λ K₁ K₂] in
 theorem exists_torusFiberCoords_mem_piece {jj r : ℕ} {G : TorusGrading Λ K₁ jj} {G₂ : TorusGrading Λ K₂ (jj + r)}
     (hG : ∀ (l : Fin jj → ℤ) (f : K₁), f ∈ G.pc l → algebraMap K₁ K₂ f ∈ G₂.pc (extendWeight jj r l))
     {lam : Fin r → K₂} (hl : ∀ i, lam i ∈ G₂.pc (torusWeight jj r i)) {x : Fin r → K₁} (hx : ∀ i, ∃ l, x i ∈ G.pc l) :

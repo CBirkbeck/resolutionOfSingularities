@@ -51,7 +51,7 @@ theorem exists_quotient_orthant_of_isFace (hQ : ∀ a, a ∈ Q ↔ ∀ i, 0 ≤ 
     fun _ _ => rfl
   have hs : ∀ x, φ (s x) = x := by
     intro x; ext j
-    rw [hφ, hsv, dif_neg (eqv.symm j).2]
+    rw [hφ, hsv, dite_eq_right (eqv.symm j).2]
     simp
   have hφ0 : ∀ x, φ x = 0 ↔ ∀ i, Pi.single i (1 : ℤ) ∉ F → x i = 0 := by
     intro x; constructor

@@ -75,7 +75,7 @@ theorem exists_eq_sub_add_sum_of_isUnitIn {R : Subalgebra k K} {r n : ℕ} {Q : 
     intro c i
     rw [map_sum]
     simp only [map_zsmul, hφt, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ,
-      if_true]
+      ite_true]
   have hQ : ∀ a ∈ Q, ∃ f₁ ∈ Q, ∃ f₂ ∈ Q, IsUnitIn R (unitMonomial e f₁) ∧ IsUnitIn R (unitMonomial e f₂) ∧
       ∃ c : Fin n → ℤ, a = f₁ - f₂ + ∑ i, c i • t i := by
     intro a ha

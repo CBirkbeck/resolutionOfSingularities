@@ -17,6 +17,7 @@ theorem le_normalization {k : Type u} [Field k] {K : Type u} [Field K] [Algebra 
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_finset_homogeneousPrincipalChart_cover (L : CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) : ∃ s : Finset (Subalgebra k A.K × A.K),
     (∀ c ∈ s, HomogeneousPrincipalChart A c.1 c.2) ∧ ∀ R ∈ A.space, ∃ c ∈ s, R ∈ spec c.1 := by
   classical
@@ -37,6 +38,7 @@ theorem exists_finset_homogeneousPrincipalChart_cover (L : CommutativeAlgebraHyp
 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isHomogeneous_map_of_isHomogeneous (hc : IsCube A B i v N) {f : A.K} (hf : BirationalSubalgebras.IsHomogeneous A.F.G f) : BirationalSubalgebras.IsHomogeneous B.F.G (i f) := by
   obtain ⟨σ, hσ⟩ := hc.wt
   obtain ⟨l, hl⟩ := hf
@@ -44,6 +46,7 @@ theorem isHomogeneous_map_of_isHomogeneous (hc : IsCube A B i v N) {f : A.K} (hf
   simp only [Pi.zero_apply, zpow_zero, Finset.prod_const_one, mul_one] at this
   exact ⟨_, this⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isHomogeneous_variable (hc : IsCube A B i v N) (a : ι) : BirationalSubalgebras.IsHomogeneous B.F.G (v a) := by
   classical
   obtain ⟨σ, hσ⟩ := hc.wt
@@ -51,11 +54,12 @@ theorem isHomogeneous_variable (hc : IsCube A B i v N) (a : ι) : BirationalSuba
   have e : i 1 * ∏ t, v t ^ (Pi.single a (1 : ℤ) : ι → ℤ) t = v a := by
     rw [map_one, one_mul, Finset.prod_eq_single a]
     · simp
-    · intro b _ hb; simp [Pi.single_apply, hb]
+    · intro b _ hb; simp [hb]
     · intro h; exact absurd (Finset.mem_univ a) h
   rw [e] at this
   exact ⟨_, this⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isAffineChart_cubeChartOfGenerator (L : CommutativeAlgebraHypotheses k) (hCubeChartsOverChart : BallFamilies.CubeChartsOverChart k) (hc : IsCube A B i v N) {affineChart : Subalgebra k A.K} {g : A.K}
     (hA : HomogeneousPrincipalChart A affineChart g) :
     GlobalPresentations.IsAffineChart (BallFamilies.cubeChartOfGenerator i affineChart g v N) ∧ spec (BallFamilies.cubeChartOfGenerator i affineChart g v N) ⊆ B.space ∧ B.F.G.IsGradedSubalgebra (BallFamilies.cubeChartOfGenerator i affineChart g v N) ∧

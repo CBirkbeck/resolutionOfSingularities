@@ -42,18 +42,19 @@ lemma norm_apply_eq_of_inG {k : Type u} [Field k] [Algebra k P] {g : P ≃ₐ[k]
   · rw [hx, map_zero]
   · exact norm_eq_of_norm_sub_lt (hg x hx)
 
+omit [IsUltrametricDist P] in
 theorem big_comp_of_norm_eq {k Q : Type u} [Field k] [Algebra k P] [NormedField Q]
     (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) (hac : IsAlgClosed Q)
     (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q) (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : Q, ‖a‖ = r) :
     @IsLargeValuedField k Q _ _ (i.comp (algebraMap k P)).toAlgebra := by
-  letI : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
+  let : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
   obtain ⟨S, hS, hG⟩ := hP.unc
   refine ⟨hac, hsph, honto, fun c hc => ?_, ?_⟩
   · show ‖i (algebraMap k P c)‖ = 1
     rw [hi]; exact hP.triv c hc
   · let e := Equiv.Set.image i S i.injective
     refine ⟨i '' S, fun h => hS ?_, fun G hG0 => ?_⟩
-    · haveI := h.to_subtype
+    · have := h.to_subtype
       exact Set.countable_coe_iff.1 e.injective.countable
     · have hG' : MvPolynomial.rename e.symm G ≠ 0 := by
         intro h0
@@ -77,6 +78,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_jac (F : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian F) = (Matrix.of fun a b => coeff (Finsupp.single b 1) (F a)).det := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
@@ -116,7 +118,7 @@ lemma coeff_single_one_rename (f : Desingularization.NonarchimedeanAnalysis.Poly
   · have hb : b = baseEmbedding hj ⟨b, h⟩ := rfl
     have hB : InBaseVariables (j := j) (Finsupp.single b 1) := by
       intro x hx
-      rw [Finsupp.single_apply, if_neg]
+      rw [Finsupp.single_apply, ite_eq_right]
       rintro rfl; omega
     rw [coeff_rename_of_inBaseVariables hj _ hB]
     have hu : baseExponent hj (Finsupp.single b 1) = Finsupp.single ⟨b, h⟩ 1 := by

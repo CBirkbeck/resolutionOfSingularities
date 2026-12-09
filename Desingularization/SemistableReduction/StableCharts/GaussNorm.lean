@@ -13,6 +13,7 @@ noncomputable def normAbsoluteValue : AbsoluteValue Ω ℝ where
   eq_zero' _ := norm_eq_zero
   add_le' := norm_add_le
 
+omit [IsUltrametricDist Ω] in
 theorem normAbsoluteValue_apply (x : Ω) : normAbsoluteValue x = ‖x‖ := rfl
 
 end PolynomialGaussNorm

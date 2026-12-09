@@ -13,8 +13,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.Mixed
 theorem moveNormalFormOnChartData_of_existsTwistedPoint (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
     (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) (hTw : ExistsTwistedUntiltPointOfStandingHyp Λ p κ red s t φ) (hBS : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SeparatedLiftNearBall.ExistsLiftNearOfMemBallOfSeparated Λ)
     (hNV : NormalizedBlowupIsVariety Λ) : MoveNormalFormOnChartDataUnderPointHyp Λ p κ red s t φ := by
-  intro hW K K' _ _ _ _ _ _ _ _ F₀ N l X' V O _ _ _ Vp hs
-  intro r' R D P Q jP τP hP hChartLiftP hM
+  intro hW K K' _ _ _ _ _ _ _ _ F₀ N l X' V O _ _ _ Vp hs r' R D P Q jP τP hP hChartLiftP hM
   have hN : 1 ≤ N := hs.1
   have hAC : MonicPolynomialsHaveRoots Vp := hs.2.1
   have hStd : StandingHypotheses p F₀ X' V Vp N := hs.2.2.1
@@ -62,7 +61,7 @@ theorem moveNormalFormOnChartData_of_existsTwistedPoint (Λ : Type u) [CommRing 
     rw [Real.toNNReal_le_iff_le_coe]; push_cast; exact pow_le_pow_left₀ hu0 hu N
   obtain ⟨j', τ', hLQ', hsc', hd'⟩ := hBS K K' p O Vp hAC hC F₀.π F₀.X hsepF (IsScalarTower.toAlgHom Λ K K') D.cB P Q
     (jP.comp D.B.L.Φ) _ _ true hBaseChartLift (hrle.trans (pow_le_one₀ zero_le hπ1.le)) (by simp) hball
-  rw [if_pos rfl] at hd'
+  rw [ite_eq_left rfl] at hd'
   have hspQ' : Ideal.span {(jQ.comp D.B.L.Φ) (D.cB.C.definingEquation p)} = Ideal.span {j' (D.cB.C.definingEquation p)} := by
     rw [span_definingEquation_eq_span_untiltGenerator hC hLQB, span_definingEquation_eq_span_untiltGenerator hC hLQ']
   have hdiff : ∀ s, (jQ.comp D.B.L.Φ) s - j' s ∈ Ideal.span {j' (D.cB.C.definingEquation p)} := fun s => by

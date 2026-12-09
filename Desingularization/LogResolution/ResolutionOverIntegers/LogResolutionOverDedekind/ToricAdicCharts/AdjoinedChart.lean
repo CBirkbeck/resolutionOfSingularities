@@ -37,7 +37,7 @@ theorem quotientToAdjoinedChart_mk (s : T.S) : quotientToAdjoinedChart T hQ hQ'T
 noncomputable def toAdjoinedChartQuotient : ToricTensor T hQ →+* _ ⧸ Ideal.span {(adjoinedChart T hQ hQ'T hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).boundaryEquation} :=
   lift T hQ ((Ideal.Quotient.mk _).comp (monoidAlgebraLift (adjoinedChart T hQ hQ'T hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).χ))
     ((quotientToAdjoinedChart T hQ hQ'T hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).comp T.O.ι) (fun q => by
-      letI := algebraMonoidAlgebra T.T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (AddSubmonoid.inclusion hQ)
+      let := algebraMonoidAlgebra T.T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (AddSubmonoid.inclusion hQ)
       simp only [RingHom.comp_apply]
       rw [monoidAlgebraLift_single, show monomialHom T (Multiplicative.ofAdd q) = ⟨unitMonomial e (q : Fin r → ℤ), T.emem q q.2⟩ from rfl,
         T.echi q, quotientToAdjoinedChart_mk]

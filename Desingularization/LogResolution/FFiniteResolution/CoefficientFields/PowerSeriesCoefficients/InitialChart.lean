@@ -200,6 +200,7 @@ theorem exists_eq_sum_mul_pow_of_mem_sup_adjoin {Ω : Type u} [Field Ω] {κ : S
   rw [Polynomial.aeval_eq_sum_range]
   simp [Algebra.smul_def]
 
+omit [Fact (Nat.Prime p)] in
 theorem baseLeMonomialFractionRing_mono {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ : Subfield Ω}
     {l : IntermediateField κ Ω} {A A' : Set Ω} (hAA : A ⊆ A') {C : CoordinateChart p w κ l} (h : BaseLeMonomialFractionRing p w A C) :
     BaseLeMonomialFractionRing p w A' C := by
@@ -274,7 +275,7 @@ theorem isPIndependent_sup_of_transcendental {κ : Subfield Ω} (l : Intermediat
     rw [hF0, coeff_zero] at hk
     exact hb _ hk.symm
   intro i
-  have hPi : P i = 0 := Polynomial.ext fun k => by rw [hcoef k i, coeff_zero]
+  have hPi : P i = 0 := AddMonoidAlgebra.ext <| Finsupp.ext fun k => by rw [hcoef k i, coeff_zero]
   have := hP i
   rw [hPi, map_zero] at this
   have hai : (a i : Ω) = 0 := by
@@ -371,6 +372,7 @@ namespace TranscendentalAdjoin
 
 variable {p}
 
+omit [Fact (Nat.Prime p)] in
 theorem charP_of_injective {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (hf : Function.Injective f) [CharP S p] :
     CharP R p :=
   ⟨fun x => by rw [← (map_eq_zero_iff f hf), map_natCast, CharP.cast_eq_zero_iff S p]⟩
@@ -435,7 +437,7 @@ theorem exists_pow_mul_sum_pow_eq_sum_cons (S : Subring K) {e : ℕ} (t : Fin e 
   rw [← mul_assoc, hd j, Finset.sum_mul]
   refine Finset.sum_congr rfl fun I _ => ?_
   simp only [Fin.consEquiv_apply, Fin.cons_zero, Fin.tail_cons, mul_ite, mul_zero]
-  rw [Finset.sum_ite_eq' Finset.univ (rj j), if_pos (Finset.mem_univ _), Fin.prod_univ_succ]
+  rw [Finset.sum_ite_eq' Finset.univ (rj j), ite_eq_left (Finset.mem_univ _), Fin.prod_univ_succ]
   simp only [Fin.cons_zero, Fin.cons_succ]
   have hj : T' ^ j = T' ^ (j % p) * T' ^ (p * (j / p)) := by rw [← pow_add, Nat.mod_add_div]
   rw [hj, show ((rj j : Fin p) : ℕ) = j % p from rfl]
@@ -477,15 +479,15 @@ theorem existsPBasisAndDenominatorElement_of_extendingByParameter {p : ℕ} [Fac
       refine ⟨fun x => if h : x ∈ Al then ((f ⟨x, h⟩ : Al) : (l ⊔ κ⟮T⟯ : IntermediateField κ Ω)) else 0,
         fun x => ?_, ?_⟩
       · by_cases h : x ∈ Al
-        · simp only [dif_pos h]; exact (f ⟨x, h⟩).2
-        · simp only [dif_neg h]; exact Al.zero_mem
+        · simp only [dite_eq_left h]; exact (f ⟨x, h⟩).2
+        · simp only [dite_eq_right h]; exact Al.zero_mem
       · rw [Finset.sum_image (fun x _ y _ h => Subtype.val_injective h)]
         have h2 : a = ((∑ z ∈ β, f z ^ p * z : Al) : (l ⊔ κ⟮T⟯ : IntermediateField κ Ω)) :=
           congrArg Subtype.val hf
         rw [h2]
         push_cast
         refine Finset.sum_congr rfl fun z _ => ?_
-        simp only [dif_pos z.2])
+        simp only [dite_eq_left z.2])
     (fun f hf => htspan f (hAll f hf).1)
     (by
       intro f hf
@@ -656,6 +658,7 @@ section
 open Polynomial
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem eq_of_lt_of_dvd_mul_add_sub {r r0 k : ℕ} (hr : r < p) (hr0 : r0 < p) (h1 : r ≤ k * p + r0) (h2 : p ∣ k * p + r0 - r) :
     r = r0 := by
   have hN : p ∣ k * p := ⟨k, by ring⟩
@@ -692,8 +695,8 @@ theorem coeff_X_pow_mul_C_mul_pow_char {L : Type*} [Field L] [CharP L p] (m : L)
   · subst h
     have h1 : r ≤ k * p + r := by omega
     have h2 : k * p + r - r = k * p := by omega
-    rw [if_pos h1, h2, if_pos ⟨k, by ring⟩, Nat.mul_div_cancel _ hp.out.pos, if_pos rfl, frobenius_def]
-  · rw [if_neg h]
+    rw [ite_eq_left h1, h2, ite_eq_left ⟨k, by ring⟩, Nat.mul_div_cancel _ hp.out.pos, ite_eq_left rfl, frobenius_def]
+  · rw [ite_eq_right h]
     split_ifs with h1 h2
     · exact absurd (eq_of_lt_of_dvd_mul_add_sub hr hr0 h1 h2) h
     · simp [frobenius_def, zero_pow hp.out.ne_zero]
@@ -768,7 +771,7 @@ theorem pIndependentConsTranscendental (p : ℕ) [hp : Fact p.Prime] : PIndepend
       refine Finset.sum_congr rfl fun I _ => ?_
       simp only [Fin.consEquiv_apply, Fin.cons_zero, Fin.tail_cons]
       simp_rw [coeff_X_pow_mul_C_mul_pow_char _ _ (Fin.isLt _) r0.isLt k, Fin.val_inj]
-      rw [Finset.sum_ite_eq' Finset.univ r0, if_pos (Finset.mem_univ _)]
+      rw [Finset.sum_ite_eq' Finset.univ r0, ite_eq_left (Finset.mem_univ _)]
     rw [hH0, coeff_zero] at hk
     have hzero := hind (fun I => ⟨(((P (Fin.cons r0 I)).coeff k : l) : Ω),
       (le_sup_left : l ≤ l ⊔ κ⟮T⟯) ((P (Fin.cons r0 I)).coeff k).2⟩) (fun I => ((P (Fin.cons r0 I)).coeff k).2) (by
@@ -780,7 +783,7 @@ theorem pIndependentConsTranscendental (p : ℕ) [hp : Fact p.Prime] : PIndepend
     have := congrArg Subtype.val hzero
     exact Subtype.ext this
   intro J
-  have hPJ : P J = 0 := Polynomial.ext fun k => by
+  have hPJ : P J = 0 := AddMonoidAlgebra.ext <| Finsupp.ext fun k => by
     rw [coeff_zero, ← Fin.cons_self_tail J]
     exact hcoef _ _ k
   have := hP J

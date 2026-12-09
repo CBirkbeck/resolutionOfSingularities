@@ -87,7 +87,7 @@ theorem exists_eq_zero_of_newton_estimate [IsAdicComplete J C] {m : ℕ} (H : (F
       ∀ i, (H w i - (M *ᵥ w) i) - (H w' i - (M *ᵥ w') i) ∈ J ^ (n + 1)) :
     ∃ w : Fin m → C, (∀ i, w i ∈ J) ∧ H w = 0 := by
   have hdet : IsUnit M.det := by
-    have := (Ideal.mem_jacobson_bot.mp (IsAdicComplete.le_jacobson_bot (I := J) hu)) 1
+    have := (Ring.mem_jacobson_iff.mp (IsAdicComplete.le_jacobson (I := J) hu)) 1
     simp only [mul_one, sub_add_cancel] at this
     exact isUnit_of_mul_isUnit_right this
   let E : (Fin m → C) → (Fin m → C) := fun w i => H w i - (M *ᵥ w) i
@@ -140,7 +140,7 @@ lemma exists_eq_add_single_of_exponentDegree_eq_succ {k : ℕ} (d : Fin k →₀
     ∃ i d', d = d' + Finsupp.single i 1 ∧ exponentDegree d' = s := by
   obtain ⟨i, hi⟩ : ∃ i, 0 < d i := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have : exponentDegree d = 0 := Finset.sum_eq_zero fun i _ => Nat.le_zero.mp (hc i)
     omega
   have hd : d = (d - Finsupp.single i 1) + Finsupp.single i 1 := by
@@ -161,7 +161,7 @@ lemma monomialEval_add_single {k : ℕ} (x : Fin k → C) (d : Fin k →₀ ℕ)
   congr 1
   rw [Finset.prod_eq_single i]
   · simp
-  · intro j _ hj; simp [Finsupp.single_apply, Ne.symm hj]
+  · intro j _ hj; simp [Ne.symm hj]
   · simp
 
 lemma monomialEval_zero {k : ℕ} (x : Fin k → C) : monomialEval x 0 = 1 := by simp [monomialEval]
@@ -214,7 +214,7 @@ lemma boxPartialSum_sub_mem_pow {k : ℕ} (c : (Fin k →₀ ℕ) → C) (x : Fi
   refine Ideal.sum_mem _ fun d hd => Ideal.mul_mem_left _ _ ?_
   simp only [Finset.mem_sdiff, mem_Iic_constFinsupp_iff] at hd
   obtain ⟨i, hi⟩ : ∃ i, a < d i := by
-    by_contra hc; push_neg at hc; exact hd.2 hc
+    by_contra hc; push Not at hc; exact hd.2 hc
   exact Ideal.pow_le_pow_right (by have := apply_le_exponentDegree d i; omega) (monomialEval_mem_pow_exponentDegree J x hx d)
 
 end
@@ -237,7 +237,7 @@ noncomputable def seriesEval {k : ℕ} (c : (Fin k →₀ ℕ) → C) (x : Fin k
 
 lemma boxPartialSum_sub_seriesEval_mem_pow {k : ℕ} (c : (Fin k →₀ ℕ) → C) (x : Fin k → C) (h : ∀ i, x i ∈ J) (N : ℕ) :
     boxPartialSum c x N - seriesEval J c x ∈ J ^ N := by
-  unfold seriesEval; rw [dif_pos h]
+  unfold seriesEval; rw [dite_eq_left h]
   exact Classical.choose_spec (exists_sub_mem_pow_of_cauchy J (fun N => boxPartialSum c x N) (boxPartialSum_sub_mem_pow J c x h)) N
 
 omit [IsPrecomplete J C] in
@@ -270,7 +270,7 @@ lemma boxPartialSum_sub_sub_linear_mem_pow_succ {k : ℕ} (c : (Fin k →₀ ℕ
     simp only [ℓ, Finset.mul_sum, mul_ite, mul_zero]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.sum_ite_eq', if_pos]
+    rw [Finset.sum_ite_eq', ite_eq_left]
     rw [mem_Iic_constFinsupp_iff]; intro j; simp only [Finsupp.single_apply]; split_ifs <;> omega
   rw [hs]
   unfold boxPartialSum
@@ -289,13 +289,13 @@ lemma boxPartialSum_sub_sub_linear_mem_pow_succ {k : ℕ} (c : (Fin k →₀ ℕ
       simp only [ℓ, zero_add]
       rw [Finset.sum_eq_single i]
       · simp
-      · intro j _ hj; rw [if_neg]; intro h
+      · intro j _ hj; rw [ite_eq_right]; intro h
         exact hj ((Finsupp.single_left_inj one_ne_zero).mp h).symm
       · simp
     rw [hl, monomialEval_add_single, monomialEval_add_single, monomialEval_zero, monomialEval_zero, one_mul, one_mul, sub_self]
     exact Ideal.zero_mem _
   · have hl : ℓ d = 0 := by
-      refine Finset.sum_eq_zero fun i _ => if_neg fun h => ?_
+      refine Finset.sum_eq_zero fun i _ => ite_eq_right fun h => ?_
       have := exponentDegree_single i; rw [← h] at this; omega
     rw [hl, sub_zero]
     exact Ideal.pow_le_pow_right (by omega) (monomialEval_sub_mem_pow J x x' hx hx' n hd (s + 1) d hdeg)
@@ -360,6 +360,7 @@ def HasLinearTaylorEstimate (P : MvPolynomial σ R) : Prop := ∀ (n : ℕ) (δ 
 
 variable {J f b}
 
+omit [DecidableEq σ] in
 lemma HasLinearTaylorEstimate.eval₂_add_sub_eval₂_add_mem_pow {P : MvPolynomial σ R} (h : HasLinearTaylorEstimate J f b P) (n : ℕ) (δ δ' : σ → C) (hδ : ∀ v, δ v ∈ J)
     (hδ' : ∀ v, δ' v ∈ J) (hd : ∀ v, δ v - δ' v ∈ J ^ n) :
     eval₂ f (b + δ) P - eval₂ f (b + δ') P ∈ J ^ n := by
@@ -371,6 +372,7 @@ lemma HasLinearTaylorEstimate.eval₂_add_sub_eval₂_add_mem_pow {P : MvPolynom
         ∑ v, eval₂ f b (pderiv v P) * (δ v - δ' v) := by ring
   rw [e]; exact add_mem (Ideal.pow_le_pow_right (Nat.le_succ n) h1) h2
 
+omit [DecidableEq σ] in
 lemma HasLinearTaylorEstimate.eval₂_add_sub_eval₂_mem {P : MvPolynomial σ R} (h : HasLinearTaylorEstimate J f b P) (δ : σ → C) (hδ : ∀ v, δ v ∈ J) :
     eval₂ f (b + δ) P - eval₂ f b P ∈ J := by
   have := h.eval₂_add_sub_eval₂_add_mem_pow 1 δ 0 hδ (fun _ => J.zero_mem) (fun v => by simpa using hδ v)
@@ -386,6 +388,7 @@ lemma mul_sub_mul_sub_linear_mem_pow_succ {p p' p0 q q' q0 dP dQ : C} (n : ℕ) 
   · rw [pow_succ]; exact Ideal.mul_mem_mul hdP cQ
   · rw [pow_succ']; exact Ideal.mul_mem_mul cP lQ
 
+omit [DecidableEq σ] in
 lemma hasLinearTaylorEstimate_mul {P Q : MvPolynomial σ R} (hP : HasLinearTaylorEstimate J f b P) (hQ : HasLinearTaylorEstimate J f b Q) : HasLinearTaylorEstimate J f b (P * Q) := by
   intro n δ δ' hδ hδ' hd
   have e1 : ∑ v, eval₂ f b (pderiv v (P * Q)) * (δ v - δ' v) =
@@ -406,7 +409,7 @@ lemma hasLinearTaylorEstimate_X (w : σ) : HasLinearTaylorEstimate J f b (X w) :
   have : ∑ v, eval₂ f b (pderiv v (X w : MvPolynomial σ R)) * (δ v - δ' v) = δ w - δ' w := by
     rw [Finset.sum_eq_single w]
     · simp [pderiv_X]
-    · intro j _ hj; simp [pderiv_X, Pi.single_apply, hj, Ne.symm hj]
+    · intro j _ hj; simp [pderiv_X, Ne.symm hj]
     · simp
   rw [this, eval₂_X, eval₂_X]
   convert (J ^ (n + 1)).zero_mem using 1
@@ -414,7 +417,7 @@ lemma hasLinearTaylorEstimate_X (w : σ) : HasLinearTaylorEstimate J f b (X w) :
 
 lemma hasLinearTaylorEstimate (P : MvPolynomial σ R) : HasLinearTaylorEstimate J f b P := by
   induction P using MvPolynomial.induction_on with
-  | C a => intro n δ δ' _ _ _; simp [pderiv_C]
+  | C a => intro n δ δ' _ _ _; simp
   | add p q hp hq =>
     intro n δ δ' hδ hδ' hd
     have := add_mem (hp n δ δ' hδ hδ' hd) (hq n δ δ' hδ hδ' hd)
@@ -517,7 +520,7 @@ theorem exists_solution_equations_of_isAdicComplete [IsAdicComplete J C] (hι : 
         intro a
         have hev' : ∀ p, ι (eval bA p) = eval₂ ι b p := fun p => by
           rw [← coe_aeval_eq_eval]; exact hev p
-        simp [hM0, map_add, map_sum, map_mul, hev, apply_ite, seriesCoeff]
+        simp [hM0, map_add, map_sum, map_mul, apply_ite, seriesCoeff]
         simp only [hev']
       have key2 : (ι.mapMatrix M0 *ᵥ w) j - (ι.mapMatrix M0 *ᵥ w') j =
           ∑ a, eval₂ ι b (pderiv (Sum.inl a) (P.G j)) * (w a - w' a) +
@@ -571,7 +574,7 @@ theorem existsAdicCompletionRepresentative_of_complete {κ : Type u} [Field κ] 
   have hfg : I.FG := IsNoetherian.noetherian I
   set ι := algebraMap A (AdicCompletion I A) with hι
   set J := I.map ι with hJ
-  haveI : IsAdicComplete J (AdicCompletion I A) := AdicCompletion.isAdicComplete_self I hfg
+  have : IsAdicComplete J (AdicCompletion I A) := AdicCompletion.isAdicComplete_self I hfg
   obtain ⟨y, hy, hsol⟩ := exists_solution_equations_of_isAdicComplete J ι (fun a ha => Ideal.mem_map_of_mem _ ha) P
   refine ⟨eval₂ ι (valuesWithPlaceholders J ι P y) z, fun π hπA π' hext => ?_⟩
   obtain ⟨θ, h0, h1, hb⟩ := ExtensionToCompletion.exists_norm_le_pow_of_mem_pow J (hfg.map _) π' hext.2
@@ -599,6 +602,6 @@ theorem existsAdicCompletionRepresentative_of_complete {κ : Type u} [Field κ] 
 end Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.AdicCompleteSolution
 
 theorem Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.forallCompleteAlgClosed_existsAdicCompletionRepresentative (κ : Type u) [Field κ] :
-    Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ForallCompleteAlgClosed κ (fun A _ _ F _ I => Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ExistsAdicCompletionRepresentative κ I (F := F)) := by
+    Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ForallCompleteAlgClosed κ (fun _ _ _ F _ I => Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ExistsAdicCompletionRepresentative κ I (F := F)) := by
   intro A _ _ F _ _ _ _ I
   exact Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.AdicCompleteSolution.existsAdicCompletionRepresentative_of_complete I

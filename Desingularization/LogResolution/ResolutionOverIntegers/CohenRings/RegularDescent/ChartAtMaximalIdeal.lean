@@ -10,8 +10,9 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 section
 variable {Λ K : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
-theorem algebraMap_maximalIdeal_mem_nonUnitsIn (hb : ChartAxioms Λ) {p : ℕ} {m : ℕ} {t : Fin m → Λ}
-    (hmax : maximalIdeal Λ = Ideal.span (insert (p : Λ) (Set.range t))) {R : Subalgebra Λ K} (hRl : IsLocalSubalgebra R)
+omit [IsNoetherianRing Λ] [FaithfulSMul Λ K] in
+theorem algebraMap_maximalIdeal_mem_nonUnitsIn (_ : ChartAxioms Λ) {p : ℕ} {m : ℕ} {t : Fin m → Λ}
+    (hmax : maximalIdeal Λ = Ideal.span (insert (p : Λ) (Set.range t))) {R : Subalgebra Λ K} (_ : IsLocalSubalgebra R)
     {J : Set K} (hJ : ∃ S : Set K, J = spanIn R S) (h1 : (1 : K) ∉ J) (hp : (p : K) ∈ J)
     (ht : ∀ i, algebraMap Λ K (t i) ∈ J) : ∀ c ∈ maximalIdeal Λ, algebraMap Λ K c ∈ nonUnitsIn R := by
   obtain ⟨S, rfl⟩ := hJ
@@ -33,6 +34,7 @@ theorem algebraMap_maximalIdeal_mem_nonUnitsIn (hb : ChartAxioms Λ) {p : ℕ} {
   rw [e] at this
   exact this
 
+omit [IsNoetherianRing Λ] in
 theorem exists_chart_localization_at_isMaximal_le (hb : ChartAxioms Λ) (hg : GradingProperties Λ) (hid : IdealSheafProperties Λ) {p : ℕ} {mt : ℕ} {t : Fin mt → Λ}
     (hO : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.SncLocusOpen Λ t) (hmax : maximalIdeal Λ = Ideal.span (insert (p : Λ) (Set.range t)))
     {j : ℕ} (F : EquivariantBoundaryVariety Λ K j) (hsc1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters F t) (hFp : F.p = p) {W U : PointSpace Λ K} (hW : F.IsBlowupModel W)
@@ -66,7 +68,7 @@ theorem exists_chart_localization_at_isMaximal_le (hb : ChartAxioms Λ) (hg : Gr
   set I0 : Ideal A1 := Ideal.span {a : A1 | (a : K) ∈ S0} with hI0
   have hfin := Ideal.finite_minimalPrimes_of_isNoetherianRing (R := A1) I0
   have hbad : ∀ P ∈ I0.minimalPrimes, ¬ P ≤ q → ∃ f ∈ P, f ∉ q := fun P _ hP => by
-    by_contra h; push_neg at h; exact hP h
+    by_contra h; push Not at h; exact hP h
   choose! fP hfPP hfPq using hbad
   set Bad := hfin.toFinset.filter (fun P => ¬ P ≤ q) with hBad
   set F0 : A1 := ⟨fs, hfsA⟩ * ⟨fT, hfTA⟩ * ∏ P ∈ Bad, fP P with hF0
@@ -85,9 +87,9 @@ theorem exists_chart_localization_at_isMaximal_le (hb : ChartAxioms Λ) (hg : Gr
       · exact hfsq h
       · exact hfTq h
     · exact hprodq h
-  haveI : Algebra.FiniteType Λ A1 := hA1ft
+  have : Algebra.FiniteType Λ A1 := hA1ft
   obtain ⟨m, hm, hqm, hF0m⟩ := exists_isMaximal_le_not_mem q hmq F0 hF0q
-  haveI := hm
+  have := hm
   set x := localizationAt A1 m with hxdef
   have hxA1 : x ∈ spec A1 := ⟨m, hm.isPrime, rfl⟩
   have hA1x : A1 ≤ x := (hb.spec_iff.1 hxA1).2.1

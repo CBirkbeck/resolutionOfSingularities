@@ -116,6 +116,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 lemma comap_normalizedAdjoinUnit_eq_and_comap_mem_spec (hB : SubalgebraSpectrumProperties k) (hNF : NormalizationFinite k) (hNI : NormalizationInvariant k) (hGrad : GradingProperties k) (hGL : MuInvariantChartDescends k)
     {i : K →ₐ[k] K'} {μ : K'}
     (ht : Transcendental i.fieldRange μ) (hgen : IntermediateField.adjoin k (Set.range i ∪ {μ}) = ⊤)

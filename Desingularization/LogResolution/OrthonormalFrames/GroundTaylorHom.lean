@@ -20,12 +20,15 @@ private noncomputable def evalMonomial (z : σ → MvPowerSeries τ H) (I : σ �
 
 private def HasTotalDegreeLE (f : MvPowerSeries τ H) (n : ℕ) : Prop := ∀ J, coeff J f ≠ 0 → J.degree ≤ n
 
+omit [DecidableEq σ] in
 private lemma weight_add (w : σ → ℝ) (x y : σ →₀ ℕ) : monomialWeight w (x + y) = monomialWeight w x * monomialWeight w y := by
   unfold monomialWeight; exact Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)
 
+omit [DecidableEq σ] in
 private lemma weight_nonneg {w : σ → ℝ} (hw : ∀ i, 0 ≤ w i) (I : σ →₀ ℕ) : 0 ≤ monomialWeight w I :=
   Finset.prod_nonneg fun i _ => pow_nonneg (hw i) _
 
+omit [DecidableEq τ] [IsUltrametricDist H] in
 private lemma totalDegreeLE_add {f g : MvPowerSeries τ H} {a : ℕ} (hf : HasTotalDegreeLE f a) (hg : HasTotalDegreeLE g a) : HasTotalDegreeLE (f + g) a := by
   intro J hJ
   rw [map_add] at hJ
@@ -33,6 +36,7 @@ private lemma totalDegreeLE_add {f g : MvPowerSeries τ H} {a : ℕ} (hf : HasTo
   · rw [h1, zero_add] at hJ; exact hg J hJ
   · exact hf J h1
 
+omit [DecidableEq τ] [IsUltrametricDist H] in
 private lemma isHomogeneous_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries τ H) {a : ℕ}
     (h : ∀ i ∈ s, HasTotalDegreeLE (f i) a) : HasTotalDegreeLE (∑ i ∈ s, f i) a := by
   intro J hJ
@@ -40,6 +44,7 @@ private lemma isHomogeneous_sum {ι : Type*} (s : Finset ι) (f : ι → MvPower
   obtain ⟨i, hi, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hJ
   exact h i hi J hne
 
+omit [IsUltrametricDist H] in
 private lemma totalDegreeLE_mul {f g : MvPowerSeries τ H} {a b : ℕ} (hf : HasTotalDegreeLE f a) (hg : HasTotalDegreeLE g b) :
     HasTotalDegreeLE (f * g) (a + b) := by
   intro J hJ
@@ -50,6 +55,7 @@ private lemma totalDegreeLE_mul {f g : MvPowerSeries τ H} {a b : ℕ} (hf : Has
   rw [← Finset.HasAntidiagonal.mem_antidiagonal.mp hq, map_add]
   exact Nat.add_le_add (hf _ h1) (hg _ h2)
 
+omit [IsUltrametricDist H] in
 private lemma totalDegreeLE_C (c : H) (n : ℕ) : HasTotalDegreeLE (C c : MvPowerSeries τ H) n := by
   intro J hJ
   rw [coeff_C] at hJ
@@ -57,9 +63,11 @@ private lemma totalDegreeLE_C (c : H) (n : ℕ) : HasTotalDegreeLE (C c : MvPowe
   · subst h; simp
   · exact absurd rfl hJ
 
+omit [IsUltrametricDist H] in
 private lemma totalDegreeLE_one (n : ℕ) : HasTotalDegreeLE (1 : MvPowerSeries τ H) n := by
   simpa using totalDegreeLE_C (τ := τ) (1 : H) n
 
+omit [IsUltrametricDist H] in
 private lemma totalDegreeLE_X (l : τ) : HasTotalDegreeLE (X l : MvPowerSeries τ H) 1 := by
   intro J hJ
   rw [coeff_X] at hJ
@@ -67,11 +75,13 @@ private lemma totalDegreeLE_X (l : τ) : HasTotalDegreeLE (X l : MvPowerSeries �
   · subst h; simp
   · exact absurd rfl hJ
 
+omit [IsUltrametricDist H] in
 private lemma isHomogeneous_pow {f : MvPowerSeries τ H} {a : ℕ} (hf : HasTotalDegreeLE f a) (n : ℕ) : HasTotalDegreeLE (f ^ n) (n * a) := by
   induction n with
   | zero => simpa using totalDegreeLE_one (τ := τ) (H := H) 0
   | succ n ih => rw [pow_succ, Nat.succ_mul]; exact totalDegreeLE_mul ih hf
 
+omit [IsUltrametricDist H] in
 private lemma isHomogeneous_prod {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries τ H) (a : ι → ℕ)
     (h : ∀ i ∈ s, HasTotalDegreeLE (f i) (a i)) : HasTotalDegreeLE (∏ i ∈ s, f i) (∑ i ∈ s, a i) := by
   classical
@@ -81,6 +91,7 @@ private lemma isHomogeneous_prod {ι : Type*} (s : Finset ι) (f : ι → MvPowe
     rw [Finset.prod_insert hj, Finset.sum_insert hj]
     exact totalDegreeLE_mul (h j (by simp)) (ih fun i hi => h i (by simp [hi]))
 
+omit [DecidableEq σ] [IsUltrametricDist H] in
 private lemma isHomogeneous_prod_pow {z : σ → MvPowerSeries τ H} (hz : ∀ i, HasTotalDegreeLE (z i) 1) (I : σ →₀ ℕ) :
     HasTotalDegreeLE (evalMonomial z I) I.degree := by
   have := isHomogeneous_prod I.support (fun i => z i ^ I i) (fun i => I i * 1) fun i _ => isHomogeneous_pow (hz i) _
@@ -104,13 +115,17 @@ private lemma norm_sum_mul_le_of_forall {ι : Type*} (s : Finset ι) (g : ι →
 
 variable {w : τ → ℝ}
 
+omit [DecidableEq τ] in
 private lemma weight_zero : monomialWeight w (0 : τ →₀ ℕ) = 1 := by simp [monomialWeight]
 
+omit [DecidableEq τ] in
 private lemma weight_single (i : τ) (n : ℕ) : monomialWeight w (Finsupp.single i n) = w i ^ n := by
   unfold monomialWeight; rw [Finsupp.prod_single_index (by simp)]
 
+omit [DecidableEq τ] [IsUltrametricDist H] in
 private lemma weightedBound_zero {θ : ℝ} (hθ : 0 ≤ θ) : HasWeightedCoeffBound w (0 : MvPowerSeries τ H) θ := fun e => by simp [hθ]
 
+omit [DecidableEq τ] in
 private lemma weightedBound_add (hw : ∀ i, 0 ≤ w i) {f g : MvPowerSeries τ H} {θ : ℝ} (hf : HasWeightedCoeffBound w f θ)
     (hg : HasWeightedCoeffBound w g θ) : HasWeightedCoeffBound w (f + g) θ := fun e => by
   rw [map_add]
@@ -120,6 +135,7 @@ private lemma weightedBound_add (hw : ∀ i, 0 ≤ w i) {f g : MvPowerSeries τ 
     _ = max (‖coeff e f‖ * monomialWeight w e) (‖coeff e g‖ * monomialWeight w e) := max_mul_of_nonneg _ _ h0
     _ ≤ θ := max_le (hf e) (hg e)
 
+omit [DecidableEq τ] in
 private lemma weightedBound_sum (hw : ∀ i, 0 ≤ w i) {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries τ H) {θ : ℝ}
     (hθ : 0 ≤ θ) (h : ∀ i ∈ s, HasWeightedCoeffBound w (f i) θ) : HasWeightedCoeffBound w (∑ i ∈ s, f i) θ := fun e => by
   rw [map_sum]
@@ -135,6 +151,7 @@ private lemma weightedBound_mul (hw : ∀ i, 0 ≤ w i) {f g : MvPowerSeries τ 
       = (‖coeff q.1 f‖ * monomialWeight w q.1) * (‖coeff q.2 g‖ * monomialWeight w q.2) := by ring
     _ ≤ a * b := mul_le_mul (hf q.1) (hg q.2) (mul_nonneg (norm_nonneg _) (weight_nonneg hw _)) ha
 
+omit [IsUltrametricDist H] in
 private lemma weightedBound_one : HasWeightedCoeffBound w (1 : MvPowerSeries τ H) 1 := fun e => by
   rw [coeff_one]
   split_ifs with h
@@ -164,6 +181,7 @@ private lemma weightedBound_prod_pow {σ : Type} [DecidableEq σ] (hw : ∀ i, 0
   rw [e1]
   exact weightedBound_prod hw _ _ _ (fun i => pow_nonneg hθ _) fun i _ => weightedBound_pow hw (hz i) hθ _
 
+omit [IsUltrametricDist H] in
 private lemma weightedBound_C_mul_X (hw : ∀ i, 0 ≤ w i) (c : H) (i : τ) :
     HasWeightedCoeffBound w (C c * X i : MvPowerSeries τ H) (‖c‖ * w i) := fun e => by
   rw [coeff_C_mul, coeff_X]
@@ -171,12 +189,14 @@ private lemma weightedBound_C_mul_X (hw : ∀ i, 0 ≤ w i) (c : H) (i : τ) :
   · subst h; rw [mul_one, weight_single, pow_one]
   · rw [mul_zero, norm_zero, zero_mul]; exact mul_nonneg (norm_nonneg _) (hw i)
 
+omit [IsUltrametricDist H] in
 private lemma weightedBound_X (hw : ∀ i, 0 ≤ w i) (i : τ) : HasWeightedCoeffBound w (X i : MvPowerSeries τ H) (w i) := fun e => by
   rw [coeff_X]
   split_ifs with h
   · subst h; rw [norm_one, one_mul, weight_single, pow_one]
   · rw [norm_zero, zero_mul]; exact hw i
 
+omit [DecidableEq τ] [IsUltrametricDist H] in
 private lemma weightedBound_mono {f : MvPowerSeries τ H} {a b : ℝ} (h : HasWeightedCoeffBound w f a) (hab : a ≤ b) : HasWeightedCoeffBound w f b :=
   fun e => (h e).trans hab
 
@@ -186,8 +206,10 @@ section
 variable {σ τ : Type} [Fintype σ] [DecidableEq σ] [DecidableEq τ] {H : Type u} [NormedField H]
   [IsUltrametricDist H]
 
+omit [Fintype σ] [DecidableEq σ] [DecidableEq τ] [IsUltrametricDist H] in
 private lemma finsuppProd_pow_eq_prodPow (Z : σ → MvPowerSeries τ H) (d : σ →₀ ℕ) : (d.prod fun s e => Z s ^ e) = evalMonomial Z d := rfl
 
+omit [Fintype σ] in
 private lemma norm_coeff_subst_mul_weight_le (Z : σ → MvPowerSeries τ H) (hZ : HasSubst Z) {w : τ → ℝ} (hw : ∀ i, 0 ≤ w i)
     {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) (hZw : ∀ s, HasWeightedCoeffBound w (Z s) θ) (hZd : ∀ s, HasTotalDegreeLE (Z s) 1)
     (f : MvPowerSeries σ H) (hf : ∀ d, ‖coeff d f‖ ≤ 1) (e : τ →₀ ℕ) :
@@ -204,6 +226,7 @@ private lemma norm_coeff_subst_mul_weight_le (Z : σ → MvPowerSeries τ H) (hZ
       _ = θ ^ d.degree := one_mul _
       _ ≤ θ ^ e.degree := pow_le_pow_of_le_one hθ0 hθ1 hdeg
 
+omit [Fintype σ] [DecidableEq τ] [IsUltrametricDist H] in
 private lemma coeff_zero_prod_pow (Z : σ → MvPowerSeries τ H) (hZ0 : ∀ s, constantCoeff (Z s) = 0)
     (d : σ →₀ ℕ) : coeff 0 (evalMonomial Z d) = if d = 0 then 1 else 0 := by
   split_ifs with hd
@@ -212,12 +235,13 @@ private lemma coeff_zero_prod_pow (Z : σ → MvPowerSeries τ H) (hZ0 : ∀ s, 
     rw [coeff_zero_eq_constantCoeff_apply, evalMonomial, Finsupp.prod, map_prod]
     exact Finset.prod_eq_zero hi (by rw [map_pow, hZ0, zero_pow (Finsupp.mem_support_iff.1 hi)])
 
+omit [Fintype σ] [DecidableEq τ] [IsUltrametricDist H] in
 private lemma coeff_zero_subst (Z : σ → MvPowerSeries τ H) (hZ : HasSubst Z)
     (hZ0 : ∀ s, constantCoeff (Z s) = 0) (f : MvPowerSeries σ H) : coeff 0 (subst Z f) = constantCoeff f := by
   rw [coeff_subst hZ, finsum_eq_single _ 0]
-  · rw [finsuppProd_pow_eq_prodPow, coeff_zero_prod_pow Z hZ0, if_pos rfl, smul_eq_mul, mul_one, coeff_zero_eq_constantCoeff_apply]
+  · rw [finsuppProd_pow_eq_prodPow, coeff_zero_prod_pow Z hZ0, ite_eq_left rfl, smul_eq_mul, mul_one, coeff_zero_eq_constantCoeff_apply]
   · intro d hd
-    rw [finsuppProd_pow_eq_prodPow, coeff_zero_prod_pow Z hZ0, if_neg hd, smul_zero]
+    rw [finsuppProd_pow_eq_prodPow, coeff_zero_prod_pow Z hZ0, ite_eq_right hd, smul_zero]
 
 end
 
@@ -244,6 +268,7 @@ noncomputable def taylorMap (s0 : Fin e0 → κ) (ss : Fin e'' → κ) (pbst : D
 
 variable (s0 : Fin e0 → κ) (ss : Fin e'' → κ) (pbst : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Sum.elim s0 ss)) (al : κ →+* E)
 
+omit [IsUltrametricDist E] in
 theorem taylorMap_apply_and_constantCoeff : (∀ i, taylorMap s0 ss pbst al (Sum.elim s0 ss i) =
       algebraMap κ (MvPowerSeries (Fin e0 ⊕ Fin e'') κ) (Sum.elim s0 ss i) + X i) ∧
     ∀ g, constantCoeff (taylorMap s0 ss pbst al g) = g :=
@@ -251,11 +276,13 @@ theorem taylorMap_apply_and_constantCoeff : (∀ i, taylorMap s0 ss pbst al (Sum
   (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.existsUniqueTaylorMap p κ (Sum.elim s0 ss)
     ((Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.isPBasis_iff_isPBasis p _).1 pbst)).exists.choose_spec
 
+omit [IsUltrametricDist E] in
 theorem map_taylorMap_eq_C_add_X (al' : κ →+* E) (i : Fin e0 ⊕ Fin e'') :
     MvPowerSeries.map al' (taylorMap s0 ss pbst al (Sum.elim s0 ss i)) = C (al' (Sum.elim s0 ss i)) + X i := by
   rw [(taylorMap_apply_and_constantCoeff s0 ss pbst al).1 i, map_add, MvPowerSeries.map_X, MvPowerSeries.algebraMap_apply,
     Algebra.algebraMap_self, RingHom.id_apply, MvPowerSeries.map_C]
 
+omit [IsUltrametricDist E] in
 theorem hasBoundedCoeffs_map_taylorMap (hal : ∀ c, ‖al c‖ ≤ 1) (c : κ) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (MvPowerSeries.map al (taylorMap s0 ss pbst al c)) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_of_norm_coeff_le (C := 1) fun I => by rw [coeff_map]; exact hal _
@@ -298,19 +325,19 @@ theorem recentredGroundHom_apply (c : κ) :
 
 theorem recentredGroundHom_sum_elim (i : Fin e0 ⊕ Fin e'') :
     recentredGroundHom s0 ss pbst al hal m_pos ze hpt (Sum.elim s0 ss i) = al (Sum.elim s0 ss i) + recentringPoint e0 m_pos ze i := by
-  letI : LinearOrder (Fin e0 ⊕ Fin e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
+  let : LinearOrder (Fin e0 ⊕ Fin e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
   rw [recentredGroundHom_apply, map_taylorMap_eq_C_add_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add hpt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _)
     (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
 
 theorem norm_recentredGroundHom_le_one (c : κ) : ‖recentredGroundHom s0 ss pbst al hal m_pos ze hpt c‖ ≤ 1 := by
-  letI : LinearOrder (Fin e0 ⊕ Fin e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
+  let : LinearOrder (Fin e0 ⊕ Fin e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
   rw [recentredGroundHom_apply]
   refine (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm (fun s => (hpt s).le) _ (hasBoundedCoeffs_map_taylorMap s0 ss pbst al hal c)).trans ?_
   exact ciSup_le fun I => by rw [coeff_map]; exact hal _
 
 theorem norm_recentredGroundHom_sub_le {ρ' : ℝ} (hρ0 : 0 ≤ ρ') (hρ1 : ρ' ≤ 1) (hpt' : ∀ s, ‖recentringPoint e0 m_pos ze s‖ ≤ ρ')
     (c : κ) : ‖recentredGroundHom s0 ss pbst al hal m_pos ze hpt c - al c‖ ≤ ρ' := by
-  letI : LinearOrder (Fin e0 ⊕ Fin e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
+  let : LinearOrder (Fin e0 ⊕ Fin e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
   have h := Desingularization.LogResolution.FiberSystems.GenericTaylorFiberSystem.norm_evalTsum_sub_constantCoeff_le hρ0 hρ1 hpt' hpt (hasBoundedCoeffs_map_taylorMap s0 ss pbst al hal c)
     zero_le_one (fun I _ => by rw [coeff_map]; exact hal _)
   rw [MvPowerSeries.constantCoeff_map, (taylorMap_apply_and_constantCoeff s0 ss pbst al).2, one_mul] at h
@@ -335,9 +362,11 @@ noncomputable def taylorSubstFamily (e0 : ℕ) (ssIdx : Fin e'' → Fin m ⊕ Fi
 
 variable (ssIdx : Fin e'' → Fin m ⊕ Fin M1) (ze : Fin e'' → Fin m → E)
 
+omit [IsUltrametricDist E] in
 theorem constantCoeff_dependentPart (j : Fin m ⊕ Fin M1) : constantCoeff (dependentPart E j) = 0 := by
   rcases j with l | r <;> simp [dependentPart]
 
+omit [IsUltrametricDist E] in
 theorem constantCoeff_taylorSubstFamily (s : Fin e0 ⊕ Fin e'') : constantCoeff (taylorSubstFamily e0 ssIdx ze s) = 0 := by
   rcases s with i | b
   · simp [taylorSubstFamily]
@@ -345,9 +374,11 @@ theorem constantCoeff_taylorSubstFamily (s : Fin e0 ⊕ Fin e'') : constantCoeff
     refine Finset.sum_eq_zero fun l _ => ?_
     split_ifs <;> simp
 
+omit [IsUltrametricDist E] in
 theorem hasSubst_taylorSubstFamily : HasSubst (taylorSubstFamily e0 ssIdx ze) :=
   hasSubst_of_constantCoeff_zero (constantCoeff_taylorSubstFamily ssIdx ze)
 
+omit [IsUltrametricDist E] in
 private lemma totalDegreeLE_taylorSubstFamily (s : Fin e0 ⊕ Fin e'') : HasTotalDegreeLE (taylorSubstFamily e0 ssIdx ze s) 1 := by
   have h0 : HasTotalDegreeLE (0 : MvPowerSeries (Fin m ⊕ Fin M1) E) 1 := by
     simpa using totalDegreeLE_C (τ := Fin m ⊕ Fin M1) (0 : E) 1
@@ -355,8 +386,8 @@ private lemma totalDegreeLE_taylorSubstFamily (s : Fin e0 ⊕ Fin e'') : HasTota
   · exact h0
   · refine totalDegreeLE_add ?_ (isHomogeneous_sum _ _ fun l _ => ?_)
     · rcases h : ssIdx b with l | r
-      · simp only [dependentPart, h, Sum.elim_inl]; exact h0
-      · simp only [dependentPart, h, Sum.elim_inr]; exact totalDegreeLE_X _
+      · simp only [dependentPart, Sum.elim_inl]; exact h0
+      · simp only [dependentPart, Sum.elim_inr]; exact totalDegreeLE_X _
     · split_ifs
       · exact h0
       · simpa using totalDegreeLE_mul (totalDegreeLE_C (ze b l) 0) (totalDegreeLE_X (Sum.inl l))
@@ -368,34 +399,38 @@ private lemma weightedBound_taylorSubstFamily {w : Fin m ⊕ Fin M1 → ℝ} (hw
   · exact weightedBound_zero hθ
   · refine weightedBound_add hw ?_ (weightedBound_sum hw _ _ hθ fun l _ => ?_)
     · rcases h : ssIdx b with l | r
-      · simp only [dependentPart, h, Sum.elim_inl]; exact weightedBound_zero hθ
-      · simp only [dependentPart, h, Sum.elim_inr]; exact weightedBound_mono (weightedBound_X hw _) (hY r)
+      · simp only [dependentPart, Sum.elim_inl]; exact weightedBound_zero hθ
+      · simp only [dependentPart, Sum.elim_inr]; exact weightedBound_mono (weightedBound_X hw _) (hY r)
     · split_ifs
       · exact weightedBound_zero hθ
       · exact weightedBound_mono (weightedBound_C_mul_X hw _ _) ((mul_le_mul_of_nonneg_right (hze b l) (hw _)).trans (hX l))
 
 variable (m_pos : 0 < m)
 
+omit [IsUltrametricDist E] in
 theorem single_zero_vecMul_of_lowerTriangular (Bm : Matrix (Fin m) (Fin m) E) (htri : ∀ a l, a < l → Bm a l = 0)
     (h00 : Bm ⟨0, m_pos⟩ ⟨0, m_pos⟩ = 1) :
     Matrix.vecMul (Pi.single ⟨0, m_pos⟩ 1 : Fin m → E) Bm = Pi.single ⟨0, m_pos⟩ 1 := by
   funext l
   simp only [Matrix.vecMul, dotProduct, Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
   split_ifs with h
   · subst h; exact h00
   · exact htri _ _ (by rw [Fin.lt_def]; exact Nat.pos_of_ne_zero fun h' => h (Fin.ext h'))
 
+omit [IsUltrametricDist E] in
 theorem single_zero_vecMul_inv_of_lowerTriangular (Bm : Matrix (Fin m) (Fin m) E) (hdet : IsUnit Bm.det)
     (htri : ∀ a l, a < l → Bm a l = 0) (h00 : Bm ⟨0, m_pos⟩ ⟨0, m_pos⟩ = 1) :
     Matrix.vecMul (Pi.single ⟨0, m_pos⟩ 1 : Fin m → E) Bm⁻¹ = Pi.single ⟨0, m_pos⟩ 1 := by
   conv_lhs => rw [← single_zero_vecMul_of_lowerTriangular m_pos Bm htri h00]
   rw [Matrix.vecMul_vecMul, Matrix.mul_nonsing_inv _ hdet, Matrix.vecMul_one]
 
+omit [IsUltrametricDist E] in
 theorem single_one_vecMul_apply (Bm : Matrix (Fin m) (Fin m) E) (l l' : Fin m) :
     Matrix.vecMul (Pi.single l 1 : Fin m → E) Bm l' = Bm l l' := by
   simp [Matrix.vecMul, dotProduct, Pi.single_apply]
 
+omit [IsUltrametricDist E] in
 theorem generatorSeries_eq (Bm : Matrix (Fin m) (Fin m) E) (a' : Matrix (Fin M1) (Fin m) E) (j : Fin m ⊕ Fin M1) :
     generatorSeries Bm a' j = dependentPart E j + ∑ l', C (Matrix.vecMul (Sum.elim (fun l => (Pi.single l 1 : Fin m → E))
       (fun r => a' r) j) Bm⁻¹ l') * frameCoordXY l' := by
@@ -406,6 +441,7 @@ theorem generatorSeries_eq (Bm : Matrix (Fin m) (Fin m) E) (a' : Matrix (Fin M1)
     simp only [Matrix.vecMul, dotProduct, map_sum, map_mul, Finset.sum_mul, Finset.mul_sum, mul_assoc]
     exact Finset.sum_comm
 
+omit [IsUltrametricDist E] in
 theorem generatorSeries_eq_C_add_linearSubstForm {κ : Type u} [Field κ] (ss : Fin e'' → κ) (Bm : Matrix (Fin m) (Fin m) E)
     (hdet : IsUnit Bm.det) (htri : ∀ a l, a < l → Bm a l = 0)
     (h00 : Bm ⟨0, m_pos⟩ ⟨0, m_pos⟩ = 1) (al : κ →+* E) (a' : Matrix (Fin M1) (Fin m) E)
@@ -428,10 +464,11 @@ theorem generatorSeries_eq_C_add_linearSubstForm {κ : Type u} [Field κ] (ss : 
       subst hl
       simp [frameCoordXY, add_comm]
     · have hl : l' ≠ ⟨0, m_pos⟩ := fun h' => h (by rw [h'])
-      simp [frameCoordXY, h, hl, Pi.single_apply]
+      simp [frameCoordXY, h, hl]
   rw [Finset.sum_congr rfl fun l' _ => hterm l', Finset.sum_add_distrib, Finset.sum_ite_eq']
   simp
 
+omit [IsUltrametricDist E] in
 theorem isUnit_det_of_lowerTriangular (Bm : Matrix (Fin m) (Fin m) E) (htri : ∀ a l, a < l → Bm a l = 0)
     (hd : ∀ a, Bm a a ≠ 0) : IsUnit Bm.det := by
   rw [isUnit_iff_ne_zero, Matrix.det_of_isLowerTriangular Bm
@@ -481,6 +518,7 @@ theorem norm_coeff_map_taylorMap_le_one (c : κ) (d : Fin e0 ⊕ Fin e'' →₀ 
 variable {ρ' : ℝ} (hρ0 : 0 ≤ ρ') (hρ1 : ρ' < 1) (hze : ∀ b l, ‖ze b l‖ ≤ ρ')
 include hρ0 hρ1 hze
 
+omit hρ0 in
 theorem norm_coeff_groundTaylorHomOfNormLt_le_one (c : κ) (I : Fin m ⊕ Fin M1 →₀ ℕ) :
     ‖coeff I (groundTaylorHomOfNormLt s0 ss pbst al hal m_pos ssIdx ze hpt c)‖ ≤ 1 := by
   have hw : ∀ i : Fin m ⊕ Fin M1, (0 : ℝ) ≤ (fun _ => (1 : ℝ)) i := fun _ => zero_le_one
@@ -490,6 +528,7 @@ theorem norm_coeff_groundTaylorHomOfNormLt_le_one (c : κ) (I : Fin m ⊕ Fin M1
   rw [weight_const_one, mul_one, one_pow] at h
   rw [groundTaylorHomOfNormLt_apply]; exact h
 
+omit hρ0 hρ1 in
 private lemma weighted_norm_coeff_groundTaylorHomOfNormLt_le (R ε : ℝ) (hR : 1 ≤ R) (hε : 0 ≤ ε) (c : κ) (I : Fin m ⊕ Fin M1 →₀ ℕ) :
     ‖coeff I (groundTaylorHomOfNormLt s0 ss pbst al hal m_pos ssIdx ze hpt c)‖ *
         monomialWeight (Sum.elim (fun _ : Fin m => R) (fun _ : Fin M1 => ε)) I ≤
@@ -519,17 +558,18 @@ theorem exists_weighted_norm_groundTaylorHomOfNormLt_sub_C_le (R ε : ℝ) (hR :
   rw [mul_assoc, ← weight_sumElim_const]
   by_cases hI : I = 0
   · subst hI
-    rw [weight_zero, mul_one, map_sub, coeff_C, if_pos rfl, groundTaylorHomOfNormLt_apply,
+    rw [weight_zero, mul_one, map_sub, coeff_C, ite_eq_left rfl, groundTaylorHomOfNormLt_apply,
       coeff_zero_subst _ (hasSubst_taylorSubstFamily ssIdx ze) (constantCoeff_taylorSubstFamily ssIdx ze), MvPowerSeries.constantCoeff_map,
       (taylorMap_apply_and_constantCoeff s0 ss pbst al).2]
     exact (norm_recentredGroundHom_sub_le s0 ss pbst al hal m_pos ze hpt hρ0 hρ1.le (norm_recentringPoint_le e0 m_pos hρ0 hze) c).trans
       (le_max_left _ _)
-  · rw [map_sub, coeff_C, if_neg hI, sub_zero]
-    rcases weighted_norm_coeff_groundTaylorHomOfNormLt_le s0 ss pbst al hal m_pos ssIdx ze hpt hρ0 hρ1 hze R ε hR hε c I with h | h
+  · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
+    rcases weighted_norm_coeff_groundTaylorHomOfNormLt_le s0 ss pbst al hal m_pos ssIdx ze hpt hze R ε hR hε c I with h | h
     · refine h.trans ((pow_le_of_le_one hθ0 hθ1.le ?_).trans (le_max_right _ _))
       exact fun h0 => hI ((Finsupp.degree_eq_zero_iff I).1 h0)
     · exact absurd h (not_lt.2 hθ1.le)
 
+omit hρ0 hρ1 in
 theorem memWeightedTate_groundTaylorHomOfNormLt (R ε : ℝ) (hR : 1 ≤ R) (hε : 0 ≤ ε) (hε1 : ε < 1) (hρR : ρ' * R < 1) (c : κ) :
     MemWeightedTate R ε (groundTaylorHomOfNormLt s0 ss pbst al hal m_pos ssIdx ze hpt c) := by
   set θ := max (ρ' * R) ε with hθ
@@ -539,7 +579,7 @@ theorem memWeightedTate_groundTaylorHomOfNormLt (R ε : ℝ) (hR : 1 ≤ R) (hε
   refine (Finsupp.finite_of_degree_le n).subset fun I hI => ?_
   simp only [Set.mem_ofPred_eq] at hI ⊢
   rw [mul_assoc, ← weight_sumElim_const] at hI
-  rcases weighted_norm_coeff_groundTaylorHomOfNormLt_le s0 ss pbst al hal m_pos ssIdx ze hpt hρ0 hρ1 hze R ε hR hε c I with h | h
+  rcases weighted_norm_coeff_groundTaylorHomOfNormLt_le s0 ss pbst al hal m_pos ssIdx ze hpt hze R ε hR hε c I with h | h
   · by_contra hlt
     rw [not_le] at hlt
     have h1 : θ ^ I.degree ≤ θ ^ n :=
@@ -572,7 +612,7 @@ theorem groundTaylorHom_movingBasis (Bm : Matrix (Fin m) (Fin m) E) (htri : ∀ 
   exact groundTaylorHomOfNormLt_movingBasis s0 ss pbst al hal m_pos ssIdx ze _ b
 
 theorem norm_groundTaylorHom_apply_le_one : ∀ c I, ‖groundTaylorHom s0 ss pbst m_pos ssIdx al hal ze hρ0 hρ1 hze c I‖ ≤ 1 :=
-  fun c I => norm_coeff_groundTaylorHomOfNormLt_le_one s0 ss pbst al hal m_pos ssIdx ze _ hρ0 hρ1 hze c I
+  fun c I => norm_coeff_groundTaylorHomOfNormLt_le_one s0 ss pbst al hal m_pos ssIdx ze _ hρ1 hze c I
 
 theorem exists_weighted_norm_groundTaylorHom_sub_C_le : ∀ R ε : ℝ, 1 ≤ R → 0 ≤ ε → ε < 1 → ρ' * R < 1 → ∃ r : ℝ, r < 1 ∧
     ∀ c (I : Fin m ⊕ Fin M1 →₀ ℕ),
@@ -583,7 +623,7 @@ theorem exists_weighted_norm_groundTaylorHom_sub_C_le : ∀ R ε : ℝ, 1 ≤ R 
 
 theorem memWeightedTate_groundTaylorHom : ∀ R ε : ℝ, 1 ≤ R → 0 ≤ ε → ε < 1 → ρ' * R < 1 →
     ∀ c, MemWeightedTate R ε (groundTaylorHom s0 ss pbst m_pos ssIdx al hal ze hρ0 hρ1 hze c) :=
-  fun R ε hR hε hε1 hρR c => memWeightedTate_groundTaylorHomOfNormLt s0 ss pbst al hal m_pos ssIdx ze _ hρ0 hρ1 hze R ε hR hε hε1 hρR c
+  fun R ε hR hε hε1 hρR c => memWeightedTate_groundTaylorHomOfNormLt s0 ss pbst al hal m_pos ssIdx ze _ hze R ε hR hε hε1 hρR c
 
 end
 

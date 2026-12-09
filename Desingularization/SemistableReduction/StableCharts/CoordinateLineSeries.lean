@@ -12,7 +12,7 @@ noncomputable def axisSeries (A : FormalFlow L) (β : Ω) (f : L) : Ω := ∑' e
 
 theorem nnnorm_coeff_mul_pow_le (A : FormalFlow L) {t M r : ℝ≥0} {β : Ω} {f : L} (hf : CoeffBounded A t M f) (hb : ‖β‖₊ ≤ t * r)
     (e : ℕ) : ‖A.coeff e f * β ^ e‖₊ ≤ M * r ^ e := by
-  rw [nnnorm_mul, nnnorm_pow]
+  rw [nnNorm_mul, nnNorm_pow]
   calc ‖A.coeff e f‖₊ * ‖β‖₊ ^ e ≤ ‖A.coeff e f‖₊ * (t * r) ^ e := by gcongr
     _ = (‖A.coeff e f‖₊ * t ^ e) * r ^ e := by ring
     _ ≤ M * r ^ e := by gcongr; exact hf e
@@ -48,6 +48,7 @@ theorem axisSeries_mul (A : FormalFlow L) {t M₁ M₂ r : ℝ≥0} {β : Ω} {f
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
   rw [← hp, pow_add]; ring
 
+omit [CompleteSpace Ω] in
 theorem axisSeries_algebraMap (A : FormalFlow L) (β : Ω) (c : k) : axisSeries A β (algebraMap k L c) = algebraMap k Ω c := by
   unfold axisSeries
   rw [tsum_eq_single 0]

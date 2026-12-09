@@ -111,7 +111,7 @@ theorem isGaussVariable_of_le_limitField {F : IntermediateField k Ω} (hF : F �
     · exact hxL j
     · exact L.zero_mem
   have hHi : H.coeff i = x i := by
-    rw [hHc, if_pos (Finset.mem_range.2 (Nat.lt_succ_of_le hin))]
+    rw [hHc, ite_eq_left (Finset.mem_range.2 (Nat.lt_succ_of_le hin))]
   have hG1 := ht.2 H hCoeffMem i
   rw [hHi, ht1, one_pow, mul_one] at hG1
   have hxi : w (x i) = μ := by

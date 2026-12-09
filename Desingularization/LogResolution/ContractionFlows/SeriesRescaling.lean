@@ -9,6 +9,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma subst_rescale {u : σ → PowerSeries P} (hu : ConstantCoeffsZero u) (c : P) (G : MvPowerSeries σ P) :
     subst (fun m => PowerSeries.rescale c (u m)) G = PowerSeries.rescale c (subst u G) := by
   have hz : ConstantCoeffsZero (fun m => PowerSeries.rescale c (u m)) := fun m => by
@@ -25,6 +26,7 @@ lemma subst_rescale {u : σ → PowerSeries P} (hu : ConstantCoeffsZero u) (c : 
   rw [hmn, PowerSeries.coeff_rescale]
   ring
 
+omit [IsUltrametricDist P] in
 lemma exists_scale_sup_norm_coeff_mul_pow_eq_one {f : PowerSeries P} (hf0 : PowerSeries.constantCoeff f = 0) (hf : CoeffTendstoZero f)
     (h1 : ∃ n, 1 ≤ ‖PowerSeries.coeff n f‖) :
     ∃ s : ℝ, 0 < s ∧ s ≤ 1 ∧ (∀ n, ‖PowerSeries.coeff n f‖ * s ^ n ≤ 1) ∧

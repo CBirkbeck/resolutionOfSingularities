@@ -54,8 +54,8 @@ theorem hasCoeffsIn_nonUnits_sub_X_inr (hA : CoeffSpanProperties k) (hB : Subalg
     intro a ha
     rw [hEdef]
     split_ifs
-    · rw [map_sub, coeff_C_mul, coeff_one, if_neg ha, sub_zero]
-    · rw [map_sub, coeff_C, if_neg ha, sub_zero, one_mul]
+    · rw [map_sub, coeff_C_mul, coeff_one, ite_eq_right ha, sub_zero]
+    · rw [map_sub, coeff_C, ite_eq_right ha, sub_zero, one_mul]
   have hE0 : constantCoeff E = 0 := by
     rw [hEdef]
     split_ifs with hε
@@ -81,13 +81,13 @@ theorem hasCoeffsIn_nonUnits_sub_X_inr (hA : CoeffSpanProperties k) (hB : Subalg
     mem_seriesWithCoeffsIn.mp ((seriesWithCoeffsIn z _).add_mem (seriesWithCoeffsIn z _).one_mem
       ((seriesWithCoeffsIn z _).mul_mem (mem_seriesWithCoeffsIn.mpr (hasCoeffsIn_C huz)) (mem_seriesWithCoeffsIn.mpr (hasCoeffsIn_X z _))))
   by_cases hεi : ε i = true
-  · rw [if_pos hεi] at hid_i
+  · rw [ite_eq_left hεi] at hid_i
     have hx : x i ≠ 0 := hx0 i hεi
     have h1 : α (x i) = C (x i) * (1 + E) := by
-      rw [hEdef, if_pos hεi, add_sub_cancel, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hx, map_one, one_mul]
+      rw [hEdef, ite_eq_left hεi, add_sub_cancel, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hx, map_one, one_mul]
     have h2 : mapCoeffsSwapRingHom (σ := σ') (φ : K →+* MvPowerSeries σ K) (α (x i)) =
         C (x i) * (1 + C u * X (Sum.inr i)) * (1 + mapCoeffsSwapRingHom (σ := σ') (φ : K →+* MvPowerSeries σ K) E) := by
-      rw [h1, map_mul, map_add, map_one, mapCoeffsSwapRingHom_C, hφc, apply_coord_eq_of_translatesCoords hTr hφ i, if_pos hεi]
+      rw [h1, map_mul, map_add, map_one, mapCoeffsSwapRingHom_C, hφc, apply_coord_eq_of_translatesCoords hTr hφ i, ite_eq_left hεi]
       simp only [map_mul, map_add, map_one, rename_C, rename_X]
       rfl
     have h3 : mapCoeffsRingHom (σ' := σ) (α : K →+* MvPowerSeries σ' K) (C (x i) * (1 + C u * X i)) =
@@ -120,13 +120,13 @@ theorem hasCoeffsIn_nonUnits_sub_X_inr (hA : CoeffSpanProperties k) (hB : Subalg
         _ = _ := by ring
     rw [key3]
     exact hasCoeffsIn_nonUnits_mul hA hB hz hWi.1 (hasCoeffsIn_nonUnits_mul hA hB hz hUX hΔN)
-  · rw [if_neg hεi] at hid_i
+  · rw [ite_eq_right hεi] at hid_i
     have h1 : α (x i) = C (x i) + E := by
-      rw [hEdef, if_neg hεi]
+      rw [hEdef, ite_eq_right hεi]
       ring
     have h2 : mapCoeffsSwapRingHom (σ := σ') (φ : K →+* MvPowerSeries σ K) (α (x i)) =
         C (x i) + C u * X (Sum.inr i) + mapCoeffsSwapRingHom (σ := σ') (φ : K →+* MvPowerSeries σ K) E := by
-      rw [h1, map_add, mapCoeffsSwapRingHom_C, hφc, apply_coord_eq_of_translatesCoords hTr hφ i, if_neg hεi]
+      rw [h1, map_add, mapCoeffsSwapRingHom_C, hφc, apply_coord_eq_of_translatesCoords hTr hφ i, ite_eq_right hεi]
       simp only [map_mul, map_add, rename_C, rename_X]
       rfl
     have h3 : mapCoeffsRingHom (σ' := σ) (α : K →+* MvPowerSeries σ' K) (C (x i) + C u * X i) =

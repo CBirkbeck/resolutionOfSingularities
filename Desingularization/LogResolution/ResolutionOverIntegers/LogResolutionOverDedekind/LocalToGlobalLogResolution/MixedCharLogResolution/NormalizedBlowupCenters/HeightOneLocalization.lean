@@ -18,7 +18,7 @@ theorem isDiscreteValuationRing_localizationAt_of_height_le_one [IsNoetherianRin
     (h0 : P ≠ ⊥) : IsDiscreteValuationRing (localizationAt R P) := by
   obtain ⟨hL, -, -, hN, -, hIC, -⟩ := LocalSubalgebra.isLocalSubalgebra_and_isNoetherianRing_of_isChartPoint (isChartPoint_localizationAt hR P)
   have : IsLocalRing (localizationAt R P) := LocalSubalgebra.isLocalSubalgebra_iff_isLocalRing.1 hL
-  letI : Algebra R (localizationAt R P) := (Subalgebra.inclusion (le_localizationAt R P)).toRingHom.toAlgebra
+  let : Algebra R (localizationAt R P) := (Subalgebra.inclusion (le_localizationAt R P)).toRingHom.toAlgebra
   have : IsLocalization.AtPrime (localizationAt R P) P := LocalSubalgebra.isLocalization_atPrime_localizationAt hP (le_localizationAt R P)
   have hdim := IsLocalization.AtPrime.ringKrullDim_eq_height P (localizationAt R P)
   have : Ring.KrullDimLE 1 (localizationAt R P) := by
@@ -55,7 +55,7 @@ theorem localizationAt_maximalIdeal {R : Subalgebra k K} [IsLocalRing R] : local
     by_contra h; exact hb ((mem_maximalIdeal _).2 h)
   exact ((LocalSubalgebra.isUnitIn_coe_iff b).2 hu).2.2
 
-theorem localizationAt_antitone {R : Subalgebra k K} {P Q : Ideal R} (hQ : Q.IsPrime) (h : Q ≤ P) : localizationAt R P ≤ localizationAt R Q := by
+theorem localizationAt_antitone {R : Subalgebra k K} {P Q : Ideal R} (_ : Q.IsPrime) (h : Q ≤ P) : localizationAt R P ≤ localizationAt R Q := by
   refine Algebra.adjoin_le (Set.union_subset (le_localizationAt R Q) ?_)
   rintro x ⟨b, hb, rfl⟩
   exact (isUnitIn_localizationAt (fun h' => hb (h h'))).2.2

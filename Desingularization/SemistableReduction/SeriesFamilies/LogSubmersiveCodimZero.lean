@@ -12,7 +12,7 @@ theorem codimLEAt_zero_of_isLogSubmersive (hB : SubalgebraSpectrumProperties k) 
     (hsc : ∀ m ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback F.X F.π) z, MapsToUnitMultiple (z : Set K) (composeList l).τ m)
     (hsub : IsLogSubmersive (Desingularization.LogRegularModels.pullback F.X F.π) z (composeList l)) : CodimLEAt c z 0 := by
   classical
-  haveI := (composeList l).fin
+  have := (composeList l).fin
   obtain ⟨L0, a, hdet⟩ := hsub
   obtain ⟨τ, hτ, -⟩ := hSA.word_hom l
   have hmul : ∀ x y, (composeList l).τ (x * y) = (composeList l).τ x * (composeList l).τ y := by
@@ -59,7 +59,7 @@ theorem codimLEAt_zero_of_isLogSubmersive (hB : SubalgebraSpectrumProperties k) 
     intro t
     rcases t with t | t | t
     · obtain ⟨hinv, hGG⟩ := hSA.coefIn_inv (R := z) (hGs0 (Sum.inl t)).1 (by
-        rw [(hGs0 (Sum.inl t)).2]; exact ⟨z.one_mem, one_ne_zero, by simpa using z.one_mem⟩)
+        rw [(hGs0 (Sum.inl t)).2]; exact ⟨z.one_mem, one_ne_zero, by simp⟩)
       have : H0 (Sum.inl t) = (Gs0 (Sum.inl t))⁻¹ * (Gs0 (Sum.inl t) * H0 (Sum.inl t)) := by
         rw [← mul_assoc, mul_comm ((Gs0 (Sum.inl t))⁻¹), hGG, one_mul]
       rw [this, hGH]

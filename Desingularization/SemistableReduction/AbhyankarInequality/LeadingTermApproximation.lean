@@ -61,11 +61,11 @@ lemma exists_eq_or_exists_term_approx_of_hasLeadingTerms {κ L : IntermediateFie
     by_cases hσL : σ ∈ L
     · set g : Ω → Ω := fun x => if w (f x * x) = M then f x - f xs * u x / u xs else f x with hg
       have hgx : ∀ x, g x * x = f x * x - f xs / u xs * e x := by
-        intro x; simp only [hg, he]; split_ifs <;> field_simp <;> ring
+        intro x; simp only [hg, he]; split_ifs <;> field_simp; ring
       have hid : l' + ∑ x ∈ S, f x * x = (l' + f xs * σ / u xs) + ∑ x ∈ S.erase xs, g x * x := by
         have h1 := (Finset.add_sum_erase S (fun x => f x * x) hxsS).symm
         have h2 : σ = e xs + ∑ x ∈ S.erase xs, e x := (Finset.add_sum_erase S e hxsS).symm
-        have h3 : e xs = u xs * xs := by simp only [he]; exact if_pos hM.symm
+        have h3 : e xs = u xs * xs := by simp only [he]; exact ite_eq_left hM.symm
         rw [h1, h2, h3]
         simp only [hgx, Finset.sum_sub_distrib, ← Finset.mul_sum]
         field_simp; ring

@@ -32,7 +32,7 @@ lemma matrixLinearSubstitution_coeff_zero (h0 : γ.map (fun f => f.coeff 0) = 1)
   have key : ((Polynomial.constantCoeff).comp (matrixLinearSubstitution γ).toRingHom : MvPolynomial (Fin m) κ →+* _) =
       RingHom.id _ := by
     apply MvPolynomial.ringHom_ext
-    · intro c; simp [matrixLinearSubstitution_C]
+    · intro c; simp
     · intro a
       simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, RingHom.id_apply,
         Polynomial.constantCoeff_apply]
@@ -134,9 +134,9 @@ lemma taylorShift_coeff_coeff (f : Polynomial B) (k l : ℕ) :
     rw [Polynomial.coeff_mul_C, Polynomial.coeff_X_pow]
     by_cases h : n = l + k
     · subst h; simp [mul_comm]
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       by_cases hk : k ≤ n
-      · rw [if_neg (by omega)]; simp
+      · rw [ite_eq_right (by omega)]; simp
       · rw [Nat.choose_eq_zero_of_lt (by omega)]; simp
 end
 section
@@ -159,11 +159,11 @@ theorem coeff_matrixLinearSubstitution_coeff {γ : Matrix (Fin m) (Fin m) (Polyn
       taylorShift.comp (matrixLinearSubstitution γ).toRingHom := by
     apply MvPolynomial.ringHom_ext
     · intro c
-      simp [matrixLinearSubstitution_C, taylorShift]
+      simp [taylorShift]
     · intro a
-      apply Polynomial.ext
+      refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
       intro k
-      apply Polynomial.ext
+      refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
       intro l
       simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
         Polynomial.coe_mapRingHom, Polynomial.coeff_map]
@@ -220,7 +220,7 @@ lemma weightLt_monomial {N a : ℕ} (α : Fin M →₀ ℕ) (hd : α.degree ≤ 
   classical
   refine ⟨(totalDegree_monomial_le α 1).trans ?_, fun β hβ => ?_⟩
   · rw [Finsupp.degree_apply] at hd; exact hd
-  · rw [support_monomial, if_neg one_ne_zero, Finset.mem_singleton] at hβ
+  · rw [support_monomial, ite_eq_right one_ne_zero, Finset.mem_singleton] at hβ
     rw [hβ]; exact hw
 
 variable {I : Ideal (MvPolynomial (Fin M) κ)} {Cb : Subalgebra κ (MvPolynomial (Fin M) κ)}

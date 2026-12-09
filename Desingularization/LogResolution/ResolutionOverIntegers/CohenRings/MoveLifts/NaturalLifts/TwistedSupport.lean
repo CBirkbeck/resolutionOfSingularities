@@ -21,18 +21,20 @@ variable [IsDomain (UntiltRing Vp Q.ξ)]
 theorem exists_decompose_notMem (q : Ideal A) {b : A} (hb : b ∉ q) :
     letI := gradedRing G A hA
     ∃ w, ((DirectSum.decompose (gradingPiece G A) b w : A)) ∉ q := by
-  letI := gradedRing G A hA
+  let := gradedRing G A hA
   classical
   by_contra h
-  push_neg at h
+  push Not at h
   apply hb
   rw [← DirectSum.sum_support_decompose (gradingPiece G A) b]
   exact Ideal.sum_mem _ fun w _ => h w
 
+omit [IsDomain (UntiltRing Vp Q.ξ)] in
 theorem twistedEval_ne_zero_iff {w : Fin l → ℤ} {a : A} (ha : (a : K') ∈ G.pc w) :
     twistedSpecializationOn G A hA Q hAQ γ a ≠ 0 ↔ Q.η ⟨a, hAQ a.2⟩ ≠ 0 := by
   rw [twistedEval_apply_of_mem_piece G A hA Q hAQ γ ha, ne_eq, ne_eq, Units.mul_right_eq_zero]
 
+omit [IsDomain (UntiltRing Vp Q.ξ)] in
 theorem mem_iff_eval_eq_zero {q : Ideal A} (hq : q.IsPrime) (hQq : Q.R = localizationAt A q) (a : A) :
     a ∈ q ↔ Q.η ⟨a, hAQ a.2⟩ = 0 := by
   have h : IsUnitIn Q.R (a : K') ↔ IsUnitIn (localizationAt A q) (a : K') := by rw [hQq]
@@ -42,7 +44,7 @@ theorem mem_iff_eval_eq_zero {q : Ideal A} (hq : q.IsPrime) (hQq : Q.R = localiz
 theorem mem_twistedSupport_of_mem_support (hQA : Q.R ∈ spec A) {u : Fin l → ℤ} {f : K'} (hfu : f ∈ G.pc u) (hf : f ∈ Q.R) :
     ∃ h₀ : f ∈ twistedSupport G A hA Q hAQ γ,
       twistedSpecialization G A hA Q hAQ γ ⟨f, h₀⟩ = (characterValue (teichmullerUnits Q γ) u : UntiltField Vp Q.ξ) * Q.η ⟨f, hf⟩ := by
-  letI := gradedRing G A hA
+  let := gradedRing G A hA
   obtain ⟨q, hq, hQq⟩ := hQA
   have hf' := hf
   rw [hQq] at hf'
@@ -83,7 +85,7 @@ theorem mem_twistedSupport_of_mem_support (hQA : Q.R ∈ spec A) {u : Fin l → 
 
 theorem mem_support_of_mem_twistedSupport (hQA : Q.R ∈ spec A) {u : Fin l → ℤ} {f : K'} (hfu : f ∈ G.pc u) (h₀ : f ∈ twistedSupport G A hA Q hAQ γ) :
     f ∈ Q.R := by
-  letI := gradedRing G A hA
+  let := gradedRing G A hA
   obtain ⟨q, hq, hQq⟩ := hQA
   obtain ⟨a, b, hb, hfab⟩ := (AdjoinInverseChart.mem_localizationAt_iff inferInstance).1 h₀
   have hb0 : (b : K') ≠ 0 := AdjoinInverseChart.coe_ne_zero_of_not_mem hb

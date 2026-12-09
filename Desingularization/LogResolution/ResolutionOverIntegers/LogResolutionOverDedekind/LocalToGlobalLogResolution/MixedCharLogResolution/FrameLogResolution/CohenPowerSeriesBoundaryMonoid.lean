@@ -10,6 +10,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_nonUnitsIn_of_one_not_mem {O : Subalgebra k K} {S : Set K} (hS : spanIn O S ⊆ O) (h1 : (1 : K) ∉ spanIn O S) :
     spanIn O S ⊆ nonUnitsIn O := by
   intro x hx
@@ -19,12 +20,14 @@ theorem spanIn_subset_nonUnitsIn_of_one_not_mem {O : Subalgebra k K} {S : Set K}
   rw [e]
   exact Submodule.smul_mem (Submodule.span O S) _ hx
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_nonUnitsIn_of_isLocalSubalgebra {O : Subalgebra k K} (hO : IsLocalSubalgebra O) {S : Set K} (hS : S ⊆ nonUnitsIn O) :
     spanIn O S ⊆ nonUnitsIn O := by
   intro x hx
   rw [← Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.spanIn_nonUnitsIn_eq hO]
   exact Submodule.span_mono hS hx
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_subset_nonUnitsIn {O : Subalgebra k K} {m : K} (hm : m ∈ nonUnitsIn O) : radicalIn O {m} ⊆ nonUnitsIn O := by
   rintro x ⟨hxO, n, hn⟩
   refine ⟨hxO, fun hu => hm.2 ?_⟩
@@ -38,6 +41,7 @@ theorem radicalIn_subset_nonUnitsIn {O : Subalgebra k K} {m : K} (hm : m ∈ non
     rw [inv_pow, ← ha]; field_simp
   rw [e]; exact O.mul_mem a.2 (O.pow_mem hu.2.2 n)
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_nonUnitsIn {O : Subalgebra k K} {a b : K} (ha : a ∈ nonUnitsIn O) (hb : b ∈ O) : a * b ∈ nonUnitsIn O := by
   refine ⟨O.mul_mem ha.1 hb, fun hu => ha.2 ⟨ha.1, fun h => hu.2.1 (by rw [h, zero_mul]), ?_⟩⟩
   have hb0 : b ≠ 0 := fun h => hu.2.1 (by rw [h, mul_zero])

@@ -32,7 +32,7 @@ theorem isPrincipalAt_idealMul {I J : IdealSheaf k K} {R : Subalgebra k K} (hI :
   refine ⟨g * h, ?_⟩
   have e : {f | ∃ a ∈ I R, ∃ b ∈ J R, f = a * b} = I R * J R := by
     ext f
-    simp only [Set.mem_setOf_eq, Set.mem_mul]
+    simp only [Set.mem_ofPred_eq, Set.mem_mul]
     constructor
     · rintro ⟨a, ha, b, hb, rfl⟩
       exact ⟨a, ha, b, hb, rfl⟩
@@ -106,12 +106,12 @@ theorem mul_pow_eq_min_pow_mul_max {J A B C : ℝ} (d r n₃ ν : ℕ) (hJ : 0 <
       (J ^ d * max (A ^ r * Real.exp (-1) ^ (r * ν)) (C ^ r * (B ^ r * Real.exp (-1) ^ n₃))) := by
   have hr' : (r : ℝ) ≠ 0 := by positivity
   have hE : Real.exp (-1) ^ (r * ν) = Real.exp (-(ν : ℝ)) ^ r := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring
   have hF : Real.exp (-1) ^ n₃ = Real.exp (-((n₃ : ℝ) / r)) ^ r := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
     congr 1
     field_simp
   rw [hE, hF]

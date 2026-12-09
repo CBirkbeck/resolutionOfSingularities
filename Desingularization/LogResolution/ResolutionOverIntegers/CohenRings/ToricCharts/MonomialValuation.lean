@@ -45,7 +45,8 @@ theorem exists_isMonomialValuationOn (hM : ToricChartMonomialProperties Λ) (hB 
 
 variable {R : Subalgebra Λ K} {lam : (Fin r → ℤ) →+ ℤ} {v : K → WithTop ℤ}
 
-theorem IsMonomialValuationOn.le_of_mem_spanIn (hv : IsMonomialValuationOn R e Q lam v) {S : Set K} (hS : S ⊆ R) {N : WithTop ℤ} (hN0 : 0 ≤ N)
+omit [IsLocalRing Λ] [FaithfulSMul Λ K] in
+theorem IsMonomialValuationOn.le_of_mem_spanIn (hv : IsMonomialValuationOn R e Q lam v) {S : Set K} (hS : S ⊆ R) {N : WithTop ℤ} (_ : 0 ≤ N)
     (hSN : ∀ y ∈ S, N ≤ v y) {x : K} (hx : x ∈ spanIn R S) : N ≤ v x ∧ x ∈ R := by
   unfold spanIn at hx
   induction hx using Submodule.span_induction with
@@ -70,13 +71,14 @@ variable {Λ K : Type u} [CommRing Λ] [IsLocalRing Λ] [Field K] [Algebra Λ K]
 
 include hM hB hpu T
 
+omit hM hB hpu [IsLocalRing Λ] [FaithfulSMul Λ K] [Fact p.Prime] in
 theorem unitMonomial_mem_of_mem_spec {R : Subalgebra Λ K} (hR : R ∈ spec A) {q : Fin r → ℤ} (hq : q ∈ Q) : unitMonomial e q ∈ R := by
   obtain ⟨P, -, rfl⟩ := hR
   exact le_localizationAt A P ((T).emem _ hq)
 
 theorem mem_or_mem_of_mul_mem_nonunitMonomialIdeal {R : Subalgebra Λ K} (hR : R ∈ spec A) {x y : K} (hx : x ∈ R) (hy : y ∈ R)
     (hxy : x * y ∈ nonunitMonomialIdeal R e Q) : x ∈ nonunitMonomialIdeal R e Q ∨ y ∈ nonunitMonomialIdeal R e Q := by
-  have hQR : ∀ q ∈ Q, unitMonomial e q ∈ R := fun q hq => unitMonomial_mem_of_mem_spec hM hB hpu T hR hq
+  have hQR : ∀ q ∈ Q, unitMonomial e q ∈ R := fun q hq => unitMonomial_mem_of_mem_spec T hR hq
   have hF := isFace_setOf_isUnitIn_unitMonomial R e Q hQR
   obtain ⟨lam, h0, hz, hpos⟩ := exists_supporting_addMonoidHom_of_isFace T.toric hF
   obtain ⟨v, hv⟩ := exists_isMonomialValuationOn hM hB hpu T hR lam h0 (fun q hq hu => hz q ⟨hq, hu⟩)
@@ -131,7 +133,7 @@ theorem mul_sum_not_mem_monomialSpanOfSet {R : Subalgebra Λ K} (hR : R ∈ spec
     (htn : t ∉ monomialSpanOfSet R e {q | q ∈ Q ∧ q ∉ F₁}) :
     t * (∑ q ∈ s', unitMonomial e q * h q) ∉ monomialSpanOfSet R e {q | q ∈ Q ∧ q ∉ F₁} := by
   intro hmem
-  have hQR : ∀ q ∈ Q, unitMonomial e q ∈ R := fun q hq => unitMonomial_mem_of_mem_spec hM hB hpu T hR hq
+  have hQR : ∀ q ∈ Q, unitMonomial e q ∈ R := fun q hq => unitMonomial_mem_of_mem_spec T hR hq
   obtain ⟨ha, -⟩ := hM p κd redd eed md sbd td phd hB K A Q e α hpu T R hR
   have ht0 : t ≠ 0 := by rintro rfl; exact htn zero_mem_spanIn
   obtain ⟨st, g, hEt, rfl⟩ := ha t ht ht0
@@ -152,7 +154,7 @@ theorem mul_sum_not_mem_monomialSpanOfSet {R : Subalgebra Λ K} (hR : R ∈ spec
     have := l0n qt (hEt.1 hqt); have := l0n qZ (hE.1 hqZ); omega
   let lam : (Fin r → ℤ) →+ ℤ := N • l1 + l0
   have hlam : ∀ q, lam q = N * l1 q + l0 q := fun q => by
-    simp [lam, AddMonoidHom.add_apply, smul_eq_mul]
+    simp [lam, AddMonoidHom.add_apply]
   obtain ⟨v, hv⟩ := exists_isMonomialValuationOn hM hB hpu T hR lam
     (fun q hq => by rw [hlam]; have := l1n q hq; have := l0n q hq; nlinarith)
     (fun q hq hu => by rw [hlam, l1z q (hFR q hq hu), l0z q ⟨hq, hu⟩]; simp)

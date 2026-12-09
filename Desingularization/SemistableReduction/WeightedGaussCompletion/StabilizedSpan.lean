@@ -36,7 +36,7 @@ theorem linearSubst_comp {R : Type u} [CommRing R] {m : ℕ} (g h : Matrix (Fin 
     Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
-  simp only [algebraMap_eq, map_mul]; ring
+  simp only [algebraMap_eq]; ring
 
 theorem linearSubst_one {R : Type u} [CommRing R] {m : ℕ} : linearSubst (1 : Matrix (Fin m) (Fin m) R) = AlgHom.id R _ := by
   apply MvPolynomial.algHom_ext
@@ -79,6 +79,7 @@ variable {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [IsAlgClosed κ] [Cha
   {L : Type u} [Field L] [Algebra κ L] (k₁ : IntermediateField κ L)
   [IsDomain (M ⊗[κ] k₁)] [IsDomain (M ⊗[κ] L)]
 
+omit [IsAlgClosed κ] [IsAlgClosed M] in
 theorem eq_zero_of_norm_rightEmbedding_lt_one {A : Type u} [Field A] [Algebra κ A] [IsDomain (M ⊗[κ] A)] {c : A}
     (h : ‖Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.rightToGaussField hR c‖ < 1) : c = 0 := by
   by_contra hc; rw [Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_rightToGaussField_of_ne_zero hR hc] at h; exact lt_irrefl _ h
@@ -141,7 +142,7 @@ theorem norm_le_one_of_root_of_stabilized_span (hUnitriangularNormLeOneOfWound :
   set zv : Fin m → Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.GaussField L hR := fun a => Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.rightToGaussField hR (xb a) with hzvdef
   have hy : ∀ a, ‖yv a‖ ≤ 1 := fun a =>
     IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one (fun l _ => by
-      rw [norm_mul, norm_fractionFieldMap]; exact mul_le_one₀ (hint a l) (norm_nonneg _) (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_rightToGaussField_le hR _))
+      rw [norm_mul, norm_fractionFieldMap]; exact (mul_le_of_le_one_left (norm_nonneg _) (hint a l)).trans (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_rightToGaussField_le hR _))
   have hz : ∀ a, ‖zv a‖ ≤ 1 := fun a => Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_rightToGaussField_le hR _
   have hyz : ∀ a, ‖yv a - zv a‖ < 1 := by
     intro a

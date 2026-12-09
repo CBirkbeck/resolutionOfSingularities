@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem restrictionWordsReduce : RestrictionWordsReduce k := by
   intro A K' _ _ F' c' ξ ρ φ hR z' hz' z hB l hl
   obtain ⟨l₀, rfl, hl₀⟩ := hl

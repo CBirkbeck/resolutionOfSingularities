@@ -14,22 +14,22 @@ theorem connectedOfGaussSeparable (hO : OpenRestrictionOfFiniteSeparable.{u}) (h
   classical
   have := hC.ac
   obtain ⟨S', _, _, _, _, g, hg⟩ := existsIsometricCompleteAlgClosed S
-  letI : Algebra C S' := (g.comp (algebraMap C S)).toAlgebra
+  let : Algebra C S' := (g.comp (algebraMap C S)).toAlgebra
   have hns : ∀ (c : C) (x : S'), ‖c • x‖ ≤ ‖c‖ * ‖x‖ := by
     intro c x
     rw [Algebra.smul_def, norm_mul]
     exact le_of_eq (by rw [show algebraMap C S' c = g (algebraMap C S c) from rfl, hg,
       norm_algebraMap'])
-  letI : NormedAlgebra C S' := { norm_smul_le := hns }
+  let : NormedAlgebra C S' := { norm_smul_le := hns }
   let φ : S →ₐ[C] S' := { g with commutes' := fun c => rfl }
   have hφ : ∀ x, ‖φ x‖ = ‖x‖ := hg
   set T' := φ T with hT'
   set B₀ : IntermediateField C S' := adjoin C {T'} with hB₀
   set B : IntermediateField C S' := topologicalClosure C B₀ with hB
-  letI := normedAlgebraIntermediateField B
+  let := normedAlgebraIntermediateField B
   set K : IntermediateField B S' := adjoin B (φ '' (s : Set S)) with hK
-  letI := normedAlgebraIntermediateFieldTower B K
-  haveI : CompleteSpace B := (isClosed_closure (s := (B₀ : Set S'))).completeSpace_coe
+  let := normedAlgebraIntermediateFieldTower B K
+  have : CompleteSpace B := (isClosed_closure (s := (B₀ : Set S'))).completeSpace_coe
   have hmap : ∀ z ∈ adjoin C {T}, φ z ∈ B₀ := by
     intro z hz
     have : φ z ∈ (adjoin C {T}).map φ := ⟨z, hz, rfl⟩
@@ -42,9 +42,9 @@ theorem connectedOfGaussSeparable (hO : OpenRestrictionOfFiniteSeparable.{u}) (h
       rw [eval_map, eval₂_hom, hPy, map_zero]
     · rw [coeff_map]
       exact le_topologicalClosure B₀ (hmap _ (hPc i))
-  haveI : FiniteDimensional B K :=
+  have : FiniteDimensional B K :=
     finiteDimensional_adjoin fun x hx => (hsep x hx).isIntegral
-  haveI : Algebra.IsSeparable B K :=
+  have : Algebra.IsSeparable B K :=
     (IntermediateField.isSeparable_adjoin_iff_isSeparable (F := B) (E := S')).2 hsep
   let ι : B₀ →ₐ[C] B := IntermediateField.inclusion (le_topologicalClosure B₀)
   have hd : DenseRange ι := by
@@ -73,7 +73,7 @@ theorem connectedOfGaussSeparable (hO : OpenRestrictionOfFiniteSeparable.{u}) (h
   have ha : Transcendental C a := by
     intro halg
     have h1' : IsAlgebraic C T' := halg.algHom B₀.val
-    haveI : Algebra.IsAlgebraic C (adjoin C {T'}) := isAlgebraic_adjoin_simple h1'.isIntegral
+    have : Algebra.IsAlgebraic C (adjoin C {T'}) := isAlgebraic_adjoin_simple h1'.isIntegral
     have hbot := eq_bot_of_isAlgClosed_of_isAlgebraic (adjoin C {T'})
     have hmem : T' ∈ (⊥ : IntermediateField C S') := hbot ▸ mem_adjoin_simple_self C T'
     obtain ⟨c, hc⟩ := mem_bot.mp hmem

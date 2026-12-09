@@ -25,7 +25,7 @@ lemma ne_zero_of_isOrthoPBasis {p : ℕ} [hp : Fact p.Prime] {v : Valuation K �
   have hs : ∑ I, evalMonomial τ I * (if I = I0 then (1 : K) else 0) ^ p = 0 := by
     have hpz : p ≠ 0 := hp.out.ne_zero
     simp only [ite_pow, one_pow, zero_pow hpz, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
     exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [I0, h0])
   have := congrFun (h.1 _ hs) I0
   simp at this
@@ -90,6 +90,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P] {p : ℕ} [hp : Fact p.Prime]
   [CharP K p] [CharP P p]
 
+omit [Field K] in
 lemma norm_le_of_distLE {η Q : K → P} {d : ℝ} (hd : d < 1) (h : Desingularization.NonarchimedeanAnalysis.DistLE η Q d) (x : K) :
     ‖Q x‖ ≤ ‖η x‖ := by
   have h1 := IsUltrametricDist.norm_add_le_max (Q x - η x) (η x)

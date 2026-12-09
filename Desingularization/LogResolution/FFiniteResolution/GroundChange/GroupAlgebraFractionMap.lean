@@ -99,9 +99,9 @@ private lemma Desingularization.LogResolution.subfield_map_closure {A B : Type*}
 private lemma Desingularization.LogResolution.finiteDimensional_and_isSeparable_of_separable_generator {E L : Type*} [Field E] [Field L] [Algebra E L] (θ : L) (hs : IsSeparable E θ)
     (htop : ∀ S : Subfield L, Set.range (algebraMap E L) ⊆ S → θ ∈ S → S = ⊤) :
     FiniteDimensional E L ∧ Algebra.IsSeparable E L := by
-  haveI : FiniteDimensional E (IntermediateField.adjoin E {θ}) :=
+  have : FiniteDimensional E (IntermediateField.adjoin E {θ}) :=
     IntermediateField.adjoin.finiteDimensional hs.isIntegral
-  haveI : Algebra.IsSeparable E (IntermediateField.adjoin E {θ}) :=
+  have : Algebra.IsSeparable E (IntermediateField.adjoin E {θ}) :=
     (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable E L).2 hs
   have h1 : (IntermediateField.adjoin E {θ}).toSubfield = ⊤ :=
     htop _ (fun _ ⟨c, hc⟩ => hc ▸ IntermediateField.algebraMap_mem _ c)
@@ -128,20 +128,24 @@ noncomputable def groupAlgebraHomSource : AddMonoidAlgebra K ℝ →+* A :=
 noncomputable def groupAlgebraHomTarget : AddMonoidAlgebra K ℝ →+* B :=
   AddMonoidAlgebra.liftNCRingHom σ ((Units.coeHom B).comp πB) (fun _ _ => Commute.all _ _)
 
+omit [IsUltrametricDist A] in
 lemma groupAlgebraHomSource_apply (x : AddMonoidAlgebra K ℝ) :
     groupAlgebraHomSource K πA x = ∑ γ ∈ x.coeff.support, ((x.coeff γ : K) : A) * ((πA (Multiplicative.ofAdd γ) : Aˣ) : A) := by
   rfl
 
+omit [IsUltrametricDist A] in
 lemma groupAlgebraHomTarget_apply (x : AddMonoidAlgebra K ℝ) :
     groupAlgebraHomTarget K πB σ x = ∑ γ ∈ x.coeff.support, σ (x.coeff γ) * ((πB (Multiplicative.ofAdd γ) : Bˣ) : B) := by
   rfl
 
+omit [IsUltrametricDist A] in
 lemma groupAlgebraHomSource_single (γ : ℝ) (c : K) :
     groupAlgebraHomSource K πA (AddMonoidAlgebra.single γ c) = (c : A) * ((πA (Multiplicative.ofAdd γ) : Aˣ) : A) := by
   show AddMonoidAlgebra.liftNC _ _ _ = _
   rw [AddMonoidAlgebra.liftNC_single]
   rfl
 
+omit [IsUltrametricDist A] in
 lemma groupAlgebraHomTarget_single (γ : ℝ) (c : K) :
     groupAlgebraHomTarget K πB σ (AddMonoidAlgebra.single γ c) = σ c * ((πB (Multiplicative.ofAdd γ) : Bˣ) : B) := by
   show AddMonoidAlgebra.liftNC _ _ _ = _
@@ -155,6 +159,7 @@ lemma sum_eq_sum_equivFin {M : Type*} [AddCommMonoid M] (s : Finset ℝ) (h : �
 
 variable {K πA πB σ}
 
+omit [IsUltrametricDist A] in
 lemma norm_groupAlgebraHomSource_eq (hσ : ∀ x, ‖σ x‖ = ‖(x : A)‖) (hGA : IsGaussSection K πA) (hGB : IsGaussSection σ.fieldRange πB)
     (x : AddMonoidAlgebra K ℝ) : ‖groupAlgebraHomSource K πA x‖ = ‖groupAlgebraHomTarget K πB σ x‖ := by
   set s := x.coeff.support
@@ -167,10 +172,12 @@ lemma norm_groupAlgebraHomSource_eq (hσ : ∀ x, ‖σ x‖ = ‖(x : A)‖) (h
     _ = ⨆ i, ‖σ (x.coeff (γ i))‖ * Real.exp (γ i) := by simp_rw [hσ]
     _ = _ := h2.symm
 
+omit [IsUltrametricDist A] in
 lemma groupAlgebraHomSource_eq_iff (hσ : ∀ x, ‖σ x‖ = ‖(x : A)‖) (hGA : IsGaussSection K πA) (hGB : IsGaussSection σ.fieldRange πB)
     (x y : AddMonoidAlgebra K ℝ) : groupAlgebraHomSource K πA x = groupAlgebraHomSource K πA y ↔ groupAlgebraHomTarget K πB σ x = groupAlgebraHomTarget K πB σ y := by
   rw [← sub_eq_zero, ← map_sub, ← norm_eq_zero, norm_groupAlgebraHomSource_eq hσ hGA hGB, norm_eq_zero, map_sub, sub_eq_zero]
 
+omit [IsUltrametricDist A] in
 lemma exists_eq_div_of_mem_sup_closure (x : A) (hx : x ∈ K ⊔ Subfield.closure (Set.range fun a => ((πA a : Aˣ) : A))) :
     ∃ f g : AddMonoidAlgebra K ℝ, groupAlgebraHomSource K πA g ≠ 0 ∧ x = groupAlgebraHomSource K πA f / groupAlgebraHomSource K πA g := by
   have hle : K ⊔ Subfield.closure (Set.range fun a => ((πA a : Aˣ) : A)) ≤
@@ -195,6 +202,7 @@ variable (hσ : ∀ x, ‖σ x‖ = ‖(x : A)‖) (hGA : IsGaussSection K πA) 
   (L : Subfield A) (hL : ∀ x ∈ L, ∃ f g : AddMonoidAlgebra K ℝ, groupAlgebraHomSource K πA g ≠ 0 ∧ x = groupAlgebraHomSource K πA f / groupAlgebraHomSource K πA g)
 include hσ hGA hGB
 
+omit [IsUltrametricDist A] in
 lemma groupAlgebraHomTarget_ne_zero (g : AddMonoidAlgebra K ℝ) (hg : groupAlgebraHomSource K πA g ≠ 0) : groupAlgebraHomTarget K πB σ g ≠ 0 := by
   rw [← norm_ne_zero_iff, ← norm_groupAlgebraHomSource_eq hσ hGA hGB]; exact norm_ne_zero_iff.2 hg
 
@@ -202,6 +210,7 @@ omit hσ hGA hGB in
 noncomputable def fractionMap (x : L) : B :=
   groupAlgebraHomTarget K πB σ (Classical.choose (hL x x.2)) / groupAlgebraHomTarget K πB σ (Classical.choose (Classical.choose_spec (hL x x.2)))
 
+omit [IsUltrametricDist A] in
 lemma fractionMap_eq_div (x : L) (f g : AddMonoidAlgebra K ℝ) (hg : groupAlgebraHomSource K πA g ≠ 0) (hx : (x : A) = groupAlgebraHomSource K πA f / groupAlgebraHomSource K πA g) :
     fractionMap (πB := πB) (σ := σ) L hL x = groupAlgebraHomTarget K πB σ f / groupAlgebraHomTarget K πB σ g := by
   obtain ⟨hg0, hx0⟩ := Classical.choose_spec (Classical.choose_spec (hL x x.2))
@@ -239,6 +248,7 @@ noncomputable def fractionRingHom : L →+* B where
     rw [map_add, map_mul, map_mul, map_mul, div_add_div _ _ hB hB']
     ring
 
+omit [IsUltrametricDist A] in
 lemma norm_fractionRingHom (x : L) : ‖fractionRingHom hσ hGA hGB L hL x‖ = ‖(x : A)‖ := by
   obtain ⟨f, g, hg, hx⟩ := hL x x.2
   show ‖fractionMap (πB := πB) (σ := σ) L hL x‖ = _
@@ -305,10 +315,12 @@ private noncomputable def coeffwiseBasisCoord (i : ι) : MvPolynomial (Fin m) (P
     rw [MvPolynomial.coeff_add_apply, coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp), coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp),
       coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp), MvPolynomial.coeff_add_apply, map_add, Finsupp.add_apply]
 
+omit [DecidableEq ι] in
 private lemma coeff_basisComponent (i : ι) (H : MvPolynomial (Fin m) (Polynomial (SeparableClosure κ))) (μ : Fin m →₀ ℕ) :
     coeff μ (coeffwiseBasisCoord e i H) = e.repr (coeff μ H) i := by
   exact coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp) H μ
 
+omit [DecidableEq ι] in
 private lemma basisComponent_smul_map (i : ι) (r : (Polynomial (SeparableClosure κ))) (w : MvPolynomial (Fin m) κ) :
     coeffwiseBasisCoord e i (r • map (Polynomial.C.comp (algebraMap κ (SeparableClosure κ))) w) = e.repr r i • w := by
   ext μ
@@ -316,6 +328,7 @@ private lemma basisComponent_smul_map (i : ι) (r : (Polynomial (SeparableClosur
     ← Algebra.smul_def, map_smul, Finsupp.smul_apply, smul_eq_mul]
   exact mul_comm _ _
 
+omit [DecidableEq ι] in
 private lemma totalDegree_basisComponent_le (i : ι) (H : MvPolynomial (Fin m) (Polynomial (SeparableClosure κ))) : (coeffwiseBasisCoord e i H).totalDegree ≤ H.totalDegree := by
   have hsub : (coeffwiseBasisCoord e i H).support ⊆ H.support := by
     intro μ hμ
@@ -433,7 +446,7 @@ theorem mem_frameReduction_of_mem_span (M : Matrix (Fin m) (Fin m) E) (I : Set (
     obtain ⟨a, ha, hr⟩ := hR J
     refine ⟨c' * a, ?_, ?_⟩
     · rw [MvPolynomial.coe_smul, map_smul, ← ha, smul_eq_mul]; rfl
-    · rw [map_mul, hr, MvPolynomial.coeff_smul, smul_eq_mul]
+    · rw [map_mul, hr, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
 
 end
 
@@ -459,8 +472,8 @@ theorem gaussExtensionIsometricEmbedding : GaussExtensionIsometricEmbedding.{u} 
   let i : L →+* L.topologicalClosure := Subfield.inclusion (Subfield.le_topologicalClosure L)
   have ue : IsUniformInducing i := by
     have h : IsUniformInducing ((Subtype.val : L.topologicalClosure → A) ∘ i) :=
-      isUniformEmbedding_subtype_val.isUniformInducing
-    exact (isUniformEmbedding_subtype_val.isUniformInducing).of_comp_iff.1 h
+      isUniformEmbedding_subtypeVal.isUniformInducing
+    exact (isUniformEmbedding_subtypeVal.isUniformInducing).of_comp_iff.1 h
   have dr : DenseRange i := by
     intro y
     rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image]
@@ -474,7 +487,7 @@ theorem gaussExtensionIsometricEmbedding : GaussExtensionIsometricEmbedding.{u} 
     (ue.isDenseInducing dr).extend_eq hf.continuous z
   refine ⟨IsDenseInducing.extendRingHom ue dr hf, fun y => ⟨?_, fun x hx => ?_, fun a ha => ?_⟩⟩
   · refine DenseRange.induction_on dr y (isClosed_eq (continuous_norm.comp hcont)
-      (continuous_norm.comp continuous_subtype_val)) fun z => ?_
+      (continuous_norm.comp continuous_subtypeVal)) fun z => ?_
     rw [hext]; exact hψn z
   · have hxL : (x : A) ∈ L := (le_sup_left : K ≤ L) x.2
     have hy : y = i ⟨x, hxL⟩ := Subtype.ext hx
@@ -498,7 +511,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
-def ExistsGaussGeneratorsOfSeparableExtension : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η n t j hj} s e' Y => e' = 0 → j = s → j < n →
+def ExistsGaussGeneratorsOfSeparableExtension : Prop := ForallDescentLevel k p .top fun {_ P _ _ _ _ _ _ G η n t j hj} s e' Y => e' = 0 → j = s → j < n →
   ∀ (B K₂ : Subfield Y.T.K') (θ : Y.T.K'),
     (B : Set Y.T.K') = closure ((Subfield.closure ({y : Y.T.K' | ∃ x ∈ G.kap, (y : P) = η x} ∪
       {y : Y.T.K' | ∃ i : Fin j, G.e ≤ (i : ℕ) ∧ (i : ℕ) < s ∧ (y : P) = η (t (Fin.castLE hj i))}) : Set Y.T.K')) →
@@ -516,14 +529,15 @@ def ExistsGaussGeneratorsOfSeparableExtension : Prop := ForallDescentLevel k p .
       ∀ y ∈ K₂, ∀ ε > 0, ∃ z ∈ Subfield.closure ((F' : Set Y.T.K') ∪ Set.range x''), ‖y - z‖ < ε
 
 set_option maxHeartbeats 1000000 in
+omit [Fact (Nat.Prime p)] in
 theorem existsGaussGeneratorsOfSeparableExtension_of_residueValueBasis [CharP k p] (hResidueValueBasis : ExistsResidueValueBasisOfOrthogonalMonomials.{u} p) (hXL : ExistsGaussLayoutIndependentValues k p) : ExistsGaussGeneratorsOfSeparableExtension k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hjn B K₂ θ hB hcl hsep hK₂ hkap h5
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI hK'c : CompleteSpace Y.T.K' := Desingularization.LogResolution.completeSpace_of_sphericallyComplete Y.T.sph
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have hK'c : CompleteSpace Y.T.K' := Desingularization.LogResolution.completeSpace_of_sphericallyComplete Y.T.sph
   obtain ⟨tK2, htK2⟩ := h5
-  haveI hKtc : CompleteSpace K₂ := hcl.completeSpace_coe
+  have hKtc : CompleteSpace K₂ := hcl.completeSpace_coe
   set f₂ : K₂ →+* P := Y.T.K'.subtype.comp K₂.subtype with hf₂
-  haveI : CharP K₂ p := (RingHom.charP_iff_charP f₂ p).2 inferInstance
+  have : CharP K₂ p := (RingHom.charP_iff_charP f₂ p).2 inferInstance
   have hf₂n : ∀ y : K₂, ‖f₂ y‖ = ‖y‖ := fun y => rfl
   obtain ⟨d0, r, hsd, hgs, hind⟩ := hXL K P v G η n t s e' j hj hη hF hsj Y he hjs hjn
   have hj' : j = G.e + d0 + r := hjs.trans hsd
@@ -532,13 +546,13 @@ theorem existsGaussGeneratorsOfSeparableExtension_of_residueValueBasis [CharP k 
     obtain ⟨e0, d0', r', he0, -, -, hsI, -⟩ := hF.lay
     have h1 := hsI i
     have h2 : (i : ℕ) < e0 := by omega
-    rw [if_pos h2] at h1
+    rw [ite_eq_left h2] at h1
     exact h1
   have htK2η : ∀ (m : ℕ) (hm : m < j), f₂ (tK2 ⟨m, hm⟩) = η (extendByZero t m) := by
     intro m hm
     have h1 := htK2.1 ⟨m, hm⟩
     have h2 : extendByZero t m = t (Fin.castLE hj ⟨m, hm⟩) := by
-      unfold extendByZero; rw [dif_pos (by omega)]; rfl
+      unfold extendByZero; rw [dite_eq_left (by omega)]; rfl
     rw [h2]; exact h1
   have hmemR : ∀ c : G.kap, η (c : K) ∈ f₂.fieldRange := fun c => by
     obtain ⟨y, hy, hyη⟩ := hkap c c.2
@@ -691,7 +705,7 @@ theorem existsGaussGeneratorsOfSeparableExtension_of_residueValueBasis [CharP k 
     · have : y - g z = g (⟨y, hy⟩ - z) := by rw [map_sub]; rfl
       rw [this, hgn]; exact hzε
 
-def ExistsBoundedDegreeLiftOfReducedIdeal : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η n t j hj} s e' Y => e' = 0 → j = s → j < n →
+def ExistsBoundedDegreeLiftOfReducedIdeal : Prop := ForallDescentLevel k p .top fun {_ P _ _ _ _ _ _ G η n t j hj} s e' Y => e' = 0 → j = s → j < n →
   DeckTransformProperties Y.S₀ hj → ∀ (F : CoeffFrame Y.T.toGroundSetting) (Δ : FrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → Δ.IsWound →
     ∀ (B K₂ : Subfield Y.T.K') (θ : Y.T.K') (aK : Matrix (Fin F.M1) (Fin F.M) Y.T.K'),
       (∀ r l, (aK r l : P) = F.a r l) →
@@ -705,7 +719,7 @@ def ExistsBoundedDegreeLiftOfReducedIdeal : Prop := ForallDescentLevel k p .top 
           ∀ Gb ∈ frameReduction AK (MvPolynomial.map K₂.subtype '' I₂), Gb.totalDegree ≤ Δ.Fr.dg →
             ∃ G ∈ Δ.Fr.Ibar, MvPolynomial.rename (Fin.cast Δ.em) G = Gb
 
-def ExistsBoundedDegreeSetWithWoundReduction : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η n t j hj} s e' Y => e' = 0 → j = s → j < n →
+def ExistsBoundedDegreeSetWithWoundReduction : Prop := ForallDescentLevel k p .top fun {_ P _ _ _ _ _ _ G η n t j hj} s e' Y => e' = 0 → j = s → j < n →
   DeckTransformProperties Y.S₀ hj → ∀ (F : CoeffFrame Y.T.toGroundSetting) (Δ : FrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → Δ.IsWound →
     ∀ (B K₂ : Subfield Y.T.K') (θ : Y.T.K') (tK : Fin j → Y.T.K') (aK : Matrix (Fin F.M1) (Fin F.M) Y.T.K')
       (mmK : Matrix (Fin F.M) (Fin F.M) Y.T.K'),
@@ -723,6 +737,7 @@ def ExistsBoundedDegreeSetWithWoundReduction : Prop := ForallDescentLevel k p .t
       ∀ AK : Matrix (Fin F.M) (Fin F.M) Y.T.K', (∀ a l, (AK a l : P) = F.A a l) →
         ∃ I₂ : Set (MvPolynomial (Fin F.M) K₂), TotalDegreeBounded I₂ ∧ IsWound (frameReduction AK (MvPolynomial.map K₂.subtype '' I₂))
 
+omit [Fact (Nat.Prime p)] in
 theorem existsBoundedDegreeSetWithWoundReduction_of_memOfInvariant (hCh : CharPBigField k p) (hTO : IsOrthoPBasisBaseGenerators k p) (hMemOfPairInvariant : MemOfInvariantUnderEmbeddingPairs.{u} p) (hExistsBoundedDegree : ExistsBoundedDegreeLiftOfReducedIdeal k p) :
     ExistsBoundedDegreeSetWithWoundReduction k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hjn hDk F Δ hO hW B K₂ θ tK aK mmK htK haK hmmK
@@ -807,7 +822,7 @@ theorem existsTriangularApproxInClosureSup_of_existsGaussGenerators (hCh : CharP
     LinearSubstitutionUnitNorm.isWoundLinearSubstDiagonalIff gaussExtensionIsometricEmbedding K₂ hcl π' hπ'n hG tK2 htK2B htO hTransferBound hTOr A hAd hAt hZC' F' r x'' hF'K hx'' hF'1 hmax
     hinj hdens I₂ hI₂ hWd
   refine ⟨A''.map Y.T.K'.subtype, fun a l => ?_, fun a l h => ?_, fun a => ?_, ?_⟩
-  · have h1 := image_closure_subset_closure_image continuous_subtype_val ⟨A'' a l, hmem a l, rfl⟩
+  · have h1 := image_closure_subset_closure_image continuous_subtypeVal ⟨A'' a l, hmem a l, rfl⟩
     refine closure_mono ?_ h1
     rintro _ ⟨x, hx, rfl⟩
     have hx' : Y.T.K'.subtype x ∈ (K₂ ⊔ Subfield.closure (Set.range fun a => ((π' a : Y.T.K'ˣ) : Y.T.K'))).map

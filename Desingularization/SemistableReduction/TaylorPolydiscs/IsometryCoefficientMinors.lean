@@ -9,6 +9,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
   {σ : Type}
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma coeffMinor_map {d : ℕ} (i : P →+* Q) (w : Fin d → MvPowerSeries σ P) (I : Fin d → (σ →₀ ℕ)) :
     coeffMinor (fun b => map i (w b)) I = (coeffMinor w I).map i := by
   ext a b; simp [coeffMinor, coeff_map]
@@ -62,7 +63,7 @@ theorem reductionsAlgIndependent_map_of_isometry (i : P →+* Q) (hi : ∀ x, �
     intro R _ c b
     rw [MvPolynomial.coeff_sum, Finset.sum_eq_single b]
     · simp
-    · intro b' _ hb'; rw [MvPolynomial.coeff_monomial, if_neg (fun h => hb' (hKinj h))]
+    · intro b' _ hb'; rw [MvPolynomial.coeff_monomial, ite_eq_right (fun h => hb' (hKinj h))]
     · simp
   have hy : ∀ (c : Fin s.card → P) (b : Fin s.card), ∃ J, ‖c b‖ ≤ ‖coeff J (∑ b', c b' • w b')‖ := by
     intro c b

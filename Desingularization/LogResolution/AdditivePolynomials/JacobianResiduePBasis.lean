@@ -9,11 +9,12 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime] [CharP P p]
   {j : ℕ} (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [CharP P p] hp in
 lemma supNorm_lt_one_of_pow_mem_normLtOneAddSubgroup {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (h : f ^ p ∈ normLtOneAddSubgroup j P) : Desingularization.NonarchimedeanAnalysis.supNorm f < 1 := by
   have h1 := h.2
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_pow hf] at h1
   by_contra hc
-  push_neg at hc
+  push Not at hc
   exact absurd h1 (not_lt.2 (one_le_pow₀ hc))
 
 lemma dualDerivation_pow_char_eq_zero {t : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : IsDerivationSystem (normLtOneAddSubgroup j P) t (dualDerivation t) p) (i : Fin j) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
@@ -51,8 +52,7 @@ theorem isPBasis_residue_of_norm_det_jacobian_eq_one (hbig : ∀ r : ℝ, 0 ≤ 
     rw [hQ, map_sum]
     refine norm_sum_le_one _ _ fun I _ => ?_
     rw [map_mul, map_pow, map_prod, norm_mul, norm_pow]
-    refine mul_le_one₀ (norm_prod_le_one _ _ fun m _ => ?_) (by positivity)
-      (pow_le_one₀ (norm_nonneg _) (hαn I))
+    refine (mul_le_of_le_one_left (by positivity) (norm_prod_le_one _ _ fun m _ => ?_)).trans (pow_le_one₀ (norm_nonneg _) (hαn I))
     rw [map_pow, norm_pow]; exact pow_le_one₀ (norm_nonneg _) (htn m)
   have hQ0 : residue (G.ψ Q) = 0 := by
     have e : G.ψ Q = ∑ I, (∏ m, G.ψ (t m) ^ (I m : ℕ)) * G.ψ (α I) ^ p := by

@@ -56,7 +56,7 @@ theorem ringKrullDim_le_quotient_add_one_of_isIntegral (k : Type u) [Field k] (s
   rw [ringKrullDim_eq_of_isIntegral B A, ringKrullDim_mvPolynomial_fin]
   set p1 := q1.under B
   have hq1 : q1 ≠ ⊥ := Ideal.ne_bot_of_height_eq_one h1
-  have hp1 : p1 ≠ ⊥ := fun h => hq1 (Ideal.IsIntegral.eq_bot_of_comap_eq_bot (R := B) h)
+  have hp1 : p1 ≠ ⊥ := fun h => hq1 (Ideal.IsIntegral.eq_bot_of_under_eq_bot (R := B) h)
   have hle : p1.height ≤ 1 := by
     rw [← h1, Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown p1 q1]
     exact le_self_add

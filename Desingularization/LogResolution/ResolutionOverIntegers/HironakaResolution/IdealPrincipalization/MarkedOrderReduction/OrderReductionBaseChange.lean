@@ -82,7 +82,7 @@ private theorem markedDataOfSeq_ne_none_of_isMarked {k : Type u} [Field k] {X : 
   have he : markedDataOfSeq s J μ σ = some ((MarkedBlowupSequenceData.ofMarkedSequence σ).toMarkedBlowupSequenceData
       (s.proj s.length ≫ p) (s.ideal s.length) m (s.boundary s.length) hm) := by
     unfold markedDataOfSeq
-    exact dif_pos hm
+    exact dite_eq_left hm
   rw [he]
   exact Option.some_ne_none _
 
@@ -553,7 +553,7 @@ private theorem orderReductionSeq_isPullbackBlowupSequence_of_comap (hG : Princi
       (orderReductionSeq hinv T (principalizationOfDimLe T A)).toSequenceOfBlowups
       (orderReductionSeq hinv T' (principalizationOfDimLe T' A)).toSequenceOfBlowups hU hmiss
     exact cc.isPullbackSequenceOfBlowups
-  · have hT'ne : (orderAtLeastLocus T'.ideal T'.mult).Nonempty := Set.nonempty_iff_ne_empty.2 hemp
+  · have hT'ne : (orderAtLeastLocus T'.ideal T'.mult).Nonempty := Set.ne_empty_iff_nonempty.1 hemp
     have hTne : (orderAtLeastLocus T.ideal T.mult).Nonempty := by
       rcases Set.eq_empty_or_nonempty (orderAtLeastLocus T.ideal T.mult) with h | h
       · exfalso

@@ -561,11 +561,11 @@ theorem isOpen_irreducibleComponent_of_smooth {Y : Scheme.{u}} {k : Type u} [Fie
   obtain ⟨W, hWopen, hxW, hWprop⟩ := exists_irreducible_nbhd (⟨x, hxU'⟩ : ↥(U.1 : Set ↥Y))
   have hUopen : _root_.IsOpen (U.1 : Set ↥Y) := U.1.2
   refine ⟨(Subtype.val : ↥(U.1 : Set ↥Y) → ↥Y) '' W, ?_,
-    hUopen.isOpenMap_subtype_val W hWopen, ⟨⟨x, hxU'⟩, hxW, rfl⟩⟩
+    hUopen.isOpenMap_subtypeVal W hWopen, ⟨⟨x, hxU'⟩, hxW, rfl⟩⟩
   rintro y ⟨y', hy', rfl⟩
   obtain ⟨C, hCirr, hxC, hyC⟩ := hWprop y' hy'
   have himg : IsIrreducible ((Subtype.val : ↥(U.1 : Set ↥Y) → ↥Y) '' C) :=
-    hCirr.image _ continuous_subtype_val.continuousOn
+    hCirr.image _ continuous_subtypeVal.continuousOn
   have hxim : x ∈ (Subtype.val : ↥(U.1 : Set ↥Y) → ↥Y) '' C := ⟨⟨x, hxU'⟩, hxC, rfl⟩
   exact hGT (hGmax _ himg hxim ⟨y', hyC, rfl⟩)
 

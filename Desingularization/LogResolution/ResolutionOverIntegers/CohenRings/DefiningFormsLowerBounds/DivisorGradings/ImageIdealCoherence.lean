@@ -35,21 +35,24 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetheria
 variable {K KY : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field KY] [Algebra Λ KY] [FaithfulSMul Λ KY]
   {F : EquivariantBoundaryVariety Λ K 0} {FY : EquivariantBoundaryVariety Λ KY 0}
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.isCosupportedIn_of_isAdmissibleIdeal {J : IdealSheaf Λ KY} (hJ : FY.IsAdmissibleIdeal FY.X J) : IsCosupportedIn FY.X J FY.π := by
   intro R hR
   have h := hJ.2.2 R hR
   rwa [(Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.idealSheafProperties Λ).pull_self FY.var FY.idl hR] at h
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.isCoherentIdeal_imageIdeal (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {J : IdealSheaf Λ KY} (hJ : FY.IsAdmissibleIdeal FY.X J) : IsCoherentIdeal F.X (imageIdeal e J) := by
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hFrobeniusLiftBase⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.ex (Λ := Λ)
   exact imageIdealIsCoherent_of_finiteNormalization hFrobeniusLiftBase (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.finiteNormalization_of_frobeniusLiftBase hFrobeniusLiftBase) K KY F FY e J hJ.1 (isCosupportedIn_of_isAdmissibleIdeal hJ)
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ K] [FaithfulSMul Λ KY] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.isFractionField_imageSubalgebra (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {A : Subalgebra Λ KY} (hηA : e.η ∈ spec A) : IsFractionField (imageSubalgebra e A) := by
   have hAη := NormalAffineChart.le_of_mem_spec hηA
   intro x
   obtain ⟨y, rfl⟩ := e.surj x
   obtain ⟨a, ha, b, hb, hub, hy⟩ := (NormalAffineChart.mem_spec_iff.1 hηA).2.2 _ y.2
-  have hyq : (⟨(⟨a, hAη ha⟩ : e.η) / (⟨b, hAη hb⟩ : e.η), by simpa [← hy] using y.2⟩ : e.η) = y := by
+  have hyq : (⟨(⟨a, hAη ha⟩ : e.η) / (⟨b, hAη hb⟩ : e.η), by simp [← hy]⟩ : e.η) = y := by
     apply Subtype.ext; simpa using hy.symm
   refine ⟨e.ρ ⟨a, hAη ha⟩, residueMap_mem_imageSubalgebra e _ ha, e.ρ ⟨b, hAη hb⟩, residueMap_mem_imageSubalgebra e _ hb, residueMap_ne_zero e hub, ?_⟩
   rw [← hyq]

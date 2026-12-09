@@ -15,6 +15,7 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Alge
 variable [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω]
 variable {S : ProductChartAtlas K a} {TH : ThetaPushAxioms k Ω p K a FF Θ Θi} {Lt : ExtendedLetters K a FF ℓA Θ Θi}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem letterAction_eq_extension_of_ratios_mem (D : ChartTowerData S TH Lt) (c : Fin (numLetters n nA)) {e' : ℕ} (idx : Fin e' → Fin e)
     (ℓ : HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω e')
     (hag : ∀ s₀ : Fin e → Ω, (∀ l, ‖s₀ l‖ ≤ 1) → ∀ f : K,
@@ -49,7 +50,7 @@ theorem letterAction_eq_extension_of_ratios_mem (D : ChartTowerData S TH Lt) (c 
     intro l
     rw [norm_mul, hn']
     have := hsν l
-    rw [← NNReal.coe_le_coe, NNReal.coe_mul, coe_nnnorm, coe_nnnorm, NNReal.coe_one] at this
+    rw [← NNReal.coe_le_coe, NNReal.coe_mul, coe_nnNorm, coe_nnNorm, NNReal.coe_one] at this
     linarith [mul_comm ‖(ν : Ω)‖ ‖s l‖]
   have hb₀ : ∀ l, ‖pointRingHom (S.sameElements_chartRing_productChartRing C) π (Subring.inclusion hR1 (levelZeroParameter D c)) * s l‖ ≤ 1 :=
     fun l => D.norm_mul_le_one (hπν _ hπ₁) hρν (hs l)
@@ -77,6 +78,7 @@ theorem letterAction_eq_extension_of_ratios_mem (D : ChartTowerData S TH Lt) (c 
   exact letterAction_eq_extension_of_factorization D c idx ℓ hag hCt ⟨ν, hν⟩ hT h h₁ h₂ π hπ s hs hR1 μ r₀ r₁ (fun h' => hμ (Subtype.ext h'))
     e₀ e₁ t ht ht₀ ht₁
 
+omit [IsUltrametricDist Ω] [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem val_comp_inclusionAdjoin : (adjoinTuple K a).val.comp (inclusionAdjoin K a) = K.val := AlgHom.ext fun _ => rfl
 
 end LetterActions

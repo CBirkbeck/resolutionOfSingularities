@@ -42,7 +42,7 @@ def exponentsProdEmptyEquiv (p e : ℕ) : (Fin e → Fin p) ≃ (Fin e → Fin p
   toFun α := (α, Fin.elim0)
   invFun q := q.1
   left_inv _ := rfl
-  right_inv q := Prod.ext rfl (Subsingleton.elim _ _)
+  right_inv _ := Prod.ext rfl (Subsingleton.elim _ _)
 
 theorem isPBasis_quotient_of_monomial_eq_weight {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] (p : ℕ) [Fact p.Prime]
     {κ : Type u} [Field κ] [CharP κ p] (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ)
@@ -56,11 +56,11 @@ theorem isPBasis_quotient_of_monomial_eq_weight {Λ : Type u} [CommRing Λ] [IsL
         (fun j => Ideal.Quotient.mk (Ideal.span {(p : Λ)}) (t j)) (σ α)) :
     NilpotentLifting.IsPBasis p (fun i => Ideal.Quotient.mk (Ideal.span {(p : Λ)}) (g i)) := by
   have hpm : (p : Λ) ∈ maximalIdeal Λ := by rw [hmaxl]; exact Ideal.subset_span (Set.mem_insert _ _)
-  haveI : CharP (Λ ⧸ Ideal.span {(p : Λ)}) p := CharP.quotient Λ p ((mem_maximalIdeal _).mp hpm)
+  have : CharP (Λ ⧸ Ideal.span {(p : Λ)}) p := CharP.quotient Λ p ((mem_maximalIdeal _).mp hpm)
   have hPt : Ideal.span {(p : Λ)} ≠ ⊤ := fun h =>
     (maximalIdeal.isMaximal Λ).ne_top (top_le_iff.mp (h ▸ (Ideal.span_singleton_le_iff_mem _).mpr hpm))
-  haveI : Nontrivial (Λ ⧸ Ideal.span {(p : Λ)}) := Ideal.Quotient.nontrivial_iff.mpr hPt
-  haveI : IsLocalRing (Λ ⧸ Ideal.span {(p : Λ)}) := IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
+  have : Nontrivial (Λ ⧸ Ideal.span {(p : Λ)}) := Ideal.Quotient.nontrivial_iff.mpr hPt
+  have : IsLocalRing (Λ ⧸ Ideal.span {(p : Λ)}) := IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
   have hPker : Ideal.span {(p : Λ)} ≤ RingHom.ker red := by
     rw [hker]; exact (Ideal.span_singleton_le_iff_mem _).mpr hpm
   let redA : Λ ⧸ Ideal.span {(p : Λ)} →+* κ := Ideal.Quotient.lift _ red (fun a ha => hPker ha)
@@ -111,8 +111,8 @@ end FrobeniusSumApproximation
 theorem isPBasisPair_append_of_frobeniusLiftBase {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ]
     [CharP κ p] {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ}
     (hB : FrobeniusLiftBase Λ p κ red s t φ) : IsPBasisPair p (Fin.append s t) := by
-  haveI := hB.noeth
-  haveI := hB.isDomain
+  have := hB.noeth
+  have := hB.isDomain
   refine ⟨hB.isSMulRegular_p, hB.isAdicComplete_span_p, ?_⟩
   exact FrobeniusSumApproximation.isPBasis_quotient_of_monomial_eq_weight p red s t hB.maxl hB.dim hB.complete hB.red_surj hB.red_ker hB.pbasis
     (mem_nonZeroDivisors_of_ne_zero hB.p_ne_zero) (Fin.append s t) (FrobeniusSumApproximation.exponentsAppendEquiv p e m)

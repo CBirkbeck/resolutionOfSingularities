@@ -10,7 +10,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 theorem existsAdaptedSetOfDeckGroup_of_fiberHomogeneity {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
     (hFiberNormHomogeneity : FiberNormHomogeneity k p) (hTay : LevelTaylorProperties k p .top) (hTop : FullLevelProperties k p) : ExistsAdaptedSetOfDeckGroup k p := by
   intro K P _ _ _ _ _ v η n t s j hj hv hFr hsj Y _ _ hDF F U ⟨Fr⟩ D hDC hG
-  haveI : CompleteSpace P := completeSpace_of_frameSetting U
+  have : CompleteSpace P := completeSpace_of_frameSetting U
   obtain ⟨hKj, -, hw⟩ := hTop K P v η n t s j hj hv hFr hsj Y
   obtain ⟨hΦ, hηK, hOnly⟩ := hTay K P v η n t s j hj hv hFr hsj Y
   obtain ⟨hB, hjac, -⟩ := hFiberNormHomogeneity K P v η hFr.vff hFr.thick hv n t j hj Y.S U.big hFr.sep

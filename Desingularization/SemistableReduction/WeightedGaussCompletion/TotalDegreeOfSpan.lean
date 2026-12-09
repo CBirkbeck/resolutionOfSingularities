@@ -47,17 +47,20 @@ lemma totalDegree_map_le {A B : Type u} [CommRing A] [CommRing B] {σ : Type} (f
     (Q : MvPolynomial σ A) : (MvPolynomial.map f Q).totalDegree ≤ Q.totalDegree :=
   Finset.sup_mono (MvPolynomial.support_map_subset f Q)
 
+omit [CharP P p] hp in
 lemma mem_ambientField_of_mem_adjoinImageSubring {x : P} (hx : x ∈ adjoinImageSubring T) : x ∈ T.KK := by
   have : adjoinImageSubring T ≤ T.KK.toSubring := Subring.closure_le.mpr (Set.union_subset (fun x hx => T.le₂ hx)
     (by rintro _ ⟨h, rfl⟩; exact T.L_le h))
   exact this hx
 
+omit [CharP P p] hp in
 lemma coe_eval₂_genAmbient (Q : MvPolynomial (Fin Δ.Fr.m) T.K') :
     ((MvPolynomial.eval₂ (coeffFieldInclusion T) (genAmbient T F Δ) Q : T.KK) : P) =
       MvPolynomial.eval₂ T.K'.subtype (fun l => η (F.h (Fin.cast Δ.em l))) Q :=
   coe_eval₂_coeffFieldInclusion T Q _
 
 include hte in
+omit [CharP P p] in
 theorem totalDegree_le_and_eval₂_eq_zero_of_mem_span (G₁ : MvPolynomial (Fin Δ.Fr.m) (extensionHomRange T G G'))
     (hG : G₁ ∈ Submodule.span (extensionHomRange T G G') (MvPolynomial.map (thetaCoeffField T G G' tay' htl) '' Δ.Fr.I)) :
     G₁.totalDegree ≤ F.N ∧ MvPolynomial.eval₂ (extensionHomRange T G G').subtype (thetaGen T F Δ G) G₁ = 0 := by

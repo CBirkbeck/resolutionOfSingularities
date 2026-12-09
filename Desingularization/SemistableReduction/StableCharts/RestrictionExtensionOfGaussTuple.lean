@@ -10,6 +10,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {k : Type u} [Fie
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {M : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple (b : Fin M → Ω) (i : Fin M) : b i ∈ adjoinTuple K b :=
   (le_sup_right : adjoin k (range b) ≤ adjoinTuple K b) (subset_adjoin k _ ⟨i, rfl⟩)
 

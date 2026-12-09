@@ -158,7 +158,7 @@ theorem existsTiltWithProductStructure_of_finiteNormalization (V : PerfectComple
       ∃ zc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F.X F.π) F.X, IsHomogeneousZariskiChart F zc ∧
         IsProductZariskiChartOver F F₃ ι (fun i => ((Xa i : AA) : K₃)) α zc zh} with hZC
   have hp0 : (p : K) ≠ 0 := by
-    haveI := hB.charZero
+    have := hB.charZero
     rw [← map_natCast (algebraMap Λ K), map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective Λ K)]
     exact Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   have hpinv : ∀ R ∈ F.X, IsPrincipalAt F.π R := fun R hR => by

@@ -55,7 +55,7 @@ lemma map_mul_pow_sub_mul_map_pow_le (h : ApproxLiftHom N K' C φ₁ ε) {x f : 
     have hxf : x * f ^ n ∈ C := C.mul_mem hx (C.pow_mem hf n)
     have hxf1 : ‖x * f ^ n‖ ≤ 1 := by
       rw [norm_mul, norm_pow]
-      exact mul_le_one₀ hx1 (by positivity) (pow_le_one₀ (norm_nonneg _) hf1)
+      exact (mul_le_of_le_one_left (by positivity) hx1).trans (pow_le_one₀ (norm_nonneg _) hf1)
     have e1 := h.mul _ hxf f hf hxf1 hf1
     have e2 := isRestrictedGaussNormLE_mul ih (h.one f hf hf1).1 h.nn zero_le_one
     rw [mul_one] at e2

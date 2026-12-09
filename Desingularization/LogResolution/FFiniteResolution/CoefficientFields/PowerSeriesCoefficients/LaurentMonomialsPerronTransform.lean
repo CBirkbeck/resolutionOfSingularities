@@ -21,6 +21,7 @@ theorem laurentMonomial_single (u : ι → Ω) (o : ι) : laurentMonomial u (Pi.
   · intro i _ hi; simp [hi]
   · simp
 
+omit [DecidableEq ι] in
 theorem laurentMonomial_sub {u : ι → Ω} (hu : ∀ i, u i ≠ 0) (a c : ι → ℤ) :
     laurentMonomial u (a - c) = laurentMonomial u a * (laurentMonomial u c)⁻¹ := by
   unfold laurentMonomial
@@ -28,6 +29,7 @@ theorem laurentMonomial_sub {u : ι → Ω} (hu : ∀ i, u i ≠ 0) (a c : ι �
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [Pi.sub_apply, zpow_sub₀ (hu i), div_eq_mul_inv]
 
+omit [DecidableEq ι] in
 theorem laurentMonomial_zsmul (u : ι → Ω) (n : ℤ) (a : ι → ℤ) : laurentMonomial u (n • a) = laurentMonomial u a ^ n := by
   unfold laurentMonomial
   rw [← Finset.prod_zpow]
@@ -53,6 +55,7 @@ variable {p : ℕ} [Fact p.Prime]
 section
 variable {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem restrict_localization_unit_eq_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (e : S.Sˣ) :
     Desingularization.restrict w l ((e : S.S) : l) = 1 := by
   obtain ⟨_, _, _, hle, _, _, _⟩ := S.regm
@@ -65,10 +68,11 @@ theorem restrict_localization_unit_eq_one {κ : Subfield Ω} {l : IntermediateFi
     rw [this, map_one]
   by_contra hne
   have hlt : Desingularization.restrict w l ((e : S.S) : l) < 1 := lt_of_le_of_ne h1 hne
-  have := mul_lt_one_of_nonneg_of_lt_one_left zero_le hlt h2
+  have := (mul_le_of_le_one_right zero_le h2).trans_lt hlt
   rw [h3] at this
   exact lt_irrefl _ this
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem multiplicativelyIndependentValues_boundary {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) :
     Desingularization.MultiplicativelyIndependentValues w (S.boundary p w) := by
   obtain ⟨-, hVI, -⟩ := S.chart
@@ -76,6 +80,7 @@ theorem multiplicativelyIndependentValues_boundary {κ : Subfield Ω} {l : Inter
   apply Subtype.ext
   exact h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_boundary_lt_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (i) :
     w (S.boundary p w i) < 1 := by
   obtain ⟨_, _, _, _, hmax, hspan, _⟩ := S.regm
@@ -84,6 +89,7 @@ theorem valuation_boundary_lt_one {κ : Subfield Ω} {l : IntermediateField κ �
   rw [Fin.append_left] at this
   exact (hmax _).1 this
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_valuation_eq_boundary_monomial_of_isMonomialInChart {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (g : Ω)
     (hg : IsMonomialInChart p w S g) : ∃ m : Fin (Desingularization.rationalRank (Desingularization.restrict w l)) → ℤ, w g = w (∏ i, S.boundary p w i ^ m i) := by
   obtain ⟨gl, rfl, e, m, hm⟩ := hg

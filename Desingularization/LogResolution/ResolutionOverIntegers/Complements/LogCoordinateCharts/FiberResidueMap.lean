@@ -19,7 +19,7 @@ lemma levelField_ringHom_ext {S : EmbeddedPointData Λ} (XT : RadiusTorsorTower 
       · intro x; exact h1 x
       · intro a
         have := h2 ⟨a.val, by omega⟩
-        simp only [RadiusTorsorTower.torusCoords, a.2, dif_pos, Fin.eta] at this
+        simp only [RadiusTorsorTower.torusCoords, a.2, dite_eq_left, Fin.eta] at this
         exact this
     have hT : f (XT.T i) = g (XT.T i) := by
       have := h2 (Fin.last i); simpa [RadiusTorsorTower.torusCoords] using this

@@ -5,6 +5,7 @@ namespace Desingularization.NonarchimedeanAnalysis.TateAlgebraDivision
 
 variable {E : Type*} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {r s : ℕ}
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma coeff_sum_smul_apply (B : Finset (Fin s × (Fin r →₀ ℕ)))
     (c : Fin s × (Fin r →₀ ℕ) → MvPowerSeries (Fin r) E)
     (g : Fin s × (Fin r →₀ ℕ) → Fin s → MvPowerSeries (Fin r) E) (i : Fin s) (μ : Fin r →₀ ℕ) :

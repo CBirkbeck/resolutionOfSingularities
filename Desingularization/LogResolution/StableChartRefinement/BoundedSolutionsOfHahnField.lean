@@ -11,6 +11,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [CompleteSpace Ω] in
 theorem existsBoundedSolution_of_isLargeHahnField [IsAlgClosed Ω] [Fact p.Prime] (hB : IsLargeHahnField k Ω) (hga : IsGaussTuple (normValuation Ω) K.val a 1) (Y : PushedValuation X) :
     ExistsBoundedSolution Y := by
   intro t

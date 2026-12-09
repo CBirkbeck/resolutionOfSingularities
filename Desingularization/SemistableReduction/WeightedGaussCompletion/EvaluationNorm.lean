@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.GaussPointIs
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {m : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_coe (q : MvPolynomial (Fin m) P) : Desingularization.NonarchimedeanAnalysis.IsRestricted (q : MvPowerSeries (Fin m) P) := by
   intro ε hε
   refine q.support.finite_toSet.subset fun J hJ => ?_
@@ -47,8 +48,8 @@ theorem norm_coeff_le_norm_evalAt (N : Subfield P) {z : Fin m → P} (hz : ∀ l
     intro J
     simp only [G, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
     split_ifs with hJ
-    · rw [Finset.sum_eq_single J (fun b _ hb => if_neg hb) (fun h => absurd hJ h), if_pos rfl]
-    · exact Finset.sum_eq_zero fun b hb => if_neg fun e => hJ (by rw [← e]; exact hb)
+    · rw [Finset.sum_eq_single J (fun b _ hb => ite_eq_right hb) (fun h => absurd hJ h), ite_eq_left rfl]
+    · exact Finset.sum_eq_zero fun b hb => ite_eq_right fun e => hJ (by rw [← e]; exact hb)
   have hIF : I ∈ Fs := by
     rw [Set.Finite.mem_toFinset]
     show c / 2 ≤ ‖coeff I f‖
@@ -61,7 +62,7 @@ theorem norm_coeff_le_norm_evalAt (N : Subfield P) {z : Fin m → P} (hz : ∀ l
     · exact zero_mem _
   have h1 : c ≤ ‖MvPolynomial.eval z G‖ := by
     have := hG G hGN I
-    rwa [hGc, if_pos hIF] at this
+    rwa [hGc, ite_eq_left hIF] at this
   set t := f - (G : MvPowerSeries (Fin m) P) with ht
   have htc : ∀ J, ‖coeff J t‖ ≤ c / 2 := by
     intro J

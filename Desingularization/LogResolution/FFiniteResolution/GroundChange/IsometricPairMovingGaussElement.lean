@@ -22,7 +22,7 @@ private noncomputable def residueSubfield (K' : Subfield P) : Subfield (Desingul
       residue_add ha1 hb1⟩
   mul_mem' := by
     rintro _ _ ⟨a, ⟨ha, ha1⟩, rfl⟩ ⟨b, ⟨hb, hb1⟩, rfl⟩
-    exact ⟨a * b, ⟨K'.mul_mem ha hb, by rw [norm_mul]; exact mul_le_one₀ ha1 (norm_nonneg _) hb1⟩,
+    exact ⟨a * b, ⟨K'.mul_mem ha hb, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha1).trans hb1⟩,
       residue_mul ha1 hb1⟩
   neg_mem' := by
     rintro _ ⟨a, ⟨ha, ha1⟩, rfl⟩
@@ -53,12 +53,12 @@ private theorem isAlgebraic_residue_of_norm_sum_lt_one {A : Type*} [Field A] [Al
   · intro h
     have := congrArg (fun q => q.coeff j₀) h
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range,
-      if_pos hj₀, Polynomial.coeff_zero] at this
+      ite_eq_left hj₀, Polynomial.coeff_zero] at this
     have h2 := ha j₀
     rw [this, map_zero] at h2
     exact ((residue_ne_zero_iff (hu j₀)).2 hu1) h2.symm
   · have hle : ∀ j ∈ Finset.range n, ‖u j * x ^ j‖ ≤ 1 := fun j _ => by
-      rw [norm_mul, norm_pow]; exact mul_le_one₀ (hu j) (by positivity) (pow_le_one₀ (norm_nonneg _) hx)
+      rw [norm_mul, norm_pow]; exact (mul_le_of_le_one_left (by positivity) (hu j)).trans (pow_le_one₀ (norm_nonneg _) hx)
     have hs0 := (residue_eq_zero_iff (hs.le)).2 hs
     rw [residue_sum _ _ hle] at hs0
     rw [map_sum]
@@ -189,7 +189,7 @@ private theorem norm_sum_mul_pow_eq_iSup_of_isAlgebraic (K' E L : Subfield P) (h
   set u : ℕ → P := fun j => if h : j < m then δ * (g ⟨j, h⟩ : P) * c ^ j else 0 with hu_def
   have hun : ∀ i : Fin m, ‖u i‖ = M⁻¹ * (‖(g i : P)‖ * ρ ^ (i : ℕ)) := by
     intro i
-    simp only [hu_def, dif_pos i.2, norm_mul, norm_pow, hδn, hcn]
+    simp only [hu_def, dite_eq_left i.2, norm_mul, norm_pow, hδn, hcn]
     ring
   have hu : ∀ j, ‖u j‖ ≤ 1 := by
     intro j
@@ -205,7 +205,7 @@ private theorem norm_sum_mul_pow_eq_iSup_of_isAlgebraic (K' E L : Subfield P) (h
       have hgA := hL _ (g ⟨j, hj⟩).2
       have hd : δ * c ^ j ∈ K' := K'.mul_mem hδ (K'.pow_mem hc _)
       have hd0 : δ * c ^ j ≠ 0 := mul_ne_zero hδ0 (pow_ne_zero _ hc0)
-      have hbd : (g ⟨j, hj⟩ : P) * (δ * c ^ j) = u j := by simp only [hu_def, dif_pos hj]; ring
+      have hbd : (g ⟨j, hj⟩ : P) * (δ * c ^ j) = u j := by simp only [hu_def, dite_eq_left hj]; ring
       have := isAlgebraic_residue_mul_of_isAlgebraic K' E hval ha hgA hd hd0 (by rw [hbd]; exact h1)
       rw [hbd] at this
       exact ⟨⟨residue (u j), mem_algebraicClosure_iff.2 this⟩, rfl⟩
@@ -216,7 +216,7 @@ private theorem norm_sum_mul_pow_eq_iSup_of_isAlgebraic (K' E L : Subfield P) (h
   have hsum : ∑ j ∈ Finset.range m, u j * (Z / c) ^ j = δ * ∑ i, (g i : P) * Z ^ (i : ℕ) := by
     rw [Finset.mul_sum, ← Fin.sum_univ_eq_sum_range (fun j => u j * (Z / c) ^ j) m]
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [hu_def, dif_pos i.2]
+    simp only [hu_def, dite_eq_left i.2]
     rw [div_pow, div_eq_mul_inv]
     have : δ * (g i : P) * c ^ (i : ℕ) * (Z ^ (i : ℕ) * (c ^ (i : ℕ))⁻¹) =
         δ * ((g i : P) * Z ^ (i : ℕ)) * (c ^ (i : ℕ) * (c ^ (i : ℕ))⁻¹) := by ring
@@ -225,6 +225,7 @@ private theorem norm_sum_mul_pow_eq_iSup_of_isAlgebraic (K' E L : Subfield P) (h
     rw [hsum, norm_mul, hδn, inv_mul_lt_iff₀ hMpos, mul_one]; exact hlt
   exact htr.algebraicClosure (isAlgebraic_residue_of_norm_sum_lt_one m u (Z / c) hx hu huA i₀ i₀.2 hu1 hs)
 
+omit [IsUltrametricDist P] in
 private theorem isAlgebraic_of_mem_sup_closure_singleton (E : Subfield P) (θ : P) (hθ : IsSeparable E θ) :
     ∀ x ∈ E ⊔ Subfield.closure {θ}, IsAlgebraic E x := by
   have hle : E ⊔ Subfield.closure {θ} ≤ (algebraicClosure E P).toSubfield := by

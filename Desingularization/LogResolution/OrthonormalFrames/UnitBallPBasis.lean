@@ -29,7 +29,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 def unitBall (K' : Subfield P) : Subring P where
   carrier := {c | c ∈ K' ∧ ‖c‖ ≤ 1}
   mul_mem' {a b} ha hb := ⟨K'.mul_mem ha.1 hb.1, by
-    rw [norm_mul]; exact mul_le_one₀ ha.2 (norm_nonneg _) hb.2⟩
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha.2).trans hb.2⟩
   one_mem' := ⟨K'.one_mem, by rw [norm_one]⟩
   add_mem' {a b} ha hb := ⟨K'.add_mem ha.1 hb.1,
     (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha.2 hb.2)⟩
@@ -70,7 +70,7 @@ theorem exists_degree_bound_of_norm_eval_lt_one (K' : Subfield P) {M : ℕ} (x :
   let ι : MvPolynomial (Fin M) O →+* MvPolynomial (Fin M) P := MvPolynomial.map O.subtype
   let B : Set (MvPolynomial (Fin M) (O ⧸ unitBallMaximalIdeal K')) :=
     {Gb | ∃ G : MvPolynomial (Fin M) O, ‖MvPolynomial.eval x (ι G)‖ < 1 ∧ MvPolynomial.map π G = Gb}
-  letI : Field (O ⧸ unitBallMaximalIdeal K') := Ideal.Quotient.field (unitBallMaximalIdeal K')
+  let : Field (O ⧸ unitBallMaximalIdeal K') := Ideal.Quotient.field (unitBallMaximalIdeal K')
   have : IsNoetherianRing (O ⧸ unitBallMaximalIdeal K') := inferInstance
   have : IsNoetherianRing (MvPolynomial (Fin M) (O ⧸ unitBallMaximalIdeal K')) := MvPolynomial.isNoetherianRing
   obtain ⟨s, hs⟩ := (IsNoetherian.noetherian (Ideal.span B) : (Ideal.span B).FG)
@@ -177,23 +177,23 @@ theorem exists_isOrthonormalFlagBasis_apply_zero_zero_eq_one (T : UltrametricSet
     intro a
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun l _ => ?_
-    by_cases ha : (a : ℕ) = 0 <;> simp only [A', ha, if_true, if_false] <;> ring
+    by_cases ha : (a : ℕ) = 0 <;> simp only [A', ha, ite_true, ite_false] <;> ring
   have hcn : ∀ a, ‖(if (a : ℕ) = 0 then d⁻¹ else (1 : P))‖ = 1 := by
     intro a; by_cases ha : (a : ℕ) = 0 <;> simp [ha, hdi]
   have hcK : ∀ a, (if (a : ℕ) = 0 then d⁻¹ else (1 : P)) ∈ T.K' := by
     intro a; by_cases ha : (a : ℕ) = 0 <;> simp [ha, hdK, T.K'.one_mem]
   refine ⟨A', ⟨fun a l => ?_, fun a => ?_, fun a l hal => ?_, fun a => ?_, fun c hc a => ?_⟩, fun a ha => ?_⟩
-  · by_cases ha : (a : ℕ) = 0 <;> simp only [A', ha, if_true, if_false]
+  · by_cases ha : (a : ℕ) = 0 <;> simp only [A', ha, ite_true, ite_false]
     · exact T.K'.mul_mem (hFlagBasis.mem a l) hdK
     · exact hFlagBasis.mem a l
   · by_cases ha : (a : ℕ) = 0
     · have hao : a = o := Fin.ext ha
       subst hao
-      simp only [A', ha, if_true]
+      simp only [A', ha, ite_true]
       rw [mul_inv_cancel₀ hd0]
       exact ⟨T.P₀.one_mem, one_ne_zero⟩
-    · simp only [A', ha, if_false]; exact hFlagBasis.diag a
-  · by_cases ha : (a : ℕ) = 0 <;> simp only [A', ha, if_true, if_false, hFlagBasis.tri a l hal, zero_mul]
+    · simp only [A', ha, ite_false]; exact hFlagBasis.diag a
+  · by_cases ha : (a : ℕ) = 0 <;> simp only [A', ha, ite_true, ite_false, hFlagBasis.tri a l hal, zero_mul]
   · rw [hrow, norm_mul, hcn, one_mul]; exact hFlagBasis.le a
   · have e1 : ∑ b, c b * ∑ l, A' b l * η (h l) =
         ∑ b, (c b * (if (b : ℕ) = 0 then d⁻¹ else 1)) * ∑ l, A b l * η (h l) := by
@@ -205,7 +205,7 @@ theorem exists_isOrthonormalFlagBasis_apply_zero_zero_eq_one (T : UltrametricSet
     rwa [norm_mul, hcn, mul_one] at this
   · have hao : a = o := Fin.ext ha
     subst hao
-    simp only [A', ha, if_true]
+    simp only [A', ha, ite_true]
     exact mul_inv_cancel₀ hd0
 
 end

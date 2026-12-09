@@ -31,6 +31,7 @@ def CompletionIsRegularInClosure {κ' : Subfield Ω} (K : IntermediateField κ' 
     (fun i => ((d.y i : d.R) : Ω))) (fun i => ((d.W i : d.R) : Ω))) ∧
   adicCompletion w d.R.toSubring ⊆ (closureSubfield w (K : Set Ω) : Set Ω)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomialInCompletion_of_dvd_prod_boundaryCoord_pow {κ' : Subfield Ω} (K : IntermediateField κ' Ω) {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω}
     (d : RegularLocalChartData p w κ τ) (hF : CompletionIsRegularInClosure p w K d) (δ : completionSubring w d.R.toSubring (regularLocalChartData_valuation_le_one d)) (N : ℕ)
     (h : δ ∣ (∏ i, boundaryCoordInCompletion p w d i) ^ N) : IsMonomialInCompletion w d.R.toSubring (fun i => ((d.x i : d.R) : Ω)) (δ : Ω) :=

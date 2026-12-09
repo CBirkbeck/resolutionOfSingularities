@@ -5,7 +5,7 @@ open Set MvPolynomial IntermediateField
 open scoped NNReal
 
 namespace Desingularization.LogResolution.AdditiveWords.MonomialChartExtension
-open Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+open Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 
 universe u
 
@@ -47,7 +47,7 @@ theorem exists_monomialBasisChange {K : IntermediateField k Ω} (C₀ : Valuatio
 
 set_option maxHeartbeats 800000 in
 theorem exists_isMonomialChartExtension [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1)
-    (htriv : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1)
+    (_ : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1)
     {K : IntermediateField k Ω} (C₀ : ValuationChart (normValuation Ω) K) (A₂ : Subalgebra k Ω) (hA₂ : IsAffineModel κg (normValuation Ω) K A₂)
     (hC₀ : (C₀.R : Set Ω) = centerLocalization (normValuation Ω) A₂) {jT : ℕ} (T : Fin jT → Ω) (hT0 : ∀ i, T i ≠ 0)
     (hT1 : ∀ i, normValuation Ω (T i) < 1) (hG : Desingularization.LogResolution.PushedBall.IsGaussTuple (normValuation Ω) K.val T (fun i => ‖T i‖₊))
@@ -62,19 +62,19 @@ theorem exists_isMonomialChartExtension [Desingularization.LogResolution.IsPerfe
     · exact C₀.valIndep.1 i
     · exact hT0 m
   obtain ⟨D, hTpos, hΦ, hz⟩ := exists_monomialBasisChange C₀ T hT0 hT1 Φ
-  have hGT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K T := ⟨hT0, fun P d => hG.2 P d⟩
+  have hGT : Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K T := ⟨hT0, fun P d => hG.2 P d⟩
   have hSp := monomialValuesSpan_monomialCoords_of_algebraMap_mem_bot hk C₀
   have hKK₀ : K ≤ adjoinTuple K T := le_sup_left
   have huL : ∀ o, Sum.elim C₀.x T o ∈ adjoinTuple K T := by
     rintro (i | m)
     · exact hKK₀ (C₀.mem_of_mem_centerRing (C₀.x_mem i).1)
     · exact (le_sup_right : adjoin k (range T) ≤ adjoinTuple K T) (subset_adjoin k _ ⟨m, rfl⟩)
-  have hx''K : ∀ j, D.shiftedSmallMonomial j ∈ adjoinTuple K T := fun j => D.shiftedSmallMonomial_mem hu huL j
-  have hζK : ∀ l, D.unitMonomial l ∈ adjoinTuple K T := fun l => D.unitMonomial_mem hu huL l
+  have hx''K : ∀ j, D.shiftedSmallMonomial j ∈ adjoinTuple K T := fun j => D.shiftedSmallMonomial_mem huL j
+  have hζK : ∀ l, D.unitMonomial l ∈ adjoinTuple K T := fun l => D.unitMonomial_mem huL l
   have hζ1 : ∀ l, normValuation Ω (D.unitMonomial l) = 1 := D.heq1
   have hx'' : ∀ j, normValuation Ω (D.shiftedSmallMonomial j) < 1 := fun j => by
     show ‖D.shiftedSmallMonomial j‖₊ < 1
-    rw [← NNReal.coe_lt_coe]; simpa using D.norm_shiftedSmallMonomial_lt_one hu j
+    rw [← NNReal.coe_lt_coe]; simpa using D.norm_shiftedSmallMonomial_lt_one j
   have hux : ∀ (α : Fin C₀.r → ℤ) (β : Fin jT → ℤ), laurentMonomial (Sum.elim C₀.x T) (Sum.elim α β) = laurentMonomial C₀.x α * laurentMonomial T β :=
     fun α β => by rw [laurentMonomial_sum_eq_prod_mul_prod]; rfl
   have hζw : ∀ E : Fin D.c' → ℤ, normValuation Ω (∏ l, D.unitMonomial l ^ E l) = 1 := fun E => by
@@ -147,7 +147,7 @@ theorem exists_isMonomialChartExtension [Desingularization.LogResolution.IsPerfe
       · have hr : 0 < D.r' := by
           by_contra h0
           have h1 := D.one_le_sum_exponentSmall hu hx1 i
-          haveI : IsEmpty (Fin D.r') := ⟨fun j => h0 (lt_of_le_of_lt (Nat.zero_le _) j.2)⟩
+          have : IsEmpty (Fin D.r') := ⟨fun j => h0 (lt_of_le_of_lt (Nat.zero_le _) j.2)⟩
           simp at h1
         have := memIdealSpan_laurentMonomial_mul C₀.y hxR (D.shiftedSmallMonomial_ne_zero hu) (hζP (D.shiftedExponentUnit i)) (D.exponentSmall i) (D.hpos i) ⟨0, hr⟩
         show MemIdealSpan R' _ (C₀.x i)

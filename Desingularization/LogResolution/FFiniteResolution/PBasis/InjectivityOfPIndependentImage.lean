@@ -27,9 +27,9 @@ theorem injectiveOfPIndependentImage {p : ℕ} [hp : Fact p.Prime] : Desingulari
     exact Ideal.mul_mem_mul (Ideal.pow_mem_of_mem _ (hcK I) _
       (by have := hp.out.two_le; omega)) (hcK I)
   have hbot : K = ⊥ := by
-    refine Submodule.eq_bot_of_le_smul_of_le_jacobson_bot K K (IsNoetherian.noetherian K) ?_ ?_
+    refine Submodule.eq_bot_of_le_smul_of_le_jacobson K K (IsNoetherian.noetherian K) ?_ ?_
     · simpa [smul_eq_mul] using hKle
-    · rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
+    · rw [← Ideal.jacobson_bot, IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
       exact IsLocalRing.le_maximalIdeal hKtop
   rw [injective_iff_map_eq_zero]
   intro a ha

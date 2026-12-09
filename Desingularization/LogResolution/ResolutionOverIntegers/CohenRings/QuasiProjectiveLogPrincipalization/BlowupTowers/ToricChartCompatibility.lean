@@ -36,7 +36,7 @@ theorem map_ofAdd_sum_mul_map_ofAdd_neg_eq_one (h : IsBasisDecomposition Q q w) 
     ν (Multiplicative.ofAdd ⟨_, h.sum_smul_w_mem v⟩) * ν (Multiplicative.ofAdd ⟨_, h.sum_smul_w_mem (-v)⟩) = 1 := by
   rw [← map_mul, ← ofAdd_add, ← ν.map_one]
   congr 2
-  exact Subtype.ext (by simp [← Finset.sum_add_distrib])
+  exact Subtype.ext (by simp)
 
 noncomputable def unitMonomialHom {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] (A : Subalgebra Λ K) (e : Fin r → Kˣ)
     (hm : ∀ z ∈ Q, unitMonomial e z ∈ A) : Multiplicative Q →* A where
@@ -123,8 +123,8 @@ theorem chartCompatibility : ZariskiChartOfFreeToroidalChart Λ p κ red s t φ 
           exact this
         · rw [hψ, ← mul_assoc, ← mul_pow, ← hCx']
           exact hz }
-  letI : Algebra A (adjoinInv A d₀) := adjoinInvAlgebra A d₀
-  haveI : IsLocalization.Away (⟨d₀, hd⟩ : A) (adjoinInv A d₀) := isLocalization_away_adjoinInv hd hd0
+  let : Algebra A (adjoinInv A d₀) := adjoinInvAlgebra A d₀
+  have : IsLocalization.Away (⟨d₀, hd⟩ : A) (adjoinInv A d₀) := isLocalization_away_adjoinInv hd hd0
   obtain ⟨S1, _, C1, E1, θ1, hxs, hα1, ht1, hE1⟩ :=
     LogLiftAtBoundaryPoint.exists_chartOfAffine_away_ringHom (Fact.out : p.Prime) adicCompletionNoetherian C E (⟨d₀, hd⟩ : A) (adjoinInv A d₀)
   let yA : Fin (s' + k + T.c) → adjoinInv A d₀ := fun i => algebraMap A (adjoinInv A d₀) (xA i)

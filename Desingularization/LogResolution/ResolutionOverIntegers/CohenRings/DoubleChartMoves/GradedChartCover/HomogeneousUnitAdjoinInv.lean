@@ -12,7 +12,7 @@ theorem exists_homogeneous_isUnit_adjoinInv {k K : Type u} [CommRing k] [Field K
     ∃ (f : A) (d : Fin j → ℤ), (f : K) ∈ G.pc d ∧ IsUnitIn R (f : K) ∧
       ∀ i, ∃ w : adjoinInv A (f : K), IsUnit w ∧ (w : K) = W i := by
   classical
-  letI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ChartDomainShrinking.subalgebraGradedRing G A hA
+  let := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ChartDomainShrinking.subalgebraGradedRing G A hA
   obtain ⟨q, hq, rfl⟩ := hR
   choose e s hs b hb hsq hsb using fun i =>
     exists_homogeneous_mul_eq_of_mem_localizationAt G (RingHom.id A) (fun l => (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.GradedEtalePresentation.subalgebraPiece G A l).toAddSubgroup) (fun _ _ h => h)

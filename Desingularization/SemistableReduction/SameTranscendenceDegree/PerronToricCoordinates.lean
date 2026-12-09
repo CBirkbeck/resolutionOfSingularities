@@ -79,8 +79,8 @@ theorem perronToricCoordinates_of_abhyankarInequality {k : Type u} [Field k] {Ω
     have h01 : (Sum.inr i0 : Fin r' ⊕ Fin c') ≠ .inr i1 := by simp [hi0, hi1]
     have := congrArg (fun t => b.repr t (.inr i1)) hv0
     simp only [hv, hκ0, hκ1, map_sub, map_smul, Module.Basis.repr_self, Finsupp.coe_sub,
-      Finsupp.coe_smul, Pi.sub_apply, Pi.smul_apply, Finsupp.single_apply, smul_eq_mul, if_neg h01,
-      if_true, mul_zero, mul_one, zero_sub, neg_eq_zero, map_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+      Finsupp.coe_smul, Pi.sub_apply, Pi.smul_apply, Finsupp.single_apply, smul_eq_mul, ite_eq_right h01,
+      ite_true, mul_zero, mul_one, zero_sub, neg_eq_zero, map_zero, Finsupp.coe_zero, Pi.zero_apply] at this
     have hκ0n : κ0 none = 0 := this
     exact b.ne_zero _ (eq_zero_of_valuation_laurentMonomial_eq_one S.valIndep κ0 (hone i0) hκ0n)
   obtain rfl : c' = 1 := by omega

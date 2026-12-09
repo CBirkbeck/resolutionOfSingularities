@@ -30,7 +30,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have h0 : ∀ m : Fin r, extendWeight l r lw (Fin.natAdd l m) = 0 := by
       intro m
       unfold extendWeight
-      rw [dif_neg (by simp)]
+      rw [dite_eq_right (by simp)]
     simp [h0]
   have hsup : ∀ y ∈ ⨆ lw, GV.pc lw, y ∈ E := by
     intro y hy

@@ -32,7 +32,7 @@ lemma exists_norm_le_pow_of_mem_pow {R : Type u} [CommRing R] (J : Ideal R) (hJ 
     intro b hb
     have hbJ : b ∈ J := by rw [← hs]; exact Ideal.subset_span hb
     have := h.2 b hbJ
-    rw [← NNReal.coe_lt_coe, coe_nnnorm]
+    rw [← NNReal.coe_lt_coe, coe_nnNorm]
     simpa using this
   refine ⟨((s.sup fun a => ‖ρ a‖₊ : NNReal) : ℝ), NNReal.coe_nonneg _, by exact_mod_cast hlt, ?_⟩
   set θ : ℝ := ((s.sup fun a => ‖ρ a‖₊ : NNReal) : ℝ) with hθ
@@ -43,7 +43,7 @@ lemma exists_norm_le_pow_of_mem_pow {R : Type u} [CommRing R] (J : Ideal R) (hJ 
     intro b hb
     show ‖ρ b‖ ≤ θ
     have : ‖ρ b‖₊ ≤ s.sup fun a => ‖ρ a‖₊ := Finset.le_sup (f := fun a => ‖ρ a‖₊) hb
-    rw [hθ, ← coe_nnnorm]
+    rw [hθ, ← coe_nnNorm]
     exact_mod_cast this
   intro n
   induction n with
@@ -70,6 +70,7 @@ lemma sub_succ_mem_pow (s : AdicCauchySequence I A) (n : ℕ) : s n - s (n + 1) 
   rw [SModEq.sub_mem] at this
   simpa using this
 
+omit [CompleteSpace F] in
 lemma cauchySeq_comp_of_isAdmissible (π : A →+* F) (hπ : IsAdmissible I π) (hfg : I.FG) (s : AdicCauchySequence I A) :
     CauchySeq (fun n => π (s n)) := by
   obtain ⟨θ, _, h1, hb⟩ := exists_norm_le_pow_of_mem_pow I hfg π hπ

@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {m f : K} : f ∈ Desingularization.LogRegularModels.spanIn R {m} ↔ ∃ r ∈ R, f = r * m := by
   unfold Desingularization.LogRegularModels.spanIn
   rw [SetLike.mem_coe, Submodule.mem_span_singleton]
@@ -20,6 +21,7 @@ theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {m f : K} : f ∈ Desingul
   · rintro ⟨r, hr, rfl⟩
     exact ⟨⟨r, hr⟩, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem subset_radical_of_mem_radical {S : Subalgebra k K} {P : Set K} {p m : K} (hP : P = Desingularization.LogRegularModels.spanIn S {p}) (hp : p ∈ Desingularization.LogRegularModels.radical S {m}) :
     P ⊆ Desingularization.LogRegularModels.radical S {m} := by
   intro f hf
@@ -32,10 +34,12 @@ theorem subset_radical_of_mem_radical {S : Subalgebra k K} {P : Set K} {p m : K}
   rw [mul_pow, e]
   ring
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_monomials_of_mem_radical {X : Desingularization.LogRegularModels.Model k K} {π : Desingularization.LogRegularModels.IdealSheaf k K} {S : Subalgebra k K} {p m : K}
     (hP : Desingularization.LogRegularModels.pullback X π S = Desingularization.LogRegularModels.spanIn S {p}) (hm : m ∈ S) (h0 : m ≠ 0) (hp : p ∈ Desingularization.LogRegularModels.radical S {m}) : m ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π) S :=
   ⟨hm, h0, subset_radical_of_mem_radical hP hp⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mul_mem_monomials {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} {a b : K} (ha : a ∈ Desingularization.LogRegularModels.monomials π R) (hb : b ∈ Desingularization.LogRegularModels.monomials π R) :
     a * b ∈ Desingularization.LogRegularModels.monomials π R := by
   refine ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, fun f hf => ?_⟩
@@ -45,6 +49,7 @@ theorem mul_mem_monomials {π : Desingularization.LogRegularModels.IdealSheaf k 
   obtain ⟨r', hr', e'⟩ := mem_spanIn_singleton_iff.1 hn'
   exact ⟨hfR, n + n', mem_spanIn_singleton_iff.2 ⟨r * r', mul_mem hr hr', by rw [pow_add, e, e']; ring⟩⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pow_mem_monomials {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} {a : K} (ha : a ∈ Desingularization.LogRegularModels.monomials π R) :
     ∀ n : ℕ, 0 < n → a ^ n ∈ Desingularization.LogRegularModels.monomials π R
   | 0, h => absurd h (lt_irrefl 0)
@@ -53,6 +58,7 @@ theorem pow_mem_monomials {π : Desingularization.LogRegularModels.IdealSheaf k 
     rw [pow_succ]
     exact mul_mem_monomials (pow_mem_monomials ha (n + 1) (Nat.succ_pos _)) ha
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_congr {X : Desingularization.LogRegularModels.Model k K} {I J : Desingularization.LogRegularModels.IdealSheaf k K} (h : ∀ R ∈ X, I R = J R) (S : Subalgebra k K) :
     Desingularization.LogRegularModels.pullback X I S = Desingularization.LogRegularModels.pullback X J S := by
   unfold Desingularization.LogRegularModels.pullback
@@ -64,14 +70,17 @@ theorem pullback_congr {X : Desingularization.LogRegularModels.Model k K} {I J :
   · rintro ⟨R, hR, hd, hf⟩
     exact ⟨R, hR, hd, (h R hR).symm ▸ hf⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_eq_spanIn_singleton_of_dominates (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {J : Desingularization.LogRegularModels.IdealSheaf k K} {R S : Subalgebra k K} {p : K}
     (hR : R ∈ X) (hJ : J R = Desingularization.LogRegularModels.spanIn R {p}) (hS : BirationalAlgebra.IsLocalSubalgebra S) (hSR : Desingularization.LogRegularModels.Dominates S R) : Desingularization.LogRegularModels.pullback X J S = Desingularization.LogRegularModels.spanIn S {p} := by
   rw [L.idls.pull_at hX hR hS hSR, hJ, spanIn_spanIn_of_le hSR.1]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_pullback_of_dominates {X : Desingularization.LogRegularModels.Model k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} {R S : Subalgebra k K} (hR : R ∈ X) (hSR : Desingularization.LogRegularModels.Dominates S R) {f : K}
     (hf : f ∈ J R) : f ∈ Desingularization.LogRegularModels.pullback X J S :=
   Submodule.subset_span ⟨R, hR, hSR, hf⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_monomials_of_dominates (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {π : Desingularization.LogRegularModels.IdealSheaf k K} {R₀ R S : Subalgebra k K} {p m : K}
     (hR₀ : R₀ ∈ X) (hπ : π R₀ = Desingularization.LogRegularModels.spanIn R₀ {p}) (hR : BirationalAlgebra.IsLocalSubalgebra R) (hRR₀ : Desingularization.LogRegularModels.Dominates R R₀) (hS : BirationalAlgebra.IsLocalSubalgebra S)
     (hSR : Desingularization.LogRegularModels.Dominates S R) (hm : m ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π) R) : m ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π) S := by
@@ -83,6 +92,7 @@ theorem mem_monomials_of_dominates (L : LocalAlgebraInputs k) {X : Desingulariza
   exact mem_monomials_of_mem_radical (pullback_eq_spanIn_singleton_of_dominates L hX hR₀ hπ hS (dominates_trans hSR hRR₀)) (hSR.1 hm.1) hm.2.1
     ⟨hSR.1 hpRR, n, mem_spanIn_singleton_iff.2 ⟨r, hSR.1 hr, e⟩⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_pos_of_mem_monomials (L : LocalAlgebraInputs k) {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} (hpp : IsPrincipalUniformizer F) {x R₀ : Subalgebra k K} {m : K}
     (hR₀ : R₀ ∈ F.X) (hxR₀ : Desingularization.LogRegularModels.Dominates x R₀) (hm : m ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback F.X F.π) x) {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube {x}) :
     0 < w.v m := by

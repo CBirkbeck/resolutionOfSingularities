@@ -11,12 +11,13 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t₀ : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem sameValueAt_of_eval_eq (hC : UntiltFieldIsValued V) (P Q : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t₀) (hξ : Q.ξ = P.ξ) (x : K') (hP : x ∈ P.R) (hQ : x ∈ Q.R)
     (h : Q.η ⟨x, hQ⟩ = hξ ▸ P.η ⟨x, hP⟩) : SameValueAt P Q x hP hQ := by
   obtain ⟨ξQ, dQ, RQ, ηQ, kQ⟩ := Q
   simp only at hξ
   subst hξ
-  haveI := (hC P.ξ P.dist).2.1
+  have := (hC P.ξ P.dist).2.1
   obtain ⟨⟨o1, o2⟩, hz⟩ := IsLocalization.surj (nonZeroDivisors (UntiltRing V P.ξ)) (P.η ⟨x, hP⟩)
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective o1
   obtain ⟨b, hb⟩ := Ideal.Quotient.mk_surjective (o2 : UntiltRing V P.ξ)
@@ -30,6 +31,7 @@ theorem sameValueAt_of_eval_eq (hC : UntiltFieldIsValued V) (P Q : Desingulariza
 namespace LaurentPresentationAt
 variable {P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t₀} {l : ℕ} (D : LaurentPresentationAt K P l)
 
+omit [FaithfulSMul k K'] in
 theorem twistedEval_algebraMap_eq_eval (hinj : Function.Injective (laurentEval (comapBase (K := K) P.R) D.v D.hv)) (γ : Fin l → (UntiltField V P.ξ)ˣ)
     (a : D.A) (β : K) (hβ : algebraMap K K' β = a) : D.twistedEval γ a = P.η ⟨a, D.subalgebra_le_supportRing a.2⟩ := by
   have hβR : β ∈ comapBase (K := K) P.R := mem_comapBase.2 (by rw [hβ]; exact D.subalgebra_le_supportRing a.2)
@@ -46,7 +48,7 @@ theorem mem_support_iff_mem_localizationAt_and_eval_eq (hC : UntiltFieldIsValued
     (f : K) (e : Fin l →₀ ℤ) (x : K') (hx : x = algebraMap K K' f * laurentMonomial D.v e) :
     (x ∈ P.R ↔ x ∈ localizationAt D.A 𝔮) ∧ ∀ (hP : x ∈ P.R) (hQ : x ∈ localizationAt D.A 𝔮),
       η ⟨x, hQ⟩ = P.η ⟨x, hP⟩ * ((∏ i, γ i ^ e i : (UntiltField V P.ξ)ˣ) : UntiltField V P.ξ) := by
-  haveI := (hC P.ξ P.dist).2.1
+  have := (hC P.ξ P.dist).2.1
   have h𝔮' : 𝔮 = RingHom.ker (D.twistedEval γ) := Ideal.ext fun a => (h𝔮 a).trans RingHom.mem_ker.symm
   subst h𝔮'
   have hp1 := RingHom.ker_isPrime (D.twistedEval 1)

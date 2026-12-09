@@ -20,6 +20,7 @@ variable {k K K' K'' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [
   [Algebra K K''] [Algebra K' K''] [IsScalarTower k K K''] [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [FaithfulSMul k K''] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.WeightIdealProductGenerators.spanIn_one_eq_unitIdeal : (fun R : Subalgebra k K'' => spanIn R {(1 : K'')}) = unitIdeal := by
   funext R; ext x
   change x ∈ spanIn R {1} ↔ x ∈ R

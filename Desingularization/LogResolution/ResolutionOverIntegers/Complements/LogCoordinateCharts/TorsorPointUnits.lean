@@ -4,7 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {Λ : Type u} [CommRing Λ]
 
-theorem isUnitIn_div_iff {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {R : Subalgebra Λ K} {x u : K} (hx : x ∈ R)
+theorem isUnitIn_div_iff {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {R : Subalgebra Λ K} {x u : K} (_ : x ∈ R)
     (hu : IsUnitIn R u) : IsUnitIn R (x / u) ↔ IsUnitIn R x := by
   constructor
   · intro h

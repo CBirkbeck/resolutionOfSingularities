@@ -11,6 +11,7 @@ theorem mul_pow_mul_pow_sub_eq_pow_mul_pow {S B x : ℝ} {q M : ℕ} (hq : q ≤
   conv_rhs => rw [← Nat.sub_add_cancel hq, pow_add]
   rw [mul_pow, mul_pow, mul_pow S B q]; ring
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isStable_idealNorm_eq_gammaRadius (L : LocalAlgebraInputs k) (C : NormCalculus k) (FC : FamilyResults k) (DE : BallFamilies.ExistsStableIdealNormEq k) (A : LocalizedFrame k) {s I p : Desingularization.LogRegularModels.IdealSheaf k A.K} {ν : ℕ}
     (hs : A.IsStable s) (hI : A.IsStable I) (hp : A.IsStable p) (hν : 1 ≤ ν) :
     ∃ (a b c E D : Desingularization.LogRegularModels.IdealSheaf k A.K) (d : ℕ), A.IsStable a ∧ A.IsStable b ∧ A.IsStable c ∧ A.IsStable E ∧ A.IsStable D ∧ 0 < d ∧

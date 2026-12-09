@@ -47,14 +47,14 @@ theorem coeffInSecondBlock_C (f : R) (m : σ →₀ ℕ) :
   rw [coeff_coeffInSecondBlock, coeff_C]
   by_cases hm : m = 0
   · subst hm
-    rw [if_pos rfl, coeff_C]
+    rw [ite_eq_left rfl, coeff_C]
     by_cases hd : d = 0
     · subst hd; simp
-    · rw [if_neg hd, if_neg]
+    · rw [ite_eq_right hd, ite_eq_right]
       intro h; apply hd
       have h2 := congrArg (fun x => (splitSum x).1) h
       simpa [splitSum_sumFinsuppEquivProdFinsupp_symm] using h2
-  · rw [if_neg hm, map_zero, if_neg]
+  · rw [ite_eq_right hm, map_zero, ite_eq_right]
     intro h; apply hm
     have h2 := congrArg (fun x => (splitSum x).2) h
     simpa [splitSum_sumFinsuppEquivProdFinsupp_symm] using h2
@@ -79,11 +79,11 @@ theorem coeffInSecondBlock_X_inl (i : σ) (m : σ →₀ ℕ) :
       rw [Equiv.apply_symm_apply]
       ext j <;> simp [Finsupp.single_apply]
   by_cases hm : m = 0
-  · rw [if_pos hm, coeff_X]
+  · rw [ite_eq_left hm, coeff_X]
     by_cases hd : d = Finsupp.single i 1
-    · rw [if_pos hd, if_pos (key.2 ⟨hd, hm⟩)]
-    · rw [if_neg hd, if_neg (fun h => hd (key.1 h).1)]
-  · rw [if_neg hm, map_zero, if_neg (fun h => hm (key.1 h).2)]
+    · rw [ite_eq_left hd, ite_eq_left (key.2 ⟨hd, hm⟩)]
+    · rw [ite_eq_right hd, ite_eq_right (fun h => hd (key.1 h).1)]
+  · rw [ite_eq_right hm, map_zero, ite_eq_right (fun h => hm (key.1 h).2)]
 
 open Classical in
 theorem coeffInSecondBlock_X_inr (i : σ) (m : σ →₀ ℕ) :
@@ -105,11 +105,11 @@ theorem coeffInSecondBlock_X_inr (i : σ) (m : σ →₀ ℕ) :
       rw [Equiv.apply_symm_apply]
       ext j <;> simp [Finsupp.single_apply]
   by_cases hm : m = Finsupp.single i 1
-  · rw [if_pos hm, coeff_one]
+  · rw [ite_eq_left hm, coeff_one]
     by_cases hd : d = 0
-    · rw [if_pos hd, if_pos (key.2 ⟨hd, hm⟩)]
-    · rw [if_neg hd, if_neg (fun h => hd (key.1 h).1)]
-  · rw [if_neg hm, map_zero, if_neg (fun h => hm (key.1 h).2)]
+    · rw [ite_eq_left hd, ite_eq_left (key.2 ⟨hd, hm⟩)]
+    · rw [ite_eq_right hd, ite_eq_right (fun h => hd (key.1 h).1)]
+  · rw [ite_eq_right hm, map_zero, ite_eq_right (fun h => hm (key.1 h).2)]
 
 end
 end Desingularization.SemistableReduction.CubeTranslations.SmallFiberBallsInvariant

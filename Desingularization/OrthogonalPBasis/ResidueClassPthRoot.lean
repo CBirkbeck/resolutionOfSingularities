@@ -16,9 +16,12 @@ def multiIndexMod (K : Fin n →₀ ℕ) : Fin n → Fin p := fun m => ⟨K m % 
 
 noncomputable def multiIndexDiv (p : ℕ) (K : Fin n →₀ ℕ) : Fin n →₀ ℕ := Finsupp.equivFunOnFinite.symm fun m => K m / p
 
+omit hp in
 @[simp] lemma finsuppOfResidues_apply (R : Fin n → Fin p) (m : Fin n) : finsuppOfResidues R m = R m := by simp [finsuppOfResidues]
+omit hp in
 @[simp] lemma multiIndexDiv_apply (K : Fin n →₀ ℕ) (m : Fin n) : multiIndexDiv p K m = K m / p := by simp [multiIndexDiv]
 
+omit hp in
 lemma mod_eq_iff_le_and_dvd_sub {k r : ℕ} (hr : r < p) :
     k % p = r ↔ r ≤ k ∧ p ∣ k - r := by
   constructor
@@ -40,6 +43,7 @@ lemma multiIndexDiv_smul_add (I : Fin n →₀ ℕ) (R : Fin n → Fin p) : mult
   simp only [multiIndexDiv_apply, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, finsuppOfResidues_apply]
   rw [Nat.mul_add_div hp.out.pos, Nat.div_eq_of_lt (R m).2, add_zero]
 
+omit hp in
 lemma prod_X_pow_eq_monomial {Ω : Type u} [CommRing Ω] (R : Fin n → Fin p) :
     (∏ m, (X m : MvPowerSeries (Fin n) Ω) ^ (R m : ℕ)) = monomial (finsuppOfResidues R) 1 := by
   classical
@@ -80,7 +84,7 @@ lemma coeff_monomial_mul_pow (R : Fin n → Fin p) (g : MvPowerSeries (Fin n) Ω
   · have hle : finsuppOfResidues R ≤ K := fun m => by
       have := congrFun hK m; simp only [multiIndexMod, Fin.ext_iff] at this
       simp only [finsuppOfResidues_apply]; rw [← this]; exact Nat.mod_le _ _
-    rw [if_pos hle, if_pos hK, one_mul, coeff_pow_char, if_pos]
+    rw [ite_eq_left hle, ite_eq_left hK, one_mul, coeff_pow_char, ite_eq_left]
     · rw [show multiIndexDiv p (K - finsuppOfResidues R) = multiIndexDiv p K from ?_]
       ext m
       have := congrFun hK m; simp only [multiIndexMod, Fin.ext_iff] at this
@@ -92,9 +96,9 @@ lemma coeff_monomial_mul_pow (R : Fin n → Fin p) (g : MvPowerSeries (Fin n) Ω
       have := congrFun hK m; simp only [multiIndexMod, Fin.ext_iff] at this
       simp only [Finsupp.tsub_apply, finsuppOfResidues_apply]
       exact ((mod_eq_iff_le_and_dvd_sub (R m).2).mp this).2
-  · rw [if_neg hK]
+  · rw [ite_eq_right hK]
     split_ifs with hle
-    · rw [one_mul, coeff_pow_char, if_neg]
+    · rw [one_mul, coeff_pow_char, ite_eq_right]
       intro hdiv
       apply hK
       funext m; ext
@@ -111,9 +115,11 @@ variable {n p : ℕ} [hp : Fact p.Prime] {Ω : Type u} [NormedField Ω] [IsUltra
 noncomputable def pthRoot [IsAlgClosed Ω] (w : Ω) : Ω :=
   Classical.choose (IsAlgClosed.exists_pow_nat_eq w hp.out.pos)
 
+omit [IsUltrametricDist Ω] [CharP Ω p] in
 lemma pthRoot_pow [IsAlgClosed Ω] (w : Ω) : pthRoot (p := p) w ^ p = w :=
   Classical.choose_spec (IsAlgClosed.exists_pow_nat_eq w hp.out.pos)
 
+omit [IsUltrametricDist Ω] [CharP Ω p] in
 lemma norm_pthRoot_le [IsAlgClosed Ω] (w : Ω) : ‖pthRoot (p := p) w‖ ≤ max 1 ‖w‖ := by
   by_contra h
   push Not at h
@@ -128,21 +134,25 @@ noncomputable def residueClassPthRoot [IsAlgClosed Ω] (f : MvPowerSeries (Fin n
     MvPowerSeries (Fin n) Ω :=
   fun I => pthRoot (p := p) (coeff (p • I + finsuppOfResidues R) f)
 
+omit [IsUltrametricDist Ω] [CharP Ω p] in
 lemma coeff_residueClassPthRoot [IsAlgClosed Ω] (f : MvPowerSeries (Fin n) Ω) (R : Fin n → Fin p) (I : Fin n →₀ ℕ) :
     coeff I (residueClassPthRoot f R) = pthRoot (p := p) (coeff (p • I + finsuppOfResidues R) f) := by
   rw [coeff_apply]; rfl
 
+omit [IsUltrametricDist Ω] in
 lemma coeff_sum_monomial_mul_pow (g : (Fin n → Fin p) → MvPowerSeries (Fin n) Ω) (K : Fin n →₀ ℕ) :
     coeff K (∑ R, monomial (finsuppOfResidues R) 1 * g R ^ p) = (coeff (multiIndexDiv p K) (g (multiIndexMod (p := p) K))) ^ p := by
   rw [map_sum]
   simp_rw [coeff_monomial_mul_pow]
   rw [Finset.sum_ite_eq]; simp
 
+omit [IsUltrametricDist Ω] in
 lemma eq_sum_monomial_mul_residueClassPthRoot_pow [IsAlgClosed Ω] (f : MvPowerSeries (Fin n) Ω) :
     f = ∑ R : Fin n → Fin p, monomial (finsuppOfResidues R) 1 * residueClassPthRoot f R ^ p := by
   ext K
   rw [coeff_sum_monomial_mul_pow, coeff_residueClassPthRoot, pthRoot_pow (p := p), smul_multiIndexDiv_add_multiIndexMod]
 
+omit [IsUltrametricDist Ω] [CharP Ω p] in
 lemma hasBoundedCoeffs_residueClassPthRoot [IsAlgClosed Ω] {f : MvPowerSeries (Fin n) Ω} (hf : HasBoundedCoeffs f) (R : Fin n → Fin p) :
     HasBoundedCoeffs (residueClassPthRoot f R) := by
   obtain ⟨C, hC⟩ := hf
@@ -150,10 +160,12 @@ lemma hasBoundedCoeffs_residueClassPthRoot [IsAlgClosed Ω] {f : MvPowerSeries (
     rw [coeff_residueClassPthRoot]
     exact (norm_pthRoot_le _).trans (max_le_max le_rfl (hC _))⟩
 
+omit [IsUltrametricDist Ω] in
 lemma hasBoundedCoeffs_monomial (K : Fin n →₀ ℕ) : HasBoundedCoeffs (monomial K (1 : Ω)) := by
   classical
   exact ⟨1, fun I => by rw [coeff_monomial]; split_ifs <;> simp⟩
 
+omit [CharP Ω p] hp in
 lemma hasBoundedCoeffs_sum_monomial_mul_pow (g : (Fin n → Fin p) → MvPowerSeries (Fin n) Ω) (hg : ∀ R, HasBoundedCoeffs (g R)) :
     HasBoundedCoeffs (∑ R, monomial (finsuppOfResidues R) 1 * g R ^ p) :=
   hasBoundedCoeffs_sum _ _ fun R _ => hasBoundedCoeffs_mul (hasBoundedCoeffs_monomial _) (hasBoundedCoeffs_pow (hg R) p)

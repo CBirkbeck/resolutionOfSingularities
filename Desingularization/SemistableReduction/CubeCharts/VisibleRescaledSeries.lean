@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem extendsFixing_apply_eq_map {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {ι σ : Type} {i : K →ₐ[k] K'}
     {v : ι → K'} {τ : K → MvPowerSeries σ K} {τ' : K' → MvPowerSeries σ K'} (h : ExtendsFixing i v τ τ') (f : K) :
     τ' (i f) = MvPowerSeries.map (i : K →+* K') (τ f) := by
@@ -15,6 +16,7 @@ theorem extendsFixing_apply_eq_map {K K' : Type u} [Field K] [Algebra k K] [Fiel
   rw [coeff_map]
   exact h.1 f d
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isDeformation_mul_one_add_X (hDeformationExtensionProperties : DeformationExtensionProperties k) {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {ι : Type}
     [DecidableEq ι] (i : K →ₐ[k] K') (v : ι → K') (hind : AlgebraicIndependent i.fieldRange v)
     (hgen : IntermediateField.adjoin k (Set.range i ∪ Set.range v) = ⊤) (a : ι) :
@@ -27,6 +29,7 @@ theorem exists_isDeformation_mul_one_add_X (hDeformationExtensionProperties : De
     (fun f => by rw [hψ, constantCoeff_C]) (fun b => by split_ifs <;> simp)
   exact ⟨θ, hθm, fun f => by rw [hθi, hψ], hθv⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsToUnitMultiple_div (hSA : CoeffSpanProperties k) {K : Type u} [Field K] [Algebra k K] {σ : Type} {S : Subalgebra k K}
     {τ : SeriesAlgHom k K σ} {a b : K} (ha : MapsToUnitMultiple (S : Set K) τ a) (hb : MapsToUnitMultiple (S : Set K) τ b) (hb0 : b ≠ 0) :
     MapsToUnitMultiple (S : Set K) τ (a / b) := by
@@ -40,6 +43,7 @@ theorem rescaleSeries_one {K : Type u} [Field K] {σ : Type} (τ : K → MvPower
   rw [coeff_rescale_const]
   simp
 
+omit [Desingularization.PerfectBaseField k] in
 theorem movesVisibly_rescaleSeries_of_axis {K : Type u} [Field K] [Algebra k K] {σ : Type} {q : K → MvPowerSeries σ K}
     {α : K → MvPowerSeries Unit K} (l : σ)
     (hcoef : ∀ f (a : ℕ), coeff (Finsupp.single l a) (q f) = coeff (Finsupp.single () a) (α f))

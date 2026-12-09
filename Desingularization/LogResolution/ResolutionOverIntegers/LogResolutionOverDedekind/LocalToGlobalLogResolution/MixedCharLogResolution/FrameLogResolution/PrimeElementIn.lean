@@ -41,7 +41,7 @@ theorem prod_notMem_spanIn_singleton {x : K} (hpr : IsPrimeElementIn R x) (hx : 
     · exact hn a (Finset.mem_insert_self a s) h1
     · exact ih (fun i hi => hf i (Finset.mem_insert_of_mem hi)) (fun i hi => hn i (Finset.mem_insert_of_mem hi)) h1
 
-theorem pow_card_mem_spanIn_prod {ι : Type*} (s : Finset ι) (f : ι → K) {w : K} (hw : w ∈ R)
+theorem pow_card_mem_spanIn_prod {ι : Type*} (s : Finset ι) (f : ι → K) {w : K} (_ : w ∈ R)
     (h : ∀ i ∈ s, w ∈ spanIn R {f i}) : w ^ s.card ∈ spanIn R {∏ i ∈ s, f i} := by
   classical
   induction s using Finset.induction_on with
@@ -59,14 +59,16 @@ section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 variable {R : Subalgebra k K} {πR : Set K}
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_boundaryEquation_eq (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) (i : Fin C.r) :
     spanIn R {C.boundaryEquation i} = spanIn R (Subtype.val '' ({MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS) (Sum.inl i)} : Set R)) := by
   rw [Set.image_singleton]; rfl
 
+omit [FaithfulSMul k K] in
 theorem isPrimeElementIn_boundaryEquation (hpt : IsChartPoint R) (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) (i : Fin C.r) : IsPrimeElementIn R (C.boundaryEquation i) := by
   intro a b ha hb h
-  haveI := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
-  haveI := MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hpt
+  have := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
+  have := MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hpt
   have hp := MonomialDegreeIdeal.isPrime_span_image_comp_inl (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS)) (MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS)
     (MonomialDegreeIdeal.span_maximalIdealGenerators C hS) C.dim {i}
   rw [Set.image_singleton] at hp
@@ -76,10 +78,11 @@ theorem isPrimeElementIn_boundaryEquation (hpt : IsChartPoint R) (C : LogCoordin
   · exact Or.inl ((MonomialDegreeIdeal.coe_mem_spanIn_iff _ ⟨a, ha⟩).2 h1)
   · exact Or.inr ((MonomialDegreeIdeal.coe_mem_spanIn_iff _ ⟨b, hb⟩).2 h1)
 
+omit [FaithfulSMul k K] in
 theorem boundaryEquation_notMem_spanIn (hpt : IsChartPoint R) (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) {i l : Fin C.r} (hil : l ≠ i) :
     C.boundaryEquation l ∉ spanIn R {C.boundaryEquation i} := by
-  haveI := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
-  haveI := MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hpt
+  have := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
+  have := MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hpt
   have h := MonomialDegreeIdeal.notMem_span_image_comp_inl (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS)) (MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS)
     (MonomialDegreeIdeal.span_maximalIdealGenerators C hS) C.dim (S := {i}) (i := l) (by simpa using hil)
   rw [Set.image_singleton] at h
@@ -87,8 +90,9 @@ theorem boundaryEquation_notMem_spanIn (hpt : IsChartPoint R) (C : LogCoordinate
   intro hm
   exact h ((MonomialDegreeIdeal.coe_mem_spanIn_iff _ (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS) (Sum.inl l))).1 hm)
 
+omit [FaithfulSMul k K] in
 theorem boundaryEquation_mem_nonUnitsIn (hpt : IsChartPoint R) (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) (i : Fin C.r) : C.boundaryEquation i ∈ nonUnitsIn R := by
-  haveI := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
+  have := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
   have h := MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS (Sum.inl i)
   refine ⟨MonomialDegreeIdeal.boundaryEquation_mem C hS i, fun hu => ?_⟩
   have h2 := (NormalAffineChart.isUnitIn_iff_isUnit (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS) (Sum.inl i))).1 hu
@@ -115,6 +119,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {R : Subalgebra k K}
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_singleton_of_mem_nonUnitsIn {O : Subalgebra k K} (hRO : R ≤ O) (hval : IsValuationSubalgebra O) [IsNoetherianRing O]
     (hcen : ∀ t ∈ O, ∃ s ∈ R, IsUnitIn O s ∧ s * t ∈ R) {x : K} (hxO : x ∈ nonUnitsIn O) (hx0 : x ≠ 0)
     (hpr : IsPrimeElementIn R x) (hxnu : x ∈ nonUnitsIn R) {z : K} (hz : z ∈ R) (hzO : z ∈ nonUnitsIn O) : z ∈ spanIn R {x} := by
@@ -154,6 +159,7 @@ theorem mem_spanIn_singleton_of_mem_nonUnitsIn {O : Subalgebra k K} (hRO : R ≤
     exact (mul_mem_nonUnitsIn (hRO hr) hxO).2 hsU
   · exact mem_spanIn_singleton_of_pow_mem hpr hxnu hz n h
 
+omit [FaithfulSMul k K] in
 theorem le_of_forall_mem_nonUnitsIn {O O' : Subalgebra k K} (hRO' : R ≤ O') (hcen : ∀ t ∈ O, ∃ s ∈ R, IsUnitIn O s ∧ s * t ∈ R)
     (hP : ∀ z ∈ R, z ∈ nonUnitsIn O' → z ∈ nonUnitsIn O) : O ≤ O' := by
   intro t ht

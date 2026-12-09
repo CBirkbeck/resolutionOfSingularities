@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballAddsIndependentPair_of_taylorBall (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) (hNormBlowupChartDescription : BirationalAlgebra.NormalizedBlowupChartDescription k)
     (hvt : BirationalAlgebra.ValuativeCriterion k) (hicl : BirationalAlgebra.IntegralClosureProperties k) (hpt : BirationalAlgebra.SeminormPointProperties k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hlf : Cubes.LocalizationProperties k)
     (hCh : PresentationChainWordProperties k) (hSA : CoeffSpanProperties k) (hDeformationExtension : DeformationExtensionProperties k) (hLogChartBallPresentation : LogChartBallPresentationProperties k) : BallRankConditions.BallAddsIndependentPair k := by
@@ -18,7 +19,7 @@ theorem ballAddsIndependentPair_of_taylorBall (hb : BirationalAlgebra.Subalgebra
   obtain ⟨R₀, hR₀, hdom, hloc, hmono, hspan, hER⟩ := exists_dominates_span_eq_of_pull_eq_span hb hV hI hset hE hz hg
   have hg0 : g ≠ 0 := hmono.2.1
   have hgz : g ∈ z := hmono.1
-  haveI : IsLocalRing z := AddedVariables.isLocalRing_of_isLocalSubalgebra hloc
+  have : IsLocalRing z := AddedVariables.isLocalRing_of_isLocalSubalgebra hloc
   obtain ⟨h, hhz, hfh⟩ := exists_mem_eq_mul_of_valuation_le_idealNorm hb hV hI hvt hicl hpt hset hE hz hg hf'
   have hfg : i f = g * h := by rw [hfh, mul_comm]
   have hmod : Cf.IsNormalizedBlowupModel Cf.X := (hM.self Cf).1
@@ -109,7 +110,7 @@ theorem ballAddsIndependentPair_of_taylorBall (hb : BirationalAlgebra.Subalgebra
       have hYu : HasUnitCoeff z (Y - constantPartInAddedVars Y) := by
         refine ⟨inrMultiIndex e, ?_⟩
         rw [map_sub, coeff_inrMultiIndex_constantPartInAddedVars he, sub_zero, hYdef, map_add, ← hde, coeff_inrMultiIndex_compExpand hmw, coeff_one,
-          if_neg (inrMultiIndex_ne_zero he), add_zero]
+          ite_eq_right (inrMultiIndex_ne_zero he), add_zero]
         exact hue
       refine ⟨PairScaling.hasCoeffsIn_mul hG hY, hG, ⟨0, hbG0⟩, ?_⟩
       rw [mul_mul_constantPart_sub_eq]

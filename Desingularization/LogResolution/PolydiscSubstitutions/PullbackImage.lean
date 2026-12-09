@@ -35,14 +35,14 @@ noncomputable def pullbackImage (g : P ≃+* P) (τ W : Fin j → Desingularizat
 
 lemma mem_substImage {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hW : IsAdmissible W) {y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} :
     y ∈ substImage W ↔ ∃ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs h ∧ y = Desingularization.NonarchimedeanAnalysis.Polydisc.comp W h := by
-  rw [substImage, dif_pos hW, RingHom.mem_range]
+  rw [substImage, dite_eq_left hW, RingHom.mem_range]
   constructor
   · rintro ⟨x, rfl⟩; exact ⟨x, x.2, rfl⟩
   · rintro ⟨h, hh, rfl⟩; exact ⟨⟨h, hh⟩, rfl⟩
 
 lemma mem_pullbackImage {g : P ≃+* P} {τ W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsAdmissible τ) (hW : IsAdmissible W) {y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} :
     y ∈ pullbackImage g τ W ↔ ∃ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs h ∧ y = pullback g τ (Desingularization.NonarchimedeanAnalysis.Polydisc.comp W h) := by
-  rw [pullbackImage, dif_pos ⟨hτ, hW⟩, Subring.mem_map]
+  rw [pullbackImage, dite_eq_left ⟨hτ, hW⟩, Subring.mem_map]
   constructor
   · rintro ⟨x, hx, rfl⟩
     rw [Subring.mem_comap, mem_substImage hW] at hx
@@ -60,6 +60,7 @@ lemma pullback_sum_mul (g : P ≃+* P) {τ : Fin j → Desingularization.Nonarch
   rw [e, ← pullbackHom_apply g hτ, map_sum]
   simp only [map_mul, pullbackHom_apply]
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma pullback_zero (g : P ≃+* P) (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : pullback g τ 0 = 0 := by
   simp [pullback, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero]
 

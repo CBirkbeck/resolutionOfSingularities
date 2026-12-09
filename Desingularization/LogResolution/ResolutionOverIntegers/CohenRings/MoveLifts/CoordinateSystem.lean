@@ -103,9 +103,9 @@ theorem mem_integralClosureIdeal_of_mem {R : Subalgebra k K} {I : Set K} {x : K}
   refine ⟨1, fun i => if i = 1 then -x else 0, one_pos, fun i => ?_, by simp⟩
   by_cases h : i = 1
   · subst h
-    simp only [if_true, pow_one]
+    simp only [ite_true, pow_one]
     exact Submodule.neg_mem _ (Submodule.subset_span hx)
-  · simp only [h, if_false]
+  · simp only [h, ite_false]
     exact Submodule.zero_mem _
 
 end
@@ -113,6 +113,7 @@ end
 section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] [Desingularization.LogResolution.FFiniteCharPos k] {j : ℕ} {F : TorusVarietyWithBoundary k K j}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_subset_spanIn_radius_pow (D : MixedChartData F) {R : Subalgebra k K} (_hR : R ∈ F.X) :
     pullback F.X F.π R ⊆ spanIn R {D.T ^ D.r₀} := by
   intro f hf
@@ -123,19 +124,23 @@ theorem pullback_subset_spanIn_radius_pow (D : MixedChartData F) {R : Subalgebra
   obtain ⟨c, hc, rfl⟩ := mem_spanIn_singleton_iff.1 ((D.π_eq R' hR').2 hg)
   exact mem_spanIn_singleton_iff.2 ⟨c, hd.1 hc, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem radius_pow_boundaryExponent_mem_pullback (D : MixedChartData F) {R : Subalgebra k K} (hR : R ∈ F.X) : D.T ^ D.r₀ ∈ pullback F.X F.π R :=
   Submodule.subset_span ⟨R, hR, dominates_refl R, (D.π_eq R hR).1⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mul_mem_pullback {R : Subalgebra k K} {c x : K} (hc : c ∈ R) (hx : x ∈ pullback F.X F.π R) :
     c * x ∈ pullback F.X F.π R :=
   mul_mem_spanIn hc hx
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem expansion_torusCoord_eq_C {r : ℕ} {C : MixedCoordinates K r} {T : K} {p : LocalPresentation k K} (hp : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.IsMixedTaylorPresentation C T p) {Y : Fin r → K}
     (hY : C.X = Y) : ∀ x, p.τ (Y x) = MvPowerSeries.C (Y x) := by
   subst hY
   obtain ⟨-, -, -, h, -⟩ := hp
   exact h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem expansion_mul_radius_pow {r : ℕ} {C : MixedCoordinates K r} {T : K} {p : LocalPresentation k K} (hp : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.IsMixedTaylorPresentation C T p) (c : K) (n : ℕ) :
     p.τ (c * T ^ n) = p.τ c * MvPowerSeries.C (T ^ n) := by
   rw [map_mul, map_pow, ← hp.1, p.apply_radius, map_pow]
@@ -168,6 +173,7 @@ noncomputable def CoordinateSystem.presentation (hE : Desingularization.LogResol
 theorem CoordinateSystem.isMixedTaylorPresentation_presentation (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.ExistsMixedPresentation k) (S : CoordinateSystem D) (i : D.ι) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.IsMixedTaylorPresentation (S.co i) D.T (S.presentation hE i) :=
   Classical.choose_spec (hE K (S.co i) D.T (S.sep i) (by rw [S.X_eq i]; exact D.T_X))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem CoordinateSystem.isAdaptedToChart_of_isMixedTaylorPresentation (S : CoordinateSystem D) (i : D.ι) {p : LocalPresentation k K} (hp : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.IsMixedTaylorPresentation (S.co i) D.T p) :
     p.IsAdaptedToChart (D.A i) :=
   S.aff i p hp
@@ -238,6 +244,7 @@ end
 section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] [Desingularization.LogResolution.FFiniteCharPos k] {j : ℕ} {F : TorusVarietyWithBoundary k K j} {D : MixedChartData F}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem one_mem_boundaryIdeal_of_isUnitIn_radius {i : D.ι} {R : Subalgebra k K} (hRi : R ∈ spec (D.A i)) (hu : IsUnitIn R D.T) :
     (1 : K) ∈ F.π R := by
   obtain ⟨G0, -, -, -, hG0⟩ := F.idl (D.A i) (D.chart i).1 (D.chart i).2

@@ -8,6 +8,7 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem jacDetSubstEqMul (n : ℕ) : JacDetSubstEqMul (p := p) (O := O) n := by
   intro E Θ _ hΘ
   unfold jacobianDet

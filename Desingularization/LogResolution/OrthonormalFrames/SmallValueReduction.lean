@@ -31,6 +31,7 @@ def SmallValueReducesModVanishing (K' : Subfield P) (x : Fin M → P) : Prop :=
     ‖MvPolynomial.eval₂ K'.subtype x G‖ < 1 → ∃ (r : ℕ) (Rs Hs : Fin r → MvPolynomial (Fin M) K'),
       (∀ s, MvPolynomial.eval₂ K'.subtype x (Rs s) = 0) ∧ ∀ I, ‖(G - ∑ s, Hs s * Rs s).coeff I‖ < 1
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma norm_subtype_le (c : K') : ‖(K'.subtype c)‖ ≤ ‖c‖ := le_rfl
 
 lemma exists_relation_coeff_norm_le_lt_one (hx : ∀ a, ‖x a‖ ≤ 1) (hφ : ∀ c, ‖φ c‖ ≤ ‖c‖) (hz : ∀ a, ‖z a‖ ≤ 1)
@@ -69,7 +70,7 @@ lemma exists_relation_coeff_norm_le_lt_one (hx : ∀ a, ‖x a‖ ≤ 1) (hφ : 
   · intro I
     have e : coeff I (g - (S : MvPowerSeries (Fin M) K')) =
         (coeff I g - coeff I (Q : MvPowerSeries (Fin M) K')) + (Q - S).coeff I := by
-      rw [map_sub, MvPolynomial.coeff_coe, MvPolynomial.coeff_coe, MvPolynomial.coeff_sub]; ring
+      rw [map_sub, MvPolynomial.coeff_coe, MvPolynomial.coeff_coe, AddMonoidAlgebra.coeff_sub_apply]; ring
     rw [e]
     exact (IsUltrametricDist.norm_add_le_max _ _).trans
       (max_le_max (hQ I) (hθ I))

@@ -15,15 +15,18 @@ def spanMulTruncMonomial {r : ℕ} (P : Subalgebra E Rg) (β : Fin r → Rg) : S
 variable {r : ℕ} (P : Subalgebra E Rg) (β : Fin r → Rg)
   (hβ : ∀ j, β j ^ p ∈ Subalgebra.toSubmodule P ⊔ span E (Set.range β))
 
+omit [Fact (Nat.Prime p)] in
 theorem truncMonomial_eq_pow_mul_prod_erase (k : Fin r → Fin p) (j : Fin r) :
     truncMonomial p β k = β j ^ (k j : ℕ) * ∏ i ∈ Finset.univ.erase j, β i ^ (k i : ℕ) :=
   (Finset.mul_prod_erase Finset.univ (fun i => β i ^ (k i : ℕ)) (Finset.mem_univ j)).symm
 
+omit [Fact (Nat.Prime p)] in
 theorem prod_erase_update_pow [DecidableEq (Fin r)] (k : Fin r → Fin p) (j : Fin r) (a : Fin p) :
     ∏ i ∈ Finset.univ.erase j, β i ^ ((Function.update k j a i : Fin p) : ℕ) =
       ∏ i ∈ Finset.univ.erase j, β i ^ (k i : ℕ) :=
   Finset.prod_congr rfl (fun i hi => by rw [Function.update_of_ne (Finset.ne_of_mem_erase hi)])
 
+omit [Fact (Nat.Prime p)] in
 theorem truncMonomial_update_succ (k : Fin r → Fin p) (j : Fin r) (h : (k j : ℕ) + 1 < p) :
     truncMonomial p β (Function.update k j ⟨k j + 1, h⟩) = truncMonomial p β k * β j := by
   classical
@@ -50,6 +53,7 @@ theorem sum_update_zero_add (k : Fin r → Fin p) (j : Fin r) :
   simp only [Function.update_self]
   ring
 
+omit [Fact (Nat.Prime p)] in
 theorem mul_truncMonomial_mem_spanMulTruncMonomial (x : Rg) (hx : x ∈ P) (k : Fin r → Fin p) : x * truncMonomial p β k ∈ spanMulTruncMonomial p P β :=
   subset_span ⟨x, hx, k, rfl⟩
 
@@ -94,6 +98,7 @@ theorem generator_mul_mem_spanMulTruncMonomial (j : Fin r) {y : Rg} (hy : y ∈ 
   | add a b _ _ ha hb => rw [mul_add]; exact add_mem ha hb
   | smul c a _ ha => rw [mul_smul_comm]; exact smul_mem _ _ ha
 
+omit [Fact (Nat.Prime p)] in
 theorem mul_mem_spanMulTruncMonomial_of_mem {x : Rg} (hx : x ∈ P) {y : Rg} (hy : y ∈ spanMulTruncMonomial p P β) : x * y ∈ spanMulTruncMonomial p P β := by
   induction hy using Submodule.span_induction with
   | mem w hw =>
@@ -121,6 +126,7 @@ theorem mem_spanMulTruncMonomial_of_mem_adjoin {f : Rg} (hf : f ∈ Algebra.adjo
   | add a b _ _ ha hb => exact fun y hy => by rw [add_mul]; exact add_mem (ha y hy) (hb y hy)
   | mul a b _ _ ha hb => exact fun y hy => by rw [mul_assoc]; exact ha _ (hb y hy)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_sum_mul_truncMonomial_of_mem {f : Rg} (hf : f ∈ spanMulTruncMonomial p P β) :
     ∃ x : (Fin r → Fin p) → Rg, (∀ k, x k ∈ P) ∧ f = ∑ k, x k * truncMonomial p β k := by
   classical

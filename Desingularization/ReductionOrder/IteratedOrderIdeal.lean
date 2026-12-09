@@ -51,13 +51,13 @@ def iteratedOrderIdeal (M : ℕ) : Ideal (MvPowerSeries τ (MvPowerSeries (Fin j
   carrier := {F | ∀ K J, K.degree + J.degree < M → coeff J (coeff K F) = 0}
   add_mem' := by
     intro a b ha hb K J h
-    simp only [Set.mem_setOf_eq] at ha hb
+    simp only [Set.mem_ofPred_eq] at ha hb
     rw [map_add, map_add, ha K J h, hb K J h, add_zero]
   zero_mem' := by intro K J _; simp
   smul_mem' := by
     intro c F hF K J h
     classical
-    simp only [Set.mem_setOf_eq] at hF
+    simp only [Set.mem_ofPred_eq] at hF
     rw [smul_eq_mul, coeff_mul, map_sum]
     refine Finset.sum_eq_zero fun x hx => ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx

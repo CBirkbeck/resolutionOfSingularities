@@ -115,6 +115,7 @@ noncomputable def tiltSide (hB : FrobeniusLiftBase Λ p κ red₀ s₀ t φ) (bx
 section
 variable {n : ℕ} {S : Type u} [CommRing S] {C : StrictLogChart p n S} {k L : Type u} [CommRing k] [Field L] [Algebra k L] [FaithfulSMul k L]
 
+omit [CharP κ p] in
 theorem pullback_eq_boundaryIdeal_of_mem_blowupModel (sd : DoubleChartSide p C κ k L) {j : ℕ} (G : EquivariantBoundaryVariety k L j) (hsub : spec sd.R ⊆ G.X)
     (hpi : ∀ R ∈ spec sd.R, pullback G.X G.π R = spanIn R {(sd.π : L)}) (po : sd.HasCenters V) {R' : Subalgebra k L} (hR' : R' ∈ sd.blowupModel) :
     pullback G.X G.π R' = sd.boundaryIdeal R' := by
@@ -124,11 +125,13 @@ theorem pullback_eq_boundaryIdeal_of_mem_blowupModel (sd : DoubleChartSide p C �
 theorem isDistinguished_definingEquation {j : S →+* WittVector p O} (hj : LiesOnChart V C j) : IsDistinguished V (j (C.definingEquation p)) :=
   hj.elim fun τ₀ h => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.liftEquationIsDistinguished V n S C j τ₀ h
 
+omit [CharP κ p] [FaithfulSMul k L] in
 theorem apply_uniformizer_ne_zero_of_hasValuesOf (sd : DoubleChartSide p C κ k L) {j : S →+* WittVector p O} {w : LocalSeminorm k L} (hj : LiesOnChart V C j) (hw : sd.HasValuesOf V w j) :
     w.v sd.π ≠ 0 := by
   rw [hw.2 sd.π C.monomial sd.hπ.symm]
   exact_mod_cast hj.elim fun _ h => untiltNorm_monomial_ne_zero_of_isLift V h (isDistinguished_definingEquation hj)
 
+omit [CharP κ p] in
 theorem isCenter_of_isCenter_of_valuation_lt_iff (sd : DoubleChartSide p C κ k L) (hG : GradingProperties k) (po : sd.HasCenters V) {j j' : S →+* WittVector p O} {w w' : LocalSeminorm k L}
     {R' : Subalgebra k L}
     (hj : LiesOnChart V C j) (hj' : LiesOnChart V C j') (hw : sd.HasValuesOf V w j) (hw' : sd.HasValuesOf V w' j')
@@ -191,10 +194,12 @@ theorem untiltSide_hasValuesOf_of_liesOver {P : UntiltPoint V Λ K t} {j : D.S �
     (untiltSide hB bx h).HasValuesOf V w j :=
   ⟨fun x hx => hw.1 ▸ hP.1 ⟨x, hx⟩, fun a s hs => (hw.2 _).trans (NormFunctionTransfer.seminorm_affineRing_eq_untiltNorm_of_isChartLift V D P j hP a s hs)⟩
 
+omit [Fact (Nat.Prime p)] [IsLocalRing Λ] [CharP κ p] [FaithfulSMul Λ K] in
 theorem mk_eq_inclusion_iff {s : D.S} {a : D.Rb} : Ideal.Quotient.mk _ s = D.toTiltChartPresentation.ι a ↔ Ideal.Quotient.mk _ s = D.ιb a :=
   ⟨fun e => (Ideal.quotEquivOfEq (by rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.tiltChart_definingEquation])).injective e,
     fun e => congrArg (Ideal.quotEquivOfEq (by rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.tiltChart_definingEquation])) e⟩
 
+omit [FaithfulSMul Λ K] in
 theorem tiltSide_hasValuesOf_of_liesOver {τP : TiltPoint V κ Kb} {j : D.S →+* WittVector p O} {w : LocalSeminorm κ Kb}
     (hP : D.IsChartForm V τP ((WittVector.constantCoeff).comp j)) (hw : τP.LiesOver w) :
     (tiltSide hB bx h).HasValuesOf V w j :=
@@ -204,13 +209,16 @@ theorem tiltSide_hasValuesOf_of_liesOver {τP : TiltPoint V κ Kb} {j : D.S →+
 include hB in
 theorem exists_over_untiltPoint (P : UntiltPoint V Λ K t) : ∃ w, P.LiesOver w := FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.untiltPointHasSeminorm Λ hB K p O V (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V) P
 
+omit [IsLocalRing Λ] [CharP κ p] [FaithfulSMul Λ K] in
 theorem exists_over_tiltPoint {τP : TiltPoint V κ Kb} {τ : D.S →+* O} (hP : D.IsChartForm V τP τ) : ∃ w, τP.LiesOver w :=
   NormFunctionTransfer.exists_liesOver_of_seminorm_le_one V τP (NormFunctionTransfer.seminorm_algebraMap_le_one_of_isChartForm V D τP τ hP)
 
 include hB in
+omit [FaithfulSMul Λ K] in
 theorem exists_untiltPoint_isChartLift (hAC : MonicPolynomialsHaveRoots V) {j : D.S →+* WittVector p O} (hj : LiesOnChart V D.C j) : ∃ P : UntiltPoint V Λ K t, D.IsChartLift V P j :=
   hj.elim fun τ₀ h' => existsUntiltPointOfLift_of_untiltNormIsValuation V Λ K κ Kb hB (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V) hAC D j τ₀ h' (isDistinguished_definingEquation hj)
 
+omit [IsLocalRing Λ] [CharP κ p] [FaithfulSMul Λ K] in
 theorem exists_tiltPoint_isChartForm {j : D.S →+* WittVector p O} (hj : LiesOnChart V (tiltChart D.C) j) :
     ∃ τP : TiltPoint V κ Kb, D.IsChartForm V τP ((WittVector.constantCoeff).comp j) :=
   existsTiltPointOfChartPoint V Λ K κ Kb D _ (isTiltPoint_comp_of_liesOnChart_tiltChart hj)
@@ -221,6 +229,7 @@ theorem isCenterOfUntiltPointIn_iff_untiltSide_isCenter (po : (untiltSide hB bx 
   ⟨fun ⟨a, w, hw, c⟩ => ⟨a, w, untiltSide_hasValuesOf_of_liesOver hB bx h hP hw, c⟩, fun c => (exists_over_untiltPoint hB P).elim fun w hw =>
     ⟨c.1, w, hw, po.any j R' w hP.2.1 c (untiltSide_hasValuesOf_of_liesOver hB bx h hP hw)⟩⟩
 
+omit [FaithfulSMul Λ K] in
 theorem isCenterOfTiltPointIn_iff_tiltSide_isCenter (po : (tiltSide hB bx h).HasCenters V) {τP : TiltPoint V κ Kb} {j : D.S →+* WittVector p O} (hj : LiesOnChart V (tiltChart D.C) j)
     (hP : D.IsChartForm V τP ((WittVector.constantCoeff).comp j)) (R' : Subalgebra κ Kb) :
     IsCenterOfTiltPointIn (normalizedBlowup (spec D.Rb) fun R => spanIn R (Tb : Set Kb)) τP R' ↔ (tiltSide hB bx h).IsCenter V j R' :=
@@ -234,6 +243,7 @@ theorem iSup_eq_untiltMaxNorm_of_untiltSide_hasValuesOf {P : UntiltPoint V Λ K 
     obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (D.ι ⟨f, h.mp.1 f hf⟩)
     exact (hw.2 ⟨f, h.mp.1 f hf⟩ s hs).trans (NormFunctionTransfer.seminorm_affineRing_eq_untiltNorm_of_isChartLift V D P j hP ⟨f, h.mp.1 f hf⟩ s hs).symm
 
+omit [FaithfulSMul Λ K] in
 theorem iSup_eq_tiltMaxNorm_of_tiltSide_hasValuesOf {τP : TiltPoint V κ Kb} {j : D.S →+* WittVector p O} {w : LocalSeminorm κ Kb}
     (hP : D.IsChartForm V τP ((WittVector.constantCoeff).comp j))
     (hw : (tiltSide hB bx h).HasValuesOf V w j) : ⨆ f ∈ Tb, w.v f = tiltMaxNorm τP Tb :=

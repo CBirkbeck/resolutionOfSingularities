@@ -11,6 +11,7 @@ variable {σ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 def CoeffsMem (N : Subfield P) (p : Polynomial P) : Prop := ∀ n, p.coeff n ∈ N
 
+omit [IsUltrametricDist P] in
 lemma coeffsMem_monomialEval {N : Subfield P} {q : σ → Polynomial P} (hq : ∀ ν, CoeffsMem N (q ν)) (I : σ →₀ ℕ) :
     CoeffsMem N (monomialEval q I) := by
   have h1 : CoeffsMem N 1 := fun n => by
@@ -26,6 +27,7 @@ lemma coeffsMem_monomialEval {N : Subfield P} {q : σ → Polynomial P} (hq : �
   unfold monomialEval Finsupp.prod
   exact Finset.prod_induction _ (CoeffsMem N) hmul h1 fun ν _ => hpow _ (hq ν) _
 
+omit [IsUltrametricDist P] in
 lemma substPowerSeriesCoeff_mem {N : Subfield P} (hN : IsClosed (N : Set P)) {q : σ → Polynomial P}
     (hq : ∀ ν, CoeffsMem N (q ν)) {G : MvPowerSeries σ P} (hG : ∀ I, coeff I G ∈ N) (m : ℕ) :
     substPowerSeriesCoeff q G m ∈ N :=
@@ -59,6 +61,7 @@ lemma substPowerSeriesCoeff_mul {G H : MvPowerSeries σ P} (hG : Desingularizati
       (f := fun I => coeff I G * (monomialEval q I).coeff x.1) (g := fun J => coeff J H * (monomialEval q J).coeff x.2)
       (summable_of_tendsToZeroCofinite (tendsToZeroCofinite_prod_mul (tendsToZeroCofinite_coeff_mul_coeff_monomialEval hq hG x.1) (tendsToZeroCofinite_coeff_mul_coeff_monomialEval hq hH x.2)))
 
+omit [CompleteSpace P] in
 lemma tendsto_norm_substPowerSeriesCoeff {G : MvPowerSeries σ P} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) :
     Filter.Tendsto (fun m => ‖substPowerSeriesCoeff q G m‖) Filter.atTop (nhds 0) := by
   classical
@@ -77,7 +80,7 @@ lemma tendsto_norm_substPowerSeriesCoeff {G : MvPowerSeries σ P} (hG : Desingul
     rw [norm_mul]
     exact (mul_le_of_le_one_right (norm_nonneg _) (coeffNormLeOne_monomialEval hq I m)).trans (not_le.1 this).le
 
-omit hq in
+omit hq [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeffNormLeOne_C {c : P} (hc : ‖c‖ ≤ 1) : CoeffNormLeOne (Polynomial.C c) := by
   intro n; rw [Polynomial.coeff_C]; split_ifs
   · exact hc
@@ -90,28 +93,30 @@ variable {σ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P] [Complet
 variable {a : σ → P} (ha : ∀ ν, ‖a ν‖ ≤ 1)
 include ha
 
+omit [CompleteSpace P] [IsUltrametricDist P] ha in
 lemma evalAt_eq_substPowerSeriesCoeff (G : MvPowerSeries σ P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a G = substPowerSeriesCoeff (fun ν => Polynomial.C (a ν)) G 0 := by
-  rw [substPowerSeriesCoeff_zero_eq_evalAt (fun ν => coeffNormLeOne_C (ha ν))]; simp
+  rw [substPowerSeriesCoeff_zero_eq_evalAt]; simp
 
 lemma evalAt_mul_of_isRestricted {G H : MvPowerSeries σ P} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a (G * H) = Desingularization.NonarchimedeanAnalysis.evalTsum a G * Desingularization.NonarchimedeanAnalysis.evalTsum a H := by
-  rw [evalAt_eq_substPowerSeriesCoeff ha, evalAt_eq_substPowerSeriesCoeff ha, evalAt_eq_substPowerSeriesCoeff ha,
+  rw [evalAt_eq_substPowerSeriesCoeff, evalAt_eq_substPowerSeriesCoeff, evalAt_eq_substPowerSeriesCoeff,
     substPowerSeriesCoeff_mul (fun ν => coeffNormLeOne_C (ha ν)) hG hH, PowerSeries.coeff_mul]
   simp [coeff_substPowerSeries]
 
 lemma evalAt_add_of_isRestricted {G H : MvPowerSeries σ P} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a (G + H) = Desingularization.NonarchimedeanAnalysis.evalTsum a G + Desingularization.NonarchimedeanAnalysis.evalTsum a H := by
-  rw [evalAt_eq_substPowerSeriesCoeff ha, evalAt_eq_substPowerSeriesCoeff ha, evalAt_eq_substPowerSeriesCoeff ha,
+  rw [evalAt_eq_substPowerSeriesCoeff, evalAt_eq_substPowerSeriesCoeff, evalAt_eq_substPowerSeriesCoeff,
     substPowerSeriesCoeff_add (fun ν => coeffNormLeOne_C (ha ν)) hG hH]
 
 lemma evalAt_sub_of_isRestricted {G H : MvPowerSeries σ P} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a (G - H) = Desingularization.NonarchimedeanAnalysis.evalTsum a G - Desingularization.NonarchimedeanAnalysis.evalTsum a H := by
-  rw [evalAt_eq_substPowerSeriesCoeff ha, evalAt_eq_substPowerSeriesCoeff ha, evalAt_eq_substPowerSeriesCoeff ha,
+  rw [evalAt_eq_substPowerSeriesCoeff, evalAt_eq_substPowerSeriesCoeff, evalAt_eq_substPowerSeriesCoeff,
     substPowerSeriesCoeff_sub (fun ν => coeffNormLeOne_C (ha ν)) hG hH]
 
+omit [CompleteSpace P] ha in
 lemma evalAt_smul_eq_mul (c : P) (G : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.evalTsum a (c • G) = c * Desingularization.NonarchimedeanAnalysis.evalTsum a G := by
-  rw [evalAt_eq_substPowerSeriesCoeff ha, evalAt_eq_substPowerSeriesCoeff ha, substPowerSeriesCoeff_smul (fun ν => coeffNormLeOne_C (ha ν))]
+  rw [evalAt_eq_substPowerSeriesCoeff, evalAt_eq_substPowerSeriesCoeff, substPowerSeriesCoeff_smul]
 
 end
 

@@ -7,6 +7,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem pullback_space_eq {j : ℕ} (F : EquivariantBoundaryVariety k K j) {J : IdealSheaf k K} (hJ : IsCoherentIdeal F.X J) {R : Subalgebra k K}
     (hR : R ∈ F.X) : pullback F.X J R = J R := by
   have hset : {f | ∃ R' ∈ F.X, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.Dominates R R' ∧ f ∈ J R'} = J R := by
@@ -25,6 +26,7 @@ theorem pullback_space_eq {j : ℕ} (F : EquivariantBoundaryVariety k K j) {J : 
   unfold spanIn
   rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem isStrictNormalCrossingsPrincipal_congr {π π' : IdealSheaf k K} {R : Subalgebra k K} (h : π R = π' R) (hs : IsStrictNormalCrossingsPrincipal π R) : IsStrictNormalCrossingsPrincipal π' R := by
   unfold IsStrictNormalCrossingsPrincipal IsSncAt at *
   rw [← h]

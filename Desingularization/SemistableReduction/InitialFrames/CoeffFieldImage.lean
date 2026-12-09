@@ -25,23 +25,31 @@ noncomputable def coeffFieldImage : Subfield H := ((constEmbedding hO ζ).comp (
 
 noncomputable def substSeries (l : Fin m) : MvPowerSeries (Fin m) Q := (ψ ⟨w l, hwA l⟩ : TateAlgebra m Q)
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma isRestricted_substSeries (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (substSeries ψ hwA l) := (ψ ⟨w l, hwA l⟩).2
 
 include hψ in
+omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma coeffsNormLeOne_substSeries (hw : ∀ l, ‖w l‖ ≤ 1) (l : Fin m) : CoeffsNormLeOne (substSeries ψ hwA l) := fun I =>
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (UniversalPolydiscs.TateAlgebraEvaluation.IsRestricted.isBounded (isRestricted_substSeries ψ hwA l)) I).trans ((hψ _).trans_le (hw l))
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 include hζ hψ in
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma norm_pointEval (x : A) : ‖pointEval hO ζ ψ x‖ = ‖(x : P)‖ := by
   rw [pointEval, RingHom.comp_apply, norm_tateEval hO ζ hζ, hψ]
 
+omit [IsUltrametricDist H] [CompleteSpace H] [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma pointEval_coord (l : Fin m) : pointEval hO ζ ψ ⟨w l, hwA l⟩ = substSeriesImage hO ζ (isRestricted_substSeries ψ hwA) l := rfl
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 include hψK in
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma pointEval_of_mem_coeffField (x : P) (hx : x ∈ K') : pointEval hO ζ ψ ⟨x, hKA x hx⟩ = constEmbedding hO ζ (i x) := by
   rw [pointEval, RingHom.comp_apply, hψK x hx, tateEval_apply]
   exact evalBounded_congr hO ζ _ (coe_algebraMap (i x))
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 include hψK hζ hψ in
 lemma pointEval_evalAt (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖w l‖ ≤ 1) {c : MvPowerSeries (Fin m) P}
     (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) (hcK : ∀ I, coeff I c ∈ K') :
@@ -55,6 +63,7 @@ lemma pointEval_evalAt (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖w l‖ ≤ 1
 noncomputable def coeffFieldAdjoinClosure : Subfield H := (adjoinSubfield (coeffFieldImage i hO ζ (K' := K')) (substSeriesImage hO ζ (isRestricted_substSeries ψ hwA))).topologicalClosure
 
 include hζ hi in
+omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 lemma memTateAlgebra_evalAt_map {c : MvPowerSeries (Fin m) P} (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c)
     (hcK : ∀ I, coeff I c ∈ K') {ρ : ℝ} (hρ : ∀ I, ‖coeff I c‖ ≤ ρ) :
     MemTateAlgebra (coeffFieldImage i hO ζ (K' := K')) (substSeriesImage hO ζ (isRestricted_substSeries ψ hwA)) ρ
@@ -66,6 +75,7 @@ lemma memTateAlgebra_evalAt_map {c : MvPowerSeries (Fin m) P} (hc : Desingulariz
     exact ⟨⟨coeff I c, hcK I⟩, rfl⟩
   · rw [coeff_map, hj]; exact hρ I
 
+omit [CompleteSpace Q] in
 include hψK hζ hψ hi in
 lemma isAlgebraic_pointEval (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖w l‖ ≤ 1) {s : ℕ} (b : Fin s → P)
     (hbA : ∀ j, b j ∈ A)
@@ -100,6 +110,7 @@ noncomputable def baseFieldImage : Subfield H := (constEmbedding hO ζ).fieldRan
 noncomputable def baseFieldAdjoinClosure : Subfield H := (adjoinSubfield (baseFieldImage hO ζ) (substSeriesImage hO ζ (isRestricted_substSeries ψ hwA))).topologicalClosure
 
 include hζ hψ in
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma minpoly_coeff_memTateAlgebra (hMT : MinpolyMemTate.{u}) (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q)
     (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : Q, ‖a‖ = r) (hw : ∀ l, ‖w l‖ ≤ 1)
     (hgE : ∀ (G : MvPolynomial (Fin m) Q) I, ‖G.coeff I‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (MvPolynomial.aeval (substSeries ψ hwA) G))

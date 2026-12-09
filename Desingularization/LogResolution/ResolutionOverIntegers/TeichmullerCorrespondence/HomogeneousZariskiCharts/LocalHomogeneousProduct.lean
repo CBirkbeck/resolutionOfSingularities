@@ -45,7 +45,7 @@ theorem mixedLaurentExtensionAway_eq_adjoin (ι : K →ₐ[Λ] K') (Ach : Subalg
 
 theorem mixedLaurentExtension_le_away (ι : K →ₐ[Λ] K') (Ach : Subalgebra Λ K) {e₁ e₂ : ℕ} (z : Fin (e₁ + e₂) → K') (h : K') :
     mixedLaurentExtension ι Ach z ≤ mixedLaurentExtensionAway ι Ach z h :=
-  Algebra.adjoin_mono (fun x hx => Or.inl hx)
+  Algebra.adjoin_mono (fun _ hx => Or.inl hx)
 
 theorem fg_adjoin_of_finite {s : Set K'} (hs : s.Finite) : (Algebra.adjoin Λ s).FG :=
   ⟨hs.toFinset, by rw [Set.Finite.coe_toFinset]⟩

@@ -37,7 +37,7 @@ theorem exists_norm_thetaLetter_act_act_sub_add_le (hG : IsGaussTuple (normValua
   refine exists_lt_one_norm_sub_le_of_nearK hG h1 (fun i => ?_) ?_
   · rw [thetaLetter_act_tuple Lt true isIsometric_val hsc, thetaLetter_act_tuple Lt true hX hc, thetaLetter_act_tuple Lt true isIsometric_val hs]
   · rw [thetaLetter_act_comp_baseInclusion Lt true hsc, thetaLetter_act_comp_baseInclusion_of_isIsometric Lt true hX hc, thetaLetter_act_comp_baseInclusion Lt true hs]
-    simp only [if_true]
+    simp only [ite_true]
     exact nearK_symm (TH.add K.val s c preservesValuation_val hs hc)
 
 theorem familyLetter_act_comp_baseInclusion (t : Fin n) (u : Fin e → Ω) :

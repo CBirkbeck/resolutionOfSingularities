@@ -9,14 +9,15 @@ section
 variable {κ R : Type u} [Field κ] [CommRing R] [IsDomain R] [Algebra κ R] {p : ℕ} [hp : Fact p.Prime]
   [CharP R p]
 
+omit [IsDomain R] in
 lemma coeff_sum_monomialProd_mul_X_pow_mul_pow {s : ℕ} (w : Fin s → R) (P : (Fin (s + 1) → Fin p) → R[X]) (l0 : Fin p) (m : ℕ) :
     (∑ l : Fin p, ∑ J : Fin s → Fin p, C (monomialProd w J) * X ^ (l : ℕ) * P (Fin.cons l J) ^ p).coeff
       ((l0 : ℕ) + p * m) = ∑ J : Fin s → Fin p, monomialProd w J * ((P (Fin.cons l0 J)).coeff m) ^ p := by
   rw [finsetSum_coeff, Finset.sum_eq_single l0]
   · rw [finsetSum_coeff]
     refine Finset.sum_congr rfl fun J _ => ?_
-    rw [mul_assoc, coeff_C_mul, coeff_X_pow_mul', if_pos (by omega), coeff_pow_char,
-      show (l0 : ℕ) + p * m - l0 = p * m by omega, if_pos (dvd_mul_right p m),
+    rw [mul_assoc, coeff_C_mul, coeff_X_pow_mul', ite_eq_left (by omega), coeff_pow_char,
+      show (l0 : ℕ) + p * m - l0 = p * m by omega, ite_eq_left (dvd_mul_right p m),
       Nat.mul_div_cancel_left _ hp.out.pos]
   · intro l _ hl
     rw [finsetSum_coeff]
@@ -71,7 +72,7 @@ lemma eq_zero_of_sum_monomial_mul_pow_eq_zero {s : ℕ} (T : Subalgebra κ R) (w
     have h5 := congrFun h4 (Fin.tail I)
     simpa [Fin.cons_self_tail] using h5
   funext I
-  have h6 : P I = 0 := Polynomial.ext fun m => by rw [hcoef, coeff_zero]
+  have h6 : P I = 0 := AddMonoidAlgebra.ext <| Finsupp.ext fun m => by rw [hcoef, coeff_zero]
   have h7 := he I
   rw [h6, eval_zero] at h7
   exact (mul_eq_zero.1 h7).resolve_left (pow_ne_zero _ ha0)

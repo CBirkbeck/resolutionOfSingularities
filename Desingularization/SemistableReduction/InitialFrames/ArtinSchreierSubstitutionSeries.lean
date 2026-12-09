@@ -21,7 +21,7 @@ lemma coeff_liftCoeffs {F : IteratedPowerSeries j P} {I : Fin j →₀ ℕ} (h :
     coeff I (liftCoeffs O F) = ⟨coeff I F, h⟩ := by
   classical
   show (if h : coeff I F ∈ O then (⟨coeff I F, h⟩ : O) else 0) = _
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 lemma map_subringValHom_liftCoeffs {F : IteratedPowerSeries j P} (h : CoeffsMemSubring O F) : map (subringValHom O) (liftCoeffs O F) = F := by
   ext I : 1
@@ -69,6 +69,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] hp in
 lemma charP_iteratedPowerSeries : CharP (IteratedPowerSeries j P) p :=
   charP_of_injective_ringHom (f := (C : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →+* IteratedPowerSeries j P).comp (C : P →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
     (fun a b h => by simpa using congrArg (fun F => constantCoeff (constantCoeff F)) h) p
@@ -77,12 +78,15 @@ variable (p) in
 noncomputable def artinSchreierSubstSeries (a : Fin j) (π : P) : Fin j → IteratedPowerSeries j P :=
   fun b => if b = a then X b ^ p - C (C (π ^ (p - 1))) * X b else X b
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma constantCoeff_artinSchreierSubstSeries (a : Fin j) (π : P) (b : Fin j) : constantCoeff (artinSchreierSubstSeries p a π b) = 0 := by
   unfold artinSchreierSubstSeries; split_ifs <;> simp [hp.out.ne_zero]
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma constantCoeff_artinSchreierSubst (a : Fin j) (π : P) (b : Fin j) : constantCoeff (UniversalPolydiscs.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   unfold UniversalPolydiscs.artinSchreierSubst; split_ifs <;> simp [hp.out.ne_zero]
 
+omit [IsUltrametricDist P] in
 lemma taylor_artinSchreierSubst (a : Fin j) (π : P) (b : Fin j) :
     taylor (UniversalPolydiscs.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (UniversalPolydiscs.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) + artinSchreierSubstSeries p a π b := by
   have := charP_iteratedPowerSeries (j := j) (P := P) (p := p)
@@ -94,10 +98,12 @@ lemma taylor_artinSchreierSubst (a : Fin j) (π : P) (b : Fin j) :
     ring
   · rw [taylor_X]
 
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma map_substHom_artinSchreierSubstSeries {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) (a : Fin j) (π : P) (b : Fin j) :
     map (substHom hB0) (artinSchreierSubstSeries p a π b) = artinSchreierSubstSeries p a π b := by
   unfold artinSchreierSubstSeries; split_ifs <;> simp [map_sub, map_pow, map_mul, map_X, map_C, substHom_apply]
 
+omit [IsUltrametricDist P] in
 lemma taylorSubConst_subst_artinSchreierSubst_eq_subst {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw0 : ∀ m, constantCoeff (w m) = 0) (a : Fin j) (π : P) (b : Fin j) :
     taylorSubConst (fun b => subst w (UniversalPolydiscs.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) b = subst (taylorSubConst w) (artinSchreierSubstSeries p a π b) := by
   have hD := hasSubst_of_constantCoeff_zero (constantCoeff_taylorSubConst w)

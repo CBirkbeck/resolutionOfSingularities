@@ -11,6 +11,7 @@ universe u
 variable {k K Ω : Type u} [Field k] [Field K] [Algebra k K] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   {η : Desingularization.LogRegularModels.SeminormPoint k K} {P : K →ₐ[k] Ω} {L : IntermediateField k Ω} (C : LogCoordinateSystem η)
 
+omit [IsUltrametricDist Ω] in
 theorem essFiniteType_imageField (hL : IsImageField P L) (hK : Algebra.EssFiniteType k K) : Algebra.EssFiniteType k L :=
   (Algebra.EssFiniteType.iff_of_algEquiv
     (P.equivFieldRange.trans (IntermediateField.equivOfEq (PullbackChart.eq_fieldRange hL).symm))).1 hK

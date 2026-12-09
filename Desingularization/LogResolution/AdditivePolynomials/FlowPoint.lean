@@ -10,8 +10,10 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {K' N : Subfield P} {CC : Subring P} {D : ℕ → CC → CC} {φ₀ : CC →+* PowerSeries P}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeffTendstoZero_of_isPowerSeriesLift (hφ : IsPowerSeriesLift K' N CC D φ₀) (y : CC) : CoeffTendstoZero (φ₀ y) := ((hφ.1 y).1).2
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeffTendstoZero_C (c : P) : CoeffTendstoZero (PowerSeries.C c) := by
   unfold CoeffTendstoZero
   refine tendsto_const_nhds.congr' ?_
@@ -33,6 +35,7 @@ lemma pointAt_apply (y : CC) : pointAt hφ t ht y = evalSeries (φ₀ y) t := rf
 lemma pointAt_sub_eq_evalSeries (y : CC) : pointAt hφ t ht y - y = evalSeries (φ₀ y - PowerSeries.C (y : P)) t := by
   rw [evalSeries_sub (coeffTendstoZero_of_isPowerSeriesLift hφ y) (coeffTendstoZero_C _) ht, evalSeries_C]; rfl
 
+omit [IsUltrametricDist P] [CompleteSpace P] ht in
 lemma coeff_sub_C (y : CC) (m : ℕ) :
     PowerSeries.coeff m (φ₀ y - PowerSeries.C (y : P)) = if m = 0 then 0 else PowerSeries.coeff m (φ₀ y) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
@@ -48,7 +51,7 @@ lemma norm_pointAt_sub_le {c : ℝ} (hc : ∀ y : CC, (y : P) ∈ K' → ∀ m, 
     (y : CC) (hy : (y : P) ∈ K') : ‖pointAt hφ t ht y - y‖ ≤ max c 0 * ‖(y : P)‖ := by
   rw [pointAt_sub_eq_evalSeries hφ ht]
   refine norm_evalSeries_le ht (mul_nonneg (le_max_right _ _) (norm_nonneg _)) fun m => ?_
-  rw [coeff_sub_C hφ ht]
+  rw [coeff_sub_C hφ]
   split_ifs with h
   · simp; exact mul_nonneg (le_max_right _ _) (norm_nonneg _)
   · exact (hc y hy m (Nat.pos_of_ne_zero h)).trans

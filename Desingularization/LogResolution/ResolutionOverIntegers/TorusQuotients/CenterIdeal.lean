@@ -7,6 +7,7 @@ universe u
 section
 variable {k L : Type u} [CommRing k] [Field L] [Algebra k L] [FaithfulSMul k L]
 
+omit [FaithfulSMul k L] in
 theorem localSeminorm_apply_zero (w : LocalSeminorm k L) : w.v 0 = 0 :=
   (w.supp 0 w.R.zero_mem).2 (fun h => h.2.1 rfl)
 
@@ -21,9 +22,11 @@ def centerIdeal (w : LocalSeminorm k L) (B : Subalgebra k L) (hB : ∀ b ∈ B, 
     rw [w.mul _ (hB _ c.2).1 _ (hB _ b.2).1]
     exact (mul_le_of_le_one_left (w.nonneg _) (hB _ c.2).2).trans_lt hb
 
+omit [FaithfulSMul k L] in
 theorem mem_centerIdeal {w : LocalSeminorm k L} {B : Subalgebra k L} {hB : ∀ b ∈ B, b ∈ w.R ∧ w.v b ≤ 1} {b : B} :
     b ∈ centerIdeal w B hB ↔ w.v (b : L) < 1 := Iff.rfl
 
+omit [FaithfulSMul k L] in
 theorem centerIdeal_isPrime (w : LocalSeminorm k L) (B : Subalgebra k L) (hB : ∀ b ∈ B, b ∈ w.R ∧ w.v b ≤ 1) :
     (centerIdeal w B hB).IsPrime := by
   refine ⟨?_, fun {a b} hab => ?_⟩
@@ -40,11 +43,13 @@ theorem centerIdeal_isPrime (w : LocalSeminorm k L) (B : Subalgebra k L) (hB : �
     rw [ha1, hb1, mul_one] at hab
     exact lt_irrefl _ hab
 
+omit [FaithfulSMul k L] in
 theorem localSeminorm_eq_one_of_not_mem_centerIdeal {w : LocalSeminorm k L} {B : Subalgebra k L} {hB : ∀ b ∈ B, b ∈ w.R ∧ w.v b ≤ 1} {b : B}
     (h : b ∉ centerIdeal w B hB) : w.v (b : L) = 1 := by
   rw [mem_centerIdeal] at h
   exact le_antisymm (hB _ b.2).2 (not_lt.mp h)
 
+omit [FaithfulSMul k L] in
 theorem isCentredAt_localizationAt_centerIdeal (w : LocalSeminorm k L) (B : Subalgebra k L) (hB : ∀ b ∈ B, b ∈ w.R ∧ w.v b ≤ 1) :
     w.IsCentredAt (localizationAt B (centerIdeal w B hB)) := by
   have hp := centerIdeal_isPrime w B hB

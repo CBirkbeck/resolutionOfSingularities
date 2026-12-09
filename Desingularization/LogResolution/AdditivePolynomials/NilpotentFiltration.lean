@@ -29,6 +29,7 @@ lemma IsMultiplicativeFiltration.pow_mem (hL : IsMultiplicativeFiltration L K) {
     · simpa using hy
     · rw [pow_succ, Nat.succ_mul]; exact hL.mul _ _ _ _ (ih hm) hy
 
+omit [CharP κ p] in
 lemma IsMultiplicativeFiltration.truncatedExp_sub_one_sub_mem (hL : IsMultiplicativeFiltration L K) {k : ℕ} {y : A} (hy : y ∈ L (k + 1)) :
     truncatedExp p (κ := κ) y - 1 - y ∈ L (k + 2) := by
   obtain ⟨q, hq⟩ : ∃ q, p = q + 2 := ⟨p - 2, by have := (Fact.out : p.Prime).two_le; omega⟩
@@ -42,9 +43,10 @@ lemma IsMultiplicativeFiltration.truncatedExp_sub_one_sub_mem (hL : IsMultiplica
   convert key using 1
   abel
 
+omit [CharP κ p] in
 lemma IsMultiplicativeFiltration.truncatedExp_sub_one_mem (hL : IsMultiplicativeFiltration L K) {k : ℕ} {y : A} (hy : y ∈ L (k + 1)) :
     truncatedExp p (κ := κ) y - 1 ∈ L (k + 1) := by
-  have := (hL.le_of_le (by omega : k + 1 ≤ k + 2)) (hL.truncatedExp_sub_one_sub_mem (κ := κ) hy)
+  have := (hL.le_of_le (by omega : k + 1 ≤ k + 2)) (hL.truncatedExp_sub_one_sub_mem (p := p) (κ := κ) hy)
   have h2 := Submodule.add_mem _ this hy
   simpa using h2
 

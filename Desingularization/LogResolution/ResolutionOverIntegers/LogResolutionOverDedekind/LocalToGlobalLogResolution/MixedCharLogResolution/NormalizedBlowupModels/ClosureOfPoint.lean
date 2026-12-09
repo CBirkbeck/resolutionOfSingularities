@@ -36,7 +36,7 @@ theorem specializes_iff_point_le (M : FunctionFieldModel S k K) (x y : S) : y �
 
 end GeneralizationPrimeSnc
 
-theorem memClosureOfPointIffLe_of_specAxioms (k : Type u) [CommRing k] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : MemClosureOfPointIffLe k := by
+theorem memClosureOfPointIffLe_of_specAxioms (k : Type u) [CommRing k] (_ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : MemClosureOfPointIffLe k := by
   intro K _ _ S _ M O hO x
   obtain ⟨y, rfl⟩ := hO
   exact (GeneralizationPrimeSnc.mem_closureOfPoint_point_iff M x y).trans (GeneralizationPrimeSnc.specializes_iff_point_le M x y)

@@ -59,7 +59,7 @@ theorem shiftedDynamicsMapsInto_of_henselianCommutesWithPoint (hGK : IsGaussTupl
   intro Z j hj D H₀ hC
   have hC' := hC
   obtain ⟨-, hΘ, -, -, -, -, -, hb1, -, -, hB, hCS, hAC, hAK, -, ⟨g, hg⟩, -, hGQd, hH₀⟩ := hC'
-  haveI := hCS; haveI := hAC; haveI := hAK
+  have := hCS; have := hAC; have := hAK
   have hRd1 : ∀ f ∈ centerSubalgebraSupAdjoin Z.R₁ (Fin.append a Y.c), ‖f‖ ≤ 1 := fun f hf =>
     SecondChartExtension.norm_le_one_of_mem_centerSubalgebraAdjoin Z.R₁ hGQd ⟨f, hf⟩
   let T : Finset Ω := H₀.image (fun f => Z.Qb f) ∪ Finset.univ.image Z.R₁.x

@@ -65,21 +65,25 @@ end
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_seriesAlgHom_eq_compExpand : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} (τ₁ : SeriesAlgHom k K σ) (τ₂ : SeriesAlgHom k K σ'),
     ∃ τ : SeriesAlgHom k K (σ ⊕ σ'), ∀ f, τ f = compExpand τ₁ τ₂ f := by
   intro K _ _ σ σ' τ₁ τ₂
   exact ⟨(flattenMapAlgHom τ₁).comp τ₂, fun f => (compExpand_eq_flattenMapAlgHom τ₁ τ₂ f).symm⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem compExpand_isDeformation_anyField : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} {τ₁ : K → MvPowerSeries σ K} {τ₂ : K → MvPowerSeries σ' K},
     IsDeformation τ₁ → IsDeformation τ₂ → IsDeformation (compExpand τ₁ τ₂) := by
   intro K _ _ σ σ' τ₁ τ₂ h1 h2
   exact compExpand_isDeformation h1 h2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem compExpand_preservesCoeffs_anyField : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} {τ₁ : K → MvPowerSeries σ K} {τ₂ : K → MvPowerSeries σ' K} {S : Set K},
     PreservesCoeffs τ₁ S → PreservesCoeffs τ₂ S → PreservesCoeffs (compExpand τ₁ τ₂) S := by
   intro K _ _ σ σ' τ₁ τ₂ S h1 h2
   exact compExpand_preservesCoeffs h1 h2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_seriesAlgHom_composeList_isDeformation : ∀ {K : Type u} [Field K] [Algebra k K] (l : List (LocalPresentation k K)),
     ∃ τ : SeriesAlgHom k K (composeList l).σ, (∀ f, τ f = (composeList l).τ f) ∧ IsDeformation τ := by
   intro K _ _ l
@@ -91,6 +95,7 @@ theorem exists_seriesAlgHom_composeList_isDeformation : ∀ {K : Type u} [Field 
     have hw : IsDeformation (composeList l).τ := fun f => by rw [← h1]; exact h2 f
     exact exists_algHom_eq_compExpand_isDeformation p.τ p.id0 (composeList l).τ τ h1 hw
 
+omit [Desingularization.PerfectBaseField k] in
 theorem composeList_preservesCoeffs : ∀ {K : Type u} [Field K] [Algebra k K] (l : List (LocalPresentation k K)) {S : Set K}, (0 : K) ∈ S → (∀ p ∈ l, PreservesCoeffs p.τ S) →
     PreservesCoeffs (composeList l).τ S := by
   intro K _ _ l S h0 hl
@@ -106,6 +111,7 @@ theorem composeList_preservesCoeffs : ∀ {K : Type u} [Field K] [Algebra k K] (
   | cons p l ih =>
     exact compExpand_preservesCoeffs (hl p (by simp)) (ih (fun q hq => hl q (by simp [hq])))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem composeList_mapsToUnitMultiple : ∀ {K : Type u} [Field K] [Algebra k K] (l : List (LocalPresentation k K)) {R : Subalgebra k K} {m : K}, (∀ p ∈ l, PreservesCoeffs p.τ R) →
     (∀ p ∈ l, MapsToUnitMultiple R p.τ m) → MapsToUnitMultiple R (composeList l).τ m := by
   intro K _ _ l R m hk hs
@@ -115,22 +121,26 @@ theorem composeList_mapsToUnitMultiple : ∀ {K : Type u} [Field K] [Algebra k K
     exact compExpand_mapsToUnitMultiple p.τ (composeList l).τ (hk p (by simp)) (hs p (by simp))
       (ih (fun q hq => hk q (by simp [hq])) (fun q hq => hs q (by simp [hq])))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCoeffsIn_span_mul_anyField : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} {R : Subalgebra k K} {S : Set K} {F G : MvPowerSeries σ K},
     HasCoeffsIn R F → HasCoeffsIn (Desingularization.LogRegularModels.spanIn R S) G → HasCoeffsIn (Desingularization.LogRegularModels.spanIn R S) (F * G) := by
   intro K _ _ σ R S F G hF hG
   exact hasCoeffsIn_span_mul hF hG
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCoeffsIn_inv_of_isUnit_anyField : ∀ {K : Type u} [Field K] [Algebra k K] {σ : Type} {R : Subalgebra k K} {F : MvPowerSeries σ K},
     HasCoeffsIn R F → Desingularization.LogRegularModels.IsUnitIn R (constantCoeff F) → HasCoeffsIn R F⁻¹ ∧ F * F⁻¹ = 1 := by
   intro K _ _ σ R F hF hu
   exact hasCoeffsIn_inv_of_isUnit hF hu
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCoeffsIn_span_subst_anyField : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} [Finite σ] {R : Subalgebra k K} {S : Set K}
     {c : σ → MvPowerSeries σ' K} {F : MvPowerSeries σ K}, HasZeroConstantCoeffIn R c → HasCoeffsIn (Desingularization.LogRegularModels.spanIn R S) F →
     HasCoeffsIn (Desingularization.LogRegularModels.spanIn R S) (subst c F) := by
   intro K _ _ σ σ' _ R S c F hc hF
   exact hasCoeffsIn_span_subst hc hF
 
+omit [Desingularization.PerfectBaseField k] in
 theorem constantCoeff_subst_and_coeff_single_subst : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} [Fintype σ] {c : σ → MvPowerSeries σ' K} (F : MvPowerSeries σ K) (j : σ'),
     (∀ i, constantCoeff (c i) = 0) → constantCoeff (subst c F) = constantCoeff F ∧
     coeff (Finsupp.single j 1) (subst c F) = ∑ i, coeff (Finsupp.single i 1) F * coeff (Finsupp.single j 1) (c i) := by

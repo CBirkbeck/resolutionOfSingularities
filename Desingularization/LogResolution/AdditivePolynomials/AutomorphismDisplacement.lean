@@ -54,6 +54,7 @@ lemma displacement_eq_displacement_of_isInducedByDeck (hK : Y.Kj = U.K') {δ : U
   congr 1; ext i
   exact norm_apply_coeffCoords_sub_of_isInducedByDeck hK hδ₀ hi i
 
+omit hT in
 lemma isAdmissibleAut_eq_of_isInducedByDeck (hK : Y.Kj = U.K') (hA : combinationClosure U.K' (rangeSubring η) = U.AA) {δ δ' : U.AA ≃+* U.AA}
     (h : IsAdmissibleAut Y U δ) (h' : IsAdmissibleAut Y U δ') {δ₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hδ₀ : IsDeckTransformation Y.S₀ hj δ₀)
     (hi : IsInducedByDeck Y U δ₀ δ) (hi' : IsInducedByDeck Y U δ₀ δ') : δ = δ' := by

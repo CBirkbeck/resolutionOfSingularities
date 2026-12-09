@@ -104,18 +104,18 @@ end FormallySmoothRegularity
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.FormallySmoothRegularity in
 theorem regularOfFlatFormallyEtaleOverRegular : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.RegularOfFlatFormallyEtaleOverRegular.{u, v} := by
   intro A B _ _ _ _ _ hA hfl hfe P _
-  haveI := hfl
-  haveI := hfe
+  have := hfl
+  have := hfe
   let p : Ideal A := P.under A
-  letI : Algebra (Localization.AtPrime p) (Localization.AtPrime P) := Localization.AtPrime.algebraOfLiesOver p P
-  haveI : IsLocalHom (algebraMap (Localization.AtPrime p) (Localization.AtPrime P)) :=
+  let : Algebra (Localization.AtPrime p) (Localization.AtPrime P) := Localization.AtPrime.algebraOfLiesOver p P
+  have : IsLocalHom (algebraMap (Localization.AtPrime p) (Localization.AtPrime P)) :=
     Localization.isLocalHom_localRingHom p P (algebraMap A B) Ideal.LiesOver.over
-  haveI : Module.Flat (Localization.AtPrime p) (Localization.AtPrime P) := inferInstance
-  haveI : IsRegularLocalRing (Localization.AtPrime p) := hA p
-  haveI : Algebra.FormallySmooth B (Localization.AtPrime P) := Algebra.FormallySmooth.of_isLocalization P.primeCompl
-  haveI : Algebra.FormallySmooth A (Localization.AtPrime P) := Algebra.FormallySmooth.comp A B _
-  haveI : Algebra.FormallyEtale A (Localization.AtPrime p) := Algebra.FormallyEtale.of_isLocalization p.primeCompl
-  haveI : Algebra.FormallySmooth (Localization.AtPrime p) (Localization.AtPrime P) :=
+  have : Module.Flat (Localization.AtPrime p) (Localization.AtPrime P) := inferInstance
+  have : IsRegularLocalRing (Localization.AtPrime p) := hA p
+  have : Algebra.FormallySmooth B (Localization.AtPrime P) := Algebra.FormallySmooth.of_isLocalization P.primeCompl
+  have : Algebra.FormallySmooth A (Localization.AtPrime P) := Algebra.FormallySmooth.comp A B _
+  have : Algebra.FormallyEtale A (Localization.AtPrime p) := Algebra.FormallyEtale.of_isLocalization p.primeCompl
+  have : Algebra.FormallySmooth (Localization.AtPrime p) (Localization.AtPrime P) :=
     Algebra.FormallySmooth.of_restrictScalars A (Localization.AtPrime p) (Localization.AtPrime P)
   have hover : maximalIdeal (Localization.AtPrime p) =
       Ideal.comap (algebraMap (Localization.AtPrime p) (Localization.AtPrime P)) (maximalIdeal (Localization.AtPrime P)) :=
@@ -124,8 +124,8 @@ theorem regularOfFlatFormallyEtaleOverRegular : Desingularization.LogResolution.
       maximalIdeal (Localization.AtPrime P) := by
     rw [Ideal.map_le_iff_le_comap, ← hover]
   obtain ⟨hloc, -⟩ := FlatMaximalIdeal.map_maximalIdeal_eq _ hIn
-  letI : Field (Localization.AtPrime p ⧸ maximalIdeal (Localization.AtPrime p)) := Ideal.Quotient.field _
-  haveI : Algebra.FormallySmooth (Localization.AtPrime p ⧸ maximalIdeal (Localization.AtPrime p))
+  let : Field (Localization.AtPrime p ⧸ maximalIdeal (Localization.AtPrime p)) := Ideal.Quotient.field _
+  have : Algebra.FormallySmooth (Localization.AtPrime p ⧸ maximalIdeal (Localization.AtPrime p))
       (Localization.AtPrime P ⧸ (maximalIdeal (Localization.AtPrime p)).map
         (algebraMap (Localization.AtPrime p) (Localization.AtPrime P))) :=
     Algebra.FormallySmooth.of_equiv

@@ -19,6 +19,7 @@ noncomputable def reducedRelations : Set (MvPolynomial (Fin Z.F.m)
     ((simpleRootSetup Z θ g hm hg1 hg0 hgd).intermediateResidueField (perfectSubfield_le_baseClosureAdjoinRoot Z θ g hm hg1 hg0 hgd K1 hK1))) :=
   MvPolynomial.map (residueFieldEquiv Z θ g hm hg1 hg0 hgd K1 hK1 : Desingularization.NonarchimedeanAnalysis.NormResidueField K1 →+* _) '' initialReductions (frameMatrix hM') (relations Z K1)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem det_frameMatrix_ne_zero : (frameMatrix hM').det ≠ 0 := by
   refine det_ne_zero_of_lowerTriangular _ (fun a l h => Subtype.ext (hM'.2.1 a l h)) fun a h => ?_
   have e := congrArg Subtype.val h
@@ -26,6 +27,7 @@ theorem det_frameMatrix_ne_zero : (frameMatrix hM').det ≠ 0 := by
   simp only [frameMatrix, ZeroMemClass.coe_zero] at e
   rw [e2] at e; exact (Z.F.diag a).2 e
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem boundedTotalDegree_reducedRelations : BoundedTotalDegree (reducedRelations Z θ g hm hg1 hg0 hgd K1 hK1 hM') := by
   obtain ⟨N, hN⟩ := boundedTotalDegree_initialReductions (frameMatrix hM') (isUnit_iff_ne_zero.2 (det_frameMatrix_ne_zero Z K1 hM')) (relations Z K1) Z.N
     fun G hG => hG.1
@@ -59,10 +61,12 @@ variable (Z : ReductionSetup p KK) (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Mon
   (hWi : MatrixDistLe M' Z.F.M 1)
 
 include hWi in
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] in
 theorem isWound_reducedRelations (hWoundInvariance : IsWoundInvariance.{u} p) (hPB : OrthonormalPBasisTransfer.{u} p) (hW : IsWound (initialReductions Z.F.M Z.F.I))
     (hθ₀ : Z.θ₀ ∈ K1) (hsep : IsSeparable Z.Kc θ) : IsWound (reducedRelations Z θ g hm hg1 hg0 hgd K1 hK1 hM') :=
   isWound_map_ringEquiv _ _ (isWound_reductions_adjoin_root hWoundInvariance hPB Z hW θ K1 hK1 hθ₀ hsep M' hM' hWi)
 
+omit [CompleteSpace KK] in
 theorem exists_isPBasis (hPB : OrthonormalPBasisTransfer.{u} p) (hsep : IsSeparable Z.Kc θ) :
     ∃ u : Fin Z.e → (simpleRootSetup Z θ g hm hg1 hg0 hgd).intermediateResidueField (perfectSubfield_le_baseClosureAdjoinRoot Z θ g hm hg1 hg0 hgd K1 hK1), IsPBasis p u := by
   have hle : Z.Kc ≤ K1 := hK1 ▸ le_sup_left

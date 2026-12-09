@@ -24,6 +24,7 @@ theorem isPBasis_mvPolynomial_of_natCast_eq_zero {Q : Type*} [CommRing Q] (hQ : 
   · have : CharP Q p := (CharP.charP_iff_prime_eq_zero hp.out).2 hQ
     exact isPBasisOfRing_mvPolynomial ht
 
+omit hp in
 theorem isSMulRegular_natCast_mvPolynomial {S : Type*} [CommRing S] (hreg : IsSMulRegular S (p : S)) :
     IsSMulRegular (MvPolynomial (Fin N) S) ((p : ℕ) : MvPolynomial (Fin N) S) := by
   intro f g h
@@ -43,9 +44,11 @@ variable {S : Type*} [CommRing S] {d N : ℕ}
 abbrev RestrictedPowerSeries (p N : ℕ) (S : Type*) [CommRing S] : Type _ :=
   AdicCompletion (Ideal.span {((p : ℕ) : MvPolynomial (Fin N) S)}) (MvPolynomial (Fin N) S)
 
+omit hp in
 theorem natCast_mvPolynomial_quotient_eq_zero : ((p : ℕ) : MvPolynomial (Fin N) (S ⧸ Ideal.span {(p : S)})) = 0 := by
   rw [← map_natCast (C (σ := Fin N)), natCast_quotient_span_self_eq_zero, map_zero]
 
+omit hp in
 theorem map_quotientMk_eq_zero_of_mem_span_natCast (a : MvPolynomial (Fin N) S)
     (ha : a ∈ Ideal.span {((p : ℕ) : MvPolynomial (Fin N) S)}) :
     MvPolynomial.map (Ideal.Quotient.mk (Ideal.span {(p : S)})) a = 0 := by
@@ -58,6 +61,7 @@ def restrictedPowerSeriesModP (N : ℕ) (S : Type*) [CommRing S] :
       (MvPolynomial.map (Ideal.Quotient.mk (Ideal.span {(p : S)}))) (map_quotientMk_eq_zero_of_mem_span_natCast (p := p)))
     (AdicCompletion.evalOneₐ (Ideal.span {((p : ℕ) : MvPolynomial (Fin N) S)})).toRingHom
 
+omit hp in
 theorem restrictedPowerSeriesModP_apply (x : RestrictedPowerSeries p N S) :
     restrictedPowerSeriesModP (p := p) N S x = Ideal.Quotient.lift (Ideal.span {((p : ℕ) : MvPolynomial (Fin N) S)})
       (MvPolynomial.map (Ideal.Quotient.mk (Ideal.span {(p : S)}))) (map_quotientMk_eq_zero_of_mem_span_natCast (p := p))

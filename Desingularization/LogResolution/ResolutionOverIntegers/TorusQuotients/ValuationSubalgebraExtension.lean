@@ -11,6 +11,7 @@ namespace FractionSubalgebraValuation
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_isUnitIn_mul {O : Subalgebra k K} {x y : K} (hx : x ∈ O) (hy : y ∈ O) (h : IsUnitIn O (x * y)) : IsUnitIn O x := by
   obtain ⟨-, h0, hinv⟩ := h
   refine ⟨hx, left_ne_zero_of_mul h0, ?_⟩
@@ -20,44 +21,47 @@ theorem isUnitIn_of_isUnitIn_mul {O : Subalgebra k K} {x y : K} (hx : x ∈ O) (
     field_simp
   rw [this]; exact mul_mem hy hinv
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul {O : Subalgebra k K} {x y : K} (hx : IsUnitIn O x) (hy : IsUnitIn O y) : IsUnitIn O (x * y) :=
   ⟨mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact mul_mem hx.2.2 hy.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_one (O : Subalgebra k K) : IsUnitIn O 1 := ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
 open Classical in
 noncomputable def trivialPoint (hB : ChartAxioms k) (O : Subalgebra k K) (hO : IsLocalSubalgebra O) : LocalSeminorm k K where
   R := O
   v x := if IsUnitIn O x then 1 else 0
-  junk x hx := by rw [if_neg (fun h => hx h.1)]
+  junk x hx := by rw [ite_eq_right (fun h => hx h.1)]
   nonneg x := by split_ifs <;> norm_num
-  one := by rw [if_pos (isUnitIn_one O)]
+  one := by rw [ite_eq_left (isUnitIn_one O)]
   mul x hx y hy := by
     by_cases h : IsUnitIn O (x * y)
-    · rw [if_pos h, if_pos (isUnitIn_of_isUnitIn_mul hx hy h), if_pos (isUnitIn_of_isUnitIn_mul hy hx (by rw [mul_comm]; exact h))]; norm_num
-    · rw [if_neg h]
+    · rw [ite_eq_left h, ite_eq_left (isUnitIn_of_isUnitIn_mul hx hy h), ite_eq_left (isUnitIn_of_isUnitIn_mul hy hx (by rw [mul_comm]; exact h))]; norm_num
+    · rw [ite_eq_right h]
       by_cases h1 : IsUnitIn O x
       · by_cases h2 : IsUnitIn O y
         · exact absurd (isUnitIn_mul h1 h2) h
-        · rw [if_neg h2]; norm_num
-      · rw [if_neg h1]; norm_num
+        · rw [ite_eq_right h2]; norm_num
+      · rw [ite_eq_right h1]; norm_num
   add x hx y hy := by
     by_cases h : IsUnitIn O (x + y)
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       by_cases h1 : IsUnitIn O x
-      · rw [if_pos h1]; split_ifs <;> norm_num
+      · rw [ite_eq_left h1]; split_ifs <;> norm_num
       · by_cases h2 : IsUnitIn O y
-        · rw [if_pos h2]; split_ifs <;> norm_num
+        · rw [ite_eq_left h2]; split_ifs; norm_num
         · exfalso
           have hs := hB.nonU_add hO
           have hxy : x + y ∈ spanIn O (nonUnitsIn O) :=
             add_mem (Submodule.subset_span ⟨hx, h1⟩) (Submodule.subset_span ⟨hy, h2⟩)
           rw [hs] at hxy
           exact hxy.2 h
-    · rw [if_neg h]; split_ifs <;> norm_num
+    · rw [ite_eq_right h]; split_ifs <;> norm_num
   triv c := by split_ifs <;> norm_num
   supp x hx := by split_ifs with h <;> simp [h]
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_point (w : LocalSeminorm k K) : IsLocalSubalgebra w.R := by
   intro x hx
   by_cases h : IsUnitIn w.R x
@@ -82,7 +86,7 @@ theorem exists_isValuationSubalgebra_extension_isUnit (hB : ChartAxioms k) {O : 
   have : FaithfulSMul k K' := RadiusTorsor.faithfulSMul_of_faithfulSMul (k := k) (K := K) (K' := K')
   have hOl : IsLocalSubalgebra O := (hB.val hO).1
   let w : LocalSeminorm k K := trivialPoint hB O hOl
-  haveI : IsLocalRing w.R := hB.loc_iff.1 hOl
+  have : IsLocalRing w.R := hB.loc_iff.1 hOl
   have h1 : (0 : ℝ) < 1 := one_pos
   let w' := Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.GaussNorm.gaussPoint w u hu h1
   have hres : w'.RestrictsTo w := Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.GaussNorm.gaussPoint_restrictsTo

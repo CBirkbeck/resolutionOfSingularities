@@ -66,7 +66,7 @@ theorem isSimpleNormalCrossingsBoundaryAt_map_top_append {X : Scheme.{u}} {κ : 
     · dsimp only at h1
       split_ifs at h1 with a1 a2
       show stalkIdeal ((Ex.map (fun H => if H = D then ⊤ else H) ++ [D]).get e) w = ⊤
-      rw [get_map_append_singleton_of_lt_length _ _ _ e a1, if_pos a2, PrincipalizationInvariant.stalkIdeal_top]
+      rw [get_map_append_singleton_of_lt_length _ _ _ e a1, ite_eq_left a2, PrincipalizationInvariant.stalkIdeal_top]
   · rintro (j | e) i h1
     · simp only [Option.some.injEq] at h1
       subst h1
@@ -76,7 +76,7 @@ theorem isSimpleNormalCrossingsBoundaryAt_map_top_append {X : Scheme.{u}} {κ : 
       split_ifs at h1 with a1 a2
       · simp only [Option.some.injEq] at h1
         subst h1
-        rw [get_map_append_singleton_of_lt_length _ _ _ e a1, if_neg a2]
+        rw [get_map_append_singleton_of_lt_length _ _ _ e a1, ite_eq_right a2]
         rfl
       · simp only [Option.some.injEq] at h1
         subst h1
@@ -221,7 +221,7 @@ theorem exists_reachable_isSimpleNormalCrossingsBoundaryAt (k : Type u) [Field k
       intro D' hD'
       by_cases hDD : D' = D
       · exact List.mem_append.2 (Or.inr (List.mem_singleton.2 hDD))
-      · exact List.mem_append.2 (Or.inl (List.mem_map.2 ⟨D', hT D' (List.mem_cons_of_mem _ hD'), if_neg hDD⟩))
+      · exact List.mem_append.2 (Or.inl (List.mem_map.2 ⟨D', hT D' (List.mem_cons_of_mem _ hD'), ite_eq_right hDD⟩))
     have hle' : ∀ i, T.prod ≤ X'' i := by
       intro i
       refine le_of_stalkIdeal_le fun x => ?_

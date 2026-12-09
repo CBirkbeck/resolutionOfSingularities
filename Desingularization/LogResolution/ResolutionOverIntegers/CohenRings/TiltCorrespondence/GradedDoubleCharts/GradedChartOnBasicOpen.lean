@@ -65,11 +65,14 @@ section
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_adjoinInverse_of_mem {A : Subalgebra k K} {h x : K} (hx : x ∈ A) : x ∈ adjoinInverse A h :=
   Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem inv_mem_adjoinInverse (A : Subalgebra k K) (h : K) : h⁻¹ ∈ adjoinInverse A h := Algebra.subset_adjoin (Or.inr rfl)
 
+omit [FaithfulSMul k K] in
 theorem fg_adjoinInverse {A : Subalgebra k K} (hA : A.FG) (h : K) : (adjoinInverse A h).FG := by
   classical
   obtain ⟨s, hs⟩ := hA
@@ -87,6 +90,7 @@ theorem fg_adjoinInverse {A : Subalgebra k K} (hA : A.FG) (h : K) : (adjoinInver
     · rw [Set.mem_singleton_iff] at hx
       exact Algebra.subset_adjoin (by rw [hx]; exact Finset.mem_coe.2 (Finset.mem_insert_self _ _))
 
+omit [FaithfulSMul k K] in
 theorem isLocalizationAway_adjoinInverse {A : Subalgebra k K} {g : A} (hg : (g : K) ≠ 0) :
     let _ : Algebra A (adjoinInverse A (g : K)) := (Subalgebra.inclusion (fun _ hx => mem_adjoinInverse_of_mem hx)).toAlgebra
     IsLocalization.Away g (adjoinInverse A (g : K)) := by
@@ -120,11 +124,13 @@ theorem prod_pow_eq_prod_pow_of_embedding {M : Type*} [CommMonoid M] {r n : ℕ}
   rw [← Finset.prod_subset (Finset.subset_univ xs) (fun j _ hj => by rw [h0 j hj, pow_zero]), hxs, Finset.prod_map]
   exact Finset.prod_congr rfl fun i _ => by rw [hα]
 
+omit [FaithfulSMul k K] in
 theorem eq_of_mem_piece_of_mem_piece {n : ℕ} (G : TorusGrading k K n) {x : K} {a b : Fin n → ℤ} (ha : x ∈ G.pc a) (hb : x ∈ G.pc b)
     (hx : x ≠ 0) : a = b := by
   by_contra hab
   exact hx ((Submodule.disjoint_def.1 (G.indep.pairwiseDisjoint hab)) x ha hb)
 
+omit [FaithfulSMul k K] in
 theorem ne_zero_of_pullback_eq_spanIn {n : ℕ} (F : EquivariantBoundaryVariety k K n) (A : Subalgebra k K) (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hX : F.X = spec A) (x : K)
     (hpull : ∀ R ∈ F.X, pullback F.X F.π R = spanIn R {x}) : x ≠ 0 := by
   obtain ⟨S, -, -, ⟨f, hfS, hf0⟩, hSpan⟩ := F.idl A hA (by rw [hX])
@@ -140,6 +146,7 @@ theorem ne_zero_of_pullback_eq_spanIn {n : ℕ} (F : EquivariantBoundaryVariety 
   rw [Submodule.span_singleton_eq_bot.2 rfl] at hfp'
   exact hf0 ((Submodule.mem_bot _).1 hfp')
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_adjoinInverse {n : ℕ} (G : TorusGrading k K n) {A : Subalgebra k K} (hA : G.IsHomogeneous A) {g : K} {l : Fin n → ℤ}
     (hg : g ∈ G.pc l) : G.IsHomogeneous (adjoinInverse A g) :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.GradingProperties.isHomogeneous_away G hA ⟨l, hg⟩
@@ -152,6 +159,7 @@ variable {p : ℕ} [Fact p.Prime]
 variable {Λ K₃ κ Kb : Type u} [CommRing Λ] [Field K₃] [Algebra Λ K₃] [FaithfulSMul Λ K₃] [Field κ] [Field Kb]
   [Algebra κ Kb] [FaithfulSMul κ Kb] {r : ℕ}
 
+omit [FaithfulSMul Λ K₃] [FaithfulSMul κ Kb] in
 theorem exists_surjective_ringHom_adjoinInverse_ker_eq_span (AA : Subalgebra Λ K₃) (AAb : Subalgebra κ Kb) (α : Fin r → ℕ) (X : Fin r → AA) (Xb : Fin r → AAb)
     (eκ : AA ⧸ Ideal.span {∏ i, X i ^ α i} ≃+* AAb ⧸ Ideal.span {∏ i, Xb i ^ α i}) (g : AA) (hb : AAb)
     (hg0 : (g : K₃) ≠ 0) (hb0 : (hb : Kb) ≠ 0) (hgb : eκ (Ideal.Quotient.mk _ g) = Ideal.Quotient.mk _ hb)
@@ -187,6 +195,7 @@ theorem exists_surjective_ringHom_adjoinInverse_ker_eq_span (AA : Subalgebra Λ 
   rw [e2, e3]
   exact hc a b hab
 
+omit [FaithfulSMul Λ K₃] [FaithfulSMul κ Kb] in
 theorem exists_mem_piece_and_eq_mk_of_mem_piece {n : ℕ} (G : TorusGrading Λ K₃ n) (Gb : TorusGrading κ Kb n) (AA : Subalgebra Λ K₃) (AAb : Subalgebra κ Kb)
     (α : Fin r → ℕ) (X : Fin r → AA) (Xb : Fin r → AAb)
     (eκ : AA ⧸ Ideal.span {∏ i, X i ^ α i} ≃+* AAb ⧸ Ideal.span {∏ i, Xb i ^ α i}) (g : AA) (hb : AAb)
@@ -322,8 +331,8 @@ theorem existsBaseDoubleChartFromZariskiChart_of_existsGradedChartOnBasicOpen (�
     have h : ∃ i', e' i' = e' i := ⟨i, rfl⟩
     have hc : h.choose = i := e'.injective h.choose_spec
     show (if h : ∃ i', e' i' = e' i then (⟨_, mB (Xb h.choose)⟩ : adjoinInverse AAb (hb : Kb)) else bL (e' i)) = _
-    rw [dif_pos h]; apply Subtype.ext; show ((Xb h.choose : AAb) : Kb) = _; rw [hc]
-  have hxbn : ∀ j, (¬ ∃ i, e' i = j) → xb j = bL j := fun j h => dif_neg h
+    rw [dite_eq_left h]; apply Subtype.ext; show ((Xb h.choose : AAb) : Kb) = _; rw [hc]
+  have hxbn : ∀ j, (¬ ∃ i, e' i = j) → xb j = bL j := fun j h => dite_eq_right h
   have hπxb : πRb = ∏ l, xb l ^ C.α l := by
     rw [hreidx xb]; simp only [hxbe]; apply Subtype.ext; rw [hπRb]; push_cast; rfl
   have hcompat : ∀ l, ∃ a : adjoinInverse AA (g : K₃), e1 a = Ideal.Quotient.mk _ (xb l) ∧

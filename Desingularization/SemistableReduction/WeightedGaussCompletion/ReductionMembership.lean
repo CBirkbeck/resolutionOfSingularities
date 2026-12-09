@@ -48,6 +48,7 @@ variable {KK : Type u} [NormedField KK] [IsUltrametricDist KK] {N : Subfield KK}
   {ρ : O →+* D} (hC : IsField C)
 include hO hC
 
+omit [IsUltrametricDist KK] in
 theorem reduction_mem_of_mem_sup (P L : Subfield KK)
     (hon : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ P, ‖x‖ = r) (hPN : P ≤ N) (hLN : L ≤ N)
     (hR : ∀ y : O, (y : KK) ∈ Subring.closure ((P : Set KK) ∪ L) → ρ y ∈ C) :
@@ -103,6 +104,7 @@ theorem reduction_mem_of_mem_sup (P L : Subfield KK)
   rw [hyw]
   exact C.mul_mem haC w.2
 
+omit [IsDomain D] hC in
 theorem reduction_mem_of_mem_topologicalClosure (hsmall : ∀ y : O, ‖(y : KK)‖ < 1 → ρ y = 0) (H : Subfield KK) (hHN : H ≤ N)
     (hH : ∀ y : O, (y : KK) ∈ H → ρ y ∈ C) : ∀ y : O, (y : KK) ∈ H.topologicalClosure → ρ y ∈ C := by
   intro y hy
@@ -121,6 +123,7 @@ theorem reduction_mem_of_mem_topologicalClosure (hsmall : ∀ y : O, ‖(y : KK)
   rw [e, map_add, hsmall dO hdz, add_zero]
   exact hH zO hz
 
+omit [IsUltrametricDist KK] in
 theorem reduction_mem_of_isAlgebraic (hint : ∀ d : D, IsIntegral C d → d ∈ C) (H : Subfield KK) (hHN : H ≤ N)
     (hH : ∀ y : O, (y : KK) ∈ H → ρ y ∈ C) (y : O) (hy : IsAlgebraic H (y : KK)) : ρ y ∈ C := by
   obtain ⟨q, hq0, hqy⟩ := hy
@@ -161,8 +164,8 @@ theorem reduction_mem_of_isAlgebraic (hint : ∀ d : D, IsIntegral C d → d ∈
   have hr : r.coeff i0 = 1 := by
     simp only [r, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     rw [Finset.sum_eq_single i0]
-    · rw [if_pos rfl]; apply Subtype.ext; show ρ (k i0) = 1; rw [hk0, map_one]
-    · intro b _ hb; rw [if_neg hb]
+    · rw [ite_eq_left rfl]; apply Subtype.ext; show ρ (k i0) = 1; rw [hk0, map_one]
+    · intro b _ hb; rw [ite_eq_right hb]
     · intro h
       exact absurd (Finset.mem_range.2 (Nat.lt_succ_of_le (Polynomial.le_natDegree_of_mem_supp _ hi0))) h
   have hr0 : r ≠ 0 := fun h => by rw [h, Polynomial.coeff_zero] at hr; exact zero_ne_one hr

@@ -84,7 +84,7 @@ theorem isExtensionFixing_of_comp (hS : PowerSeriesHomExtensionLaws k) {Kc K₁ 
     (αc : PowerSeriesHom k Kc σ) (α₁ : PowerSeriesHom k K₁ σ) (αU : PowerSeriesHom k K' σ)
     (h₁ : IsExtensionFixing κ w αc α₁) (hU : IsExtensionFixing (i.comp κ) wU αc αU) : IsExtensionFixing i v' α₁ αU := by
   refine ⟨?_, fun a => by obtain ⟨b, hb⟩ := hv a; rw [hb]; exact hU.2 b⟩
-  haveI : IsDomain (MvPowerSeries σ K') := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries σ K') := NoZeroDivisors.to_isDomain _
   have key : αU.comp (i.restrictScalars (⊥ : Subfield k)) = (MvPowerSeries.mapAlgHom (σ := σ) (i.restrictScalars (⊥ : Subfield k))).comp α₁ := by
     refine hS.algHom_ext_of_range_algebraMap_subset _ _ _ hgen ?_
     rintro f (⟨g, rfl⟩ | ⟨a, rfl⟩)

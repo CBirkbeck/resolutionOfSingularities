@@ -136,22 +136,24 @@ theorem symm_inl_mem_extendedMonoid (a : Fin r₀ → ℤ) (ha : a ∈ Q'') : ((
 
 theorem symm_inr_single_mem_extendedMonoid (j : Fin f) : ((ψ.symm (0, Pi.single j 1) : D.wt.ker) : ExponentLattice D.r D.c) ∈ extendedMonoid D.Q D.c := by
   rw [hmem]
-  refine ⟨by simpa using Q''.zero_mem, fun l => ?_⟩
+  refine ⟨by simp, fun l => ?_⟩
   simp only [AddEquiv.apply_symm_apply]
   by_cases h : l = j
   · subst h; simp
-  · simp [Pi.single_apply, h]
+  · simp [h]
 
+omit hmem ψ Q'' r₀ f in
 theorem character_mem_comap (x : D.wt.ker) (hx : (x : ExponentLattice D.r D.c) ∈ extendedMonoid D.Q D.c) : character D x ∈ R'.comap i := by
   rw [Subalgebra.mem_comap, map_character]
   exact D.mem _ hx
 
 theorem laurentMonomial_basisCoordUnit_mem_comap (a : Fin r₀ → ℤ) (ha : a ∈ Q'') : LogCharts.laurentMonomial (basisCoordUnit D ψ) a ∈ R'.comap i := by
-  rw [← character_symm_inl]; exact character_mem_comap D ψ Q'' hmem _ (symm_inl_mem_extendedMonoid D ψ Q'' hmem a ha)
+  rw [← character_symm_inl]; exact character_mem_comap D _ (symm_inl_mem_extendedMonoid D ψ Q'' hmem a ha)
 
 theorem basisCoordY_mem_comap (j : Fin f) : basisCoordY D ψ j ∈ R'.comap i :=
-  character_mem_comap D ψ Q'' hmem _ (symm_inr_single_mem_extendedMonoid D ψ Q'' hmem j)
+  character_mem_comap D _ (symm_inr_single_mem_extendedMonoid D ψ Q'' hmem j)
 
+omit hmem ψ Q'' r₀ f in
 theorem not_isUnitIn_character_of_ne_zero (x : D.wt.ker) (hx : (x : ExponentLattice D.r D.c) ∈ extendedMonoid D.Q D.c) (h0 : x ≠ 0) :
     ¬ Desingularization.LogRegularModels.IsUnitIn (R'.comap i) (character D x) := by
   intro ⟨h1, h2, h3⟩
@@ -198,11 +200,11 @@ noncomputable def maximalIdealGenerators : Set K :=
 theorem maximalIdealGenerators_subset_nonUnits : maximalIdealGenerators D ψ Q'' ⊆ Desingularization.LogRegularModels.nonUnits (R'.comap i) := by
   rintro t (⟨a, ha, h0, rfl⟩ | ⟨j, rfl⟩)
   · refine ⟨laurentMonomial_basisCoordUnit_mem_comap D ψ Q'' hmem a ha, ?_⟩
-    have := not_isUnitIn_character_of_ne_zero D ψ Q'' hmem _ (symm_inl_mem_extendedMonoid D ψ Q'' hmem a ha)
+    have := not_isUnitIn_character_of_ne_zero D _ (symm_inl_mem_extendedMonoid D ψ Q'' hmem a ha)
       (fun h => h0 (by simpa using congrArg (fun z => (ψ z).1) h))
     rwa [character_symm_inl] at this
   · refine ⟨basisCoordY_mem_comap D ψ Q'' hmem j, ?_⟩
-    refine not_isUnitIn_character_of_ne_zero D ψ Q'' hmem _ (symm_inr_single_mem_extendedMonoid D ψ Q'' hmem j) (fun h => ?_)
+    refine not_isUnitIn_character_of_ne_zero D _ (symm_inr_single_mem_extendedMonoid D ψ Q'' hmem j) (fun h => ?_)
     have := congrArg (fun z => (ψ z).2 j) h
     simp at this
 
@@ -264,6 +266,7 @@ theorem nonUnits_eq_spanIn_maximalIdealGenerators (hB : LocalizationAxioms k) (h
     rw [← hB.nonU_add hL]
     exact Submodule.span_mono (maximalIdealGenerators_subset_nonUnits D ψ Q'' hmem) ht
 
+omit hmem in
 theorem character_eq_laurentMonomial_of_snd_eq_zero (a : D.wt.ker) (ha2 : (ψ a).2 = 0) : character D a = LogCharts.laurentMonomial (basisCoordUnit D ψ) (ψ a).1 := by
   have h : ψ.symm ((ψ a).1, 0) = a := by rw [← ha2, Prod.mk.eta, ψ.symm_apply_apply]
   rw [← character_symm_inl, h]
@@ -285,7 +288,7 @@ noncomputable def logCoordOfCharacter (hB : LocalizationAxioms k) (hL : IsLocalS
   maxl := nonUnits_eq_spanIn_maximalIdealGenerators D ψ Q'' hmem hB hL
   res := D.res
   dim := by rw [Desingularization.LogResolution.Torification.TorificQuotientUnramified.add_eq_add_of_ker_addEquiv D.wt D.m₁ D.hm.2.2 ψ]; exact D.dim
-  bdry := ⟨(ψ a).1, ha1, hun, by rw [Desingularization.LogResolution.Torification.TorificQuotientUnramified.radical_spanIn, character_eq_laurentMonomial_of_snd_eq_zero D ψ Q'' hmem a ha2]; rfl⟩
+  bdry := ⟨(ψ a).1, ha1, hun, by rw [Desingularization.LogResolution.Torification.TorificQuotientUnramified.radical_spanIn, character_eq_laurentMonomial_of_snd_eq_zero D ψ a ha2]; rfl⟩
 end
 
 theorem exists_finite_le_adjoin_union_character {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra k K']

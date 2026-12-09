@@ -45,12 +45,14 @@ lemma norm_coeff_prod_X_sub_C_le (s : Multiset P) {θ : ℝ} (hθ0 : 0 ≤ θ) (
 
 variable (ι : P →+* Q)
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma eval₂_prod_X_sub_C (t : Q) (s : Multiset P) :
     (s.map fun z => X - C z).prod.eval₂ ι t = (s.map fun z => t - ι z).prod := by
   induction s using Multiset.induction_on with
   | empty => simp
   | cons z s ih => simp [eval₂_mul, ih]
 
+omit [IsUltrametricDist P] in
 lemma eq_C_leadingCoeff_mul_prod_roots [IsAlgClosed P] (H : P[X]) :
     H = C H.leadingCoeff * (H.roots.map fun z => X - C z).prod :=
   (C_leadingCoeff_mul_prod_multiset_X_sub_C IsAlgClosed.card_roots_eq_natDegree).symm

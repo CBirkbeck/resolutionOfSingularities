@@ -50,13 +50,14 @@ theorem seminorm_sum_monomial_eq_untiltNorm (hCy : UntiltFieldIsValued V) (Q : U
   refine ⟨hG ▸ G.2, ?_⟩
   rw [← hG]
   have : Q.seminorm (G : K') = (untiltFieldNorm V Q.ξ (Q.η G) : ℝ) := by
-    simp only [UntiltPoint.seminorm, dif_pos G.2]
+    simp only [UntiltPoint.seminorm, dite_eq_left G.2]
   rw [this, hηG, h6, h1]
 end
 
 section
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem sum_teichmuller_monomial_shift_eq {l : ℕ} (s : Finset (Fin l → ℤ)) (M : Fin l → ℕ) (hM : ∀ d ∈ s, ∀ i, 0 ≤ d i + (M i : ℤ))
     (x : (Fin l → ℤ) → WittVector p O) (w : Fin l → O) (γ : Fin l → Oˣ) :
     let e : (Fin l → ℤ) → Fin l → ℕ := fun d i => (d i + (M i : ℤ)).toNat

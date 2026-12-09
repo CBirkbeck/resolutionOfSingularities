@@ -52,12 +52,13 @@ end
 section
 variable {B : Type u} [CommRing B] {F : Type u} [NormedField F] [IsUltrametricDist F] {e : ℕ}
 
+omit [IsUltrametricDist F] in
 theorem nnnorm_prod_pow_le_pow_degree (s : Fin e → F) (M : ℝ≥0) (hM : ∀ l, ‖s l‖₊ ≤ M) (d : Fin e →₀ ℕ) :
     ‖d.prod fun n k => s n ^ k‖₊ ≤ M ^ d.degree := by
-  rw [Finsupp.prod_fintype _ _ (by simp), Finsupp.degree_eq_sum, nnnorm_prod,
+  rw [Finsupp.prod_fintype _ _ (by simp), Finsupp.degree_eq_sum, nnNorm_prod,
     ← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod' fun i _ => by
-    rw [nnnorm_pow]; exact pow_le_pow_left₀ zero_le (hM i) _
+  exact Finset.prod_le_prod fun i _ => by
+    rw [nnNorm_pow]; exact pow_le_pow_left₀ zero_le (hM i) _
 
 theorem nnnorm_le_one_of_pow_add_eval₂_eq_zero (φ : B →+* F) (hφ : ∀ c, ‖φ c‖₊ ≤ 1) {q : ℕ} (Lo : Fin e → MvPolynomial (Fin e) B)
     (hdeg : ∀ l, ∀ d ∈ (Lo l).support, d.degree < q) (s' : Fin e → F)
@@ -85,14 +86,14 @@ theorem nnnorm_le_one_of_pow_add_eval₂_eq_zero (φ : B →+* F) (hφ : ∀ c, 
   have hbound : ‖eval₂ φ s' (Lo l)‖₊ ≤ M ^ (q - 1) := by
     rw [(Lo l).as_sum, eval₂_sum]
     refine nnnorm_sum_le_of_forall_nnnorm_le _ _ _ fun d hd => ?_
-    rw [eval₂_monomial, nnnorm_mul]
+    rw [eval₂_monomial, nnNorm_mul]
     calc ‖φ ((Lo l).coeff d)‖₊ * ‖d.prod fun n k => s' n ^ k‖₊ ≤ 1 * M ^ d.degree :=
           mul_le_mul' (hφ _) (nnnorm_prod_pow_le_pow_degree s' M hM d)
       _ ≤ M ^ (q - 1) := by
           rw [one_mul]; exact pow_le_pow_right₀ hM1.le (by have := hdeg l d hd; omega)
   have h1 : ‖s' l ^ q‖₊ = ‖eval₂ φ s' (Lo l)‖₊ := by
-    rw [eq_neg_of_add_eq_zero_left (hs' l), nnnorm_neg]
-  rw [nnnorm_pow, ← hl] at h1
+    rw [eq_neg_of_add_eq_zero_left (hs' l), nnNorm_neg]
+  rw [nnNorm_pow, ← hl] at h1
   have : M ^ q ≤ M ^ (q - 1) := h1 ▸ hbound
   have h3 : M ^ (q - 1) < M ^ q := pow_lt_pow_right₀ hM1 (by omega)
   exact absurd this (not_le.2 h3)

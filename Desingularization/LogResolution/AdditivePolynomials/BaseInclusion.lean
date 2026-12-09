@@ -50,7 +50,7 @@ lemma prod_X_castLE_pow (hj : j ≤ n) (d : Fin j →₀ ℕ) :
       X_pow_eq, monomial_mul_monomial, mul_one]
 
 lemma hasSubst_X_castLE (hj : j ≤ n) : HasSubst (fun m : Fin j => (X (Fin.castLE hj m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) :=
-  hasSubst_of_constantCoeff_zero (fun m => constantCoeff_X _)
+  hasSubst_of_constantCoeff_zero (fun _ => constantCoeff_X _)
 
 lemma coeff_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin n →₀ ℕ) :
     coeff I (baseToAll hj f) = if IsSupportedBelow j I then coeff (restrictBase hj I) f else 0 := by
@@ -66,21 +66,21 @@ lemma coeff_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalys
   simp_rw [hterm]
   split_ifs with hI
   · rw [finsum_eq_single _ (restrictBase hj I)]
-    · rw [if_pos (mapDomain_castLE_restrictBase hj hI)]
+    · rw [ite_eq_left (mapDomain_castLE_restrictBase hj hI)]
     · intro d hd
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       apply hd
       rw [← h, restrictBase_mapDomain_castLE]
   · rw [finsum_eq_zero_of_forall_eq_zero]
     intro d
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro rfl
     exact hI (isSupportedBelow_mapDomain_castLE hj d)
 
 lemma coeff_mapDomain_castLE_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (d : Fin j →₀ ℕ) :
     coeff (Finsupp.mapDomain (Fin.castLE hj) d) (baseToAll hj f) = coeff d f := by
-  rw [coeff_baseToAll, if_pos (isSupportedBelow_mapDomain_castLE hj d), restrictBase_mapDomain_castLE]
+  rw [coeff_baseToAll, ite_eq_left (isSupportedBelow_mapDomain_castLE hj d), restrictBase_mapDomain_castLE]
 
 noncomputable def baseInclusionAlgHom (hj : j ≤ n) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P := substAlgHom (hasSubst_X_castLE (P := P) hj)
 

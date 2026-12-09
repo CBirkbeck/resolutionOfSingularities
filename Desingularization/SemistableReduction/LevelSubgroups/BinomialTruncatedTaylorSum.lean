@@ -72,7 +72,7 @@ theorem sum_choose_mul_pow_truncated_taylor_eq (N : ℕ) (b : R) (k : ℕ) :
       rw [sub_eq_iff_eq_add.1 hH, ← C_pow, ← pow_mul]
     have : F = C ((X : R[X]) ^ (q * (k / q))) * G + X ^ q * (H * G) := by
       rw [hF2, hA]; ring
-    rw [this, coeff_add, coeff_C_mul, coeff_X_pow_mul', if_neg (by omega), add_zero]
+    rw [this, coeff_add, coeff_C_mul, coeff_X_pow_mul', ite_eq_right (by omega), add_zero]
   have hGdeg : G.natDegree < q := by
     have : G.natDegree ≤ k % q := by
       simp only [G]

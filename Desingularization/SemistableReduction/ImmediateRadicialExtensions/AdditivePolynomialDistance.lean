@@ -40,7 +40,7 @@ theorem additivePolynomialDistReduction_of_equalDegree {p : ℕ} [hp : Fact p.Pr
     split_ifs
     · refine ⟨K1.mul_mem (hα _ _ _).1 (K1.pow_mem ((hγ _).mem _) _), ?_⟩
       rw [norm_mul, norm_pow]
-      exact mul_le_one₀ (hα _ _ _).2 (by positivity) (pow_le_one₀ (norm_nonneg _) ((hγ _).le1 _))
+      exact (mul_le_of_le_one_left (by positivity) (hα _ _ _).2).trans (pow_le_one₀ (norm_nonneg _) ((hγ _).le1 _))
     · exact ⟨K1.zero_mem, by simp⟩
   · intro y n0
     set X : Fin N → M := fun l => ∑ t, γ l t * y (eqv ⟨l, t⟩) ^ p ^ (D - d l) with hX

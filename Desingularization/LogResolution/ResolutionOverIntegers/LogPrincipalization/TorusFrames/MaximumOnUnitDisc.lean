@@ -14,6 +14,7 @@ namespace WindowHypotheses
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem liesOver_zero {V : ℕ → PointSpace Λ K} {L : ℕ}
     (hst : ∀ i < L, ∀ R ∈ V (i + 1), ∃ R₀ ∈ V i, Dominates R R₀) : ∀ i ≤ L, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver (V i) (V 0) := by
   intro i
@@ -25,10 +26,12 @@ theorem liesOver_zero {V : ℕ → PointSpace Λ K} {L : ℕ}
     obtain ⟨R₀, hR₀, hd'⟩ := ih (by omega) R₁ hR₁
     exact ⟨R₀, hR₀, NormalAffineChart.dominates_trans hd hd'⟩
 
+omit [FaithfulSMul Λ K] in
 theorem isLocalSubalgebra_of_isOpenSubspace {V W : PointSpace Λ K} (h : IsOpenSubspace V W) {R : Subalgebra Λ K} (hR : R ∈ V) : IsLocalSubalgebra R := by
   obtain ⟨A, -, hRA, -⟩ := h.2 R hR
   exact (NormalAffineChart.mem_spec_iff.1 hRA).1
 
+omit [FaithfulSMul Λ K] in
 theorem toFun_pow (w : LocalSeminorm Λ K) {m : K} (hm : m ∈ w.R) : ∀ n : ℕ, w.v (m ^ n) = w.v m ^ n
   | 0 => by simp [w.one]
   | n + 1 => by rw [pow_succ, w.mul _ (pow_mem hm n) _ hm, toFun_pow w hm n, pow_succ]

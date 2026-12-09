@@ -60,7 +60,7 @@ end UntiltIntegralClosureOfNormBound
 theorem untiltIntegralClosureOfNormBound_of_frobeniusLiftBase (V : PerfectCompleteValuation p O) (Λ kb : Type u) [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p]
     {red₀ : Λ →+* kb} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ}
     (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p kb red₀ s t φ) : UntiltIntegralClosureOfNormBound V Λ kb hB := by
-  haveI := hB.noeth
+  have := hB.noeth
   have hBa : ChartAxioms Λ := chartAxioms_of_isNoetherianRing Λ
   have hI : IntegralClosureProperties Λ := integralClosureProperties_of_chartAxioms Λ hBa
   have hV : ValuativeCriterion Λ := valuativeCriterion_of_integralClosureProperties Λ hBa hI

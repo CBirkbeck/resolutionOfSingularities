@@ -38,7 +38,7 @@ noncomputable def tensorLift (R : GaussRealization D l z) : G.E ⊗[Kh] G.E →+
     intro r a b
     have hr : R.ι₁ (D.emb (r : G.E)) = R.ι₂ (D.emb (r : G.E)) := R.agree _ (emb_mem_extendedField D r.2)
     simp only [mulBilinear, AddMonoidHom.mk'_apply, AddMonoidHom.coe_comp, Function.comp_apply,
-      AddMonoidHom.coe_mulLeft, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, RingHom.coe_comp,
+      AddMonoidHom.coe_mulLeft, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass, RingHom.coe_comp,
       Subfield.smul_def, smul_eq_mul, map_mul, hr]
     ring)
 
@@ -93,6 +93,7 @@ variable {k : Type u} [Field k] {p j : ℕ} {P : Type u} [NormedField P] [Algebr
   {β : Fin j → G.O} {Kh : Subfield G.E} {γ : ℝ} (L : TowerLevel p G β Kh γ)
   {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] [IsAlgClosed H]
 
+omit [IsUltrametricDist H] [CompleteSpace H] [IsAlgClosed H] in
 private lemma det_map_ne_zero_of_isFramed {m₀ : ℕ} {M : Matrix (Fin m₀) (Fin m₀) G.E} (hF : IsFramed G M) (T : G.E →+* H) :
     (M.map T).det ≠ 0 := by
   have hdet : (M.map T).det = T M.det := (RingHom.map_det T M).symm
@@ -264,7 +265,7 @@ theorem existsUniformWitnessGap_of_graphPointsFiniteSeparated {k : Type u} [Fiel
   have hdl' : Desingularization.NonarchimedeanAnalysis.Polydisc.MatrixDistanceLE G M T₁' T₂' c₂ := matrixDistanceLE_of_comp_isometry Hf.subtype hsub T₁' T₂' (by rw [hc1, hc2]; exact hdl)
   have hν : 0 < Real.exp (-δ) := Real.exp_pos _
   have hexp : (Real.exp (-δ))⁻¹ ^ (j * p ^ a) = Real.exp μ := by
-    rw [← Real.exp_neg, neg_neg, ← Real.exp_nat_mul]
+    rw [← Real.exp_neg, neg_neg, ← Real.exp_natCast_mul]
   have hbW : ∀ T ∈ ({T₁', T₂'} : Set (G.E →+* Hf)), ∀ x : Hf, ∃! zz : (Fin j → Fin (p ^ a)) → Hf,
       x = ∑ I, (∏ m, T (G.ψ (G.u m)) ^ (I m : ℕ)) * zz I ^ p ^ a ∧
         ∀ I, ‖zz I‖ ^ p ^ a ≤ Real.exp μ * ‖x‖ := by
@@ -309,8 +310,7 @@ lemma norm_apply_eq_of_tmul (R : GaussRealization D l z) (t : D.KbP ⊗[D.EP] D.
 
 lemma apply_mem_algClosedSubfield_of_tmul (R : GaussRealization D l z) (t : D.KbP ⊗[D.EP] D.KbP →+* R.H)
     (ht : ∀ a b, t (a ⊗ₜ b) = R.ι₁ a * R.ι₂ b) (w : D.KbP ⊗[D.EP] D.KbP) : t w ∈ R.algClosedSubfield := by
-  induction w using TensorProduct.induction_on with
-  | zero => rw [map_zero]; exact R.algClosedSubfield.zero_mem
+  induction w using TensorProduct.inductionOn with
   | tmul a b => rw [ht]; exact R.algClosedSubfield.mul_mem (R.mem a).1 (R.mem b).2
   | add a b ha hb => rw [map_add]; exact R.algClosedSubfield.add_mem ha hb
 
@@ -557,7 +557,7 @@ theorem witnessSetIsClopenOfGapOfRigid_of_existsUltralimit {k : Type u} [Field k
     intro z U hUz hAU
     obtain ⟨D⟩ := nonempty_ultralimit hU hA (fun α : X => (Rz α).H) U
     have hz : Tendsto (fun α : X => α.1) (U : Filter X) (𝓝 z.1) :=
-      (continuous_subtype_val.tendsto z).mono_left hUz
+      (continuous_subtypeVal.tendsto z).mono_left hUz
     obtain ⟨α₀, hα₀⟩ := U.nonempty_of_mem hAU
     obtain ⟨e₀, -, T₀, -, hp₀, -⟩ := (hAiff α₀).1 hα₀
     have hN : (N : ℕ∞) ≠ 0 := by
@@ -578,7 +578,7 @@ theorem witnessSetIsClopenOfGapOfRigid_of_existsUltralimit {k : Type u} [Field k
     intro z hzA U hUz
     obtain ⟨D⟩ := nonempty_ultralimit hU hA (fun α : X => (Rz α).H) U
     have hz : Tendsto (fun α : X => α.1) (U : Filter X) (𝓝 z.1) :=
-      (continuous_subtype_val.tendsto z).mono_left hUz
+      (continuous_subtypeVal.tendsto z).mono_left hUz
     obtain ⟨R', hR'⟩ := hzA
     set Rl := limitRealization D hC hl0.le hz with hRl
     have hw := (hWI z.1 z.2).2 m₀ r M b c₁ R' Rl hR'

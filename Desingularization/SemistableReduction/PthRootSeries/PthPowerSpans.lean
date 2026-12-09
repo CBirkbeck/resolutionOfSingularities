@@ -50,16 +50,20 @@ noncomputable def mulPthPowersField : IntermediateField k N :=
     rw [e]
     exact mul_mem_span_pthPowers p B (pow_mem_span_pthPowers p B hx _) (Submodule.subset_span ⟨x⁻¹, rfl⟩)
 
+omit [CharP N p] in
 lemma mem_mulPthPowersField_iff_mem_span {x : N} : x ∈ mulPthPowersField p B ↔ x ∈ Submodule.span B (pthPowers (N := N) p) := Iff.rfl
 
+omit [CharP N p] in
 lemma le_mulPthPowersField : B ≤ mulPthPowersField p B := fun b hb => by
   rw [mem_mulPthPowersField_iff_mem_span]
   have : (⟨b, hb⟩ : B) • (1 : N) ∈ Submodule.span B (pthPowers (N := N) p) :=
     Submodule.smul_mem _ _ (one_mem_span_pthPowers p B)
   rwa [Algebra.smul_def, mul_one] at this
 
+omit [CharP N p] in
 lemma pow_mem_mulPthPowersField (x : N) : x ^ p ∈ mulPthPowersField p B := Submodule.subset_span ⟨x, rfl⟩
 
+omit [CharP N p] in
 lemma exists_sum_mul_pow_of_mem_mulPthPowersField {f : N} (hf : f ∈ mulPthPowersField p B) :
     ∃ (r : ℕ) (b : Fin r → B) (x : Fin r → N), f = ∑ i, (b i : N) * x i ^ p := by
   rw [mem_mulPthPowersField_iff_mem_span, Submodule.mem_span_set'] at hf
@@ -79,7 +83,7 @@ variable {k N : Type u} [Field k] [Field N] [Algebra k N] {p : ℕ} [hp : Fact p
 lemma isIntegral_minpoly_finrank_of_pow_mem (G : IntermediateField k N) (hG : ∀ x : N, x ^ p ∈ G) {w : N} (hw : w ∉ G) :
     IsIntegral G w ∧ minpoly G w = X ^ p - C ⟨w ^ p, hG w⟩ ∧ Module.finrank G G⟮w⟯ = p := by
   have hirr : Irreducible (X ^ p - C (⟨w ^ p, hG w⟩ : G)) := by
-    apply X_pow_sub_C_irreducible_of_prime hp.out
+    apply irreducible_X_pow_sub_C_of_prime hp.out
     intro b hb
     apply hw
     have hb' : (b : N) ^ p = w ^ p := by simpa using congrArg Subtype.val hb
@@ -156,9 +160,11 @@ structure IsPthRootFunctional {B : Type u} [Field B] (p : ℕ) (μ : B → B) : 
   add : ∀ a b, μ (a + b) = μ a + μ b
   smul : ∀ β b, μ (β ^ p * b) = β * μ b
 
+omit hp in
 lemma IsPthRootFunctional.apply_zero {B : Type u} [Field B] {μ : B → B} (h : IsPthRootFunctional p μ) : μ 0 = 0 := by
   have := h.add 0 0; simp at this; exact this
 
+omit hp in
 lemma IsPthRootFunctional.apply_sum_pow_mul {B : Type u} [Field B] {μ : B → B} (h : IsPthRootFunctional p μ) {r : ℕ} (β b : Fin r → B) :
     μ (∑ i, β i ^ p * b i) = ∑ i, β i * μ (b i) := by
   induction r with
@@ -179,11 +185,11 @@ lemma coeff_nsmul_pow_char {σ : Type} {B : Type u} [Field B] [CharP B p] (P : M
   by_cases hJ : J ∈ P.support
   · rw [Finset.sum_eq_single J]
     · simp
-    · intro K _ hK; rw [if_neg]; exact fun h => hK (eq_of_nsmul_eq_nsmul h)
+    · intro K _ hK; rw [ite_eq_right]; exact fun h => hK (eq_of_nsmul_eq_nsmul h)
     · intro h; exact absurd hJ h
   · rw [Finset.sum_eq_zero]
     · rw [MvPolynomial.notMem_support_iff.1 hJ, zero_pow hp.out.ne_zero]
-    · intro K hK; rw [if_neg]; rintro h; rw [eq_of_nsmul_eq_nsmul h] at hK; exact hJ hK
+    · intro K hK; rw [ite_eq_right]; rintro h; rw [eq_of_nsmul_eq_nsmul h] at hK; exact hJ hK
 
 lemma sum_C_mul_eq_zero_of_sum_C_mul_pow_eq_zero {σ : Type} {B : Type u} [Field B] [CharP B p] {μ : B → B} (hμ : IsPthRootFunctional p μ) {r : ℕ}
     (b : Fin r → B) (P : Fin r → MvPolynomial σ B)
@@ -207,7 +213,7 @@ lemma sum_mul_eq_zero_of_sum_mul_pow_eq_zero_of_mem_adjoin {m : ℕ} {B : Interm
     (hc : ∀ i, c i ∈ IntermediateField.adjoin B (Set.range y))
     (h : ∑ i, (b i : L) * c i ^ p = 0) : ∑ i, (μ (b i) : L) * c i = 0 := by
   classical
-  haveI : CharP B p := (algebraMap B L).charP (algebraMap B L).injective p
+  have : CharP B p := (algebraMap B L).charP (algebraMap B L).injective p
   have hc' : ∀ i, ∃ P Q : MvPolynomial (Fin m) B, MvPolynomial.aeval y Q ≠ 0 ∧
       c i = MvPolynomial.aeval y P / MvPolynomial.aeval y Q := by
     intro i
@@ -245,11 +251,11 @@ theorem sum_mul_eq_zero_of_sum_mul_pow_eq_zero {m : ℕ} {B : IntermediateField 
     (h : ∑ i, (b i : L) * x i ^ p = 0) : ∑ i, (μ (b i) : L) * x i = 0 := by
   classical
   set L₀ := IntermediateField.adjoin B (Set.range y)
-  haveI : CharP L₀ p := (algebraMap L₀ L).charP (algebraMap L₀ L).injective p
-  haveI : ExpChar L₀ p := ExpChar.prime hp.out
+  have : CharP L₀ p := (algebraMap L₀ L).charP (algebraMap L₀ L).injective p
+  have : ExpChar L₀ p := ExpChar.prime hp.out
   set V := Submodule.span L₀ (Set.range x)
-  haveI : FiniteDimensional L₀ V := FiniteDimensional.span_of_finite L₀ (Set.finite_range x)
-  haveI : Module.Free L₀ V := Module.Free.of_divisionRing L₀ V
+  have : FiniteDimensional L₀ V := FiniteDimensional.span_of_finite L₀ (Set.finite_range x)
+  have : Module.Free L₀ V := Module.Free.of_divisionRing L₀ V
   let bV := Module.finBasis L₀ V
   let e : Fin (Module.finrank L₀ V) → L := fun j => (bV j : L)
   have he : LinearIndependent L₀ e := bV.linearIndependent.map' V.subtype (Submodule.ker_subtype V)
@@ -317,7 +323,7 @@ variable {k L : Type u} [Field k] [Field L] [Algebra k L] {p : ℕ} [hp : Fact p
 theorem mem_of_pow_eq_sum_mul_pow {m : ℕ} {B : IntermediateField k L} {y : Fin m → L} (hy : Desingularization.SemistableReduction.UniversalPolydiscs.IsSeparatingTranscendenceBasisOver B y)
     (S : IntermediateField k L) (hBS : B ≤ S) {z : L} {r : ℕ} (b : Fin r → B) (x : Fin r → L)
     (hx : ∀ i, x i ∈ S) (hz : z ^ p = ∑ i, (b i : L) * x i ^ p) : z ∈ S := by
-  haveI : CharP B p := (algebraMap B L).charP (algebraMap B L).injective p
+  have : CharP B p := (algebraMap B L).charP (algebraMap B L).injective p
   obtain ⟨μ, hμ, hμ1⟩ := exists_isPthRootFunctional_one (p := p) B
   have h := sum_mul_eq_zero_of_sum_mul_pow_eq_zero hy hμ (Fin.cons 1 fun i => -b i) (Fin.cons z x) (by
     rw [Fin.sum_univ_succ]

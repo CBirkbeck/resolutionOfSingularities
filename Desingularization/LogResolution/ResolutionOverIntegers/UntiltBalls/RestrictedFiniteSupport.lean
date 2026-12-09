@@ -13,18 +13,20 @@ def HasFiniteSupport {n : ℕ} (g : MvPowerSeries (Fin n) (WittVector p O)) : Pr
 
 def totalDegree {n : ℕ} (I : Fin n →₀ ℕ) : ℕ := I.sum fun _ k => k
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_algebraMap_mul {n : ℕ} (x : WittVector p O) (g : MvPowerSeries (Fin n) (WittVector p O))
     (I : Fin n →₀ ℕ) :
     coeff I (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x * g) =
       x * coeff I g := by
   rw [MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, coeff_C_mul]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_mul_notMem_subset_add_of_notMem_of_ne_zero {n : ℕ} (J : Ideal (WittVector p O)) (f g : MvPowerSeries (Fin n) (WittVector p O)) :
     {I | coeff I (f * g) ∉ J} ⊆
       Set.image2 (· + ·) {I | coeff I f ∉ J} {I | coeff I g ≠ 0} := by
   classical
   intro I hI
-  simp only [Set.mem_setOf_eq] at hI
+  simp only [Set.mem_ofPred_eq] at hI
   rw [coeff_mul] at hI
   by_contra hcon
   apply hI
@@ -36,13 +38,15 @@ theorem coeff_mul_notMem_subset_add_of_notMem_of_ne_zero {n : ℕ} (J : Ideal (W
     · rw [h2, mul_zero]; exact J.zero_mem
     · exact (hcon ⟨x.1, h1, x.2, h2, hx⟩).elim
 
+omit [CharP O p] [PerfectRing O p] in
 theorem hasFiniteSupport_add {n : ℕ} {f g : MvPowerSeries (Fin n) (WittVector p O)} (hf : HasFiniteSupport f) (hg : HasFiniteSupport g) :
     HasFiniteSupport (f + g) := by
   refine (hf.union hg).subset fun I hI => ?_
   by_contra hc
-  simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at hc
+  simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hc
   exact hI (by rw [map_add, hc.1, hc.2, add_zero])
 
+omit [CharP O p] [PerfectRing O p] in
 theorem hasFiniteSupport_algebraMap_mul {n : ℕ} (x : WittVector p O) {g : MvPowerSeries (Fin n) (WittVector p O)}
     (hg : HasFiniteSupport g) :
     HasFiniteSupport (algebraMap (WittVector p O) _ x * g) := by
@@ -50,6 +54,7 @@ theorem hasFiniteSupport_algebraMap_mul {n : ℕ} (x : WittVector p O) {g : MvPo
   intro h0
   exact hI (by rw [coeff_algebraMap_mul, h0, mul_zero])
 
+omit [CharP O p] [PerfectRing O p] in
 theorem hasFiniteSupport_mul {n : ℕ} {f g : MvPowerSeries (Fin n) (WittVector p O)} (hf : HasFiniteSupport f) (hg : HasFiniteSupport g) :
     HasFiniteSupport (f * g) := by
   refine ((hf.image2 (· + ·) hg)).subset ?_
@@ -74,7 +79,7 @@ theorem isRestricted_add (V : PerfectCompleteValuation p O) {n : ℕ} {f g : MvP
   intro ϖ h0 h1 m
   refine ((hf ϖ h0 h1 m).union (hg ϖ h0 h1 m)).subset fun I hI => ?_
   by_contra hc
-  simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at hc
+  simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hc
   exact hI (by rw [map_add]; exact Ideal.add_mem _ hc.1 hc.2)
 
 theorem isRestricted_algebraMap_mul (V : PerfectCompleteValuation p O) {n : ℕ} (x : WittVector p O)
@@ -102,6 +107,7 @@ theorem finite_totalDegree_lt {n : ℕ} (B : ℕ) : {I : Fin n →₀ ℕ | tota
   intro I hI
   exact ⟨fun i => ⟨I i, lt_of_le_of_lt (le_totalDegree I i) hI⟩, by ext i; simp⟩
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_rescaleByTeichmuller {n : ℕ} (ρ : O) (F : MvPowerSeries (Fin n) (WittVector p O))
     (I : Fin n →₀ ℕ) :
     coeff I (rescaleByTeichmuller ρ F) = WittVector.teichmuller p ρ ^ totalDegree I * coeff I F := by

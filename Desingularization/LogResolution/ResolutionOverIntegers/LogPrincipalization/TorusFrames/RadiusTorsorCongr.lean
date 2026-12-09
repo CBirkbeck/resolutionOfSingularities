@@ -31,6 +31,7 @@ end
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem radiusTorsorOfIdeals_congr {K₂ : Type u} [Field K₂] [Algebra Λ K₂] [Algebra K K₂] [IsScalarTower Λ K K₂] {j : ℕ} (G : TorusGrading Λ K j)
     (V' : PointSpace Λ K) {N N' D : IdealSheaf Λ K} (r : ℕ) (T : K₂) (h : ∀ R ∈ V', N R = N' R) :
     radiusTorsorOfIdeals G V' N D r T = radiusTorsorOfIdeals G V' N' D r T := by

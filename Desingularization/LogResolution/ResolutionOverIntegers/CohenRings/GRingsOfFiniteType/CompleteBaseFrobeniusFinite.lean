@@ -18,14 +18,14 @@ theorem essFiniteTypeOverCompleteIsGRingFrobeniusFinite : EssFiniteTypeOverCompl
   obtain ⟨e, sb, hsb⟩ := (QuasiExcellentResolution.EmbeddedResolutionComparison.hasFinitePBasis_iff_isFrobeniusFinite p (ResidueField C)).2 hF
   obtain ⟨_, red, s, φ', -, hB⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.existsFrobeniusLiftBasePowerSeries p (ResidueField C) e sb hsb O hO m
   have hQ := DoubleChartCorrespondence.finiteTypeQuasiExcellent_of_frobeniusLiftBase hB
-  letI : Algebra (MvPowerSeries (Fin m) O) C := φ.toAlgebra
-  letI : Algebra (MvPowerSeries (Fin m) O) D :=
+  let : Algebra (MvPowerSeries (Fin m) O) C := φ.toAlgebra
+  let : Algebra (MvPowerSeries (Fin m) O) D :=
     ((algebraMap C D).comp (algebraMap (MvPowerSeries (Fin m) O) C)).toAlgebra
-  haveI : IsScalarTower (MvPowerSeries (Fin m) O) C D :=
+  have : IsScalarTower (MvPowerSeries (Fin m) O) C D :=
     IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Algebra.FiniteType (MvPowerSeries (Fin m) O) C :=
+  have : Algebra.FiniteType (MvPowerSeries (Fin m) O) C :=
     Algebra.FiniteType.of_surjective (Algebra.ofId (MvPowerSeries (Fin m) O) C) hφ
-  haveI : Algebra.EssFiniteType (MvPowerSeries (Fin m) O) D :=
+  have : Algebra.EssFiniteType (MvPowerSeries (Fin m) O) D :=
     Algebra.EssFiniteType.comp (MvPowerSeries (Fin m) O) C D
   have hS : IsQuasiExcellentCommRing
       (Algebra.EssFiniteType.subalgebra (MvPowerSeries (Fin m) O) D) := hQ _

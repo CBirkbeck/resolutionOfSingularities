@@ -34,7 +34,7 @@ lemma memSpanTeichmullerAdd_of_dvd_coeff_zero {π₀ c : O} {h' g : MvPowerSerie
       algebraMap (WittVector p O) _ (p : WittVector p O) * Y := by
     ext I
     rw [map_add, coeff_algebraMap_mul, coeff_algebraMap_mul, hG, hY, ← hy I, hq I, map_mul]
-    ring
+    ring_nf
   have hgK := isRestrictedMod_of_isRestricted V hg
   have hGr : IsRestricted V G := isRestricted_of_isRestrictedMod V (fun ϖ hϖ hv m => by
     have hcϖ : c * ϖ ≠ 0 := mul_ne_zero hc0 hϖ
@@ -76,7 +76,7 @@ lemma ne_zero_of_isDistinguished {ξ : WittVector p O} (hξ : IsDistinguished V 
   have hc := congrArg (WittVector.constantCoeff : WittVector p O →+* O) h0
   rw [map_add, map_mul, coeff_zero_teichmuller, coeff_zero_p, zero_mul, add_zero, map_zero] at hc
   rw [hc, WittVector.teichmuller_zero, zero_add] at h0
-  exact WittVector.p_nonzero p O (hw.mul_left_eq_zero.1 h0)
+  exact WittVector.p_ne_zero p O (hw.mul_left_eq_zero.1 h0)
 
 lemma mem_span_teichmuller_of_distinguished_mul_mem (hN : UntiltNormIsValuation V) {ξ : WittVector p O} (hξ : IsDistinguished V ξ) {e : O}
     (he : e ≠ 0) {z : WittVector p O}

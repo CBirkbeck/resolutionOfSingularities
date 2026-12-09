@@ -45,7 +45,7 @@ theorem jacobianConditionOfPrincipalBoundary_of_jacobianIdeal (hZ : Desingulariz
     (h2 : JacobianChartIndependentOfBaseGermOfPrincipal Λ p κ red s t φ) (h4 : JacobianIdealOfChartIndependenceAtAllTowerLevels Λ p κ red s t φ) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.JacobianConditionOfPrincipalBoundary Λ p κ red s t φ := by
   intro hB K _ _ _ O _ _ _ V B T hG hGood hOK hPB i
-  haveI hFi : FaithfulSMul Λ (T.Kf i) := by
+  have hFi : FaithfulSMul Λ (T.Kf i) := by
     rw [faithfulSMul_iff_algebraMap_injective, IsScalarTower.algebraMap_eq Λ K (T.Kf i)]
     exact (algebraMap K (T.Kf i)).injective.comp (FaithfulSMul.algebraMap_injective Λ K)
   have hBase : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hB

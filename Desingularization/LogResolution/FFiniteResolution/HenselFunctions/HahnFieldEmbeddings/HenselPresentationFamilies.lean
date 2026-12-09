@@ -40,7 +40,7 @@ theorem familiesHaveHenselPresentation : Desingularization.LogResolution.FFinite
   have ha1 : ∀ i, ‖a i‖ ≤ 1 := fun i => by
     have := hG.1 i
     change ‖a i‖₊ = 1 at this
-    rw [← coe_nnnorm, this]; simp
+    rw [← coe_nnNorm, this]; simp
   have hGa : ∀ (P : MvPolynomial (Fin N) K) d,
       ‖((P.coeff d : K) : Desingularization.AbsorbingWords.RealHahnSeries κ)‖ ≤ ‖eval₂ (K.val : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ) a P‖ := fun P d => by
     have h1 := hG.2 P d
@@ -68,7 +68,7 @@ theorem familiesHaveHenselPresentation : Desingularization.LogResolution.FFinite
   have hB1 : ∀ y ∈ B, ‖y‖ ≤ 1 := Desingularization.LogResolution.ThickLocalUniformization.CoefficientNormBounds.norm_le_one_of_mem_localizationAtNormOne R hR1 a ha1
   have hκB : κ₀.toSubring ≤ B := fun c hc =>
     ⟨c, Subring.subset_closure (Or.inl (hmemR c (hle c hc.1) (hn c hc.1))), 1, one_mem _, norm_one, (div_one c).symm⟩
-  letI : Algebra κ₀ B := (Subring.inclusion hκB).toAlgebra
+  let : Algebra κ₀ B := (Subring.inclusion hκB).toAlgebra
   obtain ⟨F0, z₀, hF0, hF0x, -⟩ := hcap R (fun y hy => hmemR y (hS y hy).1 (hS y hy).2) hR1 (fun _ => rfl)
   obtain ⟨P, w, -, hPw⟩ := hF0
   have hadmB : IsAdmissible (Desingularization.LogResolution.ThickLocalUniformization.normLtOneIdeal B) B.subtype := Desingularization.LogResolution.ThickLocalUniformization.henselValues.isAdmissible_normLtOneIdeal_subtype hB1
@@ -99,14 +99,14 @@ theorem familiesHaveHenselPresentation : Desingularization.LogResolution.FFinite
   let lift : Desingularization.AbsorbingWords.RealHahnSeries κ → MvPolynomial (Option (Fin N)) V := fun b => if h : ∃ p, ψ0 p = b then h.choose else 0
   have hlift : ∀ b ∈ presentationCoeffs P w, ψ0 (lift b) = b := fun b hb => by
     have h : ∃ p, ψ0 p = b := hUl b hb
-    simp only [lift, dif_pos h]; exact h.choose_spec
+    simp only [lift, dite_eq_left h]; exact h.choose_spec
   have hγV : (groundComapSubfield κg K).toSubring ≤ V := fun c hc => by
     change ‖(c : Desingularization.AbsorbingWords.RealHahnSeries κ)‖₊ ≤ 1
     exact_mod_cast hn _ hc
   have hGr : Desingularization.LogResolution.PushedBall.IsGround ((groundIn (groundComapSubfield κg K) V).map (C : V →+* MvPolynomial (Option (Fin N)) V)) :=
     (IsPresentedFunction.isGround_map_iff _ (C_injective _ _)).2 ((IsPresentedFunction.isGround_groundIn_iff hγV).2 hγF)
-  letI : Field ((groundIn (groundComapSubfield κg K) V).map (C : V →+* MvPolynomial (Option (Fin N)) V)) := hGr.1.toField
-  letI : Algebra ((groundIn (groundComapSubfield κg K) V).map (C : V →+* MvPolynomial (Option (Fin N)) V)) (MvPolynomial (Option (Fin N)) V) :=
+  let : Field ((groundIn (groundComapSubfield κg K) V).map (C : V →+* MvPolynomial (Option (Fin N)) V)) := hGr.1.toField
+  let : Algebra ((groundIn (groundComapSubfield κg K) V).map (C : V →+* MvPolynomial (Option (Fin N)) V)) (MvPolynomial (Option (Fin N)) V) :=
     Algebra.ofSubsemiring _
   let rc : κ₀ → V := fun c => ⟨⟨c, hle c c.2.1⟩, (show ‖(c : Desingularization.AbsorbingWords.RealHahnSeries κ)‖₊ ≤ 1 by exact_mod_cast hn c c.2.1)⟩
   let θ : κ₀ → (groundIn (groundComapSubfield κg K) V).map (C : V →+* MvPolynomial (Option (Fin N)) V) := fun c =>
@@ -115,7 +115,7 @@ theorem familiesHaveHenselPresentation : Desingularization.LogResolution.FFinite
     show ψ0 (C (rc c)) = c
     simp only [hψ0, evalPointInvDenominator, coe_eval₂Hom, eval₂_C]; rfl
   have hL : IsPresentationLift P w (Desingularization.LogResolution.AdditiveWords.residueIdealAway v' U) ψ0 lift θ :=
-    ⟨hlift, hθ, mem_residueIdealAway_of_norm_lt_one hQ₀ ha1 hU1 hGV, hB1, fun _ => rfl⟩
+    ⟨hlift, hθ, mem_residueIdealAway_of_norm_lt_one hQ₀ hU1 hGV, hB1, fun _ => rfl⟩
   have hU1' : ‖eval₂ (restrictPoint T.ι V) T.a U‖ = 1 := by
     have e1 : ((eval₂ (restrictPoint T.ι V) T.a U : RelativeHenselization.sharpClosureIntermediateField κg (adjoinTuple K a)) : Desingularization.AbsorbingWords.RealHahnSeries κ) = eval₂ Q₀ a U := by
       rw [← IntermediateField.coe_val, ← AlgHom.coe_toRingHom, eval₂_comp_left]; rfl

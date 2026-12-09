@@ -42,7 +42,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hNCO : NormalizedClosureCoveredByCharts Λ p κ red s t φ) (hOpenNormalizedClosureOfImage : IsOpenNormalizedClosureOfImage Λ p κ red s t φ) (hST : NormalizedStrictTransformEqBlowup Λ p κ red s t φ) (hTM : RadiusTorsorInBlowupModel Λ p κ red s t φ)
     (hTC : NormalizedClosureInRadiusTorsor Λ p κ red s t φ) (hPJ : PullbackFormIdealIsAdmissible Λ p κ red s t φ) : DivisorTowerLevelIsOpenInModel Λ p κ red s t φ := by
   intro hMB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB; haveI := hMB.isDomain; haveI := hMB.isNoetherianRing_of_frobeniusLiftBase; haveI := hMB.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB; have := hMB.isDomain; have := hMB.isNoetherianRing_of_frobeniusLiftBase; have := hMB.charZero
   intro D P
   have hNV' := hNV D.Hp.K (D.j + 1) D.Hp.F D.Hp.F.X D.JJ D.Hp.F.var D.Hp.F.inv D.q.1 D.q.2.1
   have hξVL : P.ξ ∈ D.blowupSpace := hNV'.2.2.2.1 P.ξ P.ξmem (one_mem_blowupIdeal P)

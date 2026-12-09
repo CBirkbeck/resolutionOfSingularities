@@ -20,6 +20,7 @@ theorem mem_centerRing_of_hasMonomialDenominators {K : IntermediateField k Ω} {
   · exact le_sup_right (a := A₁) (Algebra.subset_adjoin (Set.mem_insert _ _))
   · exact le_sup_right (a := A₁) (Algebra.subset_adjoin (Set.mem_insert_of_mem _ ⟨i, rfl⟩))
 
+omit [IsUltrametricDist Ω] in
 theorem extension_apply_eq_of_apply_eq {K : IntermediateField k Ω} {u : Ω} {m : ℕ} {b : Fin m → Ω} (Q : adjoinTuple K ![u] →ₐ[k] Ω)
     (Qb : adjoinTuple (adjoinTuple K ![u]) b →ₐ[k] Ω) (hQu : ∀ f : adjoinTuple K ![u], (f : Ω) = u → Q f = u)
     (hQ : ∀ (f : adjoinTuple K ![u]) (f' : adjoinTuple (adjoinTuple K ![u]) b), (f : Ω) = f' → Qb f' = Q f) :

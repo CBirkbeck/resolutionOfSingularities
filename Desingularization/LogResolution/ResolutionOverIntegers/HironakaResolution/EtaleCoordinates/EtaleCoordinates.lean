@@ -103,7 +103,7 @@ theorem partialDeriv_coord_self (i : ι) :
 theorem partialDeriv_coord_of_ne (i j : ι) (h : i ≠ j) :
     partialDeriv k ι S i (coord k ι S j) = 0 := by
   classical
-  rw [partialDeriv_coord k ι S i j, if_neg h]
+  rw [partialDeriv_coord k ι S i j, ite_eq_right h]
 
 omit [Algebra (MvPolynomial ι k) S] [IsScalarTower k (MvPolynomial ι k) S]
   [Algebra.FormallyEtale (MvPolynomial ι k) S] in

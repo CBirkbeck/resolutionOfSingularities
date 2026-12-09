@@ -80,9 +80,9 @@ theorem exists_le_tuneWeight_eq (m L r : ℕ) (hL : 0 < L)
       have hule : ∀ i, (if i = j then q else 0) ≤ c i := by
         intro i
         by_cases hij : i = j
-        · rw [if_pos hij, hij]
+        · rw [ite_eq_left hij, hij]
           exact hqc
-        · rw [if_neg hij]
+        · rw [ite_eq_right hij]
           exact Nat.zero_le _
       have hu : tuneWeight m (fun i => if i = j then q else 0) = L := by
         rw [tuneWeight_ite m j q hjmem]
@@ -108,9 +108,9 @@ theorem exists_le_tuneWeight_eq (m L r : ℕ) (hL : 0 < L)
         have h2 : (if i = j then q else 0) ≤ c i := hule i
         show e i + (if i = j then q else 0) ≤ c i
         by_cases hij : i = j
-        · rw [if_pos hij] at h1 h2 ⊢
+        · rw [ite_eq_left hij] at h1 h2 ⊢
           omega
-        · rw [if_neg hij] at h1 h2 ⊢
+        · rw [ite_eq_right hij] at h1 h2 ⊢
           omega
       · have hsplit : tuneWeight m (fun i => e i + (if i = j then q else 0))
             = tuneWeight m e + tuneWeight m (fun i => if i = j then q else 0) :=

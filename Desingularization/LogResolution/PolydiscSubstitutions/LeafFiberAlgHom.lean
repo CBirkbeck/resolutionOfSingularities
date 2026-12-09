@@ -21,6 +21,7 @@ noncomputable def leafSubst (hj : j + 1 ≤ n) (u : Fin (j + 1) → PowerSeries 
     Fin n → MvPowerSeries (Fin (n - j)) P :=
   fun m => if h : (m : ℕ) < j + 1 then toMvPowerSeriesAt (leafCoord hj) (u ⟨m, h⟩) else X ⟨m - j, by omega⟩
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_leafSubst (hj : j + 1 ≤ n) {u : Fin (j + 1) → PowerSeries P}
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) (m : Fin n) : constantCoeff (leafSubst hj u m) = 0 := by
   unfold leafSubst; split_ifs
@@ -33,6 +34,7 @@ lemma coeffNormLeOne_leafSubst (hj : j + 1 ≤ n) {u : Fin (j + 1) → PowerSeri
   · exact coeffNormLeOne_subst (fun _ => constantCoeff_X _) (fun _ => coeffNormLeOne_X _) (hu _)
   · exact coeffNormLeOne_X _
 
+omit [IsUltrametricDist P] in
 lemma subst_toMvPowerSeriesAt {N : ℕ} (z : Fin N) {α : Type} [Finite α] {v : α → PowerSeries P}
     (hv : ∀ l, PowerSeries.constantCoeff (v l) = 0) (g : MvPowerSeries α P) :
     subst (fun l => toMvPowerSeriesAt z (v l)) g = toMvPowerSeriesAt z (subst v g) := by
@@ -45,11 +47,13 @@ noncomputable def leafFiberAlgHom (Φ : M →ₐ[k] Desingularization.Nonarchime
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P :=
   ((substAlgHom (hasSubst_of_constantCoeff_eq_zero (constantCoeff_leafSubst hj hu))).restrictScalars k).comp Φ
 
+omit [IsUltrametricDist P] in
 lemma leafFiberAlgHom_apply (Φ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (hj : j + 1 ≤ n) (u : Fin (j + 1) → PowerSeries P)
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) (h : M) :
     leafFiberAlgHom Φ hj u hu h = subst (leafSubst hj u) (Φ h) := by
   simp [leafFiberAlgHom, coe_substAlgHom]
 
+omit [IsUltrametricDist P] in
 lemma leafFiberAlgHom_eq_C_add_line (Φ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (hj : j + 1 ≤ n) (u : Fin (j + 1) → PowerSeries P)
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) (w β' : Fin (j + 1) → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (j + 1) P)
     (U : Fin (j + 1) → PowerSeries P) (A : PowerSeries P) (lam : P)
@@ -72,7 +76,7 @@ lemma leafFiberAlgHom_eq_C_add_line (Φ : M →ₐ[k] Desingularization.Nonarchi
     exact ⟨⟨x, honly K hK x hx⟩, Fin.ext rfl⟩
   have hr : (leafSubst hj u ∘ Fin.castLE hj) = fun l => toMvPowerSeriesAt (leafCoord hj) (u l) := by
     funext l
-    simp only [Function.comp, leafSubst, Fin.val_castLE, dif_pos l.2]
+    simp only [Function.comp, leafSubst, Fin.val_castLE, dite_eq_left l.2]
   rw [hr, hβ, subst_toMvPowerSeriesAt _ hu, subst_subst_of_constantCoeff_eq_zero hw0 hu]
   simp only [hleaf, powerSeries_subst_eq_subst]
   rw [← subst_subst_of_constantCoeff_eq_zero hU0 (fun _ => hA0), hline m]
@@ -86,6 +90,7 @@ lemma leafFiberAlgHom_eq_C_add_line (Φ : M →ₐ[k] Desingularization.Nonarchi
     unfold toMvPowerSeriesAt
     rw [subst_C]
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_leafFiberAlgHom (Φ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (hj : j + 1 ≤ n) (u : Fin (j + 1) → PowerSeries P)
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) (h : M) (b : Fin (n - j)) (hb : (b : ℕ) ≠ 0) :
     coeff (Finsupp.single b 1) (leafFiberAlgHom Φ hj u hu h) =
@@ -93,16 +98,16 @@ lemma coeff_single_leafFiberAlgHom (Φ : M →ₐ[k] Desingularization.Nonarchim
   classical
   rw [leafFiberAlgHom_apply, coeff_single_subst_of_constantCoeff_eq_zero (constantCoeff_leafSubst hj hu), Finset.sum_eq_single (⟨j + b, by omega⟩ : Fin n)]
   · have : leafSubst hj u ⟨j + b, by omega⟩ = X b := by
-      unfold leafSubst; rw [dif_neg (by simp; omega)]; congr 1; ext; simp
-    rw [this, coeff_X, if_pos rfl, mul_one]
+      unfold leafSubst; rw [dite_eq_right (by simp; omega)]; congr 1; ext; simp
+    rw [this, coeff_X, ite_eq_left rfl, mul_one]
   · intro l _ hl
     have : coeff (Finsupp.single b 1) (leafSubst hj u l) = 0 := by
       unfold leafSubst; split_ifs with h1
-      · rw [coeff_single_toMvPowerSeriesAt, if_neg]; intro e; apply hb; rw [e]; rfl
-      · rw [coeff_X, if_neg]; intro e
+      · rw [coeff_single_toMvPowerSeriesAt, ite_eq_right]; intro e; apply hb; rw [e]; rfl
+      · rw [coeff_X, ite_eq_right]; intro e
         have e2 := Finsupp.single_left_injective one_ne_zero e
         apply hl; apply Fin.ext; have := congrArg Fin.val e2
-        simp only [Fin.val_mk] at this ⊢; omega
+        simp only at this ⊢; omega
     rw [this, mul_zero]
   · simp
 
@@ -114,18 +119,19 @@ def finSubEquivLeafSumVertical (hj : j + 1 ≤ n) : Fin (n - j) ≃ Unit ⊕ Des
   invFun := Sum.elim (fun _ => leafCoord hj) fun v => ⟨v.1.1 - j, by have := v.1.2; omega⟩
   left_inv l := by
     by_cases h : (l : ℕ) = 0
-    · simp only [dif_pos h, Sum.elim_inl]; ext; simp [leafCoord, h]
-    · simp only [dif_neg h, Sum.elim_inr]; ext; simp
+    · simp only [dite_eq_left h, Sum.elim_inl]; ext; simp [leafCoord, h]
+    · simp only [dite_eq_right h, Sum.elim_inr]; ext; simp
   right_inv x := by
     rcases x with ⟨⟩ | ⟨⟨v, hv1⟩, hv2⟩
     · simp [leafCoord]
     · have h : ¬ (v - j = 0) := by simp only at hv2; omega
       dsimp only [Sum.elim_inr]
-      rw [dif_neg h]
+      rw [dite_eq_right h]
       simp only [Sum.inr.injEq, Subtype.mk.injEq, Fin.mk.injEq]; simp only at hv2; omega
 
 lemma finSubEquivLeafSumVertical_symm_inr (hj : j + 1 ≤ n) (v : Desingularization.NonarchimedeanAnalysis.FrameIndex n (j + 1)) : ((finSubEquivLeafSumVertical hj).symm (Sum.inr v) : ℕ) = v.1.1 - j := rfl
 
+omit [IsUltrametricDist P] in
 lemma jacobianAtOrigin_leafFiberAlgHom_ne_zero (Φ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (hj : j + 1 ≤ n) (u : Fin (j + 1) → PowerSeries P)
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) (A : PowerSeries P) (lam c : P) (hlam : lam ≠ 0)
     (hA1 : PowerSeries.coeff 1 A ≠ 0) (s : M)
@@ -137,9 +143,9 @@ lemma jacobianAtOrigin_leafFiberAlgHom_ne_zero (Φ : M →ₐ[k] Desingularizati
   set Mx := Matrix.of fun a b : Fin (n - j) => coeff (Finsupp.single b 1) (leafFiberAlgHom Φ hj u hu (separatingBasis hj s yv a))
   have hrow : ∀ b, Mx (leafCoord hj) b = lam * if b = leafCoord hj then PowerSeries.coeff 1 A else 0 := by
     intro b
-    have hy : separatingBasis hj s yv (leafCoord hj) = s := dif_pos rfl
+    have hy : separatingBasis hj s yv (leafCoord hj) = s := dite_eq_left rfl
     simp only [Mx, Matrix.of_apply]
-    rw [hy, hs, map_add, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), zero_add, coeff_C_mul,
+    rw [hy, hs, map_add, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_add, coeff_C_mul,
       coeff_single_toMvPowerSeriesAt]
   rw [← Matrix.det_reindex_self (finSubEquivLeafSumVertical hj), ← Matrix.fromBlocks_toBlocks (Matrix.reindex (finSubEquivLeafSumVertical hj) (finSubEquivLeafSumVertical hj) Mx)]
   have h12 : (Matrix.reindex (finSubEquivLeafSumVertical hj) (finSubEquivLeafSumVertical hj) Mx).toBlocks₁₂ = 0 := by
@@ -147,13 +153,13 @@ lemma jacobianAtOrigin_leafFiberAlgHom_ne_zero (Φ : M →ₐ[k] Desingularizati
     simp only [Matrix.toBlocks₁₂, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply,
       Matrix.zero_apply]
     show Mx (leafCoord hj) _ = 0
-    rw [hrow, if_neg, mul_zero]
+    rw [hrow, ite_eq_right, mul_zero]
     intro e; have := congrArg Fin.val e; simp [finSubEquivLeafSumVertical, leafCoord] at this; have := v.2; simp at this; omega
   rw [h12, Matrix.det_fromBlocks_zero₁₂]
   refine mul_ne_zero ?_ ?_
   · rw [Matrix.det_unique]
     show Mx (leafCoord hj) (leafCoord hj) ≠ 0
-    rw [hrow, if_pos rfl]; exact mul_ne_zero hlam hA1
+    rw [hrow, ite_eq_left rfl]; exact mul_ne_zero hlam hA1
   · convert hdet using 2
     ext a b
     simp only [Matrix.toBlocks₂₂, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply, Mx]
@@ -166,7 +172,7 @@ lemma jacobianAtOrigin_leafFiberAlgHom_ne_zero (Φ : M →ₐ[k] Desingularizati
       apply Fin.ext; show j + ((finSubEquivLeafSumVertical hj).symm (Sum.inr b) : ℕ) = b.1.1
       have e := finSubEquivLeafSumVertical_symm_inr hj b; have := b.2; omega
     have ha' : separatingBasis hj s yv ((finSubEquivLeafSumVertical hj).symm (Sum.inr a)) = yv a := by
-      simp only [separatingBasis, dif_neg ha]; apply congrArg; apply Subtype.ext; apply Fin.ext
+      simp only [separatingBasis, dite_eq_right ha]; apply congrArg; apply Subtype.ext; apply Fin.ext
       show j + ((finSubEquivLeafSumVertical hj).symm (Sum.inr a) : ℕ) = a.1.1
       have e := finSubEquivLeafSumVertical_symm_inr hj a; have := a.2; omega
     rw [hb', ha']

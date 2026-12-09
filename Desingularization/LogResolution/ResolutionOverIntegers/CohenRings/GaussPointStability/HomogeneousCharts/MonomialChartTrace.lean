@@ -17,7 +17,7 @@ theorem monomialChartTraceIsLogRegular_of_chartAxioms (k : Type u) [CommRing k] 
     (hCrit : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartCriterionOfFG k) (hNorm : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartIsNormalOfAway k) (hGood : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartIsLogRegular k)
     (hδ : DeltaSuccOverSimpleTranscendental k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MonomialChartLogRegularity.MonomialChartTraceIsLogRegular k := by
   intro p _ κ _ _ red ee m sb t ph hW hp K' K'' _ _ _ _ _ _ _ _ T E r c f hT hTn H g hg R'' hR'' hfR''
-  haveI := hW.isDomain; haveI := hW.noeth; haveI := hW.charZero
+  have := hW.isDomain; have := hW.noeth; have := hW.charZero
   have ht := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.WeightZeroCharacter.isTranscendentalOverImage_of_transcendental (k := k) T hT.tr
   have hμ : T ≠ 0 := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.GradedLocalization.ne_zero_of_isTranscendentalOverImage ht
   set A' := monomialChart H g with hA'
@@ -43,7 +43,7 @@ theorem monomialChartTraceIsLogRegular_of_chartAxioms (k : Type u) [CommRing k] 
   obtain ⟨R₁, ⟨hR₁, hdom₁⟩, -⟩ := hB.centre hL₀ hA₀R₀
   have hR₁' := hR₁
   obtain ⟨P, hP, hR₁P⟩ := hR₁
-  haveI := hP
+  have := hP
   subst hR₁P
   have hAR₁ : A₀ ≤ localizationAt A₀ P := (hB.spec_iff.1 hR₁').2.1
   have hL₁ : IsLocalSubalgebra (localizationAt A₀ P) := (hB.spec_iff.1 hR₁').1

@@ -31,22 +31,27 @@ variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} {F F₂ : 
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.preimageIn (P : Subalgebra Λ F) (φ : P →ₐ[Λ] F₂) (Q : Subalgebra Λ F₂) : Subalgebra Λ F := (Q.comap φ).map P.val
 
+omit [FaithfulSMul Λ F] [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.mem_preimageIn {P : Subalgebra Λ F} {φ : P →ₐ[Λ] F₂} {Q : Subalgebra Λ F₂} {x : F} :
     x ∈ preimageIn P φ Q ↔ ∃ y : P, φ y ∈ Q ∧ (y : F) = x :=
   ⟨fun ⟨y, hy, e⟩ => ⟨y, hy, e⟩, fun ⟨y, hy, e⟩ => ⟨y, hy, e⟩⟩
 
+omit [FaithfulSMul Λ F] [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.comp_le (P : Subalgebra Λ F) (φ : P →ₐ[Λ] F₂) (Q : Subalgebra Λ F₂) : preimageIn P φ Q ≤ P := by
   intro x hx
   obtain ⟨y, -, rfl⟩ := mem_preimageIn.1 hx
   exact y.2
 
+omit [FaithfulSMul Λ F] [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.mem_imageInResidueField {P R : Subalgebra Λ F} {φ : P →ₐ[Λ] F₂} {z : F₂} :
     z ∈ imageInResidueField P φ R ↔ ∃ y : P, (y : F) ∈ R ∧ φ y = z :=
   ⟨fun ⟨y, hy, e⟩ => ⟨y, hy, e⟩, fun ⟨y, hy, e⟩ => ⟨y, hy, e⟩⟩
 
+omit [FaithfulSMul Λ F] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.isUnitIn_of_le {R R' : Subalgebra Λ F} (h : R ≤ R') {x : F} (hx : IsUnitIn R x) : IsUnitIn R' x :=
   ⟨h hx.1, hx.2.1, h hx.2.2⟩
 
+omit [FaithfulSMul Λ F] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.isUnitIn_neg {R : Subalgebra Λ F} {x : F} : IsUnitIn R (-x) ↔ IsUnitIn R x := by
   constructor
   · rintro ⟨h1, h2, h3⟩
@@ -56,6 +61,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rintro ⟨h1, h2, h3⟩
     exact ⟨R.neg_mem h1, neg_ne_zero.2 h2, by rw [inv_neg]; exact R.neg_mem h3⟩
 
+omit [FaithfulSMul Λ F] [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.isUnitIn_preimageIn_iff {P : Subalgebra Λ F} {φ : P →ₐ[Λ] F₂} {Q : Subalgebra Λ F₂}
     (hker : ∀ y : P, φ y = 0 ↔ ¬ IsUnitIn P (y : F)) {y : P} (hy : φ y ∈ Q) :
     IsUnitIn (preimageIn P φ Q) (y : F) ↔ IsUnitIn Q (φ y) := by
@@ -79,6 +85,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hz : φ z = (φ y)⁻¹ := eq_inv_of_mul_eq_one_right h1
     exact ⟨mem_preimageIn.2 ⟨y, hy, rfl⟩, hU.2.1, mem_preimageIn.2 ⟨z, hz ▸ hinv, rfl⟩⟩
 
+omit [FaithfulSMul Λ F] [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.isLocalSubalgebra_preimageIn {P : Subalgebra Λ F} {φ : P →ₐ[Λ] F₂} {Q : Subalgebra Λ F₂}
     (hker : ∀ y : P, φ y = 0 ↔ ¬ IsUnitIn P (y : F)) (hQ : IsLocalSubalgebra Q) : IsLocalSubalgebra (preimageIn P φ Q) := by
   intro x hx
@@ -91,6 +98,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have e : ((1 - y : P) : F) = 1 - (y : F) := by push_cast; rfl
     rwa [e] at h2
 
+omit [FaithfulSMul Λ F] [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.isLocalSubalgebra_of_map_eq_zero_iff {P : Subalgebra Λ F} (φ : P →ₐ[Λ] F₂)
     (hker : ∀ y : P, φ y = 0 ↔ ¬ IsUnitIn P (y : F)) : IsLocalSubalgebra P := by
   intro x hx
@@ -103,6 +111,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rwa [e] at h2
   · exact Or.inl (not_not.1 (fun h' => h ((hker _).2 h')))
 
+omit [FaithfulSMul Λ F] [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.not_isUnitIn_imageInResidueField {P R : Subalgebra Λ F} {φ : P →ₐ[Λ] F₂}
     (hker : ∀ y : P, φ y = 0 ↔ ¬ IsUnitIn P (y : F)) (hRP : R ≤ P) (hR : IsLocalSubalgebra R) {x : F} (hx : x ∈ R)
     (hnx : ¬ IsUnitIn R x) : ¬ IsUnitIn (imageInResidueField P φ R) (φ ⟨x, hRP hx⟩) := by
@@ -126,6 +135,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [e]
     exact isUnitIn_of_le hRP (isUnitIn_neg.2 hu)
 
+omit [FaithfulSMul Λ F] [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.dominates_comp {P R : Subalgebra Λ F} {φ : P →ₐ[Λ] F₂} {Q : Subalgebra Λ F₂}
     (hker : ∀ y : P, φ y = 0 ↔ ¬ IsUnitIn P (y : F)) (hRP : R ≤ P) (hR : IsLocalSubalgebra R) (hle : imageInResidueField P φ R ≤ Q)
     (hnon : nonUnitsIn (imageInResidueField P φ R) ⊆ nonUnitsIn Q) : Dominates (preimageIn P φ Q) R := by
@@ -136,6 +146,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h2 := (isUnitIn_preimageIn_iff hker hyQ).1 hU
   exact (hnon ⟨mem_imageInResidueField.2 ⟨_, hx, rfl⟩, not_isUnitIn_imageInResidueField hker hRP hR hx hnx⟩).2 h2
 
+omit [FaithfulSMul Λ F] [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.isFractionField_map_comap {P A : Subalgebra Λ F} {φ : P →ₐ[Λ] F₂} (hs : Function.Surjective φ)
     (hker : ∀ y : P, φ y = 0 ↔ ¬ IsUnitIn P (y : F)) (hA : IsLocalizationOf A P) : IsFractionField ((A.comap P.val).map φ) := by
   intro x
@@ -152,6 +163,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [hy]
   field_simp [hbU.2.1]
 
+omit [FaithfulSMul Λ F] [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.fg_map_comap {P A : Subalgebra Λ F} (φ : P →ₐ[Λ] F₂) (hA : A.FG) (hAP : A ≤ P) :
     ((A.comap P.val).map φ).FG := by
   apply Subalgebra.FG.map

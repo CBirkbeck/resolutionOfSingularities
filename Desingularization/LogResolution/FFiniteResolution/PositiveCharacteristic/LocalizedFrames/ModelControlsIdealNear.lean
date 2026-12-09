@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem modelControlsIdealAt_near_of_isLocalization (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (LF : LocalizationProperties k) {A : LocalizedFrame k} {J a b s₂ a' b' : IdealSheaf k A.K}
     (hJ : A.IsStable J) (ha : A.IsStable a) (hb : A.IsStable b) (ha' : A.IsStable a') (hb' : A.IsStable b') (h₂ : A.IsStable s₂)
     (pe : ∀ R ∈ normalizedBlowup A.space s₂, IsPrincipalAt (pullback A.space (addIdeal a' b')) R) {F' : TorusVarietyWithBoundary k A.K A.j} {c' : PresentationChain F' F'.X}
@@ -22,7 +23,7 @@ theorem modelControlsIdealAt_near_of_isLocalization (L : CommutativeAlgebraHypot
   rw [lf3] at hw
   rw [((lf6 a ha.1).2.2 w hw.2).1, ((lf6 b hb.1).2.2 w hw.2).1] at hle
   have lt0 := lo w hw.1 hle
-  letI := F'.normTopology
+  let := F'.normTopology
   have mod : F'.IsNormalizedBlowup F'.X := (L.model.self F').1
   have cont : ContinuousOn (fun u => idealNorm F'.X (pullback A.space b') u - idealNorm F'.X (pullback A.space a') u) F'.normalizedTube :=
     (L.tubeTopology.cont mod (lf6 b' hb'.1).1.1).sub (L.tubeTopology.cont mod (lf6 a' ha'.1).1.1)

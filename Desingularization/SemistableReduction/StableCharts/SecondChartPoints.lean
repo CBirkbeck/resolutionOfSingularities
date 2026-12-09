@@ -36,7 +36,7 @@ theorem apply_evalPolyViaQ_ne_zero [CompleteSpace Ω] (hB : LargeField k Ω) (Z 
   have hw : normValuation Ω (evalPolyViaQ Z Pg) = 1 := by rw [normValuation_apply]; exact hu
   have h0 : evalPolyViaQ Z Pg ≠ 0 := by
     intro h
-    rw [h, nnnorm_zero] at hu
+    rw [h, nnNorm_zero] at hu
     exact zero_ne_one hu
   exact apply_ne_zero_of_inv_mem π _ (inv_mem_localizationAtCenterSubalgebra (evalPolyViaQ_mem_productChartRing Z Pg) hw) h0
 
@@ -76,7 +76,7 @@ theorem norm_secondChartLocPoint_le_one_and_lt (hπ : IsCentredPoint (productCha
   have h1' : ‖h‖₊ = 1 := by rw [← normValuation_apply]; exact h1
   have h0 : h ≠ 0 := by
     intro h0
-    rw [h0, nnnorm_zero] at h1'
+    rw [h0, nnNorm_zero] at h1'
     exact zero_ne_one h1'
   obtain ⟨Pg, hPg⟩ := MonomialElements.exists_eq_eval₂_of_mem_sup_adjoin X.C₂.R a hg
   obtain ⟨Ph, hPh⟩ := MonomialElements.exists_eq_eval₂_of_mem_sup_adjoin X.C₂.R a hh
@@ -98,7 +98,7 @@ theorem norm_secondChartLocPoint_le_one_and_lt (hπ : IsCentredPoint (productCha
   apply norm_evalPolyViaQ_lt_one Z hGaussTupleAdjoin Pg
   rw [← hPg]
   have : ‖g‖ = ‖(z : Ω)‖ := by
-    have hn : ‖h‖ = 1 := by rw [← coe_nnnorm, h1']; rfl
+    have hn : ‖h‖ = 1 := by rw [← coe_nnNorm, h1']; rfl
     rw [hz, norm_div, hn, div_one]
   rw [this]; exact hlt
 end

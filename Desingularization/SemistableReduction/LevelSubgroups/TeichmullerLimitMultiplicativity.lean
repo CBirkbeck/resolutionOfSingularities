@@ -13,6 +13,7 @@ variable [CharP P p] [Fact p.Prime] {P₀ N : Subfield P} {A : Subring P} {s : �
   {zs : Fin s → PowerSeries P} {φ₁ : P → PowerSeries P} {ε : ℝ} (H : TeichmullerLiftHypotheses p P₀ N A z zs φ₁ ε)
 include H
 
+omit [CompleteSpace P] [CharP P p] [IsUltrametricDist P] in
 theorem TeichmullerLiftHypotheses.mul_eq_sum_digitSum_carry {y y' : P} (hy : InUnitBall A y) (hy' : InUnitBall A y') : y * y' = ∑ I : Fin s → Fin p, ∑ J : Fin s → Fin p,
     basisMonomial z (digitSum (one_lt_of_prime (p := p)) I J) *
       (basisMonomial z (carry (one_lt_of_prime (p := p)) I J) * (pBasisCoeff p A z y I * pBasisCoeff p A z y' J)) ^ p := by
@@ -78,6 +79,7 @@ theorem TeichmullerLiftHypotheses.liftLimit_mul {y y' : P} (hy : InUnitBall A y)
     liftLimit p A z zs φ₁ (y * y') = liftLimit p A z zs φ₁ y * liftLimit p A z zs φ₁ y' :=
   sub_eq_zero.1 (eq_zero_of_forall_coeffsNormLE H.h0 H.h1 (one_lt_of_prime (p := p)) fun n => H.coeffsNormLE_liftLimit_mul_sub n y y' hy hy')
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] [Fact (Nat.Prime p)] in
 theorem TeichmullerLiftHypotheses.coeff_zero_boundedMonomial (I : Fin s → Fin p) : PowerSeries.coeff 0 (boundedMonomial zs I) = basisMonomial z I := by
   rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, boundedMonomial, basisMonomial, map_prod]
   refine Finset.prod_congr rfl fun i _ => ?_

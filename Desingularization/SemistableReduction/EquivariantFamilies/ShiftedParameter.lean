@@ -21,7 +21,7 @@ theorem shiftedParam_mul_parameter (Z : LaterGaussExtension Y) (j : Fin Z.m) (c 
   rfl
 
 theorem norm_le_one_and_norm_sub_parameterValues_lt_one (Z : LaterGaussExtension Y) (j : Fin Z.m) (c : Fin X.e → Polynomial k) (π₁ π₁' : productChartRing Z.R₁ a →ₐ[k] Ω)
-    (hπ₁ : IsCentredPoint (productChartRing Z.R₁ a) Z.R₁.x π₁) (hπ₁' : IsCentredPoint (productChartRing Z.R₁ a) Z.R₁.x π₁') (hInUnitBall : InUnitBallOf Z.R₁.x π₁ π₁')
+    (hπ₁ : IsCentredPoint (productChartRing Z.R₁ a) Z.R₁.x π₁) (_ : IsCentredPoint (productChartRing Z.R₁ a) Z.R₁.x π₁') (hInUnitBall : InUnitBallOf Z.R₁.x π₁ π₁')
     (hπ₁a : ∀ i (f : productChartRing Z.R₁ a), (f : Ω) = a i → π₁ f = a i)
     (hu : Y.u ∈ productChartRing Z.R₁ a) (hπ₁u : π₁ ⟨Y.u, hu⟩ = Y.u) (q : Ω) (hq : π₁' ⟨Y.u, hu⟩ = q)
     (hd0 : ∀ i, ‖parameterValues Y (polynomialConstants Z j c) i‖ ≤ 1) (v : Fin (N + X.e) → Ω)

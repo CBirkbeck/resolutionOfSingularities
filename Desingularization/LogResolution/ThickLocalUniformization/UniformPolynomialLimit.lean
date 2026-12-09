@@ -13,6 +13,7 @@ variable {K : Type u} [Field K] {v : Valuation K ℝ≥0} {F : Type u} [NormedFi
 theorem norm_sub_le_of_norm_le {x y : F} {r : ℝ} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ r) : ‖x - y‖ ≤ r := by
   rw [sub_eq_add_neg]; exact norm_add_le_of_norm_le hx (by rwa [norm_neg])
 
+omit [IsUltrametricDist F] in
 theorem exists_norm_act_sub_le_mul_of_isUniformlyGradedTrivial {f : K} (h : IsUniformlyGradedTrivial v act f) : ∃ θ : ℝ, 0 ≤ θ ∧ θ < 1 ∧ ∀ P s, IsIsometricPolydiscPoint v P s → ‖act P s f - P f‖ ≤ θ * v f := by
   obtain ⟨θ, h1, h2⟩ := h
   exact ⟨max θ 0, le_max_right _ _, max_lt h1 one_pos, fun P s g =>
@@ -93,7 +94,7 @@ theorem isUniformPolynomialLimit_inv {b : K} (hb : IsUniformPolynomialLimit v ac
   set u := 1 - eval₂ P s q * (P b)⁻¹ with hu
   set S := ∑ i ∈ Finset.range n, u ^ i with hS
   have hev : eval₂ P s (C b⁻¹ * ∑ i ∈ Finset.range n, (1 - q * C b⁻¹) ^ i) = (P b)⁻¹ * S := by
-    rw [← coe_eval₂Hom]; simp [hS, hu, map_sum]
+    rw [← coe_eval₂Hom]; simp [hS, hu]
   have hdiv : ∀ {z : F} {r : ℝ}, ‖z‖ ≤ r * v b → ‖z / P b‖ ≤ r := fun {z r} hz => by
     rw [norm_div, g.1, div_le_iff₀ hv]; exact hz
   have a1 : ‖(1 - u) - x‖ ≤ δ := by

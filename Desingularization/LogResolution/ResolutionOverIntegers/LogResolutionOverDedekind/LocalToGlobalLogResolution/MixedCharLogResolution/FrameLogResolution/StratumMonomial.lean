@@ -35,7 +35,7 @@ theorem exists_equiv_eq_single_of_sum_eq_single {n k : ℕ} (a : Fin n → Fin k
     have hoff : ∀ j, j ≠ i → b l j = 0 := by
       intro j hj
       have h := hterm i j l
-      rw [if_neg hj] at h
+      rw [ite_eq_right hj] at h
       have := hb0 l j
       nlinarith
     have hbi : b l i ≠ 0 := by
@@ -47,7 +47,7 @@ theorem exists_equiv_eq_single_of_sum_eq_single {n k : ℕ} (a : Fin n → Fin k
       · exact hoff j hj
     have hbi1 : 1 ≤ b l i := by have := hb0 l i; omega
     have h := hterm i i l
-    rw [if_pos rfl] at h
+    rw [ite_eq_left rfl] at h
     have hai : (a i l : ℤ) = 1 := by nlinarith
     have hbl : b l i = 1 := by nlinarith
     refine ⟨by exact_mod_cast hai, ?_⟩
@@ -60,13 +60,13 @@ theorem exists_equiv_eq_single_of_sum_eq_single {n k : ℕ} (a : Fin n → Fin k
     by_contra hall
     push Not at hall
     have := hco i i
-    rw [if_pos rfl] at this
+    rw [ite_eq_left rfl] at this
     simp [hall] at this
   have huniq : ∀ i l l', a i l ≠ 0 → a i l' ≠ 0 → l = l' := by
     intro i l l' h1 h2
     by_contra hne
     have h := hco i i
-    rw [if_pos rfl] at h
+    rw [ite_eq_left rfl] at h
     have hle : ∑ l'' ∈ ({l, l'} : Finset (Fin k)), (a i l'' : ℤ) * b l'' i ≤ ∑ l'', (a i l'' : ℤ) * b l'' i :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
         (fun x _ _ => mul_nonneg (Nat.cast_nonneg _) (hb0 x i))
@@ -91,8 +91,8 @@ theorem exists_equiv_eq_single_of_sum_eq_single {n k : ℕ} (a : Fin n → Fin k
   refine ⟨Equiv.ofBijective σf ⟨hinj, hsur⟩, fun i l => ?_⟩
   show a i l = if l = σf i then 1 else 0
   by_cases hl : l = σf i
-  · rw [if_pos hl, hl]; exact (hkey i _ (hσ i)).1
-  · rw [if_neg hl]
+  · rw [ite_eq_left hl, hl]; exact (hkey i _ (hσ i)).1
+  · rw [ite_eq_right hl]
     by_contra hne
     exact hl (huniq i l (σf i) hne (hσ i))
 

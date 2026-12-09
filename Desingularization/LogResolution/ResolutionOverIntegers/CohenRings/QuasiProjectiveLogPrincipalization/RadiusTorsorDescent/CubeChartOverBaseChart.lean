@@ -120,9 +120,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   unfold UntiltPoint.seminorm
   by_cases hf : f ∈ P.R
   · have hf' : ι f ∈ P'.R := by rw [hR] at hf; exact hf
-    rw [dif_pos hf, dif_pos hf', hη f hf hf', untiltFieldNorm_cast e]
+    rw [dite_eq_left hf, dite_eq_left hf', hη f hf hf', untiltFieldNorm_cast e]
   · have hf' : ι f ∉ P'.R := by rw [hR] at hf; exact hf
-    rw [dif_neg hf, dif_neg hf']
+    rw [dite_eq_right hf, dite_eq_right hf']
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.CubeChartTower.isCenter_comap_of_untiltRestrictsTo {ι : K →ₐ[k] K'} {P' : UntiltPoint V k K' tt} {P : UntiltPoint V k K tt} {R' : Subalgebra k K'}
     (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P' R') (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltRestrictsTo ι P' P) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P (R'.comap ι) := by
@@ -151,6 +151,7 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable (V : PerfectCompleteValuation p O) {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [Fact (BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.CubeChartTower.existsCubeChartOverBaseChart_of_untiltFieldIsValued [FaithfulSMul k K] (hCy : UntiltFieldIsValued V) (hO : ToricExtensionDominatesUnique k) (hV : ToricExtensionIsVariety k) (hG : ToricExtensionGradingExists k)
     (i : ℕ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.ExistsCubeChartOverBaseChart V tt T i := by
   intro A hA hAX

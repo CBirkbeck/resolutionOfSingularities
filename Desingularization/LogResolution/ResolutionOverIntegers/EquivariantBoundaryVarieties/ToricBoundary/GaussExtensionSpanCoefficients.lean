@@ -24,7 +24,7 @@ theorem eq_zero_of_mul_eq_zero_of_isUnit_coeff : ∀ (n : ℕ) {A : Type*} [Comm
       intro a ha
       apply ih
       have := congrArg (fun P => Polynomial.coeff P (α 0)) ha
-      simpa [Polynomial.coeff_smul, mul_comm] using this
+      simpa [AddMonoidAlgebra.coeff_smul_apply, mul_comm] using this
     have h2 : φ F * φ b = 0 := by rw [← map_mul, hF, map_zero]
     have h3 : φ F = 0 := (mem_nonZeroDivisors_iff.1 hnz).2 _ h2
     exact φ.injective (by rw [h3, map_zero])
@@ -32,12 +32,14 @@ theorem eq_zero_of_mul_eq_zero_of_isUnit_coeff : ∀ (n : ℕ) {A : Type*} [Comm
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 variable (R : Subalgebra k K) [IsLocalRing R]
 
+omit [FaithfulSMul k K] in
 theorem span_le_gaussExtendIdeal (J : Ideal R) :
     Submodule.span (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' ((↑) '' (J : Set R))) ≤ gaussExtendIdeal R J := by
   rw [Submodule.span_le]
   rintro _ ⟨_, ⟨i, hi, rfl⟩, rfl⟩
   exact ⟨C i, 1, reduction_one_ne_zero R, Ideal.mem_map_of_mem _ hi, by rw [map_one, div_one, evalPolynomial_C]⟩
 
+omit [FaithfulSMul k K] in
 theorem coeff_mem_of_evalPolynomial_mem_spanIn (J : Ideal R) (F : MvPolynomial (Fin j) R)
     (h : evalPolynomial R F ∈ spanIn (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' ((↑) '' (J : Set R)))) (α : Fin j →₀ ℕ) :
     F.coeff α ∈ J := by
@@ -57,6 +59,7 @@ theorem coeff_mem_of_evalPolynomial_mem_spanIn (J : Ideal R) (F : MvPolynomial (
   rw [coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem] at this
   exact this
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_maximalIdeal_of_mem_nonUnitsIn {x : RationalFunctionField K j} (hx : x ∈ nonUnitsIn (gaussPoint (j := j) R)) :
     x ∈ spanIn (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' ((↑) '' ((maximalIdeal R : Ideal R) : Set R))) := by
   obtain ⟨⟨a, b, hb, rfl⟩, hnu⟩ := hx

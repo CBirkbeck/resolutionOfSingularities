@@ -8,6 +8,7 @@ universe u
 
 variable {k K K' : Type u} [Field k] [Desingularization.PerfectBaseField k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogCoordSystem_of_isLogTranslation (hLogChartBallPresentation : LogChartBallPresentationProperties k) {L : Type u} [Field L] [Algebra k L] (π : Desingularization.LogRegularModels.IdealSheaf k L) (R : Subalgebra k L) (g : L)
     (hR : IsPoint R) (hg : g ∈ R) (hg0 : g ≠ 0) (hπ : π R = Desingularization.LogRegularModels.spanIn R {g}) (C₀ : Desingularization.LogRegularModels.LogCoordinates R (π R))
     (τ : L →ₐ[k] MvPowerSeries (Fin C₀.r ⊕ Fin C₀.c ⊕ Fin C₀.d) L)
@@ -19,6 +20,7 @@ theorem isLogCoordSystem_of_isLogTranslation (hLogChartBallPresentation : LogCha
   have hex : ∃ f ∈ π R, f ≠ 0 := ⟨g, by rw [hπ]; exact self_mem_spanIn_singleton g, hg0⟩
   exact ((hLogChartBallPresentation.pt π R C₀ hR hsub hex).2 τ hτ0).mp hτT
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_taylor_apply_map_eq_subst_mapCoeffs (hSA : CoeffSpanProperties k) (hDeformationExtension : DeformationExtensionProperties k) (hLogChartBallPresentation : LogChartBallPresentationProperties k) (i : K →ₐ[k] K') (R : Subalgebra k K)
     (π : Desingularization.LogRegularModels.IdealSheaf k K) (g : K) (R' : Subalgebra k K') (π' : Desingularization.LogRegularModels.IdealSheaf k K') (hR : IsPoint R) (hg : g ∈ R) (hg0 : g ≠ 0)
     (hπ : π R = Desingularization.LogRegularModels.spanIn R {g}) (hR' : IsPoint R') (hd : Desingularization.LogRegularModels.Dominates R' (R.map i)) (hπ' : π' R' = Desingularization.LogRegularModels.spanIn R' {i g})
@@ -45,7 +47,7 @@ theorem exists_taylor_apply_map_eq_subst_mapCoeffs (hSA : CoeffSpanProperties k)
   have hcR : ∀ l, HasCoeffsIn (R' : Set K') (c l) := by
     rintro (j | j | j)
     · have hm := hL.mem (Sum.inl j)
-      simp only [logChartFlags, logChartCoords, Sum.elim_inl, if_true] at hm
+      simp only [logChartFlags, logChartCoords, Sum.elim_inl, ite_true] at hm
       obtain ⟨m, hm, m', hm', hem⟩ := hm
       obtain ⟨u, hu, hu1, hum⟩ := hL'.scales (i m) (apply_mem_mono_of_map_le i hd.1 hπ hπ' hm)
       obtain ⟨u', hu', hu'1, hum'⟩ := hL'.scales (i m') (apply_mem_mono_of_map_le i hd.1 hπ hπ' hm')

@@ -82,7 +82,7 @@ theorem extendsFixing_of_extendsFixing_comp (hS : DeformationExtensionProperties
     (αc : SeriesAlgHom k Kc σ) (α₁ : SeriesAlgHom k K₁ σ) (αU : SeriesAlgHom k K' σ)
     (h₁ : ExtendsFixing κ w αc α₁) (hU : ExtendsFixing (i.comp κ) wU αc αU) : ExtendsFixing i v' α₁ αU := by
   refine ⟨?_, fun a => by obtain ⟨b, hb⟩ := hv a; rw [hb]; exact hU.2 b⟩
-  haveI : IsDomain (MvPowerSeries σ K') := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries σ K') := NoZeroDivisors.to_isDomain _
   have key : αU.comp i = (MvPowerSeries.mapAlgHom (σ := σ) i).comp α₁ := by
     refine hS.hom_ext _ _ _ hgen ?_
     rintro f (⟨g, rfl⟩ | ⟨a, rfl⟩)

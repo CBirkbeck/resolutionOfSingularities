@@ -12,6 +12,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 section
 variable {n : ℕ} {S : Type u} [CommRing S]
 
+omit [Fact (Nat.Prime p)] [CharP O p] [PerfectRing O p] in
 theorem boundaryMonomialAt_eq_map_prod (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (τ : S →+* O) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt C τ = τ (∏ i, C.coord i ^ C.α i) := by
   simp [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt, map_prod, map_pow]
@@ -101,6 +102,7 @@ end
 section
 variable {S : Type u} [CommRing S]
 
+omit [Fact (Nat.Prime p)] [PerfectRing O p] in
 theorem sub_mem_span_of_congruences (τ : S →+* O) (FF xa : S) (hFF : FF ∈ Ideal.span ({(p : S), xa} : Set S)) (m : ℕ)
     (sx sg sa s'x s'h s'b : S) (h1 : sx * sg ^ m - sa ∈ Ideal.span {FF})
     (h2 : sa - s'b ∈ Ideal.span ({(p : S), xa} : Set S)) (h3 : sg - s'h ∈ Ideal.span ({(p : S), xa} : Set S))

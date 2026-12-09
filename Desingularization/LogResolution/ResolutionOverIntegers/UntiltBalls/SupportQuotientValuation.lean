@@ -64,7 +64,7 @@ theorem of_forall_finite_trdeg_exists_isometry {κ L : Type} [Field κ] [Algebra
       ((algebraMap (suppQuotient w hw) (suppQuotientFractionRing w hw)).comp (Ideal.Quotient.mk _)))
   have hg : ∀ a, ‖g a‖ = w a := fun a => by
     show ‖Desingularization.AbsorbingWords.RealHahnSeries.map ι (P (algebraMap (suppQuotient w hw) (suppQuotientFractionRing w hw) (Ideal.Quotient.mk _ a)))‖ = w a
-    rw [Desingularization.AbsorbingWords.RealHahnSeries.norm_map, ← coe_nnnorm, hP, valuation_algebraMap_mk_eq]
+    rw [Desingularization.AbsorbingWords.RealHahnSeries.norm_map, ← coe_nnNorm, hP, valuation_algebraMap_mk_eq]
   let τ : Fin N → UnitBall L := fun i =>
     ⟨g (MvPolynomial.X i), by rw [mem_unitBallSubring_iff, hg]; exact_mod_cast hw1 _⟩
   refine ⟨τ, fun f => NNReal.coe_injective ?_⟩

@@ -28,7 +28,7 @@ theorem isNonarchimedeanMulSeminorm_gaussNorm_composeList (hA : CoeffSpanPropert
     (hn : IsNoetherianRing z) (hS : IsNonarchimedeanMulSeminorm z ν) (hk : PreservesCoeffs (composeList l).τ z) :
     IsNonarchimedeanMulSeminorm z (fun f => gaussNorm ν ((composeList l).τ f)) := by
   obtain ⟨τ, hτ, _⟩ := hA.word_hom l
-  haveI := (composeList l).fin
+  have := (composeList l).fin
   have hk' : PreservesCoeffs τ z := fun f hf => by rw [hτ]; exact hk f hf
   have := hG.isSeminorm_gaussNorm_comp τ hn hS hk'
   simpa only [hτ] using this

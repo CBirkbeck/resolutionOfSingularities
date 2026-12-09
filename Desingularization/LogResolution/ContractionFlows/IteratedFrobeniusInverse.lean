@@ -12,6 +12,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {p : ℕ} [hp : Fact p.Prime] {R : Type u} [CommRing R] [CharP R p] {σ : Type}
 
+omit hp in
 theorem charP_mvPowerSeries : CharP (MvPowerSeries σ R) p := by
   refine charP_of_injective_algebraMap (R := R) ?_ p
   intro a b h
@@ -72,7 +73,7 @@ theorem coeff_single_one_mul (F G : MvPowerSeries (Fin m) R) (l : Fin m) :
     simp [F1, coeff_C, hs]
   have cG : coeff (Finsupp.single l 1) G1 = coeff (Finsupp.single l 1) G := by
     simp [G1, coeff_C, hs]
-  rw [e, map_add, map_add, map_add, h12, coeff_C, if_neg hs, coeff_C_mul, coeff_C_mul, cF, cG]
+  rw [e, map_add, map_add, map_add, h12, coeff_C, ite_eq_right hs, coeff_C_mul, coeff_C_mul, cF, cG]
   ring
 end
 
@@ -86,13 +87,16 @@ noncomputable def pointDeriv (T : Desingularization.NonarchimedeanAnalysis.Polyd
 
 variable {T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P →ₐ[P] MvPowerSeries (Fin m) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P)}
 
+omit hp [CharP P p] [PerfectRing P p] in
 theorem pointDeriv_add (l : Fin m) (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : pointDeriv T l (f + g) = pointDeriv T l f + pointDeriv T l g := by
   simp [pointDeriv]
 
+omit hp [CharP P p] [PerfectRing P p] in
 theorem pointDeriv_mul (hT0 : ∀ f, constantCoeff (T f) = f) (l : Fin m) (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     pointDeriv T l (f * g) = constantCoeff f * pointDeriv T l g + pointDeriv T l f * constantCoeff g := by
   simp only [pointDeriv, map_mul, coeff_single_one_mul, hT0, map_add]
 
+omit hp [CharP P p] [PerfectRing P p] in
 theorem pointDeriv_C (l : Fin m) (c : P) : pointDeriv T l (C c) = 0 := by
   have h : T (C c) = C (C c) := by
     have e1 : (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) = algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) c := by
@@ -100,6 +104,7 @@ theorem pointDeriv_C (l : Fin m) (c : P) : pointDeriv T l (C c) = 0 := by
     rw [e1, T.commutes, MvPowerSeries.algebraMap_apply, ← e1]
   simp [pointDeriv, h, coeff_C]
 
+omit hp [CharP P p] [PerfectRing P p] in
 theorem pointDeriv_pow (hT0 : ∀ f, constantCoeff (T f) = f) (l : Fin m) (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) (k : ℕ) :
     pointDeriv T l (h ^ k) = (k : P) * constantCoeff h ^ (k - 1) * pointDeriv T l h := by
   induction k with
@@ -110,6 +115,7 @@ theorem pointDeriv_pow (hT0 : ∀ f, constantCoeff (T f) = f) (l : Fin m) (h : D
     · simp
     · simp only [Nat.add_sub_cancel]; push_cast; ring
 
+omit hp [PerfectRing P p] in
 theorem pointDeriv_pow_char (hT0 : ∀ f, constantCoeff (T f) = f) (l : Fin m) (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     pointDeriv T l (h ^ p) = 0 := by
   rw [pointDeriv_pow hT0, CharP.cast_eq_zero, zero_mul, zero_mul]
@@ -133,7 +139,7 @@ theorem pointDeriv_eq_sum_pointDeriv_X (hT0 : ∀ f, constantCoeff (T f) = f) (l
     intro k'; simp only [S]
     rw [Finset.sum_eq_single k']
     · simp [coeff_X]
-    · intro b _ hb; rw [coeff_X, if_neg, mul_zero]
+    · intro b _ hb; rw [coeff_X, ite_eq_right, mul_zero]
       intro h; exact hb (Finsupp.single_left_injective one_ne_zero h)
     · simp
   have hpow : ∀ f, S f → ∀ e : ℕ, S (f ^ e) := by
@@ -174,10 +180,10 @@ theorem exists_linearCoeff_mul_eq_one_of_isTaylorExpansionInCoords {β : Fin m �
   have hd : ∀ l l', pointDeriv T l (β l') = if l = l' then 1 else 0 := by
     intro l l'
     have hs : Finsupp.single l 1 ≠ (0 : Fin m →₀ ℕ) := by simp
-    simp only [pointDeriv, hT.2, map_add, coeff_C, if_neg hs, map_zero, zero_add, coeff_X]
+    simp only [pointDeriv, hT.2, map_add, coeff_C, ite_eq_right hs, zero_add, coeff_X]
     by_cases h : l = l'
     · subst h; simp
-    · rw [if_neg, if_neg h, map_zero]
+    · rw [ite_eq_right, ite_eq_right h, map_zero]
       intro h'; exact h (Finsupp.single_left_injective one_ne_zero h')
   have hMA : M * A.transpose = 1 := by
     ext l l'

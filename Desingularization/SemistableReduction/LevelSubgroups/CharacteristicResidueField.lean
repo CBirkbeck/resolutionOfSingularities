@@ -9,15 +9,18 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime] [CharP P p]
   {j : ℕ} (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [IsUltrametricDist P] hp in
 lemma series_natCast_char_eq_zero : ((p : ℕ) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   rw [← map_natCast (C (σ := Fin j) (R := P)), CharP.cast_eq_zero, map_zero]
 
+omit [IsUltrametricDist P] hp in
 lemma natCast_char_eq_zero : ((p : ℕ) : G.E) = 0 := by
   have h0 : ((p : ℕ) : G.O) = 0 := Subtype.ext (by simp [series_natCast_char_eq_zero])
   rw [← map_natCast G.ψ, h0, map_zero]
 
 instance instCharPField : CharP G.E p := (CharP.charP_iff_prime_eq_zero hp.out).2 (natCast_char_eq_zero G)
 
+omit [IsUltrametricDist P] in
 lemma residue_natCast_char_eq_zero : ((p : ℕ) : Desingularization.NonarchimedeanAnalysis.NormResidueField G.E) = 0 := by
   have h : ((p : ℕ) : (NormedField.valuation (K := G.E)).valuationSubring) = 0 :=
     Subtype.ext (by simp)
@@ -25,13 +28,16 @@ lemma residue_natCast_char_eq_zero : ((p : ℕ) : Desingularization.Nonarchimede
 
 instance instCharPResidueFieldE : CharP (Desingularization.NonarchimedeanAnalysis.NormResidueField G.E) p := (CharP.charP_iff_prime_eq_zero hp.out).2 (residue_natCast_char_eq_zero G)
 
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma norm_psi_le_one_of_isIntegral {f : G.O} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) : ‖G.ψ f‖ ≤ 1 := by
   rw [G.iso]
   exact supNorm_le_one_of_isIntegral hf
 
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma norm_psi_algebraMap (c : P) : ‖G.ψ (algebraMap P G.O c)‖ = ‖c‖ := by
   rw [G.iso, Subalgebra.coe_algebraMap, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]
 
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma exists_residue_eq_div (hbig : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) (y : Desingularization.NonarchimedeanAnalysis.NormResidueField G.E) :
     ∃ a b : G.O, ‖G.ψ a‖ ≤ 1 ∧ ‖G.ψ b‖ = 1 ∧ y = residue (G.ψ a) * (residue (G.ψ b))⁻¹ := by
   obtain ⟨z, hz, rfl⟩ := exists_residue_eq y

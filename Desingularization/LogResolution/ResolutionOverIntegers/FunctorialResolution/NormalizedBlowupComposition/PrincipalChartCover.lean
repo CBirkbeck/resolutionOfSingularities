@@ -42,7 +42,7 @@ structure IsPrincipalChartCover (P : W.Opens) {R : Type u} [CommRing R] (ψ : R 
   hcov : ∀ w ∈ P, ∃ a ∈ G, w ∈ O a
   hnzd : ∀ a (ha : a ∈ G), restrict (hle a ha) (ψ a) ∈ nonZeroDivisors Γ(W, O a)
   hdiv : ∀ a (ha : a ∈ G), ∀ c ∈ IA, ∃ g, restrict (hle a ha) (ψ c) = g * restrict (hle a ha) (ψ a)
-  hbo : ∀ a (ha : a ∈ G) b (hb : b ∈ G) (g : Γ(W, O b)),
+  hbo : ∀ a (_ : a ∈ G) b (hb : b ∈ G) (g : Γ(W, O b)),
     restrict (hle b hb) (ψ a) = g * restrict (hle b hb) (ψ b) → W.basicOpen g ≤ O a
 
 variable {P : W.Opens} {R : Type u} [CommRing R] {ψ : R →+* Γ(W, P)} {IA : Ideal R} {G : Finset R}
@@ -224,7 +224,7 @@ theorem IsPrincipalChartCover.exists_finset_ideal_le_span [QuasiSeparatedSpace W
     rw [ideal_pow_mul]
     simpa [σ', map_mul, map_pow] using h1
   · intro d hd
-    rw [ideal_pow_mul, C.ideal_eq_span_singleton L hL ha, Ideal.span_singleton_pow, ← hT, Ideal.span_mul_span',
+    rw [ideal_pow_mul, C.ideal_eq_span_singleton L hL ha, Ideal.span_singleton_pow, ← hT, Ideal.span_mul_span,
       Ideal.span_le]
     rintro _ ⟨x, hx, t, ht, rfl⟩
     rw [Set.mem_singleton_iff] at hx

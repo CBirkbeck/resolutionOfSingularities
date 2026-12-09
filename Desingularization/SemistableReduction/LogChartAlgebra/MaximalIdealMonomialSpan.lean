@@ -28,7 +28,7 @@ theorem laurentMonomial_single_parameterVar (j : Fin Q.L.c) : Q.laurentMonomial 
 variable [IsLocalRing Q.R]
 
 theorem mem_maximalIdeal_iff_mem_nonU (x : Q.R) : x ∈ maximalIdeal Q.R ↔ (x : K) ∈ Desingularization.LogRegularModels.nonUnits Q.R := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, Desingularization.LogRegularModels.nonUnits, Set.mem_setOf_eq, Q.isU_iff]
+  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, Desingularization.LogRegularModels.nonUnits, Set.mem_ofPred_eq, Q.isU_iff]
   exact ⟨fun h => ⟨x.2, h⟩, fun h => h.2⟩
 
 theorem maximalIdeal_eq_span_monomial : maximalIdeal Q.R = Ideal.span {x | ∃ p, Q.IsMonomialExponent p ∧ p ≠ 0 ∧ x = Q.monomial p} := by
@@ -63,7 +63,7 @@ theorem maximalIdeal_eq_span_monomial : maximalIdeal Q.R = Ideal.span {x | ∃ p
     by_cases hb : (fun i => p (Sum.inl i)) = 0
     · have : ∃ j, p (Sum.inr (Sum.inl j)) ≠ 0 := by
         by_contra h
-        push_neg at h
+        push Not at h
         apply hp0; funext i
         rcases i with a | j | j
         · exact congrFun hb a
@@ -78,7 +78,7 @@ theorem maximalIdeal_eq_span_monomial : maximalIdeal Q.R = Ideal.span {x | ∃ p
         · have h1 := hp.2.1 j'
           by_cases hjj : j' = j
           · subst hjj; have := hp.2.1 j'; simp [hs]; omega
-          · simp [hs, Pi.single_apply, hjj, h1]
+          · simp [hs, hjj, h1]
         · simp [hs, hp.2.2 j']
       have he : p = s + (p - s) := by abel
       rw [he, Q.monomial_add (Q.isMonomialExponent_single _ rfl) hv]
@@ -98,6 +98,7 @@ theorem maximalIdeal_eq_span_monomial : maximalIdeal Q.R = Ideal.span {x | ∃ p
       rw [coe_monomial _ (Q.isMonomialExponent_extendExponentByZero hp.1), laurentMonomial_extendExponentByZero]
       exact MonomialSpanIdeals.laurentMonomial_mem_nonUnits Q.L hp.1 hb
 
+omit [IsLocalRing ↥Q.R] in
 theorem exists_finset_closure_eq_isMonomialExponent : ∃ G : Finset (Q.TaylorVars → ℤ), (∀ g ∈ G, Q.IsMonomialExponent g ∧ g ≠ 0) ∧
     ∀ p, Q.IsMonomialExponent p → p ∈ AddSubmonoid.closure (G : Set (Q.TaylorVars → ℤ)) := by
   classical

@@ -27,8 +27,10 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {
 theorem monomialIdealInvariant (hB : FrobeniusLiftBase Λ p κ red s t φ) : MonomialIdealInvariant Λ :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdealInvariant (chartAxioms_of_frobeniusLiftBase hB) (gradingProperties_of_frobeniusLiftBase hB) (varietyProperties_of_frobeniusLiftBase hB) (krullDomainProperty_of_frobeniusLiftBase hB)
 
+omit [IsLocalRing Λ] in
 theorem minimalExpansionPersists (hCM : ContractMonomialSpanOfBlowup Λ t) : MinimalExpansionPersists Λ t := minimalExpansionPersists_of_contractMonomialSpanOfBlowup t hCM
 
+omit [IsLocalRing Λ] in
 theorem existsPersistentMinimalExpansion_of_contractMonomialSpan (hMin : ExistsMinimalMonomialExpansion Λ t) (hCM : ContractMonomialSpanOfBlowup Λ t) : ExistsPersistentMinimalExpansion Λ t :=
   existsPersistentMinimalExpansion_of_minimalExpansionPersists t hMin (minimalExpansionPersists_of_contractMonomialSpanOfBlowup t hCM)
 

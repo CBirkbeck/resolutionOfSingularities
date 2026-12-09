@@ -24,7 +24,7 @@ theorem eq_of_one_mem_of_dominates (hB : ChartAxioms k) (hV : VarietyProperties 
   obtain ⟨O, hO, hOS⟩ := hB.val_ex hLS
   exact hNv.2 S hS R hRN O hO hOS (NormalizedBlowupChart.dominates_trans hOS hSR)
 
-theorem isPrincipalAt_of_dominates (hB : ChartAxioms k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) {X V : PointSpace k K} {π₀ : IdealSheaf k K} (hX : IsNormalVariety X)
+theorem isPrincipalAt_of_dominates (_ : ChartAxioms k) (_ : VarietyProperties k) (hI : IdealSheafProperties k) {X V : PointSpace k K} {π₀ : IdealSheaf k K} (hX : IsNormalVariety X)
     (hVX : LiesOver V X) {R S : Subalgebra k K} (hR : R ∈ V) (hLS : IsLocalSubalgebra S) (hLR : IsLocalSubalgebra R) (hSR : Dominates S R)
     (hpr : IsPrincipalAt (pullback X π₀) R) : IsPrincipalAt (pullback X π₀) S := by
   obtain ⟨g, hg⟩ := hpr

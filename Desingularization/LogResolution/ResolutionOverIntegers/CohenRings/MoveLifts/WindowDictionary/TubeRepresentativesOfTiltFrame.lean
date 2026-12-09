@@ -19,9 +19,9 @@ theorem seminorm_eq_of_isRestriction {ι : K →ₐ[Λ] K'} {P' : UntiltPoint V 
   unfold UntiltPoint.seminorm
   by_cases hx : x ∈ P.R
   · have hx' : ι x ∈ P'.R := by rw [hR] at hx; exact (Subalgebra.mem_comap _ _ _).1 hx
-    rw [dif_pos hx, dif_pos hx', hη x hx hx', NormDescentAlongLocallyProductMap.untiltFieldNorm_cast h.symm]
+    rw [dite_eq_left hx, dite_eq_left hx', hη x hx hx', NormDescentAlongLocallyProductMap.untiltFieldNorm_cast h.symm]
   · have hx' : ι x ∉ P'.R := fun h' => hx (by rw [hR]; exact (Subalgebra.mem_comap _ _ _).2 h')
-    rw [dif_neg hx, dif_neg hx']
+    rw [dite_eq_right hx, dite_eq_right hx']
 
 end
 
@@ -31,6 +31,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {K Kb : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field Kb] [Algebra kb Kb] [FaithfulSMul kb Kb]
   {jj : ℕ} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPairWithChartBasis V Λ K kb Kb t jj)
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] [IsLocalRing Λ] [CharP kb p] [FaithfulSMul kb Kb] in
 theorem exists_isChartLift_liesOver_boundaryTube_seminorm_eq (hB : ChartAxioms Λ) (hVa : VarietyProperties Λ) (hI : IdealSheafProperties Λ) (hPt : ValuativePointProperties Λ) {D : DoubleChart p Λ K kb Kb}
     (hD : D ∈ T.ch) {P : UntiltPoint V Λ K t} {jl : D.S →+* WittVector p O} (h : D.IsChartLift V P jl) :
     ∃ (P' : UntiltPoint V Λ K t) (w : LocalSeminorm Λ K) (R : Subalgebra Λ K), D.IsChartLift V P' jl ∧ P'.LiesOver w ∧
@@ -56,7 +57,7 @@ theorem exists_isChartLift_liesOver_boundaryTube_seminorm_eq (hB : ChartAxioms �
       by_contra hU
       have h0 := (P.ker ⟨b, hbP⟩).2 hU
       have : wP.v (b : K) = 0 := by
-        rw [hwP.2]; unfold UntiltPoint.seminorm; rw [dif_pos hbP, h0]
+        rw [hwP.2]; unfold UntiltPoint.seminorm; rw [dite_eq_left hbP, h0]
         exact_mod_cast ((Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V P.ξ P.dist).2.2.2.2.1 0).2 rfl
       rw [hP1] at this; exact one_ne_zero this
     exact ⟨hbP, hU.2.1, hU.2.2, hP1, hw1⟩
@@ -89,6 +90,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] {m : ℕ} {t : Fin m → Λ} {red : Λ →+* kb}
   {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] [IsLocalRing Λ] [CharP kb p] in
 theorem exists_boundaryTube_untiltIdealNorm_eq {F FV : EquivariantBoundaryVariety Λ KV j} {V : PointSpace Λ KV} (TD : TiltProductData Vp Λ kb red KV t j FV)
     (hX : FV.X = V) (hπ : FV.π = pullback F.X F.π) (hmod : ∃ W, F.IsBlowupModel W ∧ IsOpenSubspace V W)
     (hB : ChartAxioms Λ) (hVa : VarietyProperties Λ) (hI : IdealSheafProperties Λ) (hPt : ValuativePointProperties Λ) :
@@ -134,6 +136,7 @@ theorem exists_boundaryTube_untiltIdealNorm_eq {F FV : EquivariantBoundaryVariet
 
 variable {F : EquivariantBoundaryVariety Λ KV j} {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om : UntiltPointRel Vp Λ KV t}
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem restrictTubePointMemBoundaryPoints_tiltFrame (eqv : PointSpace Λ KV → Prop) (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) : RestrictTubePointMemBoundaryPoints eqv yy := by
   intro hstd
   obtain ⟨⟨e₀, s₀, φ₀, hW⟩, hsc, -, hFp, hF1, -, hAC, ⟨hmod, -⟩, -⟩ := id hstd
@@ -143,6 +146,7 @@ theorem restrictTubePointMemBoundaryPoints_tiltFrame (eqv : PointSpace Λ KV →
   have hPt := FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties Λ hW
   exact mem_boundaryPoints_of_liesOver_boundaryTube yy.tiltData yy.FV_X yy.FV_π hmod hB hVa hI hPt
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem existsTubeRepresentatives_tiltFrame (eqv : PointSpace Λ KV → Prop) (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) : ExistsTubeRepresentatives eqv yy := by
   intro hstd P P' τ J₀ J' hJ₀ hJ' _ hR hC
   obtain ⟨⟨e₀, s₀, φ₀, hW⟩, hsc, -, hFp, hF1, -, hAC, ⟨hmod, -⟩, -⟩ := id hstd

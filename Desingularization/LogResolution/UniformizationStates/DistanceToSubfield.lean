@@ -6,10 +6,12 @@ namespace Desingularization.LogResolution.AlgClosedValuedFields.DistanceToSubfie
 
 variable {M : Type u} [NormedField M] [IsUltrametricDist M]
 
+omit [IsUltrametricDist M] in
 lemma distToSubfield_le (a : M) (E : Subfield M) (c : M) (hc : c ∈ E) : distToSubfield a E ≤ ‖a - c‖ := by
   unfold distToSubfield
   exact ciInf_le (⟨0, by rintro _ ⟨y, rfl⟩; exact norm_nonneg _⟩) (⟨c, hc⟩ : E)
 
+omit [IsUltrametricDist M] in
 lemma distToSubfield_lt_of_norm_sub_le (E : Subfield M) (himm : ∀ x : M, x ≠ 0 → ∃ c ∈ E, ‖x - c‖ < ‖x‖)
     (a c : M) (hc : c ∈ E) (r : ℝ) (hr : 0 < r) (h : ‖a - c‖ ≤ r) : distToSubfield a E < r := by
   by_cases h0 : a - c = 0

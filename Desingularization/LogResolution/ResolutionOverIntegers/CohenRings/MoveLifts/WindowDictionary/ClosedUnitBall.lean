@@ -18,7 +18,7 @@ def closedUnitBall (P : UntiltPoint Vp k K t) (A : Subalgebra k K) (hA : ∀ a �
     rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
     refine ⟨P.R.mul_mem ha hb, ?_⟩
     rw [seminorm_mul (ChartDistanceProperties.untiltFieldIsValued Vp) P ha hb]
-    exact mul_le_one₀ ha' (seminorm_nonneg P _) hb'
+    exact (mul_le_of_le_one_left (seminorm_nonneg P _) ha').trans hb'
   add_mem' := by
     rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
     exact ⟨P.R.add_mem ha hb, (seminorm_add_le_max (ChartDistanceProperties.untiltFieldIsValued Vp) P ha hb).trans (max_le ha' hb')⟩
@@ -44,7 +44,7 @@ theorem isUnitIn_closedUnitBall_of_seminorm_eq_one {x : K} (hx : x ∈ closedUni
   have hne : P.η ⟨_, hx'⟩ ≠ 0 := by
     intro h0
     have : P.seminorm x = 0 := by
-      unfold UntiltPoint.seminorm; rw [dif_pos hx', h0, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl]; rfl
+      unfold UntiltPoint.seminorm; rw [dite_eq_left hx', h0, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl]; rfl
     rw [h1] at this; exact one_ne_zero this
   have hU : IsUnitIn P.R x := by
     by_contra hn; exact hne ((P.ker _).2 hn)

@@ -14,6 +14,7 @@ variable {p : ℕ} [Fact p.Prime] {Λ KV : Type u} [CommRing Λ] [Field KV] [Alg
   {u₁ : TorsorAlgebra p c₁.C J₁ r₁ →+* W} {u₂ : TorsorAlgebra p c₂.C J₂ r₂ →+* W}
   (hC : DefineSamePoint c₁ c₂ J₁ J₂ lab₁ lab₂ u₁ u₂)
 
+omit [Fact (Nat.Prime p)] in
 lemma chartElementFraction_mul_localizationMk (s₂ : c₂.A) (s d c : c₁.A) (y : unitImageSubmonoid u₁) (hy : (y : TorsorAlgebra p c₁.C J₁ r₁) = ofChartAlgebra p c₁ J₁ r₁ d)
     (h : chartElement c₂ s₂ * chartElement c₁ s = chartElement c₁ c * chartElement c₁ d) :
     chartElementFraction hC s₂ * IsLocalization.mk' (LocalizationAtUnitImage u₁) (ofChartAlgebra p c₁ J₁ r₁ s) y = algebraMap _ _ (ofChartAlgebra p c₁ J₁ r₁ c) := by
@@ -28,6 +29,7 @@ lemma exists_eq_inl_or_exists_eq_inr {α β : Type u} (x : α ⊕ β) : (∃ a, 
   · exact Or.inl ⟨a, rfl⟩
   · exact Or.inr ⟨b, rfl⟩
 
+omit [Fact (Nat.Prime p)] in
 lemma overlapMap_torsorCoord (k : Fin r) : overlapMap hC (torsorCoord p c₂.C J₂ lab₂ k) = algebraMap _ _ (torsorCoord p c₁.C J₁ lab₁ k) := by
   have he := chartElement_coordNumerator_mul_componentEquation hC k
   have hq : ∀ v, lab₂ k = v →
@@ -50,6 +52,7 @@ lemma overlapMap_torsorCoord (k : Fin r) : overlapMap hC (torsorCoord p c₂.C J
   · rw [hq _ rfl, hzq (c₁.xA j) (by rw [← he, mul_one]), map_mul, mul_comm]
   · rw [hq _ rfl, hzq 1 (by rw [chartElement_one, ← he, mul_one]), ofChartAlgebra_one, map_one, mul_one]
 
+omit [Fact (Nat.Prime p)] in
 lemma isUnit_of_isUnit_localizationLift (x : LocalizationAtUnitImage u₁) (h : IsUnit (localizationLift u₁ x)) : IsUnit x := by
   obtain ⟨⟨a, y⟩, rfl⟩ := IsLocalization.mk'_surjective (unitImageSubmonoid u₁) x
   have h1 := localizationLift_localizationMk_mul (u₁ := u₁) a y
@@ -57,6 +60,7 @@ lemma isUnit_of_isUnit_localizationLift (x : LocalizationAtUnitImage u₁) (h : 
   refine isUnit_iff_exists_inv.mpr ⟨IsLocalization.mk' _ (y : TorsorAlgebra p c₁.C J₁ r₁) (⟨a, ha⟩ : unitImageSubmonoid u₁), ?_⟩
   rw [← IsLocalization.mk'_mul, mul_comm a, IsLocalization.mk'_eq_iff_eq_mul, one_mul, Submonoid.coe_mul]
 
+omit [Fact (Nat.Prime p)] in
 lemma ringHom_ext_of_comp_overlapMap {B : Type u} [CommRing B] (g₁ g₂ : LocalizationAtUnitImage u₁ →+* B) (h : g₁.comp (overlapMap hC) = g₂.comp (overlapMap hC)) :
     g₁ = g₂ := by
   have ho : ∀ z, g₁ (overlapMap hC z) = g₂ (overlapMap hC z) := fun z => RingHom.congr_fun h z
@@ -98,8 +102,9 @@ lemma ringHom_ext_of_comp_overlapMap {B : Type u} [CommRing B] (g₁ g₂ : Loca
     exact hS s
   · intro v; exact hL v
 
+omit [Fact (Nat.Prime p)] in
 lemma overlapMap_formallyUnramified : (overlapMap hC).FormallyUnramified := by
-  letI := (overlapMap hC).toAlgebra
+  let := (overlapMap hC).toAlgebra
   show Algebra.FormallyUnramified (TorsorAlgebra p c₂.C J₂ r₂) (LocalizationAtUnitImage u₁)
   rw [Algebra.FormallyUnramified.iff_comp_injective]
   intro B _ _ I hI f₁ f₂ _

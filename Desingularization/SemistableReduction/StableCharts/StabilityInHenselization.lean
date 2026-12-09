@@ -16,6 +16,7 @@ def equalizerField (g g' : Ω →ₐ[k] Ω) : IntermediateField k Ω where
   algebraMap_mem' := by intro c; simp only [Set.mem_ofPred_eq, AlgHom.commutes]
   inv_mem' := by intro x hx; simp only [Set.mem_ofPred_eq] at *; rw [map_inv₀, map_inv₀, hx]
 
+omit [IsUltrametricDist Ω] in
 theorem eqOn_adjoinTuple_of_algHom (g g' : Ω →ₐ[k] Ω) (K : IntermediateField k Ω) (u : Ω) {m : ℕ} (b : Fin m → Ω)
     (hK : ∀ f ∈ K, g f = g' f) (hu : g u = g' u) (hb : ∀ i, g (b i) = g' (b i)) :
     ∀ f ∈ adjoinTuple (adjoinTuple K ![u]) b, g f = g' f := by
@@ -29,7 +30,7 @@ theorem eqOn_henselization_of_eqOn (g g' : Ω ≃ₐ[k] Ω) (hg : ∀ z, ‖g z�
     (F : IntermediateField k Ω) (hF : ∀ f ∈ F, g f = g' f) : ∀ z ∈ Desingularization.henselization (normValuation Ω) F, g z = g' z := by
   intro z hz
   by_contra hne
-  have hpos : 0 < ‖g z - g' z‖₊ := by rw [nnnorm_pos]; exact sub_ne_zero.mpr hne
+  have hpos : 0 < ‖g z - g' z‖₊ := by rw [nnNorm_pos]; exact sub_ne_zero.mpr hne
   obtain ⟨c, hc, hlt⟩ := hz.2 _ hpos
   have e1 : g z - g' z = g (z - c) - g' (z - c) := by rw [map_sub, map_sub, hF c hc]; ring
   have hle : ‖g z - g' z‖ ≤ max ‖g (z - c)‖ ‖g' (z - c)‖ := by
@@ -62,11 +63,14 @@ theorem isStableInHenselization_congr {K' : IntermediateField k Ω} (C : Monomia
 section
 variable (w : Valuation Ω ℝ≥0)
 
+omit [IsUltrametricDist Ω] in
 theorem le_centerSubalgebra (B : Subalgebra k Ω) : B ≤ localizationAtCenterSubalgebra w B := fun b hb => ⟨b, hb, 1, one_mem _, map_one w, (div_one b).symm⟩
 
+omit [IsUltrametricDist Ω] in
 theorem localizationAtCenter_mono {B B' : Subalgebra k Ω} (h : B ≤ B') : localizationSetAtCenter w B ⊆ localizationSetAtCenter w B' := by
   rintro f ⟨g, hg, h', hh, h1, rfl⟩; exact ⟨g, h hg, h', h hh, h1, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem localizationAtCenter_centerSubalgebra (B : Subalgebra k Ω) : localizationSetAtCenter w (localizationAtCenterSubalgebra w B) = localizationSetAtCenter w B := by
   refine Set.Subset.antisymm ?_ (localizationAtCenter_mono w (le_centerSubalgebra w B))
   rintro f ⟨g, ⟨g1, hg1, h1, hh1, w1, rfl⟩, h, ⟨g2, hg2, h2, hh2, w2, rfl⟩, wh, rfl⟩
@@ -77,6 +81,7 @@ theorem localizationAtCenter_centerSubalgebra (B : Subalgebra k Ω) : localizati
   refine ⟨g1 * h2, mul_mem hg1 hh2, h1 * g2, mul_mem hh1 hg2, by rw [map_mul, w1, wg2, one_mul], ?_⟩
   field_simp
 
+omit [IsUltrametricDist Ω] in
 theorem localHenselization_centerSubalgebra (B : Subalgebra k Ω) : localHenselization w (localizationAtCenterSubalgebra w B) = localHenselization w B := by
   have key : ∀ θ : Ω, localizationSetAtCenter w (localizationAtCenterSubalgebra w B ⊔ Algebra.adjoin k {θ}) = localizationSetAtCenter w (B ⊔ Algebra.adjoin k {θ}) := by
     intro θ
@@ -99,6 +104,7 @@ end StableToricRefinement
 namespace StableToricRefinement
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem eqOn_adjoinTuple_of_algEquiv (g g' : Ω ≃ₐ[k] Ω) (K : IntermediateField k Ω) (u : Ω) {m : ℕ} (b : Fin m → Ω)
     (hK : ∀ f ∈ K, g f = g' f) (hu : g u = g' u) (hb : ∀ i, g (b i) = g' (b i)) :
     ∀ f ∈ adjoinTuple (adjoinTuple K ![u]) b, g f = g' f :=
@@ -126,6 +132,7 @@ theorem eq_and_symm_eq_of_isometricFamily {K : IntermediateField k Ω} {N : ℕ}
   · rw [(AlgEquiv.symm_apply_eq _).mpr gu.symm, (AlgEquiv.symm_apply_eq _).mpr gu'.symm]
   · intro i; rw [(AlgEquiv.symm_apply_eq _).mpr (gb i).symm, (AlgEquiv.symm_apply_eq _).mpr (gb' i).symm]
 
+omit [IsUltrametricDist Ω] in
 theorem symm_eq_of_isTorusAction {L z : Set Ω} {N : ℕ} {a : Fin N → Ω} (g g' : Ω ≃ₐ[k] Ω) (hg : IsTorusAction L z a g)
     (hg' : IsTorusAction L z a g') (v : Ω) (hv : v ∈ z) (he : g v = g' v) : g.symm v = g'.symm v := by
   rcases hg.2.2.2 v hv with h0 | ⟨l, hl⟩
@@ -143,6 +150,7 @@ theorem symm_eq_of_isTorusAction {L z : Set Ω} {N : ℕ} {a : Fin N → Ω} (g 
         field_simp
       rw [key g hg hl, key g' hg' hl']
 
+omit [IsUltrametricDist Ω] in
 theorem eq_and_symm_eq_of_isTorusAction {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} (u : Ω) {m : ℕ} (b : Fin m → Ω)
     (g g' : Ω ≃ₐ[k] Ω) (hg : IsTorusAction (K : Set Ω) (insert u (Set.range b)) a g)
     (hg' : IsTorusAction (K : Set Ω) (insert u (Set.range b)) a g') (hu : g u = g' u) (hb : ∀ i, g (b i) = g' (b i)) :

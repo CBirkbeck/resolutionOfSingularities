@@ -86,8 +86,8 @@ variable {Λ : Type u} [CommRing Λ] {K : Type u} [Field K] [Algebra Λ K] {p : 
 
 theorem isNoetherianRing_tensorSubalgebra (hQ'fg : Q'.FG) : IsNoetherianRing (TensorSubalgebra T hQ) := by
   classical
-  haveI := T.noeth
-  letI : Algebra A (TensorSubalgebra T hQ) := (tensorIncludeRight T hQ).toAlgebra
+  have := T.noeth
+  let : Algebra A (TensorSubalgebra T hQ) := (tensorIncludeRight T hQ).toAlgebra
   obtain ⟨s, hs, -⟩ := hQ'fg.exists_minimal_closure_eq
   set gens : Set (TensorSubalgebra T hQ) := (fun v => if h : v ∈ Q' then tensorIncludeLeft T hQ (AddMonoidAlgebra.single ⟨v, h⟩ 1) else 0) '' ↑s
   have hgf : gens.Finite := s.finite_toSet.image _
@@ -99,7 +99,7 @@ theorem isNoetherianRing_tensorSubalgebra (hQ'fg : Q'.FG) : IsNoetherianRing (Te
       apply Algebra.subset_adjoin
       refine ⟨v, hv, ?_⟩
       simp only
-      rw [dif_pos (hs ▸ AddSubmonoid.subset_closure hv)]
+      rw [dite_eq_left (hs ▸ AddSubmonoid.subset_closure hv)]
     | zero =>
       have : (⟨0, hs ▸ AddSubmonoid.zero_mem _⟩ : Q') = 0 := rfl
       rw [this, ← AddMonoidAlgebra.one_def, map_one]; exact Subalgebra.one_mem _
@@ -112,7 +112,6 @@ theorem isNoetherianRing_tensorSubalgebra (hQ'fg : Q'.FG) : IsNoetherianRing (Te
     intro x hx0
     clear hx0
     induction x using tensorSubalgebra_induction T hQ with
-    | h0 => exact Subalgebra.zero_mem _
     | hadd x y hx hy => exact Subalgebra.add_mem _ hx hy
     | hm a b =>
       refine Subalgebra.mul_mem _ ?_ (Subalgebra.algebraMap_mem _ b)
@@ -120,7 +119,7 @@ theorem isNoetherianRing_tensorSubalgebra (hQ'fg : Q'.FG) : IsNoetherianRing (Te
       | zero => rw [map_zero]; exact Subalgebra.zero_mem _
       | add f g hf hg => rw [map_add]; exact Subalgebra.add_mem _ hf hg
       | single q c =>
-        letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
+        let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
         have e1 : (AddMonoidAlgebra.single q c : AddMonoidAlgebra ULiftInt.{u} Q') = AddMonoidAlgebra.single q 1 *
             algebraMap (AddMonoidAlgebra ULiftInt.{u} Q) (AddMonoidAlgebra ULiftInt.{u} Q') (AddMonoidAlgebra.single 0 c) := by
           show _ = AddMonoidAlgebra.single q 1 * AddMonoidAlgebra.mapDomain (appendZeroSubmonoidHom hQ) (AddMonoidAlgebra.single 0 c)
@@ -129,7 +128,7 @@ theorem isNoetherianRing_tensorSubalgebra (hQ'fg : Q'.FG) : IsNoetherianRing (Te
         refine Subalgebra.mul_mem _ ?_ (Subalgebra.algebraMap_mem _ _)
         have hq : (q : Fin (r + l) → ℤ) ∈ AddSubmonoid.closure (↑s : Set (Fin (r + l) → ℤ)) := hs.symm ▸ q.2
         exact hsing _ hq
-  haveI : Algebra.FiniteType A (TensorSubalgebra T hQ) := ⟨Subalgebra.fg_def.mpr ⟨gens, hgf, htop⟩⟩
+  have : Algebra.FiniteType A (TensorSubalgebra T hQ) := ⟨Subalgebra.fg_def.mpr ⟨gens, hgf, htop⟩⟩
   exact Algebra.FiniteType.isNoetherianRing A (TensorSubalgebra T hQ)
 
 end
@@ -147,14 +146,14 @@ theorem mem_span_pow_of_tensorToChartQuotient_eq_mul (m : ℕ) : ∀ x : TensorS
       Ideal.Quotient.mk (Ideal.span {(adjoinCompletedChart T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).definingElement})
         ((adjoinCompletedChart T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).interiorCharacter ^ m * z)) →
     x ∈ Ideal.span {tensorInteriorMonomial T hQ hα'} ^ m := by
-  letI := algebraMonoidAlgebra T.T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
+  let := algebraMonoidAlgebra T.T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
   exact mem_ideal_of_eq_mk_pow_mul _ _ _ _ (completedBaseChangeChart_definingElement _ _ _ _ _ _ _ _ _ _).symm (completedBaseChangeChart_interiorCharacter _ _ _ _ _ _ _ _ _ _).symm m
     (baseChangeToCompletion T.T.toToricFPair (appendZeroSubmonoidHom hQ) (appendZeroSubmonoidHom hQ T.T.α)) (tensorToChartQuotient T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL)
     (RingHom.id _) Function.surjective_id (tensorToChartQuotient T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) (fun _ => rfl) _
     (baseChangeToTensorQuotient T hQ hα' m)
     (exists_baseChange_lift_of_tensor T.T.definingElement _ (baseChangeToCompletion T.T.toToricFPair (appendZeroSubmonoidHom hQ) (appendZeroSubmonoidHom hQ T.T.α)) (baseChangeIncludeLeft T.T.toToricFPair (appendZeroSubmonoidHom hQ))
       (baseChangeIncludeRight T.T.toToricFPair (appendZeroSubmonoidHom hQ)) (toCompletedBaseChange T hQ) (fun _ => rfl) (tensorIncludeLeft T hQ) (tensorIncludeRight T hQ)
-      (fun P h0 hm hadd => tensorSubalgebra_induction T hQ (P := P) h0 hm hadd) (RingHom.id _) _ (baseChangeToTensorQuotient T hQ hα' m)
+      (fun P _ hm hadd => tensorSubalgebra_induction T hQ (P := P) hm hadd) (RingHom.id _) _ (baseChangeToTensorQuotient T hQ hα' m)
       (quotientToCompletedQuotient T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) (quotientToCompletedQuotient_mk T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) T.O.ι
       (tensorToChartQuotient T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) (tensorToChartQuotient_tensorIncludeLeft_eq_baseChange T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL)
       (tensorToChartQuotient_tensorIncludeRight T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) (baseChangeToTensorQuotient_baseChangeIncludeLeft T hQ hα' m)
@@ -167,7 +166,7 @@ theorem eq_zero_of_tensorToField_eq_zero (x : TensorSubalgebra T hQ) (hx : tenso
     ker_tensorToAdjoin_le_ker_tensorToChartQuotient T hQ hQ'T hα' tt hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL ht (RingHom.mem_ker.mpr (Subtype.ext hx))
   have hmem : ∀ m : ℕ, x ∈ Ideal.span {tensorInteriorMonomial T hQ hα'} ^ m := fun m =>
     mem_span_pow_of_tensorToChartQuotient_eq_mul T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL m x ⟨0, by rw [hψ, mul_zero, map_zero]⟩
-  haveI := isNoetherianRing_tensorSubalgebra T hQ hQ'T.1
+  have := isNoetherianRing_tensorSubalgebra T hQ hQ'T.1
   have hx' : x ∈ (⨅ i : ℕ, (Ideal.span {tensorInteriorMonomial T hQ hα'}) ^ i • ⊤ : Submodule (TensorSubalgebra T hQ) (TensorSubalgebra T hQ)) := by
     rw [Submodule.mem_iInf]
     intro i

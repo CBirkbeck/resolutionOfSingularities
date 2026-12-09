@@ -124,7 +124,7 @@ theorem exists_flat_finiteType_surjection_ker_eq_span (hD : Desingularization.Lo
     | zero => rw [map_zero, mul_zero]
     | add x y _ _ hx hy => rw [map_add, mul_add, hx, hy, add_zero]
     | smul a x _ hx => rw [smul_eq_mul, map_mul, mul_left_comm, hx, mul_zero]
-  haveI := hflatB
+  have := hflatB
   obtain ⟨θ, hθs, hθk, hθK⟩ := exists_surjective_localizedQuotientModel_ker_eq_span (K := AddMonoidAlgebra κ Q) (AddMonoidAlgebra.single α 1) A1 ψ1 hψ1 hα1
     (Ideal.ofList (List.ofFn F)) c W h0 hcL hWF' v1 A2
   exact ⟨LocalizedQuotientModel (Ideal.ofList (List.ofFn F)) h0 (c * W * v1), inferInstance, inferInstance, inferInstance, inferInstance,

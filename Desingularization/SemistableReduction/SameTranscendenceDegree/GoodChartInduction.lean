@@ -79,13 +79,13 @@ theorem existsGoodChartSmall_of_lt_inductionRank [hp : Fact p.Prime] (hGoodChart
   have h2p : 2 ≤ p := hp.out.two_le
   by_cases h0 : inductionRank w l U ψ = 0
   · have hpot : potential w l U ψ = 0 := by unfold inductionRank at h0; omega
-    have hne : w U ≠ 1 := by intro h; unfold inductionRank at h0; rw [if_pos h] at h0; omega
+    have hne : w U ≠ 1 := by intro h; unfold inductionRank at h0; rw [ite_eq_left h] at h0; omega
     have hlt : w U < 1 := lt_of_le_of_ne hU1 hne
     exact (hH l U ψ).1 hlt (hGoodChartOfPotentialZero l U ψ hE' hst hψ hcf hlt hpot)
   obtain ⟨τ, hτi, hτ⟩ : ∃ τ, IsIntegral l τ ∧ w (U - τ) ≤ infDist w U l := by
     by_cases hp0 : potential w l U ψ = 0
     · have h1 : w U = 1 := by
-        by_contra hne; unfold inductionRank at h0; rw [if_neg hne] at h0; omega
+        by_contra hne; unfold inductionRank at h0; rw [ite_eq_right hne] at h0; omega
       exact ⟨0, isIntegral_zero, by rw [sub_zero, h1, hρeq h1]⟩
     · unfold potential at hp0
       obtain ⟨τ, hτ⟩ := Multiset.card_pos_iff_exists_mem.1 (Nat.pos_of_ne_zero hp0)
@@ -123,8 +123,8 @@ theorem existsGoodChartSmall_of_lt_inductionRank [hp : Fact p.Prime] (hGoodChart
       · refine ih2 _ _ _ htr' hst2 hψ2 hcf2 h (hsd hlt hhf ?_)
         rw [hr2] at h
         unfold inductionRank at h h0
-        have hU : w U ≠ 1 := by intro h1; rw [if_pos h1] at h; omega
-        rw [if_neg hU] at h h0; omega
+        have hU : w U ≠ 1 := by intro h1; rw [ite_eq_left h1] at h; omega
+        rw [ite_eq_right hU] at h h0; omega
     have h0' : ExistsGoodChart w (l ⊔ k⟮a⟯) (U - a) (taylor a ψ) := fun K hK A hA Ψ hΨ =>
       (hout 0 ⟨fun i => by simp, by simp⟩ K hK A hA Ψ hΨ).imp fun _ h => ⟨h.1, trivial⟩
     apply fin
@@ -149,7 +149,7 @@ theorem existsGoodChartSmall_of_lt_inductionRank [hp : Fact p.Prime] (hGoodChart
       have hm : 2 * potential w l'' U' ψ' ≤ p * potential w l'' U' ψ' := Nat.mul_le_mul_right _ h2p
       have hi : (if w U' = 1 then 1 else 0) ≤ 1 := by split_ifs <;> omega
       unfold inductionRank at h0 ⊢
-      rw [if_neg hU.ne] at h0 ⊢
+      rw [ite_eq_right hU.ne] at h0 ⊢
       omega
     · push Not at hcase
       refine h34 _ U a j ψ hE2' hstl' hψ hcf' hj had' hcase ?_
@@ -157,7 +157,7 @@ theorem existsGoodChartSmall_of_lt_inductionRank [hp : Fact p.Prime] (hGoodChart
       refine ih1 l'' U' ψ' (htr''.trans htr') hst'' hψ'' hcf'' ?_
       have hm : 2 * potential w l'' U' ψ' ≤ p * potential w l'' U' ψ' := Nat.mul_le_mul_right _ h2p
       unfold inductionRank at h0 ⊢
-      rw [if_neg hQ.1.ne]
+      rw [ite_eq_right hQ.1.ne]
       omega
 
 theorem existsGoodChartSmall_of_isAdmissibleState [Fact p.Prime] (hGoodChartOfPotentialZero : GoodChartOfPotentialZero k Ω w) (hMultChartValueOutsideGroup : MultipleChartOfValueOutsideGroup k Ω w p) (h34 : MultipleChartOfSameValueGroup k Ω w p)

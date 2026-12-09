@@ -14,7 +14,7 @@ def valuationMaximalIdeal : Ideal O where
   add_mem' := fun ha hb => lt_of_le_of_lt (V.v.map_add _ _) (max_lt ha hb)
   zero_mem' := by simp
   smul_mem' := fun c x hx => by
-    simp only [Set.mem_setOf_eq, smul_eq_mul, map_mul]
+    simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul]
     exact lt_of_le_of_lt (mul_le_of_le_one_left bot_le (V.le_one c)) hx
 
 theorem mem_valuationMaximalIdeal (c : O) : c ∈ valuationMaximalIdeal V ↔ V.v c < 1 := Iff.rfl
@@ -29,14 +29,14 @@ instance instIsPrimeValuationMaximalIdeal : (valuationMaximalIdeal V).IsPrime wh
     rw [mem_valuationMaximalIdeal, mem_valuationMaximalIdeal]
     rw [mem_valuationMaximalIdeal, map_mul] at h
     by_contra hn
-    push_neg at hn
+    push Not at hn
     have ha : V.v a = 1 := le_antisymm (V.le_one a) hn.1
     have hb : V.v b = 1 := le_antisymm (V.le_one b) hn.2
     rw [ha, hb, mul_one] at h
     exact lt_irrefl _ h
 
 noncomputable def untiltResidueMap {ξ : WittVector p O} (hd : IsDistinguished V ξ) : UntiltRing V ξ →+* O ⧸ valuationMaximalIdeal V :=
-  Ideal.Quotient.lift _ ((Ideal.Quotient.mk (valuationMaximalIdeal V)).comp WittVector.constantCoeff) (fun a ha =>
+  Ideal.Quotient.lift _ ((Ideal.Quotient.mk (valuationMaximalIdeal V)).comp WittVector.constantCoeff) (fun _ ha =>
     Ideal.Quotient.eq_zero_iff_mem.2 (valuation_constantCoeff_lt_one_of_mem_span V hd ha))
 
 theorem untiltResidueMap_mk {ξ : WittVector p O} (hd : IsDistinguished V ξ) (a : WittVector p O) :
@@ -50,7 +50,7 @@ theorem exists_ringHom_comp_eq_of_localization {Bp R L : Type*} [CommRing Bp] [C
     (hinj : Function.Injective ψ) (g : Bp) (hgu : IsUnit (ψ g))
     (hsurj : ∀ z : R, ∃ (F : Bp) (k : ℕ), z * ψ g ^ k = ψ F) (Φ : Bp →+* L) (hΦg : Φ g ≠ 0) :
     ∃ η : R →+* L, η.comp ψ = Φ := by
-  letI : Algebra Bp R := ψ.toAlgebra
+  let : Algebra Bp R := ψ.toAlgebra
   have hloc : IsLocalization (Submonoid.powers g) R := by
     refine (isLocalization_iff _ _).2 ⟨?_, ?_, ?_⟩
     · rintro ⟨y, k, rfl⟩

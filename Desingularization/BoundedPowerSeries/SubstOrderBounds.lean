@@ -26,17 +26,22 @@ lemma exists_eq_single_of_degree_eq_one {I : Fin j →₀ ℕ} (h : I.degree = 1
 
 variable [DecidableEq (Fin j)]
 
+omit [IsUltrametricDist P] [DecidableEq (Fin j)] in
 lemma hasOrderAtLeast_mono {n m : ℕ} {g : PolydiscSeries j P} (h : HasOrderAtLeast n g) (hm : m ≤ n) : HasOrderAtLeast m g :=
   fun J hJ => h J (lt_of_lt_of_le hJ hm)
 
+omit [IsUltrametricDist P] [DecidableEq (Fin j)] in
 lemma hasOrderAtLeast_zero (n : ℕ) : HasOrderAtLeast n (0 : PolydiscSeries j P) := fun J _ => by simp
 
+omit [IsUltrametricDist P] [DecidableEq (Fin j)] in
 lemma hasOrderAtLeast_one_of_constantCoeff_eq_zero {f : PolydiscSeries j P} (h : constantCoeff f = 0) : HasOrderAtLeast 1 f := fun J hJ => by
   have : J = 0 := (Finsupp.degree_eq_zero_iff _).1 (by omega)
   subst this; rw [coeff_zero_eq_constantCoeff_apply, h]
 
+omit [IsUltrametricDist P] [DecidableEq (Fin j)] in
 lemma hasOrderAtLeast_one_X (m : Fin j) : HasOrderAtLeast 1 (X m : PolydiscSeries j P) := hasOrderAtLeast_one_of_constantCoeff_eq_zero (constantCoeff_X m)
 
+omit [IsUltrametricDist P] in
 lemma hasOrderAtLeast_monomialSubst {κ : Fin j → PolydiscSeries j P} (hκ : ∀ m, HasOrderAtLeast 1 (κ m)) (I : Fin j →₀ ℕ) :
     HasOrderAtLeast I.degree (monomialSubst κ I) := by
   induction I using Finsupp.induction with
@@ -46,6 +51,7 @@ lemma hasOrderAtLeast_monomialSubst {κ : Fin j → PolydiscSeries j P} (hκ : �
     have := ((hκ a).pow b).mul ih
     simpa using this
 
+omit [IsUltrametricDist P] in
 lemma hasOrderAtLeast_pow_sub_X_pow {κ : Fin j → PolydiscSeries j P} {d : ℕ} (hκ : ∀ m, HasOrderAtLeast 1 (κ m))
     (hE : ∀ m, HasOrderAtLeast d (κ m - X m)) (a : Fin j) (b : ℕ) :
     HasOrderAtLeast (b + d - 1) (κ a ^ b - X a ^ b) := by
@@ -58,6 +64,7 @@ lemma hasOrderAtLeast_pow_sub_X_pow {κ : Fin j → PolydiscSeries j P} {d : ℕ
     have := ((hasOrderAtLeast_one_X a).pow b).mul (hE a)
     exact hasOrderAtLeast_mono this (by omega)
 
+omit [IsUltrametricDist P] in
 lemma hasOrderAtLeast_monomialSubst_sub {κ : Fin j → PolydiscSeries j P} {d : ℕ} (hκ : ∀ m, HasOrderAtLeast 1 (κ m))
     (hE : ∀ m, HasOrderAtLeast d (κ m - X m)) (I : Fin j →₀ ℕ) :
     HasOrderAtLeast (I.degree + d - 1) (monomialSubst κ I - monomialSubst (fun m => X m) I) := by
@@ -73,6 +80,7 @@ lemma hasOrderAtLeast_monomialSubst_sub {κ : Fin j → PolydiscSeries j P} {d :
     · exact hasOrderAtLeast_mono (((hκ a).pow b).mul ih) (by omega)
     · exact hasOrderAtLeast_mono ((hasOrderAtLeast_pow_sub_X_pow hκ hE a b).mul (hasOrderAtLeast_monomialSubst (fun m => hasOrderAtLeast_one_X m) f)) (by omega)
 
+omit [IsUltrametricDist P] in
 theorem eq_X_of_subst_eq_self {κ β : Fin j → PolydiscSeries j P} (hκ0 : ∀ m, constantCoeff (κ m) = 0)
     (hdet : (Matrix.of fun a b => coeff (Finsupp.single b 1) (β a)).det ≠ 0)
     (hfix : ∀ l, subst κ (β l) = β l) : κ = fun m => X m := by
@@ -92,7 +100,7 @@ theorem eq_X_of_subst_eq_self {κ β : Fin j → PolydiscSeries j P} (hκ0 : ∀
       rw [Finset.sum_eq_single m']
       · simp [hL]
       · intro m _ hm
-        rw [if_neg (fun h => hm ((Finsupp.single_left_inj one_ne_zero).1 h).symm), mul_zero]
+        rw [ite_eq_right (fun h => hm ((Finsupp.single_left_inj one_ne_zero).1 h).symm), mul_zero]
       · simp
   have hsubst : ∀ f : PolydiscSeries j P, subst κ f = MvPowerSeries.substAlgHom (R := P) hS f := fun f => by rw [coe_substAlgHom]
   have hkey : ∀ l, ∑ m, C (L l m) * (κ m - X m) + (subst κ (R l) - R l) = 0 := by

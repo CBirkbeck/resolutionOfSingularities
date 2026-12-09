@@ -12,9 +12,11 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K} {S₀ : TangentModelData p ι t j} {hj : j ≤ n}
   {w₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {E : BigIsometricExtension k P}
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_baseToAll (hj : j ≤ n) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseToAll hj g) :=
   hasBoundedCoeffs_rename (Fin.castLE_injective hj) hg
 
+omit [IsUltrametricDist P] in
 lemma baseToAll_eq_rename (hj : j ≤ n) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : baseToAll hj g = MvPowerSeries.rename (baseEmbedding hj) g := Desingularization.LogResolution.ArtinSchreierFlows.BaseChangeConjugation.baseToAll_eq_rename hj g
 
 theorem exists_isArtinSchreierTower_subst_baseToAll [Fact p.Prime] [CharP k p] (hTT : TaylorExpansionIsTower.{u} p) (L : FieldTower S₀ hj w₀ E)
@@ -37,7 +39,7 @@ theorem exists_isArtinSchreierTower_subst_baseToAll [Fact p.Prime] [CharP k p] (
   have hTcoef : ∀ i (I : Fin n →₀ ℕ), I ≠ 0 → (g : L.O) → (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) = hasseDeriv I (baseToAll hj (w₀ i)) →
       coeff I (T i) = L.ξ g := by
     intro i I hI g hg
-    simp only [T, map_sub, coeff_C, if_neg hI, sub_zero]
+    simp only [T, map_sub, coeff_C, ite_eq_right hI, sub_zero]
     exact hgen (fu i) g I hg
   have honly : ∀ i, Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} (T i) := by
     intro i I hI m hm

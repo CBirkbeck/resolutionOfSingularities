@@ -33,6 +33,7 @@ theorem isUnit_finset_prod_of_forall_isUnit {M : Type*} [CommMonoid M] {ι : Typ
     (hf : ∀ i, IsUnit (f i)) : IsUnit (∏ i ∈ s, f i) :=
   Finset.prod_induction _ IsUnit (fun _ _ ha hb => ha.mul hb) isUnit_one (fun i _ => hf i)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem exists_prod_pow_eq_teichmuller_mul_unit {ι : Type*} [Fintype ι] (g : ι → WittVector p O) (b : ι → ℕ) (c : ι → O)
     (hg : ∀ i, b i ≠ 0 → ∃ w : WittVector p O, IsUnit w ∧
       g i = WittVector.teichmuller p (c i) * w) :

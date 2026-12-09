@@ -8,6 +8,7 @@ universe u
 section
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {n : ℕ}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem apply_C_of_comp_mapQuotientMk (ξ : WittVector p O) (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (Ψ : MvPowerSeries (Fin n) (WittVector p O ⧸ Ideal.span {ξ}) →+* (WittVector p O ⧸ Ideal.span {ξ}))
     (hΨ : ∀ g, Ψ (mapQuotientMk ξ g) = Ideal.Quotient.mk _ (ψ g)) (o : WittVector p O ⧸ Ideal.span {ξ}) :
@@ -18,12 +19,14 @@ theorem apply_C_of_comp_mapQuotientMk (ξ : WittVector p O) (ψ : MvPowerSeries 
   have hw : ψ (MvPowerSeries.C w) = w := ψ.commutes w
   rw [hC, hΨ, hw]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem apply_X_of_comp_mapQuotientMk (ξ : WittVector p O) (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (Ψ : MvPowerSeries (Fin n) (WittVector p O ⧸ Ideal.span {ξ}) →+* (WittVector p O ⧸ Ideal.span {ξ}))
     (hΨ : ∀ g, Ψ (mapQuotientMk ξ g) = Ideal.Quotient.mk _ (ψ g)) (i : Fin n) :
     Ψ (MvPowerSeries.X i) = Ideal.Quotient.mk _ (ψ (MvPowerSeries.X i)) := by
   rw [← hΨ, mapQuotientMk, MvPowerSeries.map_X]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem span_apply_distinguishedPowerSeries {ξ : WittVector p O} {a₀ : O} {u : (WittVector p O)ˣ}
     (hξ : ξ = WittVector.teichmuller p a₀ + (p : WittVector p O) * u)
     (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O) :
@@ -97,8 +100,8 @@ theorem correspondsToBallPoint_localizationAt [FaithfulSMul k K'] (hC : UntiltFi
       algebraMap (UntiltRing V Q.ξ) (UntiltField V Q.ξ) (Ideal.Quotient.mk (Ideal.span {Q.ξ}) x))
     (hR : localizationAt D.A 𝔭 ≤ Q.R) (hQA : ∀ (a : D.A) (h : (a : K') ∈ Q.R), Q.η ⟨a, h⟩ = T (D.twistedEval γ a)) :
     CorrespondsToBallPoint (localizationAt D.A 𝔭) ((quotientDistinguishedEquiv hξ).symm.toRingHom.comp θL) Q ψ := by
-  haveI := (hC P.ξ P.dist).2.1
-  haveI := (hC Q.ξ Q.dist).2.1
+  have := (hC P.ξ P.dist).2.1
+  have := (hC Q.ξ Q.dist).2.1
   refine ⟨(span_apply_distinguishedPowerSeries hξ ψ).trans hspan, hR, fun r g hg hQ => ?_⟩
   obtain ⟨a, b, hb, hr⟩ := (mem_localizationAt h𝔭).1 r.2
   have hk := mk_apply_mul_twistedEval_eq_twistedEval D hC h1 θ hθ θL hθL hξ ψ γ hγ r a b hb hr g hg

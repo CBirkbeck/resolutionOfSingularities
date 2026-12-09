@@ -12,7 +12,7 @@ theorem exists_mul_pow_mem_of_not_hasCoeffsIn [Finite σ] (O : Subring K) {D F :
     (hF : ¬ HasCoeffsIn (O : Set K) F) (h : ∀ n : ℕ, HasCoeffsIn (O : Set K) (D * F ^ n)) :
     ∃ c x : K, c ≠ 0 ∧ x ∉ O ∧ ∀ n : ℕ, c * x ^ n ∈ O := by
   classical
-  letI : LinearOrder σ := LinearOrder.lift' (Finite.equivFin σ) (Finite.equivFin σ).injective
+  let : LinearOrder σ := LinearOrder.lift' (Finite.equivFin σ) (Finite.equivFin σ).injective
   have wf : WellFounded (fun a b : σ →₀ ℕ => toLex a < toLex b) :=
     InvImage.wf toLex (Finsupp.Lex.wellFoundedLT_of_finite (α := σ) (N := ℕ))
   let F' : MvPowerSeries σ K := fun d => if coeff d F ∈ O then 0 else coeff d F
@@ -43,7 +43,7 @@ theorem exists_mul_pow_mem_of_not_hasCoeffsIn [Finite σ] (O : Subring K) {D F :
     fun P d => Subring.mem_top _
   have hF'low : ∀ e', toLex e' < toLex e → coeff e' F' ∈ (⊥ : AddSubmonoid K) := by
     intro e' he'
-    rw [AddSubmonoid.mem_bot, hF'd, if_pos]
+    rw [AddSubmonoid.mem_bot, hF'd, ite_eq_left]
     by_contra hc; exact hmin e' hc he'
   have hDlow : ∀ a', toLex a' < toLex a → coeff a' D ∈ (⊥ : AddSubmonoid K) := by
     intro a' ha'
@@ -54,15 +54,15 @@ theorem exists_mul_pow_mem_of_not_hasCoeffsIn [Finite σ] (O : Subring K) {D F :
   obtain ⟨m', hm', hm'eq⟩ := p2
   rw [AddSubmonoid.mem_bot] at hm hm'
   have := hDF' n (a + n • e)
-  rw [hmeq, hm'eq, hm, hm', hF'd, if_neg he] at this
+  rw [hmeq, hm'eq, hm, hm', hF'd, ite_eq_right he] at this
   simpa using this
 
 theorem mem_of_forall_mul_pow_mem {k : Type u} [Field k] [Algebra k K] {N : Subalgebra k K} (hN : IsNoetherianRing N)
     (hn : IsNormal N) {c x : K} (hc : c ≠ 0) (h : ∀ n : ℕ, c * x ^ n ∈ N) : x ∈ N := by
-  haveI := hN
+  have := hN
   apply hn
   let L : Submodule N K := Submodule.span N {c⁻¹}
-  haveI : IsNoetherian N L := isNoetherian_of_fg_of_noetherian L (Submodule.fg_span_singleton _)
+  have : IsNoetherian N L := isNoetherian_of_fg_of_noetherian L (Submodule.fg_span_singleton _)
   have hle : Subalgebra.toSubmodule (Algebra.adjoin N {x}) ≤ L := by
     rw [Algebra.adjoin_eq_span, Submodule.span_le]
     intro y hy

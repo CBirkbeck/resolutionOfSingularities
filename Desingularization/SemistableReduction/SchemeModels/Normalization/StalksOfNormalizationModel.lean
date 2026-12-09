@@ -49,6 +49,7 @@ theorem dominates_normalizationModel (x' : Desingularization.SemistableReduction
   rw [← key a, isUnit_stalkToField_iff]
   exact fun hu => hnu (isUnit_of_map_unit _ a hu)
 
+omit [QuasiSeparatedSpace ↥S] in
 private theorem sectionsToField_mem {x : S} {U : S.Opens} (hx : x ∈ U) (m : Γ(S, U)) :
     Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsToField M
       (Desingularization.SemistableReduction.SchemeModels.Normalization.genericPoint_mem_of_mem hx) m ∈
@@ -56,9 +57,10 @@ private theorem sectionsToField_mem {x : S} {U : S.Opens} (hx : x ∈ U) (m : Γ
   rw [← stalkToField_germ M hx m]
   exact stalkToField_mem M x _
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem integral_mem_stalkSubalgebra_normalization {x : S} {U : S.Opens} (hx : x ∈ U) (w : K)
     (hw : letI := (Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsToField M (Desingularization.SemistableReduction.SchemeModels.Normalization.genericPoint_mem_of_mem hx)).toAlgebra; IsIntegral Γ(S, U) w) : IsIntegral (M.stalkSubalgebra x) w := by
-  letI := (Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsToField M (Desingularization.SemistableReduction.SchemeModels.Normalization.genericPoint_mem_of_mem hx)).toAlgebra
+  let := (Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsToField M (Desingularization.SemistableReduction.SchemeModels.Normalization.genericPoint_mem_of_mem hx)).toAlgebra
   have hw' : _root_.IsIntegral Γ(S, U) w := hw
   obtain ⟨p, hp, hev⟩ := hw'
   let f : Γ(S, U) →+* M.stalkSubalgebra x :=
@@ -74,10 +76,10 @@ theorem exists_unit_mul_eq_sectionsToField {x : S} {U : S.Opens} (hU : IsAffineO
       ∃ b : Γ(Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S, Desingularization.SemistableReduction.SchemeModels.Normalization.fromNormalization S ⁻¹ᵁ U), Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsToField M (Desingularization.SemistableReduction.SchemeModels.Normalization.genericPoint_mem_of_mem hx) m * z = Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsToField (Desingularization.SemistableReduction.SchemeModels.Normalization.normalizationModel M hNF) (Desingularization.SemistableReduction.SchemeModels.Normalization.genericPoint_normalization_mem_preimage (Desingularization.SemistableReduction.SchemeModels.Normalization.genericPoint_mem_of_mem hx)) b := by
   obtain ⟨x₀, rfl⟩ : ∃ x₀ : U, (x₀ : S) = x := ⟨⟨x, hx⟩, rfl⟩
   have hne := Desingularization.SemistableReduction.SchemeModels.Normalization.genericPoint_mem_of_mem hx
-  letI : Algebra Γ(S, U) K := (Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsToField M hne).toAlgebra
-  letI : Algebra (S.presheaf.stalk (x₀ : S)) K := (stalkToField M (x₀ : S)).toAlgebra
-  haveI := hU.isLocalization_stalk x₀
-  haveI : IsScalarTower Γ(S, U) (S.presheaf.stalk (x₀ : S)) K :=
+  let : Algebra Γ(S, U) K := (Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsToField M hne).toAlgebra
+  let : Algebra (S.presheaf.stalk (x₀ : S)) K := (stalkToField M (x₀ : S)).toAlgebra
+  have := hU.isLocalization_stalk x₀
+  have : IsScalarTower Γ(S, U) (S.presheaf.stalk (x₀ : S)) K :=
     IsScalarTower.of_algebraMap_eq (fun m => (stalkToField_germ M hx m).symm)
   have hz' : _root_.IsIntegral (S.presheaf.stalk (x₀ : S)) z := by
     obtain ⟨p, hp, hev⟩ := hz
@@ -189,7 +191,7 @@ theorem stalkSubalgebra_normalizationModel_mem_spec (x' : Desingularization.Semi
     rw [Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not]
     exact hg c
   unfold _root_.Desingularization.LogRegularModels.spec
-  rw [Set.mem_setOf_eq]
+  rw [Set.mem_ofPred_eq]
   refine ⟨Ideal.comap g (IsLocalRing.maximalIdeal _), inferInstance, le_antisymm ?_ ?_⟩
   · refine stalkSubalgebra_le _ _ _ (fun a => ?_)
     obtain ⟨b, t, ht, hbt⟩ := Desingularization.SemistableReduction.SchemeModels.Normalization.exists_mul_germ_eq_germ (hU'.preimage _) hx'W a

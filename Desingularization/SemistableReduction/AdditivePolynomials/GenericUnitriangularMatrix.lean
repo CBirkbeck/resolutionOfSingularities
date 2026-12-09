@@ -129,13 +129,13 @@ noncomputable def strictLowerCoords {R : Type u} (M : Matrix (Fin m) (Fin m) R) 
   fun i => M ((strictLowerPositionOrderIso m) i).1.1 ((strictLowerPositionOrderIso m) i).1.2
 
 theorem genericUnitriangularMatrix_eq_X_of_gt {a l : Fin m} (h : l < a) : genericUnitriangularMatrix κ m a l = X ((strictLowerPositionOrderIso m).symm (BelowDiag.ofLt a l h)) :=
-  dif_pos h
+  dite_eq_left h
 
 theorem genericUnitriangularMatrix_apply_self (a : Fin m) : genericUnitriangularMatrix κ m a a = 1 := by
-  unfold genericUnitriangularMatrix; rw [dif_neg (lt_irrefl a), if_pos rfl]
+  unfold genericUnitriangularMatrix; rw [dite_eq_right (lt_irrefl a), ite_eq_left rfl]
 
 theorem genericUnitriangularMatrix_eq_zero_of_lt {a l : Fin m} (h : a < l) : genericUnitriangularMatrix κ m a l = 0 := by
-  unfold genericUnitriangularMatrix; rw [dif_neg (not_lt.mpr h.le), if_neg (ne_of_lt h)]
+  unfold genericUnitriangularMatrix; rw [dite_eq_right (not_lt.mpr h.le), ite_eq_right (ne_of_lt h)]
 
 theorem genericUnitriangularMatrix_strictLowerPositionOrderIso (i : Fin (numBelowDiag m)) : genericUnitriangularMatrix κ m ((strictLowerPositionOrderIso m) i).1.1 ((strictLowerPositionOrderIso m) i).1.2 = X i := by
   rw [genericUnitriangularMatrix_eq_X_of_gt ((strictLowerPositionOrderIso m) i).2]

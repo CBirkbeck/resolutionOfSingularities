@@ -46,7 +46,7 @@ def localizationAway (z : Subalgebra k K) (p : K) (hp : p ∈ z) : Subalgebra k 
     have h1 := z.mul_mem (z.pow_mem hp n) hm
     have h2 := z.mul_mem (z.pow_mem hp m) hn
     convert z.add_mem h1 h2 using 1; ring
-  algebraMap_mem' := fun c => ⟨0, by simpa using z.algebraMap_mem c⟩
+  algebraMap_mem' := fun c => ⟨0, by simp⟩
 
 theorem le_localizationAway (z : Subalgebra k K) (p : K) (hp : p ∈ z) : z ≤ localizationAway z p hp :=
   fun g hg => ⟨0, by simpa using hg⟩
@@ -65,7 +65,7 @@ theorem coeff_eq_inv_mul_coeff_of_eq_C_mul {τ : K → MvPowerSeries σ K} {b : 
     (h : τ b = C b * U) (d : σ →₀ ℕ) : coeff d U = b⁻¹ * coeff d (τ b) := by
   rw [h, coeff_C_mul, ← mul_assoc, inv_mul_cancel₀ hb, one_mul]
 
-theorem isUnitIn_one (R : Subalgebra k K) : Desingularization.LogRegularModels.IsUnitIn R 1 := ⟨R.one_mem, one_ne_zero, by simpa using R.one_mem⟩
+theorem isUnitIn_one (R : Subalgebra k K) : Desingularization.LogRegularModels.IsUnitIn R 1 := ⟨R.one_mem, one_ne_zero, by simp⟩
 
 theorem preservesCoeffsDescendsToSpecialization (hA : CoeffSpanProperties k) : PreservesCoeffsDescendsToSpecialization k := by
   intro K _ _ σ τ S z ξ p _ _ _ hzξ hpz _ hsat hden hmono hkeep hscal

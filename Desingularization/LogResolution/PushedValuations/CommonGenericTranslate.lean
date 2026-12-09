@@ -28,6 +28,7 @@ theorem append_one_one (m : ℕ) : (Fin.append (1 : Fin m → ℝ≥0) (1 : Fin 
   · rw [Fin.append_left]; rfl
   · rw [Fin.append_right]; rfl
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem append_comp_finAddFlip {m : ℕ} (x y : Fin m → Ω) : Fin.append x y ∘ finAddFlip = Fin.append y x := by
   funext i
   refine Fin.addCases (fun i => ?_) (fun i => ?_) i

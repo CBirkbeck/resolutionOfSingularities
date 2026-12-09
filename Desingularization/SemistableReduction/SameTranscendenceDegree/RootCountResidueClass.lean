@@ -106,7 +106,7 @@ theorem rootCount_map_eq_rootMultiplicity_one (hNP : ImmediateExtensions.NewtonP
     rw [hc]
     refine le_antisymm (G₀.coeff n).2 (not_lt.1 fun h => ?_)
     have h2 := (residueMap_eq_zero_iff w _).2 h
-    have h3 : (G₀.map (residueMap w)).trailingCoeff ≠ 0 := trailingCoeff_nonzero_iff_nonzero.2 hbar
+    have h3 : (G₀.map (residueMap w)).trailingCoeff ≠ 0 := trailingCoeff_ne_zero.2 hbar
     apply h3
     rw [trailingCoeff, ← hndef, coeff_map]
     exact h2

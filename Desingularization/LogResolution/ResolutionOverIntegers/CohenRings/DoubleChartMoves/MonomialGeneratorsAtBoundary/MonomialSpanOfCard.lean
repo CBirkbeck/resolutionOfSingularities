@@ -50,12 +50,14 @@ def spanProdsOfCard (X : Finset A) (n : ℕ) : Ideal A :=
 def weightedMonomialsOfCardLt (X : Finset A) (ν : Aˣ) (n : ℕ) (l : ℤ) : Set A :=
   {y | y ∈ 𝒜 l ∧ ∃ s : Multiset A, (∀ x ∈ s, x ∈ X) ∧ Multiset.card s < n ∧ ∃ k : ℤ, y = s.prod * ((ν ^ k : Aˣ) : A)}
 
+omit [CommRing A] in
 theorem forall_mem_cons_of_forall_mem {X : Finset A} {x : A} (hx : x ∈ X) {s : Multiset A} (hs : ∀ z ∈ s, z ∈ X) :
     ∀ z ∈ x ::ₘ s, z ∈ X := by
   intro z hz
   rcases Multiset.mem_cons.1 hz with rfl | hz
   exacts [hx, hs z hz]
 
+omit [GradedRing 𝒜] in
 theorem mul_mem_monomialSpanOfCardLt_succ {X : Finset A} {ν : Aˣ} {n : ℕ} {x : A} (hx : x ∈ X) {w : A} (hw : w ∈ monomialSpanOfCardLt 𝒜 X ν n) :
     x * w ∈ monomialSpanOfCardLt 𝒜 X ν (n + 1) := by
   induction hw using AddSubgroup.closure_induction with

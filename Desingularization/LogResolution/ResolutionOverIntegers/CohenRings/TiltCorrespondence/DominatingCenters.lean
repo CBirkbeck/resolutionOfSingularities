@@ -13,14 +13,16 @@ theorem untiltFieldNorm_cast {V : PerfectCompleteValuation p O} {ξ₁ ξ₂ : W
   subst h
   rfl
 
+omit [IsScalarTower Λ K Kh] [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem seminorm_algebraMap_of_isImageUntiltPoint {V : PerfectCompleteValuation p O} {P : UntiltPoint V Λ K tt} {Ph : UntiltPoint V Λ Kh tt} (hq : IsImageUntiltPoint P Ph) (x : K) :
     Ph.seminorm (algebraMap K Kh x) = P.seminorm x := by
   obtain ⟨h, hmem, hη⟩ := hq
   unfold UntiltPoint.seminorm
   by_cases hx : x ∈ P.R
-  · rw [dif_pos ((hmem x).mp hx), dif_pos hx, hη x hx ((hmem x).mp hx), untiltFieldNorm_cast h]
-  · rw [dif_neg (fun h' => hx ((hmem x).mpr h')), dif_neg hx]
+  · rw [dite_eq_left ((hmem x).mp hx), dite_eq_left hx, hη x hx ((hmem x).mp hx), untiltFieldNorm_cast h]
+  · rw [dite_eq_right (fun h' => hx ((hmem x).mpr h')), dite_eq_right hx]
 
+omit [FaithfulSMul Λ Kh] in
 theorem eq_of_isCentredAt_of_dominates (hPt : ValuativePointProperties Λ) {V : PerfectCompleteValuation p O} {X : PointSpace Λ K} (hX : IsNormalVariety X) {P : UntiltPoint V Λ K tt}
     {Ph : UntiltPoint V Λ Kh tt} (hq : IsImageUntiltPoint P Ph) {w : LocalSeminorm Λ K} {wh : LocalSeminorm Λ Kh} (hPw : P.LiesOver w) (hPhw : Ph.LiesOver wh)
     {R R₁ : Subalgebra Λ K} (hR : R ∈ X) (hR₁ : R₁ ∈ X) (hc : w.IsCentredAt R) {R'' : Subalgebra Λ Kh}

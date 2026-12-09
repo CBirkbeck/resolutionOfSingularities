@@ -54,7 +54,7 @@ theorem isOverOfGenericConjugate_of_isGaussTuple [CompleteSpace Ω] [IsAlgClosed
   have hP0 : P.2 0 = j Y.u := by rw [hP2, variables_zero]
   have hu0 : j Y.u ≠ 0 := by
     intro h; have := congrArg j.symm h; simp only [AlgEquiv.symm_apply_apply, map_zero] at this
-    have hn := nnnorm_gaussVariable Y; rw [this, nnnorm_zero] at hn; exact Y.ru_pos.ne hn
+    have hn := nnnorm_gaussVariable Y; rw [this, nnNorm_zero] at hn; exact Y.ru_pos.ne hn
   have hs := mem_closedBallSubgroup_of_isGenericParam Z P s hgen
   refine ⟨ι, hι, fun i => by rw [hιz _ (haL i)]; exact hja i, ⟨⟨?_, ?_⟩, ?_⟩⟩
   · intro f f₀ f₁ hf hf₀ hf₁

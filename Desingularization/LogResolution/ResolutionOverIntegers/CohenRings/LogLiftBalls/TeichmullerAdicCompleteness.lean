@@ -11,6 +11,7 @@ open WittVector
 
 variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.TeichmullerAdicCompleteness.coeff_mem_span_pow_of_mem_pow (ϖ : O) (N : ℕ) (x : WittVector p O)
     (hx : x ∈ Ideal.span ({(p : WittVector p O), teichmuller p ϖ} : Set (WittVector p O)) ^ (N + N))
     (i : ℕ) (hi : i < N) : x.coeff i ∈ Ideal.span {ϖ ^ N} := by

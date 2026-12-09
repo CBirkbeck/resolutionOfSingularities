@@ -16,9 +16,9 @@ theorem schwarzLemmaOnChart (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : �
   by_cases hneg : γ * r - ε < 0
   · refine ⟨P, ⟨c, j, j, τ₀, τ₀, hP, hP, ⟨0, by simp, fun s => by simp⟩, ?_⟩,
       lt_of_lt_of_le hneg (untiltIdealNorm_nonneg U fI P)⟩
-    rw [if_pos rfl, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.UnitBallSubalgebra.distance_self V c.C j hd]
+    rw [ite_eq_left rfl, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.UnitBallSubalgebra.distance_self V c.C j hd]
     exact hr0
-  · push_neg at hneg
+  · push Not at hneg
     set σ : NNReal := ⟨γ * r - ε, hneg⟩ with hσ
     obtain ⟨h, hΦ⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltNormEstimates.formalExpansionEquationIsDistinguishedSeries V c.C j τ₀ J hL hGG
     set g := J f - algebraMap (WittVector p O) (MvPowerSeries (Fin c.n) (WittVector p O)) q * J (c.C.definingEquation p) with hgdef
@@ -29,7 +29,7 @@ theorem schwarzLemmaOnChart (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : �
     have hex : ∃ (ε' : Fin c.n → O) (ψ : MvPowerSeries (Fin c.n) (WittVector p O) →ₐ[WittVector p O] WittVector p O),
         IsOpenUnitBallPoint V ε' ψ ∧ ballRadius V ε' < r ∧ σ < untiltNorm V (ψ (distinguishedPowerSeries (∏ i, τ₀ i ^ c.C.α i) h)) (ψ g) := by
       by_contra hne
-      push_neg at hne
+      push Not at hne
       have h3 := hlin (fun ε' ψ hb hr => hne ε' ψ hb hr)
       rw [← hΦ, hGG.1] at h3
       have h1 : γ * (r : ℝ) ≤ (linearPartNorm V (j (c.C.definingEquation p)) g : ℝ) * r := mul_le_mul_of_nonneg_right hγ r.2
@@ -62,7 +62,7 @@ theorem schwarzLemmaOnChart (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : �
         exact Subalgebra.mul_mem _ b.2 (le_localizationAt _ _ a.2)
       exact (hc.2 g' hgR).1
     refine ⟨Q, ⟨c, j, j', τ₀, τ₀, hP, hQL, hN, ?_⟩, ?_⟩
-    · rw [if_pos rfl, hdV]
+    · rw [ite_eq_left rfl, hdV]
       exact hrad
     · unfold untiltIdealNorm
       refine lt_of_lt_of_le ?_ (le_csSup hbdd hmem)

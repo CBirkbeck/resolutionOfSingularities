@@ -5,22 +5,27 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := by
   obtain ⟨p, -, rfl⟩ := h
   exact le_localizationAt A p
 
+omit [FaithfulSMul k K] in
 theorem spanIn_mono {B R : Subalgebra k K} (h : B ≤ R) (S : Set K) : spanIn B S ⊆ spanIn R S := by
   intro x hx
   have : x ∈ span R (spanIn B S) := subset_span hx
   rw [spanIn, span_span_of_le h S] at this
   exact this
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x * y) :=
   ⟨mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact mul_mem hx.2.2 hy.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 :=
   ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
+omit [FaithfulSMul k K] in
 theorem not_isUnitIn_localizationAt_of_mem {B : Subalgebra k K} {q : Ideal B} (hq : q.IsPrime) {y : B} (hy : y ∈ q) :
     ¬ IsUnitIn (localizationAt B q) (y : K) := by
   rintro ⟨-, h0, hinv⟩
@@ -74,7 +79,7 @@ theorem extendByClosure_add_mem (hVr : VarietyProperties k) (hV : IsNormalVariet
 
 theorem extendByClosure_zero_mem (hVr : VarietyProperties k) (hV : IsNormalVariety V) (hJ : IsCoherentIdeal V J) (R : Subalgebra k K) :
     (0 : K) ∈ extendByClosure V J R :=
-  ⟨zero_mem _, fun R' hR' _ => zero_mem_of_isCoherentIdeal hVr hV hJ hR'⟩
+  ⟨zero_mem _, fun _ hR' _ => zero_mem_of_isCoherentIdeal hVr hV hJ hR'⟩
 
 theorem spanIn_extendByClosure_subset (hVr : VarietyProperties k) (hV : IsNormalVariety V) (hJ : IsCoherentIdeal V J) (R : Subalgebra k K) :
     spanIn R (extendByClosure V J R) ⊆ extendByClosure V J R := by
@@ -85,6 +90,7 @@ theorem spanIn_extendByClosure_subset (hVr : VarietyProperties k) (hV : IsNormal
   | add x y _ _ a b => exact extendByClosure_add_mem hVr hV hJ a b
   | smul r x _ a => exact extendByClosure_mul_mem hVr hV hJ r.2 a
 
+omit [FaithfulSMul k K] in
 theorem extendByClosure_mono {A R : Subalgebra k K} (h : A ≤ R) : extendByClosure V J A ⊆ extendByClosure V J R :=
   fun _ hf => ⟨h hf.1, fun R' hR' hle => hf.2 R' hR' (h.trans hle)⟩
 

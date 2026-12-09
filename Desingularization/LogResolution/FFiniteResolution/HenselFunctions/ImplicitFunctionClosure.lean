@@ -335,7 +335,7 @@ theorem exists_common_representsAt {F : Type u} [NormedField F] {ι : Type*} (s 
     by_cases hji : j = i
     · subst hji
       simpa using hw'
-    · simp only [hji, if_false]
+    · simp only [hji, ite_false]
       exact hz'' j ((Finset.mem_insert.1 hj).resolve_left hji)
 
 noncomputable def evalFirstVarsQuotient (I : Ideal A) {α β : Type*} (y₀ : α → A) :
@@ -395,6 +395,7 @@ variable {B : Type u} [CommRing B] [Fintype β]
 noncomputable def liftCoeffs (ζ : B → MvPolynomial α A) (P : MvPolynomial β B) : MvPolynomial (α ⊕ β) A :=
   ∑ d ∈ P.support, rename Sum.inl (ζ (P.coeff d)) * ∏ j, X (Sum.inr j) ^ d j
 
+omit [Fintype β] in
 theorem map_eq_eval₂_C_comp (τ : B →+* A ⧸ I) (P : MvPolynomial β B) : map τ P = eval₂ (C.comp τ) X P := by
   induction P using MvPolynomial.induction_on with
   | C a => simp
@@ -476,7 +477,7 @@ theorem closedUnderImplicitFunctions_of_existsUniqueSolution {F : Type u} [Norme
   have hY : ∀ π, IsAdmissible I π → Q.IsSolutionAt π (Ysol π) ∧ ∀ Y, Q.IsSolutionAt π Y → Y = Ysol π := fun π hπ => by
     obtain ⟨Y, hY1, hY2⟩ := hsolQ π hπ
     have hex : ∃ Y, Q.IsSolutionAt π Y := ⟨Y, hY1⟩
-    have : Ysol π = hex.choose := dif_pos hex
+    have : Ysol π = hex.choose := dite_eq_left hex
     refine ⟨this ▸ hex.choose_spec, fun Y' hY' => ?_⟩
     rw [this, hY2 Y' hY', hY2 _ hex.choose_spec]
   refine ⟨fun π j => Ysol π (e (Sum.inr j)), fun j => ⟨Q, X (Sum.inl (e (Sum.inr j))), ?_, ?_⟩, ?_⟩

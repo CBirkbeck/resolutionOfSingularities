@@ -9,7 +9,7 @@ open Classical in
 noncomputable def trivialPoint (w : LocalSeminorm k K) : LocalSeminorm k K where
   R := w.R
   v x := if w.v x = 0 then 0 else 1
-  junk x hx := if_pos (w.junk x hx)
+  junk x hx := ite_eq_left (w.junk x hx)
   nonneg x := by split_ifs <;> norm_num
   one := by simp [w.one]
   mul x hx y hy := by rw [w.mul x hx y hy]; by_cases a : w.v x = 0 <;> by_cases b : w.v y = 0 <;> simp [a, b]
@@ -21,18 +21,22 @@ noncomputable def trivialPoint (w : LocalSeminorm k K) : LocalSeminorm k K where
   triv c := by split_ifs <;> norm_num
   supp x hx := by rw [← w.supp x hx]; by_cases a : w.v x = 0 <;> simp [a]
 
+omit [FaithfulSMul k K] in
 theorem trivialPoint_isCentredAt_point (w : LocalSeminorm k K) : (trivialPoint w).IsCentredAt w.R := by
   refine ⟨le_rfl, fun f hf => ?_⟩
   by_cases a : w.v f = 0
-  · simp only [trivialPoint, a, if_true]; exact ⟨zero_le_one, by rw [← w.supp f hf, a]; simp⟩
-  · simp only [trivialPoint, a, if_false]; exact ⟨le_rfl, by rw [← w.supp f hf]; simp [a]⟩
+  · simp only [trivialPoint, a, ite_true]; exact ⟨zero_le_one, by rw [← w.supp f hf, a]; simp⟩
+  · simp only [trivialPoint, a, ite_false]; exact ⟨le_rfl, by rw [← w.supp f hf]; simp [a]⟩
 
+omit [FaithfulSMul k K] in
 theorem toFun_zero (w : LocalSeminorm k K) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_toFun_ne_zero {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) (h : w.v x ≠ 0) : IsUnitIn w.R x := by
   by_contra hn; exact h ((w.supp x hx).2 hn)
 
+omit [FaithfulSMul k K] in
 theorem exists_isNormalAffineChart_localization_of_isCentredAt {W : PointSpace k K} (hW : IsNormalVariety W) (w : LocalSeminorm k K) (hwW : w.R ∈ W) {Rc : Subalgebra k K}
     (hRc : Rc ∈ W) (c : w.IsCentredAt Rc) : ∃ A : Subalgebra k K, IsNormalAffineChart A ∧ A ≤ w.R ∧ (∀ a ∈ A, w.v a ≤ 1) ∧
       ∀ x ∈ w.R, ∃ a ∈ A, ∃ b ∈ A, w.v b ≠ 0 ∧ x = a / b := by

@@ -27,7 +27,7 @@ theorem exists_bound_norm_linearMap_apply {H : Type u} [NormedField H] [IsUltram
 theorem norm_coeff_mul_pow_le_of_finiteDimensional {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {j : ℕ}
     (K : Subfield H) (hK : IsClosed (K : Set H)) (hK1 : ∃ c ∈ K, 0 < ‖c‖ ∧ ‖c‖ < 1)
     (A : IntermediateField K H) [FiniteDimensional K A]
-    (φ : A →+* MvPowerSeries (Fin j) H) (μ : H) (ν : ℝ) (hμ : ‖μ‖ = ν) (hν : 0 < ν)
+    (φ : A →+* MvPowerSeries (Fin j) H) (μ : H) (ν : ℝ) (hμ : ‖μ‖ = ν) (_ : 0 < ν)
     (hφK : ∀ (y : K) (I : Fin j →₀ ℕ), ‖coeff I (φ (algebraMap K A y))‖ * ν ^ I.degree ≤ ‖(y : H)‖)
     (hbdd : ∀ z : A, ∃ C : ℝ, ∀ I : Fin j →₀ ℕ, ‖coeff I (φ z)‖ * ν ^ I.degree ≤ C) :
     ∀ (z : A) (I : Fin j →₀ ℕ), ‖coeff I (φ z)‖ * ν ^ I.degree ≤ ‖(z : H)‖ := by

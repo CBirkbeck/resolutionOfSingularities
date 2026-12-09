@@ -15,6 +15,7 @@ lemma norm_add_le_of_le {x y : F} {r : ℝ} (hx : ‖x‖ ≤ r) (hy : ‖y‖ �
 lemma norm_sub_le_of_le {x y : F} {r : ℝ} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ r) : ‖x - y‖ ≤ r := by
   rw [sub_eq_add_neg]; exact norm_add_le_of_le hx (by rwa [norm_neg])
 
+omit [IsUltrametricDist F] in
 lemma norm_mul_le_of_le {x y : F} {r s : ℝ} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ s) (hr : 0 ≤ r) : ‖x * y‖ ≤ r * s := by
   rw [norm_mul]; exact mul_le_mul hx hy (norm_nonneg _) hr
 
@@ -26,6 +27,7 @@ lemma norm_sum_mul_le {m : ℕ} (ℓ : Fin m → F) {s : ℝ} (hs : 0 ≤ s) (h 
     ‖∑ a, ℓ a * Δ a‖ ≤ s * ‖Δ‖ :=
   norm_sum_le_of_le _ _ (mul_nonneg hs (norm_nonneg _)) fun a _ => norm_mul_le_of_le (h a) (norm_le_pi_norm Δ a) hs
 
+omit [IsUltrametricDist F] in
 lemma norm_apply_le {m : ℕ} (w : Fin m → F) (a : Fin m) : ‖w a‖ ≤ ‖w‖ := norm_le_pi_norm w a
 
 def IsGoodOnBall {m : ℕ} (c : Fin m → F) (R : ℝ) (f : (Fin m → F) → F) (v : F) (ℓ : Fin m → F) : Prop :=
@@ -34,11 +36,13 @@ def IsGoodOnBall {m : ℕ} (c : Fin m → F) (R : ℝ) (f : (Fin m → F) → F)
 
 variable {m : ℕ} {c : Fin m → F} {R : ℝ}
 
+omit [IsUltrametricDist F] in
 lemma isGoodOnBall_const (hR0 : 0 ≤ R) (x : F) (hx : ‖x‖ ≤ 1) : IsGoodOnBall c R (fun _ => x) x 0 := by
   refine ⟨hx, fun _ => by simp, fun _ _ => by simpa using hR0, fun w w' _ _ => ?_⟩
   simp only [sub_self, Pi.zero_apply, zero_mul, Finset.sum_const_zero, norm_zero]
   exact mul_nonneg hR0 (norm_nonneg _)
 
+omit [IsUltrametricDist F] in
 lemma isGoodOnBall_coord (hR0 : 0 ≤ R) (a : Fin m) (hc : ‖c a‖ ≤ 1) :
     IsGoodOnBall c R (fun w => w a) (c a) (fun b => if a = b then 1 else 0) := by
   refine ⟨hc, fun b => by dsimp only; split_ifs <;> simp, fun w hw => ?_, fun w w' _ _ => ?_⟩
@@ -100,6 +104,7 @@ lemma isGoodOnBall_sum (hR0 : 0 ≤ R) {ι : Type*} (s : Finset ι) (f : ι → 
     have := isGoodOnBall_add (h j (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
     simpa [Finset.sum_insert hj] using this
 
+omit [IsUltrametricDist F] in
 lemma eq_of_isGoodOnBall_of_zero (hR0 : 0 ≤ R) (hR1 : R < 1) (H : Fin m → (Fin m → F) → F) (vh : Fin m → F)
     (hg : ∀ j, IsGoodOnBall c R (H j) (vh j) (fun a => if j = a then 1 else 0)) (y y' : Fin m → F)
     (hy : ‖y - c‖ ≤ R) (hy' : ‖y' - c‖ ≤ R) (h0 : ∀ j, H j y = 0) (h0' : ∀ j, H j y' = 0) : y = y' := by
@@ -206,7 +211,7 @@ lemma exists_eq_single_of_sum_le_one {n : ℕ} (d : Fin n →₀ ℕ) (h0 : d �
   refine ⟨i, Finsupp.ext fun j => ?_⟩
   by_cases hj : j = i
   · subst hj; simp; omega
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hj)]; have := hle j hj; omega
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hj)]; have := hle j hj; omega
 
 lemma norm_prod_pow_sub_sub_linear_le {R D : ℝ} (hR : 0 < R) (hR1 : R ≤ 1) (hD : 0 ≤ D) {n : ℕ} (x x' : Fin n → F)
     (hx : ∀ i, ‖x i‖ ≤ R) (hx' : ∀ i, ‖x' i‖ ≤ R) (hd : ∀ i, ‖x i - x' i‖ ≤ D) (d : Fin n →₀ ℕ) :
@@ -221,7 +226,7 @@ lemma norm_prod_pow_sub_sub_linear_le {R D : ℝ} (hR : 0 < R) (hR1 : R ≤ 1) (
       simp [Finsupp.single_left_inj one_ne_zero]
     rw [e1, e1, e2, sub_self, norm_zero]; positivity
   · have e2 : (∑ j, if d = Finsupp.single j 1 then x j - x' j else 0) = 0 :=
-      Finset.sum_eq_zero fun j _ => if_neg fun h => hs ⟨j, h⟩
+      Finset.sum_eq_zero fun j _ => ite_eq_right fun h => hs ⟨j, h⟩
     rw [e2, sub_zero]
     by_cases h0 : d = 0
     · subst h0; simp; positivity
@@ -256,7 +261,7 @@ lemma isGoodOnBall_tsum_monomial [CompleteSpace F] (hR0 : 0 < R) (hR1 : R < 1) {
     refine TaylorHom.norm_tsum_le_of_forall_le _ R hR0.le fun d => ?_
     by_cases h0 : d = 0
     · subst h0; simpa using hR0.le
-    · rw [if_neg h0, sub_zero]
+    · rw [ite_eq_right h0, sub_zero]
       refine (hb w hw d).trans (pow_le_of_le_one hR0.le hR1.le ?_)
       intro hz
       exact h0 (Finsupp.ext fun i => by
@@ -479,6 +484,6 @@ end
 end Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.UniqueSolutionOnBall
 
 theorem Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.forallCompleteAlgClosed_existsUniqueSolution (κ : Type u) [Field κ] :
-    Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ForallCompleteAlgClosed κ (fun A _ _ F _ I => Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ExistsUniqueSolution κ I (F := F)) := by
+    Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ForallCompleteAlgClosed κ (fun _ _ _ F _ I => Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ExistsUniqueSolution κ I (F := F)) := by
   intro _ _ _ F _ _ _ _ I P π hπ
   exact Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hπ

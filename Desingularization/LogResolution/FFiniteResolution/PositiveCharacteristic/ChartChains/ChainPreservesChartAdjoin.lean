@@ -10,6 +10,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ChainP
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem chainPreservesChartAdjoin_of_chainProperties (hPt : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ValuativePointProperties k) (hMod : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ModelProperties k) (hCh : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.ChainProperties k)
     (hK : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PreservationProperties k) : ChainPreservesChartAdjoin k := by
   intro A₀ Ac ι _ ic μ η Ξ J₀ Q hIn X A₁ i₁ v η₁ κ hcube hG hκi hκμ s R l hs hCn hW hκR γ q hq
@@ -63,7 +64,7 @@ theorem chainPreservesChartAdjoin_of_chainProperties (hPt : Desingularization.Lo
   have T' := T _ _ hsub
   refine ⟨?_, fun i => T'.2 _ (hsc i), hv₁⟩
   intro f hf
-  refine hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) (m'.p i').τ (B := S) ?_ f hf
+  refine hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩)) (m'.p i').τ (B := S) ?_ f hf
   rintro g (⟨g, hg, rfl⟩ | ⟨a, rfl⟩)
   · exact T'.1 g (hkeep g hg)
   · rw [hv₁ a]

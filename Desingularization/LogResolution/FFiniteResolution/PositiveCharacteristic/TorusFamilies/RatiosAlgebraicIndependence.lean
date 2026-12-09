@@ -57,10 +57,10 @@ theorem isAlgebraicallyIndependentEval_laurentMonomials {L : Type*} [Field L] (�
     intro hQ0
     have := congrArg (MvPolynomial.coeff (E β₀)) hQ0
     rw [hQdef, MvPolynomial.coeff_sum, Finset.sum_eq_single β₀] at this
-    · rw [MvPolynomial.coeff_monomial, if_pos rfl, MvPolynomial.coeff_zero_apply] at this
+    · rw [MvPolynomial.coeff_monomial, ite_eq_left rfl, MvPolynomial.coeff_zero_apply] at this
       exact (MvPolynomial.mem_support_iff.mp hβ₀) this
     · intro b hb hne
-      rw [MvPolynomial.coeff_monomial, if_neg]
+      rw [MvPolynomial.coeff_monomial, ite_eq_right]
       intro h; exact hne (hEinj b hb β₀ hβ₀ h)
     · intro h; exact absurd hβ₀ h
   apply hx Q hQ

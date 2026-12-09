@@ -105,7 +105,7 @@ theorem faceComplementSpanIsPrime_of_taylorMapExistsUnique (k : Type u) [Field k
     apply hsep b hb
     rw [← hxb]; exact (hJ x).1 hxJ
   obtain ⟨𝔮, h𝔮, hJ𝔮, hd𝔮⟩ := Ideal.exists_le_prime_disjoint J M hdisj
-  haveI := h𝔮
+  have := h𝔮
   obtain ⟨𝔭, h𝔭, h𝔭𝔮⟩ := Ideal.exists_minimalPrimes_le hJ𝔮
   have h𝔭st := MinimalPrimeCoefficients.coeff_mem_of_mem_minimalPrimes ψ hψ0 J hJst 𝔭 h𝔭
   have h𝔭p : 𝔭.IsPrime := h𝔭.1.1

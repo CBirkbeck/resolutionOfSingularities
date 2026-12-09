@@ -32,6 +32,7 @@ section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω]
   [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0}
 
+omit [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] in
 theorem existsFinsetDeterminingRanks_of_abhyankarInequality (hw : ImmediateExtensions.IsTrivialOnBase k Ω w) (hA : LocalMonomialization.AbhyankarInequality k Ω w) (hH : ImmediateExtensions.HenselizationIsImmediateIdempotent k Ω w) :
     ExistsFinsetDeterminingRanks k Ω w := by
   classical

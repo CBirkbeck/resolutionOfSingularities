@@ -145,7 +145,7 @@ theorem transcendental_residue_pow_div (hρ : ∀ f : valuationSubalgebra hw, ρ
     rw [Finset.sum_eq_single N]
     · simp
     · intro b _ hb
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h; exact hb (Nat.eq_of_mul_eq_mul_left he h).symm
     · intro h; exact absurd (Finset.mem_range.2 (Nat.lt_succ_self N)) h
   have hgauss := hG.2 (P.map (algebraMap K Ω)) (fun i => by rw [coeff_map]; exact (P.coeff i).2) (e * N)

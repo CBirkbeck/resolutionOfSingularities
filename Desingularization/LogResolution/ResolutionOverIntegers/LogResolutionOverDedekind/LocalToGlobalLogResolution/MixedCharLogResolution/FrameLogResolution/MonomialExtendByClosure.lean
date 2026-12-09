@@ -12,6 +12,7 @@ universe u
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_extendByClosure_of_one_mem {R : Subalgebra k K} {V' : PointSpace k K} {J π : IdealSheaf k K} {m : ℕ} {D : Fin m → Set (Subalgebra k K)}
     (hπR : π R ⊆ R) (hJid : ∀ R' ∈ V', spanIn R' (J R') = J R') (h1 : (1 : K) ∈ extendByClosure V' J R) :
     IsMonomialIdealAt (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D) (extendByClosure V' J) R := by

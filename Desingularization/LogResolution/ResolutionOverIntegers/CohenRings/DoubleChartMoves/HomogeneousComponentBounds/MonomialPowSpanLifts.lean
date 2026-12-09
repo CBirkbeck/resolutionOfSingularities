@@ -78,7 +78,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     | mem x hx =>
       refine ⟨fun a => if a = x then 1 else 0, ?_⟩
       have e : (∑ a ∈ H, (if a = x then (1 : c.S) else 0) * lf a) = lf x := by
-        simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', if_pos (Finset.mem_coe.1 hx)]
+        simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', ite_eq_left (Finset.mem_coe.1 hx)]
       rw [e]; exact hlf x hx
     | zero => exact ⟨0, by simp⟩
     | add x y _ _ hx hy =>

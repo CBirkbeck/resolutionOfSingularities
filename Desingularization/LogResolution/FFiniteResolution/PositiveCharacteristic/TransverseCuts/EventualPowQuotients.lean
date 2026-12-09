@@ -142,7 +142,7 @@ lemma exists_mul_pow_mem_integralClosureIdeal {A : Subalgebra k K} {S : Set K} {
           (z * a ^ d) ^ i = a ^ (d * n) * (algebraMap _ K (p.coeff i) * z ^ i) := by
       intro i hi
       rw [Finset.mem_range] at hi
-      rw [if_pos (by omega), show n - (n - i) = i by omega]
+      rw [ite_eq_left (by omega), show n - (n - i) = i by omega]
       rw [show d * n = d * (n - i) + d * i by rw [← mul_add]; congr 1; omega, pow_add, mul_pow, ← pow_mul]
       have hc : algebraMap _ K (p.coeff i) = (p.coeff i : K) := rfl
       rw [hc]; ring

@@ -83,7 +83,7 @@ theorem nonempty_polydiscData_of_mem_untiltTube {k : Type u} [CommRing k] [IsLoc
     (hB.spec_iff.1 hR₀A).2.1 (∏ i, c.xA i ^ c.C.α i : c.A).2
   have hpos := pos_of_boundaryIdeal_eq_span hI F₀ hw0 hR₀ hcw hmR (c.pi R₀ hR₀A)
   have hmeq : (((∏ i, c.xA i ^ c.C.α i : c.A) : c.A) : K) = ∏ i, ((c.xA i : c.A) : K) ^ c.C.α i := by
-    simp [map_prod, map_pow]
+    simp
   have hxw : ∀ i, ((c.xA i : c.A) : K) ∈ w.R := fun i => hwA (c.xA i).2
   have hprod := toFun_prod_of_mem w Finset.univ (fun i => ((c.xA i : c.A) : K) ^ c.C.α i)
     (fun i _ => pow_mem (hxw i) _)
@@ -154,7 +154,7 @@ theorem nonempty_polydiscData_of_mem_untiltTube {k : Type u} [CommRing k] [IsLoc
   have hr1 := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedMoveCenterChart.untiltIdealNorm_boundaryIdeal_pow_lt_one (N := N) (X' := X') hb.1 hP
   obtain ⟨j', τ', hlQ, -, hd⟩ :=
     hBR K K' p O V hac hCy F₀.π F₀.X F₀.var.2 _ c P Q j τ _ false hlP hr1.le (fun _ => hr1) hball
-  rw [if_neg Bool.false_ne_true] at hd
+  rw [ite_eq_right Bool.false_ne_true] at hd
   have hd1 : (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance V c.C j j' : ℝ) < 1 := by exact_mod_cast hd.trans_lt hr1
   obtain ⟨wQ, hwQ⟩ := hT K' p O V hCy Q
   have hxQv : ∀ i ∈ c.C.xs, wQ.v (algebraMap K K' ((c.xA i : c.A) : K)) =
@@ -170,7 +170,7 @@ theorem nonempty_polydiscData_of_mem_untiltTube {k : Type u} [CommRing k] [IsLoc
   have hvQv : ∀ i, wQ.v (X'.v i) = wP.v (X'.v i) := by
     intro i
     obtain ⟨vb, cc, htP, htQ, hcc⟩ := htilt i
-    rw [if_neg Bool.false_ne_true] at hcc
+    rw [ite_eq_right Bool.false_ne_true] at hcc
     rw [hwQ.2, hwP.2, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LogCoordinateSeminorm.seminorm_eq_v_of_isTiltAt hCy htP, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LogCoordinateSeminorm.seminorm_eq_v_of_isTiltAt hCy htQ, map_mul, hcc,
       mul_one]
   have hvQ : ∀ i, IsUnitIn wQ.R (X'.v i) := by

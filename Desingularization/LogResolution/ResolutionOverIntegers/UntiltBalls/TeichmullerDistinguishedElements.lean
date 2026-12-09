@@ -12,6 +12,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Pe
 theorem isDistinguished_natCast (V : PerfectCompleteValuation p O) : IsDistinguished V (p : WittVector p O) :=
   ⟨0, 1, by simp, isUnit_one, by rw [WittVector.teichmuller_zero, mul_one, zero_add]⟩
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_teichmuller (a : O) : WittVector.constantCoeff (WittVector.teichmuller p a) = a :=
   WittVector.teichmuller_coeff_zero p a
 
@@ -19,7 +20,7 @@ theorem sub_teichmuller_constantCoeff_mem_span_p (V : PerfectCompleteValuation p
     x - WittVector.teichmuller p (WittVector.constantCoeff x) ∈
       Ideal.span {(p : WittVector p O)} := by
   have hpp : untiltNorm V (p : WittVector p O) (p : WittVector p O) ≤ V.v 0 := by
-    rw [map_zero, le_zero_iff, ((hN _ (isDistinguished_natCast V)).2.2.2.2.1 _)]
+    rw [map_zero, nonpos_iff_eq_zero, ((hN _ (isDistinguished_natCast V)).2.2.2.2.1 _)]
     exact Ideal.mem_span_singleton_self _
   obtain ⟨e, he⟩ := quotSpanEquivUntiltQuot_of_untiltNormIsValuation V hN (p : WittVector p O) 0 (isDistinguished_natCast V) hpp
   have hI : Ideal.span ({WittVector.teichmuller p 0, (p : WittVector p O)} :
@@ -45,6 +46,7 @@ section
 
 variable {N : ℕ} {w : MvPolynomial (Fin N) ℤ → ℝ≥0}
 
+omit hp in
 theorem apply_eq_zero_of_forall_p_dvd_coeff (hw : IsMulUltrametricSeminorm w) (hwp : w (p : _) = 0) (h : MvPolynomial (Fin N) ℤ)
     (hd : ∀ m, (p : ℤ) ∣ h.coeff m) : w h = 0 := by
   rw [← mem_seminormKer hw, h.as_sum]
@@ -64,7 +66,7 @@ theorem apply_eq_of_map_zmod_eq (hw : IsMulUltrametricSeminorm w) (hwp : w (p : 
   have := congrArg (MvPolynomial.coeff m) h
   rw [MvPolynomial.coeff_map, MvPolynomial.coeff_map, eq_intCast, eq_intCast,
     ZMod.intCast_eq_intCast_iff_dvd_sub] at this
-  rw [MvPolynomial.coeff_sub, ← neg_sub, dvd_neg]
+  rw [AddMonoidAlgebra.coeff_sub_apply, ← neg_sub, dvd_neg]
   exact this
 
 end

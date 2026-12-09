@@ -9,8 +9,9 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X}
 
+omit [IsUltrametricDist Ω] in
 theorem nnnorm_eq_of_norm_eq {x y : Ω} (h : ‖x‖ = ‖y‖) : ‖x‖₊ = ‖y‖₊ := by
-  rw [← NNReal.coe_inj, coe_nnnorm, coe_nnnorm]
+  rw [← NNReal.coe_inj, coe_nnNorm, coe_nnNorm]
   exact h
 
 theorem hasBallLifting_of_jacobian_det [CompleteSpace Ω] (Z : LaterGaussExtension Y) (hB : BallLemmaAcrossValuationsAt p K a FF ℓA)
@@ -39,7 +40,7 @@ theorem hasBallLifting_of_jacobian_det [CompleteSpace Ω] (Z : LaterGaussExtensi
   have hPJ : ‖P J‖₊ = ‖Jv‖₊ := nnnorm_eq_of_norm_eq (norm_apply_eq_of_isMonomial le_rfl P hP J hJmono)
   have hPJle : ‖P J‖₊ ≤ 1 := by
     have := (hP.1 J).1
-    rw [← coe_nnnorm] at this
+    rw [← coe_nnNorm] at this
     exact_mod_cast this
   have hδ : X.θ < ‖P J‖₊ ^ 2 := by
     have hE1 : X.C₁.infLogJacobianValuation ≤ 1 := hE.trans (nnnorm_le_one_of_mem_localRing Z.R₁ hJmem)
@@ -78,9 +79,9 @@ theorem hasBallLifting_of_jacobian_det [CompleteSpace Ω] (Z : LaterGaussExtensi
     have hmem : (Fin.cons Y.u Z.b : Fin (Z.m + 1) → Ω) j ∈ Z.R₁.R := hG ▸ G.2
     have e : ζ j = P G := by
       show (if h : (Fin.cons Y.u Z.b : Fin (Z.m + 1) → Ω) j ∈ Z.R₁.R then P ⟨_, h⟩ else 0) = P G
-      rw [dif_pos hmem]
+      rw [dite_eq_left hmem]
       exact congrArg P (Subtype.ext hG.symm)
-    rw [e, sub_self, nnnorm_zero]
+    rw [e, sub_self, nnNorm_zero]
     exact zero_le
   obtain ⟨P', hP'1, hP'2, hP'3, hP'4⟩ := hB X (toBaseData Y) Z.m Z.b Z.Qb Z.R₁ hR e d τ ν hdual hτ hν hτν hmonoC
     Z.mono.1 Z.mono.2 J rfl P hP πC ζ X.θ hnear ht hζ hδ
@@ -95,7 +96,7 @@ theorem hasBallLifting_of_jacobian_det [CompleteSpace Ω] (Z : LaterGaussExtensi
     have hPx : ‖P fR‖₊ = ‖Z.R₁.x i‖₊ := nnnorm_eq_of_norm_eq (hP.2 i fR rfl)
     have hx0 : 0 < ‖P fR‖₊ := by
       rw [hPx]
-      exact nnnorm_pos.2 (monomialCoordinates_ne_zero _ i)
+      exact nnNorm_pos.2 (monomialCoordinates_ne_zero _ i)
     have hθc : X.θ < ‖P J‖₊ := hδ.trans_le (pow_le_of_le_one zero_le hPJle (by norm_num))
     have h5 : ‖P' fR - P fR‖₊ * ‖P J‖₊ < ‖P fR‖₊ * ‖P J‖₊ :=
       h4.trans_lt (by rw [mul_comm (‖P fR‖₊)]; exact mul_lt_mul_of_pos_right hθc hx0)
@@ -125,7 +126,7 @@ theorem hasBallLifting_of_jacobian_det [CompleteSpace Ω] (Z : LaterGaussExtensi
     rw [hπ'R G, hP'2 j G hj]
     have hmem : (Fin.cons Y.u Z.b : Fin (Z.m + 1) → Ω) j ∈ Z.R₁.R := hj ▸ hfR
     show (if h : (Fin.cons Y.u Z.b : Fin (Z.m + 1) → Ω) j ∈ Z.R₁.R then P ⟨_, h⟩ else 0) = P G
-    rw [dif_pos hmem]
+    rw [dite_eq_left hmem]
     exact congrArg P (Subtype.ext hj.symm)
 
 end MonomialElements

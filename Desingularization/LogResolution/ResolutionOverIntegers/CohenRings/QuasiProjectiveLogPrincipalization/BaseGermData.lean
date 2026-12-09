@@ -57,50 +57,50 @@ def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
         C ⊆ @interior _ (NormSphere.topology F.toEquivariantBoundaryVariety) {w | w.1 ∈ F.tube B₀} ∧ C ⊆ Desingularization.Patching.UniformizationData.equivLocus (G := (germOfNormSphere F.toEquivariantBoundaryVariety h hP hM)) (i := 0) s' s₀
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ExistsBaseOnSncOpenOfModel : Prop := FrobeniusLiftBase Λ p κ red s t φ → ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
-    (F : InvertibleBoundaryVariety Λ K 0 p t) (h : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
+    (F : InvertibleBoundaryVariety Λ K 0 p t) (_ : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (_ : ValuativePointProperties Λ) (_ : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
     ∀ (I : IdealSheaf Λ K) (B₀ : PointSpace Λ K), F.IsAdmissibleIdeal F.X I → IsNormalVariety B₀ → IsOpenSubspace B₀ (normalizedBlowup F.X I) →
       (∀ R ∈ B₀, IsStrictNormalCrossingsPrincipal (pullback F.X F.π) R) → ∀ N : ℕ, 1 ≤ N →
       ∃ B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase Λ K, B.F.X = B₀ ∧ B.N = N ∧ IsAdmissibleBase Λ p t B ∧ ∀ R ∈ B₀, B.F.π R = pullback F.X F.π R
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseSphereInclusionMemNormSphere : Prop := FrobeniusLiftBase Λ p κ red s t φ → ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
-    (F : InvertibleBoundaryVariety Λ K 0 p t) (h : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
+    (F : InvertibleBoundaryVariety Λ K 0 p t) (_ : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (_ : ValuativePointProperties Λ) (_ : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
     ∀ (b : BaseGermData Λ p κ t K) (I : IdealSheaf Λ K), IsBaseIn F.toEquivariantBoundaryVariety b I → ∀ u : CubeNormSphere b.T 0, baseSphereInclusion b u ∈ F.normSphere
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseSphereInclusionContinuous : Prop := FrobeniusLiftBase Λ p κ red s t φ → ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
-    (F : InvertibleBoundaryVariety Λ K 0 p t) (h : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
+    (F : InvertibleBoundaryVariety Λ K 0 p t) (_ : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (_ : ValuativePointProperties Λ) (_ : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
     ∀ (b : BaseGermData Λ p κ t K) (I : IdealSheaf Λ K), IsBaseIn F.toEquivariantBoundaryVariety b I →
       @Continuous (CubeNormSphere b.T 0) (LocalSeminorm Λ K) (CubeNormSphere.topology b.T 0) F.topology (baseSphereInclusion b)
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseSphereInclusionInjective : Prop := FrobeniusLiftBase Λ p κ red s t φ → ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
-    (F : InvertibleBoundaryVariety Λ K 0 p t) (h : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
+    (F : InvertibleBoundaryVariety Λ K 0 p t) (_ : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (_ : ValuativePointProperties Λ) (_ : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
     ∀ (b : BaseGermData Λ p κ t K), Function.Injective (baseSphereInclusion b)
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.TubeNormSphereSubsetRangeBaseInclusion : Prop := FrobeniusLiftBase Λ p κ red s t φ → ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
-    (F : InvertibleBoundaryVariety Λ K 0 p t) (h : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
+    (F : InvertibleBoundaryVariety Λ K 0 p t) (_ : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (_ : ValuativePointProperties Λ) (_ : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
     ∀ (b : BaseGermData Λ p κ t K) (I : IdealSheaf Λ K), IsBaseIn F.toEquivariantBoundaryVariety b I → ∀ w ∈ F.normSphere, w ∈ F.tube b.B.F.X → ∃ u : CubeNormSphere b.T 0, baseSphereInclusion b u = w
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.PullbackStableOnBaseOfContainsPow : Prop := FrobeniusLiftBase Λ p κ red s t φ → ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
-    (F : InvertibleBoundaryVariety Λ K 0 p t) (h : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
+    (F : InvertibleBoundaryVariety Λ K 0 p t) (_ : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (_ : ValuativePointProperties Λ) (_ : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
     ∀ (b : BaseGermData Λ p κ t K) (I : IdealSheaf Λ K), IsBaseIn F.toEquivariantBoundaryVariety b I → ∀ a : IdealSheaf Λ K, F.IsAdmissibleIdeal F.X a →
       (∀ R ∈ F.X, idealPow F.π (b.B.N - 1) R ⊆ a R) → IsStableOnCube b.V t b.B b.T 0 (pullToExtension (K' := b.T.Kf 0) F.X a)
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseIdealNormEqIdealNorm : Prop := FrobeniusLiftBase Λ p κ red s t φ → ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
-    (F : InvertibleBoundaryVariety Λ K 0 p t) (h : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
+    (F : InvertibleBoundaryVariety Λ K 0 p t) (_ : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (_ : ValuativePointProperties Λ) (_ : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
     ∀ (b : BaseGermData Λ p κ t K) (I : IdealSheaf Λ K), IsBaseIn F.toEquivariantBoundaryVariety b I → ∀ a : IdealSheaf Λ K, F.IsAdmissibleIdeal F.X a → ∀ u : CubeNormSphere b.T 0,
       idealNorm (b.T.X' 0).F.X (pullToExtension (K' := b.T.Kf 0) F.X a) u.1 = idealNorm F.X a (baseSphereInclusion b u)
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.UnitIdealSeenOnBase : Prop := FrobeniusLiftBase Λ p κ red s t φ → ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
-    (F : InvertibleBoundaryVariety Λ K 0 p t) (h : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
+    (F : InvertibleBoundaryVariety Λ K 0 p t) (_ : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (_ : ValuativePointProperties Λ) (_ : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
     ∀ (b : BaseGermData Λ p κ t K) (I : IdealSheaf Λ K), IsBaseIn F.toEquivariantBoundaryVariety b I → ∀ u : CubeNormSphere b.T 0, IsSeenMonomiallyAt (b.T.X' 0).F unitIdeal unitIdeal u.1
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.PrincipalOnBaseIsSeen : Prop := FrobeniusLiftBase Λ p κ red s t φ → ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
-    (F : InvertibleBoundaryVariety Λ K 0 p t) (h : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
+    (F : InvertibleBoundaryVariety Λ K 0 p t) (_ : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (_ : ValuativePointProperties Λ) (_ : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
     ∀ (b : BaseGermData Λ p κ t K) (I : IdealSheaf Λ K), IsBaseIn F.toEquivariantBoundaryVariety b I → ∀ (cB : IdealSheaf Λ (b.T.Kf 0)) (a : IdealSheaf Λ K) (u : CubeNormSphere b.T 0),
       F.IsAdmissibleIdeal F.X a → (∀ R ∈ b.B.F.X, IsPrincipalAt (pullback F.X a) R) → IsSeenMonomiallyAt (b.T.X' 0).F cB unitIdeal u.1 →
       IsSeenMonomiallyAt (b.T.X' 0).F cB (pullToExtension (K' := b.T.Kf 0) F.X a) u.1
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.NormalizedBlowupCenterAgreesWithBase : Prop := FrobeniusLiftBase Λ p κ red s t φ → ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
-    (F : InvertibleBoundaryVariety Λ K 0 p t) (h : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
+    (F : InvertibleBoundaryVariety Λ K 0 p t) (_ : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (_ : ValuativePointProperties Λ) (_ : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
     ∀ (b : BaseGermData Λ p κ t K) (I : IdealSheaf Λ K), IsBaseIn F.toEquivariantBoundaryVariety b I → ∀ u : CubeNormSphere b.T 0, HasCommonNormalizedBlowupCenter F.toEquivariantBoundaryVariety b I unitIdeal u
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ExistsModelAgreeingWithBaseBlowup : Prop := FrobeniusLiftBase Λ p κ red s t φ → ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
@@ -112,7 +112,7 @@ def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
         HasCommonNormalizedBlowupCenter F.toEquivariantBoundaryVariety b t''.1 (pullToExtension (K' := b.T.Kf 0) F.X t''.1) u
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.MonomialBoundednessLocalOverBase : Prop := FrobeniusLiftBase Λ p κ red s t φ → ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
-    (F : InvertibleBoundaryVariety Λ K 0 p t) (h : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
+    (F : InvertibleBoundaryVariety Λ K 0 p t) (_ : NormSphereGermAxioms F.toEquivariantBoundaryVariety) (_ : ValuativePointProperties Λ) (_ : ModelProperties Λ), IsQuasiProjectivePrincipalBoundary Λ p t F →
     ∀ (b : BaseGermData Λ p κ t K) (I : IdealSheaf Λ K), IsBaseIn F.toEquivariantBoundaryVariety b I → ∀ (c : StableModel F.toEquivariantBoundaryVariety) (cB : IdealSheaf Λ (b.T.Kf 0)) (a : IdealSheaf Λ K)
       (u : CubeNormSphere b.T 0) (w : NormSphere F.toEquivariantBoundaryVariety), F.IsAdmissibleIdeal F.X a → w.1 = baseSphereInclusion b u → HasCommonNormalizedBlowupCenter F.toEquivariantBoundaryVariety b c.1 cB u →
       (IsMonomiallyBoundedAt c a w ↔ IsSeenMonomiallyAt (b.T.X' 0).F cB (pullToExtension (K' := b.T.Kf 0) F.X a) u.1)

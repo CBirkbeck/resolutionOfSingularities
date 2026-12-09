@@ -14,6 +14,7 @@ namespace FormallyEtaleTargets
 
 variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem span_teichmuller_pair_pow_le (ξ : WittVector p O) (c : O) : ∀ m : ℕ,
     Ideal.span ({WittVector.teichmuller p c, ξ} : Set (WittVector p O)) ^ m ≤
       Ideal.span ({WittVector.teichmuller p (c ^ m), ξ} : Set (WittVector p O))
@@ -68,6 +69,7 @@ theorem formalEtaleTarget_wittVector (V : PerfectCompleteValuation p O) {ξ : Wi
   ⟨Submodule.fg_span (Set.toFinite _), FormallyEtaleAdicLift.isAdicComplete_span_p_teichmuller V (wittIsAdicComplete V) ϖ₀ h0 h1,
     ⟨1, by rw [pow_one]; exact Ideal.subset_span (by simp)⟩, hI, isAdicClosed_span_teichmuller_pair V hξ ϖ₀ d h1⟩
 
+omit [CharP O p] [PerfectRing O p] in
 theorem span_teichmuller_zero_pair_eq (ξ : WittVector p O) :
     Ideal.span ({WittVector.teichmuller p (0 : O), ξ} : Set (WittVector p O)) = Ideal.span {ξ} := by
   rw [WittVector.teichmuller_zero, Ideal.span_insert, Ideal.span_singleton_eq_bot.2 rfl, bot_sup_eq]
@@ -116,6 +118,7 @@ theorem exists_common_divisor_valuation_lt_one (V : PerfectCompleteValuation p O
     exact absurd hϖ₀.symm (ne_of_gt hhalf)
   · rw [hϖ₀]; exact max_lt ha (max_lt hb (by norm_num))
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mem_span_p_teichmuller_of_eq_add_mul {ξ : WittVector p O} {a : O} {w : WittVector p O}
     (hξ : ξ = WittVector.teichmuller p a + (p : WittVector p O) * w) {ϖ₀ : O} (h : ϖ₀ ∣ a) :
     ξ ∈ Ideal.span ({(p : WittVector p O), WittVector.teichmuller p ϖ₀} : Set (WittVector p O)) := by
@@ -124,6 +127,7 @@ theorem mem_span_p_teichmuller_of_eq_add_mul {ξ : WittVector p O} {a : O} {w : 
   exact Ideal.add_mem _ (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))
     (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))
 
+omit [CharP O p] [PerfectRing O p] in
 theorem teichmuller_mem_span_p_teichmuller_of_dvd (ϖ₀ b : O) (h : ϖ₀ ∣ b) :
     WittVector.teichmuller p b ∈
       Ideal.span ({(p : WittVector p O), WittVector.teichmuller p ϖ₀} : Set (WittVector p O)) := by

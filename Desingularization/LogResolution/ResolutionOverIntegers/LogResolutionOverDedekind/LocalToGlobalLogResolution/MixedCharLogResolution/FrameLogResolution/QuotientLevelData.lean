@@ -48,7 +48,7 @@ theorem existsQuotientLevelData (hV4 : NormalizedBlowupProperties.ExistsLogBlowu
     have hDfam : ∀ O, IsCoherentIdeal Wa (Dfam O) := by
       intro O
       by_cases hO : O ∈ c.D 0
-      · have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := if_pos hO
+      · have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := ite_eq_left hO
         rw [e]
         obtain ⟨hOX, hdvr, hO1⟩ := (c.dd.1 0).2 O hO
         have hOW : O ∈ Wa := (((hM.var hWam).2.2.2.2.2 O).2 ⟨hOX, hO1⟩).1
@@ -56,17 +56,17 @@ theorem existsQuotientLevelData (hV4 : NormalizedBlowupProperties.ExistsLogBlowu
           obtain ⟨x, hx⟩ := hdvr.2.2
           intro ht; exact hx (ht ▸ Algebra.mem_top)
         exact SeparatingIdeal.isCoherentIdeal_divisorIdeal_singleton hI hWav hOW hOt
-      · have e : Dfam O = unitIdeal := if_neg hO
+      · have e : Dfam O = unitIdeal := ite_eq_right hO
         rw [e]; exact hone
     have ha_D : ∀ R O, ¬ R ≤ O → Dfam O R = (R : Set c.K) := by
       intro R O hRO
       by_cases hO : O ∈ c.D 0
-      · have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := if_pos hO
+      · have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := ite_eq_left hO
         rw [e]; ext x
         refine ⟨fun hx => hx.1, fun hx => ⟨hx, fun O' hO' h => ?_⟩⟩
         obtain rfl := Set.mem_singleton_iff.1 hO'
         exact absurd h hRO
-      · have e : Dfam O = unitIdeal := if_neg hO
+      · have e : Dfam O = unitIdeal := ite_eq_right hO
         rw [e]; rfl
     have hsepL : ∀ R ∈ Wa, ∀ O ∈ L, ∀ O' ∈ L, O ≠ O' → ¬ (R ≤ O ∧ R ≤ O') :=
       fun R hR O hO O' hO' hne => hsep R hR O ((hL O).1 hO) O' ((hL O').1 hO') hne
@@ -79,12 +79,12 @@ theorem existsQuotientLevelData (hV4 : NormalizedBlowupProperties.ExistsLogBlowu
       · rintro ⟨hx, hall⟩
         refine ⟨hx, fun O hO hRO => ?_⟩
         have h1 := hall O ((hL O).2 hO)
-        have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := if_pos hO
+        have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := ite_eq_left hO
         rw [e] at h1
         exact h1.2 O rfl hRO
       · rintro ⟨hx, hall⟩
         refine ⟨hx, fun O hO => ?_⟩
-        have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := if_pos ((hL O).1 hO)
+        have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := ite_eq_left ((hL O).1 hO)
         rw [e]
         refine ⟨hx, fun O' hO' hRO' => ?_⟩
         obtain rfl := Set.mem_singleton_iff.1 hO'
@@ -213,7 +213,7 @@ theorem existsQuotientLevelData (hV4 : NormalizedBlowupProperties.ExistsLogBlowu
   have e0 : Real.exp (-(((0 : ℚ)) : ℝ)) = 1 := by norm_num
   refine ⟨a', b', W'', V'', 1, qa', qb', one_pos, ⟨hW''m, hV''W'', hsnc'', fun R hR => (hpr'' R hR).1, ?_⟩, ?_, hlog'', ?_, ?_⟩
   · obtain ⟨-, O₁, hO₁, hK3O₁, hO₁t⟩ := hNear3
-    letI := c.F.topology
+    let := c.F.topology
     have hcosπ : ∀ {J : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) c.K}, c.F.IsAdmissibleIdeal c.F.X J → IsCosupportedIn c.F.X J c.F.π := fun hJ R hR => by
       rw [← hI.pull_self hXv c.F.idl hR]; exact hJ.2.2 R hR
     have hcont : ∀ {J : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) c.K}, c.F.IsAdmissibleIdeal c.F.X J → Continuous (idealNorm c.F.X J) :=
@@ -291,7 +291,7 @@ theorem existsQuotientLevelData (hV4 : NormalizedBlowupProperties.ExistsLogBlowu
           ≤ (Real.exp (-((c.n' : ℝ) / c.r)) * idealNorm c.F.X c.b w) * Real.exp (-((c.n₃ : ℝ) / c.r)) :=
             mul_le_mul_of_nonneg_right hw hx₃.le
         _ = _ := by ring
-    · rw [← Real.exp_sub, ← Real.exp_nat_mul, Real.exp_le_exp]
+    · rw [← Real.exp_sub, ← Real.exp_natCast_mul, Real.exp_le_exp]
       have hr : (c.r : ℝ) ≠ 0 := by have := c.hr; positivity
       have hn : (c.n₃ : ℝ) + 1 ≤ c.n' := by exact_mod_cast c.hn.2.2.2
       have e : (c.r : ℝ) * (-((c.n' : ℝ) / c.r) - -((c.n₃ : ℝ) / c.r)) = (c.n₃ : ℝ) - c.n' := by
@@ -305,7 +305,7 @@ theorem existsQuotientLevelData (hV4 : NormalizedBlowupProperties.ExistsLogBlowu
       rw [hcIn w hwL, idealNorm_divisorIdeal_eq_zero Wa hO hwR]; exact max_eq_right (by positivity)
     refine min_pow_mul_le_exp_neg_one_mul (u := Real.exp (-1)) c.r (div_nonneg (hnn _ _ _) (mul_pos hx₃ (hbpos w hwL)).le)
       (div_nonneg (hnn _ _ _) (Real.exp_pos _).le) (Or.inr ?_) ?_ _ hb'pos.le
-    · rw [hcw, div_le_iff₀ (Real.exp_pos _), ← Real.exp_nat_mul, ← Real.exp_add]
+    · rw [hcw, div_le_iff₀ (Real.exp_pos _), ← Real.exp_natCast_mul, ← Real.exp_add]
       apply le_of_eq; congr 1; push_cast; ring
     · exact pow_le_of_le_one (Real.exp_pos _).le (Real.exp_le_one_iff.2 (by norm_num))
         (Nat.pos_iff_ne_zero.1 c.hr)

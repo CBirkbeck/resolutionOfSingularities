@@ -13,6 +13,7 @@ namespace IsOrthonormalBasis
 variable (hB : IsOrthonormalBasis w d bas)
 include hB
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma dimension_pos : 0 < d := by
   rcases Nat.eq_zero_or_pos d with h | h
   · subst h
@@ -20,12 +21,15 @@ lemma dimension_pos : 0 < d := by
     simp at this
   · exact h
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma one_eq_sum_basisCoeffs : (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = ∑ i, subst w (basisCoeffs hB 1 i) * bas i := hB.eq_sum_subst_basisCoeffs_mul Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_one
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma supNorm_basisCoeffs_one_le (i : Fin d) : Desingularization.NonarchimedeanAnalysis.supNorm (basisCoeffs hB 1 i) ≤ 1 := by
   have := hB.orth _ (hB.hasBoundedCoeffs_basisCoeffs 1) i
   rwa [← hB.one_eq_sum_basisCoeffs, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_one] at this
 
+omit [CompleteSpace P] in
 lemma exists_basisCoeffs_one_hasConstantNorm : ∃ l, Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (basisCoeffs hB 1 l) ∧ ‖constantCoeff (basisCoeffs hB 1 l)‖ = 1 := by
   have hne : (Finset.univ : Finset (Fin d)).Nonempty := ⟨⟨0, hB.dimension_pos⟩, Finset.mem_univ _⟩
   have h1 := congrArg constantCoeff hB.one_eq_sum_basisCoeffs

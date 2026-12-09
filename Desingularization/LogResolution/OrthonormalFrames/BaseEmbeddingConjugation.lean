@@ -17,18 +17,20 @@ lemma norm_det_le_one {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι �
   rw [norm_mul]
   have hs : ‖((Equiv.Perm.sign σ : ℤ) : Q)‖ ≤ 1 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h1 | h1 <;> simp [h1]
-  refine mul_le_one₀ hs (norm_nonneg _) ?_
+  refine (mul_le_of_le_one_left (norm_nonneg _) hs).trans ?_
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => h _ _
 
 variable {n j : ℕ}
 
+omit [IsUltrametricDist Q] in
 lemma coeff_single_castLE_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (b : Fin j) :
     coeff (Finsupp.single (Fin.castLE hj b) 1) (DeckTransformations.baseToAll hj f) = coeff (Finsupp.single b 1) f := by
   have := coeff_embDomain_rename (R := Q) (baseEmbedding hj) f (Finsupp.single b 1)
   rw [Finsupp.embDomain_single] at this
   rw [baseToAll_eq_rename]; exact this
 
+omit [IsUltrametricDist Q] in
 lemma coeff_single_vertical_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (b : Fin n) (hb : j ≤ (b : ℕ)) :
     coeff (Finsupp.single b 1) (DeckTransformations.baseToAll hj f) = 0 := by
   rw [baseToAll_eq_rename, coeff_rename_eq_zero]
@@ -72,9 +74,11 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {n j : ℕ}
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) : constantCoeff (DeckTransformations.baseToAll hj f) = constantCoeff f := by
   rw [baseToAll_eq_rename, constantCoeff_rename]
 
+omit [IsUltrametricDist Q] in
 lemma subst_baseToAll (hj : j ≤ n) (A : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) (hA : ∀ m, constantCoeff (A m) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) :
     subst A (DeckTransformations.baseToAll hj f) = subst (fun m => A (Fin.castLE hj m)) f := by
   unfold DeckTransformations.baseToAll
@@ -83,6 +87,7 @@ lemma subst_baseToAll (hj : j ≤ n) (A : Fin n → Desingularization.Nonarchime
   congr 1; funext m
   rw [subst_X (hasSubst_of_constantCoeff_zero hA)]
 
+omit [IsUltrametricDist Q] in
 lemma baseToAll_subst (hj : j ≤ n) (σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (hσ : ∀ m, constantCoeff (σ m) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) :
     DeckTransformations.baseToAll hj (subst σ f) = subst (fun m => DeckTransformations.baseToAll hj (σ m)) f := by
   unfold DeckTransformations.baseToAll

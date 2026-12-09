@@ -64,7 +64,7 @@ theorem irreducibleComponentOpen_subset : (X.irreducibleComponentOpen Z : Set X)
 theorem irreducibleComponentOpen_nonempty : (X.irreducibleComponentOpen Z : Set X).Nonempty := by
   have h := closure_sUnion_irreducibleComponents_sdiff_singleton
     TopologicalSpace.NoetherianSpace.finite_irreducibleComponents Z hZ
-  rw [Set.nonempty_iff_ne_empty]
+  rw [← Set.ne_empty_iff_nonempty]
   intro he
   have h2 : closure ((X.irreducibleComponentOpen Z : Set X)) = Z := h
   rw [he, closure_empty] at h2

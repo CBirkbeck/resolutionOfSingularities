@@ -4,22 +4,27 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) :=
   ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact mul_mem ha.2.2 hb.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_pow {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) (n : ℕ) : IsUnitIn R (a ^ n) :=
   ⟨pow_mem ha.1 n, pow_ne_zero _ ha.2.1, by rw [← inv_pow]; exact pow_mem ha.2.2 n⟩
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := by
   obtain ⟨p, -, rfl⟩ := h
   exact le_localizationAt A p
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_le_away_of_fg {A B R : Subalgebra k K} (hR : R ∈ spec A) (hB : B.FG) (hBR : B ≤ R) :
     ∃ f ∈ A, IsUnitIn R f ∧ B ≤ away A f := by
   obtain ⟨t, rfl⟩ := hB
   obtain ⟨f, hf, hu, ht⟩ := exists_isUnitIn_subset_away hR t.finite_toSet (fun x hx => hBR (Algebra.subset_adjoin hx))
   exact ⟨f, hf, hu, Algebra.adjoin_le ht⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_away_eq_away_of_mem_spec {A B R : Subalgebra k K} (hA : IsNormalAffineChart A) (hB : IsNormalAffineChart B) (hRA : R ∈ spec A)
     (hRB : R ∈ spec B) : ∃ f ∈ A, ∃ g ∈ B, IsUnitIn R f ∧ IsUnitIn R g ∧ away A f = away B g := by
   obtain ⟨f1, hf1, hu1, hB1⟩ := exists_isUnitIn_le_away_of_fg hRA hB.1 (le_of_mem_spec hRB)
@@ -54,6 +59,7 @@ theorem exists_away_eq_away_of_mem_spec {A B R : Subalgebra k K} (hA : IsNormalA
     have : g⁻¹ = f1 ^ (n + 1) * f⁻¹ := by rw [hfd]; field_simp; ring
     rw [this]; exact mul_mem (le_away A f (pow_mem hf1 _)) (inv_mem_away A f)
 
+omit [FaithfulSMul k K] in
 theorem exists_finite_subcover_isUnitIn [IsNoetherianRing k] {A : Subalgebra k K} {T : Set K} (hA : IsNormalAffineChart A) (hT : T ⊆ A) :
     ∃ T' ⊆ T, T'.Finite ∧ ∀ R ∈ spec A, (∃ f ∈ T, IsUnitIn R f) → ∃ f ∈ T', IsUnitIn R f := by
   have hN : IsNoetherianRing A := isNoetherianRing_of_fg hA.1

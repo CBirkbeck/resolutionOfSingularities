@@ -35,7 +35,7 @@ theorem exists_additiveSystemEval_eq_of_leading_one [IsAlgClosed F] (p D : ℕ) 
     intro x l
     unfold additiveSystemEval
     simp only [Finset.sum_range_succ, Finset.sum_add_distrib, hlead, ite_mul, one_mul, zero_mul,
-      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     ring
   let g : Fin e → MvPolynomial (Fin e) F := fun l => ∑ j, ∑ i ∈ Finset.range D, C (A l j i) * X j ^ p ^ i
   rcases Nat.eq_zero_or_pos D with hD | hD
@@ -72,7 +72,7 @@ theorem additiveSystemsSolvable [IsAlgClosed F] (p : ℕ) (hp : 2 ≤ p) : Addit
     rw [Finset.sum_comm]
     have : ∀ k, ∑ l', L m l' * L⁻¹ l' k = (L * L⁻¹) m k := fun k => by rw [Matrix.mul_apply]
     simp only [← Finset.sum_mul, this, Matrix.mul_nonsing_inv _ hu, Matrix.one_apply, ite_mul, one_mul,
-      zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   rw [hA, additiveSystemEval_matrix_mul]
   simp only [hx]
   rw [show ∑ m, L l m * L⁻¹.mulVec y m = (L.mulVec (L⁻¹.mulVec y)) l from rfl, Matrix.mulVec_mulVec,

@@ -7,12 +7,15 @@ namespace Desingularization.LogResolution.FiberSystems.QuotientPolydiscHomogenei
 section
 variable {j : ℕ} {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q]
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma constantCoeff_eq_zero_of_isAdmissibleSubst_zero {V : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 V) (m : Fin j) : constantCoeff (V m) = 0 :=
   norm_le_zero_iff.1 (h m).2
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma isAdmissibleSubst_of_isAdmissibleSubst_zero {ρ : ℝ} (hρ0 : 0 ≤ ρ) {V : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 V) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ V :=
   fun m => ⟨(h m).1, (h m).2.trans hρ0⟩
 
+omit [CompleteSpace Q] [IsUltrametricDist Q] in
 lemma comp_eq_subst_of_isAdmissibleSubst_zero {V : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 V) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp V f = subst V f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (constantCoeff_eq_zero_of_isAdmissibleSubst_zero h) f
 
@@ -22,6 +25,7 @@ lemma constantCoeff_comp_of_isAdmissibleSubst_zero {V : Fin j → Desingularizat
   have hz : (fun m => constantCoeff (V m)) = fun _ => (0 : Q) := funext (constantCoeff_eq_zero_of_isAdmissibleSubst_zero h)
   rw [hz, evalTsum_zero]
 
+omit [CompleteSpace Q] in
 lemma eq_of_subst_eq_of_supNorm_subst_eq {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hW : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 W)
     (hsup : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.supNorm (subst W g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) = Desingularization.NonarchimedeanAnalysis.supNorm g) {x y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hx : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs x)
     (hy : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs y) (h : (subst W x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) = subst W y) : x = y := by

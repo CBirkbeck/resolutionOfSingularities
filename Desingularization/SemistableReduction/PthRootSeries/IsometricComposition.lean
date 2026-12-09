@@ -10,20 +10,24 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isIsometric_symm {g : P ≃+* P} (hg : IsIsometric g) : IsIsometric g.symm := fun x => by
   have := hg (g.symm x)
   rw [RingEquiv.apply_symm_apply] at this
   exact this.symm
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_symm_map (g : P ≃+* P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : map (g.symm : P →+* P) (map (g : P →+* P) f) = f := by
   ext I
   simp
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_mem_openUnitDisc_of_isIsometric {g : P ≃+* P} (hg : IsIsometric g) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun l => g (a l) :=
   fun l => by
     rw [hg]
     exact ha l
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_lt_one_admissible_bound {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ ∧ ∀ m, ‖a m‖ ≤ ρ := by
   obtain ⟨ρ₁, h01, h11, a₁⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hτ
@@ -39,7 +43,7 @@ lemma evalAt_comp {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polyd
 theorem evalAt_comp_point_of_comp_eq_subst_map {g : P ≃+* P} (hg : IsIsometric g) {τ τ' w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) (hτ' : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ')
     (hw : ∀ m, CoeffsNormLeOne (w m) ∧ constantCoeff (w m) = 0)
     (h : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (w m) = subst (fun l => map (g : P →+* P) (w l)) (τ' m))
-    {a₀ a : Fin j → P} (ha₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a)
+    {a₀ a : Fin j → P} (ha₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) (_ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a)
     (hτa : ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => g (a₀ l)) (τ m) = a m) :
     ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => g (Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (w l))) (τ' m) = Desingularization.NonarchimedeanAnalysis.evalTsum a (w m) := by
   intro m

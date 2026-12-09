@@ -5,7 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 
 theorem sharpToricDuality_of_toricFaceDuality (h : LaurentLocalization.ToricFaceDuality) : SharpToricDuality := by
   intro r Q hQt hQs x hx
-  obtain ⟨b, hb, f, hf, e⟩ := h Q {0} hQt (by simpa using Q.zero_mem) rfl (fun a ha b hb => by
+  obtain ⟨b, hb, f, hf, e⟩ := h Q {0} hQt (by simp) rfl (fun a ha b hb => by
     simp only [Set.mem_singleton_iff]
     constructor
     · intro hab

@@ -84,7 +84,7 @@ lemma restrictTaylor_frameVectorAmbient (a : Fin M) : T.restrictTaylor (frameVec
     apply Subtype.ext; simp [frameVectorAmbient, frameVector]
   rw [this, map_sum, SettingWithHull.hullRestriction]
   refine Finset.sum_congr rfl fun l _ => ?_
-  rw [map_mul, restrictTaylorHom_apply hR, restrictTaylorHom_apply hR, hR.cst _ (hOrthonormalFlag.mem a l), restrictTaylor_apply_eq_expansion hR, smul_eq_C_mul]
+  rw [map_mul, restrictTaylorHom_apply hR, restrictTaylorHom_apply hR, hR.cst _ (hOrthonormalFlag.mem a l), restrictTaylor_apply_eq_expansion, smul_eq_C_mul]
 
 noncomputable def frameVectorReduction (a : Fin M) : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P) :=
   Classical.choose (exists_mvPolynomial_eq_reduction_restrictTaylor hR (frameVector_mem_adjoinRangeClosure hOrthonormalFlag a) (norm_frameVector_le_one hOrthonormalFlag a) (x := frameVectorAmbient hOrthonormalFlag a))

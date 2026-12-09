@@ -17,6 +17,7 @@ def InSpan {t : ℕ} (b : Fin t → P) (z : P) : Prop :=
 
 variable {K'}
 
+omit [IsUltrametricDist P] in
 lemma InSpan.trans {t t' : ℕ} {b : Fin t → P} {b' : Fin t' → P} {z : P} (hz : InSpan K' b z)
     (hb : ∀ l, InSpan K' b' (b l)) : InSpan K' b' z := by
   choose a' ha' hb' using hb
@@ -27,15 +28,17 @@ lemma InSpan.trans {t t' : ℕ} {b : Fin t → P} {b' : Fin t' → P} {z : P} (h
   refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
   ring
 
+omit [IsUltrametricDist P] in
 lemma inSpan_self {t : ℕ} (b : Fin t → P) (l : Fin t) : InSpan K' b (b l) := by
   classical
   refine ⟨Pi.single l 1, fun m => ?_, ?_⟩
   · by_cases h : m = l
     · subst h; simp [K'.one_mem]
-    · simp [Pi.single_apply, h, K'.zero_mem]
-  · rw [Finset.sum_eq_single l (fun m _ hm => by simp [Pi.single_apply, hm]) (by simp)]
+    · simp [h, K'.zero_mem]
+  · rw [Finset.sum_eq_single l (fun m _ hm => by simp [hm]) (by simp)]
     simp
 
+omit [IsUltrametricDist P] in
 lemma norm_const_fin_one (z : P) : ‖(fun _ : Fin 1 => z)‖ = ‖z‖ := pi_norm_const z
 
 theorem exists_best_approximation (hK : Desingularization.AbsorbingWords.SphericallyComplete K') {t : ℕ} (b : Fin t → P) (y : P) :

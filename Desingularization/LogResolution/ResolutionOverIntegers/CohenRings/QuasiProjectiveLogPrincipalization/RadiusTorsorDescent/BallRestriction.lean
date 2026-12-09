@@ -62,7 +62,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.InBall (p := p) (π := π) (U := U) (AlgHom.id k K) P Q r' true := by
   obtain ⟨c, j, j', τ, τ', h1, h2, h3, h4⟩ := h
   refine ⟨c, j, j', τ, τ', h1, h2, h3, ?_⟩
-  rw [if_pos rfl] at h4 ⊢
+  rw [ite_eq_left rfl] at h4 ⊢
   exact lt_of_lt_of_le h4 hr
 
 end
@@ -84,6 +84,7 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable {V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O} {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F)
 variable [Fact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters B.F tt)]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.BallRestrictionToBase.restrictToBase_mem_of_mem (hAx : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms V tt B T) : ∀ (n : ℕ) (u : LocalSeminorm k (T.Kf n)), u ∈ (T.X' n).F.normSphere →
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.restrictToBase T n u ∈ (T.X' 0).F.normSphere
   | 0, _, hu => hu

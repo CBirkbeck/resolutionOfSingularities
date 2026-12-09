@@ -40,16 +40,19 @@ def exponentComponent (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) {ι : Typ
     Desingularization.LogRegularModels.IdealSheaf k A.K :=
   fun R => {g | g ∈ R ∧ ∀ R'' ∈ B.space, R.map i ≤ R'' → i g * ∏ t, v t ^ d t ∈ Φ R''}
 
+omit [Desingularization.PerfectBaseField k] [Fintype ι] in
 theorem map_le_cubeChartOfGenerator {chart : Subalgebra k A.K} {g : A.K} : chart.map i ≤ BallFamilies.cubeChartOfGenerator i chart g v N := by
   intro x hx
   apply le_normalization
   exact Algebra.subset_adjoin (Or.inl (Or.inl hx))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mul_mem_of_isCoherentIdeal (L : LocalAlgebraInputs k) {Φ : Desingularization.LogRegularModels.IdealSheaf k B.K} (hΦi : Desingularization.LogRegularModels.IsCoherentIdeal B.space Φ) {Q : Subalgebra k B.K} (hQ : Q ∈ B.space) {r x : B.K}
     (hr : r ∈ Q) (hx : x ∈ Φ Q) : r * x ∈ Φ Q := by
   have e := (L.idls.at_pt (isOpenSubspace_self L B.F.var) hΦi hQ).2.1
   rw [← e]; exact mul_mem_spanIn hr (by rw [e]; exact hx)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isGeneratedOn_exponentComponent_isHomogeneous (L : LocalAlgebraInputs k) (hCubeChartsOverPrincipal : BallFamilies.CubeChartsOverPrincipalChart k) (hc : IsCube A B i v N) {Φ : Desingularization.LogRegularModels.IdealSheaf k B.K} (hΦi : Desingularization.LogRegularModels.IsCoherentIdeal B.space Φ)
     (hΦv : B.F.G.IsInvariantIdeal B.space Φ) (d : ι → ℕ)
     (hcos : ∃ K : ℕ, ∀ R ∈ A.space, ∀ p ∈ A.F.π R, ∀ R'' ∈ B.space, R.map i ≤ R'' → i (p ^ K) * ∏ t, v t ^ d t ∈ Φ R'')
@@ -78,7 +81,7 @@ theorem exists_isGeneratedOn_exponentComponent_isHomogeneous (L : LocalAlgebraIn
         convert this using 2
         exact h.symm
       · exact zero_mem _
-    have hc'W : ∀ l, c' (W l) = i (c l) * vd := by intro l; simp only [c', hWi, if_true]
+    have hc'W : ∀ l, c' (W l) = i (c l) * vd := by intro l; simp only [c', hWi, ite_true]
     have hsum : ∑ w ∈ s.image W, c' w = i (∑ l ∈ s, c l) * vd := by
       rw [Finset.sum_image (fun x _ y _ hxy => by rw [← hWi x, ← hWi y, hxy])]
       simp only [hc'W, map_sum, Finset.sum_mul]

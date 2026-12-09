@@ -14,9 +14,11 @@ lemma constantCoeff_toDisc (T : TangentSetting p η n n' j) (i : Fin j) : consta
 lemma hasSubst_toDisc (T : TangentSetting p η n n' j) : HasSubst T.st :=
   hasSubst_of_constantCoeff_zero (constantCoeff_toDisc T)
 
+omit [IsUltrametricDist P] in
 lemma charP_subfield (S : Subfield P) [CharP P p] : CharP S p :=
   RingHom.charP S.subtype S.subtype_injective p
 
+omit [IsUltrametricDist P] in
 lemma charP_mvPowerSeries (σ : Type) [CharP P p] : CharP (MvPowerSeries σ P) p :=
   charP_of_injective_algebraMap (algebraMap P _).injective p
 

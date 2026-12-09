@@ -20,13 +20,13 @@ theorem not_algebraicIndependent_succ_of_existsReductionRelation [Fact p.Prime] 
   classical
   intro w' hind
   choose z hzS hz1 hzr using fun i => exists_lift_of_mem_reductionSubalgebra hR ((w' i : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P))) (w' i).2
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
-  haveI : CompleteSpace T.KK := by exact T.closed.completeSpace_coe
-  haveI : CharP T.KK p := (RingHom.charP_iff_charP T.KK.subtype p).2 inferInstance
-  haveI : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
+  have : CompleteSpace T.KK := by exact T.closed.completeSpace_coe
+  have : CharP T.KK p := (RingHom.charP_iff_charP T.KK.subtype p).2 inferInstance
+  have : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
   have hK'c : IsClosed ((T.K'.comap T.KK.subtype : Subfield T.KK) : Set T.KK) := by
-    haveI : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
-    exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtype_val
+    have : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
+    exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtypeVal
   obtain ⟨y, hy⟩ := T.ysep
   have hle : generatedSubring T.toUltrametricSetting ≤ (T.K' ⊔ η.fieldRange.toSubfield).toSubring := by
     rw [generatedSubring, Subring.closure_le]

@@ -12,6 +12,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q]
 
+omit [CompleteSpace Q] in
 lemma norm_evalAt_lt_one_of_norm_coeff_le_one {σ : Type} [Finite σ] {f : MvPowerSeries σ Q} (hf : ∀ I, ‖coeff I f‖ ≤ 1)
     (h0 : constantCoeff f = 0) {u : σ → Q} (hu : ∀ l, ‖u l‖ < 1) : ‖Desingularization.NonarchimedeanAnalysis.evalTsum u f‖ < 1 := by
   obtain ⟨ρ, hρ0, hρ1, hρ⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le hu

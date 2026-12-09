@@ -17,8 +17,8 @@ theorem PartialCohenSubring.exists_ge_residueMap_eq_of_isIntegral [Fact p.Prime]
     (hα : IsIntegral a.residueSubfield α) : ∃ b : PartialCohenSubring p Ω κ B, a ≤ b ∧ ∃ x ∈ b.S, b.ι x = α := by
   classical
   have hp0 : ((p : ℕ) : Ω) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-  letI : IsDiscreteValuationRing a.S := a.isDiscreteValuationRing_subring
-  letI : Algebra a.S κ := a.toRingHom.toAlgebra
+  let : IsDiscreteValuationRing a.S := a.isDiscreteValuationRing_subring
+  let : Algebra a.S κ := a.toRingHom.toAlgebra
   let ιk : a.S →+* a.residueSubfield := a.toRingHom.codRestrict a.residueSubfield (fun x => (a.mem_residueSubfield _).2 ⟨x, rfl⟩)
   have hιks : Function.Surjective ιk := by
     rintro ⟨z, hz⟩
@@ -99,7 +99,7 @@ theorem PartialCohenSubring.exists_ge_residueMap_eq_of_isIntegral [Fact p.Prime]
     simp only [coeff_map, coeff_zero] at this
     exact congrArg Subtype.val this
   let ι' : Ω → κ := fun x => if h : x ∈ A then ψ ⟨x, h⟩ else 0
-  have hι' : ∀ x (h : x ∈ A), ι' x = ψ ⟨x, h⟩ := fun x h => dif_pos h
+  have hι' : ∀ x (h : x ∈ A), ι' x = ψ ⟨x, h⟩ := fun x h => dite_eq_left h
   have hι'ev : ∀ g : a.S[X], ι' (aeval β g) = aeval α g := fun g => by rw [hι' _ (hmemA g), hψev]
   have haA : ∀ x ∈ a.S, x ∈ A := fun x hx => A.algebraMap_mem (⟨x, hx⟩ : a.S)
   have hι'a : ∀ x ∈ a.S, ι' x = a.ι x := by

@@ -14,7 +14,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {R : Type u} [CommRing R] [CharP R p]
 
 def monomial (t : ι → R) (n : ι → ℕ) : R := ∏ i, t i ^ n i
 
-omit [Fact p.Prime] [CharP R p] in
+omit [Fact p.Prime] [CharP R p] [DecidableEq ι] in
 lemma monomial_eq_mul_pow_of_eq_add_mul (n m q : ι → ℕ) (h : ∀ i, n i = m i + q i * p) : monomial t n = monomial t m * monomial t q ^ p := by
   unfold monomial
   rw [← Finset.prod_pow, ← Finset.prod_mul_distrib]
@@ -23,9 +23,11 @@ lemma monomial_eq_mul_pow_of_eq_add_mul (n m q : ι → ℕ) (h : ∀ i, n i = m
 
 noncomputable def components (hB : IsPBasis p t) (f : R) : (ι → Fin p) → R := (hB f).exists.choose
 
+omit [CharP R p] hp in
 lemma eq_sum_pMonomial_components (hB : IsPBasis p t) (f : R) : f = ∑ I, pMonomial p t I * components hB f I ^ p :=
   (hB f).exists.choose_spec
 
+omit [CharP R p] hp in
 lemma components_eq_of_eq_sum (hB : IsPBasis p t) {f : R} {a : (ι → Fin p) → R} (h : f = ∑ I, pMonomial p t I * a I ^ p) :
     components hB f = a :=
   (hB f).unique (eq_sum_pMonomial_components hB f) h
@@ -61,12 +63,12 @@ lemma dualDerivationFun_pow_mul_monomial (hB : IsPBasis p t) (j : ι) (c : R) (n
     apply components_eq_of_eq_sum hB
     rw [h0]
     simp only [ite_pow, zero_pow hp.out.ne_zero, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-      if_true]
+      ite_true]
     ring
   unfold dualDerivationFun
   rw [h2]
   simp only [ite_pow, zero_pow hp.out.ne_zero, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-    if_true]
+    ite_true]
   have hc : ((m j : ℕ) : R) = (n j : R) := (CharP.cast_eq_mod R p (n j)).symm
   rw [hc]
   by_cases hm : (m j : ℕ) = 0
@@ -79,12 +81,12 @@ lemma dualDerivationFun_pow_mul_monomial (hB : IsPBasis p t) (j : ι) (c : R) (n
       have h1 := hn i
       by_cases hji : j = i
       · subst hji
-        simp only [if_true]
+        simp only [ite_true]
         have : 1 ≤ (m j : ℕ) := Nat.one_le_iff_ne_zero.mpr hm
         generalize (m j : ℕ) = a at h1 this ⊢
         generalize q j * p = b at h1 ⊢
         omega
-      · simp only [hji, if_false, Nat.sub_zero]
+      · simp only [hji, ite_false, Nat.sub_zero]
         exact h1
     rw [hs]; ring
 
@@ -93,6 +95,7 @@ lemma natCast_pow_char (k : ℕ) : (k : R) ^ p = k := by
 
 noncomputable def frobeniusEvalHom (t : ι → R) : MvPolynomial ι R →+* R := MvPolynomial.eval₂Hom (frobenius R p) t
 
+omit [DecidableEq ι] in
 lemma frobeniusEvalHom_monomial (s : ι →₀ ℕ) (c : R) : frobeniusEvalHom (p := p) t (MvPolynomial.monomial s c) = c ^ p * monomial t s := by
   rw [frobeniusEvalHom, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_monomial, frobenius_def, Finsupp.prod_fintype]
   · rfl

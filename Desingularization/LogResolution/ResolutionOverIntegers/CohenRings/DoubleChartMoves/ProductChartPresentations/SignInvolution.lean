@@ -91,10 +91,10 @@ theorem signInvolutionExists (Vp : PerfectCompleteValuation p O) (Λ kb : Type u
       (KaehlerDifferential ℤ (productChart ib β L.doubleChart.D.Rb (L.evalAt ib β H₁))) := by
     obtain ⟨hm, hpb⟩ := (hSA red t FV TD ek F₀ N X' V L KY ib N1 β G H₁ hind htop hH₁ne hdet).2
     have hq : ringExpChar kb = p := by
-      haveI : ExpChar kb p := ExpChar.prime Fact.out
+      have : ExpChar kb p := ExpChar.prime Fact.out
       exact ringExpChar.eq kb p
     rw [hq] at hpb
-    haveI := charP_of_injective_algebraMap (algebraMap kb (productChart ib β L.doubleChart.D.Rb (L.evalAt ib β H₁))).injective p
+    have := charP_of_injective_algebraMap (algebraMap kb (productChart ib β L.doubleChart.D.Rb (L.evalAt ib β H₁))).injective p
     exact TiltFrameReduction.finite_kaehlerDifferential_of_isPBasisRing p _ hpb
   obtain ⟨f, hf0, hf1, hfunr⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.gradedFormallyUnramifiedAfterInverting kb KY FY.G
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.productChart ib β L.doubleChart.D.Rb (L.evalAt ib β H₁)) zB πA hinvA hz hπh hft unrQ

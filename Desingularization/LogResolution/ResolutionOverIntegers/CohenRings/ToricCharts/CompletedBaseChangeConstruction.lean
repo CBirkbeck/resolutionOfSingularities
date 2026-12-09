@@ -83,9 +83,11 @@ variable (Q') in
 noncomputable def toricPolynomialMapDomain (f : Q →+ Q') (N : ℕ) : ToricPolynomialRing (ZMod N) Q c →+* ToricPolynomialRing (ZMod N) Q' c :=
   MvPolynomial.map (AddMonoidAlgebra.mapDomainRingHom (ZMod N) f)
 
+omit [Algebra (AddMonoidAlgebra ULiftInt ↥Q) (AddMonoidAlgebra ULiftInt ↥Q')] in
 theorem toricPolynomialMapDomain_toricMonomial (f : Q →+ Q') (N : ℕ) (q : Q) : toricPolynomialMapDomain (c := c) Q' f N (toricMonomial (ZMod N) Q c q) = toricMonomial (ZMod N) Q' c (f q) := by
   simp [toricPolynomialMapDomain, toricMonomial, MvPolynomial.map_C, AddMonoidAlgebra.mapDomain_single]
 
+omit [Algebra (AddMonoidAlgebra ULiftInt ↥Q) (AddMonoidAlgebra ULiftInt ↥Q')] in
 theorem toricPolynomialMapDomain_X (f : Q →+ Q') (N : ℕ) (i : Fin c) : toricPolynomialMapDomain (c := c) Q' f N (MvPolynomial.X i) = MvPolynomial.X i := by
   simp [toricPolynomialMapDomain]
 

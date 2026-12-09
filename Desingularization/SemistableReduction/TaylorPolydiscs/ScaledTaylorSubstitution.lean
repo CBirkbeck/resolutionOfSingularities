@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.BoundedAtRadi
 section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] {j : ℕ}
 
+omit [IsUltrametricDist H] in
 lemma monomialSubst_C_mul (c : H) (Ξ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) (K : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => C c * Ξ m) K = C (c ^ K.degree) * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst Ξ K := by
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod, mul_pow, Finset.prod_mul_distrib, ← map_pow, ← map_prod,
@@ -17,17 +18,20 @@ lemma monomialSubst_C_mul (c : H) (Ξ : Fin j → Desingularization.Nonarchimede
 variable (H₀ : Subfield H) (T₀ : H₀ →+* MvPowerSeries (Fin j) H₀) (lam : H)
   (Ξ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H)
 
+omit [IsUltrametricDist H] in
 lemma hasSubst_C_inv_mul (hΞ : ∀ m, constantCoeff (Ξ m) = 0) : HasSubst (fun m => C lam⁻¹ * Ξ m) :=
   hasSubst_of_constantCoeff_zero fun m => by simp [hΞ m]
 
 noncomputable def substScaledTaylor (hΞ : ∀ m, constantCoeff (Ξ m) = 0) : H₀ →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H :=
   ((MvPowerSeries.substAlgHom (hasSubst_C_inv_mul lam Ξ hΞ)).toRingHom).comp ((MvPowerSeries.map H₀.subtype).comp T₀)
 
+omit [IsUltrametricDist H] in
 lemma substScaledTaylor_apply (hΞ : ∀ m, constantCoeff (Ξ m) = 0) (y : H₀) :
     substScaledTaylor H₀ T₀ lam Ξ hΞ y = subst (fun m => C lam⁻¹ * Ξ m) (MvPowerSeries.map H₀.subtype (T₀ y)) := by
   rw [substScaledTaylor, RingHom.comp_apply, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
     coe_substAlgHom]
 
+omit [IsUltrametricDist H] in
 lemma coeff_substScaledTaylor (hΞ : ∀ m, constantCoeff (Ξ m) = 0) (y : H₀) (J : Fin j →₀ ℕ) :
     coeff J (substScaledTaylor H₀ T₀ lam Ξ hΞ y) = ∑ K ∈ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) J.degree).toFinset,
       ((coeff K (T₀ y) : H₀) : H) * coeff J (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => C lam⁻¹ * Ξ m) K) := by
@@ -37,6 +41,7 @@ lemma coeff_substScaledTaylor (hΞ : ∀ m, constantCoeff (Ξ m) = 0) (y : H₀)
   rw [Set.Finite.mem_toFinset] at hK
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 K J (lt_of_not_ge hK), mul_zero]
 
+omit [IsUltrametricDist H] in
 lemma constantCoeff_substScaledTaylor (hΞ : ∀ m, constantCoeff (Ξ m) = 0) (y : H₀) : constantCoeff (substScaledTaylor H₀ T₀ lam Ξ hΞ y) = ((constantCoeff (T₀ y) : H₀) : H) := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_substScaledTaylor]
   rw [Finset.sum_eq_single 0]

@@ -9,41 +9,47 @@ variable {M : Type u} [NormedField M] [IsUltrametricDist M] {ι : Type u}
 
 noncomputable def supNorm (c : ι →₀ M) : NNReal := c.support.sup fun i => ‖c i‖₊
 
+omit [IsUltrametricDist M] in
 theorem nnnorm_le_supNorm (c : ι →₀ M) (i : ι) : ‖c i‖₊ ≤ supNorm c := by
   by_cases hi : i ∈ c.support
   · exact Finset.le_sup (f := fun i => ‖c i‖₊) hi
-  · rw [Finsupp.notMem_support_iff.mp hi, nnnorm_zero]; exact zero_le
+  · rw [Finsupp.notMem_support_iff.mp hi, nnNorm_zero]; exact zero_le
 
+omit [IsUltrametricDist M] in
 theorem supNorm_le {c : ι →₀ M} {r : NNReal} (h : ∀ i, ‖c i‖₊ ≤ r) : supNorm c ≤ r :=
   Finset.sup_le fun i _ => h i
 
+omit [IsUltrametricDist M] in
 theorem supNorm_zero : supNorm (0 : ι →₀ M) = 0 := by simp [supNorm]
 
 theorem supNorm_add_le_max (c d : ι →₀ M) : supNorm (c + d) ≤ max (supNorm c) (supNorm d) :=
   supNorm_le fun i => by
     rw [Finsupp.add_apply]
-    exact (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le_max (nnnorm_le_supNorm _ _) (nnnorm_le_supNorm _ _))
+    exact (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le_max (nnnorm_le_supNorm _ _) (nnnorm_le_supNorm _ _))
 
+omit [IsUltrametricDist M] in
 theorem exists_supNorm_eq_nnnorm (c : ι →₀ M) (hc : c ≠ 0) : ∃ i, supNorm c = ‖c i‖₊ := by
   obtain ⟨i, _, hi⟩ := Finset.exists_mem_eq_sup c.support (Finsupp.support_nonempty_iff.mpr hc)
     (fun i => ‖c i‖₊)
   exact ⟨i, hi⟩
 
+omit [IsUltrametricDist M] in
 theorem supNorm_smul (m : M) (c : ι →₀ M) : supNorm (m • c) = ‖m‖₊ * supNorm c := by
   refine le_antisymm (supNorm_le fun i => ?_) ?_
-  · rw [Finsupp.smul_apply, smul_eq_mul, nnnorm_mul]
+  · rw [Finsupp.smul_apply, smul_eq_mul, nnNorm_mul]
     exact mul_le_mul_of_nonneg_left (nnnorm_le_supNorm _ _) zero_le
   · by_cases hc : c = 0
     · simp [hc, supNorm_zero]
     obtain ⟨i, hi⟩ := exists_supNorm_eq_nnnorm c hc
-    rw [hi, ← nnnorm_mul, ← smul_eq_mul, ← Finsupp.smul_apply]
+    rw [hi, ← nnNorm_mul, ← smul_eq_mul, ← Finsupp.smul_apply]
     exact nnnorm_le_supNorm _ _
 
+omit [IsUltrametricDist M] in
 theorem supNorm_eq_zero {c : ι →₀ M} : supNorm c = 0 ↔ c = 0 := by
   refine ⟨fun h => ?_, fun h => h ▸ supNorm_zero⟩
   ext i
   have := nnnorm_le_supNorm c i
-  rw [h, nonpos_iff_eq_zero, nnnorm_eq_zero] at this
+  rw [h, nonpos_iff_eq_zero, nnNorm_eq_zero] at this
   simpa using this
 end
 
@@ -58,20 +64,25 @@ noncomputable def gaussNorm (z : M ⊗[κ] A) : NNReal := supNorm ((baseChangeBa
 theorem gaussNorm_add_le_max (x y : M ⊗[κ] A) : gaussNorm b (x + y) ≤ max (gaussNorm b x) (gaussNorm b y) := by
   unfold gaussNorm; rw [map_add]; exact supNorm_add_le_max _ _
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_smul (m : M) (x : M ⊗[κ] A) : gaussNorm b (m • x) = ‖m‖₊ * gaussNorm b x := by
   unfold gaussNorm; rw [map_smul]; exact supNorm_smul _ _
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_zero : gaussNorm b (0 : M ⊗[κ] A) = 0 := by unfold gaussNorm; rw [map_zero]; exact supNorm_zero
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_eq_zero {x : M ⊗[κ] A} : gaussNorm b x = 0 ↔ x = 0 := by
   unfold gaussNorm; rw [supNorm_eq_zero, LinearEquiv.map_eq_zero_iff]
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_neg (x : M ⊗[κ] A) : gaussNorm b (-x) = gaussNorm b x := by
-  rw [← neg_one_smul M x, gaussNorm_smul, nnnorm_neg, nnnorm_one, one_mul]
+  rw [← neg_one_smul M x, gaussNorm_smul, nnNorm_neg, nnNorm_one, one_mul]
 
 theorem gaussNorm_sub_le_max (x y : M ⊗[κ] A) : gaussNorm b (x - y) ≤ max (gaussNorm b x) (gaussNorm b y) := by
   rw [sub_eq_add_neg, ← gaussNorm_neg b y]; exact gaussNorm_add_le_max b _ _
 
+omit [IsUltrametricDist M] in
 theorem baseChangeBasis_repr_one_tmul (a : A) (i : ι) :
     (baseChangeBasis b).repr ((1 : M) ⊗ₜ[κ] a) i = algebraMap κ M (b.repr a i) := by
   simp [baseChangeBasis]
@@ -79,14 +90,17 @@ theorem baseChangeBasis_repr_one_tmul (a : A) (i : ι) :
 variable (htriv : ∀ c : κ, c ≠ 0 → ‖algebraMap κ M c‖₊ = 1)
 include htriv
 
+omit [IsUltrametricDist M] in
 theorem nnnorm_algebraMap_le (c : κ) : ‖algebraMap κ M c‖₊ ≤ 1 := by
   by_cases hc : c = 0
   · simp [hc]
   · rw [htriv c hc]
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_one_tmul_le (a : A) : gaussNorm b ((1 : M) ⊗ₜ[κ] a) ≤ 1 :=
   supNorm_le fun i => by rw [baseChangeBasis_repr_one_tmul]; exact nnnorm_algebraMap_le htriv _
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_one_tmul_of_ne_zero {a : A} (ha : a ≠ 0) : gaussNorm b ((1 : M) ⊗ₜ[κ] a) = 1 := by
   refine le_antisymm (gaussNorm_one_tmul_le b htriv a) ?_
   have : b.repr a ≠ 0 := by rwa [Ne, LinearEquiv.map_eq_zero_iff]
@@ -95,6 +109,7 @@ theorem gaussNorm_one_tmul_of_ne_zero {a : A} (ha : a ≠ 0) : gaussNorm b ((1 :
   rw [baseChangeBasis_repr_one_tmul, htriv _ hi] at h
   exact h
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_tmul_le (m : M) (a : A) : gaussNorm b (m ⊗ₜ[κ] a) ≤ ‖m‖₊ := by
   have : m ⊗ₜ[κ] a = m • ((1 : M) ⊗ₜ[κ] a) := by
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
@@ -138,7 +153,7 @@ theorem gaussNorm_mul_le (x y : M ⊗[κ] A) : gaussNorm b (x * y) ≤ gaussNorm
   rw [Finsupp.mul_sum]
   refine gaussNorm_sum_le b _ _ _ fun j _ => ?_
   dsimp only
-  rw [smul_mul_smul_comm, gaussNorm_smul, hb, nnnorm_mul]
+  rw [smul_mul_smul_comm, gaussNorm_smul, hb, nnNorm_mul]
   calc ‖(baseChangeBasis b).repr x i‖₊ * ‖(baseChangeBasis b).repr y j‖₊ * gaussNorm b ((1 : M) ⊗ₜ[κ] (b i * b j))
       ≤ ‖(baseChangeBasis b).repr x i‖₊ * ‖(baseChangeBasis b).repr y j‖₊ * 1 :=
         mul_le_mul_of_nonneg_left (gaussNorm_one_tmul_le b htriv _) zero_le

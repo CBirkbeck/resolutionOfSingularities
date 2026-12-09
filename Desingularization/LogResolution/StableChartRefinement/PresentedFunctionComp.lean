@@ -37,14 +37,14 @@ theorem comp_ringHom {B : Type u} [CommRing B] {g' : Subring B} {J : Ideal B} (�
   swap
   · exact of_isHenselianFunctionWithResidue (isHenselianFunctionWithResidue_comp_ringHom φ hφ ((iff_isHenselianFunctionWithResidue_of_not_isGround h).1 hf))
   obtain ⟨h', hr⟩ := hg h
-  letI : Field g := h.1.toField
-  letI : Field g' := h'.1.toField
+  let : Field g := h.1.toField
+  let : Field g' := h'.1.toField
   exact (iff_overGroundField_of_isGround h').2 (Desingularization.LogResolution.ThickLocalUniformization.henselValues.isPresentedFunctionWithResidue_comp (κ := g) (κ' := g') ((φ.comp g.subtype).codRestrict g' fun c => hr c c.2) φ
     (fun _ => rfl) hφ ((iff_overGroundField_of_isGround h).1 hf))
 
 theorem isFrobeniusFinite_of_isFFiniteField {R : Type u} [Field R] (h : IsFFiniteField R) :
     haveI : Fact (ringChar R).Prime := ⟨h.2.1⟩; Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsFrobeniusFinite (ringChar R) R := by
-  haveI : Fact (ringChar R).Prime := ⟨h.2.1⟩
+  have : Fact (ringChar R).Prime := ⟨h.2.1⟩
   obtain ⟨s, hs⟩ := h.2.2
   refine @Module.Finite.of_fg_top R R _ _ ((frobenius R (ringChar R)).toAlgebra).toModule ⟨s, eq_top_iff.2 fun c _ => ?_⟩
   obtain ⟨f, hf⟩ := hs c
@@ -55,7 +55,7 @@ theorem isFrobeniusFinite_of_isFFiniteField {R : Type u} [Field R] (h : IsFFinit
 
 theorem exists_taylorDatum_of_isFFiniteField {R : Type u} [Field R] (h : IsFFiniteField R) : ∃ e, Nonempty (TaylorDatum R (ringChar R) e) := by
   classical
-  haveI : Fact (ringChar R).Prime := ⟨h.2.1⟩
+  have : Fact (ringChar R).Prime := ⟨h.2.1⟩
   obtain ⟨e, s, hs⟩ := (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisProperties.hasUniquePDegreeOfFrobeniusFinite (ringChar R) R (isFrobeniusFinite_of_isFFiniteField h)).1
   obtain ⟨T, ⟨h1, h2⟩, -⟩ := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisProperties.existsUniqueTaylorMap (ringChar R) R s hs
   refine ⟨e, ⟨⟨s, fun c => (hs c).exists, T, fun c => h2 c, fun b n => ?_⟩⟩⟩
@@ -63,8 +63,8 @@ theorem exists_taylorDatum_of_isFFiniteField {R : Type u} [Field R] (h : IsFFini
   rw [h1, map_add, MvPowerSeries.coeff_X, MvPowerSeries.algebraMap_apply, MvPowerSeries.coeff_C]
   by_cases h0 : n = 0
   · subst h0
-    rw [if_pos rfl, if_pos rfl, if_neg (Finsupp.single_ne_zero.2 one_ne_zero).symm]; simp
-  · rw [if_neg h0, if_neg h0, zero_add]
+    rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero).symm]; simp
+  · rw [ite_eq_right h0, ite_eq_right h0, zero_add]
 
 variable [IsUltrametricDist F] [CompleteSpace F]
 
@@ -83,7 +83,7 @@ theorem overField_comp {κ : Type u} [Field κ] (hκ : IsFFiniteField κ) [Algeb
     (hl : ∀ π, Desingularization.HenselianFunctions.IsAdmissible I π → ∃ θ : ℝ, θ < 1 ∧ ∀ c : κ, ‖T π (algebraMap κ B c) - π (algebraMap κ A c)‖ ≤ θ)
     {f : (B →+* F) → F} {b : B} {a : A} (hf : HenselianFunctions.IsPresentedFunctionWithResidue κ J f b) (hab : Ideal.Quotient.mk I a = τ b) :
     HenselianFunctions.IsPresentedFunctionWithResidue κ I (fun π => f (T π)) a := by
-  haveI : Fact (ringChar κ).Prime := ⟨hκ.2.1⟩
+  have : Fact (ringChar κ).Prime := ⟨hκ.2.1⟩
   obtain ⟨e, ⟨t⟩⟩ := exists_taylorDatum_of_isFFiniteField hκ
   have hR := HenselianFunctions.RingOperations.closedUnderRingOperations_of_existsUniqueSolution (κ := κ) (I := I) (F := F) fun P π hπ => UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hπ
   refine (HenselianFunctions.PullbackClosure.henselPullbackClosed_of_existsUniqueSolution (κ := κ) (F := F) t (fun P π hπ => UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hπ) B J T τ hT hJ (fun i => ?_)
@@ -98,9 +98,9 @@ theorem presentedFunctionComp : PresentedFunctionComp A F g I := by
   refine ⟨hadm, fun f b a hf hab => ?_⟩
   by_cases h' : IsGround g'
   · obtain ⟨h, ι, hsur, hι, hl⟩ := hL h'
-    letI : Field g := h.1.toField
-    letI : Field g' := h'.1.toField
-    letI : Algebra g' A := (g.subtype.comp ι).toAlgebra
+    let : Field g := h.1.toField
+    let : Field g' := h'.1.toField
+    let : Algebra g' A := (g.subtype.comp ι).toAlgebra
     have hr : ∀ x ∈ g, ∃ c, algebraMap g' A c = x := fun x hx => by
       obtain ⟨c, hc⟩ := hsur ⟨x, hx⟩
       exact ⟨c, congrArg Subtype.val hc⟩
@@ -137,13 +137,13 @@ theorem presentedFunctionFiniteExt [IsAlgClosed F] (g : Subring A) (I : Ideal A)
   swap
   · obtain ⟨N, c, h1, h2⟩ := Desingularization.HenselianFunctions.IsHenselianFunction.henselianFunctionFiniteFree (F := F) I E f ⟨a, (iff_isHenselianFunctionWithResidue_of_not_isGround h').1 hf⟩
     exact ⟨N, c, fun i => (h1 i).imp fun _ hc => of_isHenselianFunctionWithResidue hc, h2⟩
-  haveI : Nontrivial E := by
-    haveI := h'.1.nontrivial
+  have : Nontrivial E := by
+    have := h'.1.nontrivial
     exact (g.map (algebraMap A E)).subtype_injective.nontrivial
   have h : IsGround g := (isGround_map_iff _ (FaithfulSMul.algebraMap_injective A E)).1 h'
-  letI : Field g := h.1.toField
-  letI : Algebra g E := ((algebraMap A E).comp g.subtype).toAlgebra
-  haveI : IsScalarTower g A E := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let : Field g := h.1.toField
+  let : Algebra g E := ((algebraMap A E).comp g.subtype).toAlgebra
+  have : IsScalarTower g A E := IsScalarTower.of_algebraMap_eq fun _ => rfl
   obtain ⟨N, c, h1, h2⟩ := Desingularization.LogResolution.ThickLocalUniformization.forallCompleteAlgClosed_hasMonicEquationOverFiniteFree g A F I E f ⟨a, overField_of_ground_le_range g (by
     rintro _ ⟨x, hx, rfl⟩; exact ⟨⟨x, hx⟩, rfl⟩) hf⟩
   exact ⟨N, c, fun i => (h1 i).imp fun _ hc => (iff_overGroundField_of_isGround h).2 hc, h2⟩

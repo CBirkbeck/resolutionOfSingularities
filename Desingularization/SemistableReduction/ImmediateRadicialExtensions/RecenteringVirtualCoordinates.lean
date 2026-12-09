@@ -7,7 +7,7 @@ open MvPowerSeries Desingularization.NonarchimedeanAnalysis.PolydiscSeriesCompos
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] [CompleteSpace P] {n : ℕ}
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [Field K] in
 lemma norm_apply_eq_of_near {η Q : K → P} {d : ℝ} (hd : d < 1) (h : Desingularization.NonarchimedeanAnalysis.DistLE η Q d) (x : K) :
     ‖Q x‖ = ‖η x‖ := by
   refine le_antisymm (norm_apply_le_of_dLe hd h x) ?_
@@ -65,7 +65,7 @@ theorem isVC_recentre {p : ℕ} [hp : Fact p.Prime] (v : Valuation K ℝ≥0) (�
       intro i
       rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hτ h0 h1 (hsumB i) (by simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul (-1 : P) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X (σ := Fin n) i)),
         Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, comp_sum_smul hτ h0 h1 _ _ (fun s => hb _)]
-      simp only [Y, Φ', recentre_apply, map_one, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_one, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
+      simp only [Y, Φ', recentre_apply, map_one, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
       rw [smul_eq_C_mul, mul_one, map_neg, map_neg, map_one]
       ring
     have hR : ∀ i, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ c₁ (p ^ N') ((∑ s, as i s • Φ (hs i s)) + C (-1) * X i) := by

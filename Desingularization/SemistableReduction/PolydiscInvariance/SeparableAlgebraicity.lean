@@ -23,6 +23,7 @@ theorem isSeparable_of_simple_root_over_intermediateField {F L : Type*} [Field F
 section
 variable {k A : Type u} [Field k] [CommRing A] [IsDomain A] [Algebra k A] (B : Subalgebra k A)
 
+omit [IsDomain A] in
 theorem algebraMap_fractionRing_injective : Function.Injective (algebraMap B (FractionRing A)) := by
   have : (algebraMap B (FractionRing A)) = (algebraMap A (FractionRing A)).comp (algebraMap B A) := by
     ext b; exact IsScalarTower.algebraMap_apply B A (FractionRing A) b
@@ -33,6 +34,7 @@ instance instFaithfulSMulFractionRing : FaithfulSMul B (FractionRing A) :=
 
 attribute [local instance] FractionRing.liftAlgebra
 
+omit [IsDomain A] in
 theorem exists_map_eq_of_coeff_mem (G : A[X]) (hG : ∀ i, G.coeff i ∈ B) : ∃ Gb : B[X], Gb.map (algebraMap B A) = G := by
   have : G ∈ lifts (algebraMap B A) := (lifts_iff_coeff_lifts G).2 (fun n => ⟨⟨_, hG n⟩, rfl⟩)
   exact (mem_lifts G).1 this

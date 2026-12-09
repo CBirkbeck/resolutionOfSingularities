@@ -11,6 +11,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [Fact p.Prime]
   [CharP P p]
 
+omit [CharP P p] in
 lemma monomialSum_zero : Desingularization.NonarchimedeanAnalysis.BoundedSeriesField.completionPBasisSum p (0 : (Fin j → Fin p) → Desingularization.NonarchimedeanAnalysis.BoundedSeriesField.CompletedBoundedSeriesField j P) = 0 := by
   simp [Desingularization.NonarchimedeanAnalysis.BoundedSeriesField.completionPBasisSum, zero_pow (Fact.out : p.Prime).ne_zero]
 

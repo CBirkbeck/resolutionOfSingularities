@@ -50,6 +50,7 @@ noncomputable def frameMatrix : Matrix (Fin S.F.m) (Fin S.F.m) Kb := S.F.M.map S
 
 noncomputable def entryBound : ℝ := entryNormBound S.frameMatrix * entryNormBound S.frameMatrix⁻¹
 
+omit hp in
 theorem one_le_entryBound : 1 ≤ S.entryBound := one_le_mul_of_one_le_of_one_le (one_le_entryNormBound _) (one_le_entryNormBound _)
 
 noncomputable def scaledWindowConst : ℝ := S.C₀ * n * p
@@ -59,8 +60,8 @@ theorem tensorEntryCoeff_le_one_of_weightedTensorCoeffBounded (hOm : ExistsGauss
     (hqB : (1 - q) * Real.log S.entryBound ≤ S.t₀ / 2) (hg : WeightedTensorCoeffBounded Kc S.taylor S.frameMatrix x μ₁ (Real.exp S.t₀)) :
     ∀ a l I, x (tensorEntryCoeff Kc S.taylor S.frameMatrix a l I) ≤ 1 ∧ x (tensorEntryCoeffSwap Kc S.taylor S.frameMatrix a l I) ≤ 1 := by
   obtain ⟨Ω, iΩ, iU, iC, iA, ι₁, ι₂, h₁, h₂, h, hxt⟩ := exists_isometric_embeddings_of_mem_tensorSpectrum Kc hAmb x hx
-  haveI : CharP Kb p := charP_of_injective_ringHom S.T.injective p
-  haveI : CharP Ω p := charP_of_injective_ringHom ι₁.injective p
+  have : CharP Kb p := charP_of_injective_ringHom S.T.injective p
+  have : CharP Ω p := charP_of_injective_ringHom ι₁.injective p
   have st : ∀ μ, 0 ≤ μ → WeightedTensorCoeffBounded Kc S.taylor S.frameMatrix x μ (Real.exp S.t₀) →
       WeightedTensorCoeffBounded Kc S.taylor S.frameMatrix x μ (Real.exp (S.scaledWindowConst * μ)) := by
     intro μ hμ hgx

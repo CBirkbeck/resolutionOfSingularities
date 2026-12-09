@@ -60,7 +60,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P]
 
 theorem isDeckTransformation_conj
     (S : PowerSeriesModel p ι t j) (hj : j ≤ n) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (g : P ≃ₐ[k] P) (hg : ∀ x, ‖g x‖ = ‖x‖)
-    (τ τinv : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) (hτinv : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τinv) (hτ0 : ∀ m, constantCoeff (τ m) = 0)
+    (τ τinv : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) (hτinv : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τinv) (_ : ∀ m, constantCoeff (τ m) = 0)
     (h1 : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (τinv m) = X m) (h2 : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp τinv (τ m) = X m)
     (hβb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseMap S hj m))
     (hβ : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (baseMap S hj m) = map (g : P →+* P) (baseMap S hj m))

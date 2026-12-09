@@ -121,8 +121,9 @@ theorem taylor_baseField_eq_subst (x : Z.Kb) : Z.taylor (Subfield.inclusion Z.Kb
     rw [Z.constantCoeff_taylor, constantCoeff_subst_of_constantCoeff_eq_zero (constantCoeff_embeddedCoordsWithLast Z), taylorEmbeddedBase, constantCoeff_taylorOfPBasis]
     rfl
 
+omit [CharP Z.E.Q p] [Fact (Nat.Prime p)] in
 lemma hasSubst_X_inl : HasSubst (fun l : Fin (j + 1) => (X (Sum.inl l) : MvPowerSeries (Fin (j + 1) ⊕ Fin 1) Z.E.Q)) :=
-  hasSubst_of_constantCoeff_eq_zero fun l => constantCoeff_X _
+  hasSubst_of_constantCoeff_eq_zero fun _ => constantCoeff_X _
 
 theorem taylorEmbeddedBase_embeddingToBaseField (y : Y.T.K') : taylorEmbeddedBase Z hT (embeddingToBaseField Z y) =
     subst (fun l => (X (Sum.inl l) : MvPowerSeries (Fin (j + 1) ⊕ Fin 1) Z.E.Q))

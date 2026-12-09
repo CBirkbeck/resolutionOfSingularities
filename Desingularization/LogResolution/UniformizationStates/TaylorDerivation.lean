@@ -27,7 +27,7 @@ noncomputable def taylorDerivation (T : K →ₐ[k] MvPowerSeries (Fin n) K)
       MvPowerSeries.coeff_C_mul]
   map_one_eq_zero' := by
     show MvPowerSeries.coeff _ (T 1) = 0
-    rw [map_one, MvPowerSeries.coeff_one, if_neg (Finsupp.single_ne_zero.mpr one_ne_zero)]
+    rw [map_one, MvPowerSeries.coeff_one, ite_eq_right (Finsupp.single_ne_zero.mpr one_ne_zero)]
   leibniz' a b := by
     show MvPowerSeries.coeff _ (T (a * b)) =
       a • MvPowerSeries.coeff _ (T b) + b • MvPowerSeries.coeff _ (T a)
@@ -43,10 +43,10 @@ lemma taylorDerivation_apply_coord (τ : Fin n → K) (hT1 : ∀ i, T (τ i) = M
     (l j : Fin n) : taylorDerivation T hT0 l (τ j) = if j = l then 1 else 0 := by
   classical
   rw [taylorDerivation_apply, hT1, map_add, MvPowerSeries.coeff_C, MvPowerSeries.coeff_X,
-    if_neg (Finsupp.single_ne_zero.mpr one_ne_zero), zero_add]
+    ite_eq_right (Finsupp.single_ne_zero.mpr one_ne_zero), zero_add]
   by_cases h : j = l
   · subst h; simp
-  · rw [if_neg, if_neg h]
+  · rw [ite_eq_right, ite_eq_right h]
     intro h'
     have := congrArg (fun f => f l) h'
     simp [h] at this
@@ -130,7 +130,7 @@ lemma supportLE_C_add_X (a : K) (i : Fin n) :
   rw [map_add, MvPowerSeries.coeff_C, MvPowerSeries.coeff_X] at hm
   by_cases h0 : m = 0
   · rw [h0]; exact zero_le
-  · rw [if_neg h0, zero_add] at hm
+  · rw [ite_eq_right h0, zero_add] at hm
     split_ifs at hm with h1
     · rw [h1]
     · exact absurd rfl hm
@@ -139,7 +139,7 @@ lemma coeff_single_C_add_X (a : K) (i : Fin n) :
     MvPowerSeries.coeff (Finsupp.single i 1) (MvPowerSeries.C a + MvPowerSeries.X i) = 1 := by
   classical
   rw [map_add, MvPowerSeries.coeff_C, MvPowerSeries.coeff_X,
-    if_neg (Finsupp.single_ne_zero.mpr one_ne_zero)]
+    ite_eq_right (Finsupp.single_ne_zero.mpr one_ne_zero)]
   simp
 
 lemma supportLE_pow_and_coeff_pow_eq_one {A : MvPowerSeries (Fin n) K} {e} (hA : SupportLE A e) (ht : MvPowerSeries.coeff e A = 1)

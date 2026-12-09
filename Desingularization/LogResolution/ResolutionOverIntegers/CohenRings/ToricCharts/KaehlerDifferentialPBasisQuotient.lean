@@ -45,12 +45,12 @@ theorem exists_smul_mem_span_kaehlerD_quotient_of_isPBasis (p : ℕ) [Fact p.Pri
       rw [RingEquiv.symm_apply_eq, RingHom.quotientKerEquivOfSurjective_apply_mk]
     simp only [ψ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, hs,
       Ideal.Quotient.lift_mk]
-  letI : Algebra κ (A ⧸ I) := ψ.toAlgebra
-  letI : Algebra Λ κ := red.toAlgebra
-  haveI : IsScalarTower Λ κ (A ⧸ I) := IsScalarTower.of_algebraMap_eq fun l => by
+  let : Algebra κ (A ⧸ I) := ψ.toAlgebra
+  let : Algebra Λ κ := red.toAlgebra
+  have : IsScalarTower Λ κ (A ⧸ I) := IsScalarTower.of_algebraMap_eq fun l => by
     show (algebraMap Λ (A ⧸ I)) l = ψ (red l)
     rw [hψ]; rfl
-  haveI : Algebra.FiniteType Λ (A ⧸ I) := Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ Λ I)
+  have : Algebra.FiniteType Λ (A ⧸ I) := Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ Λ I)
     (Ideal.Quotient.mkₐ_surjective Λ I)
   have hftB : Algebra.FiniteType κ (A ⧸ I) := Algebra.FiniteType.of_restrictScalars_finiteType Λ κ (A ⧸ I)
   have hpbR := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.isPBasis_iff_isPBasisOfRing (fun i => red (sb i))).1 hpb
@@ -58,11 +58,11 @@ theorem exists_smul_mem_span_kaehlerD_quotient_of_isPBasis (p : ℕ) [Fact p.Pri
   have hBfin : Module.Finite (A ⧸ I) Ω[(A ⧸ I)⁄ℤ] := finite_kaehlerDifferential_of_finiteType hκfin hftB
   have hL : ∃ b' : Fin ee → (A ⧸ I) ⧸ 𝔪B,
       Submodule.span ((A ⧸ I) ⧸ 𝔪B) (Set.range fun i => D ℤ ((A ⧸ I) ⧸ 𝔪B) (b' i)) = ⊤ := by
-    letI : Field ((A ⧸ I) ⧸ 𝔪B) := Ideal.Quotient.field 𝔪B
-    haveI : Algebra.FiniteType κ ((A ⧸ I) ⧸ 𝔪B) := Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ κ 𝔪B)
+    let : Field ((A ⧸ I) ⧸ 𝔪B) := Ideal.Quotient.field 𝔪B
+    have : Algebra.FiniteType κ ((A ⧸ I) ⧸ 𝔪B) := Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ κ 𝔪B)
       (Ideal.Quotient.mkₐ_surjective κ 𝔪B)
-    haveI : Module.Finite κ ((A ⧸ I) ⧸ 𝔪B) := finite_of_finite_type_of_isJacobsonRing κ _
-    haveI : CharP ((A ⧸ I) ⧸ 𝔪B) p := charP_of_injective_algebraMap (algebraMap κ _).injective p
+    have : Module.Finite κ ((A ⧸ I) ⧸ 𝔪B) := finite_of_finite_type_of_isJacobsonRing κ _
+    have : CharP ((A ⧸ I) ⧸ 𝔪B) p := charP_of_injective_algebraMap (algebraMap κ _).injective p
     obtain ⟨b', hb'⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.existsPBasisOfFiniteExtension p κ ((A ⧸ I) ⧸ 𝔪B) _ hpb
     obtain ⟨bb, hbb⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedTaylorPresentation.PBasisKaehler.exists_basis_kaehlerDifferential_of_isPBasisOfRing p b' ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.isPBasis_iff_isPBasisOfRing b').1 hb')
     refine ⟨b', ?_⟩

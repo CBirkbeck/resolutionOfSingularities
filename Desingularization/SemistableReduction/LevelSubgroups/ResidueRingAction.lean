@@ -51,14 +51,15 @@ lemma residueRingMap_mul {δ ε : U.AA ≃+* U.AA} (hδ : IsIsometry U δ) (hε 
   obtain ⟨y, rfl⟩ := reduction_surjective U r
   rfl
 
+@[instance_reducible]
 def mulSemiringActionResidueRing (H : Subgroup (U.AA ≃+* U.AA)) (hH : ∀ δ ∈ H, IsIsometry U δ) : MulSemiringAction H (residueRing U) where
   smul δ r := residueRingMap U δ (hH δ δ.2) r
   one_smul r := residueRingMap_one U r
   mul_smul δ ε r := residueRingMap_mul U (hH δ δ.2) (hH ε ε.2) _ r
-  smul_zero δ := map_zero _
-  smul_add δ := map_add _
-  smul_one δ := map_one _
-  smul_mul δ := map_mul _
+  smul_zero _ := map_zero _
+  smul_add _ := map_add _
+  smul_one _ := map_one _
+  smul_mul _ := map_mul _
 
 lemma mulSemiringActionResidueRing_smul (H : Subgroup (U.AA ≃+* U.AA)) (hH : ∀ δ ∈ H, IsIsometry U δ) (δ : H) (r : residueRing U) :
     (mulSemiringActionResidueRing U H hH).smul δ r = residueRingMap U δ (hH δ δ.2) r := rfl

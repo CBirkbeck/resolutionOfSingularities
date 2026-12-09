@@ -17,6 +17,7 @@ structure IsPointwiseOrthonormalFrame (S : TangentModelData p ι t j) (hj : j �
   on : ∀ a₀, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀ → ∀ (c : Fin r' → P) (ρ : ℝ), 0 ≤ ρ →
     (blockNorm S hj a₀ (fun l => ∑ a, c a * Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (A a l)) h ≤ ρ ↔ ∀ a, ‖c a‖ ≤ ρ)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_isPointwiseOrthonormalFrame (hA : HasAnalyticFrames S hj) {r : ℕ} (h : Fin r → S.M) :
     ∃ (r' : ℕ) (A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)),
       IsPointwiseOrthonormalFrame S hj h A B := by
@@ -27,24 +28,29 @@ def HasPointwiseOrthonormalFrames (S : TangentModelData p ι t j) (hj : j ≤ n)
   ∀ (r : ℕ) (h : Fin r → S.M), ∃ (r' : ℕ) (A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
     (B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)), IsPointwiseOrthonormalFrame S hj h A B
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma hasPointwiseOrthonormalFrames_of_hasAnalyticFrames (hA : HasAnalyticFrames S hj) : HasPointwiseOrthonormalFrames S hj := fun _ h => exists_isPointwiseOrthonormalFrame hA h
 
 noncomputable def tupleOfFrameCoords {r r' : ℕ} (g : Fin r' → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   fun l => ∑ a, g a * A a l
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_tupleOfFrameCoords {r r' : ℕ} {g : Fin r' → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
     (hg : ∀ a, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (g a)) (hA : ∀ a l, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (A a l)) (l : Fin r) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (tupleOfFrameCoords g A l) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun a _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (hg a) (hA a l)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma liftCombination_sub {r : ℕ} (f g : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (h : Fin r → S.M) :
     liftCombination S hj (fun l => f l - g l) h = liftCombination S hj f h - liftCombination S hj g h := by
   simp only [liftCombination, baseToAll_sub, sub_mul, Finset.sum_sub_distrib]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma liftCombination_sum_mul {q r : ℕ} (u : Fin q → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (R : Fin q → Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (h : Fin r → S.M) :
     liftCombination S hj (fun l => ∑ a, u a * R a l) h = ∑ a, baseToAll hj (u a) * liftCombination S hj (R a) h := by
   simp only [liftCombination, baseToAll_sum, baseToAll_mul, Finset.sum_mul, Finset.mul_sum, mul_assoc]
   exact Finset.sum_comm
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma sum_mul_tupleOfFrameCoords {q r r' : ℕ} (u : Fin q → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (T : Fin q → Fin r' → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :
     (fun l => ∑ a, u a * tupleOfFrameCoords (T a) A l) = tupleOfFrameCoords (fun b => ∑ a, u a * T a b) A := by
@@ -52,6 +58,7 @@ lemma sum_mul_tupleOfFrameCoords {q r r' : ℕ} (u : Fin q → Desingularization
   simp only [tupleOfFrameCoords, Finset.mul_sum, Finset.sum_mul, mul_assoc]
   exact Finset.sum_comm
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma liftCombination_eq_tupleOfFrameCoords {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
     {B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hF : IsPointwiseOrthonormalFrame S hj h A B) (f : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     liftCombination S hj f h = liftCombination S hj (tupleOfFrameCoords (fun a => ∑ l, f l * B l a) A) h := by
@@ -81,7 +88,7 @@ lemma tensorNorm_tupleOfFrameCoords_le {r r' : ℕ} {h : Fin r → S.M} {A : Mat
     {B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hF : IsPointwiseOrthonormalFrame S hj h A B) {g : Fin r' → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hg : ∀ a, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (g a)) {ρ : ℝ} (hρ : 0 ≤ ρ) (hgρ : ∀ a, Desingularization.NonarchimedeanAnalysis.supNorm (g a) ≤ ρ) :
     tensorNorm S hj (tupleOfFrameCoords g A) h ≤ ρ :=
-  tensorNorm_le_of_blockNorm_le honto (hasBoundedCoeffs_tupleOfFrameCoords hg hF.bA) h fun x hx =>
+  tensorNorm_le_of_blockNorm_le honto (hasBoundedCoeffs_tupleOfFrameCoords hg hF.bA) h fun _ hx =>
     (blockNorm_tupleOfFrameCoords_le_iff hF hg hx hρ).2 fun a => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm (fun m => (hx m).le) _ (hg a)).trans (hgρ a)
 
 lemma supNorm_le_tensorNorm_tupleOfFrameCoords {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}

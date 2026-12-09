@@ -13,17 +13,18 @@ section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
 lemma polyCoeffsNormLeOne_bind₁ {σ τ' : Type} (f : σ → MvPolynomial τ' Q) (hf : ∀ b, PolyCoeffsNormLeOne (f b))
-    (G : MvPolynomial σ Q) (hG : PolyCoeffsNormLeOne G) : PolyCoeffsNormLeOne (MvPolynomial.bind₁ f G) := by
+    (G : MvPolynomial σ Q) (hG : PolyCoeffsNormLeOne G) : PolyCoeffsNormLeOne (MvPolynomial.aeval f G) := by
   classical
-  have e : MvPolynomial.bind₁ f G =
+  have e : MvPolynomial.aeval f G =
       ∑ α ∈ G.support, MvPolynomial.C (G.coeff α) * ∏ b ∈ α.support, f b ^ α b := by
     conv_lhs => rw [G.as_sum]
     rw [map_sum]
-    exact Finset.sum_congr rfl fun α _ => MvPolynomial.bind₁_monomial f α _
+    exact Finset.sum_congr rfl fun α _ => MvPolynomial.aeval_monomial f α _
   rw [e]
   exact polyCoeffsNormLeOne_sum _ _ fun α _ =>
     polyCoeffsNormLeOne_mul (polyCoeffsNormLeOne_C (hG α)) (polyCoeffsNormLeOne_prod _ _ fun b _ => polyCoeffsNormLeOne_pow (hf b) _)
 
+omit [IsUltrametricDist Q] in
 lemma aeval_map_eq_map_aeval {P : Type u} [NormedField P] {σ τ' : Type} (i : P →+* Q)
     (g : σ → MvPowerSeries τ' P) (G : MvPolynomial σ P) :
     MvPolynomial.aeval (fun b => MvPowerSeries.map i (g b)) (G.map i) =
@@ -99,7 +100,7 @@ theorem hasIndependentReductions_of_isLiftToDisc [Fact p.Prime] [CharP k p] (hT3
     obtain ⟨Gl, hGl, hGapp⟩ := hyapp l'
     let subs : Fin F.M → MvPolynomial (Fin Δ.Fr.m) Z.E.Q := fun b =>
       ∑ a, MvPolynomial.C ((V (Fin.cast Δ.em.symm b) a : Z.Kb) : Z.E.Q) * MvPolynomial.X a
-    refine ⟨MvPolynomial.bind₁ subs (Gl.map (Z.E.i : P →+* Z.E.Q)), ?_, fun I => ?_⟩
+    refine ⟨MvPolynomial.aeval subs (Gl.map (Z.E.i : P →+* Z.E.Q)), ?_, fun I => ?_⟩
     · exact polyCoeffsNormLeOne_bind₁ subs
         (fun b => polyCoeffsNormLeOne_sum _ _ fun a _ => polyCoeffsNormLeOne_mul (polyCoeffsNormLeOne_C (hV _ a)) (polyCoeffsNormLeOne_X a))
         _ (fun I => by rw [MvPolynomial.coeff_map]; exact (Z.E.iso _).trans_le (hGl I).2)
@@ -119,7 +120,7 @@ theorem hasIndependentReductions_of_isLiftToDisc [Fact p.Prime] [CharP k p] (hT3
         rw [taylorSubstLineVertical_of_mem_baseField Z Ψ l hl τ hτ hτΨ _ (V b' a).2, taylorSubstLineVertical_apply]
         simp [MvPowerSeries.algebraMap_apply]
         rfl
-      rw [MvPolynomial.aeval_bind₁, funext hsubs, aeval_map_eq_map_aeval, ← map_sub, coeff_map]
+      rw [MvPolynomial.comp_aeval_apply, funext hsubs, aeval_map_eq_map_aeval, ← map_sub, coeff_map]
       show ‖Z.E.i _‖ < 1
       rw [Z.E.iso]
       exact hGapp I

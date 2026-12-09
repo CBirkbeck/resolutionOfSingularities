@@ -98,7 +98,7 @@ theorem isNear_of_norm_sub_le [Desingularization.LogResolution.IsPerfectPrimeFie
     refine ⟨?_, fun i f n hf hn => ?_⟩
     · obtain ⟨θu, h1, h2⟩ := hP'1
       refine ⟨θu.toNNReal, Real.toNNReal_lt_one.2 h1, fun f => ?_⟩
-      rw [MonomialElements.normValuation_eq_nnnorm, ← NNReal.coe_le_coe, coe_nnnorm]; exact (h2 f).trans (Real.le_coe_toNNReal _)
+      rw [MonomialElements.normValuation_eq_nnnorm, ← NNReal.coe_le_coe, coe_nnNorm]; exact (h2 f).trans (Real.le_coe_toNNReal _)
     · rw [MonomialElements.normValuation_eq_nnnorm, MonomialElements.normValuation_eq_nnnorm]
       have := hP'co i f n hf hn
       rw [hδ'def, div_mul_eq_mul_div, le_div_iff₀ hPJpos]; exact this
@@ -109,7 +109,7 @@ theorem isNear_of_norm_sub_le [Desingularization.LogResolution.IsPerfectPrimeFie
       _ < R₁.infLogJacobianNorm ^ 2 := pow_lt_pow_left₀ hR₁e (by positivity) two_ne_zero
   have hiso : ∀ f : (imageOnEmptyAdjoin Y).fieldRange, normValuation Ω ((Q₂.comp incL) f) = normValuation Ω (f : Ω) := fun f => by
     rw [MonomialElements.normValuation_eq_nnnorm, MonomialElements.normValuation_eq_nnnorm, AlgHom.comp_apply]
-    exact NNReal.eq (by rw [coe_nnnorm, coe_nnnorm, h₂, IntermediateField.coe_inclusion])
+    exact NNReal.eq (by rw [coe_nnNorm, coe_nnNorm, h₂, IntermediateField.coe_inclusion])
   obtain ⟨Q', hQ'P', hQ'b⟩ := hCor _ (imageOnEmptyAdjoin Y).fieldRange hE R₁ hR₁G hR₁L Ω (normValuation Ω) (Desingularization.LogResolution.ThickLocalUniformization.ValuationTransport.isCompleteValuation_nnnormValuation Ω) (Q₂.comp incL) P' δ' hiso hNear hδ'
   have hKL : ∀ x ∈ K, x ∈ adjoinTuple (adjoinTuple K ![Y.u]) (![] : Fin 0 → Ω) := fun x hx =>
     (le_sup_left : adjoinTuple K ![Y.u] ≤ _) ((le_sup_left : K ≤ adjoinTuple K ![Y.u]) hx)

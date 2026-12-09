@@ -27,7 +27,7 @@ theorem exists_not_mem_mul_mem_of_mem_localizationAt {k K : Type u} [CommRing k]
       have hb0 : (b : K) ≠ 0 := fun h0 => hb (by rw [show b = 0 from Subtype.ext h0]; exact 𝔭.zero_mem)
       rw [inv_mul_cancel₀ hb0]
       exact A.one_mem
-  | algebraMap r => exact ⟨1, h1, by simpa using A.algebraMap_mem r⟩
+  | algebraMap r => exact ⟨1, h1, by simp⟩
   | add x y _ _ ihx ihy =>
     obtain ⟨b, hb, hxb⟩ := ihx
     obtain ⟨b', hb', hyb⟩ := ihy

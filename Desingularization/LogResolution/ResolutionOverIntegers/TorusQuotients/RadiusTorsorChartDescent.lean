@@ -23,12 +23,14 @@ theorem snoc_zero_one_eq_single {j : ℕ} : (Fin.snoc (0 : Fin j → ℤ) 1 : Fi
   · simp
   · simp [Fin.castSucc_ne_last]
 
+omit [FaithfulSMul k K'] in
 theorem exists_dominates_of_isOpenSubspace {j : ℕ} {F' : EquivariantBoundaryVariety k K' j} {Wp Vp : PointSpace k K'} (hWp : F'.IsBlowupModel Wp) (hVp : IsOpenSubspace Vp Wp)
     {R : Subalgebra k K'} (hR : R ∈ Vp) : ∃ R₀ ∈ F'.X, Dominates R R₀ := by
   obtain ⟨J, -, rfl⟩ := hWp
   obtain ⟨R₀, hR₀, -, -, -, -, -, -, hd⟩ := hVp.1 hR
   exact ⟨R₀, hR₀, hd⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_radiusTorsorChart_isUnitIn {j : ℕ} {F : EquivariantBoundaryVariety k K j} {V' : PointSpace k K} {Nn Dd : IdealSheaf k K} {r : ℕ} {T : K'}
     {F' : EquivariantBoundaryVariety k K' (j + 1)} (hTO : IsRadiusTorsorFrame F V' Nn Dd r T F') {R₀ : Subalgebra k K'} (hR₀ : R₀ ∈ F'.X) :
     ∃ A m₁ m₂, IsRadiusTorsorChartData F.G V' Nn Dd A m₁ m₂ ∧ R₀ ∈ spec (radiusTorsorChart A m₁ m₂ r T) ∧
@@ -40,6 +42,7 @@ theorem exists_radiusTorsorChart_isUnitIn {j : ℕ} {F : EquivariantBoundaryVari
   have hm : m₂ / m₁ ≠ 0 := by intro h; apply hu.2.1; rw [h, map_zero, zero_mul]
   exact ⟨A, m₁, m₂, hRadiusTorsorChartData, hRA, hu, fun h => hm (by rw [h, div_zero]), fun h => hm (by rw [h, zero_div])⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_mem_piece_of_isRadiusTorsorChartData {j : ℕ} {F : EquivariantBoundaryVariety k K j} {V' : PointSpace k K} {Nn Dd : IdealSheaf k K} {r : ℕ} {T : K'}
     {F' : EquivariantBoundaryVariety k K' (j + 1)} (hTO : IsRadiusTorsorFrame F V' Nn Dd r T F') {A : Subalgebra k K} {m₁ m₂ : K}
     (hRadiusTorsorChartData : IsRadiusTorsorChartData F.G V' Nn Dd A m₁ m₂) :
@@ -52,6 +55,7 @@ theorem exists_mem_piece_of_isRadiusTorsorChartData {j : ℕ} {F : EquivariantBo
     rw [div_eq_mul_inv]; exact F.G.mul _ _ _ _ hd2 (F.G.inv _ _ hd1)
   · simp [Fin.snoc_last]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem le_comapBase_of_mem_spec_radiusTorsorChart {A : Subalgebra k K} {m₁ m₂ : K} {r : ℕ} {T : K'} {R₀ : Subalgebra k K'}
     (hRA : R₀ ∈ spec (radiusTorsorChart A m₁ m₂ r T)) : A ≤ comapBase (K := K) R₀ :=
   fun a ha => (RadiusTorsor.le_of_mem_spec hRA) (RadiusTorsor.mapToExtensionField_le_radiusTorsorChart A m₁ m₂ r T ⟨a, ha, rfl⟩)

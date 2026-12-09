@@ -31,6 +31,7 @@ theorem apply_evalMonomial_mul_pow_of_unique_expansion (he : ∀ y, y = ∑ I, e
   funext I; have := congrFun this I; simp only [Pi.zero_apply] at this
   exact sub_eq_zero.1 this
 
+omit [Fact (Nat.Prime p)] [CharP H p] in
 theorem apply_zero_of_unique_expansion (he : ∀ y, y = ∑ I, evalMonomial u I * e y I ^ p)
     (hu : ∀ a : (Fin n → Fin p) → H, ∑ I, evalMonomial u I * a I ^ p = 0 → a = 0) : e 0 = 0 :=
   hu _ (he 0).symm
@@ -58,23 +59,27 @@ noncomputable def teichmullerLift (y : H) : F := limUnder atTop (fun N => σ (te
 
 variable [CharP A p] [Fact p.Prime] [CharP H p]
 
+omit [CompleteSpace F] [IsUltrametricDist F] [CharP A p] [Fact (Nat.Prime p)] [CharP H p] in
 theorem TeichmullerLimitData.mul_pow_lt_one (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) : c * (ϑ * c) ^ (p - 1) < 1 :=
   lt_of_le_of_lt (mul_le_mul' (by nlinarith [J.T.hc] : c ≤ c ^ 2) le_rfl) J.hr2
 
+omit [CompleteSpace F] [IsUltrametricDist F] [CharP H p] in
 theorem TeichmullerLimitData.cauchySeq_teichmullerApprox (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (y : H) :
     CauchySeq (fun N => σ (teichmullerApprox ℓ p u e N y)) := by
   refine cauchySeq_of_le_geometric ((c * (ϑ * c) ^ (p - 1) : ℝ≥0) : ℝ) ((ϑ * c * vH y : ℝ≥0) : ℝ)
     (by exact_mod_cast J.mul_pow_lt_one) fun N => ?_
-  rw [dist_eq_norm, norm_sub_rev, ← map_sub, ← coe_nnnorm]
+  rw [dist_eq_norm, norm_sub_rev, ← map_sub, ← coe_nnNorm]
   have := (J.hσ _).trans (J.T.teichmullerApprox_succ_sub_le N y)
   calc ((‖σ (teichmullerApprox ℓ p u e (N + 1) y - teichmullerApprox ℓ p u e N y)‖₊ : ℝ≥0) : ℝ)
       ≤ ((ϑ * c * (c * (ϑ * c) ^ (p - 1)) ^ N * vH y : ℝ≥0) : ℝ) := by exact_mod_cast this
     _ = _ := by push_cast; ring
 
+omit [IsUltrametricDist F] [CharP H p] in
 theorem TeichmullerLimitData.tendsto_teichmullerLift (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (y : H) :
     Tendsto (fun N => σ (teichmullerApprox ℓ p u e N y)) atTop (𝓝 (teichmullerLift ℓ p u e σ y)) :=
   (J.cauchySeq_teichmullerApprox y).tendsto_limUnder
 
+omit [CharP H p] in
 theorem TeichmullerLimitData.teichmullerLift_eq_sum (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (y : H) :
     teichmullerLift ℓ p u e σ y = ∑ I, σ (ringMonomial p (ℓ ∘ u) I) * teichmullerLift ℓ p u e σ (e y I) ^ p := by
   have h1 := (J.tendsto_teichmullerLift y).comp (tendsto_add_atTop_nat 1)
@@ -84,11 +89,13 @@ theorem TeichmullerLimitData.teichmullerLift_eq_sum (J : TeichmullerLimitData �
     exact tendsto_finsetSum _ fun I _ => ((J.tendsto_teichmullerLift _).pow p).const_mul _
   exact tendsto_nhds_unique h1 h2
 
+omit [CharP H p] in
 theorem TeichmullerLimitData.nnnorm_teichmullerLift_sub_le (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (y : H) :
     ‖teichmullerLift ℓ p u e σ y - σ (ℓ y)‖₊ ≤ ϑ * c * vH y :=
-  le_of_tendsto' ((J.tendsto_teichmullerLift y).sub_const _).nnnorm fun N => by
+  le_of_tendsto' ((J.tendsto_teichmullerLift y).sub_const _).nnNorm fun N => by
     rw [← map_sub]; exact (J.hσ _).trans (J.T.teichmullerApprox_sub_le N y)
 
+omit [CompleteSpace F] [IsUltrametricDist F] [CharP A p] [CharP H p] in
 theorem TeichmullerLimitData.teichmullerApprox_zero (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (N : ℕ) : teichmullerApprox ℓ p u e N 0 = 0 := by
   induction N with
   | zero => exact J.h0
@@ -96,21 +103,23 @@ theorem TeichmullerLimitData.teichmullerApprox_zero (J : TeichmullerLimitData �
     rw [teichmullerApprox_succ, apply_zero_of_unique_expansion J.T.he J.huniq]
     simp [ih, zero_pow (Fact.out : p.Prime).ne_zero]
 
+omit [CharP H p] in
 theorem TeichmullerLimitData.teichmullerLift_zero (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) : teichmullerLift ℓ p u e σ 0 = 0 := by
   have := J.tendsto_teichmullerLift 0
   simp only [J.teichmullerApprox_zero, map_zero] at this
   exact tendsto_nhds_unique this tendsto_const_nhds
 
+omit [CharP H p] in
 theorem TeichmullerLimitData.nnnorm_teichmullerLift (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (y : H) : ‖teichmullerLift ℓ p u e σ y‖₊ = vH y := by
   by_cases hy : y = 0
-  · rw [hy, J.teichmullerLift_zero, nnnorm_zero, map_zero]
+  · rw [hy, J.teichmullerLift_zero, nnNorm_zero, map_zero]
   have hpos : 0 < vH y := by rw [pos_iff_ne_zero]; exact (Valuation.ne_zero_iff _).2 hy
   have hlt : ‖teichmullerLift ℓ p u e σ y - σ (ℓ y)‖₊ < ‖σ (ℓ y)‖₊ := by
     rw [J.hσℓ]
     exact lt_of_le_of_lt (J.nnnorm_teichmullerLift_sub_le y) (by
       calc ϑ * c * vH y < 1 * vH y := mul_lt_mul_of_pos_right J.hϑc hpos
         _ = vH y := one_mul _)
-  have := IsUltrametricDist.nnnorm_add_eq_max_of_nnnorm_ne_nnnorm hlt.ne
+  have := IsUltrametricDist.nnNorm_add_eq_max_of_nnNorm_ne_nnNorm hlt.ne
   rw [sub_add_cancel, max_eq_right hlt.le, J.hσℓ] at this
   exact this
 

@@ -26,7 +26,7 @@ theorem eq_baseToAll_fiberCoeff_zero (hj : j + 1 ≤ n) (f : Desingularization.N
     rw [fiberPart_apply, Finsupp.coe_zero, Pi.zero_apply]
     by_contra hy
     have := hf I hne y.1 (Finsupp.mem_support_iff.2 hy)
-    have := y.2; simp only [Set.mem_setOf_eq] at *; omega
+    have := y.2; simp only [Set.mem_ofPred_eq] at *; omega
 
 theorem subst_baseToAll {m : ℕ} (hj : j ≤ n) (τ : Fin n → MvPowerSeries (Fin m) P)
     (hτ : ∀ i, constantCoeff (τ i) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
@@ -53,12 +53,12 @@ theorem varsSubset_baseToAll_of_varsSubset_ne_last (hj : j + 1 ≤ n) (g : Desin
   intro I hI m hm
   rw [coeff_baseToAll] at hI
   split_ifs at hI with hv
-  · simp only [Set.mem_setOf_eq]
+  · simp only [Set.mem_ofPred_eq]
     by_cases hmj : (m : ℕ) < j + 1
     · have hb : basePart hj I ⟨m, hmj⟩ ≠ 0 := by
         rw [basePart_apply]; exact Finsupp.mem_support_iff.1 hm
       have := hg _ hI ⟨m, hmj⟩ (Finsupp.mem_support_iff.2 hb)
-      simp only [Set.mem_setOf_eq, ne_eq, Fin.ext_iff, Fin.val_last] at this
+      simp only [Set.mem_ofPred_eq, ne_eq, Fin.ext_iff, Fin.val_last] at this
       omega
     · exfalso
       have h1 : fiberPart (j := j + 1) I ⟨m, by omega⟩ = I m := fiberPart_apply I _

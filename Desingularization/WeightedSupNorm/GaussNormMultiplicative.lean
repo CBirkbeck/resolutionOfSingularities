@@ -20,7 +20,7 @@ theorem gaussNorm_one_tmul_add_of_lt_one {a : A} (ha : a ≠ 0) {w : M ⊗[κ] A
   have hwi : ‖(baseChangeBasis b).repr w i‖₊ < 1 := (nnnorm_le_supNorm _ i).trans_lt hw
   have hne : ‖algebraMap κ M (b.repr a i)‖₊ ≠ ‖(baseChangeBasis b).repr w i‖₊ := by
     rw [htriv _ hi]; exact hwi.ne'
-  rw [IsUltrametricDist.nnnorm_add_eq_max_of_nnnorm_ne_nnnorm hne, htriv _ hi] at h
+  rw [IsUltrametricDist.nnNorm_add_eq_max_of_nnNorm_ne_nnNorm hne, htriv _ hi] at h
   unfold gaussNorm; rw [map_add]; exact (le_max_left _ _).trans h
 
 include htriv hres in
@@ -31,11 +31,11 @@ theorem exists_sum_tmul_eq_smul_one_tmul_add {β : Type*} [Fintype β] (f : β �
   classical
   set l := m j0
   have hq : ∀ j, ‖m j / l‖₊ ≤ 1 := fun j => by
-    rw [nnnorm_div]; exact div_le_one_of_le₀ (hmax j) zero_le
+    rw [nnNorm_div]; exact div_le_one_of_le₀ (hmax j) zero_le
   choose c hc using fun j => hres (m j / l) (hq j)
   have hc0 : c j0 ≠ 0 := by
     intro h; have := hc j0
-    rw [h, map_zero, sub_zero, div_self h0, nnnorm_one] at this
+    rw [h, map_zero, sub_zero, div_self h0, nnNorm_one] at this
     exact lt_irrefl _ this
   refine ⟨∑ j, c j • f j, ∑ j, (m j / l - algebraMap κ M (c j)) ⊗ₜ[κ] f j, ?_, ?_, ?_⟩
   · intro ha
@@ -54,7 +54,7 @@ theorem nnnorm_le_gaussNorm_sum_tmul {β : Type*} [Fintype β] (f : β → A) (h
   obtain ⟨j0, -, hj0⟩ := Finset.exists_max_image Finset.univ (fun j => ‖m j‖₊) ⟨j, Finset.mem_univ _⟩
   by_cases h0 : m j0 = 0
   · have := hj0 j (Finset.mem_univ _)
-    rw [h0, nnnorm_zero] at this
+    rw [h0, nnNorm_zero] at this
     exact this.trans zero_le
   obtain ⟨a, w, ha, hw, heq⟩ := exists_sum_tmul_eq_smul_one_tmul_add b htriv hres f hf m j0 (fun j => hj0 j (Finset.mem_univ _)) h0
   rw [heq, gaussNorm_smul, gaussNorm_one_tmul_add_of_lt_one b htriv ha hw, mul_one]
@@ -69,7 +69,7 @@ theorem exists_eq_smul_one_tmul_add_of_ne_zero (z : M ⊗[κ] A) (hz : z ≠ 0) 
   have hc : c ≠ 0 := by rwa [Ne, LinearEquiv.map_eq_zero_iff]
   obtain ⟨i, hi⟩ := exists_supNorm_eq_nnnorm c hc
   have hci : c i ≠ 0 := by
-    intro h; rw [h, nnnorm_zero] at hi
+    intro h; rw [h, nnNorm_zero] at hi
     exact hc (supNorm_eq_zero.mp hi)
   have hmem : i ∈ c.support := Finsupp.mem_support_iff.mpr hci
   have hzs : z = ∑ j : c.support, c j ⊗ₜ[κ] b j := by
@@ -89,7 +89,7 @@ theorem gaussNorm_mul [IsDomain A] (x y : M ⊗[κ] A) : gaussNorm b (x * y) = g
   obtain ⟨l, a, w, hl, ha, hw, rfl⟩ := exists_eq_smul_one_tmul_add_of_ne_zero b htriv hres x hx
   obtain ⟨l', a', w', hl', ha', hw', rfl⟩ := exists_eq_smul_one_tmul_add_of_ne_zero b htriv hres y hy
   rw [smul_mul_smul_comm, gaussNorm_smul, gaussNorm_smul, gaussNorm_smul, gaussNorm_one_tmul_add_of_lt_one b htriv ha hw, gaussNorm_one_tmul_add_of_lt_one b htriv ha' hw',
-    nnnorm_mul]
+    nnNorm_mul]
   have hexp : ((1 : M) ⊗ₜ[κ] a + w) * ((1 : M) ⊗ₜ[κ] a' + w') =
       (1 : M) ⊗ₜ[κ] (a * a') + ((1 : M) ⊗ₜ[κ] a * w' + (w * (1 : M) ⊗ₜ[κ] a' + w * w')) := by
     have h1 : (1 : M) ⊗ₜ[κ] (a * a') = (1 : M) ⊗ₜ[κ] a * (1 : M) ⊗ₜ[κ] a' := by
@@ -107,7 +107,7 @@ theorem gaussNorm_mul [IsDomain A] (x y : M ⊗[κ] A) : gaussNorm b (x * y) = g
               mul_le_mul_of_nonneg_left (gaussNorm_one_tmul_le b htriv a') zero_le
           _ < 1 := by rw [mul_one]; exact hw)
     have h3 : gaussNorm b (w * w') < 1 :=
-      (gaussNorm_mul_le b htriv _ _).trans_lt (mul_lt_one_of_nonneg_of_lt_one_left zero_le hw hw'.le)
+      (gaussNorm_mul_le b htriv _ _).trans_lt ((mul_le_of_le_one_right zero_le hw'.le).trans_lt hw)
     exact (gaussNorm_add_le_max b _ _).trans_lt (max_lt h1 ((gaussNorm_add_le_max b _ _).trans_lt (max_lt h2 h3)))
   rw [hexp, gaussNorm_one_tmul_add_of_lt_one b htriv (mul_ne_zero ha ha') hr]
   simp

@@ -14,6 +14,7 @@ theorem normValuation_apply (x : Ω) : normValuation Ω x = ‖x‖₊ := rfl
 theorem normValuation_algebraMap_eq_one (hB : LargeField k Ω) : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => by
   rw [normValuation_apply]; ext; simpa using hB.triv c hc
 
+omit [IsUltrametricDist Ω] in
 theorem trdeg_adjoinTuple_lt_alephZero {K : IntermediateField k Ω} (h : Algebra.trdeg k K < Cardinal.aleph0) {N : ℕ} (a : Fin N → Ω) :
     Algebra.trdeg k (adjoinTuple K a) < Cardinal.aleph0 :=
   (JacobianBound.trdeg_adjoinTuple_le K a).trans_lt (Cardinal.add_lt_aleph0 h (Cardinal.natCast_lt_aleph0))

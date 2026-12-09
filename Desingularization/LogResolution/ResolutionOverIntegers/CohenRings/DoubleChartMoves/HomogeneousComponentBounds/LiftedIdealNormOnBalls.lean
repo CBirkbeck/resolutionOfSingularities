@@ -81,6 +81,7 @@ def changeSpace {π₁ : IdealSheaf Λ K} {U₁ : PointSpace Λ K} (π : IdealSh
     (hU : ∀ R ∈ spec zc.A, R ∈ V) (hpi : ∀ R ∈ spec zc.A, π R = π₁ R) : ZariskiChart p π V :=
   { zc with sub := fun R hR => hU R hR, pi := fun R hR => (hpi R hR).trans (zc.pi R hR) }
 
+omit [Fact (Nat.Prime p)] in
 theorem nonempty_productIndexData_of_card_logCoords_eq {jj r : ℕ} {F : EquivariantBoundaryVariety Λ K jj} {FGh : TorusGrading Λ Kh (jj + r)} {ι : K →ₐ[Λ] Kh} {X : Fin r → Kh}
     {D : DoubleChart p Λ Kh kb Kb} {zc : ZariskiChart p (pullback F.X F.π) F.X} (H : ProductDoubleChartOverData F FGh ι X D zc)
     (hcard : D.C.xs.card = r) : Nonempty (ProductIndexData zc ι D) := by
@@ -103,17 +104,17 @@ theorem nonempty_productIndexData_of_card_logCoords_eq {jj r : ℕ} {F : Equivar
     fun l => if h : l ∈ H.J then H.σ.symm (Sum.inr (Sum.inr (Sum.inl (H.μ.symm ⟨l, h⟩)))) else
       H.σ.symm (Sum.inr (Sum.inl ⟨l, h⟩)), ?_, ?_, ?_, ?_, ?_, ?_⟩⟩
   · intro l hl
-    rw [dif_neg hl]
+    rw [dite_eq_right hl]
     exact hY ⟨l, hl⟩
   · intro l hxs hl
     obtain ⟨u, hu, hu'⟩ := H.unitJ l hxs hl
-    rw [dif_neg hl, ← hY ⟨l, hl⟩, ← hx l, show (⟨_, hA _ (zc.xA l).2⟩ : D.R) = u from Subtype.ext hu'.symm]
+    rw [dite_eq_right hl, ← hY ⟨l, hl⟩, ← hx l, show (⟨_, hA _ (zc.xA l).2⟩ : D.R) = u from Subtype.ext hu'.symm]
     exact hu.map D.ι
   · intro l hl
-    rw [dif_pos hl]
+    rw [dite_eq_left hl]
     exact (hXi _).2
   · intro l hl
-    rw [dif_pos hl, ← hL]
+    rw [dite_eq_left hl, ← hL]
     exact (H.hlam _ (H.μ.symm ⟨l, hl⟩).2).1.map D.ι
   · intro l hl
     obtain ⟨hlu, hXl, -⟩ := H.hlam _ (H.μ.symm ⟨l, hl⟩).2
@@ -121,7 +122,7 @@ theorem nonempty_productIndexData_of_card_logCoords_eq {jj r : ℕ} {F : Equivar
       rw [Subtype.coe_eta, Equiv.apply_symm_apply]
     rw [hμ] at hXl
     have hne : ((H.lam (H.μ.symm ⟨l, hl⟩).1 : D.R) : Kh) ≠ 0 := (hlu.map D.R.val).ne_zero
-    rw [dif_pos hl, dif_pos hl, map_mul, ← hL, ← D.hX _ (hXi _).2]
+    rw [dite_eq_left hl, dite_eq_left hl, map_mul, ← hL, ← D.hX _ (hXi _).2]
     rw [← hx l]
     rw [← map_mul]
     congr 1
@@ -140,7 +141,7 @@ theorem nonempty_productIndexData_of_card_logCoords_eq {jj r : ℕ} {F : Equivar
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 (himg ▸ hm)
     by_cases hi : i ∈ H.I
     · refine Or.inl ⟨(H.μ ⟨i, hi⟩).1, (H.μ ⟨i, hi⟩).2, ?_⟩
-      rw [dif_pos (H.μ ⟨i, hi⟩).2]
+      rw [dite_eq_left (H.μ ⟨i, hi⟩).2]
       simp
     · obtain ⟨x, hx1, hx2⟩ := H.unitX i hi
       rw [← D.hX _ hm, show D.XR _ = x from Subtype.ext ((hXi i).1.trans hx1.symm)]
@@ -152,6 +153,7 @@ variable {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p]
   {F : EquivariantBoundaryVariety Λ KV j} {eqv : PointSpace Λ KV → Prop} {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ}
   {om omD : UntiltPointRel Vp Λ KV t}
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] [FaithfulSMul Λ KV] in
 theorem exists_isCenter_of_isChartLift (hC : UntiltFieldIsValued Vp) (yy : TiltFrame Vp Λ kb red F V Tv r₀ omD)
     {D : DoubleChart p Λ yy.tiltData.Kh kb yy.tiltData.Kb}
     (hD : D ∈ yy.tiltData.T.ch) {P : UntiltPoint Vp Λ yy.tiltData.Kh t} {jl : D.S →+* WittVector p O} (hP : D.IsChartLift Vp P jl) :
@@ -160,6 +162,7 @@ theorem exists_isCenter_of_isChartLift (hC : UntiltFieldIsValued Vp) (yy : TiltF
     fun a ha => ⟨hP.1 ⟨a, ha⟩, seminorm_le_one_of_isChartLift hC hP ⟨a, ha⟩⟩
   exact ⟨R', (yy.tiltData.T.chR D hD).2.1 hR'D, hc'⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_boundaryPoints_isNear_of_isChartLift (hstd : TiltStandingHypotheses Vp red F eqv V Tv r₀ om omD) (yy : TiltFrame Vp Λ kb red F V Tv r₀ omD)
     {Dc : DoubleChart p Λ yy.tiltData.Kh kb yy.tiltData.Kb} (hDc : Dc ∈ yy.tiltData.T.ch) {P Q : UntiltPoint Vp Λ yy.tiltData.Kh t}
     {jP jQ : Dc.S →+* WittVector p O} (hP : Dc.IsChartLift Vp P jP) (hQ : Dc.IsChartLift Vp Q jQ)
@@ -194,6 +197,7 @@ theorem exists_boundaryPoints_isNear_of_isChartLift (hstd : TiltStandingHypothes
   obtain ⟨Q₀, hQ₀, hm₀, hq₀⟩ := exists_mem_boundaryPoints_untiltIdealNorm_eq hC F hVar hJ0 hVW.1 _ _ jz' τ' (can h2)
   exact ⟨P₀, hP₀, Q₀, hQ₀, ⟨_, jz, jz', τ, τ', hl₀, hm₀, h3, hd⟩, fun J hJ => ⟨hn₀ J hJ, hq₀ J hJ⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem two_le_of_tiltStandingHypotheses (hstd : TiltStandingHypotheses Vp red F eqv V Tv r₀ om omD) : 2 ≤ r₀ := by
   obtain ⟨⟨e, s, φ, hB⟩, hsc, -, hp, -, -, -, hW, ⟨⟨R, hR, h1⟩, -⟩, -⟩ := hstd
   obtain ⟨c, hRc, hδ⟩ := InvertibleBoundaryChart.exists_zariskiChart_of_windowHypotheses hB (ConsOneMulXNormalization.finiteNormalization_of_frobeniusLiftBase p kb Λ red e mt s t φ hB)
@@ -250,7 +254,7 @@ theorem liftedIdealNormConstOnClosedBalls (p : ℕ) [Fact p.Prime] (Λ kb : Type
     rw [← hpow]
     calc T ^ r₀ ≤ T ^ 2 := pow_le_pow_of_le_one hT0 hT1.le hr2
       _ < T := by nlinarith
-  rw [if_pos rfl, Real.lt_toNNReal_iff_coe_lt, e1]
+  rw [ite_eq_left rfl, Real.lt_toNNReal_iff_coe_lt, e1]
   calc (chartDistance Vp c.C jz jz' : ℝ) ≤ chartDistance Vp D'.C jP' jQ' := NNReal.coe_le_coe.2 hd
     _ ≤ r := hdr
     _ < T := hTr
@@ -283,7 +287,7 @@ theorem extendedPowersBoundedOfRadiusElement (p : ℕ) [Fact p.Prime] (Λ kb : T
     obtain ⟨zc, x, γ, -, -, hr, -, hx, hα, u, hu, hTe⟩ := hTh Dc hDc
     have hle := seminorm_le_untiltIdealNorm_liftIdeal hC yy Th hr x γ hx hα u hu hTe hP (untiltIdealNorm_liftIdeal_pow_eq_untiltNorm_prod hstd yy hDc hP)
     refine hIdealSpec.2.2.2 P₀ hP₀ Q₀ ⟨Or.inr ⟨c, jz, jz', τ, τ', h1, h2, h3, ?_⟩, hQ₀⟩
-    rw [if_pos rfl, Real.lt_toNNReal_iff_coe_lt, e1]
+    rw [ite_eq_left rfl, Real.lt_toNNReal_iff_coe_lt, e1]
     exact lt_of_le_of_lt (NNReal.coe_le_coe.2 hd) (lt_of_lt_of_le hlt hle)
   · obtain ⟨-, -, R, ⟨hRX, -⟩, hwc⟩ := hw
     obtain ⟨-, -, R', ⟨hR'X, -⟩, hwc'⟩ := hw'
@@ -297,8 +301,8 @@ theorem extendedPowersBoundedOfRadiusElement (p : ℕ) [Fact p.Prime] (Λ kb : T
       unfold UntiltPoint.seminorm
       by_cases hf : yy.tiltData.ι f ∈ P.R
       · have hf' : yy.tiltData.ι f ∈ Q.R := (hsupp f).1 hf
-        rw [dif_pos hf, dif_pos hf']
+        rw [dite_eq_left hf, dite_eq_left hf']
         exact_mod_cast (untiltFieldNorm_congr_heq hξ (hη f hf hf')).symm
       · have hf' : yy.tiltData.ι f ∉ Q.R := fun h => hf ((hsupp f).2 h)
-        rw [dif_neg hf, dif_neg hf']
+        rw [dite_eq_right hf, dite_eq_right hf']
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointSupport.PulledCoordinates

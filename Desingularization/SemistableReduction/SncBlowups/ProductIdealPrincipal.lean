@@ -57,7 +57,7 @@ theorem mulIdeal_eq_mul {I J : Desingularization.LogRegularModels.IdealSheaf k K
     Submodule.span_eq]
   congr 1
   ext f
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨x, hx, y, hy, rfl⟩; exact ⟨x, hx, y, hy, rfl⟩
   · rintro ⟨x, hx, y, hy, rfl⟩; exact ⟨x, hx, y, hy, rfl⟩

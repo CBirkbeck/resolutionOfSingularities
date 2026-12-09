@@ -9,6 +9,7 @@ section
 variable {k : Type u} [Field k] {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   [Algebra k P]
 
+omit [IsUltrametricDist P] in
 lemma exists_ne_zero_le_norm_lt_one (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {ρ : ℝ} (hρ : ρ < 1) : ∃ l : P, l ≠ 0 ∧ ρ ≤ ‖l‖ ∧ ‖l‖ < 1 := by
   obtain ⟨l, hl⟩ := hP.onto (max ρ (1 / 2)) (le_max_of_le_right (by norm_num))
   refine ⟨l, fun h => ?_, by rw [hl]; exact le_max_left _ _, by rw [hl]; exact max_lt hρ (by norm_num)⟩
@@ -17,14 +18,15 @@ lemma exists_ne_zero_le_norm_lt_one (hP : Desingularization.NonarchimedeanAnalys
   rw [← hl] at this
   norm_num at this
 
+omit [IsUltrametricDist P] in
 lemma completeSpace_of_isLargeValuedField (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) : CompleteSpace P := completeSpace_of_sphericallyComplete hP.sph
 
 theorem fiberThroughOrigin_map (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m))
     (hj : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) (Q : Type u) [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q]
     (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin (fun m => map i (β m)) = (fun a m => i (a m)) '' Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin β := by
-  haveI := completeSpace_of_isLargeValuedField hP
-  haveI := hP.ac
+  have := completeSpace_of_isLargeValuedField hP
+  have := hP.ac
   ext a
   constructor
   · rintro ⟨ha, hz⟩
@@ -44,8 +46,8 @@ theorem fiberThroughOrigin_map (hFZ : Desingularization.NonarchimedeanAnalysis.F
 
 theorem finite_fiberThroughOrigin_norm_le (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m))
     (hj : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) {ρ : ℝ} (hρ : ρ < 1) : {a ∈ Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin β | ‖a‖ ≤ ρ}.Finite := by
-  haveI := completeSpace_of_isLargeValuedField hP
-  haveI := hP.ac
+  have := completeSpace_of_isLargeValuedField hP
+  have := hP.ac
   obtain ⟨l, hl0, hρl, hl1⟩ := exists_ne_zero_le_norm_lt_one hP hρ
   refine ((finite_zeros_norm_le_and_mem_range hFZ hb hj (RingHom.id P) (fun x => rfl) hl0 hl1).1).subset fun a ha => ?_
   refine ⟨fun m => ((norm_le_pi_norm a m).trans ha.2).trans hρl, fun x => ?_⟩

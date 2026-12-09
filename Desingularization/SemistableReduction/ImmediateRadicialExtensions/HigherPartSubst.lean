@@ -8,8 +8,10 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields.NewtonMaps
 section
 variable {K : Type u} [Field K] {σ : Type*} [DecidableEq σ]
 
+omit [DecidableEq σ] in
 theorem hasOrderGE_zero (N : ℕ) : HasOrderGE N (0 : MvPowerSeries σ K) := fun e _ => by simp
 
+omit [DecidableEq σ] in
 theorem hasOrderGE_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries σ K) {N : ℕ}
     (h : ∀ i ∈ s, HasOrderGE N (f i)) : HasOrderGE N (∑ i ∈ s, f i) := by
   classical

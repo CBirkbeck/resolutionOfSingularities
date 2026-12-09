@@ -31,7 +31,7 @@ theorem isU_mapSubalgebra_iff_symm {σ : K ≃ₐ[k] K} {R : Subalgebra k K} {x 
   exact isU_mapSubalgebra_apply
 
 theorem mem_nonU_mapSubalgebra {σ : K ≃ₐ[k] K} {R : Subalgebra k K} {x : K} : x ∈ Desingularization.LogRegularModels.nonUnits (mapSubalgebra σ R) ↔ σ.symm x ∈ Desingularization.LogRegularModels.nonUnits R := by
-  simp only [Desingularization.LogRegularModels.nonUnits, Set.mem_setOf_eq, mem_mapSubalgebra, isU_mapSubalgebra_iff_symm]
+  simp only [Desingularization.LogRegularModels.nonUnits, Set.mem_ofPred_eq, mem_mapSubalgebra, isU_mapSubalgebra_iff_symm]
 
 theorem nonU_mapSubalgebra (σ : K ≃ₐ[k] K) (R : Subalgebra k K) : Desingularization.LogRegularModels.nonUnits (mapSubalgebra σ R) = (σ : K → K) '' Desingularization.LogRegularModels.nonUnits R := by
   ext x; rw [mem_nonU_mapSubalgebra, mem_image_algEquiv_iff]
@@ -67,7 +67,7 @@ theorem rad_mapSubalgebra_image (σ : K ≃ₐ[k] K) (R : Subalgebra k K) (S : S
     Desingularization.LogRegularModels.radical (mapSubalgebra σ R) ((σ : K → K) '' S) = (σ : K → K) '' Desingularization.LogRegularModels.radical R S := by
   ext x
   rw [mem_image_algEquiv_iff]
-  simp only [Desingularization.LogRegularModels.radical, Set.mem_setOf_eq, mem_mapSubalgebra, mem_spanIn_mapSubalgebra_image, map_pow]
+  simp only [Desingularization.LogRegularModels.radical, Set.mem_ofPred_eq, mem_mapSubalgebra, mem_spanIn_mapSubalgebra_image, map_pow]
 
 noncomputable def mapUnits (σ : K ≃ₐ[k] K) {r : ℕ} (e : Fin r → Kˣ) : Fin r → Kˣ :=
   fun i => Units.map ((σ : K →+* K) : K →* K) (e i)
@@ -112,7 +112,7 @@ noncomputable def logCoordMap (σ : K ≃ₐ[k] K) {R : Subalgebra k K} {πR : S
     rw [nonU_mapSubalgebra, L.maxl, ← spanIn_mapSubalgebra_image]
     congr 1
     ext f
-    simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_range, Set.mem_image]
+    simp only [Set.mem_union, Set.mem_ofPred_eq, Set.mem_range, Set.mem_image]
     constructor
     · rintro ⟨g, (⟨a, ha, ha0, rfl⟩ | ⟨i, rfl⟩), rfl⟩
       · exact Or.inl ⟨a, ha, ha0, (laurentMonomial_mapUnits σ L.e a).symm⟩

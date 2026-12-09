@@ -49,6 +49,7 @@ noncomputable def levelZeroGenericPoint (hB : FrobeniusLiftBase Λ p κ red s t 
 def initialPointsOverTube (S : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.EmbeddedPointData.{u} Λ p e t) : Set (LocalSeminorm Λ S.K) :=
   {w₀ | w₀ ∈ S.F.normSphere ∧ ∃ wY₀ ∈ S.FY.tube S.σY.V, S.e.PointLiesOver wY₀ w₀}
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem isNhd_initialPointsOverTube (hNormSphereTopologyInduced : NormSphereTopologyInduced Λ) (S : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.EmbeddedPointData.{u} Λ p e t) : S.IsNhd (initialPointsOverTube S) := by
   obtain ⟨hL, UY, hUY, hwU, hsub⟩ := S.near
   have hwY : S.wY ∈ S.FY.tube S.σY.V := hsub ⟨hwU rfl, hL rfl⟩

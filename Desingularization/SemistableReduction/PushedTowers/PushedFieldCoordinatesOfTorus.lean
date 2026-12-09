@@ -18,10 +18,12 @@ theorem isGaussTuple_of_le {L L' : IntermediateField k Ω} (h : L ≤ L') {M : �
   have := hx.2 (q.map (IntermediateField.inclusion h : L →+* L')) d
   rwa [MvPolynomial.coeff_map, MvPolynomial.eval₂_map] at this
 
+omit [IsUltrametricDist Ω] in
 theorem mem_map_comap_of_map_mem {L : IntermediateField k Ω} (Q : L →ₐ[k] Ω) (M : IntermediateField k Ω) {y : Ω} (hy : y ∈ L)
     (hQ : Q ⟨y, hy⟩ ∈ M) : y ∈ (M.comap Q).map L.val :=
   ⟨⟨y, hy⟩, hQ, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem fieldRange_le_of_le_map_comap {L : IntermediateField k Ω} (Q : L →ₐ[k] Ω) (M : IntermediateField k Ω)
     (h : L ≤ (M.comap Q).map L.val) : Q.fieldRange ≤ M := by
   intro y hy
@@ -146,6 +148,7 @@ theorem isRankOneFunctionFieldValuation_restrict_embedding (hB : LargeField k Ω
   · rw [hu]; exact ne_of_gt Y.ru_pos
   · rw [hu]; exact ne_of_lt Y.ru_lt
 
+omit [IsUltrametricDist Ω] in
 theorem exists_algHom_adjoin_extending {L : IntermediateField k Ω} {M : ℕ} {b : Fin M → Ω} (Q : L →ₐ[k] Ω)
     (i1 : Function.Injective (MvPolynomial.eval₂Hom (L.val : L →+* Ω) b))
     (i2 : Function.Injective (MvPolynomial.eval₂Hom (Q : L →+* Ω) b)) :
@@ -188,8 +191,8 @@ theorem exists_toAlgEquiv_fixes_base_scales_coordinate_of_isTorus (Y : PushedVal
       have hg := hT i₁
       by_cases hi : i₁ = i
       · subst hi
-        rw [if_pos rfl] at hg
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl] at hg
+        rw [ite_eq_left rfl]
         let h : adjoinTuple (adjoinTuple (adjoinTuple K₀ T) ![Y.u]) a :=
           inclusion le_sup_left (⟨T i₁, coordinate_mem_adjoinTuple_parameter Y i₁⟩ : adjoinTuple (adjoinTuple K₀ T) ![Y.u]) * (1 + ⟨a l, PushedEmbedding.mem_adjoinTuple _ a l⟩)
         have := key ⟨T i₁, coordinate_mem_adjoinTuple_parameter Y i₁⟩ h hTi hg
@@ -197,8 +200,8 @@ theorem exists_toAlgEquiv_fixes_base_scales_coordinate_of_isTorus (Y : PushedVal
         simp only [h, map_mul, map_add, map_one]
         rw [hQa1 ⟨T i₁, coordinate_mem_adjoinTuple_parameter Y i₁⟩ _ rfl, hQa2 l _ rfl]
       · have hne : Fin.castAdd 1 i₁ ≠ Fin.castAdd 1 i := fun e => hi (Fin.castAdd_injective _ _ e)
-        rw [if_neg hi] at hg
-        rw [if_neg hne]
+        rw [ite_eq_right hi] at hg
+        rw [ite_eq_right hne]
         have := key ⟨T i₁, coordinate_mem_adjoinTuple_parameter Y i₁⟩ (inclusion le_sup_left ⟨T i₁, coordinate_mem_adjoinTuple_parameter Y i₁⟩) hTi hg
         rw [this, hQa1 ⟨T i₁, coordinate_mem_adjoinTuple_parameter Y i₁⟩ _ rfl]
     · rw [Subsingleton.elim i₁ 0, imageCoordinatesAppendU_last]
@@ -208,7 +211,7 @@ theorem exists_toAlgEquiv_fixes_base_scales_coordinate_of_isTorus (Y : PushedVal
         have h2 := i.isLt
         simp at h1
         omega
-      rw [if_neg hne]
+      rw [ite_eq_right hne]
       exact Y.families_apply_generator_eq.1 t
 
 theorem hasLocalMonomialization_embedding_fieldRange (hTorELU : TorusInvariantGaussAndLocalMonomialization k Ω) (Y : PushedValuation X) (hS : FlowStabilizationCorankSucc.InductionDatumCondition K₀ T a)
@@ -237,9 +240,9 @@ theorem hasLocalMonomialization_embedding_fieldRange (hTorELU : TorusInvariantGa
             have h2 := i₂.isLt
             simp at h1
             omega
-          rw [if_neg hne, imageCoordinatesAppendU_castAdd]
+          rw [ite_eq_right hne, imageCoordinatesAppendU_castAdd]
           exact hτ1 ⟨T i₂, coordinate_mem_adjoinTuple_parameter Y i₂⟩ (ChartCast.mem_adjoinTuple K₀ T i₂)
-        · rw [Subsingleton.elim i₂ 0, if_pos rfl, imageCoordinatesAppendU_last]
+        · rw [Subsingleton.elim i₂ 0, ite_eq_left rfl, imageCoordinatesAppendU_last]
           exact hτ2
   have := (hTorELU (restrictToBaseField Y).fieldRange (j + 1) (imageCoordinatesAppendU Y) (N + X.e) (Fin.append a Y.c) (essFiniteType_restrictToBaseField_fieldRange Y hS.1)
     (algebraicIndependent_imageCoordinatesAppendU Y hS.2.1) hG htor).2 (ChartCast.hasLocalMonomialization_of_allEmbeddings (hasLocalMonomializationAtAllEmbeddings_fieldRange Y hS.2.2.1))

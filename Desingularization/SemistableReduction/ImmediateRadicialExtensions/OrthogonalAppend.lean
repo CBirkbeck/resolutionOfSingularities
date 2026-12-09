@@ -61,6 +61,7 @@ def finAddPiEquiv (a b p : ℕ) : (Fin (a + b) → Fin p) ≃ (Fin a → Fin p) 
   left_inv I := Fin.append_castAdd_natAdd
   right_inv q := by ext <;> simp
 
+omit [CharP K p] hp in
 lemma basisMonomial_append (I : Fin (a + b) → Fin p) :
     basisMonomial (Fin.append x W) I = basisMonomial x (finAddPiEquiv a b p I).1 * basisMonomial W (finAddPiEquiv a b p I).2 := by
   simp [basisMonomial, Fin.prod_univ_add, finAddPiEquiv]
@@ -73,6 +74,7 @@ theorem isOrthogonal_append (hx : IsValueIndependent p v x) (hW : ∀ i, v (W i)
   convert this using 2 with I
   simp [basisMonomial_append]
 
+omit [CharP K p] in
 theorem exists_approx_basisMonomial_append (hx : IsValueIndependent p v x) (hxa : ∀ g, g ≠ 0 → IsMonomialValue p v x (v g))
     (hWa : ∀ u, v u ≤ 1 → ∃ a : (Fin b → Fin p) → K, (∀ I, v (a I) ≤ 1) ∧
         v (u - ∑ I, basisMonomial W I * a I ^ p) < 1)
@@ -97,7 +99,7 @@ theorem exists_approx_basisMonomial_append (hx : IsValueIndependent p v x) (hxa 
       (by simp)]
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun J _ => ?_
-    simp only [if_true, mul_pow, hm]
+    simp only [ite_true, mul_pow, hm]
     ring
   rw [hsum]
   have : g - m * ∑ J, basisMonomial W J * e J ^ p = m * (g / m - ∑ J, basisMonomial W J * e J ^ p) := by

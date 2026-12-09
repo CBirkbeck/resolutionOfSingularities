@@ -62,10 +62,10 @@ theorem zariskiChartRankAtCenterPoints_of_kunzRegularity (hK : ∀ (p : ℕ) [Fa
     [IsLocalRing Λ] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDimAddPDegreeEqOnCenter Λ := by
   intro p _ κ _ _ red e m s t φ hB K _ _ hpK π U c R hR h1
   obtain ⟨q, hq, rfl⟩ := hR
-  haveI := hq
-  haveI : IsNoetherianRing Λ := hB.noeth
-  haveI : IsNoetherianRing c.A := by
-    haveI : Algebra.FiniteType Λ c.A := (Subalgebra.fg_iff_finiteType c.A).1 c.chart.1
+  have := hq
+  have : IsNoetherianRing Λ := hB.noeth
+  have : IsNoetherianRing c.A := by
+    have : Algebra.FiniteType Λ c.A := (Subalgebra.fg_iff_finiteType c.A).1 c.chart.1
     exact Algebra.FiniteType.isNoetherianRing Λ c.A
   set x : c.A := ∏ i, c.xA i ^ c.C.α i with hx
   have hxι : c.fch.ι x = Ideal.Quotient.mk _ c.C.monomial := by
@@ -82,13 +82,13 @@ theorem zariskiChartRankAtCenterPoints_of_kunzRegularity (hK : ∀ (p : ℕ) [Fa
     rw [SetLike.mem_coe, e1]
     exact Submodule.smul_mem _ _ (Submodule.subset_span rfl)
   obtain ⟨hch, d, b, hb, hdim⟩ := exists_isPBasis_residueField_krullDim_add_eq (p := p) c.fch hxι q hxq (hK p)
-  letI : Algebra c.A (localizationAt c.A q) := (Subalgebra.inclusion (le_localizationAt c.A q)).toRingHom.toAlgebra
-  haveI := isLocalization_atPrime_localizationAt (Λ := Λ) (K := K) hq
-  haveI : IsLocalRing (localizationAt c.A q) := IsLocalization.AtPrime.isLocalRing _ q
+  let : Algebra c.A (localizationAt c.A q) := (Subalgebra.inclusion (le_localizationAt c.A q)).toRingHom.toAlgebra
+  have := isLocalization_atPrime_localizationAt (Λ := Λ) (K := K) hq
+  have : IsLocalRing (localizationAt c.A q) := IsLocalization.AtPrime.isLocalRing _ q
   let eR : Localization.AtPrime q ≃+* localizationAt c.A q :=
     (IsLocalization.algEquiv q.primeCompl (Localization.AtPrime q) (localizationAt c.A q)).toRingEquiv
   let eK : q.ResidueField ≃+* ResidueField (localizationAt c.A q) := ResidueField.mapEquiv eR
-  haveI : CharP (ResidueField (localizationAt c.A q)) p := charP_of_ringEquiv eK
+  have : CharP (ResidueField (localizationAt c.A q)) p := charP_of_ringEquiv eK
   refine ⟨inferInstance, inferInstance, d, fun i => eK (b i), isPBasis_map_ringEquiv eK hb, ?_⟩
   rw [← ringKrullDim_eq_of_ringEquiv eR]
   exact hdim

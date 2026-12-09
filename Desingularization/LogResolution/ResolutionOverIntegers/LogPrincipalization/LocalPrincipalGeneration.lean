@@ -107,7 +107,7 @@ theorem exists_mem_map_eq_span_singleton_of_fg {𝔞 : Ideal B} (hfg : 𝔞.FG) 
       exact (IsLocalRing.maximalIdeal.isMaximal L).ne_top ((Ideal.eq_top_iff_one _).mpr this)
     have hy' : y = 0 := hu.mul_right_eq_zero.mp hy0
     exact ⟨0, 𝔞.zero_mem, by rw [hy, hy', map_zero]⟩
-  · push_neg at hall
+  · push Not at hall
     obtain ⟨z, hz, hzm⟩ := hall
     obtain ⟨g, hg, rfl⟩ := Finset.mem_image.mp hz
     have hcu : IsUnit (c (algebraMap B L g)) := by

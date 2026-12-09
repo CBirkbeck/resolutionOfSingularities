@@ -12,6 +12,7 @@ section
 variable (L : LocalAlgebraInputs k)
 include L
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_subset_spanIn_of_isCoherentIdeal {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {J : Desingularization.LogRegularModels.IdealSheaf k K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal F.X J)
     {R S : Subalgebra k K} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s) (lS : BirationalAlgebra.IsLocalSubalgebra S) (hSR : Desingularization.LogRegularModels.Dominates S R) :
     Desingularization.LogRegularModels.pullback F.X J R ⊆ R ∧ (∀ f ∈ Desingularization.LogRegularModels.pullback F.X J R, f ∈ Desingularization.LogRegularModels.pullback F.X J S) ∧ Desingularization.LogRegularModels.pullback F.X J S ⊆ Desingularization.LogRegularModels.spanIn S (Desingularization.LogRegularModels.pullback F.X J R) := by

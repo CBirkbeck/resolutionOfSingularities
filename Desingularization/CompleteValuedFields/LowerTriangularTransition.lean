@@ -14,10 +14,10 @@ lemma blockTriangular_of_isLowerTriangular {A : Matrix (Fin n) (Fin n) K} (h : I
   fun i j hij => h i j hij
 
 lemma isLowerTriangular_mul {A B : Matrix (Fin n) (Fin n) K} (hA : IsLowerTriangular A) (hB : IsLowerTriangular B) : IsLowerTriangular (A * B) :=
-  fun a c hac => (blockTriangular_of_isLowerTriangular hA).mul (blockTriangular_of_isLowerTriangular hB) hac
+  fun _ _ hac => (blockTriangular_of_isLowerTriangular hA).mul (blockTriangular_of_isLowerTriangular hB) hac
 
 lemma isLowerTriangular_inv {A : Matrix (Fin n) (Fin n) K} (hA : IsLowerTriangular A) (hd : A.det ≠ 0) : IsLowerTriangular A⁻¹ := by
-  haveI := A.invertibleOfIsUnitDet (isUnit_iff_ne_zero.mpr hd)
+  have := A.invertibleOfIsUnitDet (isUnit_iff_ne_zero.mpr hd)
   exact fun a c hac => Matrix.blockTriangular_inv_of_blockTriangular (blockTriangular_of_isLowerTriangular hA) hac
 
 lemma mul_diag_of_isLowerTriangular {A B : Matrix (Fin n) (Fin n) K} (hA : IsLowerTriangular A) (hB : IsLowerTriangular B) (a : Fin n) :
@@ -136,7 +136,7 @@ lemma isLowerTriangular_map_of_isSeparableTriangularFrame {r' : ℕ} {b' : Fin r
     (T : G.E →+* H) : IsLowerTriangular (M.map T) := fun a c h => by simp [hF.1 a c h]
 
 lemma det_ne_zero_of_isSeparableTriangularFrame {r' : ℕ} {b' : Fin r' → G.E} (hF : IsSeparableTriangularFrame G β k M b') : M.det ≠ 0 := by
-  rw [Matrix.det_of_lowerTriangular M (blockTriangular_of_isLowerTriangular (fun a c h => hF.1 a c h))]
+  rw [Matrix.det_of_isLowerTriangular M (blockTriangular_of_isLowerTriangular (fun a c h => hF.1 a c h))]
   refine Finset.prod_ne_zero_iff.mpr fun a _ => ?_
   obtain ⟨c, hc, hM⟩ := hF.2.1 a
   rw [hM]; exact (map_ne_zero (G.ψ.comp (algebraMap P G.O))).mpr hc

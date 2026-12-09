@@ -12,6 +12,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteS
 def fiberInPolydisc (w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (z : Fin j → P) : Set (Fin j → P) :=
   {a | InOpenUnitPolydisc a ∧ ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a (w m) = z m}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma mem_fiberInPolydisc {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {z a : Fin j → P} : a ∈ fiberInPolydisc w z ↔ Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a ∧ evalPoint w a = z := by
   simp only [fiberInPolydisc, Set.mem_ofPred_eq, funext_iff, evalPoint]
 
@@ -33,7 +34,7 @@ lemma encard_evalPoint_artinSchreierSubst_preimage_le (a : Fin j) (π : P) (y : 
     · subst h; exact hbb
     · have e1 := congrFun hb.2 m; have e2 := congrFun hb'.2 m
       rw [evalPoint_artinSchreierSubst a π hb.1] at e1; rw [evalPoint_artinSchreierSubst a π hb'.1] at e2
-      simp only [h, if_false] at e1 e2
+      simp only [h, ite_false] at e1 e2
       rw [e1, e2]
 
 lemma encard_evalPoint_artinSchreierSubst_preimage_eq [IsAlgClosed P] [CharP P p] (a : Fin j) {π : P} (hπ0 : π ≠ 0) (hπ1 : ‖π‖ < 1)
@@ -52,7 +53,7 @@ lemma encard_evalPoint_artinSchreierSubst_preimage_eq [IsAlgClosed P] [CharP P p
       · funext m
         by_cases h : m = a
         · subst h; simp
-        · have := congrFun he m; rw [evalPoint_artinSchreierSubst a π hb] at this; simp only [h, if_false] at this
+        · have := congrFun he m; rw [evalPoint_artinSchreierSubst a π hb] at this; simp only [h, ite_false] at this
           rw [Function.update_of_ne h, this]
     · rintro ⟨x, hx, rfl⟩
       have hxD : ‖x‖ < 1 := norm_lt_one_of_pow_sub_mul_eq hc1 (hy a) hx
@@ -65,7 +66,7 @@ lemma encard_evalPoint_artinSchreierSubst_preimage_eq [IsAlgClosed P] [CharP P p
       funext m
       by_cases h : m = a
       · subst h; simpa using hx
-      · rw [if_neg h, Function.update_of_ne h]
+      · rw [ite_eq_right h, Function.update_of_ne h]
   rw [hset, Set.InjOn.encard_image, encard_artinSchreierPoly_solutions_eq (pow_ne_zero _ hπ0)]
   intro x _ x' _ hxx
   have := congrFun hxx a

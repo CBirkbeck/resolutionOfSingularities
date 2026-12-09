@@ -26,11 +26,11 @@ lemma lineTaylorMap_algebraMap (i : Fin j) (s c : P) :
     MvPowerSeries.algebraMap_apply
   rw [coeff_lineTaylorMap, lineTaylorCoeff_algebraMap, hA, coeff_C]
   by_cases h : K i = 0
-  · rw [if_pos h, hasseDeriv_algebraMap]
+  · rw [ite_eq_left h, hasseDeriv_algebraMap]
     by_cases h0 : K = 0
     · subst h0; simp
-    · rw [if_neg h0, if_neg (fun h' => h0 ((eq_zero_iff_erase_eq_zero_and_apply_eq_zero i K).2 ⟨h', h⟩))]
-  · rw [if_neg h, hasseDeriv_zero, if_neg (fun h' => h ((eq_zero_iff_erase_eq_zero_and_apply_eq_zero i K).1 h').2)]
+    · rw [ite_eq_right h0, ite_eq_right (fun h' => h0 ((eq_zero_iff_erase_eq_zero_and_apply_eq_zero i K).2 ⟨h', h⟩))]
+  · rw [ite_eq_right h, hasseDeriv_zero, ite_eq_right (fun h' => h ((eq_zero_iff_erase_eq_zero_and_apply_eq_zero i K).1 h').2)]
 
 lemma lineTaylorMap_add (i : Fin j) (s : P) (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : lineTaylorMap T i s (f + g) = lineTaylorMap T i s f + lineTaylorMap T i s g := by
   refine MvPowerSeries.ext (fun K => ?_)
@@ -54,25 +54,25 @@ lemma lineTaylorCoeff_coord {β : Fin j → Desingularization.NonarchimedeanAnal
     lineTaylorCoeff T i s (β m) n = if n = 0 then β m else if n = 1 ∧ m = i then 1 else 0 := by
   have hc := hT.1
   by_cases hn : n = 0
-  · subst hn; rw [lineTaylorCoeff_zero_eq_self hc, if_pos rfl]
-  rw [if_neg hn]
+  · subst hn; rw [lineTaylorCoeff_zero_eq_self hc, ite_eq_left rfl]
+  rw [ite_eq_right hn]
   unfold lineTaylorCoeff
   by_cases h1 : n = 1 ∧ m = i
   · obtain ⟨rfl, rfl⟩ := h1
-    rw [if_pos ⟨rfl, rfl⟩]
+    rw [ite_eq_left ⟨rfl, rfl⟩]
     rw [Finset.Nat.antidiagonal_succ]
-    simp [hasseDerivAlong_coord hT, hasseDerivAlong_one, hasseDerivAlong_order_zero_eq_self hc]
+    simp [hasseDerivAlong_coord hT, hasseDerivAlong_order_zero_eq_self hc]
     rw [← add_smul, sub_add_cancel, one_smul]
-  · rw [if_neg h1]
+  · rw [ite_eq_right h1]
     refine Finset.sum_eq_zero (fun x hx => ?_)
     rw [mem_antidiagonal] at hx
     rw [hasseDerivAlong_coord hT]
     by_cases hb : x.2 = 0
-    · rw [if_pos hb, hasseDerivAlong_coord hT, if_neg (by omega)]
-      rw [if_neg (fun h => h1 ⟨by omega, h.2⟩), smul_zero]
-    · rw [if_neg hb]
+    · rw [ite_eq_left hb, hasseDerivAlong_coord hT, ite_eq_right (by omega)]
+      rw [ite_eq_right (fun h => h1 ⟨by omega, h.2⟩), smul_zero]
+    · rw [ite_eq_right hb]
       split_ifs with h2
-      · rw [hasseDerivAlong_one, if_neg (by omega), smul_zero]
+      · rw [hasseDerivAlong_one, ite_eq_right (by omega), smul_zero]
       · rw [hasseDerivAlong_zero, smul_zero]
 
 lemma isTaylorExpansionInCoords_lineTaylorAlgHom {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hT : IsTaylorExpansionInCoords β T) (i : Fin j) (s : P) :
@@ -86,28 +86,28 @@ lemma isTaylorExpansionInCoords_lineTaylorAlgHom {β : Fin j → Desingularizati
     refine MvPowerSeries.ext (fun K => ?_)
     rw [coeff_lineTaylorMap, lineTaylorCoeff_coord hT, map_add, coeff_C, coeff_X]
     by_cases h0 : K i = 0
-    · rw [if_pos h0, erase_eq_self_of_apply_eq_zero i K h0]
+    · rw [ite_eq_left h0, erase_eq_self_of_apply_eq_zero i K h0]
       show coeff K (T (β m)) = _
       rw [hT.2 m, map_add, coeff_C, coeff_X]
-    · rw [if_neg h0]
+    · rw [ite_eq_right h0]
       have hK0 : K ≠ 0 := fun h => h0 (by simp [h])
-      rw [if_neg hK0, zero_add]
+      rw [ite_eq_right hK0, zero_add]
       by_cases h1 : K i = 1 ∧ m = i
       · obtain ⟨hk, rfl⟩ := h1
-        rw [if_pos ⟨hk, rfl⟩, hasseDeriv_one]
+        rw [ite_eq_left ⟨hk, rfl⟩, hasseDeriv_one]
         have : K.erase m = 0 ↔ K = Finsupp.single m 1 := by
           constructor
           · intro h; rw [← erase_add_single_apply m K, h, hk, zero_add]
           · rintro rfl; simp
         by_cases h2 : K.erase m = 0
-        · rw [if_pos h2, if_pos (this.1 h2)]
-        · rw [if_neg h2, if_neg (fun h => h2 (this.2 h))]
-      · rw [if_neg h1, hasseDeriv_zero, if_neg]
+        · rw [ite_eq_left h2, ite_eq_left (this.1 h2)]
+        · rw [ite_eq_right h2, ite_eq_right (fun h => h2 (this.2 h))]
+      · rw [ite_eq_right h1, hasseDeriv_zero, ite_eq_right]
         rintro rfl
         apply h1
         by_cases hm : m = i
         · subst hm; simp at h0 ⊢
-        · simp [Finsupp.single_apply, Ne.symm hm] at h0
+        · simp [Ne.symm hm] at h0
 
 lemma lineTaylorCoeff_eq_hasseDerivAlong {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hT : IsTaylorExpansionInCoords β T) (huniq : ∀ T', IsTaylorExpansionInCoords β T' → T' = T)
     (i : Fin j) (s : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (n : ℕ) : lineTaylorCoeff T i s f n = hasseDerivAlong T i n f := by
@@ -132,14 +132,14 @@ lemma bernstein_coeffs_eq_zero_of_sum_eq_zero {R : Type*} [CommRing R] (n : ℕ)
     have := congrArg (fun Q => Polynomial.coeff Q a) h
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single a] at this
-    · rw [mul_assoc, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow_mul', if_pos le_rfl,
+    · rw [mul_assoc, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow_mul', ite_eq_left le_rfl,
         Nat.sub_self, Polynomial.coeff_zero_eq_eval_zero] at this
       simpa using this
     · intro b hb hba
       rw [mul_assoc, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow_mul']
       rcases lt_or_gt_of_ne hba with hlt | hgt
       · rw [ih b hlt (by omega), zero_mul]
-      · rw [if_neg (by omega), mul_zero]
+      · rw [ite_eq_right (by omega), mul_zero]
     · intro h'; exact absurd (Finset.mem_range.2 (by omega)) h'
 
 section
@@ -148,7 +148,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] {T : Desingularization.Nonarchim
 theorem hasseDerivAlong_hasseDerivAlong {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hT : IsTaylorExpansionInCoords β T) (huniq : ∀ T', IsTaylorExpansionInCoords β T' → T' = T)
     [Infinite P] (i : Fin j) (a b : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     hasseDerivAlong T i a (hasseDerivAlong T i b f) = ((a + b).choose a : P) • hasseDerivAlong T i (a + b) f := by
-  haveI : IsDomain (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := NoZeroDivisors.to_isDomain _
+  have : IsDomain (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := NoZeroDivisors.to_isDomain _
   set n := a + b with hn
   let e : ℕ → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun a' =>
     hasseDerivAlong T i a' (hasseDerivAlong T i (n - a') f) - ((n.choose a' : P) • hasseDerivAlong T i n f)

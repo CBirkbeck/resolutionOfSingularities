@@ -9,6 +9,7 @@ open MvPowerSeries
 section
 variable {E P : Type*} [Field E] [NormedField P] [IsUltrametricDist P] [Algebra E P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 theorem evalTsum_map_coe_eq_aeval (g : MvPolynomial (Fin j) E) (a : Fin j → P) :
     evalTsum a (MvPowerSeries.map (algebraMap E P) (g : MvPowerSeries (Fin j) E)) =
       MvPolynomial.aeval a g := by
@@ -33,6 +34,7 @@ end
 section
 variable {E : Type*} [NormedField E] [IsUltrametricDist E] {j : ℕ}
 
+omit [IsUltrametricDist E] in
 theorem exists_mvPolynomial_coeff_approx (f : MvPowerSeries (Fin j) E) (hf : IsRestricted f) {ε : ℝ} (hε : 0 < ε) :
     ∃ g : MvPolynomial (Fin j) E, ∀ I, ‖MvPolynomial.coeff I g‖ ≤ ‖coeff I f‖ ∧
       ‖coeff I f - MvPolynomial.coeff I g‖ < ε := by

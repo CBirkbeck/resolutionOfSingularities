@@ -87,6 +87,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
   {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {g : Ω} (hg : g ∈ S.ambientSubring) :
     g ∈ l := by
   obtain ⟨x, _, rfl⟩ := (show g ∈ S.S.map l.val from hg)
@@ -234,7 +235,7 @@ theorem dense_adjoin_nextCoord_of_taylorExpansionHasse (σ : ThickUniformization
   have hl : ∀ x ∈ σ.l, x ∈ valuationClosure w G := by
     intro x hx
     obtain ⟨_, _, hfr, -⟩ := rc.Sp.regm
-    haveI := hfr
+    have := hfr
     obtain ⟨A, B, -, hAB⟩ := IsFractionRing.div_surjective (A := rc.Sp.S) (⟨x, hx⟩ : σ.l)
     have hA : (((A : σ.l) : Ω)) ∈ rc.Sp.ambientSubring := Subalgebra.mem_map.2 ⟨A, A.2, rfl⟩
     have hB : (((B : σ.l) : Ω)) ∈ rc.Sp.ambientSubring := Subalgebra.mem_map.2 ⟨B, B.2, rfl⟩
@@ -276,7 +277,7 @@ variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Val
   {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω}
 
 theorem mem_valuationClosure_trans (A B : Subfield Ω) (h : ∀ x ∈ A, x ∈ valuationClosure w B) : ∀ x ∈ valuationClosure w A, x ∈ valuationClosure w B :=
-  fun x hx => valuationClosure_le w A (valuationClosure w B) h (isClosedForValuation_valuationClosure w B) hx
+  fun _ hx => valuationClosure_le w A (valuationClosure w B) h (isClosedForValuation_valuationClosure w B) hx
 
 theorem mutually_dense_adjoin_nextCoord_adjoin_U (hΩ : ThickLocalUniformization.IsCompleteValuation w) (hK : ∃ F : Subfield Ω, (F : Set Ω) = K₀)
     (σ : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (j : ℕ) (a : Ω) (rc : StepRecord p w σ.toUniformizationState) (hC : ExchangeStepData p w σ j a rc)
@@ -487,7 +488,7 @@ variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Val
 
 theorem bddAbove_multiplicativelyIndependentValues_card (κ : Subfield Ω) (L : IntermediateField κ Ω) (hv : Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w L)) :
     BddAbove {m | ∃ x : Fin m → L, Desingularization.MultiplicativelyIndependentValues (Desingularization.restrict w L) x} := by
-  haveI : Algebra.EssFiniteType κ L := hv.1
+  have : Algebra.EssFiniteType κ L := hv.1
   obtain ⟨N, hN⟩ := Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 κ L)
   refine ⟨N, ?_⟩
   rintro m ⟨x, hx⟩
@@ -508,7 +509,7 @@ theorem valuation_substitution_boundary (σ : ThickUniformizationState p w κ₀
       · exact absurd (h.trans hk) (Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.StepCompletionInclusions.boundary_ne_param rc.Sp i k)
       · exact absurd (h.trans hk) (Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.StepCompletionInclusions.boundary_ne_residueCoord rc.Sp i k)
     have e : (⟨rc.Sp.boundary p w i, Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ExchangeStepMonomialClosure.boundary_mem_ambientSubring rc.Sp i⟩ : rc.Sp.ambientSubring) = rc.wc := Subtype.ext h
-    rw [e, substitution_exchangeCoord_eq σ.toUniformizationState rc hHa hS, hl, if_pos rfl, h]
+    rw [e, substitution_exchangeCoord_eq σ.toUniformizationState rc hHa hS, hl, ite_eq_left rfl, h]
     have h1 : w (1 + rc.δ₀) = 1 := by
       rw [add_comm, Valuation.map_add_eq_of_lt_right w (by rw [map_one]; exact hδ), map_one]
     rw [show (rc.wc : Ω) + (rc.wc : Ω) * rc.δ₀ = (rc.wc : Ω) * (1 + rc.δ₀) by ring, map_mul, h1, mul_one]
@@ -614,7 +615,7 @@ theorem algebraicIndependentResidues_of_close {k₁ k₂ : Subfield Ω} {K₁ : 
 
 theorem bddAbove_algebraicIndependentResidues_card (κ : Subfield Ω) (L : IntermediateField κ Ω) (hv : Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w L)) :
     BddAbove {m | ∃ W : Fin m → L, Desingularization.AlgebraicIndependentResidues κ (Desingularization.restrict w L) W} := by
-  haveI : Algebra.EssFiniteType κ L := hv.1
+  have : Algebra.EssFiniteType κ L := hv.1
   obtain ⟨N, hN⟩ := Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 κ L)
   refine ⟨N, ?_⟩
   rintro m ⟨W, hW⟩
@@ -752,17 +753,17 @@ theorem taylorExpansionHasse_of_isCoordPBasis (hΩ : ThickLocalUniformization.Is
       intro ε hε
       refine ⟨1, fun M hM => ?_⟩
       have h0M : 0 ∈ range M := Finset.mem_range.2 (by omega)
-      rw [Finset.sum_ite_eq' (range M) 0 (fun _ => rc.sig g), if_pos h0M, sub_self, map_zero]
+      rw [Finset.sum_ite_eq' (range M) 0 (fun _ => rc.sig g), ite_eq_left h0M, sub_self, map_zero]
       exact hε
     have h1 : w (τf g - rc.sig g) ≤ w U := by
       refine valuation_le_of_valuationHasSum w (valuationHasSum_sub w (hτ g) hg0) (fun i => ?_)
       by_cases hi : i = 0
       · subst hi
-        simp only [if_true, pow_zero, mul_one, D']
+        simp only [ite_true, pow_zero, mul_one, D']
         have : (⟨rc.DDw 0 g, hpres 0 g g.2⟩ : rc.Sp.ambientSubring) = g := Subtype.ext (hHa.1 _ (hhat _ g.2))
         rw [this, sub_self, map_zero]
         exact zero_le
-      · rw [if_neg hi, sub_zero]
+      · rw [ite_eq_right hi, sub_zero]
         exact le_trans (hterm g i) (pow_le_of_le_one zero_le hU1.le hi)
     have e : τf g - g = (τf g - rc.sig g) + (rc.sig g - g) := by ring
     rw [e]
@@ -811,19 +812,19 @@ theorem taylorExpansionHasse_of_isCoordPBasis (hΩ : ThickLocalUniformization.Is
           show rc.DDw 1 (rc.wc : Ω) = 1
           rw [hHa.2.2.2.2.2.1, hl]; rfl)
         rw [e1, map_one]
-        simp only [Bool.false_eq_true, if_false]
+        simp only [Bool.false_eq_true, ite_false]
         ring
       · have e1 : (⟨rc.DDw 1 rc.wc, hpres 1 _ rc.wc.2⟩ : rc.Sp.ambientSubring) = rc.wc := Subtype.ext (by
           show rc.DDw 1 (rc.wc : Ω) = rc.wc
           rw [hHa.2.2.2.2.2.1, hl]; rfl)
         rw [e1]
-        simp only [if_true]
+        simp only [ite_true]
         have hw0 : (rc.wc : Ω) ≠ 0 := by
           rcases hHa.2.2.2.1 with ⟨_, i, hi⟩ | ⟨hf, _⟩
           · rw [hi]; exact fun h => rc.Sp.chart.2.1.1 i (Subtype.ext h)
           · rw [hl] at hf; exact absurd hf (by decide)
         have hs0 : rc.sig rc.wc ≠ 0 := by
-          rw [hsw, hl, if_pos rfl]
+          rw [hsw, hl, ite_eq_left rfl]
           have h1 : w (1 + rc.δ₀) = 1 := by
             rw [add_comm, Valuation.map_add_eq_of_lt_right w (by rw [map_one]; exact hδ), map_one]
           have h10 : (1 + rc.δ₀) ≠ 0 := by intro h; rw [h, map_zero] at h1; exact zero_ne_one h1

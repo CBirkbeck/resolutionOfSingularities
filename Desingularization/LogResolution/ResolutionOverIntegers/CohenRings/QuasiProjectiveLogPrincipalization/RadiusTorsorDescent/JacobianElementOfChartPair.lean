@@ -58,6 +58,7 @@ theorem exists_chart_pair_isJacobianElement (hB : FrobeniusLiftBase Λ p κ red 
   obtain ⟨D, hD⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.JacobianElements.exists_isJacobianElement Vp c c' hn L
   exact ⟨c, c', hn, L, D, hR'c', hAA, fun a ha ha' s hs => hσ ⟨a, ha⟩ s hs, hD⟩
 
+omit [IsLocalRing Λ] in
 theorem spanIn_singleton_eq_of_seminorm_eq (hM : ModelProperties Λ) (hPt : ValuativePointProperties Λ) (hVT : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ValuativeCriterion Λ) (hBig : TubeCoveredByUntiltPoints Vp t F)
     {W : PointSpace Λ K} (hW : IsSncInvariantOpen F W) {R : Subalgebra Λ K} (hRW : R ∈ W) (h1 : (1 : K) ∉ frameBoundaryIdeal F R)
     {a₁ a₂ : K} (h₁ : a₁ ∈ R) (h₂ : a₂ ∈ R) (h₂0 : a₂ ≠ 0)

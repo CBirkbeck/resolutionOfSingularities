@@ -15,7 +15,7 @@ theorem residue_prod {K : Type u} [NormedField K] [IsUltrametricDist K] {ι : Ty
     obtain ⟨h1, h2⟩ := ih fun j hj => h j (Finset.mem_insert_of_mem hj)
     have ha' := h a (Finset.mem_insert_self a s)
     rw [Finset.prod_insert ha, Finset.prod_insert ha, norm_mul, residue_mul ha' h1, h2]
-    exact ⟨mul_le_one₀ ha' (norm_nonneg _) h1, rfl⟩
+    exact ⟨(mul_le_of_le_one_left (norm_nonneg _) ha').trans h1, rfl⟩
 
 theorem residue_eval₂_eq_aeval_residue {K : Type u} [NormedField K] [IsUltrametricDist K] (K' : Subfield K)
     {σ : Type*} [Fintype σ] (G : MvPolynomial σ K') (Gb : MvPolynomial σ (residueSubfield K')) (z : σ → K)
@@ -35,7 +35,7 @@ theorem residue_eval₂_eq_aeval_residue {K : Type u} [NormedField K] [IsUltrame
     exact Finset.prod_congr rfl fun s _ => residue_pow (hz s) _
   have hterm : ∀ d, ‖((G.coeff d : K') : K) * ∏ s, z s ^ d s‖ ≤ 1 := fun d => by
     rw [norm_mul]
-    exact mul_le_one₀ (hG d) (norm_nonneg _) (hmon d).1
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hG d)).trans (hmon d).1
   have e1 : MvPolynomial.eval₂ K'.subtype z G =
       ∑ d ∈ S, ((G.coeff d : K') : K) * ∏ s, z s ^ d s := by
     rw [MvPolynomial.eval₂_eq']
@@ -69,8 +69,8 @@ theorem mapCoeffs_coeff {σ R S : Type*} [CommSemiring R] [CommSemiring S] (f : 
   rw [MvPolynomial.coeff_sum]
   simp only [MvPolynomial.coeff_monomial]
   by_cases hd : d ∈ p.support
-  · rw [Finset.sum_eq_single d (fun b _ hb => if_neg hb) (fun h => absurd hd h), if_pos rfl]
-  · rw [Finset.sum_eq_zero (fun b hb => if_neg (fun (h : b = d) => hd (h ▸ hb))),
+  · rw [Finset.sum_eq_single d (fun b _ hb => ite_eq_right hb) (fun h => absurd hd h), ite_eq_left rfl]
+  · rw [Finset.sum_eq_zero (fun b hb => ite_eq_right (fun (h : b = d) => hd (h ▸ hb))),
       MvPolynomial.notMem_support_iff.1 hd, hf0]
 
 theorem algebraicIndependent_residue_of_norm_coeff_le {K : Type u} [NormedField K] [IsUltrametricDist K] (K' : Subfield K) {m i : ℕ}
@@ -94,7 +94,7 @@ theorem algebraicIndependent_residue_of_norm_coeff_le {K : Type u} [NormedField 
     refine residue_eval₂_eq_aeval_residue K' (Y l) _ x hx (hY l) fun d => ?_
     rw [mapCoeffs_coeff f hf0]
     simp only [f]
-    rw [dif_pos (hY l d)]
+    rw [dite_eq_left (hY l d)]
   refine ⟨?_, fun l => ?_⟩
   · rw [algebraicIndependent_iff]
     intro Gb hGb

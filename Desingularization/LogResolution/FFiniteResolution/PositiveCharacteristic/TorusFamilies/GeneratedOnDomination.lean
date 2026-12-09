@@ -33,6 +33,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma inv_div_mem_of_isGeneratedOn (hB : SubalgebraSpecProperties k) {A : LocalizedFrame k} {N M : ℕ} {a b : IdealSheaf k A.K} {C₁ : Subalgebra k A.K}
     (hC₁U : spec C₁ ⊆ quotientOpen A N M a b) {f₀ g₀ : A.K} (hg0 : g₀ ≠ 0)
     (hGa : IsGeneratedOn C₁ (pullback A.space a) {f₀}) (hGb : IsGeneratedOn C₁ (pullback A.space b) {g₀}) : (g₀ / f₀)⁻¹ ∈ C₁ := by
@@ -44,6 +45,7 @@ lemma inv_div_mem_of_isGeneratedOn (hB : SubalgebraSpecProperties k) {A : Locali
   rw [hGb.2 R hR] at h2
   exact div_mem_of_mem_spanIn_singleton hg0 h2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma exists_dominates_of_mem_spec_normalizedAdjoinUnit (hB : SubalgebraSpecProperties k) (hNF : NormalizationFinite k) (hNI : NormalizationInvariant k) (hGrad : GradedSubalgebraProperties k) (hGL : InvariantChartDescends k)
     (hI : IdealSheafProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : IdealSheaf k A.K}
     (hc : IsCubeOneVariable A B i μ N) (hM : 0 < M) (G : TorusGrading k B.K 1)

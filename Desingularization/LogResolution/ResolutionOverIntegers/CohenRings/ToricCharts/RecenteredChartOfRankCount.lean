@@ -32,8 +32,8 @@ theorem toricChartOfRecentredChart_of_rankAddNumVarsEq (hCnt : RankAddNumVarsEqD
   have hcnt := hCnt p κ red ee m sb t ph hB K A' P (Q.map pb) (ToricChartCriterion.recentredUnits e σ) (pb α) Tb (r + c) hp hNb hΔ
   have hc : Tb.c = f + c := by omega
   have hJ : Ideal.span {((p : ℕ) : Tb.S), Tb.T.interiorCharacter} ≤ (⊥ : Ideal Tb.S).jacobson := by
-    haveI hcc : IsAdicComplete (Ideal.span {((p : ℕ) : Tb.S), Tb.T.interiorCharacter}) Tb.S := Tb.T.isAdicComplete_span_p_interiorCharacter
-    exact IsAdicComplete.le_jacobson_bot (I := Ideal.span {((p : ℕ) : Tb.S), Tb.T.interiorCharacter})
+    have hcc : IsAdicComplete (Ideal.span {((p : ℕ) : Tb.S), Tb.T.interiorCharacter}) Tb.S := Tb.T.isAdicComplete_span_p_interiorCharacter
+    exact (IsAdicComplete.le_jacobson (I := Ideal.span {((p : ℕ) : Tb.S), Tb.T.interiorCharacter})).trans_eq Ideal.jacobson_bot.symm
   have hFFmem : Tb.T.definingElement ∈ Ideal.span {((p : ℕ) : Tb.S), Tb.T.interiorCharacter} := by
     refine Ideal.mem_span_pair.mpr ⟨1, -Tb.T.g, ?_⟩
     unfold ToricChart.definingElement; ring

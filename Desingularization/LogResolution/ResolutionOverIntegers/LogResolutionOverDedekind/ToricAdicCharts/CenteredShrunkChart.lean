@@ -18,7 +18,7 @@ theorem existsCentredShrunkChart_of_chartAway (Λ : Type u) [CommRing Λ] [IsLoc
         Nonempty (ToricAdicChart p (away A s) C.Q C.e α β) ∧ IsBoundaryCompatibleChart π D (away A s) C.e α β ∧ unitMonomial C.e α ∈ nonUnitsIn R)
     (haway : ChartAway.{u}) : ExistsCentredShrunkChart Λ := by
   intro p _ κ _ _ red ee m₀ sb t ph hB K _ _ _ π m D A R Sg hp hA hR hSg hGen hpπ htπ h1 hGood hDfin hDdvr C
-  haveI : IsNoetherianRing Λ := hB.noeth
+  have : IsNoetherianRing Λ := hB.noeth
   obtain ⟨s₁, hs₁, hs₁R, α, β, ⟨T⟩, hbd, hnu⟩ :=
     hex p κ red ee m₀ sb t ph hB K π D A R Sg hp hA hR hSg hGen hpπ htπ h1 hGood hDfin hDdvr C
   obtain ⟨hch, hspec⟩ := (chartAxioms_of_isNoetherianRing Λ).away_chart hA hs₁ hs₁R.2.1

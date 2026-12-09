@@ -48,7 +48,7 @@ theorem residueTrdeg_add_one_le_fieldRange [CompleteSpace Ω] [Desingularization
     have hres3 : ∀ Q : MvPolynomial (Fin X.C₃.s) k, Q ≠ 0 → ‖aeval X.C₃.W Q‖ = 1 := fun Q hQ => by
       have := X.C₃.resIndep Q hQ
       have h2 : ‖aeval X.C₃.W Q‖₊ = 1 := this
-      rw [← coe_nnnorm, h2]; simp
+      rw [← coe_nnNorm, h2]; simp
     have hGc : ∀ j, G.coeff j = aeval X.C₃.W (F.coeff j) := fun j => by
       simp [G, Polynomial.coeff_map]
     have hGK : ∀ j, G.coeff j ∈ K := fun j => by rw [hGc]; exact aeval_mem hWK _
@@ -58,7 +58,7 @@ theorem residueTrdeg_add_one_le_fieldRange [CompleteSpace Ω] [Desingularization
     have hG0 : G ≠ 0 := by
       intro h0
       obtain ⟨j, hj⟩ : ∃ j, F.coeff j ≠ 0 := by
-        by_contra hc; push Not at hc; exact hF0 (Polynomial.ext hc)
+        by_contra hc; push Not at hc; exact hF0 (AddMonoidAlgebra.ext (Finsupp.ext hc))
       have := hres3 _ hj
       rw [← hGc, h0, Polynomial.coeff_zero, norm_zero] at this
       exact zero_ne_one this

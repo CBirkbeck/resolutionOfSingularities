@@ -37,6 +37,7 @@ def globalWeightedBlowupIdeal (A : LocalizedFrame k) {ξ : Subalgebra k A.K} {r 
   weightedBlowupIdeal (preimageIdeal A.space ρ (Desingularization.SemistableReduction.BirationalAlgebra.integralClosureIdeal (mulIdeal (powIdeal F'.π s) (powIdeal a d)))) (sumIdeal E) (closureIdeal ξ) e (2 * e)
 
 set_option maxHeartbeats 800000 in
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_globalWeightedBlowupIdeal_isRegularWithNormalCrossings (hB : SubalgebraSpectrumProperties k) (hI : IntegralClosureProperties k) (hId : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k) (hRB : NormalizedClosureProperties k) (hCS : ExistsChartBlowupSnc k)
     {A : LocalizedFrame k} {ξ : Subalgebra k A.K} {r c : ℕ} {E : Fin r → Desingularization.LogRegularModels.IdealSheaf k A.K} {φ σ : Desingularization.LogRegularModels.IdealSheaf k A.K}
     {K' : Type u} [Field K'] [Algebra k K'] {F' : Desingularization.LogRegularModels.TorusInvariantPair k K' A.j} {c' : PresentationChain F' F'.X} {ρ : ξ →ₐ[k] K'}

@@ -230,7 +230,7 @@ lemma IsGenericOver.exists_algEquiv_fixing_apply_eq [IsAlgClosed κ] {ι : Type}
     (h' : IsGenericOver k B a') : ∃ τ : κ ≃ₐ[k] κ, (∀ c ∈ B, τ c = c) ∧ ∀ i, τ (a i) = a' i := by
   obtain ⟨τ, hτ⟩ := exists_algEquiv_comp_eq (K := IntermediateField.adjoin k B)
     (R := MvPolynomial ι (IntermediateField.adjoin k B))
-    (by rw [MvPolynomial.trdeg_of_isDomain]; simpa using Cardinal.lt_aleph0_of_finite ι)
+    (by rw [MvPolynomial.trdeg_of_isDomain]; simp)
     (MvPolynomial.aeval a) (MvPolynomial.aeval a') h h'
   refine ⟨τ.restrictScalars k, fun c hc => τ.commutes ⟨c, IntermediateField.subset_adjoin k B hc⟩,
     fun i => by simpa using hτ (MvPolynomial.X i)⟩

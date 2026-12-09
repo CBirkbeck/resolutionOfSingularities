@@ -53,7 +53,7 @@ noncomputable def evalRestricted (ω : Fin m → P) (hω : ∀ l, ‖ω l‖ ≤
 noncomputable def specialization (hG : DeckTransformations.IsGaussVariables P w) (ω : Fin m → P) (hω : ∀ l, ‖ω l‖ ≤ 1) :
     (evalRingHom hG).range →+* P :=
   (evalRestricted ω hω).comp (RingEquiv.ofBijective (evalRingHom hG).rangeRestrict
-    ⟨fun a b h => evalRingHom_injective hG (congrArg Subtype.val h),
+    ⟨fun _ _ h => evalRingHom_injective hG (congrArg Subtype.val h),
       (evalRingHom hG).rangeRestrict_surjective⟩).symm.toRingHom
 
 lemma specialization_apply (hG : DeckTransformations.IsGaussVariables P w) (ω : Fin m → P) (hω : ∀ l, ‖ω l‖ ≤ 1) (c : restrictedSeries P m)
@@ -79,7 +79,7 @@ noncomputable def liftCoeffsToSubring (F : H[X]) : T[X] := by
 
 lemma liftCoeffsToSubring_map_subtype (F : H[X]) (hF : ∀ i, F.coeff i ∈ T) : (liftCoeffsToSubring T F).map T.subtype = F := by
   classical
-  apply Polynomial.ext
+  refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
   intro i
   rw [coeff_map, liftCoeffsToSubring, finsetSum_coeff]
   simp only [Polynomial.coeff_monomial_apply]

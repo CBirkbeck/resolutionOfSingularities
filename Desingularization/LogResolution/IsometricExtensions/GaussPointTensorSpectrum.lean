@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.FiberSystems.GaussNorm
 section
 variable {j : ℕ} {S : Type u} [NormedField S] [IsUltrametricDist S] (l : ℝ≥0)
 
+omit [IsUltrametricDist S] in
 lemma gaussNorm_C (s : S) : gaussNorm l (MvPolynomial.C s : MvPolynomial (Fin j) S) = ‖s‖₊ := by
   apply le_antisymm
   · apply gaussNorm_le_of_forall_weightedCoeffNorm_le
@@ -18,11 +19,12 @@ lemma gaussNorm_C (s : S) : gaussNorm l (MvPolynomial.C s : MvPolynomial (Fin j)
   · have := weightedCoeffNorm_le_gaussNorm l (MvPolynomial.C s : MvPolynomial (Fin j) S) 0
     simpa [weightedCoeffNorm] using this
 
+omit [IsUltrametricDist S] in
 lemma gaussNorm_X (m : Fin j) : gaussNorm l (MvPolynomial.X m : MvPolynomial (Fin j) S) = l := by
   apply le_antisymm
   · apply gaussNorm_le_of_forall_weightedCoeffNorm_le
     intro I
-    rw [weightedCoeffNorm, MvPolynomial.coeff_X']
+    rw [weightedCoeffNorm, MvPolynomial.coeff_X]
     split_ifs with h
     · subst h; simp
     · simp
@@ -105,7 +107,7 @@ theorem exists_isGaussPoint_realizing_tensorSpectrum (hAmb : Desingularization.N
       simp only [MvPolynomial.eval₂_X]
     by_cases hI : I ∈ F.support
     · have hcoeff : F₀.coeff I = c I := by
-        simp [F₀, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, hI]
+        simp [F₀, MvPolynomial.coeff_monomial, hI]
       have h2 := weightedCoeffNorm_le_gaussNorm lN F₀ I
       rw [weightedCoeffNorm, hcoeff] at h2
       rw [← hev, hΨ1, ← hc I, hφ]

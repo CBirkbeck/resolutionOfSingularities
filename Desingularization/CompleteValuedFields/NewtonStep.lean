@@ -32,6 +32,7 @@ theorem NewtonHypotheses.valueVectorAt_taylor_bound [CompleteSpace P] (h : Newto
 noncomputable def newtonStep (F : Fin j → MvPowerSeries (Fin j) P) (a : Fin j → P) : Fin j → P :=
   a - (jacobianMatrixAt F a)⁻¹.mulVec (valueVectorAt F a)
 
+omit [IsUltrametricDist P] in
 theorem NewtonHypotheses.jacobianMatrixAt_mulVec_newtonStep_sub (h : NewtonHypotheses F M c) (a : Fin j → P) (ha : ∀ m, ‖a m‖ ≤ 1) :
     (jacobianMatrixAt F a).mulVec (newtonStep F a - a) = -valueVectorAt F a := by
   have hu : IsUnit (jacobianMatrixAt F a).det := by

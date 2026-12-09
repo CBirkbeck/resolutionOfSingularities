@@ -53,10 +53,10 @@ theorem exists_isTower_succ (hE : LetterExtendsUpTower.{u}) (hL : HasIsometricGa
     have hr : maxValueBelow v (fun l => if l = N then (fun o : Option (Fin n) => o.elim τ μ) else ν l) l = maxValueBelow v ν l := by
       simp only [maxValueBelow, hX]
     rcases Nat.lt_succ_iff_lt_or_eq.1 hl with hl | hl
-    · simp only [show l ≠ N + 1 by omega, show l + 1 ≠ N + 1 by omega, show l ≠ N by omega, if_false, hX, hr]
+    · simp only [show l ≠ N + 1 by omega, show l + 1 ≠ N + 1 by omega, show l ≠ N by omega, ite_false, hX, hr]
       exact hT.2 l hl
     · subst hl
-      simp only [show l ≠ l + 1 by omega, if_true, hX, hr]
+      simp only [show l ≠ l + 1 by omega, ite_true, hX, hr]
       refine ⟨⟨𝒜.le_trans _ _ _ hj₀ hj₁, lt_of_le_of_lt hrr hrτ, hτ2,
         hs _ (Finset.mem_union_left _ (Finset.mem_union_left _
           (Finset.mem_union_right _ (Finset.mem_singleton_self τ)))),
@@ -69,7 +69,7 @@ theorem exists_isTower_succ (hE : LetterExtendsUpTower.{u}) (hL : HasIsometricGa
           (Finset.mem_image_of_mem _ (Finset.mem_univ a))))⟩
   · simpa using hrτ
   · intro ψ hψ
-    simp only [if_true, Option.elim] at hψ ⊢
+    simp only [ite_true, Option.elim] at hψ ⊢
     exact hs ψ (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
       (Finset.mem_union_right _ hψ))))
 

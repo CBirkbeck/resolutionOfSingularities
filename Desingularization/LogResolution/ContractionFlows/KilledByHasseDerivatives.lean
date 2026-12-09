@@ -24,7 +24,7 @@ lemma choose_mul_charPow_add_eq_one (N a b : ℕ) (hb : b < p ^ N) : ((a * p ^ N
   have := congrArg (fun F => Polynomial.coeff F b) h1
   simp only [Polynomial.coeff_one_add_X_pow] at this
   rw [this, h2, add_mul, one_mul, Polynomial.coeff_add, Polynomial.coeff_one_add_X_pow, mul_assoc,
-    Polynomial.coeff_X_pow_mul', if_neg (by omega)]
+    Polynomial.coeff_X_pow_mul', ite_eq_right (by omega)]
   simp
 
 lemma choose_succ_mul_charPow_charPow (N k : ℕ) : (((k + 1) * p ^ N).choose (p ^ N) : R) = k + 1 := by
@@ -110,6 +110,7 @@ lemma isKilledByHasseDerivatives_succ_of_hasseDeriv_eq_zero (i : Fin j) (N : ℕ
     rw [hc, one_smul] at h1
     exact h1.symm
 
+omit [CharP P p] [Infinite P] hT huniq in
 lemma isKilledByHasseDerivatives_and_hasseDerivAlong_eq_zero (i : Fin j) (N : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hf : IsKilledByHasseDerivatives T i (p ^ (N + 1)) f) :
     IsKilledByHasseDerivatives T i (p ^ N) f ∧ hasseDerivAlong T i (p ^ N) f = 0 := by
   have hp := (Fact.out : p.Prime)
@@ -160,10 +161,10 @@ lemma isKilledByHasseDerivatives_mul (i : Fin j) (q : ℕ) {f g : Desingularizat
   · rw [hasseDerivAlong_eq_zero_of_isKilledByHasseDerivatives hf h (by omega), zero_mul]
 
 lemma isKilledByHasseDerivatives_algebraMap (i : Fin j) (q : ℕ) (c : P) : IsKilledByHasseDerivatives T i q (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) c) :=
-  fun n h0 _ => by show hasseDerivAlong T i n _ = 0; rw [hasseDerivAlong_algebraMap, if_neg (by omega)]
+  fun n h0 _ => by show hasseDerivAlong T i n _ = 0; rw [hasseDerivAlong_algebraMap, ite_eq_right (by omega)]
 
 lemma isKilledByHasseDerivatives_C (i : Fin j) (q : ℕ) (c : P) : IsKilledByHasseDerivatives T i q (C c) :=
-  fun n h0 _ => by show hasseDerivAlong T i n _ = 0; rw [hasseDerivAlong_C, if_neg (by omega)]
+  fun n h0 _ => by show hasseDerivAlong T i n _ = 0; rw [hasseDerivAlong_C, ite_eq_right (by omega)]
 
 lemma isKilledByHasseDerivatives_one (i : Fin j) (q : ℕ) : IsKilledByHasseDerivatives T i q (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   simpa using isKilledByHasseDerivatives_algebraMap (T := T) i q 1
@@ -172,7 +173,7 @@ lemma isKilledByHasseDerivatives_of_le (i : Fin j) {q q' : ℕ} (h : q' ≤ q) {
   fun n h0 hn => hf n h0 (by omega)
 
 lemma hasseDerivAlong_mul_of_isKilledByHasseDerivatives (hT1 : ∀ f, constantCoeff (T f) = f) (i : Fin j) (q : ℕ) (hq : 0 < q) {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
-    (hf : IsKilledByHasseDerivatives T i q f) (hg : IsKilledByHasseDerivatives T i q g) :
+    (hf : IsKilledByHasseDerivatives T i q f) (_ : IsKilledByHasseDerivatives T i q g) :
     hasseDerivAlong T i q (f * g) = hasseDerivAlong T i q f * g + f * hasseDerivAlong T i q g := by
   rw [hasseDerivAlong_mul, Finset.sum_eq_add_of_mem (q, 0) (0, q) (by simp) (by simp)
     (by simp; omega)]

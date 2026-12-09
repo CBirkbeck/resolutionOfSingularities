@@ -12,7 +12,7 @@ theorem isAdicComplete_of_le {R : Type*} [CommRing R] [IsLocalRing R] [IsNoether
     (hc : IsAdicComplete (maximalIdeal R) R) (J : Ideal R) (hJ : J ≤ maximalIdeal R) :
     IsAdicComplete J R := by
   have hJt : J ≠ ⊤ := ne_top_of_le_ne_top (maximalIdeal.isMaximal R).ne_top hJ
-  haveI := IsHausdorff.of_isLocalRing J R hJt
+  have := IsHausdorff.of_isLocalRing J R hJt
   refine { prec' := fun f hf => ?_ }
   have hmono : ∀ a : ℕ, (J ^ a • ⊤ : Submodule R R) ≤ (maximalIdeal R ^ a • ⊤ : Submodule R R) :=
     fun a => Submodule.smul_mono_left (Ideal.pow_right_mono hJ a)
@@ -51,6 +51,7 @@ theorem isNoetherianRing_of_frobeniusLiftBase (hB : FrobeniusLiftBase Λ p κ re
 theorem p_mem_maximalIdeal (hB : FrobeniusLiftBase Λ p κ red s t φ) : (p : Λ) ∈ maximalIdeal Λ := by
   rw [hB.maxl]; exact Ideal.subset_span (Set.mem_insert _ _)
 
+omit [CommRing Λ] [IsLocalRing Λ] in
 private theorem ncard_range_le (t : Fin m → Λ) : (Set.range t).ncard ≤ m := by
   rw [← Set.image_univ]
   exact (Set.ncard_image_le Set.finite_univ).trans (by simp [Set.ncard_univ])
@@ -67,7 +68,7 @@ theorem isRegularLocalRing (hB : FrobeniusLiftBase Λ p κ red s t φ) : IsRegul
   exact_mod_cast hB.spanFinrank_maximalIdeal_le
 
 theorem isDomain (hB : FrobeniusLiftBase Λ p κ red s t φ) : IsDomain Λ := by
-  haveI := hB.isRegularLocalRing
+  have := hB.isRegularLocalRing
   exact Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain Λ
 
 theorem p_ne_zero (hB : FrobeniusLiftBase Λ p κ red s t φ) : (p : Λ) ≠ 0 := by
@@ -83,7 +84,7 @@ theorem p_ne_zero (hB : FrobeniusLiftBase Λ p κ red s t φ) : (p : Λ) ≠ 0 :
   omega
 
 theorem charZero (hB : FrobeniusLiftBase Λ p κ red s t φ) : CharZero Λ := by
-  haveI := hB.isDomain
+  have := hB.isDomain
   refine charZero_of_inj_zero fun n hn => ?_
   by_contra hne
   obtain ⟨k, n', hn', rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hne p (Fact.out : p.Prime).ne_one
@@ -99,7 +100,7 @@ theorem charZero (hB : FrobeniusLiftBase Λ p κ red s t φ) : CharZero Λ := by
   · exact hu.ne_zero h
 
 theorem isSMulRegular_p (hB : FrobeniusLiftBase Λ p κ red s t φ) : IsSMulRegular Λ (p : Λ) := by
-  haveI := hB.isDomain
+  have := hB.isDomain
   intro a b hab
   exact mul_left_cancel₀ hB.p_ne_zero hab
 

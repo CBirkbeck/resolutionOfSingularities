@@ -106,7 +106,7 @@ theorem isUnitMultiple_rescaleFamily_compExpansion (β : PowerSeriesHom k K σ�
   · rw [hUc]
     exact hasCoeffsIn_mul (hasCoeffsIn_mul hUm (hKH _ (hu _))) (hasCoeffsIn_pow hW _) _
   · have h0 : Finsupp.sumFinsuppEquivProdFinsupp (0 : σ₁ ⊕ σ₂ →₀ ℕ) = (0, 0) := by
-      ext a <;> simp [Finsupp.fst_sumFinsuppEquivProdFinsupp, Finsupp.snd_sumFinsuppEquivProdFinsupp]
+      ext a <;> simp
     rw [← coeff_zero_eq_constantCoeff_apply, hUc, h0, map_zero Finsupp.degree, pow_zero, mul_one,
       coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply, hu1, map_one, mul_one, hUm1]
   · ext d

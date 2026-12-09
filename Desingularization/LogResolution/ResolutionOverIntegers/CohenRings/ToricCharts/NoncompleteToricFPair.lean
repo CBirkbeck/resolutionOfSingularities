@@ -54,8 +54,7 @@ theorem frobenius_finite_of_isRelativelyPerfect {p : ℕ} [Fact p.Prime] {A B : 
     exact AddSubmonoid.subset_closure ⟨algebraMap A B α, algebraMap A B u,
       Finset.mem_coe.2 (Finset.mem_image_of_mem _ (Finset.mem_coe.1 hu)), rfl⟩
   obtain ⟨t, rfl⟩ := hbij.2 z
-  induction t using TensorProduct.induction_on with
-  | zero => rw [map_zero]; exact zero_mem _
+  induction t using TensorProduct.inductionOn with
   | tmul b a =>
     rw [hρ b a, ← frobenius_def]
     exact ToricCompletedBaseChange.mul_mem_frobeniusSpan _ _ _ _ (hmap a)

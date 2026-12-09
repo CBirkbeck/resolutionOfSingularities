@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.GaussPointIs
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma subst_elim_subst_X_inl {σ τ : Type} [Finite σ] [Finite τ] (f : MvPowerSeries σ P) :
     subst (Sum.elim (fun m => (X m : MvPowerSeries σ P)) (fun _ : τ => 0))
       (subst (fun m => (X (Sum.inl m) : MvPowerSeries (σ ⊕ τ) P)) f) = f := by
@@ -30,19 +31,23 @@ lemma isBounded_of_isBounded_subst_X_inl {σ τ : Type} [Finite σ] [Finite τ] 
     · exact coeffsNormLeOne_zero
   rw [← subst_elim_subst_X_inl (τ := τ) f]; exact isBdd_subst h2 h2i hf
 
+omit [IsUltrametricDist P] in
 lemma supNorm_map {σ : Type} (g : P →+* P) (hg : ∀ x, ‖g x‖ = ‖x‖) (f : MvPowerSeries σ P) :
     Desingularization.NonarchimedeanAnalysis.supNorm (MvPowerSeries.map g f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm; congr 1; funext I; rw [coeff_map, hg]
 
+omit [IsUltrametricDist P] in
 lemma isBounded_map_of_norm_eq {σ : Type} (g : P →+* P) (hg : ∀ x, ‖g x‖ = ‖x‖) {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (MvPowerSeries.map g f) := by
   obtain ⟨C, hC⟩ := hf; exact ⟨C, fun I => by rw [coeff_map, hg]; exact hC I⟩
 
+omit [IsUltrametricDist P] in
 lemma subst_sum_smul {σ τ : Type} [Finite σ] {a : σ → MvPowerSeries τ P} (ha : HasSubst a) {r : ℕ}
     (c : Fin r → P) (F : Fin r → MvPowerSeries σ P) :
     subst a (∑ s, c s • F s) = ∑ s, c s • subst a (F s) := by
   rw [← coe_substAlgHom ha, map_sum]; simp only [map_smul]
 
+omit [IsUltrametricDist P] in
 lemma map_sum_smul {σ : Type} (g : P →+* P) {r : ℕ} (c : Fin r → P) (F : Fin r → MvPowerSeries σ P) :
     MvPowerSeries.map g (∑ s, c s • F s) = ∑ s, g (c s) • MvPowerSeries.map g (F s) := by
   rw [map_sum]; congr 1; funext s; rw [smul_eq_C_mul, smul_eq_C_mul, map_mul, map_C]
@@ -55,12 +60,14 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Alg
 
 def refl (hb : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) : BigIsometricExtension k P := { Q := P, big := hb, i := AlgHom.id k P, iso := fun _ => rfl }
 
+omit [IsUltrametricDist P] in
 lemma preservesSupNorm_mul {Φ : K →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} {g₁ g₂ : P ≃ₐ[k] P} (h₁ : PreservesSupNorm Φ g₁) (h₂ : PreservesSupNorm Φ g₂) :
     PreservesSupNorm Φ (g₁ * g₂) := by
   intro r c h
   simp only [AlgEquiv.mul_apply]
   rw [h₁ r (fun s => g₂ (c s)) h, h₂ r c h]
 
+omit [IsUltrametricDist P] in
 lemma isIsometryFixing_symm {M : Set P} {g : P ≃ₐ[k] P} (hg : IsIsometryFixing M g) : IsIsometryFixing M g.symm := by
   refine ⟨fun x => ?_, fun x hx => ?_⟩
   · have := hg.1 (g.symm x); rw [AlgEquiv.apply_symm_apply] at this; exact this.symm

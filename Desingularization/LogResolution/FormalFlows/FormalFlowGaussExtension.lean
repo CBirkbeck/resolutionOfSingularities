@@ -11,15 +11,15 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {κg : Subfield Ω}
 
 theorem FormalFlowExistence.exists_formalFlow_scaledCoeffsIntegral_gaussExtension [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] (hB : IsLargeHahnField k Ω) (hAxisExt : FlowExtendsToGaussExtension k Ω)
-    (hBA : BallConditionsOfLooseTranslation k Ω) {K₀ : IntermediateField k Ω} {j : ℕ} {T : Fin j → Ω} {N n : ℕ} {a : Fin N → Ω}
+    (_ : BallConditionsOfLooseTranslation k Ω) {K₀ : IntermediateField k Ω} {j : ℕ} {T : Fin j → Ω} {N n : ℕ} {a : Fin N → Ω}
     {FF : Fin n → AutomorphismFamily κg (adjoinTuple K₀ T) a} {p nA : ℕ} {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) (adjoinTuple K₀ T)) Ω 1}
     (X : ChartTower p (adjoinTuple K₀ T) a FF ℓA) (Y : PushedValuationWithFamilies X) (Z : GaussExtension Y) (i : Fin nA) (A : FormalFlow (adjoinTuple K₀ T)) (z : Ω)
-    (hzK : z ∈ adjoinTuple K₀ T) (hzth0 : ‖z‖₊ = A.radius) (hAG : A.IsAffineOver κg)
-    (hlet : ∀ P s, PreservesValuation (normValuation Ω) P → (∀ i, ‖s i‖ ≤ 1) → ∀ (f zz : adjoinTuple K₀ T), (zz : Ω) = z → (f : Ω) ∈ A.Sg →
+    (_ : z ∈ adjoinTuple K₀ T) (_ : ‖z‖₊ = A.radius) (hAG : A.IsAffineOver κg)
+    (_ : ∀ P s, PreservesValuation (normValuation Ω) P → (∀ i, ‖s i‖ ≤ 1) → ∀ (f zz : adjoinTuple K₀ T), (zz : Ω) = z → (f : Ω) ∈ A.Sg →
       HasSum (fun e => P (PowerSeries.coeff e (A.τ f)) * (P zz * s 0) ^ e) ((ℓA i).act P s f))
-    (hDB : ∀ B : Subalgebra k Ω, IsAffineModel κg (normValuation Ω) (adjoinTuple K₀ T) B → (A.Sg : Set Ω) = centerLocalization (normValuation Ω) B → X.C₁.HasMonomialDenominators B)
-    (hzm : X.C₂.IsMonomial z) (hzρ : ‖z‖₊ * X.ρA < 1) (hνA : X.ρA * ‖((X.νA : adjoinTuple K₀ T) : Ω)‖₊ = 1)
-    (hzν : X.C₂.IsAdaptedMonomial (z / ((X.νA : adjoinTuple K₀ T) : Ω)))
+    (_ : ∀ B : Subalgebra k Ω, IsAffineModel κg (normValuation Ω) (adjoinTuple K₀ T) B → (A.Sg : Set Ω) = centerLocalization (normValuation Ω) B → X.C₁.HasMonomialDenominators B)
+    (_ : X.C₂.IsMonomial z) (_ : ‖z‖₊ * X.ρA < 1) (_ : X.ρA * ‖((X.νA : adjoinTuple K₀ T) : Ω)‖₊ = 1)
+    (_ : X.C₂.IsAdaptedMonomial (z / ((X.νA : adjoinTuple K₀ T) : Ω)))
     {K₀' : IntermediateField k Ω} {j₁ m : ℕ} {T₁ : Fin j₁ → Ω} (b : Fin m → Ω) (hQ₁ : Y.Q.fieldRange ≤ adjoinTuple K₀' T₁)
     (hmemu : Y.u ∈ adjoinTuple K₀' T₁) (hmemb : ∀ i, b i ∈ adjoinTuple K₀' T₁) (A₁₀ : FormalFlow (adjoinTuple K₀' T₁)) (hAG₁ : A₁₀.IsAffineOver Y.pushedGround)
     (hco₁ : ∀ (f₀ : adjoinTuple K₀ T) (f g : adjoinTuple (adjoinTuple K₀ T) ![Y.u]) (f' : adjoinTuple K₀' T₁) (e : ℕ), (f : Ω) = f₀ →
@@ -31,24 +31,24 @@ theorem FormalFlowExistence.exists_formalFlow_scaledCoeffsIntegral_gaussExtensio
     (hG'' : IsGaussTuple (normValuation Ω) (adjoinTuple K₀' T₁).val u'' c'') (C'' : ValuationChart (normValuation Ω) (adjoinTuple (adjoinTuple K₀' T₁) u''))
     (hB'' : ∀ B : Subalgebra k Ω, IsAffineModel Y.pushedGround (normValuation Ω) (adjoinTuple K₀' T₁) B → (A₁₀.Sg : Set Ω) = centerLocalization (normValuation Ω) B →
       C''.HasMonomialDenominators (B ⊔ Algebra.adjoin k (Set.range u'')))
-    (zf : Ω) (hzth : ‖zf‖₊ ≤ ‖z‖₊ * X.ρA)
+    (zf : Ω) (_ : ‖zf‖₊ ≤ ‖z‖₊ * X.ρA)
     (hRA : ∀ A'' : FormalFlow (adjoinTuple (adjoinTuple K₀' T₁) u''), A₁₀.IsExtensionTo le_sup_left (Set.range u'') A'' →
       ScaledCoeffsIntegral A'' C'' zf ∧ (‖zf‖₊ < A₁₀.cap → ExistsScaledCoeffUnit A'' C'' zf)) (hcap₁ : A₁₀.cap = A.cap)
     (hF : adjoinTuple (adjoinTuple K₀' T₁) u'' = Z.Qb.fieldRange) (hR₁ : Z.R₁ = hF ▸ C'')
-    (hRZb : Set.range Z.b = Set.range b ∪ Set.range u'') (hR₁u : Z.R₁.IsAdaptedMonomial Y.u) (hR₁b : ∀ i, Z.R₁.IsAdaptedMonomial (Z.b i))
-    (hzfZ : zf ∈ Set.range Z.b)
-    (R₀ : ValuationChart (normValuation Ω) (adjoinTuple (adjoinTuple (adjoinTuple K₀ T) ![Y.u]) Z.b)) (hC₂R₀ : X.C₂.R ≤ R₀.R) (hR₀b : ∀ i, R₀.IsAdaptedMonomial (Z.b i))
-    (hmono₂ : ∀ f, X.C₂.IsMonomial f → R₀.IsMonomial f)
-    (hball : ∀ π, IsInUnitBall (normValuation Ω) R₀.R R₀.x π → ∃ π₁, IsInUnitBall (normValuation Ω) Z.R₁.R Z.R₁.x π₁ ∧
+    (hRZb : Set.range Z.b = Set.range b ∪ Set.range u'') (_ : Z.R₁.IsAdaptedMonomial Y.u) (_ : ∀ i, Z.R₁.IsAdaptedMonomial (Z.b i))
+    (_ : zf ∈ Set.range Z.b)
+    (R₀ : ValuationChart (normValuation Ω) (adjoinTuple (adjoinTuple (adjoinTuple K₀ T) ![Y.u]) Z.b)) (_ : X.C₂.R ≤ R₀.R) (_ : ∀ i, R₀.IsAdaptedMonomial (Z.b i))
+    (_ : ∀ f, X.C₂.IsMonomial f → R₀.IsMonomial f)
+    (_ : ∀ π, IsInUnitBall (normValuation Ω) R₀.R R₀.x π → ∃ π₁, IsInUnitBall (normValuation Ω) Z.R₁.R Z.R₁.x π₁ ∧
       (∀ (f : R₀.R) (f₁ : Z.R₁.R), (f : Ω) ∈ insert Y.u (Set.range Z.b) → (f : Ω) = f₁ → π₁ f₁ = π f) ∧
       ∀ c, ‖c‖₊ ≤ X.ρA →
         ((∃ π', IsInUnitBall (normValuation Ω) R₀.R R₀.x π' ∧ IsOneVariableTranslate X i c (fun f => (f : Ω)) (insert Y.u (Set.range Z.b)) π π') ↔
          ∃ π₁', IsInUnitBall (normValuation Ω) Z.R₁.R Z.R₁.x π₁' ∧
           IsOneVariableTranslate X i c (fun f => Y.Q (inclusion le_sup_left f)) (insert Y.u (Set.range Z.b)) π₁ π₁'))
-    (hDenB : ∀ B : Subalgebra k Ω, IsAffineModel κg (normValuation Ω) (adjoinTuple K₀ T) B → (A.Sg : Set Ω) = centerLocalization (normValuation Ω) B →
+    (_ : ∀ B : Subalgebra k Ω, IsAffineModel κg (normValuation Ω) (adjoinTuple K₀ T) B → (A.Sg : Set Ω) = centerLocalization (normValuation Ω) B →
       R₀.HasMonomialDenominators (B ⊔ Algebra.adjoin k (Set.range (Fin.append ![Y.u] Z.b))))
-    (rf : Fin (1 + Z.m) → ℝ≥0) (hrf : ∀ i, 0 < rf i ∧ rf i ≤ 1) (hGK : IsGaussTuple (normValuation Ω) (adjoinTuple K₀ T).val (Fin.append ![Y.u] Z.b) rf)
-    (hLeq : adjoinTuple (adjoinTuple (adjoinTuple K₀ T) ![Y.u]) Z.b = adjoinTuple (adjoinTuple K₀ T) (Fin.append ![Y.u] Z.b)) :
+    (rf : Fin (1 + Z.m) → ℝ≥0) (_ : ∀ i, 0 < rf i ∧ rf i ≤ 1) (_ : IsGaussTuple (normValuation Ω) (adjoinTuple K₀ T).val (Fin.append ![Y.u] Z.b) rf)
+    (_ : adjoinTuple (adjoinTuple (adjoinTuple K₀ T) ![Y.u]) Z.b = adjoinTuple (adjoinTuple K₀ T) (Fin.append ![Y.u] Z.b)) :
     ∃ A₁ : FormalFlow Z.Qb.fieldRange,
       (∀ (f g : adjoinTuple K₀ T) (f' : Z.Qb.fieldRange) (e : ℕ), (g : Ω) = A.coeff e f →
         (f' : Ω) = Y.Q (inclusion le_sup_left f) → A₁.coeff e f' = Y.Q (inclusion le_sup_left g)) ∧

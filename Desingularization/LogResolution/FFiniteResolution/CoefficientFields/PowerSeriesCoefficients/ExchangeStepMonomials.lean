@@ -32,7 +32,7 @@ theorem isMonomialInCompletion_pow {m : Ω} (hm : IsMonomialInCompletion w R x m
 include hw hx0 in
 theorem isMonomialInCompletion_zpow {m : Ω} (hm : IsMonomialInCompletion w R x m) (z : ℤ) : IsMonomialInCompletion w R x (m ^ z) := by
   cases z with
-  | ofNat k => rw [Int.ofNat_eq_coe, zpow_natCast]; exact isMonomialInCompletion_pow w R hw x hx0 hm k
+  | ofNat k => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact isMonomialInCompletion_pow w R hw x hx0 hm k
   | negSucc k => rw [zpow_negSucc]; exact isMonomialInCompletion_inv w R x (isMonomialInCompletion_pow w R hw x hx0 hm _)
 
 include hw hx0 in
@@ -92,15 +92,15 @@ theorem exists_mul_pow_mem_of_mem_sup_adjoin_div {Ω : Type u} [Field Ω] {κ : 
         refine ⟨k1 + k2, ?_⟩
         have : (z * y) * b ^ (k1 + k2) = (z * b ^ k1) * (y * b ^ k2) := by ring
         rw [this]; exact A.mul_mem h1 h2
-      one_mem' := ⟨0, by simpa using A.one_mem⟩
+      one_mem' := ⟨0, by simp⟩
       add_mem' := by
         rintro z y ⟨k1, h1⟩ ⟨k2, h2⟩
         refine ⟨k1 + k2, ?_⟩
         have : (z + y) * b ^ (k1 + k2) = z * b ^ k1 * b ^ k2 + y * b ^ k2 * b ^ k1 := by ring
         rw [this]
         exact A.add_mem (A.mul_mem h1 (A.pow_mem hb _)) (A.mul_mem h2 (A.pow_mem hb _))
-      zero_mem' := ⟨0, by simpa using A.zero_mem⟩
-      algebraMap_mem' := fun c => ⟨0, by simpa using A.algebraMap_mem c⟩ }
+      zero_mem' := ⟨0, by simp⟩
+      algebraMap_mem' := fun c => ⟨0, by simp⟩ }
   have hAP : A ≤ P := fun z hz => ⟨0, by simpa using hz⟩
   have hadj : Algebra.adjoin κ ((fun a => a / b) '' (s : Set l)) ≤ P := by
     refine Algebra.adjoin_le ?_
@@ -150,15 +150,18 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) : C.boundary p w i ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨((C.x i : C.S) : l), (C.x i).2, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_ne_zero {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) : C.boundary p w i ≠ 0 := by
   intro h
   apply C.chart.2.1.1 i
   show ((C.x i : C.S) : l) = 0
   exact Subtype.ext h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem adicCompletion_ambientSubring_subset_monomialFractionClosure {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l)
     {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ) (A : Set Ω)
     (hCD : (C.ambientSubring : Set Ω) ⊆ monomialFractionClosure w A d.R.toSubring (fun i => ((d.x i : d.R) : Ω)))
@@ -280,6 +283,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_unit_inv_mul_coe {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (e : C.Sˣ) :
     ((((e⁻¹ : C.Sˣ) : C.S) : l) : Ω) * (((e : C.S) : l) : Ω) = 1 := by
   have h : ((e⁻¹ : C.Sˣ) : C.S) * (e : C.S) = 1 := e.inv_mul
@@ -287,10 +291,12 @@ theorem coe_unit_inv_mul_coe {κ : Subfield Ω} {l : IntermediateField κ Ω} (C
       = (((((e⁻¹ : C.Sˣ) : C.S) * (e : C.S) : C.S) : l) : Ω) := by push_cast; rfl
     _ = 1 := by rw [h]; simp
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_localization_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (z : C.S) :
     (((z : C.S) : l) : Ω) ∈ C.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨(z : l), z.2, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomialInCompletion_of_isMonomialInChart {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (R : Subring Ω)
     (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω) (hx0 : ∀ i, x i ≠ 0)
     (hCR : ∀ f ∈ C.ambientSubring, f ∈ adicCompletion w R) (hbd : ∀ i, IsMonomialInCompletion w R x (C.boundary p w i)) {g : Ω} (hg : IsMonomialInChart p w C g) :
@@ -304,6 +310,7 @@ theorem isMonomialInCompletion_of_isMonomialInChart {κ : Subfield Ω} {l : Inte
   exact isMonomialInCompletion_unit_mul w R hw x (isMonomialInCompletion_prod_zpow w R hw x hx0 _ hbd a) (hCR _ (coe_localization_mem_ambientSubring C _)) he0
     (by rw [← heinv]; exact hCR _ (coe_localization_mem_ambientSubring C _))
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomialInChart_boundary {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) : IsMonomialInChart p w C (C.boundary p w i) := by
   refine ⟨((C.x i : C.S) : l), rfl, 1, Pi.single i 1, ?_⟩
   simp [Pi.single_apply, Finset.prod_ite_eq']
@@ -518,7 +525,7 @@ theorem exchangeMapMemClosure_of_exchangeIncrementMemClosure (hΔ : ExchangeIncr
         · rw [hwl] at h; exact absurd h (by decide)
       have hwc0 : (rc.wc : Ω) ≠ 0 := by rw [hi]; exact boundary_ne_zero rc.Sp i
       rw [hU2 hwl, hsigwc, hD1, hwl]
-      simp only [if_true]
+      simp only [ite_true]
       field_simp
       ring
   have hwU : w σ'.U = w rc.δ₀ := by
@@ -563,6 +570,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_adicCompletion_of_tendsto_series {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ) (e : ℕ → Ω)
     (he : ∀ k, e k ∈ adicCompletion w d.R.toSubring) (F : Ω)
     (hF : ∀ ε : ℝ≥0, 0 < ε → ∃ N₀, ∀ M, N₀ ≤ M → w (F - ∑ k ∈ Finset.range M, d.boundaryProd ^ k * e k) < ε) :
@@ -600,6 +608,7 @@ theorem mem_adicCompletion_of_tendsto_series {κ' : Subfield Ω} {N : ℕ} {τ :
     exact regularLocalChartData_valuation_prod_lt_one d
   exact AdicCompletionSeries.series_mem_adicCompletion w d.R.toSubring hwS hc hI μS hμI e he F hF
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem tail_div_boundaryProd_pow_mem_adicCompletion {κ' : Subfield Ω} {N : ℕ} {τ : Fin N → Ω} (d : RegularLocalChartData p w κ' τ) (a : ℕ → Ω)
     (ha : ∀ i, a i ∈ adicCompletion w d.R.toSubring) (ε : Ω) (hεμ : ε / d.boundaryProd ∈ adicCompletion w d.R.toSubring) (s : Ω)
     (hs : ValuationHasSum w (fun i => a i * ε ^ i) s) (J : ℕ) :
@@ -702,7 +711,7 @@ theorem exchangeIncrementMemClosure : ExchangeIncrementMemClosure.{u} p := by
         · rw [hwl] at h; exact absurd h (by decide)
       have hwc0 : (rc.wc : Ω) ≠ 0 := by rw [hi]; exact boundary_ne_zero rc.Sp i
       rw [hU2 hwl, hsigwc, hD1, hwl]
-      simp only [if_true]
+      simp only [ite_true]
       field_simp
       ring
   have hwU : w σ'.U = w rc.δ₀ := by
@@ -793,12 +802,12 @@ theorem exchangeIncrementMemClosure : ExchangeIncrementMemClosure.{u} p := by
     rcases Nat.lt_or_ge i 2 with hi | hi
     · interval_cases i
       · simp [e]
-      · simp only [e, hXdef, if_true, one_ne_zero, if_false]
+      · simp only [e, hXdef, ite_true, one_ne_zero, ite_false]
         rw [← hhdef, ← hlh]
         field_simp
     · obtain ⟨m, rfl⟩ : ∃ m, i = m + 2 := ⟨i - 2, by omega⟩
       have h1 : e (m + 2) = rc.DDw (m + 2) a' * (hl : Ω) ^ m := by simp [e]
-      rw [h1, if_neg (by omega), hXdef, div_pow, show (hl : Ω) ^ (m + 2) = hl ^ m * hl ^ 2 from pow_add _ m 2]
+      rw [h1, ite_eq_right (by omega), hXdef, div_pow, show (hl : Ω) ^ (m + 2) = hl ^ m * hl ^ 2 from pow_add _ m 2]
       field_simp
   set Γ := (T₁ ^ p ^ rc.j - a') / (hl : Ω) ^ 2 with hΓdef
   have hl2 : (hl : Ω) ^ 2 ≠ 0 := pow_ne_zero _ hl0
@@ -894,6 +903,7 @@ namespace ExchangeStepMonomialClosure
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_ne_param  {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) (k) :
     C.boundary p w i ≠ ((C.y k : C.S) : Ω) := by
   classical
@@ -931,6 +941,7 @@ theorem boundary_ne_param  {κ : Subfield Ω} {l : IntermediateField κ Ω} (C :
   have h2 : Desingularization.rationalRank (Desingularization.restrict w l) + C.c ≤ (Finset.univ.image z).card := by exact_mod_cast h1
   omega
 
+omit [CharP Ω p] in
 theorem boundary_ne_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l))) (j : Fin C.s) :
     C.boundary p w i ≠ (((C.W j : C.S) : l) : Ω) := by
   classical
@@ -947,7 +958,7 @@ theorem boundary_ne_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω
   have hres := C.resInd a ⟨I0, by simp [a]⟩
   have hsum : (∑ I, (∏ k, ((C.W k : C.S) : l) ^ (I k : ℕ)) * ((a I : C.S) : l) ^ p) = ((C.W j : C.S) : l) := by
     rw [Finset.sum_eq_single I0]
-    · simp only [a, if_pos rfl]
+    · simp only [a, ite_eq_left rfl]
       rw [Finset.prod_eq_single j]
       · simp [I0]
       · intro k _ hk; simp [I0, hk]

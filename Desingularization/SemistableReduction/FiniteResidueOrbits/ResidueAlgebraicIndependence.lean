@@ -14,6 +14,7 @@ open Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvariantEl
 variable {p : ℕ} [Fact p.Prime] {KK : Type u} [NormedField KK] [IsUltrametricDist KK]
   [CompleteSpace KK] [CharP KK p]
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem baseClosureAdjoinRoot_simpleRootSetup_le (Z : ReductionSetup p KK) (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Monic)
     (hg1 : ∀ i, ‖g.coeff i‖ ≤ 1) (hg0 : aeval θ g = 0) (hgd : ‖aeval θ (derivative g)‖ = 1)
     (K1 : Subfield Z.K') (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ}) :
@@ -23,6 +24,7 @@ theorem baseClosureAdjoinRoot_simpleRootSetup_le (Z : ReductionSetup p KK) (θ :
   obtain ⟨x, -, rfl⟩ := Subfield.mem_map.1 hz
   exact x.2
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem isAlgebraic_of_mem_imageSubfield_simpleRootSetup (Z : ReductionSetup p KK) (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Monic)
     (hg1 : ∀ i, ‖g.coeff i‖ ≤ 1) (hg0 : aeval θ g = 0) (hgd : ‖aeval θ (derivative g)‖ = 1) :
     ∀ y ∈ (ResidueFieldFrameSetup.simpleRootSetup Z θ g hm hg1 hg0 hgd).L, IsAlgebraic
@@ -30,6 +32,7 @@ theorem isAlgebraic_of_mem_imageSubfield_simpleRootSetup (Z : ReductionSetup p K
   rw [ResidueFieldFrameSetup.simpleRootSetup_baseClosure Z θ g hm hg1 hg0 hgd]
   exact Z.alg
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem exists_algebraicIndependent_residues_frameSetup (Z : ReductionSetup p KK) (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Monic)
     (hg1 : ∀ i, ‖g.coeff i‖ ≤ 1) (hg0 : aeval θ g = 0) (hgd : ‖aeval θ (derivative g)‖ = 1)
     (K1 : Subfield Z.K') (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ})

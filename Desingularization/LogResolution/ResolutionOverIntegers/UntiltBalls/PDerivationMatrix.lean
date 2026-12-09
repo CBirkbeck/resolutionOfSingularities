@@ -21,6 +21,7 @@ theorem vecMul_eq_sum_smul {R : Type*} [CommRing R] {m n : ℕ} (v : Fin m → R
 
 variable {p z}
 
+omit [z.IsPrime] in
 theorem pMinorOut_iff_exists_det_submatrix_ne_zero (F G : Fin c → IntMvPolynomial N) (hG : ∀ j, (p : IntMvPolynomial N) * G j = expand p (F j) - F j ^ p) :
     HasPDerivationMinorNotMem p F G z ↔ ∃ s : Fin c ↪ Fin (N + 1), ((pDerivationMatrix p z F).submatrix id s).det ≠ 0 := by
   have key : ∀ s : Fin c ↪ Fin (N + 1), Ideal.Quotient.mk z (Matrix.det (Matrix.of fun j k =>
@@ -51,6 +52,7 @@ theorem exists_mul_sum_eq_of_vecMul_eq_zero (hpz : (p : IntMvPolynomial N) ∈ z
   simp only [map_sum, pderiv_mul, map_add, map_mul, mk_eq_zero_of_mem (hF _), mul_zero, zero_add]
   rw [← h]
 
+omit hp in
 theorem notMem_of_indepAt_of_mul_sum_eq (hpz : (p : IntMvPolynomial N) ∈ z) {F : Fin c → IntMvPolynomial N} (hind : IsCotangentLinearIndependent F z) (l : Fin c → IntMvPolynomial N)
     (j0 : Fin c) (hl0 : l j0 ∉ z) {s : IntMvPolynomial N} (hs : s ∉ z) {a q : IntMvPolynomial N} (hq : q ∈ z ^ 2)
     (he : s * ∑ j, l j * F j = p * a + q) : a ∉ z := by
@@ -65,6 +67,7 @@ theorem notMem_of_indepAt_of_mul_sum_eq (hpz : (p : IntMvPolynomial N) ∈ z) {F
   rw [pow_two]
   exact Ideal.mul_mem_mul hpz ha
 
+omit [z.IsPrime] in
 theorem vecMul_pow_mk_eq_smul_single (hpz : (p : IntMvPolynomial N) ∈ z) {F : Fin c → IntMvPolynomial N} (hF : ∀ j, F j ∈ z) (l : Fin c → IntMvPolynomial N)
     {s a q : IntMvPolynomial N} (hq : q ∈ z ^ 2) (he : s * ∑ j, l j * F j = p * a + q) :
     Matrix.vecMul (fun j => (Ideal.Quotient.mk z (s * l j)) ^ p) (pDerivationMatrix p z F) =

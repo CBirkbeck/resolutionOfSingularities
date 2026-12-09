@@ -37,11 +37,11 @@ theorem exists_isPBasis_residueField_ringKrullDim_add_eq (hK2 : PBasisOfRegularL
       IsPBasis p b ∧ ringKrullDim (Localization.AtPrime Q) + (d : WithBot ℕ∞) = (n : WithBot ℕ∞) := by
   classical
   let L := Localization.AtPrime Q
-  haveI : CharP L p := charP_of_algebra p (R := Rb)
+  have : CharP L p := charP_of_algebra p (R := Rb)
   have hF : (frobenius Rb p).Finite := MixedTaylorPresentation.PBasisKaehler.finite_frobenius_of_isPBasisOfRing p tb htb
   obtain ⟨c, b, hb⟩ := exists_isPBasis_residueField p hF Q L
   refine ⟨c, b, hb, ?_⟩
-  haveI hregL : IsRegularLocalRing L := hReg Rb n tb htb Q
+  have hregL : IsRegularLocalRing L := hReg Rb n tb htb Q
   have hfg : Submodule.FG (maximalIdeal L) := IsNoetherian.noetherian (maximalIdeal L)
   obtain ⟨G, hGc, hGs⟩ := Submodule.FG.exists_span_finset_card_eq_spanFinrank hfg
   let u : Fin G.card → L := fun i => (G.equivFin.symm i : L)

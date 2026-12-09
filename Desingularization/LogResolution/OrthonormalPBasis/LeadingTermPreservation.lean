@@ -76,13 +76,13 @@ theorem isBelowDegree_linearSubst_X_sub (hmo : IsVariableOrderMonotone mo) (hg :
   obtain ⟨l, -, hd'⟩ := Finset.mem_biUnion.mp (support_sum hd)
   rw [support_monomial] at hd'
   by_cases hc : (g a l - if l = a then 1 else 0) = 0
-  · rw [if_pos hc] at hd'; simp at hd'
-  rw [if_neg hc, Finset.mem_singleton] at hd'
+  · rw [ite_eq_left hc] at hd'; simp at hd'
+  rw [ite_eq_right hc, Finset.mem_singleton] at hd'
   subst hd'
   rcases lt_trichotomy l a with h | h | h
   · exact hmo l a h
   · subst h; exact absurd (by simp [hg.1]) hc
-  · exfalso; apply hc; rw [hg.2 a l h, if_neg (ne_of_gt h)]; simp
+  · exfalso; apply hc; rw [hg.2 a l h, ite_eq_right (ne_of_gt h)]; simp
 
 variable (mo) in
 def PreservesLeading (f : MvPolynomial (Fin m) R) : Prop :=
@@ -130,7 +130,7 @@ theorem preservesLeading_monomial (hmo : IsVariableOrderMonotone mo) (hg : IsLow
   | zero => rw [show monomial (0 : Fin m →₀ ℕ) (1 : R) = 1 by simp]; exact preservesLeading_one
   | single_add a b f _ _ ih =>
     have e : monomial (Finsupp.single a b + f) (1 : R) = X a ^ b * monomial f 1 := by
-      rw [X_pow_eq_monomial, monomial_mul, mul_one]
+      rw [X_pow_eq_monomial, monomial_mul_monomial, mul_one]
     rw [e]
     exact preservesLeading_mul (pow_ne_zero _ (X_ne_zero _)) (by simp) (preservesLeading_X_pow hmo hg a b) ih
 
@@ -150,7 +150,7 @@ theorem isBelowDegree_linearSubst_monomial_sub (hmo : IsVariableOrderMonotone mo
     unfold MonomialOrder.leadingCoeff at h2
     rw [k.1, hdeg] at h2
     simp [h2]
-  · rw [if_neg (Ne.symm hdb), sub_zero] at hd
+  · rw [ite_eq_right (Ne.symm hdb), sub_zero] at hd
     have := mo.le_degree (mem_support_iff.mpr hd)
     rw [k.1, hdeg] at this
     exact lt_of_le_of_ne this (fun h => hdb (mo.toSyn.injective h))
@@ -187,7 +187,7 @@ def polyWithCoeffsIn (O : Subring R) : Subring (MvPolynomial (Fin m) R) where
     · exact O.zero_mem
   add_mem' hf hq β := by rw [MvPolynomial.coeff_add_apply]; exact O.add_mem (hf β) (hq β)
   zero_mem' β := by rw [MvPolynomial.coeff_zero_apply]; exact O.zero_mem
-  neg_mem' hf β := by rw [MvPolynomial.coeff_neg]; exact O.neg_mem (hf β)
+  neg_mem' hf β := by rw [AddMonoidAlgebra.coeff_neg]; exact O.neg_mem (hf β)
 
 theorem mem_polyWithCoeffsIn_iff {O : Subring R} {f : MvPolynomial (Fin m) R} : f ∈ polyWithCoeffsIn O ↔ ∀ β, f.coeff β ∈ O :=
   Iff.rfl
@@ -201,7 +201,7 @@ theorem C_mem_polyWithCoeffsIn {O : Subring R} {c : R} (hc : c ∈ O) :
 
 theorem X_mem_polyWithCoeffsIn (O : Subring R) (a : Fin m) : (X a : MvPolynomial (Fin m) R) ∈ polyWithCoeffsIn O := by
   rw [mem_polyWithCoeffsIn_iff]; intro β; classical
-  rw [coeff_X']; split_ifs
+  rw [coeff_X]; split_ifs
   · exact O.one_mem
   · exact O.zero_mem
 

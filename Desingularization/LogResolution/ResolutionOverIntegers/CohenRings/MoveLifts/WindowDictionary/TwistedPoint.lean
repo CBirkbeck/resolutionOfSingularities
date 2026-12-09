@@ -65,6 +65,7 @@ noncomputable def twistKer : Ideal B := RingHom.ker (twistRingHom G P χ B hB hB
 
 instance instIsPrimeTwistKer : (twistKer G P χ B hB hBP hχ hχ0).IsPrime := RingHom.ker_isPrime _
 
+omit [IsDomain (UntiltRing Vp P.ξ)] in
 theorem twist_ne_zero_of_not_mem {b : B} (hb : b ∉ twistKer G P χ B hB hBP hχ hχ0) : twist G P χ b ≠ 0 := fun h => hb h
 
 noncomputable def twistLocalization : localizationAt B (twistKer G P χ B hB hBP hχ hχ0) →+* UntiltField Vp P.ξ :=

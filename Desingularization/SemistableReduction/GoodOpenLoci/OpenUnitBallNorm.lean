@@ -117,6 +117,7 @@ theorem exists_polynomial_norm_eval_aeval_eq_one {k : Type*} [Field k] [Algebra 
   have : (fun i => Polynomial.aeval ω (g i)) = c := funext hg
   rw [this]; exact hS j hj
 
+omit [IsUltrametricDist F] in
 theorem norm_algebraMap_le_one {k : Type*} [Field k] [Algebra k F]
     (htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k F c‖ = 1) (c : k) : ‖algebraMap k F c‖ ≤ 1 := by
   by_cases hc : c = 0
@@ -129,7 +130,7 @@ theorem norm_aeval_le_one {k : Type*} [Field k] [Algebra k F] {ω : F} (hω : �
   rw [Polynomial.aeval_eq_sum_range]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
   rw [Algebra.smul_def, norm_mul, norm_pow]
-  exact mul_le_one₀ (norm_algebraMap_le_one htriv _) (by positivity) (pow_le_one₀ (norm_nonneg _) hω)
+  exact (mul_le_of_le_one_left (by positivity) (norm_algebraMap_le_one htriv _)).trans (pow_le_one₀ (norm_nonneg _) hω)
 
 theorem norm_aeval_sub_aeval_le {k : Type*} [Field k] [Algebra k F] {ω ω' : F} (hω : ‖ω‖ ≤ 1)
     (hω' : ‖ω'‖ ≤ 1) (htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k F c‖ = 1) (g : Polynomial k) :
@@ -141,8 +142,7 @@ theorem norm_aeval_sub_aeval_le {k : Type*} [Field k] [Algebra k F] {ω ω' : F}
   have hgeom : ‖∑ m ∈ Finset.range i, ω ^ m * ω' ^ (i - 1 - m)‖ ≤ 1 := by
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun m _ => ?_
     rw [norm_mul, norm_pow, norm_pow]
-    exact mul_le_one₀ (pow_le_one₀ (norm_nonneg _) hω) (by positivity)
-      (pow_le_one₀ (norm_nonneg _) hω')
+    exact (mul_le_of_le_one_left (by positivity) (pow_le_one₀ (norm_nonneg _) hω)).trans (pow_le_one₀ (norm_nonneg _) hω')
   calc ‖algebraMap k F (g.coeff i)‖ * (‖ω - ω'‖ * ‖∑ m ∈ Finset.range i, ω ^ m * ω' ^ (i - 1 - m)‖)
       ≤ 1 * (‖ω - ω'‖ * 1) := by
         gcongr

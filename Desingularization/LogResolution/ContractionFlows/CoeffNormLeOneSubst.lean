@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.ArtinSchreierFlows.CoefficientNormSubs
 
 variable {σ τ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_one : CoeffNormLeOne (1 : MvPowerSeries σ P) := by
   classical
   intro I
@@ -19,7 +20,7 @@ lemma coeffNormLeOne_mul {f g : MvPowerSeries σ P} (hf : CoeffNormLeOne f) (hg 
   rw [coeff_mul]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_
   rw [norm_mul]
-  exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
 lemma coeffNormLeOne_pow {f : MvPowerSeries σ P} (hf : CoeffNormLeOne f) (n : ℕ) : CoeffNormLeOne (f ^ n) := by
   induction n with

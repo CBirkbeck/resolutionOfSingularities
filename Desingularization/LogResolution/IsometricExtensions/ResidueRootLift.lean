@@ -26,7 +26,8 @@ lemma residue_sum {ι : Type*} (s : Finset ι) (t : ι → P) (h : ∀ i, ‖t i
 
 variable {E₂ : Type*} [NormedField E₂] [IsUltrametricDist E₂]
 
-lemma exists_norm_sub_fstHom_lt_one_of_norm_eval₂_lt_one {A : Subfield P} {G : Subring (P × E₂)} (hG : IsIsometricGraph A G)
+omit [IsUltrametricDist P] [IsUltrametricDist E₂] in
+lemma exists_norm_sub_fstHom_lt_one_of_norm_eval₂_lt_one {A : Subfield P} {G : Subring (P × E₂)} (_ : IsIsometricGraph A G)
     (hroot : ∀ p : G[X], 0 < p.natDegree → ∃ c : G, p.IsRoot c) (u : P) :
     ∀ n, ∀ f : G[X], f.Monic → f.natDegree = n → ‖f.eval₂ (fstHom G) u‖ < 1 →
       ∃ c : G, ‖u - fstHom G c‖ < 1 := by
@@ -56,9 +57,10 @@ lemma exists_norm_sub_fstHom_lt_one_of_norm_eval₂_lt_one {A : Subfield P} {G :
       simp only [eval₂_sub, eval₂_X, eval₂_C] at h
       exact lt_of_le_of_lt (le_mul_of_one_le_left (norm_nonneg _) hc1) h
 
+omit [IsUltrametricDist E₂] in
 lemma exists_norm_sub_fstHom_lt_one_of_residue_isRoot {A : Subfield P} {G : Subring (P × E₂)} (hG : IsIsometricGraph A G)
     (hroot : ∀ p : G[X], 0 < p.natDegree → ∃ c : G, p.IsRoot c) (u : P) (hu : ‖u‖ ≤ 1)
-    (q : (Desingularization.NonarchimedeanAnalysis.NormResidueField P)[X]) (hq : q.Monic) (hq0 : 0 < q.natDegree) (hqc : ∀ i, ∃ c : G, ‖fstHom G c‖ ≤ 1 ∧ residue (fstHom G c) = q.coeff i)
+    (q : (Desingularization.NonarchimedeanAnalysis.NormResidueField P)[X]) (hq : q.Monic) (_ : 0 < q.natDegree) (hqc : ∀ i, ∃ c : G, ‖fstHom G c‖ ≤ 1 ∧ residue (fstHom G c) = q.coeff i)
     (hqu : q.eval (residue u) = 0) : ∃ c : G, ‖u - fstHom G c‖ < 1 := by
   set n := q.natDegree
   choose c hc1 hc2 using fun i : Fin n => hqc i

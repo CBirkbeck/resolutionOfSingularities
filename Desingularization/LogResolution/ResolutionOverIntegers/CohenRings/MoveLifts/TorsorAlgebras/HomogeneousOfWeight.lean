@@ -138,10 +138,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     intro d
     by_cases hd : d = 0
     · subst hd
-      simp only [xs, if_true]
+      simp only [xs, ite_true]
       refine ⟨hpc.1, ?_⟩
       rw [← MvPolynomial.constantCoeff_eq, hc1, map_one, map_one]
-    · simp only [xs, hd, if_false]
+    · simp only [xs, hd, ite_false]
       exact Classical.choose_spec (hx d)
   have hcc : ∀ c, MvPolynomial.constantCoeff (bP c) = 0 := fun c => by
     rw [MvPolynomial.constantCoeff_eq]

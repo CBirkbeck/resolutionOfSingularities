@@ -8,18 +8,20 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma evalTsum_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → P) f = constantCoeff f := by
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0]
   · simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval]
   · intro I hI
     obtain ⟨m, hm⟩ : ∃ m, I m ≠ 0 := by
-      by_contra hc; push_neg at hc; exact hI (Finsupp.ext hc)
+      by_contra hc; push Not at hc; exact hI (Finsupp.ext hc)
     have : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (0 : Fin j → P) I = 0 := by
       rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod]
       exact Finset.prod_eq_zero (Finsupp.mem_support_iff.2 hm) (by simp [hm])
     rw [this, mul_zero]
 
+omit [IsUltrametricDist P] in
 lemma det_ne_zero_of_constantCoeff_jacobian_ne_zero {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β) ≠ 0) :
     (Matrix.of fun a b => coeff (Finsupp.single b 1) (β a)).det ≠ 0 := by
   have e : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β) = (Matrix.of fun a b => coeff (Finsupp.single b 1) (β a)).det := by
@@ -37,6 +39,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
   {hj : j ≤ n} {Y : DescentLevel p η t j hj .top} {U : FramedSeriesSetting k p η j}
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma map_castLE_mem_coeffField (m : Fin j) : η (t (Fin.castLE hj m)) ∈ Y.Kj := by
   set h₀ : Y.S₀.M := ⟨t (Fin.castLE hj m), Y.S₀.base_mem ⟨Fin.castLE hj m, m.2⟩⟩
   have honly : Desingularization.NonarchimedeanAnalysis.VarsSubset {m' : Fin n | (m' : ℕ) < j} (Y.S₀.Φ h₀) := Y.S₀.base ⟨Fin.castLE hj m, m.2⟩

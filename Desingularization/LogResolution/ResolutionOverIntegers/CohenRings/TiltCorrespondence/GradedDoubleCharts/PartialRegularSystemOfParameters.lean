@@ -123,7 +123,7 @@ theorem map_mem_maximalIdeal_of_surjective {S : Type*} [CommRing S] [IsLocalRing
     exact not_isUnit_zero this
   have : (1 : R) ∈ maximalIdeal R := by
     have := Ideal.add_mem _ hk (Ideal.mul_mem_right z _ hy)
-    simpa using this
+    simp at this
   exact (maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).2 this)
 
 theorem isPartOfRegularSystemOfParameters_map_of_ker_le_span {S : Type*} [CommRing S] [IsLocalRing S] (ρ : R →+* S) (hρ : Function.Surjective ρ)

@@ -14,7 +14,7 @@ attribute [local instance] Classical.propDecidable
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
 theorem normValuation_eq_one_iff {f : Ω} : normValuation Ω f = 1 ↔ ‖f‖ = 1 := by
-  rw [normValuation_eq_nnnorm, ← NNReal.coe_inj, coe_nnnorm, NNReal.coe_one]
+  rw [normValuation_eq_nnnorm, ← NNReal.coe_inj, coe_nnNorm, NNReal.coe_one]
 
 theorem exists_finset_centerSubalgebra_le_of_norm_eq {L : IntermediateField k Ω} (φ₁ : L →ₐ[k] Ω) (S T : Finset L)
     (h : localizationAtCenterSubalgebra (normValuation Ω) (Algebra.adjoin k ((fun f => φ₁ f) '' (S : Set L))) ≤
@@ -57,6 +57,7 @@ theorem exists_finset_centerSubalgebra_le_of_norm_eq {L : IntermediateField k Ω
       normValuation_eq_one_iff.2 h2, ?_⟩
     rw [eq_div_iff h20, ← map_mul, hsd s hs]
 
+omit [IsUltrametricDist Ω] in
 theorem map_eval_map_aeval {L : Type*} [CommRing L] [Algebra k L] (φ : L →ₐ[k] Ω) {ι : Type*} (ft : ι → L) (a : L)
     (Q : (MvPolynomial ι k)[X]) :
     φ ((Q.map (MvPolynomial.aeval ft).toRingHom).eval a) =

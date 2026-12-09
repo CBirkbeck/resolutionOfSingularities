@@ -13,13 +13,14 @@ variable {S : SimpleRootSetup K} {N : ℕ} (W : OrthonormalFlagBasis S N)
 
 noncomputable def residueBasis (i : Fin N) : S.residueIntermediateField := S.residueOf (W.w i) (W.basis_mem i) (W.norm_basis_le_one i)
 
+omit [CompleteSpace K] in
 theorem residueAlgEquiv_residueBasis_sub_mem_span_lower {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : IsImageFixingIsometry S σ) (i : Fin N) :
     S.residueAlgEquiv σ hσ (W.residueBasis i) - W.residueBasis i ∈ Submodule.span S.perfectResidueField (W.residueBasis '' {i' | i' < i}) := by
   classical
   obtain ⟨e, he, he1, d, hd1, hδ⟩ := W.exists_map_basis_sub_eq_sum_lower_add_small (σ := σ) hσ i
   set eb : Fin N → S.perfectResidueField := fun k => ⟨residue (e k : K), residue_mem_residueSubfield (e k).2 (he1 k)⟩
   have hterm : ∀ k, ‖(e k : K) * W.w k‖ ≤ 1 := fun k => by
-    rw [norm_mul]; exact mul_le_one₀ (he1 k) (norm_nonneg _) (W.norm_basis_le_one k)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (he1 k)).trans (W.norm_basis_le_one k)
   have heq : S.residueAlgEquiv σ hσ (W.residueBasis i) - W.residueBasis i = ∑ k, eb k • W.residueBasis k := by
     apply Subtype.ext
     have h1 : ‖(σ ⟨W.w i, W.basis_mem i⟩ : K)‖ ≤ 1 := by rw [hσ.iso]; exact W.norm_basis_le_one i

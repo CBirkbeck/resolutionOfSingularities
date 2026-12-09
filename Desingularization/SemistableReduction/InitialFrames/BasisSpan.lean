@@ -84,8 +84,10 @@ variable [CharP k p] [Fact p.Prime]
 
 noncomputable def uniformConstant : ℝ := (max D.c 0) ^ (1 / ((p ^ D.e : ℕ) : ℝ))
 
+omit [CharP k p] [Fact (Nat.Prime p)] in
 lemma uniformConstant_nonneg : 0 ≤ uniformConstant D := rpow_one_div_nonneg (le_max_right _ _)
 
+omit [CharP k p] in
 lemma uniformConstant_lt_one : uniformConstant D < 1 :=
   rpow_one_div_lt_one (pow_ne_zero _ (Fact.out : p.Prime).ne_zero) (le_max_right _ _) (max_lt D.hc one_pos)
 

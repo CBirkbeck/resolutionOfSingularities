@@ -6,10 +6,12 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isOpenIn_self (hV : VarietyProperties k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) :
     IsOpenIn W W :=
   ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma pow_div_mem_of_mem_wallValuationRings (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ}
     {a b : IdealSheaf k A.K} (hμ : μ ≠ 0) (hM : 0 < M) (hb : A.IsStable b) {R₀ Rc : Subalgebra k A.K}
     (hR₀ : R₀ ∈ quotientOpen A N M a b) (hRc : Rc ∈ A.space) (hloc : IsLocalSubalgebra R₀) (hd : Dominates R₀ Rc) {t : A.K}
@@ -71,6 +73,7 @@ lemma pow_div_mem_of_mem_wallValuationRings (hB : SubalgebraSpecProperties k) (h
   rw [e]
   exact ho
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma exists_center_of_mem_wallValuationRings (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ}
     {a b : IdealSheaf k A.K} (hc : IsCubeOneVariable A B i μ N) (hM : 0 < M) (hb : A.IsStable b) {R₀ Rc : Subalgebra k A.K}
     (hR₀ : R₀ ∈ quotientOpen A N M a b) (hRc : Rc ∈ A.space) (hloc : IsLocalSubalgebra R₀) (hd : Dominates R₀ Rc) {t : A.K}

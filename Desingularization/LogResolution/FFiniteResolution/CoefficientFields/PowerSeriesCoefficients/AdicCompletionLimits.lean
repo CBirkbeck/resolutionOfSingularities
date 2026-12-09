@@ -92,6 +92,7 @@ theorem isRegularLocalRing_of_ringEquiv_adicCompletion (hC : AdicCompletionNoeth
   · intro i
     exact (MulEquiv.prime_iff e.toMulEquiv).mpr (hP i)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem completionIsRegularWithCoords_of_ringEquiv (hC : AdicCompletionNoetherianDimPrime.{u}) {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} (d : RegularLocalChartData p w κ τ)
     (he : haveI := d.reg
       ∃ e : AdicCompletion (maximalIdeal d.R) d.R ≃+* completionSubring w d.R.toSubring (regularLocalChartData_valuation_le_one d),
@@ -128,8 +129,8 @@ theorem completionPSpannedByCoordinates_of_valuationTopologyFinerThanAdic (hE : 
   have := d.reg
   have hε := hE hc κ K hκ hK hth A₀ hfg hfr hle N τ d hτ hpb hA hsp hrk hD
   have hR := hK2 hc κ K hκ hK hth A₀ hfg hfr hle N τ d hτ hpb hA hsp hrk hD
-  haveI : IsLocalRing d.R.toSubring := inferInstanceAs (IsLocalRing d.R)
-  haveI : IsNoetherianRing d.R.toSubring := inferInstanceAs (IsNoetherianRing d.R)
+  have : IsLocalRing d.R.toSubring := inferInstanceAs (IsLocalRing d.R)
+  have : IsNoetherianRing d.R.toSubring := inferInstanceAs (IsNoetherianRing d.R)
   have hF := CompletionInClosure.adicCompletion_subset_closureSubfield w K A₀ d hD
   refine (completionPBasisOfPBasisOfAdicFiner p Ω w hc d.R.toSubring (fun f => d.dom f) hε _ _ ?_ hR ?_).1
   · intro i
@@ -198,6 +199,7 @@ theorem tendsTo_mul {a b : ℕ → Ω} {y z : Ω} (hy : TendsTo w a y) (hz : Ten
 variable (R : Subring Ω) [IsLocalRing R] [IsNoetherianRing R] (hw : ∀ x : R, w (x : Ω) ≤ 1)
   (hdom : ∀ f : R, f ∈ maximalIdeal R ↔ w (f : Ω) < 1)
 
+omit [IsNoetherianRing ↥R] in
 theorem sub_mem_maximalIdeal_pow (f : AdicCauchySequence (maximalIdeal R) R) {m n : ℕ} (h : m ≤ n) :
     f n - f m ∈ maximalIdeal R ^ m := by
   have h1 := (SModEq.sub_mem).mp (f.property h)
@@ -206,6 +208,7 @@ theorem sub_mem_maximalIdeal_pow (f : AdicCauchySequence (maximalIdeal R) R) {m 
   rw [e]; exact neg_mem h1
 
 include hdom in
+omit [IsNoetherianRing ↥R] in
 theorem span_valuation_lt_one_eq_maximalIdeal : Ideal.span {x : R | w (x : Ω) < 1} = maximalIdeal R := by
   have : {x : R | w (x : Ω) < 1} = (maximalIdeal R : Set R) := by
     ext x; exact (hdom x).symm
@@ -411,6 +414,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable (p : ℕ) [Fact p.Prime] (Ω : Type u) [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 
+omit [Fact (Nat.Prime p)] in
 theorem charP_ring {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} (d : RegularLocalChartData p w κ τ) : CharP d.R p := ⟨fun n => by
   rw [← CharP.cast_eq_zero_iff Ω p n]
   constructor
@@ -472,6 +476,7 @@ def ClosureThick : Prop :=
       (∀ f ∈ d.R, f ∈ monomialFractionClosure w ((A₀.map K.val : Subalgebra κ Ω) : Set Ω) d.R.toSubring (fun i => ((d.x i : d.R) : Ω))) →
       ThickLocalUniformization.IsThick p (w.comap (closureSubfield w (K : Set Ω)).subtype)
 
+omit [Fact (Nat.Prime p)] in
 theorem charP_subfield (F : Subfield Ω) : CharP F p := ⟨fun n => by
   rw [← CharP.cast_eq_zero_iff Ω p n]
   constructor
@@ -623,7 +628,7 @@ theorem closureThick : ClosureThick p Ω w := by
         simp only [sub_pow_char, mul_sub, Finset.sum_sub_distrib]
         simp only [PBasisAndFrobeniusFiniteness.pMonomial] at hfa
         rw [← hfa]
-        have : (∑ J, (∏ i, t i ^ (J i : ℕ)) * ((b J : F) : Ω) ^ p) = (f : Ω) := by rw [h2]; push_cast; try rfl
+        have : (∑ J, (∏ i, t i ^ (J i : ℕ)) * ((b J : F) : Ω) ^ p) = (f : Ω) := by rw [h2]; push_cast; rfl
         rw [this, sub_self]
       have := hindF (fun J => ((b J : F) : Ω) - a J) (fun J => F.sub_mem (b J).2 (ha J)) h0 I
       exact sub_eq_zero.mp this
@@ -667,6 +672,7 @@ theorem valuation_le_one_of_isTriviallyValued {κ'' : Subfield Ω} (ht : IsTrivi
   · rw [h, map_zero]; exact zero_le
   · exact (ht b h).le
 
+omit [CharP Ω p] hp in
 theorem nonempty_ringEquiv_ground {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} (d : RegularLocalChartData p w κ τ)
     (hκ1 : ∀ c : κ, (c : Ω) ≠ 0 → w (c : Ω) = 1) : Nonempty (κ ≃+* d.κ'') := by
   have hle1 : ∀ c : κ, w (c : Ω) ≤ 1 := fun c => by

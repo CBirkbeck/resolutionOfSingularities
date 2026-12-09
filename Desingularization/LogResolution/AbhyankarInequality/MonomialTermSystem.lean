@@ -9,6 +9,7 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 variable {κ₀ : IntermediateField k Ω} {p : ℕ} [hpf : Fact p.Prime] [CharP k p] {r : ℕ} {x : Fin r → Ω}
 
+omit hpf in
 theorem mem_separableClosureRestrictScalars_of_valuation_eq_one (hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1) (hx : Desingularization.MultiplicativelyIndependentValues w x) {t : Ω}
     (ht : t ∈ primeToPRootsOfTerms κ₀ p x) (h1 : w t = 1) : t ∈ separableClosureRestrictScalars κ₀ := by
   obtain ⟨N, hN, c, hc, hc0, a, h⟩ := ht
@@ -22,7 +23,7 @@ theorem mem_separableClosureRestrictScalars_of_valuation_eq_one (hκ₀ : ∀ c 
     refine sub_mem ?_ ?_ <;> split_ifs <;> simp [hc]
   · have ht0 : t ≠ 0 := by rintro rfl; rw [zero_pow hN0] at htc; exact hc0 htc.symm
     simp only [derivative_sub, derivative_X_pow, derivative_C, sub_zero, eval_mul, eval_C, eval_pow,
-      eval_X, eval_natCast]
+      eval_X]
     exact mul_ne_zero (fun h => hN ((CharP.cast_eq_zero_iff Ω p N).1 h)) (pow_ne_zero _ ht0)
 
 theorem isTermSystem_primeToPRootsOfTerms (hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1) (hx : Desingularization.MultiplicativelyIndependentValues w x) :
@@ -54,6 +55,7 @@ theorem neg_mem_monomialTerms {t : Ω} (ht : t ∈ monomialTerms κ₀ x) : -t �
   obtain ⟨c, hc, hc0, a, rfl⟩ := ht
   exact ⟨-c, neg_mem hc, neg_ne_zero.2 hc0, a, by ring⟩
 
+omit [CharP k p] in
 theorem one_mem_primeToPRootsOfTerms : (1 : Ω) ∈ primeToPRootsOfTerms κ₀ p x := mem_primeToPRootsOfTerms_of_mem_separableClosure hpf.out.ne_one (one_mem _) one_ne_zero
 
 theorem mem_span_of_mem_sup_adjoin {L' : IntermediateField k Ω} {S : Set Ω} (h1 : (1 : Ω) ∈ S)

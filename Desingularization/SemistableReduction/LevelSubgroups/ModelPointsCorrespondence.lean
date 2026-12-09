@@ -16,7 +16,7 @@ variable {k : Type u} [Field k] {p : ℕ}
   {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
   {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
 
-structure ModelPointsCorrespondence (S : PowerSeriesModel p η t j) : Prop where
+structure _root_.Desingularization.SemistableReduction.AnalyticFrames.ModelPointsCorrespondence (S : PowerSeriesModel p η t j) : Prop where
   uniq : ∀ b c : Fin n → P, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc b → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc c → (∀ h : S.M, Desingularization.NonarchimedeanAnalysis.evalTsum b (S.Φ h) = Desingularization.NonarchimedeanAnalysis.evalTsum c (S.Φ h)) → b = c
   ex : ∀ Q : S.M →ₐ[k] P, Desingularization.NonarchimedeanAnalysis.DistLtOne (fun h : S.M => η h) Q → ∃ b, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc b ∧ ∀ h, Q h = Desingularization.NonarchimedeanAnalysis.evalTsum b (S.Φ h)
   near : ∀ a : Fin n → P, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a → Desingularization.NonarchimedeanAnalysis.DistLtOne (fun h : S.M => η h) (fun h => Desingularization.NonarchimedeanAnalysis.evalTsum a (S.Φ h))
@@ -27,7 +27,7 @@ theorem modelPointsCorrespondence_of_existsVirtualCoordinates (hD0 : ExistsVirtu
     (hiso : ∀ g, ‖η g‖ = v g) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hj : j ≤ n) (ht : IsSeparatingTranscendenceBasis k t) (S : PowerSeriesModel p η t j) :
     ModelPointsCorrespondence S := by
   have hEssFiniteType : Algebra.EssFiniteType k K := hV.1
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   obtain ⟨x, hx, -⟩ := FiberBlockHomogeneity.exists_isSeparatingTranscendenceBasis_of_pow_mem (p := p) hj ht S.M S.a S.pow_mem
     (fun m => S.base_mem ⟨Fin.castLE hj m, m.2⟩)
   set w : Valuation S.M ℝ≥0 := v.comap (algebraMap S.M K) with hw
@@ -114,6 +114,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ}
   {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
   {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_triangularAut_map_embedding_eq (hTC : StatesDifferByTriangularAut k p) {v : Valuation K ℝ≥0} (hV : Desingularization.IsRankOneFunctionFieldValuation k v) (hT : HasBoundedDerivations k v)
     (hiso : ∀ g, ‖η g‖ = v g) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hj : j ≤ n) (ht : IsSeparatingTranscendenceBasis k t) (S : PowerSeriesModel p η t j)
     (g : P ≃ₐ[k] P) (hg : ∀ x, ‖g x‖ = ‖x‖) (a : Fin n → P) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a)
@@ -123,7 +124,7 @@ theorem exists_triangularAut_map_embedding_eq (hTC : StatesDifferByTriangularAut
       ∀ h : S.M, map (g : P →+* P) (S.Φ h) = subst τ (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) (S.Φ h)) := by
   obtain ⟨-, h2⟩ := hTC K P v η hV hT hiso n t j hj hP ht
   obtain ⟨Q, S1, hM, -, hQ, hΦ1⟩ := h2 S a ha
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   have hQg : Q = (g : P →ₐ[k] P).comp η := by
     apply AlgHom.ext; intro x
     have e1 : Q (x ^ p ^ S.a) = g (η (x ^ p ^ S.a)) := by
@@ -145,6 +146,7 @@ theorem exists_triangularAut_map_embedding_eq (hTC : StatesDifferByTriangularAut
 
 variable [CompleteSpace P]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem apply_eval_of_map_eq_subst_comp {τ : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) (h0 : ∀ m, constantCoeff (τ m) = 0)
     {a : Fin n → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) (g : P ≃ₐ[k] P) (hg : ∀ x, ‖g x‖ = ‖x‖) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F)
     (hform : map (g : P →+* P) F = subst τ (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) F)) {b : Fin n → P} (hb : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc b) :

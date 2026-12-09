@@ -149,7 +149,7 @@ theorem isAlgebraic_adjoin_coordinates_of_isEtaleLogChart (π : Desingularizatio
 
 end
 
-theorem logChartTrdegEq_of_subalgebraSpectrumProperties (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) : LogChartTrdegEq k := by
+theorem logChartTrdegEq_of_subalgebraSpectrumProperties (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (_ : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) : LogChartTrdegEq k := by
   intro K _ _ π A r c d e Q y W a₀ hlc
   have hind := algebraicIndependent_of_monomialsLinearIndependent (k := k) e Q y W hlc.2.2.2.1 hlc.2.2.2.2.2.1
   have halg := isAlgebraic_adjoin_coordinates_of_isEtaleLogChart π A e Q y W a₀ hlc

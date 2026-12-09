@@ -8,9 +8,7 @@ universe u
 variable {k : Type u} [Field k]
 
 theorem scaledDirectionDictionary_of_coeffSpanProperties (hA : CoeffSpanProperties k) (hB : DeformationExtensionProperties k) : ScaledDirectionDictionary k := by
-  intro K _ _ Kc KU KB _ _ _ _ _ _ ι υ _ _ ic μ κ w jc jU αc αU αB θ e z M u hVc hVU hj hαc hhom hU hBx hθ
-    hz hu hMμ hM0 hak has
-  intro v
+  intro K _ _ Kc KU KB _ _ _ _ _ _ ι υ _ _ ic μ κ w jc jU αc αU αB θ e z M u hVc hVU hj hαc hhom hU hBx hθ hz hu hMμ hM0 hak has v
   have hμ0 : ∀ b, μ b ≠ 0 := hVc.1.ne_zero
   have hαU : IsDeformation αU := isDeformation_of_constantCoeff_eq_on_generators hB ic μ κ w hVc hVU αU
     (fun f => by rw [← coeff_zero_eq_constantCoeff_apply, hU.1, coeff_zero_eq_constantCoeff_apply, hαc])
@@ -43,7 +41,7 @@ theorem scaledDirectionDictionary_of_coeffSpanProperties (hA : CoeffSpanProperti
   obtain ⟨Φ, hΦ, hΦx, hΦy, hΦz⟩ := exists_isDeformation_multiplying_list_by_one_add hA hB a haM θ hθM c hc0 (fun b => κ (μ b))
     (fun b b' => (hθ b).2.2.1 b') Finset.univ.toList (Finset.nodup_toList _)
   have hΦy' : ∀ b, Φ (κ (μ b)) = C (κ (μ b)) := fun b => by
-    rw [hΦy, if_pos (Finset.mem_toList.mpr (Finset.mem_univ b))]
+    rw [hΦy, ite_eq_left (Finset.mem_toList.mpr (Finset.mem_univ b))]
     change a (κ (μ b)) * (1 + ((U b)⁻¹ - 1)) = _
     rw [haf, hUe, add_sub_cancel, mul_assoc, (hinv b).2, mul_one]
   have hΦic : ∀ f, Φ (κ (ic f)) = a (κ (ic f)) := fun f => hΦx _ fun b => (hθ b).1 f
@@ -122,7 +120,7 @@ theorem scaledDirectionDictionary_of_coeffSpanProperties (hA : CoeffSpanProperti
             rw [map_sub, coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply, map_one, hU1,
               sub_self]
             exact ⟨zero_mem _, fun h => h.2.1 rfl⟩
-          · rw [map_sub, coeff_one, if_neg hd, zero_sub]
+          · rw [map_sub, coeff_one, ite_eq_right hd, zero_sub]
             exact neg_mem_nonUnits hz ⟨hUz b d, hcase b d hd⟩
         have : c b = (U b)⁻¹ * (1 - U b) := by
           simp only [c]; rw [mul_sub, mul_one, mul_comm _ (U b), (hinv b).2]

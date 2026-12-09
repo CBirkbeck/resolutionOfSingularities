@@ -11,13 +11,14 @@ universe u
 namespace AmbientProjectiveLift
 open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ExistsClosedEmbeddingIntoAmbient Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PolydiscFrobeniusLift.AmbientProjectiveLift
 
-variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsRegularLocalRing Λ] {N : ℕ} {K : Type u} [Field K]
+variable {Λ : Type u} [CommRing Λ] [IsRegularLocalRing Λ] {N : ℕ} {K : Type u} [Field K]
   [Algebra Λ K] [FaithfulSMul Λ K] {s : Fin (N + 1) → K}
 
 theorem algebraMap_mem_projectiveChart_zero (p : AffinePolynomialRing Λ N) : algebraMap (AffinePolynomialRing Λ N) (PolynomialFractionField Λ N) p ∈ projectiveChart (k := Λ) (homogeneousCoordinates Λ N) 0 :=
   (Algebra.adjoin_le (by rintro _ ⟨i, rfl⟩; exact div_mem_projectiveChart _ 0 _) :
     Algebra.adjoin Λ (Set.range (chartZeroCoordinates (Λ := Λ) (N := N))) ≤ projectiveChart (k := Λ) (homogeneousCoordinates Λ N) 0) (algebraMap_mem_adjoin_chartZeroCoordinates p)
 
+omit [FaithfulSMul Λ K] in
 theorem localizationAtKernel_mem_spec_projectiveChart_zero (hs : ∀ a, s a ≠ 0) : localizationAtKernel s ∈ spec (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) 0) := by
   have hB := chartAxioms_of_isNoetherianRing Λ
   refine (hB.spec_iff).2 ⟨fun x hx => ?_, (mapsOntoByResidue_projectiveChart hs 0).1, fun x hx => ?_⟩
@@ -83,6 +84,7 @@ theorem isCoherentIdeal_liftedBoundaryIdeal (hs : ∀ a, s a ≠ 0) (hXo : IsOpe
   obtain ⟨A, S, hA, hRA, -, hgen, hf⟩ := exists_isNormalAffineChart_isGeneratedOn_liftedBoundaryIdeal hB hs hXo F.idl hR
   exact ⟨A, S, hA, hRA, hgen, hf⟩
 
+omit [FaithfulSMul Λ K] in
 theorem natCast_residueChar_mem_liftedBoundaryIdeal {R : Subalgebra Λ (PolynomialFractionField Λ N)} (hR : R ∈ projectiveLiftSpace s F.X) :
     ((F.p : ℕ) : PolynomialFractionField Λ N) ∈ liftedBoundaryIdeal s F.π R := by
   by_cases h : R ≤ localizationAtKernel s
@@ -107,7 +109,7 @@ noncomputable def ambientVariety (hs : ∀ a, s a ≠ 0) (hXo : IsOpenSubspace F
       have hP := hR.1
       simp only [projectiveClosure, Set.mem_iUnion] at hP
       obtain ⟨c, hc⟩ := hP
-      haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ProjectiveSpaceCharts.isRegularLocalRing_of_mem_spec_projChart hc
+      have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ProjectiveSpaceCharts.isRegularLocalRing_of_mem_spec_projChart hc
       exact isLogRegular_of_one_mem _ R h1)
     F.p F.p_prime F.p_nonunit (fun R hR => natCast_residueChar_mem_liftedBoundaryIdeal F hR)
     (fun R hR => by

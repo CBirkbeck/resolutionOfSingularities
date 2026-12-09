@@ -54,7 +54,7 @@ lemma coeff_subst_zeroRightVars_of_snd_eq_zero [Finite σ] [Finite σ'] (F : MvP
     (hd : (Finsupp.sumFinsuppEquivProdFinsupp d).2 = 0) : coeff d (subst zeroSecondBlock F) = coeff d F := by
   classical
   rw [coeff_subst hasSubst_zeroRightVars, finsum_eq_single _ d]
-  · rw [prod_pow_zeroRightVars_eq, if_pos hd, coeff_monomial_same, smul_eq_mul, mul_one]
+  · rw [prod_pow_zeroRightVars_eq, ite_eq_left hd, coeff_monomial_same, smul_eq_mul, mul_one]
   · intro x hx
     rw [prod_pow_zeroRightVars_eq]
     split_ifs

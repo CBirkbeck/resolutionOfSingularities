@@ -118,6 +118,7 @@ theorem norm_eq_one_of_norm_sub_lt_one {a b : Ω} (hb : ‖b‖ = 1) (h : ‖a -
 section
 variable {L : IntermediateField k Ω} (φ ϑ : L →ₐ[k] Ω) (H₀ : Set L) (T : Subalgebra k Ω)
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem adjoin_le_comap (hT : ∀ h ∈ H₀, φ h ∈ T) : Algebra.adjoin k (H₀ : Set L) ≤ T.comap φ :=
   Algebra.adjoin_le fun h hh => hT h hh
 
@@ -127,18 +128,21 @@ noncomputable def restrictAdjoin (hT : ∀ h ∈ H₀, φ h ∈ T) : Algebra.adj
 noncomputable def adjoinEquivMap : Algebra.adjoin k (H₀ : Set L) ≃ₐ[k] (Algebra.adjoin k (H₀ : Set L)).map ϑ :=
   Subalgebra.equivMapOfInjective _ ϑ ϑ.toRingHom.injective
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem coe_adjoinEquivMap_apply (x : Algebra.adjoin k (H₀ : Set L)) : ((adjoinEquivMap ϑ H₀ x : Ω)) = ϑ x := rfl
 
 noncomputable def mapAdjoinPoint (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) :
     (Algebra.adjoin k (H₀ : Set L)).map ϑ →ₐ[k] Ω :=
   (Γ.comp (restrictAdjoin φ H₀ T hT)).comp (adjoinEquivMap ϑ H₀).symm.toAlgHom
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mapAdjoinPoint_adjoinEquivMap (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) (x : Algebra.adjoin k (H₀ : Set L)) :
     mapAdjoinPoint φ ϑ H₀ T hT Γ (adjoinEquivMap ϑ H₀ x) = Γ ⟨φ x, adjoin_le_comap φ H₀ T hT x.2⟩ := by
   show Γ (restrictAdjoin φ H₀ T hT ((adjoinEquivMap ϑ H₀).symm (adjoinEquivMap ϑ H₀ x))) = _
   rw [AlgEquiv.symm_apply_apply]
   rfl
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_mapAdjoinPoint_sub_lt_one (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω)
     (hΓ : ∀ (f : L) (hf : φ f ∈ T), ‖Γ ⟨φ f, hf⟩ - ϑ f‖ < 1) (b : (Algebra.adjoin k (H₀ : Set L)).map ϑ) :
     ‖mapAdjoinPoint φ ϑ H₀ T hT Γ b - b‖ < 1 := by
@@ -151,14 +155,17 @@ end
 section
 variable {L : IntermediateField k Ω} (φ ϑ : L →ₐ[k] Ω) (H₀ : Set L) (T : Subalgebra k Ω)
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem map_adjoin_eq_adjoin_image : (Algebra.adjoin k (H₀ : Set L)).map ϑ = Algebra.adjoin k ((fun f => ϑ f) '' (H₀ : Set L)) :=
   AlgHom.map_adjoin ϑ _
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem centerRing_eq_centerSubalgebra_map_adjoin {K : IntermediateField k Ω} (C' : ValuationChart (normValuation Ω) K)
     (hC' : (C'.R : Set Ω) = centerLocalization (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' (H₀ : Set L)))) :
     C'.R = centerSubalgebra (normValuation Ω) ((Algebra.adjoin k (H₀ : Set L)).map ϑ) :=
   SetLike.coe_injective (by rw [hC', map_adjoin_eq_adjoin_image]; rfl)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_centerRing_algHom_near_of_near {K : IntermediateField k Ω} (C' : ValuationChart (normValuation Ω) K)
     (hC' : (C'.R : Set Ω) = centerLocalization (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' (H₀ : Set L))))
     (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω)
@@ -216,7 +223,7 @@ theorem exists_isInUnitBall_centeredPoint_of_near [CompleteSpace Ω] [IsAlgClose
     {L : IntermediateField k Ω} (φ ϑ : L →ₐ[k] Ω) (C' : ValuationChart (normValuation Ω) ϑ.fieldRange) (S : Subalgebra k Ω)
     (hS : (S : Set Ω) = localHenselization (PushedBall.movedGround κg ϑ) (normValuation Ω) C'.R) (H₀ : Finset L)
     (hC' : (C'.R : Set Ω) = centerLocalization (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' (groundUnion κg H₀))) ∧ IsLinkedThickChart κg ϑ C')
-    (T : Subalgebra k Ω) (hT : ∀ h ∈ groundUnion κg H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) (hΓ1 : ∀ t, ‖Γ t‖ ≤ 1)
+    (T : Subalgebra k Ω) (hT : ∀ h ∈ groundUnion κg H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) (_ : ∀ t, ‖Γ t‖ ≤ 1)
     (hΓ : ∀ (f : L) (hf : φ f ∈ T), ‖Γ ⟨φ f, hf⟩ - ϑ f‖ < 1)
     (hU : ∃ θ : ℝ, θ < 1 ∧ ∀ (f : L) (hf : φ f ∈ T), (f : Ω) ∈ κg → ‖Γ ⟨φ f, hf⟩ - ϑ f‖ ≤ θ)
     (hx : ∀ i, ∃ (f : L) (hf : φ f ∈ T), ϑ f = C'.x i ∧ ‖Γ ⟨φ f, hf⟩ - ϑ f‖ < ‖ϑ f‖) :
@@ -250,7 +257,7 @@ theorem exists_isInUnitBall_centeredPoint_of_near [CompleteSpace Ω] [IsAlgClose
     · exact (ht h _ hκ).trans (le_max_left _ _)
     · refine le_max_of_le_right ?_
       have := Finset.le_sup (f := nf) hH
-      simp only [nf, dif_pos (hT h hh)] at this
+      simp only [nf, dite_eq_left (hT h hh)] at this
       exact_mod_cast this
   have hcl : ∀ f : S, ‖π' f - f‖ ≤ θ := fun f =>
     (hLH.2.1 S.val hSpt π' hπ'pt).2 θ (fun g => by rw [hR']; exact hθ g) f

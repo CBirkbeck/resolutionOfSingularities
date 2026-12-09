@@ -65,8 +65,7 @@ theorem coeffs_mem_nonUnitsIn_of_linearCombination_mem_sq (hGC : Desingularizati
     rw [hsum, map_sum] at h1
     have h2 : ∑ m, D l (κ m * allCoords C m) = κ l + ∑ m, allCoords C m * D l (κ m) := by
       simp only [Derivation.leibniz, smul_eq_mul, hDt, Finset.sum_add_distrib, mul_ite, mul_one, mul_zero,
-        Finset.sum_ite_eq, Finset.mem_univ, if_true]
-      try ring
+        Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     have h3 : ∑ m, allCoords C m * D l (κ m) ∈ nonUnitsIn R := by
       rw [← hN']
       refine Submodule.sum_mem _ fun m _ => (hN' _).2 ?_

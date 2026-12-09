@@ -19,7 +19,7 @@ theorem card_le_natDegree_minpoly_of_residueMvPolyIndependent [CompleteSpace Ω]
   have hli' : LinearIndependent Kc z' := by
     apply LinearIndependent.of_comp (Kc⟮θ⟯).val.toLinearMap
     exact hli
-  haveI := IntermediateField.adjoin.finiteDimensional hint
+  have := IntermediateField.adjoin.finiteDimensional hint
   have := hli'.fintype_card_le_finrank
   rw [Fintype.card_fin, IntermediateField.adjoin.finrank hint] at this
   exact this
@@ -52,7 +52,7 @@ theorem exists_stable_norm_one_basis_of_isSeparable (p : ℕ) [Fact p.Prime] (hI
           ‖(((a i).coeff I : K₀) : Ω)‖ ≤ ‖∑ k, y k * MvPolynomial.aeval s (a k)‖) ∧
         ∀ x ∈ (adjoinClosure K₀ s)⟮θ⟯, ∃ c : Fin f → adjoinClosure K₀ s, x = ∑ i, (c i : Ω) * y i := by
   classical
-  haveI := charP_residueField (Ω := Ω) p
+  have := charP_residueField (Ω := Ω) p
   have hp0 : 0 < p := (Fact.out : p.Prime).pos
   set Kc := adjoinClosure K₀ s
   have hint : IsIntegral Kc θ := hsep.isIntegral
@@ -127,11 +127,11 @@ theorem exists_stable_norm_one_basis_of_isSeparable (p : ℕ) [Fact p.Prime] (hI
   have hyb : (fun i => residue (y i)) = b := funext fun i => by
     rw [← hzb i]; exact (residue_eq_residue_iff (hy1 i) (hz1 i)).2 (hy i).2
   have hMPI : ResidueMvPolyIndependent K₀ s (fun i => residue (y i)) := by rw [hyb]; exact hbI
-  refine ⟨fun a i I => norm_coeff_le_norm_sum_mul_aeval hG hs1 y hy1 hMPI a i I, fun x hx => ?_⟩
+  refine ⟨fun a i I => norm_coeff_le_norm_sum_mul_aeval hs1 y hy1 hMPI a i I, fun x hx => ?_⟩
   have hli := linearIndependent_adjoinClosure_of_residue hG hs1 y hy1 hMPI
   let y' : Fin f → Kc⟮θ⟯ := fun i => ⟨y i, (hy i).1⟩
   have hli' : LinearIndependent Kc y' := LinearIndependent.of_comp (Kc⟮θ⟯).val.toLinearMap hli
-  haveI := IntermediateField.adjoin.finiteDimensional hint
+  have := IntermediateField.adjoin.finiteDimensional hint
   have hspan := hli'.span_eq_top_of_card_eq_finrank' (by
     rw [Fintype.card_fin, IntermediateField.adjoin.finrank hint, hfeq, hGn])
   have hxm : (⟨x, hx⟩ : Kc⟮θ⟯) ∈ Submodule.span Kc (Set.range y') := by rw [hspan]; trivial

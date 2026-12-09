@@ -35,6 +35,7 @@ theorem exists_constantCoeff_sub_mem_span_of_isBallPt {ε : Fin n → O}
   rw [map_mul, hψ.2 i, map_mul, WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero]
   exact Ideal.mul_mem_right _ _ (hdiv i)
 
+omit [PerfectRing O p] in
 theorem constantCoeff_phi_mem_span {π₀ : O} {h : MvPowerSeries (Fin n) (WittVector p O)}
     (ψ' : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O) :
     WittVector.constantCoeff (ψ' (distinguishedPowerSeries π₀ h)) ∈ Ideal.span {π₀} := by
@@ -43,6 +44,7 @@ theorem constantCoeff_phi_mem_span {π₀ : O} {h : MvPowerSeries (Fin n) (WittV
     WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero]
   exact (Ideal.neg_mem_iff _).2 (Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _))
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_sub_mem_span_of_quotient_eq {ξ Φ' : WittVector p O} {π₀ : O} (hξ : Ideal.span {ξ} = Ideal.span {Φ'})
     (hΦ' : WittVector.constantCoeff Φ' ∈ Ideal.span {π₀}) {w w' : WittVector p O}
     (h : Ideal.Quotient.mk (Ideal.span {ξ}) w = Ideal.Quotient.mk _ w') :

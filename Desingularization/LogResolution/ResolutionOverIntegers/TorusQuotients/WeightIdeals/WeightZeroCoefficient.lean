@@ -115,7 +115,7 @@ theorem weightZeroCoeff_laurentEval {T : K''} (hT : Transcendental K' T) (hμ : 
   unfold weightZeroCoeff
   have h : ∃ ψ : K'[T;T⁻¹], laurentEval (IsScalarTower.toAlgHom k K' K'') T hμ ψ =
       laurentEval (IsScalarTower.toAlgHom k K' K'') T hμ φ := ⟨φ, rfl⟩
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   rw [laurentEval_injective _ T hμ (isTranscendentalOverImage_of_transcendental T hT) (Classical.choose_spec h)]
 
 theorem isIntegral_comapBase_of_isIntegral {T : K''} (hT : Transcendental K' T) {C : Subalgebra k K''} (hC : IsWeightInvariant (K' := K') T C) {x : K'}

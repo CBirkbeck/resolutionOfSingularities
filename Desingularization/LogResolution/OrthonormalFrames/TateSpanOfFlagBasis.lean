@@ -27,11 +27,11 @@ theorem exists_finite_span_reductionSubalgebra [Fact p.Prime] [CharP P p] (hIF :
       Module.Finite (Algebra.adjoin (Desingularization.NilpotentDerivations.Reduction.residueField P) (Set.range wb)) (MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) ∧
       (∀ i, bb i ∈ reductionSubalgebra hR) ∧
       ∀ f ∈ reductionSubalgebra hR, f ∈ Submodule.span (Algebra.adjoin (residueSubfield T.K') (Set.range wb)) (Set.range bb) := by
-  haveI : CharP (Desingularization.NilpotentDerivations.Reduction.residueField P) p := charP_residueField (P := P)
-  haveI : CharP (residueSubfield T.K') p := (CharP.charP_iff_prime_eq_zero (Fact.out)).2
+  have : CharP (Desingularization.NilpotentDerivations.Reduction.residueField P) p := charP_residueField (P := P)
+  have : CharP (residueSubfield T.K') p := (CharP.charP_iff_prime_eq_zero (Fact.out)).2
     (Subtype.ext (by push_cast; exact CharP.cast_eq_zero (Desingularization.NilpotentDerivations.Reduction.residueField P) p))
-  haveI : IsAlgClosed P := T.big.ac
-  haveI : IsAlgClosed (Desingularization.NilpotentDerivations.Reduction.residueField P) := Desingularization.LogResolution.FiberSystems.ProjectiveTensorNorm.isAlgClosed_normResidueField (F := P)
+  have : IsAlgClosed P := T.big.ac
+  have : IsAlgClosed (Desingularization.NilpotentDerivations.Reduction.residueField P) := Desingularization.LogResolution.FiberSystems.ProjectiveTensorNorm.isAlgClosed_normResidueField (F := P)
   exact hIF (residueSubfield T.K') (Desingularization.NilpotentDerivations.Reduction.residueField P) m M (reductionSubalgebra hR) (frameVectorReduction hR hFlagBasis) isFFinite_residueSubfield (frameVectorReduction_mem_reductionSubalgebra hR hFlagBasis)
     (finite_adjoin_frameVectorReduction hR hFlagBasis hReductionFinite) hD h5
 
@@ -56,17 +56,17 @@ theorem tateSpanOfFlagBasis_of_existsOrthonormalBasisOverAdjoin {k : Type u} [Fi
     (hExistsReductionRelation : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.ExistsReductionRelation.{u} p) (hRFp : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.ResidueFieldFiniteOverGauss.{u} p) (hSW : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.ExistsOrthonormalBasisOverAdjoin.{u} p)
     (hIF : ReductionFiniteOverPolynomial.{u} p) (hMT : MinpolyCoeffMemTate.{u}) (hMinpolyCoeffMemTateDescent : MinpolyCoeffMemTateDescent.{u} p) : TateSpanOfFlagBasis k p := by
   intro K P _ _ _ _ _ η n n' j m T M h A hFlagBasis hReductionFinite
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   have hRF0 := Desingularization.LogResolution.DeckTransformations.RestrictTaylor.restrictTaylor_spec Desingularization.LogResolution.FiberSystems.existsUniqueTaylorMap T
   have hR : RestrictTaylorProperties T := ⟨hRF0.1, hRF0.2.1, hRF0.2.2.1, hRF0.2.2.2.1, hRF0.2.2.2.2⟩
-  haveI : IsAlgClosed P := T.big.ac
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
+  have : IsAlgClosed P := T.big.ac
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
   obtain ⟨wb, s, bb, hwb, hind, hfin, hbbR, hspan⟩ := exists_finite_span_reductionSubalgebra hIF hR hFlagBasis hReductionFinite
     (fun wb hwb hind => exists_not_linearIndependent_of_residueFieldFiniteOverGauss hRFp hR hFlagBasis wb hwb hind) (not_algebraicIndependent_succ_of_existsReductionRelation hExistsReductionRelation hR)
   obtain ⟨W, hW, hWr⟩ := exists_polynomial_lift_of_mem_adjoin_frameVectorReduction hR hFlagBasis wb hwb
   set wK : Fin m → T.KK := fun i => evalAmbient (W i) (fun I => (hW i I).1) (frameVectorAmbient hFlagBasis) with hwK
   set w : Fin m → P := fun i => (wK i : P) with hw
-  have hw1 : ∀ i, ‖w i‖ ≤ 1 := fun i => norm_evalAmbient_le_one hR hFlagBasis (W i) (hW i)
+  have hw1 : ∀ i, ‖w i‖ ≤ 1 := fun i => norm_evalAmbient_le_one hFlagBasis (W i) (hW i)
   have hwS : ∀ i, w i ∈ generatedSubring T.toUltrametricSetting := fun i => evalAmbient_mem_generatedSubring hFlagBasis (W i) _
   have hwA : ∀ i, w i ∈ T.toUltrametricSetting.adjoinRangeClosure := fun i => mem_adjoinRangeClosure_of_mem_generatedSubring (hwS i)
   have hwr : ∀ i, (wb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restrictTaylor (wK i)) := fun i => (hWr i).symm

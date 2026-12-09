@@ -48,7 +48,7 @@ theorem isPBasis_coords_gaussVariable_append [Fact (ringExpChar Ω).Prime] [Char
       · exact ⟨Fin.natAdd 1 j, by simp⟩
   have hE : adjoinTuple (adjoinTuple K ![Y.u]) b = K ⊔ adjoin k (Set.range (Fin.append ![Y.u] b)) := by
     rw [hrange, adjoin_union, adjoinTuple, adjoinTuple, sup_assoc]
-  refine (LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.isPBasisIn_iff_isPBasis _ z).1 (LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.isPBasisIn_sup_adjoin_of_isGaussTuple X.C₁ hG hE _ (fun j => (z j).2) (by simp; omega) fun F hF => ⟨fun i => ?_, fun i => ?_⟩)
+  refine (LocalUniformizationCharts.GaussExtensions.isPBasisIn_iff_isPBasis _ z).1 (LocalUniformizationCharts.GaussExtensions.isPBasisIn_sup_adjoin_of_isGaussTuple X.C₁ hG hE _ (fun j => (z j).2) (by simp; omega) fun F hF => ⟨fun i => ?_, fun i => ?_⟩)
   · have := hF (Sum.inl i); rwa [hz] at this
   · refine Fin.addCases (fun j => ?_) (fun j => ?_) i
     · have := hF (Sum.inr 0); rw [hz] at this; fin_cases j; simpa using this
@@ -71,9 +71,9 @@ theorem isPBasis_fieldRange_of_isPBasis {q : ℕ} {E : IntermediateField k Ω} (
 theorem card_sum_fin_eq_card_coordinateIndex [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)] (X : ChartTower p K a FF ℓA) {m : ℕ}
     {L : IntermediateField k Ω} (τ : X.C₁.CoordinateIndex ⊕ Fin (m + 1) → L) (hτ : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar Ω) τ)
     (R₁ : ValuationChart (normValuation Ω) L) : Fintype.card (X.C₁.CoordinateIndex ⊕ Fin (m + 1)) = Fintype.card R₁.CoordinateIndex := by
-  haveI : CharP L (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap L Ω) _).2 inferInstance
+  have : CharP L (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap L Ω) _).2 inferInstance
   obtain ⟨b, -⟩ := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.kaehlerBasisOfPBasis (p := ringExpChar Ω) L τ hτ
-  obtain ⟨b', -⟩ := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.kaehlerBasisOfPBasis (p := ringExpChar Ω) L _ (LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian.isPBasis_coordInField R₁)
+  obtain ⟨b', -⟩ := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.kaehlerBasisOfPBasis (p := ringExpChar Ω) L _ (LocalUniformizationCharts.LogJacobian.isPBasis_coordInField R₁)
   rw [← Module.finrank_eq_card_basis b, ← Module.finrank_eq_card_basis b']
 
 end

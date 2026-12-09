@@ -13,6 +13,7 @@ variable {A B : LocalizedFrame k} (i : A.K →ₐ[k] B.K) {ι : Type} [Fintype �
 
 def monomial (d : ι → ℕ) : B.K := ∏ b, v b ^ d b
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spanIn_image_mul_monomial_eq_mulIdeal (R : Subalgebra k B.K) (a : ι → ℕ) :
     Desingularization.LogRegularModels.spanIn R ((fun g => g * monomial v a) '' pullAlong i A.space (J a) R) = mulIdeal (pullAlong i A.space (J a)) (principalIdeal (monomial v a)) R := by
   apply Set.Subset.antisymm
@@ -26,6 +27,7 @@ theorem spanIn_image_mul_monomial_eq_mulIdeal (R : Subalgebra k B.K) (a : ι →
     rw [e]
     exact subset_spanIn R _ ⟨r * x1, mul_mem_spanIn hr hx1, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem homogeneousIdeal_singleton_apply (R : Subalgebra k B.K) (a : ι → ℕ) :
     homogeneousIdeal A B i v {a} J R = mulIdeal (pullAlong i A.space (J a)) (principalIdeal (monomial v a)) R := by
   unfold homogeneousIdeal
@@ -34,6 +36,7 @@ theorem homogeneousIdeal_singleton_apply (R : Subalgebra k B.K) (a : ι → ℕ)
   ext x
   simp [monomial]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem homogeneousIdeal_cons_apply (R : Subalgebra k B.K) (a : ι → ℕ) (D : Finset (ι → ℕ)) (h : a ∉ D) :
     homogeneousIdeal A B i v (Finset.cons a D h) J R = addIdeal (mulIdeal (pullAlong i A.space (J a)) (principalIdeal (monomial v a))) (homogeneousIdeal A B i v D J) R := by
   show Desingularization.LogRegularModels.spanIn R _ = Desingularization.LogRegularModels.spanIn R (_ ∪ _)

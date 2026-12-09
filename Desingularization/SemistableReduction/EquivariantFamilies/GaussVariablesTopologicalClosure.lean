@@ -13,6 +13,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 def topologicalClosure (L : IntermediateField k Ω) : IntermediateField k Ω :=
   L.toSubfield.topologicalClosure.toIntermediateField fun c => subset_closure (L.algebraMap_mem c)
 
+omit [IsUltrametricDist Ω] in
 theorem mem_topologicalClosure_iff {L : IntermediateField k Ω} {x : Ω} : x ∈ topologicalClosure L ↔ x ∈ closure (L : Set Ω) :=
   Iff.rfl
 

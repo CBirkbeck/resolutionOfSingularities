@@ -7,7 +7,8 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
-theorem existsLambdaRadius (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (FC : FamilyHypotheses k) (DE : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.ExistsIdealOfDerivativeNorm k) :
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
+theorem existsLambdaRadius (L : CommutativeAlgebraHypotheses k) (_ : FamilyProperties k) (C : OrderCalculus k) (FC : FamilyHypotheses k) (DE : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.ExistsIdealOfDerivativeNorm k) :
     ExistsLambdaRadius k := by
   intro A s W g₁ g₂ hs hW h1 h2 hg
   obtain ⟨hW', hSI⟩ := isStable_integralClosureIdeal L FC hW

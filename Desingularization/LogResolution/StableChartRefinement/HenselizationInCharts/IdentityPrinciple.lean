@@ -12,7 +12,7 @@ def normLtOneIdeal (A : Subalgebra k Ω) : Ideal A := Ideal.span {f : A | ‖(f 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isPresentedFunctionWithResidue_groundSubalgebra_iff {κ : Subfield Ω} (hκ : IsFFiniteSubfield κ) {A : Subalgebra k Ω} (h : κ.toSubring ≤ A.toSubring) {F : (A →+* Ω) → Ω} {a : A} :
     IsPresentedFunctionWithResidue (groundSubalgebra κ A) (normLtOneIdeal A) F a ↔ (letI := algebraOfLE h; HenselianFunctions.IsPresentedFunctionWithResidue κ (Desingularization.LogResolution.ThickLocalUniformization.normLtOneIdeal A.toSubring) F a) := by
-  letI := algebraOfLE h
+  let := algebraOfLE h
   exact IsPresentedFunction.groundIn_iff_overField (R := A.toSubring) hκ h fun _ => rfl
 
 theorem exists_finset_of_mem_localHenselizationOver (κ : Subfield Ω) (B : Subalgebra k Ω) (hB : ∀ f ∈ B, ‖f‖ ≤ 1) (z : Ω) (hz : z ∈ localHenselizationOver κ (normValuation Ω) B) :
@@ -49,8 +49,8 @@ theorem of_isAdmissible_of_forall_isPresentedFunction (κ : Subfield Ω) (A : Su
         ∀ F, HenselianFunctions.IsHenselFunction κ (Desingularization.LogResolution.ThickLocalUniformization.normLtOneIdeal A.toSubring) F → F A.toSubring.subtype = g d → F χ = Γ d) ∧
       ∃ ρ' : ℝ, ρ' < 1 ∧ ∀ c : κ, ‖Γ (algebraMap κ _ c) - χ ⟨c, h c.2⟩‖ ≤ ρ' := by
   obtain ⟨e, ⟨t⟩⟩ := IsPresentedFunction.exists_taylorDatum_of_isFFiniteField hκ
-  haveI : Fact (ringChar κ).Prime := ⟨hκ.2.1⟩
-  haveI : CharP κ (ringChar κ) := ringChar.charP κ
+  have : Fact (ringChar κ).Prime := ⟨hκ.2.1⟩
+  have : CharP κ (ringChar κ) := ringChar.charP κ
   refine LocalHenselization.exists_ringHom_closure_of_henselValues κ t A.toSubring h hA hid g Hs (fun x hx => ?_) ρ hρ (fun c => hl c c.2) (fun b => ?_) χ hχ
   · obtain ⟨F, ⟨a, hF⟩, hFx⟩ := hHs x hx
     rw [← hFx]; exact mem_henselValues_of_isPresentedFunctionWithResidue hκ h hF

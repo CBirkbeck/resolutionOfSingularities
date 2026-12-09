@@ -66,13 +66,13 @@ theorem eq_zero_of_sum_hasWeight_eq_zero {i : K →ₐ[k] K'} {μ : K'} (hμ : T
   simp only [p, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow,
     Polynomial.coeff_zero] at hcoef
   rw [Finset.sum_eq_single n] at hcoef
-  · simp only [if_true] at hcoef
+  · simp only [ite_true] at hcoef
     have : i (g n) = 0 := by
       have := congrArg (fun x : i.fieldRange => (x : K')) hcoef
       simpa [a] using this
     rw [hg n hn, this, zero_mul]
   · intro n' hn' hne
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     apply hne
     have e1 := Int.toNat_of_nonneg (show 0 ≤ n - m by linarith [hle n hn])

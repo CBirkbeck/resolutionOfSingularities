@@ -63,11 +63,11 @@ theorem eq_zero_or_eq_single_of_degree_lt_two (d : σ →₀ ℕ) (hd : d.degree
   · exact Or.inl h0
   right
   obtain ⟨j, hj⟩ : ∃ j, d j ≠ 0 := by
-    by_contra hc; push_neg at hc; exact h0 (Finsupp.ext hc)
+    by_contra hc; push Not at hc; exact h0 (Finsupp.ext hc)
   have hle : Finsupp.single j 1 ≤ d := by
     intro i; by_cases hij : i = j
     · subst hij; simp; omega
-    · simp [Finsupp.single_apply, Ne.symm hij]
+    · simp [Ne.symm hij]
   have e : d = Finsupp.single j 1 + (d - Finsupp.single j 1) := (add_tsub_cancel_of_le hle).symm
   have hdeg : (d - Finsupp.single j 1).degree = 0 := by
     have := congrArg Finsupp.degree e
@@ -88,18 +88,18 @@ theorem coeff_lin {κ : Type*} [CommRing κ] (P : MvPowerSeries σ κ) (d : σ �
   classical
   simp only [linearPart, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
   by_cases hd : d.degree = 1
-  · rw [if_pos hd]
+  · rw [ite_eq_left hd]
     obtain ⟨j, rfl⟩ : ∃ j, d = Finsupp.single j 1 := by
       rcases eq_zero_or_eq_single_of_degree_lt_two d (by omega) with h | h
       · subst h; simp at hd
       · exact h
     rw [Finset.sum_eq_single j]
     · simp
-    · intro b _ hb; rw [if_neg]; intro h; exact hb (Finsupp.single_left_injective one_ne_zero h)
+    · intro b _ hb; rw [ite_eq_right]; intro h; exact hb (Finsupp.single_left_injective one_ne_zero h)
     · simp
-  · rw [if_neg hd]
+  · rw [ite_eq_right hd]
     refine Finset.sum_eq_zero fun j _ => ?_
-    rw [if_neg]; rintro rfl; exact hd (Finsupp.degree_single _ _)
+    rw [ite_eq_right]; rintro rfl; exact hd (Finsupp.degree_single _ _)
 
 theorem isHomogeneous_linearPart {κ : Type*} [CommRing κ] (P : MvPowerSeries σ κ) : (linearPart P).IsHomogeneous 1 :=
   MvPolynomial.IsHomogeneous.sum _ _ _ fun j _ =>
@@ -440,7 +440,7 @@ theorem numMonomials_eq_zero_of_one_mem {S : Subalgebra k K} {πS : Set K} (Lc :
   by_contra hr
   have hne : ∃ a ∈ Lc.Q, a ≠ 0 := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have hle : AddSubgroup.closure (Lc.Q : Set (Fin Lc.r → ℤ)) ≤ ⊥ :=
       (AddSubgroup.closure_le _).2 fun a ha => by rw [SetLike.mem_coe, AddSubgroup.mem_bot]; exact hc a ha
     rw [Lc.gen] at hle
@@ -456,7 +456,7 @@ theorem numMonomials_eq_zero_of_one_mem {S : Subalgebra k K} {πS : Set K} (Lc :
     have h2m := hgenmem (-a) hn (neg_ne_zero.2 ha0)
     have hprod : ((∏ i, Lc.e i ^ (-a) i : Kˣ) : K) * ((∏ i, Lc.e i ^ a i : Kˣ) : K) = 1 := by
       rw [← Units.val_mul, ← Finset.prod_mul_distrib]
-      simp [← zpow_add]
+      simp
     have h1n : (1 : K) ∈ nonUnitsIn S := by
       rw [Lc.maxl] at h1m ⊢
       have := Submodule.smul_mem _ (⟨_, h2m.1⟩ : S) h1m
@@ -479,7 +479,7 @@ theorem nonUnitsIn_eq_spanIn_freeParams {S : Subalgebra k K} {πS : Set K} (Lc :
   rw [Lc.maxl]
   congr 1
   ext x
-  simp only [Set.mem_union, Set.mem_setOf_eq]
+  simp only [Set.mem_union, Set.mem_ofPred_eq]
   constructor
   · rintro (⟨a, -, ha0, -⟩ | h)
     · exact absurd (funext fun i => (Fin.cast hr i).elim0) ha0
@@ -515,8 +515,8 @@ theorem exists_isUnitIn_coeff_expansion_of_ne_zero (hB : SubalgebraSpecPropertie
   classical
   obtain ⟨Lc, a, hdet⟩ := hsub
   have hr := numMonomials_eq_zero_of_one_mem Lc h1
-  haveI : Finite W.σ := W.fin
-  haveI : Fintype W.σ := Fintype.ofFinite _
+  have : Finite W.σ := W.fin
+  have : Fintype W.σ := Fintype.ofFinite _
   let φ0 : S → MvPowerSeries W.σ S := fun s d => ⟨coeff d (W.τ s), hk s s.2 d⟩
   have hmap : ∀ s : S, MvPowerSeries.map (algebraMap S K) (φ0 s) = τh s := by
     intro s; ext d; rw [coeff_map, hτh]; rfl
@@ -565,7 +565,7 @@ theorem exists_isUnitIn_coeff_expansion_of_ne_zero (hB : SubalgebraSpecPropertie
     (fun i l => by rw [hψc]; rfl)
   intro f hf hf0
   by_contra hno
-  push_neg at hno
+  push Not at hno
   apply hf0
   have : (⟨f, hf⟩ : S) = 0 := eq_zero_of_map_eq_zero_of_aeval_lin_injective ψ hψ y' hm hinj ⟨f, hf⟩ (by
     ext d
@@ -586,8 +586,8 @@ theorem gaussPointSupportEqTop (k : Type u) [Field k] : GaussPointSupportEqTop k
   obtain ⟨l', rfl, h2⟩ := hl
   have hSpt := isPoint_of_mem_of_isNormalSeparatedVariety A.F.var hwX
   obtain ⟨hSloc, -, -, hSnoeth, -⟩ := hB.pt hSpt
-  letI : IsLocalRing w.R := hB.loc_iff.1 hSloc
-  haveI : IsNoetherianRing w.R := hSnoeth
+  let : IsLocalRing w.R := hB.loc_iff.1 hSloc
+  have : IsNoetherianRing w.R := hSnoeth
   have h1pull : (1 : A.K) ∈ pullback A.F.X A.F.π w.R :=
     Submodule.subset_span ⟨w.R, hwX, ⟨le_rfl, subset_rfl⟩, h1π⟩
   have hlamU : IsUnitIn w.R lam := by

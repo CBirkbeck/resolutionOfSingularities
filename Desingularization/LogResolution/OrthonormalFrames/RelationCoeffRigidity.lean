@@ -14,7 +14,7 @@ theorem eq_zero_of_sum_mul_generators_eq_zero {T : UltrametricSetting p η n n' 
   classical
   let A' : Matrix (Fin F.M) (Fin F.M) T.K' := Matrix.of fun a l => ⟨F.A a l, F.A_mem a l⟩
   have hdet : A'.det ≠ 0 := by
-    rw [Matrix.det_of_lowerTriangular A' (fun a l hal => Subtype.ext (F.tri a l (OrderDual.toDual_lt_toDual.1 hal)))]
+    rw [Matrix.det_of_isLowerTriangular A' (fun a l hal => Subtype.ext (F.tri a l (OrderDual.toDual_lt_toDual.1 hal)))]
     refine Finset.prod_ne_zero_iff.2 fun a _ h => (F.diag a).2 ?_
     exact congrArg Subtype.val h
   have hu : IsUnit A'.det := isUnit_iff_ne_zero.2 hdet

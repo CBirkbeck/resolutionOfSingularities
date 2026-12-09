@@ -37,8 +37,8 @@ theorem gaussNorm_X_add_C (a : Ω) (c : ℝ≥0) (hc : 0 < c) :
     · apply Finset.sup'_le; intro i _
       rcases i with _ | _ | i
       · simp [absoluteValue_apply]
-      · simp [absoluteValue_apply]
-      · simp [absoluteValue_apply, coeff_X, coeff_C]
+      · simp
+      · simp [coeff_X]
     · positivity
   · rw [NNReal.coe_max]
     apply max_le
@@ -53,7 +53,7 @@ theorem gaussNorm_prod_X_add_C (c : ℝ≥0) (hc : 0 < c) (t : Ω) (s : Multiset
   induction s using Multiset.induction_on with
   | empty =>
     simp only [Multiset.map_zero, Multiset.prod_zero, NNReal.coe_one]
-    rw [← C_1, gaussNorm_C]; simp [absoluteValue_apply]
+    rw [← C_1, gaussNorm_C]; simp
   | cons a s ih =>
     rw [Multiset.map_cons, Multiset.prod_cons, gaussNorm_mul (isNonarchimedean_absoluteValue w) (by exact_mod_cast hc), ih, gaussNorm_X_add_C w _ c hc,
       Multiset.map_cons, Multiset.prod_cons, NNReal.coe_mul]
@@ -165,7 +165,7 @@ theorem isDivisibleValue_ne_zero {a : ℝ≥0} (ha : IsDivisibleValue w L a) : a
   obtain ⟨n, hn, c, hc, hc0, hac⟩ := ha
   intro h; rw [h, zero_pow hn.ne', eq_comm, map_eq_zero] at hac; exact hc0 hac
 
-theorem isDivisibleValue_of_zpow {a : ℝ≥0} (ha0 : a ≠ 0) {m : ℤ} (hm : m ≠ 0) (ha : IsDivisibleValue w L (a ^ m)) : IsDivisibleValue w L a := by
+theorem isDivisibleValue_of_zpow {a : ℝ≥0} (_ : a ≠ 0) {m : ℤ} (hm : m ≠ 0) (ha : IsDivisibleValue w L (a ^ m)) : IsDivisibleValue w L a := by
   rcases Int.natAbs_eq m with h | h
   · rw [h, zpow_natCast] at ha; exact isDivisibleValue_of_pow (Int.natAbs_pos.2 hm) ha
   · rw [h, zpow_neg, zpow_natCast] at ha
@@ -250,6 +250,7 @@ theorem isIntegral_of_mem {x : Ω} (h : x ∈ E) : IsIntegral E x := by
 
 def InPowerSpan (U y : Ω) : Prop := ∃ n, ∃ cs : ℕ → Ω, (∀ i, cs i ∈ L) ∧ y = ∑ i ∈ Finset.range n, cs i * U ^ i
 
+omit [IsAlgClosed Ω] in
 theorem isDivisibleValue_pow {a : ℝ≥0} (ha : IsDivisibleValue w L a) (k : ℕ) : IsDivisibleValue w L (a ^ k) := by
   induction k with
   | zero => exact ⟨1, one_pos, 1, L.one_mem, one_ne_zero, by simp⟩
@@ -262,6 +263,7 @@ variable (hLE : ∀ g ∈ L, g ∈ E) (hd : ∀ e ∈ E, ∀ ε : ℝ≥0, 0 < �
   (hUtr : ∀ P : Polynomial Ω, P ≠ 0 → (∀ i, P.coeff i ∈ E) → P.eval U ≠ 0)
 include hτ hmin
 
+omit [IsAlgClosed Ω] in
 theorem valuation_sub_sub_eq_max_of_isIntegral (c : Ω) (hc : IsIntegral E c) : w (U - τ - c) = max (w (U - τ)) (w c) := by
   have h1 : w (U - τ) ≤ w (U - τ - c) := by
     have := hmin (τ + c) (hτ.add hc); rwa [show U - (τ + c) = U - τ - c by ring] at this
@@ -270,7 +272,7 @@ theorem valuation_sub_sub_eq_max_of_isIntegral (c : Ω) (hc : IsIntegral E c) : 
     _ ≤ max (w (U - τ)) (w (U - τ - c)) := w.map_sub _ _
     _ = w (U - τ - c) := max_eq_right h1
 
-omit hmin in
+omit hmin [IsAlgClosed Ω] in
 theorem minpoly_map_ne_zero_coeff_mem_eval_eq_zero : ((minpoly E τ).map E.subtype) ≠ 0 ∧ (∀ i, ((minpoly E τ).map E.subtype).coeff i ∈ E) ∧
     ((minpoly E τ).map E.subtype).eval τ = 0 := by
   refine ⟨(Polynomial.map_ne_zero_iff E.subtype_injective).2 (minpoly.ne_zero hτ), fun i => ?_, ?_⟩
@@ -278,7 +280,9 @@ theorem minpoly_map_ne_zero_coeff_mem_eval_eq_zero : ((minpoly E τ).map E.subty
   · have := minpoly.aeval E τ
     rwa [aeval_def, eval₂_eq_eval_map] at this
 
+omit hmin in
 include hUtr in
+omit [IsAlgClosed Ω] in
 theorem sub_root_ne_zero : U - τ ≠ 0 := by
   intro h
   obtain ⟨h1, h2, h3⟩ := minpoly_map_ne_zero_coeff_mem_eval_eq_zero (E := E) hτ
@@ -288,7 +292,7 @@ include hUtr in
 theorem valuation_eval_eq_gaussNorm_taylor (Q : Polynomial Ω) (hc : ∀ i, IsIntegral E (Q.coeff i)) :
     (w (Q.eval U) : ℝ) = Polynomial.gaussNorm (absoluteValue w) (w (U - τ) : ℝ) (taylor τ Q) := by
   have hpos : 0 < w (U - τ) := by
-    rw [pos_iff_ne_zero, _root_.map_ne_zero]; exact sub_root_ne_zero hτ hmin hUtr
+    rw [pos_iff_ne_zero, _root_.map_ne_zero]; exact sub_root_ne_zero hτ hUtr
   refine valuation_eval_eq_gaussNorm_of_roots_eq_max w (w (U - τ)) hpos τ U Q fun r hr => ?_
   have hQ : Q ≠ 0 := fun h => by rw [h, roots_zero] at hr; exact Multiset.notMem_zero r hr
   have hri : IsIntegral E r := isIntegral_of_isRoot_of_isIntegral_coeff E Q hQ hc r ((mem_roots hQ).1 hr)
@@ -332,6 +336,7 @@ variable (hLE : ∀ g ∈ L, g ∈ E) (hd : ∀ e ∈ E, ∀ ε : ℝ≥0, 0 < �
   (hUtr : ∀ P : Polynomial Ω, P ≠ 0 → (∀ i, P.coeff i ∈ E) → P.eval U ≠ 0)
 
 include hd hU1 in
+omit [IsAlgClosed Ω] in
 theorem exists_inPowerSpan_valuation_sub_eval_lt (P : Polynomial Ω) (hP : ∀ i, P.coeff i ∈ E) (ε : ℝ≥0) (hε : 0 < ε) :
     ∃ y, InPowerSpan L U y ∧ w (y - P.eval U) < ε := by
   choose cs hcs hcε using fun i => hd (P.coeff i) (hP i) ε hε
@@ -449,11 +454,13 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} {L : Subfield Ω}
 
+omit [IsAlgClosed Ω] in
 theorem isDivisibleValue_zpow {a : ℝ≥0} (ha : IsDivisibleValue w L a) (m : ℤ) : IsDivisibleValue w L (a ^ m) := by
   rcases Int.natAbs_eq m with h | h
   · rw [h, zpow_natCast]; exact isDivisibleValue_pow w L ha _
   · rw [h, zpow_neg, zpow_natCast]; exact isDivisibleValue_inv (isDivisibleValue_pow w L ha _)
 
+omit [IsAlgClosed Ω] in
 theorem isDivisibleValue_prod {n : ℕ} (f : Fin n → ℝ≥0) (hf : ∀ i, IsDivisibleValue w L (f i)) : IsDivisibleValue w L (∏ i, f i) := by
   classical
   refine Finset.prod_induction _ _ (fun a b ha hb => isDivisibleValue_mul ha hb) ?_ fun i _ => hf i
@@ -512,9 +519,9 @@ theorem distToAlgebraicNotAttained_of_transcendentalOverClosure (hUC : Transcend
   have hUtr : ∀ P : Polynomial Ω, P ≠ 0 → (∀ i, P.coeff i ∈ E) → P.eval σ.U ≠ 0 :=
     hUC Ω w hcomp κ₀ K₀ n₀ r₀ d₀ ψ σ hK0F
   have hw : Desingularization.LogResolution.Henselization.IsTrivialOn σ.κ Ω w := fun c hc => σ.triv c (fun h => hc (Subtype.ext h))
-  haveI hfl : Algebra.EssFiniteType σ.κ σ.l := σ.vff.1
+  have hfl : Algebra.EssFiniteType σ.κ σ.l := σ.vff.1
   set K : IntermediateField σ.κ Ω := σ.l ⊔ σ.κ⟮σ.U⟯
-  haveI hfK : Algebra.EssFiniteType σ.κ K := Desingularization.LogResolution.LocalUniformizationCharts.HenselizationInvariance.essFiniteType_sup σ.vff.1 σ.U
+  have hfK : Algebra.EssFiniteType σ.κ K := Desingularization.LogResolution.LocalUniformizationCharts.HenselizationInvariance.essFiniteType_sup σ.vff.1 σ.U
   have hlK : ∀ g ∈ L, g ∈ K := fun g hg => (le_sup_left : σ.l ≤ K) hg
   have hUK : σ.U ∈ K := (le_sup_right : σ.κ⟮σ.U⟯ ≤ K) (IntermediateField.mem_adjoin_simple_self _ _)
   by_cases hD : IsDivisibleValue w L (w (σ.U - τ))
@@ -543,7 +550,7 @@ theorem distToAlgebraicNotAttained_of_transcendentalOverClosure (hUC : Transcend
         · rw [hco, h0, map_zero]; simp
         · have := hWs _ h0; rw [Desingularization.LogResolution.Henselization.AbhyankarIndependence.aeval_coe] at this; rw [hco, this]
       · obtain ⟨j, hj⟩ : ∃ j, Pp.coeff j ≠ 0 := by
-          by_contra h; push Not at h; exact hPp (Polynomial.ext fun j => by simp [h j])
+          by_contra h; push Not at h; exact hPp (AddMonoidAlgebra.ext <| Finsupp.ext fun j => by simp [h j])
         refine ⟨j, ?_⟩
         have := hWs _ hj; rw [Desingularization.LogResolution.Henselization.AbhyankarIndependence.aeval_coe] at this; rw [hco, this]
     have hle := le_csSup (Desingularization.LogResolution.Henselization.AbhyankarIndependence.bddAbove_card_independent_values_residues hw K).2 ⟨F, hF⟩
@@ -557,7 +564,7 @@ theorem distToAlgebraicNotAttained_of_transcendentalOverClosure (hUC : Transcend
     rw [σ.rr] at hmem
     obtain ⟨xs, hxs⟩ := hmem
     rw [Desingularization.LogResolution.Henselization.AbhyankarIndependence.multiplicativelyIndependentValues_restrict_iff] at hxs
-    have hx0 : w (σ.U - τ) ≠ 0 := (_root_.map_ne_zero w).2 (sub_root_ne_zero hτ hmin hUtr)
+    have hx0 : w (σ.U - τ) ≠ 0 := (_root_.map_ne_zero w).2 (sub_root_ne_zero hτ hUtr)
     have hy0 : y ≠ 0 := by
       intro h; rw [h, map_zero, eq_comm, mul_eq_zero] at hwy
       rcases hwy with h | h

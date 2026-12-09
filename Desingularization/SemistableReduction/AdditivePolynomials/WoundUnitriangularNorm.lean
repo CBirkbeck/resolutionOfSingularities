@@ -32,7 +32,7 @@ theorem unitriangularNormLeOneOfWound_of_exists_characters {p : ℕ} [Fact p.Pri
       intro a l
       by_cases hal : a = l
       · simp [Matrix.one_apply, hal, (unitBall E).one_mem]
-      · simp [Matrix.one_apply, hal, (unitBall E).zero_mem]
+      · simp [hal, (unitBall E).zero_mem]
     obtain ⟨c, hcC, hcne, -, hcI⟩ := hCharVanishingOnStab κ m n T J mo hgood hn hJ hW
     have hcg := hcI E (unitBall E) hO g hg hI
     obtain ⟨r, e', T', d, α, hr, hre, ha, hchar, hR⟩ := hCharSplitting κ m n T c hcC hcne

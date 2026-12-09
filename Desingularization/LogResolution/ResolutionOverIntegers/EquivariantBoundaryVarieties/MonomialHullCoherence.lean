@@ -72,9 +72,9 @@ theorem exists_isGeneratedOn_monomialHull {R : Subalgebra k K} (hR : R ∈ V) :
   have s5 : ∀ (S : Set (Fin C.r)) (g : G S), ∃ w ∈ R, ∀ B : Subalgebra k K, A₀ ≤ B → w ∈ B →
       (g : K) ∈ spanIn B (C.boundaryEquation '' S) := fun S g => exists_denominator_mem_spanIn hB hloc0 (hGbd S g g.2)
   choose w5 hw5R hw5 using s5
-  haveI : Finite SI := hSIfin.to_subtype
-  haveI : Finite Sπ := hSπfin.to_subtype
-  haveI : ∀ S, Finite (G S) := fun S => (hGfin S).to_subtype
+  have : Finite SI := hSIfin.to_subtype
+  have : Finite Sπ := hSπfin.to_subtype
+  have : ∀ S, Finite (G S) := fun S => (hGfin S).to_subtype
   set Wset : Set K := Set.range C.boundaryEquation ∪ Set.range w2 ∪ Set.range (fun p : Fin C.r × Sπ => w3 p.1 p.2) ∪ {w4} ∪
     Set.range (fun p : (Σ S : Set (Fin C.r), G S) => w5 p.1 p.2) with hWset
   have hWfin : Wset.Finite :=
@@ -128,7 +128,7 @@ theorem exists_isGeneratedOn_monomialHull {R : Subalgebra k K} (hR : R ∈ V) :
     exact ⟨monomial C.boundaryEquation m, ⟨g₀, hg₀SI, hg₀, m, hm, rfl⟩, monomial_ne_zero C m⟩
 
 theorem isCoherentIdeal_monomialHull : IsCoherentIdeal V (monomialHull (pullback F.X F.π) I) :=
-  hI.loc fun R hR => exists_isGeneratedOn_monomialHull hB hV hI hM hm0 hm1 F hW hVW hsnc hIV hR
+  hI.loc fun _ hR => exists_isGeneratedOn_monomialHull hB hV hI hM hm0 hm1 F hW hVW hsnc hIV hR
 
 end
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialHull

@@ -14,6 +14,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.GaussPointIs
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma hasSubst_of_constantCoeff_eq_zero {σ τ : Type} [Finite σ] {a : σ → MvPowerSeries τ P} (ha0 : ∀ s, constantCoeff (a s) = 0) :
     HasSubst a := hasSubst_of_constantCoeff_zero ha0
 
@@ -34,6 +35,7 @@ lemma supNorm_subst_le {σ τ : Type} [Finite σ] {a : σ → MvPowerSeries τ P
     Desingularization.NonarchimedeanAnalysis.supNorm (subst a f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) (norm_coeff_subst_le ha0 ha (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf))
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_subst_of_constantCoeff_eq_zero {σ τ : Type} [Finite σ] {a : σ → MvPowerSeries τ P}
     (ha0 : ∀ s, constantCoeff (a s) = 0) (f : MvPowerSeries σ P) :
     constantCoeff (subst a f) = constantCoeff f := by
@@ -50,10 +52,12 @@ lemma constantCoeff_subst_of_constantCoeff_eq_zero {σ τ : Type} [Finite σ] {a
     rw [map_finsuppProd]
     exact Finset.prod_eq_zero (Finsupp.mem_support_iff.2 hs) (by simp only; rw [map_pow, ha0, zero_pow hs])
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_X {σ : Type} (m : σ) : CoeffsNormLeOne (X m : MvPowerSeries σ P) := by
   classical
   intro I; rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_zero {σ : Type} : CoeffsNormLeOne (0 : MvPowerSeries σ P) := by
   intro I; simp
 
@@ -100,6 +104,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime] [CharP P p]
   (K : Subfield P) {j : ℕ} (u : Fin j → K) {ρ : Type}
 
+omit [IsUltrametricDist P] in
 lemma mem_addSubgroupClosure_pBasis_mul_pow (hu : (∀ x : K, ∃ a : (Fin j → Fin p) → K, x = ∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p))
     (N : ℕ) (c : K) :
     c ∈ AddSubgroup.closure {x : K | ∃ e ∈ Subring.closure (Set.range u), ∃ b : K, x = e * b ^ p ^ N} := by
@@ -119,6 +124,7 @@ lemma mem_addSubgroupClosure_pBasis_mul_pow (hu : (∀ x : K, ∃ a : (Fin j →
     · intro x y _ _ hx hy; exact add_mem hx hy
     · intro x _ hx; exact neg_mem hx
 
+omit [IsUltrametricDist P] in
 lemma ringHom_ext_of_pBasis (hu : (∀ x : K, ∃ a : (Fin j → Fin p) → K, x = ∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p))
     (A B : K →+* MvPowerSeries ρ P) (hAB : ∀ m, A (u m) = B (u m))
     (hc : ∀ c, constantCoeff (A c) = constantCoeff (B c)) : A = B := by
@@ -156,6 +162,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Algebra k P]
   [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n n' j : ℕ}
 
+omit [CharP P p] hp in
 lemma constantCoeff_toDisc (T : TangentSetting p η n n' j) (i : Fin j) : constantCoeff (T.st i) = 0 := by
   rw [T.st_eq, map_sub, T.constantCoeff_taylor, constantCoeff_C]; simp
 

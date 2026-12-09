@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isUnitIn_div_laurentMonomial (L : LocalAlgebraInputs k) {π : Desingularization.LogRegularModels.IdealSheaf k K} {A3 y' : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ}
     {Q : AddSubmonoid (Fin r → ℤ)} {yy : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
     (hLC : IsEtaleLogChart π A3 e Q yy W a₀) (hy' : y' ∈ Desingularization.LogRegularModels.spec A3) :
@@ -25,6 +26,7 @@ theorem exists_isUnitIn_div_laurentMonomial (L : LocalAlgebraInputs k) {π : Des
   rw [hsplit]
   exact LogBlowupPoint.isUnitIn_mul hbu (LogBlowupPoint.isUnitIn_inv h1)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem laurentMonomial_mem_and_mem_radical {π : Desingularization.LogRegularModels.IdealSheaf k K} {A3 y' : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ}
     {Q : AddSubmonoid (Fin r → ℤ)} {yy : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
     (hB : SubalgebraSpectrumProperties k) (hLC : IsEtaleLogChart π A3 e Q yy W a₀) (hy' : y' ∈ Desingularization.LogRegularModels.spec A3) (hπy' : π y' ⊆ y') :

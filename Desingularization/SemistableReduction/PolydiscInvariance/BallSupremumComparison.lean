@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballSup_le_idealNorm_of_le_gaussPoint (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.FamilyResults k) (hC : Cubes.NormCalculus k) (hTS : TaylorMapsSubstituteAtGeneralization k) (hCB : SeriesCommuteSwapsWeightedBound k)
     (hCond : ConstantNormIffBallInUnitBall k) (hWeightedBoundProperties : WeightedBoundProperties k) (A : LocalizedFrame k)
     {t W : Desingularization.LogRegularModels.IdealSheaf k A.K} (ht : A.IsStable t) (hW : A.IsStable W) {w u : A.Point} (hw : w ∈ A.F.tube A.space) (hgu : A.c.IsGaussPoint w u)

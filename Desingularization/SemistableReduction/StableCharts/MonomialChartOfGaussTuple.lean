@@ -54,6 +54,7 @@ theorem exists_monomialChart_sup_adjoin_of_isGaussVariable (hP : ExistsProductCh
   refine ⟨D', hle, ⟨sup_le (hA.1.trans hle) (Algebra.adjoin_le (Set.singleton_subset_iff.2 haR)),
     fun f hf => hden A hA f hf⟩, hmx, hma⟩
 
+omit [Field Ω] in
 theorem range_eq_insert_zero_range_tail {N : ℕ} (z : Fin (N + 1) → Ω) : Set.range z = insert (z 0) (Set.range (Fin.tail z)) := by
   ext y
   constructor

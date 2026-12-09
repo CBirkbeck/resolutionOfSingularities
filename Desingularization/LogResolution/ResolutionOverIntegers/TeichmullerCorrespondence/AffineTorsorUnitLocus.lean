@@ -20,7 +20,7 @@ theorem unitCombination_ne_zero (s : Fin (M + 1) → K) (z : Fin M → K₁) (hs
     have hp0 : p ≠ 0 := by
       intro h
       have := congrArg (MvPolynomial.coeff 0) h
-      simp [p, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X] at this
+      simp [p, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X] at this
     rw [← hp]
     intro h
     exact hp0 ((show Function.Injective (aeval z : MvPolynomial (Fin M) K →ₐ[K] K₁) from hz)

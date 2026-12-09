@@ -24,6 +24,7 @@ lemma norm_evalTsum_lt_one [CompleteSpace Q] {f : Desingularization.Nonarchimede
   have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_of_isCoeffBoundedPow hρ0 hρ1.le hρ zero_le_one hfil
   linarith
 
+omit [IsUltrametricDist Q] in
 lemma evalTsum_eq_iff_of_encard_eq (R : (Fin j → Q) → (Fin j → Q) → Prop) (W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (N : ℕ)
     (hWD : ∀ a, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a (W m))
     (hfib : ∀ z : Fin j → Q, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z → {a | InOpenUnitPolydisc a ∧ ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a (W m) = z m}.encard = N)
@@ -40,6 +41,7 @@ lemma evalTsum_eq_iff_of_encard_eq (R : (Fin j → Q) → (Fin j → Q) → Prop
   have : a' ∈ F := heq ▸ h
   exact fun m => (this.2 m).symm
 
+omit [IsUltrametricDist Q] in
 lemma rel_of_evalTsum_eq_of_encard_fiber_eq_one (R : (Fin j → Q) → (Fin j → Q) → Prop) (W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q)
     (hWD : ∀ a, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a (W m))
     (hfib : ∀ z : Fin j → Q, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z → {a | InOpenUnitPolydisc a ∧ ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a (W m) = z m}.encard = 1)
@@ -54,6 +56,7 @@ lemma rel_of_evalTsum_eq_of_encard_fiber_eq_one (R : (Fin j → Q) → (Fin j �
   rw [hA, ← hA']
   exact hrefl a' ha'
 
+omit [IsUltrametricDist Q] in
 lemma encard_rel_class_eq_of_bijOn (R R1 : (Fin j → Q) → (Fin j → Q) → Prop) (Θ : (Fin j → Q) → Fin j → Q)
     (hΘinj : ∀ a a', Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a' → Θ a = Θ a' → a = a')
     (hΘsurj : ∀ b, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc b → ∃ a, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a ∧ Θ a = b)

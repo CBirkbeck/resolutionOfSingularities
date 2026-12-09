@@ -147,7 +147,7 @@ theorem isSimpleNormalCrossingsBoundaryAt_of_stalkIdeal_eq_top_off_range {X : Sc
   · rintro (j | e) (j' | e') c h1 h2
     · by_cases t1 : ∃ a, g a = j
       · by_cases t2 : ∃ a, g a = j'
-        · simp only [t1, t2, dif_pos, Option.some.injEq] at h1 h2
+        · simp only [t1, t2, dite_eq_left, Option.some.injEq] at h1 h2
           have h3 : t1.choose = t2.choose := Sum.inl.inj (h1.trans h2.symm)
           rw [← t1.choose_spec, ← t2.choose_spec, h3]
         · simp [t2] at h2
@@ -162,7 +162,7 @@ theorem isSimpleNormalCrossingsBoundaryAt_of_stalkIdeal_eq_top_off_range {X : Sc
     · exact absurd e.2 (by simp)
   · rintro (j | e) c h1
     · by_cases t1 : ∃ a, g a = j
-      · simp only [t1, dif_pos, Option.some.injEq] at h1
+      · simp only [t1, dite_eq_left, Option.some.injEq] at h1
         subst h1
         show stalkIdeal (N j) x = stalkIdeal (N (g t1.choose)) x
         rw [t1.choose_spec]

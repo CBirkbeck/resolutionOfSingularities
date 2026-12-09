@@ -9,6 +9,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart (Perfe
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem isPoint_comp_of_comp_eq {n r' nB : ℕ} {S : Type u} [CommRing S] {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} (τL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.LocalTranslation p C r' nB) {E : Type u}
     [CommRing E] (g : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TorsorCoordRing p C r' →+* E) (τ : Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.ZeroSectionNeighborhood.ZeroSectionNbhdMap E nB) (prh : Localization.Away τL.h →+* Localization.Away τ.h)
     (hprh : prh.comp (algebraMap (MvPolynomial (Fin nB) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TorsorCoordRing p C r')) (Localization.Away τL.h)) =
@@ -49,7 +50,7 @@ theorem xi_apply_eq_of_matching (L : Desingularization.LogResolution.ExistenceOf
     (h : (L.doubleChart.P.μ ⟨k, hk⟩).1 = Fin.cast L.hn i) : logCoordValue L φ x i = φ (x k) := by
   have e : L.doubleChart.P.μ.symm ⟨Fin.cast L.hn i, cast_mem_matchedCoords L hi⟩ = ⟨k, hk⟩ := by
     rw [Equiv.symm_apply_eq]; exact Subtype.ext h.symm
-  rw [logCoordValue, dif_pos hi, e]
+  rw [logCoordValue, dite_eq_left hi, e]
 
 theorem span_admissibleMonomial_eq_span_map (L : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.LinkedChart TD ek F₀ N X' V) {C : Type u} [CommRing C] (f : C) (x : Fin TD.r → C)
     (φ : C →+* O) (hf : f = ∏ k, x k ^ TD.α k) (hunit : ∀ k, k ∉ L.doubleChart.P.I → IsUnit (x k))

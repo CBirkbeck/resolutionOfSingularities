@@ -12,11 +12,14 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_trans {a b c : Subalgebra k K} (h1 : Dominates a b) (h2 : Dominates b c) : Dominates a c :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_refl (a : Subalgebra k K) : Dominates a a := ⟨le_rfl, le_rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_map_iff (i : K →ₐ[k] K') (R : Subalgebra k K) (f : K) : IsUnitIn (R.map i) (i f) ↔ IsUnitIn R f := by
   have inj : Function.Injective i := i.toRingHom.injective
   have mem : ∀ g, i g ∈ R.map i ↔ g ∈ R := fun g =>
@@ -26,12 +29,14 @@ theorem isUnitIn_map_iff (i : K →ₐ[k] K') (R : Subalgebra k K) (f : K) : IsU
   rw [mem, ← map_inv₀, mem]
   simp only [ne_eq, map_eq_zero_iff i inj]
 
-theorem isUnitIn_comap_iff (i : K →ₐ[k] K') (R : Subalgebra k K') {f : K} (hf : f ∈ R.comap i) :
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
+theorem isUnitIn_comap_iff (i : K →ₐ[k] K') (R : Subalgebra k K') {f : K} (_ : f ∈ R.comap i) :
     IsUnitIn (R.comap i) f ↔ IsUnitIn R (i f) := by
   have inj : Function.Injective i := i.toRingHom.injective
   unfold IsUnitIn
   simp only [Subalgebra.mem_comap, map_inv₀, ne_eq, map_eq_zero_iff i inj]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_map (i : K →ₐ[k] K') {R S : Subalgebra k K} (h : Dominates R S) :
     Dominates (R.map i) (S.map i) := by
   refine ⟨Subalgebra.map_mono h.1, ?_⟩
@@ -41,6 +46,7 @@ theorem dominates_map (i : K →ₐ[k] K') {R S : Subalgebra k K} (h : Dominates
   obtain ⟨h1, h2⟩ := h.2 this
   exact ⟨Subalgebra.mem_map.2 ⟨s, h1, rfl⟩, fun h' => h2 ((isUnitIn_map_iff i R s).1 h')⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominates_comap_of_dominates_map (i : K →ₐ[k] K') {R' : Subalgebra k K'} {R : Subalgebra k K} (h : Dominates R' (R.map i)) :
     Dominates (R'.comap i) R := by
   refine ⟨fun f hf => h.1 (Subalgebra.mem_map.2 ⟨f, hf, rfl⟩), ?_⟩
@@ -50,6 +56,7 @@ theorem dominates_comap_of_dominates_map (i : K →ₐ[k] K') {R' : Subalgebra k
   obtain ⟨h1, h2⟩ := h.2 hm
   exact ⟨h1, fun h' => h2 ((isUnitIn_comap_iff i R' h1).1 h')⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLocalSubalgebra_comap (i : K →ₐ[k] K') {R' : Subalgebra k K'} (h : BirationalSubalgebras.IsLocalSubalgebra R') : BirationalSubalgebras.IsLocalSubalgebra (R'.comap i) := by
   intro x hx
   have hx1 : (1 : K) - x ∈ R'.comap i := sub_mem (one_mem _) hx
@@ -58,6 +65,7 @@ theorem isLocalSubalgebra_comap (i : K →ₐ[k] K') {R' : Subalgebra k K'} (h :
   · refine Or.inr ((isUnitIn_comap_iff i R' hx1).2 ?_)
     simpa using a
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCenter_of_restriction_of_dominates_map {i : K →ₐ[k] K'} {w' : SeminormPoint k K'} {w : SeminormPoint k K} (hr : w.R = w'.R.comap i ∧ ∀ f, w.v f = w'.v (i f))
     {z' : Subalgebra k K'} {y : Subalgebra k K} (hc : w'.HasCenterOn z') (hd : Dominates z' (y.map i)) : w.HasCenterOn y := by
   have hmap : ∀ f ∈ y, i f ∈ z' := fun f hf => hd.1 (Subalgebra.mem_map.2 ⟨f, hf, rfl⟩)

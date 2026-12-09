@@ -100,7 +100,7 @@ theorem IsBoundedSeriesHomWithValues.of_coeffsBoundedBy_of_hasValueAt (hb : ∀ 
     (vX : ∀ i, HasValueAt P b' (Φ (X i)) (ψ (MvPolynomial.X i))) : IsBoundedSeriesHomWithValues P b' Φ ψ := by
   refine ⟨bd, fun Q => ?_, fun Q => HasValueAt.of_ringHom_mvPolynomial hb (Φ.comp (coeRingHom σ K)) ψ (fun c => ?_) (fun i => ?_) Q⟩
   · have : (constantCoeff.comp (Φ.comp (coeRingHom σ K))) = MvPolynomial.constantCoeff :=
-      MvPolynomial.ringHom_ext (fun c => by simp [coeRingHom_apply, cC]) (fun i => by simp [coeRingHom_apply, cX])
+      MvPolynomial.ringHom_ext (fun c => by simp [cC]) (fun i => by simp [cX])
     exact RingHom.congr_fun this Q
   · rw [RingHom.comp_apply, coeRingHom_apply, MvPolynomial.coe_C]; exact vC c
   · rw [RingHom.comp_apply, coeRingHom_apply, MvPolynomial.coe_X]; exact vX i
@@ -123,7 +123,7 @@ noncomputable def substRingHom [Finite σ] (c : σ → MvPowerSeries τ K) (hc0 
     MvPowerSeries σ K →+* MvPowerSeries τ K := (substAlgHom (R := K) (hasSubst_of_constantCoeff_zero hc0)).toRingHom
 
 theorem substRingHom_apply [Finite σ] (c : σ → MvPowerSeries τ K) (hc0 : ∀ i, constantCoeff (c i) = 0) (F : MvPowerSeries σ K) :
-    substRingHom c hc0 F = subst c F := by simp [substRingHom, coe_substAlgHom]
+    substRingHom c hc0 F = subst c F := by simp [substRingHom]
 
 theorem substRingHom_C [Finite σ] (c : σ → MvPowerSeries τ K) (hc0 : ∀ i, constantCoeff (c i) = 0) (a : K) :
     substRingHom c hc0 (C a) = C a := (substAlgHom (R := K) (hasSubst_of_constantCoeff_zero hc0)).commutes a
@@ -142,6 +142,7 @@ theorem HasValueAt.subst [Finite σ] (hb : ∀ i, ‖b' i‖ ≤ 1) {c : σ → 
     HasValueAt P b' (MvPowerSeries.subst c F) z := by
   rw [← substRingHom_apply c hc0]; exact (isBoundedSeriesHomWithValues_substRingHom hb hc0 hcb hw).hasValueAt_of_approx hb h.1 h.2
 
+omit [IsUltrametricDist Ω] in
 theorem HasValueAt.map_isometry (j : Ω →+* Ω) (hj : ∀ x, ‖j x‖ = ‖x‖) (hP : ∀ f, j (P f) = P f) (h : HasValueAt P b F z) :
     HasValueAt P (fun i => j (b i)) F (j z) := ⟨h.1, fun ε hε => by
   obtain ⟨N, Q, h1, h2, h3, h4⟩ := h.2 ε hε

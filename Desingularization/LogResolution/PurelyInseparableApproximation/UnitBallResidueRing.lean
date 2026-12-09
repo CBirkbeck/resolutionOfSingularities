@@ -11,6 +11,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n n' j : ℕ}
   (T : UltrametricSetting p η n n' j) (E : BigIsometricExtension k P) [LinearOrder (Fin n ⊕ Fin n')]
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma coeffField_sup_fieldRange_le_ambientField : T.K' ⊔ η.fieldRange.toSubfield ≤ T.KK :=
   sup_le T.le₂ (by rintro _ ⟨h, rfl⟩; exact T.L_le h)
 

@@ -64,15 +64,18 @@ theorem isLocalRing_centerSubalgebra (hB : ∀ f ∈ B, w f ≤ 1) : IsLocalRing
 section
 variable [hq : Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)]
 
+omit [CharP Ω (ringExpChar Ω)] hq in
 theorem coe_sum_pMonomial_mul_pow {R : Subalgebra k Ω} {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → R)
     (a : (ι → Fin (ringExpChar Ω)) → R) :
     ((∑ I, pMonomial (ringExpChar Ω) t I * a I ^ ringExpChar Ω : R) : Ω) =
       ∑ I, pMonomial (ringExpChar Ω) (fun i => (t i : Ω)) I * (a I : Ω) ^ ringExpChar Ω := by
   simp [pMonomial]
 
+omit hq in
 theorem charP_subalgebra (R : Subalgebra k Ω) : CharP R (ringExpChar Ω) :=
   R.val.toRingHom.charP Subtype.val_injective (ringExpChar Ω)
 
+omit [CharP Ω (ringExpChar Ω)] hq in
 theorem isFrobeniusFinite_groundField (hB : IsAffineModel κ w K B) : IsFrobeniusFinite (ringExpChar Ω) κ := by
   obtain ⟨_, h⟩ := hB.1.2.1
   exact h
@@ -91,7 +94,7 @@ theorem isFrobeniusFinite_centerSubalgebra (hk : ∀ c : k, algebraMap k Ω c �
   let G' : Fin n → centerSubalgebra w B := fun i => ⟨G i, le_centerSubalgebra B (hG i)⟩
   refine @Module.Finite.of_fg_top _ _ _ _ ((frobenius (centerSubalgebra w B) (ringExpChar Ω)).toAlgebra.toModule)
     ⟨Finset.univ.image (pMonomial (ringExpChar Ω) G'), ?_⟩
-  letI : Module (centerSubalgebra w B) (centerSubalgebra w B) := (frobenius (centerSubalgebra w B) (ringExpChar Ω)).toAlgebra.toModule
+  let : Module (centerSubalgebra w B) (centerSubalgebra w B) := (frobenius (centerSubalgebra w B) (ringExpChar Ω)).toAlgebra.toModule
   rw [eq_top_iff]
   rintro f -
   obtain ⟨a, ha, e⟩ := hsp f f.2

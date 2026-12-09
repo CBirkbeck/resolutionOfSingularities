@@ -10,6 +10,7 @@ variable {p : ℕ} [Fact p.Prime] {Ω : Type} [CommRing Ω]
 def preTiltOfCompatibleRoots (a : ℕ → Ω) (ha : ∀ k, a (k + 1) ^ p = a k) : PreTilt Ω p :=
   ⟨fun n => Ideal.Quotient.mk _ (a n), fun n => by rw [← map_pow, ha]⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem pow_prime_pow_eq_of_pow_succ_eq (a : ℕ → Ω) (ha : ∀ k, a (k + 1) ^ p = a k) (n : ℕ) : a n ^ p ^ n = a 0 := by
   induction n with
   | zero => simp
@@ -23,6 +24,7 @@ theorem untilt_mk_eq [Fact ¬IsUnit (p : Ω)] [IsAdicComplete (Ideal.span {(p : 
   refine ⟨a n, rfl, ?_⟩
   rw [pow_prime_pow_eq_of_pow_succ_eq a ha n]
 
+omit [Fact (Nat.Prime p)] in
 theorem subsingleton_of_isUnit_natCast (hc : IsAdicComplete (Ideal.span {(p : Ω)}) Ω)
     (hu : IsUnit (p : Ω)) : Subsingleton Ω := by
   have htop : Ideal.span {(p : Ω)} = ⊤ := Ideal.span_singleton_eq_top.mpr hu

@@ -20,6 +20,7 @@ noncomputable def seriesMapFiberCoeffComp (S : TangentModelData p ι t j) (hj : 
     (h₀ : Fin r → S.M) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (s : Fin r) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P :=
   ⟨Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ (seriesMapFiberCoeff S hj h₀ I s).1, Desingularization.LogResolution.AnalyticFrames.PointwiseOrthonormalFrame.hasBoundedCoeffs_comp hδ (seriesMapFiberCoeff S hj h₀ I s).2⟩
 
+omit [CompleteSpace P] in
 lemma norm_sum_mul_evalFlagTaylorBaseToAll_mul_norm {r : ℕ} (c : Fin r → E'.Q) (d : E'.Q) (g W : Fin r → Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P)
     (hg : ∀ s, evalFlagTaylorBaseToAll Y E' ha (g s) = d * c s) :
     ‖∑ s, c s * evalFlagTaylorBaseToAll Y E' ha (W s)‖ * ‖d‖ = Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, (g s).1 * (W s).1) := by

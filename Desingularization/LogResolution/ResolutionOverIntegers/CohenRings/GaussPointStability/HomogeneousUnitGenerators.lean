@@ -19,6 +19,7 @@ variable {k K K' K'' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [
   [Algebra K K'] [IsScalarTower k K K'] [Field K''] [Algebra k K'']
   [Algebra K K''] [Algebra K' K''] [IsScalarTower k K K''] [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 
+omit [IsScalarTower k K' K''] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.WeightIdealProductGenerators.algebraMap_mem_piece_snoc_zero {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X' : FrameOverBase F₀ l K') (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''}
     (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T) {a : Fin l → ℤ} {f : K'}
     (hf : f ∈ X'.F.G.pc a) : algebraMap K' K'' f ∈ X''.F.G.pc (Fin.snoc a 0) := by

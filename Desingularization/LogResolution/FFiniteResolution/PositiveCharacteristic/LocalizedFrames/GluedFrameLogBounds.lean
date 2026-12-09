@@ -39,6 +39,7 @@ end
 
 variable {A : LocalizedFrame k}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_sub_eq (L : CommutativeAlgebraHypotheses k) (a b : StableRationalIdeal A) (w : NormalizedTube A) : logNorm a w - logNorm b w =
     (Real.log (A.idealNorm (powIdeal a.1.1 b.1.2) w.1) - Real.log (A.idealNorm (powIdeal b.1.1 a.1.2) w.1)) / ((a.1.2 * b.1.2 : ℕ) : ℝ) := by
   have na := stableRationalIdeal_exponent_pos a; have nb := stableRationalIdeal_exponent_pos b
@@ -55,22 +56,26 @@ theorem le_log_sub_log_iff {P Q c : ℝ} (hP : 0 < P) (hQ : 0 < Q) : c ≤ Real.
   rw [← Real.log_le_log_iff (mul_pos (Real.exp_pos c) hQ) hP, Real.log_mul (Real.exp_pos c).ne' hQ.ne', Real.log_exp]
   constructor <;> intro h <;> linarith
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_powIdeal_pos (L : CommutativeAlgebraHypotheses k) (a : StableRationalIdeal A) (n : ℕ) (w : NormalizedTube A) : 0 < A.idealNorm (powIdeal a.1.1 n) w.1 := by
   rw [idealNorm_powIdeal L (isAdmissibleIdeal_stableRationalIdeal a).1 w.2.1]; exact pow_pos (idealNorm_pos L (isAdmissibleIdeal_stableRationalIdeal a) w.2.1) _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_sub_le_iff (L : CommutativeAlgebraHypotheses k) (a b : StableRationalIdeal A) (w : NormalizedTube A) (y : ℝ) : logNorm a w - logNorm b w ≤ y ↔
     A.idealNorm (powIdeal a.1.1 b.1.2) w.1 ≤ Real.exp (y * ((a.1.2 * b.1.2 : ℕ) : ℝ)) * A.idealNorm (powIdeal b.1.1 a.1.2) w.1 := by
   have hM : (0 : ℝ) < ((a.1.2 * b.1.2 : ℕ) : ℝ) := Nat.cast_pos.2 (Nat.mul_pos a.2.2 b.2.2)
   rw [logNorm_sub_eq L, div_le_iff₀ hM]
   exact log_sub_log_le_iff (idealNorm_powIdeal_pos L a _ w) (idealNorm_powIdeal_pos L b _ w)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem le_logNorm_sub_iff (L : CommutativeAlgebraHypotheses k) (a b : StableRationalIdeal A) (w : NormalizedTube A) (y : ℝ) : y ≤ logNorm a w - logNorm b w ↔
     Real.exp (y * ((a.1.2 * b.1.2 : ℕ) : ℝ)) * A.idealNorm (powIdeal b.1.1 a.1.2) w.1 ≤ A.idealNorm (powIdeal a.1.1 b.1.2) w.1 := by
   have hM : (0 : ℝ) < ((a.1.2 * b.1.2 : ℕ) : ℝ) := Nat.cast_pos.2 (Nat.mul_pos a.2.2 b.2.2)
   rw [logNorm_sub_eq L, le_div_iff₀ hM]
   exact le_log_sub_log_iff (idealNorm_powIdeal_pos L a _ w) (idealNorm_powIdeal_pos L b _ w)
 
-theorem isDominatedAt_of_idealNorm_eq (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (s : StableIdeal A) {J₁ J₂ : IdealSheaf k A.K} (h₁ : A.F.IsAdmissibleIdeal A.space J₁)
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
+theorem isDominatedAt_of_idealNorm_eq (_ : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (s : StableIdeal A) {J₁ J₂ : IdealSheaf k A.K} (h₁ : A.F.IsAdmissibleIdeal A.space J₁)
     (h₂ : A.F.IsAdmissibleIdeal A.space J₂) (e : ∀ z : NormalizedTube A, A.idealNorm J₁ z.1 = A.idealNorm J₂ z.1) (w : NormalizedTube A) :
     A.IsDominatedAt s.1 J₁ w.1 → A.IsDominatedAt s.1 J₂ w.1 := by
   intro h
@@ -87,6 +92,7 @@ theorem linearIndependent_natCast_mul {r : ℕ} (c : Fin r → ℕ) (hc : ∀ l,
   funext l
   simp [Units.smul_def, Rat.smul_def]
 
+@[instance_reducible]
 def uniqueSdiffOfSingleVar {S T : Finset Variable} {v : Variable} (hv : v ∈ T) (hvS : v ∉ S) (hT : ∀ x ∈ T, x ∈ S ∨ x = v) :
     Unique ↥(T \ S) where
   default := ⟨v, Finset.mem_sdiff.2 ⟨hv, hvS⟩⟩

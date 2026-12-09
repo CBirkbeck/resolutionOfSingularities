@@ -99,6 +99,7 @@ variable {Ω : Type u} [CommRing Ω]
 def tiltOfCompatibleRoots (a : ℕ → Ω) (ha : ∀ k, a (k + 1) ^ p = a k) : PreTilt Ω p :=
   ⟨fun n => Ideal.Quotient.mk _ (a n), fun n => by rw [← map_pow, ha]⟩
 
+omit hp in
 theorem pow_pow_eq_of_forall_pow_succ_eq (a : ℕ → Ω) (ha : ∀ k, a (k + 1) ^ p = a k) (n : ℕ) : a n ^ p ^ n = a 0 := by
   induction n with
   | zero => simp

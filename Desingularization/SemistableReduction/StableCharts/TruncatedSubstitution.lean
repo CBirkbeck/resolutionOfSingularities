@@ -10,7 +10,7 @@ variable {e m : ℕ}
 def coeffVanishingIdeal (K : Type*) [CommRing K] (N : Finset (Fin e →₀ ℕ)) (hN : ∀ a ∈ N, ∀ b ≤ a, b ∈ N) :
     Ideal (MvPolynomial (Fin e) K) where
   carrier := {p | ∀ a ∈ N, coeff a p = 0}
-  add_mem' := fun {p q} hp hq a ha => by simp [MvPolynomial.coeff_add_apply, hp a ha, hq a ha]
+  add_mem' := fun {p q} hp hq a ha => by simp [hp a ha, hq a ha]
   zero_mem' := fun a _ => by simp
   smul_mem' := fun c {p} hp a ha => by
     classical
@@ -75,7 +75,7 @@ theorem coeff_truncatedPolynomial {K : Type*} [CommRing K] (N : Finset (Fin e �
   rw [Finset.sum_eq_single ⟨a, ha⟩]
   · simp
   · intro b _ hb
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     exact hb (Subtype.ext h)
   · simp

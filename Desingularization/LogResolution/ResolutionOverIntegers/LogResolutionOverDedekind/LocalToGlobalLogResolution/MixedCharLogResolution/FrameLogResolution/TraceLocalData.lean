@@ -33,12 +33,16 @@ variable {h : ComponentSetting p K} (d : TraceLocalData h) [FaithfulSMul (Desing
 
 abbrev residuePoint : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH := residueSubalgebra h.O h.ρ d.R
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryEquation_mem (l : Fin d.C.r) : d.C.boundaryEquation l ∈ d.R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.boundaryEquation_mem d.C d.hS l
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem parameters_mem (j : Fin d.C.c) : d.C.y j ∈ d.R := d.C.yR j
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryGenerator_mem_point : d.g ∈ d.R := MonomialBlowupCenter.pullback_boundaryIdeal_subset h.F d.R (by rw [d.hg]; exact Submodule.subset_span rfl)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryGenerator_mem_component : d.g ∈ h.O := d.hRO d.boundaryGenerator_mem_point
 
 noncomputable def residueBoundaryGenerator : h.KH := h.ρ ⟨d.g, d.boundaryGenerator_mem_component⟩
@@ -52,8 +56,10 @@ noncomputable def otherIndexEquiv : Fin (d.C.r - 1) ≃ {l : Fin d.C.r // l ≠ 
 
 noncomputable def residueOtherBoundaryEquation (k : Fin (d.C.r - 1)) : h.KH := d.residueBoundaryEquation (d.otherIndexEquiv k)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem residueBoundaryEquation_mem (l : Fin d.C.r) : d.residueBoundaryEquation l ∈ d.residuePoint := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ResidueMapLift.apply_mem_residueSubalgebra d.hRO (d.boundaryEquation_mem l)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem residueParameter_mem (j : Fin d.C.c) : d.residueParameter j ∈ d.residuePoint := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ResidueMapLift.apply_mem_residueSubalgebra d.hRO (d.parameters_mem j)
 
 def tracePrime (O' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K) : Ideal d.residuePoint :=
@@ -67,6 +73,7 @@ section
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
 variable (h : ComponentSetting p K) [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH]
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem exists_traceLocalData {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hRW : R ∈ h.Wa) (hRO : R ≤ h.O)
     (hsnc : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsSncWithDivisors (pullback h.F.X h.F.π) h.D R) {g : K} (hg : pullback h.F.X h.F.π R = spanIn R {g}) :
     ∃ d : TraceLocalData h, d.R = R ∧ d.g = g := by

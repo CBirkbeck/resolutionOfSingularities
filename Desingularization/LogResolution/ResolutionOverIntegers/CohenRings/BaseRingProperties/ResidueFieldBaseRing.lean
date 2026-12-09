@@ -108,6 +108,7 @@ theorem isLocalSubalgebra_and_dominates_of_mem_normalizedBlowup (h : BaseRingPro
   obtain ⟨R₀, hR₀, -, -, -, A, -, hA, hd⟩ := hR'
   exact ⟨(h.base.spec_iff.1 hA).1, R₀, hR₀, hd⟩
 
+omit [FaithfulSMul k K] in
 theorem isSncAt_congr {π π' : IdealSheaf k K} {R : Subalgebra k K} (e : π R = π' R) : IsSncAt π R ↔ IsSncAt π' R := by
   unfold IsSncAt; rw [e]
 

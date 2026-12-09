@@ -84,7 +84,7 @@ lemma spanIn_radicalIn_subset {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) : 
     rw [Subalgebra.smul_def]
     exact (mem_radicalIn_iff hT (r * ⟨x, hx.1⟩)).mpr (Ideal.mul_mem_left _ r h1)
 
-lemma exponent_eq_zero_of_isUnitIn_zpow {R : Subalgebra k K} {g : K} (hg : g ∈ R) (hg0 : g ≠ 0) (hgU : ¬ IsUnitIn R g)
+lemma exponent_eq_zero_of_isUnitIn_zpow {R : Subalgebra k K} {g : K} (hg : g ∈ R) (_ : g ≠ 0) (hgU : ¬ IsUnitIn R g)
     {n : ℤ} (h : IsUnitIn R (g ^ n)) : n = 0 := by
   rcases n with n | n
   · rcases n with _ | n
@@ -187,7 +187,7 @@ lemma isUnitIn_of_ord_eq_zero {π : IdealSheaf k K} {ξ : Subalgebra k K} (hξ :
   have h : ∃ n : ℤ, ∃ g ∈ monomials π ξ, ¬ IsUnitIn ξ g ∧ (∀ m ∈ monomials π ξ, ∃ n : ℕ, IsUnitIn ξ (m / g ^ n)) ∧
       IsUnitIn ξ (x / g ^ n) := ⟨n, g, hg, hgU, hall, by rw [zpow_natCast]; exact hn⟩
   unfold ord at h0
-  rw [dif_pos h] at h0
+  rw [dite_eq_left h] at h0
   obtain ⟨g', -, -, -, hxg⟩ := h.choose_spec
   rw [h0, zpow_zero, div_one] at hxg
   exact hxg

@@ -37,6 +37,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isPresentationWordAt_of_isCube (hF : PresentationChainWordProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K}
     {N : ι → ℕ} (hc : IsCube A B i v N) {R R₁ : Subalgebra k A.K} {R' R₀ : Subalgebra k B.K}
     {l : List (LocalPresentation k A.K)} (hw : A.c.IsPresentationWordAt R (A.c.tor :: l)) (hR₁ : R₁ ∈ A.space) (hRl : IsLocalSubalgebra R)
@@ -59,6 +60,7 @@ theorem exists_isPresentationWordAt_of_isCube (hF : PresentationChainWordPropert
   obtain ⟨l', h1, h2⟩ := exists_forall₂_of_forall₂_of_forall₂ H hF2 hc.lifts
   exact ⟨l', ⟨l', rfl, h1⟩, h2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem extendsFixing_apply {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {ι σ : Type}
     {i : K →ₐ[k] K'} {v : ι → K'} {τ : K → MvPowerSeries σ K} {τ' : K' → MvPowerSeries σ K'}
     (h : ExtendsFixing i v τ τ') (f : K) : τ' (i f) = MvPowerSeries.map (i : K →+* K') (τ f) := by
@@ -71,6 +73,7 @@ theorem prod_zpow_pi_single_one {K' : Type u} [Field K'] {s : ℕ} (v : Fin s �
   · intro a _ hab; rw [Pi.single_eq_of_ne hab, zpow_zero]
   · intro h; exact absurd (Finset.mem_univ b) h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem preservesCoeffs_torus_of_isCube (hT : PreservedByTorusOfBasisTori k) (hVA : VarsMapAppend k) (hG : GaussExtensionProperties k) (hS : DeformationExtensionProperties k)
     {A₁ AU : LocalizedFrame k} {i : A₁.K →ₐ[k] AU.K} {s : ℕ} {v' : Fin s → AU.K} {N' : Fin s → ℕ}
     (hc : IsCube A₁ AU i v' N') {j : ℕ} (K₀ : IntermediateField k A₁.K) (χ : Fin j → A₁.K)
@@ -101,7 +104,7 @@ theorem preservesCoeffs_torus_of_isCube (hT : PreservedByTorusOfBasisTori k) (hV
   have ttl : ∀ a, tt (Fin.castAdd s a) = ⟨⟨Fin (q a).N, inferInstance⟩, τq a, lq a⟩ := fun a =>
     Fin.addCases_left _
   have ttr : ∀ b, tt (Fin.natAdd j b) = ⟨⟨Unit, inferInstance⟩, tv b, ()⟩ := fun b => Fin.addCases_right _
-  haveI : ∀ a, Finite (tt a).1.1 := fun a => (tt a).1.2
+  have : ∀ a, Finite (tt a).1.1 := fun a => (tt a).1.2
   set χ' : Fin (j + s) → AU.K := Fin.append (fun a => i (χ a)) v' with hχ'
   obtain ⟨σw, hσw⟩ := hc.wt
   refine hT AU.F.G AU.c.tor (K₀.map i) χ' (fun a => (tt a).2.1) (fun a => (tt a).2.2) AU.c.isTor

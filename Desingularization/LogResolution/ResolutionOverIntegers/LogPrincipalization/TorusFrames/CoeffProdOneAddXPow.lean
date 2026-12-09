@@ -28,8 +28,8 @@ theorem coeff_prod_one_add_X_pow (s : Finset (Fin n)) (b : Fin n → ℕ) (γ : 
       · rintro rfl i _; rfl
       · intro h; ext i; exact h i (Finset.notMem_empty i)
     by_cases h : γ = 0
-    · rw [if_pos h, if_pos (this.1 h)]
-    · rw [if_neg h, if_neg (fun h' => h (this.2 h'))]
+    · rw [ite_eq_left h, ite_eq_left (this.1 h)]
+    · rw [ite_eq_right h, ite_eq_right (fun h' => h (this.2 h'))]
   | insert j s hj ih =>
     rw [Finset.prod_insert hj, one_add_X_pow_eq_sum, Finset.sum_mul, map_sum]
     simp_rw [coeff_monomial_mul, ih]
@@ -43,7 +43,7 @@ theorem coeff_prod_one_add_X_pow (s : Finset (Fin n)) (b : Fin n → ℕ) (γ : 
     · have hle : Finsupp.single j (γ j) ≤ γ := fun i => by
         simp only [Finsupp.single_apply]; split_ifs with h <;> [exact h ▸ le_rfl; exact Nat.zero_le _]
       have hsub : ∀ i, i ≠ j → (γ - Finsupp.single j (γ j)) i = γ i := fun i h => by
-        simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, if_neg (Ne.symm h), Nat.sub_zero]
+        simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, ite_eq_right (Ne.symm h), Nat.sub_zero]
       have hcond : (∀ i ∉ s, (γ - Finsupp.single j (γ j)) i = 0) ↔ ∀ i ∉ insert j s, γ i = 0 := by
         constructor
         · intro h i hi
@@ -53,25 +53,25 @@ theorem coeff_prod_one_add_X_pow (s : Finset (Fin n)) (b : Fin n → ℕ) (γ : 
           by_cases hij : i = j
           · subst hij; simp
           · rw [hsub i hij]; exact h i (by rw [Finset.mem_insert, not_or]; exact ⟨hij, hi⟩)
-      rw [if_pos hle, Finset.prod_insert hj]
+      rw [ite_eq_left hle, Finset.prod_insert hj]
       by_cases hc : ∀ i ∉ s, (γ - Finsupp.single j (γ j)) i = 0
-      · rw [if_pos hc, if_pos (hcond.1 hc)]
+      · rw [ite_eq_left hc, ite_eq_left (hcond.1 hc)]
         congr 1
         refine Finset.prod_congr rfl fun i hi => ?_
         rw [hsub i (fun h => hj (h ▸ hi))]
-      · rw [if_neg hc, if_neg (fun h => hc (hcond.2 h)), mul_zero]
+      · rw [ite_eq_right hc, ite_eq_right (fun h => hc (hcond.2 h)), mul_zero]
     · intro k _ hk
       by_cases h2 : Finsupp.single j k ≤ γ
-      · rw [if_pos h2]
+      · rw [ite_eq_left h2]
         by_cases h1 : ∀ i ∉ s, (γ - Finsupp.single j k) i = 0
         · exact absurd (key k h1 h2) hk
-        · rw [if_neg h1, mul_zero]
-      · rw [if_neg h2]
+        · rw [ite_eq_right h1, mul_zero]
+      · rw [ite_eq_right h2]
     · intro hmem
       have hlt : b j < γ j := by simp at hmem; omega
       have hle : Finsupp.single j (γ j) ≤ γ := fun i => by
         simp only [Finsupp.single_apply]; split_ifs with h <;> [exact h ▸ le_rfl; exact Nat.zero_le _]
-      rw [if_pos hle, Nat.choose_eq_zero_of_lt hlt]
+      rw [ite_eq_left hle, Nat.choose_eq_zero_of_lt hlt]
       split_ifs <;> simp
 
 theorem coeff_prod_one_add_X_pow_mul_of_disjoint (s : Finset (Fin n)) (b : Fin n → ℕ) (hb : ∀ i ∉ s, b i = 0)
@@ -81,10 +81,10 @@ theorem coeff_prod_one_add_X_pow_mul_of_disjoint (s : Finset (Fin n)) (b : Fin n
       (∏ i, ((b i).choose (β₀ i) : R)) * coeff I₀ G := by
   classical
   rw [coeff_mul, Finset.sum_eq_single (β₀, I₀)]
-  · rw [coeff_prod_one_add_X_pow, if_pos (by simp)]
+  · rw [coeff_prod_one_add_X_pow, ite_eq_left (by simp)]
   · rintro ⟨β, γ⟩ hmem hne
     rw [Finset.mem_antidiagonal] at hmem
-    rw [coeff_prod_one_add_X_pow, if_pos (by simp)]
+    rw [coeff_prod_one_add_X_pow, ite_eq_left (by simp)]
     by_cases hγ : ∃ i ∈ s, γ i ≠ 0
     · rw [hG γ hγ, mul_zero]
     · push Not at hγ

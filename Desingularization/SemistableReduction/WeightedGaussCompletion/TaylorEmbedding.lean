@@ -18,6 +18,7 @@ lemma norm_coeff_renameSumEmpty_le {f : MvPowerSeries (Fin n ⊕ Fin 0) P} {C : 
   rw [coeff_rename]
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hC fun i _ => h i
 
+omit [IsUltrametricDist P] in
 lemma coeff_renameSumEmpty_embDomain (f : MvPowerSeries (Fin n ⊕ Fin 0) P) (I : Fin n ⊕ Fin 0 →₀ ℕ) :
     coeff (Finsupp.embDomain (Equiv.sumEmpty (Fin n) (Fin 0)).toEmbedding I) (renameSumEmpty n f) = coeff I f := by
   unfold renameSumEmpty
@@ -36,6 +37,7 @@ lemma supNorm_renameSumEmpty {f : MvPowerSeries (Fin n ⊕ Fin 0) P} (hf : Desin
     rw [← coeff_renameSumEmpty_embDomain]
     exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (isBounded_renameSumEmpty hf) _
 
+omit [IsUltrametricDist P] in
 lemma renameSumEmpty_subst_X_inl (f : MvPowerSeries (Fin n) P) :
     renameSumEmpty n (subst (fun m => (X (Sum.inl m) : MvPowerSeries (Fin n ⊕ Fin 0) P)) f) = f := by
   have e : subst (fun m => (X (Sum.inl m) : MvPowerSeries (Fin n ⊕ Fin 0) P)) f =
@@ -47,7 +49,7 @@ lemma renameSumEmpty_subst_X_inl (f : MvPowerSeries (Fin n) P) :
     funext m; rfl
   ext I
   rw [coeff_rename]
-  simp only [this, Finsupp.mapDomain_id]
+  simp only [this]
   rw [Finset.sum_eq_single I]
   · intro b hb hbI
     simp at hb

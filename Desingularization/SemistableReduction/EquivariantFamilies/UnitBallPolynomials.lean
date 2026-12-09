@@ -12,6 +12,7 @@ theorem norm_sum_le_one {ι : Type*} (s : Finset ι) (f : ι → L) (h : ∀ i �
     ‖∑ i ∈ s, f i‖ ≤ 1 :=
   IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one h
 
+omit [IsUltrametricDist L] in
 theorem coeffsNormLeOne_C {c : L} (hc : ‖c‖ ≤ 1) : CoeffsNormLeOne (C c) := fun i => by
   rw [coeff_C]; split_ifs
   · exact hc
@@ -21,8 +22,9 @@ theorem coeffsNormLeOne_mul {p q : L[X]} (hp : CoeffsNormLeOne p) (hq : CoeffsNo
   rw [coeff_mul]
   refine norm_sum_le_one _ _ fun x _ => ?_
   rw [norm_mul]
-  exact mul_le_one₀ (hp _) (norm_nonneg _) (hq _)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hp _)).trans (hq _)
 
+omit [IsUltrametricDist L] in
 theorem coeffsNormLeOne_one : CoeffsNormLeOne (1 : L[X]) := by simpa using coeffsNormLeOne_C (L := L) (c := 1) (by simp)
 
 theorem coeffsNormLeOne_pow {p : L[X]} (hp : CoeffsNormLeOne p) (n : ℕ) : CoeffsNormLeOne (p ^ n) := by
@@ -32,7 +34,7 @@ theorem coeffsNormLeOne_pow {p : L[X]} (hp : CoeffsNormLeOne p) (n : ℕ) : Coef
 
 theorem coeffsNormLeOne_derivative {p : L[X]} (hp : CoeffsNormLeOne p) : CoeffsNormLeOne (derivative p) := fun i => by
   rw [coeff_derivative, norm_mul]
-  refine mul_le_one₀ (hp _) (norm_nonneg _) ?_
+  refine (mul_le_of_le_one_left (norm_nonneg _) (hp _)).trans ?_
   have := IsUltrametricDist.norm_natCast_le_one L (i + 1)
   simpa using this
 
@@ -40,7 +42,7 @@ theorem norm_eval_le_one {p : L[X]} (hp : CoeffsNormLeOne p) {x : L} (hx : ‖x�
   rw [eval_eq_sum_range]
   refine norm_sum_le_one _ _ fun i _ => ?_
   rw [norm_mul, norm_pow]
-  exact mul_le_one₀ (hp i) (by positivity) (pow_le_one₀ (norm_nonneg _) hx)
+  exact (mul_le_of_le_one_left (by positivity) (hp i)).trans (pow_le_one₀ (norm_nonneg _) hx)
 
 theorem norm_pow_sub_pow_le {x y : L} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) (n : ℕ) :
     ‖x ^ n - y ^ n‖ ≤ ‖x - y‖ := by
@@ -67,7 +69,7 @@ theorem coeffsNormLeOne_divByMonic {p : L[X]} (hp : CoeffsNormLeOne p) {r : L} (
   rw [coeff_divByMonic_X_sub_C]
   refine norm_sum_le_one _ _ fun i _ => ?_
   rw [norm_mul, norm_pow]
-  exact mul_le_one₀ (pow_le_one₀ (norm_nonneg _) hr) (norm_nonneg _) (hp i)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hr)).trans (hp i)
 
 theorem norm_root_le_one_of_monic {p : L[X]} (hm : p.Monic) (hp : CoeffsNormLeOne p) {r : L} (hr : p.eval r = 0) :
     ‖r‖ ≤ 1 := by
@@ -104,11 +106,13 @@ theorem norm_add_eq_of_lt {a b : L} (h : ‖b‖ < ‖a‖) : ‖a + b‖ = ‖a
 theorem norm_sub_eq_of_lt {a b : L} (h : ‖b‖ < ‖a‖) : ‖a - b‖ = ‖a‖ := by
   rw [sub_eq_add_neg]; exact norm_add_eq_of_lt (by rwa [norm_neg])
 
+omit [IsUltrametricDist L] in
 theorem eval_divByMonic_eq_zero_of_isRoot {G : L[X]} {r t : L} (hr : G.IsRoot r) (ht : G.eval t = 0)
     (hne : t ≠ r) : (G /ₘ (X - C r)).eval t = 0 := by
   rw [← mul_divByMonic_eq_iff_isRoot.2 hr, eval_mul] at ht
   simpa [sub_ne_zero.2 hne] using ht
 
+omit [IsUltrametricDist L] in
 theorem eval_derivative_eq_eval_divByMonic_of_isRoot {G : L[X]} {r : L} (hr : G.IsRoot r) :
     (derivative G).eval r = (G /ₘ (X - C r)).eval r := by
   conv_lhs => rw [← mul_divByMonic_eq_iff_isRoot.2 hr]

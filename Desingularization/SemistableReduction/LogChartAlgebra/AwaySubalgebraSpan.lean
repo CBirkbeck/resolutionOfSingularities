@@ -36,14 +36,14 @@ def awaySubalgebra (L : Subalgebra k K) {u : K} (hu : u ∈ L) : Subalgebra k K 
     refine ⟨n + m, ?_⟩
     have : u ^ (n + m) * (x * z) = (u ^ n * x) * (u ^ m * z) := by ring
     rw [this]; exact L.mul_mem hn hm
-  one_mem' := ⟨0, by simpa using L.one_mem⟩
+  one_mem' := ⟨0, by simp⟩
   add_mem' := by
     rintro x z ⟨n, hn⟩ ⟨m, hm⟩
     refine ⟨n + m, ?_⟩
     have : u ^ (n + m) * (x + z) = u ^ m * (u ^ n * x) + u ^ n * (u ^ m * z) := by ring
     rw [this]; exact L.add_mem (L.mul_mem (L.pow_mem hu m) hn) (L.mul_mem (L.pow_mem hu n) hm)
-  zero_mem' := ⟨0, by simpa using L.zero_mem⟩
-  algebraMap_mem' c := ⟨0, by simpa using L.algebraMap_mem c⟩
+  zero_mem' := ⟨0, by simp⟩
+  algebraMap_mem' c := ⟨0, by simp⟩
 
 theorem le_awaySubalgebra (L : Subalgebra k K) {u : K} (hu : u ∈ L) : L ≤ awaySubalgebra L hu :=
   fun x hx => ⟨0, by simpa using hx⟩

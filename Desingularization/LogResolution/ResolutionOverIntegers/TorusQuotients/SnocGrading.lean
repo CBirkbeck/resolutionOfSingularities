@@ -20,6 +20,7 @@ theorem eq_of_snoc_eq_snoc {j : ℕ} {a b : Fin j → ℤ} {x y : ℤ} (h : (Fin
   have h' := congrArg Fin.init h
   simpa using h'
 
+omit [IsScalarTower k K K'] in
 theorem mem_piece_of_algebraMap_mem_piece_snoc_zero {j : ℕ} (G : TorusGrading k K j) (G' : TorusGrading k K' (j + 1))
     (hK : ∀ l f, f ∈ G.pc l → algebraMap K K' f ∈ G'.pc (Fin.snoc l 0))
     {g : K} {m : Fin j → ℤ} (hg : algebraMap K K' g ∈ G'.pc (Fin.snoc m 0)) : g ∈ G.pc m := by

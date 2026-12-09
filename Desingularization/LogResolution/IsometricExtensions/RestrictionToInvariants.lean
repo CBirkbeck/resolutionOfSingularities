@@ -34,6 +34,7 @@ theorem finiteType_invariants [hft : Algebra.FiniteType κ A] (h0 : ∀ f, (γ f
 
 variable (Γ' : Subgroup (A ≃ₐ[κ] A))
 
+omit [IsDomain A] in
 theorem apply_mem_invariants (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g f)).coeff n = g ((γ f).coeff n)) {g : A ≃ₐ[κ] A}
     (hg : g ∈ Γ') {x : A} (hx : x ∈ invariants γ) : g x ∈ invariants γ := by
   rw [mem_invariants_iff] at hx ⊢
@@ -49,6 +50,7 @@ noncomputable def restrictInvariants (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g f))
     (AlgHom.ext fun x => Subtype.ext (g.apply_symm_apply (x : A)))
     (AlgHom.ext fun x => Subtype.ext (g.symm_apply_apply (x : A)))
 
+omit [IsDomain A] in
 theorem coe_restrictInvariants_apply (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g f)).coeff n = g ((γ f).coeff n)) (g : A ≃ₐ[κ] A)
     (hg : g ∈ Γ') (x : invariants γ) : (restrictInvariants Γ' hcomm g hg x : A) = g x := rfl
 
@@ -66,7 +68,8 @@ def restrictedGroup (γ : A →ₐ[κ] A[X]) : Subgroup (invariants γ ≃ₐ[κ
     rw [← h (e⁻¹ x), AlgEquiv.aut_inv, AlgEquiv.aut_inv, AlgEquiv.apply_symm_apply,
       AlgEquiv.apply_symm_apply]
 
-theorem isUnipotentFiltration_comap_invariants (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g f)).coeff n = g ((γ f).coeff n))
+omit [IsDomain A] in
+theorem isUnipotentFiltration_comap_invariants (_ : ∀ g ∈ Γ', ∀ f n, (γ (g f)).coeff n = g ((γ f).coeff n))
     {F : ℕ → Submodule κ A} (hF : IsUnipotentFiltration Γ' F) :
     IsUnipotentFiltration (restrictedGroup Γ' γ) fun w => (F w).comap (invariants γ).val.toLinearMap := by
   obtain ⟨h0, hmono, hfd, hexh, hlow⟩ := hF
@@ -87,6 +90,7 @@ theorem isUnipotentFiltration_comap_invariants (hcomm : ∀ g ∈ Γ', ∀ f n, 
     rw [Subalgebra.coe_sub, he]
     exact hlow g hg w x hx
 
+omit [IsDomain A] in
 theorem hasDenseOrbit_restrictedGroup (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g f)).coeff n = g ((γ f).coeff n)) (o : A →ₐ[κ] κ)
     (hd : HasDenseOrbit Γ' o) : HasDenseOrbit (restrictedGroup Γ' γ) (o.comp (invariants γ).val) := by
   intro f hf

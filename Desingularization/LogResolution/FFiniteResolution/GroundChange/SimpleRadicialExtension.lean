@@ -78,7 +78,7 @@ theorem det_linearPartMatrix_update_ne_zero (ι : M →ₐ[k] M') {B : Intermedi
     · intro x _ y _; simp only [he, map_mul, RingHom.comp_apply]
       rw [hdD.mul _ trivial _ trivial]; simp only [RingHom.comp_apply, hφ]
   have hC0 : ∀ (l : Fin m) (x : P), coeff (Finsupp.single l 1) (C x : MvPowerSeries (Fin m) P) = 0 := by
-    intro l x; rw [coeff_C, if_neg]; intro h; have := congrArg (fun J => J l) h; simp at this
+    intro l x; rw [coeff_C, ite_eq_right]; intro h; have := congrArg (fun J => J l) h; simp at this
   have heB : ∀ b ∈ B, e b = 0 := by
     intro b hb; simp only [he, hd]
     refine Finset.sum_eq_zero fun l _ => ?_
@@ -159,17 +159,17 @@ lemma linearPartMatrix_substPowVar (hp : 2 ≤ p) (i : Fin n) (j m : Fin n) :
   classical
   simp only [linearPartMatrix, of_apply, substPowVar]
   by_cases hj : j = i
-  · subst hj; rw [if_pos rfl, if_pos rfl, X_pow_eq, coeff_monomial, if_neg]
+  · subst hj; rw [ite_eq_left rfl, ite_eq_left rfl, X_pow_eq, coeff_monomial, ite_eq_right]
     intro h; have := congrArg (fun J => J j) h
     simp only [Finsupp.single_eq_same, Finsupp.single_apply] at this
     split_ifs at this <;> omega
-  · rw [if_neg hj, if_neg hj, coeff_X]
+  · rw [ite_eq_right hj, ite_eq_right hj, coeff_X]
     by_cases hm : m = j
     · subst hm; simp
-    · rw [if_neg hm, if_neg]; intro h; exact hm (Finsupp.single_left_injective one_ne_zero h)
+    · rw [ite_eq_right hm, ite_eq_right]; intro h; exact hm (Finsupp.single_left_injective one_ne_zero h)
 
 lemma eq_zero_of_linearPartMatrix_substPowVar_mulVec (hp : 2 ≤ p) (i : Fin n) {c0 : Fin n → MvPowerSeries (Fin n) P}
-    (hc0 : ∀ m, constantCoeff (c0 m) = 0) (hdet : (linearPartMatrix c0).det ≠ 0) (u : Fin n → P)
+    (_ : ∀ m, constantCoeff (c0 m) = 0) (hdet : (linearPartMatrix c0).det ≠ 0) (u : Fin n → P)
     (hu : linearPartMatrix (fun l => subst (substPowVar p i) (c0 l)) *ᵥ u = 0) : ∀ l, l ≠ i → u l = 0 := by
   classical
   have hex0 : ∀ m, constantCoeff (substPowVar (R := P) p i m) = 0 := constantCoeff_substPowVar (by omega)
@@ -183,8 +183,8 @@ lemma eq_zero_of_linearPartMatrix_substPowVar_mulVec (hp : 2 ≤ p) (i : Fin n) 
     rw [← this, hu, mulVec_zero]
   intro l hl
   have := congrFun h2 l
-  simp only [mulVec, dotProduct, linearPartMatrix_substPowVar hp, if_neg hl, Pi.zero_apply] at this
-  rw [Finset.sum_eq_single l (fun b _ hb => by rw [if_neg hb, zero_mul]) (by simp)] at this
+  simp only [mulVec, dotProduct, linearPartMatrix_substPowVar hp, ite_eq_right hl, Pi.zero_apply] at this
+  rw [Finset.sum_eq_single l (fun b _ hb => by rw [ite_eq_right hb, zero_mul]) (by simp)] at this
   simpa using this
 
 end
@@ -241,7 +241,7 @@ theorem simpleRadicialExtensionFibration_of_existsPthRootChart {k : Type u} [Fie
   set δ : Fin m → M → P := fun l h => coeff (Finsupp.single l 1) (Ψ h) with hδdef
   have hδ : ∀ l, IsDerivationOn φ ⊤ (δ l) := fun l => isDerivationOn_coeff_single_one (Ψ : M →+* MvPowerSeries (Fin m) P) l
   have hC0 : ∀ (l : Fin m) (x : P), coeff (Finsupp.single l 1) (C x : MvPowerSeries (Fin m) P) = 0 := by
-    intro l x; rw [coeff_C, if_neg]; intro h; have := congrArg (fun J => J l) h; simp at this
+    intro l x; rw [coeff_C, ite_eq_right]; intro h; have := congrArg (fun J => J l) h; simp at this
   have hΨB : ∀ b ∈ B, Ψ b = C (constantCoeff (Ψ b)) := fun b hb => by
     rw [hF.ctr.cst b hb, constantCoeff_C]
   have hδB : ∀ l, ∀ b ∈ B, δ l b = 0 := fun l b hb => by simp only [hδdef]; rw [hΨB b hb, hC0]
@@ -310,7 +310,7 @@ theorem simpleRadicialExtensionFibration_of_existsPthRootChart {k : Type u} [Fie
   have hΨ'ι : ∀ h, Ψ' (ι h) = subst c (Ψ h) := fun h => by rw [hΨ'ι0, hφ0]
   have hctr : FiberSystems.IsContractingPolydisc (B.map ι) η Ψ' := isContractingPolydisc_map_of_pow_eq ι η Ψ hF.ctr hc hz htop Ψ' hΨ'ι
   have hzi : coeff (Finsupp.single i 1) (Ψ' z) ≠ 0 := by
-    rw [hΨ'z, hGdef, map_add, coeff_smul, coeff_X, if_pos rfl, mul_one,
+    rw [hΨ'z, hGdef, map_add, coeff_smul, coeff_X, ite_eq_left rfl, mul_one,
       coeff_subst_substPowVar_eq_zero_of_ne hp1 G1 _ (fun J => substPowVarExponent_ne_single_one hp2 J), add_zero]; exact hr0
   have het := det_linearPartMatrix_update_ne_zero ι hsep (Ψ : M →+* MvPowerSeries (Fin m) P) hΨB hA hla hz h0c
     (eq_zero_of_linearPartMatrix_substPowVar_mulVec hp2 i h0c1 (by intro h0; rw [h0, norm_zero] at hdet1; exact zero_ne_one hdet1))

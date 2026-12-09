@@ -35,6 +35,7 @@ section
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ]
   {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.away_fg {B : Subalgebra Λ K} (hB : B.FG) (g : K) : (away B g).FG := by
   classical
   obtain ⟨t, ht⟩ := hB
@@ -51,12 +52,14 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · rintro _ rfl
       exact Algebra.subset_adjoin (by rw [Finset.coe_insert]; exact Set.mem_insert _ _)
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.sum_mem_nonUnitsIn {R : Subalgebra Λ K} (hR : IsLocalSubalgebra R) {ι : Type*} (s : Finset ι) (f : ι → K)
     (hf : ∀ i ∈ s, f i ∈ nonUnitsIn R) : ∑ i ∈ s, f i ∈ nonUnitsIn R := by
   have hb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.chartAxioms Λ
   rw [← hb.nonU_add hR]
   exact Submodule.sum_mem _ fun i hi => Submodule.subset_span (hf i hi)
 
+omit [IsDomain Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.isNormalAffineChart_away_of_isSncAt (hRN : RegularLocalSubalgebraIsNormal Λ) {B : Subalgebra Λ K} (hfg : B.FG) (hfr : IsFractionField B) {g : K}
     {π : IdealSheaf Λ K} (hall : ∀ R ∈ spec (away B g), IsSncAt π R) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (away B g) := by
   have hb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.chartAxioms Λ

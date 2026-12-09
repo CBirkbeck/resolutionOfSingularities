@@ -14,6 +14,7 @@ def laurentSubalgebra (A : Subalgebra k K) (πB : A) {l : ℕ} (v : Fin l → K'
 noncomputable def evalToField (A : Subalgebra k K) {l : ℕ} (v : Fin l → K') : MvPolynomial (Fin l) A →+* K' :=
   MvPolynomial.eval₂Hom ((algebraMap K K').comp A.val.toRingHom) v
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem evalToField_eq_aeval_comp_map (A : Subalgebra k K) {l : ℕ} (v : Fin l → K') :
     evalToField A v = (MvPolynomial.aeval (R := K) v).toRingHom.comp (MvPolynomial.map A.val.toRingHom) := by
   apply MvPolynomial.ringHom_ext
@@ -22,20 +23,24 @@ theorem evalToField_eq_aeval_comp_map (A : Subalgebra k K) {l : ℕ} (v : Fin l 
   · intro i
     simp [evalToField]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem evalToField_injective_of_algebraicIndependent (A : Subalgebra k K) {l : ℕ} {v : Fin l → K'} (hv : AlgebraicIndependent K v) :
     Function.Injective (evalToField A v) := by
   rw [evalToField_eq_aeval_comp_map]
   exact (algebraicIndependent_iff_injective_aeval.mp hv).comp
     (MvPolynomial.map_injective _ Subtype.val_injective)
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem evalToField_C (A : Subalgebra k K) {l : ℕ} (v : Fin l → K') (a : A) :
     evalToField A v (MvPolynomial.C a) = algebraMap K K' (a : K) := by
   simp [evalToField]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem evalToField_X (A : Subalgebra k K) {l : ℕ} (v : Fin l → K') (i : Fin l) :
     evalToField A v (MvPolynomial.X i) = v i := by
   simp [evalToField]
 
+omit [IsScalarTower k K K'] in
 theorem evalToField_mem_laurentSubalgebra (A : Subalgebra k K) (πB : A) {l : ℕ} (v : Fin l → K') (f : MvPolynomial (Fin l) A) :
     evalToField A v f ∈ laurentSubalgebra A πB v := by
   induction f using MvPolynomial.induction_on with
@@ -53,16 +58,19 @@ noncomputable def evalToLaurentSubalgebra (A : Subalgebra k K) (πB : A) {l : �
     MvPolynomial (Fin l) A →+* laurentSubalgebra A πB v :=
   (evalToField A v).codRestrict (laurentSubalgebra A πB v) (evalToField_mem_laurentSubalgebra A πB v)
 
+omit [IsScalarTower k K K'] in
 @[simp] theorem coe_evalToLaurentSubalgebra (A : Subalgebra k K) (πB : A) {l : ℕ} (v : Fin l → K') (f : MvPolynomial (Fin l) A) :
     ((evalToLaurentSubalgebra A πB v f : laurentSubalgebra A πB v) : K') = evalToField A v f := rfl
 
 noncomputable def constMulProdX (A : Subalgebra k K) (πB : A) (l : ℕ) : MvPolynomial (Fin l) A :=
   MvPolynomial.C πB * ∏ i, MvPolynomial.X i
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem evalToField_constMulProdX (A : Subalgebra k K) (πB : A) {l : ℕ} (v : Fin l → K') :
     evalToField A v (constMulProdX A πB l) = algebraMap K K' (πB : K) * ∏ i, v i := by
   simp [constMulProdX, evalToField_C, evalToField_X, map_prod]
 
+omit [IsScalarTower k K K'] in
 theorem inv_constMulProdX_mem_laurentSubalgebra (A : Subalgebra k K) (πB : A) {l : ℕ} (v : Fin l → K') :
     (algebraMap K K' (πB : K))⁻¹ * ∏ i, (v i)⁻¹ ∈ laurentSubalgebra A πB v :=
   mul_mem (Algebra.subset_adjoin (Or.inl (Or.inl (Or.inr rfl))))
@@ -109,7 +117,7 @@ theorem isLocalization_laurentSubalgebra (A : Subalgebra k K) (πB : A) {l : ℕ
     (hv : AlgebraicIndependent K v) :
     let _ := (evalToLaurentSubalgebra A πB v).toAlgebra
     IsLocalization (Submonoid.powers (constMulProdX A πB l)) (laurentSubalgebra A πB v) := by
-  letI := (evalToLaurentSubalgebra A πB v).toAlgebra
+  let := (evalToLaurentSubalgebra A πB v).toAlgebra
   have hv0 : ∀ i, v i ≠ 0 := fun i => hv.ne_zero i
   have hπ' : algebraMap K K' (πB : K) ≠ 0 := (map_ne_zero_iff _ (algebraMap K K').injective).mpr hπ
   have hU : IsUnit (evalToLaurentSubalgebra A πB v (constMulProdX A πB l)) := by

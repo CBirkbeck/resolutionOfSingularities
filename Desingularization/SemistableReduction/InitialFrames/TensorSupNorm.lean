@@ -45,12 +45,14 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Alg
   [IsUltrametricDist P] [CompleteSpace P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K}
   (S : PowerSeriesModel p ι t j) (hj : j ≤ n)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma fiberCoeff_extendedCombination {r : ℕ} (c : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (h : Fin r → S.M) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     frameCoeff hj (extendedCombination S hj c h) I = ∑ s, c s * frameCoeff hj (S.Φ (h s)) I := by
   unfold extendedCombination
   rw [← linearMapFiberCoeff_apply, map_sum]
   exact Finset.sum_congr rfl fun s _ => by rw [linearMapFiberCoeff_apply, fiberCoeff_extendVars_mul_eq_mul]
 
+omit [CompleteSpace P] in
 lemma tensorSupNorm_le_iff {r : ℕ} {c : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hc : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c s)) (h : Fin r → S.M) (ρ : ℝ) :
     tensorSupNorm S hj c h ≤ ρ ↔ ∀ I, Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, c s * frameCoeff hj (S.Φ (h s)) I) ≤ ρ := by
   have hE := isBounded_extendedCombination (S := S) (hj := hj) hc h

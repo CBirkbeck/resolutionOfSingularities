@@ -34,7 +34,7 @@ theorem exists_untiltPoint_inBall_of_isOpenUnitBallPoint (hCy : UntiltFieldIsVal
   have hSameCenter := hasSameCenter_of_near hN hd₂
   obtain ⟨Q, -, hLQ, -, hv, -⟩ := exists_untiltPoint_isChartLift_of_lift hCy c hL₂' hd₂ (untiltFieldNorm_residueOfChart_lt_one_of_hasSameCenter hCy hL hSameCenter hd₂)
   refine ⟨Q, ⟨_, _, hLQ⟩, ⟨c, jj, _, τ, τ, hL, hLQ, hN, ?_⟩, fun a s hs => hv a s hs⟩
-  simp only [if_true]
+  simp only [ite_true]
   rw [hrad]
   exact Real.lt_toNNReal_iff_coe_lt.2 hr
 
@@ -58,6 +58,7 @@ theorem exists_eq_mul_definingEquation_of_untiltNorm_eq_zero {n : ℕ} {S : Type
   obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.1 (((Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation Vp _ hd).2.2.2.2.1 _).1 h0)
   exact ⟨a, ha.symm⟩
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_sub_mul_definingEquation_eq_zero {n : ℕ} {S : Type u} [CommRing S] {C : StrictLogChart p n S} {jj : S →+* WittVector p O}
     {J : S →+* MvPowerSeries (Fin n) (WittVector p O)} (hGG : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.IsFormalExpansionMap C jj J) {s : S}
     {a : WittVector p O} (ha : jj s = a * jj (C.definingEquation p)) :

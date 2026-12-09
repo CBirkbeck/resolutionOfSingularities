@@ -54,6 +54,7 @@ theorem toFun_coeff_le_idealNorm_of_isMixedTaylorPresentation (D : MixedChartDat
   exact (coeff_subst_mem_support_and_toFun_le hcw c' (fun x => (hc'.1 x).1) (fun x => (hc'.1 x).2) ((m.p i').τ g) hB0
     (fun e => ⟨hE g hgR e, toFun_le_of_mem_integralClosure hcw (hJX Rw hRwX) hB0 hJB (hE g hgR e) (hst e)⟩) d).2
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem toFun_coeff_torusPres_le_idealNorm (D : MixedChartData F) (J : IdealSheaf kb K) (hJX : ∀ R ∈ F.X, J R ⊆ R) {w : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.SeminormPoint kb K}
     {Rw : Subalgebra kb K} (hRwX : Rw ∈ F.X) (hcw : w.HasCenterOn Rw) {g : K} (hgJ : g ∈ J Rw)
     {l : Fin j → ℤ} (hl : g ∈ F.G.pc l) (d : Fin D.tor.N →₀ ℕ) :

@@ -13,9 +13,11 @@ variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [Field KH] [Alge
 variable {S Y : Scheme.{u}} [IsIntegral S] [IsIntegral Y] (M : FunctionFieldModel S k K) (ι : Y ⟶ S) [IsClosedImmersion ι]
 variable {ρ : M.point (ι.base (genericPoint Y)) →ₐ[k] KH} (hρ : IsResidueMap _ ρ)
 
+omit [IsClosedImmersion ι] in
 theorem point_le_point_genericPoint (y : Y) : M.point (ι.base y) ≤ M.point (ι.base (genericPoint Y)) :=
   point_le_of_specializes M (genericPoint_specializes ι y)
 
+omit [IsClosedImmersion ι] in
 theorem stalkToField_mem_point_genericPoint (y : Y) (a : S.presheaf.stalk (ι.base y)) : stalkToField M (ι.base y) a ∈ M.point (ι.base (genericPoint Y)) :=
   point_le_point_genericPoint M ι y ((FunctionFieldModels.PullbackIdeal.mem_point_iff M).2 ⟨a, rfl⟩)
 
@@ -94,7 +96,7 @@ theorem idealOfSheaf_closureModel_comap (I : S.IdealSheafData) (y : Y) :
 
 end ClosureModel
 
-theorem existsClosureModelOfIntegrallyClosed_of_specAxioms (k : Type u) [CommRing k] [IsNoetherianRing k] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : ExistsClosureModelOfIntegrallyClosed k := by
+theorem existsClosureModelOfIntegrallyClosed_of_specAxioms (k : Type u) [CommRing k] [IsNoetherianRing k] (_ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : ExistsClosureModelOfIntegrallyClosed k := by
   intro K _ _ S _ M hN x KH _ _ ρ hρ
   obtain ⟨Y, hY, ι, hι, rfl⟩ := ClosureModel.exists_isClosedImmersion_genericPoint_eq S x
   exact ⟨Y, hY, ι, ClosureModel.closureModel M ι hρ, hι, ClosureModel.range_eq_closure_genericPoint ι, ClosureModel.pointSpace_closureModel_of_isIntegrallyClosed M ι hρ hN,

@@ -8,6 +8,7 @@ section
 variable {Λ K K₁ : Type u} [CommRing Λ] [Field K] [Field K₁] [Algebra Λ K] [Algebra K K₁] [Algebra Λ K₁]
   [IsScalarTower Λ K K₁] {jj M : ℕ}
 
+omit [IsScalarTower Λ K K₁] in
 theorem unitCombination_mem_piece (G : TorusGrading Λ K jj) (G₁ : TorusGrading Λ K₁ jj) (s : Fin (M + 1) → K) (z : Fin M → K₁)
     (wt : Fin (M + 1) → Fin jj → ℤ) (hs : ∀ i, s i ∈ G.pc (wt i))
     (hup : ∀ (l : Fin jj → ℤ) (f : K), f ∈ G.pc l → algebraMap K K₁ f ∈ G₁.pc l)
@@ -30,6 +31,7 @@ theorem unitCombination_mem_piece (G : TorusGrading Λ K jj) (G₁ : TorusGradin
     have hw : wt 0 - wt i.succ + -wt 0 = -wt i.succ := by abel
     rwa [hw] at h
 
+omit [IsScalarTower Λ K K₁] in
 theorem affineTorsorCoord_mem_piece (G : TorusGrading Λ K jj) (G₁ : TorusGrading Λ K₁ jj) (s : Fin (M + 1) → K) (z : Fin M → K₁)
     (wt : Fin (M + 1) → Fin jj → ℤ) (hs : ∀ i, s i ∈ G.pc (wt i))
     (hup : ∀ (l : Fin jj → ℤ) (f : K), f ∈ G.pc l → algebraMap K K₁ f ∈ G₁.pc l)

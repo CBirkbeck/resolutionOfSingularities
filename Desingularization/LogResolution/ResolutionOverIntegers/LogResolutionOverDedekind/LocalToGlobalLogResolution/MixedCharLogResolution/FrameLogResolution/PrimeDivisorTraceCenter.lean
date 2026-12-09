@@ -35,7 +35,7 @@ theorem zeroLocusEquationSubsetBoundaryUnionTrace_of_primeDivisorOfEquationIsTra
   have : IsNoetherianRing T := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.isNoetherianRing_of_isChartPoint hIsPt
   obtain ⟨⟨C, hC⟩, -⟩ := hy.sncH T hT hZ
   have hreg : IsRegularLocalRing T :=
-    MonomialDegreeIdeal.isRegularLocalRing _ (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.maximalIdealGenerators_mem_maximalIdeal C hC) (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.span_maximalIdealGenerators C hC) C.dim
+    MonomialDegreeIdeal.isRegularLocalRing _ (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.MonomialPowerIdeal.span_maximalIdealGenerators C hC) C.dim
   have hufd : UniqueFactorizationMonoid T := (UniqueFactorizationRegularLocal.isDomain_and_uniqueFactorizationMonoid_of_isRegularLocalRing T).2
   obtain ⟨u, hu⟩ := UniqueFactorizationMonoid.factors_prod (hf0 i)
   have hprod : (UniqueFactorizationMonoid.factors (fT i)).prod ∈ P := by

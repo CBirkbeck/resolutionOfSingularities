@@ -7,11 +7,13 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvari
 
 variable {K : Type u} [NormedField K] [IsUltrametricDist K]
 
+omit [IsUltrametricDist K] in
 theorem exists_map_subtype_eq_of_coeffsMem (H : Subfield K) {F : K[X]} (hF : CoeffsMem H F) : ∃ FH : H[X], FH.map H.subtype = F := by
   obtain ⟨FH, h⟩ := mem_lifts_of_coeffsMem hF
   rw [coe_mapRingHom] at h
   exact ⟨FH, h⟩
 
+omit [IsUltrametricDist K] in
 theorem monic_of_monic_map_subtype (H : Subfield K) {FH : H[X]} (h : (FH.map H.subtype).Monic) : FH.Monic := by
   rw [Monic, leadingCoeff_map_of_injective H.subtype_injective] at h
   exact H.subtype_injective (h.trans (map_one _).symm)
@@ -28,6 +30,7 @@ noncomputable def liftedClosureRootFactor : S.compositumClosure[X] := Classical.
 noncomputable def liftedClosureCofactor : S.compositumClosure[X] :=
   Classical.choose (exists_map_subtype_eq_of_coeffsMem S.compositumClosure (fun i => S.baseClosure_le_compositumClosure (S.isUnramifiedFactorization_baseClosure.2.2.2.2.2.2.1 i)))
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem map_liftedDefiningPoly : S.liftedDefiningPoly.map S.compositumClosure.subtype = S.g := Classical.choose_spec (exists_map_subtype_eq_of_coeffsMem S.compositumClosure S.coeffsMem_compositumClosure_definingPoly)
 theorem map_liftedRootFactor : S.liftedRootFactor.map S.compositumClosure.subtype = S.rootFactor := Classical.choose_spec (exists_map_subtype_eq_of_coeffsMem S.compositumClosure S.isUnramifiedFactorization_compositumClosure.2.2.1)
 theorem map_liftedCofactor : S.liftedCofactor.map S.compositumClosure.subtype = S.cofactor :=
@@ -47,6 +50,7 @@ theorem liftedDefiningPoly_eq_closureRootFactor_mul : S.liftedDefiningPoly = S.l
   rw [Polynomial.map_mul, map_liftedDefiningPoly, map_liftedClosureRootFactor, map_liftedClosureCofactor]
   exact S.isUnramifiedFactorization_baseClosure.2.2.2.2.2.2.2.2
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem liftedDefiningPoly_coeff_mem_baseClosure (i : ℕ) : (S.liftedDefiningPoly.coeff i : K) ∈ S.baseClosure := by
   have h := S.gH i
   rw [← S.map_liftedDefiningPoly, coeff_map] at h

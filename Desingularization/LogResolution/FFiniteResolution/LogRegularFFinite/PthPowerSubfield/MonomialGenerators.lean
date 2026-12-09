@@ -26,6 +26,7 @@ theorem mul_mem_spanIn {R : Subalgebra k K} {S : Set K} {x m : K} (hx : x ∈ R)
     x * m ∈ Desingularization.LogRegularModels.spanIn R S :=
   Submodule.smul_mem (Submodule.span R S) (⟨x, hx⟩ : R) (Submodule.subset_span hm)
 
+omit [CharP K p] in
 theorem pBasisConstCoeff_generator_mul_mem_spanIn (hPB : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (logCoordinates e y W)) (R : Subalgebra k K)
     (Q : AddSubmonoid (Fin r → ℤ)) (a : Fin r → ℤ) (n : ℕ) (hy : ∀ j, y j ∈ R) (hW : ∀ l, W l ∈ R)
     (u : K) (hu : u ∈ R) (a' : Fin r → ℤ) (ha' : a' ∈ Q) (α : Fin c → ℕ) (β : Fin d → ℕ) (b : Fin r → ℤ)
@@ -76,6 +77,7 @@ theorem pBasisConstCoeff_mul_mem_spanIn_of_mem_closure (hPB : Desingularization.
   | add x z _ _ hx hz => rw [add_mul, pBasisConstCoeff_add]; exact Submodule.add_mem _ hx hz
   | neg x _ hx => rw [neg_mul, pBasisConstCoeff_neg]; exact Submodule.neg_mem _ hx
 
+omit [CharP K p] in
 theorem pBasisConstCoeff_pow (hPB : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (logCoordinates e y W)) (x : K) : pBasisConstCoeff p e y W hPB (x ^ p) = x := by
   have h := pBasisConstCoeff_pow_mul_prod hPB x 0
   simpa using h

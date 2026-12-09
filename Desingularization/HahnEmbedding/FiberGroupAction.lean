@@ -11,13 +11,16 @@ variable {k κ : Type*} [Field k] [Field κ] [Algebra k κ] {B : Set κ} {N m : 
 
 def blockCoordinateRange {J : Type*} (α : J → Fin N → κ) : Set κ := range fun x : J × Fin N => α x.1 x.2
 
+omit [Field κ] in
 theorem mem_blockCoordinateRange {J : Type*} (α : J → Fin N → κ) (i : J) (j : Fin N) : α i j ∈ blockCoordinateRange α :=
   ⟨(i, j), rfl⟩
 
+omit [Field κ] in
 theorem range_subset_blockCoordinateRange {J : Type*} (α : J → Fin N → κ) (i : J) : range (α i) ⊆ blockCoordinateRange α := by
   rintro _ ⟨j, rfl⟩
   exact mem_blockCoordinateRange α i j
 
+omit [Field κ] in
 theorem isRkFinite_blockCoordinateRange {J : Type*} [Finite J] (M : Matroid κ) (α : J → Fin N → κ) :
     M.IsRkFinite (blockCoordinateRange α) := isRkFinite_range M _
 

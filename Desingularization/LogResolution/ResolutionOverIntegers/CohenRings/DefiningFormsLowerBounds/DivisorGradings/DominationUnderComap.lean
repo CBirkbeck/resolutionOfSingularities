@@ -67,6 +67,7 @@ section
 variable [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] {S : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.EmbeddedPointData Λ p e t} {XT : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BlowupTorsorTower S} {H : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BundledBoundaryVariety Λ p t 0}
   (ym : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.EquivariantMapToProductAffineSpace S H) (xm : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.TowerGenericPoint XT H)
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.PreimageDomination.exists_point_dominated_by_preimage {R : Subalgebra Λ (XT.KT 0)} {RA : Subalgebra Λ H.K} (hRAX : RA ∈ H.F.X) (hRAη : RA ≤ xm.η)
     (hmap : ∀ x : xm.η, (x : H.K) ∈ RA → xm.ρ x ∈ R ∧ (IsUnitIn R (xm.ρ x) → IsUnitIn RA (x : H.K))) :
     ∃ RYA ∈ S.FY.X, RYA ≤ ym.η ∧ (∀ y : ym.η, (y : S.KY) ∈ RYA → ym.ρ y ∈ RA) ∧
@@ -82,6 +83,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h3 := isUnitIn_of_isUnitIn_preimage xm.ρ (hRAη h1) h2
   exact (hloc ⟨z, hle hz⟩ hz).2 hn ((hmap ⟨_, hRAη h1⟩ h1).2 h3)
 
+omit [IsDomain Λ] [IsLocalRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.PreimageDomination.dominates_of_dominates_comap_base (hag : ∀ x : S.e.η, ∃ hx : (x : S.KY) ∈ ym.η, ∃ hy : ym.ρ ⟨x, hx⟩ ∈ xm.η,
       xm.ρ ⟨_, hy⟩ = XT.toLevelField 0 (S.e.ρ x))
     {R : Subalgebra Λ (XT.KT 0)} {RY1 : Subalgebra Λ S.KY} (hRY1 : RY1 ∈ S.FY.X) (hle : RY1 ≤ S.e.η)
@@ -108,6 +110,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h5 := not_isUnitIn_map_of_not_isUnitIn S.e.ρ S.e.ker hle hL ⟨z, hle hz⟩ hz hn
   exact (hdom.2 ⟨hm, h5⟩).2 h4
 
+omit [IsLocalRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.PreimageDomination.map_boundaryIdeal_subset_and_generates {R : Subalgebra Λ (XT.KT 0)} (hRL : IsLocalSubalgebra R) {RA : Subalgebra Λ H.K} (hRAX : RA ∈ H.F.X)
     (hRAη : RA ≤ xm.η) (hmap : ∀ x : xm.η, (x : H.K) ∈ RA → xm.ρ x ∈ R ∧ (IsUnitIn R (xm.ρ x) → IsUnitIn RA (x : H.K)))
     {m : H.K} (hπA : H.F.π RA = spanIn RA {m}) {RYA : Subalgebra Λ S.KY} (hRYA : RYA ∈ S.FY.X)

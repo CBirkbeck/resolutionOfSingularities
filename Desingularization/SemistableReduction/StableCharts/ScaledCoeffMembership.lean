@@ -11,12 +11,14 @@ variable {L : IntermediateField k Ω} (A : FormalFlow L) (z : Ω)
 
 def ScaledCoeffsMem (S : Subalgebra k Ω) (y : Ω) : Prop := ∀ hy : y ∈ L, ∀ e, z ^ e * A.coeff e ⟨y, hy⟩ ∈ S
 
+omit [CompleteSpace Ω] in
 theorem scaledCoeffsMem_add {S : Subalgebra k Ω} {y y' : Ω} (h : ScaledCoeffsMem A z S y) (h' : ScaledCoeffsMem A z S y') (hy : y ∈ L) (hy' : y' ∈ L) :
     ScaledCoeffsMem A z S (y + y') := fun hyy e => by
   have hsum : (⟨y + y', hyy⟩ : L) = ⟨y, hy⟩ + ⟨y', hy'⟩ := rfl
   rw [hsum, coeff_add, mul_add]
   exact Subalgebra.add_mem _ (h hy e) (h' hy' e)
 
+omit [CompleteSpace Ω] in
 theorem scaledCoeffsMem_mul {S : Subalgebra k Ω} {y y' : Ω} (h : ScaledCoeffsMem A z S y) (h' : ScaledCoeffsMem A z S y') (hy : y ∈ L) (hy' : y' ∈ L) :
     ScaledCoeffsMem A z S (y * y') := fun hyy e => by
   have hprod : (⟨y * y', hyy⟩ : L) = ⟨y, hy⟩ * ⟨y', hy'⟩ := rfl
@@ -29,6 +31,7 @@ theorem scaledCoeffsMem_mul {S : Subalgebra k Ω} {y y' : Ω} (h : ScaledCoeffsM
   rw [hre]
   exact Subalgebra.mul_mem _ (h hy _) (h' hy' _)
 
+omit [CompleteSpace Ω] in
 theorem scaledCoeffsMem_algebraMap (S : Subalgebra k Ω) (r : k) : ScaledCoeffsMem A z S (algebraMap k Ω r) := fun hy e => by
   have hr : (⟨algebraMap k Ω r, hy⟩ : L) = algebraMap k L r := rfl
   rw [hr, coeff_algebraMap]
@@ -36,6 +39,7 @@ theorem scaledCoeffsMem_algebraMap (S : Subalgebra k Ω) (r : k) : ScaledCoeffsM
   · subst he; rw [pow_zero, one_mul]; exact S.algebraMap_mem r
   · rw [mul_zero]; exact S.zero_mem
 
+omit [CompleteSpace Ω] in
 theorem scaledCoeffsMem_inv (C' : MonomialChart (normValuation Ω) L) {y : Ω} (h : ScaledCoeffsMem A z C'.R y) (hy : y ∈ L) (hyi : y⁻¹ ∈ C'.R)
     (hy0 : y ≠ 0) : ScaledCoeffsMem A z C'.R y⁻¹ := fun hyy e => by
   have hgood : NormalizedCoeffsMem A z C' ⟨y, hy⟩ := ⟨hy0, fun e => by

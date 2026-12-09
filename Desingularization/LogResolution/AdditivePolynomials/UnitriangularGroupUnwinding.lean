@@ -44,7 +44,7 @@ theorem notWoundOfUnitriangularGroup_of_invariantAddSubgroup (p : ℕ) [Fact p.P
     if h : ∃ g ∈ Γ, (g : Matrix (Fin M) (Fin M) κ) = E t then h.choose else 1
   have hgl : ∀ t ∈ H, gl t ∈ Γ ∧ (gl t : Matrix (Fin M) (Fin M) κ) = E t := by
     intro t ht
-    have : gl t = (show ∃ g ∈ Γ, (g : Matrix (Fin M) (Fin M) κ) = E t from ht).choose := dif_pos ht
+    have : gl t = (show ∃ g ∈ Γ, (g : Matrix (Fin M) (Fin M) κ) = E t from ht).choose := dite_eq_left ht
     rw [this]; exact ht.choose_spec
   have hgl_add : ∀ t ∈ H, ∀ t' ∈ H, gl (t + t') = gl t * gl t' := fun t ht t' ht' =>
     Units.ext (by rw [(hgl _ (H.add_mem ht ht')).2, Units.val_mul, (hgl t ht).2, (hgl t' ht').2, hEadd])
@@ -57,7 +57,7 @@ theorem notWoundOfUnitriangularGroup_of_invariantAddSubgroup (p : ℕ) [Fact p.P
     have hφ : ∀ g ∈ E₀, E (φ g) = (g : Matrix (Fin M) (Fin M) κ) := by
       intro g hg
       have h := hEsurj _ ⟨g, hg, rfl⟩
-      have : φ g = h.choose := dif_pos h
+      have : φ g = h.choose := dite_eq_left h
       rw [this]; exact h.choose_spec
     refine Set.infinite_of_injOn_mapsTo (f := φ) (fun g hg g' hg' h => Units.ext ?_) ?_ hE₀inf
     · rw [← hφ g hg, ← hφ g' hg', h]
@@ -93,11 +93,11 @@ theorem notWoundOfUnitriangularGroup_of_invariantAddSubgroup (p : ℕ) [Fact p.P
       rintro _ ⟨t, ht, rfl⟩; exact ⟨(hgl t ht.1).1, ht.2⟩
     obtain ⟨m', χ, -, -, hfac⟩ := hU' G₁ hH₀G₁ hG₁H hG₁fin
     let fP : Fin m → Fin m → MvPolynomial (Fin N) κ := fun a l =>
-      bind₁ (fun z : Fin M × Fin M => P z.1 z.2) (σ a l)
+      aeval (fun z : Fin M × Fin M => P z.1 z.2) (σ a l)
     have hfP : ∀ t ∈ H, ∀ a l, eval t (fP a l) = s (gl t) a l := by
       intro t ht a l
-      have h := aeval_bind₁ (R := κ) t (fun z : Fin M × Fin M => P z.1 z.2) (σ a l)
-      show aeval t (bind₁ (fun z : Fin M × Fin M => P z.1 z.2) (σ a l)) =
+      have h := comp_aeval_apply (R := κ) (fun z : Fin M × Fin M => P z.1 z.2) (aeval t) (σ a l)
+      show aeval t (aeval (fun z : Fin M × Fin M => P z.1 z.2) (σ a l)) =
         (σ.map (eval fun z => ((gl t : GL (Fin M) κ) : Matrix (Fin M) (Fin M) κ) z.1 z.2)) a l
       have e : (fun i : Fin M × Fin M => aeval t (P i.1 i.2)) = fun z => E t z.1 z.2 :=
         funext fun z => by rw [hEP]; rfl

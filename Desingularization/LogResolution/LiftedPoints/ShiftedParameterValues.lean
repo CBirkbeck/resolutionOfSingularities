@@ -107,10 +107,13 @@ open Desingularization.LogResolution.AdditiveWords.PulledPointFunction
 
 variable {A : Subalgebra k Ω}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem variables_zero (Z : GaussExtension Y) : allGaussVars Z 0 = Y.u := rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem variables_succ (Z : GaussExtension Y) (i : Fin Z.m) : allGaussVars Z i.succ = Z.b i := by simp [ChartDynamics.allGaussVars]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem map_letterVarValue_eq_mul (Z : GaussExtension Y) (hA : Desingularization.LogResolution.AdditiveWords.LocalizationAtNormOne.ContainsChartGenerators Y A) (hvA : ∀ i, allGaussVars Z i ∈ A)
     (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (s : Fin X.e → Ω) (ψ : A →ₐ[k] Ω)
     (hψR : ∀ (f : A) (f₁ : centerSubalgebraSupAdjoin Z.R₁ a), (f : Ω) = f₁ → (f : Ω) ∈ Z.R₁.R → ψ f = π f₁)
@@ -153,6 +156,7 @@ theorem apply_eq_letterMove_of_isPresentedValueAt [CompleteSpace Ω] [IsAlgClose
   congr 1
   exact Subtype.ext (hbv.trans hyy₀)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem shiftedParameter_mul_gaussVariable (Z : GaussExtension Y) (j : Fin Z.m) (c : Fin X.e → Polynomial k) (i : Fin X.e) :
     shiftedParameter Z j c i * Y.u = Y.s' i - constantsAtRatio Z j c i := by
   have hu : Y.u ≠ 0 := LocalHenselizationCharts.gaussVariable_ne_zero Y
@@ -160,6 +164,7 @@ theorem shiftedParameter_mul_gaussVariable (Z : GaussExtension Y) (j : Fin Z.m) 
   rw [variables_zero, variables_succ, sub_mul, div_mul_cancel₀ _ hu, div_mul_cancel₀ _ hu]
   rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendedPoint_eq_variables_of_coe_eq (Z : GaussExtension Y) (i : Fin (Z.m + 1)) (y : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (hi : (y : Ω) = allGaussVars Z i) :
     Z.Qb y = allGaussVars Z i := by
   rcases variables_eq_gaussVariable_or_gaussVars Z i with h | ⟨l, h⟩

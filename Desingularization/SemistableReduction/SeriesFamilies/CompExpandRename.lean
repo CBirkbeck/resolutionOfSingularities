@@ -51,10 +51,10 @@ theorem compExpand_C {L : Type u} [Field L] {σ₁ σ₂ : Type} (τ₁ : L → 
   rw [coeff_compExpand, h₂, coeff_C, coeff_C]
   by_cases hd : d = 0
   · have := (sumFinsuppEquivProdFinsupp_eq_zero_iff d).2 hd
-    rw [if_pos this.2, h₁, coeff_C, if_pos this.1, if_pos hd]
-  · rw [if_neg hd]
+    rw [ite_eq_left this.2, h₁, coeff_C, ite_eq_left this.1, ite_eq_left hd]
+  · rw [ite_eq_right hd]
     split_ifs with h2
-    · rw [h₁, coeff_C, if_neg]
+    · rw [h₁, coeff_C, ite_eq_right]
       intro h1; exact hd ((sumFinsuppEquivProdFinsupp_eq_zero_iff d).1 ⟨h1, h2⟩)
     · rw [hz, map_zero]
 

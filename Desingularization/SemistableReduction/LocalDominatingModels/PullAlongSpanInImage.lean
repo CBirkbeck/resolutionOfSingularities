@@ -12,19 +12,23 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLocalSubalgebra_of_mem (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {R : Subalgebra k K} (hR : R ∈ X) :
     BirationalAlgebra.IsLocalSubalgebra R := by
   obtain ⟨A, -, hA, -⟩ := L.var.pt hX hR
   exact (L.base.spec_iff.1 hA).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem eq_of_dominates_map_of_mem (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {R R₁ : Subalgebra k K}
     (hR : R ∈ X) (hR₁ : R₁ ∈ X) {S : Subalgebra k K'} (hS : BirationalAlgebra.IsLocalSubalgebra S) (h₁ : Desingularization.LogRegularModels.Dominates S (R.map i))
     (h₂ : Desingularization.LogRegularModels.Dominates S (R₁.map i)) : R = R₁ :=
   L.var.dom_eq hX hR hR₁ (isLocalSubalgebra_comap i hS) (dominates_comap_of_dominates_map i h₁) (dominates_comap_of_dominates_map i h₂)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spanIn_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) : Desingularization.LogRegularModels.spanIn S (Desingularization.LogRegularModels.spanIn R A) = Desingularization.LogRegularModels.spanIn S A :=
   congrArg (fun M : Submodule S K => (M : Set K)) (span_coe_span_of_le h A)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullAlong_eq_spanIn_image (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {R : Subalgebra k K} (hR : R ∈ X)
     {S : Subalgebra k K'} (hS : BirationalAlgebra.IsLocalSubalgebra S) (h : Desingularization.LogRegularModels.Dominates S (R.map i)) (J : Desingularization.LogRegularModels.IdealSheaf k K) :
     pullAlong i X J S = Desingularization.LogRegularModels.spanIn S (i '' J R) := by
@@ -38,12 +42,14 @@ theorem pullAlong_eq_spanIn_image (L : LocalAlgebraInputs k) (i : K →ₐ[k] K'
   · rintro ⟨f, hf, rfl⟩
     exact ⟨R, hR, h, f, hf, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullAlong_eq_spanIn_image (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {X : Desingularization.LogRegularModels.Model k K} {X' : Desingularization.LogRegularModels.Model k K'} (hX : Desingularization.LogRegularModels.IsNormalVariety X)
     (hX' : Desingularization.LogRegularModels.IsNormalVariety X') {R : Subalgebra k K} (hR : R ∈ X) {R' : Subalgebra k K'} (hR' : R' ∈ X')
     (hR'd : Desingularization.LogRegularModels.Dominates R' (R.map i)) {S : Subalgebra k K'} (hS : BirationalAlgebra.IsLocalSubalgebra S) (hSR' : Desingularization.LogRegularModels.Dominates S R') (J : Desingularization.LogRegularModels.IdealSheaf k K) :
     Desingularization.LogRegularModels.pullback X' (pullAlong i X J) S = Desingularization.LogRegularModels.spanIn S (i '' J R) := by
   rw [L.idls.pull_at hX' hR' hS hSR', pullAlong_eq_spanIn_image L i hX hR (isLocalSubalgebra_of_mem L hX' hR') hR'd, spanIn_spanIn_of_le hSR'.1]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem map_mem_spanIn_image {x : Subalgebra k K} {S : Subalgebra k K'} (i : K →ₐ[k] K') (hxS : ∀ r ∈ x, i r ∈ S)
     {A : Set K} {f : K} (hf : f ∈ Desingularization.LogRegularModels.spanIn x A) : i f ∈ Desingularization.LogRegularModels.spanIn S (i '' A) := by
   have hf' : f ∈ Submodule.span x A := hf
@@ -58,6 +64,7 @@ theorem map_mem_spanIn_image {x : Subalgebra k K} {S : Subalgebra k K'} (i : K �
     rw [map_mul]
     exact Submodule.smul_mem _ (⟨i r, hxS r r.2⟩ : S) ha
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spanIn_eq_spanIn_singleton {S : Subalgebra k K} {A : Set K} {g : K} (h1 : A ⊆ Desingularization.LogRegularModels.spanIn S {g}) (h2 : g ∈ Desingularization.LogRegularModels.spanIn S A) :
     Desingularization.LogRegularModels.spanIn S A = Desingularization.LogRegularModels.spanIn S {g} := by
   unfold Desingularization.LogRegularModels.spanIn
@@ -66,6 +73,7 @@ theorem spanIn_eq_spanIn_singleton {S : Subalgebra k K} {A : Set K} {g : K} (h1 
   · exact Submodule.span_le.2 h1
   · exact Submodule.span_le.2 (Set.singleton_subset_iff.2 h2)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullAlong_eq_spanIn_singleton (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {X : Desingularization.LogRegularModels.Model k K} {X' : Desingularization.LogRegularModels.Model k K'} (hX : Desingularization.LogRegularModels.IsNormalVariety X)
     (hX' : Desingularization.LogRegularModels.IsNormalVariety X') {J : Desingularization.LogRegularModels.IdealSheaf k K} {x R : Subalgebra k K} {g : K} (hR : R ∈ X) (hx : BirationalAlgebra.IsLocalSubalgebra x)
     (hxR : Desingularization.LogRegularModels.Dominates x R) (hg : Desingularization.LogRegularModels.pullback X J x = Desingularization.LogRegularModels.spanIn x {g}) {S R' : Subalgebra k K'} {R₁ : Subalgebra k K}

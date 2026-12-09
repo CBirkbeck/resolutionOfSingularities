@@ -63,7 +63,7 @@ theorem monomial_mem_maximalIdeal {p : σ → ℤ} (hp : S.Valid p) (h0 : p ≠ 
 
 theorem yExponent_eq_sum (N : σ →₀ ℕ) : yExponent S.isY N = ∑ i, (if S.isY i then N i else 0) • (Pi.single i 1 : σ → ℤ) := by
   funext j
-  simp only [yExponent, Finset.sum_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+  simp only [yExponent, Finset.sum_apply, Pi.smul_apply, Pi.single_apply]
   rw [Finset.sum_eq_single j (fun b _ hb => by simp [Ne.symm hb]) (by simp)]
   split_ifs <;> simp_all
 
@@ -96,7 +96,7 @@ theorem yExponent_eq_zero_of_yDegree_eq_zero {N : σ →₀ ℕ} (h : yDegree S.
   simp only [yExponent, Pi.zero_apply]
   split_ifs with hi
   · have := (Finset.sum_eq_zero_iff.1 h) i (Finset.mem_univ i)
-    simp only [hi, if_true] at this
+    simp only [hi, ite_true] at this
     simp [this]
   · rfl
 

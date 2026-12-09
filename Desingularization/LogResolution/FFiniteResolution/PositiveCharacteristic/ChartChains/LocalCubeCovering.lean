@@ -15,7 +15,7 @@ noncomputable def logRadius {υ : Type} [Fintype υ] (N : υ → ℕ) (c : υ �
 theorem logRadius_extraVar {υ : Type} [Fintype υ] (N : υ → ℕ) (c : υ → ℝ) (a : υ) :
     logRadius N c (extraVar N a) = Real.log (c a) := by
   have h : ∃ b, extraVar N b = extraVar N a := ⟨a, rfl⟩
-  simp only [logRadius, dif_pos h]
+  simp only [logRadius, dite_eq_left h]
   rw [extraVar_injective N h.choose_spec]
 
 theorem eq_of_log_eq_of_lt_one (x y : ℝ) (hx : 0 ≤ x) (hy0 : 0 < y) (hy1 : y < 1) (h : Real.log x = Real.log y) : x = y := by
@@ -41,6 +41,7 @@ end CubeExtraVariables
 open Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.CubeExtraVariables
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasLocalCubeCoveringOfDimLE_of_localConclusionMonomial (n : ℕ) (h1 : LocalConclusionMonomial k) (h2 : LocalConclusionNonMonomial k n) (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFL : BallAppending.FamilyProperties k) (hFC : BallAppending.FamilyHypotheses k)
     (hC : BallAppending.OrderCalculus k) (hG : GaussPointsOfCubes k) (hRho : RhoCriteria k) (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (hGaussPointSeparation : GlobalPresentations.GaussPointSeparation k) :
     BallAppending.HasLocalCubeCoveringOfDimLE k n := by

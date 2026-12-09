@@ -11,13 +11,16 @@ namespace GaussNormMultiplicativity
 
 variable (V : PerfectCompleteValuation p O) {n : ℕ}
 
+omit [CharP O p] [PerfectRing O p] in
 lemma coeff_zero_teichmuller (a : O) :
     (WittVector.constantCoeff : WittVector p O →+* O) (WittVector.teichmuller p a) = a := by
   simp [WittVector.constantCoeff_apply]
 
+omit [PerfectRing O p] in
 lemma coeff_zero_p : (WittVector.constantCoeff : WittVector p O →+* O) (p : WittVector p O) = 0 := by
   rw [map_natCast]; exact CharP.cast_eq_zero O p
 
+omit [CharP O p] [PerfectRing O p] in
 lemma teichmuller_ne_zero {e : O} (he : e ≠ 0) : WittVector.teichmuller p e ≠ 0 := by
   intro h
   apply he
@@ -30,6 +33,7 @@ lemma exists_eq_p_mul_of_coeff_zero_eq_zero {x : WittVector p O}
   Ideal.mem_span_singleton.1 ((WittVector.mem_span_p_iff_coeff_zero_eq_zero x).2
     (by simpa [WittVector.constantCoeff_apply] using h))
 
+omit [PerfectRing O p] in
 lemma dvd_coeff_zero_of_mem_idealPPowTeichmuller {ϖ : O} {m : ℕ} {x : WittVector p O} (hx : x ∈ idealPPowTeichmuller ϖ (m + 1)) :
     ϖ ∣ (WittVector.constantCoeff : WittVector p O →+* O) x := by
   obtain ⟨a, b, hab⟩ := Ideal.mem_span_pair.1 hx
@@ -38,6 +42,7 @@ lemma dvd_coeff_zero_of_mem_idealPPowTeichmuller {ϖ : O} {m : ℕ} {x : WittVec
   rw [← this, zero_pow (Nat.succ_ne_zero m)]
   exact ⟨(WittVector.constantCoeff : WittVector p O →+* O) b, by ring⟩
 
+omit [CharP O p] [PerfectRing O p] in
 lemma teichmuller_mul_mem_idealPPowTeichmuller (ϖ : O) (m : ℕ) (x : WittVector p O) :
     WittVector.teichmuller p ϖ * x ∈ idealPPowTeichmuller ϖ m :=
   Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp))
@@ -82,14 +87,17 @@ lemma mem_idealPPowTeichmuller_of_p_mul_mem_succ {ϖ : O} {m : ℕ} {y : WittVec
   exact add_mem (Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp)))
     (Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp)))
 
+omit [CharP O p] [PerfectRing O p] in
 lemma coeff_mk (f : (Fin n →₀ ℕ) → WittVector p O) (I : Fin n →₀ ℕ) :
     MvPowerSeries.coeff I (f : MvPowerSeries (Fin n) (WittVector p O)) = f I := rfl
 
+omit [CharP O p] [PerfectRing O p] in
 lemma algebraMap_eq_C (x : WittVector p O) :
     algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x =
       MvPowerSeries.C x := by
   rw [MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
 
+omit [CharP O p] [PerfectRing O p] in
 lemma coeff_algebraMap_mul (x : WittVector p O) (f : MvPowerSeries (Fin n) (WittVector p O))
     (I : Fin n →₀ ℕ) :
     MvPowerSeries.coeff I

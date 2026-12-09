@@ -16,7 +16,7 @@ theorem ringHom_eq_of_formallyUnramified_valuationRing (Vp : PerfectCompleteValu
   obtain ⟨h, hpb⟩ := hE
   obtain ⟨ϖ, hϖ, hm⟩ := hlt
   have hq : ringExpChar kb = p := by
-    haveI : ExpChar kb p := ExpChar.prime Fact.out
+    have : ExpChar kb p := ExpChar.prime Fact.out
     exact ringExpChar.eq kb p
   rw [hq] at hpb
   have key : ∀ n : ℕ, ∀ x, ϖ ^ p ^ n ∣ φ x - φ' x := by

@@ -39,12 +39,12 @@ theorem exists_isAffineModel_of_isGround (hw : ∀ c : k, c ≠ 0 → ‖algebra
   classical
   obtain ⟨h1, h2, h3, S, hS⟩ := h
   let M : IntermediateField κ Ω := adjoin κ (S : Set Ω)
-  haveI : Algebra.EssFiniteType κ M := essFiniteType_iff.2 ⟨S, rfl⟩
+  have : Algebra.EssFiniteType κ M := essFiniteType_iff.2 ⟨S, rfl⟩
   have hKM : ∀ f ∈ K, f ∈ M := fun f hf => (Subfield.closure_le (t := M.toSubfield)).2 (by
     rintro z (hz | hz)
     · exact M.algebraMap_mem ⟨z, hz⟩
     · exact subset_adjoin _ _ hz) (hS hf)
-  obtain ⟨t, ht⟩ := Desingularization.LocalCoordinates.AdjoinRepresentation.intermediateField_fg_of_essFiniteType ((LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.overGround κ K h1).comap M.val)
+  obtain ⟨t, ht⟩ := Desingularization.LocalCoordinates.AdjoinRepresentation.intermediateField_fg_of_essFiniteType ((LocalUniformizationCharts.GaussExtensions.overGround κ K h1).comap M.val)
   refine exists_isAffineModel_of_adjoin hw h1 (fun c hc => ?_) h3 (t.image fun x : M => (x : Ω)) (fun z hz => ?_) fun f hf => ?_
   · rcases eq_or_ne c 0 with rfl | h0
     · simp
@@ -52,7 +52,7 @@ theorem exists_isAffineModel_of_isGround (hw : ∀ c : k, c ≠ 0 → ‖algebra
   · obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hz
     have : x ∈ adjoin κ (t : Set M) := subset_adjoin _ _ hx
     rw [ht] at this; exact this
-  · have hle : adjoin κ (t : Set M) ≤ (LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.overGround κ (adjoin k ((κ : Set Ω) ∪ ↑(t.image fun x : M => (x : Ω))))
+  · have hle : adjoin κ (t : Set M) ≤ (LocalUniformizationCharts.GaussExtensions.overGround κ (adjoin k ((κ : Set Ω) ∪ ↑(t.image fun x : M => (x : Ω))))
         fun c hc => subset_adjoin _ _ (Or.inl hc)).comap M.val :=
       adjoin_le_iff.2 fun x hx => by
         show (x : Ω) ∈ adjoin k ((κ : Set Ω) ∪ ↑(t.image fun x : M => (x : Ω)))
@@ -64,7 +64,7 @@ theorem isSmallFiniteTypeOverGround_of_isGround (hw : ∀ c : k, c ≠ 0 → ‖
     IsSmallFiniteTypeOverGround κ K := ⟨exists_isAffineModel_of_isGround hw h, hs⟩
 
 theorem isGaussTuple_of_isGaussTuple_of_pos {N : ℕ} {a : Fin N → Ω} {r : Fin N → ℝ≥0} (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (normValuation Ω) K.val a r) :
-    LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K a := by
+    LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K a := by
   refine ⟨fun i h => ?_, fun P d => ?_⟩
   · have := hG.1 i; rw [h, map_zero] at this; exact (hr i).ne this
   · have := hG.2 P d
@@ -72,7 +72,7 @@ theorem isGaussTuple_of_isGaussTuple_of_pos {N : ℕ} {a : Fin N → Ω} {r : Fi
 
 omit [IsUltrametricDist Ω] in
 theorem mem_adjoin_subfield_iff_mem (h : ∀ c ∈ κ, c ∈ K) (f : Ω) : f ∈ adjoin κ (K : Set Ω) ↔ f ∈ K :=
-  ⟨fun hf => (adjoin_le_iff (S := (K : Set Ω)) (T := LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.overGround κ K h)).2 (fun _ hx => hx) hf,
+  ⟨fun hf => (adjoin_le_iff (S := (K : Set Ω)) (T := LocalUniformizationCharts.GaussExtensions.overGround κ K h)).2 (fun _ hx => hx) hf,
     fun hf => subset_adjoin _ _ hf⟩
 
 section
@@ -80,7 +80,7 @@ variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
 theorem norm_algebraMap_eq_one_of_ne_zero : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1 := fun c hc => by
   obtain ⟨p, _, _, hk⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  exact congrArg NNReal.toReal (LocalUniformizationCharts.LocalUniformizationCharts.valuation_algebraMap_eq_one (w := normValuation Ω) p hk c hc)
+  exact congrArg NNReal.toReal (LocalUniformizationCharts.valuation_algebraMap_eq_one (w := normValuation Ω) p hk c hc)
 
 theorem isFFiniteSubfield_of_isAffineModel {A : Subalgebra k Ω} (h : IsAffineModel κ (normValuation Ω) K A) : IsFFiniteSubfield κ := by
   obtain ⟨p, _, _, -⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
@@ -96,28 +96,28 @@ theorem isFFiniteSubfield_groundComapSubfield (h : IsFFiniteSubfield κ) (hK : �
 
 theorem isCenterOfFiniteType_of_hasMonomialDenominators {A : Subalgebra k Ω} (hA : IsAffineModel κ (normValuation Ω) K A) {C : ValuationChart (normValuation Ω) K} (h : C.HasMonomialDenominators A) : C.IsCenterOfFiniteType κ := by
   obtain ⟨p, _, _, hk⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  exact Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isCenterOfFiniteType_of_hasMonomialDenominators p hk κ C A hA h
+  exact Desingularization.LogResolution.LocalUniformizationCharts.isCenterOfFiniteType_of_hasMonomialDenominators p hk κ C A hA h
 
 theorem isCenterOfFiniteType_of_isDominatedBy {C C' : ValuationChart (normValuation Ω) K} (h : C.IsCenterOfFiniteType κ) (hle : C.IsDominatedBy C') : C'.IsCenterOfFiniteType κ := by
   obtain ⟨p, _, _, hk⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  exact (LocalUniformizationCharts.LocalUniformizationCharts.chartGroundedOfDenOverOrLE_of_charP p hk κ K C').2 C h hle
+  exact (LocalUniformizationCharts.chartGroundedOfDenOverOrLE_of_charP p hk κ K C').2 C h hle
 
 theorem corank_eq_numParamCoords {C : ValuationChart (normValuation Ω) K} (h : C.IsCenterOfFiniteType κ) : corank κ K = C.c := by
   obtain ⟨p, _, _, hk⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  exact (LocalUniformizationCharts.LocalUniformizationCharts.trdeg_eq_numCoords_add_residueTrdeg p hk C h _ (mem_adjoin_subfield_iff_mem fun c hc => C.mem_of_mem_centerRing (mem_centerRing_of_isCenterOfFiniteType h c hc))).2.2.symm
+  exact (LocalUniformizationCharts.trdeg_eq_numCoords_add_residueTrdeg p hk C h _ (mem_adjoin_subfield_iff_mem fun c hc => C.mem_of_mem_centerRing (mem_centerRing_of_isCenterOfFiniteType h c hc))).2.2.symm
 
 theorem corankPos_iff_numParamCoords_pos {C : ValuationChart (normValuation Ω) K} (h : C.IsCenterOfFiniteType κ) : CorankPos κ K ↔ 0 < C.c := by rw [CorankPos, corank_eq_numParamCoords h]
 
 theorem corank_sup_adjoin_of_isGaussVariable {C : ValuationChart (normValuation Ω) K} (h : C.IsCenterOfFiniteType κ) {a : Ω} (ha : IsGaussVariable (normValuation Ω) K a) :
     corank κ (K ⊔ k⟮a⟯) = corank κ K ∧ ∃ C' : ValuationChart (normValuation Ω) (K ⊔ k⟮a⟯), C'.IsCenterOfFiniteType κ := by
   obtain ⟨p, _, _, hk⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  obtain ⟨C', h1, -, h2, -⟩ := LocalUniformizationCharts.LocalUniformizationCharts.exists_productChart_numParamCoords_eq p hk K C a ha ∅
+  obtain ⟨C', h1, -, h2, -⟩ := LocalUniformizationCharts.exists_productChart_numParamCoords_eq p hk K C a ha ∅
   exact ⟨by rw [corank_eq_numParamCoords (h2 κ h), corank_eq_numParamCoords h, h1], C', h2 κ h⟩
 
 theorem isFull_iff_isFull_adjoinTuple (h : ∃ A, IsAffineModel κ (normValuation Ω) K A) {N : ℕ} {a : Fin N → Ω} {r : Fin N → ℝ≥0} (hr : ∀ i, 0 < r i)
     (hG : IsGaussTuple (normValuation Ω) K.val a r) : IsFull (normValuation Ω) K ↔ IsFull (normValuation Ω) (adjoinTuple K a) := by
   obtain ⟨p, _, _, hk⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  exact LocalUniformizationCharts.LocalUniformizationCharts.isThick_iff_isThick_adjoin_of_isGaussTuple p hk h (isGaussTuple_of_isGaussTuple_of_pos hr hG)
+  exact LocalUniformizationCharts.isThick_iff_isThick_adjoin_of_isGaussTuple p hk h (isGaussTuple_of_isGaussTuple_of_pos hr hG)
 
 theorem isFull_adjoinTuple (h : ∃ A, IsAffineModel κ (normValuation Ω) K A) (hF : IsFull (normValuation Ω) K) {N : ℕ} {a : Fin N → Ω}
     (hG : IsGaussTuple (normValuation Ω) K.val a 1) : IsFull (normValuation Ω) (adjoinTuple K a) := (isFull_iff_isFull_adjoinTuple h (fun _ => one_pos) hG).1 hF

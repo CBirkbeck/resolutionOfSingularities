@@ -28,8 +28,8 @@ namespace Desingularization.SemistableReduction.LocalRefinement
 universe u
 
 theorem localRefinementUpToDim_of_hasLocalDominatingModels (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p] (n : ℕ)
-    (hE : Desingularization.SemistableReduction.HasMonomialChartUniformizationOfTrdegLE k n) (hS : Desingularization.SemistableReduction.Cubes.HasLocalDominatingModelsUpToDim k n) (hL : Desingularization.SemistableReduction.Cubes.ExistsLocalRadiusModelUpToDim k n) :
+    (hS : Desingularization.SemistableReduction.Cubes.HasLocalDominatingModelsUpToDim k n) (hL : Desingularization.SemistableReduction.Cubes.ExistsLocalRadiusModelUpToDim k n) :
     Desingularization.SemistableReduction.Cubes.LocalRefinementUpToDim k n :=
-  Desingularization.SemistableReduction.Cubes.localRefinementUpToDim_of_semistableReductionInputs (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.semistableReductionInputs k p n hE) (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.exists_refinement_of_smaller_codim k p n hE) n hS hL
+  Desingularization.SemistableReduction.Cubes.localRefinementUpToDim_of_semistableReductionInputs (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.semistableReductionInputs k) (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.exists_refinement_of_smaller_codim k) n hS hL
 
 end Desingularization.SemistableReduction.LocalRefinement

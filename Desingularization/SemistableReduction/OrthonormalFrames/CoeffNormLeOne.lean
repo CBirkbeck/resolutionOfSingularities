@@ -10,6 +10,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {σ : Type} [LinearOrder σ] [Finite σ] {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [LinearOrder σ] [Finite σ] [IsUltrametricDist Q] in
 lemma mono_const_mul (t : Q) (u : σ → Q) (I : σ →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => t * u m) I = t ^ I.degree * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval u I := by
   classical
@@ -73,7 +74,7 @@ lemma exists_norm_evalAt_gt_of_pos_of_lt_supN [Infinite (IsLocalRing.ResidueFiel
     · rw [norm_div]; exact div_le_one_of_le₀ (hle J) (norm_nonneg _)
     · simp
   have hQI : ‖Qp.coeff I₁‖ = 1 := by
-    rw [hcQ, if_pos hI₁S, div_self ha1, norm_one]
+    rw [hcQ, ite_eq_left hI₁S, div_self ha1, norm_one]
   obtain ⟨u, hu1, hu⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_norm_eval_eq_one Qp hQ1 hQI
   have hz : ∀ m, ‖t * u m‖ < 1 := fun m => by
     rw [norm_mul, ht]
@@ -88,12 +89,12 @@ lemma exists_norm_evalAt_gt_of_pos_of_lt_supN [Infinite (IsLocalRing.ResidueFiel
   have heval : Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => t * u m) f = ∑' I, T I := by
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]; simp only [hterm]
   have hpoly : a I₁ * MvPolynomial.eval u Qp = ∑' I, if I ∈ S then T I else 0 := by
-    rw [tsum_eq_sum (s := S) (fun b hb => if_neg hb), Finset.sum_ite_of_true (fun _ h => h)]
+    rw [tsum_eq_sum (s := S) (fun b hb => ite_eq_right hb), Finset.sum_ite_of_true (fun _ h => h)]
     simp only [hQp, map_sum, MvPolynomial.eval_monomial, Finset.mul_sum, hT, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval]
     refine Finset.sum_congr rfl fun I _ => ?_
     field_simp
   have hs2 : Summable fun I => if I ∈ S then T I else 0 :=
-    summable_of_ne_finset_zero (s := S) fun b hb => if_neg hb
+    summable_of_ne_finset_zero (s := S) fun b hb => ite_eq_right hb
   have hdiff : Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => t * u m) f =
       a I₁ * MvPolynomial.eval u Qp + ∑' I, (T I - if I ∈ S then T I else 0) := by
     rw [heval, hpoly, hsumm.tsum_sub hs2]; ring
@@ -103,7 +104,7 @@ lemma exists_norm_evalAt_gt_of_pos_of_lt_supN [Infinite (IsLocalRing.ResidueFiel
   · refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le hρ0.le fun I => ?_
     by_cases h : I ∈ S
     · simp [h, hρ0.le]
-    · rw [if_neg h, sub_zero, hT, norm_mul]
+    · rw [ite_eq_right h, sub_zero, hT, norm_mul]
       have h1 : ‖a I‖ < ρ := by
         have := (not_congr (hmemS I)).1 h; push Not at this; exact this
       have h2 : ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval u I‖ ≤ 1 := by
@@ -127,6 +128,7 @@ variable {σ : Type} {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {j : ℕ
 
 def HasCoeffNormLeOne (f : MvPowerSeries σ Q) : Prop := ∀ I, ‖coeff I f‖ ≤ 1
 
+omit [IsUltrametricDist Q] in
 lemma hasCoeffNormLeOne_one : HasCoeffNormLeOne (1 : MvPowerSeries σ Q) := fun I => by
   classical
   rw [coeff_one]; split_ifs <;> simp
@@ -153,6 +155,7 @@ lemma hasCoeffNormLeOne_finsuppProd_pow (ha1 : ∀ i, HasCoeffNormLeOne (a i)) (
     HasCoeffNormLeOne (d.prod fun s e => a s ^ e) :=
   hasCoeffNormLeOne_prod _ _ fun i => hasCoeffNormLeOne_pow (ha1 i) _
 
+omit [IsUltrametricDist Q] in
 lemma coeff_prod_pow_eq_zero_of_degree_lt (ha0 : ∀ i, constantCoeff (a i) = 0) {d : Fin j →₀ ℕ} {e : σ →₀ ℕ}
     (h : e.degree < d.degree) : coeff e (d.prod fun s e => a s ^ e) = 0 := by
   apply coeff_of_lt_order
@@ -176,6 +179,7 @@ lemma norm_coeff_subst_le (ha0 : ∀ i, constantCoeff (a i) = 0) (ha1 : ∀ i, H
         mul_le_mul (hg d) (hasCoeffNormLeOne_finsuppProd_pow a ha1 d e) (norm_nonneg _) hC
     _ = C := mul_one C
 
+omit [IsUltrametricDist Q] in
 lemma coeff_subst_eq_zero_of_degree_lt (ha0 : ∀ i, constantCoeff (a i) = 0) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} {N : ℕ}
     (hg : ∀ I : Fin j →₀ ℕ, I.degree < N → coeff I g = 0) {e : σ →₀ ℕ} (he : e.degree < N) :
     coeff e (subst a g) = 0 := by

@@ -19,6 +19,7 @@ theorem isPBasis_char_of_isPBasis {K : Type u} [Field K] [CharP K p] {ι : Type}
   rw [e] at h
   exact h
 
+omit hp in
 theorem charP_of_algebra (k K : Type u) [Field k] [CharP k p] [Field K] [Algebra k K] : CharP K p :=
   charP_of_injective_algebraMap (algebraMap k K).injective p
 
@@ -31,7 +32,7 @@ theorem ringHom_eq_of_isPBasis {L R : Type u} [CommRing L] [CharP L p] [CommRing
     [Fintype ι] [DecidableEq ι] {τ : ι → L} (hτ : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p τ) {σ : Type}
     (φ ψ : L →+* MvPowerSeries σ R) (h0 : ∀ x, constantCoeff (φ x) = constantCoeff (ψ x))
     (h1 : ∀ i, φ (τ i) = ψ (τ i)) : φ = ψ := by
-  haveI : CharP (MvPowerSeries σ R) p :=
+  have : CharP (MvPowerSeries σ R) p :=
     charP_of_injective_algebraMap (R := R) (MvPowerSeries.C_injective (σ := σ) (R := R)) p
   let J : ℕ → Ideal (MvPowerSeries σ R) := fun k => Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.orderGeIdeal σ R (p ^ k)
   have hmem : ∀ k f, f ∈ J k ↔ ((p ^ k : ℕ) : ℕ∞) ≤ f.order := fun _ _ => Iff.rfl
@@ -58,7 +59,7 @@ theorem algHom_eq_of_eq_on_isPBasis {k L R : Type u} [CommRing k] [CommRing L] [
     [Algebra k R] [CharP R p] {ι : Type} [Fintype ι] [DecidableEq ι] {τ : ι → L}
     (hτ : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p τ) {σ : Type} (α β : L →ₐ[k] MvPowerSeries σ R)
     (h0 : ∀ x, constantCoeff (α x) = constantCoeff (β x)) (h1 : ∀ i, α (τ i) = β (τ i)) : α = β :=
-  AlgHom.coe_ringHom_injective (ringHom_eq_of_isPBasis p hτ (α : L →+* MvPowerSeries σ R) β h0 h1)
+  AlgHom.toRingHom_injective (ringHom_eq_of_isPBasis p hτ (α : L →+* MvPowerSeries σ R) β h0 h1)
 
 end
 
@@ -133,7 +134,7 @@ theorem eq_zero_of_linearDerivation_isPBasis_eq_zero [CharP L p] [CharP P p] (Φ
     have : ∀ m', ∑ s, a s * (c m' * coeff (Finsupp.single m' 1) (Φ (h s))) =
         c m' * (if m' = m then 1 else 0) := fun m' => by
       rw [← hh m', Finset.mul_sum]; exact Finset.sum_congr rfl fun s _ => by ring
-    simp only [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rw [← e]; simp [hz]
 
 end
@@ -204,13 +205,14 @@ variable (p : ℕ) [hp : Fact p.Prime]
 variable {k : Type u} [Field k] {L P : Type u} [Field L] [Algebra k L] [NormedField P]
   [IsUltrametricDist P] [Algebra k P] {n : ℕ} {η : L →ₐ[k] P} {Φ : L →ₐ[k] MvPowerSeries (Fin n) P}
 
+omit [IsUltrametricDist P] in
 theorem jacobianAtOrigin_ne_zero_of_isVirtualCoordinates_of_isPBasis [CharP k p] (hVC : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (t : Fin n → L) {ι : Type} [Fintype ι]
     [DecidableEq ι] (τ : ι → L) (hτ : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p τ)
     (hT : ∀ j, τ j ∈ (⊥ : IntermediateField k L) ∨ τ j ∈ Set.range t) :
     Desingularization.LogResolution.FiberSystems.jacobianAtOrigin (fun a => Φ (t a)) ≠ 0 := by
   classical
-  haveI : CharP L p := charP_of_algebra p k L
-  haveI : CharP P p := charP_of_algebra p k P
+  have : CharP L p := charP_of_algebra p k L
+  have : CharP P p := charP_of_algebra p k P
   intro h0
   unfold Desingularization.LogResolution.FiberSystems.jacobianAtOrigin at h0
   obtain ⟨c, hc0, hMc⟩ := Matrix.exists_mulVec_eq_zero_iff.2 h0
@@ -223,6 +225,7 @@ theorem jacobianAtOrigin_ne_zero_of_isVirtualCoordinates_of_isPBasis [CharP k p]
     simp only [Matrix.mulVec, dotProduct, Matrix.of_apply, Pi.zero_apply] at this
     rw [linearDerivation_apply, ← this]; exact Finset.sum_congr rfl fun m _ => mul_comm _ _
 
+omit [IsUltrametricDist P] in
 theorem isFiberSystem_of_isVirtualCoordinates_of_isPBasis [CharP k p] (hVC : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (t : Fin n → L) {ι : Type} [Fintype ι]
     [DecidableEq ι] (τ : ι → L) (hτ : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p τ)
     (hT : ∀ j, τ j ∈ (⊥ : IntermediateField k L) ∨ τ j ∈ Set.range t) : IsFiberSystem ⊥ t η Φ where
@@ -230,8 +233,8 @@ theorem isFiberSystem_of_isVirtualCoordinates_of_isPBasis [CharP k p] (hVC : Des
   et := jacobianAtOrigin_ne_zero_of_isVirtualCoordinates_of_isPBasis p hVC t τ hτ hT
   univ := by
     intro Q _ _ _ i hi σ' _ Ψ' hctr
-    haveI : CharP L p := charP_of_algebra p k L
-    haveI : CharP Q p := charP_of_algebra p k Q
+    have : CharP L p := charP_of_algebra p k L
+    have : CharP Q p := charP_of_algebra p k Q
     obtain ⟨ρ, hρ1, hρ⟩ := exists_subst_eq_of_isPBasis p Φ η hVC.const t (jacobianAtOrigin_ne_zero_of_isVirtualCoordinates_of_isPBasis p hVC t τ hτ hT) τ hτ Q
       i Ψ' (fun h => hctr.const h) (fun j => by
         rcases hT j with hb | hr
@@ -245,7 +248,7 @@ theorem exists_isPBasis_of_isRelativePBasis_bot [CharP k p] {σ : Type} [Fintype
     (hrel : Desingularization.LogResolution.FiberSystems.IsRelativePBasis (⊥ : IntermediateField k L) y) :
     ∃ (l : ℕ) (τ : Fin l ⊕ σ → L), Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p τ ∧
       ∀ j, τ j ∈ (⊥ : IntermediateField k L) ∨ τ j ∈ Set.range y := by
-  haveI : CharP L p := charP_of_algebra p k L
+  have : CharP L p := charP_of_algebra p k L
   obtain ⟨l, tb, htb, hpb⟩ := hrel
   refine ⟨l, Sum.elim tb y, isPBasis_char_of_isPBasis p hpb, fun j => ?_⟩
   rcases j with i | a

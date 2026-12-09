@@ -79,8 +79,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       ∀ (M : ℕ) (s : c.S), θ s ∈ (c.C.completionIdeal.map θ) ^ M → ∃ n : ℕ, h ^ n * s ∈ c.C.completionIdeal ^ M := by
   classical
   have hCN := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.adicCompletionNoetherian.{u}
-  letI alg1 : Algebra c.A (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.adjoinInv c.A f) := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.adjoinInvAlgebra c.A f
-  haveI : IsLocalization.Away f (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.adjoinInv c.A f) := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.isLocalization_away_adjoinInv f.2 h0
+  let alg1 : Algebra c.A (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.adjoinInv c.A f) := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.adjoinInvAlgebra c.A f
+  have : IsLocalization.Away f (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.adjoinInv c.A f) := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.isLocalization_away_adjoinInv f.2 h0
   have hinc : ∀ a, algebraMap c.A (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.adjoinInv c.A f) a = toAdjoinInv c.A f a := fun a => rfl
   obtain ⟨E1, hE1⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogLiftAtBoundaryPoint.exists_refine_chartOfAffine_away hp.out hCN c.C c.fch f h hfh.symm (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.adjoinInv c.A f)
   let C1 := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusIdealRefinement.refine hp.out hCN c.C h
@@ -108,7 +108,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨C', E', hxs, hα, ht', hg, hE'⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogLiftAtBoundaryPoint.exists_chartOfAffine_of_associated_monomial C1 E1 β (c.C.xs \ Ud) hne
     (fun l hl => by
       rw [Finset.mem_sdiff] at hl
-      simp only [β, if_neg hl.2]; exact c.C.α_pos l hl.1)
+      simp only [β, ite_eq_right hl.2]; exact c.C.α_pos l hl.1)
     (fun l hl => by
       simp only [β]; split_ifs with hU
       · rfl

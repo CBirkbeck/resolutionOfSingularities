@@ -141,6 +141,7 @@ theorem exists_valuation_eq_monomialValue_of_mem_sup_last {K : IntermediateField
   obtain ⟨f, hf⟩ := exists_valuation_aeval_last_eq_monomialValue x hx hK Q hQ
   exact ⟨e - f, by rw [map_div₀, he, hf, monomialValue_sub hx.1, div_eq_mul_inv]⟩
 
+omit [Field Ω] in
 theorem range_eq_range_castSucc_union_last (x : Fin (r + 1) → Ω) :
     Set.range x = Set.range (fun i : Fin r => x i.castSucc) ∪ {x (Fin.last r)} := by
   ext y

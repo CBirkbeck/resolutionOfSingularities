@@ -41,8 +41,8 @@ theorem derivation_aeval_mvPolynomial {Λ : Type u} [CommRing Λ] {N : ℕ}
   conv_lhs => rw [P.as_sum_range_C_mul_X_pow]
   conv_rhs => rw [P.as_sum_range_C_mul_X_pow]
   simp only [map_sum, Polynomial.derivative_C_mul_X_pow, Finset.sum_mul, map_mul, Polynomial.aeval_C,
-    Polynomial.aeval_X_pow, Derivation.leibniz, Derivation.leibniz_pow, MvPolynomial.algebraMap_eq, hc, smul_zero,
-    add_zero, smul_eq_mul]
+    Polynomial.aeval_X_pow, Derivation.leibniz, Derivation.leibniz_pow, MvPolynomial.algebraMap_eq, hc, 
+    smul_eq_mul]
   refine Finset.sum_congr rfl fun n _ => ?_
   simp only [nsmul_eq_mul, map_natCast]
   ring

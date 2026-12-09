@@ -31,7 +31,7 @@ theorem exists_unique_isGaussExtension (hG : GaussExtensionProperties k) (hV : B
   classical
   refine ⟨fun c => if h : ∀ a, 0 < c a then (ex c h).exists.choose
     else (ex (fun _ => 1) (fun _ => one_pos)).exists.choose, fun c hc => ?_⟩
-  simp only [dif_pos hc]
+  simp only [dite_eq_left hc]
   exact ⟨(ex c hc).exists.choose_spec, fun ζ' h' => (ex c hc).unique h' (ex c hc).exists.choose_spec⟩
 
 end

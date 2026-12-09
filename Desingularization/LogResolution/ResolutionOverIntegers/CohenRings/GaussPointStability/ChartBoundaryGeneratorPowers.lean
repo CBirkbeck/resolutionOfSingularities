@@ -49,6 +49,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · exact zpow_mem_of_mem_of_inv_mem (hxu i hi).1 (hxu i hi).2.2 _
   · rw [ha0 i hi, zpow_zero]; exact one_mem _
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.exists_mem_ideal_span_of_mem_spanIn {A : Subalgebra k K'} {T : Set K'} (hTA : T ⊆ A) {z : K'} (hz : z ∈ spanIn A T) :
     ∃ hzA : z ∈ A, (⟨z, hzA⟩ : A) ∈ Ideal.span {t : A | (t : K') ∈ T} := by
   induction hz using Submodule.span_induction with
@@ -64,6 +65,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have := Ideal.mul_mem_left _ a hxI
     convert this using 1
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.mem_spanIn_of_mem_ideal_span {A : Subalgebra k K'} {T : Set K'} {z : A}
     (hz : z ∈ Ideal.span {t : A | (t : K') ∈ T}) : (z : K') ∈ spanIn A T := by
   induction hz using Submodule.span_induction with

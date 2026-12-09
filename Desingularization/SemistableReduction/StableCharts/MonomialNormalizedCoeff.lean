@@ -59,7 +59,7 @@ theorem norm_apply_eq_of_isMonomial {π : C.R →ₐ[k] Ω} (hπ : InUnitBall (n
   have hXn : ∀ i, ‖π (X i)‖ = ‖C.x i‖ := fun i => (norm_sub_lt_and_norm_eq_of_inUnitBall C hπ i (X i) rfl).2
   have hE1 : ‖(e : Ω)‖ = 1 := by
     have : ‖e‖₊ = 1 := hw
-    rw [← coe_nnnorm, this, NNReal.coe_one]
+    rw [← coe_nnNorm, this, NNReal.coe_one]
   have hπE : ‖π E‖ = 1 := by
     have h1 : ‖π E - E‖ < 1 := (normValuation_lt_one_iff _).1 (hπ.1 E)
     have : π E = (π E - E) + E := by ring

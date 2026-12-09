@@ -8,6 +8,7 @@ namespace Desingularization.LogResolution.FiberSystems.ArtinSchreierTower
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma isAdmissibleSubst_of_isAutFixingOrigin {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv : IsAutFixingOrigin v) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 v :=
   isAdmissibleSubst_zero_iff.2 fun m => ⟨(hv.1.1 m).1, hv.2 m⟩
 
@@ -20,6 +21,7 @@ lemma exists_inverse_of_isAutFixingOrigin {v : Fin j → Desingularization.Nonar
     exact this.symm
   exact ⟨σ', isAdmissibleSubst_zero_iff.2 fun m => ⟨(hσ.1 m).1, h0 m⟩, h1, h2⟩
 
+omit [CompleteSpace P] in
 lemma hasIntegralCoeffs_comp {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 τ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) := fun I => by
   simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isCoeffBoundedPow_comp hτ le_rfl zero_le_one zero_le_one (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isCoeffBoundedPow_exponent_zero_of_norm_coeff_le (ρ := 0) hf) I
@@ -50,6 +52,7 @@ lemma comp_comp {w u : Fin j → Desingularization.NonarchimedeanAnalysis.Polydi
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp (fun m => Desingularization.NonarchimedeanAnalysis.Polydisc.comp w (u m)) f = Desingularization.NonarchimedeanAnalysis.Polydisc.comp w (Desingularization.NonarchimedeanAnalysis.Polydisc.comp u f) :=
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_comp hw hu le_rfl zero_lt_one hf).symm
 
+omit [CompleteSpace P] in
 lemma isAdmissibleSubst_comp {w u : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 w) (hu : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 u) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 fun m => Desingularization.NonarchimedeanAnalysis.Polydisc.comp w (u m) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_comp hw hu le_rfl zero_le_one
 
@@ -77,6 +80,7 @@ def IsPullbackOrthonormalBasis (w : Fin j → Desingularization.NonarchimedeanAn
   (∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∃ c : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, (∀ i, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c i)) ∧ f = ∑ i, Desingularization.NonarchimedeanAnalysis.Polydisc.comp w (c i) * bas i) ∧
   ∀ c : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, (∀ i, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c i)) → ∀ i, Desingularization.NonarchimedeanAnalysis.supNorm (c i) ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ i', Desingularization.NonarchimedeanAnalysis.Polydisc.comp w (c i') * bas i')
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isPullbackOrthonormalBasis_reindex {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {ι ι' : Type} [Fintype ι] [Fintype ι'] (e : ι ≃ ι')
     {bas : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : IsPullbackOrthonormalBasis w bas) : IsPullbackOrthonormalBasis w (bas ∘ e.symm) := by
   refine ⟨fun i => h.1 _, fun f hf => ?_, fun c hc i => ?_⟩

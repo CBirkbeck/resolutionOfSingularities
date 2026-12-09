@@ -69,12 +69,12 @@ noncomputable def pointStep (Q : K →ₐ[k] Desingularization.AbsorbingWords.Re
   if h : IsAdmissible v St.denominator Q c then St.B.pointOf h else Q
 
 theorem pointStep_eq_pointOf {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} {c : Fin (M * N + 1) → Desingularization.AbsorbingWords.RealHahnSeries κ} (h : IsAdmissible v St.denominator Q c) :
-    St.pointStep Q c = St.B.pointOf h := dif_pos h
+    St.pointStep Q c = St.B.pointOf h := dite_eq_left h
 
 theorem sameGraded_pointStep (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (c : Fin (M * N + 1) → Desingularization.AbsorbingWords.RealHahnSeries κ) : Desingularization.AbsorbingWords.SameGraded Q (St.pointStep Q c) := by
   by_cases h : IsAdmissible v St.denominator Q c
   · rw [St.pointStep_eq_pointOf h]; exact St.B.sameGraded_pointOf h
-  · rw [pointStep, dif_neg h]; exact Desingularization.AbsorbingWords.SameGraded.refl Q
+  · rw [pointStep, dite_eq_right h]; exact Desingularization.AbsorbingWords.SameGraded.refl Q
 
 noncomputable def pointComposite (Λ : List (Letter ι (M * N))) (x : ι → κ) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) :
     K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ :=

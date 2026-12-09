@@ -7,6 +7,7 @@ namespace Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions
 
 variable {Kb : Type u} [NormedField Kb] [IsUltrametricDist Kb]
 
+omit [IsUltrametricDist Kb] in
 theorem scaleRoots_comp_C_mul_X (μ : Kb[X]) (c : Kb) :
     (scaleRoots μ c).comp (C c * X) = C (c ^ μ.natDegree) * μ := by
   ext i
@@ -15,6 +16,7 @@ theorem scaleRoots_comp_C_mul_X (μ : Kb[X]) (c : Kb) :
   · rw [mul_assoc, ← pow_add, Nat.sub_add_cancel h, mul_comm]
   · rw [coeff_eq_zero_of_natDegree_lt (by omega)]; simp
 
+omit [IsUltrametricDist Kb] in
 theorem exists_mul_simpleRoot_monic_integral (Kc : Subfield Kb) (hsmall : ∀ r : ℝ, 0 < r → ∃ c ∈ Kc, c ≠ 0 ∧ ‖c‖ ≤ r)
     (θ₀ : Kb) (hsep : IsSeparable Kc θ₀) :
     ∃ c ∈ Kc, c ≠ 0 ∧ ∃ f : Kb[X], f.Monic ∧ (∀ i, f.coeff i ∈ Kc ∧ ‖f.coeff i‖ ≤ 1) ∧
@@ -59,7 +61,7 @@ theorem exists_mul_simpleRoot_monic_integral (Kc : Subfield Kb) (hsmall : ∀ r 
   · intro h0
     have e := congrArg (fun q => q.eval θ₀) (congrArg derivative (scaleRoots_comp_C_mul_X μ c))
     simp only [derivative_comp, derivative_C_mul, derivative_X, eval_mul, eval_C,
-      eval_comp, eval_X, eval_one, mul_one] at e
+      eval_comp, eval_X, mul_one] at e
     rw [h0, mul_zero] at e
     exact hμ' ((mul_eq_zero.1 e.symm).resolve_left (pow_ne_zero _ hc0))
 

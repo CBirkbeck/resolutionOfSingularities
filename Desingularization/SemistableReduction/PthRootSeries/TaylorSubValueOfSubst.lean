@@ -31,6 +31,7 @@ theorem taylorSubValue_powerSeriesSubst_and_valueAt {S₀ : P} (h : ‖S₀‖ <
     rw [k1, hE, s1, substVariable_powerSeriesSubst 0 hr0, ← hb, g1, e1, e2]
   · rw [k2, hE, s2, g2, e2]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma eq_C_constantCoeff_of_fin_zero (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries 0 P) : F = C (constantCoeff F) := by
   ext I
   have : I = 0 := Finsupp.ext fun a => a.elim0

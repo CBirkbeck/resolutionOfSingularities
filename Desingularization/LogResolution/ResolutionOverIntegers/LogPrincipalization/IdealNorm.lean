@@ -37,6 +37,7 @@ theorem pullback_subset_self {X : PointSpace Λ K} {J : IdealSheaf Λ K} (hJ : �
 
 variable [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem idealPow_zero (J : IdealSheaf Λ K) : idealPow J 0 = (unitIdeal : IdealSheaf Λ K) := by
   funext R; ext x
   simp only [idealPow, unitIdeal, pow_zero, SetLike.mem_coe, Submodule.mem_one]
@@ -46,6 +47,7 @@ theorem idealPow_zero (J : IdealSheaf Λ K) : idealPow J 0 = (unitIdeal : IdealS
 
 variable (F : EquivariantBoundaryVariety Λ K 0)
 
+omit [FaithfulSMul Λ K] in
 theorem isOpenSubspace_space : IsOpenSubspace F.X F.X := by
   obtain ⟨⟨s, -, -, hch, hXs⟩, -⟩ := F.var
   refine ⟨subset_rfl, fun R hR => ?_⟩
@@ -56,6 +58,7 @@ theorem isOpenSubspace_space : IsOpenSubspace F.X F.X := by
   exact ⟨A, hch A hA, hRA, by rw [hXs]; exact subset_biUnion_of_mem hA⟩
 
 variable {F}
+omit [FaithfulSMul Λ K] in
 theorem exists_isCentredAt (w : NormSphere F) : ∃ R ∈ F.X, w.1.IsCentredAt R := w.2.1.2.2
 
 variable (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ)
@@ -80,19 +83,23 @@ theorem idealNorm_unitIdeal (w : NormSphere F) : idealNorm F.X (unitIdeal : Idea
   exact ((hP.norm_ops F.var (isAdmissibleIdeal_unitIdeal hM).1 (isAdmissibleIdeal_unitIdeal hM).1 ⟨R, hR, hc⟩).2.2.2.2.2.2 R hR hc).2
     (show (1 : K) ∈ (R : Set K) from R.one_mem)
 
+omit hM in
 theorem idealNorm_nonneg_and_le_one {J : IdealSheaf Λ K} (hJ : F.IsAdmissibleIdeal F.X J) (w : NormSphere F) :
     0 ≤ idealNorm F.X J w.1 ∧ idealNorm F.X J w.1 ≤ 1 :=
   let h := hP.norm_ops F.var hJ.1 hJ.1 (exists_isCentredAt w)
   ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
 
+omit hM in
 theorem idealNorm_idealMul {I J : IdealSheaf Λ K} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J) (w : NormSphere F) :
     idealNorm F.X (idealMul I J) w.1 = idealNorm F.X I w.1 * idealNorm F.X J w.1 :=
   (hP.norm_ops F.var hI.1 hJ.1 (exists_isCentredAt w)).1
 
+omit hM in
 theorem idealNorm_idealAdd {I J : IdealSheaf Λ K} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J) (w : NormSphere F) :
     idealNorm F.X (idealAdd I J) w.1 = max (idealNorm F.X I w.1) (idealNorm F.X J w.1) :=
   (hP.norm_ops F.var hI.1 hJ.1 (exists_isCentredAt w)).2.1
 
+omit hM in
 theorem idealNorm_idealPow {I : IdealSheaf Λ K} (hI : F.IsAdmissibleIdeal F.X I) (n : ℕ) (w : NormSphere F) :
     idealNorm F.X (idealPow I n) w.1 = idealNorm F.X I w.1 ^ n :=
   (hP.norm_ops F.var hI.1 hI.1 (exists_isCentredAt w)).2.2.1 n

@@ -47,8 +47,8 @@ theorem ringKrullDim_eq_of_span_eq_maximalIdeal {R S : Type u} [CommRing R] [Com
       have := hpull 1 _ (by rw [pow_one]; exact h1)
       rwa [pow_one] at this
     have hpow : maximalIdeal R ^ c ≤ Ideal.span (T : Set R) := by
-      apply Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-        (maximalIdeal_le_jacobson ⊥)
+      apply Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+        (((maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot)
       intro x hx
       have hxS : ι x ∈ Ideal.span (s : Set S) := by
         apply hc

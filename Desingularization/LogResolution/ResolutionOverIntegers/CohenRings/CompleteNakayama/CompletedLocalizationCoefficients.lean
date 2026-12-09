@@ -7,7 +7,7 @@ section
 variable {p n : ℕ} {S T : Type*} [CommRing S] [CommRing T] {C : StrictLogChart p n S} {h : S} {ι : S →+* T}
 
 theorem eq_zero_of_natCast_mul_eq_zero (hL : IsCompletedLocalization C h T ι) [IsNoetherianRing T] (c : T) (hc : (p : T) * c = 0) : c = 0 := by
-  haveI := C.noeth
+  have := C.noeth
   have hS : IsSMulRegular S (p : S) := C.fpair.1
   obtain ⟨k, hk⟩ := Ideal.exists_pow_inf_eq_pow_smul C.completionIdeal (Ideal.span {(p : S)} : Submodule S S)
   have key : ∀ m, c ∈ adicIdeal C ι ^ m := by
@@ -49,7 +49,7 @@ theorem isSMulRegular_natCast (hL : IsCompletedLocalization C h T ι) [IsNoether
   exact sub_eq_zero.mp (eq_zero_of_natCast_mul_eq_zero hL _ this)
 
 theorem isAdicComplete_span_natCast (hL : IsCompletedLocalization C h T ι) [IsNoetherianRing T] : IsAdicComplete (Ideal.span {(p : T)}) T := by
-  haveI := hL.complete
+  have := hL.complete
   have hpow : ∀ n, Ideal.span {(p : T)} ^ n ≤ adicIdeal C ι ^ n := fun n => Ideal.pow_right_mono span_natCast_le_adicIdeal n
   have H : IsHausdorff (Ideal.span {(p : T)}) T := ⟨fun x hx => by
     have : x ∈ (⊥ : Ideal T) := mem_of_forall_mem_sup_adicIdeal_pow hL ⊥ x (fun m => Submodule.mem_sup_right (hpow m (by
@@ -73,7 +73,7 @@ theorem isAdicComplete_span_natCast (hL : IsCompletedLocalization C h T ι) [IsN
     exact Submodule.add_mem_sup h1 (Ideal.pow_le_pow_right (le_max_right n M) h2)⟩
   exact {}
 
-theorem coeff_mem_span_monomial_pow_of_sum_mem (hp : p.Prime) (C : StrictLogChart p n S) (m : ℕ) (c : (Fin n → Fin p) → S)
+theorem coeff_mem_span_monomial_pow_of_sum_mem (_ : p.Prime) (C : StrictLogChart p n S) (m : ℕ) (c : (Fin n → Fin p) → S)
     (hc : ∑ α, c α ^ p * NilpotentLifting.monomial C.coord α ∈ Ideal.span {(p : S), C.monomial ^ (p * m)}) :
     ∀ α, c α ∈ Ideal.span {(p : S), C.monomial ^ m} := by
   have pb := C.fpair.2.2

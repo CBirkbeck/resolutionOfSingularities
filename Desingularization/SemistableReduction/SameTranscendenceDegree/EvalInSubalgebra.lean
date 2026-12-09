@@ -30,7 +30,7 @@ theorem coe_evalInSubalgebra {R : Subalgebra k Ω} (sR : ι → R) (θR : R) (H 
   have h1 : (algebraMap R Ω).comp (MvPolynomial.eval₂Hom (algebraMap k R) sR) =
       (MvPolynomial.aeval (fun j => (sR j : Ω))).toRingHom := by
     apply MvPolynomial.ringHom_ext
-    · intro a; simp [MvPolynomial.aeval_C]
+    · intro a; simp
     · intro j; simp
   change algebraMap R Ω (evalInSubalgebra sR θR H) = _
   simp only [evalInSubalgebra, Polynomial.coe_eval₂RingHom, specializeCoeffs, Polynomial.eval_map]
@@ -46,10 +46,9 @@ theorem algHom_evalInSubalgebra {R : Subalgebra k Ω} (σ : R →ₐ[k] Ω) (sR 
       simp only [RingHom.comp_apply, evalInSubalgebra, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C]
       change σ (MvPolynomial.eval₂Hom (algebraMap k R) sR c) = _
       induction c using MvPolynomial.induction_on with
-      | C a => simp [MvPolynomial.aeval_C]
+      | C a => simp
       | add p q hp hq => simp only [map_add, hp, hq]
-      | mul_X p j hp => simp only [map_mul, hp, MvPolynomial.eval₂Hom_X', MvPolynomial.aeval_X, hs,
-          Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C]; simp [Polynomial.eval₂_mul]
+      | mul_X p j hp => simp only [map_mul, hp, MvPolynomial.eval₂Hom_X', hs]; simp
     · simp [evalInSubalgebra, hθ]
   have h2 := congrArg (fun F => F H) this
   simp only [RingHom.comp_apply] at h2
@@ -88,7 +87,7 @@ theorem exists_ne_zero_mul_coeff_mem_adjoin (s : Set Ω) (f : Polynomial Ω) (hf
 theorem isIsolatedSimpleRoot_C_mul {w : Valuation Ω ℝ≥0} {f : Polynomial Ω} {a : Ω} {ρ : ℝ≥0} (h : IsIsolatedSimpleRoot w f a ρ)
     {D : Ω} (hD : D ≠ 0) : IsIsolatedSimpleRoot w (Polynomial.C D * f) a ρ := by
   obtain ⟨h1, h2, h3⟩ := h
-  refine ⟨by simp [h1], by simp [Polynomial.derivative_C_mul, h2, hD], fun i hi => ?_⟩
+  refine ⟨by simp [h1], by simp [h2, hD], fun i hi => ?_⟩
   have e : ∀ g : Polynomial Ω, Polynomial.C D * g = D • g := fun g => (Polynomial.smul_eq_C_mul D).symm
   rw [e, map_smul, Polynomial.eval_smul, smul_eq_mul, ← e, Polynomial.derivative_C_mul,
     Polynomial.eval_mul, Polynomial.eval_C, map_mul, map_mul, mul_assoc]

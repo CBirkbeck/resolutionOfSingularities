@@ -17,22 +17,22 @@ lemma exists_norm_eval₂_eq_of_isRoot_of_isComplete [IsUltrametricDist E₁] [I
     (ψ : K →+* E₂) (hφψ : ∀ x, ‖φ x‖ = ‖ψ x‖) (hc : IsComplete (Set.range φ))
     (hnt : ∃ x, 1 < ‖φ x‖) (b : E₁) (f : K[X]) (hf : f ≠ 0) (hb : f.eval₂ φ b = 0) :
     ∃ y : E₂, ∀ p : K[X], ‖p.eval₂ φ b‖ = ‖p.eval₂ ψ y‖ := by
-  letI nK : NormedField K := NormedField.induced K E₁ φ φ.injective
-  letI : NontriviallyNormedField K :=
+  let nK : NormedField K := NormedField.induced K E₁ φ φ.injective
+  let : NontriviallyNormedField K :=
     { nK with non_trivial := by obtain ⟨x, hx⟩ := hnt; exact ⟨x, hx⟩ }
-  haveI : IsUltrametricDist K := IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm
+  have : IsUltrametricDist K := IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm
     fun x y => by
       change ‖φ (x + y)‖ ≤ max ‖φ x‖ ‖φ y‖
       rw [map_add]; exact IsUltrametricDist.norm_add_le_max _ _
   have hiso : Isometry φ := Isometry.of_dist_eq fun x y => by
     rw [dist_eq_norm, dist_eq_norm, ← map_sub]; rfl
-  haveI : CompleteSpace K := (completeSpace_iff_isComplete_range hiso.isUniformInducing).2 hc
-  letI : Algebra K E₁ := φ.toAlgebra
+  have : CompleteSpace K := (completeSpace_iff_isComplete_range hiso.isUniformInducing).2 hc
+  let : Algebra K E₁ := φ.toAlgebra
   have hint : IsIntegral K b := by
     refine (isAlgebraic_iff_isIntegral).1 ⟨f, hf, ?_⟩
     rw [aeval_def]; exact hb
   set q := minpoly K b with hq
-  haveI : Fact (Irreducible q) := ⟨minpoly.irreducible hint⟩
+  have : Fact (Irreducible q) := ⟨minpoly.irreducible hint⟩
   have hq0 : q ≠ 0 := minpoly.ne_zero hint
   have hqb : q.eval₂ φ b = 0 := by
     have := minpoly.aeval K b
@@ -41,8 +41,8 @@ lemma exists_norm_eval₂_eq_of_isRoot_of_isComplete [IsUltrametricDist E₁] [I
     (by rw [degree_eq_natDegree hq0]; exact_mod_cast (minpoly.natDegree_pos hint).ne')
   let l₁ : AdjoinRoot q →+* E₁ := AdjoinRoot.lift φ b hqb
   let l₂ : AdjoinRoot q →+* E₂ := AdjoinRoot.lift ψ y hy
-  haveI : Module.Finite K (AdjoinRoot q) := (AdjoinRoot.powerBasis hq0).finite
-  haveI : Algebra.IsAlgebraic K (AdjoinRoot q) := Algebra.IsAlgebraic.of_finite K _
+  have : Module.Finite K (AdjoinRoot q) := (AdjoinRoot.powerBasis hq0).finite
+  have : Algebra.IsAlgebraic K (AdjoinRoot q) := Algebra.IsAlgebraic.of_finite K _
   have e1 := spectralNorm_unique_field_norm_ext (K := K) (L := AdjoinRoot q) (f := comapAbsoluteValue l₁)
     (fun x => by
       change ‖l₁ (algebraMap K (AdjoinRoot q) x)‖ = ‖φ x‖
@@ -107,7 +107,7 @@ lemma norm_eq_one_of_isRoot_of_trivialNorm [IsUltrametricDist E₁] {K : Type*} 
 lemma norm_eval₂_eq_one_of_isIntegral_of_trivialNorm {E : Type*} [NormedField E] [IsUltrametricDist E] {K : Type*} [Field K]
     (χ : K →+* E) (w : E) (hw : @IsIntegral K E _ _ χ.toAlgebra w) (htrχ : ∀ c, c ≠ 0 → ‖χ c‖ = 1)
     (p : K[X]) (hp : p.eval₂ χ w ≠ 0) : ‖p.eval₂ χ w‖ = 1 := by
-  letI : Algebra K E := χ.toAlgebra
+  let : Algebra K E := χ.toAlgebra
   have hi : IsIntegral K (aeval w p) :=
     adjoin_le_integralClosure hw (Polynomial.aeval_mem_adjoin_singleton K w)
   have ha : aeval w p = p.eval₂ χ w := by rw [aeval_def]; rfl
@@ -120,8 +120,8 @@ lemma exists_norm_eval₂_eq_of_isRoot_of_trivialNorm [IsUltrametricDist E₁] [
     [Field K] (φ : K →+* E₁) (ψ : K →+* E₂) (hφψ : ∀ x, ‖φ x‖ = ‖ψ x‖)
     (htr : ∀ c, c ≠ 0 → ‖φ c‖ = 1) (b : E₁) (f : K[X]) (hf : f ≠ 0) (hb : f.eval₂ φ b = 0) :
     ∃ y : E₂, ∀ p : K[X], ‖p.eval₂ φ b‖ = ‖p.eval₂ ψ y‖ := by
-  letI : Algebra K E₁ := φ.toAlgebra
-  letI : Algebra K E₂ := ψ.toAlgebra
+  let : Algebra K E₁ := φ.toAlgebra
+  let : Algebra K E₂ := ψ.toAlgebra
   have hint : IsIntegral K b := by
     refine (isAlgebraic_iff_isIntegral).1 ⟨f, hf, ?_⟩
     rw [aeval_def]; exact hb

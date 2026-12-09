@@ -35,13 +35,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       have h1 := hx
       rw [hr.1] at h1
       exact h1
-    rw [dif_pos hx, dif_pos hx', hr.2 x hx hx']
+    rw [dite_eq_left hx, dite_eq_left hx', hr.2 x hx hx']
   · have hx' : ib x ∉ z.R := by
       intro h
       apply hx
       rw [hr.1]
       exact h
-    rw [dif_neg hx, dif_neg hx']
+    rw [dite_eq_right hx, dite_eq_right hx']
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.BallRepresentatives.RestrictedVariables.spanIn_subset {k K : Type u} [Field k] [Field K] [Algebra k K] {R : Subalgebra k K} {S : Set K}
     (hS : S ⊆ R) : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spanIn R S ⊆ R := by

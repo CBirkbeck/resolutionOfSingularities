@@ -272,7 +272,7 @@ theorem frozenTotal_succ_hom_ext (i : ℕ) {T : Scheme.{u}}
 theorem frozenInto_succ_of_lt (s i : ℕ) (h : s < i) :
     S.frozenInto s (i + 1) (Nat.lt_succ_of_lt h) = S.frozenInto s i h ≫ S.frozenTotalInl i := by
   have hne : ¬ (s = i) := by omega
-  exact dif_neg hne
+  exact dite_eq_right hne
 
 theorem frozenInto_self (i : ℕ) :
     S.frozenInto i (i + 1) (Nat.lt_succ_self i) = S.frozenTotalInr i := by

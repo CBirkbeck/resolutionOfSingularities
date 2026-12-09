@@ -76,13 +76,14 @@ theorem v_lt_one_of_v_sub_lt_one (x y : O) (hxy : V.v (y - x) < 1) (hx : V.v x <
   rw [sub_add_cancel] at this
   exact lt_of_le_of_lt this (max_lt hxy hx)
 
+omit [Algebra K K'] [IsScalarTower k K K'] [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem seminorm_eq_untiltNorm_of_isChartLift (hCy : UntiltFieldIsValued V) {π : IdealSheaf k K} {U : PointSpace k K} {c : ZariskiChart p π U} {ι : K →ₐ[k] K'}
     {P : UntiltPoint V k K' t} {j : c.S →+* WittVector p O} {τ : Fin c.n → O} (hl : IsChartLift c ι P j τ) (a : c.A) (s : c.S)
     (hs : Ideal.Quotient.mk _ s = c.fch.ι a) :
     P.seminorm (ι (a : K)) = (untiltNorm V P.ξ (j s) : ℝ) := by
   obtain ⟨h, hη⟩ := hl.2.2 a s hs
   unfold UntiltPoint.seminorm
-  rw [dif_pos h, ← hη, (hCy P.ξ P.dist).2.2.2.2.2.1, (hCy P.ξ P.dist).1]
+  rw [dite_eq_left h, ← hη, (hCy P.ξ P.dist).2.2.2.2.2.1, (hCy P.ξ P.dist).1]
 
 theorem v_coeff_zero_monomial_lt_one_of_isLift {n : ℕ} {S : Type u} [CommRing S] {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} {j' : S →+* WittVector p O}
     {τ' : Fin n → O} (hQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift V C j' τ') : V.v ((j' C.monomial).coeff 0) < 1 := by
@@ -92,7 +93,7 @@ theorem v_coeff_zero_monomial_lt_one_of_isLift {n : ℕ} {S : Type u} [CommRing 
     simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, map_prod, map_pow, WittVector.constantCoeff_apply]
   rw [e, map_prod]
   refine lt_of_le_of_lt ?_ (by rw [map_prod] at hlt; exact hlt)
-  refine Finset.prod_le_prod' (fun i _ => ?_)
+  refine Finset.prod_le_prod (fun i _ => ?_)
   rw [map_pow, map_pow]
   by_cases hi : i ∈ C.xs
   · obtain ⟨w, -, hw⟩ := ht i hi
@@ -136,6 +137,7 @@ theorem v_coeff_zero_sub_lt_one_of_isNear {n : ℕ} {S : Type u} [CommRing S] {C
     calc V.v (w.coeff 0) * V.v ϖ ≤ 1 * V.v ϖ := mul_le_mul_of_nonneg_right (V.le_one _) zero_le
       _ < 1 := by rw [one_mul]; exact hϖ
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_zariskiChart_lt_one_iff_of_inBall (hCy : UntiltFieldIsValued V) {F₀ : EquivariantBoundaryVariety k K 0} {P Q : UntiltPoint V k K' t} {r : NNReal}
     (hb : InBall (p := p) (π := F₀.π) (U := F₀.X) (IsScalarTower.toAlgHom k K K') P Q r false) :
     ∃ c : ZariskiChart p F₀.π F₀.X,
@@ -165,6 +167,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem exists_common_isCentredAt_restrict_of_inBall (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hPF : ValuativePointProperties k) (hCy : UntiltFieldIsValued V) {F₀ : EquivariantBoundaryVariety k K 0}
     {P Q : UntiltPoint V k K' t} {wP wQ : LocalSeminorm k K'} (hPw : P.LiesOver wP) (hQw : Q.LiesOver wQ) {r : NNReal}
     (hb : InBall (p := p) (π := F₀.π) (U := F₀.X) (IsScalarTower.toAlgHom k K K') P Q r false) :

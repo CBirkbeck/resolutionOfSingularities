@@ -246,6 +246,7 @@ theorem isChart_torsorChart (hb : ChartAxioms k) (hnf : NormalizationFinite k) {
   have hq : m₁ / m₂ ∈ A := hb.mem_local.2 (fun R hR => (RadiusTorsor.ne_zero_and_div_mem_of_isRadiusTorsorChartData hMono hND hD hR).2.2.1)
   exact ⟨RadiusTorsor.isNormalAffineChart_radiusTorsorChart hnf hD.1 h₁ h₂ hr hq hTK, h₁, h₂, hq⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_torsorUnit {A : Subalgebra k K} {m₁ m₂ : K} {r : ℕ} {T : K'} (h₁ : m₁ ≠ 0) (h₂ : m₂ ≠ 0)
     (hT : Transcendental K T) {R' : Subalgebra k K'} (hR' : R' ∈ spec (radiusTorsorChart A m₁ m₂ r T)) :
     IsUnitIn R' (radiusTorsorUnit m₁ m₂ r T) := by

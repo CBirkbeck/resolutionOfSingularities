@@ -74,9 +74,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨τB₁, hlB₁, -⟩ := hA q.D₁.c q.D₁.cB q.D₁.B q.D₁.hΦ q.Q₁ q.jQ₁ q.τQ₁ q.hjQ₁
   have hlr₁ := (hQr _ _ q.D₁.cB _ _).mp hlB₁
   have hball : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.InBall (p := p) (π := F₀.π) (U := F₀.X) (AlgHom.id k K) q.Qb Qr r false :=
-    ⟨q.D₁.cB, q.jb₁, q.jQ₁.comp q.D₁.B.L.Φ, q.τb, τB₁, q.hb₁, hlr₁, q.hs₁.1, by simp only [Bool.false_eq_true, if_false]; exact q.hs₁.2.1⟩
+    ⟨q.D₁.cB, q.jb₁, q.jQ₁.comp q.D₁.B.L.Φ, q.τb, τB₁, q.hb₁, hlr₁, q.hs₁.1, by simp only [Bool.false_eq_true, ite_false]; exact q.hs₁.2.1⟩
   obtain ⟨jq, τq, hlq, hscq, hdq⟩ := hBR hAC q.D₂.cB q.Qb Qr q.j'' q.τ'' r false q.hb₂ hr.le (fun _ => hr) hball
-  simp only [Bool.false_eq_true, if_false] at hdq
+  simp only [Bool.false_eq_true, ite_false] at hdq
   have hlq' := (hQr _ _ q.D₂.cB _ _).mpr hlq
   refine ⟨jq, τq, hlq', ?_⟩
   obtain ⟨τP₂, hlP₂, -⟩ := hA q.D₂.c q.D₂.cB q.D₂.B q.D₂.hΦ q.P q.j₂ q.τ₂ q.hj₂

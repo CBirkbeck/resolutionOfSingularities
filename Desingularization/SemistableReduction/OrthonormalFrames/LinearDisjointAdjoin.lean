@@ -94,9 +94,7 @@ theorem linearDisjoint_adjoin_simple_of_isSeparable [IsAlgClosed Ω] (A : Interm
   have hdim : pb.dim = q.natDegree := by rw [hdeg]; rfl
   have := hli.comp (Fin.cast hdim) (Fin.cast_injective hdim)
   convert this using 1
-  all_goals first
-    | rfl
-    | (funext i; simp [pb, PowerBasis.coe_basis])
+  (funext i; simp [pb, PowerBasis.coe_basis])
 
 theorem linearDisjoint_of_forall_finset_adjoin (A M : IntermediateField k Ω)
     (h : ∀ T : Finset Ω, (T : Set Ω) ⊆ M →

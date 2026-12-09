@@ -10,10 +10,12 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} 
 
 noncomputable def toFinsuppExponent (I : Fin j → Fin p) : Fin j →₀ ℕ := Finsupp.equivFunOnFinite.symm fun m => (I m : ℕ)
 
+omit hp in
 @[simp] lemma toFinsuppExponent_apply (I : Fin j → Fin p) (m : Fin j) : toFinsuppExponent I m = (I m : ℕ) := rfl
 
 noncomputable def monomialX (I : Fin j → Fin p) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := ∏ m, X m ^ (I m : ℕ)
 
+omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] hp in
 lemma monomialX_eq_monomial (I : Fin j → Fin p) : (monomialX I : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = monomial (toFinsuppExponent I) 1 := by
   classical
   unfold monomialX
@@ -31,6 +33,7 @@ lemma monomialX_eq_monomial (I : Fin j → Fin p) : (monomialX I : Desingulariza
     simp [Finsupp.finsetSum_apply, Finsupp.single_apply]
   rw [key, hs]
 
+omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma norm_coeff_expand_le {h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {C : ℝ} (hC : 0 ≤ C) (hh : ∀ K, ‖coeff K h‖ ≤ C) (L : Fin j →₀ ℕ) :
     ‖coeff L (expand p hp.out.ne_zero h)‖ ≤ C := by
   by_cases hd : ∀ m, p ∣ L m
@@ -93,7 +96,7 @@ theorem exists_eq_sum_monomialX_mul_pow {f : Desingularization.NonarchimedeanAna
     · have hle : toFinsuppExponent I₀ ≤ J := by
         rw [← hJ]
         exact le_self_add
-      rw [if_pos hle, one_mul]
+      rw [ite_eq_left hle, one_mul]
       have hsub : J - toFinsuppExponent I₀ = p • K₀ := by rw [← hJ, add_tsub_cancel_left]
       rw [hsub, coeff_expand_smul, hh, hJ]
     · intro I _ hI

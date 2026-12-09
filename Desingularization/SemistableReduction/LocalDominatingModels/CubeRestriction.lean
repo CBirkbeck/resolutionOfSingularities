@@ -9,10 +9,12 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
 namespace OneVariableCubeSlices
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_pos_of_isAdmissibleIdeal (L : LocalAlgebraInputs k) {A : LocalizedFrame k} {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) : 0 < A.idealNorm J w :=
   (IsUniqueCenterInTube.exists_eq_idealNorm_and_pos_and_le L.resolutionHypotheses_of_logRegularChartProperties (exists_hasUniqueCenter L.resolutionHypotheses_of_logRegularChartProperties hw).choose_spec hJ).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem eq_of_isRestriction {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : Desingularization.LogRegularModels.SeminormPoint k K'} {w w' : Desingularization.LogRegularModels.SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' := by
   rcases w with ⟨R, v⟩
@@ -25,6 +27,7 @@ theorem eq_of_isRestriction {K K' : Type u} [Field K] [Algebra k K] [Field K'] [
   subst hvv
   rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOneVariableCube_of_isCube {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] [Unique ι] {v : ι → B.K}
     {N : ι → ℕ} (hc : IsCube A B i v N) : IsOneVariableCube A B i (v default) (N default) := by
   have hr : Set.range (fun _ : Unit => v default) = Set.range v := by

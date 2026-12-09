@@ -181,22 +181,22 @@ theorem goodIdealOnSquareExists_of_properties (k : Type u) [Field k] [Desingular
         rw [isExtensionFixing_apply_eq_map (hαBe l), (hαc l).2 i]
         by_cases h : i = l
         · subst h
-          simp only [if_true]
+          simp only [ite_true]
           split_ifs <;> simp [map_mul, map_add]
-        · rw [if_neg h, if_neg (by simpa using h)]
+        · rw [ite_eq_right h, ite_eq_right (by simpa using h)]
           simp
       · show αB l (jU (u b)) = if (Sum.inr b : (X.C γ).CoordinateIndex ⊕ υ) = Sum.inl l then _ else C (jU (u b))
-        rw [(hαBe l).2 b, if_neg (by simp)]
+        rw [(hαBe l).2 b, ite_eq_right (by simp)]
     · refine ⟨hθm a, ?_⟩
       rintro (i | b)
       · show θ a (jc ((X.C γ).coord i)) = if (Sum.inl i : (X.C γ).CoordinateIndex ⊕ υ) = Sum.inr a then _ else C (jc ((X.C γ).coord i))
-        rw [hθi a, if_neg (by simp)]
+        rw [hθi a, ite_eq_right (by simp)]
       · show θ a (jU (u b)) = if (Sum.inr b : (X.C γ).CoordinateIndex ⊕ υ) = Sum.inr a then
           (if true then C (jU (u b)) * (1 + MvPowerSeries.X ()) else C (jU (u b)) + MvPowerSeries.X ()) else C (jU (u b))
         rw [hθv a b]
         by_cases h : b = a
         · subst h; simp
-        · rw [if_neg h, if_neg (by simpa using h)]
+        · rw [ite_eq_right h, ite_eq_right (by simpa using h)]
   obtain ⟨hcoef, -, hkp⟩ := hAC q sco εB α hball hαax
   have hπx : B.boundaryIdeal x ⊆ x := pullback_boundaryIdeal_subset hL B.F x
   have hMBx := hMC AU B jU ι (fun b => jc (μ b)) (fun _ => 1) hsq.BU x hxL ⟨Rx, hRx, hdRx⟩
@@ -228,11 +228,11 @@ theorem goodIdealOnSquareExists_of_properties (k : Type u) [Field k] [Desingular
       intro b
       obtain ⟨hk, hsc'⟩ := hTK A₀ AU iU υ u N hsq.cU I z (cp γ b) (θU b) hIst hzI.1 (hθUi b) (hθUv b)
       refine ⟨fun f => by rw [hκic γ f, hθUi b], fun a => ?_, fun b' => ?_, hk, ?_⟩
-      · rw [hθUv b, if_neg (fun h => a.2 ⟨b, h.symm⟩)]
+      · rw [hθUv b, ite_eq_right (fun h => a.2 ⟨b, h.symm⟩)]
       · rw [(hκμ γ b').1, hθUv b]
         by_cases h : b' = b
         · subst h; simp
-        · rw [if_neg (fun h' => h ((cp γ).injective h')), if_neg h]
+        · rw [ite_eq_right (fun h' => h ((cp γ).injective h')), ite_eq_right h]
       · rintro m ⟨a, ha, a', ha', rfl⟩
         exact isUnitMultiple_div hSA (hsc' a ha) (hsc' a' ha') ha'.2.1
     have hsUH : ∀ m ∈ monomials AU.boundaryIdeal z, IsUnitMultiple (z : Set AU.K) (rescaleComp (u (ℓ γ l)) αU) m := fun m hm => by

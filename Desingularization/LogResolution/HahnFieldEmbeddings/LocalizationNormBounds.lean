@@ -14,14 +14,16 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 variable {Z : GaussExtension Y}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_le_one_of_mem_centerSubalgebraAdjoin (f : Ω) (hf : f ∈ centerSubalgebraSupAdjoin Z.R₁ (Fin.append a Y.c)) : ‖f‖ ≤ 1 := by
   obtain ⟨g, hg, h, hh, h1, rfl⟩ := hf
   have h1' : ‖h‖ = 1 := by
     have : ‖h‖₊ = 1 := h1
-    rw [← coe_nnnorm, this]; rfl
+    rw [← coe_nnNorm, this]; rfl
   rw [norm_div, h1', div_one]
   exact norm_le_one_of_mem_chartSupAdjoinParams ⟨g, hg⟩
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_eq_div_of_mem_centerLocalization (f : Ω) (hf : f ∈ centerLocalization (normValuation Ω) (centerSubalgebraSupAdjoin Z.R₁ (Fin.append a Y.c))) :
     ∃ p ∈ chartSupAdjoinParams Z, ∃ q ∈ chartSupAdjoinParams Z, ‖q‖ = 1 ∧ f = p / q := by
   have hf' : f ∈ centerSubalgebra (normValuation Ω) (centerSubalgebra (normValuation Ω) (chartSupAdjoinParams Z)) := hf
@@ -29,8 +31,9 @@ theorem exists_eq_div_of_mem_centerLocalization (f : Ω) (hf : f ∈ centerLocal
   obtain ⟨g, hg, h, hh, h1, rfl⟩ := hf'
   refine ⟨g, hg, h, hh, ?_, rfl⟩
   have : ‖h‖₊ = 1 := h1
-  rw [← coe_nnnorm, this]; rfl
+  rw [← coe_nnNorm, this]; rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_le_one_of_mem_localizationAtNormOne (σ₀ : chartSupAdjoinParams Z →ₐ[k] Ω) (hsm : ∀ q : chartSupAdjoinParams Z, ‖(q : Ω)‖ < 1 → ‖σ₀ q‖ < 1) :
     ∀ f ∈ localizationAtNormOne (chartSupAdjoinParams Z) σ₀, ‖f‖ ≤ 1 := fun f hf =>
   norm_le_one_of_mem_centerSubalgebraAdjoin f (localizationAtNormOne_le_centerSubalgebra (fun q => norm_le_one_of_mem_chartSupAdjoinParams q) hsm hf)

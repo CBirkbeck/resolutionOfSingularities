@@ -26,12 +26,12 @@ theorem residueMap_eq_of_isOpenMove_of_expansion_eq_C {A : Subalgebra kb K} {q :
     · apply ExistsChartFormOfTiltPoint.inj
       have e := hc1 d (hA (hco f hf d))
       have e0 : (⟨coeff d (q.τ f), hA (hco f hf d)⟩ : a.R) = 0 :=
-        Subtype.ext (by show coeff d (q.τ f) = 0; rw [hq, coeff_C, if_neg hd])
+        Subtype.ext (by show coeff d (q.τ f) = 0; rw [hq, coeff_C, ite_eq_right hd])
       rw [e0, map_zero] at e
       rw [← e, map_zero]
   have e := hc1 0 (hA (hco f hf 0))
   have e0 : (⟨coeff 0 (q.τ f), hA (hco f hf 0)⟩ : a.R) = ⟨f, h1⟩ :=
-    Subtype.ext (by show coeff 0 (q.τ f) = f; rw [hq, coeff_C, if_pos rfl])
+    Subtype.ext (by show coeff 0 (q.τ f) = f; rw [hq, coeff_C, ite_eq_left rfl])
   rw [e0] at e
   rw [hc2 h2, hc, hψ.2.1, e]
 
@@ -58,7 +58,7 @@ theorem fractionNorm_lt_one_iff_of_isOpenMove {A : Subalgebra kb K} {q : Desingu
       ext i
       have := Finset.sum_eq_zero_iff.1 (Nat.lt_one_iff.1 hd) i (Finset.mem_univ i)
       simpa using this
-    rw [hd0, map_sub, coeff_C, if_pos rfl, sub_self]
+    rw [hd0, map_sub, coeff_C, ite_eq_left rfl, sub_self]
   constructor
   · intro hlt
     have e1 : coeff 0 c = ψ c - (ψ c - coeff 0 c) := by ring

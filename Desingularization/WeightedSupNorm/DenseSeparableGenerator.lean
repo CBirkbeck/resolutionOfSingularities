@@ -7,6 +7,7 @@ namespace Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions
 
 variable {Kb : Type u} [NormedField Kb] [IsUltrametricDist Kb]
 
+omit [IsUltrametricDist Kb] in
 theorem exists_one_lt_norm_of_small (Kc : Subfield Kb) (hsmall : ∀ r : ℝ, 0 < r → ∃ c ∈ Kc, c ≠ 0 ∧ ‖c‖ ≤ r) :
     ∃ x ∈ Kc, 1 < ‖x‖ := by
   obtain ⟨c, hc, hc0, hc2⟩ := hsmall (1 / 2) (by norm_num)

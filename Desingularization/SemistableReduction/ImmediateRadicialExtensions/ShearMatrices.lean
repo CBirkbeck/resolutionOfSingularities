@@ -44,6 +44,7 @@ lemma norm_det_sub_det_le {n : ℕ} (M N : Matrix (Fin n) (Fin n) P) {ε : ℝ} 
 def shearMatrix {n : ℕ} (a₀ : Fin n) (lam : Fin n → P) : Matrix (Fin n) (Fin n) P :=
   Matrix.of fun m c => (if m = c then 1 else 0) - (if m = a₀ then 0 else lam m) * (if c = a₀ then 1 else 0)
 
+omit [IsUltrametricDist P] in
 lemma det_shearMatrix {n : ℕ} (a₀ : Fin n) (lam : Fin n → P) : (shearMatrix a₀ lam).det = 1 := by
   have : shearMatrix a₀ lam = 1 + Matrix.replicateCol Unit (fun m => -(if m = a₀ then 0 else lam m)) *
       Matrix.replicateRow Unit (fun c => if c = a₀ then (1 : P) else 0) := by
@@ -54,7 +55,7 @@ lemma det_shearMatrix {n : ℕ} (a₀ : Fin n) (lam : Fin n → P) : (shearMatri
   simp only [dotProduct]
   rw [add_eq_left]
   refine Finset.sum_eq_zero (fun x _ => ?_)
-  split_ifs with h <;> simp [h]
+  split_ifs with h <;> simp
 
 lemma norm_det_eq_one_of_near_shearMatrix {n : ℕ} (M : Matrix (Fin n) (Fin n) P) (a₀ : Fin n) (lam : Fin n → P) {ε : ℝ}
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hM : ∀ i k, ‖M i k‖ ≤ 1) (hlam : ∀ m, ‖lam m‖ ≤ 1)
@@ -63,7 +64,7 @@ lemma norm_det_eq_one_of_near_shearMatrix {n : ℕ} (M : Matrix (Fin n) (Fin n) 
     simp only [shearMatrix, Matrix.of_apply]
     refine (Desingularization.NonarchimedeanAnalysis.DividedDifferenceEstimates.norm_sub_le_max _ _).trans (max_le (by split_ifs <;> simp) ?_)
     rw [norm_mul]
-    refine mul_le_one₀ (by split_ifs <;> simp [hlam]) (norm_nonneg _) (by split_ifs <;> simp)
+    refine (mul_le_of_le_one_left (norm_nonneg _) (by split_ifs <;> simp [hlam])).trans (by split_ifs <;> simp)
   have h := norm_det_sub_det_le M (shearMatrix a₀ lam) hε0 hM hN hMN
   rw [det_shearMatrix] at h
   have hlt : ‖M.det - 1‖ < ‖(1 : P)‖ := by rw [norm_one]; exact h.trans_lt hε

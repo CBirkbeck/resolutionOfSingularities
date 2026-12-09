@@ -37,12 +37,13 @@ lemma constantCoeff_rescaledTaylorMap (g : K) : constantCoeff (rescaledTaylorMap
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_rescaledTaylorMap, coeff_zero_eq_constantCoeff_apply, hT0]
   simp
 
+omit hT0 in
 include hT1 in
 lemma rescaledTaylorMap_apply_basisElement (i : Fin n) : rescaledTaylorMap η T τ (τ i) = C (η (τ i)) + η (τ i) • X i := by
   classical
   ext I
   rw [coeff_rescaledTaylorMap, hT1]
-  simp only [map_add, coeff_C, coeff_X, coeff_smul, smul_eq_mul]
+  simp only [map_add, coeff_C, coeff_X, coeff_smul]
   by_cases h0 : I = 0
   · subst h0
     have : (0 : Fin n →₀ ℕ) ≠ Finsupp.single i 1 := fun h => by
@@ -53,7 +54,7 @@ lemma rescaledTaylorMap_apply_basisElement (i : Fin n) : rescaledTaylorMap η T 
       simp only [h0, ↓reduceIte, map_zero, map_one, zero_add, mul_one]
       rw [Finset.prod_eq_single i]
       · simp
-      · intro b _ hb; simp [Finsupp.single_apply, Ne.symm hb]
+      · intro b _ hb; simp [Ne.symm hb]
       · simp
     · simp [h0, h1]
 
@@ -70,6 +71,7 @@ lemma norm_coeff_rescaledTaylorMap_le {v : Valuation K ℝ≥0} (hη : ∀ g, �
     _ ≤ ((c ^ (2 * I.degree) * v g : ℝ≥0) : ℝ) := by exact_mod_cast this
     _ = (c : ℝ) ^ (2 * I.degree) * v g := by push_cast; ring
 
+omit hT0 in
 include hT1 in
 lemma representsCoordinates_rescaledTaylorMap [IsUltrametricDist P] {v : Valuation K ℝ≥0} (hη : ∀ g, ‖η g‖ = v g)
     (hτ0 : ∀ i, τ i ≠ 0) : Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasUnitCostCoordinatePresentation v (rescaledTaylorMap η T τ) := by
@@ -78,7 +80,7 @@ lemma representsCoordinates_rescaledTaylorMap [IsUltrametricDist P] {v : Valuati
     intro h; have := hη (τ i); rw [h, norm_zero] at this
     exact hτ0 i ((map_eq_zero v).1 (by exact_mod_cast this.symm))
   refine ⟨τ i, (η (τ i))⁻¹, -1, ?_, ?_, by simp⟩
-  · rw [rescaledTaylorMap_apply_basisElement hT0 hT1, smul_add, smul_smul, inv_mul_cancel₀ hne, one_smul, smul_eq_C_mul,
+  · rw [rescaledTaylorMap_apply_basisElement hT1, smul_add, smul_smul, inv_mul_cancel₀ hne, one_smul, smul_eq_C_mul,
       ← map_mul, inv_mul_cancel₀ hne, map_one]
     simp
   · rw [norm_inv, hη, inv_mul_cancel₀]

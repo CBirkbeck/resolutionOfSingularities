@@ -35,7 +35,7 @@ theorem exists_norm_coeff_le_norm_coeff_aeval_map (i : P →+* Q) (hi : ∀ x, �
   · exact ⟨0, by rw [h0, norm_zero]; exact norm_nonneg _⟩
   set g := G.coeff I with hg
   set G₁ : MvPolynomial σ Q := g⁻¹ • G with hG₁
-  have h1 : G₁.coeff I = 1 := by rw [hG₁, MvPolynomial.coeff_smul, smul_eq_mul, inv_mul_cancel₀ h0]
+  have h1 : G₁.coeff I = 1 := by rw [hG₁, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, inv_mul_cancel₀ h0]
   have hρ : ∀ x, ∃ b, i b = (π x : Q) := fun x => RingHom.mem_fieldRange.1 (π x).2
   choose ρ hρ using hρ
   set Gp : MvPolynomial σ P := ∑ d ∈ G₁.support, MvPolynomial.monomial d (ρ (G₁.coeff d)) with hGp
@@ -50,7 +50,7 @@ theorem exists_norm_coeff_le_norm_coeff_aeval_map (i : P →+* Q) (hi : ∀ x, �
     rw [MvPolynomial.mem_support_iff, hGp, MvPolynomial.coeff_sum] at hd
     apply hd
     refine Finset.sum_eq_zero fun d' hd'' => ?_
-    rw [MvPolynomial.coeff_monomial, if_neg]
+    rw [MvPolynomial.coeff_monomial, ite_eq_right]
     rintro rfl; exact hd' hd''
   have hI : I ∈ G₁.support := by rw [MvPolynomial.mem_support_iff, h1]; exact one_ne_zero
   obtain ⟨I', hI'⟩ := hJ Gp I

@@ -7,6 +7,7 @@ namespace Desingularization.AbsorbingWords.ContinuousExtensionToClosure
 section
 variable {F : Type*} [NormedField F] [CompleteSpace F]
 
+omit [CompleteSpace F] in
 theorem inv_mem_of_isClosed_of_norm_one_sub_lt {S : Subring F} (hS : IsClosed (S : Set F)) {x : F} (hx : x ∈ S)
     (h : ‖1 - x‖ < 1) : x⁻¹ ∈ S := by
   have h1 := hasSum_geometric_of_norm_lt_one h
@@ -18,9 +19,11 @@ variable {R : Type*} [CommRing R]
 
 def rangeClosure (j₀ : R →+* F) : Subring F := j₀.range.topologicalClosure
 
+omit [CompleteSpace F] in
 theorem mem_rangeClosure (j₀ : R →+* F) (r : R) : j₀ r ∈ rangeClosure j₀ :=
   Subring.le_topologicalClosure _ ⟨r, rfl⟩
 
+omit [CompleteSpace F] in
 theorem isClosed_rangeClosure (j₀ : R →+* F) : IsClosed (rangeClosure j₀ : Set F) :=
   Subring.isClosed_topologicalClosure _
 
@@ -34,9 +37,11 @@ noncomputable instance instPseudoMetricSpacePulledBackSource (j₀ : R →+* F) 
 def toRangeClosure (j₀ : R →+* F) : PulledBackSource j₀ →+* rangeClosure j₀ :=
   (j₀ : R →+* F).codRestrict (rangeClosure j₀) (mem_rangeClosure j₀)
 
+omit [CompleteSpace F] in
 theorem isUniformInducing_toRangeClosure (j₀ : R →+* F) : IsUniformInducing (toRangeClosure j₀) :=
   (Isometry.of_dist_eq (f := toRangeClosure j₀) fun _ _ => rfl).isUniformInducing
 
+omit [CompleteSpace F] in
 theorem denseRange_toRangeClosure (j₀ : R →+* F) : DenseRange (toRangeClosure j₀) := by
   rw [DenseRange, dense_iff_closure_eq,
     Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image, eq_univ_iff_forall]
@@ -47,6 +52,7 @@ theorem denseRange_toRangeClosure (j₀ : R →+* F) : DenseRange (toRangeClosur
 
 variable {j₀ j₁ : R →+* F}
 
+omit [CompleteSpace F] in
 theorem uniformContinuous_of_norm_le (h : ∀ r, ‖j₁ r‖ ≤ ‖j₀ r‖) :
     UniformContinuous (show PulledBackSource j₀ →+* F from j₁) := by
   refine (LipschitzWith.of_dist_le_mul fun a b => ?_).uniformContinuous (K := 1)
@@ -67,6 +73,7 @@ theorem continuous_extendToClosure (h : ∀ r, ‖j₁ r‖ ≤ ‖j₀ r‖) : 
   (uniformContinuous_uniformly_extend (isUniformInducing_toRangeClosure j₀) (denseRange_toRangeClosure j₀)
     (uniformContinuous_of_norm_le h)).continuous
 
+omit [CompleteSpace F] in
 theorem rangeClosure_induction {p : rangeClosure j₀ → Prop} (hp : IsClosed {x | p x})
     (h : ∀ r, p ⟨j₀ r, mem_rangeClosure j₀ r⟩) (x : rangeClosure j₀) : p x :=
   DenseRange.induction_on (denseRange_toRangeClosure j₀) x hp fun r => h r
@@ -74,14 +81,14 @@ theorem rangeClosure_induction {p : rangeClosure j₀ → Prop} (hp : IsClosed {
 theorem norm_extendToClosure_le (h : ∀ r, ‖j₁ r‖ ≤ ‖j₀ r‖) (x : rangeClosure j₀) : ‖extendToClosure j₀ j₁ h x‖ ≤ ‖(x : F)‖ :=
   rangeClosure_induction (p := fun x => ‖extendToClosure j₀ j₁ h x‖ ≤ ‖(x : F)‖)
     (isClosed_le (continuous_norm.comp (continuous_extendToClosure h))
-      (continuous_norm.comp continuous_subtype_val)) (fun r => by rw [extendToClosure_apply]; exact h r) x
+      (continuous_norm.comp continuous_subtypeVal)) (fun r => by rw [extendToClosure_apply]; exact h r) x
 
 theorem norm_extendToClosure_sub_le {j₂ : R →+* F} (h₁ : ∀ r, ‖j₁ r‖ ≤ ‖j₀ r‖) (h₂ : ∀ r, ‖j₂ r‖ ≤ ‖j₀ r‖)
     {θ : ℝ} (hθ : ∀ r, ‖j₁ r - j₂ r‖ ≤ θ * ‖j₀ r‖) (x : rangeClosure j₀) :
     ‖extendToClosure j₀ j₁ h₁ x - extendToClosure j₀ j₂ h₂ x‖ ≤ θ * ‖(x : F)‖ :=
   rangeClosure_induction (p := fun x => ‖extendToClosure j₀ j₁ h₁ x - extendToClosure j₀ j₂ h₂ x‖ ≤ θ * ‖(x : F)‖)
     (isClosed_le (continuous_norm.comp ((continuous_extendToClosure h₁).sub (continuous_extendToClosure h₂)))
-      (continuous_const.mul (continuous_norm.comp continuous_subtype_val)))
+      (continuous_const.mul (continuous_norm.comp continuous_subtypeVal)))
     (fun r => by rw [extendToClosure_apply, extendToClosure_apply]; exact hθ r) x
 
 theorem map_extendToClosure_eq (g : F →+* F) (hg : Continuous g)
@@ -93,7 +100,7 @@ theorem map_extendToClosure_eq (g : F →+* F) (hg : Continuous g)
 
 theorem extendToClosure_self (h : ∀ r, ‖j₀ r‖ ≤ ‖j₀ r‖) (x : rangeClosure j₀) : extendToClosure j₀ j₀ h x = x :=
   rangeClosure_induction (p := fun x => extendToClosure j₀ j₀ h x = x)
-    (isClosed_eq (continuous_extendToClosure h) continuous_subtype_val)
+    (isClosed_eq (continuous_extendToClosure h) continuous_subtypeVal)
     (fun r => by rw [extendToClosure_apply]) x
 
 theorem extendToClosure_mem {T : Set F} (hT : IsClosed T) (h : ∀ r, ‖j₁ r‖ ≤ ‖j₀ r‖) (hr : ∀ r, j₁ r ∈ T)

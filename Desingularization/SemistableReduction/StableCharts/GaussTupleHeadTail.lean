@@ -81,7 +81,7 @@ theorem isGaussVariable_head {N : ℕ} {a : Fin (N + 1) → Ω} (hG : IsGaussTup
     rw [← MvPolynomial.finSuccEquiv_coeff_coeff]
     simp only [F, map_sum, map_mul, map_pow, finSuccEquiv_rename_succ, MvPolynomial.finSuccEquiv_X_zero,
       Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
-    rw [Finset.sum_eq_single i (fun j _ hji => if_neg (Ne.symm hji)) (fun h => absurd hiT h), if_pos rfl]
+    rw [Finset.sum_eq_single i (fun j _ hji => ite_eq_right (Ne.symm hji)) (fun h => absurd hiT h), ite_eq_left rfl]
   have hP : w (evt (Pt i)) ≤ w (evalPolynomial K a F) := by
     refine valuation_evalPolynomial_le hta _ _ fun m => ?_
     have := hG.2 F (m.cons i)

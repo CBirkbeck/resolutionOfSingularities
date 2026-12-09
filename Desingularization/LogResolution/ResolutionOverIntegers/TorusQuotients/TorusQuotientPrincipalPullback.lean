@@ -8,6 +8,7 @@ namespace TorusQuotientPrincipal
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_singleton {L : Subalgebra k K} {x g : K} : x ∈ spanIn L {g} ↔ ∃ c ∈ L, x = c * g := by
   change x ∈ Submodule.span L {g} ↔ _
   rw [Submodule.mem_span_singleton]
@@ -15,20 +16,24 @@ theorem mem_spanIn_singleton {L : Subalgebra k K} {x g : K} : x ∈ spanIn L {g}
   · rintro ⟨a, rfl⟩; exact ⟨a, a.2, rfl⟩
   · rintro ⟨c, hc, rfl⟩; exact ⟨⟨c, hc⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem add_mem_nonUnitsIn {L : Subalgebra k K} (hL : IsLocalSubalgebra L) {x y : K} (hx : x ∈ nonUnitsIn L)
     (hy : y ∈ nonUnitsIn L) : x + y ∈ nonUnitsIn L := by
   rw [← Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.spanIn_nonUnitsIn_eq hL]
   change _ ∈ Submodule.span L (nonUnitsIn L)
   exact add_mem (Submodule.subset_span hx) (Submodule.subset_span hy)
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_nonUnitsIn {L : Subalgebra k K} (hL : IsLocalSubalgebra L) {r x : K} (hr : r ∈ L)
     (hx : x ∈ nonUnitsIn L) : r * x ∈ nonUnitsIn L := by
   rw [← Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.spanIn_nonUnitsIn_eq hL]
   change _ ∈ Submodule.span L (nonUnitsIn L)
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mul_mem_span hr (Submodule.subset_span hx)
 
+omit [FaithfulSMul k K] in
 theorem zero_mem_nonUnitsIn (L : Subalgebra k K) : (0 : K) ∈ nonUnitsIn L := ⟨zero_mem _, fun h => h.2.1 rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_spanIn_eq_spanIn_singleton {L : Subalgebra k K} (hL : IsLocalSubalgebra L) {T : Set K} {g : K}
     (hg : g ≠ 0) (h : spanIn L T = spanIn L {g}) : ∃ t ∈ T, t ≠ 0 ∧ spanIn L T = spanIn L {t} := by
   have hTg : ∀ t ∈ T, t ∈ spanIn L {g} := fun t ht => h ▸ (Submodule.subset_span ht :
@@ -70,8 +75,10 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [Algebra K K']
   [IsScalarTower k K K'] [FaithfulSMul k K] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem mem_comapBase {R' : Subalgebra k K'} {x : K} : x ∈ comapBase (K := K) R' ↔ algebraMap K K' x ∈ R' := Iff.rfl
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_spanIn_comapBase_eq_spanIn_singleton {R' : Subalgebra k K'} (hL : IsLocalSubalgebra R') (S : Set K)
     (h : ∃ g, spanIn R' (algebraMap K K' '' S) = spanIn R' {g}) :
     ∃ s, spanIn (comapBase (K := K) R') S = spanIn (comapBase (K := K) R') {s} := by
@@ -109,6 +116,7 @@ theorem exists_spanIn_comapBase_eq_spanIn_singleton {R' : Subalgebra k K'} (hL :
     · change (Submodule.span (comapBase (K := K) R') ({s} : Set K) : Set K) ⊆ (Submodule.span (comapBase (K := K) R') S : Set K)
       exact Submodule.span_mono (Set.singleton_subset_iff.2 hs)
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isPrincipalAt_pullback_of_mem_torusQuotient {X' O' : PointSpace k K'} {Jp : IdealSheaf k K'} {V' : PointSpace k K} (hO : O' ⊆ normalizedBlowup X' Jp) (I : IdealSheaf k K)
     (h : ∀ R' ∈ O', IsPrincipalAt (pullToExtension V' I) R') : ∀ R ∈ torusQuotient (K := K) O', IsPrincipalAt (pullback V' I) R := by
   rintro R ⟨R', hR', rfl⟩

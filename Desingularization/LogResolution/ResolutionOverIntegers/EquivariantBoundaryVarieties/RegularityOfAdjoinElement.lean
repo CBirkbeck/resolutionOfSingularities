@@ -16,7 +16,7 @@ theorem isRegularLocalRing_of_adjoinElement_le [FaithfulSMul k K] (hB : ChartAxi
     (hdom : ∀ r ∈ R, IsUnitIn R' (algebraMap K K' r) → IsUnitIn R r) : IsRegularLocalRing R' := by
   have : FaithfulSMul k K' := CubeExtension.faithfulSMul_extensionField (K := K)
   obtain ⟨p, hp, hpU, -, hloc⟩ := hB.atPrime hle hspec
-  letI : Algebra (adjoinElement R μ) R' := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  let : Algebra (adjoinElement R μ) R' := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   have : IsLocalization.AtPrime R' p := hloc
   let e := polynomialEquivAdjoin R htr
   let P : Ideal R[X] := p.comap e

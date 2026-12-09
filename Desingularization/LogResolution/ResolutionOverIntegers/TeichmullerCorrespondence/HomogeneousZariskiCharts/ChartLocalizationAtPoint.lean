@@ -72,9 +72,9 @@ theorem isLocalRing_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.Is
 theorem mem_localizationAt_of_isIntegral {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime)
     (hA : ∀ x : K, IsIntegral A x → x ∈ A)
     (x : K) (hx : IsIntegral (localizationAt A p) x) : x ∈ localizationAt A p := by
-  letI : Algebra A (localizationAt A p) := (Subalgebra.inclusion (le_localizationAt A p)).toRingHom.toAlgebra
-  haveI : IsScalarTower A (localizationAt A p) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : IsLocalization p.primeCompl (localizationAt A p) := by
+  let : Algebra A (localizationAt A p) := (Subalgebra.inclusion (le_localizationAt A p)).toRingHom.toAlgebra
+  have : IsScalarTower A (localizationAt A p) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsLocalization p.primeCompl (localizationAt A p) := by
     refine ⟨⟨fun y => ?_, fun z => ?_, fun {a b} h => ⟨1, ?_⟩⟩⟩
     · have u := isUnitIn_localizationAt y.2
       exact IsUnit.of_mul_eq_one ⟨_, u.2.2⟩ (Subtype.ext (mul_inv_cancel₀ u.2.1))
@@ -126,8 +126,8 @@ theorem mem_of_isIntegral_of_isNormalVariety {W : PointSpace k K} (hW : IsNormal
 
 theorem isIntegral_of_le {A R : Subalgebra k K} (h : A ≤ R) {x : K} (hx : IsIntegral A x) :
     IsIntegral R x := by
-  letI : Algebra A R := (Subalgebra.inclusion h).toRingHom.toAlgebra
-  haveI : IsScalarTower A R K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let : Algebra A R := (Subalgebra.inclusion h).toRingHom.toAlgebra
+  have : IsScalarTower A R K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   exact hx.tower_top
 
 theorem isNormalAffineChart_of_spec_subset {W : PointSpace k K} (hW : IsNormalVariety W) {B : Subalgebra k K} (hfg : B.FG)

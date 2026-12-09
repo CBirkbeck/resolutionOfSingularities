@@ -8,11 +8,13 @@ section
 variable {N : Type u} [NormedField N] [IsUltrametricDist N] {p : ℕ} [Fact p.Prime] [CharP N p]
   {K : Subfield N} {n : ℕ} {z : Fin n → K}
 
+omit [IsUltrametricDist N] in
 lemma neg_pow_char (y : N) : (-y) ^ p = -(y ^ p) := by
   have := sub_pow_char (p := p) (0 : N) y
   rw [zero_sub, zero_pow (Fact.out : p.Prime).ne_zero, zero_sub] at this
   exact this
 
+omit [IsUltrametricDist N] in
 lemma exists_norm_sub_pow_le_norm_pow_char_sub (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p z) (hz' : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun s => (z s : N))) (κ : K) :
     ∃ κ₁ : K, ∀ x : N, ‖x - κ₁‖ ^ p ≤ ‖x ^ p - κ‖ := by
   obtain ⟨c, hc⟩ := hz.1 κ
@@ -24,20 +26,21 @@ lemma exists_norm_sub_pow_le_norm_pow_char_sub (hz : Desingularization.Nonarchim
   have hd : ∀ I, d I ^ p = (if I = I₀ then x ^ p else 0) - (c I : N) ^ p := by
     intro I
     by_cases h : I = I₀
-    · rw [h, hdI₀, sub_pow_char, if_pos rfl]
-    · simp only [hdd, if_neg h, zero_sub]; exact neg_pow_char _
+    · rw [h, hdI₀, sub_pow_char, ite_eq_left rfl]
+    · simp only [hdd, ite_eq_right h, zero_sub]; exact neg_pow_char _
   have hκ : (κ : N) = ∑ I, (∏ m, ((z m : K) : N) ^ (I m : ℕ)) * (c I : N) ^ p := by
     rw [hc]; push_cast; rfl
   have e : ∑ I, (∏ m, (z m : N) ^ (I m : ℕ)) * d I ^ p = x ^ p - κ := by
     simp_rw [hd, mul_sub, Finset.sum_sub_distrib]
     rw [hκ]
     congr 1
-    rw [Finset.sum_eq_single I₀ (fun I _ h => by rw [if_neg h, mul_zero])
-      (fun h => absurd (Finset.mem_univ _) h), if_pos rfl]
+    rw [Finset.sum_eq_single I₀ (fun I _ h => by rw [ite_eq_right h, mul_zero])
+      (fun h => absurd (Finset.mem_univ _) h), ite_eq_left rfl]
     simp [hI₀]
   rw [e, hdI₀] at key
   exact key
 
+omit [IsUltrametricDist N] in
 lemma exists_norm_sub_pow_le_norm_pow_char_pow_sub (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p z) (hz' : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun s => (z s : N))) :
     ∀ (e : ℕ) (κ : K), ∃ κ₀ : K, ∀ x : N, ‖x - κ₀‖ ^ (p ^ e) ≤ ‖x ^ (p ^ e) - κ‖
   | 0, κ => ⟨κ, fun x => by simp⟩

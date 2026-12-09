@@ -11,15 +11,15 @@ lemma coeff_single_X_mul (a b : Fin j) (y : Desingularization.NonarchimedeanAnal
     coeff (Finsupp.single b 1) ((X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * y) = if b = a then constantCoeff y else 0 := by
   rw [show (X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = X a ^ 1 by rw [pow_one], X_pow_eq, coeff_monomial_mul, one_mul]
   by_cases h : b = a
-  · subst h; rw [if_pos le_rfl, if_pos rfl, tsub_self, coeff_zero_eq_constantCoeff_apply]
-  · rw [if_neg h, if_neg]
+  · subst h; rw [ite_eq_left le_rfl, ite_eq_left rfl, tsub_self, coeff_zero_eq_constantCoeff_apply]
+  · rw [ite_eq_right h, ite_eq_right]
     intro hle
     have := hle a
-    simp [Finsupp.single_apply, Ne.symm h] at this
+    simp [Ne.symm h] at this
 
 lemma coeff_single_X_sq_mul (a b : Fin j) (y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     coeff (Finsupp.single b 1) ((X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ 2 * y) = 0 := by
-  rw [X_pow_eq, coeff_monomial_mul, if_neg]
+  rw [X_pow_eq, coeff_monomial_mul, ite_eq_right]
   intro hle
   have := hle a
   simp only [Finsupp.single_eq_same, Finsupp.single_apply] at this
@@ -37,10 +37,12 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {p : ℕ} [hp : Fact p.Prime] (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a₀ : Fin j)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma constantCoeff_derivCoeff_eq_one (hπ0 : constantCoeff (τ a₀) ≠ 0) :
     constantCoeff (derivCoeff τ (constantCoeff (τ a₀)) a₀) = 1 := by
   unfold derivCoeff; simp [inv_mul_cancel₀ hπ0]
 
+omit [CompleteSpace P] [IsUltrametricDist P] hp in
 lemma constantCoeff_derivation_iterate_pred_X_pow_pred (hπ0 : constantCoeff (τ a₀) ≠ 0) :
     constantCoeff ((⇑(derivation τ (constantCoeff (τ a₀))))^[p - 1] ((X a₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ (p - 1))) =
       ((p - 1).factorial : P) := by
@@ -49,6 +51,7 @@ lemma constantCoeff_derivation_iterate_pred_X_pow_pred (hπ0 : constantCoeff (τ
     constantCoeff_derivCoeff_eq_one τ a₀ hπ0, one_pow, mul_one, map_natCast, zero_add, map_mul, map_pow, constantCoeff_X,
     zero_pow (by omega), zero_mul, add_zero]
 
+omit [CompleteSpace P] [IsUltrametricDist P] hp in
 lemma coeff_derivation_iterate_sub_two_X_pow_pred (hπ0 : constantCoeff (τ a₀) ≠ 0) (hp2 : 2 ≤ p) :
     constantCoeff ((⇑(derivation τ (constantCoeff (τ a₀))))^[p - 2] ((X a₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ (p - 1))) = 0 ∧
     ∀ b, coeff (Finsupp.single b 1)

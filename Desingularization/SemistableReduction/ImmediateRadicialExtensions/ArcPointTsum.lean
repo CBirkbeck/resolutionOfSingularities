@@ -8,10 +8,12 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields.Convergent
 variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K]
   {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P]
 
+omit [IsUltrametricDist P] in
 theorem coeff_map_eq_familyCoeff (η : K →ₐ[k] P) (θ : K →ₐ[k] PowerSeries K) (g : K) (m : ℕ) :
     PowerSeries.coeff m (PowerSeries.map (η : K →+* P) (θ g)) = η (familyCoeff θ m g) := by
   rw [PowerSeries.coeff_map]; rfl
 
+omit [IsUltrametricDist P] in
 theorem arcPoint_eq_tsumEval (φ : K →ₐ[k] PowerSeries P) (b : P) (g : K) : arcPoint φ b g = tsumEval (φ g) b := rfl
 
 variable (v : Valuation K ℝ≥0) (η : K →ₐ[k] P) (φ : K →ₐ[k] PowerSeries P) (Λ : ℝ)
@@ -51,7 +53,7 @@ theorem familyCoeff_mul_pow_lt_of_approx (hη : ∀ g, ‖η g‖ = v g) (harc :
           (‖PowerSeries.coeff m (φ g)‖ * Λ ^ m) := max_mul_of_nonneg _ _ hΛm
     _ < v g := max_lt ((hkey g m).trans_lt (by nlinarith)) h1
 
-theorem norm_tsumEval_map_sub_arcPoint_le [CompleteSpace P] (hη : ∀ g, ‖η g‖ = v g) (harc : IsConvergentArc η φ Λ) (hc' : 0 ≤ c')
+theorem norm_tsumEval_map_sub_arcPoint_le [CompleteSpace P] (_ : ∀ g, ‖η g‖ = v g) (harc : IsConvergentArc η φ Λ) (hc' : 0 ≤ c')
     (hkey : ∀ g m, ‖η (familyCoeff θ m g) - PowerSeries.coeff m (φ g)‖ * Λ ^ m ≤ c' * v g)
     (hnull : ∀ g, WeightedCoeffTendstoZero Λ (PowerSeries.map (η : K →+* P) (θ g))) (g : K) {b : P} (hb : ‖b‖ ≤ Λ) :
     ‖tsumEval (PowerSeries.map (η : K →+* P) (θ g)) b - arcPoint φ b g‖ ≤ c' * v g := by
@@ -83,9 +85,9 @@ theorem exists_familyCoeff_ge_of_isNonNullArc [CompleteSpace P] (hη : ∀ g, �
   refine norm_tsumEval_le hΛ.le (by positivity) (fun m => ?_) hb
   have hΛm : 0 ≤ Λ ^ m := pow_nonneg hΛ.le m
   rcases Nat.eq_zero_or_pos m with rfl | hm
-  · rw [map_sub, PowerSeries.coeff_C, if_pos rfl, harc.const, sub_self, norm_zero, zero_mul]
+  · rw [map_sub, PowerSeries.coeff_C, ite_eq_left rfl, harc.const, sub_self, norm_zero, zero_mul]
     positivity
-  rw [map_sub, PowerSeries.coeff_C, if_neg hm.ne', sub_zero]
+  rw [map_sub, PowerSeries.coeff_C, ite_eq_right hm.ne', sub_zero]
   have h2 : ‖η (familyCoeff θ m h)‖ * Λ ^ m ≤ r * v h := by
     by_cases h0 : h = 0
     · simp [h0, familyCoeff]

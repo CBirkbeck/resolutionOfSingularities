@@ -88,7 +88,7 @@ lemma preserves_expansion_and_radius_mem_of_chartAlgebra_le (hB : SubalgebraSpec
 
 lemma closureIdeal_self (ξ : Subalgebra k K) : closureIdeal ξ ξ = nonUnitsIn ξ := by
   ext f
-  simp only [closureIdeal, nonUnitsIn, Set.mem_setOf_eq]
+  simp only [closureIdeal, nonUnitsIn, Set.mem_ofPred_eq]
   exact ⟨fun h => h.2 le_rfl, fun h => ⟨h.1, fun _ => h⟩⟩
 
 lemma presentation_mem_presentationsAt_of_mem_spec {X : BirationalSpace k K} (m : PresentationFamily X) (i : m.ι) {R : Subalgebra k K} (h : R ∈ spec (m.A i)) :

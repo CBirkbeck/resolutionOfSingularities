@@ -15,6 +15,7 @@ lemma norm_finsum_mul_le {ι : Type*} (t : ι → P) (hfin : (Function.support t
   rw [finsum_eq_sum t hfin]
   exact norm_sum_mul_le _ _ hc hC fun i _ => h i
 
+omit [IsUltrametricDist P] in
 lemma coeff_subst_eq_finsum {ζ : Fin j → PowerSeries P} (hζ0 : ∀ m, PowerSeries.constantCoeff (ζ m) = 0)
     (F : MvPowerSeries (Fin j) P) (n : ℕ) :
     PowerSeries.coeff n (subst ζ F : PowerSeries P) =

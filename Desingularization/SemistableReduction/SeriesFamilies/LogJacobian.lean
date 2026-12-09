@@ -38,14 +38,14 @@ theorem isUnitIn_det_logJacobian_torus_ball {σ : Type} [Fintype σ] [DecidableE
     fun a => Finsupp.single_ne_zero.2 one_ne_zero
   have h21 : M.toBlocks₂₁ = 0 := by
     ext r j
-    simp only [Matrix.toBlocks₂₁, hM, Matrix.of_apply, Sum.elim_inr, Sum.elim_inl, if_true, Matrix.zero_apply]
-    rw [coeff_C_mul, hqb, hqT, coeff_C, if_neg (hsne _), mul_zero]
+    simp only [Matrix.toBlocks₂₁, hM, Matrix.of_apply, Sum.elim_inr, Sum.elim_inl, ite_true, Matrix.zero_apply]
+    rw [coeff_C_mul, hqb, hqT, coeff_C, ite_eq_right (hsne _), mul_zero]
   have h22 : M.toBlocks₂₂ = 1 := by
     ext r l
-    simp only [Matrix.toBlocks₂₂, hM, Matrix.of_apply, Sum.elim_inr, if_true, Matrix.one_apply_eq,
+    simp only [Matrix.toBlocks₂₂, hM, Matrix.of_apply, Sum.elim_inr, ite_true, Matrix.one_apply_eq,
       Subsingleton.elim r l]
     rw [coeff_C_mul, htb, htT, coeff_C_mul, map_add, coeff_one,
-      if_neg (Finsupp.single_ne_zero.2 one_ne_zero), coeff_X, if_pos rfl, zero_add, mul_one,
+      ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), coeff_X, ite_eq_left rfl, zero_add, mul_one,
       inv_mul_cancel₀ hT.2.1]
   have h11 : M.toBlocks₁₁ = T • (1 : Matrix σ σ K) := by
     ext j j'
@@ -60,18 +60,18 @@ theorem isUnitIn_det_logJacobian_torus_ball {σ : Type} [Fintype σ] [DecidableE
       by_cases h : j = j'
       · subst h
         simp
-      · rw [if_neg h, if_neg]
+      · rw [ite_eq_right h, ite_eq_right]
         intro h'
         exact h (e.symm.injective (Finsupp.single_left_injective one_ne_zero h').symm)
     have hc1 : coeff (Finsupp.single (e.symm j') 1) (1 : MvPowerSeries (Fin q.N) K) = 0 := by
-      rw [coeff_one, if_neg (hsne _)]
+      rw [coeff_one, ite_eq_right (hsne _)]
     have hcC : coeff (Finsupp.single (e.symm j') 1) (C (x' j) : MvPowerSeries (Fin q.N) K) = 0 := by
-      rw [coeff_C, if_neg (hsne _)]
+      rw [coeff_C, ite_eq_right (hsne _)]
     by_cases hε : ε j = true
-    · rw [if_pos hε] at hqj ⊢
+    · rw [ite_eq_left hε] at hqj ⊢
       rw [coeff_C_mul, hqb, hqj, coeff_C_mul, map_add, hc1, coeff_C_mul, hX, zero_add,
         ← mul_assoc, inv_mul_cancel₀ (hx0 j hε), one_mul]
-    · rw [if_neg hε] at hqj ⊢
+    · rw [ite_eq_right hε] at hqj ⊢
       rw [hqb, hqj, map_add, hcC, coeff_C_mul, hX, zero_add]
   rw [← Matrix.fromBlocks_toBlocks M, h21, h11, h22, Matrix.det_fromBlocks_zero₂₁, Matrix.det_smul,
     Matrix.det_one, Matrix.det_one, mul_one, mul_one]

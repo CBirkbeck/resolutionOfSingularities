@@ -13,6 +13,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K]
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable (Vp : PerfectCompleteValuation p O) {n₀ : ℕ} (t : Fin n₀ → Λ) {j : ℕ} (F : EquivariantBoundaryVariety Λ K j)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleByPolyradius_X {m : ℕ} (ρ : Fin m → O) (i : Fin m) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.rescaleByPolyradius ρ (X i : MvPowerSeries (Fin m) (WittVector p O)) =
       algebraMap (WittVector p O) _ (WittVector.teichmuller p (ρ i)) * X i := by

@@ -5,6 +5,7 @@ namespace Desingularization.SemistableReduction.AffinoidFrames.IndependentSpans
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] (K' : Subfield P) {K : Type*} (η : K → P)
 
+omit [IsUltrametricDist P] in
 theorem exists_extend_linearIndependent_spanning {r : ℕ} (h₀ : Fin r → K) (hind0 : LinearIndependentOver K' (fun i => η (h₀ i))) (S : Finset K) :
     ∃ (M : ℕ) (hr : r ≤ M) (h : Fin M → K), (∀ s, h (Fin.castLE hr s) = h₀ s) ∧
       LinearIndependentOver K' (fun i => η (h i)) ∧
@@ -41,12 +42,12 @@ theorem exists_extend_linearIndependent_spanning {r : ℕ} (h₀ : Fin r → K) 
         refine Fin.lastCases hl (fun i => ?_) i
         exact hind (fun i => c i.castSucc) (fun i => hc _) h0' i
       · rcases Finset.mem_insert.1 hg' with rfl | hg'
-        · refine ⟨snoc 0 1, fun i => Fin.lastCases (by simpa using K'.one_mem)
-            (fun i => by simpa using K'.zero_mem) i, ?_⟩
+        · refine ⟨snoc 0 1, fun i => Fin.lastCases (by simp)
+            (fun i => by simp) i, ?_⟩
           rw [Fin.sum_univ_castSucc]
           simp
         · obtain ⟨c, hc, hce⟩ := hspan g' hg'
-          refine ⟨snoc c 0, fun i => Fin.lastCases (by simpa using K'.zero_mem)
+          refine ⟨snoc c 0, fun i => Fin.lastCases (by simp)
             (fun i => by simpa using hc i) i, ?_⟩
           rw [Fin.sum_univ_castSucc]
           simp [hce]

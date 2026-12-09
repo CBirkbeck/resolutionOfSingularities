@@ -84,6 +84,7 @@ namespace TorsorHypotheses
 variable (c : TorsorHypotheses F₁ A₁ E α B x lam AA₀ G₂)
 include c
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem torusFiberCoords_ne_zero {x' : Fin r → K₁} (hx : ∀ i, x' i ≠ 0) (i : Fin r) : torusFiberCoords x' lam i ≠ 0 :=
   div_ne_zero (c.ind.ne_zero i) ((map_ne_zero _).2 (hx i))
 
@@ -96,15 +97,19 @@ theorem isNormalAffineChart_laurentChart_of_isLocalEquationChart {B' : Subalgebr
   c.hL K₁ K₂ r (torusFiberCoords x' lam) B' (algebraicIndependent_div_algebraMap c.ind x' (fun i => (h.2.2.2.1 i).2.1))
     (adjoin_range_div_algebraMap_eq_top c.top x' (fun i => (h.2.2.2.1 i).2.1)) h.1
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem isLocalEquationChart (a : Fin N) : IsLocalEquationChart F₁.G (spec A₁) (pullback F₁.X F₁.π) E α (B a) (x a) := c.dd.2.2.2.1 a
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem exists_mem_spec_laurentChart {R : Subalgebra Λ K₂} (hR : R ∈ spec AA₀) :
     ∃ a, R ∈ spec (laurentChart (B a) (torusFiberCoords (x a) lam)) := by
   rw [c.spec_eq] at hR; exact Set.mem_iUnion.1 hR
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem spec_laurentChart_subset (a : Fin N) : spec (laurentChart (B a) (torusFiberCoords (x a) lam)) ⊆ spec AA₀ := by
   rw [c.spec_eq]; exact Set.subset_iUnion (fun a => spec (laurentChart (B a) (torusFiberCoords (x a) lam))) a
 
+omit [FaithfulSMul Λ K₁] in
 theorem coord_mem (i : Fin r) : lam i ∈ AA₀ := by
   refine (c.hb.mem_local).2 (fun R hR => ?_)
   obtain ⟨a, ha⟩ := c.exists_mem_spec_laurentChart hR
@@ -115,12 +120,15 @@ theorem coord_mem (i : Fin r) : lam i ∈ AA₀ := by
   rw [this]
   exact hle (mul_mem (mem_laurentChart _ _ i) (algebraMap_mem_laurentChart _ ((c.isLocalEquationChart a).2.2.2.1 i).1))
 
+omit [FaithfulSMul Λ K₁] in
 theorem prod_pow_mem : ∏ i, lam i ^ α i ∈ AA₀ :=
   Subalgebra.prod_mem _ (fun i _ => Subalgebra.pow_mem _ (c.coord_mem i) _)
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem prod_pow_ne_zero : ∏ i, lam i ^ α i ≠ 0 :=
   Finset.prod_ne_zero_iff.2 (fun i _ => pow_ne_zero _ (c.ind.ne_zero i))
 
+omit [FaithfulSMul Λ K₁] [FaithfulSMul Λ K₂] in
 theorem spec_subset_space_of_isLocalEquationChart {B' : Subalgebra Λ K₁} {x' : Fin r → K₁} (h : IsLocalEquationChart F₁.G (spec A₁) (pullback F₁.X F₁.π) E α B' x') :
     spec B' ⊆ F₁.X := c.X₁ ▸ h.2.2.1
 

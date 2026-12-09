@@ -10,6 +10,7 @@ open IsLocalRing Desingularization.LogResolution.ExistenceOfResolution.ToricExte
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_common_denominator {A R : Subalgebra Λ K} (hloc : IsLocalizationOf A R) {ι : Type} [Fintype ι] (x : ι → K) (hx : ∀ i, x i ∈ R) :
     ∃ s ∈ A, IsUnitIn R s ∧ ∀ i, x i ∈ away A s := by
   classical
@@ -27,6 +28,7 @@ theorem exists_common_denominator {A R : Subalgebra Λ K} (hloc : IsLocalization
     rw [e]
     exact mul_mem (AwayLocalization.le_away A _ (mul_mem (ha i) (prod_mem fun j _ => hb j))) (AwayLocalization.inv_mem_away A _)
 
+omit [FaithfulSMul Λ K] in
 theorem away_le_away_mul {A : Subalgebra Λ K} {s b : K} (hb : b ∈ A) (h0 : s * b ≠ 0) : away A s ≤ away A (s * b) := by
   refine AwayLocalization.away_le (AwayLocalization.le_away A _) ?_
   have hb0 : b ≠ 0 := right_ne_zero_of_mul h0
@@ -39,20 +41,23 @@ noncomputable def awayQuotientMapOfLe (A : Subalgebra Λ K) {s t e : K} (hle : a
     rw [Ideal.span_le, Set.singleton_subset_iff]
     exact Ideal.mem_comap.mpr (Ideal.subset_span rfl))
 
+omit [FaithfulSMul Λ K] in
 theorem awayQuotientMapOfLe_mk (A : Subalgebra Λ K) {s t e : K} (hle : away A s ≤ away A t) (he : e ∈ away A s) (x : away A s) :
     awayQuotientMapOfLe A hle he (Ideal.Quotient.mk _ x) = Ideal.Quotient.mk _ (Subalgebra.inclusion hle x) :=
   Ideal.quotientMap_mk
 
+omit [FaithfulSMul Λ K] in
 theorem mul_pow_mem_away_of_mul_pow_mul_mem {A : Subalgebra Λ K} {s b y : K} (hs0 : s ≠ 0) (m : ℕ) (hm : (s * b) ^ m * y ∈ A) :
     y * b ^ m ∈ away A s := by
   have h1 : s ^ m * (s⁻¹) ^ m = 1 := by rw [← mul_pow, mul_inv_cancel₀ hs0, one_pow]
   have e : y * b ^ m = ((s * b) ^ m * y) * (s⁻¹) ^ m := by linear_combination (-(y * b ^ m)) * h1
   rw [e]; exact mul_mem (AwayLocalization.le_away A _ hm) (pow_mem (AwayLocalization.inv_mem_away A _) m)
 
+omit [FaithfulSMul Λ K] in
 theorem isLocalization_away_awayQuotientMapOfLe (A : Subalgebra Λ K) {s b e : K} (hs : s ∈ A) (hb : b ∈ A) (h0 : s * b ≠ 0) (he : e ∈ away A s) :
     @IsLocalization.Away _ _ (Ideal.Quotient.mk (Ideal.span {(⟨e, he⟩ : away A s)}) ⟨b, AwayLocalization.le_away A s hb⟩) _ _
       (awayQuotientMapOfLe A (away_le_away_mul hb h0) he).toAlgebra := by
-  letI := (awayQuotientMapOfLe A (away_le_away_mul hb h0) he).toAlgebra
+  let := (awayQuotientMapOfLe A (away_le_away_mul hb h0) he).toAlgebra
   have hs0 : s ≠ 0 := left_ne_zero_of_mul h0
   have hb0 : b ≠ 0 := right_ne_zero_of_mul h0
   have hsbA : s * b ∈ A := A.mul_mem hs hb

@@ -124,7 +124,7 @@ theorem starSubdivisionLowersMultiplicity (k : Type u) [Field k] (hB : Subalgebr
     by_cases hRη : R ≤ η
     · exfalso
       have htop := (hL.snc K X π₀ V hG R hR).1 hsnc
-      letI : Fintype (components V (Desingularization.LogRegularModels.pullback X π₀) R) := (hL.fin K X π₀ V hG R hR).fintype
+      let : Fintype (components V (Desingularization.LogRegularModels.pullback X π₀) R) := (hL.fin K X π₀ V hG R hR).fintype
       have hsubη : components V (Desingularization.LogRegularModels.pullback X π₀) η ⊆ components V (Desingularization.LogRegularModels.pullback X π₀) R := fun ξ h => ⟨h.1, hRη.trans h.2.1, h.2.2⟩
       obtain ⟨ξ₀, hξ₀⟩ := Set.nonempty_of_ncard_ne_zero (by omega : (_root_.Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.components V (_root_.Desingularization.LogRegularModels.pullback X π₀) η).ncard ≠ 0)
       have hint := forall_mem_closure_weightedSum_int (extendWeightsByZero (W := V) (R := R) w) (tropicalization V (Desingularization.LogRegularModels.pullback X π₀) R '' Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π₀) R)

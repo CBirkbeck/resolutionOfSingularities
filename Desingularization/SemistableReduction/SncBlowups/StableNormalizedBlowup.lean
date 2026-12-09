@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isStable_liesOver_normalizedBlowup (H : Hypotheses k) (hS : PrincipalizationCalculus k) (hLS : ExistsBlowupPrincipalizesGoodLocus k) (hLR : ExistsLogResolutionGoodLocus k) (A : LocalizedFrame k) (J I : Desingularization.LogRegularModels.IdealSheaf k A.K)
     (hJ : A.IsStable J) (hI : A.IsStable I) (hsee : ∀ w ∈ A.F.link, A.ModelBoundsTaylorNorm I J w) :
     ∃ I₁ a, A.IsStable I₁ ∧ A.IsStable a ∧ BirationalAlgebra.LiesOver (Desingularization.LogRegularModels.normalizedBlowup A.space a) (Desingularization.LogRegularModels.normalizedBlowup A.space I₁) ∧
@@ -22,6 +23,7 @@ theorem exists_isStable_liesOver_normalizedBlowup (H : Hypotheses k) (hS : Princ
   have gd : IsLogRegularAtCenterOnBlowup A.F I₁ w := (S I₁ I₁ A.unitIdeal hI₁ hI₁ h1).2.2.1 s2
   exact ⟨s2, gd, (hLS1 w hw).2 (hsee w hw), hLR1 w hw s2, e1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem eq_spanIn_one_of_one_mem_uniformizerIdeal (A : LocalizedFrame k) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) {R} (hR : R ∈ A.space) (h1 : (1 : A.K) ∈ A.uniformizerIdeal R) :
     J R = Desingularization.LogRegularModels.spanIn R {1} := by
   obtain ⟨n, hn⟩ := (hJ.2.2 R hR h1).2
@@ -33,6 +35,7 @@ theorem eq_spanIn_one_of_one_mem_uniformizerIdeal (A : LocalizedFrame k) {J : De
   have : (⟨x, hx⟩ : R) • (1 : A.K) ∈ span R (J R) := smul_mem _ _ (subset_span hn)
   simpa [Subalgebra.smul_def, Desingularization.LogRegularModels.spanIn] using this
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isRegularWithNormalCrossings_and_isPrincipalAt_pullback (H : Hypotheses k) (hI : CoherentIdealProperties k) (hPt : SeminormPointProperties k) (hM : NormalizedBlowupModelProperties k) (hMonomialIdeal : MonomialIdealProperties k) (A : LocalizedFrame k) (J I₁ a : Desingularization.LogRegularModels.IdealSheaf k A.K)
     (hJ : A.IsStable J) (hI₁ : A.IsStable I₁) (ha : A.IsStable a) (hov : BirationalAlgebra.LiesOver (Desingularization.LogRegularModels.normalizedBlowup A.space a) (Desingularization.LogRegularModels.normalizedBlowup A.space I₁))
     (hsnc : ∀ R' ∈ Desingularization.LogRegularModels.normalizedBlowup A.space a, ∀ R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space I₁, Desingularization.LogRegularModels.Dominates R' R → Desingularization.LogRegularModels.IsLogRegular A.uniformizerIdeal R → Desingularization.LogRegularModels.IsRegularWithNormalCrossings A.uniformizerIdeal R')

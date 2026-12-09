@@ -196,6 +196,7 @@ end
 section
 variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] {ι : Type} [Fintype ι]
 
+omit [Fintype ι] in
 theorem map_zpow_eq_C_of_eq_C (αT : FractionRing (MvPolynomial ι K') →ₐ[k] MvPowerSeries Unit (FractionRing (MvPolynomial ι K')))
     (x : FractionRing (MvPolynomial ι K')) (hx : αT x = C x) (n : ℤ) : αT (x ^ n) = C (x ^ n) := by
   have hinv : ∀ y, αT y = C y → αT y⁻¹ = C y⁻¹ := by
@@ -262,23 +263,23 @@ theorem map_scaling_deformation_eq_rescale (hB : DeformationExtensionProperties 
     by_cases hj : j = l
     · subst hj
       cases hε : C.isMonomialIndex j
-      · simp only [hε, Bool.false_eq_true, if_false] at he
+      · simp only [hε, Bool.false_eq_true, ite_false] at he
         obtain ⟨g, hg⟩ := he
         rw [hσt g e hg, map_mul αT, map_laurentMonomial_eq_C αT hαT, hαc, hαt]
-        simp only [if_true, hε, Bool.false_eq_true, if_false, map_add, map_mul, MvPowerSeries.map_C,
+        simp only [ite_true, hε, Bool.false_eq_true, ite_false, map_add, map_mul, MvPowerSeries.map_C,
           MvPowerSeries.map_X, rescale_C, rescale_X_unit, RingHom.coe_coe, hσt g e hg]
         linear_combination (-(X () : MvPowerSeries Unit (FractionRing (MvPolynomial ι K')))) * hL
-      · simp only [hε, if_true] at he
+      · simp only [hε, ite_true] at he
         subst he
         obtain ⟨g, n, hg⟩ := ht j
         have hc : c = 1 := by simp [c, laurentMonomial]
         rw [hσt g n hg, map_mul αT, map_laurentMonomial_eq_C αT hαT, hαc, hαt, hc]
-        simp only [if_true, hε, map_add, map_mul, map_one, MvPowerSeries.map_C,
+        simp only [ite_true, hε, map_add, map_mul, map_one, MvPowerSeries.map_C,
           MvPowerSeries.map_X, rescale_C, rescale_X_unit, RingHom.coe_coe, hσt g n hg]
         ring
     · obtain ⟨g, n, hg⟩ := ht j
       rw [hσt g n hg, map_mul αT, map_laurentMonomial_eq_C αT hαT, hαc, hαt]
-      simp only [if_neg hj, map_mul, MvPowerSeries.map_C, rescale_C, RingHom.coe_coe,
+      simp only [ite_eq_right hj, map_mul, MvPowerSeries.map_C, rescale_C, RingHom.coe_coe,
         hσt g n hg]
 
 theorem directionHomogeneousWeights_of_regularChartLogCoord (hB : DeformationExtensionProperties k) (hR : RegularChartLogCoordCorrespondence k) : DirectionHomogeneousWeights k := by

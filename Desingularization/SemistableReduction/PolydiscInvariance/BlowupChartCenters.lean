@@ -11,7 +11,7 @@ variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K]
 def closedUnitBall (w : Desingularization.LogRegularModels.SeminormPoint k K) : Subalgebra k K where
   carrier := {f | f ∈ w.R ∧ w.v f ≤ 1}
   mul_mem' := fun {a b} ha hb => ⟨w.R.mul_mem ha.1 hb.1, by
-    rw [w.mul _ ha.1 _ hb.1]; exact mul_le_one₀ ha.2 (w.nonneg b) hb.2⟩
+    rw [w.mul _ ha.1 _ hb.1]; exact (mul_le_of_le_one_left (w.nonneg b) ha.2).trans hb.2⟩
   add_mem' := fun {a b} ha hb => ⟨w.R.add_mem ha.1 hb.1, (w.add _ ha.1 _ hb.1).trans (max_le ha.2 hb.2)⟩
   algebraMap_mem' := fun c => ⟨w.R.algebraMap_mem c, w.triv c⟩
 

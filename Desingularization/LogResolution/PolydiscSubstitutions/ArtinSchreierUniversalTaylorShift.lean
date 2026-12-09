@@ -9,14 +9,16 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] (p : ℕ) [hp : Fact p.Prime]
   [CharP P p]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem hasBoundedCoeffs_C (a : P) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (PowerSeries.C a : PowerSeries P) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C a
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem hasBoundedCoeffs_X : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (PowerSeries.X : PowerSeries P) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X ()
 
 theorem taylorShift_X_pow_sub_C_mul_X {S₀ : P} (hS : ‖S₀‖ < 1) (γ : P) :
     taylorShift S₀ (PowerSeries.X ^ p - PowerSeries.C γ * PowerSeries.X) =
       PowerSeries.C (S₀ ^ p - γ * S₀) + (PowerSeries.X ^ p - PowerSeries.C γ * PowerSeries.X) := by
-  haveI : CharP (PowerSeries P) p := charP_mvPowerSeries (σ := Unit) p
+  have : CharP (PowerSeries P) p := charP_mvPowerSeries (σ := Unit) p
   have hbX : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (PowerSeries.X : PowerSeries P) := hasBoundedCoeffs_X
   rw [taylorShift_sub hS (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow hbX p) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (hasBoundedCoeffs_C γ) hbX), taylorShift_pow hS hbX, taylorShift_C_mul hS γ hbX, taylorShift_X,
     add_pow_char, map_sub, map_pow, map_mul]
@@ -101,8 +103,8 @@ theorem isArtinSchreierUniversal_taylorShift {π c β ρ γ κ : P} {H g q e y :
   have hcs3 : PowerSeries.constantCoeff (PowerSeries.subst q' L') = 0 := by
     have := constantCoeff_subst hq'0' L'; rw [hL'0] at this; exact this
   have hCoeffOne := congrArg (PowerSeries.coeff 1) h3
-  rw [map_add, map_add, PowerSeries.coeff_C, PowerSeries.coeff_C, if_neg one_ne_zero, if_neg one_ne_zero,
-    zero_add, add_zero, PowerSeries.coeff_X, if_pos rfl, coeff_one_subst hq'0 hL'0] at hCoeffOne
+  rw [map_add, map_add, PowerSeries.coeff_C, PowerSeries.coeff_C, ite_eq_right one_ne_zero, ite_eq_right one_ne_zero,
+    zero_add, add_zero, PowerSeries.coeff_X, ite_eq_left rfl, coeff_one_subst hq'0 hL'0] at hCoeffOne
   have hq'1 : ‖PowerSeries.coeff 1 q'‖ = 1 := by
     refine le_antisymm ((coeffNormLeOne_powerSeries_iff q').1 hq'i 1) ?_
     have h4 := congrArg norm hCoeffOne

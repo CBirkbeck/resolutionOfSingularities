@@ -11,6 +11,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem restrictToChartRing_eq_comp_restrictPoint (P : adjoinTuple K a →ₐ[k] Ω) (j : Ω ≃ₐ[k] Ω) (hjP : ∀ f : adjoinTuple K a, j f = P f) :
     restrictToChartRing X.C₂ (secondChart_localRing_le_productChartRing X) (P.comp (Subalgebra.inclusion (productChartRing_le_adjoinTuple X))) =
       ((j : Ω →ₐ[k] Ω) : Ω →+* Ω).comp (restrictPoint K.val (chartSubring X.C₂)) := by

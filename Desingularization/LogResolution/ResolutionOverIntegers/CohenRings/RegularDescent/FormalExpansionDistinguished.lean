@@ -10,6 +10,7 @@ universe u w
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {n : ℕ} {S : Type w} [CommRing S]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem exists_isUnit_coord_pow_eq_teichmuller_mul (C : StrictLogChart p n S) (j : S →+* WittVector p O) (τ₀ : Fin n → O)
     (hL : ∀ i ∈ C.xs, ∃ w : WittVector p O, IsUnit w ∧ j (C.coord i) = WittVector.teichmuller p (τ₀ i) * w)
     (i : Fin n) :
@@ -81,6 +82,6 @@ theorem isLift_comp_formalExpansionMap (V : PerfectCompleteValuation p O) (C : S
   refine ⟨w * (1 + WittVector.teichmuller p (ε i)),
     hw.mul (CoordinatePower.isUnit_one_add_teichmuller V (ε i) (hψ.1 i)), ?_⟩
   show ψ (J (C.coord i)) = _
-  rw [comp_formalExpansionMap_coord_eq C j J hG ψ hψ i, StrictLogChart.logFactor, if_pos hi, he]; ring
+  rw [comp_formalExpansionMap_coord_eq C j J hG ψ hψ i, StrictLogChart.logFactor, ite_eq_left hi, he]; ring
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltNormEstimates

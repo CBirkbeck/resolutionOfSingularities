@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logBlowupPreservedByScalingMove (hBa : BirationalSubalgebras.SubalgebraSpecProperties k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (hK : BallFamilies.PreservationProperties k) (hA : BallFamilies.PowerSeriesMapProperties k)
     (hCF : BallAppending.CubeProperties k) (hKN : KeepsNormalizationOfKeeps k) (hCC : CentersOnCubesAndBlowups k) : GoodIdealOnSquareExists.LogBlowupPreservedByScalingMove k := by
   intro A B i ι _ v N hc I W w ζ z y₀ x σ _ τ hIst hWst hw hζ hres hz hy hx hLogBlowupPoint hτ hKz hMz hVz
@@ -44,7 +45,7 @@ theorem logBlowupPreservedByScalingMove (hBa : BirationalSubalgebras.SubalgebraS
   have hv0 : ∀ b, v b ≠ 0 := fun b => hc.indep.ne_zero b
   have hKB1 : Preserves τ (B1 : Set B.K) := by
     intro f hf
-    refine hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) τ (B := B1) (S := i '' (z : Set A.K) ∪ T1) ?_ f hf
+    refine hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩)) τ (B := B1) (S := i '' (z : Set A.K) ∪ T1) ?_ f hf
     rintro g (hg | ⟨b, rfl⟩ | ⟨b, rfl⟩)
     · exact hasCoeffsIn_mono (fun x hx => hzB1 hx) (hKz g (Subalgebra.mem_map.2 hg))
     · exact hasCoeffsIn_of_isUnitMultiple (hVz b) (Algebra.subset_adjoin (Or.inr (Or.inl ⟨b, rfl⟩))) hzB1
@@ -75,7 +76,7 @@ theorem logBlowupPreservedByScalingMove (hBa : BirationalSubalgebras.SubalgebraS
   have hyB3 : y₀ ≤ B3 := fun f hf => Algebra.subset_adjoin (Or.inl hf)
   have hKB3 : Preserves τ (B3 : Set B.K) := by
     intro f hf
-    refine hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) τ (B := B3) (S := (y₀ : Set B.K) ∪ E) ?_ f hf
+    refine hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl (Subalgebra.algebraMap_mem _ c))) τ (B := B3) (S := (y₀ : Set B.K) ∪ E) ?_ f hf
     rintro g (hg | hg)
     · exact hasCoeffsIn_mono (fun x hx => hyB3 hx) (hKy g hg)
     · obtain ⟨a, ha, b, hb, rfl⟩ := hE _ hg

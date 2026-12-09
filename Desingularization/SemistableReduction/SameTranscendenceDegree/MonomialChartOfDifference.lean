@@ -152,7 +152,7 @@ theorem exists_monomialChart_isMonomial_eval_sub {p : ℕ} (hw : ImmediateExtens
       rw [this]
       refine Valuation.map_add_lt _ hg1 ?_
       rw [map_mul]
-      exact mul_lt_one_of_nonneg_of_lt_one_left zero_le hμ1 hPr1
+      exact (mul_le_of_le_one_right zero_le hPr1).trans_lt hμ1
   have hζiR : ζ⁻¹ ∈ Rp := le_localizationAtCenterSubalgebra _ ((le_sup_left : adjoinUnitAndCoords ζ x' ≤ _) (inv_unit_mem_adjoinUnitAndCoords ζ x'))
   have hgdec : ∃ s ∈ Rp, ∃ s' ∈ Rp, g = s * h.eval ζ + (∏ i, x' i) * s' := by
     refine ⟨ζ⁻¹ ^ bq, pow_mem hζiR _, -(ζ⁻¹ ^ bq * (P0 + r1)),

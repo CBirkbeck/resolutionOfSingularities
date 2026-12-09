@@ -12,6 +12,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 lemma exists_isUnitIn_div_monomial {π : IdealSheaf k K} {A' : Subalgebra k K} {r : ℕ}
     {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} (hL : IsToricChart π A' e Q) {ξ : Subalgebra k K} (hξA' : ξ ∈ spec A') {m : K}
     (hm : m ∈ boundaryMonoid π ξ) : ∃ a ∈ Q, IsUnitIn ξ (m / Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e a) := by

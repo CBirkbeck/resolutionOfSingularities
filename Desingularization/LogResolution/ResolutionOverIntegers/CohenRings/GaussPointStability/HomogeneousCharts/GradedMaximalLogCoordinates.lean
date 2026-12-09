@@ -9,6 +9,7 @@ section
 variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] [Algebra k K''] [Algebra K' K'']
   [IsScalarTower k K' K''] [FaithfulSMul k K''] {T : K''} {E : Subalgebra k K''} [GradedRing (weightSubmodule (K' := K') T E)]
 
+omit [FaithfulSMul k K''] in
 theorem sub_one_not_mem_of_mem_weight_ne_zero {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) {w : ℤ} (hw : w ≠ 0) {ν : E}
     (hν : ν ∈ (weightSubmodule (K' := K') T E) w)
     (hνm : ν ∉ mm) : ν - 1 ∉ mm := by

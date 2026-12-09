@@ -16,8 +16,10 @@ def topologicalClosure (L : IntermediateField k Ω) : IntermediateField k Ω :=
     algebraMap_mem' := fun c => subset_closure (L.algebraMap_mem c)
     inv_mem' := fun _ hx => L.toSubfield.topologicalClosure.inv_mem hx }
 
+omit [IsUltrametricDist Ω] in
 theorem le_topologicalClosure (L : IntermediateField k Ω) : L ≤ topologicalClosure L := fun _ hx => subset_closure hx
 
+omit [IsUltrametricDist Ω] in
 theorem isClosed_topologicalClosure (L : IntermediateField k Ω) : IsClosed ((topologicalClosure L : IntermediateField k Ω) : Set Ω) :=
   isClosed_closure
 
@@ -27,8 +29,8 @@ theorem exists_derivation_topologicalClosure_extend [CompleteSpace Ω] (L : Inte
       ∀ g : topologicalClosure L, ‖D' g‖₊ ≤ M * ‖(g : Ω)‖₊ := by
   set ι : L → topologicalClosure L := fun f => ⟨f, le_topologicalClosure L f.2⟩ with hι
   have hui : IsUniformInducing ι := by
-    refine IsUniformInducing.of_comp (g := ((↑) : topologicalClosure L → Ω)) ?_ uniformContinuous_subtype_val ?_
-    · exact uniformContinuous_subtype_val.subtype_mk _
+    refine IsUniformInducing.of_comp (g := ((↑) : topologicalClosure L → Ω)) ?_ uniformContinuous_subtypeVal ?_
+    · exact uniformContinuous_subtypeVal.subtype_mk _
     · exact isUniformInducing_val (L : Set Ω)
   have hdr : DenseRange ι := by
     intro g
@@ -51,7 +53,7 @@ theorem exists_derivation_topologicalClosure_extend [CompleteSpace Ω] (L : Inte
   set E := (hui.isDenseInducing hdr).extend (fun f : L => D f) with hEdef
   have hEι : ∀ f, E (ι f) = D f := uniformly_extend_of_ind hui hdr huc
   have hEc : Continuous E := (uniformContinuous_uniformly_extend hui hdr huc).continuous
-  have hcv : Continuous ((↑) : topologicalClosure L → Ω) := continuous_subtype_val
+  have hcv : Continuous ((↑) : topologicalClosure L → Ω) := continuous_subtypeVal
   have hadd : ∀ a b, E (a + b) = E a + E b := by
     intro a b
     refine DenseRange.induction_on₂ hdr (p := fun a b => E (a + b) = E a + E b)
@@ -85,7 +87,7 @@ theorem exists_derivation_topologicalClosure_extend [CompleteSpace Ω] (L : Inte
     rw [this]; exact hEι f
   · show ‖E g‖₊ ≤ M * ‖(g : Ω)‖₊
     refine DenseRange.induction_on hdr (p := fun a : topologicalClosure L => ‖E a‖₊ ≤ M * ‖(a : Ω)‖₊) g
-      (isClosed_le (continuous_nnnorm.comp hEc) (continuous_const.mul (continuous_nnnorm.comp hcv))) ?_
+      (isClosed_le (continuous_nnNorm.comp hEc) (continuous_const.mul (continuous_nnNorm.comp hcv))) ?_
     intro f
     rw [hEι]; exact hD f
 

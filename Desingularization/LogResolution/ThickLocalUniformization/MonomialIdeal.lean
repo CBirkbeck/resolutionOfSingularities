@@ -121,9 +121,9 @@ theorem exists_superset_hasUnitExpansion_succ (hm : ∀ f, ¬ IsUnit f → f ∈
     · simpa [h] using ha γ h
     · simpa [h] using (Finset.mem_filter.1 ((Finset.mem_union.1 hγ).resolve_left h)).2
   · have e1 : ∑ γ ∈ T, (if γ ∈ T then a γ else b' γ) * monomial z γ = ∑ γ ∈ T, a γ * monomial z γ :=
-      Finset.sum_congr rfl fun γ h => by rw [if_pos h]
+      Finset.sum_congr rfl fun γ h => by rw [ite_eq_left h]
     have e2 : ∑ γ ∈ U, (if γ ∈ T then a γ else b' γ) * monomial z γ = ∑ γ ∈ U, b' γ * monomial z γ :=
-      Finset.sum_congr rfl fun γ h => by rw [if_neg (Finset.disjoint_right.1 hd h)]
+      Finset.sum_congr rfl fun γ h => by rw [ite_eq_right (Finset.disjoint_right.1 hd h)]
     simp only []
     rw [Finset.sum_union hd, e1, e2, ← sub_sub, ← hb',
       ← Finset.sum_filter_add_sum_filter_not A (fun γ => IsUnit (b' γ)), add_sub_cancel_left]

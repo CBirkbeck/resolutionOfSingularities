@@ -11,6 +11,7 @@ open Desingularization.SemistableReduction.FormalFlows Desingularization.Henseli
 universe u
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem trdeg_adjoinTuple_finite (K : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) (hK : Algebra.EssFiniteType k K) :
     Algebra.trdeg k (adjoinTuple K a) < Cardinal.aleph0 := by
   have hfg : K.FG := essFiniteType_iff.1 hK
@@ -22,7 +23,7 @@ theorem apply_eq_of_mem_henselization (L : IntermediateField k Ω) (j j' : Ω �
     (hj' : ∀ z, ‖j' z‖ = ‖z‖) (h : ∀ f ∈ L, j f = j' f) : ∀ x ∈ Desingularization.henselization (normValuation Ω) L, j x = j' x := by
   intro x hx
   by_contra hne
-  have hpos : 0 < ‖j x - j' x‖₊ := nnnorm_pos.2 (sub_ne_zero.2 hne)
+  have hpos : 0 < ‖j x - j' x‖₊ := nnNorm_pos.2 (sub_ne_zero.2 hne)
   obtain ⟨c, hc, hc'⟩ := hx.2 _ hpos
   have hlt : ‖x - c‖₊ < ‖j x - j' x‖₊ := hc'
   have e : j x - j' x = j (x - c) - j' (x - c) := by

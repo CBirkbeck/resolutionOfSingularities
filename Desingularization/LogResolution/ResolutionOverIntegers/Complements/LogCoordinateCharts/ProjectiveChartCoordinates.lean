@@ -81,6 +81,7 @@ noncomputable def chartEquivMvPolynomial {FY : EquivariantBoundaryVariety Λ KY 
     MvPolynomial (Fin N) Λ ≃ₐ[Λ] projectiveChart (k := Λ) s a :=
   (algebraicIndependent_chartCoords h a).aevalEquiv.trans (Subalgebra.equivOfEq _ _ (projectiveChart_eq_adjoin_chartCoords h.1 a).symm)
 
+omit [IsDomain Λ] in
 theorem isFractionField_projectiveChart {FY : EquivariantBoundaryVariety Λ KY 0} {s : Fin (N + 1) → KY} (h : IsOpenInProjectiveSpaceWith FY N s) (a : Fin (N + 1)) :
     IsFractionField (projectiveChart (k := Λ) s a) :=
   isFractionField_projectiveChart_of_isFractionField h.1 (b := 0) (fun x => h.2.2.2 x) a

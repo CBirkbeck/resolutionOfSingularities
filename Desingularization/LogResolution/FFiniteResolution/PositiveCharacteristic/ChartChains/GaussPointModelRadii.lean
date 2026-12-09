@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_radii_gaussPointModel_of_isCube (hL : CommutativeAlgebraHypotheses k) (hC : OrderCalculus k) (hFC : FamilyHypotheses k) (hFL : FamilyProperties k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) (hG : GaussExtensionProperties k)
     (hR : RegularChartLogCoord k) (hCC : CentersOnCubesAndBlowups k) (hMA : ExistsStableIdealOfDominatedBlowupChartPoint k) (hTK : TorusPreservesSpanOfWeightBasis k) (hGC : GaussPointsOfCubes k)
     (hLocalNormAdjoin : LocalRingOfNormalizationAdjoinTrans k) (hVA : IndependentVarsAppend k) (hCancel : CubeCancellation k) {n : ℕ} (hDirectionConclusion : DirectionConclusionOfBallInvariant k n) (hGaussExtInvariantUnderBall : GaussExtensionInvariantUnderBall k)
@@ -57,7 +58,7 @@ theorem exists_radii_gaussPointModel_of_isCube (hL : CommutativeAlgebraHypothese
   have hη't : η' ∈ AU.F.tube AU.space := by
     refine ((hGC A₀ AU iU _ u NU hcU).2 η η' cU hIn.mem.1 (fun a => ⟨?_, ?_⟩) hgU).1
     · have hnm : A₀.idealNorm A₀.F.π η = Real.exp (-1) := hIn.mem.2
-      rw [hnm, ← Real.exp_nat_mul]
+      rw [hnm, ← Real.exp_natCast_mul]
       rcases a with a | b
       · show Real.exp (((1 : ℕ) : ℝ) * -1) ≤ X.r a.1 a.2
         simpa using (hr a).1.le
@@ -220,7 +221,7 @@ theorem exists_radii_gaussPointModel_of_isCube (hL : CommutativeAlgebraHypothese
   have hgz : i p₀ ∈ C.R := hR'z (hiR _ hRcn_p₀)
   have hxR := prod_logCoord_mem hR C
   have hg1 : i p₀ ∈ radicalIn C.R {∏ t, C.x t} := by
-    have hxm : ∏ t, C.x t ∈ monomials (principalIdeal Pf) C.R := (hmono _ hxR).2 (by simpa using isMonomial_prod_logCoord_pow hR C (fun _ => 1))
+    have hxm : ∏ t, C.x t ∈ monomials (principalIdeal Pf) C.R := (hmono _ hxR).2 (by simpa using isMonomial_prod_logCoord_pow C (fun _ => 1))
     have h1 := ((mem_monomials_principalIdeal_iff hPfz).1 hxm).2.2
     exact mem_radicalIn_singleton_trans (mem_radicalIn_singleton_iff.2 ⟨hgz, mm, r₀, hR'z hr₀R', hpow⟩) h1
   have hg2 : ∏ t, C.x t ∈ radicalIn C.R {i p₀} := by

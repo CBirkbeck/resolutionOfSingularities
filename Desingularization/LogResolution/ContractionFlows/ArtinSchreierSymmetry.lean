@@ -55,6 +55,7 @@ lemma subst_artinSchreierLevelMap_eq_iff_subst_artinSchreierSubst {p : ℕ} [Fac
   · intro h m
     rw [K m, funext h, ← subst_subst (fun n => (hrd n).2) hw0, I2 m, subst_X_of_constantCoeff_eq_zero hw0]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_symm_map (g : P ≃+* P) {σ : Type} (f : MvPowerSeries σ P) :
     map (g.symm : P →+* P) (map (g : P →+* P) f) = f := by
   ext I; simp
@@ -148,6 +149,7 @@ lemma exists_mvTaylorShiftSubConst_transport_of_symmetry {G : Fin j → Desingul
   have h3 := congrArg (map (g.symm : P →+* P)) (Cancel m)
   exact h1.symm.trans (h3.trans (map_symm_map g (V m)))
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeffWeightedTendstoZero_of_coeff_eq_of_pos {f g : PowerSeries P} {r : ℝ} (hf : CoeffWeightedTendstoZero f r)
     (h : ∀ n, 0 < n → PowerSeries.coeff n g = PowerSeries.coeff n f) : CoeffWeightedTendstoZero g r := by
   unfold CoeffWeightedTendstoZero at *
@@ -155,6 +157,7 @@ lemma coeffWeightedTendstoZero_of_coeff_eq_of_pos {f g : PowerSeries P} {r : ℝ
   filter_upwards [Filter.eventually_gt_atTop 0] with n hn
   rw [h n hn]
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma norm_coeff_mul_pow_le_of_coeffNormLeOne {f : PowerSeries P} (hf : CoeffNormLeOne f) (hf0 : PowerSeries.constantCoeff f = 0) {r : ℝ}
     (hr : 0 ≤ r) (hr1 : r ≤ 1) (n : ℕ) : ‖PowerSeries.coeff n f‖ * r ^ n ≤ r := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -163,6 +166,7 @@ lemma norm_coeff_mul_pow_le_of_coeffNormLeOne {f : PowerSeries P} (hf : CoeffNor
           mul_le_mul_of_nonneg_right (WeightedCoefficientBound.norm_coeff_le_one_of_coeffNormLeOne hf n) (by positivity)
       _ ≤ r := by rw [one_mul]; exact pow_le_of_le_one hr hr1 hn.ne'
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_pow_char_sub_mul_eq {p : ℕ} [Fact p.Prime] [IsAlgClosed P] (c h : P) : ∃ y : P, y ^ p - c * y = h := by
   have hp2 := (Fact.out : p.Prime).two_le
   obtain ⟨y, hy⟩ := IsAlgClosed.exists_root
@@ -178,7 +182,7 @@ lemma exists_pow_char_sub_mul_eq {p : ℕ} [Fact p.Prime] [IsAlgClosed P] (c h :
 
 theorem artinSchreierSplitsOn_of_symmetry {p : ℕ} [Fact p.Prime] [CharP P p] [IsAlgClosed P] {v d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a : Fin j} {π : P}
     (hv : ∀ m, CoeffNormLeOne (v m) ∧ constantCoeff (v m) = 0) (hd : ∀ m, CoeffNormLeOne (d m) ∧ constantCoeff (d m) = 0)
-    (hvd : ∀ m, subst v (d m) = X m) (hdv : ∀ m, subst d (v m) = X m) (hπ : ‖π‖ < 1) (hπ0 : π ≠ 0)
+    (hvd : ∀ m, subst v (d m) = X m) (hdv : ∀ m, subst d (v m) = X m) (hπ : ‖π‖ < 1) (_ : π ≠ 0)
     {u : Fin j → PowerSeries P} (hu : ∀ m, CoeffNormLeOne (u m) ∧ PowerSeries.constantCoeff (u m) = 0)
     {g : P ≃+* P} (hg : IsIsometric g) {τl τ1 : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτl : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τl) (hτ1 : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ1)
     (c1 : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp τl (artinSchreierLevelMap p v a π m) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (fun l => map (g : P →+* P) (artinSchreierLevelMap p v a π l)) (τ1 m))
@@ -225,9 +229,9 @@ theorem artinSchreierSplitsOn_of_symmetry {p : ℕ} [Fact p.Prime] [CharP P p] [
     fun m => ⟨(coeffNormLeOne_mvTaylorShiftSubConst hx (hd m).1).1, (coeffNormLeOne_mvTaylorShiftSubConst hx (hd m).1).2.1⟩
   set ξ : Fin j → PowerSeries P := fun m => if m = a then η else
     (subst (fun l => taylorShiftSubConst T₀ (u l)) (mvTaylorShiftSubConst x (d m)) : PowerSeries P) with hξdef
-  have hξa : ξ a = η := if_pos rfl
+  have hξa : ξ a = η := ite_eq_left rfl
   have hξo : ∀ m, m ≠ a → ξ m = (subst (fun l => taylorShiftSubConst T₀ (u l)) (mvTaylorShiftSubConst x (d m)) : PowerSeries P) :=
-    fun m h => if_neg h
+    fun m h => ite_eq_right h
   have hξ0 : ∀ m, PowerSeries.constantCoeff (ξ m) = 0 := fun m => by
     by_cases h : m = a
     · rw [h, hξa]; exact hη0
@@ -261,7 +265,7 @@ theorem artinSchreierSplitsOn_of_symmetry {p : ℕ} [Fact p.Prime] [CharP P p] [
       PowerSeries.C (π ^ (p - 1)) * PowerSeries.map (g.symm : P →+* P) (subst w0 (F a) : PowerSeries P) =
       taylorShiftSubConst T₀' (subst u (d a) : PowerSeries P) := by
     have L1 := (subst_artinSchreierLevelMap_eq_iff_subst_artinSchreierSubst hπ1 hv hd hvd hdv hz' hξ'0 (fun m => (hru' m).2)).1 hL' a
-    rw [funext hzx', subst_artinSchreierSubst hξ'0, if_pos rfl] at L1
+    rw [funext hzx', subst_artinSchreierSubst hξ'0, ite_eq_left rfl] at L1
     exact L1.trans RC'.1.symm
   have hs0 : 0 < max sη r := lt_max_of_lt_right hr0
   have hs1 : max sη r < 1 := max_lt hsη1 hr1

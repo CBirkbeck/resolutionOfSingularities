@@ -17,7 +17,7 @@ lemma exists_isRestricted_subst_eq_of_approx [CompleteSpace P] {hv : Fin m → M
   have hcd : ∀ n k I, n ≤ k → ‖(G k).coeff I - (G n).coeff I‖ ≤ 1 / ((n : ℝ) + 1) := by
     intro n k I hnk
     have e1 := norm_coeff_le_supNorm_subst_polynomial h hc (G k - G n) I
-    rw [MvPolynomial.coeff_sub] at e1
+    rw [AddMonoidAlgebra.coeff_sub_apply] at e1
     refine e1.trans ?_
     rw [subst_coe, map_sub]
     have : MvPolynomial.aeval hv (G k) - MvPolynomial.aeval hv (G n) =
@@ -71,12 +71,13 @@ lemma exists_isRestricted_subst_eq_of_approx [CompleteSpace P] {hv : Fin m → M
 section
 variable {τ : Fin m → MvPowerSeries (Fin m) P}
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_subst_of_constantCoeff_eq_zero (h0 : ∀ l, constantCoeff (τ l) = 0) (f : MvPowerSeries (Fin m) P) :
     constantCoeff (subst τ f) = constantCoeff f := by
   classical
   rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst h0, ← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp,
     tsum_eq_single 0 (fun I hI => ?_)]
-  · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, if_pos rfl, mul_one, coeff_zero_eq_constantCoeff_apply]
+  · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, ite_eq_left rfl, mul_one, coeff_zero_eq_constantCoeff_apply]
   · have hd : (0 : Fin m →₀ ℕ).degree < I.degree := by
       rw [map_zero]; exact Nat.pos_of_ne_zero (by rwa [Ne, Finsupp.degree_eq_zero_iff])
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 I 0 hd, mul_zero]
@@ -97,9 +98,11 @@ lemma eq_single_of_degree_one {I : Fin m →₀ ℕ} (hI : I.degree = 1) : ∃ c
   rw [Finsupp.degree_eq_zero_iff, tsub_eq_zero_iff_le] at hdeg
   exact le_antisymm hdeg hle
 
+omit [IsUltrametricDist P] in
 lemma monomialSubst_single (c : Fin m) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ (Finsupp.single c 1) = τ c := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod_single_index]
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_subst (h0 : ∀ l, constantCoeff (τ l) = 0) (f : MvPowerSeries (Fin m) P)
     (b : Fin m) : coeff (Finsupp.single b 1) (subst τ f) =
       ∑ c, coeff (Finsupp.single c 1) f * coeff (Finsupp.single b 1) (τ c) := by
@@ -111,7 +114,7 @@ lemma coeff_single_subst (h0 : ∀ l, constantCoeff (τ l) = 0) (f : MvPowerSeri
     exact Finset.sum_congr rfl fun c _ => by rw [monomialSubst_single]
   · intro I hI
     rcases eq_or_ne I 0 with rfl | hI0
-    · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, if_neg (by simp), mul_zero]
+    · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, ite_eq_right (by simp), mul_zero]
     · have hdeg : 1 < I.degree := by
         rcases Nat.lt_or_ge 1 I.degree with h | h
         · exact h
@@ -121,6 +124,7 @@ lemma coeff_single_subst (h0 : ∀ l, constantCoeff (τ l) = 0) (f : MvPowerSeri
           exact hI (Finset.mem_image.2 ⟨c, Finset.mem_univ _, rfl⟩)
       rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 I _ (by rw [Finsupp.degree_single]; exact hdeg), mul_zero]
 
+omit [IsUltrametricDist P] in
 lemma jacobianAtOrigin_subst (h0 : ∀ l, constantCoeff (τ l) = 0) (F : Fin m → MvPowerSeries (Fin m) P) :
     jacobianAtOrigin (fun a => subst τ (F a)) = jacobianAtOrigin F * jacobianAtOrigin τ := by
   unfold jacobianAtOrigin

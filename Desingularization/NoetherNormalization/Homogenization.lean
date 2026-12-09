@@ -121,13 +121,13 @@ lemma isWeightedIntegral_of_isIntegral {N : ℕ} {a : L}
     have hi' : i ≤ s := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
     change ((p.coeff i : L[X]) * _).coeff _ = _
     rw [← hP i, mul_pow, ← Polynomial.C_pow, ← pow_mul, ← mul_assoc, Polynomial.coeff_mul_X_pow',
-      if_pos (by rw [mul_comm N i]; exact Nat.mul_le_mul_right N hi'), Polynomial.coeff_mul_C, homogenizationRingHom_apply,
+      ite_eq_left (by rw [mul_comm N i]; exact Nat.mul_le_mul_right N hi'), Polynomial.coeff_mul_C, homogenizationRingHom_apply,
       Polynomial.coeff_map, mul_comm N i, ← Nat.sub_mul]
   rw [Finset.sum_congr rfl hterm, Finset.sum_range_succ] at hc
   have hs : algebraMap _ L ((homogenization (P s)).coeff ((s - s) * N)) = 1 := by
     have h1 : (p.coeff s : L[X]) = 1 := by
       rw [show p.coeff s = 1 from hp]; rfl
-    rw [Nat.sub_self, zero_mul, ← Polynomial.coeff_map, ← homogenizationRingHom_apply, hP s, h1, Polynomial.coeff_one_zero]
+    rw [Nat.sub_self, zero_mul, ← Polynomial.coeff_map, ← homogenizationRingHom_apply, hP s, h1, AddMonoidAlgebra.coeff_one_zero]
   rw [hs, one_mul, add_comm] at hc
   rw [← hc, Fin.sum_univ_eq_sum_range (fun i => algebraMap _ L ((homogenization (P i)).coeff ((s - i) * N)) * a ^ i)]
 

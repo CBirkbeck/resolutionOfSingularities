@@ -14,10 +14,13 @@ theorem radiusPow_one {σ : Type} (d : σ →₀ ℕ) : radiusPow (fun _ => (1 :
 section
 variable {η : Desingularization.LogRegularModels.SeminormPoint k K} {P : K →ₐ[k] Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem toFun_eq_norm (hP : IsIsometricEmbedding η P) (f : K) : η.v f = ‖P f‖ := (hP.2 f).symm
 
+omit [IsUltrametricDist Ω] in
 theorem toFun_zero_of_isIsometricEmbedding (hP : IsIsometricEmbedding η P) : η.v 0 = 0 := by rw [toFun_eq_norm hP]; simp
 
+omit [IsUltrametricDist Ω] in
 theorem toFun_eq_zero_iff (hP : IsIsometricEmbedding η P) {f : K} : η.v f = 0 ↔ f = 0 := by
   rw [toFun_eq_norm hP, norm_eq_zero, _root_.map_eq_zero]
 
@@ -78,6 +81,7 @@ theorem mem_boundedAlgebraicSeries_of_isBoundedOnPolydisc {σ : Type} {F : MvPow
   · rw [Polynomial.coeff_map]; exact (q.coeff i).2
   · rw [Polynomial.eval_map, ← Polynomial.aeval_def]; exact hq
 
+omit [IsUltrametricDist Ω] in
 theorem C_mem_boundedAlgebraicSeriesAlgebra (hR : η.R = ⊤) (hP : IsIsometricEmbedding η P) {σ : Type} (f : K) : (C f : MvPowerSeries σ K) ∈ boundedAlgebraicSeriesAlgebra η σ := by
   classical
   refine Algebra.subset_adjoin (mem_boundedAlgebraicSeries_of_isBoundedOnPolydisc (t := η.v f) ⟨fun d => by rw [hR]; trivial, fun d => ?_⟩ ?_)
@@ -87,6 +91,7 @@ theorem C_mem_boundedAlgebraicSeriesAlgebra (hR : η.R = ⊤) (hP : IsIsometricE
   · exact isAlgebraic_algebraMap (⟨C f, Algebra.subset_adjoin (Or.inl ⟨f, trivial, rfl⟩)⟩ :
       polynomialSubalgebra (⊤ : Subalgebra k K) σ)
 
+omit [IsUltrametricDist Ω] in
 theorem X_mem_boundedAlgebraicSeriesAlgebra (hR : η.R = ⊤) (hP : IsIsometricEmbedding η P) {σ : Type} (i : σ) : (X i : MvPowerSeries σ K) ∈ boundedAlgebraicSeriesAlgebra η σ := by
   classical
   refine Algebra.subset_adjoin (mem_boundedAlgebraicSeries_of_isBoundedOnPolydisc (t := 1) ⟨fun d => by rw [hR]; trivial, fun d => ?_⟩ ?_)
@@ -96,6 +101,7 @@ theorem X_mem_boundedAlgebraicSeriesAlgebra (hR : η.R = ⊤) (hP : IsIsometricE
   · exact isAlgebraic_algebraMap (⟨X i, Algebra.subset_adjoin (Or.inr ⟨i, rfl⟩)⟩ :
       polynomialSubalgebra (⊤ : Subalgebra k K) σ)
 
+omit [IsUltrametricDist Ω] in
 theorem polynomialSubalgebra_le_boundedAlgebraicSeriesAlgebra (hR : η.R = ⊤) (hP : IsIsometricEmbedding η P) (S : Subalgebra k K) (σ : Type) :
     polynomialSubalgebra S σ ≤ boundedAlgebraicSeriesAlgebra η σ := by
   refine Algebra.adjoin_le ?_

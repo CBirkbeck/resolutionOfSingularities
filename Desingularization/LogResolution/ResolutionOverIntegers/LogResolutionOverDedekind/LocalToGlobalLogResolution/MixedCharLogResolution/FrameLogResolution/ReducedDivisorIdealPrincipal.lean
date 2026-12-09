@@ -63,7 +63,7 @@ theorem idealNorm_divisorIdeal_eq_zero (W : PointSpace k K) {Ds : Set (Subalgebr
     exact w.nonneg f
 
 theorem dominates_trans {R R' R'' : Subalgebra k K} (h1 : Dominates R'' R') (h2 : Dominates R' R) : Dominates R'' R :=
-  ⟨le_trans h2.1 h1.1, fun x hx => h1.2 (h2.2 hx)⟩
+  ⟨le_trans h2.1 h1.1, fun _ hx => h1.2 (h2.2 hx)⟩
 
 end
 

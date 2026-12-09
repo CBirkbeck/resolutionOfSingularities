@@ -52,6 +52,7 @@ lemma boundedSeriesAlgHom_apply (hadd : ∀ f g h, h.1 = f.1 + g.1 → ζ h = ζ
     (hC : ∀ (c : Kj) f, f.1 = C c → (ζ f : Q) = c) (f : boundedSeriesSubalgebra (σ := σ) Kj) :
     boundedSeriesAlgHom KKj ζ hadd hmul hC f = (ζ ⟨f.1, f.2⟩ : Q) := rfl
 
+omit [IsUltrametricDist Q] in
 lemma supNorm_map_subtype (f : MvPowerSeries σ Kj) : Desingularization.NonarchimedeanAnalysis.supNorm (MvPowerSeries.map Kj.subtype f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm
   congr 1
@@ -60,8 +61,9 @@ lemma coe_aeval_boundedSeriesSubalgebra (P : MvPolynomial (Fin 2) Kj) (x : Fin 2
     ((MvPolynomial.aeval x P : boundedSeriesSubalgebra (σ := σ) Kj) : MvPowerSeries σ Kj) =
       MvPolynomial.aeval (fun i => (x i : MvPowerSeries σ Kj)) P := by
   have := MvPolynomial.comp_aeval_apply (R := Kj) (boundedSeriesSubalgebra (σ := σ) Kj).val (f := x) P
-  simpa using this.symm
+  simp
 
+omit [IsUltrametricDist Q] in
 lemma map_subtype_aeval_homogenize (F : Polynomial Kj) (d : ℕ) (a b : MvPowerSeries σ Kj) :
     MvPowerSeries.map Kj.subtype (MvPolynomial.aeval ![a, b] (F.homogenize d)) =
       MvPolynomial.aeval ![MvPowerSeries.map Kj.subtype a, MvPowerSeries.map Kj.subtype b]
@@ -75,6 +77,7 @@ lemma map_subtype_aeval_homogenize (F : Polynomial Kj) (d : ℕ) (a b : MvPowerS
 
 variable [IsAlgClosed Q]
 
+omit [IsUltrametricDist Q] in
 lemma aeval_homogenize_eq_prod_sub_C_mul (F : Polynomial Q) (hm : F.Monic) (a b : MvPowerSeries σ Q) :
     MvPolynomial.aeval ![a, b] (F.homogenize F.natDegree) =
       (F.roots.map fun z => a - MvPowerSeries.C z * b).prod := by
@@ -87,7 +90,7 @@ lemma aeval_homogenize_eq_prod_sub_C_mul (F : Polynomial Q) (hm : F.Monic) (a b 
   refine Multiset.map_congr rfl fun z _ => ?_
   simp [MvPowerSeries.algebraMap_apply]
 
-omit [IsAlgClosed Q] in
+omit [IsAlgClosed Q] [IsUltrametricDist Q] in
 lemma isBounded_map_subtype {f : MvPowerSeries σ Kj} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (MvPowerSeries.map Kj.subtype f) := by
   obtain ⟨M, h⟩ := hf
   exact ⟨M, fun I => by simpa [MvPowerSeries.coeff_map] using h I⟩

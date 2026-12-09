@@ -30,7 +30,7 @@ theorem gauss_le_sSup_openMoves (V : PerfectCompleteValuation p O) : GaussNormEq
     rw [← hF] at key
     rw [hw.2]
     unfold TiltPoint.seminorm
-    rw [dif_pos hd, ← key, ExistsChartFormOfTiltPoint.norm_algebraMap]
+    rw [dite_eq_left hd, ← key, ExistsChartFormOfTiltPoint.norm_algebraMap]
   have hgauss : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.gaussNorm w (q.τ f) = ⨆ d, (V.v (coeff d F) : ℝ) := by
     unfold Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.gaussNorm; simp_rw [hwv]
   have hbdd : BddAbove (Set.range fun d => (V.v (coeff d F) : ℝ)) :=
@@ -46,7 +46,7 @@ theorem gauss_le_sSup_openMoves (V : PerfectCompleteValuation p O) : GaussNormEq
       rw [← hF] at key
       rw [← hc1 d (hA (hco f hf d)), key]
     unfold TiltPoint.seminorm
-    rw [dif_pos (hA' hf), hc2, ExistsChartFormOfTiltPoint.norm_algebraMap, hcF, hgauss]
+    rw [dite_eq_left (hA' hf), hc2, ExistsChartFormOfTiltPoint.norm_algebraMap, hcF, hgauss]
     exact v_le_of_v_coeff_le_real V ψ hψ.2.1 F _ fun d => le_ciSup hbdd d
   obtain ⟨ψ0, hψ0⟩ := exists_isPowerSeriesEval V (fun _ : Fin q.N => (0 : O)) (fun _ => by simp)
   obtain ⟨ζ0, hζ0, -⟩ := exists_isOpenMove_seminorm_eq V A q ζ hA hO hco _ ψ0 (fun _ => by simp) hψ0

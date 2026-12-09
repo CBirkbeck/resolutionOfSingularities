@@ -26,11 +26,11 @@ theorem flatten_C_X {A : Type*} [CommRing A] {σ σ' : Type} (j : σ) :
       · rw [h1]; ext x; simp [Finsupp.single_apply]
       · rw [h2]; ext x; simp
   by_cases h2 : (sumExponentEquiv σ σ' d).2 = 0
-  · rw [if_pos h2, coeff_X]
+  · rw [ite_eq_left h2, coeff_X]
     by_cases h1 : (sumExponentEquiv σ σ' d).1 = Finsupp.single j 1
-    · rw [if_pos h1, if_pos (key.2 ⟨h1, h2⟩)]
-    · rw [if_neg h1, if_neg (fun h => h1 (key.1 h).1)]
-  · rw [if_neg h2, map_zero, if_neg (fun h => h2 (key.1 h).2)]
+    · rw [ite_eq_left h1, ite_eq_left (key.2 ⟨h1, h2⟩)]
+    · rw [ite_eq_right h1, ite_eq_right (fun h => h1 (key.1 h).1)]
+  · rw [ite_eq_right h2, map_zero, ite_eq_right (fun h => h2 (key.1 h).2)]
 
 noncomputable def additiveLaw (K : Type u) [Field K] (N : ℕ) : Fin N → MvPowerSeries (Fin N ⊕ Fin N) K :=
   fun i => X (Sum.inl i) + X (Sum.inr i)
@@ -96,13 +96,13 @@ theorem mixedPresentationIsGroupLaw_of_uniqueOnPBasis (κ : Type u) [Field κ] [
             MvPowerSeries.C (MvPowerSeries.C (C.ω b)) + MvPowerSeries.C (X (e (Sum.inr b))) by rw [map_add]]
         rw [← flattenHom_apply, map_add, flattenHom_apply, flattenHom_apply, flatten_C_C, flatten_C_X, additiveLaw]
         ring
-  have key := AlgHom.coe_ringHom_injective key0
+  have key := AlgHom.toRingHom_injective key0
   intro f
   have hlaw : (fun i => (X (Sum.inl i) + X (Sum.inr i) +
       (if p.ε i then MvPowerSeries.C p.T * X (Sum.inl i) * X (Sum.inr i) else 0) :
         MvPowerSeries (Fin p.N ⊕ Fin p.N) K)) = additiveLaw K p.N := by
     funext i
-    rw [hε i, if_neg Bool.false_ne_true, add_zero]
+    rw [hε i, ite_eq_right Bool.false_ne_true, add_zero]
     rfl
   rw [hlaw, compExpansion_eq_mapCoeffsFlatten, ← substAddAlgHom_apply (k := (⊥ : Subfield κ)), ← AlgHom.comp_apply, key, AlgHom.comp_apply]
 

@@ -8,6 +8,7 @@ universe u
 namespace PointwiseOrderReductionInduction
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_pullback_pair_of_isRound (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (h4 : RoundTubeDescription k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
     {s V H aG bG cG M e C c₀ c₁} (hcube : IsOneVariableCube A B i T N)
     (round : IsRoundConstruction A B i T N s V H aG bG cG M e C c₀ c₁) (hs : A.IsStable s) {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : A.IsStable a)
@@ -21,6 +22,7 @@ theorem isStable_pullback_pair_of_isRound (Fm : CubeTorusBallProperties k) (Cc :
     RT.2.2.2.2.2.1 b hb.1 (fun y hy => ((Cc.cn.pr_mul hs.1 ha.1 hb.1 (round.rad.op.1 hy)).1 (prV y hy)).2)
   exact ⟨RT.2.2.2.1 _ (CF.2.2.2.1 a ha) hPa, RT.2.2.2.1 _ (CF.2.2.2.1 b hb) hPb⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exp_neg_pow_le_of_isRadiusFunction (L : LocalAlgebraInputs k) (A : LocalizedFrame k) {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K} {H aG bG cG : Desingularization.LogRegularModels.IdealSheaf k A.K} {M e : ℕ}
     (hbG : A.IsStable bG) (rad : IsRadiusFunction A s V H aG bG cG M e) (G : A.Point → ℝ)
     (hg : ∀ w ∈ A.F.tube V, 0 < G w ∧ G w ^ M * A.idealNorm bG w = A.idealNorm aG w) {M₀ : ℕ}

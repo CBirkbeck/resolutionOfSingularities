@@ -44,6 +44,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ]
 
+omit [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorTorusCoordinates.boundaryIdeal_eq_pullbackAlong {D : DivisorConstructionData Λ p e t} (P : DivisorPointData D) (R : Subalgebra Λ P.K') (hR : R ∈ P.divisorSpace) :
     P.boundaryIdeal R = pullbackAlong D.S.FY.X P.ηY P.ρY D.S.FY.π R := by
   have hπ := (torusCoordinate_mem_and_boundaryIdeal_eq_spanIn_pow P R hR (Fin.last D.j)).2
@@ -141,7 +142,7 @@ universe u
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.divisorBoundaryIdealEqPullback (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
   (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) : DivisorBoundaryIdealEqPullback Λ p κ red s t φ := by
   intro hFrobeniusLiftBase
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase; haveI := hFrobeniusLiftBase.isDomain; haveI := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase; haveI := hFrobeniusLiftBase.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase; have := hFrobeniusLiftBase.isDomain; have := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase; have := hFrobeniusLiftBase.charZero
   intro D P R hR
   exact DivisorTorusCoordinates.boundaryIdeal_eq_pullbackAlong P R hR
 

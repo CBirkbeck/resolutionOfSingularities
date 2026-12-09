@@ -23,6 +23,7 @@ noncomputable abbrev liftedPointSupport (t : Fin n → UntiltField V P.ξ) : Sub
 noncomputable abbrev liftedPointHom (t : Fin n → UntiltField V P.ξ) : liftedPointSupport P A hA z hz t →+* UntiltField V P.ξ :=
   localizationKerLift V (adjoinCoords A z) P.ξ (evalCoordsHom P A hA z hz t)
 
+omit [FaithfulSMul Λ Kh] in
 theorem liftedPointEval_mvPolynomialEvalCoords (t : Fin n → UntiltField V P.ξ) (mp : MvPolynomial (Fin n) A) (h : mvPolynomialEvalCoords A z mp ∈ liftedPointSupport P A hA z hz t) :
     liftedPointHom P A hA z hz t ⟨mvPolynomialEvalCoords A z mp, h⟩ = MvPolynomial.eval t (MvPolynomial.map (untiltHomRestrict P A hA) mp) := by
   rw [MvPolynomial.eval_map, ← evalCoordsHom_mvPolynomialEvalCoords P A hA z hz t mp]

@@ -54,8 +54,8 @@ lemma spanFinrank_maximalIdeal_le_of_le_sq {O : Type*} [CommRing O] [IsLocalRing
       Ideal.mk_ker]
     exact sup_le le_rfl hJm
   have hnak : m ≤ Ideal.span (t : Set O) := by
-    refine Submodule.le_of_le_smul_of_le_jacobson_bot (I := m) (IsNoetherian.noetherian _) ?_ ?_
-    · rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
+    refine Submodule.le_of_le_smul_of_le_jacobson (I := m) (IsNoetherian.noetherian _) ?_ ?_
+    · rw [← Ideal.jacobson_bot, IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
     · refine hle.trans (sup_le_sup_left ?_ _)
       rw [smul_eq_mul, ← pow_two]; exact hJ
   have heq : m = Ideal.span (t : Set O) := le_antisymm hnak htm

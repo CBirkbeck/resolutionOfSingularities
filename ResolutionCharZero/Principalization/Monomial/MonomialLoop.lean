@@ -112,7 +112,7 @@ private theorem monomialStep_eq_self_of_not_stepOK {k : Type u} [Field k] {X : S
     (h : ¬ MarkedBlowupData.StepOK s) :
     MarkedBlowupData.monomialStep hinv s = s := by
   unfold MarkedBlowupData.monomialStep
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 private theorem isLocallyMonomialTriple_monomialTopTriple_monomialStep
     (hGeom : MonomialGeomInputs.{u}) (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})

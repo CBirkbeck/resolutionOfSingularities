@@ -61,6 +61,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_prod (C : NormCalculus k) (A : LocalizedFrame k) {α : Type} (s : Finset α) (w : α → A.K) (h : ∀ a, A.IsStable (principalIdeal (w a))) :
     A.IsStable (principalIdeal (∏ a ∈ s, w a)) := by
   classical
@@ -72,10 +73,12 @@ theorem isStable_principalIdeal_prod (C : NormCalculus k) (A : LocalizedFrame k)
     rw [Finset.prod_insert ha, ← principalIdeal_mul]
     exact ((C.see.st A).2.2 _ _ (h a) ih).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_pow (C : NormCalculus k) (A : LocalizedFrame k) (x : A.K) (h : A.IsStable (principalIdeal x)) (n : ℕ) : A.IsStable (principalIdeal (x ^ n)) := by
   have hh := isStable_principalIdeal_prod C A (Finset.range n) (fun _ => x) (fun _ => h)
   simpa using hh
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_listProdIdeal (hC : NormCalculus k) (A : LocalizedFrame k) (l : List (Desingularization.LogRegularModels.IdealSheaf k A.K)) (h : ∀ I ∈ l, A.IsStable I) :
     A.IsStable (listProdIdeal l) := by
   induction l with
@@ -83,6 +86,7 @@ theorem isStable_listProdIdeal (hC : NormCalculus k) (A : LocalizedFrame k) (l :
   | cons I l ih =>
     exact (((hC.see.st A).2.2 I (listProdIdeal l) (h I (by simp)) (ih fun J hJ => h J (by simp [hJ])))).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_of_listProdIdeal (hC : NormCalculus k) (A : LocalizedFrame k) {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) {R : Subalgebra k A.K}
     (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) (l : List (Desingularization.LogRegularModels.IdealSheaf k A.K)) (h : ∀ I ∈ l, A.IsStable I)
     (hp : IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space (listProdIdeal l)) R) : ∀ I ∈ l, IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space I) R := by
@@ -98,6 +102,7 @@ theorem isPrincipalAt_of_listProdIdeal (hC : NormCalculus k) (A : LocalizedFrame
 
 noncomputable def monomial {B : LocalizedFrame k} {ι : Type} [Fintype ι] (v : ι → B.K) (d : ι → ℕ) : B.K := ∏ b, v b ^ d b
 
+omit [Desingularization.PerfectBaseField k] in
 theorem homogeneousIdeal_singleton (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) {ι : Type} [Fintype ι] (v : ι → B.K) (d : ι → ℕ)
     (J : (ι → ℕ) → Desingularization.LogRegularModels.IdealSheaf k A.K) :
     homogeneousIdeal A B i v {d} J = mulIdeal (pullAlong i A.space (J d)) (principalIdeal (monomial v d)) := by
@@ -106,6 +111,7 @@ theorem homogeneousIdeal_singleton (A B : LocalizedFrame k) (i : A.K →ₐ[k] B
   unfold homogeneousIdeal monomial
   simp
 
+omit [Desingularization.PerfectBaseField k] in
 theorem homogeneousIdeal_insert (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) {ι : Type} [Fintype ι] (v : ι → B.K) (d : ι → ℕ)
     (D : Finset (ι → ℕ)) (J : (ι → ℕ) → Desingularization.LogRegularModels.IdealSheaf k A.K) [DecidableEq (ι → ℕ)] :
     homogeneousIdeal A B i v (insert d D) J = addIdeal (mulIdeal (pullAlong i A.space (J d)) (principalIdeal (monomial v d))) (homogeneousIdeal A B i v D J) := by
@@ -125,6 +131,7 @@ theorem homogeneousIdeal_insert (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K)
     · exact ⟨d, Or.inl rfl, h⟩
     · exact ⟨d', Or.inr hd', h⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_homogeneousIdeal (hFL : CubeTorusBallProperties k) (hC : NormCalculus k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι κ : Type} [Fintype ι] [Fintype κ]
     {w : κ → B.K} {N : κ → ℕ} (hc : IsCube A B i w N) (v : ι → B.K) (hv : ∀ b, ∃ a, v b = w a)
     (D : Finset (ι → ℕ)) (hD : D.Nonempty) (J : (ι → ℕ) → Desingularization.LogRegularModels.IdealSheaf k A.K) (hJ : ∀ d, A.IsStable (J d)) :

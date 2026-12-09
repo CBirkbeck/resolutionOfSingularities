@@ -59,7 +59,7 @@ theorem residue_lift_eq_sum_eval₂_scaled (G : ApproxSubringWithCurve U) (F : W
     Matrix.of fun i i' => coeffPairing φ₁ (l i') (linearSubst Dh.residueMatrix (map φ₂ (F.y i))) with hΘ'
   set θt := liftedRepMatrix Dh F l Yx with hθt
   have hredθ : ∀ i i', reductionHom hred (θt i i') = Θ' i i' := fun i i' =>
-    reductionHom_liftedRepMatrix Dh hred φ₁ hL hφ₁ F l Yx hYx i i'
+    reductionHom_liftedRepMatrix Dh hred φ₁ hφ₁ F l Yx hYx i i'
   set Ω : Matrix (Fin F.m) (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := Matrix.of fun i i' => constantCoeffResidue U (θt i i') with hΩ
   have hΩd : ∀ i, Ω i i = residue (∏ a, w a ^ F.α i a) ∧ residue (∏ a, w a ^ F.α i a) ≠ 0 := fun i =>
     constantCoeffResidue_eq_residue_prod_of_diag Dh hred w hw hΘd (F.α i) (θt i i) (by rw [hredθ]; exact hD' i)

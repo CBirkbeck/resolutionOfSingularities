@@ -23,7 +23,7 @@ theorem span_spanIn_of_le {O R : Subalgebra k K} (h : O ≤ R) {S : Set K} :
   le_antisymm (Submodule.span_le.2 (spanIn_subset_spanIn_of_le h)) (Submodule.span_mono Submodule.subset_span)
 
 theorem spanIn_subset_submodule_of_le {O R : Subalgebra k K} (h : O ≤ R) {S : Set K} {Q : Submodule R K} (hS : S ⊆ Q) :
-    Desingularization.LogRegularModels.spanIn O S ⊆ Q := fun z hz => (Submodule.span_le.2 hS) (spanIn_subset_spanIn_of_le h hz)
+    Desingularization.LogRegularModels.spanIn O S ⊆ Q := fun _ hz => (Submodule.span_le.2 hS) (spanIn_subset_spanIn_of_le h hz)
 
 theorem spanIn_subset_of_subset {O : Subalgebra k K} {S : Set K} (hS : S ⊆ O) : Desingularization.LogRegularModels.spanIn O S ⊆ O := by
   intro z hz
@@ -92,8 +92,8 @@ theorem pow_mul_mem_weightedBlowupSecondFactor {j f : K} (hj : j ∈ Jset) (hf :
     ⟨j ^ e, Submodule.pow_mem_pow _ (Submodule.subset_span hj) _, f, hf, rfl⟩))))
 
 theorem span_pow_subset_of_subset (hJO : Jset ⊆ O) (n : ℕ) :
-    ((Submodule.span O Jset ^ n : Submodule O K) : Set K) ⊆ O := fun z hz =>
-  mem_of_mem_one (pow_le_one_of_le_one (Submodule.span_le.2 fun f hf => mem_one_of_mem (hJO hf)) n hz)
+    ((Submodule.span O Jset ^ n : Submodule O K) : Set K) ⊆ O := fun _ hz =>
+  mem_of_mem_one (pow_le_one_of_le_one (Submodule.span_le.2 fun _ hf => mem_one_of_mem (hJO hf)) n hz)
 
 theorem weightedBlowupSecondFactor_subset (hJO : Jset ⊆ O) (hx : ∀ i, x i ∈ O) : weightedBlowupSecondFactor O ξ Jset x e ⊆ O := by
   refine spanIn_subset_of_subset (Set.union_subset (Set.range_subset_iff.2 hx) (spanIn_subset_of_subset

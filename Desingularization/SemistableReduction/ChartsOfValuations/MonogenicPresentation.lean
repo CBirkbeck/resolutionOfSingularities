@@ -8,7 +8,7 @@ namespace Desingularization.SemistableReduction.Charts
 open Desingularization.SemistableReduction.LocalMonomialization Desingularization.SemistableReduction.Charts.UnramifiedLocalization
 
 theorem existsMonogenicPresentation_of_trivial_on_base {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [PerfectField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) :
+    [PerfectField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) :
     ExistsMonogenicPresentation k Ω w := by
   intro B hBfg hBle ι _ z s W hz hW _hres hmax hsep
   set A := B ⊔ Algebra.adjoin k (Set.range (Sum.elim z W)) with hAdef

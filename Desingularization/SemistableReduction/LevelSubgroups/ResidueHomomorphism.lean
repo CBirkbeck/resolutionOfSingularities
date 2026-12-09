@@ -42,7 +42,7 @@ noncomputable def residue (x : F) : Desingularization.NonarchimedeanAnalysis.Nor
   if h : ‖x‖ ≤ 1 then IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff.2 h⟩ else 0
 
 lemma residue_eq_isLocalRing_residue {x : F} (h : ‖x‖ ≤ 1) : residue x = IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff.2 h⟩ := by
-  rw [residue, dif_pos h]
+  rw [residue, dite_eq_left h]
 
 lemma residue_coe (a : (NormedField.valuation (K := F)).valuationSubring) :
     residue (a : F) = IsLocalRing.residue _ a := residue_eq_isLocalRing_residue (mem_valuationSubring_iff.1 a.2)
@@ -52,7 +52,7 @@ lemma residue_add {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residue 
   rw [residue_eq_isLocalRing_residue hx, residue_eq_isLocalRing_residue hy, residue_eq_isLocalRing_residue hxy, ← map_add]; rfl
 
 lemma residue_mul {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residue (x * y) = residue x * residue y := by
-  have hxy : ‖x * y‖ ≤ 1 := by rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+  have hxy : ‖x * y‖ ≤ 1 := by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
   rw [residue_eq_isLocalRing_residue hx, residue_eq_isLocalRing_residue hy, residue_eq_isLocalRing_residue hxy, ← map_mul]; rfl
 
 lemma residue_neg {x : F} (hx : ‖x‖ ≤ 1) : residue (-x) = -residue x := by
@@ -83,6 +83,7 @@ lemma norm_sum_le_one {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈
     exact (IsUltrametricDist.norm_add_le_max _ _).trans
       (max_le (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
+omit [IsUltrametricDist F] in
 lemma norm_prod_le_one {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ s, f i‖ ≤ 1 := by
   rw [norm_prod]; exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) h

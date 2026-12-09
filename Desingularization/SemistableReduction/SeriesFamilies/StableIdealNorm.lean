@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsStableIdealNormEq_of_extendStrictlyStableIdeal (hBase : SubalgebraSpectrumProperties k) (hVar : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hM : NormalizedBlowupModelProperties k) (hPt : SeminormPointProperties k)
     (hK : CoeffPreservationProperties k) (hDeformationExtension : DeformationExtensionProperties k) (hB : LogChartBallPresentationProperties k) (hST : LogSubmersiveTaylorSubstitution k) (hGC : LogCharts.ExistsLogChartNearPoint k)
     (hLogChartTaylorExistsUnique : LogCharts.LogChartTaylorExistsUnique k) (hCG : LogCharts.LogChartPointHasLogCoord k) (hTP : LogCharts.ExistsUniqueTaylorMapAtPoint k) (hTC : LogCharts.TaylorMapUniqueUpToReparametrization k)

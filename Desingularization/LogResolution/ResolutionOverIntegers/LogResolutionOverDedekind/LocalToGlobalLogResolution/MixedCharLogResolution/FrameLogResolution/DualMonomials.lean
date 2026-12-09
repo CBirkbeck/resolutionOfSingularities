@@ -20,6 +20,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 def HasDualMonomialsAt (π : IdealSheaf k K) (V : PointSpace k K) (R R' : Subalgebra k K) : Prop :=
   ∀ ξ ∈ components V π R', ∃ m ∈ boundaryMonoid π R, ∀ ξ' ∈ components V π R', (ξ' = ξ → ord π ξ' m = 1) ∧ (ξ' ≠ ξ → ord π ξ' m = 0)
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {a b : K} (ha : a ∈ boundaryMonoid π R) (hb : b ∈ boundaryMonoid π R) :
     a * b ∈ boundaryMonoid π R := by
   refine ⟨R.mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, fun f hf => ?_⟩
@@ -30,6 +31,7 @@ theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {a b :
   refine ⟨hfR, n + m, mem_spanIn_singleton.2 ⟨r * s, R.mul_mem hr hs, ?_⟩⟩
   rw [pow_add, hr', hs']; ring
 
+omit [FaithfulSMul k K] in
 theorem one_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) : (1 : K) ∈ boundaryMonoid π R :=
   ⟨R.one_mem, one_ne_zero, fun f hf => ⟨hπ hf, 1, mem_spanIn_singleton.2 ⟨f, hπ hf, by rw [pow_one, mul_one]⟩⟩⟩
 
@@ -37,33 +39,38 @@ variable (hI : IdealSheafProperties k) (hVr : VarietyProperties k) {V : PointSpa
   {R R' : Subalgebra k K} (hR : R ∈ V) (hR' : R' ∈ V) (hle : R ≤ R')
 include hI hVr hV hπ hR hR' hle
 
+omit hVr hR' in
 theorem mem_boundaryMonoid_of_mem_components {ξ : Subalgebra k K} (hξ : ξ ∈ components V π R') {m : K} (hm : m ∈ boundaryMonoid π R) : m ∈ boundaryMonoid π ξ :=
   mem_boundaryMonoid_of_le hI hV hπ hR hξ.1 (hle.trans hξ.2.1) hm
 
+omit hR' in
 theorem ord_mul_of_mem_boundaryMonoid {ξ : Subalgebra k K} (hξ : ξ ∈ components V π R') {a b : K} (ha : a ∈ boundaryMonoid π R) (hb : b ∈ boundaryMonoid π R) :
     ord π ξ (a * b) = ord π ξ a + ord π ξ b :=
-  ((ord_mul_div_on_boundaryMonoid K π ξ (isChartPoint_of_mem hVr hV hξ.1) hξ.2.2).1 a (mem_boundaryMonoid_of_mem_components hI hVr hV hπ hR hR' hle hξ ha) b
-    (mem_boundaryMonoid_of_mem_components hI hVr hV hπ hR hR' hle hξ hb)).1
+  ((ord_mul_div_on_boundaryMonoid K π ξ (isChartPoint_of_mem hVr hV hξ.1) hξ.2.2).1 a (mem_boundaryMonoid_of_mem_components hI hV hπ hR hle hξ ha) b
+    (mem_boundaryMonoid_of_mem_components hI hV hπ hR hle hξ hb)).1
 
+omit hR' in
 theorem ord_one_of_mem_components {ξ : Subalgebra k K} (hξ : ξ ∈ components V π R') : ord π ξ 1 = 0 := by
   have hπR : π R ⊆ R := (hI.at_pt (isOpenSubspace_self hVr hV) hπ hR).1
-  have h1 := mem_boundaryMonoid_of_mem_components hI hVr hV hπ hR hR' hle hξ (one_mem_boundaryMonoid hπR)
+  have h1 := mem_boundaryMonoid_of_mem_components hI hV hπ hR hle hξ (one_mem_boundaryMonoid hπR)
   exact ((ord_mul_div_on_boundaryMonoid K π ξ (isChartPoint_of_mem hVr hV hξ.1) hξ.2.2).1 1 h1 1 h1).2.2.2.2 (isUnitIn_one ξ)
 
+omit hR' in
 theorem exists_mem_boundaryMonoid_ord_eq_single (hδ : HasDualMonomialsAt π V R R') {ξ : Subalgebra k K} (hξ : ξ ∈ components V π R') (n : ℕ) :
     ∃ m ∈ boundaryMonoid π R, ∀ ξ' ∈ components V π R', (ξ' = ξ → ord π ξ' m = n) ∧ (ξ' ≠ ξ → ord π ξ' m = 0) := by
   have hπR : π R ⊆ R := (hI.at_pt (isOpenSubspace_self hVr hV) hπ hR).1
   induction n with
   | zero =>
-    exact ⟨1, one_mem_boundaryMonoid hπR, fun ξ' hξ' => ⟨fun _ => by rw [ord_one_of_mem_components hI hVr hV hπ hR hR' hle hξ']; rfl,
-      fun _ => ord_one_of_mem_components hI hVr hV hπ hR hR' hle hξ'⟩⟩
+    exact ⟨1, one_mem_boundaryMonoid hπR, fun ξ' hξ' => ⟨fun _ => by rw [ord_one_of_mem_components hI hVr hV hπ hR hle hξ']; rfl,
+      fun _ => ord_one_of_mem_components hI hVr hV hπ hR hle hξ'⟩⟩
   | succ n ih =>
     obtain ⟨m, hm, hmo⟩ := ih
     obtain ⟨g, hg, hgo⟩ := hδ ξ hξ
     refine ⟨m * g, mul_mem_boundaryMonoid hm hg, fun ξ' hξ' => ⟨fun he => ?_, fun hne => ?_⟩⟩
-    · rw [ord_mul_of_mem_boundaryMonoid hI hVr hV hπ hR hR' hle hξ' hm hg, (hmo ξ' hξ').1 he, (hgo ξ' hξ').1 he]; push_cast; ring
-    · rw [ord_mul_of_mem_boundaryMonoid hI hVr hV hπ hR hR' hle hξ' hm hg, (hmo ξ' hξ').2 hne, (hgo ξ' hξ').2 hne]; rfl
+    · rw [ord_mul_of_mem_boundaryMonoid hI hVr hV hπ hR hle hξ' hm hg, (hmo ξ' hξ').1 he, (hgo ξ' hξ').1 he]; push_cast; ring
+    · rw [ord_mul_of_mem_boundaryMonoid hI hVr hV hπ hR hle hξ' hm hg, (hmo ξ' hξ').2 hne, (hgo ξ' hξ').2 hne]; rfl
 
+omit hR' in
 theorem exists_mem_boundaryMonoid_ord_eq_indicator (hδ : HasDualMonomialsAt π V R R') (c : Subalgebra k K → ℕ) :
     ∀ s : Finset (Subalgebra k K), (∀ ξ ∈ s, ξ ∈ components V π R') →
       ∃ m ∈ boundaryMonoid π R, ∀ ξ' ∈ components V π R', (ξ' ∈ s → ord π ξ' m = c ξ') ∧ (ξ' ∉ s → ord π ξ' m = 0) := by
@@ -74,19 +81,19 @@ theorem exists_mem_boundaryMonoid_ord_eq_indicator (hδ : HasDualMonomialsAt π 
   | empty =>
     intro _
     exact ⟨1, one_mem_boundaryMonoid hπR, fun ξ' hξ' => ⟨fun h => absurd h (Finset.notMem_empty _),
-      fun _ => ord_one_of_mem_components hI hVr hV hπ hR hR' hle hξ'⟩⟩
+      fun _ => ord_one_of_mem_components hI hVr hV hπ hR hle hξ'⟩⟩
   | insert a s ha ih =>
     intro hs
     obtain ⟨m, hm, hmo⟩ := ih (fun ξ hξ => hs ξ (Finset.mem_insert_of_mem hξ))
-    obtain ⟨g, hg, hgo⟩ := exists_mem_boundaryMonoid_ord_eq_single hI hVr hV hπ hR hR' hle hδ (hs a (Finset.mem_insert_self a s)) (c a)
+    obtain ⟨g, hg, hgo⟩ := exists_mem_boundaryMonoid_ord_eq_single hI hVr hV hπ hR hle hδ (hs a (Finset.mem_insert_self a s)) (c a)
     refine ⟨m * g, mul_mem_boundaryMonoid hm hg, fun ξ' hξ' => ⟨fun hin => ?_, fun hout => ?_⟩⟩
-    · rw [ord_mul_of_mem_boundaryMonoid hI hVr hV hπ hR hR' hle hξ' hm hg]
+    · rw [ord_mul_of_mem_boundaryMonoid hI hVr hV hπ hR hle hξ' hm hg]
       rcases Finset.mem_insert.1 hin with he | hin'
       · subst he
         rw [(hmo ξ' hξ').2 ha, (hgo ξ' hξ').1 rfl, zero_add]
       · have hne : ξ' ≠ a := fun he => ha (he ▸ hin')
         rw [(hmo ξ' hξ').1 hin', (hgo ξ' hξ').2 hne, add_zero]
-    · rw [ord_mul_of_mem_boundaryMonoid hI hVr hV hπ hR hR' hle hξ' hm hg]
+    · rw [ord_mul_of_mem_boundaryMonoid hI hVr hV hπ hR hle hξ' hm hg]
       have hne : ξ' ≠ a := fun he => hout (he ▸ Finset.mem_insert_self a s)
       have hout' : ξ' ∉ s := fun h => hout (Finset.mem_insert_of_mem h)
       rw [(hmo ξ' hξ').2 hout', (hgo ξ' hξ').2 hne, add_zero]
@@ -94,7 +101,7 @@ theorem exists_mem_boundaryMonoid_ord_eq_indicator (hδ : HasDualMonomialsAt π 
 theorem exists_isUnitIn_div_of_hasDualMonomialsAt (hfin : (components V π R').Finite)
     (hdiv : ∀ m ∈ boundaryMonoid π R', ∀ m' ∈ boundaryMonoid π R', (m' / m ∈ R' ↔ ∀ ξ ∈ components V π R', ord π ξ m ≤ ord π ξ m'))
     (hδ : HasDualMonomialsAt π V R R') {m' : K} (hm' : m' ∈ boundaryMonoid π R') : ∃ m ∈ boundaryMonoid π R, IsUnitIn R' (m' / m) := by
-  obtain ⟨m, hm, hmo⟩ := exists_mem_boundaryMonoid_ord_eq_indicator hI hVr hV hπ hR hR' hle hδ (fun ξ => (ord π ξ m').toNat) hfin.toFinset
+  obtain ⟨m, hm, hmo⟩ := exists_mem_boundaryMonoid_ord_eq_indicator hI hVr hV hπ hR hle hδ (fun ξ => (ord π ξ m').toNat) hfin.toFinset
     (fun ξ hξ => hfin.mem_toFinset.1 hξ)
   have hord : ∀ ξ ∈ components V π R', ord π ξ m = ord π ξ m' := by
     intro ξ hξ
@@ -113,12 +120,14 @@ section
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
   {F : EquivariantBoundaryVariety (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K 0} {nD : ℕ} {D : Fin nD → Set (Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K)} {V : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K}
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem exists_isUnitIn_div_of_isGoodChartSpace (h : IsGoodChartSpace p F D V) {R R' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hR : R ∈ V) (hR' : R' ∈ V)
     (hle : R ≤ R') (hδ : HasDualMonomialsAt (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) V R R') {m' : K}
     (hm' : m' ∈ boundaryMonoid (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R') : ∃ m ∈ boundaryMonoid (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R, IsUnitIn R' (m' / m) :=
   exists_isUnitIn_div_of_hasDualMonomialsAt (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.idealSheafProperties.{u} p) (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.varietyProperties.{u} p) h.2.2.1 (BoundaryIdealCoherence.isCoherentIdeal_boundaryIdealWithDivisors h)
     hR hR' hle (components_finite_of_isGoodChartSpace p K F D V h R' hR') (div_mem_iff_forall_ord_le p K F D V h R' hR') hδ hm'
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem one_mem_pullback_of_le (h : IsGoodChartSpace p F D V) {R R' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hR : R ∈ V) (hR' : R' ∈ V)
     (hle : R ≤ R') (h1 : (1 : K) ∈ pullback F.X F.π R) : (1 : K) ∈ pullback F.X F.π R' := by
   rw [(Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.idealSheafProperties.{u} p).gen h.2.2.1 (BoundaryIdealCoherence.isCoherentIdeal_pullback_boundaryIdeal h) hR hR' hle]

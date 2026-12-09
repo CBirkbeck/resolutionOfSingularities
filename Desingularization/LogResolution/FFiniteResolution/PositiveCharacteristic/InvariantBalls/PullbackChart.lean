@@ -88,12 +88,14 @@ theorem normValuation_apply (z : Ω) : ((normValuation Ω z : ℝ≥0) : ℝ) = 
 
 noncomputable def partialInv (P : K →ₐ[k] Ω) (z : Ω) : K := Function.invFun P z
 
+omit [IsUltrametricDist Ω] in
 theorem apply_partialInv_of_exists (P : K →ₐ[k] Ω) {z : Ω} (hz : ∃ f, P f = z) : P (partialInv P z) = z :=
   Function.invFun_eq hz
 
 theorem toFun_eq_normValuation (hP : IsIsometricEmbedding η P) (f : K) : η.v f = ((normValuation Ω (P f) : ℝ≥0) : ℝ) := by
   rw [normValuation_apply, hP.2]
 
+omit [IsUltrametricDist Ω] in
 theorem eq_of_algHom_apply_eq (P : K →ₐ[k] Ω) {f g : K} (h : P f = P g) : f = g := (P : K →+* Ω).injective h
 
 theorem algebraMap_mem_centerRing {C' : ValuationChart (normValuation Ω) L} (hG : C'.IsCenterOfFiniteType (groundField k Ω)) (c : k) : algebraMap k Ω c ∈ C'.R := by
@@ -218,7 +220,7 @@ theorem nonUnitsIn_preimageSubalgebra_eq_spanIn : nonUnitsIn (preimageSubalgebra
       rw [Subalgebra.smul_def, smul_eq_mul]
       refine ⟨mul_mem a.2 hx.1, ?_⟩
       rw [map_mul, map_mul]
-      exact mul_lt_one_of_nonneg_of_lt_one_right (le_one_of_mem_centerRing C' _ ((mem_preimageSubalgebra_iff C' hG).1 a.2)) (by positivity) hx.2
+      exact (mul_le_of_le_one_left (by positivity) (le_one_of_mem_centerRing C' _ ((mem_preimageSubalgebra_iff C' hG).1 a.2))).trans_lt hx.2
 
 theorem isResiduePBasisLift_pullbackW : IsResiduePBasisLift (preimageSubalgebra P C' hG) (pullbackW P C') := by
   have hp : ringExpChar K = ringExpChar Ω := ringExpChar_eq_of_algebra k K Ω
@@ -243,8 +245,8 @@ theorem isResiduePBasisLift_pullbackW : IsResiduePBasisLift (preimageSubalgebra 
 
 theorem hasPDegree_add_numCoords [Desingularization.LogResolution.FFiniteCharPos k] : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.HasPDegree (ringExpChar K) K (C'.r + C'.c + C'.s) := by
   obtain ⟨hpr, hch⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos
-  haveI : Fact (ringExpChar k).Prime := ⟨hpr⟩
-  haveI : CharP Ω (ringExpChar k) := charP_of_injective_algebraMap (algebraMap k Ω).injective _
+  have : Fact (ringExpChar k).Prime := ⟨hpr⟩
+  have : CharP Ω (ringExpChar k) := charP_of_injective_algebraMap (algebraMap k Ω).injective _
   have hsp := (Desingularization.LogResolution.ThickLocalUniformization.ChartProperties.coordinatesPSpanAndPDegree_of_charP (k := PrimeField Ω) (w := normValuation Ω) (ringExpChar k) (fun c => c.2)) L (toChart C')
   have hd : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree (ringExpChar Ω) L (C'.r + C'.c + C'.s) := hsp.2
   let φ : K →+* L := (P : K →+* Ω).codRestrict L (fun f => (hL _).2 ⟨f, rfl⟩)
@@ -275,8 +277,8 @@ variable {k K Ω : Type u} [Field k] [Field K] [Algebra k K] [NormedField Ω] [I
 
 theorem isPoint_preimageSubalgebra [Desingularization.LogResolution.FFiniteCharPos k] {C' : ValuationChart (normValuation Ω) L} (hG : C'.IsCenterOfFiniteType (groundField k Ω)) (hL : IsImageOf P L) : IsPoint (preimageSubalgebra P C' hG) := by
   obtain ⟨hpr, hch⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos
-  haveI : Fact (ringExpChar k).Prime := ⟨hpr⟩
-  haveI : CharP Ω (ringExpChar k) := charP_of_injective_algebraMap (algebraMap k Ω).injective _
+  have : Fact (ringExpChar k).Prime := ⟨hpr⟩
+  have : CharP Ω (ringExpChar k) := charP_of_injective_algebraMap (algebraMap k Ω).injective _
   have hG' := hG
   obtain ⟨Bg, hB, hR⟩ := hG'
   have hBL : ∀ z ∈ Bg, z ∈ L := mem_of_mem_of_isAffineModel hB
@@ -413,8 +415,7 @@ theorem isChart_pullbackChart : (pullbackChart hP hL C' hG).IsChart := by
     refine ⟨q, hmem, ⟨G.natDegree, ?_⟩, ?_⟩
     · refine (isUnitIn_preimageSubalgebra_iff (hmem _)).2 ?_
       rw [hcoef, hGm.coeff_natDegree, map_one]
-    · change η.v (q.eval f) < 1
-      rw [toFun_eq_normValuation hP, hev]; exact_mod_cast hlt
+    · rw [toFun_eq_normValuation hP, hev]; exact_mod_cast hlt
 
 theorem isImageChart_pullbackChart : IsImageChart P (pullbackChart hP hL C' hG) C' := by
   refine ⟨?_, rfl, fun i => (apply_pullbackX hL i).symm⟩
@@ -432,6 +433,7 @@ theorem isAdaptedMonomial_pullbackChart (f : K) (h : C'.IsAdaptedMonomial (P f))
     show P (f / ∏ i, pullbackX P C' i) ∈ C'.R
     rw [map_div₀, map_prod]; simp only [apply_pullbackX hL]; exact this
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_imageSubalgebra_iff {A : Subalgebra k K} {z : Ω} : z ∈ imageSubalgebra P A ↔ ∃ x ∈ A, P x = z := Iff.rfl
 
 theorem hasMonomialDenominators_pullbackChart (A : Subalgebra k K) (h : C'.HasMonomialDenominators (imageSubalgebra P A)) : (pullbackChart hP hL C' hG).HasMonomialDenominators A := by

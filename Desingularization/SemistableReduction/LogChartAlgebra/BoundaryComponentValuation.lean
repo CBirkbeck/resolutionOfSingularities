@@ -62,7 +62,7 @@ theorem isUnit_of_mem_radical_span_singleton {R : Subalgebra k K} {m f : K} (hm 
   exact isUnit_right_of_isUnit_mul hr hm (by rw [← hr']; exact isUnit_pow hu n)
 
 theorem radical_singleton_subset_nonUnits {R : Subalgebra k K} {m : K} (hm : m ∈ Desingularization.LogRegularModels.nonUnits R) : Desingularization.LogRegularModels.radical R {m} ⊆ Desingularization.LogRegularModels.nonUnits R :=
-  fun f hf => ⟨hf.1, fun hu => hm.2 (isUnit_of_mem_radical_span_singleton hm.1 hf hu)⟩
+  fun _ hf => ⟨hf.1, fun hu => hm.2 (isUnit_of_mem_radical_span_singleton hm.1 hf hu)⟩
 
 theorem isUnit_of_isUnit_pow {R : Subalgebra k K} {x : K} (hx : x ∈ R) {n : ℕ} (hn : 0 < n) (h : Desingularization.LogRegularModels.IsUnitIn R (x ^ n)) : Desingularization.LogRegularModels.IsUnitIn R x := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩

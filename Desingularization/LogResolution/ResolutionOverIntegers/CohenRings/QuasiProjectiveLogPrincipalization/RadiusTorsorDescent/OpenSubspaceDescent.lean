@@ -58,11 +58,13 @@ open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization D
 section
 variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)]
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.DescentBaseCase.isCoherentIdeal_unitIdeal_of_isOpenSubspace {K' : Type u} [Field K'] [Algebra k K'] [FaithfulSMul k K'] {j : ℕ} (F : EquivariantBoundaryVariety k K' j)
     {W Vc : PointSpace k K'} (hW : F.IsBlowupModel W) (hV : IsOpenSubspace Vc W) : IsCoherentIdeal Vc unitIdeal :=
   have ha := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.pullbackIsQIdeal k K' j F W Vc F.π hW hV ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.modelProperties k).self F).2).1
   ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.idealSheafProperties k).ops ha ha).2.2.2.2
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.DescentBaseCase.isOpenSubspace_descent_empty {K' K₂ : Type u} [Field K'] [Algebra k K'] [Field K₂] [Algebra k K₂] [Algebra K' K₂]
     [IsScalarTower k K' K₂] {j : ℕ} (F₂ : EquivariantBoundaryVariety k K₂ (j + 1)) (r₀ : ℕ) (W : PointSpace k K') :
     IsOpenSubspace (StablePrincipalization.descent (K := K') F₂ r₀ (∅ : PointSpace k K₂)) W := by
@@ -71,11 +73,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact hR0
   exact ⟨fun R hR => (hE R hR).elim, fun R hR => (hE R hR).elim⟩
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.DescentBaseCase.faithfulSMul_radiusTorsorFrame_field {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K}
     {T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F} {i r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) : FaithfulSMul k D.K₂ := by
   rw [faithfulSMul_iff_algebraMap_injective, IsScalarTower.algebraMap_eq k K D.K₂]
   exact (algebraMap K D.K₂).injective.comp (FaithfulSMul.algebraMap_injective k K)
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.DescentBaseCase.isSeenMonomiallyAt_of_isPrincipalAt {K' : Type u} [Field K'] [Algebra k K'] [FaithfulSMul k K'] {j : ℕ} (F : EquivariantBoundaryVariety k K' j)
     {s J : IdealSheaf k K'} (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J) {w : LocalSeminorm k K'} {R : Subalgebra k K'}
     (hR : R ∈ Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.blowupLogRegularLocus F s) (hc : w.IsCentredAt R) (hP : IsPrincipalAt (pullback F.X J) R) : IsSeenMonomiallyAt F s J w := by

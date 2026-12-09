@@ -8,6 +8,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 
 namespace StrictlyStableIntegralClosure
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_localPresentation_lift (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N : ℕ}
     (hc : IsCubeOneVariable A B i μ N) {R Rc Rx : Subalgebra k A.K} (hRloc : IsLocalSubalgebra R) (hRc : Rc ∈ A.space)
     (hdRc : Dominates R Rc) (hRx : Rx ∈ spec Rc) {R'' Rs : Subalgebra k B.K} (hR'' : R'' ∈ B.space)
@@ -43,6 +44,7 @@ theorem exists_localPresentation_lift (hB : SubalgebraSpecProperties k) (hV : Va
 end StrictlyStableIntegralClosure
 
 open Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.StrictlyStableIntegralClosure in
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem descentIdealPreserved_of_chainProperties (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hIc : IntegralClosureProperties k) (hChF : ChainProperties k)
     (hSt : StabilityProperties k) (hCF : CubeProperties k) (hQU : QuotientOpenLiesOver k) : DescentIdeals.DescentIdealPreserved k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ R hR p hp h hh d

@@ -31,6 +31,7 @@ variable {d : K' →+* K'} (hd : IsIsometricOnCombinations (L := L) d)
 noncomputable def combinationMap (L : Subring P) (d : K' →+* K') : combinationSubring K' L → P := fun x => mapCoeffsOnCombination L d x.1
 
 include hd in
+omit [IsUltrametricDist P] in
 lemma uniformContinuous_combinationMap : UniformContinuous (combinationMap L d) := by
   refine Isometry.uniformContinuous (Isometry.of_dist_eq fun x y => ?_)
   rw [Subtype.dist_eq, dist_eq_norm, dist_eq_norm, combinationMap, combinationMap, ← mapCoeffsOnCombination_sub hd x.2 y.2,
@@ -42,6 +43,7 @@ noncomputable def closureExtend (L : Subring P) (d : K' →+* K') : combinationC
   (isUniformInducing_combinationToClosure.isDenseInducing denseRange_combinationToClosure).extend (combinationMap L d)
 
 include hd in
+omit [CompleteSpace P] in
 lemma closureExtend_combinationToClosure (x : combinationSubring K' L) : closureExtend L d (combinationToClosure K' L x) = mapCoeffsOnCombination L d x.1 :=
   uniformly_extend_of_ind isUniformInducing_combinationToClosure denseRange_combinationToClosure (uniformContinuous_combinationMap hd) x
 
@@ -58,7 +60,7 @@ lemma closureExtend_mem (y : combinationClosure K' L) : closureExtend L d y ∈ 
 include hd in
 lemma norm_closureExtend (y : combinationClosure K' L) : ‖closureExtend L d y‖ = ‖(y : P)‖ := by
   refine isClosed_property (p := fun y : combinationClosure K' L => ‖closureExtend L d y‖ = ‖(y : P)‖) denseRange_combinationToClosure ?_ (fun a => ?_) y
-  · exact isClosed_eq (continuous_norm.comp (continuous_closureExtend hd)) (continuous_norm.comp continuous_subtype_val)
+  · exact isClosed_eq (continuous_norm.comp (continuous_closureExtend hd)) (continuous_norm.comp continuous_subtypeVal)
   · rw [closureExtend_combinationToClosure hd]; exact norm_mapCoeffsOnCombination hd a.2
 
 include hd in
@@ -80,6 +82,7 @@ lemma closureExtend_mul (y z : combinationClosure K' L) : closureExtend L d (y *
     rw [this, closureExtend_combinationToClosure hd, closureExtend_combinationToClosure hd, closureExtend_combinationToClosure hd]; exact mapCoeffsOnCombination_mul hd a.2 b.2
 
 include hd in
+omit [CompleteSpace P] in
 lemma closureExtend_one : closureExtend L d 1 = 1 := by
   have : (1 : combinationClosure K' L) = combinationToClosure K' L 1 := rfl
   rw [this, closureExtend_combinationToClosure hd]; exact mapCoeffsOnCombination_one hd

@@ -53,7 +53,7 @@ theorem approxByTruncation_coordInExtended (N : ℕ) (j : S.CoordinateIndex) :
       simp [coordInExtended, uPrimeElem, wZeroElem, h.ti]
     · rw [Polynomial.coe_add, Polynomial.coe_mul, Polynomial.coe_C, Polynomial.coe_C, Polynomial.coe_X]
       simp only [coordSeries, mapToExtended]
-      rw [if_pos trivial]
+      rw [ite_eq_left trivial]
       simp only [map_add, map_mul, PowerSeries.mapAlgHom_apply, PowerSeries.map_C, PowerSeries.map_X]
       congr 2
       apply Subtype.ext
@@ -62,7 +62,7 @@ theorem approxByTruncation_coordInExtended (N : ℕ) (j : S.CoordinateIndex) :
     convert this using 1
     · simp
     · rw [Polynomial.coe_C]
-      simp only [coordSeries, mapToExtended, if_neg hj, add_zero, PowerSeries.mapAlgHom_apply, PowerSeries.map_C]
+      simp only [coordSeries, mapToExtended, ite_eq_right hj, add_zero, PowerSeries.mapAlgHom_apply, PowerSeries.map_C]
       congr 1
       apply Subtype.ext
       simp [pointCoords, coordInExtended, updateCoord_of_ne S w₀ hj]

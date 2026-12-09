@@ -14,8 +14,8 @@ theorem normalization_le {B R : Subalgebra k K} (hBR : B ≤ R) (hR : ∀ x : K,
   rw [Algebra.adjoin_le_iff]
   intro x hx
   apply hR
-  letI : Algebra B R := (Subalgebra.inclusion hBR).toAlgebra
-  haveI : IsScalarTower B R K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra B R := (Subalgebra.inclusion hBR).toAlgebra
+  have : IsScalarTower B R K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact IsIntegral.tower_top (A := R) (show IsIntegral B x from hx)
 
 theorem inv_mem_of_dominates {R S : Subalgebra k K} (d : Dominates S R) {x : K} (hx : x ∈ R) (hx0 : x ≠ 0)

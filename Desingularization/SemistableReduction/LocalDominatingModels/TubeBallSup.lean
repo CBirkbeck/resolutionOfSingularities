@@ -9,16 +9,19 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K}
   {H a b c : Desingularization.LogRegularModels.IdealSheaf k A.K} {M e : ℕ} {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c₀ c₁ : PresentationChain C C.X}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_monomials_of_dominates (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) {R'' S : Subalgebra k B.K} (h'' : R'' ∈ B.space)
     (hlS : BirationalAlgebra.IsLocalSubalgebra S) (dS : Desingularization.LogRegularModels.Dominates S R'') : T ∈ Desingularization.LogRegularModels.monomials B.uniformizerIdeal S := by
   refine Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.MonomialIdeals.mono_subset_of_le dS.1 ?_ (mem_monomials_of_mem_space L Fm hc h'')
   show Desingularization.LogRegularModels.pullback B.F.X B.F.π S = Desingularization.LogRegularModels.spanIn S (Desingularization.LogRegularModels.pullback B.F.X B.F.π R'')
   rw [L.idls.pull_at B.F.var h'' hlS dS, L.idls.pull_self B.F.var B.F.idl h'']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_of_mem_tube (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {x : A.Point} (hx : x ∈ A.F.tube V) : IsLogRegularAtCenterOnBlowup A.F s x := by
   obtain ⟨y, hyV, hcy⟩ := hx.2.2
   exact ⟨y, ⟨hR.rad.op.1 hyV, hcy⟩, hR.rad.good y hyV⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballSup_pullAlong_le (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (h4 : RoundTubeDescription k)
     (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {σ σ' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hσ' : B.IsStable σ')
     {u : B.Point} (hu : u ∈ C.tube C.X) (hc : ∀ R, IsCenterOnNormalizedBlowup C σ u R ↔ IsCenterOnNormalizedBlowup B.F σ' u R) (hg : IsLogRegularAtCenterOnBlowup C σ u)
@@ -73,6 +76,7 @@ theorem ballSup_pullAlong_le (L : LocalAlgebraInputs k) (Fm : CubeTorusBallPrope
     _ = A.idealNorm c w' * (η.v T) ^ e := hnumA.2.2.2.2.1
     _ = A.idealNorm c w₀ * u.v T ^ e := by rw [ec, hT]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem maxDerivNorm_eq_ballSup_of_eq (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (h4 : RoundTubeDescription k)
     (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {σ σ' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hσ : c₁.IsStable C.X σ) (hσ' : B.IsStable σ')
     {u : B.Point} (hu : u ∈ C.tube C.X) (hc : ∀ R, IsCenterOnNormalizedBlowup C σ u R ↔ IsCenterOnNormalizedBlowup B.F σ' u R) (hg : IsLogRegularAtCenterOnBlowup C σ u) :

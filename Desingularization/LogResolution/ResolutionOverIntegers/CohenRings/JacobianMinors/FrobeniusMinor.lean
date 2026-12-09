@@ -24,13 +24,13 @@ theorem exists_pow_mul_sum_fermatQuotient_sub_mem (hF : ∀ x : Λ, (p : Λ) ∣
     intro i
     rw [← derivativeRowDerivation_apply]
     simp only [f, map_sum, Derivation.leibniz, smul_eq_mul, Finset.sum_add_distrib]
-    refine Q.add_mem ?_ (Q.sum_mem fun k _ => by first | exact Q.mul_mem_left _ (hGQ k) | exact Q.mul_mem_right _ (hGQ k))
+    refine Q.add_mem ?_ (Q.sum_mem fun k _ => by first | exact Q.mul_mem_right _ (hGQ k))
     simpa only [derivativeRowDerivation_apply] using hl i
   obtain ⟨h, hh, t, hq⟩ := hMulMemSqOfDerivMem f hf hd
   set q := h * f - t * (p : MvPolynomial (Fin N) Λ) with hqdef
   have hfe : h * f = t * p + q := by rw [hqdef]; ring
   refine ⟨h, hh, t, ?_, fun ht => hInd l h hh ?_⟩
-  · have A1 := fermatQuotient_add_sub_sub_mem hF Q hpQ q (Q.mul_mem_left t hpQ)
+  · have A1 := fermatQuotient_add_sub_sub_mem hF Q q (Q.mul_mem_left t hpQ)
     have A2 := fermatQuotient_mem_of_mem_sq hF Q hpQ hq
     have A3 := fermatQuotient_mul_natCast_sub_mem hF Q hpQ t
     have A4 := fermatQuotient_mul_sub_pow_mul_mem hF Q hpQ h hf
@@ -73,7 +73,7 @@ theorem exists_frobenius_minor_det_ne_zero {K : Type u} [Field K] {p : ℕ} [hp 
       rw [← frobenius_def, RingHom.map_det, RingHom.map_det]
       congr 1
       ext a' k
-      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, RingHom.comp_apply, frobenius_def]
+      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, frobenius_def]
       refine Fin.cases ?_ (fun i => ?_) (s a')
       · simp only [D', Fin.cases_zero]; exact hr _
       · simp only [D', Fin.cases_succ, map_pow]
@@ -134,7 +134,7 @@ theorem existsFrobeniusMinorNotMemOfPMem_of_memSqSupSpanPOfDerivativesMem (hMemS
     have := hBase.frob_lift x; rw [← dvd_neg, neg_sub]; exact this
   have hMemSqOfDerivMemQ := hMemSqSupSpanPOfDerivativesMem Λ κ0 red e m s0 t0 φ hBase D hD N Q hQ hpQ
   classical
-  haveI := hQ
+  have := hQ
   let A := MvPolynomial (Fin N) Λ
   let P := Localization.AtPrime Q
   let kQ := IsLocalRing.ResidueField P

@@ -11,7 +11,7 @@ theorem trdeg_finite_of_isAffineChart {K : Type u} [Field K] [Algebra k K] (A : 
     Algebra.trdeg k K < Cardinal.aleph0 := by
   have hfg : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hA.1
   have h1 : Algebra.trdeg k A < Cardinal.aleph0 := trdeg_lt_aleph0_of_finiteType
-  haveI : Algebra.IsAlgebraic A K := ⟨fun x => by
+  have : Algebra.IsAlgebraic A K := ⟨fun x => by
     obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hA.2.1 x
     refine ⟨Polynomial.C ⟨b, hb⟩ * Polynomial.X - Polynomial.C ⟨a, ha⟩, ?_, ?_⟩
     · intro h

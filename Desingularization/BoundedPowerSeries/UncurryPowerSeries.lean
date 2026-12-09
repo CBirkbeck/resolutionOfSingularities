@@ -10,33 +10,42 @@ noncomputable def inlPart (M : σ ⊕ σ →₀ ℕ) : σ →₀ ℕ := M.comapD
 
 noncomputable def inrPart (M : σ ⊕ σ →₀ ℕ) : σ →₀ ℕ := M.comapDomain Sum.inr Sum.inr_injective.injOn
 
+omit [DecidableEq σ] in
 @[simp] lemma inlPart_apply (M : σ ⊕ σ →₀ ℕ) (s : σ) : inlPart M s = M (Sum.inl s) := rfl
 
+omit [DecidableEq σ] in
 @[simp] lemma inrPart_apply (M : σ ⊕ σ →₀ ℕ) (s : σ) : inrPart M s = M (Sum.inr s) := rfl
 
+omit [DecidableEq σ] in
 @[simp] lemma inlPart_add (M N : σ ⊕ σ →₀ ℕ) : inlPart (M + N) = inlPart M + inlPart N := by
   ext s
   simp
 
+omit [DecidableEq σ] in
 @[simp] lemma inrPart_add (M N : σ ⊕ σ →₀ ℕ) : inrPart (M + N) = inrPart M + inrPart N := by
   ext s
   simp
 
+omit [DecidableEq σ] in
 @[simp] lemma inlPart_sumElim (A B : σ →₀ ℕ) : inlPart (Finsupp.sumElim A B) = A := by
   ext s
   simp
 
+omit [DecidableEq σ] in
 @[simp] lemma inrPart_sumElim (A B : σ →₀ ℕ) : inrPart (Finsupp.sumElim A B) = B := by
   ext s
   simp
 
+omit [DecidableEq σ] in
 lemma sumElim_inlPart_inrPart (M : σ ⊕ σ →₀ ℕ) : Finsupp.sumElim (inlPart M) (inrPart M) = M := by
   ext (s | s) <;> simp
 
+omit [DecidableEq σ] in
 @[simp] lemma inlPart_zero : inlPart (0 : σ ⊕ σ →₀ ℕ) = 0 := by
   ext s
   simp
 
+omit [DecidableEq σ] in
 @[simp] lemma inrPart_zero : inrPart (0 : σ ⊕ σ →₀ ℕ) = 0 := by
   ext s
   simp
@@ -44,6 +53,7 @@ lemma sumElim_inlPart_inrPart (M : σ ⊕ σ →₀ ℕ) : Finsupp.sumElim (inlP
 noncomputable def uncurry (F : MvPowerSeries σ (MvPowerSeries σ R)) : MvPowerSeries (σ ⊕ σ) R :=
   fun M => coeff (inlPart M) (coeff (inrPart M) F)
 
+omit [DecidableEq σ] in
 lemma coeff_uncurry (F : MvPowerSeries σ (MvPowerSeries σ R)) (M : σ ⊕ σ →₀ ℕ) :
     coeff M (uncurry F) = coeff (inlPart M) (coeff (inrPart M) F) := rfl
 
@@ -80,8 +90,8 @@ noncomputable def uncurryRingHom : MvPowerSeries σ (MvPowerSeries σ R) →+* M
     · have : ¬ (inlPart M = 0 ∧ inrPart M = 0) := by
         rintro ⟨h1, h2⟩; apply h; rw [← sumElim_inlPart_inrPart M, h1, h2]; ext (s | s) <;> simp
       by_cases h2 : inrPart M = 0
-      · rw [if_pos h2, coeff_one, if_neg (fun h1 => this ⟨h1, h2⟩), if_neg h]
-      · rw [if_neg h2, map_zero, if_neg h]
+      · rw [ite_eq_left h2, coeff_one, ite_eq_right (fun h1 => this ⟨h1, h2⟩), ite_eq_right h]
+      · rw [ite_eq_right h2, map_zero, ite_eq_right h]
   map_mul' := uncurry_mul
   map_zero' := by ext M; simp [coeff_uncurry]
   map_add' F1 F2 := by ext M; simp [coeff_uncurry]
@@ -89,6 +99,7 @@ noncomputable def uncurryRingHom : MvPowerSeries σ (MvPowerSeries σ R) →+* M
 lemma coeff_uncurryRingHom (F : MvPowerSeries σ (MvPowerSeries σ R)) (M : σ ⊕ σ →₀ ℕ) :
     coeff M (uncurryRingHom F) = coeff (inlPart M) (coeff (inrPart M) F) := rfl
 
+omit [DecidableEq σ] in
 lemma eq_iff_inlPart_eq_and_inrPart_eq (M N : σ ⊕ σ →₀ ℕ) : M = N ↔ inlPart M = inlPart N ∧ inrPart M = inrPart N :=
   ⟨fun h => by subst h; simp, fun ⟨h1, h2⟩ => by rw [← sumElim_inlPart_inrPart M, ← sumElim_inlPart_inrPart N, h1, h2]⟩
 
@@ -97,10 +108,12 @@ lemma eq_iff_inlPart_eq_and_inrPart_eq (M N : σ ⊕ σ →₀ ℕ) : M = N ↔ 
   ext s
   simp [Finsupp.single_apply]
 
+omit [DecidableEq σ] in
 @[simp] lemma inrPart_single_inl (m : σ) (k : ℕ) : inrPart (Finsupp.single (Sum.inl m) k) = 0 := by
   ext s
   simp
 
+omit [DecidableEq σ] in
 @[simp] lemma inlPart_single_inr (m : σ) (k : ℕ) : inlPart (Finsupp.single (Sum.inr m) k) = 0 := by
   ext s
   simp

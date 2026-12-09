@@ -11,6 +11,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {m : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma exists_bound_lt_one_of_isRestricted {f : MvPowerSeries (Fin m) P} (hr : Desingularization.NonarchimedeanAnalysis.IsRestricted f)
     (hlt : ∀ I, ‖coeff I f‖ < 1) : ∃ t : ℝ, 0 ≤ t ∧ t < 1 ∧ ∀ I, ‖coeff I f‖ ≤ t := by
   obtain ⟨S, hS⟩ := (hr (1/2) (by norm_num)).exists_finset
@@ -29,6 +30,7 @@ lemma supNorm_lt_one_of_reduction_eq_zero {f : MvPowerSeries (Fin m) P} (hr : De
   obtain ⟨t, ht0, ht1, ht⟩ := exists_bound_lt_one_of_isRestricted hr ((Desingularization.NilpotentDerivations.Reduction.reduction_eq_zero_iff hi).1 h0)
   exact lt_of_le_of_lt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le ht0 ht) ht1
 
+omit [IsUltrametricDist P] in
 lemma supNorm_le_one_of_hasIntegralCoeffs {f : MvPowerSeries (Fin m) P} (hi : Desingularization.NilpotentDerivations.Reduction.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1 :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one hi
 

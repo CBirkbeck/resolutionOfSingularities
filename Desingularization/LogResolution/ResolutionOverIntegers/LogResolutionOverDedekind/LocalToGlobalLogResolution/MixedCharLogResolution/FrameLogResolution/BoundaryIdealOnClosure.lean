@@ -32,19 +32,23 @@ section
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
 variable (h : ComponentSetting p K) [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH]
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryIdeal_subset {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hR : R ∈ h.F.X) : h.F.π R ⊆ R := by
   obtain ⟨C, hC, hRC, hCX⟩ := (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.varietyProperties.{u} p).pt h.F.var hR
   obtain ⟨Sg, -, hSgC, -, hSg⟩ := h.F.idl C hC hCX
   rw [hSg R hRC]; exact spanIn_subset_of_subset (hSgC.trans (NormalizedBlowupHypotheses.NormalizedBlowupProperties.le_of_mem_spec hRC))
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem pullbackBoundaryGenerators_subset (S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH) : pullbackBoundaryGenerators h S ⊆ S := by
   rintro z ⟨x, RY, -, -, hx, hρ, rfl⟩
   have hxRY : (x : K) ∈ RY := spanIn_subset_of_subset (by
     rintro f ⟨R, hR, hd, hf⟩; exact hd.1 (boundaryIdeal_subset h hR hf)) hx
   exact hρ x hxRY
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryIdealOnClosure_subset (S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH) : h.boundaryIdealOnClosure S ⊆ S := spanIn_subset_of_subset (pullbackBoundaryGenerators_subset h S)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem pullback_conductor_eq_spanIn {S T : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} (hS : S ∈ h.closure) (hT : IsLocalSubalgebra T) (hd : Dominates T S) :
     pullback h.closure conductor T = spanIn T (conductor S) := by
   show spanIn T {f | ∃ R ∈ h.closure, Dominates T R ∧ f ∈ conductor R} = spanIn T (conductor S)
@@ -52,6 +56,7 @@ theorem pullback_conductor_eq_spanIn {S T : Subalgebra (Desingularization.LogRes
   · rintro ⟨R, hR', hdR, hf⟩; rwa [eq_of_mem_closure_of_dominates h hR' hS hT hdR hd] at hf
   · intro hf; exact ⟨S, hS, hd, hf⟩
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem blowupCenterIdeal_subset_radicalIn_boundaryIdealOnClosure {MM : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} {S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} :
     h.blowupCenterIdeal MM S ⊆ radicalIn S (h.boundaryIdealOnClosure S) := by
   intro x hx

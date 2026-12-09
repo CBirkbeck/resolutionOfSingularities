@@ -52,7 +52,7 @@ theorem torsorVar_inl_coord_xi_correspond {C : Type u} [CommRing C] (φ : C →+
   · rw [L.eS.symm_apply_eq, L.ht, h]
   · have e : L.doubleChart.P.μ.symm ⟨Fin.cast L.hn i, cast_mem_matchedCoords L hi⟩ = ⟨k, hk⟩ := by
       rw [Equiv.symm_apply_eq]; exact Subtype.ext h.symm
-    rw [logCoordValue, dif_pos hi, e]
+    rw [logCoordValue, dite_eq_left hi, e]
 
 theorem equiv_proj_torsorVar_inr_eq (e : Fin L.doubleChart.P.numUnmatched) :
     ε (pr (torsorCoordVar p L.tauData.c.C L.doubleChart.P.numUnmatched (Sum.inr e))) =

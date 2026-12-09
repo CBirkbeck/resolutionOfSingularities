@@ -120,7 +120,7 @@ theorem weightedGaussNorm_C (h : IsUltrametricMulSeminorm a) (hr : ∀ j, 0 < r 
     · rw [h.zero, zero_mul]; exact h.nonneg c
   · have := weightedCoeff_le_weightedGaussNorm h hr (MvPolynomial.C c : MvPolynomial ι S) 0
     unfold weightedCoeff at this
-    rwa [MvPolynomial.coeff_C, if_pos rfl, monomialWeight_zero, mul_one] at this
+    rwa [MvPolynomial.coeff_C, ite_eq_left rfl, monomialWeight_zero, mul_one] at this
 
 theorem weightedGaussNorm_X (h : IsUltrametricMulSeminorm a) (hr : ∀ j, 0 < r j) (j : ι) : weightedGaussNorm a r (MvPolynomial.X j : MvPolynomial ι S) = r j := by
   classical
@@ -132,12 +132,12 @@ theorem weightedGaussNorm_X (h : IsUltrametricMulSeminorm a) (hr : ∀ j, 0 < r 
   · apply weightedGaussNorm_le
     intro d
     unfold weightedCoeff
-    rw [MvPolynomial.coeff_X']
+    rw [MvPolynomial.coeff_X]
     split_ifs with hd
     · subst hd; rw [h.one, one_mul, hw]
     · rw [h.zero, zero_mul]; exact (hr j).le
   · have := weightedCoeff_le_weightedGaussNorm h hr (MvPolynomial.X j : MvPolynomial ι S) (Finsupp.single j 1)
     unfold weightedCoeff at this
-    rwa [MvPolynomial.coeff_X', if_pos rfl, h.one, one_mul, hw] at this
+    rwa [MvPolynomial.coeff_X, ite_eq_left rfl, h.one, one_mul, hw] at this
 end
 end Desingularization.SemistableReduction.BallFamilies.CubeGaussExtension

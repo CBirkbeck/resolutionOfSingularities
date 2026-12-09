@@ -45,32 +45,32 @@ theorem exists_toricPolynomialRing_hom_of_isUnit {B : Type*} [CommRing B] (φb :
   · rw [RingHom.comp_apply, toAwayHom_toricMonomial, monomialToAway_apply, map_mul, hφL, hU]
   · rw [RingHom.comp_apply, toAwayHom_X, hφL]
   · have hth : (toAwayHom k c Q pb γ).Flat := by
-      letI := (toAwayHom k c Q pb γ).toAlgebra
-      haveI := isLocalization_toAwayHom k c Q pb γ hbij hker
+      let := (toAwayHom k c Q pb γ).toAlgebra
+      have := isLocalization_toAwayHom k c Q pb γ hbij hker
       exact RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat (AwayUnitCoordinates k c Q pb (f := f)) (faceMonomials k c Q pb))
     have h2 : φL.Flat := by
-      letI : Algebra (ImageToricPolynomialRing k c Q pb (f := f)) B := φb.toAlgebra
-      letI : Algebra (AwayUnitCoordinates k c Q pb (f := f)) B := φL.toAlgebra
-      haveI : IsScalarTower (ImageToricPolynomialRing k c Q pb (f := f)) (AwayUnitCoordinates k c Q pb (f := f)) B :=
+      let : Algebra (ImageToricPolynomialRing k c Q pb (f := f)) B := φb.toAlgebra
+      let : Algebra (AwayUnitCoordinates k c Q pb (f := f)) B := φL.toAlgebra
+      have : IsScalarTower (ImageToricPolynomialRing k c Q pb (f := f)) (AwayUnitCoordinates k c Q pb (f := f)) B :=
         IsScalarTower.of_algebraMap_eq (fun z => (hφL z).symm)
-      haveI : Module.Flat (ImageToricPolynomialRing k c Q pb (f := f)) B := hfl
-      haveI : IsLocalizedModule (Submonoid.powers (unitCoordinatesProd k c Q pb (f := f))) (LinearMap.id : B →ₗ[ImageToricPolynomialRing k c Q pb (f := f)] B) :=
+      have : Module.Flat (ImageToricPolynomialRing k c Q pb (f := f)) B := hfl
+      have : IsLocalizedModule (Submonoid.powers (unitCoordinatesProd k c Q pb (f := f))) (LinearMap.id : B →ₗ[ImageToricPolynomialRing k c Q pb (f := f)] B) :=
         isLocalizedModule_id (S := Submonoid.powers (unitCoordinatesProd k c Q pb (f := f))) (M := B) (AwayUnitCoordinates k c Q pb (f := f))
       exact Module.Flat.of_isLocalizedModule (AwayUnitCoordinates k c Q pb (f := f)) (Submonoid.powers (unitCoordinatesProd k c Q pb (f := f)))
         (LinearMap.id : B →ₗ[ImageToricPolynomialRing k c Q pb (f := f)] B)
     exact RingHom.Flat.comp hth h2
   · have hth : (toAwayHom k c Q pb γ).FormallyEtale := by
-      letI := (toAwayHom k c Q pb γ).toAlgebra
-      haveI := isLocalization_toAwayHom k c Q pb γ hbij hker
+      let := (toAwayHom k c Q pb γ).toAlgebra
+      have := isLocalization_toAwayHom k c Q pb γ hbij hker
       exact RingHom.formallyEtale_algebraMap.mpr
         (Algebra.FormallyEtale.of_isLocalization (faceMonomials k c Q pb) (Rₘ := AwayUnitCoordinates k c Q pb (f := f)))
     have h2 : φL.FormallyEtale := by
-      letI : Algebra (ImageToricPolynomialRing k c Q pb (f := f)) B := φb.toAlgebra
-      letI : Algebra (AwayUnitCoordinates k c Q pb (f := f)) B := φL.toAlgebra
-      haveI : IsScalarTower (ImageToricPolynomialRing k c Q pb (f := f)) (AwayUnitCoordinates k c Q pb (f := f)) B :=
+      let : Algebra (ImageToricPolynomialRing k c Q pb (f := f)) B := φb.toAlgebra
+      let : Algebra (AwayUnitCoordinates k c Q pb (f := f)) B := φL.toAlgebra
+      have : IsScalarTower (ImageToricPolynomialRing k c Q pb (f := f)) (AwayUnitCoordinates k c Q pb (f := f)) B :=
         IsScalarTower.of_algebraMap_eq (fun z => (hφL z).symm)
-      haveI : Algebra.FormallyEtale (ImageToricPolynomialRing k c Q pb (f := f)) B := hfe
-      haveI : Algebra.FormallyUnramified (ImageToricPolynomialRing k c Q pb (f := f)) (AwayUnitCoordinates k c Q pb (f := f)) :=
+      have : Algebra.FormallyEtale (ImageToricPolynomialRing k c Q pb (f := f)) B := hfe
+      have : Algebra.FormallyUnramified (ImageToricPolynomialRing k c Q pb (f := f)) (AwayUnitCoordinates k c Q pb (f := f)) :=
         Algebra.FormallyUnramified.of_isLocalization (Submonoid.powers (unitCoordinatesProd k c Q pb (f := f)))
       exact Algebra.FormallyEtale.of_restrictScalars (R := ImageToricPolynomialRing k c Q pb (f := f))
     exact RingHom.FormallyEtale.comp hth h2

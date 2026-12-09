@@ -53,8 +53,8 @@ theorem exists_completionRingHom_powerSeries (hΩ : ThickLocalUniformization.IsC
         ext i
         rw [coeff_mk, coeff_one]
         rcases Nat.eq_zero_or_pos i with h | h
-        · subst h; rw [if_pos rfl, hD0, map_one]
-        · rw [if_neg h.ne', ← map_zero σ]; exact congrArg σ (Subtype.ext (hasseDerivation_apply_one_eq_zero_of_pos hHa i h))
+        · subst h; rw [ite_eq_left rfl, hD0, map_one]
+        · rw [ite_eq_right h.ne', ← map_zero σ]; exact congrArg σ (Subtype.ext (hasseDerivation_apply_one_eq_zero_of_pos hHa i h))
       map_mul' := fun f g => by
         ext n
         rw [coeff_mk, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
@@ -170,7 +170,7 @@ theorem exists_completionRingHom_powerSeries (hΩ : ThickLocalUniformization.IsC
         · exact absurd (hwi.trans hk) (StepCompletionInclusions.boundary_ne_param S i k)
         · exact absurd (hwi.trans hk) (StepCompletionInclusions.boundary_ne_residueCoord S i k)
       have hv0 : w (σ (xH i)) = w (S.boundary p w i) := by
-        rw [hσs _ (hbm i), hwi, hsw, hl, if_pos rfl]
+        rw [hσs _ (hbm i), hwi, hsw, hl, ite_eq_left rfl]
         refine w.map_eq_of_sub_lt ?_
         rw [add_sub_cancel_left, map_mul]
         exact mul_lt_of_lt_one_right (hwi ▸ hvpos) hδ
@@ -179,7 +179,7 @@ theorem exists_completionRingHom_powerSeries (hΩ : ThickLocalUniformization.IsC
       · obtain rfl : k = 1 := by omega
         have e1 : D 1 (xH i) = xH i := Subtype.ext (by
           show DD 1 (S.boundary p w i) = S.boundary p w i
-          rw [hwi, hHa.2.2.2.2.2.1, hl, if_pos rfl])
+          rw [hwi, hHa.2.2.2.2.2.1, hl, ite_eq_left rfl])
         rw [hτc, e1, hv0]
       · exact hzero k (by rw [hwi]; exact hHa.2.2.2.2.2.2 k hk2)
     · have hk : ∀ k, 1 ≤ k → DD k (S.boundary p w i) = 0 := fun k hk => hHa.2.2.2.2.1 k hk _ hwi (Or.inl ⟨i, rfl⟩)
@@ -236,7 +236,7 @@ theorem exists_completionRingHom_powerSeries_of_folded : ForallStateContextOfSub
     hfd⟩ := hH.2.2.1.1
   obtain ⟨S1p', hS1p', -, -, -, -, -, -, -, hw1, hHa, -, -, -, hsig, -, -, -, hδ, -⟩ := hfd hf
   obtain rfl : S1p' = S1p := Option.some.inj (hS1p'.symm.trans hS1p)
-  exact exists_completionRingHom_powerSeries hΩ S1p' hCP hprop (RootOfUnityAverage.exists_pos_mem_span_valuation_lt_one_pow hprop h0) hHa rc.sig1 hδ hsig hw1 _ (by rw [Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.NextChart.nextCoord, if_pos hf]) hU0
+  exact exists_completionRingHom_powerSeries hΩ S1p' hCP hprop (RootOfUnityAverage.exists_pos_mem_span_valuation_lt_one_pow hprop h0) hHa rc.sig1 hδ hsig hw1 _ (by rw [Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.NextChart.nextCoord, ite_eq_left hf]) hU0
     ch.ambientSubring (fun g hg => (hCh.2 hf S1p' hS1p).1 ⟨g, hg, rfl⟩) (RootOfUnityAverage.exists_pos_mem_span_valuation_lt_one_pow hprop' h0')
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.FoldPowerSeriesMap

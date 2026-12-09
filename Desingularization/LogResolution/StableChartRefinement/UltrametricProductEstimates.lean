@@ -61,7 +61,7 @@ theorem norm_prod_add_pow_sub_prod_pow_lt {e : ℕ} {y δ : Fin e → F} {r : �
 
 variable {R : Type*} [CommRing R] (ι : R →+* F)
 
-theorem norm_eval₂_le {e : ℕ} {x : Fin e → F} {r : ℝ} (hr : 0 ≤ r) (hx : ∀ i, ‖x i‖ ≤ r)
+theorem norm_eval₂_le {e : ℕ} {x : Fin e → F} {r : ℝ} (_ : 0 ≤ r) (hx : ∀ i, ‖x i‖ ≤ r)
     (P : MvPolynomial (Fin e) R) {M : ℝ} (hM0 : 0 ≤ M) (hM : ∀ d, ‖ι (P.coeff d)‖ * ∏ i, r ^ d i ≤ M) :
     ‖eval₂ ι x P‖ ≤ M := by
   rw [eval₂_eq']

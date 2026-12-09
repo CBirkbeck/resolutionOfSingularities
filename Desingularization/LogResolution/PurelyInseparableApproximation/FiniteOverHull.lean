@@ -15,10 +15,10 @@ theorem finiteOverHullOfLarge {k : Type u} [Field k] [Desingularization.PerfectB
   have hR : ResIsMultiplicativeIsometric T := hRF K P η n n' j m T
   obtain ⟨Q, iN, iU, iA, i, hQ, hiso, hcard⟩ := hBig P (fun c hc => T.big.triv c hc) (#P)
   let E : BigIsometricExtension k P := ⟨Q, hQ, i, hiso⟩
-  haveI : CompleteSpace E.Q := Desingularization.LogResolution.AnalyticFrames.GaussPointExtension.completeSpace_of_sphericallyComplete hQ.sph
-  haveI hinfR : Infinite (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField T.big
-  haveI : Infinite (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P) := Infinite.of_surjective _ IsLocalRing.residue_surjective
-  haveI : Infinite P := Infinite.of_injective (fun x : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P => (x : P)) Subtype.val_injective
+  have : CompleteSpace E.Q := Desingularization.LogResolution.AnalyticFrames.GaussPointExtension.completeSpace_of_sphericallyComplete hQ.sph
+  have hinfR : Infinite (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField T.big
+  have : Infinite (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P) := Infinite.of_surjective _ IsLocalRing.residue_surjective
+  have : Infinite P := Infinite.of_injective (fun x : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P => (x : P)) Subtype.val_injective
   have hinf : Cardinal.aleph0 ≤ #P := Cardinal.aleph0_le_mk P
   have hRP : #(Desingularization.NonarchimedeanAnalysis.NormResidueField P) ≤ #P :=
     (Cardinal.mk_le_of_surjective IsLocalRing.residue_surjective).trans (Cardinal.mk_subtype_le _)
@@ -48,7 +48,7 @@ theorem finiteOverHullOfLarge {k : Type u} [Field k] [Desingularization.PerfectB
   have hA0 : frameReductionAdjoin (ex := expansionMapQ T E) hfam B =
       Algebra.adjoin (Desingularization.NonarchimedeanAnalysis.NormResidueField E.Q) (Set.range fun a => MvPolynomial.map ι (xb a)) := by
     unfold frameReductionAdjoin; congr 2; funext a; exact hxb a
-  letI : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField P) (Desingularization.NonarchimedeanAnalysis.NormResidueField E.Q) := ι.toAlgebra
+  let : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField P) (Desingularization.NonarchimedeanAnalysis.NormResidueField E.Q) := ι.toAlgebra
   obtain ⟨ρ, hρ⟩ := LinearMap.exists_leftInverse_of_injective (Algebra.linearMap (Desingularization.NonarchimedeanAnalysis.NormResidueField P) (Desingularization.NonarchimedeanAnalysis.NormResidueField E.Q))
     (LinearMap.ker_eq_bot.2 ι.injective)
   have hone : ∀ b, ρ (ι b) = b := fun b => by

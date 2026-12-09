@@ -11,8 +11,8 @@ theorem inBall_closed_of_open {π : IdealSheaf Λ K} {U : PointSpace Λ K} {P Q 
     InBall (p := p) (π := π) (U := U) (AlgHom.id Λ K) P Q r false := by
   obtain ⟨c, j, j', τ, τ', h1, h2, h3, h4⟩ := h
   refine ⟨c, j, j', τ, τ', h1, h2, h3, ?_⟩
-  simp only [if_true] at h4
-  simp only [Bool.false_eq_true, if_false]
+  simp only [ite_true] at h4
+  simp only [Bool.false_eq_true, ite_false]
   exact le_of_lt h4
 end SupremumIsIdealNormOfStability
 

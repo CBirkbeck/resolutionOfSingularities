@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem toFun_zero (w : LocalSeminorm k K) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 (fun h => h.2.1 rfl)
 
@@ -23,6 +24,7 @@ def supportIdeal (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A ≤ w.R) :
     push_cast
     rw [w.mul _ (hA c.2) _ (hA a.2), ha, mul_zero]
 
+omit [FaithfulSMul k K] in
 theorem supportIdeal_isPrime (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A ≤ w.R) : (supportIdeal w A hA).IsPrime := by
   refine ⟨?_, ?_⟩
   · rw [Ideal.ne_top_iff_one]
@@ -35,6 +37,7 @@ theorem supportIdeal_isPrime (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : 
     · exact Or.inl h
     · exact Or.inr h
 
+omit [FaithfulSMul k K] in
 theorem localizationAt_supportIdeal_le_point (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A ≤ w.R) : localizationAt A (supportIdeal w A hA) ≤ w.R := by
   intro x hx
   obtain ⟨a, b, hb, rfl⟩ := (NormalizedBlowupLocalization.mem_localizationAt_iff (supportIdeal_isPrime w A hA)).1 hx
@@ -50,6 +53,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.Normal
 section
 variable (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A ≤ w.R)
 
+omit [FaithfulSMul k K] in
 theorem inv_mem_localizationAt {x : K} (hx : x ∈ localizationAt A (supportIdeal w A hA)) (hv : w.v x ≠ 0) :
     x⁻¹ ∈ localizationAt A (supportIdeal w A hA) := by
   obtain ⟨a, b, hb, rfl⟩ := (NormalizedBlowupLocalization.mem_localizationAt_iff (supportIdeal_isPrime w A hA)).1 hx
@@ -71,21 +75,21 @@ open Classical in
 noncomputable def restrictToLocalization : LocalSeminorm k K where
   R := localizationAt A (supportIdeal w A hA)
   v := fun x => if x ∈ localizationAt A (supportIdeal w A hA) then w.v x else 0
-  junk := fun x hx => if_neg hx
+  junk := fun x hx => ite_eq_right hx
   nonneg := fun x => by split_ifs <;> simp [w.nonneg]
-  one := by rw [if_pos (one_mem _)]; exact w.one
+  one := by rw [ite_eq_left (one_mem _)]; exact w.one
   mul := fun x hx y hy => by
-    rw [if_pos (mul_mem hx hy), if_pos hx, if_pos hy]
+    rw [ite_eq_left (mul_mem hx hy), ite_eq_left hx, ite_eq_left hy]
     exact w.mul x (localizationAt_supportIdeal_le_point w A hA hx) y (localizationAt_supportIdeal_le_point w A hA hy)
   add := fun x hx y hy => by
-    rw [if_pos (add_mem hx hy), if_pos hx, if_pos hy]
+    rw [ite_eq_left (add_mem hx hy), ite_eq_left hx, ite_eq_left hy]
     exact w.add x (localizationAt_supportIdeal_le_point w A hA hx) y (localizationAt_supportIdeal_le_point w A hA hy)
   triv := fun c => by
     split_ifs
     · exact w.triv c
     · exact zero_le_one
   supp := fun x hx => by
-    rw [if_pos hx]
+    rw [ite_eq_left hx]
     constructor
     · rintro h0 ⟨-, hx0, hxi⟩
       have h1 := w.mul x (localizationAt_supportIdeal_le_point w A hA hx) x⁻¹ (localizationAt_supportIdeal_le_point w A hA hxi)
@@ -97,10 +101,13 @@ noncomputable def restrictToLocalization : LocalSeminorm k K where
       refine ⟨hx, ?_, inv_mem_localizationAt w A hA hx h0⟩
       rintro rfl; exact h0 (toFun_zero w)
 
+omit [FaithfulSMul k K] in
 theorem restrictToLocalization_point : (restrictToLocalization w A hA).R = localizationAt A (supportIdeal w A hA) := rfl
 
-theorem restrictToLocalization_toFun {x : K} (hx : x ∈ localizationAt A (supportIdeal w A hA)) : (restrictToLocalization w A hA).v x = w.v x := if_pos hx
+omit [FaithfulSMul k K] in
+theorem restrictToLocalization_toFun {x : K} (hx : x ∈ localizationAt A (supportIdeal w A hA)) : (restrictToLocalization w A hA).v x = w.v x := ite_eq_left hx
 
+omit [FaithfulSMul k K] in
 theorem restrictToLocalization_isCentredAt {R : Subalgebra k K} (hRL : R ≤ localizationAt A (supportIdeal w A hA)) (c : w.IsCentredAt R) :
     (restrictToLocalization w A hA).IsCentredAt R :=
   ⟨hRL, fun f hf => by rw [restrictToLocalization_toFun w A hA (hRL hf)]; exact c.2 f hf⟩

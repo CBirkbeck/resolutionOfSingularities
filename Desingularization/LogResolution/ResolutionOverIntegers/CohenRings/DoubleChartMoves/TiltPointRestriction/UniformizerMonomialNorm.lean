@@ -27,6 +27,7 @@ theorem modUniformizerMap_eq_of_correspondModUniformizer {x : CD.D.R} {xb : CD.D
   rw [map_mul, map_pow, e1g, map_mul, map_pow] at e1x
   exact ((hu.map (Ideal.Quotient.mk _)).pow m).mul_right_cancel e1x
 
+omit [Fact (Nat.Prime p)] [CharP O p] [PerfectRing O p] in
 theorem monomialValue_eq_apply {n : ℕ} {S : Type u} [CommRing S] (C : StrictLogChart p n S) (τ : S →+* O) : boundaryMonomialAt C τ = τ C.monomial := by
   simp [boundaryMonomialAt, StrictLogChart.monomial]
 

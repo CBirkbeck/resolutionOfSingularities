@@ -55,6 +55,7 @@ variable {k : Type u} [CommRing k] {K K' : Type u} [Field K] [Algebra k K] [Fiel
   [IsScalarTower k K K'] {p : ℕ} [Fact p.Prime] {mt : ℕ} {t : Fin mt → k} {F₀ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.InvertibleBoundaryVariety k K 0 p t} {N : ℕ} {l : ℕ} {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀.toEquivariantBoundaryVariety l K'}
   {V : PointSpace k K'} {R : Subalgebra k K'}
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ChartValuation.monomial_mem_of_one_not_mem_pullback (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (u : Ideal (D.c.S ⧸ Ideal.span {D.c.C.definingEquation p})) [u.IsPrime]
     (R' : Subalgebra k K') (hR' : R' ∈ spec D.c.A)
     (hcorr : ∀ a : D.c.A, (a : K') ∈ nonUnitsIn R' ↔ D.c.fch.ι a ∈ u)
@@ -65,6 +66,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [D.c.pi R' hR']
   exact Submodule.mem_span_singleton.2 ⟨⟨_, hU.2.2⟩, by exact inv_mul_cancel₀ hU.2.1⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ChartValuation.prime_mem_of_one_not_mem_pullback (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (u : Ideal (D.c.S ⧸ Ideal.span {D.c.C.definingEquation p})) [u.IsPrime]
     (R' : Subalgebra k K') (hR' : R' ∈ spec D.c.A)
     (hcorr : ∀ a : D.c.A, (a : K') ∈ nonUnitsIn R' ↔ D.c.fch.ι a ∈ u)
@@ -77,6 +79,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [h]
   exact Ideal.mul_mem_right _ _ (monomial_mem_of_one_not_mem_pullback D u R' hR' hcorr hZ)
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ChartValuation.coordinate_mem_boundaryMonoid (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (R' : Subalgebra k K') (hR' : R' ∈ spec D.c.A) (i : Fin D.c.n)
     (hi : i ∈ D.c.C.xs) (hne : ((D.c.xA i : D.c.A) : K') ≠ 0) :
     ((D.c.xA i : D.c.A) : K') ∈ boundaryMonoid (pullback X'.F.X X'.F.π) R' := by
@@ -106,7 +109,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hPl : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c ι P j τ) (x : c.A) (s : c.S) (hs : Ideal.Quotient.mk _ s = c.fch.ι x) (a : O) (hja : j s = WittVector.teichmuller p a) :
     P.seminorm (ι (x : K)) = Vp.v a := by
   obtain ⟨h, he⟩ := hPl.2.2 x s hs
-  rw [UntiltPoint.seminorm, dif_pos h, ← he, hja, untiltFieldNorm_algebraMap_mk Vp P.dist, untiltNorm_teichmuller Vp P.dist]
+  rw [UntiltPoint.seminorm, dite_eq_left h, ← he, hja, untiltFieldNorm_algebraMap_mk Vp P.dist, untiltNorm_teichmuller Vp P.dist]
 end
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ChartValuation

@@ -55,7 +55,7 @@ theorem isUnitIn_det_linearPart_of_subst_eq_X (hSA : Desingularization.LogResolu
     · have : Finsupp.single (h.symm m) 1 ≠ Finsupp.single (h.symm l) 1 := by
         intro he
         exact hlm (h.symm.injective ((Finsupp.single_left_inj one_ne_zero).1 he)).symm
-      rw [if_neg this, if_neg hlm]
+      rw [ite_eq_right this, ite_eq_right hlm]
   have hdet : B.det * A.det = 1 := by rw [← Matrix.det_mul, hBA, Matrix.det_one]
   have hAR : A.det ∈ R := det_mem R A fun i l => (hcc i).1 _
   have hBR : B.det ∈ R := det_mem R B fun l i => (hcc' _).1 _

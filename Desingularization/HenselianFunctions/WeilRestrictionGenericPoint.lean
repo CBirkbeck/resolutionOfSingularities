@@ -17,13 +17,13 @@ theorem pderiv_genericPoint (i l : Fin m) (K : Fin n) :
   simp only [genericPoint, map_sum, Derivation.leibniz, pderiv_C, smul_eq_mul]
   by_cases h : i = l
   · subst h
-    rw [if_pos rfl, Finset.sum_eq_single K]
+    rw [ite_eq_left rfl, Finset.sum_eq_single K]
     · simp
     · intro K' _ hK
       rw [pderiv_X_of_ne (by simpa using hK)]
       simp
     · simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     refine Finset.sum_eq_zero fun K' _ => ?_
     rw [pderiv_X_of_ne (by simp [h])]
     simp
@@ -40,9 +40,9 @@ theorem pderiv_substGenericPoint (l : Fin m) (K : Fin n) (P : MvPolynomial (Fin 
     simp only [smul_eq_mul, map_add, map_mul, hX]
     by_cases h : i = l
     · subst h
-      simp only [if_true, pderiv_X_self, map_one]
+      simp only [ite_true, pderiv_X_self, map_one]
       ring
-    · rw [if_neg h, pderiv_X_of_ne h]
+    · rw [ite_eq_right h, pderiv_X_of_ne h]
       simp only [map_zero]
       ring
 
@@ -67,6 +67,7 @@ theorem eval₂_eq_sum_eval₂_mul_basis {F : Type u} [CommRing F] {σ : Type*} 
 
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 theorem isHenselianFunctionWithResidue_const (I : Ideal A) (c a : A) (h : Ideal.Quotient.mk I a = Ideal.Quotient.mk I c) :
     IsHenselianFunctionWithResidue I (fun π : A →+* F => π c) a :=
   isHenselianFunctionWithResidue_of_sub_mem (isHenselianFunctionWithResidue_apply c) (Ideal.Quotient.eq.1 h.symm)
@@ -112,7 +113,7 @@ theorem exists_isHenselianFunction_eval₂_eq_sum_basis [Module.Finite A E] (I :
   have hex : ∀ π : A →+* F, IsAdmissible I π → ∃ y, q.IsHenselSolution π y := fun π hπ => (existsUnique_isHenselSolution q π hπ).exists
   let sol : (A →+* F) → Fin q.m → F := fun π => if h : IsAdmissible I π then (hex π h).choose else 0
   have hsolP : ∀ π, IsAdmissible I π → q.IsHenselSolution π (sol π) := fun π h => by
-    simp only [sol, h, dif_pos]
+    simp only [sol, h, dite_eq_left]
     exact (hex π h).choose_spec
   have hy : ∀ k, IsHenselianFunctionWithResidue I (fun π => sol π (e k)) (w₀ k) := fun k =>
     ⟨q, X (e k), by simp [h0], fun π hπ y hy => by

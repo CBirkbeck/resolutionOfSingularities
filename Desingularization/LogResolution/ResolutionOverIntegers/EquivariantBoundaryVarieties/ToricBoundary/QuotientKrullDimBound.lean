@@ -7,6 +7,7 @@ universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 variable (R : Subalgebra k K) [IsLocalRing R]
 
+omit [FaithfulSMul k K] in
 theorem ringKrullDim_quotient_le_of_le_comap (hN : IsNoetherianRing R) (I : Ideal R) (I' : Ideal (gaussPoint (j := j) R))
     (hle : I ≤ I'.comap (toGaussPoint (j := j) R)) (hI : I ≠ ⊤) (hI' : I' ≠ ⊤) :
     ringKrullDim (gaussPoint (j := j) R ⧸ I') ≤ ringKrullDim (R ⧸ I) := by

@@ -9,7 +9,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 def WeightedCoeffTendstoZero (Λ : ℝ) (f : PowerSeries P) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ N, ∀ m, N ≤ m → ‖PowerSeries.coeff m f‖ * Λ ^ m ≤ ε
 
-theorem weightedCoeffTendstoZero_mul {Λ : ℝ} (hΛ : 0 < Λ) {f g : PowerSeries P} {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
+theorem weightedCoeffTendstoZero_mul {Λ : ℝ} (hΛ : 0 < Λ) {f g : PowerSeries P} {A B : ℝ} (hA : 0 ≤ A) (_ : 0 ≤ B)
     (hf : IsGaussBoundedBy Λ f A) (hg : IsGaussBoundedBy Λ g B) (hfn : WeightedCoeffTendstoZero Λ f) (hgn : WeightedCoeffTendstoZero Λ g) : WeightedCoeffTendstoZero Λ (f * g) := by
   intro ε hε
   set M := max A B + 1
@@ -38,10 +38,11 @@ theorem weightedCoeffTendstoZero_mul {Λ : ℝ} (hΛ : 0 < Λ) {f g : PowerSerie
     calc _ ≤ M * (ε / M) := mul_le_mul ((hf _).trans hAM') (hN2 _ h2) (by positivity) hM.le
       _ = ε := mul_div_cancel₀ ε hM.ne'
 
+omit [IsUltrametricDist P] in
 theorem weightedCoeffTendstoZero_one {Λ : ℝ} : WeightedCoeffTendstoZero Λ (1 : PowerSeries P) := by
   intro ε hε
   refine ⟨1, fun m hm => ?_⟩
-  rw [PowerSeries.coeff_one, if_neg (by omega)]
+  rw [PowerSeries.coeff_one, ite_eq_right (by omega)]
   simp [hε.le]
 
 theorem weightedCoeffTendstoZero_pow {Λ : ℝ} (hΛ : 0 < Λ) {f : PowerSeries P} {A : ℝ} (hA : 0 ≤ A) (hf : IsGaussBoundedBy Λ f A)

@@ -35,9 +35,10 @@ variable {h : ComponentSetting p K} {j0 MM : IdealSheaf (Desingularization.LogRe
   {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hR : R ∈ spec A) (hRO : R ≤ h.O) (hRZ : (1 : K) ∉ pullback h.F.X h.F.π R)
 include H hA hAW hR hRO hRZ
 
+omit hA hRZ in
 theorem exists_isUnitIn_offOtherComponents : ∃ f ∈ A, IsUnitIn R f ∧ ∀ R'' ∈ spec A, IsUnitIn R'' f → h.OffOtherComponents R'' := by
   have hb := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.chartAxioms p
-  obtain ⟨f, hfA, hfU, hf⟩ := exists_isUnitIn_forall_not_le_of_finite hb hR (Ds := h.D 0 \ {h.O}) ((h.dd.1 0).1.diff)
+  obtain ⟨f, hfA, hfU, hf⟩ := exists_isUnitIn_forall_not_le_of_finite hb hR (Ds := h.D 0 \ {h.O}) ((h.dd.1 0).1.sdiff)
     (fun O' hO' hle => H.sep R (hAW hR) O' hO'.1 hO'.2 ⟨hRO, hle⟩)
   exact ⟨f, hfA, hfU, fun R'' hR'' hfR'' O' hO' hne => hf R'' hR'' hfR'' O' ⟨hO', hne⟩⟩
 
@@ -50,6 +51,7 @@ theorem exists_isUnitIn_divisorIdeal_component_principal [TrivialAlgebraConditio
   obtain ⟨f, hfA, hfU, a, haA, hfa⟩ := exists_isUnitIn_spanIn_singleton_of_eq hb hR hTf hTA hT ht
   exact ⟨f, hfA, hfU, a, haA, hfa⟩
 
+omit hRO hRZ in
 theorem exists_isUnitIn_pullback_boundaryIdeal_principal : ∃ f ∈ A, IsUnitIn R f ∧ ∃ a ∈ A, ∀ R'' ∈ spec A, IsUnitIn R'' f →
     pullback h.F.X h.F.π R'' = spanIn R'' {a} := by
   have hb := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.chartAxioms p
@@ -59,6 +61,7 @@ theorem exists_isUnitIn_pullback_boundaryIdeal_principal : ∃ f ∈ A, IsUnitIn
   obtain ⟨f, hfA, hfU, a, haA, hfa⟩ := exists_isUnitIn_spanIn_singleton_of_eq hb hR hTf hTA hT ht
   exact ⟨f, hfA, hfU, a, haA, hfa⟩
 
+omit hRO in
 theorem exists_isUnitIn_divisorIdeal_divisors_principal [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH] (hP : ComponentIdealPrincipal.{u} p) (i : Fin h.m) :
     ∃ f ∈ A, IsUnitIn R f ∧ ∃ a ∈ A, ∀ R'' ∈ spec A, IsUnitIn R'' f →
       Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal (h.D i.succ \ {h.O}) R'' = spanIn R'' {a} := by
@@ -66,7 +69,7 @@ theorem exists_isUnitIn_divisorIdeal_divisors_principal [TrivialAlgebraCondition
   have hAR : A ≤ R := NormalizedBlowupProperties.le_of_mem_spec hR
   obtain ⟨f1, hf1A, hf1U, hf1⟩ := exists_isUnitIn_forall_not_le_of_finite hb hR
     (Ds := {O' | O' ∈ h.D i.succ \ {h.O} ∧ ¬ R ≤ O'})
-    (((h.dd.1 i.succ).1.diff).subset fun O' hO' => hO'.1) (fun O' hO' => hO'.2)
+    (((h.dd.1 i.succ).1.sdiff).subset fun O' hO' => hO'.1) (fun O' hO' => hO'.2)
   have hthrough : ∀ R'' ∈ spec A, IsUnitIn R'' f1 → ∀ O'' ∈ h.D i.succ \ {h.O}, R'' ≤ O'' → R ≤ O'' :=
     fun R'' hR'' hu O'' hO'' hle => by
       by_contra hn
@@ -90,7 +93,7 @@ theorem exists_isUnitIn_divisorIdeal_divisors_principal [TrivialAlgebraCondition
       have hRO'' := hthrough R'' hR'' hu1 O'' hO'' hle
       have heq : O'' = O' := (H.snc R (hAW hR) hRZ).2 i ⟨hO''.1, hRO''⟩ ⟨hO'.1, hRO'⟩
       exact hx O'' (Set.mem_singleton_iff.2 heq) hle
-  · push_neg at hex
+  · push Not at hex
     refine ⟨f1, hf1A, hf1U, 1, one_mem _, fun R'' hR'' hu => ?_⟩
     ext x
     constructor

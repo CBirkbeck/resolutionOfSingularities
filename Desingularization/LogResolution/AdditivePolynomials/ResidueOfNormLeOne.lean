@@ -11,6 +11,7 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F]
 private lemma nlo_add {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x + y‖ ≤ 1 :=
   (IsUltrametricDist.norm_add_le_max x y).trans (max_le hx hy)
 
+omit [IsUltrametricDist F] in
 private lemma nlo_neg {x : F} (hx : ‖x‖ ≤ 1) : ‖-x‖ ≤ 1 := by
   rwa [norm_neg]
 
@@ -18,10 +19,12 @@ private lemma nlo_sub {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x
   rw [sub_eq_add_neg]
   exact nlo_add hx (nlo_neg hy)
 
+omit [IsUltrametricDist F] in
 private lemma nlo_mul {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 := by
   rw [norm_mul]
   nlinarith [norm_nonneg x, norm_nonneg y]
 
+omit [IsUltrametricDist F] in
 private lemma nlo_pow {x : F} (hx : ‖x‖ ≤ 1) (n : ℕ) : ‖x ^ n‖ ≤ 1 := by
   induction n with
   | zero => simp
@@ -31,7 +34,7 @@ private lemma nlo_pow {x : F} (hx : ‖x‖ ≤ 1) (n : ℕ) : ‖x ^ n‖ ≤ 1
 
 lemma mem_valuationSubring_iff_norm_le_one {x : F} : x ∈ (NormedField.valuation (K := F)).valuationSubring ↔ ‖x‖ ≤ 1 := by
   rw [Valuation.mem_valuationSubring_iff, NormedField.valuation_apply, ← NNReal.coe_le_coe,
-    coe_nnnorm, NNReal.coe_one]
+    coe_nnNorm, NNReal.coe_one]
 
 lemma isUnit_iff_norm_eq_one (a : (NormedField.valuation (K := F)).valuationSubring) :
     IsUnit a ↔ ‖(a : F)‖ = 1 := by
@@ -68,7 +71,7 @@ noncomputable def residueOfNormLeOne (x : F) : Desingularization.NonarchimedeanA
   if h : ‖x‖ ≤ 1 then IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff_norm_le_one.2 h⟩ else 0
 
 lemma residueOfNormLeOne_eq_residue {x : F} (h : ‖x‖ ≤ 1) : residueOfNormLeOne x = IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff_norm_le_one.2 h⟩ := by
-  rw [residueOfNormLeOne, dif_pos h]
+  rw [residueOfNormLeOne, dite_eq_left h]
 
 lemma residueOfNormLeOne_coe (a : (NormedField.valuation (K := F)).valuationSubring) :
     residueOfNormLeOne (a : F) = IsLocalRing.residue _ a := by
@@ -77,21 +80,21 @@ lemma residueOfNormLeOne_coe (a : (NormedField.valuation (K := F)).valuationSubr
 lemma residueOfNormLeOne_add {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residueOfNormLeOne (x + y) = residueOfNormLeOne x + residueOfNormLeOne y := by
   rw [residueOfNormLeOne_eq_residue hx, residueOfNormLeOne_eq_residue hy,
     residueOfNormLeOne_eq_residue (nlo_add hx hy), ← map_add]
-  all_goals rfl
+  rfl
 
 lemma residueOfNormLeOne_mul {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residueOfNormLeOne (x * y) = residueOfNormLeOne x * residueOfNormLeOne y := by
   rw [residueOfNormLeOne_eq_residue hx, residueOfNormLeOne_eq_residue hy,
     residueOfNormLeOne_eq_residue (nlo_mul hx hy), ← map_mul]
-  all_goals rfl
+  rfl
 
 lemma residueOfNormLeOne_neg {x : F} (hx : ‖x‖ ≤ 1) : residueOfNormLeOne (-x) = -residueOfNormLeOne x := by
   rw [residueOfNormLeOne_eq_residue hx, residueOfNormLeOne_eq_residue (nlo_neg hx), ← map_neg]
-  all_goals rfl
+  rfl
 
 lemma residueOfNormLeOne_sub {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residueOfNormLeOne (x - y) = residueOfNormLeOne x - residueOfNormLeOne y := by
   rw [residueOfNormLeOne_eq_residue hx, residueOfNormLeOne_eq_residue hy,
     residueOfNormLeOne_eq_residue (nlo_sub hx hy), ← map_sub]
-  all_goals rfl
+  rfl
 
 lemma residueOfNormLeOne_one : residueOfNormLeOne (1 : F) = 1 := by
   rw [residueOfNormLeOne_eq_residue norm_one.le]
@@ -121,6 +124,7 @@ lemma norm_sum_le_one {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈
     exact nlo_add (h i (Finset.mem_insert_self i t))
       (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 
+omit [IsUltrametricDist F] in
 lemma norm_prod_le_one {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ s, f i‖ ≤ 1 := by
   classical
@@ -215,16 +219,20 @@ lemma norm_add_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x
 lemma norm_sub_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x - y‖ ≤ 1 := by
   exact nlo_sub hx hy
 
+omit [IsUltrametricDist F] in
 lemma norm_mul_le_one {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 := by
   exact nlo_mul hx hy
 
+omit [IsUltrametricDist F] in
 lemma norm_pow_le_one {x : F} (hx : ‖x‖ ≤ 1) (n : ℕ) : ‖x ^ n‖ ≤ 1 := by
   exact nlo_pow hx n
 
+omit [IsUltrametricDist F] in
 lemma norm_mul_lt_one_of_lt_of_le {x y : F} (hx : ‖x‖ < 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ < 1 := by
   rw [norm_mul]
   nlinarith [norm_nonneg x, norm_nonneg y]
 
+omit [IsUltrametricDist F] in
 lemma norm_mul_lt_one_of_le_of_lt {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ < 1) : ‖x * y‖ < 1 := by
   rw [norm_mul]
   nlinarith [norm_nonneg x, norm_nonneg y]

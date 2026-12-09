@@ -57,6 +57,7 @@ theorem ringHom_ext_of_spansOverPthPowers [IsUltrametricDist R] [CharP R p] {u :
   have h3 := key J.degree x J (Nat.lt_pow_self hp.out.one_lt)
   rwa [map_sub, sub_eq_zero] at h3
 
+omit hp in
 lemma spansOverPthPowers_empty_of_perfect (h : ∀ x : E, ∃ y, y ^ p = x) : SpansOverPthPowers p (Fin.elim0 : Fin 0 → E) := by
   intro x
   obtain ⟨y, hy⟩ := h x
@@ -67,6 +68,7 @@ theorem ringHom_ext_of_perfect [IsUltrametricDist R] [CharP R p] (h : ∀ x : E,
     (h0 : ∀ x, constantCoeff (F₁ x) = constantCoeff (F₂ x)) : F₁ = F₂ :=
   ringHom_ext_of_spansOverPthPowers (p := p) (spansOverPthPowers_empty_of_perfect h) F₁ F₂ h0 fun m => m.elim0
 
+omit hp in
 theorem derivation_eq_zero_of_spansOverPthPowers {R' : Type*} [CommRing R'] {u : τ → E} (hu : SpansOverPthPowers p u) (f : E →+* R') (e : E → R')
     (hadd : ∀ x y, e (x + y) = e x + e y) (hmul : ∀ x y, e (x * y) = f x * e y + f y * e x)
     (hu0 : ∀ m, e (u m) = 0) (hp0 : ∀ y, e (y ^ p) = 0) (x : E) : e x = 0 := by

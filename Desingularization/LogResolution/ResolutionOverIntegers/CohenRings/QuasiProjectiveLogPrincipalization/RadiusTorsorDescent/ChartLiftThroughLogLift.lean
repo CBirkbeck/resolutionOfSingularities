@@ -176,7 +176,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hv := apply_eq_eval_of_mem_localizationAt Q hAA hAQ θ hθψ ha (hA'R a ha) haQ
     show Q.seminorm a ≤ 1
     unfold UntiltPoint.seminorm
-    rw [dif_pos haQ, ← hv, hθ _ _ hs]
+    rw [dite_eq_left haQ, ← hv, hθ _ _ hs]
     exact_mod_cast (hCy.2.2.2.2.2.2 _).2 ⟨_, rfl⟩
   · have ha := hA'R _ a.2
     refine ⟨hRQ ha, ?_⟩

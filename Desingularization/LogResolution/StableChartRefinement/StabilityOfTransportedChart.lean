@@ -9,6 +9,7 @@ namespace StabilizingChartTheoremCorankSucc
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {κg : Subfield Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple_append_single (K₀ : IntermediateField k Ω) {j : ℕ} (T : Fin j → Ω) (u₀ : Ω) :
     u₀ ∈ adjoinTuple K₀ (Fin.append T ![u₀]) := by
   have e : Fin.append T ![u₀] (Fin.natAdd j 0) = u₀ := by simp
@@ -69,18 +70,18 @@ theorem isStableAt_chartOfEq_of_isTorusAction (hTorStab : TorusStability k Ω) (
       · rw [h1 _ (hle (apply_mem_adjoinTuple K₀ T i))]
         have := hT' (Fin.castAdd 1 i)
         rw [Fin.append_left] at this
-        rw [this, if_neg]
-        intro h; have := congrArg Fin.val h; simp at this; try omega
+        rw [this, ite_eq_right]
+        intro h; have := congrArg Fin.val h; simp at this; omega
     · rw [familyOfEq_toAlgEquiv]
       refine Fin.addCases (fun i' => ?_) (fun i' => ?_) i'
       · obtain rfl : i' = 0 := Subsingleton.elim _ _
-        simp only [Fin.append_left, Matrix.cons_val_fin_one, if_true]
+        simp only [Fin.append_left, Matrix.cons_val_fin_one, ite_true]
         rw [h1 u₀ (mem_adjoinTuple_append_single K₀ T u₀)]
         have := hT' (Fin.natAdd j 0)
         simpa using this
       · simp only [Fin.append_right]
-        rw [if_neg, h2 i']
-        intro h; have := congrArg Fin.val h; simp at this; try omega
+        rw [ite_eq_right, h2 i']
+        intro h; have := congrArg Fin.val h; simp at this
   · obtain ⟨τ, ⟨l, hfix, hscale⟩, -⟩ := htori i hN
     refine ⟨familyOfEq hF τ, ⟨l, fun f hf => ?_, fun i' => ?_⟩,
       by rw [familyOfEq_toAlgEquiv]; exact (isStableAt_chartOfEq_iff hF C a _).2 (hTor τ i ⟨l, hfix, hscale⟩)⟩
@@ -89,8 +90,8 @@ theorem isStableAt_chartOfEq_of_isTorusAction (hTorStab : TorusStability k Ω) (
       refine Fin.addCases (fun i' => ?_) (fun i' => ?_) i'
       · obtain rfl : i' = 0 := Subsingleton.elim _ _
         simp only [Fin.append_left, Matrix.cons_val_fin_one]
-        rw [if_neg, hfix u₀ (mem_adjoinTuple_append_single K₀ T u₀)]
-        intro h; have := congrArg Fin.val h; simp at this; try omega
+        rw [ite_eq_right, hfix u₀ (mem_adjoinTuple_append_single K₀ T u₀)]
+        intro h; have := congrArg Fin.val h; simp at this; omega
       · simp only [Fin.append_right]
         rw [hscale i']
         simp only [Fin.natAdd_inj]

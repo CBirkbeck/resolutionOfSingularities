@@ -100,7 +100,7 @@ theorem noetherNormalizationComplete : NoetherNormalizationComplete.{u} := by
       intro x
       refine ⟨fun d => (residue_surjective (coeff d x)).choose, ?_⟩
       ext d
-      simp only [π, coeff_map]
+      simp only [π]
       exact (residue_surjective (coeff d x)).choose_spec
     have hker : RingHom.ker π ≤ RingHom.ker φ := by
       intro x hx

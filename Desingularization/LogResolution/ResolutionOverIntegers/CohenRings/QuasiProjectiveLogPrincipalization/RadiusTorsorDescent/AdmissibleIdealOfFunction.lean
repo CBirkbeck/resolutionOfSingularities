@@ -62,6 +62,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 variable [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k L]
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RankZeroPieces.isCoherentIdeal_spanIn {A : Subalgebra k L} {T : Finset L} (hT : ∀ f ∈ T, f ∈ A)
     (hT0 : ∃ f ∈ T, f ≠ 0) : IsCoherentIdeal (spec A) (fun R => spanIn R (T : Set L)) := by
   intro A' _ hsub
@@ -71,6 +72,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · obtain ⟨f, hf, h0⟩ := hT0
     exact ⟨f, hf, h0⟩
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RankZeroPieces.exists_isAdmissibleIdeal_mem_of_pos_valuation (F : EquivariantBoundaryVariety k L 0) (η : LocalSeminorm k L) (A : Subalgebra k L) (h : L) (hη : η.R = ⊤)
     (hπ : idealNorm F.X F.π η < 1) (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hAX : spec A ⊆ F.X) (hc : ∃ R ∈ spec A, η.IsCentredAt R)
     (hh : h ∈ A) (hh0 : h ≠ 0) (hv : 0 < η.v h) :
@@ -129,6 +131,7 @@ variable {mm : ℕ} {tt : Fin mm → k}
 variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.existsAdmissibleIdealOfFunction : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.ExistsAdmissibleIdealOfFunction T := by
   have : FaithfulSMul k (T.Kf 0) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RankZeroPieces.faithfulSMul_extension (K := K)
   intro η A h _ hη hπ hA hAX hc hh hh0 hv

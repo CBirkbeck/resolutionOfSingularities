@@ -42,6 +42,7 @@ theorem image_groundAdjoin (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfiel
   ext z
   exact ⟨fun ⟨f, hf, e⟩ => ⟨f, (mem_groundAdjoin_iff hk H₀ f).1 hf, e⟩, fun ⟨f, hf, e⟩ => ⟨f, (mem_groundAdjoin_iff hk H₀ f).2 hf, e⟩⟩
 
+omit [IsUltrametricDist Ω] in
 theorem isFFiniteSubfield_map_comap (hκ : IsFFiniteSubfield κ) (h : ∀ c ∈ κ, c ∈ L) (φ : L →+* Ω) : IsFFiniteSubfield ((κ.comap (L.val : L →+* Ω)).map φ) :=
   IsPresentedFunction.RingEquivTransfer.of_ringEquiv ((κ.comap (L.val : L →+* Ω)).toSubring.equivMapOfInjective φ φ.injective) (RelativeHenselization.isFFiniteSubfield_comap hκ h)
 
@@ -53,7 +54,7 @@ theorem frobenius_finite_of_isFFiniteSubfield {K : Type u} [Field K] (p : ℕ) [
 
 theorem exists_expChar_frobenius_finite_of_isFFiniteSubfield {K : Type u} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p] {γ : Subfield K} (h : IsFFiniteSubfield γ) :
     ∃ _ : ExpChar γ (ringExpChar K), (frobenius γ (ringExpChar K)).Finite := by
-  haveI : CharP γ p := (γ.subtype.charP_iff_charP p).2 inferInstance
+  have : CharP γ p := (γ.subtype.charP_iff_charP p).2 inferInstance
   have hq : ringExpChar K = p := ringExpChar.eq K p
   rw [hq]; exact ⟨inferInstance, frobenius_finite_of_isFFiniteSubfield p h⟩
 
@@ -102,13 +103,13 @@ theorem exists_eq_div_adjoin_groundUnionSet (f : L) : ∃ a ∈ Algebra.adjoin k
 theorem exists_finset_valuationChart_of_norm_eq (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (hκ : IsFFiniteSubfield κ)
     (h : ∀ c ∈ κ, c ∈ L) : ∃ H : Finset L, H₀ ⊆ H ∧ ∀ ϑ : L →ₐ[k] Ω, (∀ f ∈ H, ‖ϑ f‖ = ‖Qb f‖) →
       (∀ c : L, (c : Ω) ∈ κ → ‖ϑ c‖ ≤ 1) → R₁.r = Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) ϑ.fieldRange) →
-      Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ResidueIntegral (normValuation Ω) ϑ.fieldRange (centerSubalgebra (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' groundUnionSet κ H₀))) →
+      Desingularization.LogResolution.LocalUniformizationCharts.ResidueIntegral (normValuation Ω) ϑ.fieldRange (centerSubalgebra (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' groundUnionSet κ H₀))) →
       ∃ C' : ValuationChart (normValuation Ω) ϑ.fieldRange, (C'.R : Set Ω) = centerLocalization (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' groundUnionSet κ H₀)) ∧
         C'.IsCenterOfFiniteType ((κ.comap (L.val : L →+* Ω)).map (ϑ : L →+* Ω)) ∧
         ∃ hr : C'.r = R₁.r, ∀ i, ∃ f, Qb f = R₁.x (Fin.cast hr i) ∧ ϑ f = C'.x i := by
   classical
-  haveI : CharP L p := (RingHom.charP_iff_charP L.val.toRingHom p).2 inferInstance
-  haveI : CharP (κ.comap (L.val : L →+* Ω)) p := ((κ.comap (L.val : L →+* Ω)).subtype.charP_iff_charP p).2 inferInstance
+  have : CharP L p := (RingHom.charP_iff_charP L.val.toRingHom p).2 inferInstance
+  have : CharP (κ.comap (L.val : L →+* Ω)) p := ((κ.comap (L.val : L →+* Ω)).subtype.charP_iff_charP p).2 inferInstance
   have ht : ∀ i, ∃ f : L, Qb f = R₁.coords i := fun i => R₁.mem_of_mem_centerRing (R₁.coords_mem i)
   choose t ht using ht
   have hcen : ∀ f : L, f ∈ centerLocalizationSet ((normValuation Ω).comap (Qb : L →+* Ω)) (groundAdjoin κ H₀ : Set L) ↔ Qb f ∈ R₁.R := fun f => by
@@ -131,14 +132,14 @@ theorem exists_finset_valuationChart_of_norm_eq (p : ℕ) [Fact p.Prime] [CharP 
     (fun i => by rw [he, hcen, ht]; exact R₁.coords_mem i)
     (by
       rw [he]; intro f hf
-      obtain ⟨a, ha, e⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.pSpansWithin_chartRing_coords (p := p) R₁ hk _ ((hcen f).1 hf)
+      obtain ⟨a, ha, e⟩ := Desingularization.LogResolution.LocalUniformizationCharts.pSpansWithin_chartRing_coords (p := p) R₁ hk _ ((hcen f).1 hf)
       choose b hb using fun I => (R₁.mem_of_mem_centerRing (ha I) : ∃ b, Qb b = a I)
       refine ⟨b, fun I => (hcen _).2 (hb I ▸ ha I), Qb.toRingHom.injective ?_⟩
       refine e.trans (Eq.trans ?_ (hsum b).symm)
       exact Finset.sum_congr rfl fun I _ => by rw [show Qb (b I) = a I from hb I]; rfl)
     (by
       rw [he]; intro f
-      obtain ⟨a, ⟨ha, e⟩, hu⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.existsUnique_pMonomial_expansion_of_mem (p := p) R₁ (Qb f) ⟨f, rfl⟩
+      obtain ⟨a, ⟨ha, e⟩, hu⟩ := Desingularization.LogResolution.LocalUniformizationCharts.existsUnique_pMonomial_expansion_of_mem (p := p) R₁ (Qb f) ⟨f, rfl⟩
       choose b hb using fun I => (ha I : ∃ b, Qb b = a I)
       refine ⟨b, Qb.toRingHom.injective (e.trans (Eq.trans ?_ (hsum b).symm)), fun b' hb' => ?_⟩
       · exact Finset.sum_congr rfl fun I _ => by rw [show Qb (b I) = a I from hb I]; rfl
@@ -158,12 +159,12 @@ theorem exists_finset_valuationChart_of_norm_eq (p : ℕ) [Fact p.Prime] [CharP 
         exact (R₁.valuation_le_one (mem_centerRing_of_mem_adjoin Qb R₁ H₀ hG (Algebra.subset_adjoin (Or.inr hx))) : ‖Qb x‖₊ ≤ 1)
     | algebraMap c => exact hκ1 _ ((bot_le : (⊥ : Subfield Ω) ≤ κ) (hk c))
     | add x y _ _ hx hy => rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx hy)
-    | mul x y _ _ hx hy => rw [map_mul, norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+    | mul x y _ _ hx hy => rw [map_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
   obtain ⟨c', s', y', W', -, hC⟩ := hA Ω (normValuation Ω) (ϑ : L →+* Ω) (fun f hf => (h1 f ((mem_groundAdjoin_iff hk H₀ f).1 hf) : ‖ϑ f‖₊ ≤ 1))
     (NNReal.eq ((hK h₀ (by simp)).trans (congrArg NNReal.toReal hv))) fun i => (hx i).trans_lt (R₁.x_mem i).2
   rw [image_groundAdjoin hk] at hC
   have haff := isAffineModel_adjoin_image p hκ h H₀ (exists_eq_div_adjoin_groundUnionSet Qb R₁ H₀ hG) ϑ h1
-  have hq := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ringExpChar_eq (Ω := Ω) (p := p)
+  have hq := Desingularization.LogResolution.LocalUniformizationCharts.ringExpChar_eq (Ω := Ω) (p := p)
   subst hq
   refine ⟨⟨R₁.r, c', s', fun i => ϑ (t (.inl i)), y', W', centerSubalgebra (normValuation Ω) _, ⟨_, _, haff, rfl⟩, hC.x_mem, hC.y_mem, hC.W_mem, hC.max_eq,
     ⟨fun i h0 => ?_, fun e he => R₁.valIndep.2 e (by simpa only [hx] using he)⟩, hr, hC.res_pb, hC.res_pind, hint, hC.pb⟩, rfl,

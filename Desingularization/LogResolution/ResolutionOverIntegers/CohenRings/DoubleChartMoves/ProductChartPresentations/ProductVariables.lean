@@ -202,6 +202,7 @@ variable {Λ K Kh kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field 
 noncomputable def productVariables (P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ProductDoubleChartOverData F FGh ι X D zc) : ({i // i ∈ P.I} ⊕ {i // i ∉ P.I} ⊕ Fin P.e) → Kh :=
   productVariablesOfData D.R X P.I P.lam P.phi
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_evalRingHom_denominator_productVariables (P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ProductDoubleChartOverData F FGh ι X D zc) : ∃ S0 : MvPolynomial ({i // i ∈ P.I} ⊕ {i // i ∉ P.I} ⊕ Fin P.e) zc.A,
     (∀ b ∈ D.R, ∃ (q : MvPolynomial _ zc.A) (n : ℕ), b * evalRingHom ι (productVariables P) S0 ^ n = evalRingHom ι (productVariables P) q) ∧
     IsUnitIn D.R (evalRingHom ι (productVariables P) S0) ∧ ∀ q : MvPolynomial _ zc.A, evalRingHom ι (productVariables P) q ∈ D.R :=

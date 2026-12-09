@@ -30,7 +30,7 @@ theorem frameDescendsFromImmediateExtension_of_pairInvariance {p : ℕ} [Fact p.
     (Filter.hyperfilter_le_cofinite.trans Nat.cofinite_eq_atTop.le) (Filter.mem_atTop K)
   obtain ⟨KM, nfM, umM, RM, πM, hsurj, hmem, hlim⟩ := existsRescaledUltralimit (fun _ : ℕ => M) t U htpos
   let hcM : IsGrowthUltralimit (fun _ => M) t U KM RM πM := ⟨hmem, hlim, htpos, ht0, hsurj⟩
-  letI : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM := (residueFieldLift hcM (fun _ => RingHom.id M) (fun _ _ => rfl)).toAlgebra
+  let : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM := (residueFieldLift hcM (fun _ => RingHom.id M) (fun _ _ => rfl)).toAlgebra
   have halgM : ∀ k, algebraMap (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM k =
       residueFieldLift hcM (fun _ => RingHom.id M) (fun _ _ => rfl) k := fun k => rfl
   choose Ms hMs using fun n => happ (Real.exp (t n))
@@ -95,9 +95,9 @@ theorem frameDescendsFromImmediateExtension_of_pairInvariance {p : ℕ} [Fact p.
   have hhsUT : IsUnitriangular hs := by
     refine ⟨fun a => ?_, fun a l hal => ?_⟩
     · show evalRingHom RM n (hsR a a) = 1
-      rw [hsRe, if_pos rfl, map_one]
+      rw [hsRe, ite_eq_left rfl, map_one]
     · show evalRingHom RM n (hsR a l) = 0
-      rw [hsRe, if_neg hal.ne, if_pos hal, map_zero]
+      rw [hsRe, ite_eq_right hal.ne, ite_eq_left hal, map_zero]
   have hhsK : ∀ a l, hs a l ∈ K1 := fun a l => by
     show evalRingHom RM n (hsR a l) ∈ K1
     rw [hsRe]

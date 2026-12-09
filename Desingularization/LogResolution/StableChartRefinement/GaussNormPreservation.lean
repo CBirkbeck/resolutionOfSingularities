@@ -30,7 +30,7 @@ theorem automorphismAndInversePreserveGaussNorm_of_standingHypotheses (Y : Pushe
   have ha : ∀ i, ‖a i‖ ≤ 1 := fun i => by
     have h := H.ga.1 i
     have h1 : ‖a i‖₊ = 1 := h
-    rw [← coe_nnnorm, h1]; rfl
+    rw [← coe_nnNorm, h1]; rfl
   exact GenericSolutions.automorphismAndInversePreserveGaussNorm_of_solutions hBig htr ha Y (GenericSolutions.imageEqTransitionAtBasePoint_of_isLargeHahnField hBig presentedFunctionTateExpansion restrictedPowerSeriesGaussNorm Y)
     (GenericSolutions.extendsOfClose hBig hEK H.ga)
     (GenericSolutions.existsGenericSolution_of_existsBounded Y (GenericSolutions.existsBoundedSolution_of_isLargeHahnField hBig H.ga Y) (GenericSolutions.solutionIsGeneric_of_isLargeHahnField hBig H.ga Y))

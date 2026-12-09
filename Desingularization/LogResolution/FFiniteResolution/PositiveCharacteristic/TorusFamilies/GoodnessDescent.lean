@@ -13,6 +13,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 section
 variable {σ : Type} [Finite σ] {τ : PowerSeriesHom k K σ} {z ξ : Subalgebra k K} {π : IdealSheaf k K}
 
+omit [Finite σ] in
 theorem DescentHypotheses.exists_isResiduePBasisLift_nonUnitsIn_eq_spanIn [Desingularization.LogResolution.FFiniteCharPos k] (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (H : DescentHypotheses τ z ξ π) (c : LogCoordinates ξ (π ξ)) (E : Set K)
     (hEz : E ⊆ nonUnitsIn z) (hEs : ∀ f ∈ E, IsUnitMultiple z τ f) (hEξ : ∀ a ∈ c.Q, a ≠ 0 → Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.laurentMonomial c.e a ∈ spanIn ξ E) :
     ∃ (d' : ℕ) (W' : Fin d' → K), IsResiduePBasisLift z W' ∧ d' ≤ c.c + c.d ∧
@@ -20,11 +21,11 @@ theorem DescentHypotheses.exists_isResiduePBasisLift_nonUnitsIn_eq_spanIn [Desin
   classical
   obtain ⟨hloc, -, -, hnoeth, -, -, -⟩ := hB.pt H.pt
   have : IsLocalRing z := hB.loc_iff.mp hloc
-  haveI := hnoeth
+  have := hnoeth
   obtain ⟨d', w, hres, hpb⟩ := exists_isResiduePBasisLift_isPBasis k hB z H.pt
   obtain ⟨hcz, -, hpr⟩ := charP_ringExpChar_and_prime (k := k) z Empty
-  haveI : Fact (ringExpChar K).Prime := ⟨hpr⟩
-  haveI := hcz
+  have : Fact (ringExpChar K).Prime := ⟨hpr⟩
+  have := hcz
   let E' : Set z := {f | (f : K) ∈ E}
   have hmax : ∀ f : z, (f : K) ∈ nonUnitsIn z ↔ f ∈ maximalIdeal z := fun f => by
     rw [mem_maximalIdeal, mem_nonunits_iff, ← hB.isU_iff]

@@ -26,6 +26,7 @@ theorem stable_coord : ∀ i (l : Fin i), IsStableOnCube V t B T i (coordIdeal T
     · simp only [coordIdeal, Fin.lastCases_last]; exact h.stab_mu i
     · simp only [coordIdeal, Fin.lastCases_castSucc]; exact h.stab_pull i _ (stable_coord i l)
 
+omit h in
 theorem D_pos {i : ℕ} (a : StableRationalIdeal V t B T i) : (0 : ℝ) < a.D := by exact_mod_cast a.hD
 
 def ratIdealOne (i : ℕ) : StableRationalIdeal V t B T i := ⟨unitIdeal, 1, h.stab_one i, le_rfl⟩
@@ -50,8 +51,8 @@ theorem log_mul {i : ℕ} (a b : StableRationalIdeal V t B T i) (w : CubeNormSph
     logNorm (ratIdealMul h a b) w = logNorm a w + logNorm b w := by
   have ha := (h.norm_pos i _ a.hJ w).1
   have hb := (h.norm_pos i _ b.hJ w).1
-  have hda := D_pos h a
-  have hdb := D_pos h b
+  have hda := D_pos a
+  have hdb := D_pos b
   simp only [logNorm, ratIdealMul]
   rw [h.norm_mul _ _ _ (h.stab_pow _ _ _ a.hJ) (h.stab_pow _ _ _ b.hJ), h.norm_pow _ _ _ a.hJ,
     h.norm_pow _ _ _ b.hJ, Real.log_mul (pow_pos ha _).ne' (pow_pos hb _).ne', Real.log_pow,
@@ -63,8 +64,8 @@ theorem log_sup {i : ℕ} (a b : StableRationalIdeal V t B T i) (w : CubeNormSph
     logNorm (ratIdealSup h a b) w = max (logNorm a w) (logNorm b w) := by
   have ha := (h.norm_pos i _ a.hJ w).1
   have hb := (h.norm_pos i _ b.hJ w).1
-  have hda := D_pos h a
-  have hdb := D_pos h b
+  have hda := D_pos a
+  have hdb := D_pos b
   simp only [logNorm, ratIdealSup]
   rw [h.norm_add _ _ _ (h.stab_pow _ _ _ a.hJ) (h.stab_pow _ _ _ b.hJ), h.norm_pow _ _ _ a.hJ,
     h.norm_pow _ _ _ b.hJ]
@@ -83,7 +84,7 @@ theorem log_sup {i : ℕ} (a b : StableRationalIdeal V t B T i) (w : CubeNormSph
 
 theorem log_pow {i : ℕ} (a : StableRationalIdeal V t B T i) (q : {q : ℚ // 0 < q}) (w : CubeNormSphere T i) :
     logNorm (ratIdealPow h a q) w = (q.1 : ℝ) * logNorm a w := by
-  have hda := D_pos h a
+  have hda := D_pos a
   have hn : (0 : ℤ) < q.1.num := Rat.num_pos.2 q.2
   have hden : (0 : ℝ) < q.1.den := by exact_mod_cast q.1.den_pos
   simp only [logNorm, ratIdealPow]

@@ -43,6 +43,7 @@ theorem hasCoeffsIn_composeList_expand {R : Subalgebra k K} (l : List (LocalPres
 
 variable [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem fixes_torus_of_isGaussPoint (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hWeightedBoundProperties : WeightedBoundProperties k) (hCh : PresentationChainWordProperties k) (A : LocalizedFrame k) (ζ : A.Point)
     (hG : A.c.IsGaussPoint ζ ζ) : IsInvariantUnderUnitPolydisc ζ A.c.tor.τ := by
   obtain ⟨R, hRX, hcen, hRle, hζX, l, hw, hval⟩ := hG

@@ -11,16 +11,20 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
+omit [CompleteSpace Ω] in
 theorem baseEmbedding_mem_fieldRange (Y : PushedEmbedding X) (f : K) : baseEmbedding Y f ∈ Y.Q.fieldRange := AlgHom.mem_fieldRange.2 ⟨_, rfl⟩
 
+omit [CompleteSpace Ω] in
 theorem parameter_mem_fieldRange_embedding (Y : PushedEmbedding X) : Y.u ∈ Y.Q.fieldRange :=
   AlgHom.mem_fieldRange.2 ⟨⟨Y.u, mem_sup_adjoin_range_self K ![Y.u] 0⟩, Y.Q_u _ rfl⟩
 
 noncomputable def pullbackToBase (Y : PushedEmbedding X) (χ : Y.Q.fieldRange →ₐ[k] Ω) : K →ₐ[k] Ω :=
   χ.comp ((IntermediateField.inclusion (imageOfBase_le_fieldRange Y)).comp (toFieldRange (baseEmbedding Y)))
 
+omit [CompleteSpace Ω] in
 theorem pullbackToBase_apply (Y : PushedEmbedding X) (χ : Y.Q.fieldRange →ₐ[k] Ω) (f : K) : pullbackToBase Y χ f = χ ⟨baseEmbedding Y f, baseEmbedding_mem_fieldRange Y f⟩ := rfl
 
+omit [CompleteSpace Ω] in
 theorem isGaussTuple_append_natAdd {L : IntermediateField k Ω} (a' a'' : Fin (N + X.e) → Ω)
     (hG : IsGaussTuple (normValuation Ω) L.val (Fin.append a' a'') 1) :
     IsGaussTuple (normValuation Ω) L.val (Fin.append (fun i => a' (Fin.natAdd N i)) (fun i => a'' (Fin.natAdd N i))) 1 := by
@@ -41,7 +45,7 @@ theorem isGaussTuple_append_natAdd {L : IntermediateField k Ω} (a' a'' : Fin (N
   rwa [append_one_one] at this
 
 theorem isGroupLaw_of_thetaPush (Y : PushedEmbedding X) (hF : PushedEmbeddingSpec Y) (hN2 : ThetaPushAdditive Y)
-    (ϑ : K →ₐ[k] Ω) (hϑR : ∀ b : chartSubring X.C₁, ϑ b = thetaPushOnChart X true (baseEmbedding Y) Y.u Y.c b) (hϑn : ∀ f, ‖ϑ f‖ = ‖baseEmbedding Y f‖)
+    (ϑ : K →ₐ[k] Ω) (hϑR : ∀ b : chartSubring X.C₁, ϑ b = thetaPushOnChart X true (baseEmbedding Y) Y.u Y.c b) (_ : ∀ f, ‖ϑ f‖ = ‖baseEmbedding Y f‖)
     (Θp : IsometricFamily Y.Q.fieldRange (Fin.append a Y.c)) (hg : ∀ f : K, Θp.g (baseEmbedding Y f) = ϑ f) (hgu : Θp.g Y.u = Y.u) :
     Θp.IsGroupLaw := by
   classical

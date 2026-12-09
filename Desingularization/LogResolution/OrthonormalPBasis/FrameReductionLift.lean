@@ -80,6 +80,7 @@ variable {H : ℕ → Type u} [∀ n, NormedField (H n)] [∀ n, IsUltrametricDi
   {Rg : Subring (∀ n, H n)} {π : Rg →+* K} {E : Type u} [NormedField E] [IsUltrametricDist E]
   {m : ℕ}
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma mvPolynomial_ext_of_map_evalRingHom {P Q : MvPolynomial (Fin m) Rg} (h : ∀ n, map (evalRingHom Rg n) P = map (evalRingHom Rg n) Q) :
     P = Q := by
   refine MvPolynomial.ext _ _ fun α => ?_
@@ -87,16 +88,19 @@ lemma mvPolynomial_ext_of_map_evalRingHom {P Q : MvPolynomial (Fin m) Rg} (h : �
   have := congrArg (coeff α) (h n)
   simpa [coeff_map] using this
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma map_evalRingHom_map_valuationSubringHom (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (n : ℕ) (P : MvPolynomial (Fin m) (normValuationSubring E)) :
     map (evalRingHom Rg n) (map (valuationSubringHom hc T hT) P) = map (T n) (map (normValuationSubring E).subtype P) := by
   rw [map_map, map_map]; rfl
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma map_proj_map_valuationSubringHom (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (P : MvPolynomial (Fin m) (normValuationSubring E)) :
     map π (map (valuationSubringHom hc T hT) P) = map (residueFieldHom hc T hT) (map (IsLocalRing.residue (normValuationSubring E)) P) := by
   rw [map_map, map_map, residueFieldHom_comp_residue]
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 theorem linearSubst_map_residueFieldHom_mem_span (hc : ScaledUltralimitData H t U K Rg π) (T₁ T₂ : ∀ n, E →+* H n)
     (hT₁ : ∀ n x, ‖T₁ n x‖ = ‖x‖) (hT₂ : ∀ n x, ‖T₂ n x‖ = ‖x‖)
     (I : Set (MvPolynomial (Fin m) E))

@@ -11,17 +11,20 @@ noncomputable def shiftedMonomial (u : σ → E) (e : σ → ℕ) : MvPowerSerie
 noncomputable def powIdeal (σ : Type) (E : Type u) [NormedField E] (q : ℕ) : Ideal (MvPowerSeries σ E) :=
   Ideal.span (Set.range fun m : σ => (X m : MvPowerSeries σ E) ^ q)
 
+omit [IsUltrametricDist E] [DecidableEq σ] in
 lemma shiftedMonomial_add (u : σ → E) (e f : σ → ℕ) : shiftedMonomial u (e + f) = shiftedMonomial u e * shiftedMonomial u f := by
   simp [shiftedMonomial, pow_add, Finset.prod_mul_distrib]
 
+omit [IsUltrametricDist E] [DecidableEq σ] in
 lemma coeff_eq_zero_of_mem_powIdeal {q : ℕ} {f : MvPowerSeries σ E} (hf : f ∈ powIdeal σ E q) (J : σ →₀ ℕ)
     (hJ : ∀ m, J m < q) : coeff J f = 0 := by
   obtain ⟨c, rfl⟩ := (Ideal.mem_span_range_iff_exists_fun).1 hf
   rw [map_sum]
   refine Finset.sum_eq_zero fun m _ => ?_
-  rw [X_pow_eq, coeff_mul_monomial, if_neg]
+  rw [X_pow_eq, coeff_mul_monomial, ite_eq_right]
   rw [Finsupp.single_le_iff]; exact not_le.2 (hJ m)
 
+omit [IsUltrametricDist E] [DecidableEq σ] in
 lemma coeff_eq_of_mk_powIdeal_eq {q : ℕ} {f g : MvPowerSeries σ E}
     (h : Ideal.Quotient.mk (powIdeal σ E q) f = Ideal.Quotient.mk (powIdeal σ E q) g) (J : σ →₀ ℕ)
     (hJ : ∀ m, J m < q) : coeff J f = coeff J g := by
@@ -30,10 +33,12 @@ lemma coeff_eq_of_mk_powIdeal_eq {q : ℕ} {f g : MvPowerSeries σ E}
 
 variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 
+omit [IsUltrametricDist E] [Fintype σ] [DecidableEq σ] hp in
 lemma charP_mvPowerSeries : CharP (MvPowerSeries σ E) p :=
   charP_of_injective_ringHom (f := (C : E →+* MvPowerSeries σ E))
     (fun a b h => by simpa using congrArg constantCoeff h) p
 
+omit [IsUltrametricDist E] [Fintype σ] [DecidableEq σ] in
 lemma mk_C_add_X_pow_char_pow (N : ℕ) (c : E) (m : σ) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ N)) ((C c + X m) ^ p ^ N) =
       Ideal.Quotient.mk (powIdeal σ E (p ^ N)) (C (c ^ p ^ N)) := by
@@ -42,6 +47,7 @@ lemma mk_C_add_X_pow_char_pow (N : ℕ) (c : E) (m : σ) :
     Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span ⟨m, rfl⟩)
   rw [add_pow_char_pow, map_add, h0, add_zero, map_pow C]
 
+omit [IsUltrametricDist E] [DecidableEq σ] in
 lemma mk_shiftedMonomial_eq_mod_div (u : σ → E) (N : ℕ) (e : σ → ℕ) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ N)) (shiftedMonomial u e) =
       Ideal.Quotient.mk (powIdeal σ E (p ^ N)) (shiftedMonomial u (fun m => e m % p ^ N) *
@@ -68,6 +74,7 @@ variable (u : σ → E) (hu : Desingularization.NonarchimedeanAnalysis.IsOrthono
 noncomputable def levelComponents (N : ℕ) (x : E) : (σ → Fin (p ^ (N + 1))) → E :=
   Classical.choose ((isOrthonormalPowBasis_boxBasis_pow_succ hu N).span x)
 
+omit [IsUltrametricDist E] in
 lemma sum_boxBasis_mul_levelComponents_pow (N : ℕ) (x : E) :
     x = ∑ I, boxBasis u (p ^ (N + 1)) I * levelComponents u hu N x I ^ p ^ (N + 1) :=
   Classical.choose_spec ((isOrthonormalPowBasis_boxBasis_pow_succ hu N).span x)
@@ -75,6 +82,7 @@ lemma sum_boxBasis_mul_levelComponents_pow (N : ℕ) (x : E) :
 noncomputable def taylorPolynomial (N : ℕ) (x : E) : MvPowerSeries σ E :=
   ∑ I : σ → Fin (p ^ (N + 1)), shiftedMonomial u (fun m => (I m : ℕ)) * C (levelComponents u hu N x I ^ p ^ (N + 1))
 
+omit [IsUltrametricDist E] in
 lemma mk_taylorPolynomial_eq_of_decomposition (N : ℕ) (x : E) {ι : Type} [Fintype ι] (e : ι → σ → ℕ) (a : ι → E)
     (hx : x = ∑ i, basisMonomial u (e i) * a i ^ p ^ (N + 1)) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N x) =
@@ -116,6 +124,7 @@ lemma mk_taylorPolynomial_eq_of_decomposition (N : ℕ) (x : E) {ι : Type} [Fin
   simp only [b, mul_pow, map_mul, mul_assoc]
   rfl
 
+omit [IsUltrametricDist E] in
 lemma coeff_taylorPolynomial_add_eq (N k : ℕ) (x : E) (J : σ →₀ ℕ) (hJ : ∀ m, J m < p ^ (N + 1)) :
     coeff J (taylorPolynomial u hu N x) = coeff J (taylorPolynomial u hu (N + k) x) := by
   apply coeff_eq_of_mk_powIdeal_eq _ J hJ

@@ -72,6 +72,7 @@ theorem exists_isEvalAt_evalLaurent (γ : Fin l → Oˣ) : ∃ e : laurentSubalg
   exact ⟨e, he, fun a ha => hE a ha (hRaL ha) _ (isOpenUnitBallPoint_constantCoeffAlgHom V _) _ hd0 (Ideal.mem_span_singleton_self _)
     e he⟩
 
+omit hE hEvS hd0 in
 theorem residueFunction_residueUnits (γ : Fin l → Oˣ) (a : K') :
     residueFunction V E a (residueUnits V γ) = wittResidue V (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.evalLaurent (E a) (centerTorusPoint S.c.n γ)) :=
   (wittResidue_evalLaurent_eq_residueFunction V E a (centerTorusPoint S.c.n γ) (isOpenUnitBallPoint_constantCoeffAlgHom V _)).symm

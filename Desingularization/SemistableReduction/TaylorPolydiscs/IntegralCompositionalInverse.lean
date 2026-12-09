@@ -11,7 +11,7 @@ lemma norm_det_le_one (M : Matrix σ σ K) (h : ∀ i j, ‖M i j‖ ≤ 1) : �
   rw [Matrix.det_apply]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun s _ => ?_
   rw [Units.smul_def, zsmul_eq_mul, norm_mul]
-  refine mul_le_one₀ (IsUltrametricDist.norm_intCast_le_one K _) (norm_nonneg _) ?_
+  refine (mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_intCast_le_one K _)).trans ?_
   rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
 
 lemma norm_inv_apply_le_inv_norm_det (M : Matrix σ σ K) (h : ∀ i j, ‖M i j‖ ≤ 1) (i j : σ) :
@@ -29,12 +29,13 @@ variable {E : σ → MvPowerSeries σ K} {A B : Matrix σ σ K}
   (hE0 : ∀ m, constantCoeff (E m) = 0) (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l)
 include hE0 hE1
 
+omit [IsUltrametricDist K] in
 lemma norm_coeff_nonlinearPart_le_one (hE : ∀ m I, ‖coeff I (E m)‖ ≤ 1) (m : σ) (I : σ →₀ ℕ) :
     ‖coeff I (nonlinearPart E A m)‖ ≤ 1 := by
   by_cases hI : I.degree < 2
   · rw [vanishesBelowDegree_two_nonlinearPart hE0 hE1 m I hI, norm_zero]; exact zero_le_one
   · have hX : ∀ l, coeff I (X l : MvPowerSeries σ K) = 0 := fun l => by
-      rw [coeff_X, if_neg]
+      rw [coeff_X, ite_eq_right]
       rintro rfl; rw [Finsupp.degree_single] at hI; omega
     simp only [nonlinearPart, map_sub, map_sum, coeff_smul, hX, mul_zero, Finset.sum_const_zero, sub_zero]
     exact hE m I
@@ -47,7 +48,7 @@ lemma weightedCoeffBound_newtonIterate {γ : ℝ} (hγ : 0 < γ) (hγ1 : γ ≤ 
     simp only [newtonStep]
     refine weightedCoeffBound_sum hγ.le hγ.le _ _ fun l _ => ?_
     have h1 : WeightedCoeffBound γ (γ ^ 2) (X l - subst (newtonIterate E A B k) (nonlinearPart E A l)) :=
-      (weightedCoeffBound_X hγ.le l).sub hγ.le (weightedCoeffBound_subst hγ.le hγ1 (vanishesBelowDegree_one_newtonIterate hE0 hE1 k) (weightedCoeffBound_newtonIterate hγ hγ1 hE hB k)
+      (weightedCoeffBound_X hγ.le l).sub hγ.le (weightedCoeffBound_subst hγ.le hγ1 (vanishesBelowDegree_one_newtonIterate hE0 k) (weightedCoeffBound_newtonIterate hγ hγ1 hE hB k)
         (norm_coeff_nonlinearPart_le_one hE0 hE1 hE l) (vanishesBelowDegree_two_nonlinearPart hE0 hE1 l))
     refine (h1.smul (B m l)).mono ?_
     calc ‖B m l‖ * γ ^ 2 ≤ γ⁻¹ * γ ^ 2 := mul_le_mul_of_nonneg_right (hB m l) (by positivity)
@@ -71,14 +72,14 @@ theorem exists_integral_compositional_inverse (f : σ → MvPowerSeries σ K) (h
   have hE1 : ∀ m l, coeff (Finsupp.single l 1) (f m) = A m l := fun m l => rfl
   have hAint : ∀ i j, ‖A i j‖ ≤ 1 := fun i j => hint i _
   have hs0 : ∀ m, constantCoeff (formalInverse f A A⁻¹ m) = 0 := fun m =>
-    vanishesBelowDegree_one_iff.1 (vanishesBelowDegree_one_formalInverse (B := A⁻¹) h0 hE1 m)
+    vanishesBelowDegree_one_iff.1 (vanishesBelowDegree_one_formalInverse (B := A⁻¹) h0 m)
   have hs1 : ∀ m l, coeff (Finsupp.single l 1) (formalInverse f A A⁻¹ m) = A⁻¹ m l := coeff_single_formalInverse h0 hE1
   have hleft : ∀ m, subst (formalInverse f A A⁻¹) (f m) = X m := subst_formalInverse_eq_X h0 hE1 hAB
   have ht : ∀ m, subst (formalInverse (formalInverse f A A⁻¹) A⁻¹ A) (formalInverse f A A⁻¹ m) = X m :=
     subst_formalInverse_eq_X hs0 hs1 hBA
   have hsub_s : HasSubst (formalInverse f A A⁻¹) := hasSubst_of_vanishesBelowDegree_one fun i => vanishesBelowDegree_one_iff.2 (hs0 i)
   have ht0 : ∀ m, constantCoeff (formalInverse (formalInverse f A A⁻¹) A⁻¹ A m) = 0 := fun m =>
-    vanishesBelowDegree_one_iff.1 (vanishesBelowDegree_one_formalInverse (B := A) hs0 hs1 m)
+    vanishesBelowDegree_one_iff.1 (vanishesBelowDegree_one_formalInverse (B := A) hs0 m)
   have hsub_t : HasSubst (formalInverse (formalInverse f A A⁻¹) A⁻¹ A) :=
     hasSubst_of_vanishesBelowDegree_one fun i => vanishesBelowDegree_one_iff.2 (ht0 i)
   have htf : formalInverse (formalInverse f A A⁻¹) A⁻¹ A = f := by

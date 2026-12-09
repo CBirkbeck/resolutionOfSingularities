@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.TateAlgebraEv
 section
 variable {σ τ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma eq_zero_of_norm_le_mul {x : P} {B : ℝ} (h : ∀ ε : ℝ, 0 < ε → ‖x‖ ≤ ε * B) : x = 0 := by
   rw [← norm_le_zero_iff]
   by_contra hpos
@@ -21,6 +22,7 @@ lemma coeffsNormLeOne_mul {f g : MvPowerSeries σ P} (hf : CoeffsNormLeOne f) (h
   classical
   intro I; simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_mul_le zero_le_one zero_le_one hf hg I
 
+omit [IsUltrametricDist P] in
 lemma coeffsNormLeOne_one : CoeffsNormLeOne (1 : MvPowerSeries σ P) := fun I => by
   classical
   rw [coeff_one]; split_ifs <;> simp
@@ -37,6 +39,7 @@ lemma coeffsNormLeOne_prod {ι : Type*} (s : Finset ι) (g : ι → MvPowerSerie
   | empty => rw [Finset.prod_empty]; exact coeffsNormLeOne_one
   | insert x s hx ih => rw [Finset.prod_insert hx]; exact coeffsNormLeOne_mul (hg x) ih
 
+omit [IsUltrametricDist P] in
 lemma supNorm_le_of_forall_norm_coeff_lt {f : MvPowerSeries σ P} {ε : ℝ} (hε : 0 < ε) (h : ∀ I, ‖coeff I f‖ < ε) :
     Desingularization.NonarchimedeanAnalysis.supNorm f ≤ ε := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le hε.le fun I => (h I).le
 
@@ -121,6 +124,7 @@ end
 section
 variable {m : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma norm_monomial_le_one {b : Fin m → P} (hb : ∀ l, ‖b l‖ ≤ 1) (I : Fin m →₀ ℕ) : ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval b I‖ ≤ 1 := by
   simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree zero_le_one hb I
 
@@ -130,6 +134,7 @@ lemma norm_eval_le_supNorm {b : Fin m → P} (hb : ∀ l, ‖b l‖ ≤ 1) {f : 
     rw [norm_mul]
     exact (mul_le_of_le_one_right (norm_nonneg _) (norm_monomial_le_one hb I)).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf I)
 
+omit [IsUltrametricDist P] in
 lemma evalAt_coe (b : Fin m → P) (p : MvPolynomial (Fin m) P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum b (p : MvPowerSeries (Fin m) P) = MvPolynomial.eval b p := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_sum (s := p.support) (fun I hI => by

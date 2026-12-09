@@ -15,6 +15,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 namespace TeichmullerRescaling
 open Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart 
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.TeichmullerRescaling.coeff_rescaleByTeichmuller {n : ℕ} (ρ : O) (G : MvPowerSeries (Fin n) (WittVector p O)) (I : Fin n →₀ ℕ) :
     MvPowerSeries.coeff I (rescaleByTeichmuller ρ G) =
       WittVector.teichmuller p ρ ^ I.degree * MvPowerSeries.coeff I G := by

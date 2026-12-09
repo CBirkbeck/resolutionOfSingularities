@@ -10,11 +10,13 @@ noncomputable section
 variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {n : ℕ} {S : Type w} [CommRing S]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem lift_gammaMonomial_eq_teichmuller {C : StrictLogChart p n S} {τ : S →+* O} {jτ : S →+* WittVector p O} (hj : IsTeichmullerLift C τ jτ)
     (γ : Fin n → ℕ) :
     jτ (logMonomial C γ) = WittVector.teichmuller p (τ (logMonomial C γ)) := by
   simp only [logMonomial, map_prod, map_pow, hj.2]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem lift_logUnit_eq_teichmuller {C : StrictLogChart p n S} {τ : S →+* O} {jτ : S →+* WittVector p O} (hj : IsTeichmullerLift C τ jτ)
     (i : Fin n) :
     jτ (C.logFactor i) = WittVector.teichmuller p (τ (C.logFactor i)) := by
@@ -23,6 +25,7 @@ theorem lift_logUnit_eq_teichmuller {C : StrictLogChart p n S} {τ : S →+* O} 
   · exact hj.2 i
   · simp
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_apply_of_comp_eq {τ : S →+* O} {j : S →+* WittVector p O} (h : WittVector.constantCoeff.comp j = τ)
     (s : S) :
     WittVector.constantCoeff (j s) = τ s := congrArg (fun f => f s) h
@@ -40,6 +43,7 @@ theorem lift_comp_canonicalMap_eq {jτ : S →+* WittVector p O} {jτ1 : complet
   · simp only [RingHom.coe_comp, Function.comp_apply]
     rw [← extendedChart_coordinate_castAdd hCN C γ i, hj1.2, extendedChart_coordinate_castAdd, hk]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem lift_ballCoordinate_eq_teichmuller {jτ1 : completedBallRing C γ →+* WittVector p O} (hb : ∀ i, τ1 (ballCoordinate C γ i) = β i)
     (hj1 : IsTeichmullerLift (completionChart hCN C γ) τ1 jτ1)
     (i : Fin n) : jτ1 (ballCoordinate C γ i) = WittVector.teichmuller p (β i) := by
@@ -69,10 +73,11 @@ theorem lift_shift_sub_mem_span {jτ : S →+* WittVector p O} {jτ1 : completed
   rw [e]
   exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem monomialValue_extendedChart (hk : ∀ s, τ1 (baseToCompletion C γ s) = τ s) : boundaryMonomialAt (completionChart hCN C γ) τ1 = boundaryMonomialAt C τ := by
   unfold boundaryMonomialAt
   have h := prod_extendedChart_pow_exponent hCN C γ (τ1 : completedBallRing C γ →* O)
-  simp only [MonoidHom.coe_coe] at h
+  simp only [MonoidHom.coe_ofClass] at h
   rw [h]
   simp only [hk]
 

@@ -12,28 +12,35 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isCenterOnModel (C : OrderCalculus k) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w : SeminormPoint k K} (hw : w ∈ F.tube F.X) :
     ∃ R, IsCenterOnBlowup F s w R := (C.cn.ex hs hw).exists
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCenterOnModel_unique (C : OrderCalculus k) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w : SeminormPoint k K} (hw : w ∈ F.tube F.X) {R R' : Subalgebra k K}
     (h : IsCenterOnBlowup F s w R) (h' : IsCenterOnBlowup F s w R') : R = R' := (C.cn.ex hs hw).unique h h'
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegular_of_isCenterOnModel (C : OrderCalculus k) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w : SeminormPoint k K} (hw : w ∈ F.tube F.X)
     (hg : IsLogRegularAtCenter F s w) {R : Subalgebra k K} (h : IsCenterOnBlowup F s w R) : IsLogRegular (pullback F.X F.π) R := by
   obtain ⟨R', h', g⟩ := hg
   rwa [isCenterOnModel_unique C hs hw h h']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_mem_normalizedBlowup (L : CommutativeAlgebraHypotheses k) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {R : Subalgebra k K} (hR : R ∈ normalizedBlowup F.X s) :
     IsPrincipalAt (pullback F.X s) R :=
   (L.localResolutionHypotheses.nv _ _ F F.X s F.var F.inv hs.1 hs.2.1).2.2.1 R hR
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominates_of_mem_normalizedBlowup {X : BirationalSpace k K} {s : IdealSheaf k K} {R : Subalgebra k K} (hR : R ∈ normalizedBlowup X s) : ∃ R₀ ∈ X, Dominates R R₀ := by
   obtain ⟨R₀, h₀, -, -, -, -, -, -, hd⟩ := hR
   exact ⟨R₀, h₀, hd⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_tube_singleton_of_hasCenter {w : SeminormPoint k K} (hw : w ∈ F.tube F.X) {R : Subalgebra k K} (hc : w.HasCenterOn R) : w ∈ F.tube {R} :=
   ⟨hw.1, hw.2.1, R, rfl, hc⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_tube_and_hasCenter_of_mem_tube_singleton {w : SeminormPoint k K} {R R₀ : Subalgebra k K} (hR₀ : R₀ ∈ F.X) (hd : Dominates R R₀)
     (hw : w ∈ F.tube {R}) : w ∈ F.tube F.X ∧ w.HasCenterOn R := by
   obtain ⟨h1, h2, R', hR', hc⟩ := hw

@@ -38,9 +38,11 @@ theorem evalSeries_mem_sharpClosure (hκ : κ ≤ L) {ν : Type} [Fintype ν] [D
 
 variable [IsUltrametricDist Ω] [CompleteSpace Ω] {p e : ℕ} [Fact p.Prime] [CharP κ p]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem exists_norm_le_lt_one {ι : Type*} [Fintype ι] (z : ι → Ω) (hz : ∀ i, ‖z i‖ < 1) : ∃ r : ℝ, 0 ≤ r ∧ r < 1 ∧ ∀ i, ‖z i‖ ≤ r :=
   ⟨‖z‖, norm_nonneg _, (pi_norm_lt_iff zero_lt_one).2 hz, fun i => norm_le_pi_norm z i⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem norm_coe_le_one (htr : ∀ c : κ, c ≠ 0 → ‖(c : Ω)‖ = 1) (c : κ) : ‖κ.subtype c‖ ≤ 1 := by
   by_cases h : c = 0
   · simp [h]
@@ -62,10 +64,12 @@ theorem apply_mem_sharpClosure_of_isTwist (hκ : κ ≤ L) (htr : ∀ c : κ, c 
   rw [apply_eq_evalSeries_taylorMap_of_isTwist htr t σ (fun b => (hσ b).2) χ hχ]
   exact evalSeries_mem_sharpClosure hκ _ σ (fun b => (hσ b).1) fun b => (hσ b).2
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem tendsto_monomialValue_cofinite_zero {n : ℕ} (z : Fin n → Ω) (hz : ∀ i, ‖z i‖ < 1) : Tendsto (monomialValue z) cofinite (𝓝 0) := by
   obtain ⟨r, hr0, hr1, hr⟩ := exists_norm_le_lt_one z hz
   exact squeeze_zero_norm (norm_monomialValue_le z r hr) ((tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr1).comp (tendsto_sum_degree_cofinite_atTop n))
 
+omit [CompleteSpace Ω] in
 theorem tendsto_natCast_mul_monomialValue_sub_single {n : ℕ} (z : Fin n → Ω) (hz : ∀ i, ‖z i‖ < 1) (i : Fin n) :
     Tendsto (fun d : Fin n →₀ ℕ => (d i : Ω) * monomialValue z (d - Finsupp.single i 1)) cofinite (𝓝 0) := by
   obtain ⟨r, hr0, hr1, hr⟩ := exists_norm_le_lt_one z hz
@@ -102,6 +106,7 @@ theorem tsum_taylorMap_mul_eq_tsum_twist_mul (htr : ∀ c : κ, c ≠ 0 → ‖(
   refine tsum_congr fun K => ?_
   rw [hF, monomialValue]; ring
 
+omit [CompleteSpace Ω] in
 theorem map_tsum_of_norm_map_eq (g : Ω ≃+* Ω) (hg : ∀ z, ‖g z‖ = ‖z‖) {D : Type*} (f : D → Ω) : g (∑' d, f d) = ∑' d, g (f d) := by
   have c1 : Continuous g := (AddMonoidHomClass.isometry_of_norm g hg).continuous
   have c2 : Continuous g.symm :=
@@ -183,7 +188,7 @@ theorem image_sharpClosure_subset_of_isTwist (htr : ∀ c : κ, c ≠ 0 → ‖(
       · exact h1 b
   exact mem_sharpClosure_of_coeffs_subset_sharpClosure (fun _ hx => hx) key (.inl j)
 
-theorem sharpClosureProperties (κ : Subfield Ω) [CharP κ p] (t : TaylorDatum κ p e) : SharpClosureProperties κ t := by
+theorem sharpClosureProperties (κ : Subfield Ω) [CharP κ p] (t : TaylorDatum κ p e) : HasSharpClosureProperties κ t := by
   intro L hκ htr
   refine ⟨⟨sharpClosureSubfield κ L, rfl⟩, fun z hz => mem_sharpClosure_of_mem hz, fun g S hg hcl hS hσ hχ => image_sharpClosure_subset_of_isTwist htr t _ hσ g hg hχ ?_⟩
   have : L ≤ (sharpClosureSubfield κ L).comap g.toRingHom := by

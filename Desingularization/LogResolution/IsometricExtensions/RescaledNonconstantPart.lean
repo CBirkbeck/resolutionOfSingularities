@@ -12,6 +12,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 noncomputable def rescaledNonconstPart (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (l : P) (x : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.rescale l (β x - C (constantCoeff (β x)))
 
+omit [CompleteSpace P] in
 lemma isRestricted_rescaledNonconstPart {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m)) {l : P} (hl1 : ‖l‖ < 1) (x : Fin j) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (rescaledNonconstPart β l x) := by
   classical
@@ -28,6 +29,7 @@ lemma isRestricted_rescaledNonconstPart {β : Fin j → Desingularization.Nonarc
   · rw [norm_zero]
     exact (norm_nonneg _).trans (hB 0)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_map_rescaledNonconstPart (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m))
     (l : P) {z : Fin j → Q} (hz : ∀ m, ‖i l * z m‖ < 1) (x : Fin j) :
     Desingularization.NonarchimedeanAnalysis.evalTsum z (map i (rescaledNonconstPart β l x)) =
@@ -35,11 +37,13 @@ lemma evalTsum_map_rescaledNonconstPart (i : P →+* Q) (hi : ∀ x, ‖i x‖ =
   rw [rescaledNonconstPart, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.map_rescale, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.evalTsum_rescale, map_sub, map_C,
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_sub hz (hasBoundedCoeffs_map i hi (hb x)) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma formalPartialDeriv_rescaledNonconstPart (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (l : P) (x m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (rescaledNonconstPart β l x) = C l * Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.rescale l (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (β x)) := by
   rw [Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.formalPartialDeriv_eq_pderiv, rescaledNonconstPart, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.pderiv_rescale, map_sub, MvPowerSeries.pderiv_C, sub_zero,
     ← Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.formalPartialDeriv_eq_pderiv]
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_map_formalPartialDeriv_rescaledNonconstPart (i : P →+* Q) (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (l : P) (z : Fin j → Q) (x m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.evalTsum z (map i (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (rescaledNonconstPart β l x))) = i l * Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => i l * z m) (map i (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (β x))) := by
   rw [formalPartialDeriv_rescaledNonconstPart, map_mul, map_C, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.evalTsum_C_mul, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.map_rescale, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.evalTsum_rescale]
@@ -50,8 +54,8 @@ theorem finite_zeros_and_isSeparable_rescaledNonconstPart (hFZ : Desingularizati
     {z : Fin j → Q | (∀ m, ‖z m‖ ≤ 1) ∧ ∀ x, Desingularization.NonarchimedeanAnalysis.evalTsum z (map i (rescaledNonconstPart β l x)) = 0}.Finite ∧
     ∀ z : Fin j → Q, (∀ m, ‖z m‖ ≤ 1) → (∀ x, Desingularization.NonarchimedeanAnalysis.evalTsum z (map i (rescaledNonconstPart β l x)) = 0) →
       ∀ m, @IsSeparable P Q _ _ i.toAlgebra (z m) := by
-  letI : Algebra P Q := i.toAlgebra
-  letI : NormedAlgebra P Q :=
+  let : Algebra P Q := i.toAlgebra
+  let : NormedAlgebra P Q :=
     { norm_smul_le := fun r x => by
         rw [Algebra.smul_def, norm_mul]
         exact le_of_eq (by rw [RingHom.algebraMap_toAlgebra, hi]) }
@@ -81,9 +85,10 @@ theorem finite_zeros_and_isSeparable_rescaledNonconstPart (hFZ : Desingularizati
   rw [hmap] at this
   exact this
 
+omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma exists_eq_of_isSeparable_of_isAlgClosed [IsAlgClosed P] (i : P →+* Q) {y : Q}
     (hy : @IsSeparable P Q _ _ i.toAlgebra y) : ∃ c, i c = y := by
-  letI : Algebra P Q := i.toAlgebra
+  let : Algebra P Q := i.toAlgebra
   have hint := hy.isIntegral
   have h1 := IsAlgClosed.degree_eq_one_of_irreducible P (minpoly.irreducible hint)
   have h2 : (minpoly P y).natDegree = 1 := Polynomial.natDegree_eq_of_degree_eq_some h1

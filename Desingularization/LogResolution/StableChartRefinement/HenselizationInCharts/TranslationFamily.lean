@@ -70,7 +70,7 @@ structure TranslationFamily (g : Subfield Ω) (K' : IntermediateField k Ω) {N :
 variable (k Ω)
 
 def ExistsSeparatingRadius : Prop := ∀ (c : Cardinal.{u}), IsCardinalSaturated k Ω c → ∀ (g : Subfield Ω) (K : IntermediateField k Ω), #K < c →
-  HasLocalMonomialization g (normValuation Ω) K → Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K → ∀ (C : ValuationChart (normValuation Ω) K), C.IsCenterOfFiniteType g → ∀ j : Fin C.c, ∃ r, IsSeparatingRadius C j r
+  HasLocalMonomialization g (normValuation Ω) K → Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K → ∀ (C : ValuationChart (normValuation Ω) K), C.IsCenterOfFiniteType g → ∀ j : Fin C.c, ∃ r, IsSeparatingRadius C j r
 
 def ExistsTranslationFamily : Prop := ∀ (c : Cardinal.{u}), IsCardinalSaturated k Ω c → ∀ (g : Subfield Ω) (K : IntermediateField k Ω), #K < c →
   ∀ (C : ValuationChart (normValuation Ω) K), C.IsCenterOfFiniteType g → ∀ (j : Fin C.c) (r : ℝ≥0), IsSeparatingRadius C j r →

@@ -15,7 +15,7 @@ noncomputable def polynomialDerFamily {ι : Type} (d : ι → IntDerivation R) :
 
 theorem map_mk_eq_zero_iff (q : Ideal R) (z : R[X]) :
     z.map (Ideal.Quotient.mk q) = 0 ↔ ∀ n, z.coeff n ∈ q := by
-  rw [Polynomial.ext_iff]
+  rw [AddMonoidAlgebra.ext_iff, Finsupp.ext_iff]
   simp [coeff_map, Ideal.Quotient.eq_zero_iff_mem]
 
 theorem mem_of_coeff_mem_comap_C (Q : Ideal R[X]) (z : R[X]) (hz : ∀ n, z.coeff n ∈ Q.comap C) : z ∈ Q := by
@@ -57,7 +57,7 @@ theorem exists_C_mul_eq_mul_add_natDegree_lt (q : Ideal R) [q.IsPrime] (g : R[X]
       refine (natDegree_C_mul_le _ _).trans ((natDegree_mul_le).trans ?_)
       rw [natDegree_X_pow, hg]; omega
     have hck : (z₁.map π).coeff k = 0 := by
-      rw [hmap, coeff_sub, coeff_C_mul, coeff_C_mul, coeff_X_pow_mul', if_pos (by omega),
+      rw [hmap, coeff_sub, coeff_C_mul, coeff_C_mul, coeff_X_pow_mul', ite_eq_left (by omega),
         show k - (k - n₀) = n₀ by omega, coeff_map, coeff_map]
       ring
     have hlt1 : (z₁.map π).natDegree ≤ N := by

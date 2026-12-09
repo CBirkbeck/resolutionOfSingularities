@@ -15,9 +15,11 @@ noncomputable def evalAtT : (w.R)[X] →+* K' := eval₂RingHom (valuationRingTo
 
 variable {w T}
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval_eq_aeval (P : (w.R)[X]) : evalAtT w T P = aeval T (P.map (algebraMap w.R K)) := by
   rw [aeval_def, eval₂_map]; rfl
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval_injective (hT : Transcendental K T) : Function.Injective (evalAtT w T) := by
   rw [injective_iff_map_eq_zero]
   intro P hP
@@ -26,9 +28,11 @@ theorem eval_injective (hT : Transcendental K T) : Function.Injective (evalAtT w
   have h0 : P.map (algebraMap w.R K) = 0 := h (hP.trans (map_zero _).symm)
   exact (Polynomial.map_injective _ Subtype.val_injective) (h0.trans (Polynomial.map_zero _).symm)
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval_C (a : w.R) : evalAtT w T (C a) = algebraMap K K' (a : K) := by
   simp [evalAtT, valuationRingToField]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval_X : evalAtT w T X = T := by simp [evalAtT]
 
 variable [IsLocalRing w.R] {ρ : ℝ}
@@ -36,6 +40,7 @@ variable [IsLocalRing w.R] {ρ : ℝ}
 theorem ne_zero_of_gaussNorm_ne_zero {Q : (w.R)[X]} (hQ : gaussNormResidue w ρ Q ≠ 0) : Q ≠ 0 := by
   rintro rfl; apply hQ; simp [gaussNormResidue]
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem eval_ne_zero_of_gaussNorm_ne_zero (hT : Transcendental K T) {Q : (w.R)[X]} (hQ : gaussNormResidue w ρ Q ≠ 0) : evalAtT w T Q ≠ 0 := by
   intro h; exact ne_zero_of_gaussNorm_ne_zero hQ ((eval_injective hT) (h.trans (map_zero _).symm))
 
@@ -67,7 +72,7 @@ theorem gaussSeminorm_eq_div {hT : Transcendental K T} {hρ : 0 < ρ} {x : K'} {
     (hx : x = evalAtT w T P / evalAtT w T Q) : gaussSeminorm w T hT hρ x = gaussNormResidue w ρ P / gaussNormResidue w ρ Q := by
   have h : x ∈ gaussPointRing w T hT hρ := ⟨P, Q, hQ, hx⟩
   unfold gaussSeminorm
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   obtain ⟨hQ0, hx0⟩ := h.choose_spec.choose_spec
   set P0 := h.choose
   set Q0 := h.choose_spec.choose

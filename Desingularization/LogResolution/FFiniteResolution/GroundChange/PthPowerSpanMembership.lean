@@ -38,6 +38,7 @@ private lemma ne_zero_of_isPBasis {R : Type u} [CommRing R] [Nontrivial R] {ι :
   have : a I0 = 0 := by rw [e1, ← e2]; rfl
   simp [a] at this
 
+omit [Fact (Nat.Prime p)] in
 private lemma isOrthonormalPBasis_div_pow {F : Type u} [NormedField F] {j : ℕ} (tK μ : Fin j → F)
     (hμ : ∀ m, μ m ≠ 0) (hn : ∀ m, ‖tK m‖ = ‖μ m‖ ^ p) (hpb : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p tK)
     (ho : ∀ (c : (Fin j → Fin p) → F) (J : Fin j → Fin p), ‖monomial p tK J‖ * ‖c J‖ ^ p ≤
@@ -79,6 +80,7 @@ end
 
 section
 variable {p}
+omit [Fact (Nat.Prime p)] in
 private lemma isOrthonormalPBasis_div_pow_cast {F : Type u} [NormedField F] {j' j : ℕ} (hjj : j' = j) (tK μ : Fin j → F)
     (hμ : ∀ m, μ m ≠ 0) (hn : ∀ m, ‖tK m‖ = ‖μ m‖ ^ p) (hpb : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p tK)
     (ho : ∀ (c : (Fin j → Fin p) → F) (J : Fin j → Fin p), ‖monomial p tK J‖ * ‖c J‖ ^ p ≤
@@ -220,6 +222,7 @@ def MemPthPowerSpan (L : Subfield E) (u : Fin j → E) (x : E) : Prop :=
 
 variable {L : Subfield E} {u : Fin j → E}
 
+omit [CharP E p] in
 lemma memPthPowerSpan_zero : MemPthPowerSpan p L u 0 :=
   ⟨0, fun _ => L.zero_mem, by simp [zero_pow (Fact.out : p.Prime).ne_zero]⟩
 
@@ -231,6 +234,7 @@ lemma memPthPowerSpan_add {x y : E} (hx : MemPthPowerSpan p L u x) (hy : MemPthP
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [Pi.add_apply, add_pow_char, mul_add]
 
+omit [Fact (Nat.Prime p)] [CharP E p] in
 lemma memPthPowerSpan_pow_mul {x y : E} (hy : y ∈ L) (hx : MemPthPowerSpan p L u x) : MemPthPowerSpan p L u (y ^ p * x) := by
   obtain ⟨c, hc, rfl⟩ := hx
   refine ⟨fun I => y * c I, fun I => L.mul_mem hy (hc I), ?_⟩
@@ -250,6 +254,7 @@ lemma memPthPowerSpan_sum {β : Type*} (s : Finset β) (f : β → E) (hf : ∀ 
     rw [Finset.sum_insert hb]
     exact memPthPowerSpan_add (hf b (Finset.mem_insert_self _ _)) (ih fun b' hb' => hf b' (Finset.mem_insert_of_mem hb'))
 
+omit [CharP E p] in
 lemma memPthPowerSpan_monomial (I : Fin j → Fin p) : MemPthPowerSpan p L u (monomial p u I) := by
   classical
   refine ⟨fun J => if J = I then 1 else 0, fun J => by dsimp only; split_ifs <;> simp [L.one_mem, L.zero_mem], ?_⟩
@@ -258,6 +263,7 @@ lemma memPthPowerSpan_monomial (I : Fin j → Fin p) : MemPthPowerSpan p L u (mo
   · intro J _ hJ; simp [hJ, zero_pow (Fact.out : p.Prime).ne_zero]
   · intro h; exact absurd (Finset.mem_univ _) h
 
+omit [CharP E p] in
 lemma memPthPowerSpan_monomial_mul (hu : ∀ a, u a ∈ L) (I J : Fin j → Fin p) : MemPthPowerSpan p L u (monomial p u I * monomial p u J) := by
   have hp0 : 0 < p := (Fact.out : p.Prime).pos
   let R : Fin j → Fin p := fun a => ⟨((I a : ℕ) + J a) % p, Nat.mod_lt _ hp0⟩
@@ -280,6 +286,7 @@ lemma memPthPowerSpan_mul (hu : ∀ a, u a ∈ L) {x y : E} (hx : MemPthPowerSpa
   rw [this]
   exact memPthPowerSpan_pow_mul (L.mul_mem (hc I) (hd J)) (memPthPowerSpan_monomial_mul hu I J)
 
+omit [CharP E p] in
 lemma memPthPowerSpan_one : MemPthPowerSpan p L u 1 := by
   have := memPthPowerSpan_monomial (L := L) (u := u) (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)
   simpa [monomial] using this
@@ -318,6 +325,7 @@ lemma memPthPowerSpan_prod (hu : ∀ a, u a ∈ L) {β : Type*} (s : Finset β) 
     rw [Finset.prod_insert hb]
     exact memPthPowerSpan_mul hu (hf b (Finset.mem_insert_self _ _)) (ih fun b' hb' => hf b' (Finset.mem_insert_of_mem hb'))
 
+omit [CharP E p] in
 lemma memPthPowerSpan_self_apply (a : Fin j) : MemPthPowerSpan p L u (u a) := by
   classical
   have hp1 : 1 < p := (Fact.out : p.Prime).one_lt
@@ -357,7 +365,7 @@ private lemma norm_eq_of_gaussNorm {P : Type u} [NormedField P] (K' : Subfield P
     ‖Y‖ = ‖a‖ := by
   have := h 2 fun i => if (i : ℕ) = 1 then 1 else 0
   rw [Fin.sum_univ_two] at this
-  simp only [Fin.val_zero, Fin.val_one, zero_ne_one, if_false, if_true, OneMemClass.coe_one,
+  simp only [Fin.val_zero, Fin.val_one, zero_ne_one, ite_false, ite_true, OneMemClass.coe_one,
     ZeroMemClass.coe_zero, zero_mul, one_mul, pow_one, zero_add] at this
   rw [this]
   have hbdd : BddAbove (Set.range fun i : Fin 2 =>
@@ -372,6 +380,7 @@ private lemma norm_eq_of_gaussNorm {P : Type u} [NormedField P] (K' : Subfield P
 end
 
 variable (p) in
+omit [Fact (Nat.Prime p)] in
 theorem existsGaussVariable : ExistsGaussVariable k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hFr hsj Y
   obtain ⟨a, haP0, ha⟩ := Y.T.P₀_onto (1 / 2) (by norm_num)
@@ -403,10 +412,10 @@ theorem triviallyNormedHasOrthonormalPBasis [CharP k p] : TriviallyNormedHasOrth
   have hGe : G.e ≤ j := by omega
   have hsK : ∀ i : Fin G.e, ((tK ⟨i, by omega⟩ : Y.T.K') : P) = η (G.s i : K) := by
     intro i
-    rw [hsI i, if_pos (by omega)]
+    rw [hsI i, ite_eq_left (by omega)]
     show η (t (Fin.castLE hj ⟨i, _⟩)) = η (extendByZero t i)
     unfold extendByZero
-    rw [dif_pos (by omega)]
+    rw [dite_eq_left (by omega)]
     rfl
   set S : Set Y.T.K' := {y : Y.T.K' | ∃ x ∈ G.kap, (y : P) = η x} ∪
     {y : Y.T.K' | ∃ i : Fin j, G.e ≤ (i : ℕ) ∧ (i : ℕ) < s ∧ (y : P) = η (t (Fin.castLE hj i))} with hSdef

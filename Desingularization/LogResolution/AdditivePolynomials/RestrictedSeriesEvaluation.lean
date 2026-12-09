@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.AnalyticFrames.GenericExpansion
 section
 variable {m : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries (Fin m) P) := fun ε hε => by
   convert Set.finite_empty using 1; ext I; simp [not_le.2 hε]
 
@@ -18,6 +19,7 @@ lemma isRestricted_add {f g : MvPowerSeries (Fin m) P} (hf : Desingularization.N
   simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_le] at h
   exact absurd hI (not_le.2 ((IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt h.1 h.2)))
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_smul (c : P) {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (c • f) := by
   by_cases hc : c = 0
   · rw [hc, zero_smul]; exact isRestricted_zero
@@ -27,6 +29,7 @@ lemma isRestricted_smul (c : P) {f : MvPowerSeries (Fin m) P} (hf : Desingulariz
   simp only [Set.mem_ofPred_eq, map_smul, smul_eq_mul, norm_mul] at hI ⊢
   rw [div_le_iff₀ hc']; linarith [mul_comm ‖c‖ ‖coeff I f‖]
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_neg {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (-f) := by
   have := isRestricted_smul (-1 : P) hf; simpa using this
 
@@ -42,12 +45,14 @@ lemma isRestricted_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries (F
     rw [Finset.sum_insert ha]
     exact isRestricted_add (h a (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_coe_mvPolynomial (q : MvPolynomial (Fin m) P) : Desingularization.NonarchimedeanAnalysis.IsRestricted (q : MvPowerSeries (Fin m) P) := fun ε hε => by
   refine (q.support.finite_toSet).subset fun I hI => ?_
   simp only [Set.mem_ofPred_eq, MvPolynomial.coeff_coe] at hI
   simp only [Finset.mem_coe, MvPolynomial.mem_support_iff]
   intro h0; rw [h0, norm_zero] at hI; linarith
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_of_isRestricted {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := by
   classical
   obtain ⟨C, hC⟩ : ∃ C : ℝ, ∀ I ∈ (hf 1 one_pos).toFinset, ‖coeff I f‖ ≤ C :=
@@ -58,6 +63,7 @@ lemma hasBoundedCoeffs_of_isRestricted {f : MvPowerSeries (Fin m) P} (hf : Desin
   · exact (hC I (by simpa using hI)).trans (le_max_left _ _)
   · exact (le_of_lt (not_le.1 hI)).trans (le_max_right _ _)
 
+omit [IsUltrametricDist P] in
 lemma exists_norm_coeff_eq_supNorm {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hne : f ≠ 0) :
     ∃ I, ‖coeff I f‖ = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   classical
@@ -90,6 +96,7 @@ lemma evalTsum_add {f g : MvPowerSeries (Fin m) P} (hf : Desingularization.Nonar
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, map_add, add_mul]
   exact (summable_coeff_mul_monomialEval hf ha).tsum_add (summable_coeff_mul_monomialEval hg ha)
 
+omit [CompleteSpace P] in
 lemma evalTsum_smul (c : P) {f : MvPowerSeries (Fin m) P} {a : Fin m → P} :
     Desingularization.NonarchimedeanAnalysis.evalTsum a (c • f) = c * Desingularization.NonarchimedeanAnalysis.evalTsum a f := by
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, map_smul, smul_eq_mul, mul_assoc]

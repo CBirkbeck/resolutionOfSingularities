@@ -14,6 +14,7 @@ lemma prod_monomial {τ ι : Type} (s : Finset ι) (m : ι → (τ →₀ ℕ)) 
   | insert i s hi ih =>
     rw [Finset.prod_insert hi, Finset.prod_insert hi, Finset.sum_insert hi, ih, monomial_mul_monomial]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma X_inl_add_X_inr_pow (s : σ) (n : ℕ) :
     (X (Sum.inl s) + X (Sum.inr s) : MvPowerSeries (σ ⊕ σ) R) ^ n =
       ∑ k ∈ Finset.range (n + 1),
@@ -52,12 +53,12 @@ lemma coeff_prod_X_inl_add_X_inr_pow (d : σ →₀ ℕ) (e : σ ⊕ σ →₀ �
   simp_rw [coeff_monomial]
   split_ifs with hd
   · rw [Finset.sum_eq_single (fun s => inlPart e s)]
-    · rw [if_pos]
+    · rw [ite_eq_left]
       ext (t | t)
       · simp [splitExponent_inl]
       · simp [splitExponent_inr, hd]
     · intro k _ hne
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       apply hne
       funext t
@@ -69,7 +70,7 @@ lemma coeff_prod_X_inl_add_X_inr_pow (d : σ →₀ ℕ) (e : σ ⊕ σ →₀ �
       apply hnot
       simp only [Fintype.mem_piFinset, Finset.mem_range, hd]
       intro s; simp
-  · refine Finset.sum_eq_zero fun k hk => if_neg ?_
+  · refine Finset.sum_eq_zero fun k hk => ite_eq_right ?_
     intro h
     apply hd
     ext t
@@ -82,6 +83,7 @@ lemma coeff_prod_X_inl_add_X_inr_pow (d : σ →₀ ℕ) (e : σ ⊕ σ →₀ �
     simp only [Finsupp.coe_add, Pi.add_apply, inlPart_apply, inrPart_apply]
     omega
 
+omit [DecidableEq σ] in
 lemma hasSubst_X_inl_add_X_inr :
     HasSubst (fun s : σ => (X (Sum.inl s) + X (Sum.inr s) : MvPowerSeries (σ ⊕ σ) R)) :=
   hasSubst_of_constantCoeff_zero (fun s => by simp)
@@ -90,9 +92,9 @@ lemma coeff_subst_X_inl_add_X_inr (f : MvPowerSeries σ R) (e : σ ⊕ σ →₀
     coeff e (subst (fun s : σ => (X (Sum.inl s) + X (Sum.inr s) : MvPowerSeries (σ ⊕ σ) R)) f) =
       (∏ s, ((inlPart e s + inrPart e s).choose (inlPart e s) : R)) * coeff (inlPart e + inrPart e) f := by
   rw [coeff_subst hasSubst_X_inl_add_X_inr, finsum_eq_single _ (inlPart e + inrPart e)]
-  · rw [coeff_prod_X_inl_add_X_inr_pow, if_pos rfl, smul_eq_mul, mul_comm]
+  · rw [coeff_prod_X_inl_add_X_inr_pow, ite_eq_left rfl, smul_eq_mul, mul_comm]
     simp
   · intro d hd
-    rw [coeff_prod_X_inl_add_X_inr_pow, if_neg hd, smul_zero]
+    rw [coeff_prod_X_inl_add_X_inr_pow, ite_eq_right hd, smul_zero]
 
 end Desingularization.PolydiscAutomorphisms.SeriesInTwoVariableSets

@@ -12,7 +12,7 @@ theorem norm_algebraMap_le_one (hw : Henselization.IsTrivialOn k Ω (normValuati
   · simp [hc]
   · have h1 := hw c hc
     have h2 : ‖algebraMap k Ω c‖₊ = 1 := h1
-    rw [← coe_nnnorm, h2]
+    rw [← coe_nnNorm, h2]
     simp
 
 theorem norm_aeval_sub_lt_one_of_isTrivialOn (hw : Henselization.IsTrivialOn k Ω (normValuation Ω)) {m : ℕ} {x x' : Fin m → Ω} (hx : ∀ i, ‖x i‖ ≤ 1)
@@ -31,8 +31,8 @@ theorem norm_aeval_sub_lt_one_of_isTrivialOn (hw : Henselization.IsTrivialOn k �
     exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hP.2.2 hQ.2.2)
   | mul_X P i hP =>
     simp only [map_mul, aeval_X]
-    refine ⟨by rw [norm_mul]; exact mul_le_one₀ hP.1 (norm_nonneg _) (hx i),
-      by rw [norm_mul]; exact mul_le_one₀ hP.2.1 (norm_nonneg _) (hx' i), ?_⟩
+    refine ⟨by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hP.1).trans (hx i),
+      by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hP.2.1).trans (hx' i), ?_⟩
     rw [show aeval x P * x i - aeval x' P * x' i =
       (aeval x P - aeval x' P) * x i + aeval x' P * (x i - x' i) by ring]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
@@ -43,6 +43,7 @@ theorem norm_aeval_sub_lt_one_of_isTrivialOn (hw : Henselization.IsTrivialOn k �
       calc _ ≤ 1 * ‖x i - x' i‖ := mul_le_mul_of_nonneg_right hP.2.1 (norm_nonneg _)
         _ < 1 := by rw [one_mul]; exact hxx i
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_cons_eq_eval₂_finSuccEquiv {s : ℕ} (z : Ω) (W : Fin s → Ω) (P : MvPolynomial (Fin (s + 1)) k) :
     aeval (Fin.cons z W : Fin (s + 1) → Ω) P =
       Polynomial.eval₂ ((aeval W : MvPolynomial (Fin s) k →ₐ[k] Ω) : MvPolynomial (Fin s) k →+* Ω) z

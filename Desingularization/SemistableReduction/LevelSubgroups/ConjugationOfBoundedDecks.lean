@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q] {j : ℕ}
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma displacementNorm_map {i : P →+* Q} (hi : ∀ x, ‖i x‖ = ‖x‖) (δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     displacementNorm (fun m => map i (δ m)) = displacementNorm δ := by
   unfold displacementNorm
@@ -15,6 +16,7 @@ lemma displacementNorm_map {i : P →+* Q} (hi : ∀ x, ‖i x‖ = ‖x‖) (δ
   funext m
   rw [← map_X i m, ← map_sub, supNorm_map i hi]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma norm_map_sub_map_eq {i : P →+* Q} (hi : ∀ x, ‖i x‖ = ‖x‖) (u v : Fin j → P) :
     ‖(fun m => i (u m)) - fun m => i (v m)‖ = ‖u - v‖ := by
   have h : ((fun m => i (u m)) - fun m => i (v m)) = fun m => i ((u - v) m) :=
@@ -65,7 +67,7 @@ theorem exists_ringEquiv_conj_bounded_decks (hA : HasAnalyticFrames S hj) (hE : 
     rw [h]
     simp
   refine ⟨g.toRingEquiv, τ, fun m => ?_, ⟨hg, hτ, fun m => ?_, ?_, ?_⟩⟩
-  · rw [hτ0 m, hat, dif_pos (by simp)]
+  · rw [hτ0 m, hat, dite_eq_left (by simp)]
     rfl
   · show Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (map i (baseMap S hj m)) = map (g.toRingEquiv : Q →+* Q) (map i (baseMap S hj m))
     rw [← hβeq, hτβ m, hmg]
@@ -79,7 +81,7 @@ theorem exists_ringEquiv_conj_bounded_decks (hA : HasAnalyticFrames S hj) (hE : 
     refine ⟨fun m => map i (δ' m), ⟨δ', ⟨hδ', ?_⟩, rfl⟩, fun m => ?_⟩
     · set w : Fin j → Q := fun i => g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum 0 (σ i)) with hw
       have hwD : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc w := inD_symm_evalAt hg hσ h0D
-      have hTw : transport g τ w = 0 := transport_symm_evalAt_eq hg hτ hσ hστ h0D
+      have hTw : transport g τ w = 0 := transport_symm_evalAt_eq hτ hσ hστ h0D
       have hv := hCval w hwD
       rw [hTw] at hv
       simp only [hC'] at hv
@@ -100,7 +102,7 @@ theorem exists_ringEquiv_conj_bounded_decks (hA : HasAnalyticFrames S hj) (hE : 
   · rintro _ ⟨δ', ⟨hδ', hδ'ρ⟩, rfl⟩
     have hE' := isDeckTransformation_map hi hM hΦ honto hsph hontoQ hA hδ'
     have hEs := fun x (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) => sameFiberNorm_of_isDeckTransformation hontoQ hA' hE' hx
-    obtain ⟨hDd, hDeq, hDval⟩ := isDeckTransformation_conj_transport_symm hg hτ hτβ hbl hσ hτσ hστ hontoQ hE'.1 hE'.2.1 hEs
+    obtain ⟨hDd, hDeq, hDval⟩ := isDeckTransformation_conj_transport_symm hg hτ hτβ hbl hσ hστ hontoQ hE'.1 hE'.2.1 hEs
     obtain ⟨δ, hδ, hDδ⟩ := (hbc.1 _).1 hDd
     have hD' : ∀ m, map (g.symm : Q →+* Q) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (fun m => map i (δ' m)) (σ m))) = map i (δ m) :=
       fun m => congr_fun hDδ m

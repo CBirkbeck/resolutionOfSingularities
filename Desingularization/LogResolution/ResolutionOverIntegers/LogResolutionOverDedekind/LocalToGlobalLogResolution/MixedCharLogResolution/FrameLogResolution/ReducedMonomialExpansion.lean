@@ -7,6 +7,7 @@ universe u
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {x : K} (hx : IsUnitIn R x) : IsUnitIn R' x :=
   ⟨h hx.1, hx.2.1, h hx.2.2⟩
 
@@ -52,7 +53,7 @@ theorem forall_le_of_isReducedMonomialExpansion_of_unit_mul_mem (hB : ChartAxiom
   obtain ⟨st, ht', hexpt, htsum⟩ := hA t htR ht0
   have hq0 : ∃ q0 ∈ st, IsUnitIn R' (unitMonomial e q0) := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hmem : t ∈ spanIn R' (nonUnitsIn R') := by
       rw [htsum]
       refine Submodule.sum_mem _ fun q hq => ?_

@@ -15,6 +15,7 @@ noncomputable def translateEval (f : C.R) : Ω := ∑' e, π (scaledCoeff A C z 
 theorem summable_scaledCoeff_mul_pow (hπ : IsInUnitBall C.R C.x π) (hc : ‖c‖ < 1) (f : C.R) : Summable (fun e => π (scaledCoeff A C z hα e f) * c ^ e) :=
   summable_mul_pow_of_norm_le_one _ (fun _ => norm_apply_le_one_of_isInUnitBall C hπ _) hc
 
+omit [CompleteSpace Ω] in
 theorem translateEval_eq_of_scaledCoeff_eq_zero (f : C.R) (h : ∀ e, e ≠ 0 → scaledCoeff A C z hα e f = 0) :
     translateEval A C z hα (π := π) (c := c) f = π f := by
   unfold translateEval
@@ -25,7 +26,7 @@ noncomputable def translateAlgHom (hπ : IsInUnitBall C.R C.x π) (hc : ‖c‖ 
   map_one' := by
     have h1 := translateEval_eq_of_scaledCoeff_eq_zero A C z hα (π := π) (c := c) 1 (fun e he => by
       have := scaledCoeff_algebraMap A C z hα e 1
-      rw [map_one, if_neg he] at this; exact this)
+      rw [map_one, ite_eq_right he] at this; exact this)
     rw [h1, map_one]
   map_mul' := fun f g => by
     simp only [translateEval]
@@ -41,7 +42,7 @@ noncomputable def translateAlgHom (hπ : IsInUnitBall C.R C.x π) (hc : ‖c‖ 
   commutes' := fun r => by
     have h1 := translateEval_eq_of_scaledCoeff_eq_zero A C z hα (π := π) (c := c) (algebraMap k C.R r) (fun e he => by
       have := scaledCoeff_algebraMap A C z hα e r
-      rw [if_neg he] at this; exact this)
+      rw [ite_eq_right he] at this; exact this)
     show translateEval A C z hα (π := π) (c := c) (algebraMap k C.R r) = _
     rw [h1, AlgHom.commutes]
 

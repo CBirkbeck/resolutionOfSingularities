@@ -65,7 +65,7 @@ theorem mem_span_weightZeroSubalgebra_of_mem_span (hb : SubalgebraSpectrumProper
   have hWsum : ∑ t ∈ T, W t = 0 := by
     simp only [W, Finset.sum_sub_distrib]
     rw [Finset.sum_fiberwise_of_maps_to (fun q hq => Finset.mem_union_left _ (Finset.mem_image_of_mem wt hq))]
-    rw [Finset.sum_ite_eq' T (l + wh) (fun _ => h * x), if_pos hTl, htot, sub_self]
+    rw [Finset.sum_ite_eq' T (l + wh) (fun _ => h * x), ite_eq_left hTl, htot, sub_self]
   have h0 := Desingularization.Families.TranscendentalPowers.eq_zero_of_sum_eq_zero_of_iSupIndep (WeightGrading.iSupIndep_weightPiece i μ ht) T W hWmem hWsum (l + wh) hTl
   have hfil : h * x = ∑ q ∈ P with wt q = l + wh, term q := by
     simp only [W] at h0

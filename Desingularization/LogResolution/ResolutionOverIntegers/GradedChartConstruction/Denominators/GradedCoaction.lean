@@ -117,9 +117,9 @@ theorem exists_mvPolynomial_coaction_sum_eq (M : ℕ) (s : Finset (Fin j → ℤ
         coe_of_apply]
       congr 1
       by_cases h : a = expToDegree m - constDegree M
-      · rw [if_pos h, if_pos]
+      · rw [ite_eq_left h, ite_eq_left]
         apply expToDegree_inj; rw [expToDegree_degreeToExp ha, h]; abel
-      · rw [if_neg h, if_neg]
+      · rw [ite_eq_right h, ite_eq_right]
         intro e; apply h; rw [← e, expToDegree_degreeToExp ha]; abel
 
 open Classical in

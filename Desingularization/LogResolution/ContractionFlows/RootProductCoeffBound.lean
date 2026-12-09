@@ -40,12 +40,14 @@ lemma coeffNormLe_multiset_prod_X_sub_C [IsUltrametricDist P] (s : Multiset P) :
 
 variable (ι : P →+* Q)
 
+omit [IsUltrametricDist Q] in
 lemma norm_eval₂_multiset_prod_X_sub_C (t : Q) (s : Multiset P) :
     ‖(s.map fun z => X - C z).prod.eval₂ ι t‖ = (s.map fun z => ‖t - ι z‖).prod := by
   induction s using Multiset.induction_on with
   | empty => simp
   | cons z s ih => simp [eval₂_mul, ih]
 
+omit [IsUltrametricDist Q] in
 theorem norm_coeff_mul_pow_natDegree_le_norm_eval₂ [IsUltrametricDist P] [IsAlgClosed P] {t : Q} {s : ℝ} (hs : 0 < s)
     (G : P[X]) (hG : ∀ z ∈ G.roots, s * max 1 ‖z‖ ≤ ‖t - ι z‖) (hι : ∀ x, ‖ι x‖ = ‖x‖) (i : ℕ) :
     ‖G.coeff i‖ * s ^ G.natDegree ≤ ‖G.eval₂ ι t‖ := by

@@ -8,10 +8,10 @@ theorem existsInitialLevel (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ
     [CharP κ p] (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) :
     ExistsInitialLevel Λ p κ red s t φ := by
   intro hB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hB
-  haveI := hB.isDomain
-  haveI := hB.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hB.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hB
+  have := hB.isDomain
+  have := hB.isNoetherianRing_of_frobeniusLiftBase
+  have := hB.charZero
   exact initialModel_of_normClosureOpenInBoundaryBlowupModel Λ p κ red s t φ (normClosureOpenInBoundaryBlowupModel Λ) hB
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction

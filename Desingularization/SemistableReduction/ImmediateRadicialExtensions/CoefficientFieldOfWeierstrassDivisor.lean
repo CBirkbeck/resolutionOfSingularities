@@ -14,6 +14,7 @@ section
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
   {w : Valuation Ω ℝ≥0}
 
+omit [IsAlgClosed Ω] in
 theorem restr_apply (L : IntermediateField k Ω) (x : L) : Desingularization.restrict w L x = w (x : Ω) := rfl
 
 set_option maxHeartbeats 800000 in
@@ -29,12 +30,12 @@ theorem exists_coefficientField_of_isWeierstrassDivisor [Desingularization.Perfe
       (∀ i, ut i ∈ L) ∧ Algebra.trdeg k l = n ∧
       (∀ t ∈ l, IsAlgebraic (adjoin k (Set.range ut)) t) ∧
       AlgebraicIndependent k (fun o : Option (Fin n) => o.elim (W : Ω) ut) := by
-  haveI : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
-  haveI : CharP (Desingularization.SemistableReduction.ImmediateExtensions.AlgClosedValuationExtension.Completion w) p := charP_of_injective_ringHom (toCompletion w).injective p
+  have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
+  have : CharP (Desingularization.SemistableReduction.ImmediateExtensions.AlgClosedValuationExtension.Completion w) p := charP_of_injective_ringHom (toCompletion w).injective p
   set σ0 : L →+* Desingularization.SemistableReduction.ImmediateExtensions.AlgClosedValuationExtension.Completion w := (toCompletion w).comp (algebraMap L Ω)
   have hσ0 : ∀ x, ‖σ0 x‖₊ = Desingularization.restrict w L x := fun x => nnnorm_toCompletion w (x : Ω)
   obtain ⟨h, ρ', jH, O, halg, hdat⟩ := exists_ringHom_isResidueLift hO hS hD hDv hL.2.1 σ0 hσ0
-  letI := fieldQuotient h
+  let := fieldQuotient h
   obtain ⟨n, u, hsep, hu⟩ := hdat
   choose a ha1 ha2 using hu
   have halg' : ∀ c : k, jH (algebraMap k (A ⧸ residueZeroIdeal h) c) = toCompletion w (algebraMap k Ω c) :=
@@ -58,7 +59,7 @@ theorem exists_coefficientField_of_isWeierstrassDivisor [Desingularization.Perfe
     jO.toRingHom.injective (congrArg Subtype.val hxy)
   refine ⟨jO.fieldRange, n, fun i => ((a i : L) : Ω), ?_, ?_, ?_, ?_,
     fun i => (a i : L).2, ?_, ?_, ?_⟩
-  · haveI := essFiniteType_quotient_residueZeroIdeal h hD
+  · have := essFiniteType_quotient_residueZeroIdeal h hD
     exact Algebra.EssFiniteType.of_surjective f fsurj
   · intro t ht
     obtain ⟨y, rfl⟩ := AlgHom.mem_fieldRange.1 ht

@@ -7,17 +7,21 @@ universe u
 namespace NormalizedBlowupEqNormalizationBlowup
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isIntegral_of_le {A B : Subalgebra k K} (h : A ≤ B) {x : K} (hx : IsIntegral A x) : IsIntegral B x := by
   let _ : Algebra A B := (Subalgebra.inclusion h).toRingHom.toAlgebra
   have : IsScalarTower A B K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   exact hx.tower_top
 
+omit [FaithfulSMul k K] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A := fun y hy =>
   mem_normalization.2 (isIntegral_algebraMap (R := A) (x := (⟨y, hy⟩ : A)))
 
+omit [FaithfulSMul k K] in
 theorem normalization_mono {A B : Subalgebra k K} (h : A ≤ B) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization B := fun _ hx =>
   mem_normalization.2 (isIntegral_of_le h (mem_normalization.1 hx))
 
+omit [FaithfulSMul k K] in
 theorem isIntegral_of_isIntegral_normalization {A : Subalgebra k K} {x : K} (hx : IsIntegral (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) x) : IsIntegral A x := by
   let _ : Algebra A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) := (Subalgebra.inclusion (le_normalization A)).toRingHom.toAlgebra
   have : IsScalarTower A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
@@ -25,6 +29,7 @@ theorem isIntegral_of_isIntegral_normalization {A : Subalgebra k K} {x : K} (hx 
     ⟨fun y => (isIntegral_algebraMap_iff (B := K)).1 (mem_normalization.1 y.2)⟩
   exact isIntegral_trans x hx
 
+omit [FaithfulSMul k K] in
 theorem exists_not_mem_isIntegral_mul_of_isIntegral_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {x : K} (hx : IsIntegral (localizationAt A p) x) :
     ∃ m : A, m ∉ p ∧ IsIntegral A ((m : K) * x) := by
   let _ : Algebra A (localizationAt A p) := (Subalgebra.inclusion (le_localizationAt A p)).toRingHom.toAlgebra
@@ -41,12 +46,14 @@ theorem exists_not_mem_isIntegral_mul_of_isIntegral_localizationAt {A : Subalgeb
   obtain ⟨m, hm⟩ := IsIntegral.exists_multiple_integral_of_isLocalization p.primeCompl x hx
   exact ⟨m, m.2, hm⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_isIntegral_mul_of_mem_spec {A R : Subalgebra k K} (hR : R ∈ spec A) {x : K} (hx : IsIntegral R x) :
     ∃ m ∈ A, IsUnitIn R m ∧ IsIntegral A (m * x) := by
   obtain ⟨p, hp, rfl⟩ := hR
   obtain ⟨m, hm, h⟩ := exists_not_mem_isIntegral_mul_of_isIntegral_localizationAt hp hx
   exact ⟨m, m.2, isUnitIn_localizationAt hm, h⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_of_isIntegral_of_mem_spec_normalization {A R : Subalgebra k K} (hR : R ∈ spec (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A)) {x : K} (hx : IsIntegral R x) :
     x ∈ R := by
   obtain ⟨m, -, hu, h⟩ := exists_isUnitIn_isIntegral_mul_of_mem_spec hR hx

@@ -57,7 +57,7 @@ theorem evalAlgHom_eq_zero_of_mem_adicIdeal_pow (m : ℕ) (x : CompletedLocaliza
   exact h1
 
 theorem isCompletedLocalization_completedLocalization : IsCompletedLocalization C h (CompletedLocalization C h) (toCompletedLocalization C h) := by
-  haveI := C.noeth
+  have := C.noeth
   have fg : (localizationAdicIdeal C h).FG := IsNoetherian.noetherian _
   refine ⟨?_, ?_, fun m a => ?_, fun m s hs => ?_⟩
   · exact (IsLocalization.Away.algebraMap_isUnit h).map (algebraMap (Localization.Away h) (CompletedLocalization C h))
@@ -94,8 +94,8 @@ theorem exists_strictLogChart_completedLocalization (p : ℕ) [Fact p.Prime] {n 
     (C : StrictLogChart p n S) (h : S) :
     ∃ C' : StrictLogChart p n (CompletedLocalization C h), C'.τ = (toCompletedLocalization C h).comp C.τ ∧ C'.xs = C.xs ∧ C'.α = C.α ∧
       C'.g = toCompletedLocalization C h C.g := by
-  haveI := C.noeth
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.adicCompletionNoetherian.{u} (Localization.Away h) (localizationAdicIdeal C h)
+  have := C.noeth
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.adicCompletionNoetherian.{u} (Localization.Away h) (localizationAdicIdeal C h)
   exact completedLocalizationIsChart p n S (CompletedLocalization C h) C h (toCompletedLocalization C h) (isCompletedLocalization_completedLocalization C h) inferInstance
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison

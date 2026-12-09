@@ -10,7 +10,7 @@ variable {Ob : Type*} [CommRing Ob] {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)}
 
 def toLexExponent (q : Q) : Lex (Fin r → ℤ) := toLex (q : Fin r → ℤ)
 
-theorem toLexExponent_injective : Function.Injective (toLexExponent (Q := Q)) := fun a b h => Subtype.ext (toLex.injective h)
+theorem toLexExponent_injective : Function.Injective (toLexExponent (Q := Q)) := fun _ _ h => Subtype.ext (toLex.injective h)
 
 theorem toLexExponent_add (a b : Q) : toLexExponent (a + b) = toLexExponent a + toLexExponent b := by
   simp only [toLexExponent, AddSubmonoid.coe_add, toLex_add]

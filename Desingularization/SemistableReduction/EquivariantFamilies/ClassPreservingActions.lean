@@ -22,6 +22,7 @@ theorem rename_mem_maximalIdealMvPolynomial {a n : ℕ} (σ : Fin a → Fin n) (
     exact Ideal.subset_span ⟨r, hr, rfl⟩
   exact this hq
 
+omit [IsUltrametricDist F] in
 theorem evalPoint_comp_rename {R : Type u} [CommRing R] {a n : ℕ} (Q : R →+* F) (s : Fin n → F)
     (σ : Fin a → Fin n) :
     (Desingularization.HenselianFunctions.evalPoint Q s).comp (rename σ : MvPolynomial (Fin a) R →ₐ[R] _).toRingHom = Desingularization.HenselianFunctions.evalPoint Q (fun i => s (σ i)) := by
@@ -42,11 +43,13 @@ theorem isHenselianFunctionWithResidue_comp_rename [CompleteSpace F] {a n : ℕ}
   · intro b hb
     exact Ideal.Quotient.eq_zero_iff_mem.2 (rename_mem_maximalIdealMvPolynomial σ b hb)
 
+omit [IsUltrametricDist F] in
 theorem isHenselianFunctionWithResidue_one [CompleteSpace F] {n : ℕ} :
     Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer n) (fun _ : MvPolynomial (Fin n) v.integer →+* F => (1 : F)) (C 1) := by
   rw [C_1]
   exact Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_congr (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_apply (1 : MvPolynomial (Fin n) v.integer)) fun π _ => (map_one π).symm
 
+omit [IsUltrametricDist F] in
 theorem isHenselianFunctionWithResidue_zero [CompleteSpace F] {n : ℕ} :
     Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer n) (fun _ : MvPolynomial (Fin n) v.integer →+* F => (0 : F)) (C 0) := by
   rw [C_0]
@@ -89,7 +92,7 @@ theorem exists_henselianFunction_eq_act_of_preservesClass [CompleteSpace F] {a n
     refine Ideal.subset_span ⟨c * c' - c, ?_, rfl⟩
     have e : ((c * c' - c : v.integer) : K) = (c : K) * ((c' : K) - 1) := by push_cast; ring
     rw [e, map_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_right c.2 (zero_le) hc1
+    exact (mul_le_of_le_one_left (zero_le) c.2).trans_lt hc1
   · intro P s hP hs
     rw [hact P _ hP (fun i => hs (σA i))]
     show _ = (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) (C c) * g ((Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s).comp _)

@@ -25,7 +25,7 @@ theorem toPointwiseCalculus_interpolationAlongAdjoinedVariable (h4 : SliceCondit
     (by rintro _ ⟨u, hu, rfl⟩; exact ⟨hK hu, hR u hu⟩)
   set v : Variable := Sum.inr (S.sup (fun x : Variable => Sum.elim (fun _ => 0) (fun p : ℕ × ℕ => p.1) x) + 1, N - 1) with hv
   have hvS : v ∉ S := inr_sup_add_one_notMem S N
-  letI := uniqueSdiffOfSingleVar (Finset.mem_insert_self v S) hvS (fun x hx => (Finset.mem_insert.1 hx).elim Or.inr Or.inl)
+  let := uniqueSdiffOfSingleVar (Finset.mem_insert_self v S) hvS (fun x hx => (Finset.mem_insert.1 hx).elim Or.inr Or.inl)
   have hbd : variableExponent v = N := by rw [hv]; show N - 1 + 1 = N; omega
   have hcube : IsCube (Y.A S) (Y.A (insert v S)) (Y.i (Finset.subset_insert v S))
       (fun a : ↥(insert v S \ S) => Y.μ a.1 (Finset.mem_sdiff.1 a.2).1) (fun _ => N) := by
@@ -37,10 +37,11 @@ theorem toPointwiseCalculus_interpolationAlongAdjoinedVariable (h4 : SliceCondit
   · rw [← natCast_bound_eq v, hbd]; exact h1
   have R := HX u.1 u.2 _ (isRestriction_restrictPoint Fm Y (Finset.subset_insert v S) u)
   have el : (toPointwiseCalculus L Fm C Y).lg ((toPointwiseCalculus L Fm C Y).mu v (Finset.mem_insert_self v S)) u =
-      Real.log (u.1.v (Y.μ v (Finset.mem_insert_self v S))) := logNorm_variableRationalIdeal L Fm C Y v _ u
+      Real.log (u.1.v (Y.μ v (Finset.mem_insert_self v S))) := logNorm_variableRationalIdeal L Fm Y v _ u
   refine ⟨fun hz hα => R.1 ⟨_, hz, rfl⟩ (el ▸ hα), fun hz hα => R.2.1 hz (el ▸ hα),
     fun hz hα hα₁ => R.2.2 ⟨_, hz, rfl⟩ (el ▸ hα) (el ▸ hα₁)⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOverClosure_of_base_mem_closure {S : Finset Variable} (w : NormalizedTube (Y.A ∅)) (z : NormalizedTube (Y.A S))
     (hz : CubeVariables.PointwiseTower.base (G := toPointwiseCalculus L Fm C Y) z ∈ CubeVariables.PointwiseTower.sameValueSet (G := toPointwiseCalculus L Fm C Y) w) : Y.LiesOverClass w.1 z.1 := by
   refine ⟨z.2, (restrictPoint Fm Y (Finset.empty_subset S) z).1, ⟨(restrictPoint Fm Y (Finset.empty_subset S) z).2, fun J hJ => ?_⟩,
@@ -51,6 +52,7 @@ theorem isOverClosure_of_base_mem_closure {S : Finset Variable} (w : NormalizedT
   simp only [Nat.cast_one, div_one] at e
   exact idealNorm_eq_of_log_eq L hJ.1 hJ.1 (restrictPoint Fm Y (Finset.empty_subset S) z).2.1 w.2.1 e
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem base_mem_closure_of_isOverClosure {S : Finset Variable} (w : NormalizedTube (Y.A ∅)) (z : (Y.A S).Point) (hz : Y.LiesOverClass w.1 z) :
     CubeVariables.PointwiseTower.base (G := toPointwiseCalculus L Fm C Y) (NormalizedTube.mk z hz.1) ∈ CubeVariables.PointwiseTower.sameValueSet (G := toPointwiseCalculus L Fm C Y) w := by
   obtain ⟨hzL, w', ⟨hw'L, hw'⟩, hr⟩ := hz
@@ -61,11 +63,12 @@ theorem base_mem_closure_of_isOverClosure {S : Finset Variable} (w : NormalizedT
   show Real.log ((Y.A ∅).idealNorm J.1.1 w') / _ = Real.log ((Y.A ∅).idealNorm J.1.1 w.1) / _
   rw [hw' J.1.1 J.2.1]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toPointwiseCalculus_localCubeCharts (n : ℕ) (h7 : HasLocalCubeCoveringOfDimLE k n) (hn : (Y.A ∅).effectiveDim ≤ n) (hA : (Y.A ∅).IsAdmissible) : (toPointwiseCalculus L Fm C Y).LocalCubeCharts := by
   intro i w Ξ J₀ Q B hQ hQn hQr hΞ
   have el : ∀ {S : Finset Variable} (v : Variable) (hv : v ∈ S) (z : NormalizedTube (Y.A S)),
       Y.logCoord v hv z.1 = (toPointwiseCalculus L Fm C Y).lg ((toPointwiseCalculus L Fm C Y).mu v hv) z := fun v hv z =>
-    (logNorm_variableRationalIdeal L Fm C Y v hv z).symm
+    (logNorm_variableRationalIdeal L Fm Y v hv z).symm
   obtain ⟨U, c, W, hW, hc, HW⟩ := h7 Y hn hA i w.1 Ξ.1 J₀.1.1 Q B w.2 Ξ.2 J₀.2.1 hQ hQn hQr (fun z hz hzQ => by
     have := hΞ (NormalizedTube.mk z hz.1) (base_mem_closure_of_isOverClosure L Fm C Y w z hz) (by
       convert hzQ using 1; funext v; exact (el v.1 v.2 (NormalizedTube.mk z hz.1)).symm)

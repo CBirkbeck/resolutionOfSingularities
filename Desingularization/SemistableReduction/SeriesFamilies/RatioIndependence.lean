@@ -42,7 +42,7 @@ theorem algebraicIndependent_of_ratiosAlgIndependentAt {ρ : ℕ} {F G : Fin ρ 
     intro c
     by_cases hc : c = 0
     · simp [lf, hc]
-    · simp only [lf, if_neg hc]; exact (IsLocalRing.residue_surjective c).choose_spec
+    · simp only [lf, ite_eq_right hc]; exact (IsLocalRing.residue_surjective c).choose_spec
   have hlf0 : ∀ c, ((lf c : z) : K) = 0 ↔ c = 0 := by
     intro c
     constructor
@@ -66,7 +66,7 @@ theorem algebraicIndependent_of_ratiosAlgIndependentAt {ρ : ℕ} {F G : Fin ρ 
     intro i
     rw [MvPolynomial.degreeOf_eq_sup, hqs, ← MvPolynomial.degreeOf_eq_sup]
     exact Finset.single_le_sum (f := fun i => p.degreeOf i) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
-  obtain ⟨α0, hα0⟩ := Finset.nonempty_iff_ne_empty.2 (mt MvPolynomial.support_eq_empty.1 hp0)
+  obtain ⟨α0, hα0⟩ := Finset.ne_empty_iff_nonempty.1 (mt MvPolynomial.support_eq_empty.1 hp0)
   have hU := h.2 D q (fun α => by rw [hqc]; exact (lf _).2)
     ⟨α0, by
       rw [hqc, isUnitIn_iff_isUnit, ← IsLocalRing.residue_ne_zero_iff_isUnit, hlf]

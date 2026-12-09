@@ -49,6 +49,7 @@ theorem isInternal_gradingPiece (hA : G.IsHomogeneous A) : DirectSum.IsInternal 
     obtain ⟨_, hm⟩ := key
     exact hm
 
+@[instance_reducible]
 noncomputable def gradedRing (hA : G.IsHomogeneous A) : GradedRing (gradingPiece G A) :=
   { toDecomposition := (isInternal_gradingPiece G A hA).chooseDecomposition
     one_mem := show ((1 : A) : K') ∈ G.pc 0 from G.one
@@ -70,6 +71,7 @@ theorem characterValue_add (c : Fin l → Tˣ) (a b : Fin l → ℤ) : character
 noncomputable def twistedComponent (c : Fin l → Tˣ) (φ : S →+* T) (v : Fin l → ℤ) : 𝒜 v →+ T :=
   (AddMonoidHom.mulLeft (characterValue c v : T)).comp ((φ : S →+ T).comp (AddSubmonoidClass.subtype (𝒜 v)))
 
+omit [GradedRing 𝒜] in
 theorem twistedComponent_apply (c : Fin l → Tˣ) (φ : S →+* T) (v : Fin l → ℤ) (x : 𝒜 v) :
     twistedComponent 𝒜 c φ v x = (characterValue c v : T) * φ x := rfl
 
@@ -97,7 +99,7 @@ open Classical in
 theorem coe_decompose_sum (a : A) :
     letI := gradedRing G A hA
     ∑ v ∈ (DirectSum.decompose (gradingPiece G A) a).support, ((DirectSum.decompose (gradingPiece G A) a v : A) : K') = a := by
-  letI := gradedRing G A hA
+  let := gradedRing G A hA
   classical
   have := congrArg (fun z : A => (z : K')) (DirectSum.sum_support_decompose (gradingPiece G A) a)
   simpa [AddSubmonoidClass.coe_finsetSum] using this
@@ -107,7 +109,7 @@ theorem decompose_add_mul_of_mem_piece {u : Fin l → ℤ} {f : K'} (hf : f ∈ 
     letI := gradedRing G A hA
     f * ((DirectSum.decompose (gradingPiece G A) b w : A) : K') =
       ((DirectSum.decompose (gradingPiece G A) a (u + w) : A) : K') := by
-  letI := gradedRing G A hA
+  let := gradedRing G A hA
   classical
   set da := DirectSum.decompose (gradingPiece G A) a with hda
   set db := DirectSum.decompose (gradingPiece G A) b with hdb

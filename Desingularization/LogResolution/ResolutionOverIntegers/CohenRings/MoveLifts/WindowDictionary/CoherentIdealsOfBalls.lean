@@ -51,6 +51,7 @@ variable {V : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [IsLo
   {K Kb : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field Kb] [Algebra kb Kb] [FaithfulSMul kb Kb]
   {jj : ℕ} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPairWithChartBasis V Λ K kb Kb t jj)
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_coherentIdeal_idealNorm_eq_pow_of_ball {red₀ : Λ →+* kb} {e : ℕ} {s : Fin e → Λ} {φ : Λ →+* Λ} {hW : FrobeniusLiftBase Λ p kb red₀ s t φ}
     (hT : NormFunctionTransfer V Λ kb hW) (hAC : MonicPolynomialsHaveRoots V) (Ib : IdealSheaf kb Kb) (hIi : IsCoherentIdeal T.Fb.X Ib)
     (hIc : IsCosupportedIn T.Fb.X Ib (pullback T.Fb.X T.Fb.π))
@@ -83,7 +84,7 @@ theorem exists_coherentIdeal_idealNorm_eq_pow_of_ball {red₀ : Λ →+* kb} {e 
     intro P τ h
     have hE : ∃ τ, T.Corresponds P τ := ⟨τ, h⟩
     show (if h : ∃ τ, T.Corresponds P τ then tiltIdealNorm T.Fb.X Ib h.choose else 1) = _
-    rw [dif_pos hE]
+    rw [dite_eq_left hE]
     exact hsame P _ τ hE.choose_spec h
   have hpart : ∀ (P : UntiltPoint V Λ K t) (r : ℝ), T.IsUniformizerNorm P r → ∃ τ, T.Corresponds P τ := by
     rintro P r ⟨D, hD, j, hj, -⟩

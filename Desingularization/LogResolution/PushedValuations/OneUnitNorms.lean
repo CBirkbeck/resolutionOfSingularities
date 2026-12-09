@@ -38,6 +38,7 @@ theorem norm_inv_sub_one_lt_one {x : Ω} (hx : ‖x - 1‖ < 1) : ‖x⁻¹ - 1�
   rw [e, norm_mul, norm_neg, norm_inv, norm_eq_one_of_norm_sub_one_lt hx, inv_one, mul_one]
   exact hx
 
+omit [IsUltrametricDist Ω] in
 theorem norm_one_sub_one_lt_one : ‖(1 : Ω) - 1‖ < 1 := by rw [sub_self, norm_zero]; exact zero_lt_one
 
 theorem norm_pow_sub_one_lt_one {x : Ω} (hx : ‖x - 1‖ < 1) (n : ℕ) : ‖x ^ n - 1‖ < 1 := by
@@ -48,10 +49,12 @@ theorem norm_pow_sub_one_lt_one {x : Ω} (hx : ‖x - 1‖ < 1) (n : ℕ) : ‖x
 theorem norm_prod_sub_one_lt_one {ι : Type*} (s : Finset ι) (f : ι → Ω) (h : ∀ i ∈ s, ‖f i - 1‖ < 1) : ‖(∏ i ∈ s, f i) - 1‖ < 1 :=
   Finset.prod_induction f (fun y => ‖y - 1‖ < 1) (fun _ _ => norm_mul_sub_one_lt_one) norm_one_sub_one_lt_one h
 
+omit [IsUltrametricDist Ω] in
 theorem norm_div_sub_one_lt_one_of_norm_sub_lt {y x : Ω} (hx : x ≠ 0) (h : ‖y - x‖ < ‖x‖) : ‖y / x - 1‖ < 1 := by
   rw [div_sub_one hx, norm_div]
   exact (div_lt_one (norm_pos_iff.2 hx)).2 h
 
+omit [IsUltrametricDist Ω] in
 theorem norm_sub_lt_norm_of_eq_mul {y x r : Ω} (hx : x ≠ 0) (hy : y = x * r) (hr : ‖r - 1‖ < 1) : ‖y - x‖ < ‖x‖ := by
   have e : y - x = x * (r - 1) := by rw [hy]; ring
   rw [e, norm_mul]
@@ -68,7 +71,7 @@ theorem norm_sub_lt_of_isInUnitBall_isMonomial {L : IntermediateField k Ω} (C :
   have hx0 : ∀ i, C.x i ≠ 0 := C.valIndep.1
   have hE1 : ‖(e : Ω)‖ = 1 := by
     have : ‖e‖₊ = 1 := hw
-    rw [← coe_nnnorm, this, NNReal.coe_one]
+    rw [← coe_nnNorm, this, NNReal.coe_one]
   have he0 : e ≠ 0 := by
     intro h
     rw [h, norm_zero] at hE1

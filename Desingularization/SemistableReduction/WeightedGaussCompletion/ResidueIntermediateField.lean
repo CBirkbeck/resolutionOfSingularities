@@ -15,6 +15,7 @@ variable (S : SimpleRootSetup K)
 
 noncomputable abbrev perfectResidueField : Subfield (Desingularization.NonarchimedeanAnalysis.NormResidueField K) := residueSubfield S.P
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem perfectSubfield_le_compositumClosureAdjoinRoot : S.P ≤ S.compositumClosureAdjoinRoot := fun _ hx => S.compositum_le_compositumClosureAdjoinRoot (S.perfectSubfield_le_compositum hx)
 
 noncomputable def residueIntermediateField : IntermediateField S.perfectResidueField (Desingularization.NonarchimedeanAnalysis.NormResidueField K) :=
@@ -23,10 +24,12 @@ noncomputable def residueIntermediateField : IntermediateField S.perfectResidueF
 noncomputable def intermediateResidueFieldAmbient (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) : IntermediateField S.perfectResidueField (Desingularization.NonarchimedeanAnalysis.NormResidueField K) :=
   Subfield.toIntermediateField (residueSubfield S.baseClosureAdjoinRoot) fun x => residueSubfield_mono hPK1 x.2
 
-theorem intermediateResidueFieldAmbient_le (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) : S.intermediateResidueFieldAmbient hPK1 ≤ S.residueIntermediateField := fun x hx => residueSubfield_mono S.baseClosureAdjoinRoot_le_compositumClosureAdjoinRoot hx
+omit [CompleteSpace K] in
+theorem intermediateResidueFieldAmbient_le (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) : S.intermediateResidueFieldAmbient hPK1 ≤ S.residueIntermediateField := fun _ hx => residueSubfield_mono S.baseClosureAdjoinRoot_le_compositumClosureAdjoinRoot hx
 
 noncomputable def intermediateResidueField (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) : IntermediateField S.perfectResidueField S.residueIntermediateField := IntermediateField.restrict (S.intermediateResidueFieldAmbient_le hPK1)
 
+omit [CompleteSpace K] in
 theorem mem_intermediateResidueField (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) (y : S.residueIntermediateField) : y ∈ S.intermediateResidueField hPK1 ↔ (y : Desingularization.NonarchimedeanAnalysis.NormResidueField K) ∈ residueSubfield S.baseClosureAdjoinRoot :=
   IntermediateField.mem_restrict _ y
 
@@ -35,6 +38,7 @@ end SimpleRootSetup
 namespace SimpleRootSetup
 variable (S : SimpleRootSetup K)
 
+omit [CompleteSpace K] in
 theorem mem_residueIntermediateField {x : Desingularization.NonarchimedeanAnalysis.NormResidueField K} : x ∈ S.residueIntermediateField ↔ x ∈ residueSubfield S.compositumClosureAdjoinRoot := Iff.rfl
 
 noncomputable def residueAlgEquiv (σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot) (hσ : IsImageFixingIsometry S σ) : S.residueIntermediateField ≃ₐ[S.perfectResidueField] S.residueIntermediateField where
@@ -69,10 +73,12 @@ noncomputable def residueAlgEquiv (σ : S.compositumClosureAdjoinRoot ≃+* S.co
       have hp := hσ.pfix ⟨c, hcH⟩ hc hne
       exact (residue_eq_residue_iff (by rw [hσ.iso]; exact hc1) hc1).2 (lt_of_lt_of_le hp hc1)
 
+omit [CompleteSpace K] in
 theorem residueAlgEquiv_apply_residue (σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot) (hσ : IsImageFixingIsometry S σ) (z : S.compositumClosureAdjoinRoot) (hz : ‖(z : K)‖ ≤ 1) :
     (S.residueAlgEquiv σ hσ ⟨residue (z : K), residue_mem_residueSubfield z.2 hz⟩ : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = residue (σ z : K) :=
   residueEquiv_residue σ hσ.iso _ z hz rfl
 
+omit [CompleteSpace K] in
 theorem isImageFixingIsometry_coe (σ : imageFixingIsometrySubgroup S) : IsImageFixingIsometry S σ.1 := σ.2
 
 noncomputable def residueAlgEquivHom : imageFixingIsometrySubgroup S →* (S.residueIntermediateField ≃ₐ[S.perfectResidueField] S.residueIntermediateField) where

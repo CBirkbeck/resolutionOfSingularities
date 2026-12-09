@@ -7,12 +7,14 @@ universe u
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem liesOver_trans {W₁ W₂ W₃ : PointSpace Λ K} (h₁ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver W₁ W₂) (h₂ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver W₂ W₃) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver W₁ W₃ := by
   intro R hR
   obtain ⟨R₂, hR₂, hd₂⟩ := h₁ R hR
   obtain ⟨R₃, hR₃, hd₃⟩ := h₂ R₂ hR₂
   exact ⟨R₃, hR₃, dominates_trans hd₂ hd₃⟩
 
+omit [FaithfulSMul Λ K] in
 theorem liesOver_of_subset {V W : PointSpace Λ K} (h : V ⊆ W) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver V W := fun R hR => ⟨R, h hR, dominates_refl R⟩
 
 theorem exists_isCentredAt_normalizedBlowup (hN : NormalizedBlowupProperties Λ) (hM : ModelProperties Λ) {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {W V : PointSpace Λ K} {J : IdealSheaf Λ K}
@@ -30,6 +32,7 @@ theorem exists_isCentredAt_normalizedBlowup (hN : NormalizedBlowupProperties Λ)
   rw [← hcg, hres.1]
   exact ⟨hR'm, R, hR, heq ▸ hd⟩
 
+omit [FaithfulSMul Λ K] in
 theorem isAdmissibleIdeal_congr {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {V : PointSpace Λ K} {J J' : IdealSheaf Λ K} (h : F.IsAdmissibleIdeal V J)
     (he : ∀ R ∈ V, J R = J' R) : F.IsAdmissibleIdeal V J' := by
   refine ⟨fun A hA hAV => ?_, fun A hA hAi hAV => ?_, fun R hR => ?_⟩
@@ -39,6 +42,7 @@ theorem isAdmissibleIdeal_congr {j : ℕ} {F : EquivariantBoundaryVariety Λ K j
     exact ⟨S, h1, h2, fun R hR => (he R (hAV hR)).symm.trans (h4 R hR)⟩
   · rw [← he R hR]; exact h.2.2 R hR
 
+omit [FaithfulSMul Λ K] in
 theorem stableOfEqOn_isHomogeneousCosupported {j : ℕ} (F : EquivariantBoundaryVariety Λ K j) : StableOfEqOn (IsHomogeneousCosupported F) := fun _ _ _ he h => isAdmissibleIdeal_congr h he
 
 theorem isAdmissibleIdeal_of_isMonomialIdealAt (hV : VarietyProperties Λ) (hI : IdealSheafProperties Λ) {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {V : PointSpace Λ K} {m : IdealSheaf Λ K}

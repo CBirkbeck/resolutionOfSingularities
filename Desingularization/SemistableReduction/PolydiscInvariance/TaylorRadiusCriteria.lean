@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem rhoCriteria_of_gaussPointExists (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.FamilyResults k) (hC : Cubes.NormCalculus k) (hWeightedBoundProperties : WeightedBoundProperties k) (hBU : BoundednessLiftsToBlowup k)
     (hCond : ConstantNormIffBallInUnitBall k) (hTS : RhoCriteria.TaylorMapsSubstituteAtGeneralization k) (hCB : RhoCriteria.SeriesCommuteSwapsWeightedBound k) (hGE : RhoCriteria.GaussPointExists k)
     (hGT : RhoCriteria.GaussPointMemTube k) : RhoCriteria k :=

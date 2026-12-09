@@ -41,7 +41,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolu
 theorem blowupOfSplitIdealIsSigma_of_splitOfEffectiveCartierPullback (hD : SplitOfEffectiveCartierPullback.{u}) : BlowupOfSplitIdealIsSigma.{u} := by
   intro X _ m q a W π hq ha hπ
   have hιP : ∀ i, Sigma.ι W i ≫ (Sigma.desc fun i => π i ≫ (q i).subschemeι) = π i ≫ (q i).subschemeι :=
-    fun i => Sigma.ι_desc _ _
+    fun i => Sigma.ι_comp_desc _ _
   constructor
   · refine Desingularization.Blowup.IsLocallyGeneratedByNonZeroDivisor.of_isOpenImmersion_cover _ W (fun i => Sigma.ι W i)
       (exists_mem_range_sigmaι_base W) (fun i => ?_)

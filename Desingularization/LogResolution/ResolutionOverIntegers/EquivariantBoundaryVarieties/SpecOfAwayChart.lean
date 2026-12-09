@@ -7,6 +7,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 theorem inv_eq_pow_mul {f b : K} (h0 : f ≠ 0) (n : ℕ) : b⁻¹ = f ^ n * (f ^ n * b)⁻¹ := by
   rw [mul_inv, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ h0), one_mul]
 
+omit [FaithfulSMul k K] in
 theorem mem_spec_and_isUnitIn_of_mem_spec_away {A : Subalgebra k K} {f : K} (hf : f ∈ A) (h0 : f ≠ 0) {R : Subalgebra k K}
     (hR : R ∈ spec (away A f)) : R ∈ spec A ∧ IsUnitIn R f := by
   obtain ⟨P, hP, rfl⟩ := hR
@@ -43,6 +44,7 @@ theorem mem_spec_and_isUnitIn_of_mem_spec_away {A : Subalgebra k K} {f : K} (hf 
     · rintro _ ⟨b, hb, rfl⟩
       exact Algebra.subset_adjoin (Or.inr ⟨ι b, fun h => hb (Ideal.mem_comap.2 h), rfl⟩)
 
+omit [FaithfulSMul k K] in
 theorem mem_spec_away_of_isUnitIn {A : Subalgebra k K} {f : K} (hf : f ∈ A) (h0 : f ≠ 0) {R : Subalgebra k K}
     (hR : R ∈ spec A) (hu : IsUnitIn R f) : R ∈ spec (away A f) := by
   obtain ⟨p, hp, rfl⟩ := hR
@@ -110,6 +112,7 @@ theorem mem_spec_away_of_isUnitIn {A : Subalgebra k K} {f : K} (hf : f ∈ A) (h
       rw [inv_eq_pow_mul h0 l]
       exact mul_mem (le_localizationAt A _ (pow_mem hf l)) (isUnitIn_localizationAt ha).2.2
 
+omit [FaithfulSMul k K] in
 theorem isNormalAffineChart_away {A : Subalgebra k K} {f : K} (hA : IsNormalAffineChart A) (hf : f ∈ A) (h0 : f ≠ 0) :
     IsNormalAffineChart (away A f) ∧ spec (away A f) = {R ∈ spec A | IsUnitIn R f} := by
   classical

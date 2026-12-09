@@ -108,7 +108,7 @@ section
 variable {R : Subalgebra kb K} {z : TiltPoint Vp kb K} {ζ : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.SeminormPoint kb K}
 
 theorem seminorm_eq_fractionNorm_of_mem (f : K) (hf : f ∈ z.R) : z.seminorm f = (fractionNorm Vp (z.η ⟨f, hf⟩) : ℝ) := by
-  rw [TiltPoint.seminorm, dif_pos hf]
+  rw [TiltPoint.seminorm, dite_eq_left hf]
 
 theorem le_support_of_liesOverSeminormPoint (hzζ : LiesOverSeminormPoint z ζ) (hc : ζ.HasCenterOn R) : R ≤ z.R := fun _ hx => hzζ.1 ▸ hc.1 hx
 

@@ -29,10 +29,10 @@ theorem exists_act_act_eq_mul_isPresentedFunctionWithResidue {a b n : ℕ} (ℓA
   have := ringChar.charP ℓA.gr
   obtain ⟨D, ⟨t⟩⟩ := IsPresentedFunction.exists_taylorDatum_of_isFFiniteField (R := ℓA.gr) hγ
   let ι : ℓA.gr →+* MvPolynomial (Fin n) v.integer := C.comp (Subring.inclusion hle)
-  letI : Algebra ℓA.gr (MvPolynomial (Fin n) v.integer) := ι.toAlgebra
+  let : Algebra ℓA.gr (MvPolynomial (Fin n) v.integer) := ι.toAlgebra
   have ha : ∀ c : ℓA.gr, algebraMap ℓA.gr (MvPolynomial (Fin n) v.integer) c = C ⟨c, hle c.2⟩ := fun _ => rfl
   let ιB : ℓA.gr →+* MvPolynomial (Fin b) v.integer := C.comp (Subring.inclusion hle)
-  letI : Algebra ℓA.gr (MvPolynomial (Fin b) v.integer) := ιB.toAlgebra
+  let : Algebra ℓA.gr (MvPolynomial (Fin b) v.integer) := ιB.toAlgebra
   have haB : ∀ c : ℓA.gr, algebraMap ℓA.gr (MvPolynomial (Fin b) v.integer) c = C ⟨c, hle c.2⟩ := fun _ => rfl
   choose h hh1 hh2 using exists_act_eq_isPresentedFunctionWithResidue ℓA hA P₀ hP₀ σA
   let σt : Fin D → (MvPolynomial (Fin n) v.integer →+* F) → F :=
@@ -52,7 +52,7 @@ theorem exists_act_act_eq_mul_isPresentedFunctionWithResidue {a b n : ℕ} (ℓA
   let χ : (MvPolynomial (Fin n) v.integer →+* F) → (ℓA.gr →+* F) := fun π =>
     if hπ : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer n) π then (hexu π hπ).exists.choose else π.comp ι
   have hχ : ∀ π (hπ : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer n) π), IsTwist t (π.comp ι) (fun b' => σt b' π) (χ π) :=
-    fun π hπ => by simp only [χ, dif_pos hπ]; exact (hexu π hπ).exists.choose_spec
+    fun π hπ => by simp only [χ, dite_eq_left hπ]; exact (hexu π hπ).exists.choose_spec
   have hσH : ∀ b', HenselianFunctions.IsPresentedFunctionWithResidue ℓA.gr (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer n) (σt b') 0 := fun b' =>
     (IsPresentedFunction.groundPolynomial_iff_overField hγ hle ha).1 (hσt b')
   have hχc : ∀ c : ℓA.gr, HenselianFunctions.IsPresentedFunctionWithResidue ℓA.gr (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer n) (fun π => χ π c)
@@ -103,7 +103,7 @@ theorem exists_act_act_eq_mul_isPresentedFunctionWithResidue {a b n : ℕ} (ℓA
         ev.toRingHom := by
     apply MvPolynomial.ringHom_ext
     · intro r
-      simp [ev, ha, haB] <;> rfl
+      simp [ev, ha, haB]
     · rintro (c | j)
       · simp [ev, ai]
       · simp [ev, ai]
@@ -119,7 +119,7 @@ theorem exists_act_act_eq_mul_isPresentedFunctionWithResidue {a b n : ℕ} (ℓA
     have e : rename σA (C cA : MvPolynomial (Fin a) v.integer) *
         aeval ai (X (Sum.inl cB) : MvPolynomial (v.integer ⊕ Fin b) ℓA.gr) =
         (C (cA * cB) : MvPolynomial (Fin n) v.integer) := by
-      simp [ai, rename_C]
+      simp [ai]
     rw [e] at this; exact this
   · intro P s hP hs
     have hsA : ∀ i, ‖s (σA i)‖ ≤ 1 := fun i => hs _
@@ -134,7 +134,7 @@ theorem exists_act_act_eq_mul_isPresentedFunctionWithResidue {a b n : ℕ} (ℓA
         show (ℓA.act P (fun i => s (σA i))) (t.s b') = (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) (ι (t.s b')) +
           (h ⟨t.s b', hle (t.s b').2⟩ (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) - (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) (ι (t.s b')))
         rw [← e]; ring
-      · have e : (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) (ι c) = P c := by simp [ι, Desingularization.HenselianFunctions.evalPoint, restrictPoint] <;> rfl
+      · have e : (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) (ι c) = P c := by simp [ι, Desingularization.HenselianFunctions.evalPoint, restrictPoint]; rfl
         show ‖(ℓA.act P (fun i => s (σA i))) c - (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) (ι c)‖ ≤ θ
         rw [e]; exact hθc c c.2
     have hT : (eval₂Hom (χ (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s)) fun i => fi i (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s)) =
@@ -145,7 +145,7 @@ theorem exists_act_act_eq_mul_isPresentedFunctionWithResidue {a b n : ℕ} (ℓA
         show _ = (Desingularization.HenselianFunctions.evalPoint (restrictPoint (ℓA.act P (fun i => s (σA i))) v.integer) (fun i => s (σB i))) (ev (C r))
         rw [MvPolynomial.aeval_C]
         show _ = (Desingularization.HenselianFunctions.evalPoint (restrictPoint (ℓA.act P (fun i => s (σA i))) v.integer) (fun i => s (σB i))) (C _)
-        simp [Desingularization.HenselianFunctions.evalPoint, restrictPoint] <;> rfl
+        simp [Desingularization.HenselianFunctions.evalPoint, restrictPoint]; rfl
       · rintro (c | j)
         · rw [coe_eval₂Hom, eval₂_X]
           show h c _ = _

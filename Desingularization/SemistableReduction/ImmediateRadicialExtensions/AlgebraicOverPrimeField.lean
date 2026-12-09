@@ -13,9 +13,9 @@ variable {p : ℕ} [hp : Fact p.Prime]
 theorem exists_pow_eq_one_of_isAlgebraic_zmod {S : Type u} [Field S] [Algebra (ZMod p) S] {t : S}
     (ht : IsAlgebraic (ZMod p) t) (h0 : t ≠ 0) : ∃ n, 0 < n ∧ t ^ n = 1 := by
   let K := IntermediateField.adjoin (ZMod p) {t}
-  haveI : FiniteDimensional (ZMod p) K := IntermediateField.adjoin.finiteDimensional ht.isIntegral
-  haveI : Finite K := Module.finite_of_finite (ZMod p)
-  letI : Fintype K := Fintype.ofFinite K
+  have : FiniteDimensional (ZMod p) K := IntermediateField.adjoin.finiteDimensional ht.isIntegral
+  have : Finite K := Module.finite_of_finite (ZMod p)
+  let : Fintype K := Fintype.ofFinite K
   let t' : K := IntermediateField.AdjoinSimple.gen (ZMod p) t
   have ht' : t' ≠ 0 := fun h => h0 (by simpa [t'] using congrArg Subtype.val h)
   have h1 := FiniteField.pow_card_sub_one_eq_one t' ht'

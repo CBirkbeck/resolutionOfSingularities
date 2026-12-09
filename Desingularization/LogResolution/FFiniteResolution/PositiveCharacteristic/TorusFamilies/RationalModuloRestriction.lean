@@ -112,7 +112,7 @@ lemma coeff_zero_mul_eq_one_of_eq_one (h h' : MvPolynomial σ K) (e : h.coeff 0 
 
 def CoeffMemAndRationalModPow (T : K) (F : MvPowerSeries σ K) : Prop := HasCoeffsIn (A : Set K) F ∧ ∀ n : ℕ, IsRationalModulo (A : Set K) (T ^ n) F
 
-lemma isRationalModulo_add {t : K} (ht : t ∈ A) {F G : MvPowerSeries σ K} (hF : IsRationalModulo (A : Set K) t F)
+lemma isRationalModulo_add {t : K} (_ : t ∈ A) {F G : MvPowerSeries σ K} (hF : IsRationalModulo (A : Set K) t F)
     (hG : IsRationalModulo (A : Set K) t G) : IsRationalModulo (A : Set K) t (F + G) := by
   obtain ⟨h1, P1, G1, hh1, hP1, e1, hG1, q1⟩ := hF
   obtain ⟨h2, P2, G2, hh2, hP2, e2, hG2, q2⟩ := hG
@@ -201,8 +201,8 @@ theorem isRationalModulo_pow_of_adjoin_eq_top {k K : Type u} [Field k] [Field K]
   have eD := coeffMemAndRationalModPow_mul A hT (coeffMemAndRationalModPow_C A (σ := Fin N) (T := T) hδr) es
   have eN := coeffMemAndRationalModPow_mul A hT (coeffMemAndRationalModPow_C A (σ := Fin N) (T := T) hδs) er
   have hX := hKeep _ hf
-  haveI : Algebra.FiniteType k A := Subalgebra.fg_iff_finiteType A |>.1 hA.1
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : Algebra.FiniteType k A := Subalgebra.fg_iff_finiteType A |>.1 hA.1
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   have hDX : restrictCoeffs A _ eD.1 * restrictCoeffs A _ hX = restrictCoeffs A _ eN.1 := by
     apply eq_of_map_val_eq A
     rw [map_mul, map_val_restrictCoeffs, map_val_restrictCoeffs, map_val_restrictCoeffs]

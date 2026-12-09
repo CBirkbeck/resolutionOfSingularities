@@ -10,7 +10,7 @@ open scoped NNReal
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
 open Desingularization.LogResolution.PushedBall (normValuation adjoinTuple IsGaussTuple)
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
@@ -21,7 +21,7 @@ theorem isValuationLocal_centerRing (C : ValuationChart (normValuation Ω) K) : 
   ⟨fun _ hf => normValuation_le_one_iff.1 (C.valuation_le_one hf), fun _ hf h => C.inv_mem hf (normValuation_eq_one_iff.2 h)⟩
 
 theorem isNoetherianRing_centerRing_and_small_mem_pow (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
-    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) :
+    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) :
     IsNoetherianRing C.R.toSubring ∧ ∀ N : ℕ, ∃ ε : ℝ, 0 < ε ∧ ∀ a : C.R.toSubring, ‖(a : Ω)‖ < ε → a ∈ normLtOneIdeal C.R.toSubring ^ N := by
   refine isNoetherianRing_and_chevalley_of_isThickPBasisRing (p := p) K.toSubfield (Desingularization.restrict (normValuation Ω) K) (fun _ => rfl) _ _ (isThickPBasisRing_comap_chartRing p hk C hT) ?_ (isValuationLocal_centerRing C).le
   ext x
@@ -30,7 +30,7 @@ theorem isNoetherianRing_centerRing_and_small_mem_pow (hk : ∀ c : k, algebraMa
 theorem centerRing_over_subfield_of_le (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ)
     (hκ : κ.toSubring ≤ C.R.toSubring) : letI := algebraOfLE hκ; Algebra.EssFiniteType κ C.R.toSubring := by
   classical
-  letI := algebraOfLE hκ
+  let := algebraOfLE hκ
   obtain ⟨A, hA, hR⟩ := hG
   obtain ⟨S, hS⟩ := hA.exists_finset_eq_adjoin_union
   have hAR : ∀ f ∈ A, f ∈ C.R := fun f hf => by
@@ -59,7 +59,7 @@ theorem centerRing_over_subfield_of_le (hk : ∀ c : k, algebraMap k Ω c ∈ (�
   rw [this]; exact key g hg
 
 theorem isChartRing_centerRing (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
-    {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) : IsChartRing κ C.R.toSubring :=
+    {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) : IsChartRing κ C.R.toSubring :=
   have hκ : κ.toSubring ≤ C.R.toSubring := (isBoundedAlgebraOverGround_centerRing (p := p) hG).gr
   isChartRing_of_isNoetherianRing hκ (isValuationLocal_centerRing C) (isNoetherianRing_centerRing_and_small_mem_pow hk p C hT).1 (centerRing_over_subfield_of_le hk hG hκ) (isNoetherianRing_centerRing_and_small_mem_pow hk p C hT).2
 
@@ -70,9 +70,9 @@ noncomputable def coordInClosure (C : ValuationChart (normValuation Ω) K) (i : 
 variable [CompleteSpace Ω]
 
 theorem isClosureCompletion_centerRing (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
-    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) : letI := isLocalRing_chartRing C
+    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) : letI := isLocalRing_chartRing C
     ValuationClosure.IsClosureCompletion (normValuation Ω) C.R.val.toRingHom (centerRingClosure C).subtype (toCenterRingClosure C) (paramInRing C) := by
-  letI := isLocalRing_chartRing C
+  let := isLocalRing_chartRing C
   have hm : normLtOneIdeal C.R.toSubring = Ideal.span (Set.range (paramInRing C)) := by
     rw [span_paramInRing C]; ext f
     exact (mem_normLtOneIdeal_iff (isValuationLocal_centerRing C).le f).trans (normValuation_lt_one_iff.symm.trans (mem_maximalIdeal_chartRing_iff C f).symm)
@@ -100,11 +100,11 @@ structure IsNoetherianLocalClosure (p : ℕ) (C : ValuationChart (normValuation 
   res : ∀ s : centerRingClosure C, ∃ r : C.R, ‖(s : Ω) - r‖ < 1
 
 theorem isNoetherianLocalClosure_centerRing (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
-    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) : IsNoetherianLocalClosure p C := by
-  letI := isLocalRing_chartRing C
+    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) : IsNoetherianLocalClosure p C := by
+  let := isLocalRing_chartRing C
   have h := isClosureCompletion_centerRing hk p C hT
-  haveI := C.isNoetherianRing_centerRing hk
-  haveI := h.isLocalRing
+  have := C.isNoetherianRing_centerRing hk
+  have := h.isLocalRing
   obtain ⟨c, hc, hb⟩ := AdmissibleGaussIdeals.exists_pos_mul_valuation_pow_le_sum_pMonomial (isThickPBasisRing_comap_chartRing p hk C hT)
   have hp := h.isPBasis_comp (p := p) (coordInRing C ∘ finIdxEquiv C) (isPBasis_comp_equiv _ (isPBasis_coordInRing C hk)) c hc (fun a I => by
     have := hb (fun I => ⟨a I, C.mem_of_mem_centerRing (a I).2⟩) I
@@ -112,7 +112,7 @@ theorem isNoetherianLocalClosure_centerRing (hk : ∀ c : k, algebraMap k Ω c �
     change normValuation Ω _ = normValuation Ω _
     congr 1
     simp [pMonomial, coordInField, coordInRing])
-  haveI : CharP (centerRingClosure C) p := RingHom.charP (centerRingClosure C).subtype Subtype.val_injective p
+  have : CharP (centerRingClosure C) p := RingHom.charP (centerRingClosure C).subtype Subtype.val_injective p
   refine ⟨h.isNoetherianRing h.exists_sub_mem_paramIdeal_pow h.isAdicComplete_paramIdeal, ⟨fun x hx => normValuation_le_one_iff.1 (h.le_one ⟨x, hx⟩), fun x hx h1 => ?_⟩, ?_,
     fun s hs => ?_, h.exists_sub_mem_paramIdeal_pow, fun s => (h.exists_sub_lt_one s).imp fun r hr => normValuation_lt_one_iff.1 hr⟩
   · obtain ⟨u, hu⟩ := ((h.isUnit_iff ⟨x, hx⟩).2 (normValuation_eq_one_iff.2 h1)).exists_right_inv
@@ -136,7 +136,7 @@ theorem norm_monomial_injective (C : ValuationChart (normValuation Ω) K) : Func
     exact div_self (Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (h0 i)))
   funext i; have := congrFun this i; simp only [Pi.zero_apply] at this; omega
 
-omit [CompleteSpace Ω] in
+omit [CompleteSpace Ω] [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem adaptedCoordinatePoint_of_isPBasis (ho : IsNormSurjective Ω) (C : ValuationChart (normValuation Ω) K) (T : Subring Ω) (hT : IsValuationLocal T) (ι : C.R →+* T) (hι : ∀ r, (ι r : Ω) = r)
     (hp : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p fun i => ι (coordInRing C i))
     (hm : ∀ s : T, ‖(s : Ω)‖ < 1 → s ∈ Ideal.span (Set.range (ι ∘ paramInRing C))) : MonomialBoundsOnBall.AdaptedCoordinatePoint p (fun i => ι (coordInRing C i)) T.subtype := by
@@ -158,7 +158,7 @@ omit [CompleteSpace Ω] [IsUltrametricDist Ω] in
 theorem ringHom_apply_eq_of_mem_bot (p : ℕ) [Fact p.Prime] [CharP Ω p] {T : Type u} [CommRing T] (j σ : T →+* Ω) (hj : Function.Injective j)
     (x : T) (hx : j x ∈ (⊥ : Subfield Ω)) : σ x = j x := by
   obtain ⟨n, hn⟩ : ∃ n : ℤ, (n : Ω) = j x := by
-    letI : Algebra (ZMod p) Ω := ZMod.algebra Ω p
+    let : Algebra (ZMod p) Ω := ZMod.algebra Ω p
     have : (⊥ : Subfield Ω) ≤ (algebraMap (ZMod p) Ω).fieldRange := bot_le
     obtain ⟨c, hc⟩ := this hx
     obtain ⟨n, rfl⟩ := ZMod.intCast_surjective c
@@ -172,8 +172,8 @@ theorem exists_monomial_hull_of_subring (hk : ∀ c : k, algebraMap k Ω c ∈ (
     ∃ E : Finset (Fin C.r → ℕ), ((z : Ω) ≠ 0 → E.Nonempty) ∧
       (∀ b : ℝ, (∀ π, IsInUnitBall S C.x π → ‖π z‖ ≤ b) → ∀ α ∈ E, ‖∏ i, C.x i ^ α i‖ ≤ b) ∧
       ∀ (μ : Ω) (T' : Subring Ω), T ≤ T' → (∀ α ∈ E, (∏ i, C.x i ^ α i) / μ ∈ T') → (z : Ω) / μ ∈ T' := by
-  haveI := isLocalRing_of_isValuationLocal hT
-  haveI : CharP T p := RingHom.charP T.subtype Subtype.val_injective p
+  have := isLocalRing_of_isValuationLocal hT
+  have : CharP T p := RingHom.charP T.subtype Subtype.val_injective p
   have hx : ∀ α, ((MonomialBoundsOnBall.xMonomial (fun i => ι (coordInRing C i)) α : T) : Ω) = ∏ i, C.x i ^ α i := fun α => by
     simp only [MonomialBoundsOnBall.xMonomial]; push_cast
     exact Finset.prod_congr rfl fun i _ => congrArg (· ^ α i) (hι _)
@@ -192,7 +192,7 @@ theorem exists_monomial_hull_of_subring (hk : ∀ c : k, algebraMap k Ω c ∈ (
         rw [this, sub_self, norm_zero]; exact norm_pos_iff.2 (C.monomialCoords_ne_zero i)⟩
       rw [← hx]; exact hσ.trans this
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     set m := ‖∏ i, C.x i ^ α i‖
     have hb0 : 0 ≤ b := by simpa using hb' 0 zero_lt_one
     have hm : 0 < m := hb0.trans_lt hlt
@@ -203,7 +203,7 @@ theorem exists_monomial_hull_of_subring (hk : ∀ c : k, algebraMap k Ω c ∈ (
       intro g hg
       induction hg using Submodule.span_induction with
       | mem x hx' => obtain ⟨α, hα, rfl⟩ := hx'; rw [hx]; exact hE α hα
-      | zero => simpa using T'.zero_mem
+      | zero => simp
       | add x y _ _ ix iy => rw [Subring.coe_add, add_div]; exact add_mem ix iy
       | smul a x _ ix => rw [smul_eq_mul, Subring.coe_mul, mul_div_assoc]; exact mul_mem (hle a.2) ix
     exact this _ h2
@@ -215,14 +215,14 @@ theorem mem_centerRingClosure_of_mem_localHenselization (C : ValuationChart (nor
   exact completionImage_subset_closure (isValuationLocal_centerRing C).le hN (henselValues_subset_completionImage (isValuationLocal_centerRing C).le hN hz)
 
 theorem div_mem_localHenselization_of_mem_closure (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
-    {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) {z b : Ω} (hz : z ∈ localHenselization κ C.R) (hb : b ∈ localHenselization κ C.R)
+    {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) {z b : Ω} (hz : z ∈ localHenselization κ C.R) (hb : b ∈ localHenselization κ C.R)
     (hq : z / b ∈ centerRingClosure C) : z / b ∈ localHenselization κ C.R := by
   rw [localHenselization_centerRing_eq_henselValues] at hz hb ⊢
   exact div_mem_henselValues_of_mem_completionImage (isChartRing_centerRing hk p hG hT) hz hb
     (closure_subset_completionImage (isValuationLocal_centerRing C).le (isNoetherianRing_centerRing_and_small_mem_pow hk p C hT).1 (isNoetherianRing_centerRing_and_small_mem_pow hk p C hT).2 hq)
 
 theorem div_mem_localHenselization_of_denominator_mem (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
-    {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) {z μ : Ω} (hz : z ∈ localHenselization κ C.R) (hμ : μ ∈ K)
+    {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) {z μ : Ω} (hz : z ∈ localHenselization κ C.R) (hμ : μ ∈ K)
     (hq : z / μ ∈ centerRingClosure C) : z / μ ∈ localHenselization κ C.R := by
   have H : IsBoundedAlgebraOverGround p κ C.R := isBoundedAlgebraOverGround_centerRing hG
   obtain ⟨g, hg, h, hh, h0, rfl⟩ := C.exists_eq_div hμ

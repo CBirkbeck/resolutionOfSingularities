@@ -9,7 +9,7 @@ namespace Desingularization.SemistableReduction.Charts
 open Desingularization.SemistableReduction.LocalMonomialization
 
 theorem chartIsRegularLocalRing_of_coordinateIdealsPrime {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hC : CoordinateIdealsPrime k Ω w) : ChartIsRegularLocalRing k Ω w := by
   classical
   intro K C
@@ -60,7 +60,7 @@ theorem chartIsRegularLocalRing_of_coordinateIdealsPrime {k Ω : Type u} [Field 
         exact (hC K C (J j)).1 a a.2 b b.2 ((hIm j _).1 hab)
     have hs : ∀ j : Fin n, I j.castSucc < I j.succ := by
       intro j
-      rw [SetLike.lt_iff_le_and_exists]
+      rw [IsConcreteLE.lt_iff_le_and_exists]
       refine ⟨?_, ⟨C.params (e j), hz _⟩, ?_, ?_⟩
       · refine Ideal.span_le.2 (Set.range_subset_iff.2 fun i => Ideal.subset_span ⟨⟨i, ?_⟩, rfl⟩)
         have := (hJ _ _).1 i.2

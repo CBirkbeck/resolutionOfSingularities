@@ -27,7 +27,7 @@ theorem apply_algebraMap_eq_C (ψ : O →+* E) (tay : E →+* MvPowerSeries (Fin
     have hc : algebraMap P O c =
         (algebraMap P O ((iterateFrobeniusEquiv P p N).symm c)) ^ p ^ N := by
       rw [← map_pow, iterateFrobeniusEquiv_symm_pow]
-    rw [hc, map_pow, coeff_apply_pow_char_pow_eq_zero tay N _ J hJ0 hJ, coeff_C, if_neg hJ0]
+    rw [hc, map_pow, coeff_apply_pow_char_pow_eq_zero tay N _ J hJ0 hJ, coeff_C, ite_eq_right hJ0]
 
 include p in
 lemma exists_forall_lt_pow {d : ℕ} (I : Fin d → (Fin m →₀ ℕ)) : ∃ N : ℕ, ∀ a l, I a l < p ^ N := by
@@ -77,6 +77,7 @@ noncomputable def taylorSumFinZero (tay : E →+* MvPowerSeries (Fin m) E) :
     E →+* MvPowerSeries (Fin m ⊕ Fin 0) E :=
   (rename (R := E) (Sum.inl : Fin m → Fin m ⊕ Fin 0)).toRingHom.comp tay
 
+omit [IsUltrametricDist E] in
 lemma coeff_mapDomain_inl_taylorSumFinZero (tay : E →+* MvPowerSeries (Fin m) E) (x : E) (I : Fin m →₀ ℕ) :
     coeff (Finsupp.mapDomain Sum.inl I) (taylorSumFinZero tay x) = coeff I (tay x) := by
   have := coeff_embDomain_rename (R := E)

@@ -16,17 +16,17 @@ noncomputable def RegularFiberBaseChange.tensorBaseChangeEquiv (A B C K : Type u
 theorem isRegularAlgComp : IsRegularAlgComp.{u} := by
   intro A B C _ _ _ _ _ _ _ _ hAB hBC
   refine ⟨?_, ?_⟩
-  · haveI := hAB.1
-    haveI := hBC.1
+  · have := hAB.1
+    have := hBC.1
     exact Module.Flat.trans A B C
   · intro p _ K _ _ _ _ hK
-    haveI : Algebra.EssFiniteType p.ResidueField K := IntermediateField.fg_top_iff.mp hK
-    haveI : Algebra.EssFiniteType A K := Algebra.EssFiniteType.comp A p.ResidueField K
-    haveI : IsNoetherianRing (C ⊗[A] K) := Algebra.EssFiniteType.isNoetherianRing C _
+    have : Algebra.EssFiniteType p.ResidueField K := IntermediateField.fg_top_iff.mp hK
+    have : Algebra.EssFiniteType A K := Algebra.EssFiniteType.comp A p.ResidueField K
+    have : IsNoetherianRing (C ⊗[A] K) := Algebra.EssFiniteType.isNoetherianRing C _
     obtain ⟨hRn, hRreg⟩ := hAB.2 p K hK
-    haveI := hRn
+    have := hRn
     let e := RegularFiberBaseChange.tensorBaseChangeEquiv A B C K
-    haveI : IsNoetherianRing ((B ⊗[A] K) ⊗[B] C) := isNoetherianRing_of_ringEquiv _ e.symm
+    have : IsNoetherianRing ((B ⊗[A] K) ⊗[B] C) := isNoetherianRing_of_ringEquiv _ e.symm
     refine ⟨inferInstance, fun Q _ => ?_⟩
     exact QuasiExcellentResolution.QuasiExcellentComparison.isRegularLocalRing_localization_of_ringEquiv e (fun P _ => RegularFiberBaseChange.isRegularLocalRing_localization_tensorProduct hBC hRreg P) Q
 

@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F : TorusVarietyWithBoundary k K j) : IsOpenIn F.X F.X := by
   obtain ⟨⟨s, -, -, hch, hX⟩, -⟩ := F.var
   refine ⟨subset_rfl, fun R hR => ?_⟩
@@ -19,6 +20,7 @@ theorem isOpenIn_self {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F : TorusV
   rw [hX]
   exact Set.mem_biUnion hA hx
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {i : K →ₐ[k] K'}
     {u : GlobalPresentations.SeminormPoint k K'} {w w' : GlobalPresentations.SeminormPoint k K} (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' := by
   obtain ⟨R, v, _, _, _, _, _, _, _⟩ := w
@@ -28,10 +30,12 @@ theorem isRestriction_unique {K K' : Type u} [Field K] [Algebra k K] [Field K'] 
   subst hR hv
   rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isGaussPoint (hL : BallAppending.CommutativeAlgebraHypotheses k) (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (A : LocalizedFrame k) (w : A.Point) (hw : w ∈ A.F.tube A.space) :
     ∃ η, A.c.IsGaussPoint w η :=
   (hGaussPointExistsUnique A.K A.j A.F A.F.X A.F.X A.c (hL.localResolutionHypotheses.sm A.K A.j A.F) (isOpenIn_self A.F) A.F.inv w hw).1.exists
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGaussPoint_mem_normalizedTube_and_levelSet (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFC : BallAppending.FamilyHypotheses k) (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (hGaussPointSeparation : GlobalPresentations.GaussPointSeparation k) (A : LocalizedFrame k)
     (w : A.Point) (hw : w ∈ A.F.normalizedTube) (η : A.Point) (hη : A.c.IsGaussPoint w η) :
     η ∈ A.F.normalizedTube ∧ IsGaussPoint A η ∧ η ∈ A.levelSet w ∧ ∀ w' ∈ A.levelSet w, A.c.IsGaussPoint w' η := by
@@ -53,6 +57,7 @@ theorem exists_eq_inl_of_mem_cubeVariables (i : ℕ) (x : CubeVariables.Variable
     · exact ⟨i, rfl⟩
     · exact ih hx
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCube_inclusion_empty_cubeVariables (Y : CubeSystem k) (i : ℕ) : IsCube (Y.A ∅) (Y.A (CubeVariables.cubeVariables i)) (Y.i (Finset.empty_subset _))
     (fun b : ↥(CubeVariables.cubeVariables i) => Y.μ b.1 b.2) (fun _ => 1) :=
   isCube_inclusion_of_relabel Y (Finset.empty_subset _) Subtype.val (fun b => b.2) (fun b => Finset.notMem_empty _)

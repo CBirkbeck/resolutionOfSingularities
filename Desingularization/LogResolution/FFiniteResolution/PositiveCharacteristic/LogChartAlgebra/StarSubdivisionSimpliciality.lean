@@ -40,7 +40,7 @@ theorem two_le_ncard_components_of_not_isSimplicial (hL : LocalToricProperties k
 theorem exists_int_weightedOrder_eq (hL : LocalToricProperties k) {X V : BirationalSpace k K} {π₀ : IdealSheaf k K} (hG : IsGoodOver X π₀ V) {η : Subalgebra k K}
     (hηV : η ∈ V) (m : K) : ∃ z : ℤ, weightedOrder V (pullback X π₀) η (fun _ => 1) m = z := by
   have hfin := hL.fin K X π₀ V hG η hηV
-  letI := hfin.fintype
+  let := hfin.fintype
   refine ⟨∑ ξ : components V (pullback X π₀) η, ord (pullback X π₀) ξ.1 m, ?_⟩
   rw [weightedOrder, finsum_eq_sum_of_fintype]
   push_cast

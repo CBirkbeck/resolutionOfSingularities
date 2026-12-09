@@ -15,7 +15,7 @@ theorem Desingularization.SemistableReduction.CubeTranslations.CarriedDeformatio
 theorem Desingularization.SemistableReduction.CubeTranslations.CarriedDeformationsSeparablyAlgebraic.StandardEtale.not_minpoly_sq_dvd_map_residueField {R : Type u_1} {S : Type u_2} [CommRing R] [CommRing S] [Algebra R S]
     {P : Ideal R} [P.IsPrime] {Q : Ideal S} [Q.IsPrime] [Q.LiesOver P] [Algebra.IsUnramifiedAt R Q]
     (x : S) (p : Polynomial R) [Algebra (Localization.AtPrime P) (Localization.AtPrime Q)]
-    [Localization.AtPrime.IsLiesOverAlgebra P Q]
+    [IsScalarTower R (Localization.AtPrime P) (Localization.AtPrime Q)]
     (hp₁ : Ideal.span {p.map (algebraMap R P.ResidueField)} =
       RingHom.ker (Polynomial.aeval (R := P.ResidueField) ((1 : P.ResidueField) ⊗ₜ[R] x)).toRingHom)
     (hp₂ : Algebra.adjoin R {x} = ⊤) :
@@ -31,7 +31,7 @@ theorem Desingularization.SemistableReduction.CubeTranslations.CarriedDeformatio
   let P : Ideal R := Q.under R
   have hPQ : Q.LiesOver P := ⟨rfl⟩
   let _ := Localization.AtPrime.algebraOfLiesOver P Q
-  have : Localization.AtPrime.IsLiesOverAlgebra P Q := inferInstance
+  have : IsScalarTower R (Localization.AtPrime P) (Localization.AtPrime Q) := inferInstance
   obtain ⟨p, hpI, hpspan⟩ := Ideal.exists_mem_span_singleton_map_residueField_eq P
     (RingHom.ker (Polynomial.aeval (R := R) x).toRingHom)
   have hp₁ : Ideal.span {p.map (algebraMap R P.ResidueField)} =

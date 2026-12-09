@@ -22,7 +22,7 @@ theorem spanRange_append {R : Type*} [CommRing R] {n k : ℕ} (a : Fin n → R) 
 
 theorem isLocalRing_quotient_of_le_maximalIdeal {R : Type*} [CommRing R] [IsLocalRing R] (I : Ideal R)
     (hI : I ≤ maximalIdeal R) : IsLocalRing (R ⧸ I) := by
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.RegularLocalRingCotangent.nontrivial_quotient_of_le_maximalIdeal I hI
+  have := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.RegularLocalRingCotangent.nontrivial_quotient_of_le_maximalIdeal I hI
   exact IsLocalRing.of_surjective' (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
 
 variable {B : Type u} [CommRing B] [IsRegularLocalRing B] {O : Type u} [CommRing O]
@@ -99,7 +99,7 @@ theorem exists_ker_le_sup_spanRange_isRegularLocalRing_quotient (x : Fin n → O
       rintro _ ⟨j, rfl⟩
       show ρ (a j) = 0
       rw [hρ, RingHom.comp_apply, ha0 j, map_zero]
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.RegularLocalRingCotangent.nontrivial_quotient_of_le_maximalIdeal (spanRange x) (Ideal.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact hx.1 i))
+  have := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.RegularLocalRingCotangent.nontrivial_quotient_of_le_maximalIdeal (spanRange x) (Ideal.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact hx.1 i))
   have hkerM : RingHom.ker ρ ≤ maximalIdeal B := IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top ρ)
   have ham : ∀ j, a j ∈ maximalIdeal B := fun j => hkerM (by
     rw [hker, spanRange_append]; exact Ideal.mem_sup_right (Ideal.subset_span ⟨j, rfl⟩))

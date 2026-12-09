@@ -19,6 +19,7 @@ theorem le_of_mem_spec (hB : Desingularization.LogResolution.ExistenceOfResoluti
     {A R : Subalgebra Λ L} (h : R ∈ spec A) : A ≤ R :=
   ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hB).spec_iff.1 h).2.1
 
+omit [IsLocalRing Λ] in
 theorem dominates_trans {L : Type u} [Field L] [Algebra Λ L] {A B C : Subalgebra Λ L} (h1 : Dominates C B)
     (h2 : Dominates B A) : Dominates C A :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
@@ -50,6 +51,7 @@ theorem exists_lift_mem_spec_of_image_le (hB : Desingularization.LogResolution.E
       exact ⟨residueMap_mem_of_mem_liftSubalgebra e (hdom.1 hx), fun hu => hnu ((isUnitIn_imageSubalgebra_iff e hle hRYl x hx).2 (key x hx hu))⟩
   exact F.var.2 _ hmem _ hR' O hO (dominates_trans hd hd1) hd
 
+omit [IsLocalRing Λ] [FaithfulSMul Λ K] [FaithfulSMul Λ KY] in
 theorem image_fg (e : ClosedEmbedding F FY) {AY : Subalgebra Λ KY} (hfg : AY.FG) (hAη : AY ≤ e.η) :
     (imageSubalgebra e AY).FG := by
   have h1 : (AY.comap e.η.val).map e.η.val = AY := by
@@ -59,6 +61,7 @@ theorem image_fg (e : ClosedEmbedding F FY) {AY : Subalgebra Λ KY} (hfg : AY.FG
     Subalgebra.fg_of_fg_map _ e.η.val Subtype.val_injective (by rw [h1]; exact hfg)
   exact h2.map e.ρ
 
+omit [IsLocalRing Λ] in
 theorem spanIn_subset {L : Type u} [Field L] [Algebra Λ L] {R : Subalgebra Λ L} {T : Set L} (hT : T ⊆ R) :
     spanIn R T ⊆ R := by
   intro x hx

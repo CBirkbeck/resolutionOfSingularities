@@ -19,7 +19,7 @@ variable {M M' : ℕ} {j0 jt : 𝒜.ι} {μ : K} {hμ : μ ∈ 𝒜.R jt} {rm : 
 
 theorem nnnorm_append_sub_le_of_integral_relation (hS₁ : ChainState (F := F) 𝒜 j0 jt (M + M') μ hμ rm Y₁ jc₁ Pt₁ Pk₁ U₁ Mk₁)
     (hS₂ : ChainState (F := F) 𝒜 j0 jt (M + M') μ hμ rm Y₂ jc₂ Pt₂ Pk₂ U₂ Mk₂)
-    (hμn : ∀ π ∈ 𝒜.centredPoints F jt, ‖π ⟨μ, hμ⟩‖₊ = v μ) (hμρ : v μ ≤ rm)
+    (_ : ∀ π ∈ 𝒜.centredPoints F jt, ‖π ⟨μ, hμ⟩‖₊ = v μ) (_ : v μ ≤ rm)
     (P₀ : K →ₐ[k] F) (hP₀ : IsIsometricPoint v P₀) (z₀ : Fin M → F) (hz₀ : Desingularization.HenselianFunctions.IsGaussPoint (restrictPoint P₀ v.integer) z₀)
     {q : ℕ} (hq : 0 < q) (LoV : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) v.integer))
     (hdegV : ∀ l, ∀ d ∈ (LoV l).support, d.degree < q) (b : 𝒜.R j0) (N : ℕ)
@@ -106,10 +106,10 @@ theorem nnnorm_append_sub_le_of_integral_relation (hS₁ : ChainState (F := F) �
     have h1 := (forall_nnnorm_root_le_iff Nd (fun i => d i (Desingularization.HenselianFunctions.evalPoint (restrictPoint P₀ (𝒜.R j5)) fun l => P₀ ν'' * z₀ l)) 0).1
       (fun w hw => by
         obtain ⟨χ, hχ, rfl⟩ := (hdroot _ hπ₀.1 w).1 hw
-        rw [hΦ0 χ hχ, nnnorm_zero]) i
+        rw [hΦ0 χ hχ, nnNorm_zero]) i
     rw [zero_pow (by omega)] at h1
     have h2 : d i (Desingularization.HenselianFunctions.evalPoint (restrictPoint P₀ (𝒜.R j5)) fun l => P₀ ν'' * z₀ l) = 0 :=
-      nnnorm_eq_zero.1 (le_antisymm h1 zero_le)
+      nnNorm_eq_zero.1 (le_antisymm h1 zero_le)
     exact eq_of_eq_at_isTestPoint v (𝒜.R j5) (𝒜.R_le j5) (𝒜.normal j5) (hd i) (g := fun _ => 0)
       ⟨0, Desingularization.LogResolution.PushedBall.IsPresentedFunction.congr (const 0) fun _ _ => by simp⟩ _ hπ₀.1 hπ₀.2 (by rw [h2])
   intro ρ hρ hρν π hπ z z' hz hz' hrel h0
@@ -126,7 +126,7 @@ theorem nnnorm_append_sub_le_of_integral_relation (hS₁ : ChainState (F := F) �
   have hcbr : ∀ j : Fin N, ‖cb j (Desingularization.HenselianFunctions.evalPoint π fun i => π ν5 * z i)‖₊ ≤ (v ϖ) ^ (N - j) := by
     intro j
     simp only [cb]
-    rw [nnnorm_mul]
+    rw [nnNorm_mul]
     have e1 : ‖(Desingularization.HenselianFunctions.evalPoint π fun i => π ν5 * z i) (C ⟨ϖ ^ (N - j), pow_mem hϖm _⟩)‖₊ = v ϖ ^ (N - j) := by
       have := (isSeenByPoints_pow 𝒜 ⟨hϖm, hϖn⟩ (N - j)).2 π hπ
       simpa [Desingularization.HenselianFunctions.evalPoint, map_pow] using this

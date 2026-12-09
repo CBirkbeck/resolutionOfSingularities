@@ -7,10 +7,13 @@ open Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAn
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_of_hasIntegralCoeffs {g : PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) : HasBoundedCoeffs g := ⟨1, hg⟩
 
+omit [IsUltrametricDist P] in
 lemma supNorm_le_one_of_hasIntegralCoeffs {g : PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) : supNorm g ≤ 1 := supNorm_le zero_le_one hg
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_of_supNorm_le_one {g : PolydiscSeries j P} (hb : HasBoundedCoeffs g) (h : supNorm g ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g := fun I =>
   (norm_coeff_le_supNorm hb I).trans h
 
@@ -18,8 +21,10 @@ section
 variable {w : Fin j → PolydiscSeries j P} (hw : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (w m) ∧ constantCoeff (w m) = 0)
 include hw
 
+omit [IsUltrametricDist P] in
 lemma isAdmissibleSubst_zero : IsAdmissibleSubst 0 w := fun m => ⟨(hw m).1, by rw [(hw m).2, norm_zero]⟩
 
+omit [IsUltrametricDist P] in
 lemma subst_eq_comp (g : PolydiscSeries j P) : subst w g = comp w g :=
   (comp_eq_subst (fun m => (hw m).2) g).symm
 
@@ -35,6 +40,7 @@ lemma hasIntegralCoeffs_subst {g : PolydiscSeries j P} (hg : Desingularization.N
   hasIntegralCoeffs_of_supNorm_le_one (hasBoundedCoeffs_subst hw (hasBoundedCoeffs_of_hasIntegralCoeffs hg))
     ((supNorm_subst_le hw (hasBoundedCoeffs_of_hasIntegralCoeffs hg)).trans (supNorm_le_one_of_hasIntegralCoeffs hg))
 
+omit [IsUltrametricDist P] in
 lemma subst_C (a : P) : subst w (C a : PolydiscSeries j P) = C a := by
   have hs := hasSubst_of_constantCoeff_eq_zero (fun m => (hw m).2)
   have : (C a : PolydiscSeries j P) = algebraMap P _ a := rfl

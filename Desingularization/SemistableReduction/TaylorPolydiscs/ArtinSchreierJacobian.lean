@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.SubstitutionG
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma jacobianAtOrigin_eq_constantCoeff_jac (f : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : jacobianAtOrigin f = constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian f) := by
   unfold jacobianAtOrigin Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   rw [RingHom.map_det]
@@ -30,18 +31,21 @@ lemma jacobianAtOrigin_tupleComp [CompleteSpace P] {τ σ' : Fin j → Desingula
   have : (fun m => constantCoeff (τ m)) = (0 : Fin j → P) := funext h0
   rw [this, evalAt_zero]
 
+omit [IsUltrametricDist P] in
 lemma isIntegral_C {c : P} (hc : ‖c‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_C]
   split_ifs
   · exact hc
   · simp
 
+omit [IsUltrametricDist P] in
 lemma isAut_idTuple : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (idTuple : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   have e : (idTuple : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = fun m => X m := rfl
   refine ⟨fun m => ⟨isIntegral_X m, by simp [idTuple]⟩, ?_⟩
   rw [e, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X]
   simp
 
+omit [IsUltrametricDist P] in
 lemma isAutFixingOrigin_X : IsAutFixingOrigin (fun m => X m : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
   ⟨isAut_idTuple, fun m => constantCoeff_X m⟩
 
@@ -50,6 +54,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (p : ℕ)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_artinSchreierSubst (hp : p ≠ 0) (a m : Fin j) (π : P) : constantCoeff (artinSchreierSubst p a π m) = 0 := by
   unfold artinSchreierSubst
   split_ifs <;> simp [constantCoeff_X, zero_pow hp]
@@ -64,14 +69,17 @@ lemma isIntegralOpenDiscTuple_artinSchreierSubst (hp : p ≠ 0) (a : Fin j) {π 
         (isIntegral_X m))
   · exact isIntegral_X m
 
+omit [IsUltrametricDist P] in
 lemma charP_powerSeries [CharP P p] : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p :=
   charP_of_injective_algebraMap (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)).injective p
 
+omit [IsUltrametricDist P] in
 lemma pderiv_X (b m : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = if b = m then 1 else 0 := by
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, MvPowerSeries.pderiv_X]
   split_ifs <;> simp_all
 
+omit [IsUltrametricDist P] in
 lemma pderiv_artinSchreierSubst [Fact p.Prime] [CharP P p] (a b m : Fin j) (π : P) :
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (artinSchreierSubst p a π m) = if b = m then (if m = a then -C (π ^ (p - 1)) else 1) else 0 := by
   classical
@@ -85,6 +93,7 @@ lemma pderiv_artinSchreierSubst [Fact p.Prime] [CharP P p] (a b m : Fin j) (π :
   · rw [show artinSchreierSubst p a π m = X m by simp [artinSchreierSubst, h], pderiv_X]
     simp [h]
 
+omit [IsUltrametricDist P] in
 lemma jac_artinSchreierSubst [Fact p.Prime] [CharP P p] (a : Fin j) (π : P) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (artinSchreierSubst p a π) = -C (π ^ (p - 1)) := by
   classical
@@ -96,10 +105,11 @@ lemma jac_artinSchreierSubst [Fact p.Prime] [CharP P p] (a : Fin j) (π : P) :
     by_cases h : m = b
     · subst h
       simp
-    · rw [if_neg (Ne.symm h), if_neg h]
+    · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
   rw [this, Matrix.det_diagonal]
   simp [Finset.prod_ite_eq']
 
+omit [IsUltrametricDist P] in
 lemma jacobianAtOrigin_artinSchreierSubst [Fact p.Prime] [CharP P p] (a : Fin j) (π : P) : jacobianAtOrigin (artinSchreierSubst p a π) = -π ^ (p - 1) := by
   rw [jacobianAtOrigin_eq_constantCoeff_jac, jac_artinSchreierSubst, map_neg, constantCoeff_C]
 

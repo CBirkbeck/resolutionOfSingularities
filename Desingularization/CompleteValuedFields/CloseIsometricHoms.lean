@@ -39,6 +39,7 @@ variable {p j : ℕ} [Fact p.Prime] {P : Type u} [NormedField P] [IsUltrametricD
   {S : G.E →+* Q} (hS : ∀ x, ‖S x‖ = ‖x‖)
 include hS
 
+omit [IsUltrametricDist P] [PerfectRing P p] in
 lemma zero_differenceSystem_of_close (π : G.E) (hπ0 : 0 < ‖π‖) (T : G.E →+* Q) (hT : ∀ x, ‖T x‖ ≤ ‖x‖) {d : ℝ}
     (hd0 : 0 ≤ d) (hd1 : d < 1) (hd : ∀ x, ‖T x - S x‖ ≤ d * ‖x‖)
     (hβ : ∀ i, T (G.ψ (β i)) = S (G.ψ (β i)))
@@ -73,7 +74,7 @@ lemma finite_setOf_close_isometric_homs (hFZ : FiniteSeparableCommonZeros.{u}) (
     have hu : ∀ m, T (G.ψ (G.u m)) = T' (G.ψ (G.u m)) := fun m => by
       have := congrFun hf m
       simp only [f] at this
-      rw [div_left_inj' hSπ] at this
+      rw [div_left_inj₀ hSπ] at this
       exact sub_left_injective this
     refine eq_of_norm_sub_le_of_eq_on_basis G.opb T T' (fun x => (hT x).le) (le_max_of_le_left hd0) (max_lt hd1 hd1')
       (fun x => ?_) hu

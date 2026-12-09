@@ -18,18 +18,22 @@ theorem isNonarchimedean_toAbsoluteValue : IsNonarchimedean (NormedField.toAbsol
 theorem gaussNormPoly_mul {r : ℝ} (hr : 0 < r) (p q : (Polynomial Ω)) : gaussNormPoly r (p * q) = gaussNormPoly r p * gaussNormPoly r q :=
   Polynomial.gaussNorm_mul isNonarchimedean_toAbsoluteValue hr p q
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormPoly_nonneg {r : ℝ} (hr : 0 < r) (p : (Polynomial Ω)) : 0 ≤ gaussNormPoly r p := p.gaussNorm_nonneg _ hr.le
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormPoly_pos {r : ℝ} (hr : 0 < r) {p : (Polynomial Ω)} (hp : p ≠ 0) : 0 < gaussNormPoly r p := by
   refine lt_of_le_of_ne (gaussNormPoly_nonneg hr p) (Ne.symm fun h => hp ?_)
   exact (Polynomial.gaussNorm_eq_zero_iff (NormedField.toAbsoluteValue Ω) p
     (fun x hx => norm_eq_zero.1 hx) hr).1 h
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormPoly_one {r : ℝ} : gaussNormPoly r (1 : (Polynomial Ω)) = 1 := by
   unfold gaussNormPoly
   rw [← Polynomial.C_1, Polynomial.gaussNorm_C]
   exact norm_one
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormPoly_eq_iSup_coeff {r : ℝ} (hr : 0 < r) (p : (Polynomial Ω)) (m : ℕ) (hm : ∀ j, m ≤ j → p.coeff j = 0) :
     gaussNormPoly r p = ⨆ i : Fin m, ‖p.coeff i‖ * r ^ (i : ℕ) := by
   apply le_antisymm
@@ -42,6 +46,7 @@ theorem gaussNormPoly_eq_iSup_coeff {r : ℝ} (hr : 0 < r) (p : (Polynomial Ω))
       exact Real.iSup_nonneg fun _ => by positivity
   · exact Real.iSup_le (fun i => p.le_gaussNorm (NormedField.toAbsoluteValue Ω) hr.le i) (gaussNormPoly_nonneg hr p)
 
+omit [IsUltrametricDist Ω] in
 theorem coeff_sum_C_mul_X_pow_fin (m : ℕ) (g : Fin m → Ω) (j : ℕ) :
     (∑ i : Fin m, C (g i) * X ^ (i : ℕ)).coeff j = if h : j < m then g ⟨j, h⟩ else 0 := by
   rw [Polynomial.finsetSum_coeff]
@@ -50,19 +55,20 @@ theorem coeff_sum_C_mul_X_pow_fin (m : ℕ) (g : Fin m → Ω) (j : ℕ) :
   · rw [Finset.sum_eq_single ⟨j, h⟩]
     · simp
     · intro b _ hb
-      rw [if_neg]
+      rw [ite_eq_right]
       intro e
       exact hb (Fin.ext e.symm)
     · simp
   · refine Finset.sum_eq_zero fun i _ => ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     intro e
     exact h (e ▸ i.2)
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormPoly_sum_C_mul_X_pow {r : ℝ} (hr : 0 < r) (m : ℕ) (g : Fin m → Ω) :
     gaussNormPoly r (∑ i : Fin m, C (g i) * X ^ (i : ℕ)) = ⨆ i : Fin m, ‖g i‖ * r ^ (i : ℕ) := by
-  rw [gaussNormPoly_eq_iSup_coeff hr _ m (fun j hj => by rw [coeff_sum_C_mul_X_pow_fin, dif_neg (by omega)])]
-  exact iSup_congr fun i => by rw [coeff_sum_C_mul_X_pow_fin, dif_pos i.2]
+  rw [gaussNormPoly_eq_iSup_coeff hr _ m (fun j hj => by rw [coeff_sum_C_mul_X_pow_fin, dite_eq_right (by omega)])]
+  exact iSup_congr fun i => by rw [coeff_sum_C_mul_X_pow_fin, dite_eq_left i.2]
 
 noncomputable def gaussNormRatFunc (r : ℝ) (f : RatFunc Ω) : ℝ := gaussNormPoly r f.num / gaussNormPoly r f.denom
 
@@ -83,9 +89,11 @@ theorem gaussNormRatFunc_algebraMap {r : ℝ} (hr : 0 < r) (p : (Polynomial Ω))
     rw [map_one, div_one]
   rw [e, gaussNormRatFunc_div hr _ _ one_ne_zero, gaussNormPoly_one, div_one]
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormRatFunc_nonneg {r : ℝ} (hr : 0 < r) (f : RatFunc Ω) : 0 ≤ gaussNormRatFunc r f :=
   div_nonneg (gaussNormPoly_nonneg hr _) (gaussNormPoly_nonneg hr _)
 
+omit [IsUltrametricDist Ω] in
 theorem gaussNormRatFunc_eq_zero_iff {r : ℝ} (hr : 0 < r) (f : RatFunc Ω) : gaussNormRatFunc r f = 0 ↔ f = 0 := by
   unfold gaussNormRatFunc
   rw [div_eq_zero_iff]
@@ -230,7 +238,7 @@ theorem isometricEmbeddingPair_extends_gauss : IsometricEmbeddingPairExtendsGaus
   have yC : ∀ x : K', ∃ y, gP y = (x : P) ∧ ψ₁ y = c (ι₁ x) ∧ ψ₂ y = c (ι₂ x) := fun x =>
     ⟨algebraMap (Polynomial K') (RatFunc K') (Polynomial.C x), by
       refine ⟨?_, ?_, ?_⟩ <;>
-      simp only [hgP, hψ₁, hψ₂, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, RingHom.comp_apply] <;> rfl⟩
+      simp only [hgP, hψ₁, hψ₂, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, RingHom.comp_apply]; rfl⟩
   have yX : ∃ y, gP y = T ∧ ψ₁ y = X ∧ ψ₂ y = X :=
     ⟨algebraMap (Polynomial K') (RatFunc K') Polynomial.X, by
       simp only [hgP, hψ₁, hψ₂, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, and_self]⟩

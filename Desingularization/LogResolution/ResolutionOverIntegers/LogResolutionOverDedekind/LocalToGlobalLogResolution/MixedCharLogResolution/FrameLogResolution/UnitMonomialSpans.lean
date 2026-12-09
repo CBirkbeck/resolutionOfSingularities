@@ -12,6 +12,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 theorem unitMonomial_nsmul {r : ℕ} (e : Fin r → Kˣ) (n : ℕ) (a : Fin r → ℤ) : unitMonomial e (n • a) = (unitMonomial e a) ^ n := by
   rw [← natCast_zsmul, unitMonomial_zsmul, zpow_natCast]
 
+omit [FaithfulSMul k K] in
 theorem unitMonomial_mem_of_toricAdicChart {p : ℕ} {A : Subalgebra k K} {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ}
     {α β : Fin r → ℤ} (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) {q : Fin r → ℤ} (hq : q ∈ Q) : unitMonomial e q ∈ A :=
   T.emem q hq
@@ -87,6 +88,7 @@ theorem exists_finite_unitMonomial_spanIn_eq (hB : ChartAxioms k) (hM : ChartMon
   obtain ⟨q₁, hq₁, hd⟩ := hbE
   exact ⟨q₁, hq₁, N, hd⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_mul_mem {A₁ R' : Subalgebra k K} (hle : A₁ ≤ R') {X Y : Set K} (d : K → K)
     (hd : ∀ x ∈ X, d x ≠ 0 ∧ d x * x ∈ spanIn A₁ Y) (hinv : ∀ x ∈ X, (d x)⁻¹ ∈ R') :
     spanIn R' X ⊆ spanIn R' Y := by

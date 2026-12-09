@@ -12,7 +12,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 theorem nonemptyOfDeckGroup_of_wholeLevelProperties {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
     (hFiberNormHomogeneity : IsometriesTransitiveOnBlocksOfSeparatingBasis k p) (hTay : TaylorProperties k p .top) (hTop : WholeLevelProperties k p) : NonemptyOfDeckGroup k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hv hFr hsj Y hsF heF hkap _ _ hDF F U ⟨Fr⟩ D hDC hG
-  haveI : CompleteSpace P := completeSpace_of_framedSeriesSetting U
+  have : CompleteSpace P := completeSpace_of_framedSeriesSetting U
   obtain ⟨hKj, -, hw⟩ := hTop K P v G η n t s e' j hj hv hFr hsj Y hsF heF hkap
   obtain ⟨hΦ, hηK, hOnly⟩ := hTay K P v G η n t s e' j hj hv hFr hsj Y hsF heF hkap
   obtain ⟨hB, hjac, -⟩ := hFiberNormHomogeneity K P v G η hFr.vff hFr.thick hv (Desingularization.LogResolution.AdditivePolynomials.NormResidueFieldCardinal.cardLtResidueField_range Y) n t j hj Y.S U.big

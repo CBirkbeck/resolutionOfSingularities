@@ -9,6 +9,7 @@ universe u
 namespace CubeConclusionOfInvariantUnderUnitBall
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) : Desingularization.LogRegularModels.IsOpenSubspace W W := by
   refine ⟨le_rfl, fun R hR => ?_⟩
   obtain ⟨⟨s, -, -, hs, hWs⟩, -⟩ := hW
@@ -20,6 +21,7 @@ theorem isOpenSubspace_self {K : Type u} [Field K] [Algebra k K] {W : Desingular
   rw [hWs]
   exact Set.mem_biUnion hA hR'
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_integralClosureIdeal_and_normalizedBlowup_eq (hL : Cubes.LocalAlgebraInputs k) (hFC : Cubes.FamilyResults k) (A : LocalizedFrame k) {I : Desingularization.LogRegularModels.IdealSheaf k A.K} (hI : A.IsStable I) :
     A.IsStable (Desingularization.SemistableReduction.BirationalAlgebra.integralClosureIdeal I) ∧ IsStrictlyStable A.c A.space (Desingularization.SemistableReduction.BirationalAlgebra.integralClosureIdeal I) ∧ Desingularization.LogRegularModels.normalizedBlowup A.space (Desingularization.SemistableReduction.BirationalAlgebra.integralClosureIdeal I) = Desingularization.LogRegularModels.normalizedBlowup A.space I := by
   have hInv : IsStable A.c A.space I := ⟨hI.1.1, hI.1.2.1, hI.2⟩
@@ -29,10 +31,12 @@ theorem isStable_integralClosureIdeal_and_normalizedBlowup_eq (hL : Cubes.LocalA
   refine ⟨⟨hQ, fun m hm => ((hFC.stability.sinv A.c A.F.var A.F.inv).1 hS).1.2.2 m hm⟩, hS, ?_⟩
   exact hL.nbl2.icl A.F.var hQ.1 hI.1.1 (fun R _ => hL.icl.span.2.2.2)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogRefinement_congr {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s s₁ s₂ : Desingularization.LogRegularModels.IdealSheaf k K}
     (he : Desingularization.LogRegularModels.normalizedBlowup F.X s₁ = Desingularization.LogRegularModels.normalizedBlowup F.X s₂) (h : IsLogRefinement F s s₂) : IsLogRefinement F s s₁ :=
   fun w hw R S hR hS => h w hw R S hR ⟨he ▸ hS.1, hS.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAtCenter_congr {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s₁ s₂ J : Desingularization.LogRegularModels.IdealSheaf k K}
     {w : Desingularization.LogRegularModels.SeminormPoint k K} (he : Desingularization.LogRegularModels.normalizedBlowup F.X s₁ = Desingularization.LogRegularModels.normalizedBlowup F.X s₂) (h : IsPrincipalAtCenterOnBlowup F s₂ J w) : IsPrincipalAtCenterOnBlowup F s₁ J w := by
   obtain ⟨R, hR, hp⟩ := h
@@ -41,6 +45,7 @@ end CubeConclusionOfInvariantUnderUnitBall
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeConclusionOfInvariantUnderUnitBall_of_gaussExtension (hL : Cubes.LocalAlgebraInputs k) (hFL : Cubes.CubeTorusBallProperties k) (hFC : Cubes.FamilyResults k) (hC : Cubes.NormCalculus k) (hG : GaussExtensionProperties k)
     (hGC : CubeGaussPoints k) (hCubeRelabelling : CubeRelabelling k) (hCB : ConstantNormIffBallInUnitBall k) (hRF : RhoCriteria k) (hDE : BallFamilies.ExistsStableIdealNormEq k) : CubeConclusionOfInvariantUnderUnitBall k := by
   intro A₀ Ac ι _ ic μ η Ξ J₀ Q hin ⟨r₀, hr₀, ζ₀, h₀, hSA₀⟩

@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isExtensionFixing_apply_eq_map {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {ι σ : Type} {i : K →ₐ[k] K'}
     {v : ι → K'} {τ : K → MvPowerSeries σ K} {τ' : K' → MvPowerSeries σ K'} (h : IsExtensionFixing i v τ τ') (f : K) :
     τ' (i f) = MvPowerSeries.map (i : K →+* K') (τ f) := by
@@ -16,6 +17,7 @@ theorem isExtensionFixing_apply_eq_map {K K' : Type u} [Field K] [Algebra k K] [
   rw [coeff_map]
   exact h.1 f d
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isConstantCoeffSection_mul_one_add_X (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k) {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {ι : Type}
     [DecidableEq ι] (i : K →ₐ[k] K') (v : ι → K') (hind : AlgebraicIndependent i.fieldRange v)
     (hgen : IntermediateField.adjoin k (Set.range i ∪ Set.range v) = ⊤) (a : ι) :
@@ -28,6 +30,7 @@ theorem exists_isConstantCoeffSection_mul_one_add_X (hPowerSeriesHomExtensionLaw
     (fun f => by rw [hψ, constantCoeff_C]) (fun b => by split_ifs <;> simp)
   exact ⟨θ, hθm, fun f => by rw [hθi, hψ], hθv⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_div (hSA : PowerSeriesMapProperties k) {K : Type u} [Field K] [Algebra k K] {σ : Type} {S : Subalgebra k K}
     {τ : PowerSeriesHom k K σ} {a b : K} (ha : IsUnitMultiple (S : Set K) τ a) (hb : IsUnitMultiple (S : Set K) τ b) (hb0 : b ≠ 0) :
     IsUnitMultiple (S : Set K) τ (a / b) := by
@@ -41,6 +44,7 @@ theorem rescaleFamily_one {K : Type u} [Field K] {σ : Type} (τ : K → MvPower
   rw [coeff_rescale_const]
   simp
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem movesVisibly_rescaleFamily_of_axis {K : Type u} [Field K] [Algebra k K] {σ : Type} {q : K → MvPowerSeries σ K}
     {α : K → MvPowerSeries Unit K} (l : σ)
     (hcoef : ∀ f (a : ℕ), coeff (Finsupp.single l a) (q f) = coeff (Finsupp.single () a) (α f))

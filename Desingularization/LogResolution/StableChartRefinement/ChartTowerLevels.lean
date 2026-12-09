@@ -78,7 +78,7 @@ theorem compatible_of_mem_level {l : ℕ} {Q : S.𝒜.R (D.j 0) →+* Ω} (hQ : 
 
 theorem norm_mul_le_one {ν : Ω} {r : ℝ≥0} {s : Ω} (hν : ‖ν‖₊ = r) (hρ : D.ρ * r ≤ 1) (hs : ‖s‖₊ ≤ D.ρ) : ‖ν * s‖ ≤ 1 := by
   have : ‖ν * s‖₊ ≤ 1 := by
-    rw [nnnorm_mul, hν]
+    rw [nnNorm_mul, hν]
     calc r * ‖s‖₊ ≤ r * D.ρ := mul_le_mul_of_nonneg_left hs (by positivity)
       _ = D.ρ * r := mul_comm _ _
       _ ≤ 1 := hρ

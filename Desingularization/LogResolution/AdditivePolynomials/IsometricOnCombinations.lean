@@ -11,6 +11,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
 
 abbrev rangeSubring (η : K →ₐ[k] P) : Subring P := (η : K →+* P).range
 
+omit [IsUltrametricDist P] in
 lemma isIsometricOnCombinations_of_norm_sum_eq {S : TangentModelData p η t j} {K' : Subfield P} (dd : K' →+* K')
     (h3 : ∀ (r : ℕ) (c : Fin r → K') (h : Fin r → S.M),
       ‖∑ s, (dd (c s) : P) * η (h s)‖ = ‖∑ s, (c s : P) * η (h s)‖) :

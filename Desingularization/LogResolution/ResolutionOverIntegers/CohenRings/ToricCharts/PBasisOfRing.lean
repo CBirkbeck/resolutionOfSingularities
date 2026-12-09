@@ -8,6 +8,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem isPBasisOfRing_fin_zero_of_pow_eq_self {A : Type*} [CommRing A] (h : ∀ x : A, x ^ p = x) (t : Fin 0 → A) : IsPBasisOfRing p t := by
   intro a
   refine ⟨fun _ => a, ?_, ?_⟩
@@ -18,6 +19,7 @@ theorem isPBasisOfRing_fin_zero_of_pow_eq_self {A : Type*} [CommRing A] (h : ∀
       rw [hc]; simp [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.monomial, Subsingleton.elim _ α]
     rw [h1, h]
 
+omit hp in
 theorem isPBasisOfRing_cast {A : Type*} [CommRing A] {d d' : ℕ} (e : d = d') (t : Fin d → A) (ht : IsPBasisOfRing p t) :
     IsPBasisOfRing p (fun i : Fin d' => t (Fin.cast e.symm i)) := by
   subst e; simpa using ht
@@ -33,7 +35,7 @@ theorem pow_char_monoidAlgebra_trivialMonoid : ∀ x : AddMonoidAlgebra (ZMod p)
     · simp [frobenius_def, AddMonoidAlgebra.single_pow, ZMod.pow_card]
     · have hq : q = 0 := Subsingleton.elim _ _
       subst hq
-      simp [frobenius_def, AddMonoidAlgebra.of_apply, ← AddMonoidAlgebra.one_def]
+      simp [frobenius_def, ← AddMonoidAlgebra.one_def]
   intro x
   simpa [frobenius_def] using RingHom.congr_fun e x
 

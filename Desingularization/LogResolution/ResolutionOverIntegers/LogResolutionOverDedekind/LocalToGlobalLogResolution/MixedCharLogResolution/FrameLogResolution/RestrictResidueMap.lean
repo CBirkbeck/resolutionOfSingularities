@@ -14,7 +14,7 @@ theorem isRegularLocalRing_of_ker_eq_span {B S : Type v} [CommRing B] [IsLocalRi
     (hspan : Ideal.span (Set.range f) = maximalIdeal B) (hdim : ringKrullDim B = ((r + c : ℕ) : WithBot ℕ∞))
     (φ : B →+* S) (hφ : Function.Surjective φ) (i : Fin r) (hker : RingHom.ker φ = Ideal.span {f (Sum.inl i)}) :
     IsRegularLocalRing S := by
-  have hB : IsRegularLocalRing B := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isRegularLocalRing f hf hspan hdim
+  have hB : IsRegularLocalRing B := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isRegularLocalRing f hspan hdim
   have hx2 := IsRegularLocalRing.notMem_maximalIdeal_sq f hf
     (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.linearIndependent_toCotangent f hf hspan hdim) (Sum.inl i)
   have hA : IsRegularLocalRing (B ⧸ Ideal.span {f (Sum.inl i)}) :=
@@ -55,6 +55,7 @@ variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLog
   [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
 variable (h : ComponentSetting p K) [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH]
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem ker_restrictResidueMap_eq_span {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hRO : R ≤ h.O) {πR : Set K} (C : LogCoordinates R πR)
     (hS : IsPositiveOrthant C)
     (i : Fin C.r) (hiff : ∀ z ∈ R, z ∈ nonUnitsIn h.O ↔ z ∈ spanIn R {C.boundaryEquation i}) :
@@ -72,6 +73,7 @@ theorem ker_restrictResidueMap_eq_span {R : Subalgebra (Desingularization.LogRes
     apply Subtype.ext
     exact (h.res.2 ⟨b, hRO b.2⟩).2 hb.2
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem residueSubalgebra_mem_componentFrame_space {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hRW : R ∈ h.Wa) (hRO : R ≤ h.O)
     (hcen : ∀ t ∈ h.O, ∃ s ∈ R, IsUnitIn h.O s ∧ s * t ∈ R) (hreg : IsRegularLocalRing (residueSubalgebra h.O h.ρ R)) :
     residueSubalgebra h.O h.ρ R ∈ h.FH.X := by
@@ -84,8 +86,8 @@ theorem residueSubalgebra_mem_componentFrame_space {R : Subalgebra (Desingulariz
       residueMap_ne_zero_of_isUnitIn h.res hsU, ?_⟩
     have e : (⟨s * y, hRO hsy⟩ : h.O) = ⟨s, hRO hs⟩ * y := rfl
     rw [e, map_mul, mul_div_cancel_left₀ _ (residueMap_ne_zero_of_isUnitIn h.res hsU)]
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.LocalSubalgebra.isFractionRing_of_isFractionField hfrac
-  haveI := Desingularization.LogResolution.SchemeModels.IsIntegrallyClosedOfIsRegular.isIntegrallyClosed_of_isRegularLocalRing (residueSubalgebra h.O h.ρ R)
+  have := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.LocalSubalgebra.isFractionRing_of_isFractionField hfrac
+  have := Desingularization.LogResolution.SchemeModels.IsIntegrallyClosedOfIsRegular.isIntegrallyClosed_of_isRegularLocalRing (residueSubalgebra h.O h.ρ R)
   have hnorm : ∀ x : h.KH, IsIntegral (residueSubalgebra h.O h.ρ R) x → x ∈ residueSubalgebra h.O h.ρ R := fun x hx => by
     obtain ⟨y, rfl⟩ := (IsIntegrallyClosed.isIntegral_iff (R := residueSubalgebra h.O h.ρ R) (K := h.KH)).1 hx
     exact y.2

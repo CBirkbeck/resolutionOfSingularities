@@ -75,8 +75,8 @@ theorem mixedPresentationsReparametrizeOfEqDims_of_uniqueOnPBasis (k : Type u) [
       rintro (i | s)
       · have h0 : linearCoeffDerivation p.τ p.id0 j (C.allCoords (Sum.inl i)) = 0 := by
           simp [linearCoeffDerivation_apply, MixedCoordinates.allCoords, hpX, coeff_C]
-        rw [Derivation.smul_apply, h0, smul_zero]; exact A.zero_mem
-      · rw [Derivation.smul_apply, hall, linearCoeffDerivation_paramCoord e hy, smul_eq_mul]
+        rw [smul_apply, h0, smul_zero]; exact A.zero_mem
+      · rw [smul_apply, hall, linearCoeffDerivation_paramCoord e hy, smul_eq_mul]
         split_ifs with hj
         · subst hj; rw [inv_mul_cancel₀ (paramRadius_ne_zero C hT0 e _)]; exact A.one_mem
         · rw [mul_zero]; exact A.zero_mem
@@ -91,11 +91,11 @@ theorem mixedPresentationsReparametrizeOfEqDims_of_uniqueOnPBasis (k : Type u) [
     _ (paramRadius C T e) (fun l => paramRadius C' T e' (Fin.cast hN.symm l))
   · intro l j
     have := hPR j _ (hA'R _ (paramCoord_mem_of_mixedCoordsIsPBasisOfChart hE' e' (Fin.cast hN.symm l)))
-    rwa [Derivation.smul_apply, smul_eq_mul] at this
+    rwa [smul_apply, smul_eq_mul] at this
   · intro i l; exact hcR i _
   · ext l l''
     simp only [Matrix.mul_apply, Matrix.of_apply, Matrix.diagonal_apply, mul_ite, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     have h1 : ∀ j, (paramRadius C T e j)⁻¹ * linearCoeffDerivation p.τ p.id0 j (paramCoord C' e' (Fin.cast hN.symm l)) * paramRadius C T e j *
         coeff (Finsupp.single (Fin.cast hN.symm l'') 1) (c j) =
         linearCoeffDerivation p.τ p.id0 j (paramCoord C' e' (Fin.cast hN.symm l)) *
@@ -107,7 +107,7 @@ theorem mixedPresentationsReparametrizeOfEqDims_of_uniqueOnPBasis (k : Type u) [
     rw [hkey]
     by_cases hl : l = l''
     · subst hl; simp
-    · rw [if_neg hl, if_neg (fun h => hl (Fin.cast_injective _ h).symm)]
+    · rw [ite_eq_right hl, ite_eq_right (fun h => hl (Fin.cast_injective _ h).symm)]
   · rw [prod_paramRadius, Fintype.prod_equiv (finCongr hN.symm) (fun l => paramRadius C' T e' (Fin.cast hN.symm l))
       (paramRadius C' T e') (fun _ => rfl), prod_paramRadius, hm]
   · rw [prod_paramRadius]; exact pow_ne_zero _ hT0

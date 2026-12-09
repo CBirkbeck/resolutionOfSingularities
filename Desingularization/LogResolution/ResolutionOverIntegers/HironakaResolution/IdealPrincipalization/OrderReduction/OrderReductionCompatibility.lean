@@ -103,7 +103,7 @@ theorem validBaseChange : OrderReductionFieldBaseChange.ValidBaseChange.{u} := b
   unfold Desingularization.LogResolution.CharZeroEmbeddedResolution.OrderReductionFieldBaseChange.ValidBaseChange
   intros
   apply MarkedIdealWithBoundary.isAdmissible_baseChange
-  all_goals assumption
+  assumption
 
 theorem orderAtBaseChangeEq : OrderReductionFieldBaseChange.OrderAtBaseChangeEq.{u} := by
   intro T L _ _ f hV y
@@ -218,14 +218,14 @@ private theorem filterNeTop_map_filter_append {X Y : Scheme.{u}}
   | nil => rfl
   | cons D L ih =>
       by_cases hpD : p D = true
-      · rw [List.filter_cons, if_pos hpD, List.map_cons, List.map_cons,
+      · rw [List.filter_cons, ite_eq_left hpD, List.map_cons, List.map_cons,
           List.cons_append, List.cons_append]
         by_cases hfD : f D = ⊤
         · rw [hfD, filterNeTop_cons_top, filterNeTop_cons_top]
           exact ih
         · rw [filterNeTop_cons_of_ne_top hfD, filterNeTop_cons_of_ne_top hfD, ih]
       · have hDtop : D = ⊤ := hp D (by simpa using hpD)
-        rw [List.filter_cons, if_neg hpD, List.map_cons, List.cons_append, hDtop, hf,
+        rw [List.filter_cons, ite_eq_right hpD, List.map_cons, List.cons_append, hDtop, hf,
           filterNeTop_cons_top]
         exact ih
 
@@ -537,7 +537,7 @@ theorem isStrictPullbackBlowupSeq_maxContact_baseChange
         ((T.baseChange K f).withBoundary E') hV' hP' hordBound hempS
     · exact Desingularization.LogResolution.CharZeroEmbeddedResolution.MaxContactFunctoriality.length_eq_zero_of_orderAtLeastLocus_eq_empty hinv (fun d => d ≤ n) A
         T hV hP hO hemp
-  · have hne : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hemp
+  · have hne : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hemp
     have hyp : MaxContactFunctoriality.OrderReductionHypotheses (fun d => d ≤ n) T := ⟨hP, hO, hne, hV⟩
     have hneS : (orderAtLeastLocus ((T.baseChange K f).withBoundary E').ideal
         ((T.baseChange K f).withBoundary E').mult).Nonempty := by
@@ -715,7 +715,7 @@ theorem maxContact_baseChange_isPullbackBlowupSequence
     exact Desingularization.LogResolution.CharZeroEmbeddedResolution.isPullback_of_length_eq_zero_of_length_eq_zero _ _ _ hlen' hlen
   · have hhyp' : MaxContactFunctoriality.OrderReductionHypotheses (fun d => d ≤ n)
         ((T.baseChange K f).withBoundary E') :=
-      ⟨hP', hO2, Set.nonempty_iff_ne_empty.mpr hemp, hV'⟩
+      ⟨hP', hO2, Set.ne_empty_iff_nonempty.mp hemp, hV'⟩
     have hct := center_maxContact_ne_top hinv (fun d => d ≤ n) A
       (coverSequenceProperties_of_isBoundaryDivisorReduction hinv n A L hdiv) (markingDescends hinv (fun d => d ≤ n) A)
       ((T.baseChange K f).withBoundary E') hhyp'
@@ -796,7 +796,7 @@ theorem maxContact_isPullback_of_smooth_of_orderAt_le_mult
         ((T.pullbackAlong Y q h).withBoundary E') hV' hP' hordBound hempS
     · exact Desingularization.LogResolution.CharZeroEmbeddedResolution.MaxContactFunctoriality.length_eq_zero_of_orderAtLeastLocus_eq_empty hinv (fun d => d ≤ n) A
         T hV hP hO hemp
-  · have hne : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hemp
+  · have hne : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hemp
     have hyp : Desingularization.LogResolution.CharZeroEmbeddedResolution.MaxContactFunctoriality.OrderReductionHypotheses (fun d => d ≤ n) T := ⟨hP, hO, hne, hV⟩
     by_cases hempS : orderAtLeastLocus (T.ideal.comap h) T.mult = ∅
     · have hempS' : orderAtLeastLocus ((T.pullbackAlong Y q h).withBoundary E').ideal
@@ -814,7 +814,7 @@ theorem maxContact_isPullback_of_smooth_of_orderAt_le_mult
     · have hneS : (orderAtLeastLocus ((T.pullbackAlong Y q h).withBoundary E').ideal
           ((T.pullbackAlong Y q h).withBoundary E').mult).Nonempty := by
         rw [hidS, hmultS]
-        exact Set.nonempty_iff_ne_empty.mpr hempS
+        exact Set.ne_empty_iff_nonempty.mp hempS
       have _hypS : Desingularization.LogResolution.CharZeroEmbeddedResolution.MaxContactFunctoriality.OrderReductionHypotheses (fun d => d ≤ n)
           ((T.pullbackAlong Y q h).withBoundary E') := ⟨hP', hordBound, hneS, hV'⟩
       have htrimv : (Desingularization.LogResolution.CharZeroEmbeddedResolution.MaxContactReduction.dropTrivialBoundary T).IsAdmissible := forall_isAdmissible_dropTrivialBoundary.{u} T hV
@@ -976,7 +976,7 @@ theorem descentProperties_of_isBoundaryDivisorReduction (hinv : ComapIsoInvarian
           hemp
       omega
     · have hne : (Desingularization.LogResolution.CharZeroEmbeddedResolution.orderAtLeastLocus T.ideal T.mult).Nonempty :=
-        Set.nonempty_iff_ne_empty.mpr hemp
+        Set.ne_empty_iff_nonempty.mp hemp
       have hyp : Desingularization.LogResolution.CharZeroEmbeddedResolution.MaxContactFunctoriality.OrderReductionHypotheses (fun d => d ≤ n) T := ⟨hP, hO, hne, hV⟩
       obtain ⟨dd, hdd, heq⟩ :=
         Desingularization.LogResolution.CharZeroEmbeddedResolution.MaxContactFunctoriality.exists_isStrictPullback_cover_dropTrivialBoundary hCoverSeq hmd forall_isAdmissible_dropTrivialBoundary.{u}

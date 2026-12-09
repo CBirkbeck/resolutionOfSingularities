@@ -33,7 +33,7 @@ theorem exists_expansion_minimalElements {R : Subalgebra k K} {r : ℕ} {x : Fin
       · exact monomial_mem_of_forall_mem hx _
       · exact R.zero_mem
     · rw [Finset.sum_eq_single m]
-      · simp only [if_true]; rw [← monomial_add, add_tsub_cancel_of_le hma]
+      · simp only [ite_true]; rw [← monomial_add, add_tsub_cancel_of_le hma]
       · intro b _ hb; simp [hb]
       · intro h; exact absurd hms h
   | zero => exact ⟨0, fun _ => R.zero_mem, by simp⟩

@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem taylorBall_of_logChartTaylor (hTP : LogCharts.ExistsUniqueTaylorMapAtPoint k) (hLogCoordSepTrBasis : LogCharts.LogCoordSeparatingTranscendenceBasis k) (hMonomialDivisorUnitMul : LogCharts.MonomialDivisorUnitTimesMonomial k) (hLogChartTaylorExistsUnique : LogCharts.LogChartTaylorExistsUnique k)
     (hCG : LogCharts.LogChartPointHasLogCoord k) (hB : SubalgebraSpectrumProperties k) (hK : CoeffPreservationProperties k) (hSerB : DeformationExtensionProperties k) : LogChartBallPresentationProperties k where
   pt := LogCoordinateSystems.forall_exists_isLogCoordSystem_and_iff_isLogTranslation k hTP hLogCoordSepTrBasis hMonomialDivisorUnitMul

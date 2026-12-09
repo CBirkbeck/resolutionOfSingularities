@@ -39,8 +39,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
         ∀ R ∈ normalizedBlowup Y mm, IsPrincipalAt (pullToExtension (T.X' i).F.X J) R) ∧
       (∀ w₂ ∈ D.X2.F.tube D.X2.F.X, ∀ R ∈ Y, w₂.IsCentredAt R → ∃ R' ∈ normalizedBlowup Y mm, w₂.IsCentredAt R') ∧
       ToricExtension.LiesOver (normalizedBlowup Y mm) Y := by
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
-  haveI : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
   have hYv := isNormalVariety_liesOver_of_isTowerLevel D V hV hMo hOK hne
   have hnv := hN.var hYv.1 h1
   have hinv := hnv.2.2.2 D.X2.F.G hYv.2.2 h2

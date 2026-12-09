@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 := ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
 theorem setOf_nonUnitsIn_complement_eq_radicalIn (hB : ChartAxioms k) (hV : VarietyProperties k) {V W : PointSpace k K} (hW : IsNormalVariety W)

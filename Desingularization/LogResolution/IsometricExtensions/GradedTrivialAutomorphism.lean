@@ -8,13 +8,16 @@ namespace Desingularization.LogResolution.FiberSystems.GenericTaylorFiberSystem
 variable {k : Type u} [Field k] {L P : Type u} [Field L] [Algebra k L] [NormedField P]
   [IsUltrametricDist P] [Algebra k P] {m : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_of_isContractingPolydisc {B : IntermediateField k L} {η : L →ₐ[k] P} {Ψ : L →ₐ[k] MvPowerSeries (Fin m) P}
     (hΨ : IsContractingPolydisc B η Ψ) (h : L) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h) := ⟨_, hΨ.contr h⟩
 
+omit [IsUltrametricDist P] in
 lemma supNorm_le_of_isContractingPolydisc {B : IntermediateField k L} {η : L →ₐ[k] P}
     {Ψ : L →ₐ[k] MvPowerSeries (Fin m) P} (hΨ : IsContractingPolydisc B η Ψ) (h : L) : Desingularization.NonarchimedeanAnalysis.supNorm (Ψ h) ≤ ‖η h‖ :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) (hΨ.contr h)
 
+omit [IsUltrametricDist P] in
 lemma algebraMap_mvPowerSeries_apply (c : k) :
     algebraMap k (MvPowerSeries (Fin m) P) c = C (algebraMap k P c) := by
   rw [MvPowerSeries.algebraMap_apply]
@@ -102,6 +105,7 @@ theorem exists_trivialOnGraded_algEquiv_apply_eq_evalTsum (hL : Desingularizatio
   rw [AlgHom.commutes] at h1
   rw [h1, ← evalAlgHom_apply hΨ ha, AlgHom.commutes]
 
+omit [CompleteSpace P] in
 lemma isIsometric_of_trivialOnGraded {g : P ≃ₐ[k] P} (hg : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g) : IsIsometric (g : P →ₐ[k] P) := by
   intro x
   by_cases hx : x = 0

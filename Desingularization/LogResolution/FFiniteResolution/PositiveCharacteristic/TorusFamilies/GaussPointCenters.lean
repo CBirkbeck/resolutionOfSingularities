@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem GaussPointCenters.gaussNorm_eq_and_isGenericTranslate_of_mem_normalizedBlowup (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hA : PowerSeriesMapProperties k) (hG : GaussNormProperties k) (hC : ChainProperties k) (hP : ValuativePointProperties k) (hM : ModelProperties k)
     (hN : NormalizedBlowupProperties k) :
     ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {V : BirationalSpace k K} {W : BirationalSpace k K} (c : PresentationChain F V), F.IsNormalizedBlowup W → IsOpenIn V W → F.G.IsCoveredByGradedCharts V → ∀ w ∈ F.tube V, ∀ η, c.IsGaussPoint w η → ∀ J, IsStable c V J → IsCosupportedIn V J (pullback F.X F.π) →
@@ -16,6 +17,7 @@ theorem GaussPointCenters.gaussNorm_eq_and_isGenericTranslate_of_mem_normalizedB
   intro K _ _ j F V W c hW ho hI w hw η hg J hJ _ z hz ξ hξ hwz hηξ l hl
   exact GaussPointCenters.isGenericTranslate_of_mem_normalizedBlowup hB hV hA hG hC hP hM hN c hW ho hI hw hg hJ hz hξ hwz hηξ hl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem GaussPointCenters.mem_spec_and_ascends_of_isGaussPoint (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hA : PowerSeriesMapProperties k) (hG : GaussNormProperties k) (hC : ChainProperties k) (hP : ValuativePointProperties k)
     (hM : ModelProperties k) (hId : IdealSheafProperties k) (hIc : IntegralClosureProperties k) (hKp : PreservationProperties k) (hKr : KrullProperty k) (hS : StabilityProperties k)
     (hGD : GoodnessDescendsFromGenericTranslate k) :
@@ -27,6 +29,7 @@ theorem GaussPointCenters.mem_spec_and_ascends_of_isGaussPoint (hB : SubalgebraS
   intro K _ _ j F V W c hW ho hI w _ η hg z hz ξ hξ hwz hηξ
   exact GaussPointCenters.center_properties_descend_of_isGaussPoint hB hV hA hG hC hP hM hId hIc hKp hKr hS hGD c hW ho hI hg hz hξ hwz hηξ
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem GaussPointCenters.isGaussPoint_iff_of_sameFamiliesAt (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hA : PowerSeriesMapProperties k) (hG : GaussNormProperties k) (hC : ChainProperties k) (hP : ValuativePointProperties k)
     (hM : ModelProperties k) (hId : IdealSheafProperties k) (hT : TorusPresentationProperties k) (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) :
     ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {V : BirationalSpace k K} {W : BirationalSpace k K} {F' : TorusVarietyWithBoundary k K j} {V' : BirationalSpace k K} (c : PresentationChain F V) (c' : PresentationChain F' V'), F.IsNormalizedBlowup W →

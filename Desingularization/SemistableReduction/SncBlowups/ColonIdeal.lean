@@ -12,16 +12,16 @@ theorem exists_isUnitIn_inclusion_mem_of_forall_prime (hB : SubalgebraSpectrumPr
     (hI : ∀ Q : Ideal N, Q.IsPrime → Desingularization.LogRegularModels.Dominates (Desingularization.LogRegularModels.localizationAt N Q) C → ¬ I ≤ Q) :
     ∃ m : A, Desingularization.LogRegularModels.IsUnitIn C (m : L) ∧ Subalgebra.inclusion hAN m ∈ I := by
   by_contra H
-  push_neg at H
+  push Not at H
   have hAC := Desingularization.SemistableReduction.BirationalAlgebra.Localizations.le_of_mem_spec hC
   obtain ⟨p, hp, hpu, -, -⟩ := hB.atPrime hAC hC
-  letI : Algebra A N := (Subalgebra.inclusion hAN).toRingHom.toAlgebra
-  haveI : Algebra.IsIntegral A N := ⟨fun n => by
+  let : Algebra A N := (Subalgebra.inclusion hAN).toRingHom.toAlgebra
+  have : Algebra.IsIntegral A N := ⟨fun n => by
     let g : N →ₐ[A] L :=
       { toFun := fun n => (n : L), map_one' := rfl, map_mul' := fun _ _ => rfl, map_zero' := rfl,
         map_add' := fun _ _ => rfl, commutes' := fun _ => rfl }
     exact (isIntegral_algHom_iff g Subtype.val_injective).1 (hint n n.2)⟩
-  haveI := hp
+  have := hp
   have hcomap : I.comap (algebraMap A N) ≤ p := by
     intro a ha
     rw [hpu]
@@ -87,7 +87,7 @@ theorem preimageIdeal_of_not_le {X : Desingularization.LogRegularModels.Model k 
 theorem exists_isUnitIn_not_isUnitIn_of_not_le {O R : Subalgebra k K} (hOξ : O ≤ ξ) (hl : IsLocalizationOf O R) (hR : ¬ R ≤ ξ) :
     ∃ b ∈ O, Desingularization.LogRegularModels.IsUnitIn R b ∧ ¬ Desingularization.LogRegularModels.IsUnitIn ξ b := by
   by_contra H
-  push_neg at H
+  push Not at H
   apply hR
   intro x hx
   obtain ⟨a, ha, b, hb, hbu, rfl⟩ := hl.2 x hx
@@ -95,7 +95,7 @@ theorem exists_isUnitIn_not_isUnitIn_of_not_le {O R : Subalgebra k K} (hOξ : O 
   rw [div_eq_mul_inv]
   exact ξ.mul_mem (hOξ ha) hbξ.2.2
 
-theorem exists_apply_eq_mul_of_isUnitIn_residueImage (hρ : IsResidueMap ξ ρ) {O R : Subalgebra k K} (hRξ : R ≤ ξ) (hl : IsLocalizationOf O R) {m : K'}
+theorem exists_apply_eq_mul_of_isUnitIn_residueImage (_ : IsResidueMap ξ ρ) {O R : Subalgebra k K} (hRξ : R ≤ ξ) (hl : IsLocalizationOf O R) {m : K'}
     (hmu : Desingularization.LogRegularModels.IsUnitIn (residueImage ρ R) m) : ∃ t c : ξ, (t : K) ∈ O ∧ (c : K) ∈ O ∧ Desingularization.LogRegularModels.IsUnitIn R (t : K) ∧ ρ t = m * ρ c := by
   obtain ⟨r, hr, hre⟩ := mem_residueImage.1 hmu.2.2
   obtain ⟨c, hc, t, ht, htu, hrct⟩ := hl.2 r hr

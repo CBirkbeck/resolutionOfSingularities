@@ -19,29 +19,29 @@ theorem closedBall_eq_of_mem (hBR : SeparatedLiftNearBall.ExistsLiftNearOfMemBal
       InBall (p := p) (π := π) (U := U) (AlgHom.id Λ K) Q Q' r false := by
   have hCy : UntiltFieldIsValued Vp := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp
   obtain ⟨c, jP, jQ, τP, τQ, hlP, hlQ, hsc, hd⟩ := hQ
-  simp only [Bool.false_eq_true, if_false] at hd
+  simp only [Bool.false_eq_true, ite_false] at hd
   have hU := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.distIsSymmetricUltrametric Vp c.n c.S (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.existsUniqueFormalExpansionMap c.n c.S) hAC
   have hd1 : chartDistance Vp c.C jP jQ < 1 := lt_of_le_of_lt hd hr
   constructor
   · intro h
     obtain ⟨j'', τ'', hl'', hsc'', hd''⟩ :=
       hBR K K p O Vp hAC hCy π U hS (AlgHom.id Λ K) c P Q' jP τP r false hlP hr.le (fun _ => hr) h
-    simp only [Bool.false_eq_true, if_false] at hd''
+    simp only [Bool.false_eq_true, ite_false] at hd''
     have hu := hU c.C jP jQ j'' τP τQ τ'' hlP.2.1 hlQ.2.1 hl''.2.1 hsc hsc'' hd1 (lt_of_le_of_lt hd'' hr)
     refine ⟨c, jQ, j'', τQ, τ'', hlQ, hl'',
       Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedMoveSupremum.isNear_trans (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedMoveSupremum.isNear_symm_of_isLift hlP.2.1 hlQ.2.1 hsc) hsc'', ?_⟩
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true, ite_false]
     exact hu.2.trans (max_le hd hd'')
   · intro h
     obtain ⟨j'', τ'', hl'', hsc'', hd''⟩ :=
       hBR K K p O Vp hAC hCy π U hS (AlgHom.id Λ K) c Q Q' jQ τQ r false hlQ hr.le (fun _ => hr) h
-    simp only [Bool.false_eq_true, if_false] at hd''
+    simp only [Bool.false_eq_true, ite_false] at hd''
     have hsym := (hU c.C jP jQ jQ τP τQ τQ hlP.2.1 hlQ.2.1 hlQ.2.1 hsc hsc hd1 hd1).1
     have hu := hU c.C jQ jP j'' τQ τP τ'' hlQ.2.1 hlP.2.1 hl''.2.1
       (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedMoveSupremum.isNear_symm_of_isLift hlP.2.1 hlQ.2.1 hsc) hsc''
       (by rw [hsym]; exact hd1) (lt_of_le_of_lt hd'' hr)
     refine ⟨c, jP, j'', τP, τ'', hlP, hl'', Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedMoveSupremum.isNear_trans hsc hsc'', ?_⟩
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true, ite_false]
     exact hu.2.trans (max_le (by rw [hsym]; exact hd) hd'')
 
 end BallChartLift

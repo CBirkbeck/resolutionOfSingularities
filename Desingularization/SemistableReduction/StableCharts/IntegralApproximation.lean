@@ -8,7 +8,7 @@ namespace PolynomialGaussNorm
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
 theorem coe_normValuation_eq_norm (x : Ω) : ((normValuation Ω x : ℝ≥0) : ℝ) = ‖x‖ := by
-  rw [NormedField.valuation_apply, coe_nnnorm]
+  rw [NormedField.valuation_apply, coe_nnNorm]
 
 end PolynomialGaussNorm
 end Desingularization.SemistableReduction.FormalFlows

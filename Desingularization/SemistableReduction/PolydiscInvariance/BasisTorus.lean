@@ -52,7 +52,7 @@ lemma basisDeformation_eq_C_mul_oneAddXUnit_zpow (hB : DeformationExtensionPrope
       ψ (Units.mk0 (basisHomogeneousElement G b) (basisHomogeneousElement_ne_zero G b)) * oneAddXUnit 0 ^ (if b = a then (1 : ℤ) else 0) := by
     intro b
     ext1
-    simp only [φ, ψ, Units.coe_map, MonoidHom.coe_coe, Units.val_mk0, Units.val_mul]
+    simp only [φ, ψ, Units.coe_map, MonoidHom.coe_ofClass, Units.val_mk0, Units.val_mul]
     rw [basisDeformation_basisHomogeneousElement]
     split_ifs <;> simp [oneAddXUnit]
   let u : Kˣ := ∏ b, Units.mk0 (basisHomogeneousElement G b) (basisHomogeneousElement_ne_zero G b) ^ n b

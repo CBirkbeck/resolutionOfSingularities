@@ -57,7 +57,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.pullbackFormIdealIsAdmissible_of_residueMapsPreserveWeights (hb : ChartAxioms Λ) (hv : VarietyProperties Λ) (hI : IdealSheafProperties Λ) (hgr : GradingProperties Λ) (hnf : NormalizationFinite Λ) (hni : NormalizationInvariant Λ)
     (hE : ResidueMapsPreserveWeights Λ p κ red s t φ) : PullbackFormIdealIsAdmissible Λ p κ red s t φ := by
   intro hmb
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hmb; haveI := hmb.isDomain; haveI := hmb.isNoetherianRing_of_frobeniusLiftBase; haveI := hmb.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hmb; have := hmb.isDomain; have := hmb.isNoetherianRing_of_frobeniusLiftBase; have := hmb.charZero
   intro D P
   have hker := FiberResidueMap.fiberResidueMap_eq_zero_iff P
   have hsurj := FiberResidueMap.fiberResidueMap_surjective P

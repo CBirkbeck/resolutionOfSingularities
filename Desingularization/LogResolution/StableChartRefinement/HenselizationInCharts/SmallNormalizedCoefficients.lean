@@ -22,7 +22,7 @@ theorem HasSmallNormalizedCoeffs.inv {g : L} (hg : HasSmallNormalizedCoeffs A z 
 
 theorem HasSmallNormalizedCoeffs.one : HasSmallNormalizedCoeffs A z C 1 := by
   refine ⟨Desingularization.LogResolution.FormalFlows.RingAlphaBetaBallCriterion.HasNormalizedCoeffsInChart.one A z C, fun e he => ?_⟩
-  rw [normalizedCoeff_one, if_neg (by omega), norm_zero]
+  rw [normalizedCoeff_one, ite_eq_right (by omega), norm_zero]
   exact zero_lt_one
 
 theorem HasSmallNormalizedCoeffs.pow {g : L} (hg : HasSmallNormalizedCoeffs A z C g) (n : ℕ) : HasSmallNormalizedCoeffs A z C (g ^ n) := by
@@ -32,7 +32,7 @@ theorem HasSmallNormalizedCoeffs.pow {g : L} (hg : HasSmallNormalizedCoeffs A z 
 
 theorem HasSmallNormalizedCoeffs.zpow {g : L} (hg : HasSmallNormalizedCoeffs A z C g) (n : ℤ) : HasSmallNormalizedCoeffs A z C (g ^ n) := by
   rcases n with n | n
-  · rw [Int.ofNat_eq_coe, zpow_natCast]
+  · rw [Int.ofNat_eq_natCast, zpow_natCast]
     exact hg.pow A z C n
   · rw [zpow_negSucc]
     exact (hg.pow A z C _).inv A z C
@@ -61,7 +61,7 @@ theorem hasSmallNormalizedCoeffs_of_isMonomial (hα : ScaledCoeffsMemCenterRing 
     rfl
   have he1 : ‖e‖ = 1 := by
     have : ‖e‖₊ = 1 := hw
-    rw [← coe_nnnorm, this, NNReal.coe_one]
+    rw [← coe_nnNorm, this, NNReal.coe_one]
   have he0 : e ≠ 0 := by
     intro h
     rw [h, norm_zero] at he1

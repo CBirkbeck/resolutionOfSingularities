@@ -14,7 +14,7 @@ theorem spanFinrank_le_height_maximalIdeal_of_formallySmooth (F : Type*) [Field 
   classical
   have hx : ∀ i, x i ∈ maximalIdeal C := fun i => hxs.le (Ideal.subset_span ⟨i, rfl⟩)
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   obtain ⟨s, hsmin, hscard⟩ := Ideal.exists_finset_card_eq_height_of_isNoetherianRing (maximalIdeal C)
   have hrad : maximalIdeal C ≤ (Ideal.span (s : Set C)).radical := by
     rw [Ideal.radical_eq_sInf]
@@ -47,7 +47,7 @@ theorem spanFinrank_le_height_maximalIdeal_of_formallySmooth (F : Type*) [Field 
       rw [← Ideal.map_pow]; exact Ideal.mem_map_of_mem _ ha
     have h3 := Ideal.pow_right_mono h1 N h2
     rwa [map_maximalIdeal_pow_eq_bot, Ideal.mem_bot] at h3
-  letI algT : Algebra F (LocalizationAtVariables (ResidueField C) n ⧸ mR ^ N) :=
+  let algT : Algebra F (LocalizationAtVariables (ResidueField C) n ⧸ mR ^ N) :=
     ((Ideal.Quotient.mk (mR ^ N)).comp ((algebraMap (MvPolynomial (Fin n) (ResidueField C)) (LocalizationAtVariables (ResidueField C) n)).comp
       ((MvPolynomial.C).comp (algebraMap F (ResidueField C))))).toAlgebra
   let φA : (LocalizationAtVariables (ResidueField C) n ⧸ mR ^ N) →ₐ[F] C ⧸ maximalIdeal C ^ N :=
@@ -124,8 +124,8 @@ theorem spanFinrank_le_height_maximalIdeal_of_formallySmooth (F : Type*) [Field 
       Ideal.mk_ker] at h3
     rw [Ideal.smul_eq_mul, ← pow_succ', ← hNdef]
     exact h3
-  have hmRJg : mR ^ M ≤ Jg := Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-    (IsLocalRing.maximalIdeal_le_jacobson _) hmRM
+  have hmRJg : mR ^ M ≤ Jg := Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+    (((IsLocalRing.maximalIdeal_le_jacobson _)).trans_eq Ideal.jacobson_bot) hmRM
   have hmin : mR ∈ Jg.minimalPrimes := by
     refine ⟨⟨inferInstance, ?_⟩, fun q hq _ => ?_⟩
     · rw [hJg, Ideal.span_le]

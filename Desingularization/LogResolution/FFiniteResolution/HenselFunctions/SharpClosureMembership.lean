@@ -48,6 +48,7 @@ private lemma det_eq_det_submatrix_castSucc_of_last {n : ℕ} {R : Type*} [CommR
 private lemma norm_natCast_le_one (k : ℕ) : ‖(k : F)‖ ≤ 1 :=
   (isUltrametricDist_iff_forall_norm_natCast_le_one).1 inferInstance k
 
+omit [IsUltrametricDist F] in
 private lemma norm_prod_pow_le_pow_degree {n : ℕ} (x : Fin n → F) {R : ℝ} (hx : ∀ i, ‖x i‖ ≤ R) (d : Fin n →₀ ℕ) :
     ‖∏ i, x i ^ d i‖ ≤ R ^ (∑ b, d b) := TaylorHom.norm_monomialValue_le x R hx d
 
@@ -80,7 +81,7 @@ private lemma norm_tsum_partialDeriv_sub_coeff_single_le [CompleteSpace F] {R : 
   refine TaylorHom.norm_tsum_le_of_forall_le _ R hR0.le fun d => ?_
   by_cases hde : d = e
   · subst hde; simpa [e] using hR0.le
-  · rw [if_neg hde, sub_zero]
+  · rw [ite_eq_right hde, sub_zero]
     by_cases hdi : d i = 0
     · simp [hdi]; exact hR0.le
     · refine (hb d).trans (pow_le_of_le_one hR0.le hR1.le ?_)

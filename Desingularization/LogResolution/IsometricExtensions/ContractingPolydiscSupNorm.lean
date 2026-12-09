@@ -30,6 +30,7 @@ theorem coeffNormLe_subst {τ : Fin m → MvPowerSeries (Fin m) Q} (hτ : ∀ l,
   calc _ ≤ C * 1 := mul_le_mul (hf d) (hd e) (norm_nonneg _) hC
     _ = C := mul_one C
 
+omit [IsUltrametricDist Q] in
 theorem subst_sum_smul {τ : Fin m → MvPowerSeries (Fin m) Q} (h0 : ∀ l, constantCoeff (τ l) = 0)
     {r : ℕ} (c : Fin r → Q) (f : Fin r → MvPowerSeries (Fin m) Q) :
     subst τ (∑ s, c s • f s) = ∑ s, c s • subst τ (f s) := by

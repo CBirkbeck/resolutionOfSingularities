@@ -50,16 +50,20 @@ noncomputable def baseMulPthPowers : IntermediateField k N :=
     rw [e]
     exact mul_mem_span_pthPowers p B (pow_mem_span_pthPowers p B hx _) (Submodule.subset_span ⟨x⁻¹, rfl⟩)
 
+omit [CharP N p] in
 lemma mem_baseMulPthPowers_iff {x : N} : x ∈ baseMulPthPowers p B ↔ x ∈ Submodule.span B (pthPowers (N := N) p) := Iff.rfl
 
+omit [CharP N p] in
 lemma le_baseMulPthPowers : B ≤ baseMulPthPowers p B := fun b hb => by
   rw [mem_baseMulPthPowers_iff]
   have : (⟨b, hb⟩ : B) • (1 : N) ∈ Submodule.span B (pthPowers (N := N) p) :=
     Submodule.smul_mem _ _ (one_mem_span_pthPowers p B)
   rwa [Algebra.smul_def, mul_one] at this
 
+omit [CharP N p] in
 lemma pow_mem_baseMulPthPowers (x : N) : x ^ p ∈ baseMulPthPowers p B := Submodule.subset_span ⟨x, rfl⟩
 
+omit [CharP N p] in
 lemma exists_sum_of_mem_baseMulPthPowers {f : N} (hf : f ∈ baseMulPthPowers p B) :
     ∃ (r : ℕ) (b : Fin r → B) (x : Fin r → N), f = ∑ i, (b i : N) * x i ^ p := by
   rw [mem_baseMulPthPowers_iff, Submodule.mem_span_set'] at hf
@@ -79,7 +83,7 @@ variable {k N : Type u} [Field k] [Field N] [Algebra k N] {p : ℕ} [hp : Fact p
 lemma minpoly_eq_X_pow_sub_of_forall_pow_mem (G : IntermediateField k N) (hG : ∀ x : N, x ^ p ∈ G) {w : N} (hw : w ∉ G) :
     IsIntegral G w ∧ minpoly G w = X ^ p - C ⟨w ^ p, hG w⟩ ∧ Module.finrank G G⟮w⟯ = p := by
   have hirr : Irreducible (X ^ p - C (⟨w ^ p, hG w⟩ : G)) := by
-    apply X_pow_sub_C_irreducible_of_prime hp.out
+    apply irreducible_X_pow_sub_C_of_prime hp.out
     intro b hb
     apply hw
     have hb' : (b : N) ^ p = w ^ p := by simpa using congrArg Subtype.val hb
@@ -156,6 +160,7 @@ structure IsFrobeniusSemilinear {B : Type u} [Field B] (p : ℕ) (μ : B → B) 
   add : ∀ a b, μ (a + b) = μ a + μ b
   smul : ∀ β b, μ (β ^ p * b) = β * μ b
 
+omit hp in
 lemma IsFrobeniusSemilinear.map_zero {B : Type u} [Field B] {μ : B → B} (h : IsFrobeniusSemilinear p μ) : μ 0 = 0 := by
   have := h.add 0 0; simp at this; exact this
 
@@ -179,7 +184,7 @@ theorem sum_map_mul_eq_zero_of_isRelativePBasis [PerfectField k] {m : ℕ} {B : 
     simp_rw [sum_pow_char, mul_pow, Finset.mul_sum, hbβ, Finset.sum_mul]
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun I _ => by ring
-  haveI : ExpChar L p := ExpChar.prime hp.out
+  have : ExpChar L p := ExpChar.prime hp.out
   have hpb' : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Sum.elim tb y) := by
     have := (Desingularization.LogResolution.ArtinSchreierFlows.PBasisRingExpChar.isPBasis_iff_isPBasis_ringExpChar _).1 hpb
     rwa [ringExpChar.eq L p] at this
@@ -242,7 +247,7 @@ variable {k L : Type u} [Field k] [Field L] [Algebra k L] {p : ℕ} [hp : Fact p
 theorem mem_of_pow_eq_sum_mul_pow [PerfectField k] {m : ℕ} {B : IntermediateField k L} {y : Fin m → L} (hy : Desingularization.LogResolution.FiberSystems.IsRelativePBasis B y)
     (S : IntermediateField k L) (hBS : B ≤ S) {z : L} {r : ℕ} (b : Fin r → B) (x : Fin r → L)
     (hx : ∀ i, x i ∈ S) (hz : z ^ p = ∑ i, (b i : L) * x i ^ p) : z ∈ S := by
-  haveI : CharP B p := (algebraMap B L).charP (algebraMap B L).injective p
+  have : CharP B p := (algebraMap B L).charP (algebraMap B L).injective p
   obtain ⟨μ, hμ, hμ1⟩ := exists_isFrobeniusSemilinear_map_one (p := p) B
   have h := sum_map_mul_eq_zero_of_isRelativePBasis hy hμ (Fin.cons 1 fun i => -b i) (Fin.cons z x) (by
     rw [Fin.sum_univ_succ]

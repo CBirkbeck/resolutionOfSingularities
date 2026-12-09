@@ -94,7 +94,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
         Subtype.ext (congrArg Subtype.val hz).symm, map_mul, map_pow] at h3
     have hz1 : untiltFieldNorm Vp P.ξ (P.η ⟨z, (h.1 _ hzA).1⟩) ≤ 1 := by
       have := (h.1 _ hzA).2
-      rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm, dif_pos (h.1 _ hzA).1] at this
+      rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm, dite_eq_left (h.1 _ hzA).1] at this
       exact_mod_cast this
     rw [h3]
     refine (na _ _).trans (max_le ?_ ?_)

@@ -95,7 +95,7 @@ theorem weightedValue_inv_le (ρ : ℝ≥0) (f : PowerSeries K) {m : ℕ} (hm : 
     (h : ∀ p ∈ Finset.HasAntidiagonal.antidiagonal m, p.2 < m →
       weightedValue v ρ f p.1 * weightedValue v ρ f⁻¹ p.2 ≤ B) :
     weightedValue v ρ f⁻¹ m ≤ (v (coeff 0 f))⁻¹ * B := by
-  rw [weightedValue, coeff_inv, if_neg hm, map_mul, v.map_neg, map_inv₀, mul_assoc, ← coeff_zero_eq_constantCoeff]
+  rw [weightedValue, coeff_inv, ite_eq_right hm, map_mul, v.map_neg, map_inv₀, mul_assoc, ← coeff_zero_eq_constantCoeff]
   refine mul_le_mul_of_nonneg_left ?_ (by positivity)
   refine valuation_sum_mul_le _ _ _ _ (fun p hp => ?_)
   split_ifs with h2
@@ -106,7 +106,7 @@ theorem weightedValue_inv_lt (ρ : ℝ≥0) (f : PowerSeries K) {m : ℕ} (hm : 
     (h : ∀ p ∈ Finset.HasAntidiagonal.antidiagonal m, p.2 < m →
       weightedValue v ρ f p.1 * weightedValue v ρ f⁻¹ p.2 < B) (hf : coeff 0 f ≠ 0) :
     weightedValue v ρ f⁻¹ m < (v (coeff 0 f))⁻¹ * B := by
-  rw [weightedValue, coeff_inv, if_neg hm, map_mul, v.map_neg, map_inv₀, mul_assoc, ← coeff_zero_eq_constantCoeff]
+  rw [weightedValue, coeff_inv, ite_eq_right hm, map_mul, v.map_neg, map_inv₀, mul_assoc, ← coeff_zero_eq_constantCoeff]
   have hF : 0 < (v (coeff 0 f))⁻¹ := by
     have := (v.ne_zero_iff).2 hf; positivity
   refine mul_lt_mul_of_pos_left ?_ hF

@@ -49,8 +49,8 @@ private theorem mem_topologicalClosure_adjoin_of_isSeparable {S : Type u} [Norme
     · exact ⟨x' i0, hmem, hgt⟩
   let _ := nontriviallyNormedFieldOfExistsOneLtNorm Kc hnt
   let _ : NormedAlgebra Kc S := normedAlgebraSubfield Kc
-  haveI : CompleteSpace Kc := (Subfield.isClosed_topologicalClosure _).completeSpace_coe
-  haveI : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : S) b c⟩
+  have : CompleteSpace Kc := (Subfield.isClosed_topologicalClosure _).completeSpace_coe
+  have : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : S) b c⟩
   obtain ⟨δ, hδ, hK⟩ := exists_root_mem_adjoin_of_coeff_close (K := Kc) hsep
   set g := minpoly Kc θ with hg
   set n := g.natDegree with hn
@@ -69,16 +69,16 @@ private theorem mem_topologicalClosure_adjoin_of_isSeparable {S : Type u} [Norme
     intro k
     rw [hg', coeff_X_pow_add_sum_C_mul_X_pow]
     by_cases hk : k < n
-    · rw [if_neg hk.ne, zero_add, dif_pos hk]
+    · rw [ite_eq_right hk.ne, zero_add, dite_eq_left hk]
       have := hevd ⟨k, hk⟩
       rw [← norm_neg, neg_sub]
       exact this.le
-    · rw [dif_neg hk, add_zero]
+    · rw [dite_eq_right hk, add_zero]
       by_cases hkn : k = n
       · have hmc : g.coeff n = 1 := (minpoly.monic hint).coeff_natDegree
-        rw [if_pos hkn, hkn, hmc, sub_self, norm_zero]
+        rw [ite_eq_left hkn, hkn, hmc, sub_self, norm_zero]
         exact hδ.le
-      · rw [if_neg hkn, coeff_eq_zero_of_natDegree_lt (by omega), sub_zero, norm_zero]
+      · rw [ite_eq_right hkn, coeff_eq_zero_of_natDegree_lt (by omega), sub_zero, norm_zero]
         exact hδ.le
   obtain ⟨θ', hθ', hmem⟩ := hK g' hg'm hg'n hcl
   obtain ⟨hadj, hdeg⟩ := adjoin_simple_eq_of_mem hint g' hg'm hg'n.le hθ' hmem
@@ -88,7 +88,7 @@ private theorem mem_topologicalClosure_adjoin_of_isSeparable {S : Type u} [Norme
     have h2 : Kc⟮θ⟯ ≤ Tk := IntermediateField.adjoin_simple_le_iff.2 hθT
     exact h2 h1
   have hsep' : IsSeparable Kc θ' := by
-    haveI := (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable (F := Kc) (x := θ)).2 hsep
+    have := (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable (F := Kc) (x := θ)).2 hsep
     have h1 : θ' ∈ Kc⟮θ⟯ := hadj ▸ IntermediateField.mem_adjoin_simple_self Kc θ'
     exact IntermediateField.isSeparable_of_mem_isSeparable Kc S h1
   have hint' : IsIntegral Kc θ' := hsep'.isIntegral
@@ -110,7 +110,7 @@ private theorem mem_topologicalClosure_adjoin_of_isSeparable {S : Type u} [Norme
   have hg0sep : g0.Separable := (Polynomial.separable_map φ).1 (hmap ▸ hg'sep)
   have hsepL : IsSeparable L0 θ' := hg0sep.of_dvd (minpoly.dvd L0 θ' hg0θ)
   set w : Valuation S ℝ≥0 := NormedField.valuation with hw
-  have hwn : ∀ a : S, (w a : ℝ) = ‖a‖ := fun a => by rw [hw, NormedField.valuation_apply, coe_nnnorm]
+  have hwn : ∀ a : S, (w a : ℝ) = ‖a‖ := fun a => by rw [hw, NormedField.valuation_apply, coe_nnNorm]
   have hc : ThickLocalUniformization.IsCompleteValuation w := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableApproximation.isCompleteValuation_of_completeSpace
   have htv' : Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.IsTriviallyValued w κ' := by
     intro a ha
@@ -203,7 +203,7 @@ theorem closure_eq_of_immediate_separable (p : ℕ) [Fact p.Prime] : ClosureEqOf
     · rw [hone _ hyz0, hone _ hy0] at hyz
       exact absurd hyz (lt_irrefl _)
   · obtain ⟨S, _, _, _, _, f, hf⟩ := Desingularization.LogResolution.AlgClosedValuedFields.existsIsometricCompleteAlgClosed.{u} E
-    haveI : CharP S p := (f.charP_iff_charP p).1 inferInstance
+    have : CharP S p := (f.charP_iff_charP p).1 inferInstance
     have hiso : Isometry f := AddMonoidHomClass.isometry_of_norm f hf
     set κ' : Subfield S := F'.map f with hκ'
     set x' : Fin r → S := fun i => f (x i) with hx'

@@ -232,7 +232,7 @@ theorem isAlgebraic_residueOfNormLeOne_of_monic (E₀ : Subring D.Kb) (hPf : ∀
     have h1 := congrArg (fun r : Polynomial L => ((r.coeff f.natDegree : L) : Desingularization.NonarchimedeanAnalysis.NormResidueField D.KbP)) hq
     simp only [q, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at h1
     rw [Finset.sum_ite_eq] at h1
-    simp only [Finset.mem_range, Nat.lt_succ_self, if_true, cf, hf.coeff_natDegree, residueOfNormLeOne_one] at h1
+    simp only [Finset.mem_range, Nat.lt_succ_self, ite_true, cf, hf.coeff_natDegree, residueOfNormLeOne_one] at h1
     exact one_ne_zero h1
   · simp only [q, map_sum, map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X]
     have h0 : residueOfNormLeOne (f.eval w) = 0 := (residueOfNormLeOne_eq_zero_iff hlt.le).2 hlt
@@ -252,7 +252,7 @@ theorem norm_coeff_le_norm_sum_gaussVar_monomials (π'' : D.Kb) (hπ : ‖π''�
     ∑ d ∈ S, MvPolynomial.monomial d (x d * (π'' ^ d.degree)⁻¹)
   have hcoeff : F.coeff d0 = x d0 * (π'' ^ d0.degree)⁻¹ := by
     simp only [F, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-    rw [Finset.sum_ite_eq' S d0, if_pos hd0]
+    rw [Finset.sum_ite_eq' S d0, ite_eq_left hd0]
   have hev : MvPolynomial.eval₂ D.emb D.Y F =
       ∑ d ∈ S, D.emb (x d) * d.prod (fun i n => (D.Y i / D.emb π'') ^ n) := by
     simp only [F, MvPolynomial.eval₂_sum, MvPolynomial.eval₂_monomial]
@@ -365,7 +365,7 @@ theorem existsAlgIndepReductionsCharP_of_coordQuotientIsIntegralCharP (hII : Coo
     rw [e1, Fintype.sum_sigma]
     simp only [apply_ite D.emb, map_zero, ite_mul, zero_mul]
     rw [Finset.sum_eq_single i]
-    · simp only [if_true]
+    · simp only [ite_true]
     · intro j _ hj; simp [hj]
     · simp
   refine ⟨∑ i, n i, A, C, fun i l => ?_, fun i => by rw [hsum i, hz1 i], fun F hF1 hF => ?_⟩
@@ -391,7 +391,7 @@ theorem existsAlgIndepReductionsCharP_of_coordQuotientIsIntegralCharP (hII : Coo
       intro hP0
       have h1 := congrArg (fun Q : MvPolynomial (Fin D.e'') (baseResidueField D) => ((Q.coeff I0 : baseResidueField D) : Desingularization.NonarchimedeanAnalysis.NormResidueField D.KbP)) hP0
       simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero_apply] at h1
-      rw [Finset.sum_ite_eq' F.support I0, if_pos hI0s] at h1
+      rw [Finset.sum_ite_eq' F.support I0, ite_eq_left hI0s] at h1
       have : ‖D.emb (F.coeff I0)‖ < 1 := (residueOfNormLeOne_eq_zero_iff (hx I0 hI0s)).1 h1
       rw [D.emb_iso, hI0] at this; exact lt_irrefl _ this
     exact hP0 ((algebraicIndependent_iff.1 hφ) P hP)
@@ -452,7 +452,7 @@ theorem algebraicIndependent_map_of_algebraicIndependent {k K : Type u} [Field k
       simp [φ]
     rw [e1]; rw [e2] at h1; exact h1
   have hall : Algebra.IsAlgebraic A' (MvPolynomial (Fin e) K) := by
-    haveI : IsDomain A' := inferInstance
+    have : IsDomain A' := inferInstance
     let S := Subalgebra.algebraicClosure A' (MvPolynomial (Fin e) K)
     have hS : ∀ x, x ∈ S := by
       intro x
@@ -566,7 +566,7 @@ theorem algebraicIndependent_of_norm_eval_eq_one (ξ : Kb →+* Om) (hξ : ∀ x
       intro h; apply hd0; exact Subtype.ext (Subtype.ext h)
     rw [← hξ]; exact norm_eq_one_of_norm_sub_lt_one (hF _ (G.coeff d0).1.2 hne) (by rw [hξ]; exact hz1 d0) (hz2 d0)
   have h1 := hind F (fun I => by rw [hcoeff]; split_ifs; exacts [hz1 I, by simp])
-    ⟨d0, by rw [hcoeff, if_pos hd0s, hzd0]⟩
+    ⟨d0, by rw [hcoeff, ite_eq_left hd0s, hzd0]⟩
   have hev : MvPolynomial.eval₂ ξ y F = ∑ d ∈ G.support, ξ (z d) * d.prod (fun i n => y i ^ n) := by
     simp only [F, MvPolynomial.eval₂_sum, MvPolynomial.eval₂_monomial]
   have hag : (((MvPolynomial.aeval ybar G : F₁)) : Om) =
@@ -767,7 +767,7 @@ lemma taylorEval_movingBasis (b : Fin D.e'') : taylorEval D (D.ss b) = D.emb (D.
       intro h; have := congrArg (fun f => f b) h; simp at this
     by_cases h0 : I = 0
     · subst h0
-      simp [coeff_X, coeff_C, hne]
+      simp
     · by_cases h1 : I = Finsupp.single b 1
       · subst h1; simp [coeff_X, coeff_C, Finsupp.degree_single, hne.symm]
       · simp [coeff_X, coeff_C, h0, h1]
@@ -776,7 +776,7 @@ lemma taylorEval_movingBasis (b : Fin D.e'') : taylorEval D (D.ss b) = D.emb (D.
   have hX : Desingularization.NonarchimedeanAnalysis.IsRestricted (D.emb D.π' • (X b : MvPowerSeries (Fin D.e'') D.KbP)) :=
     isRestricted_of_finite_support {Finsupp.single b 1} fun I hI => by simp at hI; simp [coeff_X, hI]
   rw [taylorEval_eq_evalTsum, hT, Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_add (norm_gaussVar_le_one D) (hC _) hX, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C,
-    Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_smul (norm_gaussVar_le_one D), evalTsum_X, gaussVar, mul_div_cancel₀ _ (emb_pseudoUniformizer_ne_zero D)]
+    Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_smul, evalTsum_X, gaussVar, mul_div_cancel₀ _ (emb_pseudoUniformizer_ne_zero D)]
 
 lemma norm_taylorEval_sub_anchor_le (c : D.kst) : ‖taylorEval D c - D.emb (D.al c)‖ ≤ D.ρ' := by
   classical
@@ -792,9 +792,9 @@ lemma norm_taylorEval_sub_anchor_le (c : D.kst) : ‖taylorEval D c - D.emb (D.a
   rw [map_sub, coeff_C]
   by_cases h0 : I = 0
   · subst h0
-    rw [if_pos rfl, coeff_taylorSeries]
+    rw [ite_eq_left rfl, coeff_taylorSeries]
     simp [coeff_zero_eq_constantCoeff_apply, D.tk_c, D.ρ'_pos.le]
-  · rw [if_neg h0, sub_zero]
+  · rw [ite_eq_right h0, sub_zero]
     refine (norm_coeff_taylorSeries_le D c I).trans (pow_le_of_le_one D.ρ'_pos.le D.ρ'_lt.le ?_)
     rwa [Ne, Finsupp.degree_eq_zero_iff]
 
@@ -916,7 +916,7 @@ lemma norm_coeff_le_norm_evalTsum_gaussVar (G : MvPowerSeries (Fin D.e'') D.KbP)
     rw [MvPolynomial.eval₂_monomial, hg]; rfl
   have hcF : F.coeff μ = g μ := by
     rw [MvPolynomial.coeff_sum]; simp only [MvPolynomial.coeff_monomial]
-    rw [Finset.sum_ite_eq', if_pos hμ]
+    rw [Finset.sum_ite_eq', ite_eq_left hμ]
   have hge : t ≤ ‖∑ I ∈ s, coeff I G * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (gaussVar D) I‖ := by
     rw [hfin]; have := norm_coeff_le_norm_eval₂_gaussVar D F μ; rwa [hcF, ← D.emb_iso, ← hg] at this
   have htail : ‖∑' x : {x // x ∉ s}, coeff x.1 G * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (gaussVar D) x.1‖ < t := by
@@ -949,7 +949,7 @@ lemma coeff_phiSeries (i : Fin D.e'') (μ : Fin D.e'' →₀ ℕ) :
   rw [coeff_smul, coeff_taylorSeries, ← map_mul]; congr 1; ring
 
 lemma norm_coeffSum_le_sum_norm (i : Fin D.e'') (μ : Fin D.e'' →₀ ℕ) : ‖coeffSum D a c i μ‖ ≤ ∑ l, ‖a i l‖ :=
-  (norm_sum_le _ _).trans (Finset.sum_le_sum fun l _ => (norm_mul_le _ _).trans
+  (norm_sum_le _ _).trans (Finset.sum_le_sum fun _ _ => (norm_mul_le _ _).trans
     (mul_le_of_le_one_right (norm_nonneg _) (D.al_le _)))
 
 lemma isRestricted_phiSeries (i : Fin D.e'') : Desingularization.NonarchimedeanAnalysis.IsRestricted (phiSeries D a c i) :=
@@ -965,7 +965,7 @@ lemma sum_emb_mul_taylorAnchor_eq_evalTsum_phiSeries [Fact p.Prime] [CharP D.Kb 
 lemma norm_sum_emb_mul_taylorAnchor_eq_one (hΦ : PhiResidueIndep D a c) (i : Fin D.e'') : ‖∑ l, D.emb (a i l) * D.alP (c l)‖ = 1 := by
   classical
   have := hΦ (MvPolynomial.X i) (fun I => by
-      rw [MvPolynomial.coeff_X']; split_ifs <;> simp)
+      rw [MvPolynomial.coeff_X]; split_ifs <;> simp)
     ⟨Finsupp.single i 1, by rw [MvPolynomial.coeff_X]; simp⟩
   rwa [MvPolynomial.eval₂_X] at this
 
@@ -983,6 +983,7 @@ variable {p : ℕ} (D : VisibilityData.{u} p) {L : ℕ} (a : Fin D.e'' → Fin L
   (ξ : D.Kb →+* Om) (hξ : ∀ x, ‖ξ x‖ = ‖x‖) (F₁ : Subfield Om) (hF : ∀ x ∈ F₁, x ≠ 0 → ‖x‖ = 1)
 
 include hF in
+omit [IsUltrametricDist Om] in
 lemma norm_le_one_of_mem {x : Om} (hx : x ∈ F₁) : ‖x‖ ≤ 1 := by
   by_cases h0 : x = 0
   · simp [h0]
@@ -1009,25 +1010,25 @@ noncomputable def residueLiftHom : liftableResidues ξ hξ F₁ hF →+* Desingu
   map_one' := by
     rw [← residueOfNormLeOne_one, ← map_one D.emb]
     refine residueOfNormLeOne_emb_eq_of_eq D ξ hξ (norm_residueLift_le_one D ξ hξ F₁ hF 1) (by simp) ?_
-    rw [residueOfNormLeOne_map_residueLift, map_one]; try simp
+    rw [residueOfNormLeOne_map_residueLift, map_one]; simp
   map_mul' x y := by
     have hx := norm_residueLift_le_one D ξ hξ F₁ hF x; have hy := norm_residueLift_le_one D ξ hξ F₁ hF y
     rw [← residueOfNormLeOne_mul (by rw [D.emb_iso]; exact hx) (by rw [D.emb_iso]; exact hy), ← map_mul]
-    refine residueOfNormLeOne_emb_eq_of_eq D ξ hξ (norm_residueLift_le_one D ξ hξ F₁ hF _) (by rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy) ?_
+    refine residueOfNormLeOne_emb_eq_of_eq D ξ hξ (norm_residueLift_le_one D ξ hξ F₁ hF _) (by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy) ?_
     rw [residueOfNormLeOne_map_residueLift, map_mul, residueOfNormLeOne_mul (by rw [hξ]; exact hx) (by rw [hξ]; exact hy), residueOfNormLeOne_map_residueLift, residueOfNormLeOne_map_residueLift,
       ← residueOfNormLeOne_mul (norm_le_one_of_mem F₁ hF (x : F₁).2) (norm_le_one_of_mem F₁ hF (y : F₁).2)]
-    try simp
+    simp
   map_zero' := by
     rw [← residueOfNormLeOne_zero, ← map_zero D.emb]
     refine residueOfNormLeOne_emb_eq_of_eq D ξ hξ (norm_residueLift_le_one D ξ hξ F₁ hF 0) (by simp) ?_
-    rw [residueOfNormLeOne_map_residueLift, map_zero]; try simp
+    rw [residueOfNormLeOne_map_residueLift, map_zero]; simp
   map_add' x y := by
     have hx := norm_residueLift_le_one D ξ hξ F₁ hF x; have hy := norm_residueLift_le_one D ξ hξ F₁ hF y
     rw [← residueOfNormLeOne_add (by rw [D.emb_iso]; exact hx) (by rw [D.emb_iso]; exact hy), ← map_add]
     refine residueOfNormLeOne_emb_eq_of_eq D ξ hξ (norm_residueLift_le_one D ξ hξ F₁ hF _) (norm_add_le_one hx hy) ?_
     rw [residueOfNormLeOne_map_residueLift, map_add, residueOfNormLeOne_add (by rw [hξ]; exact hx) (by rw [hξ]; exact hy), residueOfNormLeOne_map_residueLift, residueOfNormLeOne_map_residueLift,
       ← residueOfNormLeOne_add (norm_le_one_of_mem F₁ hF (x : F₁).2) (norm_le_one_of_mem F₁ hF (y : F₁).2)]
-    try simp
+    simp
 
 lemma residueLiftHom_apply (x : liftableResidues ξ hξ F₁ hF) : residueLiftHom D ξ hξ F₁ hF x = residueOfNormLeOne (D.emb (residueLift D ξ hξ F₁ hF x)) := rfl
 
@@ -1107,7 +1108,7 @@ theorem algebraicIndependent_of_norm_coeff_sub_lt_one [Fact p.Prime] [CharP D.Kb
     obtain ⟨ν, hν'⟩ := MvPolynomial.ne_zero_iff.mp hG0
     have hν : ν ∈ G.support := MvPolynomial.mem_support_iff.mpr hν'
     refine ⟨ν, ?_⟩
-    rw [hcF, if_pos hν]
+    rw [hcF, ite_eq_left hν]
     have hne : ((G.coeff ν : liftableResidues ξ hξ F₁ hF) : F₁) ≠ 0 := by
       intro h; exact (MvPolynomial.mem_support_iff.mp hν) (Subtype.ext (by simpa using h))
     have h1 : ‖(((G.coeff ν : liftableResidues ξ hξ F₁ hF) : F₁) : Om)‖ = 1 :=
@@ -1144,7 +1145,7 @@ theorem taylorSystem_solutions_finite : TaylorSystemSolutionsFinite.{u} := by
   classical
   intro p _ D hc K1P ρ'' _ L a c hΦ Om _ _ _ _ ξ ξ' y hξ hξ' hclose hy1 hyind
   have hΦ' : PhiResidueIndep D a c := hΦ
-  letI : NontriviallyNormedField Om := { (inferInstance : NormedField Om) with
+  let : NontriviallyNormedField Om := { (inferInstance : NormedField Om) with
     non_trivial := ⟨(ξ D.π')⁻¹, by
       rw [norm_inv, hξ, D.π'_norm]; exact (one_lt_inv₀ D.ρ'_pos).mpr D.ρ'_lt⟩ }
   obtain ⟨F₁, -, hF₁⟩ := Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.triviallyValuedLeCoefficientField_of_isAlgClosed (Ω := Om) (ξ.comp D.al).fieldRange (by

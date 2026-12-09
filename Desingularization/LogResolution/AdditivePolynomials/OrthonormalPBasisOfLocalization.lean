@@ -9,7 +9,7 @@ theorem hasOrthonormalPBasisOfLocalization_of_hasPBasis {p : ℕ} [Fact p.Prime]
   have hp : 0 < p := (Fact.out : p.Prime).pos
   have : NeZero p := ⟨hp.ne'⟩
   have hKC : K'.toSubring ≤ C := haff.2.2.1
-  letI : Algebra (unitBall K'.toSubring ⧸ openUnitBallIdeal K'.toSubring) (unitBall C ⧸ openUnitBallIdeal C) :=
+  let : Algebra (unitBall K'.toSubring ⧸ openUnitBallIdeal K'.toSubring) (unitBall C ⧸ openUnitBallIdeal C) :=
     (residueMap K' C hKC).toAlgebra
   have hFT : Algebra.FiniteType (unitBall K'.toSubring ⧸ openUnitBallIdeal K'.toSubring) (unitBall C ⧸ openUnitBallIdeal C) :=
     finiteType_of_isAffinoidGenerated K' C a haff
@@ -40,7 +40,7 @@ theorem hasOrthonormalPBasisOfLocalization_of_hasPBasis {p : ℕ} [Fact p.Prime]
     fun i => (z0 i : C).2, ?_⟩
   · have h1 := congrArg (fun q => Polynomial.coeff q m) hγf
     simp only [hγ] at h1
-    rw [coeff_residueActionPolynomial, Polynomial.coeff_C, if_neg hm.ne', residueActionCoeff_mk, mk_eq_zero_iff_norm_lt_one, coe_actionCoeffOnBall] at h1
+    rw [coeff_residueActionPolynomial, Polynomial.coeff_C, ite_eq_right hm.ne', residueActionCoeff_mk, mk_eq_zero_iff_norm_lt_one, coe_actionCoeffOnBall] at h1
     exact h1
   refine isOrthonormalPBasisOfRing_closureLocalization P₀ K' C a u hsc hP0 hopb haff f0 hf1 _ (fun i => (z0 i : C).2)
     (fun i => (z0 i).2) ?_ ?_ hf

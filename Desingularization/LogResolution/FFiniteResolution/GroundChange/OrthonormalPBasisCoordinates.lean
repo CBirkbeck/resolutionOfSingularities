@@ -137,11 +137,13 @@ theorem existsOrthonormalPBasisCoordinates_of_isTensorNormFrobeniusPow [CharP k 
     show η (t (Fin.castLE hj m)) = 0
     rw [← htK m, h]; rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem isOrthoPBasisBaseGenerators_of_existsOrthonormalPBasisCoordinates (h : ExistsOrthonormalPBasisCoordinates k p) : IsOrthoPBasisBaseGenerators k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hv hF hsj Y _ hjs tK htK
   obtain ⟨-, -, -, -, h4⟩ := h K P v G η n t s e' j hj hv hF hsj Y hjs
   exact h4 tK htK
 
+omit [Fact (Nat.Prime p)] in
 theorem isPBasis_and_orthogonal_of_existsOrthonormalPBasisCoordinates (h : ExistsOrthonormalPBasisCoordinates k p) : ForallDescentLevel k p .top
     fun {_ P _ _ _ _ _ _ _ η n t j hj} s e' Y => e' = 0 → j = s → j < n →
       ∀ tK : Fin j → Y.T.K', (∀ a, (tK a : P) = η (t (Fin.castLE hj a))) → Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p tK ∧
@@ -176,27 +178,34 @@ open Desingularization.LogResolution.DeckTransformations.RestrictTaylor
 variable {k} {p} {K P : Type u} [Field K] [Algebra k K] [NormedField P] [Algebra k P] [IsUltrametricDist P]
   {η : K →ₐ[k] P} {n n' j m : ℕ} {v : Valuation K ℝ≥0} {G : Ground p K v}
 
+omit [Fact (Nat.Prime p)] in
 private lemma hasSubst_lift (T : HullSetting p η n n' j m G) : HasSubst T.lift :=
   hasSubst_of_constantCoeff_zero (fun a => (T.lift_int a).2)
 
+omit [Fact (Nat.Prime p)] in
 private lemma taylorRestriction_add (T : HullSetting p η n n' j m G) (x y : T.KK) : T.taylorRestriction (x + y) = T.taylorRestriction x + T.taylorRestriction y := by
   simp only [HullSetting.taylorRestriction, map_add, subst_add (hasSubst_lift T)]
 
+omit [Fact (Nat.Prime p)] in
 private lemma taylorRestriction_mul (T : HullSetting p η n n' j m G) (x y : T.KK) : T.taylorRestriction (x * y) = T.taylorRestriction x * T.taylorRestriction y := by
   simp only [HullSetting.taylorRestriction, map_mul, subst_mul (hasSubst_lift T)]
 
+omit [Fact (Nat.Prime p)] in
 private lemma taylorRestriction_sub (T : HullSetting p η n n' j m G) (x y : T.KK) : T.taylorRestriction (x - y) = T.taylorRestriction x - T.taylorRestriction y := by
   simp only [HullSetting.taylorRestriction, map_sub, subst_sub (hasSubst_lift T)]
 
+omit [Fact (Nat.Prime p)] in
 private lemma taylorRestriction_neg (T : HullSetting p η n n' j m G) (x : T.KK) : T.taylorRestriction (-x) = -T.taylorRestriction x := by
   have := taylorRestriction_sub T 0 x
   simp only [zero_sub] at this
   rw [this, HullSetting.taylorRestriction, map_zero, ← coe_substAlgHom (hasSubst_lift T), map_zero, zero_sub]
 
+omit [Fact (Nat.Prime p)] in
 private lemma norm_coeff_taylorRestriction_le (T : HullSetting p η n n' j m G) (x : T.KK) (I : Fin m →₀ ℕ) :
     ‖coeff I (T.taylorRestriction x)‖ ≤ ‖x‖ :=
   norm_coeff_subst_le (fun a => (T.lift_int a).1) (fun a => (T.lift_int a).2) (T.norm_coeff_taylor_le x) I
 
+omit [Fact (Nat.Prime p)] in
 private lemma constantCoeff_taylorRestriction (T : HullSetting p η n n' j m G) (x : T.KK) : constantCoeff (T.taylorRestriction x) = x := by
   rw [HullSetting.taylorRestriction, constantCoeff_subst_of_constantCoeff_eq_zero (fun a => (T.lift_int a).2), T.constantCoeff_taylor]
 
@@ -273,6 +282,7 @@ def FlagBasisIsometryDistLEOne (κ : QuotientKind) : Prop := ForallDescentLevel 
     (g : E.Q ≃ₐ[k] E.Q), IsIsometryFixing (Set.range fun h => E.i (η h)) g →
       WoundFrames.IsFrameDistLE (A.map E.i) (A.map fun x => g (E.i x)) 1
 
+omit [Fact (Nat.Prime p)] in
 theorem isOrthonormalFlagBasis_coeffFrame {K P : Type u} [Field K] [Algebra k K] [NormedField P] [Algebra k P] [IsUltrametricDist P]
     {η : K →ₐ[k] P} {n n' j : ℕ} {v : Valuation K ℝ≥0} {G : Ground p K v} {T : GroundSetting p η n n' j G} (F : CoeffFrame T) :
     IsOrthonormalFlagBasis T.toUltrametricSetting F.h F.A :=

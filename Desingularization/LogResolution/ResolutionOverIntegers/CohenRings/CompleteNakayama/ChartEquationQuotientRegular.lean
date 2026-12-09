@@ -100,7 +100,7 @@ theorem chartEquationQuotientIsRegularComplete : ChartEquationQuotientIsRegularC
   have hId : Ideal.ofList (List.ofFn x) = Ideal.ofList ((I.toList.map (fun i => algebraMap S' L (C.coord i))).map
       (Ideal.Quotient.mk (Ideal.span {algebraMap S' L (C.definingEquation p)}))) := by
     unfold Ideal.ofList; congr 1; ext r
-    simp only [Set.mem_setOf_eq, List.mem_ofFn, List.mem_map, Finset.mem_toList, hI, Finset.mem_image,
+    simp only [Set.mem_ofPred_eq, List.mem_ofFn, List.mem_map, Finset.mem_toList, hI, Finset.mem_image,
       Finset.mem_univ, true_and, hxdef]
     constructor
     · rintro ⟨k, rfl⟩; exact ⟨_, ⟨ι k, ⟨k, rfl⟩, rfl⟩, rfl⟩

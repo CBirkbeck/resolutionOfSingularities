@@ -26,13 +26,15 @@ theorem ne_zero_of_isDistinguished (V : PerfectCompleteValuation p O) {ξ : Witt
     zero_mul, add_zero, WittVector.teichmuller_coeff_zero, WittVector.zero_coeff] at h1
   subst h1
   rw [WittVector.teichmuller_zero, zero_add] at h0
-  exact WittVector.p_nonzero p O ((IsUnit.mul_left_eq_zero hw).1 h0)
+  exact WittVector.p_ne_zero p O ((IsUnit.mul_left_eq_zero hw).1 h0)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_distinguishedPowerSeries {n : ℕ} (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     ψ (distinguishedPowerSeries π₀ h) = (p : WittVector p O) - WittVector.teichmuller p π₀ * ψ h := by
   simp [distinguishedPowerSeries, map_sub, map_mul, AlgHom.commutes]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_algebraMap {n : ℕ} (x : WittVector p O) :
     constantCoeff (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x) = x := by
   rw [← MvPowerSeries.c_eq_algebraMap, constantCoeff_C]
@@ -42,6 +44,7 @@ noncomputable def constantCoeffAlgHom (n : ℕ) :
   { (constantCoeff : MvPowerSeries (Fin n) (WittVector p O) →+* WittVector p O) with
     commutes' := fun x => constantCoeff_algebraMap x }
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeffAlgHom_apply {n : ℕ} (f : MvPowerSeries (Fin n) (WittVector p O)) :
     constantCoeffAlgHom n f = constantCoeff f := rfl
 
@@ -50,6 +53,7 @@ theorem isOpenUnitBallPoint_constantCoeffAlgHom (V : PerfectCompleteValuation p 
   · simp only [Pi.zero_apply, map_zero]; exact zero_lt_one
   · rw [constantCoeffAlgHom_apply, constantCoeff_X, Pi.zero_apply, WittVector.teichmuller_zero]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_single_one_mul {n : ℕ} (i : Fin n) (F K : MvPowerSeries (Fin n) (WittVector p O)) :
     coeff (Finsupp.single i 1) (F * K) =
       constantCoeff F * coeff (Finsupp.single i 1) K +
@@ -75,7 +79,7 @@ theorem exists_eq_sum_X_mul_of_constantCoeff_eq_zero {R : Type*} [CommRing R] {n
     · subst hm
       rw [coeff_zero_eq_constantCoeff_apply, hg]
       refine (Finset.sum_eq_zero fun i _ => ?_).symm
-      rw [if_neg]
+      rw [ite_eq_right]
       rw [Finsupp.single_le_iff]; simp
     · have hne : m.support.Nonempty := Finsupp.support_nonempty_iff.2 hm
       have hi0 : m (m.support.min' hne) ≠ 0 :=
@@ -86,7 +90,7 @@ theorem exists_eq_sum_X_mul_of_constantCoeff_eq_zero {R : Type*} [CommRing R] {n
       rw [Finset.sum_eq_single (m.support.min' hne)]
       · have hle : Finsupp.single (m.support.min' hne) 1 ≤ m := by
           rw [Finsupp.single_le_iff]; omega
-        rw [if_pos hle, if_pos, tsub_add_cancel_of_le hle]
+        rw [ite_eq_left hle, ite_eq_left, tsub_add_cancel_of_le hle]
         intro j hj
         simp [(ne_of_lt hj).symm, hlt j hj]
       · intro i _ hi

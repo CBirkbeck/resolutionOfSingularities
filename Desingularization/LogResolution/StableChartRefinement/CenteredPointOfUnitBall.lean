@@ -98,6 +98,7 @@ theorem isCenteredPoint_of_isInUnitBallOf {S : Subalgebra k Ω} {r : ℕ} {x : F
   · rw [e]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le h1 (hS.1.choose_spec.2 f |>.trans hS.1.choose_spec.1.le))
   · rw [e]; exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt (h2 hl) (hS.1.choose_spec.2 f |>.trans_lt hS.1.choose_spec.1))
 
+omit [IsUltrametricDist Ω] in
 theorem isCenteredPoint_of_forall_exists_eq {S : Subalgebra k Ω} {r r' : ℕ} {x : Fin r → Ω} {y : Fin r' → Ω} (h : ∀ i, ∃ j, x i = y j)
     {π : S →ₐ[k] Ω} (hπ : IsCentredPoint S y π) : IsCentredPoint S x π :=
   ⟨hπ.1, fun i f hf => by obtain ⟨j, hj⟩ := h i; rw [hj] at hf ⊢; exact hπ.2 j f hf⟩

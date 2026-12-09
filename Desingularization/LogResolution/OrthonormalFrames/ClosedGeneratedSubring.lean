@@ -13,14 +13,18 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Alg
 def closedGeneratedSubring (T : UltrametricSetting p η n n' j) : Subring P :=
   (Subring.closure ((T.K' : Set P) ∪ Set.range η)).topologicalClosure
 
+omit [Fact (Nat.Prime p)] in
 lemma coe_closedGeneratedSubring (T : UltrametricSetting p η n n' j) : (closedGeneratedSubring T : Set P) = T.adjoinRangeClosure := rfl
 
+omit [Fact (Nat.Prime p)] in
 lemma isClosed_closedGeneratedSubring (T : UltrametricSetting p η n n' j) : IsClosed (closedGeneratedSubring T : Set P) :=
   Subring.isClosed_topologicalClosure _
 
-lemma mem_closedGeneratedSubring_of_mem_coeffField (T : UltrametricSetting p η n n' j) : ∀ c ∈ T.K', c ∈ closedGeneratedSubring T := fun c hc =>
+omit [Fact (Nat.Prime p)] in
+lemma mem_closedGeneratedSubring_of_mem_coeffField (T : UltrametricSetting p η n n' j) : ∀ c ∈ T.K', c ∈ closedGeneratedSubring T := fun _ hc =>
   Subring.le_topologicalClosure _ (Subring.subset_closure (Or.inl hc))
 
+omit [Fact (Nat.Prime p)] in
 lemma evalSeriesVia_eq_evalTsum_map (T : UltrametricSetting p η n n' j) {M : ℕ} (x : Fin M → P) (c : MvPowerSeries (Fin M) T.K') :
     evalSeriesVia T.K'.subtype x c = Desingularization.NonarchimedeanAnalysis.evalTsum x (MvPowerSeries.map T.K'.subtype c) := by
   simp only [evalSeriesVia, Desingularization.NonarchimedeanAnalysis.evalTsum, monomialValue, MvPowerSeries.coeff_map]

@@ -5,22 +5,26 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} {G : TorusGrading k K j}
 
+omit [FaithfulSMul k K] in
 theorem exists_sum_piece_of_mem {A : Subalgebra k K} (hA : G.IsHomogeneous A) {x : K} (hx : x ∈ A) :
     ∃ (s : Finset (Fin j → ℤ)) (c : (Fin j → ℤ) → K), (∀ l, c l ∈ G.pc l ∧ c l ∈ A) ∧ x = ∑ l ∈ s, c l := by
   have h1 := hA (show x ∈ Subalgebra.toSubmodule A from hx)
   obtain ⟨f, hf, rfl⟩ := (Submodule.mem_iSup_iff_exists_finsupp _ _).1 h1
   exact ⟨f.support, f, fun l => ⟨(hf l).1, (hf l).2⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem fieldTwist_sum (t : Fin j → kˣ) (s : Finset (Fin j → ℤ)) (c : (Fin j → ℤ) → K) (hc : ∀ l, c l ∈ G.pc l) :
     fieldTwist G t (∑ l ∈ s, c l) = ∑ l ∈ s, character l t • c l := by
   rw [map_sum]
   exact Finset.sum_congr rfl fun l _ => fieldTwist_of_mem_piece G t (hc l)
 
+omit [FaithfulSMul k K] in
 theorem fieldTwist_mem_of_isHomogeneous {A : Subalgebra k K} (hA : G.IsHomogeneous A) (t : Fin j → kˣ) {a : K} (ha : a ∈ A) : fieldTwist G t a ∈ A := by
   obtain ⟨s, c, hc, rfl⟩ := exists_sum_piece_of_mem hA ha
   rw [fieldTwist_sum t s c fun l => (hc l).1]
   exact Subalgebra.sum_mem _ fun l _ => A.smul_mem (hc l).2 _
 
+omit [FaithfulSMul k K] in
 theorem isIntegral_fieldTwist {A : Subalgebra k K} (hA : G.IsHomogeneous A) (t : Fin j → kˣ) {x : K} (hx : IsIntegral A x) :
     IsIntegral A (fieldTwist G t x) :=
   IsIntegral.map_of_comp_eq ((fieldTwist G t).restrict A A fun _ ha => fieldTwist_mem_of_isHomogeneous hA t ha) (fieldTwist G t)
@@ -131,7 +135,7 @@ theorem normalizationInvariant_of_infinite_units {k : Type u} [CommRing k] [IsDo
       · rw [DFinsupp.support_eq_empty.1 hr0]
         simp only [DirectSum.zero_apply, ZeroMemClass.coe_zero, zero_mul]
         exact Subalgebra.zero_mem _
-      obtain ⟨L, hLs, hL⟩ := Finset.exists_max_image r.support toLex (Finset.nonempty_iff_ne_empty.2 hr0)
+      obtain ⟨L, hLs, hL⟩ := Finset.exists_max_image r.support toLex (Finset.ne_empty_iff_nonempty.1 hr0)
       have hy := key x hx r hr L hL
       by_cases haL : a = L
       · subst haL

@@ -132,7 +132,7 @@ theorem specWordAtSemiInvariant_of_exists_setup (h1 : ExistsSetupWithHenselianIn
     rw [evalAtPoint_paramsSnoc_rename, St.hP₀, hv] at this
     exact_mod_cast this
   have isoP : ∀ {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ}, FormalFlows.IsPointOverValuation v' P → ∀ f, ‖P f‖ = v f := fun hP f => by
-    rw [hv, ← hP f, coe_nnnorm]
+    rw [hv, ← hP f, coe_nnNorm]
   obtain ⟨ℓ, hℓ⟩ := Desingularization.SemistableReduction.EquivariantActions.ParameterSnoc.exists_henselianPointAction_eq_transportedPoint h2 hv hr hinf St.Ũ St.B hŨ A hG (fun f hf => (hHV f hf).1) α
     hαle hα1
   obtain ⟨ℓi, hℓi⟩ := Desingularization.SemistableReduction.EquivariantActions.ParameterSnoc.exists_henselianPointAction_eq_transportedPoint h2 hv hr hinf St.Ũ B' hŨ A hG

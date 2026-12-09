@@ -47,6 +47,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetheria
 variable {L M : Type u} [Field L] [Algebra Λ L] [FaithfulSMul Λ L] [Field M] [Algebra Λ M] [FaithfulSMul Λ M]
   {ξ : Subalgebra Λ L} (ρ : ξ →ₐ[Λ] M)
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.isIntegral_apply {B : Subalgebra Λ L} (hB : B ≤ ξ) (x : ξ) (hx : IsIntegral B (x : L)) :
     IsIntegral (imageOfInter ρ B) (ρ x) := by
   obtain ⟨p, hm, hp⟩ := hx
@@ -65,11 +66,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h2 : ρ.toRingHom (p.eval₂ ψ x) = 0 := by rw [h0, map_zero]
   exact this.symm.trans h2
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.imageOfInter_normalization_le {B : Subalgebra Λ L} (hB : B ≤ ξ) : imageOfInter ρ (normalization B) ≤ normalization (imageOfInter ρ B) := by
   intro y hy
   obtain ⟨x, hx, rfl⟩ := (mem_imageOfInter_iff ρ).1 hy
   exact mem_normalization.2 (isIntegral_apply ρ hB x (mem_normalization.1 hx))
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.mem_preimageOfSubalgebra_of_isIntegral (hξ : ∀ x : L, IsIntegral ξ x → x ∈ ξ) {S : Subalgebra Λ M} (hS : ∀ y : M, IsIntegral S y → y ∈ S) :
     ∀ x : L, IsIntegral (preimageOfSubalgebra ρ S) x → x ∈ preimageOfSubalgebra ρ S := by
   intro x hx
@@ -81,6 +84,7 @@ section
 variable {ρ} (hker : ∀ x : ξ, ρ x = 0 ↔ ¬ IsUnitIn ξ (x : L))
 include hker
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ M] [FaithfulSMul Λ L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.imageOfInter_le_of_mem_spec {chart R0 : Subalgebra Λ L} {R : Subalgebra Λ M} (hR0 : R0 ∈ spec chart) (hR0ξ : R0 ≤ ξ)
     (hA0R : imageOfInter ρ chart ≤ R) (hu : ∀ b : ξ, (b : L) ∈ chart → IsUnitIn R0 (b : L) → IsUnitIn R (ρ b)) : imageOfInter ρ R0 ≤ R := by
   have hA0ξ : chart ≤ ξ := (NormalAffineChart.le_of_mem_spec hR0).trans hR0ξ
@@ -88,11 +92,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨x, hx, rfl⟩ := (mem_imageOfInter_iff ρ).1 hy
   obtain ⟨a, ha, b, hb, hub, hx'⟩ := (NormalAffineChart.mem_spec_iff.1 hR0).2.2 _ hx
   have hbξ : IsUnitIn ξ b := NormalAffineChart.IsUnitIn.mono hR0ξ hub
-  have hq : x = ⟨((⟨a, hA0ξ ha⟩ : ξ) : L) / ((⟨b, hA0ξ hb⟩ : ξ) : L), by simpa [← hx'] using x.2⟩ :=
+  have hq : x = ⟨((⟨a, hA0ξ ha⟩ : ξ) : L) / ((⟨b, hA0ξ hb⟩ : ξ) : L), by simp [← hx']⟩ :=
     Subtype.ext (by simpa using hx')
   rw [hq, apply_div hker ⟨a, hA0ξ ha⟩ ⟨b, hA0ξ hb⟩ hbξ, div_eq_mul_inv]
   exact mul_mem (hA0R (apply_mem_imageOfInter ρ _ ha)) (hu ⟨b, hA0ξ hb⟩ hb hub).2.2
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.imageOfInter_adjoin_div_le {J : IdealSheaf Λ L} {R0 : Subalgebra Λ L} {C : Subalgebra Λ M} (j0 : ξ) (hu : IsUnitIn ξ (j0 : L))
     (hB0 : Algebra.adjoin Λ ((R0 : Set L) ∪ (fun f => f / (j0 : L)) '' J R0) ≤ ξ)
     (hR0C : imageOfInter ρ R0 ≤ C) (hJC : ∀ x : ξ, (x : L) ∈ J R0 → ρ x / ρ j0 ∈ C) :
@@ -129,6 +134,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact mul_mem (iha _) (ihb _)
 end
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.isUnitIn_of_one_mem_spanIn {V : PointSpace Λ L} (hV : IsNormalVariety V) {J : IdealSheaf Λ L} (hJ : IsCoherentIdeal V J) (hξV : ξ ∈ V)
     (h1 : (1 : L) ∈ spanIn ξ (J ξ)) {R0 : Subalgebra Λ L} (hR0 : R0 ∈ V) (hle : R0 ≤ ξ) {j0 : L}
     (hj0 : j0 ∈ J R0) (hne : j0 ≠ 0) (hdiv : ∀ f ∈ J R0, f / j0 ∈ ξ) : IsUnitIn ξ j0 := by

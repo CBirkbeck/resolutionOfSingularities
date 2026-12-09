@@ -10,7 +10,7 @@ def unitBallSubalgebra {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametric
     (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) (M : IntermediateField k Ω) : Subalgebra k Ω where
   carrier := {f | f ∈ M ∧ ‖f‖ ≤ 1}
   mul_mem' {a b} ha hb := ⟨M.mul_mem ha.1 hb.1, by
-    rw [norm_mul]; exact mul_le_one₀ ha.2 (norm_nonneg _) hb.2⟩
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha.2).trans hb.2⟩
   add_mem' {a b} ha hb := ⟨M.add_mem ha.1 hb.1,
     (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ha.2 hb.2)⟩
   algebraMap_mem' c := ⟨M.algebraMap_mem c, by

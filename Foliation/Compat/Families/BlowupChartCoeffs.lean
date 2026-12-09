@@ -1,9 +1,0 @@
-import Foliation.Compat.Families.CoeffPreservationNormalization
-import Foliation.Compat.Families.NonUnitCoeffs
-import Desingularization.SemistableReduction.SeriesFamilies.BlowupChartCoeffs
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

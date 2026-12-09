@@ -42,11 +42,13 @@ theorem mem_piece_zero (G : TorusGrading k K 0) (f : K) : f ∈ G.pc 0 := by
 
 variable [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneousIdeal_unitIdeal {j : ℕ} (G : TorusGrading k K j) (V : PointSpace k K) : G.IsHomogeneousIdeal V unitIdeal :=
   fun A _ _ _ => ⟨{1}, Set.singleton_subset_iff.2 A.one_mem,
     fun f hf => ⟨0, by rw [Set.mem_singleton_iff.1 hf]; exact G.one⟩,
     fun R _ => (ToricResolution.SimplicialReduction.spanIn_singleton_one R).symm⟩
 
+omit [FaithfulSMul k K] in
 theorem prodAffineSpace_fin_zero (X : PointSpace k K) (hX : IsNormalVariety X) (v : Fin 0 → K) : prodAffineSpace (K' := K) X v = X := by
   have key : ∀ A : Subalgebra k K,
       Algebra.adjoin k (((mapToExtensionField (K' := K) A : Subalgebra k K) : Set K) ∪ Set.range v) = A := fun A => by
@@ -59,6 +61,7 @@ theorem prodAffineSpace_fin_zero (X : PointSpace k K) (hX : IsNormalVariety X) (
     obtain ⟨A, hA, hRA, hAX⟩ := ToricResolution.SimplicialReduction.exists_isNormalAffineChart_mem_spec_subset hX hR
     exact ⟨A, hA, hAX, by rw [key]; exact hRA⟩
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_unitIdeal_of_fin_zero (X : PointSpace k K) (hX : IsNormalVariety X) (π : IdealSheaf k K) (hπ : IsCoherentIdeal X π) (v : Fin 0 → K)
     (R' : Subalgebra k K) : IsMonomialIdealAt (productBoundaryIdeal (K' := K) X π v) unitIdeal R' := by
   have hsub : productBoundaryIdeal (K' := K) X π v R' ⊆ R' := by

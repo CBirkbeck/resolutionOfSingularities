@@ -28,7 +28,7 @@ theorem pushDown_ratRank_lowerBound : PushedRatRankLowerBound (X := X) (Y := Y) 
     have := hK (f i) (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
     rw [← hf i]; exact NNReal.eq (by simpa using this)
   have hb : BddAbove {m | ∃ x : Fin m → ϑ.fieldRange, Desingularization.MultiplicativelyIndependentValues (Desingularization.restrict (normValuation Ω) ϑ.fieldRange) x} :=
-    ⟨_, fun m ⟨y, hy⟩ => Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.le_of_monomialValuesSpan C₂'.valIndep.1 (monomialValuesSpan_of_isSpecialisationAt Z j hj hZ hA₂ hC₂ hP hT) y hy⟩
+    ⟨_, fun m ⟨y, hy⟩ => Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.le_of_monomialValuesSpan C₂'.valIndep.1 (monomialValuesSpan_of_isSpecialisationAt Z j hj hZ hA₂ hC₂ hP hT) y hy⟩
   unfold Desingularization.rationalRank
   apply le_csSup hb
   refine ⟨fun i => ⟨ϑ (f i), AlgHom.mem_fieldRange.2 ⟨f i, rfl⟩⟩, (Desingularization.LogResolution.Henselization.AbhyankarIndependence.multiplicativelyIndependentValues_restrict_iff _).2 ⟨?_, ?_⟩⟩

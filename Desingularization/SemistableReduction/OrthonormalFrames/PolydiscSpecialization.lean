@@ -53,7 +53,7 @@ noncomputable def evalUnitPolydisc (ω : Fin m → P) (hω : ∀ l, ‖ω l‖ �
 noncomputable def specialization (hG : AffinoidFrames.IsGaussVariables P w) (ω : Fin m → P) (hω : ∀ l, ‖ω l‖ ≤ 1) :
     (evalAtPoint hG).range →+* P :=
   (evalUnitPolydisc ω hω).comp (RingEquiv.ofBijective (evalAtPoint hG).rangeRestrict
-    ⟨fun a b h => evalAtPoint_injective hG (congrArg Subtype.val h),
+    ⟨fun _ _ h => evalAtPoint_injective hG (congrArg Subtype.val h),
       (evalAtPoint hG).rangeRestrict_surjective⟩).symm.toRingHom
 
 lemma specialization_apply (hG : AffinoidFrames.IsGaussVariables P w) (ω : Fin m → P) (hω : ∀ l, ‖ω l‖ ≤ 1) (c : restrictedSubring P m)
@@ -79,7 +79,7 @@ noncomputable def liftOfCoeffMem (F : H[X]) : T[X] := by
 
 lemma liftOfCoeffMem_map_subtype (F : H[X]) (hF : ∀ i, F.coeff i ∈ T) : (liftOfCoeffMem T F).map T.subtype = F := by
   classical
-  apply Polynomial.ext
+  refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
   intro i
   rw [coeff_map, liftOfCoeffMem, finsetSum_coeff]
   simp only [Polynomial.coeff_monomial_apply]

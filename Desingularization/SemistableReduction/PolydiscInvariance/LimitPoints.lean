@@ -39,6 +39,7 @@ theorem mem_henselization_iff_isSeparable_and_isLimitOf {F : IntermediateField k
     rw [← NNReal.coe_lt_coe, coe_normValuation]
     exact hlt
 
+omit [IsUltrametricDist Ω] in
 theorem isLimitOf_of_mem {F : IntermediateField k Ω} {x : Ω} (hx : x ∈ F) : IsLimitOf F x :=
   fun ε hε => ⟨x, hx, by simpa using hε⟩
 

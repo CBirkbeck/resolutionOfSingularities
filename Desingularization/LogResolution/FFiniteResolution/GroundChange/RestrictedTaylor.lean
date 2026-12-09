@@ -204,8 +204,7 @@ theorem exists_inFrobeniusSpan_of_hullSetting [CharP K p] (T : HullSetting p η 
 end
 
 theorem isTensorNormFrobeniusPow {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] : IsTensorNormFrobeniusPow k p := by
-  intro K P _ _ _ _ _ η n n' j m v G T _ D
-  intro r x y hx hy c hc
+  intro K P _ _ _ _ _ η n n' j m v G T _ D r x y hx hy c hc
   classical
   have : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
   set L := η.fieldRange.toSubfield with hL

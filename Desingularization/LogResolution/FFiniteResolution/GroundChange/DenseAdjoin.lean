@@ -94,7 +94,7 @@ theorem isWound_image_linearSubst_diagonal {κ : Type u} [Field κ] (d : Fin m �
     rw [hent, Polynomial.mul_coeff_zero, Polynomial.mul_coeff_zero, this]
     rw [Matrix.one_apply]
     split_ifs with hal
-    · subst hal; rw [mul_one, ← Polynomial.mul_coeff_zero, hinv, Polynomial.coeff_one_zero]
+    · subst hal; rw [mul_one, ← Polynomial.mul_coeff_zero, hinv, AddMonoidAlgebra.coeff_one_zero]
     · rw [mul_zero, zero_mul]
   have h1 := hW γ' hStab h0'
   refine Matrix.ext fun a l => ?_
@@ -103,7 +103,7 @@ theorem isWound_image_linearSubst_diagonal {κ : Type u} [Field κ] (d : Fin m �
   rw [Matrix.one_apply]
   split_ifs with hal
   · subst hal; exact hS.1.1 a
-  · rw [if_neg hal] at this
+  · rw [ite_eq_right hal] at this
     rcases mul_eq_zero.1 this with h | h
     · rcases mul_eq_zero.1 h with h' | h'
       · exact absurd h' (hφ0 _ (hd a))
@@ -229,12 +229,13 @@ private lemma norm_sub_le_max (a b : N) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ :=
 private lemma norm_sub_eq_max_of_norm_ne (a b : N) (h : ‖a‖ ≠ ‖b‖) : ‖a - b‖ = max ‖a‖ ‖b‖ := by
   rw [sub_eq_add_neg, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rwa [norm_neg]), norm_neg]
 
+omit [IsUltrametricDist N] in
 private lemma norm_eq_one_of_mem (hC : IsTriviallyNormed C) {c : N} (hc : c ∈ C) (hc0 : c ≠ 0) : ‖c‖ = 1 := hC c hc hc0
 
 private def HasLeadingTerm (C : Subfield N) (T x : N) (k : ℤ) (c : N) : Prop :=
   c ∈ C ∧ c ≠ 0 ∧ ‖x - c * T ^ k‖ < ‖T‖ ^ k
 
-private lemma norm_eq_norm_zpow_of_hasLeadingTerm (hC : IsTriviallyNormed C) (hT0 : 0 < ‖T‖) {x : N} {k : ℤ} {c : N} (h : HasLeadingTerm C T x k c) :
+private lemma norm_eq_norm_zpow_of_hasLeadingTerm (hC : IsTriviallyNormed C) (_ : 0 < ‖T‖) {x : N} {k : ℤ} {c : N} (h : HasLeadingTerm C T x k c) :
     ‖x‖ = ‖T‖ ^ k := by
   have h1 : ‖c * T ^ k‖ = ‖T‖ ^ k := by rw [norm_mul, norm_eq_one_of_mem hC h.1 h.2.1, one_mul, norm_zpow]
   have e : x = (x - c * T ^ k) + c * T ^ k := by ring
@@ -296,6 +297,7 @@ private lemma hasLeadingTerm_div (hC : IsTriviallyNormed C) (hT0 : 0 < ‖T‖) 
         norm_sub_le_max _ _
     _ < ‖T‖ ^ i := max_lt hy.2.2 hA
 
+omit [IsUltrametricDist N] in
 private lemma closure_union_singleton_le_range_aeval (T : N) :
     Subring.closure ((C : Set N) ∪ {T}) ≤ (Polynomial.aeval (R := C) T).range.toSubring := by
   rw [Subring.closure_le]
@@ -367,6 +369,7 @@ theorem exists_norm_sub_mul_zpow_lt_of_norm_le_zpow {C E : Subfield N} {T : N} (
 
 end
 
+omit [IsUltrametricDist N] in
 theorem exists_nontrivial_relation_of_finrank_lt {E : Subfield N} (K1 : IntermediateField E N) [FiniteDimensional E K1] (m : ℕ)
     (hm : Module.finrank E K1 < m) (v : Fin m → N) (hv : ∀ i, v i ∈ K1) :
     ∃ e : Fin m → N, (∀ i, e i ∈ E) ∧ (∃ i, e i ≠ 0) ∧ ∑ i, e i * v i = 0 := by
@@ -457,6 +460,7 @@ theorem sum_ne_zero_of_norm_ne {m : ℕ} (f : Fin m → N) (hne : ∃ i, f i ≠
   rw [h0, norm_zero] at this
   exact hpos.ne this
 
+omit [IsUltrametricDist N] in
 private lemma norm_coeff_map_subtype_le_one {C : Subfield N} (hC : IsTriviallyNormed C) (h : C[X]) (i : ℕ) :
     ‖(h.map C.subtype).coeff i‖ ≤ 1 := by
   rw [coeff_map]
@@ -464,6 +468,7 @@ private lemma norm_coeff_map_subtype_le_one {C : Subfield N} (hC : IsTriviallyNo
   · rw [h0, norm_zero]; exact zero_le_one
   · exact (hC _ (h.coeff i).2 h0).le
 
+omit [IsUltrametricDist N] in
 private lemma coeff_map_subtype_mem {C K' : Subfield N} (hCK : (C : Set N) ⊆ K') (h : C[X]) (i : ℕ) :
     (h.map C.subtype).coeff i ∈ K' := by
   rw [coeff_map]; exact hCK (h.coeff i).2
@@ -560,12 +565,12 @@ theorem exists_simpleRoot_mem_norm_sub_lt_one (p : ℕ) [Fact p.Prime] [Complete
     have hJ0 : hJp ≠ 0 := by
       intro h
       have := hcoef q.natDegree
-      rw [h, coeff_zero, if_pos (Nat.lt_succ_self _)] at this
+      rw [h, coeff_zero, ite_eq_left (Nat.lt_succ_self _)] at this
       exact hJ this.symm
     have hJdeg : hJp.natDegree ≤ q.natDegree := by
       rw [natDegree_le_iff_coeff_eq_zero]
       intro m hm
-      rw [hcoef, if_neg]
+      rw [hcoef, ite_eq_right]
       have : q.natDegree < m := by exact_mod_cast hm
       omega
     have hJe : (hJp.map ι).eval a = s J := by
@@ -688,6 +693,7 @@ end
 section
 variable {K' : Subfield N} {T π : N}
 
+omit [IsUltrametricDist N] in
 lemma norm_sum_mul_div_pow_eq_iSup (hG : HasGaussNorm K' T) (hπ : π ∈ K') (hπn : ‖π‖ = ‖T‖) (hT0 : 0 < ‖T‖) (n : ℕ) (b : Fin n → N)
     (hb : ∀ i, b i ∈ K') : ‖∑ i, b i * (T / π) ^ (i : ℕ)‖ = ⨆ i, ‖b i‖ := by
   have := hG n (fun i => ⟨b i * π⁻¹ ^ (i : ℕ), K'.mul_mem (hb i) (K'.pow_mem (K'.inv_mem hπ) _)⟩)
@@ -860,7 +866,7 @@ end
 end GaussValuationSubring
 
 open Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.LaurentLeadingTerm.GaussValuationSubring in
-theorem exists_mem_norm_sub_lt_one_of_norm_eval_lt_one {K' : Subfield N} {T : N} (hG : HasGaussNorm K' T) (hD : IsDenseAdjoin K' T) (hT0 : 0 < ‖T‖) (hT1 : ‖T‖ < 1)
+theorem exists_mem_norm_sub_lt_one_of_norm_eval_lt_one {K' : Subfield N} {T : N} (hG : HasGaussNorm K' T) (hD : IsDenseAdjoin K' T) (hT0 : 0 < ‖T‖) (_ : ‖T‖ < 1)
     {π : N} (hπ : π ∈ K') (hπn : ‖π‖ = ‖T‖) {y : N} (hy : ‖y‖ ≤ 1) (g : N[X])
     (hg : ∀ i, g.coeff i ∈ K' ∧ ‖g.coeff i‖ ≤ 1) (hg1 : ∃ i, ‖g.coeff i‖ = 1) (hgy : ‖g.eval y‖ < 1) :
     ∃ a ∈ K', ‖y - a‖ < 1 := by
@@ -944,8 +950,8 @@ theorem exists_mem_norm_sub_lt_one_of_norm_eval_lt_one {K' : Subfield N} {T : N}
   rw [e]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hyz hza)
 
 open Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.LaurentLeadingTerm.GaussValuationSubring in
-theorem one_le_norm_pow_sub_mul_zpow_of_not_dvd {K' : Subfield N} {T : N} (hG : HasGaussNorm K' T) (hD : IsDenseAdjoin K' T) (hT0 : 0 < ‖T‖) (hT1 : ‖T‖ < 1)
-    {π : N} (hπ : π ∈ K') (hπn : ‖π‖ = ‖T‖) {w : N} (hw : ‖w‖ ≤ 1) (e : ℕ) (k : ℤ) {a : N} (ha : a ∈ K')
+theorem one_le_norm_pow_sub_mul_zpow_of_not_dvd {K' : Subfield N} {T : N} (hG : HasGaussNorm K' T) (hD : IsDenseAdjoin K' T) (hT0 : 0 < ‖T‖) (_ : ‖T‖ < 1)
+    {π : N} (hπ : π ∈ K') (hπn : ‖π‖ = ‖T‖) {w : N} (_ : ‖w‖ ≤ 1) (e : ℕ) (k : ℤ) {a : N} (ha : a ∈ K')
     (ha1 : ‖a‖ = 1) (hek : ¬ (e : ℤ) ∣ k) : 1 ≤ ‖w ^ e - a * (T / π) ^ k‖ := by
   by_contra hlt
   push Not at hlt
@@ -1056,21 +1062,27 @@ section
 variable {p : ℕ} {K' C : Subfield N} {T : N} {es : ℕ} {tC : Fin es → C} {tK : Fin es → K'}
   {E : Subfield N} {K1 : IntermediateField E N}
 
+omit [IsUltrametricDist N] in
 theorem DenseGaussHypotheses.mem_completedAdjoin_of_mem_constants (H : DenseGaussHypotheses p K' C T tC tK E K1) {x : N} (hx : x ∈ C) : x ∈ E := by
   have : x ∈ (E : Set N) := by
     rw [H.hE]; exact subset_closure (Subfield.subset_closure (Or.inl hx))
   exact this
 
+omit [IsUltrametricDist N] in
 theorem DenseGaussHypotheses.generator_mem_completedAdjoin (H : DenseGaussHypotheses p K' C T tC tK E K1) : T ∈ E := by
   have : T ∈ (E : Set N) := by
     rw [H.hE]; exact subset_closure (Subfield.subset_closure (Or.inr rfl))
   exact this
 
+omit [IsUltrametricDist N] in
 theorem mem_extension_of_mem_completedAdjoin {x : N} (hx : x ∈ E) : x ∈ K1 := K1.algebraMap_mem ⟨x, hx⟩
 
+omit [IsUltrametricDist N] in
 theorem DenseGaussHypotheses.mem_extension_of_mem_constants (H : DenseGaussHypotheses p K' C T tC tK E K1) {x : N} (hx : x ∈ C) : x ∈ K1 := mem_extension_of_mem_completedAdjoin (H.mem_completedAdjoin_of_mem_constants hx)
+omit [IsUltrametricDist N] in
 theorem DenseGaussHypotheses.generator_mem_extension (H : DenseGaussHypotheses p K' C T tC tK E K1) : T ∈ K1 := mem_extension_of_mem_completedAdjoin H.generator_mem_completedAdjoin
 
+omit [IsUltrametricDist N] in
 theorem DenseGaussHypotheses.norm_le_one_of_mem (H : DenseGaussHypotheses p K' C T tC tK E K1) {x : N} (hx : x ∈ C) : ‖x‖ ≤ 1 := by
   by_cases h : x = 0
   · simp [h]
@@ -1109,18 +1121,21 @@ theorem DenseGaussHypotheses.exists_constants_norm_sum_lt_one_of_sum_eq_zero (H 
 noncomputable def polyOfCoeffs (C : Subfield N) {m : ℕ} (c : Fin m → N) (hc : ∀ i, c i ∈ C) : C[X] :=
   ∑ i : Fin m, Polynomial.monomial (i : ℕ) (⟨c i, hc i⟩ : C)
 
+omit [IsUltrametricDist N] in
 theorem polyOfCoeffs_coeff (C : Subfield N) {m : ℕ} (c : Fin m → N) (hc : ∀ i, c i ∈ C) (i : Fin m) :
     ((polyOfCoeffs C c hc).coeff i : N) = c i := by
   simp only [polyOfCoeffs, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
   rw [Finset.sum_eq_single i]
   · simp
-  · intro j _ hj; rw [if_neg (fun h => hj (Fin.ext h))]
+  · intro j _ hj; rw [ite_eq_right (fun h => hj (Fin.ext h))]
   · intro h; exact absurd (Finset.mem_univ i) h
 
+omit [IsUltrametricDist N] in
 theorem polyOfCoeffs_eval (C : Subfield N) {m : ℕ} (c : Fin m → N) (hc : ∀ i, c i ∈ C) (y : N) :
     ((polyOfCoeffs C c hc).map C.subtype).eval y = ∑ i, c i * y ^ (i : ℕ) := by
   simp [polyOfCoeffs, Polynomial.eval_finsetSum, Polynomial.map_sum]
 
+omit [IsUltrametricDist N] in
 theorem polyOfCoeffs_ne_zero (C : Subfield N) {m : ℕ} (c : Fin m → N) (hc : ∀ i, c i ∈ C) (h : ∃ i, c i ≠ 0) :
     polyOfCoeffs C c hc ≠ 0 := by
   obtain ⟨i, hi⟩ := h
@@ -1129,6 +1144,7 @@ theorem polyOfCoeffs_ne_zero (C : Subfield N) {m : ℕ} (c : Fin m → N) (hc : 
   rw [h0, Polynomial.coeff_zero] at this
   exact hi (by rw [← this]; rfl)
 
+omit [IsUltrametricDist N] in
 theorem isSeparable_of_eval_eq_zero_of_derivative_ne_zero (C : Subfield N) {c : N} (h : C[X]) (h0 : (h.map C.subtype).eval c = 0)
     (h1 : (h.map C.subtype).derivative.eval c ≠ 0) : IsSeparable C c := by
   have ev : ∀ q : C[X], aeval c q = (q.map C.subtype).eval c := fun q => by
@@ -1147,6 +1163,7 @@ section
 variable {p : ℕ} [Fact p.Prime] [CompleteSpace N] [CharP N p] {K' C : Subfield N} {T : N} {es : ℕ}
   {tC : Fin es → C} {tK : Fin es → K'} {E : Subfield N} {K1 : IntermediateField E N}
 
+omit [IsUltrametricDist N] [Fact (Nat.Prime p)] [CompleteSpace N] [CharP N p] in
 theorem DenseGaussHypotheses.exists_mem_norm_eq_norm_generator (H : DenseGaussHypotheses p K' C T tC tK E K1) : ∃ π ∈ K', ‖π‖ = ‖T‖ := H.val _ (norm_nonneg _)
 
 theorem DenseGaussHypotheses.exists_isSeparable_mem_norm_sub_lt_one (H : DenseGaussHypotheses p K' C T tC tK E K1) [FiniteDimensional E K1] {y : N} (hy : y ∈ K1)
@@ -1191,11 +1208,12 @@ section
 variable {p : ℕ} [Fact p.Prime] [CompleteSpace N] [CharP N p] {K' C : Subfield N} {T : N} {es : ℕ}
   {tC : Fin es → C} {tK : Fin es → K'} {E : Subfield N} {K1 : IntermediateField E N}
 
+omit [Fact (Nat.Prime p)] [CompleteSpace N] [CharP N p] in
 theorem DenseGaussHypotheses.finrank_le_of_forall_mem_extension (H : DenseGaussHypotheses p K' C T tC tK E K1) [FiniteDimensional E K1] (F : IntermediateField C N)
     [FiniteDimensional C F] (hF : ∀ x ∈ F, x ∈ K1) : Module.finrank C F ≤ Module.finrank E K1 := by
   by_contra hlt
-  push_neg at hlt
-  letI : Module.Free C F := Module.Free.of_divisionRing C F
+  push Not at hlt
+  let : Module.Free C F := Module.Free.of_divisionRing C F
   let b := Module.finBasis C F
   obtain ⟨e, heE, he0, hs⟩ := exists_nontrivial_relation_of_finrank_lt K1 (Module.finrank C F) hlt (fun i => ((b i : F) : N)) (fun i => hF _ (b i).2)
   have hb1 : ∀ i, ‖((b i : F) : N)‖ ≤ 1 := fun i => by
@@ -1205,7 +1223,7 @@ theorem DenseGaussHypotheses.finrank_le_of_forall_mem_extension (H : DenseGaussH
   obtain ⟨c, hcC, ⟨i0, hi0⟩, hcs⟩ := H.exists_constants_norm_sum_lt_one_of_sum_eq_zero (fun i => ((b i : F) : N)) hb1 e heE ⟨_, he0.choose_spec⟩ hs
   set u : F := ∑ i, (⟨c i, hcC i⟩ : C) • b i with hu
   have huN : (u : N) = ∑ i, c i * ((b i : F) : N) := by
-    rw [hu]; simp only [IntermediateField.coe_sum, IntermediateField.coe_smul, Algebra.smul_def]
+    rw [hu]; simp only [IntermediateField.coe_sum, Algebra.smul_def]
     exact Finset.sum_congr rfl fun i _ => rfl
   have hu0 : u ≠ 0 := by
     intro h0
@@ -1223,7 +1241,7 @@ theorem DenseGaussHypotheses.exists_norm_eq_norm_zpow_of_mem (H : DenseGaussHypo
   have hxpos : 0 < ‖x‖ := norm_pos_iff.2 hx0
   have hex : ∃ j, 1 ≤ j ∧ ∃ k : ℤ, ‖x‖ ^ j = ‖T‖ ^ k := by
     by_contra hne
-    push_neg at hne
+    push Not at hne
     obtain ⟨e, heE, he0, hs⟩ := exists_nontrivial_relation_of_finrank_lt K1 (n + 1) (Nat.lt_succ_self _) (fun i => x ^ (i : ℕ)) (fun i => pow_mem hx _)
     refine sum_ne_zero_of_norm_ne (fun i => e i * x ^ (i : ℕ)) ?_ ?_ hs
     · obtain ⟨i, hi⟩ := he0; exact ⟨i, mul_ne_zero hi (pow_ne_zero _ hx0)⟩
@@ -1305,6 +1323,7 @@ variable {p : ℕ} [Fact p.Prime] [CompleteSpace N] [CharP N p] {K' C : Subfield
 def IsFiniteSeparableInBoth (K' C : Subfield N) (K1 : IntermediateField E N) (F : IntermediateField C N) : Prop :=
   (∀ x ∈ F, x ∈ K1 ∧ x ∈ K') ∧ FiniteDimensional C F ∧ Algebra.IsSeparable C F
 
+omit [Fact (Nat.Prime p)] [CompleteSpace N] [CharP N p] in
 theorem DenseGaussHypotheses.exists_isFiniteSeparableInBoth_forall_separable_mem (H : DenseGaussHypotheses p K' C T tC tK E K1) [FiniteDimensional E K1] :
     ∃ F : IntermediateField C N, IsFiniteSeparableInBoth K' C K1 F ∧ ∀ c ∈ K1, c ∈ K' → IsSeparable C c → c ∈ F := by
   classical
@@ -1316,16 +1335,16 @@ theorem DenseGaussHypotheses.exists_isFiniteSeparableInBoth_forall_separable_mem
   have hbdd : BddAbove D := by
     refine ⟨Module.finrank E K1, fun d hd => ?_⟩
     obtain ⟨F, hF, rfl⟩ := hd
-    haveI := hF.2.1
+    have := hF.2.1
     exact H.finrank_le_of_forall_mem_extension F (fun x hx => (hF.1 x hx).1)
   obtain ⟨F, hF, hd⟩ := Nat.sSup_mem hne hbdd
   refine ⟨F, hF, fun c hcK1 hcK' hsep => ?_⟩
-  haveI := hF.2.1
-  haveI := hF.2.2
-  haveI : FiniteDimensional C C⟮c⟯ := IntermediateField.adjoin.finiteDimensional hsep.isIntegral
-  haveI : Algebra.IsSeparable C C⟮c⟯ := (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable C N).2 hsep
-  haveI : FiniteDimensional C ↥(F ⊔ C⟮c⟯) := IntermediateField.finiteDimensional_sup _ _
-  haveI : Algebra.IsSeparable C ↥(F ⊔ C⟮c⟯) := IntermediateField.isSeparable_sup _ _ _ _
+  have := hF.2.1
+  have := hF.2.2
+  have : FiniteDimensional C C⟮c⟯ := IntermediateField.adjoin.finiteDimensional hsep.isIntegral
+  have : Algebra.IsSeparable C C⟮c⟯ := (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable C N).2 hsep
+  have : FiniteDimensional C ↥(F ⊔ C⟮c⟯) := IntermediateField.finiteDimensional_sup _ _
+  have : Algebra.IsSeparable C ↥(F ⊔ C⟮c⟯) := IntermediateField.isSeparable_sup _ _ _ _
   have hgood : IsFiniteSeparableInBoth K' C K1 (F ⊔ C⟮c⟯) := by
     refine ⟨?_, inferInstance, inferInstance⟩
     let I0 : IntermediateField C N :=
@@ -1348,8 +1367,8 @@ theorem separableExtOfLaurentClosureIsLaurentOfNormSurjective (p : ℕ) [Fact p.
   intro N _ _ _ _ K' C T es tC tK hK'c hval hCK hC hpb htK hopb hT0 hT1 hG hD E hE K1 hK1c hfd hsep
   have H : DenseGaussHypotheses p K' C T tC tK E K1 := ⟨hK'c, hval, hCK, hC, hpb, htK, hopb, hT0, hT1, hG, hD, hE, hK1c⟩
   obtain ⟨F, hF, hmax⟩ := H.exists_isFiniteSeparableInBoth_forall_separable_mem
-  haveI := hF.2.1
-  haveI := hF.2.2
+  have := hF.2.1
+  have := hF.2.2
   refine ⟨F, fun x hx => (hF.1 x hx).2, inferInstance, inferInstance, ?_⟩
   set S := Subfield.closure ((F : Set N) ∪ {T}) with hS
   have hSle : S ≤ K1.toSubfield :=

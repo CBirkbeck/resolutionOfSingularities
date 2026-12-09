@@ -22,36 +22,40 @@ theorem continuous_extendFromAdjoinFinset (s : Finset N) : Continuous (extendFro
   classical
   refine continuous_pi fun t => ?_
   by_cases h : ∃ u, adjoinFinsetTensorInclusion C N' s u = t
-  · simp only [extendFromAdjoinFinset, dif_pos h]
+  · simp only [extendFromAdjoinFinset, dite_eq_left h]
     exact ENNReal.continuous_ofReal.comp ((continuous_apply _).comp continuous_fst)
-  · simp only [extendFromAdjoinFinset, dif_neg h]
+  · simp only [extendFromAdjoinFinset, dite_eq_right h]
     exact (continuous_apply t).comp continuous_snd
 
 omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem extendFromAdjoinFinset_apply_adjoinFinsetTensorInclusion (s : Finset N) (p : (adjoinFinset C s ⊗[C] N' → ℝ) × (N ⊗[C] N' → ℝ≥0∞)) (u : adjoinFinset C s ⊗[C] N') :
     extendFromAdjoinFinset C N' s p (adjoinFinsetTensorInclusion C N' s u) = ENNReal.ofReal (p.1 u) := by
   have h : ∃ u', adjoinFinsetTensorInclusion C N' s u' = adjoinFinsetTensorInclusion C N' s u := ⟨u, rfl⟩
-  simp only [extendFromAdjoinFinset, dif_pos h]
+  simp only [extendFromAdjoinFinset, dite_eq_left h]
   rw [adjoinFinsetTensorInclusion_injective s h.choose_spec]
 
 variable (C N') in
 noncomputable def closedApproxSpectrum (s : Finset N) : Set (N ⊗[C] N' → ℝ≥0∞) :=
   extendFromAdjoinFinset C N' s '' (tensorSpectrum C (adjoinFinset C s) N' ×ˢ Set.univ)
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem isConnected_closedApproxSpectrum (s : Finset N) (h : IsConnected (tensorSpectrum C (adjoinFinset C s) N')) :
     IsConnected (closedApproxSpectrum C N' s) := by
   refine (h.prod ⟨Set.univ_nonempty, ?_⟩).image _ (continuous_extendFromAdjoinFinset s).continuousOn
   rw [← Set.pi_univ]
   exact isPreconnected_univ_pi fun _ => isPreconnected_univ
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem isCompact_closedApproxSpectrum (s : Finset N) : IsCompact (closedApproxSpectrum C N' s) :=
   (isCompact_tensorSpectrum.prod isCompact_univ).image (continuous_extendFromAdjoinFinset s)
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem exists_mem_tensorSpectrum_of_mem_closedApproxSpectrum {s : Finset N} {z : N ⊗[C] N' → ℝ≥0∞} (hz : z ∈ closedApproxSpectrum C N' s) :
     ∃ w ∈ tensorSpectrum C (adjoinFinset C s) N', ∀ u, z (adjoinFinsetTensorInclusion C N' s u) = ENNReal.ofReal (w u) := by
   obtain ⟨⟨w, z'⟩, ⟨hw, -⟩, rfl⟩ := hz
   exact ⟨w, hw, fun u => extendFromAdjoinFinset_apply_adjoinFinsetTensorInclusion s _ u⟩
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem ofReal_comp_mem_closedApproxSpectrum {x : N ⊗[C] N' → ℝ} (hx : x ∈ tensorSpectrum C N N') (s : Finset N) :
     (fun t => ENNReal.ofReal (x t)) ∈ closedApproxSpectrum C N' s := by
   classical
@@ -59,10 +63,11 @@ theorem ofReal_comp_mem_closedApproxSpectrum {x : N ⊗[C] N' → ℝ} (hx : x �
     (fun a => rfl) hx, Set.mem_univ _⟩, ?_⟩
   funext t
   by_cases h : ∃ u, adjoinFinsetTensorInclusion C N' s u = t
-  · simp only [extendFromAdjoinFinset, dif_pos h]
+  · simp only [extendFromAdjoinFinset, dite_eq_left h]
     rw [h.choose_spec]
-  · simp only [extendFromAdjoinFinset, dif_neg h]
+  · simp only [extendFromAdjoinFinset, dite_eq_right h]
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem closedApproxSpectrum_subset_of_subset {s s' : Finset N} (hss : s ⊆ s') : closedApproxSpectrum C N' s' ⊆ closedApproxSpectrum C N' s := by
   classical
   intro z hz
@@ -78,12 +83,13 @@ theorem closedApproxSpectrum_subset_of_subset {s s' : Finset N} (hss : s ⊆ s')
     Set.mem_univ _⟩, ?_⟩
   funext t
   by_cases h : ∃ u, adjoinFinsetTensorInclusion C N' s u = t
-  · simp only [extendFromAdjoinFinset, dif_pos h]
+  · simp only [extendFromAdjoinFinset, dite_eq_left h]
     have := hzw (j h.choose)
     rw [hj, h.choose_spec] at this
     exact this.symm
-  · simp only [extendFromAdjoinFinset, dif_neg h]
+  · simp only [extendFromAdjoinFinset, dite_eq_right h]
 
+omit [IsUltrametricDist N] in
 theorem isConnected_tensorSpectrum_of_adjoinFinset (h : ∀ s : Finset N, TensorSpectrumConnected C (adjoinFinset C s)) :
     ∀ (N' : Type u) [NormedField N'] [IsUltrametricDist N'] [NormedAlgebra C N'],
       IsConnected (tensorSpectrum C N N') := by

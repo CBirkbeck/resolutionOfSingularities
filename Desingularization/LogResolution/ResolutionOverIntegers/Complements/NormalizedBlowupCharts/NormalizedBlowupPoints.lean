@@ -7,16 +7,20 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem dominates_refl (A : Subalgebra k K) : Dominates A A := ⟨le_rfl, subset_rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {O R S : Subalgebra k K} (h1 : Dominates O R) (h2 : Dominates R S) : Dominates O S :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := by
   obtain ⟨P, -, rfl⟩ := h
   intro x hx
   exact Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec_of_dominates {C R₀ R' S : Subalgebra k K} (h0 : R₀ ∈ spec C) (hC : C ≤ R') (hd : Dominates S R')
     (h0S : R₀ ≤ S) : R₀ ≤ R' := by
   obtain ⟨P, -, rfl⟩ := h0
@@ -36,6 +40,7 @@ theorem le_of_mem_spec_of_dominates {C R₀ R' S : Subalgebra k K} (h0 : R₀ �
     exact ⟨h0S (Algebra.subset_adjoin (Or.inl b.2)), hb0,
       h0S (Algebra.subset_adjoin (Or.inr ⟨b, hb, rfl⟩))⟩
 
+omit [FaithfulSMul k K] in
 theorem isChartPoint_of_mem {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsChartPoint R := by
   obtain ⟨⟨s, -, -, hs, rfl⟩, -⟩ := hW
   simp only [Set.mem_iUnion] at hR
@@ -66,6 +71,7 @@ theorem normalization_le (hB : ChartAxioms k) {B R : Subalgebra k K} (hR : ∀ x
   intro x hx
   exact hR x (hB.normal_val.mpr fun O hO hRO => hB.normal_val.mp hx O hO (h.trans hRO))
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_le {R₀ R : Subalgebra k K} (h : R₀ ≤ R) (X : Set K) : spanIn R₀ X ⊆ spanIn R X := by
   intro x hx
   simp only [spanIn, SetLike.mem_coe] at hx ⊢
@@ -78,6 +84,7 @@ theorem spanIn_subset_spanIn_of_le {R₀ R : Subalgebra k K} (h : R₀ ≤ R) (X
     rw [this]
     exact (Submodule.span R X).smul_mem _ hy
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn_of_le {R₀ R : Subalgebra k K} (h : R₀ ≤ R) (X : Set K) :
     spanIn R (spanIn R₀ X) = spanIn R X := by
   apply Set.Subset.antisymm
@@ -88,6 +95,7 @@ theorem spanIn_spanIn_of_le {R₀ R : Subalgebra k K} (h : R₀ ≤ R) (X : Set 
     simp only [spanIn, SetLike.mem_coe] at hx ⊢
     exact Submodule.span_mono Submodule.subset_span hx
 
+omit [FaithfulSMul k K] in
 theorem mem_span_singleton_of_eq_mul {R : Subalgebra k K} {x y c : K} (hc : c ∈ R) (e : x = c * y) :
     x ∈ Submodule.span R ({y} : Set K) :=
   Submodule.mem_span_singleton.2 ⟨⟨c, hc⟩, e.symm⟩

@@ -26,7 +26,7 @@ theorem algebraicIndependent_of_det_linearPartMatrix_ne_zero {B : IntermediateFi
   have hu0 : ∀ b, constantCoeff (u b) = 0 := fun b => by simp [hu, hc]
   have hlu : linearPartMatrix u = linearPartMatrix fun b => Φ (x b) := by
     ext l m; simp only [linearPartMatrix, Matrix.of_apply, hu, map_sub, coeff_C]
-    rw [if_neg, sub_zero]; intro h; have := congrArg (fun J => J m) h; simp at this
+    rw [ite_eq_right, sub_zero]; intro h; have := congrArg (fun J => J m) h; simp at this
   rw [algebraicIndependent_iff]
   intro Q hQ
   have h1 : Φ (MvPolynomial.aeval x Q) = MvPolynomial.aeval (fun b => Φ (x b)) (Q.map ηB) := by
@@ -40,9 +40,9 @@ theorem algebraicIndependent_of_det_linearPartMatrix_ne_zero {B : IntermediateFi
       MvPolynomial.eval₂_map, hcomp]
   rw [hQ, map_zero] at h1
   set R := Q.map ηB with hR
-  set S := MvPolynomial.bind₁ (fun b => MvPolynomial.C (c b) + MvPolynomial.X b) R with hS
+  set S := MvPolynomial.aeval (fun b => MvPolynomial.C (c b) + MvPolynomial.X b) R with hS
   have h2 : MvPolynomial.aeval u S = 0 := by
-    rw [hS, MvPolynomial.aeval_bind₁]
+    rw [hS, MvPolynomial.comp_aeval_apply]
     have : (fun i => MvPolynomial.aeval u (MvPolynomial.C (c i) + MvPolynomial.X i)) =
         fun b => Φ (x b) := by
       funext b
@@ -55,13 +55,13 @@ theorem algebraicIndependent_of_det_linearPartMatrix_ne_zero {B : IntermediateFi
     rw [subst_coe]; exact h2
   have h4 : S = 0 := MvPolynomial.coe_injective (R := P) (σ := Fin n) (by rw [h3]; rfl)
   have h5 : R = 0 := by
-    have : MvPolynomial.bind₁ (fun b => MvPolynomial.X b - MvPolynomial.C (c b)) S = R := by
-      rw [hS, MvPolynomial.bind₁_bind₁]
-      have hX : (fun i => MvPolynomial.bind₁ (fun b => MvPolynomial.X b - MvPolynomial.C (c b))
+    have : MvPolynomial.aeval (fun b => MvPolynomial.X b - MvPolynomial.C (c b)) S = R := by
+      rw [hS, MvPolynomial.comp_aeval_apply]
+      have hX : (fun i => MvPolynomial.aeval (fun b => MvPolynomial.X b - MvPolynomial.C (c b))
           (MvPolynomial.C (c i) + MvPolynomial.X i)) =
           (MvPolynomial.X : Fin n → MvPolynomial (Fin n) P) := by
-        funext b; simp [MvPolynomial.bind₁_X_right]
-      rw [hX, MvPolynomial.bind₁_X_left]; rfl
+        funext b; simp [MvPolynomial.aeval_X]
+      rw [hX, MvPolynomial.aeval_X_left]; rfl
     rw [← this, h4, map_zero]
   exact MvPolynomial.map_injective ηB ηB.injective (by rw [← hR, h5, map_zero])
 

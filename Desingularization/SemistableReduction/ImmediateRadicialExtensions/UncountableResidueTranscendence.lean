@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields.SelfTaylor
 section
 variable {k P : Type u} [Field k] [NormedField P] [IsUltrametricDist P] [Algebra k P]
 
+omit [IsUltrametricDist P] in
 theorem norm_eval_le_sum_of_norm_eq (a y : ℕ → P) (hy : ∀ j, ‖y j‖ = ‖a j‖) (F : MvPolynomial ℕ P) :
     ‖MvPolynomial.eval y F‖ ≤
       ∑ d ∈ F.support, ‖F.coeff d‖ * ∏ i ∈ d.support, ‖a i‖ ^ d i := by
@@ -15,6 +16,7 @@ theorem norm_eval_le_sum_of_norm_eq (a y : ℕ → P) (hy : ∀ j, ‖y j‖ = �
   rw [norm_mul, norm_prod]
   simp [norm_pow, hy]
 
+omit [IsUltrametricDist P] in
 theorem exists_tendsto_norm_eval_ultrafilter (U : Ultrafilter ℕ) (H : ℕ → P ≃ₐ[k] P) (hH : ∀ n x, ‖H n x‖ = ‖x‖) (a : ℕ → P)
     (F : MvPolynomial ℕ P) : ∃ L : ℝ,
       Tendsto (fun n => ‖MvPolynomial.eval (fun j => H n (a j)) F‖) (U : Filter ℕ) (𝓝 L) := by
@@ -31,6 +33,7 @@ end
 section
 variable {k P : Type u} [Field k] [NormedField P] [IsUltrametricDist P] [Algebra k P]
 
+omit [IsUltrametricDist P] in
 theorem eval_map_eq_map_eval_of_map_coeff_eq (H : P ≃ₐ[k] P) (a : ℕ → P) (F : MvPolynomial ℕ P) (hfix : ∀ I, H (F.coeff I) = F.coeff I) :
     MvPolynomial.eval (fun j => H (a j)) F = H (MvPolynomial.eval a F) := by
   rw [MvPolynomial.eval_eq, MvPolynomial.eval_eq, map_sum]

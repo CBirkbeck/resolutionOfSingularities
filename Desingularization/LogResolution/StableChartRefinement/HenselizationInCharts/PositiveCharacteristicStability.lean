@@ -7,7 +7,7 @@ open IntermediateField
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FormalFlows
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.PushedBall (adjoinTuple IsGaussTuple)
 
 namespace MonomialScaledCoefficients
@@ -69,13 +69,14 @@ theorem dvd_coeff_of_hasSum_of_gaussNorm [IsNoetherianRing R] [IsLocalRing R] {N
     rw [Finset.sum_eq_single e₀]
     · simp
     · intro e _ hne
-      rw [if_neg (fun h => hne (Finsupp.single_injective j h))]
+      rw [ite_eq_right (fun h => hne (Finsupp.single_injective j h))]
     · intro h; exact absurd (Finset.mem_range.2 (lt_of_lt_of_le (Nat.lt_succ_self _) (le_max_right _ _))) h
   rwa [he] at h
 end
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem exists_mvPolynomial_eval₂_eq_of_mem_sup_adjoin (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) {y : Ω} (hy : y ∈ R ⊔ Algebra.adjoin k (Set.range a)) :
     ∃ B : MvPolynomial (Fin N) R.toSubring, MvPolynomial.eval₂ R.toSubring.subtype a B = y := by
   let T : Subalgebra k Ω :=
@@ -97,7 +98,7 @@ theorem scaled_coeff_div_mem_centerRing_of_isFormalFlowAutomorphism [CompleteSpa
   have hcl : g n / μ ∈ centerRingClosure D := by
     refine mem_centerRingClosure_of_mem_localHenselization (κ := κ) D (D.isNoetherianRing_centerRing hk) ?_
     rw [hD, localHenselization_centerSubalgebra]; exact hζ
-  letI : IsLocalRing C.R.toSubring := isLocalRing_chartRing C
+  let : IsLocalRing C.R.toSubring := isLocalRing_chartRing C
   have hmem : ∀ r : C.R.toSubring, r ∈ Desingularization.LogResolution.ThickLocalUniformization.normLtOneIdeal C.R.toSubring ↔ ‖(r : Ω)‖ < 1 :=
     fun r => Desingularization.LogResolution.ThickLocalUniformization.henselValues.mem_normLtOneIdeal_iff (isValuationLocal_centerRing C).le r
   let c : ℕ → C.R.toSubring := fun e => ⟨z ^ e * A.coeff e n, C.R.mul_mem (C.R.pow_mem hz e) (hSg (A.Sg_co n e hn))⟩
@@ -134,6 +135,7 @@ theorem scaled_coeff_div_mem_centerRing_of_isFormalFlowAutomorphism [CompleteSpa
   have : z ^ e * A.coeff e n = μ * (q : Ω) := congrArg Subtype.val hq
   rw [this, mul_div_cancel_left₀ _ hμ.ne_zero]; exact q.2
 
+omit [IsUltrametricDist Ω] in
 theorem mem_of_antidiagonal_sum_mem_of_zero_eq_one (R : Subalgebra k Ω) (F β ν : ℕ → Ω) (hβ0 : β 0 = 1) (hβ : ∀ e, β e ∈ R)
     (hν : ∀ e, ν e ∈ R) (h : ∀ e, ν e = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, F p.1 * β p.2) : ∀ e, F e ∈ R := by
   intro e
@@ -154,6 +156,7 @@ theorem scaled_coeff_mul_div_mul_eq_sum_antidiagonal {L : IntermediateField k Ω
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
   rw [← hp, pow_add]; ring
 
+omit [IsUltrametricDist Ω] in
 theorem zpow_mem_of_inv_mem (S : Subalgebra k Ω) {t : Ω} (ht : t ∈ S) (hti : t⁻¹ ∈ S) (m : ℤ) : t ^ m ∈ S := by
   cases m with
   | ofNat n => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact pow_mem ht n
@@ -189,7 +192,7 @@ theorem apply_monomialCoords_div_mem_and_inv_mem {L : IntermediateField k Ω} (C
   refine ⟨h1, hinv _ h1 ?_⟩
   show ‖g (C.x i) / C.x i‖₊ = 1
   have hn : ‖g (C.x i)‖₊ = ‖C.x i‖₊ := Subtype.ext (hiso _)
-  rw [nnnorm_div, hn, div_self (nnnorm_ne_zero_iff.2 (C.valIndep.1 i))]
+  rw [nnNorm_div, hn, div_self (nnNorm_ne_zero_iff.2 (C.valIndep.1 i))]
 
 theorem apply_div_self_mem_of_isMonomial {L : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) L) {N : ℕ} {a : Fin N → Ω} (κ : Subfield Ω) (g : Ω ≃ₐ[k] Ω) (hiso : ∀ y, ‖g y‖ = ‖y‖)
     (S : Subalgebra k Ω) (hSe : (S : Set Ω) = Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.localHenselization κ (C.R ⊔ Algebra.adjoin k (Set.range a)))

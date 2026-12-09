@@ -75,9 +75,11 @@ variable {t : Fin d → R}
 
 noncomputable def coeff (ht : IsPBasis R p t) (r : R) : (Fin d → Fin p) → R := (ht r).exists.choose
 
+omit [CharP R p] hp in
 theorem eq_sum_coeff_pow_mul_monomial (ht : IsPBasis R p t) (r : R) : r = ∑ α, coeff ht r α ^ p * monomial t (toExponents α) :=
   (ht r).exists.choose_spec
 
+omit [CharP R p] hp in
 theorem eq_coeff_of_eq_sum_pow_mul_monomial (ht : IsPBasis R p t) (r : R) (c : (Fin d → Fin p) → R)
     (h : r = ∑ α, c α ^ p * monomial t (toExponents α)) : c = coeff ht r :=
   (ht r).unique h (eq_sum_coeff_pow_mul_monomial ht r)
@@ -86,6 +88,7 @@ noncomputable def liftToFun (ht : IsPBasis R p t) (F : B →+* C) (ψ : R →+* 
     (r : R) : C :=
   ∑ α, F (ψ (coeff ht r α)) * monomial ts (toExponents α)
 
+omit [CharP R p] hp in
 theorem map_comp_monomial_eq_monomial_pow (F : B →+* C) (ψ : R →+* B) (ts : Fin d → C)
     (hFt : ∀ i, F (ψ (t i)) = ts i ^ p) (q : Fin d → ℕ) : F (ψ (monomial t q)) = monomial ts q ^ p := by
   rw [map_monomial, map_monomial]; simp_rw [hFt]; exact monomial_pow ts p q

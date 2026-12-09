@@ -36,6 +36,7 @@ theorem isHenselianFunctionWithResidue_apply_mem_of_isClosed {A : Type u} [CommR
 
 variable {k : Type u} [Field k] [Algebra k Ω]
 
+omit [CompleteSpace Ω] in
 theorem norm_le_one_of_mem_localRing {K : IntermediateField k Ω} (C : MonomialChart (normValuation Ω) K) {f : Ω} (hf : f ∈ C.R) : ‖f‖ ≤ 1 := by
   obtain ⟨B, hB, hR⟩ := C.aff
   have hf' : f ∈ localizationSetAtCenter (normValuation Ω) B := by rw [← hR]; exact hf
@@ -48,6 +49,7 @@ theorem norm_le_one_of_mem_localRing {K : IntermediateField k Ω} (C : MonomialC
     simpa [normValuation, NormedField.valuation_apply] using this
   rw [norm_div, h1, div_one]; exact h2
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_pushedEmbedding_variables {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
     {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} (Y : PushedEmbedding X) :
     ‖Y.u‖₊ = Y.ru ∧ (∀ i, ‖Y.s' i‖₊ = 1) ∧ ∀ i, ‖Y.c i‖₊ = 1 := by
@@ -113,7 +115,7 @@ theorem embedding_apply_mem_of_mem_thirdChart (hT : HenselianFunctionsAreRestric
       have : X.ρ * Y.ru ≤ X.ρ * ‖((X.ν₄ : K) : Ω)‖₊ := mul_le_mul_of_nonneg_left hcon X.ρ.2
       exact absurd (lt_of_lt_of_le h2 (this.trans h1)) (lt_irrefl _)
     have : ‖σ i‖₊ ≤ 1 := by
-      simp only [σ, nnnorm_mul, nnnorm_div, hu, hs' i, one_div]
+      simp only [σ, nnNorm_mul, nnNorm_div, hu, hs' i, one_div]
       rw [← div_eq_mul_inv]
       exact (div_le_one (Y.ru_pos)).2 hν.le
     exact_mod_cast this

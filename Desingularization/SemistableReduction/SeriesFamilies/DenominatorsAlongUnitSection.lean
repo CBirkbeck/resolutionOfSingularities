@@ -12,6 +12,7 @@ theorem DenominatorsAlongUnitSection.constantCoeff_coeSeries {k K : Type u} [Fie
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem denominatorsAlongUnitSection_of_deformationExtension (hS : DeformationExtensionProperties k) : DenominatorsAlongUnitSection k := by
   intro K _ _ σ _ τ A B t hτ hN hK hV ht b hb c hc x hb0 hx hbx
   obtain ⟨j, hj, hjb⟩ := DenominatorsAlongUnitSection.exists_flat_toSeries_of_etale hS τ A B t hτ hN hK hV ht

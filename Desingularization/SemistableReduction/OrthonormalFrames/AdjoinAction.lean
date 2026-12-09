@@ -8,6 +8,7 @@ section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] {m : ℕ} (P : Subfield H)
   (w : Fin m → H)
 
+omit [IsUltrametricDist H] in
 lemma norm_coeff_le_norm_aeval (hG : AffinoidFrames.IsGaussVariables P w) (G : MvPolynomial (Fin m) P) (I : Fin m →₀ ℕ) :
     ‖((G.coeff I : P) : H)‖ ≤ ‖aeval w G‖ := by
   have := hG.2 (G.map P.subtype) (fun J => by rw [coeff_map]; exact (G.coeff J).2) I
@@ -35,6 +36,7 @@ lemma norm_aeval_eq_of_norm_coeff_eq (hG : AffinoidFrames.IsGaussVariables P w) 
     (norm_aeval_le_of_norm_coeff_le P w hG.1 G1 (norm_nonneg _) fun I => (h I).le.trans (norm_coeff_le_norm_aeval P w hG G2 I))
     (norm_aeval_le_of_norm_coeff_le P w hG.1 G2 (norm_nonneg _) fun I => (h I).ge.trans (norm_coeff_le_norm_aeval P w hG G1 I))
 
+omit [IsUltrametricDist H] in
 lemma algebraicIndependent (hG : AffinoidFrames.IsGaussVariables P w) : AlgebraicIndependent P w := by
   rw [algebraicIndependent_iff_injective_aeval]
   intro G1 G2 h
@@ -56,11 +58,13 @@ noncomputable def adjoinAction (hG : AffinoidFrames.IsGaussVariables P w) (g : P
     (IsFractionRing.ringEquivOfRingEquiv (MvPolynomial.mapEquiv (Fin m) g))).trans
     (algebraicIndependent P w hG).aevalEquivField.toRingEquiv
 
+omit [IsUltrametricDist H] in
 lemma adjoinAction_aevalEquivField_algebraMap (hG : AffinoidFrames.IsGaussVariables P w) (g : P ≃+* P) (G : MvPolynomial (Fin m) P) :
     adjoinAction hG g ((algebraicIndependent P w hG).aevalEquivField (algebraMap _ (FractionRing _) G)) =
       (algebraicIndependent P w hG).aevalEquivField (algebraMap _ (FractionRing _) (G.map (g : P →+* P))) := by
   simp [adjoinAction]
 
+omit [IsUltrametricDist H] in
 lemma coe_aevalEquivField_algebraMap (hG : AffinoidFrames.IsGaussVariables P w) (G : MvPolynomial (Fin m) P) :
     (((algebraicIndependent P w hG).aevalEquivField (algebraMap _ (FractionRing _) G) : adjoinPoint P w) : H) =
       aeval w G :=
@@ -76,6 +80,7 @@ noncomputable abbrev rationalFunctionAction (g : P ≃+* P) : FractionRing (MvPo
     FractionRing (MvPolynomial (Fin m) P) :=
   IsFractionRing.ringEquivOfRingEquiv (MvPolynomial.mapEquiv (Fin m) g)
 
+omit [IsUltrametricDist H] in
 lemma rationalFunctionAction_symm_rationalFunctionAction (g : P ≃+* P) (q : FractionRing (MvPolynomial (Fin m) P)) :
     rationalFunctionAction (m := m) g.symm (rationalFunctionAction g q) = q := by
   have : (rationalFunctionAction (m := m) g.symm).toRingHom.comp (rationalFunctionAction g).toRingHom = RingHom.id _ := by
@@ -85,10 +90,12 @@ lemma rationalFunctionAction_symm_rationalFunctionAction (g : P ≃+* P) (q : Fr
     simp [rationalFunctionAction, MvPolynomial.map_map, MvPolynomial.map_id]
   exact RingHom.congr_fun this q
 
+omit [IsUltrametricDist H] in
 lemma adjoinAction_apply (hG : AffinoidFrames.IsGaussVariables P w) (g : P ≃+* P) (z : adjoinPoint P w) :
     adjoinAction hG g z = (algebraicIndependent P w hG).aevalEquivField (rationalFunctionAction g ((algebraicIndependent P w hG).aevalEquivField.symm z)) :=
   rfl
 
+omit [IsUltrametricDist H] in
 lemma adjoinAction_symm_adjoinAction (hG : AffinoidFrames.IsGaussVariables P w) (g : P ≃+* P) (z : adjoinPoint P w) : adjoinAction hG g.symm (adjoinAction hG g z) = z := by
   rw [adjoinAction_apply, adjoinAction_apply, AlgEquiv.symm_apply_apply, rationalFunctionAction_symm_rationalFunctionAction, AlgEquiv.apply_symm_apply]
 
@@ -105,6 +112,7 @@ lemma norm_adjoinAction (hG : AffinoidFrames.IsGaussVariables P w) (g : P ≃+* 
   rw [norm_div, norm_div, norm_aeval_eq_of_norm_coeff_eq P w hG (a.map _) a, norm_aeval_eq_of_norm_coeff_eq P w hG (b.map _) b]
   all_goals intro I; rw [MvPolynomial.coeff_map]; exact hg _
 
+omit [IsUltrametricDist H] in
 lemma adjoinSubfield_eq : AffinoidFrames.adjoinSubfield P w = (adjoinPoint P w).toSubfield := by
   rw [IntermediateField.adjoin_toSubfield, Subfield.closure_union, AffinoidFrames.adjoinSubfield]
   congr 1
@@ -114,6 +122,7 @@ lemma adjoinSubfield_eq : AffinoidFrames.adjoinSubfield P w = (adjoinPoint P w).
     · intro hx; exact ⟨⟨x, hx⟩, rfl⟩
   rw [this, Subfield.closure_eq]
 
+omit [IsUltrametricDist H] in
 lemma adjoinAction_eq_self_of_mem (hG : AffinoidFrames.IsGaussVariables P w) (g : P ≃+* P) (K' : Subfield H) (hK'P : K' ≤ P)
     (hgK : ∀ c : P, (c : H) ∈ K' → ((g c : P) : H) = c) (z : adjoinPoint P w)
     (hz : (z : H) ∈ AffinoidFrames.adjoinSubfield K' w) : adjoinAction hG g z = z := by

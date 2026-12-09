@@ -19,6 +19,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] {L : Type u} [Field L] [Algeb
   {K' : Type u} [Field K'] [Algebra Λ K'] [FaithfulSMul Λ K']
   {η : Subalgebra Λ L} {ρ : η →ₐ[Λ] K'}
 
+omit [IsDomain Λ] [FaithfulSMul Λ L] in
 theorem isUnitIn_algebraMap (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {c : Λ} (hc : c ≠ 0) :
     IsUnitIn η (algebraMap Λ L c) := by
   by_contra h
@@ -47,9 +48,9 @@ theorem apply_algebraMap_fractionRing (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnit
   obtain ⟨⟨x, y⟩, rfl⟩ := IsLocalization.mk'_surjective (nonZeroDivisors Λ) c
   have hy : (y : Λ) ≠ 0 := nonZeroDivisors.ne_zero y.2
   have hyL : algebraMap Λ L y ≠ 0 := by
-    intro h; exact hy ((FaithfulSMul.algebraMap_injective Λ L) (by simpa using h))
+    intro h; exact hy ((FaithfulSMul.algebraMap_injective Λ L) (by simp at h))
   have hyK : algebraMap Λ K' y ≠ 0 := by
-    intro h; exact hy ((FaithfulSMul.algebraMap_injective Λ K') (by simpa using h))
+    intro h; exact hy ((FaithfulSMul.algebraMap_injective Λ K') (by simp at h))
   have e : (⟨algebraMap (FractionRing Λ) L (IsLocalization.mk' _ x y), algebraMap_fractionRing_mem hker _⟩ : η) *
       algebraMap Λ η y = algebraMap Λ η x := by
     apply Subtype.ext

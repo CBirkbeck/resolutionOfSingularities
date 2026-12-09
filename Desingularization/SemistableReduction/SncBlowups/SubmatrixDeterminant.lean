@@ -44,7 +44,7 @@ theorem exists_submatrix_det_ne_zero_of_mul_det_ne_zero {F : Type u} [Field F] {
     simpa using this.symm
   let e : Fin m ≃ κ := (Fintype.equivFinOfCardEq hcard).symm
   refine ⟨⟨a ∘ e, ha.comp e.injective⟩, ?_⟩
-  rw [← isUnit_iff_ne_zero, ← Matrix.isUnit_iff_isUnit_det, ← Matrix.linearIndependent_cols_iff_isUnit]
+  rw [← isUnit_iff_ne_zero, ← Matrix.isUnit_iff_isUnit_det, ← Matrix.linearIndependent_col_iff_isUnit]
   have : (A.submatrix id (⇑(⟨a ∘ e, ha.comp e.injective⟩ : Fin m ↪ Fin n))).col =
       (w ∘ a) ∘ e := by
     ext l i; simp [w, Matrix.col]

@@ -38,7 +38,7 @@ theorem norm_eq_of_norm_sub_lt [IsUltrametricDist F] {x y : F} (h : ‖x - y‖ 
   rw [this, max_eq_left h.le]
 
 theorem nnnorm_eq_one_of_norm_eq_one {x : F} (h : ‖x‖ = 1) : ‖x‖₊ = 1 := by
-  rw [← NNReal.coe_eq_one, coe_nnnorm]; exact h
+  rw [← NNReal.coe_eq_one, coe_nnNorm]; exact h
 
 theorem norm_eq_one_of_valuation_eq_one {j : 𝒜.ι} {π : 𝒜.R j →+* F} (hπ : π ∈ 𝒜.centredPoints F j) {u : K} (hu : u ∈ 𝒜.R j)
     (hv : v u = 1) : ‖π ⟨u, hu⟩‖ = 1 := by
@@ -58,7 +58,7 @@ theorem exists_nnnorm_prod_pow_eq_valuation {j : 𝒜.ι} {π : 𝒜.R j →+* F
     ∃ h : (∏ y ∈ s, y ^ n y) ∈ 𝒜.R j, ‖π ⟨_, h⟩‖₊ = v (∏ y ∈ s, y ^ n y) := by
   classical
   induction s using Finset.induction_on with
-  | empty => exact ⟨by simp, by simp only [Finset.prod_empty]; rw [show (⟨1, _⟩ : 𝒜.R j) = 1 from rfl, map_one, nnnorm_one, map_one]⟩
+  | empty => exact ⟨by simp, by simp only [Finset.prod_empty]; rw [show (⟨1, _⟩ : 𝒜.R j) = 1 from rfl, map_one, nnNorm_one, map_one]⟩
   | insert y s hy ih =>
     obtain ⟨h1, h2⟩ := ih fun z hz => hs z (Finset.mem_insert_of_mem hz)
     have hyX := hs y (Finset.mem_insert_self y s)
@@ -67,7 +67,7 @@ theorem exists_nnnorm_prod_pow_eq_valuation {j : 𝒜.ι} {π : 𝒜.R j →+* F
     refine ⟨(𝒜.R j).mul_mem ((𝒜.R j).pow_mem hyR _) h1, ?_⟩
     have e : (⟨y ^ n y * ∏ z ∈ s, z ^ n z, (𝒜.R j).mul_mem ((𝒜.R j).pow_mem hyR _) h1⟩ : 𝒜.R j)
         = ⟨y, hyR⟩ ^ n y * ⟨_, h1⟩ := Subtype.ext (by simp)
-    rw [e, map_mul, map_pow, nnnorm_mul, nnnorm_pow, h2, hπ.2.2 y hyX, map_mul, map_pow]
+    rw [e, map_mul, map_pow, nnNorm_mul, nnNorm_pow, h2, hπ.2.2 y hyX, map_mul, map_pow]
 
 theorem nnnorm_eq_valuation_of_eq_unit_mul_monomial {j : 𝒜.ι} {π : 𝒜.R j →+* F} (hπ : π ∈ 𝒜.centredPoints F j) {f : K} (hf : f ∈ 𝒜.R j) {u : K}
     (hu : u ∈ 𝒜.R j) (hv : v u = 1) (a : K → ℤ) (hfa : f = u * ∏ y ∈ 𝒜.X j, y ^ a y) :
@@ -90,7 +90,7 @@ theorem nnnorm_eq_valuation_of_eq_unit_mul_monomial {j : 𝒜.ι} {π : 𝒜.R j
   have e1 : π ⟨f, hf⟩ * π ⟨_, hq⟩ = π ⟨u, hu⟩ * π ⟨_, hp⟩ := by
     rw [← map_mul, ← map_mul]; congr 1; exact Subtype.ext key
   have e2 := congrArg (fun x : F => ‖x‖₊) e1
-  rw [nnnorm_mul, nnnorm_mul, hqn, hpn, hu1, one_mul] at e2
+  rw [nnNorm_mul, nnNorm_mul, hqn, hpn, hu1, one_mul] at e2
   have e3 : v f * v (∏ y ∈ 𝒜.X j, y ^ (-a y).toNat) = v u * v (∏ y ∈ 𝒜.X j, y ^ (a y).toNat) := by
     rw [← map_mul, ← map_mul, key]
   rw [hv, one_mul] at e3
@@ -122,7 +122,7 @@ theorem isAdmissible_evalPoint_of_norm_le_one [IsUltrametricDist F] (R : Subring
     rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hx hy)
   | smul a x _ hx =>
     rw [smul_eq_mul, map_mul, norm_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_right (h1 a) (norm_nonneg _) hx
+    exact (mul_le_of_le_one_left (norm_nonneg _) (h1 a)).trans_lt hx
 
 theorem isAdmissible_evalPoint_of_mem_centredPoints [IsUltrametricDist F] {j : 𝒜.ι} {π : 𝒜.R j →+* F} (hπ : π ∈ 𝒜.centredPoints F j) {e : ℕ}
     (σ : Fin e → F) (hσ : ∀ l, ‖σ l‖ ≤ 1) : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) (Desingularization.HenselianFunctions.evalPoint π σ) :=
@@ -178,7 +178,7 @@ theorem centredPoints_ext_of_le {i j : 𝒜.ι} (h : 𝒜.le i j) {π π' : 𝒜
     exact mul_ne_zero (by rintro rfl; simp at hv)
       (Finset.prod_ne_zero_iff.2 fun y hy => zpow_ne_zero _ (𝒜.X_mem j y hy).2)
   have hπb : π ⟨b, hbj⟩ ≠ 0 := by
-    intro h0; rw [h0, nnnorm_zero] at hn; exact hb0 ((v.zero_iff).1 hn.symm)
+    intro h0; rw [h0, nnNorm_zero] at hn; exact hb0 ((v.zero_iff).1 hn.symm)
   have e1 := congrArg (fun g => g ⟨(f : K) * b, hfb⟩) he
   have e2 := congrArg (fun g => g ⟨b, hb⟩) he
   simp only [RingHom.comp_apply] at e1 e2
@@ -195,7 +195,7 @@ theorem isIsometricPoint_act [IsUltrametricDist F] [CompleteSpace F] [IsAlgClose
   by_cases hf : f = 0
   · subst hf; simp
   obtain ⟨c, hc, g, hg, hact⟩ := ℓ.hf f hf
-  rw [hact P s hP hs, nnnorm_mul, hP f]
+  rw [hact P s hP hs, nnNorm_mul, hP f]
   have hR := IsPresentedFunction.existsUnique_henselSolution_and_approx.2.1 (MvPolynomial (Fin e) v.integer) F (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer e)
   have hadm := Desingularization.HenselianFunctions.Overconvergence.isAdmissible_evalPoint v v.integer le_rfl (restrictPoint P v.integer) (fun r => hP r) s hs
   have hn := (hR.2.2.2.2.1 g _ hg _ hadm).1
@@ -218,7 +218,7 @@ theorem isAdmissible_and_injective_evalPoint_mul_gaussPoint [IsUltrametricDist F
       Function.Injective (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (𝒜.R j)) fun l => P (ν : K) * s l) := by
   refine ⟨isAdmissible_evalPoint_of_mem_centredPoints 𝒜 (restrictPoint_mem_centredPoints 𝒜 hP j) _ fun l => ?_, injective_evalPoint_mul_gaussPoint 𝒜 hs j ν hν⟩
   rw [norm_mul]
-  exact mul_le_one₀ (norm_restrictPoint_le_one hP (𝒜.R j) (𝒜.R_le j) ν) (norm_nonneg _) (hs.1 l)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (norm_restrictPoint_le_one hP (𝒜.R j) (𝒜.R_le j) ν)).trans (hs.1 l)
 
 omit [NormedField F] [Algebra k F] in
 theorem exists_ne_zero_mul_mem_chartRing (i : 𝒜.ι) (f : K) : ∃ b ∈ 𝒜.R i, b ≠ 0 ∧ f * b ∈ 𝒜.R i := by
@@ -241,7 +241,7 @@ theorem exists_ne_zero_mul_mem_chartRing (i : 𝒜.ι) (f : K) : ∃ b ∈ 𝒜.
 omit [NormedField F] [Algebra k F] in
 theorem exists_prime_isThickPBasisRing_chartRing : ∃ p : ℕ, p.Prime ∧ CharP K p ∧ ∀ j, Desingularization.LogResolution.ThickLocalUniformization.IsThickPBasisRing p v (𝒜.R j) (𝒜.t j) := by
   obtain ⟨p, hp, hc, hq⟩ := PBasis.exists_charP_of_isFFiniteSubfield 𝒜.gr_fgr
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   refine ⟨p, hp, hc, fun j => ?_⟩
   have h1 := 𝒜.pb j
   have h2 := 𝒜.thick
@@ -258,7 +258,7 @@ theorem eq_of_isPresentedFunction_of_eq_at_gaussPoint [IsUltrametricDist F] [Com
     (h0 : f (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (𝒜.R j)) fun l => P (ν : K) * s l) = f' (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (𝒜.R j)) fun l => P (ν : K) * s l)) :
     ∀ π, Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) π → f π = f' π := by
   obtain ⟨p, hp, hc, hT⟩ := exists_prime_isThickPBasisRing_chartRing 𝒜
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   exact IsPresentedFunction.eq_of_eq_at_gaussPoint p (hT j) (P : K →+* F) hP s ν hν ((v.mem_integer_iff _).1 (𝒜.R_le j ν.2)) hs hf hf' h0
 
 end

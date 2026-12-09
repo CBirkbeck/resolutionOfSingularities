@@ -46,6 +46,7 @@ lemma pBasisCombination_surjective (x : Fin j → F) (hx : WoundFrames.IsPBasis 
   rw [pBasisCombination_apply, ha]
   exact Finset.sum_congr rfl fun I _ => by rw [mul_comm]; rfl
 
+omit [CharP F p] in
 lemma eq_zero_of_sum_reducedMonomial_mul_pow_eq_zero (x : Fin j → F) (hx : WoundFrames.IsPBasis p x) :
     ∀ c : (Fin j → Fin p) → F, ∑ I, reducedMonomial x I * c I ^ p = 0 → c = 0 := by
   intro c hc

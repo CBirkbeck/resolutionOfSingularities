@@ -12,6 +12,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ�
 
 noncomputable def evalZero (R : Subring K) : MvPolynomial (Fin e) R →+* R := eval₂Hom (RingHom.id R) 0
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem comp_evalZero_eq_evalPoint_zero (R : Subring K) (π : R →+* F) : π.comp (evalZero (e := e) R) = Desingularization.HenselianFunctions.evalPoint π 0 := by
   apply MvPolynomial.ringHom_ext
   · intro r; simp [evalZero, Desingularization.HenselianFunctions.evalPoint]
@@ -26,6 +27,7 @@ theorem evalZero_mem_idealValuationLtOne_of_mem (R : Subring K) (hR : R ≤ v.in
     simpa [evalZero, mem_idealValuationLtOne_iff] using hr
   exact this hx
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isAdmissible_of_mem_centredPoints {j : 𝒜.ι} {π : 𝒜.R j →+* F} (hπ : π ∈ 𝒜.centredPoints F j) : Desingularization.HenselianFunctions.IsAdmissible (idealValuationLtOne v (𝒜.R j) (𝒜.R_le j)) π :=
   ⟨fun r => (hπ.2.1 r).1, fun r hr => (hπ.2.1 r).2 hr⟩
 
@@ -87,9 +89,9 @@ theorem phiLetter_act_tuple_eq (hB : LargeField k Ω) (hK : Algebra.EssFiniteTyp
   rw [Lt.hφ b t P s j hj hjP f, ← hjP f, hf]
   congr 1
   cases b
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     rw [AlgEquiv.symm_apply_eq]; exact ((FF t).apply_param i).symm
-  · simp only [if_true]; exact (FF t).apply_param i
+  · simp only [ite_true]; exact (FF t).apply_param i
 
 namespace ChartTowerData
 variable [CompleteSpace Ω] [IsAlgClosed Ω] {S : ProductChartAtlas K a} {TH : ThetaPushAxioms k Ω p K a FF Θ Θi} {Lt : ExtendedLetters K a FF ℓA Θ Θi} (D : ChartTowerData S TH Lt)

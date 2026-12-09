@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem rankConditionAtBallPoint_of_codimLE (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hCodimLEBlowupOfStable : CodimLEBlowupOfStable k) (hctr : CodAtOfCodimLE k) : Desingularization.SemistableReduction.BallFamilies.BallRankConditions.RankConditionAtBallPoint k := by
   intro A B i T N s V C c J' m hset hcod y hy
   have hyW : y ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s := hset.op.1 hy

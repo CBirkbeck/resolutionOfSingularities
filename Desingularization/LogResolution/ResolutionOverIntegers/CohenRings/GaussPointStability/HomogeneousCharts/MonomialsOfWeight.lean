@@ -12,14 +12,17 @@ variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] 
   [IsScalarTower k K' K''] [FaithfulSMul k K'']
 variable {p : ℕ} [Fact p.Prime] {T : K''} {E : Subalgebra k K''} {r : ℕ} {f : K'} (H : HomogeneousChartData (K' := K') p T E r f)
 
+omit [FaithfulSMul k K''] in
 theorem character_sub (a b : ExponentLattice H.s H.cc) : H.χ (a - b) = H.χ a / H.χ b := by
   rw [eq_div_iff (H.χ_ne b), ← H.χ_add, sub_add_cancel]
 
+omit [FaithfulSMul k K''] in
 theorem character_nsmul (a : ExponentLattice H.s H.cc) (n : ℕ) : H.χ (n • a) = H.χ a ^ n := by
   induction n with
   | zero => rw [zero_nsmul, pow_zero, H.χ_zero]
   | succ n ih => rw [succ_nsmul, H.χ_add, ih, pow_succ]
 
+omit [FaithfulSMul k K''] in
 theorem character_sum {ι : Type} (s : Finset ι) (g : ι → ExponentLattice H.s H.cc) : H.χ (∑ i ∈ s, g i) = ∏ i ∈ s, H.χ (g i) := by
   classical
   refine Finset.induction_on s (by rw [Finset.sum_empty, Finset.prod_empty, H.χ_zero]) ?_
@@ -28,10 +31,12 @@ theorem character_sum {ι : Type} (s : Finset ι) (g : ι → ExponentLattice H.
 
 def monomialsOfWeight (l : ℤ) : Set K'' := {h | ∃ a ∈ extendedMonoid (positiveOrthant H.s) H.cc, H.wt a = l ∧ h = H.χ a}
 
+omit [FaithfulSMul k K''] in
 theorem mem_torificChartMonoid_of_mem_extendedMonoid {g : Fin r → ExponentLattice H.s H.cc} {x : ExponentLattice H.s H.cc} (hx : x ∈ extendedMonoid (positiveOrthant H.s) H.cc) :
     x ∈ torificChartMonoid (positiveOrthant H.s) H.wt g :=
   ⟨1, one_pos, by rw [one_nsmul]; exact AddSubmonoid.subset_closure (Or.inl hx)⟩
 
+omit [FaithfulSMul k K''] in
 theorem sub_mem_torificChartMonoid (g : Fin r → ExponentLattice H.s H.cc) (l : Fin r) {m : ExponentLattice H.s H.cc} (hm : m ∈ extendedMonoid (positiveOrthant H.s) H.cc)
     (hw : H.wt m = ((l : ℕ) : ℤ)) : m - g l ∈ torificChartMonoid (positiveOrthant H.s) H.wt g :=
   ⟨1, one_pos, by rw [one_nsmul]; exact AddSubmonoid.subset_closure (Or.inr ⟨l, m, hm, hw, rfl⟩)⟩
@@ -41,6 +46,7 @@ theorem weightZeroPart_le (A : Subalgebra k K'') : weightZeroPart (K' := K') A �
   rintro _ ⟨y, hy, rfl⟩
   exact hy
 
+omit [FaithfulSMul k K''] in
 theorem le_monomialChart (hinv : IsWeightInvariant (K' := K') T E) (g : Fin r → ExponentLattice H.s H.cc) : E ≤ monomialChart H g := by
   intro x hx
   have hsub : {g' | g' ∈ E ∧ ∃ l, HasWeight (K' := K') T l g'} ⊆
@@ -52,6 +58,7 @@ theorem le_monomialChart (hinv : IsWeightInvariant (K' := K') T E) (g : Fin r �
     exact Algebra.subset_adjoin (Or.inr ⟨a, mem_torificChartMonoid_of_mem_extendedMonoid H ha, rfl⟩)
   exact Submodule.span_le.2 hsub (hinv x hx)
 
+omit [FaithfulSMul k K''] in
 theorem weightIdeal_eq_spanIn_monomialsOfWeight {R : Subalgebra k K''} (hER : E ≤ R) {l : ℤ}
     (hw : weightIdeal (K' := K') T l R = spanIn R {g | g ∈ E ∧ HasWeight (K' := K') T l g}) :
     weightIdeal (K' := K') T l R = spanIn R (monomialsOfWeight H l) := by

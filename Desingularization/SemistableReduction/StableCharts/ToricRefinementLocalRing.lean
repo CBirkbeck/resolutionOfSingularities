@@ -9,7 +9,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {L : IntermediateField k Ω} (C : MonomialChart (normValuation Ω) L)
 
 theorem normValuation_le_iff (a b : Ω) : normValuation Ω a ≤ normValuation Ω b ↔ ‖a‖ ≤ ‖b‖ := by
-  rw [normValuation_apply, normValuation_apply, ← NNReal.coe_le_coe, coe_nnnorm, coe_nnnorm]
+  rw [normValuation_apply, normValuation_apply, ← NNReal.coe_le_coe, coe_nnNorm, coe_nnNorm]
 
 theorem localRing_le_of_isToricRefinement {C' : MonomialChart (normValuation Ω) L} (h : IsToricRefinement C C') : C.R ≤ C'.R := h.1.1.1
 

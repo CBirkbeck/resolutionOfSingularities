@@ -50,6 +50,7 @@ variable {kst : Type*} [Field kst] {α β : Type*} [Fintype α] [Fintype β] [De
 variable {γ J : Type*} [Fintype γ] [DecidableEq γ] [Fintype J]
 variable (w : Valuation E ℝ≥0)
 
+omit [DecidableEq α] in
 theorem exists_separable_approximation [hp : Fact p.Prime] [CharP E p] (hc : IsCompleteValuation w) (R0 : Subring E)
     (s : α ⊕ β → kst) (χ : kst →+* E) {Jc : Type*} [Fintype Jc] (eI : Jc → α ⊕ β → ℕ) (ex : kst → Jc → kst)
     (hex : ∀ c, c = ∑ I, (∏ i, s i ^ eI I i) * ex c I ^ p)
@@ -147,7 +148,7 @@ theorem exists_separable_approximation [hp : Fact p.Prime] [CharP E p] (hc : IsC
         rw [Matrix.of_apply, map_sub, pderiv_systemRightSide, sub_zero, pderiv_X, Matrix.one_apply]
         by_cases hij : i = j
         · subst hij; simp
-        · simp [Pi.single_apply, hij, Ne.symm hij]
+        · simp [hij]
       rw [hM, Matrix.det_one]; exact one_ne_zero
   have hsepz : ∀ k, IsIntegral K0 (z' k) ∧ IsSeparable K0 (z' k) := fun k => by
     have h2 : IsSeparable K0 (z' k) :=

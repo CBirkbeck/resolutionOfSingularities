@@ -48,7 +48,7 @@ variable {𝔭 : Ideal (ToricPolynomialRing Λ Q c)} [𝔭.IsPrime]
 theorem localizedMonomial_eq_algebraMap {q : Fin r → ℤ} (hq : q ∈ Q) : localizedMonomial 𝔭 q = algebraMap _ _ (toricMonomial Λ Q c ⟨q, hq⟩) := by
   classical
   unfold localizedMonomial
-  rw [dif_pos hq]
+  rw [dite_eq_left hq]
 
 theorem localizedMonomial_add {a b : Fin r → ℤ} (ha : a ∈ Q) (hb : b ∈ Q) : localizedMonomial 𝔭 (a + b) = localizedMonomial 𝔭 a * localizedMonomial 𝔭 b := by
   rw [localizedMonomial_eq_algebraMap ha, localizedMonomial_eq_algebraMap hb, localizedMonomial_eq_algebraMap (Q.add_mem ha hb)]

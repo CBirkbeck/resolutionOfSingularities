@@ -31,7 +31,7 @@ theorem zero_mem_nonUnitsIn (L : Subalgebra k K) : (0 : K) ∈ nonUnitsIn L := �
 end NonUnits
 open Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels.BlowupModels.NonUnits
 
-theorem exists_mem_spanIn_eq_singleton_of_principal {L : Subalgebra k K} (hL : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsLocalSubalgebra L) {T : Set K} (hT : T ⊆ L) {g : K}
+theorem exists_mem_spanIn_eq_singleton_of_principal {L : Subalgebra k K} (hL : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsLocalSubalgebra L) {T : Set K} (_ : T ⊆ L) {g : K}
     (hg : g ≠ 0) (h : spanIn L T = spanIn L {g}) : ∃ t ∈ T, t ≠ 0 ∧ spanIn L T = spanIn L {t} := by
   have hTg : ∀ t ∈ T, t ∈ spanIn L {g} := fun t ht => h ▸ (Submodule.subset_span ht :
     t ∈ Submodule.span L T)
@@ -85,7 +85,7 @@ theorem eq_of_mem_spec_of_le_of_dominates {T R' Q : Subalgebra k K} (hR' : R' �
     (hQ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsLocalSubalgebra Q) : R' = Q :=
   eq_of_mem_spec_of_dominates hQ (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LocalSubalgebras.mem_spec_of_le_of_le hR' hTQ hd.1) hd
 
-theorem subset_spanIn_singleton_of_dominates {Q R' : Subalgebra k K} (hQ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsLocalSubalgebra Q) (hd : Dominates R' Q) {J : Set K}
+theorem subset_spanIn_singleton_of_dominates {Q R' : Subalgebra k K} (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsLocalSubalgebra Q) (hd : Dominates R' Q) {J : Set K}
     {t j : K} (ht : t ∈ J) (hj : j ∈ J) (hj0 : j ≠ 0) (hJQ : J ⊆ spanIn Q {t})
     (hJR : J ⊆ spanIn R' {j}) : J ⊆ spanIn Q {j} := by
   obtain ⟨w, hw, ejw⟩ := mem_spanIn_singleton_iff.1 (hJQ hj)

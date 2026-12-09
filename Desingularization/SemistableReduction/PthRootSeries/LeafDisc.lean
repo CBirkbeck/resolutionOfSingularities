@@ -7,12 +7,14 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma powerSeries_subst_X (f : PowerSeries P) : PowerSeries.subst (PowerSeries.X : PowerSeries P) f = f := by
   show MvPowerSeries.subst (fun _ : Unit => (MvPowerSeries.X () : MvPowerSeries Unit P)) f = f
   rw [show (fun _ : Unit => (MvPowerSeries.X () : MvPowerSeries Unit P)) = MvPowerSeries.X from
     funext fun _ => rfl, MvPowerSeries.subst_self]
   rfl
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isLeafDisc_X {U : Fin j → PowerSeries P} (hU : ∀ m, CoeffsNormLeOne (U m) ∧ PowerSeries.constantCoeff (U m) = 0) :
     IsLeafDisc (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) U U PowerSeries.X := by
   refine ⟨hU, coeffsNormLeOne_X (), PowerSeries.constantCoeff_X, ⟨1, by simp⟩, by simp, fun m => ?_, ?_⟩
@@ -32,6 +34,7 @@ theorem isUniversalLeafOnDisc_X {U : Fin j → PowerSeries P} (hU : ∀ m, Coeff
   rw [e1, (taylorSubValue_X_and_valueAt_X hS).1, (taylorSubValue_X_and_valueAt_X hS).2]
   exact isLeafDisc_X fun m => ⟨(taylorSubValue_coeffsNormLeOne_and_norm_valueAt_le hS (hU m).1).1, (taylorSubValue_coeffsNormLeOne_and_norm_valueAt_le hS (hU m).1).2.1⟩
 
+omit [CompleteSpace P] in
 theorem isLeafDisc_of_isUniversalLeafOnDisc {F : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {U u : Fin j → PowerSeries P} {A : PowerSeries P}
     (hF : ∀ m, constantCoeff (F m) = 0) (hU : ∀ m, PowerSeries.constantCoeff (U m) = 0) (h : IsUniversalLeafOnDisc F U u A) :
     IsLeafDisc F U u A := by
@@ -48,6 +51,7 @@ theorem isLeafDisc_of_isUniversalLeafOnDisc {F : Fin j → Desingularization.Non
   rw [e1, e2, e3, e4] at H
   exact H
 
+omit [CompleteSpace P] in
 theorem isLeafDisc_subst_of_subst_inverse {F v d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {U u : Fin j → PowerSeries P} {A : PowerSeries P}
     (hv0 : ∀ m, constantCoeff (v m) = 0) (hvI : ∀ m, CoeffsNormLeOne (v m)) (hd0 : ∀ m, constantCoeff (d m) = 0)
     (hdI : ∀ m, CoeffsNormLeOne (d m)) (hvd : ∀ m, subst v (d m) = X m) (hdv : ∀ m, subst d (v m) = X m)
@@ -79,6 +83,7 @@ theorem isLeafDisc_subst_of_subst_inverse {F v d : Fin j → Desingularization.N
     rfl
   rw [← K, K']
 
+omit [CompleteSpace P] in
 lemma taylorExpansionAt_zero (g : PowerSeries P) : taylorExpansionAt 0 g = g := by
   have h1 : taylorExpansionAt 0 g = taylorSubValue 0 g + PowerSeries.C (valueAt 0 g) := by unfold taylorSubValue; ring
   rw [h1, (taylorSubValue_zero_and_valueAt_zero g).1, (taylorSubValue_zero_and_valueAt_zero g).2, sub_add_cancel]
@@ -118,8 +123,8 @@ theorem isUniversalLeafOnDisc_subst_artinSchreierLevelMap {p : ℕ} [Fact p.Prim
   have K1 : ∀ n, subst uu (artinSchreierSubst p a π n : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst (fun _ : Unit => e) (subst u' (d n)) := fun n => by
     rw [subst_artinSchreierSubst hu0]
     split_ifs with h
-    · subst h; simp only [huu, if_pos rfl]; exact hyeq
-    · simp only [huu, if_neg h]; rfl
+    · subst h; simp only [huu, ite_eq_left rfl]; exact hyeq
+    · simp only [huu, ite_eq_right h]; rfl
   have K2 : ∀ m, subst uu (artinSchreierLevelMap p v a π m) = subst (fun _ : Unit => e) (u' m) := fun m => by
     unfold artinSchreierLevelMap
     rw [subst_subst (constantCoeff_artinSchreierSubst hp a π) hu0, funext K1, ← subst_subst hut0 he0', ← subst_subst hd0 hu'0, hdv m, subst_X hu'0]
@@ -178,8 +183,8 @@ theorem isUniversalLeafOnDisc_subst_artinSchreierLevelMap {p : ℕ} [Fact p.Prim
   · rw [(taylorSubValue_powerSeriesSubst_and_valueAt hS heI he0 hA'I).2]
   · funext m
     by_cases h : m = a
-    · simp only [huu, if_pos h]
-    · simp only [huu, if_neg h]
+    · simp only [huu, ite_eq_left h]
+    · simp only [huu, ite_eq_right h]
       rw [(taylorSubValue_powerSeriesSubst_and_valueAt hS heI he0 (coeffsNormLeOne_subst hu'0 hu'I (hdI m))).1, (taylorSubValue_mvSubst_and_valueAt_mvSubst hT hu' (hdI m)).1]
   · exact (taylorSubValue_powerSeriesSubst_and_valueAt hS heI he0 hA'I).1
 

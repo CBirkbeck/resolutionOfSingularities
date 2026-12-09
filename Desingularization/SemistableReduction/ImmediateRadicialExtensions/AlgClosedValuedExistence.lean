@@ -15,6 +15,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
   {w : Valuation Ω ℝ≥0} {p : ℕ} [Fact p.Prime] [CharP k p]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pthRootInfDistLe_of_henselization (hHBasic : HenselizationIsImmediateIdempotent k Ω w) (hHIso : HenselizationIsConjugateIsometric k Ω w) :
     LocalMonomialization.PthRootInfDistLe k Ω w p := by
   classical
@@ -101,7 +102,7 @@ theorem pthRootInfDistLe_of_henselization (hHBasic : HenselizationIsImmediateIde
   rcases eq_zero_or_pos (LocalMonomialization.infDist w z E) with h0 | hpos
   · have hzτ : z = τ := sub_eq_zero.mp ((Valuation.zero_iff w).mp (h0 ▸ heq).symm)
     have hirr : Irreducible (X ^ p - C (⟨z ^ p, hzp⟩ : E)) := by
-      refine X_pow_sub_C_irreducible_of_prime hp fun b hb => hz ?_
+      refine irreducible_X_pow_sub_C_of_prime hp fun b hb => hz ?_
       have h5 : (b : Ω) ^ p = z ^ p := by simpa using congrArg Subtype.val hb
       have h6 : ((b : Ω) - z) ^ p = 0 := by rw [sub_pow_char, h5, sub_self]
       have h7 : (b : Ω) = z := sub_eq_zero.mp ((pow_eq_zero_iff hp.ne_zero).mp h6)
@@ -120,20 +121,21 @@ theorem pthRootInfDistLe_of_henselization (hHBasic : HenselizationIsImmediateIde
 
 end Desingularization.SemistableReduction.ImmediateExtensions
 
-namespace Desingularization.SemistableReduction.AlgClosedValuedFields.AlgClosedValuedFields
+namespace Desingularization.SemistableReduction.AlgClosedValuedFields
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
-theorem forAllAlgClosedValued_pthRootInfDistLe : ForAllAlgClosedValued k fun Ω _ _ w => LocalMonomialization.PthRootInfDistLe k Ω w p := fun Ω _ _ _ w =>
+omit [Desingularization.PerfectBaseField k] in
+theorem forAllAlgClosedValued_pthRootInfDistLe : ForAllAlgClosedValued k fun Ω _ _ w => LocalMonomialization.PthRootInfDistLe k Ω w p := fun _ _ _ _ w =>
   ImmediateExtensions.pthRootInfDistLe_of_henselization (ImmediateExtensions.HenselizationClosureDistance.henselizationIsImmediateIdempotent w) fun F E hE =>
     ImmediateExtensions.HenselizationCompletion.isConjugateIsometric_of_henselization_eq w E p (((ImmediateExtensions.HenselizationClosureDistance.henselizationIsImmediateIdempotent w) F).2.2.2 E hE).2.1
 
 theorem existsAlmostOrthogonalPBasis : ExistsAlmostOrthogonalPBasis k p := existsAlmostOrthogonalPBasis_of_pthRootInfDistLe existsIsometricEmbeddingAlgClosed (forAllAlgClosedValued_pthRootInfDistLe p)
-theorem existsTaylorMapWithHasseBound : ExistsTaylorMapWithHasseBound k p := Desingularization.SemistableReduction.AlgClosedValuedFields.existsTaylorMapWithHasseBound
+theorem existsTaylorMapWithHasseBound' : ExistsTaylorMapWithHasseBound k p := Desingularization.SemistableReduction.AlgClosedValuedFields.existsTaylorMapWithHasseBound
 include p in
-theorem existsWeierstrassDivisor : ExistsWeierstrassDivisor k := Desingularization.SemistableReduction.AlgClosedValuedFields.existsWeierstrassDivisor (p := p)
+theorem existsWeierstrassDivisor' : ExistsWeierstrassDivisor k := Desingularization.SemistableReduction.AlgClosedValuedFields.existsWeierstrassDivisor (p := p)
 
 theorem forAllAlgClosedValued_existsFinsetDeterminingRanks : ForAllAlgClosedValued k fun Ω _ _ w => ExistsFinsetDeterminingRanks k Ω w := fun Ω _ _ _ w L hL =>
   have hw : ImmediateExtensions.IsTrivialOnBase k Ω w := hL.2.1
   existsFinsetDeterminingRanks_of_abhyankarInequality hw (ImmediateExtensions.HenselizationPropositions.abhyankarInequality hw) (ImmediateExtensions.HenselizationPropositions.henselizationIsImmediateIdempotent hw) L hL
 
-end Desingularization.SemistableReduction.AlgClosedValuedFields.AlgClosedValuedFields
+end Desingularization.SemistableReduction.AlgClosedValuedFields

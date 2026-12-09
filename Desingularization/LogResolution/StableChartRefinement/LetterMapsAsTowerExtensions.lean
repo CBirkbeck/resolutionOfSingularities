@@ -15,6 +15,7 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] {κg : Subfield Ω} [IsUltra
 variable [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω]
 variable {S : ProductChartAtlas κg K a} {TH : ShiftLetterData k Ω p K a FF Θ Θi} {Lt : ExtendedLetters K a FF ℓA Θ Θi}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem restrictToCenterSubring_action_eq_of_ratio_mem (D : ChartTower S TH Lt) (c : Fin (numLetters n nA)) {e' : ℕ} (idx : Fin e' → Fin e)
     (ℓ : ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω e') (hℓ : ℓ.gr = groundComapSubfield κg K)
     (hag : ∀ s₀ : Fin e → Ω, (∀ l, ‖s₀ l‖ ≤ 1) → ∀ f : K,
@@ -31,7 +32,7 @@ theorem restrictToCenterSubring_action_eq_of_ratio_mem (D : ChartTower S TH Lt) 
     restrictToCenterSubring D.baseChart h₁ (algHomOfRingHomOrDefault D.hasSameElements_base (D.m c s (ringHomOfAlgHom D.hasSameElements_base (π.comp (Subalgebra.inclusion h))))
       (π.comp (Subalgebra.inclusion h))) = T (Desingularization.HenselianFunctions.evalPoint (restrictToCenterSubring C h₂ π) fun i => restrictToCenterSubring C h₂ π ⟨ν, hν⟩ * s (idx i)) := by
   have hCt : D.Ctop.IsDominatedBy C := S.isDominatedBy_trans hCν hC
-  haveI : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hCt⟩
+  have : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hCt⟩
   have hC1 : S.𝒜.le (D.j 1) (S.index C) := D.chartIndex_le_index_of_isDominatedBy hCt (by norm_num)
   have hR1 : S.𝒜.R (D.j 1) ≤ S.𝒜.R (S.index C) := S.𝒜.le_R _ _ hC1
   have hπC : ringHomOfAlgHom (S.chartRing_index_eq_centerSubalgebraAdjoin C) π ∈ S.𝒜.centredPoints Ω (S.index C) :=
@@ -50,7 +51,7 @@ theorem restrictToCenterSubring_action_eq_of_ratio_mem (D : ChartTower S TH Lt) 
     intro l
     rw [norm_mul, hn']
     have := hsν l
-    rw [← NNReal.coe_le_coe, NNReal.coe_mul, coe_nnnorm, coe_nnnorm, NNReal.coe_one] at this
+    rw [← NNReal.coe_le_coe, NNReal.coe_mul, coe_nnNorm, coe_nnNorm, NNReal.coe_one] at this
     linarith [mul_comm ‖(ν : Ω)‖ ‖s l‖]
   have hb₀ : ∀ l, ‖ringHomOfAlgHom (S.chartRing_index_eq_centerSubalgebraAdjoin C) π (Subring.inclusion hR1 (levelZeroElement D c)) * s l‖ ≤ 1 :=
     fun l => D.norm_mul_le_one (hπν _ hπ₁) hρν (hs l)
@@ -78,6 +79,7 @@ theorem restrictToCenterSubring_action_eq_of_ratio_mem (D : ChartTower S TH Lt) 
   exact restrictToCenterSubring_action_eq_of_common_factor D c idx ℓ hℓ hag hCt ⟨ν, hν⟩ hT h h₁ h₂ π hπ s hs hR1 μ r₀ r₁ (fun h' => hμ (Subtype.ext h'))
     e₀ e₁ t ht ht₀ ht₁
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem val_comp_baseInclusion : (adjoinTuple K a).val.comp (baseInclusion K a) = K.val := AlgHom.ext fun _ => rfl
 
 end LevelZeroAtlas

@@ -46,12 +46,14 @@ section
 variable {k : Type u} [Field k] {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P]
   {j : ℕ} (K' : Subfield P) (u : Fin j → K') (tay' : K' →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
 
+omit [IsUltrametricDist P] in
 lemma supNorm_taylorImmediate_eq_norm (hc : ∀ x, constantCoeff (tay' x) = x)
     (hle : ∀ x I, ‖coeff I (tay' x)‖ ≤ ‖(x : P)‖) (x : K') : Desingularization.NonarchimedeanAnalysis.supNorm (tay' x) = ‖(x : P)‖ := by
   apply le_antisymm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) (hle x))
   have h := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm ⟨‖(x : P)‖, hle x⟩ 0
   rwa [coeff_zero_eq_constantCoeff_apply, hc] at h
 
+omit [IsUltrametricDist P] in
 theorem exists_ringEquiv_map_taylor_eq [CharP P p] (hBig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hUE : FiberSystems.IsometryExtends.{u}) (hBE : FiberSystems.ExistsBigIsometricExtension k)
     (hu : Desingularization.FiniteGeneration.FormalPartialDerivatives.SpansOverPthPowers p u) (h5 : ∀ x I, coeff I (tay' x) ∈ K')
     (hc : ∀ x, constantCoeff (tay' x) = x) (hu' : ∀ m, tay' (u m) = C (u m : P) + X m)
@@ -95,7 +97,7 @@ theorem exists_ringEquiv_map_taylor_eq [CharP P p] (hBig : Desingularization.Non
         rw [hTu, map_add]
       rw [hT₀u, map_add, map_C, map_X, h2, hTu, map_add, map_add, G.taylor_coordinate, h1, map_add]
       abel
-  letI : Algebra k G.E := (G.ψ.comp ((algebraMap P G.O).comp (algebraMap k P))).toAlgebra
+  let : Algebra k G.E := (G.ψ.comp ((algebraMap P G.O).comp (algebraMap k P))).toAlgebra
   have htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k G.E c‖ = 1 := fun c hc0 => by
     show ‖G.ψ (algebraMap P G.O (algebraMap k P c))‖ = 1
     rw [G.iso, hAlgC, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]

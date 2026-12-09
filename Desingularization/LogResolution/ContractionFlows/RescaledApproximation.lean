@@ -110,7 +110,7 @@ theorem exists_mem_polynomialClosure_near_eval₂_rescaled (hι : ∀ x, ‖ι x
     (fun m => norm_targetPolynomial_eval₂_le hι β i lam q hB1 hB hlam (by rw [hι]; exact hc'1) m) hη0 herrc hL1 hL2
   set T₁ := ι c + ι π * T with hT₁
   have hT₁1 : ‖T₁‖ ≤ 1 := (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (by rw [hι]; exact hc)
-    (by rw [norm_mul, hι]; exact mul_le_one₀ hπ1.le (norm_nonneg _) (hT.norm_le_one hι)))
+    (by rw [norm_mul, hι]; exact (mul_le_of_le_one_left (norm_nonneg _) hπ1.le).trans (hT.norm_le_one hι)))
   have havT : ∀ z ∈ H.roots, ‖π‖ * max 1 ‖z‖ ≤ ‖T₁ - ι z‖ := fun z _ =>
     (hT.le_norm_add_mul_sub hι hc (norm_pos_iff.1 hπp) hπ1.le z).1
   obtain ⟨hH1, hA1, herr1⟩ := good T₁ hT₁1 havT

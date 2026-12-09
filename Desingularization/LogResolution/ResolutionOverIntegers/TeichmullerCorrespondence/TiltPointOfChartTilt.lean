@@ -55,7 +55,7 @@ noncomputable def toLocalization : A →+* localizationAt A q := (Subalgebra.inc
 theorem coe_toLocalization (a : A) : ((toLocalization A q a : localizationAt A q) : K) = a := rfl
 
 theorem isLocalization_localizationAt [hq : q.IsPrime] : @IsLocalization A _ q.primeCompl (localizationAt A q) _ (toLocalization A q).toAlgebra := by
-  letI := (toLocalization A q).toAlgebra
+  let := (toLocalization A q).toAlgebra
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨b, hb⟩
     refine isUnit_iff_exists_inv.2 ⟨⟨(b : K)⁻¹, inv_mem_localizationAt hb⟩, Subtype.ext ?_⟩
@@ -80,8 +80,8 @@ noncomputable def liftLocalization [q.IsPrime] (g : A →+* B) (hg : ∀ y : q.p
 
 theorem liftLocalization_toLocalization [q.IsPrime] (g : A →+* B) (hg : ∀ y : q.primeCompl, IsUnit (g y)) (a : A) :
     liftLocalization A q g hg (toLocalization A q a) = g a := by
-  letI := (toLocalization A q).toAlgebra
-  haveI := isLocalization_localizationAt A q
+  let := (toLocalization A q).toAlgebra
+  have := isLocalization_localizationAt A q
   exact IsLocalization.lift_eq (M := q.primeCompl) (S := localizationAt A q) hg a
 
 theorem liftLocalization_eq_zero_iff [hq : q.IsPrime] (g : A →+* B) (hg : ∀ y : q.primeCompl, IsUnit (g y))

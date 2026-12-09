@@ -58,6 +58,7 @@ noncomputable def teichmullerApprox : ℕ → H → A
 
 variable {ℓ p u e}
 
+omit [Field H] in
 theorem teichmullerApprox_succ (N : ℕ) (y : H) :
     teichmullerApprox ℓ p u e (N + 1) y = ∑ I, ringMonomial p (ℓ ∘ u) I * teichmullerApprox ℓ p u e N (e y I) ^ p :=
   rfl
@@ -78,7 +79,7 @@ theorem apply_ringMonomial_le_evalMonomial {ν : A → ℝ≥0} (hν : IsUltrame
     (I : Fin n → Fin p) : ν (ringMonomial p (ℓ ∘ u) I) ≤ vH (evalMonomial u I) := by
   refine (hν.apply_prod_le _ _).trans ?_
   rw [evalMonomial, map_prod]
-  exact Finset.prod_le_prod' fun i _ => (hν.apply_pow_le _ _).trans
+  exact Finset.prod_le_prod fun i _ => (hν.apply_pow_le _ _).trans
     (by rw [map_pow]; exact pow_le_pow_left₀ zero_le (hνℓ _) _)
 
 end
@@ -102,6 +103,7 @@ structure TeichmullerData (ℓ : H → A) (p : ℕ) (u : Fin n → H) (e : H →
 
 variable [CharP A p] [Fact p.Prime]
 
+omit [CharP A p] [Fact (Nat.Prime p)] in
 theorem TeichmullerData.teichmullerApprox_one_sub_zero_le (T : TeichmullerData ℓ p u e π ν Nn vH ϑ c) (y : H) :
     ν (teichmullerApprox ℓ p u e 1 y - teichmullerApprox ℓ p u e 0 y) ≤ ϑ * c * vH y := by
   have h0 : π (teichmullerApprox ℓ p u e 1 y - teichmullerApprox ℓ p u e 0 y) = 0 := by

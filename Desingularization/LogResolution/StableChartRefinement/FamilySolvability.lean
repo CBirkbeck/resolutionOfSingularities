@@ -20,7 +20,7 @@ theorem familySolvable_of_solutionsPreserveGeneric (hP1 : ExistsProductChart k �
   have hPN := AdditiveSystems.pointsNearAutExtend hP1 hLF hPointsExtend hGI hEq
   intro Z D J R₀ A₀ hH t ht g hG
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hAC, -, -, hp, -⟩ := id hH
-  haveI : IsAlgClosed Ω := hAC
+  have : IsAlgClosed Ω := hAC
   have hSys : AdditiveSystems.AdditiveSystemsSolvable p Ω := AdditiveSystems.additiveSystemsSolvable p hp.two_le
   exact ⟨fun P hP => AdditiveSystems.exists_isAdditiveSystemSolution_mapByFamily hP1 hLF hSys hGS hPN hGI Z D J R₀ A₀ hH t ht g hG P hP,
     fun Q hQ => AdditiveSystems.exists_isAdditiveSystemSolution_mapByFamily_symm hP1 hLF hSys hGS hPN hGI Z D J R₀ A₀ hH t ht g hG Q hQ⟩

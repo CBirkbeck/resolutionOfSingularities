@@ -13,6 +13,7 @@ namespace DominatingCharts
 
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem isSeparable_map (j : Ω ≃ₐ[k] Ω) (F : IntermediateField k Ω) {x : Ω} (hx : IsSeparable F x) :
     IsSeparable (F.map (j : Ω →ₐ[k] Ω)) (j x) := by
   set e := F.equivMap (j : Ω →ₐ[k] Ω)
@@ -81,9 +82,9 @@ theorem coeff_killCompl {σ τ R : Type*} [CommSemiring R] {f : σ → τ} (hf :
         · rintro rfl
           exact Finsupp.comapDomain_mapDomain f hf d
       by_cases h : s = d.mapDomain f
-      · rw [if_pos (key.2 h), if_pos h]
-      · rw [if_neg (mt key.1 h), if_neg h]
-    · rw [killCompl_monomial_eq_zero_of_not_subset hf c hs, MvPolynomial.coeff_zero_apply, coeff_monomial, if_neg]
+      · rw [ite_eq_left (key.2 h), ite_eq_left h]
+      · rw [ite_eq_right (mt key.1 h), ite_eq_right h]
+    · rw [killCompl_monomial_eq_zero_of_not_subset hf c hs, MvPolynomial.coeff_zero_apply, coeff_monomial, ite_eq_right]
       rintro rfl
       apply hs
       intro x hx

@@ -26,6 +26,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] [CompleteSpace P] {p n j : ℕ} {η : K →ₐ[k] P} {t : Fin n → K}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isBdd_embedding (S : PowerSeriesModel p η t j) (h : S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (S.Φ h) := ⟨‖η h‖, S.vc.contr h⟩
 
 noncomputable def evalMonoidHom (S : PowerSeriesModel p η t j) (e : Fin n → P) (he : ∀ i, ‖e i‖ < 1) : S.M →* P where
@@ -41,6 +42,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] [CompleteSpace P] {η : K →ₐ[k] P} {M B₀ : IntermediateField k K} {m : ℕ}
 
+omit [CompleteSpace P] in
 lemma norm_symm_apply_of_mem_group {g : P ≃ₐ[k] P} (hg : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g) (x : P) : ‖g.symm x‖ = ‖x‖ := by
   have := norm_apply_of_mem_group hg (g.symm x); rw [AlgEquiv.apply_symm_apply] at this; exact this.symm
 

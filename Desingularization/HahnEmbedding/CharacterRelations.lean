@@ -81,6 +81,7 @@ theorem exists_characterEval_eq_zero_of_not_algebraicIndependent (hinf : ¬ (Alg
       exact (key P).trans (by rw [hP, map_zero])⟩
   exact ⟨χ, h0, fun c hc => h (Additive.ofMul ⟨c, hc⟩)⟩
 
+omit [IsAlgClosed κ] in
 lemma eRk_union_range_of_algebraicIndependent {B : Set κ} {σ : Type*} [Fintype σ] {y : σ → κ}
     (h : AlgebraicIndependent (closureField L B) y) :
     (AlgebraicIndependent.matroid L κ).eRk (B ∪ range y) =
@@ -110,6 +111,7 @@ theorem exists_characterEval_toAdd_eq_zero_of_dim_lt_card (hinf : ¬ (AlgebraicI
     (hd : infSupRelRank (κ ≃ₐ[L] κ) (AlgebraicIndependent.matroid L κ) C < Fintype.card ι) :
     ∃ χ : ι → κ[X], χ ≠ 0 ∧ ∀ c ∈ C, characterEval p χ c.toAdd = 0 := exists_characterEval_comp_eq_zero_of_dim_lt p hinf hC id hd
 
+omit [IsAlgClosed κ] in
 lemma additivePolyMatrixHom_smul {ι' : Type*} {S : Set κ} {Φ : ι' → ι → κ[X]} (h : ∀ l i, CoeffsMem S (Φ l i))
     {σ : κ ≃ₐ[L] κ} (hσ : σ ∈ fixingSubgroup (κ ≃ₐ[L] κ) S) (z : Multiplicative (ι → κ)) :
     additivePolyMatrixHom p Φ (σ • z) = σ • additivePolyMatrixHom p Φ z :=

@@ -19,10 +19,10 @@ noncomputable def artinSchreierReducedForm (N : ℕ) (S : C[X]) : C[X] :=
   ∑ i ∈ Finset.range (N + 1), Polynomial.C (reducedCoeff p N i S) * X ^ i
 
 theorem rootSumCoeff_add (N i : ℕ) (S T : C[X]) : rootSumCoeff p N i (S + T) = rootSumCoeff p N i S + rootSumCoeff p N i T := by
-  simp [rootSumCoeff, coeff_add, pPowRoot_add, Finset.sum_add_distrib]
+  simp [rootSumCoeff, pPowRoot_add, Finset.sum_add_distrib]
 
 theorem rootSumCoeff_sub (N i : ℕ) (S T : C[X]) : rootSumCoeff p N i (S - T) = rootSumCoeff p N i S - rootSumCoeff p N i T := by
-  simp [rootSumCoeff, coeff_sub, pPowRoot_sub, Finset.sum_sub_distrib]
+  simp [rootSumCoeff, pPowRoot_sub, Finset.sum_sub_distrib]
 
 theorem reducedCoeff_add (N i : ℕ) (S T : C[X]) : reducedCoeff p N i (S + T) = reducedCoeff p N i S + reducedCoeff p N i T := by
   unfold reducedCoeff; split_ifs <;> simp [rootSumCoeff_add]
@@ -39,8 +39,8 @@ theorem eq_and_eq_of_mul_pow_eq {i i' j j' : ℕ} (hi : ¬ p ∣ i) (hi' : ¬ p 
   have h0' : i' ≠ 0 := fun h0 => hi' (h0 ▸ dvd_zero p)
   have hpp : ∀ j, p ^ j ≠ 0 := fun j => pow_ne_zero _ hp.out.ne_zero
   have hv := congrArg (multiplicity p) h
-  rw [padicValNat.mul h0 (hpp j), padicValNat.mul h0' (hpp j'), padicValNat.prime_pow,
-    padicValNat.prime_pow, padicValNat.eq_zero_of_not_dvd hi, padicValNat.eq_zero_of_not_dvd hi'] at hv
+  rw [Nat.multiplicity_mul h0 (hpp j), Nat.multiplicity_mul h0' (hpp j'), Nat.multiplicity_prime_pow,
+    Nat.multiplicity_prime_pow, multiplicity_eq_zero_of_not_dvd hi, multiplicity_eq_zero_of_not_dvd hi'] at hv
   simp only [zero_add] at hv
   subst hv
   exact ⟨Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero (hpp j)) h, rfl⟩
@@ -52,7 +52,7 @@ theorem artinSchreierReducedForm_C (N : ℕ) (a : C) : artinSchreierReducedForm 
   · have hi : i ≠ 0 := fun h0 => h (Or.inl (h0 ▸ dvd_zero p))
     have : rootSumCoeff p N i (Polynomial.C a) = 0 := by
       refine Finset.sum_eq_zero fun j _ => ?_
-      rw [coeff_C, if_neg (mul_ne_zero hi (pow_ne_zero _ hp.out.ne_zero)), pPowRoot_zero]
+      rw [coeff_C, ite_eq_right (mul_ne_zero hi (pow_ne_zero _ hp.out.ne_zero)), pPowRoot_zero]
     simp [this]
 
 theorem artinSchreierReducedForm_monomial {N i₀ j₀ : ℕ} (hi₀ : ¬ p ∣ i₀) (hN : i₀ * p ^ j₀ ≤ N) (a : C) :
@@ -66,12 +66,12 @@ theorem artinSchreierReducedForm_monomial {N i₀ j₀ : ℕ} (hi₀ : ¬ p ∣ 
   unfold artinSchreierReducedForm
   rw [Finset.sum_eq_single i₀]
   · have : reducedCoeff p N i₀ (monomial (i₀ * p ^ j₀) a) = pPowRoot p j₀ a := by
-      unfold reducedCoeff; rw [if_neg (by rw [not_or, not_lt]; exact ⟨hi₀, by omega⟩)]
+      unfold reducedCoeff; rw [ite_eq_right (by rw [not_or, not_lt]; exact ⟨hi₀, by omega⟩)]
       unfold rootSumCoeff
       rw [Finset.sum_eq_single j₀]
-      · rw [Polynomial.coeff_monomial_apply, if_pos rfl]
+      · rw [Polynomial.coeff_monomial_apply, ite_eq_left rfl]
       · intro j _ hj'
-        rw [Polynomial.coeff_monomial_apply, if_neg, pPowRoot_zero]
+        rw [Polynomial.coeff_monomial_apply, ite_eq_right, pPowRoot_zero]
         intro h
         exact hj' ((Nat.pow_right_injective hp.out.two_le)
           (Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hi0) h)).symm
@@ -83,7 +83,7 @@ theorem artinSchreierReducedForm_monomial {N i₀ j₀ : ℕ} (hi₀ : ¬ p ∣ 
       · rfl
       · rw [not_or] at h
         refine Finset.sum_eq_zero fun j _ => ?_
-        rw [Polynomial.coeff_monomial_apply, if_neg, pPowRoot_zero]
+        rw [Polynomial.coeff_monomial_apply, ite_eq_right, pPowRoot_zero]
         intro h'
         exact hne (eq_and_eq_of_mul_pow_eq hi₀ h.1 h').1.symm
     rw [this, map_zero, zero_mul]

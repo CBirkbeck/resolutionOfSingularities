@@ -8,6 +8,7 @@ universe u
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_monomial_generator_of_isStrictNormalCrossingsPrincipal (π : IdealSheaf k K) (R : Subalgebra k K) [IsLocalRing R] [IsNoetherianRing R]
     (hπsub : π R ⊆ R) (h : IsStrictNormalCrossingsPrincipal π R) :
     IsRegularLocalRing R ∧ ∃ (s : ℕ) (x : Fin s → R) (α : Fin s → ℕ),
@@ -15,7 +16,7 @@ theorem exists_monomial_generator_of_isStrictNormalCrossingsPrincipal (π : Idea
   classical
   obtain ⟨⟨C, hC⟩, g, hg⟩ := h
   have hreg : IsRegularLocalRing R :=
-    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hC)) (MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hC) (MonomialDegreeIdeal.span_maximalIdealGenerators C hC) C.dim
+    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hC)) (MonomialDegreeIdeal.span_maximalIdealGenerators C hC) C.dim
   have hgπ : g ∈ π R := by rw [hg]; exact Submodule.subset_span rfl
   have hgR : g ∈ R := hπsub hgπ
   have hg0 : g ≠ 0 := by

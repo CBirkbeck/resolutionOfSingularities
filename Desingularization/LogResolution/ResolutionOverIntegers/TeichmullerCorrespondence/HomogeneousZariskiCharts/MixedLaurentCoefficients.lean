@@ -20,13 +20,16 @@ def mixedLaurentExtension (D : Subalgebra Λ K₂) (e₁ e₂ : ℕ) (z : Fin (e
 noncomputable def evalCoeffsSubalgebra (D : Subalgebra Λ K₂) {ι : Type*} (z : ι → K₃) : MvPolynomial ι D →+* K₃ :=
   (MvPolynomial.aeval z : MvPolynomial ι K₂ →ₐ[K₂] K₃).toRingHom.comp (MvPolynomial.map (algebraMap D K₂))
 
+omit [Algebra Λ K₃] [IsScalarTower Λ K₂ K₃] in
 theorem evalCoeffsSubalgebra_C (D : Subalgebra Λ K₂) {ι : Type*} (z : ι → K₃) (d : D) :
     evalCoeffsSubalgebra D z (MvPolynomial.C d) = algebraMap K₂ K₃ d := by
   simp [evalCoeffsSubalgebra]
 
+omit [Algebra Λ K₃] [IsScalarTower Λ K₂ K₃] in
 theorem evalCoeffsSubalgebra_X (D : Subalgebra Λ K₂) {ι : Type*} (z : ι → K₃) (i : ι) : evalCoeffsSubalgebra D z (MvPolynomial.X i) = z i := by
   simp [evalCoeffsSubalgebra]
 
+omit [Algebra Λ K₃] [IsScalarTower Λ K₂ K₃] in
 theorem evalCoeffsSubalgebra_injective (D : Subalgebra Λ K₂) {ι : Type*} {z : ι → K₃} (hz : AlgebraicIndependent K₂ z) :
     Function.Injective (evalCoeffsSubalgebra D z) :=
   (algebraicIndependent_iff_injective_aeval.1 hz).comp (MvPolynomial.map_injective _ Subtype.val_injective)
@@ -44,6 +47,7 @@ theorem evalCoeffsSubalgebra_mem_mixedLaurentExtension (D : Subalgebra Λ K₂) 
   | add P Q hP hQ => rw [map_add]; exact add_mem hP hQ
   | mul_X P i hP => rw [map_mul, evalCoeffsSubalgebra_X]; exact mul_mem hP (Algebra.subset_adjoin (Or.inl (Or.inr ⟨i, rfl⟩)))
 
+omit [Algebra Λ K₃] [IsScalarTower Λ K₂ K₃] in
 theorem evalCoeffsSubalgebra_invertedVarsMonomial (D : Subalgebra Λ K₂) {e₁ e₂ : ℕ} (z : Fin (e₁ + e₂) → K₃) :
     evalCoeffsSubalgebra D z (invertedVarsMonomial D e₁ e₂) = ∏ i : Fin e₁, z (Fin.castAdd e₂ i) := by
   simp [invertedVarsMonomial, map_prod, evalCoeffsSubalgebra_X]

@@ -5,10 +5,12 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isMonoidIdeal_inter {R : Subalgebra k K} {πR : Set K} {C : LogCoordinates R πR} {D E : Set (Fin C.r → ℤ)}
     (hD : C.IsMonoidIdeal D) (hE : C.IsMonoidIdeal E) : C.IsMonoidIdeal (D ∩ E) :=
   ⟨fun _ ha => hD.1 ha.1, fun a ha b hb => ⟨hD.2 a ha.1 b hb, hE.2 a ha.2 b hb⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isMonoidIdeal_spanIn_eq_monomialSpan {π : IdealSheaf k K} {R : Subalgebra k K} (C : LogCoordinates R (π R)) (M : Set K) (hM : M ⊆ boundaryMonoid π R) :
     ∃ E, C.IsMonoidIdeal E ∧ spanIn R M = C.monomialSpan E := by
   suffices h : ∃ E, C.IsMonoidIdeal E ∧ Submodule.span R M = Submodule.span R (C.monomial '' E) by
@@ -59,12 +61,14 @@ theorem mem_of_forall_mem_sup_maximalIdeal_pow {A : Type*} [CommRing A] [IsNoeth
   rw [hK] at hmem
   exact hmem
 
+omit [FaithfulSMul k K] in
 theorem isChartPoint_of_isNormalVariety {V : PointSpace k K} (hV : IsNormalVariety V) {R : Subalgebra k K} (hR : R ∈ V) : IsChartPoint R := by
   obtain ⟨s, -, -, hs, rfl⟩ := hV.1
   simp only [Set.mem_iUnion] at hR
   obtain ⟨A, hA, hRA⟩ := hR
   exact ⟨A, hs A hA, hRA⟩
 
+omit [FaithfulSMul k K] in
 theorem pullback_subset {X : PointSpace k K} {π₀ : IdealSheaf k K} (hX : IsNormalVariety X) (hπ : IsCoherentIdeal X π₀) (R : Subalgebra k K) :
     pullback X π₀ R ⊆ R := by
   apply spanIn_subset

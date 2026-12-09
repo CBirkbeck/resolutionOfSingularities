@@ -40,6 +40,7 @@ end
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma eq_C_of_forall_exists_pow_pow_eq {σ : Type*} {p : ℕ} [hp : Fact p.Prime] [CharP E p] (T : E →+* MvPowerSeries σ E)
     (hT : ∀ x, constantCoeff (T x) = x) (x : E) (hx : ∀ N, ∃ y, y ^ p ^ N = x) : T x = C x := by
   have := Desingularization.NilpotentDerivations.TaylorFlow.charP_mvPowerSeries (τ := σ) (R := E) p
@@ -56,11 +57,13 @@ lemma eq_C_of_forall_exists_pow_pow_eq {σ : Type*} {p : ℕ} [hp : Fact p.Prime
 noncomputable def axisLine {n : ℕ} (i₀ : Fin n) (c : E) : Fin n → PowerSeries E :=
   fun m => if m = i₀ then PowerSeries.C c * PowerSeries.X else 0
 
+omit [IsUltrametricDist E] in
 lemma constantCoeff_axisLine {n : ℕ} (i₀ : Fin n) (c : E) (m : Fin n) : constantCoeff (axisLine i₀ c m) = 0 := by
   unfold axisLine; split_ifs
   · rw [map_mul]; exact mul_eq_zero_of_right _ (PowerSeries.constantCoeff_X (R := E))
   · simp
 
+omit [IsUltrametricDist E] in
 lemma coeff_subst_axisLine {n : ℕ} (i₀ : Fin n) (c : E) (f : MvPowerSeries (Fin n) E) (d : ℕ) :
     PowerSeries.coeff d (subst (axisLine i₀ c) f : PowerSeries E) = coeff (Finsupp.single i₀ d) f * c ^ d := by
   classical
@@ -72,28 +75,28 @@ lemma coeff_subst_axisLine {n : ℕ} (i₀ : Fin n) (c : E) (f : MvPowerSeries (
     split_ifs with hK
     · rw [Finset.prod_eq_single i₀]
       · simp [axisLine, mul_pow]
-      · intro b _ hb; rw [hK, Finsupp.single_apply, if_neg (Ne.symm hb), pow_zero]
+      · intro b _ hb; rw [hK, Finsupp.single_apply, ite_eq_right (Ne.symm hb), pow_zero]
       · simp
     · obtain ⟨s, hs1, hs2⟩ : ∃ s, s ≠ i₀ ∧ K s ≠ 0 := by
         by_contra h; push Not at h
         exact hK (Finsupp.ext fun s => by
           by_cases hs : s = i₀
           · subst hs; simp
-          · rw [Finsupp.single_apply, if_neg (Ne.symm hs)]; exact h s hs)
+          · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hs)]; exact h s hs)
       exact Finset.prod_eq_zero (Finset.mem_univ s) (by simp [axisLine, hs1, zero_pow hs2])
   rw [show PowerSeries.coeff d (subst (axisLine i₀ c) f : PowerSeries E) =
       coeff (Finsupp.single () d) (subst (axisLine i₀ c) f) from rfl, coeff_subst hs,
     finsum_eq_single _ (Finsupp.single i₀ d)]
-  · rw [hprod, if_pos (by simp), smul_eq_mul, Finsupp.single_eq_same]
+  · rw [hprod, ite_eq_left (by simp), smul_eq_mul, Finsupp.single_eq_same]
     rw [show coeff (Finsupp.single () d) (PowerSeries.C (c ^ d) * PowerSeries.X ^ d : PowerSeries E) =
       PowerSeries.coeff d (PowerSeries.C (c ^ d) * PowerSeries.X ^ d) from rfl, PowerSeries.coeff_C_mul_X_pow,
-      if_pos rfl]
+      ite_eq_left rfl]
   · intro K hK
     rw [hprod]
     split_ifs with h1
     · rw [show coeff (Finsupp.single () d) (PowerSeries.C (c ^ K i₀) * PowerSeries.X ^ (K i₀) : PowerSeries E) =
         PowerSeries.coeff d (PowerSeries.C (c ^ K i₀) * PowerSeries.X ^ (K i₀)) from rfl,
-        PowerSeries.coeff_C_mul_X_pow, if_neg, smul_zero]
+        PowerSeries.coeff_C_mul_X_pow, ite_eq_right, smul_zero]
       intro h2; apply hK; rw [h1, h2]
     · rw [map_zero, smul_zero]
 

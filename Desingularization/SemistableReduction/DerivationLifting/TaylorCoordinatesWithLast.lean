@@ -36,6 +36,7 @@ lemma norm_coeff_coeffTaylorEmbeddedCoordsSubConst_le (l : Fin (j + 1)) (I : Fin
   rw [Z.ue_eq.1 l, Z.E.iso] at h
   exact h.trans (norm_baseCoords_le_one l)
 
+omit hp in
 lemma constantCoeff_embeddedTaylorCoeffCoordsWithLast (s : Fin (j + 1) ⊕ Fin 1) : constantCoeff (embeddedTaylorCoeffCoordsWithLast Z hT s) = 0 := by
   rcases s with s | s
   · exact constantCoeff_embeddedTaylorCoeffCoordsSubConst Z hT s
@@ -105,6 +106,7 @@ theorem norm_jacobianAtOrigin_embeddedTaylorCoeffCoordsWithLast : ‖jacobianAtO
   have h3 : 1 = ‖jacobianAtOrigin (coeffTaylorEmbeddedCoordsWithLast Z hT)‖ * ‖jacobianAtOrigin (embeddedTaylorCoeffCoordsWithLast Z hT)‖ := by rw [← norm_mul, ← h, norm_one]
   nlinarith [norm_nonneg (jacobianAtOrigin (embeddedTaylorCoeffCoordsWithLast Z hT)), norm_nonneg (jacobianAtOrigin (coeffTaylorEmbeddedCoordsWithLast Z hT))]
 
+omit hp in
 lemma coeff_single_one_coeffTaylorDiffAtLastZero (a b : Fin (j + 1)) :
     coeff (Finsupp.single b 1) (coeffTaylorDiffAtLastZero Z hT a) = coeff (Finsupp.single (Sum.inl b) 1) (embeddedTaylorCoeffCoordsSubConst Z hT a) := by
   rw [coeffTaylorDiffAtLastZero, coeff_single_one_subst (constantCoeff_lastVariableZeroSubst j Z.E.Q), Fintype.sum_sum_type]

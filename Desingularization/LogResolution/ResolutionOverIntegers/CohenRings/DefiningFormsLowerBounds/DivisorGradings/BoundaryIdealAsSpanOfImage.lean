@@ -75,6 +75,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 variable [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ]
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorTorusCoordinates.boundaryIdeal_subset {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {j : ℕ} (F : EquivariantBoundaryVariety Λ K j)
     {R : Subalgebra Λ K} (hR : R ∈ F.X) : F.π R ⊆ R := by
   obtain ⟨A, hA, hRA, hAsub⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.varietyProperties Λ).pt F.var hR
@@ -88,6 +89,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   | add a b _ _ ha hb => exact R.add_mem ha hb
   | smul c a _ ha => exact R.mul_mem c.2 ha
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorTorusCoordinates.exists_boundaryIdeal_eq_spanIn_image {D : DivisorConstructionData Λ p e t} (R1 : Subalgebra Λ D.Hp.K) (hR1 : R1 ∈ D.Hp.F.X) :
     ∃ R₀ ∈ D.H.F.X, R₀ ≤ comapBase (K := D.H.K) R1 ∧
       D.Hp.F.π R1 = spanIn R1 ((algebraMap D.H.K D.Hp.K) '' D.H.F.π R₀) := by
@@ -103,11 +105,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨R₀, hR₀X, hdom.1, ?_⟩
   rw [hπR1, he, TranscendenceDegree.pullback_eq_of_eq_spanIn hHv hR₀X ⟨{m₁}, (hD.2.2.2.2.2.2.2 R₀ hR₀).1⟩]
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorTorusCoordinates.exists_common_generization_le_ambientPoint {D : DivisorConstructionData Λ p e t} (P : DivisorPointData D) {R : Subalgebra Λ P.K'} (hR : IsLocalSubalgebra R) {Ra Rb : Subalgebra Λ D.S.KY}
     (ha : Ra ∈ D.S.FY.X) (hb : Rb ∈ D.S.FY.X) (haY : Ra ≤ P.ηY) (hbY : Rb ≤ P.ηY)
     (hma : ∀ y : P.ηY, (y : D.S.KY) ∈ Ra → P.ρY y ∈ R) (hmb : ∀ y : P.ηY, (y : D.S.KY) ∈ Rb → P.ρY y ∈ R) :
     ∃ L ∈ D.S.FY.X, Ra ≤ L ∧ Rb ≤ L ∧ ∃ _ : L ≤ P.ηY, ∀ y : P.ηY, (y : D.S.KY) ∈ L → P.ρY y ∈ R := by
-  haveI := AwayLocalization.isLocalRing_of_isLocalSubalgebra hR
+  have := AwayLocalization.isLocalRing_of_isLocalSubalgebra hR
   let Q : Subalgebra Λ D.S.KY := (R.comap P.ρY).map P.ηY.val
   have hQ : Q ≤ P.ηY := by rintro _ ⟨z, _, rfl⟩; exact z.2
   have hρQ : ∀ q : Q, P.ρY (Subalgebra.inclusion hQ q) ∈ R := by

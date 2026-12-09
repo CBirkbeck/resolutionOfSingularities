@@ -82,7 +82,7 @@ theorem setCoordsZero_X_of_mem (k : Type u) [Field k] (m : ℕ) (S : Finset (Fin
   have h1 : setCoordsZero k m S (MvPolynomial.X (ULift.up.{u} j)) = substZeroOnFinset k m S (ULift.up.{u} j) :=
     MvPolynomial.aeval_X _ _
   rw [h1]
-  exact dif_pos hj
+  exact dite_eq_left hj
 
 theorem setCoordsZero_X_complOrderEmb (k : Type u) [Field k] (m : ℕ) (S : Finset (Fin m))
     (i : Fin (m - S.card)) :
@@ -93,7 +93,7 @@ theorem setCoordsZero_X_complOrderEmb (k : Type u) [Field k] (m : ℕ) (S : Fins
       = substZeroOnFinset k m S (ULift.up.{u} (complOrderEmb m S i)) := MvPolynomial.aeval_X _ _
   have h2 : substZeroOnFinset k m S (ULift.up.{u} (complOrderEmb m S i))
       = MvPolynomial.X (ULift.up.{u} (Classical.choose (exists_complOrderEmb_eq m S hnot))) :=
-    dif_neg hnot
+    dite_eq_right hnot
   have h3 : Classical.choose (exists_complOrderEmb_eq m S hnot) = i :=
     (complOrderEmb m S).injective (Classical.choose_spec (exists_complOrderEmb_eq m S hnot))
   rw [h1, h2, h3]
@@ -273,10 +273,7 @@ theorem EtaleChart.coord_restrict {X : Scheme.{u}} {k : Type u} [Field k]
           (X.presheaf.map_comp γ δ))
     exact congrArg (fun g : X.presheaf.obj A ⟶ X.presheaf.obj D => g.hom (f.hom z)) h
   simp [EtaleChart.restrict, EtaleChart.coord]
-  all_goals
-    first
-      | rfl
-      | exact key _ _ _ _ _ _
+  exact key _ _ _ _ _ _
 
 variable {X : Scheme.{u}} {k : Type u} [Field k] {p : X ⟶ Spec (CommRingCat.of k)}
   {U : X.Opens} {m : ℕ}

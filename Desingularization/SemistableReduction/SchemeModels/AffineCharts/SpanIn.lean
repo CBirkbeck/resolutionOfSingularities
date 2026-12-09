@@ -46,6 +46,7 @@ end
 
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : Desingularization.SemistableReduction.SchemeModels.FunctionFieldModel S k K)
 
+omit [IsIntegral S] in
 theorem exists_affineOpen_mem_le {U : S.Opens} {x : S} (hx : x ∈ U) : ∃ W : S.affineOpens, x ∈ (W : S.Opens) ∧ (W : S.Opens) ≤ U := by
   obtain ⟨W, hW, hxW, hWU⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp S.isBasis_affineOpens) hx
   exact ⟨⟨W, hW⟩, hxW, hWU⟩
@@ -90,9 +91,9 @@ theorem stalkToField_germ_mem_spanIn (I : S.IdealSheafData) (U V : S.affineOpens
   have hres : (S.presheaf.map (homOfLE hDU).op).hom a ∈ I.ideal (S.affineBasicOpen g) :=
     I.ideal_le_comap_ideal (U := S.affineBasicOpen g) (V := U) hDU ha
   rw [← I.map_ideal_basicOpen V g] at hres
-  letI : Algebra Γ(S, (V : S.Opens)) Γ(S, S.basicOpen g) :=
+  let : Algebra Γ(S, (V : S.Opens)) Γ(S, S.basicOpen g) :=
     (S.presheaf.map (homOfLE (S.basicOpen_le g)).op).hom.toAlgebra
-  haveI := V.2.isLocalization_basicOpen g
+  have := V.2.isLocalization_basicOpen g
   obtain ⟨⟨⟨b, hb⟩, ⟨_, n, rfl⟩⟩, hx⟩ :=
     (IsLocalization.mem_map_algebraMap_iff (Submonoid.powers g) Γ(S, S.basicOpen g)).mp hres
   have key := congrArg (S.presheaf.germ (S.basicOpen g) y hyg).hom hx

@@ -11,8 +11,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Val
 theorem prod_lt_one_of_forall_lt_one {r : ℕ} (hr : 0 < r) (f : Fin r → ℝ≥0) (h : ∀ i, f i < 1) : ∏ i, f i < 1 := by
   obtain ⟨n, rfl⟩ : ∃ n, r = n + 1 := ⟨r - 1, by omega⟩
   rw [Fin.prod_univ_succ]
-  exact mul_lt_one_of_nonneg_of_lt_one_left (zero_le) (h 0)
-    (Finset.prod_le_one' fun i _ => (h _).le)
+  exact (mul_le_of_le_one_right (zero_le) (Finset.prod_le_one fun i _ => (h _).le)).trans_lt (h 0)
 
 theorem isIntegral_of_mem_adjoin_of_isIntegral (F : IntermediateField k Ω) (T : Set Ω) (hT : ∀ t ∈ T, IsIntegral F t) :
     ∀ a ∈ IntermediateField.adjoin k T, IsIntegral F a := by

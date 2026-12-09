@@ -14,7 +14,7 @@ theorem seriesCommute_of_isDeformation (hA : CoeffSpanProperties k) (hK : CoeffP
   have hk₀ := preservesCoeffs_of_isLogTranslation hTP hPt c τ₀ hm₀ hT
   have hsc : ∀ i, if unitCoordIndicator c i then MapsToUnitMultiple R τ (logCoordFamily c i) else HasCoeffsIn R (τ (logCoordFamily c i)) := by
     rintro (i | i | i)
-    · simp only [unitCoordIndicator, logCoordFamily, Sum.elim_inl, if_true]
+    · simp only [unitCoordIndicator, logCoordFamily, Sum.elim_inl, ite_true]
       exact mapsToUnitMultiple_of_mem (unit_mem_unitsWithNormalizedImage_of_isDeformation hA hK hMonoidMonomialsAreMonomial c τ hPt hπR hne hm hk hπ i)
     · simp only [unitCoordIndicator, logCoordFamily, Sum.elim_inl, Sum.elim_inr]
       exact hk _ (regularCoords_mem c i)

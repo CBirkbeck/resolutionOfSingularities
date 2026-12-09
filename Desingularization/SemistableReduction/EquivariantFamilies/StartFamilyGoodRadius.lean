@@ -52,7 +52,7 @@ theorem exists_isometricFamily_fixing_translateInvariant (hBig : LargeField k (D
   have hb : ‖(K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)).val ⟨u, mem_sup_adjoin u⟩ * (1 * a j₀)‖ < 1 := by
     rw [norm_mul, one_mul, haj, mul_one]
     change ‖u‖ < 1
-    rw [norm_adjoined_eq H (e := 1) (Or.inl rfl)]; exact_mod_cast hr1
+    rw [norm_adjoined_eq H]; exact_mod_cast hr1
   have hOv : IsOverValuation (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) (((K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)).val).comp
       (IntermediateField.inclusion (le_sup_adjoin u))) := isOverValuation_iff_norm_eq.2 fun f => by
     simp [IntermediateField.coe_inclusion]

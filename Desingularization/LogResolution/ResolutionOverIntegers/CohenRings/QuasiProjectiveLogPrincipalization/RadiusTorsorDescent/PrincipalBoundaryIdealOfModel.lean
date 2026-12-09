@@ -65,6 +65,7 @@ variable {K K₂ : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] [Field K�
   [Algebra K K₂] [IsScalarTower k K K₂]
 variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {F₂ : EquivariantBoundaryVariety k K₂ (j + 1)} {T : K₂} {r₀ : ℕ}
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.PullUpTrace.boundaryIdeal_principal_of_mem_model (hPr : ∀ R ∈ F.X, IsPrincipalAt F.π R) {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) :
     ∀ R ∈ normalizedBlowup F.X s, frameBoundaryIdeal F R ⊆ R ∧ pullback F.X F.π R ⊆ R ∧ ∃ g, g ≠ 0 ∧ g ∈ R ∧
       frameBoundaryIdeal F R = spanIn R {g} ∧ pullback F.X F.π R ⊆ spanIn R {g} := by
@@ -86,6 +87,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hgm : g ∈ pullback F.X F.π R := by rw [heq]; exact Submodule.subset_span rfl
   exact ⟨hle, hle, g, hgen R₀ hR₀ g hg, hle hgm, heq, heq.le⟩
 
+omit [IsLocalRing k] [CharZero k] [FaithfulSMul k K₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.PullUpTrace.pull_boundaryIdeal_eq_pull_pullUp (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) :
     pullback F₂.X F₂.π = pullback F₂.X (pullToExtension F.X F.π) := by
   funext R''

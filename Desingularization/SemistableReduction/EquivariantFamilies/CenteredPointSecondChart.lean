@@ -38,7 +38,7 @@ theorem exists_isCentredPoint_secondChart_extending (X : ChartTowerData p K a FF
 theorem apply_ne_zero_of_norm_eq_one {L : IntermediateField k Ω} (C : MonomialChart (normValuation Ω) L) (φ : productChartRing C a →ₐ[k] Ω) (f : productChartRing C a)
     (h1 : ‖(f : Ω)‖ = 1) : φ f ≠ 0 := by
   obtain ⟨g, hg, h, hh, hn, hf⟩ := (f.2 : (f : Ω) ∈ localizationSetAtCenter (normValuation Ω) (C.R ⊔ Algebra.adjoin k (Set.range a)))
-  have hn' : ‖h‖ = 1 := by have e : ‖h‖₊ = 1 := hn; rw [← coe_nnnorm, e]; rfl
+  have hn' : ‖h‖ = 1 := by have e : ‖h‖₊ = 1 := hn; rw [← coe_nnNorm, e]; rfl
   have h0 : h ≠ 0 := by rintro rfl; simp at hn'
   have hg1 : ‖g‖ = 1 := by rw [hf, norm_div, hn', div_one] at h1; exact h1
   have hg0 : g ≠ 0 := by rintro rfl; simp at hg1

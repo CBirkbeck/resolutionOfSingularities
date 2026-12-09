@@ -13,6 +13,7 @@ def RowsApproximate (A : ℕ → Matrix (Fin m) (Fin m) M) (B : Matrix (Fin m) (
 
 variable {c : Fin m → M} {A : ℕ → Matrix (Fin m) (Fin m) M} {ρ : ℕ → ℝ}
 
+omit [IsUltrametricDist M] in
 lemma isLowerTriangular_of_isLowerTriangularWithDiagIn {X : Matrix (Fin m) (Fin m) M} (h : IsLowerTriangularWithDiagIn ⊤ c X) : IsLowerTriangular X := h.2.1
 
 lemma norm_mul_inv_apply_sub_le (hc : ∀ a, c a ≠ 0) (hA : ∀ n, IsLowerTriangularWithDiagIn ⊤ c (A n)) (h1 : ∀ n, 1 ≤ ρ n)

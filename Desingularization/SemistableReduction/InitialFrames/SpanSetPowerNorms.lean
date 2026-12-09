@@ -25,7 +25,7 @@ theorem norm_pow_le_norm_sum_monomial_mul_pow_of_mem_spanSet (hξ : ∀ f : O, �
     (a : (Fin n → Fin p) → Q) (ha : ∀ J, a J ∈ spanSet N (fun i => frobeniusRootRingHom hO hc e hroot ξ (bas i)))
     (J0 : Fin n → Fin p) :
     ‖a J0‖ ^ p ≤ ‖∑ J, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval (fun m => frobeniusRootRingHom hO hc e hroot ξ (boundedX hO m)) J * a J ^ p‖ := by
-  haveI : Nonempty (Fin n → Fin p) := ⟨fun _ => ⟨0, hp.out.pos⟩⟩
+  have : Nonempty (Fin n → Fin p) := ⟨fun _ => ⟨0, hp.out.pos⟩⟩
   have hp0 : p ≠ 0 := hp.out.ne_zero
   set bL : Fin d → Q := fun i => frobeniusRootRingHom hO hc e hroot ξ (bas i) with hbL
   set mε : (Fin n → Fin p) → Q := Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval (fun m => frobeniusRootRingHom hO hc e hroot ξ (boundedX hO m)) with hmε

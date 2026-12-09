@@ -25,6 +25,7 @@ variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLog
 
 def residueEquationIdeal (l : Fin d.C.r) : Ideal d.residuePoint := Ideal.span {d.residueRingHom (d.regularParameters (Sum.inl l))}
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem comap_residueBoundaryIdeal (l : Fin d.C.r) :
     (d.residueEquationIdeal l).comap d.residueRingHom = Ideal.span ((fun j => d.regularParameters (Sum.inl j)) '' {d.i, l}) := by
   have e : d.residueEquationIdeal l = Ideal.map d.residueRingHom (Ideal.span {d.regularParameters (Sum.inl l)}) := by
@@ -32,6 +33,7 @@ theorem comap_residueBoundaryIdeal (l : Fin d.C.r) :
   rw [e, Ideal.comap_map_of_surjective _ d.residueHom_surjective, ← RingHom.ker_eq_comap_bot, d.ker_residueHom_eq_span, Set.image_pair,
     Ideal.span_insert, sup_comm]
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem residueBoundaryIdeal_isPrime (l : Fin d.C.r) : (d.residueEquationIdeal l).IsPrime := by
   have hP := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isPrime_span_image_comp_inl d.regularParameters d.coordinates_mem_maximalIdeal d.span_range_coordinates_eq_maximalIdeal d.C.dim {d.i, l}
   rw [← d.comap_residueBoundaryIdeal l] at hP
@@ -39,6 +41,7 @@ theorem residueBoundaryIdeal_isPrime (l : Fin d.C.r) : (d.residueEquationIdeal l
   rw [e]
   exact Ideal.map_isPrime_of_surjective d.residueHom_surjective (by rw [RingHom.ker_eq_comap_bot]; exact Ideal.comap_mono bot_le)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem tracePrime_eq_residueBoundaryIdeal {O' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} {l : Fin d.C.r}
     (hiffl : ∀ z ∈ d.R, z ∈ nonUnitsIn O' ↔ z ∈ spanIn d.R {d.C.boundaryEquation l}) : d.tracePrime O' = d.residueEquationIdeal l := by
   apply le_antisymm

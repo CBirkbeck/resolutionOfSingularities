@@ -54,6 +54,7 @@ lemma exists_mvPolynomial_eq_reduction_restriction {x : T.KK} (hA : (x : P) ∈ 
     ∃ G : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P), (G : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restriction x) :=
   exists_mvPolynomial_eq_reduction_of_isRestricted (hR.restr x hA) (isIntegralSeries_restriction hR hx)
 
+omit hR in
 lemma restriction_map_eq_hull_expansion (g : K) : T.restriction ⟨η g, T.L_le g⟩ = T.H.ex ⟨g, trivial⟩ := T.lift_L g
 
 end
@@ -109,7 +110,7 @@ noncomputable def reductionSubalgebra : Subalgebra (residueSubfield T.K') (MvPol
     rintro G G' ⟨y, hy, hy1, hG⟩ ⟨y', hy', hy1', hG'⟩
     refine ⟨y * y', (adjoinClosureSubring T.toTangentSetting).mul_mem hy hy', ?_, ?_⟩
     · show ‖(y : P) * y'‖ ≤ 1
-      rw [norm_mul]; exact mul_le_one₀ hy1 (norm_nonneg _) hy1'
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hy1).trans hy1'
     · rw [MvPolynomial.coe_mul, hG, hG', (hR.add y y').2, Desingularization.NilpotentDerivations.Reduction.reduction_mul (isIntegralSeries_restriction hR hy1) (isIntegralSeries_restriction hR hy1')]
   add_mem' := by
     rintro G G' ⟨y, hy, hy1, hG⟩ ⟨y', hy', hy1', hG'⟩

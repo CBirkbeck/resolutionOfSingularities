@@ -25,7 +25,7 @@ theorem extendAct_evalTupleInto_eq_mul_henselianFunction [CompleteSpace Ω] (hG 
     ∃ c : (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)).integer, ‖integerToAmbient (adjoinTuple K a) c - 1‖ < 1 ∧
       ∃ g : (MvPolynomial (Fin e) (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)).integer →+* Ω) → Ω,
       Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue (Desingularization.HenselianFunctions.maximalIdealMvPolynomial (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)) (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)).integer e) g (C c) ∧
-      ∀ P s (h : IsPointOverValuation (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)) P ∧ ∀ i, ‖s i‖ ≤ 1),
+      ∀ P s (_ : IsPointOverValuation (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)) P ∧ ∀ i, ‖s i‖ ≤ 1),
         extendAct hG ℓ hℓ P s (evalTupleInto le_sup_left (apply_mem_adjoinTuple K a) p) =
           P (evalTupleInto le_sup_left (apply_mem_adjoinTuple K a) p) *
             g (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)).integer) s) := by

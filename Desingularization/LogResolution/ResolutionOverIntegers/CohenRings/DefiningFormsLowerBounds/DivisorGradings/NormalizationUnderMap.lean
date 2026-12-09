@@ -50,6 +50,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization Y = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization X :=
   le_antisymm (NormalizedBlowupProperties.normalization_le hB h2 (NormalizedBlowupProperties.isNormal_normalization hB X)) (NormalizedBlowupProperties.normalization_mono hB h1)
 
+omit [FaithfulSMul Λ L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.normalization_map_comap_normalization (hB : ChartAxioms Λ) {ξ : Subalgebra Λ L} (φ : ξ →ₐ[Λ] M) {B : Subalgebra Λ L}
     (hBξ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization B ≤ ξ) :
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization (((Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization B).comap ξ.val).map φ) =

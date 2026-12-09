@@ -36,13 +36,13 @@ theorem algebraicIndependent_bot {σ : Type} (y : σ → L) (h : AlgebraicIndepe
 theorem isSeparable_of_le {B : IntermediateField k L} (F : IntermediateField k L)
     (F' : IntermediateField B L) (hle : F ≤ F'.restrictScalars k) {g : L} (h : IsSeparable F g) :
     IsSeparable F' g := by
-  letI : Algebra F F' := RingHom.toAlgebra
+  let : Algebra F F' := RingHom.toAlgebra
     { toFun := fun x => ⟨x.1, (IntermediateField.mem_restrictScalars k).1 (hle x.2)⟩
       map_one' := rfl
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
-  haveI : IsScalarTower F F' L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsScalarTower F F' L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact IsSeparable.tower_top F' h
 
 theorem algebraicIndependent_adjoin_of_sum_elim {ι ι' : Type} (b : ι → L) (y : ι' → L)
@@ -56,9 +56,9 @@ theorem algebraicIndependent_adjoin_of_sum_elim {ι ι' : Type} (b : ι → L) (
   set F := IntermediateField.adjoin k (Set.range b)
   set R := Algebra.adjoin k (Set.range b)
   have hle : R ≤ F.toSubalgebra := IntermediateField.algebra_adjoin_le_adjoin k _
-  letI : Algebra R F := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI : IsScalarTower R F L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Algebra.IsAlgebraic R F := by
+  let : Algebra R F := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have : IsScalarTower R F L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : Algebra.IsAlgebraic R F := by
     refine ⟨fun y => ?_⟩
     obtain ⟨r, hr, s, hs, hrs⟩ := IntermediateField.mem_adjoin_iff_div.1 y.2
     by_cases hs0 : s = 0
@@ -85,7 +85,7 @@ theorem existsSeparatingBasisOfIntermediate_of_perfectBaseField {k : Type u} [Fi
     ExistsSeparatingBasisOfIntermediate k p := by
   intro K _ _ n j a t M hb ht hK hpow
   classical
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   refine ⟨essFiniteType_of_pow_mem ht M a hpow, ?_⟩
   have hj0 : min j n ≤ n := min_le_right _ _
   have hb0 : ∀ m : Fin (min j n), t (Fin.castLE hj0 m) ∈ M := fun m =>

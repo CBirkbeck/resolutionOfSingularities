@@ -48,6 +48,7 @@ theorem existsScaledCoeffUnit_congr_coeff {L : IntermediateField k Ω} {A A' : F
     (C : ValuationChart (normValuation Ω) L) (z : Ω) : ExistsScaledCoeffUnit A C z ↔ ExistsScaledCoeffUnit A' C z := by
   unfold ExistsScaledCoeffUnit; simp only [h]
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem range_append_singleton_eq_insert {m : ℕ} (u : Ω) (b : Fin m → Ω) :
     Set.range (Fin.append ![u] b) = insert u (Set.range b) := by
   rw [ChartCast.range_append]
@@ -63,6 +64,7 @@ theorem eqRec_eq_castChart {L L' : IntermediateField k Ω} (h : L = L') (C : Val
 theorem isAffineModel_of_eq {L L' : IntermediateField k Ω} (h : L = L') {A : Subalgebra k Ω} (hA : IsAffineModel κg (normValuation Ω) L A) :
     IsAffineModel κg (normValuation Ω) L' A := h ▸ hA
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem range_eq_union_of_eq_append_cast {m s t : ℕ} (b : Fin m → Ω) (u : Fin s → Ω) (hm : t = m + s) (B : Fin t → Ω)
     (hB : ∀ i, B i = Fin.append b u (Fin.cast hm i)) : Set.range B = Set.range b ∪ Set.range u := by
   rw [← ChartCast.range_append]

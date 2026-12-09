@@ -52,7 +52,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     intro hP
     have hg : g ≠ 0 := by rintro rfl; exact hg0 (by simp)
     obtain ⟨i, hi⟩ : ∃ i, g.coeff i ≠ 0 := by
-      by_contra h; push Not at h; exact hg (Polynomial.ext (by simpa using h))
+      by_contra h; push Not at h; exact hg (AddMonoidAlgebra.ext (Finsupp.ext (by simpa using h)))
     have hc := congrArg (fun Q : E[X] => ((Q.coeff i : E) : K₂)) hP
     simp only [P, coeff_sub, coeff_C_mul, coeff_map, coeff_zero] at hc
     have hc' : algebraMap K K₂ (f.coeff i) - y * algebraMap K K₂ (g.coeff i) = 0 := by

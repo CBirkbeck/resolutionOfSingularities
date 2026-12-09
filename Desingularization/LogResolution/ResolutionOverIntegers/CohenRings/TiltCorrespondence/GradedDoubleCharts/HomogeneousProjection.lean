@@ -13,22 +13,22 @@ noncomputable def homogeneousProj (M : ℕ) (l : Fin J → ℤ) : S ⧸ I ^ M �
 
 theorem homogeneousProj_mk_of_mem (M : ℕ) {l : Fin J → ℤ} {s : S} (hs : s ∈ 𝒢.𝒜 l) :
     homogeneousProj 𝒢 M l (Ideal.Quotient.mk _ s) = Ideal.Quotient.mk _ s := by
-  letI := 𝒢.graded M
+  let := 𝒢.graded M
   exact DirectSum.decompose_of_mem_same (GradingModPowers.pieceModPow 𝒢 M) (GradingModPowers.mk_mem_pieceModPow 𝒢 M hs)
 
 theorem homogeneousProj_mk_of_ne (M : ℕ) {l w : Fin J → ℤ} {s : S} (hs : s ∈ 𝒢.𝒜 w) (h : w ≠ l) :
     homogeneousProj 𝒢 M l (Ideal.Quotient.mk _ s) = 0 := by
-  letI := 𝒢.graded M
+  let := 𝒢.graded M
   exact DirectSum.decompose_of_mem_ne (GradingModPowers.pieceModPow 𝒢 M) (GradingModPowers.mk_mem_pieceModPow 𝒢 M hs) h
 
 theorem exists_mem_homogeneous_mk_eq_homogeneousProj (M : ℕ) (l : Fin J → ℤ) (z : S ⧸ I ^ M) : ∃ c ∈ 𝒢.𝒜 l, Ideal.Quotient.mk _ c = homogeneousProj 𝒢 M l z := by
-  letI := 𝒢.graded M
+  let := 𝒢.graded M
   exact (DirectSum.decompose (GradingModPowers.pieceModPow 𝒢 M) z l).2
 
 theorem factor_homogeneousProj {M N : ℕ} (h : M ≤ N) (l : Fin J → ℤ) (z : S ⧸ I ^ N) :
     Ideal.Quotient.factor (Ideal.pow_le_pow_right h) (homogeneousProj 𝒢 N l z) =
       homogeneousProj 𝒢 M l (Ideal.Quotient.factor (Ideal.pow_le_pow_right h) z) := by
-  letI := 𝒢.graded N
+  let := 𝒢.graded N
   induction z using DirectSum.Decomposition.inductionOn (GradingModPowers.pieceModPow 𝒢 N) with
   | zero => simp
   | @homogeneous w m =>

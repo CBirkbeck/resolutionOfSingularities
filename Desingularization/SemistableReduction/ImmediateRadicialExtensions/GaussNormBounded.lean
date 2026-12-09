@@ -25,7 +25,8 @@ theorem gaussNormBounded_mul (hΛ : 0 < Λ) {F G : PowerSeries P} {B₁ B₂ : �
       = (‖PowerSeries.coeff p.1 F‖ * Λ ^ p.1) * (‖PowerSeries.coeff p.2 G‖ * Λ ^ p.2) := by ring
     _ ≤ B₁ * B₂ := mul_le_mul (hF p.1) (hG p.2) (by positivity) h₁
 
-theorem gaussNormBounded_one (hΛ : 0 < Λ) : GaussNormBounded Λ (1 : PowerSeries P) 1 := by
+omit [IsUltrametricDist P] in
+theorem gaussNormBounded_one (_ : 0 < Λ) : GaussNormBounded Λ (1 : PowerSeries P) 1 := by
   intro m
   rw [PowerSeries.coeff_one]
   split_ifs with h
@@ -38,6 +39,7 @@ theorem gaussNormBounded_pow (hΛ : 0 < Λ) {F : PowerSeries P} {B : ℝ} (hF : 
   | zero => simpa using gaussNormBounded_one hΛ
   | succ e ih => rw [pow_succ, pow_succ]; exact gaussNormBounded_mul hΛ ih hF (pow_nonneg hB e) hB
 
+omit [IsUltrametricDist P] in
 theorem gaussNormBounded_X (hΛ : 0 < Λ) : GaussNormBounded Λ (PowerSeries.X : PowerSeries P) Λ := by
   intro m
   rw [PowerSeries.coeff_X]
@@ -63,6 +65,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {n : ℕ}
 
+omit [IsUltrametricDist P] in
 theorem finsuppProd_pow_substVariableAndShift (δ : Fin n → PowerSeries P) (d : Option (Fin n) →₀ ℕ) :
     d.prod (fun s j => substVariableAndShift δ s ^ j) = PowerSeries.X ^ d none * ∏ i, δ i ^ d (some i) := by
   rw [Finsupp.prod_fintype _ _ (fun _ => pow_zero _), Fintype.prod_option]; rfl
@@ -79,7 +82,7 @@ theorem arcCoeffsMovedLe_of_basis_moved_le (η : K →ₐ[k] P) (φ : K →ₐ[k
     (T : K →ₐ[k] MvPowerSeries (Fin n) K) (τ : Fin n → K)
     (hsep : ∀ g : K, IsSeparable (IntermediateField.adjoin k (Set.range τ)) g)
     (hTc : ∀ g, constantCoeff (T g) = g) (hT : ∀ i, T (τ i) = C (τ i) + X i)
-    (c₁ c' : ℝ) (hc' : 0 ≤ c') (hc1 : 0 ≤ c₁) (hc : c₁ ^ 2 * c' ≤ 1)
+    (c₁ c' : ℝ) (hc' : 0 ≤ c') (_ : 0 ≤ c₁) (hc : c₁ ^ 2 * c' ≤ 1)
     (hTay : ∀ g (I : Fin n →₀ ℕ),
       ‖η (coeff I (T g))‖ * ∏ i, ‖η (τ i)‖ ^ I i ≤ c₁ ^ (2 * I.degree) * ‖η g‖)
     (h : P ≃ₐ[k] P) (hfix : ∀ g, h (η g) = η g)

@@ -43,6 +43,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem codimLEOfDominatingModel_of_variety (hV : BirationalAlgebra.NormalVarietyProperties k) (hId : BirationalAlgebra.CoherentIdealProperties k) (hP : BirationalAlgebra.SeminormPointProperties k) (hMo : BirationalAlgebra.NormalizedBlowupModelProperties k)
     (hCR : CodAtOfCodimLE k) (hRC : CodimLEOfCodAt k) (hRM : RankInMap k) : CodimLEOfDominatingModel k := by
   intro K _ _ j F F' W V c c' m hM hO hI hG hOv _hE hS hB hC w hw

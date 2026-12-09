@@ -36,7 +36,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hv : ∀ x : D.A i, ζ'.seminorm x = (Vp.v (φ x) : ℝ) := by
     intro x
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm
-    rw [dif_pos (hAR x.2), hη x (hAR x.2), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
+    rw [dite_eq_left (hAR x.2), hη x (hAR x.2), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
   have hkb : ∀ c : kb, ζ'.seminorm (algebraMap kb A.K c) ≤ 1 := fun c =>
     (hv (algebraMap kb (D.A i) c)).trans_le (by exact_mod_cast Vp.le_one _)
   obtain ⟨w0, hw0⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_liesOver_of_seminorm_le_one Vp ζ' hkb

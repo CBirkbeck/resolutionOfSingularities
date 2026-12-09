@@ -37,7 +37,7 @@ theorem isUnit_of_isUnit_mk_of_le_jacobson {S : Type*} [CommRing S] {I : Ideal S
   obtain ⟨w, hw⟩ := hu.exists_right_inv
   obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective w
   rw [← map_mul, ← map_one (Ideal.Quotient.mk I), Ideal.Quotient.eq] at hw
-  have h := (Ideal.mem_jacobson_bot.1 (hI hw)) 1
+  have h := (Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le (hI hw))) 1
   rw [mul_one, sub_add_cancel] at h
   exact isUnit_of_mul_isUnit_left h
 
@@ -68,7 +68,7 @@ theorem definingEquation_mem_completionIdeal (C : StrictLogChart p n S) : C.defi
     (Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_insert_of_mem _ rfl)))
 
 theorem completionIdeal_le_jacobson_bot (C : StrictLogChart p n S) : C.completionIdeal ≤ (⊥ : Ideal S).jacobson :=
-  (isAdicComplete_completionIdeal C).le_jacobson_bot
+  (isAdicComplete_completionIdeal C).le_jacobson.trans_eq Ideal.jacobson_bot.symm
 
 theorem formalEtaleTarget_completionIdeal_definingEquation (C : StrictLogChart p n S) : FormalEtaleTarget p C.completionIdeal (Ideal.span {C.definingEquation p}) := by
   have := C.noeth

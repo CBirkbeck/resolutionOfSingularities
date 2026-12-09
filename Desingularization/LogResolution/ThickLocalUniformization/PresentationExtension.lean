@@ -96,7 +96,7 @@ theorem innerDerivative_inl_inl (l : Fin P.r) (a : Fin P.m) : E.innerDerivative 
 
 theorem innerDerivative_inl_inr (l : Fin P.r) (a : Fin E.m₂) : E.innerDerivative (Sum.inl l) (Sum.inr a) = 0 := by
   simp only [innerDerivative]
-  exact Finset.sum_eq_zero fun i _ => if_neg (by simp [seriesArgument])
+  exact Finset.sum_eq_zero fun i _ => ite_eq_right (by simp [seriesArgument])
 
 theorem jacobianEntry_rename_inl (p : MvPolynomial (Fin P.m ⊕ Fin P.r) A) (a : Fin P.m) :
     E.jacobianEntry (rename (Sum.map Sum.inl Sum.inl) p) (Sum.inl a) =

@@ -248,9 +248,9 @@ theorem isMonomialInCompletion_zpow (R : Subring Ω) (hw : ∀ y : R, w (y : Ω)
 theorem isMonomialInCompletion_prod (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω)
     (hx0 : ∀ i, x i ≠ 0) {ι : Type*} (s : Finset ι) (g : ι → Ω) (h : ∀ i ∈ s, IsMonomialInCompletion w R x (g i)) :
     IsMonomialInCompletion w R x (∏ i ∈ s, g i) :=
-  Finset.prod_induction _ _ (fun _ _ => Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.MonomialFractions.isMonomialInCompletion_mul R hw x hx0) (Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.MonomialFractions.isMonomialInCompletion_one R hw x) h
+  Finset.prod_induction _ _ (fun _ _ => Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.MonomialFractions.isMonomialInCompletion_mul R hw x hx0) (Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.MonomialFractions.isMonomialInCompletion_one R x) h
 
-theorem isMonomialInCompletion_coord (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω) (k : Fin r) :
+theorem isMonomialInCompletion_coord (R : Subring Ω) (_ : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω) (k : Fin r) :
     IsMonomialInCompletion w R x (x k) := by
   classical
   refine ⟨1, mem_adicCompletion_of_mem w R R.one_mem, one_ne_zero, by rw [inv_one]; exact mem_adicCompletion_of_mem w R R.one_mem,
@@ -269,7 +269,7 @@ theorem isMonomialInCompletion_of_toric_boundary (R R' : Subring Ω) (hw' : ∀ 
     {f : Ω} (hf : IsMonomialInCompletion w R x f) : IsMonomialInCompletion w R' x' f := by
   obtain ⟨e, he, he0, hei, a, rfl⟩ := hf
   have hζu : ∀ B : ℤ, IsMonomialInCompletion w R' x' (ζ ^ B) := fun B =>
-    isMonomialInCompletion_of_inv_mem R' hw' x' (zpow_mem_of_mem_of_inv_mem R' hζ hζi B) (zpow_ne_zero _ hζ0)
+    isMonomialInCompletion_of_inv_mem R' x' (zpow_mem_of_mem_of_inv_mem R' hζ hζi B) (zpow_ne_zero _ hζ0)
       (by rw [← zpow_neg]; exact zpow_mem_of_mem_of_inv_mem R' hζ hζi _)
   have hxi : ∀ i, IsMonomialInCompletion w R' x' (x i) := by
     intro i
@@ -605,7 +605,7 @@ theorem toric_case_conclusion : ConclusionOfToricCase.{u} p := by
       ec ∈ adicCompletion w Sp₁.ambientSubring ∧ ec ≠ 0 ∧ ec⁻¹ ∈ adicCompletion w Sp₁.ambientSubring ∧ c = ec * ∏ i, x i ^ γ i := by
     by_cases h0 : c = 0
     · exact ⟨1, 0, fun h => absurd h0 h⟩
-    · obtain ⟨ec, hec, hec0, heci, γ, hγ⟩ := StepCompletionInclusions.isMonomialInCompletion_of_isMonomialInChart Sp₁ le_rfl (hMl c (by rw [if_neg h0]; simp))
+    · obtain ⟨ec, hec, hec0, heci, γ, hγ⟩ := StepCompletionInclusions.isMonomialInCompletion_of_isMonomialInChart Sp₁ le_rfl (hMl c (by rw [ite_eq_right h0]; simp))
       exact ⟨ec, γ, fun _ => ⟨hec, hec0, heci, hγ⟩⟩
   have hw1 : ∀ y : Sp₁.ambientSubring, w (y : Ω) ≤ 1 := valuation_ambientSubring_le_one Sp₁
   have hunitval : ∀ y : Ω, y ≠ 0 → y ∈ adicCompletion w Sp₁.ambientSubring → y⁻¹ ∈ adicCompletion w Sp₁.ambientSubring → w y = 1 := by
@@ -778,7 +778,7 @@ theorem toric_case_conclusion : ConclusionOfToricCase.{u} p := by
   have hxnMono : ∀ k, IsMonomialInCompletion w C.ambientSubring (C.boundary p w) (xn k) := fun k => by
     rw [hxnCeq k]; exact isMonomialInCompletion_coord C.ambientSubring hwC _ _
   have hζMono : ∀ B : ℤ, IsMonomialInCompletion w C.ambientSubring (C.boundary p w) (ζ ^ B) := fun B =>
-    isMonomialInCompletion_of_inv_mem C.ambientSubring hwC (C.boundary p w) (zpow_mem_of_mem_of_inv_mem C.ambientSubring hζC hζiC B) (zpow_ne_zero _ hζ0)
+    isMonomialInCompletion_of_inv_mem C.ambientSubring (C.boundary p w) (zpow_mem_of_mem_of_inv_mem C.ambientSubring hζC hζiC B) (zpow_ne_zero _ hζ0)
       (by rw [← zpow_neg]; exact zpow_mem_of_mem_of_inv_mem C.ambientSubring hζC hζiC _)
   have hxT : ∀ i, ∃ (A : Fin (Desingularization.rationalRank (Desingularization.restrict w L)) → ℕ) (B : ℤ), x i = (∏ k, C.boundary p w k ^ A k) * ζ ^ B := by
     intro i
@@ -904,7 +904,7 @@ theorem toric_case_conclusion : ConclusionOfToricCase.{u} p := by
     have he'0 : e' ≠ 0 := fun h0 => by rw [h0, map_zero] at hew'; exact zero_ne_one hew'
     have hmM : IsMonomialInCompletion w C.ambientSubring (C.boundary p w) (e' * 1 ^ N') := by
       rw [one_pow, mul_one]
-      exact isMonomialInCompletion_of_inv_mem C.ambientSubring hwC _ (hC₁C he') he'0 (hC₁C (hunitC₁ e' he' hew'))
+      exact isMonomialInCompletion_of_inv_mem C.ambientSubring _ (hC₁C he') he'0 (hC₁C (hunitC₁ e' he' hew'))
     rw [div_eq_mul_inv]
     exact TT.mul_mem (hcl1 ha') (hinvT _ (hcl1 hm') hmM)
   have hCT : ∀ f ∈ C.ambientSubring, f ∈ TT := by
@@ -918,7 +918,7 @@ theorem toric_case_conclusion : ConclusionOfToricCase.{u} p := by
         rintro _ ⟨k, rfl⟩; exact hxnC _))
     have h0 : h ≠ 0 := fun h0 => by rw [h0, map_zero] at hwh; exact zero_ne_one hwh
     have hmh : IsMonomialInCompletion w C.ambientSubring (C.boundary p w) h :=
-      isMonomialInCompletion_of_inv_mem C.ambientSubring hwC _ (hcl3 hh) h0 (hunitC h (hcl3 hh) hwh)
+      isMonomialInCompletion_of_inv_mem C.ambientSubring _ (hcl3 hh) h0 (hunitC h (hcl3 hh) hwh)
     rw [div_eq_mul_inv]
     exact TT.mul_mem (hcl2 hg) (hinvT _ (hcl2 hh) hmh)
   have hS : (σ.ch.ambientSubring : Set Ω) ⊆ adicCompletion w C.ambientSubring := fun z hz => AdicCompletionMembership.mem_adicCompletion_of_mem w _ (hSp1C (hle1 hz))
@@ -936,7 +936,7 @@ theorem toric_case_conclusion : ConclusionOfToricCase.{u} p := by
       rw [e1, Valuation.map_add_eq_of_lt_left _ (hcc hc0)]
     have hUc : σ.U / c ∈ adicCompletion w C.ambientSubring := by
       have e1 : σ.U / c = 1 + ec⁻¹ * (ec * (U₀ / c)) := by rw [hU₀]; field_simp; ring
-      obtain ⟨Nn, Bn, hNB⟩ := hTd tc (Finset.mem_union_right _ (by rw [if_neg hc0]; exact Finset.mem_singleton_self _))
+      obtain ⟨Nn, Bn, hNB⟩ := hTd tc (Finset.mem_union_right _ (by rw [ite_eq_right hc0]; exact Finset.mem_singleton_self _))
       rw [e1, ← htc hc0, hNB]
       exact HC.add_mem HC.one_mem (HC.mul_mem (hhat1C heci)
         (AdicCompletionMembership.mem_adicCompletion_of_mem w _ (mul_mem (prod_mem fun k _ => pow_mem (hxnC k) _) (zpow_mem_of_mem_of_inv_mem C.ambientSubring hζC hζiC _))))

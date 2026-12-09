@@ -39,7 +39,7 @@ theorem linearSubst_injective_of_isUnitriangular {R : Type u} [Field R] {τ : Ma
     intro i j h
     exact hτ.2 i j (OrderDual.toDual_lt_toDual.mp h)
   have hdet : τ.det = 1 := by
-    rw [Matrix.det_of_lowerTriangular τ hbt]
+    rw [Matrix.det_of_isLowerTriangular τ hbt]
     simp [hτ.1]
   have hinv : τ * τ⁻¹ = 1 := Matrix.mul_nonsing_inv τ (by rw [hdet]; exact isUnit_one)
   intro F F' h
@@ -52,7 +52,7 @@ theorem map_linearSubst {R S : Type u} [CommRing R] [CommRing S] (ψ : R →+* S
   have key : (map ψ).comp (linearSubst g).toRingHom = (linearSubst (g.map ψ)).toRingHom.comp (map ψ) := by
     apply MvPolynomial.ringHom_ext
     · intro r
-      simp [linearSubst_C]
+      simp
     · intro a
       simp [linearSubst_X, map_sum]
   exact RingHom.congr_fun key F

@@ -74,10 +74,10 @@ theorem isIntegral_residue_and_exists_factor_of_simple_root [CompleteSpace K] (H
         (norm_coeff_derivative_lt_one he), eval_zero]
     rw [hd, eval_add, eval_add, eval_mul, eval_mul,
       residue_add (IsUltrametricDist.norm_add_le_max _ _ |>.trans (max_le
-        (by rw [norm_mul]; exact mul_le_one₀ h1 (norm_nonneg _) h2)
-        (by rw [norm_mul]; exact mul_le_one₀ h3 (norm_nonneg _) h4))) h5,
-      residue_add (by rw [norm_mul]; exact mul_le_one₀ h1 (norm_nonneg _) h2)
-        (by rw [norm_mul]; exact mul_le_one₀ h3 (norm_nonneg _) h4),
+        (by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) h1).trans h2)
+        (by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) h3).trans h4))) h5,
+      residue_add (by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) h1).trans h2)
+        (by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) h3).trans h4),
       residue_mul h1 h2, residue_mul h3 h4, hν0, hμ0, he0]
     ring
   have hcop : IsCoprime m n := (minpoly.irreducible hint).coprime_iff_not_dvd.2 fun hd => by

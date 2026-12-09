@@ -38,6 +38,7 @@ lemma isBoundaryComponent_of_dvr (hB : ChartAxioms k) (hV : VarietyProperties k)
   obtain ⟨htM, htN⟩ := monomial_mem_boundaryMonoid hπξ C ha₁
   exact ⟨hst, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial C.e a₁, htM, (htN.mpr ha₁0).2, fun m hm => exists_isUnitIn_div_pow_of_dvr hB htM.1 hmaxt hm.1 hm.2.1⟩
 
+omit [FaithfulSMul k K] in
 lemma isUnitIn_monomial_of_closure_eq_top {ξ : Subalgebra k K} {r : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)}
     (hQ : AddSubgroup.closure (Q : Set (Fin r → ℤ)) = ⊤) (hU : ∀ b ∈ Q, IsUnitIn ξ (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e b)) (a : Fin r → ℤ) :
     IsUnitIn ξ (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e a) := by
@@ -48,6 +49,7 @@ lemma isUnitIn_monomial_of_closure_eq_top {ξ : Subalgebra k K} {r : ℕ} {e : F
   | add a b _ _ iha ihb => rw [monomial_add]; exact isUnitIn_mul iha ihb
   | neg a _ iha => rw [monomial_neg]; exact isUnitIn_inv iha
 
+omit [FaithfulSMul k K] in
 lemma exists_generator_isUnitIn_monomial_div_pow_ord {π : IdealSheaf k K} {ξ : Subalgebra k K} (hξ : IsBoundaryComponent π ξ) {r : ℕ} {e : Fin r → Kˣ}
     {Q : AddSubmonoid (Fin r → ℤ)} (hQ : AddSubgroup.closure (Q : Set (Fin r → ℤ)) = ⊤)
     (hQM : ∀ b ∈ Q, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e b ∈ boundaryMonoid π ξ) :

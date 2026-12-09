@@ -34,7 +34,8 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K]
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] (Vp : PerfectCompleteValuation p O)
 variable {m : ℕ} {t : Fin m → Λ} {π : IdealSheaf Λ K} {U : PointSpace Λ K}
 
-theorem mk_prod_coord_pow_eq_toQuotient (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) (b : Fin c.n → ℕ) (hb : ∀ i, b i ≠ 0 → i ∈ c.C.xs) :
+omit [Fact (Nat.Prime p)] in
+theorem mk_prod_coord_pow_eq_toQuotient (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) (b : Fin c.n → ℕ) (_ : ∀ i, b i ≠ 0 → i ∈ c.C.xs) :
     Ideal.Quotient.mk (Ideal.span {c.C.definingEquation p}) (∏ i, c.C.coord i ^ b i) = c.fch.ι (∏ i, c.xA i ^ b i) := by
   rw [map_prod, map_prod]
   refine Finset.prod_congr rfl fun i _ => ?_

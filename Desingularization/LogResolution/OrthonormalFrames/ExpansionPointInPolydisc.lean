@@ -9,6 +9,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K} {S₀ : TangentModelData p ι t j} {hj : j ≤ n}
   {w₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {E : BigIsometricExtension k P} {L : FieldTower S₀ hj w₀ E}
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_seriesMapAlgHom_seriesMap (Y : TaylorData L) (E' : BigIsometricExtension k E.Q) (h : Y.S.M) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs ((Desingularization.LogResolution.DeckTransformations.TaylorCoordinates.seriesMapAlgHom E'.i).comp Y.S.Φ h) := by
   refine ⟨‖L.η h‖, fun I => ?_⟩
@@ -16,6 +17,7 @@ lemma hasBoundedCoeffs_seriesMapAlgHom_seriesMap (Y : TaylorData L) (E' : BigIso
   show ‖E'.i (coeff I (Y.S.Φ h))‖ ≤ _
   rw [E'.iso]; exact Y.S.vc.contr h I
 
+omit [IsUltrametricDist P] in
 theorem exists_inOpenUnitPolydisc_eq_expansion_of_agree [Fact p.Prime] [CharP k p] (Y : TaylorData L) (H : PolydiscHull L.η ⊤ (baseSubfield k t j) (n - j))
     (Ψ : (⊤ : IntermediateField k K) →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) E.Q) (hOv : IsHullOver H Ψ)
     (hPo : IsUniversalPolydisc L.η ⊤ (baseSubfield k t j) Ψ)

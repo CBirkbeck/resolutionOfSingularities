@@ -25,7 +25,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   | zero => rw [pow_zero, pow_zero, w.one]
   | succ n ih => rw [pow_succ, w.mul _ (pow_mem hx n) _ hx, ih, pow_succ]
 
-open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint in
+open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.liftNormEqOfAgreeOnHomogeneous : LiftNormEqOfAgreeOnHomogeneous.{u} := by
   intro p _ O _ _ _ Vp Λ kb _ _ _ _ _ red m t KV _ _ _ j F eqv V Tv r₀ om hstd yy I' hI w w' hw hw' hag hgen
   classical
@@ -84,9 +84,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [yy.prod.A_eq i]; exact Algebra.subset_adjoin (Or.inr (Set.mem_singleton _))
   have hsub : (⨆ l, yy.A.F.G.pc l ⊓ Subalgebra.toSubmodule (yy.D.A i)) ≤ ⨆ l, yy.A.F.G.pc l :=
     iSup_mono fun l => inf_le_left
-  have hIn : ∀ x ∈ yy.D.A i, x ∈ ⨆ l, (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.toGrading yy.A.F.G).pc l := fun x hx =>
+  have hIn : ∀ x ∈ yy.D.A i, x ∈ ⨆ l, (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.toGrading yy.A.F.G).pc l := fun x hx =>
     hsub ((yy.prod.graded i).1 (show x ∈ Subalgebra.toSubmodule (yy.D.A i) from hx))
-  obtain ⟨mh, hmh⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.exists_mem_piece_of_mul_eq_one (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.toGrading yy.A.F.G) (hIn _ hhA) (hIn _ hhinvA) (mul_inv_cancel₀ hh0)
+  obtain ⟨mh, hmh⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.exists_mem_piece_of_mul_eq_one (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.toGrading yy.A.F.G) (hIn _ hhA) (hIn _ hhinvA) (mul_inv_cancel₀ hh0)
   let ρ : (Fin (j + yy.tiltData.r) → ℤ) →+ (Fin yy.A.j → ℤ) :=
     AddMonoidHom.mk' (fun l b => l (Fin.cast yy.prod.j_eq b)) (fun _ _ => rfl)
   have hρ : Function.Injective ρ := by
@@ -94,7 +94,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     funext a
     have := congrFun h (Fin.cast yy.prod.j_eq.symm a)
     simpa [ρ] using this
-  have hib : ∀ l f, f ∈ yy.tiltData.T.Fb.G.pc l → yy.ib f ∈ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.toGrading yy.A.F.G).pc (ρ l) :=
+  have hib : ∀ l f, f ∈ yy.tiltData.T.Fb.G.pc l → yy.ib f ∈ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.toGrading yy.A.F.G).pc (ρ l) :=
     fun l f hf => yy.prod.G_eq l f hf
   choose wβ hwβ using yy.prod.β_wt
   have key : ∀ s ∈ S, ζ.v s = ζ'.v s := by
@@ -113,10 +113,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hρm : ρ m = ms + n • mh := by
       funext b; simp [ρ, m]
     have hP : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ProductChartLift.evalVars yy.ib yy.prod.β (MvPolynomial.map (yy.prod.tiltChart i).Rb.val.toRingHom Q) ∈
-        (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.toGrading yy.A.F.G).pc (ρ m) := by
+        (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.toGrading yy.A.F.G).pc (ρ m) := by
       rw [← Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ProductChartLift.evalVarsAlgHom_apply, ← hQ, hρm]
-      exact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.toGrading yy.A.F.G).mul _ _ _ _ hms (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.pow_mem_piece (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.toGrading yy.A.F.G) hmh n)
-    have hQ0 := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.coeff_zero_mem_piece_of_evalVars_mem_piece yy.tiltData.T.Fb.G (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.toGrading yy.A.F.G) ρ hρ yy.ib hib yy.prod.β wβ hwβ
+      exact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.toGrading yy.A.F.G).mul _ _ _ _ hms (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.pow_mem_piece (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.toGrading yy.A.F.G) hmh n)
+    have hQ0 := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.coeff_zero_mem_piece_of_evalVars_mem_piece yy.tiltData.T.Fb.G (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.toGrading yy.A.F.G) ρ hρ yy.ib hib yy.prod.β wβ hwβ
       (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ProductChartLift.evalVars_injective yy.ib yy.prod.β yy.prod.indep) _ m hP
     rw [MvPolynomial.coeff_map] at hQ0
     rw [e1, e2]

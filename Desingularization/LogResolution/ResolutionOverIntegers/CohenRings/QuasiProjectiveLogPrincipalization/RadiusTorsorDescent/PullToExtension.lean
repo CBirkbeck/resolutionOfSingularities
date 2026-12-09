@@ -94,10 +94,12 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable (V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F) (i : ℕ)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.faithfulSMul_field [FaithfulSMul k K] {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) : FaithfulSMul k D.K₂ := by
   rw [faithfulSMul_iff_algebraMap_injective, IsScalarTower.algebraMap_eq k K D.K₂]
   exact (algebraMap K D.K₂).injective.comp (FaithfulSMul.algebraMap_injective k K)
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.isLocalSubalgebra_and_integrallyClosed_of_mem_space [FaithfulSMul k K] {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) :
     ∀ R' ∈ D.X2.F.X, IsLocalSubalgebra R' ∧ (∀ x : D.K₂, IsIntegral R' x → x ∈ R') ∧
       ∃ A m₁ m₂, IsRadiusTorsorChartData (T.X' (i+2)).F.G (T.X' (i+2)).F.X (T.X' (i+2)).F.π unitIdeal A m₁ m₂ ∧
@@ -123,10 +125,12 @@ variable {mm : ℕ} {tt : Fin mm → k}
 variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F) (i : ℕ)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.restrictLocalSeminorm_eq {K₁ K₂ : Type u} [Field K₁] [Algebra k K₁] [Field K₂] [Algebra k K₂] [Algebra K₁ K₂]
     [IsScalarTower k K₁ K₂] (w : LocalSeminorm k K₂) :
     Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K₁) w = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricExtensionTube.restrict (K := K₁) w := rfl
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.pos_and_radiusTorsorHypotheses [FaithfulSMul k K] {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) :
     0 < r₀ ∧ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.RadiusTorsorHypotheses (T.X' (i+2)).F (T.X' (i+2)).F.X (T.X' (i+2)).F.X (T.X' (i+2)).F.π unitIdeal r₀ := by
   have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.CubeQuasiProjectivity.faithfulSMul_cubeTower_field T (i+2)
@@ -135,6 +139,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact ⟨hr, Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TorsorChart.torsorHypotheses_space (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.varietyProperties k) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.modelProperties k) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.idealSheafProperties k) (T.X' (i+2)).F hr
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.CubeQuasiProjectivity.isPrincipalAt_boundaryIdeal_cubeTower (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.chartAxioms k) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.varietyProperties k) T (i+2))⟩
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.pullToExtension_boundaryIdeal_eq_spanIn [FaithfulSMul k K] {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) {A : Subalgebra k (T.Kf (i+2))} {m₁ m₂ : T.Kf (i+2)}
     (hD : IsRadiusTorsorChartData (T.X' (i+2)).F.G (T.X' (i+2)).F.X (T.X' (i+2)).F.π unitIdeal A m₁ m₂) {R' : Subalgebra k D.K₂}
     (hR' : R' ∈ spec (radiusTorsorChart A m₁ m₂ r₀ D.Tt)) :
@@ -146,6 +151,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     ⟨Set.singleton_subset_iff.2 hD.2.2.2.1, fun R hR => (hD.2.2.2.2.2.2.2 R hR).1⟩
   rw [(TorsorChart.genOn_torsorChart_pullToExtension (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.chartAxioms k) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.varietyProperties k) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.krullDomainProperty k) hHX hTt hTK hD hG).2 R' hR', Set.image_singleton]
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.radiusTorsorLogBlowupCondition [FaithfulSMul k K] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.CenteredTubePoints.RestrictionMapsTorsorPointsToCubePoints T i := by
   intro r₀ D w₂ hw
   have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.CubeQuasiProjectivity.faithfulSMul_cubeTower_field T (i+2)
@@ -200,6 +206,7 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable (V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F) (i : ℕ)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.isUnitIn_point_of_toFun_ne_zero {K₁ : Type u} [Field K₁] [Algebra k K₁] (w : LocalSeminorm k K₁) {x : K₁} (hx : w.v x ≠ 0) : IsUnitIn w.R x := by
   have hxR : x ∈ w.R := by
     by_contra h
@@ -207,6 +214,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   by_contra hU
   exact hx ((w.supp x hxR).2 hU)
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.isAdmissibleIdeal_pullToExtension [FaithfulSMul k K] {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) {J : IdealSheaf k (T.Kf (i+2))}
     (hJ : (T.X' (i+2)).F.IsAdmissibleIdeal (T.X' (i+2)).F.X J) :
     D.X2.F.IsAdmissibleIdeal D.X2.F.X (pullToExtension (T.X' (i+2)).F.X J) := by
@@ -262,6 +270,7 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable (V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F) (i : ℕ)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.toFun_pow_eq_exp_neg_one [FaithfulSMul k K] {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) {w₂ : LocalSeminorm k D.K₂} (hw : w₂ ∈ D.X2.F.normSphere) :
     w₂.v (D.Tt ^ r₀) = Real.exp (-1) := by
   have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.CubeQuasiProjectivity.faithfulSMul_cubeTower_field T (i+2)

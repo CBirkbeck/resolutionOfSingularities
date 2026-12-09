@@ -17,7 +17,7 @@ theorem isConnected_of_path_lifting {X : Set α} {Y : Set β} (π : α → β) (
       (X ∩ u) = ∅ := by
     intro u v hu hv hcov hyv hdis
     by_contra hne
-    obtain ⟨y, hyX, hyu⟩ := Set.nonempty_iff_ne_empty.mpr hne
+    obtain ⟨y, hyX, hyu⟩ := Set.ne_empty_iff_nonempty.mp hne
     set x := π y
     have hxY : x ∈ Y := by rw [← hXY]; exact ⟨y, hyX, rfl⟩
     have hXU : IsCompact (X ∩ u) := by

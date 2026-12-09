@@ -153,7 +153,7 @@ theorem exists_injective_polynomial_param_of_pow_eq_zero [NeZero M] (S : Set (Ma
         show baseChangeEntrywise Pr _ j = 0
         rw [SetLike.val_smul, baseChangeEntrywise_smul]
         show c j' • baseChangeEntrywise Pr (ιB (bA k j')) j = 0
-        rw [hιB, baseChangeEntrywise_map_algebraMap, hPr1]; simp [Pi.single_apply, Ne.symm hj']
+        rw [hιB, baseChangeEntrywise_map_algebraMap, hPr1]; simp [Ne.symm hj']
       · intro h; exact absurd (Finset.mem_univ j) h
   have hPm : ∀ t : Fin (Fintype.card Ix) → B,
       PentM.map (aeval t) = ((prodTruncatedExp p κ bB (t ∘ σ) : RB) : Matrix (Fin M) (Fin M) B) := by

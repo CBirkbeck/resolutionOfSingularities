@@ -212,8 +212,8 @@ private lemma mem_of_pow_mem_of_isPBasis {K : Type u} [Field K] (p : ℕ) [hp : 
   let δ : (Fin n → Fin p) → K := fun J => if J = fun _ => ⟨0, hp.out.pos⟩ then z else 0
   have hδ : z ^ p = ∑ J, (∏ m, t m ^ (J m : ℕ)) * δ J ^ p := by
     rw [Finset.sum_eq_single (fun _ => ⟨0, hp.out.pos⟩)
-      (fun J _ hJ => by simp only [δ, if_neg hJ]; rw [zero_pow hp0, mul_zero]) (by simp)]
-    simp only [δ, if_pos rfl]
+      (fun J _ hJ => by simp only [δ, ite_eq_right hJ]; rw [zero_pow hp0, mul_zero]) (by simp)]
+    simp only [δ, ite_eq_left rfl]
     simp
   have hbd := (ht (z ^ p)).unique hb hδ
   have h0 : ext (fun _ => ⟨0, hp.out.pos⟩) = fun _ => ⟨0, hp.out.pos⟩ := by
@@ -223,7 +223,7 @@ private lemma mem_of_pow_mem_of_isPBasis {K : Type u} [Field K] (p : ℕ) [hp : 
     · exact hext0 _ m hm
   have hz' : z = a (fun _ => ⟨0, hp.out.pos⟩) := by
     have e1 := congrFun hbd (fun _ => ⟨0, hp.out.pos⟩)
-    simp only [δ, if_pos rfl] at e1
+    simp only [δ, ite_eq_left rfl] at e1
     rw [← e1, ← h0]
     exact hexti.extend_apply _ _ _
   rw [hz']; exact (a _).2
@@ -261,8 +261,8 @@ theorem kappaImage_subset_coeffField [CharP k p] : KappaImageSubsetCoeffField k 
     rw [← NNReal.coe_lt_coe]; exact max_lt Y.T.an.ρ0_lt one_pos
   have hφψ : φ = ψ := by
     refine Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.ringHomEqOfUltrametricNormCloseOnPBasis p Y.T.an.kst P (Sum.elim Y.T.an.s0 Y.T.an.ss) Y.T.an.pbst
-      (fun x => ‖x‖₊) (fun x y => ?_) (fun x y => nnnorm_mul_le x y) (fun x => (nnnorm_pow x p).le)
-      (fun x h => nnnorm_eq_zero.1 h) φ ψ ρn hρn (fun c => ?_) (fun c => ?_) (fun c => ?_) ?_
+      (fun x => ‖x‖₊) (fun x y => ?_) (fun x y => nnNorm_mul_le x y) (fun x => (nnNorm_pow x p).le)
+      (fun x h => nnNorm_eq_zero.1 h) φ ψ ρn hρn (fun c => ?_) (fun c => ?_) (fun c => ?_) ?_
     · rw [← NNReal.coe_le_coe]; push_cast; exact IsUltrametricDist.norm_add_le_max x y
     · rw [← NNReal.coe_le_coe]; push_cast
       by_cases hc : c = 0
@@ -270,7 +270,7 @@ theorem kappaImage_subset_coeffField [CharP k p] : KappaImageSubsetCoeffField k 
       · exact (Y.T.an.triv c c.2 (fun h => hc (Subtype.ext h))).le
     · rw [← NNReal.coe_le_coe]; push_cast; exact Y.T.an.al_le c
     · show ‖φ c - ψ c‖₊ ≤ ρn
-      rw [← NNReal.coe_le_coe, coe_nnnorm]; exact (Y.T.an.al_lnk c).trans (le_max_left _ _)
+      rw [← NNReal.coe_le_coe, coe_nnNorm]; exact (Y.T.an.al_lnk c).trans (le_max_left _ _)
     · rintro (i | b)
       · exact (Y.T.an.al_s0 i).symm
       · exact absurd b.2 (by omega)

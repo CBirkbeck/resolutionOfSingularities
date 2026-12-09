@@ -21,7 +21,7 @@ theorem StandingHypotheses.isFull_and_hasLocalMonomialization {Y : PushedValuati
     NNReal.eq (norm_algebraMap_eq_one_of_ne_zero c hc)
   obtain ⟨hG, hE⟩ := torusInvariant_isGaussExtension hw κg K₀ j T N a H.ess H.ai H.ga fun i => (H.tor i).elim fun t ht => ⟨FF t, ht⟩
   have hF : IsFull (normValuation _) K₀ :=
-    (isFull_iff_isFull_adjoinTuple H.ess.1 (fun i => nnnorm_pos.2 (H.ai.ne_zero i)) hG).2 H.full
+    (isFull_iff_isFull_adjoinTuple H.ess.1 (fun i => nnNorm_pos.2 (H.ai.ne_zero i)) hG).2 H.full
   refine ⟨hF, hE ?_⟩
   have h := H.elu K₀.val (by rw [IntermediateField.fieldRange_val]; exact hF)
   rw [show Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.movedGround κg K₀.val = κg from movedGround_val H.ess.mem_of_mem_ground] at h

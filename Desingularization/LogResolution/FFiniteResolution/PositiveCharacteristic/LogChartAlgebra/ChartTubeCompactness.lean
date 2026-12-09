@@ -30,7 +30,7 @@ theorem isCompactOnChartTubes_of_modelProperties (hv : VarietyProperties k) (hi 
       funext key
     rw [e]
     exact Continuous.finset_sup'_apply (f := fun t (v : normalizedSeminorms A S) => extendByZero v.1 t) hne
-      fun t _ => (continuous_extendByZero t).comp continuous_subtype_val
+      fun t _ => (continuous_extendByZero t).comp continuous_subtypeVal
   have hrange : Set.range Φ = F.normalizedTube ∩ F.tube (spec A) := by
     ext u
     constructor

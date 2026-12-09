@@ -61,7 +61,7 @@ theorem norm_eq_of_norm_sub_lt {x y : Ω} (h : ‖y - x‖ < ‖x‖) : ‖y‖ 
   rw [this, max_eq_left h.le]
 
 def IsCenterRingShift (C : ValuationChart (normValuation Ω) K) (j : Fin C.c) (P : C.R →ₐ[k] Ω) (b : Ω) (β : ℝ) (Q : C.R →ₐ[k] Ω) : Prop :=
-  (∀ f, ‖Q f - P f‖ ≤ β) ∧ ∀ i, Q (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C i) = P (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C i) + if i = Sum.inr (Sum.inl j) then b else 0
+  (∀ f, ‖Q f - P f‖ ≤ β) ∧ ∀ i, Q (Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C i) = P (Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C i) + if i = Sum.inr (Sum.inl j) then b else 0
 
 variable (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω))
   (C : ValuationChart (normValuation Ω) K) (j : Fin C.c)
@@ -73,11 +73,11 @@ theorem exists_polynomial_approx_of_isCenterRingShift (N : ℕ) (f : C.R) : ∃ 
   induction N generalizing f with
   | zero => exact ⟨Polynomial.C f, by simp, fun P Q b β _ _ h => by simpa using h.1 f⟩
   | succ N ih =>
-    obtain ⟨a, ha⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.exists_pMonomial_expansion_coordInRing (p := p) C hk f
+    obtain ⟨a, ha⟩ := Desingularization.LogResolution.LocalUniformizationCharts.exists_pMonomial_expansion_coordInRing (p := p) C hk f
     choose F hF0 hF using fun I => ih (a I)
-    let T : C.CoordinateIndex → Polynomial C.R := fun i => Polynomial.C (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C i) + if i = Sum.inr (Sum.inl j) then X else 0
+    let T : C.CoordinateIndex → Polynomial C.R := fun i => Polynomial.C (Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C i) + if i = Sum.inr (Sum.inl j) then X else 0
     refine ⟨∑ I, (∏ i, T i ^ (I i : ℕ)) * F I ^ p, ?_, fun P Q b β hβ hP h => ?_⟩
-    · have hT : ∀ i, (T i).eval 0 = Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C i := fun i => by simp only [T]; split_ifs <;> simp
+    · have hT : ∀ i, (T i).eval 0 = Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C i := fun i => by simp only [T]; split_ifs <;> simp
       have hF' : ∀ I, (F I).eval 0 = a I := fun I => by rw [← coeff_zero_eq_eval_zero, hF0]
       rw [coeff_zero_eq_eval_zero, ha]
       simp [eval_finsetSum, eval_prod, hT, hF', pMonomial]
@@ -86,10 +86,10 @@ theorem exists_polynomial_approx_of_isCenterRingShift (N : ℕ) (f : C.R) : ∃ 
         have := IsUltrametricDist.norm_add_le_max (Q f - P f) (P f)
         rw [sub_add_cancel] at this
         exact this.trans (max_le ((h.1 f).trans hβ.le) (hP f))
-      have hT : ∀ i, (T i).eval₂ (P : C.R →+* Ω) b = Q (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C i) := fun i => by
+      have hT : ∀ i, (T i).eval₂ (P : C.R →+* Ω) b = Q (Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C i) := fun i => by
         rw [h.2 i]; simp only [T]; split_ifs <;> simp
       have e : Q f - (∑ I, (∏ i, T i ^ (I i : ℕ)) * F I ^ p).eval₂ (P : C.R →+* Ω) b =
-          ∑ I, Q (pMonomial p (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C) I) * (Q (a I) - (F I).eval₂ (P : C.R →+* Ω) b) ^ p := by
+          ∑ I, Q (pMonomial p (Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C) I) * (Q (a I) - (F I).eval₂ (P : C.R →+* Ω) b) ^ p := by
         conv_lhs => rw [ha]
         rw [← coe_eval₂RingHom, map_sum, map_sum, ← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl fun I _ => ?_
@@ -107,19 +107,19 @@ theorem exists_pow_pow_lt {β ε : ℝ} (h0 : 0 ≤ β) (h1 : β < 1) (hε : 0 <
   obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one hε h1
   exact ⟨n, (pow_le_pow_of_le_one h0 h1.le (Nat.lt_pow_self (Fact.out : p.Prime).one_lt).le).trans_lt hn⟩
 
-theorem exists_isCenterRingShift_unique [PerfectField k] [CompleteSpace Ω] (P : C.R →ₐ[k] Ω) (hP : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsCentred (normValuation Ω) C P) (b : Ω) (hb : ‖b‖ < 1) :
+theorem exists_isCenterRingShift_unique [PerfectField k] [CompleteSpace Ω] (P : C.R →ₐ[k] Ω) (hP : Desingularization.LogResolution.LocalUniformizationCharts.IsCentred' (normValuation Ω) C P) (b : Ω) (hb : ‖b‖ < 1) :
     ∃ Q, IsCenterRingShift C j P b ‖b‖ Q ∧ ∀ Q' β, β < 1 → IsCenterRingShift C j P b β Q' → Q' = Q := by
   classical
-  have hS := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.chartCoordsSpanPBasis_of_charP (k := k) (w := normValuation Ω) p hk
+  have hS := Desingularization.LogResolution.LocalUniformizationCharts.chartCoordsSpanPBasis_of_charP (k := k) (w := normValuation Ω) p hk
   have hc : IsCompleteValuation (normValuation Ω) := ValuationTransport.isCompleteValuation_nnnormValuation Ω
-  have ht : ∀ i (f : C.R), (f : Ω) = C.coords i → f = Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C i := fun i f h => Subtype.ext h
-  obtain ⟨Q, ⟨hQ, hU⟩, huq⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.existsUniquePointOfCoords_of_chartCoordsSpanPBasis p hS K C Ω (normValuation Ω) hc P hP
-    (fun i => P (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C i) + if i = Sum.inr (Sum.inl j) then b else 0) (fun i f h => by
+  have ht : ∀ i (f : C.R), (f : Ω) = C.coords i → f = Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C i := fun i f h => Subtype.ext h
+  obtain ⟨Q, ⟨hQ, hU⟩, huq⟩ := Desingularization.LogResolution.LocalUniformizationCharts.existsUniquePointOfCoords_of_chartCoordsSpanPBasis p hS K C Ω (normValuation Ω) hc P hP
+    (fun i => P (Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C i) + if i = Sum.inr (Sum.inl j) then b else 0) (fun i f h => by
       rw [ht i f h, add_sub_cancel_left]; split_ifs
       · exact normValuation_lt_iff.2 hb
       · simp)
   refine ⟨Q, ⟨fun f => ?_, fun i => hQ i _ rfl⟩, fun Q' β hβ h => huq Q' ⟨fun i f e => by rw [ht i f e, h.2 i], ?_⟩⟩
-  · refine normValuation_le_iff.1 ((Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.nearPointLipschitz_of_chartCoordsSpanPBasis p hS (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.monomialProperties_of_charP p hk) K C Ω (normValuation Ω) P Q ‖b‖₊ hP ⟨hU, fun i f n e en => ?_⟩ hb.le).1 f)
+  · refine normValuation_le_iff.1 ((Desingularization.LogResolution.LocalUniformizationCharts.nearPointLipschitz_of_chartCoordsSpanPBasis p hS (Desingularization.LogResolution.LocalUniformizationCharts.monomialProperties_of_charP p hk) K C Ω (normValuation Ω) P Q ‖b‖₊ hP ⟨hU, fun i f n e en => ?_⟩ hb.le).1 f)
     rw [hQ i f e, ht i f e, add_sub_cancel_left]
     split_ifs with hi
     · subst hi
@@ -150,7 +150,7 @@ theorem isGaussOfRadius_of_isGaussTuple {P : K →ₐ[k] Ω} {b : Ω} {r : ℝ�
     | add F G hF hG => rw [map_add, MvPolynomial.coeff_add_apply, hF, hG, coeff_add]
     | monomial n c =>
       rw [← C_mul_X_pow_eq_monomial]
-      simp [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow, coeff_X_pow, Finsupp.single_left_inj, eq_comm]
+      simp [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow, coeff_X_pow, eq_comm]
   have e2 : MvPolynomial.eval₂ (P : K →+* Ω) ![b] (F.toMvPolynomial 0) = F.eval₂ (P : K →+* Ω) b := by
     clear e1
     induction F using Polynomial.induction_on' with
@@ -160,14 +160,14 @@ theorem isGaussOfRadius_of_isGaussTuple {P : K →ₐ[k] Ω} {b : Ω} {r : ℝ�
   rw [e1, e2, ← NNReal.coe_le_coe] at h2
   simpa [coe_normValuation] using h2
 
-omit hk p in
+omit hk p [IsUltrametricDist Ω] in
 theorem IsGaussOfRadius.comp {R S : Type*} [CommRing R] [CommRing S] {P : S →+* Ω} {b : Ω} {s : ℝ} (h : IsGaussOfRadius P b s) (φ : R →+* S) :
     IsGaussOfRadius (P.comp φ) b s :=
   ⟨h.1, fun F e => by simpa [eval₂_map] using h.2 (F.map φ) e⟩
 
 omit hk p in
 theorem norm_coeff_mul_pow_le_of_isGaussOfRadius {P Q : C.R →ₐ[k] Ω} {b : Ω} {s M : ℝ} (hG : IsGaussOfRadius (P : C.R →+* Ω) b s) {f : C.R} {F : Polynomial C.R}
-    (h0 : F.coeff 0 = f) (h1 : ‖Q f - F.eval₂ (P : C.R →+* Ω) b‖ ≤ M) (h2 : ‖Q f - P f‖ ≤ M) (e : ℕ) :
+    (_ : F.coeff 0 = f) (h1 : ‖Q f - F.eval₂ (P : C.R →+* Ω) b‖ ≤ M) (h2 : ‖Q f - P f‖ ≤ M) (e : ℕ) :
     ‖P ((F - Polynomial.C f).coeff e)‖ * s ^ e ≤ M := by
   refine (hG.2 _ e).trans ?_
   rw [eval₂_sub, eval₂_C]

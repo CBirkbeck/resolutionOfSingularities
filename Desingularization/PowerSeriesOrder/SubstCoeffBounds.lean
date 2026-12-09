@@ -133,15 +133,16 @@ lemma coeff_subst_of_degree_eq_one (A : ι → MvPowerSeries σ R) (hA : ∀ i, 
     coeff J (subst A f) = ∑ b, coeff (Finsupp.single b 1) f * coeff J (A b) := by
   rw [coeff_subst (hasSubst_of_constantCoeff_zero hA), finsum_eq_sum_single_of_degree_ne_one]
   · refine Finset.sum_congr rfl fun b _ => ?_
-    simp only [smul_eq_mul, Finsupp.prod_single_index, pow_zero, pow_one, implies_true]
+    simp only [smul_eq_mul, Finsupp.prod_single_index, pow_zero, pow_one]
   · intro I hI
     rcases Nat.lt_or_gt_of_ne hI with h | h
     · have : I = 0 := (Finsupp.degree_eq_zero_iff I).1 (by omega)
       subst this
       have hJ0 : J ≠ 0 := by rintro rfl; simp at hJ
-      rw [Finsupp.prod_zero_index, coeff_one, if_neg hJ0, smul_zero]
+      rw [Finsupp.prod_zero_index, coeff_one, ite_eq_right hJ0, smul_zero]
     · rw [hasOrderAtLeast_prod_pow A hA I J (by omega), smul_zero]
 
+omit [DecidableEq ι] [DecidableEq σ] in
 lemma coeff_subst_sub_coeff_subst (A B : ι → MvPowerSeries σ R) (hA : ∀ i, constantCoeff (A i) = 0)
     (hB : ∀ i, constantCoeff (B i) = 0) (f : MvPowerSeries ι R) (J : σ →₀ ℕ) :
     coeff J (subst A f) - coeff J (subst B f) =
@@ -198,8 +199,9 @@ lemma norm_coeff_mul_le_one {f g : MvPowerSeries σ Q} (hf : ∀ I, ‖coeff I f
   rw [coeff_mul]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_
   rw [norm_mul]
-  exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
+omit [IsUltrametricDist Q] in
 lemma norm_coeff_one_le_one : ∀ I, ‖coeff I (1 : MvPowerSeries σ Q)‖ ≤ 1 := by
   intro I; rw [coeff_one]; split_ifs <;> simp
 

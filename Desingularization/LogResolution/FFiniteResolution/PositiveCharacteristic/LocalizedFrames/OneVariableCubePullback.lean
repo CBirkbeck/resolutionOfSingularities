@@ -82,6 +82,7 @@ end
 section
 variable [Desingularization.LogResolution.FFiniteCharPos k] {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominates_map_of_isCubeOneVariable (hc : IsCubeOneVariable A B i T N) {R'' : Subalgebra k B.K} (h : R'' ∈ B.space) :
     ∃ R₀ ∈ A.space, Dominates R'' (R₀.map i) := by
   have h' := h
@@ -90,12 +91,14 @@ theorem exists_dominates_map_of_isCubeOneVariable (hc : IsCubeOneVariable A B i 
   obtain ⟨R₀, h0, d, -⟩ := h'
   exact ⟨R₀, h0, d⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_pullbackIdeal_eq_of_isCubeOneVariable (L : CommutativeAlgebraHypotheses k) (hc : IsCubeOneVariable A B i T N) {R' : Subalgebra k B.K} (hl : BirationalSubalgebras.IsLocalSubalgebra R')
     (hd : ∃ R'' ∈ B.space, Dominates R' R'') (J : IdealSheaf k A.K) : pullback B.space (pullbackIdeal i A.space J) R' = pullbackIdeal i A.space J R' := by
   obtain ⟨R'', h'', d⟩ := hd
   obtain ⟨R₀, h0, d''⟩ := exists_dominates_map_of_isCubeOneVariable hc h''
   exact pullback_pullbackIdeal_eq i L.base L.idls L.var A.F.var B.F.var h0 h'' d'' hl d J
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_pullbackIdeal_eq_spanIn_image_of_isCubeOneVariable (L : CommutativeAlgebraHypotheses k) (hc : IsCubeOneVariable A B i T N) {R' : Subalgebra k B.K} (hl : BirationalSubalgebras.IsLocalSubalgebra R')
     (hd : ∃ R'' ∈ B.space, Dominates R' R'') : ∃ R₀ ∈ A.space, Dominates R' (R₀.map i) ∧
       ∀ J : IdealSheaf k A.K, pullbackIdeal i A.space J R' = spanIn R' (i '' J R₀) := by

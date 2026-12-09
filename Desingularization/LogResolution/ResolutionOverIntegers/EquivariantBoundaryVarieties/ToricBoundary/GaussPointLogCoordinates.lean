@@ -26,6 +26,7 @@ end
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_gaussPoint_algebraMap (R : Subalgebra k K) [IsLocalRing R] {u : K} (hu : IsUnitIn R u) :
     IsUnitIn (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) u) :=
   ⟨algebraMap_mem_gaussPoint R hu.1, (map_ne_zero _).2 hu.2.1, by rw [← map_inv₀]; exact algebraMap_mem_gaussPoint R hu.2.2⟩

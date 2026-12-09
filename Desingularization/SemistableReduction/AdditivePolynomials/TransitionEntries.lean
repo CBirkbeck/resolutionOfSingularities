@@ -15,6 +15,7 @@ def WindowCondition {E : Type u} [NormedField E] (F : TriangularFrame p E) (e : 
     MatrixDistLe (F.M.map T₁) (F.M.map T₂) (Real.exp t₀) →
     MatrixDistLe (F.M.map T₁) (F.M.map T₂) (Real.exp (C₀ * μ))
 
+omit hp in
 theorem hasLinearDistanceBound_iff {E : Type u} [NormedField E] (F : TriangularFrame p E) (e : ℕ) :
     F.HasLinearDistanceBound e ↔ ∃ C₀ t₀ : ℝ, 0 < C₀ ∧ 0 < t₀ ∧ WindowCondition F e C₀ t₀ := Iff.rfl
 

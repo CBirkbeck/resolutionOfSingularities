@@ -150,6 +150,7 @@ end ValuationSummation
 variable (p : ℕ) [Fact p.Prime]
 
 open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ValuationSummation in
+omit [Fact (Nat.Prime p)] in
 theorem existsTwistedRingHom : ExistsTwistedRingHom.{u} p := by
   intro Ω _ _ w hc κ l S wc wlog DD hH hpres δ hδ
   obtain ⟨h0, hlb, -⟩ := hH
@@ -196,15 +197,15 @@ theorem existsTwistedRingHom : ExistsTwistedRingHom.{u} p := by
       intro ε hε
       refine ⟨1, fun M hM => ?_⟩
       have h0M : 0 ∈ range M := Finset.mem_range.2 (by omega)
-      rw [Finset.sum_ite_eq' (range M) 0 (fun _ => (g : Ω)), if_pos h0M, sub_self, map_zero]
+      rw [Finset.sum_ite_eq' (range M) 0 (fun _ => (g : Ω)), ite_eq_left h0M, sub_self, map_zero]
       exact hε
     refine valuation_le_of_valuationHasSum w (valuationHasSum_sub w (hσ g) hg0) (fun i => ?_)
     by_cases hi : i = 0
     · subst hi
-      simp only [if_true, pow_zero, mul_one]
+      simp only [ite_true, pow_zero, mul_one]
       rw [h0 _ (hhat _ g.2), sub_self, map_zero]
       exact zero_le
-    · rw [if_neg hi, sub_zero]
+    · rw [ite_eq_right hi, sub_zero]
       exact le_trans (hterm g g.2 i) (pow_le_of_le_one zero_le hδ.le hi)
   have hzero : σf 0 = 0 := by
     have h := hadd 0 0

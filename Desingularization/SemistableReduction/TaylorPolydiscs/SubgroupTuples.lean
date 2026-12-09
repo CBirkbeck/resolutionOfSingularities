@@ -24,7 +24,7 @@ lemma val_mem_subgroupTuples_iff (hΔ : IsFreeAutGroup Δ ρ) (H : @Subgroup Δ 
     exact ⟨x, h, rfl⟩
 
 lemma isFreeAutGroup_subgroupTuples (hΔ : IsFreeAutGroup Δ ρ) (H : @Subgroup Δ (compGroup hΔ)) : IsFreeAutGroup (subgroupTuples hΔ H) ρ := by
-  letI := compGroup hΔ
+  let := compGroup hΔ
   refine ⟨hΔ.fin.subset (subgroupTuples_subset hΔ H), ⟨1, H.one_mem, rfl⟩,
     fun δ hδ => hΔ.aut δ (subgroupTuples_subset hΔ H hδ), ?_,
     fun δ hδ h0 => hΔ.free δ (subgroupTuples_subset hΔ H hδ) h0⟩
@@ -41,7 +41,7 @@ lemma invariant_subgroupTuples_iff_le_stabilizer (hΔ : IsFreeAutGroup Δ ρ) (H
 
 lemma invariantsGeneratedBy_subgroupTuples_bot (hΔ : IsFreeAutGroup Δ ρ) :
     InvariantsGeneratedBy (subgroupTuples hΔ (@Bot.bot _ (@Subgroup.instBot Δ (compGroup hΔ)))) (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := by
-  letI := compGroup hΔ
+  let := compGroup hΔ
   intro f hf
   refine iff_of_true ?_ ⟨f, hf, ?_⟩
   · rintro _ ⟨x, hx, rfl⟩

@@ -25,7 +25,7 @@ theorem rescaleRenameMap_eq_C_mul_rescaledQuotientSeries (i : K →ₐ[k] K') (T
   by_cases hd : d = 0
   · subst hd
     simp [coeff_zero_eq_constantCoeff_apply, hG]
-  · rw [if_neg hd]
+  · rw [ite_eq_right hd]
     have h1 : Finsupp.degree d ≠ 0 := by
       rwa [Ne, Finsupp.degree_eq_zero_iff]
     rw [← mul_assoc, ← pow_succ', Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.2 h1)]
@@ -41,7 +41,7 @@ theorem hasCoeffsIn_rescaledQuotientSeries (i : K →ₐ[k] K') (T : K') {σ : T
 
 theorem constantCoeff_rescaledQuotientSeries (i : K →ₐ[k] K') (T : K') {σ : Type} {N : ℕ} (e : Fin N ≃ σ) (G : MvPowerSeries σ K) :
     constantCoeff (rescaledQuotientSeries i T e G) = 0 := by
-  rw [← coeff_zero_eq_constantCoeff_apply, coeff_rescaledQuotientSeries, if_pos rfl]
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_rescaledQuotientSeries, ite_eq_left rfl]
 end
 
 theorem exists_mem_ne_zero_of_logCoordinates (hMonomialsMemMono : BirationalSubalgebras.LogCharts.MonomialsMemMono k) {K : Type u} [Field K] [Algebra k K] {π : IdealSheaf k K} {R : Subalgebra k K}
@@ -53,7 +53,7 @@ theorem exists_mem_ne_zero_of_logCoordinates (hMonomialsMemMono : BirationalSuba
     exact ⟨hm, 1, by rw [pow_one]; exact Submodule.subset_span rfl⟩
   obtain ⟨-, n, hn⟩ := hx
   by_contra hne
-  push_neg at hne
+  push Not at hne
   have hsub : spanIn R (π R) ⊆ {0} := by
     intro x hx
     have : Submodule.span R (π R) ≤ ⊥ := Submodule.span_le.2 (fun f hf => by simp [hne f hf])

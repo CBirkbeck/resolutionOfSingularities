@@ -67,9 +67,9 @@ theorem torusWeight_natAdd (i i' : Fin TD.r) : torusWeight j TD.r i (Fin.natAdd 
   by_cases h : i = i'
   · subst h; simp [torusWeight]
   · have h' : ¬ (j + (i' : ℕ) = j + (i : ℕ)) := fun e => h (Fin.ext (by omega))
-    rw [if_neg h]
+    rw [ite_eq_right h]
     simp only [torusWeight, Fin.val_natAdd]
-    rw [if_neg h']
+    rw [ite_eq_right h']
 
 theorem one_le_of_exponent_eq_mul {γ : Fin TD.r → ℕ} {r₀ : ℕ} (hα : ∀ a, TD.α a = r₀ * γ a) (i : Fin TD.r) : 1 ≤ γ i := by
   have h := one_le_exponent (TD := TD) i

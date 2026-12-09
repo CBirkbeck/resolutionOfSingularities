@@ -12,7 +12,7 @@ theorem exists_mul_eq_expand_sub_pow (p : ℕ) [Fact p.Prime] (F : Fin c → Int
     ∃ G : Fin c → IntMvPolynomial N, ∀ j, (p : IntMvPolynomial N) * G j = expand p (F j) - F j ^ p := by
   have h : ∀ j, (p : IntMvPolynomial N) ∣ expand p (F j) - F j ^ p := by
     intro j
-    rw [← C_eq_coe_nat, C_dvd_iff_zmod, map_sub, sub_eq_zero, map_expand, map_pow,
+    rw [← C_eq_natCast, C_dvd_iff_zmod, map_sub, sub_eq_zero, map_expand, map_pow,
       MvPolynomial.expand_zmod]
   exact ⟨fun j => (h j).choose, fun j => ((h j).choose_spec).symm⟩
 
@@ -109,7 +109,7 @@ theorem independentLocusOpen_of_charZero_of_charP (h0 : CotangentIndependentIffJ
       · have hl' := huniq l hl (hwz hlw)
         subst hl'
         exact hpw hlw
-    obtain ⟨a, ha, haz⟩ := SetLike.not_le_iff_exists.1 hnot
+    obtain ⟨a, ha, haz⟩ := IsConcreteLE.not_le_iff_exists.1 hnot
     refine ⟨_ * a, fun h => (Ideal.IsPrime.mem_or_mem inferInstance h).elim hd haz, ?_⟩
     intro z' _ hF' hs
     have hD' := fun h => hs (Ideal.mul_mem_right a z' h)

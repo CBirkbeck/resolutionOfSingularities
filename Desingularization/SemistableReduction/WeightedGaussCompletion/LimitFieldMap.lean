@@ -28,10 +28,12 @@ def componentwiseMap (hc : IsGrowthUltralimit H t U K Rg π) (hc' : IsGrowthUltr
       show ‖ι n (evalRingHom Rg n x)‖ ≤ _
       rw [hι]; exact hC n⟩
 
+omit [∀ n, IsUltrametricDist (H n)] [∀ n, IsUltrametricDist (H' n)] [IsUltrametricDist K] [IsUltrametricDist K'] in
 lemma evalRingHom_componentwiseMap (hc : IsGrowthUltralimit H t U K Rg π) (hc' : IsGrowthUltralimit H' t U K' Rg' π') (ι : ∀ n, H n →+* H' n)
     (hι : ∀ n x, ‖ι n x‖ = ‖x‖) (x : Rg) (n : ℕ) :
     evalRingHom Rg' n (componentwiseMap hc hc' ι hι x) = ι n (evalRingHom Rg n x) := rfl
 
+omit [∀ n, IsUltrametricDist (H n)] [∀ n, IsUltrametricDist (H' n)] [IsUltrametricDist K] [IsUltrametricDist K'] in
 lemma norm_componentwiseMap (hc : IsGrowthUltralimit H t U K Rg π) (hc' : IsGrowthUltralimit H' t U K' Rg' π') (ι : ∀ n, H n →+* H' n)
     (hι : ∀ n x, ‖ι n x‖ = ‖x‖) (x : Rg) : ‖π' (componentwiseMap hc hc' ι hι x)‖ = ‖π x‖ := by
   refine tendsto_nhds_unique (hc'.lim (componentwiseMap hc hc' ι hι x)) ?_
@@ -46,6 +48,7 @@ noncomputable def limitFieldMap (hc : IsGrowthUltralimit H t U K Rg π) (hc' : I
     rw [RingHom.mem_ker] at hx ⊢
     rw [RingHom.comp_apply, ← norm_eq_zero, norm_componentwiseMap, hx, norm_zero]⟩
 
+omit [∀ n, IsUltrametricDist (H n)] [∀ n, IsUltrametricDist (H' n)] [IsUltrametricDist K] [IsUltrametricDist K'] in
 lemma limitFieldMap_map_eq_componentwiseMap (hc : IsGrowthUltralimit H t U K Rg π) (hc' : IsGrowthUltralimit H' t U K' Rg' π')
     (ι : ∀ n, H n →+* H' n) (hι : ∀ n x, ‖ι n x‖ = ‖x‖) (x : Rg) :
     limitFieldMap hc hc' ι hι (π x) = π' (componentwiseMap hc hc' ι hι x) :=
@@ -53,6 +56,7 @@ lemma limitFieldMap_map_eq_componentwiseMap (hc : IsGrowthUltralimit H t U K Rg 
 
 variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma residueFieldLift_eq_of_eqOn_subfield (hc : IsGrowthUltralimit H t U K Rg π) (K1 : Subfield E)
     (himm : ∀ x : E, x ≠ 0 → ∃ c ∈ K1, ‖x - c‖ < ‖x‖) (T₁ T₂ : ∀ n, E →+* H n)
     (hT₁ : ∀ n x, ‖T₁ n x‖ = ‖x‖) (hT₂ : ∀ n x, ‖T₂ n x‖ = ‖x‖)
@@ -62,6 +66,7 @@ lemma residueFieldLift_eq_of_eqOn_subfield (hc : IsGrowthUltralimit H t U K Rg �
   congr 1
   exact ext_of_evalRingHom_eq fun n => hag n _ (residueLift_mem K1 himm k)
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma residueFieldLift_eq_residueLift (hc : IsGrowthUltralimit H t U K Rg π) (K1 : Subfield E)
     (himm : ∀ x : E, x ≠ 0 → ∃ c ∈ K1, ‖x - c‖ < ‖x‖) (T : ∀ n, E →+* H n)
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) (k : Desingularization.NonarchimedeanAnalysis.NormResidueField E) :
@@ -79,9 +84,9 @@ variable {M : Type u} [NormedField M] [IsUltrametricDist M] (K1 : Subfield M)
 def subfieldSequences (Rg : Subring (ℕ → M)) : Subring Rg where
   carrier := {x | ∀ n, (x : ℕ → M) n ∈ K1}
   mul_mem' hx hy n := K1.mul_mem (hx n) (hy n)
-  one_mem' n := K1.one_mem
+  one_mem' _ := K1.one_mem
   add_mem' hx hy n := K1.add_mem (hx n) (hy n)
-  zero_mem' n := K1.zero_mem
+  zero_mem' _ := K1.zero_mem
   neg_mem' hx n := K1.neg_mem (hx n)
 
 def limitSubring (Rg : Subring (ℕ → M)) (π : Rg →+* K) : Subring K := (subfieldSequences K1 Rg).map π
@@ -90,6 +95,7 @@ variable {H : ℕ → Type u} [∀ n, NormedField (H n)] [∀ n, IsUltrametricDi
   {K' : Type u} [NormedField K'] [IsUltrametricDist K'] {Rg' : Subring (∀ n, H n)}
   {π' : Rg' →+* K'}
 
+omit [IsUltrametricDist M] [IsUltrametricDist K] [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K'] in
 lemma limitFieldMap_eq_of_eqOn_subfield (hc : IsGrowthUltralimit (fun _ => M) t U K Rg π) (hc' : IsGrowthUltralimit H t U K' Rg' π')
     (ι₁ ι₂ : ∀ n, M →+* H n) (hι₁ : ∀ n x, ‖ι₁ n x‖ = ‖x‖) (hι₂ : ∀ n x, ‖ι₂ n x‖ = ‖x‖)
     (hag : ∀ n, ∀ x ∈ K1, ι₁ n x = ι₂ n x) {y : K} (hy : y ∈ limitSubring K1 Rg π) :
@@ -99,6 +105,7 @@ lemma limitFieldMap_eq_of_eqOn_subfield (hc : IsGrowthUltralimit (fun _ => M) t 
   congr 1
   exact ext_of_evalRingHom_eq fun n => hag n _ (hx n)
 
+omit [IsUltrametricDist K] in
 lemma residueFieldLift_mem_limitSubring (hc : IsGrowthUltralimit (fun _ => M) t U K Rg π)
     (himm : ∀ x : M, x ≠ 0 → ∃ c ∈ K1, ‖x - c‖ < ‖x‖) (k : Desingularization.NonarchimedeanAnalysis.NormResidueField M) :
     residueFieldLift hc (fun _ => RingHom.id M) (fun _ _ => rfl) k ∈ limitSubring K1 Rg π := by
@@ -121,7 +128,7 @@ lemma norm_evalLift_le_one {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
     ‖evalLift K1 himm ι f y‖ ≤ 1 := by
   refine norm_sum_le_of_forall_le _ _ zero_le_one fun d _ => ?_
   rw [norm_mul, hι, norm_prod]
-  refine mul_le_one₀ (norm_residueLift_le_one K1 himm _) (Finset.prod_nonneg fun i _ => norm_nonneg _) ?_
+  refine (mul_le_of_le_one_left (Finset.prod_nonneg fun i _ => norm_nonneg _) (norm_residueLift_le_one K1 himm _)).trans ?_
   exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hy i)
 
@@ -133,12 +140,14 @@ noncomputable def evalLiftSequences (hc : IsGrowthUltralimit H t U K Rg π) (T :
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) (f : MvPolynomial σ (Desingularization.NonarchimedeanAnalysis.NormResidueField M)) (y : σ → Rg) : Rg :=
   ∑ d ∈ f.support, valuationRingToSubring hc T hT (residueLift K1 himm (f.coeff d)) * ∏ i ∈ d.support, y i ^ d i
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma evalRingHom_evalLiftSequences (hc : IsGrowthUltralimit H t U K Rg π) (T : ∀ n, M →+* H n)
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) (f : MvPolynomial σ (Desingularization.NonarchimedeanAnalysis.NormResidueField M)) (y : σ → Rg) (n : ℕ) :
     evalRingHom Rg n (evalLiftSequences K1 himm hc T hT f y) = evalLift K1 himm (T n) f (fun i => evalRingHom Rg n (y i)) := by
   simp only [evalLiftSequences, evalLift, map_sum, map_mul, map_prod, map_pow]
   rfl
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma eval₂_residueFieldLift_eq_evalLiftSequences (hc : IsGrowthUltralimit H t U K Rg π) (T : ∀ n, M →+* H n)
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) (f : MvPolynomial σ (Desingularization.NonarchimedeanAnalysis.NormResidueField M)) (y : σ → Rg) :
     eval₂ (residueFieldLift hc T hT) (fun i => π (y i)) f = π (evalLiftSequences K1 himm hc T hT f y) := by

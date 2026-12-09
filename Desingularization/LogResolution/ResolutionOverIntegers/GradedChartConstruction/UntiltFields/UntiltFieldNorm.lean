@@ -13,7 +13,7 @@ universe u
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] (V : PerfectCompleteValuation p O)
 
 theorem untiltField_one_ne_zero (hCy : UntiltFieldIsValued V) {ξ : WittVector p O} (hξ : IsDistinguished V ξ) : (1 : UntiltField V ξ) ≠ 0 := by
-  haveI := (hCy ξ hξ).2.1
+  have := (hCy ξ hξ).2.1
   exact one_ne_zero
 
 noncomputable def untiltFieldNormMonoidHom (hCy : UntiltFieldIsValued V) {ξ : WittVector p O} (hξ : IsDistinguished V ξ) : UntiltField V ξ →* ℝ≥0 where

@@ -13,6 +13,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 namespace ChartCast
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem range_append {j m : ℕ} (T : Fin j → Ω) (u : Fin m → Ω) :
     Set.range (Fin.append T u) = Set.range T ∪ Set.range u := by
   ext x
@@ -25,24 +26,30 @@ theorem range_append {j m : ℕ} (T : Fin j → Ω) (u : Fin m → Ω) :
     · exact ⟨Fin.castAdd m i, by simp⟩
     · exact ⟨Fin.natAdd j i, by simp⟩
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_adjoinTuple (K₀ : IntermediateField k Ω) {j m : ℕ} (T : Fin j → Ω) (u : Fin m → Ω) :
     adjoinTuple (adjoinTuple K₀ T) u = adjoinTuple K₀ (Fin.append T u) := by
   simp only [adjoinTuple]
   rw [sup_assoc, ← IntermediateField.adjoin_union, range_append]
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_append_adjoinTuple (K₀ : IntermediateField k Ω) {j m s : ℕ} (T : Fin j → Ω) (b : Fin m → Ω) (u : Fin s → Ω) :
     adjoinTuple (adjoinTuple K₀ (Fin.append T b)) u = adjoinTuple (adjoinTuple K₀ T) (Fin.append b u) := by
   rw [← adjoinTuple_adjoinTuple, adjoinTuple_adjoinTuple (adjoinTuple K₀ T)]
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple_of_mem (K : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) {x : Ω} (hx : x ∈ K) : x ∈ adjoinTuple K a :=
   (le_sup_left : K ≤ adjoinTuple K a) hx
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple (K : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) (i : Fin N) : a i ∈ adjoinTuple K a :=
   (le_sup_right : adjoin k (Set.range a) ≤ adjoinTuple K a) (subset_adjoin k _ ⟨i, rfl⟩)
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_mono {K K' : IntermediateField k Ω} (h : K ≤ K') {N : ℕ} (a : Fin N → Ω) : adjoinTuple K a ≤ adjoinTuple K' a :=
   sup_le_sup_right h _
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_le {K L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} (hK : K ≤ L) (ha : ∀ i, a i ∈ L) :
     adjoinTuple K a ≤ L :=
   sup_le hK ((adjoin_le_iff).2 (by rintro _ ⟨i, rfl⟩; exact ha i))

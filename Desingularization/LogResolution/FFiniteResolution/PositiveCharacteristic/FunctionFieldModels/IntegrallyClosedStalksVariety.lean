@@ -58,13 +58,16 @@ theorem isAffineChart_chart (hB : Desingularization.LogResolution.FFiniteRings.P
     (hU : IsAffineOpen U) (h : genericPoint S ∈ U) : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsAffineChart (chart M U h) :=
   ⟨chart_fg M hU h, isFractionSubalgebra_chart M hU h, mem_chart_of_isIntegral M hB hN hU h⟩
 
+omit [IsIntegral S] in
 theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x ∈ U := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   exact ⟨U, hU, hxU⟩
 
 noncomputable def affineOpenAround (x : S) : S.Opens := (exists_isAffineOpen_mem x).choose
+omit [IsIntegral S] in
 theorem isAffineOpen_affineOpenAround (x : S) : IsAffineOpen (affineOpenAround x) := (exists_isAffineOpen_mem x).choose_spec.1
+omit [IsIntegral S] in
 theorem mem_affineOpenAround (x : S) : x ∈ affineOpenAround x := (exists_isAffineOpen_mem x).choose_spec.2
 end VarietyCharts
 

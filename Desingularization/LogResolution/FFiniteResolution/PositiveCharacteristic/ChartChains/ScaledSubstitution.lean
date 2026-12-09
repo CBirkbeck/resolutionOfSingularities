@@ -75,13 +75,13 @@ theorem coeff_subst_mem_nonunits (hSA : PowerSeriesMapProperties k) {σ σ' : Ty
       rw [this]
       refine ⟨x.zero_mem, fun hu => hu.2.1 rfl⟩
     · have : coeff e G = coeff e F := by
-        rw [hG, map_sub, coeff_C, if_neg he, sub_zero]
+        rw [hG, map_sub, coeff_C, ite_eq_right he, sub_zero]
       rw [this]; exact hF e he
   have h1 := hSA.coefIn_subst (R := x) (S := nonUnitsIn x) hh hGc d
   rw [hx] at h1
   have h2 : subst h G = subst h F - C (constantCoeff F) := by
     rw [hG, ← coe_substAlgHom hhs, map_sub, coe_substAlgHom hhs, subst_C]
-  rw [h2, map_sub, coeff_C, if_neg hd, sub_zero] at h1
+  rw [h2, map_sub, coeff_C, ite_eq_right hd, sub_zero] at h1
   exact h1
 
 theorem finsuppProd_const_pow_eq_pow_degree {σ : Type} (d : σ →₀ ℕ) (v : K) : d.prod (fun _ n => v ^ n) = v ^ d.degree := by

@@ -18,6 +18,7 @@ noncomputable def scaledRatio (Y : PushedEmbedding X) : Fin X.e → Ω := fun i 
 
 noncomputable def radius (Y : PushedEmbedding X) : ℝ≥0 := Y.ru⁻¹ * ‖((X.ν₄ : K) : Ω)‖₊
 
+omit [CompleteSpace Ω] in
 theorem isGaussTuple_parameter_pushVariables (Y : PushedEmbedding X) : IsGaussTuple (normValuation Ω) K.val (Fin.append ![Y.u] Y.s') (Fin.append ![Y.ru] 1) := by
   have h3 : IsGaussTuple (normValuation Ω) (adjoinTuple K a).val (Fin.append (Fin.append ![Y.u] Y.s') Y.c)
       (Fin.append (Fin.append ![Y.ru] 1) 1) := by
@@ -29,21 +30,26 @@ theorem isGaussTuple_parameter_pushVariables (Y : PushedEmbedding X) : IsGaussTu
     convert this using 1 <;> funext i <;> simp [Fin.append_left]
   exact MonomialElements.isGaussTuple_of_le le_sup_left h5
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_parameter (Y : PushedEmbedding X) : ‖Y.u‖₊ = Y.ru := (ProductChartPushforward.nnnorm_pushedEmbedding_variables Y).1
 
+omit [CompleteSpace Ω] in
 theorem nnnorm_fourthNormalizer_lt_parameterNorm (Y : PushedEmbedding X) : ‖((X.ν₄ : K) : Ω)‖₊ < Y.ru := by
   by_contra hcon
   push Not at hcon
   have : X.ρ * Y.ru ≤ X.ρ * ‖((X.ν₄ : K) : Ω)‖₊ := mul_le_mul_of_nonneg_left hcon X.ρ.2
   exact absurd (lt_of_lt_of_le Y.ru_gt (this.trans X.ν_le.2.2)) (lt_irrefl _)
 
-theorem radius_pos (Y : PushedEmbedding X) : 0 < radius Y := mul_pos (inv_pos.2 Y.ru_pos) (nnnorm_pos.2 (PushedEmbedding.fourthNormalizer_ne_zero X))
+omit [CompleteSpace Ω] in
+theorem radius_pos (Y : PushedEmbedding X) : 0 < radius Y := mul_pos (inv_pos.2 Y.ru_pos) (nnNorm_pos.2 (PushedEmbedding.fourthNormalizer_ne_zero X))
 
+omit [CompleteSpace Ω] in
 theorem radius_le_one (Y : PushedEmbedding X) : radius Y ≤ 1 := by
   unfold radius
   rw [inv_mul_le_iff₀ Y.ru_pos, mul_one]
   exact (nnnorm_fourthNormalizer_lt_parameterNorm Y).le
 
+omit [CompleteSpace Ω] in
 theorem isGaussTuple_scaledRatio (Y : PushedEmbedding X) : IsGaussTuple (normValuation Ω) K.val (scaledRatio Y) (fun _ => radius Y) := by
   have h1 := isGaussTuple_sup_adjoin_of_append (isGaussTuple_parameter_pushVariables Y)
   have hu : Y.u ∈ K ⊔ adjoin k (range ![Y.u]) := mem_sup_adjoin_range_self K ![Y.u] 0
@@ -54,8 +60,10 @@ theorem isGaussTuple_scaledRatio (Y : PushedEmbedding X) : IsGaussTuple (normVal
   · funext i; simp [scaledRatio, div_eq_mul_inv]; ring
   · funext i; simp [radius, nnnorm_parameter Y]
 
+omit [CompleteSpace Ω] in
 theorem norm_scaledRatio (Y : PushedEmbedding X) (i : Fin X.e) : ‖scaledRatio Y i‖ = radius Y := (norm_eq_and_norm_coeff_le_of_isGaussTuple (isGaussTuple_scaledRatio Y)).1 i
 
+omit [CompleteSpace Ω] in
 theorem norm_scaledRatio_le_one (Y : PushedEmbedding X) (i : Fin X.e) : ‖scaledRatio Y i‖ ≤ 1 := by
   rw [norm_scaledRatio]; exact_mod_cast radius_le_one Y
 

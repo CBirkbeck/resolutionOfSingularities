@@ -14,11 +14,11 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K]
 theorem isUnitIn_mul {O : Subalgebra k K} {a b : K} (ha : IsUnitIn O a) (hb : IsUnitIn O b) : IsUnitIn O (a * b) :=
   ⟨O.mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact O.mul_mem ha.2.2 hb.2.2⟩
 
-theorem isUnitIn_one (O : Subalgebra k K) : IsUnitIn O 1 := ⟨O.one_mem, one_ne_zero, by simpa using O.one_mem⟩
+theorem isUnitIn_one (O : Subalgebra k K) : IsUnitIn O 1 := ⟨O.one_mem, one_ne_zero, by simp⟩
 
 theorem isUnitIn_pow {O : Subalgebra k K} {a : K} (ha : IsUnitIn O a) (n : ℕ) : IsUnitIn O (a ^ n) := by
   induction n with
-  | zero => simpa using isU_one' O
+  | zero => simp
   | succ n ih => rw [pow_succ]; exact isUnitIn_mul ih ha
 
 theorem isUnitIn_prod {O : Subalgebra k K} {ι : Type*} (s : Finset ι) (f : ι → K) (h : ∀ i ∈ s, IsUnitIn O (f i)) :

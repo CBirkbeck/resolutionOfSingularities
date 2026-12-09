@@ -10,6 +10,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsHomogeneousSncChart (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hM : NormalizedBlowupModelProperties k) (hWeightedBoundProperties : WeightedBoundProperties k) (hCh : PresentationChainWordProperties k) (hT : HasTorusPresentations k)
     (hQ : CubeGradingDetermined k) (hExistsHomogeneousLogCoord : ExistsHomogeneousLogCoord k) (hRS : RegularChartLogCoordCorrespondence k) : CellDecompositionExists.ExistsHomogeneousSncChart k := by
   intro A₀ Ac ι _ ic μ Ξ₁ ζ x hcube hst hG hCn hsnc

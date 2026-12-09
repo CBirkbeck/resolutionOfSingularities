@@ -91,7 +91,7 @@ theorem correspondencePreservesPolydiscs_of_untiltNormIsValuation (V : PerfectCo
         rw [untiltNorm_coord_eq_of_isLift V hU hd' hj hi, valuation_liftCoord_eq_of_corresponds V hU hj hd hc hi]
         have h3 : ρ i * (V.v (τ (C.logFactor i)) : ℝ) ≤ V.v (τ (C.logFactor i)) :=
           mul_le_of_le_one_left (by positivity) (hρ1 i)
-        rw [show C.logFactor i = C.coord i from if_pos hi] at h3 h1
+        rw [show C.logFactor i = C.coord i from ite_eq_left hi] at h3 h1
         exact_mod_cast h1.trans_le h3
       have h4 := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceUltrametric.untiltNorm_eq_of_untiltNorm_sub_lt V hU hd' _ _ h2
       rw [untiltNorm_coord_eq_of_isLift V hU hd' hj' hi, untiltNorm_coord_eq_of_isLift V hU hd' hj hi] at h4
@@ -102,7 +102,7 @@ theorem correspondencePreservesPolydiscs_of_untiltNormIsValuation (V : PerfectCo
     have H : ∀ i ∈ C.xs, V.v (τ' (C.coord i)) = V.v (τ (C.coord i)) := by
       intro i hi
       have h1 := hlt i
-      rw [show C.logFactor i = C.coord i from if_pos hi] at h1
+      rw [show C.logFactor i = C.coord i from ite_eq_left hi] at h1
       have h3 : ρ i * (V.v (τ (C.coord i)) : ℝ) ≤ V.v (τ (C.coord i)) :=
         mul_le_of_le_one_left (by positivity) (hρ1 i)
       exact Valuation.map_eq_of_sub_lt _ (by exact_mod_cast h1.trans_le h3)

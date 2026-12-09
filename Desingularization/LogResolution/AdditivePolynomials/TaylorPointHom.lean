@@ -12,9 +12,11 @@ variable {H P : Type u} [NormedField H] [IsUltrametricDist H] [NormedField P]
   (T : H →+* MvPowerSeries (Fin n) H) (hle : ∀ x I, ‖coeff I (T x)‖ ≤ ‖x‖)
 include hι hle
 
+omit [IsUltrametricDist H] [IsUltrametricDist P] [CompleteSpace P] in
 lemma hasBoundedCoeffs_map_apply (x : H) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map ι (T x)) :=
   ⟨‖x‖, fun I => by rw [coeff_map, hι]; exact hle x I⟩
 
+omit [IsUltrametricDist H] in
 lemma norm_evalTsum_map_sub_le (hc : ∀ x, constantCoeff (T x) = x) {a : Fin n → P} {ρ : ℝ} (hρ0 : 0 ≤ ρ)
     (hρ1 : ρ < 1) (ha : ∀ i, ‖a i‖ ≤ ρ) (x : H) :
     ‖Desingularization.NonarchimedeanAnalysis.evalTsum a (map ι (T x)) - ι x‖ ≤ ρ * ‖x‖ := by
@@ -23,10 +25,10 @@ lemma norm_evalTsum_map_sub_le (hc : ∀ x, constantCoeff (T x) = x) {a : Fin n 
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le (mul_nonneg hρ0 (norm_nonneg _)) fun K => ?_
   by_cases hK : K = 0
   · subst hK
-    rw [map_sub, coeff_map, coeff_zero_eq_constantCoeff_apply, hc, coeff_C, if_pos rfl, sub_self,
+    rw [map_sub, coeff_map, coeff_zero_eq_constantCoeff_apply, hc, coeff_C, ite_eq_left rfl, sub_self,
       zero_mul, norm_zero]
     exact mul_nonneg hρ0 (norm_nonneg _)
-  · rw [map_sub, coeff_map, coeff_C, if_neg hK, sub_zero, norm_mul, hι]
+  · rw [map_sub, coeff_map, coeff_C, ite_eq_right hK, sub_zero, norm_mul, hι]
     have hm : ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a K‖ ≤ ρ := by
       refine (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree hρ0 ha K).trans ?_
       have hd : 1 ≤ K.degree := by
@@ -47,6 +49,7 @@ noncomputable def taylorPointHom {a : Fin n → P} (ha : ∀ i, ‖a i‖ < 1) :
   map_add' x y := by
     rw [map_add, map_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add ha (hasBoundedCoeffs_map_apply ι hι T hle x) (hasBoundedCoeffs_map_apply ι hι T hle y)]
 
+omit [IsUltrametricDist H] in
 lemma taylorPointHom_apply {a : Fin n → P} (ha : ∀ i, ‖a i‖ < 1) (x : H) :
     taylorPointHom ι hι T hle ha x = Desingularization.NonarchimedeanAnalysis.evalTsum a (map ι (T x)) := rfl
 
@@ -57,6 +60,7 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K P : Type u} [Field K
   [NormedField P] [IsUltrametricDist P] [Algebra k P] [CompleteSpace P] [CharP P p]
   {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ} {hj : j ≤ n} (Y : DescentLevel p η t j hj .top)
 
+omit [CompleteSpace P] in
 theorem exists_isTaylorMap_restrict_taylorCompleted (hExistsUniqueTaylorMap : FiberSystems.ExistsUniqueTaylorMap.{u} p) (H : IntermediateField Y.KKj P)
     (hOrthonormalPBasis : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p fun m => algebraMap Y.KKj H (Y.εj m)) :
     ∃ T : H →+* MvPowerSeries (Fin n) H, FiberSystems.IsTaylorMap (fun m => algebraMap Y.KKj H (Y.εj m)) T ∧

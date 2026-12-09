@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem coeffPreservationProperties (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hK : BirationalAlgebra.KrullProperty k) (hIc : BirationalAlgebra.IntegralClosureProperties k) (hN : BirationalAlgebra.NormalizationFinite k)
     (hA : CoeffSpanProperties k) (hS : DeformationExtensionProperties k) : CoeffPreservationProperties k where
   kalg := LiftSeries.forall_preservesCoeffs_and_radius_mem k

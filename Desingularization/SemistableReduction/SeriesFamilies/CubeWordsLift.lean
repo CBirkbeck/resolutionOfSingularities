@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeWordsLift : Desingularization.SemistableReduction.BallFamilies.CubeWordsLift k := by
   intro A B i ι _ v N hc z' hz' R _ hdom l hl
   obtain ⟨l₀, rfl, hF⟩ := hl

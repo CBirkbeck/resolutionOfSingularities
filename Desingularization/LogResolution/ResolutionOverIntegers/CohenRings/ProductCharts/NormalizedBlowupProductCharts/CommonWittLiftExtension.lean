@@ -30,7 +30,7 @@ variable {Λ K K' : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field K'] [A
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NormalizedBlowupPolynomialLocalization.CommonWittLift.seminorm_eq_untiltFieldNorm_eval {L : Type u} [Field L] [Algebra Λ L] (P : UntiltPoint Vp Λ L t) {f : L} (h : f ∈ P.R) :
     P.seminorm f = (untiltFieldNorm Vp P.ξ (P.η ⟨f, h⟩) : ℝ) := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NormalizedBlowupPolynomialLocalization.CommonWittLift.untiltFieldNorm_eval_le_one_of_isCenter {L : Type u} [Field L] [Algebra Λ L] {P : UntiltPoint Vp Λ L t} {R : Subalgebra Λ L}
     (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R) {f : L} (hf : f ∈ R) (h : f ∈ P.R) : untiltFieldNorm Vp P.ξ (P.η ⟨f, h⟩) ≤ 1 := by

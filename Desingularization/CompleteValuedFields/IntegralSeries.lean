@@ -30,6 +30,7 @@ lemma hasIntegralCoeffs_det (M : Matrix (Fin j) (Fin j) (Polydisc.PolydiscSeries
 lemma hasIntegralCoeffs_jacobian {τ : Fin j → Polydisc.PolydiscSeries j P} (h : ∀ m, Polydisc.HasIntegralCoeffs (τ m)) : Polydisc.HasIntegralCoeffs (Polydisc.jacobian τ) :=
   hasIntegralCoeffs_det _ fun a b => hasIntegralCoeffs_formalPartialDeriv (h a) b
 
+omit [IsUltrametricDist P] in
 lemma jacobian_X : Polydisc.jacobian (fun m => (X m : Polydisc.PolydiscSeries j P)) = 1 := by
   unfold Polydisc.jacobian
   have : (Matrix.of fun a b => formalPartialDeriv b (X a : Polydisc.PolydiscSeries j P)) = 1 := by
@@ -37,8 +38,10 @@ lemma jacobian_X : Polydisc.jacobian (fun m => (X m : Polydisc.PolydiscSeries j 
     rw [Matrix.of_apply, formalPartialDeriv_eq_pderiv, MvPowerSeries.pderiv_X, Pi.single_apply, Matrix.one_apply]
   rw [this, Matrix.det_one]
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_iff_isCoeffBoundedPow {f : Polydisc.PolydiscSeries j P} : Polydisc.HasIntegralCoeffs f ↔ IsCoeffBoundedPow 0 1 0 f := isCoeffBoundedPow_exponent_zero_iff.symm
 
+omit [IsUltrametricDist P] in
 lemma norm_constantCoeff_le_one_of_hasIntegralCoeffs {f : Polydisc.PolydiscSeries j P} (hf : Polydisc.HasIntegralCoeffs f) :
     ‖constantCoeff f‖ ≤ 1 := by
   have := hf 0; rwa [coeff_zero_eq_constantCoeff_apply] at this
@@ -48,15 +51,18 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isAdmissibleSubst_of_le {ρ ρ' : ℝ} {τ : Fin j → Polydisc.PolydiscSeries j P} (h : IsAdmissibleSubst ρ τ) (hρ : ρ ≤ ρ') : IsAdmissibleSubst ρ' τ :=
   fun m => ⟨(h m).1, (h m).2.trans hρ⟩
 
 def liftToIntegers (f : Polydisc.PolydiscSeries j P) (hf : Polydisc.HasIntegralCoeffs f) : MvPowerSeries (Fin j) (ringOfIntegers P) :=
   fun I => ⟨coeff I f, mem_ringOfIntegers.2 (hf I)⟩
 
+omit [CompleteSpace P] in
 lemma map_subtype_liftToIntegers (f : Polydisc.PolydiscSeries j P) (hf : Polydisc.HasIntegralCoeffs f) : map (ringOfIntegers P).subtype (liftToIntegers f hf) = f := by
   ext I; rfl
 
+omit [CompleteSpace P] in
 lemma hasIntegralCoeffs_map_subtype (g : MvPowerSeries (Fin j) (ringOfIntegers P)) : Polydisc.HasIntegralCoeffs (map (ringOfIntegers P).subtype g) :=
   fun I => by rw [coeff_map]; exact mem_ringOfIntegers.1 (coeff I g).2
 

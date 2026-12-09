@@ -40,11 +40,14 @@ def toFieldRange (Q₀ : K →ₐ[k] Ω) : K →ₐ[k] Q₀.fieldRange where
   map_add' x y := Subtype.ext (map_add Q₀ x y)
   commutes' c := Subtype.ext (Q₀.commutes c)
 
+omit [IsUltrametricDist Ω] in
 theorem toFieldRange_apply (Q₀ : K →ₐ[k] Ω) (x : K) : ((toFieldRange Q₀ x : Q₀.fieldRange) : Ω) = Q₀ x := rfl
 
-theorem toFieldRange_injective (Q₀ : K →ₐ[k] Ω) : Function.Injective (toFieldRange Q₀) := fun x y h =>
+omit [IsUltrametricDist Ω] in
+theorem toFieldRange_injective (Q₀ : K →ₐ[k] Ω) : Function.Injective (toFieldRange Q₀) := fun _ _ h =>
   (Q₀ : K →+* Ω).injective (congrArg Subtype.val h)
 
+omit [IsUltrametricDist Ω] in
 theorem toFieldRange_surjective (Q₀ : K →ₐ[k] Ω) : Function.Surjective (toFieldRange Q₀) := by
   rintro ⟨y, hy⟩
   obtain ⟨x, rfl⟩ := AlgHom.mem_fieldRange.1 hy
@@ -64,11 +67,13 @@ theorem eval₂Hom_injective_of_isGaussTuple_fieldRange (Q₀ : K →ₐ[k] Ω) 
   rw [e, e] at h
   exact map_injective f hf (eval₂Hom_injective_of_isGaussTuple hG hr h)
 
+omit [IsUltrametricDist Ω] in
 theorem trdeg_sup_finite_of_fg (M G : IntermediateField k Ω) (hM : Algebra.trdeg k M < Cardinal.aleph0) (hG : G.FG) :
     Algebra.trdeg k (M ⊔ G : IntermediateField k Ω) < Cardinal.aleph0 := by
   obtain ⟨t, rfl⟩ := hG
   exact trdeg_sup_adjoin_finset_finite M hM t
 
+omit [IsUltrametricDist Ω] in
 theorem fieldRange_fg (Q₀ : K →ₐ[k] Ω) (hK : Algebra.EssFiniteType k K) : Q₀.fieldRange.FG := by
   have : Algebra.EssFiniteType k Q₀.fieldRange :=
     Algebra.EssFiniteType.of_surjective (toFieldRange Q₀) (toFieldRange_surjective Q₀)

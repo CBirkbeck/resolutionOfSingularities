@@ -73,6 +73,7 @@ private lemma norm_sum_le_of_forall_le {ι : Type*} (s : Finset ι) (f : ι → 
 
 private abbrev sectionValue (π : Multiplicative ℝ →* Pˣ) (γ : ℝ) : P := ((π (Multiplicative.ofAdd γ) : Pˣ) : P)
 
+omit [IsUltrametricDist P] in
 private lemma section_div_pow_eq (π : Multiplicative ℝ →* Pˣ) (p : ℕ) (hp : p ≠ 0) (γ : ℝ) :
     sectionValue π (γ / p) ^ p = sectionValue π γ := by
   simp only [sectionValue]
@@ -169,7 +170,7 @@ private lemma exists_norm_sum_div_lt_of_norm_sum_lt (K₂ K' : Subfield P) (hle 
     have h2 : (‖B i0 I0‖ * Real.exp (γ i0 / p)) ^ p ≤ M0 ^ p :=
       pow_le_pow_left₀ (mul_nonneg (norm_nonneg _) (Real.exp_pos _).le) h1 p
     have h3 : (‖B i0 I0‖ * Real.exp (γ i0 / p)) ^ p = ‖B i0 I0‖ ^ p * Real.exp (γ i0) := by
-      rw [mul_pow, ← Real.exp_nat_mul]
+      rw [mul_pow, ← Real.exp_natCast_mul]
       congr 2
       field_simp
     calc f i0 = ‖a i0‖ * Real.exp (γ i0) := rfl
@@ -245,7 +246,7 @@ theorem isGaussSection_of_isMonomialOrthogonal (K₂ K' : Subfield P) (hle : K�
       (fun i => (a i).2) γ hlt
   have hδ : γ i - γ i' ≠ 0 := sub_ne_zero.2 fun h => hii (hγ h)
   have hEle : E (i, i') ≤ Finset.univ.sup E := Finset.le_sup (Finset.mem_univ _)
-  have hEq : E (i, i') = Classical.choose (hsep _ hδ) := dif_pos hδ
+  have hEq : E (i, i') = Classical.choose (hsep _ hδ) := dite_eq_left hδ
   rw [hEq] at hEle
   exact Classical.choose_spec (hsep _ hδ) _ hEle z hz hz0 hlog
 
@@ -448,7 +449,7 @@ theorem separableExtensionGaussIsometric [CharP k p] : SeparableExtensionGaussIs
       rcases hx with ⟨x', hx', hxe⟩ | ⟨i, hi1, hi2, hxe⟩
       · exact ⟨MvPolynomial.C ⟨x', hx'⟩, by rw [hxe, MvPolynomial.eval₂_C]; rfl⟩
       · have htn : t (Fin.castLE hj i) = extendByZero t i := by
-          rw [extendByZero, dif_pos (by omega)]; rfl
+          rw [extendByZero, dite_eq_left (by omega)]; rfl
         by_cases hl : (i : ℕ) - G.e < d0
         · refine ⟨MvPolynomial.X (Sum.inl ⟨(i : ℕ) - G.e, hl⟩), ?_⟩
           rw [hxe, MvPolynomial.eval₂_X, layoutGenerators, Sum.elim_inl, htn]

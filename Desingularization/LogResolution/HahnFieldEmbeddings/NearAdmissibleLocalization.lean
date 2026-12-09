@@ -33,11 +33,11 @@ theorem norm_div_sub_div_lt_one {s s₀ t t₀ : Ω} (hs : ‖s - s₀‖ < 1) (
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
-theorem exists_localization_with_near_admissible_points [CompleteSpace Ω] [IsAlgClosed Ω] (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y)
+theorem exists_localization_with_near_admissible_points [CompleteSpace Ω] [IsAlgClosed Ω] (_ : IsLargeHahnField k Ω) (Z : GaussExtension Y)
     (c : Fin X.e → Ω) (π₁ π₁' : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (hπ₁ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π₁)
     (hπ₁' : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π₁') (hInUnitBall : IsInUnitBallOf Z.R₁.x π₁ π₁')
     (hd0 : ∀ i, ‖arrowParameterValues Y c i‖ ≤ 1) (v : Fin (N + X.e) → Ω) (hv : ∀ i, ‖v i‖ ≤ 1) (hvd : ∀ i, ‖v i - arrowParameterValues Y c i‖ < 1)
-    (hvR : ∀ i, allGaussVars Z i ∈ Z.R₁.R) (Dq Zs : Finset Ω)
+    (_ : ∀ i, allGaussVars Z i ∈ Z.R₁.R) (Dq Zs : Finset Ω)
     (hId : ∀ σ : chartSupAdjoinParams Z →ₐ[k] Ω, (∀ (f : chartSupAdjoinParams Z) (f' : centerSubalgebraSupAdjoin Z.R₁ a), (f : Ω) ∈ Z.R₁.R → (f : Ω) = f' → σ f = π₁ f') →
       (∀ i (f : chartSupAdjoinParams Z), (f : Ω) = Fin.append a Y.c i → σ f = arrowParameterValues Y c i) → ∀ f : chartSupAdjoinParams Z, (f : Ω) ∈ Dq → ‖σ f‖ = 1)
     (hsp : ∀ σ₀ : chartSupAdjoinParams Z →ₐ[k] Ω, (∀ f : chartSupAdjoinParams Z, (f : Ω) ∈ Dq → ‖σ₀ f‖ = 1) →

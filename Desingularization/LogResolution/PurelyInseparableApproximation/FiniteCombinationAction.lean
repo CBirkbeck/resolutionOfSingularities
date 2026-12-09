@@ -25,7 +25,7 @@ variable {ex} (hr : ∀ h, Desingularization.NonarchimedeanAnalysis.IsRestricted
 include hr
 
 lemma isRestricted_sum_smul {r : ℕ} (c : Fin r → Q) (h : Fin r → L) : Desingularization.NonarchimedeanAnalysis.IsRestricted (∑ s, c s • ex (h s)) :=
-  isRestricted_sum _ _ fun s _ => isRestricted_smul _ (hr _)
+  isRestricted_sum _ _ fun _ _ => isRestricted_smul _ (hr _)
 
 lemma hasBoundedCoeffs_sum_smul {r : ℕ} (c : Fin r → Q) (h : Fin r → L) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • ex (h s)) :=
   hasBoundedCoeffs_of_isRestricted (isRestricted_sum_smul hr c h)
@@ -39,7 +39,7 @@ lemma actOnCombination_sum_smul {g : Q ≃+* Q} (hg : IsNormPreservingGradedTriv
   classical
   have hex : ∃ p : (Σ r : ℕ, (Fin r → Q) × (Fin r → L)), f = ∑ s, p.2.1 s • ex (p.2.2 s) :=
     ⟨⟨r, c, h⟩, hf⟩
-  rw [actOnCombination, dif_pos hex]
+  rw [actOnCombination, dite_eq_left hex]
   set p := hex.choose
   have hp : f = ∑ s, p.2.1 s • ex (p.2.2 s) := hex.choose_spec
   set c'' : Fin (p.1 + r) → Q := Fin.append p.2.1 (-c)
@@ -60,18 +60,22 @@ lemma actOnCombination_generator {g : Q ≃+* Q} (hg : IsNormPreservingGradedTri
   have := actOnCombination_sum_smul hr hg (f := ex h) (r := 1) (c := fun _ => 1) (h := fun _ => h) (by simp)
   simpa using this
 
+omit [IsUltrametricDist Q] hr in
 lemma IsFiniteCombination.add {f f' : MvPowerSeries (Fin m) Q} (hf : IsFiniteCombination ex f) (hf' : IsFiniteCombination ex f') : IsFiniteCombination ex (f + f') := by
   obtain ⟨r, c, h, rfl⟩ := hf
   obtain ⟨r', c', h', rfl⟩ := hf'
   refine ⟨r + r', Fin.append c c', Fin.append h h', ?_⟩
   rw [Fin.sum_univ_add]; simp
 
+omit [IsUltrametricDist Q] hr in
 lemma IsFiniteCombination.smul (a : Q) {f : MvPowerSeries (Fin m) Q} (hf : IsFiniteCombination ex f) : IsFiniteCombination ex (a • f) := by
   obtain ⟨r, c, h, rfl⟩ := hf
   exact ⟨r, fun s => a * c s, h, by rw [Finset.smul_sum]; simp [smul_smul]⟩
 
+omit [IsUltrametricDist Q] hr in
 lemma isFiniteCombination_generator (h : L) : IsFiniteCombination ex (ex h) := ⟨1, fun _ => 1, fun _ => h, by simp⟩
 
+omit [IsUltrametricDist Q] hr in
 lemma sum_smul_mul_sum_smul {r r' : ℕ} (c : Fin r → Q) (h : Fin r → L) (c' : Fin r' → Q) (h' : Fin r' → L) :
     (∑ s, c s • ex (h s)) * (∑ t, c' t • ex (h' t)) =
       ∑ k : Fin (r * r'), (c (finProdFinEquiv.symm k).1 * c' (finProdFinEquiv.symm k).2) •
@@ -81,10 +85,11 @@ lemma sum_smul_mul_sum_smul {r r' : ℕ} (c : Fin r → Q) (h : Fin r → L) (c'
   refine Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun t _ => ?_
   rw [map_mul, smul_mul_smul_comm]
 
+omit [IsUltrametricDist Q] hr in
 lemma IsFiniteCombination.mul {f f' : MvPowerSeries (Fin m) Q} (hf : IsFiniteCombination ex f) (hf' : IsFiniteCombination ex f') : IsFiniteCombination ex (f * f') := by
   obtain ⟨r, c, h, rfl⟩ := hf
   obtain ⟨r', c', h', rfl⟩ := hf'
-  exact ⟨_, _, _, sum_smul_mul_sum_smul hr c h c' h'⟩
+  exact ⟨_, _, _, sum_smul_mul_sum_smul c h c' h'⟩
 
 variable {g : Q ≃+* Q} (hg : IsNormPreservingGradedTrivial ex g)
 include hg
@@ -106,7 +111,7 @@ lemma actOnCombination_smul (a : Q) {f : MvPowerSeries (Fin m) Q} (hf : IsFinite
 
 lemma actOnCombination_sub {f f' : MvPowerSeries (Fin m) Q} (hf : IsFiniteCombination ex f) (hf' : IsFiniteCombination ex f') :
     actOnCombination ex g (f - f') = actOnCombination ex g f - actOnCombination ex g f' := by
-  have h1 := actOnCombination_add hr hg hf (hf'.smul hr (-1))
+  have h1 := actOnCombination_add hr hg hf (hf'.smul (-1))
   rw [actOnCombination_smul hr hg _ hf'] at h1
   simpa [sub_eq_add_neg] using h1
 
@@ -114,7 +119,7 @@ lemma actOnCombination_mul {f f' : MvPowerSeries (Fin m) Q} (hf : IsFiniteCombin
     actOnCombination ex g (f * f') = actOnCombination ex g f * actOnCombination ex g f' := by
   obtain ⟨r, c, h, rfl⟩ := hf
   obtain ⟨r', c', h', rfl⟩ := hf'
-  rw [actOnCombination_sum_smul hr hg rfl, actOnCombination_sum_smul hr hg rfl, actOnCombination_sum_smul hr hg (sum_smul_mul_sum_smul hr c h c' h'), sum_smul_mul_sum_smul hr]
+  rw [actOnCombination_sum_smul hr hg rfl, actOnCombination_sum_smul hr hg rfl, actOnCombination_sum_smul hr hg (sum_smul_mul_sum_smul c h c' h'), sum_smul_mul_sum_smul]
   simp [map_mul]
 
 lemma supNorm_actOnCombination {f : MvPowerSeries (Fin m) Q} (hf : IsFiniteCombination ex f) : Desingularization.NonarchimedeanAnalysis.supNorm (actOnCombination ex g f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by

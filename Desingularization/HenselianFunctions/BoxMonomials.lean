@@ -19,7 +19,6 @@ theorem boxMonomials_finite : (boxMonomials F e q).Finite := by
     (monomial (Finsupp.equivFunOnFinite.symm fun l => (β l : ℕ)) (1 : F))).subset ?_
   rintro _ ⟨α, hα, rfl⟩
   refine ⟨fun l => ⟨α l, hα l⟩, ?_⟩
-  congr 1
   ext l; simp
 
 theorem monomial_mem_span_boxMonomials (g : Fin e → MvPolynomial (Fin e) F) (hg : ∀ l, (g l).totalDegree < q) :
@@ -46,7 +45,7 @@ theorem monomial_mem_span_boxMonomials (g : Fin e → MvPolynomial (Fin e) F) (h
       rw [hαβ, map_add, Finsupp.degree_single]
     have hβn : β.degree < n := by omega
     have e0 : monomial (β + Finsupp.single l q) (1 : F) = monomial β 1 * X l ^ q := by
-      rw [X_pow_eq_monomial, monomial_mul, mul_one]
+      rw [X_pow_eq_monomial, monomial_mul_monomial, mul_one]
     have e1 : monomial α (1 : F) = xPowAdd q g l * monomial β 1 - monomial β 1 * g l := by
       rw [hαβ, e0, xPowAdd]; ring
     rw [e1]
@@ -56,7 +55,7 @@ theorem monomial_mem_span_boxMonomials (g : Fin e → MvPolynomial (Fin e) F) (h
       rw [e2]; exact Submodule.smul_mem _ _ (ih β hβn)
     · rw [(g l).as_sum, Finset.mul_sum]
       refine Submodule.sum_mem _ fun m hm => ?_
-      rw [monomial_mul, one_mul]
+      rw [monomial_mul_monomial, one_mul]
       have e3 : monomial (β + m) (coeff m (g l)) = coeff m (g l) • monomial (β + m) (1 : F) := by
         rw [smul_monomial, smul_eq_mul, mul_one]
       rw [e3]

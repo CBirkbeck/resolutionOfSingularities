@@ -31,6 +31,7 @@ variable (Kc : Subfield E)
 
 noncomputable def linearCombination {n : ℕ} (c : Fin n → Kc) (v : Fin n → E) : E := ∑ i, (c i : E) * v i
 
+omit [IsUltrametricDist E] in
 lemma linearCombination_rows_eq_vecMul {a b : ℕ} (c : Fin a → Kc) (M : Matrix (Fin a) (Fin b) Kc) (w : Fin b → E) :
     linearCombination Kc c (fun i => linearCombination Kc (M i) w) = linearCombination Kc (c ᵥ* M) w := by
   simp only [linearCombination, Matrix.vecMul, dotProduct, Finset.mul_sum]
@@ -38,22 +39,27 @@ lemma linearCombination_rows_eq_vecMul {a b : ℕ} (c : Fin a → Kc) (M : Matri
   simp only [Finset.sum_mul, mul_assoc]
   exact Finset.sum_comm
 
+omit [IsUltrametricDist E] in
 lemma linearCombination_sub_linearCombination {n : ℕ} (c c' : Fin n → Kc) (v : Fin n → E) :
     linearCombination Kc c v - linearCombination Kc c' v = linearCombination Kc (c - c') v := by
   simp [linearCombination, sub_mul, Finset.sum_sub_distrib]
 
+omit [IsUltrametricDist E] in
 lemma linearCombination_add {n : ℕ} (c : Fin n → Kc) (v w : Fin n → E) :
     linearCombination Kc c (v + w) = linearCombination Kc c v + linearCombination Kc c w := by
   simp [linearCombination, mul_add, Finset.sum_add_distrib]
 
+omit [IsUltrametricDist E] in
 lemma linearCombination_one_apply {n : ℕ} (l : Fin n) (v : Fin n → E) : linearCombination Kc ((1 : Matrix (Fin n) (Fin n) Kc) l) v = v l := by
   classical
   simp only [linearCombination, Matrix.one_apply]
   rw [Finset.sum_eq_single l (fun b _ hb => by simp [Ne.symm hb]) (by simp)]
   simp
 
+omit [IsUltrametricDist E] in
 lemma linearCombination_zero {n : ℕ} (v : Fin n → E) : linearCombination Kc 0 v = 0 := by simp [linearCombination]
 
+omit [IsUltrametricDist E] in
 lemma mul_row_eq_vecMul {a b c : ℕ} (T : Matrix (Fin a) (Fin b) Kc) (B : Matrix (Fin b) (Fin c) Kc) (i : Fin a) :
     (T * B) i = T i ᵥ* B := by
   ext k; simp [Matrix.mul_apply, Matrix.vecMul, dotProduct]
@@ -61,7 +67,7 @@ lemma mul_row_eq_vecMul {a b c : ℕ} (T : Matrix (Fin a) (Fin b) Kc) (B : Matri
 lemma norm_linearCombination_le_one {n : ℕ} (c : Fin n → Kc) (v : Fin n → E) (hc : ∀ i, ‖(c i : E)‖ ≤ 1)
     (hv : ∀ i, ‖v i‖ ≤ 1) : ‖linearCombination Kc c v‖ ≤ 1 :=
   norm_sum_le_of_forall_norm_le _ _ zero_le_one fun i _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hc i) (norm_nonneg _) (hv i)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc i)).trans (hv i)
 
 lemma norm_le_norm_linearCombination_add_of_norm_lt_one {d : ℕ} (e' Δ : Fin d → E) (he' : ∀ c : Fin d → Kc, ∀ l, ‖(c l : E)‖ ≤ ‖linearCombination Kc c e'‖)
     (hΔ : ∀ i, ‖Δ i‖ < 1) : ∀ c : Fin d → Kc, ∀ l, ‖(c l : E)‖ ≤ ‖linearCombination Kc c (e' + Δ)‖ := by

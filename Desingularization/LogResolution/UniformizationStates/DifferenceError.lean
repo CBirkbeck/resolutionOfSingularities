@@ -13,12 +13,14 @@ noncomputable def differenceQuotient (f : Desingularization.NonarchimedeanAnalys
 
 noncomputable def differenceError (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := differenceQuotient τ π f - derivation τ π f
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma monomialSubst_X_eq_monomial (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) I = ((MvPolynomial.monomial I (1 : P) : MvPolynomial (Fin j) P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_coe (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (MvPolynomial.monomial I (1 : P))
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self, MvPolynomial.aeval_monomial, (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)).map_one, one_mul] at this
   rw [this]; rfl
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma comp_monomialSubst_X (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) I) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I := by
   rw [monomialSubst_X_eq_monomial, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_coe, MvPolynomial.aeval_monomial, (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)).map_one, one_mul]
@@ -28,6 +30,7 @@ variable {ρ : ℝ} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeri
   (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.supNorm (τ m - X m) ≤ ‖π‖)
 include hτ hρ0 hρ1 hπ0 hπ1 hd
 
+omit hρ0 hρ1 in
 lemma norm_coeff_differenceError_monomialSubst_le (I J : Fin j →₀ ℕ) :
     ‖coeff J (differenceError τ π (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => X m) I))‖ ≤ ‖π‖ := by
   obtain ⟨-, -, R, hR, hRe⟩ := isSecondOrderPerturbation_monomialSubst τ π hπ0 hπ1 (fun m => (hτ m).1) hd I
@@ -43,17 +46,17 @@ lemma norm_coeff_differenceError_monomialSubst_le (I J : Fin j →₀ ℕ) :
   rw [this, coeff_C_mul, norm_mul]
   exact le_trans (mul_le_mul_of_nonneg_left (hR J) (norm_nonneg _)) (by rw [mul_one])
 
-omit hd in
+omit hd hπ0 hπ1 in
 lemma differenceQuotient_add {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     differenceQuotient τ π (f + g) = differenceQuotient τ π f + differenceQuotient τ π g := by
   unfold differenceQuotient; rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hτ hρ0 hρ1 hf hg]; ring
 
-omit hd in
+omit hd hπ0 hπ1 in
 lemma differenceError_add {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     differenceError τ π (f + g) = differenceError τ π f + differenceError τ π g := by
-  unfold differenceError; rw [differenceQuotient_add τ π hτ hρ0 hρ1 hπ0 hπ1 hf hg, map_add]; ring
+  unfold differenceError; rw [differenceQuotient_add τ π hτ hρ0 hρ1 hf hg, map_add]; ring
 
-omit hτ hρ0 hρ1 hπ0 hπ1 hd in
+omit hτ hρ0 hρ1 hπ0 hπ1 hd [CompleteSpace P] in
 lemma differenceError_C_mul (a : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : differenceError τ π (C a * f) = C a * differenceError τ π f := by
   unfold differenceError differenceQuotient
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C_mul, Derivation.leibniz, derivation_C, smul_eq_mul, smul_eq_mul, mul_zero, add_zero]; ring
@@ -79,12 +82,12 @@ lemma norm_coeff_differenceError_polynomial_le (q : MvPolynomial (Fin j) P) {M :
     induction s using Finset.induction_on with
     | empty => simp [differenceError, differenceQuotient, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero]
     | insert b s hbs ih =>
-      rw [Finset.sum_insert hbs, Finset.sum_insert hbs, differenceError_add τ π hτ hρ0 hρ1 hπ0 hπ1 (hb b)
+      rw [Finset.sum_insert hbs, Finset.sum_insert hbs, differenceError_add τ π hτ hρ0 hρ1 (hb b)
         (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun I _ => hb I), ih, differenceError_C_mul]
   rw [hq', hsum]
   refine norm_coeff_sum_le _ _ (mul_nonneg (norm_nonneg _) hM) (fun I _ K => ?_) J
   rw [coeff_C_mul, norm_mul, mul_comm]
-  exact mul_le_mul (norm_coeff_differenceError_monomialSubst_le τ π hτ hρ0 hρ1 hπ0 hπ1 hd I K) (hq I) (norm_nonneg _) (norm_nonneg _)
+  exact mul_le_mul (norm_coeff_differenceError_monomialSubst_le τ π hτ hπ0 hπ1 hd I K) (hq I) (norm_nonneg _) (norm_nonneg _)
 
 end
 
@@ -96,6 +99,7 @@ variable {ρ : ℝ} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeri
   (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.supNorm (τ m - X m) ≤ ‖π‖)
 include hτ hρ0 hρ1 hπ0 hπ1 hd
 
+omit hπ1 in
 lemma norm_coeff_differenceError_sub_truncBox_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (J : Fin j →₀ ℕ) (K : ℕ) :
     ‖coeff J (differenceError τ π (f - Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.truncBox (J.degree + K) f))‖ ≤
       max (‖π‖⁻¹ * (Desingularization.NonarchimedeanAnalysis.supNorm f * ρ ^ (K + 1))) (Desingularization.NonarchimedeanAnalysis.supNorm f * ρ ^ K) := by
@@ -130,17 +134,17 @@ theorem norm_coeff_differenceError_le {f : Desingularization.NonarchimedeanAnaly
   classical
   have hA := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hK : ∀ K, ‖coeff J (differenceError τ π f)‖ ≤ (Desingularization.NonarchimedeanAnalysis.supNorm f * max ‖π‖⁻¹ 1) * ρ ^ K := by
     intro K
     set N := J.degree + K
     have hsplit : f = (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.truncBox N f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) + (f - Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.truncBox N f) := by ring
     have e : differenceError τ π f = differenceError τ π (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.truncBox N f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) + differenceError τ π (f - Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.truncBox N f) := by
       conv_lhs => rw [hsplit]
-      exact differenceError_add τ π hτ hρ0 hρ1 hπ0 hπ1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_truncBox hf N) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub_truncBox hf N)
+      exact differenceError_add τ π hτ hρ0 hρ1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_truncBox hf N) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub_truncBox hf N)
     have hpoly := norm_coeff_differenceError_polynomial_le τ π hτ hρ0 hρ1 hπ0 hπ1 hd (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.truncBox N f) hA
       (fun I => by rw [← MvPolynomial.coeff_coe]; exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_truncBox_le N f I).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf I)) J
-    have htail := norm_coeff_differenceError_sub_truncBox_le τ π hτ hρ0 hρ1 hπ0 hπ1 hd hf J K
+    have htail := norm_coeff_differenceError_sub_truncBox_le τ π hτ hρ0 hρ1 hπ0 hd hf J K
     have hmax : ‖coeff J (differenceError τ π f)‖ ≤ max (‖π‖ * Desingularization.NonarchimedeanAnalysis.supNorm f)
         (max (‖π‖⁻¹ * (Desingularization.NonarchimedeanAnalysis.supNorm f * ρ ^ (K + 1))) (Desingularization.NonarchimedeanAnalysis.supNorm f * ρ ^ K)) := by
       rw [e, map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le_max hpoly htail)

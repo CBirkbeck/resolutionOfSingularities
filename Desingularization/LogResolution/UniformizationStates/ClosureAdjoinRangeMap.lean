@@ -8,6 +8,7 @@ namespace ClosureOfAdjoinRange
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] {Ω : Type u} [NormedField Ω]
   [IsUltrametricDist Ω] (ι : M →+* Ω) {K' : Subfield M} {e : ℕ} {s : Fin e → M}
 
+omit [IsUltrametricDist M] [IsUltrametricDist Ω] in
 theorem map_mem_adjoinRange {x : M} (hx : x ∈ K' ⊔ Subfield.closure (Set.range s)) :
     ι x ∈ adjoinRange (K'.map ι) (fun i => ι (s i)) := by
   have h : K' ⊔ Subfield.closure (Set.range s) ≤ (adjoinRange (K'.map ι) (fun i => ι (s i))).comap ι := by
@@ -17,6 +18,7 @@ theorem map_mem_adjoinRange {x : M} (hx : x ∈ K' ⊔ Subfield.closure (Set.ran
     exact le_sup_right (a := K'.map ι) (Subfield.subset_closure ⟨i, rfl⟩)
   exact h hx
 
+omit [IsUltrametricDist M] [IsUltrametricDist Ω] in
 theorem exists_map_eq_of_mem_adjoinRange {y : Ω} (hy : y ∈ adjoinRange (K'.map ι) (fun i => ι (s i))) :
     ∃ x ∈ K' ⊔ Subfield.closure (Set.range s), ι x = y := by
   have h : adjoinRange (K'.map ι) (fun i => ι (s i)) ≤ (K' ⊔ Subfield.closure (Set.range s)).map ι := by
@@ -28,6 +30,7 @@ theorem exists_map_eq_of_mem_adjoinRange {y : Ω} (hy : y ∈ adjoinRange (K'.ma
     exact Subfield.mem_map.2 ⟨s i, le_sup_right (a := K') (Subfield.subset_closure ⟨i, rfl⟩), rfl⟩
   exact Subfield.mem_map.1 (h hy)
 
+omit [IsUltrametricDist M] [IsUltrametricDist Ω] in
 theorem isSeparable_map {θ : M} (hsep : IsSeparable (K' ⊔ Subfield.closure (Set.range s) : Subfield M) θ) :
     IsSeparable (closureAdjoinRange (K'.map ι) (fun i => ι (s i))) (ι θ) := by
   set E := (K' ⊔ Subfield.closure (Set.range s) : Subfield M)
@@ -48,14 +51,17 @@ theorem isSeparable_map {θ : M} (hsep : IsSeparable (K' ⊔ Subfield.closure (S
     rw [h1, h0, map_zero]
   exact hq.of_dvd (minpoly.dvd Kc (ι θ) hev)
 
+omit [IsUltrametricDist M] in
 theorem sup_closure_range_le_sup_closure_insert {θ : M} {F : Subfield M} (hF : F = K' ⊔ Subfield.closure (insert θ (Set.range s))) :
     K' ⊔ Subfield.closure (Set.range s) ≤ F := by
   rw [hF]; exact sup_le_sup_left (Subfield.closure_mono (Set.subset_insert _ _)) _
 
+omit [IsUltrametricDist M] in
 theorem mem_sup_closure_insert {θ : M} {F : Subfield M} (hF : F = K' ⊔ Subfield.closure (insert θ (Set.range s))) :
     θ ∈ F := by
   rw [hF]; exact le_sup_right (a := K') (Subfield.subset_closure (Set.mem_insert _ _))
 
+omit [IsUltrametricDist M] [IsUltrametricDist Ω] in
 theorem map_mem_adjoin_closureAdjoinRange {θ : M} {F : Subfield M} (hF : F = K' ⊔ Subfield.closure (insert θ (Set.range s)))
     {x : M} (hx : x ∈ F) : ι x ∈ (closureAdjoinRange (K'.map ι) (fun i => ι (s i)))⟮ι θ⟯ := by
   set Kc := closureAdjoinRange (K'.map ι) (fun i => ι (s i))
@@ -70,7 +76,8 @@ theorem map_mem_adjoin_closureAdjoinRange {θ : M} {F : Subfield M} (hF : F = K'
       · exact IntermediateField.algebraMap_mem (Kc⟮ι θ⟯) (⟨ι (s i), apply_mem_closureAdjoinRange i⟩ : Kc)
   exact h hx
 
-theorem exists_norm_sub_map_lt (hι : ∀ x, ‖ι x‖ = ‖x‖) {θ : M} {F : Subfield M}
+omit [IsUltrametricDist M] in
+theorem exists_norm_sub_map_lt (_ : ∀ x, ‖ι x‖ = ‖x‖) {θ : M} {F : Subfield M}
     (hF : F = K' ⊔ Subfield.closure (insert θ (Set.range s)))
     (hint : IsIntegral (closureAdjoinRange (K'.map ι) (fun i => ι (s i))) (ι θ)) {z : Ω}
     (hz : z ∈ (closureAdjoinRange (K'.map ι) (fun i => ι (s i)))⟮ι θ⟯) {ε : ℝ} (hε : 0 < ε) :

@@ -28,6 +28,7 @@ universe u
 
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsNoetherianRing Λ] {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorConstructionData Λ p e t} (P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorPointData D)
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.algebraMap_mem_fiberPoint {h : D.H.K} (hh : h ∈ D.xm.η) : algebraMap D.H.K D.Hp.K h ∈ P.ξ := by
   rw [← P.ξover] at hh
   exact hh
@@ -39,8 +40,10 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.mapViaLevelResidue : D.xm.η →ₐ[Λ] D.XT.KT (D.j + 1) :=
   (IsScalarTower.toAlgHom Λ (D.XT.KT D.j) (D.XT.KT (D.j + 1))).comp D.xm.ρ
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.fiberComposite_apply (x : D.xm.η) : mapViaTorsorResidue P x = P.fiberResidueMap ⟨_, algebraMap_mem_fiberPoint P x.2⟩ := rfl
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.residueComposites_eq_of_mem_base {y : D.S.KY} (hye : y ∈ D.S.e.η) (hy : y ∈ D.ym.η) (h : D.ym.ρ ⟨y, hy⟩ ∈ D.xm.η) :
     mapViaTorsorResidue P ⟨_, h⟩ = (mapViaLevelResidue (D := D)) ⟨_, h⟩ := by
   obtain ⟨hx, hy2, e2⟩ := P.agreeX ⟨y, hye⟩
@@ -55,13 +58,16 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   apply Subtype.ext
   exact e3.symm
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.torusCoordinates_castSucc (i : Fin D.j) : D.torusCoordinates i.castSucc = algebraMap D.H.K D.Hp.K (D.ym.T i) := by
   simp [DivisorConstructionData.torusCoordinates]
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.tower_torusCoordinates_castSucc (i : Fin D.j) :
     D.XT.torusCoordinates (D.j + 1) i.castSucc = algebraMap (D.XT.KT D.j) (D.XT.KT (D.j + 1)) (D.XT.torusCoordinates D.j i) := by
   simp [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BlowupTorsorTower.torusCoordinates]
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.residueComposites_eq_coordinate (i : Fin D.j) (h : D.ym.T i ∈ D.xm.η) : mapViaTorsorResidue P ⟨_, h⟩ = (mapViaLevelResidue (D := D)) ⟨_, h⟩ := by
   obtain ⟨h5, e5⟩ := P.agreeT i.castSucc
   have r2 : (mapViaLevelResidue (D := D)) ⟨_, h⟩ = algebraMap (D.XT.KT D.j) (D.XT.KT (D.j + 1)) (D.XT.torusCoordinates D.j i) := by

@@ -168,7 +168,7 @@ end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusIn
 namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe v
 
-theorem normalizationInvariant_of_isNoetherianRing (k : Type v) [CommRing k] [IsDomain k] [IsNoetherianRing k] (hN : NormalizationFinite k) :
+theorem normalizationInvariant_of_isNoetherianRing (k : Type v) [CommRing k] [IsDomain k] [IsNoetherianRing k] (_ : NormalizationFinite k) :
     NormalizationInvariant k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.normalizationInvariant k
 

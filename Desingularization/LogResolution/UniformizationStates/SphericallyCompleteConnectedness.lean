@@ -13,7 +13,7 @@ theorem tensorSpectrumConnected_of_sphericallyComplete (hAm : Desingularization.
     (hC : IsCompleteAlgClosedBase p C) (hsph : Desingularization.AbsorbingWords.SphericallyComplete C)
     (halg : ∀ x : N, IsAlgebraic (adjoin C {a}) x) : TensorSpectrumConnected C N := by
   classical
-  haveI := hC.ac; haveI := hC.chr
+  have := hC.ac; have := hC.chr
   by_cases ha : a ∈ Set.range (algebraMap C N)
   · intro N' _ _ _; exact isConnected_tensorSpectrum_of_bijective (bijective_algebraMap_of_mem_range a ha halg)
   obtain ⟨c₀, hc₀⟩ := exists_forall_norm_sub_algebraMap_le hsph a
@@ -42,16 +42,16 @@ theorem tensorSpectrumConnected_of_sphericallyComplete (hAm : Desingularization.
         (IntermediateField.algebraMap_mem _ c₀)
   have halg' : ∀ x : N, IsAlgebraic (adjoin C {a'}) x := by rw [hadj]; exact halg
   obtain ⟨S, _, _, _, _, g, hg⟩ := hAmb N
-  letI : Algebra C S := (g.comp (algebraMap C N)).toAlgebra
+  let : Algebra C S := (g.comp (algebraMap C N)).toAlgebra
   have hns : ∀ (c : C) (x : S), ‖c • x‖ ≤ ‖c‖ * ‖x‖ := by
     intro c x
     rw [Algebra.smul_def, norm_mul]
     exact le_of_eq (by rw [show algebraMap C S c = g (algebraMap C N c) from rfl, hg,
       norm_algebraMap'])
-  letI : NormedAlgebra C S := { norm_smul_le := hns }
+  let : NormedAlgebra C S := { norm_smul_le := hns }
   let φ : N →ₐ[C] S := { g with commutes' := fun c => rfl }
   have hφ : ∀ x, ‖φ x‖ = ‖x‖ := hg
-  haveI : CharP S p := charP_of_injective_algebraMap (algebraMap C S).injective p
+  have : CharP S p := charP_of_injective_algebraMap (algebraMap C S).injective p
   refine isConnected_tensorSpectrum_of_adjoinFinset (fun s => ?_)
   choose n P hPs hPx hPc using fun x : N => exists_separable_eval_map_pow_eq_zero (p := p) φ a' (halg' x)
   set s' := s.image fun x => φ (x ^ p ^ n x)
@@ -65,7 +65,7 @@ theorem tensorSpectrumConnected_of_sphericallyComplete (hAm : Desingularization.
   set A := IntermediateField.adjoin H (φ '' (s : Set N))
   set H' : IntermediateField C S := A.restrictScalars C
   have hle : H ≤ H' := fun y hy => A.algebraMap_mem ⟨y, hy⟩
-  haveI : CharP H p := (algebraMap H S).charP (algebraMap H S).injective p
+  have : CharP H p := (algebraMap H S).charP (algebraMap H S).injective p
   have hpi : IsPurelyInseparable H A := by
     rw [isPurelyInseparable_adjoin_iff_pow_mem (F := H) (E := S) (q := p)]
     rintro _ ⟨x, hx, rfl⟩

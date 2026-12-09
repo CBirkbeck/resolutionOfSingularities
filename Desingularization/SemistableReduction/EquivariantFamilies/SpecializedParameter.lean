@@ -20,7 +20,7 @@ theorem nnnorm_specializedParam_le_radius (hB : LargeField k Ω) (Z : LaterGauss
   have h1 : ‖specializedParam Z j c Q i‖ ≤ 1 / Y.ru := by
     rw [← norm_parameter]; exact norm_specializedParam_le hB.triv Z hj c Q h0 hb i
   have h3 : (1 : ℝ) / Y.ru ≤ X.ρ := by rw [div_le_iff₀ hru]; linarith
-  have : (‖specializedParam Z j c Q i‖₊ : ℝ) ≤ X.ρ := by rw [coe_nnnorm]; exact h1.trans h3
+  have : (‖specializedParam Z j c Q i‖₊ : ℝ) ≤ X.ρ := by rw [coe_nnNorm]; exact h1.trans h3
   exact_mod_cast this
 
 theorem isPointOverComp_actParameter_specializedParam [CompleteSpace Ω] [IsAlgClosed Ω] (hL : HenselianValuesMemHenselization k Ω) (hB : LargeField k Ω) (Z : LaterGaussExtension Y)
@@ -124,7 +124,7 @@ theorem isPointOverComp_actParameter_specializedParam [CompleteSpace Ω] [IsAlgC
     have hc : ‖polynomialConstants Z j c i‖ ≤ 1 := norm_polynomialConstants_le_one hB.triv Z hj c i
     have e : restrictPoint K.val (chartSubring X.C₂) X.ν₂ * (polynomialConstants Z j c i / Y.u) =
         ((X.ν₂ : K) : Ω) / Y.u * polynomialConstants Z j c i := by simp [restrictPoint]; ring
-    rw [e, norm_mul]; exact mul_le_one₀ h1 (norm_nonneg _) hc
+    rw [e, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) h1).trans hc
   have hF := (X.h₂ true).hf bK ⟨(bK : K), (X.h₂ true).le.1.1 hf⟩ rfl
   obtain ⟨z', hz1, hz2⟩ := exists_apply_comp_eq_of_isHenselianFunctionWithResidue hL C' S hS _ (fun σ => X.T₂ true σ bK) _ hF σS hadm π hπ1
   rw [hL1, ← hσ1, hz2]

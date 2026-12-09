@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem fg_adjoin_union_div {A : Subalgebra k K} {S : Set K} (s : K) (hA : A.FG) (hS : S.Finite) :
     (Algebra.adjoin k ((A : Set K) ∪ (fun f => f / s) '' S)).FG := by
   obtain ⟨t, ht⟩ := hA
@@ -17,10 +18,12 @@ theorem fg_adjoin_union_div {A : Subalgebra k K} {S : Set K} (s : K) (hA : A.FG)
     rw [← ht]
     exact fun x hx => Algebra.adjoin_mono Set.subset_union_left hx
 
+omit [FaithfulSMul k K] in
 theorem isFractionField_mono {A B : Subalgebra k K} (h : A ≤ B) (hA : IsFractionField A) : IsFractionField B := fun x => by
   obtain ⟨a, ha, b, hb, hb0, e⟩ := hA x
   exact ⟨a, h ha, b, h hb, hb0, e⟩
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_div {j : ℕ} {G : TorusGrading k K j} {f s : K} (hf : IsHomogeneous G f) (hs : IsHomogeneous G s) :
     IsHomogeneous G (f / s) := by
   obtain ⟨l, hl⟩ := hf
@@ -38,6 +41,7 @@ theorem isNormalAffineChart_normalizedBlowupChart (hnf : NormalizationFinite k) 
   rintro _ ⟨f, hf, rfl⟩
   exact isHomogeneous_div (hGS f hf) hGs
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn {R R' : Subalgebra k K} (h : R ≤ R') (S : Set K) :
     spanIn R' (spanIn R S) = spanIn R' S := by
   unfold spanIn
@@ -104,6 +108,7 @@ theorem mem_normalizedBlowup_iff_isPrincipalAt (hb : ChartAxioms k) (hv : Variet
       show x / g ∈ R
       exact div_mem_of_spanIn_eq_singleton hg0 (hspan.trans hg) hx
 
+omit [FaithfulSMul k K] in
 theorem normalizedBlowup_congr_of_eq_on {W : PointSpace k K} {I J : IdealSheaf k K} (h : ∀ R ∈ W, I R = J R) :
     normalizedBlowup W I = normalizedBlowup W J := by
   ext R'

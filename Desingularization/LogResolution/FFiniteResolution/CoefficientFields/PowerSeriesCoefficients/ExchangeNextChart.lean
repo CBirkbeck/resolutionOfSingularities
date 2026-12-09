@@ -138,6 +138,7 @@ def ExpansionInNextCoord : Prop :=
     ∃ Ψ' : ℕ → Ω, (∀ i, Ψ' i ∈ adicCompletion w ch.ambientSubring) ∧ ValuationHasSum w (fun i => Ψ' i * nextCoord σ.toUniformizationState rc ^ i) ψ ∧
       potential w (imageAdjoinField σ.toUniformizationState rc : Set Ω) (nextCoord σ.toUniformizationState rc) Ψ' * (p ^ j : ℕ) ≤ σ.potential
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_le_one_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {g : Ω} (hg : g ∈ S.ambientSubring) :
     w g ≤ 1 := by
   obtain ⟨x, hx, rfl⟩ := (show g ∈ S.S.map l.val from hg)
@@ -175,12 +176,14 @@ def ChartParametersNeZero : Prop :=
   ∀ (Ω : Type u) [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) (κ : Subfield Ω) (l : IntermediateField κ Ω)
     (S : CoordinateChart p w κ l) (i : Fin S.c), ((S.y i : S.S) : Ω) ≠ 0
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_ambientSubring_of_mem_base {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {x : Ω}
     (hx : x ∈ (S.B.map l.val : Subalgebra κ Ω)) : x ∈ S.ambientSubring := by
   obtain ⟨y, hy, rfl⟩ := Subalgebra.mem_map.1 hx
   have : y ∈ S.S := (S.loc y).2 ⟨y, hy, 1, S.B.one_mem, map_one _, (div_one _).symm⟩
   exact Subalgebra.mem_map.2 ⟨y, this, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_mul_eq_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {g : Ω} (hg : g ∈ S.ambientSubring) :
     ∃ X ∈ (S.B.map l.val : Subalgebra κ Ω), ∃ Z ∈ (S.B.map l.val : Subalgebra κ Ω), w Z = 1 ∧ g * Z = X := by
   obtain ⟨y, hy, rfl⟩ := Subalgebra.mem_map.1 (show g ∈ S.S.map l.val from hg)
@@ -193,6 +196,7 @@ theorem exists_mul_eq_of_mem_ambientSubring {κ : Subfield Ω} {l : Intermediate
   push_cast
   field_simp
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem inv_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {u : Ω} (hu : u ∈ S.ambientSubring)
     (hu1 : w u = 1) : u⁻¹ ∈ S.ambientSubring := by
   obtain ⟨y, hy, rfl⟩ := Subalgebra.mem_map.1 (show u ∈ S.S.map l.val from hu)
@@ -238,7 +242,7 @@ theorem substitution_mem_twistedGeneratedAlgebra (σ : UniformizationState p w �
     rw [Finset.mem_coe, twistedGenerators]
     apply Finset.mem_union_left
     rw [Finset.mem_image]
-    exact ⟨y, Finset.mem_coe.1 hy, dif_pos h⟩
+    exact ⟨y, Finset.mem_coe.1 hy, dite_eq_left h⟩
   | algebraMap r =>
     intro h
     have hm : rc.sig ⟨algebraMap σ.κ Ω r, h⟩ ∈ groundImage σ rc := (mem_groundImage_iff σ rc _).2 ⟨⟨_, h⟩, r.2, rfl⟩
@@ -294,10 +298,12 @@ def valuationSubalgebra (κ : Subfield Ω) (htv : IsTriviallyValued w κ) : Suba
     · rw [h, map_zero]; exact zero_le_one
     · exact (htv r h).le
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_localization_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (z : S.S) :
     ((z : l) : Ω) ∈ S.ambientSubring :=
   Subalgebra.mem_map.2 ⟨z, z.2, rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem baseLeMonomialFractionRing_of_subset_closure {κ : Subfield Ω} {l : IntermediateField κ Ω} {A X : Set Ω} (C : CoordinateChart p w κ l)
     (hAX : A ⊆ Subring.closure X) (h : BaseLeMonomialFractionRing p w A C) : BaseLeMonomialFractionRing p w X C := by
   obtain ⟨s, b, hs, hb, hm, hB⟩ := h
@@ -317,10 +323,10 @@ theorem twistedGeneratedAlgebra_subset_closure (σ : UniformizationState p w κ�
     rw [Finset.mem_coe, twistedGenerators, Finset.mem_union, Finset.mem_image, Finset.mem_singleton] at hx
     rcases hx with ⟨y, hy, rfl⟩ | rfl
     · by_cases h : ((y : Ω)) ∈ rc.Sp.ambientSubring
-      · rw [dif_pos h]
+      · rw [dite_eq_left h]
         have hyB : y ∈ rc.Sp.B := hs ▸ Algebra.subset_adjoin (Finset.mem_coe.2 hy)
         exact Subring.subset_closure (Or.inl ⟨⟨y, h⟩, Subalgebra.mem_map.2 ⟨y, hyB, rfl⟩, rfl⟩)
-      · rw [dif_neg h]; exact zero_mem _
+      · rw [dite_eq_right h]; exact zero_mem _
     · exact Subring.subset_closure (Or.inr rfl)
   | algebraMap r =>
     obtain ⟨g, hg, hgr⟩ := (mem_groundImage_iff σ rc r).1 r.2
@@ -365,10 +371,10 @@ theorem valuation_nextCoord_lt_one (σ : ThickUniformizationState p w κ₀ K₀
   have h10 : (1 + rc.δ₀) ≠ 0 := by intro h; rw [h, map_zero] at h1; exact zero_ne_one h1
   unfold nextCoord
   cases hl : rc.wlog
-  · simp only [hl, Bool.false_eq_true, if_false] at hsw ⊢
+  · simp only [hl, Bool.false_eq_true, ite_false] at hsw ⊢
     rw [hsw, show (rc.wc : Ω) - ((rc.wc : Ω) + 1 * rc.δ₀) = -rc.δ₀ by ring, Valuation.map_neg]
     exact hδ
-  · simp only [hl, if_true] at hsw ⊢
+  · simp only [hl, ite_true] at hsw ⊢
     have hw0 : (rc.wc : Ω) ≠ 0 := by
       rcases hHa.2.2.2.1 with ⟨_, i, hi⟩ | ⟨hf, _⟩
       · rw [hi]; exact fun h => rc.Sp.chart.2.1.1 i (Subtype.ext h)
@@ -378,6 +384,7 @@ theorem valuation_nextCoord_lt_one (σ : ThickUniformizationState p w κ₀ K₀
       map_div₀, Valuation.map_neg, h1, div_one]
     exact hδ
 
+omit [Fact (Nat.Prime p)] in
 theorem chartParametersNeZero : ChartParametersNeZero.{u} p := by
   intro Ω _ _ w κ l S i h
   obtain ⟨hreg, -, -, -, -, hspan, hdim⟩ := S.regm
@@ -418,9 +425,9 @@ theorem existsChart_of_chartParametersNeZero (hN : ExistsChartOverAlgebraWithMon
     rw [Finset.mem_coe, twistedGenerators, Finset.mem_union, Finset.mem_image, Finset.mem_singleton] at hx
     rcases hx with ⟨y, -, rfl⟩ | rfl
     · by_cases h : ((y : Ω)) ∈ rc.Sp.ambientSubring
-      · rw [dif_pos h]
+      · rw [dite_eq_left h]
         exact ⟨rng _, valuation_substitution_le_one σ.toUniformizationState rc hE hδ _⟩
-      · rw [dif_neg h]; exact SV.zero_mem
+      · rw [dite_eq_right h]; exact SV.zero_mem
     · exact ⟨hT1l, hT1⟩
   have hAl : ∀ x ∈ twistedGeneratedAlgebra σ.toUniformizationState rc s, x ∈ imageAdjoinField σ.toUniformizationState rc ∧ w x ≤ 1 := fun x hx => by
     have h : x ∈ SV := (Algebra.adjoin_le (S := SV) hgl) hx

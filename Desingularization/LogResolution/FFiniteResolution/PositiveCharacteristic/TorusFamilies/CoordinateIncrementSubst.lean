@@ -14,7 +14,7 @@ theorem commute_of_isLogTaylorTranslation (hA : PowerSeriesMapProperties k) (hK 
   have hk₀ := preserves_of_isLogTaylorTranslation hTP hPt c τ₀ hm₀ hT
   have hsc : ∀ i, if isMonomialCoordinate c i then IsUnitMultiple R τ (coordinates c i) else HasCoeffsIn R (τ (coordinates c i)) := by
     rintro (i | i | i)
-    · simp only [isMonomialCoordinate, coordinates, Sum.elim_inl, if_true]
+    · simp only [isMonomialCoordinate, coordinates, Sum.elim_inl, ite_true]
       exact isUnitMultiple_of_mem_scaledUnitSubgroup (baseUnits_mem_scaledUnitSubgroup hA hK hMonomialsMemMono c τ hPt hπR hne hm hk hπ i)
     · simp only [isMonomialCoordinate, coordinates, Sum.elim_inl, Sum.elim_inr]
       exact hk _ (y_mem c i)

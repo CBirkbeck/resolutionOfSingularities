@@ -10,6 +10,7 @@ variable {K' : Subfield E} {j m : ℕ} (u : Fin j → K') (w : Fin m → E)
 noncomputable def exponentFinsupp {a : ℕ} (J : Fin m → Fin (p ^ a)) : Fin m →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun l => (J l : ℕ)
 
+omit [Fact (Nat.Prime p)] in
 lemma exponentFinsupp_apply {a : ℕ} (J : Fin m → Fin (p ^ a)) (l : Fin m) : exponentFinsupp J l = J l := rfl
 
 lemma eq_and_eq_of_exponentFinsupp_add_smul_eq {a : ℕ} {J J0 : Fin m → Fin (p ^ a)} {L L0 : Fin m →₀ ℕ}
@@ -32,6 +33,7 @@ noncomputable def digitPolynomialSum (P : DigitExponentIndex j m p a → MvPolyn
   ∑ k : DigitExponentIndex j m p a, ∑ L ∈ (P k).support,
     monomial (exponentFinsupp k.2 + p ^ a • L) (⟨digitMonomial u k.1, digitMonomial_mem u k.1⟩ * (P k).coeff L ^ (p ^ a))
 
+omit [IsUltrametricDist E] in
 lemma aeval_digitPolynomialSum (P : DigitExponentIndex j m p a → MvPolynomial (Fin m) K') :
     aeval w (digitPolynomialSum u P) = ∑ k : DigitExponentIndex j m p a, digitMonomial u k.1 * wMonomial w k.2 * (aeval w (P k)) ^ (p ^ a) := by
   rw [digitPolynomialSum, map_sum]
@@ -46,6 +48,7 @@ lemma aeval_digitPolynomialSum (P : DigitExponentIndex j m p a → MvPolynomial 
   simp only [← pow_mul, mul_comm (L _)]
   ring
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma coeff_digitPolynomialSum (P : DigitExponentIndex j m p a → MvPolynomial (Fin m) K') (J0 : Fin m → Fin (p ^ a))
     (L0 : Fin m →₀ ℕ) :
     (((digitPolynomialSum u P).coeff (exponentFinsupp J0 + p ^ a • L0) : K') : E) =
@@ -60,12 +63,12 @@ lemma coeff_digitPolynomialSum (P : DigitExponentIndex j m p a → MvPolynomial 
       simp only [coeff_monomial]
       rw [Finset.sum_eq_single L0]
       · simp
-      · intro L _ hL; rw [if_neg]; intro h; exact hL (eq_and_eq_of_exponentFinsupp_add_smul_eq h).2
-      · intro hL; rw [if_pos rfl, notMem_support_iff.1 hL, zero_pow (p_pow_pos a).ne', mul_zero]
+      · intro L _ hL; rw [ite_eq_right]; intro h; exact hL (eq_and_eq_of_exponentFinsupp_add_smul_eq h).2
+      · intro hL; rw [ite_eq_left rfl, notMem_support_iff.1 hL, zero_pow (p_pow_pos a).ne', mul_zero]
     · intro J _ hJ
       rw [coeff_sum]
       refine Finset.sum_eq_zero fun L _ => ?_
-      rw [coeff_monomial, if_neg]; intro h; exact hJ (eq_and_eq_of_exponentFinsupp_add_smul_eq h).1
+      rw [coeff_monomial, ite_eq_right]; intro h; exact hJ (eq_and_eq_of_exponentFinsupp_add_smul_eq h).1
     · simp
   rw [key]; push_cast; rfl
 

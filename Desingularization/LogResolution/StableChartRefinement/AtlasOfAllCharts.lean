@@ -22,7 +22,7 @@ theorem isGaussTuple_empty_one (K : IntermediateField k Ω) : IsGaussTuple w K.v
   simp only [Finset.univ_eq_empty, Finset.prod_empty, mul_one]
   have hp : p = MvPolynomial.C (p.coeff 0) := by
     ext m
-    rw [Subsingleton.elim m 0, MvPolynomial.coeff_C, if_pos rfl]
+    rw [Subsingleton.elim m 0, MvPolynomial.coeff_C, ite_eq_left rfl]
   conv_rhs => rw [hp, MvPolynomial.eval₂_C]
   rfl
 

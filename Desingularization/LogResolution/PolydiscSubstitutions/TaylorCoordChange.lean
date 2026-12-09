@@ -30,8 +30,8 @@ theorem exists_coordChange_taylor_comp_isometry [Fact p.Prime] [CharP k p] (Z : 
       (∀ (x : Z.N) (c' : Y.T.K'), (c' : P) = η (lastCoord t hj) → (x : Z.E.Q) = Z.κ c' →
         subst τ (map ((g : E.Q →+* E.Q).comp (E.i : Z.E.Q →+* E.Q)) (Z.taylor x)) - C (g (E.i x)) =
           map (E.i : Z.E.Q →+* E.Q) (Z.taylor x - C (x : Z.E.Q))) := by
-  haveI : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
-  haveI : CompleteSpace E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E.big.sph
+  have : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
+  have : CompleteSpace E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E.big.sph
   obtain ⟨τ₀, σ₀, hτ₀, hdet₀, hσ₀, hσ₀0, htay₀, hst₀⟩ := Y.T.act (extensionComp Z.E E) g hg
   have hbeta := subst_map_normalFormSeries_of_isometry (extensionComp Z.E E) g τ₀ σ₀ hτ₀ hσ₀ hσ₀0 htay₀ hst₀ (supNorm_le_supNorm_subst_baseSeries_of_orthonormal horth _) hg.1 tt htt htay'
   let ei : P →+* Z.E.Q := (Z.E.i : P →+* Z.E.Q)

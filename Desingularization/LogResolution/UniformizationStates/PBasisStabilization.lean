@@ -41,7 +41,7 @@ theorem algHom_ext_of_isPBasis {p : ℕ} [Fact p.Prime] [CharP k p] {n : ℕ} (�
     intro f; rw [hmem]; simpa using MvPowerSeries.one_le_order_iff_constCoeff_eq_zero
   have key := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.ringHom_eq_of_filtration (p := p) hτpb J hJp haus ψ₁.toRingHom ψ₂.toRingHom
     (fun i => hτ1 i) (fun x => by rw [hJ0, map_sub]; exact sub_eq_zero.mpr (h0 x))
-  exact AlgHom.coe_ringHom_injective key
+  exact AlgHom.toRingHom_injective key
 
 end
 
@@ -79,7 +79,7 @@ theorem isStabilizedWithin_of_isPBasis {p : ℕ} [Fact p.Prime] [CharP k p] (η 
     (T : K →ₐ[k] MvPowerSeries (Fin n) K) (τ : Fin n → K)
     (hsep : IsPBasis τ)
     (hTc : ∀ g, constantCoeff (T g) = g) (hT : ∀ i, T (τ i) = C (τ i) + X i)
-    (c₁ c' : ℝ) (hc' : 0 ≤ c') (hc1 : 0 ≤ c₁) (hc : c₁ ^ 2 * c' ≤ 1)
+    (c₁ c' : ℝ) (hc' : 0 ≤ c') (_ : 0 ≤ c₁) (hc : c₁ ^ 2 * c' ≤ 1)
     (hTay : ∀ g (I : Fin n →₀ ℕ),
       ‖η (coeff I (T g))‖ * ∏ i, ‖η (τ i)‖ ^ I i ≤ c₁ ^ (2 * I.degree) * ‖η g‖)
     (h : P ≃ₐ[k] P) (hfix : ∀ g, h (η g) = η g)

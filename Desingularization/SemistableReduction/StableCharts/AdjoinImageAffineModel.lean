@@ -12,15 +12,18 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X}
 
+omit [IsUltrametricDist Ω] in
 theorem adjoin_image_eq_map {L : IntermediateField k Ω} (H₀ : Finset L) (φ : L →ₐ[k] Ω) :
     Algebra.adjoin k ((fun f => φ f) '' (H₀ : Set L)) = (Algebra.adjoin k (H₀ : Set L)).map φ := by
   rw [AlgHom.map_adjoin]
 
+omit [IsUltrametricDist Ω] in
 theorem exists_mem_adjoin_of_mem_adjoin_image {L : IntermediateField k Ω} {H₀ : Finset L} {φ : L →ₐ[k] Ω} {z : Ω}
     (hz : z ∈ Algebra.adjoin k ((fun f => φ f) '' (H₀ : Set L))) : ∃ z' ∈ Algebra.adjoin k (H₀ : Set L), φ z' = z := by
   rw [adjoin_image_eq_map] at hz
   exact Subalgebra.mem_map.1 hz
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mem_adjoin_image {L : IntermediateField k Ω} {H₀ : Finset L} (φ : L →ₐ[k] Ω) {z' : L}
     (hz : z' ∈ Algebra.adjoin k (H₀ : Set L)) : φ z' ∈ Algebra.adjoin k ((fun f => φ f) '' (H₀ : Set L)) := by
   rw [adjoin_image_eq_map]

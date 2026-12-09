@@ -21,15 +21,18 @@ def IsStableIsometricExtension (Z : GaussExtension Y) (t : Fin n) (g₁ : Ω ≃
 
 variable {Z : GaussExtension Y} {t : Fin n} {g₁ : Ω ≃ₐ[k] Ω}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem apply_append_familyParams_eq (hg : IsStableIsometricExtension Z t g₁) (i : Fin (N + X.e)) : g₁ (Fin.append a Y.c i) = Fin.append a Y.c i := by
   have hm : Fin.append a Y.c i ∈ adjoinTuple Y.Q.fieldRange (Fin.append a Y.c) :=
     (le_sup_right : _ ≤ adjoinTuple Y.Q.fieldRange (Fin.append a Y.c)) (IntermediateField.subset_adjoin k _ ⟨i, rfl⟩)
   rw [hg.2.1 _ hm]
   exact (Y.FF₁ t).apply_param_eq i
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_symm_apply_eq_of_isStableIsometricExtension (hg : IsStableIsometricExtension Z t g₁) : ∀ y, ‖g₁.symm y‖ = ‖y‖ := fun y => by
   rw [← hg.1 (g₁.symm y), AlgEquiv.apply_symm_apply]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem nonempty_invariantHenselization (hB : IsLargeHahnField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] (Z : GaussExtension Y) (t : Fin n)
     (g₁ : Ω ≃ₐ[k] Ω) (hg : IsStableIsometricExtension Z t g₁) : Nonempty (ChartDynamics.CompatibleAutomorphisms.InvariantHenselization Z g₁) := by
   have hw := ChartDynamics.CompatibleAutomorphisms.normValuation_algebraMap_eq_one hB
@@ -68,6 +71,7 @@ theorem nonempty_invariantHenselization (hB : IsLargeHahnField k Ω) [CompleteSp
   · change ‖f‖₊ = 1
     exact Subtype.ext h1
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem movesBoundaryByUnits_of_isStableIsometricExtension {g : Ω ≃ₐ[k] Ω} (hg : IsStableIsometricExtension Z t g₁) (E : ChartDynamics.CompatibleAutomorphisms.InvariantHenselization Z g) : E.MovesBoundaryByUnits g₁ := by
   intro i
   have hx := Z.R₁.monomialCoords_ne_zero i
@@ -80,6 +84,7 @@ theorem movesBoundaryByUnits_of_isStableIsometricExtension {g : Ω ≃ₐ[k] Ω}
   · rw [norm_div, hg.1, div_self (norm_ne_zero_iff.2 hx)]
   · rw [mul_div_cancel₀ _ hx]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem movesBoundaryByUnits_symm_of_isStableIsometricExtension {g : Ω ≃ₐ[k] Ω} (hg : IsStableIsometricExtension Z t g₁) (E : ChartDynamics.CompatibleAutomorphisms.InvariantHenselization Z g) (hS' : ∀ f ∈ E.S, g₁.symm f ∈ E.S) :
     E.MovesBoundaryByUnits g₁.symm := by
   intro i

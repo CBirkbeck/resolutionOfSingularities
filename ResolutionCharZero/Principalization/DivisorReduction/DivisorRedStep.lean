@@ -119,14 +119,14 @@ theorem preIdeal_eq_ker (T : MarkedTriple.{u}) (j : ℕ) (hj : j < T.boundary.le
             ⟨{x : ↥(T.boundary.get ⟨j, hj⟩).subscheme |
                 connectedComponent x ⊆
                   ⇑(T.boundary.get ⟨j, hj⟩).subschemeι ⁻¹' coSupport T.ideal T.mult}, h⟩ ≫
-          (T.boundary.get ⟨j, hj⟩).subschemeι) := dif_pos h
+          (T.boundary.get ⟨j, hj⟩).subschemeι) := dite_eq_left h
 
 theorem preIdeal_eq_top (T : MarkedTriple.{u}) (j : ℕ) (hj : j < T.boundary.length)
     (h : ¬ _root_.IsOpen {x : ↥(T.boundary.get ⟨j, hj⟩).subscheme |
       connectedComponent x ⊆
         ⇑(T.boundary.get ⟨j, hj⟩).subschemeι ⁻¹' coSupport T.ideal T.mult}) :
     preIdeal T j hj = ⊤ := by
-  exact dif_neg h
+  exact dite_eq_right h
 
 noncomputable def lowerTriple (T : MarkedTriple.{u}) (j : ℕ) (hj : j < T.boundary.length)
     (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData) : MarkedTriple.{u} :=
@@ -174,7 +174,7 @@ theorem descend_eq_toMarkedSeq (hres : Desingularization.Blowup.StrictTransformI
           hres hno hpr)).toMarkedData T.structMap T.ideal T.mult T.boundary hmk).toMarkedSeq := by
   have h1 : (lowerTriple T j hj I₀ E₀).dim < T.dim ∧
       AlgebraicGeometry.IsNoetherian T.scheme := ⟨hdim, inferInstance⟩
-  exact (dif_pos h1).trans ((dif_pos hpr).trans (dif_pos hmk))
+  exact (dite_eq_left h1).trans ((dite_eq_left hpr).trans (dite_eq_left hmk))
 
 theorem descend_eq_empty_of_not_dim (hres : Desingularization.Blowup.StrictTransformIsBlowupOfClosedSubscheme.{u})
     (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
@@ -186,7 +186,7 @@ theorem descend_eq_empty_of_not_dim (hres : Desingularization.Blowup.StrictTrans
     descend hres hno T alg j hj I₀ E₀ pre =
       emptyMarkedSeq T.structMap T.ideal T.mult T.boundary := by
   unfold descend
-  exact dif_neg h
+  exact dite_eq_right h
 
 theorem descend_eq_empty_of_not_properCenters (hres : Desingularization.Blowup.StrictTransformIsBlowupOfClosedSubscheme.{u})
     (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
@@ -204,7 +204,7 @@ theorem descend_eq_empty_of_not_properCenters (hres : Desingularization.Blowup.S
   have hpr' : ¬ (MarkedBlowupData.ofMarkedSeq
       (alg (lowerTriple T j hj I₀ E₀) hdn.1)).toBlowupData.ProperCenters := hpr
   unfold descend
-  rw [dif_pos hdn, dif_neg hpr']
+  rw [dite_eq_left hdn, dite_eq_right hpr']
 
 theorem descend_eq_empty_of_not_isMarked (hres : Desingularization.Blowup.StrictTransformIsBlowupOfClosedSubscheme.{u})
     (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
@@ -222,7 +222,7 @@ theorem descend_eq_empty_of_not_isMarked (hres : Desingularization.Blowup.Strict
       emptyMarkedSeq T.structMap T.ideal T.mult T.boundary := by
   have h1 : (lowerTriple T j hj I₀ E₀).dim < T.dim ∧
       AlgebraicGeometry.IsNoetherian T.scheme := ⟨hdim, inferInstance⟩
-  exact (dif_pos h1).trans ((dif_pos hpr).trans (dif_neg hmk))
+  exact (dite_eq_left h1).trans ((dite_eq_left hpr).trans (dite_eq_right hmk))
 
 noncomputable def step (hres : Desingularization.Blowup.StrictTransformIsBlowupOfClosedSubscheme.{u})
     (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
@@ -252,7 +252,7 @@ theorem step_eq_empty_of_le (hres : Desingularization.Blowup.StrictTransformIsBl
     (hj : ¬ j < T.boundary.length) :
     step hres hno T alg j = emptyMarkedSeq T.structMap T.ideal T.mult T.boundary := by
   unfold step
-  exact dif_neg hj
+  exact dite_eq_right hj
 
 theorem step_eq_empty_of_coSupport_empty (hres : Desingularization.Blowup.StrictTransformIsBlowupOfClosedSubscheme.{u})
     (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
@@ -260,7 +260,7 @@ theorem step_eq_empty_of_coSupport_empty (hres : Desingularization.Blowup.Strict
     (hj : j < T.boundary.length) (hcs : coSupport T.ideal T.mult = (∅ : Set ↥T.scheme)) :
     step hres hno T alg j = emptyMarkedSeq T.structMap T.ideal T.mult T.boundary := by
   unfold step
-  rw [dif_pos hj, if_pos hcs]
+  rw [dite_eq_left hj, ite_eq_left hcs]
 
 theorem step_eq_descend_of_eq_top (hres : Desingularization.Blowup.StrictTransformIsBlowupOfClosedSubscheme.{u})
     (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
@@ -271,7 +271,7 @@ theorem step_eq_descend_of_eq_top (hres : Desingularization.Blowup.StrictTransfo
       descend hres hno T alg j hj (T.ideal.comap (𝟙 T.scheme))
         (T.boundary.map (fun D => D.comap (𝟙 T.scheme))) id := by
   unfold step
-  rw [dif_pos hj, if_neg hcs, if_pos hZ]
+  rw [dite_eq_left hj, ite_eq_right hcs, ite_eq_left hZ]
 
 theorem step_eq_descend_of_isBlowup (hres : Desingularization.Blowup.StrictTransformIsBlowupOfClosedSubscheme.{u})
     (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
@@ -287,7 +287,7 @@ theorem step_eq_descend_of_isBlowup (hres : Desingularization.Blowup.StrictTrans
           [Desingularization.Blowup.exceptionalIdeal (𝟙 T.scheme) (preIdeal T j hj)])
         (BlowupData.prepend (preIdeal T j hj) hb) := by
   unfold step
-  rw [dif_pos hj, if_neg hcs, if_neg hZ, dif_pos hb]
+  rw [dite_eq_left hj, ite_eq_right hcs, ite_eq_right hZ, dite_eq_left hb]
 
 theorem step_eq_empty_of_not_isBlowup (hres : Desingularization.Blowup.StrictTransformIsBlowupOfClosedSubscheme.{u})
     (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
@@ -296,7 +296,7 @@ theorem step_eq_empty_of_not_isBlowup (hres : Desingularization.Blowup.StrictTra
     (hZ : preIdeal T j hj ≠ ⊤) (hb : ¬ Desingularization.Blowup.IsBlowupAlongIdealSheaf (𝟙 T.scheme) (preIdeal T j hj)) :
     step hres hno T alg j = emptyMarkedSeq T.structMap T.ideal T.mult T.boundary := by
   unfold step
-  rw [dif_pos hj, if_neg hcs, if_neg hZ, dif_neg hb]
+  rw [dite_eq_left hj, ite_eq_right hcs, ite_eq_right hZ, dite_eq_right hb]
 
 noncomputable def stepBody (hres : Desingularization.Blowup.StrictTransformIsBlowupOfClosedSubscheme.{u})
     (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})

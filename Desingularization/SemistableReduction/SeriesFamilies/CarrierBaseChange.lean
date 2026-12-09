@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem carrierBaseChange_of_carrierOfBirationalCharts (h2 : CarrierOfBirationalCharts k) : CarrierBaseChange k := by
   intro K K' _ _ _ _ ι A A' φ p p' v hAlg hChart hφ hInd hv htop hKeep
   obtain ⟨N, τ, id0, T, ε, fixT⟩ := p
@@ -49,12 +50,12 @@ theorem carrierBaseChange_of_carrierOfBirationalCharts (h2 : CarrierOfBirational
     rw [CarrierBaseChange.mapCoeffs_eq_map_of_map_val_eq A B hBc φ b (C ⟨T, hTA⟩) (by rw [map_C, hb]; rfl), map_C, hT']
     rfl
   have hsf : s.FiniteType := by
-    letI := s.toAlgebra
-    haveI : Algebra.Etale (MvPolynomial (Fin N') A) B := hse
+    let := s.toAlgebra
+    have : Algebra.Etale (MvPolynomial (Fin N') A) B := hse
     exact (inferInstance : Algebra.FiniteType (MvPolynomial (Fin N') A) B)
   have htf : t.FiniteType := by
-    letI := t.toAlgebra
-    haveI : Algebra.Etale (MvPolynomial (Fin N') A) B := hte
+    let := t.toAlgebra
+    have : Algebra.Etale (MvPolynomial (Fin N') A) B := hte
     exact (inferInstance : Algebra.FiniteType (MvPolynomial (Fin N') A) B)
   have hc1 := CarrierBaseChange.mapCoeffsToAdjoin_comp_eq A B hBc φ A' hφ CarrierBaseChange.constantAlgHom s hs1C hs1X
   have hc2 := CarrierBaseChange.mapCoeffsToAdjoin_comp_eq A B hBc φ A' hφ τ' t ht2C ht2X

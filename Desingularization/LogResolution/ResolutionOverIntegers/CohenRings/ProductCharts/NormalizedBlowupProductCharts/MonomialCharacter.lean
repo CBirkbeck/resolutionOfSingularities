@@ -45,18 +45,21 @@ variable [IsDomain O]
 
 def IsOneUnit (x : FractionRing O) : Prop := fractionNorm Vp (x - 1) < 1
 
+omit [IsDomain O] in
 theorem IsOneUnit.fractionNorm_eq_one {x : FractionRing O} (h : IsOneUnit Vp x) : fractionNorm Vp x = 1 := by
   rw [← fractionNorm_one Vp]
   apply fractionNorm_eq_of_sub_lt
   rw [fractionNorm_one]
   exact h
 
+omit [IsDomain O] in
 theorem IsOneUnit.ne_zero {x : FractionRing O} (h : IsOneUnit Vp x) : x ≠ 0 := by
   intro h0
   have := h.fractionNorm_eq_one
   rw [h0, ← map_zero (algebraMap O (FractionRing O)), ExistsChartFormOfTiltPoint.norm_algebraMap, map_zero] at this
   exact zero_ne_one this
 
+omit [IsDomain O] in
 theorem IsOneUnit.mul {x y : FractionRing O} (hx : IsOneUnit Vp x) (hy : IsOneUnit Vp y) : IsOneUnit Vp (x * y) := by
   unfold IsOneUnit
   rw [show x * y - 1 = x * (y - 1) + (x - 1) by ring]
@@ -131,7 +134,7 @@ noncomputable def monomialCharacter (q : Fin C.r → ℤ) : FractionRing O :=
   if hq : q ∈ C.Q then ψ ⟨laurentMonomial C q, laurentMonomial_mem C hq⟩ / z.η ⟨laurentMonomial C q, hRz (laurentMonomial_mem C hq)⟩ else 1
 
 theorem monomialCharacter_eq_div {q : Fin C.r → ℤ} (hq : q ∈ C.Q) :
-    monomialCharacter Vp C hRz ψ q = ψ ⟨laurentMonomial C q, laurentMonomial_mem C hq⟩ / z.η ⟨laurentMonomial C q, hRz (laurentMonomial_mem C hq)⟩ := dif_pos hq
+    monomialCharacter Vp C hRz ψ q = ψ ⟨laurentMonomial C q, laurentMonomial_mem C hq⟩ / z.η ⟨laurentMonomial C q, hRz (laurentMonomial_mem C hq)⟩ := dite_eq_left hq
 
 theorem laurentMonomial_add_mk {q q' : Fin C.r → ℤ} (hq : q ∈ C.Q) (hq' : q' ∈ C.Q) :
     (⟨laurentMonomial C (q + q'), laurentMonomial_mem C (C.Q.add_mem hq hq')⟩ : R) = ⟨laurentMonomial C q, laurentMonomial_mem C hq⟩ * ⟨laurentMonomial C q', laurentMonomial_mem C hq'⟩ :=

@@ -22,10 +22,12 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
 include p in
+omit [Desingularization.PerfectBaseField k] in
 theorem hasseDerivNormAtOrigin : HasseDerivNormAtOrigin k := hasseDerivNormAtOrigin_of_charP (p := p)
 
 theorem invariantsBaseChange : InvariantsBaseChange.{u} p := invariantsBaseChange_of_towerProperties (towerProperties p)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsTowerFieldMap : ExistsTowerFieldMap k p := existsTowerFieldMap_of_towerProperties (towerProperties p)
 
 theorem quotientHomogeneous : QuotientHomogeneous k p := quotientHomogeneous_of_towerProperties (towerProperties p) (invariantsBaseChange p) (existsTowerFieldMap k p)

@@ -7,6 +7,7 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem apply_C {n : ℕ} (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (c : WittVector p O) : ψ (C c) = c := by
   rw [MvPowerSeries.c_eq_algebraMap, AlgHom.commutes]; rfl

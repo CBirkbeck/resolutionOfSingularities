@@ -20,6 +20,7 @@ lemma hasOrthogonalPowExpansion_of_isOrthonormalPBasis {p : ℕ} {z : σ → E} 
 lemma norm_le_one_of_isOrthonormalPBasis {p : ℕ} (hp : 0 < p) {z : σ → E} (h : IsOrthonormalPBasis p z) (m : σ) : ‖z m‖ ≤ 1 :=
   (h.2 (fun _ => 0) (fun _ => ⟨0, hp⟩)).2 m
 
+omit [DecidableEq σ] in
 lemma norm_basisMonomial_le_one {B : ℕ} {z : σ → E} (hz : ∀ m, ‖z m‖ ≤ 1) (I : σ → Fin B) : ‖basisMonomial z I‖ ≤ 1 := by
   unfold basisMonomial
   rw [norm_prod]
@@ -56,6 +57,7 @@ def digitsEquiv (p B : ℕ) (hp : 0 < p) : (σ → Fin p) × (σ → Fin B) ≃ 
     · funext m; ext; simp [Nat.add_mul_div_left _ _ hp, Nat.div_eq_of_lt (a m).2]
   right_inv I := by funext m; ext; simp [Nat.mod_add_div]
 
+omit [DecidableEq σ] in
 lemma prod_pow_digitsEquiv {E : Type u} [CommRing E] {p B : ℕ} (hp : 0 < p) (z : σ → E) (I0 : σ → Fin p)
     (I1 : σ → Fin B) : (∏ m, z m ^ ((digitsEquiv p B hp (I0, I1) m : Fin (p * B)) : ℕ)) =
       (∏ m, z m ^ (I0 m : ℕ)) * (∏ m, z m ^ (I1 m : ℕ)) ^ p := by

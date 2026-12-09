@@ -104,7 +104,7 @@ theorem exists_lift_specializes_of_not_mem_support {Y W : Scheme.{u}} (ρ : W �
       rw [h0]; exact Topology.IsInducing.subtypeVal.specializes_iff.mp hs
     have hs1 := hs0.map e.inv.continuous
     rw [Scheme.hom_inv_apply] at hs1
-    exact hs1.map continuous_subtype_val
+    exact hs1.map continuous_subtypeVal
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ElkikReduction.isLocallyIrreducibleAtOfBlowup : IsLocallyIrreducibleAtOfBlowup.{u} := by
   intro Y W ρ a hb Z C haZ w hs η₁ η₂ hm₁ hm₂ hs₁ hs₂

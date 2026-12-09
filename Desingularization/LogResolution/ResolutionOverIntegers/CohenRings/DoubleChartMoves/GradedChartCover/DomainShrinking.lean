@@ -56,7 +56,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hxq : ∀ i ∈ D.c.C.xs, D.c.xA i ∈ q := fun i hi => by
     exact not_not.1 fun hn => (D.xsR i hi).2 ((hU _ _ hq hRq _).2 hn)
   obtain ⟨Q, hQ, hcQ, hQq⟩ := exists_isPrime_comap_of_monomial_mem D.c.fch D.c.hx q (hprod hq hxq)
-  letI := subalgebraGradedRing X'.F.G D.c.A D.inv
+  let := subalgebraGradedRing X'.F.G D.c.A D.inv
   obtain ⟨d, f, hf, hfq, hP⟩ := exists_homogeneous_away_span_isPrime (fun l => (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.GradedEtalePresentation.subalgebraPiece X'.F.G D.c.A l).toAddSubgroup)
     D.c.C.xs D.c.xA D.𝒢.wt D.hwt q hxq (fun i hi => isPrime_map_span_of_isPrime_map_span_natCast_coord D.c.fch D.c.hx hi q Q hcQ hQq (hxq i hi)
       (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartPrimeIdeals.isPrime_map_span_natCast_coord p (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.RegularLocalization.localizationIsRegular_of_kunzRegularity hK) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.RegularLocalization.cotangentLinearIndependentOfCoordsMem_of_kunzRegularity hK) D.c.C Q i
@@ -71,8 +71,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   let c' := adjoinInvZariskiChart D.c f h0 ∅ (by simp) C' E' hα hx'
   have hmem : R ∈ spec (adjoinInv D.c.A (f : K')) := by
     rw [(isNormalAffineChart_adjoinInv_and_spec_eq D.c.chart f.2 h0).2]; exact ⟨D.mem, hfu⟩
-  letI alg1 : Algebra D.c.A (adjoinInv D.c.A f) := adjoinInvAlgebra D.c.A f
-  haveI : IsLocalization.Away f (adjoinInv D.c.A f) := isLocalization_away_adjoinInv f.2 h0
+  let alg1 : Algebra D.c.A (adjoinInv D.c.A f) := adjoinInvAlgebra D.c.A f
+  have : IsLocalization.Away f (adjoinInv D.c.A f) := isLocalization_away_adjoinInv f.2 h0
   have hPi : ∀ i ∈ C'.xs, (Ideal.span {(p : S'), C'.coord i}).IsPrime := fun i hi =>
     isPrime_span_natCast_coord_of_isPrime_span E' hx' hi (hP (adjoinInv D.c.A f) i (hxs ▸ hi))
   obtain ⟨q', hq', hRq'⟩ := id hmem

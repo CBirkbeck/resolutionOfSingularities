@@ -11,7 +11,7 @@ open scoped NNReal
 universe u
 namespace Desingularization.SemistableReduction.TerminalPoints
 
-theorem valuedFunctionFieldsOfTrdegLE_of_fieldHyp : ValuedFunctionFieldsOfTrdegLE_of_fieldHyp.{u} := fun k _ _ p _ _ n =>
+theorem valuedFunctionFieldsOfTrdegLE_of_fieldHyp : ValuedFunctionFieldsOfTrdegLE_of_fieldHyp.{u} := fun _ _ _ p _ _ n =>
   hasMonomialChartUniformizationOfTrdegLE_of_embeddedLocalUniformization (fun _ _ _ _ _ hw => GoodCharts.LocalMonomialization.monomializationOfTerminal_of_isTrivialOnBase p hw) (fun _ _ _ _ _ hw => ImmediateExtensions.HenselizationPropositions.abhyankarLocalMonomialization_of_isTrivialOnBase p hw)
     (fun _ _ _ _ _ hw => Charts.TrivialOnBase.terminalOfLocalUniformization_of_isTrivialOnBase hw) n
 

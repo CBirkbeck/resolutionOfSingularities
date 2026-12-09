@@ -19,11 +19,11 @@ theorem isIntegrallyClosed_mvPolynomial_fin (A : Type u) [CommRing A] [IsDomain 
     IsIntegrallyClosed (MvPolynomial (Fin e) A) := by
   induction e with
   | zero => exact IsIntegrallyClosed.of_equiv (MvPolynomial.isEmptyAlgEquiv A (Fin 0)).symm.toRingEquiv
-  | succ e ih => haveI := ih; exact IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv A e).symm.toRingEquiv
+  | succ e ih => have := ih; exact IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv A e).symm.toRingEquiv
 
 theorem isIntegrallyClosed_mvPolynomial (A : Type u) [CommRing A] [IsDomain A] [IsIntegrallyClosed A] (ι : Type) [Fintype ι] :
     IsIntegrallyClosed (MvPolynomial ι A) := by
-  haveI := isIntegrallyClosed_mvPolynomial_fin A (Fintype.card ι)
+  have := isIntegrallyClosed_mvPolynomial_fin A (Fintype.card ι)
   exact IsIntegrallyClosed.of_equiv (MvPolynomial.renameEquiv A (Fintype.equivFin ι)).symm.toRingEquiv
 
 theorem mem_adjoin_iff_mem_sup (R : Subalgebra k L) {ι : Type} (a : ι → L) (x : L) :
@@ -45,21 +45,21 @@ theorem mem_adjoin_iff_mem_sup (R : Subalgebra k L) {ι : Type} (a : ι → L) (
 
 theorem isIntegrallyClosed_sup_adjoin_of_algebraicIndependent (S : Subalgebra k L) [IsIntegrallyClosed S] {ι : Type} [Fintype ι] (v : ι → L)
     (hv : AlgebraicIndependent S v) : IsIntegrallyClosed (S ⊔ Algebra.adjoin k (Set.range v) : Subalgebra k L) := by
-  haveI := isIntegrallyClosed_mvPolynomial S ι
-  haveI : IsIntegrallyClosed (Algebra.adjoin S (Set.range v)) :=
+  have := isIntegrallyClosed_mvPolynomial S ι
+  have : IsIntegrallyClosed (Algebra.adjoin S (Set.range v)) :=
     IsIntegrallyClosed.of_equiv hv.aevalEquiv.toRingEquiv
   exact IsIntegrallyClosed.of_equiv (ringEquivOfMemIff _ _ (mem_adjoin_iff_mem_sup S v))
 
 theorem isIntegrallyClosed_away (hB : SubalgebraSpectrumProperties k) (D : Subalgebra k L) [IsIntegrallyClosed D] {m : L} (hm : m ∈ D) (hm0 : m ≠ 0) :
     IsIntegrallyClosed (away D m) := by
   have hle : D ≤ away D m := fun x hx => Algebra.subset_adjoin (Or.inl hx)
-  letI : Algebra D (away D m) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  let : Algebra D (away D m) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   let M : Submonoid D := Submonoid.powers ⟨m, hm⟩
   have hM : M ≤ nonZeroDivisors D := by
     rintro _ ⟨n, rfl⟩
     exact mem_nonZeroDivisors_of_ne_zero (pow_ne_zero _ (fun h => hm0 (congrArg Subtype.val h)))
   have hinv : m⁻¹ ∈ away D m := Algebra.subset_adjoin (Or.inr rfl)
-  haveI : IsLocalization M (away D m) := by
+  have : IsLocalization M (away D m) := by
     rw [isLocalization_iff]
     refine ⟨fun y => ?_, fun z => ?_, @fun x y hxy => ⟨1, ?_⟩⟩
     · obtain ⟨n, hn⟩ := y.2
@@ -77,7 +77,7 @@ theorem isIntegrallyClosed_away (hB : SubalgebraSpectrumProperties k) (D : Subal
 
 theorem mem_of_isIntegral_of_isIntegrallyClosed (A : Subalgebra k L) [IsIntegrallyClosed A]
     (hfrac : ∀ z : L, ∃ a ∈ A, ∃ b ∈ A, b ≠ 0 ∧ z = a / b) : ∀ x : L, IsIntegral A x → x ∈ A := by
-  haveI : IsFractionRing A L := IsFractionRing.of_field A L fun z => by
+  have : IsFractionRing A L := IsFractionRing.of_field A L fun z => by
     obtain ⟨a, ha, b, hb, -, hz⟩ := hfrac z
     exact ⟨⟨a, ha⟩, ⟨b, hb⟩, hz⟩
   intro x hx

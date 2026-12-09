@@ -12,8 +12,8 @@ open Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentat
 theorem finiteNearbyPointsAgreeingOnPBasis : FiniteNearbyPointsAgreeingOnPBasis.{u, v} := by
   intro p hp κ K Ω _ _ _ _ _ _ _ _ hκ D t ht Q ρ hρ hQ
   classical
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap κ K).injective p
-  haveI : CharP Ω p := charP_of_injective_ringHom Q.injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap κ K).injective p
+  have : CharP Ω p := charP_of_injective_ringHom Q.injective p
   have hp2 : 2 ≤ p := hp.out.two_le
   set S := {Q' : K →+* Ω | (∀ f, ‖Q' f‖ = ‖Q f‖) ∧ (∀ c : κ, ‖Q' (algebraMap κ K c) - Q (algebraMap κ K c)‖ ≤ ρ) ∧
       ∀ i, Q' (t i) = Q (t i)} with hS
@@ -151,7 +151,7 @@ theorem countableNearbyFiberOfFinite : CountableNearbyFiberOfEssFiniteType.{u, v
     intro m
     have := finiteNearbyPointsAgreeingOnPBasis p g K Ω hg D t ht (Q : K →+* Ω) (1 - 1 / ((m : ℝ) + 1)) (sub_lt_self _ (by positivity)) hQ
     exact Set.Finite.of_finite_image (f := fun Q' : K →ₐ[k] Ω => (Q' : K →+* Ω))
-      (this.subset (by rintro _ ⟨Q', hQ', rfl⟩; exact hQ')) (AlgHom.coe_ringHom_injective.injOn)
+      (this.subset (by rintro _ ⟨Q', hQ', rfl⟩; exact hQ')) (AlgHom.toRingHom_injective.injOn)
   refine (Set.countable_iUnion fun m => (hfin m).countable).mono ?_
   rintro Q' ⟨hN, hQt⟩
   obtain ⟨θ, hθ, hb⟩ := id hN

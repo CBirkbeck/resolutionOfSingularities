@@ -185,11 +185,11 @@ private theorem exists_psi (p : X ⟶ Spec (CommRingCat.of k)) [Smooth p] (h : Y
     ?_, ?_⟩
   · intro a
     simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      AlgEquiv.coe_ringEquiv, MvPolynomial.renameEquiv_apply, MvPolynomial.rename_C]
+      AlgEquiv.coe_toRingEquiv, MvPolynomial.renameEquiv_apply, MvPolynomial.rename_C]
     exact hCval a
   · intro j
     simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      AlgEquiv.coe_ringEquiv, MvPolynomial.renameEquiv_apply, MvPolynomial.rename_X]
+      AlgEquiv.coe_toRingEquiv, MvPolynomial.renameEquiv_apply, MvPolynomial.rename_X]
     rw [sumIdxEquiv_castAdd]
     exact hXval j
 

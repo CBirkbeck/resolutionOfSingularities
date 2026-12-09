@@ -43,6 +43,7 @@ end
 
 variable [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_eq_spanIn_of_mem_spec (hL : BallAppending.CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {s J : IdealSheaf k A.K} (hs : A.IsStable s) (hJ : IsCoherentIdeal A.space J)
     {y₀ y₁ : Subalgebra k A.K} (hy₀ : y₀ ∈ normalizedBlowup A.space s) (hy₁ : y₁ ∈ spec y₀) :
     y₁ ∈ normalizedBlowup A.space s ∧ y₀ ≤ y₁ ∧ pullback A.space J y₁ = spanIn y₁ (pullback A.space J y₀) := by
@@ -51,6 +52,7 @@ theorem pullback_eq_spanIn_of_mem_spec (hL : BallAppending.CommutativeAlgebraHyp
   have hJs := (hL.idls.pull_idl hX hos hMod.1 hJ).1
   exact ⟨h.1, h.2, hL.idls.gen hVs hJs hy₀ h.1 h.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballSup_le_idealNorm_of_le_at_isGaussPoint (hL : BallAppending.CommutativeAlgebraHypotheses k) (hF : BallAppending.FamilyHypotheses k) (hC : BallAppending.OrderCalculus k) (hTS : TaylorMapsSubstitute k) (hGaussBoundRules : GaussBoundRules k) (A : LocalizedFrame k)
     {t W : IdealSheaf k A.K} (ht : A.IsStable t) (hW : A.IsStable W) {w u : A.Point} (hw : w ∈ A.F.tube A.space) (hgu : A.c.IsGaussPoint w u)
     (hu : u ∈ A.F.tube A.space) {y₀ : Subalgebra k A.K} (hy₀ : IsCenterOnBlowup A.F t w y₀) (C₀ : LogCoordinates y₀ (A.boundaryIdeal y₀))

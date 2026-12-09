@@ -73,9 +73,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hνd : ∀ i, untiltNorm V (jβ₂ (CB.definingEquation p)) (j₂ (CB.logFactor i) - j (CB.logFactor i)) ≤ B * νn i := by
     intro i
     by_cases hi : i ∈ CB.xs
-    · have e : CB.logFactor i = CB.coord i := by unfold StrictLogChart.logFactor; rw [if_pos hi]
+    · have e : CB.logFactor i = CB.coord i := by unfold StrictLogChart.logFactor; rw [ite_eq_left hi]
       rw [e]; exact htd i
-    · have e : CB.logFactor i = 1 := by unfold StrictLogChart.logFactor; rw [if_neg hi]
+    · have e : CB.logFactor i = 1 := by unfold StrictLogChart.logFactor; rw [ite_eq_right hi]
       rw [e, map_one, map_one, sub_self, (hzero 0).2 (Ideal.zero_mem _)]; exact zero_le
   have hX : untiltNorm V (jβ₂ (CB.definingEquation p)) (j (∏ l, CB.coord l ^ (N * CB.α l))) = V.v πP ^ N := by
     rw [hW, hmul, hTm, hunit _ W.isUnit, mul_one, map_pow]

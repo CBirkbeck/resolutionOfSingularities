@@ -43,12 +43,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · have hx' : algebraMap K K₂ x ∈ P'.R := by
       rw [hR] at hx
       exact hx
-    rw [dif_pos hx, dif_pos hx', hη x hx hx', untiltFieldNorm_cast hξ]
+    rw [dite_eq_left hx, dite_eq_left hx', hη x hx hx', untiltFieldNorm_cast hξ]
     rfl
   · have hx' : algebraMap K K₂ x ∉ P'.R := by
       rw [hR] at hx
       exact hx
-    rw [dif_neg hx, dif_neg hx']
+    rw [dite_eq_right hx, dite_eq_right hx']
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltRestriction.isCenter_of_untiltRestrictsTo_of_dominates {P : UntiltPoint Vp Λ K t} {P' : UntiltPoint Vp Λ K₂ t} (h : UntiltRestrictsTo (IsScalarTower.toAlgHom Λ K K₂) P' P)
     {R' : Subalgebra Λ K₂} (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P' R') {R₀ : Subalgebra Λ K} (hd : Dominates (comapBase (K := K) R') R₀) :
@@ -79,10 +79,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   intro K K₂ _ _ _ _ _ _ _ _ j F F₂ T r₀ O _ _ _ Vp P P' hprem hTo _ _ hres _ hP'
   have hB : FrobeniusLiftBase Λ p κ red s t φ := hprem.1
   have hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ConsOneMulXNormalization.finiteNormalization_of_frobeniusLiftBase p κ Λ red e m s t φ hB
-  haveI : IsDomain Λ := hB.isDomain
-  haveI : IsNoetherianRing Λ := hB.isNoetherianRing_of_frobeniusLiftBase
-  haveI : CharZero Λ := hB.charZero
-  haveI : Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ) := ⟨BlowupFoundationsOfFrobeniusLift.normalizationFinite Λ hB hFN⟩
+  have : IsDomain Λ := hB.isDomain
+  have : IsNoetherianRing Λ := hB.isNoetherianRing_of_frobeniusLiftBase
+  have : CharZero Λ := hB.charZero
+  have : Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ) := ⟨BlowupFoundationsOfFrobeniusLift.normalizationFinite Λ hB hFN⟩
   have hV := BlowupFoundationsOfFrobeniusLift.varietyProperties Λ hB
   have hI := BlowupFoundationsOfFrobeniusLift.idealSheafProperties Λ hB
   have hM := BlowupFoundationsOfFrobeniusLift.modelProperties Λ hB hFN

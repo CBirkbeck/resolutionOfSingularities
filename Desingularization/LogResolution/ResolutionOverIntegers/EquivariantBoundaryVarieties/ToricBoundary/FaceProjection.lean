@@ -64,12 +64,12 @@ noncomputable def faceMonomialHom (hG : IsFace Q G) :
             simp only [toAdd_mul, AddSubmonoid.coe_add]
             by_cases ha : ((Multiplicative.toAdd a : Q) : Fin r → ℤ) ∈ G
             · by_cases hb : ((Multiplicative.toAdd b : Q) : Fin r → ℤ) ∈ G
-              · rw [dif_pos (G.add_mem ha hb), dif_pos ha, dif_pos hb, AddMonoidAlgebra.single_mul_single,
+              · rw [dite_eq_left (G.add_mem ha hb), dite_eq_left ha, dite_eq_left hb, AddMonoidAlgebra.single_mul_single,
                   one_mul]
                 rfl
-              · rw [dif_neg, dif_neg hb, mul_zero]
+              · rw [dite_eq_right, dite_eq_right hb, mul_zero]
                 exact fun h => hb (IsFace.right_mem_of_add_mem Q hG (Multiplicative.toAdd a).2 (Multiplicative.toAdd b).2 h)
-            · rw [dif_neg, dif_neg ha, zero_mul]
+            · rw [dite_eq_right, dite_eq_right ha, zero_mul]
               exact fun h => ha (hG.2 _ (Multiplicative.toAdd a).2 _ (Multiplicative.toAdd b).2 h) }
 
 noncomputable def faceProjection (hG : IsFace Q G) :
@@ -141,11 +141,11 @@ theorem ker_faceProjection (hG : IsFace Q G) : RingHom.ker (faceProjection k Q p
   · refine sup_le ?_ ?_
     · rw [Ideal.span_le]
       rintro _ rfl
-      rw [SetLike.mem_coe, RingHom.mem_ker, const_addMonoidAlgebra_eq_single, faceProjection_single, dif_pos (by simpa using G.zero_mem)]
-      simp [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton_self]
+      rw [SetLike.mem_coe, RingHom.mem_ker, const_addMonoidAlgebra_eq_single, faceProjection_single, dite_eq_left (by simp)]
+      simp
     · rw [monomialIdeal, Ideal.span_le]
       rintro _ ⟨q, ⟨_, hq⟩, rfl⟩
-      rw [SetLike.mem_coe, RingHom.mem_ker, monomial_addMonoidAlgebra_eq_single, faceProjection_single, dif_neg (by exact_mod_cast hq)]
+      rw [SetLike.mem_coe, RingHom.mem_ker, monomial_addMonoidAlgebra_eq_single, faceProjection_single, dite_eq_right (by exact_mod_cast hq)]
 
 theorem faceProjection_surjective (hG : IsFace Q G) : Function.Surjective (faceProjection k Q p G hG) := by
   intro h
@@ -158,7 +158,7 @@ theorem faceProjection_surjective (hG : IsFace Q G) : Function.Surjective (faceP
   | single m a =>
     obtain ⟨a', rfl⟩ := Ideal.Quotient.mk_surjective a
     refine ⟨AddMonoidAlgebra.single ⟨m, hG.1 m.2⟩ a', ?_⟩
-    rw [faceProjection_single, dif_pos m.2]
+    rw [faceProjection_single, dite_eq_left m.2]
 
 end
 

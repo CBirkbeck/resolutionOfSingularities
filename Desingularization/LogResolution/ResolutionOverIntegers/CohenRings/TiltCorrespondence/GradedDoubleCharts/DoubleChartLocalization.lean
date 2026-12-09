@@ -28,6 +28,7 @@ structure IsDoubleChartLocalization (D D' : Desingularization.LogResolution.Exis
   e1 : ∀ (x : D.R) (xb : D.Rb) (x' : D'.R) (xb' : D'.Rb), (x' : K) = x → (xb' : Kb) = xb →
     D.e1 x = Ideal.Quotient.mk _ xb → D'.e1 x' = Ideal.Quotient.mk _ xb'
 
+omit hp in
 theorem completionIdeal_eq_span_definingEquation_monomial {n : ℕ} {S : Type u} [CommRing S] (C : StrictLogChart p n S) : C.completionIdeal = Ideal.span {C.definingEquation p, C.monomial} := by
   have h1 : C.monomial ∈ Ideal.span {C.definingEquation p, C.monomial} := Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
   have h2 : C.monomial ∈ C.completionIdeal := Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
@@ -58,10 +59,10 @@ theorem exists_isDoubleChartLocalization (D : Desingularization.LogResolution.Ex
   have Hb : IsCompletedLocalization θ D.C.completionIdeal hbS := H.of_sub_mem hcomp (by
     have := D.C.completionIdeal.neg_mem (D.same1 g gb h hbS hh hhb he)
     rwa [neg_sub] at this)
-  letI a1 : Algebra D.R (adjoinInv D.R (g : K)) := adjoinInvAlgebra D.R (g : K)
-  haveI : IsLocalization.Away g (adjoinInv D.R (g : K)) := isLocalization_away_adjoinInv g.2 hg0
-  letI a2 : Algebra D.Rb (adjoinInv D.Rb (gb : Kb)) := adjoinInvAlgebra D.Rb (gb : Kb)
-  haveI : IsLocalization.Away gb (adjoinInv D.Rb (gb : Kb)) := isLocalization_away_adjoinInv gb.2 hb0
+  let a1 : Algebra D.R (adjoinInv D.R (g : K)) := adjoinInvAlgebra D.R (g : K)
+  have : IsLocalization.Away g (adjoinInv D.R (g : K)) := isLocalization_away_adjoinInv g.2 hg0
+  let a2 : Algebra D.Rb (adjoinInv D.Rb (gb : Kb)) := adjoinInvAlgebra D.Rb (gb : Kb)
+  have : IsLocalization.Away gb (adjoinInv D.Rb (gb : Kb)) := isLocalization_away_adjoinInv gb.2 hb0
   obtain ⟨ι', hι, hm⟩ := exists_quotient_map_of_isCompletedLocalization (R' := adjoinInv D.R (g : K)) g (completionIdeal_eq_span_definingEquation_monomial D.C ▸ H) (C'.definingEquation p) hFF D.πR D.ι hh D.modπ
   obtain ⟨ιb', hιb, hmb⟩ := exists_quotient_map_of_isCompletedLocalization (R' := adjoinInv D.Rb (gb : Kb)) gb (ρ := (p : D.S)) (x := D.C.monomial) Hb (p : _)
     (map_natCast θ p).symm D.πRb D.ιb hhb D.modπb
@@ -125,9 +126,11 @@ theorem exists_isDoubleChartLocalization (D : Desingularization.LogResolution.Ex
 namespace IsDoubleChartLocalization
 variable {D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K κ Kb} {θ : D.S →+* D'.S} {h : D.S} {g : D.R} {gb : D.Rb}
 
+omit hp in
 theorem affineRing_le (L : IsDoubleChartLocalization D D' θ h g gb) : D.R ≤ D'.R := by
   rw [L.hR]; exact fun _ hx => TiltIntegrality.mem_adjoinInverse_of_mem _ _ hx
 
+omit hp in
 theorem tiltAffineRing_le (L : IsDoubleChartLocalization D D' θ h g gb) : D.Rb ≤ D'.Rb := by
   rw [L.hRb]; exact fun _ hx => TiltIntegrality.mem_adjoinInverse_of_mem _ _ hx
 
@@ -169,6 +172,7 @@ theorem adjoinInverse_adjoinInverse {k L : Type u} [CommRing k] [Field L] [Algeb
 variable {r : ℕ} (AA : Subalgebra Λ K) (AAb : Subalgebra κ Kb) (α : Fin r → ℕ) (X : Fin r → AA) (Xb : Fin r → AAb)
   (eκ : AA ⧸ Ideal.span {∏ i, X i ^ α i} ≃+* AAb ⧸ Ideal.span {∏ i, Xb i ^ α i})
 
+omit hp in
 theorem IsDoubleChartLocalization.isDoubleChartOfTilt {D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K κ Kb} {θ : D.S →+* D'.S} {h : D.S} {g : D.R} {gb : D.Rb}
     (L : IsDoubleChartLocalization D D' θ h g gb) (hT : IsDoubleChartOfTilt AA AAb α X Xb eκ D) (a : AA) (b : AAb) (ha : (g : K) = a) (hb : (gb : Kb) = b)
     (ha0 : (a : K) ≠ 0) (hb0 : (b : Kb) ≠ 0) (hab : eκ (Ideal.Quotient.mk _ a) = Ideal.Quotient.mk _ b) :

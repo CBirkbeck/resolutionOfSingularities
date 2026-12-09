@@ -6,9 +6,11 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {kb : Type u} [Field kb] [Desingularization.LogResolution.FFiniteCharPos kb]
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem idealNorm_nonneg (A : LocalizedFrame kb) (J : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IdealSheaf kb A.K) (w : A.Point) : 0 ≤ A.idealNorm J w :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.RealPowerOfNorm.idealNorm_nonneg A.space J w
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem isDominatedAt_iff_of_idealNorm_pow_eq (hS : SeeingProperties kb) (A : LocalizedFrame kb) {s J₁ J₂ : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IdealSheaf kb A.K} {c d : ℕ}
     (hs : A.F.IsAdmissibleIdeal A.space s) (hJ₁ : A.F.IsAdmissibleIdeal A.space J₁) (hJ₂ : A.F.IsAdmissibleIdeal A.space J₂) (hc : 1 ≤ c) (hd : 1 ≤ d)
     (h : ∀ w ∈ A.F.tube A.space, A.idealNorm J₁ w ^ c = A.idealNorm J₂ w ^ d) {w : A.Point} (hw : w ∈ A.F.normalizedTube) :
@@ -23,6 +25,7 @@ theorem isDominatedAt_iff_of_idealNorm_pow_eq (hS : SeeingProperties kb) (A : Lo
       hg ((hS.ops A s J J hs hJ hJ w hw.1).2.2.2.2.1 hsee)
     exact iff_of_false (e J₁ hJ₁) (e J₂ hJ₂)
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem isPoint_of_mem_normalizedBlowup (L : CommutativeAlgebraHypotheses kb) (A : LocalizedFrame kb) {s : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IdealSheaf kb A.K} (hs : A.F.IsAdmissibleIdeal A.space s)
     {R : Subalgebra kb A.K} (hR : R ∈ normalizedBlowup A.space s) : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsPoint R := by
   obtain ⟨⟨S, -, -, hch, e⟩, -⟩ :=
@@ -31,12 +34,14 @@ theorem isPoint_of_mem_normalizedBlowup (L : CommutativeAlgebraHypotheses kb) (A
   obtain ⟨B, hB, hRB⟩ := Set.mem_iUnion₂.1 hR
   exact ⟨B, hch B hB, hRB⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem toFun_pow_of_hasCenter {K' : Type u} [Field K'] [Algebra kb K'] (w : SeminormPoint kb K') {R : Subalgebra kb K'}
     (hc : w.HasCenterOn R) {f : K'} (hf : f ∈ R) (n : ℕ) : w.v (f ^ n) = w.v f ^ n := by
   induction n with
   | zero => simp [w.one]
   | succ n ih => rw [pow_succ, w.mul _ (hc.1 (pow_mem hf n)) _ (hc.1 hf), ih, pow_succ]
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem one_le_idealNorm (H : LocalResolutionHypotheses kb) (A : LocalizedFrame kb) {J : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IdealSheaf kb A.K} (hJ : A.F.IsAdmissibleIdeal A.space J)
     (hπ : A.F.IsAdmissibleIdeal A.space A.F.π) {w : A.Point} (hw : w ∈ A.F.tube A.space) (h1 : ¬ A.idealNorm A.F.π w < 1) :
     1 ≤ A.idealNorm J w := by
@@ -54,6 +59,7 @@ theorem one_le_idealNorm (H : LocalResolutionHypotheses kb) (A : LocalizedFrame 
   have := (mem_and_toFun_le_of_mem_span C.cen (ideal_subset A.F.inv hJ.1 C.mem) (idealNorm_nonneg A J w) hb (f ^ n) hn).2
   rwa [toFun_pow_of_hasCenter w C.cen hfR, hv1, one_pow] at this
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem see_iff_good (L : CommutativeAlgebraHypotheses kb) (hS : SeeingProperties kb) (A : LocalizedFrame kb) {s J : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IdealSheaf kb A.K}
     (hs : A.F.IsAdmissibleIdeal A.space s) (hJ : A.F.IsAdmissibleIdeal A.space J) {w : A.Point} (hw : w ∈ A.F.tube A.space)
     (h1 : ¬ A.idealNorm A.F.π w < 1) :

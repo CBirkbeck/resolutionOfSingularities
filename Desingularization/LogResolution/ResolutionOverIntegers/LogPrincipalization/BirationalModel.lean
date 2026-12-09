@@ -20,6 +20,7 @@ namespace DominatingMorphisms
 section
 variable {S : Scheme.{u}} [IsIntegral S]
 
+omit [IsIntegral S] in
 theorem exists_ideal_ne_bot {I : S.IdealSheafData} (hI : I ≠ ⊥) : ∃ U : S.affineOpens, I.ideal U ≠ ⊥ := by
   by_contra h
   push Not at h
@@ -51,6 +52,7 @@ end
 section
 variable {S S' : Scheme.{u}} [IsIntegral S] [IsIntegral S'] (f : S' ⟶ S) (U : S.Opens)
 
+omit [IsIntegral S] [IsIntegral S'] in
 theorem exists_mem_preimage_base_eq [IsIso (f ∣_ U)] (y : S) (hy : y ∈ U) : ∃ x : S', x ∈ f ⁻¹ᵁ U ∧ f.base x = y := by
   obtain ⟨x, hx⟩ := (f ∣_ U).surjective ⟨y, hy⟩
   refine ⟨x.1, x.2, ?_⟩
@@ -124,6 +126,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
 
 noncomputable def functionFieldEquiv : S.functionField ≃+* S'.functionField := (asIso (functionFieldMap f U hU)).commRingCatIsoToRingEquiv
 
+omit [IsProper f] in
 theorem functionFieldEquiv_apply (a : S.functionField) : functionFieldEquiv f U hU a = (functionFieldMap f U hU).hom a := rfl
 
 noncomputable def birationalModel : FunctionFieldModel S' k K where
@@ -141,10 +144,13 @@ noncomputable def birationalModel : FunctionFieldModel S' k K where
     rw [RingEquiv.symm_apply_eq, functionFieldEquiv_apply, functionFieldMap_germ f U hU ⊤ trivial]
     rfl
 
+omit [FaithfulSMul k K] in
 theorem birationalModel_structureMorphism : (birationalModel M f U hU).s = f ≫ M.s := rfl
 
+omit [FaithfulSMul k K] in
 theorem birationalModel_functionFieldHom (a : S'.functionField) : (birationalModel M f U hU).φ a = M.φ ((functionFieldEquiv f U hU).symm a) := rfl
 
+omit [FaithfulSMul k K] in
 theorem isFunctionFieldCompatible_birationalModel : IsFunctionFieldCompatible M (birationalModel M f U hU) f := by
   intro x' a
   rw [birationalModel_functionFieldHom]

@@ -33,7 +33,7 @@ theorem zero_not_dvd_succ_of_linearIndependentCotangent {n : ℕ} (z : Fin (n + 
   have h0 : ∑ i, (Pi.single j.succ 1 - Pi.single 0 c : Fin (n + 1) → R) i * z i ∈ maximalIdeal R ^ 2 := by
     have : ∑ i, (Pi.single j.succ 1 - Pi.single 0 c : Fin (n + 1) → R) i * z i = 0 := by
       simp only [Pi.sub_apply, sub_mul, Finset.sum_sub_distrib, Pi.single_apply, ite_mul, one_mul,
-        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       rw [hc]; ring
     rw [this]; exact Ideal.zero_mem _
   have := hz.2 _ h0 j.succ
@@ -188,7 +188,7 @@ theorem normalCrossingsAtOfFamilyAt : NormalCrossingsAtOfFamilyAt.{u} := by
         Ideal.span {r (e i)} := fun i => by
     rw [← stalkIdeal_eq_map_germ _ U1' x hxU1]; exact hLi i
   have hgerm' : ∀ k, (X.presheaf.germ U1 x hxU1).hom (f k) = r k := fun k => hgerm k
-  letI : Algebra Γ(X, U1) (X.presheaf.stalk x) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxU1⟩
+  let : Algebra Γ(X, U1) (X.presheaf.stalk x) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxU1⟩
   have := IsAffineOpen.isLocalization_stalk (show IsAffineOpen U1 from hU1) ⟨x, hxU1⟩
   have ham : ∀ a, algebraMap Γ(X, U1) (X.presheaf.stalk x) a = (X.presheaf.germ U1 x hxU1).hom a := fun a => rfl
   have hmap : ∀ I : Ideal Γ(X, U1), I.map (algebraMap Γ(X, U1) (X.presheaf.stalk x)) =

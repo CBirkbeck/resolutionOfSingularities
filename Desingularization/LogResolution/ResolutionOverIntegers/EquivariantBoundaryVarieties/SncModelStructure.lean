@@ -5,6 +5,7 @@ namespace Domination
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.PrincipalIdealNorm
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 lemma spanIn_mono {R R' : Subalgebra k K} (h : R ≤ R') (S : Set K) : spanIn R S ⊆ spanIn R' S := by
   intro x hx
   have hx' : x ∈ Submodule.span R S := hx

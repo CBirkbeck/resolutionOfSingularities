@@ -18,9 +18,9 @@ set_option backward.isDefEq.respectTransparency.types false in
 theorem projMapToProjectiveSpace_comp_toSpec : projMapToProjectiveSpace (i := i) (ρ := ρ) ≫ projectiveSpaceOfDim.toSpec R N =
     Proj.toSpecZero (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range) ≫
       Spec.map (CommRingCat.ofHom (algebraMap R (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range 0))) := by
-  haveI := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
+  have := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
   let ι := Proj.awayι (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range) (imageOfChartVariable (i := i) (ρ := ρ)) imageOfChartVariable_mem one_pos
-  haveI : IsDominant ι := ⟨by
+  have : IsDominant ι := ⟨by
     rw [DenseRange, ← Scheme.Hom.coe_opensRange, Proj.opensRange_awayι]
     exact (Proj.basicOpen _ _).isOpen.dense ⟨_, mem_basicOpen_imageOfChartVariable⟩⟩
   refine ext_of_isDominant_of_isSeparated (terminal.from _) (terminal.hom_ext _ _) ι ?_

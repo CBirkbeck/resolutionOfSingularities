@@ -45,8 +45,8 @@ theorem isAlgebraic_reduction_liftedTaylor (Z : Y.OriginHull) {s : ℕ} (y : Fin
     intro i d
     simp only [G, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
     split_ifs with hd
-    · rw [Finset.sum_eq_single d (fun b _ hb => if_neg hb) (fun h => absurd hd h), if_pos rfl]
-    · exact Finset.sum_eq_zero fun b hb => if_neg (fun (h : b = d) => hd (h ▸ hb))
+    · rw [Finset.sum_eq_single d (fun b _ hb => ite_eq_right hb) (fun h => absurd hd h), ite_eq_left rfl]
+    · exact Finset.sum_eq_zero fun b hb => ite_eq_right (fun (h : b = d) => hd (h ▸ hb))
   have hGK : ∀ i d, (G i).coeff d ∈ L.K' := fun i d => by
     rw [hGc]; split_ifs
     · exact hcK i d
@@ -70,7 +70,7 @@ theorem isAlgebraic_reduction_liftedTaylor (Z : Y.OriginHull) {s : ℕ} (y : Fin
   let Ev : L.KK := ∑ i ∈ Finset.range (N + 1), (⟨MvPolynomial.eval y (G i), hwK i⟩ : L.KK) * v ^ i
   have hterm : ∀ i, ‖MvPolynomial.eval y (G i) * (v : E.Q) ^ i‖ ≤ 1 := fun i => by
     rw [norm_mul, norm_pow]
-    exact mul_le_one₀ (hwr i).1 (pow_nonneg (norm_nonneg _) _) (pow_le_one₀ (norm_nonneg _) hv1)
+    exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (hwr i).1).trans (pow_le_one₀ (norm_nonneg _) hv1)
   have hEvc : (Ev : E.Q) = ∑ i ∈ Finset.range (N + 1), MvPolynomial.eval y (G i) * (v : E.Q) ^ i := by
     simp [Ev]
   have hEv1 : ‖(Ev : E.Q)‖ ≤ 1 := by
@@ -113,8 +113,8 @@ theorem isAlgebraic_reduction_liftedTaylor (Z : Y.OriginHull) {s : ℕ} (y : Fin
   · intro h0
     have hc := congrArg (fun f => Polynomial.coeff f N) h0
     simp only [Pρ, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at hc
-    rw [Finset.sum_eq_single N (fun b _ hb => if_neg (Ne.symm hb))
-      (fun h => absurd (Finset.self_mem_range_succ N) h), if_pos rfl] at hc
+    rw [Finset.sum_eq_single N (fun b _ hb => ite_eq_right (Ne.symm hb))
+      (fun h => absurd (Finset.self_mem_range_succ N) h), ite_eq_left rfl] at hc
     have hc' : MvPolynomial.aeval ρ ((Qs N).map (residueSubfield L).subtype) = 0 := congrArg Subtype.val hc
     have hQ0 := (algebraicIndependent_iff.1 hAI) _ hc'
     have hQsEqZero : Qs N = 0 := MvPolynomial.map_injective _ Subtype.val_injective (by rw [hQ0, map_zero])

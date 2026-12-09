@@ -31,7 +31,7 @@ theorem exists_compact_parametrization_normalizedTube_inter_tube (hv : VarietyPr
     have e : (idealNorm F.X J.1 ∘ Φ) = fun v : normalizedSeminorms A S => hT.toFinset.sup' hne (fun t => extendByZero v.1 t) := funext key
     rw [e]
     exact Continuous.finset_sup'_apply (f := fun t (v : normalizedSeminorms A S) => extendByZero v.1 t) hne
-      fun t _ => (continuous_extendByZero t).comp continuous_subtype_val
+      fun t _ => (continuous_extendByZero t).comp continuous_subtypeVal
   have hrange : Set.range Φ = F.normalizedTube ∩ F.tube (spec A) := by
     ext u
     constructor

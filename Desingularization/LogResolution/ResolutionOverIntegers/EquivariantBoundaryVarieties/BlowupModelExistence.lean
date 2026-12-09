@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} {F : EquivariantBoundaryVariety k K j}
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_congr {W : PointSpace k K} {I J : IdealSheaf k K} (h : ∀ R ∈ W, I R = J R) (w : LocalSeminorm k K) :
     idealNorm W I w = idealNorm W J w := by
   unfold idealNorm

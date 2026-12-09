@@ -97,8 +97,7 @@ theorem torusEigenvector_coeff_presentation [Desingularization.LogResolution.FFi
         simp only [map_add, map_mul, rename_C, rename_X, subst_mul hc, subst_add hc, hSubstC, hSL, hSX,
           Function.Embedding.inr_apply]
         have h1 := hUV (cl (wt (Sum.inr (Sum.inl a))))
-        simp only [g, V, W, Equiv.symm_apply_apply, Sum.elim_inl, map_mul, rename_C, Function.Embedding.inr_apply,
-          Function.Embedding.inl_apply] at h1 ⊢
+        simp only [g, V, W, Equiv.symm_apply_apply, Sum.elim_inl, map_mul] at h1 ⊢
         linear_combination (C T * X (Sum.inr (e (Sum.inl a))) *
           rename (embInl (Fin tor.N) (Fin p.N)) (map (Int.castRingHom K) (prodOneAddXZPow (cl lT)))) * h1
       · show Lh (Co.ω b) = Mh (Co.ω b)
@@ -111,8 +110,7 @@ theorem torusEigenvector_coeff_presentation [Desingularization.LogResolution.FFi
         simp only [map_add, map_mul, rename_C, rename_X, subst_mul hc, subst_add hc, hSubstC, hSL, hSX,
           Function.Embedding.inr_apply]
         have h1 := hUV (cl (wt (Sum.inr (Sum.inr b))))
-        simp only [g, V, W, Equiv.symm_apply_apply, Sum.elim_inr, map_mul, rename_C, Function.Embedding.inr_apply,
-          Function.Embedding.inl_apply] at h1 ⊢
+        simp only [g, V, W, Equiv.symm_apply_apply, Sum.elim_inr] at h1 ⊢
         linear_combination X (Sum.inr (e (Sum.inr b))) * h1
   obtain ⟨c, hcf⟩ := hf
   have key : Lh f = Mh f := by rw [heq]

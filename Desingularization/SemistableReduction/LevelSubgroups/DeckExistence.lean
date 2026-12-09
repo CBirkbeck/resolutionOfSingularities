@@ -37,7 +37,7 @@ theorem exists_isDeckTransformation_of_sameFiberNorm (hHom : IsFiberTransitiveUn
   have hT0 : transport g τ 0 = a := by
     funext m
     rw [hTr]; simp only [Pi.zero_apply, map_zero]
-    rw [show (fun _ : Fin j => (0 : P)) = 0 from rfl, eval_zero_eq_constantCoeff, hτ0, hat, dif_pos (by simp)]; rfl
+    rw [show (fun _ : Fin j => (0 : P)) = 0 from rfl, eval_zero_eq_constantCoeff, hτ0, hat, dite_eq_left (by simp)]; rfl
   obtain ⟨σ, hσ, hτσ, hστ⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_inverse_of_isPolydiscAutomorphism hτ
   have hσT : ∀ x, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → (fun i => Desingularization.NonarchimedeanAnalysis.evalTsum (transport g τ x) (σ i)) = fun i => g (x i) := by
     intro x hx; funext i

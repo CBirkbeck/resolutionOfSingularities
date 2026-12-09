@@ -34,6 +34,7 @@ theorem multiplicativelyIndependentValues_monomialCoord (hP : IsIsometricEmbeddi
   have := congrArg (fun t : ℝ≥0 => (t : ℝ)) ha
   simpa [NNReal.coe_prod, NNReal.coe_zpow, PullbackChart.normValuation_apply, hP.2] using this
 
+omit [IsUltrametricDist Ω] in
 theorem map_aeval {ι : Type} (t : ι → K) (p : MvPolynomial ι k) :
     aeval (fun i => P (t i)) p = P (aeval t p) := (MvPolynomial.comp_aeval_apply _ _ _).symm
 
@@ -43,6 +44,7 @@ theorem algebraicIndependentResidues_residueCoord (hP : IsIsometricEmbedding η 
   have hu := C.res.1 p hp
   exact (isUnitIn_iff_toFun_eq_one C hu.1).1 hu
 
+omit [IsUltrametricDist Ω] in
 theorem map_aeval_option_residueCoord (f : K) (q : MvPolynomial (Option (Fin C.d)) k) :
     aeval (fun o => Option.elim o (P f) (fun l => P (C.W l))) q = P (aeval (fun o => Option.elim o f C.W) q) := by
   rw [← map_aeval]; congr 2; funext o; cases o <;> rfl

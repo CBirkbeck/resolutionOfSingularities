@@ -41,8 +41,7 @@ theorem cotangentComplexBaseChange_injective (k P S : Type u) [Field k] [CommRin
     exact comap_maximalIdeal_eq (algebraMap P S) h₁
   have hpure : ∀ x : ResidueField S ⊗[P] RingHom.ker (algebraMap P S), ∃ i, x = 1 ⊗ₜ i := by
     intro x
-    induction x using TensorProduct.induction_on with
-    | zero => exact ⟨0, by simp⟩
+    induction x using TensorProduct.inductionOn with
     | tmul a i =>
       obtain ⟨p, rfl⟩ := hκ a
       exact ⟨p • i, by rw [Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]⟩

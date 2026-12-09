@@ -57,7 +57,7 @@ theorem exists_eval_eq_unit_mul_laurentMonomial {K L : IntermediateField k Ω} (
   have hTe : ∀ i ∈ P.support, T i = un (P.coeff i) * laurentMonomial (optionFrame C a) (nn i) := fun i hi =>
     mul_pow_eq_laurentMonomial_optionFrame C a _ _ _ (hex i hi).2.2 i
   have hne : P.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty, Ne, Polynomial.support_eq_empty]
+    rw [← Finset.ne_empty_iff_nonempty, Ne, Polynomial.support_eq_empty]
     rintro rfl; exact hP0 (by simp)
   obtain ⟨i0, hi0, hmax⟩ := Finset.exists_max_image P.support (fun i => w (T i)) hne
   have hT0 : T i0 ≠ 0 := by

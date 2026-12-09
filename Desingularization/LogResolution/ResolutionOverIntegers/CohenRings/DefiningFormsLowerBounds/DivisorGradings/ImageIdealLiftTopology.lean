@@ -16,6 +16,7 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {
 variable {K KY : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field KY] [Algebra Λ KY] [FaithfulSMul Λ KY]
   {F : EquivariantBoundaryVariety Λ K 0} {FY : EquivariantBoundaryVariety Λ KY 0}
 
+omit [FaithfulSMul Λ K] in
 theorem cosupportedIn_imageIdeal (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (e : ClosedEmbedding F FY) {J : IdealSheaf Λ KY} (hJ : IsCoherentIdeal FY.X J)
     (hJc : IsCosupportedIn FY.X J FY.π) : IsCosupportedIn F.X (imageIdeal e J) F.π := by
   intro R hR f hf
@@ -46,14 +47,14 @@ theorem liftTopologyInduced_of_imageIdeal (hB : Desingularization.LogResolution.
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.pointLiftAllBases Λ K KY F FY ⟨e.η, e.mem, e.ρ, e.surj, e.ker, e.pts, e.π_eq, e.π_pre, e.off⟩ w0 hw0
   let g : F.normSphere → LocalSeminorm Λ KY := fun w0 => Classical.choose (hlift w0.1 w0.2)
   have hg : ∀ w0 : F.normSphere, g w0 ∈ FY.normSphere ∧ e.PointOver (g w0) w0.1 := fun w0 => Classical.choose_spec (hlift w0.1 w0.2)
-  letI tX : TopologicalSpace (LocalSeminorm Λ K) := F.topology
-  letI tY : TopologicalSpace (LocalSeminorm Λ KY) := FY.topology
+  let tX : TopologicalSpace (LocalSeminorm Λ K) := F.topology
+  let tY : TopologicalSpace (LocalSeminorm Λ KY) := FY.topology
   have hgc : Continuous g := by
     refine continuous_iInf_rng.2 (fun J => continuous_induced_rng.2 ?_)
     have heq : idealNorm FY.X J.1 ∘ g = idealNorm F.X (imageIdeal e J.1) ∘ Subtype.val := funext fun w0 =>
       idealNorm_image_eq hB hFN e J.2.1 (hg w0).2 (hg w0).1.1.1 (hg w0).1.1.2.2
     rw [heq]
-    refine Continuous.comp ?_ continuous_subtype_val
+    refine Continuous.comp ?_ continuous_subtypeVal
     exact continuous_iInf_dom (i := ⟨imageIdeal e J.1, hI K KY F FY e J.1 J.2.1 J.2.2, cosupportedIn_imageIdeal hB e J.2.1 J.2.2⟩)
       continuous_induced_dom
   have hO : IsOpen (g ⁻¹' UY) := hUY.preimage hgc

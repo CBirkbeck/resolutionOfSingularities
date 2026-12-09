@@ -9,6 +9,7 @@ variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
 namespace TubePoints
 
+omit [Desingularization.PerfectBaseField k] in
 theorem varsOfComplementInCube : ExistsGoodModelOnProductCube.VarsOfComplementInCube k := by
   intro A₀ Ac AU ι υ _ _ ic μ iU u N cp κ hc hU hκi hκμ
   classical

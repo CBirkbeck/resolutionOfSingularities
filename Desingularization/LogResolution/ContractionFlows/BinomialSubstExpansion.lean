@@ -7,10 +7,12 @@ namespace Desingularization.LogResolution.ArtinSchreierFlows.PowerVariableSubsti
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n p : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma subst_C {c : Fin n → MvPowerSeries (Fin n) P} (_h0 : HasSubst c) (x : P) :
     subst c (C x : MvPowerSeries (Fin n) P) = C x := by
   simp
 
+omit [IsUltrametricDist P] in
 lemma X_pow_eq_sum_choose_mul_pow_smul_X_add_subst (i : Fin n) {c : Fin n → MvPowerSeries (Fin n) P} (h0 : HasSubst c)
     {r : P} (hr : r ≠ 0) (W : MvPowerSeries (Fin n) P) (a : Fin p) :
     (X i : MvPowerSeries (Fin n) P) ^ (a : ℕ) = ∑ j : Fin p,

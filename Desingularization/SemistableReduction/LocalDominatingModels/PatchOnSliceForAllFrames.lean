@@ -7,6 +7,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
 open Desingularization.SemistableReduction.Cubes.OneVariableCubeSlices Desingularization.SemistableReduction.Cubes.ExistsSliceAtWallPoint in
+omit [Desingularization.PerfectBaseField k] in
 theorem existsPatchOnSliceForAllFrames_of_existsSimultaneousSlices (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (h2 : ExistsSimultaneousSlices k) : ExistsPatchOnSliceForAllFrames k := by
   intro A B i ι _ _ v N hc a b J s₁ s₂ M Ξ ha hb hJ hs₁ hs₂ hM hΞ
   obtain ⟨r, hr, hS⟩ := slicingBound_of_slicing L Fm C h2 A B i (v default) (N default) M a b s₁ s₂ Ξ (isOneVariableCube_of_isCube hc) hM
@@ -17,7 +18,7 @@ theorem existsPatchOnSliceForAllFrames_of_existsSimultaneousSlices (L : LocalAlg
   have hcf := Fm.cubeProperties A B i ι v N hc
   have hpi : A.idealNorm A.F.π w = Real.exp (-1) := hwL.2
   obtain ⟨u, hu, hres, huv⟩ := hcf.2.2.2.2.2.2.2.1 w hw (fun _ => Real.exp t) (fun a => by
-    rw [Unique.eq_default a, hpi, ← Real.exp_nat_mul]
+    rw [Unique.eq_default a, hpi, ← Real.exp_natCast_mul]
     exact ⟨Real.exp_le_exp.2 (by linarith), Real.exp_le_one_iff.2 ht1⟩)
   have huL : u ∈ B.F.link := by
     refine ⟨hu, ?_⟩
@@ -31,7 +32,7 @@ theorem existsPatchOnSliceForAllFrames_of_existsSimultaneousSlices (L : LocalAlg
   have hwall : u.v (v default) ^ M * A.idealNorm b w = A.idealNorm a w := by
     have hM' : (M : ℝ) ≠ 0 := by exact_mod_cast hM.ne'
     have : Real.exp t ^ M = A.idealNorm a w / A.idealNorm b w := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       have : (M : ℝ) * t = A.logNorm a w - A.logNorm b w := by
         show (M : ℝ) * ((A.logNorm a w - A.logNorm b w) / M) = _
         field_simp

@@ -19,6 +19,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 noncomputable def chartSectionHom {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : BoundaryZariskiChart p π U) : c.S →+* K' :=
   (algebraMap K K').comp ((c.A.val : c.A →ₐ[k] K).toRingHom.comp c.σ)
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem sectionValue_eq_chartSectionHom {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : BoundaryZariskiChart p π U) (s : c.S) :
     sectionValue (K' := K') c s = chartSectionHom (K' := K') c s := rfl
 

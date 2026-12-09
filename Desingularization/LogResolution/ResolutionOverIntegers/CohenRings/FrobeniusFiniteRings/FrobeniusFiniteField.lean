@@ -43,7 +43,7 @@ theorem isFrobeniusFinite_of_fg : FrobeniusFiniteStableUnderFiniteType.{u} := by
   classical
   intro p _ k K _ _ _ _ _ hfg hk
   obtain ⟨T, hT⟩ := hfg
-  haveI := finiteDimensional_of_isFrobeniusFinite hk
+  have := finiteDimensional_of_isFrobeniusFinite hk
   obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := pthPowerSubfield p k) (M := k)
   set S : Finset K := s.image (algebraMap k K) ∪ T with hSdef
   set E := IntermediateField.adjoin (pthPowerSubfield p K) (S : Set K) with hEdef
@@ -69,8 +69,8 @@ theorem isFrobeniusFinite_of_fg : FrobeniusFiniteStableUnderFiniteType.{u} := by
     refine eq_top_iff.2 fun x _ => ?_
     have : x ∈ E' := hE'top ▸ IntermediateField.mem_top
     exact this
-  haveI : FiniteDimensional (pthPowerSubfield p K) (⊤ : IntermediateField (pthPowerSubfield p K) K) := hEtop ▸ hfd
-  haveI : FiniteDimensional (pthPowerSubfield p K) K := IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+  have : FiniteDimensional (pthPowerSubfield p K) (⊤ : IntermediateField (pthPowerSubfield p K) K) := hEtop ▸ hfd
+  have : FiniteDimensional (pthPowerSubfield p K) K := IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
   exact isFrobeniusFinite_of_finiteDimensional
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusFiniteFiniteType

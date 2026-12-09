@@ -40,10 +40,10 @@ theorem one_le_valuation_sum_mul_pow_of_coeff_eq_one (L : Subfield Ω) {ζ a : �
   rw [not_le] at hlt
   have hp : p.Prime := Fact.out
   let ρ := IsLocalRing.residue w.valuationSubring
-  haveI : CharP (IsLocalRing.ResidueField w.valuationSubring) p := (CharP.charP_iff_prime_eq_zero hp).2 (by
+  have : CharP (IsLocalRing.ResidueField w.valuationSubring) p := (CharP.charP_iff_prime_eq_zero hp).2 (by
     rw [← map_natCast ρ, residue_eq_zero_iff_valuation_lt_one]; simp)
-  haveI : CharP (residueSubfield w L) p := (residueSubfield w L).subtype.charP (residueSubfield w L).subtype.injective p
-  haveI : ExpChar (residueSubfield w L) p := ExpChar.prime hp
+  have : CharP (residueSubfield w L) p := (residueSubfield w L).subtype.charP (residueSubfield w L).subtype.injective p
+  have : ExpChar (residueSubfield w L) p := ExpChar.prime hp
   let z : w.valuationSubring := ⟨ζ, hζ⟩
   have hzp : ∀ n : ℕ, w (ζ ^ n) ≤ 1 := fun n => by rw [map_pow]; exact pow_le_one₀ zero_le hζ
   have ha1 : w a ≤ 1 := by
@@ -67,7 +67,7 @@ theorem one_le_valuation_sum_mul_pow_of_coeff_eq_one (L : Subfield Ω) {ζ a : �
   let P : Polynomial (residueSubfield w L) := ∑ i ∈ range (p ^ j), monomial i (cb i)
   have hco : P.coeff i0 = cb i0 := by
     simp only [P, finsetSum_coeff, Polynomial.coeff_monomial_apply]
-    rw [Finset.sum_ite_eq' (range (p ^ j)) i0, if_pos (Finset.mem_range.2 hi0)]
+    rw [Finset.sum_ite_eq' (range (p ^ j)) i0, ite_eq_left (Finset.mem_range.2 hi0)]
   have hP0 : P ≠ 0 := fun h => by
     rw [h, coeff_zero] at hco
     have := (residue_eq_zero_iff_valuation_lt_one w ⟨c i0, (hc i0).2⟩).1 (congrArg Subtype.val hco.symm)
@@ -135,7 +135,7 @@ theorem valuation_coeff_lt_of_forall_valuation_eq_one [IsAlgClosed Ω] (p : ℕ)
   have hp : p.Prime := Fact.out
   set N := p * (N0 + i + 1) + 1 with hNdef
   have hN1 : (N : Ω) = 1 := by rw [hNdef]; push_cast; rw [CharP.cast_eq_zero Ω p]; ring
-  haveI : NeZero (N : Ω) := ⟨by rw [hN1]; exact one_ne_zero⟩
+  have : NeZero (N : Ω) := ⟨by rw [hN1]; exact one_ne_zero⟩
   have hdN : N0 + i < N := by have := hp.one_lt; nlinarith
   obtain ⟨ζ, hζr⟩ := IsAlgClosed.exists_root (cyclotomic N Ω) (degree_cyclotomic_pos N Ω (by omega)).ne'
   have hζ : IsPrimitiveRoot ζ N := isRoot_cyclotomic_iff.1 hζr
@@ -164,15 +164,15 @@ theorem valuation_coeff_lt_of_forall_valuation_eq_one [IsAlgClosed Ω] (p : ℕ)
         ← Finset.mul_sum, RootOfUnityAverage.sum_range_pow_pow_eq_ite hζ]
       by_cases hmi : m = i
       · subst hmi
-        rw [if_pos (by rw [Nat.sub_add_cancel (by omega)]), if_pos rfl, hN1, mul_one]
-      · rw [if_neg, if_neg hmi, mul_zero]
+        rw [ite_eq_left (by rw [Nat.sub_add_cancel (by omega)]), ite_eq_left rfl, hN1, mul_one]
+      · rw [ite_eq_right, ite_eq_right hmi, mul_zero]
         rintro ⟨d, hd⟩
         rcases d with _ | _ | d
         · omega
         · omega
         · have : N * (d + 1 + 1) = N * d + N + N := by ring
           omega
-    rw [Finset.sum_congr rfl this, Finset.sum_ite_eq' (range N) i, if_pos (Finset.mem_range.2 (by omega))]
+    rw [Finset.sum_congr rfl this, Finset.sum_ite_eq' (range N) i, ite_eq_left (Finset.mem_range.2 (by omega))]
   rw [e]
   refine w.map_sum_lt hB.ne' fun t _ => ?_
   have h1 : w (ζ ^ t) = 1 := by rw [map_pow, hwζ, one_pow]

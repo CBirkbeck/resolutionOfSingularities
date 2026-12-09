@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.CubeTranslations.ChainPreservesAdjoin
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem chainPreservesAdjoinCube_of_coeffPreservationProperties (hPt : Desingularization.SemistableReduction.BirationalAlgebra.SeminormPointProperties k) (hMod : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties k) (hCh : Desingularization.SemistableReduction.BallFamilies.PresentationChainWordProperties k)
     (hK : Desingularization.SemistableReduction.BallFamilies.CoeffPreservationProperties k) : ChainPreservesAdjoinCube k := by
   intro A₀ Ac ι _ ic μ η Ξ J₀ Q hIn X A₁ i₁ v η₁ κ hcube hG hκi hκμ s R l hs hCn hW hκR γ q hq

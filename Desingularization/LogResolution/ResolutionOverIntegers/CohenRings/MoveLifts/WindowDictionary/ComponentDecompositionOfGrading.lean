@@ -102,8 +102,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
         exact hAc R' hR'A R hR1.1 hR1.2 hle
     by_contra hne
     rw [not_or] at hne
-    obtain ⟨Ra, hRaA, hRa⟩ := Set.nonempty_iff_ne_empty.2 hne.1
-    obtain ⟨Rb, hRbB, hRb⟩ := Set.nonempty_iff_ne_empty.2 hne.2
+    obtain ⟨Ra, hRaA, hRa⟩ := Set.ne_empty_iff_nonempty.1 hne.1
+    obtain ⟨Rb, hRbB, hRb⟩ := Set.ne_empty_iff_nonempty.1 hne.2
     have key := hCconn i (fun R => R ∈ A) hinv Ra ((hmem Ra).1 hRa) Rb ((hmem Rb).1 hRb) hRaA
     exact Set.disjoint_left.1 hdis key hRbB
 

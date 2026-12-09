@@ -115,7 +115,7 @@ theorem outerDecompositionSnc : OuterDecompositionSnc.{u} := by
         · simp [t1] at h1
         · by_cases t2 : stalkIdeal (P j') x = ⊤
           · simp [t2] at h2
-          · simp only [t1, t2, if_false, Option.some.injEq] at h1 h2
+          · simp only [t1, t2, ite_false, Option.some.injEq] at h1 h2
             have hσ : σ j = σ j' := Sum.inl_injective (h1.trans h2.symm)
             by_contra hne
             have hne' : j ≠ j' := fun e => hne (by rw [e])
@@ -133,7 +133,7 @@ theorem outerDecompositionSnc : OuterDecompositionSnc.{u} := by
     · rintro (j | e) c h1
       · by_cases t1 : stalkIdeal (P j) x = ⊤
         · simp [t1] at h1
-        · simp only [t1, if_false, Option.some.injEq] at h1
+        · simp only [t1, ite_false, Option.some.injEq] at h1
           subst h1
           exact (key j).resolve_left t1
       · exact absurd e.2 (by simp)

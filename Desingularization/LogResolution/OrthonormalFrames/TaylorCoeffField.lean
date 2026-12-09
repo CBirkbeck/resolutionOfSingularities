@@ -56,6 +56,7 @@ lemma charP_coeffField [CharP k p] [Fact p.Prime] : CharP Y.T.K' p := by
   rw [CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)]
   exact Subtype.ext (by simp)
 
+omit [IsUltrametricDist P] in
 lemma exists_ne_zero_norm_lt {H : Type u} [NormedField H] (T : G.E →+* H) (hT : ∀ x, ‖T x‖ = ‖x‖) (hb : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) :
     ∀ ε : ℝ, 0 < ε → ∃ c : H, c ≠ 0 ∧ ‖c‖ < ε := by
   intro ε hε
@@ -65,6 +66,7 @@ lemma exists_ne_zero_norm_lt {H : Type u} [NormedField H] (T : G.E →+* H) (hT 
   refine ⟨T (G.ψ (algebraMap P G.O a)), fun h0 => ?_, by rw [hn]; linarith⟩
   rw [h0, norm_zero] at hn; linarith
 
+omit [IsUltrametricDist P] in
 lemma charP_of_ringHom_gaussField [CharP k p] [Fact p.Prime] {H : Type u} [Field H] (T : G.E →+* H) : CharP H p := by
   have := charP_gaussField (k := k) G
   rw [CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime), ← map_natCast T, CharP.cast_eq_zero, map_zero]
@@ -140,6 +142,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K} {hj : j ≤ n} {κ : QuotientKind}
   (Y : DescentLevel p η t j hj κ) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [IsUltrametricDist P] in
 lemma norm_embedding_algebraMap (a : P) : ‖G.ψ (algebraMap P G.O a)‖ = ‖a‖ := by
   rw [G.iso, coe_algebraMap_boundedSubalgebra, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]
 
@@ -148,7 +151,7 @@ theorem exists_bigIsometricExtension_ringEquiv (hBE : ExistsBigIsometricExtensio
     ∃ (E : BigIsometricExtension k P) (jj : H →+* E.Q) (γ : E.Q ≃+* E.Q), IsIsometric jj ∧ IsIsometric γ ∧
       (∀ x : P, E.i x = jj (T₁ (G.ψ (algebraMap P G.O x)))) ∧
       ∀ x : Y.T.K', γ (E.i x) = jj (T₁ (compTaylorHom Y G x)) := by
-  letI alg : Algebra k H := (((T₁.comp G.ψ).comp (algebraMap P G.O)).comp (algebraMap k P)).toAlgebra
+  let alg : Algebra k H := (((T₁.comp G.ψ).comp (algebraMap P G.O)).comp (algebraMap k P)).toAlgebra
   obtain ⟨Q, nfQ, umQ, algQ, jj, hbigQ, hisoJ, hcard⟩ := hBE H (fun c hc => by
       rw [RingHom.algebraMap_toAlgebra]
       simp only [RingHom.comp_apply]

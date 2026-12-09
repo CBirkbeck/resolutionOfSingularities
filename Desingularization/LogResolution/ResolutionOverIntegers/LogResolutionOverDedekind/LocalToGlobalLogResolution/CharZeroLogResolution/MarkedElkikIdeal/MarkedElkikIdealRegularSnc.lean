@@ -19,7 +19,7 @@ theorem pderivOverPowerSeries_X (κ : Type u) [Field κ] (m N : ℕ) (k : Fin m 
   · simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.HironakaCharZero.pderivOverPowerSeries, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.HironakaCharZero.extendDerMvPolynomial_X, Pi.single_apply, Sum.inr.injEq]
     by_cases h : j = i
     · subst h; simp
-    · rw [if_neg h, if_neg (fun h' => h h'.symm)]
+    · rw [ite_eq_right h, ite_eq_right (fun h' => h h'.symm)]
 
 theorem intDerivation_sum_mul_sub_sum_mul_mem {R : Type u} [CommRing R] (d : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.HironakaCharZero.IntDerivation R) (q : Ideal R) {n : ℕ} (a F : Fin n → R)
     (hF : ∀ i, F i ∈ q) : d.1 (∑ i, a i * F i) - ∑ i, a i * d.1 (F i) ∈ q := by
@@ -119,10 +119,10 @@ theorem markedElkikIdealNotLeOfRegularSnc : MarkedElkikIdealNotLeOfRegularSnc.{u
           have hi1 : σ (I.equivFin ⟨i0, hi0⟩) = i0 := by simp only [σ, Equiv.symm_apply_apply]
           have h4 : ∑ i, b i * (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.HironakaCharZero.pderivOverPowerSeries κ m₀ N (Sum.inr (col i0))).1 (x (σ i)) = b (I.equivFin ⟨i0, hi0⟩) := by
             rw [Finset.sum_eq_single (I.equivFin ⟨i0, hi0⟩)]
-            · rw [hi1]; simp only [x, pderivOverPowerSeries_X, if_true, mul_one]
+            · rw [hi1]; simp only [x, pderivOverPowerSeries_X, ite_true, mul_one]
             · intro i _ hi
               simp only [x, pderivOverPowerSeries_X]
-              rw [if_neg, mul_zero]
+              rw [ite_eq_right, mul_zero]
               intro h5
               exact hi (hσ ((hcol (Sum.inr.inj h5)).symm.trans hi1.symm))
             · simp
@@ -132,7 +132,7 @@ theorem markedElkikIdealNotLeOfRegularSnc : MarkedElkikIdealNotLeOfRegularSnc.{u
         · have h4 : ∑ i, b i * (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.HironakaCharZero.pderivOverPowerSeries κ m₀ N k).1 (x (σ i)) = 0 := by
             refine Finset.sum_eq_zero fun i _ => ?_
             simp only [x, pderivOverPowerSeries_X]
-            rw [if_neg, mul_zero]
+            rw [ite_eq_right, mul_zero]
             rintro rfl
             exact hkS ⟨_, ⟨σ i, Finset.mem_coe.2 (hσI i), rfl⟩, rfl⟩
           rw [h4, sub_zero]

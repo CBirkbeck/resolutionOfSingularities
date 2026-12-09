@@ -18,6 +18,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.Chart
 variable (V : PerfectCompleteValuation p O) (hN : UntiltNormIsValuation V)
 include hN
 
+omit hN in
 theorem v_eq_one_of_isUnit {u : O} (hu : IsUnit u) : V.v u = 1 := by
   obtain ⟨u', hu'⟩ := hu.exists_right_inv
   apply le_antisymm (V.le_one u)
@@ -70,7 +71,7 @@ theorem sameLeadingTerm_of_untiltNorm_sub_lt {ξ ξ' : WittVector p O} (hξ : Is
     SameLeadingTerm V ξ ξ' (WittVector.teichmuller p τ * w) x' := by
   have hτv : 0 < V.v τ := pos_iff_ne_zero.2 (fun h0 => hτ (V.eq_zero _ h0))
   have hw0 : V.v (w.coeff 0) = 1 :=
-    v_eq_one_of_isUnit V hN (by rw [← WittVector.constantCoeff_apply]; exact hw.map _)
+    v_eq_one_of_isUnit V (by rw [← WittVector.constantCoeff_apply]; exact hw.map _)
   have hvb : V.v (τ * w.coeff 0) = V.v τ := by rw [map_mul, hw0, mul_one]
   have hd : WittVector.teichmuller p τ * w - WittVector.teichmuller p (τ * w.coeff 0) =
       WittVector.teichmuller p τ * (w - WittVector.teichmuller p (w.coeff 0)) := by
@@ -187,10 +188,10 @@ theorem openBallIffSameLeadingTerms (V : PerfectCompleteValuation p O) (n : ℕ)
     (fun i hi => ne_zero_of_prod_pow_ne_zero hj.2.1 i (C.α_pos i hi))
   · intro i hi
     obtain ⟨w, hw, he⟩ := hj.1 i hi
-    simp only [StrictLogChart.logFactor, if_pos hi, he]
+    simp only [StrictLogChart.logFactor, ite_eq_left hi, he]
     exact untiltNorm_teichmuller_mul_unit V hN hξ' _ hw
   · intro i hi
-    simp only [StrictLogChart.logFactor, if_neg hi, map_one]
+    simp only [StrictLogChart.logFactor, ite_eq_right hi, map_one]
     exact (hN _ hξ').2.2.2.2.2.2.2.2.2.1 1 isUnit_one
   · intro i
     exact v_coeff_zero_lt_one_of_untiltNorm_lt_one V hN hξ' _ ((BallRadius.untiltNorm_le_of_mem_span V (hs (C.coord i))).trans_lt hϖ)

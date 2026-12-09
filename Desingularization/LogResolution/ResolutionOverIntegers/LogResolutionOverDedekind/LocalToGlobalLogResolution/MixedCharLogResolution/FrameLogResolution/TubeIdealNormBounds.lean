@@ -22,12 +22,14 @@ theorem one_not_mem_pullback_of_isCentredAt (hP : ValuativePointProperties k) (h
     rwa [Real.exp_zero] at this
   linarith
 
+omit [FaithfulSMul k K] in
 theorem toFun_le_idealNorm {W : PointSpace k K} {J : IdealSheaf k K} {w : LocalSeminorm k K} {R : Subalgebra k K} (hR : R ∈ W) (c : w.IsCentredAt R)
     (hJ : ∀ R', J R' ⊆ R') {g : K} (hg : g ∈ J R) : w.v g ≤ idealNorm W J w := by
   refine le_csSup ⟨1, ?_⟩ ⟨R, hR, c, g, hg, rfl⟩
   rintro t ⟨R', -, c', f, hf, rfl⟩
   exact (c'.2 f (hJ R' hf)).1
 
+omit [FaithfulSMul k K] in
 theorem toFun_prod (w : LocalSeminorm k K) {ι : Type*} (s : Finset ι) (g : ι → K) (h : ∀ i ∈ s, g i ∈ w.R) :
     w.v (∏ i ∈ s, g i) = ∏ i ∈ s, w.v (g i) := by
   classical
@@ -38,6 +40,7 @@ theorem toFun_prod (w : LocalSeminorm k K) {ι : Type*} (s : Finset ι) (g : ι 
       w.mul _ (h a (Finset.mem_insert_self a s)) _ (prod_mem fun i hi => h i (Finset.mem_insert_of_mem hi)),
       ih fun i hi => h i (Finset.mem_insert_of_mem hi)]
 
+omit [FaithfulSMul k K] in
 theorem toFun_eq_zero_of_mem_spanIn (w : LocalSeminorm k K) {A : Subalgebra k K} (hA : A ≤ w.R) {T : Set K} (hT : T ⊆ A)
     (h : ∀ g ∈ T, w.v g = 0) {x : K} (hx : x ∈ spanIn A T) : w.v x = 0 := by
   have hx' : x ∈ Submodule.span A T := hx
@@ -81,7 +84,7 @@ theorem exists_forall_le_exp_not_mem_of_isCompact {α : Type*} [TopologicalSpace
     exact ⟨⟨x, hxS⟩, hanti hν' ((hmt _ _).2 ⟨hxC, hxf⟩)⟩
   have hcl : ∀ ν, IsClosed (t ν) := by
     intro ν
-    refine (hC.preimage continuous_subtype_val).inter (isClosed_biInter fun i hi => ?_)
+    refine (hC.preimage continuous_subtypeVal).inter (isClosed_biInter fun i hi => ?_)
     exact isClosed_le (continuousOn_iff_continuous_domRestrict.1 (hf i hi)) continuous_const
   obtain ⟨x, hx⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed t
     hanti.directed_ge hne (fun ν => (hcl ν).isCompact) hcl

@@ -8,13 +8,16 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma continuous_of_isIsometric {g : P →+* P} (hg : IsIsometric g) : Continuous g :=
   AddMonoidHomClass.continuous_of_bound g 1 (fun x => by rw [hg x, one_mul])
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_monomialSubst (g : P →+* P) (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) :
     map g (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => map g (τ m)) I := by
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst]; rw [map_finsuppProd]; simp only [map_pow]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_evalMonomial (g : P →+* P) (a : Fin j → P) (I : Fin j →₀ ℕ) :
     g (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => g (a m)) I := by
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval]; rw [map_finsuppProd]; simp only [map_pow]
@@ -32,6 +35,7 @@ lemma map_evalAt {g : P →+* P} (hg : IsIsometric g) {x : Fin j → P} (hx : De
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.summable_coeff_mul_monomialEval hx hF).map_tsum g (continuous_of_isIsometric hg)]
   congr 1; ext I; rw [map_mul, map_evalMonomial, coeff_map]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_translate (g : P →+* P) (x : Fin j → P) (m : Fin j) :
     map g (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst x m) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst (fun m => g (x m)) m := by
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst, map_add, map_C, map_X]

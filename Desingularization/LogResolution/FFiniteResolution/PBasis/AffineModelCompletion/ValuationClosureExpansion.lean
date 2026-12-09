@@ -84,7 +84,7 @@ theorem exists_sum_pMonomial_of_mem_valuationClosure (hcw : IsCompleteValuation 
       simp_rw [e, mul_sub, Finset.sum_sub_distrib]
       ring
     have h1 : w (f - F n) < η := lt_trans (hfF n) (hN2 n (le_max_right _ _))
-    have h2 := valuation_sum_mul_pow_le w T (fun I => ((comp n I : L) : Ω) - a I) δ (min_le_right _ _)
+    have h2 := valuation_sum_mul_pow_le (p := p) w T (fun I => ((comp n I : L) : Ω) - a I) δ (min_le_right _ _)
       (fun I => (hN1 n (le_max_left _ _) I).le)
     have h3 : (∑ I, w (T I)) * δ < η := by
       calc (∑ I, w (T I)) * δ ≤ B * δ := mul_le_mul_of_nonneg_right (by rw [hBdef]; exact le_self_add) zero_le

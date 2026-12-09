@@ -6,6 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem coe_mem_spanIn_of_mem_ideal_span {R : Subalgebra k K} {S : Set K} {x : R} (hx : x ∈ Ideal.span {y : R | (y : K) ∈ S}) :
     (x : K) ∈ spanIn R S := by
   unfold spanIn

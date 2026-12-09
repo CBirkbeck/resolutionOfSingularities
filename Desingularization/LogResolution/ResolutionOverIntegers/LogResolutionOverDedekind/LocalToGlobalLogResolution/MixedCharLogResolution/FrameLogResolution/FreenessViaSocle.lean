@@ -16,8 +16,7 @@ lemma one_tmul_eq_zero_iff_mem_maximalIdeal_smul_top {M : Type u} [AddCommGroup 
 
 lemma exists_one_tmul_eq {M : Type u} [AddCommGroup M] [Module R M] (t : ResidueField R ⊗[R] M) :
     ∃ y : M, (1 : ResidueField R) ⊗ₜ[R] y = t := by
-  induction t using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
+  induction t using TensorProduct.inductionOn with
   | tmul a y =>
     obtain ⟨r, rfl⟩ := IsLocalRing.residue_surjective a
     refine ⟨r • y, ?_⟩

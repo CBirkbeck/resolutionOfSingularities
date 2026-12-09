@@ -8,6 +8,7 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma le_of_isNormal_of_dominates (hB : SubalgebraSpecProperties k) (hI : IdealSheafProperties k) (hV : VarietyProperties k) (hN : NormalizedBlowupProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K}
     {N M : ℕ} {a b : IdealSheaf k A.K} {Ξ : IdealSheaf k B.K} (hc : IsCubeOneVariable A B i μ N) (hM : 0 < M) (hΞ : IsCoherentIdeal B.space Ξ)
     {R₀ : Subalgebra k A.K} (hR₀U : R₀ ∈ quotientOpen A N M a b) {f₀ g₀ : A.K} (hf0 : f₀ ≠ 0) (hg0 : g₀ ≠ 0)

@@ -126,7 +126,7 @@ lemma sum_mem_centerLocalization {ι : Type} (s : Finset ι) (f : ι → Ω) (hf
     ∑ i ∈ s, f i ∈ Desingularization.LogResolution.LocalMonomialization.centerLocalization w B :=
   Finset.sum_induction f (· ∈ Desingularization.LogResolution.LocalMonomialization.centerLocalization w B) (fun _ _ ha hb => add_mem_centerLocalization w ha hb) (zero_mem_centerLocalization w) hf
 
-lemma mem_adicSeriesSet_of_tendsto (hζ : ζ ∈ B) (z e : ℕ → Ω) (hz0 : z 0 ∈ adicSeriesSet w B ζ) (he : ∀ N, e N ∈ adicSeriesSet w B ζ)
+lemma mem_adicSeriesSet_of_tendsto (_ : ζ ∈ B) (z e : ℕ → Ω) (hz0 : z 0 ∈ adicSeriesSet w B ζ) (he : ∀ N, e N ∈ adicSeriesSet w B ζ)
     (hstep : ∀ N, z (N + 1) - z N = ζ ^ N * e N) (L : Ω) (hL : ∀ K, w (L - z K) ≤ w ζ ^ K) :
     L ∈ adicSeriesSet w B ζ := by
   obtain ⟨r0, hr0, hb0⟩ := hz0
@@ -346,7 +346,7 @@ lemma inv_mem_adicSeriesSet (hB : ∀ f ∈ B, w f ≤ 1) (hζ : ζ ∈ B) (hζ0
   have hG : (1 + ζ * y)⁻¹ ∈ adicSeriesSet w B ζ := by
     refine mem_adicSeriesSet_of_tendsto w hζ (fun K => ∑ k ∈ Finset.range K, (-(ζ * y)) ^ k) (fun K => (-y) ^ K)
       (by simpa using mem_adicSeriesSet_of_mem_centerLocalization w hB (zero_mem_centerLocalization w))
-      (fun K => ?_) (fun K => by rw [Finset.sum_range_succ]; try ring) _ (fun K => ?_)
+      (fun K => ?_) (fun K => by rw [Finset.sum_range_succ]; ring) _ (fun K => ?_)
     · induction K with
       | zero => simpa using mem_adicSeriesSet_of_mem_centerLocalization w hB (mem_centerLocalization w B.one_mem)
       | succ K ih => rw [pow_succ]; exact mul_mem_adicSeriesSet w hB hζ ih (neg_mem_adicSeriesSet w hyS)

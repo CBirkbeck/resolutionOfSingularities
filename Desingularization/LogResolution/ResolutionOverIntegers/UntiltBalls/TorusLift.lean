@@ -19,6 +19,7 @@ noncomputable def twistComponent (c : Fin J → (WittVector p O)ˣ) (j : S →+*
   (AddMonoidHom.mulLeft (character c v : WittVector p O)).comp
     ((j : S →+ WittVector p O).comp (𝒜 v).subtype)
 
+omit [CharP O p] [PerfectRing O p] [GradedRing 𝒜] in
 theorem twistComponent_apply (c : Fin J → (WittVector p O)ˣ) (j : S →+* WittVector p O)
     (v : Fin J → ℤ) (x : 𝒜 v) :
     twistComponent 𝒜 c j v x = (character c v : WittVector p O) * j x := rfl

@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isUnitIn_div_laurentMonomial (L : CommutativeAlgebraHypotheses k) {π : IdealSheaf k K} {A3 y' : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ}
     {Q : AddSubmonoid (Fin r → ℤ)} {yy : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
     (hLC : IsLogChart π A3 e Q yy W a₀) (hy' : y' ∈ spec A3) :
@@ -26,6 +27,7 @@ theorem exists_isUnitIn_div_laurentMonomial (L : CommutativeAlgebraHypotheses k)
   rw [key]
   exact LogBlowupPoints.isUnitIn_mul hbu (LogBlowupPoints.isUnitIn_inv h1)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem laurentMonomial_mem_and_mem_radicalIn {π : IdealSheaf k K} {A3 y' : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ}
     {Q : AddSubmonoid (Fin r → ℤ)} {yy : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
     (hB : SubalgebraSpecProperties k) (hLC : IsLogChart π A3 e Q yy W a₀) (hy' : y' ∈ spec A3) (hπy' : π y' ⊆ y') :

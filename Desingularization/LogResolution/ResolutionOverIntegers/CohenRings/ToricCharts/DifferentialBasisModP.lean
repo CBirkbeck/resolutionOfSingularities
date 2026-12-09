@@ -26,11 +26,11 @@ theorem isUnit_of_isUnit_quotientMk_of_le_jacobson {I : Ideal S} (hI : I ≤ (�
   obtain ⟨b, hb⟩ := ha.exists_right_inv
   obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective b
   rw [← map_mul, ← (Ideal.Quotient.mk I).map_one, Ideal.Quotient.eq] at hb
-  exact isUnit_of_mul_isUnit_left (Ideal.isUnit_of_sub_one_mem_jacobson_bot _ (hI hb))
+  exact isUnit_of_mul_isUnit_left (Ideal.isUnit_of_sub_one_mem_jacobson _ (Ideal.jacobson_bot.le (hI hb)))
 
 theorem map_mem_jacobson_bot_of_surjective {T : Type*} [CommRing T] (f : S →+* T) (hf : Function.Surjective f) (x : S)
     (hx : x ∈ (⊥ : Ideal S).jacobson) : f x ∈ (⊥ : Ideal T).jacobson := by
-  rw [Ideal.mem_jacobson_bot] at hx ⊢
+  rw [Ideal.jacobson_bot, Ring.mem_jacobson_iff] at hx ⊢
   intro y
   obtain ⟨y, rfl⟩ := hf y
   have := (hx y).map f
@@ -108,8 +108,8 @@ theorem span_kaehlerD_eq_top_of_span_quotient (x : B) (hx0 : D R B x = 0) (hxj :
     have h2 := congrArg (TensorProduct.quotTensorEquivQuotSMul Ω[B⁄R] I) (hker _ h1)
     rw [TensorProduct.quotTensorEquivQuotSMul_mk_one_tmul, map_zero, Submodule.Quotient.mk_eq_zero] at h2
     exact Submodule.mem_sup.mpr ⟨σ, hσ, ω - σ, h2, add_sub_cancel σ ω⟩
-  exact eq_top_iff.mpr (Submodule.le_of_le_smul_of_le_jacobson_bot hfg
-    ((Ideal.span_singleton_le_iff_mem _).mpr hxj) hle)
+  exact eq_top_iff.mpr (Submodule.le_of_le_smul_of_le_jacobson hfg
+    ((((Ideal.span_singleton_le_iff_mem _).mpr hxj)).trans_eq Ideal.jacobson_bot) hle)
 
 end
 

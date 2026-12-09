@@ -10,6 +10,7 @@ noncomputable def evalCoeffsRingHom (τ : K →+* MvPowerSeries σ K) : MvPowerS
   eval₂Hom (φ := τ) (a := X) continuous_of_discreteTopology
     (HasSubst.X (S := K) (σ := σ)).hasEval
 
+omit [Finite σ] in
 theorem coeff_evalCoeffsRingHom [DecidableEq σ] (τ : K →+* MvPowerSeries σ K) (F : MvPowerSeries σ K) (d : σ →₀ ℕ) :
     coeff d (evalCoeffsRingHom τ F) = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal d, coeff p.1 (τ (coeff p.2 F)) := by
   let : UniformSpace K := ⊥
@@ -25,7 +26,7 @@ theorem coeff_evalCoeffsRingHom [DecidableEq σ] (τ : K →+* MvPowerSeries σ 
   have hs2 : HasSum f (∑ e ∈ (Finset.HasAntidiagonal.antidiagonal d).image Prod.snd, f e) := by
     apply hasSum_sum_of_ne_finset_zero
     intro e he
-    rw [hfe, if_neg]
+    rw [hfe, ite_eq_right]
     intro hle
     apply he
     rw [Finset.mem_image]
@@ -34,7 +35,7 @@ theorem coeff_evalCoeffsRingHom [DecidableEq σ] (τ : K →+* MvPowerSeries σ 
   rw [this, Finset.sum_image]
   · refine Finset.sum_congr rfl fun p hp => ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
-    rw [hfe, if_pos (by rw [← hp]; exact le_add_self)]
+    rw [hfe, ite_eq_left (by rw [← hp]; exact le_add_self)]
     congr 2
     rw [← hp, add_tsub_cancel_right]
   · intro p hp q hq hpq
@@ -44,6 +45,7 @@ theorem coeff_evalCoeffsRingHom [DecidableEq σ] (τ : K →+* MvPowerSeries σ 
       rw [hpq] at this; exact add_right_cancel this
     · exact hpq
 
+omit [Finite σ] in
 theorem evalCoeffsRingHom_eq_linearExtension (τ : K →+* MvPowerSeries σ K) (F : MvPowerSeries σ K) : evalCoeffsRingHom τ F = linearExtension (⇑τ) F := by
   classical
   ext d
@@ -57,14 +59,17 @@ section
 universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {σ : Type} [Finite σ]
 
+omit [Finite σ] in
 theorem evalCoeffsRingHom_C (τ : K →+* MvPowerSeries σ K) (f : K) : evalCoeffsRingHom τ (C f) = τ f := by
   let : UniformSpace K := ⊥
   simp only [evalCoeffsRingHom]; rw [coe_eval₂Hom, eval₂_C]
 
+omit [Finite σ] in
 theorem evalCoeffsRingHom_X (τ : K →+* MvPowerSeries σ K) (i : σ) : evalCoeffsRingHom τ (X i) = X i := by
   let : UniformSpace K := ⊥
   simp only [evalCoeffsRingHom]; rw [coe_eval₂Hom, eval₂_X]
 
+omit [Finite σ] in
 theorem exists_linearExtension_algEquiv (τ : SeriesAlgHom k K σ) (hτ : IsDeformation (⇑τ)) :
     ∃ θ : MvPowerSeries σ K ≃ₐ[k] MvPowerSeries σ K, (∀ F, θ F = linearExtension (⇑τ) F) ∧ (∀ i, θ (X i) = X i) ∧
       (∀ f, θ (C f) = τ f) ∧ (∀ F, constantCoeff (θ F) = constantCoeff F) ∧

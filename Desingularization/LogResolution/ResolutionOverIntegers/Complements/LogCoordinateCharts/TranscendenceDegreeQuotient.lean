@@ -31,6 +31,7 @@ attribute [local instance] FractionRing.liftAlgebra
 
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] {L : Type u} [Field L] [Algebra Λ L] [FaithfulSMul Λ L]
 
+omit [IsDomain Λ] in
 theorem fg_adjoin_fractionRing {A : Subalgebra Λ L} (hA : A.FG) : (Algebra.adjoin (FractionRing Λ) (A : Set L)).FG := by
   obtain ⟨s, hs⟩ := hA
   refine ⟨s, le_antisymm (Algebra.adjoin_mono ?_) (Algebra.adjoin_le ?_)⟩

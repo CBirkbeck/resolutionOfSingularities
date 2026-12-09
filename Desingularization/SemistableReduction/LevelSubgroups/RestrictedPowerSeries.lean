@@ -11,6 +11,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 theorem completeSpace_of_sphericallyComplete (h : Desingularization.AbsorbingWords.SphericallyComplete P) : CompleteSpace P := by
   refine Metric.complete_of_cauchySeq_tendsto fun u hu => ?_
   choose M hM using fun n : ℕ => Metric.cauchySeq_iff'.1 hu (1 / ((n : ℝ) + 1)) (by positivity)
@@ -29,6 +30,7 @@ noncomputable def evalAt (f : PowerSeries P) (t : P) : P := ∑' m : ℕ, PowerS
 
 def IsRestricted (f : PowerSeries P) : Prop := Tendsto (fun m => ‖PowerSeries.coeff m f‖) atTop (𝓝 0)
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_mul_pow_le {f : PowerSeries P} {t : P} (ht : ‖t‖ ≤ 1) (m : ℕ) :
     ‖PowerSeries.coeff m f * t ^ m‖ ≤ ‖PowerSeries.coeff m f‖ := by
   rw [norm_mul, norm_pow]
@@ -50,6 +52,7 @@ lemma isRestricted_add {f g : PowerSeries P} (hf : IsRestricted f) (hg : IsRestr
   simp only [map_add]
   exact IsUltrametricDist.norm_add_le_max _ _
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_neg {f : PowerSeries P} (hf : IsRestricted f) : IsRestricted (-f) := by
   unfold IsRestricted at *
   simpa using hf
@@ -73,11 +76,13 @@ lemma evalAt_sub [CompleteSpace P] {f g : PowerSeries P} (hf : IsRestricted f) (
     evalAt (f - g) t = evalAt f t - evalAt g t := by
   rw [sub_eq_add_neg, evalAt_add hf (isRestricted_neg hg) ht, evalAt_neg, sub_eq_add_neg]
 
+omit [IsUltrametricDist P] in
 lemma evalAt_C (c : P) (t : P) : evalAt (PowerSeries.C c) t = c := by
   unfold evalAt
   rw [tsum_eq_single 0 (fun m hm => by simp [PowerSeries.coeff_C, hm])]
   simp
 
+omit [IsUltrametricDist P] in
 lemma evalAt_one (t : P) : evalAt (1 : PowerSeries P) t = 1 := by
   simpa using evalAt_C (1 : P) t
 

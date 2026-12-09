@@ -5,11 +5,13 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension IsLoca
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem coe_mem_nonUnitsIn_iff (R : Subalgebra k K) [IsLocalRing R] (x : R) :
     (x : K) ∈ nonUnitsIn R ↔ x ∈ maximalIdeal R := by
-  simp only [nonUnitsIn, Set.mem_setOf_eq, NormalAffineChart.isUnitIn_iff_isUnit, SetLike.coe_mem, true_and, mem_maximalIdeal,
+  simp only [nonUnitsIn, Set.mem_ofPred_eq, NormalAffineChart.isUnitIn_iff_isUnit, SetLike.coe_mem, true_and, mem_maximalIdeal,
     mem_nonunits_iff]
 
+omit [FaithfulSMul k K] in
 theorem nonUnitsIn_eq_image_maximalIdeal (R : Subalgebra k K) [IsLocalRing R] :
     nonUnitsIn R = ((↑) : R → K) '' (maximalIdeal R : Set R) := by
   ext f
@@ -19,12 +21,14 @@ theorem nonUnitsIn_eq_image_maximalIdeal (R : Subalgebra k K) [IsLocalRing R] :
   · rintro ⟨x, hx, rfl⟩
     exact (coe_mem_nonUnitsIn_iff R x).2 hx
 
+omit [FaithfulSMul k K] in
 theorem spanIn_image_coe (R : Subalgebra k K) (T : Set R) :
     spanIn R (((↑) : R → K) '' T) = ((↑) : R → K) '' (Ideal.span T : Set R) := by
   unfold spanIn
   have h : (((↑) : R → K)) = (Algebra.linearMap R K : R → K) := rfl
   rw [h, Submodule.span_image, Submodule.map_coe]
 
+omit [FaithfulSMul k K] in
 theorem image_coe_preimage_eq_of_subset (R : Subalgebra k K) (S : Set K) (hS : S ⊆ R) :
     ((↑) : R → K) '' {x : R | (x : K) ∈ S} = S := by
   ext x
@@ -34,6 +38,7 @@ theorem image_coe_preimage_eq_of_subset (R : Subalgebra k K) (S : Set K) (hS : S
   · intro hx
     exact ⟨⟨x, hS hx⟩, hx, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_or_eq_zero_nonUnitsIn_eq_spanIn_union (R : Subalgebra k K) [IsLocalRing R] [IsNoetherianRing R] (Mk Hk : Set K) {c : ℕ}
     (y : Fin c → K) (hM : Mk ⊆ nonUnitsIn R) (hH : Hk ⊆ nonUnitsIn R) (hy : ∀ i, y i ∈ nonUnitsIn R)
     (h1 : nonUnitsIn R = spanIn R (Mk ∪ Set.range y)) (h2 : nonUnitsIn R = spanIn R Hk) :

@@ -41,7 +41,7 @@ theorem exists_lt_one_norm_le_of_isArtinSchreierTower {p : ℕ} (hp : 2 ≤ p) {
       rw [hι] at h3
       exact h3.trans (le_max_right _ _)
     · have h2 := htb m
-      simp only [artinSchreierMap, if_neg hm] at h2
+      simp only [artinSchreierMap, ite_eq_right hm] at h2
       exact h2.trans (le_max_left _ _)
 
 theorem exists_pos_le_norm_sub_of_isArtinSchreierTower {p : ℕ} [Fact p.Prime] {r : ℕ} {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (h : IsArtinSchreierTower p r W) :
@@ -72,7 +72,7 @@ theorem exists_pos_le_norm_sub_of_isArtinSchreierTower {p : ℕ} [Fact p.Prime] 
         rcases eq_or_ne m a with rfl | hm
         · exact hya
         · have := congrFun htt m
-          simpa only [artinSchreierMap, if_neg hm] using this
+          simpa only [artinSchreierMap, ite_eq_right hm] using this
       have heqa := congrFun htt a
       simp only [artinSchreierMap] at heqa
       have h1 := norm_sub_eq_of_pow_sub_mul_eq heqa hya
@@ -86,11 +86,13 @@ theorem exists_pos_le_norm_sub_of_isArtinSchreierTower {p : ℕ} [Fact p.Prime] 
 section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {ι : E →+* H}
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma fiberInOpenPolydisc_subset_singleton (hι : IsIsometric ι) {v v' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hv : IsIntegralNoConstant v) (hv' : IsIntegralNoConstant v')
     (h1 : ∀ m, subst v (v' m) = X m) (z : Fin j → H) : fiberInOpenPolydisc ι v z ⊆ {evalMapped ι v' z} := by
   rintro e ⟨he, hz⟩
   rw [Set.mem_singleton_iff, ← hz, evalMapped_evalMapped_of_subst_eq_X hι hv hv' h1 he]
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma fiberInOpenPolydisc_eq_singleton_of_inverse (hι : IsIsometric ι) {v v' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hv : IsIntegralNoConstant v) (hv' : IsIntegralNoConstant v')
     (h1 : ∀ m, subst v (v' m) = X m) (h2 : ∀ m, subst v' (v m) = X m) {z : Fin j → H}
     (hz : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z) : fiberInOpenPolydisc ι v z = {evalMapped ι v' z} := by

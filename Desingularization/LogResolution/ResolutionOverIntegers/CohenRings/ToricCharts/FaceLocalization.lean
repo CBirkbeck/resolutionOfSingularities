@@ -108,7 +108,7 @@ noncomputable def fractionMonomial (x : Fin r → ℤ) : FaceLocalization k c Q 
 theorem fractionMonomial_eq_mk (x : Fin r → ℤ) (q : Q) (a : face Q pb) (hx : x = (q : Fin r → ℤ) - (a : Fin r → ℤ)) :
     fractionMonomial k c Q pb x = IsLocalization.mk' (FaceLocalization k c Q pb) (toricMonomial k Q c q) (faceMonomial k c Q pb a) := by
   have h : MemDiffFace Q pb x := ⟨q, a, hx⟩
-  rw [fractionMonomial, dif_pos h]
+  rw [fractionMonomial, dite_eq_left h]
   have hx' := h.choose_spec.choose_spec
   refine IsLocalization.mk'_eq_of_eq ?_
   have h2 : (h.choose : Fin r → ℤ) + (a : Fin r → ℤ) = (q : Fin r → ℤ) + (h.choose_spec.choose : Fin r → ℤ) :=

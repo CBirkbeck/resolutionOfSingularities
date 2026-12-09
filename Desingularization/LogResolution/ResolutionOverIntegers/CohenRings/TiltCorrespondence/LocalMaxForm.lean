@@ -125,7 +125,7 @@ theorem hasLocalMaxForm_of_idealNorm_eq (hB : ChartAxioms Λ) (hVar : VarietyPro
         wh ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube Fh (preimageSpace Fh.X O') →
         (∀ x ∈ T', w.v x ≤ idealNorm Fh.X J wh) ∧ idealNorm Fh.X J wh = ⨆ x ∈ T', w.v x := by
       intro P' Ph wh hq hPw hPhw hwh
-      haveI : IsDomain (UntiltRing V P'.ξ) := (hC P'.ξ P'.dist).2.1
+      have : IsDomain (UntiltRing V P'.ξ) := (hC P'.ξ P'.dist).2.1
       obtain ⟨ξ', d', RR, η', kk, ka, kb⟩ := Ph
       have hξ' : P'.ξ = ξ' := by obtain ⟨h, -⟩ := hq; exact h
       subst hξ'
@@ -176,7 +176,7 @@ theorem hasLocalMaxForm_of_idealNorm_eq (hB : ChartAxioms Λ) (hVar : VarietyPro
     have hwt : ∀ i, w.v (algebraMap Λ K (tt i)) < 1 := fun i =>
       (hRc.2 _ (R.algebraMap_mem (tt i))).2.mpr (not_isUnitIn_of_mem_boundaryIdeal hVar hId F hRX hRz (hsc R hRX i))
     obtain ⟨P, hPw⟩ := hOf K O V hAC hF1 jj F hFp w ⟨hwX, hwπ, R, hRX, hRc⟩ hwp hwt
-    haveI : IsDomain (UntiltRing V P.ξ) := (hC P.ξ P.dist).2.1
+    have : IsDomain (UntiltRing V P.ξ) := (hC P.ξ P.dist).2.1
     obtain ⟨hA'', te, hte⟩ := exists_liftedUntiltPoint_mem_boundaryTube_of_isUnitIn hB hVar hId hPt hC hN hS F Fh O' hO.1 hπ P w hPw hw' hRc Ach hAX hRA
       z hz mD β hβR hsub1
     obtain ⟨whe, hwhe⟩ := hTo Kh p O V hC (liftedUntiltPoint P Ach hA'' z hz te)

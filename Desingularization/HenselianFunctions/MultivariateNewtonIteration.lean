@@ -30,7 +30,7 @@ theorem exists_aeval_add_eq_sum_pderiv_mul (J : Ideal C) (y δ : Fin m → C) (h
       by_cases h : k = j
       · subst h; simp; ring
       · simp [h]; ring
-    simp only [h1, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+    simp only [h1, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, ite_true,
       ← Finset.sum_mul]
     rw [map_mul, map_mul, e, aeval_X, aeval_X, Pi.add_apply]; ring
 

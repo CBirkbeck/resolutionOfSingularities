@@ -55,6 +55,7 @@ end
 
 variable [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem space_and_blowup_properties (hL : Cubes.LocalAlgebraInputs k) (A : LocalizedFrame k) {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) :
     Desingularization.LogRegularModels.IsNormalVariety A.space ∧ A.F.IsNormalizedBlowupModel A.space ∧ Desingularization.LogRegularModels.IsOpenSubspace A.space A.space ∧ A.F.IsNormalizedBlowupModel (Desingularization.LogRegularModels.normalizedBlowup A.space s) ∧ Desingularization.LogRegularModels.IsNormalVariety (Desingularization.LogRegularModels.normalizedBlowup A.space s) ∧
     A.F.G.IsCoveredByInvariantCharts (Desingularization.LogRegularModels.normalizedBlowup A.space s) ∧ IsProperBirational (Desingularization.LogRegularModels.normalizedBlowup A.space s) A.space ∧ A.F.IsAdmissibleIdeal (Desingularization.LogRegularModels.normalizedBlowup A.space s) A.uniformizerIdeal ∧
@@ -66,6 +67,7 @@ theorem space_and_blowup_properties (hL : Cubes.LocalAlgebraInputs k) (A : Local
   obtain ⟨hVs, hIs, hMod, hQπ, htube, hone⟩ := hL.model.var hMs
   exact ⟨hX, hMX, isOpenSubspace_self hL.var hX, hMs, hVs, hIs, hMod, hQπ, htube, isOpenSubspace_self hL.var hVs, hone⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_chain_on_blowup_sameAt (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.FamilyResults k) (A : LocalizedFrame k) {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) :
     ∃ c' : PresentationChain A.F (Desingularization.LogRegularModels.normalizedBlowup A.space s), c'.tor = A.c.tor ∧ SamePresentations A.c c' ∧ IsEquivariant A.c (Desingularization.LogRegularModels.normalizedBlowup A.space s) ∧
       IsEquivariant c' (Desingularization.LogRegularModels.normalizedBlowup A.space s) := by
@@ -75,6 +77,7 @@ theorem exists_chain_on_blowup_sameAt (hL : Cubes.LocalAlgebraInputs k) (hF : Cu
   exact ⟨c', htor, hsame, (hF.chainProperties.eqv_of_inv_blowup A.c hX A.F.inv hInv).2,
     (hF.chainProperties.eqv_of_inv_blowup c' hVs hIs (hF.chainProperties.pi c' hMs hos hIs).1).1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_wordAt (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.FamilyResults k) (A : LocalizedFrame k) {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s)
     {R : Subalgebra k A.K} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) :
     ∃ l, A.c.IsPresentationWordAt R l ∧ (∀ p ∈ l, PreservesCoeffs p.τ R) ∧ PreservesCoeffs (composeList l).τ R ∧
@@ -94,6 +97,7 @@ theorem exists_wordAt (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.FamilyResult
     (hF.stability.icl_rad c' hVs hIs hEqc' (inv_of_sameAt hsame hInvP)).1
   exact hSI.2 R hR p (hok.1 p hp)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem descend_of_isGauss (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.FamilyResults k) (A : LocalizedFrame k) {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) {z ζ : A.Point}
     (hz : z ∈ A.F.tube A.space) (hg : A.c.IsGaussPoint z ζ) {z₀ ξ : Subalgebra k A.K} (hz₀ : IsCenterOnNormalizedBlowup A.F s z z₀)
     (hξ : IsCenterOnNormalizedBlowup A.F s ζ ξ) :

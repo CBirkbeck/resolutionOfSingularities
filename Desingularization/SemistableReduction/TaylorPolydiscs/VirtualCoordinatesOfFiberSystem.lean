@@ -73,7 +73,7 @@ theorem isVirtualCoordinates_of_isFiberSystem_bot (hf : IsUniversalPolydiscFiber
   have hW0σ : IsOrderAtLeast K (W0 - τ' mm) := fun I hI => by
     rw [map_sub, hW0def, map_sum]
     simp only [coeff_smul, coeff_monomial, mul_ite, mul_one, mul_zero]
-    rw [Finset.sum_ite_eq, if_pos ((hmemS I).2 hI), sub_self]
+    rw [Finset.sum_ite_eq, ite_eq_left ((hmemS I).2 hI), sub_self]
   obtain ⟨W, ⟨r, h, a, ha, rfl⟩, hW⟩ := hW0
   refine ⟨r, h, a, ha, fun I hI => ?_⟩
   have hord : IsOrderAtLeast K ((∑ s, a s • Φ (h s)) - τ' mm) := by

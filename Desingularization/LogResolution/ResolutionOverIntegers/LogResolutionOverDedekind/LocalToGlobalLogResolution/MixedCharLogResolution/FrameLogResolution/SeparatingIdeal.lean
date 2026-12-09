@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 universe u
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mem_spanIn_separatingIdeal {R O O' : Subalgebra k K} {b : K} (hbR : b ∈ R)
     (hb : (R ≤ O → b ∈ nonUnitsIn O) ∨ (R ≤ O' → b ∈ nonUnitsIn O')) : b ∈ spanIn R (separatingIdeal O O' R) := by
   apply Submodule.subset_span
@@ -21,8 +22,9 @@ theorem mem_spanIn_separatingIdeal {R O O' : Subalgebra k K} {b : K} (hbR : b �
     subst h2
     exact hb hle
 
+omit [IsNoetherianRing k] in
 theorem isCosupportedIn_separatingIdeal (hV : VarietyProperties k) (hI : IdealSheafProperties k) {W : PointSpace k K} (hW : IsNormalVariety W) {π : IdealSheaf k K} (hπ : IsCoherentIdeal W π)
-    {O O' : Subalgebra k K} (hO : IsValuationSubalgebra O) (hO' : IsValuationSubalgebra O')
+    {O O' : Subalgebra k K} (_ : IsValuationSubalgebra O) (_ : IsValuationSubalgebra O')
     (hoff : ∀ S ∈ W, S ≤ O → S ≤ O' → (1 : K) ∉ π S) : IsCosupportedIn W (separatingIdeal O O') π := by
   intro R hR f hf
   have hfR : f ∈ R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ModelProperties.ideal_subset (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ModelProperties.isOpenSubspace_self hW) hπ hR hf

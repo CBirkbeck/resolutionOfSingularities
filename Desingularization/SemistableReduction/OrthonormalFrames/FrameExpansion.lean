@@ -88,7 +88,7 @@ lemma coe_frameElementInField (hA : ∀ a l, A a l ∈ T.K') (a : Fin M) :
   simp [frameElementInField]
 
 lemma isRestricted_restrictCoord (a : Fin M) : Desingularization.NonarchimedeanAnalysis.IsRestricted (T.restrictCoord h A a) :=
-  isRestr_sum _ _ fun l _ => isRestricted_smul _ (T.H.restr _)
+  isRestr_sum _ _ fun _ _ => isRestricted_smul _ (T.H.restr _)
 
 theorem restrictCoord_mem_integralRestrictedSubring (hR : ExpansionProperties T) (hOrthonormalFlag : IsOrthonormalFlag T.toTangentSetting h A) (a : Fin M) : T.restrictCoord h A a ∈ integralRestrictedSubring (Fin m) P := by
   refine mem_integralRestrictedSubring_of_supNorm_le_one (isRestricted_restrictCoord h A a) ?_
@@ -146,6 +146,7 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist Q] in
 theorem exists_integral_matrix_of_matrixDistLe (g : Q ≃+* Q) (hg : ∀ a, ‖g a‖ = ‖a‖) {M : ℕ} (B : Matrix (Fin M) (Fin M) Q)
     (hB : B.det ≠ 0) (hW : UnipotentFrames.MatrixDistLe B (B.map g.symm) 1) :
     (∃ U : Matrix (Fin M) (Fin M) Q, (∀ a b, ‖U a b‖ ≤ 1) ∧ ∀ a l, g (B a l) = ∑ b, U a b * B b l) ∧

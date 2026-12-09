@@ -31,11 +31,13 @@ private lemma norm_sum_le_of_forall_norm_le {N : Type*} [SeminormedAddCommGroup 
 
 variable {N : Type u} [NormedField N] [IsUltrametricDist N]
 
+omit [IsUltrametricDist N] in
 private lemma section_ofAdd_add (π : Multiplicative ℝ →* Nˣ) (a b : ℝ) :
     ((π (Multiplicative.ofAdd (a + b)) : Nˣ) : N) =
       ((π (Multiplicative.ofAdd a) : Nˣ) : N) * ((π (Multiplicative.ofAdd b) : Nˣ) : N) := by
   rw [ofAdd_add, map_mul, Units.val_mul]
 
+omit [IsUltrametricDist N] in
 private lemma section_ofAdd_sum_mul_eq_prod_pow (π : Multiplicative ℝ →* Nˣ) {r : ℕ} (w : Fin r → ℝ) (d : Fin r → ℕ) :
     ((π (Multiplicative.ofAdd (∑ l, (d l : ℝ) * w l)) : Nˣ) : N) =
       ∏ l, ((π (Multiplicative.ofAdd (w l)) : Nˣ) : N) ^ d l := by
@@ -103,9 +105,9 @@ private lemma norm_coeff_mul_exp_le_norm_sum_monomial (π : Multiplicative ℝ �
     have h1 : G.coeff (b y0) = f y0 := by
       rw [hG, MvPolynomial.coeff_sum]
       rw [Finset.sum_eq_single y0]
-      · rw [MvPolynomial.coeff_monomial, if_pos rfl]
+      · rw [MvPolynomial.coeff_monomial, ite_eq_left rfl]
       · intro y hy hne
-        rw [MvPolynomial.coeff_monomial, if_neg]
+        rw [MvPolynomial.coeff_monomial, ite_eq_right]
         intro hb
         have hy' := Finset.mem_filter.1 hy
         exact hne (hinj y hy'.1 y0 hy0s hb (hy'.2.2.trans hy0m))
@@ -130,6 +132,7 @@ private lemma norm_coeff_mul_exp_le_norm_sum_monomial (π : Multiplicative ℝ �
   rw [IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [hnt]; exact hnr.ne'), hnt]
   exact max_eq_left hnr.le
 
+omit [IsUltrametricDist N] in
 private lemma prod_pow_eq_mul_section_sum (π : Multiplicative ℝ →* Nˣ) {r : ℕ} (z x'' : Fin r → N) (w : Fin r → ℝ)
     (hx : ∀ l, x'' l = z l * ((π (Multiplicative.ofAdd (w l)) : Nˣ) : N)) (d : Fin r → ℕ) :
     ∏ l, x'' l ^ d l =
@@ -276,6 +279,7 @@ theorem gaussSection_of_residueIndependent (p : ℕ) [Fact p.Prime] : GaussSecti
   rw [norm_mul, hπ, toAdd_ofAdd]
   exact le_ciSup (f := fun i => ‖(a i : N)‖ * Real.exp (γ i)) (Finite.bddAbove_range _) i
 
+omit [IsUltrametricDist N] in
 theorem norm_eval_normalized_eq_one_of_isGaussSection (M : Subfield N) (π : Multiplicative ℝ →* Nˣ)
     (F' : Subfield N) {r : ℕ} (x'' : Fin r → N) (hSubfieldLe : F' ≤ M) (hxM : ∀ l, x'' l ∈ M)
     (hF : ∀ f ∈ F', f ≠ 0 → ‖f‖ = 1) (hx0 : ∀ l, x'' l ≠ 0)
@@ -289,7 +293,7 @@ theorem norm_eval_normalized_eq_one_of_isGaussSection (M : Subfield N) (π : Mul
     intro d
     rw [norm_prod, Real.exp_sum]
     refine Finset.prod_congr rfl fun l _ => ?_
-    rw [norm_pow, Real.exp_nat_mul, hw, Real.exp_log (norm_pos_iff.2 (hx0 l))]
+    rw [norm_pow, Real.exp_natCast_mul, hw, Real.exp_log (norm_pos_iff.2 (hx0 l))]
   have hzx : ∀ l, x'' l / ((π (Multiplicative.ofAdd (w l)) : Nˣ) : N) =
       x'' l * ((π (Multiplicative.ofAdd (-w l)) : Nˣ) : N) := by
     intro l
@@ -342,7 +346,7 @@ theorem norm_eval_normalized_eq_one_of_isGaussSection (M : Subfield N) (π : Mul
     exact hF _ (hGc _) (MvPolynomial.mem_support_iff.1 (e.symm k).2)
   have hne : Nonempty (Fin s.card) := by
     have : s.Nonempty := by
-      rw [hs, Finset.nonempty_iff_ne_empty, Ne, MvPolynomial.support_eq_empty]; exact hG0
+      rw [hs, ← Finset.ne_empty_iff_nonempty, Ne, MvPolynomial.support_eq_empty]; exact hG0
     exact ⟨⟨0, Finset.card_pos.2 this⟩⟩
   simp only [hone]
   exact ciSup_const
@@ -365,6 +369,7 @@ def SeparableExtensionGaussIsometric : Prop := ForallDescentLevel k p .top fun {
     (∀ x ∈ G.kap, ∃ y ∈ K₂, (y : P) = η x) → (∀ a, tK a ∈ K₂) →
     IsGaussSection (K₂.map Y.T.K'.subtype) π
 
+omit [Fact (Nat.Prime p)] in
 theorem residueAlgIndependent_of_separableExtensionGaussIsometric (h : SeparableExtensionGaussIsometric k p) : ResidueAlgIndependentNormalizedGenerators k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hjn π hπ B K₂ θ tK htK hB hcl hsep hK₂ happ hkap htKm
     F' r x'' hFK hxK hF1 hx0 _ hval _ _ Gp hGc hG0

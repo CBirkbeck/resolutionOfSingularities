@@ -16,7 +16,7 @@ theorem monomial_zero (T : Type u) [CommRing T] [Algebra (AddMonoidAlgebra k Q) 
 
 theorem monomialOrZero_eq_monomial_of_mem (T : Type u) [CommRing T] [Algebra (AddMonoidAlgebra k Q) T] {a : Fin r → ℤ}
     (h : a ∈ Q) : monomialOrZero k Q T a = monomial k Q T ⟨a, h⟩ := by
-  unfold monomialOrZero; rw [dif_pos h]
+  unfold monomialOrZero; rw [dite_eq_left h]
 
 theorem monomial_mem_monomialIdeal (T : Type u) [CommRing T] [Algebra (AddMonoidAlgebra k Q) T] {E : Set (Fin r → ℤ)}
     (q : Q) (hq : (q : Fin r → ℤ) ∈ E) : monomial k Q T q ∈ monomialIdeal k Q T E :=

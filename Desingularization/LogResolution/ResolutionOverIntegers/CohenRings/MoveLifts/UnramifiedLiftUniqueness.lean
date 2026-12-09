@@ -18,7 +18,7 @@ noncomputable def reductionModT {k K : Type u} [Field k] [Field K] [Algebra k K]
   fun d => Ideal.Quotient.mk _ ⟨coeff d F, hF d⟩
 
 def CoeffsInvariantModTOfAdditive (k : Type u) [Field k] : Prop := ∀ (K : Type u) [Field K] [Algebra k K] (A : Subalgebra k K) (T : A)
-  (p q : LocalPresentation k K) (hp : ∀ f ∈ A, HasCoeffsIn (A : Set K) (p.τ f)) (hq : ∀ f ∈ A, HasCoeffsIn (A : Set K) (q.τ f))
+  (p q : LocalPresentation k K) (hp : ∀ f ∈ A, HasCoeffsIn (A : Set K) (p.τ f)) (_ : ∀ f ∈ A, HasCoeffsIn (A : Set K) (q.τ f))
   (P' E' : Type u) [CommRing P'] [CommRing E'] [Algebra P' E'] [Algebra.FormallyUnramified P' E']
   (t : E' →+* A ⧸ Ideal.span {T}) (Ψ : E' →+* MvPowerSeries (Fin p.N) E'),
   q.τ (T : K) = MvPowerSeries.C (T : K) →

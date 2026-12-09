@@ -41,6 +41,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} {nb : ℕ} {tb : Fin nb → k}
 variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {F₂ : EquivariantBoundaryVariety k K₂ (j + 1)} {T : K₂} {r₀ : ℕ}
 
+omit [FaithfulSMul k K₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PullToExtensionStability.comapBase_mem_space (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) (hr : 0 < r₀) (hPr : ∀ R ∈ F.X, IsPrincipalAt F.π R)
     {R' : Subalgebra k K₂} (hR' : R' ∈ F₂.X) : comapBase (K := K) R' ∈ F.X := by
   have hX := hRadiusTorsor.2.2.1
@@ -49,6 +50,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hH := TorsorChart.torsorHypotheses_space (HasBoundaryVarietyAxioms.var (k := k)) (HasBoundaryVarietyAxioms.model (k := k)) (HasBoundaryVarietyAxioms.idls (k := k)) F hr hPr
   exact hD.2.2.1 (TorsorChart.comapBase_mem_spec_of_mem_spec_torsorChart (HasBoundaryVarietyAxioms.base (k := k)) (HasBoundaryVarietyAxioms.krull (k := k)) hH hRadiusTorsor.1 hRadiusTorsor.2.1 hD hRs)
 
+omit [HasBoundaryVarietyAxioms k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PullToExtensionStability.untiltIdealNorm_congr {K' : Type u} [Field K'] [Algebra k K'] {W : PointSpace k K'} {J J' : IdealSheaf k K'}
     (h : ∀ R ∈ W, J R = J' R) (P : UntiltPoint V k K' tb) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm W J P = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm W J' P := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm
@@ -60,6 +62,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rintro ⟨R, hR, hc, f, hf, rfl⟩
     exact ⟨R, hR, hc, f, by rw [h R hR]; exact hf, rfl⟩
 
+omit [FaithfulSMul k K₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PullToExtensionStability.untiltIdealNorm_pullToExtension_eq_restrict (hCy : UntiltFieldIsValued V) (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) (hr : 0 < r₀) (hPr : ∀ R ∈ F.X, IsPrincipalAt F.π R)
     {J : IdealSheaf k K} (hJ : IsCoherentIdeal F.X J) (P : UntiltPoint V k K₂ tb) (hc : ∃ R' ∈ F₂.X, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R') :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm F₂.X (pullToExtension F.X J) P = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm F.X J (MonomialNormOnUnitBall.restrict (K := K) P) := by
@@ -69,6 +72,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact MonomialNormOnUnitBall.untiltIdealNorm_pullToExtension hCy (SeparatedCenters.isSeparated_of_subset_isNormalVariety F.var subset_rfl) hJsub P hR' hcR'
     (comapBase_mem_space hRadiusTorsor hr hPr hR') ⟨le_rfl, subset_rfl⟩
 
+omit [FaithfulSMul k K₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PullToExtensionStability.boundaryIdeal_eq_pullToExtension (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) : ∀ R' ∈ F₂.X, F₂.π R' = pullToExtension F.X F.π R' := by
     intro R' hR'
     rw [hRadiusTorsor.2.2.2.1 R' hR']
@@ -81,6 +85,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · rintro ⟨R, hR, hd, hf⟩
       exact ⟨R, hR, hd, by rw [(HasBoundaryVarietyAxioms.idls (k := k)).pull_self F.var F.idl hR]; exact hf⟩
 
+omit [FaithfulSMul k K₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PullToExtensionStability.untiltIdealNorm_boundaryIdeal_eq_restrict (hCy : UntiltFieldIsValued V) (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) (hr : 0 < r₀) (hPr : ∀ R ∈ F.X, IsPrincipalAt F.π R)
     (P : UntiltPoint V k K₂ tb) (hc : ∃ R' ∈ F₂.X, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R') :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm F₂.X F₂.π P = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm F.X F.π (MonomialNormOnUnitBall.restrict (K := K) P) := by

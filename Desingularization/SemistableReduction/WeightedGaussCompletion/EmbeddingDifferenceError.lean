@@ -59,7 +59,7 @@ theorem tendsto_embeddingDifferenceError_zero (p : ℕ) [Fact p.Prime] [CharP M 
   have hτ : ∀ n, τs.map (evalRingHom RP n) = Mx.map (ι₁ n) * (Mx.map (ι₂ n))⁻¹ := fun n => by
     ext a l; rfl
   have hS := stabilizesSpan_initialReductions_transition K1 himm hcP ι₁ ι₂ hι₁ hι₂ hag Mx hMt hMd hMK I hIK hIb τs hτ
-  letI : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KP := (residueFieldLift hcP ι₁ hι₁).toAlgebra
+  let : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KP := (residueFieldLift hcP ι₁ hι₁).toAlgebra
   have hφ2 : ∀ k, residueFieldLift hcP ι₂ hι₂ k = residueFieldLift hcP ι₁ hι₁ k := fun k =>
     (residueFieldLift_eq_of_eqOn_subfield hcP K1 himm ι₁ ι₂ hι₁ hι₂ hag k).symm
   let j₁ : KM →ₐ[Desingularization.NonarchimedeanAnalysis.NormResidueField M] KP :=

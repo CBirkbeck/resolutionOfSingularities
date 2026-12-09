@@ -11,7 +11,7 @@ variable {K : Type u} [Field K] [Algebra k K]
 
 theorem spanIn_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') (S : Set K) : Desingularization.LogRegularModels.spanIn R' (Desingularization.LogRegularModels.spanIn R S) = Desingularization.LogRegularModels.spanIn R' S :=
   Set.Subset.antisymm (spanIn_subset_spanIn_of_le le_rfl (spanIn_subset_spanIn_of_le h subset_spanIn))
-    (spanIn_subset_spanIn_of_le le_rfl (fun x hx => subset_spanIn (subset_spanIn hx)))
+    (spanIn_subset_spanIn_of_le le_rfl (fun _ hx => subset_spanIn (subset_spanIn hx)))
 
 theorem isOpenSubspace_self_of_isNormalVariety (hV : NormalVarietyProperties k) {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) : Desingularization.LogRegularModels.IsOpenSubspace W W :=
   ⟨subset_rfl, fun R hR => by

@@ -22,9 +22,9 @@ theorem firstBlock_single_inl (i : σ) (m : ℕ) : firstBlock (Finsupp.single (S
   classical
   ext j; rw [firstBlock_apply, Finsupp.single_apply, Finsupp.single_apply]; simp
 theorem secondBlock_single_inl (i : σ) (m : ℕ) : secondBlock (Finsupp.single (Sum.inl i : σ ⊕ σ') m) = 0 := by
-  ext j; simp [Finsupp.single_apply]
+  ext j; simp
 theorem firstBlock_single_inr (i : σ') (m : ℕ) : firstBlock (Finsupp.single (Sum.inr i : σ ⊕ σ') m) = 0 := by
-  ext j; simp [Finsupp.single_apply]
+  ext j; simp
 theorem secondBlock_single_inr (i : σ') (m : ℕ) : secondBlock (Finsupp.single (Sum.inr i : σ ⊕ σ') m) = Finsupp.single i m := by
   classical
   ext j; rw [secondBlock_apply, Finsupp.single_apply, Finsupp.single_apply]; simp

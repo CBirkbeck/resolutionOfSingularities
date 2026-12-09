@@ -91,29 +91,29 @@ noncomputable def localSeminormOfResidueDvr (O : Subalgebra k K) [IsLocalRing O.
   exact {
   R := O
   v := fun x => if hx : x ∈ O then ValuativeCriterion.realValuation V (residue O.toSubring ⟨x, hx⟩) else 0
-  junk := fun x hx => dif_neg hx
+  junk := fun x hx => dite_eq_right hx
   nonneg := fun x => by
     split_ifs
     · exact ValuativeCriterion.realValuation_nonneg _
     · exact le_rfl
   one := by
-    rw [dif_pos O.one_mem]
+    rw [dite_eq_left O.one_mem]
     have : (⟨1, O.one_mem⟩ : O.toSubring) = 1 := rfl
     rw [this, map_one, ValuativeCriterion.realValuation_one]
   mul := fun x hx y hy => by
-    rw [dif_pos (mul_mem hx hy), dif_pos hx, dif_pos hy]
+    rw [dite_eq_left (mul_mem hx hy), dite_eq_left hx, dite_eq_left hy]
     have : (⟨x * y, mul_mem hx hy⟩ : O.toSubring) = ⟨x, hx⟩ * ⟨y, hy⟩ := rfl
     rw [this, map_mul, ValuativeCriterion.realValuation_mul]
   add := fun x hx y hy => by
-    rw [dif_pos (add_mem hx hy), dif_pos hx, dif_pos hy]
+    rw [dite_eq_left (add_mem hx hy), dite_eq_left hx, dite_eq_left hy]
     have : (⟨x + y, add_mem hx hy⟩ : O.toSubring) = ⟨x, hx⟩ + ⟨y, hy⟩ := rfl
     rw [this, map_add]
     exact ValuativeCriterion.realValuation_add_le_max _ _
   triv := fun c => by
-    rw [dif_pos (O.algebraMap_mem c)]
+    rw [dite_eq_left (O.algebraMap_mem c)]
     exact (ValuativeCriterion.realValuation_le_one_iff _).2 ⟨⟨_, hk c⟩, rfl⟩
   supp := fun x hx => by
-    rw [dif_pos hx, ValuativeCriterion.realValuation_eq_zero_iff, residue_eq_zero_iff, mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_isUnitIn] }
+    rw [dite_eq_left hx, ValuativeCriterion.realValuation_eq_zero_iff, residue_eq_zero_iff, mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_isUnitIn] }
 
 theorem localSeminormOfResidueDvr_point (O : Subalgebra k K) [IsLocalRing O.toSubring] (V : ValuationSubring (ResidueField O.toSubring))
     [IsDiscreteValuationRing V] (hk) : (localSeminormOfResidueDvr O V hk).R = O := rfl
@@ -123,7 +123,7 @@ theorem localSeminormOfResidueDvr_apply (O : Subalgebra k K) [IsLocalRing O.toSu
     (localSeminormOfResidueDvr O V hk).v x = ValuativeCriterion.realValuation V (residue O.toSubring ⟨x, hx⟩) := by
   classical
   show (if hx : x ∈ O then _ else _) = _
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
 
 theorem exists_localSeminorm_isCentredAt_pos [IsNoetherianRing k] [FaithfulSMul k K] {O R : Subalgebra k K} [IsLocalRing O.toSubring]
     (hRO : R ≤ O) (hR : IsChartPoint R) (hfrac : ∀ x ∈ O, ∃ a ∈ R, ∃ b ∈ R, IsUnitIn O b ∧ x = a / b)

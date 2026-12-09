@@ -85,6 +85,7 @@ theorem mem_cube_of_subset_of_dominates [FaithfulSMul k K] [FaithfulSMul k K'] (
   rw [← e1]
   exact hsub
 
+omit [Algebra K K'] in
 theorem map_mem_laurentMonomials (ι : K →+* K') {S : Set K} {χ : K} (hχ : χ ∈ laurentMonomials S) : ι χ ∈ laurentMonomials (ι '' S) := by
   obtain ⟨n, hn, d, hd, hd0, rfl⟩ := hχ
   have hcl : ∀ x ∈ Submonoid.closure S, ι x ∈ Submonoid.closure (ι '' S) := by

@@ -62,6 +62,7 @@ theorem exists_mem_tube_agree_idealNorm_eq_iSup (hB : ChartAxioms k) (hG : Gradi
     rw [e, w.mul _ (cR.1 hfs) _ (cR.1 hsR)]
     exact mul_le_of_le_one_left (w.nonneg s) (cR.2 _ hfs).1
 
+omit [FaithfulSMul k K] in
 theorem isCosupportedIn_spanIn (A : Subalgebra k K) (πA : K) (T : Finset K) {jj : ℕ} (F : EquivariantBoundaryVariety k K jj)
     (hπ : ∀ R ∈ spec A, pullback F.X F.π R = spanIn R {πA}) (hπA : πA ∈ A)
     (hm : ∃ m : ℕ, ∃ c : T → K, πA ^ m = ∑ f : T, c f * f ∧ ∀ f, c f ∈ A) :

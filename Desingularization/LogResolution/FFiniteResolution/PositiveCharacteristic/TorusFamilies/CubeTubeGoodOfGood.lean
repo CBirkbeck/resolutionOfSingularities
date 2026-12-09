@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeTubeGoodOfGood_of_cubePointGoodOfGood (hP : CubePullbackIdeals k) (hN : CubeBlowupLiesOver k) (hG : CubePointGoodOfGood k) (hF : CubePointRestriction k) (hI : IdealSheafProperties k) (hM : ModelProperties k)
     (hB : NormalizedBlowupProperties k) : CubeTubeGoodOfGood k := by
   intro A B i ι _ v N hc s hs u hu w hw hgd

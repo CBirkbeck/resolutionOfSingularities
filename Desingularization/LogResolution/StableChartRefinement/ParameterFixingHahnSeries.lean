@@ -22,6 +22,7 @@ open Desingularization.LogResolution.LocalMonomialization Desingularization.LogR
 section
 variable {k : Type u} {Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem range_append {N M : ℕ} (x : Fin N → Ω) (y : Fin M → Ω) : range (Fin.append x y) = range x ∪ range y := by
   ext z
   constructor
@@ -33,6 +34,7 @@ theorem range_append {N M : ℕ} (x : Fin N → Ω) (y : Fin M → Ω) : range (
     · exact ⟨Fin.castAdd M i, by simp⟩
     · exact ⟨Fin.natAdd N i, by simp⟩
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_adjoinTuple_eq_append (K₀ : IntermediateField k Ω) {j m : ℕ} (T : Fin j → Ω) (u : Fin m → Ω) :
     adjoinTuple (adjoinTuple K₀ T) u = adjoinTuple K₀ (Fin.append T u) := by
   simp only [adjoinTuple]

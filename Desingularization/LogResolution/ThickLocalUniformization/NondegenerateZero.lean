@@ -16,6 +16,7 @@ noncomputable def directionalDeriv (θ : A →+* Ω) (val w : σ → Ω) (P : Mv
 
 variable (θ : A →+* Ω) (val w : σ → Ω)
 
+omit [DecidableEq σ] in
 @[simp] theorem directionalDeriv_C (a : A) : directionalDeriv θ val w (C a) = 0 := by simp [directionalDeriv]
 
 @[simp] theorem directionalDeriv_X (v : σ) : directionalDeriv θ val w (X v) = w v := by
@@ -25,19 +26,24 @@ variable (θ : A →+* Ω) (val w : σ → Ω)
   · intro b _ hb; rw [pderiv_X_of_ne hb.symm]; simp
   · simp
 
+omit [DecidableEq σ] in
 @[simp] theorem directionalDeriv_add (P Q : MvPolynomial σ A) : directionalDeriv θ val w (P + Q) = directionalDeriv θ val w P + directionalDeriv θ val w Q := by
   simp [directionalDeriv, add_mul, Finset.sum_add_distrib]
 
+omit [DecidableEq σ] in
 @[simp] theorem directionalDeriv_sub (P Q : MvPolynomial σ A) : directionalDeriv θ val w (P - Q) = directionalDeriv θ val w P - directionalDeriv θ val w Q := by
   simp [directionalDeriv, sub_mul, Finset.sum_sub_distrib]
 
+omit [DecidableEq σ] in
 @[simp] theorem directionalDeriv_mul (P Q : MvPolynomial σ A) :
     directionalDeriv θ val w (P * Q) = eval₂ θ val P * directionalDeriv θ val w Q + eval₂ θ val Q * directionalDeriv θ val w P := by
   simp only [directionalDeriv, Derivation.leibniz, smul_eq_mul, eval₂_add, eval₂_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun v _ => by ring
 
+omit [DecidableEq σ] in
 @[simp] theorem directionalDeriv_one : directionalDeriv θ val w (1 : MvPolynomial σ A) = 0 := by simp [directionalDeriv]
 
+omit [DecidableEq σ] in
 theorem directionalDeriv_sum {J : Type*} (s : Finset J) (P : J → MvPolynomial σ A) :
     directionalDeriv θ val w (∑ j ∈ s, P j) = ∑ j ∈ s, directionalDeriv θ val w (P j) := by
   classical
@@ -45,6 +51,7 @@ theorem directionalDeriv_sum {J : Type*} (s : Finset J) (P : J → MvPolynomial 
   | empty => simp [directionalDeriv]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, directionalDeriv_add, ih]
 
+omit [DecidableEq σ] in
 theorem directionalDeriv_pow_char (p : ℕ) [CharP Ω p] (P : MvPolynomial σ A) : directionalDeriv θ val w (P ^ p) = 0 := by
   unfold directionalDeriv
   refine Finset.sum_eq_zero fun v _ => ?_
@@ -79,6 +86,7 @@ noncomputable def evalPartialDeriv (φ : MvPowerSeries ν κ) (z : ν → Ω) (i
 
 def reindex (e : ν ≃ ν') (φ : MvPowerSeries ν κ) : MvPowerSeries ν' κ := fun d => φ (Finsupp.equivMapDomain e.symm d)
 
+omit [DecidableEq ν] [DecidableEq ν'] in
 theorem evalSeries_reindex (e : ν ≃ ν') (φ : MvPowerSeries ν κ) (z : ν' → Ω) : evalSeries (reindex e φ) z = evalSeries φ (z ∘ e) := by
   unfold evalSeries
   rw [← (Finsupp.equivCongrLeft (M := ℕ) e).tsum_eq]
@@ -133,8 +141,8 @@ theorem jacobian_mulVec (S : PowerSeriesSystem κ L) (y u : Fin S.m → Ω) (j :
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_eq_single (S.arg l i)]
-  · rw [if_pos rfl]; rfl
-  · intro b _ hb; rw [if_neg (Ne.symm hb), zero_mul]
+  · rw [ite_eq_left rfl]; rfl
+  · intro b _ hb; rw [ite_eq_right (Ne.symm hb), zero_mul]
   · simp
 
 theorem isSimpleZero_iff_isNondegenerateZero (S : PowerSeriesSystem κ L) (y : Fin S.m → Ω) :

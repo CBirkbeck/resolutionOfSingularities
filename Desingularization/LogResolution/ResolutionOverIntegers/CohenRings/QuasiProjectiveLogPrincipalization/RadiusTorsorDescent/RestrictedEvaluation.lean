@@ -50,6 +50,7 @@ section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 variable {mm : ℕ} {tt : Fin mm → Λ}
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RestrictedEvaluation.dominates_localizationAt_ker {A A' : Subalgebra Λ K} (hAA : A ≤ A') {C : Type u} [CommRing C] [IsDomain C] (θ : A' →+* C)
     (ψ : A →+* C) (hθψ : ∀ a : A, θ (Subalgebra.inclusion hAA a) = ψ a) :
     Dominates (localizationAt A' (RingHom.ker θ)) (localizationAt A (RingHom.ker ψ)) := by
@@ -101,6 +102,7 @@ variable {Vp : PerfectCompleteValuation p O}
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RestrictedEvaluation.restrictEval (Q : UntiltPoint Vp Λ K tt) (A : Subalgebra Λ K) (hAQ : A ≤ Q.R) : A →+* UntiltField Vp Q.ξ :=
   Q.η.comp (Subalgebra.inclusion hAQ).toRingHom
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RestrictedEvaluation.localizationAt_ker_restrictEval_le_support (Q : UntiltPoint Vp Λ K tt) (A : Subalgebra Λ K) (hAQ : A ≤ Q.R) :
     localizationAt A (RingHom.ker (restrictEval Q A hAQ)) ≤ Q.R := by
   unfold localizationAt
@@ -110,6 +112,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · have hne : Q.η ⟨b, hAQ b.2⟩ ≠ 0 := fun h => hb (RingHom.mem_ker.2 h)
     exact (not_not.1 ((not_congr (Q.ker ⟨b, hAQ b.2⟩)).1 hne)).2.2
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RestrictedEvaluation.apply_eq_eval_of_mem_localizationAt (Q : UntiltPoint Vp Λ K tt) [IsDomain (UntiltRing Vp Q.ξ)] {A A' : Subalgebra Λ K} (hAA : A ≤ A') (hAQ : A ≤ Q.R)
     (θ : A' →+* UntiltField Vp Q.ξ) (hθψ : ∀ a : A, θ (Subalgebra.inclusion hAA a) = Q.η ⟨a, hAQ a.2⟩) {a : K}
     (ha' : a ∈ A') (ha : a ∈ localizationAt A (RingHom.ker (restrictEval Q A hAQ))) (haQ : a ∈ Q.R) :

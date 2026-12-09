@@ -37,6 +37,7 @@ theorem exists_eq_prod_X_sub_C_mul_of_evalAt_eq_zero (hP : Desingularization.Non
     refine ⟨q, hq, hqs.trans (supNorm_divXSubC_le hf a hb0'.le), ?_⟩
     rw [Finset.prod_insert hb0, mul_assoc, ← hDe]; exact hfe
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem prod_polynomial_X_sub_C_eq_artinSchreier (p : ℕ) [hp : Fact p.Prime] [CharP P p] (π : P) (hπ : π ≠ 0) :
     (∏ c : ZMod p, (Polynomial.X - Polynomial.C (ZMod.castHom (dvd_refl p) P c * π))) =
       Polynomial.X ^ p - Polynomial.C (π ^ (p - 1)) * Polynomial.X := by
@@ -79,6 +80,7 @@ theorem prod_polynomial_X_sub_C_eq_artinSchreier (p : ℕ) [hp : Fact p.Prime] [
   rw [Finset.prod_eq_multiset_prod]
   exact this
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 theorem prod_X_sub_C_eq_artinSchreier (p : ℕ) [Fact p.Prime] [CharP P p] (a : Fin j) (π : P) (hπ : π ≠ 0) :
     (∏ c : ZMod p, ((X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - C (ZMod.castHom (dvd_refl p) P c * π))) =
       (X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ p - C (π ^ (p - 1)) * X a := by

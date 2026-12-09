@@ -66,7 +66,7 @@ theorem eq_zero_of_sum_mul_eq_zero_over_compositum {P : Type u} [Field P] [IsAlg
   have hli : LinearIndependent Ba xa := by
     refine Fintype.linearIndependent_iff.2 fun g hg i => ?_
     have h1 := congrArg (fun z : A => (z : P)) hg
-    simp only [IntermediateField.coe_sum, IntermediateField.coe_smul, IntermediateField.coe_zero,
+    simp only [IntermediateField.coe_sum, IntermediateField.coe_zero,
       xa, Algebra.smul_def] at h1
     exact Subtype.ext (hind (fun i => (g i : P)) (fun i => (g i).2) h1 i)
   have hlin := Hld.linearIndependent_left hli

@@ -23,12 +23,14 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenMoveReflexivity.untiltIdealNorm_nonneg (W : PointSpace k K') (J : IdealSheaf k K') (P : UntiltPoint V k K' t) : 0 ≤ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm W J P := by
   apply Real.sSup_nonneg
   rintro r' ⟨R, -, -, f, -, rfl⟩
   unfold UntiltPoint.seminorm
   split <;> simp
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenMoveReflexivity.idealNorm_boundaryIdeal_eq_seminorm_monomial [IsLocalRing k] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hPt : ValuativePointProperties k) {F₀ : EquivariantBoundaryVariety k K 0} (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p F₀.π F₀.X)
     {P : UntiltPoint V k K' t} {j : c.S →+* WittVector p O} {τ : Fin c.n → O}
     (hl : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c (IsScalarTower.toAlgHom k K K') P j τ) {w : LocalSeminorm k K} (hwR : w.R = comapBase P.R)

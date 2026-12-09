@@ -10,35 +10,43 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominated_hasCenter_of_mem_normalizedBlowup {W : BirationalSpace k K} {J : IdealSheaf k K} {S : Subalgebra k K} (hS : S ∈ normalizedBlowup W J) {w : SeminormPoint k K}
     (hw : w.HasCenterOn S) : ∃ R₀ ∈ W, Dominates S R₀ ∧ w.HasCenterOn R₀ := by
   obtain ⟨R, hR, -, -, -, -, -, -, hd⟩ := hS
   exact ⟨R, hR, hd, hasCenter_of_dominates hw hd⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ GlobalPresentations.normalization A := fun a ha =>
   Algebra.subset_adjoin (isIntegral_algebraMap (R := A) (A := K) (x := ⟨a, ha⟩))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem le_of_mem_spec (hB : SubalgebraSpecProperties k) {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R :=
   ((hB.spec_iff.1 h).2).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem subset_of_mem_spec_normalization_adjoin (hB : SubalgebraSpecProperties k) {S : Set K} {R : Subalgebra k K}
-    (h : R ∈ spec (GlobalPresentations.normalization (Algebra.adjoin k S))) : S ⊆ R := fun x hx =>
+    (h : R ∈ spec (GlobalPresentations.normalization (Algebra.adjoin k S))) : S ⊆ R := fun _ hx =>
   le_of_mem_spec hB h (le_normalization _ (Algebra.subset_adjoin hx))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_eq_spanIn_pullback_of_le (hI : IdealSheafProperties k) {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) (J : IdealSheaf k K) {R₀ S S' : Subalgebra k K}
     (hR₀ : R₀ ∈ W) (hS : IsLocalSubalgebra S) (hS' : IsLocalSubalgebra S') (hd : Dominates S R₀) (hd' : Dominates S' R₀) (hle : S ≤ S') :
     pullback W J S' = spanIn S' (pullback W J S) := by
   rw [hI.pull_at hW hR₀ hS' hd', hI.pull_at hW hR₀ hS hd, spanIn_spanIn_of_le hle]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_principalIdeal (hI : IdealSheafProperties k) {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) (f : K) {R₀ S : Subalgebra k K}
     (hR₀ : R₀ ∈ W) (hS : IsLocalSubalgebra S) (hd : Dominates S R₀) : pullback W (principalIdeal f) S = spanIn S {f} := by
   rw [hI.pull_at hW hR₀ hS hd]
   exact spanIn_spanIn_of_le hd.1 {f}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mulIdeal_principalIdeal (f g : K) : mulIdeal (principalIdeal (k := k) f) (principalIdeal g) = principalIdeal (f * g) := by
   funext R
   exact spanIn_mul_spanIn_singleton R f g
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem spanIn_singleton_one (R : Subalgebra k K) : spanIn R {(1 : K)} = (R : Set K) := by
   ext x
   rw [mem_spanIn_singleton_iff]
@@ -47,6 +55,7 @@ theorem spanIn_singleton_one (R : Subalgebra k K) : spanIn R {(1 : K)} = (R : Se
 variable (C : OrderCalculus k)
 include C
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_prod (A : LocalizedFrame k) {α : Type} (s : Finset α) (w : α → A.K) (h : ∀ a, A.IsStable (principalIdeal (w a))) :
     A.IsStable (principalIdeal (∏ a ∈ s, w a)) := by
   classical
@@ -61,6 +70,7 @@ theorem isStable_principalIdeal_prod (A : LocalizedFrame k) {α : Type} (s : Fin
     rw [Finset.prod_insert ha, ← mulIdeal_principalIdeal]
     exact ((C.see.st A).2.2 _ _ (h a) ih).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isCenterOnModel_mem_spec_normalization_adjoin_div (hL : CommutativeAlgebraHypotheses k) (hCC : CentersOnCubesAndBlowups k) (hLocalNormAdjoin : LocalRingOfNormalizationAdjoinTrans k) (A : LocalizedFrame k) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) {R₀ y₀ : Subalgebra k A.K} (hR₀ : R₀ ∈ A.space) (hwR₀ : w.HasCenterOn R₀)
     (bI : IdealSheaf k A.K) (g : A.K) (hb : A.IsStable bI)

@@ -9,6 +9,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_frobenius_relation_of_additiveSystemEval (hp : 1 < p) (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (t : Fin n) (σ θ : Fin X.e → Ω)
     (h0 : ∀ l, additiveSystemEval p X.D (scaledSourceCoeffTable X Y t) σ l + additiveSystemEval p X.D (scaledTargetCoeffTable X Y t) θ l = 0) (hσ : ∀ j, ‖σ j‖ ≤ 1)
     (hθ : ∀ j, ‖θ j‖ ≤ 1) : ∃ ε : Fin X.e → Ω, (∀ l, ‖ε l‖ < 1) ∧
@@ -25,20 +26,23 @@ theorem exists_frobenius_relation_of_additiveSystemEval (hp : 1 < p) (hGK : IsGa
     have hA : ∀ j, scaledSourceCoeffTable X Y t l j X.D = leadingCoeffMatrix X t l j := fun j => by simp [scaledSourceCoeffTable, sourceCoeffTable, leadingCoeffMatrix]
     have hB : ∀ j, scaledTargetCoeffTable X Y t l j X.D = if l = j then 1 else 0 := fun j => by
       simp [scaledTargetCoeffTable, targetCoeffTable, (X.ψ_lead t).1 l j]
-    simp only [hA, hB, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true] at h
+    simp only [hA, hB, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true] at h
     simp only [Matrix.neg_apply, neg_mul, Finset.sum_neg_distrib]
     linear_combination h
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isUnit_det_leadingCoeffMatrix (t : Fin n) : IsUnit (leadingCoeffMatrix X t).det := by
   refine isUnit_iff_ne_zero.2 fun h0 => ?_
   have := norm_det_leadingCoeffMatrix (X := X) t
   rw [h0, norm_zero] at this
   exact zero_ne_one this
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem leadingCoeffMatrix_entries_mem_and_norm_le_one (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (Z : GaussExtension Y) (t : Fin n) :
-    ∀ i j, leadingCoeffMatrix X t i j ∈ (FamilyEquivariance.adjoinedField Z).toSubfield ∧ ‖leadingCoeffMatrix X t i j‖ ≤ 1 := fun i j =>
+    ∀ i j, leadingCoeffMatrix X t i j ∈ (FamilyEquivariance.adjoinedField Z).toSubfield ∧ ‖leadingCoeffMatrix X t i j‖ ≤ 1 := fun i _ =>
   ⟨coeff_additiveSystem_mem_adjoinedField Z t i _ _, norm_coeff_additiveSystem_le_one hGK t i _ _⟩
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isGaussPointRadiusOne_target_of_source [hp : Fact p.Prime] [CharP Ω p] (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (Z : GaussExtension Y) (t : Fin n)
     (σ θ : Fin X.e → Ω) (h0 : ∀ l, additiveSystemEval p X.D (scaledSourceCoeffTable X Y t) σ l + additiveSystemEval p X.D (scaledTargetCoeffTable X Y t) θ l = 0)
     (hσ : ∀ j, ‖σ j‖ ≤ 1) (hθ : ∀ j, ‖θ j‖ ≤ 1) (hG : IsGaussPointRadiusOne (FamilyEquivariance.adjoinedField Z : Set Ω) σ) :
@@ -51,6 +55,7 @@ theorem isGaussPointRadiusOne_target_of_source [hp : Fact p.Prime] [CharP Ω p] 
     (fun i j => ⟨neg_mem (hMi i j).1, by rw [Matrix.neg_apply, norm_neg]; exact (hMi i j).2⟩)
     (by rw [neg_mul_neg, Matrix.mul_nonsing_inv _ (isUnit_det_leadingCoeffMatrix t)]) σ θ ε hσ hε hrel hG
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isGaussPointRadiusOne_source_of_target [hp : Fact p.Prime] [CharP Ω p] (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (Z : GaussExtension Y) (t : Fin n)
     (σ θ : Fin X.e → Ω) (h0 : ∀ l, additiveSystemEval p X.D (scaledSourceCoeffTable X Y t) σ l + additiveSystemEval p X.D (scaledTargetCoeffTable X Y t) θ l = 0)
     (hσ : ∀ j, ‖σ j‖ ≤ 1) (hθ : ∀ j, ‖θ j‖ ≤ 1) (hG : IsGaussPointRadiusOne (FamilyEquivariance.adjoinedField Z : Set Ω) θ) :

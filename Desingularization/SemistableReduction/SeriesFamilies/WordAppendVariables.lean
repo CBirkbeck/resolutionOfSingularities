@@ -21,7 +21,7 @@ theorem coeff_composeList_append_singleton (p : LocalPresentation k K) : ∀ (l 
       coeff d (compExpand (fun f => (C f : MvPowerSeries Empty K)) p.τ x)
     intro d
     change coeff _ (p.τ (coeff _ (C x : MvPowerSeries Empty K))) = coeff _ (C (coeff _ (p.τ x)) : MvPowerSeries Empty K)
-    rw [coeff_C, coeff_C, if_pos (Subsingleton.elim _ _), if_pos (Subsingleton.elim _ _)]
+    rw [coeff_C, coeff_C, ite_eq_left (Subsingleton.elim _ _), ite_eq_left (Subsingleton.elim _ _)]
     have hL : (Finsupp.sumFinsuppEquivProdFinsupp (Finsupp.equivMapDomain
         ((Equiv.sumEmpty (Fin p.N) Empty).trans (Equiv.emptySum Empty (Fin p.N)).symm).symm d)).1 =
         (Finsupp.sumFinsuppEquivProdFinsupp d).2 := by

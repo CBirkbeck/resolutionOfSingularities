@@ -32,9 +32,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.LiftSpecialization.mem_of_isIntegral_of_mem_spec {A R : Subalgebra k K} (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hR : R ∈ spec A) {x : K}
     (hx : IsIntegral R x) : x ∈ R := by
   obtain ⟨q, hq, rfl⟩ := hR
-  letI := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.algebraLocalizationAt A q
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.isLocalization_localizationAt A q hq
-  haveI : IsScalarTower A (localizationAt A q) K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.algebraLocalizationAt A q
+  have := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.isLocalization_localizationAt A q hq
+  have : IsScalarTower A (localizationAt A q) K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨⟨m, hm⟩, hmx⟩ := hx.exists_multiple_integral_of_isLocalization q.primeCompl x
   have h1 : (m : K) * x ∈ A := by
     have h2 := hA.2.2 _ hmx
@@ -119,8 +119,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [Algebra.adjoin_le_iff]
     intro x hx
     obtain ⟨A₀, hA₀c, hR₀A, -⟩ := exists_isNormalAffineChart_mem_spec F.var hR₀
-    letI : Algebra B R₀ := (Subalgebra.inclusion hBR).toAlgebra
-    haveI : IsScalarTower B R₀ K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let : Algebra B R₀ := (Subalgebra.inclusion hBR).toAlgebra
+    have : IsScalarTower B R₀ K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     exact mem_of_isIntegral_of_mem_spec hA₀c hR₀A (IsIntegral.tower_top (A := R₀) hx)
   have hSR₀ : S ≤ R₀ := by
     obtain ⟨q, hq, hSq⟩ := hSA

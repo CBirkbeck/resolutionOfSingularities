@@ -33,6 +33,7 @@ theorem hasUnitCoeff_mul {P Q : MvPowerSeries σ K} (hP : HasCoeffsIn (z : Set K
   rw [hasUnitCoeff_iff_residueSeries_ne_zero z (hasCoeffsIn_mul z hP hQ), residueSeries_mul z hP hQ]
   exact mul_ne_zero ((hasUnitCoeff_iff_residueSeries_ne_zero z hP).mp hP') ((hasUnitCoeff_iff_residueSeries_ne_zero z hQ).mp hQ')
 
+omit [IsLocalRing ↥z] in
 theorem hasUnitCoeff_one : HasUnitCoeff z (1 : MvPowerSeries σ K) :=
   ⟨0, by rw [coeff_zero_eq_constantCoeff, map_one]; exact ⟨z.one_mem, one_ne_zero, by rw [inv_one]; exact z.one_mem⟩⟩
 
@@ -52,6 +53,7 @@ theorem hasUnitCoeff_prod {ι : Type*} (s : Finset ι) (P : ι → MvPowerSeries
       (hP' a (Finset.mem_insert_self a s)) (ih (fun i hi => hP i (Finset.mem_insert_of_mem hi))
         fun i hi => hP' i (Finset.mem_insert_of_mem hi))
 
+omit [IsLocalRing ↥z] in
 theorem hasUnitCoeff_of_constantCoeff_eq_one {P : MvPowerSeries σ K} (h : constantCoeff P = 1) : HasUnitCoeff z P :=
   ⟨0, by rw [coeff_zero_eq_constantCoeff, h]; exact ⟨z.one_mem, one_ne_zero, by rw [inv_one]; exact z.one_mem⟩⟩
 

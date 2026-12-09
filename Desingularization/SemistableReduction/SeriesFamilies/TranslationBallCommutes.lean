@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem translationBallCommutes_of_coeffSpanProperties (hA : CoeffSpanProperties k) (hB : DeformationExtensionProperties k) : TranslationBallCommutes k := by
   intro K _ _ σ σ' ι _ _ R₀ R τ q x ε v T hτ hq hR₀ hsep htr hqv hTR hT0 hqR hx hv hTs
   classical
@@ -22,11 +23,11 @@ theorem translationBallCommutes_of_coeffSpanProperties (hA : CoeffSpanProperties
     have hxi := hx i
     have hqi := htr i
     cases hε : ε i
-    · simp only [hε, Bool.false_eq_true, if_false] at hxi hqi ⊢
+    · simp only [hε, Bool.false_eq_true, ite_false] at hxi hqi ⊢
       obtain ⟨gi, h1, h2, h3, h4⟩ := exists_substCoeffsSwap_eq_rename_add_mul q.toRingHom hq hT0 hqR i hxi
         (by rw [hτ (x i)]; exact hqi) huT1 hUTiR hUT
       exact ⟨gi, h1, h2, h3, by rw [h4, hτT]⟩
-    · simp only [hε, if_true] at hxi hqi ⊢
+    · simp only [hε, ite_true] at hxi hqi ⊢
       obtain ⟨u, hu, hu1, hτx⟩ := hxi
       obtain ⟨gi, h1, h2, h3, h4⟩ := exists_substCoeffsSwap_C_mul_eq_rename_mul hR₀ hA q.toRingHom hq hT0 hTR hqR i (x i) hqi hu hu1 huT1 hUTiR hUT
       exact ⟨gi, h1, h2, h3, by rw [hτx, h4, hτT]⟩
@@ -71,9 +72,9 @@ theorem translationBallCommutes_of_coeffSpanProperties (hA : CoeffSpanProperties
       · simp only [Sum.elim_inl]
         rw [hLh, hRh, hgeq i, htr i]
         cases hε : ε i
-        · simp only [Bool.false_eq_true, if_false, map_add, map_mul, substCoeffs_C, substCoeffs_X, hSL, hSX]
+        · simp only [Bool.false_eq_true, ite_false, map_add, map_mul, substCoeffs_C, substCoeffs_X, hSL, hSX]
           rfl
-        · simp only [if_true, map_add, map_mul, map_one, substCoeffs_C, substCoeffs_X, hSL, hSX]
+        · simp only [ite_true, map_add, map_mul, map_one, substCoeffs_C, substCoeffs_X, hSL, hSX]
           rfl
       · simp only [Sum.elim_inr]
         obtain ⟨w, hw, _, hτv⟩ := hv b

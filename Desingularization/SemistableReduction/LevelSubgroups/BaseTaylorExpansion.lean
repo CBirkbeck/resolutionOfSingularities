@@ -12,38 +12,47 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
 
 noncomputable def baseTaylor (x : Y.KKj) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := frameCoeff hj (Y.tayj x) 0
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma coeff_baseTaylor (x : Y.KKj) (J : Fin j →₀ ℕ) :
     coeff J (baseTaylor Y x) = coeff (Finsupp.mapDomain (Fin.castLE hj) J) (Y.tayj x) := by
   rw [baseTaylor, coeff_fiberCoeff, Finsupp.mapDomain_zero, add_zero]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma constantCoeff_baseTaylor (x : Y.KKj) : constantCoeff (baseTaylor Y x) = x := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_baseTaylor, Finsupp.mapDomain_zero,
     coeff_zero_eq_constantCoeff_apply, Y.tayj_c]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma norm_coeff_baseTaylor_le (x : Y.KKj) (J : Fin j →₀ ℕ) : ‖coeff J (baseTaylor Y x)‖ ≤ ‖(x : P)‖ := by
   rw [coeff_baseTaylor]
   exact Y.tayj_le x _
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma isBounded_baseTaylor (x : Y.KKj) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseTaylor Y x) := ⟨_, norm_coeff_baseTaylor_le Y x⟩
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma supNorm_baseTaylor (x : Y.KKj) : Desingularization.NonarchimedeanAnalysis.supNorm (baseTaylor Y x) = ‖(x : P)‖ := by
   apply le_antisymm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) (norm_coeff_baseTaylor_le Y x))
   have h := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (isBounded_baseTaylor Y x) 0
   rwa [coeff_zero_eq_constantCoeff_apply, constantCoeff_baseTaylor] at h
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma baseTaylor_add (x y : Y.KKj) : baseTaylor Y (x + y) = baseTaylor Y x + baseTaylor Y y := by
   rw [baseTaylor, map_add, fiberCoeff_add]
   rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma baseTaylor_one : baseTaylor Y 1 = 1 := by
   rw [baseTaylor, map_one, ← map_one (C (σ := Fin n) (R := P)), fiberCoeff_C, map_one]
 
 variable (hSt : ∀ x : Y.KKj, (x : P) ∈ Y.Kj → Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} (Y.tayj x))
 include hSt
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma extendVars_baseTaylor (x : Y.KKj) (hx : (x : P) ∈ Y.Kj) : extendVars hj (baseTaylor Y x) = Y.tayj x :=
   extendVars_fiberCoeff_zero hj (hSt x hx)
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma baseTaylor_mul (x y : Y.KKj) (hx : (x : P) ∈ Y.Kj) (hy : (y : P) ∈ Y.Kj) :
     baseTaylor Y (x * y) = baseTaylor Y x * baseTaylor Y y := by
   apply eq_of_extendVars_eq hj
@@ -70,6 +79,7 @@ lemma taylorRingHom_apply (hK : Y.Kj = U.K') (x : U.K') (x' : Y.KKj) (hx : (x' :
   rw [h]
   rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] hSt in
 lemma baseTaylor_levelCoord (i : Fin j) : baseTaylor Y ⟨Y.uj i, Y.Kj_le (Y.uj i).2⟩ = C (Y.uj i : P) + X i := by
   have h1 : (⟨Y.uj i, Y.Kj_le (Y.uj i).2⟩ : Y.KKj) = Y.εj (Fin.castLE hj i) := by
     apply Subtype.ext

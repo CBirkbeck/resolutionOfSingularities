@@ -10,7 +10,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
-def NormFlowParamLtOne : Prop := Desingularization.LogResolution.ArtinSchreierFlows.ForallFlatLevel k p fun {K P _ _ _ _ _ η n t j hj} _ Y =>
+def NormFlowParamLtOne : Prop := Desingularization.LogResolution.ArtinSchreierFlows.ForallFlatLevel k p fun {K P _ _ _ _ _ _ _ t _ hj} _ Y =>
   ∀ W : Desingularization.LogResolution.ArtinSchreierFlows.LineFlow Y, (∃ i, (Y.T.an.s0 i : K) = Desingularization.LogResolution.ArtinSchreierFlows.lastCoord t hj) → ‖((W.lam : Y.T.K') : P)‖ < 1
 
 theorem flowMovesApproxHomBounded_of_normFlowParamLtOne [CharP k p] (hF0 : NormFlowParamLtOne k p) (hG1 : FlowMovingBasisUniformlyBounded k p) (hLay : LastCoordMemExactBasis k p) :
@@ -36,12 +36,12 @@ theorem flowMovesApproxHomBounded_of_normFlowParamLtOne [CharP k p] (hF0 : NormF
     intro i ρ hρ hl m hm
     rcases hs0 i with h | h
     · rw [W.mv _ (by rw [Y.T.an.al_s0 i]; exact congrArg η h)]
-      rw [map_add, coeff_C, if_neg (by omega), zero_add, ← pow_one (X : PowerSeries Y.T.K'),
+      rw [map_add, coeff_C, ite_eq_right (by omega), zero_add, ← pow_one (X : PowerSeries Y.T.K'),
         coeff_C_mul_X_pow]
       split_ifs
       · exact hl h
       · rw [norm_zero]; exact hρ
-    · rw [W.apply_eq_C_of_base _ _ h (Y.T.an.al_s0 i), coeff_C, if_neg (by omega), norm_zero]
+    · rw [W.apply_eq_C_of_base _ _ h (Y.T.an.al_s0 i), coeff_C, ite_eq_right (by omega), norm_zero]
       exact hρ
   have hal : ∀ c, ‖Y.T.an.al c‖ ≤ 1 := fun c => Y.T.an.al_le c
   by_cases hB : ∃ i, (Y.T.an.s0 i : K) = Desingularization.LogResolution.ArtinSchreierFlows.lastCoord t hj
@@ -91,7 +91,7 @@ theorem norm_coeff_lt_of_isContractingPolydisc {K P : Type u} [Field K] [Algebra
     ∀ (N : ℕ) (g : K), g ≠ 0 → ∀ I : σ →₀ ℕ, (∃ m, ¬ p ^ N ∣ I m) → ‖MvPowerSeries.coeff I (Ψ g)‖ < ‖η g‖ := by
   have hp0 : p ≠ 0 := hp.out.ne_zero
   have hpos : ∀ g : K, g ≠ 0 → 0 < ‖η g‖ := fun g hg => by
-    rw [hη]; exact_mod_cast (zero_lt_iff.2 ((Valuation.ne_zero_iff v).2 hg))
+    rw [hη]; exact_mod_cast (pos_iff_ne_zero.2 ((Valuation.ne_zero_iff v).2 hg))
   intro N
   induction N with
   | zero => intro g _ I ⟨m, hm⟩; exact absurd (by rw [pow_zero]; exact one_dvd _) hm
@@ -155,7 +155,7 @@ theorem normFlowParamLtOne_of_existsGoodFiberSystem [CharP k p] (hLF : Desingula
     rintro rfl
     simp [Desingularization.LogResolution.ArtinSchreierFlows.normalizedDisplacement] at hI
   have hcoef : ‖MvPowerSeries.coeff I (Ψ x)‖ = ‖((W.lam : Y.T.K') : P)‖ := by
-    rw [Desingularization.LogResolution.ArtinSchreierFlows.normalizedDisplacement, MvPowerSeries.coeff_smul, map_sub, MvPowerSeries.coeff_C, if_neg hI0, sub_zero,
+    rw [Desingularization.LogResolution.ArtinSchreierFlows.normalizedDisplacement, MvPowerSeries.coeff_smul, map_sub, MvPowerSeries.coeff_C, ite_eq_right hI0, sub_zero,
       norm_mul, norm_inv] at hI
     have h0 : 0 < ‖((W.lam : Y.T.K') : P)‖ := norm_pos_iff.2 hl0
     field_simp at hI

@@ -12,11 +12,13 @@ variable {H : ℕ → Type u} [∀ n, NormedField (H n)] [∀ n, IsUltrametricDi
   {t : ℕ → ℝ} {U : Ultrafilter ℕ} {K : Type u} [NormedField K] [IsUltrametricDist K]
   {Rg : Subring (∀ n, H n)} {π : Rg →+* K}
 
+omit [∀ n, IsUltrametricDist (H n)] in
 lemma matrix_ext_of_map_evalRingHom_eq {m : ℕ} {A B : Matrix (Fin m) (Fin m) Rg}
     (h : ∀ n, A.map (evalRingHom Rg n) = B.map (evalRingHom Rg n)) : A = B := by
   funext a l
   exact ext_of_evalRingHom_eq fun n => congrFun (congrFun (h n) a) l
 
+omit [∀ n, IsUltrametricDist (H n)] in
 theorem norm_apply_le_one_of_isWound {p : ℕ} [Fact p.Prime] (hP : UnitriangularNormLeOneOfWound.{u} p) {E : Type u} [NormedField E]
     [IsUltrametricDist E] [CharP E p] (F : TriangularFrame p E) (hW : IsWound (initialReductions F.M F.I)) {e : ℕ}
     (hc : IsGrowthUltralimit H t U K Rg π) (T₁ T₂ : ∀ n, E →+* H n) (b₁ : ∀ n, Fin e → H n) (μ : ℕ → ℝ)

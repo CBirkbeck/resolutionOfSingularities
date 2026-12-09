@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem rankInMap : RankInMap k := by
   intro K K' _ _ _ _ σ φ z z' hD hz' ρ F G hR
   refine ⟨fun i => ⟨?_, ?_, ?_⟩, ?_⟩
@@ -47,6 +48,7 @@ theorem rankInMap : RankInMap k := by
     simp only [pairMonomial_map, coeff_map]
     exact hd
 
+omit [Desingularization.PerfectBaseField k] in
 theorem rankInRenameAddVariables : RankInRenameAddVariables k := by
   intro K _ _ σ σ' z e s e' he he' hdis hz ρ F G hR
   classical
@@ -78,7 +80,7 @@ theorem rankInRenameAddVariables : RankInRenameAddVariables k := by
       · exact hqz _
       · exact z.zero_mem
     have hgu : Desingularization.LogRegularModels.IsUnitIn z ((polynomialOnBox D g).coeff (leftExponents ν₁)) := by
-      rw [coeff_polynomialOnBox, dif_pos hαbox]
+      rw [coeff_polynomialOnBox, dite_eq_left hαbox]
       simp only [hg, hγ, appendExponents_leftExponents_rightExponents]
       exact hν₁U.2
     obtain ⟨d, hd⟩ := hR.2 D (polynomialOnBox D g) hgz ⟨leftExponents ν₁, hgu⟩ (degreeOf_polynomialOnBox_le g)

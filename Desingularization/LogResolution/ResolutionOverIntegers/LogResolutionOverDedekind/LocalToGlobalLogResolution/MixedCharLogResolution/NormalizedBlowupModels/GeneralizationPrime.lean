@@ -52,7 +52,7 @@ theorem exists_finite_generic_points_of_isClosed (X : Scheme.{u}) [IsNoetherian 
     rwa [(hTc t.1 t.2).closure_eq] at this
   have hgT : ∀ t : 𝒯, g t ∈ T := fun t => by rw [hBT]; exact ⟨t.1, t.2, hgt t⟩
   let E : Set X := {η | η ∈ T ∧ ∀ y ∈ T, y ⤳ η → y = η}
-  haveI : Finite 𝒯 := hTf.to_subtype
+  have : Finite 𝒯 := hTf.to_subtype
   have hEf : E.Finite := by
     refine (Set.finite_range g).subset ?_
     rintro η ⟨h1, h2⟩
@@ -60,7 +60,7 @@ theorem exists_finite_generic_points_of_isClosed (X : Scheme.{u}) [IsNoetherian 
     rw [hBT] at h1'
     obtain ⟨t, ht, hη⟩ := h1'
     exact ⟨⟨t, ht⟩, h2 _ (hgT _) (hgsp ⟨t, ht⟩ hη)⟩
-  haveI : Finite E := hEf.to_subtype
+  have : Finite E := hEf.to_subtype
   obtain ⟨q, ⟨eqv⟩⟩ := Finite.exists_equiv_fin E
   refine ⟨q, fun j => (eqv.symm j).1, Subtype.val_injective.comp eqv.symm.injective, fun j => (eqv.symm j).2, ?_⟩
   intro x hx
@@ -95,7 +95,7 @@ theorem isStrictNormalCrossingsFamilyAt_of_generalizationPrime (hK : StalkGenera
 theorem mem_of_isDVRSubalgebra_of_le_of_not_le {k K : Type u} [CommRing k] [Field K] [Algebra k K] {O O' : Subalgebra k K}
     (hO : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDVRSubalgebra O) (hle : O ≤ O') (hne : ¬ O' ≤ O) (w : K) : w ∈ O' := by
   obtain ⟨hv, hn, -⟩ := hO
-  obtain ⟨z, hz', hz⟩ := SetLike.not_le_iff_exists.1 hne
+  obtain ⟨z, hz', hz⟩ := IsConcreteLE.not_le_iff_exists.1 hne
   have hzi : z⁻¹ ∈ O := (hv z).resolve_left hz
   have hz0 : z ≠ 0 := by rintro rfl; exact hz O.zero_mem
   by_contra hw

@@ -8,13 +8,14 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsDvrLocalizationWithNonUnit : ExistsDvrLocalizationWithNonUnit.{u} p := by
   intro K _ _ _ B R' hB hR' x hx hx0
   have : IsNoetherianRing (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.isNoetherianRing p
   have hpt : IsChartPoint R' := ⟨B, hB, hR'⟩
   obtain ⟨ξ, hξ, hD, hu⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ValuativeCriterion.exists_dvr_mem_spec_not_isUnitIn hpt hx hx0
   obtain ⟨P, hP, rfl⟩ := hξ
-  haveI := hP
+  have := hP
   have hR'ξ : R' ≤ localizationAt R' P := le_of_mem_spec ⟨P, hP, rfl⟩
   have hptξ : IsChartPoint (localizationAt R' P) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ValuativeCriterion.isChartPoint_localizationAt hpt P
   obtain ⟨-, -, hFr, hN, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint hptξ
@@ -24,6 +25,7 @@ theorem existsDvrLocalizationWithNonUnit : ExistsDvrLocalizationWithNonUnit.{u} 
   obtain ⟨a, b, hb, rfl⟩ := (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.mem_localizationAt hP).1 hy
   exact ⟨a, a.2, b, b.2, (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_localizationAt_iff hP b).2 hb, rfl⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem unitPointsOfLargerMonoidChartMemSpec_of_snc (hS : SncComponentOtherMonomialsUnits.{u} p) : UnitPointsOfLargerMonoidChartMemSpec.{u} p :=
   unitPointsOfLargerMonoidChartMemSpec_of_dvr_of_snc p (existsDvrLocalizationWithNonUnit p) hS
 

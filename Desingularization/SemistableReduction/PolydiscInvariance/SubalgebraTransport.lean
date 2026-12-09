@@ -41,7 +41,7 @@ theorem isUnitIn_mapSubalgebra_iff {R : Subalgebra k K} {y : K'} : Desingulariza
   simp only [ne_eq, map_eq_zero_iff _ κ.symm.injective]
 
 theorem mem_nonUnits_mapSubalgebra {R : Subalgebra k K} {y : K'} : y ∈ Desingularization.LogRegularModels.nonUnits (mapSubalgebra κ R) ↔ κ.symm y ∈ Desingularization.LogRegularModels.nonUnits R := by
-  unfold Desingularization.LogRegularModels.nonUnits; simp only [Set.mem_setOf_eq, mem_mapSubalgebra, isUnitIn_mapSubalgebra_iff]
+  unfold Desingularization.LogRegularModels.nonUnits; simp only [Set.mem_ofPred_eq, mem_mapSubalgebra, isUnitIn_mapSubalgebra_iff]
 
 theorem map_mem_spanIn_map (φ : K →ₐ[k] K') {R : Subalgebra k K} {S : Set K} {x : K} (hx : x ∈ Desingularization.LogRegularModels.spanIn R S) :
     φ x ∈ Desingularization.LogRegularModels.spanIn (R.map φ) (φ '' S) := by
@@ -65,12 +65,12 @@ theorem mem_spanIn_mapSubalgebra {R : Subalgebra k K} {S : Set K} {y : K'} :
     rw [e1, e2] at this; exact this
   · intro h
     have := map_mem_spanIn_map (κ : K →ₐ[k] K') h
-    simp only [AlgEquiv.coe_algHom, AlgEquiv.apply_symm_apply] at this
+    simp only [AlgEquiv.coe_toAlgHom, AlgEquiv.apply_symm_apply] at this
     exact this
 
 theorem mem_radical_mapSubalgebra {R : Subalgebra k K} {S : Set K} {y : K'} :
     y ∈ Desingularization.LogRegularModels.radical (mapSubalgebra κ R) ((κ : K → K') '' S) ↔ κ.symm y ∈ Desingularization.LogRegularModels.radical R S := by
-  unfold Desingularization.LogRegularModels.radical; simp only [Set.mem_setOf_eq, mem_mapSubalgebra, mem_spanIn_mapSubalgebra, map_pow]
+  unfold Desingularization.LogRegularModels.radical; simp only [Set.mem_ofPred_eq, mem_mapSubalgebra, mem_spanIn_mapSubalgebra, map_pow]
 
 theorem dominates_mapSubalgebra_iff {R R' : Subalgebra k K} : Desingularization.LogRegularModels.Dominates (mapSubalgebra κ R') (mapSubalgebra κ R) ↔ Desingularization.LogRegularModels.Dominates R' R := by
   unfold Desingularization.LogRegularModels.Dominates; rw [mapSubalgebra_le_mapSubalgebra_iff]
@@ -127,7 +127,7 @@ theorem isIntegral_mapSubalgebra_iff (hB : SubalgebraSpectrumProperties k) {A : 
 theorem mapSubalgebra_normalization (hB : SubalgebraSpectrumProperties k) (A : Subalgebra k K) :
     mapSubalgebra κ (Desingularization.LogRegularModels.normalization A) = Desingularization.LogRegularModels.normalization (mapSubalgebra κ A) := by
   unfold Desingularization.LogRegularModels.normalization; rw [mapSubalgebra_adjoin]; congr 1
-  ext y; rw [mem_image_iff_symm_mem]; simp only [Set.mem_setOf_eq, isIntegral_mapSubalgebra_iff κ hB]
+  ext y; rw [mem_image_iff_symm_mem]; simp only [Set.mem_ofPred_eq, isIntegral_mapSubalgebra_iff κ hB]
 
 theorem isAffineChart_mapSubalgebra (hB : SubalgebraSpectrumProperties k) {A : Subalgebra k K} (h : Desingularization.LogRegularModels.IsAffineChart A) :
     Desingularization.LogRegularModels.IsAffineChart (mapSubalgebra κ A) := by

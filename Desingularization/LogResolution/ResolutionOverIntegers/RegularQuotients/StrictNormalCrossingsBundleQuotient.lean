@@ -51,7 +51,7 @@ theorem exists_localization_ringEquiv_of_away_bijective {R D : Type u} [CommRing
       linear_combination hl
   refine ⟨(IsLocalization.algEquiv (Q.comap θ).primeCompl (Localization.AtPrime (Q.comap θ))
     (Localization.AtPrime Q)).toRingEquiv, fun a => ?_⟩
-  rw [AlgEquiv.coe_ringEquiv, AlgEquiv.commutes]
+  rw [AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes]
   rfl
 
 theorem isPartOfRegularSystemOfParameters_units_mul {R : Type u} [CommRing R] [IsLocalRing R] {s : ℕ} (x : Fin s → R) (u : Fin s → R)

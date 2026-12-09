@@ -20,6 +20,7 @@ namespace BlowupDomination
 section
 variable {S : Scheme.{u}} [IsIntegral S]
 
+omit [IsIntegral S] in
 theorem exists_ideal_ne_bot {I : S.IdealSheafData} (hI : I ≠ ⊥) : ∃ U : S.affineOpens, I.ideal U ≠ ⊥ := by
   by_contra h
   push Not at h
@@ -51,6 +52,7 @@ end
 section
 variable {S S' : Scheme.{u}} [IsIntegral S] [IsIntegral S'] (f : S' ⟶ S) (U : S.Opens)
 
+omit [IsIntegral S] [IsIntegral S'] in
 theorem exists_mem_preimage_of_isIso_restrict [IsIso (f ∣_ U)] (y : S) (hy : y ∈ U) : ∃ x : S', x ∈ f ⁻¹ᵁ U ∧ f.base x = y := by
   obtain ⟨x, hx⟩ := (f ∣_ U).surjective ⟨y, hy⟩
   refine ⟨x.1, x.2, ?_⟩
@@ -124,6 +126,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] {S S' : Scheme.{u}}
 
 noncomputable def functionFieldEquiv : S.functionField ≃+* S'.functionField := (asIso (functionFieldMap f U hU)).commRingCatIsoToRingEquiv
 
+omit [IsProper f] in
 theorem functionFieldEquiv_apply (a : S.functionField) : functionFieldEquiv f U hU a = (functionFieldMap f U hU).hom a := rfl
 
 noncomputable def modelOfIsIsoOnDense : FunctionFieldModel S' k K where

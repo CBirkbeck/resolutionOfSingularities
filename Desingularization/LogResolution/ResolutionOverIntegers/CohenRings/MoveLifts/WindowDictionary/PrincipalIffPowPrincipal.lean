@@ -100,6 +100,7 @@ end
 namespace NormalizedBlowupLocality
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isOpenSubspace_self {X : PointSpace k K} (h : IsNormalVariety X) : IsOpenSubspace X X := by
   obtain ⟨⟨s, -, -, hch, hX⟩, -⟩ := h
   refine ⟨le_rfl, fun R hR => ?_⟩
@@ -110,10 +111,12 @@ theorem isOpenSubspace_self {X : PointSpace k K} (h : IsNormalVariety X) : IsOpe
   refine ⟨B, hch B hB, hRB, ?_⟩
   rw [hX]; exact Set.subset_biUnion_of_mem hB
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_mem_normalizedBlowup {W : PointSpace k K} {J : IdealSheaf k K} {R : Subalgebra k K} (h : R ∈ normalizedBlowup W J) : IsLocalSubalgebra R := by
   obtain ⟨_, _, _, _, _, A, _, ⟨p, hp, rfl⟩, _⟩ := h
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_localizationAt hp
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_isNormalVariety {W : PointSpace k K} (h : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsLocalSubalgebra R := by
   obtain ⟨⟨s, -, -, -, hW⟩, -⟩ := h
   rw [hW] at hR
@@ -121,11 +124,13 @@ theorem isLocalSubalgebra_of_isNormalVariety {W : PointSpace k K} (h : IsNormalV
   obtain ⟨A, -, p, hp, rfl⟩ := hR
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_localizationAt hp
 
+omit [FaithfulSMul k K] in
 theorem exists_dominates_of_mem_normalizedBlowup {W : PointSpace k K} {J : IdealSheaf k K} {R : Subalgebra k K} (h : R ∈ normalizedBlowup W J) :
     ∃ R₁ ∈ W, Dominates R R₁ := by
   obtain ⟨R₁, h1, _, _, _, _, _, _, hd⟩ := h
   exact ⟨R₁, h1, hd⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_singleton_self (R : Subalgebra k K) (g : K) : g ∈ spanIn R {g} :=
   Submodule.subset_span (Set.mem_singleton g)
 

@@ -22,6 +22,7 @@ theorem isGaussTuple_of_isGaussTuple_append {K : IntermediateField k Ω} (Q : K 
     MvPolynomial.eval₂_rename] at hp
   simpa [Function.comp_def] using hp
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_le_adjoinTuple_adjoinTuple (L : IntermediateField k Ω) {m N : ℕ} (bv : Fin m → Ω) (a : Fin N → Ω) :
     adjoinTuple L a ≤ adjoinTuple (adjoinTuple L bv) a :=
   ChartCast.adjoinTuple_mono (le_sup_left : L ≤ adjoinTuple L bv) a
@@ -38,18 +39,18 @@ theorem mapsTo_adjoinTuple_of_isTorusAction {L : IntermediateField k Ω} {m N : 
   let E : IntermediateField k Ω :=
     { carrier := {x | g x ∈ M ∧ g.symm x ∈ M}
       mul_mem' := fun {x y} hx hy => by
-        simp only [Set.mem_setOf_eq] at *
+        simp only [Set.mem_ofPred_eq] at *
         rw [map_mul, map_mul]
         exact ⟨mul_mem hx.1 hy.1, mul_mem hx.2 hy.2⟩
       add_mem' := fun {x y} hx hy => by
-        simp only [Set.mem_setOf_eq] at *
+        simp only [Set.mem_ofPred_eq] at *
         rw [map_add, map_add]
         exact ⟨add_mem hx.1 hy.1, add_mem hx.2 hy.2⟩
       algebraMap_mem' := fun c => by
-        simp only [Set.mem_setOf_eq, AlgEquiv.commutes]
+        simp only [Set.mem_ofPred_eq, AlgEquiv.commutes]
         exact ⟨M.algebraMap_mem c, M.algebraMap_mem c⟩
       inv_mem' := fun x hx => by
-        simp only [Set.mem_setOf_eq] at *
+        simp only [Set.mem_ofPred_eq] at *
         rw [map_inv₀, map_inv₀]
         exact ⟨inv_mem hx.1, inv_mem hx.2⟩ }
   have hM : M ≤ E := by
@@ -86,6 +87,7 @@ theorem mem_henselizationOver_of_isTorusAction {L : IntermediateField k Ω} {m N
   have h := mapsTo_adjoinTuple_of_isTorusAction hGa hg f ((le_sup_left : adjoinTuple L bv ≤ adjoinTuple (adjoinTuple L bv) a) hf)
   exact ⟨GaussTupleAppend.mem_henselizationOver_of_mem h.1, GaussTupleAppend.mem_henselizationOver_of_mem h.2⟩
 
+omit [IsUltrametricDist Ω] in
 theorem exists_norm_sub_le_lt_one_of_isTorusAction {L : IntermediateField k Ω} {z : Set Ω} {N : ℕ} {a : Fin N → Ω} {g : Ω ≃ₐ[k] Ω}
     (hg : IsTorusAction (L : Set Ω) z a g) (hκ : ∀ c ∈ κg, c ∈ L) : ∃ ρ : ℝ, ρ < 1 ∧ ∀ c ∈ κg, ‖g c - c‖ ≤ ρ :=
   ⟨0, zero_lt_one, fun c hc => by rw [hg.2.2.1 c (hκ c hc), sub_self, norm_zero]⟩

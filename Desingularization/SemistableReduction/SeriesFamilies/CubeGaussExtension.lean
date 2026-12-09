@@ -7,6 +7,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeGaussExtension_of_gaussNormProperties (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hP : SeminormPointProperties k) (hM : NormalizedBlowupModelProperties k) (hG : GaussNormProperties k) :
     CubeGaussExtension k := by
   intro A B i ι _ v N hC w hw r hrq
@@ -55,7 +56,7 @@ theorem cubeGaussExtension_of_gaussNormProperties (hB : SubalgebraSpectrumProper
     let T1 : Subalgebra k B.K :=
       { carrier := {x | MemLaurentRing i w v x ∧ gaussSeminorm i w v r x ≤ 1}
         mul_mem' := fun {x y} hx hy => ⟨memLaurentRing_mul hx.1 hy.1, by
-          rw [gaussSeminorm_mul hv hrpos hx.1 hy.1]; exact mul_le_one₀ hx.2 (gaussSeminorm_nonneg hv hrpos y) hy.2⟩
+          rw [gaussSeminorm_mul hv hrpos hx.1 hy.1]; exact (mul_le_of_le_one_left (gaussSeminorm_nonneg hrpos y) hx.2).trans hy.2⟩
         add_mem' := fun {x y} hx hy => ⟨memLaurentRing_add hx.1 hy.1, (gaussSeminorm_add_le_max hv hrpos hx.1 hy.1).trans (max_le hx.2 hy.2)⟩
         algebraMap_mem' := fun c => by
           show MemLaurentRing i w v (algebraMap k B.K c) ∧ gaussSeminorm i w v r (algebraMap k B.K c) ≤ 1
@@ -77,7 +78,7 @@ theorem cubeGaussExtension_of_gaussNormProperties (hB : SubalgebraSpectrumProper
         exact (div_le_one (hrpos a)).2 ((hpow _ f hf).trans (hrq a).1)
     exact fun x hx => (hDT hx).2
   have hSN : IsNonarchimedeanMulSeminorm D (gaussSeminorm i w v r) :=
-    ⟨gaussSeminorm_nonneg hv hrpos, gaussSeminorm_zero hv hrpos, gaussSeminorm_one hv hrpos,
+    ⟨gaussSeminorm_nonneg hrpos, gaussSeminorm_zero hv hrpos, gaussSeminorm_one hv hrpos,
       fun x hx y hy => gaussSeminorm_mul hv hrpos (hDL x hx) (hDL y hy),
       fun x hx y hy => gaussSeminorm_add_le_max hv hrpos (hDL x hx) (hDL y hy), hle1⟩
   obtain ⟨η, hηD, hην, -, -, -, -⟩ := hG.exists_pt hSN

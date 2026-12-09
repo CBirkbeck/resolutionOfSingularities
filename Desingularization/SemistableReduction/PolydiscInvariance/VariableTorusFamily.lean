@@ -13,7 +13,7 @@ theorem variableTorusIsFamily_of_gaussExtensionProperties (k : Type u) [Field k]
   have hid : ∀ f, constantCoeff (toFinOne τ' f) = f := constantCoeff_toFinOne hi hv hV
   have hT : toFinOne τ' 1 = C 1 := by rw [map_one, map_one]
   have hfix : IsInvariantUnderUnitPolydisc η' (toFinOne τ') :=
-    hG.tor (toFinOne τ') hV hg (fun a => (hc a).1.le) (toFinOne_map_eq_C hi hv) (mapsToUnitMultiple_bot_toFinOne hi hv)
+    hG.tor (toFinOne τ') hV hg (fun a => (hc a).1.le) (toFinOne_map_eq_C hi) (mapsToUnitMultiple_bot_toFinOne hv)
   have hS'B : Algebra.adjoin k (i '' (S₀ : Set K) ∪ Set.range v) ≤
       Algebra.adjoin k (i '' (R₀ : Set K) ∪ Set.range v) :=
     Algebra.adjoin_mono (Set.union_subset_union_left _ (Set.image_mono hSR))

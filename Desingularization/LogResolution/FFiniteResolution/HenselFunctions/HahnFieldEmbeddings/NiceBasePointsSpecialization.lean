@@ -26,6 +26,7 @@ namespace ClassMapData
 variable (Rs : Subring κ) (φ : Rs →+* κ)
   (hφk : ∀ a : k, ∃ hm : algebraMap k κ a ∈ Rs, φ ⟨_, hm⟩ = algebraMap k κ a)
 
+omit [IsScalarTower k g K] in
 include hc in
 theorem exists_mapCoeffsComp_wordPointMap_eq {y : PointClassOver K v ι₀} {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hP : P ∈ Desingularization.AbsorbingWords.pointsOver k κ v) (gP : HasResidueMap ι₀ P)
     (hy : pointClass v P hP gP = y)
@@ -111,6 +112,7 @@ theorem exists_mapCoeffsComp_wordPointMap_eq {y : PointClassOver K v ι₀} {P :
 
 omit Rs φ hφk
 
+omit [IsScalarTower k g K] in
 theorem wordClassMap_smul_of_toAut_eq_one (Λ : List (LetterSetup.Letter ι (M * N))) (x : ι → κ) (y : PointClassOver K v ι₀)
     (hu : ∀ l ∈ Λ, aeval (x ∘ l.1) (St.reducedDenominator hc y) ≠ 0) (ρ : isometriesFixingResidue k κ ι₀.fieldRange) (hρ : S.res ρ = 1) :
     St.wordClassMap hc Λ x (ρ • y) = ρ • St.wordClassMap hc Λ x y := by
@@ -118,6 +120,7 @@ theorem wordClassMap_smul_of_toAut_eq_one (Λ : List (LetterSetup.Letter ι (M *
   rw [hρ] at this
   exact this
 
+omit [IsScalarTower k g K] in
 set_option synthInstance.maxHeartbeats 80000 in
 theorem wordClassMap_eq_of_specialization [IsAlgClosed κ] (hinf : ¬ (Desingularization.AbsorbingWords.AlgebraicClosureMatroid.algebraicMatroid ι₀.fieldRange κ).IsRkFinite univ) (hN : NiceBasePoints ι₀ v)
     [Finite ι] (y : PointClassOver K v ι₀) (Λ₁ Λ₂ : List (LetterSetup.Letter ι (M * N)))

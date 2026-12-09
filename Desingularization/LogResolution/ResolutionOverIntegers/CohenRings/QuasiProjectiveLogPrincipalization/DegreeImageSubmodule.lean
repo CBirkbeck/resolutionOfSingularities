@@ -57,7 +57,7 @@ theorem monomial_one_mem_degreeImageSubmodule (hX : ∀ i, (X i : MvPolynomial (
   | zero => simpa using one_mem_degreeImageSubmodule_zero (B := B) g
   | single_add a b f _ _ ih =>
     rw [show monomial (Finsupp.single a b + f) (1 : S) = X a ^ b * monomial f 1 by
-        rw [X_pow_eq_monomial, monomial_mul, one_mul], map_add, Finsupp.degree_single]
+        rw [X_pow_eq_monomial, monomial_mul_monomial, one_mul], map_add, Finsupp.degree_single]
     exact mul_mem_degreeImageSubmodule g (pow_mem_degreeImageSubmodule g (hX a) b) ih
 
 theorem mem_degreeImageSubmodule_of_isHomogeneous (hCX : ∀ (a : S) i, (C a * X i : MvPolynomial (Fin (N + 1)) S) ∈ degreeImageSubmodule B g 1) {n : ℕ}
@@ -85,7 +85,7 @@ theorem mem_degreeImageSubmodule_of_isHomogeneous (hCX : ∀ (a : S) i, (C a * X
     rw [map_add, Finsupp.degree_single] at this
     omega
   have e : monomial v (coeff v p) = C (coeff v p) * X i * monomial w 1 := by
-    rw [← pow_one (X i), C_mul_X_pow_eq_monomial, monomial_mul, mul_one, ← hv]
+    rw [← pow_one (X i), C_mul_X_pow_eq_monomial, monomial_mul_monomial, mul_one, ← hv]
   rw [e]
   have := mul_mem_degreeImageSubmodule g (hCX (coeff v p) i) (hw ▸ monomial_one_mem_degreeImageSubmodule g hX w)
   rwa [show 1 + (n - 1) = n by omega] at this

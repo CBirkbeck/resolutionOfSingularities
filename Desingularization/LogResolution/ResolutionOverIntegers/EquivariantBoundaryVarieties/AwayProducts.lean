@@ -4,14 +4,17 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem le_away (A : Subalgebra k K) (f : K) : A ≤ away A f := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem inv_mem_away_mul {A : Subalgebra k K} {a g : K} (ha0 : a ≠ 0) (hg : g ∈ A) (hg0 : g ≠ 0) :
     a⁻¹ ∈ away A (a * g) := by
   have e : a⁻¹ = g * (a * g)⁻¹ := by field_simp
   rw [e]
   exact mul_mem (le_away A _ hg) (Algebra.subset_adjoin (Or.inr rfl))
 
+omit [FaithfulSMul k K] in
 theorem away_le_away_mul {A : Subalgebra k K} {f₁ f₂ : K} (h1 : f₁ ≠ 0) (h2 : f₂ ∈ A) (h20 : f₂ ≠ 0) :
     away A f₁ ≤ away A (f₁ * f₂) := by
   unfold away
@@ -22,6 +25,7 @@ theorem away_le_away_mul {A : Subalgebra k K} {f₁ f₂ : K} (h1 : f₁ ≠ 0) 
     rw [hx]
     exact inv_mem_away_mul h1 h2 h20
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_mul_mem {R : Subalgebra k K} {X : Set K} {b x : K} (hb0 : b ≠ 0) (hbi : b⁻¹ ∈ R)
     (h : b * x ∈ spanIn R X) : x ∈ spanIn R X := by
   have := Submodule.smul_mem (span R X) (⟨b⁻¹, hbi⟩ : R) h
@@ -31,21 +35,25 @@ theorem mem_spanIn_of_mul_mem {R : Subalgebra k K} {X : Set K} {b x : K} (hb0 : 
   rw [e] at this
   exact this
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_prod {R : Subalgebra k K} (T : Finset K) (b : K → K) (h : ∀ t ∈ T, IsUnitIn R (b t)) :
     IsUnitIn R (∏ t ∈ T, b t) :=
   Finset.prod_induction b (IsUnitIn R)
     (fun x y hx hy => ⟨mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact mul_mem hx.2.2 hy.2.2⟩)
     ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩ h
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_prod {j} (G : TorusGrading k K j) (T : Finset K) (b : K → K) (h : ∀ t ∈ T, IsHomogeneous G (b t)) :
     IsHomogeneous G (∏ t ∈ T, b t) :=
   Finset.prod_induction b (IsHomogeneous G)
     (fun x y ⟨l, hx⟩ ⟨l', hy⟩ => ⟨l + l', G.mul l l' x y hx hy⟩) ⟨0, G.one⟩ h
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_inv {j} {G : TorusGrading k K j} {f : K} (h : IsHomogeneous G f) : IsHomogeneous G f⁻¹ := by
   obtain ⟨l, hl⟩ := h
   exact ⟨-l, G.inv l f hl⟩
 
+omit [FaithfulSMul k K] in
 theorem prod_denominators_mem_spanIn_of_away_le {A R : Subalgebra k K} (T : Finset K) (b : K → K) (X : Set K)
     (hb : ∀ t ∈ T, b t ∈ A ∧ IsUnitIn R (b t) ∧ b t * t ∈ spanIn A X) :
     (∏ t ∈ T, b t) ∈ A ∧ IsUnitIn R (∏ t ∈ T, b t) ∧

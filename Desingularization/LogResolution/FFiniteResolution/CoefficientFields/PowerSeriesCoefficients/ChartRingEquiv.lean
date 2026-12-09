@@ -24,14 +24,17 @@ private noncomputable def localizationEquivAmbientSubring {κ : Subfield Ω} {l 
       obtain ⟨y, hy, hyf⟩ := Subalgebra.mem_map.1 f.2
       exact ⟨⟨y, hy⟩, Subtype.ext hyf⟩⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private lemma coe_chartEquiv_apply {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (s : S.S) :
     ((localizationEquivAmbientSubring p w S s : S.ambientSubring) : Ω) = ((s : l) : Ω) := rfl
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private lemma mem_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (x : Ω)
     (hx : x ∈ S.ambientSubring) : x ∈ l := by
   obtain ⟨y, _, hyx⟩ := Subalgebra.mem_map.1 hx
   rw [← hyx]; exact y.2
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private lemma absoluteCoords_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) : S.absoluteCoords p w i ∈ S.ambientSubring := by
   refine Fin.addCases (fun j => ?_) (fun j => ?_) i
@@ -45,6 +48,7 @@ private lemma absoluteCoords_mem_ambientSubring {κ : Subfield Ω} {l : Intermed
 
 private lemma restrict_apply {κ : Subfield Ω} (l : IntermediateField κ Ω) (x : l) : Desingularization.restrict w l x = w (x : Ω) := rfl
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private lemma exists_pos_mul_le_sum_pMonomial_of_isThick {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (hT : ThickLocalUniformization.IsThick p (Desingularization.restrict w l)) (hC : IsCoordPBasis p w S) :
     ∃ c : ℝ≥0, 0 < c ∧ ∀ (a : (Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s) → Fin p) → Ω), (∀ I, a I ∈ S.ambientSubring) →

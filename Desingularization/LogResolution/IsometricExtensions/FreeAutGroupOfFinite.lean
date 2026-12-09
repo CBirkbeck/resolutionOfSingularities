@@ -49,6 +49,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isIntegralConstantCoeffLtOne_of_hasIntegralCoeffs {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (w m) ∧ constantCoeff (w m) = 0) : IsIntegralConstantCoeffLtOne w :=
   fun m => ⟨(hw m).1, by rw [(hw m).2, norm_zero]; exact one_pos⟩
 
@@ -64,6 +65,7 @@ lemma constantCoeff_subst {w : Fin j → Desingularization.NonarchimedeanAnalysi
   have : (fun m => constantCoeff (w m)) = 0 := funext fun m => (hw m).2
   rw [this, Desingularization.LogResolution.FiberSystems.ConstantDisplacement.evalTsum_zero]
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma mapPoint_zero {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (w m) ∧ constantCoeff (w m) = 0) :
     mapPoint w 0 = 0 := by
   rw [Desingularization.LogResolution.FiberSystems.ConstantDisplacement.mapPoint_zero]

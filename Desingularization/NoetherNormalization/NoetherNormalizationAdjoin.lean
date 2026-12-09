@@ -31,7 +31,7 @@ theorem exists_noetherNormalization_in_adjoin {k₀ κ : Type u} [Field k₀] [F
       ∀ a, IsIntegral (Algebra.adjoin k₀ (Set.range w)) (x a) := by
   classical
   let S := Algebra.adjoin k₀ (Set.range x)
-  haveI : Algebra.FiniteType k₀ S :=
+  have : Algebra.FiniteType k₀ S :=
     (Subalgebra.fg_iff_finiteType S).1 ⟨(Set.finite_range x).toFinset, by simp [S]⟩
   obtain ⟨s, g, hinj, hint⟩ := exists_integral_inj_algHom_of_fg k₀ S
   let w0 : Fin s → MvPolynomial (Fin m) κ := fun i => (g (MvPolynomial.X i) : _)
@@ -50,7 +50,7 @@ theorem exists_noetherNormalization_in_adjoin {k₀ κ : Type u} [Field k₀] [F
   let T := Algebra.adjoin k₀ (Set.range w0)
   have hxT : ∀ a, IsIntegral T (x a) := by
     intro a
-    letI := g.toRingHom.toAlgebra
+    let := g.toRingHom.toAlgebra
     have hi : IsIntegral (MvPolynomial (Fin s) k₀) (⟨x a, Algebra.subset_adjoin ⟨a, rfl⟩⟩ : S) :=
       hint _
     let φ : MvPolynomial (Fin s) k₀ →+* T :=

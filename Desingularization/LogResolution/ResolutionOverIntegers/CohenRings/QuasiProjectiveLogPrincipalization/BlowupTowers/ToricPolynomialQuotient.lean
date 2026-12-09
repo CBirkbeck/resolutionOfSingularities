@@ -38,7 +38,7 @@ theorem isToricPolynomialCompatible_toricPolynomialToQuotient (x : Fin n → S) 
 theorem formallyEtale_toricPolynomialToQuotient (hp : p.Prime) (x : Fin n → S) (ex : Fin r → Fin n) (ey : Fin c → Fin n) (hb : Function.Bijective (Sum.elim ex ey))
     (hF : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsPBasisPair p x) (N m : ℕ) (hN : N = p ^ m) :
     @Algebra.FormallyEtale _ _ _ _ (toricPolynomialToQuotient x ex ey N).toAlgebra := by
-  letI := (toricPolynomialToQuotient x ex ey N).toAlgebra
+  let := (toricPolynomialToQuotient x ex ey N).toAlgebra
   have halg : ∀ a, algebraMap (ToricPolynomialRing (ZMod N) (nonnegOrthant r) c) (S ⧸ Ideal.span {((N : ℕ) : S)}) a = toricPolynomialToQuotient x ex ey N a := fun _ => rfl
   let σ := Equiv.ofBijective _ hb
   let gen : Fin r ⊕ Fin c → ToricPolynomialRing (ZMod N) (nonnegOrthant r) c := Sum.elim (fun j => toricMonomial (ZMod N) (nonnegOrthant r) c (basisVector j)) MvPolynomial.X
@@ -111,14 +111,14 @@ theorem existsToricDataOfCoordinateSplitting_of_flatOfFormallySmooth (p : ℕ) [
   refine ⟨⟨isToric_nonnegOrthant r, monomialHom x ex, fun i => x (ey i), inferInstance, fun s hs => hF.1 (by simpa using hs), hF.2.1, exists_frobenius_finite_of_isPBasisPair x hF,
     ⟨toricPolynomialToQuotient x ex ey p, isToricPolynomialCompatible_toricPolynomialToQuotient x ex ey p, ?_⟩,
     fun m _ => ⟨toricPolynomialToQuotient x ex ey (p ^ m), isToricPolynomialCompatible_toricPolynomialToQuotient x ex ey _, ?_⟩⟩, fun _ => rfl, fun _ => rfl⟩
-  · letI := (toricPolynomialToQuotient x ex ey p).toAlgebra
+  · let := (toricPolynomialToQuotient x ex ey p).toAlgebra
     have := formallyEtale_toricPolynomialToQuotient hp x ex ey hb hF p 1 (pow_one p).symm
     have : AddMonoid.FG (nonnegOrthant r) := (AddMonoid.fg_iff_addSubmonoid_fg _).mpr (isToric_nonnegOrthant r).1
     have : Algebra.FiniteType (ZMod p) (ToricPolynomialRing (ZMod p) (nonnegOrthant r) c) :=
       Algebra.FiniteType.trans (S := AddMonoidAlgebra (ZMod p) (nonnegOrthant r)) inferInstance inferInstance
     have : IsNoetherianRing (ToricPolynomialRing (ZMod p) (nonnegOrthant r) c) := Algebra.FiniteType.isNoetherianRing (ZMod p) _
     exact RingHom.flat_algebraMap_iff.mpr (hFS (ToricPolynomialRing (ZMod p) (nonnegOrthant r) c) (S ⧸ Ideal.span {((p : ℕ) : S)}) inferInstance)
-  · letI := (toricPolynomialToQuotient x ex ey (p ^ m)).toAlgebra
+  · let := (toricPolynomialToQuotient x ex ey (p ^ m)).toAlgebra
     exact RingHom.formallyEtale_algebraMap.mpr (formallyEtale_toricPolynomialToQuotient hp x ex ey hb hF _ m rfl)
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricCoordinateSplitting

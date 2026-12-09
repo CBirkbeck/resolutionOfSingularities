@@ -7,6 +7,7 @@ namespace Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions
 
 variable {Kb : Type u} [NormedField Kb] [IsUltrametricDist Kb]
 
+omit [IsUltrametricDist Kb] in
 theorem sup_closure_eq_adjoin (K : Subfield Kb) (S : Set Kb) :
     (K ⊔ Subfield.closure S : Subfield Kb) = (IntermediateField.adjoin K S).toSubfield := by
   rw [IntermediateField.adjoin_toSubfield, Subfield.closure_union]
@@ -17,6 +18,7 @@ theorem sup_closure_eq_adjoin (K : Subfield Kb) (S : Set Kb) :
     · intro hx; exact ⟨⟨x, hx⟩, rfl⟩
   rw [this, Subfield.closure_eq]
 
+omit [IsUltrametricDist Kb] in
 theorem exists_mul_aeval_eq_aeval {e : ℕ} (K : Subfield Kb) (s : Fin e → Kb) {x : Kb}
     (hx : x ∈ (K ⊔ Subfield.closure (Set.range s) : Subfield Kb)) :
     ∃ P Q : MvPolynomial (Fin e) K, MvPolynomial.aeval s Q ≠ 0 ∧
@@ -34,6 +36,7 @@ theorem exists_mul_aeval_eq_aeval {e : ℕ} (K : Subfield Kb) (s : Fin e → Kb)
     simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe] at hQ ⊢
     field_simp
 
+omit [IsUltrametricDist Kb] in
 theorem exists_common_denominator {e r : ℕ} (K : Subfield Kb) (s : Fin e → Kb) (c : Fin r → Kb)
     (hc : ∀ i, c i ∈ (K ⊔ Subfield.closure (Set.range s) : Subfield Kb)) :
     ∃ (Q : MvPolynomial (Fin e) K) (A : Fin r → MvPolynomial (Fin e) K),
@@ -58,6 +61,7 @@ theorem norm_aeval_le {e : ℕ} (K : Subfield Kb) (s : Fin e → Kb) (hs : ∀ i
         · exact hA I
     _ = B := mul_one B
 
+omit [IsUltrametricDist Kb] in
 theorem aeval_mem_sup_closure_range {e : ℕ} (K : Subfield Kb) (s : Fin e → Kb) (A : MvPolynomial (Fin e) K) :
     MvPolynomial.aeval s A ∈ (K ⊔ Subfield.closure (Set.range s) : Subfield Kb) := by
   rw [sup_closure_eq_adjoin]
@@ -65,6 +69,7 @@ theorem aeval_mem_sup_closure_range {e : ℕ} (K : Subfield Kb) (s : Fin e → K
     rw [Algebra.adjoin_range_eq_range_aeval]; exact ⟨A, rfl⟩
   exact IntermediateField.algebra_adjoin_le_adjoin K _ this
 
+omit [IsUltrametricDist Kb] in
 theorem sup_closure_eq_closure_sup_closure_insert {e : ℕ} (K'' Kc : Subfield Kb) (s : Fin e → Kb) (θ₁ : Kb)
     (hKc : (Kc : Set Kb) = closure ((K'' ⊔ Subfield.closure (Set.range s) : Subfield Kb) : Set Kb))
     (hcl : IsClosed ((Kc ⊔ Subfield.closure {θ₁} : Subfield Kb) : Set Kb)) :

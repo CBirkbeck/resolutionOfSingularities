@@ -17,6 +17,7 @@ def residueKernel (A : Subalgebra (Desingularization.LogResolution.ExistenceOfRe
 
 variable {h}
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem mem_spanIn_of_residueMap_eq_zero {A R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hRA : R ∈ spec A) (hRO : R ≤ h.O) {Gm : Set K}
     (hGm : spanIn A Gm = spanIn A (residueKernel h A)) {x : K} (hxR : x ∈ R) (hxO : x ∈ h.O)
     (hx0 : h.ρ ⟨x, hxO⟩ = 0) : x ∈ spanIn R Gm := by
@@ -37,6 +38,7 @@ theorem mem_spanIn_of_residueMap_eq_zero {A R : Subalgebra (Desingularization.Lo
   rw [e2]
   exact haR
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem exists_finite_lift_residueImageSet {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} {Tf : Set h.KH} (hTf : Tf.Finite)
     (hSubsetResidueSubalgebra : Tf ⊆ residueSubalgebra h.O h.ρ A) : ∃ L : Set K, L.Finite ∧ L ⊆ A ∧ residueImageSet h.ρ L = Tf := by
   have hch : ∀ t : Tf, ∃ y : h.O, (y : K) ∈ A ∧ h.ρ y = t := fun t => by
@@ -56,6 +58,7 @@ theorem exists_finite_lift_residueImageSet {A : Subalgebra (Desingularization.Lo
     · intro hz
       exact ⟨f ⟨z, hz⟩, ⟨⟨z, hz⟩, rfl⟩, (hf ⟨z, hz⟩).symm⟩
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem exists_ne_zero_mem_residueKernel {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hAO : A ≤ h.O) :
     ∃ a ∈ residueKernel h A, a ≠ 0 := by
   obtain ⟨z, hz⟩ := ((h.dd.1 0).2 h.O h.hO).2.1.2.2

@@ -46,8 +46,7 @@ theorem flat_of_flat_quotient_span_singleton (hLC : LocalFlatnessCriterion.{u,v,
     let u := TensorProduct.lift ((LinearMap.lsmul A B).comp (Ideal.span {x}).subtype)
     have key : ∀ t : A ⊗[A] B, u (TensorProduct.congr e (LinearEquiv.refl A B) t) = x • TensorProduct.lid A B t := by
       intro t
-      induction t using TensorProduct.induction_on with
-      | zero => simp
+      induction t using TensorProduct.inductionOn with
       | tmul a b =>
         simp [u, e, φ, mul_smul, smul_comm x a]
       | add s t hs ht => simp only [map_add, hs, ht, smul_add]

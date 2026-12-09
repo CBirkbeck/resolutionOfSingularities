@@ -45,6 +45,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem codimLEOnModel (hV : BirationalSubalgebras.VarietyProperties k) (hId : BirationalSubalgebras.IdealSheafProperties k) (hP : BirationalSubalgebras.ValuativePointProperties k) (hMo : BirationalSubalgebras.ModelProperties k)
     (hCR : RankCodimOfCodimLE k) (hRC : CodimLEOfRankCodim k) (hRM : RatiosAlgIndependentMap k) : CodimLEOnModel k := by
   intro K _ _ j F F' W V c c' m hM hO hI hG hOv _hE hS hB hC w hw

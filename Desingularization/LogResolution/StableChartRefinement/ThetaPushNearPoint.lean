@@ -12,9 +12,11 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [IsUltrametricDist Ω] in
 theorem intermediateField_val_comp_inclusion {L : IntermediateField k Ω} (h : K ≤ L) : (L.val).comp (IntermediateField.inclusion h) = K.val :=
   AlgHom.ext fun _ => rfl
 
+omit [IsUltrametricDist Ω] in
 theorem intermediateField_val_inclusion_apply {L : IntermediateField k Ω} (h : K ≤ L) (f : K) : L.val (IntermediateField.inclusion h f) = f :=
   rfl
 
@@ -60,7 +62,7 @@ theorem thetaPush_sub_small_at_basePoint (hB : IsLargeHahnField k Ω) [CompleteS
     rw [hV1, hV2 b g hg, norm_sub_rev] at this
     exact this
   · have := hc2 i ⟨((b : K) : Ω), centerRing_le_centerSubalgebraAdjoin X.C₁ b.2⟩ hb
-    rw [hV1, hV2 b g hg, ← nnnorm_neg, neg_sub] at this
+    rw [hV1, hV2 b g hg, ← nnNorm_neg, neg_sub] at this
     exact this
 
 theorem exists_algHom_thetaPush [CompleteSpace Ω] (Y : PushedValuation X) (hF : PushedHasSmallerCorank Y) (hga : IsGaussTuple (normValuation Ω) K.val a 1) (c₀ : Fin X.e → Ω)

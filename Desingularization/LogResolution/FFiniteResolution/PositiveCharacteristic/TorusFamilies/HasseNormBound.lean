@@ -9,6 +9,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballAppendHasseNormLe (hV : VarietyProperties k) (hN : NormalizedBlowupProperties k) (hP : ValuativePointProperties k) (hM : ModelProperties k) (hCh : ChainProperties k) (hST : TaylorSubstitutionOfLogSubmersive k)
     (hPowerSeriesHomExt : PowerSeriesHomExtensionLaws k) (hBallTranslationProperties : BallTranslationProperties k) (hCF : BallAppending.CubeProperties k) : BallAppending.BallAppendHasseNormLe k := by
   intro A B i T N s V C c J' c' hBS hApp σ hσ u hu hGd w hw I hI n

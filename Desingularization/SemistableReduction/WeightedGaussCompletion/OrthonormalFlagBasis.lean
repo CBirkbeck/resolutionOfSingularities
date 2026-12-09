@@ -23,13 +23,16 @@ structure OrthonormalFlagBasis (S : SimpleRootSetup K) (N : ℕ) where
 namespace OrthonormalFlagBasis
 variable {S : SimpleRootSetup K} {N : ℕ} (W : OrthonormalFlagBasis S N)
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem basis_mem (i : Fin N) : W.w i ∈ S.compositumClosureAdjoinRoot := by
   rw [W.wdef]
   exact Subfield.sum_mem _ fun l _ => Subfield.mul_mem _ (S.perfectSubfield_le_compositumClosureAdjoinRoot (W.aP i l))
     (S.compositum_le_compositumClosureAdjoinRoot (S.imageSubfield_le_compositum (W.hL l)))
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem norm_basis_le_one (i : Fin N) : ‖W.w i‖ ≤ 1 := (W.norm1 i).le
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem exists_sum_of_mem_span_image (T : Set (Fin N)) {v : K} (hv : v ∈ Submodule.span S.P (W.w '' T)) :
     ∃ e : Fin N → S.P, (∀ k, k ∉ T → e k = 0) ∧ v = ∑ k, (e k : K) * W.w k := by
   classical
@@ -38,7 +41,7 @@ theorem exists_sum_of_mem_span_image (T : Set (Fin N)) {v : K} (hv : v ∈ Submo
     obtain ⟨k, hk, rfl⟩ := hx
     refine ⟨fun k' => if k' = k then 1 else 0, fun k' hk' => ?_, ?_⟩
     · show (if k' = k then (1 : S.P) else 0) = 0
-      rw [if_neg]; rintro rfl; exact hk' hk
+      rw [ite_eq_right]; rintro rfl; exact hk' hk
     · rw [Finset.sum_eq_single k]
       · simp
       · intro b _ hb; simp [hb]
@@ -63,9 +66,12 @@ end OrthonormalFlagBasis
 namespace OrthonormalFlagBasis
 variable {S : SimpleRootSetup K} {N : ℕ} (W : OrthonormalFlagBasis S N)
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem coeff_mem (i l : Fin N) : W.a i l ∈ S.compositumClosureAdjoinRoot := S.perfectSubfield_le_compositumClosureAdjoinRoot (W.aP i l)
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem gen_mem (l : Fin N) : W.h' l ∈ S.compositumClosureAdjoinRoot := S.compositum_le_compositumClosureAdjoinRoot (S.imageSubfield_le_compositum (W.hL l))
 
+omit [CompleteSpace K] in
 theorem apply_basis_eq_sum {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : σ ∈ imageFixingIsometrySubgroup S) (i : Fin N) :
     (σ ⟨W.w i, W.basis_mem i⟩ : K) = ∑ l, (σ ⟨W.a i l, W.coeff_mem i l⟩ : K) * W.h' l := by
   have e : (⟨W.w i, W.basis_mem i⟩ : S.compositumClosureAdjoinRoot) = ∑ l, (⟨W.a i l, W.coeff_mem i l⟩ : S.compositumClosureAdjoinRoot) * ⟨W.h' l, W.gen_mem l⟩ :=
@@ -74,6 +80,7 @@ theorem apply_basis_eq_sum {σ : S.compositumClosureAdjoinRoot ≃+* S.compositu
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [map_mul, Subfield.coe_mul, hσ.lfix ⟨W.h' l, W.gen_mem l⟩ (W.hL l)]
 
+omit [CompleteSpace K] in
 theorem exists_map_basis_sub_eq_sum_lower_add_small {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : σ ∈ imageFixingIsometrySubgroup S) (i : Fin N) :
     ∃ e : Fin N → S.P, (∀ k, ¬ k < i → e k = 0) ∧ (∀ k, ‖(e k : K)‖ ≤ 1) ∧ ∃ d : K, ‖d‖ < 1 ∧
       (σ ⟨W.w i, W.basis_mem i⟩ : K) - W.w i = ∑ k, (e k : K) * W.w k + d * W.w i := by
@@ -122,13 +129,13 @@ theorem exists_map_basis_sub_eq_sum_lower_add_small {σ : S.compositumClosureAdj
     have hsum : ∑ k', (e' k' : K) * W.w k' = (σ ⟨W.w i, W.basis_mem i⟩ : K) - W.w i := by
       rw [hδ, ← Finset.add_sum_erase _ _ (Finset.mem_univ i), ← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
       have hei : e i = 0 := he i (lt_irrefl i)
-      simp only [e', if_pos rfl, hei, ZeroMemClass.coe_zero, zero_mul, zero_add]
+      simp only [e', ite_eq_left rfl, hei, ZeroMemClass.coe_zero, zero_mul, zero_add]
       rw [add_comm]; congr 1
       refine Finset.sum_congr rfl fun k' hk' => ?_
-      rw [if_neg (Finset.ne_of_mem_erase hk')]
+      rw [ite_eq_right (Finset.ne_of_mem_erase hk')]
     have h1 := W.orth e' k
     rw [hsum] at h1
-    have hek : e' k = e k := if_neg (ne_of_lt hk)
+    have hek : e' k = e k := ite_eq_right (ne_of_lt hk)
     rw [hek] at h1
     refine h1.trans ?_
     have := IsUltrametricDist.norm_add_le_max (σ ⟨W.w i, W.basis_mem i⟩ : K) (-W.w i)

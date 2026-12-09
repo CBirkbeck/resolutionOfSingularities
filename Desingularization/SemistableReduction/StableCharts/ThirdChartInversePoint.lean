@@ -25,7 +25,7 @@ theorem exists_subalgebra_eq_localHenselization (hB : LargeField k Ω) (hc : Com
   obtain ⟨S, hS, hRS, h1, hinv⟩ := (NormValuationDescent.chartHenselizationClosed_normValuation (normValuation_algebraMap_eq_one hB) L C).1
   refine ⟨S, hS, hRS, fun f hf => ?_, fun f hf hn => hinv f hf ?_⟩
   · have := h1 f hf; rw [normValuation_apply] at this; exact_mod_cast this
-  · rw [normValuation_apply]; exact NNReal.eq (by rw [coe_nnnorm]; exact hn)
+  · rw [normValuation_apply]; exact NNReal.eq (by rw [coe_nnNorm]; exact hn)
 
 noncomputable def thirdChartInversePoint (Y : PushedValuation X) (w : Fin X.e → Ω) : MvPolynomial (Fin X.e) (chartSubring X.C₃) →+* Ω :=
   Desingularization.HenselianFunctions.evalPoint (X.T₄ (fourthChartPointOfElems Y w)) fun i => X.T₄ (fourthChartPointOfElems Y w) X.ν₃ * elemParam Y w i

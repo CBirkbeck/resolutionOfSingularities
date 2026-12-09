@@ -32,7 +32,7 @@ theorem one_le_equationDegree : 1 ≤ (taylorAtRoot q θ (Polynomial.eval θ (Po
 theorem scaledDisplacement_mem_mvPowerSeriesCoeffIn : scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
       (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))) ∈
     mvPowerSeriesCoeffIn (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ :=
-  scaledCoeffs_mem_mvPowerSeriesCoeffIn i (le_trans (Subalgebra.map_mono Cx.adjoin_root_le_adjoin) Cx.map_adjoin_le) Cx.scale_mem Cx.rootDisplacement_spec.1
+  scaledCoeffs_mem_mvPowerSeriesCoeffIn i (le_trans (Subalgebra.map_mono Cx.adjoin_root_le_adjoin) SimpleRootRescaleData.map_adjoin_le) Cx.scale_mem Cx.rootDisplacement_spec.1
 
 theorem constantCoeff_scaledDisplacement : constantCoeff (scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
       (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g)))) = 0 :=
@@ -46,7 +46,7 @@ theorem weightedPowerSum_mem_mvPowerSeriesCoeffIn : weightedPowerSum (equationCo
       (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
     (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree ∈
     mvPowerSeriesCoeffIn (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ :=
-  Subalgebra.sum_mem _ fun j _ => Subalgebra.mul_mem _ (Cx.equationCoeff_mem_mvPowerSeriesCoeffIn _) (Subalgebra.pow_mem _ Cx.scaledDisplacement_mem_mvPowerSeriesCoeffIn _)
+  Subalgebra.sum_mem _ fun _ _ => Subalgebra.mul_mem _ (Cx.equationCoeff_mem_mvPowerSeriesCoeffIn _) (Subalgebra.pow_mem _ Cx.scaledDisplacement_mem_mvPowerSeriesCoeffIn _)
 
 theorem scaledDisplacement_mul_weightedPowerSum : scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
       (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))) *

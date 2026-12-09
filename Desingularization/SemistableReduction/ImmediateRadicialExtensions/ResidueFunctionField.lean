@@ -18,6 +18,7 @@ structure IsGaussNormPoint : Prop where
 
 variable {K' s}
 
+omit [IsUltrametricDist M] in
 lemma IsGaussNormPoint.hasIntegralCoeffs_of_norm_aeval_le_one (H : IsGaussNormPoint K' s) (a : MvPolynomial (Fin e) K') (h : ‖aeval s a‖ ≤ 1) : HasIntegralCoeffs K' a :=
   fun I => (norm_coeff_le_norm_aeval K' s H.hs a I).trans h
 
@@ -43,6 +44,7 @@ lemma IsGaussNormPoint.norm_aeval_eq_one_iff (H : IsGaussNormPoint K' s) (a : Mv
   · rintro ⟨ha, h0⟩
     exact le_antisymm (H.norm_aeval_le_one ha) (not_lt.1 fun hlt => h0 ((H.reduceCoeffs_eq_zero_iff ha).2 hlt))
 
+omit [IsUltrametricDist M] in
 lemma IsGaussNormPoint.eq_zero_of_aeval_eq_zero (H : IsGaussNormPoint K' s) (a : MvPolynomial (Fin e) K') (h : aeval s a = 0) : a = 0 := by
   ext I
   have := norm_coeff_le_norm_aeval K' s H.hs a I
@@ -64,6 +66,7 @@ variable (K' s) in
 def IsUnitDenominatorFraction (x : M) : Prop :=
   ∃ a h : MvPolynomial (Fin e) K', ‖aeval s h‖ = 1 ∧ x = aeval s a / aeval s h
 
+omit [IsUltrametricDist M] in
 lemma aeval_ne_zero_of_norm_eq_one {h : MvPolynomial (Fin e) K'} (hh : ‖aeval s h‖ = 1) : aeval s h ≠ 0 := by
   intro h0; rw [h0, norm_zero] at hh; exact zero_ne_one hh
 
@@ -88,10 +91,11 @@ lemma IsGaussNormPoint.reduceFraction_eq_div (H : IsGaussNormPoint K' s) {x : M}
     (hh : ‖aeval s h‖ = 1) (hx : x = aeval s a / aeval s h) :
     reduceFraction K' s x = toResidueFunctionField K' e (reduceCoeffs K' a) / toResidueFunctionField K' e (reduceCoeffs K' h) := by
   have hin : IsIntegralUnitDenominatorFraction K' s x := ⟨a, h, ha, hh, hx⟩
-  rw [reduceFraction, dif_pos hin]
+  rw [reduceFraction, dite_eq_left hin]
   obtain ⟨h1, h2, h3⟩ := hin.choose_spec.choose_spec
   exact H.div_toResidueFunctionField_eq_of_div_aeval_eq h1 ha h2 hh (h3.symm.trans hx)
 
+omit [IsUltrametricDist M] in
 lemma norm_aeval_mul_eq_one {h h' : MvPolynomial (Fin e) K'} (hh : ‖aeval s h‖ = 1) (hh' : ‖aeval s h'‖ = 1) :
     ‖aeval s (h * h')‖ = 1 := by rw [map_mul, norm_mul, hh, hh', one_mul]
 
@@ -134,6 +138,7 @@ lemma IsGaussNormPoint.reduceFraction_aeval (H : IsGaussNormPoint K' s) {a : MvP
     rw [← map_one (map (valuationSubring K').subtype), reduceCoeffs_map_subtype, map_one]
   rw [this, map_one, div_one]
 
+omit [IsUltrametricDist M] in
 lemma hasIntegralCoeffs_zero : HasIntegralCoeffs K' (0 : MvPolynomial (Fin e) K') := fun I => by simp
 
 lemma hasIntegralCoeffs_one : HasIntegralCoeffs K' (1 : MvPolynomial (Fin e) K') := by

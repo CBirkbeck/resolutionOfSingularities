@@ -45,7 +45,7 @@ theorem idealNorm_eq_sup_coeff_toFun {V : PerfectCompleteValuation p O} (hB : Ch
   have hSR : S ⊆ R' := fun s hs => hle (hSAway hs)
   have hDu : IsUnitIn R' D := isUnitIn_of_mem_spec_away hB hD hD0 hR'
   have hvh : ∀ f (hf : f ∈ RR), wh.v f = vv (η' ⟨f, hf⟩) := by
-    intro f hf; rw [hPhw.2 f]; unfold UntiltPoint.seminorm; rw [dif_pos hf]; rfl
+    intro f hf; rw [hPhw.2 f]; unfold UntiltPoint.seminorm; rw [dite_eq_left hf]; rfl
   have hη : ∀ (a : A) (ha : algebraMap K Kh a ∈ RR), η' ⟨_, ha⟩ = P.η ⟨a, hA a.2⟩ := by
     intro a ha
     obtain ⟨h, -, hag⟩ := hq
@@ -53,7 +53,7 @@ theorem idealNorm_eq_sup_coeff_toFun {V : PerfectCompleteValuation p O} (hB : Ch
   have hcen : ∀ f (hf : f ∈ R'), vv (η' ⟨f, hR'RR hf⟩) ≤ 1 ∧ (vv (η' ⟨f, hR'RR hf⟩) < 1 ↔ ¬ IsUnitIn R' f) := by
     intro f hf; rw [← hvh]; exact hc.2 f hf
   have hvA : ∀ a : A, vv (untiltHomRestrict P A hA a) = w.v a := by
-    intro a; rw [hPw.2 a]; unfold UntiltPoint.seminorm; rw [dif_pos (hA a.2)]; rfl
+    intro a; rw [hPw.2 a]; unfold UntiltPoint.seminorm; rw [dite_eq_left (hA a.2)]; rfl
   have hA1' : ∀ a : A, vv (untiltHomRestrict P A hA a) ≤ 1 := fun a => by rw [hvA]; exact hA1 a a.2
   set t : Fin n → UntiltField V P.ξ := fun i => η' ⟨z i, hL (coord_mem_adjoinCoords A z i)⟩ with ht
   have ht1 : ∀ i, vv (t i) ≤ 1 := fun i => (hcen (z i) (hLR' (coord_mem_adjoinCoords A z i))).1
@@ -74,7 +74,7 @@ theorem idealNorm_eq_sup_coeff_toFun {V : PerfectCompleteValuation p O} (hB : Ch
       obtain ⟨w', hw'⟩ := hTo Kh p O V hC (liftedUntiltPoint P A hA z hz t')
       have hmv := untiltFieldNorm_liftedPointEval_shift hC P A hA z hz hB hD hD0 hA1' RR η' hL hη hR' hR'RR hcen m hm
       have hv' : ∀ f (hf : f ∈ liftedPointSupport P A hA z hz t'), w'.v f = vv (liftedPointHom P A hA z hz t' ⟨f, hf⟩) := by
-        intro f hf; rw [hw'.2 f]; unfold UntiltPoint.seminorm; rw [dif_pos (show f ∈ (liftedUntiltPoint P A hA z hz t').R from hf)]; rfl
+        intro f hf; rw [hw'.2 f]; unfold UntiltPoint.seminorm; rw [dite_eq_left (show f ∈ (liftedUntiltPoint P A hA z hz t').R from hf)]; rfl
       have hcen' : w'.IsCentredAt R' := by
         refine ⟨fun f hf => ?_, fun f hf => ?_⟩
         · rw [hw'.1]; exact (hmv f hf).1
@@ -84,9 +84,9 @@ theorem idealNorm_eq_sup_coeff_toFun {V : PerfectCompleteValuation p O} (hB : Ch
       have hsame : HasSameGeometricCenter Ph (liftedUntiltPoint P A hA z hz t') R' := by
         refine ⟨⟨hR'RR, fun f hf => ?_⟩, ⟨fun f hf => (hmv f hf).1, fun f hf => ?_⟩, ?_⟩
         · have := hcen f hf
-          unfold UntiltPoint.seminorm; rw [dif_pos (hR'RR hf)]; exact this
+          unfold UntiltPoint.seminorm; rw [dite_eq_left (hR'RR hf)]; exact this
         · obtain ⟨hfm, h1, h2, -⟩ := hmv f hf
-          unfold UntiltPoint.seminorm; rw [dif_pos (show f ∈ (liftedUntiltPoint P A hA z hz t').R from hfm)]
+          unfold UntiltPoint.seminorm; rw [dite_eq_left (show f ∈ (liftedUntiltPoint P A hA z hz t').R from hfm)]
           exact ⟨h1, h2.trans (hcen f hf).2⟩
         · intro f hP hQ hf a ha
           obtain ⟨hfm, -, -, h3⟩ := hmv f hf

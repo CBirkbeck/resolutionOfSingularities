@@ -18,6 +18,7 @@ def topologicalClosure (L : IntermediateField k Ω) : IntermediateField k Ω :=
     algebraMap_mem' := fun c => subset_closure (L.algebraMap_mem c)
     inv_mem' := fun _ hx => L.toSubfield.topologicalClosure.inv_mem hx }
 
+omit [IsUltrametricDist Ω] in
 theorem le_topologicalClosure (L : IntermediateField k Ω) : L ≤ topologicalClosure L := fun _ hx => subset_closure hx
 
 theorem exists_derivation_topologicalClosure_extends [CompleteSpace Ω] (L : IntermediateField k Ω) (D : Derivation k L Ω) (M : ℝ≥0)
@@ -27,8 +28,8 @@ theorem exists_derivation_topologicalClosure_extends [CompleteSpace Ω] (L : Int
   set ι : L → topologicalClosure L := fun f => ⟨f, le_topologicalClosure L f.2⟩ with hι
   have hval : ∀ f : L, ((ι f : topologicalClosure L) : Ω) = f := fun _ => rfl
   have hui : IsUniformInducing ι := by
-    refine IsUniformInducing.of_comp (g := ((↑) : topologicalClosure L → Ω)) ?_ uniformContinuous_subtype_val ?_
-    · exact uniformContinuous_subtype_val.subtype_mk _
+    refine IsUniformInducing.of_comp (g := ((↑) : topologicalClosure L → Ω)) ?_ uniformContinuous_subtypeVal ?_
+    · exact uniformContinuous_subtypeVal.subtype_mk _
     · exact isUniformInducing_val (L : Set Ω)
   have hdr : DenseRange ι := by
     intro g
@@ -51,7 +52,7 @@ theorem exists_derivation_topologicalClosure_extends [CompleteSpace Ω] (L : Int
   set E := (hui.isDenseInducing hdr).extend (fun f : L => D f) with hEdef
   have hEι : ∀ f, E (ι f) = D f := uniformly_extend_of_ind hui hdr huc
   have hEc : Continuous E := (uniformContinuous_uniformly_extend hui hdr huc).continuous
-  have hcv : Continuous ((↑) : topologicalClosure L → Ω) := continuous_subtype_val
+  have hcv : Continuous ((↑) : topologicalClosure L → Ω) := continuous_subtypeVal
   have hadd : ∀ a b, E (a + b) = E a + E b := by
     intro a b
     refine DenseRange.induction_on₂ hdr (p := fun a b => E (a + b) = E a + E b)
@@ -85,7 +86,7 @@ theorem exists_derivation_topologicalClosure_extends [CompleteSpace Ω] (L : Int
     rw [this]; exact hEι f
   · show ‖E g‖₊ ≤ M * ‖(g : Ω)‖₊
     refine DenseRange.induction_on hdr (p := fun a : topologicalClosure L => ‖E a‖₊ ≤ M * ‖(a : Ω)‖₊) g
-      (isClosed_le (continuous_nnnorm.comp hEc) (continuous_const.mul (continuous_nnnorm.comp hcv))) ?_
+      (isClosed_le (continuous_nnNorm.comp hEc) (continuous_const.mul (continuous_nnNorm.comp hcv))) ?_
     intro f
     rw [hEι]; exact hD f
 
@@ -94,7 +95,7 @@ noncomputable def derivationOverGround (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk
   toFun f := (d f : Ω)
   map_add' f g := by simp
   map_smul' c f := by
-    haveI : CharP L p := (RingHom.charP_iff_charP L.val.toRingHom p).2 inferInstance
+    have : CharP L p := (RingHom.charP_iff_charP L.val.toRingHom p).2 inferInstance
     have h1 : (algebraMap k L c) ^ p = algebraMap k L c :=
       Subtype.ext (by simpa using (Subfield.mem_bot_iff_pow_eq_self Ω p).1 (hk c))
     have h2 : d (algebraMap k L c) = 0 := by rw [← h1, d.leibniz_pow]; simp
@@ -109,12 +110,12 @@ theorem isThick_fieldRange_of_dense [CompleteSpace Ω] (p : ℕ) [Fact p.Prime] 
     (h1 : ∀ f, ϑ f ∈ closure (L : Set Ω)) (h2 : ∀ f ∈ L, f ∈ closure (Set.range ϑ)) :
     IsThick p (Desingularization.restrict (normValuation Ω) ϑ.fieldRange) := by
   classical
-  haveI : CharP L p := (RingHom.charP_iff_charP L.val.toRingHom p).2 inferInstance
-  haveI : CharP (topologicalClosure L) p := (RingHom.charP_iff_charP (topologicalClosure L).val.toRingHom p).2 inferInstance
+  have : CharP L p := (RingHom.charP_iff_charP L.val.toRingHom p).2 inferInstance
+  have : CharP (topologicalClosure L) p := (RingHom.charP_iff_charP (topologicalClosure L).val.toRingHom p).2 inferInstance
   obtain ⟨d, C, hd, hC⟩ := existsBoundedDualDerivationsOfThick p L _ D t ht hT
   choose D' hD' hb using fun j => exists_derivation_topologicalClosure_extends L (derivationOverGround p hk (d j)) C fun f => hC j f
   let δ : Fin D → Ω → Ω := fun j x => if h : x ∈ topologicalClosure L then D' j ⟨x, h⟩ else 0
-  have hδ : ∀ j (x : topologicalClosure L), δ j x = D' j x := fun j x => dif_pos x.2
+  have hδ : ∀ j (x : topologicalClosure L), δ j x = D' j x := fun j x => dite_eq_left x.2
   have key : IsThick p ((normValuation Ω).comap (ϑ : L →+* Ω)) := by
     refine thickComapOfBoundedDerivations p L Ω (normValuation Ω) D t ht ⊤ (fun f => ⟨f, trivial, 1, trivial, one_ne_zero, by simp⟩) (fun _ => trivial)
       (ϑ : L →+* Ω) (topologicalClosure L).toSubring (fun f _ => h1 f) δ C (fun j => ⟨fun x hx y hy => ?_, fun x hx y hy => ?_⟩)
@@ -172,9 +173,9 @@ theorem isThick_fieldRange_of_dense [CompleteSpace Ω] (p : ℕ) [Fact p.Prime] 
       (isClosed_eq hcont continuous_const).closure_subset_iff.2 (by rintro _ ⟨f, rfl⟩; exact hall f) hcl
     simp only [Δ] at h0
     rw [Finset.sum_eq_single i (fun j _ hj => by
-      rw [hD' j (t i) _ rfl]; show l j * ((d j (t i) : L) : Ω) = 0; rw [hd, if_neg hj]; simp) (by simp),
+      rw [hD' j (t i) _ rfl]; show l j * ((d j (t i) : L) : Ω) = 0; rw [hd, ite_eq_right hj]; simp) (by simp),
       hD' i (t i) _ rfl] at h0
-    have : (derivationOverGround p hk (d i) (t i)) = 1 := by show ((d i (t i) : L) : Ω) = 1; rw [hd, if_pos rfl]; simp
+    have : (derivationOverGround p hk (d i) (t i)) = 1 := by show ((d i (t i) : L) : Ω) = 1; rw [hd, ite_eq_left rfl]; simp
     rw [this, mul_one] at h0; exact h0
   exact ValuationTransport.isThick_map p (AlgEquiv.ofInjectiveField ϑ).toRingEquiv (fun _ => rfl) key
 

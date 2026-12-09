@@ -59,7 +59,7 @@ theorem tendsto_rescaled_liftedEquationError_zero (p : ℕ) [Fact p.Prime] [Char
   have hτ : ∀ n, τs.map (evalRingHom RP n) = Mx.map (ι₁ n) * (Mx.map (ι₂ n))⁻¹ := fun n => by
     ext a l; rfl
   have hS := memUnitriangularStabilizer_frameReduction_ratio K1 himm hcP ι₁ ι₂ hι₁ hι₂ hag Mx hMt hMd hMK I hIK hIb τs hτ
-  letI : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KP := (residueFieldHom hcP ι₁ hι₁).toAlgebra
+  let : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KP := (residueFieldHom hcP ι₁ hι₁).toAlgebra
   have hφ2 : ∀ k, residueFieldHom hcP ι₂ hι₂ k = residueFieldHom hcP ι₁ hι₁ k := fun k =>
     (residueFieldHom_eq_of_eqOn_subfield hcP K1 himm ι₁ ι₂ hι₁ hι₂ hag k).symm
   let j₁ : KM →ₐ[Desingularization.NonarchimedeanAnalysis.NormResidueField M] KP :=

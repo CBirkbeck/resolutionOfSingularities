@@ -25,6 +25,7 @@ lemma map_symm_map (f : Desingularization.NonarchimedeanAnalysis.Polydisc.Polydi
 variable (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) [Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P))]
 include honto hg hτ hβ hbl hσ hτσ hστ
 
+omit hτσ in
 theorem isDeckTransformation_conjugate_symm {E : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hE : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism E) (hEβ : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp E (baseMap S hj m) = baseMap S hj m)
     (hEs : ∀ x, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → SameBlock S hj x fun m => Desingularization.NonarchimedeanAnalysis.evalTsum x (E m)) :
     IsDeckTransformation S hj (fun m => map (g.symm : P →+* P) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (Desingularization.NonarchimedeanAnalysis.Polydisc.comp E (σ m)))) ∧
@@ -57,7 +58,7 @@ theorem isDeckTransformation_conjugate_symm {E : Fin j → Desingularization.Non
     exact evalTsum_comp hE (inOpenUnitPolydisc_transport hg hτ hx) (hσ.1 i).1.hasBoundedCoeffs
   have hTransportEval : ∀ x, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → transport g τ (fun m => Desingularization.NonarchimedeanAnalysis.evalTsum x (D m)) = fun m => Desingularization.NonarchimedeanAnalysis.evalTsum (transport g τ x) (E m) := by
     intro x hx
-    rw [hval x hx]; exact transport_symm_evalTsum_eq hg hτ hσ hστ (inOpenUnitPolydisc_evalTsum_of_isPolydiscAutomorphism hE (inOpenUnitPolydisc_transport hg hτ hx))
+    rw [hval x hx]; exact transport_symm_evalTsum_eq hτ hσ hστ (inOpenUnitPolydisc_evalTsum_of_isPolydiscAutomorphism hE (inOpenUnitPolydisc_transport hg hτ hx))
   have hDβ : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp D (baseMap S hj m) = baseMap S hj m := by
     intro m
     have e1 : baseMap S hj m = map (g.symm : P →+* P) (map (g : P →+* P) (baseMap S hj m)) := (map_symm_map _).symm

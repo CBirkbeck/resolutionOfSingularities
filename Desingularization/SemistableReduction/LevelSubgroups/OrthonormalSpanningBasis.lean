@@ -45,6 +45,7 @@ lemma OrthonormalSpanningBasis.fiberAt_zero_embedding_eq_sum (hT : TaylorPropert
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [fiberAtZero_mul_of_mem_levelField Y hT _ _ (O.hB s l)]
 
+omit [IsUltrametricDist P] in
 lemma coeff_restrictFiber (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     coeff I (restrictToFrameVariables (j := j) F) = coeff (Finsupp.mapDomain Subtype.val I) F := rfl
 
@@ -64,7 +65,7 @@ theorem OrthonormalSpanningBasis.fiberNorm_zero_eq (hT : TaylorProperties Y) {r 
   set H := ∑ l, y l • E l with hH
   have hE : ∀ l I, ‖coeff I (E l)‖ ≤ 1 := fun l I => (norm_coeff_fiberAtZero_le Y _ I).trans (O.orth.1 l)
   have hcoeffH : ∀ I, coeff I H = ∑ l, y l * coeff I (E l) := fun I => by
-    rw [hH, map_sum]; simp [MvPowerSeries.coeff_smul]
+    rw [hH, map_sum]; simp
   have hup : ∀ I, ‖coeff I H‖ ≤ ‖y‖ := fun I => by
     rw [hcoeffH]
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun l _ => ?_
@@ -89,7 +90,7 @@ theorem OrthonormalSpanningBasis.fiberNorm_zero_eq (hT : TaylorProperties Y) {r 
   have hco : ∀ I, coeff I (∑ b, y b • ∑ l, (O.A b l : P) • Ψ (h (O.ι l))) =
       coeff (Finsupp.mapDomain e I) H := fun I => by
     rw [hcoeffH]
-    simp only [map_sum, MvPowerSeries.coeff_smul, hΨ, hEdef, O.fiberAtZero_basisVec hT, smul_eq_mul, coeff_restrictFiber, coeff_fiberAt_zero]
+    simp only [map_sum, MvPowerSeries.coeff_smul, hΨ, hEdef, O.fiberAtZero_basisVec hT, coeff_restrictFiber, coeff_fiberAt_zero]
   have hGH : Desingularization.NonarchimedeanAnalysis.supNorm (subst c G) = Desingularization.NonarchimedeanAnalysis.supNorm H := by
     rw [hsub]
     unfold Desingularization.NonarchimedeanAnalysis.supNorm

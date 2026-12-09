@@ -120,13 +120,13 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing kb] [Field Kb] [Algebra kb Kb]
 
 private theorem tiltPoint_seminorm_eq_fractionNorm (V : PerfectCompleteValuation p O) (τP : TiltPoint V kb Kb) (x : τP.R) : τP.seminorm (x : Kb) = (fractionNorm V (τP.η x) : ℝ) := by
-  unfold TiltPoint.seminorm; rw [dif_pos x.2]
+  unfold TiltPoint.seminorm; rw [dite_eq_left x.2]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_liesOver_of_seminorm_le_one (V : PerfectCompleteValuation p O) (τP : TiltPoint V kb Kb) (h : ∀ c : kb, τP.seminorm (algebraMap kb Kb c) ≤ 1) :
     ∃ w : LocalSeminorm kb Kb, τP.LiesOver w := by
   have := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PowerSeriesReductionMap.isDomain_of_perfectCompleteValuation V
   refine ⟨LocalSeminorm.mk τP.R τP.seminorm ?_ ?_ ?_ ?_ ?_ ?_ ?_, rfl, fun _ => rfl⟩
-  · intro x hx; unfold TiltPoint.seminorm; rw [dif_neg hx]
+  · intro x hx; unfold TiltPoint.seminorm; rw [dite_eq_right hx]
   · intro x; unfold TiltPoint.seminorm; split_ifs <;> simp
   · have := tiltPoint_seminorm_eq_fractionNorm V τP 1
     rw [OneMemClass.coe_one, map_one] at this
@@ -152,7 +152,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     τP.seminorm (x : Kb) = (V.v (τ s) : ℝ) := by
   obtain ⟨h, _, hη⟩ := h
   unfold TiltPoint.seminorm
-  rw [dif_pos (h x), hη x s hs, fractionNorm_algebraMap]
+  rw [dite_eq_left (h x), hη x s hs, fractionNorm_algebraMap]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.seminorm_algebraMap_le_one_of_isChartForm (V : PerfectCompleteValuation p O) (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (τP : TiltPoint V kb Kb) (τ : D.S →+* O)
     (h : D.IsChartForm V τP τ) (c : kb) : τP.seminorm (algebraMap kb Kb c) ≤ 1 := by

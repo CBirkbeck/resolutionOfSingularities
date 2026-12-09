@@ -8,6 +8,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem prod_pow_exponent_mem_pullToExtension {p : ℕ} (F₀ : EquivariantBoundaryVariety k K 0) (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p F₀.π F₀.X) {l : ℕ} {v : Fin l → K'}
     (hind : AlgebraicIndependent K v) (p₀ : Ideal c.A) [p₀.IsPrime] :
     algebraMap K K' (((∏ i, c.xA i ^ c.C.α i : c.A)) : K) ∈
@@ -68,10 +69,11 @@ theorem exists_laurentMonomials_span_eq_localizationAt [IsNoetherianRing k] (hB 
       (fun m _ => hBR (prod_pow_mul_prod_pow_mem_polynomialChart c v _ _))
       (fun m hm => by
         have hm' : m ∈ hTf.toFinset := (Set.Finite.mem_toFinset hTf).2 hm
-        rw [if_pos hm]
+        rw [ite_eq_left hm]
         exact ⟨hu m hm', he m hm'⟩)
     rw [this, Finset.coe_image, Set.Finite.coe_toFinset]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] [IsScalarTower k K K'] in
 theorem isUnitIn_of_isUnitIn_prod (A : Subalgebra k K) {R : Subalgebra k K'}
     (hR : ∀ a : A, algebraMap K K' (a : K) ∈ R) {ι : Type*} [DecidableEq ι] (s : Finset ι) (g : ι → A)
     {i : ι} (hi : i ∈ s) (h : IsUnitIn R (algebraMap K K' (((∏ x ∈ s, g x : A)) : K))) :

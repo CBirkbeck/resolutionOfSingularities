@@ -35,17 +35,17 @@ theorem truncate_eq_truncate_insert_add (K : ℕ) (s : Finset (Fin n)) (i : Fin 
         intro j hj
         rcases Finset.mem_insert.1 hj with rfl | hj
         exacts [hQ, hP j hj]
-      rw [if_pos hP, if_pos h2, if_neg h1, add_zero]
+      rw [ite_eq_left hP, ite_eq_left h2, ite_eq_right h1, add_zero]
     · have h1 : Finsupp.single i (K + 1) ≤ m := by
         rw [Finsupp.single_le_iff]; omega
       have h2 : ¬ ∀ j ∈ insert i s, m j ≤ K := fun h => hQ (h i (Finset.mem_insert_self _ _))
-      rw [if_pos hP, if_neg h2, if_pos h1, coeff_shiftDown, coeff_truncate, tsub_add_cancel_of_le h1,
-        if_pos hP, zero_add, one_mul]
+      rw [ite_eq_left hP, ite_eq_right h2, ite_eq_left h1, coeff_shiftDown, coeff_truncate, tsub_add_cancel_of_le h1,
+        ite_eq_left hP, zero_add, one_mul]
   · have h2 : ¬ ∀ j ∈ insert i s, m j ≤ K :=
       fun h => hP (fun j hj => h j (Finset.mem_insert_of_mem hj))
-    rw [if_neg hP, if_neg h2, zero_add]
+    rw [ite_eq_right hP, ite_eq_right h2, zero_add]
     split_ifs with h1
-    · rw [coeff_shiftDown, coeff_truncate, tsub_add_cancel_of_le h1, if_neg hP, mul_zero]
+    · rw [coeff_shiftDown, coeff_truncate, tsub_add_cancel_of_le h1, ite_eq_right hP, mul_zero]
     · rfl
 
 theorem map_sub_map_truncate_mem {S : Type*} [CommRing S] [Algebra R S]
@@ -76,8 +76,8 @@ theorem truncate_univ (K : ℕ) (f : MvPowerSeries (Fin n) R) :
   ext m
   rw [coeff_truncate, MvPolynomial.coeff_coe, MvPowerSeries.coeff_trunc']
   by_cases h : ∀ i ∈ Finset.univ, m i ≤ K
-  · rw [if_pos h, if_pos ((le_boxIndex_iff K m).2 fun i => h i (Finset.mem_univ i))]
-  · rw [if_neg h, if_neg fun h' => h fun i _ => (le_boxIndex_iff K m).1 h' i]
+  · rw [ite_eq_left h, ite_eq_left ((le_boxIndex_iff K m).2 fun i => h i (Finset.mem_univ i))]
+  · rw [ite_eq_right h, ite_eq_right fun h' => h fun i _ => (le_boxIndex_iff K m).1 h' i]
 
 theorem map_coe_mvPolynomial_eq_aeval {S : Type*} [CommRing S] [Algebra R S]
     (ψ : MvPowerSeries (Fin n) R →ₐ[R] S) (P : MvPolynomial (Fin n) R) :

@@ -51,11 +51,13 @@ def DeeperStrataConditions (A : LocalizedFrame k) (φ : IdealSheaf k A.K) (l : L
   ∀ ξ' ∈ l, ξ' ∈ A.space ∧ (1 : A.K) ∈ φ ξ' ∧ A.IsStable (closureIdeal ξ') ∧
     (∀ R ∈ A.space, IsSimpleNormalCrossingsAt A.F.π R → IsMonomialIdeal A.F.π (closureIdeal ξ') R) ∧ ∀ R ∈ A.space, R ≤ ξ' → IsSimpleNormalCrossingsAt A.F.π R
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isSimpleNormalCrossingsAt_of_one_mem {A : LocalizedFrame k} {φ : IdealSheaf k A.K} {N : ℕ} {E : Fin N → IdealSheaf k A.K} (h : IsBoundaryComponentIdeals A φ E)
     {R : Subalgebra k A.K} (hR : R ∈ A.space) (h1 : (1 : A.K) ∈ φ R) : IsSimpleNormalCrossingsAt A.F.π R := by
   obtain ⟨C, -, hC, -⟩ := h.loc R hR h1
   exact ⟨C, hC⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma boundaryIdeal_eq_frame_boundaryIdeal (hI : IdealSheafProperties k) (A : LocalizedFrame k) {R : Subalgebra k A.K} (hR : R ∈ A.space) : A.boundaryIdeal R = A.F.π R :=
   hI.pull_self A.F.var A.F.idl hR
 

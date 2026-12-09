@@ -32,9 +32,6 @@ theorem isU_map_apply_iff (σ : K ≃ₐ[k] K) (R : Subalgebra k K) (x : K) :
     rwa [AlgEquiv.apply_symm_apply] at this
   first
   | (unfold Desingularization.LogRegularModels.IsUnitIn; simp [key])
-  | (unfold _root_.Desingularization.LogRegularModels.IsUnitIn; simp [key, map_inv₀])
-  | (simp [_root_.Desingularization.LogRegularModels.IsUnitIn, key])
-  | (simp [_root_.Desingularization.LogRegularModels.IsUnitIn, key, map_inv₀])
 
 theorem mem_nonU_map_iff (σ : K ≃ₐ[k] K) (R : Subalgebra k K) (x : K) :
     x ∈ Desingularization.LogRegularModels.nonUnits (R.map (σ : K →ₐ[k] K)) ↔ σ.symm x ∈ Desingularization.LogRegularModels.nonUnits R := by

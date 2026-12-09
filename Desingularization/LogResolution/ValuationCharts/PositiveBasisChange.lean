@@ -25,7 +25,7 @@ lemma weightedSum_update (h : Fin r → ℝ) (i : Fin r) (x : ℝ) (c : Fin r �
   have : Function.update h i x = h + Pi.single i (x - h i) := by
     ext k; by_cases hk : k = i
     · subst hk; simp
-    · simp [Function.update_of_ne hk, hk]
+    · simp [hk]
   rw [this]; simp [weightedSum, mul_add, Finset.sum_add_distrib, Pi.single_apply]
 
 def transvectionEquiv (i j : Fin r) (hij : i ≠ j) : (Fin r → ℤ) ≃ₗ[ℤ] (Fin r → ℤ) where
@@ -77,7 +77,7 @@ lemma ne_of_weightedSumInjective {h : Fin r → ℝ} (hi : WeightedSumInjective 
 lemma isPositiveBasisChange_transvectionEquiv {h : Fin r → ℝ} (hp : ∀ k, 0 < h k) {i j : Fin r} (hij : i ≠ j) (hlt : h j < h i) :
     IsPositiveBasisChange h (transvectionEquiv i j hij) (Function.update h i (h i - h j)) := by
   refine ⟨fun c => ?_, fun c hc => ?_, fun k => ?_⟩
-  · have hTi : (c + Pi.single j (c i) : Fin r → ℤ) i = c i := by simp [Pi.single_apply, hij]
+  · have hTi : (c + Pi.single j (c i) : Fin r → ℤ) i = c i := by simp [hij]
     rw [transvectionEquiv_apply, weightedSum_update, weightedSum_add, weightedSum_single, hTi]; ring
   · intro k
     have h0 := hc i

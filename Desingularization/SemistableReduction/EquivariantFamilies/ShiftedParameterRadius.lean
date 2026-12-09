@@ -51,7 +51,7 @@ theorem nnnorm_shiftedParam_le_radius (hB : LargeField k Ω) (Z : LaterGaussExte
 variable {A : Subalgebra k Ω}
 
 theorem parameter_ne_zero (Y : PushedValuation X) : Y.u ≠ 0 := by
-  intro h; have hn := nnnorm_parameter Y; rw [h, nnnorm_zero] at hn; exact Y.ru_pos.ne hn
+  intro h; have hn := nnnorm_parameter Y; rw [h, nnNorm_zero] at hn; exact Y.ru_pos.ne hn
 
 theorem apply_scaledTranslation_of_isSpecializationMap (Z : LaterGaussExtension Y) {j : Fin Z.m} (hA : ContainsPushedGenerators Y A) (c : Fin X.e → Polynomial k)
     (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω) (hTh : IsSpecializationMap Z j c ϑ) (ψ : A →ₐ[k] Ω) (huA : Y.u ∈ A)

@@ -10,6 +10,7 @@ universe u
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 lemma isPBasis_comp_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S) {ι : Type} [Fintype ι] [DecidableEq ι]
     (t : ι → R) (ht : IsPBasis p t) : IsPBasis p (e ∘ t) := by
   have hm : ∀ I, pMonomial p (e ∘ t) I = e (pMonomial p t I) := fun I => by simp [pMonomial, map_prod, map_pow]
@@ -194,7 +195,7 @@ variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0)
 def closedUnitBall {κ : Subfield Ω} (A : Subalgebra κ Ω) (hA : ∀ f ∈ A, w f ≤ 1) : Subalgebra κ Ω where
   carrier := {f | w f ≤ 1}
   mul_mem' := fun {a b} ha hb => by
-    simp only [Set.mem_setOf_eq, map_mul] at *
+    simp only [Set.mem_ofPred_eq, map_mul] at *
     calc w a * w b ≤ 1 * 1 := mul_le_mul' ha hb
       _ = 1 := one_mul 1
   one_mem' := by simp

@@ -19,7 +19,7 @@ theorem isUnitIn_zpow {x : K} (hx : IsUnitIn R x) (n : ℤ) : IsUnitIn R (x ^ n)
   have hpow : ∀ m : ℕ, IsUnitIn R (x ^ m) := by
     intro m
     induction m with
-    | zero => simpa using isUnitIn_one
+    | zero => simp
     | succ m ih => rw [pow_succ]; exact isUnitIn_mul ih hx
   rcases n with n | n
   · simp only [Int.ofNat_eq_natCast, zpow_natCast]
@@ -31,7 +31,7 @@ theorem isUnitIn_prod {ι : Type*} (s : Finset ι) (f : ι → K) (h : ∀ i ∈
     IsUnitIn R (∏ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using isUnitIn_one
+  | empty => simp
   | insert a s ha ih =>
     rw [Finset.prod_insert ha]
     exact isUnitIn_mul (h a (Finset.mem_insert_self _ _))
@@ -62,7 +62,7 @@ theorem hasWeight_inv {l : ℤ} {x : K''} (hx : HasWeight (K' := K') T l x) : Ha
   obtain ⟨g, rfl⟩ := hx
   exact ⟨g⁻¹, by rw [mul_inv, map_inv₀, zpow_neg]⟩
 
-theorem hasWeight_zpow (hT : T ≠ 0) {l : ℤ} {x : K''} (hx : HasWeight (K' := K') T l x) (n : ℤ) :
+theorem hasWeight_zpow (_ : T ≠ 0) {l : ℤ} {x : K''} (hx : HasWeight (K' := K') T l x) (n : ℤ) :
     HasWeight (K' := K') T (l * n) (x ^ n) := by
   obtain ⟨g, rfl⟩ := hx
   exact ⟨g ^ n, by rw [map_zpow₀, mul_zpow, ← zpow_mul]⟩

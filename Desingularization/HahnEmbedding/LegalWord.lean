@@ -149,21 +149,21 @@ lemma exists_agreesOnFiber (h : IsLegalWord R w y₀) : ∃ P, AgreesOnFiber R w
       if S.xi y = S.xi (runWord R w y₀) then runWord R (wordInv w) y else y,
     fun y => if S.xi y = S.xi (runWord R w y₀) then runWord R (wordInv w) y else
       if S.xi y = S.xi y₀ then runWord R w y else y, fun y => ?_, fun y => ?_⟩,
-    fun y e => if_pos e, fun y e e' => (if_neg e).trans (if_neg e')⟩
+    fun y e => ite_eq_left e, fun y e e' => (ite_eq_right e).trans (ite_eq_right e')⟩
   · by_cases e : S.xi y = S.xi y₀
-    · simp only [if_pos e, if_pos (h.of_index_eq e).2, (h.of_index_eq e).1.wordInv.2]
+    · simp only [ite_eq_left e, ite_eq_left (h.of_index_eq e).2, (h.of_index_eq e).1.wordInv.2]
     · by_cases e' : S.xi y = S.xi (runWord R w y₀)
       · obtain ⟨-, h2, h3⟩ := h.wordInv_of_index_eq e'
         have : ¬ S.xi (runWord R (wordInv w) y) = S.xi (runWord R w y₀) := fun q => e (by rw [e', ← q, h2])
-        simp only [if_neg e, if_pos e', if_neg this, if_pos h2, h3]
-      · simp only [if_neg e, if_neg e']
+        simp only [ite_eq_right e, ite_eq_left e', ite_eq_right this, ite_eq_left h2, h3]
+      · simp only [ite_eq_right e, ite_eq_right e']
   · by_cases e' : S.xi y = S.xi (runWord R w y₀)
     · obtain ⟨-, h2, h3⟩ := h.wordInv_of_index_eq e'
-      simp only [if_pos e', if_pos h2, h3]
+      simp only [ite_eq_left e', ite_eq_left h2, h3]
     · by_cases e : S.xi y = S.xi y₀
       · have : ¬ S.xi (runWord R w y) = S.xi y₀ := fun q => e' (by rw [e, ← q, (h.of_index_eq e).2])
-        simp only [if_neg e', if_pos e, if_neg this, if_pos (h.of_index_eq e).2, (h.of_index_eq e).1.wordInv.2]
-      · simp only [if_neg e, if_neg e']
+        simp only [ite_eq_right e', ite_eq_left e, ite_eq_right this, ite_eq_left (h.of_index_eq e).2, (h.of_index_eq e).1.wordInv.2]
+      · simp only [ite_eq_right e, ite_eq_right e']
 
 lemma AgreesOnFiber.wordInv (h : IsLegalWord R w y₀) (hP : AgreesOnFiber R w y₀ P) : AgreesOnFiber R (Desingularization.AbsorbingWords.GenericWords.wordInv w) (runWord R w y₀) P⁻¹ := by
   intro y e

@@ -76,7 +76,7 @@ theorem schwarzBoundOnClosedBallsLtOne (Λ : Type u) [CommRing Λ] [IsLocalRing 
     apply Real.sSup_le _ hM0
     rintro x ⟨Q, hQ, rfl⟩
     obtain ⟨c, jj, jQ, τ, τQ, hL, hLQ, hNr, hdV⟩ := hQ
-    simp only [Bool.false_eq_true, if_false] at hdV
+    simp only [Bool.false_eq_true, ite_false] at hdV
     have hdVr : (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C jj jQ : ℝ) ≤ ρ := by
       have h := NNReal.coe_le_coe.2 hdV
       rwa [Real.coe_toNNReal _ hρ0.le] at h

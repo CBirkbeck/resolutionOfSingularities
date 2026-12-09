@@ -40,6 +40,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem le_localizationAt (A : Subalgebra k K) (q : Ideal A) : A ≤ localizationAt A q := fun _ hx =>
   Algebra.subset_adjoin (Or.inl hx)
 
@@ -89,6 +90,7 @@ end
 section
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coe_prod_units_map_teichmuller_zpow {J : ℕ} (θ : Fin J → Oˣ) (l : Fin J → ℤ) :
     ((∏ k, (Units.map (WittVector.teichmuller p : O →* WittVector p O) (θ k)) ^ l k : (WittVector p O)ˣ) :
       WittVector p O) = WittVector.teichmuller p ((∏ k, θ k ^ l k : Oˣ) : O) := by

@@ -72,7 +72,7 @@ lemma fractionExtension_mul_sub_le (h : FractionExtensionHypotheses N K' C φ₁
     · exact (mul_le_mul ha.2 hu' (norm_nonneg _) (h.hE0.le)).trans (by rw [mul_one])
   have hyy : ‖y * y'‖ ≤ 1 := by
     rw [norm_mul]
-    exact mul_le_one₀ hy (norm_nonneg _) hy'
+    exact (mul_le_of_le_one_left (norm_nonneg _) hy).trans hy'
   have k1 := fractionExtension_sub_approx_le h ha3 hyy
   have k2 := fractionExtension_sub_approx_le h ha hy
   have k3 := fractionExtension_sub_approx_le h ha' hy'

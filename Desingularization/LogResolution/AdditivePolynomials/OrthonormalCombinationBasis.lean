@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K P : Type u} [Field K
   [NormedField P] [IsUltrametricDist P] [Algebra k P] [CompleteSpace P] {η : K →ₐ[k] P} {n : ℕ}
   {t : Fin n → K} {j : ℕ} {hj : j ≤ n} {κ : QuotientKind} (Y : DescentLevel p η t j hj κ)
 
+omit [CompleteSpace P] [Fact p.Prime] in
 lemma sum_smul_expansion_eq_zero_of_sum_mul_eq_zero (hT1 : ∀ (h : Y.S.M) (x : Y.KKj), (x : P) = η h → Y.tayj x = Y.S.Φ h)
     (hT2 : ∀ h : Y.S.M, η h ∈ Y.KKj)
     (hT3 : ∀ x : Y.KKj, (x : P) ∈ Y.Kj → Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} (Y.tayj x))

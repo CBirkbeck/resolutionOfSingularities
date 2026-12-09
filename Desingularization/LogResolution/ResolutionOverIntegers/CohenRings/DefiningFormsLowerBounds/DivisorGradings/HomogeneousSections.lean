@@ -49,7 +49,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.1 hm
   refine ⟨h, hA', hh, hu, ?_⟩
   rw [← hr]
-  simpa [Algebra.smul_def] using r.2
+  simp [Algebra.smul_def]
 
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.PullbackFormIdeal.homogeneousSections (ym : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.EquivariantMapToProductAffineSpace S H) (d : ℕ) (P : MvPolynomial (Fin (S.N + 1)) Λ) (A : Subalgebra Λ H.K) : Set H.K :=
   {f | f ∈ A ∧ IsHomogeneous H.F.G f ∧ ∀ R' ∈ spec A, f ∈ pullbackFormIdeal ym d P R'}

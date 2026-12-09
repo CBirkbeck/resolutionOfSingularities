@@ -17,6 +17,7 @@ def pPowerSpan (R : Subring Ω) {N : ℕ} (τ : Fin N → Ω) : Set Ω :=
 
 variable {p w}
 
+omit [CharP Ω p] in
 theorem zero_mem_pPowerSpan (R : Subring Ω) {N : ℕ} (τ : Fin N → Ω) : (0 : Ω) ∈ pPowerSpan p w R τ :=
   ⟨fun _ => 0, fun _ => mem_adicCompletion_of_mem w R R.zero_mem, by
     simp [zero_pow (Nat.Prime.ne_zero (Fact.out : p.Prime))]⟩
@@ -30,6 +31,7 @@ theorem add_mem_pPowerSpan (R : Subring Ω) {N : ℕ} (τ : Fin N → Ω) {f g :
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [add_pow_char, mul_add]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem frobenius_mul_mem_pPowerSpan (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {N : ℕ} (τ : Fin N → Ω) {f c : Ω}
     (hf : f ∈ pPowerSpan p w R τ) (hc : c ∈ adicCompletion w R) : c ^ p * f ∈ pPowerSpan p w R τ := by
   obtain ⟨a, ha, rfl⟩ := hf
@@ -95,6 +97,7 @@ def HasJacobianPBasis (R : Subring Ω) {r : ℕ} (x : Fin r → Ω) {N : ℕ} (�
 
 variable {p}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_mem_closure_centerLocalization {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (U : Ω)
     (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l))) :
     C.boundary p w i ∈ Subring.closure (Desingularization.LogResolution.LocalMonomialization.centerLocalization w ((C.S.map l.val) ⊔ Algebra.adjoin κ {U})) := by
@@ -109,6 +112,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [CharP Ω p] in
 theorem reducedMonomial_mem_pPowerSpan (R : Subring Ω) {N : ℕ} (τ : Fin N → Ω) (K : Fin N → Fin p) :
     (∏ i, τ i ^ (K i : ℕ)) ∈ pPowerSpan p w R τ := by
   classical
@@ -130,6 +134,7 @@ theorem neg_mem_pPowerSpan (R : Subring Ω) {N : ℕ} (τ : Fin N → Ω) {f : �
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [neg_pow, neg_one_pow_char Ω p]; ring
 
+omit [CharP Ω p] in
 theorem prod_pow_mem_pPowerSpan (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {N : ℕ} (τ : Fin N → Ω)
     (hτ : ∀ i, τ i ∈ adicCompletion w R) (e : Fin N → ℕ) : (∏ i, τ i ^ e i) ∈ pPowerSpan p w R τ := by
   have hp : 0 < p := (Fact.out : p.Prime).pos
@@ -214,6 +219,7 @@ variable (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {μ : Ω} (hμ : μ
   (hτ : ∀ i, τ i ∈ adicCompletion w R)
 include hw hμ
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem pow_mul_mem_pPowerSpan_of_le {f : Ω} {m m' : ℕ} (hm : m ≤ m') (h : μ ^ (p * m) * f ∈ pPowerSpan p w R τ) :
     μ ^ (p * m') * f ∈ pPowerSpan p w R τ := by
   have e : μ ^ (p * m') * f = (μ ^ (m' - m)) ^ p * (μ ^ (p * m) * f) := by
@@ -241,6 +247,7 @@ def pPowerSpanLocalizedSubring : Subring Ω where
     have e : μ ^ (p * (m1 + m2)) * (f * g) = (μ ^ (p * m1) * f) * (μ ^ (p * m2) * g) := by ring
     rw [e]; exact mul_mem_pPowerSpan R hw τ hτ h1 h2
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] hw hμ in
 theorem mem_pPowerSpanLocalized_of_mem_pPowerSpan {f : Ω} (h : f ∈ pPowerSpan p w R τ) : f ∈ pPowerSpanLocalized (p := p) (w := w) R μ τ :=
   ⟨0, by simpa using h⟩
 
@@ -279,17 +286,20 @@ theorem adicCompletion_mono {R R' : Subring Ω} (hRR : R ≤ R') :
   refine Ideal.pow_right_mono ?_ N h1
   · exact Ideal.span_mono (by rintro _ ⟨a, ha, rfl⟩; exact ha)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem pPowerSpan_mono {R R' : Subring Ω} (hRR : adicCompletion w R ⊆ adicCompletion w R') {N : ℕ} (τ : Fin N → Ω) :
     pPowerSpan p w R τ ⊆ pPowerSpan p w R' τ := by
   rintro f ⟨a, ha, rfl⟩
   exact ⟨a, fun I => hRR (ha I), rfl⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem boundary_ne_zero {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (i) :
     C.boundary p w i ≠ 0 := by
   have h := C.chart.2.1.1 i
   intro h0; apply h
   exact Subtype.ext h0
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_pow_boundary_mul_inv_mem_of_isUnitTimesMonomial {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (R' : Subring Ω)
     (hCR : ∀ s : C.S, ((s : l) : Ω) ∈ R') {g : l} (hg : Desingularization.IsUnitTimesMonomial C.S C.x g) :
     ∃ m : ℕ, (∏ i, C.boundary p w i) ^ m * (g : Ω)⁻¹ ∈ R' := by
@@ -328,16 +338,19 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 variable {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_mem_closure_centerLocalization {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (U : Ω) (s : C.S) :
     ((s : l) : Ω) ∈ Subring.closure (Desingularization.LogResolution.LocalMonomialization.centerLocalization w ((C.S.map l.val) ⊔ Algebra.adjoin κ {U})) :=
   Subring.subset_closure ⟨_, (le_sup_left : C.S.map l.val ≤ _) (Subalgebra.mem_map.2 ⟨(s : l), s.2, rfl⟩), 1,
     Subalgebra.one_mem _, map_one w, (div_one _).symm⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem U_mem_closure_centerLocalization {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (U : Ω) :
     U ∈ Subring.closure (Desingularization.LogResolution.LocalMonomialization.centerLocalization w ((C.S.map l.val) ⊔ Algebra.adjoin κ {U})) :=
   Subring.subset_closure ⟨_, (le_sup_right : Algebra.adjoin κ {U} ≤ _) (Algebra.subset_adjoin rfl), 1,
     Subalgebra.one_mem _, map_one w, (div_one _).symm⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem algebraMap_mem_closure_centerLocalization {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (U : Ω) (c : κ) :
     algebraMap κ Ω c ∈ Subring.closure (Desingularization.LogResolution.LocalMonomialization.centerLocalization w ((C.S.map l.val) ⊔ Algebra.adjoin κ {U})) :=
   Subring.subset_closure ⟨_, (le_sup_right : Algebra.adjoin κ {U} ≤ _) (Subalgebra.algebraMap_mem _ c), 1,
@@ -377,7 +390,7 @@ theorem refinedCenterRing_subset_pPowerSpanLocalized (σ : UniformizationState p
   have hμinv : μ⁻¹ ∈ L := by
     obtain ⟨m, hm⟩ := hb
     obtain ⟨k, hk⟩ := hden
-    have hy : μ ^ (p * m + 1) ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan Rp hwp hμp τ (pPowerSpan_mono hHat τ hm)
+    have hy : μ ^ (p * m + 1) ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan Rp τ (pPowerSpan_mono hHat τ hm)
     have hyinv : (μ ^ (p * m + 1))⁻¹ ∈ L := by
       refine inv_mem_pPowerSpanLocalized Rp hwp hμp τ hτp hy (pow_ne_zero _ hμ0) (m := k * (p * m + 1)) ?_
       have e : μp ^ (k * (p * m + 1)) * (μ ^ (p * m + 1))⁻¹ = (μp ^ k * μ⁻¹) ^ (p * m + 1) := by
@@ -385,7 +398,7 @@ theorem refinedCenterRing_subset_pPowerSpanLocalized (σ : UniformizationState p
       rw [e]; exact mem_adicCompletion_of_mem w Rp (Rp.pow_mem hk _)
     have hpow : (μ ^ m) ^ p ∈ L := by
       have hμR : μ ∈ Rp := hRR (σ.centerSubring.prod_mem fun i _ => boundary_mem_closure_centerLocalization w σ.ch σ.U i)
-      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan Rp hwp hμp τ ?_
+      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan Rp τ ?_
       have := frobenius_mul_mem_pPowerSpan Rp hwp τ ((pPowerSpanSubring (p := p) Rp hwp τ hτp).one_mem) (mem_adicCompletion_of_mem w Rp (Rp.pow_mem hμR m))
       simpa using this
     have e : μ⁻¹ = (μ ^ m) ^ p * (μ ^ (p * m + 1))⁻¹ := by
@@ -394,7 +407,7 @@ theorem refinedCenterRing_subset_pPowerSpanLocalized (σ : UniformizationState p
   have hRL : ∀ f ∈ σ.centerSubring, f ∈ L := by
     intro f hf
     obtain ⟨K, a, ha, he⟩ := hinv f (mem_adicCompletion_of_mem w σ.centerSubring hf)
-    have h1 : μ ^ K * f ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan Rp hwp hμp τ (pPowerSpan_mono hHat τ ⟨a, ha, he⟩)
+    have h1 : μ ^ K * f ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan Rp τ (pPowerSpan_mono hHat τ ⟨a, ha, he⟩)
     have e : f = (μ⁻¹) ^ K * (μ ^ K * f) := by
       rw [← mul_assoc, ← mul_pow, inv_mul_cancel₀ hμ0, one_pow, one_mul]
     rw [e]; exact L.mul_mem (L.pow_mem hμinv K) h1
@@ -478,6 +491,7 @@ theorem inv_mem_of_valuation_eq_one (R : Subring Ω) [IsLocalRing R]
   rw [← eq_inv_of_mul_eq_one_left e2]
   exact (((u⁻¹ : Rˣ) : R)).2
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_closure_centerLocalization_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) (U : Ω) {z : Ω}
     (hz : z ∈ C.ambientSubring) : z ∈ Subring.closure (Desingularization.LogResolution.LocalMonomialization.centerLocalization w ((C.S.map l.val) ⊔ Algebra.adjoin κ {U})) := by
   obtain ⟨s, hs, rfl⟩ := hz
@@ -544,14 +558,14 @@ theorem centerRing_subset_pPowerSpanLocalized_of_separableRoot (σ σ' : Uniform
   have hμinv : μ⁻¹ ∈ L := by
     obtain ⟨m, hm⟩ := hb
     obtain ⟨k, hk⟩ := hden
-    have hy : μ ^ (p * m + 1) ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ (pPowerSpan_mono hHat τ hm)
+    have hy : μ ^ (p * m + 1) ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ (pPowerSpan_mono hHat τ hm)
     have hyinv : (μ ^ (p * m + 1))⁻¹ ∈ L := by
       refine inv_mem_pPowerSpanLocalized R' hw' hμ'h τ hτ' hy (pow_ne_zero _ hμ0) (m := k * (p * m + 1)) ?_
       have e : μ' ^ (k * (p * m + 1)) * (μ ^ (p * m + 1))⁻¹ = (μ' ^ k * μ⁻¹) ^ (p * m + 1) := by
         rw [mul_pow, pow_mul, inv_pow]
       rw [e]; exact mem_adicCompletion_of_mem w R' (R'.pow_mem hk _)
     have hpow : (μ ^ m) ^ p ∈ L := by
-      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ ?_
+      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ ?_
       have := frobenius_mul_mem_pPowerSpan R' hw' τ ((pPowerSpanSubring (p := p) R' hw' τ hτ').one_mem) (mem_adicCompletion_of_mem w R' (R'.pow_mem hμR m))
       simpa using this
     have e : μ⁻¹ = (μ ^ m) ^ p * (μ ^ (p * m + 1))⁻¹ := by
@@ -560,7 +574,7 @@ theorem centerRing_subset_pPowerSpanLocalized_of_separableRoot (σ σ' : Uniform
   have hPL : ∀ f ∈ Rp, f ∈ L := by
     intro f hf
     obtain ⟨K, c, hc, he⟩ := hInvP f (mem_adicCompletion_of_mem w Rp hf)
-    have h1' : μ ^ K * f ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ (pPowerSpan_mono hHat τ ⟨c, hc, he⟩)
+    have h1' : μ ^ K * f ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ (pPowerSpan_mono hHat τ ⟨c, hc, he⟩)
     have e : f = (μ⁻¹) ^ K * (μ ^ K * f) := by
       rw [← mul_assoc, ← mul_pow, inv_mul_cancel₀ hμ0, one_pow, one_mul]
     rw [e]; exact L.mul_mem (L.pow_mem hμinv K) h1'
@@ -569,7 +583,7 @@ theorem centerRing_subset_pPowerSpanLocalized_of_separableRoot (σ σ' : Uniform
     refine (Subring.closure_le (t := L)).2 ?_ hfrob
     rintro z (⟨i, rfl⟩ | rfl | rfl)
     · exact hPL _ (mem_closure_centerLocalization_of_mem_ambientSubring Sp σ.U (hcoef i))
-    · refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ ?_
+    · refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ ?_
       have := frobenius_mul_mem_pPowerSpan R' hw' τ hR'L1 (mem_adicCompletion_of_mem w R' (mem_closure_centerLocalization_of_mem_ambientSubring σ'.ch σ'.U haR))
       simpa using this
     · obtain ⟨dl, hdl, hdm⟩ := hmd
@@ -707,12 +721,14 @@ def IsPPowerInvariant {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0) (R : S
   ∀ f ∈ adicCompletion w R, ∃ (K : ℕ) (a : (Fin N → Fin p) → Ω), (∀ I, a I ∈ adicCompletion w R) ∧
     (∏ i, x i) ^ (p * K) * f = ∑ I, (∏ i, τ i ^ (I i : ℕ)) * a I ^ p
 
+omit [Fact (Nat.Prime p)] in
 theorem isPBasisAfterInvertingBoundary_of_isPPowerInvariant {Ω : Type u} [Field Ω] {w : Valuation Ω ℝ≥0} {R : Subring Ω} {r : ℕ} {x : Fin r → Ω}
     {N : ℕ} {τ : Fin N → Ω} (h : IsPPowerInvariant (p := p) w R x τ) : IsPBasisAfterInvertingBoundary p w R x τ := by
   intro f hf
   obtain ⟨K, a, ha, he⟩ := h f hf
   exact ⟨p * K, a, ha, he⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_prod_pow_mem_pPowerSpan_of_isPPowerInvariant {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {R : Subring Ω}
     {r : ℕ} {x : Fin r → Ω} (hx : ∀ i, x i ∈ R)
     {N : ℕ} {τ : Fin N → Ω} (h : IsPPowerInvariant (p := p) w R x τ) :

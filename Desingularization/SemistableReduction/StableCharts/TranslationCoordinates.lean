@@ -34,9 +34,9 @@ theorem tailsMem_of_mem_adjoinTranslationCoordinates (A : FormalFlow L) (g : Ω 
     · exact h_tt i
   · intro r hxL
     have : (⟨algebraMap k Ω r, hxL⟩ : L) = algebraMap k L r := Subtype.ext rfl
-    rw [this]; exact tailsMem_algebraMap R hRS hz hz0 haj r
+    rw [this]; exact tailsMem_algebraMap r
   · intro x y hx hy px py _
-    exact tailsMem_add R hRS hz hz0 haj ⟨x, adjoinTranslationCoordinates_le A hx⟩ ⟨y, adjoinTranslationCoordinates_le A hy⟩ (px _) (py _)
+    exact tailsMem_add ⟨x, adjoinTranslationCoordinates_le A hx⟩ ⟨y, adjoinTranslationCoordinates_le A hy⟩ (px _) (py _)
   · intro x y hx hy px py _
     exact tailsMem_mul R hRS hz hz0 haj ⟨x, adjoinTranslationCoordinates_le A hx⟩ ⟨y, adjoinTranslationCoordinates_le A hy⟩ (co_R x hx _) (co_R y hy _) (px _) (py _)
 

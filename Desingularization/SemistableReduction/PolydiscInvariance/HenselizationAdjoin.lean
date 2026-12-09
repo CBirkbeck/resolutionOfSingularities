@@ -20,6 +20,7 @@ theorem nonempty_henselizationSubalgebra_sup_adjoin [Desingularization.PerfectBa
 
 variable {B : Subalgebra k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem zpow_mem_of_inv_mem (S : Subalgebra k Ω) {y : Ω} (hy : y ∈ S) (hy' : y⁻¹ ∈ S) (n : ℤ) : y ^ n ∈ S := by
   rcases n with n | n
   · rw [Int.ofNat_eq_natCast, zpow_natCast]

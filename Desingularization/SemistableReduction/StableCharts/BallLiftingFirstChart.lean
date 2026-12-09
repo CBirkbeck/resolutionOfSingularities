@@ -12,7 +12,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X}
 
-theorem hasBallLifting_withFirstChart (hTP : PointsExtendToToricRefinement k Ω) (hP1 : ExistsProductChart k Ω) (hB : LargeField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω]
+theorem hasBallLifting_withFirstChart (hTP : PointsExtendToToricRefinement k Ω) (hP1 : ExistsProductChart k Ω) (_ : LargeField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω]
     [Desingularization.PerfectBaseField k] (Z : LaterGaussExtension Y) (hGb : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
     (R₁' : MonomialChart (normValuation Ω) Z.Qb.fieldRange) (hT : IsToricRefinement Z.R₁ R₁')
     (hden : R₁'.HasMonomialDenominatorsOver (((Z.A₁ ⊔ Algebra.adjoin k (insert Y.u (Set.range Z.b))).comap

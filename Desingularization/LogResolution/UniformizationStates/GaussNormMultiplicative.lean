@@ -17,6 +17,7 @@ theorem gaussNorm_mul_of_le_radius (h : WeierstrassDivisionData v θ ρ A W) {r 
   exact gaussNorm_mul ((h.conv a ha).mono hr) ((h.conv b hb).mono hr)
     (by rw [← map_mul]; exact (h.conv _ (A.mul_mem ha hb)).mono hr) hr0
 
+omit [CompleteSpace F] in
 theorem exists_sub_mul_approx_residueLift (hσ0 : ∀ x, ‖σ0 x‖₊ = v x) (O : IsResidueLift h σ0 ρ' jH) (g : A) {δ : ℝ≥0} (hδ : 0 < δ) :
     ∃ x : A, ‖σ0 ((g : K) - W * x) - jH (Ideal.Quotient.mk (residueZeroIdeal h) g)‖₊ ≤ δ ∧
       Desingularization.LogResolution.AlgClosedValuedFields.gaussNorm v θ ρ' (W * x) ≤ Desingularization.LogResolution.AlgClosedValuedFields.gaussNorm v θ ρ' g := by
@@ -49,11 +50,11 @@ theorem exists_sub_mul_approx_residueLift (hσ0 : ∀ x, ‖σ0 x‖₊ = v x) (
         σ0 ((g1 : K) - W * x) + (σ0 (a : K) - jH (Ideal.Quotient.mk (residueZeroIdeal h) g)) := by
       rw [hg1, show ((g - a : A) : K) = (g : K) - (a : K) from rfl]; simp only [map_sub]; ring
     rw [e1]
-    refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ?_ ?_)
+    refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le ?_ ?_)
     · rw [hσ0]
       exact (valuation_le_gaussNorm h.const (h.conv _ (A.sub_mem g1.2 (A.mul_mem h.WA hx)))).trans
         (hsmall.trans (min_le_left _ _))
-    · rw [← nnnorm_neg, neg_sub]; exact ha2.trans (min_le_left _ _)
+    · rw [← nnNorm_neg, neg_sub]; exact ha2.trans (min_le_left _ _)
   · have h1 := SN'.apply_sub_le g1 ⟨(g1 : K) - W * x, A.sub_mem g1.2 (A.mul_mem h.WA hx)⟩
     simp only at h1
     have h2 : ((g1 - ⟨(g1 : K) - W * x, A.sub_mem g1.2 (A.mul_mem h.WA hx)⟩ : A) : K) = W * x := by
@@ -80,6 +81,7 @@ theorem gaussNorm_pow (h : WeierstrassDivisionData v θ ρ A W) {r : ℝ≥0} (h
   | zero => rw [pow_zero, pow_zero, gaussNorm_eq_valuation_of_isIndexZero h.const hr isIndexZero_one, map_one]
   | succ M ih => rw [pow_succ, gaussNorm_mul_of_le_radius h hr0 hr (A.pow_mem ha M) ha, ih, pow_succ]
 
+omit [CompleteSpace F] in
 theorem exists_sub_sum_pow_mul_approx (hσ0 : ∀ x, ‖σ0 x‖₊ = v x) (O : IsResidueLift h σ0 ρ' jH) (hW0 : 0 < v W) (g : A) {δ : ℝ≥0}
     (hδ : 0 < δ) (M : ℕ) : ∃ (ys : ℕ → A ⧸ residueZeroIdeal h) (x : A),
       ‖σ0 g - ∑ i ∈ Finset.range M, σ0 W ^ i * jH (ys i) - σ0 (W ^ M * x)‖₊ ≤ δ ∧
@@ -105,8 +107,8 @@ theorem exists_sub_sum_pow_mul_approx (hσ0 : ∀ x, ‖σ0 x‖₊ = v x) (O : 
             σ0 W ^ M * (σ0 ((x : K) - W * x') - jH (Ideal.Quotient.mk (residueZeroIdeal h) x)) := by
         rw [hs]; simp only [map_sub, map_mul, map_pow]; ring
       rw [e1]
-      refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le h1 ?_)
-      rw [nnnorm_mul, nnnorm_pow, hσ0]
+      refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le h1 ?_)
+      rw [nnNorm_mul, nnNorm_pow, hσ0]
       calc v W ^ M * ‖σ0 ((x : K) - W * x') - jH (Ideal.Quotient.mk (residueZeroIdeal h) x)‖₊
           ≤ v W ^ M * (δ / v W ^ M) := mul_le_mul' le_rfl h3
         _ = δ := mul_div_cancel₀ δ hWM.ne'
@@ -115,6 +117,7 @@ theorem exists_sub_sum_pow_mul_approx (hσ0 : ∀ x, ‖σ0 x‖₊ = v x) (O : 
       rw [gaussNorm_mul_of_le_radius h O.rpos O.rle (A.pow_mem hWA M) x.2] at h2
       exact (mul_le_mul' le_rfl h4).trans h2
 
+omit [CompleteSpace F] in
 theorem exists_nnnorm_sub_sum_pow_mul_lt (hσ0 : ∀ x, ‖σ0 x‖₊ = v x) (O : IsResidueLift h σ0 ρ' jH) (g : A) {ε : ℝ≥0} (hε : 0 < ε) :
     ∃ (M : ℕ) (ys : ℕ → A ⧸ residueZeroIdeal h), ‖σ0 g - ∑ i ∈ Finset.range M, σ0 W ^ i * jH (ys i)‖₊ < ε := by
   have hN'pos : 0 < Desingularization.LogResolution.AlgClosedValuedFields.gaussNorm v θ ρ' W := lt_of_le_of_lt zero_le O.Wlt
@@ -132,7 +135,7 @@ theorem exists_nnnorm_sub_sum_pow_mul_lt (hσ0 : ∀ x, ‖σ0 x‖₊ = v x) (O
   have e1 : σ0 g - ∑ i ∈ Finset.range M, σ0 W ^ i * jH (ys i) =
       (σ0 g - ∑ i ∈ Finset.range M, σ0 W ^ i * jH (ys i) - σ0 (W ^ M * x)) + σ0 (W ^ M * x) := by ring
   rw [e1]
-  refine lt_of_le_of_lt (IsUltrametricDist.nnnorm_add_le_max _ _) (max_lt (lt_of_le_of_lt h1
+  refine lt_of_le_of_lt (IsUltrametricDist.nnNorm_add_le_max _ _) (max_lt (lt_of_le_of_lt h1
     (half_lt_self hε)) ?_)
   rw [hσ0, map_mul, map_pow]
   have hx := valuation_le_gaussNorm h.const ((h.conv _ x.2).mono O.rle)

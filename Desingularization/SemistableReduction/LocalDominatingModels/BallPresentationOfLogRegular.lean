@@ -71,6 +71,7 @@ section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 open Desingularization.SemistableReduction.BallFamilies
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isBallPresentation_of_isLogRegular (L : LocalAlgebraInputs k) (FC : FamilyResults k) {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
     (i : K →ₐ[k] K') {T : K'} (hv : IsPureTranscendentalBasis i ![T]) (π : Desingularization.LogRegularModels.IdealSheaf k K) {y : Subalgebra k K} (hgood : Desingularization.LogRegularModels.IsLogRegular π y)
     (hPt : BirationalAlgebra.IsPoint y) (hπ : π y ⊆ y) : ∃ p, IsBallPresentation i π y ![T] T p := by

@@ -17,8 +17,7 @@ lemma norm_tensorHom_eq (R : Realization Kh l z) (t : G.E ⊗[Kh] G.E →+* R.H)
 
 lemma tensorHom_mem_baseSubfield (R : Realization Kh l z) (t : G.E ⊗[Kh] G.E →+* R.H)
     (ht : ∀ a b, t (a ⊗ₜ b) = R.ι₁ a * R.ι₂ b) (w : G.E ⊗[Kh] G.E) : t w ∈ R.baseSubfield := by
-  induction w using TensorProduct.induction_on with
-  | zero => rw [map_zero]; exact R.baseSubfield.zero_mem
+  induction w using TensorProduct.inductionOn with
   | tmul a b => rw [ht]; exact R.baseSubfield.mul_mem (R.mem a).1 (R.mem b).2
   | add a b ha hb => rw [map_add]; exact R.baseSubfield.add_mem ha hb
 

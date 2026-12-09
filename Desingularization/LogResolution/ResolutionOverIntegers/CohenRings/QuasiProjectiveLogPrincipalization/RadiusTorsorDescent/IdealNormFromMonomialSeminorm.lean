@@ -91,6 +91,7 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable (V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F) (i : ℕ)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.untiltIdealNorm_eq_of_monomial_seminorm_eq {K' : Type u} [Field K'] [Algebra k K'] [FaithfulSMul k K'] (hCy : UntiltFieldIsValued V) {Y : PointSpace k K'}
     (hYv : IsNormalVariety Y) {π J : IdealSheaf k K'} {P Q : UntiltPoint V k K' tt} {R : Subalgebra k K'} (hR : R ∈ Y)
     (hJ : ∃ m ∈ boundaryMonoid π R, J R = spanIn R {m}) (hcP : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R) (hcQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter Q R)

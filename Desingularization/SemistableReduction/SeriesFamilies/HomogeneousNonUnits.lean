@@ -45,7 +45,7 @@ theorem neg_mem_nonUnits (hb : SubalgebraSpectrumProperties k') {S : Subalgebra 
 
 theorem zero_mem_nonUnits (S : Subalgebra k' L) : (0 : L) ∈ Desingularization.LogRegularModels.nonUnits S := ⟨S.zero_mem, fun h => h.2.1 rfl⟩
 
-theorem isUnit_of_sub_mem_nonUnits (hb : SubalgebraSpectrumProperties k') {S : Subalgebra k' L} (hloc : IsLocalSubalgebra S) {u e : L} (hu : Desingularization.LogRegularModels.IsUnitIn S u) (he : e ∈ S)
+theorem isUnit_of_sub_mem_nonUnits (hb : SubalgebraSpectrumProperties k') {S : Subalgebra k' L} (hloc : IsLocalSubalgebra S) {u e : L} (hu : Desingularization.LogRegularModels.IsUnitIn S u) (_ : e ∈ S)
     (hue : u - e ∈ Desingularization.LogRegularModels.nonUnits S) : Desingularization.LogRegularModels.IsUnitIn S e := by
   have h1 : (u - e) * u⁻¹ ∈ Desingularization.LogRegularModels.nonUnits S := by rw [mul_comm]; exact mul_mem_nonUnits hb hloc hu.2.2 hue
   rcases hloc _ h1.1 with h | h
@@ -60,6 +60,7 @@ variable (hb : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (ht : 
   (hpU : ∀ a : E, a ∈ p ↔ ¬ Desingularization.LogRegularModels.IsUnitIn R' (a : K'))
 include hb hG ht htop hinv hR hp hpU
 
+omit hb hp hpU in
 theorem exists_isUnit_isMuHomogeneous_mul_mem {x : K'} (hx : IsMuHomogeneous i μ x) (hxR : x ∈ R') : ∃ h ∈ E, IsMuHomogeneous i μ h ∧ Desingularization.LogRegularModels.IsUnitIn R' h ∧ h * x ∈ E := by
   have h1 : x ∈ Desingularization.LogRegularModels.spanIn R' {1} := (mem_spanIn_singleton _ _ _).2 ⟨x, hxR, (mul_one x).symm⟩
   obtain ⟨h, hE, hh, hU, hhx⟩ := hG.denom (G := muGrading i ht htop) (A := E) (R := R') (S := {1})
@@ -94,7 +95,7 @@ theorem isUnit_sum_mul_pow_iff {lam : ℤ} {ν : K'} (hlam0 : lam ≠ 0) (hν : 
   · rintro ⟨n₀, hn₀, hU₀⟩
     by_contra hno
     have hden : ∀ n : ℕ, ∃ h ∈ E, IsMuHomogeneous i μ h ∧ Desingularization.LogRegularModels.IsUnitIn R' h ∧ h * (i (a n) * ν ^ n) ∈ E := fun n =>
-      exists_isUnit_isMuHomogeneous_mul_mem hb hG ht htop hinv hR hp hpU ⟨_, hterm n⟩ (htR n)
+      exists_isUnit_isMuHomogeneous_mul_mem hG ht htop hinv hR ⟨_, hterm n⟩ (htR n)
     choose D hDE hDh hDU hDx using hden
     choose wD hwD using hDh
     set Δ := ∏ n ∈ s, D n with hΔ

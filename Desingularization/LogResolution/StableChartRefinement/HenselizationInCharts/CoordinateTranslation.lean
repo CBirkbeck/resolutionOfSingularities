@@ -9,14 +9,17 @@ open Desingularization.LogResolution.LocalMonomialization Desingularization.LogR
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   {K L : IntermediateField k Ω} {m : ℕ} {z : Fin m → Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem le_of_eq_adjoinTuple (hL : L = adjoinTuple K z) : K ≤ L := hL ▸ le_sup_left
 
+omit [IsUltrametricDist Ω] in
 theorem mem_of_eq_adjoinTuple (hL : L = adjoinTuple K z) (i : Fin m) : z i ∈ L :=
   hL ▸ (le_sup_right : adjoin k (Set.range z) ≤ _) (subset_adjoin _ _ ⟨i, rfl⟩)
 
 noncomputable def aevalTuple (hL : L = adjoinTuple K z) : MvPolynomial (Fin m) K →ₐ[k] L :=
   aevalTower (inclusion (le_of_eq_adjoinTuple hL)) fun i => ⟨z i, mem_of_eq_adjoinTuple hL i⟩
 
+omit [IsUltrametricDist Ω] in
 theorem map_aevalTuple (hL : L = adjoinTuple K z) (P : L →ₐ[k] Ω) (F : MvPolynomial (Fin m) K) :
     P (aevalTuple hL F) = eval₂ (P.comp (inclusion (le_of_eq_adjoinTuple hL)) : K →+* Ω) (fun i => P ⟨z i, mem_of_eq_adjoinTuple hL i⟩) F := by
   induction F using MvPolynomial.induction_on with
@@ -24,10 +27,12 @@ theorem map_aevalTuple (hL : L = adjoinTuple K z) (P : L →ₐ[k] Ω) (F : MvPo
   | add F G hF hG => simp [hF, hG, eval₂_add]
   | mul_X F i hF => rw [map_mul, map_mul, hF, eval₂_mul]; simp [aevalTuple]
 
+omit [IsUltrametricDist Ω] in
 theorem coe_aevalTuple (hL : L = adjoinTuple K z) (F : MvPolynomial (Fin m) K) :
     (aevalTuple hL F : Ω) = eval₂ (K.val : K →+* Ω) z F :=
   map_aevalTuple hL L.val F
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_aevalTuple_div (hL : L = adjoinTuple K z) (f : L) : ∃ F G, aevalTuple hL G ≠ 0 ∧ f = aevalTuple hL F / aevalTuple hL G := by
   have hf : (f : Ω) ∈ K ⊔ adjoin k (Set.range z) := hL ▸ f.2
   rw [← IntermediateField.restrictScalars_adjoin_eq_sup (K := K) (S := Set.range z)] at hf
@@ -39,6 +44,7 @@ theorem exists_eq_aevalTuple_div (hL : L = adjoinTuple K z) (f : L) : ∃ F G, a
     exact ⟨0, 1, by simp, Subtype.ext (by simp [e, this])⟩
   · exact ⟨F, G, h, Subtype.ext (by push_cast; rw [coe_aevalTuple, coe_aevalTuple]; exact e)⟩
 
+omit [IsUltrametricDist Ω] in
 theorem algHom_ext_adjoinTuple (hL : L = adjoinTuple K z) {P Q : L →ₐ[k] Ω}
     (h1 : P.comp (inclusion (le_of_eq_adjoinTuple hL)) = Q.comp (inclusion (le_of_eq_adjoinTuple hL)))
     (h2 : ∀ i, P ⟨z i, mem_of_eq_adjoinTuple hL i⟩ = Q ⟨z i, mem_of_eq_adjoinTuple hL i⟩) : P = Q := by
@@ -53,6 +59,7 @@ theorem norm_coeff_mul_prod_pow_le_norm_eval₂ {rz : Fin m → ℝ≥0} (hG : D
   rw [← NNReal.coe_le_coe] at this
   simpa [coe_normValuation] using this
 
+omit [IsUltrametricDist Ω] in
 theorem eval₂_sub_eval₂_eq_sum (P Q : K →+* Ω) (y : Fin m → Ω) (F : MvPolynomial (Fin m) K) :
     eval₂ Q y F - eval₂ P y F = ∑ d ∈ F.support, (Q (F.coeff d) - P (F.coeff d)) * ∏ i, y i ^ d i := by
   rw [eval₂_eq', eval₂_eq', ← Finset.sum_sub_distrib]; simp only [sub_mul]
@@ -80,17 +87,17 @@ theorem exists_extend_sameGraded (hL : L = adjoinTuple K z) {rz : Fin m → ℝ�
     simp only [norm_pow, hz]
     refine lt_of_lt_of_le (mul_lt_mul_of_pos_right ?_ (hpos d)) (norm_coeff_mul_prod_pow_le_norm_eval₂ hG F d)
     exact (h _ (mem_support_iff.1 hd)).trans_le (hn _).le
-  letI : Algebra (MvPolynomial (Fin m) K) L := (aevalTuple hL).toRingHom.toAlgebra
-  haveI : IsScalarTower k (MvPolynomial (Fin m) K) L :=
+  let : Algebra (MvPolynomial (Fin m) K) L := (aevalTuple hL).toRingHom.toAlgebra
+  have : IsScalarTower k (MvPolynomial (Fin m) K) L :=
     IsScalarTower.of_algebraMap_eq fun c => ((aevalTuple hL).commutes c).symm
   have hinj : Function.Injective (aevalTuple hL) := (injective_iff_map_eq_zero _).2 fun F e => by
     by_contra hF
     have := hi F hF
     rw [e] at this
     simp at this
-  haveI : FaithfulSMul (MvPolynomial (Fin m) K) L :=
+  have : FaithfulSMul (MvPolynomial (Fin m) K) L :=
     (faithfulSMul_iff_algebraMap_injective _ _).2 hinj
-  haveI : IsFractionRing (MvPolynomial (Fin m) K) L := IsFractionRing.of_field _ _ fun f => by
+  have : IsFractionRing (MvPolynomial (Fin m) K) L := IsFractionRing.of_field _ _ fun f => by
     obtain ⟨F, G, -, e⟩ := exists_eq_aevalTuple_div hL f
     exact ⟨F, G, e⟩
   have hψi : Function.Injective ψ := (injective_iff_map_eq_zero _).2 fun F e => by
@@ -138,7 +145,7 @@ noncomputable def shiftAction (P : L →ₐ[k] Ω) (s : Ω) : L →ₐ[k] Ω :=
   if h : ∃ Q, IsTranslateByCoord C j r hL i₀ P s Q ∧ Desingularization.AbsorbingWords.SameGraded P Q then h.choose else P
 
 theorem preservesValuation_comp_inclusion {P : L →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) :
-    PreservesValuation (normValuation Ω) (P.comp (inclusion (le_of_eq_adjoinTuple hL))) := fun f => hP _
+    PreservesValuation (normValuation Ω) (P.comp (inclusion (le_of_eq_adjoinTuple hL))) := fun _ => hP _
 
 variable (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω))
   [PerfectField k]
@@ -146,6 +153,7 @@ variable (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω 
   (hG : Desingularization.LogResolution.PushedBall.IsGaussTuple (normValuation Ω) K.val z rz)
 
 include hG h0 in
+omit [PerfectField k] [CompleteSpace Ω] in
 theorem norm_coord_mul_le {P : L →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) {s : Ω} (hs : ‖s‖ ≤ 1) :
     ‖P ⟨z i₀, mem_of_eq_adjoinTuple hL i₀⟩ * s‖ ≤ r := by
   have : ‖P ⟨z i₀, mem_of_eq_adjoinTuple hL i₀⟩‖ = r :=
@@ -172,9 +180,10 @@ theorem isTranslateByCoord_shiftAction {P : L →ₐ[k] Ω} (hP : PreservesValua
     obtain ⟨Q, rfl, e2, e3⟩ := exists_extend_sameGraded hL hr hG P hP Q₀ h3
     exact ⟨Q, ⟨(isCenterRingShift_norm_radius C j p hk (norm_restrictToCenterRing_apply C (preservesValuation_comp_inclusion hL hP)) (hb.trans_lt hR.2.1) hβ
       ⟨fun f => h1 (toField C f) f.2, fun i => h2 i _ rfl⟩).mono C j hb, e2⟩, e3⟩
-  rw [shiftAction, dif_pos h]
+  rw [shiftAction, dite_eq_left h]
   exact h.choose_spec
 
+omit [PerfectField k] [CompleteSpace Ω] in
 theorem IsTranslateByCoord.comp {P Q Q' : L →ₐ[k] Ω} {s t : Ω} (h : IsTranslateByCoord C j r hL i₀ P t Q)
     (h' : IsTranslateByCoord C j r hL i₀ Q s Q') : IsTranslateByCoord C j r hL i₀ P (s + t) Q' := by
   refine ⟨⟨fun f => (norm_sub_le_max_norm_sub _ _ _).trans (max_le (h'.1.1 f) (h.1.1 f)), fun i => ?_⟩,
@@ -182,9 +191,11 @@ theorem IsTranslateByCoord.comp {P Q Q' : L →ₐ[k] Ω} {s t : Ω} (h : IsTran
   rw [h'.1.2, h.1.2, h.2]
   split_ifs <;> ring
 
+omit [PerfectField k] [CompleteSpace Ω] in
 theorem isTranslateByCoord_zero (P : L →ₐ[k] Ω) : IsTranslateByCoord C j r hL i₀ P 0 P :=
   ⟨⟨fun f => by simp, fun i => by simp⟩, fun _ => rfl⟩
 
+omit [PerfectField k] [CompleteSpace Ω] in
 theorem IsTranslateByCoord.map {P Q : L →ₐ[k] Ω} {s : Ω} (h : IsTranslateByCoord C j r hL i₀ P s Q) (J : Ω →ₐ[k] Ω)
     (hJ : ∀ x, ‖J x‖ = ‖x‖) : IsTranslateByCoord C j r hL i₀ (J.comp P) (J s) (J.comp Q) := by
   refine ⟨⟨fun f => ?_, fun i => ?_⟩, fun i => congrArg J (h.2 i)⟩
@@ -197,6 +208,7 @@ theorem IsTranslateByCoord.map {P Q : L →ₐ[k] Ω} {s : Ω} (h : IsTranslateB
     congr 1
     split_ifs <;> simp
 
+omit [PerfectField k] [CompleteSpace Ω] in
 theorem preservesValuation_of_sameGraded {P Q : L →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) (h : Desingularization.AbsorbingWords.SameGraded P Q) : PreservesValuation (normValuation Ω) Q := fun f =>
   NNReal.eq ((h.norm_eq f).trans (congrArg NNReal.toReal (hP f)))
 

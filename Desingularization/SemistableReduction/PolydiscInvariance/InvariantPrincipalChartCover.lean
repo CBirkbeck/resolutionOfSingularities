@@ -16,6 +16,7 @@ theorem le_normalization {k : Type u} [Field k] {K : Type u} [Field K] [Algebra 
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_finite_isInvariantPrincipalChart_cover (L : LocalAlgebraInputs k) (A : LocalizedFrame k) : ∃ s : Finset (Subalgebra k A.K × A.K),
     (∀ c ∈ s, IsInvariantPrincipalChart A c.1 c.2) ∧ ∀ R ∈ A.space, ∃ c ∈ s, R ∈ Desingularization.LogRegularModels.spec c.1 := by
   classical
@@ -36,6 +37,7 @@ theorem exists_finite_isInvariantPrincipalChart_cover (L : LocalAlgebraInputs k)
 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isHomogeneous_map_of_isHomogeneous (hc : IsCube A B i v N) {f : A.K} (hf : BirationalAlgebra.IsHomogeneous A.F.G f) : BirationalAlgebra.IsHomogeneous B.F.G (i f) := by
   obtain ⟨σ, hσ⟩ := hc.wt
   obtain ⟨l, hl⟩ := hf
@@ -43,6 +45,7 @@ theorem isHomogeneous_map_of_isHomogeneous (hc : IsCube A B i v N) {f : A.K} (hf
   simp only [Pi.zero_apply, zpow_zero, Finset.prod_const_one, mul_one] at this
   exact ⟨_, this⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isHomogeneous_cubeCoordinate (hc : IsCube A B i v N) (a : ι) : BirationalAlgebra.IsHomogeneous B.F.G (v a) := by
   classical
   obtain ⟨σ, hσ⟩ := hc.wt
@@ -50,11 +53,12 @@ theorem isHomogeneous_cubeCoordinate (hc : IsCube A B i v N) (a : ι) : Biration
   have e : i 1 * ∏ t, v t ^ (Pi.single a (1 : ℤ) : ι → ℤ) t = v a := by
     rw [map_one, one_mul, Finset.prod_eq_single a]
     · simp
-    · intro b _ hb; simp [Pi.single_apply, hb]
+    · intro b _ hb; simp [hb]
     · intro h; exact absurd (Finset.mem_univ a) h
   rw [e] at this
   exact ⟨_, this⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isAffineChart_cubeChartOfGenerator (L : LocalAlgebraInputs k) (hCubeChartsOverPrincipalChart : BallFamilies.CubeChartsOverPrincipalChart k) (hc : IsCube A B i v N) {chart : Subalgebra k A.K} {g : A.K}
     (hA : IsInvariantPrincipalChart A chart g) :
     Desingularization.LogRegularModels.IsAffineChart (BallFamilies.cubeChartOfGenerator i chart g v N) ∧ Desingularization.LogRegularModels.spec (BallFamilies.cubeChartOfGenerator i chart g v N) ⊆ B.space ∧ B.F.G.IsInvariant (BallFamilies.cubeChartOfGenerator i chart g v N) ∧

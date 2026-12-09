@@ -6,6 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {p : ℕ} [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem pullbackMonomialIdealIsPower (Λ : Type u) [CommRing Λ] {m : ℕ} (t : Fin m → Λ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.PullbackMonomialIdealIsPower (p := p) Λ t := by
   intro K K₁ K₂ K₃ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ jj r F F₁ A₁ F₂ AA₀ α X F₃ AA ι X₃ hTow hιeq hX₃ Tm r₀ hr₀ hTm
   obtain ⟨-, ⟨-, -, hon1, -, -, hπ1, -⟩, ⟨hch, hX2, hon2, -, -, hπ2, hα, hπX, hprime, hdist, -⟩,

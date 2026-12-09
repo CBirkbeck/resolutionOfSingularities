@@ -13,6 +13,7 @@ variable (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormC
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N ν : ℕ} {I a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
 include L Fm Cc h4
 
+omit [Desingularization.PerfectBaseField k] h4 in
 theorem isPrincipalAtCenter_of_isStableExtension (M : CubeRoundData A B i T N ν I a b) {σ σ' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hσ : M.c₁.IsStable M.C.X σ)
     (ext : IsStableExtension A B i T M.s₂ M.aG M.bG (mulIdeal I (powIdeal M.s M.d)) M.cG (ν + 1) M.C M.c₀ σ σ')
     {u : B.Point} (hCt : u ∈ M.C.tube M.C.X) {J' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hJ : ∀ z ∈ M.C.X, IsPrincipalAt (Desingularization.LogRegularModels.pullback B.space J') z) :
@@ -26,6 +27,7 @@ theorem isPrincipalAtCenter_of_isStableExtension (M : CubeRoundData A B i T N ν
   obtain ⟨g, hg⟩ := Cc.cn.pr_up hloc.st.1 ext.1.1 (hloc.op.1 hz) hRB.1 hd (hJ z hz)
   exact ⟨R, hR, g, hp.trans hg⟩
 
+omit [Desingularization.PerfectBaseField k] L in
 theorem isPrincipalAt_and_isStable_pullback_fst (M : CubeRoundData A B i T N ν I a b) (hcube : IsOneVariableCube A B i T N) (ha : A.IsStable a) (hb : A.IsStable b) :
     (∀ z ∈ M.C.X, IsPrincipalAt (Desingularization.LogRegularModels.pullback B.space (pullAlong i A.space a)) z) ∧ M.c₁.IsStable M.C.X (Desingularization.LogRegularModels.pullback B.space (pullAlong i A.space a)) := by
   have CF := Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hcube
@@ -34,6 +36,7 @@ theorem isPrincipalAt_and_isStable_pullback_fst (M : CubeRoundData A B i T N ν 
     RT.2.2.2.2.2.1 a ha.1 (fun y hy => ((Cc.cn.pr_mul M.hs₂.1 ha.1 hb.1 (M.rad.op.1 hy)).1 (M.prV y hy).1).1)
   exact ⟨hP, RT.2.2.2.1 _ (CF.2.2.2.1 a ha) hP⟩
 
+omit [Desingularization.PerfectBaseField k] L in
 theorem isPrincipalAt_and_isStable_pullback_snd (M : CubeRoundData A B i T N ν I a b) (hcube : IsOneVariableCube A B i T N) (ha : A.IsStable a) (hb : A.IsStable b) :
     (∀ z ∈ M.C.X, IsPrincipalAt (Desingularization.LogRegularModels.pullback B.space (pullAlong i A.space b)) z) ∧ M.c₁.IsStable M.C.X (Desingularization.LogRegularModels.pullback B.space (pullAlong i A.space b)) := by
   have CF := Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hcube
@@ -45,6 +48,7 @@ theorem isPrincipalAt_and_isStable_pullback_snd (M : CubeRoundData A B i T N ν 
 variable (h7 : RoundSpacesAgreeAtCommonPoint k)
 include h7
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_and_boundsMutually_of_log_sub_le (M0 Ml : CubeRoundData A B i T N ν I a b) (hcube : IsOneVariableCube A B i T N) (hI : A.IsStable I) (ha : A.IsStable a)
     (hb : A.IsStable b) {s10 s1l : Desingularization.LogRegularModels.IdealSheaf k A.K} (h10 : A.IsStable s10) (h1l : A.IsStable s1l) (l0 : IsLogRefinement A.F M0.s s10)
     (ll : IsLogRefinement A.F Ml.s s1l)
@@ -81,8 +85,8 @@ theorem isGoodAtCenter_and_boundsMutually_of_log_sub_le (M0 Ml : CubeRoundData A
   have psi : Ml.roundFrame.logNorm (Desingularization.LogRegularModels.pullback B.space (pullAlong i A.space a)) u - Ml.roundFrame.logNorm (Desingularization.LogRegularModels.pullback B.space (pullAlong i A.space b)) u = A.logNorm a w' - A.logNorm b w' := by
     show Real.log (Desingularization.LogRegularModels.idealNorm Ml.C.X _ u) - Real.log (Desingularization.LogRegularModels.idealNorm Ml.C.X _ u) = _
     rw [nA, nB]
-  obtain ⟨hPa, hSa⟩ := isPrincipalAt_and_isStable_pullback_fst L Fm Cc h4 Ml hcube ha hb
-  obtain ⟨hPb, hSb⟩ := isPrincipalAt_and_isStable_pullback_snd L Fm Cc h4 Ml hcube ha hb
+  obtain ⟨hPa, hSa⟩ := isPrincipalAt_and_isStable_pullback_fst Fm Cc h4 Ml hcube ha hb
+  obtain ⟨hPb, hSb⟩ := isPrincipalAt_and_isStable_pullback_snd Fm Cc h4 Ml hcube ha hb
   have key : A.logNorm a w' - A.logNorm b w' ≤ x →
       (A.ModelBoundsTaylorNorm M0.s a w' ∧ A.ModelBoundsTaylorNorm M0.s b w' ∧ maxDerivNorm A.F M0.s I (ν + 1) w' = ballSup A.F M0.s I 1 w') ∧
       u.v T = gammaRadius A M0.s₂ I (ν + 1) w' ∧ IsLogRegularAtCenterOnBlowup M0.C M0.σ u ∧ IsLogRegularAtCenterOnBlowup Ml.C τ u ∧ IsLogRegularAtCenterOnBlowup B.F τ' u ∧
@@ -101,8 +105,8 @@ theorem isGoodAtCenter_and_boundsMutually_of_log_sub_le (M0 Ml : CubeRoundData A
     have gτ' : IsLogRegularAtCenterOnBlowup B.F τ' u := (isGoodAtCenter_congr cB).2 (E0.2.1.1 hg0)
     have gτ : IsLogRegularAtCenterOnBlowup Ml.C τ u := Eτ.2.1.2 gτ'
     exact ⟨hO0, hv0, hg0, gτ, gτ', cB,
-      Cc.cn.pr_see Ml.round.pp hτ.1 hSa.1 hCtl gτ (isPrincipalAtCenter_of_isStableExtension L Fm Cc h4 Ml hτ extτ hCtl hPa),
-      Cc.cn.pr_see Ml.round.pp hτ.1 hSb.1 hCtl gτ (isPrincipalAtCenter_of_isStableExtension L Fm Cc h4 Ml hτ extτ hCtl hPb)⟩
+      Cc.cn.pr_see Ml.round.pp hτ.1 hSa.1 hCtl gτ (isPrincipalAtCenter_of_isStableExtension L Fm Cc Ml hτ extτ hCtl hPa),
+      Cc.cn.pr_see Ml.round.pp hτ.1 hSb.1 hCtl gτ (isPrincipalAtCenter_of_isStableExtension L Fm Cc Ml hτ extτ hCtl hPb)⟩
   have hgl : IsLogRegularAtCenterOnBlowup Ml.C Ml.σ u := by
     by_cases hle : A.logNorm a w' - A.logNorm b w' ≤ x
     · obtain ⟨-, -, -, gτ, -, -, pa, pb⟩ := key hle

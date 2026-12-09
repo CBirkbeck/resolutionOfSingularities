@@ -40,9 +40,11 @@ def IsNormOrthonormal {ι : Type*} [Fintype ι] (v : ι → E) : Prop :=
 variable (hE : ∀ c : P, ‖algebraMap P E c‖ = ‖c‖)
 include hE
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] in
 theorem norm_smul_eq_mul (c : P) (x : E) : ‖c • x‖ = ‖c‖ * ‖x‖ := by
   rw [Algebra.smul_def, norm_mul, hE]
 
+omit [IsUltrametricDist P] in
 theorem exists_best_approximation_fin (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) {t : ℕ} (g : Fin t → E) (x : E) :
     ∃ c : Fin t → P, ∀ c' : Fin t → P, ‖x - ∑ i, c i • g i‖ ≤ ‖x - ∑ i, c' i • g i‖ := by
   let K' : Subfield E := (algebraMap P E).fieldRange
@@ -72,6 +74,7 @@ theorem exists_best_approximation_fin (hsph : Desingularization.AbsorbingWords.S
     _ ≤ _ := h1
     _ = _ := key c'
 
+omit [IsUltrametricDist P] in
 theorem exists_best_approximation (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) {ι : Type*} [Fintype ι] (g : ι → E) (x : E) :
     ∃ c : ι → P, ∀ c' : ι → P, ‖x - ∑ i, c i • g i‖ ≤ ‖x - ∑ i, c' i • g i‖ := by
   let e := Fintype.equivFin ι
@@ -86,12 +89,14 @@ theorem exists_best_approximation (hsph : Desingularization.AbsorbingWords.Spher
   rw [this] at h
   exact h
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] hE in
 theorem IsNormOrthonormal.norm_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι] {v : ι → E} (hv : IsNormOrthonormal (P := P) v) (i : ι) :
     ‖v i‖ = 1 := by
   refine le_antisymm (hv.1 i) ?_
   have h := hv.2 (Pi.single i 1) i
   simpa [Pi.single_apply] using h
 
+omit [IsUltrametricDist P] in
 theorem norm_sum_smul_le_of_norm_le {ι : Type*} [Fintype ι] {v : ι → E} (hv : ∀ i, ‖v i‖ ≤ 1) (c : ι → P) {C : ℝ}
     (hC : 0 ≤ C) (h : ∀ i, ‖c i‖ ≤ C) : ‖∑ i, c i • v i‖ ≤ C := by
   refine norm_sum_le_of_norm_le _ _ hC fun i _ => ?_
@@ -99,7 +104,7 @@ theorem norm_sum_smul_le_of_norm_le {ι : Type*} [Fintype ι] {v : ι → E} (hv
   calc ‖c i‖ * ‖v i‖ ≤ C * 1 := mul_le_mul (h i) (hv i) (norm_nonneg _) hC
     _ = C := mul_one C
 
-omit hE in
+omit hE [IsUltrametricDist P] [IsUltrametricDist E] in
 theorem IsNormOrthonormal.linearIndependent {ι : Type*} [Fintype ι] {v : ι → E} (hv : IsNormOrthonormal (P := P) v) :
     LinearIndependent P v := by
   refine Fintype.linearIndependent_iff.2 fun c hc i => ?_
@@ -113,6 +118,7 @@ section
 variable {P E : Type*} [NormedField P] [IsUltrametricDist P] [NormedField E] [IsUltrametricDist E]
   [Algebra P E]
 
+omit [IsUltrametricDist P] in
 theorem norm_residual_le_norm_add_span {ι : Type*} [Fintype ι] (U : ι → E) (y : E) (c : ι → P)
     (hc : ∀ c' : ι → P, ‖y - ∑ i, c i • U i‖ ≤ ‖y - ∑ i, c' i • U i‖) (d : ι → P) :
     ‖y - ∑ i, c i • U i‖ ≤ ‖(y - ∑ i, c i • U i) + ∑ i, d i • U i‖ ∧
@@ -134,6 +140,7 @@ theorem norm_residual_le_norm_add_span {ι : Type*} [Fintype ι] (U : ι → E) 
 variable (hE : ∀ c : P, ‖algebraMap P E c‖ = ‖c‖)
 
 include hE in
+omit [IsUltrametricDist P] in
 theorem norm_le_norm_add_normalized_residual {ι : Type*} [Fintype ι] (U : ι → E) (y : E) (c : ι → P)
     (hc : ∀ c' : ι → P, ‖y - ∑ i, c i • U i‖ ≤ ‖y - ∑ i, c' i • U i‖) (l : P)
     (hl : ‖l‖ = ‖y - ∑ i, c i • U i‖) (hl0 : l ≠ 0) (d : ι → P) (γ : P) :
@@ -165,6 +172,7 @@ variable {P E : Type*} [NormedField P] [IsUltrametricDist P] [NormedField E] [Is
   [Algebra P E] (hE : ∀ c : P, ‖algebraMap P E c‖ = ‖c‖)
 include hE
 
+omit [IsUltrametricDist P] in
 theorem exists_isNormOrthonormal_extension_span (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
     {a : ℕ} (u : Fin a → E) (hu : IsNormOrthonormal (P := P) u) :
     ∀ (m : ℕ) (y : Fin m → E), ∃ (b : ℕ) (w : Fin b → E), IsNormOrthonormal (P := P) (Sum.elim u w) ∧

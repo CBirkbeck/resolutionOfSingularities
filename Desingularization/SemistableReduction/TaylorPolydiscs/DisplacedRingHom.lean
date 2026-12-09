@@ -9,11 +9,14 @@ variable {R : Type u} [NormedCommRing R] [IsUltrametricDist R]
 
 noncomputable def finsuppPow (z : σ → R) (I : σ →₀ ℕ) : R := I.prod fun m e => z m ^ e
 
+omit [DecidableEq σ] [IsUltrametricDist R] in
 lemma finsuppPow_add (z : σ → R) (J K : σ →₀ ℕ) : finsuppPow z (J + K) = finsuppPow z J * finsuppPow z K :=
   Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)
 
+omit [DecidableEq σ] [IsUltrametricDist R] in
 lemma finsuppPow_zero (z : σ → R) : finsuppPow z 0 = 1 := Finsupp.prod_zero_index
 
+omit [DecidableEq σ] [IsUltrametricDist R] in
 lemma finsuppPow_single (z : σ → R) (m : σ) : finsuppPow z (Finsupp.single m 1) = z m := by
   simp [finsuppPow, Finsupp.prod_single_index]
 
@@ -24,7 +27,9 @@ variable [Fintype σ] (φ : E →+* R) (hφ : ∀ x, ‖φ x‖ ≤ ‖x‖) (u 
   (T : E →+* MvPowerSeries σ E) (hT : IsTaylorMap u T) (z : σ → R) (c : ℝ) (hc0 : 0 ≤ c) (hc : c < 1)
   (hz : ∀ m, ‖z m‖ ≤ c)
 
+omit [IsUltrametricDist R] in
 include hφ hT hc0 hz in
+omit [DecidableEq σ] [Fintype σ] in
 lemma norm_displacementTerm_le (x : E) (I : σ →₀ ℕ) : ‖displacementTerm φ T z x I‖ ≤ ‖x‖ * c ^ I.degree := by
   have h1 : ‖(1 : R)‖ ≤ 1 := by simpa using hφ 1
   exact (norm_mul_le _ _).trans (mul_le_mul ((hφ _).trans (hT.le x I))
@@ -33,10 +38,12 @@ lemma norm_displacementTerm_le (x : E) (I : σ →₀ ℕ) : ‖displacementTerm
 variable [CompleteSpace R]
 
 include hφ hT hc0 hc hz in
+omit [DecidableEq σ] in
 lemma summable_displacementTerm (x : E) : Summable (displacementTerm φ T z x) :=
   summable_of_norm_le_geometric Finsupp.degree (Finsupp.finite_of_degree_le) hc0 hc (norm_displacementTerm_le φ hφ u T hT z c hc0 hz x)
 
 include hφ hT hc0 hc hz in
+omit [DecidableEq σ] in
 lemma summable_displacementTerm_mul (x y : E) :
     Summable fun kl : (σ →₀ ℕ) × (σ →₀ ℕ) => displacementTerm φ T z x kl.1 * displacementTerm φ T z y kl.2 := by
   refine summable_of_norm_le_geometric (fun kl : (σ →₀ ℕ) × (σ →₀ ℕ) => kl.1.degree + kl.2.degree)
@@ -53,7 +60,7 @@ lemma summable_displacementTerm_mul (x y : E) :
             (norm_nonneg _) (by positivity)
       _ = ‖x‖ * ‖y‖ * (c ^ kl.1.degree * c ^ kl.2.degree) := by ring
 
-omit [Fintype σ] in
+omit [Fintype σ] [CompleteSpace R] [IsUltrametricDist R] in
 lemma displacementTerm_mul (x y : E) (I : σ →₀ ℕ) : displacementTerm φ T z (x * y) I =
     ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal I, displacementTerm φ T z x kl.1 * displacementTerm φ T z y kl.2 := by
   simp only [displacementTerm, map_mul, coeff_mul, map_sum, Finset.sum_mul]
@@ -98,7 +105,7 @@ lemma exists_ringHom_map_basis_add : ∃ φ' : E →+* R, (∀ m, φ' (u m) = φ
     · subst hI
       simp [displacementTerm, finsuppPow_zero, coeff_zero_eq_constantCoeff_apply, hT.const]
       positivity
-    · simp only [if_neg hI, sub_zero]
+    · simp only [ite_eq_right hI, sub_zero]
       calc ‖displacementTerm φ T z x I‖ ≤ ‖x‖ * c ^ I.degree := norm_displacementTerm_le φ hφ u T hT z c hc0 hz x I
         _ ≤ ‖x‖ * c := mul_le_mul_of_nonneg_left
             (pow_le_of_le_one hc0 hc.le (by rwa [Ne, Finsupp.degree_eq_zero_iff])) (norm_nonneg _)

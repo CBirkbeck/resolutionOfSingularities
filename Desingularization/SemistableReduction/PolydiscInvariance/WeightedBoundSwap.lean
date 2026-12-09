@@ -16,6 +16,7 @@ lemma BlockSubstitution.apply_equivMapDomain_sumComm {σ σ' : Type} (ρ : σ �
   intro s _
   cases s <;> rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem RhoCriteria.seriesCommuteSwapsWeightedBound_of_weightedBoundProperties (hWeightedBoundProperties : WeightedBoundProperties k) (hB : DeformationExtensionProperties k) : RhoCriteria.SeriesCommuteSwapsWeightedBound k := by
   intro K _ _ σ σ' _ _ R w τ₁ τ₂ f r t hw hr0 hr1 _ _ _ _ _ hC hbd
   obtain ⟨g, hg1, hg2, hQ⟩ := hC

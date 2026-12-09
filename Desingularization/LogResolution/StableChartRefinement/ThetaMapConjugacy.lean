@@ -43,7 +43,7 @@ theorem isConjugateOverChartPoint_thetaMap [CompleteSpace Ω] [IsAlgClosed Ω] (
     rw [← this]; show j Y.u = j (allGaussVars Z 0); rw [variables_zero]
   have hu0 : j Y.u ≠ 0 := by
     intro h; have := congrArg j.symm h; simp only [AlgEquiv.symm_apply_apply, map_zero] at this
-    have hn := nnnorm_gaussVariable Y; rw [this, nnnorm_zero] at hn; exact Y.ru_pos.ne hn
+    have hn := nnnorm_gaussVariable Y; rw [this, nnNorm_zero] at hn; exact Y.ru_pos.ne hn
   have hgu : g Y.u = Y.u := by rw [hgΘ _ (gaussVariable_mem_adjoinTuple_embedding_fieldRange Y)]; exact Y.pushedFamilies_apply_gaussVariable_eq.2
   have hga : ∀ i, g (a i) = a i := fun i => by rw [hgΘ _ (tuple_mem_adjoinTuple_embedding_fieldRange Y i)]; exact theta_toAlgEquiv_apply_tuple Y i
   have hgv : ∀ i, g (allGaussVars Z i) = allGaussVars Z i := by

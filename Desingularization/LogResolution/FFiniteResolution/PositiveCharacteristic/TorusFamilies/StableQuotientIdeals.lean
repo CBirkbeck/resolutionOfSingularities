@@ -28,9 +28,11 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_boundaryIdeal (hSO : StableUnderIdealOps k) (hI : IdealSheafProperties k) (A : LocalizedFrame k) : A.IsStable A.boundaryIdeal :=
   isStableIdeal_congr A.c (fun _ hR => (hI.pull_self A.F.var A.F.idl hR).symm) (hSO A.K A.j A.F A.c).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_quotientCenterIdeal (hSO : StableUnderIdealOps k) (hI : IdealSheafProperties k) (A : LocalizedFrame k) (N M : ℕ) (a b : IdealSheaf k A.K)
     (ha : A.IsStable a) (hb : A.IsStable b) : A.IsStable (quotientCenterIdeal A N M a b) := by
   have hops := (hSO A.K A.j A.F A.c).2
@@ -41,6 +43,7 @@ lemma isStable_quotientCenterIdeal (hSO : StableUnderIdealOps k) (hI : IdealShea
   have h1 := (hops _ _ ha hb).1
   exact (hops _ _ h1 h2).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isOpenIn_quotientOpen (hI : IdealSheafProperties k) (hV : VarietyProperties k) (hN : NormalizedBlowupProperties k) (A : LocalizedFrame k) (N M : ℕ) (a b : IdealSheaf k A.K)
     (ha : A.IsStable a) (hb : A.IsStable b) (hs : A.IsStable (quotientCenterIdeal A N M a b)) :
     IsOpenIn (quotientOpen A N M a b) (normalizedBlowup A.space (quotientCenterIdeal A N M a b)) := by
@@ -58,7 +61,7 @@ lemma isOpenIn_quotientOpen (hI : IdealSheafProperties k) (hV : VarietyPropertie
   have := hV.inter o1 o2
   convert this using 1
   ext R
-  simp only [quotientOpen, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_setOf_eq]
+  simp only [quotientOpen, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_ofPred_eq]
   tauto
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.QuotientOpens

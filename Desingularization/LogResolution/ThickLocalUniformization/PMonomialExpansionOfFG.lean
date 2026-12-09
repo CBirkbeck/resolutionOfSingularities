@@ -64,6 +64,7 @@ theorem exists_pow_mul_eq_sum_pMonomial_of_fg (hκ : IsFrobeniusFinite p κ) (t 
   rw [hc J, Finset.mul_sum]
   exact Finset.sum_congr rfl fun I _ => by ring
 
+omit [CharP κ p] in
 theorem exists_mem_eq_mul_of_mul_eq_sum_pMonomial {t : ι → K} (hI : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPIndependent p t) (R : Subalgebra κ K) (hR : PSpansWithin p (R : Set K) t) (i₀ : ι)
     (c : K) (hc : c ∈ R) (b : (ι → Fin p) → K) (hb : t i₀ * c = ∑ I, pMonomial p t I * b I ^ p) (I : ι → Fin p)
     (h0 : (I i₀ : ℕ) = 0) : ∃ y ∈ R, b I = t i₀ * y := by
@@ -86,12 +87,12 @@ theorem exists_mem_eq_mul_of_mul_eq_sum_pMonomial {t : ι → K} (hI : Desingula
     rw [e1 (sh J), e1 J, e2, hs0]
     rcases (Nat.succ_le_of_lt (J i₀).2).lt_or_eq with h | h
     · have h' : (J i₀ : ℕ) + 1 < p := h
-      rw [Nat.mod_eq_of_lt h', if_neg (Nat.succ_ne_zero _), pow_succ]; ring
+      rw [Nat.mod_eq_of_lt h', ite_eq_right (Nat.succ_ne_zero _), pow_succ]; ring
     · have h' : (J i₀ : ℕ) + 1 = p := h
-      rw [h', Nat.mod_self, if_pos rfl, mul_pow]
+      rw [h', Nat.mod_self, ite_eq_left rfl, mul_pow]
       have : t i₀ ^ p = t i₀ * t i₀ ^ (J i₀ : ℕ) := by rw [← pow_succ', h']
       rw [this]; ring
   have := congrFun (eq_of_sum_pMonomial_mul_pow_eq_of_isPIndependent hI b b' (hb.symm.trans key)) I
-  exact ⟨a (sh.symm I), ha _, by rw [this]; simp only [b', h0, if_true]⟩
+  exact ⟨a (sh.symm I), ha _, by rw [this]; simp only [b', h0, ite_true]⟩
 
 end Desingularization.LogResolution.ThickLocalUniformization.GaussTupleExponents

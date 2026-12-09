@@ -12,6 +12,7 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem map_mem_spanIn_singleton_of_mem_integralClosureIdeal (hL : CommutativeAlgebraHypotheses k) (κ : K →ₐ[k] K') {Rc : Subalgebra k K} {R : Subalgebra k K'} (hRn : IsNormal R)
     (hRcR : ∀ x ∈ Rc, κ x ∈ R) {I : Set K} {h : K'} (hI : ∀ x ∈ I, κ x ∈ spanIn R {h}) :
     ∀ F ∈ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal Rc I, κ F ∈ spanIn R {h} := by
@@ -25,9 +26,11 @@ theorem map_mem_spanIn_singleton_of_mem_integralClosureIdeal (hL : CommutativeAl
   rintro _ ⟨x, hx, rfl⟩
   exact spanIn_subset_spanIn_of_le hRO (hI x hx)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_mul (w : GlobalPresentations.SeminormPoint k K) {x y : K} (hx : x ∈ w.R) (hy : y ∈ w.R) : w.v (x * y) = w.v x * w.v y :=
   w.mul x hx y hy
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_le_mul_of_mem_mulIdeal_principalIdeal {ζ : GlobalPresentations.SeminormPoint k K} {Rc y : Subalgebra k K} {Ξ₁ : IdealSheaf k K} {j m : K} (hcRc : ζ.HasCenterOn Rc)
     (hcy : ζ.HasCenterOn y) (hj : j ∈ Rc) (hj0 : j ≠ 0) (hm : m ∈ Rc) (hΞ : Ξ₁ Rc ⊆ Rc)
     (hyj : ∀ a ∈ Ξ₁ Rc, a / j ∈ y) :
@@ -51,6 +54,7 @@ theorem toFun_le_mul_of_mem_mulIdeal_principalIdeal {ζ : GlobalPresentations.Se
             (mul_nonneg (ζ.nonneg _) (ζ.nonneg _)) (ζ.nonneg _)
       _ = ζ.v j * ζ.v m := by ring
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_le_mul_of_mem_integralClosureIdeal (hL : CommutativeAlgebraHypotheses k) {ζ : GlobalPresentations.SeminormPoint k K} {Rc y : Subalgebra k K} {Ξ₁ : IdealSheaf k K} {j m : K}
     (hRcn : IsNormal Rc) (hcRc : ζ.HasCenterOn Rc) (hcy : ζ.HasCenterOn y) (hj : j ∈ Rc) (hj0 : j ≠ 0) (hm : m ∈ Rc)
     (hΞ : Ξ₁ Rc ⊆ Rc) (hyj : ∀ a ∈ Ξ₁ Rc, a / j ∈ y) :

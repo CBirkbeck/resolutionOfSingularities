@@ -26,8 +26,8 @@ theorem compExpand_eq_subst_logGroupLaw_of_isLogTranslation (hLogCoordSepTrBasis
     rw [e]; exact Algebra.IsSeparable.isSeparable _ f
   · intro i
     rcases i with i | i | i
-    · simp only [isMultiplicativeDirection, Sum.elim_inl, if_true]; exact hτ.1 i
-    · simp only [isMultiplicativeDirection, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, if_false]; exact hτ.2.1 i
-    · simp only [isMultiplicativeDirection, Sum.elim_inr, Bool.false_eq_true, if_false]; exact hτ.2.2 i
+    · simp only [isMultiplicativeDirection, Sum.elim_inl, ite_true]; exact hτ.1 i
+    · simp only [isMultiplicativeDirection, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, ite_false]; exact hτ.2.1 i
+    · simp only [isMultiplicativeDirection, Sum.elim_inr, Bool.false_eq_true, ite_false]; exact hτ.2.2 i
 
 end Desingularization.SemistableReduction.Cubes.WeightedGaussNorm

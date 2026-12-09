@@ -59,7 +59,7 @@ theorem mem_tube_of_isLift (hC : UntiltFieldIsValued Vp) {jj : ℕ} (F : Equivar
   obtain ⟨hne, hlt⟩ := v_ne_zero_and_lt_one_of_isLift hC hL
   have hπP : ((D.πR : D.R) : K) ∈ P.R := hL.1 D.πR
   have hU : IsUnitIn P.R ((D.πR : D.R) : K) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ChartLiftSeminorm.isUnitIn_of_seminorm_ne_zero hC P hπP hne
-  haveI := isLocalRing_R hC P
+  have := isLocalRing_R hC P
   refine ⟨hX, ?_, ?_⟩
   · have h1 : (1 : K) ∈ pullback F.X F.π P.R := by
       rw [hpull _ hsp, one_mem_spanIn_singleton_iff hπP]; exact hU

@@ -68,6 +68,7 @@ theorem corresponds_of_isTeichmullerLift {C : StrictLogChart p n S} {τ : S →+
     ⟨isNear_of_sub_mem_span V (fun s => by simp), ?_⟩
   rw [chartDistance_eq_zero_of_sub_mem_span V hD (fun s => by simp)]; positivity
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_apply_of_isTeichmullerLift {C : StrictLogChart p n S} {τ : S →+* O} {jT : S →+* WittVector p O}
     (hT : IsTeichmullerLift C τ jT) (s : S) :
     WittVector.constantCoeff (jT s) = τ s := by

@@ -30,7 +30,7 @@ theorem exists_isIntegralCoordinateSystem_subst_free_of_distinguished (H : Taylo
   have he : HasSubst L.e := hasSubst_of_coeffsNormLeOne_of_constantCoeff_eq_zero L.e L.crd.1.1
   have he'm : ∀ m, m ≠ L.m₀ → e' m = L.e m + Hh * t m := by
     intro m hm
-    simp only [he', if_neg hm]
+    simp only [he', ite_eq_right hm]
     rw [subst_add he, subst_mul he, subst_X he, subst_X he, hτe]
   have he'H : HasSubst e' := hasSubst_of_coeffsNormLeOne_of_constantCoeff_eq_zero e' hcrd.1.1
   refine ⟨e', hcrd, fun m hmi => ?_⟩
@@ -97,18 +97,18 @@ theorem exists_isIntegralCoordinateSystem_subst_free_of_distinguished (H : Taylo
   · exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _)
       (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (isBdd_of_coeffsNormLeOne hρGi))
   · intro I hI m' hm'
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rintro rfl
     apply hI
     rw [map_add, coeff_smul, coeff_subst_zero_at_var, coeff_C]
     have hI0 : I ≠ 0 := by rintro rfl; simp at hm'
     have hIm : I L.m₀ ≠ 0 := by simpa using hm'
-    rw [if_neg hI0, if_neg hIm, mul_zero, zero_add]
+    rw [ite_eq_right hI0, ite_eq_right hIm, mul_zero, zero_add]
   · rw [subst_add he'H, subst_smul he'H, ← hbeq, hb, smul_smul, inv_mul_cancel₀ ha0, one_smul]
     have hCs : subst e' (C (constantCoeff (β m)) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (constantCoeff (β m)) := by
       have := (substAlgHom he'H).commutes (constantCoeff (β m))
       rw [coe_substAlgHom] at this
-      simpa [MvPowerSeries.algebraMap_apply] using this
+      simp
     rw [hCs]; ring
 end
 

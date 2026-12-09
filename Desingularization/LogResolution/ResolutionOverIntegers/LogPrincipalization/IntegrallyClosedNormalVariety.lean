@@ -9,6 +9,7 @@ namespace VarietyCharts
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
+omit [FaithfulSMul k K] in
 theorem isFractionRing_point {x : S} {U : S.Opens} (hU : IsAffineOpen U) (hx : x ∈ U) :
     IsFractionRing (M.point x) K := by
   have hF := isFractionField_chartOfOpen M hU (genericPoint_mem hx)
@@ -20,6 +21,7 @@ theorem isFractionRing_point {x : S} {U : S.Opens} (hU : IsAffineOpen U) (hx : x
   obtain ⟨a, ha, b, hb, -, rfl⟩ := hF z
   exact ⟨⟨a, hle ha⟩, ⟨b, hle hb⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_chartOfOpen_of_isIntegral (hN : ∀ x, IsIntegrallyClosed (M.point x)) {U : S.Opens}
     (hU : IsAffineOpen U) (h : genericPoint S ∈ U) (z : K) (hz : IsIntegral (chartOfOpen M U h) z) : z ∈ chartOfOpen M U h := by
   rw [NormalAffineChart.mem_iff_forall_mem_spec]
@@ -36,12 +38,14 @@ theorem mem_chartOfOpen_of_isIntegral (hN : ∀ x, IsIntegrallyClosed (M.point x
 noncomputable def baseToSections (U : S.Opens) : k →+* Γ(S, U) :=
   (M.s.appLE ⊤ U (by simp)).hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_baseToSections (U : S.Opens) (h : genericPoint S ∈ U) (c : k) : sectionsToField M U h (baseToSections M U c) = algebraMap k K c := by
   rw [← M.kcomp c]
   simp only [baseToSections, sectionsToField, RingHom.comp_apply, Scheme.Hom.appLE]
   rw [CommRingCat.comp_apply, TopCat.Presheaf.germ_res_apply]
   rfl
 
+omit [FaithfulSMul k K] in
 theorem fg_chartOfOpen {U : S.Opens} (hU : IsAffineOpen U) (h : genericPoint S ∈ U) : (chartOfOpen M U h).FG := by
   have H := HasRingHomProperty.appLE (P := @LocallyOfFiniteType) M.s M.ft ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩ (by simp)
   have hft : (baseToSections M U).FiniteType :=
@@ -55,17 +59,21 @@ theorem fg_chartOfOpen {U : S.Opens} (hU : IsAffineOpen U) (h : genericPoint S �
   rw [hA, ← Algebra.map_top]
   exact Algebra.FiniteType.out.map ψk
 
+omit [FaithfulSMul k K] in
 theorem isNormalAffineChart_chartOfOpen (hN : ∀ x, IsIntegrallyClosed (M.point x)) {U : S.Opens}
     (hU : IsAffineOpen U) (h : genericPoint S ∈ U) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (chartOfOpen M U h) :=
   ⟨fg_chartOfOpen M hU h, isFractionField_chartOfOpen M hU h, mem_chartOfOpen_of_isIntegral M hN hU h⟩
 
+omit [IsIntegral S] in
 theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x ∈ U := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   exact ⟨U, hU, hxU⟩
 
 noncomputable def affineOpenAround (x : S) : S.Opens := (exists_isAffineOpen_mem x).choose
+omit [IsIntegral S] in
 theorem isAffineOpen_affineOpenAround (x : S) : IsAffineOpen (affineOpenAround x) := (exists_isAffineOpen_mem x).choose_spec.1
+omit [IsIntegral S] in
 theorem mem_affineOpenAround (x : S) : x ∈ affineOpenAround x := (exists_isAffineOpen_mem x).choose_spec.2
 end VarietyCharts
 

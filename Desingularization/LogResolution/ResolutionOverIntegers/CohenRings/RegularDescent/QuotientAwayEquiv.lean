@@ -150,7 +150,7 @@ theorem isRegularLocalRing_localization_correspondingIdeal (κ : Type u) [Field 
       maximalIdeal (Localization.AtPrime (correspondingIdeal eb.symm Q0)) =
         Ideal.span (Set.range fun i => algebraMap Rb (Localization.AtPrime (correspondingIdeal eb.symm Q0)) (X i)) := by
   classical
-  haveI : IsNoetherianRing Rb := Algebra.FiniteType.isNoetherianRing κ Rb
+  have : IsNoetherianRing Rb := Algebra.FiniteType.isNoetherianRing κ Rb
   have hfQ : monomial xS α ∈ Q0 := monomial_mem xS α hα Q0 hxQ
   have hIQ : I ≤ Q0 := hI ▸ (Ideal.span_singleton_le_iff_mem _).2 hfQ
   have hmemS : ∀ z : S, Ideal.Quotient.mk I z ∈ Q0.map (Ideal.Quotient.mk I) ↔ z ∈ Q0 :=
@@ -158,23 +158,23 @@ theorem isRegularLocalRing_localization_correspondingIdeal (κ : Type u) [Field 
   set q' := correspondingIdeal eb.symm Q0 with hq'def
   have hmem' : ∀ y : Rb, y ∈ q' ↔ eb (Ideal.Quotient.mk J y) ∈ Q0.map (Ideal.Quotient.mk I) := by
     intro y; rw [hq'def, mem_correspondingIdeal, RingEquiv.symm_symm]
-  haveI hq' : q'.IsPrime := isPrime_correspondingIdeal eb.symm Q0 hIQ
+  have hq' : q'.IsPrime := isPrime_correspondingIdeal eb.symm Q0 hIQ
   have lift : ∀ z : S, ∃ y : Rb, eb (Ideal.Quotient.mk J y) = Ideal.Quotient.mk I z := by
     intro z
     obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (eb.symm (Ideal.Quotient.mk I z))
     exact ⟨y, by rw [hy, RingEquiv.apply_symm_apply]⟩
-  haveI : Nontrivial Rb := by
+  have : Nontrivial Rb := by
     by_contra h
     rw [not_nontrivial_iff_subsingleton] at h
     have h1 : (1 : S ⧸ I) = 0 := by
       rw [← map_one eb, ← map_zero eb]; congr 1; exact Subsingleton.elim _ _
     exact (Ideal.Quotient.zero_ne_one_iff.2 (ne_top_of_le_ne_top (Ideal.IsPrime.ne_top ‹_›) hIQ)) h1.symm
-  haveI : CharP Rb p := charP_of_algebra p (R := κ)
+  have : CharP Rb p := charP_of_algebra p (R := κ)
   have hFb : (frobenius Rb p).Finite :=
     LogRegularToricCharts.FlatRelativelyPerfectRecognition.frobenius_finite_of_finiteType (p := p) (algebraMap κ Rb) (RingHom.finiteType_algebraMap.2 inferInstance) hκ
   let L := Localization.AtPrime q'
-  haveI : CharP L p := charP_of_algebra p (R := Rb)
-  haveI : CharP (ResidueField L) p := charP_of_algebra p (R := L)
+  have : CharP L p := charP_of_algebra p (R := Rb)
+  have : CharP (ResidueField L) p := charP_of_algebra p (R := L)
   have hXq : ∀ i, X i ∈ q' := fun i => by
     rw [hmem', heb]; exact Ideal.mem_map_of_mem _ (hxQ i)
   have hXspan : J ≤ Ideal.span (Set.range X) :=
@@ -221,7 +221,7 @@ theorem isRegularLocalRing_localization_correspondingIdeal (κ : Type u) [Field 
     rw [IsLocalization.AtPrime.ringKrullDim_eq_height q' L, hq'def]
     subst hI hJ
     rw [height_correspondingIdeal hreg hX eb.symm Q0 hfQ, hht]
-  haveI hregL : IsRegularLocalRing L := by
+  have hregL : IsRegularLocalRing L := by
     apply IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
     rw [hmax, hdim]
     have h6 := Submodule.spanFinrank_span_le_ncard_of_finite (R := L)

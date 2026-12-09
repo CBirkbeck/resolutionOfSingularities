@@ -17,10 +17,10 @@ theorem exists_maximalIdeal_generators_card_eq_height {κ : Type} [Finite κ] (u
       (d : ℕ∞) = (smallValueIdeal w u hS).height := by
   classical
   set S := Algebra.adjoin k (Set.range u) with hSdef
-  haveI : IsLocalRing (localizationAtCenterSubalgebra w S) := isLocalRing_centerSubalgebra hS
+  have : IsLocalRing (localizationAtCenterSubalgebra w S) := isLocalRing_centerSubalgebra hS
   have huS : ∀ i, u i ∈ localizationAtCenterSubalgebra w S := fun i => le_localizationAtCenterSubalgebra S (Algebra.subset_adjoin ⟨i, rfl⟩)
   let u' : κ → localizationAtCenterSubalgebra w S := fun i => ⟨u i, huS i⟩
-  letI : Algebra (MvPolynomial κ k) (localizationAtCenterSubalgebra w S) := (aeval (R := k) u').toRingHom.toAlgebra
+  let : Algebra (MvPolynomial κ k) (localizationAtCenterSubalgebra w S) := (aeval (R := k) u').toRingHom.toAlgebra
   have hal : ∀ F, ((algebraMap (MvPolynomial κ k) (localizationAtCenterSubalgebra w S) F : localizationAtCenterSubalgebra w S) : Ω) = aeval u F :=
     fun F => RegularChartDimension.coe_aeval_mk _ u huS F
   have hsurj : ∀ f ∈ S, ∃ F, ((algebraMap (MvPolynomial κ k) (localizationAtCenterSubalgebra w S) F : localizationAtCenterSubalgebra w S) : Ω) = f := by
@@ -39,7 +39,7 @@ theorem exists_maximalIdeal_generators_card_eq_height {κ : Type} [Finite κ] (u
   have hcomap : p = smallValueIdeal w u hS := by
     ext F
     rw [hp, Ideal.mem_comap, mem_maximalIdeal_centerSubalgebra_iff hS, hal, mem_smallValueIdeal_iff]
-  haveI : IsRegularLocalRing (localizationAtCenterSubalgebra w S) := IsRegularLocalRing.of_ringEquiv
+  have : IsRegularLocalRing (localizationAtCenterSubalgebra w S) := IsRegularLocalRing.of_ringEquiv
     (IsLocalization.algEquiv p.primeCompl (Localization.AtPrime p) (localizationAtCenterSubalgebra w S)).toRingEquiv
   have hdim := IsLocalization.AtPrime.ringKrullDim_eq_height p (localizationAtCenterSubalgebra w S)
   have hsp := IsRegularLocalRing.spanFinrank_maximalIdeal (R := localizationAtCenterSubalgebra w S)

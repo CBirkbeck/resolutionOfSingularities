@@ -8,6 +8,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 def spanIdeal (A : Subalgebra k K) (T : Set K) : Ideal A := Ideal.span (Subtype.val ⁻¹' T)
 
+omit [FaithfulSMul k K] in
 theorem map_spanIdeal_eq_span (A : Subalgebra k K) {T : Set K} (hT : T ⊆ A) :
     Submodule.map (Algebra.ofId A K).toLinearMap (spanIdeal A T) = Submodule.span A T := by
   unfold spanIdeal
@@ -20,6 +21,7 @@ theorem map_spanIdeal_eq_span (A : Subalgebra k K) {T : Set K} (hT : T ⊆ A) :
   · intro hx
     exact ⟨⟨x, hT hx⟩, hx, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_iff {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) {x : A} :
     (x : K) ∈ spanIn A T ↔ x ∈ spanIdeal A T := by
   unfold spanIn
@@ -31,15 +33,19 @@ theorem mem_spanIn_iff {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) {x : A} :
   · intro hx
     exact ⟨x, hx, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) : spanIn A T ⊆ A :=
   fun x hx => mem_of_mem_span_of_subset hT x hx
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn (A : Subalgebra k K) (T : Set K) : spanIn A (spanIn A T) = spanIn A T := by
   unfold spanIn
   rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem subset_spanIn (A : Subalgebra k K) (T : Set K) : T ⊆ spanIn A T := fun _ h => subset_span h
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_le {A B : Subalgebra k K} (h : A ≤ B) {T T' : Set K} (hT : T ⊆ spanIn B T') :
     spanIn A T ⊆ spanIn B T' := by
   intro x hx
@@ -50,14 +56,17 @@ theorem spanIn_subset_spanIn_of_le {A B : Subalgebra k K} (h : A ≤ B) {T T' : 
     exact hT
   exact h2 this
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn_of_le {A B : Subalgebra k K} (h : A ≤ B) (T : Set K) : spanIn B (spanIn A T) = spanIn B T := by
   unfold spanIn
   rw [span_span_of_le h]
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := by
   obtain ⟨p, -, rfl⟩ := h
   exact le_localizationAt A p
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_iff {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) {x : A} :
     (x : K) ∈ radicalIn A T ↔ x ∈ (spanIdeal A T).radical := by
   constructor
@@ -69,15 +78,19 @@ theorem mem_radicalIn_iff {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) {x : A
     have := (mem_spanIn_iff hT).2 hn
     simpa using this
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_subset {A : Subalgebra k K} {T : Set K} : radicalIn A T ⊆ A := fun _ h => h.1
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_spanIn (A : Subalgebra k K) (T : Set K) : radicalIn A (spanIn A T) = radicalIn A T := by
   unfold radicalIn
   rw [spanIn_spanIn]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_radicalIn {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) : spanIn A T ⊆ radicalIn A T :=
   fun x hx => ⟨spanIn_subset hT hx, 1, by simpa using hx⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_radicalIn {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) : spanIn A (radicalIn A T) = radicalIn A T := by
   apply Set.Subset.antisymm _ (subset_spanIn _ _)
   intro x hx
@@ -90,6 +103,7 @@ theorem spanIn_radicalIn {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) : spanI
     exact (mem_radicalIn_iff hT).1 hy
   exact (mem_radicalIn_iff hT).2 (h2 this)
 
+omit [FaithfulSMul k K] in
 theorem not_mem_of_isUnitIn_localizationAt {A : Subalgebra k K} {P : Ideal A} (hP : P.IsPrime) {c : A}
     (hc : IsUnitIn (localizationAt A P) c) : c ∉ P := by
   intro hcP
@@ -101,6 +115,7 @@ theorem not_mem_of_isUnitIn_localizationAt {A : Subalgebra k K} {P : Ideal A} (h
   rw [this]
   exact P.mul_mem_right a hcP
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_spanIn_of_isLocalizationOf {A R : Subalgebra k K} (span_loc : ∀ {S : Set K} {x : K}, (x ∈ spanIn R S ↔ ∃ b ∈ A, IsUnitIn R b ∧ b * x ∈ spanIn A S))
     (hAR : IsLocalizationOf A R) {T : Set K} (hT : T ⊆ A) : radicalIn R (spanIn R T) = spanIn R (radicalIn A T) := by
   rw [radicalIn_spanIn]
@@ -159,8 +174,10 @@ theorem exists_finite_radicalIn_generators (hB : ChartAxioms k) {A : Subalgebra 
   refine ⟨insert f S₀, hfin.insert f, hsub.trans radicalIn_subset, ⟨f, Set.mem_insert _ _, hf0⟩, fun R hR => ?_⟩
   rw [radicalIn_spanIn_of_mem_spec hB hR hT, ← spanIn_spanIn_of_le (le_of_mem_spec hR) (radicalIn A T), ← hS, spanIn_spanIn_of_le (le_of_mem_spec hR)]
 
+omit [FaithfulSMul k K] in
 theorem coe_span_eq_spanIn (R : Subalgebra k K) (X : Set K) : (span R X : Set K) = spanIn R X := rfl
 
+omit [FaithfulSMul k K] in
 theorem idealMul_eq_spanIn_mul {R : Subalgebra k K} {I J : IdealSheaf k K} {S₁ S₂ : Set K} (h1 : I R = spanIn R S₁)
     (h2 : J R = spanIn R S₂) : idealMul I J R = spanIn R (S₁ * S₂) := by
   have e : idealMul I J R = (span R (idealMul I J R) : Set K) := by
@@ -170,6 +187,7 @@ theorem idealMul_eq_spanIn_mul {R : Subalgebra k K} {I J : IdealSheaf k K} {S₁
   unfold spanIn
   rw [Submodule.span_eq, Submodule.span_eq, span_mul_span]
 
+omit [FaithfulSMul k K] in
 theorem idealAdd_eq_spanIn_union {R : Subalgebra k K} {I J : IdealSheaf k K} {S₁ S₂ : Set K} (h1 : I R = spanIn R S₁)
     (h2 : J R = spanIn R S₂) : idealAdd I J R = spanIn R (S₁ ∪ S₂) := by
   unfold idealAdd
@@ -177,6 +195,7 @@ theorem idealAdd_eq_spanIn_union {R : Subalgebra k K} {I J : IdealSheaf k K} {S�
   unfold spanIn
   rw [span_union, span_union, Submodule.span_eq, Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem idealPow_eq_spanIn_pow {R : Subalgebra k K} {I : IdealSheaf k K} {S₁ : Set K} (h1 : I R = spanIn R S₁) (n : ℕ) :
     idealPow I n R = spanIn R (S₁ ^ n) := by
   unfold idealPow
@@ -184,6 +203,7 @@ theorem idealPow_eq_spanIn_pow {R : Subalgebra k K} {I : IdealSheaf k K} {S₁ :
   unfold spanIn
   rw [Submodule.span_eq, span_pow]
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_of_mem_mul {j} (G : TorusGrading k K j) {S₁ S₂ : Set K} (h1 : ∀ f ∈ S₁, IsHomogeneous G f) (h2 : ∀ f ∈ S₂, IsHomogeneous G f) :
     ∀ f ∈ S₁ * S₂, IsHomogeneous G f := by
   rintro _ ⟨a, ha, b, hb, rfl⟩
@@ -191,6 +211,7 @@ theorem isHomogeneous_of_mem_mul {j} (G : TorusGrading k K j) {S₁ S₂ : Set K
   obtain ⟨l', hl'⟩ := h2 b hb
   exact ⟨l + l', G.mul l l' a b hl hl'⟩
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_of_mem_pow {j} (G : TorusGrading k K j) {S : Set K} (h : ∀ f ∈ S, IsHomogeneous G f) : ∀ n : ℕ, ∀ f ∈ S ^ n, IsHomogeneous G f := by
   intro n
   induction n with
@@ -202,10 +223,12 @@ theorem isHomogeneous_of_mem_pow {j} (G : TorusGrading k K j) {S : Set K} (h : �
     rw [pow_succ]
     exact isHomogeneous_of_mem_mul G ih h
 
+omit [FaithfulSMul k K] in
 theorem mul_subset_of_subset {A : Subalgebra k K} {S₁ S₂ : Set K} (h1 : S₁ ⊆ A) (h2 : S₂ ⊆ A) : S₁ * S₂ ⊆ A := by
   rintro _ ⟨a, ha, b, hb, rfl⟩
   exact mul_mem (h1 ha) (h2 hb)
 
+omit [FaithfulSMul k K] in
 theorem pow_subset_of_subset {A : Subalgebra k K} {S : Set K} (h : S ⊆ A) : ∀ n : ℕ, S ^ n ⊆ A := by
   intro n
   induction n with

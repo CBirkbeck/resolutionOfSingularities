@@ -12,6 +12,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem isOpenSubspace_self {W : PointSpace k K} (hW : IsNormalVariety W) : IsOpenSubspace W W := by
   obtain ⟨⟨s, -, -, hs, hWs⟩, -⟩ := hW
   refine ⟨subset_rfl, fun R hR => ?_⟩
@@ -23,12 +24,14 @@ theorem isOpenSubspace_self {W : PointSpace k K} (hW : IsNormalVariety W) : IsOp
   simp only [Set.mem_iUnion, exists_prop]
   exact ⟨A, hAs, hR'⟩
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_mem {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsLocalSubalgebra R := by
   obtain ⟨⟨s, -, -, -, hWs⟩, -⟩ := hW
   rw [hWs] at hR
   obtain ⟨A, -, P, hP, rfl⟩ := by simpa only [Set.mem_iUnion, exists_prop] using hR
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_localizationAt hP
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_liftAlongResidueMap (hρ : IsResidueMap O ρ) (hO : IsValuationSubalgebra O) (hP : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.LocalSeminormProperties k) (hI : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.IdealSheafAxioms k) {W : PointSpace k K}
     (hW : IsNormalVariety W) {JW : IdealSheaf k K} (hJW : IsCoherentIdeal W JW) {XH : PointSpace k KH} (hXH : IsNormalVariety XH)
     {Rw : Subalgebra k K} (hRwW : Rw ∈ W) (hRO : Rw ≤ O) (hl : IsLocalSubalgebra Rw) (w' : LocalSeminorm k KH)

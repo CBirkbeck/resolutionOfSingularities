@@ -23,7 +23,7 @@ theorem exists_frobenius_relation_of_additiveSystemEval (hp : 1 < p) (hGK : IsGa
     have hA : ∀ j, scaledCoeffTableInl X Y t l j X.D = leadingCoeffMatrix X t l j := fun j => by simp [scaledCoeffTableInl, mappedCoeffTableInl, leadingCoeffMatrix]
     have hB : ∀ j, scaledCoeffTableInr X Y t l j X.D = if l = j then 1 else 0 := fun j => by
       simp [scaledCoeffTableInr, mappedCoeffTableInr, (X.ψ_lead t).1 l j]
-    simp only [hA, hB, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true] at h
+    simp only [hA, hB, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true] at h
     simp only [Matrix.neg_apply, neg_mul, Finset.sum_neg_distrib]
     linear_combination h
 
@@ -34,7 +34,7 @@ theorem isUnit_det_leadingCoeffMatrix (t : Fin n) : IsUnit (leadingCoeffMatrix X
   exact zero_ne_one this
 
 theorem leadingCoeffMatrix_apply_mem_and_norm_le_one (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (Z : LaterGaussExtension Y) (t : Fin n) :
-    ∀ i j, leadingCoeffMatrix X t i j ∈ (ConjugationFamilies.adjoinedField Z).toSubfield ∧ ‖leadingCoeffMatrix X t i j‖ ≤ 1 := fun i j =>
+    ∀ i j, leadingCoeffMatrix X t i j ∈ (ConjugationFamilies.adjoinedField Z).toSubfield ∧ ‖leadingCoeffMatrix X t i j‖ ≤ 1 := fun i _ =>
   ⟨coeff_additiveSystem_mem_adjoinedField Z t i _ _, norm_coeff_additiveSystem_le_one hGK t i _ _⟩
 
 theorem isGaussTupleRadiusOne_snd_of_fst [hp : Fact p.Prime] [CharP Ω p] (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (Z : LaterGaussExtension Y) (t : Fin n)

@@ -25,6 +25,7 @@ end GaussPoints
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem gaussPointUnique_of_gaussNormProperties (hA : CoeffSpanProperties k) (hC : PresentationChainWordProperties k) (hG : GaussNormProperties k) (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hP : SeminormPointProperties k)
     (hM : NormalizedBlowupModelProperties k) (hI : CoherentIdealProperties k) (hIc : IntegralClosureProperties k) (hSt : StableIdealSheafProperties k) : BallPresentations.GaussPointUnique k := by
   intro K _ _ j F W V c hW hVW hInv w hwt
@@ -44,6 +45,7 @@ theorem gaussPointUnique_of_gaussNormProperties (hA : CoeffSpanProperties k) (hC
   exact GaussPoints.gaussNorm_expand_eq_of_isMember hA hC hG hV c hVv hInv hz (GaussPoints.isNoetherianRing_of_mem hB hV hVv hz) hwz hl hξz
     (GaussPoints.isNoetherianRing_of_mem hB hV hVv hξV) hηξ hv hp f hf
 
+omit [Desingularization.PerfectBaseField k] in
 theorem GaussPoints.gaussFormula_and_isGenericTranslate (hA : CoeffSpanProperties k) (hC : PresentationChainWordProperties k) (hG : GaussNormProperties k) (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hP : SeminormPointProperties k)
     (hM : NormalizedBlowupModelProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {V : Desingularization.LogRegularModels.Model k K} {W : Desingularization.LogRegularModels.Model k K} (c : PresentationChain F V), F.IsNormalizedBlowupModel W → Desingularization.LogRegularModels.IsOpenSubspace V W → F.G.IsCoveredByInvariantCharts V → ∀ w ∈ F.tube V, ∀ η, c.IsGaussPoint w η → ∀ z ∈ V, ∀ ξ ∈ V, w.HasCenter z → η.HasCenter ξ →
     ∀ l, c.IsPresentationWordAt z l → (∀ f ∈ z, η.v f = Desingularization.SemistableReduction.BallPresentations.gaussNorm w ((composeList l).τ f)) ∧ IsGenericTranslate (composeList l).τ z ξ := by
@@ -57,6 +59,7 @@ theorem GaussPoints.gaussFormula_and_isGenericTranslate (hA : CoeffSpanPropertie
   exact hG.gen (composeList l').τ (GaussPoints.isNoetherianRing_of_mem hB hV hVv hz) (GaussPoints.preservesCoeffs_composeList_of_isPresentationWordAt hA hC c hVv hInv hz hl').2 hwz hηξ hξz
     (fun f hf => by rw [GaussPoints.gaussNorm_eq_gaussNorm_valuation]; exact hform f hf)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem GaussPoints.isInvariantPoint_of_isGaussPoint (hA : CoeffSpanProperties k) (hC : PresentationChainWordProperties k) (hG : GaussNormProperties k) (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hP : SeminormPointProperties k)
     (hM : NormalizedBlowupModelProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {V : Desingularization.LogRegularModels.Model k K} {W : Desingularization.LogRegularModels.Model k K} (c : PresentationChain F V), F.IsNormalizedBlowupModel W → Desingularization.LogRegularModels.IsOpenSubspace V W → F.G.IsCoveredByInvariantCharts V → ∀ w ∈ F.tube V, ∀ η, c.IsGaussPoint w η → IsInvariantPoint c η.R ∧ c.IsGaussPoint η η ∧
     ∀ ξ ∈ V, η.HasCenter ξ → IsInvariantPoint c ξ := by

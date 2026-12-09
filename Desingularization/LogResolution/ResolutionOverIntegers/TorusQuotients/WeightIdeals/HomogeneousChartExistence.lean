@@ -7,6 +7,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_one {R : Subalgebra k K} {x : K} (hx : x ∈ R) : x ∈ spanIn R {1} := by
   have h := Submodule.smul_mem (Submodule.span R ({1} : Set K)) (⟨x, hx⟩ : R)
     (Submodule.subset_span (Set.mem_singleton 1))

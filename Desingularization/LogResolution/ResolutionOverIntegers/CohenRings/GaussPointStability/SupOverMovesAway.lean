@@ -28,6 +28,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.untiltIdealNorm_pow_eq_untiltNorm_monomialPow (hCy : UntiltFieldIsValued V) {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'} {N : ℕ}
     {c : ZariskiChart p F₀.π F₀.X} {E : Finset K'} {f : K'}
     (hpi : ∀ w ∈ X'.F.tube (spec (away (toricChart c.A (E : Set K')) f)), idealNorm X'.F.X X'.F.π w = w.v (chartBoundaryGenerator (K' := K') c))
@@ -119,7 +120,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hballQ := hQ.2.2.1
     obtain ⟨j', τ', hlQ, hsc, hd⟩ := hBR K K' p O V hAC hCy F₀.π F₀.X
       (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.isSeparatedSpace_of_isNormalVariety F₀.var) _ c P Q j τ _ false hl hr1.le (fun _ => hr1) hballQ
-    rw [if_neg Bool.false_ne_true, hrad] at hd
+    rw [ite_eq_right Bool.false_ne_true, hrad] at hd
     rw [key Q hQ j' τ' hlQ hsc hd]
     refine Finset.sup'_le _ _ fun i _ => le_trans ?_ (Finset.le_sup' _ (Finset.mem_univ i))
     rw [mul_comm]

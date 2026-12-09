@@ -38,7 +38,7 @@ end OpenMoveLocalizingPolynomial
 
 set_option maxHeartbeats 1600000 in
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.OpenMoveLocalizingPolynomial in
-theorem existsTorusMovesOfMoveRel (Vp : PerfectCompleteValuation p O) (Λ kb : Type u) [CommRing Λ] [Field kb] [Desingularization.LogResolution.FFiniteCharPos kb] (hNV : ChartNormEqUntiltNormPow Vp Λ kb) (hNY : RadiusNormPowEqVarpiOfAdmissible Vp Λ kb) (hRU : ReductionUniqueOfSubsetCoords Vp) : ExistsTorusMovesOfMoveRel Vp Λ kb := by
+theorem existsTorusMovesOfMoveRel (Vp : PerfectCompleteValuation p O) (Λ kb : Type u) [CommRing Λ] [Field kb] [Desingularization.LogResolution.FFiniteCharPos kb] (_ : ChartNormEqUntiltNormPow Vp Λ kb) (hNY : RadiusNormPowEqVarpiOfAdmissible Vp Λ kb) (hRU : ReductionUniqueOfSubsetCoords Vp) : ExistsTorusMovesOfMoveRel Vp Λ kb := by
   classical
   intro red mt tΛ KV _ _ j F V Tv r₀ om I hAC hCy hr hOC P P' hom
   obtain ⟨i, j', τ₀, ξ, ξe, ρ, β, ρB, Q, hL, hout, hue, hA, hR, hβ, hOm, ⟨jQ, τQ, hLQ, hAQ, hRQ⟩, ζQ, ζ', hIntQ,

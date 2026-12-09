@@ -45,6 +45,7 @@ theorem hasCoeffsIn_wordExpansion {R : Subalgebra k K} (l : List (LocalPresentat
 
 variable [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem torus_fixes_of_isGaussPoint (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hGaussBoundRules : GaussBoundRules k) (hCh : ChainProperties k) (A : LocalizedFrame k) (ζ : A.Point)
     (hG : A.c.IsGaussPoint ζ ζ) : IsInvariantUnderUnitPolydisc ζ A.c.tor.τ := by
   obtain ⟨R, hRX, hcen, hRle, hζX, l, hw, hval⟩ := hG

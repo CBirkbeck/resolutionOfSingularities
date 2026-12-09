@@ -9,20 +9,26 @@ namespace Desingularization.LogResolution.FiberSystems.ArtinSchreierTowerFiber
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma isPolydiscAutomorphism_X : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :=
   ⟨fun m => ⟨hasIntegralCoeffs_X m, by simp⟩, by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X]; simp⟩
 
+omit [IsUltrametricDist P] in
 lemma isAutFixingOrigin_X : IsAutFixingOrigin (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := ⟨isPolydiscAutomorphism_X, fun m => by simp⟩
 
+omit [IsUltrametricDist P] in
 lemma isArtinSchreierTower_zero_X (p : ℕ) : IsArtinSchreierTower p 0 (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := IsArtinSchreierTower.base _ isAutFixingOrigin_X
 
+omit [IsUltrametricDist P] in
 lemma mapPoint_X [CompleteSpace P] (a : Fin j → P) : mapPoint (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) a = a := by
   funext m
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X a m
 
+omit [IsUltrametricDist P] in
 lemma zero_mem_fiberThroughOrigin [CompleteSpace P] (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : (0 : Fin j → P) ∈ Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin β :=
   ⟨fun m => by simp, fun m => Desingularization.LogResolution.FiberSystems.ConstantDisplacement.evalTsum_zero _⟩
 
+omit [IsUltrametricDist P] in
 lemma norm_lt_one_of_inOpenUnitPolydisc {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : ‖a‖ < 1 :=
   (pi_norm_lt_iff one_pos).2 ha
 
@@ -87,7 +93,7 @@ lemma eq_of_evalTsum_map_eq_of_isIsometric (G : Desingularization.Nonarchimedean
     (i : P →+* Q) (hi : IsIsometric i) (a a' : Fin j → Q) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) (ha' : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a')
     (h : ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a (map i (β m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = Desingularization.NonarchimedeanAnalysis.evalTsum a' (map i (β m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))) : a = a' := by
   have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hH.big.sph
-  letI : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
+  let : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
   have htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k Q c‖ = 1 := fun c hc => by
     change ‖i (algebraMap k P c)‖ = 1
     rw [hi]

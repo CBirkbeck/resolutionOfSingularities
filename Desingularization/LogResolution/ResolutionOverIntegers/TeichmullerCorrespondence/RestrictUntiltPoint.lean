@@ -10,9 +10,11 @@ variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [A
 noncomputable def comapBaseInclusion (R' : Subalgebra Λ Kh) : comapBase (K := K) R' →ₐ[Λ] R' :=
   AlgHom.codRestrict ((IsScalarTower.toAlgHom Λ K Kh).comp (comapBase (K := K) R').val) R' (fun x => x.2)
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem comapBaseInclusion_coe (R' : Subalgebra Λ Kh) (x : comapBase (K := K) R') :
     ((comapBaseInclusion R' x : R') : Kh) = algebraMap K Kh x := rfl
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem isUnitIn_comapBase_iff {R' : Subalgebra Λ Kh} {x : K} (hx : x ∈ comapBase (K := K) R') :
     IsUnitIn R' (algebraMap K Kh x) ↔ IsUnitIn (comapBase (K := K) R') x := by
   constructor

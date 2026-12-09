@@ -93,7 +93,7 @@ theorem mem_of_valuationHasSum_eq_mul_eval_monic (p : ℕ) [Fact p.Prime] [CharP
   have hN1 : (N : Ω) = 1 := by rw [hNdef]; push_cast; rw [CharP.cast_eq_zero Ω p]; ring
   have hN0 : (N : Ω) ≠ 0 := by rw [hN1]; exact one_ne_zero
   have hwN : w (N : Ω) = 1 := by rw [hN1, map_one]
-  haveI : NeZero (N : Ω) := ⟨hN0⟩
+  have : NeZero (N : Ω) := ⟨hN0⟩
   have hdN : d < N := by have := hp.one_lt; nlinarith
   obtain ⟨ζ, hζr⟩ := IsAlgClosed.exists_root (cyclotomic N Ω) (degree_cyclotomic_pos N Ω (by omega)).ne'
   have hζ : IsPrimitiveRoot ζ N := isRoot_cyclotomic_iff.1 hζr
@@ -105,7 +105,7 @@ theorem mem_of_valuationHasSum_eq_mul_eval_monic (p : ℕ) [Fact p.Prime] [CharP
   let s : Ω → Ω := fun z => if hz : w z ≤ 1 then (h z hz).choose else 0
   have hs : ∀ z (hz : w z ≤ 1), ValuationHasSum w (fun i => uu i * z ^ i) (s z) ∧
       ValuationHasSum w (fun j => (T j).eval z) (ψ0 * s z * P.eval z) := fun z hz => by
-    simp only [s, dif_pos hz]; exact (h z hz).choose_spec
+    simp only [s, dite_eq_left hz]; exact (h z hz).choose_spec
   set lam := rootOfUnityAverage N (N - d) ζ (fun z => s z * P.eval z) with hlam
   have hC : ∀ x ∈ H, C x ∈ Polynomial.lifts H.subtype := fun x hx => C_mem_lifts H.subtype ⟨x, hx⟩
   have h1 : ψ0 * lam ∈ H := by
@@ -125,10 +125,10 @@ theorem mem_of_valuationHasSum_eq_mul_eval_monic (p : ℕ) [Fact p.Prime] [CharP
     exact (mul_le_of_le_one_right zero_le (valuation_eval_le_one w H hH hP (hz t))).trans_lt (hM M' hM')
   have hone : rootOfUnityAverage N (N - d) ζ (fun z => P.eval z) = 1 := by
     rw [rootOfUnityAverage_eval_eq_sum_coeff hζ hN0, Finset.sum_eq_single d]
-    · rw [if_pos (by rw [Nat.sub_add_cancel hdN.le])]; exact hPm.coeff_natDegree
+    · rw [ite_eq_left (by rw [Nat.sub_add_cancel hdN.le])]; exact hPm.coeff_natDegree
     · intro m hm hne
       have := Finset.mem_range.1 hm
-      rw [if_neg fun hdv => by have := Nat.le_of_dvd (by omega) hdv; omega]
+      rw [ite_eq_right fun hdv => by have := Nat.le_of_dvd (by omega) hdv; omega]
     · intro hn; exact absurd (Finset.mem_range.2 (Nat.lt_succ_self _)) hn
   have h3 : w (lam - uu 0) < 1 := by
     have e : lam - uu 0 = rootOfUnityAverage N (N - d) ζ (fun z => s z * P.eval z - uu 0 * P.eval z) := by

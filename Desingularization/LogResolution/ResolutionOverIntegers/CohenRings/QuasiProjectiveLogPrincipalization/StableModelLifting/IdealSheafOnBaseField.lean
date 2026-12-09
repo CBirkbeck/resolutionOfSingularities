@@ -59,6 +59,7 @@ section
 variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {m : ℕ} {t : Fin m → k} {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsLocalRing k] in
 theorem faithfulSMul_field (b : BaseGermData k p κ t K) : FaithfulSMul k (b.T.Kf 0) :=
   (faithfulSMul_iff_algebraMap_injective k _).2 (by
     rw [IsScalarTower.algebraMap_eq k K (b.T.Kf 0)]
@@ -66,19 +67,23 @@ theorem faithfulSMul_field (b : BaseGermData k p κ t K) : FaithfulSMul k (b.T.K
 
 def idealSheafOnBaseField (b : BaseGermData k p κ t K) (rB : IdealSheaf k (b.T.Kf 0)) : IdealSheaf k K := ExtensionFieldTransport.comapIdealSheaf (K := K) rB
 
+omit [IsLocalRing k] [FaithfulSMul k K] in
 theorem mapIdealSheaf_idealSheafOnBaseField (b : BaseGermData k p κ t K) (rB : IdealSheaf k (b.T.Kf 0)) : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.mapIdealSheaf (idealSheafOnBaseField b rB) = rB :=
   ExtensionFieldTransport.mapIdealSheaf_comapIdealSheaf b.T.base_bij rB
 
+omit [IsLocalRing k] [FaithfulSMul k K] in
 theorem image_algebraMap_idealSheafOnBaseField (b : BaseGermData k p κ t K) (rB : IdealSheaf k (b.T.Kf 0)) (R : Subalgebra k K) :
     algebraMap K (b.T.Kf 0) '' idealSheafOnBaseField b rB R = rB (mapToExtensionField R) := by
   conv_rhs => rw [← mapIdealSheaf_idealSheafOnBaseField b rB]
   rw [Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.mapIdealSheaf_apply_mapToExtensionField]
 
+omit [IsLocalRing k] [FaithfulSMul k K] in
 theorem isCoherentIdeal_idealSheafOnBaseField (b : BaseGermData k p κ t K) (rB : CubeStableModel b.V t b.B b.T 0) : IsCoherentIdeal b.B.F.X (idealSheafOnBaseField b rB.1) := by
   have h : IsCoherentIdeal (b.T.X' 0).F.X rB.1 := rB.2.1
   rw [b.T.base_X, ← mapIdealSheaf_idealSheafOnBaseField b rB.1] at h
   exact (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.isCoherentIdeal_mapIdealSheaf_iff b.T.base_bij).1 h
 
+omit [IsLocalRing k] in
 theorem isCosupportedIn_idealSheafOnBaseField (hId : IdealSheafProperties k) (b : BaseGermData k p κ t K) (rB : CubeStableModel b.V t b.B b.T 0) : IsCosupportedIn b.B.F.X (idealSheafOnBaseField b rB.1) b.B.F.π := by
   have := faithfulSMul_field b
   intro R hR
@@ -88,6 +93,7 @@ theorem isCosupportedIn_idealSheafOnBaseField (hId : IdealSheafProperties k) (b 
     Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.radicalIn_mapToExtensionField] at h
   exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.image_algebraMap_subset_iff.1 h
 
+omit [IsLocalRing k] in
 theorem exists_stableModel_pullback_eq_idealMul_idealSheafOnBase (hMd : ModelProperties k) (hId : IdealSheafProperties k) (hCGn : ExtensionByClosure k) (hBC : BlowupBlowupEqBlowupMul k) (F : EquivariantBoundaryVariety k K 0) (b : BaseGermData k p κ t K) (I : IdealSheaf k K) (hBI : IsBaseIn F b I) (rB : CubeStableModel b.V t b.B b.T 0) :
     ∃ (r : StableModel F) (d : ℕ), (∀ R ∈ b.B.F.X, pullback F.X r.1 R = idealMul (idealPow (pullback F.X I) d) (idealSheafOnBaseField b rB.1) R) ∧
       normalizedBlowup F.X r.1 = normalizedBlowup (normalizedBlowup F.X I) (extendByClosure b.B.F.X (idealSheafOnBaseField b rB.1)) ∧

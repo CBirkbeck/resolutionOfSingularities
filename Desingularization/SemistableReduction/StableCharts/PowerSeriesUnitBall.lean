@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.FormalFlows.CoefficientChartSeri
 
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem summable_norm_mul_pow {a : ℕ → Ω} {ζ : Ω} (ha : ∀ e, ‖a e‖ ≤ 1) (hζ : ‖ζ‖ < 1) :
     Summable fun e => ‖a e * ζ ^ e‖ := by
   refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun e => ?_)
@@ -14,6 +15,7 @@ theorem summable_norm_mul_pow {a : ℕ → Ω} {ζ : Ω} (ha : ∀ e, ‖a e‖ 
   rw [norm_mul, norm_pow]
   exact mul_le_of_le_one_left (by positivity) (ha e)
 
+omit [IsUltrametricDist Ω] in
 theorem summable_mul_pow [CompleteSpace Ω] {a : ℕ → Ω} {ζ : Ω} (ha : ∀ e, ‖a e‖ ≤ 1) (hζ : ‖ζ‖ < 1) :
     Summable fun e => a e * ζ ^ e := (summable_norm_mul_pow ha hζ).of_norm
 
@@ -27,7 +29,7 @@ theorem norm_tsum_mul_pow_le_one [CompleteSpace Ω] {a : ℕ → Ω} {ζ : Ω} (
     ‖∑' e, a e * ζ ^ e‖ ≤ 1 := by
   refine IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg zero_le_one fun e => ?_
   rw [norm_mul, norm_pow]
-  exact mul_le_one₀ (ha e) (by positivity) (pow_le_one₀ (norm_nonneg _) hζ.le)
+  exact (mul_le_of_le_one_left (by positivity) (ha e)).trans (pow_le_one₀ (norm_nonneg _) hζ.le)
 
 theorem norm_tsum_mul_pow_sub_const_lt_one [CompleteSpace Ω] {a : ℕ → Ω} {ζ : Ω} (ha : ∀ e, ‖a e‖ ≤ 1) (hζ : ‖ζ‖ < 1) :
     ‖∑' e, a e * ζ ^ e - a 0‖ < 1 := by
@@ -40,6 +42,7 @@ theorem norm_tsum_mul_pow_sub_const_lt_one [CompleteSpace Ω] {a : ℕ → Ω} {
     _ = ‖ζ‖ := one_mul _
 
 open Finset in
+omit [IsUltrametricDist Ω] in
 theorem tsum_antidiagonal_mul_pow_eq_mul [CompleteSpace Ω] {a b : ℕ → Ω} {ζ : Ω} (ha : ∀ e, ‖a e‖ ≤ 1) (hb : ∀ e, ‖b e‖ ≤ 1)
     (hζ : ‖ζ‖ < 1) :
     ∑' e, (∑ p ∈ antidiagonal e, a p.1 * b p.2) * ζ ^ e = (∑' e, a e * ζ ^ e) * ∑' e, b e * ζ ^ e := by
@@ -56,7 +59,7 @@ theorem tsum_antidiagonal_mul_pow_eq_mul [CompleteSpace Ω] {a b : ℕ → Ω} {
 def closedUnitBall : Subring Ω where
   carrier := {x | ‖x‖ ≤ 1}
   mul_mem' {a b} ha hb := by
-    simp only [Set.mem_ofPred_eq, norm_mul] at *; exact mul_le_one₀ ha (norm_nonneg _) hb
+    simp only [Set.mem_ofPred_eq, norm_mul] at *; exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans hb
   one_mem' := by simp
   add_mem' {a b} ha hb := (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
   zero_mem' := by simp

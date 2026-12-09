@@ -47,6 +47,7 @@ variable (hC : IsAttachedSystem T S) (t : I) (j₀ : Fin N) (ℓ ℓi : Parametr
     Q' = (if b then ℓ else ℓi).act Q ![a' j₀])
 include hC hact
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem movePreservesIndex_of_preservesResidueClass (hgr : PreservesResidueClass ℓ) : S.MovePreservesIndex t := by
   intro y b hb
   obtain ⟨Q, hQ, gQ, rfl⟩ := exists_eq_pointClass y
@@ -56,11 +57,12 @@ theorem movePreservesIndex_of_preservesResidueClass (hgr : PreservesResidueClass
   rw [cB] at he
   rw [he]
   have e := hact hQ hm
-  simp only [if_true] at e
+  simp only [ite_true] at e
   subst e
   exact (index_pointClass_eq_of_sameGraded hC hQ hQ' gQ gQ' (hgr Q _ (isIsometricPoint_of_mem_pointsOver hQ) fun i => by
     fin_cases i; exact Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)).symm
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem move_move_eq_move_of_eq_add (hadd : ∀ P s t, PreservesValuation (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) P → ‖s‖ ≤ 1 → ‖t‖ ≤ 1 →
       Desingularization.LogResolution.PushedBall.IsNear (ℓ.act (ℓ.act P ![t]) ![s]) (ℓ.act P ![s + t]))
     (y : PointClassOver K (normAbsoluteValue K) ι₀) (a a' a'' : Fin N → κ)
@@ -84,10 +86,11 @@ theorem move_move_eq_move_of_eq_add (hadd : ∀ P s t, PreservesValuation (normV
   have e1 := hact hQ hm1
   have e2 := hact hQ₁ hm2
   have e3 := hact hQ hm3
-  simp only [if_true] at e1 e2 e3
+  simp only [ite_true] at e1 e2 e3
   rw [e2, e1, e3, h0, map_add, add_comm (Desingularization.AbsorbingWords.RealHahnSeries.C (a j₀))]
   exact hadd Q _ _ (preservesValuation_of_mem_pointsOver hQ) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem exists_isLegal_move_ne_of_not_isNear {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} (hG : IsGaussTuple (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) K.val a 1) (gK : HasResidueMap ι₀ (K.val : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ))
     (hne : ¬ Desingularization.LogResolution.PushedBall.IsNear K.val (ℓ.act K.val ![a j₀])) :
     ∃ y a', S.IsLegal y a' ∧ S.mv (t, true) a' y ≠ y := by
@@ -98,12 +101,13 @@ theorem exists_isLegal_move_ne_of_not_isNear {a : Fin N → Desingularization.Ab
   refine ⟨_, _, hl, fun h => hne ?_⟩
   rw [he] at h
   have e := hact val_mem_pointsOver hm
-  simp only [if_true] at e
+  simp only [ite_true] at e
   rw [← e]
   exact (isNear_of_pointClass_eq h).symm
 
 end
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem movePreservesIndex_of_isResiduallyTrivial (hC : IsAttachedSystem T S) (t : I) {κg : Subfield (Desingularization.AbsorbingWords.RealHahnSeries κ)} {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ}
     (Φ : AutomorphismFamily κg K a) (hΦ : Φ.IsResiduallyTrivial) (hT : ∀ {b a' Q Q'}, (T t).IsTransformedEmbedding b a' Q Q' → Φ.MovesTo b a' Q Q') :
     S.MovePreservesIndex t := by
@@ -116,9 +120,10 @@ theorem movePreservesIndex_of_isResiduallyTrivial (hC : IsAttachedSystem T S) (t
   rw [he]
   refine (index_pointClass_eq_of_sameGraded hC hQ hQ' gQ gQ' fun f hf => ?_).symm
   obtain ⟨j, hj1, hj2, -, hj4⟩ := hT hm
-  rw [hj4, ← hj2, if_pos rfl, ← map_sub, hj1, hj2, hQ f, normAbsoluteValue_apply]
+  rw [hj4, ← hj2, ite_eq_left rfl, ← map_sub, hj1, hj2, hQ f, normAbsoluteValue_apply]
   exact hΦ f f.2 (by simpa using hf)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem movesCompose_of_hasGroupLaw (hC : IsAttachedSystem T S) (t : I) {κg : Subfield (Desingularization.AbsorbingWords.RealHahnSeries κ)} {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} (Φ : AutomorphismFamily κg K a)
     (hΦ : Φ.HasGroupLaw) (hT : ∀ {b a' Q Q'}, (T t).IsTransformedEmbedding b a' Q Q' → Φ.MovesTo b a' Q Q')
     (htr : ∀ Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K), HasResidueMap ι₀ Q → ∃ g : Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ), ∀ f : K, (g : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) f = Q f) :
@@ -162,11 +167,10 @@ theorem movesCompose_of_hasGroupLaw (hC : IsAttachedSystem T S) (t : I) {κg : S
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ((IsUltrametricDist.norm_add_le_max
       _ _).trans (max_le (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _))) ?_)
     rw [norm_mul, norm_mul]
-    exact mul_le_one₀ (mul_le_one₀ (hQc i) (norm_nonneg _) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)) (norm_nonneg _)
-      (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)
+    exact (mul_le_of_le_one_left (norm_nonneg _) ((mul_le_of_le_one_left (norm_nonneg _) (hQc i)).trans (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _))).trans (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)
   have cM : (fun j => (M j).coeff 0) = m := funext fun i => by
     simp only [hM, Desingularization.AbsorbingWords.RealHahnSeries.coeff_add]
-    rw [Desingularization.AbsorbingWords.GaussPointIsometries.coeff_zero_mul (by rw [norm_mul]; exact mul_le_one₀ (hQc i) (norm_nonneg _) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _))
+    rw [Desingularization.AbsorbingWords.GaussPointIsometries.coeff_zero_mul (by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hQc i)).trans (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _))
       (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _), Desingularization.AbsorbingWords.GaussPointIsometries.coeff_zero_mul (hQc i) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)]
     simp [hA', hA'', hm, hcb]
   have hl3 : S.IsLegal (pointClass (normAbsoluteValue K) Q hQ gQ) (fun j => (M j).coeff 0) := by

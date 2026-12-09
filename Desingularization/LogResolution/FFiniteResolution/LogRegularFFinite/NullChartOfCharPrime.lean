@@ -106,10 +106,10 @@ theorem exists_ne_zero_mul_pow_mem_of_isIntegral (S : Subalgebra k L) (hfrac : �
   let Q : Submodule S L :=
     { carrier := {y | (∏ t ∈ T, b t) * y ∈ S}
       add_mem' := fun {y z} hy hz => by
-        simp only [Set.mem_setOf_eq, mul_add] at *; exact S.add_mem hy hz
-      zero_mem' := by simp only [Set.mem_setOf_eq, mul_zero]; exact S.zero_mem
+        simp only [Set.mem_ofPred_eq, mul_add] at *; exact S.add_mem hy hz
+      zero_mem' := by simp only [Set.mem_ofPred_eq, mul_zero]; exact S.zero_mem
       smul_mem' := fun c y hy => by
-        simp only [Set.mem_setOf_eq] at *
+        simp only [Set.mem_ofPred_eq] at *
         rw [Algebra.smul_def, mul_left_comm]; exact S.mul_mem c.2 hy }
   have hle : Submodule.span S (T : Set L) ≤ Q := Submodule.span_le.2 fun t ht => hgen t ht
   exact hle hx'
@@ -176,8 +176,8 @@ theorem isIntegral_coeff_of_isIntegral (S : Subalgebra k L) [IsNoetherianRing S]
     exact hSS' _ (hkeep _ (hdx i) δ)
   have hdg : ∀ n : ℕ, d * g ^ n ∈ S' := by
     intro n
-    have hG : ∀ δ, m.toSyn δ < m.toSyn β → coeff δ G = 0 := fun δ h => by rw [hGc, if_pos h]
-    have hGβ : coeff β G = g := by rw [hGc, if_neg (lt_irrefl _)]
+    have hG : ∀ δ, m.toSyn δ < m.toSyn β → coeff δ G = 0 := fun δ h => by rw [hGc, ite_eq_left h]
+    have hGβ : coeff β G = g := by rw [hGc, ite_eq_right (lt_irrefl _)]
     have h1 := coeff_nsmul_pow_eq_of_coeff_lt_eq_zero m hG n
     have hd' : ∀ δ, m.toSyn δ < m.toSyn 0 → coeff δ (φ d) = 0 := fun δ h => by
       rw [map_zero] at h; exact absurd h (not_lt.2 (m.zero_le _))
@@ -569,7 +569,7 @@ theorem exists_localPresentation_isAdaptedToChart_normalization (p : ℕ) [Fact 
       · intro d; rw [hPc]; split_ifs
         · exact hCoef f hf d
         · exact nO.zero_mem
-      · exact MvPolynomial.coeff_zero_one
+      · exact AddMonoidAlgebra.coeff_one_zero
       · intro β
         show (if β.degree < 2 * n then 0 else coeff β F / lam ^ n) ∈ nO
         split_ifs with h

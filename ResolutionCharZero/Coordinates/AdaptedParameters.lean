@@ -341,8 +341,8 @@ private theorem exists_local_parameters (k : Type*) [CommRing k] (A : Type*) [Co
       have hmem1 : (1 : A) ∈ (⊥ : Ideal A) := by
         rw [hcon]; exact Submodule.mem_top
       simp at hmem1
-    exact Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-      (IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal A) hbotne).ge hstep
+    exact Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+      (((IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal A) hbotne).ge).trans_eq Ideal.jacobson_bot) hstep
 
 private theorem residue_det_ne_zero_of_basis_tmul {A : Type*} [CommRing A] [IsLocalRing A]
     {M : Type*} [AddCommGroup M] [Module A M] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -447,8 +447,8 @@ theorem exists_adapted_parameters (k : Type*) [CommRing k] (ι : Type*) [Fintype
       (∀ x : {j : ι // ¬ (j ∈ Jst)}, w (x : ι) = s (e x)) := by
     refine ⟨fun j => if hj : j ∈ Jst then coord k ι S j else s (e ⟨j, hj⟩),
       fun j hj => ?_, fun x => ?_⟩
-    · exact dif_pos hj
-    · exact dif_neg x.2
+    · exact dite_eq_left hj
+    · exact dite_eq_right x.2
   have hBG : ∀ x : Fin h ⊕ {j : ι // j ∈ Jst},
       B x = (1 : IsLocalRing.ResidueField A) ⊗ₜ[A]
         KaehlerDifferential.D k A (algebraMap S A (w (τ x))) := by

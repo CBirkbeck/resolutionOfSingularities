@@ -33,12 +33,14 @@ lemma comp_sub_of_isAdmissibleSubst (hτ : Desingularization.NonarchimedeanAnaly
 
 noncomputable def translateCoord (a : Fin j) (π : P) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst (Pi.single a π)
 
+omit [CompleteSpace P] in
 lemma isAdmissibleSubst_translateCoord (a : Fin j) {π : P} (hπ : ‖π‖ < 1) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ‖π‖ (translateCoord a π) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_translateSubst hπ.le fun m => by
     by_cases h : m = a
     · subst h; simp
     · simp [h]
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma comp_translateCoord_X (a : Fin j) (π : P) (n : Fin j) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp (translateCoord a π) (X n) = if n = a then C π + X a else X n := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, translateCoord, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
@@ -60,10 +62,10 @@ lemma comp_translateCoord_artinSchreierSubst (a : Fin j) {π : P} (hπ : ‖π�
   · subst h
     have := charP_polydiscSeries (j := j) (P := P) p
     rw [artinSchreierSubst_self, comp_sub_of_isAdmissibleSubst hT h0 hπ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _) _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _)),
-      comp_pow_of_isAdmissibleSubst hT h0 hπ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C_mul, comp_translateCoord_X n π n, if_pos rfl, add_pow_char,
+      comp_pow_of_isAdmissibleSubst hT h0 hπ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C_mul, comp_translateCoord_X n π n, ite_eq_left rfl, add_pow_char,
       ← map_pow, ← pow_sub_one_mul hp.out.ne_zero π, map_mul]
     ring
-  · rw [artinSchreierSubst_of_ne p π h, comp_translateCoord_X a π n, if_neg h]
+  · rw [artinSchreierSubst_of_ne p π h, comp_translateCoord_X a π n, ite_eq_right h]
 
 end
 
@@ -71,6 +73,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {p : ℕ}
   [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] hp in
 lemma C_add_X_pow_eq_sum_choose (a : Fin j) (π : P) {m : ℕ} (hm : m < p) :
     (C π + X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ m =
       ∑ k : Fin p, C (((m.choose k : ℕ) : P) * π ^ (m - k)) * X a ^ (k : ℕ) := by
@@ -102,13 +105,14 @@ lemma comp_translateCoord_sumCompMulXPow (a : Fin j) {π : P} (hπ : ‖π‖ < 
       ∑ k : Fin p, Desingularization.NonarchimedeanAnalysis.Polydisc.comp (artinSchreierSubst p a π) (G m) * (C (((((m : ℕ).choose k : ℕ) : P)) * π ^ ((m : ℕ) - k)) *
         X a ^ (k : ℕ)) := fun m => by
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_mul hT h0 hπ (hbS _ (hG _)) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a) _), hc _ (hG _),
-      comp_pow_of_isAdmissibleSubst hT h0 hπ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a), comp_translateCoord_X a π a, if_pos rfl, C_add_X_pow_eq_sum_choose a π m.2, Finset.mul_sum]
+      comp_pow_of_isAdmissibleSubst hT h0 hπ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a), comp_translateCoord_X a π a, ite_eq_left rfl, C_add_X_pow_eq_sum_choose a π m.2, Finset.mul_sum]
   rw [Finset.sum_congr rfl fun m _ => e1 m, Finset.sum_comm]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [comp_sum hA _ _ (fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (hG m)), Finset.sum_mul]
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C_mul]; ring
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma eq_zero_of_C_mul_eq_zero {c : P} (hc : c ≠ 0) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : C c * g = 0) : g = 0 := by
   ext J
   have := congrArg (coeff J) h
@@ -155,7 +159,7 @@ theorem exists_eq_comp_artinSchreierSubst_of_comp_translateCoord (a : Fin j) {π
       by_cases hlt : (m : ℕ) < (k1 : ℕ)
       · rw [Nat.choose_eq_zero_of_lt hlt, Nat.cast_zero, zero_mul, map_zero, zero_mul]
       · have : k < m := by
-          rw [Fin.lt_iff_val_lt_val]
+          rw [Fin.lt_def]
           have h1 : (m : ℕ) ≠ k1 := fun h => hm1 (Fin.ext h)
           have h2 : (m : ℕ) ≠ k := fun h => hm2 (Fin.ext h)
           simp only [hk1] at hlt h1; omega
@@ -165,11 +169,11 @@ theorem exists_eq_comp_artinSchreierSubst_of_comp_translateCoord (a : Fin j) {π
     induction d with
     | zero =>
       intro k hk h1
-      exact hstep k h1 fun m hm => absurd m.2 (by rw [Fin.lt_iff_val_lt_val] at hm; omega)
+      exact hstep k h1 fun m hm => absurd m.2 (by rw [Fin.lt_def] at hm; omega)
     | succ d ih =>
       intro k hk h1
-      exact hstep k h1 fun m hm => ih m (by rw [Fin.lt_iff_val_lt_val] at hm; omega)
-          (by rw [Fin.lt_iff_val_lt_val] at hm; omega)
+      exact hstep k h1 fun m hm => ih m (by rw [Fin.lt_def] at hm; omega)
+          (by rw [Fin.lt_def] at hm; omega)
   refine ⟨G ⟨0, hp.out.pos⟩, hG _, ?_⟩
   rw [← hTG, sumCompMulXPow, Finset.sum_eq_single ⟨0, hp.out.pos⟩]
   · simp

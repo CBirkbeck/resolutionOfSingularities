@@ -9,12 +9,12 @@ theorem isIntegrallyClosed_mvPolynomial_fin (R : Type u) [CommRing R] [IsDomain 
     ∀ n : ℕ, IsIntegrallyClosed (MvPolynomial (Fin n) R)
   | 0 => IsIntegrallyClosed.of_equiv (MvPolynomial.isEmptyRingEquiv R (Fin 0)).symm
   | n + 1 => by
-    haveI := isIntegrallyClosed_mvPolynomial_fin R n
+    have := isIntegrallyClosed_mvPolynomial_fin R n
     exact IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv R n).toRingEquiv.symm
 
 theorem isIntegrallyClosed_mvPolynomial (R : Type u) [CommRing R] [IsDomain R] [IsIntegrallyClosed R] (ι : Type) [Fintype ι] :
     IsIntegrallyClosed (MvPolynomial ι R) := by
-  haveI := isIntegrallyClosed_mvPolynomial_fin R (Fintype.card ι)
+  have := isIntegrallyClosed_mvPolynomial_fin R (Fintype.card ι)
   exact IsIntegrallyClosed.of_equiv (MvPolynomial.renameEquiv R (Fintype.equivFin ι)).symm.toRingEquiv
 
 section
@@ -114,7 +114,7 @@ theorem exists_eq_div_of_mem_adjoinVars (hA₀ : Desingularization.LogRegularMod
 
 theorem fg_adjoinVars [Finite ι] (hA₀ : A₀.FG) : (adjoinVars A₀ i v).FG := by
   classical
-  haveI := Fintype.ofFinite ι
+  have := Fintype.ofFinite ι
   obtain ⟨S₀, hS₀⟩ := hA₀
   refine ⟨S₀.image i ∪ Finset.univ.image v, ?_⟩
   apply le_antisymm
@@ -138,8 +138,8 @@ theorem fg_adjoinVars [Finite ι] (hA₀ : A₀.FG) : (adjoinVars A₀ i v).FG :
       simp
 
 theorem isNormal_adjoinVars [Fintype ι] (hB : SubalgebraSpectrumProperties k) (hA₀ : Desingularization.LogRegularModels.IsAffineChart A₀) (hV : IsPureTranscendentalExtension i v) : IsNormal (adjoinVars A₀ i v) := by
-  haveI : IsIntegrallyClosed A₀ := (hB.chart hA₀).2.2.1
-  haveI := isIntegrallyClosed_mvPolynomial A₀ ι
+  have : IsIntegrallyClosed A₀ := (hB.chart hA₀).2.2.1
+  have := isIntegrallyClosed_mvPolynomial A₀ ι
   let f : MvPolynomial ι A₀ →+* adjoinVars A₀ i v :=
     (evalVars A₀ i v).codRestrict (adjoinVars A₀ i v) (fun p => (mem_adjoinVars_iff_exists_evalVars A₀ i v _).2 ⟨p, rfl⟩)
   have hbij : Function.Bijective f := by
@@ -151,8 +151,8 @@ theorem isNormal_adjoinVars [Fintype ι] (hB : SubalgebraSpectrumProperties k) (
     · rintro ⟨x, hx⟩
       obtain ⟨p, rfl⟩ := (mem_adjoinVars_iff_exists_evalVars A₀ i v x).1 hx
       exact ⟨p, rfl⟩
-  haveI : IsIntegrallyClosed (adjoinVars A₀ i v) := IsIntegrallyClosed.of_equiv (RingEquiv.ofBijective f hbij)
-  haveI : IsFractionRing (adjoinVars A₀ i v) K' := by
+  have : IsIntegrallyClosed (adjoinVars A₀ i v) := IsIntegrallyClosed.of_equiv (RingEquiv.ofBijective f hbij)
+  have : IsFractionRing (adjoinVars A₀ i v) K' := by
     refine IsFractionRing.of_field _ _ fun z => ?_
     obtain ⟨a, ha, b, hb, -, rfl⟩ := exists_eq_div_of_mem_adjoinVars A₀ i v hA₀ hV.2 z
     exact ⟨⟨a, ha⟩, ⟨b, hb⟩, rfl⟩

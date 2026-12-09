@@ -5,7 +5,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -28,7 +28,9 @@ theorem exists_basis_multiplicativelyIndependentValues_laurentMonomial (ι : Typ
 
 variable [hq : Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)]
 
+omit hq in
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents in
+omit [CharP Ω (ringExpChar Ω)] in
 theorem exists_isPBasis_coords {K : IntermediateField k Ω} (C : ValuationChart w K) :
     ∃ t : Fin (Fintype.card C.CoordinateIndex) → K, Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar Ω) t ∧ ∀ i, ∃ j, (t i : Ω) = C.coords j := by
   classical
@@ -42,7 +44,7 @@ theorem isPBasisIn_sup_adjoin_of_isGaussTuple {K K' : IntermediateField k Ω} (C
     (hF : ∀ F : Subfield Ω, (∀ j, t' j ∈ F) → (∀ i, C.coords i ∈ F) ∧ ∀ i, a i ∈ F) : IsPBasisIn (ringExpChar Ω) K' t' := by
   have hle : K ≤ K' := hK' ▸ le_sup_left
   have ha : ∀ i, a i ∈ K' := fun i => hK' ▸ (le_sup_right : adjoin k (Set.range a) ≤ _) (subset_adjoin k _ ⟨i, rfl⟩)
-  haveI : CharP K' (ringExpChar Ω) := (RingHom.charP_iff_charP K'.val.toRingHom (ringExpChar Ω)).2 inferInstance
+  have : CharP K' (ringExpChar Ω) := (RingHom.charP_iff_charP K'.val.toRingHom (ringExpChar Ω)).2 inferInstance
   obtain ⟨t, ht, htt⟩ := exists_isPBasis_coords C
   have h1 := (isPBasis_append_and_isThick_iff_of_isGaussTuple (ringExpChar Ω) hG hK' hle ha t ht).1
   let τ : ι → K' := fun j => ⟨t' j, ht' j⟩
@@ -175,4 +177,4 @@ theorem rationalRank_eq_and_residueIntegral_of_optionFrame_basis {K : Intermedia
       fun _ => by have := hm none; rwa [hu] at this⟩
   exact ⟨hrk, hResidueIntegral, hPB⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

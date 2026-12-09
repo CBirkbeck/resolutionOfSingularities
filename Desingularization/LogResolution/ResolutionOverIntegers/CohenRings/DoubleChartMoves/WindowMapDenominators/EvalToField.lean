@@ -10,11 +10,14 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
   [IsScalarTower k K K'] {p : ℕ} [Fact p.Prime] {mt : ℕ} {t : Fin mt → k}
 variable {F₀ : InvertibleBoundaryVariety k K 0 p t} {l : ℕ} {X' : FrameOverBase F₀.toEquivariantBoundaryVariety l K'} {V : PointSpace k K'} {R : Subalgebra k K'}
 
+omit [Fact (Nat.Prime p)] in
 theorem evalToField_C (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (a : D.cB.A) : evalToField D (MvPolynomial.C a) = algebraMap K K' (a : K) := by
   simp [evalToField]
 
+omit [Fact (Nat.Prime p)] in
 theorem evalToField_X (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (a : Fin l) : evalToField D (MvPolynomial.X a) = X'.v a := by simp [evalToField]
 
+omit [Fact (Nat.Prime p)] in
 theorem eq_zero_of_evalToField_eq_zero (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (x : MvPolynomial (Fin l) D.cB.A) (hx : evalToField D x = 0) : x = 0 := by
   rw [evalToField, MvPolynomial.coe_eval₂Hom, ← MvPolynomial.eval₂_map] at hx
   have hm : MvPolynomial.map D.cB.A.val.toRingHom x = 0 := by
@@ -23,6 +26,7 @@ theorem eq_zero_of_evalToField_eq_zero (D : Desingularization.LogResolution.Exis
     exact hx
   exact MvPolynomial.map_injective _ Subtype.val_injective (hm.trans (map_zero _).symm)
 
+omit [Fact (Nat.Prime p)] in
 theorem adjoin_range_evalToField (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) :
     Algebra.adjoin k (Set.range (evalToField D)) =
       Algebra.adjoin k (((mapToExtensionField (K' := K') D.cB.A : Subalgebra k K') : Set K') ∪ Set.range X'.v) := by
@@ -44,10 +48,12 @@ theorem adjoin_range_evalToField (D : Desingularization.LogResolution.ExistenceO
       exact Algebra.subset_adjoin ⟨MvPolynomial.C ⟨b, hb⟩, evalToField_C D _⟩
     · exact Algebra.subset_adjoin ⟨MvPolynomial.X a, evalToField_X D a⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem isIntegrallyClosedIn_adjoin_range_evalToField (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) : Desingularization.LogResolution.ExistenceOfResolution.Denominators.NormalizedBlowupDenominators.IsIntegrallyClosedIn k (Algebra.adjoin k (Set.range (evalToField D))) := by
   rw [adjoin_range_evalToField]
   exact Desingularization.LogResolution.ExistenceOfResolution.Denominators.NormalizedBlowupDenominators.integrallyClosedAdjoinIndependent k K K' D.cB.A X'.v X'.indep X'.gen D.cB.chart.2.2
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_eq_evalToField_div (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) (x : K') :
     ∃ a b : MvPolynomial (Fin l) D.cB.A, evalToField D b ≠ 0 ∧ x = evalToField D a / evalToField D b := by
   let T : IntermediateField K K' :=
@@ -78,6 +84,7 @@ theorem exists_eq_evalToField_div (D : Desingularization.LogResolution.Existence
   have hx : x ∈ IntermediateField.adjoin K (Set.range X'.v) := by rw [X'.gen]; trivial
   exact hle hx
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_evalToField_eq_of_mem_adjoin (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) {y : K'}
     (hy : y ∈ Algebra.adjoin k ((algebraMap K K' '' (D.cB.A : Set K)) ∪ Set.range X'.v)) :
     ∃ x, evalToField D x = y := by

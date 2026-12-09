@@ -17,7 +17,7 @@ def projectiveClosure {N : ℕ} (s : Fin (N + 1) → K) : PointSpace k K :=
 def IsQuasiProjective (X : PointSpace k K) : Prop :=
   ∃ (N : ℕ) (s : Fin (N + 1) → K), (∀ a, s a ≠ 0) ∧ IsOpenSubspace X (projectiveClosure (k := k) s)
 
-def LogPrincipalization {j : ℕ} (F : EquivariantBoundaryVariety k K j) {l : ℕ} (I : Fin l → IdealSheaf k K) : Prop :=
+def _root_.Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization {j : ℕ} (F : EquivariantBoundaryVariety k K j) {l : ℕ} (I : Fin l → IdealSheaf k K) : Prop :=
   ∃ J, F.IsAdmissibleIdeal F.X J ∧ ∀ R ∈ normalizedBlowup F.X J, IsStrictNormalCrossingsPrincipal (pullback F.X F.π) R ∧ ∀ i, IsPrincipalAt (pullback F.X (I i)) R
 
 def LogPrincipalizationNearBoundary {j : ℕ} (F : EquivariantBoundaryVariety k K j) {l : ℕ} (I : Fin l → IdealSheaf k K) : Prop :=

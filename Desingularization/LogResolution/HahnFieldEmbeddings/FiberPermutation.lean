@@ -63,11 +63,11 @@ noncomputable def fiberPermElem (y₀ : Desingularization.AbsorbingWords.PointCl
 
 theorem fiberPermElem_apply {y₀ : Desingularization.AbsorbingWords.PointClassOver k κ v} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0) (s : κ)
     (y : S.Fiber y₀) : ((St.fiberPermElem hc hsh hinf hn y₀ α s).1 y).1 = St.classMap hc α s y.1 := by
-  rw [fiberPermElem, dif_pos hα]; rfl
+  rw [fiberPermElem, dite_eq_left hα]; rfl
 
 theorem fiberPermElem_inv_apply {y₀ : Desingularization.AbsorbingWords.PointClassOver k κ v} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0)
     (s : κ) (y : S.Fiber y₀) : (((St.fiberPermElem hc hsh hinf hn y₀ α s)⁻¹).1 y).1 = St.classMap hc α (-s) y.1 := by
-  rw [fiberPermElem, dif_pos hα]; rfl
+  rw [fiberPermElem, dite_eq_left hα]; rfl
 
 end WordSetup
 

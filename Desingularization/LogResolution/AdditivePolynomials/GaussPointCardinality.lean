@@ -15,10 +15,12 @@ def IsGaussPointOver (S : Set P) (z : P) : Prop :=
 
 variable {k}
 
+omit [IsUltrametricDist P] in
 lemma exists_isGaussPointOver_of_hasGaussPoints {N : Set P} (hN : HasGaussPoints k N) {S : Set P}
     (hS : Cardinal.mk S ≤ Cardinal.mk N + Cardinal.aleph0) : ∃ z, IsGaussPointOver k S z :=
   (hN S hS).2
 
+omit [NormedField P] [IsUltrametricDist P] in
 lemma card_union_le_card_add_alephZero {N S : Set P} (hS : Cardinal.mk S ≤ Cardinal.mk N + Cardinal.aleph0) :
     Cardinal.mk (N ∪ S : Set P) ≤ Cardinal.mk N + Cardinal.aleph0 := by
   refine (Cardinal.mk_union_le _ _).trans ?_
@@ -32,13 +34,16 @@ lemma card_union_le_card_add_alephZero {N S : Set P} (hS : Cardinal.mk S ≤ Car
       _ = Cardinal.mk N + Cardinal.aleph0 := by
           rw [← add_assoc, Cardinal.add_eq_self h]
 
+omit [NormedField P] [IsUltrametricDist P] in
 lemma card_le_card_add_alephZero (N : Set P) : Cardinal.mk N ≤ Cardinal.mk N + Cardinal.aleph0 :=
   le_self_add
 
+omit [NormedField P] [IsUltrametricDist P] in
 lemma card_image_le_card_add_alephZero (N : Set P) (f : P → P) :
     Cardinal.mk (f '' N) ≤ Cardinal.mk N + Cardinal.aleph0 :=
   Cardinal.mk_image_le.trans le_self_add
 
+omit [NormedField P] [IsUltrametricDist P] in
 lemma card_singleton_le_card_add_alephZero (N : Set P) (t : P) :
     Cardinal.mk ({t} : Set P) ≤ Cardinal.mk N + Cardinal.aleph0 := by
   rw [Cardinal.mk_singleton]
@@ -60,16 +65,16 @@ lemma norm_coeff_le_norm_evalSeries {S : Set P} {z : P} (hz : IsGaussPointOver k
     intro j
     simp only [G, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     split_ifs with hj
-    · rw [Finset.sum_eq_single j (fun b _ hb => if_neg hb) (fun h => absurd (Finset.mem_range.2 hj) h),
-        if_pos rfl]
-    · refine Finset.sum_eq_zero fun b hb => if_neg fun e => hj ?_
+    · rw [Finset.sum_eq_single j (fun b _ hb => ite_eq_right hb) (fun h => absurd (Finset.mem_range.2 hj) h),
+        ite_eq_left rfl]
+    · refine Finset.sum_eq_zero fun b hb => ite_eq_right fun e => hj ?_
       rw [← e]; exact Finset.mem_range.1 hb
   have hGe : G.eval z = ∑ m ∈ Finset.range M, PowerSeries.coeff m f * z ^ m := by
     simp [G, Polynomial.eval_finsetSum]
   have hzn : ‖z‖ ≤ 1 := hz.1.le
   have hGi : A ≤ ‖G.eval z‖ := by
     have := hz.2 G (fun j => by rw [hGc]; split_ifs; exacts [hS j, zero_mem _]) i
-    rwa [hGc, if_pos (by omega)] at this
+    rwa [hGc, ite_eq_left (by omega)] at this
   have hs := summable_coeff_mul_pow hf hzn
   have hsplit : evalSeries f z = G.eval z + ∑' j, PowerSeries.coeff (j + M) f * z ^ (j + M) := by
     rw [hGe, evalSeries, ← hs.sum_add_tsum_nat_add M]

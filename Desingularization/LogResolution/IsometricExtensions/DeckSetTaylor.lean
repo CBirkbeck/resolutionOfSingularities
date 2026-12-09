@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {j : ℕ} {P : Type u} 
 noncomputable def baseRingHom (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) {Q : Type u} [NormedField Q] (ξ : G.E →+* Q) : P →+* Q :=
   (ξ.comp G.ψ).comp (algebraMap P G.O)
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] in
 lemma norm_baseRingHom (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) {Q : Type u} [NormedField Q] (ξ : G.E →+* Q)
     (hξ : ∀ x, ‖ξ x‖ = ‖x‖) (c : P) : ‖baseRingHom G ξ c‖ = ‖c‖ := by
   show ‖ξ (G.ψ (algebraMap P G.O c))‖ = ‖c‖
@@ -48,9 +49,9 @@ theorem exists_mem_deckSet_comp_taylorSubConstTuple_eq [CompleteSpace P] [CharP 
   have hgs : ∀ y, ‖gs y‖ = ‖y‖ := fun y => by
     rw [← hg (gs y)]; simp [gs]
   have hgg : ∀ F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q, map gs (map (g : Q →+* Q) F) = F := fun F => by
-    ext I; simp [gs, coeff_map]
+    ext I; simp [gs]
   have hgg' : ∀ F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q, map (g : Q →+* Q) (map gs F) = F := fun F => by
-    ext I; simp [gs, coeff_map]
+    ext I; simp [gs]
   set γ := conjugate τ σ fun m => map ξ (taylorSubConstTuple G δ0 m) with hγdef
   set D1 : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q := fun m => map gs (γ m) with hD1def
   have hD1d : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (D1 m - X m) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (D1 m - X m) ≤ ρ := fun m => by

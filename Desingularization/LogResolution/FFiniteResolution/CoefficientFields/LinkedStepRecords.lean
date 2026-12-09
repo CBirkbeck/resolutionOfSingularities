@@ -146,9 +146,9 @@ theorem monomialCaseSuccessorOfLinkedList_of_reexpansionWithChartInclusions (hF 
     refine ⟨hc2l, hc2ch, hwζ, hk, ?_, hsub, hden, hmb, hmy, hmc2, ?_⟩
     · show ((IntermediateField.adjoin (nextGround σ.toUniformizationState rc) (nextFieldGenerators σ.toUniformizationState rc) : IntermediateField _ Ω) :
         Set Ω) = rc.l1
-      rw [hl1, coe_adjoin_eq_closure_union, coe_adjoin_eq_closure_union, hk, nextFieldGenerators, if_neg (by simp [hf])]
+      rw [hl1, coe_adjoin_eq_closure_union, coe_adjoin_eq_closure_union, hk, nextFieldGenerators, ite_eq_right (by simp [hf])]
     · show nextCoord σ.toUniformizationState rc = _
-      rw [nextCoord, if_neg (by simp [hf])]
+      rw [nextCoord, ite_eq_right (by simp [hf])]
   · obtain ⟨S1p, hS1p, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, hmul, hs1, r16, r17, r18, -⟩ := hfd hf
     obtain ⟨hsub, hζch, hden, hmb, hmy, hmh⟩ := hch.2 hf S1p hS1p
     have hk := nextGround_eq_fieldRange_of_folded σ.toUniformizationState rc hf S1p hmul hs1
@@ -163,12 +163,12 @@ theorem monomialCaseSuccessorOfLinkedList_of_reexpansionWithChartInclusions (hF 
         exact ⟨⟨g, hg⟩, rfl⟩
     · show ((IntermediateField.adjoin (nextGround σ.toUniformizationState rc) (nextFieldGenerators σ.toUniformizationState rc) : IntermediateField _ Ω) :
         Set Ω) = _
-      rw [coe_adjoin_eq_closure_union, coe_adjoin_eq_closure_union, nextFieldGenerators, if_pos hf, hS1p]
+      rw [coe_adjoin_eq_closure_union, coe_adjoin_eq_closure_union, nextFieldGenerators, ite_eq_left hf, hS1p]
       rfl
     · show nextCoord σ.toUniformizationState rc = _
-      rw [nextCoord, if_pos hf, if_neg (by simp [hl])]
+      rw [nextCoord, ite_eq_left hf, ite_eq_right (by simp [hl])]
     · show nextCoord σ.toUniformizationState rc = _
-      rw [nextCoord, if_pos hf, if_pos hl]
+      rw [nextCoord, ite_eq_left hf, ite_eq_left hl]
 
 theorem existsRamifiedStepFullOverField_of_reexpansionPotentialMulLe (hD : MonomialCaseLinkedListRecordExists.{u} p) (hF : HasNextFieldInvariantsOfStepHypotheses.{u} p) (hN : ExistsChartOverAlgebraWithMonomials.{u} p) (hI : TwistInjective.{u} p)
     (hC : ReexpansionPotentialMulLe.{u} p) : ExistsRamifiedStepFullOverField.{u} p :=

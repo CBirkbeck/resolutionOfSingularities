@@ -58,7 +58,7 @@ theorem exists_norm_baseEmbedding_chartSubring_eq_mul_zpow [CompleteSpace Ω] (h
   have hh'0 : h' ≠ 0 := fun h0 => by rw [h0, norm_zero] at hh'; exact hc0 (norm_eq_zero.1 hh'.symm)
   refine ⟨h' * ((X.ν₄ : K) : Ω) ^ d₀.degree, mul_mem hh'K (pow_mem (X.ν₄ : K).2 _),
     mul_ne_zero hh'0 (pow_ne_zero _ hν0), -(d₀.degree : ℤ), ?_⟩
-  rw [h1, ← hh', radius, NNReal.coe_mul, NNReal.coe_inv, coe_nnnorm, mul_pow, norm_mul, norm_pow, zpow_neg,
+  rw [h1, ← hh', radius, NNReal.coe_mul, NNReal.coe_inv, coe_nnNorm, mul_pow, norm_mul, norm_pow, zpow_neg,
     zpow_natCast, inv_pow]
   ring
 

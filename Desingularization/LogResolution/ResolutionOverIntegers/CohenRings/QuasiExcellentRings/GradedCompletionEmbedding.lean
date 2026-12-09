@@ -12,7 +12,7 @@ variable {A : Type u} [CommRing A] {N : ℕ}
 
 theorem homogeneousComponentPoly_neg (n : ℕ) (f : MvPowerSeries (Fin N) A) : homogeneousComponentPoly n (-f) = -homogeneousComponentPoly n f := by
   ext e
-  simp only [coeff_homogeneousComponentPoly, MvPolynomial.coeff_neg, map_neg]
+  simp only [coeff_homogeneousComponentPoly, AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, map_neg]
   split_ifs <;> simp
 
 theorem homogeneousComponentPoly_sub (n : ℕ) (f g : MvPowerSeries (Fin N) A) :
@@ -35,7 +35,7 @@ theorem homogeneousComponentPoly_mul_of_isHomogeneous (k : ℕ) (Z : MvPowerSeri
         have := hq h0; rwa [Finsupp.degree_eq_weight_one]
       have hd : x.1.degree + x.2.degree = e.degree := by
         rw [← map_add, Finset.HasAntidiagonal.mem_antidiagonal.1 hx]
-      rw [if_pos (by omega)]
+      rw [ite_eq_left (by omega)]
   · refine Finset.sum_eq_zero fun x hx => ?_
     rw [MvPolynomial.coeff_coe]
     by_cases h0 : MvPolynomial.coeff x.2 q = 0
@@ -55,7 +55,7 @@ theorem homogeneousComponentPoly_mul_of_isHomogeneous (k : ℕ) (Z : MvPowerSeri
         have := hq h0; rwa [Finsupp.degree_eq_weight_one]
       have hd : x.1.degree + x.2.degree = e.degree := by
         rw [← map_add, Finset.HasAntidiagonal.mem_antidiagonal.1 hx]
-      rw [if_neg (by omega), zero_mul]
+      rw [ite_eq_right (by omega), zero_mul]
   · simp
 
 theorem exists_ne_zero_mem_conductor_of_finite_integralClosure {R : Type u} [CommRing R] [IsDomain R]
@@ -106,6 +106,7 @@ noncomputable def toGradedCompletion : S →+* GradedCompletion A N (RingHom.ker
     show mvPolynomialToGradedCompletion φ _ = 0 from Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_map_of_mem _ ha)).comp
     (RingHom.quotientKerEquivOfSurjective (f := φ.toRingHom) hφ).symm.toRingHom
 
+omit [IsNoetherianRing A] [IsDomain S] in
 theorem toGradedCompletion_apply (q : MvPolynomial (Fin N) A) :
     toGradedCompletion φ hφ (φ q) = Ideal.Quotient.mk _ (q : MvPowerSeries (Fin N) A) := by
   have e := RingHom.quotientKerEquivOfSurjective_symm_apply (f := φ.toRingHom) hφ q
@@ -115,6 +116,7 @@ theorem toGradedCompletion_apply (q : MvPolynomial (Fin N) A) :
   rw [e]
   exact Ideal.Quotient.lift_mk _ _ _
 
+omit [IsNoetherianRing A] [IsDomain S] in
 theorem toGradedCompletion_injective (hhom : (RingHom.ker φ.toRingHom).IsHomogeneous
     (MvPolynomial.homogeneousSubmodule (Fin N) A)) : Function.Injective (toGradedCompletion φ hφ) := by
   rw [injective_iff_map_eq_zero]
@@ -181,7 +183,7 @@ theorem integralClosureFiniteOfGradedCompletion_of_homogeneousFractions (hHomoge
       rw [map_mul, map_mul, map_mul, map_mul, ← e1, ← mul_assoc, hw]
     rw [← sub_eq_zero, ← map_sub, Ideal.Quotient.eq_zero_iff_mem] at heq
     have h1 := homogeneousComponentPoly_mem_of_mem_map _ hhom heq (γ + m)
-    rw [homogeneousComponentPoly_sub, homogeneousComponentPoly_mul_of_isHomogeneous _ _ hp, homogeneousComponentPoly_mul_of_isHomogeneous _ _ hq, if_pos (by omega),
+    rw [homogeneousComponentPoly_sub, homogeneousComponentPoly_mul_of_isHomogeneous _ _ hp, homogeneousComponentPoly_mul_of_isHomogeneous _ _ hq, ite_eq_left (by omega),
       Nat.add_sub_cancel] at h1
     have h2 : (if n ≤ γ + m then homogeneousComponentPoly (γ + m - n) Z * q else 0) =
         (if n ≤ γ + m then homogeneousComponentPoly (γ + m - n) Z else 0) * q := by

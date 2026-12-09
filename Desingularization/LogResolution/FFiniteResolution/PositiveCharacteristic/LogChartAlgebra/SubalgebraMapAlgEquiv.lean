@@ -31,7 +31,7 @@ theorem isUnitIn_subalgebraMap_iff {σ : K ≃ₐ[k] K} {R : Subalgebra k K} {x 
   exact isUnitIn_subalgebraMap_apply_iff
 
 theorem mem_nonUnitsIn_subalgebraMap {σ : K ≃ₐ[k] K} {R : Subalgebra k K} {x : K} : x ∈ nonUnitsIn (subalgebraMap σ R) ↔ σ.symm x ∈ nonUnitsIn R := by
-  simp only [nonUnitsIn, Set.mem_setOf_eq, mem_subalgebraMap, isUnitIn_subalgebraMap_iff]
+  simp only [nonUnitsIn, Set.mem_ofPred_eq, mem_subalgebraMap, isUnitIn_subalgebraMap_iff]
 
 theorem nonUnitsIn_subalgebraMap (σ : K ≃ₐ[k] K) (R : Subalgebra k K) : nonUnitsIn (subalgebraMap σ R) = (σ : K → K) '' nonUnitsIn R := by
   ext x; rw [mem_nonUnitsIn_subalgebraMap, mem_image_algEquiv_iff]
@@ -67,7 +67,7 @@ theorem radicalIn_subalgebraMap_image (σ : K ≃ₐ[k] K) (R : Subalgebra k K) 
     radicalIn (subalgebraMap σ R) ((σ : K → K) '' S) = (σ : K → K) '' radicalIn R S := by
   ext x
   rw [mem_image_algEquiv_iff]
-  simp only [radicalIn, Set.mem_setOf_eq, mem_subalgebraMap, mem_spanIn_subalgebraMap_image, map_pow]
+  simp only [radicalIn, Set.mem_ofPred_eq, mem_subalgebraMap, mem_spanIn_subalgebraMap_image, map_pow]
 
 noncomputable def unitsMap (σ : K ≃ₐ[k] K) {r : ℕ} (e : Fin r → Kˣ) : Fin r → Kˣ :=
   fun i => Units.map ((σ : K →+* K) : K →* K) (e i)
@@ -102,7 +102,7 @@ noncomputable def logCoordMap (σ : K ≃ₐ[k] K) {R : Subalgebra k K} {πR : S
     rw [nonUnitsIn_subalgebraMap, L.maxl, ← spanIn_subalgebraMap_image]
     congr 1
     ext f
-    simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_range, Set.mem_image]
+    simp only [Set.mem_union, Set.mem_ofPred_eq, Set.mem_range, Set.mem_image]
     constructor
     · rintro ⟨g, (⟨a, ha, ha0, rfl⟩ | ⟨i, rfl⟩), rfl⟩
       · exact Or.inl ⟨a, ha, ha0, (laurentMonomial_unitsMap σ L.e a).symm⟩

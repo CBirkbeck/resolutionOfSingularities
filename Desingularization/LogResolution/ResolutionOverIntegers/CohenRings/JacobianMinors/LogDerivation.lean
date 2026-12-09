@@ -28,8 +28,8 @@ theorem logDerivation_monomial (C : StrictLogChart p n S) (hp : p.Prime) (k : Fi
       (fun a b => by simp [Derivation.leibniz]) _ _ fun i hi => ?_
     have hik : i ≠ k := Finset.ne_of_mem_erase hi
     show C.logDerivation hp k (C.coord i ^ C.α i) = 0
-    rw [Derivation.leibniz_pow, StrictLogChart.logDerivation_coord, if_neg hik, smul_zero, smul_zero]
-  rw [hsplit, Derivation.leibniz, hrest, smul_zero, zero_add, Derivation.leibniz_pow, StrictLogChart.logDerivation_coord, if_pos rfl,
+    rw [Derivation.leibniz_pow, StrictLogChart.logDerivation_coord, ite_eq_right hik, smul_zero, smul_zero]
+  rw [hsplit, Derivation.leibniz, hrest, smul_zero, zero_add, Derivation.leibniz_pow, StrictLogChart.logDerivation_coord, ite_eq_left rfl,
     smul_eq_mul, smul_eq_mul, nsmul_eq_mul]
   unfold StrictLogChart.logFactor
   split_ifs with hk
@@ -42,8 +42,8 @@ theorem logDerivation_monomial (C : StrictLogChart p n S) (hp : p.Prime) (k : Fi
 
 theorem mk_mem_jacobson_bot_of_isAdicComplete {I : Ideal S} (hI : IsAdicComplete I S) {x : S} (hx : x ∈ I) (J : Ideal S) :
     Ideal.Quotient.mk J x ∈ (⊥ : Ideal (S ⧸ J)).jacobson := by
-  have hj : x ∈ (⊥ : Ideal S).jacobson := @IsAdicComplete.le_jacobson_bot S _ I hI x hx
-  rw [Ideal.mem_jacobson_bot] at hj ⊢
+  have hj : x ∈ (⊥ : Ideal S).jacobson := Ideal.jacobson_bot.ge (@IsAdicComplete.le_jacobson S _ I hI x hx)
+  rw [Ideal.jacobson_bot, Ring.mem_jacobson_iff] at hj ⊢
   intro y
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
   simpa using (hj y).map (Ideal.Quotient.mk J)

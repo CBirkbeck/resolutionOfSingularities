@@ -44,7 +44,7 @@ theorem isAutFixingOrigin_pushCoeffs_taylorRemainderAt (hO : ∀ f, f ∈ O ↔ 
     congr 1
     apply Subtype.ext
     show coeff _ (taylorRemainderAt hB0 (v a)) = _
-    rw [coeff_taylorRemainderAt, if_neg (by simp), sub_zero, hasseDeriv_single_one]
+    rw [coeff_taylorRemainderAt, ite_eq_right (by simp), sub_zero, hasseDeriv_single_one]
   have hdet : ((Matrix.det (Matrix.of fun a b => (⟨subst B (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (v a)), hM a b⟩ : O)) : O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) =
       subst B (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian v) := by
     rw [← inclusionHom_apply, RingHom.map_det, Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian, ← substHom_apply hB0, RingHom.map_det]
@@ -65,6 +65,7 @@ section
 variable {j : ℕ} {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q]
   (O : Subalgebra P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (ξ : O →+* Q) {p : ℕ} [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] in
 lemma norm_apply_algebraMap (hξ : ∀ f : O, ‖ξ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (π : P) : ‖ξ (algebraMap P O π)‖ = ‖π‖ := by
   rw [hξ, Subalgebra.coe_algebraMap, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]
 
@@ -90,7 +91,7 @@ theorem isArtinSchreierTower_pushCoeffs_taylorSubConst (hO : ∀ f, f ∈ O ↔ 
         pushCoeffs O ξ (taylorSubConst (fun m => subst w (subst (FiberSystems.artinSchreierSubst p a π : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (v m))) m) =
           subst (fun b => pushCoeffs O ξ (taylorSubConst w b))
             (subst (FiberSystems.artinSchreierSubst p a (ξ (algebraMap P O π)) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q)
-              (pushCoeffs O ξ (taylorRemainderAt (constantCoeff_artinSchreierComp hw0 a π) (v m)))) := by
+              (pushCoeffs O ξ (taylorRemainderAt (constantCoeff_artinSchreierComp (p := p) hw0 a π) (v m)))) := by
       intro m
       rw [taylorSubConst_subst_subst_artinSchreierSubst hw0 a π v m]
       obtain ⟨h1, e1⟩ := coeffsMem_subst_and_pushCoeffs_subst O ξ (constantCoeff_artinSchreierIterated (p := p) a π) (coeffsMem_artinSchreierIterated O a π) (hV.1 m)

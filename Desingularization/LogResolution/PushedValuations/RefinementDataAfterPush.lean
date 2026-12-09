@@ -24,9 +24,9 @@ theorem existsRefinementDataAfterPush_of_torusStableOnRefinedChart (hT : TorusSt
     have h : ‖b i‖₊ ≤ 1 := (hbn i).trans_le (hrb i).2.le
     exact_mod_cast h
   have hb0 : ∀ i, b i ≠ 0 := fun i h0 => by
-    have := hbn i; rw [h0, nnnorm_zero] at this; exact (hrb i).1.ne this
+    have := hbn i; rw [h0, nnNorm_zero] at this; exact (hrb i).1.ne this
   have hu0 : Y.u ≠ 0 := fun h0 => by
-    have h := (MonomialElements.nnnorm_gaussVariable_and_scaledParams Y).1; rw [h0, nnnorm_zero] at h; exact Y.ru_pos.ne h
+    have h := (MonomialElements.nnnorm_gaussVariable_and_scaledParams Y).1; rw [h0, nnNorm_zero] at h; exact Y.ru_pos.ne h
   have hEK : IsSmallFiniteTypeOverGround κg (adjoinTuple K₀ T) := isSmallFiniteTypeOverGround_adjoinTuple hw hS.1 T
   have hE1 : IsSmallFiniteTypeOverGround Y.pushedGround (adjoinTuple (adjoinTuple K₀' T₁) (Fin.append a Y.c)) := isSmallFiniteTypeOverGround_adjoinTuple hw (isSmallFiniteTypeOverGround_adjoinTuple hw hS₁.1 T₁) _
   have hA1 := isAffineModel_map_extension hwv Y hb1 Qb₀ hQ₀ hb₀ A hA hAR

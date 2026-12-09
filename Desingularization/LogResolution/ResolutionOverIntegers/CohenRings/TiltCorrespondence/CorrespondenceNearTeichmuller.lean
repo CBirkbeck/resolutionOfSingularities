@@ -18,6 +18,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 namespace CorrespondenceIffNearTeichmullerLift
 open  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceIffNearTeichmullerLift
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceIffNearTeichmullerLift.natCast_mem_of_definingEquation_mem_of_monomial_mem {n : ℕ} {S : Type w} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S)
     (j : S →+* WittVector p O) (J : Ideal (WittVector p O))
     (hξ : j (C.definingEquation p) ∈ J) (hx : j C.monomial ∈ J) : (p : WittVector p O) ∈ J := by
@@ -26,6 +27,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [e]
   exact J.add_mem hξ (J.mul_mem_right _ hx)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceIffNearTeichmullerLift.mk_mem_span_of_mem_span_pair (ξ a x : WittVector p O) (h : x ∈ Ideal.span ({a, ξ} : Set (WittVector p O))) :
     Ideal.Quotient.mk (Ideal.span {ξ}) x ∈ Ideal.span {Ideal.Quotient.mk (Ideal.span {ξ}) a} := by
   obtain ⟨c, d, hcd⟩ := Ideal.mem_span_pair.1 h
@@ -33,6 +35,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [← hcd, map_add, map_mul, map_mul, Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self ξ),
     mul_zero, add_zero]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceIffNearTeichmullerLift.mem_span_pair_of_mk_mem_span (ξ a x : WittVector p O)
     (h : Ideal.Quotient.mk (Ideal.span {ξ}) x ∈ Ideal.span {Ideal.Quotient.mk (Ideal.span {ξ}) a}) :
     x ∈ Ideal.span ({a, ξ} : Set (WittVector p O)) := by
@@ -124,9 +127,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · rw [hdV]
       intro i
       by_cases hi' : i ∈ C.xs
-      · rw [hden, if_pos hi', hjt]
+      · rw [hden, ite_eq_left hi', hjt]
         exact div_le_of_le_mul₀ (by positivity) (by positivity) (hi i hi')
-      · rw [hden, if_neg hi', div_one, hjt]
+      · rw [hden, ite_eq_right hi', div_one, hjt]
         exact (hle _ _).2 (hii _)
   · rintro ⟨⟨ϖ', hϖ', hSC⟩, hd⟩
     rw [hdV] at hd
@@ -136,16 +139,16 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       have := hd i
       rw [hjt] at this
       by_cases hi : i ∈ C.xs
-      · rw [hden, if_pos hi] at this ⊢
+      · rw [hden, ite_eq_left hi] at this ⊢
         exact (div_le_iff₀ (pos_iff_ne_zero.2 (fun h => hτne i hi (V.eq_zero _ h)))).1 this
-      · rw [hden, if_neg hi, div_one] at this
-        rw [hden, if_neg hi, mul_one]
+      · rw [hden, ite_eq_right hi, div_one] at this
+        rw [hden, ite_eq_right hi, mul_one]
         exact this
     have hxs : ∀ i ∈ C.xs, untiltNorm V ξ (j (C.coord i) - WittVector.teichmuller p (τ (C.coord i))) ≤
         V.v ϖ * V.v (τ (C.coord i)) := by
       intro i hi
       have := hnum i
-      rwa [hden, if_pos hi] at this
+      rwa [hden, ite_eq_left hi] at this
     have hcoord : ∀ i, j (C.coord i) - WittVector.teichmuller p (τ (C.coord i)) ∈ I := fun i =>
       (hle _ _).1 ((hnum i).trans (mul_le_of_le_one_right (by positivity) (h1 _)))
     have hq : ∀ i, Ideal.Quotient.mk I (j (C.coord i)) =

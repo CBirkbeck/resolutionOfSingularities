@@ -42,7 +42,7 @@ theorem standingHypotheses_formalFlowConditions : (StandingHypotheses.{u} fun k 
     intro k κ _ _ _ _ _ p _ _ hrk
     obtain ⟨hB, hC⟩ := hahnFieldIsLargeComplete k κ p hrk
     have := hC
-    haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+    have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
     have hw : ∀ c : k, c ≠ 0 → normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c) = 1 := fun c hc =>
       NNReal.eq (by simpa using hB.triv c hc)
     have hFE : FamiliesExtend k (Desingularization.AbsorbingWords.RealHahnSeries κ) := familiesExtend k _

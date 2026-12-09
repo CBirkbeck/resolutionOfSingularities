@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] {L P : Type u} [Field L] [Algebra k L] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {m : ℕ} {B : IntermediateField k L} {y : Fin m → L}
   {η : L →ₐ[k] P} {Ψ : L →ₐ[k] MvPowerSeries (Fin m) P}
 
+omit [IsUltrametricDist P] in
 lemma supNorm_map_of_isIsometric {Q : Type u} [NormedField Q] {i : P →+* Q} (hi : IsIsometric i) {σ : Type}
     (f : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.supNorm (map i f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm
@@ -26,6 +27,7 @@ lemma hasBoundedCoeffs_sum_smul {σ : Type} {r : ℕ} (c : Fin r → P) (f : Fin
     (hf : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f s)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • f s) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hf s)
 
+omit [IsUltrametricDist P] in
 lemma map_coe_algHomId {σ : Type} (f : MvPowerSeries σ P) :
     map ((AlgHom.id k P : P →ₐ[k] P) : P →+* P) f = f := by
   ext I
@@ -67,11 +69,13 @@ lemma evalTsum_det {n : ℕ} {b : Fin m → P} (hb : ∀ l, ‖b l‖ ≤ 1)
   rw [h2, RingHom.map_det]
   rfl
 
+omit [CompleteSpace P] in
 lemma pderivCombinationOf_expansion (p : ℕ) [Fact p.Prime] [CharP k p] (H : Hull η Ψ) (hF : IsFiberSystem B y η Ψ) (hR : IsRelativePBasis B y) (h : L) :
     PderivCombinationOf H.ex y h :=
   Desingularization.LogResolution.FiberSystems.PderivCombinationRelativePBasis.pderivCombinationOf_of_isRelativePBasis (k := k) (P := P) (ex := H.ex) p B hR
     (fun b hb j => by rw [(isContractingPolydisc_expansion H hF).cst b hb, MvPowerSeries.pderiv_C]) h
 
+omit [CompleteSpace P] in
 lemma X_mem_span_range_expansion (H : Hull η Ψ) (l : Fin m) :
     (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) ∈ Submodule.span P (Set.range H.ex) := by
   obtain ⟨τ, h0, -, hinv⟩ := exists_subst_inverse_coords H
@@ -100,6 +104,7 @@ theorem norm_jacobianAtOrigin_translateAlgHom (p : ℕ) [Fact p.Prime] [CharP k 
     simp only [H.eq]
   rw [e1, e2, norm_mul, H.jac, mul_one, norm_evalTsum_eq_norm_constantCoeff_of_mul_eq_one hψ hφ h1 hb, constantCoeff_jacobian]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_lt_forall_norm_coeff_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) {c : ℝ} (hc : 0 < c)
     (h : ∀ I, I ≠ 0 → ‖coeff I f‖ < c) : ∃ c' < c, 0 ≤ c' ∧ ∀ I, I ≠ 0 → ‖coeff I f‖ ≤ c' := by
   classical

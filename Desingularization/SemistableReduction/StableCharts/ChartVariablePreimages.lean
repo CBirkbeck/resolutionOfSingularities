@@ -24,10 +24,10 @@ theorem inv_mem_localRing_of_norm_eq_one {L : IntermediateField k Ω} (C : Monom
   obtain ⟨B, -, hR⟩ := C.aff
   rw [← SetLike.mem_coe, hR] at hf ⊢
   obtain ⟨g, hg, h, hh, hh1, rfl⟩ := hf
-  have hhn : ‖h‖ = 1 := by rw [← coe_nnnorm, ← normValuation_apply, hh1]; rfl
+  have hhn : ‖h‖ = 1 := by rw [← coe_nnNorm, ← normValuation_apply, hh1]; rfl
   have hgn : ‖g‖ = 1 := by rw [norm_div, hhn, div_one] at h1; exact h1
   refine ⟨h, hh, g, hg, ?_, by rw [inv_div]⟩
-  rw [normValuation_apply]; exact NNReal.eq (by rw [coe_nnnorm]; exact hgn)
+  rw [normValuation_apply]; exact NNReal.eq (by rw [coe_nnNorm]; exact hgn)
 
 theorem norm_eq_one_of_norm_sub_lt_one {x y : Ω} (hx : ‖x‖ = 1) (h : ‖y - x‖ < 1) : ‖y‖ = 1 := by
   have h1 : ‖y - x‖ < ‖x‖ := by rw [hx]; exact h
@@ -101,7 +101,7 @@ theorem exists_preservesNorms_eq_unit_mul_monomial {Z : LaterGaussExtension Y} {
   refine ⟨ϑ (F i / ∏ l, chartVarPreimage Z l ^ a i l), fun l => a i (Fin.cast hr l), hm, ?_, ?_⟩
   · rw [hn, map_div₀, extendedEmbedding_prod_zpow_chartVarPreimage, ha i, mul_div_cancel_right₀ _ (hne i)]
     have := h1 i; rw [normValuation_apply] at this
-    rw [← coe_nnnorm, this]; rfl
+    rw [← coe_nnNorm, this]; rfl
   · rw [prod_zpow_monomialCoordinates_eq hr hX, ← map_mul, div_mul_cancel₀]
     exact Finset.prod_ne_zero_iff.2 (fun l _ => zpow_ne_zero _ (chartVarPreimage_ne_zero Z l))
 

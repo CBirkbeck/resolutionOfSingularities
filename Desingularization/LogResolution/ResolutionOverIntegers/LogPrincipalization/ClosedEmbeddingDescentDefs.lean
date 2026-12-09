@@ -17,14 +17,14 @@ structure ClosedEmbedding (F : EquivariantBoundaryVariety k K 0) (FY : Equivaria
   ρ : η →ₐ[k] K
   surj : Function.Surjective ρ
   ker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : KY)
-  pts : ∀ R : Subalgebra k K, R ∈ F.X ↔ ∃ RY ∈ FY.X, ∃ h : RY ≤ η, R = (RY.comap η.val).map ρ
-  π_eq : ∀ RY ∈ FY.X, ∀ h : RY ≤ η, F.π ((RY.comap η.val).map ρ) = ρ '' {x : η | (x : KY) ∈ FY.π RY}
-  π_pre : ∀ RY ∈ FY.X, ∀ h : RY ≤ η, ∀ x : η, (x : KY) ∈ RY →
+  pts : ∀ R : Subalgebra k K, R ∈ F.X ↔ ∃ RY ∈ FY.X, ∃ _ : RY ≤ η, R = (RY.comap η.val).map ρ
+  π_eq : ∀ RY ∈ FY.X, ∀ _ : RY ≤ η, F.π ((RY.comap η.val).map ρ) = ρ '' {x : η | (x : KY) ∈ FY.π RY}
+  π_pre : ∀ RY ∈ FY.X, ∀ _ : RY ≤ η, ∀ x : η, (x : KY) ∈ RY →
     ((x : KY) ∈ FY.π RY ↔ ρ x ∈ F.π ((RY.comap η.val).map ρ))
   off : ∀ RY ∈ FY.X, ¬ RY ≤ η → (1 : KY) ∈ FY.π RY
 
 def ClosedEmbedding.PointOver {F : EquivariantBoundaryVariety k K 0} {FY : EquivariantBoundaryVariety k KY 0} (e : ClosedEmbedding F FY) (wY : LocalSeminorm k KY) (w : LocalSeminorm k K) : Prop :=
-  ∃ h : wY.R ≤ e.η, w.R = (wY.R.comap e.η.val).map e.ρ ∧ ∀ x : e.η, (x : KY) ∈ wY.R → wY.v x = w.v (e.ρ x)
+  ∃ _ : wY.R ≤ e.η, w.R = (wY.R.comap e.η.val).map e.ρ ∧ ∀ x : e.η, (x : KY) ∈ wY.R → wY.v x = w.v (e.ρ x)
 end
 
 end Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization

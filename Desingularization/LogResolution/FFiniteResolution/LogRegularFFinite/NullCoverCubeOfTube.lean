@@ -16,11 +16,13 @@ section
 variable {k}
 variable {K : Type u} [Field K] [Algebra k K] {j : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem near_mono {F : TorusVarietyWithBoundary k K j} {P Q : SeminormPoint k K → Prop} {w : SeminormPoint k K} (h : ∀ w', P w' → Q w')
     (hP : IsEventuallyOnNormalizedTube F P w) : IsEventuallyOnNormalizedTube F Q w := by
   obtain ⟨N, hN, hw, hP⟩ := hP
   exact ⟨N, hN, hw, fun w' hw' => h w' (hP w' hw')⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem near_and {F : TorusVarietyWithBoundary k K j} {P Q : SeminormPoint k K → Prop} {w : SeminormPoint k K} (hP : IsEventuallyOnNormalizedTube F P w)
     (hQ : IsEventuallyOnNormalizedTube F Q w) : IsEventuallyOnNormalizedTube F (fun w' => P w' ∧ Q w') w := by
   obtain ⟨N, hN, hw, hP⟩ := hP
@@ -28,20 +30,23 @@ private theorem near_and {F : TorusVarietyWithBoundary k K j} {P Q : SeminormPoi
   exact ⟨N ∩ N', @IsOpen.inter _ F.normTopology _ _ hN hN', ⟨hw, hw'⟩,
     fun w' h' => ⟨hP w' ⟨h'.1.1, h'.2⟩, hQ w' ⟨h'.1.2, h'.2⟩⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem apply_of_near_of_mem_normalizedTube {F : TorusVarietyWithBoundary k K j} {P : SeminormPoint k K → Prop} {w : SeminormPoint k K} (hw : w ∈ F.normalizedTube) (hP : IsEventuallyOnNormalizedTube F P w) :
     P w := by
   obtain ⟨N, -, hwN, hP⟩ := hP
   exact hP w ⟨hwN, hw⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem mem_closure_of_mem (R : Subalgebra k K) (I : Set K) {f : K} (hf : f ∈ I) : f ∈ integralClosureIdeal R I := by
   refine ⟨1, fun n => if n = 1 then -f else 0, one_pos, fun n => ?_, by simp⟩
   by_cases h : n = 1
   · subst h
-    simp only [if_true, pow_one]
+    simp only [ite_true, pow_one]
     exact Submodule.neg_mem _ (Submodule.subset_span hf)
-  · simp only [h, if_false]
+  · simp only [h, ite_false]
     exact Submodule.zero_mem _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem stable_of_strictStable {V : BirationalSpace k K} (m : PresentationFamily V) (W : BirationalSpace k K) (J : IdealSheaf k K)
     (h : m.StrictlyStabilizesIdeal W J) : m.StabilizesIdeal W J :=
   fun R hR p hp f hf d => mem_closure_of_mem R (J R) (h R hR p hp f hf d)
@@ -52,6 +57,7 @@ section
 variable {k}
 
 set_option maxHeartbeats 1600000 in
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 private theorem relativeEquivalenceWithUnitIdeal_of_extendsModelFromRegionOn (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) (hPS : PrincipalSliceForAll k) (hAl : ExistsNullCubeLocalizationWithTube k) (hNF : NullFamilyOfCover k)
     (hJJ : PowUniformizerLeJacobianIdeal k) (hNS : UnitIdealDominatesOnNullFrame k) (hNB : NearOnWallExtendsToBand k) (hNE : StableIdealExtendsToCube k)
     {e : ℕ} (s : Fin e → k) (δ : Fin e → Derivation ℤ k k) (D : ℕ) (A : LocalizedFrame k) (hG : IsPBasisWithDualDerivations A.K s δ D)
@@ -193,7 +199,7 @@ private theorem relativeEquivalenceWithUnitIdeal_of_extendsModelFromRegionOn (L 
     have h2 : A.idealNorm A.oneIdeal w = 1 := Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.TubeGluing.idealNorm_oneIdeal L hw.1 hone.1.1
     have h3 : A.idealNorm A.F.π w = Real.exp (-1) := hw.2
     show (Real.log (A.idealNorm (powIdeal A.F.π q₁) w) - Real.log (A.idealNorm A.oneIdeal w)) / (q₂ : ℝ) = t
-    rw [h1, h2, h3, ← Real.exp_nat_mul, Real.log_exp, Real.log_one, ht]
+    rw [h1, h2, h3, ← Real.exp_natCast_mul, Real.log_exp, Real.log_one, ht]
     ring
   obtain ⟨r, hr, hrw⟩ := hPS A C i Unit (fun _ => lam) (fun _ => N₁) hcube (powIdeal A.F.π q₁) A.oneIdeal J A.oneIdeal A.oneIdeal q₂ Ξ
     hπq hone hJ hone hone hq₂pos hΞ

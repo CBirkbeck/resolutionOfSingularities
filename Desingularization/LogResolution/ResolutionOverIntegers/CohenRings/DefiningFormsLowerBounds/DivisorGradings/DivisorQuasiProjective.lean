@@ -27,6 +27,7 @@ universe u
 
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ]
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorFrameQuasiProjectivity.nonempty_quasiProjectiveSections_torsorFrame (D : DivisorConstructionData.{u} Λ p e t) : Nonempty (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.QuasiProjectiveSections D.Hp.F) := by
   have hQuasiProjectiveSections : Nonempty (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.QuasiProjectiveSections D.H.F) := D.levelHypotheses.2.2.2.1
   obtain ⟨J, hJ, hXJ⟩ := ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.modelProperties Λ).self D.H.F).1
@@ -39,6 +40,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     D.H.F.inv hr D.thyp.1 D.thyp.2.1 D.thyp.2.2.1 D.thyp.2.2.2.1 D.isRadiusTorsorFrame.1 D.isRadiusTorsorFrame.2.1 D.isRadiusTorsorFrame.2.2.1
     D.isRadiusTorsorFrame.2.2.2.2.2.1 D.isRadiusTorsorFrame.2.2.2.2.2.2.1
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorFrameQuasiProjectivity.exists_frame_blowupSpace_quasiProjectiveSections (D : DivisorConstructionData.{u} Λ p e t) (hne : D.blowupSpace.Nonempty) :
     ∃ F1 : EquivariantBoundaryVariety Λ D.Hp.K (D.j + 1), F1.X = D.blowupSpace ∧ F1.G = D.Hp.F.G ∧ Nonempty (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.QuasiProjectiveSections F1) := by
   have hmod : D.Hp.F.IsBlowupModel D.blowupSpace := ⟨D.JJ, D.q, rfl⟩
@@ -60,7 +62,7 @@ universe u
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.divisorHasQuasiProjectiveSections (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
   (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) : DivisorHasQuasiProjectiveSections Λ p κ red s t φ := by
   intro hFrobeniusLiftBase
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase; haveI := hFrobeniusLiftBase.isDomain; haveI := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase; haveI := hFrobeniusLiftBase.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase; have := hFrobeniusLiftBase.isDomain; have := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase; have := hFrobeniusLiftBase.charZero
   intro D P F' hX _ hpc
   obtain ⟨F1, hX1, hG1, hQ1⟩ := exists_frame_blowupSpace_quasiProjectiveSections D ⟨P.η, P.ηmem⟩
   obtain ⟨A, hA, hAinv, hηA, hAsub, hcl⟩ := P.ηhom

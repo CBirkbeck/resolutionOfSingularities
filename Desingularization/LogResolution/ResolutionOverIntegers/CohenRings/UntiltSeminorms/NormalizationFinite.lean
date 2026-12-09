@@ -9,6 +9,7 @@ universe u
 namespace FrobeniusFiniteIntegralClosure
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_finset_isIntegral_integralClosure_le_span (q : ℕ) [ExpChar k q] (hFr : ∀ n, (iterateFrobenius k q n).Finite) {A : Subalgebra k K} (hA : A.FG) (hF : IsFractionField A) :
     ∃ Y : Finset K, (∀ y ∈ Y, IsIntegral A y) ∧
       ∀ x : K, IsIntegral A x → x ∈ Submodule.span A (Y : Set K) := by

@@ -31,7 +31,7 @@ theorem exists_monic_spanning_family_injective_degree : ∀ (k : ℕ) (W : Submo
   have hle : ∀ f ∈ W, f ≠ 0 → mo.toSyn (mo.degree f₀) ≤ mo.toSyn (mo.degree f) := by
     intro f hf h0
     rw [hmin]
-    exact WellFounded.min_le wellFounded_lt
+    exact WellFoundedLT.min_le
       (show mo.toSyn (mo.degree f) ∈ D by simp only [D, Set.mem_ofPred_eq]; exact ⟨f, hf, h0, rfl⟩)
   set δ := mo.degree f₀ with hδ
   let W' : Submodule κ (MvPolynomial (Fin m) κ) := W ⊓ LinearMap.ker (lcoeff κ δ)

@@ -28,7 +28,7 @@ lemma mulIdeal_apply_eq_span_mul (I J : IdealSheaf k K) (R : Subalgebra k K) :
   rw [Submodule.span_mul_span]
   congr 2
   ext f
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor <;> rintro ⟨a, ha, b, hb, h⟩ <;> exact ⟨a, ha, b, hb, h.symm⟩
 
 lemma span_integralClosureIdeal_mul_subset (hI : IntegralClosureProperties k) {R : Subalgebra k K} {S S' : Set K} :

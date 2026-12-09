@@ -11,15 +11,19 @@ variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m
 
 noncomputable def fractionFieldTate (P : Subfield H) (w : Fin m → H) : Subfield H := Subfield.closure (tateClosure P w : Set H)
 
+omit [CompleteSpace H] in
 lemma mem_fractionFieldTate_of_mem_tateClosure {x : H} (hx : x ∈ tateClosure P w) : x ∈ fractionFieldTate P w := Subfield.subset_closure hx
 
+omit [CompleteSpace H] in
 lemma mem_fractionFieldTate_of_mem_adjoinSubfield {x : H} (hx : x ∈ adjoinSubfield P w) : x ∈ fractionFieldTate P w := by
   obtain ⟨a, ha, b, hb, rfl⟩ := exists_div_eq_of_mem_adjoinSubfield hx
   exact (fractionFieldTate P w).div_mem (mem_fractionFieldTate_of_mem_tateClosure (polynomialValues_le_tateClosure ha)) (mem_fractionFieldTate_of_mem_tateClosure (polynomialValues_le_tateClosure hb))
 
+omit [CompleteSpace H] in
 lemma fractionFieldTate_le_closure_adjoinSubfield {Pc : Subfield H} (hPc : (Pc : Set H) = closure (adjoinSubfield P w : Set H)) :
     fractionFieldTate P w ≤ Pc := Subfield.closure_le.2 (tateClosure_subset_closure_adjoinSubfield hPc)
 
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma exists_div_eq_denom_ne_zero_of_mem_adjoinSubfield {r : H} (hr : r ∈ adjoinSubfield P w) :
     ∃ a ∈ polynomialValues P w, ∃ d ∈ polynomialValues P w, d ≠ 0 ∧ a / d = r := by
   obtain ⟨a, ha, d, hd, rfl⟩ := exists_div_eq_of_mem_adjoinSubfield hr

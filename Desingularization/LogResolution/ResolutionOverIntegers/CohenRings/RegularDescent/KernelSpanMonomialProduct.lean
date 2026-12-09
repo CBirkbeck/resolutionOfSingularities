@@ -18,7 +18,7 @@ theorem mk_mem_maximalIdeal_quotient {B : Type*} [CommRing B] [IsLocalRing B] (I
   have h1 : b * c' - 1 ∈ I := Ideal.Quotient.eq.mp (by rw [map_mul, hc, map_one])
   have h2 : (1 : B) ∈ maximalIdeal B := by
     have := (maximalIdeal B).sub_mem ((maximalIdeal B).mul_mem_right c' hb) (hI h1)
-    simpa using this
+    simp at this
   exact (maximalIdeal.isMaximal B).ne_top (Ideal.eq_top_of_isUnit_mem _ h2 isUnit_one)
 
 variable {κ : Type u} [Field κ] {B : Type u} [CommRing B] [IsRegularLocalRing B] [Algebra κ B]
@@ -66,12 +66,12 @@ theorem exists_ker_eq_sup_span_prod_pow_isSMulRegular (x : Fin n → O) (α : Fi
       rw [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_mul, hev,
         Ideal.Quotient.eq_zero_iff_mem]
       exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)), fun g => Ideal.Quotient.lift_mk _ _ _⟩
-  letI : Algebra (MvPolynomial (Fin n) κ ⧸ Ideal.span {prodXPow κ α}) (B ⧸ Ideal.span {w}) := φ0.toAlgebra
+  let : Algebra (MvPolynomial (Fin n) κ ⧸ Ideal.span {prodXPow κ α}) (B ⧸ Ideal.span {w}) := φ0.toAlgebra
   have hpe : ∀ g, π (ev g) = monomialQuotientAlgHom κ x α (Ideal.Quotient.mk _ g) := by
     have h1 : (π.comp ev) = (monomialQuotientAlgHom κ x α).comp (Ideal.Quotient.mkₐ κ _) := by
       apply MvPolynomial.algHom_ext; intro i
       simp only [AlgHom.comp_apply, hev_def, MvPolynomial.aeval_X, hπX, monomialQuotientAlgHom, Ideal.Quotient.mkₐ_eq_mk,
-        Ideal.Quotient.liftₐ_apply, RingHom.coe_coe]
+        Ideal.Quotient.liftₐ_apply]
       erw [Ideal.Quotient.lift_mk]
       simp
     intro g; exact DFunLike.congr_fun h1 g
@@ -88,7 +88,7 @@ theorem exists_ker_eq_sup_span_prod_pow_isSMulRegular (x : Fin n → O) (α : Fi
   rw [hXQ] at htor
   have hwle : Ideal.span {w} ≤ maximalIdeal B := by
     rw [Ideal.span_le, Set.singleton_subset_iff]; exact hwm
-  letI : IsLocalRing (B ⧸ Ideal.span {w}) := isLocalRing_quotient_of_le_maximalIdeal _ hwle
+  let : IsLocalRing (B ⧸ Ideal.span {w}) := isLocalRing_quotient_of_le_maximalIdeal _ hwle
   have hJm : spanRange (fun i => Ideal.Quotient.mk (Ideal.span {w}) (X i)) ≤ maximalIdeal (B ⧸ Ideal.span {w}) := by
     rw [spanRange, Ideal.span_le]; rintro _ ⟨i, rfl⟩; exact mk_mem_maximalIdeal_quotient _ hwle (hX.1 i)
   have hfI : ∀ j, Ideal.Quotient.mk (Ideal.span {w}) (a j) ∈ RingHom.ker πb := fun j => by

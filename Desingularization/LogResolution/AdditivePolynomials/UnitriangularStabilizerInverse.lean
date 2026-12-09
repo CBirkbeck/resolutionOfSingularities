@@ -89,7 +89,7 @@ theorem linearSubst_inv_mem_spanMap_of_linearSubst_mem (E : ReducedEchelonBasis 
     intro T; rw [E.spanMap_eq_span_map_polys, finrank_span_eq_card (E.linearIndependent_map_polys T), Fintype.card_fin]
   have hfd : ∀ T : κ →+* F, FiniteDimensional F (spanMap T J) := by
     intro T; rw [E.spanMap_eq_span_map_polys]; exact FiniteDimensional.span_of_finite F (Set.finite_range _)
-  haveI := hfd T₁; haveI := hfd T₂
+  have := hfd T₁; have := hfd T₂
   let L : spanMap T₂ J →ₗ[F] spanMap T₁ J := (linearSubst A).toLinearMap.restrict h
   have hinj : Function.Injective L := by
     intro x y hxy

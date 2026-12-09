@@ -10,6 +10,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_mul_iff {R : Subalgebra k K} {x y : K} (hx : x ∈ R) (hy : y ∈ R) :
     IsUnitIn R (x * y) ↔ IsUnitIn R x ∧ IsUnitIn R y := by
   constructor
@@ -30,9 +31,9 @@ open Classical in
 noncomputable def trivialLocalSeminorm (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (R : Subalgebra k K) (hR : IsLocalSubalgebra R) : LocalSeminorm k K where
   R := R
   v x := if IsUnitIn R x then 1 else 0
-  junk x hx := if_neg fun hu => hx hu.1
+  junk x hx := ite_eq_right fun hu => hx hu.1
   nonneg x := by split_ifs <;> norm_num
-  one := if_pos ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
+  one := ite_eq_left ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
   mul x hx y hy := by
     by_cases a : IsUnitIn R x <;> by_cases b : IsUnitIn R y <;> simp [a, b, isUnitIn_mul_iff hx hy]
   add x hx y hy := by
@@ -46,7 +47,7 @@ noncomputable def trivialLocalSeminorm (hB : Desingularization.LogResolution.Exi
             add_mem (Submodule.subset_span ⟨hx, a⟩) (Submodule.subset_span ⟨hy, b⟩)
           rw [hB.nonU_add hR] at hxy
           exact hxy.2 c
-    · simp only [c, if_false]
+    · simp only [c, ite_false]
       split_ifs <;> norm_num
   triv c := by split_ifs <;> norm_num
   supp x hx := by split_ifs with h <;> simp [h]
@@ -63,7 +64,7 @@ theorem isUnitIn_of_trivialLocalSeminorm_pos (hB : Desingularization.LogResoluti
     (h : 0 < (trivialLocalSeminorm hB R hR).v x) : IsUnitIn R x := by
   by_contra hn
   change 0 < (if IsUnitIn R x then (1 : ℝ) else 0) at h
-  rw [if_neg hn] at h
+  rw [ite_eq_right hn] at h
   exact lt_irrefl _ h
 
 theorem trivialLocalSeminorm_point (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (R : Subalgebra k K) (hR : IsLocalSubalgebra R) :

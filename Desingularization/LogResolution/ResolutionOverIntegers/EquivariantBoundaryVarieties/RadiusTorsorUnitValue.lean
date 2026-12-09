@@ -13,6 +13,7 @@ theorem radiusTorsorUnit_mul_algebraMap_div {m₁ m₂ : K} {r : ℕ} {T : K'} (
   rw [mul_comm, ← mul_assoc, ← map_mul, div_mul_div_comm, mul_comm m₁ m₂, div_self (mul_ne_zero h₂ h₁), map_one,
     one_mul]
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem mem_of_radiusTorsorUnit_mem {R' : Subalgebra k K'} (hR : ∀ x : K', IsIntegral R' x → x ∈ R') {m₁ m₂ : K} {r : ℕ} {T : K'}
     (h₁ : m₁ ≠ 0) (h₂ : m₂ ≠ 0) (hr : 0 < r) (hu : radiusTorsorUnit m₁ m₂ r T ∈ R') (hm : algebraMap K K' (m₁ / m₂) ∈ R') :
     T ∈ R' := by

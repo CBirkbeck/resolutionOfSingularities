@@ -59,7 +59,7 @@ theorem residue_eq_sum_eval₂_of_isFlowResidue (G : CurveData U) (F : WeightEch
     Matrix.of fun i i' => coeffPairing φ₁ (l i') (linearSubst Dh.residueMatrix (map φ₂ (F.y i))) with hΘ'
   set θt := liftedMatrixEntry Dh F l Yx with hθt
   have hredθ : ∀ i i', reductionHom hred (θt i i') = Θ' i i' := fun i i' =>
-    reductionHom_liftedMatrixEntry Dh hred φ₁ hL hφ₁ F l Yx hYx i i'
+    reductionHom_liftedMatrixEntry Dh hred φ₁ hφ₁ F l Yx hYx i i'
   set Ω : Matrix (Fin F.m) (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := Matrix.of fun i i' => constantCoeffResidueHom U (θt i i') with hΩ
   have hΩd : ∀ i, Ω i i = residueOfNormLeOne (∏ a, w a ^ F.α i a) ∧ residueOfNormLeOne (∏ a, w a ^ F.α i a) ≠ 0 := fun i =>
     constantCoeffResidueHom_eq_prod_pow_and_ne_zero Dh hred w hw hΘd (F.α i) (θt i i) (by rw [hredθ]; exact hD' i)

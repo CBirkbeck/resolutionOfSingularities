@@ -32,7 +32,7 @@ theorem isRegularLocalRing_and_cons_of_quotient_ringEquiv (hRQ : RegularOfRegula
     IsRegularLocalRing A ∧ ∀ (n : ℕ) (t : Fin n → B), Desingularization.LogResolution.CharZeroEmbeddedResolution.IsRegularParameterSystem B n t →
       ∀ T : Fin n → A, (fun i => Ideal.Quotient.mk (Ideal.span {uA}) (T i)) = (fun i => φ.symm (t i)) →
         Desingularization.LogResolution.CharZeroEmbeddedResolution.IsRegularParameterSystem A (n + 1) (Fin.cons uA T) := by
-  haveI hq : IsRegularLocalRing (A ⧸ Ideal.span {uA}) := IsRegularLocalRing.of_ringEquiv φ.symm
+  have hq : IsRegularLocalRing (A ⧸ Ideal.span {uA}) := IsRegularLocalRing.of_ringEquiv φ.symm
   obtain ⟨h1, h2⟩ := @hRQ A _ _ _ uA hum hnz hq
   refine ⟨h1, fun n t ht T hT => h2 n T ?_⟩
   rw [hT]
@@ -133,9 +133,9 @@ theorem extensionRegularAtPoint_of_chartDecomposition (hD : ExtensionChartDecomp
   intro k K _ _ _ R S f g π₀ m r s fs d e hRn hSf hSR hf hf0 hg hg0 hde hd h P _ hu huP Q _ hQ g₁ π₁ f₁
     hg₁ hπ₁ hf₁ x y σ γ α b hy hα hb hreg hrsp hγs hαs hbs
   obtain ⟨φ, hφ⟩ := hL R S f g d e hSR hf hg hg0 (by omega) hd h P hu huP Q hQ
-  haveI : IsNoetherianRing R := hRn
-  haveI := isNoetherianRing_adjoinFractions R S hSf g
-  haveI := isNoetherianRing_adjoinFractions (adjoinFractions R S g) {f} (Set.finite_singleton f) (g ^ e)
+  have : IsNoetherianRing R := hRn
+  have := isNoetherianRing_adjoinFractions R S hSf g
+  have := isNoetherianRing_adjoinFractions (adjoinFractions R S g) {f} (Set.finite_singleton f) (g ^ e)
   have hD1 := (hD R S f g d e hSR hf hg hg0 (by omega) hd).1
   have hI : ∀ z ∈ saturationKernelIdeal R (adjoinFractions R S g) f g, ∃ κ : adjoinFractions R S g,
       (z : K) = (g₁ : K) ^ (e - d) * ((⟨f / g ^ e, hu⟩ : adjoinFractions (adjoinFractions R S g) {f} (g ^ e)) : K) * κ := by

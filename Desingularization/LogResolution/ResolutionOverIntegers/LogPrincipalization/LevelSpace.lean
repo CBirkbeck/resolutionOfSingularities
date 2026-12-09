@@ -22,26 +22,30 @@ def LevelModel : ℕ → Type u
 variable {F} (hP : ValuativePointProperties Λ) (hM : ModelProperties Λ) (h : NormSphereGermAxioms F)
 
 include h in
+omit [FaithfulSMul Λ K] in
 theorem compactSpace_levelSpace : ∀ i, @CompactSpace (LevelSpace F i) (levelTopology F i)
   | 0 => h.1
   | _+1 => @CompactSpace.mk _ ⊥ (by
       rw [Set.univ_eq_empty_iff.2 (inferInstanceAs (IsEmpty PEmpty))]; exact @isCompact_empty _ ⊥)
 include h in
+omit [FaithfulSMul Λ K] in
 theorem hausdorffSpace_levelSpace : ∀ i, @T2Space (LevelSpace F i) (levelTopology F i)
   | 0 => h.2.1
   | _+1 => @T2Space.mk _ ⊥ (fun x => (x : PEmpty).elim)
 def levelProjection (i : ℕ) : LevelSpace F (i+1) → LevelSpace F i := fun x => (x : PEmpty).elim
+omit [FaithfulSMul Λ K] in
 theorem continuous_restrictLevel (i : ℕ) : @Continuous _ _ (levelTopology F (i+1)) (levelTopology F i) (levelProjection i) := continuous_bot
 noncomputable def levelLogNorm : ∀ {i}, LevelIdeal F i → LevelSpace F i → ℝ
   | 0, a, w => logNorm a w
   | _+1, _, w => (w : PEmpty).elim
 include h in
+omit [FaithfulSMul Λ K] in
 theorem continuous_logIdealNorm : ∀ {i} (J : LevelIdeal F i), @Continuous _ _ (levelTopology F i) _ (levelLogNorm J)
   | 0, J => h.2.2.1 J
   | _+1, _ => continuous_bot
-include hP hM in
+include hP in
 theorem logIdealNorm_nonpos : ∀ {i} (J : LevelIdeal F i) w, levelLogNorm J w ≤ 0
-  | 0, J, w => logNorm_nonpos hP hM J w
+  | 0, J, w => logNorm_nonpos hP J w
   | _+1, _, w => (w : PEmpty).elim
 def levelIdealOne : ∀ i, LevelIdeal F i
   | 0 => rationalIdealOne hM
@@ -80,9 +84,8 @@ include hP in
 theorem logIdealNorm_one : ∀ i (w : LevelSpace F i), levelLogNorm (levelIdealOne hM i) w = 0
   | 0, w => logNorm_rationalIdealOne hP hM w
   | _+1, w => (w : PEmpty).elim
-include hP in
 theorem logIdealNorm_boundaryIdeal : ∀ i (w : LevelSpace F i), levelLogNorm (levelBoundaryIdeal hM i) w = -1
-  | 0, w => logNorm_boundaryRationalIdeal hP hM w
+  | 0, w => logNorm_boundaryRationalIdeal hM w
   | _+1, w => (w : PEmpty).elim
 include hP in
 theorem logIdealNorm_mul : ∀ {i} (a b : LevelIdeal F i) w, levelLogNorm (levelIdealMul hM a b) w = levelLogNorm a w + levelLogNorm b w
@@ -96,6 +99,7 @@ include hP in
 theorem logIdealNorm_pow : ∀ {i} (a : LevelIdeal F i) q w, levelLogNorm (levelIdealPow hM a q) w = (q.1 : ℝ) * levelLogNorm a w
   | 0, a, q, w => logNorm_rationalIdealPow hP hM a q w
   | _+1, _, _, w => (w : PEmpty).elim
+omit [FaithfulSMul Λ K] in
 theorem isOpen_levelSeenSet : ∀ {i} (s : LevelModel F i) J, @IsOpen _ (levelTopology F i) (levelSeenSet s J)
   | 0, s, J => isOpen_seenLocus s J
   | _+1, _, _ => @isOpen_empty _ ⊥
@@ -115,6 +119,7 @@ theorem seenLocus_unit_subset_coordIdeal : ∀ {i} (s : LevelModel F i) l, level
   | 0, _, l => l.elim0
   | _+1, _, _ => empty_subset _
 include h in
+omit [FaithfulSMul Λ K] in
 theorem levelSeenSet_trans : ∀ {i} (t s : LevelModel F i) J, levelSeenSet t (levelModelIdeal s) ∩ levelSeenSet s J ⊆ levelSeenSet t J
   | 0, t, s, J => seenLocus_trans h t s J
   | _+1, _, _, _ => inter_subset_left
@@ -131,6 +136,7 @@ theorem seenLocus_pow : ∀ {i} (s : LevelModel F i) a q, levelSeenSet s (levelI
   | 0, s, a, q => seenLocus_rationalIdealPow hM h s a q
   | _+1, _, _, _ => rfl
 include h in
+omit [FaithfulSMul Λ K] in
 theorem mem_seenLocus_of_eqOn_logIdealNorm : ∀ {i} (s : LevelModel F i) (a b J J' : LevelIdeal F i) (x y : ℝ) w, w ∈ levelSeenSet s a → w ∈ levelSeenSet s b →
     x < levelLogNorm a w - levelLogNorm b w → levelLogNorm a w - levelLogNorm b w < y →
     (∀ w', x < levelLogNorm a w' - levelLogNorm b w' → levelLogNorm a w' - levelLogNorm b w' < y → levelLogNorm J w' = levelLogNorm J' w') → w ∈ levelSeenSet s J →
@@ -153,7 +159,7 @@ noncomputable def germOfNormSphere (F : EquivariantBoundaryVariety Λ K 0) (h : 
   LogFunctionIndex := LevelIdeal F
   lg := levelLogNorm
   lg_cont := continuous_logIdealNorm h
-  lg_nonpos := logIdealNorm_nonpos hP hM
+  lg_nonpos := logIdealNorm_nonpos hP
   one := levelIdealOne hM
   pi := levelBoundaryIdeal hM
   mul := levelIdealMul hM
@@ -162,7 +168,7 @@ noncomputable def germOfNormSphere (F : EquivariantBoundaryVariety Λ K 0) (h : 
   mu _ := PUnit.unit
   pull _ := PUnit.unit
   lg_one := logIdealNorm_one hP hM
-  lg_pi := logIdealNorm_boundaryIdeal hP hM
+  lg_pi := logIdealNorm_boundaryIdeal hM
   lg_mul := logIdealNorm_mul hP hM
   lg_sup := logIdealNorm_sup hP hM
   lg_pow := logIdealNorm_pow hP hM

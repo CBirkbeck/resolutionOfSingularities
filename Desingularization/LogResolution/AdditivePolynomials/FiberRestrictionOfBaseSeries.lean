@@ -126,13 +126,13 @@ lemma coeff_baseToAll (g : Desingularization.NonarchimedeanAnalysis.Polydisc.Pol
   simp_rw [prod_X_castLE_eq_monomial hj, coeff_monomial]
   split_ifs with h
   · rw [finsum_eq_single _ h.choose]
-    · rw [if_pos h.choose_spec.symm, smul_eq_mul, mul_one]
+    · rw [ite_eq_left h.choose_spec.symm, smul_eq_mul, mul_one]
     · intro d hd
-      rw [if_neg, smul_zero]
+      rw [ite_eq_right, smul_zero]
       intro hI; apply hd
       exact Finsupp.mapDomain_injective (Fin.castLE_injective hj) (hI.symm.trans h.choose_spec.symm)
   · refine finsum_eq_zero_of_forall_eq_zero fun d => ?_
-    rw [if_neg (fun hI => h ⟨d, hI.symm⟩), smul_zero]
+    rw [ite_eq_right (fun hI => h ⟨d, hI.symm⟩), smul_zero]
 
 lemma baseToAll_map_fiberCoeff (φ : P →+* Q) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} F) :
     baseToAll hj (map φ (fiberCoeff hj F 0)) = map φ F := by

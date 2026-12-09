@@ -13,6 +13,7 @@ variable (p : ℕ) [hp : Fact p.Prime] {A : Type u} [CommRing A] {j : ℕ} {σ :
   (mm : Ideal A) [mm.IsPrime] (L : Type u) [CommRing L] [Algebra A L] [IsLocalization.AtPrime L mm] [IsLocalRing L]
   [CharP (ResidueField L) p]
 
+omit [CharP (ResidueField L) p] in
 theorem residue_ne_sum_pow_mul_prod (hmm : mm.IsHomogeneous 𝒜) (hp0 : (p : A) ∈ mm)
     (d : ℤ) (hd : d ≠ 0) (hdiv : ∀ (l : Fin (j + 1) → ℤ) (a : A), a ∈ 𝒜 l → a ∉ mm → d ∣ l (Fin.last j))
     {ν : A} {wν : Fin (j + 1) → ℤ} (hν : ν ∈ 𝒜 wν) (hνd : wν (Fin.last j) = d) (hνm : ν ∉ mm)
@@ -121,8 +122,8 @@ theorem injective_of_isPBasis {κ : Type*} [Field κ] [CharP κ p] {D : ℕ} {b 
     · intro h'; exact absurd (Finset.mem_univ k) h'
   have h1 := hb.1.injective (a₁ := sg i) (a₂ := sg i') (by simp only [hm, hii])
   have h2 := congrFun h1 i
-  simp only [sg, if_pos rfl] at h2
-  rw [if_neg hne] at h2
+  simp only [sg, ite_eq_left rfl] at h2
+  rw [ite_eq_right hne] at h2
   exact one_ne_zero (congrArg Fin.val h2)
 
 theorem exists_isPBasis_residue_homogeneous (hFF : QuasiExcellentResolution.IsFiniteOverPthPowers p (ResidueField L)) (hmm : mm.IsHomogeneous 𝒜) (hp0 : (p : A) ∈ mm)
@@ -136,7 +137,7 @@ theorem exists_isPBasis_residue_homogeneous (hFF : QuasiExcellentResolution.IsFi
   obtain ⟨D, b, hb, hbH⟩ := exists_isPBasis_mem_of_closure_eq p hFF _ (mem_closure_frobenius_residue_homogeneous p 𝒜 mm L d hdiv hν hνi hνν hνd)
   have hex : ∃ iν, b iν = residue L (algebraMap A L ν) := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hH : ∀ i, ∃ (l : Fin (j + 1) → ℤ) (a : A), a ∈ 𝒜 l ∧ l (Fin.last j) = 0 ∧
         b i = residue L (algebraMap A L a) := by
       intro i
@@ -200,13 +201,13 @@ theorem frobenius_finite_of_ringEquiv {K K' : Type*} [Field K] [Field K'] [CharP
 theorem isFiniteOverPthPowers_residueField_of_quotient [CharP (A ⧸ mm) p] (hF : (frobenius (A ⧸ mm) p).Finite) :
     QuasiExcellentResolution.IsFiniteOverPthPowers p (ResidueField L) := by
   have hIP : mm ≤ mm := le_rfl
-  haveI : (mm.map (Ideal.Quotient.mk mm)).IsPrime := isPrime_map_quotient_mk hIP
-  haveI := isLocalization_atPrime_quotient hIP L
-  haveI : IsLocalRing (L ⧸ mm.map (algebraMap A L)) :=
+  have : (mm.map (Ideal.Quotient.mk mm)).IsPrime := isPrime_map_quotient_mk hIP
+  have := isLocalization_atPrime_quotient hIP L
+  have : IsLocalRing (L ⧸ mm.map (algebraMap A L)) :=
     IsLocalization.AtPrime.isLocalRing _ (mm.map (Ideal.Quotient.mk mm))
   let σ' : ResidueField L ≃+* ResidueField (L ⧸ mm.map (algebraMap A L)) :=
     residueFieldEquivOfSurjective _ Ideal.Quotient.mk_surjective
-  haveI : CharP (ResidueField (L ⧸ mm.map (algebraMap A L))) p :=
+  have : CharP (ResidueField (L ⧸ mm.map (algebraMap A L))) p :=
     charP_of_injective_ringHom (f := (σ' : ResidueField L →+* _)) σ'.injective p
   have h1 := isFiniteOverPthPowers_residueField_of_frobenius_finite p hF (mm.map (Ideal.Quotient.mk mm)) (L ⧸ mm.map (algebraMap A L))
   exact (QuasiExcellentResolution.EmbeddedResolutionComparison.isFrobeniusFinite_iff_isFiniteOverPthPowers p _).1 (frobenius_finite_of_ringEquiv p σ'.symm ((QuasiExcellentResolution.EmbeddedResolutionComparison.isFrobeniusFinite_iff_isFiniteOverPthPowers p _).2 h1))

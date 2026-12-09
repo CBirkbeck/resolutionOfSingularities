@@ -44,10 +44,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       _ = V.v (a : O) := mul_one _
   exact le_antisymm h3 h4
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TorusCorrespondence.span_pair_mul_left_of_isUnit (a b w : WittVector p O) (hw : IsUnit w) :
     Ideal.span ({w * a, b} : Set (WittVector p O)) = Ideal.span ({a, b} : Set (WittVector p O)) := by
   rw [Ideal.span_insert, Ideal.span_insert, Ideal.span_singleton_mul_left_unit hw]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TorusCorrespondence.teichmuller_prod_zpow_units {J : ℕ} (g : Fin J → Oˣ) (u : Fin J → ℤ) :
     ((∏ k, (Units.map (WittVector.teichmuller p : O →* WittVector p O) (g k)) ^ u k :
         (WittVector p O)ˣ) : WittVector p O) =

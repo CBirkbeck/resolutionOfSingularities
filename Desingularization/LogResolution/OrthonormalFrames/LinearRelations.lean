@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.DeckTransformations.SeparatingRelation
 section
 variable {K P Q : Type u} [Field K] [Field P] [Field Q]
 
+omit [Field K] in
 theorem sum_map_mul_eq_zero_of_span_relations (η : K → P) (i : P →+* Q) (ψ : K → Q) (K' B : Set P)
     (hrel : ∀ (r' : ℕ) (g : Fin r' → K) (c : Fin r' → P), (∀ s, c s ∈ K') → ∑ s, c s * η (g s) = 0 →
       ∃ (e : ℕ) (a : Fin e → P) (d : Fin e → Fin r' → P), (∀ l, a l ∈ K') ∧
@@ -69,7 +70,7 @@ theorem norm_sum_mul_le_one_of_norm_mul_inv_le_one {M : ℕ} (M1 M2 : Matrix (Fi
   simp only [Matrix.mulVec, dotProduct]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun l _ => ?_
   rw [norm_mul]
-  exact mul_le_one₀ (hW a l) (norm_nonneg _) (hy l)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hW a l)).trans (hy l)
 end
 
 end Desingularization.LogResolution.DeckTransformations.SeparatingRelations

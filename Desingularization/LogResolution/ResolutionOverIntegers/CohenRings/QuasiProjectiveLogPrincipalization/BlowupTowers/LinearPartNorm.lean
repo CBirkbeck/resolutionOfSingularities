@@ -84,7 +84,7 @@ theorem prod_chartUnits_zpow_mem_nonUnitsIn {x : Subalgebra Λ K} (C : LogCoordi
 theorem linearPartNorm_algebraMap {n : ℕ} {ξ : (WittVector p O)} (hξ : IsDistinguished Vp ξ) (a : (WittVector p O)) :
     linearPartNorm Vp ξ (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) a) = 0 := by
   refine le_antisymm (linearPartNorm_le_of_forall_coeff_single_le fun i => ?_) zero_le
-  rw [← MvPowerSeries.c_eq_algebraMap, MvPowerSeries.coeff_C, if_neg (by simp),
+  rw [← MvPowerSeries.c_eq_algebraMap, MvPowerSeries.coeff_C, ite_eq_right (by simp),
     ((ChartDistanceProperties.untiltNormIsValuation Vp _ hξ).2.2.2.2.1 0).2 (Ideal.zero_mem _)]
 
 theorem linearPartNorm_distinguishedPowerSeries_le {n : ℕ} {ξ : (WittVector p O)} (hξ : IsDistinguished Vp ξ) (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :

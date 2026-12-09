@@ -12,6 +12,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_isNormalAffineChart_of_mem {X : PointSpace k K} (hX : IsNormalVariety X) {R0 : Subalgebra k K} (h : R0 ∈ X) :
     ∃ A, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A ∧ R0 ∈ spec A ∧ spec A ⊆ X := by
   obtain ⟨⟨s, -, -, hch, hXe⟩, -⟩ := hX
@@ -32,6 +33,7 @@ theorem pullback_subset {X : PointSpace k K} (hX : IsNormalVariety X) {π : Idea
   rw [hS R0 hRA] at hf
   exact hdom.1 (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.SncOpenLocalization.spanIn_subset (fun z hz => le_of_mem_spec hRA (hSA hz)) hf)
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem boundaryIdealWithDivisors_subset_nonUnitsIn {m : ℕ} {π : IdealSheaf k K} {D : Fin m → Set (Subalgebra k K)} {R O : Subalgebra k K} (hRO : R ≤ O)
     (hval : IsValuationSubalgebra O) {i : Fin m} (hO : O ∈ D i) (hπR : π R ⊆ R) :
     Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R ⊆ {x | x ∈ R ∧ x ∈ nonUnitsIn O} := by

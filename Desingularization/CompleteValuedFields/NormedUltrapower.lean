@@ -20,12 +20,12 @@ lemma exists_mul_sub_one_mem_nullIdeal (f : boundedSequences w) (hℓ : 0 < ultr
   have hg : g ∈ boundedSequences w := by
     refine ⟨2 / ℓ, fun k => ?_⟩
     by_cases h : ℓ / 2 < (w ((f : ℕ → L) k) : ℝ)
-    · have e : g k = ((f : ℕ → L) k)⁻¹ := if_pos h
+    · have e : g k = ((f : ℕ → L) k)⁻¹ := ite_eq_left h
       rw [e, map_inv₀, NNReal.coe_inv]
       have hpos : 0 < (w ((f : ℕ → L) k) : ℝ) := lt_trans (by linarith) h
       rw [inv_le_comm₀ hpos (by positivity), inv_div]
       exact h.le
-    · have e : g k = 0 := if_neg h
+    · have e : g k = 0 := ite_eq_right h
       rw [e, map_zero, NNReal.coe_zero]; positivity
   refine ⟨⟨g, hg⟩, ?_⟩
   have hev : ∀ᶠ k in hyperfilterNat, ℓ / 2 < (w ((f : ℕ → L) k) : ℝ) :=
@@ -36,7 +36,7 @@ lemma exists_mul_sub_one_mem_nullIdeal (f : boundedSequences w) (hℓ : 0 < ultr
   have hne : (f : ℕ → L) k ≠ 0 := by
     intro h0; rw [h0, map_zero, NNReal.coe_zero] at hk; linarith
   have e1 : (((f * ⟨g, hg⟩ - 1 : boundedSequences w) : ℕ → L) k) = (f : ℕ → L) k * g k - 1 := rfl
-  have e2 : g k = ((f : ℕ → L) k)⁻¹ := if_pos hk
+  have e2 : g k = ((f : ℕ → L) k)⁻¹ := ite_eq_left hk
   rw [e1, e2, mul_inv_cancel₀ hne, sub_self, map_zero, NNReal.coe_zero]
 
 lemma isField_quotient_nullIdeal : IsField (boundedSequences w ⧸ nullIdeal w) where

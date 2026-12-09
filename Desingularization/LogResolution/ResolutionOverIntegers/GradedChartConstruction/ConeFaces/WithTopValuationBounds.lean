@@ -18,6 +18,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [Algebra K K']
   [IsScalarTower k K K']
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem addMonoidHom_sub_nsmul_nonneg_of_valuation_nonneg (R : Subalgebra k K) {r l : ℕ} (e : Fin r → Kˣ) (v : Fin l → K') (α : Fin r → ℤ)
     (lam : ((Fin r → ℤ) × (Fin l → ℤ)) →+ ℤ) (w : AddValuation K (WithTop ℤ))
     (hwe : ∀ a, w (unitMonomial e a) = ((lam (a, 0) : ℤ) : WithTop ℤ))

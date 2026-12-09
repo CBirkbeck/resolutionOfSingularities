@@ -12,6 +12,7 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 def exponentCarry (p : ℕ) (I J : ι → Fin p) (i : ι) : ℕ := ((I i : ℕ) + J i) / p
 
+omit hp in
 theorem pMonomial_mul {S : Type*} [CommRing S] (u : ι → S) (I J : ι → Fin p) :
     pMonomial p u I * pMonomial p u J = pMonomial p u (I + J) * (∏ i, u i ^ exponentCarry p I J i) ^ p := by
   unfold pMonomial
@@ -22,6 +23,7 @@ theorem pMonomial_mul {S : Type*} [CommRing S] (u : ι → S) (I J : ι → Fin 
   simp only [Pi.add_apply, Fin.val_add, exponentCarry]
   exact (Nat.mod_add_div' _ _).symm
 
+omit hp in
 theorem sum_pMonomial_mul_sum_pMonomial {S : Type*} [CommRing S] (u : ι → S) (x y : (ι → Fin p) → S) :
     (∑ I, pMonomial p u I * x I) * (∑ J, pMonomial p u J * y J) =
       ∑ K, pMonomial p u K * ∑ IJ ∈ univ.filter (fun IJ : (ι → Fin p) × (ι → Fin p) => IJ.1 + IJ.2 = K),
@@ -36,6 +38,7 @@ theorem sum_pMonomial_mul_sum_pMonomial {S : Type*} [CommRing S] (u : ι → S) 
   rw [← hMemFilter.2]
   linear_combination (x IJ.1 * y IJ.2) * this
 
+omit hp in
 theorem map_pMonomial {S S' : Type*} [CommRing S] [CommRing S'] (g : S →+* S') (u : ι → S) (I : ι → Fin p) :
     g (pMonomial p u I) = pMonomial p (g ∘ u) I := by simp [pMonomial, map_prod, map_pow]
 
@@ -46,9 +49,11 @@ variable {R : Type u} [CommRing R] [CharP R p] {ι : Type} [Fintype ι] [Decidab
 
 noncomputable def components (ht : IsPBasis p t) (f : R) : (ι → Fin p) → R := (ht f).choose
 
+omit [CharP R p] hp in
 theorem eq_sum_pMonomial_mul_components_pow (ht : IsPBasis p t) (f : R) : f = ∑ I, pMonomial p t I * components ht f I ^ p :=
   (ht f).choose_spec.1
 
+omit [CharP R p] hp in
 theorem components_eq_of_eq_sum (ht : IsPBasis p t) {f : R} {a : (ι → Fin p) → R} (h : f = ∑ I, pMonomial p t I * a I ^ p) :
     components ht f = a := ((ht f).choose_spec.2 a h).symm
 
@@ -71,6 +76,7 @@ theorem components_mul (ht : IsPBasis p t) (f g : R) (K : ι → Fin p) :
   refine sum_congr rfl fun IJ _ => ?_
   simp only [mul_pow]
 
+omit [CharP R p] in
 theorem components_one (ht : IsPBasis p t) : components ht (1 : R) = fun I => if I = 0 then 1 else 0 := by
   apply components_eq_of_eq_sum
   rw [Finset.sum_eq_single (0 : ι → Fin p)]
@@ -87,6 +93,7 @@ theorem pMonomial_singleExponent {S : Type*} [CommRing S] (u : ι → S) (i : ι
   · intro j _ hj; simp [hj]
   · simp
 
+omit [CharP R p] in
 theorem components_self (ht : IsPBasis p t) (i : ι) : components ht (t i) = fun I => if I = singleExponent p i then 1 else 0 := by
   apply components_eq_of_eq_sum
   rw [Finset.sum_eq_single (singleExponent p i)]

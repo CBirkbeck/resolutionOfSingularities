@@ -13,7 +13,7 @@ section
 variable (i : K →ₐ[k] L) (W : Subalgebra k K) {ι : Type} [Fintype ι] (v : ι → L)
 
 theorem map_sup_adjoin_le_laurentRingAway : W.map i ⊔ Algebra.adjoin k (Set.range v) ≤ laurentRingAway i W v :=
-  fun x hx => Algebra.subset_adjoin (Or.inl hx)
+  fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem inv_prod_mem_laurentRingAway : (∏ a, v a)⁻¹ ∈ laurentRingAway i W v := Algebra.subset_adjoin (Or.inr rfl)
 
@@ -35,13 +35,13 @@ theorem mem_laurentRingAway_of_isIntegral (hB : SubalgebraSpectrumProperties k) 
     (htop : IntermediateField.adjoin k (Set.range i ∪ Set.range v) = ⊤) :
     ∀ x : L, IsIntegral (laurentRingAway i W v) x → x ∈ laurentRingAway i W v := by
   have hpt := hB.pt hW
-  haveI : IsIntegrallyClosed W := hpt.2.2.2.2.2.1
-  haveI : IsIntegrallyClosed (W.map i) :=
+  have : IsIntegrallyClosed W := hpt.2.2.2.2.2.1
+  have : IsIntegrallyClosed (W.map i) :=
     IsIntegrallyClosed.of_equiv (Subalgebra.equivMapOfInjective W i i.toRingHom.injective).toRingEquiv
-  haveI := isIntegrallyClosed_sup_adjoin (W.map i) v (algebraicIndependent_subalgebra_of_fieldRange i _ (mem_fieldRange_of_mem_map i W) v hv)
+  have := isIntegrallyClosed_sup_adjoin (W.map i) v (algebraicIndependent_subalgebra_of_fieldRange i _ (mem_fieldRange_of_mem_map i W) v hv)
   have hm : (∏ a, v a) ∈ W.map i ⊔ Algebra.adjoin k (Set.range v) := prod_mem fun a _ => mem_sup_adjoin_range _ v a
   have hm0 : (∏ a, v a) ≠ 0 := Finset.prod_ne_zero_iff.2 fun a _ => hv.ne_zero a
-  haveI : IsIntegrallyClosed (laurentRingAway i W v) := isIntegrallyClosed_away hB (W.map i ⊔ Algebra.adjoin k (Set.range v)) hm hm0
+  have : IsIntegrallyClosed (laurentRingAway i W v) := isIntegrallyClosed_away hB (W.map i ⊔ Algebra.adjoin k (Set.range v)) hm hm0
   apply mem_of_isIntegral_of_isIntegrallyClosed (laurentRingAway i W v)
   intro z
   obtain ⟨a, ha, b, hb, hb0, rfl⟩ := exists_eq_div_of_adjoin_eq_top i W hpt.2.2.1 v htop z

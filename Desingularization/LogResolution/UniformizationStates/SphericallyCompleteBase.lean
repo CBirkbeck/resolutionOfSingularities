@@ -33,14 +33,14 @@ theorem tensorSpectrumConnected_singleton_of_sphericallyComplete {p : ℕ} (hOne
     [NormedAlgebra C S] [IsScalarTower C Ĉ S] (hCĈ : TensorSpectrumConnected C Ĉ) (hB : IsCompleteAlgClosedBase p Ĉ)
     (hsph : Desingularization.AbsorbingWords.SphericallyComplete Ĉ) (b : S) :
     letI := normedAlgebraOfScalarTower (C := C) (relativeAlgebraicClosure Ĉ S {b}); TensorSpectrumConnected C (relativeAlgebraicClosure Ĉ S {b}) := by
-  letI := normedAlgebraOfScalarTower (C := C) (relativeAlgebraicClosure Ĉ S {b})
+  let := normedAlgebraOfScalarTower (C := C) (relativeAlgebraicClosure Ĉ S {b})
   exact tensorSpectrumConnected_trans hCĈ (hOne Ĉ (relativeAlgebraicClosure Ĉ S {b}) ⟨b, mem_relativeAlgebraicClosure_singleton_self b⟩ hB (Or.inl hsph) (isAlgebraic_adjoin_relativeAlgebraicClosure_singleton b))
 
-omit [CompleteSpace M] [IsAlgClosed M] in
+omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem map_mem_relativeAlgebraicClosure_singleton {C Ĉ S : Type u} [NormedField C] [NormedField Ĉ] [NormedField S]
     [IsUltrametricDist M] [IsUltrametricDist S] [NormedAlgebra C M]
     [NormedAlgebra C Ĉ] [NormedAlgebra Ĉ S] [NormedAlgebra C S] [IsScalarTower C Ĉ S]
-    (f : M →ₐ[C] S) (hf : ∀ x, ‖f x‖ = ‖x‖) (a : M) {x : M} (hx : x ∈ relativeAlgebraicClosure C M {a}) :
+    (f : M →ₐ[C] S) (_ : ∀ x, ‖f x‖ = ‖x‖) (a : M) {x : M} (hx : x ∈ relativeAlgebraicClosure C M {a}) :
     f x ∈ relativeAlgebraicClosure Ĉ S {f a} := by
   rw [mem_relativeAlgebraicClosure_iff] at hx ⊢
   have h1 := isAlgebraic_intermediateField_map f _ hx

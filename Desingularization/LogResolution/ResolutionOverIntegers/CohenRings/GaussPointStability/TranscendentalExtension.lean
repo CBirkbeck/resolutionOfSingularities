@@ -30,10 +30,12 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.evalAtElement (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (T : K'') : P.R[X] →+* K'' :=
   eval₂RingHom ((algebraMap K' K'').comp (P.R.val : P.R →+* K')) T
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.evalAtElement_eq_aeval (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (T : K'') (g : P.R[X]) :
     evalAtElement P T g = aeval T (g.map (P.R.val : P.R →+* K')) := by
   simp [evalAtElement, aeval_def, eval₂_map]
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.evalAtElement_injective (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (T : K'') (hT : Transcendental K' T) : Function.Injective (evalAtElement P T) := by
   intro a b h
   rw [evalAtElement_eq_aeval, evalAtElement_eq_aeval] at h
@@ -50,6 +52,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 abbrev _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.evalLocalization (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (t : UntiltField V P.ξ) := Localization (evalNonvanishingSubmonoid P t)
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.evalAtElement_ne_zero (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (T : K'') (hT : Transcendental K' T) (t : UntiltField V P.ξ) (g : evalNonvanishingSubmonoid P t) :
     evalAtElement P T g ≠ 0 := by
   intro h
@@ -63,6 +66,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.liftEvalAtPoint (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (t : UntiltField V P.ξ) : evalLocalization P t →+* UntiltField V P.ξ :=
   IsLocalization.lift (M := evalNonvanishingSubmonoid P t) (g := evalAtPoint P t) (fun g => isUnit_iff_ne_zero.mpr (mem_evalNonvanishingSubmonoid_iff.mp g.2))
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.liftEvalAtElement_injective (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (T : K'') (hT : Transcendental K' T) (t : UntiltField V P.ξ) :
     Function.Injective (liftEvalAtElement P T hT t) := by
   rw [liftEvalAtElement, IsLocalization.lift_injective_iff]
@@ -81,9 +85,11 @@ variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {mtΛ : ℕ} {tΛ : Fin mtΛ → k}
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.evalAtElement_C (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (T : K'') (f : P.R) : evalAtElement P T (C f) = algebraMap K' K'' (f : K') := by
   simp [evalAtElement]
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.evalAtElement_X (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (T : K'') : evalAtElement P T X = T := by
   simp [evalAtElement]
 
@@ -136,6 +142,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     evalAtPoint P t a = evalAtPoint P t s * liftEvalAtPoint P t (IsLocalization.mk' (evalLocalization P t) a s) :=
   (IsLocalization.lift_mk'_spec _ a _ s).mp rfl
 
+omit [Algebra k K''] [IsScalarTower k K' K''] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.evalAtElement_eq_mul_liftEvalAtElement_mk (P : UntiltPoint V k K' tΛ) [IsDomain (UntiltRing V P.ξ)] (T : K'') (hT : Transcendental K' T) (t : UntiltField V P.ξ) (a : P.R[X])
     (s : evalNonvanishingSubmonoid P t) : evalAtElement P T a = evalAtElement P T s * liftEvalAtElement P T hT t (IsLocalization.mk' (evalLocalization P t) a s) :=
   (IsLocalization.lift_mk'_spec _ a _ s).mp rfl

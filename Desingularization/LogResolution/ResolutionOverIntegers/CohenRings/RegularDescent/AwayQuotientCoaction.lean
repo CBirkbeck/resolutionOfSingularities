@@ -27,8 +27,8 @@ theorem coeff_gradingCoaction (a : A) (l : M) : (gradingCoaction 𝒜 a).coeff l
     obtain ⟨x, hx⟩ := x
     rw [gradingCoaction_of_mem 𝒜 hx, coeff_single, Finsupp.single_apply]
     by_cases h : i = l
-    · subst h; rw [if_pos rfl, DirectSum.decompose_of_mem_same 𝒜 hx]
-    · rw [if_neg h, DirectSum.decompose_of_mem_ne 𝒜 hx h]
+    · subst h; rw [ite_eq_left rfl, DirectSum.decompose_of_mem_same 𝒜 hx]
+    · rw [ite_eq_right h, DirectSum.decompose_of_mem_ne 𝒜 hx h]
   | add a b ha hb => rw [map_add, coeff_add, Finsupp.add_apply, ha, hb, DirectSum.decompose_add,
       DirectSum.add_apply, Submodule.coe_add]
 

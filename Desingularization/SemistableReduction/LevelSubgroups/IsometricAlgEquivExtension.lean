@@ -72,7 +72,7 @@ lemma isLiftModIdeal_subfieldEmbedding (g : valuationSubring U.K') :
     IsLiftModIdeal U.K' U.x U.I (G.ι (g : U.K')) (C (IsLocalRing.residue _ g)) := by
   obtain ⟨c, hc, hι⟩ := G.ι_near
   have hg := norm_valuationSubring_le_one U.K' g
-  refine (IsLiftModIdeal.coe_valuationSubring hI g).of_norm_sub_lt_one hI ?_ ?_
+  refine (IsLiftModIdeal.coe_valuationSubring hI g).of_norm_sub_lt_one ?_ ?_
   · rw [norm_eq_of_norm_sub_le_mul_norm hc (hι _)]; exact hg
   · rw [norm_sub_rev]; exact lt_of_le_of_lt (hι _) (mul_lt_one_of_lt_one_of_le_one hc (norm_nonneg _) hg)
 

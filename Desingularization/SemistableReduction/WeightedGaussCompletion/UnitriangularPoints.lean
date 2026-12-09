@@ -33,7 +33,7 @@ theorem exists_unitriangular_mul_eq_one_of_mem_points (himm : ∀ x : M, x ≠ 0
     ∀ (nT : ℕ) (T : UnipotentTower (Desingularization.NonarchimedeanAnalysis.NormResidueField M) m nT) (h : Matrix (Fin m) (Fin m) KM), IsUnitriangular h →
       EntriesMem (limitSubring K1 RM πM) h → A.map πM * h ∈ T.points KM →
       ∃ h' : Matrix (Fin m) (Fin m) KM, IsUnitriangular h' ∧ EntriesMem (limitSubring K1 RM πM) h' ∧ A.map πM * h' = 1 := by
-  haveI := charP_residueField (E := M) p
+  have := charP_residueField (E := M) p
   obtain ⟨mo, hmo⟩ := hUnitriangularTowers.1 m
   have hJb := boundedTotalDegree_initialReductions Mx hMt hMd I hIb
   have hk : ∀ k, algebraMap (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM k ∈ limitSubring K1 RM πM := fun k => by

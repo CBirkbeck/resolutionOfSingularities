@@ -38,6 +38,7 @@ theorem bddAbove_weighted_coeff_norm_of_mem_boundedSubring (f : (boundedSubring 
   rintro _ ⟨I, rfl⟩
   exact (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ hr0 hr1)).trans (hC I)
 
+omit [IsUltrametricDist Ω] in
 theorem iSup_weighted_coeff_norm_eq_of_le_constantCoeff (g : MvPowerSeries (Fin n) Ω) (c : ℝ) (h0 : ‖coeff 0 g‖ = c)
     (h : ∀ I, ‖coeff I g‖ ≤ c) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
     ⨆ I : Fin n →₀ ℕ, ‖coeff I g‖ * r ^ I.degree = c := by

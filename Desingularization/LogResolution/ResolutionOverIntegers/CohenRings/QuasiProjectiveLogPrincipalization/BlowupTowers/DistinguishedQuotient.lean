@@ -21,6 +21,7 @@ def ReadsThroughBallPoint {T : Type u} [CommRing T] (θ : T →+* MvPowerSeries 
 variable {T : Type u} [CommRing T] {θ : T →+* MvPowerSeries (Fin n) (WittVector p O) ⧸ Ideal.span {Φ}}
   {ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O} {Q : UntiltPoint Vp Λ K t}
 
+omit [CharP O p] [PerfectRing O p] in
 theorem mk_apply_eq_of_mk_eq {ξ : WittVector p O} (hΦ : ψ Φ ∈ Ideal.span {ξ}) {g g' : MvPowerSeries (Fin n) (WittVector p O)}
     (h : Ideal.Quotient.mk (Ideal.span {Φ}) g = Ideal.Quotient.mk _ g') :
     Ideal.Quotient.mk (Ideal.span {ξ}) (ψ g) = Ideal.Quotient.mk _ (ψ g') := by
@@ -74,14 +75,14 @@ theorem seminorm_eq_untiltNorm_untiltGenerator (hCy : UntiltFieldIsValued Vp) {x
     {g : MvPowerSeries (Fin n) (WittVector p O)} (hg : Ideal.Quotient.mk _ g = θ tt) :
     Q.seminorm x = (untiltNorm Vp Q.ξ (ψ g) : ℝ) := by
   obtain ⟨hx, fr⟩ := hr
-  unfold UntiltPoint.seminorm; rw [dif_pos hx, ← fr g hg]
+  unfold UntiltPoint.seminorm; rw [dite_eq_left hx, ← fr g hg]
   obtain ⟨h1, -, -, -, -, halg, -⟩ := hCy Q.ξ Q.dist
   rw [halg, h1]
 
 theorem eval_ne_zero_of_seminorm_ne_zero (hCy : UntiltFieldIsValued Vp) (Q : UntiltPoint Vp Λ K t) {x : K} (hx : x ∈ Q.R) (hv : Q.seminorm x ≠ 0) :
     Q.η ⟨x, hx⟩ ≠ 0 := by
   intro h0; apply hv
-  unfold UntiltPoint.seminorm; rw [dif_pos hx, h0]
+  unfold UntiltPoint.seminorm; rw [dite_eq_left hx, h0]
   obtain ⟨-, -, -, -, hz, -, -⟩ := hCy Q.ξ Q.dist
   rw [(hz 0).2 rfl]; rfl
 
@@ -98,6 +99,7 @@ noncomputable def chartRingToDistinguishedQuotient (J : c.S →+* MvPowerSeries 
     c.S →+* MvPowerSeries (Fin c.n) (WittVector p O) ⧸ Ideal.span {distinguishedPowerSeries π₀ (rescaleByTeichmuller r h)} :=
   (Ideal.Quotient.mk _).comp ((rescaleByTeichmuller r).comp J)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem chartRingToDistinguishedQuotient_eq_zero_of_mem_span (hJ : J (c.C.definingEquation p) = distinguishedPowerSeries π₀ h) : ∀ a ∈ Ideal.span {c.C.definingEquation p}, chartRingToDistinguishedQuotient c J r π₀ h a = 0 := by
   intro a ha
   obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton'.1 ha
@@ -109,6 +111,7 @@ noncomputable def chartToDistinguishedQuotient (hJ : J (c.C.definingEquation p) 
     c.A →+* MvPowerSeries (Fin c.n) (WittVector p O) ⧸ Ideal.span {distinguishedPowerSeries π₀ (rescaleByTeichmuller r h)} :=
   (Ideal.Quotient.lift (Ideal.span {c.C.definingEquation p}) (chartRingToDistinguishedQuotient c J r π₀ h) (chartRingToDistinguishedQuotient_eq_zero_of_mem_span c hJ)).comp c.fch.ι
 
+omit [CharP O p] [PerfectRing O p] in
 theorem chartToDistinguishedQuotient_eq_mk_rescale (hJ : J (c.C.definingEquation p) = distinguishedPowerSeries π₀ h) (a : c.A) (s : c.S) (hs : Ideal.Quotient.mk _ s = c.fch.ι a) :
     chartToDistinguishedQuotient c (r := r) hJ a = Ideal.Quotient.mk _ (rescaleByTeichmuller r (J s)) := by
   rw [chartToDistinguishedQuotient, RingHom.comp_apply, ← hs, Ideal.Quotient.lift_mk]
@@ -163,10 +166,11 @@ noncomputable def localizationToDistinguishedQuotient (q : Ideal c.A) (hq : q.Is
   haveI := isLocalization_localizationAt c.A q hq
   IsLocalization.lift (M := q.primeCompl) (g := chartToDistinguishedQuotient c (r := r) hJ) (fun y => hu y y.2)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem localizationToDistinguishedQuotient_algebraMap (q : Ideal c.A) (hq : q.IsPrime) (hu : ∀ a : c.A, a ∉ q → IsUnit (chartToDistinguishedQuotient c (r := r) hJ a))
     (a : c.A) : localizationToDistinguishedQuotient c hJ q hq hu ⟨a, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ a.2⟩ = chartToDistinguishedQuotient c hJ a := by
-  letI := algebraLocalizationAt c.A q
-  haveI := isLocalization_localizationAt c.A q hq
+  let := algebraLocalizationAt c.A q
+  have := isLocalization_localizationAt c.A q hq
   exact IsLocalization.lift_eq (M := q.primeCompl) (fun y => hu y y.2) a
 
 theorem readsThroughBallPoint_localizationToDistinguishedQuotient (hL : IsChartLift c (AlgHom.id Λ K) Q ((ψ.comp (DistinguishedPowerSeriesRescaling.scaleAlgHom r)).toRingHom.comp J) τ)

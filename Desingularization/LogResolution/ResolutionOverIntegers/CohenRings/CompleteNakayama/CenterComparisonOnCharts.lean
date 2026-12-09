@@ -12,6 +12,7 @@ variable (V : PerfectCompleteValuation p O) {Λ kb : Type u} [CommRing Λ] [IsLo
   {K Kb : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field Kb] [Algebra kb Kb] [FaithfulSMul kb Kb]
   {m : ℕ} {t : Fin m → Λ} {jj : ℕ} (T : TiltPairWithChartBasis V Λ K kb Kb t jj)
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul kb Kb] in
 theorem isCenterOfUntiltPointIn_restrict_chart (hVΛ : VarietyProperties Λ) (hNΛ : NormalizedBlowupProperties Λ) (hPΛ : ValuativePointProperties Λ) {O' : PointSpace Λ K} {J : IdealSheaf Λ K}
     (hO : IsOpenSubspace O' T.F.X) (hJi : IsCoherentIdeal O' J) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} (hD : D ∈ T.ch)
     (hsub : spec D.R ⊆ O') {S : Set K} (hJS : ∀ R ∈ spec D.R, J R = spanIn R S) {P : UntiltPoint V Λ K t}
@@ -23,6 +24,7 @@ theorem isCenterOfUntiltPointIn_restrict_chart (hVΛ : VarietyProperties Λ) (hN
   · intro x hx; rw [hPw.1]; exact hjR ⟨x, hx⟩
   · intro f hf; rw [hPw.2]; exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.seminorm_affineRing_le_one_of_isChartLift V D P j hj ⟨f, hf⟩
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul Λ K] in
 theorem isCenterOfTiltPointIn_restrict_chart (hVk : VarietyProperties kb) (hNk : NormalizedBlowupProperties kb) (hPk : ValuativePointProperties kb) {Ob : PointSpace kb Kb} {Jb : IdealSheaf kb Kb}
     (hOb : IsOpenSubspace Ob T.Fb.X) (hJbi : IsCoherentIdeal Ob Jb) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} (hD : D ∈ T.ch)
     (hsubb : spec D.Rb ⊆ Ob) {Sb : Set Kb} (hJSb : ∀ R ∈ spec D.Rb, Jb R = spanIn R Sb) {τP : TiltPoint V kb Kb}

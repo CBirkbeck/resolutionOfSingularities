@@ -8,11 +8,13 @@ variable {k L M : Type u} [CommRing k] [Field L] [Algebra k L] [FaithfulSMul k L
 
 def preimage (E : Subalgebra k L) (σ : E →ₐ[k] M) (R : Subalgebra k M) : Subalgebra k L := (R.comap σ).map E.val
 
+omit [FaithfulSMul k L] in
 theorem mem_preimage {E : Subalgebra k L} {σ : E →ₐ[k] M} {R : Subalgebra k M} (x : E) (hx : σ x ∈ R) :
     (x : L) ∈ preimage E σ R := ⟨x, hx, rfl⟩
 
 variable {E : Subalgebra k L} {σ : E →ₐ[k] M}
 
+omit [FaithfulSMul k L] in
 theorem exists_inv_mem_and_apply_inv (hker : ∀ x : E, σ x = 0 ↔ ¬ IsUnitIn E (x : L)) (x : E) (hx : σ x ≠ 0) :
     ∃ h : (x : L)⁻¹ ∈ E, σ ⟨_, h⟩ = (σ x)⁻¹ := by
   have hu : IsUnitIn E (x : L) := by
@@ -25,6 +27,7 @@ theorem exists_inv_mem_and_apply_inv (hker : ∀ x : E, σ x = 0 ↔ ¬ IsUnitIn
     rw [this, map_one]
   exact eq_inv_of_mul_eq_one_left h1
 
+omit [FaithfulSMul k L] in
 theorem isUnitIn_preimage_iff (hker : ∀ x : E, σ x = 0 ↔ ¬ IsUnitIn E (x : L)) {R : Subalgebra k M} (x : E) (hx : σ x ∈ R) :
     IsUnitIn (preimage E σ R) (x : L) ↔ IsUnitIn R (σ x) := by
   constructor
@@ -48,6 +51,7 @@ theorem isUnitIn_preimage_iff (hker : ∀ x : E, σ x = 0 ↔ ¬ IsUnitIn E (x :
     refine ⟨mem_preimage x hx, hx0, ?_⟩
     exact mem_preimage ⟨_, h⟩ (by rw [hσ]; exact hinv)
 
+omit [FaithfulSMul k L] in
 theorem isLocalSubalgebra_preimage (hker : ∀ x : E, σ x = 0 ↔ ¬ IsUnitIn E (x : L)) {R : Subalgebra k M} (hR : IsLocalSubalgebra R) :
     IsLocalSubalgebra (preimage E σ R) := by
   rintro _ ⟨x, hx, rfl⟩
@@ -61,6 +65,7 @@ theorem isLocalSubalgebra_preimage (hker : ∀ x : E, σ x = 0 ↔ ¬ IsUnitIn E
     have := (isUnitIn_preimage_iff hker (1 - x) h1).2 (by rw [map_sub, map_one]; exact h)
     simpa using this
 
+omit [FaithfulSMul k L] in
 theorem mul_mem_nonUnitsIn {R : Subalgebra k L} {r s : L} (hr : r ∈ nonUnitsIn R) (hs : s ∈ R) : r * s ∈ nonUnitsIn R := by
   refine ⟨R.mul_mem hr.1 hs, fun h => hr.2 ⟨hr.1, fun h0 => h.2.1 (by rw [h0, zero_mul]), ?_⟩⟩
   have hne : r * s ≠ 0 := h.2.1

@@ -10,6 +10,7 @@ namespace UnitTimesMonomial
 noncomputable section
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem ne_zero_of_norm_sub_lt_norm {y y' : Ω} (h : ‖y' - y‖ < ‖y‖) : y ≠ 0 :=
   norm_pos_iff.1 (lt_of_le_of_lt (norm_nonneg _) h)
 
@@ -82,20 +83,24 @@ theorem isMonomial_iff_isUnitTimesMonomial {L : IntermediateField k Ω} (C : Mon
   · rintro ⟨e, he, h1, c, rfl⟩
     exact ⟨e, he, NNReal.eq (by simpa using h1), c, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem IsUnitTimesMonomial.of_le {R R' : Subalgebra k Ω} (h : R ≤ R') {r : ℕ} {x : Fin r → Ω} {ψ : Ω}
     (hψ : IsUnitTimesMonomial R x ψ) : IsUnitTimesMonomial R' x ψ := by
   obtain ⟨e, he, h1, c, rfl⟩ := hψ
   exact ⟨e, h he, h1, c, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem isUnitTimesMonomial_comp_finCast_iff (R : Subalgebra k Ω) {r r' : ℕ} (hr : r = r') (x : Fin r' → Ω) (ψ : Ω) :
     IsUnitTimesMonomial R (fun i => x (Fin.cast hr i)) ψ ↔ IsUnitTimesMonomial R x ψ := by
   subst hr
   simp
 
+omit [IsUltrametricDist Ω] in
 theorem isUnitTimesMonomial_of_norm_eq_one {R : Subalgebra k Ω} {r : ℕ} (x : Fin r → Ω) {h : Ω} (hR : h ∈ R)
     (h1 : ‖h‖ = 1) : IsUnitTimesMonomial R x h :=
   ⟨h, hR, h1, 0, by simp⟩
 
+omit [IsUltrametricDist Ω] in
 theorem IsUnitTimesMonomial.mul {R : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} (hx0 : ∀ i, x i ≠ 0) {ψ φ : Ω}
     (hψ : IsUnitTimesMonomial R x ψ) (hφ : IsUnitTimesMonomial R x φ) : IsUnitTimesMonomial R x (ψ * φ) := by
   obtain ⟨e, he, h1, c, rfl⟩ := hψ

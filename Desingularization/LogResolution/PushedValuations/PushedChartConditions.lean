@@ -13,6 +13,7 @@ namespace AppendSingleton
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {κg : Subfield Ω}
 
+omit [IsUltrametricDist Ω] [NormedField Ω] in
 theorem range_append_singleton (u : Ω) {m : ℕ} (b : Fin m → Ω) :
     Set.range (Fin.append ![u] b) = insert u (Set.range b) := by
   rw [Approximation.range_fin_append, Matrix.range_cons_empty, Set.singleton_union]

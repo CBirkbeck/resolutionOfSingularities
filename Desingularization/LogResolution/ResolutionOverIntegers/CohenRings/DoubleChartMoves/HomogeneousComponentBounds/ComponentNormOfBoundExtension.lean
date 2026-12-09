@@ -12,6 +12,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j}
   {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om : UntiltPointRel Vp Λ KV t}
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] [FaithfulSMul Λ KV] in
 theorem homogeneousComponentNormLe_of_componentBoundExtends (eqv : PointSpace Λ KV → Prop) (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) (hVR : ComponentBoundExtendsFromTopPoints Λ)
     (hUO : ExistsUntiltPointOver eqv yy) (hST : ComponentNormLeOfTwistedSumBound Vp) (hTw : TwistedSumNormLeIdealNorm eqv yy) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ExistsDescentOfBallConstTiltIdeal.HomogeneousComponentNormLe eqv yy := by
   intro hstd Ib hIi hIinv hIc J d hd hJi hJc hJ Ach L fl w hch hinv hAX hfl hsum hw
@@ -28,14 +29,14 @@ theorem homogeneousComponentNormLe_of_componentBoundExtends (eqv : PointSpace Λ
     have e : ∑ l ∈ L, teichmullerCharValue Vp P.ξ θ l * c l = ∑ l ∈ L.attach, teichmullerCharValue Vp P.ξ θ l.1 * P.η ⟨fl l.1, hR l.1 l.2⟩ := by
       rw [← Finset.sum_attach L (fun l => teichmullerCharValue Vp P.ξ θ l * c l)]
       refine Finset.sum_congr rfl (fun l _ => ?_)
-      simp only [c, dif_pos (hR l.1 l.2)]
+      simp only [c, dite_eq_left (hR l.1 l.2)]
     rw [e]
     exact hTw hstd Ib hIi hIinv hIc J d hd hJi hJc hJ Ach L fl w P hch hinv hAX hfl hsum hwR hPw hwt θ hθ hR
   have h1 := hST hAC P.ξ P.dist (j + yy.tiltData.r) L c _ hB l hl
   rw [hPw.2 (fl l)]
   unfold UntiltPoint.seminorm
-  rw [dif_pos (hR l hl)]
-  simpa only [c, dif_pos (hR l hl)] using h1
+  rw [dite_eq_left (hR l hl)]
+  simpa only [c, dite_eq_left (hR l hl)] using h1
 
 end
 

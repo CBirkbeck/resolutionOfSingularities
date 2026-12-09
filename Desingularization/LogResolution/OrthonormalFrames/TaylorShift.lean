@@ -34,7 +34,7 @@ lemma hasseDeriv_C (I : Fin j →₀ ℕ) (c : P) : hasseDeriv I (C c : Desingul
   split_ifs with h
   · subst h; exact hasseDeriv_zero _
   · ext J
-    rw [coeff_hasseDeriv, coeff_C, if_neg (fun h' => h (finsupp_eq_zero_of_add_eq_zero h')), mul_zero, map_zero]
+    rw [coeff_hasseDeriv, coeff_C, ite_eq_right (fun h' => h (finsupp_eq_zero_of_add_eq_zero h')), mul_zero, map_zero]
 
 lemma prod_eq_add_prod_of_eq_add (F G H : Fin j → P) (b : Fin j) (hs : ∀ s, s ≠ b → G s = F s ∧ H s = F s)
     (hb : F b = G b + H b) : ∏ s, F s = ∏ s, G s + ∏ s, H s := by
@@ -70,7 +70,7 @@ lemma hasseDeriv_X_mul (K : Fin j →₀ ℕ) (b : Fin j) (f : Desingularization
     obtain ⟨J', rfl⟩ := le_iff_exists_add.1 hJ
     have h1 : Finsupp.single b 1 ≤ Finsupp.single b 1 + J' + (Finsupp.single b 1 + K') :=
       Finsupp.single_le_iff.2 (by simp; omega)
-    rw [if_pos h1, if_pos hK, coeff_X_mul_polydiscSeries, if_pos hJ, coeff_hasseDeriv, coeff_hasseDeriv, add_tsub_cancel_left,
+    rw [ite_eq_left h1, ite_eq_left hK, coeff_X_mul_polydiscSeries, ite_eq_left hJ, coeff_hasseDeriv, coeff_hasseDeriv, add_tsub_cancel_left,
       add_tsub_cancel_left, show Finsupp.single b 1 + J' + (Finsupp.single b 1 + K') - Finsupp.single b 1 =
         J' + (Finsupp.single b 1 + K' : Fin j →₀ ℕ) by rw [add_assoc, add_tsub_cancel_left],
       show Finsupp.single b 1 + J' + K' = J' + (Finsupp.single b 1 + K' : Fin j →₀ ℕ) by abel]
@@ -84,14 +84,14 @@ lemma hasseDeriv_X_mul (K : Fin j →₀ ℕ) (b : Fin j) (f : Desingularization
         ((Finsupp.single b 1 + K' : Fin j →₀ ℕ) s) : ℕ) : P) ∧ ((((Finsupp.single b 1 + J' : Fin j →₀ ℕ) s + K' s).choose (K' s) : ℕ) : P) =
         ((((Finsupp.single b 1 + J' : Fin j →₀ ℕ) s + (Finsupp.single b 1 + K' : Fin j →₀ ℕ) s).choose
         ((Finsupp.single b 1 + K' : Fin j →₀ ℕ) s) : ℕ) : P)) := fun s hs =>
-      ⟨by simp [Finsupp.single_apply, Ne.symm hs], by simp [Finsupp.single_apply, Ne.symm hs]⟩
+      ⟨by simp [Ne.symm hs], by simp [Ne.symm hs]⟩
     rw [prod_eq_add_prod_of_eq_add _ _ _ b hs hb]
     ring
   · obtain ⟨K', rfl⟩ := le_iff_exists_add.1 hK
     have hJb : J b = 0 := by
       by_contra h; exact hJ (Finsupp.single_le_iff.2 (by omega))
     have h1 : Finsupp.single b 1 ≤ J + (Finsupp.single b 1 + K') := Finsupp.single_le_iff.2 (by simp; omega)
-    rw [if_pos h1, if_pos hK, coeff_X_mul_polydiscSeries, if_neg hJ, coeff_hasseDeriv, add_tsub_cancel_left,
+    rw [ite_eq_left h1, ite_eq_left hK, coeff_X_mul_polydiscSeries, ite_eq_right hJ, coeff_hasseDeriv, add_tsub_cancel_left,
       show J + (Finsupp.single b 1 + K') - Finsupp.single b 1 = J + K' by
         rw [add_left_comm, add_tsub_cancel_left]]
     rw [zero_add]
@@ -99,26 +99,26 @@ lemma hasseDeriv_X_mul (K : Fin j →₀ ℕ) (b : Fin j) (f : Desingularization
     refine Finset.prod_congr rfl fun s _ => ?_
     by_cases hs : s = b
     · subst hs; simp [hJb]
-    · simp [Finsupp.single_apply, Ne.symm hs]
+    · simp [Ne.symm hs]
   · have hKb : K b = 0 := by
       by_contra h; exact hK (Finsupp.single_le_iff.2 (by omega))
     obtain ⟨J', rfl⟩ := le_iff_exists_add.1 hJ
     have h1 : Finsupp.single b 1 ≤ Finsupp.single b 1 + J' + K := Finsupp.single_le_iff.2 (by simp; omega)
-    rw [if_pos h1, if_neg hK, coeff_X_mul_polydiscSeries, if_pos hJ, coeff_hasseDeriv, add_tsub_cancel_left, map_zero,
+    rw [ite_eq_left h1, ite_eq_right hK, coeff_X_mul_polydiscSeries, ite_eq_left hJ, coeff_hasseDeriv, add_tsub_cancel_left, map_zero,
       add_zero, show Finsupp.single b 1 + J' + K - Finsupp.single b 1 = J' + K by
         rw [add_assoc, add_tsub_cancel_left]]
     congr 1
     refine Finset.prod_congr rfl fun s _ => ?_
     by_cases hs : s = b
     · subst hs; simp [hKb]
-    · simp [Finsupp.single_apply, Ne.symm hs]
+    · simp [Ne.symm hs]
   · have hKb : K b = 0 := by
       by_contra h; exact hK (Finsupp.single_le_iff.2 (by omega))
     have hJb : J b = 0 := by
       by_contra h; exact hJ (Finsupp.single_le_iff.2 (by omega))
     have h1 : ¬ Finsupp.single b 1 ≤ J + K := fun h => by
       have := Finsupp.single_le_iff.1 h; simp [hJb, hKb] at this
-    rw [if_neg h1, if_neg hK, coeff_X_mul_polydiscSeries, if_neg hJ]; simp
+    rw [ite_eq_right h1, ite_eq_right hK, coeff_X_mul_polydiscSeries, ite_eq_right hJ]; simp
 
 end
 
@@ -130,27 +130,35 @@ lemma coeff_X_mul {R : Type*} [CommSemiring R] (b : Fin j) (F : MvPowerSeries (F
     coeff K (X b * F) = if Finsupp.single b 1 ≤ K then coeff (K - Finsupp.single b 1) F else 0 := by
   rw [X_def, coeff_monomial_mul]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma taylor_add (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : taylor (f + g) = taylor f + taylor g := by
   ext I; simp only [coeff_taylor, map_add, hasseDeriv_add]
 
+omit [IsUltrametricDist P] in
 lemma taylor_C (c : P) : taylor (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (C c) := by
   ext I; rw [coeff_taylor, hasseDeriv_C, coeff_C]
 
+omit [IsUltrametricDist P] in
 lemma taylor_zero : taylor (0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by simpa using taylor_C (j := j) (0 : P)
 
+omit [IsUltrametricDist P] in
 lemma taylor_one : taylor (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 1 := by simpa using taylor_C (j := j) (1 : P)
 
+omit [IsUltrametricDist P] in
 lemma taylor_C_mul (c : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : taylor (C c * f) = C (C c) * taylor f := by
   refine MvPowerSeries.ext fun I => ?_; rw [coeff_taylor, hasseDeriv_C_mul, coeff_C_mul, coeff_taylor]
 
+omit [IsUltrametricDist P] in
 lemma taylor_X_mul (b : Fin j) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : taylor (X b * f) = (C (X b) + X b) * taylor f := by
   refine MvPowerSeries.ext fun K => ?_
   rw [coeff_taylor, hasseDeriv_X_mul, add_mul, map_add, coeff_C_mul, coeff_taylor, coeff_X_mul]
   split_ifs <;> simp [coeff_taylor]
 
+omit [IsUltrametricDist P] in
 lemma taylor_X (b : Fin j) : taylor (X b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (X b) + X b := by
   simpa [taylor_one] using taylor_X_mul (P := P) b 1
 
+omit [IsUltrametricDist P] in
 lemma taylor_coe_mvPolynomial_mul (p : MvPolynomial (Fin j) P) :
     ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, taylor ((p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * g) = taylor (p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * taylor g := by
   induction p using MvPolynomial.induction_on with
@@ -163,9 +171,11 @@ lemma taylor_coe_mvPolynomial_mul (p : MvPolynomial (Fin j) P) :
 def LowDegreeCoeffsVanish (n : ℕ) (F : IteratedSeries j P) : Prop :=
   ∀ I J : Fin j →₀ ℕ, I.degree + J.degree ≤ n → coeff J (coeff I F) = 0
 
+omit [IsUltrametricDist P] in
 lemma LowDegreeCoeffsVanish.sub {n : ℕ} {F G : IteratedSeries j P} (hF : LowDegreeCoeffsVanish n F) (hG : LowDegreeCoeffsVanish n G) : LowDegreeCoeffsVanish n (F - G) := fun I J h => by
   rw [map_sub, map_sub, hF I J h, hG I J h, sub_zero]
 
+omit [IsUltrametricDist P] in
 lemma LowDegreeCoeffsVanish.mul_left {n : ℕ} {G : IteratedSeries j P} (hG : LowDegreeCoeffsVanish n G) (F : IteratedSeries j P) : LowDegreeCoeffsVanish n (F * G) := by
   intro I J hNe
   rw [coeff_mul, map_sum]
@@ -179,18 +189,22 @@ lemma LowDegreeCoeffsVanish.mul_left {n : ℕ} {G : IteratedSeries j P} (hG : Lo
   rw [map_add] at h1 h2
   rw [hG x.2 y.2 (by omega), mul_zero]
 
+omit [IsUltrametricDist P] in
 lemma LowDegreeCoeffsVanish.mul_right {n : ℕ} {F : IteratedSeries j P} (hF : LowDegreeCoeffsVanish n F) (G : IteratedSeries j P) : LowDegreeCoeffsVanish n (F * G) := by
   rw [mul_comm]; exact hF.mul_left G
 
+omit [IsUltrametricDist P] in
 lemma lowDegreeCoeffsVanish_taylor_of_hasOrderAtLeast {n : ℕ} {r : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hr : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (n + 1) r) : LowDegreeCoeffsVanish n (taylor r) := by
   intro I J h
   rw [coeff_taylor, coeff_hasseDeriv, hr _ (by rw [map_add]; omega), mul_zero]
 
+omit [IsUltrametricDist P] in
 lemma eq_of_forall_lowDegreeCoeffsVanish_sub {F G : IteratedSeries j P} (h : ∀ n, LowDegreeCoeffsVanish n (F - G)) : F = G := by
   refine MvPowerSeries.ext fun I => MvPowerSeries.ext fun J => ?_
   have := h (I.degree + J.degree) I J le_rfl
   rwa [map_sub, map_sub, sub_eq_zero] at this
 
+omit [IsUltrametricDist P] in
 lemma taylor_mul (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : taylor (f * g) = taylor f * taylor g := by
   refine eq_of_forall_lowDegreeCoeffsVanish_sub fun n => ?_
   have hr := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_sub_truncBox n f
@@ -210,6 +224,7 @@ noncomputable def taylorHom : Desingularization.NonarchimedeanAnalysis.Polydisc.
   map_zero' := taylor_zero
   map_add' := taylor_add
 
+omit [IsUltrametricDist P] in
 lemma taylorHom_apply (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : taylorHom f = taylor f := rfl
 
 end

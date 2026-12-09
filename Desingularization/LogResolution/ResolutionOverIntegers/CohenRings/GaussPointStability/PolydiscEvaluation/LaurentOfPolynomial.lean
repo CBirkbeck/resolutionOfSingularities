@@ -25,7 +25,7 @@ theorem laurentOfPolynomial_castExponents (c : ZariskiChart p π U) (J : c.S →
   rw [Finsupp.finsetSum_apply]
   rw [Finset.sum_eq_single m]
   · simp
-  · intro b _ hb; rw [Finsupp.single_apply, if_neg (fun h => hb (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSectionEvaluation.castExponents_injective h))]
+  · intro b _ hb; rw [Finsupp.single_apply, ite_eq_right (fun h => hb (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSectionEvaluation.castExponents_injective h))]
   · intro hm; rw [MvPolynomial.mem_support_iff, not_not] at hm; simp [hm, liftFromChartRing_zero]
 
 theorem evalLaurent_laurentOfPolynomial (c : ZariskiChart p π U) (J : c.S →+* MvPowerSeries (Fin c.n) (WittVector p O)) {l : ℕ}
@@ -39,6 +39,7 @@ theorem evalLaurent_laurentOfPolynomial (c : ZariskiChart p π U) (J : c.S →+*
     Units.coe_map, map_mul, map_prod, map_pow, mul_pow, Finset.prod_mul_distrib, Algebra.algebraMap_self, RingHom.id_apply]
   ring
 
+omit [IsScalarTower k K K'] in
 theorem eval_evalPolynomial_eq_evalLaurent {V : PerfectCompleteValuation p O} (c : ZariskiChart p π U) (J : c.S →+* MvPowerSeries (Fin c.n) (WittVector p O))
     {l : ℕ} (vb : Fin l → O) (v : Fin l → K') (q : PolydiscPoint p O c.n l) (ξ : WittVector p O)
     (e : laurentSubalgebra (k := k) c v →+* UntiltField V ξ) (he : IsEvalAt V c J vb v q ξ e) (B : MvPolynomial (Fin l) c.A) :

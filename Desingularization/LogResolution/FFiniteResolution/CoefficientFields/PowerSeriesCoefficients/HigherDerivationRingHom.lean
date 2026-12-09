@@ -43,13 +43,13 @@ theorem exists_hasSum_map_add_map_mul_of_higherDerivation (hΩ : ThickLocalUnifo
       intro ε hε
       refine ⟨1, fun M hM => ?_⟩
       have h0M : 0 ∈ range M := Finset.mem_range.2 (by omega)
-      rw [Finset.sum_ite_eq' (range M) 0 (fun _ => D 0 g), if_pos h0M, sub_self, map_zero]
+      rw [Finset.sum_ite_eq' (range M) 0 (fun _ => D 0 g), ite_eq_left h0M, sub_self, map_zero]
       exact hε
     refine valuation_le_of_valuationHasSum w (valuationHasSum_sub w (hτ g) hg0) (fun i => ?_)
     by_cases hi : i = 0
     · subst hi
       simp
-    · rw [if_neg hi, sub_zero]
+    · rw [ite_eq_right hi, sub_zero]
       exact le_trans (hterm g i) (pow_le_of_le_one zero_le hU.le hi)
 
 theorem exists_ringHom_of_map_add_of_map_mul (A : Subring Ω) (τ : A → Ω) (hadd : ∀ f g, τ (f + g) = τ f + τ g) (hmul : ∀ f g, τ (f * g) = τ f * τ g)

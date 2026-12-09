@@ -201,7 +201,7 @@ noncomputable def logDerivation (C : StrictLogChart p n S) (hp : p.Prime) (i : F
 
 theorem logDerivation_coord (C : StrictLogChart p n S) (hp : p.Prime) (i j : Fin n) :
     C.logDerivation hp i (C.coord j) = if j = i then C.logFactor i else 0 := by
-  rw [logDerivation, Derivation.smul_apply, partialDerivation_coord]
+  rw [logDerivation, smul_apply, partialDerivation_coord]
   split_ifs <;> simp
 
 end StrictLogChart

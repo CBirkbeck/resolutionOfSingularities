@@ -6,7 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {σ : Type}
 
-lemma gaussNorm_one {w : Desingularization.LogRegularModels.SeminormPoint k K} {ρ : σ → ℝ} (hρ : ∀ i, 0 ≤ ρ i) : gaussNorm w ρ (1 : MvPowerSeries σ K) = 1 := by
+lemma gaussNorm_one {w : Desingularization.LogRegularModels.SeminormPoint k K} {ρ : σ → ℝ} (_ : ∀ i, 0 ≤ ρ i) : gaussNorm w ρ (1 : MvPowerSeries σ K) = 1 := by
   classical
   have hc : ∀ d, gaussNormTerm w ρ 1 d = if d = 0 then 1 else 0 := fun d => by
     unfold gaussNormTerm; rw [coeff_one]; split_ifs with hd
@@ -15,7 +15,7 @@ lemma gaussNorm_one {w : Desingularization.LogRegularModels.SeminormPoint k K} {
   refine le_antisymm (ciSup_le fun d => ?_) ?_
   · rw [hc]; split_ifs <;> norm_num
   · have := le_ciSup (f := gaussNormTerm w ρ 1) ⟨1, by rintro _ ⟨d, rfl⟩; rw [hc]; split_ifs <;> norm_num⟩ 0
-    rw [hc, if_pos rfl] at this; exact this
+    rw [hc, ite_eq_left rfl] at this; exact this
 
 structure BallPushData (η : Desingularization.LogRegularModels.SeminormPoint k K) (τ : SeriesAlgHom k K σ) {m e : ℕ} (q : Fin m → K) (v : Fin e → K) (B : SeriesAlgHom k K (Fin m ⊕ Fin e))
     (A S : Subalgebra k K) (h : K) (r : ℝ) : Prop where
@@ -71,6 +71,7 @@ lemma isBoundedOnPolydisc_map_of_mem_of_le_radius (hWeightedBoundProperties : We
   rw [P.map_div a b hb0, ← one_mul (1 : ℝ)]
   exact hWeightedBoundProperties.mul (fun _ => hμ) (hWeightedBoundProperties.mono (P.isBoundedOnPolydisc_map_of_mem a ha) (fun _ => ⟨hμ, hμh⟩) le_rfl) (P.isBoundedOnPolydisc_map_inv_of_toFun_eq_one hWeightedBoundProperties hμ hμh b hb hb1)
 
+omit P in
 lemma gaussNorm_map_eq_of_isGaussPointOfBall {μ : ℝ} {η₁ : Desingularization.LogRegularModels.SeminormPoint k K} (hp : IsGaussPointOfBall η B A μ η₁) (a : K) (ha : a ∈ A) :
     gaussNorm η (fun _ => μ) (B a) = η₁.v a := by
   obtain ⟨h1, d, hd⟩ := hp.2 a ha
@@ -94,7 +95,7 @@ lemma toFun_eq_gaussNorm_of_isGaussPointOfBall (hWeightedBoundProperties : Weigh
     have := gaussNorm_mul hWeightedBoundProperties hρ bb bi
     rw [MvPowerSeries.mul_inv_cancel _ hc, gaussNorm_one hρ, gb, one_mul] at this
     exact this.symm
-  rw [toFun_div_of_ring_eq_top hp.1 a b hb0, ← P.gaussNorm_map_eq_of_isGaussPointOfBall hp a ha, ← P.gaussNorm_map_eq_of_isGaussPointOfBall hp b hb, gb, div_one, P.map_div a b hb0,
+  rw [toFun_div_of_ring_eq_top hp.1 a b hb0, ← BallPushData.gaussNorm_map_eq_of_isGaussPointOfBall hp a ha, ← BallPushData.gaussNorm_map_eq_of_isGaussPointOfBall hp b hb, gb, div_one, P.map_div a b hb0,
     gaussNorm_mul hWeightedBoundProperties hρ (hWeightedBoundProperties.mono (P.isBoundedOnPolydisc_map_of_mem a ha) (fun _ => ⟨hμ.le, hμh⟩) le_rfl) bi, gi, mul_one]
 
 end BallPushData

@@ -26,7 +26,7 @@ theorem DegreeLt.mul {a b : ℕ} {p r : MvPolynomial (Fin e) T} (hp : DegreeLt (
 
 theorem degreeLt_monomial (d : Fin e →₀ ℕ) : DegreeLt (d.degree + 1) (monomial d (1 : T)) := by
   intro d' hd
-  rw [coeff_monomial, if_neg]
+  rw [coeff_monomial, ite_eq_right]
   rintro rfl
   omega
 
@@ -44,7 +44,7 @@ theorem HasLeadingMonomial.mul {d d' : Fin e →₀ ℕ} {p r : MvPolynomial (Fi
   have h4 : p * r - monomial (d + d') 1 =
       r * (p - monomial d 1) + monomial d (1 : T) * (r - monomial d' 1) := by
     have : monomial (d + d') (1 : T) = monomial d 1 * monomial d' 1 := by
-      rw [monomial_mul, one_mul]
+      rw [monomial_mul_monomial, one_mul]
     rw [this]; ring
   rwa [h4]
 
@@ -111,12 +111,12 @@ theorem linearIndependent_of_hasLeadingMonomial (b : (Fin e →₀ ℕ) → MvPo
   have hc : coeff K (Finsupp.linearCombination T b l) = l K := by
     rw [Finsupp.linearCombination_apply, Finsupp.sum, coeff_sum, Finset.sum_eq_single K]
     · have := hb K K le_rfl
-      rw [AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, if_pos rfl, sub_eq_zero] at this
-      simp [AddMonoidAlgebra.coeff_smul_apply, this]
+      rw [AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, ite_eq_left rfl, sub_eq_zero] at this
+      simp [this]
     · intro d hd hdK
       have := hb d K (hmax d hd)
-      rw [AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, if_neg hdK, sub_zero] at this
-      simp [AddMonoidAlgebra.coeff_smul_apply, this]
+      rw [AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, ite_eq_right hdK, sub_zero] at this
+      simp [this]
     · intro h; exact absurd hK h
   rw [hl] at hc
   exact (Finsupp.mem_support_iff.mp hK) (by simpa using hc.symm)
@@ -180,7 +180,7 @@ theorem repr_boxExponent_eq_zero_of_mem_span (hq : 0 < q) (B : Module.Basis (Fin
     induction ha using Submodule.span_induction with
     | mem a h =>
       obtain ⟨K, rfl⟩ := h
-      rw [hB, triangularBasis_mul q f hq, ← hB, Module.Basis.repr_self, Finsupp.single_apply, if_neg]
+      rw [hB, triangularBasis_mul q f hq, ← hB, Module.Basis.repr_self, Finsupp.single_apply, ite_eq_right]
       intro h
       have := DFunLike.congr_fun h i
       have hJ := (J i).2

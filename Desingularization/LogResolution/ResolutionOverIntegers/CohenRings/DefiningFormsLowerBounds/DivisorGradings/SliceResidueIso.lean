@@ -28,7 +28,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] {
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.SliceResidueIsomorphism.existsSliceResidueIso (κ : Type u) [Field κ] [CharP κ p] (red : Λ →+* κ) (s : Fin e → Λ) (φ : Λ →+* Λ) :
     ExistsSliceResidueIso Λ p κ red s t φ := by
   intro hW D X f hf _ _ _ K' _ _ ρ hρs hρk
-  haveI := hW.isNoetherianRing_of_frobeniusLiftBase; haveI := hW.isDomain
+  have := hW.isNoetherianRing_of_frobeniusLiftBase; have := hW.isDomain
   obtain ⟨σ, hσs, hσk, hσC, hσT⟩ := exists_surjective_residueMap_point Λ p D X
   have hle : X.ξ ≤ (TorsorPointExtension.localizationAtForm X f hf.1) := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.le_localizationAt _ _
   let π₀ : X.ξ →ₐ[Λ] imageInResidueField (TorsorPointExtension.localizationAtForm X f hf.1) ρ X.ξ :=

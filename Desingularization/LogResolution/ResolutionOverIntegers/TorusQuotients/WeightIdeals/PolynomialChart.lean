@@ -73,6 +73,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
   [IsScalarTower k K K'] [FaithfulSMul k K']
 variable (A : Subalgebra k K) {l : ℕ} {v : Fin l → K'} (hind : AlgebraicIndependent K v)
 
+omit [FaithfulSMul k K'] in
 theorem prod_var_pow_mem_piece (G : TorusGrading k K' l) (hv : ∀ i, v i ∈ G.pc (Pi.single i 1)) (s : Fin l →₀ ℕ) :
     (∏ j, v j ^ s j) ∈ G.pc (fun j => (s j : ℤ)) := by
   have h := prod_mem_piece G Finset.univ (fun j => v j ^ s j) (fun j => s j • (Pi.single j 1 : Fin l → ℤ))
@@ -107,7 +108,7 @@ theorem coeff_symm_eq_zero_of_mem_piece (hG : GradingProperties k) (G : TorusGra
   have hsum : ∑ e ∈ D, c e = 0 := by
     simp only [c, Finset.sum_sub_distrib]
     rw [Finset.sum_fiberwise_of_maps_to (fun s hs => Finset.mem_insert_of_mem (Finset.mem_image_of_mem deg hs)),
-      Finset.sum_ite_eq' D d, if_pos (Finset.mem_insert_self _ _)]
+      Finset.sum_ite_eq' D d, ite_eq_left (Finset.mem_insert_self _ _)]
     rw [polynomialChart_coe_eq_sum_coeff A hind x]; exact sub_self _
   by_cases hsP : s ∈ P.support
   · have h0 := eq_zero_of_mem_piece_of_sum_eq_zero hG G D c hc hsum (deg s) (Finset.mem_insert_of_mem (Finset.mem_image_of_mem deg hsP))
@@ -118,7 +119,7 @@ theorem coeff_symm_eq_zero_of_mem_piece (hG : GradingProperties k) (G : TorusGra
       · rintro ⟨-, h⟩; exact hdeg h
       · rintro rfl; exact ⟨hsP, rfl⟩
     have hs' : deg s ≠ d := hs
-    simp only [c, hfil, Finset.sum_singleton, if_neg hs', sub_zero] at h0
+    simp only [c, hfil, Finset.sum_singleton, ite_eq_right hs', sub_zero] at h0
     have hv0 : (∏ j, v j ^ s j) ≠ 0 :=
       Finset.prod_ne_zero_iff.2 fun j _ => pow_ne_zero _ (hind.ne_zero j)
     have h1 : algebraMap K K' ((coeff s P : A) : K) = 0 := (mul_eq_zero.1 h0).resolve_right hv0

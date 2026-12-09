@@ -26,10 +26,12 @@ theorem toFun_div_of_point_eq_top (w : LocalSeminorm k K) (hw : w.R = ⊤) (x : 
   rw [div_eq_mul_inv, w.mul _ (mem_point_of_eq_top w hw _) _ (mem_point_of_eq_top w hw _), div_eq_mul_inv,
     eq_inv_of_mul_eq_one_right h1]
 
+omit [Field K] in
 theorem biSup_le_of_nonneg (T : Finset K) (a : K → ℝ) (c : ℝ) (hc : 0 ≤ c) (h : ∀ f ∈ T, a f ≤ c) :
     (⨆ f ∈ T, a f) ≤ c :=
   Real.iSup_le (fun f => Real.iSup_le (fun hf => h f hf) hc) hc
 
+omit [Field K] in
 theorem le_biSup_of_nonneg (T : Finset K) (a : K → ℝ) (ha : ∀ x, 0 ≤ a x) {f : K} (hf : f ∈ T) :
     a f ≤ ⨆ f ∈ T, a f := by
   have hb : BddAbove (Set.range fun f => ⨆ (_ : f ∈ T), a f) := by

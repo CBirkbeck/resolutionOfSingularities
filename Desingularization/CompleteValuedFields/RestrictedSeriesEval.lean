@@ -13,9 +13,11 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] {j : ℕ}
 
 noncomputable def monomialEval (a : Fin j → K) (I : Fin j →₀ ℕ) : K := I.prod fun m e => a m ^ e
 
+omit [IsUltrametricDist K] in
 theorem evalTsum_eq_tsum (a : Fin j → K) (F : MvPowerSeries (Fin j) K) :
     evalTsum a F = ∑' I, coeff I F * monomialEval a I := rfl
 
+omit [IsUltrametricDist K] in
 theorem norm_monomialEval_le_one (a : Fin j → K) (ha : ∀ m, ‖a m‖ ≤ 1) (I : Fin j →₀ ℕ) :
     ‖monomialEval a I‖ ≤ 1 := by
   unfold monomialEval Finsupp.prod
@@ -31,7 +33,7 @@ theorem summable_coeff_mul_monomialEval [CompleteSpace K] {F : MvPowerSeries (Fi
   simp only [Set.mem_ofPred_eq, dist_zero_right, not_lt, norm_mul] at hI ⊢
   exact hI.trans (mul_le_of_le_one_right (norm_nonneg _) (norm_monomialEval_le_one a ha I))
 
-theorem norm_evalTsum_le {F : MvPowerSeries (Fin j) K} {C : ℝ} (hC : 0 ≤ C)
+theorem norm_evalTsum_le {F : MvPowerSeries (Fin j) K} {C : ℝ} (_ : 0 ≤ C)
     (hF : ∀ I, ‖coeff I F‖ ≤ C) (a : Fin j → K) (ha : ∀ m, ‖a m‖ ≤ 1) : ‖evalTsum a F‖ ≤ C := by
   rw [evalTsum_eq_tsum]
   refine (IsUltrametricDist.norm_tsum_le _).trans (ciSup_le fun I => ?_)

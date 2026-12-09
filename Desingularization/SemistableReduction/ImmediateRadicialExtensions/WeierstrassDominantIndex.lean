@@ -81,8 +81,8 @@ lemma exists_mul_near_X_pow (hS : IsConvergentStableFamily v θ ρ A c) {q : ℕ
   have hj0 : j = 0 := by
     by_contra hjne
     have h := Desingularization.NonarchimedeanAnalysis.WeightedGaussNorm.valuation_coeff_mul_sub_dominant_lt hρ hjpos ha'pos hj ha'i j
-    rw [if_pos (add_zero j).symm, ← map_mul, inv_mul_cancel₀ ha'0, map_one, PowerSeries.coeff_one,
-      if_neg hjne, zero_sub, Valuation.map_neg, map_mul] at h
+    rw [ite_eq_left (add_zero j).symm, ← map_mul, inv_mul_cancel₀ ha'0, map_one, PowerSeries.coeff_one,
+      ite_eq_right hjne, zero_sub, Valuation.map_neg, map_mul] at h
     have e : Desingularization.NonarchimedeanAnalysis.WeightedGaussNorm.weightedCoeffNorm v ρ (θ α) j * Desingularization.NonarchimedeanAnalysis.WeightedGaussNorm.weightedCoeffNorm v ρ (θ (familyCoeff θ q W)) 0 = v (PowerSeries.coeff j (θ α)) *
         v (PowerSeries.coeff 0 (θ (familyCoeff θ q W))) * ρ ^ j := by
       simp only [Desingularization.NonarchimedeanAnalysis.WeightedGaussNorm.weightedCoeffNorm, pow_zero, mul_one]; ring
@@ -111,7 +111,7 @@ lemma exists_mul_near_X_pow (hS : IsConvergentStableFamily v θ ρ A c) {q : ℕ
     refine (hS.conv _ hu).congr' ?_
     filter_upwards [Filter.eventually_gt_atTop q] with n hn
     show v (PowerSeries.coeff n (θ (W * α))) * ρ ^ n = _
-    unfold Desingularization.NonarchimedeanAnalysis.WeightedGaussNorm.weightedCoeffNorm; rw [map_sub, PowerSeries.coeff_X_pow, if_neg hn.ne', sub_zero]
+    unfold Desingularization.NonarchimedeanAnalysis.WeightedGaussNorm.weightedCoeffNorm; rw [map_sub, PowerSeries.coeff_X_pow, ite_eq_right hn.ne', sub_zero]
   obtain ⟨β, hβ, hβb⟩ := Desingularization.NonarchimedeanAnalysis.WeightedGaussNorm.exists_lt_forall_le_of_tendsto_zero (pow_pos hρ q) hlt hT
   refine ⟨α, hαA, β / ρ ^ q, (div_lt_one (pow_pos hρ q)).mpr hβ, fun n => ?_⟩
   rw [div_mul_cancel₀ _ (pow_pos hρ q).ne']; exact hβb n

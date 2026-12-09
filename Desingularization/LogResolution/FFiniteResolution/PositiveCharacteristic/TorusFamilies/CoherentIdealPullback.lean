@@ -59,6 +59,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_pow_mul_map_div_mem (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hRB : ClosureNormalizationProperties k) (hCB : TransverseCutProperties k) {A : BallAppending.LocalizedFrame k} {K' : Type u}
     [Field K'] [Algebra k K'] {F' : TorusVarietyWithBoundary k K' A.j} {c' : PresentationChain F' F'.X} {ξ : Subalgebra k A.K} {ρ : ξ →ₐ[k] K'}
     {φ : IdealSheaf k A.K} {r c : ℕ} (hRes : IsRestrictionToClosure A.F F' A.c c' ρ φ) (hφ : IsCoherentIdeal A.space φ)
@@ -94,7 +95,7 @@ theorem exists_pow_mul_map_div_mem (hB : SubalgebraSpecProperties k) (hV : Varie
   rw [hRes.π_eq _ hR'X] at h1π
   have hgen : ∃ R₁, ∃ f : ξ, LiesOverInClosure A.space ρ (localizationAt z' P) R₁ ∧ (f : A.K) ∈ φ R₁ ∧ IsUnitIn (localizationAt z' P) (ρ f) := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hsub : {w | ∃ R, LiesOverInClosure A.space ρ (localizationAt z' P) R ∧ w ∈ residueImageSet ρ (φ R)} ⊆ nonUnitsIn (localizationAt z' P) := by
       rintro w ⟨R, hbR, f, hf, rfl⟩
       refine ⟨hbR.2.2.1 ?_, hno R f hbR hf⟩

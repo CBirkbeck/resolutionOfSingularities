@@ -44,7 +44,7 @@ theorem isPartOfRegularSystemOfParameters_of_eq_unit_mul {R : Type*} [CommRing R
     rw [h1, map_smul]
     change u i • (maximalIdeal R).toCotangent ⟨x0 i, hm i⟩ =
       (w i : ResidueField R) • (maximalIdeal R).toCotangent ⟨x0 i, hm i⟩
-    simp only [w, Units.coe_map, IsUnit.unit_spec, MonoidHom.coe_coe]
+    simp only [w, Units.coe_map, IsUnit.unit_spec, MonoidHom.coe_ofClass]
     exact (algebraMap_smul (ResidueField R) (u i) _).symm
   rw [e]
   exact hli.units_smul w

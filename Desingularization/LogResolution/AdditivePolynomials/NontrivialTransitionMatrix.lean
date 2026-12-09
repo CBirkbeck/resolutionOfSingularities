@@ -44,8 +44,7 @@ lemma transitionMatrix_ne_one : Θ ≠ 1 := by
   have hagree : φ1.comp (aeval (R := Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') F.y).toRingHom = φ2.comp (aeval (R := Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') F.y).toRingHom := by
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun i => ?_)
     · simp [φ1, φ2, hsC, algebraMap_eq]
-    · simp only [φ1, φ2, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X,
-        AlgHom.coe_toRingHom]
+    · simp only [φ1, φ2, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X]
       exact Ideal.Quotient.eq.2 (hy i)
   have hI1 : ∀ g ∈ U.I, φ1 g = 0 := fun g hg =>
     Ideal.Quotient.eq_zero_iff_mem.2 (linearSubst_mem_map_residueIdeal B g hg)
@@ -65,7 +64,7 @@ lemma transitionMatrix_ne_one : Θ ≠ 1 := by
     rw [map_pow, SubmonoidClass.coe_pow, ← sub_pow_char_pow, norm_pow]
     exact pow_lt_one₀ (norm_nonneg _) hG₀ hq0.ne'
   have h2 := coeffwiseCoeff_mem_of_mem_map U.I (p ^ N) (hCb _ hmem)
-  rw [map_sub, coeffwiseCoeff_map_C, if_neg hq0.ne', sub_zero, ← map_residue_coeffwiseCoeff_linearSubst, map_residue_mem_residueIdeal_iff] at h2
+  rw [map_sub, coeffwiseCoeff_map_C, ite_eq_right hq0.ne', sub_zero, ← map_residue_coeffwiseCoeff_linearSubst, map_residue_mem_residueIdeal_iff] at h2
   have h3 := norm_coeff_flow_evalFrame_sub_lt_one B (G₀ ^ p ^ N) (p ^ N)
   have h4 : PowerSeries.coeff (p ^ N) (B.ψ (evalFrame U (G₀ ^ p ^ N))) =
       (PowerSeries.coeff 1 (B.ψ (evalFrame U G₀))) ^ p ^ N := by

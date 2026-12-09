@@ -65,7 +65,7 @@ theorem monomial_mem_monomialHull_of_mem_exponentUpperSet {R : Subalgebra k K} (
   have hπR''ξ := hI.gen hWv hπW (hVW.1 hR''V) (hVW.1 hξV) hR''ξ
   obtain ⟨Cξ, hsξ⟩ := hsnc ξ hξV
   have m0ξ := hm0 K (pullback F.X F.π) ξ Cξ (hpt hξV) hsξ
-  have hform := exists_eq_unit_mul_monomial_of_mem_boundaryMonoid C Cξ hs hsξ (pullback_boundaryIdeal_subset F R) (pullback_boundaryIdeal_subset F ξ) hπRξ hRξ hξR.2
+  have hform := exists_eq_unit_mul_monomial_of_mem_boundaryMonoid C Cξ hs hsξ (pullback_boundaryIdeal_subset F ξ) hπRξ hRξ hξR.2
     (fun hz => (hB.span_loc hξR).1 hz) (spanIn_subset_nonUnitsIn hB hlocξ) (fun i => m0R.2.2 {i}) (fun j => m0ξ.2.2 {j})
   have hmR'' := isMonomialIdealAt_monomialHull F hm1 hVW hsnc hIV hR''V
   have hN'm : spanIn ξ (monomialHull (pullback F.X F.π) I R'') =

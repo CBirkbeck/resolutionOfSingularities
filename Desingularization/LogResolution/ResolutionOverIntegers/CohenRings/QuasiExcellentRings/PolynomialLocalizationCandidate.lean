@@ -76,7 +76,7 @@ noncomputable def polynomialLocalizationCandidate (hB : AlgebraicIndependent (ZM
   have hι : ∀ f g, evalAtBasis B g ≠ 0 → ι (j f / j g) = evalAtBasis B f / evalAtBasis B g := by
     intro f g hg
     have h : P (j f / j g) := ⟨(f, g), hg, rfl⟩
-    simp only [ι, dif_pos h]
+    simp only [ι, dite_eq_left h]
     obtain ⟨h1, h2⟩ := Classical.choose_spec h
     exact wd _ _ _ _ h1 hg h2.symm
   have hP : ∀ f g, evalAtBasis B g ≠ 0 → P (j f / j g) := fun f g hg => ⟨(f, g), hg, rfl⟩

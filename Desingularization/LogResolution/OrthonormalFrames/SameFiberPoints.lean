@@ -61,7 +61,7 @@ theorem sameFiberPointsDifferByDeck_of_towerProperties {k : Type u} [Field k] [D
   have hδb : ∀ δ, IsDeckTransformation S hj δ → ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (δ m) := fun δ hδ m => (hδ.1.1 m).1.hasBoundedCoeffs
   let Θ : (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) → Fin j → E'.Q := fun δ =>
     if h : IsDeckTransformation S hj δ then shiftedPoint Y E' a δ (hδb δ h) else 0
-  have hΘ : ∀ δ (hδ : IsDeckTransformation S hj δ), Θ δ = shiftedPoint Y E' a δ (hδb δ hδ) := fun δ hδ => dif_pos hδ
+  have hΘ : ∀ δ (hδ : IsDeckTransformation S hj δ), Θ δ = shiftedPoint Y E' a δ (hδb δ hδ) := fun δ hδ => dite_eq_left hδ
   obtain ⟨ρa, ha0, ha1, hra⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le ha
   have hkey : ∀ δ (hδ : IsDeckTransformation S hj δ), Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (shiftedPoint Y E' a δ (hδb δ hδ)) ∧
       ∀ g (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g), ∃ hcg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ g),

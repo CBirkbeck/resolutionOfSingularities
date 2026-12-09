@@ -25,6 +25,7 @@ lemma extendVarsBounded_sub (g h : Desingularization.NonarchimedeanAnalysis.Poly
     extendVarsBounded L (g - h) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hg hh) = extendVarsBounded L g hg - extendVarsBounded L h hh :=
   Subtype.ext (Desingularization.SemistableReduction.AnalyticFrames.ClosePairExtension.extendVars_sub hj g h)
 
+omit [IsUltrametricDist P] in
 lemma supNorm_extendVarsBounded (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : Desingularization.NonarchimedeanAnalysis.supNorm ((extendVarsBounded L g hg : L.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) = Desingularization.NonarchimedeanAnalysis.supNorm g :=
   Desingularization.SemistableReduction.AnalyticFrames.ClosePairExtension.supNorm_extendVars hj hg
 

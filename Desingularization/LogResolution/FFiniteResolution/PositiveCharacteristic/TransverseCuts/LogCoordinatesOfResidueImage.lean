@@ -73,8 +73,8 @@ theorem trdeg_eq_and_exists_logCoordinates_residueImage [Desingularization.LogRe
         rw [← hρe]; exact restrictResidue_mem_nonUnitsIn hRl hρ hRξ _ (he _)
       · exact restrictResidue_mem_nonUnitsIn hRl hρ hRξ _ (hy _)
   have hdimS : HasPDegree (ringExpChar K') K' (Aᶜ.card + Bᶜ.card + C.d) := by
-    haveI := essFiniteType_of_isEssentiallyFiniteType hR
-    haveI := essFiniteType_of_isResidueMap hR hξ hρ
+    have := essFiniteType_of_isEssentiallyFiniteType hR
+    have := essFiniteType_of_isResidueMap hR hξ hρ
     have hc : A.card + B.card + (Aᶜ.card + Bᶜ.card + C.d) = C.r + C.c + C.d := by
       rw [Finset.card_compl, Finset.card_compl, Fintype.card_fin, Fintype.card_fin]; omega
     have h1 : HasPDegree (ringExpChar K) K (A.card + B.card + (Aᶜ.card + Bᶜ.card + C.d)) := by

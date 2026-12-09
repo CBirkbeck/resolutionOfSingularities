@@ -14,14 +14,17 @@ variable {Λ K : Type u} [CommRing Λ] [IsLocalRing Λ] [Field K] [Algebra Λ K]
   (hker : ∀ g, κ g = 0 ↔ (g : Fin r → ℤ) ∈ Submodule.span ℤ {q | q ∈ Q ∧ q ∈ unitFaceOfLocalization A' P' e Q'})
   (hκs : ∀ v, κ (sec v) = v)
 
+omit [IsLocalRing Λ] in
 theorem faceExponentMap_eq_of_mem {x : Fin r → ℤ} (h : x ∈ unitFaceOfLocalization A' P' e Q') : faceExponentMap κ x = κ (toSpan h) := by
   simp [faceExponentMap, h]
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem coe_faceUnitOfExponent_of_mem {x : Fin r → ℤ} (h : x ∈ unitFaceOfLocalization A' P' e Q') :
     (faceUnitOfExponent hA' hP' T hQQ' κ sec hker hκs x : K) = unitMonomial e (x - (sec (faceExponentMap κ x) : Fin r → ℤ)) := by
   rw [faceExponentMap_eq_of_mem κ h]; simp [faceUnitOfExponent, h]
 
 open Classical in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem monoidAlgebraLift_ne_zero_of_isUnitIn_evalMonomials (f : AddMonoidAlgebra A Q') (hfu : IsUnitIn (localizationAt A' P') (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnitFace.evalMonomials A Q' e f)) :
     monoidAlgebraLift (constantRingHom (dd := dd) hA' (P' := P') (Q := Q) (e := e)) (faceCharacter hA' hP' T hQQ' κ sec hker hκs) f ≠ 0 := by
   intro h0
@@ -53,14 +56,14 @@ theorem monoidAlgebraLift_ne_zero_of_isUnitIn_evalMonomials (f : AddMonoidAlgebr
         simp only [Y, AddSubmonoidClass.coe_finsetSum, Finset.mul_sum]
         apply Finset.sum_congr rfl; intro q _
         by_cases hq : (q : Fin r → ℤ) ∈ unitFaceOfLocalization A' P' e Q' ∧ faceExponentMap κ (q : Fin r → ℤ) = v
-        · rw [if_pos hq, if_pos hq, Subalgebra.coe_mul, Subalgebra.coe_inclusion, coe_faceUnitOfExponent_of_mem hA' hP' T hQQ' κ sec hker hκs hq.1,
+        · rw [ite_eq_left hq, ite_eq_left hq, Subalgebra.coe_mul, Subalgebra.coe_inclusion, coe_faceUnitOfExponent_of_mem hA' hP' T hQQ' κ sec hker hκs hq.1,
             hq.2]
           have : unitMonomial e (sec v : Fin r → ℤ) * unitMonomial e ((q : Fin r → ℤ) - (sec v : Fin r → ℤ)) = unitMonomial e q := by
             rw [← unitMonomial_add]; congr 1; abel
           rw [mul_left_comm, this]
-        · rw [if_neg hq, if_neg hq]; simp
+        · rw [ite_eq_right hq, ite_eq_right hq]; simp
       rw [heq]
-      exact mul_mem_spanIn (unitMonomial_mem_localizationAt_of_mem_span hA' hP' (sec v).2) (nonunitMonomialIdeal_contractIdeal_subset hA' hP' T hQQ' (hY v))
+      exact mul_mem_spanIn (unitMonomial_mem_localizationAt_of_mem_span hA' (sec v).2) (nonunitMonomialIdeal_contractIdeal_subset hA' hP' T hQQ' (hY v))
     · apply sum_mem_spanIn; intro q hq
       rw [Finset.mem_filter] at hq
       exact mul_mem_spanIn (le_localizationAt A' P' (le_of_eq_adjoin_union_unitMonomial hA' (f.coeff q).2))
@@ -208,11 +211,11 @@ theorem monoidAlgebraLift_classSum_ne_zero {s : Finset (Fin r → ℤ)} {h : (Fi
     apply Finset.sum_congr rfl; intro x _
     have hxF := hw x x.2
     by_cases hk : faceExponentMap κ ((x : Fin r → ℤ) - q₀ + w) = v₀
-    · rw [if_pos ⟨hxF, hk⟩, if_pos hk, Subalgebra.coe_mul, Subalgebra.coe_inclusion,
+    · rw [ite_eq_left ⟨hxF, hk⟩, ite_eq_left hk, Subalgebra.coe_mul, Subalgebra.coe_inclusion,
         coe_faceUnitOfExponent_of_mem hA' hP' T hQQ' κ sec hker hκs hxF, hk]
       simp only [D]
       congr 2; abel
-    · rw [if_neg (fun h' => hk h'.2), if_neg hk]; rfl
+    · rw [ite_eq_right (fun h' => hk h'.2), ite_eq_right hk]; rfl
   apply classSum_not_mem_nonunitMonomialIdeal hM hB hpu hA' hP hP' hRR' T hQQ' hEx (c := cv)
     (fun q hq => hcs (Finset.mem_of_mem_filter q hq)) (Finset.mem_filter.2 ⟨hq₀, rfl⟩) hβP D
   · intro q hq

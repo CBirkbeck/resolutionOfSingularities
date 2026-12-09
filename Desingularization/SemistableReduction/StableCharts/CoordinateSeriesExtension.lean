@@ -57,7 +57,7 @@ theorem hasSumCoordinateSeriesLetterExtension : HasSumCoordinateSeriesLetterExte
       exact_mod_cast this
     · rw [norm_mul]
       have : ‖P (ν : L)‖₊ ≤ 1 := (hP _).trans_le (chartSubring_le_integer C₂ ν.2)
-      exact mul_le_one₀ (by exact_mod_cast this) (norm_nonneg _) (hs₀.1 l)
+      exact (mul_le_of_le_one_left (norm_nonneg _) (by exact_mod_cast this)).trans (hs₀.1 l)
   have hν0 : (ν : L) ≠ 0 := fun h => hT.mono.ne_zero (by rw [h]; rfl)
   have hinj : Function.Injective π₀ := evalPoint_injective hs₀ (chartSubring C₂) (chartSubring_le_integer C₂) ν hν0
   have ht : ∀ i, ψ₁ (axisCoordinate A i) = ψ₂ (axisCoordinate A i) := by

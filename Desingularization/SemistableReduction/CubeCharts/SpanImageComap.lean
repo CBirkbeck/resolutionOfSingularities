@@ -37,6 +37,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem span_eq_of_integralClosureIdeal_eq (hL : Desingularization.SemistableReduction.Cubes.LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {R O : Subalgebra k K}
     {I I' : Set K} (hR : Desingularization.LogRegularModels.spanIn R I = I) (hR' : Desingularization.LogRegularModels.spanIn R I' = I') (e : Desingularization.LogRegularModels.integralClosureIdeal R I = Desingularization.LogRegularModels.integralClosureIdeal R I') (hO : IsValuationSubalgebra O)
     (hRO : R ≤ O) : Submodule.span O I = Submodule.span O I' := by

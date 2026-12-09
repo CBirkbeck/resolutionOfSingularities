@@ -20,7 +20,7 @@ theorem mem_of_mem_henselization_of_isGaussTuple {L : IntermediateField k Ω} {u
     obtain ⟨c, hc, hlt⟩ := ((Desingularization.SemistableReduction.ImmediateExtensions.HenselizationClosureDistance.mem_henselization_iff (normValuation Ω) L).1 hy).2 ⟨ε, hε.le⟩ hε
     refine ⟨c, hc, ?_⟩
     have := (NNReal.coe_lt_coe.2 hlt)
-    simp only [normValuation, NormedField.valuation_apply, coe_nnnorm] at this
+    simp only [normValuation, NormedField.valuation_apply, coe_nnNorm] at this
     exact this
   let M : IntermediateField k Ω := L ⊔ adjoin k (range ![u])
   have hM2 : ∀ i, (![u] : Fin 1 → Ω) i ∈ M := fun i => (le_sup_right : adjoin k (range ![u]) ≤ M)

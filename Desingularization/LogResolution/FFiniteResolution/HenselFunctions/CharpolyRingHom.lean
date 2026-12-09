@@ -17,8 +17,7 @@ theorem exists_ringHom_eq_of_isRoot_charpoly {A E F : Type*} [CommRing A] [CommR
   have hw0 : w ≠ 0 := hw.2
   have hmul : ∀ z : F ⊗[A] E, f.baseChange F z = ((1 : F) ⊗ₜ[A] Δ) * z := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | tmul a e => simp [f, LinearMap.baseChange_tmul, Algebra.TensorProduct.tmul_mul_tmul]
     | add x y hx hy => rw [map_add, hx, hy, mul_add]
   set x : F ⊗[A] E := (1 : F) ⊗ₜ[A] Δ - algebraMap F (F ⊗[A] E) μ with hxdef

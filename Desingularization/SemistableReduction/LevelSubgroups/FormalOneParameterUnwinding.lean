@@ -13,7 +13,7 @@ lemma exists_eq_pow_of_coeff_ne_zero (p : ℕ) [Fact p.Prime] {κ : Type u} [Fie
     (h : Desingularization.PolydiscAutomorphisms.AdditiveSubstitution.substXAddAlgHom κ f = Desingularization.PolydiscAutomorphisms.AdditiveSubstitution.substXZeroAlgHom κ f + Desingularization.PolydiscAutomorphisms.AdditiveSubstitution.substXOneAlgHom κ f) : ∀ n, PowerSeries.coeff n f ≠ 0 → ∃ e, n = p ^ e := by
   intro n hn
   by_contra hne
-  push_neg at hne
+  push Not at hne
   obtain ⟨h0, h1⟩ := Desingularization.PolydiscAutomorphisms.AdditiveSubstitution.coeff_eq_zero_of_substXAddAlgHom_eq_add f h
   rcases Nat.eq_zero_or_pos n with rfl | hpos
   · exact hn h0
@@ -60,7 +60,7 @@ theorem unwindingFormalOneParameter_of_prime_of_additiveUnwinding (p : ℕ) [Fac
     rcases Nat.lt_or_ge (a : ℕ) l with h | h
     · rw [hψUT.2 a l h, map_zero]
     · have : a = l := Fin.ext (by omega)
-      subst this; rw [hψUT.1 a, PowerSeries.coeff_one, if_neg (by omega)]
+      subst this; rw [hψUT.1 a, PowerSeries.coeff_one, ite_eq_right (by omega)]
   have hSc : ∀ x ∈ S, ∀ y ∈ S, x * y = y * x := by
     rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩; exact Desingularization.PolydiscAutomorphisms.AdditiveSubstitution.mul_comm_of_mul_eq_choose_smul ψc hitc _ _
   have hS : ∀ x ∈ S, IsOfLevel 1 x ∧ x ^ p = 0 := by
@@ -88,7 +88,7 @@ theorem unwindingFormalOneParameter_of_prime_of_additiveUnwinding (p : ℕ) [Fac
       have e1 : PowerSeries.coeff n ((1 : Matrix (Fin M) (Fin M) (PowerSeries κ)) a l) = 0 := by
         by_cases h : a = l <;> simp [Matrix.one_apply, h, PowerSeries.coeff_one, hn0]
       rw [e1, zero_add]
-      simp only [β, PowerSeries.coeff_mk, dif_neg hn0]
+      simp only [β, PowerSeries.coeff_mk, dite_eq_right hn0]
       have h := congrArg (fun x : W => (x : Matrix (Fin M) (Fin M) κ) a l) (bas.sum_repr ⟨ψc n, hmemW n hn0⟩)
       simp only [Submodule.coe_sum, Submodule.coe_smul, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul] at h
       rw [h]; rfl
@@ -118,12 +118,12 @@ theorem unwindingFormalOneParameter_of_prime_of_additiveUnwinding (p : ℕ) [Fac
   refine ⟨M₀, fun Nn hNn m σ J _ hStab hs0 hsne hdiv => ?_⟩
   obtain ⟨m', χ, -, -, hfac⟩ := hM₀ Nn hNn
   let fP : Fin m → Fin m → MvPolynomial (Fin N) κ := fun a l =>
-    bind₁ (fun z : Fin M × Fin M => Pent z.1 z.2) (σ a l)
+    aeval (fun z : Fin M × Fin M => Pent z.1 z.2) (σ a l)
   have hfP : ∀ a l, aeval t (fP a l) = aeval (fun z : Fin M × Fin M => ψ z.1 z.2) (σ a l) := by
     intro a l
     have e : (fun i : Fin M × Fin M => aeval t (Pent i.1 i.2)) = fun z => ψ z.1 z.2 :=
       funext fun z => by rw [← ht]; rfl
-    simp only [fP]; rw [aeval_bind₁, e]
+    simp only [fP]; rw [comp_aeval_apply, e]
   choose f' hf' using fun a l => (hfac (fP a l) (by
     intro n hn; rw [hfP] at hn; exact hdiv a l n hn)).exists
   let Ψ : MvPolynomial (Fin m') κ →ₐ[κ] PowerSeries κ := aeval fun l => additivePolyEval p (χ l) t

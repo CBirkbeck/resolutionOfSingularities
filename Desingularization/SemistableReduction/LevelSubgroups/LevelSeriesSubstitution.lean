@@ -12,25 +12,32 @@ variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedFi
   {t : Fin n → K} {hj : j ≤ n} (Y : LevelData p η t j hj .top) {U : FrameSetting k p η j} {F : OrthonormalFlagFrame Y.T.toTangentSetting}
   (Fr : U.DerivedFrom Y.T.toTangentSetting F)
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma constantCoeff_levelSeries (m : Fin j) : constantCoeff (Y.w m) = 0 := (Y.st.quot.1 m).2
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasSubst_levelSeries : HasSubst Y.w := hasSubst_of_constantCoeff_zero (constantCoeff_levelSeries Y)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_extendVars (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : constantCoeff (extendVars hj f) = constantCoeff f := by
   have h0 : SupportInBase j (0 : Fin n →₀ ℕ) := fun m hm => by simp at hm
-  rw [← coeff_zero_eq_constantCoeff_apply, coeff_extendVars, if_pos h0,
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_extendVars, ite_eq_left h0,
     ← coeff_zero_eq_constantCoeff_apply]
   congr 1; ext m; simp [restrictBase]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasSubst_extendVars_levelSeries : HasSubst (fun i => extendVars hj (Y.w i)) :=
   hasSubst_of_constantCoeff_zero fun i => by rw [constantCoeff_extendVars, constantCoeff_levelSeries]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasSubst_coordSeries : HasSubst Y.c := hasSubst_of_constantCoeff_zero fun m => (Y.c_int m).2
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma extendVars_subst_levelSeries (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : extendVars hj (subst Y.w G) = subst (fun i => extendVars hj (Y.w i)) G := by
   unfold extendVars
   rw [subst_comp_subst_apply (hasSubst_levelSeries Y) (hasSubst_X_castLE hj)]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma subst_setting_toDisc (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : subst Y.T.st G = subst Y.c (extendVars hj (subst Y.w G)) := by
   rw [extendVars_subst_levelSeries, subst_comp_subst_apply (hasSubst_extendVars_levelSeries Y) (hasSubst_coordSeries Y)]
   congr 1; funext i; exact Y.w_eq i
@@ -38,9 +45,10 @@ lemma subst_setting_toDisc (G : Desingularization.NonarchimedeanAnalysis.Polydis
 variable (hw : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism Y.w)
 include hw
 
+omit [Fact (Nat.Prime p)] [CharP P p] hw in
 lemma comp_levelSeries_eq_subst (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp Y.w G = subst Y.w G := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (constantCoeff_levelSeries Y) G
 
-include Fr in
+include U in
 lemma eq_zero_of_subst_coordSeries_extendVars_eq_zero {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) (h : subst Y.c (extendVars hj F) = 0) : F = 0 := by
   have := completeSpace_of_frameSetting U
   obtain ⟨winv, hwinv, h1, h2⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_inverse_of_isPolydiscAutomorphism hw
@@ -55,16 +63,16 @@ lemma eq_zero_of_subst_coordSeries_extendVars_eq_zero {F : Desingularization.Non
   have hG : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs G := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp ha2' hρ0 hρ1.le hF
   have hFG : F = Desingularization.NonarchimedeanAnalysis.Polydisc.comp Y.w G := by
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_comp ha1' ha2' hρ0 hρ1 hF]; simp only [h1]; exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self F).symm
-  have hst : subst Y.T.st G = 0 := by rw [subst_setting_toDisc, ← comp_levelSeries_eq_subst Y hw, ← hFG, h]
+  have hst : subst Y.T.st G = 0 := by rw [subst_setting_toDisc, ← comp_levelSeries_eq_subst Y, ← hFG, h]
   have hG0 : G = 0 := by
     have := Y.T.st_iso G hG
     rw [hst, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_zero] at this
     exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_supNorm_eq_zero hG this.symm
   rw [hFG, hG0, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero]
 
-omit hw in
+omit hw [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasBoundedCoeffs_fiberCoeff_taylorCompleted (x' : Y.KKj) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (frameCoeff hj (Y.tayj x') 0) :=
-  ⟨‖x'‖, fun J => Y.tayj_le x' _⟩
+  ⟨‖x'‖, fun _ => Y.tayj_le x' _⟩
 
 include Fr in
 theorem fiberCoeff_taylorCompleted_eq_comp_taylor (hKj : Y.Kj = Y.T.K')
@@ -87,8 +95,8 @@ theorem fiberCoeff_taylorCompleted_eq_comp_taylor (hKj : Y.Kj = Y.T.K')
   have hb2 : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp Y.w ((U.taylor x : U.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp ha hρ0 hρ1.le (isBounded_taylor U x)
   have key : subst Y.c (extendVars hj (frameCoeff hj (Y.tayj x') 0 - Desingularization.NonarchimedeanAnalysis.Polydisc.comp Y.w ((U.taylor x : U.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))) = 0 := by
     rw [extendVars_sub, ← coe_substAlgHom (hasSubst_coordSeries Y), map_sub, coe_substAlgHom, ← h4, ← h3, ← h1, hc, h2,
-      subst_setting_toDisc, comp_levelSeries_eq_subst Y hw, sub_self]
-  exact sub_eq_zero.1 (eq_zero_of_subst_coordSeries_extendVars_eq_zero Y Fr hw (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hb1 hb2) key)
+      subst_setting_toDisc, comp_levelSeries_eq_subst Y, sub_self]
+  exact sub_eq_zero.1 (eq_zero_of_subst_coordSeries_extendVars_eq_zero (U := U) Y hw (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hb1 hb2) key)
 
 end
 end Desingularization.SemistableReduction.AnalyticFrames.CloseSubgroup

@@ -88,12 +88,12 @@ lemma exists_eq_sum_range_mul_pow_of_iterate_eq_zero (hd : ∀ x ∈ S, d x ∈ 
         natCast_invModNat_mul (a + 1) (by omega) (by omega), one_mul]
     refine ⟨fun a => if a = 0 then f - g else ((invModNat p a : ℕ) : A) * e (a - 1), fun a => ?_, ?_⟩
     · by_cases ha : a = 0
-      · simp only [ha, if_true]
+      · simp only [ha, ite_true]
         exact ⟨sub_mem hf hgS, by rw [map_sub, hdg, sub_self]⟩
-      · simp only [ha, if_false]
+      · simp only [ha, ite_false]
         exact ⟨mul_mem (natCast_mem S _) (he _).1, map_natCast_mul_of_map_eq_zero d _ (he _).2 _⟩
     · rw [Finset.sum_range_succ']
-      simp only [Nat.add_one_ne_zero, if_false, if_true, Nat.add_sub_cancel, pow_zero, mul_one]
+      simp only [Nat.add_one_ne_zero, ite_false, ite_true, Nat.add_sub_cancel, pow_zero, mul_one]
       rw [← hg]; ring
 
 end
@@ -108,14 +108,14 @@ theorem exists_eq_sum_mul_pow_of_iterate_eq_zero {A : Type*} [CommRing A] {p : �
   exact hf'
 
 theorem eq_zero_of_sum_mul_pow_eq_zero {A : Type*} [CommRing A] {p : ℕ} [Fact p.Prime] [CharP A p] (S : Subring A) (d : A →+ A)
-    (hd : ∀ x ∈ S, d x ∈ S) (hleib : ∀ x ∈ S, ∀ y ∈ S, d (x * y) = d x * y + x * d y)
+    (_ : ∀ x ∈ S, d x ∈ S) (hleib : ∀ x ∈ S, ∀ y ∈ S, d (x * y) = d x * y + x * d y)
     (y : A) (hy : y ∈ S) (hdy : d y = 1) (c : Fin p → A) (hc : ∀ a, c a ∈ S ∧ d (c a) = 0)
     (h : ∑ a, c a * y ^ (a : ℕ) = 0) : c = 0 := by
   let c' : ℕ → A := fun n => if hn : n < p then c ⟨n, hn⟩ else 0
   have hc' : ∀ a, c' a ∈ S ∧ d (c' a) = 0 := fun a => by
     by_cases ha : a < p
-    · simp only [c', ha, dif_pos]; exact hc _
-    · simp only [c', ha, dif_neg, not_false_eq_true]; exact ⟨S.zero_mem, map_zero d⟩
+    · simp only [c', ha, dite_eq_left]; exact hc _
+    · simp only [c', ha, dite_eq_right, not_false_eq_true]; exact ⟨S.zero_mem, map_zero d⟩
   have hsum : ∑ a ∈ Finset.range p, c' a * y ^ a = 0 := by
     rw [← Fin.sum_univ_eq_sum_range (fun a => c' a * y ^ a), ← h]
     refine Finset.sum_congr rfl fun a _ => ?_

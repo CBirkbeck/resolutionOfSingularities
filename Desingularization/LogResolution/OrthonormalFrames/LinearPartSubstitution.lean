@@ -12,12 +12,13 @@ variable {m : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 noncomputable def linearPart (ρ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : Matrix (Fin m) (Fin m) P :=
   Matrix.of fun a b => coeff (Finsupp.single b 1) (ρ a)
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_monomialSubst_eq_zero {ρ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h0 : ∀ a, constantCoeff (ρ a) = 0)
     (d : Fin m →₀ ℕ) (b : Fin m) (hd : ∀ a, d ≠ Finsupp.single a 1) :
     coeff (Finsupp.single b 1) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst ρ d) = 0 := by
   by_cases hd0 : d = 0
   · subst hd0
-    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, if_neg]
+    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, ite_eq_right]
     exact Finsupp.single_ne_zero.2 one_ne_zero
   · apply Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 d
     rw [Finsupp.degree_single]
@@ -29,6 +30,7 @@ lemma coeff_single_monomialSubst_eq_zero {ρ : Fin m → Desingularization.Nonar
       exact hd a rfl
     omega
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_subst {ρ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h0 : ∀ a, constantCoeff (ρ a) = 0)
     (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) (b : Fin m) :
     coeff (Finsupp.single b 1) (subst ρ f) =
@@ -47,6 +49,7 @@ lemma coeff_single_subst {ρ : Fin m → Desingularization.NonarchimedeanAnalysi
       rw [show (d.prod fun s e => ρ s ^ e) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst ρ d from rfl,
         coeff_single_monomialSubst_eq_zero h0 d b (fun a h => hne a h.symm), smul_zero])
 
+omit [IsUltrametricDist P] in
 lemma linearPart_subst {σ τ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h0 : ∀ a, constantCoeff (σ a) = 0) :
     linearPart (fun l => subst σ (τ l)) = linearPart τ * linearPart σ := by
   ext l b
@@ -54,10 +57,12 @@ lemma linearPart_subst {σ τ : Fin m → Desingularization.NonarchimedeanAnalys
   simp only [linearPart, Matrix.of_apply]
   exact coeff_single_subst h0 (τ l) b
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_formalPartialDeriv (b : Fin m) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : constantCoeff (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f) = coeff (Finsupp.single b 1) f := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]
   simp
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_jacobian (ρ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian ρ) = (linearPart ρ).det := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   rw [RingHom.map_det]
@@ -75,6 +80,7 @@ lemma hasIntegralCoeffs_subst {ρ : Fin m → Desingularization.NonarchimedeanAn
   have hA : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 ρ := fun a => ⟨hi a, by rw [h0, norm_zero]⟩
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasIntegralCoeffs_iff_isCoeffBoundedPow.2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isCoeffBoundedPow_comp hA le_rfl zero_le_one zero_le_one (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasIntegralCoeffs_iff_isCoeffBoundedPow.1 hf))
 
+omit [IsUltrametricDist P] in
 lemma linearPart_eq_one_of_subst_eq {F ρ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h0 : ∀ a, constantCoeff (ρ a) = 0)
     (hF : ∀ l, F l = subst ρ (F l)) (hdet : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian F) ≠ 0) : linearPart ρ = 1 := by
   have hA : linearPart F * 1 = linearPart F * linearPart ρ := by

@@ -8,6 +8,7 @@ variable {E : Type*} [Field E] (p : ℕ) [Fact p.Prime]
 
 def exponentFinsupp {r : ℕ} (k : Fin r → Fin p) : Fin r →₀ ℕ := Finsupp.equivFunOnFinite.symm (fun j => (k j : ℕ))
 
+omit [Fact (Nat.Prime p)] in
 theorem exponentFinsupp_injective {r : ℕ} : Function.Injective (exponentFinsupp p (r := r)) := by
   intro k k' h
   funext j
@@ -45,6 +46,7 @@ theorem eq_zero_of_aeval_eq_zero_of_linearIndependent_truncMonomial {S : Type*} 
 def truncatedShiftPoly {r : ℕ} (b : Fin r → E) (a : (Fin r → Fin p) → E) : MvPolynomial (Fin r) E :=
   ∑ k, C (a k) * ∏ j, (C (b j) + X j) ^ (k j : ℕ)
 
+omit [Fact (Nat.Prime p)] in
 theorem degreeOf_truncatedShiftPoly_le {r : ℕ} (b : Fin r → E) (a : (Fin r → Fin p) → E) (i : Fin r) :
     degreeOf i (truncatedShiftPoly p b a) ≤ p - 1 := by
   classical
@@ -59,11 +61,11 @@ theorem degreeOf_truncatedShiftPoly_le {r : ℕ} (b : Fin r → E) (a : (Fin r �
       rw [degreeOf_C, degreeOf_X]
       simp
     split_ifs with h
-    · rw [if_pos h] at h2
+    · rw [ite_eq_left h] at h2
       calc (k j : ℕ) * degreeOf i (C (b j) + X j : MvPolynomial (Fin r) E) ≤ (k j : ℕ) * 1 :=
             Nat.mul_le_mul_left _ h2
         _ = _ := mul_one _
-    · rw [if_neg h] at h2
+    · rw [ite_eq_right h] at h2
       rw [Nat.le_zero.1 h2, mul_zero]
   calc ∑ j, degreeOf i ((C (b j) + X j) ^ (k j : ℕ)) ≤ ∑ j, (if i = j then (k j : ℕ) else 0) :=
         Finset.sum_le_sum fun j _ => h1 j
@@ -94,11 +96,11 @@ theorem coeff_eq_zero_of_truncatedShiftPoly_eq_C {r : ℕ} (b : Fin r → E) (a 
   have h2 : coeff (exponentFinsupp p k) (aeval σ (truncatedShiftPoly p b a)) = a k := by
     rw [h1, coeff_sum]
     simp only [coeff_C_mul, coeff_monomial]
-    rw [Finset.sum_eq_single k (fun k' _ hk' => by rw [if_neg (fun h => hk' (exponentFinsupp_injective p h)), mul_zero])
+    rw [Finset.sum_eq_single k (fun k' _ hk' => by rw [ite_eq_right (fun h => hk' (exponentFinsupp_injective p h)), mul_zero])
       (by simp)]
     simp
   have h3 : coeff (exponentFinsupp p k) (aeval σ (C c0 : MvPolynomial (Fin r) E)) = 0 := by
-    rw [aeval_C, algebraMap_eq, coeff_C, if_neg]
+    rw [aeval_C, algebraMap_eq, coeff_C, ite_eq_right]
     intro h0
     apply hk
     apply exponentFinsupp_injective p

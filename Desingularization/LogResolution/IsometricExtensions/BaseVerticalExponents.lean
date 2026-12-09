@@ -89,11 +89,11 @@ lemma sum_antidiagonal_eq_sum_base_vertical {R : Type*} [AddCommMonoid R] (K : F
   refine Finset.sum_nbij' (fun x => ((verticalExponent j x.1, verticalExponent j x.2), (baseExponent hj x.1, baseExponent hj x.2)))
     (fun w => (combineExponents hj w.2.1 w.1.1, combineExponents hj w.2.2 w.1.2)) ?_ ?_ ?_ ?_ ?_
   · intro x hx
-    simp only [Finset.mem_coe, Finset.HasAntidiagonal.mem_antidiagonal, Finset.mem_product] at hx ⊢
+    simp only [Finset.HasAntidiagonal.mem_antidiagonal, Finset.mem_product] at hx ⊢
     rw [← verticalExponent_add, ← baseExponent_add, hx]
     exact ⟨rfl, rfl⟩
   · intro w hw
-    simp only [Finset.mem_coe, Finset.HasAntidiagonal.mem_antidiagonal, Finset.mem_product] at hw ⊢
+    simp only [Finset.HasAntidiagonal.mem_antidiagonal, Finset.mem_product] at hw ⊢
     rw [combineExponents_add, hw.1, hw.2, combineExponents_baseExponent_verticalExponent]
   · intro x _
     simp [combineExponents_baseExponent_verticalExponent]

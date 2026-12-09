@@ -173,6 +173,7 @@ theorem isNormalAffineChart_sectionImageSubalgebra (hN : ∀ x, IsIntegrallyClos
     (hU : IsAffineOpen U) (h : genericPoint S ∈ U) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (sectionImageSubalgebra M U h) :=
   ⟨sectionImageSubalgebra_fg M hU h, isFractionField_sectionImageSubalgebra M hU h, mem_sectionImageSubalgebra_of_isIntegral M hN hU h⟩
 
+omit [IsIntegral S] in
 theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x ∈ U := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ

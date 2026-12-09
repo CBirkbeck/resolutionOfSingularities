@@ -97,9 +97,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   unfold UntiltPoint.seminorm
   by_cases hf : f ∈ P.R
   · have hf' : ι f ∈ P'.R := by rw [hR] at hf; exact hf
-    rw [dif_pos hf, dif_pos hf', hη f hf hf', untiltNorm_cast e]
+    rw [dite_eq_left hf, dite_eq_left hf', hη f hf hf', untiltNorm_cast e]
   · have hf' : ι f ∉ P'.R := by rw [hR] at hf; exact hf
-    rw [dif_neg hf, dif_neg hf']
+    rw [dite_eq_right hf, dite_eq_right hf']
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RestrictionToBase.map_mem_of_restrict {ι : K →ₐ[k] K'} {P' : UntiltPoint V k K' tt} {P : UntiltPoint V k K tt} (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltRestrictsTo ι P' P) {f : K}
     (hf : f ∈ P.R) : ι f ∈ P'.R := by
@@ -140,7 +140,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RestrictionToBase.toFun_mul (hCy : UntiltFieldIsValued V) (P : UntiltPoint V k K tt) {x y : K} (hx : x ∈ P.R) (hy : y ∈ P.R) :
     P.seminorm (x * y) = P.seminorm x * P.seminorm y := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (P.R.mul_mem hx hy), dif_pos hx, dif_pos hy]
+  rw [dite_eq_left (P.R.mul_mem hx hy), dite_eq_left hx, dite_eq_left hy]
   have : (⟨x * y, P.R.mul_mem hx hy⟩ : P.R) = ⟨x, hx⟩ * ⟨y, hy⟩ := rfl
   rw [this, map_mul, (hCy P.ξ P.dist).2.2.1]
   push_cast; rfl
@@ -148,7 +148,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RestrictionToBase.toFun_add_le_max (hCy : UntiltFieldIsValued V) (P : UntiltPoint V k K tt) {x y : K} (hx : x ∈ P.R) (hy : y ∈ P.R) :
     P.seminorm (x + y) ≤ max (P.seminorm x) (P.seminorm y) := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (P.R.add_mem hx hy), dif_pos hx, dif_pos hy]
+  rw [dite_eq_left (P.R.add_mem hx hy), dite_eq_left hx, dite_eq_left hy]
   have : (⟨x + y, P.R.add_mem hx hy⟩ : P.R) = ⟨x, hx⟩ + ⟨y, hy⟩ := rfl
   rw [this, map_add]
   have h := (hCy P.ξ P.dist).2.2.2.1 (P.η ⟨x, hx⟩) (P.η ⟨y, hy⟩)
@@ -219,6 +219,7 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable {V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O} {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [Fact (BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.RestrictionToBase.liesOver_restrictToBase {n : ℕ} {P₁ : UntiltPoint V k (T.Kf n) tt} {P₀ : UntiltPoint V k (T.Kf 0) tt} {g : LocalSeminorm k (T.Kf n)}
     (ho : P₁.LiesOver g) (hr : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltRestrictsTo (baseEmbedding T n) P₁ P₀) : P₀.LiesOver (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.restrictToBase T n g) := by
   obtain ⟨h1, h2⟩ := restrictToBase_point_and_toFun T n g

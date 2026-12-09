@@ -13,7 +13,7 @@ theorem logMonomial_single (j : Fin c) : logMonomial e y ν (0, Pi.single j 1, 0
   simp only [logMonomial, laurentMonomial_zero, one_mul, zpow_zero, mul_one]
   rw [Finset.prod_eq_single j]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro b _ hb; simp [hb]
   · simp
 theorem logMonomial_eq_zpow (n : ℤ) : logMonomial e y ν (0, 0, n) = ν ^ n := by simp [logMonomial, laurentMonomial_zero]
 end
@@ -79,6 +79,6 @@ theorem logMonomial_mem_nonUnits (hy0 : ∀ j, C.y j ≠ 0) {x : ExponentLattice
     refine ⟨by simpa using hx.1, fun j' => ?_⟩
     by_cases hjj : j' = j
     · subst hjj; simp; omega
-    · simp [Pi.single_apply, hjj]; exact hx.2 j'
+    · simp [hjj]; exact hx.2 j'
 
 end Desingularization.SemistableReduction.BallFamilies.HomogeneousLogCoordinates

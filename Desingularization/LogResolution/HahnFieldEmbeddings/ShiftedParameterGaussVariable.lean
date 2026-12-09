@@ -14,6 +14,7 @@ variable {κg : Subfield Ω} [Desingularization.LogResolution.IsPerfectPrimeFiel
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem shiftedParameter_mul_gaussVariable (Z : GaussExtension Y) (j : Fin Z.m) (c : Fin X.e → Polynomial k) (i : Fin X.e) :
     shiftedParameter Z j c i * Y.u = Y.s' i - constantsAtRatio Z j c i := by
   have hu : Y.u ≠ 0 := LocalHenselizationCharts.gaussVariable_ne_zero Y
@@ -21,8 +22,9 @@ theorem shiftedParameter_mul_gaussVariable (Z : GaussExtension Y) (j : Fin Z.m) 
   rw [variables_zero, variables_succ, sub_mul, div_mul_cancel₀ _ hu, div_mul_cancel₀ _ hu]
   rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_le_one_and_norm_sub_arrowParameterValues_lt_one (Z : GaussExtension Y) (j : Fin Z.m) (c : Fin X.e → Polynomial k) (π₁ π₁' : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω)
-    (hπ₁ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π₁) (hπ₁' : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π₁') (hInUnitBall : IsInUnitBallOf Z.R₁.x π₁ π₁')
+    (hπ₁ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π₁) (_ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π₁') (hInUnitBall : IsInUnitBallOf Z.R₁.x π₁ π₁')
     (hπ₁a : ∀ i (f : centerSubalgebraSupAdjoin Z.R₁ a), (f : Ω) = a i → π₁ f = a i)
     (hu : Y.u ∈ centerSubalgebraSupAdjoin Z.R₁ a) (hπ₁u : π₁ ⟨Y.u, hu⟩ = Y.u) (q : Ω) (hq : π₁' ⟨Y.u, hu⟩ = q)
     (hd0 : ∀ i, ‖arrowParameterValues Y (constantsAtRatio Z j c) i‖ ≤ 1) (v : Fin (N + X.e) → Ω)

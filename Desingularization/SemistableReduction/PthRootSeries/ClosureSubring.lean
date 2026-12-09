@@ -21,8 +21,8 @@ lemma eq_C_of_forall_exists_pow_char_pow_eq (ψ : A →+* PowerSeries Q) (ι : A
     obtain ⟨g, hg⟩ := hX
     have hψ : ψ y = PowerSeries.C (ι y) + PowerSeries.X * g := by rw [← hg]; ring
     rw [map_pow, hψ, add_pow_char_pow, mul_pow, ← map_pow, PowerSeries.coeff_C,
-      if_neg hd.ne', map_add, PowerSeries.coeff_C, if_neg hd.ne', zero_add,
-      PowerSeries.coeff_X_pow_mul', if_neg (not_le.2 (Nat.lt_pow_self hp.out.one_lt))]
+      ite_eq_right hd.ne', map_add, PowerSeries.coeff_C, ite_eq_right hd.ne', zero_add,
+      PowerSeries.coeff_X_pow_mul', ite_eq_right (not_le.2 (Nat.lt_pow_self hp.out.one_lt))]
 
 end
 

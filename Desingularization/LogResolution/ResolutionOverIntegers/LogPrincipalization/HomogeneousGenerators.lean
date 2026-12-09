@@ -6,6 +6,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_isUnitIn_mul {R : Subalgebra k K} {x y : K} (h : IsUnitIn R (x * y)) (hx : x ∈ R) (hy : y ∈ R) : IsUnitIn R x := by
   obtain ⟨-, h0, hi⟩ := h
   refine ⟨hx, left_ne_zero_of_mul h0, ?_⟩

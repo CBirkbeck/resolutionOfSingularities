@@ -96,6 +96,7 @@ variable {mm : ℕ} {tt : Fin mm → k}
 variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F} {i r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.boundaryIdeal_subset_spanIn_cubeVariable {Rc : Subalgebra k (T.Kf (i+2))} (hRc : Rc ∈ (T.X' (i+2)).F.X) :
     (T.X' (i+2)).F.π Rc ⊆ spanIn Rc {T.μ (i+1)} := by
   have hc := T.isCubeOf (i+1)
@@ -103,6 +104,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hmem : Rc ∈ cube (T.X' (i+1)).F.X (T.X' (i+1)).F.π 1 (T.μ (i+1)) := hc.2.2.1 ▸ hRc
   exact (pullToExtension_subset_idealPow_one _ _ _).trans hmem.2
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.boundaryIdeal_subset_spanIn_cubeVariableImage (S : Subalgebra k D.K₂) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.boundaryIdeal D S ⊆ spanIn S {cubeVariableImage D} := by
   apply pullback_subset_spanIn_singleton
   intro R₀ hR₀ _
@@ -113,10 +115,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   intro Rc' hRc' _
   exact boundaryIdeal_subset_spanIn_cubeVariable hRc'
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.mem_of_mem_spanIn_singleton {S : Subalgebra k D.K₂} {x f : D.K₂} (hx : x ∈ S) (hf : f ∈ spanIn S {x}) : f ∈ S := by
   obtain ⟨a, ha, rfl⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.mem_spanIn_singleton.1 hf
   exact S.mul_mem ha hx
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.cubeVariableImage_mem_boundaryMonoid [FaithfulSMul k D.K₂] {S : Subalgebra k D.K₂} (hS : ∃ R₀ ∈ D.X2.F.X, Dominates S R₀) :
     cubeVariableImage D ∈ boundaryMonoid (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.boundaryIdeal D) S := by
   obtain ⟨R₀, hR₀, hd⟩ := hS
@@ -124,6 +128,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨hμ, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.torsorMu_ne_zero D, fun f hf => ⟨mem_of_mem_spanIn_singleton D hμ (boundaryIdeal_subset_spanIn_cubeVariableImage D S hf), 1, ?_⟩⟩
   rw [pow_one]; exact boundaryIdeal_subset_spanIn_cubeVariableImage D S hf
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.mem_boundaryMonoid_of_boundaryIdeal_eq_spanIn [FaithfulSMul k D.K₂] {S : Subalgebra k D.K₂} (hS : ∃ R₀ ∈ D.X2.F.X, Dominates S R₀) {g : D.K₂}
     (hg : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.boundaryIdeal D S = spanIn S {g}) : g ∈ boundaryMonoid (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.boundaryIdeal D) S := by
   obtain ⟨R₀, hR₀, hd⟩ := hS

@@ -14,8 +14,8 @@ theorem truncatedDegreeWeight_antitone (n : ℕ) : Antitone (truncatedDegreeWeig
   intro a b hab
   unfold truncatedDegreeWeight
   by_cases hb : b ≤ n
-  · rw [if_pos hb, if_pos (hab.trans hb)]
-  · rw [if_neg hb]
+  · rw [ite_eq_left hb, ite_eq_left (hab.trans hb)]
+  · rw [ite_eq_right hb]
     split_ifs <;> norm_num
 
 theorem truncatedDegreeWeight_nonneg (n e : ℕ) : 0 ≤ truncatedDegreeWeight n e := by
@@ -34,13 +34,13 @@ theorem mem_upperBounds_truncatedTaylorCoeffs_iff (F : Desingularization.LogRegu
   constructor
   · intro hub R hR L τ h0 h1 f hf d
     by_cases hd : Finsupp.degree d ≤ n
-    · rw [truncatedDegreeWeight, if_pos hd, mul_one]
+    · rw [truncatedDegreeWeight, ite_eq_left hd, mul_one]
       exact hub ⟨R, hR, L, τ, h0, h1, f, hf, d, hd, rfl⟩
-    · rw [truncatedDegreeWeight, if_neg hd, mul_zero]
+    · rw [truncatedDegreeWeight, ite_eq_right hd, mul_zero]
       exact hM
   · rintro hB t ⟨R, hR, L, τ, h0, h1, f, hf, d, hd, rfl⟩
     have := hB R hR L τ h0 h1 f hf d
-    rwa [truncatedDegreeWeight, if_pos hd, mul_one] at this
+    rwa [truncatedDegreeWeight, ite_eq_left hd, mul_one] at this
 
 theorem mem_upperBounds_powWeightedTaylorCoeffs_iff (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) (s J : Desingularization.LogRegularModels.IdealSheaf k K) (r : ℝ) (w : Desingularization.LogRegularModels.SeminormPoint k K) (M : ℝ) :
     M ∈ upperBounds {t | ∃ R, IsCenterOnNormalizedBlowup F s w R ∧ HasLogTaylorExpansion (Desingularization.LogRegularModels.pullback F.X F.π) R fun _ τ =>
@@ -90,6 +90,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeHasseNormsBallSupremaEq_of_cubeGoodnessPullback (hV : NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) (hCubeBlowupLiesOverBlowup : CubeBlowupLiesOverBlowup k) (hQF : CubeRestrictionOfPoints k) (hQP : CubePullbackIdeals k) (hCubeTaylorMapsSubstitution : CubeTaylorMapsSubstitution k)
     (hCubeGoodnessPullback : CubeGoodnessPullback k) (hT : LogCharts.ExistsUniqueTaylorMapAtPoint k) (hLogChartBallPresentation : LogChartBallPresentationProperties k) : CubeHasseNormsBallSupremaEq k := by
   intro A B i ι _ v N hc s hs u hu w hr hGd J hJ

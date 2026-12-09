@@ -9,7 +9,7 @@ universe u
 
 theorem existsEvalAtPolydiscPoint (k : Type u) [CommRing k] [IsLocalRing k] : ExistsEvalAtPolydiscPoint k := by
   intro K K' _ _ _ _ _ _ _ _ p _ O _ _ _ V κ _ _ red e₀ mt s₀ t₀ φ₀ _ _ _ F₀ N l X' _ P _ S q hq ξ hξ hΦ
-  haveI := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V ξ hξ).2.1
+  have := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V ξ hξ).2.1
   obtain ⟨φS, hφS⟩ : ∃ φS : S.c.S →+* UntiltField V ξ,
       ∀ s, φS s = algebraMap (UntiltRing V ξ) (UntiltField V ξ) (Ideal.Quotient.mk _ (q.2.1 (S.J s))) :=
     ⟨(algebraMap (UntiltRing V ξ) (UntiltField V ξ)).comp ((Ideal.Quotient.mk _).comp (q.2.1.toRingHom.comp S.J)),
@@ -45,7 +45,7 @@ theorem existsEvalAtPolydiscPoint (k : Type u) [CommRing k] [IsLocalRing k] : Ex
     obtain ⟨hR, hη⟩ := S.tilt i
     apply S.vne i
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-    rw [dif_pos hR, hη, hb, WittVector.teichmuller_zero, map_zero, map_zero]
+    rw [dite_eq_left hR, hη, hb, WittVector.teichmuller_zero, map_zero, map_zero]
     exact_mod_cast ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V P.ξ P.dist).2.2.2.2.1 0).mpr rfl
   obtain ⟨e, heC, heX⟩ := exists_laurentSubalgebra_lift S.c.A (boundaryMonomial S.c) X'.v hπK X'.indep φA w hπ0 hw0
   refine ⟨e.comp (Subalgebra.inclusion (laurentSubalgebra_eq S.c X'.v).le).toRingHom, ?_, ?_⟩

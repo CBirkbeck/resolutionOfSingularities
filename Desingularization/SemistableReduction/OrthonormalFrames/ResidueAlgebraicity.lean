@@ -21,7 +21,7 @@ lemma charP_residueFractionField : CharP (ResidueFractionField σ Q) p := by
   rw [← map_natCast (reduction σ Q), h0, map_zero]
 
 lemma charP_subfield (S : Subfield (ResidueFractionField σ Q)) : CharP S p := by
-  haveI := charP_residueFractionField (σ := σ) (Q := Q) (p := p)
+  have := charP_residueFractionField (σ := σ) (Q := Q) (p := p)
   refine (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 ?_
   exact S.subtype.injective (by rw [map_natCast, map_zero]; exact CharP.cast_eq_zero _ p)
 
@@ -58,7 +58,7 @@ theorem isAlgebraic_residue_of_algebraicIndependent (T : HullSetting p η n n' j
   have hc₁P : ((c₁ : T.K') : P) ≠ 0 := fun h => hc₁ (Subtype.ext h)
   set F' := c₁⁻¹ • F with hF'
   have hF'c : ∀ I, MvPolynomial.coeff I F' = c₁⁻¹ * MvPolynomial.coeff I F := fun I =>
-    MvPolynomial.coeff_smul _ _ _
+    AddMonoidAlgebra.coeff_smul_apply _ _ _
   have hF'1 : ∀ I, ‖((MvPolynomial.coeff I F' : T.K') : P)‖ ≤ 1 := fun I => by
     rw [hF'c, Subfield.coe_mul, Subfield.coe_inv, norm_mul, norm_inv]
     by_cases hI : I ∈ F.support
@@ -108,8 +108,8 @@ theorem isAlgebraic_residue_of_algebraicIndependent (T : HullSetting p η n n' j
   have hI₁F' : I₁ ∈ F'.support := MvPolynomial.mem_support_iff.2 (by rw [hF'I]; exact one_ne_zero)
   have hcoef : MvPolynomial.coeff I₁ Fb = ⟨residue T.toTangentSetting E (cK I₁), hmemc I₁⟩ := by
     rw [MvPolynomial.coeff_sum, Finset.sum_eq_single I₁
-      (fun b _ hb => by rw [MvPolynomial.coeff_monomial, if_neg hb])
-      (fun h => absurd hI₁F' h), MvPolynomial.coeff_monomial, if_pos rfl]
+      (fun b _ hb => by rw [MvPolynomial.coeff_monomial, ite_eq_right hb])
+      (fun h => absurd hI₁F' h), MvPolynomial.coeff_monomial, ite_eq_left rfl]
   have hcK1 : cK I₁ = 1 := Subtype.ext (by simp [cK, hF'I])
   have hFbne : Fb ≠ 0 := by
     intro h
@@ -132,7 +132,7 @@ theorem linearIndependent_pow_char [Fact p.Prime] (hp : 0 < p) (T : TangentSetti
     (hb : LinearIndependent (residueSubfield T E T.K' T.le₂) b) :
     LinearIndependent (residueSubfield T E T.K' T.le₂) (fun i => b i ^ p) := by
   classical
-  haveI := charP_residueFractionField (σ := Fin n ⊕ Fin n') (Q := E.Q) (p := p)
+  have := charP_residueFractionField (σ := Fin n ⊕ Fin n') (Q := E.Q) (p := p)
   rw [Fintype.linearIndependent_iff] at hb ⊢
   intro g hg i
   choose x hxK hx hxe using fun i => (g i).2

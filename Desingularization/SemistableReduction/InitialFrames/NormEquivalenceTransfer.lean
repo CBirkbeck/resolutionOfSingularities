@@ -16,12 +16,14 @@ theorem isUltrametricDist_completion (H : Type u) [NormedField H] [IsUltrametric
 section
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
 
+omit [CompleteSpace F] in
 lemma norm_sum_mul_map_le_mul {K₀ : Type u} [NormedField K₀] (ψ : K₀ →+* F) (hψ : ∀ y, ‖ψ y‖ = ‖y‖) {r : ℕ}
     (u : Fin r → F) (z : Fin r → K₀) {δ B : ℝ} (hδ : 0 ≤ δ) (hB : 0 ≤ B) (hu : ∀ s, ‖u s‖ ≤ δ)
     (hz : ∀ s, ‖z s‖ ≤ B) : ‖∑ s, u s * ψ (z s)‖ ≤ δ * B :=
   IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (mul_nonneg hδ hB) fun s _ => by
     rw [norm_mul, hψ]; exact mul_le_mul (hu s) (hz s) (norm_nonneg _) hδ
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 lemma sum_mul_map_eq_sum_mul_sum {K₀ : Type u} [NormedField K₀] (ψ : K₀ →+* F) {r m : ℕ} (c : Fin r → F) (e : Fin m → F)
     (A : Fin m → Fin r → F) (hcA : ∀ s, c s = ∑ i, e i * A i s) (z : Fin r → K₀) :
     ∑ s, c s * ψ (z s) = ∑ i, e i * ∑ s, A i s * ψ (z s) := by

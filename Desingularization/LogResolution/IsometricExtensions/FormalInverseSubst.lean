@@ -19,7 +19,7 @@ lemma coeff_single_one_mul (f g : MvPowerSeries τ R) (m : τ) :
       (f - C cf) * (g - C cg) := by ring
   have hs : Finsupp.single m 1 ≠ 0 := Finsupp.single_ne_zero.2 one_ne_zero
   rw [e, map_add, map_add, map_add, (h1.mul h2) _ (by simp)]
-  simp only [coeff_C_mul, map_sub, coeff_C, if_neg hs]
+  simp only [coeff_C_mul, map_sub, coeff_C, ite_eq_right hs]
   ring
 
 variable {σ : Type} [Fintype σ] [DecidableEq σ]
@@ -40,17 +40,17 @@ lemma coeff_single_one_subst {a : σ → MvPowerSeries τ R} (ha : ∀ i, HasOrd
     · obtain ⟨l, rfl⟩ := exists_eq_single_of_degree_eq_one J (by
         have := (Finsupp.degree_eq_zero_iff J).not.2 hJ0; omega)
       have hs : Finsupp.single l 1 ≠ 0 := Finsupp.single_ne_zero.2 one_ne_zero
-      simp only [hf₂, map_sub, map_sum, coeff_smul, coeff_X, coeff_C, if_neg hs]
+      simp only [hf₂, map_sub, map_sum, coeff_smul, coeff_X, coeff_C, ite_eq_right hs]
       rw [Finset.sum_eq_single l]
       · simp
       · intro b _ hb
-        rw [if_neg]; · simp
+        rw [ite_eq_right]; · simp
         intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
       · simp
   have hs := hasSubst_of_hasOrderAtLeast_one ha
   have hb : Finsupp.single b 1 ≠ 0 := Finsupp.single_ne_zero.2 one_ne_zero
   conv_lhs => rw [hf]
-  rw [subst_sum_smul_X_add ha, map_add, map_sum, subst_add hs, subst_C, map_add, coeff_C, if_neg hb,
+  rw [subst_sum_smul_X_add ha, map_add, map_sum, subst_add hs, subst_C, map_add, coeff_C, ite_eq_right hb,
     hasOrderAtLeast_subst ha f₂ h2 _ (by simp), add_zero, add_zero]
   simp only [coeff_smul]
 

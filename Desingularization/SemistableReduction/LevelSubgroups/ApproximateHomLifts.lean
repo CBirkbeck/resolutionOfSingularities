@@ -49,7 +49,7 @@ theorem existsApproximateHomLift_of_tateDivisionWithBounds (hT : TateDivisionWit
       · rw [zero_sub, norm_neg]; exact hMν ν n (by have := hMle ν; omega)
   have hqle : ∀ ν, CoeffNormLeOne (q ν) := fun ν => (hq ν).2.1
   have hq0 : (fun ν => (q ν).coeff 0) = a := by
-    funext ν; simp only [q, coeff_truncatedLift, if_pos (Nat.zero_le M), hD.zero]; rfl
+    funext ν; simp only [q, coeff_truncatedLift, ite_eq_left (Nat.zero_le M), hD.zero]; rfl
   have hKN : ∀ x, x ∈ K' → x ∈ N := fun x hx => hCN (hKC hx)
   have hqN : ∀ ν, CoeffsMem N (q ν) := fun ν n => by
     simp only [q, coeff_truncatedLift]; split_ifs
@@ -60,7 +60,7 @@ theorem existsApproximateHomLift_of_tateDivisionWithBounds (hT : TateDivisionWit
     if h : y ∈ C then Classical.choose (hrep y h) else 0
   have hG : ∀ y ∈ C, Desingularization.NonarchimedeanAnalysis.IsRestricted (G y) ∧ (∀ I, coeff I (G y) ∈ K' ∧ ‖coeff I (G y)‖ ≤ ‖y‖) ∧
       Desingularization.NonarchimedeanAnalysis.evalTsum a (G y) = y := fun y h => by
-    simp only [G, dif_pos h]; exact Classical.choose_spec (hrep y h)
+    simp only [G, dite_eq_left h]; exact Classical.choose_spec (hrep y h)
   have key : ∀ H : MvPowerSeries (Fin r) P, Desingularization.NonarchimedeanAnalysis.IsRestricted H → (∀ I, coeff I H ∈ K' ∧ ‖coeff I H‖ ≤ 1) →
       Desingularization.NonarchimedeanAnalysis.evalTsum a H = 0 → IsRestrictedGaussNormLE N ε (substPowerSeries q H) := fun H hH hHK hH0 =>
     ⟨fun m => ⟨by rw [coeff_substPowerSeries]; exact substPowerSeriesCoeff_mem hN hqN (fun I => hKN _ (hHK I).1) m,
@@ -74,14 +74,14 @@ theorem existsApproximateHomLift_of_tateDivisionWithBounds (hT : TateDivisionWit
     refine ⟨⟨fun m => ⟨by rw [coeff_substPowerSeries]; exact substPowerSeriesCoeff_mem hN hqN (fun I => hKN _ (hK1 I).1) m,
       by rw [coeff_substPowerSeries]; exact norm_substPowerSeriesCoeff_le hqle zero_le_one (fun I => (hK1 I).2) m⟩,
       by simpa only [coeff_substPowerSeries] using tendsto_norm_substPowerSeriesCoeff hqle hr⟩, ?_, fun m => ?_⟩
-    · rw [coeff_substPowerSeries, substPowerSeriesCoeff_zero_eq_evalAt hqle, hq0, hev]
+    · rw [coeff_substPowerSeries, substPowerSeriesCoeff_zero_eq_evalAt, hq0, hev]
     · rw [coeff_substPowerSeries]; exact norm_substPowerSeriesCoeff_sub_lt_one hD hKC hq hr hK1 y hev.symm m
   · intro y hy y' hy' hy1 hy1'
     have hs := add_mem hy hy'
     have hs1 : ‖y + y'‖ ≤ 1 :=
       (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hy1 hy1')
     have hm := mul_mem hy hy'
-    have hm1 : ‖y * y'‖ ≤ 1 := by rw [norm_mul]; exact mul_le_one₀ hy1 (norm_nonneg _) hy1'
+    have hm1 : ‖y * y'‖ ≤ 1 := by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hy1).trans hy1'
     obtain ⟨r1, k1, e1⟩ := hG1 y hy hy1
     obtain ⟨r2, k2, e2⟩ := hG1 y' hy' hy1'
     obtain ⟨r3, k3, e3⟩ := hG1 _ hs hs1
@@ -127,7 +127,7 @@ theorem existsApproximateHomLift_of_tateDivisionWithBounds (hT : TateDivisionWit
     have e : substPowerSeries q (G c - MvPowerSeries.C c) = substPowerSeries q (G c) - PowerSeries.C c := by
       ext m
       simp only [map_sub, coeff_substPowerSeries]
-      rw [substPowerSeriesCoeff_sub hqle r1 (Desingularization.SemistableReduction.AnalyticFrames.LiftCoefficientApproximation.isRestricted_C c), substPowerSeriesCoeff_C hqle]
+      rw [substPowerSeriesCoeff_sub hqle r1 (Desingularization.SemistableReduction.AnalyticFrames.LiftCoefficientApproximation.isRestricted_C c), substPowerSeriesCoeff_C]
     rwa [e] at hH
 
 end Desingularization.SemistableReduction.AnalyticFrames

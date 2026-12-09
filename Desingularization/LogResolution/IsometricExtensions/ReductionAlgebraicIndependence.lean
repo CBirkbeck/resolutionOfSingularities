@@ -17,6 +17,7 @@ lemma exists_map_eq_of_norm_coeff_le_one {ι : Type*} (G : MvPolynomial ι P) (h
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [MvPolynomial.map_monomial]; rfl
 
+omit [IsUltrametricDist P] in
 lemma exists_max_norm_coeff {ι : Type*} {r : ℕ} (c : Fin r → MvPolynomial ι P)
     (h : ∃ i, c i ≠ 0) : ∃ i0 I0, (c i0).coeff I0 ≠ 0 ∧ ∀ i I, ‖(c i).coeff I‖ ≤ ‖(c i0).coeff I0‖ := by
   classical
@@ -55,7 +56,7 @@ lemma exists_norm_coeff_le_of_algebraicIndependent_reduction {ι : Type*} {z : �
   obtain ⟨_, I0, hI0, hmax⟩ := exists_max_norm_coeff (fun _ : Fin 1 => G) ⟨0, hG⟩
   set c0 := G.coeff I0
   have hle : ∀ K, ‖(c0⁻¹ • G).coeff K‖ ≤ 1 := fun K => by
-    rw [MvPolynomial.coeff_smul, smul_eq_mul, norm_mul, norm_inv]
+    rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, norm_mul, norm_inv]
     exact inv_mul_le_one_of_le₀ (hmax 0 K) (norm_nonneg _)
   obtain ⟨G0, hG0⟩ := exists_map_eq_of_norm_coeff_le_one _ hle
   obtain ⟨hint, hred⟩ := reduction_aeval hz G0
@@ -65,7 +66,7 @@ lemma exists_norm_coeff_le_of_algebraicIndependent_reduction {ι : Type*} {z : �
     rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, residue_eq_zero_iff_norm_lt_one] at h1
     have e : ((G0.coeff I0 : normValuationSubring P) : P) = 1 := by
       have h2 := congrArg (MvPolynomial.coeff I0) hG0
-      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_smul, smul_eq_mul, inv_mul_cancel₀ hI0] at h2
+      rw [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, inv_mul_cancel₀ hI0] at h2
       exact h2
     rw [e, norm_one] at h1; exact lt_irrefl _ h1
   have hne2 : reduction (MvPolynomial.aeval z (G0.map (normValuationSubring P).subtype)) ≠ 0 := by
@@ -98,7 +99,7 @@ lemma linearIndependentOverPolynomials_of_reduction {n r : ℕ} {ξ : Fin n → 
   obtain ⟨i0, I0, hI0, hmax⟩ := exists_max_norm_coeff c hne
   set c0 := (c i0).coeff I0
   have hle : ∀ i K, ‖(c0⁻¹ • c i).coeff K‖ ≤ 1 := fun i K => by
-    rw [MvPolynomial.coeff_smul, smul_eq_mul, norm_mul, norm_inv]
+    rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, norm_mul, norm_inv]
     exact inv_mul_le_one_of_le₀ (hmax i K) (norm_nonneg _)
   choose G0 hG0 using fun i => exists_map_eq_of_norm_coeff_le_one _ (hle i)
   have hsum : ∑ i, MvPolynomial.aeval ξ ((G0 i).map (normValuationSubring P).subtype) * zz i = 0 := by
@@ -117,7 +118,7 @@ lemma linearIndependentOverPolynomials_of_reduction {n r : ℕ} {ξ : Fin n → 
   rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, residue_eq_zero_iff_norm_lt_one] at h4
   have e : (((G0 i0).coeff I0 : normValuationSubring P) : P) = 1 := by
     have h5 := congrArg (MvPolynomial.coeff I0) (hG0 i0)
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_smul, smul_eq_mul, inv_mul_cancel₀ hI0] at h5
+    rw [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, inv_mul_cancel₀ hI0] at h5
     exact h5
   rw [e, norm_one] at h4; exact lt_irrefl _ h4
 

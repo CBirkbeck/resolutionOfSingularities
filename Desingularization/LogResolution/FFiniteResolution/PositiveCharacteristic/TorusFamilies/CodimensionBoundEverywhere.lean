@@ -19,6 +19,7 @@ end OpenInSelf
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem codAll_of_modelProperties (hModel : BirationalSubalgebras.ModelProperties k) (hCR : RankCodimOfCodimLE k) (hRC : CodimLEOfRankCodim k) : CodimLEIffRankEverywhere k := by
   intro A m
   have hM : A.F.IsNormalizedBlowup A.F.X := (hModel.self A.F).1

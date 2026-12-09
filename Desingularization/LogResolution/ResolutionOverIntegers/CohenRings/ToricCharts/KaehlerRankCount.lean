@@ -94,7 +94,7 @@ theorem finrank_residueField_kaehler_eq_rank_add (T : ToricFPair p Q c S) (E : T
   have hxa : ∀ q q', x (q + q') = x q * x q' := fun q q' => by simp [x, ofAdd_add]
   let dd : E → k ⊗[E] Ω[E⁄ℤ] := fun e => 1 ⊗ₜ D ℤ E e
   have hdm : ∀ e e', dd (e * e') = residue E e • dd e' + residue E e' • dd e := fun e e' => by
-    simp only [dd, Derivation.leibniz, tmul_add, tmul_smul, smul_tmul', Algebra.smul_def, smul_eq_mul]; rfl
+    simp only [dd, Derivation.leibniz, tmul_add, tmul_smul, smul_tmul', Algebra.smul_def]; rfl
   let W : Submodule k (Dual k (k ⊗[E] Ω[E⁄ℤ]) × ((Submodule.span ℤ F →ₗ[ℤ] k) × (Fin c → k))) :=
     { carrier := {w | (∀ (q : Q) (h : (q : Fin r → ℤ) ∈ F),
           w.1 (dd (ψ (T.χ (.ofAdd q)))) = w.2.1 ⟨q, Submodule.subset_span h⟩ * x q) ∧
@@ -122,15 +122,15 @@ theorem finrank_residueField_kaehler_eq_rank_add (T : ToricFPair p Q c S) (E : T
           rw [← map_mul, ← map_mul, ← ofAdd_add] at e
           have h1 := (hx ⟨a, hFQ ha⟩).1 ha
           have h2 := (hx ⟨b, hFQ hb⟩).1 hb
-          rw [dif_pos (Q.add_mem (hFQ ha) (hFQ hb)), dif_pos (show a ∈ Q from hFQ ha),
-            dif_pos (show b ∈ Q from hFQ hb)]
+          rw [dite_eq_left (Q.add_mem (hFQ ha) (hFQ hb)), dite_eq_left (show a ∈ Q from hFQ ha),
+            dite_eq_left (show b ∈ Q from hFQ hb)]
           refine (congrArg₂ (· / ·) (congrArg l e) (hxa ⟨a, hFQ ha⟩ ⟨b, hFQ hb⟩)).trans ?_
           rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
           rw [div_add_div _ _ h1 h2, add_comm]
           exact congrArg (· / _) (congrArg (· + _) (mul_comm _ _))
       exact ⟨⟨⟨l, m, fun j => l (dd (ψ (T.y j)))⟩, fun q hq => by
         show _ = m _ * _
-        rw [hm q hq, dif_pos q.2, div_mul_cancel₀ _ ((hx q).1 hq)], fun _ => rfl⟩, rfl⟩
+        rw [hm q hq, dite_eq_left q.2, div_mul_cancel₀ _ ((hx q).1 hq)], fun _ => rfl⟩, rfl⟩
   obtain ⟨φ, hc, -, hfe⟩ := FaceComplementIdeal.exists_toricPolynomialRing_hom_flat_formallyEtale T
   let _ := φ.toAlgebra
   have : Algebra.FormallyEtale (ToricPolynomialRing (ZMod p) Q c) (S ⧸ Ideal.span {((p : ℕ) : S)}) := hfe
@@ -202,12 +202,12 @@ theorem finrank_residueField_kaehler_eq_rank_add (T : ToricFPair p Q c S) (E : T
         | add u v _ _ hu hv => rw [tmul_add, map_add, hu, hv, add_zero]
         | smul y u _ hu => rw [tmul_smul, ← algebraMap_smul k y, map_smul, hu, smul_zero]
     · let L : Q → k := fun q => if h : (q : Fin r → ℤ) ∈ F then m ⟨q, Submodule.subset_span h⟩ else 0
-      have hL : ∀ (q : Q) h, L q = m ⟨q, Submodule.subset_span h⟩ := fun q h => dif_pos h
+      have hL : ∀ (q : Q) h, L q = m ⟨q, Submodule.subset_span h⟩ := fun q h => dite_eq_left h
       let μ : Multiplicative Q →* DualNumber k :=
         { toFun q := ⟨x q.toAdd, L q.toAdd * x q.toAdd⟩
           map_one' := TrivSqZeroExt.ext (by simp [x]) (by
             show L 0 * _ = 0
-            rw [show L 0 = 0 from (dif_pos hF0).trans (map_zero m), zero_mul])
+            rw [show L 0 = 0 from (dite_eq_left hF0).trans (map_zero m), zero_mul])
           map_mul' q q' := TrivSqZeroExt.ext (hxa _ _) (by
             show L (q.toAdd + q'.toAdd) * x (q.toAdd + q'.toAdd) =
               x q.toAdd * (L q'.toAdd * x q'.toAdd) + L q.toAdd * x q.toAdd * x q'.toAdd
@@ -262,7 +262,7 @@ theorem finrank_residueField_kaehler_eq_rank_add (T : ToricFPair p Q c S) (E : T
       refine ⟨⟨⟨δ.liftKaehlerDifferential.liftBaseChange k, m, η⟩, fun q hq => ?_, fun j => ?_⟩, rfl⟩
       · show _ = m _ * _
         rw [h3, ← hc.1 q, hGθ, hθ]
-        exact congrArg (· * x q) (dif_pos hq)
+        exact congrArg (· * x q) (dite_eq_left hq)
       · show _ = η j
         rw [h3, ← hc.2 j, hGθ, hθX]; rfl
   let e := (LinearEquiv.ofBijective _ b1).symm.trans (LinearEquiv.ofBijective _ b2)

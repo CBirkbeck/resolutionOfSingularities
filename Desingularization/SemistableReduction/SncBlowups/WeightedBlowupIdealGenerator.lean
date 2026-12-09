@@ -31,7 +31,7 @@ theorem exists_generator_of_weightedBlowupIdeal_div_mem (hB : SubalgebraSpectrum
     rw [Submodule.span_mul_span, ← hPg]
     congr 1
     ext z
-    simp only [Set.mem_mul, hP, Set.mem_setOf_eq]
+    simp only [Set.mem_mul, hP, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
     · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩

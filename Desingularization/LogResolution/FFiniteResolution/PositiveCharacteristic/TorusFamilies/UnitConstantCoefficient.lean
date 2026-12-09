@@ -18,7 +18,7 @@ theorem sumInrFinsupp_ne_zero {d : β →₀ ℕ} (hd : d ≠ 0) : sumInrFinsupp
 
 theorem coeff_sumInrFinsupp_inrDegreeZeroPart {d : β →₀ ℕ} (hd : d ≠ 0) (F : MvPowerSeries (σ ⊕ β) K) : coeff (sumInrFinsupp d) (inrDegreeZeroPart F) = 0 := by
   classical
-  rw [DegreeZeroParts.inrDegreeZeroPart_eq_of_field, DegreeZeroParts.coeff_inrDegreeZeroPart, if_neg]
+  rw [DegreeZeroParts.inrDegreeZeroPart_eq_of_field, DegreeZeroParts.coeff_inrDegreeZeroPart, ite_eq_right]
   intro hall
   apply hd
   ext b
@@ -27,7 +27,7 @@ theorem coeff_sumInrFinsupp_inrDegreeZeroPart {d : β →₀ ℕ} (hd : d ≠ 0)
 
 theorem coeff_zero_inrDegreeZeroPart (F : MvPowerSeries (σ ⊕ β) K) : coeff 0 (inrDegreeZeroPart F) = coeff 0 F := by
   classical
-  rw [DegreeZeroParts.inrDegreeZeroPart_eq_of_field, DegreeZeroParts.coeff_inrDegreeZeroPart, if_pos (fun b => Finsupp.zero_apply)]
+  rw [DegreeZeroParts.inrDegreeZeroPart_eq_of_field, DegreeZeroParts.coeff_inrDegreeZeroPart, ite_eq_left (fun b => Finsupp.zero_apply)]
 
 theorem hasUnitCoeff_of_isUnitIn_coeff_zero {z : Subalgebra k K} {F : MvPowerSeries σ K} (h : IsUnitIn z (coeff 0 F)) : HasUnitCoeff z F := ⟨0, h⟩
 

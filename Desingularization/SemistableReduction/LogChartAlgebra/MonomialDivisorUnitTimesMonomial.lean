@@ -50,8 +50,8 @@ theorem exists_isUnitIn_div_of_mem_spanIn {R : Subalgebra k K} {πR : Set K} (C 
 end NonUnitSubmodule
 open Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.NonUnitSubmodule
 
-theorem monomialDivisorUnitTimesMonomial (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hTP : ExistsUniqueTaylorMapAtPoint k)
-    (hTaylorPreservesMonomialDivisor : TaylorPreservesMonomialDivisor k) (hML : TaylorStableIdealMonomial k) (hMonoidMonomialsAreMonomial : MonoidMonomialsAreMonomial k) (hSA : Desingularization.SemistableReduction.BallFamilies.CoeffSpanProperties k) : MonomialDivisorUnitTimesMonomial k := by
+theorem monomialDivisorUnitTimesMonomial (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (_ : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hTP : ExistsUniqueTaylorMapAtPoint k)
+    (hTaylorPreservesMonomialDivisor : TaylorPreservesMonomialDivisor k) (hML : TaylorStableIdealMonomial k) (_ : MonoidMonomialsAreMonomial k) (hSA : Desingularization.SemistableReduction.BallFamilies.CoeffSpanProperties k) : MonomialDivisorUnitTimesMonomial k := by
   intro K _ _ π R hpt C m hm
   obtain ⟨τ, h0, hτ, -⟩ := (hTP K π R hpt C).1 1
   have hR := UnitsWithCoeffs.hasCoeffsIn_taylor_of_mem hTP hpt C τ h0 hτ

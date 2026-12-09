@@ -81,6 +81,7 @@ section
 variable {U : S.Opens} (hU : IsAffineOpen U)
 include hU
 
+omit [IsIntegral S] in
 theorem fromSpec_mem (y : PrimeSpectrum Γ(S, U)) : hU.fromSpec y ∈ U :=
   hU.range_fromSpec.subset ⟨y, rfl⟩
 
@@ -105,15 +106,15 @@ theorem inv_sectionsToField_mem_point_of_not_mem (y : PrimeSpectrum Γ(S, U)) (h
   exact (inv_eq_of_mul_eq_one_right this).symm
 
 theorem mem_span_of_forall_mem_spanIn (hη : genericPoint S ∈ U) {T : Set K} {r : K}
-    (h : ∀ x (hx : x ∈ U), r ∈ spanIn (M.point x) T) : r ∈ Submodule.span (sectionImageSubalgebra M U hη) T := by
+    (h : ∀ x (_ : x ∈ U), r ∈ spanIn (M.point x) T) : r ∈ Submodule.span (sectionImageSubalgebra M U hη) T := by
   set N := Submodule.span (sectionImageSubalgebra M U hη) T
   let c : Ideal Γ(S, U) :=
     { carrier := {b | sectionsToField M U hη b * r ∈ N}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, map_add, add_mul] at *; exact N.add_mem ha hb
+        simp only [Set.mem_ofPred_eq, map_add, add_mul] at *; exact N.add_mem ha hb
       zero_mem' := by simp
       smul_mem' := fun a b hb => by
-        simp only [Set.mem_setOf_eq, smul_eq_mul, map_mul, mul_assoc] at *
+        simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul, mul_assoc] at *
         exact N.smul_mem (⟨sectionsToField M U hη a, ⟨a, rfl⟩⟩ : sectionImageSubalgebra M U hη) hb }
   by_contra hr
   have hc : c ≠ ⊤ := fun e => hr (by

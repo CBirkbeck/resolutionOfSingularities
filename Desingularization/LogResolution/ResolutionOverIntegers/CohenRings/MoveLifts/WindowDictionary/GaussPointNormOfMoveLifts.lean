@@ -42,7 +42,7 @@ theorem openMoveLiftsAtResidueField (kb : Type u) [Field kb] [Desingularization.
     obtain ⟨hζX, h1π, -⟩ := hζt
     have hTζ : yy.D.T ∈ ζ.R := hζR.1 hTA
     have hv0 : ζ.v yy.D.T = 0 := by
-      rw [hzo.2]; unfold TiltPoint.seminorm; rw [dif_pos (hzR hTA), h0]
+      rw [hzo.2]; unfold TiltPoint.seminorm; rw [dite_eq_left (hzR hTA), h0]
       simp [(Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_eq_zero_iff Vp 0).2 rfl]
     have hpow : ∀ n, ζ.v (yy.D.T ^ (n + 1)) = 0 := by
       intro n
@@ -78,7 +78,7 @@ theorem openMoveLiftsAtResidueField (kb : Type u) [Field kb] [Desingularization.
     show ζ'.seminorm f < 1 ↔ ζ.v f < 1
     rw [hzo.2 f]
     unfold TiltPoint.seminorm
-    rw [dif_pos (hRζ' hf), dif_pos (hzR hf)]
+    rw [dite_eq_left (hRζ' hf), dite_eq_left (hzR hf)]
     have := fractionNorm_lt_one_iff_of_isOpenMove hmv' hf (hzR hf) (hRζ' hf)
     exact_mod_cast this
   obtain ⟨w0, ⟨-, -, R0, hR0, hc0⟩, hzw0⟩ := z.2

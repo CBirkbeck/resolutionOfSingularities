@@ -39,8 +39,8 @@ theorem algebraMap_mem_topologicalClosureAlgebraicClosure (c : C) : j (algebraMa
 theorem mem_topologicalClosureAlgebraicClosure_of_isAlgebraic (a : N) (ha : IsAlgebraic C a) : j a ∈ topologicalClosureAlgebraicClosure (C := C) j := by
   apply relativeAlgebraicClosure_le_topologicalClosureAlgebraicClosure
   rw [mem_relativeAlgebraicClosure_iff]
-  letI := algebraOfEmbedding (C := C) j
-  letI : Algebra N Nh := j.toAlgebra
+  let := algebraOfEmbedding (C := C) j
+  let : Algebra N Nh := j.toAlgebra
   have : IsScalarTower C N Nh := IsScalarTower.of_algebraMap_eq fun _ => rfl
   exact (ha.algebraMap : IsAlgebraic C (algebraMap N Nh a))
 
@@ -60,9 +60,9 @@ theorem isCompleteAlgClosedBase_topologicalClosureAlgebraicClosure (p : ℕ) [Fa
     exact ⟨⟨_, algebraMap_mem_topologicalClosureAlgebraicClosure j c⟩, (hnorm c).trans hc⟩
   refine ⟨hcpl, inferInstance, ?_, inferInstance, honto'⟩
   obtain ⟨t, ht⟩ := honto' 2 (by norm_num)
-  letI : NontriviallyNormedField (topologicalClosureAlgebraicClosure (C := C) j) :=
+  let : NontriviallyNormedField (topologicalClosureAlgebraicClosure (C := C) j) :=
     NontriviallyNormedField.ofNormNeOne ⟨t, by rintro rfl; simp at ht, by rw [ht]; norm_num⟩
-  letI : Algebra (relativeAlgebraicClosure (C := C) j) (topologicalClosureAlgebraicClosure (C := C) j) :=
+  let : Algebra (relativeAlgebraicClosure (C := C) j) (topologicalClosureAlgebraicClosure (C := C) j) :=
     (Subfield.inclusion (relativeAlgebraicClosure_le_topologicalClosureAlgebraicClosure (C := C) j)).toAlgebra
   have hL0 : IsAlgClosed (relativeAlgebraicClosure (C := C) j) :=
     (inferInstance : IsAlgClosure C (algebraicClosure C Nh)).isAlgClosed
@@ -95,14 +95,14 @@ noncomputable def tensorProductMap : N ⊗[C] N →+* Nh ⊗[topologicalClosureA
     { (Algebra.TensorProduct.includeLeftRingHom).comp j with
       commutes' := fun c => by
         simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-          MonoidHom.coe_coe, RingHom.coe_comp, Function.comp_apply,
+          MonoidHom.coe_ofClass, RingHom.coe_comp, Function.comp_apply,
           Algebra.TensorProduct.includeLeftRingHom_apply]
         rfl }
   let g : N →ₐ[C] Nh ⊗[topologicalClosureAlgebraicClosure (C := C) j] Nh :=
     { (Algebra.TensorProduct.includeRight.toRingHom).comp j with
       commutes' := fun c => by
         simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-          MonoidHom.coe_coe, RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe,
+          MonoidHom.coe_ofClass, RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe,
           RingHom.coe_coe, Algebra.TensorProduct.includeRight_apply]
         exact (tmul_one_eq_one_tmul j (cC c)).symm }
   (Algebra.TensorProduct.lift f g (fun _ _ => Commute.all _ _)).toRingHom
@@ -128,6 +128,6 @@ theorem comp_tensorProductMap_mem_separableDiagonalLocus (hj : ∀ x, ‖j x‖ 
 
 theorem continuous_comp_tensorProductMap :
     Continuous fun (y : Nh ⊗[topologicalClosureAlgebraicClosure (C := C) j] Nh → ℝ) (z : N ⊗[C] N) => y (tensorProductMap j z) :=
-  continuous_pi fun z => continuous_apply _
+  continuous_pi fun _ => continuous_apply _
 
 end Desingularization.LogResolution.AlgClosedValuedFields.TensorSpectrumClopen

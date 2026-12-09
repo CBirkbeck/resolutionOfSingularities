@@ -41,9 +41,9 @@ theorem mem_of_mem_subfieldClosure_of_finite_free_basis (hι : Function.Injectiv
       · exact hy'
       · exact A.zero_mem) (by
       simp only [sub_mul, Finset.sum_sub_distrib, mul_assoc, ← Finset.mul_sum, ← hMe, ite_mul,
-        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true, ← hzs]
+        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true, ← hzs]
       ring) k
-  simp only [if_true] at hc
+  simp only [ite_true] at hc
   have hMk : M k = s := by
     apply hι
     have h2 : ι z' * ι (M k - s) = 0 := by
@@ -72,6 +72,7 @@ end
 section
 variable {F K : Type*} [Field F] [Field K] [Algebra F K] (p : ℕ) [hp : Fact p.Prime] [CharP K p]
 
+omit hp in
 lemma isSeparable_of_pow_sub_mul_sub_eq_zero {N : IntermediateField F K} {x c b : K} (hc : c ∈ N) (hb : b ∈ N) (hc0 : c ≠ 0)
     (hx : x ^ p - c * x - b = 0) : IsSeparable N x := by
   set q : N[X] := X ^ p - C (⟨c, hc⟩ : N) * X - C ⟨b, hb⟩ with hq
@@ -91,6 +92,7 @@ lemma isSeparable_of_pow_sub_mul_sub_eq_zero {N : IntermediateField F K} {x c b 
     simp [hq]; rw [← hx]
   exact hsep.of_dvd (minpoly.dvd N x hq0)
 
+omit hp in
 theorem subset_adjoin_finiteDimensional_isSeparable_of_root_tower {r : ℕ} (S : ℕ → Set K) (x : ℕ → K)
     (hr : S r ⊆ Set.range (algebraMap F K))
     (hstep : ∀ l < r, S l ⊆ Subring.closure (S (l + 1) ∪ {x l}))

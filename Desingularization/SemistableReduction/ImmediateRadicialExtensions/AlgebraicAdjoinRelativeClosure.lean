@@ -24,7 +24,7 @@ theorem isAlgebraic_adjoin_singleton_relativeAlgebraicClosure {K S : Type u} [No
       ((IntermediateField.equivOfEq hmap).symm z)
     refine ⟨w, ?_⟩
     simp only [f, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
-      AlgEquiv.coe_ringEquiv, hw, AlgEquiv.apply_symm_apply]
+      AlgEquiv.coe_toRingEquiv, hw, AlgEquiv.apply_symm_apply]
   · ext z
     rfl
 

@@ -23,6 +23,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Alg
   {E : BigIsometricExtension k P} {L : FieldTower S₀ hj w₀ E} (Y : TaylorData L) (E' : BigIsometricExtension k E.Q) [CompleteSpace E'.Q]
   {a : Fin j → E'.Q} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a)
 
+omit [IsUltrametricDist P] [CompleteSpace E'.Q] in
 lemma hasBoundedCoeffs_map_flagTaylor (x : L.KKj) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map (E'.i : E.Q →+* E'.Q) (Y.tayj x)) :=
   ⟨‖(x : E.Q)‖, fun I => by rw [coeff_map]; erw [E'.iso]; exact Y.tayj_le x I⟩
 
@@ -35,8 +36,10 @@ noncomputable def evalFlagTaylorAt : L.KKj →+* E'.Q where
   map_add' x y := by
     simp only [map_add]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add (norm_basePoint_lt_one ha) (hasBoundedCoeffs_map_flagTaylor Y E' x) (hasBoundedCoeffs_map_flagTaylor Y E' y)
 
+omit [IsUltrametricDist P] in
 lemma taylorPoint_eq_evalFlagTaylorAt (f : L.O) : Y.taylorPoint E' a f = evalFlagTaylorAt Y E' ha ⟨L.ξ f, L.O_le f⟩ := rfl
 
+omit [IsUltrametricDist P] in
 lemma norm_evalFlagTaylorAt (x : L.KKj) : ‖evalFlagTaylorAt Y E' ha x‖ = ‖(x : E.Q)‖ := by
   by_cases hx : x = 0
   · subst hx; simp

@@ -21,7 +21,7 @@ theorem sub_mem_span_of_isUnitIn_unitMonomial_sub (hM : ToricChartMonomialProper
     (T : SubalgebraToricChart p A Q e α) {R : Subalgebra Λ K} (hR : R ∈ spec A) {q q₀ : Fin r → ℤ} (hq : q ∈ Q) (hq₀ : q₀ ∈ Q)
     (hu : IsUnitIn R (unitMonomial e (q - q₀))) :
     q - q₀ ∈ Submodule.span ℤ {x | x ∈ Q ∧ IsUnitIn R (unitMonomial e x)} := by
-  have hQR : ∀ q ∈ Q, unitMonomial e q ∈ R := fun q hq => unitMonomial_mem_of_mem_spec hM hB hpu T hR hq
+  have hQR : ∀ q ∈ Q, unitMonomial e q ∈ R := fun q hq => unitMonomial_mem_of_mem_spec T hR hq
   have hF := isFace_setOf_isUnitIn_unitMonomial R e Q hQR
   obtain ⟨-, -, -, hd, -⟩ := hM p κd redd eed md sbd td phd hB K A Q e α hpu T R hR
   have step : ∀ a b : Fin r → ℤ, a ∈ Q → b ∈ Q → IsUnitIn R (unitMonomial e (a - b)) →
@@ -63,6 +63,7 @@ variable (hA' : A' = Algebra.adjoin Λ ((A : Set K) ∪ {f | ∃ q ∈ Q', f = u
 variable (T : SubalgebraToricChart p A Q e α) (hQQ' : Q ≤ Q')
 
 include hA' hP' T hQQ' in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem isUnitIn_unitMonomial_iff_mem_unitFace {q : Fin r → ℤ} (hq : q ∈ Q) :
     IsUnitIn (localizationAt A (contractIdeal (le_of_eq_adjoin_union_unitMonomial hA') P')) (unitMonomial e q) ↔ q ∈ unitFaceOfLocalization A' P' e Q' := by
   have := isUnitIn_localizationAt_contractIdeal_iff hA' hP' (a := ⟨unitMonomial e q, (T).emem _ hq⟩)
@@ -71,6 +72,7 @@ theorem isUnitIn_unitMonomial_iff_mem_unitFace {q : Fin r → ℤ} (hq : q ∈ Q
   exact ⟨fun h => ⟨hQQ' hq, h⟩, fun h => h.2⟩
 
 include hA' hP' T hQQ' in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem isUnitIn_unitMonomial_of_mem_span_unitFace {w : Fin r → ℤ} (hw : w ∈ Submodule.span ℤ {q | q ∈ Q ∧ q ∈ unitFaceOfLocalization A' P' e Q'}) :
     IsUnitIn (localizationAt A (contractIdeal (le_of_eq_adjoin_union_unitMonomial hA') P')) (unitMonomial e w) := by
   obtain ⟨a, ha, b, hb, rfl⟩ := exists_eq_sub_of_mem_span ((faceOf_unitExponents hA').inter_of_le hQQ') hw
@@ -82,6 +84,7 @@ theorem isUnitIn_unitMonomial_of_mem_span_unitFace {w : Fin r → ℤ} (hw : w �
   exact (isUnitIn_mul_iff hua.1 hub'.1).2 ⟨hua, hub'⟩
 
 include hA' hP' T hQQ' in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem nonunitMonomialIdeal_contractIdeal_subset : nonunitMonomialIdeal (localizationAt A (contractIdeal (le_of_eq_adjoin_union_unitMonomial hA') P')) e Q ⊆ nonunitMonomialIdeal (localizationAt A' P') e Q' := by
   intro x hx
   apply spanIn_mono _ (spanIn_subset_of_le (localizationAt_contractIdeal_le_localizationAt hA' hP') hx)
@@ -103,6 +106,7 @@ variable {Λ K : Type u} [CommRing Λ] [IsLocalRing Λ] [Field K] [Algebra Λ K]
   (hκs : ∀ v, κ (sec v) = v)
 
 include hA' hP' T hQQ' hker hκs in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem unitMonomial_sub_section_mem_localizationAt (g : Submodule.span ℤ (unitFaceOfLocalization A' P' e Q')) :
     unitMonomial e ((g : Fin r → ℤ) - (sec (κ g) : Fin r → ℤ)) ∈ localizationAt A (contractIdeal (le_of_eq_adjoin_union_unitMonomial hA') P') := by
   have h0 : κ (g - sec (κ g)) = 0 := by rw [map_sub, hκs, sub_self]
@@ -128,6 +132,7 @@ noncomputable abbrev faceCharacter : Multiplicative Q' →* AddMonoidAlgebra (lo
   faceCharacterHom _ e κ sec (unitMonomial_sub_section_mem_localizationAt hA' hP' T hQQ' κ sec hker hκs) (faceOf_unitExponents hA')
 
 open Classical in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem coeff_constantRingHom_mul_faceCharacter (a : A) (q : Q') (v : Fin dd → ℤ) :
     (constantRingHom (dd := dd) hA' (P' := P') (Q := Q) (e := e) a * faceCharacter hA' hP' T hQQ' κ sec hker hκs (Multiplicative.ofAdd q)).coeff v
       = if (q : Fin r → ℤ) ∈ unitFaceOfLocalization A' P' e Q' ∧ faceExponentMap κ (q : Fin r → ℤ) = v then
@@ -139,12 +144,13 @@ theorem coeff_constantRingHom_mul_faceCharacter (a : A) (q : Q') (v : Fin dd →
   by_cases h : (q : Fin r → ℤ) ∈ unitFaceOfLocalization A' P' e Q'
   · rw [faceCharacter_of_mem _ _ _ _ _ h, quotientSingleHom_apply, AddMonoidAlgebra.single_mul_single, zero_add,
       AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
-    simp only [faceExponentMap, faceUnitOfExponent, dif_pos h, h, true_and, map_mul, UnitFace.unitResidue]
+    simp only [faceExponentMap, faceUnitOfExponent, h, true_and, map_mul, UnitFace.unitResidue]
     rfl
   · rw [faceCharacter_of_not_mem _ _ _ _ _ h, mul_zero, AddMonoidAlgebra.coeff_zero]
     simp [h]
 
 include hA' hP' T hQQ' in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem faceCharacter_ofAdd_eq_constantRingHom (q : Fin r → ℤ) (hq : q ∈ Q) :
     faceCharacter hA' hP' T hQQ' κ sec hker hκs (Multiplicative.ofAdd ⟨q, hQQ' hq⟩) =
       constantRingHom (dd := dd) hA' (P' := P') (Q := Q) (e := e) ⟨unitMonomial e q, (T).emem _ hq⟩ := by

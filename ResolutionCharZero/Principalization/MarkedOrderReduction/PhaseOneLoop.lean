@@ -273,7 +273,7 @@ theorem phaseOneCall_length_pos (hG : GeomInputs.{u}) {n : ℕ} {A B : Principal
       coSupport_comap_iso_nonempty ((A (phaseOneTriple T s)).stageMap 0) hsm0
         (A (phaseOneTriple T s)).isoZero (phaseOneTriple T s).ideal
         (phaseOneTriple T s).mult (((phaseOneCont_iff T s).1 hcont).2)
-    exact absurd hres (Set.nonempty_iff_ne_empty.mp hne)
+    exact absurd hres (Set.ne_empty_iff_nonempty.mpr hne)
   exact key
 
 theorem phaseOneStep_eq_concat (hG : GeomInputs.{u}) (hinv : IsoInvariance.{u}) {n : ℕ}

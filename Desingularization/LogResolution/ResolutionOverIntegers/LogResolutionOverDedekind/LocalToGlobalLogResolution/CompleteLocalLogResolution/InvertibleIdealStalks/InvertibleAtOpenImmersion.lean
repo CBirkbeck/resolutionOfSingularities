@@ -20,6 +20,7 @@ theorem isInvertibleIdeal_of_map_ringEquiv {R R' : Type u} [CommRing R] [CommRin
 
 variable {V Y : Scheme.{u}} (j : V ⟶ Y) [IsOpenImmersion j] [QuasiCompact j] (a : V.IdealSheafData)
 
+omit [IsOpenImmersion j] in
 theorem mem_map_ideal_iff_app_eq_zero (U : Y.affineOpens) (s : Γ(Y, U.1)) :
     s ∈ (a.map j).ideal U ↔ ((a.subschemeι ≫ j).app U.1).hom s = 0 := by
   change s ∈ (a.subschemeι ≫ j).ker.ideal U ↔ _
@@ -33,6 +34,7 @@ theorem ker_subschemeι_stalkMap (z : a.subscheme) :
   exact (Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.StalkMapKernel.ker_subschemeι_stalkMap_eq_map_germ a z ⟨U, hU⟩ hzU).trans
     (stalkIdeal_eq_map_germ a _ ⟨U, hU⟩ hzU).symm
 
+omit [IsOpenImmersion j] [QuasiCompact j] in
 theorem germ_app_comp_subschemeι (U : Y.Opens) (s : Γ(Y, U)) (z : a.subscheme) (hz : z ∈ (a.subschemeι ≫ j) ⁻¹ᵁ U) :
     (a.subscheme.presheaf.germ _ z hz).hom (((a.subschemeι ≫ j).app U).hom s) =
       (a.subschemeι.stalkMap z).hom ((j.stalkMap (a.subschemeι.base z)).hom ((Y.presheaf.germ U _ hz).hom s)) := by
@@ -73,7 +75,7 @@ theorem germ_mem_stalkIdeal_map_of_generalizations [IsLocallyNoetherian Y] (y : 
     let i : ↥(P : Set a.subscheme) → ↥U.1 := fun z => ⟨φ.base z.1, z.2⟩
     have hi : Topology.IsInducing ((Subtype.val : U.1 → Y) ∘ i) :=
       hemb.isInducing.comp Topology.IsInducing.subtypeVal
-    haveI : TopologicalSpace.NoetherianSpace {x // x ∈ ((U : Y.Opens) : Set Y)} := hUN
+    have : TopologicalSpace.NoetherianSpace {x // x ∈ ((U : Y.Opens) : Set Y)} := hUN
     exact ((Topology.IsInducing.subtypeVal).of_comp_iff.1 hi).noetherianSpace
   have hnot : y ∉ closure (φ.base '' B) := by
     intro hyc
@@ -118,7 +120,7 @@ theorem isInvertibleAtMapOfOpenImmersion (hLoc : StalkIsLocalizationOfGeneraliza
     rw [← InvertibleIdealStalks.stalkIdeal_comap j (a.map j) v, Desingularization.LogResolution.ExistenceOfResolution.BlowupFlatBaseChange.comap_map_eq_of_flat_of_mono j a]
   let T := {v : V // j.base v ⤳ y}
   let R : T → Type u := fun t => Y.presheaf.stalk (j.base t.1)
-  letI alg : ∀ t, Algebra (Y.presheaf.stalk y) (R t) := fun t =>
+  let alg : ∀ t, Algebra (Y.presheaf.stalk y) (R t) := fun t =>
     (Y.presheaf.stalkSpecializes t.2).hom.toAlgebra
   let p : T → Ideal (Y.presheaf.stalk y) := fun t =>
     (maximalIdeal (R t)).comap (Y.presheaf.stalkSpecializes t.2).hom

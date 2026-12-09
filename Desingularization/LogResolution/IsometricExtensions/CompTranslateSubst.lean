@@ -22,6 +22,7 @@ lemma comp_map_eq_map_comp {Q : Type u} [NormedField Q] [IsUltrametricDist Q] (i
   congr 1; funext I
   simp [coeff_map, hmono]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma formalPartialDeriv_translateSubst (a : Fin j → P) (b a' : Fin j) :
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a a') = if a' = b then 1 else 0 := by
   have : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a a' = ((MvPolynomial.C (a a') + MvPolynomial.X a' : MvPolynomial (Fin j) P) :
@@ -30,13 +31,15 @@ lemma formalPartialDeriv_translateSubst (a : Fin j → P) (b a' : Fin j) :
   rw [this, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_coe, map_add, MvPolynomial.pderiv_C, zero_add, MvPolynomial.pderiv_X]
   by_cases h : a' = b
   · subst h; simp
-  · rw [if_neg h, Pi.single_apply, if_neg h]; simp
+  · rw [ite_eq_right h, Pi.single_apply, ite_eq_right h]; simp
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma monomialEval_zero_of_ne_zero_of_ultrametric (I : Fin j →₀ ℕ) (hI : I ≠ 0) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (0 : Fin j → P) I = 0 := by
   obtain ⟨m, hm⟩ := Finsupp.ne_iff.1 hI
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod]
   exact Finset.prod_eq_zero (Finsupp.mem_support_iff.2 (by simpa using hm)) (by simp; omega)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_zero_eq_constantCoeff_of_ultrametric (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → P) f = constantCoeff f := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0 (fun I hI => by rw [monomialEval_zero_of_ne_zero_of_ultrametric I hI, mul_zero]), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_zero,
     mul_one, coeff_zero_eq_constantCoeff_apply]
@@ -52,8 +55,8 @@ lemma coeff_single_one_comp_translateSubst {a : Fin j → P} (ha : Desingulariza
   have h1 : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, coeff (Finsupp.single b 1) g = constantCoeff (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b g) := fun g => by
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_formalPartialDeriv]; simp
   rw [h1, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_translateSubst hρ1.le hρ) hρ0 hρ1 hf b, Finset.sum_eq_single b]
-  · rw [formalPartialDeriv_translateSubst, if_pos rfl, mul_one, constantCoeff_comp_translateSubst ha (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv hf b)]
-  · intro a' _ h; rw [formalPartialDeriv_translateSubst, if_neg h, mul_zero]
+  · rw [formalPartialDeriv_translateSubst, ite_eq_left rfl, mul_one, constantCoeff_comp_translateSubst ha (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv hf b)]
+  · intro a' _ h; rw [formalPartialDeriv_translateSubst, ite_eq_right h, mul_zero]
   · intro h; exact absurd (Finset.mem_univ b) h
 
 lemma det_linearCoeff_comp_translateSubst_ne_zero {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m))

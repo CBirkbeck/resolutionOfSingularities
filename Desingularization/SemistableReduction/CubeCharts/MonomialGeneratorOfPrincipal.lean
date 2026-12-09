@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_prod (hSee : IdealDominationProperties k) (B : LocalizedFrame k) {ι : Type} (x : ι → B.K) (hx : ∀ a, B.IsStable (principalIdeal (x a)))
     (s : Finset ι) : B.IsStable (principalIdeal (∏ b ∈ s, x b)) := by
   classical
@@ -19,6 +20,7 @@ theorem isStable_principalIdeal_prod (hSee : IdealDominationProperties k) (B : L
     rw [Finset.prod_insert ha, ← mulIdeal_principalIdeal]
     exact ((hSee.st B).2.2 _ _ (hx a) ih).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_principalIdeal_pow (hSee : IdealDominationProperties k) (B : LocalizedFrame k) (x : B.K) (hx : B.IsStable (principalIdeal x)) (n : ℕ) : B.IsStable (principalIdeal (x ^ n)) := by
   induction n with
   | zero =>
@@ -28,6 +30,7 @@ theorem isStable_principalIdeal_pow (hSee : IdealDominationProperties k) (B : Lo
     rw [pow_succ, ← mulIdeal_principalIdeal]
     exact ((hSee.st B).2.2 _ _ ih hx).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_principalIdeal (hL : LocalAlgebraInputs k) (B : LocalizedFrame k) (c : B.K) {y' R' : Subalgebra k B.K} (hy : BirationalAlgebra.IsLocalSubalgebra y') (hR' : R' ∈ B.space)
     (hd : Desingularization.LogRegularModels.Dominates y' R') : Desingularization.LogRegularModels.pullback B.space (principalIdeal c) y' = Desingularization.LogRegularModels.spanIn y' {c} := by
   rw [hL.idls.pull_at B.F.var hR' hy hd]
@@ -35,6 +38,7 @@ theorem pullback_principalIdeal (hL : LocalAlgebraInputs k) (B : LocalizedFrame 
   rw [span_spanIn_of_le hd.1]
   rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_monomial_generator_of_isPrincipalAt (hL : LocalAlgebraInputs k) (hC : NormCalculus k) (B : LocalizedFrame k) (a : Desingularization.LogRegularModels.IdealSheaf k B.K) (ha : B.IsStable a) {y' R' : Subalgebra k B.K}
     (hy : IsPoint y') (hR' : R' ∈ B.space) (hd : Desingularization.LogRegularModels.Dominates y' R') (hP : IsPrincipalAt (Desingularization.LogRegularModels.pullback B.space a) y') :
     ∃ m ∈ Desingularization.LogRegularModels.monomials B.uniformizerIdeal y', ∀ O : Subalgebra k B.K, y' ≤ O →

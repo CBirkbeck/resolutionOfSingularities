@@ -4,9 +4,11 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} {F : EquivariantBoundaryVariety k K j}
 
+omit [FaithfulSMul k K] in
 theorem coe_ne_zero_of_not_mem {A : Subalgebra k K} {p : Ideal A} {b : A} (hb : b ∉ p) : (b : K) ≠ 0 :=
   fun h => hb (by rw [show b = 0 from Subtype.ext h]; exact zero_mem _)
 
+omit [FaithfulSMul k K] in
 theorem mem_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {x : K} :
     x ∈ localizationAt A p ↔ ∃ a b : A, b ∉ p ∧ x = a / b := by
   have h1 : (1 : A) ∉ p := (Ideal.ne_top_iff_one p).1 hp.ne_top
@@ -32,16 +34,18 @@ theorem mem_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {
     rw [div_eq_mul_inv]
     exact mul_mem (le_localizationAt A p a.2) (Algebra.subset_adjoin (Or.inr ⟨b, hb, rfl⟩))
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_localizationAt {A : Subalgebra k K} {p : Ideal A} {b : A} (hb : b ∉ p) :
     IsUnitIn (localizationAt A p) (b : K) :=
   ⟨le_localizationAt _ p b.2, coe_ne_zero_of_not_mem hb, Algebra.subset_adjoin (Or.inr ⟨b, hb, rfl⟩)⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_localizationAt_of_isIntegral {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime)
     (hA : ∀ x : K, IsIntegral A x → x ∈ A)
     (x : K) (hx : IsIntegral (localizationAt A p) x) : x ∈ localizationAt A p := by
-  letI : Algebra A (localizationAt A p) := (Subalgebra.inclusion (le_localizationAt A p)).toRingHom.toAlgebra
-  haveI : IsScalarTower A (localizationAt A p) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : IsLocalization p.primeCompl (localizationAt A p) := by
+  let : Algebra A (localizationAt A p) := (Subalgebra.inclusion (le_localizationAt A p)).toRingHom.toAlgebra
+  have : IsScalarTower A (localizationAt A p) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsLocalization p.primeCompl (localizationAt A p) := by
     refine ⟨⟨fun y => ?_, fun z => ?_, fun {a b} h => ⟨1, ?_⟩⟩⟩
     · have u := isUnitIn_localizationAt y.2
       exact IsUnit.of_mul_eq_one ⟨_, u.2.2⟩ (Subtype.ext (mul_inv_cancel₀ u.2.1))
@@ -55,6 +59,7 @@ theorem mem_localizationAt_of_isIntegral {A : Subalgebra k K} {p : Ideal A} (hp 
   show x = ((m : A) : K) * x / _
   rw [mul_div_cancel_left₀ _ (coe_ne_zero_of_not_mem m.2)]
 
+omit [FaithfulSMul k K] in
 theorem mem_normalization {A : Subalgebra k K} {x : K} :
     x ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A ↔ IsIntegral A x := by
   refine ⟨fun hx => ?_, fun hx => Algebra.subset_adjoin hx⟩
@@ -68,14 +73,15 @@ theorem normalizedBlowupIntegrallyClosed : NormalizedBlowupIntegrallyClosed k :=
   rintro K _ _ _ W J S ⟨R, -, f, -, -, A, rfl, ⟨p, hp, rfl⟩, -⟩
   refine mem_localizationAt_of_isIntegral hp fun x hx => mem_normalization.2 ?_
   generalize Algebra.adjoin k ((R : Set K) ∪ (fun g => g / f) '' J R) = A at hx
-  letI : Algebra A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) :=
+  let : Algebra A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) :=
     (Subalgebra.inclusion fun y hy =>
       mem_normalization.2 (isIntegral_algebraMap (R := A) (x := ⟨y, hy⟩))).toRingHom.toAlgebra
-  haveI : IsScalarTower A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : Algebra.IsIntegral A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) :=
+  have : IsScalarTower A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : Algebra.IsIntegral A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) :=
     ⟨fun y => (isIntegral_algebraMap_iff (B := K)).1 (mem_normalization.1 y.2)⟩
   exact isIntegral_trans x hx
 
+omit [FaithfulSMul k K] in
 theorem isAdmissibleIdeal_one : F.IsAdmissibleIdeal F.X fun R => (R : Set K) :=
   ⟨fun A _ _ => ⟨{1}, Set.finite_singleton _, by simp, ⟨1, rfl, one_ne_zero⟩,
       fun R _ => (spanIn_one R).symm⟩,
@@ -121,7 +127,7 @@ open Classical in
 noncomputable def trivialPoint (w : LocalSeminorm k K) : LocalSeminorm k K where
   R := w.R
   v x := if w.v x = 0 then 0 else 1
-  junk x hx := if_pos (w.junk x hx)
+  junk x hx := ite_eq_left (w.junk x hx)
   nonneg x := by split_ifs <;> norm_num
   one := by simp [w.one]
   mul x hx y hy := by rw [w.mul x hx y hy]; by_cases a : w.v x = 0 <;> by_cases b : w.v y = 0 <;> simp [a, b]
@@ -133,6 +139,7 @@ noncomputable def trivialPoint (w : LocalSeminorm k K) : LocalSeminorm k K where
   triv c := by split_ifs <;> norm_num
   supp x hx := by rw [← w.supp x hx]; by_cases a : w.v x = 0 <;> simp [a]
 
+omit [FaithfulSMul k K] in
 theorem trivialPoint_le_one (w : LocalSeminorm k K) (x : K) : (trivialPoint w).v x ≤ 1 ∧ ((trivialPoint w).v x < 1 ↔ w.v x = 0) := by
   by_cases a : w.v x = 0 <;> simp [trivialPoint, a]
 

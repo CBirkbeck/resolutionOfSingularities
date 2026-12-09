@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem boundsMutually_of_isFrameLocalization (L : LocalAlgebraInputs k) (C : NormCalculus k) (LF : LocalizationProperties k) {A : LocalizedFrame k} {I₀ s₁ e I I' : Desingularization.LogRegularModels.IdealSheaf k A.K} {d : ℕ}
     (h₀ : A.IsStable I₀) (h₁ : A.IsStable s₁) (he : A.IsStable e) (hI : A.IsStable I) {F' : Desingularization.LogRegularModels.TorusInvariantPair k A.K A.j} {c' : PresentationChain F' F'.X}
     (hl : IsFrameLocalization A.F F' A.c c' (mulIdeal s₁ e)) (pp : IsPrincipalUniformizer F') (hI' : c'.IsStable F'.X I')

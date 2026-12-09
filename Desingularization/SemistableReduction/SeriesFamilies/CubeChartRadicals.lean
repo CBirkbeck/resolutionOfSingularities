@@ -22,7 +22,7 @@ theorem radical_spanIn_singleton_eq_of_mem_radical {T : Subalgebra k K} {x y : K
     Desingularization.LogRegularModels.radical T (Desingularization.LogRegularModels.spanIn T {x}) = Desingularization.LogRegularModels.radical T {y} := by
   rw [radical_spanIn]; exact (radical_singleton_subset_of_mem hx).antisymm (radical_singleton_subset_of_mem hy)
 
-theorem isLocalSubalgebra_comap (hB : SubalgebraSpectrumProperties k) (i : K →ₐ[k] K') {T : Subalgebra k K'} (hT : IsLocalSubalgebra T) : IsLocalSubalgebra (T.comap i) := by
+theorem isLocalSubalgebra_comap (_ : SubalgebraSpectrumProperties k) (i : K →ₐ[k] K') {T : Subalgebra k K'} (hT : IsLocalSubalgebra T) : IsLocalSubalgebra (T.comap i) := by
   have hU : ∀ x : K, Desingularization.LogRegularModels.IsUnitIn T (i x) → Desingularization.LogRegularModels.IsUnitIn (T.comap i) x := by
     rintro x ⟨h1, h2, h3⟩
     refine ⟨h1, fun h => h2 (by rw [h, map_zero]), ?_⟩
@@ -42,7 +42,7 @@ theorem laurentMonomial_extendUnitsByVars_embedLeft_sub_embedRight (i : K →ₐ
   rw [h1, laurentMonomial_nsmul, map_pow]; congr 1
   rw [Finset.prod_eq_single b]
   · simp
-  · intro c _ hc; simp [Pi.single_apply, hc]
+  · intro c _ hc; simp [hc]
   · simp
 
 theorem laurentMonomial_extendUnitsByVars_append_one (i : K →ₐ[k] K') {r m : ℕ} (e : Fin r → Kˣ) (v : Fin m → K') (hv0 : ∀ b, v b ≠ 0)
@@ -135,7 +135,7 @@ theorem radical_spanIn_map_eq_on_spec_cubeChart (hB : SubalgebraSpectrumProperti
 
 theorem mem_spec_cubeChart_of_dominates (hB : SubalgebraSpectrumProperties k) (i : K →ₐ[k] K') {m : ℕ} (v : Fin m → K') (hv0 : ∀ b, v b ≠ 0) (N : Fin m → ℕ)
     {A1 R : Subalgebra k K} {r : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} {a : Fin r → ℤ} {g u : K}
-    (hRA1 : R ∈ Desingularization.LogRegularModels.spec A1) (hQA1 : ∀ q ∈ Q, laurentMonomial e q ∈ A1) (haQ : a ∈ Q) (hu : Desingularization.LogRegularModels.IsUnitIn R u) (hgu : g = u * laurentMonomial e a)
+    (hRA1 : R ∈ Desingularization.LogRegularModels.spec A1) (hQA1 : ∀ q ∈ Q, laurentMonomial e q ∈ A1) (_ : a ∈ Q) (hu : Desingularization.LogRegularModels.IsUnitIn R u) (hgu : g = u * laurentMonomial e a)
     (hch : Desingularization.LogRegularModels.IsAffineChart (cubeChart i A1 e v hv0 Q a N)) {R' : Subalgebra k K'} (hR' : R' ∈ Desingularization.LogRegularModels.spec (cubeChartOfGenerator i R g v N))
     (hdom : Desingularization.LogRegularModels.Dominates R' (R.map i)) : R' ∈ Desingularization.LogRegularModels.spec (cubeChart i A1 e v hv0 Q a N) := by
   have hRA1' := hB.spec_iff.1 hRA1

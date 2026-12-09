@@ -46,7 +46,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨hN1, -, -, -, -, hN6, -⟩ := hCy X.ξ X.dist
   have hXf : f ∈ X.R := hX.2.1 hf
   unfold UntiltPoint.seminorm
-  rw [dif_pos hXf, eval_eq_of_correspondsToBallPoint hX hf hg hXf, hN6, hN1, UntiltChartLift.untiltNorm_congr_of_span_eq V hX.1.symm]
+  rw [dite_eq_left hXf, eval_eq_of_correspondsToBallPoint hX hf hg hXf, hN6, hN1, UntiltChartLift.untiltNorm_congr_of_span_eq V hX.1.symm]
 end
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedUnitBallRing.schwarzLemmaOnOpenMoves (k : Type u) [CommRing k] [IsLocalRing k] (hMB : OpenMovesEqUnitBallPointsOfBlowup k) : SchwarzLemmaOnOpenMoves k := by

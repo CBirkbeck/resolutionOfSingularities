@@ -42,6 +42,7 @@ lemma norm_coeff_subst_le [Finite σ] [DecidableEq τ] {a : σ → MvPowerSeries
   rw [smul_eq_mul, norm_mul]
   exact (mul_le_mul_of_nonneg_left (norm_coeff_prod_pow_le hr0 ha d J) (norm_nonneg _)).trans (hf d)
 
+omit [IsUltrametricDist E] in
 lemma constantCoeff_subst_of_constantCoeff_eq_zero [Finite σ] {a : σ → MvPowerSeries τ E}
     (ha0 : ∀ s, constantCoeff (a s) = 0) (f : MvPowerSeries σ E) :
     constantCoeff (subst a f) = constantCoeff f := by

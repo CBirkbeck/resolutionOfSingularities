@@ -123,10 +123,12 @@ theorem mem_homogeneousModPowSubgroup_of_mem_piece (hInv : Gb.IsHomogeneous D.Rb
 
 def gradedMod : GradedModPowers D.S D.C.completionIdeal j := ⟨𝒢.𝒜, 𝒢.graded, 𝒢.closed⟩
 
+omit hp in
 theorem monomial_pow_mul_mem_completionIdeal_pow (M : ℕ) (y : D.S) : D.C.monomial ^ M * y ∈ D.C.completionIdeal ^ M := by
   have h : D.C.monomial ∈ D.C.completionIdeal := Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
   exact Ideal.mul_mem_right _ _ (Ideal.pow_mem_pow h M)
 
+omit hp in
 theorem mem_span_natCast_of_forall_sub_mem_completionIdeal_pow (z : D.S) (h : ∀ M, ∃ u : D.S, z - (p : D.S) * u ∈ D.C.completionIdeal ^ M) : z ∈ Ideal.span {(p : D.S)} := by
   have := D.C.noeth
   have hc : IsAdicComplete D.C.completionIdeal D.S := D.C.complete
@@ -140,6 +142,7 @@ theorem mem_span_natCast_of_forall_sub_mem_completionIdeal_pow (z : D.S) (h : �
   rw [e]
   exact Ideal.mem_map_of_mem _ hu
 
+omit hp in
 theorem exists_mem_homogeneous_mk_eq_tiltToChartQuotient (hl : ∀ (M : ℕ) (l : Fin j → ℤ) (r : D.Rb), (r : Kb) ∈ Gb.pc l → r ∈ homogeneousModPowSubgroup D 𝒢 Gb M l)
     (l : Fin j → ℤ) (a : D.Rb) (ha : (a : Kb) ∈ Gb.pc l) : ∃ s ∈ 𝒢.𝒜 l, Ideal.Quotient.mk _ s = D.ιb a := by
   have hc : IsAdicComplete D.C.completionIdeal D.S := D.C.complete
@@ -159,6 +162,7 @@ theorem exists_mem_homogeneous_mk_eq_tiltToChartQuotient (hl : ∀ (M : ℕ) (l 
   have : c - s - (p : D.S) * (v - u) = (c - s' - (p : D.S) * v) - (s - s' - (p : D.S) * u) := by ring
   rw [this]; exact Ideal.sub_mem _ hv e1
 
+omit hp in
 theorem exists_tiltToChartQuotient_sub_mem_monomial_pow (hInv : Gb.IsHomogeneous D.Rb)
     (c1 : ∀ (l : Fin j → ℤ) (a : D.Rb), (a : Kb) ∈ Gb.pc l → ∃ s ∈ 𝒢.𝒜 l, Ideal.Quotient.mk _ s = D.ιb a)
     (l : Fin j → ℤ) (s : D.S) (hs : s ∈ 𝒢.𝒜 l) (M : ℕ) : ∃ a : D.Rb, (a : Kb) ∈ Gb.pc l ∧

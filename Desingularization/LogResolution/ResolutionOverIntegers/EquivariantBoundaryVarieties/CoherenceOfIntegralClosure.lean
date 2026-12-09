@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.Integr
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_prod {R : Subalgebra k K} {s : Finset ℕ} {b : ℕ → K} (h : ∀ j ∈ s, IsUnitIn R (b j)) :
     IsUnitIn R (∏ j ∈ s, b j) := by
   refine ⟨Subalgebra.prod_mem R fun j hj => (h j hj).1,
@@ -51,7 +52,7 @@ theorem idealIntegralClosure_eq_spanIn_of_isLocalizationOf (hB : ChartAxioms k) 
           refine Finset.sum_congr rfl fun i hi => ?_
           have hi' := Finset.mem_range.1 hi
           dsimp only
-          rw [if_pos ⟨by omega, by omega⟩, mul_pow]
+          rw [ite_eq_left ⟨by omega, by omega⟩, mul_pow]
           rw [show B ^ n = B ^ (n - i) * B ^ i by rw [← pow_add, Nat.sub_add_cancel hi'.le]]
           ring
         rw [hs, mul_pow, ← mul_add, he, mul_zero]
@@ -87,10 +88,12 @@ theorem isCoherentIdeal_integralClosureIdeal (hB : ChartAxioms k) {W : PointSpac
     unfold spanIn
     rw [← span_span_of_le hloc.1 (idealIntegralClosure A S), ← span_span_of_le hloc.1 T, hTe']
 
+omit [FaithfulSMul k K] in
 theorem toFun_pow {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) : ∀ n : ℕ, w.v (x ^ n) = w.v x ^ n
   | 0 => by simp [w.one]
   | n + 1 => by rw [pow_succ, w.mul _ (pow_mem hx n) _ hx, toFun_pow hx n, pow_succ]
 
+omit [FaithfulSMul k K] in
 theorem toFun_neg {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) : w.v (-x) = w.v x := by
   have hm : (-1 : K) ∈ w.R := neg_mem (one_mem _)
   have h1 : w.v (-1) = 1 := by
@@ -99,6 +102,7 @@ theorem toFun_neg {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) : w.v (-x) = 
     nlinarith [w.nonneg (-1)]
   rw [neg_eq_neg_one_mul, w.mul _ hm _ hx, h1, one_mul]
 
+omit [FaithfulSMul k K] in
 theorem toFun_sum_lt {w : LocalSeminorm k K} {M : ℝ} (hM : 0 < M) (hv0 : w.v 0 = 0) {s : Finset ℕ} {F : ℕ → K}
     (h : ∀ i ∈ s, F i ∈ w.R ∧ w.v (F i) < M) : (∑ i ∈ s, F i) ∈ w.R ∧ w.v (∑ i ∈ s, F i) < M := by
   induction s using Finset.induction_on with
@@ -109,6 +113,7 @@ theorem toFun_sum_lt {w : LocalSeminorm k K} {M : ℝ} (hM : 0 < M) (hv0 : w.v 0
     have h2 := ih fun i hi => h i (Finset.mem_insert_of_mem hi)
     exact ⟨add_mem h1.1 h2.1, lt_of_le_of_lt (w.add _ h1.1 _ h2.1) (max_lt h1.2 h2.2)⟩
 
+omit [FaithfulSMul k K] in
 theorem le_pow_of_mem_span_pow {R : Subalgebra k K} {w : LocalSeminorm k K} (c : w.IsCentredAt R) {I : Set K} (hI : I ⊆ w.R) {t : ℝ}
     (ht : 0 ≤ t) (hv : ∀ g ∈ I, w.v g ≤ t) :
     ∀ j : ℕ, ∀ x ∈ (Submodule.span R I ^ j : Submodule R K), x ∈ w.R ∧ w.v x ≤ t ^ j := by
@@ -141,6 +146,7 @@ theorem le_pow_of_mem_span_pow {R : Subalgebra k K} {w : LocalSeminorm k K} (c :
     rw [pow_succ] at hx
     exact hm j 1 (mul_le_mul' (fun y hy => ih y hy) h1 hx)
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_idealIntegralClosure {R : Subalgebra k K} {I : Set K} {f : K} {w : LocalSeminorm k K} {t : ℝ} (c : w.IsCentredAt R)
     (hI : I ⊆ w.R) (hf : f ∈ w.R) (hfi : f ∈ idealIntegralClosure R I) (ht : 0 ≤ t) (hv : ∀ g ∈ I, w.v g ≤ t) :
     w.v f ≤ t := by

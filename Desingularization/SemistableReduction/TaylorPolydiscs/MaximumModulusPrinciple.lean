@@ -13,15 +13,18 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 noncomputable def rescale (π : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun I => π ^ I.degree * coeff I f
 
+omit [IsUltrametricDist P] in
 lemma coeff_rescale (π : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) : coeff I (rescale π f) = π ^ I.degree * coeff I f :=
   rfl
 
+omit [IsUltrametricDist P] in
 lemma mono_const_mul (π : P) (x : Fin j → P) (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun l => π * x l) I = π ^ I.degree * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval x I := by
   classical
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, mul_pow, Finset.prod_mul_distrib, Finsupp.degree_apply,
     Finset.prod_pow_eq_pow_sum]
 
+omit [IsUltrametricDist P] in
 lemma evalAt_rescale (π : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (x : Fin j → P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum x (rescale π f) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => π * x l) f := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]
@@ -30,6 +33,7 @@ lemma evalAt_rescale (π : P) (f : Desingularization.NonarchimedeanAnalysis.Poly
   rw [coeff_rescale, mono_const_mul]
   ring
 
+omit [IsUltrametricDist P] in
 lemma isBdd_rescale {π : P} (hπ : ‖π‖ ≤ 1) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (rescale π f) := by
   obtain ⟨C, hC⟩ := hf
   refine ⟨C, fun I => ?_⟩
@@ -59,6 +63,7 @@ variable {k : Type u} [Field k] {j : ℕ} {P : Type u} [NormedField P] [IsUltram
 
 def WeightedCoeffNormLe (h : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (δ0 r : ℝ) : Prop := ∀ m I, ‖coeff I (h m)‖ * r ^ I.degree ≤ δ0
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma weightedCoeffNormLe_zero {h : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {δ0 : ℝ} (hδ0 : ∀ m, ‖constantCoeff (h m)‖ ≤ δ0)
     (hnn : 0 ≤ δ0) : WeightedCoeffNormLe h δ0 0 := by
   intro m I
@@ -69,10 +74,12 @@ lemma weightedCoeffNormLe_zero {h : Fin j → Desingularization.NonarchimedeanAn
     rw [zero_pow hd, mul_zero]
     exact hnn
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma weightedCoeffNormLe_mono {h : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {δ0 r r' : ℝ} (hg : WeightedCoeffNormLe h δ0 r) (h0 : 0 ≤ r') (hle : r' ≤ r) :
     WeightedCoeffNormLe h δ0 r' := fun m I =>
   (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ h0 hle _) (norm_nonneg _)).trans (hg m I)
 
+omit [CompleteSpace P] in
 lemma exists_gt_weightedCoeffNormLe (hMM : MaximumModulusPrinciple k) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {h : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hh : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (h m))
     {δ0 s1 : ℝ} (hnn : 0 ≤ δ0) (hs1 : δ0 < s1)
     (hgap : ∀ z, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z → ∀ t, t < s1 → (∀ m, ‖Desingularization.NonarchimedeanAnalysis.evalTsum z (h m)‖ ≤ t) → ∀ m, ‖Desingularization.NonarchimedeanAnalysis.evalTsum z (h m)‖ ≤ δ0)
@@ -125,6 +132,7 @@ lemma exists_gt_weightedCoeffNormLe (hMM : MaximumModulusPrinciple k) (hP : Desi
   have hm := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree (a := z) hr'0 (fun l => (hz l).le.trans hπ.le) I'
   exact (mul_le_mul_of_nonneg_left hm (norm_nonneg _)).trans (hall m' I')
 
+omit [CompleteSpace P] in
 theorem norm_coeff_le_of_evalAt_gap (hMM : MaximumModulusPrinciple k) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {h : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hh : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (h m))
     {δ0 s1 : ℝ} (hδ0 : ∀ m, ‖constantCoeff (h m)‖ ≤ δ0) (hnn : 0 ≤ δ0) (hs1 : δ0 < s1)
     (hgap : ∀ z, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z → ∀ t, t < s1 → (∀ m, ‖Desingularization.NonarchimedeanAnalysis.evalTsum z (h m)‖ ≤ t) → ∀ m, ‖Desingularization.NonarchimedeanAnalysis.evalTsum z (h m)‖ ≤ δ0) :

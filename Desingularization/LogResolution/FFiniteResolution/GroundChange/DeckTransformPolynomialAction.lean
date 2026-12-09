@@ -48,10 +48,10 @@ section
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
 theorem polynomialActionOfStableData_of_charP : PolynomialActionOfStableData k p := by
-  have hAr : PolyActOfNearArc k := polyActOfNearArc (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound p)
+  have hAr : PolyActOfNearArc k := polyActOfNearArc (AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.taylorMapBound p)
   have hL : FrobeniusPowerImage.IsometricEmbeddingExtends.{u} := fun P _ _ hP => Desingularization.LogResolution.FiberSystems.isometryExtends P ⟨hP.1, hP.2, hP.3⟩
   have hAx : AlmostInvariantNearPerfectClosure k p := almostInvariantNearPerfectClosure_of_isometricEmbeddingExtends (fun _ _ _ _ _ hw => Henselization.HenselizationAndApproximation.powerApproximationOfStableDiscs p hw) hL
-  have hPre : PolyActOfArcDatumCardinality k p := polyActOfArcDatumCardinality_of_isometryExtends (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound p) hAr hAx
+  have hPre : PolyActOfArcDatumCardinality k p := polyActOfArcDatumCardinality_of_isometryExtends (AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.taylorMapBound p) hAr hAx
     (Desingularization.LogResolution.FiberSystems.smallExtensionEmbeds_of_existsIsometricCompleteAlgClosed existsIsometricCompleteAlgClosed) Desingularization.LogResolution.FiberSystems.isometryExtends
   have hF : ArcDatumOfPFiniteOfBoundedDerivations k p :=
     arcDatumOfPFiniteOfBoundedDerivations_of_existsPowerSeriesLift (existsPowerSeriesLift_of_existsTeichmullerLift existsTeichmullerLift (existsApproximateLift_of_tateSubmoduleNormedGenerators tateSubmoduleNormedGenerators) (hasOrthonormalPBasisOfLocalization_of_hasPBasis hasPBasisAfterInvertingInvariant))
@@ -66,8 +66,8 @@ theorem polyActOfDeckTransforms_of_residueClassesConstant (hK : Desingularizatio
   have hVol : Desingularization.LogResolution.FiberSystems.FiberSystemBaseChangeAndVolume k p := Desingularization.LogResolution.FiberSystems.fiberSystemBaseChangeAndVolume
   have hFH : Desingularization.LogResolution.FiberSystems.FiberSystemHomogeneous k := Desingularization.LogResolution.FiberSystems.fiberSystemHomogeneous_of_baseChangeAndVolume hVol Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv
   have hTC : TangentModelsDifferByTriangularAut k p := tangentModelsDifferByTriangularAut hVC hVol hFH
-  have hIsometriesPermuteFibers : IsometriesPermuteFibersOfSeparatingBasis k p := isometriesPermuteFibersOfSeparatingBasis_of_tangentModels hTC (existsVirtualCoordinatesPolydisc (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound p))
-    (Desingularization.LogResolution.ArtinSchreierFlows.thickOfPowMem_of_existsOrthoPBasisOfThick (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p))
+  have hIsometriesPermuteFibers : IsometriesPermuteFibersOfSeparatingBasis k p := isometriesPermuteFibersOfSeparatingBasis_of_tangentModels hTC (existsVirtualCoordinatesPolydisc (AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.taylorMapBound p))
+    (Desingularization.LogResolution.ArtinSchreierFlows.thickOfPowMem_of_existsOrthoPBasisOfThick (AlgClosedValuedFields.existsOrthoPBasisOfThick p))
   have hIsometriesTransitiveOnBlocks : IsometriesTransitiveOnBlocksOfSeparatingBasis k p := isometriesTransitiveOnBlocksOfSeparatingBasis hVC hFH hTC hIsometriesPermuteFibers
   have hWholeLevel : WholeLevelProperties k p := wholeLevelProperties_of_towerProperties Desingularization.LogResolution.FiberSystems.towerProperties
   have hDE : ExistsDeckExtensionToLevelField k p := existsDeckExtensionToLevelField Desingularization.LogResolution.FiberSystems.ringHomUniqueAndDisplaced Desingularization.LogResolution.FiberSystems.existsUniqueTaylorMap

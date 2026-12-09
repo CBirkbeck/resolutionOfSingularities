@@ -13,6 +13,7 @@ variable {E : Type u} {Rg : Type u} [Field E] [CommRing Rg] [Algebra E Rg] (p : 
 
 def additiveElements : Submodule E Rg := span E (Set.range fun q : Fin N × ℕ => z q.1 ^ p ^ q.2)
 
+omit [Fact (Nat.Prime p)] [CharP Rg p] in
 theorem exists_mem_filtration_of_mem_additiveElements {x : Rg} (hx : x ∈ additiveElements (E := E) p z) : ∃ e, x ∈ Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.powSpanFiltration (E := E) p z e := by
   induction hx using Submodule.span_induction with
   | mem x hx =>
@@ -33,12 +34,13 @@ theorem pow_mem_additiveElements {x : Rg} (hx : x ∈ additiveElements (E := E) 
   rintro _ ⟨_, ⟨⟨i, n⟩, rfl⟩, rfl⟩
   exact subset_span ⟨(i, n + 1), by simp only; rw [← pow_mul, ← pow_succ]⟩
 
-omit [CharP Rg p] in
+omit [CharP Rg p] [Fact (Nat.Prime p)] in
 theorem map_additivePolyEval {R S : Type u} [CommRing R] [CommRing S] [Algebra E R] [Algebra E S] (φ : R →ₐ[E] S)
     (χ : Fin N → Polynomial E) (w : Fin N → R) :
     φ (Desingularization.SemistableReduction.AlgClosedValuedFields.additivePolyEval p χ w) = Desingularization.SemistableReduction.AlgClosedValuedFields.additivePolyEval p χ (fun i => φ (w i)) := by
   simp only [Desingularization.SemistableReduction.AlgClosedValuedFields.additivePolyEval, map_sum, Polynomial.sum, map_mul, map_pow, AlgHom.commutes]
 
+omit [Fact (Nat.Prime p)] [CharP Rg p] in
 theorem exists_additivePolyEval_eq_of_mem_additiveElements {x : Rg} (hx : x ∈ additiveElements (E := E) p z) :
     ∃ χ : Fin N → Polynomial E, x = Desingularization.SemistableReduction.AlgClosedValuedFields.additivePolyEval p χ z := by
   classical

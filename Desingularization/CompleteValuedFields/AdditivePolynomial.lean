@@ -47,10 +47,10 @@ lemma exists_natDegree_eq_pow_of_isAdditive [Infinite κ] (p : ℕ) [Fact p.Prim
     have ht : taylor b P = P + C (P.eval b) := by
       apply Polynomial.funext; intro a
       simp [taylor_eval, hP a b]
-    rw [ht, coeff_add, coeff_C, if_neg (by omega)]; simp
+    rw [ht, coeff_add, coeff_C, ite_eq_right (by omega)]; simp
   have h1 := congrArg (fun Q => Q.coeff (D - j)) hz
   simp only [coeff_sub, hasseDeriv_coeff, coeff_C, coeff_zero] at h1
-  rw [if_neg (by omega), Nat.sub_add_cancel hjD.le] at h1
+  rw [ite_eq_right (by omega), Nat.sub_add_cancel hjD.le] at h1
   have hlc : P.coeff D ≠ 0 := by
     rw [hDdef]; exact Polynomial.leadingCoeff_ne_zero.mpr h0
   have h2 : ((D.choose j : ℕ) : κ) = 0 := by

@@ -32,9 +32,11 @@ lemma SameLeadingTerm.symm {x y : F} (h : SameLeadingTerm x y) : SameLeadingTerm
   · exact Or.inl ⟨rfl, rfl⟩
   · right; rwa [norm_sub_rev, this]
 
+omit [IsUltrametricDist F] in
 lemma SameLeadingTerm.norm_sub_lt {x y : F} (h : SameLeadingTerm x y) (hx : x ≠ 0) : ‖y - x‖ < ‖x‖ :=
   h.resolve_left fun h => hx h.1
 
+omit [IsUltrametricDist F] in
 lemma SameLeadingTerm.norm_sub_lt_of_norm_le {x y : F} (h : SameLeadingTerm x y) {r : ℝ} (hr : 0 < r) (hx : ‖x‖ ≤ r) : ‖y - x‖ < r := by
   rcases h with ⟨rfl, rfl⟩ | h
   · simpa using hr

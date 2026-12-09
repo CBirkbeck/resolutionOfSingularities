@@ -22,6 +22,7 @@ instance instIsIntegralNormalization : IsIntegral (normalization S) := inferInst
 
 noncomputable def imageOfClosedPoint : normalization S := toNormalization S (IsLocalRing.closedPoint S.functionField)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem normalizationMap_imageOfClosedPoint : normalizationMap S (imageOfClosedPoint S) = genericPoint S := by
   have h : (toNormalization S ≫ normalizationMap S) (IsLocalRing.closedPoint S.functionField) = genericPoint S := by
     rw [Scheme.Hom.toNormalization_fromNormalization]

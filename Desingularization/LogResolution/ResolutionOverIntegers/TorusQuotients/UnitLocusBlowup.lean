@@ -64,14 +64,17 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isUnitIn_comapBase_iff {R' : Subalgebra k K'} {x : K} : IsUnitIn (comapBase (K := K) R') x ↔ IsUnitIn R' (algebraMap K K' x) := by
   unfold IsUnitIn
   change (algebraMap K K' x ∈ R' ∧ _ ∧ algebraMap K K' x⁻¹ ∈ R') ↔ _
   rw [map_inv₀, map_ne_zero]
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {A B C : Subalgebra k K} (h1 : Dominates C B) (h2 : Dominates B A) : Dominates C A :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem dominates_comapBase {R' R0 : Subalgebra k K'} (h : Dominates R' R0) :
     Dominates (comapBase (K := K) R') (comapBase (K := K) R0) := by
   refine ⟨fun _ hx => h.1 hx, ?_⟩
@@ -79,6 +82,7 @@ theorem dominates_comapBase {R' R0 : Subalgebra k K'} (h : Dominates R' R0) :
   have h0 : algebraMap K K' f ∈ nonUnitsIn R0 := ⟨hf, fun hu => hnu (isUnitIn_comapBase_iff.2 hu)⟩
   exact ⟨h.1 hf, fun hu => (h.2 h0).2 (isUnitIn_comapBase_iff.1 hu)⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isLocalSubalgebra_comapBase {R' : Subalgebra k K'} (h : IsLocalSubalgebra R') : IsLocalSubalgebra (comapBase (K := K) R') := by
   intro x hx
   rcases h _ hx with h1 | h1
@@ -87,6 +91,7 @@ theorem isLocalSubalgebra_comapBase {R' : Subalgebra k K'} (h : IsLocalSubalgebr
     rw [isUnitIn_comapBase_iff, map_sub, map_one]
     exact h1
 
+omit [FaithfulSMul k K'] in
 theorem setOf_exists_dominated_mem_eq (hV : VarietyProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) (J : IdealSheaf k K) {R : Subalgebra k K'}
     (hl : IsLocalSubalgebra (comapBase (K := K) R)) {R1 : Subalgebra k K} (hR1 : R1 ∈ X) (hd : Dominates (comapBase (K := K) R) R1) :
     {f | ∃ R2 ∈ X, Dominates (comapBase (K := K) R) R2 ∧ f ∈ J R2} = J R1 := by

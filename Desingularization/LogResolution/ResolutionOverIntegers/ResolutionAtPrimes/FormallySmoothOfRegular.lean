@@ -31,8 +31,7 @@ lemma mem_ker_sq_of_one_tmul_D_eq_zero (k P κ : Type*) [CommRing k] [CommRing P
 lemma exists_one_tmul_eq_of_surjective {P κ : Type*} [CommRing P] [CommRing κ] [Algebra P κ]
     (hs : Function.Surjective (algebraMap P κ)) (M : Type*) [AddCommGroup M] [Module P M]
     (z : κ ⊗[P] M) : ∃ x : M, (1 : κ) ⊗ₜ[P] x = z := by
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
+  induction z using TensorProduct.inductionOn with
   | tmul a x =>
       obtain ⟨a₀, rfl⟩ := hs a
       refine ⟨a₀ • x, ?_⟩

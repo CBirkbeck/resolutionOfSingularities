@@ -27,12 +27,14 @@ theorem append_one_one (m : ℕ) : (Fin.append (1 : Fin m → ℝ≥0) (1 : Fin 
   · rw [Fin.append_left]; rfl
   · rw [Fin.append_right]; rfl
 
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem append_comp_finAddFlip {m : ℕ} (x y : Fin m → Ω) : Fin.append x y ∘ finAddFlip = Fin.append y x := by
   funext i
   refine Fin.addCases (fun i => ?_) (fun i => ?_) i
   · rw [Function.comp_apply, finAddFlip_apply_castAdd, Fin.append_right, Fin.append_left]
   · rw [Function.comp_apply, finAddFlip_apply_natAdd, Fin.append_left, Fin.append_right]
 
+omit [IsUltrametricDist Ω] in
 theorem adjoin_range_fg {m : ℕ} (x : Fin m → Ω) : (adjoin k (Set.range x)).FG :=
   fg_adjoin_of_finite (Set.finite_range _)
 

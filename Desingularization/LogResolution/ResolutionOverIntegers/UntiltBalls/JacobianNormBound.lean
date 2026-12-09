@@ -26,8 +26,9 @@ theorem ne_zero_of_isDistinguished (V : PerfectCompleteValuation p O) {ξ : Witt
     zero_mul, add_zero, WittVector.teichmuller_coeff_zero, WittVector.zero_coeff] at h1
   subst h1
   rw [WittVector.teichmuller_zero, zero_add] at h0
-  exact WittVector.p_nonzero p O ((IsUnit.mul_left_eq_zero hw).1 h0)
+  exact WittVector.p_ne_zero p O ((IsUnit.mul_left_eq_zero hw).1 h0)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_algebraMap {n : ℕ} (x : WittVector p O) :
     constantCoeff (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x) = x := by
   rw [← MvPowerSeries.c_eq_algebraMap, constantCoeff_C]
@@ -69,7 +70,7 @@ theorem coeff_single_substMonomial_of_ne_single {R : Type*} [CommRing R] {n : �
   by_cases h0 : d = 0
   · subst h0
     simp only [substMonomial, Finsupp.prod_zero_index, coeff_one]
-    rw [if_neg]; exact (Finsupp.single_ne_zero.2 one_ne_zero)
+    rw [ite_eq_right]; exact (Finsupp.single_ne_zero.2 one_ne_zero)
   obtain ⟨s, hs⟩ := Finsupp.ne_iff.1 h0
   have hle : Finsupp.single s 1 ≤ d := Finsupp.single_le_iff.2 (Nat.one_le_iff_ne_zero.2 hs)
   set d' := d - Finsupp.single s 1 with hd'
@@ -151,7 +152,7 @@ theorem radiusPowLeJacobianNorm_of_untiltNormIsValuation (V : PerfectCompleteVal
     rw [← this]
     by_cases hik : i = k
     · subst hik; simp
-    · rw [if_neg hik, if_neg (fun h => hik (Finsupp.single_left_injective one_ne_zero h).symm)]
+    · rw [ite_eq_right hik, ite_eq_right (fun h => hik (Finsupp.single_left_injective one_ne_zero h).symm)]
       simp
   let ME : Matrix (Fin n) (Fin n) (WittVector p O) :=
     Matrix.of fun i k => coeff (Finsupp.single k 1) (E i)

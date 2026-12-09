@@ -16,6 +16,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetheria
   {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {red : Λ →+* κ} {ee mt : ℕ} {sb : Fin ee → Λ} {t : Fin mt → Λ}
   {ph : Λ →+* Λ}
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] in
 theorem map_le_and_isLocalToricForm_of_mem_normalizedBlowup (hb : ChartAxioms Λ) (hgr : GradingProperties Λ) (hv : VarietyProperties Λ) (hm : ModelProperties Λ) (hk : KrullDomainProperty Λ) (hnf : NormalizationFinite Λ)
     (hI : IdealSheafProperties Λ) (hN : NormalizedBlowupProperties Λ) (hW : FrobeniusLiftBase Λ p κ red sb t ph) (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ExistsToricChartOfPrincipal Λ) (hG : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartIsLogRegular Λ)
     (hToricBaseChange : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartBaseChange Λ) (hBL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.LocalToricForm.BaseChangedToricChartIsLocallyToric Λ)
@@ -59,9 +60,9 @@ theorem radiusTorsorMonomialLocalForm_of_finiteNormalization (Λ : Type u) [Comm
     (hFN : FiniteNormalization Λ) (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ExistsToricChartOfPrincipal Λ) (hG : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartIsLogRegular Λ) (hToricBaseChange : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartBaseChange Λ)
     (hM : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartMonomialProperties Λ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorMonomialLocalForm Λ p κ red s t φ := by
   intro hW K K₂ _ _ _ _ _ _ _ _ j F F₂ V T r₀ mm hp hsc hDom hPr hr hRad _ _ hmono _ z hz R' hR' W' hW'v hW'R' hW'z
-  haveI := hW.isDomain
-  haveI := hW.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hW.charZero
+  have := hW.isDomain
+  have := hW.isNoetherianRing_of_frobeniusLiftBase
+  have := hW.charZero
   exact (map_le_and_isLocalToricForm_of_mem_normalizedBlowup (FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hW) (FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.gradingProperties Λ hW) (FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.varietyProperties Λ hW) (FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.modelProperties Λ hW hFN) (FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.krullDomainProperty Λ hW)
     (FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.normalizationFinite Λ hW hFN) (FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties Λ hW) (FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.normalizedBlowupProperties Λ hW hFN) hW hE hG hToricBaseChange
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.ToricChartBaseChange.baseChangedToricChartIsLocallyToric_of_toricChartBaseChange Λ hW hM hToricBaseChange) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.LogResolutionFromFiniteNormalization.localToricFormOfNormalizedBlowupChart_of_toricChart hW hE hToricBaseChange hM)

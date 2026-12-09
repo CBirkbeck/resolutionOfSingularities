@@ -8,6 +8,7 @@ section
 variable {E : Type u} [NormedField E] {σ τ : Type} [Fintype σ] [DecidableEq σ] [Fintype τ]
   [DecidableEq τ] {p : ℕ} [hp : Fact p.Prime]
 
+omit [DecidableEq σ] [DecidableEq τ] hp in
 lemma prod_pow_equiv_eq (e : τ ≃ σ) (z : σ → E) (I : τ → Fin p) :
     (∏ t, z (e t) ^ (I t : ℕ)) = ∏ s, z s ^ (I (e.symm s) : ℕ) :=
   Fintype.prod_equiv e _ _ fun t => by simp
@@ -36,6 +37,7 @@ variable (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingularization.N
   (hte : ∀ x : T.K', T.taylor ⟨x, T.le₂ x.2⟩ = subst T.st (tay' x))
   (htc : ∀ x, constantCoeff (tay' x) = x) (z : Fin j → T.K')
 
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma psi_algebraMap_ne_zero {m : ℕ} (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p m P) {c : P} (hc : c ≠ 0) : G.ψ (algebraMap P G.O c) ≠ 0 := by
   intro h
   have := norm_psi_algebraMap G c
@@ -53,7 +55,7 @@ theorem thetaDiffQuotient_eq_div_sub_one (m : Fin j) (tt : K) (c : P) (hc : c �
     Subtype.ext (by rw [hz]; rfl)
   have eTc : taylorEmbedding T G ⟨c, hcKK⟩ = G.ψ (algebraMap P G.O c) := by
     have h1 := coe_thetaCoeffField T G G' tay' htl hte ⟨c, hcK⟩
-    rw [thetaCoeffField_of_mem_perfectField T G G' tay' htl hte htc ⟨c, hcK⟩ hc, coe_constMap] at h1
+    rw [thetaCoeffField_of_mem_perfectField T G G' tay' htl htc ⟨c, hcK⟩ hc, coe_constMap] at h1
     exact h1.symm
   have e1 : ((thetaCoeffField T G G' tay' htl (z m) : extensionHomRange T G G') : G.E) =
       G.ψ ⟨T.Φ tt, (G.O_eq _).2 (isBounded_tangent T tt)⟩ / G.ψ (algebraMap P G.O c) - 1 := by

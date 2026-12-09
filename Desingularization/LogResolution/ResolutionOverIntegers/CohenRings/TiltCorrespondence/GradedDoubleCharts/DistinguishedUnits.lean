@@ -146,6 +146,7 @@ end AdicExtension
 section
 variable {n : ℕ} {S : Type u} [CommRing S]
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.DoubleChartLocalization.exists_sub_monomial_pow_mul_mem_of_mem_completionIdeal_pow (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (Q : Ideal S) (c : S) (hc : (p : S) - C.monomial * c ∈ Q) (M : ℕ)
     (e : S) (he : e ∈ C.completionIdeal ^ M) : ∃ y : S, e - C.monomial ^ M * y ∈ Q := by
   have hmap : Ideal.map (Ideal.Quotient.mk Q) C.completionIdeal ≤ Ideal.span {Ideal.Quotient.mk Q C.monomial} := by
@@ -166,13 +167,14 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨y, ?_⟩
   rw [← Ideal.Quotient.eq, map_mul, map_pow, mul_comm, hz]
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.DoubleChartLocalization.isUnit_add_monomial_mul (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) {u : S} (hu : IsUnit u) (y : S) : IsUnit (u + C.monomial * y) := by
   have hc : IsAdicComplete (Ideal.span {(p : S), ∏ i, C.τ (MvPolynomial.X i) ^ C.α i}) S := C.complete
   have hmem : C.monomial * y ∈ Ideal.span {(p : S), ∏ i, C.τ (MvPolynomial.X i) ^ C.α i} :=
     Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
   have hx : C.monomial * y ∈ (⊥ : Ideal S).jacobson :=
-    IsAdicComplete.le_jacobson_bot (R := S) (I := Ideal.span {(p : S), ∏ i, C.τ (MvPolynomial.X i) ^ C.α i}) hmem
-  have h1 := (Ideal.mem_jacobson_bot.1 hx) ↑hu.unit⁻¹
+    Ideal.jacobson_bot.ge (IsAdicComplete.le_jacobson (R := S) (I := Ideal.span {(p : S), ∏ i, C.τ (MvPolynomial.X i) ^ C.α i}) hmem)
+  have h1 := (Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le hx)) ↑hu.unit⁻¹
   have e : u + C.monomial * y = u * (C.monomial * y * ↑hu.unit⁻¹ + 1) := by
     rw [mul_add, mul_one, mul_comm u, mul_assoc, IsUnit.val_inv_mul, mul_one, add_comm]
   rw [e]; exact hu.mul h1

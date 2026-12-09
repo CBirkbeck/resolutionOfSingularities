@@ -9,6 +9,7 @@ universe u
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] {p : ℕ} [Fact p.Prime] {π : IdealSheaf k K}
 
+omit [Fact (Nat.Prime p)] in
 theorem subalgebra_le_of_mem_spec {U : PointSpace k K} (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {R : Subalgebra k K} (hR : R ∈ spec c.A) : c.A ≤ R := by
   obtain ⟨q, -, rfl⟩ := hR
   exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.CenterValuationDimension.le_localizationAt _ _

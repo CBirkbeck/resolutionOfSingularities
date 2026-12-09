@@ -6,6 +6,7 @@ namespace Desingularization.LogResolution.AlgClosedValuedFields.PthPowerSpan
 
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] {p : ℕ} [hp : Fact p.Prime] [CharP M p]
 
+omit [IsUltrametricDist M] in
 lemma distToSubfield_nonneg (a : M) (E : Subfield M) : 0 ≤ distToSubfield a E :=
   le_ciInf fun _ => norm_nonneg _
 
@@ -15,6 +16,7 @@ lemma norm_sum_lt_one_of_forall_lt_one {T : Type} [Fintype T] (f : T → M) (h :
   · obtain ⟨t, -, ht⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty hne f
     exact ht.trans_lt (h t)
 
+omit [IsUltrametricDist M] in
 lemma distToSubfield_pow_le_of_isPowOrthonormalBasis {k : ℕ} {T : Type} [Fintype T] {γ : T → M} {K1 : Subfield M}
     (hγ : IsPowOrthonormalBasis (p ^ k) γ K1) (ξ : M) (a : T → M) (ha : ξ = ∑ t, γ t * a t ^ p ^ k) (t : T) :
     distToSubfield (a t) K1 ^ p ^ k ≤ distToSubfield ξ K1 := by
@@ -53,6 +55,7 @@ lemma distToSubfield_lt_one_of_forall_lt_one {k : ℕ} {T : Type} [Fintype T] {�
 noncomputable def shiftedRelationCoeff {T : Type} (γ : T → M) (k : ℕ) (f : ℕ → M) (t : T) (i : ℕ) : M :=
   if k ≤ i then f (i - k) * γ t ^ p ^ (i - k) else 0
 
+omit [IsUltrametricDist M] in
 lemma sum_shiftedRelationCoeff_mul_pow (k d : ℕ) {T : Type} [Fintype T] (γ : T → M) (a : T → M) (f : ℕ → M) :
     ∑ t, ∑ i ∈ Finset.range (k + d + 1), shiftedRelationCoeff (p := p) γ k f t i * a t ^ p ^ i =
       ∑ i ∈ Finset.range (d + 1), f i * (∑ t, γ t * a t ^ p ^ k) ^ p ^ i := by
@@ -65,15 +68,16 @@ lemma sum_shiftedRelationCoeff_mul_pow (k d : ℕ) {T : Type} [Fintype T] (γ : 
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [sum_pow_prime_pow, Finset.mul_sum]
   refine Finset.sum_congr rfl fun t _ => ?_
-  simp only [shiftedRelationCoeff, Nat.le_add_right, if_true, Nat.add_sub_cancel_left]
+  simp only [shiftedRelationCoeff, Nat.le_add_right, ite_true, Nat.add_sub_cancel_left]
   rw [mul_pow, ← pow_mul, ← pow_add]; ring
 
+omit [IsUltrametricDist M] in
 lemma sum_shiftedRelationCoeff_highest_mul_pow {k d : ℕ} {T : Type} [Fintype T] (γ : T → M) (a : T → M) (f : ℕ → M) :
     ∑ t, shiftedRelationCoeff (p := p) γ k f t (k + d) * a t ^ p ^ (k + d) =
       f d * (∑ t, γ t * a t ^ p ^ k) ^ p ^ d := by
   rw [sum_pow_prime_pow, Finset.mul_sum]
   refine Finset.sum_congr rfl fun t _ => ?_
-  simp only [shiftedRelationCoeff, Nat.le_add_right, if_true, Nat.add_sub_cancel_left]
+  simp only [shiftedRelationCoeff, Nat.le_add_right, ite_true, Nat.add_sub_cancel_left]
   rw [mul_pow, ← pow_mul, ← pow_add]; ring
 
 end Desingularization.LogResolution.AlgClosedValuedFields.PthPowerSpan

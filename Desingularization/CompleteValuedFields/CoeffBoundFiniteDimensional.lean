@@ -51,11 +51,11 @@ theorem isClosed_of_finiteDimensional {E P : Type*} [NormedField E] [IsUltrametr
       linarith
     rw [← heq] at hd2
     exact lt_irrefl _ hd2
-  · push_neg at hE
+  · push Not at hE
     obtain ⟨e, he0, he1⟩ := hE
-    letI : NontriviallyNormedField E := NontriviallyNormedField.ofNormNeOne ⟨e, he0, he1⟩
-    haveI : FiniteDimensional E K.toSubalgebra.toSubmodule := by
+    let : NontriviallyNormedField E := NontriviallyNormedField.ofNormNeOne ⟨e, he0, he1⟩
+    have : FiniteDimensional E K.toSubalgebra.toSubmodule := by
       change FiniteDimensional E K; infer_instance
-    exact Submodule.closed_of_finiteDimensional K.toSubalgebra.toSubmodule
+    exact Submodule.isClosed_of_finiteDimensional K.toSubalgebra.toSubmodule
 
 end Desingularization.NonarchimedeanAnalysis.SmoothCommonZeros

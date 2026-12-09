@@ -28,12 +28,14 @@ theorem exists_derivation_closureAdjoinParameters_and_fieldRange (hT : Presented
     (fun g => (h4 g).trans (mul_le_mul_of_nonneg_right hM bot_le)) lb hlb
   exact ⟨D₂, D, h1, h2, h3, h4, h5, h6, h7⟩
 
+omit [CompleteSpace Ω] in
 theorem gaussVariable_mem_fieldRange_embedding (Y : PushedValuation X) : Y.u ∈ Y.Q.fieldRange :=
   ⟨⟨Y.u, (le_sup_right : adjoin k _ ≤ adjoinTuple K ![Y.u]) (subset_adjoin k _ ⟨0, rfl⟩)⟩, Y.Q_u _ rfl⟩
 
+omit [CompleteSpace Ω] in
 theorem gaussVariable_ne_zero (Y : PushedValuation X) : Y.u ≠ 0 := fun h => by
   have := (PushedFamilies.nnnorm_gaussVariable_scaledParams_familyParams Y).1
-  rw [h, nnnorm_zero] at this
+  rw [h, nnNorm_zero] at this
   exact Y.ru_pos.ne this
 
 end Desingularization.LogResolution.PushedBall.DerivationExtension

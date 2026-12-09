@@ -16,6 +16,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] {π : IdealSheaf Λ K} {U : PointSpace Λ K}
 
+omit [Fact (Nat.Prime p)] in
 theorem mem_span_monomial_of_reduction_eq_zero (c : ZariskiChart p π U) {r : c.A} (h : reductionModPMonomial c r = 0) : r ∈ Ideal.span {∏ i, c.xA i ^ c.C.α i} := by
   obtain ⟨z, hz⟩ := Ideal.Quotient.mk_surjective (c.fch.ι r)
   have h1 : (Ideal.Quotient.mk (Ideal.span {(p : c.S), ∏ i, c.C.coord i ^ c.C.α i}) z) = 0 := by

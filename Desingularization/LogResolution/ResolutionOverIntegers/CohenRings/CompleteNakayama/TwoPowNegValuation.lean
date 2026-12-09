@@ -20,7 +20,7 @@ theorem twoPowNeg_add (a b : ℕ∞) : twoPowNeg (a + b) = twoPowNeg a * twoPowN
   | coe a =>
     induction b using ENat.recTopCoe with
     | top => simp [twoPowNeg_top]
-    | coe b => rw [← ENat.coe_add, twoPowNeg_coe, twoPowNeg_coe, twoPowNeg_coe, pow_add]
+    | coe b => rw [← ENat.natCast_add, twoPowNeg_coe, twoPowNeg_coe, twoPowNeg_coe, pow_add]
 
 theorem twoPowNeg_le_one (a : ℕ∞) : twoPowNeg a ≤ 1 := by
   induction a using ENat.recTopCoe with
@@ -139,8 +139,8 @@ theorem memSpanOfNormLeAtPoints_of_completeSeminormIsUntiltNorm {p : ℕ} [Fact 
     {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ} (hB : FrobeniusLiftBase Λ p κ red s t φ)
     (hPT : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.CompleteSeminormIsUntiltNorm V Λ κ red s t φ) : MemSpanOfNormLeAtPoints V Λ κ hB := by
   intro hAC hF1 B _ _ cc hpc hcomp _ _ z _ hcz hdom hic f g hg hall
-  haveI := hdom
-  haveI := hic
+  have := hdom
+  have := hic
   by_contra hf
   by_cases hR : IsField (Localization.AtPrime z)
   · apply hf
@@ -192,7 +192,7 @@ theorem memSpanOfNormLeAtPoints_of_completeSeminormIsUntiltNorm {p : ℕ} [Fact 
       have hu' : IsUnit (ψ b) := by
         obtain ⟨u, hu⟩ := hu
         refine ⟨⟨ψ b, ⟨algebraMap _ _ (u⁻¹ : (Localization.AtPrime z)ˣ).val, hRW _⟩, ?_, ?_⟩, rfl⟩ <;>
-          apply Subtype.ext <;> simp [hψ, ι, ← hu, ← map_mul]
+          apply Subtype.ext <;> simp [hψ, ι, ← hu]
       rw [ValuationSubring.valuation_eq_one_iff] at hu'
       exact absurd h (by rw [← hψ, hu']; exact lt_irrefl 1)
   obtain ⟨ξ, η, hdist, hnorm⟩ := hPT hB hAC hF1 B cc hpc hcomp w hsemi hle1 (fun x hx => (hiff x).mp (hcz hx))
@@ -209,13 +209,13 @@ theorem memSpanOfNormLeAtPoints_of_completeSeminormIsUntiltNorm {p : ℕ} [Fact 
   have hf0' : ι f ≠ 0 := fun h => hf0 (Subtype.ext (by rw [hψ, h]; rfl))
   have hqW : ι g / ι f ∈ W := by
     rw [← ValuationSubring.valuation_le_one_iff, map_div₀]
-    exact (div_le_one₀ (by rw [zero_lt_iff]; exact (Valuation.ne_zero_iff _).mpr hf0')).mpr hlt.le
+    exact (div_le_one₀ (by rw [pos_iff_ne_zero]; exact (Valuation.ne_zero_iff _).mpr hf0')).mpr hlt.le
   let q : W := ⟨ι g / ι f, hqW⟩
   have hq1 : q ∈ maximalIdeal W := by
     rw [ValuationSubring.valuation_lt_one_iff]
     show W.valuation (ι g / ι f) < 1
     rw [map_div₀]
-    exact (div_lt_one₀ (by rw [zero_lt_iff]; exact (Valuation.ne_zero_iff _).mpr hf0')).mpr hlt
+    exact (div_lt_one₀ (by rw [pos_iff_ne_zero]; exact (Valuation.ne_zero_iff _).mpr hf0')).mpr hlt
   have hgq : ψ g = ψ f * q := Subtype.ext (by
     show ι g = ι f * (ι g / ι f)
     rw [mul_div_cancel₀ _ hf0'])

@@ -8,7 +8,7 @@ namespace ClosureOfAdjoinRange
 theorem le_of_polynomial_growth (n f c e : ℕ) (N : ℕ → ℕ) (h0 : 1 ≤ N 0) (hN : ∀ m, N m ≤ (m + 1) ^ e)
     (h : ∀ m, n * N m ≤ f * N (m + c)) : n ≤ f := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hk : ∀ k, n ^ k ≤ f ^ k * N (k * c) := by
     intro k
     induction k with
@@ -60,7 +60,7 @@ theorem card_le_of_mul_mem_span {Λ : Type*} [Field Λ] (κ : Subfield Λ) {ι :
     have : V.subtype ∘ z = (LinearMap.mulLeft κ Δ) ∘ y := by funext j; rfl
     rw [this]
     exact hy.map' _ (LinearMap.ker_eq_bot.2 (mul_right_injective₀ hΔ))
-  haveI : Module.Finite κ V := FiniteDimensional.span_of_finite κ (Set.finite_range w)
+  have : Module.Finite κ V := FiniteDimensional.span_of_finite κ (Set.finite_range w)
   calc D = Fintype.card (Fin D) := (Fintype.card_fin D).symm
     _ ≤ Module.finrank κ V := hz.fintype_card_le_finrank
     _ ≤ Fintype.card ι := finrank_range_le_card w

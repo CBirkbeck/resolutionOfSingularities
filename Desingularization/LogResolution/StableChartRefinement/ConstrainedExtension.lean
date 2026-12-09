@@ -11,6 +11,7 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] {κg : Subfield Ω} [IsUltra
   {nA : ℕ} {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {e : ℕ} {Θ Θi : ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω e} {p : ℕ}
   [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem ProductChartAtlas.centerSubalgebraAdjoin_mono (_S : ProductChartAtlas κg K a) {C C' : ValuationChart (normValuation Ω) K} (h : C.IsDominatedBy C') : centerSubalgebraSupAdjoin C a ≤ centerSubalgebraSupAdjoin C' a :=
   centerSubalgebra_mono (sup_le_sup_right h.centerRing_le _)
 
@@ -21,6 +22,7 @@ def ExtendsSatisfyingConstraint (t : Fin n) (Q : centerSubalgebraSupAdjoin D.bas
   ∃ π5 ∈ S.𝒜.centredPoints Ω (D.j 5), ∃ h : S.𝒜.R (D.j 0) ≤ S.𝒜.R (D.j 5), π5.comp (Subring.inclusion h) = ringHomOfAlgHom D.hasSameElements_base Q ∧
     ∀ l, s' l ^ (p ^ TH.D) + eval₂ (Desingularization.HenselianFunctions.evalPoint π5 (Fin.append s 0)) s' (D.Lo' (familyPairIndex n nA t) l) = 0
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem ringHomOfAlgHom_eq_comp_inclusion {C : ValuationChart (normValuation Ω) K} [Fact (C.IsCenterOfFiniteType κg)] (hC : D.Ctop.IsDominatedBy C) (S' : Subalgebra k Ω) (hCS : centerSubalgebraSupAdjoin C a ≤ S')
     (h : centerSubalgebraSupAdjoin D.baseChart a ≤ S') (π : S' →ₐ[k] Ω) {l : ℕ} (hl : l ≤ 31) (h0l : S.𝒜.R (D.j 0) ≤ S.𝒜.R (D.j l)) :
     ringHomOfAlgHom D.hasSameElements_base (π.comp (Subalgebra.inclusion h)) =
@@ -29,6 +31,7 @@ theorem ringHomOfAlgHom_eq_comp_inclusion {C : ValuationChart (normValuation Ω)
   rw [algHom_comp_inclusion_eq_comp_comp π (D.mem_centerSubalgebraAdjoin_of_isDominatedBy hC) hCS h,
     ringHomOfAlgHom_comp_inclusion D.hasSameElements_base (S.chartRing_index_eq_centerSubalgebraAdjoin C) (D.mem_centerSubalgebraAdjoin_of_isDominatedBy hC) (S.𝒜.le_R _ _ (D.chartIndex_le_index_of_isDominatedBy hC (Nat.zero_le 31))), ringHom_comp_inclusion_comp_inclusion]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem ringHomOfAlgHom_comp_inclusion_apply {C : ValuationChart (normValuation Ω) K} [Fact (C.IsCenterOfFiniteType κg)] (hC : D.Ctop.IsDominatedBy C) (S' : Subalgebra k Ω) (hCS : centerSubalgebraSupAdjoin C a ≤ S')
     (π : S' →ₐ[k] Ω) {l : ℕ} (hl : l ≤ 31) (f : S.𝒜.R (D.j l)) (hf : ((f : adjoinTuple K a) : Ω) ∈ S') :
     ((ringHomOfAlgHom (S.chartRing_index_eq_centerSubalgebraAdjoin C) (π.comp (Subalgebra.inclusion hCS))).comp
@@ -43,7 +46,7 @@ theorem extendsSatisfyingConstraint_of_additiveSystemValue_eq_zero : ∀ C : Val
       ((∀ l, additiveSystemValue p (TH.ψ t l) (fun z => c ((FF t).g.symm z)) s s' = 0) →
         D.ExtendsSatisfyingConstraint t (D.familyAction false t (π.comp (Subalgebra.inclusion h))) s s') := by
   intro C hC S' h hS' π hπ t s s' c hc
-  haveI : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hC⟩
+  have : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hC⟩
   have hCS := centerSubalgebraAdjoin_le_of_eq_localHenselization S' hS'
   have hp := S.ringHomOfAlgHom_mem_centredPoints S' hCS π hπ
   have h05 : S.𝒜.R (D.j 0) ≤ S.𝒜.R (D.j 5) := S.𝒜.le_R _ _ (D.le_index_of_le (by norm_num))

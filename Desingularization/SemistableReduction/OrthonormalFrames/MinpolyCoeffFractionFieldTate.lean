@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m : ℕ}
   {P : Subfield H} {w : Fin m → H}
 
+omit [CompleteSpace H] in
 lemma exists_linearMap_retraction (P : Subfield H) (w : Fin m → H) (Pc : Subfield H) :
     ∃ l : Pc →ₗ[fractionFieldTateInClosure P w Pc] fractionFieldTateInClosure P w Pc, ∀ x : fractionFieldTateInClosure P w Pc, l (x : Pc) = x := by
   obtain ⟨g, hg⟩ := LinearMap.exists_leftInverse_of_injective (Algebra.linearMap (fractionFieldTateInClosure P w Pc) Pc)
@@ -61,9 +62,9 @@ theorem minpoly_coeff_mem_fractionFieldTate {s : ℕ} (hP : IsClosed (P : Set H)
   have hdeg : μ.natDegree ≤ n := by
     rw [natDegree_le_iff_coeff_eq_zero]
     intro k hk
-    rw [hcoeff, if_neg (by push_cast at hk ⊢; omega)]
+    rw [hcoeff, ite_eq_right (by omega)]
   have hlead : μ.coeff n = 1 := by
-    rw [hcoeff, if_pos (Nat.lt_succ_self _)]
+    rw [hcoeff, ite_eq_left (Nat.lt_succ_self _)]
     have h1 : ν.coeff n = 1 := hmon
     rw [h1]
     have h2 := hl 1
@@ -74,7 +75,7 @@ theorem minpoly_coeff_mem_fractionFieldTate {s : ℕ} (hP : IsClosed (P : Set H)
   have heq : μ = ν := eq_of_monic_of_dvd_of_natDegree_le hmon hμm hdvd hdeg
   by_cases hi : i < n + 1
   · have h1 : μ.coeff i = ν.coeff i := by rw [heq]
-    rw [hcoeff, if_pos hi] at h1
+    rw [hcoeff, ite_eq_left hi] at h1
     rw [← h1]
     exact (l (ν.coeff i)).2
   · rw [coeff_eq_zero_of_natDegree_lt (by omega)]

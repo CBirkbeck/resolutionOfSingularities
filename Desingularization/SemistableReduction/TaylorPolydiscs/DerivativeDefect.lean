@@ -28,7 +28,7 @@ lemma norm_frobeniusEquiv_symm_le (x : P) {C : ℝ} (h : ‖x‖ ≤ C) :
   have hy : y ^ p = x := frobeniusEquiv_symm_pow_p (R := P) (p := p) (x := x)
   by_cases h1 : ‖y‖ ≤ 1
   · exact le_max_of_le_left h1
-  · push_neg at h1
+  · push Not at h1
     refine le_max_of_le_right (le_trans ?_ h)
     rw [← hy, norm_pow]
     calc ‖y‖ = ‖y‖ ^ 1 := (pow_one _).symm
@@ -47,7 +47,7 @@ theorem exists_sum_monomial_mul_pow_char (f : Desingularization.NonarchimedeanAn
     rw [← map_frobenius_expand (p := p) (hp := hp0), map_expand, map_map]
     congr 1
     ext K
-    simp [g, coeff_map]
+    simp
   refine ⟨g, fun I => ⟨max 1 C, fun K => norm_frobeniusEquiv_symm_le _ (hC _)⟩, ?_⟩
   ext M
   rw [map_sum]
@@ -56,7 +56,7 @@ theorem exists_sum_monomial_mul_pow_char (f : Desingularization.NonarchimedeanAn
   rw [Finset.sum_eq_single I₀]
   · have hle : Finsupp.equivFunOnFinite.symm (fun m => ((I₀ m : Fin p) : ℕ)) ≤ M := fun m => by
       simp [I₀]; exact Nat.mod_le _ _
-    rw [if_pos hle]
+    rw [ite_eq_left hle]
     let K₀ : Fin j →₀ ℕ := Finsupp.equivFunOnFinite.symm fun m => M m / p
     have hK : M - Finsupp.equivFunOnFinite.symm (fun m => ((I₀ m : Fin p) : ℕ)) = p • K₀ := by
       ext m; simp [K₀, I₀]; have := Nat.div_add_mod (M m) p; omega
@@ -88,6 +88,7 @@ section
 variable {p j : ℕ} [hp : Fact p.Prime] {P : Type u} [NormedField P] [IsUltrametricDist P] [CharP P p]
   [PerfectRing P p] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [IsUltrametricDist P] [PerfectRing P p] hp in
 lemma charP_E : CharP G.E p :=
   charP_of_injective_ringHom (G.ψ.comp (algebraMap P G.O)).injective p
 
@@ -98,14 +99,16 @@ lemma supp_one_of_constantCoeff_eq_zero {σ : Type} {R : Type u} [NormedField R]
 
 lemma coeff_single_one_C {R : Type u} [CommRing R] (b : Fin j) (c : R) :
     coeff (Finsupp.single b 1) (C c : MvPowerSeries (Fin j) R) = 0 := by
-  rw [coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero)]
+  rw [coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero)]
 
 lemma degree_single_one (b : Fin j) : (Finsupp.single b 1 : Fin j →₀ ℕ).degree = 1 := by
   simp [Finsupp.degree_single]
 
+omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] hp in
 lemma constantCoeff_taylorExpansion_sub_C (x : G.E) : constantCoeff (G.taylor x - C x) = 0 := by
   rw [map_sub, G.constantCoeff_taylor, constantCoeff_C, sub_self]
 
+omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] hp in
 lemma coeff_single_taylorExpansion_mul (b : Fin j) (x y : G.E) :
     coeff (Finsupp.single b 1) (G.taylor (x * y)) =
       x * coeff (Finsupp.single b 1) (G.taylor y) + y * coeff (Finsupp.single b 1) (G.taylor x) := by
@@ -119,6 +122,7 @@ lemma coeff_single_taylorExpansion_mul (b : Fin j) (x y : G.E) :
     map_sub, map_sub, coeff_single_one_C, coeff_single_one_C]
   ring
 
+omit [IsUltrametricDist P] [PerfectRing P p] in
 lemma coeff_single_taylorExpansion_pow_char (b : Fin j) (x : G.E) : coeff (Finsupp.single b 1) (G.taylor (x ^ p)) = 0 := by
   have := charP_E G
   have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) p := charP_of_injective_algebraMap (algebraMap G.E (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E)).injective p
@@ -132,16 +136,20 @@ lemma coeff_single_taylorExpansion_pow_char (b : Fin j) (x : G.E) : coeff (Finsu
 noncomputable def partialDeriv (b : Fin j) (f : G.O) : G.O :=
   ⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), (G.O_eq _).2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv ((G.O_eq _).1 f.2) b)⟩
 
+omit [CharP P p] [PerfectRing P p] hp in
 lemma coe_partialDeriv (b : Fin j) (f : G.O) : (partialDeriv G b f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := rfl
 
+omit [CharP P p] [PerfectRing P p] hp in
 lemma partialDeriv_add (b : Fin j) (f g : G.O) : partialDeriv G b (f + g) = partialDeriv G b f + partialDeriv G b g :=
   Subtype.ext (by simp only [coe_partialDeriv, Subalgebra.coe_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_add])
 
+omit [CharP P p] [PerfectRing P p] hp in
 lemma partialDeriv_mul (b : Fin j) (f g : G.O) : partialDeriv G b (f * g) = f * partialDeriv G b g + g * partialDeriv G b f :=
   Subtype.ext (by
     simp only [coe_partialDeriv, Subalgebra.coe_mul, Subalgebra.coe_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, Derivation.leibniz,
       smul_eq_mul])
 
+omit [PerfectRing P p] hp in
 lemma partialDeriv_pow_char (b : Fin j) (f : G.O) : partialDeriv G b (f ^ p) = 0 := by
   have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_of_injective_algebraMap (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)).injective p
   apply Subtype.ext
@@ -149,6 +157,7 @@ lemma partialDeriv_pow_char (b : Fin j) (f : G.O) : partialDeriv G b (f ^ p) = 0
     CharP.cast_eq_zero, zero_mul]
   rfl
 
+omit [CharP P p] [PerfectRing P p] hp in
 lemma partialDeriv_coordinate (b m : Fin j) : partialDeriv G b (G.u m) = if b = m then 1 else 0 := by
   classical
   apply Subtype.ext
@@ -158,32 +167,39 @@ lemma partialDeriv_coordinate (b m : Fin j) : partialDeriv G b (G.u m) = if b = 
 noncomputable def derivativeDefect (b : Fin j) (f : G.O) : G.E :=
   coeff (Finsupp.single b 1) (G.taylor (G.ψ f)) - G.ψ (partialDeriv G b f)
 
+omit [CharP P p] [PerfectRing P p] hp in
 lemma derivativeDefect_add (b : Fin j) (f g : G.O) : derivativeDefect G b (f + g) = derivativeDefect G b f + derivativeDefect G b g := by
   simp only [derivativeDefect, map_add, partialDeriv_add]; ring
 
+omit [CharP P p] [PerfectRing P p] hp in
 lemma derivativeDefect_mul (b : Fin j) (f g : G.O) :
     derivativeDefect G b (f * g) = G.ψ f * derivativeDefect G b g + G.ψ g * derivativeDefect G b f := by
   unfold derivativeDefect; rw [map_mul G.ψ f g, coeff_single_taylorExpansion_mul, partialDeriv_mul, map_add, map_mul, map_mul]; ring
 
+omit [PerfectRing P p] in
 lemma derivativeDefect_pow_char (b : Fin j) (f : G.O) : derivativeDefect G b (f ^ p) = 0 := by
   unfold derivativeDefect; rw [map_pow G.ψ, coeff_single_taylorExpansion_pow_char, partialDeriv_pow_char, map_zero, sub_zero]
 
+omit [PerfectRing P p] in
 lemma derivativeDefect_one (b : Fin j) : derivativeDefect G b 1 = 0 := by
   simpa using derivativeDefect_pow_char G b 1
 
+omit [CharP P p] [PerfectRing P p] hp in
 lemma derivativeDefect_zero (b : Fin j) : derivativeDefect G b 0 = 0 := by
   have := derivativeDefect_add G b 0 0
   rw [add_zero] at this
   linear_combination -this
 
+omit [CharP P p] [PerfectRing P p] hp in
 lemma derivativeDefect_coordinate (b m : Fin j) : derivativeDefect G b (G.u m) = 0 := by
   classical
   simp only [derivativeDefect, G.taylor_coordinate, partialDeriv_coordinate, map_add, coeff_single_one_C, zero_add, coeff_X]
   by_cases h : b = m
   · subst h; simp
-  · rw [if_neg, if_neg h, map_zero, sub_zero]
+  · rw [ite_eq_right, ite_eq_right h, map_zero, sub_zero]
     intro h'; exact h (Finsupp.single_left_injective one_ne_zero h')
 
+omit [PerfectRing P p] in
 lemma derivativeDefect_prod_pow (b : Fin j) (e : Fin j → ℕ) : derivativeDefect G b (∏ m, G.u m ^ e m) = 0 := by
   refine Finset.prod_induction _ (fun x => derivativeDefect G b x = 0) (fun x y hx hy => ?_) (derivativeDefect_one G b)
     (fun m _ => ?_)
@@ -211,6 +227,7 @@ theorem coeff_single_taylorExpansion_psi_eq_partialDeriv (b : Fin j) (f : G.O) :
 
 noncomputable def jacobian (U : Fin j → G.O) : G.O := (Matrix.of fun a b => partialDeriv G b (U a)).det
 
+omit [CharP P p] [PerfectRing P p] hp in
 lemma coe_jacobian (U : Fin j → G.O) : (jacobian G U : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian fun a => (U a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   unfold jacobian Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   have := RingHom.map_det (G.O.val : G.O →ₐ[P] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P).toRingHom (Matrix.of fun a b => partialDeriv G b (U a))

@@ -30,7 +30,7 @@ theorem exists_eq_unit_mul_laurentMonomial_of_isMonomial {d : Ω} (hd : C.IsMono
   · refine (MonomialChart.isMonomial_of_valuation_eq_one C hu hw).inv.mem_localRing_of_valuation_eq_one ?_
     rw [map_inv₀, hw, inv_one]
   · have h1 : ‖u‖₊ = 1 := hw
-    rw [← coe_nnnorm, h1, NNReal.coe_one]
+    rw [← coe_nnNorm, h1, NNReal.coe_one]
 
 theorem laurentMonomial_add (a b : Fin C.r → ℤ) : laurentMonomial C.x (a + b) = laurentMonomial C.x a * laurentMonomial C.x b := by
   unfold laurentMonomial

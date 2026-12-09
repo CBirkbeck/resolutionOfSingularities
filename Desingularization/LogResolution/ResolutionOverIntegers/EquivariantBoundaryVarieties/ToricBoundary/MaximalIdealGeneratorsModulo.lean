@@ -48,8 +48,8 @@ theorem generatesMaximalIdealModulo_of_sum_mem_of_isUnit [IsNoetherianRing A] (I
     · subst h; exact hk
     · obtain ⟨i', rfl⟩ := Fin.exists_succAbove_eq h
       exact Ideal.mem_sup_left (hz' i')
-  exact Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-    (le_of_eq (IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top).symm) hle
+  exact Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+    (((le_of_eq (IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top).symm)).trans_eq Ideal.jacobson_bot) hle
 
 open Classical in
 theorem exists_minimal_generators_maximalIdeal_sup [IsNoetherianRing A] (I : Ideal A) :

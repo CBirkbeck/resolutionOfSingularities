@@ -60,7 +60,7 @@ theorem exists_equiv_expansion_eq_compExpansion_of_isCube (hSA : PowerSeriesMapP
     have h2 : iteratedCompExpansionHom hSA s T (v (e b)) = C (v (e b)) * (1 + X b) := by
       refine productHom_eq_C_mul_one_add_X hSA s T _ b ?_ fun b' hb' => ?_
       · have := (hT b).2 b; simpa using this
-      · have := (hT b').2 b; rwa [if_neg (fun h => hb' h.symm)] at this
+      · have := (hT b').2 b; rwa [ite_eq_right (fun h => hb' h.symm)] at this
     have h1 : τ₁ (v (e b)) = C (v (e b)) := hE1.2 b
     rw [Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeTorusCommutesInduced.compExpansion_of_forall_coeff_eq_C τ₁ _ _ (fun d => by rw [h2]; exact apply_coeff_C_mul_one_add_X_eq_C τ₁ h1 b d), h2]
     simp only [map_mul, map_add, map_one, rename_C, rename_X, Function.Embedding.inr_apply]
@@ -76,7 +76,7 @@ theorem exists_equiv_expansion_eq_compExpansion_of_isCube (hSA : PowerSeriesMapP
       intro b'
       by_cases h : b' = b
       · subst h; simp
-      · rw [if_neg h, Pi.single_eq_of_ne (fun h' => h (e.injective h'))]
+      · rw [ite_eq_right h, Pi.single_eq_of_ne (fun h' => h (e.injective h'))]
     have p1 := prod_one_add_X_pow_eq_mul_cubeVariablesEquiv (K := B.K) hA hB σ e (fun z => (-z).toNat) 0 (Pi.single (e b) (1 : ℤ))
     have p2 := prod_one_add_X_pow_eq_mul_cubeVariablesEquiv (K := B.K) hA hB σ e (fun z => z.toNat) 0 (Pi.single (e b) (1 : ℤ))
     simp only [Pi.zero_apply, neg_zero, Int.toNat_zero, pow_zero, Finset.prod_const_one, one_mul,
@@ -88,7 +88,7 @@ theorem exists_equiv_expansion_eq_compExpansion_of_isCube (hSA : PowerSeriesMapP
     have q2 : (∏ b' : Fin s, ((1 : MvPowerSeries (Fin B.c.tor.N) B.K) +
         X (cubeVariablesEquiv hA hB σ e (Sum.inr b'))) ^ (if b' = b then (1 : ℤ) else 0).toNat) =
         1 + X (cubeVariablesEquiv hA hB σ e (Sum.inr b)) := by
-      rw [Finset.prod_eq_single b (fun b' _ hb' => by rw [if_neg hb']; simp) (by simp)]
+      rw [Finset.prod_eq_single b (fun b' _ hb' => by rw [ite_eq_right hb']; simp) (by simp)]
       simp
     rw [q1, q2, mul_one] at eB
     exact eB

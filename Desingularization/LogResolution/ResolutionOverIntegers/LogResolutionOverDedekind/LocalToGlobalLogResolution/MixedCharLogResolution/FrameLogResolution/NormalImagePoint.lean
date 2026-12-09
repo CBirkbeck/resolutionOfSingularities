@@ -13,20 +13,20 @@ variable {Λ K KH : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field K] [Algeb
 theorem isNormal_imagePoint (hb : ChartAxioms Λ) {R O : Subalgebra Λ K} (hRpt : IsChartPoint R) (hRO : R ≤ O) (hOsp : O ∈ spec R)
     (hO : IsValuationSubalgebra O) {πR : Set K} (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) (hπ : spanIn R πR ⊆ nonUnitsIn O)
     (ρ : O →ₐ[Λ] KH) (hρ : IsResidueMap O ρ) : IsNormal (imagePoint O ρ R) := by
-  haveI := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hRpt
-  haveI := MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hRpt
+  have := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hRpt
+  have := MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hRpt
   obtain ⟨i, hxi⟩ := exists_boundaryEquation_mem_nonUnitsIn hRO C hS hπ
   set f := MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS) with hfdef
   have hf := MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS
   have hspan := MonomialDegreeIdeal.span_maximalIdealGenerators C hS
-  haveI : IsRegularLocalRing R := MonomialDegreeIdeal.isRegularLocalRing f hf hspan C.dim
+  have : IsRegularLocalRing R := MonomialDegreeIdeal.isRegularLocalRing f hspan C.dim
   have hli := MonomialDegreeIdeal.linearIndependent_toCotangent f hf hspan C.dim
   set xi : R := f (Sum.inl i) with hxidef
   have hxiK : (xi : K) = C.boundaryEquation i := rfl
   have hsq := IsRegularLocalRing.notMem_maximalIdeal_sq f hf hli (Sum.inl i)
   have hprime : (Ideal.span {xi}).IsPrime := IsRegularLocalRing.isPrime_span_singleton f hf hli (Sum.inl i)
-  haveI : IsRegularLocalRing (R ⧸ Ideal.span {xi}) := IsRegularLocalRing.isRegularLocalRing_quotient_span_singleton (hf _) hsq
-  haveI := Desingularization.LogResolution.SchemeModels.IsIntegrallyClosedOfIsRegular.isIntegrallyClosed_of_isRegularLocalRing (R ⧸ Ideal.span {xi})
+  have : IsRegularLocalRing (R ⧸ Ideal.span {xi}) := IsRegularLocalRing.isRegularLocalRing_quotient_span_singleton (hf _) hsq
+  have := Desingularization.LogResolution.SchemeModels.IsIntegrallyClosedOfIsRegular.isIntegrallyClosed_of_isRegularLocalRing (R ⧸ Ideal.span {xi})
   have hx0 : C.boundaryEquation i ≠ 0 := (C.e i).ne_zero
   have hloc := (hb.spec_iff.1 hOsp).2
   have memI : ∀ y : R, y ∈ Ideal.span {xi} ↔ ∃ a : R, (y : K) = a * C.boundaryEquation i := by
@@ -99,9 +99,9 @@ theorem isNormal_imagePoint (hb : ChartAxioms Λ) {R O : Subalgebra Λ K} (hRpt 
       exact this.2 hU
   let e : (R ⧸ Ideal.span {xi}) ≃+* imagePoint O ρ R :=
     (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hsurj)
-  haveI : IsIntegrallyClosed (imagePoint O ρ R) := IsIntegrallyClosed.of_equiv e
+  have : IsIntegrallyClosed (imagePoint O ρ R) := IsIntegrallyClosed.of_equiv e
   have hfrac := isFractionRing_imagePoint hb hρ.2 hρ.1 hRO hOsp
-  haveI : IsFractionRing (imagePoint O ρ R) KH := IsFractionRing.of_field (R := imagePoint O ρ R) (K := KH) fun z => by
+  have : IsFractionRing (imagePoint O ρ R) KH := IsFractionRing.of_field (R := imagePoint O ρ R) (K := KH) fun z => by
     obtain ⟨a, ha, b, hb', -, rfl⟩ := hfrac z
     exact ⟨⟨a, ha⟩, ⟨b, hb'⟩, rfl⟩
   intro x hx

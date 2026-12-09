@@ -18,21 +18,26 @@ lemma coeffNormLeOne_sub {f g : Desingularization.NonarchimedeanAnalysis.Polydis
   rw [map_sub, sub_eq_add_neg]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (by rw [norm_neg]; exact hg I))
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_X (m : Fin j) : CoeffNormLeOne (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := ((isCoeffwiseInjectiveSubst_X (j := j) (P := P)).1 m).1
 
+omit [IsUltrametricDist P] in
 lemma subst_zero {a : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (ha : HasSubst a) : subst a (0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   rw [← substAlgHom_apply ha, map_zero]
 
+omit [IsUltrametricDist P] in
 lemma coeff_add_single_X_mul (m₀ : Fin j) (K : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) :
     coeff (I + Finsupp.single m₀ 1) ((X m₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * K) = coeff I K := by
   rw [X_def, coeff_monomial_mul]
   simp
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_of_X_mul {m₀ : Fin j} {K : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : CoeffNormLeOne ((X m₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * K)) : CoeffNormLeOne K := by
   intro I
   rw [← coeff_add_single_X_mul m₀ K I]
   exact h _
 
+omit [IsUltrametricDist P] in
 lemma eq_zero_of_X_mul_eq_zero {m₀ : Fin j} {K : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : (X m₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * K = 0) : K = 0 := by
   ext I
   rw [← coeff_add_single_X_mul m₀ K I, h, map_zero, map_zero]
@@ -44,16 +49,21 @@ noncomputable def setVarZero (m₀ : Fin j) : Fin j → Desingularization.Nonarc
 
 variable (m₀ : Fin j) (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
 
+omit [IsUltrametricDist P] in
 lemma shear_self : shear m₀ τ m₀ = X m₀ := by simp [shear]
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_shear (m : Fin j) : constantCoeff (shear m₀ τ m) = 0 := by
   unfold shear; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_setVarZero (m : Fin j) : constantCoeff (setVarZero (P := P) m₀ m) = 0 := by
   unfold setVarZero; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma hasSubst_shear : HasSubst (shear m₀ τ) := hasSubst_of_constantCoeff_zero (constantCoeff_shear m₀ τ)
 
+omit [IsUltrametricDist P] in
 lemma hasSubst_setVarZero : HasSubst (setVarZero (P := P) m₀) := hasSubst_of_constantCoeff_zero (constantCoeff_setVarZero m₀)
 
 lemma coeffNormLeOne_shear (hτ : ∀ m, CoeffNormLeOne (τ m)) (m : Fin j) : CoeffNormLeOne (shear m₀ τ m) := by
@@ -61,6 +71,7 @@ lemma coeffNormLeOne_shear (hτ : ∀ m, CoeffNormLeOne (τ m)) (m : Fin j) : Co
   · exact coeffNormLeOne_X _
   · exact coeffNormLeOne_add (coeffNormLeOne_X _) (CoefficientNormSubstitution.coeffNormLeOne_mul (coeffNormLeOne_X _) (hτ m))
 
+omit [IsUltrametricDist P] in
 lemma subst_setVarZero_subst_shear (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     subst (setVarZero (P := P) m₀) (subst (shear m₀ τ) G) = subst (setVarZero m₀) G := by
   rw [subst_comp_subst_apply (hasSubst_shear m₀ τ) (hasSubst_setVarZero m₀)]
@@ -69,10 +80,11 @@ lemma subst_setVarZero_subst_shear (G : Desingularization.NonarchimedeanAnalysis
   by_cases h : m = m₀
   · subst h
     rw [shear_self, subst_X (hasSubst_setVarZero _)]
-  · simp only [shear, if_neg h]
+  · simp only [shear, ite_eq_right h]
     rw [subst_add (hasSubst_setVarZero m₀), subst_mul (hasSubst_setVarZero m₀), subst_X (hasSubst_setVarZero m₀), subst_X (hasSubst_setVarZero m₀)]
     simp [setVarZero, h]
 
+omit [IsUltrametricDist P] in
 lemma coeff_subst_setVarZero_of_eq_zero (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) (hI : I m₀ = 0) :
     coeff I (subst (setVarZero (P := P) m₀) H) = coeff I H := by
   classical
@@ -89,21 +101,23 @@ lemma coeff_subst_setVarZero_of_eq_zero (H : Desingularization.NonarchimedeanAna
       rw [h1, ← MvPowerSeries.monomial_one_eq, coeff_monomial]
       by_cases h : d = I
       · subst h; simp
-      · rw [if_neg (Ne.symm h), if_neg h]
+      · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
     · have hz : (d.prod fun s e => (setVarZero (P := P) m₀ s) ^ e) = 0 := by
         unfold Finsupp.prod
         apply Finset.prod_eq_zero (Finsupp.mem_support_iff.2 hd)
         simp [setVarZero, zero_pow hd]
       have hne : d ≠ I := by rintro rfl; exact hd hI
-      rw [hz, map_zero, if_neg hne]
+      rw [hz, map_zero, ite_eq_right hne]
   simp_rw [key, smul_eq_mul, mul_ite, mul_one, mul_zero]
-  rw [finsum_eq_single _ I (fun d hd => if_neg hd), if_pos rfl]
+  rw [finsum_eq_single _ I (fun d hd => ite_eq_right hd), ite_eq_left rfl]
 
+omit [IsUltrametricDist P] in
 lemma X_dvd_sub_subst_setVarZero (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : (X m₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ∣ H - subst (setVarZero m₀) H := by
   rw [X_dvd_iff]
   intro I hI
   rw [map_sub, coeff_subst_setVarZero_of_eq_zero m₀ H I hI, sub_self]
 
+omit [IsUltrametricDist P] in
 lemma X_pow_dvd_of_subst_shear_eq_zero (k : ℕ) : ∀ G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, subst (shear m₀ τ) G = 0 → (X m₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ k ∣ G := by
   induction k with
   | zero => intro G _; simp
@@ -121,6 +135,7 @@ lemma X_pow_dvd_of_subst_shear_eq_zero (k : ℕ) : ∀ G : Desingularization.Non
     obtain ⟨K, hK⟩ := ih G₁ h1
     exact ⟨K, by rw [hG₁, hK, pow_succ]; ring⟩
 
+omit [IsUltrametricDist P] in
 lemma eq_zero_of_subst_shear_eq_zero (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hG : subst (shear m₀ τ) G = 0) : G = 0 := by
   ext I
   rw [map_zero]
@@ -149,7 +164,7 @@ lemma exists_subst_shear_eq (hτ : ∀ m, CoeffNormLeOne (τ m)) (F : Desingular
       if h : CoeffNormLeOne H then Classical.choose (exists_eq_subst_shear_add_X_mul m₀ τ hτ H h) else 0
     have hφ : ∀ H, CoeffNormLeOne H → CoeffNormLeOne (φ H) ∧ H = subst (shear m₀ τ) H + X m₀ * φ H := by
       intro H hH
-      simp only [φ, dif_pos hH]
+      simp only [φ, dite_eq_left hH]
       exact Classical.choose_spec (exists_eq_subst_shear_add_X_mul m₀ τ hτ H hH)
     have hint : ∀ n, CoeffNormLeOne (φ^[n] F) := by
       intro n

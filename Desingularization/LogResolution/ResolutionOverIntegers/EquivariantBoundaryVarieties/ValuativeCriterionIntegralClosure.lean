@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.Integr
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_nonUnitsIn_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {y : A} (hy : y ∈ p) :
     (y : K) ∈ nonUnitsIn (localizationAt A p) := by
   refine ⟨le_localizationAt A p y.2, fun hU => ?_⟩
@@ -17,6 +18,7 @@ theorem mem_nonUnitsIn_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p
     rw [← e, mul_comm, ← mul_assoc, mul_inv_cancel₀ y0, one_mul])
   exact hb (hba ▸ p.mul_mem_left a hy)
 
+omit [FaithfulSMul k K] in
 theorem valuation_lt_one_of_mem_nonUnitsIn {O : Subalgebra k K} (h : IsValuationSubalgebra O) {x : K} (hx : x ∈ nonUnitsIn O) :
     (toValuationSubring O h).valuation x < 1 := by
   rcases lt_or_eq_of_le ((valuation_le_one_iff_mem h).2 hx.1) with h1 | h1
@@ -45,7 +47,7 @@ theorem exists_isValuationSubalgebra_not_mem_spanIn (hB : ChartAxioms k) {R : Su
     have hxC : x / f ∈ adjoinQuotients R I f := Algebra.subset_adjoin (Or.inr ⟨x, hx, rfl⟩)
     have := valuation_lt_one_of_mem_nonUnitsIn hO (hgen ⟨x / f, hxC⟩ (Or.inl ⟨x, hx, rfl⟩))
     rw [map_div₀] at this
-    exact (div_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 f0))).1 this
+    exact (div_lt_one₀ (pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 f0))).1 this
   have := valuation_lt_pow_of_mem_span_pow hO le_rfl f0 hI 1 le_rfl f (by rw [pow_one]; exact hfO)
   rw [pow_one] at this
   exact lt_irrefl _ this

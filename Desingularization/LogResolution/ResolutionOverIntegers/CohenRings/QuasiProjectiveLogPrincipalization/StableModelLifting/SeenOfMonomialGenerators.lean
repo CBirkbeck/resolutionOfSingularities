@@ -20,6 +20,7 @@ section
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ)]
   {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [IsLocalRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.LocalSncPrincipalization.LocalMonomialization.isSeen_of_monomial_generators {F : EquivariantBoundaryVariety Λ K 0} {t : StableModel F} {I : IdealSheaf Λ K} (hI : F.IsAdmissibleIdeal F.X I) {w : NormSphere F}
     {R : Subalgebra Λ K} (hR : R ∈ normalizedBlowup F.X t.1) (hgood : IsLogRegular (pullback F.X F.π) R) (hc : w.1.IsCentredAt R)
     {T : Finset K} (hT : (↑T : Set K) ⊆ boundaryMonoid (pullback F.X F.π) R) (hIT : pullback F.X I R ⊆ spanIn R ↑T)
@@ -34,6 +35,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hTSubPullback (Finset.mem_coe.2 hm))
   rwa [(Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.valuativePointProperties Λ).norm_pull F.var hWV hWM.1 hI.1 ⟨R, hR, hc⟩] at h1
 
+omit [IsLocalRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.LocalSncPrincipalization.LocalMonomialization.isSeen_of_pullback_eq_idealMul_monomial {F : EquivariantBoundaryVariety Λ K 0} {t t' : StableModel F} {m₀ : IdealSheaf Λ K} {d : ℕ}
     (hm₀ : IsCoherentIdeal (normalizedBlowup F.X t.1) m₀)
     (hpull : ∀ R ∈ normalizedBlowup F.X t.1, pullback F.X t'.1 R = idealMul (idealPow (pullback F.X t.1) d) m₀ R)

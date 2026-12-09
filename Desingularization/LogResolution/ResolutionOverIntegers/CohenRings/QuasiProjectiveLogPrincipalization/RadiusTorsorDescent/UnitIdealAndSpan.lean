@@ -75,12 +75,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.isCoherentIdeal_unitIdeal (W : PointSpace k K) : IsCoherentIdeal W (unitIdeal : IdealSheaf k K) := by
   intro A _ _
-  refine ⟨{1}, Set.finite_singleton 1, by simpa using A.one_mem, ⟨1, rfl, one_ne_zero⟩, fun R _ => ?_⟩
+  refine ⟨{1}, Set.finite_singleton 1, by simp, ⟨1, rfl, one_ne_zero⟩, fun R _ => ?_⟩
   exact (spanIn_one R).symm
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.invariant_unitIdeal {j : ℕ} (G : TorusGrading k K j) (W : PointSpace k K) : G.IsHomogeneousIdeal W (unitIdeal : IdealSheaf k K) := by
   intro A _ _ _
-  refine ⟨{1}, by simpa using A.one_mem, fun f hf => ⟨0, by rw [Set.mem_singleton_iff.1 hf]; exact G.one⟩,
+  refine ⟨{1}, by simp, fun f hf => ⟨0, by rw [Set.mem_singleton_iff.1 hf]; exact G.one⟩,
     fun R _ => (spanIn_one R).symm⟩
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.pullback_boundaryIdeal_subset {j : ℕ} (F : EquivariantBoundaryVariety k K j) : ∀ R, pullback F.X F.π R ⊆ R := by
@@ -119,7 +119,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.exists_valuationRing_dominates_of_mem_spec {A R' : Subalgebra k K'} (h : R' ∈ spec A) :
     ∃ O' : Subalgebra k K', (∀ z : K', z ∈ O' ∨ z⁻¹ ∈ O') ∧ Dominates O' R' := by
   obtain ⟨q, hq, rfl⟩ := h
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.isLocalRing_localizationAt hq
+  have := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.isLocalRing_localizationAt hq
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.UnitBallSubalgebra.exists_valuationSubalgebra_dominates _
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.pullToExtension_subset_spanIn_of_dominates {X0 : PointSpace k K₀} (hX0 : IsNormalVariety X0) {π₀ : IdealSheaf k K₀} {O' : Subalgebra k K'}
@@ -149,7 +149,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact X'.F.pπ R' hR'
   obtain ⟨R₀, hR₀, d₀⟩ : ∃ R₀ ∈ F₀.X, Dominates (comapBase (K := K₀) R') R₀ := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hsub : (algebraMap K₀ K') '' {f | ∃ R ∈ F₀.X, Dominates (comapBase (K := K₀) R') R ∧ f ∈ F₀.π R} ⊆
         ((⊥ : Submodule R' K') : Set K') := by
       rintro y ⟨f, ⟨R, hR, hd, -⟩, rfl⟩

@@ -14,6 +14,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem additiveSystemValue_map (h : Ω ≃ₐ[k] Ω) {e : ℕ} (ψ : Fin e ⊕ Fin e → Polynomial Ω) (c : Ω → Ω)
     (s s' : Fin e → Ω) :
     additiveSystemValue p ψ (fun z => h (c z)) (fun i => h (s i)) (fun i => h (s' i)) = h (additiveSystemValue p ψ c s s') := by
@@ -32,6 +33,7 @@ def sourceCoeffTable (X : ChartTower p K a FF ℓA) (t : Fin n) (c : Ω → Ω) 
 def targetCoeffTable (X : ChartTower p K a FF ℓA) (t : Fin n) (c : Ω → Ω) : Fin X.e → Fin X.e → ℕ → Ω :=
   fun l j i => c ((X.ψ t l (Sum.inr j)).coeff i)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem additiveSystemValue_eq_add_additiveSystemEval (t : Fin n) (c : Ω → Ω) (hc : c 0 = 0) (s s' : Fin X.e → Ω) (l : Fin X.e) :
     additiveSystemValue p (X.ψ t l) c s s' = additiveSystemEval p X.D (sourceCoeffTable X t c) s l + additiveSystemEval p X.D (targetCoeffTable X t c) s' l :=
   additiveSystemValue_eq_sum p X.D (X.ψ t l) (fun j => X.ψ_deg t l j) c hc s s'
@@ -39,16 +41,20 @@ theorem additiveSystemValue_eq_add_additiveSystemEval (t : Fin n) (c : Ω → Ω
 open Classical in
 noncomputable def extendByZero {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) : Ω → Ω := fun z => if h : z ∈ S then π ⟨z, h⟩ else 0
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendByZero_coe {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (f : S) : extendByZero π f = π f := by
   classical
-  unfold extendByZero; rw [dif_pos f.2]
+  unfold extendByZero; rw [dite_eq_left f.2]
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendByZero_zero {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) : extendByZero π 0 = 0 := by
   have := extendByZero_coe π 0; rw [map_zero] at this; exact this
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem extendByZero_one {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) : extendByZero π 1 = 1 := by
   have := extendByZero_coe π 1; rw [map_one] at this; exact this
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_gaussVariable : ‖Y.u‖ = Y.ru := by
   have h := Y.gauss.1 0
   have e1 : (Fin.append ![Y.u] (Fin.append Y.s' Y.c) : Fin (1 + (X.e + X.e)) → Ω) 0 = Y.u := rfl
@@ -57,9 +63,11 @@ theorem norm_gaussVariable : ‖Y.u‖ = Y.ru := by
   have h' : ‖Y.u‖₊ = Y.ru := h
   exact congrArg NNReal.toReal h'
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem one_lt_inv_gaussRadius : (1 : ℝ) < (Y.ru : ℝ)⁻¹ :=
   one_lt_inv₀ (by exact_mod_cast Y.ru_pos) |>.mpr (by exact_mod_cast Y.ru_lt)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_le_inv_gaussRadius_of_isGenericParam (Z : GaussExtension Y) (P : ChartDynamics.Point Z) (s : Fin X.e → Ω) (hg : ChartDynamics.IsGenericParam Z P s) (i : Fin X.e) :
     ‖s i‖ ≤ (Y.ru : ℝ)⁻¹ := by
   obtain ⟨h1, h2, -⟩ := hg
@@ -71,20 +79,23 @@ theorem norm_le_inv_gaussRadius_of_isGenericParam (Z : GaussExtension Y) (P : Ch
     _ ≤ 1 * (Y.ru : ℝ)⁻¹ := mul_le_mul_of_nonneg_right h (inv_nonneg.mpr hr.le)
     _ = _ := one_mul _
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem nnnorm_mul_gaussRadius_lt_one (δ : Ω) (h : ‖δ‖ < (Y.ru : ℝ)⁻¹) : ‖δ‖₊ * Y.ru < 1 := by
   have hr : (0 : ℝ) < Y.ru := by exact_mod_cast Y.ru_pos
   have h2 : ‖δ‖ * Y.ru < 1 := by
     calc ‖δ‖ * Y.ru < (Y.ru : ℝ)⁻¹ * Y.ru := mul_lt_mul_of_pos_right h hr
       _ = 1 := inv_mul_cancel₀ hr.ne'
-  rw [← NNReal.coe_lt_coe, NNReal.coe_mul, coe_nnnorm, NNReal.coe_one]
+  rw [← NNReal.coe_lt_coe, NNReal.coe_mul, coe_nnNorm, NNReal.coe_one]
   exact h2
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem mapByAut_symm_mapByAut (Z : GaussExtension Y) (g : Ω ≃ₐ[k] Ω) (P : ChartDynamics.Point Z) : mapByAut Z g.symm (mapByAut Z g P) = P :=
   Prod.ext (AlgHom.ext fun f => by
       show g.symm (g (P.1 f)) = P.1 f
       exact g.symm_apply_apply _)
     (funext fun i => g.symm_apply_apply (P.2 i))
 
+omit [IsUltrametricDist Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isCentredPoint_comp_of_norm_eq {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π : S →ₐ[k] Ω} (h : IsCentredPoint S x π)
     (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖) : IsCentredPoint S x ((j : Ω →ₐ[k] Ω).comp π) := by
   refine ⟨fun f => ?_, fun i f hf => ?_⟩

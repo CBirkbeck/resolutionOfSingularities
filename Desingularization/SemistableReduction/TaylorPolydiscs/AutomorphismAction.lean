@@ -168,7 +168,7 @@ noncomputable def FiniteRepresentation.twistedValue (g : P ≃ₐ[k] P) (ρ : Fi
 
 lemma sum_smul_mem_tensorSpan {ι : Type} [Fintype ι] (c : ι → P) (h : ι → L) :
     ∑ i, c i • Ψ (h i) ∈ tensorSpan Ψ :=
-  Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (apply_mem_tensorSpan Ψ _)
+  Submodule.sum_mem _ fun _ _ => Submodule.smul_mem _ _ (apply_mem_tensorSpan Ψ _)
 
 lemma exists_finiteRepresentation_value_eq {x : MvPowerSeries (Fin m) P} (hx : x ∈ tensorSpan Ψ) : ∃ ρ : FiniteRepresentation L P, ρ.value Ψ = x := by
   induction hx using Submodule.span_induction with
@@ -215,7 +215,7 @@ noncomputable def automorphismAction (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) 
 lemma automorphismAction_value_eq_twistedValue (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h)) {g : P ≃ₐ[k] P} (hg : PreservesSupNorm Ψ g) (ρ : FiniteRepresentation L P) :
     automorphismAction Ψ g (ρ.value Ψ) = ρ.twistedValue Ψ g := by
   have hx : ∃ ρ' : FiniteRepresentation L P, ρ'.value Ψ = ρ.value Ψ := ⟨ρ, rfl⟩
-  rw [automorphismAction, dif_pos hx]
+  rw [automorphismAction, dite_eq_left hx]
   exact twistedValue_eq_of_value_eq hb hg (Classical.choose_spec hx)
 
 lemma automorphismAction_sum_smul (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h)) {g : P ≃ₐ[k] P} (hg : PreservesSupNorm Ψ g) {ι : Type}
@@ -227,6 +227,7 @@ lemma automorphismAction_sum_smul (hb : ∀ h, Desingularization.NonarchimedeanA
   rwa [Equiv.sum_comp e.symm (fun i => g (c i) • Ψ (h i)),
     Equiv.sum_comp e.symm (fun i => c i • Ψ (h i))] at h1
 
+omit [IsUltrametricDist P] in
 lemma automorphismAction_mem_tensorSpan {g : P ≃ₐ[k] P} (x : MvPowerSeries (Fin m) P) : automorphismAction Ψ g x ∈ tensorSpan Ψ := by
   unfold automorphismAction; split_ifs
   · exact sum_smul_mem_tensorSpan Ψ _ _
@@ -285,12 +286,15 @@ lemma automorphismAction_C (hb : ∀ h, Desingularization.NonarchimedeanAnalysis
     intro b; simp [smul_eq_C_mul]
   rw [e, automorphismAction_sum_smul hb hg (fun _ => a) (fun _ => (1 : L)), e]
 
+omit [IsUltrametricDist P] in
 lemma preservesSupNorm_mul {g₁ g₂ : P ≃ₐ[k] P} (h₁ : PreservesSupNorm Ψ g₁) (h₂ : PreservesSupNorm Ψ g₂) : PreservesSupNorm Ψ (g₁ * g₂) := by
   intro r c h
   rw [← h₂ r c h, ← h₁ r (fun s => g₂ (c s)) h]; rfl
 
-lemma preservesSupNorm_one : PreservesSupNorm Ψ (1 : P ≃ₐ[k] P) := fun r c h => rfl
+omit [IsUltrametricDist P] in
+lemma preservesSupNorm_one : PreservesSupNorm Ψ (1 : P ≃ₐ[k] P) := fun _ _ _ => rfl
 
+omit [IsUltrametricDist P] in
 lemma preservesSupNorm_inv {g : P ≃ₐ[k] P} (hg : PreservesSupNorm Ψ g) : PreservesSupNorm Ψ g⁻¹ := by
   intro r c h
   have := hg r (fun s => g⁻¹ (c s)) h
@@ -307,6 +311,7 @@ lemma automorphismAction_one (hb : ∀ h, Desingularization.NonarchimedeanAnalys
   obtain ⟨⟨r, c, h⟩, rfl⟩ := exists_finiteRepresentation_value_eq Ψ hx
   rw [automorphismAction_value_eq_twistedValue hb preservesSupNorm_one]; rfl
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_sum_smul {η : L →ₐ[k] P} (hc : ∀ h, constantCoeff (Ψ h) = η h) {ι : Type} [Fintype ι]
     (c : ι → P) (h : ι → L) : constantCoeff (∑ i, c i • Ψ (h i)) = ∑ i, c i * η (h i) := by
   simp [map_sum, hc]

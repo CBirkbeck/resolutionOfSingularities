@@ -30,10 +30,10 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.towerDescendsAtFullLevel : TowerDescendsAtFullLevel Λ p κ red s t φ := by
   intro hMB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB
-  haveI := hMB.isDomain
-  haveI := hMB.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hMB.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB
+  have := hMB.isDomain
+  have := hMB.isNoetherianRing_of_frobeniusLiftBase
+  have := hMB.charZero
   intro S c fd XT H ym xm C hst
   obtain ⟨hC, -, hsnc, -, -, hV, hT, hag, hagT, hlift⟩ := hst
   have hη : ym.η = S.e.η :=

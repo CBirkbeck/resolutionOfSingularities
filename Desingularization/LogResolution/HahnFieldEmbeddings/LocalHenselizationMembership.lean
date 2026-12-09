@@ -25,7 +25,7 @@ theorem mem_of_coe_eq_localHenselization {L : IntermediateField k Ω} (C' : Valu
   exact hf
 
 theorem centerRing_le_of_coe_eq_localHenselization {L : IntermediateField k Ω} (C' : ValuationChart (normValuation Ω) L) (S : Subalgebra k Ω)
-    (hS : (S : Set Ω) = localHenselization κg (normValuation Ω) C'.R) : C'.R ≤ S := fun f hf => mem_of_coe_eq_localHenselization C' S hS
+    (hS : (S : Set Ω) = localHenselization κg (normValuation Ω) C'.R) : C'.R ≤ S := fun _ hf => mem_of_coe_eq_localHenselization C' S hS
       (LocalHenselization.mem_localHenselization_of_mem_centerLocalization (LocalHenselization.ground_subset_centerLocalization_of_mem (hS ▸ S.one_mem : (1 : Ω) ∈ localHenselization κg (normValuation Ω) C'.R)) (le_centerSubalgebra _ hf))
 
 theorem secondScale_div_gaussVariable_mem [CompleteSpace Ω] [IsAlgClosed Ω] {κ' : Subfield Ω} (hM : Desingularization.LogResolution.LocalUniformizationCharts.ChartMonomialProperties k Ω (normValuation Ω)) (Z : GaussExtension Y) {L : IntermediateField k Ω}
@@ -52,7 +52,7 @@ theorem secondScale_div_gaussVariable_mem [CompleteSpace Ω] [IsAlgClosed Ω] {�
     rw [hα]
     have he1' : ‖e‖ = 1 := by
       have h : ‖e‖₊ = 1 := he1
-      rw [← coe_nnnorm, h]
+      rw [← coe_nnNorm, h]
       rfl
     refine isUnitMulLaurentMonomial_mul hx0 (isUnitMulLaurentMonomial_of_norm_eq_one (mem_of_coe_eq_localHenselization C' S hS (hC2 e he)) he1') ?_
     exact isUnitMulLaurentMonomial_prod hx0 _ _ fun j _ => isUnitMulLaurentMonomial_zpow hx0 hinv (hX2 j) _
@@ -61,7 +61,7 @@ theorem secondScale_div_gaussVariable_mem [CompleteSpace Ω] [IsAlgClosed Ω] {�
     exact isUnitMulLaurentMonomial_mul hx0 hN (isUnitMulLaurentMonomial_inv hinv hU)
   obtain ⟨γ', hpos, hn⟩ := exists_norm_secondScale_div_eq_norm_monomial hM Z
   set γ'' : Fin C'.r → ℤ := fun i => γ' (Fin.cast hr i) with hγ''
-  have hnn : ∀ i, ‖C'.x i‖₊ ≠ 0 := fun i => nnnorm_ne_zero_iff.2 (hx0 i)
+  have hnn : ∀ i, ‖C'.x i‖₊ ≠ 0 := fun i => nnNorm_ne_zero_iff.2 (hx0 i)
   have e1 : ‖∏ i, C'.x i ^ γ i‖ = ‖∏ i, C'.x i ^ γ'' i‖ := by
     have h1 : ‖∏ i, C'.x i ^ γ i‖ = ‖((X.ν₂ : K) : Ω) / Y.u‖ := by
       rw [hγ, norm_mul, hE1, one_mul]
@@ -72,7 +72,7 @@ theorem secondScale_div_gaussVariable_mem [CompleteSpace Ω] [IsAlgClosed Ω] {�
     have h' : ‖∏ i, C'.x i ^ γ i‖₊ = ‖∏ i, C'.x i ^ γ'' i‖₊ := by
       ext
       exact e1
-    simpa [nnnorm_prod, nnnorm_zpow] using h'
+    simpa [nnNorm_prod, nnNorm_zpow] using h'
   have hγeq : γ = γ'' := by
     have h0 := C'.valIndep.2 (γ - γ'') (by
       simp only [MonomialElements.normValuation_eq_nnnorm, Pi.sub_apply]

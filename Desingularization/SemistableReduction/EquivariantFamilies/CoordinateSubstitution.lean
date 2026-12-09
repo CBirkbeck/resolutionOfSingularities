@@ -48,19 +48,21 @@ section
 variable {θ : Desingularization.AbsorbingWords.RealHahnSeries κ} {G : Polynomial (MvPolynomial C₀.CoordinateIndex k)} (hstd : C₀.IsStandardEtale θ G)
 include hstd
 
+omit hu in
 theorem monic_map_coordinateSubstitution : (G.map (coordinateSubstitution C₀ D).toRingHom).Monic := hstd.1.map _
 
+omit hstd in
 theorem aeval_comp_coordinateSubstitution_toRingHom : (aeval (transformedCoordinates C₀ D) : MvPolynomial _ k →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ).toRingHom.comp (coordinateSubstitution C₀ D).toRingHom =
     (aeval C₀.coordinates : MvPolynomial C₀.CoordinateIndex k →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ).toRingHom := by
   rw [← aeval_transformedCoordinates_comp_coordinateSubstitution C₀ D hu]; rfl
 
 theorem eval_map_coordinateSubstitution_eq_zero : ((G.map (coordinateSubstitution C₀ D).toRingHom).map (aeval (transformedCoordinates C₀ D)).toRingHom).eval θ = 0 := by
-  rw [Polynomial.map_map, aeval_comp_coordinateSubstitution_toRingHom C₀ D hu hstd]
+  rw [Polynomial.map_map, aeval_comp_coordinateSubstitution_toRingHom C₀ D hu]
   exact hstd.2.2.1
 
 theorem normValuation_derivative_eval_map_substitution_eq_one : normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) ((Polynomial.derivative
     ((G.map (coordinateSubstitution C₀ D).toRingHom).map (aeval (transformedCoordinates C₀ D)).toRingHom)).eval θ) = 1 := by
-  rw [Polynomial.map_map, aeval_comp_coordinateSubstitution_toRingHom C₀ D hu hstd]
+  rw [Polynomial.map_map, aeval_comp_coordinateSubstitution_toRingHom C₀ D hu]
   exact hstd.2.2.2.1
 
 theorem eq_adjoin_insert_transformedCoordinates (L : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hL : L = adjoinTuple K₀ T) :
@@ -93,12 +95,12 @@ theorem eq_adjoin_insert_transformedCoordinates (L : IntermediateField k (Desing
     rintro _ (rfl | ⟨o, rfl⟩)
     · exact hK0 _ (hR _ (root_mem_localRing C₀ hstd))
     · rcases o with j | j | l
-      · exact D.adjustedMonomial_mem hu huL j
+      · exact D.adjustedMonomial_mem huL j
       · exact hK0 _ (hR _ (C₀.y_mem j).1)
       · simp only [transformedCoordinates, Sum.elim_inr]
         refine Fin.addCases (fun l => ?_) (fun l => ?_) l
         · rw [Fin.append_left]; exact hK0 _ (hR _ (C₀.W_mem l))
-        · rw [Fin.append_right]; exact D.unitMonomial_mem hu huL l
+        · rw [Fin.append_right]; exact D.unitMonomial_mem huL l
 
 end
 

@@ -25,7 +25,7 @@ lemma isUnit_valuationSubring_iff_norm_eq_one (a : (NormedField.valuation (K := 
     refine le_antisymm h1 ?_
     by_contra h
     rw [not_le] at h
-    have := mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) h h2
+    have := (mul_le_of_le_one_right (norm_nonneg _) h2).trans_lt h
     linarith
   · intro h
     have h0 : (a : P) ≠ 0 := by rw [← norm_ne_zero_iff, h]; exact one_ne_zero
@@ -50,8 +50,9 @@ lemma residue_def {x : P} (h : ‖x‖ ≤ 1) : residue x = IsLocalRing.residue 
 lemma norm_add_le_one {x y : P} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x + y‖ ≤ 1 :=
   (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx hy)
 
+omit [IsUltrametricDist P] in
 lemma norm_mul_le_one {x y : P} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 := by
-  rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+  rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
 
 lemma residue_add {x y : P} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residue (x + y) = residue x + residue y := by
   rw [residue_def hx, residue_def hy, residue_def (norm_add_le_one hx hy), ← map_add]; rfl

@@ -19,7 +19,7 @@ theorem exists_maximal_positionRank_boundedLevelCurve {p : ℕ} [Fact p.Prime] (
   classical
   obtain ⟨S⟩ := nonempty_stabilizerCurveLevelData hS hJ hγ
   obtain ⟨EB⟩ := nonempty_reducedEchelonBasis J hJ
-  haveI := infinite_of_isSepClosed p κ
+  have := infinite_of_isSepClosed p κ
   have hid : IsSeparableHom p (RingHom.id κ) := isSeparableHom_of_surjective p _ Function.surjective_id
   let Qs : ℕ → Prop := fun n => ∃ c, IsBoundedLevelCurve S (RingHom.id κ) c ∧ ∃ a l, positionRank a l = n ∧
     (c a l).coeff 1 ≠ 0 ∧ ∀ a' l', positionRank a' l' < n → (c a' l').coeff 1 = 0

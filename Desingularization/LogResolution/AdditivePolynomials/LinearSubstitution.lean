@@ -63,6 +63,6 @@ theorem spanMap_image_map {κ κ' R : Type u} [CommRing κ] [CommRing κ'] [Comm
     (ψ : κ →+* κ') (J : Set (MvPolynomial (Fin m) κ)) :
     spanMap φ (map ψ '' J) = spanMap (φ.comp ψ) J := by
   unfold WoundFrames.spanMap
-  simp only [Set.image_image, Function.comp_def, map_map]
+  simp only [Set.image_image, map_map]
 
 end Desingularization.LogResolution.AnalyticFrames.CoefficientRetraction

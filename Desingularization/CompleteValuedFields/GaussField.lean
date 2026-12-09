@@ -117,7 +117,7 @@ def ForallHomogeneousPolydisc (Y : ∀ {j : ℕ} {P : Type u} [NormedField P] [A
 def fiberThroughOrigin {j : ℕ} {P : Type u} [NormedField P] (β : Fin j → PolydiscSeries j P) : Set (Fin j → P) :=
   {a | InOpenUnitPolydisc a ∧ ∀ m, evalTsum a (β m) = constantCoeff (β m)}
 
-def FirstBreakFiniteDeckGroup : Prop := ForallHomogeneousPolydisc k p fun {j P _ _} G β =>
+def FirstBreakFiniteDeckGroup : Prop := ForallHomogeneousPolydisc k p fun {j P _ _} _ β =>
   ∀ a ∈ fiberThroughOrigin (fun m => (β m : PolydiscSeries j P)), a ≠ 0 → ∃ (Δ : Set (Fin j → PolydiscSeries j P)) (ρ : ℝ), ρ ≤ ‖a‖ ∧
     Δ.Finite ∧ (fun m => X m) ∈ Δ ∧ Δ ≠ {fun m => X m} ∧
     (∀ δ, δ ∈ Δ ↔ IsPolydiscAutomorphism δ ∧ (∀ m, supNorm (δ m - X m) ≤ ρ) ∧ ∀ m, comp δ (β m : PolydiscSeries j P) = β m) ∧

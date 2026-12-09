@@ -70,7 +70,7 @@ theorem mul_mem_spanIn_image_mul {R : Subalgebra k K} {S : Set K} (c : K) {x : K
 theorem spanIn_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') (S : Set K) :
     spanIn R' (spanIn R S) = spanIn R' S :=
   Set.Subset.antisymm (spanIn_subset_spanIn_of_le le_rfl (spanIn_subset_spanIn_of_le h subset_spanIn))
-    (spanIn_subset_spanIn_of_le le_rfl (fun x hx => subset_spanIn (subset_spanIn hx)))
+    (spanIn_subset_spanIn_of_le le_rfl (fun _ hx => subset_spanIn (subset_spanIn hx)))
 
 theorem radicalIn_mono {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : radicalIn R S ⊆ radicalIn R' S :=
   fun _ hf => ⟨h hf.1, hf.2.choose, spanIn_subset_spanIn_of_le h subset_spanIn hf.2.choose_spec⟩

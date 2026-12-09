@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_invariant_ideal_eq_coeffSpan (hStab : StabilityProperties k) (A : LocalizedFrame k) {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) :
     ∃ Jst, A.IsStable Jst ∧ IsStrictlyStable A.c A.space Jst ∧
       ∀ R ∈ A.space, J R ⊆ Jst R ∧ ∀ l, A.c.IsPresentationWordAt R l → Jst R = coeffSpan R (wordExpansion l).τ (J R) := by
@@ -20,6 +21,7 @@ theorem exists_invariant_ideal_eq_coeffSpan (hStab : StabilityProperties k) (A :
   have hn' : f ^ n ∈ Submodule.span R (J R) := hn
   exact Submodule.span_mono (hsub R hR).1 hn'
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_local_radius_idealNorm_lt_ballSup (hC : OrderCalculus k) (hV : BirationalSubalgebras.VarietyProperties k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hTP : LogCharts.TaylorMapExistsUniqueAtPoint k) (hPt : ValuativePointProperties k)
     (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hGaussBoundRules : GaussBoundRules k) (hCh : ChainProperties k) (hSA : PowerSeriesMapProperties k) (hStab : StabilityProperties k) (hDE : BallFamilies.ExistsIdealOfDerivativeNorm k)
     {ι : Type} {A : LocalizedFrame k} {Ξ : IdealSheaf k A.K} (hΞ : A.IsStable Ξ) {S Q : Set (ι → ℝ)} (hQS : Q ⊆ S)
@@ -82,6 +84,7 @@ theorem exists_local_radius_idealNorm_lt_ballSup (hC : OrderCalculus k) (hV : Bi
   have : 0 < A.idealNorm D (ζ r) / A.idealNorm Ξ (ζ r) ^ d * ρ ^ n - A.idealNorm Jst (ζ r) := hgr
   linarith
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_uniform_radius_idealNorm_lt_ballSup (hC : OrderCalculus k) (hV : BirationalSubalgebras.VarietyProperties k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hTP : LogCharts.TaylorMapExistsUniqueAtPoint k) (hPt : ValuativePointProperties k)
     (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hGaussBoundRules : GaussBoundRules k) (hCh : ChainProperties k) (hSA : PowerSeriesMapProperties k) (hStab : StabilityProperties k) (hDE : BallFamilies.ExistsIdealOfDerivativeNorm k)
     {ι : Type} {A : LocalizedFrame k} {Ξ : IdealSheaf k A.K} (hΞ : A.IsStable Ξ) {S Q : Set (ι → ℝ)} (hQ : IsCompact Q) (hQS : Q ⊆ S)

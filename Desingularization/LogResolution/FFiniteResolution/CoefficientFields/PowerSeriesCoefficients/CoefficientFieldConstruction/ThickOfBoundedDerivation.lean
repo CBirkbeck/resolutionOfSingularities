@@ -44,10 +44,10 @@ theorem derivation_bounded_residueValuation (hS : IsAlmostIterativeAtRadius v θ
     ∀ D : Derivation ℤ (subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)) (subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)),
       ∃ C : ℝ≥0, ∀ y, residueValuation (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv) (D y) ≤ C * residueValuation (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv) y := by
   let h := weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv
-  letI := fieldQuotient h
+  let := fieldQuotient h
   obtain ⟨-, -, n, τ, d, C, hK, hd⟩ := hD
   intro D
-  letI : Algebra A (subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal h) := (residueRingHom hS hDv).toAlgebra
+  let : Algebra A (subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal h) := (residueRingHom hS hDv).toAlgebra
   let D' : Derivation ℤ A (subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal h) := D.compAlgebraMap A
   have key : ∀ g : A, D (residueRingHom hS hDv g) = ∑ j, residueRingHom hS hDv (d j g) * D (residueRingHom hS hDv (τ j)) := by
     intro g

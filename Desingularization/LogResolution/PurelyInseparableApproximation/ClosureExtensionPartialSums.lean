@@ -12,7 +12,7 @@ noncomputable def partialSum (S : Finset (Fin m →₀ ℕ)) (c : MvPowerSeries 
     MvPolynomial (Fin m) P :=
   ∑ I ∈ S, monomial I (MvPowerSeries.coeff I c)
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma aeval_partialSum (S : Finset (Fin m →₀ ℕ)) (c : MvPowerSeries (Fin m) P) :
     aeval w (partialSum S c) = ∑ I ∈ S, ((MvPowerSeries.coeff I c : P) : H) * monomialValue w I := by
   simp [partialSum, map_sum, aeval_monomial, monomialValue]
@@ -23,13 +23,13 @@ lemma partialSum_map (g : P ≃+* P) (S : Finset (Fin m →₀ ℕ)) (c : MvPowe
     (partialSum S c).map (g : P →+* P) = partialSum S (MvPowerSeries.map (g : P →+* P) c) := by
   simp [partialSum, map_sum, map_monomial, MvPowerSeries.coeff_map]
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma isRestricted_map_subtype (c : MvPowerSeries (Fin m) P) (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (MvPowerSeries.map P.subtype c) := by
   intro δ hδ
   simpa [MvPowerSeries.coeff_map] using hc δ hδ
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma isRestricted_map_of_isometric (g : P ≃+* P) (hg : ∀ c : P, ‖((g c : P) : H)‖ = ‖(c : H)‖)
     (c : MvPowerSeries (Fin m) P) (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (MvPowerSeries.map (g : P →+* P) c) := by

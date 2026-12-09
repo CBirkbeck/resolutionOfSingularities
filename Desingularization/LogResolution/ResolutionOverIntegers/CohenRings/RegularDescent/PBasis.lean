@@ -13,6 +13,7 @@ namespace PBasisSumCriteria
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem forall_sum_eq_zero_iff_forall_pow_sum_eq_zero {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] (v : ι → R) (P : Set R)
     (hP : ∀ x, x ∈ P ↔ ∃ y, y ^ p = x) :
     (∀ g : ι → P, ∑ i, (g i : R) * v i = 0 → ∀ i, (g i : R) = 0) ↔
@@ -27,6 +28,7 @@ theorem forall_sum_eq_zero_iff_forall_pow_sum_eq_zero {R : Type*} [CommRing R] {
     rw [ha] at this
     exact this
 
+omit hp in
 theorem forall_exists_sum_iff_forall_exists_pow_sum {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] (v : ι → R) (P : Set R)
     (hP : ∀ x, x ∈ P ↔ ∃ y, y ^ p = x) :
     (∀ r : R, ∃ g : ι → P, ∑ i, (g i : R) * v i = r) ↔
@@ -46,6 +48,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PBasi
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem isPBasisOfRing_iff_isPBasis {R : Type*} [CommRing R] {d : ℕ} (t : Fin d → R) :
     IsPBasisOfRing p t ↔ PBasisUniqueLifting.IsPBasis R p t := Iff.rfl
 
@@ -107,10 +110,12 @@ theorem isPBasis_iff_isPBasisOfRing {κ : Type u} [Field κ] [CharP κ p] {e : �
   rw [isPBasisOfRing_iff_isPBasis, PBasisUniqueLifting.isPBasis_iff, isFreePBasis_iff_isPBasis]
   exact ⟨fun h => ⟨(frobenius κ p).injective, h⟩, fun h => h.2⟩
 
+omit hp in
 theorem isPBasisOfRing_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B) {d : ℕ} (t : Fin d → A)
     (t' : Fin d → B) (ht : ∀ i, e (t i) = t' i) (h : IsPBasisOfRing p t') : IsPBasisOfRing p t :=
   PowerSeriesStrictLogChart.isPBasis_of_ringEquiv e t t' ht h
 
+omit hp in
 theorem isPBasisOfRing_map_ringEquiv_iff {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B) {d : ℕ} (t : Fin d → A) :
     IsPBasisOfRing p (fun i => e (t i)) ↔ IsPBasisOfRing p t :=
   ⟨isPBasisOfRing_of_ringEquiv e t _ (fun _ => rfl),

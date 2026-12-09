@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.AlgClosedValuedFields.DifferenceQuotie
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma exists_hasIntegralCoeffs_mul_eq_one {y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs y) (h1 : ‖constantCoeff y‖ = 1) :
     ∃ z : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs z ∧ y * z = 1 := by
   have hu : IsUnit (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.liftToIntegers y hy) := by
@@ -35,6 +36,7 @@ structure IsPeriodicContraction (p : ℕ) (τ : Fin j → Desingularization.Nona
 
 variable {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a₀ : Fin j}
 
+omit [CompleteSpace P] [CharP P p] hp in
 lemma IsPeriodicContraction.isAdmissibleSubst (H : IsPeriodicContraction p τ a₀) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ‖constantCoeff (τ a₀)‖ τ := fun m => by
   refine ⟨H.int m, ?_⟩
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (τ m - X m) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub ⟨1, H.int m⟩ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m)
@@ -44,21 +46,25 @@ lemma IsPeriodicContraction.isAdmissibleSubst (H : IsPeriodicContraction p τ a�
 noncomputable def IsPeriodicContraction.ordP (H : IsPeriodicContraction p τ a₀) : Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure.DividedDifferenceData (BoundedSeries j P) p :=
   ordPComp (constantCoeff (τ a₀)) H.isAdmissibleSubst (norm_nonneg _) H.lt H.ne H.per
 
+omit [CharP P p] hp in
 lemma IsPeriodicContraction.coe_divDiff (H : IsPeriodicContraction p τ a₀) (f : BoundedSeries j P) :
     ((H.ordP.D f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = differenceQuotient τ (constantCoeff (τ a₀)) f := coe_ordPComp_divDiff _ _ _ _ _ _ f
 
+omit [CharP P p] hp in
 lemma IsPeriodicContraction.coe_divDiff_iterate (H : IsPeriodicContraction p τ a₀) (k : ℕ) (f : BoundedSeries j P) :
     ((H.ordP.D^[k] f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = (differenceQuotient τ (constantCoeff (τ a₀)))^[k] (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   induction k generalizing f with
   | zero => rfl
   | succ k ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', H.coe_divDiff, ih]
 
+omit [CharP P p] hp in
 lemma IsPeriodicContraction.divDiff_algebraMap (H : IsPeriodicContraction p τ a₀) (c : P) : H.ordP.D (algebraMap P (BoundedSeries j P) c) = 0 := by
   apply Subtype.ext
   rw [H.coe_divDiff]
   show differenceQuotient τ _ (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) c) = 0
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]; unfold differenceQuotient; rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C, sub_self, mul_zero]
 
+omit [CharP P p] hp in
 lemma IsPeriodicContraction.norm_coeff_divDiff_le (H : IsPeriodicContraction p τ a₀) (f : BoundedSeries j P) (J : Fin j →₀ ℕ) :
     ‖coeff J ((H.ordP.D f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   rw [H.coe_divDiff]

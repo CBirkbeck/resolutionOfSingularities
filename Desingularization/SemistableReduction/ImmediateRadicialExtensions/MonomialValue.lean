@@ -21,14 +21,17 @@ variable {x : Fin a → K}
 lemma basisMonomial_ne_zero (hx : ∀ i, x i ≠ 0) {N : ℕ} (I : Fin a → Fin N) : basisMonomial x I ≠ 0 :=
   Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (hx i)
 
+omit [CharP K p] in
 lemma isMonomialValue_valuation_pow {e : K} (he : e ≠ 0) : IsMonomialValue p v x (v e ^ p) :=
   ⟨0, e, he, by rw [basisMonomial_zero, map_one, one_mul]⟩
 
+omit [CharP K p] hp in
 lemma ne_zero_of_isMonomialValue (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (h : IsMonomialValue p v x γ) : γ ≠ 0 := by
   obtain ⟨I, c, hc, rfl⟩ := h
   exact mul_ne_zero ((Valuation.ne_zero_iff v).2 (basisMonomial_ne_zero hx I))
     (pow_ne_zero _ ((Valuation.ne_zero_iff v).2 hc))
 
+omit [CharP K p] in
 lemma isMonomialValue_mul (hx : ∀ i, x i ≠ 0) {γ δ : ℝ≥0} (h1 : IsMonomialValue p v x γ) (h2 : IsMonomialValue p v x δ) :
     IsMonomialValue p v x (γ * δ) := by
   obtain ⟨I, c, hc, rfl⟩ := h1
@@ -44,15 +47,18 @@ lemma isMonomialValue_mul (hx : ∀ i, x i ≠ 0) {γ δ : ℝ≥0} (h1 : IsMono
       = (v (basisMonomial x I) * v (basisMonomial x J)) * (v c ^ p * v d ^ p) := by ring
     _ = _ := by rw [this, map_mul, map_mul, mul_pow, mul_pow]; ring
 
+omit [CharP K p] in
 lemma isMonomialValue_one : IsMonomialValue p v x 1 := by
   have := isMonomialValue_valuation_pow (p := p) (v := v) (x := x) (one_ne_zero (α := K))
   simpa using this
 
+omit [CharP K p] in
 lemma isMonomialValue_pow (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (h : IsMonomialValue p v x γ) (n : ℕ) : IsMonomialValue p v x (γ ^ n) := by
   induction n with
   | zero => rw [pow_zero]; exact isMonomialValue_one
   | succ n ih => rw [pow_succ]; exact isMonomialValue_mul hx ih h
 
+omit [CharP K p] in
 lemma isMonomialValue_inv (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (h : IsMonomialValue p v x γ) : IsMonomialValue p v x γ⁻¹ := by
   have h0 := ne_zero_of_isMonomialValue hx h
   obtain ⟨I, c, hc, hγ⟩ := h
@@ -68,11 +74,13 @@ lemma isMonomialValue_inv (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (h : IsMonomial
   rw [key]
   exact isMonomialValue_mul hx (isMonomialValue_pow hx ⟨I, c, hc, hγ⟩ _) (isMonomialValue_valuation_pow he)
 
+omit [CharP K p] in
 lemma isMonomialValue_zpow (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (h : IsMonomialValue p v x γ) (n : ℤ) : IsMonomialValue p v x (γ ^ n) := by
   cases n with
   | ofNat m => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact isMonomialValue_pow hx h m
   | negSucc m => rw [zpow_negSucc]; exact isMonomialValue_inv hx (isMonomialValue_pow hx h _)
 
+omit [CharP K p] in
 lemma isMonomialValue_of_pow (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (hγ0 : γ ≠ 0) {m : ℕ} (hm0 : 0 < m) (hmp : m < p)
     (h1 : IsMonomialValue p v x (γ ^ m)) (h2 : IsMonomialValue p v x (γ ^ p)) : IsMonomialValue p v x γ := by
   have hcop : Nat.Coprime m p := Nat.Coprime.symm
@@ -87,6 +95,7 @@ lemma isMonomialValue_of_pow (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (hγ0 : γ �
   rw [this]
   exact isMonomialValue_mul hx (isMonomialValue_zpow hx h1 _) (isMonomialValue_zpow hx h2 _)
 
+omit [CharP K p] in
 theorem isValueIndependent_snoc (h : IsValueIndependent p v x) {g : K} (hg : g ≠ 0) (hno : ¬ IsMonomialValue p v x (v g)) :
     IsValueIndependent p v (Fin.snoc x g : Fin (a + 1) → K) := by
   have hx := h.1
@@ -132,6 +141,7 @@ def intModFin (n : ℤ) : Fin p := ⟨(n % p).toNat, by
   have h2 := Int.emod_lt_of_pos n (by exact_mod_cast hp.out.pos : (0 : ℤ) < p)
   omega⟩
 
+omit [CharP K p] in
 lemma prod_zpow_valuation_eq_mul_pow (hx : ∀ i, x i ≠ 0) (n : Fin a → ℤ) :
     ∏ i, v (x i) ^ n i = v (basisMonomial x (fun i => intModFin (p := p) (n i))) * v (∏ i, x i ^ (n i / p)) ^ p := by
   rw [basisMonomial, map_prod, map_prod, ← Finset.prod_pow, ← Finset.prod_mul_distrib]
@@ -145,6 +155,7 @@ lemma prod_zpow_valuation_eq_mul_pow (hx : ∀ i, x i ≠ 0) (n : Fin a → ℤ)
   rw [Int.toNat_of_nonneg h1]
   linarith
 
+omit [CharP K p] in
 theorem valIndep_of_isValueIndependent (h : IsValueIndependent p v x) : Desingularization.MultiplicativelyIndependentValues v x := by
   refine ⟨h.1, ?_⟩
   have hx := h.1
@@ -196,9 +207,11 @@ theorem valIndep_of_isValueIndependent (h : IsValueIndependent p v x) : Desingul
       rw [hMq]; have := hp.out.two_le; nlinarith
     exact hq0 (ih _ hlt q rfl hq)
 
+omit [CharP K p] hp in
 lemma isValueIndependent_fin_zero (x : Fin 0 → K) : IsValueIndependent p v x :=
   ⟨fun i => i.elim0, fun _ _ _ _ _ _ _ => Subsingleton.elim _ _⟩
 
+omit [CharP K p] in
 theorem exists_isValueIndependent_forall_isMonomialValue (N : ℕ) (hN : ∀ (m : ℕ) (x : Fin m → K), Desingularization.MultiplicativelyIndependentValues v x → m ≤ N) :
     ∃ (a : ℕ) (x : Fin a → K), IsValueIndependent p v x ∧ ∀ g, g ≠ 0 → IsMonomialValue p v x (v g) := by
   suffices H : ∀ F (a : ℕ) (x : Fin a → K), N - a ≤ F → IsValueIndependent p v x →

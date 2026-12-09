@@ -55,6 +55,7 @@ theorem isIntegral_mono {C C' : Subalgebra Λ K} (h : C ≤ C') {x : K} (hx : Is
 
 variable [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem mem_of_isIntegral_of_isNormalVariety {W : PointSpace Λ K} (hW : IsNormalVariety W) {R : Subalgebra Λ K} (hR : R ∈ W) :
     ∀ x : K, IsIntegral R x → x ∈ R := by
   obtain ⟨⟨S, -, -, hch, hWS⟩, -⟩ := hW
@@ -63,6 +64,7 @@ theorem mem_of_isIntegral_of_isNormalVariety {W : PointSpace Λ K} (hW : IsNorma
   obtain ⟨A, hA, p, hp, rfl⟩ := hR
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupLocalization.mem_localizationAt_of_isIntegral hp (hch A hA).2.2
 
+omit [FaithfulSMul Λ K] in
 theorem normalization_le {C R : Subalgebra Λ K} (h : C ≤ R) (hN : ∀ x : K, IsIntegral R x → x ∈ R) :
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization C ≤ R := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization
@@ -70,9 +72,11 @@ theorem normalization_le {C R : Subalgebra Λ K} (h : C ≤ R) (hN : ∀ x : K, 
   intro x hx
   exact hN x (isIntegral_mono h hx)
 
+omit [FaithfulSMul Λ K] in
 theorem le_normalization (C : Subalgebra Λ K) : C ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization C := fun x hx =>
   (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupLocalization.mem_normalization_iff).2 (isIntegral_algebraMap (R := C) (x := ⟨x, hx⟩))
 
+omit [FaithfulSMul Λ K] in
 theorem toFun_eq_one_iff_isUnitIn {w : LocalSeminorm Λ K} {R : Subalgebra Λ K} (hc : w.IsCentredAt R) {f : K} (hf : f ∈ R) :
     w.v f = 1 ↔ IsUnitIn R f := by
   have h1 := (hc.2 f hf).1

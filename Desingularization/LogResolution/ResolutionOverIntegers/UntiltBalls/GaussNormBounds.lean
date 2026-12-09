@@ -54,7 +54,7 @@ lemma memSpanTeichmullerAdd_mul {Φ' x y : MvPowerSeries (Fin n) (WittVector p O
 lemma gaussNorm_mul_le_left {Φ' x y : MvPowerSeries (Fin n) (WittVector p O)} (hx : IsRestricted V x)
     (hy : IsRestricted V y) :
     gaussNorm V Φ' (x * y) ≤ gaussNorm V Φ' x :=
-  le_gaussNorm_of_forall_memSpanTeichmullerAdd V hx (fun c hc => gaussNorm_le_of_memSpanTeichmullerAdd V (memSpanTeichmullerAdd_mul V hc hy))
+  le_gaussNorm_of_forall_memSpanTeichmullerAdd V hx (fun _ hc => gaussNorm_le_of_memSpanTeichmullerAdd V (memSpanTeichmullerAdd_mul V hc hy))
 
 lemma exists_max_valuation_coeff_zero {g : MvPowerSeries (Fin n) (WittVector p O)} (hg : IsRestricted V g) (π₀ : O) {ϖ₁ : O}
     (h1 : ϖ₁ ≠ 0) (hv1 : V.v ϖ₁ < 1) :

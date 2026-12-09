@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem mem_spanIn_singleton_of_isPrimeIn {R : Subalgebra Λ K} {x y : K} (hx : x ∈ R) (hy0 : y ≠ 0) (hPx : IsPrimeIn R (spanIn R {x}))
     (hPy : IsPrimeIn R (spanIn R {y})) (h : y ∈ spanIn R {x}) : x ∈ spanIn R {y} := by
   obtain ⟨r, hr, rfl⟩ := mem_spanIn_singleton_iff.1 h
@@ -22,6 +23,7 @@ theorem mem_spanIn_singleton_of_isPrimeIn {R : Subalgebra Λ K} {x y : K} (hx : 
 section
 variable {A : Subalgebra Λ K} {S : Set K} {p : Ideal A} {n : ℕ} {x : Fin n → K} {e : Fin n → ℕ}
 
+omit [FaithfulSMul Λ K] in
 theorem exists_spanIn_idealSet_eq_of_mem_minimalPrimes (hSA : S ⊆ A) (hp : p.IsPrime)
     (hx : ∀ c, x c ∈ localizationAt A p ∧ x c ≠ 0 ∧ IsPrimeIn (localizationAt A p) (spanIn (localizationAt A p) {x c}))
     (hJ : spanIn (localizationAt A p) S = spanIn (localizationAt A p) {∏ c, x c ^ e c}) {P : Ideal A}
@@ -46,6 +48,7 @@ theorem exists_spanIn_idealSet_eq_of_mem_minimalPrimes (hSA : S ⊆ A) (hp : p.I
   have hPC := hP.2 ⟨hprime, hI⟩ hCP
   exact spanIn_subset_spanIn (by rintro _ ⟨a, ha, rfl⟩; exact hPC ha)
 
+omit [FaithfulSMul Λ K] in
 theorem exists_mem_minimalPrimes_spanIn_idealSet_eq (hSA : S ⊆ A) (hp : p.IsPrime)
     (hx : ∀ c, x c ∈ localizationAt A p ∧ x c ≠ 0 ∧ IsPrimeIn (localizationAt A p) (spanIn (localizationAt A p) {x c}))
     (hJ : spanIn (localizationAt A p) S = spanIn (localizationAt A p) {∏ c, x c ^ e c}) {c : Fin n} (hc : e c ≠ 0) :
@@ -56,7 +59,7 @@ theorem exists_mem_minimalPrimes_spanIn_idealSet_eq (hSA : S ⊆ A) (hp : p.IsPr
     rw [hJ]
     exact spanIn_subset_spanIn (Set.singleton_subset_iff.2 (prod_pow_mem_spanIn_singleton (fun d => (hx d).1) e hc))
   have hI : idealOfSet A S ≤ contractSpan A (localizationAt A p) hle {x c} := idealOfSet_le fun a ha => hSQ (mem_spanIn_of_mem ha)
-  haveI := hprime
+  have := hprime
   obtain ⟨P, hP, hPC⟩ := Ideal.exists_minimalPrimes_le hI
   have hPp : P ≤ p := by
     intro a ha
@@ -73,6 +76,7 @@ theorem exists_mem_minimalPrimes_spanIn_idealSet_eq (hSA : S ⊆ A) (hp : p.IsPr
   rw [he]
   exact Set.Subset.antisymm hsub (spanIn_subset_spanIn (Set.singleton_subset_iff.2 h2))
 
+omit [FaithfulSMul Λ K] in
 theorem exists_spanIn_eq_prod_pow (hSA : S ⊆ A) (hp : p.IsPrime)
     (hx : ∀ c, x c ∈ localizationAt A p ∧ x c ≠ 0 ∧ IsPrimeIn (localizationAt A p) (spanIn (localizationAt A p) {x c}))
     (hJ : spanIn (localizationAt A p) S = spanIn (localizationAt A p) {∏ c, x c ^ e c}) {r : ℕ} (P : Fin r → Ideal A)
@@ -90,13 +94,13 @@ theorem exists_spanIn_eq_prod_pow (hSA : S ⊆ A) (hp : p.IsPrime)
   have hfac : ∀ c ∈ Finset.univ, AssociatedIn (localizationAt A p) (x c ^ e c) (∏ i, y i ^ E c i) := by
     intro c _
     by_cases h : e c ≠ 0
-    · have hι : ι c = some (hc c h).choose := dif_pos h
+    · have hι : ι c = some (hc c h).choose := dite_eq_left h
       rw [Finset.prod_eq_single (hc c h).choose]
-      · simp only [E, hι, if_true]
+      · simp only [E, hι, ite_true]
         exact (hc c h).choose_spec.pow _
       · intro i _ hi
         have : ¬ ι c = some i := by rw [hι]; simpa [eq_comm] using hi
-        simp only [E, if_neg this, pow_zero]
+        simp only [E, ite_eq_right this, pow_zero]
       · intro h'
         exact absurd (Finset.mem_univ _) h'
     · have h0 : e c = 0 := not_not.1 h
@@ -113,6 +117,7 @@ theorem exists_spanIn_eq_prod_pow (hSA : S ⊆ A) (hp : p.IsPrime)
   rw [e2] at this
   exact this
 
+omit [FaithfulSMul Λ K] in
 theorem exists_homogeneous_generator_spanIn_idealSet {j : ℕ} {G : TorusGrading Λ K j} (hSA : S ⊆ A) (hp : p.IsPrime)
     (hx : ∀ c, x c ∈ localizationAt A p ∧ x c ≠ 0 ∧ IsPrimeIn (localizationAt A p) (spanIn (localizationAt A p) {x c}))
     (hJ : spanIn (localizationAt A p) S = spanIn (localizationAt A p) {∏ c, x c ^ e c}) {P : Ideal A}

@@ -22,6 +22,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma pow_mul_zpow_mem_descentIdeal (hB : SubalgebraSpecProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {M : ℕ} {a b : IdealSheaf k A.K} {Ξ : IdealSheaf k B.K}
     (hμ0 : μ ≠ 0) {R₀ C₁ : Subalgebra k A.K} (hR₀C : R₀ ∈ spec C₁) {f₀ g₀ : A.K} (hf0 : f₀ ≠ 0) (hg0 : g₀ ≠ 0)
     (hpa : pullback A.space a R₀ = spanIn R₀ {f₀}) (hpb : pullback A.space b R₀ = spanIn R₀ {g₀})
@@ -57,6 +58,7 @@ lemma pow_mul_zpow_mem_descentIdeal (hB : SubalgebraSpecProperties k) {A B : Loc
     have := Submodule.smul_mem _ (⟨u₀ ^ (-e), zpow_mem_of_inv_mem huO.1 huO.2.2 _⟩ : O) hp
     rwa [Subalgebra.smul_def, smul_eq_mul] at this
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma div_mem_comap_of_mem_descentIdeal (hB : SubalgebraSpecProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {M : ℕ} {a b : IdealSheaf k A.K} {Ξ : IdealSheaf k B.K}
     (hμ0 : μ ≠ 0) {R₀ C₁ : Subalgebra k A.K} {f₀ g₀ : A.K} (hf0 : f₀ ≠ 0) (hg0 : g₀ ≠ 0)
     (hpa : pullback A.space a R₀ = spanIn R₀ {f₀}) (hpb : pullback A.space b R₀ = spanIn R₀ {g₀})

@@ -29,7 +29,7 @@ theorem isLocalRing_of_isValuationLocal (hR : IsValuationLocal R) : IsLocalRing 
     · exact Or.inr ((isUnit_iff_norm_eq_one hR _).2 (norm_eq_one_of_norm_sub_lt_one (x := 1) norm_one (by simpa using h)))
 
 theorem maximalIdeal_eq_normLtOneIdeal (hR : IsValuationLocal R) : haveI := isLocalRing_of_isValuationLocal hR; maximalIdeal R = normLtOneIdeal R := by
-  haveI := isLocalRing_of_isValuationLocal hR
+  have := isLocalRing_of_isValuationLocal hR
   ext x
   rw [mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_norm_eq_one hR, mem_normLtOneIdeal_iff hR.le]
   exact ⟨fun h => lt_of_le_of_ne (hR.le x x.2) h, fun h => h.ne⟩
@@ -65,17 +65,17 @@ theorem sub_div_mem_of_isPresentedFunctionWithResidue (hR : IsValuationLocal R) 
   classical
   let S := subring κ R h
   have hS : IsValuationLocal S := isValuationLocal_subring hR h
-  haveI := isLocalRing_of_isValuationLocal hS
+  have := isLocalRing_of_isValuationLocal hS
   have hA : IsAdmissible I π := ⟨fun a => (norm_le_one_and_exists_close_of_mem hR.le (hπ a)).1, hI⟩
   obtain ⟨P, z, hz, hfz⟩ := hf
   obtain ⟨y, hy, hyu⟩ := UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hA
   have hyS : ∀ a, y a ∈ S := fun a => by
     have h1 : IsPresentedFunctionWithResidue κ I (fun ρ : A →+* Ω => if hρ : IsAdmissible I ρ then (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P ρ hρ).exists.choose a else 0) (P.y₀ a) :=
       ⟨P, X (Sum.inl a), by simp, fun ρ hρ y' hy' => by
-        simp only [dif_pos hρ, eval₂_X, Sum.elim_inl]
+        simp only [dite_eq_left hρ, eval₂_X, Sum.elim_inl]
         rw [(UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P ρ hρ).unique (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P ρ hρ).exists.choose_spec hy']⟩
     have h2 := apply_mem_of_isPresentedFunctionWithResidue t hR.le h h1 π hπ hI hl
-    simp only [dif_pos hA] at h2
+    simp only [dite_eq_left hA] at h2
     rwa [hyu _ (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hA).exists.choose_spec] at h2
   let ι : A →+* S := π.codRestrict S hπ
   let χ := π.comp (algebraMap κ A)
@@ -122,8 +122,8 @@ theorem sub_div_mem_of_isPresentedFunctionWithResidue (hR : IsValuationLocal R) 
     have e2 : M * W ≤ M := Ideal.mul_le.2 fun a ha b _ => M.mul_mem_right b ha
     have e3 : W * W ≤ maximalIdeal S * W := Ideal.mul_mono_left hWm
     exact sup_le (e1.trans le_sup_left) (sup_le (e2.trans le_sup_left) (e3.trans le_sup_right))
-  have hWM : W ≤ M := Submodule.le_of_le_smul_of_le_jacobson_bot (Submodule.fg_span (Set.finite_range w))
-    (maximalIdeal_le_jacobson _) hle
+  have hWM : W ≤ M := Submodule.le_of_le_smul_of_le_jacobson (Submodule.fg_span (Set.finite_range w))
+    (((maximalIdeal_le_jacobson _)).trans_eq Ideal.jacobson_bot) hle
   have hcong : Ideal.Quotient.mk M (eval₂ ι (Sum.elim (fun a => ι (P.y₀ a) + w a) fun l => ev l (P.φ l)) z) =
       Ideal.Quotient.mk M (ι (aeval (Sum.elim P.y₀ fun l => algebraMap κ A (P.φ l 0)) z)) := by
     rw [aeval_def, eval₂_comp_left, eval₂_comp_left, eval₂_comp_left]

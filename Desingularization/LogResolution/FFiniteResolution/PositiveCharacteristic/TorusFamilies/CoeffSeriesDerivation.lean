@@ -15,6 +15,7 @@ variable {σ : Type} [DecidableEq σ] {τ : PowerSeriesHom k K σ} {z : Subalgeb
 
 noncomputable def coeffSubalg (hk : Preserves τ z) (f : z) (d : σ →₀ ℕ) : z := ⟨coeff d (τ f), hk f f.2 d⟩
 
+omit [DecidableEq σ] in
 theorem coeffSubalg_add (hk : Preserves τ z) (f g : z) (d : σ →₀ ℕ) : coeffSubalg hk (f + g) d = coeffSubalg hk f d + coeffSubalg hk g d := by
   apply Subtype.ext
   simp [coeffSubalg]
@@ -38,10 +39,12 @@ theorem coeffSubalg_one (hk : Preserves τ z) (d : σ →₀ ℕ) : coeffSubalg 
   have h := coeffSubalg_algebraMap hk (1 : (⊥ : Subfield k)) d
   simpa using h
 
+omit [DecidableEq σ] in
 theorem coeffSubalg_zero (hk : Preserves τ z) (d : σ →₀ ℕ) : coeffSubalg hk 0 d = 0 := by
   apply Subtype.ext
   simp [coeffSubalg]
 
+omit [DecidableEq σ] in
 theorem coeffSubalg_apply_zero_of_isConstantCoeffSection (hm : IsConstantCoeffSection τ) (hk : Preserves τ z) (f : z) : coeffSubalg hk f 0 = f := by
   apply Subtype.ext
   simp only [coeffSubalg]
@@ -53,6 +56,7 @@ variable [IsLocalRing z]
 noncomputable def residueCoeffSeries (hk : Preserves τ z) (f : z) : MvPowerSeries σ (ResidueField z) :=
   fun d => residue z (coeffSubalg hk f d)
 
+omit [DecidableEq σ] in
 theorem coeff_residueCoeffSeries (hk : Preserves τ z) (f : z) (d : σ →₀ ℕ) : coeff d (residueCoeffSeries hk f) = residue z (coeffSubalg hk f d) := rfl
 
 noncomputable def residueCoeffAlgHom (hk : Preserves τ z) : z →ₐ[(⊥ : Subfield k)] MvPowerSeries σ (ResidueField z) where
@@ -78,9 +82,11 @@ theorem coeff_residueCoeffAlgHom (hk : Preserves τ z) (f : z) (d : σ →₀ �
 noncomputable def derivCoeffSeries (hk : Preserves τ z) (D : z → ResidueField z) (f : z) : MvPowerSeries σ (ResidueField z) :=
   fun d => D (coeffSubalg hk f d)
 
+omit [DecidableEq σ] in
 theorem coeff_derivCoeffSeries (hk : Preserves τ z) (D : z → ResidueField z) (f : z) (d : σ →₀ ℕ) :
     coeff d (derivCoeffSeries hk D f) = D (coeffSubalg hk f d) := rfl
 
+omit [DecidableEq σ] in
 theorem coeff_zero_derivCoeffSeries_of_isConstantCoeffSection (hm : IsConstantCoeffSection τ) (hk : Preserves τ z) (D : z → ResidueField z) (f : z) :
     coeff 0 (derivCoeffSeries hk D f) = D f := by
   rw [coeff_derivCoeffSeries, coeffSubalg_apply_zero_of_isConstantCoeffSection hm]

@@ -150,22 +150,22 @@ theorem isSncIdealFamilyOfVerticalPrincipal : IsSncIdealFamilyOfVerticalPrincipa
   refine ⟨hreg, n, z, b, fun i => if hi : i ∈ I then a ⟨i, hi⟩ else e i hi, hz, hP, ?_, ?_, ?_, ?_⟩
   · intro j
     by_cases hj : j ∈ I
-    · simp only [dif_pos hj]; exact hH ⟨j, hj⟩
-    · simp only [dif_neg hj]; exact (he j hj).1
+    · simp only [dite_eq_left hj]; exact hH ⟨j, hj⟩
+    · simp only [dite_eq_right hj]; exact (he j hj).1
   · intro j k hk
     by_cases hj : j ∈ I
-    · simp only [dif_pos hj]; exact h1 _ k hk
-    · simp only [dif_neg hj, (he j hj).2 k hk]; omega
+    · simp only [dite_eq_left hj]; exact h1 _ k hk
+    · simp only [dite_eq_right hj, (he j hj).2 k hk]; omega
   · intro j k k' hk hk' ha ha'
     by_cases hj : j ∈ I
-    · simp only [dif_pos hj] at ha ha'; exact h2 _ k k' hk hk' ha ha'
-    · simp only [dif_neg hj] at ha; exact absurd ((he j hj).2 k hk) ha
+    · simp only [dite_eq_left hj] at ha ha'; exact h2 _ k k' hk hk' ha ha'
+    · simp only [dite_eq_right hj] at ha; exact absurd ((he j hj).2 k hk) ha
   · intro j j' k hk ha ha'
     by_cases hj : j ∈ I
     · by_cases hj' : j' ∈ I
-      · simp only [dif_pos hj, dif_pos hj'] at ha ha'
+      · simp only [dite_eq_left hj, dite_eq_left hj'] at ha ha'
         exact congrArg Subtype.val (h3 ⟨j, hj⟩ ⟨j', hj'⟩ k hk ha ha')
-      · simp only [dif_neg hj'] at ha'; exact absurd ((he j' hj').2 k hk) ha'
-    · simp only [dif_neg hj] at ha; exact absurd ((he j hj).2 k hk) ha
+      · simp only [dite_eq_right hj'] at ha'; exact absurd ((he j' hj').2 k hk) ha'
+    · simp only [dite_eq_right hj] at ha; exact absurd ((he j hj).2 k hk) ha
 
 end Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ElkikReduction

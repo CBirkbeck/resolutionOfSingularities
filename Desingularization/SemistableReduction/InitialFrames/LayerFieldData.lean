@@ -25,10 +25,10 @@ theorem existsLayerFieldData {k : Type u} [Field k] [Desingularization.PerfectBa
     (hVC : UniversalPolydiscs.VirtualCoordinatesAreUniversalPolydiscFibers k p) (hFV : UniversalPolydiscs.UniversalPolydiscFiberBaseChangeAndVolume k p) (hFiberExtendsInsep : ArtinSchreierDiscs.FiberSystemExtendsAlongPurelyInseparable k p) (hSep : ArtinSchreierDiscs.ExistsSeparatingBasisOfIntermediate k p)
     (hD0 : AlgClosedValuedFields.ExistsVirtualCoordinates k p) : ExistsLayerFieldData k p := by
   intro K P _ _ _ _ _ v ι n t s j hj S κ w β hv hfr hsj hP hJ hst E L
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : IsAlgClosed P := hP.ac
-  haveI : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
-  haveI : IsAlgClosed E.Q := E.big.ac
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : IsAlgClosed P := hP.ac
+  have : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
+  have : IsAlgClosed E.Q := E.big.ac
   obtain ⟨ΦL, c₀, hvc, hrad, hc₀, hlast⟩ := exists_radicialSubst_extending_powerSeriesModel hSep hVC hFiberExtendsInsep hFV hD0 v ι t hv hfr hP S
   obtain ⟨e₀, he⟩ := exists_pow_prime_pow_eq_subst hrad hP.onto
   set e := max e₀ S.a with he_def
@@ -84,7 +84,7 @@ theorem existsLayerFieldData {k : Type u} [Field k] [Desingularization.PerfectBa
       exact this
     · rintro x ⟨cc, hcc, rfl⟩
       exact L.KK.sum_mem fun i _ => L.KK.mul_mem (hKKj (hcc i)) (hmem _)
-  haveI : CompleteSpace E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E.big.sph
+  have : CompleteSpace E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E.big.sph
   have hKKmem : ∀ x, x ∈ L.KK ↔ x ∈ spanSet L.KKj bL := fun x => by
     rw [← hKKeq]; rfl
   let ε : Fin n → L.KK := fun m => ⟨ξL (boundedX hO m), hmem _⟩

@@ -34,7 +34,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Algebra k P]
   {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K}
 
-structure AnchorData {v : Valuation K ℝ≥0} (G : GroundField p K v) (s e' : ℕ) (hj : j ≤ n) (S₀ : TangentModelData p ι t j)
+structure _root_.Desingularization.LogResolution.DeckTransformations.AnchorData {v : Valuation K ℝ≥0} (G : GroundField p K v) (s e' : ℕ) (hj : j ≤ n) (S₀ : TangentModelData p ι t j)
     (w₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) where
   a' : ℕ
   kst : Subfield K
@@ -76,6 +76,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n j : ℕ}
 noncomputable def baseToAllSubst (hj : j ≤ n) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hs : HasSubst w) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P :=
   (AnalyticFrames.BlockHomogeneity.includeBaseAlgHom hj).toRingHom.comp (MvPowerSeries.substAlgHom (R := P) hs).toRingHom
 
+omit [IsUltrametricDist P] in
 lemma baseToAllSubst_apply (hj : j ≤ n) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hs : HasSubst w) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     baseToAllSubst hj hs g = baseToAll hj (subst w g) := by
   show AnalyticFrames.BlockHomogeneity.includeBaseAlgHom hj (MvPowerSeries.substAlgHom hs g) = _
@@ -89,9 +90,11 @@ lemma hasIntegralCoeffs_subst {w : Fin j → Desingularization.NonarchimedeanAna
   exact fun I => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp hA le_rfl zero_le_one ⟨1, hg⟩) I).trans
     ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le hA le_rfl zero_le_one ⟨1, hg⟩).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one hg))
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_baseToAll {hj : j ≤ n} {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (baseToAll hj g) := fun I =>
   AnalyticFrames.BlockHomogeneity.norm_coeff_baseToAll_le hj g I 1 zero_le_one hg
 
+omit [IsUltrametricDist P] in
 lemma coeff_hasseDeriv {σ : Type} [Fintype σ] (I J : σ →₀ ℕ) (f : MvPowerSeries σ P) :
     coeff J (hasseDeriv I f) = (∏ s, ((J s + I s).choose (I s) : P)) * coeff (J + I) f := rfl
 
@@ -105,15 +108,17 @@ lemma norm_coeff_hasseDeriv_le {σ : Type} [Fintype σ] (I J : σ →₀ ℕ) (f
   rw [coeff_hasseDeriv, norm_mul]
   exact mul_le_of_le_one_left (norm_nonneg _) (norm_prod_choose_le_one I J)
 
+omit [IsUltrametricDist P] in
 lemma hasseDeriv_sub {σ : Type} [Fintype σ] (I : σ →₀ ℕ) (f g : MvPowerSeries σ P) :
     hasseDeriv I (f - g) = hasseDeriv I f - hasseDeriv I g := by
   ext J
   rw [map_sub, coeff_hasseDeriv, coeff_hasseDeriv, coeff_hasseDeriv, map_sub, mul_sub]
 
+omit [IsUltrametricDist P] in
 lemma hasseDeriv_baseToAll_eq_zero (hj : j ≤ n) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (hI : I ≠ 0) :
     hasseDeriv (Finsupp.mapDomain Subtype.val I) (baseToAll hj g) = 0 := by
   ext J
-  rw [coeff_hasseDeriv, AnalyticFrames.BlockHomogeneity.coeff_baseToAll, if_neg, mul_zero, map_zero]
+  rw [coeff_hasseDeriv, AnalyticFrames.BlockHomogeneity.coeff_baseToAll, ite_eq_right, mul_zero, map_zero]
   intro hR
   obtain ⟨a, ha⟩ := Finsupp.ne_iff.1 hI
   have h1 : (J + Finsupp.mapDomain Subtype.val I) a.1 ≠ 0 := by
@@ -285,11 +290,11 @@ theorem fiberCloseToConstant_raiseExponent (hw : ∀ m, Desingularization.Nonarc
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le hρ0 fun I => ?_
   rw [map_sub, coeff_C, coeff_restrictToFiber]
   by_cases hI : I = 0
-  · rw [if_pos hI, hI, Finsupp.mapDomain_zero, coeff_zero_eq_constantCoeff_apply, (raiseExponent Y.S A.a').vc.const]
+  · rw [ite_eq_left hI, hI, Finsupp.mapDomain_zero, coeff_zero_eq_constantCoeff_apply, (raiseExponent Y.S A.a').vc.const]
     show ‖L.η (t ⟨s + b, hb⟩ ^ p ^ (raiseExponent Y.S A.a').a) - L.η (t ⟨s + b, hb⟩ ^ p ^ (raiseExponent Y.S A.a').a)‖ ≤ A.ρ
     rw [sub_self, norm_zero]
     exact hρ0
-  · rw [if_neg hI, sub_zero]
+  · rw [ite_eq_right hI, sub_zero]
     have hbH : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (hasseDeriv (Finsupp.mapDomain Subtype.val I) (S₀.Φ h₀)) :=
       ⟨‖(ι.comp S₀.M.val) h₀‖, fun J => (norm_coeff_hasseDeriv_le _ J _).trans (S₀.vc.contr h₀ _)⟩
     have key : coeff (Finsupp.mapDomain Subtype.val I)
@@ -323,7 +328,7 @@ noncomputable def baseSetting [IsUltrametricDist P] (hbig : Desingularization.No
   P₀_k c := ⟨algebraMap k P c, by simp⟩
   P₀_perf := by
     rintro _ ⟨a, rfl⟩
-    haveI := hbig.ac
+    have := hbig.ac
     obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq a hp
     exact ⟨(E.i : P →+* E.Q) z, ⟨z, rfl⟩, by rw [← map_pow, hz]⟩
   P₀_onto r hr := by

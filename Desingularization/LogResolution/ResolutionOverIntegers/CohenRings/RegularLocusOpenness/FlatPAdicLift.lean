@@ -11,6 +11,7 @@ namespace FrobeniusTeichmullerSubring
 variable {p : ℕ} [hp : Fact p.Prime] {R : Type*} [CommRing R] [CharP R p]
 variable {e : ℕ} (s : Fin e → R)
 
+omit [CharP R p] in
 theorem eq_zero_of_pow_eq_zero_of_isPBasis (hs : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.IsPBasis p s) {x : R} (hx : x ^ p = 0) : x = 0 := by
   classical
   have : NeZero p := ⟨hp.out.ne_zero⟩
@@ -25,6 +26,7 @@ theorem eq_zero_of_pow_eq_zero_of_isPBasis (hs : Desingularization.LogResolution
   have := congrFun (h1.trans h2.symm) 0
   simpa using this
 
+omit [CharP R p] in
 theorem isReduced_of_isPBasis (hs : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.IsPBasis p s) : IsReduced R := by
   refine ⟨fun x ⟨n, hn⟩ => ?_⟩
   have key : ∀ k, x ^ p ^ k = 0 → x = 0 := by

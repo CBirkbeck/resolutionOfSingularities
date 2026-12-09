@@ -8,9 +8,11 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 variable {A : LocalizedFrame k} {s W' g₁ g₂ : IdealSheaf k A.K} {ν : ℕ} {D : ℕ → IdealSheaf k A.K} {d : ℕ → ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isDominatedAt_self (C : OrderCalculus k) (hs : A.IsStable s) {w : A.Point} (hw : w ∈ A.F.tube A.space) (hG : IsLogRegularAtCenter A.F s w) : A.IsDominatedAt s s w :=
   ((C.see.ops A s s s hs.1 hs.1 hs.1 w hw).2.2.2.2.2 hG).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_point_ballSup_eq_at_radius (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) {w : A.Point} (hw : w ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenter A.F s w) (hse1 : A.IsDominatedAt s g₁ w) (hse2 : A.IsDominatedAt s g₂ w) (h12 : A.idealNorm g₁ w ≤ A.idealNorm g₂ w) {Λ : ℝ}
     (hΛ : 0 ≤ Λ) (hab : Λ ^ ν.factorial * A.idealNorm (radicalDenomIdeal s g₁ g₂ ν D d) w = A.idealNorm (radicalPowIdeal s g₁ g₂ ν D d) w) :

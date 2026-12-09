@@ -96,7 +96,6 @@ lemma hasseTaylorSubring_algebraMap (a : P) :
     hasseTaylorSubring U B (algebraMap P U.O a) = PowerSeries.C (algebraMap P U.O a) := by
   apply eq_of_map_eq_of_injective (U.O.val : U.O →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (fun _ _ h => Subtype.ext h)
   rw [map_hasseTaylorSubring, PowerSeries.map_C]
-  change hasseTaylorAtBasePoint U B ((algebraMap P U.O a : U.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = _
   rw [coe_algebraMap_boundedSeries]; exact hasseTaylor_C _ _ _ a
 
 lemma supNorm_coeff_hasseTaylorSubring_lt_one (f : U.O) (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (n : ℕ) (hn : 0 < n) :

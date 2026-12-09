@@ -80,7 +80,7 @@ end
 end TorusExpansionProducts
 
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.ExpansionCommutation Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TorusExpansionProducts in
-theorem torusCommutesWithMixedPresentation_of_uniqueOnPBasis (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hU : RingHomToPowerSeriesUniqueOnPBasis k) (hEq : MixedPresentationHasCoeffsInChart k) : TorusCommutesWithMixedPresentation k := by
+theorem torusCommutesWithMixedPresentation_of_uniqueOnPBasis (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hU : RingHomToPowerSeriesUniqueOnPBasis k) (_ : MixedPresentationHasCoeffsInChart k) : TorusCommutesWithMixedPresentation k := by
   intro K _ _ j G tor A r Co T p R htor hA hE hS hTA hT0 hR hH hlT hp
   classical
   obtain ⟨lT, hlT⟩ := hlT

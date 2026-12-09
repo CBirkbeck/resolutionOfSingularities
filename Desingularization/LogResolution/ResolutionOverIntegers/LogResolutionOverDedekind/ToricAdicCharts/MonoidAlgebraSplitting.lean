@@ -20,7 +20,7 @@ theorem toricMonomial_add {r : ℕ} (Q : AddSubmonoid (Fin r → ℤ)) (a b : Q)
 variable {k c}
 
 def inl (q : Q₁) : Q := ⟨Fin.append q.1 0, by
-  rw [hQ]; refine ⟨by simpa using q.2, fun j => by simp⟩⟩
+  rw [hQ]; refine ⟨by simp, fun j => by simp⟩⟩
 
 def unitVector (j : Fin b) : Q := ⟨Fin.append 0 (Pi.single j 1), by
   rw [hQ]; refine ⟨by simp only [Fin.append_left]; exact Q₁.zero_mem, fun j' => ?_⟩
@@ -70,7 +70,7 @@ noncomputable def splitMonoidHom : Multiplicative Q →* ToricPolynomialRing k Q
         (x.toAdd.1 (Fin.natAdd r₁ j)).toNat + (y.toAdd.1 (Fin.natAdd r₁ j)).toNat := fun j => by
       rw [AddMemClass.coe_add, Pi.add_apply, Int.toNat_add (apply_natAdd_nonneg hQ _ j) (apply_natAdd_nonneg hQ _ j)]
     simp only [h, pow_add, Finset.prod_mul_distrib]
-    ring
+    ring_nf
 
 noncomputable def splitHom : ToricPolynomialRing k Q c →+* ToricPolynomialRing k Q₁ (c + b) :=
   eval₂Hom (AddMonoidAlgebra.lift k (ToricPolynomialRing k Q₁ (c + b)) Q (splitMonoidHom hQ c)).toRingHom (fun i => X (Fin.castAdd b i))

@@ -130,8 +130,8 @@ theorem exists_isCoordinateTranslation_of_isTranslationBall (hA : PowerSeriesMap
     intro i; by_cases h : i = l <;> simp [c, h]
   have hcR : ∀ i, HasCoeffsIn (C.R : Set K) (c i) := by
     intro i; by_cases h : i = l
-    · simp only [c, h, if_true]; exact hasCoeffsIn_X C.R ()
-    · simp only [c, h, if_false]; intro d; simp [C.R.zero_mem]
+    · simp only [c, h, ite_true]; exact hasCoeffsIn_X C.R ()
+    · simp only [c, h, ite_false]; intro d; simp [C.R.zero_mem]
   refine ⟨compSubst c hc q, ⟨isConstantCoeffSection_compSubst c hc q hq.1, ?_⟩, preserves_compSubst hA c hc hcR q hk.1,
     fun i => isUnitMultiple_compSubst hA c hc hcR q (hk.2 i)⟩
   intro i
@@ -140,9 +140,9 @@ theorem exists_isCoordinateTranslation_of_isTranslationBall (hA : PowerSeriesMap
   rw [compSubst_apply, hq.2.2.2.1 i]
   by_cases h : i = l
   · subst h
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     cases C.isLogCoord i <;> simp [subst_mul ha, subst_add ha, subst_X ha, c, h1]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     cases C.isLogCoord i <;> simp [subst_mul ha, subst_add ha, subst_X ha, c, h, h1]
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.LocalRingAtCenter

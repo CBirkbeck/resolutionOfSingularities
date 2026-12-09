@@ -34,13 +34,13 @@ theorem finite_of_isIntegral_of_homogeneousQuotient (hG : FiniteIntegralClosureH
     Module.Finite S T := by
   classical
   have hfin := hG A hA hF N S φ hφ hhom
-  haveI : IsNoetherianRing S := isNoetherianRing_of_surjective _ S φ.toRingHom hφ
+  have : IsNoetherianRing S := isNoetherianRing_of_surjective _ S φ.toRingHom hφ
   let L := FractionRing T
   have hTL : Function.Injective (algebraMap T L) := IsFractionRing.injective T L
   have hSL : Function.Injective (algebraMap S L) := by
     rw [IsScalarTower.algebraMap_eq S T L]; exact hTL.comp hST
-  haveI : FaithfulSMul S L := (faithfulSMul_iff_algebraMap_injective S L).mpr hSL
-  haveI : IsFractionRing S L := by
+  have : FaithfulSMul S L := (faithfulSMul_iff_algebraMap_injective S L).mpr hSL
+  have : IsFractionRing S L := by
     refine IsFractionRing.of_field S L fun z => ?_
     obtain ⟨x, y, hy, rfl⟩ := IsFractionRing.div_surjective (A := T) z
     obtain ⟨a, a', ha', ha⟩ := hfr x
@@ -88,11 +88,11 @@ theorem finite_range_homogeneousIntegralClosure (hG : FiniteIntegralClosureHomog
     letI : Algebra (toUnivariatePolynomial i ρ).range (homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range) :=
       (Subalgebra.inclusion range_le_homogeneousIntegralClosure).toRingHom.toAlgebra
     Module.Finite (toUnivariatePolynomial i ρ).range (homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range) := by
-  letI : Algebra (toUnivariatePolynomial i ρ).range (homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range) :=
+  let : Algebra (toUnivariatePolynomial i ρ).range (homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range) :=
     (Subalgebra.inclusion range_le_homogeneousIntegralClosure).toRingHom.toAlgebra
-  haveI : Algebra.FiniteType A (toUnivariatePolynomial i ρ).range :=
+  have : Algebra.FiniteType A (toUnivariatePolynomial i ρ).range :=
     Algebra.FiniteType.of_surjective (toUnivariatePolynomial i ρ).rangeRestrict (AlgHom.rangeRestrict_surjective _)
-  haveI : Algebra.IsIntegral (toUnivariatePolynomial i ρ).range (homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range) := ⟨fun b => by
+  have : Algebra.IsIntegral (toUnivariatePolynomial i ρ).range (homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range) := ⟨fun b => by
     obtain ⟨q, hq, he⟩ := isIntegral_of_mem_homogeneousIntegralClosure b.2
     refine ⟨q, hq, Subtype.val_injective ?_⟩
     have := Polynomial.hom_eval₂ q (algebraMap (toUnivariatePolynomial i ρ).range (homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range))
@@ -122,12 +122,12 @@ theorem finiteType_homogeneousIntegralClosure_and_finite_degree_zero (hG : Finit
     Algebra.FiniteType A (homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range) ∧
       Module.Finite A (homogeneousIntegralClosureGrading (univariateGrading A K) (toUnivariatePolynomial i ρ).range 0) := by
   classical
-  letI : Algebra (toUnivariatePolynomial i ρ).range (homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range) :=
+  let : Algebra (toUnivariatePolynomial i ρ).range (homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range) :=
     (Subalgebra.inclusion range_le_homogeneousIntegralClosure).toRingHom.toAlgebra
   have hfin := finite_range_homogeneousIntegralClosure hG hA hF hK hGen
-  haveI : Algebra.FiniteType A (toUnivariatePolynomial i ρ).range :=
+  have : Algebra.FiniteType A (toUnivariatePolynomial i ρ).range :=
     Algebra.FiniteType.of_surjective (toUnivariatePolynomial i ρ).rangeRestrict (AlgHom.rangeRestrict_surjective _)
-  haveI : IsScalarTower A (toUnivariatePolynomial i ρ).range (homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range) :=
+  have : IsScalarTower A (toUnivariatePolynomial i ρ).range (homogeneousIntegralClosure (univariateGrading A K) (toUnivariatePolynomial i ρ).range) :=
     IsScalarTower.of_algebraMap_eq fun r => rfl
   constructor
   · exact Algebra.FiniteType.trans (S := (toUnivariatePolynomial i ρ).range) inferInstance inferInstance
@@ -163,11 +163,11 @@ theorem finiteType_homogeneousIntegralClosure_and_finite_degree_zero (hG : Finit
         by_cases hn : n ≤ 0
         · have hn0 : n = 0 := Nat.le_zero.1 hn
           subst hn0
-          rw [if_pos le_rfl, Nat.sub_zero]
+          rw [ite_eq_left le_rfl, Nat.sub_zero]
           obtain ⟨r, hr⟩ := exists_decompose_zero_inclusion_eq_algebraMap (c x)
           rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, hr, ← Algebra.smul_def]
           exact Submodule.smul_mem _ r (Submodule.subset_span (Finset.mem_filter.2 ⟨hx, hxn⟩))
-        · rw [if_neg hn]; exact zero_mem _
+        · rw [ite_eq_right hn]; exact zero_mem _
       · rw [Submodule.span_le]
         intro x hx
         exact (Finset.mem_filter.1 hx).2
@@ -184,16 +184,16 @@ theorem exists_normal_integral_isProjectiveOver_model (hG : FiniteIntegralClosur
       IsProjectiveOver (Φ ≫ projectiveSpaceOfDim.toSpec A N) ∧
       ∃ E : Spec W.functionField ≅ Spec Y.functionField,
         E.hom ≫ Y.fromSpecStalk (genericPoint Y) ≫ j = W.fromSpecStalk (genericPoint W) ≫ Φ := by
-  haveI := hj
+  have := hj
   obtain ⟨i, hi⟩ := exists_mem_basicOpen_X (j (genericPoint Y))
   have hi' : genericPoint Y ∈ j ⁻¹ᵁ Proj.basicOpen (Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.ProjectiveSpaceBaseChange.totalDegreeGrading A N) (MvPolynomial.X i) := hi
   have hYe := fromSpecStalk_genericPoint_comp_eq_awayToFunctionField j i hi'
   have hGen := exists_mul_awayToFunctionField_eq j i hi'
   generalize awayToFunctionField j i hi' = ρ at hYe hGen
-  letI : Algebra A Y.functionField := ((dehomogenizeComp i ρ).comp MvPolynomial.C).toAlgebra
+  let : Algebra A Y.functionField := ((dehomogenizeComp i ρ).comp MvPolynomial.C).toAlgebra
   have hK : ∀ r, algebraMap A Y.functionField r = dehomogenizeComp i ρ (MvPolynomial.C r) := fun _ => rfl
   obtain ⟨hft, hfin⟩ := finiteType_homogeneousIntegralClosure_and_finite_degree_zero hG hA hF hK hGen
-  haveI := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
+  have := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
   obtain ⟨E, hE⟩ := genericPoint_comp_projMapToProjectiveSpace_eq hK hGen
   refine ⟨_, isIntegral_proj_range_toUnivariatePolynomial, projMapToProjectiveSpace (i := i) (ρ := ρ), isNormalScheme_proj _, isIntegralHom_map_toHomogeneousIntegralClosure _ _, ?_, E, ?_⟩
   · rw [projMapToProjectiveSpace_comp_toSpec]
@@ -208,18 +208,18 @@ theorem exists_finite_birational_normal_isProjectiveOver (hG : FiniteIntegralClo
     ∃ (W : Scheme.{u}) (π : W ⟶ Y), IsIntegral W ∧ IsNormalScheme W ∧ IsFinite π ∧ IsBirational π ∧
       IsProjectiveOver (π ≫ k ≫ projectiveSpaceOfDim.toSpec A N) := by
   obtain ⟨W, hW, Φ, hWn, hΦ, hP, E, hE⟩ := exists_normal_integral_isProjectiveOver_model hG A hA hF N k hk
-  haveI := hk
-  haveI := hΦ
+  have := hk
+  have := hΦ
   have hle := ker_le_ker_of_lift_genericPoint k Φ (E.hom ≫ Y.fromSpecStalk (genericPoint Y))
     (by rw [Category.assoc]; exact hE)
   set π := IsClosedImmersion.lift k Φ hle with hπdef
   have hπ : π ≫ k = Φ := IsClosedImmersion.lift_fac k Φ hle
-  haveI : IsIntegralHom (π ≫ k) := by rw [hπ]; exact hΦ
-  haveI : IsIntegralHom π := IsIntegralHom.of_comp π k
+  have : IsIntegralHom (π ≫ k) := by rw [hπ]; exact hΦ
+  have : IsIntegralHom π := IsIntegralHom.of_comp π k
   have hPπ : IsProjectiveOver (π ≫ k ≫ projectiveSpaceOfDim.toSpec A N) := by
     rw [← Category.assoc, hπ]; exact hP
-  haveI : IsProper (π ≫ k ≫ projectiveSpaceOfDim.toSpec A N) := Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.projOverIsProper _ hPπ
-  haveI : LocallyOfFiniteType π := locallyOfFiniteType_of_comp π (k ≫ projectiveSpaceOfDim.toSpec A N)
+  have : IsProper (π ≫ k ≫ projectiveSpaceOfDim.toSpec A N) := Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.projOverIsProper _ hPπ
+  have : LocallyOfFiniteType π := locallyOfFiniteType_of_comp π (k ≫ projectiveSpaceOfDim.toSpec A N)
   have hfin : IsFinite π :=
     (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType π).mpr ⟨inferInstance, inferInstance⟩
   refine ⟨W, π, hW, hWn, hfin, hFB π hfin ⟨E, ?_⟩, hPπ⟩

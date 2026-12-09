@@ -11,8 +11,8 @@ theorem pderivCombinationOf_of_isRelativePBasis {k L P : Type u} [Field k] [Fiel
     (hB : ∀ b ∈ B, ∀ j, MvPowerSeries.pderiv (R := P) j (ex b) = 0) (h : L) : PderivCombinationOf ex y h := by
   classical
   obtain ⟨l, tb, hBeq, hpb⟩ := hR
-  haveI : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   have hq : ringExpChar L = p := ringExpChar.eq L p
   obtain ⟨a, ha, -⟩ := hpb h
   have hzero : PderivCombinationOf ex y (0 : L) := pderivCombinationOf_of_pderiv_eq_zero fun j => by simp

@@ -28,7 +28,7 @@ theorem shiftedDynamicsSurjects_of_henselianCommutesWithPoint (hSp : MemHenseliz
   intro Z j hj D H₀ hC
   have hC' := hC
   obtain ⟨hLev, hΘ, -, -, -, -, -, hb1, -, -, hB, hCS, hAC, hAk, hIF, ⟨g, hg⟩, -, hGQd, hH₀⟩ := hC'
-  haveI := hCS; haveI := hAC; haveI := hAk
+  have := hCS; have := hAC; have := hAk
   obtain ⟨hGaussAdjoin, hGQ, -⟩ := gaussTuplesOfAdjunctions Z hG
   obtain ⟨E⟩ := nonempty_invariantHenselization hB Z g hg
   have hvR : ∀ i, allGaussVars Z i ∈ Z.R₁.R := variables_mem_centerRing Z hIF

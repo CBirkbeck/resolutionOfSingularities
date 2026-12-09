@@ -36,16 +36,16 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   simp only [Fin.val_natAdd]
   by_cases h : k = k'
   · subst h; simp
-  · rw [if_neg h, if_neg]
+  · rw [ite_eq_right h, ite_eq_right]
     intro e
     exact h (Fin.ext (by omega))
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.TorusWeightCharacter.torusCharacter_torusWeight {l r : ℕ} (uu : Fin r → Oˣ) (k : Fin r) : torusCharacter uu (torusWeight l r k) = (uu k : O) := by
   unfold torusCharacter
   rw [Finset.prod_eq_single k]
-  · rw [torusWeightComponentIsKronecker l r k k, if_pos rfl, zpow_one]
+  · rw [torusWeightComponentIsKronecker l r k k, ite_eq_left rfl, zpow_one]
   · intro b _ hb
-    rw [torusWeightComponentIsKronecker l r k b, if_neg (Ne.symm hb), zpow_zero]
+    rw [torusWeightComponentIsKronecker l r k b, ite_eq_right (Ne.symm hb), zpow_zero]
   · intro h
     exact absurd (Finset.mem_univ k) h
 

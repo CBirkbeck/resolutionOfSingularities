@@ -54,6 +54,7 @@ def wordProduct : (m : ℕ) → (Fin m → Fin (M * N) → κ) → (Fin m → κ
   | 0, _, _, w => w
   | m + 1, α, s, w => wordAtBasePoint h (α 0) (s 0) (wordProduct m (fun j => α j.succ) (fun j => s j.succ) w)
 
+omit [Field κ] in
 theorem valueWord_succ {G : Type*} [Group G] {P : ℕ} (h' : (Fin P → κ) → κ → G) {m : ℕ}
     (α : Fin (m + 1) → Fin P → κ) (s : Fin (m + 1) → κ) :
     Desingularization.AbsorbingWords.valueWord h' (fun _ => 1) α s =

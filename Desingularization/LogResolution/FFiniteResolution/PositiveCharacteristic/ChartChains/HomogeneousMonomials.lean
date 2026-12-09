@@ -8,23 +8,27 @@ variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra
 
 def weight (σ : Fin j' ≃ Fin j ⊕ ι) (l : Fin j → ℤ) (e : ι → ℤ) : Fin j' → ℤ := fun b => Sum.elim l e (σ b)
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem weight_add (σ : Fin j' ≃ Fin j ⊕ ι) (l l' : Fin j → ℤ) (e e' : ι → ℤ) :
     weight σ (l + l') (e + e') = weight σ l e + weight σ l' e' := by
   funext b
   simp only [weight, Pi.add_apply]
   rcases σ b with a | a <;> rfl
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem eq_and_eq_of_weight_eq (σ : Fin j' ≃ Fin j ⊕ ι) {l l' : Fin j → ℤ} {e e' : ι → ℤ} (h : weight σ l e = weight σ l' e') :
     l = l' ∧ e = e' := by
   refine ⟨funext fun a => ?_, funext fun a => ?_⟩
   · simpa [weight] using congrFun h (σ.symm (Sum.inl a))
   · simpa [weight] using congrFun h (σ.symm (Sum.inr a))
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem weight_zero (σ : Fin j' ≃ Fin j ⊕ ι) : weight σ 0 0 = 0 := by
   funext b
   simp only [weight, Pi.zero_apply]
   rcases σ b with a | a <;> rfl
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem exists_weight_eq (σ : Fin j' ≃ Fin j ⊕ ι) (w : Fin j' → ℤ) : ∃ l e, weight σ l e = w :=
   ⟨fun a => w (σ.symm (Sum.inl a)), fun a => w (σ.symm (Sum.inr a)), by
     funext b
@@ -35,14 +39,17 @@ theorem exists_weight_eq (σ : Fin j' ≃ Fin j ⊕ ι) (w : Fin j' → ℤ) : �
 
 noncomputable def monomial (v : ι → K') (e : ι → ℤ) : K' := ∏ a, v a ^ e a
 
+omit [DecidableEq ι] in
 theorem monomial_add {v : ι → K'} (hv : ∀ a, v a ≠ 0) (e e' : ι → ℤ) : monomial v (e + e') = monomial v e * monomial v e' := by
   unfold monomial
   rw [← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun a _ => ?_
   simp [zpow_add₀ (hv a)]
 
+omit [DecidableEq ι] in
 theorem monomial_zero (v : ι → K') : monomial v 0 = 1 := by simp [monomial]
 
+omit [DecidableEq ι] in
 theorem monomial_ne_zero {v : ι → K'} (hv : ∀ a, v a ≠ 0) (e : ι → ℤ) : monomial v e ≠ 0 :=
   Finset.prod_ne_zero_iff.2 fun a _ => zpow_ne_zero _ (hv a)
 
@@ -54,6 +61,7 @@ def IsWeightedSum (s : K') : Prop := ∃ (S : Finset ((Fin j → ℤ) × (ι →
 
 def homogeneousMonomials : Set K' := {x | ∃ l e, ∃ f ∈ G.pc l, x = i f * monomial v e}
 
+omit [DecidableEq ι] in
 theorem isWeightedSum_of_mem_span {s : K'} (hs : s ∈ Submodule.span k (homogeneousMonomials G i v)) : IsWeightedSum G i v s := by
   classical
   induction hs using Submodule.span_induction with
@@ -83,6 +91,7 @@ theorem isWeightedSum_of_mem_span {s : K'} (hs : s ∈ Submodule.span k (homogen
     refine Finset.sum_congr rfl fun p _ => ?_
     simp only [Pi.smul_apply, map_smul, smul_mul_assoc]
 
+omit [DecidableEq ι] in
 theorem mul_mem_homogeneousMonomials (hv : ∀ a, v a ≠ 0) {x y : K'} (hx : x ∈ homogeneousMonomials G i v) (hy : y ∈ homogeneousMonomials G i v) : x * y ∈ homogeneousMonomials G i v := by
   obtain ⟨l, e, f, hf, rfl⟩ := hx
   obtain ⟨l', e', f', hf', rfl⟩ := hy
@@ -90,8 +99,10 @@ theorem mul_mem_homogeneousMonomials (hv : ∀ a, v a ≠ 0) {x y : K'} (hx : x 
   rw [map_mul, monomial_add hv]
   ring
 
+omit [DecidableEq ι] in
 theorem one_mem_homogeneousMonomials : (1 : K') ∈ homogeneousMonomials G i v := ⟨0, 0, 1, G.one, by simp [monomial_zero]⟩
 
+omit [DecidableEq ι] in
 theorem coe_adjoin_homogeneousMonomials_eq_span (hv : ∀ a, v a ≠ 0) :
     (Algebra.adjoin k (homogeneousMonomials G i v) : Set K') = Submodule.span k (homogeneousMonomials G i v) := by
   have h := Algebra.adjoin_eq_span_of_subset (R := k) (s := homogeneousMonomials G i v) (by
@@ -103,7 +114,7 @@ theorem coe_adjoin_homogeneousMonomials_eq_span (hv : ∀ a, v a ≠ 0) :
   rw [← h]
   rfl
 
-theorem intermediateFieldAdjoin_homogeneousMonomials_eq_top (hv : ∀ a, v a ≠ 0) (hV : IsPureTranscendentalBy i v) :
+theorem intermediateFieldAdjoin_homogeneousMonomials_eq_top (_ : ∀ a, v a ≠ 0) (hV : IsPureTranscendentalBy i v) :
     IntermediateField.adjoin k (homogeneousMonomials G i v) = ⊤ := by
   rw [eq_top_iff, ← hV.2, IntermediateField.adjoin_le_iff]
   have hpc : ∀ f ∈ ⨆ l, G.pc l, i f ∈ IntermediateField.adjoin k (homogeneousMonomials G i v) := by
@@ -143,6 +154,7 @@ def weightEquiv (σ : Fin j' ≃ Fin j ⊕ ι) : (Fin j → ℤ) × (ι → ℤ)
     · simp only [Sum.elim_inl]; rw [← h, Equiv.symm_apply_apply]
     · simp only [Sum.elim_inr]; rw [← h, Equiv.symm_apply_apply]
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem eq_of_sum_eq_of_mem_component_weight {G' : TorusGrading k K' j'} (σ : Fin j' ≃ Fin j ⊕ ι) (S : Finset ((Fin j → ℤ) × (ι → ℤ)))
     (f g : (Fin j → ℤ) × (ι → ℤ) → K') (hf : ∀ p, f p ∈ G'.pc (weight σ p.1 p.2)) (hg : ∀ p, g p ∈ G'.pc (weight σ p.1 p.2))
     (h : ∑ p ∈ S, f p = ∑ p ∈ S, g p) : ∀ p ∈ S, f p = g p := by

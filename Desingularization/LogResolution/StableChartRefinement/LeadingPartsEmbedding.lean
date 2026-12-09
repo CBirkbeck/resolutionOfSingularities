@@ -22,12 +22,14 @@ theorem map_mem_subalgebra_of_mem_localHenselization [CompleteSpace Ω] {C : Val
   have := map_mem_localHenselization_of_isUniformlyNearId H σ hσ hl (fun f hf => hB hf) hy'
   rw [← H.coe] at this; exact this
 
+omit [IsUltrametricDist Ω] in
 theorem isCentredPoint_comp_isometry {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π : S →ₐ[k] Ω} (h : IsCentredPoint S x π)
     (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖) : IsCentredPoint S ![] ((j : Ω →ₐ[k] Ω).comp π) := by
   refine ⟨fun f => ?_, fun i => Fin.elim0 i⟩
   have e : ((j : Ω →ₐ[k] Ω).comp π) f = j (π f) := rfl
   rw [e, hj]; exact h.1 f
 
+omit [IsUltrametricDist Ω] in
 theorem isCentredPoint_comp_of_norm_eq {S T : Subalgebra k Ω} {Pt : T →ₐ[k] Ω} (hPt : IsCentredPoint T ![] Pt) (σ : S →ₐ[k] T)
     (hσ : ∀ f : S, ‖((σ f : T) : Ω)‖ = ‖(f : Ω)‖) : IsCentredPoint S ![] (Pt.comp σ) := by
   refine ⟨fun f => ?_, fun i => Fin.elim0 i⟩
@@ -38,6 +40,7 @@ theorem isCentredPoint_comp_of_norm_eq {S T : Subalgebra k Ω} {Pt : T →ₐ[k]
 noncomputable def restrictEquiv (S T : Subalgebra k Ω) (σ : Ω ≃ₐ[k] Ω) (h : ∀ y ∈ S, σ y ∈ T) : S →ₐ[k] T :=
   ((σ : Ω →ₐ[k] Ω).comp S.val).codRestrict T (fun y => h y y.2)
 
+omit [IsUltrametricDist Ω] in
 theorem coe_restrictEquiv_apply (S T : Subalgebra k Ω) (σ : Ω ≃ₐ[k] Ω) (h : ∀ y ∈ S, σ y ∈ T) (y : S) :
     ((restrictEquiv S T σ h y : T) : Ω) = σ y := rfl
 

@@ -43,7 +43,7 @@ noncomputable def arc (φ₀ : S.affinoidRing →+* PowerSeries S.P)
       ext m
       have e : codRestrictEmbedding S (algebraMap k K c) = ⟨_, algebraMap_mem_affinoidRing S c⟩ := Subtype.ext (by simp [coe_codRestrictEmbedding])
       simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-        MonoidHom.coe_coe]
+        MonoidHom.coe_ofClass]
       rw [coeff_arcRingHom, e, hfix, PowerSeries.algebraMap_apply, PowerSeries.coeff_C]
       split_ifs with h
       · subst h; simp

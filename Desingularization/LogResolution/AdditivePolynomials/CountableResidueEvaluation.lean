@@ -9,7 +9,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 theorem false_of_forall_eval_mem_countable {κ : Type u} [Field κ] (hκ : ℵ₀ < #κ) (F : Polynomial κ) {m : ℕ} (hm : 0 < m)
     (hF : F.coeff m ≠ 0) (T : Set κ) (hT : T.Countable) (h : ∀ τ, F.eval τ ∈ T) : False := by
   have hfin : ∀ w ∈ T, {τ | (F - Polynomial.C w).IsRoot τ}.Finite := fun w _ =>
-    Polynomial.finite_setOf_isRoot (by
+    Polynomial.finite_setOfPred_isRoot (by
       intro h0; apply hF
       have := congrArg (fun q => Polynomial.coeff q m) h0
       simpa [Polynomial.coeff_C, hm.ne'] using this)
@@ -26,7 +26,7 @@ noncomputable def residueOfNormLeOne (u : P) : Desingularization.NonarchimedeanA
 
 lemma residueOfNormLeOne_coe (w : (NormedField.valuation (K := P)).valuationSubring) :
     residueOfNormLeOne (w : P) = IsLocalRing.residue _ w := by
-  rw [residueOfNormLeOne, dif_pos (mem_valuationSubring_iff_norm_le_one.1 w.2)]
+  rw [residueOfNormLeOne, dite_eq_left (mem_valuationSubring_iff_norm_le_one.1 w.2)]
 
 lemma residue_eq_of_norm_sub_lt_one {w w' : (NormedField.valuation (K := P)).valuationSubring}
     (h : ‖(w : P) - w'‖ < 1) : IsLocalRing.residue _ w = IsLocalRing.residue _ w' := by
@@ -49,7 +49,7 @@ lemma residue_eq_of_norm_sub_lt_one {w w' : (NormedField.valuation (K := P)).val
 
 lemma residueOfNormLeOne_eq_of_norm_sub_lt_one {u u' : P} (hu : ‖u‖ ≤ 1) (hu' : ‖u'‖ ≤ 1) (h : ‖u - u'‖ < 1) :
     residueOfNormLeOne u = residueOfNormLeOne u' := by
-  rw [residueOfNormLeOne, residueOfNormLeOne, dif_pos hu, dif_pos hu']
+  rw [residueOfNormLeOne, residueOfNormLeOne, dite_eq_left hu, dite_eq_left hu']
   exact residue_eq_of_norm_sub_lt_one h
 
 lemma residue_ne_zero_of_norm_eq_one {w : (NormedField.valuation (K := P)).valuationSubring}

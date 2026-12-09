@@ -21,6 +21,7 @@ section
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} {F F₂ : Type u} [Field F] [Algebra Λ F] [FaithfulSMul Λ F]
   [Field F₂] [Algebra Λ F₂] [FaithfulSMul Λ F₂]
 
+omit [FaithfulSMul Λ F] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.le_normalization (A : Subalgebra Λ F) : A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A := fun x hx =>
   Algebra.subset_adjoin (isIntegral_algebraMap (R := A) (x := ⟨x, hx⟩))
 
@@ -29,6 +30,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨A, hA, hRA, -⟩ := hV.pt hVv hR
   exact (hB.pt ⟨A, hA, hRA⟩).1
 
+omit [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.mem_spec_of_imageInResidueField_le (hB : ChartAxioms Λ) (hV : VarietyProperties Λ) {V : PointSpace Λ F} (hVv : IsNormalVariety V) {η ξ R : Subalgebra Λ F}
     (hξη : ξ ≤ η) {φ : η →ₐ[Λ] F₂} (hker : ∀ y : η, φ y = 0 ↔ ¬ IsUnitIn η (y : F)) (hξ : ξ ∈ V) (hR : R ∈ V)
     (hRη : R ≤ η) (hloc : IsLocalSubalgebra (imageInResidueField η φ ξ)) (hle : imageInResidueField η φ R ≤ imageInResidueField η φ ξ) : ξ ∈ spec R := by
@@ -42,6 +44,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [e] at hR1
   exact hR1
 
+omit [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.eq_of_dominates_imageInResidueField (hB : ChartAxioms Λ) (hV : VarietyProperties Λ) {V : PointSpace Λ F} (hVv : IsNormalVariety V) {η ξ R : Subalgebra Λ F}
     (hξη : ξ ≤ η) {φ : η →ₐ[Λ] F₂} (hker : ∀ y : η, φ y = 0 ↔ ¬ IsUnitIn η (y : F)) (hξ : ξ ∈ V) (hR : R ∈ V)
     (hRη : R ≤ η) (hloc : IsLocalSubalgebra (imageInResidueField η φ ξ)) (hD : Dominates (imageInResidueField η φ ξ) (imageInResidueField η φ R)) : R = ξ := by
@@ -50,7 +53,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h2 := dominates_comp hker hξη (isLocalSubalgebra_of_mem hB hV hVv hξ) le_rfl subset_rfl
   exact hV.dom_eq hVv hR hξ hSg h1 h2
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.isNormalAffineChart_normalization_map_of_isLocalizationOf (hB : ChartAxioms Λ) (hNF : NormalizationFinite Λ) {P A : Subalgebra Λ F} {φ : P →ₐ[Λ] F₂}
+omit [FaithfulSMul Λ F] in
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.isNormalAffineChart_normalization_map_of_isLocalizationOf (_ : ChartAxioms Λ) (hNF : NormalizationFinite Λ) {P A : Subalgebra Λ F} {φ : P →ₐ[Λ] F₂}
     (hs : Function.Surjective φ) (hker : ∀ y : P, φ y = 0 ↔ ¬ IsUnitIn P (y : F)) (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A)
     (hAP : IsLocalizationOf A P) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization ((A.comap P.val).map φ)) :=
   (hNF (fg_map_comap φ hA.1 hAP.1) (isFractionField_map_comap hs hker hAP)).1

@@ -30,7 +30,7 @@ def IsHomogeneous (m : Fin r → ℤ) (x : ModelRing k r c d) : Prop := ∀ t �
 theorem isHomogeneous_homogeneousComponent (m : Fin r → ℤ) (x : ModelRing k r c d) : IsHomogeneous m (homogeneousComponent m x) := by
   intro t ht
   rw [Finsupp.mem_support_iff, coeff_homogeneousComponent] at ht
-  by_contra h; exact ht (if_neg h)
+  by_contra h; exact ht (ite_eq_right h)
 
 theorem isHomogeneous_mul {m m' : Fin r → ℤ} {x y : ModelRing k r c d} (hx : IsHomogeneous m x) (hy : IsHomogeneous m' y) :
     IsHomogeneous (m + m') (x * y) := by

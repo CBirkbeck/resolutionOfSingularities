@@ -112,11 +112,11 @@ theorem isSncAwayFrom_localization_of_jacobianDet_dvd {P : Type u} [CommRing P] 
       ∃ h : j ∈ S, k = τ ⟨j, h⟩ := by
     intro j k hk
     by_cases hj : j ∈ S
-    · rw [dif_pos hj] at hk
+    · rw [dite_eq_left hj] at hk
       by_cases hk' : k = τ ⟨j, hj⟩
       · exact ⟨hj, hk'⟩
-      · rw [if_neg hk'] at hk; exact absurd rfl hk
-    · rw [dif_neg hj] at hk; exact absurd rfl hk
+      · rw [ite_eq_right hk'] at hk; exact absurd rfl hk
+    · rw [dite_eq_right hj] at hk; exact absurd rfl hk
   refine ⟨hO, S.card + l', z, 0, fun j k => if h : j ∈ S then (if k = τ ⟨j, h⟩ then 1 else 0) else 0, hrs, by simp,
     fun j => ?_, fun j k _ => ?_, fun j k k' _ _ hk hk' => ?_, fun j j' k _ hk hk' => ?_⟩
   · by_cases hj : j ∈ S
@@ -173,17 +173,17 @@ theorem exists_polynomial_approx_fixing_vars {D : ℕ} {v : Fin D → Polynomial
   let a' : Fin l → Fin D → PolynomialRingOverPolynomial κ m N := fun j i => if (Dr j).1 (mapCoeToPowerSeries κ m N (v i)) = 0 then 0 else a j i
   have ha' : ∀ j i, (Dr j).1 (mapCoeToPowerSeries κ m N (v i)) - mapCoeToPowerSeries κ m N (a' j i) ∈ parameterIdeal κ m N ^ n := fun j i => by
     by_cases h0 : (Dr j).1 (mapCoeToPowerSeries κ m N (v i)) = 0
-    · simp only [a', if_pos h0, h0, map_zero, sub_zero]; exact Ideal.zero_mem _
-    · simp only [a', if_neg h0]; exact ha j i
+    · simp only [a', ite_eq_left h0, h0, map_zero, sub_zero]; exact Ideal.zero_mem _
+    · simp only [a', ite_eq_right h0]; exact ha j i
   choose D0 hD0 using fun j => exists_intDerivation_apply_eq_of_isPBasis p hv (a' j)
   have hF : ∀ i, F i - mapCoeToPowerSeries κ m N (F0 i) ∈ parameterIdeal κ m N ^ n := fun i => Ideal.pow_le_pow_right n.le_succ (hF0 i)
   have hd : ∀ j f, (Dr j).1 (mapCoeToPowerSeries κ m N f) - mapCoeToPowerSeries κ m N ((D0 j).1 f) ∈ parameterIdeal κ m N ^ n := fun j f =>
     derivation_mem_of_isPBasis p hv (mapCoeToPowerSeries κ m N) ((Dr j).1.comp (mapCoeToPowerSeries κ m N).toAddMonoidHom - (mapCoeToPowerSeries κ m N).toAddMonoidHom.comp (D0 j).1)
       (fun a b => by
-        simp only [AddMonoidHom.sub_apply, AddMonoidHom.comp_apply, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe,
+        simp only [AddMonoidHom.sub_apply, AddMonoidHom.comp_apply, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass,
           map_mul, (Dr j).2, (D0 j).2, map_add]
         ring) _ (fun i => by
-        simp only [AddMonoidHom.sub_apply, AddMonoidHom.comp_apply, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, hD0]
+        simp only [AddMonoidHom.sub_apply, AddMonoidHom.comp_apply, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass, hD0]
         exact ha' j i) f
   have hj : jacobianDet Dr F - mapCoeToPowerSeries κ m N (jacobianDet D0 F0) ∈ parameterIdeal κ m N ^ n := jacobianDet_sub_map_mem _ _ D0 F0 Dr F fun i j => by
     have := add_mem (intDerivation_mem_pow_of_mem_pow_succ (Dr j) _ n (hF0 i)) (hd j (F0 i))
@@ -197,6 +197,6 @@ theorem exists_polynomial_approx_fixing_vars {D : ℕ} {v : Fin D → Polynomial
     rw [e]; exact sub_mem h1 (Ideal.mem_sup_right (Ideal.mul_mem_right _ _ hπ))
   · obtain ⟨i, hi⟩ := hvS k hk
     have h0 : (Dr j).1 (mapCoeToPowerSeries κ m N (v i)) = 0 := by rw [hi]; simpa [mapCoeToPowerSeries] using hS j k hk
-    rw [← hi, hD0]; simp only [a', if_pos h0]
+    rw [← hi, hD0]; simp only [a', ite_eq_left h0]
 
 end Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ElkikReduction.CotangentIndependence

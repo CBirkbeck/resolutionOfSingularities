@@ -16,10 +16,10 @@ theorem coeff_X_pow_add_sum_C_mul_X_pow {R : Type*} [CommRing R] (n : ℕ) (c : 
   split_ifs with h
   · rw [Finset.sum_eq_single ⟨k, h⟩]
     · simp
-    · intro b _ hb; rw [if_neg]; intro hk; exact hb (Fin.ext hk.symm)
+    · intro b _ hb; rw [ite_eq_right]; intro hk; exact hb (Fin.ext hk.symm)
     · simp
   · refine Finset.sum_eq_zero fun i _ => ?_
-    rw [if_neg]; intro hk; exact h (hk ▸ i.2)
+    rw [ite_eq_right]; intro hk; exact h (hk ▸ i.2)
 
 theorem monic_X_pow_add_sum_C_mul_X_pow {R : Type*} [CommRing R] [Nontrivial R] (n : ℕ) (c : Fin n → R) :
     (X ^ n + ∑ i : Fin n, C (c i) * X ^ (i : ℕ) : R[X]).Monic :=
@@ -45,6 +45,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {K₀ : Subfield 
 
 noncomputable scoped instance instNormedAlgebraSubfield (Kc : Subfield Ω) : NormedAlgebra Kc Ω := normedAlgebraSubfield Kc
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_mem_adjoinClosure (a : MvPolynomial (Fin e) K₀) : MvPolynomial.aeval s a ∈ adjoinClosure K₀ s :=
   adjoinSubfield_le_adjoinClosure (PowerSpanApproximation.aeval_mem_of_le (E := adjoinSubfield K₀ s) le_sup_left
     (fun i => le_sup_right (a := K₀) (Subfield.subset_closure ⟨i, rfl⟩)) a)
@@ -57,9 +58,9 @@ theorem exists_monic_root_mem_adjoin_of_isSeparable [CompleteSpace Ω] [IsAlgClo
       (G.map (MvPolynomial.aeval s).toRingHom).eval t = 0 ∧ θ ∈ (adjoinClosure K₀ s)⟮t⟯ := by
   classical
   set Kc := adjoinClosure K₀ s with hKc
-  letI := nontriviallyNormedFieldSubfield Kc (exists_one_lt_norm_mem_adjoinClosure honto)
-  haveI : CompleteSpace Kc := isClosed_adjoinClosure.completeSpace_coe
-  haveI : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : Ω) b c⟩
+  let := nontriviallyNormedFieldSubfield Kc (exists_one_lt_norm_mem_adjoinClosure honto)
+  have : CompleteSpace Kc := isClosed_adjoinClosure.completeSpace_coe
+  have : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : Ω) b c⟩
   obtain ⟨δ, hδ, hK⟩ := krasner_exists_root_of_coeff_close (K := Kc) hsep
   set g := minpoly Kc θ with hg
   set n := g.natDegree with hn
@@ -80,16 +81,16 @@ theorem exists_monic_root_mem_adjoin_of_isSeparable [CompleteSpace Ω] [IsAlgClo
     intro k
     rw [hg', coeff_X_pow_add_sum_C_mul_X_pow]
     by_cases hk : k < n
-    · rw [if_neg hk.ne, zero_add, dif_pos hk]
+    · rw [ite_eq_right hk.ne, zero_add, dite_eq_left hk]
       have := hevd ⟨k, hk⟩
       rw [← norm_neg, neg_sub]
       exact this.le
-    · rw [dif_neg hk, add_zero]
+    · rw [dite_eq_right hk, add_zero]
       by_cases hkn : k = n
       · have hmc : g.coeff n = 1 := (minpoly.monic hint).coeff_natDegree
-        rw [if_pos hkn, hkn, hmc, sub_self, norm_zero]
+        rw [ite_eq_left hkn, hkn, hmc, sub_self, norm_zero]
         exact hδ.le
-      · rw [if_neg hkn, coeff_eq_zero_of_natDegree_lt (by omega), sub_zero, norm_zero]
+      · rw [ite_eq_right hkn, coeff_eq_zero_of_natDegree_lt (by omega), sub_zero, norm_zero]
         exact hδ.le
   obtain ⟨θ', hθ', hmem⟩ := hK g' hg'm hg'n hcl
   set t := hs * θ' with ht

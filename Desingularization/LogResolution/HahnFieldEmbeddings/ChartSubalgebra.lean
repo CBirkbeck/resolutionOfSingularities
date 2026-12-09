@@ -75,7 +75,7 @@ theorem isMonomial_coords (o : Fin C₀.r ⊕ Fin jT) : C.IsMonomial (Sum.elim C
   have := isMonomial_mul_laurentMonomial C₀ D hu hCR hxy 1 (one_mem _) (map_one _) (Pi.single o 1)
   rwa [one_mul, laurentMonomial_single] at this
 
-include hu hCR hxy hTpos hC₀ in
+include hu hCR hxy hC₀ in
 theorem exists_monomial_denominator_laurentMonomial_coords (γ : Fin C₀.r ⊕ Fin jT → ℤ) : ∃ b ∈ A₂ ⊔ Algebra.adjoin k (range T), C.IsMonomial b ∧
     laurentMonomial (Sum.elim C₀.x T) γ * b ∈ A₂ ⊔ Algebra.adjoin k (range T) := by
   have hx : ∀ i, ∃ g ∈ A₂, ∃ h ∈ A₂, normValuation Ω h = 1 ∧ C₀.x i = g / h := fun i => by
@@ -124,8 +124,8 @@ theorem hasMonomialDenominators_sup_adjoin_tuple : C.HasMonomialDenominators (A�
   · have hxy' := hxy
     obtain ⟨hr, -, hx, -⟩ := hxy'
     rw [hx, shiftedSmallMonomial_eq_laurentMonomial C₀ D hu]
-    exact exists_monomial_denominator_laurentMonomial_coords C₀ D hu hCR hxy hTpos A₂ hC₀ _
+    exact exists_monomial_denominator_laurentMonomial_coords C₀ D hu hCR hxy A₂ hC₀ _
   · obtain ⟨l, rfl⟩ := hz
-    exact exists_monomial_denominator_laurentMonomial_coords C₀ D hu hCR hxy hTpos A₂ hC₀ _
+    exact exists_monomial_denominator_laurentMonomial_coords C₀ D hu hCR hxy A₂ hC₀ _
 
 end Desingularization.LogResolution.AdditiveWords.MonomialChartExtension

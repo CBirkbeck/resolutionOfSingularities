@@ -3,7 +3,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.CoordinateDivisibility
+namespace Desingularization.LogResolution.LocalUniformizationCharts.CoordinateDivisibility
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -190,4 +190,4 @@ theorem exists_prod_monomialCoords_pow_div_mem (hC : CoordIdealIsPrime k Ω w) {
   rw [hP, hN, mul_comm e, mul_comm _ e, mul_div_mul_right _ _ hM0, div_eq_mul_inv]
   exact mul_mem (prod_mem fun i _ => pow_mem (C.x_mem i).1 _) (C.inv_mem he he1)
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.CoordinateDivisibility
+end Desingularization.LogResolution.LocalUniformizationCharts.CoordinateDivisibility

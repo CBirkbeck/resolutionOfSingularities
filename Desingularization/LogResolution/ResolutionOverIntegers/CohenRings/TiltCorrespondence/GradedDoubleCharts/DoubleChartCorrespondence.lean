@@ -14,7 +14,7 @@ theorem untiltNorm_congr (V : PerfectCompleteValuation p O) {ξ ξ' x y : WittVe
   unfold untiltNorm
   congr 2
   ext c
-  simp only [Set.mem_setOf_eq, Ideal.span_insert, ← h]
+  simp only [Set.mem_ofPred_eq, Ideal.span_insert, ← h]
   have h1 : x - y ∈ Ideal.span {WittVector.teichmuller p c} ⊔ Ideal.span {ξ} := Ideal.mem_sup_right hxy
   constructor
   · intro hx

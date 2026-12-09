@@ -20,6 +20,7 @@ variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenUnitBallPoint.sameGeometricCenter_of_correspondsToBallPoint (hCy : UntiltFieldIsValued V) {n : ℕ} {π₀ : O} (hπ : V.v π₀ < 1)
     {h : MvPowerSeries (Fin n) (WittVector p O)} {A : Subalgebra k K'} {𝔭 : Ideal A} (h𝔭 : 𝔭.IsPrime)
     {G : K' → MvPowerSeries (Fin n) (WittVector p O)} {P Q : UntiltPoint V k K' t} {ε : Fin n → O}
@@ -70,8 +71,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     obtain ⟨hP1, hQ1, -⟩ := hb1 b hb
     have hb0 : (b : K') ≠ 0 := IntegralClosureLocalization.coe_ne_zero_of_notMem hb
     have e : (u : K') / b * b = u := div_mul_cancel₀ _ hb0
-    haveI : IsDomain (UntiltRing V Q.ξ) := (hCy Q.ξ Q.dist).2.1
-    haveI : IsDomain (UntiltRing V P.ξ) := (hCy P.ξ P.dist).2.1
+    have : IsDomain (UntiltRing V Q.ξ) := (hCy Q.ξ Q.dist).2.1
+    have : IsDomain (UntiltRing V P.ξ) := (hCy P.ξ P.dist).2.1
     have NQ := hCy Q.ξ Q.dist
     have hmQ : Q.η ⟨_, hfQ⟩ * Q.η ⟨b, hQ.2.1 b.2⟩ = Q.η ⟨u, hQ.2.1 u.2⟩ := by
       rw [← map_mul]; congr 1; exact Subtype.ext e
@@ -87,7 +88,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hnb : untiltFieldNorm V Q.ξ (algebraMap (UntiltRing V Q.ξ) (UntiltField V Q.ξ) (Ideal.Quotient.mk _ (ψ (G b)))) = 1 := by
       have := hQ1
       unfold UntiltPoint.seminorm at this
-      rw [dif_pos (hQ.2.1 b.2), hQ.2.2 b b.2] at this
+      rw [dite_eq_left (hQ.2.1 b.2), hQ.2.2 b b.2] at this
       exact_mod_cast this
     have hnz := congrArg (untiltFieldNorm V Q.ξ) hz
     rw [NQ.2.2.1, hnb, mul_one, NQ.2.2.2.2.2.1, NQ.1, SchwarzLemma.untiltNorm_congr_of_span_eq V hQ.1.symm] at hnz

@@ -68,7 +68,7 @@ theorem exists_mvPolynomial_of_mem_adjoin {s : ℕ} (i : K →ₐ[k] K') (v : Fi
       · exact hg
       · exact R.zero_mem
     · refine ⟨MvPolynomial.X a, fun m => ?_, by simp⟩
-      rw [MvPolynomial.coeff_X']; split_ifs
+      rw [MvPolynomial.coeff_X]; split_ifs
       · exact R.one_mem
       · exact R.zero_mem
   | algebraMap r =>

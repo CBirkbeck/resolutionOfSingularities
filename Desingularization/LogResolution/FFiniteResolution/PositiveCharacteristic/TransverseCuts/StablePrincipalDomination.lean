@@ -7,19 +7,23 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_oneIdeal (H : LocalResolutionHypotheses k) (A : LocalizedFrame k) : A.IsStable A.oneIdeal := by
   have so := H.so A.K A.j A.F A.c
   have := (so.2 _ _ so.1 so.1).2.2 0
   rwa [powIdeal_zero] at this
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_self (hI : IdealSheafProperties k) (A : LocalizedFrame k) {J : IdealSheaf k A.K} (hJ : IsCoherentIdeal A.space J) {R} (hR : R ∈ A.space) :
     pullback A.space J R = J R := hI.pull_self A.F.var hJ hR
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCosupportedIn_boundaryIdeal_of_isAdmissibleIdeal (hI : IdealSheafProperties k) (A : LocalizedFrame k) {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) : IsCosupportedIn A.space J A.F.π := by
   intro R hR
   rw [← pullback_self hI A A.F.idl hR]
   exact hJ.2.2 R hR
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCoherentIdeal_oneIdeal (A : LocalizedFrame k) : IsCoherentIdeal A.space A.oneIdeal := isAdmissibleIdeal_top.1
 
 theorem exp_neg_one_pos_and_lt_half : 0 < Real.exp (-1) ∧ Real.exp (-1) < 1 / 2 := by
@@ -27,9 +31,11 @@ theorem exp_neg_one_pos_and_lt_half : 0 < Real.exp (-1) ∧ Real.exp (-1) < 1 / 
   rw [Real.exp_neg, one_div]
   exact inv_strictAnti₀ (by norm_num) (by linarith [Real.add_one_lt_exp (one_ne_zero (α := ℝ))])
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_oneIdeal_le_one (hPt : ValuativePointProperties k) (A : LocalizedFrame k) {w : A.Point} (hw : ∃ R ∈ A.space, w.HasCenterOn R) : idealNorm A.space A.oneIdeal w ≤ 1 :=
   (hPt.norm_ops A.F.var (isCoherentIdeal_oneIdeal A) (isCoherentIdeal_oneIdeal A) hw).2.2.2.2.2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem one_not_mem_of_idealNorm_lt_one (hPt : ValuativePointProperties k) (A : LocalizedFrame k) {J : IdealSheaf k A.K} (hJ : IsCoherentIdeal A.space J) {w : A.Point} {R} (hR : R ∈ A.space)
     (c : w.HasCenterOn R) (h : idealNorm A.space J w < 1) : (1 : A.K) ∉ J R := fun h1 =>
   (ne_of_lt h) ((hPt.norm_ops A.F.var hJ hJ ⟨R, hR, c⟩).2.2.2.2.2.2 R hR c |>.2 h1)

@@ -63,18 +63,18 @@ lemma weightedCoeffSize_sub_familyCoeff_mul_pow_le {p : ℕ} [hp : Fact p.Prime]
       have he := hS.characterDegree h hh (q * M) r
       rw [hC, one_mul] at he
       unfold Desingularization.NonarchimedeanAnalysis.WeightedGaussNorm.weightedCoeffNorm
-      rw [map_sub, PowerSeries.coeff_X_pow_mul', if_pos (Nat.le_add_left _ _), Nat.add_sub_cancel,
+      rw [map_sub, PowerSeries.coeff_X_pow_mul', ite_eq_left (Nat.le_add_left _ _), Nat.add_sub_cancel,
         ← neg_sub, Valuation.map_neg]
       exact (he.trans hcB).trans hcδ
     · have hle : q * (M + 1) ≤ r + q * M := by rw [mul_add, mul_one]; omega
       refine (Desingularization.NonarchimedeanAnalysis.WeightedGaussNorm.weightedCoeffNorm_sub_le _ _ _).trans (max_le (htop _ hle) ?_)
-      rw [hXP, if_pos (Nat.le_add_left _ _), Nat.add_sub_cancel]
+      rw [hXP, ite_eq_left (Nat.le_add_left _ _), Nat.add_sub_cancel]
       exact (hPb' r).trans (max_le (htop _ hle) hcδ)
   · intro n hn
     show Desingularization.NonarchimedeanAnalysis.WeightedGaussNorm.weightedCoeffNorm v ρ (θ (familyCoeff θ (q * M) h * u ^ M)) n ≤ ϑ * B
     rw [hD]
     refine (Desingularization.NonarchimedeanAnalysis.WeightedGaussNorm.weightedCoeffNorm_add_le _ _ _).trans (max_le ?_ (hPF n))
-    rw [hXP, if_neg (by omega)]; positivity
+    rw [hXP, ite_eq_right (by omega)]; positivity
 
 end
 

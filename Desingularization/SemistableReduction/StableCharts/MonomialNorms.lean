@@ -37,7 +37,7 @@ theorem norm_apply_eq_of_isMonomial {B : Subalgebra k Ω} {C : MonomialChart (no
   have hDc : (D : Ω) = ∏ i, C.x i ^ (-a i).toNat := by simp [D, xB]
   have hNc : (Nn : Ω) = e * ∏ i, C.x i ^ (a i).toNat := by simp [Nn, xB]
   have he' : ‖e‖ = 1 := by
-    rw [← coe_nnnorm, show ‖e‖₊ = 1 from he1]
+    rw [← coe_nnNorm, show ‖e‖₊ = 1 from he1]
     rfl
   have hFD : f * D = Nn := by
     apply Subtype.ext

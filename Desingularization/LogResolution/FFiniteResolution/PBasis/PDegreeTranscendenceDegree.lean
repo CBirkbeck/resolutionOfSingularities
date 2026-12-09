@@ -44,7 +44,7 @@ theorem exists_hasPDegree_adjoin_singleton_add_trdeg {K M : Type u} [Field K] [F
     charP_of_injective_algebraMap (algebraMap K (IntermediateField.adjoin K {y})).injective p
   by_cases hy : IsAlgebraic K y
   · have hi : IsIntegral K y := hy.isIntegral
-    haveI : FiniteDimensional K (IntermediateField.adjoin K {y}) := IntermediateField.adjoin.finiteDimensional hi
+    have : FiniteDimensional K (IntermediateField.adjoin K {y}) := IntermediateField.adjoin.finiteDimensional hi
     refine ⟨0, ?_, by simpa using hasPDegree_of_finiteDimensional p e h⟩
     simpa using (trdeg_eq_zero : Algebra.trdeg K (IntermediateField.adjoin K {y}) = 0)
   · exact ⟨1, by simpa using trdeg_adjoin_singleton_of_transcendental y hy, hasPDegree_adjoin_transcendental p y hy e h⟩

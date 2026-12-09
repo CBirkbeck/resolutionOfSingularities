@@ -62,7 +62,7 @@ theorem exists_finset_v_lt_one_pull_subset_spanIn {j : ℕ} (F : EquivariantBoun
       Submodule.span_le.2 fun y hy => Submodule.mem_span_singleton.2
         ⟨⟨y, Algebra.subset_adjoin (Or.inl (hSA hy))⟩, by simp [Subalgebra.smul_def]⟩
     obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.1 (hle hx)
-    simpa [Subalgebra.smul_def] using a.2
+    simp [Subalgebra.smul_def]
   have hS : {f | ∃ R ∈ F.X, Dominates R' R ∧ f ∈ F.π R} ⊆ (R' : Set K) := by
     rintro f ⟨R, hR, hd, hf⟩; exact hd.1 (hsub R hR hf)
   have hgm : g ∈ pullback F.X F.π R' := by rw [hg]; exact Submodule.subset_span rfl
@@ -76,7 +76,7 @@ theorem exists_finset_v_lt_one_pull_subset_spanIn {j : ℕ} (F : EquivariantBoun
     have hle : Submodule.span R' {f | ∃ R ∈ F.X, Dominates R' R ∧ f ∈ F.π R} ≤ Submodule.span R' {(1 : K)} :=
       Submodule.span_le.2 fun y hy => Submodule.mem_span_singleton.2 ⟨⟨y, hS hy⟩, by simp [Subalgebra.smul_def]⟩
     obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 (hle hgm)
-    rw [← ha]; simpa [Subalgebra.smul_def] using a.2
+    rw [← ha]; simp [Subalgebra.smul_def]
   refine ⟨{g}, fun x hx => ?_, by rw [hg, Finset.coe_singleton]⟩
   rw [Finset.mem_singleton.1 hx]
   exact ⟨hgR, lt_of_le_of_lt hv (max_lt one_pos h1)⟩
@@ -154,10 +154,10 @@ variable {V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogCha
 
 theorem cubeLocalForm_of_cubeChartLocalForm [FaithfulSMul k K] (hB : FrobeniusLiftBase k p κ red s tt φ) (hsc : BoundaryContainsParameters B.F tt) (hT : LocalToricFormOfNormalizedBlowupChart k tt)
     (hC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.LocallyToricChartPoints.CubeChartPointIsLocallyToric V tt T i) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.LocallyToricLogBlowups.LogBlowupOfCubeIsLocallyToric V tt T i := by
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.isDomain_of_frobeniusLiftBase hB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.isNoetherianRing_of_frobeniusLiftBase hB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.charZero_of_frobeniusLiftBase hB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.fact_normalizationFinite_of_frobeniusLiftBase hB
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.isDomain_of_frobeniusLiftBase hB
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.isNoetherianRing_of_frobeniusLiftBase hB
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.charZero_of_frobeniusLiftBase hB
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.fact_normalizationFinite_of_frobeniusLiftBase hB
   intro U Uc hU _ hIsLogBlowup z hz R' hR' W' hval hd' hdz
   have : FaithfulSMul k (T.Kf (i+2)) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
   obtain ⟨m, _, hmM, hUc⟩ := hIsLogBlowup
@@ -185,10 +185,10 @@ theorem cubeLocalForm_of_cubeChartLocalForm [FaithfulSMul k K] (hB : FrobeniusLi
 
 theorem torsorLocalForm_of_torsorChartLocalForm [FaithfulSMul k K] (hB : FrobeniusLiftBase k p κ red s tt φ) (hsc : BoundaryContainsParameters B.F tt) (hT : LocalToricFormOfNormalizedBlowupChart k tt)
     (hC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.LocallyToricChartPoints.TorsorChartPointIsLocallyToric V tt T i) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.LocallyToricLogBlowups.LogBlowupOfTorsorIsLocallyToric V tt T i := by
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.isDomain_of_frobeniusLiftBase hB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.isNoetherianRing_of_frobeniusLiftBase hB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.charZero_of_frobeniusLiftBase hB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.fact_normalizationFinite_of_frobeniusLiftBase hB
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.isDomain_of_frobeniusLiftBase hB
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.isNoetherianRing_of_frobeniusLiftBase hB
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.charZero_of_frobeniusLiftBase hB
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.fact_normalizationFinite_of_frobeniusLiftBase hB
   intro r₀ D Uc m W hUc hTLB hW _ z hz R' hR' W' hval hd' hdz
   have : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
   obtain ⟨R₁, hR₁, jj, hjj, hj0, N, hN, hspec, hdom⟩ := hW.1 hR'
@@ -212,6 +212,7 @@ theorem torsorLocalForm_of_torsorChartLocalForm [FaithfulSMul k K] (hB : Frobeni
       OrderReductionOnBalls.BaseBoundaryVariety.boundaryContainsParameters_frameOverBase (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase k hB) hsc D.X2 R₀ hR₀X l⟩) hprin hpt hgood hML
     (hTLB.2.2.1 R₁ hR₁) hjj hj0 (hN ▸ hspec) hdom (pullback_eq_spanIn_of_dominates D.X2.F.var _ hval hd' hdom hR₀X hR₁R₀)
 
+omit [IsLocalRing k] in
 theorem unitBallCube_of_cubeLocalForm (hC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.LocallyToricLogBlowups.LogBlowupOfCubeIsLocallyToric V tt T i) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.UnitBallLifting.InUnitBallOfCubeLogBlowup V tt T i := by
   intro hAC _ U Uc hU hUc hIsLogBlowup P Q P₁ Q₁ hr1 hr2 hP hD hμ
   obtain ⟨z, hz, hU'⟩ := hD
@@ -222,6 +223,7 @@ theorem unitBallCube_of_cubeLocalForm (hC : Desingularization.LogResolution.Exis
   exact inUnitBall_of_untiltRestrictsTo_of_nearAt hAC _ hr1 hr2 hs hn hmono hμ hR' hc' ⟨A₁, hA₁, hRA₁⟩ (exists_finset_v_lt_one_pull_subset_spanIn _ h1 hc' (hUc.2.2.1 R' hR').2)
     (fun W' hW' d1 d2 => hC U Uc hU hUc hIsLogBlowup z hz R' hR' W' hW' d1 d2)
 
+omit [IsLocalRing k] in
 theorem unitBallTorsor_of_torsorLocalForm (hTL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.LocallyToricLogBlowups.LogBlowupOfTorsorIsLocallyToric V tt T i) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.UnitBallLifting.InUnitBallOfTorsorLogBlowup V tt T i := by
   intro hAC _ r₀ D Uc m W hUc hTLB hOpen hW P Q P' Q' hr1 hr2 hP hD hT
   obtain ⟨z, hz, hU'⟩ := hD
@@ -236,11 +238,11 @@ theorem unitBallLiftsToRadiusTorsor_of_frobeniusLiftBase [FaithfulSMul k K] (hB 
     (hDown : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.UnitBallLifting.RestrictionCentredInCubeDomain V tt T i)
     (hC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.LocallyToricChartPoints.CubeChartPointIsLocallyToric V tt T i) (hTo : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.LocallyToricChartPoints.TorsorChartPointIsLocallyToric V tt T i) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.UnitBallLiftsToRadiusTorsor κ V tt T i := by
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.isDomain_of_frobeniusLiftBase hB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.isNoetherianRing_of_frobeniusLiftBase hB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.charZero_of_frobeniusLiftBase hB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.fact_normalizationFinite_of_frobeniusLiftBase hB
-  haveI : Fact (BoundaryContainsParameters B.F tt) := ⟨hsc⟩
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.isDomain_of_frobeniusLiftBase hB
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.isNoetherianRing_of_frobeniusLiftBase hB
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.charZero_of_frobeniusLiftBase hB
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.BoundaryLocalToricForm.fact_normalizationFinite_of_frobeniusLiftBase hB
+  have : Fact (BoundaryContainsParameters B.F tt) := ⟨hsc⟩
   have hCube := unitBallCube_of_cubeLocalForm (cubeLocalForm_of_cubeChartLocalForm hB hsc hN hC)
   have hTors := unitBallTorsor_of_torsorLocalForm (torsorLocalForm_of_torsorChartLocalForm hB hsc hN hTo)
   have : FaithfulSMul k (T.Kf (i+1)) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)

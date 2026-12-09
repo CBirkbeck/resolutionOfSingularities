@@ -80,7 +80,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       untiltIdealNorm_eq_seminorm_of_eq_spanIn (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.untiltPointHasSeminorm k tb) (HasBoundaryVarietyAxioms.valuation_point (k := k)) hCy F'.var P hRP hcP (hμR RP hRP) rfl]
     obtain ⟨vb, c, hPt, hQt, hc⟩ := hm.2.2.2 (Fin.last i)
     rw [T.v_last] at hPt hQt
-    simp only [if_true] at hc
+    simp only [ite_true] at hc
     rw [LogCoordinateSeminorm.seminorm_eq_v_of_isTiltAt hCy hPt, LogCoordinateSeminorm.seminorm_eq_v_of_isTiltAt hCy hQt, map_mul]
     have h1 : V.v c = 1 := by
       have e : c = 1 + (c - 1) := by ring

@@ -6,11 +6,14 @@ universe u
 namespace GermGenerators
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, subset_rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {R₁ R₂ R₃ : Subalgebra k K} (h₁ : Dominates R₂ R₁) (h₂ : Dominates R₃ R₂) :
     Dominates R₃ R₁ := ⟨h₁.1.trans h₂.1, h₁.2.trans h₂.2⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_le {R₁ R₂ : Subalgebra k K} (h : R₁ ≤ R₂) (S : Set K) :
     spanIn R₁ S ⊆ spanIn R₂ S := by
   intro x hx
@@ -23,6 +26,7 @@ theorem spanIn_subset_spanIn_of_le {R₁ R₂ : Subalgebra k K} (h : R₁ ≤ R�
     have e : r • x = (⟨(r : K), h r.2⟩ : R₂) • x := by simp [Subalgebra.smul_def]
     rw [e]; exact Submodule.smul_mem _ _ hx
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn {R₁ R₂ : Subalgebra k K} (h : R₁ ≤ R₂) (S : Set K) :
     spanIn R₂ (spanIn R₁ S) = spanIn R₂ S := by
   have h1 : Submodule.span R₂ (spanIn R₁ S) = Submodule.span R₂ S := by
@@ -32,6 +36,7 @@ theorem spanIn_spanIn {R₁ R₂ : Subalgebra k K} (h : R₁ ≤ R₂) (S : Set 
   simp only [spanIn] at h1 ⊢
   rw [h1]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) : spanIn R T ⊆ R := by
   intro x hx
   simp only [spanIn, SetLike.mem_coe] at hx

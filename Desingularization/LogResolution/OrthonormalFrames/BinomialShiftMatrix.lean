@@ -19,6 +19,7 @@ variable [Fact p.Prime] [CharP H p]
 lemma natCast_pow_char (n : ℕ) : ((n : H)) ^ p = n := by
   rw [← frobenius_def]; exact map_natCast _ n
 
+omit [Fact (Nat.Prime p)] [CharP H p] in
 lemma add_pow_char_pow_eq_sum_fin (w e : H) (n : ℕ) (hn : n < p) :
     (w + e ^ p) ^ n = ∑ s : Fin p, w ^ (s : ℕ) * (((n.choose s : ℕ) : H) * (e ^ p) ^ (n - s)) := by
   rw [add_pow, Fin.sum_univ_eq_sum_range (fun s => w ^ s * (((n.choose s : ℕ) : H) * (e ^ p) ^ (n - s))) p]
@@ -28,6 +29,7 @@ lemma add_pow_char_pow_eq_sum_fin (w e : H) (n : ℕ) (hn : n < p) :
       rw [Nat.choose_eq_zero_of_lt (by omega)]; simp)]
   exact Finset.sum_congr rfl fun s _ => by ring
 
+omit [DecidableEq σ] in
 lemma binomialShiftMatrix_pow (e : σ → H) (J I : σ → Fin p) :
     binomialShiftMatrix p e J I ^ p = ∏ m, ((((I m : ℕ).choose (J m) : ℕ) : H) * (e m ^ p) ^ ((I m : ℕ) - J m)) := by
   unfold binomialShiftMatrix
@@ -55,9 +57,11 @@ section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] {σ : Type} [Fintype σ] [DecidableEq σ]
   {p : ℕ} [Fact p.Prime] [CharP H p]
 
+omit [IsUltrametricDist H] in
 lemma pBasisExpansion_sub (y : σ → H) (a b : (σ → Fin p) → H) : pBasisExpansion p y (a - b) = pBasisExpansion p y a - pBasisExpansion p y b := by
   unfold pBasisExpansion; simp_rw [Pi.sub_apply, sub_pow_char, mul_sub, Finset.sum_sub_distrib]
 
+omit [IsUltrametricDist H] in
 lemma pBasisExpansion_add_mul (y : σ → H) (a b : (σ → Fin p) → H) (c : H) :
     pBasisExpansion p y (fun I => a I + c * b I) = pBasisExpansion p y a + c ^ p * pBasisExpansion p y b := by
   unfold pBasisExpansion; simp_rw [add_pow_char, mul_pow, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
@@ -91,14 +95,15 @@ lemma eq_of_pBasisExpansion_eq {ρ : ℝ} (hρ : 0 < ρ) (hsmall : ∀ ε : ℝ,
     · exact (pow_le_pow_left₀ (norm_nonneg _) h3 _).trans (hz2 I)
     · exact (pow_le_pow_left₀ (norm_nonneg _) h3 _).trans h2
 
+omit [DecidableEq σ] [Fact (Nat.Prime p)] [CharP H p] in
 lemma norm_binomialShiftMatrix_le_one (e : σ → H) (he : ∀ m, ‖e m‖ ≤ 1) (J I : σ → Fin p) : ‖binomialShiftMatrix p e J I‖ ≤ 1 := by
   unfold binomialShiftMatrix
   rw [norm_prod]
   refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => ?_
   rw [norm_mul, norm_pow]
-  exact mul_le_one₀ (IsUltrametricDist.norm_natCast_le_one H _) (pow_nonneg (norm_nonneg _) _)
-    (pow_le_one₀ (norm_nonneg _) (he m))
+  exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (IsUltrametricDist.norm_natCast_le_one H _)).trans (pow_le_one₀ (norm_nonneg _) (he m))
 
+omit [IsUltrametricDist H] in
 lemma pBasisExpansion_add_pow_eq_mulVec (w e : σ → H) (a : (σ → Fin p) → H) :
     pBasisExpansion p (fun m => w m + e m ^ p) a = pBasisExpansion p w (binomialShiftMatrix p e *ᵥ a) := pBasisExpansion_add_pow_eq_sum w e a
 

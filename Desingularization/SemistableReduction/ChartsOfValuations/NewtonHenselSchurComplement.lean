@@ -22,6 +22,7 @@ noncomputable def monomialFactor {r : ℕ} (xi : Fin r → ι) (a : Fin r → �
 
 def monomialFactorDeriv {r : ℕ} (xi : Fin r → ι) (a : Fin r → ℕ) (j : ι) : F := ∑ l, if xi l = j then (a l : F) else 0
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem eval_aeval_scalingSubst (pt pν : ι → F) (y : Unit ⊕ ι → F) (p : MvPolynomial (Unit ⊕ ι) k) :
     eval y (aeval (scalingSubst pt pν) p) = aeval (scaledPoint pt pν (y (.inl ())) fun j => y (.inr j)) p := by
   induction p using MvPolynomial.induction_on with
@@ -32,6 +33,7 @@ theorem eval_aeval_scalingSubst (pt pν : ι → F) (y : Unit ⊕ ι → F) (p :
     congr 1
     rcases n with u | j <;> simp [scalingSubst, scaledPoint]
 
+omit [DecidableEq ι] in
 theorem pderiv_aeval_scalingSubst (pt pν : ι → F) (o : Unit ⊕ ι) (p : MvPolynomial (Unit ⊕ ι) k) :
     pderiv o (aeval (scalingSubst pt pν) p) =
       ∑ o', aeval (scalingSubst pt pν) (pderiv o' p) * pderiv o (scalingSubst pt pν o') := by
@@ -43,11 +45,13 @@ def unknownsBasePoint (pθ : F) : Unit ⊕ ι → F := Sum.elim (fun _ => pθ) 0
 
 def columnScale (pν : ι → F) : Unit ⊕ ι → F := Sum.elim (fun _ => 1) pν
 
+omit [Fintype ι] in
 theorem eval_pderiv_scalingSubst (pt pν : ι → F) (y : Unit ⊕ ι → F) (o o' : Unit ⊕ ι) :
     eval y (pderiv o (scalingSubst pt pν o')) = if o' = o then columnScale pν o else 0 := by
   rcases o with u | j <;> rcases o' with u' | j' <;> simp [scalingSubst, columnScale, pderiv_X, Pi.single_apply]
   split_ifs with h <;> simp [h]
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem eval_unknownsBasePoint_aeval_scalingSubst (pθ : F) (pt pν : ι → F) (p : MvPolynomial (Unit ⊕ ι) k) :
     eval (unknownsBasePoint pθ) (aeval (scalingSubst pt pν) p) = aeval (coordinateBasePoint pθ pt) p := by
   rw [eval_aeval_scalingSubst]; congr 1; ext o; rcases o with u | j <;> simp [scaledPoint, coordinateBasePoint, unknownsBasePoint]
@@ -56,12 +60,14 @@ theorem eval_unknownsBasePoint_pderiv_aeval_scalingSubst (pθ : F) (pt pν : ι 
     eval (unknownsBasePoint pθ) (pderiv o (aeval (scalingSubst pt pν) p)) = aeval (coordinateBasePoint pθ pt) (pderiv o p) * columnScale pν o := by
   rw [pderiv_aeval_scalingSubst, map_sum]
   simp only [map_mul, eval_unknownsBasePoint_aeval_scalingSubst, eval_pderiv_scalingSubst, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-    if_true]
+    ite_true]
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem eval_monomialFactor {r : ℕ} (xi : Fin r → ι) (a : Fin r → ℕ) (y : Unit ⊕ ι → F) :
     eval y (monomialFactor xi a) = ∏ l, (1 + y (.inr (xi l))) ^ a l := by
   simp [monomialFactor]
 
+omit [Fintype ι] in
 theorem eval_unknownsBasePoint_pderiv_monomialFactor {r : ℕ} (xi : Fin r → ι) (a : Fin r → ℕ) (pθ : F) (o : Unit ⊕ ι) :
     eval (unknownsBasePoint pθ) (pderiv o (monomialFactor (F := F) xi a)) = Sum.elim (fun _ => 0) (monomialFactorDeriv xi a) o := by
   classical

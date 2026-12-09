@@ -41,7 +41,7 @@ theorem existsTiltFrameTrivialMoves_of_tiltWithProductStructure (hB : FrobeniusL
   haveI := hB.isNoetherianRing_of_frobeniusLiftBase
   have hFN := ConsOneMulXNormalization.finiteNormalization_of_frobeniusLiftBase p κ Λ red e m s t φ hB
   existsTiltFrameWithMonomialPullbackTrivialMoves_of Vp Λ κ ((ChartFractions.DictionaryWithoutBase.existsDictionaryInputWithoutBase_iff_trivialMoves Vp Λ κ).1 (ChartFractions.DictionaryWithoutBase.dictionaryInputWithoutBaseOfGradedCharts_of_isNoetherianRing Vp Λ κ hTilt (FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.frameOfHomogeneousOpen Λ hB hFN)
-      (TiltCorrespondence.TiltCorrespondence.openModelHasQuasiProjectiveSections_of_finiteNormalization Λ hB hFN)
+      (TiltCorrespondence.openModelHasQuasiProjectiveSections_of_finiteNormalization Λ hB hFN)
       (fun red _ _ s t φ => MixedChartAdditivity.GradedChartHypotheses.existsGradedChartAt Λ p κ red s t φ (ChartDistance.ChartDistanceBallPoints.existsGradedStrictChartWithDimension_of_homogeneousData hFL hHom))
       (ChartDistance.ChartDistanceBallPoints.zariskiChartRankAtCenterPoints Λ) (tiltProductDataExists_of_existsTiltWithProductStructure Vp Λ κ) (tiltChart_of_cover Vp Λ κ (existsFiniteGradedDoubleChartCover Vp Λ κ) productChart_exists (existsChartResidueMapOfResidueChar Vp Λ κ))
       (tiltChartDim Vp Λ κ) (tiltChartMixedDataNonempty Vp Λ κ) (existsUnramifiedOverlapChart_of_existsOverlapLocalization Vp Λ κ (ChartGluingConditions.existsOverlapLocalization p)) (existsUnramifiedOverlapTaylorMap_of_existsOverlapLocalization Vp Λ κ (ChartGluingConditions.existsOverlapLocalization p))

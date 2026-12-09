@@ -14,11 +14,14 @@ lemma hasIntegralCoeffs_mul {f g : Polydisc.PolydiscSeries j P} (hf : Polydisc.H
 lemma hasIntegralCoeffs_add {f g : Polydisc.PolydiscSeries j P} (hf : Polydisc.HasIntegralCoeffs f) (hg : Polydisc.HasIntegralCoeffs g) : Polydisc.HasIntegralCoeffs (f + g) :=
   fun I => by rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (hg I))
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_C {c : P} (hc : ‖c‖ ≤ 1) : Polydisc.HasIntegralCoeffs (C c : Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_C]; split_ifs <;> simp [hc]
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_one : Polydisc.HasIntegralCoeffs (1 : Polydisc.PolydiscSeries j P) := by simpa using hasIntegralCoeffs_C (j := j) (c := (1 : P)) (by simp)
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_X (m : Fin j) : Polydisc.HasIntegralCoeffs (X m : Polydisc.PolydiscSeries j P) := fun I => by
   rw [coeff_X]; split_ifs <;> simp
 
@@ -33,6 +36,7 @@ lemma IsIntegralPerturbation.mul {c : P} (hc : ‖c‖ ≤ 1) {x y x' y' : Polyd
   exact hasIntegralCoeffs_add (hasIntegralCoeffs_add (hasIntegralCoeffs_mul hR hy') (hasIntegralCoeffs_mul hy hR'))
     (hasIntegralCoeffs_mul (hasIntegralCoeffs_mul (hasIntegralCoeffs_C hc) hR) hR')
 
+omit [IsUltrametricDist P] in
 lemma IsIntegralPerturbation.one (c : P) : IsIntegralPerturbation c (1 : Polydisc.PolydiscSeries j P) 1 := ⟨hasIntegralCoeffs_one, hasIntegralCoeffs_one, 0, fun I => by simp, by simp⟩
 
 lemma IsIntegralPerturbation.pow {c : P} (hc : ‖c‖ ≤ 1) {x y : Polydisc.PolydiscSeries j P} (h : IsIntegralPerturbation c x y) (n : ℕ) :
@@ -69,6 +73,7 @@ lemma add_sub_one_mul_self_eq_mul {p : ℕ} (hp : 1 ≤ p) (n : ℕ) : n + (p - 
   | zero => omega
   | succ q => simp only [Nat.add_sub_cancel]; ring
 
+omit [IsUltrametricDist P] in
 lemma prod_monomial_one {ι : Type*} (s : Finset ι) (f : ι → Fin j →₀ ℕ) :
     ∏ i ∈ s, (monomial (f i) (1 : P) : Polydisc.PolydiscSeries j P) = monomial (∑ i ∈ s, f i) 1 := by
   classical
@@ -76,6 +81,7 @@ lemma prod_monomial_one {ι : Type*} (s : Finset ι) (f : ι → Fin j →₀ �
   | empty => simp
   | insert b s hb ih => rw [Finset.prod_insert hb, ih, monomial_mul_monomial, one_mul, Finset.sum_insert hb]
 
+omit [IsUltrametricDist P] in
 lemma monomialSubst_expandVar (hp : 1 ≤ p) (I : Fin j →₀ ℕ) :
     PolydiscSeriesComposition.monomialSubst (expandVar (P := P) p a) I = monomial (expandExponent p a I) 1 := by
   classical
@@ -94,11 +100,11 @@ lemma monomialSubst_expandVar (hp : 1 ≤ p) (I : Fin j →₀ ℕ) :
     simp only [Finsupp.single_apply, expandExponent, Finsupp.add_apply]
     rw [Finset.sum_ite_eq' I.support b (fun m => if m = a then p * I m else I m)]
     by_cases hb : b ∈ I.support
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       by_cases h1 : b = a
       · subst h1; simp; exact (add_sub_one_mul_self_eq_mul hp _).symm
-      · rw [if_neg h1, if_neg (Ne.symm h1), add_zero]
-    · rw [if_neg hb]
+      · rw [ite_eq_right h1, ite_eq_right (Ne.symm h1), add_zero]
+    · rw [ite_eq_right hb]
       have : I b = 0 := Finsupp.notMem_support_iff.1 hb
       by_cases h2 : a = b
       · subst h2; simp [this]

@@ -13,8 +13,8 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {k : Type u} [Fie
 theorem henselization_mono {F F' : IntermediateField k Ω} (h : F ≤ F') : Desingularization.henselization (normValuation Ω) F ⊆ Desingularization.henselization (normValuation Ω) F' := by
   rintro x ⟨hs, hl⟩
   refine ⟨?_, fun ε hε => ?_⟩
-  · letI : Algebra F F' := (IntermediateField.inclusion h).toRingHom.toAlgebra
-    haveI : IsScalarTower F F' Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  · let : Algebra F F' := (IntermediateField.inclusion h).toRingHom.toAlgebra
+    have : IsScalarTower F F' Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
     exact hs.tower_top F'
   · obtain ⟨c, hc, h'⟩ := hl ε hε
     exact ⟨c, h hc, h'⟩

@@ -19,7 +19,7 @@ lemma exists_le_lt_of_tendsto_zero {f : ℕ → ℝ} (hf : Tendsto f atTop (𝓝
   refine ⟨max δ (R / 2), le_max_of_le_left hδ0, max_lt hδR (by linarith), fun m hm => ?_⟩
   rcases lt_or_ge m M with hmM | hmM
   · have := hδ ⟨m, hmM⟩
-    simp only [hm.ne', if_false] at this
+    simp only [hm.ne', ite_false] at this
     exact this.trans (le_max_left _ _)
   · have := hM m hmM
     rw [Real.dist_eq, sub_zero] at this
@@ -42,23 +42,25 @@ variable {k : Type u} [Field k] {P : Type u} [NormedField P] [IsUltrametricDist 
   (hφ : IsRestrictedSeriesLift K' N CC D φ₀) (hCN : CC ≤ N.toSubring) {u : P} (hu : IsGaussPointOver k (N : Set P) u)
 include hφ hCN hu
 
+omit hCN in
 lemma norm_coeff_le_norm_pointOfLift_sub (y : CC) (m : ℕ) (hm : 0 < m) :
     ‖PowerSeries.coeff m (φ₀ y)‖ ≤ ‖pointOfLift hφ u hu.1.le y - y‖ := by
   rw [pointOfLift_sub_eq_evalAt hφ hu.1.le]
   have := norm_coeff_le_norm_evalAt hu (isRestricted_sub (isRestricted_of_isRestrictedSeriesLift hφ y) (isRestricted_C (y : P))) (fun j => ?_) m
-  · rwa [coeff_sub_C hφ hu.1.le, if_neg hm.ne'] at this
-  · rw [coeff_sub_C hφ hu.1.le]
+  · rwa [coeff_sub_C hφ, ite_eq_right hm.ne'] at this
+  · rw [coeff_sub_C hφ]
     split_ifs
     · exact zero_mem _
     · exact IntermediateField.subset_adjoin k _ (((hφ.1 y).1).1 j).1
 
+omit [Field k] [Algebra k P] hCN hu in
 lemma norm_pointOfLift_sub_lt {y : CC} (hy : (y : P) ≠ 0)
     (h : ∀ m, 0 < m → ‖PowerSeries.coeff m (φ₀ y)‖ < ‖(y : P)‖) {t : P} (ht : ‖t‖ ≤ 1) :
     ‖pointOfLift hφ t ht y - y‖ < ‖(y : P)‖ := by
   obtain ⟨B, hB0, hBR, hB⟩ := exists_le_lt_of_tendsto_zero (isRestricted_of_isRestrictedSeriesLift hφ y) (norm_pos_iff.2 hy) h
   rw [pointOfLift_sub_eq_evalAt hφ ht]
   refine lt_of_le_of_lt (norm_evalAt_le ht hB0 fun m => ?_) hBR
-  rw [coeff_sub_C hφ ht]
+  rw [coeff_sub_C hφ]
   split_ifs with h0
   · simpa using hB0
   · exact hB m (Nat.pos_of_ne_zero h0)

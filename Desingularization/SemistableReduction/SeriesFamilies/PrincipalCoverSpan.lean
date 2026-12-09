@@ -37,9 +37,9 @@ theorem mem_integralClosure_of_mem_spanIn {R : Subalgebra k K} {I : Set K} {x : 
   · dsimp only
     by_cases hj : j = 1
     · subst hj
-      rw [if_pos rfl, pow_one]
+      rw [ite_eq_left rfl, pow_one]
       exact Submodule.neg_mem _ h
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
       exact Submodule.zero_mem _
   · simp
 

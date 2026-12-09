@@ -46,6 +46,7 @@ lemma monomialCombination_surjective (x : Fin j → F) (hx : UnipotentFrames.IsP
   rw [monomialCombination_apply, ha]
   exact Finset.sum_congr rfl fun I _ => by rw [mul_comm]; rfl
 
+omit [CharP F p] in
 lemma eq_zero_of_sum_restrictedMonomial_mul_pow_eq_zero (x : Fin j → F) (hx : UnipotentFrames.IsPBasis p x) :
     ∀ c : (Fin j → Fin p) → F, ∑ I, restrictedMonomial x I * c I ^ p = 0 → c = 0 := by
   intro c hc

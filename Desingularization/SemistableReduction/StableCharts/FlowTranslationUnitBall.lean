@@ -66,7 +66,7 @@ theorem isFlowTranslate_translateAlongFlowAlgHom (hnull : ∀ f : C.R, TendsToZe
     rw [translateAlongFlowAlgHom_apply]
     refine translateAlongFlow_eq_self_of_scaledCoeff_eq_zero A C z hα f (fun e he => ?_)
     apply Subtype.ext
-    rw [coe_scaledCoeff, hgf, coeff_of_toPowerSeries_eq_C A e g hτ, if_neg he, mul_zero]; rfl
+    rw [coe_scaledCoeff, hgf, coeff_of_toPowerSeries_eq_C A e g hτ, ite_eq_right he, mul_zero]; rfl
   · let co : ℕ → C.R := fun e => ⟨A.coeff e f, hSg (A.Sg_co f e hf)⟩
     refine ⟨co, fun e => rfl, ?_⟩
     have hfL : toIntermediateField C f' = f := Subtype.ext hff'.symm

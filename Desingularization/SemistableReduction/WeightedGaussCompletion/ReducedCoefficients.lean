@@ -10,7 +10,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 def unitBall (N : Subfield P) : Subring P where
   carrier := {y | y ∈ N ∧ ‖y‖ ≤ 1}
-  mul_mem' {a b} ha hb := ⟨N.mul_mem ha.1 hb.1, by rw [norm_mul]; exact mul_le_one₀ ha.2 (norm_nonneg _) hb.2⟩
+  mul_mem' {a b} ha hb := ⟨N.mul_mem ha.1 hb.1, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha.2).trans hb.2⟩
   one_mem' := ⟨N.one_mem, by simp⟩
   add_mem' {a b} ha hb := ⟨N.add_mem ha.1 hb.1, (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ha.2 hb.2)⟩
   zero_mem' := ⟨N.zero_mem, by simp⟩
@@ -21,25 +21,28 @@ end
 section
 variable {σ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ P) := fun ε hε => by
   convert Set.finite_empty using 1; ext I; simp [not_le.2 hε]
 
 lemma isRestricted_add {f g : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hg : Desingularization.NonarchimedeanAnalysis.IsRestricted g) : Desingularization.NonarchimedeanAnalysis.IsRestricted (f + g) :=
   fun ε hε => ((hf ε hε).union (hg ε hε)).subset fun I hI => by
-    simp only [Set.mem_setOf_eq, map_add] at hI
+    simp only [Set.mem_ofPred_eq, map_add] at hI
     by_contra h
-    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_le] at h
+    simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_le] at h
     exact absurd ((IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt h.1 h.2)) (not_lt.2 hI)
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_smul (c : P) {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (c • f) := by
   intro ε hε
   by_cases hc : c = 0
   · subst hc; simp only [zero_smul]; exact isRestricted_zero ε hε
   have hc' : 0 < ‖c‖ := norm_pos_iff.2 hc
   refine (hf (ε / ‖c‖) (div_pos hε hc')).subset fun I hI => ?_
-  simp only [Set.mem_setOf_eq, map_smul, smul_eq_mul, norm_mul] at hI ⊢
+  simp only [Set.mem_ofPred_eq, map_smul, smul_eq_mul, norm_mul] at hI ⊢
   rw [div_le_iff₀ hc']; linarith
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_sub_C {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (c : P) : Desingularization.NonarchimedeanAnalysis.IsRestricted (f - C c) := by
   classical
   intro ε hε
@@ -48,8 +51,9 @@ lemma isRestricted_sub_C {f : MvPowerSeries σ P} (hf : Desingularization.Nonarc
   · exact Or.inr h0
   · left
     have hI' : ε ≤ ‖coeff I f - coeff I (C c)‖ := hI
-    rwa [coeff_C, if_neg h0, sub_zero] at hI'
+    rwa [coeff_C, ite_eq_right h0, sub_zero] at hI'
 
+omit [IsUltrametricDist P] in
 lemma supNorm_lt_one_of_isRestricted {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (h : ∀ I, ‖coeff I f‖ < 1) : Desingularization.NonarchimedeanAnalysis.supNorm f < 1 := by
   classical
   set S := (hf (1 / 2) (by norm_num)).toFinset
@@ -122,7 +126,7 @@ lemma reduceCoeffs_mem_constants_iff (f : Desingularization.NonarchimedeanAnalys
   constructor
   · rintro ⟨r, hr⟩ I hI
     have := congrArg (coeff I) hr
-    rw [coeff_C, if_neg hI, coeff_reduceCoeffs] at this
+    rw [coeff_C, ite_eq_right hI, coeff_reduceCoeffs] at this
     exact (residue_eq_zero_iff_norm_lt_one _).1 this.symm
   · intro h
     refine ⟨IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P) ⟨coeff 0 f.1, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.2 (f.2 0)⟩, ?_⟩

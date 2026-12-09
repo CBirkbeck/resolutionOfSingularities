@@ -7,7 +7,8 @@ section
 variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] [Algebra k K''] [Algebra K' K'']
   [IsScalarTower k K' K''] [FaithfulSMul k K''] {T : K''} {E : Subalgebra k K''} [GradedRing (weightSubmodule (K' := K') T E)]
 
-theorem away_le_away_mul {a b : K''} (ha : a ∈ E) (hb : b ∈ E) (hab : a * b ≠ 0) : away E a ≤ away E (a * b) := by
+omit [FaithfulSMul k K''] in
+theorem away_le_away_mul {a b : K''} (_ : a ∈ E) (hb : b ∈ E) (hab : a * b ≠ 0) : away E a ≤ away E (a * b) := by
   apply AwayLocalization.away_le (AwayLocalization.le_away E _)
   have : a⁻¹ = b * (a * b)⁻¹ := by
     have ha0 : a ≠ 0 := left_ne_zero_of_mul hab
@@ -21,12 +22,14 @@ def HasBasicOpenNeighborhood (mm : Ideal E) (Q : Subalgebra k K'' → Prop) : Pr
 
 def IsUpwardClosed (Q : Subalgebra k K'' → Prop) : Prop := ∀ A B : Subalgebra k K'', A ≤ B → Q A → Q B
 
+omit [FaithfulSMul k K''] in
 theorem coe_ne_zero_of_not_mem {mm : Ideal E} {a : E} (ha : a ∉ mm) : (a : K'') ≠ 0 := by
   intro h
   apply ha
   rw [show a = 0 from Subtype.ext h]
   exact mm.zero_mem
 
+omit [FaithfulSMul k K''] in
 theorem hasBasicOpenNeighborhood_and {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) {Q1 Q2 : Subalgebra k K'' → Prop}
     (h1m : IsUpwardClosed Q1) (h2m : IsUpwardClosed Q2) (h1 : HasBasicOpenNeighborhood (K' := K') (T := T) mm Q1)
     (h2 : HasBasicOpenNeighborhood (K' := K') (T := T) mm Q2) : HasBasicOpenNeighborhood (K' := K') (T := T) mm (fun A => Q1 A ∧ Q2 A) := by
@@ -43,10 +46,12 @@ theorem hasBasicOpenNeighborhood_and {mm : Ideal E} (hm : IsGradedMaximal (weigh
     rw [mul_comm] at this
     exact h2m _ _ this hb
 
+omit [FaithfulSMul k K''] in
 theorem hasBasicOpenNeighborhood_true {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) :
     HasBasicOpenNeighborhood (K' := K') (T := T) mm (fun _ => True) :=
   ⟨1, SetLike.GradedOne.one_mem, fun h => hm.ne_top ((Ideal.eq_top_iff_one _).2 h), trivial⟩
 
+omit [FaithfulSMul k K''] in
 theorem hasBasicOpenNeighborhood_finset_forall {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) {ι : Type*} (s : Finset ι)
     (Q : ι → Subalgebra k K'' → Prop) (hQm : ∀ i, IsUpwardClosed (Q i))
     (h : ∀ i ∈ s, HasBasicOpenNeighborhood (K' := K') (T := T) mm (Q i)) :

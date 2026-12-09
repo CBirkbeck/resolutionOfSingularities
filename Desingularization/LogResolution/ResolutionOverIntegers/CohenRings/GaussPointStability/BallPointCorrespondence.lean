@@ -33,7 +33,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hη : Q.η ⟨x, hx⟩ = algebraMap (UntiltRing V Q.ξ) (UntiltField V Q.ξ) (Ideal.Quotient.mk _ y)) {ξ' : WittVector p O}
     (hs : Ideal.span {ξ'} = Ideal.span {Q.ξ}) : Q.seminorm x = untiltNorm V ξ' y := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos hx, hη, (hCy Q.ξ Q.dist).2.2.2.2.2.1, (hCy Q.ξ Q.dist).1, SchwarzLemma.untiltNorm_congr_of_span_eq V hs.symm]
+  rw [dite_eq_left hx, hη, (hCy Q.ξ Q.dist).2.2.2.2.2.1, (hCy Q.ξ Q.dist).1, SchwarzLemma.untiltNorm_congr_of_span_eq V hs.symm]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenUnitBallPoint.isCenter_of_correspondsToBallPoint (hCy : UntiltFieldIsValued V) {n : ℕ} {π₀ : O} (hπ : V.v π₀ < 1)
     {h : MvPowerSeries (Fin n) (WittVector p O)} {R₁ : Subalgebra k K'}
@@ -101,7 +101,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h4 : Q.η ⟨x, hxQ⟩ * Q.η ⟨j, hQ.2.1 hj⟩ ^ m = Q.η ⟨x * j ^ m, hQ.2.1 hm⟩ := by
     rw [← map_pow, ← map_mul]; rfl
   rw [← h4] at h3
-  haveI : IsDomain (UntiltRing V Q.ξ) := (hCy Q.ξ Q.dist).2.1
+  have : IsDomain (UntiltRing V Q.ξ) := (hCy Q.ξ Q.dist).2.1
   exact (mul_right_cancel₀ (pow_ne_zero m hjQ) h3).symm
 end
 
@@ -111,11 +111,12 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenUnitBallPoint.eval_ne_zero_of_seminorm_pos (hCy : UntiltFieldIsValued V) {Q : UntiltPoint V k K' t} {x : K'} (hx : x ∈ Q.R) (hv : 0 < Q.seminorm x) :
     Q.η ⟨x, hx⟩ ≠ 0 := by
   intro h0
   unfold UntiltPoint.seminorm at hv
-  rw [dif_pos hx, h0, ((hCy Q.ξ Q.dist).2.2.2.2.1 0).2 rfl] at hv
+  rw [dite_eq_left hx, h0, ((hCy Q.ξ Q.dist).2.2.2.2.1 0).2 rfl] at hv
   exact lt_irrefl _ hv
 
 set_option maxHeartbeats 1600000 in
@@ -148,10 +149,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [hR₁eq]; exact NormalizedBlowupLocalization.mem_localizationAt_of_isIntegral hq hA₁.2.2
   have hIsub : J R₁ ⊆ R₁ := TubeSupremum.apply_subset_of_isCoherentIdeal X'.F.var hJ.1 hR₁X
   have hjR₁ : j ∈ R₁ := hIsub hjJ
-  haveI : IsFractionRing R₁ K' := IsFractionRing.of_field _ _ (fun z => by
+  have : IsFractionRing R₁ K' := IsFractionRing.of_field _ _ (fun z => by
     obtain ⟨a, ha, b, hb, -, rfl⟩ := hA₁.2.1 z
     exact ⟨⟨a, hA₁R₁ ha⟩, ⟨b, hA₁R₁ hb⟩, rfl⟩)
-  haveI : IsIntegrallyClosed R₁ := (isIntegrallyClosed_iff K').2 (fun {x} hx => ⟨⟨x, hN x hx⟩, rfl⟩)
+  have : IsIntegrallyClosed R₁ := (isIntegrallyClosed_iff K').2 (fun {x} hx => ⟨⟨x, hN x hx⟩, rfl⟩)
   obtain ⟨sF, hsF⟩ := hSfin.exists_finset_coe
   set m := sF.card
   let e0 : Fin m → R₁ := fun i => ⟨(sF.equivFin.symm i : K'),
@@ -264,7 +265,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     if hx : x ∈ A then Function.surjInv Ideal.Quotient.mk_surjective (κ ⟨eiso.symm x, hint x hx⟩) else 0 :=
     ⟨_, rfl⟩
   have hGx : ∀ x (hx : x ∈ A), Ideal.Quotient.mk _ (G x) = κ ⟨eiso.symm x, hint x hx⟩ := fun x hx => by
-    rw [hGdef]; simp only [dif_pos hx]; exact Function.surjInv_eq _ _
+    rw [hGdef]; simp only [dite_eq_left hx]; exact Function.surjInv_eq _ _
   have hG : ∀ x ∈ A, ∀ (m' : ℕ) (r : R₁), x * j ^ m' = r →
       Ideal.Quotient.mk _ (G x) * ι ⟨j, hjR₁⟩ ^ m' = ι r := by
     intro x hx m' r hr

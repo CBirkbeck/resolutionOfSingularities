@@ -24,6 +24,7 @@ theorem isCoherentIdeal_mapIdealSheaf_iff {W : PointSpace k K} {J : IdealSheaf k
   · rw [spec_mapToExtensionField, Set.forall_mem_image]; apply forall_congr'; intro R; apply imp_congr_right; intro _
     rw [mapIdealSheaf_apply_mapToExtensionField, spanIn_mapToExtensionField_image, image_algebraMap_inj]
 
+omit hb in
 theorem isCosupportedIn_mapIdealSheaf_iff {W : PointSpace k K} {J π : IdealSheaf k K} :
     IsCosupportedIn ((fun A => mapToExtensionField (K' := K') A) '' W) (mapIdealSheaf J) (mapIdealSheaf π) ↔ IsCosupportedIn W J π := by
   unfold IsCosupportedIn; rw [Set.forall_mem_image]

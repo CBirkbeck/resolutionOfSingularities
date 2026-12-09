@@ -52,7 +52,7 @@ theorem coeff_prod_one_add_X_pow_le_and_eq_one (a : Fin n → ℕ) (s : Finset (
           _ = single i (a i) + ∑ j ∈ s, single j (a j) := add_comm _ _
       · exact absurd rfl hne
     · rw [coeff_one_add_X_pow_mul, Finset.sum_eq_single (a i)]
-      · rw [if_pos (le_add_right le_rfl), add_tsub_cancel_left, ih.2, Nat.choose_self, Nat.cast_one,
+      · rw [ite_eq_left (le_add_right le_rfl), add_tsub_cancel_left, ih.2, Nat.choose_self, Nat.cast_one,
           mul_one]
       · intro m hm hma
         split_ifs with hle
@@ -63,7 +63,7 @@ theorem coeff_prod_one_add_X_pow_le_and_eq_one (a : Fin n → ℕ) (s : Finset (
           have hs0 : (∑ j ∈ s, single j (a j)) i = 0 := by
             rw [Finsupp.finsetSum_apply]
             exact Finset.sum_eq_zero fun j hj => by
-              rw [single_apply, if_neg (fun h : j = i => hi (h ▸ hj))]
+              rw [single_apply, ite_eq_right (fun h : j = i => hi (h ▸ hj))]
           have := h1 i
           rw [tsub_apply, Finsupp.add_apply, single_eq_same, hs0, single_eq_same] at this
           omega
@@ -76,7 +76,7 @@ theorem sum_single_eq_finsuppOfFun (a : Fin n → ℕ) : ∑ i, single i (a i) =
   rw [Finsupp.finsetSum_apply, finsuppOfFun_apply, Finset.sum_eq_single i]
   · simp
   · intro j _ hj
-    rw [single_apply, if_neg hj]
+    rw [single_apply, ite_eq_right hj]
   · simp
 
 theorem le_finsuppOfFun_of_coeff_prodOneAddXPow_ne_zero (a : Fin n → ℕ) (b : Fin n →₀ ℕ) (hb : coeff b (prodOneAddXPow K a) ≠ 0) : b ≤ finsuppOfFun a := by

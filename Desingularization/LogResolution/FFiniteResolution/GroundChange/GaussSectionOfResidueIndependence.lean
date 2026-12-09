@@ -159,9 +159,9 @@ private lemma Desingularization.LogResolution.map_subfieldClosure {A B : Type*} 
 private lemma Desingularization.LogResolution.finiteDimensional_and_isSeparable_of_isSeparable_generator {E L : Type*} [Field E] [Field L] [Algebra E L] (θ : L) (hs : IsSeparable E θ)
     (htop : ∀ S : Subfield L, Set.range (algebraMap E L) ⊆ S → θ ∈ S → S = ⊤) :
     FiniteDimensional E L ∧ Algebra.IsSeparable E L := by
-  haveI : FiniteDimensional E (IntermediateField.adjoin E {θ}) :=
+  have : FiniteDimensional E (IntermediateField.adjoin E {θ}) :=
     IntermediateField.adjoin.finiteDimensional hs.isIntegral
-  haveI : Algebra.IsSeparable E (IntermediateField.adjoin E {θ}) :=
+  have : Algebra.IsSeparable E (IntermediateField.adjoin E {θ}) :=
     (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable E L).2 hs
   have h1 : (IntermediateField.adjoin E {θ}).toSubfield = ⊤ :=
     htop _ (fun _ ⟨c, hc⟩ => hc ▸ IntermediateField.algebraMap_mem _ c)
@@ -175,7 +175,7 @@ private lemma Desingularization.LogResolution.finiteDimensional_and_isSeparable_
 
 private lemma Desingularization.LogResolution.le_of_forall_one_lt_le_mul {X Y : ℝ} (hY : 0 ≤ Y) (h : ∀ c : ℝ, 1 < c → X ≤ c * Y) : X ≤ Y := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   rcases hY.lt_or_eq with hY0 | hY0
   · have h1 := h ((X / Y + 1) / 2) (by
       have : 1 < X / Y := (one_lt_div hY0).2 hlt
@@ -226,18 +226,19 @@ def ResidueAlgIndependentNormalizedGenerators : Prop := ForallDescentLevel k p .
         ‖MvPolynomial.eval (fun l => x'' l / ((π (Multiplicative.ofAdd (Real.log ‖x'' l‖)) : Pˣ) : P)) Gp‖ = 1
 
 set_option maxHeartbeats 1000000 in
+omit [Fact (Nat.Prime p)] in
 theorem gaussSectionAndNormFormula_of_gaussSectionOfResidueIndependent [CharP k p] (hGaussSection : GaussSectionOfResidueIndependent.{u} p) (hResidueValueBasis : ExistsResidueValueBasisOfOrthogonalMonomials.{u} p)
     (hFI : UnitriangularApproxOfPairWeightedBounds.{u} p) (hTO : IsOrthoPBasisBaseGenerators k p) (hXL : ExistsGaussLayoutIndependentValues k p) (hT1 : ResidueAlgIndependentNormalizedGenerators k p) : GaussSectionAndNormFormula k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hjn hDk F Δ hO hW π hπ B K₂ θ tK aK mmK htK haK hmmK
     hB hcl hsep hK₂ happ hkap htKm hZC h5
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI hK'c : CompleteSpace Y.T.K' := Desingularization.LogResolution.completeSpace_of_sphericallyComplete Y.T.sph
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have hK'c : CompleteSpace Y.T.K' := Desingularization.LogResolution.completeSpace_of_sphericallyComplete Y.T.sph
   have hK'cl : IsClosed (Y.T.K' : Set P) := (completeSpace_coe_iff_isComplete.1 hK'c).isClosed
   refine h5.elim fun tK2 htK2 => ?_
   have hGauss : IsGaussSection (K₂.map Y.T.K'.subtype) π := by
-    haveI hKtc : CompleteSpace K₂ := hcl.completeSpace_coe
+    have hKtc : CompleteSpace K₂ := hcl.completeSpace_coe
     set f₂ : K₂ →+* P := Y.T.K'.subtype.comp K₂.subtype with hf₂
-    haveI : CharP K₂ p := (RingHom.charP_iff_charP f₂ p).2 inferInstance
+    have : CharP K₂ p := (RingHom.charP_iff_charP f₂ p).2 inferInstance
     have hf₂n : ∀ y : K₂, ‖f₂ y‖ = ‖y‖ := fun y => rfl
     obtain ⟨d0, r, hsd, hgs, hind⟩ := hXL K P v G η n t s e' j hj hη hF hsj Y he hjs hjn
     have hj' : j = G.e + d0 + r := hjs.trans hsd
@@ -246,13 +247,13 @@ theorem gaussSectionAndNormFormula_of_gaussSectionOfResidueIndependent [CharP k 
       obtain ⟨e0, d0', r', he0, -, -, hsI, -⟩ := hF.lay
       have h1 := hsI i
       have h2 : (i : ℕ) < e0 := by omega
-      rw [if_pos h2] at h1
+      rw [ite_eq_left h2] at h1
       exact h1
     have htK2η : ∀ (m : ℕ) (hm : m < j), f₂ (tK2 ⟨m, hm⟩) = η (extendByZero t m) := by
       intro m hm
       have h1 := htK2.1 ⟨m, hm⟩
       have h2 : extendByZero t m = t (Fin.castLE hj ⟨m, hm⟩) := by
-        unfold extendByZero; rw [dif_pos (by omega)]; rfl
+        unfold extendByZero; rw [dite_eq_left (by omega)]; rfl
       rw [h2]; exact h1
     have hmemR : ∀ c : G.kap, η (c : K) ∈ f₂.fieldRange := fun c => by
       obtain ⟨y, hy, hyη⟩ := hkap c c.2

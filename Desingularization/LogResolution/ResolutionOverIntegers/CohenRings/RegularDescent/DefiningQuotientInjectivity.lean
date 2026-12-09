@@ -28,6 +28,7 @@ def quotientToDefiningQuotient (M : ℕ) : QuotientDefiningMonomialPow C M →+*
     rw [← map_mul]
     simp only [Ideal.Quotient.lift_mk, RingHom.comp_apply, map_mul, mk_monomial_pow_eq_zero, map_zero, mul_zero])
 
+omit hp in
 theorem map_completionIdeal_pow_le_span_monomial_pow (M : ℕ) : (C.completionIdeal ^ M).map (Ideal.Quotient.mk (Ideal.span {C.definingEquation p})) ≤
     Ideal.span {Ideal.Quotient.mk (Ideal.span {C.definingEquation p}) (C.monomial ^ M)} := by
   have h1 : C.completionIdeal.map (Ideal.Quotient.mk (Ideal.span {C.definingEquation p})) ≤ Ideal.span {Ideal.Quotient.mk _ C.monomial} := by
@@ -45,6 +46,7 @@ theorem map_completionIdeal_pow_le_span_monomial_pow (M : ℕ) : (C.completionId
   rw [Ideal.map_pow, map_pow, ← Ideal.span_singleton_pow]
   exact Ideal.pow_right_mono h1 M
 
+omit hp in
 theorem quotientToDefiningQuotient_injective (M : ℕ) : Function.Injective (quotientToDefiningQuotient C M) := by
   rw [injective_iff_map_eq_zero]
   intro q hq
@@ -63,6 +65,7 @@ def coeffQuotient (M : ℕ) : QuotientPowGroupAlgebra C G M ⧸ definingIdealGro
     simp only [coeff_mapRingHom, coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
     exact Ideal.Quotient.eq_zero_iff_mem.2 (coeff_mem_definingIdeal M hx k))
 
+omit [DecidableEq G] hp in
 theorem coeffQuotient_groupAlgebraLift (M : ℕ) (x : AddMonoidAlgebra (QuotientDefiningMonomialPow C M) G) : coeffQuotient C G M (groupAlgebraLift C G M x) = mapRingHom G (quotientToDefiningQuotient C M) x := by
   induction x using AddMonoidAlgebra.induction_linear with
   | zero => simp

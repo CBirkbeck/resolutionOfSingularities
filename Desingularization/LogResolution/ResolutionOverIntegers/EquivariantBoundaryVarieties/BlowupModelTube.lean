@@ -58,6 +58,7 @@ theorem existsUnique_isCentredAt_of_mem_tube (hB : ChartAxioms k) (hV : VarietyP
   obtain ⟨-, -, R, hR, c⟩ := hw
   exact ⟨R, ⟨hR, c⟩, fun R' ⟨h', c'⟩ => hPt.cen_uniq v1 h' hR c' c⟩
 
+omit [FaithfulSMul k K] in
 theorem toFun_pos_of_point_eq_top {w : LocalSeminorm k K} (wt : w.R = ⊤) {f : K} (f0 : f ≠ 0) : 0 < w.v f := by
   have hm : f ∈ w.R := by
     rw [wt]

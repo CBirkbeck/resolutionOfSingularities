@@ -106,7 +106,7 @@ lemma exists_mem_valuation_sub_lt_of_isDistinctValueTermSum {κ : IntermediateFi
   classical
   obtain ⟨s, hsT, hinj, rfl⟩ := hr
   have hne : s.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]; rintro rfl; exact h0 (by simp)
+    rw [← Finset.ne_empty_iff_nonempty]; rintro rfl; exact h0 (by simp)
   obtain ⟨t, hts, hmax⟩ := s.exists_max_image (fun x => w x) hne
   have ht0 := ne_zero_of_mem hT (hsT hts)
   have hlt : w (∑ x ∈ s, x - t) < w t := by

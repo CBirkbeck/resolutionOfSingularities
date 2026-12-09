@@ -217,7 +217,7 @@ theorem interior_support_prodSupSameMemberPairs_eq_empty {X : Scheme.{u}} {N : �
   have hD : Desingularization.Blowup.IsLocallyGeneratedByNonZeroDivisor (∏ j, P j) := MemberTransformProduct.isLocallyGeneratedByNonZeroDivisor_prod _ _ fun j _ => hP j
   have hint : interior ((∏ j, P j).support : Set X) = ∅ :=
     interior_eq_empty_iff_dense_compl.2 (Desingularization.Blowup.dense_compl_support hD)
-  refine Set.subset_eq_empty (interior_mono (support_prodSupSameMemberPairs_subset P σ _ fun a b _ _ => ?_)) hint
+  refine Set.eq_empty_of_subset (interior_mono (support_prodSupSameMemberPairs_subset P σ _ fun a b _ _ => ?_)) hint
   obtain ⟨c, hc⟩ := Finset.dvd_prod_of_mem P (Finset.mem_univ a)
   have hle : ∏ j, P j ≤ P a := hc ▸ MemberTransformProduct.mul_le_left _ _
   exact Set.inter_subset_left.trans (Scheme.IdealSheafData.support_antitone hle)

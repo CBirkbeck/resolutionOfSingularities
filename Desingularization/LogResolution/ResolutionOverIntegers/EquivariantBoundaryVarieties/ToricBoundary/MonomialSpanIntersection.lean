@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem monomial_image_eq {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) (E : Set (Fin C.r → ℤ)) :
     C.monomial '' E = {f | ∃ q ∈ E, f = unitMonomial C.e q} := by
   ext f
@@ -14,11 +15,13 @@ theorem monomial_image_eq {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates
   · rintro ⟨q, hq, rfl⟩
     exact ⟨q, hq, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem monomialSpan_eq_monomialSpanOfSet {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) (E : Set (Fin C.r → ℤ)) :
     C.monomialSpan E = monomialSpanOfSet R C.e E := by
   unfold LogCoordinates.monomialSpan monomialSpanOfSet
   rw [monomial_image_eq]
 
+omit [FaithfulSMul k K] in
 theorem monomialSpan_inter_subset_of_one_mem_radicalIn {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) (h1 : (1 : K) ∈ radicalIn R πR)
     (E E' : Set (Fin C.r → ℤ)) : C.monomialSpan E ∩ C.monomialSpan E' ⊆ C.monomialSpan (E ∩ E') := by
   have hz : ∀ a : Fin C.r → ℤ, a = 0 := eq_zero_of_one_mem_radicalIn C h1

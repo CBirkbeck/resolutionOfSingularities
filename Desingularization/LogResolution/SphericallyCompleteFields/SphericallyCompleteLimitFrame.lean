@@ -13,6 +13,7 @@ def RowsClose (A : ℕ → Matrix (Fin m) (Fin m) M) (B : Matrix (Fin m) (Fin m)
 
 variable {c : Fin m → M} {A : ℕ → Matrix (Fin m) (Fin m) M} {ρ : ℕ → ℝ}
 
+omit [IsUltrametricDist M] in
 lemma isLowerTriangular_of_isLowerTriangularOver {X : Matrix (Fin m) (Fin m) M} (h : IsLowerTriangularOver ⊤ c X) : IsLowerTriangular X := h.2.1
 
 lemma norm_sub_row_coord_le_of_rowsClose (hc : ∀ a, c a ≠ 0) (hA : ∀ n, IsLowerTriangularOver ⊤ c (A n)) (h1 : ∀ n, 1 ≤ ρ n)

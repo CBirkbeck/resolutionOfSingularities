@@ -11,6 +11,7 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {σ : Type} [Fintype σ] [DecidableEq σ] {R : Type u} [NormedField R]
   [CharP R p] {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CharP Q p]
 
+omit [DecidableEq σ] in
 lemma supNorm_rootComponent_pow_le {q : ℕ} (hq : q ≠ 0) {root : R → R} (hroot : ∀ x, root x ^ q = x)
     {f : MvPowerSeries σ R} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) {q' : ℕ} (J : σ → Fin q') :
     Desingularization.NonarchimedeanAnalysis.supNorm (rootComponent q root f J) ^ q ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := by

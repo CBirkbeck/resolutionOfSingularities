@@ -18,7 +18,7 @@ theorem map_primeMonomialIdeal (T T' : Type u) [CommRing T] [CommRing T'] [Algeb
   congr 2
   · simp [const, ← IsScalarTower.algebraMap_apply]
   · ext t
-    simp only [Set.mem_image, Set.mem_setOf_eq]
+    simp only [Set.mem_image, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩
       exact ⟨q, hq, by simp [monomial, ← IsScalarTower.algebraMap_apply]⟩

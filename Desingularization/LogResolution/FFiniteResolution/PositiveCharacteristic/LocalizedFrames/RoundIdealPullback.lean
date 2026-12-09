@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : IdealSheaf k A.K} {V : BirationalSpace k A.K}
   {H a b c : IdealSheaf k A.K} {M e : ℕ} {C : TorusVarietyWithBoundary k B.K B.j} {c₀ c₁ : PresentationChain C C.X}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_roundIdeal_eq_spanIn (L : CommutativeAlgebraHypotheses k) {y' : Subalgebra k B.K} (hl : BirationalSubalgebras.IsLocalSubalgebra y') (hd : ∃ R ∈ B.space, Dominates y' R)
     {ms mc m1 ma : B.K} (hS : pullback B.space (pullbackIdeal i A.space s) y' = spanIn y' {ms})
     (hC : pullback B.space (pullbackIdeal i A.space (mulIdeal a (mulIdeal b c))) y' = spanIn y' {mc})
@@ -26,6 +27,7 @@ theorem pullback_roundIdeal_eq_spanIn (L : CommutativeAlgebraHypotheses k) {y' :
   simp [Set.singleton_mul, Set.image_insert_eq]
   exact Set.pair_comm _ _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_pullbackIdeal_of_toFun_eq_one (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) (h4 : RoundTubeProperties k)
     (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁) {σ σ' : IdealSheaf k B.K} (hσ : c₁.IsStableIdeal C.X σ) (hσ' : B.IsStable σ')
     {u : B.Point} (hu : u ∈ C.tube C.X) (hc : ∀ R, IsCenterOnBlowup C σ u R ↔ IsCenterOnBlowup B.F σ' u R) (hg : IsLogRegularAtCenter C σ u) (hT : u.v T = 1) :

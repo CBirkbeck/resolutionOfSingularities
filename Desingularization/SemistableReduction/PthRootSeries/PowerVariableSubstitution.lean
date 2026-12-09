@@ -31,9 +31,9 @@ lemma powVarExponent_injective (hp : 1 ≤ p) : Function.Injective (powVarExpone
   have := congrArg (fun K => K t) h
   simp only [powVarExponent_apply hp] at this
   by_cases ht : t = i
-  · subst ht; simp only [if_pos rfl] at this
+  · subst ht; simp only at this
     exact Nat.eq_of_mul_eq_mul_left (by omega) this
-  · simpa [if_neg ht] using this
+  · simpa [ite_eq_right ht] using this
 
 lemma hasSubst_substPowVar (hp : 1 ≤ p) : HasSubst (substPowVar (R := R) p i) := by
   apply hasSubst_of_constantCoeff_zero
@@ -46,7 +46,7 @@ lemma constantCoeff_substPowVar (hp : 1 ≤ p) (m : Fin n) : constantCoeff (subs
   · rw [map_pow, constantCoeff_X, zero_pow (by omega)]
   · exact constantCoeff_X m
 
-lemma substPowVar_pow_eq_monomial (hp : 1 ≤ p) (s : Fin n) (e : ℕ) :
+lemma substPowVar_pow_eq_monomial (_ : 1 ≤ p) (s : Fin n) (e : ℕ) :
     substPowVar (R := R) p i s ^ e = monomial (Finsupp.single s (if s = i then p * e else e)) 1 := by
   simp only [substPowVar]; split_ifs
   · rw [← pow_mul, X_pow_eq]
@@ -66,7 +66,7 @@ lemma prod_substPowVar_pow_eq_monomial (hp : 1 ≤ p) (d : Fin n →₀ ℕ) :
   · by_cases ht : t = i
     · subst ht; simp
     · simp [ht]
-  · intro b _ hb; rw [if_neg hb]
+  · intro b _ hb; rw [ite_eq_right hb]
   · intro ht; rw [Finsupp.notMem_support_iff] at ht; simp [ht]
 
 lemma coeff_powVarExponent_subst_substPowVar (hp : 1 ≤ p) (G : MvPowerSeries (Fin n) R) (J : Fin n →₀ ℕ) :
@@ -76,17 +76,17 @@ lemma coeff_powVarExponent_subst_substPowVar (hp : 1 ≤ p) (G : MvPowerSeries (
   simp_rw [prod_substPowVar_pow_eq_monomial hp, coeff_monomial]
   rw [finsum_eq_single _ J]
   · simp
-  · intro d hd; rw [if_neg, smul_zero]; intro h; exact hd (powVarExponent_injective hp h).symm
+  · intro d hd; rw [ite_eq_right, smul_zero]; intro h; exact hd (powVarExponent_injective hp h).symm
 
 lemma coeff_subst_substPowVar_eq_zero_of_ne (hp : 1 ≤ p) (G : MvPowerSeries (Fin n) R) (K : Fin n →₀ ℕ)
     (hK : ∀ J, powVarExponent p i J ≠ K) : coeff K (subst (substPowVar (R := R) p i) G) = 0 := by
   classical
   rw [coeff_subst (hasSubst_substPowVar (R := R) hp)]
   simp_rw [prod_substPowVar_pow_eq_monomial hp, coeff_monomial]
-  exact finsum_eq_zero_of_forall_eq_zero fun d => by rw [if_neg (Ne.symm (hK d)), smul_zero]
+  exact finsum_eq_zero_of_forall_eq_zero fun d => by rw [ite_eq_right (Ne.symm (hK d)), smul_zero]
 
 lemma powVarExponent_apply_self (hp : 1 ≤ p) (J : Fin n →₀ ℕ) : powVarExponent p i J i = p * J i := by
-  rw [powVarExponent_apply hp, if_pos rfl]
+  rw [powVarExponent_apply hp, ite_eq_left rfl]
 
 lemma exists_powVarExponent_eq_of_dvd (hp : 1 ≤ p) (K : Fin n →₀ ℕ) (hK : p ∣ K i) : ∃ J, powVarExponent p i J = K := by
   classical
@@ -94,8 +94,8 @@ lemma exists_powVarExponent_eq_of_dvd (hp : 1 ≤ p) (K : Fin n →₀ ℕ) (hK 
   ext t
   rw [powVarExponent_apply hp]
   by_cases ht : t = i
-  · subst ht; rw [if_pos rfl, Finsupp.update_apply, if_pos rfl]; exact Nat.mul_div_cancel' hK
-  · rw [if_neg ht, Finsupp.update_apply, if_neg ht]
+  · subst ht; rw [ite_eq_left rfl, Finsupp.update_apply, ite_eq_left rfl]; exact Nat.mul_div_cancel' hK
+  · rw [ite_eq_right ht, Finsupp.update_apply, ite_eq_right ht]
 
 lemma powVarExponent_ne_of_not_dvd (hp : 1 ≤ p) (K : Fin n →₀ ℕ) (hK : ¬ p ∣ K i) (J : Fin n →₀ ℕ) :
     powVarExponent p i J ≠ K := by

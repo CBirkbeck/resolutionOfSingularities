@@ -8,6 +8,7 @@ section
 variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] [Algebra k K''] [Algebra K' K'']
   [IsScalarTower k K' K''] [FaithfulSMul k K'']
 
+omit [FaithfulSMul k K''] in
 theorem isRegularLocalRing_comapBase {E R : Subalgebra k K''} {T : K''} (hR : R ∈ spec E) (hinv : IsWeightInvariant (K' := K') T E)
     (hT : IsUnitIn R T) (htr : Transcendental K' T) [IsLocalRing (comapBase (K := K') R)]
     [IsNoetherianRing (comapBase (K := K') R)] (hreg : IsRegularLocalRing R) :

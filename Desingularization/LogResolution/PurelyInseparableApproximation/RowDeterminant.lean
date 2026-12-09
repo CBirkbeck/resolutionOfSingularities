@@ -8,6 +8,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {β τ : Type*} [Fin
 
 noncomputable def rowDet (u : τ → β → P) (σ : β → τ) : P := (Matrix.of fun J => u (σ J)).det
 
+omit [IsUltrametricDist P] [Fintype τ] [DecidableEq τ] in
 lemma rowDet_update (u : τ → β → P) (σ : β → τ) (J : β) (t : τ) :
     rowDet u (Function.update σ J t) = ((Matrix.of fun J => u (σ J)).updateRow J (u t)).det := by
   unfold rowDet
@@ -18,6 +19,7 @@ lemma rowDet_update (u : τ → β → P) (σ : β → τ) (J : β) (t : τ) :
     simp [Matrix.updateRow_self]
   · simp [Matrix.updateRow_ne h, Function.update_of_ne h]
 
+omit [IsUltrametricDist P] in
 lemma det_updateRow_sum (M : Matrix β β P) (J : β) {ι : Type*} (s : Finset ι) (g : ι → β → P) :
     (M.updateRow J (∑ i ∈ s, g i)).det = ∑ i ∈ s, (M.updateRow J (g i)).det := by
   classical
@@ -29,6 +31,7 @@ lemma det_updateRow_sum (M : Matrix β β P) (J : β) {ι : Type*} (s : Finset �
   | insert a s has ih =>
     rw [Finset.sum_insert has, Matrix.det_updateRow_add, ih, Finset.sum_insert has]
 
+omit [IsUltrametricDist P] [DecidableEq τ] in
 lemma exists_rowDet_ne_zero (u : τ → β → P) (γ : β → τ → P) (hsum : ∀ I, ∑ t, γ I t • u t = Pi.single I 1) :
     ∃ σ, rowDet u σ ≠ 0 := by
   classical
@@ -54,6 +57,7 @@ lemma exists_rowDet_ne_zero (u : τ → β → P) (γ : β → τ → P) (hsum :
   rw [h1] at h2
   exact one_ne_zero h2
 
+omit [DecidableEq τ] in
 theorem exists_norm_le_norm_sum_smul_rows (u : τ → β → P) (γ : β → τ → P) (hγ : ∀ I t, ‖γ I t‖ ≤ 1)
     (hsum : ∀ I, ∑ t, γ I t • u t = Pi.single I 1) :
     ∃ σ : β → τ, ∀ Z : β → P, ∀ J, ‖Z J‖ ≤ ‖∑ J', Z J' • u (σ J')‖ := by

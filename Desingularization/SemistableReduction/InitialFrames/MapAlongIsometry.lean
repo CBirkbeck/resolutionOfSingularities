@@ -68,6 +68,7 @@ noncomputable def mapAlongIsometry {ι : K →ₐ[k] A} {M B₀ : IntermediateFi
     simp only [hmap] at this
     exact this
 
+omit [IsUltrametricDist B] in
 lemma mapAlongIsometry_expansion {ι : K →ₐ[k] A} {M B₀ : IntermediateField k K} {m : ℕ}
     (H : PolydiscHull ι M B₀ m) (f : A →ₐ[k] B) (hf : ∀ x, ‖f x‖ = ‖x‖) (η : K →ₐ[k] B)
     (hη : ∀ h, f (ι h) = η h) (h : M) : (mapAlongIsometry H f hf η hη).ex h = map (f : A →+* B) (H.ex h) := rfl

@@ -112,6 +112,7 @@ theorem nonempty_levelCoordinates_of_isIntegralCoordinateSystem (H : TaylorMapHy
     rw [hwm']
     exact isKilledByHasseDerivs_succ_of_hasseDerivAlong_eq_zero H.isTaylor H.uniq i N _ (hΦOI _).2 (by rw [hDΦ, hdw, map_zero, smul_zero])
 
+omit [Infinite P] in
 theorem isIntegralCoordinateSystem_succ_frobeniusSubst (H : TaylorMapHypotheses β T p) (i : Fin j) (N : ℕ) (L : LevelCoordinates T i p N) :
     IsIntegralCoordinateSystem T i p (N + 1) (fun m => subst L.e (frobeniusSubst (R := P) p L.m₀ m)) := by
   classical
@@ -139,10 +140,10 @@ theorem isIntegralCoordinateSystem_succ_frobeniusSubst (H : TaylorMapHypotheses 
     split_ifs with hm
     · exact isKilledByHasseDerivs_pow_char i N _ (isIntegralInLevel_of_isIntegralCoordinateSystem L.crd m).2
     · exact L.hW m hm
-  · obtain ⟨hfN, hf0⟩ := isKilledByHasseDerivs_of_char_pow_succ H.isTaylor H.uniq i N f hf.2
+  · obtain ⟨hfN, hf0⟩ := isKilledByHasseDerivs_of_char_pow_succ i N f hf.2
     obtain ⟨G, hG, rfl⟩ := L.crd.2.2 f ⟨hf.1, hfN⟩
     have hDe : ∀ m, m ≠ L.m₀ → hasseDerivAlong T i (p ^ N) (L.e m) = 0 := fun m hm =>
-      (isKilledByHasseDerivs_of_char_pow_succ H.isTaylor H.uniq i N _ (L.hW m hm)).2
+      (isKilledByHasseDerivs_of_char_pow_succ i N _ (L.hW m hm)).2
     have hchain := hasseDerivAlong_subst T H.isTaylor.1 i (p ^ N) hq L.e he0 (fun m => (isIntegralInLevel_of_isIntegralCoordinateSystem L.crd m).2) G
     rw [Finset.sum_eq_single L.m₀ (fun m _ hm => by rw [hDe m hm, mul_zero])
       (fun h => absurd (Finset.mem_univ _) h), L.hH, hf0] at hchain
@@ -153,7 +154,7 @@ theorem isIntegralCoordinateSystem_succ_frobeniusSubst (H : TaylorMapHypotheses 
       rw [coeff_pderiv, norm_mul]
       have h1 := IsUltrametricDist.norm_natCast_le_one P (I L.m₀ + 1)
       push_cast at h1
-      exact mul_le_one₀ (hG _) (norm_nonneg _) h1
+      exact (mul_le_of_le_one_left (norm_nonneg _) (hG _)).trans h1
     have hpd0 := eq_zero_of_subst_eq_zero_of_isCoeffwiseInjectiveSubst L.crd.1 (isBdd_of_coeffsNormLeOne hpdi) hpd
     let g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun K => coeff (Finsupp.update K L.m₀ (p * K L.m₀)) G
     have hgc : ∀ K, coeff K g = coeff (Finsupp.update K L.m₀ (p * K L.m₀)) G := fun K => rfl
@@ -167,14 +168,14 @@ theorem isIntegralCoordinateSystem_succ_frobeniusSubst (H : TaylorMapHypotheses 
           ext m
           by_cases hm : m = L.m₀
           · subst hm; simp [Nat.mul_div_cancel' hdvd]
-          · rw [Finsupp.update_apply, if_neg hm, Finsupp.update_apply, if_neg hm]
+          · rw [Finsupp.update_apply, ite_eq_right hm, Finsupp.update_apply, ite_eq_right hm]
         rw [hidx]
       · have hK0 : K L.m₀ ≠ 0 := fun h0 => hdvd (by rw [h0]; exact dvd_zero p)
         set K' := K - Finsupp.single L.m₀ 1 with hK'
         have hKK : K = K' + Finsupp.single L.m₀ 1 := by
           ext m; by_cases hm : m = L.m₀
           · subst hm; simp [hK']; omega
-          · simp [hK', Finsupp.single_apply, Ne.symm hm]
+          · simp [hK', Ne.symm hm]
         have := congrArg (coeff K') hpd0
         rw [coeff_pderiv, map_zero, ← hKK] at this
         have hne : ((K' L.m₀ + 1 : ℕ) : P) ≠ 0 := by

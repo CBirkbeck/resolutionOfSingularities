@@ -9,9 +9,11 @@ namespace Desingularization.SemistableReduction.ArtinSchreierDiscs.HasseDerivati
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma hasSubst_of_coeffsNormLeOne_of_constantCoeff_eq_zero (c : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hc : ∀ m, CoeffsNormLeOne (c m) ∧ constantCoeff (c m) = 0) : HasSubst c :=
   hasSubst_of_constantCoeff_zero (fun m => (hc m).2)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_subst_of_constantCoeff_eq_zero {c : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hc : ∀ m, constantCoeff (c m) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     constantCoeff (subst c f) = constantCoeff f := by
   have ha : HasSubst c := hasSubst_of_constantCoeff_zero hc
@@ -20,7 +22,7 @@ lemma constantCoeff_subst_of_constantCoeff_eq_zero {c : Fin j → Desingularizat
   have h2 : subst c (C (constantCoeff f) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (constantCoeff f) := by
     have := (substAlgHom ha).commutes (constantCoeff f)
     rw [coe_substAlgHom] at this
-    simpa [MvPowerSeries.algebraMap_apply] using this
+    simp
   rw [subst_sub ha, h2, map_sub, constantCoeff_C] at h1
   exact sub_eq_zero.1 h1
 
@@ -42,6 +44,7 @@ lemma isCoeffwiseInjectiveSubst_subst {a b : Fin j → Desingularization.Nonarch
   refine ⟨I'', hI'.trans (hI''.trans (le_of_eq ?_))⟩
   rw [subst_comp_subst_apply hb' ha']
 
+omit [IsUltrametricDist P] in
 lemma eq_zero_of_subst_eq_zero_of_isCoeffwiseInjectiveSubst {c : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hc : IsCoeffwiseInjectiveSubst c) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g)
     (h0 : subst c g = 0) : g = 0 := by
   ext I
@@ -49,11 +52,13 @@ lemma eq_zero_of_subst_eq_zero_of_isCoeffwiseInjectiveSubst {c : Fin j → Desin
   rw [h0, map_zero, norm_zero] at hI'
   simpa using norm_le_zero_iff.1 hI'
 
+omit [IsUltrametricDist P] in
 lemma isCoeffwiseInjectiveSubst_X : IsCoeffwiseInjectiveSubst (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := by
   refine ⟨fun m => ⟨fun I => ?_, by simp⟩, fun g _ I => ⟨I, ?_⟩⟩
   · rw [coeff_X]; split_ifs <;> simp
   · rw [show (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = X from rfl, subst_self]; rfl
 
+omit [IsUltrametricDist P] in
 lemma isBdd_of_coeffsNormLeOne {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : CoeffsNormLeOne f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, hf⟩
 
 def IsIntegralInLevel (T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (i : Fin j) (p : ℕ) (N : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
@@ -66,6 +71,7 @@ def IsIntegralCoordinateSystem (T : Desingularization.NonarchimedeanAnalysis.Pol
 
 variable (T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (i : Fin j) (p : ℕ)
 
+omit [IsUltrametricDist P] in
 lemma isIntegralCoordinateSystem_zero_X : IsIntegralCoordinateSystem T i p 0 (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := by
   refine ⟨isCoeffwiseInjectiveSubst_X, fun g hg => ?_, fun f hf => ⟨f, hf.1, ?_⟩⟩
   · rw [show (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = X from rfl, subst_self]

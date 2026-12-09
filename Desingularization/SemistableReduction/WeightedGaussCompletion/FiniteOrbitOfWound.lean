@@ -127,17 +127,17 @@ theorem finite_orbit_of_isWound {p : ℕ} [Fact p.Prime] (hUnitriangularNormLeOn
       ← Finset.mul_prod_erase Finset.univ (fun a => eval (Gk g) (dR a)) (Finset.mem_univ i.1),
       ← mul_assoc, hg i.1 i.2]
   obtain ⟨M, _, _, _, ⟨P⟩⟩ := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.exists_isAlgClosed_residueFieldEmbeddingData hA κ
-  letI : Algebra κ M := P.i.toAlgebra
+  let : Algebra κ M := P.i.toAlgebra
   have hR : Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.IsTrivialNormWithResidueField κ M := ⟨fun c hc => by
       show ‖P.i c‖₊ = 1
-      exact NNReal.coe_injective (by rw [coe_nnnorm]; exact P.triv c hc),
+      exact NNReal.coe_injective (by rw [coe_nnNorm]; exact P.triv c hc),
     fun y hy => by
       obtain ⟨c, hc⟩ := P.res y (by exact_mod_cast hy)
       refine ⟨c, ?_⟩
       show ‖y - P.i c‖₊ < 1
       exact_mod_cast hc⟩
-  haveI : IsDomain (M ⊗[κ] k₁) := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.isDomain_tensorProduct hR k₁
-  haveI : IsDomain (M ⊗[κ] L) := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.isDomain_tensorProduct hR L
+  have : IsDomain (M ⊗[κ] k₁) := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.isDomain_tensorProduct hR k₁
+  have : IsDomain (M ⊗[κ] L) := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.isDomain_tensorProduct hR L
   have hs : ∀ f : Polynomial κ, f ≠ 0 → f.eval₂ (algebraMap κ M) P.s⁻¹ ≠ 0 :=
     eval₂_inv_ne_zero_of_forall_eval₂_ne_zero P.i P.s P.s_tr
   have hs1 : 1 < ‖P.s⁻¹‖ := by
@@ -293,7 +293,6 @@ theorem finite_orbit_of_isWound {p : ℕ} [Fact p.Prime] (hUnitriangularNormLeOn
   have hbound := norm_le_one_of_root_of_stabilized_span hR k₁ hUnitriangularNormLeOne P.vals u J hu hJ hW x A'k hUT hst hrel n f hfn (Ev (WZ i0)) hW'
   have hEvW : Ev (WZ i0) = ∑ l, Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.leftToGaussField hR (G' (i0, l)) * Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.rightToGaussField hR (w l) := by
     simp only [hEvdef, hWZdef, map_sum, map_mul, coe_eval₂Hom, eval₂_X, eval₂_C]
-    try exact Finset.sum_congr rfl fun l _ => mul_comm _ _
   have h1 := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_le_norm_sum_of_linearIndependent hR w hwi (fun l => G' (i0, l)) l0
   rw [← hEvW, hG'0] at h1
   linarith

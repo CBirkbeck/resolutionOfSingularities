@@ -19,7 +19,7 @@ theorem isOpen_setOf_isStrictNormalCrossingsDivisorAt (R : Type u) [CommRing R] 
   obtain ⟨hreg, U, hxU, n, f, J, hrsop, hD⟩ := hx
   let φ : R →+* Γ(X, U.1) :=
     (s.appLE ⊤ U.1 (by simp)).hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
-  letI : Algebra R Γ(X, U.1) := φ.toAlgebra
+  let : Algebra R Γ(X, U.1) := φ.toAlgebra
   have hA : Algebra.FiniteType R Γ(X, U.1) := by
     have H := HasRingHomProperty.appLE (P := @LocallyOfFiniteType) s inferInstance
       ⟨⊤, isAffineOpen_top _⟩ ⟨U.1, U.2⟩ (by simp)

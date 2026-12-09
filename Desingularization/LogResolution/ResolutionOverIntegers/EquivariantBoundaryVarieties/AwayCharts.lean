@@ -5,19 +5,24 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_submodule {A : Subalgebra k K} {N : Submodule A K} {c y : K} (hc : c ∈ A) (hy : y ∈ N) :
     c * y ∈ N :=
   N.smul_mem (⟨c, hc⟩ : A) hy
 
+omit [FaithfulSMul k K] in
 theorem le_away (A : Subalgebra k K) (f : K) : A ≤ away A f :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem inv_mem_away (A : Subalgebra k K) (f : K) : f⁻¹ ∈ away A f :=
   Algebra.subset_adjoin (Or.inr rfl)
 
+omit [FaithfulSMul k K] in
 theorem away_le {A C : Subalgebra k K} {f : K} (h : A ≤ C) (hf : f⁻¹ ∈ C) : away A f ≤ C :=
   Algebra.adjoin_le (Set.union_subset h (Set.singleton_subset_iff.2 hf))
 
+omit [FaithfulSMul k K] in
 theorem mem_away_iff {A : Subalgebra k K} {f x : K} (hf : f ∈ A) (h0 : f ≠ 0) :
     x ∈ away A f ↔ ∃ n : ℕ, f ^ n * x ∈ A := by
   constructor
@@ -28,7 +33,7 @@ theorem mem_away_iff {A : Subalgebra k K} {f x : K} (hf : f ∈ A) (h0 : f ≠ 0
       · exact ⟨0, by rw [pow_zero, one_mul]; exact hx⟩
       · rw [Set.mem_singleton_iff.1 hx]
         exact ⟨1, by rw [pow_one, mul_inv_cancel₀ h0]; exact one_mem _⟩
-    | algebraMap r => exact ⟨0, by simpa using A.algebraMap_mem r⟩
+    | algebraMap r => exact ⟨0, by simp⟩
     | add x y _ _ a b =>
       obtain ⟨n, hn⟩ := a
       obtain ⟨m, hm⟩ := b
@@ -49,6 +54,7 @@ theorem mem_away_iff {A : Subalgebra k K} {f x : K} (hf : f ∈ A) (h0 : f ≠ 0
     rw [e]
     exact mul_mem (pow_mem (inv_mem_away A f) _) (le_away A f hn)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_mono {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : spanIn R T ⊆ spanIn S T := by
   intro x hx
   unfold spanIn at *
@@ -58,6 +64,7 @@ theorem spanIn_mono {R S : Subalgebra k K} (h : R ≤ S) (T : Set K) : spanIn R 
   | add x y _ _ a b => exact add_mem a b
   | smul r x _ a => exact mul_mem_submodule (h r.2) a
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_away_iff {A : Subalgebra k K} {S : Set K} {f x : K} (hf : f ∈ A) (h0 : f ≠ 0) :
     x ∈ spanIn (away A f) S ↔ ∃ n : ℕ, f ^ n * x ∈ spanIn A S := by
   constructor
@@ -87,6 +94,7 @@ theorem mem_spanIn_away_iff {A : Subalgebra k K} {S : Set K} {f x : K} (hf : f �
     rw [e]
     exact mul_mem_submodule (pow_mem (inv_mem_away A f) _) (spanIn_mono (le_away A f) S hn)
 
+omit [FaithfulSMul k K] in
 theorem not_isUnitIn_localizationAt_of_mem {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {a : A} (ha : a ∈ p) :
     ¬ IsUnitIn (localizationAt A p) (a : K) := by
   rintro ⟨-, h0, hi⟩
@@ -99,10 +107,12 @@ theorem not_isUnitIn_localizationAt_of_mem {A : Subalgebra k K} {p : Ideal A} (h
   rw [hsac]
   exact p.mul_mem_right _ ha
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) (a : A) :
     IsUnitIn (localizationAt A p) (a : K) ↔ a ∉ p :=
   ⟨fun h ha => not_isUnitIn_localizationAt_of_mem hp ha h, fun h => isUnitIn_localizationAt h⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_subset_away {A R : Subalgebra k K} {T : Set K} (hR : R ∈ spec A) (hT : T.Finite)
     (hTR : T ⊆ R) :
     ∃ f ∈ A, IsUnitIn R f ∧ T ⊆ away A f := by

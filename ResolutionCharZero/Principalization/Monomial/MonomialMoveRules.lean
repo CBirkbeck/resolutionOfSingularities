@@ -86,7 +86,7 @@ theorem monomialStep_eq_concat (hinv : IsoInvariance.{u}) (s : MarkedBlowupData 
     (h : StepOK s) :
     monomialStep hinv s = s.concat (monomialOneStep s h) hinv := by
   unfold monomialStep monomialOneStep
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 theorem monomialStep_length (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p I m E)
     (h : StepOK s) :
@@ -106,7 +106,7 @@ theorem stalls_iff_not_stepOK (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p
     show (monomialStep hinv (monomialIterate hinv s n)).length
         = (monomialIterate hinv s n).length
     unfold monomialStep
-    rw [dif_neg h]
+    rw [dite_eq_right h]
 
 theorem monomialStep_obj_succ (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p I m E)
     (h : StepOK s) :
@@ -275,7 +275,7 @@ private theorem monomialStep_obj_of_le {p : X ⟶ Spec (CommRingCat.of k)}
     exact MarkedBlowupData.concat_obj_le d (MarkedBlowupData.monomialOneStep d h) hinv hi
   · have hs : MarkedBlowupData.monomialStep hinv d = d := by
       unfold MarkedBlowupData.monomialStep
-      rw [dif_neg h]
+      rw [dite_eq_right h]
     rw [hs]
 
 private theorem length_le_monomialStep_length {p : X ⟶ Spec (CommRingCat.of k)}
@@ -287,7 +287,7 @@ private theorem length_le_monomialStep_length {p : X ⟶ Spec (CommRingCat.of k)
     omega
   · have hs : MarkedBlowupData.monomialStep hinv d = d := by
       unfold MarkedBlowupData.monomialStep
-      rw [dif_neg h]
+      rw [dite_eq_right h]
     exact le_of_eq (by rw [hs])
 
 private theorem monomialIterate_length_le_and_obj_eq {p : X ⟶ Spec (CommRingCat.of k)}
@@ -361,7 +361,7 @@ private theorem isPrefix_monomialIterate_succ {p : X ⟶ Spec (CommRingCat.of k)
   · have hs : MarkedBlowupData.monomialStep hinv (MarkedBlowupData.monomialIterate hinv s j)
         = MarkedBlowupData.monomialIterate hinv s j := by
       unfold MarkedBlowupData.monomialStep
-      rw [dif_neg h]
+      rw [dite_eq_right h]
     rw [MarkedBlowupData.monomialIterate_succ, hs]
     exact MarkedBlowupData.IsPrefix.refl _
 
@@ -570,7 +570,7 @@ private theorem monomialStep_center_of_lt {p : X ⟶ Spec (CommRingCat.of k)}
       (MarkedBlowupData.monomialStep_eq_concat hinv d h) e
   · have hs : MarkedBlowupData.monomialStep hinv d = d := by
       unfold MarkedBlowupData.monomialStep
-      rw [dif_neg h]
+      rw [dite_eq_right h]
     have key : ∀ D : MarkedBlowupData p I m E, D = d →
         ∀ eD : D.obj i = d.obj i, D.center i = (d.center i).comap (eqToHom eD) := by
       rintro D rfl eD

@@ -19,10 +19,13 @@ variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] 
   [IsScalarTower k K' K''] [FaithfulSMul k K''] {T : K''} {E : Subalgebra k K''}
   [GradedRing (weightSubmodule (K' := K') T E)]
 
+omit [FaithfulSMul k K''] in
 theorem isUpwardClosed_mem (g : K'') : IsUpwardClosed (fun A : Subalgebra k K'' => g ∈ A) := fun _ _ h hA => h hA
 
+omit [FaithfulSMul k K''] in
 theorem isUpwardClosed_isUnitIn (g : K'') : IsUpwardClosed (fun A : Subalgebra k K'' => IsUnitIn A g) := fun _ _ h hA => IsUpwardClosed.mono h hA
 
+omit [FaithfulSMul k K''] in
 theorem isUpwardClosed_mem_spanIn (G : Set K'') (g : K'') : IsUpwardClosed (fun A : Subalgebra k K'' => g ∈ spanIn A G) :=
   fun _ _ h hA => AwayLocalization.spanIn_mono h G hA
 
@@ -54,6 +57,7 @@ theorem hasBasicOpenNeighborhood_mem_spanIn {mm : Ideal E} (hm : IsGradedMaximal
   rw [this]
   exact AwayLocalization.mul_mem_submodule (AwayLocalization.inv_mem_away E _) (AwayLocalization.spanIn_mono (AwayLocalization.le_away E _) G hat)
 
+omit [FaithfulSMul k K''] in
 theorem mem_spanIn_homogeneousElemsOf_of_mem {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) {b : E} (hb : b ∈ mm) :
     (b : K'') ∈ spanIn E (homogeneousElemsOf (K' := K') (T := T) mm) := by
   have hb' : b ∈ (mm.homogeneousCore (weightSubmodule (K' := K') T E)).toIdeal := by
@@ -63,6 +67,7 @@ theorem mem_spanIn_homogeneousElemsOf_of_mem {mm : Ideal E} (hm : IsGradedMaxima
   rintro _ ⟨⟨w, hw⟩, hwm, rfl⟩
   exact ⟨w, rfl, hw, hwm⟩
 
+omit [FaithfulSMul k K''] in
 theorem mem_spanIn_away_iff_mem {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) {G : Set K''}
     (hG : G ⊆ homogeneousElemsOf (K' := K') (T := T) mm) {Tf : Set K''}
     (hTf : spanIn E Tf = spanIn E (homogeneousElemsOf (K' := K') (T := T) mm)) {s : E} (hsm : s ∉ mm)

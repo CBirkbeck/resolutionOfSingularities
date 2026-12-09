@@ -59,7 +59,7 @@ theorem wittResidue_evalLaurent_ne_zero (hC : UntiltFieldIsValued V) (S : Polydi
   have hfP : S.f ∈ P.R := laurentSubalgebra_le_support hC S (hRaL S.fT)
   have h2 := S.fP
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm at h2
-  rw [dif_pos hfP] at h2
+  rw [dite_eq_left hfP] at h2
   have h3 : untiltFieldNorm V P.ξ (P.η ⟨S.f, hfP⟩) = 1 := by exact_mod_cast h2
   have h4 : P.η ⟨S.f, hfP⟩ = _ := h1
   rw [h4, LaurentExpansion.untiltFieldNorm_algebraMap_mk hC P.dist] at h3

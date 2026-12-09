@@ -48,16 +48,16 @@ theorem isLogCoordinateSystem_of_isLogTaylorTranslation (hLogCoordIsPBasis : Log
     have h := isUnitMultiple_mul (isUnitMultiple_of_isUnitIn hmove hk hu) (isUnitMultiple_laurentMonomial c.e (fun i => isUnitMultiple_of_eq_C_mul_one_add_X (Sum.inl i) (hT.1 i)) a)
     rwa [div_mul_cancel₀ _ (laurentMonomial_ne_zero c.e a)] at h
   · rintro (i | i | i)
-    · simp only [logCoordFlags, logCoords, Sum.elim_inl, if_true]
+    · simp only [logCoordFlags, logCoords, Sum.elim_inl, ite_true]
       obtain ⟨a, ha, b, hb', hab⟩ := exists_sub_eq_of_closure_eq_top c.gen (Pi.single i 1)
       refine ⟨_, hMono a ha, _, hMono b hb', ?_⟩
       rw [← laurentMonomial_sub, ← hab, laurentMonomial_single]
-    · simp only [logCoordFlags, logCoords, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, if_false]
+    · simp only [logCoordFlags, logCoords, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, ite_false]
       have : c.y i ∈ nonUnitsIn R := by
         rw [c.maxl]
         exact Submodule.subset_span (Or.inr ⟨i, rfl⟩)
       exact this.1
-    · simp only [logCoordFlags, logCoords, Sum.elim_inr, Bool.false_eq_true, if_false]
+    · simp only [logCoordFlags, logCoords, Sum.elim_inr, Bool.false_eq_true, ite_false]
       have := Desingularization.LogResolution.FFiniteRings.PDegree.isUnitIn_aeval_X_of_isResiduePBasisLift c.dim.1 c.res i
       rw [MvPolynomial.aeval_X] at this
       exact this.1

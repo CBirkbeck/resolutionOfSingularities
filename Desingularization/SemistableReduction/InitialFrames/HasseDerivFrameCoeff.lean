@@ -35,7 +35,7 @@ lemma hasseDeriv_sum_smul {ι : Type*} (s : Finset ι) (I : σ →₀ ℕ) (c : 
   ext J
   rw [coeff_hasseDeriv, map_sum, map_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [coeff_smul, coeff_hasseDeriv, smul_eq_mul]; ring
+  simp only [coeff_smul, coeff_hasseDeriv]; ring
 end
 
 section
@@ -81,7 +81,7 @@ lemma coeff_frameCoeffSeries {g : Desingularization.NonarchimedeanAnalysis.Polyd
     ((coeff I (frameCoeffSeries L g) : L.Kj) : E.Q) = L.ξ a := by
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (extendVars hj (frameCoeff hj g I)) := ha ▸ (L.O_eq a).1 a.2
   show ((frameCoeffSeries L g I : L.Kj) : E.Q) = _
-  rw [frameCoeffSeries, dif_pos hb]
+  rw [frameCoeffSeries, dite_eq_left hb]
   show L.ξ _ = L.ξ a
   congr 1; exact Subtype.ext ha.symm
 

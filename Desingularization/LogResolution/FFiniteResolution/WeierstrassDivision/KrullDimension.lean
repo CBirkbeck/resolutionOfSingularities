@@ -46,7 +46,7 @@ private theorem substAlgHom_congr {σ τ : Type*} {a b : σ → MvPowerSeries τ
 private theorem substAlgHom_C {σ τ : Type*} {a : σ → MvPowerSeries τ Ω} (ha : HasSubst a) (c : Ω) :
     substAlgHom (R := Ω) ha (C c) = C c := by
   have := (substAlgHom (R := Ω) ha).commutes c
-  simpa [MvPowerSeries.algebraMap_apply] using this
+  simp
 
 theorem linearSubst_linearSubst {a : ℕ} (M N : Matrix (Fin a) (Fin a) Ω) (f : MvPowerSeries (Fin a) Ω) :
     linearSubst M (linearSubst N f) = linearSubst (N * M) f := by
@@ -105,7 +105,7 @@ open scoped Classical in
 theorem coeff_rename_embedding {σ τ R : Type*} [CommSemiring R] (e : σ ↪ τ) (p : MvPowerSeries σ R)
     (x : τ →₀ ℕ) :
     coeff x (rename e p) =
-      if h : ∀ t, t ∉ Set.range e → x t = 0 then coeff (x.comapDomain e e.injective.injOn) p else 0 := by
+      if _ : ∀ t, t ∉ Set.range e → x t = 0 then coeff (x.comapDomain e e.injective.injOn) p else 0 := by
   split_ifs with h
   · have hx : Finsupp.embDomain e (x.comapDomain e e.injective.injOn) = x := by
       ext t
@@ -136,28 +136,28 @@ theorem coeff_embedFirstVars_mul_X_last_pow {a : ℕ} (s : MvPowerSeries (Fin a)
       else 0 := by
   rw [X_pow_eq, coeff_mul_monomial, embedFirstVars_eq_rename]
   by_cases h1 : Finsupp.single (Fin.last a) j ≤ m
-  · rw [if_pos h1, mul_one, coeff_rename_embedding]
+  · rw [ite_eq_left h1, mul_one, coeff_rename_embedding]
     by_cases h2 : m (Fin.last a) = j
-    · rw [if_pos h2, dif_pos]
+    · rw [ite_eq_left h2, dite_eq_left]
       · refine congrArg (fun x => coeff x s) ?_
         ext i
-        simp [Finsupp.comapDomain_apply, castLE_le_succ_eq_castSucc, Finsupp.single_apply,
-          (Fin.castSucc_ne_last i), (Fin.castSucc_ne_last i).symm]
+        simp [Finsupp.comapDomain_apply, castLE_le_succ_eq_castSucc, 
+          (Fin.castSucc_ne_last i)]
       · intro t ht
         have : t = Fin.last a := by
           by_contra hne
           exact ht ⟨t.castPred hne, by simp [castLE_le_succ_eq_castSucc]⟩
         subst this
         simp [h2]
-    · rw [if_neg h2, dif_neg]
+    · rw [ite_eq_right h2, dite_eq_right]
       intro H
       have := H (Fin.last a) (by
         rintro ⟨i, hi⟩
-        exact Fin.castSucc_ne_last i (by simpa [castLE_le_succ_eq_castSucc] using hi))
+        exact Fin.castSucc_ne_last i (by simp [castLE_le_succ_eq_castSucc] at hi))
       rw [Finsupp.single_le_iff] at h1
       simp at this
       omega
-  · rw [if_neg h1, if_neg]
+  · rw [ite_eq_right h1, ite_eq_right]
     intro h2
     exact h1 (Finsupp.single_le_iff.2 h2.ge)
 
@@ -168,7 +168,7 @@ theorem eq_sum_coeffLastVar_mul_X_pow {a : ℕ} (r : MvPowerSeries (Fin (a + 1))
   simp_rw [coeff_embedFirstVars_mul_X_last_pow]
   by_cases hlt : m (Fin.last a) < D
   · rw [Finset.sum_eq_single_of_mem (m (Fin.last a)) (Finset.mem_range.2 hlt)
-      (fun j _ hj => if_neg (Ne.symm hj)), if_pos rfl]
+      (fun j _ hj => ite_eq_right (Ne.symm hj)), ite_eq_left rfl]
     show coeff m r = coeff (Finsupp.embDomain Fin.castSuccEmb
       (m.comapDomain Fin.castSucc (Fin.castSucc_injective a).injOn) +
         Finsupp.single (Fin.last a) (m (Fin.last a))) r
@@ -185,10 +185,10 @@ theorem eq_sum_coeffLastVar_mul_X_pow {a : ℕ} (r : MvPowerSeries (Fin (a + 1))
       rw [Finsupp.add_apply]
       have : (Fin.castSucc i : Fin (a + 1)) = Fin.castSuccEmb i := rfl
       rw [this, Finsupp.embDomain_apply_self]
-      simp [Finsupp.single_apply, (Fin.castSucc_ne_last i).symm]
+      simp
   · rw [Finset.sum_eq_zero, hr m (by omega)]
     intro j hj
-    rw [if_neg]
+    rw [ite_eq_right]
     have := Finset.mem_range.1 hj
     omega
 
@@ -204,7 +204,7 @@ theorem memIntegralSubstSeries_embedFirstVars {d a : ℕ} (h : d ≤ a) {g : MvP
   · rw [coeff_substPoint]
     congr 1
     funext n
-    rw [coeff_rename_embedding, dif_pos]
+    rw [coeff_rename_embedding, dite_eq_left]
     · congr 4
       ext x
       rcases x with i | i <;> simp [Finsupp.comapDomain_apply]
@@ -217,7 +217,7 @@ theorem memIntegralSubstSeries_embedFirstVars {d a : ℕ} (h : d ≤ a) {g : MvP
         exact ht ⟨Sum.inr j, rfl⟩
   · symm
     refine (tsum_congr fun n => ?_).trans tsum_zero
-    rw [coeff_rename_embedding, dif_neg]
+    rw [coeff_rename_embedding, dite_eq_right]
     · simp
     · intro H
       apply hm
@@ -271,7 +271,7 @@ theorem primeChainLengthLE_of_isIntegral [Algebra R S] [Algebra.IsIntegral R S] 
   have hmono : StrictMono (PrimeSpectrum.comap (algebraMap R S)) := by
     intro P Q hPQ
     have h1 : P.asIdeal < Q.asIdeal := hPQ
-    have h2 := Ideal.IsIntegral.comap_lt_comap (R := R) h1
+    have h2 := Ideal.IsIntegral.under_lt_under (R := R) h1
     exact h2
   simpa using h (p.map _ hmono)
 
@@ -293,7 +293,7 @@ theorem primeChainLengthLE_zero_of_isField (h : IsField R) : PrimeChainLengthLE 
   by_contra hne
   have hpos : 0 < p.length := by omega
   have hlt : p (Fin.castSucc ⟨0, hpos⟩) < p (Fin.succ ⟨0, hpos⟩) := p.step ⟨0, hpos⟩
-  obtain ⟨-, x, hx1, hx0⟩ := SetLike.lt_iff_le_and_exists.mp
+  obtain ⟨-, x, hx1, hx0⟩ := IsConcreteLE.lt_iff_le_and_exists.mp
     (show (p (Fin.castSucc ⟨0, hpos⟩)).asIdeal < (p (Fin.succ ⟨0, hpos⟩)).asIdeal from hlt)
   have hx : x ≠ 0 := fun h0 => hx0 (h0 ▸ zero_mem _)
   obtain ⟨y, hy⟩ := h.mul_inv_cancel hx
@@ -306,7 +306,7 @@ theorem primeChainLengthLE_succ {n : ℕ} (H : ∀ f : R, f ≠ 0 → PrimeChain
   by_contra hne
   have hpos : 0 < p.length := by omega
   have hlt : p (Fin.castSucc ⟨0, hpos⟩) < p (Fin.succ ⟨0, hpos⟩) := p.step ⟨0, hpos⟩
-  obtain ⟨-, x, hx1, hx0⟩ := SetLike.lt_iff_le_and_exists.mp
+  obtain ⟨-, x, hx1, hx0⟩ := IsConcreteLE.lt_iff_le_and_exists.mp
     (show (p (Fin.castSucc ⟨0, hpos⟩)).asIdeal < (p (Fin.succ ⟨0, hpos⟩)).asIdeal from hlt)
   have hx : x ≠ 0 := fun h0 => hx0 (h0 ▸ zero_mem _)
   let I := Ideal.span {x}
@@ -353,17 +353,21 @@ section
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω]
   {F₁ : Subfield Ω}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem memSubstSeries_of_memIntegralSubstSeries {a : ℕ} {f : MvPowerSeries (Fin a) Ω} (hf : MemIntegralSubstSeries F₁ f) : MemSubstSeries F₁ f :=
   ⟨1, f, hf, by simp⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem memSubstSeries_smul {a : ℕ} (c : Ω) {f : MvPowerSeries (Fin a) Ω} (hf : MemSubstSeries F₁ f) : MemSubstSeries F₁ (c • f) := by
   obtain ⟨c', g, hg, rfl⟩ := hf
   exact ⟨c * c', g, hg, by rw [smul_smul]⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem map_coe_mul {a : ℕ} (A B : Matrix (Fin a) (Fin a) F₁) :
     (A * B).map ((↑) : F₁ → Ω) = A.map ((↑) : F₁ → Ω) * B.map ((↑) : F₁ → Ω) :=
   Matrix.map_mul (f := F₁.subtype)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem map_coe_one {a : ℕ} : (1 : Matrix (Fin a) (Fin a) F₁).map ((↑) : F₁ → Ω) = 1 :=
   Matrix.map_one _ (by simp) (by simp)
 
@@ -378,12 +382,15 @@ noncomputable def linearChangeInclRingHom {d a : ℕ} (h : d ≤ a) (A : Matrix 
   map_zero' := Subtype.ext (by simp)
   map_add' x y := Subtype.ext (by simp)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem coe_linearChangeInclRingHom_apply {d a : ℕ} (h : d ≤ a) (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A) (x : substSeries F₁ hS d) :
     (linearChangeInclRingHom hS hLin h A hA x : MvPowerSeries (Fin a) Ω) = linearSubst (A.map (↑)) (embedFirstVars h x.1) := rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem linearChangeInclRingHom_refl_one_apply {a : ℕ} (x : substSeries F₁ hS a) : linearChangeInclRingHom hS hLin le_rfl 1 isUnit_one x = x :=
   Subtype.ext (by rw [coe_linearChangeInclRingHom_apply, map_coe_one, linearSubst_one, embedFirstVars_refl])
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] hLin in
 theorem isField_substSeries_zero : IsField (substSeries F₁ hS 0) := by
   have hC : ∀ x : substSeries F₁ hS 0, (x : MvPowerSeries (Fin 0) Ω) = C (constantCoeff (x : MvPowerSeries (Fin 0) Ω)) := by
     intro x
@@ -403,8 +410,10 @@ theorem isField_substSeries_zero : IsField (substSeries F₁ hS 0) := by
     show (x : MvPowerSeries (Fin 0) Ω) * C c⁻¹ = 1
     rw [hC x, ← map_mul, mul_inv_cancel₀ hc, map_one]
 
-theorem primeChainLengthLE_substSeries_zero : PrimeChainLengthLE (substSeries F₁ hS 0) 0 := primeChainLengthLE_zero_of_isField (isField_substSeries_zero hS hLin)
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] hLin in
+theorem primeChainLengthLE_substSeries_zero : PrimeChainLengthLE (substSeries F₁ hS 0) 0 := primeChainLengthLE_zero_of_isField (isField_substSeries_zero hS)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_finite_generators_mod_of_ne_zero (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) {a : ℕ} (f : substSeries F₁ hS (a + 1)) (hf : f ≠ 0) :
     ∃ (B : Matrix (Fin (a + 1)) (Fin (a + 1)) F₁) (hB' : IsUnit B) (n : ℕ) (w : Fin n → substSeries F₁ hS (a + 1)),
       ∀ r : substSeries F₁ hS (a + 1), ∃ (q : substSeries F₁ hS (a + 1)) (b : Fin n → substSeries F₁ hS a),
@@ -435,13 +444,14 @@ theorem exists_finite_generators_mod_of_ne_zero (hC : ContainsConstantsAndVariab
   rw [Finset.sum_range]
   simp only [smul_mul_assoc, mul_smul_comm, smul_smul, mul_comm c cr]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_ringHom_finite_quotient_span_singleton (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) {a : ℕ} (f : substSeries F₁ hS (a + 1))
     (hf : f ≠ 0) :
     ∃ ψ : substSeries F₁ hS a →+* substSeries F₁ hS (a + 1), ((Ideal.Quotient.mk (Ideal.span {f})).comp ψ).Finite := by
   classical
   obtain ⟨B, hB', n, w, hK⟩ := exists_finite_generators_mod_of_ne_zero hS hLin hC hDiv hPrep f hf
   refine ⟨linearChangeInclRingHom hS hLin (Nat.le_succ a) B hB', ?_⟩
-  letI : Algebra (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
+  let : Algebra (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
     ((Ideal.Quotient.mk (Ideal.span {f})).comp (linearChangeInclRingHom hS hLin (Nat.le_succ a) B hB')).toAlgebra
   show Module.Finite _ _
   refine ⟨⟨Finset.univ.image (fun i => Ideal.Quotient.mk (Ideal.span {f}) (w i)), ?_⟩⟩
@@ -458,6 +468,7 @@ theorem exists_ringHom_finite_quotient_span_singleton (hC : ContainsConstantsAnd
   rw [this]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span (by simp))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isNoetherianRing_substSeries (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) :
     ∀ a, IsNoetherianRing (substSeries F₁ hS a) := by
   intro a
@@ -467,7 +478,7 @@ theorem isNoetherianRing_substSeries (hC : ContainsConstantsAndVariables F₁) (
     by_cases hI : I = ⊥
     · rw [hI]; exact Submodule.fg_bot
     · obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hI
-      obtain ⟨y, hy⟩ := (isField_substSeries_zero hS hLin).mul_inv_cancel hx0
+      obtain ⟨y, hy⟩ := (isField_substSeries_zero hS).mul_inv_cancel hx0
       have : I = ⊤ := Ideal.eq_top_of_isUnit_mem I hx ⟨⟨x, y, hy, by rw [mul_comm]; exact hy⟩, rfl⟩
       rw [this]
       exact Module.finite_def.mp inferInstance
@@ -477,18 +488,19 @@ theorem isNoetherianRing_substSeries (hC : ContainsConstantsAndVariables F₁) (
     · rw [hI]; exact Submodule.fg_bot
     obtain ⟨f, hfI, hf0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hI
     obtain ⟨ψ, hψ⟩ := exists_ringHom_finite_quotient_span_singleton hS hLin hC hDiv hPrep f hf0
-    letI : Algebra (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
+    let : Algebra (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
       ((Ideal.Quotient.mk (Ideal.span {f})).comp ψ).toAlgebra
-    haveI : Module.Finite (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) := hψ
-    haveI : IsNoetherian (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
+    have : Module.Finite (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) := hψ
+    have : IsNoetherian (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
       isNoetherian_of_isNoetherianRing_of_finite _ _
-    haveI : IsNoetherianRing (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
+    have : IsNoetherianRing (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
       isNoetherian_of_tower (substSeries F₁ hS a) inferInstance
     refine Ideal.fg_of_fg_map_of_fg_inf_ker_of_surjective (f := Ideal.Quotient.mk (Ideal.span {f}))
       (IsNoetherian.noetherian _) ?_ Ideal.Quotient.mk_surjective
     rw [Ideal.mk_ker, inf_eq_right.mpr ((Ideal.span_singleton_le_iff_mem I).mpr hfI)]
     exact Submodule.fg_span_singleton f
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem hasDimension_of_linearChangeInclRingHom {a d : ℕ} (q : Ideal (substSeries F₁ hS a)) (h : d ≤ a) (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A)
     (hinj : ∀ x : substSeries F₁ hS d, linearChangeInclRingHom hS hLin h A hA x ∈ q → x = 0)
     {ι : Type u} [Fintype ι] (w : ι → substSeries F₁ hS a)
@@ -509,6 +521,7 @@ theorem hasDimension_of_linearChangeInclRingHom {a d : ℕ} (q : Ideal (substSer
     refine Finset.sum_congr rfl fun j hj => ?_
     rw [(Finset.mem_filter.mp hj).2]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_linearChangeInclRingHom_of_hasDimension {a d : ℕ} {q : Ideal (substSeries F₁ hS a)} (hd : HasDimension hS q d) :
     ∃ (h : d ≤ a) (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A),
       (∀ x : substSeries F₁ hS d, linearChangeInclRingHom hS hLin h A hA x ∈ q → x = 0) ∧
@@ -522,6 +535,7 @@ theorem exists_linearChangeInclRingHom_of_hasDimension {a d : ℕ} {q : Ideal (s
   simp only [hyx] at hf
   exact hf
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_injective_finite_of_hasDimension {a d : ℕ} {q : Ideal (substSeries F₁ hS a)} (hd : HasDimension hS q d) :
     ∃ φ : substSeries F₁ hS d →+* substSeries F₁ hS a ⧸ q, Function.Injective φ ∧ φ.Finite := by
   classical
@@ -530,7 +544,7 @@ theorem exists_injective_finite_of_hasDimension {a d : ℕ} {q : Ideal (substSer
   · rw [injective_iff_map_eq_zero]
     intro x hx
     exact hinj x (Ideal.Quotient.eq_zero_iff_mem.mp hx)
-  · letI := ((Ideal.Quotient.mk q).comp (linearChangeInclRingHom hS hLin h A hA)).toAlgebra
+  · let := ((Ideal.Quotient.mk q).comp (linearChangeInclRingHom hS hLin h A hA)).toAlgebra
     show Module.Finite _ _
     refine ⟨⟨s.image (Ideal.Quotient.mk q), ?_⟩⟩
     rw [eq_top_iff]
@@ -544,23 +558,25 @@ theorem exists_injective_finite_of_hasDimension {a d : ℕ} {q : Ideal (substSer
     rw [map_mul]
     exact Submodule.smul_mem _ (b x) (Submodule.subset_span (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hx)))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isMaximal_of_hasDimension_zero {a : ℕ} (q : Ideal (substSeries F₁ hS a)) (hq : q.IsPrime) (hd : HasDimension hS q 0) : q.IsMaximal := by
   obtain ⟨φ, -, hfin⟩ := exists_injective_finite_of_hasDimension hS hLin hd
-  letI := φ.toAlgebra
-  haveI : Module.Finite (substSeries F₁ hS 0) (substSeries F₁ hS a ⧸ q) := hfin
-  haveI := hq
-  exact Ideal.Quotient.maximal_of_isField q (isField_of_isIntegral_of_isField' (R := substSeries F₁ hS 0) (S := substSeries F₁ hS a ⧸ q) (isField_substSeries_zero hS hLin))
+  let := φ.toAlgebra
+  have : Module.Finite (substSeries F₁ hS 0) (substSeries F₁ hS a ⧸ q) := hfin
+  have := hq
+  exact Ideal.Quotient.maximal_of_isField q (isField_of_isIntegral_of_isField' (R := substSeries F₁ hS 0) (S := substSeries F₁ hS a ⧸ q) (isField_substSeries_zero hS))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem primeChainLengthLE_substSeries (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) :
     ∀ d, PrimeChainLengthLE (substSeries F₁ hS d) d := by
   intro d
   induction d with
-  | zero => exact primeChainLengthLE_substSeries_zero hS hLin
+  | zero => exact primeChainLengthLE_substSeries_zero hS
   | succ d ih =>
     refine primeChainLengthLE_succ fun f hf => ?_
     obtain ⟨ψ, hψ⟩ := exists_ringHom_finite_quotient_span_singleton hS hLin hC hDiv hPrep f hf
-    letI := ((Ideal.Quotient.mk (Ideal.span {f})).comp ψ).toAlgebra
-    haveI : Module.Finite (substSeries F₁ hS d) (substSeries F₁ hS (d + 1) ⧸ Ideal.span {f}) := hψ
+    let := ((Ideal.Quotient.mk (Ideal.span {f})).comp ψ).toAlgebra
+    have : Module.Finite (substSeries F₁ hS d) (substSeries F₁ hS (d + 1) ⧸ Ideal.span {f}) := hψ
     exact primeChainLengthLE_of_isIntegral ih
 
 local instance instIsDomainMvPowerSeriesFin (i : ℕ) : IsDomain (MvPowerSeries (Fin i) Ω) := NoZeroDivisors.to_isDomain _
@@ -569,17 +585,19 @@ noncomputable def primeKerZeroLastVars (d i : ℕ) (hi : i ≤ d) : PrimeSpectru
   ⟨RingHom.ker (((killCompl (R := Ω) (Fin.castLEEmb hi)).toRingHom).comp (substSeries F₁ hS d).subtype),
     RingHom.ker_isPrime _⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] hLin in
 theorem mem_primeKerZeroLastVars {d i : ℕ} (hi : i ≤ d) (x : substSeries F₁ hS d) :
     x ∈ (primeKerZeroLastVars hS d i hi).asIdeal ↔ killCompl (R := Ω) (Fin.castLEEmb hi) x.1 = 0 := by
   simp [primeKerZeroLastVars]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] hLin in
 theorem primeKerZeroLastVars_succ_lt (hC : ContainsConstantsAndVariables F₁) {d i : ℕ} (hi : i < d) :
     primeKerZeroLastVars hS d (i + 1) hi < primeKerZeroLastVars hS d i hi.le := by
   classical
   rw [← PrimeSpectrum.asIdeal_lt_asIdeal]
   let Xi : substSeries F₁ hS d := ⟨X ⟨i, hi⟩, memSubstSeries_of_memIntegralSubstSeries ((hC d).2.2 _)⟩
-  refine SetLike.lt_iff_le_and_exists.mpr ⟨fun x hx => ?_, Xi, ?_, ?_⟩
-  · rw [mem_primeKerZeroLastVars hS hLin] at hx ⊢
+  refine IsConcreteLE.lt_iff_le_and_exists.mpr ⟨fun x hx => ?_, Xi, ?_, ?_⟩
+  · rw [mem_primeKerZeroLastVars hS] at hx ⊢
     have : killCompl (R := Ω) (Fin.castLEEmb hi.le) x.1 =
         killCompl (R := Ω) (Fin.castLEEmb (Nat.le_succ i))
           (killCompl (R := Ω) (Fin.castLEEmb (show i + 1 ≤ d from hi)) x.1) := by
@@ -590,13 +608,13 @@ theorem primeKerZeroLastVars_succ_lt (hC : ContainsConstantsAndVariables F₁) {
         ← Finsupp.mapDomain_comp]
       congr 1
     rw [this, hx, map_zero]
-  · rw [mem_primeKerZeroLastVars hS hLin]
+  · rw [mem_primeKerZeroLastVars hS]
     exact killCompl_X_eq_zero (by
       rintro ⟨j, hj⟩
       have := congrArg Fin.val hj
       simp at this
       omega)
-  · rw [mem_primeKerZeroLastVars hS hLin]
+  · rw [mem_primeKerZeroLastVars hS]
     have e : (⟨i, hi⟩ : Fin d) = Fin.castLEEmb (show i + 1 ≤ d from hi) ⟨i, Nat.lt_succ_self i⟩ := rfl
     show killCompl (R := Ω) (Fin.castLEEmb (show i + 1 ≤ d from hi)) (X ⟨i, hi⟩) ≠ 0
     rw [e, killCompl_X]
@@ -604,18 +622,20 @@ theorem primeKerZeroLastVars_succ_lt (hC : ContainsConstantsAndVariables F₁) {
     have := congrArg (coeff (Finsupp.single (⟨i, Nat.lt_succ_self i⟩ : Fin (i + 1)) 1)) h
     simp [coeff_X] at this
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] hLin in
 theorem exists_ltSeries_substSeries_length_eq (hC : ContainsConstantsAndVariables F₁) (d : ℕ) :
     ∃ p : LTSeries (PrimeSpectrum (substSeries F₁ hS d)), p.length = d := by
   refine ⟨LTSeries.mk d (fun j => primeKerZeroLastVars hS d (d - j) (Nat.sub_le _ _)) ?_, rfl⟩
   rw [Fin.strictMono_iff_lt_succ]
   intro j
   have h1 : d - (j.succ : ℕ) < d := by have := j.2; simp; omega
-  have := primeKerZeroLastVars_succ_lt hS hLin hC (d := d) (i := d - (j.succ : ℕ)) h1
+  have := primeKerZeroLastVars_succ_lt hS hC (d := d) (i := d - (j.succ : ℕ)) h1
   convert this using 2
   have := j.2
   simp
   omega
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem hasDimension_unique (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) {a : ℕ} (q : Ideal (substSeries F₁ hS a))
     (d d' : ℕ) (h1 : HasDimension hS q d) (h2 : HasDimension hS q d') : d = d' := by
   have key2 : ∀ e e' : ℕ, HasDimension hS q e → HasDimension hS q e' → e' ≤ e := by
@@ -623,24 +643,26 @@ theorem hasDimension_unique (hC : ContainsConstantsAndVariables F₁) (hDiv : We
     obtain ⟨φ, -, hφ⟩ := exists_injective_finite_of_hasDimension hS hLin he
     obtain ⟨φ', hinj', hφ'⟩ := exists_injective_finite_of_hasDimension hS hLin he'
     have hb : PrimeChainLengthLE (substSeries F₁ hS a ⧸ q) e := by
-      letI := φ.toAlgebra
-      haveI : Module.Finite (substSeries F₁ hS e) (substSeries F₁ hS a ⧸ q) := hφ
+      let := φ.toAlgebra
+      have : Module.Finite (substSeries F₁ hS e) (substSeries F₁ hS a ⧸ q) := hφ
       exact primeChainLengthLE_of_isIntegral (primeChainLengthLE_substSeries hS hLin hC hDiv hPrep e)
-    obtain ⟨p, hp⟩ := exists_ltSeries_substSeries_length_eq hS hLin hC e'
+    obtain ⟨p, hp⟩ := exists_ltSeries_substSeries_length_eq hS hC e'
     obtain ⟨p', hp'⟩ : ∃ p' : LTSeries (PrimeSpectrum (substSeries F₁ hS a ⧸ q)), p'.length = p.length := by
-      letI := φ'.toAlgebra
-      haveI : Module.Finite (substSeries F₁ hS e') (substSeries F₁ hS a ⧸ q) := hφ'
+      let := φ'.toAlgebra
+      have : Module.Finite (substSeries F₁ hS e') (substSeries F₁ hS a ⧸ q) := hφ'
       exact exists_ltSeries_length_eq_of_isIntegral hinj' p
     have := hb p'
     omega
   exact le_antisymm (key2 _ _ h2 h1) (key2 _ _ h1 h2)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] hLin in
 theorem eq_bot_of_isPrime_substSeries_zero (q : Ideal (substSeries F₁ hS 0)) (hq : q.IsPrime) : q = ⊥ := by
   by_contra hq0
   obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hq0
-  obtain ⟨y, hy⟩ := (isField_substSeries_zero hS hLin).mul_inv_cancel hx0
+  obtain ⟨y, hy⟩ := (isField_substSeries_zero hS).mul_inv_cancel hx0
   exact hq.ne_top (Ideal.eq_top_of_isUnit_mem q hx ⟨⟨x, y, hy, by rw [mul_comm]; exact hy⟩, rfl⟩)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_hasDimension_of_isPrime (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) :
     ∀ (a : ℕ) (q : Ideal (substSeries F₁ hS a)), q.IsPrime → ∃ d, HasDimension hS q d := by
   have hbot : ∀ (a : ℕ) (q : Ideal (substSeries F₁ hS a)), q = ⊥ → HasDimension hS q a := by
@@ -655,7 +677,7 @@ theorem exists_hasDimension_of_isPrime (hC : ContainsConstantsAndVariables F₁)
   induction a with
   | zero =>
     intro q hq
-    exact ⟨0, hbot 0 q (eq_bot_of_isPrime_substSeries_zero hS hLin q hq)⟩
+    exact ⟨0, hbot 0 q (eq_bot_of_isPrime_substSeries_zero hS q hq)⟩
   | succ a ih =>
     intro q hq
     by_cases hq0 : q = ⊥
@@ -663,7 +685,7 @@ theorem exists_hasDimension_of_isPrime (hC : ContainsConstantsAndVariables F₁)
     obtain ⟨f, hfq, hf0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hq0
     obtain ⟨B, hB', n, w, hK⟩ := exists_finite_generators_mod_of_ne_zero hS hLin hC hDiv hPrep f hf0
     set ψ := linearChangeInclRingHom hS hLin (Nat.le_succ a) B hB' with hψ
-    haveI := hq
+    have := hq
     obtain ⟨d, hd⟩ := ih (q.comap ψ) (Ideal.comap_isPrime _ _)
     obtain ⟨h', A', hA', hinj', s', hs'⟩ := exists_linearChangeInclRingHom_of_hasDimension hS hLin hd
     have hM : IsUnit (blockDiagOne A' * B) := (isUnit_blockDiagOne A' hA').mul hB'
@@ -705,9 +727,11 @@ open Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalizatio
 
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem noetherianOfBase_of_isCoefficientField (F₁ : Subfield Ω) (_hF : IsCoefficientField F₁) : NoetherianOfBase F₁ := fun hS hB =>
   isNoetherianRing_substSeries hS hB.2.2.2.2.2.2.2.2 hB.1 hB.2.2.2.2.2.1 hB.2.2.2.2.2.2.2.1
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem hasDimensionPropertiesOfNoetherian_of_isCoefficientField (F₁ : Subfield Ω) (_hF : IsCoefficientField F₁) : HasDimensionPropertiesOfNoetherian F₁ := fun hS hB _ =>
   ⟨fun a q hq => exists_hasDimension_of_isPrime hS hB.2.2.2.2.2.2.2.2 hB.1 hB.2.2.2.2.2.1 hB.2.2.2.2.2.2.2.1 a q hq,
    fun _ q d d' _ h1 h2 =>

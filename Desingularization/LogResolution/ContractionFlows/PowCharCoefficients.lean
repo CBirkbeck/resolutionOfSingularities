@@ -10,6 +10,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime]
   [CharP P p]
 
+omit [IsUltrametricDist P] in
 lemma mvPolynomial_pow_char_eq_sum (T : MvPolynomial (Fin j) P) :
     T ^ p = ∑ I ∈ T.support, MvPolynomial.monomial (p • I) (MvPolynomial.coeff I T ^ p) := by
   conv_lhs => rw [T.as_sum]
@@ -17,6 +18,7 @@ lemma mvPolynomial_pow_char_eq_sum (T : MvPolynomial (Fin j) P) :
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [MvPolynomial.monomial_pow]
 
+omit [IsUltrametricDist P] in
 lemma mvPolynomial_coeff_smul_pow_char (T : MvPolynomial (Fin j) P) (I : Fin j →₀ ℕ) :
     MvPolynomial.coeff (p • I) (T ^ p) = MvPolynomial.coeff I T ^ p := by
   classical
@@ -25,27 +27,29 @@ lemma mvPolynomial_coeff_smul_pow_char (T : MvPolynomial (Fin j) P) (I : Fin j �
     smul_right_injective _ hp.out.ne_zero
   by_cases hI : I ∈ T.support
   · rw [Finset.sum_eq_single I]
-    · rw [MvPolynomial.coeff_monomial, if_pos rfl]
+    · rw [MvPolynomial.coeff_monomial, ite_eq_left rfl]
     · intro J _ hJ
-      rw [MvPolynomial.coeff_monomial, if_neg (fun h => hJ (hinj h))]
+      rw [MvPolynomial.coeff_monomial, ite_eq_right (fun h => hJ (hinj h))]
     · intro h
       exact absurd hI h
   · rw [MvPolynomial.notMem_support_iff.1 hI, zero_pow hp.out.ne_zero]
     refine Finset.sum_eq_zero fun J hJ => ?_
-    rw [MvPolynomial.coeff_monomial, if_neg]
+    rw [MvPolynomial.coeff_monomial, ite_eq_right]
     intro h
     rw [hinj h] at hJ
     exact hI hJ
 
+omit [IsUltrametricDist P] in
 lemma mvPolynomial_coeff_pow_char_eq_zero_of_ne_smul (T : MvPolynomial (Fin j) P) {K : Fin j →₀ ℕ} (hK : ¬∃ I, K = p • I) :
     MvPolynomial.coeff K (T ^ p) = 0 := by
   classical
   rw [mvPolynomial_pow_char_eq_sum, MvPolynomial.coeff_sum]
   refine Finset.sum_eq_zero fun J _ => ?_
-  rw [MvPolynomial.coeff_monomial, if_neg]
+  rw [MvPolynomial.coeff_monomial, ite_eq_right]
   intro h
   exact hK ⟨J, h.symm⟩
 
+omit [IsUltrametricDist P] in
 lemma coeff_pow_char_eq_coeff_truncBox_pow (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (K : Fin j →₀ ℕ) :
     coeff K (H ^ p) = MvPolynomial.coeff K (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.truncBox K.degree H ^ p) := by
   have := Desingularization.LogResolution.FiberSystems.ArtinSchreierTower.charP_polydiscSeries (j := j) (P := P) p
@@ -58,8 +62,9 @@ lemma coeff_pow_char_eq_coeff_truncBox_pow (H : Desingularization.Nonarchimedean
         _ ≤ (K.degree + 1) * p := Nat.le_mul_of_pos_right _ (by omega)), add_zero,
     ← MvPolynomial.coe_pow, MvPolynomial.coeff_coe]
 
+omit [IsUltrametricDist P] in
 lemma coeff_smul_pow_char (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) : coeff (p • I) (H ^ p) = coeff I H ^ p := by
-  rw [coeff_pow_char_eq_coeff_truncBox_pow, mvPolynomial_coeff_smul_pow_char, ← MvPolynomial.coeff_coe, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_truncBox, if_pos]
+  rw [coeff_pow_char_eq_coeff_truncBox_pow, mvPolynomial_coeff_smul_pow_char, ← MvPolynomial.coeff_coe, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_truncBox, ite_eq_left]
   rw [Finsupp.le_def]
   intro m
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boxExponent, Finsupp.equivFunOnFinite_symm_apply_apply]
@@ -67,11 +72,13 @@ lemma coeff_smul_pow_char (H : Desingularization.NonarchimedeanAnalysis.Polydisc
   rw [Finsupp.smul_apply, smul_eq_mul]
   exact Nat.le_mul_of_pos_left _ hp.out.pos
 
+omit [IsUltrametricDist P] in
 lemma coeff_pow_char_eq_zero_of_ne_smul (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) {K : Fin j →₀ ℕ} (hK : ¬∃ I, K = p • I) : coeff K (H ^ p) = 0 := by
   rw [coeff_pow_char_eq_coeff_truncBox_pow, mvPolynomial_coeff_pow_char_eq_zero_of_ne_smul _ hK]
 
 variable [IsAlgClosed P]
 
+omit [IsUltrametricDist P] in
 theorem exists_pow_char_eq_of_formalPartialDeriv_eq_zero {G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hG : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs G) (hpd : ∀ m, Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m G = 0) :
     ∃ G₁ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs G₁ ∧ G₁ ^ p = G := by
   classical

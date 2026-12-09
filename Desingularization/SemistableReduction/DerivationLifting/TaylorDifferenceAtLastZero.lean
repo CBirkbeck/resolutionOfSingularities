@@ -19,6 +19,7 @@ omit [CharP Z.E.Q p] in
 lemma norm_baseCoords_le_one (l : Fin (j + 1)) : ‖(Y.T.u l : P)‖ ≤ 1 :=
   (Y.T.opb.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2 l
 
+omit hp in
 lemma constantCoeff_embeddedTaylorCoeffCoordsSubConst (l : Fin (j + 1)) : constantCoeff (embeddedTaylorCoeffCoordsSubConst Z hT l) = 0 := by
   rw [embeddedTaylorCoeffCoordsSubConst, map_sub, taylorEmbeddedBase, constantCoeff_taylorOfPBasis, constantCoeff_C, Z.us_eq.1 l, sub_self]
 

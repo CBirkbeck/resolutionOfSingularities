@@ -18,7 +18,7 @@ theorem isUniversalArtinSchreierSolution_of_reduction {π c β ρ γ κ : P} {H 
     (K2 : PowerSeries.subst e q = PowerSeries.X ^ p - PowerSeries.C γ * PowerSeries.X)
     (K3 : y = PowerSeries.C π * (PowerSeries.subst e g + PowerSeries.C κ + PowerSeries.C ρ * PowerSeries.X)) :
     Desingularization.SemistableReduction.ArtinSchreierDiscs.IsUniversalArtinSchreierSolution p π H e y := by
-  haveI : CharP (PowerSeries P) p := charP_mvPowerSeries (σ := Unit) p
+  have : CharP (PowerSeries P) p := charP_mvPowerSeries (σ := Unit) p
   have hγ0 : γ ≠ 0 := by rintro rfl; rw [zero_mul] at hγ; exact hρ0 hγ.symm
   obtain ⟨h1, h2⟩ := exists_norm_coeff_eq_one_and_coeff_one_ne_zero p hq hq0 he he0 hγ0 K2
   have he0' : MvPowerSeries.constantCoeff e = 0 := he0

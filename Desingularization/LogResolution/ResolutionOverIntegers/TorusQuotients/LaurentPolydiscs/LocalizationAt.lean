@@ -7,6 +7,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_div_iff {R : Subalgebra k K} {a b : K} (hb : IsUnitIn R b) :
     IsUnitIn R (a / b) ↔ IsUnitIn R a := by
   constructor
@@ -16,6 +17,7 @@ theorem isUnitIn_div_iff {R : Subalgebra k K} {a b : K} (hb : IsUnitIn R b) :
   · intro h
     rw [div_eq_mul_inv]; exact NormalAffineChart.IsUnitIn.mul h (NormalAffineChart.IsUnitIn.inv hb)
 
+omit [FaithfulSMul k K] in
 theorem exists_algHom_localizationAt_ker {A : Subalgebra k K} {L : Type u} [Field L] [Algebra k L] (f : A →ₐ[k] L) :
     ∃ η : localizationAt A (RingHom.ker f) →ₐ[k] L,
       (∀ (x : localizationAt A (RingHom.ker f)) (a b : A), f b ≠ 0 → (x : K) = a / b → η x = f a / f b) ∧
@@ -53,6 +55,7 @@ theorem exists_algHom_localizationAt_ker {A : Subalgebra k K} {L : Type u} [Fiel
   rw [hval x a b hfb hx, hx, isUnitIn_div_iff (isUnitIn_localizationAt hb), AwayLocalization.isUnitIn_localizationAt_iff hp, div_eq_zero_iff,
     or_iff_left hfb, hpdef, RingHom.mem_ker, not_not]
 
+omit [FaithfulSMul k K] in
 theorem localizationAt_bot_eq_top {A : Subalgebra k K} {p : Ideal A} (hfr : ∀ x : K, ∃ a ∈ A, ∃ b ∈ A, b ≠ 0 ∧ x = a / b)
     (hp : p = ⊥) : localizationAt A p = ⊤ := by
   refine eq_top_iff.2 fun x _ => ?_
@@ -62,12 +65,14 @@ theorem localizationAt_bot_eq_top {A : Subalgebra k K} {p : Ideal A} (hfr : ∀ 
   rw [hp, Ideal.mem_bot] at h
   exact congrArg Subtype.val h
 
+omit [FaithfulSMul k K] in
 theorem localizationAt_le_localizationAt_of_le {A : Subalgebra k K} {p q : Ideal A} (h : q ≤ p) : localizationAt A p ≤ localizationAt A q := by
   refine Algebra.adjoin_le fun x hx => ?_
   rcases hx with hx | ⟨b, hb, rfl⟩
   · exact le_localizationAt A q hx
   · exact (isUnitIn_localizationAt (fun h' => hb (h h'))).2.2
 
+omit [FaithfulSMul k K] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ normalization A := fun x hx => by
   apply Algebra.subset_adjoin
   show IsIntegral A x

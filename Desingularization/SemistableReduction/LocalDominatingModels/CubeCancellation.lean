@@ -38,6 +38,7 @@ end IsCubeOfComp
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isCubeOfComp_of_familyResults (L : LocalAlgebraInputs k) (_FC : FamilyResults k) : IsCubeOfComp k := by
   intro A B C i h ι κ ι' _ _ _ e v v' N' hb hc hv
   exact ⟨fun a => hc.pos _, algebraicIndependent_of_comp hv hb.gen hc.indep, adjoin_range_eq_top_of_comp hv hc.gen, variety_eq_cubeExtensionSpace_of_isCube_comp L hb hc hv,

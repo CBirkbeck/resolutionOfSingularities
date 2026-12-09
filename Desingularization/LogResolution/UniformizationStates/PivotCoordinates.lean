@@ -49,16 +49,17 @@ lemma IsPeriodicContraction.constantCoeff_coordinates (H : IsPeriodicContraction
   · exact H.constantCoeff_pivotCoordinate
   · rw [map_sub, constantCoeff_C, sub_self]
 
+omit [CharP P p] hp in
 lemma IsPeriodicContraction.coe_endo (H : IsPeriodicContraction p τ a₀) (f : BoundedSeries j P) : ((H.ordP.T f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f := rfl
 
 lemma IsPeriodicContraction.comp_coordinates (H : IsPeriodicContraction p τ a₀) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (H.coordinates m) = H.coordinates m + if m = a₀ then C (constantCoeff (τ a₀)) else 0 := by
   unfold IsPeriodicContraction.coordinates
   by_cases hm : m = a₀
-  · rw [if_pos hm, if_pos hm, ← H.coe_endo, H.ordP.hT, H.divDiff_pivotCoordinate, mul_one]
+  · rw [ite_eq_left hm, ite_eq_left hm, ← H.coe_endo, H.ordP.hT, H.divDiff_pivotCoordinate, mul_one]
     show (H.pivotCoordinate : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) + ((H.ordP.π : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = _
     rw [H.coe_π]
-  · simp only [hm, if_false, add_zero]
+  · simp only [hm, ite_false, add_zero]
     have hz : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (H.decompSeq m 0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := (H.decompSeq m 0).2
     rw [comp_sub_of_hasBoundedCoeffs H.isAdmissibleSubst (norm_nonneg _) H.lt hz (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C, ← H.coe_endo,
       H.ordP.endo_eq_self_of_divDiff_eq_zero (H.divDiff_decompSeq m 0)]
@@ -69,24 +70,24 @@ lemma IsPeriodicContraction.norm_coeff_single_coordinates_sub_shearMatrix_le (H 
   by_cases hm : m = a₀
   · subst hm
     have e : shearMatrix m (fun m => constantCoeff (H.decompSeq m 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) m c = if c = m then 1 else 0 := by
-      simp only [shearMatrix, Matrix.of_apply, if_true, zero_mul, sub_zero]
+      simp only [shearMatrix, Matrix.of_apply, ite_true, zero_mul, sub_zero]
       by_cases h : c = m
       · subst h; simp
-      · rw [if_neg (Ne.symm h), if_neg h]
+      · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
     rw [e]
-    unfold IsPeriodicContraction.coordinates; rw [if_pos rfl]
+    unfold IsPeriodicContraction.coordinates; rw [ite_eq_left rfl]
     exact H.norm_coeff_single_pivotCoordinate_sub_le c
   · have e : shearMatrix a₀ (fun m => constantCoeff (H.decompSeq m 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) m c =
         (if m = c then 1 else 0) - constantCoeff (H.decompSeq m 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * (if c = a₀ then 1 else 0) := by
-      simp only [shearMatrix, Matrix.of_apply, if_neg hm]
+      simp only [shearMatrix, Matrix.of_apply, ite_eq_right hm]
     have ex : coeff (Finsupp.single c 1) (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = if m = c then 1 else 0 := by
       rw [coeff_X]
       by_cases h : m = c
       · subst h; simp
-      · rw [if_neg h, if_neg]
+      · rw [ite_eq_right h, ite_eq_right]
         intro h'; exact h ((Finsupp.single_left_inj one_ne_zero).1 h').symm
     rw [e, ← ex]
-    unfold IsPeriodicContraction.coordinates; rw [if_neg hm, map_sub, coeff_C, if_neg (by simp), sub_zero]
+    unfold IsPeriodicContraction.coordinates; rw [ite_eq_right hm, map_sub, coeff_C, ite_eq_right (by simp), sub_zero]
     exact H.norm_coeff_single_component_zero_sub_le H.hasIntegralCoeffs_pivotCoordinate H.constantCoeff_pivotCoordinate H.norm_coeff_single_pivotCoordinate_sub_le (boundedX m) (H.decompSeq m) (H.hasIntegralCoeffs_decompSeq m) (H.boundedX_eq_sum_decompSeq m) c
 
 end

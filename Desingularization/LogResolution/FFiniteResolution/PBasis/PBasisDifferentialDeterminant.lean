@@ -13,6 +13,7 @@ namespace KaehlerDifferentialPBasis
 section
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 lemma sum_pMonomial_reindex_equiv_fin {S : Type u} [CommRing S] {ι : Type} [Fintype ι] [DecidableEq ι] {D : ℕ} (e : ι ≃ Fin D)
     (t : ι → S) (a : (Fin D → Fin p) → S) :
     ∑ I' : Fin D → Fin p, (∏ i, t (e.symm i) ^ (I' i : ℕ)) * a I' ^ p =

@@ -19,6 +19,7 @@ section
 variable {A : Subring P} {g : P → PowerSeries P} {δ : ℝ} (h : IsApproxHom A g δ)
 include h
 
+omit [IsUltrametricDist P] in
 theorem IsApproxHom.map_zero : CoeffsNormLE δ (g 0) := by
   have := h.add 0 0 InUnitBall.zero InUnitBall.zero
   rw [add_zero, sub_self, zero_sub] at this
@@ -83,9 +84,11 @@ noncomputable def liftApprox (p : ℕ) (A : Subring P) {s : ℕ} (z : Fin s → 
   | 0, y => φ₁ y
   | n + 1, y => ∑ I : Fin s → Fin p, boundedMonomial zs I * liftApprox p A z zs φ₁ n (pBasisCoeff p A z y I) ^ p
 
+omit [IsUltrametricDist P] in
 theorem liftApprox_zero (A : Subring P) {s : ℕ} (z : Fin s → P) (zs : Fin s → PowerSeries P)
     (φ₁ : P → PowerSeries P) (y : P) : liftApprox p A z zs φ₁ 0 y = φ₁ y := rfl
 
+omit [IsUltrametricDist P] in
 theorem liftApprox_succ (A : Subring P) {s : ℕ} (z : Fin s → P) (zs : Fin s → PowerSeries P)
     (φ₁ : P → PowerSeries P) (n : ℕ) (y : P) : liftApprox p A z zs φ₁ (n + 1) y =
       ∑ I : Fin s → Fin p, boundedMonomial zs I * liftApprox p A z zs φ₁ n (pBasisCoeff p A z y I) ^ p := rfl
@@ -97,13 +100,17 @@ variable [CharP P p] [Fact p.Prime] {P₀ N : Subfield P} {A : Subring P} {s : �
   {zs : Fin s → PowerSeries P} {φ₁ : P → PowerSeries P} {ε : ℝ} (H : TeichmullerLiftHypotheses p P₀ N A z zs φ₁ ε)
 include H
 
+omit [CharP P p] [Fact (Nat.Prime p)] in
 theorem TeichmullerLiftHypotheses.seriesGenerator_mem_and_coeffsNormLE_one (i : Fin s) : zs i ∈ restrictedSeries N ∧ CoeffsNormLE 1 (zs i) := isRestrictedGaussNormLE_iff.1 (H.zs i).1
 
+omit [CharP P p] [Fact (Nat.Prime p)] in
 theorem TeichmullerLiftHypotheses.boundedMonomial_mem_and_coeffsNormLE_one (I : Fin s → Fin p) : boundedMonomial zs I ∈ restrictedSeries N ∧ CoeffsNormLE 1 (boundedMonomial zs I) :=
   ⟨prod_mem fun i _ => pow_mem (H.seriesGenerator_mem_and_coeffsNormLE_one i).1 _, coeffsNormLE_one_prod _ _ fun i _ => by simpa using (H.seriesGenerator_mem_and_coeffsNormLE_one i).2.pow (I i : ℕ)⟩
 
+omit [IsUltrametricDist P] [CharP P p] [Fact (Nat.Prime p)] in
 theorem TeichmullerLiftHypotheses.inUnitBall_generator (i : Fin s) : InUnitBall A (z i) := ⟨(H.pb.1 i).1, (H.pb.1 i).2⟩
 
+omit [CharP P p] [Fact (Nat.Prime p)] in
 theorem TeichmullerLiftHypotheses.isApproxHom : IsApproxHom A φ₁ ε where
   nonneg := H.h0
   bd y hy := (isRestrictedGaussNormLE_iff.1 (H.a y hy.1 hy.2).1).2
@@ -111,9 +118,11 @@ theorem TeichmullerLiftHypotheses.isApproxHom : IsApproxHom A φ₁ ε where
   mul y y' hy hy' := (isRestrictedGaussNormLE_iff.1 (H.b y hy.1 y' hy'.1 hy.2 hy'.2).2).2
   one := by simpa using (isRestrictedGaussNormLE_iff.1 (H.c 1 P₀.one_mem (by simp))).2
 
+omit [CharP P p] [IsUltrametricDist P] in
 theorem TeichmullerLiftHypotheses.inUnitBall_pBasisCoeff {y : P} (hy : InUnitBall A y) (I : Fin s → Fin p) : InUnitBall A (pBasisCoeff p A z y I) :=
   Desingularization.SemistableReduction.AnalyticFrames.TeichmullerLift.inUnitBall_pBasisCoeff H.pb hy I (Fact.out : p.Prime).ne_zero
 
+omit [CharP P p] in
 theorem TeichmullerLiftHypotheses.liftApprox_mem_and_coeffsNormLE_one (n : ℕ) {y : P} (hy : InUnitBall A y) :
     liftApprox p A z zs φ₁ n y ∈ restrictedSeries N ∧ CoeffsNormLE 1 (liftApprox p A z zs φ₁ n y) := by
   induction n generalizing y with

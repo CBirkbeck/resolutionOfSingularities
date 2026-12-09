@@ -10,7 +10,7 @@ variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω �
   {K : IntermediateField k Ω}
 
 theorem exists_inUnitBall_valuation_apply_eq_pow [Desingularization.PerfectBaseField k] [IsAlgClosed Ω]
-    (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+    (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hP : ExistsUniquePointOfCoordinates k Ω w) (hRg : ChartIsRegularLocalRing k Ω w) (C : MonomialChart w K) (h : C.R)
     (hh : h ∉ Ideal.span (Set.range (boundaryParam C))) :
     ∃ d : ℕ, ∀ τ : Ω, w τ < 1 → supNormBoundaryParam C < w τ ^ d → ∃ Q : C.R →ₐ[k] Ω, InUnitBall w C.R C.x Q ∧

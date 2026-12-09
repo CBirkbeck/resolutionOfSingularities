@@ -17,7 +17,7 @@ theorem exists_mem_norm_basis_sub_sum_lt_one (T : SettingWithHull p η n n' j m)
     (AA : Subring P) (hK : ∀ c ∈ T.K', c ∈ AA) (hη : ∀ h, η h ∈ AA) (ψ : AA →+* P)
     (hψK : ∀ c (hc : c ∈ T.K'), ψ ⟨c, hK c hc⟩ = c)
     (hψη : ∃ c : ℝ, c < 1 ∧ ∀ h, ‖ψ ⟨η h, hη h⟩ - η h‖ ≤ c * ‖η h‖)
-    (hx : ∀ a, F.x a ∈ AA) (hψx : ∀ a, ‖ψ ⟨F.x a, hx a⟩‖ ≤ 1)
+    (hx : ∀ a, F.x a ∈ AA) (_ : ∀ a, ‖ψ ⟨F.x a, hx a⟩‖ ≤ 1)
     (hAA : (AA : Set P) = T.toUltrametricSetting.adjoinRangeClosure) (hψc : ∀ y, ‖ψ y‖ ≤ ‖(y : P)‖) :
     ∃ Q' ∈ S, ∀ a, ‖E.i (ψ ⟨F.x a, hx a⟩) - ∑ l, E.i (F.A a l) * Q' (F.h l)‖ < 1 := by
   classical

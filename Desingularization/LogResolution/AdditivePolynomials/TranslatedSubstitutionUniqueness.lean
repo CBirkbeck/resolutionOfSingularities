@@ -53,11 +53,13 @@ theorem eq_zero_of_evalTsum_eq_constantCoeff {g : Fin j → Desingularization.No
   rw [le_div_iff₀ hc0] at hle
   nlinarith
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma formalPartialDeriv_C (b : Fin j) (c : P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   ext K
-  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, if_neg, mul_zero, map_zero]
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, ite_eq_right, mul_zero, map_zero]
   intro h; have := congrArg (fun F => F b) h; simp at this
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma jacobian_translateSubst (a : Fin j → P) : Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) = 1 := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   have : (Matrix.of fun x y => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv y (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a x)) = Matrix.of fun x y => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv y (X x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
@@ -178,8 +180,7 @@ theorem eq_of_comp_eq_self_of_constantCoeff_eq {k : Type u} [Field k] {P : Type 
   have hsc : ∀ I, coeff I s = coeff I f * π ^ I.degree := fun I => rfl
   have hsb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs s := ⟨1, fun I => by
     rw [hsc, norm_mul, norm_pow, hπ]
-    exact mul_le_one₀ (hfi I) (pow_nonneg hρ0.le _)
-      (pow_le_one₀ hρ0.le ((min_le_right _ _).trans (by norm_num)))⟩
+    exact (mul_le_of_le_one_left (pow_nonneg hρ0.le _) (hfi I)).trans (pow_le_one₀ hρ0.le ((min_le_right _ _).trans (by norm_num)))⟩
   have hs0 : s = 0 := by
     refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_forall_evalTsum_eq_zero_of_isLargeValuedField hP hsb fun w hw => ?_
     have hzD : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (fun i => π * w i) := fun i => by

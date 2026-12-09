@@ -33,7 +33,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨hTR, hTbR, -, -, ⟨M₀, cT, hcT, hcTR⟩, hπTb, hH1, -⟩ := hMP
   intro d h hh hi hlt
   obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (D.ι ⟨h, hh⟩)
-  obtain ⟨e, c, hup⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.untiltNormPowEqTiltNorm V D.n D.S D.C s (M₀ * d + 1)
+  obtain ⟨e, c, hup⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.untiltNormPowEqTiltNorm V D.n D.S D.C s (M₀ * d + 1)
   have hQ : 0 < p ^ e := pow_pos (Fact.out : p.Prime).pos e
   obtain ⟨cb, y, hcb⟩ := (D.modπb ((M₀ * d + 1) * p ^ e)).1 c
   obtain ⟨sb, hsb⟩ := Ideal.Quotient.mk_surjective (D.ιb cb)

@@ -9,6 +9,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeTaylorMapsSubstitution_of_taylorSubstitution (hB : SubalgebraSpecProperties k) (hNF : NormalizationFinite k) (hSA : PowerSeriesMapProperties k) (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k) (hK : PreservationProperties k)
     (hBallTranslationProperties : BallTranslationProperties k) (hST : TaylorSubstitutionOfLogSubmersive k) : CubeTaylorMapsSubstitution k := by
   intro K K' _ _ _ _ i ι _ v N R π g π' hQ hR hg hg0 hπ R' hR's hd hπ' C₀ C' τ τ' hτ0 hτT hτ'0 hτ'T

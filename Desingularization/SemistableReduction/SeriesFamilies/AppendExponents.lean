@@ -65,7 +65,7 @@ theorem supportLe_one_add_X (a : τ) : SupportLe (1 + X a : MvPowerSeries τ K) 
     · by_cases h1 : m = Finsupp.single a 1
       · rw [h1]
       · simp [h0, h1] at hm
-  · rw [map_add, coeff_one, coeff_X, if_neg, if_pos rfl, zero_add]
+  · rw [map_add, coeff_one, coeff_X, ite_eq_right, ite_eq_left rfl, zero_add]
     exact Finsupp.single_ne_zero.mpr one_ne_zero
 
 theorem supportLe_one_add_X_pow (a : τ) (n : ℕ) : SupportLe ((1 + X a : MvPowerSeries τ K) ^ n) (Finsupp.single a n) ∧

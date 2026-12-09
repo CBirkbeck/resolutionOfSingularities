@@ -23,7 +23,7 @@ theorem isRegular_principal_snc_of_isSimpleNormalCrossingsAt {k K : Type u} [Fie
     IsRegularLocalRing (X.presheaf.stalk x) ∧ IsPrincipalAt (M₀.idealOfSheaf I₀) (M₀.stalkSubalgebra x) ∧ IsSimpleNormalCrossingsAt (M₀.idealOfSheaf I₀) (M₀.stalkSubalgebra x) := by
   classical
   obtain ⟨hreg, m, z, S, hspan, hdim, hD⟩ := hx
-  haveI := hreg
+  have := hreg
   refine ⟨hreg, ?_⟩
   set g : X.presheaf.stalk x := ∏ i ∈ S, z i with hgdef
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
@@ -54,7 +54,7 @@ theorem isRegular_principal_snc_of_isSimpleNormalCrossingsAt {k K : Type u} [Fie
   have hg : (Ideal.span {g}).radical = Ideal.span {g} := RegularLocalStalks.radical_span_prod_eq_of_span_eq_maximalIdeal z hspan hdim S
   have hJ := RegularLocalStalks.map_germ_eq_span_singleton_of_radical_eq hV hxV I hI g hkey hg
   set R := M₀.stalkSubalgebra x with hRdef
-  haveI hRl : IsLocalRing R := SimpleNormalCrossingsStalks.isLocalRing_stalkSubalgebra M₀ x
+  have hRl : IsLocalRing R := SimpleNormalCrossingsStalks.isLocalRing_stalkSubalgebra M₀ x
   let e := VarietyCharts.stalkEquiv M₀ x
   set c : K := (e g : K) with hcdef
   let T := VarietyCharts.sectionsToField M₀ (V' : X.Opens) (VarietyCharts.genericPoint_mem hxV') '' (I : Set Γ(X, (V' : X.Opens)))
@@ -90,7 +90,7 @@ theorem isRegular_principal_snc_of_isSimpleNormalCrossingsAt {k K : Type u} [Fie
       exact hgN
   refine ⟨⟨c, hprin⟩, ?_⟩
   have hpt : IsPoint R := RegularLocalStalks.isPoint_stalkSubalgebra_of_isRegularLocalRing M₀ x hreg
-  haveI hRreg : IsRegularLocalRing R := IsRegularLocalRing.of_ringEquiv e
+  have hRreg : IsRegularLocalRing R := IsRegularLocalRing.of_ringEquiv e
   refine ((Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.LogChartProperties.sncIffRegularMonomialBoundary k) K (M₀.idealOfSheaf I₀) R hpt).2 ⟨hRreg, m, fun i => e (z i), S, ?_, ?_, ?_⟩
   · have h1 : Ideal.map e (Ideal.span (Set.range z)) = Ideal.span (Set.range fun i => e (z i)) := by
       rw [Ideal.map_span, ← Set.range_comp]; rfl

@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {m f : K} : f ∈ spanIn R {m} ↔ ∃ r ∈ R, f = r * m := by
   unfold spanIn
   rw [SetLike.mem_coe, Submodule.mem_span_singleton]
@@ -21,6 +22,7 @@ theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {m f : K} : f ∈ spanIn R
   · rintro ⟨r, hr, rfl⟩
     exact ⟨⟨r, hr⟩, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem subset_radicalIn_of_eq_spanIn {S : Subalgebra k K} {P : Set K} {p m : K} (hP : P = spanIn S {p}) (hp : p ∈ radicalIn S {m}) :
     P ⊆ radicalIn S {m} := by
   intro f hf
@@ -33,10 +35,12 @@ theorem subset_radicalIn_of_eq_spanIn {S : Subalgebra k K} {P : Set K} {p m : K}
   rw [mul_pow, e]
   ring
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_monomials_of_mem_radicalIn {X : BirationalSpace k K} {π : IdealSheaf k K} {S : Subalgebra k K} {p m : K}
     (hP : pullback X π S = spanIn S {p}) (hm : m ∈ S) (h0 : m ≠ 0) (hp : p ∈ radicalIn S {m}) : m ∈ monomials (pullback X π) S :=
   ⟨hm, h0, subset_radicalIn_of_eq_spanIn hP hp⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mul_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} {a b : K} (ha : a ∈ monomials π R) (hb : b ∈ monomials π R) :
     a * b ∈ monomials π R := by
   refine ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, fun f hf => ?_⟩
@@ -46,6 +50,7 @@ theorem mul_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} {a b : K} (
   obtain ⟨r', hr', e'⟩ := mem_spanIn_singleton_iff.1 hn'
   exact ⟨hfR, n + n', mem_spanIn_singleton_iff.2 ⟨r * r', mul_mem hr hr', by rw [pow_add, e, e']; ring⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pow_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} {a : K} (ha : a ∈ monomials π R) :
     ∀ n : ℕ, 0 < n → a ^ n ∈ monomials π R
   | 0, h => absurd h (lt_irrefl 0)
@@ -54,6 +59,7 @@ theorem pow_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} {a : K} (ha
     rw [pow_succ]
     exact mul_mem_monomials (pow_mem_monomials ha (n + 1) (Nat.succ_pos _)) ha
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_congr {X : BirationalSpace k K} {I J : IdealSheaf k K} (h : ∀ R ∈ X, I R = J R) (S : Subalgebra k K) :
     pullback X I S = pullback X J S := by
   unfold pullback
@@ -65,14 +71,17 @@ theorem pullback_congr {X : BirationalSpace k K} {I J : IdealSheaf k K} (h : ∀
   · rintro ⟨R, hR, hd, hf⟩
     exact ⟨R, hR, hd, (h R hR).symm ▸ hf⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_eq_spanIn_singleton (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {J : IdealSheaf k K} {R S : Subalgebra k K} {p : K}
     (hR : R ∈ X) (hJ : J R = spanIn R {p}) (hS : BirationalSubalgebras.IsLocalSubalgebra S) (hSR : Dominates S R) : pullback X J S = spanIn S {p} := by
   rw [L.idls.pull_at hX hR hS hSR, hJ, spanIn_spanIn_of_le hSR.1]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_pullback_of_dominates {X : BirationalSpace k K} {J : IdealSheaf k K} {R S : Subalgebra k K} (hR : R ∈ X) (hSR : Dominates S R) {f : K}
     (hf : f ∈ J R) : f ∈ pullback X J S :=
   Submodule.subset_span ⟨R, hR, hSR, hf⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_monomials_of_dominates (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {π : IdealSheaf k K} {R₀ R S : Subalgebra k K} {p m : K}
     (hR₀ : R₀ ∈ X) (hπ : π R₀ = spanIn R₀ {p}) (hR : BirationalSubalgebras.IsLocalSubalgebra R) (hRR₀ : Dominates R R₀) (hS : BirationalSubalgebras.IsLocalSubalgebra S)
     (hSR : Dominates S R) (hm : m ∈ monomials (pullback X π) R) : m ∈ monomials (pullback X π) S := by
@@ -84,6 +93,7 @@ theorem mem_monomials_of_dominates (L : CommutativeAlgebraHypotheses k) {X : Bir
   exact mem_monomials_of_mem_radicalIn (pullback_eq_spanIn_singleton L hX hR₀ hπ hS (dominates_trans hSR hRR₀)) (hSR.1 hm.1) hm.2.1
     ⟨hSR.1 hpRR, n, mem_spanIn_singleton_iff.2 ⟨r, hSR.1 hr, e⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_pos_of_mem_monomials (L : CommutativeAlgebraHypotheses k) {j : ℕ} {F : TorusVarietyWithBoundary k K j} (hpp : BoundaryIdealPrincipal F) {x R₀ : Subalgebra k K} {m : K}
     (hR₀ : R₀ ∈ F.X) (hxR₀ : Dominates x R₀) (hm : m ∈ monomials (pullback F.X F.π) x) {w : SeminormPoint k K} (hw : w ∈ F.tube {x}) :
     0 < w.v m := by

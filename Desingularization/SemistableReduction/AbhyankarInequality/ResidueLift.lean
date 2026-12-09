@@ -54,7 +54,6 @@ theorem coe_coe_inj {E : IntermediateField k (residueSubfield hw K)} {e e' : E}
     (h : ((e : residueSubfield hw K) : ResidueField hw) = ((e' : residueSubfield hw K) : ResidueField hw)) : e = e' :=
   Subtype.ext (Subtype.ext h)
 
-include hWb in
 theorem exists_ringEquiv_adjoin_residue {W : Fin s → Ω} (hW1 : ∀ l, w (W l) ≤ 1)
     (hWr : ∀ l, residue hw (W l) = ((Wb l : residueSubfield hw K) : ResidueField hw)) (hW : Desingularization.AlgebraicIndependentResidues k w W) :
     ∃ ψ : adjoin k (Set.range W) ≃+* adjoin k (Set.range Wb),

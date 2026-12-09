@@ -93,12 +93,12 @@ theorem mem_valuationClosure_nextField_nextCoord_of_folded (hΩ : ThickLocalUnif
   have hkap : ((nextGround σ.toUniformizationState rc : Subfield Ω) : Set Ω) ⊆ valuationClosure w G := by
     intro x hx
     have hx' : x ∈ nextGround σ.toUniformizationState rc := hx
-    rw [nextGround, if_pos hf] at hx'
+    rw [nextGround, ite_eq_left hf] at hx'
     refine (Subfield.closure_le (t := valuationClosure w G)).2 ?_ hx'
     rintro _ ⟨g, hg, rfl⟩
     exact hsig g (ground_mem_ambientSubring S1p ⟨g, hg⟩)
   have hl33 := mem_of_mem_nextField_of_subset σ.toUniformizationState rc (valuationClosure w G) hkap (by
-    rw [nextFieldGenerators, if_pos hf]
+    rw [nextFieldGenerators, ite_eq_left hf]
     rintro x (⟨g, hg, rfl⟩ | hx)
     · rw [hS1p] at hg
       exact hsig g hg
@@ -109,7 +109,7 @@ theorem mem_valuationClosure_nextField_nextCoord_of_folded (hΩ : ThickLocalUnif
   have h1 := hsig _ hw1
   have h2 : rc.w1 ∈ valuationClosure w G := hS1r hw1
   unfold nextCoord
-  rw [if_pos hf]
+  rw [ite_eq_left hf]
   split_ifs
   · exact sub_mem (div_mem h2 h1) (one_mem _)
   · exact sub_mem h2 h1
@@ -127,7 +127,7 @@ theorem foldSubstitution_mem_nextField (σ : UniformizationState p w κ₀ K₀ 
     (S1p : CoordinateChart p w rc.κ1 rc.l1) (hS1p : rc.S1p = some S1p) {g : Ω} (hg : g ∈ S1p.ambientSubring) :
     rc.sig1 g ∈ nextField σ rc := by
   apply IntermediateField.subset_adjoin
-  rw [nextFieldGenerators, if_pos hf]
+  rw [nextFieldGenerators, ite_eq_left hf]
   refine Or.inl ⟨g, ?_, rfl⟩
   rw [hS1p]
   exact hg
@@ -287,7 +287,7 @@ theorem essFiniteType_nextField_of_folded (σ : UniformizationState p w κ₀ K�
     (S1p.loc b).2 ⟨b, hb, 1, one_mem _, map_one _, (div_one b).symm⟩
   have hkA : ∀ c ∈ rc.κ1, rc.sig1 c ∈ A := fun c hc => by
     have : rc.sig1 c ∈ nextGround σ rc := by
-      rw [nextGround, if_pos hf]; exact Subfield.subset_closure ⟨c, hc, rfl⟩
+      rw [nextGround, ite_eq_left hf]; exact Subfield.subset_closure ⟨c, hc, rfl⟩
     exact A.algebraMap_mem ⟨_, this⟩
   have hB : ∀ b : rc.l1, b ∈ S1p.B → rc.sig1 (b : Ω) ∈ A := by
     intro b hb
@@ -345,10 +345,10 @@ theorem essFiniteType_nextField_of_folded (σ : UniformizationState p w κ₀ K�
     · rw [Set.mem_singleton_iff] at hx
       rw [hx]
       apply IntermediateField.subset_adjoin
-      rw [nextFieldGenerators, if_pos hf]
+      rw [nextFieldGenerators, ite_eq_left hf]
       exact Or.inr rfl
   · show IntermediateField.adjoin (nextGround σ rc) (nextFieldGenerators σ rc) ≤ A
-    rw [IntermediateField.adjoin_le_iff, nextFieldGenerators, if_pos hf]
+    rw [IntermediateField.adjoin_le_iff, nextFieldGenerators, ite_eq_left hf]
     rintro x (⟨g, hg, rfl⟩ | hx)
     · rw [hS1p] at hg
       exact hR g hg
@@ -703,9 +703,9 @@ theorem exists_hasPDegree_nextField_add_one_le_of_folded {n : ℕ} (hΩ : ThickL
   have : CharP (nextField σ.toUniformizationState rc) p :=
     (algebraMap (nextField σ.toUniformizationState rc) Ω).charP (algebraMap (nextField σ.toUniformizationState rc) Ω).injective p
   have hke : PBasisAndFrobeniusFiniteness.HasPDegree p (nextGround σ.toUniformizationState rc) e0 := AbsoluteCoordinatePBasis.hasPDegree_of_ringEquiv φ he
-  letI : Algebra (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc) :=
+  let : Algebra (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc) :=
     (nextField σ.toUniformizationState rc).toSubalgebra.algebra
-  letI : Algebra.EssFiniteType (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc) := hess
+  let : Algebra.EssFiniteType (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc) := hess
   obtain ⟨d', hd'⟩ := Desingularization.LogResolution.Henselization.AbhyankarIndependence.exists_trdeg_eq_nat (nextField σ.toUniformizationState rc)
   have h1 : PBasisAndFrobeniusFiniteness.HasPDegree p (nextField σ.toUniformizationState rc) (e0 + d') :=
     Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisProperties.pDegreeAddTrdeg p _ _ e0 d' hke hd'
@@ -715,7 +715,7 @@ theorem exists_hasPDegree_nextField_add_one_le_of_folded {n : ℕ} (hΩ : ThickL
   obtain ⟨S1p, hS1p, -, -, hj1, -, ha1, -, -, -, -, -, -, -, hsigS, hmul, hs1, hSa, -, -, -⟩ := hfd hf
   have hζ : rc.ζ ^ p ^ rc.j1 = rc.sig1 rc.a1 := valuationHasSum_unique hSa (hsigS _ ha1)
   have hk' : ∀ x ∈ rc.κ1, rc.sig1 x ∈ nextGround σ.toUniformizationState rc := fun x hx => by
-    rw [nextGround, if_pos hf]; exact Subfield.subset_closure ⟨x, hx, rfl⟩
+    rw [nextGround, ite_eq_left hf]; exact Subfield.subset_closure ⟨x, hx, rfl⟩
   have hAL : ∀ x ∈ S1p.ambientSubring, x ∈ rc.l1 := fun x hx => by
     obtain ⟨y, -, rfl⟩ := (show x ∈ S1p.S.map rc.l1.val from hx)
     exact y.2
@@ -723,7 +723,7 @@ theorem exists_hasPDegree_nextField_add_one_le_of_folded {n : ℕ} (hΩ : ThickL
       (IntermediateField.adjoin (nextGround σ.toUniformizationState rc) (rc.sig1 '' (S1p.ambientSubring : Set Ω) ∪ {rc.ζ}) : Set Ω) := by
     show ((IntermediateField.adjoin (nextGround σ.toUniformizationState rc) (nextFieldGenerators σ.toUniformizationState rc) : IntermediateField _ Ω) :
       Set Ω) = _
-    rw [nextFieldGenerators, if_pos hf, hS1p]
+    rw [nextFieldGenerators, ite_eq_left hf, hS1p]
     rfl
   have hle := trdeg_adjoin_image_root_le_trdeg (A := S1p.ambientSubring) (L := rc.l1) hmul hs1 (fun g hg => ground_mem_ambientSubring S1p ⟨g, hg⟩) hAL hk'
     (pow_pos (Fact.out : p.Prime).pos _) ha1 hζ hE
@@ -748,7 +748,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 variable {p : ℕ} [Fact p.Prime]
 
 variable (p) in
-def FoldTaylorInclusion {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ₀ : Subfield Ω} {K₀ : Set Ω}
+def _root_.Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.FoldTaylorInclusion {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ₀ : Subfield Ω} {K₀ : Set Ω}
     {n₀ r₀ d₀ : ℕ} {ψ : Ω} (σ : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState) : Prop :=
   ∀ x ∈ rc.l1, x ∈ valuationClosure w (adjoinParameterField σ.toUniformizationState rc).toSubfield
 
@@ -769,7 +769,7 @@ theorem foldFieldConditions_of_foldTaylorInclusionForAll (h : FoldTaylorInclusio
     apply le_valuationClosure w
     apply (le_sup_left : nextField σ.toUniformizationState rc ≤ adjoinParameterField σ.toUniformizationState rc)
     apply IntermediateField.subset_adjoin
-    rw [nextFieldGenerators, if_pos hf]
+    rw [nextFieldGenerators, ite_eq_left hf]
     exact Or.inr rfl
   obtain ⟨hT, hU⟩ := Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.NextFieldConditions.baseField_and_U_mem_of_isClosedForValuation σ j a rc hH.2.2.1.1 (valuationClosure w (adjoinParameterField σ.toUniformizationState rc).toSubfield)
     (isClosedForValuation_valuationClosure w _) hl1 hζ

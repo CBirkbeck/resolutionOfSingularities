@@ -230,6 +230,7 @@ theorem one_mem_spanIn_blowupCenterGenerators_of_not_mem_support [Desingularizat
   refine Submodule.subset_span ⟨1, hpow _ s hP1, 1, ?_, (one_mul 1).symm⟩
   exact (StructuralProperties.integralClosureProperties k).span.2.2.1 (Submodule.subset_span (hpow J d hJ1))
 
+omit [QuasiSeparatedSpace ↥X₀] in
 theorem blowupCenterGenerators_subset_image_ideal [Desingularization.LogResolution.FFiniteCharPos k] (ch : IdealBoundedChart M₀ J I₀ e) {s d : ℕ} (hs : ch.s₀ ≤ s) :
     ch.toAffineCoverChart.blowupCenterGenerators s d ⊆ SectionSubalgebras.sectionsToField M₀ (ch.U : X₀.Opens) ch.hη '' (e.ideal ch.U : Set Γ(X₀, (ch.U : X₀.Opens))) := by
   rintro f ⟨x, hx, h, hh, rfl⟩

@@ -262,7 +262,7 @@ theorem norm_sub_le_of_isPresentedFunctionWithResidue {A : Type u} [CommRing A] 
     (π π' : A →+* F) (hπ : Desingularization.HenselianFunctions.IsAdmissible I π) (hπ' : Desingularization.HenselianFunctions.IsAdmissible I π') {θ : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ < 1)
     (hd : ∀ a, ‖π' a - π a‖ ≤ θ) : ‖f π' - f π‖ ≤ θ := by
   by_cases h : Desingularization.LogResolution.PushedBall.IsGround g
-  · letI : Field g := h.1.toField
+  · let : Field g := h.1.toField
     exact norm_sub_le_of_implicit_isPresentedFunctionWithResidue ((IsPresentedFunction.iff_overGroundField_of_isGround h).1 hf) π π' hπ hπ' hθ hθ1 hd
   · exact norm_sub_le_of_isHenselianFunctionWithResidue ((IsPresentedFunction.iff_isHenselianFunctionWithResidue_of_not_isGround h).1 hf) π π' hπ hπ' hθ hθ1 hd
 

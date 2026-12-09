@@ -83,13 +83,13 @@ theorem weightCoaction_monomial (m : σ →₀ ℕ) (a : κ) :
         induction m' using Finsupp.induction_linear with
         | zero => simp [weightCoaction]
         | add x y hx hy =>
-          rw [← mul_one (1 : κ), ← MvPolynomial.monomial_mul, map_mul, hx, hy, map_mul, map_mul, map_add, T_add]
+          rw [← mul_one (1 : κ), ← MvPolynomial.monomial_mul_monomial, map_mul, hx, hy, map_mul, map_mul, map_add, T_add]
           ring
         | single i n =>
           rw [← MvPolynomial.X_pow_eq_monomial, map_pow, map_pow, map_pow, Finsupp.weight_single, nsmul_eq_mul,
             ← T_pow, ← mul_pow]
           simp [weightCoaction]
-    rw [← mul_one a, ← MvPolynomial.monomial_mul, map_mul, h, e, map_mul, map_mul, map_add, T_add]
+    rw [← mul_one a, ← MvPolynomial.monomial_mul_monomial, map_mul, h, e, map_mul, map_mul, map_add, T_add]
     ring
   | single i n =>
     rw [← MvPolynomial.C_mul_X_pow_eq_monomial, map_mul, map_mul, map_mul, map_pow, map_pow, map_pow,

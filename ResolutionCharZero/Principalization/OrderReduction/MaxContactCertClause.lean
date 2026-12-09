@@ -263,7 +263,7 @@ theorem mainFunctor_cert (hstar : MaxContactFunctor.StarFacts hinv P A) (hd : De
     by_cases hemp : coSupport T.ideal T.mult = ∅
     · have h0 := mainFunctor_length_eq_zero hinv P A T hv hdim hord hemp
       omega
-    · have hyp : Hyp P T := ⟨hdim, hord, Set.nonempty_iff_ne_empty.2 hemp, hv⟩
+    · have hyp : Hyp P T := ⟨hdim, hord, Set.ne_empty_iff_nonempty.1 hemp, hv⟩
       obtain ⟨d, hm', hpb', heq⟩ := exists_blowupData_mainFunctor hinv P A B hstar hd T hyp
       have honeT : (MaxContactBody.trim T).mult = 1 := by
         rw [MaxContactBody.trim_mult]; exact hone

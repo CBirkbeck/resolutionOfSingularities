@@ -12,6 +12,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.S
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {j : ℕ} (F : EquivariantBoundaryVariety Λ K j)
 
+omit [FaithfulSMul Λ K] in
 theorem dominates_trans {A B C : Subalgebra Λ K} (h1 : Dominates A B) (h2 : Dominates B C) : Dominates A C :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
@@ -48,7 +49,7 @@ variable (Vp : PerfectCompleteValuation p O) {κ : Type u} [Field κ] [CharP κ 
 set_option maxHeartbeats 1600000 in
 theorem exists_zariskiChart_logLift_at_center (hB : FrobeniusLiftBase Λ p κ red s t φ) (hMono : LogCoordinatesMonomialUnderDomination (p := p) F) {T U : PointSpace Λ K}
     (hT : IsSncInvariantOpen F T) (hU : IsSncInvariantOpen F U) (hTLiesOverU : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.LiesOver T U) (P : UntiltPoint Vp Λ K t)
-    (hPX : P.R ∈ F.X) (hP1 : (1 : K) ∈ F.π P.R) (hlt : untiltIdealNorm F.X F.π P < 1)
+    (_ : P.R ∈ F.X) (_ : (1 : K) ∈ F.π P.R) (hlt : untiltIdealNorm F.X F.π P < 1)
     (RT : Subalgebra Λ K) (hLocal : RT ∈ T) (hcT : IsCenter P RT)
     (c : ZariskiChart p (frameBoundaryIdeal F) U) (hc : ∀ a ∈ c.A, a ∈ P.R ∧ P.seminorm a ≤ 1)
     (c₀ : ZariskiChart p (frameBoundaryIdeal F) T) (hRTc0 : RT ∈ spec c₀.A) :

@@ -26,9 +26,11 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 lemma isStable_uniformizerIdeal (hSO : IsStableUnderIdealOps k) (hI : CoherentIdealProperties k) (A : LocalizedFrame k) : A.IsStable A.uniformizerIdeal :=
   isStable_congr A.c (fun _ hR => (hI.pull_self A.F.var A.F.idl hR).symm) (hSO A.K A.j A.F A.c).1
 
+omit [Desingularization.PerfectBaseField k] in
 lemma isStable_wallQuotientIdeal (hSO : IsStableUnderIdealOps k) (hI : CoherentIdealProperties k) (A : LocalizedFrame k) (N M : ℕ) (a b : Desingularization.LogRegularModels.IdealSheaf k A.K)
     (ha : A.IsStable a) (hb : A.IsStable b) : A.IsStable (wallQuotientIdeal A N M a b) := by
   have hops := (hSO A.K A.j A.F A.c).2
@@ -39,6 +41,7 @@ lemma isStable_wallQuotientIdeal (hSO : IsStableUnderIdealOps k) (hI : CoherentI
   have h1 := (hops _ _ ha hb).1
   exact (hops _ _ h1 h2).2.1
 
+omit [Desingularization.PerfectBaseField k] in
 lemma isOpenIn_wallQuotientOpen (hI : CoherentIdealProperties k) (hV : NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) (A : LocalizedFrame k) (N M : ℕ) (a b : Desingularization.LogRegularModels.IdealSheaf k A.K)
     (ha : A.IsStable a) (hb : A.IsStable b) (hs : A.IsStable (wallQuotientIdeal A N M a b)) :
     Desingularization.LogRegularModels.IsOpenSubspace (wallQuotientOpen A N M a b) (Desingularization.LogRegularModels.normalizedBlowup A.space (wallQuotientIdeal A N M a b)) := by
@@ -56,7 +59,7 @@ lemma isOpenIn_wallQuotientOpen (hI : CoherentIdealProperties k) (hV : NormalVar
   have := hV.inter o1 o2
   convert this using 1
   ext R
-  simp only [wallQuotientOpen, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_setOf_eq]
+  simp only [wallQuotientOpen, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_ofPred_eq]
   tauto
 
 end Desingularization.SemistableReduction.BallFamilies.WallQuotient

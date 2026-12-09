@@ -23,12 +23,15 @@ def preimageSubalgebra {D : IntermediateField k Ω} (Q : D →ₐ[k] Ω) (V : Su
 def imageSubalgebra {D : IntermediateField k Ω} (Q : D →ₐ[k] Ω) (S : Subalgebra k Ω) : Subalgebra k Ω :=
   (S.comap D.val).map Q
 
+omit [IsUltrametricDist Ω] in
 theorem mem_preimageSubalgebra {D : IntermediateField k Ω} {Q : D →ₐ[k] Ω} {V : Subalgebra k Ω} (y : D) (h : Q y ∈ V) :
     (y : Ω) ∈ preimageSubalgebra Q V := ⟨y, h, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mem_imageSubalgebra {D : IntermediateField k Ω} {Q : D →ₐ[k] Ω} {S : Subalgebra k Ω} (y : D) (h : (y : Ω) ∈ S) :
     Q y ∈ imageSubalgebra Q S := ⟨y, h, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem imageSubalgebra_le_of_le_preimageSubalgebra {D : IntermediateField k Ω} {Q : D →ₐ[k] Ω} {S V : Subalgebra k Ω} (h : S ≤ preimageSubalgebra Q V) :
     imageSubalgebra Q S ≤ V := by
   rintro z ⟨y, hy, rfl⟩
@@ -37,6 +40,7 @@ theorem imageSubalgebra_le_of_le_preimageSubalgebra {D : IntermediateField k Ω}
   rw [← this]
   exact hy'
 
+omit [IsUltrametricDist Ω] in
 theorem imageSubalgebra_mono {D : IntermediateField k Ω} {Q : D →ₐ[k] Ω} {S S' : Subalgebra k Ω} (h : S ≤ S') :
     imageSubalgebra Q S ≤ imageSubalgebra Q S' := by
   rintro z ⟨y, hy, rfl⟩
@@ -79,7 +83,7 @@ theorem nnnorm_det_derivation_eq_mul_logJacobian [Desingularization.PerfectBaseF
     ext j j'
     simp [A]
   rw [← Matrix.det_transpose, hP, hAB, hB, hA, Matrix.det_mul, Matrix.det_transpose, Matrix.det_transpose,
-    nnnorm_mul, nnnorm_det_submatrix]
+    nnNorm_mul, nnnorm_det_submatrix]
 
 end
 end FieldRangeMonomialization

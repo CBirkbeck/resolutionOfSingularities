@@ -1,9 +1,0 @@
-import Foliation.Compat.Resolution.PerfectBaseField
-import Foliation.Compat.Families.AlgebraicIndependenceOfJacobian
-import Desingularization.SemistableReduction.SeriesFamilies.FormalInverseFunction
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

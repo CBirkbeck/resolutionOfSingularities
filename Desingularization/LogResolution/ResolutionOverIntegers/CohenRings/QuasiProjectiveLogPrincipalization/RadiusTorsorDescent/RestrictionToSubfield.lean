@@ -52,24 +52,28 @@ variable {mm : ℕ} {tt : Fin mm → k}
 variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SubfieldRestriction.baseEmbedding_algebraMap : ∀ (n : ℕ) (x : K), baseEmbedding T n (algebraMap K (T.Kf 0) x) = algebraMap K (T.Kf n) x
   | 0, _ => rfl
   | n + 1, x => by
     show algebraMap (T.Kf n) (T.Kf (n+1)) (baseEmbedding T n (algebraMap K (T.Kf 0) x)) = _
     rw [baseEmbedding_algebraMap n x, ← IsScalarTower.algebraMap_apply]
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SubfieldRestriction.restrictToBase_toFun : ∀ (n : ℕ) (g : LocalSeminorm k (T.Kf n)) (f : T.Kf 0), (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.restrictToBase T n g).v f = g.v (baseEmbedding T n f)
   | 0, _, _ => rfl
   | n + 1, g, f => by
     show (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.restrictToBase T n (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := T.Kf n) g)).v f = _
     rw [restrictToBase_toFun n]; rfl
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SubfieldRestriction.mem_point_restrictToBase_iff : ∀ (n : ℕ) (g : LocalSeminorm k (T.Kf n)) (f : T.Kf 0), f ∈ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.restrictToBase T n g).R ↔ baseEmbedding T n f ∈ g.R
   | 0, _, _ => Iff.rfl
   | n + 1, g, f => by
     show f ∈ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.restrictToBase T n (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := T.Kf n) g)).R ↔ _
     rw [mem_point_restrictToBase_iff n]; exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldTransfer.mem_comapBase
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SubfieldRestriction.restrictToSubfield_restrictToBase (n : ℕ) (g : LocalSeminorm k (T.Kf n)) :
     Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.restrictToBase T n g) = Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K) g := by
   apply Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldTransfer.localSeminorm_ext
@@ -78,10 +82,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · funext x
     rw [Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldTransfer.restrictToSubfield_apply, Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldTransfer.restrictToSubfield_apply, restrictToBase_toFun, baseEmbedding_algebraMap]
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SubfieldRestriction.restrictToSubfield_eq_of_restrictsTo {K' : Type u} [Field K'] [Algebra k K'] [Algebra K K'] [IsScalarTower k K K']
     {w' : LocalSeminorm k K'} {w : LocalSeminorm k K} (h : w'.RestrictsTo w) : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K) w' = w :=
   Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldTransfer.localSeminorm_ext h.1.symm (funext fun f => (h.2 f).symm)
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SubfieldRestriction.restrictsTo_restrictToSubfield {K' : Type u} [Field K'] [Algebra k K'] [Algebra K K'] [IsScalarTower k K K']
     (w' : LocalSeminorm k K') : w'.RestrictsTo (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K) w') := ⟨rfl, fun _ => rfl⟩
 
@@ -101,10 +107,12 @@ variable {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable (V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SubfieldRestriction.mem_boundaryTube_of_mem_normSphere {K' : Type u} [Field K'] [Algebra k K'] {j : ℕ} {F : EquivariantBoundaryVariety k K' j} {x : LocalSeminorm k K'}
     (hx : x ∈ F.normSphere) : x ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.boundaryTube F F.X :=
   ⟨hx.1, by rw [hx.2]; exact Real.exp_lt_one_iff.mpr (by norm_num)⟩
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SubfieldRestriction.faithfulSMul_field [FaithfulSMul k K] (i : ℕ) : FaithfulSMul k (T.Kf i) := by
   rw [faithfulSMul_iff_algebraMap_injective, IsScalarTower.algebraMap_eq k K (T.Kf i)]
   exact (algebraMap K (T.Kf i)).injective.comp ((faithfulSMul_iff_algebraMap_injective k K).1 inferInstance)

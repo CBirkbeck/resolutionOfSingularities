@@ -4,7 +4,7 @@ open IntermediateField
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts
 
 section
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] (w : Valuation Ω ℝ≥0)
@@ -48,6 +48,7 @@ structure IsCardinalSaturated (k Ω : Type u) [Field k] [NormedField Ω] [IsUltr
   gaussS : ∀ (L : IntermediateField k Ω), Cardinal.mk L < c → ∀ (n : ℕ) (r : Fin n → ℝ≥0),
     (∀ i, 0 < r i) → ∃ b : Fin n → Ω, IsGaussPoint (normValuation Ω) L.val b r
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinFamily (K : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) (i : Fin N) : a i ∈ adjoinFamily K a :=
   (le_sup_right : adjoin k (Set.range a) ≤ _) (subset_adjoin k _ ⟨i, rfl⟩)
 

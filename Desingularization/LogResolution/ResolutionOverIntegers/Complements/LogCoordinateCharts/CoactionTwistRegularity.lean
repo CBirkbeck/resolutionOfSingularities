@@ -70,11 +70,11 @@ theorem isRegularLocalRing_localization_quotient_of_isHomogeneous [IsNoetherianR
     (hP : P.IsHomogeneous 𝒜) (hComponentsMem : ∀ a : D, (∀ l, (decompose 𝒜 a l : D) ∈ q) → a ∈ P) :
     haveI := Ideal.isPrime_map_quotientMk_of_isPrime hPq
     IsRegularLocalRing (Localization.AtPrime (q.map (Ideal.Quotient.mk P))) := by
-  haveI := Ideal.isPrime_map_quotientMk_of_isPrime hPq
+  have := Ideal.isPrime_map_quotientMk_of_isPrime hPq
   let fq : AddMonoidAlgebra (D ⧸ P) (Fin n → ℤ) →+* AddMonoidAlgebra (D ⧸ q) (Fin n → ℤ) :=
     AddMonoidAlgebra.mapRingHom _ (Ideal.Quotient.factor hPq)
   let Q := RingHom.ker fq
-  haveI : Q.IsPrime := RingHom.ker_isPrime fq
+  have : Q.IsPrime := RingHom.ker_isPrime fq
   have hQc : Q.comap (algebraMap (D ⧸ P) (AddMonoidAlgebra (D ⧸ P) (Fin n → ℤ))) = q.map (Ideal.Quotient.mk P) := by
     ext x
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x

@@ -23,6 +23,7 @@ lemma tendsto_atTop_zero_iff_of_nonneg {x : ℕ → ℝ} (h0 : ∀ m, 0 ≤ x m)
     rw [Real.dist_eq, sub_zero, abs_of_nonneg (h0 m)]
     linarith [hM m hm]
 
+omit [IsUltrametricDist P] in
 lemma isRestrictedSeriesLE_of_le {a b : ℝ} {f : PowerSeries P} (h : IsRestrictedSeriesLE N a f) (hab : a ≤ b) : IsRestrictedSeriesLE N b f :=
   ⟨fun m => ⟨(h.1 m).1, (h.1 m).2.trans hab⟩, h.2⟩
 
@@ -36,6 +37,7 @@ lemma isRestrictedSeriesLE_add {a : ℝ} {f g : PowerSeries P} (hf : IsRestricte
     refine squeeze_zero (fun _ => norm_nonneg _) (fun m => ?_) this
     rw [map_add]; exact norm_add_le _ _
 
+omit [IsUltrametricDist P] in
 lemma isRestrictedSeriesLE_neg {a : ℝ} {f : PowerSeries P} (hf : IsRestrictedSeriesLE N a f) : IsRestrictedSeriesLE N a (-f) := by
   refine ⟨fun m => ⟨?_, ?_⟩, ?_⟩
   · rw [map_neg]; exact N.neg_mem (hf.1 m).1
@@ -45,9 +47,11 @@ lemma isRestrictedSeriesLE_neg {a : ℝ} {f : PowerSeries P} (hf : IsRestrictedS
 lemma isRestrictedSeriesLE_sub {a : ℝ} {f g : PowerSeries P} (hf : IsRestrictedSeriesLE N a f) (hg : IsRestrictedSeriesLE N a g) : IsRestrictedSeriesLE N a (f - g) := by
   rw [sub_eq_add_neg]; exact isRestrictedSeriesLE_add hf (isRestrictedSeriesLE_neg hg)
 
+omit [IsUltrametricDist P] in
 lemma isRestrictedSeriesLE_zero {a : ℝ} (ha : 0 ≤ a) : IsRestrictedSeriesLE N a (0 : PowerSeries P) :=
   ⟨fun m => ⟨by simp [N.zero_mem], by simpa using ha⟩, by simp⟩
 
+omit [IsUltrametricDist P] in
 lemma isRestrictedSeriesLE_C {a : ℝ} {c : P} (hc : c ∈ N) (h : ‖c‖ ≤ a) (ha : 0 ≤ a) :
     IsRestrictedSeriesLE N a (PowerSeries.C c) := by
   refine ⟨fun m => ?_, ?_⟩
@@ -59,6 +63,7 @@ lemma isRestrictedSeriesLE_C {a : ℝ} {c : P} (hc : c ∈ N) (h : ‖c‖ ≤ a
     simp only [PowerSeries.coeff_succ_C, norm_zero]
     exact tendsto_const_nhds
 
+omit [IsUltrametricDist P] in
 lemma isRestrictedSeriesLE_one : IsRestrictedSeriesLE N 1 (1 : PowerSeries P) := by
   simpa using isRestrictedSeriesLE_C (N := N) N.one_mem (by simp) zero_le_one
 
@@ -98,6 +103,7 @@ lemma isRestrictedSeriesLE_pow {f : PowerSeries P} (hf : IsRestrictedSeriesLE N 
   | zero => simpa using (isRestrictedSeriesLE_one (N := N))
   | succ n ih => rw [pow_succ]; simpa using isRestrictedSeriesLE_mul ih hf zero_le_one zero_le_one
 
+omit [IsUltrametricDist P] in
 lemma exists_norm_coeff_le_lt_one {F : PowerSeries P} (hF : IsRestrictedSeriesLE N 1 F) (hlt : ∀ m, 0 < m → ‖PowerSeries.coeff m F‖ < 1) :
     ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∀ m, 0 < m → ‖PowerSeries.coeff m F‖ ≤ θ := by
   obtain ⟨M, hM⟩ := (tendsto_atTop_zero_iff_of_nonneg (fun _ => norm_nonneg _)).1 hF.2 (1 / 2) (by norm_num)
@@ -141,7 +147,7 @@ lemma isRestrictedSeriesLE_inv {F : PowerSeries P} (hF : IsRestrictedSeriesLE N 
           refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun q hq => ?_
           split_ifs with hq2
           · rw [norm_mul]
-            exact mul_le_one₀ (hF.1 _).2 (norm_nonneg _) (ih _ hq2).2
+            exact (mul_le_of_le_one_left (norm_nonneg _) (hF.1 _).2).trans (ih _ hq2).2
           · simp
   refine ⟨hA, ?_⟩
   obtain ⟨θ, hθ0, hθ1, hθ⟩ := exists_norm_coeff_le_lt_one hF hlt
@@ -153,7 +159,7 @@ lemma isRestrictedSeriesLE_inv {F : PowerSeries P} (hF : IsRestrictedSeriesLE N 
       obtain ⟨Mk, hMk⟩ := ih
       obtain ⟨M', hM'⟩ := (tendsto_atTop_zero_iff_of_nonneg (fun _ => norm_nonneg _)).1 hF.2 (θ ^ (k + 1)) (pow_pos hθ0 _)
       refine ⟨Mk + M' + 1, fun n hn => ?_⟩
-      rw [PowerSeries.coeff_inv, if_neg (by omega), norm_mul, norm_neg, hinv1, one_mul]
+      rw [PowerSeries.coeff_inv, ite_eq_right (by omega), norm_mul, norm_neg, hinv1, one_mul]
       refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (pow_pos hθ0 _).le fun q hq => ?_
       rw [Finset.HasAntidiagonal.mem_antidiagonal] at hq
       split_ifs with hq2

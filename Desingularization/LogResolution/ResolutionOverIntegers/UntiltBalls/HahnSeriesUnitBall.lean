@@ -10,7 +10,7 @@ noncomputable def unitBallSubring : Subring (Desingularization.AbsorbingWords.Re
   carrier := {x | ‖x‖ ≤ 1}
   mul_mem' {a b} ha hb := by
     simp only [Set.mem_ofPred_eq, norm_mul] at *
-    exact mul_le_one₀ ha (norm_nonneg _) hb
+    exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans hb
   one_mem' := by simp
   add_mem' {a b} ha hb := (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
   zero_mem' := by simp
@@ -38,7 +38,7 @@ noncomputable def normValuation : Valuation (UnitBall L) ℝ≥0 where
   map_mul' x y := by simp
   map_add_le_max' x y := by
     show ‖((x : Desingularization.AbsorbingWords.RealHahnSeries L) + (y : Desingularization.AbsorbingWords.RealHahnSeries L))‖₊ ≤ max ‖(x : Desingularization.AbsorbingWords.RealHahnSeries L)‖₊ ‖(y : Desingularization.AbsorbingWords.RealHahnSeries L)‖₊
-    exact IsUltrametricDist.nnnorm_add_le_max _ _
+    exact IsUltrametricDist.nnNorm_add_le_max _ _
 
 theorem normValuation_apply (x : UnitBall L) : normValuation x = ‖(x : Desingularization.AbsorbingWords.RealHahnSeries L)‖₊ := rfl
 

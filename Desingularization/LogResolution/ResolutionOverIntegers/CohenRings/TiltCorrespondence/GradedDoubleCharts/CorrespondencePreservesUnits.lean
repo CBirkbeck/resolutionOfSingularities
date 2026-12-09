@@ -24,6 +24,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · intro h
     exact isUnit_of_dvd_one (V.dvd_of_le 1 x (by rw [h, map_one]))
 
+omit [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.CorrespondenceUnits.isUnit_wittVector_iff_isUnit_coeff_zero (x : WittVector p O) : IsUnit x ↔ IsUnit (x.coeff 0) := by
   constructor
   · intro h

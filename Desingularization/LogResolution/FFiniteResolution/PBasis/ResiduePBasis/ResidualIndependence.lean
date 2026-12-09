@@ -22,7 +22,7 @@ noncomputable def residueOrZero (x : Ω) : IsLocalRing.ResidueField w.valuationS
   if h : w x ≤ 1 then IsLocalRing.residue _ ⟨x, h⟩ else 0
 
 theorem residueOrZero_coe (z : w.valuationSubring) : residueOrZero w (z : Ω) = IsLocalRing.residue _ z := by
-  unfold residueOrZero; rw [dif_pos (show w (z : Ω) ≤ 1 from z.2)]
+  unfold residueOrZero; rw [dite_eq_left (show w (z : Ω) ≤ 1 from z.2)]
 
 theorem residueOrZero_eq_zero_iff {x : Ω} (hx : w x ≤ 1) : residueOrZero w x = 0 ↔ w x < 1 := by
   have := residueOrZero_coe w ⟨x, hx⟩
@@ -75,6 +75,7 @@ open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.C
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem resTrdegEqOfResiduallyIndep : ResTrdegEqOfResiduallyIndep.{u} p := by
   intro Ω _ _ w A hA κ' ι₀ hsurj hmove hκ' S L' hcl b W h1 h2
   have hκle : ∀ c : κ', w (c : Ω) ≤ 1 := fun c => by

@@ -13,9 +13,11 @@ def AgreeOnGenericPoint (ym : EquivariantMapToProductAffineSpace S H) (xm : Towe
 def ambientLocalRingOverBall (ym : EquivariantMapToProductAffineSpace S H) (xm : TowerGenericPoint XT H) (w' : LocalSeminorm Λ (XT.KT j)) : Subalgebra Λ S.KY :=
   preimage ym.η ym.ρ (preimage xm.η xm.ρ (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.LiftedSeminorms.unitBall w'))
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem isLocalSubalgebra_imageLocalRing (ym : EquivariantMapToProductAffineSpace S H) (xm : TowerGenericPoint XT H) (w' : LocalSeminorm Λ (XT.KT j)) : IsLocalSubalgebra (ambientLocalRingOverBall ym xm w') :=
   isLocalSubalgebra_preimage ym.ker (isLocalSubalgebra_preimage xm.ker (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.LiftedSeminorms.isLocalSubalgebra_unitBall w'))
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem not_isUnitIn_ball_of_lt_one {L : Type u} [Field L] [Algebra Λ L] {w : LocalSeminorm Λ L} {g : L} (hg : g ∈ w.R) (hlt : w.v g < 1) :
     ¬ IsUnitIn (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.LiftedSeminorms.unitBall w) g := by
   rintro ⟨-, h0, hi⟩
@@ -24,10 +26,12 @@ theorem not_isUnitIn_ball_of_lt_one {L : Type u} [Field L] [Algebra Λ L] {w : L
   rw [mul_inv_cancel₀ h0, w.one] at this
   nlinarith [w.nonneg g, w.nonneg g⁻¹]
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem mem_imageLocalRing (ym : EquivariantMapToProductAffineSpace S H) (xm : TowerGenericPoint XT H) (w' : LocalSeminorm Λ (XT.KT j)) (zz : ym.η) (hy : ym.ρ zz ∈ xm.η)
     (hb : xm.ρ ⟨_, hy⟩ ∈ w'.R) (hv : w'.v (xm.ρ ⟨_, hy⟩) ≤ 1) : (zz : S.KY) ∈ ambientLocalRingOverBall ym xm w' :=
   mem_preimage_of_mem (x := zz) (mem_preimage_of_mem (x := ⟨_, hy⟩) (show xm.ρ ⟨_, hy⟩ ∈ Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.LiftedSeminorms.unitBall w' from ⟨hb, hv⟩))
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem not_isUnitIn_imageLocalRing (ym : EquivariantMapToProductAffineSpace S H) (xm : TowerGenericPoint XT H) (w' : LocalSeminorm Λ (XT.KT j)) (zz : ym.η) (hy : ym.ρ zz ∈ xm.η)
     (hb : xm.ρ ⟨_, hy⟩ ∈ w'.R) (hlt : w'.v (xm.ρ ⟨_, hy⟩) < 1) : ¬ IsUnitIn (ambientLocalRingOverBall ym xm w') (zz : S.KY) :=
   not_isUnitIn_preimage (x := zz) (mem_imageLocalRing ym xm w' zz hy hb hlt.le)
@@ -36,6 +40,7 @@ theorem not_isUnitIn_imageLocalRing (ym : EquivariantMapToProductAffineSpace S H
 
 variable {ym : EquivariantMapToProductAffineSpace S H} {xm : TowerGenericPoint XT H} {w₀ : LocalSeminorm Λ S.K} {w' : LocalSeminorm Λ (XT.KT j)} {wH : LocalSeminorm Λ H.K}
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem imageLocalRing_dominates_of_mem_lifts (hag : AgreeOnGenericPoint ym xm) (hw' : w' ∈ XT.lifts j w₀) {R₀ : Subalgebra Λ S.K} (c₀ : w₀.IsCentredAt R₀)
     {RY0 : Subalgebra Λ S.KY} (hY0 : RY0 ∈ S.FY.X) (hle : RY0 ≤ S.e.η) (hR₀ : R₀ = (RY0.comap S.e.η.val).map S.e.ρ) :
     Dominates (ambientLocalRingOverBall ym xm w') RY0 := by
@@ -63,6 +68,7 @@ theorem imageLocalRing_dominates_of_mem_lifts (hag : AgreeOnGenericPoint ym xm) 
   · rw [he, lv.2]; exact c₀.1 hR
   · rw [he, lv.1]; exact (c₀.2 _ hR).2.2 hn'
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem le_imageLocalRing_of_center (hov : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.PointOverResidue xm.η xm.ρ wH w') {x : Subalgebra Λ H.K} (cx : wH.IsCentredAt x) {RY : Subalgebra Λ S.KY}
     (hle : RY ≤ ym.η) (hm : ∀ z : ym.η, (z : S.KY) ∈ RY → ym.ρ z ∈ x) : RY ≤ ambientLocalRingOverBall ym xm w' := by
   intro z hz
@@ -71,6 +77,7 @@ theorem le_imageLocalRing_of_center (hov : Desingularization.LogResolution.Exist
   · rw [hov.2.1]; exact Subalgebra.mem_map.2 ⟨⟨_, hov.1 h1⟩, h1, rfl⟩
   · rw [← hov.2.2 ⟨_, hov.1 h1⟩ h1]; exact (cx.2 _ (hm _ hz)).1
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem imageLocalRing_dominates_of_center (hov : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.PointOverResidue xm.η xm.ρ wH w') {x : Subalgebra Λ H.K} (cx : wH.IsCentredAt x) {RY : Subalgebra Λ S.KY}
     (hle : RY ≤ ym.η) (hm : ∀ z : ym.η, (z : S.KY) ∈ RY → ym.ρ z ∈ x ∧ (¬ IsUnitIn RY (z : S.KY) → ¬ IsUnitIn x (ym.ρ z))) :
     Dominates (ambientLocalRingOverBall ym xm w') RY := by

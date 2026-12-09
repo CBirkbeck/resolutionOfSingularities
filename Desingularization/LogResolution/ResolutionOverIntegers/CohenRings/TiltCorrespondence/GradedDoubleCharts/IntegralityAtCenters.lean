@@ -32,7 +32,7 @@ theorem isUntiltIntegral_of_mem_center (hw : P.LiesOver w) (hC : w.IsCentredAt R
   have hN := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V
   have hfP : f ∈ P.R := hw.1 ▸ hC.1 hf
   have hv : P.seminorm f ≤ 1 := (hw.2 f) ▸ (hC.2 f hf).1
-  rw [UntiltPoint.seminorm, dif_pos hfP] at hv
+  rw [UntiltPoint.seminorm, dite_eq_left hfP] at hv
   obtain ⟨b, hb⟩ := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.UntiltFieldNorm.untiltFieldNorm_le_one_iff V P.ξ hN P.dist _).1 (by exact_mod_cast hv)
   exact ⟨hfP, b, hb.symm⟩
 
@@ -49,7 +49,7 @@ theorem isUnitIn_of_isUntiltIntegral_inv (hw : P.LiesOver w) (hC : w.IsCentredAt
   have hab : a * b = 1 := IsFractionRing.injective _ _ (h2.trans (map_one _).symm)
   have h3 := congrArg (untiltRingNorm V P.ξ) hab
   rw [Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.UntiltFieldNorm.untiltRingNorm_mul V P.ξ hN P.dist, Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.UntiltFieldNorm.untiltRingNorm_one V P.ξ hN P.dist] at h3
-  rw [UntiltPoint.seminorm, dif_pos hxP, ha, Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.UntiltFieldNorm.untiltFieldNorm_algebraMap V P.ξ hN P.dist] at hlt
+  rw [UntiltPoint.seminorm, dite_eq_left hxP, ha, Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.UntiltFieldNorm.untiltFieldNorm_algebraMap V P.ξ hN P.dist] at hlt
   have hlt' : untiltRingNorm V P.ξ a < 1 := by exact_mod_cast hlt
   have hb1 := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.UntiltFieldNorm.untiltRingNorm_le_one V P.ξ hN P.dist b
   have : untiltRingNorm V P.ξ a * untiltRingNorm V P.ξ b < 1 :=
@@ -65,7 +65,7 @@ variable {κ Kb : Type u} [CommRing κ] [Field Kb] [Algebra κ Kb] {V : PerfectC
 theorem isTiltIntegral_of_mem_center (hw : τP.LiesOver w) (hC : w.IsCentredAt R) {f : Kb} (hf : f ∈ R) : IsTiltIntegral τP f := by
   have hfP : f ∈ τP.R := hw.1 ▸ hC.1 hf
   have hv : τP.seminorm f ≤ 1 := (hw.2 f) ▸ (hC.2 f hf).1
-  rw [TiltPoint.seminorm, dif_pos hfP] at hv
+  rw [TiltPoint.seminorm, dite_eq_left hfP] at hv
   obtain ⟨b, hb⟩ := exists_eq_algebraMap_of_fractionNorm_le_one V _ (by exact_mod_cast hv)
   exact ⟨hfP, b, hb⟩
 
@@ -81,7 +81,7 @@ theorem isUnitIn_of_isTiltIntegral_inv (hw : τP.LiesOver w) (hC : w.IsCentredAt
   have hab : a * b = 1 := IsFractionRing.injective _ _ (h2.trans (map_one _).symm)
   have h3 := congrArg V.v hab
   rw [map_mul, map_one] at h3
-  rw [TiltPoint.seminorm, dif_pos hxP, ha, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap V] at hlt
+  rw [TiltPoint.seminorm, dite_eq_left hxP, ha, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap V] at hlt
   have hlt' : V.v a < 1 := by exact_mod_cast hlt
   have : V.v a * V.v b < 1 := lt_of_le_of_lt (mul_le_of_le_one_right zero_le (V.le_one b)) hlt'
   rw [h3] at this

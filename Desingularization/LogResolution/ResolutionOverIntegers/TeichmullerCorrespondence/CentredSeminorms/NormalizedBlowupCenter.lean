@@ -10,6 +10,7 @@ universe u
 namespace NormalizedBlowupCenter
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isNormal_away {R : Subalgebra k K} {g : K} (hRn : IsNormal R) (hgR : g ∈ R) (hg0 : g ≠ 0) :
     IsNormal (away R g) := by
   intro x hx

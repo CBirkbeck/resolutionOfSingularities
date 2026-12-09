@@ -48,7 +48,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   calc V.v (τ (C.coord i) ^ γ i) * ∏ l ∈ Finset.univ.erase i, V.v (τ (C.coord l) ^ γ l)
       ≤ V.v (τ (C.coord i) ^ γ i) * 1 := by
         exact mul_le_mul_of_nonneg_left
-          (Finset.prod_le_one' fun l _ => by rw [map_pow]; exact pow_le_one₀ zero_le (V.le_one _)) zero_le
+          (Finset.prod_le_one fun l _ => by rw [map_pow]; exact pow_le_one₀ zero_le (V.le_one _)) zero_le
     _ = V.v (τ (C.coord i)) ^ γ i := by rw [mul_one, map_pow]
     _ ≤ V.v (τ (C.coord i)) := pow_le_of_le_one zero_le (V.le_one _) (by have := hγ1 i hi; omega)
     _ < 1 := hvi
@@ -82,11 +82,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
           (untiltNorm V (j (C.definingEquation p)) (j (∏ i, C.coord i ^ C.α i)) ^ m)) ^ (p ^ s) =
         max (c.sup fun c' => V.v (τ' c')) (untiltNorm V (j (C.definingEquation p)) (j (∏ i, C.coord i ^ C.α i)) ^ (m * p ^ s)) := by
   have hN := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V
-  obtain ⟨s, c, hc⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.supBallNormPowEqTiltMaxNorm V n S hAC C h m γ hγ1 hγ0
+  obtain ⟨s, c, hc⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.supBallNormPowEqTiltMaxNorm V n S hAC C h m γ hγ1 hγ0
   refine ⟨s, c, fun j τ₀ hl hd τ' jτ' htp hT hS => ?_⟩
   have hx : untiltNorm V (j (C.definingEquation p)) (j (∏ i, C.coord i ^ C.α i)) = V.v (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt C τ') :=
     untiltNorm_prod_pow_eq_valuation_of_isTeichmullerLift V hN hd htp hT hS C.α C.α_zero
-  rw [supNormOnBall_eq_teichmullerLift V hN (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.distIsSymmetricUltrametric V n S) hAC hl hd htp hT hS γ hγ1 hγ0 h, hx]
+  rw [supNormOnBall_eq_teichmullerLift V hN (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.distIsSymmetricUltrametric V n S) hAC hl hd htp hT hS γ hγ1 hγ0 h, hx]
   exact hc τ' jτ' htp hT
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointSupport.SupNormOnBall.TeichmullerSupNorm

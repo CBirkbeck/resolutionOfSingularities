@@ -19,6 +19,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsWallTorification (hExtUp : ExtendStrictlyStableIdeal k) (hTG : TorificationBlowupPreservesGoodOnWall k) (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hG : GradingProperties k)
     (hI : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k) (hCF : CubeProperties k) (hChF : PresentationChainWordProperties k) (hStab : StableIdealSheafProperties k) (hK : CoeffPreservationProperties k) (hTor : HasTorusPresentations k)
     (hS : CoeffSpanProperties k) (hIcl : IntegralClosureProperties k) (hCG : ClosureExtensionProperties k) : Desingularization.SemistableReduction.Cubes.ExistsWallTorification k := by
@@ -27,6 +28,7 @@ theorem existsWallTorification (hExtUp : ExtendStrictlyStableIdeal k) (hTG : Tor
     hCF hChF hStab hK hTor hB hV hG hI hN hS hIcl
   exact existsWallTorification_of_extendStrictlyStableIdeal k hExtUp hWO hTS hTG hB hV hN hCG
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsWallQuotient (hExtUp : ExtendStrictlyStableIdeal k) (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hG : GradingProperties k) (hI : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k)
     (hIc : IntegralClosureProperties k) (hNF : NormalizationFinite k) (hNI : NormalizationInvariant k) (hCG : ClosureExtensionProperties k) (hSO : IsStableUnderIdealOps k) (hChF : PresentationChainWordProperties k)
     (hSt : StableIdealSheafProperties k) (hCF : CubeProperties k) : Desingularization.SemistableReduction.Cubes.ExistsWallQuotient k := by

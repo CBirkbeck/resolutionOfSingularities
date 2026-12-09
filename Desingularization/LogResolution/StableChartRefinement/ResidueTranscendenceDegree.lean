@@ -27,8 +27,8 @@ theorem norm_eval₂_sub_lt_one {A : Type u} [CommRing A] (φ φ' : A →+* Ω) 
     exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hP.2.2 hQ.2.2)
   | mul_X P i hP =>
     simp only [eval₂_mul, eval₂_X]
-    refine ⟨by rw [norm_mul]; exact mul_le_one₀ hP.1 (norm_nonneg _) (hx i),
-      by rw [norm_mul]; exact mul_le_one₀ hP.2.1 (norm_nonneg _) (hx' i), ?_⟩
+    refine ⟨by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hP.1).trans (hx i),
+      by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hP.2.1).trans (hx' i), ?_⟩
     rw [show eval₂ φ x P * x i - eval₂ φ' x' P * x' i =
       (eval₂ φ x P - eval₂ φ' x' P) * x i + eval₂ φ' x' P * (x i - x' i) by ring]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
@@ -81,7 +81,7 @@ theorem residueTrdeg_add_one_le_fieldRange [CompleteSpace Ω] [Desingularization
     have hres3 : ∀ Q : MvPolynomial (Fin s) κg, Q ≠ 0 → ‖aeval W Q‖ = 1 := fun Q hQ => by
       have := hWi Q hQ
       have h2 : ‖aeval W Q‖₊ = 1 := this
-      rw [← coe_nnnorm, h2]; simp
+      rw [← coe_nnNorm, h2]; simp
     have hGc : ∀ j, G.coeff j = aeval W (F.coeff j) := fun j => by simp [G, Polynomial.coeff_map]
     have hGK : ∀ j, G.coeff j ∈ K := fun j => by
       rw [hGc]; exact (mem_adjoinOverGround_iff hK.1 _).1 (aeval_mem_of_forall_mem (K := adjoinOverGround κg K) (fun l => (mem_adjoinOverGround_iff hK.1 _).2 (hWK l)) _)
@@ -91,7 +91,7 @@ theorem residueTrdeg_add_one_le_fieldRange [CompleteSpace Ω] [Desingularization
     have hG0 : G ≠ 0 := by
       intro h0
       obtain ⟨j, hj⟩ : ∃ j, F.coeff j ≠ 0 := by
-        by_contra hc; push Not at hc; exact hF0 (Polynomial.ext hc)
+        by_contra hc; push Not at hc; exact hF0 (AddMonoidAlgebra.ext (Finsupp.ext hc))
       have := hres3 _ hj
       rw [← hGc, h0, Polynomial.coeff_zero, norm_zero] at this
       exact zero_ne_one this

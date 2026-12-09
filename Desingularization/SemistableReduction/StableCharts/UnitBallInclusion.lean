@@ -11,6 +11,7 @@ noncomputable section
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem inclusion_mk {S S' : Subalgebra k Ω} (h : S ≤ S') (z : Ω) (hz : z ∈ S) :
     Subalgebra.inclusion h ⟨z, hz⟩ = ⟨z, h hz⟩ :=
   Subtype.ext (by rw [Subalgebra.coe_inclusion])

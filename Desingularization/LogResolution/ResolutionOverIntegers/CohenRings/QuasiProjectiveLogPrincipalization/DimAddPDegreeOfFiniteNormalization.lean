@@ -128,6 +128,7 @@ theorem exists_dimAddPDegreeEq_const_on_boundary (hB : FrobeniusLiftBase Λ p κ
     ∃ δ₀ : ℕ, ∀ W, F.IsBlowupModel W → ∀ R ∈ W, (1 : K) ∉ pullback F.X F.π R → ChartDistance.DimAddPDegreeEq p R δ₀ :=
   ⟨_, dimAddPDegreeEq_of_mem_boundary hB hFN F hsc⟩
 
+omit [IsLocalRing Λ] in
 theorem one_mem_pullback_mono_of_dominates {K : Type u} [Field K] [Algebra Λ K] {X : PointSpace Λ K} {π : IdealSheaf Λ K} {R S : Subalgebra Λ K}
     (hd : Dominates S R) (h : (1 : K) ∈ pullback X π R) : (1 : K) ∈ pullback X π S := by
   have : ∀ x ∈ pullback X π R, x ∈ pullback X π S := fun x hx => by

@@ -5,6 +5,7 @@ open scoped Pointwise
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem div_mem_span_image_div {O : Subalgebra k K} {I : Set K} (h : K) {x : K} (hx : x ∈ span O I) :
     x / h ∈ span O ((fun t => t / h) '' I) := by
   induction hx using span_induction with
@@ -15,6 +16,7 @@ theorem div_mem_span_image_div {O : Subalgebra k K} {I : Set K} (h : K) {x : K} 
     have e : r • x / h = r • (x / h) := mul_div_assoc (r : K) x h
     rw [e]; exact smul_mem _ r a
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_span_of_mem_span_image_div {O : Subalgebra k K} {I : Set K} {h : K} (h0 : h ≠ 0) {x : K}
     (hx : x ∈ span O ((fun t => t / h) '' I)) : x * h ∈ span O I := by
   induction hx using span_induction with
@@ -41,9 +43,11 @@ theorem mem_span_of_mem_idealIntegralClosure (hIc : IntegralClosureProperties k)
   have := mul_mem_span_of_mem_span_image_div h0 hn
   rwa [one_mul] at this
 
+omit [FaithfulSMul k K] in
 theorem mem_span_of_le {R S : Subalgebra k K} (h : R ≤ S) {A : Set K} {x : K} (hx : x ∈ span R A) : x ∈ span S A := by
   rw [← span_span_of_le h A]; exact subset_span hx
 
+omit [FaithfulSMul k K] in
 theorem span_mul_eq_span_singleton_mul {y : Subalgebra k K} {A B : Set K} {a b : K} (ha : span y A = span y {a})
     (hb : span y B = span y {b}) : span y {f | ∃ x ∈ A, ∃ z ∈ B, f = x * z} = span y {a * b} := by
   have e : {f | ∃ x ∈ A, ∃ z ∈ B, f = x * z} = A * B := by

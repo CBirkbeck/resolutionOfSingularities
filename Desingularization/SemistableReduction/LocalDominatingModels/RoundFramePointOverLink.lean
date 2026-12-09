@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 namespace InductionData
 variable {A : LocalizedFrame k} {t W : Desingularization.LogRegularModels.IdealSheaf k A.K} (D : InductionData A t W)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_roundFrame_point_over_link (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (h4 : RoundTubeDescription k) {u : D.B.Point} (hu : u ∈ D.B.F.link)
     (hgs : IsLogRegularAtCenterOnBlowup D.B.F D.s u) {ys y' : Subalgebra k D.B.K} (hys : IsCenterOnNormalizedBlowup D.B.F D.s u ys) (gys : Desingularization.LogRegularModels.IsLogRegular D.B.uniformizerIdeal ys)
     (hy' : IsCenterOnNormalizedBlowup D.B.F D.s' u y') (dy'ys : Desingularization.LogRegularModels.Dominates y' ys) :

@@ -25,18 +25,22 @@ noncomputable def stalkToField (x : S) : S.presheaf.stalk x →+* K := M.φ.comp
 noncomputable def sectionsToField (U : S.Opens) (hη : genericPoint S ∈ U) : Γ(S, U) →+* K :=
   M.φ.comp (S.presheaf.germ U (genericPoint S) hη).hom
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_germ (x : S) (U : S.Opens) (hx : x ∈ U) (a : Γ(S, U)) :
     stalkToField M x ((S.presheaf.germ U x hx).hom a) = sectionsToField M U (genericPoint_mem hx) a := by
   simp only [stalkToField, sectionsToField, RingHom.comp_apply]; rw [stalkToFunctionField_germ]
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_injective (U : S.Opens) (hη : genericPoint S ∈ U) : Function.Injective (sectionsToField M U hη) :=
   M.bij.1.comp (germ_injective_of_isIntegral S _ hη)
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_map {U V : S.Opens} (h : V ≤ U) (hη : genericPoint S ∈ V) (a : Γ(S, U)) :
     sectionsToField M V hη ((S.presheaf.map (homOfLE h).op).hom a) = sectionsToField M U (h hη) a := by
   simp only [sectionsToField, RingHom.comp_apply]
   rw [← ConcreteCategory.comp_apply, TopCat.Presheaf.germ_res]
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_range_sectionsToField (U : S.Opens) (hη : genericPoint S ∈ U) (c : k) :
     algebraMap k K c ∈ (sectionsToField M U hη).range := by
   rw [← M.kcomp c]
@@ -47,6 +51,7 @@ theorem algebraMap_mem_range_sectionsToField (U : S.Opens) (hη : genericPoint S
 noncomputable def sectionsImage (U : S.Opens) (hη : genericPoint S ∈ U) : Subalgebra k K :=
   { (sectionsToField M U hη).range with algebraMap_mem' := algebraMap_mem_range_sectionsToField M U hη }
 
+omit [FaithfulSMul k K] in
 theorem mem_point {x : S} {y : K} : y ∈ M.point x ↔ ∃ z, stalkToField M x z = y := by
   constructor
   · intro hy
@@ -61,9 +66,11 @@ theorem mem_point {x : S} {y : K} : y ∈ M.point x ↔ ∃ z, stalkToField M x 
     | mul a b _ _ ha hb => obtain ⟨z, rfl⟩ := ha; obtain ⟨w, rfl⟩ := hb; exact ⟨z * w, map_mul _ _ _⟩
   · rintro ⟨z, rfl⟩; exact Algebra.subset_adjoin ⟨z, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_mem_point {U : S.Opens} {x : S} (hx : x ∈ U) (a : Γ(S, U)) : sectionsToField M U (genericPoint_mem hx) a ∈ M.point x :=
   (mem_point M).2 ⟨_, stalkToField_germ M x U hx a⟩
 
+omit [FaithfulSMul k K] in
 theorem sectionsImage_le_point {U : S.Opens} {x : S} (hx : x ∈ U) : sectionsImage M U (genericPoint_mem hx) ≤ M.point x := by
   rintro y ⟨a, rfl⟩; exact sectionsToField_mem_point M hx a
 
@@ -72,6 +79,7 @@ end SectionsIdeal
 namespace SectionsIdeal
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
+omit [FaithfulSMul k K] in
 theorem sectionsToField_ne_zero {U : S.Opens} (hη : genericPoint S ∈ U) {b : Γ(S, U)} (hb : b ≠ 0) : sectionsToField M U hη b ≠ 0 :=
   fun h => hb (sectionsToField_injective M U hη (h.trans (map_zero _).symm))
 
@@ -79,9 +87,11 @@ section
 variable {U : S.Opens} (hU : IsAffineOpen U)
 include hU
 
+omit [IsIntegral S] in
 theorem fromSpec_mem (y : PrimeSpectrum Γ(S, U)) : hU.fromSpec y ∈ U :=
   hU.range_fromSpec.subset ⟨y, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_not_mem_mul_eq_of_mem_point_fromSpec (y : PrimeSpectrum Γ(S, U)) (hy : hU.fromSpec y ∈ U) {r : K}
     (hr : r ∈ M.point (hU.fromSpec y)) :
     ∃ a b, b ∉ y.asIdeal ∧ r * sectionsToField M U (genericPoint_mem hy) b = sectionsToField M U (genericPoint_mem hy) a := by
@@ -92,6 +102,7 @@ theorem exists_not_mem_mul_eq_of_mem_point_fromSpec (y : PrimeSpectrum Γ(S, U))
   refine ⟨a, b, b.2, ?_⟩
   rw [← stalkToField_germ M _ U hy, ← stalkToField_germ M _ U hy, ← map_mul, e']
 
+omit [FaithfulSMul k K] in
 theorem inv_sectionsToField_mem_point (y : PrimeSpectrum Γ(S, U)) (hy : hU.fromSpec y ∈ U) {b : Γ(S, U)} (hb : b ∉ y.asIdeal) :
     (sectionsToField M U (genericPoint_mem hy) b)⁻¹ ∈ M.point (hU.fromSpec y) := by
   have hL := hU.isLocalization_stalk' y hy
@@ -102,16 +113,17 @@ theorem inv_sectionsToField_mem_point (y : PrimeSpectrum Γ(S, U)) (hy : hU.from
   rw [map_mul, map_one, stalkToField_germ] at this
   exact (inv_eq_of_mul_eq_one_right this).symm
 
+omit [FaithfulSMul k K] in
 theorem mem_span_sectionsImage_of_forall_mem_spanIn (hη : genericPoint S ∈ U) {T : Set K} {r : K}
-    (h : ∀ x (hx : x ∈ U), r ∈ spanIn (M.point x) T) : r ∈ Submodule.span (sectionsImage M U hη) T := by
+    (h : ∀ x (_ : x ∈ U), r ∈ spanIn (M.point x) T) : r ∈ Submodule.span (sectionsImage M U hη) T := by
   set N := Submodule.span (sectionsImage M U hη) T
   let c : Ideal Γ(S, U) :=
     { carrier := {b | sectionsToField M U hη b * r ∈ N}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, map_add, add_mul] at *; exact N.add_mem ha hb
+        simp only [Set.mem_ofPred_eq, map_add, add_mul] at *; exact N.add_mem ha hb
       zero_mem' := by simp
       smul_mem' := fun a b hb => by
-        simp only [Set.mem_setOf_eq, smul_eq_mul, map_mul, mul_assoc] at *
+        simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul, mul_assoc] at *
         exact N.smul_mem (⟨sectionsToField M U hη a, ⟨a, rfl⟩⟩ : sectionsImage M U hη) hb }
   by_contra hr
   have hc : c ≠ ⊤ := fun e => hr (by

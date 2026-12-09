@@ -14,8 +14,10 @@ variable {k Ω : Type u} [Field k] [NormedField Ω] {κg : Subfield Ω} [IsUltra
 variable [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω]
 variable {S : ProductChartAtlas κg K a} {TH : ShiftLetterData k Ω p K a FF Θ Θi} {Lt : ExtendedLetters K a FF ℓA Θ Θi}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isIsometricPoint_restrict_val : IsIsometricPoint (Desingularization.restrict (normValuation Ω) K) K.val := fun _ => rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem restrictToCenterSubring_action_eq_of_common_factor (D : ChartTower S TH Lt) (c : Fin (numLetters n nA)) {e' : ℕ} (idx : Fin e' → Fin e)
     (ℓ : ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω e') (hℓ : ℓ.gr = groundComapSubfield κg K)
     (hag : ∀ s₀ : Fin e → Ω, (∀ l, ‖s₀ l‖ ≤ 1) → ∀ f : K,

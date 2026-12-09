@@ -43,6 +43,7 @@ variable {k}
 namespace SemistableReductionInputs
 variable (E : SemistableReductionInputs k)
 include E
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeFamilyProperties : CubeTorusBallProperties k :=
   ⟨E.cubeEx, E.cubeProperties, E.cubeGood, torusWeightIsMonomial_of_cubeProperties E.localAlgebraInputs E.familyProperties E.cubeProperties E.cubeBlowupLiesOverBlowup, E.torify, E.quot,
     existsLocalization E.localAlgebraInputs E.familyProperties, localizationProperties_of_familyResults E.localAlgebraInputs E.familyProperties E.liftCod, E.cod0, E.ballEx, E.ballCod, E.ballDn⟩

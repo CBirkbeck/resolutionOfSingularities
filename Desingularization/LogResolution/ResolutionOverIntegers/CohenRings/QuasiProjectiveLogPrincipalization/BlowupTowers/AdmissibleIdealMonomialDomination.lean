@@ -34,6 +34,7 @@ universe u
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ)]
   {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialBlowup.isDominatedByMonomials_of_monomial_generators {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {t I : IdealSheaf Λ K} (ht : F.IsAdmissibleIdeal F.X t) (hI : F.IsAdmissibleIdeal F.X I)
     {w : LocalSeminorm Λ K} {R : Subalgebra Λ K} (hR : R ∈ normalizedBlowup F.X t) (hgood : IsLogRegular (pullback F.X F.π) R) (hc : w.IsCentredAt R)
     {T : Finset K} (hT : (↑T : Set K) ⊆ boundaryMonoid (pullback F.X F.π) R) (hIT : pullback F.X I R ⊆ spanIn R ↑T)
@@ -48,6 +49,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hTSubPullback (Finset.mem_coe.2 hm))
   rwa [(Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.valuativePointProperties Λ).norm_pull F.var hWV hWM.1 hI.1 ⟨R, hR, hc⟩] at h1
 
+omit [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialBlowup.isDominatedByMonomials_of_pullback_eq_pow_mul {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {t t' : IdealSheaf Λ K} (ht : F.IsAdmissibleIdeal F.X t) (ht' : F.IsAdmissibleIdeal F.X t')
     {m₀ : IdealSheaf Λ K} {d : ℕ} (hm₀ : IsCoherentIdeal (normalizedBlowup F.X t) m₀)
     (hpull : ∀ R ∈ normalizedBlowup F.X t, pullback F.X t' R = idealMul (idealPow (pullback F.X t) d) m₀ R)
@@ -68,6 +70,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨x, hx, rfl⟩ := hy
   exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.LocalMonomialGenerators.mul_mem_boundaryMonoid (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.LocalMonomialGenerators.pow_mem_boundaryMonoid hgM d) (hT hx).2
 
+omit [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialBlowup.exists_isAdmissibleIdeal_normalizedBlowup_eq {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {t : IdealSheaf Λ K} (ht : F.IsAdmissibleIdeal F.X t) {m₀ : IdealSheaf Λ K}
     (hm₀ : F.IsAdmissibleIdeal (normalizedBlowup F.X t) m₀) :
     ∃ (t' : IdealSheaf Λ K) (d : ℕ), F.IsAdmissibleIdeal F.X t' ∧ (∀ R ∈ normalizedBlowup F.X t, pullback F.X t' R = idealMul (idealPow (pullback F.X t) d) m₀ R) ∧
@@ -87,6 +90,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       rw [(Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.idealSheafProperties Λ).pull_self F.var F.idl hR]; exact hCG.2.2.1 F.π F.idl hQK.2.2 R hR⟩
   exact ⟨_, d₀, hQ, hpull, hnbl⟩
 
+omit [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialBlowup.monomialHull_norm_le {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} (hπ : ∀ R ∈ F.X, IsPrincipalAt F.π R) {s J : IdealSheaf Λ K}
     (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J) {w : LocalSeminorm Λ K} (hw : w ∈ F.normSphere) (hPS : IsDominatedByMonomials F s J w)
     {W1 V1 : PointSpace Λ K} (hW1 : F.IsBlowupModel W1) (hV1V : IsNormalVariety V1) (hV1W : V1 ⊆ W1) {R1 : Subalgebra Λ K}

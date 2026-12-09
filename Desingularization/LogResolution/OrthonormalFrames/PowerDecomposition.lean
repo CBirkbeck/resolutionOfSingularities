@@ -27,7 +27,7 @@ lemma natCast_choose_eq_choose_mod_pow (N a b : ℕ) (hb : b < p ^ N) :
     rw [← hR]; ring
   have e := congrArg (fun F => Polynomial.coeff F b) h1
   rw [h2, mul_add, mul_one, Polynomial.coeff_add, mul_left_comm, Polynomial.coeff_X_pow_mul',
-    if_neg (not_le.2 hb), add_zero, Polynomial.coeff_X_add_one_pow,
+    ite_eq_right (not_le.2 hb), add_zero, Polynomial.coeff_X_add_one_pow,
     Polynomial.coeff_X_add_one_pow] at e
   exact e
 
@@ -39,11 +39,13 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ]
 
 noncomputable def exponentOfFin {q : ℕ} (I : σ → Fin q) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun m => (I m : ℕ)
 
+omit [DecidableEq σ] in
 @[simp] lemma exponentOfFin_apply {q : ℕ} (I : σ → Fin q) (m : σ) : exponentOfFin I m = I m := rfl
 
 noncomputable def powerDecompComponent {P : Type u} [CommRing P] (rt : P → P) (q : ℕ) (f : MvPowerSeries σ P) (I : σ → Fin q) :
     MvPowerSeries σ P := fun J => rt (coeff (exponentOfFin I + q • J) f)
 
+omit [DecidableEq σ] in
 lemma coeff_powerDecompComponent {P : Type u} [CommRing P] (rt : P → P) (q : ℕ) (f : MvPowerSeries σ P) (I : σ → Fin q)
     (J : σ →₀ ℕ) : coeff J (powerDecompComponent rt q f I) = rt (coeff (exponentOfFin I + q • J) f) := rfl
 
@@ -56,11 +58,13 @@ lemma not_dvd_sub_of_ne_mod {q a i : ℕ} (hi : i < q) (hle : i ≤ a) (hne : i 
   rw [Nat.ModEq, Nat.mod_eq_of_lt hi] at this
   exact this
 
+omit [DecidableEq σ] in
 lemma coeff_powerDecompComponent_pow (rt : P → P) (N : ℕ) (hrt : ∀ x, rt x ^ p ^ N = x) (f : MvPowerSeries σ P)
     (I : σ → Fin (p ^ N)) (J : σ →₀ ℕ) :
     coeff (p ^ N • J) (powerDecompComponent rt (p ^ N) f I ^ p ^ N) = coeff (exponentOfFin I + p ^ N • J) f := by
   rw [Desingularization.LogResolution.ArtinSchreierFlows.FiberSystem.coeff_pow_char_pow p, coeff_powerDecompComponent, hrt]
 
+omit [DecidableEq σ] in
 lemma coeff_powerDecompComponent_pow_eq_zero_of_not_dvd (rt : P → P) (N : ℕ) (f : MvPowerSeries σ P) (I : σ → Fin (p ^ N))
     {L : σ →₀ ℕ} {m : σ} (h : ¬ p ^ N ∣ L m) : coeff L (powerDecompComponent rt (p ^ N) f I ^ p ^ N) = 0 := by
   have : ExpChar P p := ExpChar.prime hp.out
@@ -79,12 +83,12 @@ theorem eq_sum_monomial_mul_powerDecompComponent_pow (rt : P → P) (N : ℕ) (h
   have hL' : L - exponentOfFin I₀ = p ^ N • Ld := by
     rw [← hL, add_tsub_cancel_left]
   rw [Finset.sum_eq_single I₀]
-  · rw [coeff_monomial_mul, if_pos hle, one_mul, hL', coeff_powerDecompComponent_pow rt N hrt, hL]
+  · rw [coeff_monomial_mul, ite_eq_left hle, one_mul, hL', coeff_powerDecompComponent_pow rt N hrt, hL]
   · intro I _ hI
     rw [coeff_monomial_mul]
     split_ifs with hle'
     · obtain ⟨m, hm⟩ : ∃ m, I m ≠ I₀ m := by
-        by_contra h; push_neg at h; exact hI (funext h)
+        by_contra h; push Not at h; exact hI (funext h)
       refine mul_eq_zero_of_right _ (coeff_powerDecompComponent_pow_eq_zero_of_not_dvd rt N f I (m := m) ?_)
       rw [Finsupp.tsub_apply, exponentOfFin_apply]
       refine not_dvd_sub_of_ne_mod (I m).2 (by simpa using hle' m) fun h => hm (Fin.ext ?_)
@@ -98,6 +102,7 @@ section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] {p : ℕ} [hp : Fact p.Prime]
   [CharP P p]
 
+omit [DecidableEq σ] in
 lemma coeff_hasseDeriv_eq_prod_choose_mul (K L : σ →₀ ℕ) (f : MvPowerSeries σ P) :
     coeff L (hasseDeriv K f) = (∏ s, ((L s + K s).choose (K s) : P)) * coeff (L + K) f := rfl
 
@@ -133,9 +138,9 @@ theorem hasseDeriv_eq_sum_powerDecompComponent (rt : P → P) (N : ℕ) (hrt : �
         simp only [Finsupp.tsub_apply, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul,
           exponentOfFin_apply] at e1 this ⊢
         omega
-      rw [coeff_monomial_mul, if_pos hle, one_mul, hL', coeff_powerDecompComponent_pow rt N hrt, hL]
+      rw [coeff_monomial_mul, ite_eq_left hle, one_mul, hL', coeff_powerDecompComponent_pow rt N hrt, hL]
     · obtain ⟨m, hm⟩ : ∃ m, ¬ K m ≤ exponentOfFin I₀ m := by
-        by_contra h; push_neg at h; exact hKI h
+        by_contra h; push Not at h; exact hKI h
       rw [Finset.prod_eq_zero (Finset.mem_univ m) (by rw [Nat.choose_eq_zero_of_lt (by simpa using not_le.1 hm)]; simp),
         zero_mul, zero_mul]
   · intro I _ hI
@@ -144,7 +149,7 @@ theorem hasseDeriv_eq_sum_powerDecompComponent (rt : P → P) (N : ℕ) (hrt : �
     · rw [coeff_monomial_mul]
       split_ifs with hle
       · obtain ⟨m, hm⟩ : ∃ m, I m ≠ I₀ m := by
-          by_contra h; push_neg at h; exact hI (funext h)
+          by_contra h; push Not at h; exact hI (funext h)
         rw [one_mul, coeff_powerDecompComponent_pow_eq_zero_of_not_dvd rt N f I (m := m), mul_zero]
         have h1 := hKI m
         have h2 := hle m
@@ -155,7 +160,7 @@ theorem hasseDeriv_eq_sum_powerDecompComponent (rt : P → P) (N : ℕ) (hrt : �
         simpa [I₀] using h
       · rw [mul_zero]
     · obtain ⟨m, hm⟩ : ∃ m, ¬ K m ≤ exponentOfFin I m := by
-        by_contra h; push_neg at h; exact hKI h
+        by_contra h; push Not at h; exact hKI h
       rw [Finset.prod_eq_zero (Finset.mem_univ m) (by rw [Nat.choose_eq_zero_of_lt (by simpa using not_le.1 hm)]; simp),
         zero_mul]
   · intro h; exact absurd (Finset.mem_univ _) h
@@ -165,6 +170,7 @@ end
 section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {R : Type u} [CommRing R]
 
+omit [Fintype σ] in
 lemma C_add_X_pow (a : R) (m : σ) (e : ℕ) : (C a + X m : MvPowerSeries σ R) ^ e =
     ∑ k ∈ Finset.range (e + 1), monomial (Finsupp.single m k) (((e.choose k : ℕ) : R) * a ^ (e - k)) := by
   rw [add_comm, add_pow]
@@ -194,20 +200,20 @@ lemma coeff_prod_C_add_X_pow (a : σ → R) (e : σ → ℕ) (K : σ →₀ ℕ)
       simp [h]
   by_cases hK : ∀ m, K m ≤ e m
   · rw [Finset.sum_eq_single (fun m => K m)]
-    · rw [if_pos ((hsum _).2 fun m => rfl)]
+    · rw [ite_eq_left ((hsum _).2 fun m => rfl)]
     · intro x _ hx
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       exact hx (funext ((hsum x).1 h))
     · intro h
       exfalso; apply h
       rw [Fintype.mem_piFinset]
       intro m; rw [Finset.mem_range]; exact Nat.lt_succ_of_le (hK m)
-  · push_neg at hK
+  · push Not at hK
     obtain ⟨m, hm⟩ := hK
     rw [Finset.prod_eq_zero (Finset.mem_univ m) (by rw [Nat.choose_eq_zero_of_lt hm]; simp)]
     refine Finset.sum_eq_zero fun x hx => ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     have := (hsum x).1 h m
     rw [Fintype.mem_piFinset] at hx

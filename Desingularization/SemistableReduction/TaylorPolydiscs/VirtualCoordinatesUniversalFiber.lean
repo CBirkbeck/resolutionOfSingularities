@@ -49,6 +49,7 @@ variable {k : Type u} [Field k] {L P : Type u} [Field L] [Algebra k L] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {p : ℕ} [hp : Fact p.Prime] {n : ℕ}
   {η : L →ₐ[k] P} {Φ : L →ₐ[k] MvPowerSeries (Fin n) P}
 
+omit [IsUltrametricDist P] in
 lemma exists_bounded_approx_X (hVC : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (m : Fin n) (d : ℕ) (c : ℝ) (hc : 1 < c) :
     ∃ (r : ℕ) (h : Fin r → L) (a : Fin r → P), (∀ s, ‖a s‖ * ‖η (h s)‖ ≤ c) ∧
       IsOrderAtLeast d (X m - ∑ s, a s • Φ (h s)) := by
@@ -57,6 +58,7 @@ lemma exists_bounded_approx_X (hVC : Desingularization.NonarchimedeanAnalysis.Is
   have hd : d < p ^ d := Nat.lt_pow_self hp.out.one_lt
   rw [map_sub, hI I (fun m' => lt_of_le_of_lt (Finsupp.le_degree m' I) (by omega)), sub_self]
 
+omit [IsUltrametricDist P] in
 lemma exists_linear_combination_coeff_eq_single (hVC : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (m : Fin n) :
     ∃ (r : ℕ) (h : Fin r → L) (a : Fin r → P),
       ∀ m', ∑ s, a s * coeff (Finsupp.single m' 1) (Φ (h s)) = if m' = m then 1 else 0 := by
@@ -67,6 +69,7 @@ lemma exists_linear_combination_coeff_eq_single (hVC : Desingularization.Nonarch
   simp only [coeff_smul, Finsupp.single_left_inj one_ne_zero] at key
   exact key.symm
 
+omit [IsUltrametricDist P] in
 lemma jacobianAtOrigin_ne_zero (hVC : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (t : Fin n → L) (T : Set L)
     (hT : T ⊆ ↑(⊥ : IntermediateField k L) ∪ Set.range t)
     (hsep : ∀ g : L, IsSeparable (IntermediateField.adjoin k T) g) :
@@ -83,6 +86,7 @@ lemma jacobianAtOrigin_ne_zero (hVC : Desingularization.NonarchimedeanAnalysis.I
     rw [tangentDerivation_apply, ← key]
     exact Finset.sum_congr rfl fun m _ => mul_comm _ _
 
+omit [IsUltrametricDist P] in
 theorem isUniversalPolydiscFiber_bot_of_isVirtualCoordinates (hVC : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (t : Fin n → L) (T : Set L)
     (hT : T ⊆ ↑(⊥ : IntermediateField k L) ∪ Set.range t)
     (hsep : ∀ g : L, IsSeparable (IntermediateField.adjoin k T) g) : IsUniversalPolydiscFiber ⊥ t η Φ where

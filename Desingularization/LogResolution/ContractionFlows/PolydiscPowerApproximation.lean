@@ -8,19 +8,23 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j d p : ℕ} {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
   {bas : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
 
+omit [IsUltrametricDist P] in
 lemma charP_polydiscSeries [CharP P p] : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p :=
   charP_of_injective_algebraMap (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)).injective p
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_X (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   classical
   intro I; rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma nonneg_of_supNorm_pow_sub_subst_le {e : ℕ} {c0 : ℝ}
     (hrad : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f → ∃ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g ∧ Desingularization.NonarchimedeanAnalysis.supNorm (f ^ p ^ e - subst w g) ≤ c0) :
     0 ≤ c0 := by
   obtain ⟨g, -, hg⟩ := hrad 0 (fun I => by simp)
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _).trans hg
 
+omit [IsUltrametricDist P] in
 lemma exists_decomposition_supNorm_le
     (hspan : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∃ c : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, (∀ i, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c i)) ∧
       f = ∑ i, subst w (c i) * bas i)
@@ -55,7 +59,7 @@ lemma exists_X_pow_sub_subst_supNorm_le (hw : ∀ m, Desingularization.Nonarchim
     rw [coeff_zero_eq_constantCoeff_apply, map_add, map_sub, map_pow, constantCoeff_X,
       zero_pow hpe, Desingularization.NilpotentDerivations.OrderIdeals.constantCoeff_subst_of_constantCoeff_eq_zero hw0, constantCoeff_C]
     simpa using hc0
-  · rw [map_add, coeff_C, if_neg hK, add_zero]
+  · rw [map_add, coeff_C, ite_eq_right hK, add_zero]
     exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hrb K).trans hgc
 
 lemma norm_coeff_coord_monomial_le_pow (hw : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (w m) ∧ constantCoeff (w m) = 0) [Fact p.Prime] [CharP P p]

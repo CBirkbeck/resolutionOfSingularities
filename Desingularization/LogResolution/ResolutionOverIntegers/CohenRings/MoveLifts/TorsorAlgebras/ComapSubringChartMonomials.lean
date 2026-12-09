@@ -68,7 +68,7 @@ theorem eq_of_dominated_of_isNormalVariety (ι : KV →ₐ[Λ] Kh) {W : PointSpa
     {R₁ R₂ : Subalgebra Λ KV} (h₁ : R₁ ∈ W) (h₂ : R₂ ∈ W)
     (d₁ : (∀ x ∈ R₁, ι x ∈ R) ∧ ∀ x ∈ nonUnitsIn R₁, ι x ∈ nonUnitsIn R)
     (d₂ : (∀ x ∈ R₂, ι x ∈ R) ∧ ∀ x ∈ nonUnitsIn R₂, ι x ∈ nonUnitsIn R) : R₁ = R₂ := by
-  letI := isLocalRing_comapSubring ι R
+  let := isLocalRing_comapSubring ι R
   obtain ⟨B, hB⟩ := (LocalSubring.mk (comapSubring ι R)).exists_le_valuationSubring
   obtain ⟨hle, hlh⟩ := hB
   let Oa : Subalgebra Λ KV :=
@@ -109,7 +109,7 @@ theorem coe_tiltChartMonomial : ((tiltChartMonomial TD : TD.AAb) : TD.Kb) = ∏ 
   simp only [tiltChartMonomial, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow]
 
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas in
-theorem affineRing_le_localizationAt (CD : TiltChart TD ek) {Q : Ideal TD.AA} (hQ : Q.IsPrime) (hg : CD.g ∉ Q) :
+theorem affineRing_le_localizationAt (CD : TiltChart TD ek) {Q : Ideal TD.AA} (_ : Q.IsPrime) (hg : CD.g ∉ Q) :
     (CD.D.R : Subalgebra Λ TD.Kh) ≤ localizationAt TD.AA Q := by
   rw [CD.hR, LocalizedDoubleChart.awayOfField_eq_away]
   refine Algebra.adjoin_le ?_

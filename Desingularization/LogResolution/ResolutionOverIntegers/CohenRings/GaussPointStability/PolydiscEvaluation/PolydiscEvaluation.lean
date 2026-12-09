@@ -48,7 +48,7 @@ theorem seminorm_eq_untiltNorm {k K : Type u} [CommRing k] [Field K] [Algebra k 
     (hs : Ideal.span {ξ} = Ideal.span {Q.ξ}) : Q.seminorm a = (untiltNorm V ξ x : ℝ) := by
   obtain ⟨h1, -, -, -, -, h6, -⟩ := hCy Q.ξ Q.dist
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-  rw [dif_pos ha, he, h6, h1, untiltNorm_eq_of_span_eq V hs]
+  rw [dite_eq_left ha, he, h6, h1, untiltNorm_eq_of_span_eq V hs]
 
 theorem exists_isUnit_lift_monomial_eq_teichmuller_mul (V : PerfectCompleteValuation p O) {n : ℕ} {S : Type u} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (j : S →+* WittVector p O)
     (τ : Fin n → O) (hj : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift V C j τ) : ∃ w : WittVector p O, IsUnit w ∧
@@ -113,7 +113,7 @@ theorem chartRingClosedMovesArePolydiscPoints {k : Type u} [CommRing k] [IsLocal
     obtain ⟨hm, he⟩ := S.tilt i
     apply S.vne i
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-    rw [dif_pos hm, he, h0, WittVector.teichmuller_zero, map_zero, map_zero]
+    rw [dite_eq_left hm, he, h0, WittVector.teichmuller_zero, map_zero, map_zero]
     exact_mod_cast ((hCy _ P.dist).2.2.2.2.1 0).2 rfl
   have hLQ : ∀ (Q : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t₀) (q : PolydiscPoint p O S.c.n l), IsOpenUnitBallPoint V q.1 q.2.1 →
       IsPolydiscPointOf S.c S.J S.tiltUniformizer S.h S.vb X'.v Q q → laurentSubalgebra (k := k) S.c X'.v ≤ Q.R := by

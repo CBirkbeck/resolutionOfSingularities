@@ -324,7 +324,7 @@ theorem monomialChartUniformization_of_exists_chart (A₀ : Subalgebra k K) (hfg
       exact A.mul_mem h₁ h₂
   let Nf : K → ℕ := fun f => if h : ∃ N : ℕ, f * D ^ N ∈ A then h.choose else 0
   have hNf : ∀ f ∈ A₀, f * D ^ Nf f ∈ A := fun f hf => by
-    simp only [Nf, dif_pos (hAD f hf)]; exact (hAD f hf).choose_spec
+    simp only [Nf, dite_eq_left (hAD f hf)]; exact (hAD f hf).choose_spec
   set N := (insert b₀ s₀).sup Nf with hNdef
   have hN : ∀ f ∈ insert b₀ s₀, f * D ^ N ∈ A := by
     intro f hf

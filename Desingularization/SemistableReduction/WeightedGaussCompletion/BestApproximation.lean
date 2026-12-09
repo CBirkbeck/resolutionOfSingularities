@@ -21,7 +21,7 @@ lemma exists_bestApproximation_of_sphericallyComplete (hBA : AlgClosedValuedFiel
     simp [Finset.sum_apply, smul_eq_mul]
   rw [e, e] at h
   have n1 : ∀ z : M, ‖(fun _ : Fin 1 => z)‖ = ‖z‖ := fun z => by
-    simpa using (pi_norm_const (ι := Fin 1) z)
+    simp
   rw [n1, n1] at h
   exact h
 
@@ -142,7 +142,7 @@ theorem exists_orthonormal_spanning_family (hBA : AlgClosedValuedFields.ExistsBe
           rw [Fin.snoc_last, hd, div_eq_mul_inv, mul_comm]
           simp only [mul_sub, sub_mul, Finset.sum_sub_distrib, Finset.mul_sum, Finset.sum_mul]
           congr 1
-          · simp [mul_assoc]
+          · simp
           · rw [Finset.sum_comm]
             refine Finset.sum_congr rfl fun b _ => ?_
             rw [he b, Finset.mul_sum, Finset.mul_sum]

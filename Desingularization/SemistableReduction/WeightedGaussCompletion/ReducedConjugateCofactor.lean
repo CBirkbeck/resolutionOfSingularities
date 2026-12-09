@@ -40,6 +40,7 @@ theorem reducedConjCofactor_monic_dvd : hγ.reducedConjCofactor ∈ {d : (Desing
   rw [← S.map_liftedDefiningPoly, ← hγ.residuePolynomial_conjPoly_of_mem_baseClosure S.coeffNormLe_liftedDefiningPoly S.liftedDefiningPoly_coeff_mem_baseClosure, S.liftedDefiningPoly_eq_mul, hγ.conjPoly_mul,
     residuePolynomial_mul (hγ.coeffNormLe_conjPoly S.coeffNormLe_liftedRootFactor) (hγ.coeffNormLe_conjPoly S.coeffNormLe_liftedCofactor), mul_comm]; rfl
 
+omit [IsUltrametricDist K] in
 theorem extension_trans_symm {γ' : S.compositum ≃+* S.compositum} (hγ' : IsResiduallyTrivialIsometry S γ') (hδ : IsResiduallyTrivialIsometry S (γ.trans γ'.symm)) :
     hδ.extension = hγ.extension.trans hγ'.extension.symm := by
   have h := topologicalClosure_ext_of_continuous S.compositum hδ.continuous_extension (hγ'.continuous_extension_symm.comp hγ.continuous_extension) fun a => by

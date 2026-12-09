@@ -11,6 +11,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {n J : ℕ}
 noncomputable def dropEmptyVars (F : MvPowerSeries (Fin n ⊕ Fin 0) Q) : MvPowerSeries (Fin n) Q :=
   subst (Sum.elim (fun a => (X a : MvPowerSeries (Fin n) Q)) Fin.elim0) F
 
+omit [IsUltrametricDist Q] in
 lemma sumElim_X_finZeroElim_eq_X_comp : (Sum.elim (fun a => (X a : MvPowerSeries (Fin n) Q)) Fin.elim0) =
     (X ∘ (Sum.elim id Fin.elim0 : Fin n ⊕ Fin 0 → Fin n)) := by
   funext v; rcases v with a | a
@@ -24,9 +25,10 @@ lemma sumElim_id_finZeroElim_injective : Function.Injective (Sum.elim id Fin.eli
   · exact a.elim0
   · exact a.elim0
 
+omit [IsUltrametricDist Q] in
 lemma coeff_embDomain_dropEmptyVars (F : MvPowerSeries (Fin n ⊕ Fin 0) Q) (K : Fin n ⊕ Fin 0 →₀ ℕ) :
     coeff (Finsupp.embDomain ⟨_, sumElim_id_finZeroElim_injective⟩ K) (dropEmptyVars F) = coeff K F := by
-  haveI : Filter.TendstoCofinite (Sum.elim id Fin.elim0 : Fin n ⊕ Fin 0 → Fin n) :=
+  have : Filter.TendstoCofinite (Sum.elim id Fin.elim0 : Fin n ⊕ Fin 0 → Fin n) :=
     ⟨sumElim_id_finZeroElim_injective.tendsto_cofinite⟩
   rw [dropEmptyVars, sumElim_X_finZeroElim_eq_X_comp, ← rename_eq_subst]
   exact coeff_embDomain_rename ⟨_, sumElim_id_finZeroElim_injective⟩ F K
@@ -45,22 +47,26 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {n J : ℕ}
 
+omit [IsUltrametricDist Q] in
 lemma hasSubst_sumElim_X_finZeroElim : HasSubst (Sum.elim (fun a => (X a : MvPowerSeries (Fin n) Q)) Fin.elim0) :=
   hasSubst_of_constantCoeff_zero fun (v : Fin n ⊕ Fin 0) => by
     rcases v with a | a
     · simp
     · exact a.elim0
 
+omit [IsUltrametricDist Q] in
 lemma coeffsNormLeOne_dropEmptyVars {F : MvPowerSeries (Fin n ⊕ Fin 0) Q} (hF : CoeffsNormLeOne F) : CoeffsNormLeOne (dropEmptyVars F) := fun L => by
   obtain ⟨K, rfl⟩ := exists_embDomain_sumElim_eq L
   rw [coeff_embDomain_dropEmptyVars]; exact hF K
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_dropEmptyVars {F : MvPowerSeries (Fin n ⊕ Fin 0) Q} (hF : constantCoeff F = 0) :
     constantCoeff (dropEmptyVars F) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply]
   have : (0 : Fin n →₀ ℕ) = Finsupp.embDomain ⟨_, sumElim_id_finZeroElim_injective⟩ 0 := by simp
   rw [this, coeff_embDomain_dropEmptyVars, coeff_zero_eq_constantCoeff_apply, hF]
 
+omit [IsUltrametricDist Q] in
 lemma supNorm_le_supNorm_dropEmptyVars {F : MvPowerSeries (Fin n ⊕ Fin 0) Q} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) : Desingularization.NonarchimedeanAnalysis.supNorm F ≤ Desingularization.NonarchimedeanAnalysis.supNorm (dropEmptyVars F) := by
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (dropEmptyVars F) := ⟨Desingularization.NonarchimedeanAnalysis.supNorm F, fun L => by
     obtain ⟨K, rfl⟩ := exists_embDomain_sumElim_eq L
@@ -72,6 +78,7 @@ noncomputable def taylorSubstNegLast (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fi
   fun o => o.elim (-(X (Sum.inr 0) : MvPowerSeries (Fin n ⊕ Fin 1) Q))
     fun l => subst (Sum.elim (fun a => (X (Sum.inl a) : MvPowerSeries (Fin n ⊕ Fin 1) Q)) Fin.elim0) (Sy l)
 
+omit [IsUltrametricDist Q] in
 lemma taylorSubstNegLast_eq_subst_negNoneSubst (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q) (hS0 : ∀ l, constantCoeff (Sy l) = 0)
     (o : Option (Fin J)) : taylorSubstNegLast Sy o = subst (substWithLastVariable fun l => dropEmptyVars (Sy l)) (negNoneSubst (Q := Q) o) := by
   have hs : HasSubst (substWithLastVariable fun l => dropEmptyVars (Sy l)) :=
@@ -91,6 +98,7 @@ lemma taylorSubstNegLast_eq_subst_negNoneSubst (Sy : Fin J → MvPowerSeries (Fi
     · simp only [Sum.elim_inl]; rw [subst_X (HasSubst.X_comp _)]; rfl
     · exact a.elim0
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_taylorSubstNegLast {Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q} (hS0 : ∀ l, constantCoeff (Sy l) = 0)
     (o : Option (Fin J)) : constantCoeff (taylorSubstNegLast Sy o) = 0 := by
   cases o with

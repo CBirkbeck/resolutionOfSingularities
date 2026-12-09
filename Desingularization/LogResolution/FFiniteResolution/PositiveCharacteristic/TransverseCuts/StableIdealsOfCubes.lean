@@ -26,6 +26,7 @@ theorem map_mem_of_hasCenter {k K K' : Type u} [Field k] [Field K] [Algebra k K]
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isStable_of_isCube (hB : SubalgebraSpecProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hPt : ValuativePointProperties k) (hM : ModelProperties k) (hVr : VarietyProperties k)
     (hChF : ChainProperties k) (hG : GaussExtensionProperties k) (hGC : GaussPointsOfCubes k) (hCC : CentersOnCubesAndBlowups k) (hRho : RhoCriteria k)
     (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (hGaussPointSeparation : GlobalPresentations.GaussPointSeparation k) (hFL : FamilyProperties k) (hTC : TorusCarriedAndCubeTorusOfVariables k) (hKM : StableModelOfPreservedChart k)

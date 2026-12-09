@@ -9,6 +9,7 @@ universe u
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem le_of_dominates (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X)
     {R R1 S : Subalgebra k K} (hR : R ∈ X) (hR1 : R1 ∈ X) (hS : BirationalSubalgebras.IsLocalSubalgebra S) (hRS : R ≤ S) (hd : Dominates S R1) :
     R ≤ R1 := by
@@ -28,6 +29,7 @@ theorem le_of_dominates (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field
 
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι] {v : ι → B.K} {N : ι → ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_eq_map_mul_monomial_of_isHomogeneous (hCubeGradingCharacterization : BallFamilies.CubeGradingCharacterization k) (hc : IsCube A B i v N) {x : B.K} (hx : BirationalSubalgebras.IsHomogeneous B.F.G x) :
     ∃ f : A.K, ∃ e : ι → ℤ, x = i f * ∏ t, v t ^ e t := by
   obtain ⟨σ, hσ⟩ := hc.wt
@@ -45,12 +47,14 @@ theorem exists_eq_map_mul_monomial_of_isHomogeneous (hCubeGradingCharacterizatio
   obtain ⟨f, -, rfl⟩ := this
   exact ⟨f, _, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem variable_ne_zero (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (hc : IsCube A B i v N) (a : ι) : v a ≠ 0 :=
   (((Fm.cubeProperties A B i ι v N hc).2.2.2.2.2.1 a).2 ⊤ (L.var.top B.F.var)).2.1
 
 def integralClosureMulPow (B : LocalizedFrame k) {ι : Type} [Fintype ι] (Ξ : IdealSheaf k B.K) (v : ι → B.K) (n : ℕ) : IdealSheaf k B.K :=
   BirationalSubalgebras.integralClosureIdeal (mulIdeal Ξ (principalIdeal ((∏ t, v t) ^ n)))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCoherentIdeal_integralClosureMulPow (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (FC : FamilyHypotheses k) (C : OrderCalculus k) (hc : IsCube A B i v N) {Ξ : IdealSheaf k B.K}
     (hΞ : B.IsStable Ξ) (n : ℕ) : IsCoherentIdeal B.space (integralClosureMulPow B Ξ v n) ∧ B.F.G.IsHomogeneousIdeal B.space (integralClosureMulPow B Ξ v n) ∧
       ∀ R'' ∈ B.space, ∀ p', BallFamilies.IsMember B.c R'' p' → BallFamilies.Preserves p'.τ (integralClosureMulPow B Ξ v n R'') := by
@@ -62,6 +66,7 @@ theorem isCoherentIdeal_integralClosureMulPow (L : CommutativeAlgebraHypotheses 
   have hS := (FC.stability.icl_rad B.c B.F.var B.F.inv hEqv hInv).1
   exact ⟨hS.1, L.iclInv hM.1.1 hM.1.2.1, hS.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_pow_mul_monomial_mem_integralClosureMulPow (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (hc : IsCube A B i v N) {Ξ : IdealSheaf k B.K} (hΞ : B.IsStable Ξ) (n : ℕ) :
     ∃ K : ℕ, ∀ R ∈ A.space, ∀ p ∈ A.F.π R, ∀ R'' ∈ B.space, R.map i ≤ R'' → ∀ d : ι → ℕ,
       i (p ^ K) * ∏ t, v t ^ d t ∈ integralClosureMulPow B Ξ v n R'' := by

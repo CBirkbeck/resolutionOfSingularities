@@ -6,6 +6,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem taylorNormNumericalProperties_of_taylorMap (L : LocalAlgebraInputs k) (FC : FamilyResults k) (T : TaylorMapComputesDerivNormAndBallSup k) : TaylorNormNumericalProperties k := by
   intro K _ _ j F s J hs hJ w hw
   refine ⟨TaylorNormNumericalProperties.modelBoundsTaylorNorm_iff L T hs hJ hw, fun hg => ?_⟩

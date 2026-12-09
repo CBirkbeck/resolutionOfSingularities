@@ -12,23 +12,26 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 namespace InductionStepData
 variable {A : LocalizedFrame k} {t W : IdealSheaf k A.K} (D : InductionStepData A t W)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem coordinate_pos (L : CommutativeAlgebraHypotheses k) {u : D.B.Point} (hu : u ∈ D.B.F.tube D.B.space) : 0 < u.v D.lam := by
   obtain ⟨R₀, hR₀, hc⟩ := hu.2.2
   exact toFun_pos_of_mem_monomials L D.B.pp hR₀ (dominates_refl _) (mem_monomials_pullback_of_mem_monomials L D.B hR₀ (D.lam_mono R₀ hR₀)) (mem_tube_singleton_of_hasCenter hu hc)
 
-theorem idealNorm_coordinate_le_of_log_le (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) {u : D.B.Point} (hu : u ∈ D.B.F.normalizedTube)
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
+theorem idealNorm_coordinate_le_of_log_le (L : CommutativeAlgebraHypotheses k) (_ : OrderCalculus k) {u : D.B.Point} (hu : u ∈ D.B.F.normalizedTube)
     (hle : Real.log (u.v D.lam) ≤ -((D.M₀ : ℝ) + 1)) :
     D.B.idealNorm (principalIdeal D.lam) u ≤ D.B.idealNorm D.B.F.π u ^ (D.M₀ + 1) := by
   obtain ⟨R₀, hR₀, hc⟩ := hu.1.2.2
   rw [show D.B.idealNorm (principalIdeal D.lam) u = u.v D.lam from idealNorm_principalIdeal L D.B.F.var hR₀ hc (D.lam_mono R₀ hR₀).1]
   have h1 : D.B.idealNorm D.B.F.π u = Real.exp (-1) := hu.2
-  rw [h1, ← Real.exp_nat_mul]
+  rw [h1, ← Real.exp_natCast_mul]
   have h2 := (Real.log_le_iff_le_exp (D.coordinate_pos L hu.1)).1 hle
   refine h2.trans (le_of_eq ?_)
   congr 1
   push_cast
   ring
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_lift_of_isDominatedAt_restriction (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (h4 : RoundTubeProperties k) (ht : A.IsStable t) (hW : A.IsStable W)
     {σ : IdealSheaf k D.frameWithBallChain.K}
     (hσspec : ∀ w ∈ D.frameWithBallChain.F.normalizedTube, (D.frameWithBallChain.logIdealNorm D.coordinateIdealOnRounding w - D.frameWithBallChain.logIdealNorm D.frameWithBallChain.oneIdeal w ≤ -((D.M₀ : ℝ) + 1) →

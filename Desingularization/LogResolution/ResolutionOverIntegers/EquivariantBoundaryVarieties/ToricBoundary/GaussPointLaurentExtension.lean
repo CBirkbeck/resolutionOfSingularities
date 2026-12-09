@@ -6,11 +6,13 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 
+omit [FaithfulSMul k K] in
 theorem zpow_mem_of_inv_mem {S : Subalgebra k (RationalFunctionField K j)} {x : RationalFunctionField K j} (h1 : x ∈ S) (h2 : x⁻¹ ∈ S) (n : ℤ) : x ^ n ∈ S := by
   cases n with
   | ofNat m => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact pow_mem h1 m
   | negSucc m => rw [zpow_negSucc, ← inv_pow]; exact pow_mem h2 _
 
+omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_of_torusVar_mem {S : Subalgebra k (RationalFunctionField K j)} (h1 : ∀ i, torusVar i ∈ S) (h2 : ∀ i, (torusVar i)⁻¹ ∈ S) (l : Fin j → ℤ) :
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.laurentMonomial l ∈ S :=
   prod_mem fun i _ => zpow_mem_of_inv_mem (h1 i) (h2 i) (l i)
@@ -18,18 +20,23 @@ theorem laurentMonomial_mem_of_torusVar_mem {S : Subalgebra k (RationalFunctionF
 section
 variable {A : Subalgebra k K}
 
+omit [FaithfulSMul k K] in
 theorem apply_mem_laurentExtension {φ : K →ₐ[k] RationalFunctionField K j} {x : K} (hx : x ∈ A) : φ x ∈ laurentExtension φ torusVar A :=
   Algebra.subset_adjoin (Or.inl (Or.inl ⟨x, hx, rfl⟩))
 
+omit [FaithfulSMul k K] in
 theorem torusVar_mem_laurentExtension (φ : K →ₐ[k] RationalFunctionField K j) (i : Fin j) : torusVar i ∈ laurentExtension φ torusVar A :=
   Algebra.subset_adjoin (Or.inl (Or.inr ⟨i, rfl⟩))
 
+omit [FaithfulSMul k K] in
 theorem inv_torusVar_mem_laurentExtension (φ : K →ₐ[k] RationalFunctionField K j) (i : Fin j) : (torusVar i)⁻¹ ∈ laurentExtension φ torusVar A :=
   Algebra.subset_adjoin (Or.inr ⟨i, rfl⟩)
 
+omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_laurentExtension (φ : K →ₐ[k] RationalFunctionField K j) (l : Fin j → ℤ) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.laurentMonomial l ∈ laurentExtension φ torusVar A :=
   laurentMonomial_mem_of_torusVar_mem (torusVar_mem_laurentExtension φ) (inv_torusVar_mem_laurentExtension φ) l
 
+omit [FaithfulSMul k K] in
 theorem laurentExtension_le {φ : K →ₐ[k] RationalFunctionField K j} {S : Subalgebra k (RationalFunctionField K j)} (h0 : ∀ x ∈ A, φ x ∈ S)
     (h1 : ∀ i, torusVar i ∈ S) (h2 : ∀ i, (torusVar i)⁻¹ ∈ S) : laurentExtension φ torusVar A ≤ S := by
   refine Algebra.adjoin_le (Set.union_subset (Set.union_subset ?_ ?_) ?_)
@@ -40,23 +47,28 @@ end
 
 variable {R : Subalgebra k K}
 
+omit [FaithfulSMul k K] in
 theorem torusVar_mem_gaussPoint [IsLocalRing R] (i : Fin j) : torusVar i ∈ gaussPoint (j := j) R := by
   have := div_mem_gaussPoint (j := j) R (a := X i) (reduction_one_ne_zero R)
   rwa [evalPolynomial_X, map_one, div_one] at this
 
+omit [FaithfulSMul k K] in
 theorem inv_torusVar_mem_gaussPoint [IsLocalRing R] (i : Fin j) : (torusVar i)⁻¹ ∈ gaussPoint (j := j) R := by
   have := div_mem_gaussPoint (j := j) R (a := 1) (reduction_X_ne_zero R i)
   rwa [evalPolynomial_X, map_one, one_div] at this
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_eq_evalPolynomial_div [IsLocalRing R] {x : K} (hx : x ∈ R) :
     algebraMap K (RationalFunctionField K j) x = evalPolynomial (j := j) R (C ⟨x, hx⟩) / evalPolynomial R 1 := by
   rw [map_one, div_one, evalPolynomial_C]
 
+omit [FaithfulSMul k K] in
 theorem laurentExtension_le_gaussPoint [IsLocalRing R] {A : Subalgebra k K} (hAR : A ≤ R) :
     laurentExtension (inclusionAlgHom (k := k)) torusVar A ≤ gaussPoint (j := j) R :=
   laurentExtension_le (fun x hx => by rw [inclusionAlgHom_apply, algebraMap_eq_evalPolynomial_div (hAR hx)]; exact div_mem_gaussPoint R (reduction_one_ne_zero R))
     torusVar_mem_gaussPoint inv_torusVar_mem_gaussPoint
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_mul_evalPolynomial_mem_laurentExtension [IsLocalRing R] {A : Subalgebra k K} (hLoc : IsLocalizationOf A R) (a : MvPolynomial (Fin j) R) :
     ∃ s ∈ A, IsUnitIn R s ∧ algebraMap K (RationalFunctionField K j) s * evalPolynomial R a ∈ laurentExtension (inclusionAlgHom (k := k)) torusVar A := by
   induction a using MvPolynomial.induction_on with

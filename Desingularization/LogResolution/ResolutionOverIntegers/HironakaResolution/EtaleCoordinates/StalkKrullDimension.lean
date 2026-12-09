@@ -269,7 +269,7 @@ private theorem isMaximal_comap_C {S : Type u} [CommRing S] [IsJacobsonRing S]
   have hbot : (⊥ : Ideal (Polynomial S ⧸ M')).IsMaximal := by
     let fieldQuot : Field (Polynomial S ⧸ M') := Ideal.Quotient.field M'
     exact Ideal.bot_isMaximal
-  have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal'
+  have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal
     ((Ideal.Quotient.mk M').comp (Polynomial.C : S →+* Polynomial S)) hint
     (⊥ : Ideal (Polynomial S ⧸ M'))
   have hker : Ideal.comap ((Ideal.Quotient.mk M').comp (Polynomial.C : S →+* Polynomial S))
@@ -294,7 +294,7 @@ private theorem map_C_ne_of_isMaximal {S : Type u} [CommRing S] (N : Ideal S) (h
   rw [← h] at hi
   have hc := (Ideal.mem_map_C_iff).mp hi 0
   have h0 : (y * Polynomial.X + i).coeff 0 = (1 : Polynomial S).coeff 0 := by rw [hyi]
-  rw [Polynomial.coeff_add, Polynomial.coeff_one_zero, Polynomial.mul_coeff_zero,
+  rw [Polynomial.coeff_add, AddMonoidAlgebra.coeff_one_zero, Polynomial.mul_coeff_zero,
     Polynomial.coeff_X_zero, mul_zero, zero_add] at h0
   have hone : (1 : S) ∈ N := by rw [← h0]; exact hc
   exact hN.ne_top ((Ideal.eq_top_iff_one N).mpr hone)
@@ -462,6 +462,6 @@ theorem ringKrullDim_stalk_eq_of_etale_affineSpace {k : Type u} [Field k] {m : �
   have heq := ringKrullDim_stalk_eq_of_etale c y
   rw [heq]
   exact le_ringKrullDim_stalk_affineSpace k m (c.base y)
-    (AlgebraicGeometry.Scheme.Hom.closePoints_subset_preimage_closedPoints c hy)
+    (AlgebraicGeometry.Scheme.Hom.closedPoints_subset_preimage_closedPoints c hy)
 
 end Desingularization.LogResolution.CharZeroEmbeddedResolution

@@ -61,7 +61,7 @@ lemma exists_integral_of_reduction {G : MvPolynomial (Fin M) K'} {Gb : MvPolynom
   refine ⟨∑ d ∈ G.support, monomial d (a d), ?_, ?_⟩
   · ext d
     rw [coeff_map, coeff_sum]
-    simp only [coeff_monomial, Finset.sum_ite_eq', map_sum]
+    simp only [coeff_monomial, Finset.sum_ite_eq']
     split_ifs with hd
     · simpa [MvPolynomial.coeff_coe] using ha d
     · rw [notMem_support_iff.1 hd]; simp
@@ -114,6 +114,7 @@ include hI
 lemma IsLiftModIdeal.evalIntegral_reduceIntegral (G : MvPolynomial (Fin M) (valuationSubring K')) : IsLiftModIdeal K' x I (evalIntegral K' x G) (reduceIntegral K' G) :=
   ⟨norm_evalIntegral_le_one K' hI.1 G, G, by simp, by simp⟩
 
+omit hI in
 lemma IsLiftModIdeal.add {w w' : P} {W W'} (h : IsLiftModIdeal K' x I w W) (h' : IsLiftModIdeal K' x I w' W') : IsLiftModIdeal K' x I (w + w') (W + W') := by
   obtain ⟨hw, G, hG, hGI⟩ := h
   obtain ⟨hw', G', hG', hGI'⟩ := h'
@@ -123,6 +124,7 @@ lemma IsLiftModIdeal.add {w w' : P} {W W'} (h : IsLiftModIdeal K' x I w W) (h' :
   · have : W + W' - reduceIntegral K' (G + G') = (W - reduceIntegral K' G) + (W' - reduceIntegral K' G') := by rw [reduceIntegral_add]; ring
     rw [this]; exact I.add_mem hGI hGI'
 
+omit hI in
 lemma IsLiftModIdeal.neg {w : P} {W} (h : IsLiftModIdeal K' x I w W) : IsLiftModIdeal K' x I (-w) (-W) := by
   obtain ⟨hw, G, hG, hGI⟩ := h
   refine ⟨by rwa [norm_neg], -G, ?_, ?_⟩
@@ -133,8 +135,9 @@ lemma IsLiftModIdeal.neg {w : P} {W} (h : IsLiftModIdeal K' x I w W) : IsLiftMod
       rw [show -G = 0 - G by ring, reduceIntegral_sub]; simp [reduceIntegral]; ring
     rw [this]; exact I.neg_mem hGI
 
+omit hI in
 lemma IsLiftModIdeal.sub {w w' : P} {W W'} (h : IsLiftModIdeal K' x I w W) (h' : IsLiftModIdeal K' x I w' W') : IsLiftModIdeal K' x I (w - w') (W - W') := by
-  simpa [sub_eq_add_neg] using h.add hI (h'.neg hI)
+  simpa [sub_eq_add_neg] using h.add (h'.neg)
 
 lemma IsLiftModIdeal.mul {w w' : P} {W W'} (h : IsLiftModIdeal K' x I w W) (h' : IsLiftModIdeal K' x I w' W') : IsLiftModIdeal K' x I (w * w') (W * W') := by
   obtain ⟨hw, G, hG, hGI⟩ := h
@@ -148,12 +151,14 @@ lemma IsLiftModIdeal.mul {w w' : P} {W W'} (h : IsLiftModIdeal K' x I w W) (h' :
       rw [reduceIntegral_mul]; ring
     rw [this]; exact I.add_mem (I.mul_mem_right _ hGI) (I.mul_mem_left _ hGI')
 
+omit hI in
 lemma IsLiftModIdeal.of_norm_sub_lt_one {w w' : P} {W} (h : IsLiftModIdeal K' x I w W) (hw' : ‖w'‖ ≤ 1) (hd : ‖w - w'‖ < 1) : IsLiftModIdeal K' x I w' W := by
   obtain ⟨hw, G, hG, hGI⟩ := h
   refine ⟨hw', G, ?_, hGI⟩
   have : evalIntegral K' x G - w' = (evalIntegral K' x G - w) + (w - w') := by ring
   rw [this]; exact norm_add_lt_one hG hd
 
+omit hI in
 lemma IsLiftModIdeal.of_sub_mem {w : P} {W W'} (h : IsLiftModIdeal K' x I w W) (hW : W' - W ∈ I) : IsLiftModIdeal K' x I w W' := by
   obtain ⟨hw, G, hG, hGI⟩ := h
   refine ⟨hw, G, hG, ?_⟩
@@ -175,10 +180,10 @@ lemma IsLiftModIdeal.mem_iff_norm_lt_one {w : P} {W} (h : IsLiftModIdeal K' x I 
     rw [this]; exact norm_add_lt_one hG h1
 
 lemma IsLiftModIdeal.sub_mem {w : P} {W W'} (h : IsLiftModIdeal K' x I w W) (h' : IsLiftModIdeal K' x I w W') : W - W' ∈ I :=
-  ((h.sub hI h').mem_iff_norm_lt_one hI).2 (by simp)
+  ((h.sub h').mem_iff_norm_lt_one hI).2 (by simp)
 
 lemma IsLiftModIdeal.norm_sub_lt_one {w w' : P} {W} (h : IsLiftModIdeal K' x I w W) (h' : IsLiftModIdeal K' x I w' W) : ‖w - w'‖ < 1 :=
-  ((h.sub hI h').mem_iff_norm_lt_one hI).1 (by simp)
+  ((h.sub h').mem_iff_norm_lt_one hI).1 (by simp)
 
 lemma IsLiftModIdeal.one : IsLiftModIdeal K' x I 1 1 := by
   have := IsLiftModIdeal.evalIntegral_reduceIntegral hI (1 : MvPolynomial (Fin M) (valuationSubring K'))
@@ -218,7 +223,7 @@ theorem exists_norm_evalIntegral_sub_lt_one [CompleteSpace P] (hx : ∀ a, ‖x 
   refine lt_of_le_of_lt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le (by norm_num : (0 : ℝ) ≤ 1 / 2) fun I => ?_) (by norm_num)
   have hI : (I : Fin M →₀ ℕ) ∉ (S : Set _) := I.2
   have hI' : (I : Fin M →₀ ℕ) ∉ {I | (1 / 2 : ℝ) ≤ ‖MvPowerSeries.coeff I c‖} := hS ▸ hI
-  simp only [Set.mem_setOf_eq] at hI'
+  simp only [Set.mem_ofPred_eq] at hI'
   exact (htle I).trans (le_of_lt (not_le.1 hI'))
 end
 section
@@ -234,7 +239,7 @@ lemma IsLiftModIdeal.evalCoeffField_of_reduction {G : MvPolynomial (Fin M) K'} {
 lemma IsLiftModIdeal.of_reduction_of_norm_sub_lt_one {G : MvPolynomial (Fin M) K'} {Gb : MvPolynomial (Fin M) (Desingularization.NonarchimedeanAnalysis.NormResidueField K')}
     (h : Desingularization.NonarchimedeanAnalysis.IsReduction (G : MvPowerSeries (Fin M) K') Gb) {y : P} (hy : ‖evalCoeffField K' x G - y‖ < 1) : IsLiftModIdeal K' x I y Gb := by
   have h1 := IsLiftModIdeal.evalCoeffField_of_reduction hI h
-  refine h1.of_norm_sub_lt_one hI ?_ hy
+  refine h1.of_norm_sub_lt_one ?_ hy
   have : y = evalCoeffField K' x G - (evalCoeffField K' x G - y) := by ring
   rw [this]; exact norm_sub_le_one h1.1 hy.le
 
@@ -243,7 +248,7 @@ lemma IsLiftModIdeal.exists_reduceIntegral_of_mem_affinoid [CompleteSpace P] {AA
       ‖evalCoeffField K' x (MvPolynomial.map (valuationSubring K').subtype G) - w‖ < 1 := by
   obtain ⟨c, hc, hK, rfl⟩ := hA.2.2.2 w hw
   obtain ⟨G, hG⟩ := exists_norm_evalIntegral_sub_lt_one hI.1 c hc fun I => ⟨(hK I).1, (hK I).2.trans hw1⟩
-  exact ⟨G, (IsLiftModIdeal.evalIntegral_reduceIntegral hI G).of_norm_sub_lt_one hI hw1 hG, by rwa [← evalIntegral_eq_evalCoeffField]⟩
+  exact ⟨G, (IsLiftModIdeal.evalIntegral_reduceIntegral hI G).of_norm_sub_lt_one hw1 hG, by rwa [← evalIntegral_eq_evalCoeffField]⟩
 
 lemma IsLiftModIdeal.coe_valuationSubring (c : valuationSubring K') : IsLiftModIdeal K' x I ((c : K') : P) (MvPolynomial.C (IsLocalRing.residue _ c)) := by
   have := IsLiftModIdeal.evalIntegral_reduceIntegral hI (MvPolynomial.C c : MvPolynomial (Fin M) (valuationSubring K'))
@@ -256,11 +261,11 @@ lemma IsLiftModIdeal.sum {ι : Type*} (s : Finset ι) {w : ι → P} {W : ι →
   | empty => simpa using IsLiftModIdeal.zero hI
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
-    exact (h a (Finset.mem_insert_self a s)).add hI (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+    exact (h a (Finset.mem_insert_self a s)).add (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
 lemma IsLiftModIdeal.natCast (n : ℕ) : IsLiftModIdeal K' x I (n : P) (n : MvPolynomial (Fin M) (Desingularization.NonarchimedeanAnalysis.NormResidueField K')) := by
   induction n with
   | zero => simpa using IsLiftModIdeal.zero hI
-  | succ n ih => push_cast; exact ih.add hI (IsLiftModIdeal.one hI)
+  | succ n ih => push_cast; exact ih.add (IsLiftModIdeal.one hI)
 end
 end Desingularization.SemistableReduction.AnalyticFrames.ReductionLiftModIdeal

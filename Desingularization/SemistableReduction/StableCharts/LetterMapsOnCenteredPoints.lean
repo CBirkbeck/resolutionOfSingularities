@@ -23,6 +23,7 @@ variable (Lt : ExtendedLetters K a FF ℓA Θ Θi)
 @[simp] theorem letterAt_axisIndex (l : Fin nA) : letters Lt (extraLetterIndex n nA l) = Lt.A' l := by
   simp [letters, extraLetterIndex, Fin.append_right]
 
+omit [IsUltrametricDist Ω] in
 theorem sum_selectorCoeff_mul_eq_apply {M : ℕ} (f : Fin e → Fin M) (z : Fin M → Ω) (i : Fin e) :
     ∑ m, ((coordinateForm e M f i m : ℤ) : Ω) * z m = z (f i) := by
   simp [coordinateForm]
@@ -64,6 +65,7 @@ theorem mem_centredPoints_iff_isCentredPoint_of_sameElements (i : S.𝒜.ι) {B 
 
 end ProductChartAtlas
 
+omit [IsUltrametricDist Ω] in
 theorem pointRingHom_comp_inclusion {L : IntermediateField k Ω} {R₀ R : Subring L} {B₀ B : Subalgebra k Ω} (h₀ : SameElements R₀ B₀)
     (hS : SameElements R B) (h : B₀ ≤ B) (hR : R₀ ≤ R) (π : B →ₐ[k] Ω) :
     pointRingHom h₀ (π.comp (Subalgebra.inclusion h)) = (pointRingHom hS π).comp (Subring.inclusion hR) := by

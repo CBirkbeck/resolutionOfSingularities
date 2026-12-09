@@ -38,6 +38,7 @@ theorem exists_sum_pow_mul_of_mem_span {A : Subring K} {ι : Type*} [Fintype ι]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Subring.smul_def, smul_eq_mul, hpa]
 
+omit [CharP K p] in
 theorem exists_sum_pow_mul_of_forall_eq_div {A B : Subring K} {ι : Type*} [Fintype ι] (g : ι → K) (hAB : A ≤ B)
     (hA : ∀ a ∈ A, ∃ c : ι → K, (∀ i, c i ∈ A) ∧ a = ∑ i, c i ^ p * g i)
     (hB : ∀ x ∈ B, ∃ a ∈ A, ∃ s ∈ A, s ≠ 0 ∧ s⁻¹ ∈ B ∧ x = a / s) :
@@ -368,9 +369,9 @@ theorem subset_closure_pow_monomials_of_moduleFinite (p : ℕ) [Fact p.Prime] [C
     (R : Set K) ⊆ Subring.closure ({x | ∃ a ∈ R, x = a ^ p} ∪
       {f | ∃ a ∈ C.Q, f = ((∏ i, C.e i ^ a i : Kˣ) : K)} ∪ Set.range C.y ∪ Set.range C.W) := by
   classical
-  haveI := isLocalRing_of_nonUnits_eq_spanIn R _ C.maxl
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
+  have := isLocalRing_of_nonUnits_eq_spanIn R _ C.maxl
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
   obtain ⟨g, z, hz, hzmem⟩ := exists_span_eq_maximalIdeal_laurentMonomial_parameters C
   have hres : IsResidueFieldPBasis p R C.W := (ringExpChar.eq K p) ▸ C.res
   let W' : Fin C.d → R := fun i => ⟨C.W i, hres.1 i⟩

@@ -16,6 +16,7 @@ def NotWoundOfRemovedPos : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ 
 def NotWoundOfNoRemoved : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ n _ j hj} s e' Y => e' = 0 → j = s → j < n →
   DeckTransformProperties Y.S₀ hj → ∀ (F : CoeffFrame Y.T.toGroundSetting) (Δ : FrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → ¬ Δ.IsWound
 
+omit [Fact (Nat.Prime p)] in
 theorem notWoundAtLastCoordinate_of_removed (h1 : NotWoundOfRemovedPos k p) (h2 : NotWoundOfNoRemoved k p) : NotWoundAtLastCoordinate k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y hjs hjn hD F Δ hO
   rcases Nat.eq_zero_or_pos e' with h | h

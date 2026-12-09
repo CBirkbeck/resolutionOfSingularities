@@ -27,6 +27,7 @@ lemma exists_mul_eq_one_of_isOrthonormalFlag (T : TangentSetting p η n n' j) {M
   rw [← hA, ← Matrix.map_mul, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 hdet),
     Matrix.map_one _ (map_zero _) (map_one _)]
 
+omit [IsUltrametricDist P] in
 lemma inv_map_eq_map_of_mul_eq_one {Q : Type u} [Field Q] {M : ℕ} {A B : Matrix (Fin M) (Fin M) P} (hBA : B * A = 1)
     (f : P →+* Q) : (A.map f)⁻¹ = B.map f :=
   Matrix.inv_eq_left_inv (by rw [← Matrix.map_mul, hBA, Matrix.map_one _ f.map_zero f.map_one])

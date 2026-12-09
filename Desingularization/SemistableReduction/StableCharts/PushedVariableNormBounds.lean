@@ -17,7 +17,7 @@ theorem norm_pushVariables (Y : PushedValuation X) (i : Fin X.e) : ‖Y.s' i‖ 
   simpa using congrArg (fun r : ℝ≥0 => (r : ℝ)) h
 
 theorem norm_parameter (Y : PushedValuation X) : ‖Y.u‖ = Y.ru := by
-  rw [← coe_nnnorm, nnnorm_parameter]
+  rw [← coe_nnNorm, nnnorm_parameter]
 
 theorem nnnorm_pushVariables_div_parameter_le_radius (Y : PushedValuation X) (i : Fin X.e) : ‖Y.s' i / Y.u‖₊ ≤ X.ρ := by
   have h : ‖Y.s' i / Y.u‖ ≤ X.ρ := by

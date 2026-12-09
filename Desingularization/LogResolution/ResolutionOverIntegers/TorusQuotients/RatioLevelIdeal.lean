@@ -9,17 +9,20 @@ universe u
 namespace RatioLevelIdeal
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') (S : Set K) :
     spanIn R' (spanIn R S) = spanIn R' S := by
   apply Set.Subset.antisymm
   · exact spanIn_subset_of_subset_spanIn (Domination.spanIn_mono h S)
   · exact spanIn_mono (subset_spanIn S)
 
+omit [FaithfulSMul k K] in
 theorem idealPow_eq_spanIn_pow {I : IdealSheaf k K} {R : Subalgebra k K} {g : K} (h : I R = spanIn R {g}) (n : ℕ) :
     idealPow I n R = spanIn R {g ^ n} := by
   show ((Submodule.span R (I R) ^ n : Submodule R K) : Set K) = (Submodule.span R {g ^ n} : Set K)
   rw [h]; unfold spanIn; rw [Submodule.span_eq, Submodule.span_pow, Set.singleton_pow]
 
+omit [FaithfulSMul k K] in
 theorem idealMul_eq_spanIn_mul {I J : IdealSheaf k K} {R : Subalgebra k K} {a b : K} (hI : I R = spanIn R {a})
     (hJ : J R = spanIn R {b}) : idealMul I J R = spanIn R {a * b} := by
   show spanIn R {f | ∃ x ∈ I R, ∃ y ∈ J R, f = x * y} = _

@@ -11,9 +11,11 @@ variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n n' j : ℕ}
   (T : Desingularization.SemistableReduction.AffinoidFrames.TangentSetting p η n n' j)
 
+omit [CharP P p] in
 lemma norm_baseCoords_le_one (i : Fin j) : ‖((T.u i : T.K') : P)‖ ≤ 1 :=
   (T.opb.2 0 (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)).2 i
 
+omit [CharP P p] in
 lemma norm_coeff_toDisc_le_one (i : Fin j) (I : Fin n ⊕ Fin n' →₀ ℕ) : ‖coeff I (T.st i)‖ ≤ 1 := by
   classical
   rw [T.st_eq, map_sub, coeff_C]
@@ -24,9 +26,11 @@ lemma norm_coeff_toDisc_le_one (i : Fin j) (I : Fin n ⊕ Fin n' →₀ ℕ) : �
   · rw [sub_zero]
     exact (T.norm_coeff_taylor_le _ I).trans (norm_baseCoords_le_one T i)
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma constantCoeff_toDisc (i : Fin j) : constantCoeff (T.st i) = 0 := by
   rw [T.st_eq, map_sub, T.constantCoeff_taylor, constantCoeff_C, sub_self]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasSubst_toDisc : HasSubst T.st := hasSubst_of_constantCoeff_zero (constantCoeff_toDisc T)
 
 noncomputable def substBounded : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin n ⊕ Fin n') P :=
@@ -35,6 +39,7 @@ noncomputable def substBounded : Desingularization.NonarchimedeanAnalysis.Polydi
       show Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (MvPowerSeries.substAlgHom (hasSubst_toDisc T) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
       rw [MvPowerSeries.substAlgHom_apply]; exact Desingularization.PolydiscAutomorphisms.SubstitutionInverse.hasBoundedCoeffs_subst_of_norm_coeff_le_one (norm_coeff_toDisc_le_one T) (constantCoeff_toDisc T) f.2
 
+omit [CharP P p] in
 lemma coe_substBounded (f : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) : (substBounded T f : MvPowerSeries (Fin n ⊕ Fin n') P) = subst T.st (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   show MvPowerSeries.substAlgHom (hasSubst_toDisc T) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = _
   rw [MvPowerSeries.substAlgHom_apply]
@@ -42,14 +47,17 @@ lemma coe_substBounded (f : Desingularization.NonarchimedeanAnalysis.PolydiscSer
 noncomputable def ambientTaylorBounded : T.KK →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin n ⊕ Fin n') P :=
   RingHom.codRestrict T.taylor (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin n ⊕ Fin n') P) fun x => ⟨‖(x : P)‖, T.norm_coeff_taylor_le x⟩
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma coe_ambientTaylorBounded (x : T.KK) : (ambientTaylorBounded T x : MvPowerSeries (Fin n ⊕ Fin n') P) = T.taylor x := rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma norm_ambientTaylorBounded_le (x : T.KK) : ‖ambientTaylorBounded T x‖ ≤ ‖(x : P)‖ :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) (T.norm_coeff_taylor_le x)
 
 noncomputable def baseFieldTaylorBounded : K →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin n ⊕ Fin n') P :=
   (ambientTaylorBounded T).comp (RingHom.codRestrict (η : K →+* P) T.KK T.L_le)
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma baseFieldTaylorBounded_apply (g : K) : baseFieldTaylorBounded T g = ambientTaylorBounded T ⟨η g, T.L_le g⟩ := rfl
 
 section
@@ -63,28 +71,35 @@ instance instCharPK' : CharP T.K' p where
 noncomputable def coeffFieldTaylor : T.K' →+* MvPowerSeries (Fin j) T.K' :=
   (hTay T.K' (Fin j) T.u T.opb).exists.choose
 
+omit [Fact (Nat.Prime p)] in
 lemma isTaylorMap_coeffFieldTaylor : Desingularization.SemistableReduction.UniversalPolydiscs.IsTaylorMap T.u (coeffFieldTaylor T hTay) := (hTay T.K' (Fin j) T.u T.opb).exists.choose_spec
 
 noncomputable def coeffFieldTaylorInAmbient : T.K' →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := (MvPowerSeries.map T.K'.subtype).comp (coeffFieldTaylor T hTay)
 
+omit [Fact (Nat.Prime p)] in
 lemma coeff_coeffFieldTaylorInAmbient (x : T.K') (I : Fin j →₀ ℕ) : coeff I (coeffFieldTaylorInAmbient T hTay x) = ((coeff I (coeffFieldTaylor T hTay x) : T.K') : P) := by
   rw [coeffFieldTaylorInAmbient, RingHom.comp_apply, coeff_map]; rfl
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_coeff_coeffFieldTaylorInAmbient_le (x : T.K') (I : Fin j →₀ ℕ) : ‖coeff I (coeffFieldTaylorInAmbient T hTay x)‖ ≤ ‖(x : P)‖ := by
   rw [coeff_coeffFieldTaylorInAmbient]; exact (isTaylorMap_coeffFieldTaylor T hTay).le x I
 
+omit [Fact (Nat.Prime p)] in
 lemma constantCoeff_coeffFieldTaylorInAmbient (x : T.K') : constantCoeff (coeffFieldTaylorInAmbient T hTay x) = x := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_coeffFieldTaylorInAmbient, coeff_zero_eq_constantCoeff_apply,
     (isTaylorMap_coeffFieldTaylor T hTay).const]
 
+omit [Fact (Nat.Prime p)] in
 lemma coeffFieldTaylorInAmbient_baseCoords (i : Fin j) : coeffFieldTaylorInAmbient T hTay (T.u i) = C ((T.u i : T.K') : P) + X i := by
   rw [coeffFieldTaylorInAmbient, RingHom.comp_apply, (isTaylorMap_coeffFieldTaylor T hTay).gen, map_add, map_C, map_X]; rfl
 
 noncomputable def coeffFieldTaylorBounded : T.K' →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P :=
   RingHom.codRestrict (coeffFieldTaylorInAmbient T hTay) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) fun x => ⟨‖(x : P)‖, norm_coeff_coeffFieldTaylorInAmbient_le T hTay x⟩
 
+omit [Fact (Nat.Prime p)] in
 lemma coe_coeffFieldTaylorBounded (x : T.K') : (coeffFieldTaylorBounded T hTay x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = coeffFieldTaylorInAmbient T hTay x := rfl
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma constantCoeff_subst_toDisc (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : constantCoeff (subst T.st f) = constantCoeff f := by
   have h : f = C (constantCoeff f) + (f - C (constantCoeff f)) := by ring
   have hs := hasSubst_toDisc T

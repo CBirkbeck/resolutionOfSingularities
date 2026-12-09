@@ -54,7 +54,7 @@ theorem moveOfChartSimilarityUnderPointHyp (Λ : Type u) [CommRing Λ] [IsLocalR
     refine ⟨D.cB, jP'.comp D.B.L.Φ, jQ.comp D.B.L.Φ, _, _, isChartLift_base_of_isLift D.c D.cB D.B.L.Φ D.hΦ hChartLiftP hLB',
       isChartLift_base_of_isLift D.c D.cB D.B.L.Φ D.hΦ hLQ hLBQ,
       ClosedMoveSupremum.isNear_trans (ClosedMoveSupremum.isNear_symm_of_isLift hLβ hLB' hSim.1) (ClosedMoveSupremum.isNear_symm_of_isLift hLBQ hLβ hmv.1), ?_⟩
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact lt_of_lt_of_le hdPQ hrad
   have htilt : ∀ a, ∃ (vb c : O), IsTiltAt P' (X'.v a) vb ∧ IsTiltAt Q'' (X'.v a) (vb * c) ∧
       (if true then Vp.v (c - 1) < 1 else Vp.v c = 1) := by
@@ -74,7 +74,7 @@ theorem moveOfChartSimilarityUnderPointHyp (Λ : Type u) [CommRing Λ] [IsLocalR
     simp only [RingHom.comp_apply] at hs hξ
     rw [e1, e2] at hs
     obtain ⟨vb, c, h1, h2, h3⟩ := exists_tilt_pair_of_untiltNorm_sub_le Vp hAC hξ P'.dist Q''.dist hq hW1 hW2 hπ1 hs
-    refine ⟨vb, c, ?_, ?_, by rw [if_pos rfl]; exact h3⟩
+    refine ⟨vb, c, ?_, ?_, by rw [ite_eq_left rfl]; exact h3⟩
     · obtain ⟨a', ev, hι⟩ := D.hv a
       obtain ⟨h, he⟩ := hChartLiftP.2.2 a' (D.B.v a) hι.symm
       have hx : X'.v a ∈ P'.R := by rw [← ev]; exact h

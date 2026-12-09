@@ -205,7 +205,7 @@ theorem isOrderBoundedByMult_derivedTriple (hcover : MaxContactCoverProperties.{
       rw [htuned, orderAt_top]
       exact zero_le
     · have hne : (orderAtLeastLocus (s.ideal s.length) S.mult).Nonempty :=
-        Set.nonempty_iff_ne_empty.mpr hempty
+        Set.ne_empty_iff_nonempty.mp hempty
       have hmax : MaxOrderEq (s.ideal s.length) S.mult :=
         maxOrderEq_ideal_length_of_nonempty hcover S hV hO s hne
       have htune := hcover.tuning.coSupport_tunedSheaf_eq_and_orderLE S.base (s.obj s.length)
@@ -482,7 +482,7 @@ theorem appendLowerDimReduction_eq_append (hcover : MaxContactCoverProperties.{u
         (s.ideal s.length) S.mult (tuningExponent S.mult) hlen hempty hJtop
         (one_le_tuningExponent S.mult)⟩
   · have hne : (orderAtLeastLocus (s.ideal s.length) S.mult).Nonempty :=
-      Set.nonempty_iff_ne_empty.mpr hempty
+      Set.ne_empty_iff_nonempty.mp hempty
     have hmax : MaxOrderEq (s.ideal s.length) S.mult :=
       maxOrderEq_ideal_length_of_nonempty hcover S hV hO s hne
     obtain ⟨hmk, hcos⟩ := isMarked_and_orderAtLeastLocus_eq_of_balancedTunedSheaf hcover (s.proj s.length ≫ S.structMap)

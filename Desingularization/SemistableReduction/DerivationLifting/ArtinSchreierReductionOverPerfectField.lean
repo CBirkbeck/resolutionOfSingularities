@@ -10,10 +10,10 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 theorem artinSchreierReductionOfNonsplit_of_perfectBaseField {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [hp : Fact p.Prime] [CharP k p] :
     ArtinSchreierReductionOfNonsplit k p := by
   intro P _ _ _ hBig π H hπ _ hH hns hfin
-  haveI : CompleteSpace P := ArtinSchreierOnDisc.completeSpace_of_sphericallyComplete hBig.sph
-  haveI : IsAlgClosed P := hBig.ac
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : CharP (PowerSeries P) p := charP_mvPowerSeries (σ := Unit) p
+  have : CompleteSpace P := ArtinSchreierOnDisc.completeSpace_of_sphericallyComplete hBig.sph
+  have : IsAlgClosed P := hBig.ac
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP (PowerSeries P) p := charP_mvPowerSeries (σ := Unit) p
   have hnat : ∀ n : ℕ, ¬ p ∣ n → ‖(n : P)‖ = 1 := by
     intro n hn
     rw [← map_natCast (algebraMap k P)]

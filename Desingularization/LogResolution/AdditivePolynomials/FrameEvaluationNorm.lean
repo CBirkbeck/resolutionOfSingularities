@@ -49,7 +49,7 @@ lemma norm_evalFrame_lt_one (G : MvPolynomial (Fin U.M) (Desingularization.Nonar
     _ < 1 := by rw [mul_one]; exact h β
 
 lemma norm_evalFrame_le_one (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) : ‖(evalFrame U G : P)‖ ≤ 1 :=
-  norm_evalFrame_le G zero_le_one fun β => norm_integersToField_le_one _
+  norm_evalFrame_le G zero_le_one fun _ => norm_integersToField_le_one _
 
 lemma norm_evalFrame_lt_one_of_map_residue_eq_zero (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K'))
     (h : map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G = 0) : ‖(evalFrame U G : P)‖ < 1 := by
@@ -90,10 +90,10 @@ lemma coeffsNormLtOne_flow_evalFrame_sub (G : MvPolynomial (Fin U.M) (Desingular
     rw [evalFrame, coe_eval₂Hom, eval₂_C, map_C, WoundFrames.linearSubst, aeval_C, evalFramePowerSeries, coe_eval₂Hom,
       algebraMap_eq, eval₂_C, PowerSeries.map_C, map_sub, PowerSeries.coeff_C]
     rcases Nat.eq_zero_or_pos n with rfl | hn
-    · rw [B.zero, if_pos rfl]
+    · rw [B.zero, ite_eq_left rfl]
       show ‖(integersToField U.K' o) - integersToField U.K' o‖ < 1
       rw [sub_self, norm_zero]; exact one_pos
-    · rw [if_neg hn.ne', sub_zero]
+    · rw [ite_eq_right hn.ne', sub_zero]
       exact norm_coeff_flow_ofSubfield_lt_one B (o : U.K') (norm_integersToField_le_one o) n hn
   | add G G' hG hG' =>
     rw [map_add, map_add, map_add, map_add, map_add, add_sub_add_comm]

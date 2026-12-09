@@ -26,7 +26,7 @@ theorem extendAlongGauss_evalTupleHom_eq_mul [CompleteSpace Ω] (hG : IsGaussTup
     ∃ c : (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)).integer, ‖integerToAmbient (adjoinTuple K a) c - 1‖ < 1 ∧
       ∃ g : (MvPolynomial (Fin e) (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)).integer →+* Ω) → Ω,
       IsPresentedFunctionWithResidue (PushedBall.groundPolynomial (PushedBall.groundComapSubfield κg (adjoinTuple K a)) (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)).integer e) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)) (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)).integer e) g (C c) ∧
-      ∀ P s (h : IsIsometricPoint (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)) P ∧ ∀ i, ‖s i‖ ≤ 1),
+      ∀ P s (_ : IsIsometricPoint (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)) P ∧ ∀ i, ‖s i‖ ≤ 1),
         extendAlongGauss hG ℓ hℓ P s (evalTupleHom le_sup_left (mem_adjoinTuple K a) p) =
           P (evalTupleHom le_sup_left (mem_adjoinTuple K a) p) *
             g (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (Desingularization.restrict (normValuation Ω) (adjoinTuple K a)).integer) s) := by

@@ -14,11 +14,13 @@ def RelationIffMonomialBound : Prop := ∀ (A : LocalizedFrame k) (t W : Desingu
 
 variable {k}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_eq_one_of_isUnitIn {K : Type u} [Field K] [Algebra k K] {u : Desingularization.LogRegularModels.SeminormPoint k K} {ξ : Subalgebra k K} (hu : u.HasCenter ξ) {f : K}
     (hf : Desingularization.LogRegularModels.IsUnitIn ξ f) : u.v f = 1 := by
   have h := hu.2 f hf.1
   exact le_antisymm h.1 (not_lt.1 (fun hlt => h.2.1 hlt hf))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasTaylorRadiusFormula_of_isGaussPoint (hiff : RelationIffMonomialBound k) (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.FamilyResults k) (hC : Cubes.NormCalculus k) (hTS : TaylorMapsSubstituteAtGeneralization k)
     (hCB : SeriesCommuteSwapsWeightedBound k) (hGE : GaussPointExists k) (hGT : GaussPointMemTube k) (hCond : ConstantNormIffBallInUnitBall k) (hWeightedBoundProperties : WeightedBoundProperties k) (A : LocalizedFrame k)
     (t W : Desingularization.LogRegularModels.IdealSheaf k A.K) (z ζ : A.Point) (ht : A.IsStable t) (hW : A.IsStable W) (hz : z ∈ A.F.tube A.space) (hg : A.c.IsGaussPoint z ζ)

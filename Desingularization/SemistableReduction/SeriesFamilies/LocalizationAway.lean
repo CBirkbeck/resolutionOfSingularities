@@ -68,7 +68,7 @@ def localizationAway (B : Subalgebra k (MvPowerSeries σ K)) (e : MvPowerSeries 
     refine ⟨m + n, ?_⟩
     have := B.add_mem (B.mul_mem (B.pow_mem he n) hm) (B.mul_mem (B.pow_mem he m) hn)
     convert this using 1; ring
-  algebraMap_mem' := fun c => ⟨0, by simpa using B.algebraMap_mem c⟩
+  algebraMap_mem' := fun c => ⟨0, by simp⟩
 
 theorem le_localizationAway {B : Subalgebra k (MvPowerSeries σ K)} {e : MvPowerSeries σ K} {he : e ∈ B} : B ≤ localizationAway B e he :=
   fun z hz => ⟨0, by simpa using hz⟩

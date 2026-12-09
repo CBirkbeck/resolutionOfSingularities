@@ -20,6 +20,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem preservesBallNorms_congr {K' : IntermediateField k Ω} (R₀ : ValuationChart (normValuation Ω) K') (A₀ S S₀ : Subalgebra k Ω)
     (h h' : Ω ≃ₐ[k] Ω) (hA : ∀ f ∈ A₀, h f = h' f) (H : PreservesBallNorms R₀ A₀ S S₀ h') : PreservesBallNorms R₀ A₀ S S₀ h := by
   intro π hπ
@@ -37,7 +38,7 @@ theorem preservesBallNormsTori_of_isGenericAtIdentity {k : Type u} [Field k] {Ω
   intro Z D J R₀ A₀ hH S S₀ hS hS₀ g hg
   obtain ⟨hL, hT, hTi, -, hE0, hE, hGn, hb, hsm, -, hBig, hC, hAC, hAk, hGa, -, -, -, htor, hBI, -, hA₀, hMono, hC2⟩ :=
     id hH
-  haveI := hC; haveI := hAC; haveI := hAk
+  have := hC; have := hAC; have := hAk
   have hw : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1 := hBig.triv
   have hw' : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => NNReal.eq (hBig.triv c hc)
   have hP1 : ExistsProductChart k Ω := existsProductChart hw'

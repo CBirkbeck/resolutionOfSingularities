@@ -40,7 +40,7 @@ def integersSubalgebra (w : _root_.Desingularization.LogRegularModels.SeminormPo
   mul_mem' {x y} hx hy := by
     change w.v (x * y) ≤ 1
     rw [w.mul x (mem_R_of_R_eq_top hw x) y (mem_R_of_R_eq_top hw y)]
-    exact mul_le_one₀ hx (w.nonneg y) hy
+    exact (mul_le_of_le_one_left (w.nonneg y) hx).trans hy
   add_mem' {x y} hx hy := (w.add x (mem_R_of_R_eq_top hw x) y (mem_R_of_R_eq_top hw y)).trans (max_le hx hy)
   algebraMap_mem' c := w.triv c
 
@@ -53,7 +53,7 @@ theorem mem_or_inv_mem_integersSubalgebra {w : _root_.Desingularization.LogRegul
   have := v_mul_v_inv hw hx
   change w.v x ≤ 1 ∨ w.v x⁻¹ ≤ 1
   by_contra h
-  push_neg at h
+  push Not at h
   nlinarith [h.1, h.2]
 
 theorem dominates_integersSubalgebra {w : _root_.Desingularization.LogRegularModels.SeminormPoint k K} (hw : w.R = ⊤) {R : Subalgebra k K} (h : w.HasCenter R) : _root_.Desingularization.LogRegularModels.Dominates (integersSubalgebra w hw) R := by

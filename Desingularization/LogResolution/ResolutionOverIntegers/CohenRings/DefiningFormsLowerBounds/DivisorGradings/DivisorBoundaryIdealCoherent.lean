@@ -57,10 +57,10 @@ universe u
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.divisorBoundaryIdealIsCoherent_of_torusCoordinatePowEq (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
   (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) (hT : DivisorTorusCoordinatePowEqBoundary Λ p κ red s t φ) : DivisorBoundaryIdealIsCoherent Λ p κ red s t φ := by
   intro hM
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hM
-  haveI := hM.isDomain
-  haveI := hM.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hM.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hM
+  have := hM.isDomain
+  have := hM.isNoetherianRing_of_frobeniusLiftBase
+  have := hM.charZero
   intro D P
   refine ⟨fun A _ hAX => ?_, fun R hR => residueChar_mem_boundaryIdeal P hR⟩
   refine ⟨{P.torusCoordinate (Fin.last D.j) ^ D.S.radiusExponent}, Set.finite_singleton _, ?_, ⟨_, rfl, pow_ne_zero _ (torusCoordinate_last_ne_zero P)⟩,

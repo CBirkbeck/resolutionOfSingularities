@@ -1,9 +1,0 @@
-import Foliation.Compat.Torification.ToricLogRegularity
-import Desingularization.SemistableReduction.LogChartAlgebra.GradedDegreeZeroField
-import Desingularization.Statements
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

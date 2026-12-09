@@ -36,7 +36,7 @@ theorem hasRegularLocalFibers_algebraMap_comp {C D : Type u} [CommRing C] [CommR
   rw [← Ideal.comap_comap, ← hQdef, Ideal.map_map]
   congr 1
   ext c
-  simp only [RingHom.comp_apply, RingHom.coe_coe, AlgEquiv.coe_ringEquiv, AlgEquiv.commutes]
+  simp only [RingHom.comp_apply, RingHom.coe_coe, AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes]
   exact IsScalarTower.algebraMap_apply D (Localization.AtPrime q) (Localization.AtPrime Q') (φ c)
 
 theorem hasRegularLocalFibers_of_ringEquiv {C D C' D' : Type u} [CommRing C] [CommRing D] [CommRing C'] [CommRing D']

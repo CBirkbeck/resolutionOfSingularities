@@ -10,13 +10,13 @@ def IsGeneratedByImages : Prop := ∀ T : Subring B₁, (∀ b, β b ∈ T) → 
 
 theorem formallyUnramified_of_comp_eq_of_isGeneratedByImages (hc : β.comp s = s₁.comp m) (hs : s.FormallyUnramified) (hg : IsGeneratedByImages s₁ β) :
     s₁.FormallyUnramified := by
-  letI := s₁.toAlgebra
+  let := s₁.toAlgebra
   show Algebra.FormallyUnramified R' B₁
   rw [Algebra.FormallyUnramified.iff_comp_injective]
   intro C _ _ I hI g₁ g₂ e
-  letI : Algebra R C := ((algebraMap R' C).comp m).toAlgebra
-  letI := s.toAlgebra
-  haveI : Algebra.FormallyUnramified R B := hs
+  let : Algebra R C := ((algebraMap R' C).comp m).toAlgebra
+  let := s.toAlgebra
+  have : Algebra.FormallyUnramified R B := hs
   have hcr : ∀ r, β (s r) = s₁ (m r) := fun r => RingHom.congr_fun hc r
   have c₁ : ∀ r, g₁.toRingHom.comp β (algebraMap R B r) = algebraMap R C r := fun r => by
     show g₁ (β (s r)) = algebraMap R' C (m r)
@@ -39,10 +39,10 @@ theorem formallyUnramified_of_comp_eq_of_isGeneratedByImages (hc : β.comp s = s
 theorem finiteType_of_comp_eq_of_isGeneratedByImages (hc : β.comp s = s₁.comp m) (hs : s.FiniteType) (hg : IsGeneratedByImages s₁ β) :
     s₁.FiniteType := by
   classical
-  letI := s.toAlgebra
-  haveI : Algebra.FiniteType R B := hs
+  let := s.toAlgebra
+  have : Algebra.FiniteType R B := hs
   obtain ⟨G, hG⟩ := (Algebra.FiniteType.out : (⊤ : Subalgebra R B).FG)
-  letI := s₁.toAlgebra
+  let := s₁.toAlgebra
   show Algebra.FiniteType R' B₁
   refine ⟨⟨G.image β, ?_⟩⟩
   have hcr : ∀ r, β (s r) = s₁ (m r) := fun r => RingHom.congr_fun hc r

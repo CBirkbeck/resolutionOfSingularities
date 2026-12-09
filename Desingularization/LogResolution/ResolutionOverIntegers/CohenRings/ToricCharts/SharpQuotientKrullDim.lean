@@ -62,10 +62,10 @@ theorem exists_sharp_quotient_and_krullDim_eq (p : ℕ) [Fact p.Prime] (hbb : De
   have hFQ : unitFace R e Q ≤ Q := unitFace_le (R := R) e Q
   have hface := mem_unitFace_of_add_mem_unitFace (R := R) e hQR
   obtain ⟨rb, f, pb, σ, γ, g, hr, hpσ, hdec, hg, hker, hbij⟩ := exists_splitting_span_face hQ hFQ hface
-  have hkerQ : ∀ q ∈ Q, pb q = 0 ↔ q ∈ unitFace R e Q := projection_eq_zero_iff_mem_face hQ hFQ hface pb σ hpσ hker
-  have hQbT := isToric_map_projection hQ hFQ hface pb σ hpσ hker
-  have hQbS := isSharp_map_projection hQ hFQ hface pb σ hpσ hker
-  have hαb := isInterior_map_projection hQ hFQ hface pb σ hpσ hker α hα
+  have hkerQ : ∀ q ∈ Q, pb q = 0 ↔ q ∈ unitFace R e Q := projection_eq_zero_iff_mem_face hFQ hface pb hker
+  have hQbT := isToric_map_projection hQ hFQ pb σ hpσ hker
+  have hQbS := isSharp_map_projection hFQ hface pb hker
+  have hαb := isInterior_map_projection pb α hα
   have hgU : ∀ i, IsUnitIn R (unitMonomial e (g i)) := fun i => isUnitIn_unitMonomial_of_mem_span e Q (g i) (hg i)
   have huU : ∀ x, IsUnitIn R (unitMonomial e (∑ i, γ x i • g i)) :=
     fun x => isUnitIn_unitMonomial_of_mem_span e Q _ (sum_smul_mem_span _ g hg (γ x))
@@ -88,7 +88,7 @@ theorem exists_sharp_quotient_and_krullDim_eq (p : ℕ) [Fact p.Prime] (hbb : De
     apply LogRegularWeightFiltration.mem_maximalIdeal_of_mem_nonUnitsIn
     have hx' : (x : K) = unitMonomial (recentredUnits e σ) a := hx
     rw [hx']; exact hnon a ha ha0
-  haveI : IsLocalRing (R ⧸ I) := isLocalRing_quotient I hIm
+  have : IsLocalRing (R ⧸ I) := isLocalRing_quotient I hIm
   have hαI : (⟨unitMonomial e α, hQR α hα.1⟩ : R) ∈ I := by
     have h1 : (⟨unitMonomial e α, hQR α hα.1⟩ : R) = ⟨unitMonomial (recentredUnits e σ) (pb α), hmem _ ⟨α, hα.1, rfl⟩⟩ *
         ⟨unitMonomial e (∑ i, γ α i • g i), (huU α).1⟩ := Subtype.ext (heq α)
@@ -99,11 +99,11 @@ theorem exists_sharp_quotient_and_krullDim_eq (p : ℕ) [Fact p.Prime] (hbb : De
     obtain ⟨x, hx, hpx⟩ := hpR
     have h1 : ((p : ℕ) : R) = ⟨x, hx⟩ * ⟨unitMonomial e α, hQR α hα.1⟩ := Subtype.ext (by simpa using hpx)
     rw [h1]; exact Ideal.mul_mem_left _ _ hαI
-  haveI : Nontrivial (R ⧸ I) := IsLocalRing.toNontrivial
-  haveI : CharP (R ⧸ I) p := (CharP.charP_iff_prime_eq_zero (Fact.out)).2 (by
+  have : Nontrivial (R ⧸ I) := IsLocalRing.toNontrivial
+  have : CharP (R ⧸ I) p := (CharP.charP_iff_prime_eq_zero (Fact.out)).2 (by
     rw [← map_natCast (Ideal.Quotient.mk I), Ideal.Quotient.eq_zero_iff_mem]; exact hpI)
-  letI : Algebra (ZMod p) (R ⧸ I) := (ZMod.castHom (dvd_refl p) (R ⧸ I)).toAlgebra
-  haveI := isLocalHom_quotient_mk I hIm
+  let : Algebra (ZMod p) (R ⧸ I) := (ZMod.castHom (dvd_refl p) (R ⧸ I)).toAlgebra
+  have := isLocalHom_quotient_mk I hIm
   obtain ⟨_, hchar, d, b, hb, hdim⟩ := hΔ
   have hb' : IsPBasisOfRing p b := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.isPBasis_iff_isPBasisOfRing b).1 hb
   let ψ : ResidueField R →+* ResidueField (R ⧸ I) := ResidueField.map (Ideal.Quotient.mk I)
@@ -113,7 +113,7 @@ theorem exists_sharp_quotient_and_krullDim_eq (p : ℕ) [Fact p.Prime] (hbb : De
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective w
     exact ⟨residue R x, ResidueField.map_residue _ _⟩
   let eψ := RingEquiv.ofBijective ψ hψb
-  haveI : CharP (ResidueField (R ⧸ I)) p := charP_of_injective_ringHom hψb.1 p
+  have : CharP (ResidueField (R ⧸ I)) p := charP_of_injective_ringHom hψb.1 p
   have hbOb := isPBasisOfRing_map_ringEquiv p eψ b hb'
   let u : Fin f → Rˣ := fun i => ((MonomialIdealExpansion.isUnitIn_iff_isUnit R ⟨_, (hgU i).1⟩).1 (hgU i)).unit
   have hu : ∀ i, ((u i : R) : K) = unitMonomial e (g i) := fun i => rfl

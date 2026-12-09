@@ -71,6 +71,7 @@ structure IsAdaptedNilpotentFiltration (p : ℕ) (L : ℕ → Submodule B R) (K 
 
 variable {L : ℕ → Submodule B R} {K : ℕ} {ι : Fin K → Type} [∀ k, Fintype (ι k)] {b : ∀ k : Fin K, ι k → R}
 
+omit [Fact (Nat.Prime p)] [CharP κ p] in
 lemma IsAdaptedNilpotentFiltration.isMulFiltration_restrictScalars (h : IsAdaptedNilpotentFiltration p L K ι b) : IsMulFiltration (κ := κ) (fun k => (L k).restrictScalars κ) K :=
   ⟨by simp [h.top], fun k => by simpa using h.anti k, fun i j x y hx hy => h.mul i j x y hx hy,
     by simp [h.bot]⟩
@@ -79,6 +80,7 @@ variable (p κ) in
 noncomputable def prodTruncatedExp (b : ∀ k : Fin K, ι k → R) (t : (Σ k, ι k) → B) : R :=
   ∏ i, truncatedExp p (κ := κ) (algebraMap B R (t i) * b i.1 i.2)
 
+omit [Algebra κ B] [IsScalarTower κ B R] in
 lemma prodTruncatedExp_add (h : IsAdaptedNilpotentFiltration p L K ι b) (t t' : (Σ k, ι k) → B) :
     prodTruncatedExp p κ b (t + t') = prodTruncatedExp p κ b t * prodTruncatedExp p κ b t' := by
   unfold prodTruncatedExp
@@ -86,12 +88,15 @@ lemma prodTruncatedExp_add (h : IsAdaptedNilpotentFiltration p L K ι b) (t t' :
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [truncatedExp_mul_add p _ (h.pz _ _), Pi.add_apply, map_add]
 
+omit [Algebra κ B] [IsScalarTower κ B R] [CharP κ p] in
 lemma prodTruncatedExp_zero : prodTruncatedExp p κ b (0 : (Σ k, ι k) → B) = 1 := by
   unfold prodTruncatedExp; simp [truncatedExp_zero]
 
+omit [Algebra κ B] [IsScalarTower κ B R] in
 lemma prodTruncatedExp_neg_mul (h : IsAdaptedNilpotentFiltration p L K ι b) (t : (Σ k, ι k) → B) : prodTruncatedExp p κ b (-t) * prodTruncatedExp p κ b t = 1 := by
   rw [← prodTruncatedExp_add h, neg_add_cancel, prodTruncatedExp_zero]
 
+omit [CharP κ p] in
 lemma prodTruncatedExp_sub_one_sub_sum_mem (h : IsAdaptedNilpotentFiltration p L K ι b) (k : Fin K) (t : (Σ k, ι k) → B)
     (ht : ∀ i : (Σ k, ι k), (i.1 : ℕ) < k → t i = 0) :
     prodTruncatedExp p κ b t - 1 - ∑ j, t ⟨k, j⟩ • b k j ∈ L (k + 2) := by
@@ -117,13 +122,13 @@ lemma prodTruncatedExp_sub_one_sub_sum_mem (h : IsAdaptedNilpotentFiltration p L
     · exact Submodule.zero_mem _
   · intro i _
     split_ifs with hik
-    · have := hL.truncatedExp_sub_one_sub_mem (κ := κ) (hmem i)
+    · have := hL.truncatedExp_sub_one_sub_mem (p := p) (κ := κ) (hmem i)
       have hik' : ((i.1 : Fin K) : ℕ) = k := by rw [hik]
       rw [hik'] at this
       exact hL.antitone (by omega) this
     · rcases lt_or_gt_of_ne hik with h' | h'
       · rw [ht i h', map_zero, zero_mul, truncatedExp_zero]; simp
-      · have := hL.truncatedExp_sub_one_mem (κ := κ) (hmem i)
+      · have := hL.truncatedExp_sub_one_mem (p := p) (κ := κ) (hmem i)
         rw [sub_zero]
         exact hL.antitone (by have : (k : ℕ) < i.1 := h'; omega) this
 

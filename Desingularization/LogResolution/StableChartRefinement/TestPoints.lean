@@ -10,6 +10,7 @@ variable {K : Type u} [Field K] {γg : Subfield K} (v : Valuation K ℝ≥0)
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F]
 variable {B B₀ : Type u} [CommRing B] {gB : Subring B} [CommRing B₀]
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianMap_evalPoint {R : Subring K} (hR : R ≤ v.integer) {gR : Subring R} {J : Ideal B} {κ : B₀ →+* B}
     {Pt : (B →+* F) → (R →+* F)} (hPt : IsHenselianMap gB gR J (PointExtension.valuationLtOneIdeal v R hR) κ (RingHom.id R) Pt)
     {e : ℕ} (p : (B →+* F) → Fin e → F) (p₀ : Fin e → B) (hp : ∀ i, IsPresentedFunctionWithResidue gB J (fun π => p π i) (p₀ i)) :
@@ -39,6 +40,7 @@ theorem isHenselianMap_evalPoint {R : Subring K} (hR : R ≤ v.integer) {gR : Su
       rw [hE]
       simpa [Desingularization.HenselianFunctions.evalPoint] using hb c
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianMap_comp_C (R : Subring K) (hR : R ≤ v.integer) (m : ℕ) :
     IsHenselianMap (F := F) (groundPolynomial γg R m) (groundIn γg R) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R m) (PointExtension.valuationLtOneIdeal v R hR) (C : R →+* MvPolynomial (Fin m) R)
       (RingHom.id R) (fun π => π.comp C) :=
@@ -59,6 +61,7 @@ theorem groundPolynomial_map {R R' : Subring K} (hγ : γg.toSubring ≤ R') (h 
   congr 1
   exact RingHom.ext hφ
 
+omit [IsAlgClosed F] in
 theorem isHenselianMap_restrict {R R' : Subring K} (hR : R ≤ v.integer) (h : R' ≤ R) (hγ : γg.toSubring ≤ R') {J : Ideal B}
     {κ : B₀ →+* B} {Pt : (B →+* F) → (R →+* F)}
     (hPt : IsHenselianMap gB (groundIn γg R) J (PointExtension.valuationLtOneIdeal v R hR) κ (RingHom.id R) Pt) :
@@ -71,6 +74,7 @@ def IsTestPoint (R : Subring K) {e : ℕ} (π₀ : MvPolynomial (Fin e) R →+* 
   ∀ (g : Subring R) (f f' : (MvPolynomial (Fin e) R →+* F) → F), IsPresentedFunction (g.map C) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e) f →
     IsPresentedFunction (g.map C) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e) f' → f π₀ = f' π₀ → ∀ π, Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e) π → f π = f' π
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem eq_of_eq_at_isTestPoint (R : Subring K) (_hR : R ≤ v.integer) (_hn : IsIntegrallyClosed R) {e : ℕ}
     {f g : (MvPolynomial (Fin e) R →+* F) → F} (hf : IsPresentedFunction (groundPolynomial γg R e) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e) f)
     (hg : IsPresentedFunction (groundPolynomial γg R e) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e) g)
@@ -91,6 +95,7 @@ theorem isAdmissible_and_isTestPoint_scaled {P : K →ₐ[k] F} (hP : IsIsometri
   obtain ⟨p, _, _, hT⟩ := exists_isThickPBasisRing_chartRing 𝒜 𝒜.gr_fgr j
   exact IsPresentedFunction.eq_of_eq_at_gaussPoint p hT (P : K →+* F) hP s ν hν (𝒜.R_le j ν.2) hs hf hf' h0
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isHenselianMap_of_isLetterExtension {e : ℕ} {ℓ : ParametrizedPointMap k v F e} {i j : 𝒜.ι} {ν : 𝒜.R j}
     {T : (MvPolynomial (Fin e) (𝒜.R j) →+* F) → (𝒜.R i →+* F)} (hT : IsLetterExtension 𝒜 ℓ i j ν T) :
     IsHenselianMap (groundPolynomial 𝒜.gr (𝒜.R j) e) (groundIn 𝒜.gr (𝒜.R i)) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) (PointExtension.valuationLtOneIdeal v (𝒜.R i) (𝒜.R_le i)) C

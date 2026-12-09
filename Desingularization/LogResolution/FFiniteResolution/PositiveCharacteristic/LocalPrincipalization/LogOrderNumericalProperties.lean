@@ -5,6 +5,7 @@ namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logOrderNumericalProperties_of_derivNormAndBallSupViaTaylor (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) (T : DerivNormAndBallSupViaTaylor k) : LogOrderNumericalProperties k := by
   intro K _ _ j F s J hs hJ w hw
   refine ⟨LogOrderNumericalProperties.iff_isLogRegularAtCenter_and_le_idealNorm L T hs hJ hw, fun hg => ?_⟩

@@ -7,6 +7,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
 
 def TendsToZero (s : ℕ → Ω) : Prop := ∀ ε : ℝ, 0 < ε → ∃ N, ∀ e, N ≤ e → ‖s e‖ ≤ ε
 
+omit [IsUltrametricDist Ω] in
 theorem tendsToZero_of_norm_le_geometric (s : ℕ → Ω) (K r : ℝ) (hr0 : 0 ≤ r) (hr : r < 1) (hs : ∀ e, ‖s e‖ ≤ K * r ^ e) :
     TendsToZero s := by
   intro ε hε
@@ -16,13 +17,14 @@ theorem tendsToZero_of_norm_le_geometric (s : ℕ → Ω) (K r : ℝ) (hr0 : 0 �
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (ht.eventually (ge_mem_nhds hε))
   exact ⟨N, fun e he => (hs e).trans (hN e he)⟩
 
+omit [IsUltrametricDist Ω] in
 theorem exists_norm_le_lt_one_of_tendsToZero (s : ℕ → Ω) (hs : TendsToZero s) (hs1 : ∀ e, 0 < e → ‖s e‖ < 1) :
     ∃ θ : ℝ, 0 ≤ θ ∧ θ < 1 ∧ ∀ e, 0 < e → ‖s e‖ ≤ θ := by
   obtain ⟨N, hN⟩ := hs (1 / 2) (by norm_num)
   let M : ℝ≥0 := (Finset.range N).sup (fun e => ‖s (e + 1)‖₊)
   have hM : M < 1 := by
     refine (Finset.sup_lt_iff (by simp)).2 (fun e _ => ?_)
-    rw [← NNReal.coe_lt_coe, coe_nnnorm, NNReal.coe_one]
+    rw [← NNReal.coe_lt_coe, coe_nnNorm, NNReal.coe_one]
     exact hs1 _ (Nat.succ_pos e)
   have hM' : (M : ℝ) < 1 := by exact_mod_cast hM
   refine ⟨max (1 / 2) M, le_max_of_le_left (by norm_num), max_lt (by norm_num) hM', fun e he => ?_⟩
@@ -33,7 +35,7 @@ theorem exists_norm_le_lt_one_of_tendsToZero (s : ℕ → Ω) (hs : TendsToZero 
     have h1 : ‖s (j + 1)‖₊ ≤ M :=
       Finset.le_sup (f := fun e => ‖s (e + 1)‖₊) (Finset.mem_range.2 (by omega))
     have h2 := NNReal.coe_le_coe.2 h1
-    rwa [coe_nnnorm] at h2
+    rwa [coe_nnNorm] at h2
 
 theorem tendsToZero_inverse_of_convolution {s t : ℕ → Ω} (hs0 : s 0 = 1) (θ : ℝ) (hθ0 : 0 ≤ θ) (hθ : θ < 1)
     (hsθ : ∀ e, 0 < e → ‖s e‖ ≤ θ) (hs : TendsToZero s)
@@ -51,7 +53,7 @@ theorem tendsToZero_inverse_of_convolution {s t : ℕ → Ω} (hs0 : s 0 = 1) (�
   have hrec : ∀ e, 0 < e → t e = -∑ i ∈ Finset.range e, s (i + 1) * t (e - (i + 1)) := by
     intro e he
     have h := hst e
-    rw [convolution_eq_sum_range, Finset.sum_range_succ', hs0, one_mul, Nat.sub_zero, if_neg (by omega)] at h
+    rw [convolution_eq_sum_range, Finset.sum_range_succ', hs0, one_mul, Nat.sub_zero, ite_eq_right (by omega)] at h
     linear_combination h
   have claim : ∀ j : ℕ, ∀ e, j * A ≤ e → ‖t e‖ ≤ max ε (θ ^ j) := by
     intro j

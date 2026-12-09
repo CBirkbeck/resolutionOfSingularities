@@ -12,6 +12,7 @@ variable {p : ℕ} [Fact p.Prime]
 section
 variable {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 
+omit [CharP Ω p] in
 theorem valuation_sum_mul_pow_le {ι : Type} [Fintype ι] (b d : ι → Ω) (δ : ℝ≥0) (hδ : δ ≤ 1)
     (hd : ∀ I, w (d I) ≤ δ) : w (∑ I, b I * d I ^ p) ≤ (∑ I, w (b I)) * δ := by
   classical
@@ -33,10 +34,12 @@ variable {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) {κ : 
 
 theorem restrict_apply (y : L) : Desingularization.restrict w L y = w (y : Ω) := rfl
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem coe_pMonomial {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → L) (I : ι → Fin p) :
     ((pMonomial p t I : L) : Ω) = pMonomial p (fun i => (t i : Ω)) I := by
   simp [pMonomial]
 
+omit [CharP Ω p] in
 theorem exists_pos_mul_valuation_pow_le_of_isThick (ht : IsThick p (Desingularization.restrict w L)) {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → L)
     (hb : IsPBasis p t) : ∃ c : ℝ≥0, 0 < c ∧ ∀ (a : (ι → Fin p) → L) (I : ι → Fin p),
       c * w (a I : Ω) ^ p ≤ w (∑ J, pMonomial p (fun i => (t i : Ω)) J * (a J : Ω) ^ p) := by
@@ -105,7 +108,7 @@ theorem eq_zero_of_sum_pMonomial_mul_pow_eq_zero (hth : IsThick p (Desingulariza
       ∑ I, pMonomial p (fun i => (t i : Ω)) I * (x I - a I) ^ p := by
     have e : ∀ I, (x I - a I) ^ p = x I ^ p - a I ^ p := fun I => sub_pow_char _ _
     simp_rw [e, mul_sub, Finset.sum_sub_distrib, hs, sub_zero]
-  have h3 := valuation_sum_mul_pow_le w (fun I => pMonomial p (fun i => (t i : Ω)) I) (fun I => x I - a I) δ hδ1
+  have h3 := valuation_sum_mul_pow_le (p := p) w (fun I => pMonomial p (fun i => (t i : Ω)) I) (fun I => x I - a I) δ hδ1
     (fun I => by rw [Valuation.map_sub_swap]; exact (hax I).le)
   change c * w (x I0) ^ p ≤ w (∑ J, pMonomial p (fun i => (t i : Ω)) J * x J ^ p) at h1
   rw [h2, hxα] at h1
@@ -194,7 +197,7 @@ theorem exists_eq_sum_pMonomial_mul_pow (hcw : IsCompleteValuation w) (hth : IsT
       simp_rw [e, mul_sub, Finset.sum_sub_distrib]
       ring
     have h1 : w (f - F n) < η := lt_trans (hfF n) (hN2 n (le_max_right _ _))
-    have h2 := valuation_sum_mul_pow_le w T (fun I => ((comp n I : L) : Ω) - a I) δ (min_le_right _ _)
+    have h2 := valuation_sum_mul_pow_le (p := p) w T (fun I => ((comp n I : L) : Ω) - a I) δ (min_le_right _ _)
       (fun I => (hN1 n (le_max_left _ _) I).le)
     have h3 : (∑ I, w (T I)) * δ < η := by
       calc (∑ I, w (T I)) * δ ≤ B * δ := mul_le_mul_of_nonneg_right (by rw [hBdef]; exact le_self_add) zero_le

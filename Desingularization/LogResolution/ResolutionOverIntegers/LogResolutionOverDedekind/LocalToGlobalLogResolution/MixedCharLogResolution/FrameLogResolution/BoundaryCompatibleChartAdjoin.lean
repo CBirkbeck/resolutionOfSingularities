@@ -8,6 +8,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_nonUnitsIn {R : Subalgebra k K} {a b : K} (ha : a ∈ nonUnitsIn R) (hb : b ∈ R) : a * b ∈ nonUnitsIn R := by
   refine ⟨R.mul_mem ha.1 hb, fun hu => ha.2 ⟨ha.1, fun h0 => hu.2.1 (by rw [h0, zero_mul]), ?_⟩⟩
   have hb0 : b ≠ 0 := fun h0 => hu.2.1 (by rw [h0, mul_zero])

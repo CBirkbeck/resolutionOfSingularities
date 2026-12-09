@@ -44,7 +44,7 @@ theorem fractionValue_add_le_max (h : IsNonarchimedeanMulSeminorm R ν) {x y : K
 noncomputable def zeroLocusPoint (h : IsNonarchimedeanMulSeminorm R ν) : Desingularization.LogRegularModels.SeminormPoint k K where
   R := Desingularization.LogRegularModels.localizationAt R (zeroLocusIdeal h)
   v := fractionValue R ν
-  junk x hx := by unfold fractionValue; rw [dif_neg (fun hF => hx ((mem_localizationAt_zeroLocusIdeal_iff h).2 hF))]
+  junk x hx := by unfold fractionValue; rw [dite_eq_right (fun hF => hx ((mem_localizationAt_zeroLocusIdeal_iff h).2 hF))]
   nonneg x := by
     unfold fractionValue; split_ifs
     · exact div_nonneg (h.nonneg _) (h.nonneg _)

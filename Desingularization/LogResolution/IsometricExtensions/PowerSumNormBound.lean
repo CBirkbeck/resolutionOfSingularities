@@ -8,15 +8,18 @@ section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] {Om : Subfield H} {j : ℕ}
   {x : Fin j → H} {l : ℝ} {p : ℕ} [Fact p.Prime] [CharP H p] [CharP Om p] {lam : H}
 
+omit [IsUltrametricDist H] [Fact (Nat.Prime p)] [CharP H p] in
 lemma prod_pow_finsuppOfFin_eq (hlam : lam ≠ 0) (I : Fin j → Fin p) :
     (finsuppOfFin I).prod (fun m e => x m ^ e) = (∏ m, (x m / lam) ^ (I m : ℕ)) * ∏ m, lam ^ (I m : ℕ) := by
   rw [Finsupp.prod_fintype _ _ (fun _ => pow_zero _), ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun m _ => ?_
   rw [finsuppOfFin_apply, div_pow, div_mul_cancel₀ _ (pow_ne_zero _ hlam)]
 
+omit [Fact (Nat.Prime p)] in
 lemma degree_finsuppOfFin (I : Fin j → Fin p) : (finsuppOfFin I).degree = ∑ m, (I m : ℕ) := by
   rw [Finsupp.degree_eq_sum]; rfl
 
+omit [IsUltrametricDist H] [CharP H p] in
 theorem exists_sum_mul_pow_of_mem_sup (hperf : ∀ c : Om, ∃ d : Om, d ^ p = c) (hlamO : lam ∈ Om) (hlam : lam ≠ 0) {y : H}
     (hy : y ∈ Om ⊔ Subfield.closure (Set.range x)) :
     ∃ a : (Fin j → Fin p) → H, (∀ I, a I ∈ Om ⊔ Subfield.closure (Set.range x)) ∧
@@ -43,6 +46,7 @@ theorem exists_sum_mul_pow_of_mem_sup (hperf : ∀ c : Om, ∃ d : Om, d ^ p = c
       hμ']
     field_simp
 
+omit [CharP H p] in
 theorem norm_pow_le_norm_sum_of_mem_sup (hg : IsGaussPoint Om l x) (hl : 0 < l) (hlamO : lam ∈ Om) (hlaml : ‖lam‖ = l)
     (a : (Fin j → Fin p) → H) (ha : ∀ I, a I ∈ Om ⊔ Subfield.closure (Set.range x))
     (J : Fin j → Fin p) : ‖a J‖ ^ p ≤ ‖∑ I, (∏ m, (x m / lam) ^ (I m : ℕ)) * a I ^ p‖ := by
@@ -84,12 +88,14 @@ section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] {Om : Subfield H} {j : ℕ}
   {x : Fin j → H} {l : ℝ} {p : ℕ} [Fact p.Prime] [CharP H p] [CharP Om p] {lam : H}
 
+omit [IsUltrametricDist H] [Fact (Nat.Prime p)] [CharP H p] in
 lemma norm_prod_div_pow_eq_one (hx : ∀ m, ‖x m‖ = l) (hl : 0 < l) (hlaml : ‖lam‖ = l) (I : Fin j → Fin p) :
     ‖∏ m, (x m / lam) ^ (I m : ℕ)‖ = 1 := by
   rw [norm_prod]
   refine Finset.prod_eq_one fun m _ => ?_
   rw [norm_pow, norm_div, hx, hlaml, div_self hl.ne', one_pow]
 
+omit [IsUltrametricDist H] in
 lemma sum_mul_sub_pow (u : (Fin j → Fin p) → H) (a b : (Fin j → Fin p) → H) :
     ∑ I, u I * (a I - b I) ^ p = ∑ I, u I * a I ^ p - ∑ I, u I * b I ^ p := by
   rw [← Finset.sum_sub_distrib]

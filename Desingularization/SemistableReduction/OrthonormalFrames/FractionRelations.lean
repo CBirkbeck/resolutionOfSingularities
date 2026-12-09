@@ -31,9 +31,9 @@ theorem mem_span_fractionRelations_of_sum_mul_eq_zero {s : ℕ} {κ : Type} [Fin
   obtain ⟨x, hxP, hx2⟩ := hnorm 2 (by norm_num)
   have hcl0 : IsClosed (Pc : Set H) := by rw [hPc]; exact isClosed_closure
   have h2 : 1 < ‖x‖ := by rw [hx2]; norm_num
-  letI := nontriviallyNormedField Pc x (subfield_subset_closure_adjoinSubfield hPc hxP) h2
-  haveI : CompleteSpace Pc := by exact hcl0.completeSpace_coe
-  have hcl := Submodule.closed_of_finiteDimensional (Submodule.span Pc (fractionRelations P w Pc (Sum.elim b t)))
+  let := nontriviallyNormedField Pc x (subfield_subset_closure_adjoinSubfield hPc hxP) h2
+  have : CompleteSpace Pc := by exact hcl0.completeSpace_coe
+  have hcl := Submodule.isClosed_of_finiteDimensional (Submodule.span Pc (fractionRelations P w Pc (Sum.elim b t)))
   refine hcl.closure_subset ?_
   rw [Metric.mem_closure_iff]
   intro ε hε
@@ -45,6 +45,7 @@ theorem mem_span_fractionRelations_of_sum_mul_eq_zero {s : ℕ} {κ : Type} [Fin
   rw [Subtype.dist_eq, dist_eq_norm, norm_sub_rev]
   exact hrγ j
 
+omit [CompleteSpace H] in
 theorem sum_retraction_mul_eq_zero_of_mem_span_fractionRelations {ι : Type} [Fintype ι] {Pc : Subfield H} (z : ι → H)
     (l : Pc →ₗ[fractionFieldTateInClosure P w Pc] fractionFieldTateInClosure P w Pc) (γ : ι → Pc)
     (hγ : γ ∈ Submodule.span Pc (fractionRelations P w Pc z)) :

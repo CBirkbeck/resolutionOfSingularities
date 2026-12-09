@@ -60,8 +60,8 @@ theorem exists_norm_sub_map_eq [IsAlgClosed κ] (hinf : ¬ (AlgebraicIndependent
         rw [he] at h0 h1
         have c0 : p.coeff 0 = -d := by simp [p]
         have c1 : p.coeff (Finsupp.single 0 1) = 1 := by
-          rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_X, MvPolynomial.coeff_C,
-            if_neg (Finsupp.single_ne_zero.2 one_ne_zero).symm, sub_zero, if_pos rfl]
+          rw [AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_X, MvPolynomial.coeff_C,
+            ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero).symm, sub_zero, ite_eq_left rfl]
         rw [c0] at h0
         rw [c1] at h1
         simp only [Finset.univ_unique, Finset.prod_singleton, Fin.default_eq_zero,

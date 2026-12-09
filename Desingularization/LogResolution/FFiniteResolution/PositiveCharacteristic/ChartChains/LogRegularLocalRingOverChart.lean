@@ -20,10 +20,12 @@ theorem prod_eq_mul_prod_fst_ne {Γ ι : Type} [Fintype Γ] [Fintype ι] [Decida
         right_inv := fun b => rfl } _ _ (fun x => by obtain ⟨⟨g, b⟩, h⟩ := x; simp only at h; subst h; rfl)
   · exact Fintype.prod_equiv e _ _ (fun x => by simp)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_map {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] (κ : K →ₐ[k] K')
     {R : Subalgebra k K} {S : Subalgebra k K'} (hRS : ∀ f ∈ R, κ f ∈ S) {u : K} (hu : IsUnitIn R u) : IsUnitIn S (κ u) :=
   ⟨hRS _ hu.1, by simpa using hu.2.1, by rw [← map_inv₀]; exact hRS _ hu.2.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitIn_of_hasCenter {K : Type u} [Field K] [Algebra k K] {w : SeminormPoint k K} {R S : Subalgebra k K}
     (hR : w.HasCenterOn R) (hS : w.HasCenterOn S) {b : K} (hbR : b ∈ R) (hb : IsUnitIn S b) : IsUnitIn R b := by
   have h1 := (hS.2 b hb.1)
@@ -31,6 +33,7 @@ theorem isUnitIn_of_hasCenter {K : Type u} [Field K] [Algebra k K] {w : Seminorm
   by_contra hn
   exact h2 ((hR.2 b hbR).2.2 hn)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isMonomial_prod (hRS : RegularChartLogCoord k) {K : Type u} [Field K] [Algebra k K] {w : SeminormPoint k K} (C : LogRegularLocalRing w) {β : Type}
     (s : Finset β) (f : β → K) (h : ∀ b ∈ s, C.IsMonomial (f b)) : C.IsMonomial (∏ b ∈ s, f b) := by
   classical
@@ -41,6 +44,7 @@ theorem isMonomial_prod (hRS : RegularChartLogCoord k) {K : Type u} [Field K] [A
     exact ((hRS.mon C).2.2.2.1 _ _ (h a (Finset.mem_insert_self a s))
       (ih fun b hb => h b (Finset.mem_insert_of_mem hb))).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_logRegularLocalRing_liesOverRegularChart (hRS : RegularChartLogCoord k) (hGE : GaussExtensionProperties k) (hB : PowerSeriesHomExtensionLaws k) (hRM : MonomialOfRadicalEqBoundary k)
     {A₀ Ac A₁ : LocalizedFrame k} {ι : Type} [Fintype ι] [DecidableEq ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K} {η : A₀.Point}
     {Ξ : IdealSheaf k Ac.K} {Q : Set (ι → ℝ)} (X : CellDecomposition A₀ Ac ic μ η Ξ Q) [DecidableEq X.Γ] {i₁ : A₀.K →ₐ[k] A₁.K}

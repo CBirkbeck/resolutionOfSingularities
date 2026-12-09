@@ -326,7 +326,7 @@ noncomputable def quotientRuleRowOf (a b : MvPolynomial (Fin q) k) (x : K) : Fin
 
 theorem jacobianRow_mul (f g : MvPolynomial (Fin q) k) (c : Fin q ⊕ Fin e) :
     jacobianRow δ θ (f * g) c = aeval θ f * jacobianRow δ θ g c + aeval θ g * jacobianRow δ θ f c := by
-  cases c <;> simp [jacobianRow, Derivation.leibniz, coeffDeriv_mul] <;> ring
+  cases c <;> simp [jacobianRow, Derivation.leibniz, coeffDeriv_mul]; ring
 
 theorem jacobianRow_add (f g : MvPolynomial (Fin q) k) (c : Fin q ⊕ Fin e) :
     jacobianRow δ θ (f + g) c = jacobianRow δ θ f c + jacobianRow δ θ g c := by
@@ -413,7 +413,7 @@ theorem quotientRuleRow_sub_quotientRuleRowOf_mem {a b : MvPolynomial (Fin q) k}
     quotientRuleRow δ θ B x - quotientRuleRowOf δ θ a b x ∈ relationSpan δ θ B := by
   have hex : ∃ a b, IsQuotientRepresentation θ B a b x := ⟨a, b, h⟩
   simp only [quotientRuleRow]
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact quotientRuleRowOf_sub_mem_relationSpan hex.choose_spec.choose_spec h
 
 end
@@ -658,7 +658,7 @@ theorem jacobianRow_X (i : Fin q) : jacobianRow δ θ (X i : MvPolynomial (Fin q
     rw [pderiv_X]
     by_cases h : i = j
     · subst h; simp
-    · simp [Pi.single_apply, h, Ne.symm h]
+    · simp [h, Ne.symm h]
   | inr m =>
     show aeval θ (coeffDeriv (δ m) (X i)) = _
     rw [coeffDeriv_X, map_zero]; simp
@@ -677,7 +677,7 @@ theorem jacobianRow_C_pBasis (s : Fin e → k) (hδ : ∀ m m', δ m (s m') = if
     rw [coeffDeriv_C, aeval_C, hδ]
     by_cases h : m' = m
     · subst h; simp
-    · simp [h, Pi.single_apply]
+    · simp [h]
 
 variable {δ}
 
@@ -699,7 +699,7 @@ theorem universalDerivation_coeff_variablesWithPBasis (hrep : ∀ x ∈ B, ∃ a
     have h0 : MvPowerSeries.coeff 0 (restrictRingHom B τ hk (variablesWithPBasis hθ s c)) = variablesWithPBasis hθ s c := by
       apply Subtype.ext
       rw [coe_coeff_restrictRingHom, MvPowerSeries.coeff_zero_eq_constantCoeff_apply, hmove]
-    rw [h0, differentialCoeffLift, if_pos rfl]
+    rw [h0, differentialCoeffLift, ite_eq_left rfl]
     cases c with
     | inl i =>
       have hx : aeval θ (X i : MvPolynomial (Fin q) k) ∈ B := by rw [aeval_X]; exact hθ i
@@ -712,7 +712,7 @@ theorem universalDerivation_coeff_variablesWithPBasis (hrep : ∀ x ∈ B, ∃ a
       have := universalDerivation_aeval (δ := δ) hrep (C (s m)) hx
       rw [jacobianRow_C_pBasis δ s hδ] at this
       rw [← this]; congr 1; apply Subtype.ext; simp [variablesWithPBasis]
-  · rw [differentialCoeffLift, if_neg hβ, universalDerivation_apply, coe_coeff_restrictRingHom]
+  · rw [differentialCoeffLift, ite_eq_right hβ, universalDerivation_apply, coe_coeff_restrictRingHom]
 
 include hk in
 theorem coeff_sum_mul_differentialMatrix_mem_relationSpan (hrep : ∀ x ∈ B, ∃ a b, IsQuotientRepresentation θ B a b x) (hmove : ∀ f, MvPowerSeries.constantCoeff (τ f) = f)
@@ -785,13 +785,13 @@ theorem coeff_mem_span_minors_of_mem_minors [DecidableEq σ] (hk : ∀ f ∈ B, 
     split_ifs
     · by_cases h : c' = c
       · subst h; simp [B.one_mem]
-      · simp [Pi.single_apply, h, B.zero_mem]
+      · simp [h, B.zero_mem]
     · exact quotientRuleRow_mem δ hθ (hk _ (variablesWithPBasis hθ s c).2 β) c'
   have hM0 : ∀ c c', MvPowerSeries.constantCoeff (differentialMatrix δ τ hθ s c c') = if c = c' then 1 else 0 := by
     intro c c'
     rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
     show differentialCoeffLift (δ := δ) τ hθ s c 0 c' = _
-    simp only [differentialCoeffLift, if_pos rfl, Pi.single_apply]
+    simp only [differentialCoeffLift]
     by_cases h : c = c'
     · subst h; simp
     · simp [h, Ne.symm h]

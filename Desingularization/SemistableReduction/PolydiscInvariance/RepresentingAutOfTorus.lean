@@ -10,6 +10,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem representingAutOfTorusIsTorus_of_isometricEvaluationExists (hEv : IsometricEvaluationExists k) : RepresentingAutOfTorusIsTorus k := by
   intro K _ _ Ω _ _ _ _ N j η P L a K₀ χ i₀ p e Φ hEmb hBig hP hL hfin hg hT hRep
   have hR : η.R = ⊤ := hP.1
@@ -42,11 +43,11 @@ theorem representingAutOfTorusIsTorus_of_isometricEvaluationExists (hEv : Isomet
     split_ifs with h
     · have hτ : (⟨p.τ (χ i'), hRep.1 _⟩ : boundedAlgebraicSeriesAlgebra η (Fin p.N)) =
           ⟨C (χ i'), C_mem_boundedAlgebraicSeriesAlgebra hR hP _⟩ * (1 + ⟨X l, X_mem_boundedAlgebraicSeriesAlgebra hR hP l⟩) :=
-        Subtype.ext ((hχ i').trans (if_pos h))
+        Subtype.ext ((hχ i').trans (ite_eq_left h))
       rw [hτ, map_mul, map_add, map_one, hι.1, hι.2.1]
     · have hτ : (⟨p.τ (χ i'), hRep.1 _⟩ : boundedAlgebraicSeriesAlgebra η (Fin p.N)) =
           ⟨C (χ i'), C_mem_boundedAlgebraicSeriesAlgebra hR hP _⟩ :=
-        Subtype.ext ((hχ i').trans (if_neg h))
+        Subtype.ext ((hχ i').trans (ite_eq_right h))
       rw [hτ]
       exact hι.1 _ _
 

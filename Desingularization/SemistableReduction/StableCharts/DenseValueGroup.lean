@@ -25,6 +25,7 @@ theorem normValuation_le_one_of_mem_localRing {K : IntermediateField k Ω} (C : 
   rw [map_div₀, h1, div_one]
   exact hB.2.1 g hg
 
+omit [IsUltrametricDist Ω] in
 theorem nnnorm_le_div_of_gap {K : IntermediateField k Ω} {a b : ℝ≥0} (hab : a < b) (hb : b ≤ 1)
     (h : ∀ r ∈ K, a < ‖r‖₊ → b ≤ ‖r‖₊) : ∀ r ∈ K, ‖r‖₊ < 1 → ‖r‖₊ ≤ a / b := by
   intro r hr hr1
@@ -44,12 +45,12 @@ theorem nnnorm_le_div_of_gap {K : IntermediateField k Ω} {a b : ℝ≥0} (hab :
     exact not_lt.1 this
   rw [hm'] at hnb
   have ha : a < ‖r ^ (m + 1)‖₊ := by
-    rw [nnnorm_pow, pow_succ]
+    rw [nnNorm_pow, pow_succ]
     calc a = b * (a / b) := (mul_div_cancel₀ a hb0.ne').symm
       _ < b * ‖r‖₊ := mul_lt_mul_of_pos_left hlt hb0
       _ ≤ ‖r‖₊ ^ m * ‖r‖₊ := mul_le_mul_of_nonneg_right hm zero_le
   have := h _ (pow_mem hr _) ha
-  rw [nnnorm_pow] at this
+  rw [nnNorm_pow] at this
   exact absurd hnb (not_lt.2 this)
 
 end NormValuation
@@ -113,8 +114,8 @@ theorem denseValueGroup : DenseValueGroup k Ω := by
     intro i f hf
     rw [hP₀f, hf, hT]
     by_cases hi : i = i₀
-    · subst hi; simp only [if_true, zero_sub, Valuation.map_neg]; rw [hty]; exact hy1
-    · simp only [hi, if_false, sub_self, map_zero]; exact zero_lt_one
+    · subst hi; simp only [ite_true, zero_sub, Valuation.map_neg]; rw [hty]; exact hy1
+    · simp only [hi, ite_false, sub_self, map_zero]; exact zero_lt_one
   obtain ⟨Q, ⟨hQt, hQ1⟩, -⟩ := (TrivialOnBase.existsUniquePointOfCoordinates_of_isTrivialOnBase hw) K C Ω (normValuation Ω) P₀ hcent T hTn
   have hnear : Desingularization.SemistableReduction.Charts.IsNear (normValuation Ω) C P₀ Q ‖C.y j‖₊ := by
     refine ⟨hQ1, fun i f n hf hn => ?_⟩
@@ -122,9 +123,9 @@ theorem denseValueGroup : DenseValueGroup k Ω := by
     by_cases hi : i = i₀
     · subst hi
       have hn1 : (n : Ω) = 1 := hn
-      simp only [if_true, zero_sub, Valuation.map_neg, hn1, map_one, mul_one]
+      simp only [ite_true, zero_sub, Valuation.map_neg, hn1, map_one, mul_one]
       rw [hty]; exact le_rfl
-    · simp only [hi, if_false, sub_self, map_zero]; exact zero_le
+    · simp only [hi, ite_false, sub_self, map_zero]; exact zero_le
   have hlt : ‖C.y j‖₊ < C.infLogJacobianValuation ^ 2 := by
     calc ‖C.y j‖₊ ≤ γ := hyγ
       _ = NNReal.sqrt γ ^ 2 := (NNReal.sq_sqrt γ).symm
@@ -138,7 +139,7 @@ theorem denseValueGroup : DenseValueGroup k Ω := by
   rw [hQy] at h3
   have h4 : ‖C.y j‖₊ * C.infLogJacobianValuation ≤ ‖C.y j‖₊ * ‖C.y j‖₊ := by
     simpa [normValuation_apply] using h3
-  have hpos : 0 < ‖C.y j‖₊ := nnnorm_pos.2 hy0
+  have hpos : 0 < ‖C.y j‖₊ := nnNorm_pos.2 hy0
   have h5 : C.infLogJacobianValuation ≤ ‖C.y j‖₊ := le_of_mul_le_mul_left h4 hpos
   have h6 : C.infLogJacobianValuation ^ 2 ≤ C.infLogJacobianValuation := pow_le_of_le_one zero_le he1 two_ne_zero
   exact absurd (hlt.trans_le (h6.trans h5)) (lt_irrefl _)

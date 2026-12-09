@@ -8,7 +8,7 @@ section
 variable {O : Type*} [CommRing O] {A : Type*} [CommRing A] [Algebra O A] (v : Derivation O A A)
 
 lemma iterate_eq_pow_apply (k : ℕ) (y : A) : (⇑v)^[k] y = ((v : A →ₗ[O] A) ^ k) y := by
-  rw [Module.End.pow_apply]; rfl
+  rw [pow_apply_eq_iterate]; rfl
 
 lemma iterate_succ_apply (k : ℕ) (y : A) : (⇑v)^[k + 1] y = v ((⇑v)^[k] y) :=
   Function.iterate_succ_apply' _ _ _
@@ -89,6 +89,7 @@ variable {O : Type*} [CommRing O] (p : ℕ) [hp : Fact p.Prime] [CharP O p]
   {σ : Type*} [Fintype σ] [DecidableEq σ]
   (v : Derivation O (MvPowerSeries σ O) (MvPowerSeries σ O)) (i : σ)
 
+omit [Fintype σ] [DecidableEq σ] in
 theorem exists_map_X_mul_eq_one (hnil : ∀ f, (⇑v)^[p] f = 0) (hu : IsUnit (v (X i))) :
     ∃ q : MvPowerSeries σ O, v (X i * q) = 1 := by
   have hp2 : 2 ≤ p := hp.out.two_le

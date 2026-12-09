@@ -23,7 +23,7 @@ theorem exists_normalizationModel_stalkSubalgebra_eq (R' : Subalgebra k K) (hR' 
   have hx' : hW.fromSpec p ∈ normalizationMap S ⁻¹ᵁ U := by
     have : hW.fromSpec p ∈ Set.range hW.fromSpec := ⟨p, rfl⟩
     rwa [hW.range_fromSpec] at this
-  letI : Algebra Γ(normalization S, normalizationMap S ⁻¹ᵁ U) ((normalization S).presheaf.stalk (hW.fromSpec p)) :=
+  let : Algebra Γ(normalization S, normalizationMap S ⁻¹ᵁ U) ((normalization S).presheaf.stalk (hW.fromSpec p)) :=
     TopCat.Presheaf.algebra_section_stalk (normalization S).presheaf ⟨_, hx'⟩
   have hloc' := hW.isLocalization_stalk' p hx'
   have hunit : ∀ t : Γ(normalization S, normalizationMap S ⁻¹ᵁ U),
@@ -84,6 +84,7 @@ theorem normalizationModel_stalkSubalgebra_eq_of_isIntegrallyClosed (x' : normal
   rw [hn] at this
   exact eq_of_mem_spec_of_dominates (isLocalSubalgebra_stalkSubalgebra M _) this (dominates_normalizationModel_stalkSubalgebra M hNF x')
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem isIntegrallyClosed_sections_of_isIntegrallyClosed_stalkSubalgebra {U : S.Opens} (hU : IsAffineOpen U) (hne : genericPoint S ∈ U)
     (hV : ∀ x ∈ U, IsIntegrallyClosed (M.stalkSubalgebra x)) : IsIntegrallyClosed Γ(S, U) := by
   have : Nonempty U := ⟨⟨_, hne⟩⟩
@@ -92,7 +93,7 @@ theorem isIntegrallyClosed_sections_of_isIntegrallyClosed_stalkSubalgebra {U : S
   have hy : hU.fromSpec y ∈ U := by
     have : hU.fromSpec y ∈ Set.range hU.fromSpec := ⟨y, rfl⟩
     rwa [hU.range_fromSpec] at this
-  letI : Algebra Γ(S, U) (S.presheaf.stalk (hU.fromSpec y)) :=
+  let : Algebra Γ(S, U) (S.presheaf.stalk (hU.fromSpec y)) :=
     TopCat.Presheaf.algebra_section_stalk S.presheaf ⟨_, hy⟩
   have hloc' := hU.isLocalization_stalk' y hy
   have : IsIntegrallyClosed (S.presheaf.stalk (hU.fromSpec y)) := (isIntegrallyClosed_stalk_iff_stalkSubalgebra M _).2 (hV _ hy)

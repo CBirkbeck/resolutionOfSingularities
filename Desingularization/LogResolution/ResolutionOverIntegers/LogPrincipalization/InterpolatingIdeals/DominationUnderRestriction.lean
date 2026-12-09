@@ -12,8 +12,10 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [Algebra K K']
   [IsScalarTower k K K'] [FaithfulSMul k K] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem restrict_eq_comap (R : Subalgebra k K') : comapBase (K := K) R = R.comap (IsScalarTower.toAlgHom k K K') := rfl
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_mem_spec_dominates_restrict_localizationAt (A : Subalgebra k K) (B : Subalgebra k K') (hAB : ∀ a ∈ A, algebraMap K K' a ∈ B)
     (P : Ideal B) (hP : P.IsPrime) : ∃ R ∈ spec A, Dominates (comapBase (K := K) (localizationAt B P)) R := by
   let φ : A →ₐ[k] B :=
@@ -58,13 +60,16 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [Algebra K K']
   [IsScalarTower k K K'] [FaithfulSMul k K] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem dominates_restrict {S₁ S₂ : Subalgebra k K'} (h : Dominates S₁ S₂) :
     Dominates (comapBase (K := K) S₁) (comapBase (K := K) S₂) :=
   Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.CubeChartTower.dominates_comap (IsScalarTower.toAlgHom k K K') h
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem algebraMap_mem_mapToExtensionField {A : Subalgebra k K} {a : K} (ha : a ∈ A) : algebraMap K K' a ∈ mapToExtensionField (K' := K') A :=
   Subalgebra.mem_map.2 ⟨a, ha, by rw [IsScalarTower.coe_toAlgHom']⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_mem_dominates_comapBase_of_mem_prodAffineSpace {X : PointSpace k K} {l : ℕ} {v : Fin l → K'} {Rt : Subalgebra k K'} (h : Rt ∈ prodAffineSpace X v) :
     ∃ R ∈ X, Dominates (comapBase (K := K) Rt) R := by
   obtain ⟨A, -, hAX, P, hP, rfl⟩ := h

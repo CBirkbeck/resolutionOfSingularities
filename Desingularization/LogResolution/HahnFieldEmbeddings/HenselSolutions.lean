@@ -13,11 +13,11 @@ variable {F : Type*} [NormedField F] [IsUltrametricDist F]
 def normLEIdeal (S : Subring F) (hS : ∀ x ∈ S, ‖x‖ ≤ 1) (t : ℝ) (ht : 0 ≤ t) : Ideal S where
   carrier := {x | ‖(x : F)‖ ≤ t}
   add_mem' := fun {a b} ha hb => by
-    simp only [Set.mem_setOf_eq, Subring.coe_add] at *
+    simp only [Set.mem_ofPred_eq, Subring.coe_add] at *
     exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ha hb)
   zero_mem' := by simpa using ht
   smul_mem' := fun c x hx => by
-    simp only [Set.mem_setOf_eq, smul_eq_mul, Subring.coe_mul, norm_mul] at *
+    simp only [Set.mem_ofPred_eq, smul_eq_mul, Subring.coe_mul, norm_mul] at *
     exact (mul_le_of_le_one_left (norm_nonneg _) (hS _ c.2)).trans hx
 
 theorem mem_normLEIdeal {S : Subring F} {hS : ∀ x ∈ S, ‖x‖ ≤ 1} {t : ℝ} {ht : 0 ≤ t} {x : S} :
@@ -36,6 +36,7 @@ theorem normLEIdeal_pow_le (S : Subring F) (hS : ∀ x ∈ S, ‖x‖ ≤ 1) (t 
     rw [Subring.coe_mul, norm_mul, pow_succ]
     exact mul_le_mul (mem_normLEIdeal.1 h1) h2 (norm_nonneg _) (pow_nonneg ht n)
 
+omit [IsUltrametricDist F] in
 theorem coe_aeval_eq_eval₂ {A : Type*} [CommRing A] (S : Subring F) [Algebra A S] (π : A →+* F)
     (h : ∀ a, ((algebraMap A S a : S) : F) = π a) {m : ℕ} (y : Fin m → S)
     (P : MvPolynomial (Fin m) A) : ((aeval y P : S) : F) = eval₂ π (fun i => (y i : F)) P := by
@@ -140,12 +141,14 @@ end
 section
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 theorem tsum_mem_of_isClosed {ι : Type*} {S : Subring F} (hS : IsClosed (S : Set F)) {f : ι → F}
     (hf : ∀ i, f i ∈ S) : ∑' i, f i ∈ S := by
   by_cases h : Summable f
   · exact hS.mem_of_tendsto h.hasSum (Filter.Eventually.of_forall fun s => S.sum_mem fun i _ => hf i)
   · rw [tsum_eq_zero_of_not_summable h]; exact S.zero_mem
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 theorem eval₂_mem {σ A : Type*} [CommRing A] {S : Subring F} (π : A →+* F) (hπ : ∀ a, π a ∈ S) (w : σ → F)
     (hw : ∀ i, w i ∈ S) (p : MvPolynomial σ A) : eval₂ π w p ∈ S := by
   induction p using MvPolynomial.induction_on with
@@ -153,6 +156,7 @@ theorem eval₂_mem {σ A : Type*} [CommRing A] {S : Subring F} (π : A →+* F)
   | add p q hp hq => rw [eval₂_add]; exact S.add_mem hp hq
   | mul_X p i hp => rw [eval₂_mul, eval₂_X]; exact S.mul_mem hp (hw i)
 
+omit [CompleteSpace F] in
 theorem map_tsum_of_norm_le {ι : Type*} {S : Subring F} (E : S →+* F) (hE : ∀ x, ‖E x‖ ≤ ‖(x : F)‖) (f : ι → S)
     (hf : Summable fun i => (f i : F)) (hm : ∑' i, (f i : F) ∈ S) :
     E ⟨∑' i, (f i : F), hm⟩ = ∑' i, E (f i) := by
@@ -230,9 +234,10 @@ open Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.UniqueS
 variable {κ : Type u} [Field κ] {A : Type u} [CommRing A] [Algebra κ A] {I : Ideal A}
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
 
+omit [IsUltrametricDist F] [CompleteSpace F] in
 theorem seriesValue_mem_of_isClosed (P : HenselianFunctions.ImplicitPresentation κ I) (π : A →+* F) {S : Subring F} (hS : IsClosed (S : Set F))
     (hπS : ∀ a, π a ∈ S) (w : Fin P.m → F) (hw : ∀ i, w i ∈ S) (l : Fin P.r) : P.seriesValue π w l ∈ S :=
-  tsum_mem_of_isClosed hS fun d => S.mul_mem (hπS _) (S.prod_mem fun i _ => S.pow_mem (hw _) _)
+  tsum_mem_of_isClosed hS fun _ => S.mul_mem (hπS _) (S.prod_mem fun _ _ => S.pow_mem (hw _) _)
 
 theorem mem_of_isSolutionAt (P : HenselianFunctions.ImplicitPresentation κ I) (π : A →+* F) (hπ : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.IsAdmissible I π) (S : Subring F)
     (hSc : IsClosed (S : Set F)) (hπS : ∀ a, π a ∈ S) (y : Fin P.m → F) (hy : P.IsSolutionAt π y) (i : Fin P.m) :
@@ -376,7 +381,7 @@ theorem isAdmissible_pointAway (hv : ∀ f, v f = v' f) (hU : U = map v'.integer
       rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp hq)
     | mul_X p o hp =>
       rw [map_mul, norm_mul]
-      refine mul_le_one₀ hp (norm_nonneg _) ?_
+      refine (mul_le_of_le_one_left (norm_nonneg _) hp).trans ?_
       cases o with
       | none => rw [pointAway_X_none, hE, norm_inv, h.norm_U, inv_one]
       | some i => rw [pointAway_X_some]; exact h.norm_c i
@@ -384,11 +389,11 @@ theorem isAdmissible_pointAway (hv : ∀ f, v f = v' f) (hU : U = map v'.integer
   let J : Ideal (MvPolynomial (Option (Fin N)) v'.integer) :=
     { carrier := {a | ‖pointAway v' U₁ Q c a‖ < 1}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, map_add] at *
+        simp only [Set.mem_ofPred_eq, map_add] at *
         exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ha hb)
       zero_mem' := by simp
       smul_mem' := fun c' x hx => by
-        simp only [Set.mem_setOf_eq, smul_eq_mul, map_mul, norm_mul] at *
+        simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul, norm_mul] at *
         exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) (hb c')) hx }
   have hJ : residueIdealAway v' U₁ ≤ J := by
     refine Ideal.span_le.2 ?_
@@ -450,7 +455,7 @@ theorem exists_closureEval_eq_of_isPresentedFunctionWithResidue (hv : ∀ f, v f
     ∃ x : Desingularization.AbsorbingWords.ContinuousExtensionToClosure.rangeClosure (awayLift U P₀ c₀ h₀.evalAt_ne_zero), (x : Desingularization.AbsorbingWords.RealHahnSeries κ) = g (pointAway v' U₁ P₀ c₀) ∧
       ∀ (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (c : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ) (h : Desingularization.LogResolution.AdditiveWords.LetterSetup.IsAdmissible v U Q c),
         closureEval h₀ g₀ h x = g (pointAway v' U₁ Q c) := by
-  letI : Field gr := hOK.1.toField
+  let : Field gr := hOK.1.toField
   obtain ⟨p, z, -, hz⟩ := hg
   have hπ₀ := isAdmissible_pointAway hv hU h₀
   have hπ₀' : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.IsAdmissible (residueIdealAway v' U₁) (pointAway v' U₁ P₀ c₀) := ⟨hπ₀.1, hπ₀.2⟩

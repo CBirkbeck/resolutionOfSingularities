@@ -26,7 +26,7 @@ theorem monomial_single (i : Fin C.r) : monomial C (Pi.single i 1) = (C.e i : K)
   unfold monomial
   rw [Finset.prod_eq_single i]
   · simp
-  · intro j _ hj; simp [Pi.single_apply, hj]
+  · intro j _ hj; simp [hj]
   · intro h; exact absurd (Finset.mem_univ i) h
 
 theorem monomial_nsmul (n : ℕ) (a : Fin C.r → ℤ) : monomial C (n • a) = monomial C a ^ n := by
@@ -67,7 +67,7 @@ theorem exists_eq_isUnitIn_mul_monomial_one_le (hF : F ∈ R) (hF0 : F ≠ 0) :
     obtain ⟨n, hn⟩ := hcof (Pi.single i 1) ((hC _).2 fun j => by
       simp [Pi.single_apply]; split_ifs <;> norm_num)
     have := (hC _).1 hn i
-    simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same, nsmul_eq_mul, Pi.mul_apply,
+    simp only [Pi.sub_apply, Pi.single_eq_same, nsmul_eq_mul, Pi.mul_apply,
       Pi.natCast_apply] at this
     have h0 := (hC a₀).1 ha₀ i
     rcases (show a₀ i = 0 ∨ 1 ≤ a₀ i by omega) with h | h
@@ -102,7 +102,7 @@ theorem exists_eq_isUnitIn_mul_monomial_one_le (hF : F ∈ R) (hF0 : F ≠ 0) :
   simp only [Pi.smul_apply, nsmul_eq_mul, Pi.add_apply] at hi
   have := hb i
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have : (N : ℤ) * a i ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg _) (by omega)
   omega
 
@@ -125,7 +125,7 @@ theorem chartUnits_eq_of_mem_spanIn (hF : F ∈ R) (hF0 : F ≠ 0) {i j : Fin C.
   have := eq_of_monomial_eq_isUnitIn_mul C hC (fun l => by simp [Pi.single_apply]; split_ifs <;> norm_num)
     (fun l => add_nonneg (hc l) (by simp [Pi.single_apply]; split_ifs <;> norm_num)) hu' key
   have hi := congrFun this i
-  simp only [Pi.add_apply, Pi.single_eq_same] at hi
+  simp only [Pi.single_eq_same] at hi
   by_contra hji
   rw [Pi.single_eq_of_ne (Ne.symm hji)] at hi
   linarith [hc i]

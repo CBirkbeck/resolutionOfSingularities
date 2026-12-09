@@ -12,6 +12,7 @@ lemma hasComponentsIn_pow_char_of_mem {E : Type u} [NormedField E] [CharP E p] {
   have h1 := hasComponentsIn_mul_pow L (hasComponentsIn_one L (z := z)) hc
   rwa [one_mul] at h1
 
+omit hp in
 lemma hasComponentsIn_of_le {N : Type u} [NormedField N] [CharP N p] {σ : Type} [Fintype σ] [DecidableEq σ]
     (K L : Subfield N) (hKL : K ≤ L) (z : σ → K) (hK : IsOrthonormalPBasis p z) (c : K) :
     HasComponentsIn p L (fun s => (z s : N)) (c : N) := by

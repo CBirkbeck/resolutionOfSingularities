@@ -11,9 +11,9 @@ theorem isEffectiveCartierOfPrincipalPullback (Λ : Type u) [CommRing Λ] [IsNoe
   have hnoeth : IsNoetherianRing Γ(S', (U : S'.Opens)) := by
     have := LocallyNoetherianModel.isLocallyNoetherian M'
     exact IsLocallyNoetherian.component_noetherian U
-  letI : Algebra Γ(S', (U : S'.Opens)) (S'.presheaf.stalk w) :=
+  let : Algebra Γ(S', (U : S'.Opens)) (S'.presheaf.stalk w) :=
     TopCat.Presheaf.algebra_section_stalk S'.presheaf (U := (U : S'.Opens)) ⟨w, hw⟩
-  haveI : IsLocalization.AtPrime (S'.presheaf.stalk w) (U.2.primeIdealOf ⟨w, hw⟩).asIdeal :=
+  have : IsLocalization.AtPrime (S'.presheaf.stalk w) (U.2.primeIdealOf ⟨w, hw⟩).asIdeal :=
     U.2.isLocalization_stalk ⟨w, hw⟩
   set 𝔭 := (U.2.primeIdealOf ⟨w, hw⟩).asIdeal with h𝔭
   set 𝔞 := (I.ideal V).map (ν.appLE V U e).hom with h𝔞
@@ -38,9 +38,9 @@ theorem isEffectiveCartierOfPrincipalPullback (Λ : Type u) [CommRing Λ] [IsNoe
   have h1 : (1 : Γ(S', (U : S'.Opens))) ∉ 𝔭 := fun h => (Ideal.IsPrime.ne_top inferInstance)
     ((Ideal.eq_top_iff_one 𝔭).mpr h)
   obtain ⟨h, hh, -, hB'⟩ := exists_away_map_eq_span_singleton 𝔭 (L := S'.presheaf.stalk w) (IsNoetherian.noetherian 𝔞) ha hLa h1
-  letI : Algebra Γ(S', (U : S'.Opens)) Γ(S', S'.basicOpen h) :=
+  let : Algebra Γ(S', (U : S'.Opens)) Γ(S', S'.basicOpen h) :=
     (S'.presheaf.map (homOfLE (S'.basicOpen_le h)).op).hom.toAlgebra
-  haveI : IsLocalization.Away h Γ(S', S'.basicOpen h) := U.2.isLocalization_of_eq_basicOpen _ _ rfl
+  have : IsLocalization.Away h Γ(S', S'.basicOpen h) := U.2.isLocalization_of_eq_basicOpen _ _ rfl
   have hspan := hB' Γ(S', S'.basicOpen h)
   have hwh : w ∈ S'.basicOpen h := by
     rw [Scheme.mem_basicOpen _ _ _ hw]
@@ -52,7 +52,7 @@ theorem isEffectiveCartierOfPrincipalPullback (Λ : Type u) [CommRing Λ] [IsNoe
       ((S'.presheaf.map (homOfLE (S'.basicOpen_le h)).op).hom b) = (S'.presheaf.germ (U : S'.Opens) w hw).hom b
     rw [TopCat.Presheaf.germ_res_apply]
   refine ⟨S'.affineBasicOpen h, (algebraMap Γ(S', (U : S'.Opens)) Γ(S', S'.basicOpen h) a : _), hwh, ?_, ?_⟩
-  · haveI : Nonempty (S'.basicOpen h) := ⟨⟨w, hwh⟩⟩
+  · have : Nonempty (S'.basicOpen h) := ⟨⟨w, hwh⟩⟩
     show _ ∈ nonZeroDivisors Γ(S', S'.basicOpen h)
     apply mem_nonZeroDivisors_of_ne_zero
     intro h0

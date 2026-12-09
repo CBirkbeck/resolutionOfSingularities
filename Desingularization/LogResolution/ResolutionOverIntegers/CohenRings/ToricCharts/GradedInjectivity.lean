@@ -48,7 +48,7 @@ theorem monomialSum_single (χ : Multiplicative M →* O) (q : M) (a : O) :
 theorem nonzeroMonomialIdeal_mul_degreeGeIdeal_le_succ (χ : Multiplicative M →* O) (lam : M →+ ℕ) (hlam : ∀ q, lam q = 0 → q = 0) (s : ℕ) :
     nonzeroMonomialIdeal χ * degreeGeIdeal χ lam s ≤ degreeGeIdeal χ lam (s + 1) := by
   unfold nonzeroMonomialIdeal degreeGeIdeal
-  rw [Ideal.span_mul_span', Ideal.span_le]
+  rw [Ideal.span_mul_span, Ideal.span_le]
   rintro _ ⟨_, ⟨q, hq, rfl⟩, _, ⟨q', hq', rfl⟩, rfl⟩
   refine Ideal.subset_span ⟨q + q', ?_, by rw [ofAdd_add, map_mul]⟩
   have : lam q ≠ 0 := fun h => hq (hlam q h)

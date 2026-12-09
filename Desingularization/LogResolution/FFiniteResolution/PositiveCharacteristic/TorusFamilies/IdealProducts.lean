@@ -11,7 +11,7 @@ lemma mulIdeal_eq_span_mul (I J : IdealSheaf k K) (R : Subalgebra k K) :
   rw [Submodule.span_mul_span]
   congr 2
   ext f
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨a, ha, b, hb, rfl⟩
     exact ⟨a, ha, b, hb, rfl⟩

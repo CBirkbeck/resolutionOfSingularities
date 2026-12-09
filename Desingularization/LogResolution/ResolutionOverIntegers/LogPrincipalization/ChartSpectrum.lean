@@ -37,6 +37,7 @@ theorem exists_mem_eq_point_of_mem_spec_chart (hB : Desingularization.LogResolut
   rw [this, not_not]
   exact Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem isFractionField_chart {U : S.Opens} (hU : IsAffineOpen U) (h : genericPoint S ∈ U) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsFractionField (chart M U h) := by
   have : Nonempty U := ⟨⟨_, h⟩⟩
   have := functionField_isFractionRing_of_isAffineOpen S U hU

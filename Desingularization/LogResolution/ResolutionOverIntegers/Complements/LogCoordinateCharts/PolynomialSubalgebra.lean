@@ -10,13 +10,17 @@ variable {Λ : Type u} [CommRing Λ] {K K' : Type u} [Field K] [Field K'] [Algeb
 
 noncomputable def evalAtT : η[X] →+* K' := eval₂RingHom ((algebraMap K K').comp η.val.toRingHom) T
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_eq_aeval (g : η[X]) : evalAtT η T g = aeval T (g.map η.val.toRingHom) := by
   rw [aeval_def, eval₂_map]; rfl
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_C (a : η) : evalAtT η T (C a) = algebraMap K K' a := by simp [evalAtT]
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_X : evalAtT η T X = T := by simp [evalAtT]
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_injective (hT : Transcendental K T) : Function.Injective (evalAtT η T) := by
   intro a b h
   rw [evalAtT_eq_aeval, evalAtT_eq_aeval] at h
@@ -41,9 +45,11 @@ theorem polynomialSubalgebra_le {S : Subalgebra Λ K'} (hη : ∀ a : η, algebr
   | monomial n a h =>
     rw [pow_succ, ← mul_assoc, map_mul, evalAtT_X]; exact mul_mem h hT
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_ne_zero (hT : Transcendental K T) {b : η[X]} (hb : b ≠ 0) : evalAtT η T b ≠ 0 :=
   (map_ne_zero_iff _ (evalAtT_injective η T hT)).2 hb
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem exists_eq_evalAtT_div_evalAtT (hfr : ∀ x : K, ∃ a ∈ η, ∃ b ∈ η, b ≠ 0 ∧ x = a / b) (hT : Transcendental K T)
     (hK' : IntermediateField.adjoin K {T} = ⊤) (z : K') :
     ∃ a b : η[X], b ≠ 0 ∧ z = evalAtT η T a / evalAtT η T b := by
@@ -80,8 +86,8 @@ theorem exists_eq_evalAtT_div_evalAtT (hfr : ∀ x : K, ∃ a ∈ η, ∃ b ∈ 
 theorem mem_polynomialSubalgebra_of_isIntegral [IsIntegrallyClosed η] (hfr : ∀ x : K, ∃ a ∈ η, ∃ b ∈ η, b ≠ 0 ∧ x = a / b)
     (hT : Transcendental K T) (hK' : IntermediateField.adjoin K {T} = ⊤) (x : K')
     (hx : IsIntegral (polynomialSubalgebra η T) x) : x ∈ polynomialSubalgebra η T := by
-  letI : Algebra η[X] K' := (evalAtT η T).toAlgebra
-  haveI : IsFractionRing η[X] K' := by
+  let : Algebra η[X] K' := (evalAtT η T).toAlgebra
+  have : IsFractionRing η[X] K' := by
     refine ⟨⟨fun y => ?_, fun z => ?_, fun {a b} h => ⟨1, ?_⟩⟩⟩
     · exact isUnit_iff_ne_zero.2 (evalAtT_ne_zero η T hT (nonZeroDivisors.ne_zero y.2))
     · obtain ⟨a, b, hb, e⟩ := exists_eq_evalAtT_div_evalAtT η T hfr hT hK' z
@@ -89,9 +95,9 @@ theorem mem_polynomialSubalgebra_of_isIntegral [IsIntegrallyClosed η] (hfr : �
       show z * evalAtT η T b = evalAtT η T a
       rw [e, div_mul_cancel₀ _ (evalAtT_ne_zero η T hT hb)]
     · exact congrArg (fun t => _ * t) (evalAtT_injective η T hT h)
-  letI : Algebra η[X] (polynomialSubalgebra η T) := ((evalAtT η T).codRestrict (polynomialSubalgebra η T) (evalAtT_mem η T)).toAlgebra
-  haveI : IsScalarTower η[X] (polynomialSubalgebra η T) K' := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : Algebra.IsIntegral η[X] (polynomialSubalgebra η T) := Algebra.isIntegral_of_surjective (by
+  let : Algebra η[X] (polynomialSubalgebra η T) := ((evalAtT η T).codRestrict (polynomialSubalgebra η T) (evalAtT_mem η T)).toAlgebra
+  have : IsScalarTower η[X] (polynomialSubalgebra η T) K' := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : Algebra.IsIntegral η[X] (polynomialSubalgebra η T) := Algebra.isIntegral_of_surjective (by
     rintro ⟨_, g, rfl⟩; exact ⟨g, rfl⟩)
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.1 (isIntegral_trans (R := η[X]) x hx)
   exact ⟨y, hy⟩

@@ -24,8 +24,8 @@ theorem eq_of_constantCoeff_eq_of_comp_eq_self (hN : Desingularization.LogResolu
   have hfib := evalTsum_constantCoeff_eq_of_comp_eq_self hβ h₁ hd₁
   obtain ⟨κ, s, hκ, hs0, -, hinv⟩ := exists_inverse_recenterSubConstantCoeff_of_mem_fiber hN hon hβ hJ hcD hfib
   funext m
-  rw [Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.eq_add_subst_subConstantCoeff_of_comp_eq_self hβ hcD hfib hκ hs0 hinv h₁ (fun _ => rfl) hd₁ m,
-    Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.eq_add_subst_subConstantCoeff_of_comp_eq_self hβ hcD hfib hκ hs0 hinv h₂ (fun l => (hc l).symm) hd₂ m]
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.eq_add_subst_subConstantCoeff_of_comp_eq_self hβ hcD hfib hinv h₁ (fun _ => rfl) hd₁ m,
+    Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.eq_add_subst_subConstantCoeff_of_comp_eq_self hβ hcD hfib hinv h₂ (fun l => (hc l).symm) hd₂ m]
 
 end
 
@@ -34,16 +34,19 @@ variable {j : ℕ} {F F' : Type u} [NormedField F] [IsUltrametricDist F] [Comple
   [NormedField F'] [IsUltrametricDist F'] [CompleteSpace F'] (i : F →+* F') (hi : ∀ x, ‖i x‖ = ‖x‖)
 include hi
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsUltrametricDist F'] [CompleteSpace F'] hi in
 lemma map_translateSubst (c : Fin j → F) (m : Fin j) : map i (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst c m) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst (fun l => i (c l)) m := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsUltrametricDist F'] [CompleteSpace F'] hi in
 lemma map_subConstantCoeff (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j F) (m : Fin j) : map i (Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.subConstantCoeff β m) = Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.subConstantCoeff (fun l => map i (β l)) m := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.subConstantCoeff, constantCoeff_map]
 
+omit [CompleteSpace F'] in
 lemma map_recenterSubConstantCoeff {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j F} (hβ : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m)) {c : Fin j → F} (hc : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc c) (m : Fin j) :
     map i (Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff β c m) = Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff (fun l => map i (β l)) (fun l => i (c l)) m := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff, Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff, map_sub, Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.map_comp i hi (Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.isIntegralConstantCoeffLtOne_translateSubst hc) (hβ m), map_C, constantCoeff_map]
-  congr 2; funext l; exact map_translateSubst i hi c l
+  congr 2; funext l; exact map_translateSubst i c l
 
 theorem exists_map_eq_of_comp_map_eq_self (hN : Desingularization.LogResolution.FiberSystems.UltrametricInverseFunction.{u}) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : F, ‖a‖ = r)
     {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j F} (hβ : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m)) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β))
@@ -54,8 +57,8 @@ theorem exists_map_eq_of_comp_map_eq_self (hN : Desingularization.LogResolution.
       (∀ m, constantCoeff (D m) = c m) ∧ ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp D (β m) = β m := by
   obtain ⟨κ, s, hκ, hs0, hinv2, hinv⟩ := exists_inverse_recenterSubConstantCoeff_of_mem_fiber hN hon hβ hJ hc hfib
   set D : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j F := fun m => C (c m) + subst (fun a => C κ * Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.subConstantCoeff β a) (s m) with hDdef
-  have hh := Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.hasSubst_C_mul_subConstantCoeff hβ hc hfib hκ hs0
-  have hf := Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.hasSubst_C_mul_recenterSubConstantCoeff hβ hc hfib hκ hs0
+  have hh := Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.hasSubst_C_mul_subConstantCoeff (β := β) (κ := κ)
+  have hf := Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.hasSubst_C_mul_recenterSubConstantCoeff (κ := κ) hβ hc hfib
   have hβ' : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map i (β m)) := fun m => Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.hasBoundedCoeffs_map i hi (hβ m)
   have hc' : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun l => i (c l) := fun m => by rw [hi]; exact hc m
   have hfib' : ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => i (c l)) (map i (β m)) = constantCoeff (map i (β m)) :=
@@ -69,10 +72,10 @@ theorem exists_map_eq_of_comp_map_eq_self (hN : Desingularization.LogResolution.
     rw [map_subst hf] at this
     simpa [map_recenterSubConstantCoeff i hi hβ hc] using this
   have hmapD : ∀ m, map i (D m) = δ' m := fun m => by
-    rw [Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.eq_add_subst_subConstantCoeff_of_comp_eq_self hβ' hc' hfib' hκ' hs0' hinv' hδ' hδc hd' m, hDdef]
+    rw [Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.eq_add_subst_subConstantCoeff_of_comp_eq_self hβ' hc' hfib' hinv' hδ' hδc hd' m, hDdef]
     simp only [map_add, map_C]
     rw [map_subst hh]
-    simp [map_subConstantCoeff i hi]
+    simp [map_subConstantCoeff i]
   have hD0 : ∀ m, constantCoeff (subst (fun a => C κ * Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.subConstantCoeff β a) (s m)) = 0 := fun m =>
     constantCoeff_subst_eq_zero hh (fun a => by rw [map_mul, Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.constantCoeff_subConstantCoeff, mul_zero]) (hs0 m)
   have hDc : ∀ m, constantCoeff (D m) = c m := fun m => by simp [hDdef, hD0 m]
@@ -80,7 +83,7 @@ theorem exists_map_eq_of_comp_map_eq_self (hN : Desingularization.LogResolution.
       have h := (hδ' m).1 I
       rw [← hmapD m, coeff_map, hi] at h; exact h,
     by rw [hDc]; exact hc m⟩
-  exact ⟨D, hDi, hmapD, hDc, Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.comp_subst_subConstantCoeff_eq_self hβ hc hfib hκ hs0 hinv2 hDi⟩
+  exact ⟨D, hDi, hmapD, hDc, Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.comp_subst_subConstantCoeff_eq_self hβ hκ hs0 hinv2 hDi⟩
 
 end
 end Desingularization.LogResolution.AlgClosedValuedFields.PolydiscAutomorphisms

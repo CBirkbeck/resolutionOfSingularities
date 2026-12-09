@@ -14,8 +14,9 @@ lemma sum_smul_sum_smul_of_mul_eq_one {A B : Matrix σ σ R} (hAB : A * B = 1) (
   simp only [← Finset.sum_smul]
   have : ∀ l', ∑ l, A m l * B l l' = (A * B) m l' := fun l' => (Matrix.mul_apply).symm
   simp only [this, hAB, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
+omit [DecidableEq σ] in
 lemma subst_sum_smul_X_add {τ : Type} {G : σ → MvPowerSeries τ R} (hG : ∀ i, HasOrderAtLeast 1 (G i))
     (c : σ → R) (f : MvPowerSeries σ R) :
     subst G (∑ l, c l • X l + f) = ∑ l, c l • G l + subst G f := by
@@ -36,28 +37,28 @@ theorem formalInverse_spec {E : σ → MvPowerSeries σ R} {A B : Matrix σ σ R
     rw [map_sub, hGc, coeff_newtonIterate_eq_of_degree_lt hE0 hE1 K m (j + 1) (by omega), sub_self]
   have hG0 : ∀ m, HasOrderAtLeast 1 (formalInverse E A B m) := fun m => by
     intro K hK
-    rw [hGc]; exact hasOrderAtLeast_one_newtonIterate hE0 hE1 _ m K hK
+    rw [hGc]; exact hasOrderAtLeast_one_newtonIterate hE0 _ m K hK
   refine ⟨hG0, fun m l => ?_, fun m => ?_⟩
   · rw [hGc, Finsupp.degree_single]
     show coeff _ (newtonStep E A B (newtonIterate E A B 1) m) = _
     simp only [newtonStep, map_sum, coeff_smul, map_sub, coeff_X]
     have h2 : ∀ l', coeff (Finsupp.single l 1) (subst (newtonIterate E A B 1) (nonlinearPart E A l')) = 0 := fun l' =>
-      hasOrderAtLeast_two_subst_nonlinearPart hE0 hE1 l' _ (hasOrderAtLeast_one_newtonIterate hE0 hE1 1) _ (by rw [Finsupp.degree_single]; norm_num)
+      hasOrderAtLeast_two_subst_nonlinearPart hE0 hE1 l' _ (hasOrderAtLeast_one_newtonIterate hE0 1) _ (by rw [Finsupp.degree_single]; norm_num)
     simp only [h2, sub_zero]
     rw [Finset.sum_eq_single l]
     · simp
-    · intro b _ hb; rw [if_neg]; · simp
+    · intro b _ hb; rw [ite_eq_right]; · simp
       intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
     · simp
   · ext K
     set j := K.degree
-    have h1 := hasOrderAtLeast_subst_sub (k := j + 1) (m := 1) hG0 (hasOrderAtLeast_one_newtonIterate hE0 hE1 (j + 1)) le_rfl
+    have h1 := hasOrderAtLeast_subst_sub (k := j + 1) (m := 1) hG0 (hasOrderAtLeast_one_newtonIterate hE0 (j + 1)) le_rfl
       (fun i => hGj j i) (E m)
       (fun J hJ hJ1 => absurd ((Finsupp.degree_eq_zero_iff J).1 (by omega)) hJ) K (by omega)
     rw [map_sub, sub_eq_zero] at h1
     rw [h1]
     have hE : E m = ∑ l, A m l • X l + nonlinearPart E A m := by simp [nonlinearPart]
-    rw [hE, subst_sum_smul_X_add (hasOrderAtLeast_one_newtonIterate hE0 hE1 (j + 1))]
+    rw [hE, subst_sum_smul_X_add (hasOrderAtLeast_one_newtonIterate hE0 (j + 1))]
     have hX : X m = ∑ l, A m l • newtonIterate E A B (j + 2) l + subst (newtonIterate E A B (j + 1)) (nonlinearPart E A m) := by
       show X m = ∑ l, A m l • newtonStep E A B (newtonIterate E A B (j + 1)) l + _
       simp only [newtonStep]
@@ -76,12 +77,15 @@ section
 variable {τ : Type} {K : Type u} [NormedField K] [IsUltrametricDist K]
 open Desingularization.LogResolution.AlgClosedValuedFields (CoeffNormLeOne)
 
+omit [IsUltrametricDist K] in
 lemma coeffNormLeOne_zero : CoeffNormLeOne (0 : MvPowerSeries τ K) := fun I => by simp
 
+omit [IsUltrametricDist K] in
 lemma coeffNormLeOne_one : CoeffNormLeOne (1 : MvPowerSeries τ K) := fun I => by
   classical
   rw [coeff_one]; split_ifs <;> simp
 
+omit [IsUltrametricDist K] in
 lemma coeffNormLeOne_X (i : τ) : CoeffNormLeOne (X i : MvPowerSeries τ K) := fun I => by
   classical
   rw [coeff_X]; split_ifs <;> simp
@@ -89,14 +93,16 @@ lemma coeffNormLeOne_X (i : τ) : CoeffNormLeOne (X i : MvPowerSeries τ K) := f
 lemma coeffNormLeOne_add {f g : MvPowerSeries τ K} (hf : CoeffNormLeOne f) (hg : CoeffNormLeOne g) : CoeffNormLeOne (f + g) := fun I => by
   rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hf I) (hg I))
 
+omit [IsUltrametricDist K] in
 lemma coeffNormLeOne_neg {f : MvPowerSeries τ K} (hf : CoeffNormLeOne f) : CoeffNormLeOne (-f) := fun I => by
   rw [map_neg, norm_neg]; exact hf I
 
 lemma coeffNormLeOne_sub {f g : MvPowerSeries τ K} (hf : CoeffNormLeOne f) (hg : CoeffNormLeOne g) : CoeffNormLeOne (f - g) := by
   rw [sub_eq_add_neg]; exact coeffNormLeOne_add hf (coeffNormLeOne_neg hg)
 
+omit [IsUltrametricDist K] in
 lemma coeffNormLeOne_smul {a : K} (ha : ‖a‖ ≤ 1) {f : MvPowerSeries τ K} (hf : CoeffNormLeOne f) : CoeffNormLeOne (a • f) :=
-  fun I => by rw [coeff_smul, norm_mul]; exact mul_le_one₀ ha (norm_nonneg _) (hf I)
+  fun I => by rw [coeff_smul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans (hf I)
 
 lemma coeffNormLeOne_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries τ K) (h : ∀ i ∈ s, CoeffNormLeOne (f i)) :
     CoeffNormLeOne (∑ i ∈ s, f i) := fun I => by
@@ -107,7 +113,7 @@ lemma coeffNormLeOne_mul {f g : MvPowerSeries τ K} (hf : CoeffNormLeOne f) (hg 
   classical
   intro J; rw [coeff_mul]
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
 lemma coeffNormLeOne_multiset_prod {ι : Type*} (a : ι → MvPowerSeries τ K) (ha : ∀ i, CoeffNormLeOne (a i))
     (s : Multiset ι) : CoeffNormLeOne (s.map a).prod := by
@@ -122,7 +128,7 @@ lemma coeffNormLeOne_subst {σ : Type} [Finite σ] {a : σ → MvPowerSeries τ 
   rw [coeff_subst has, finsum_eq_sum _ (coeff_subst_finite has f J)]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun I _ => ?_
   rw [smul_eq_mul, norm_mul, finsupp_prod_pow_eq_multiset_prod]
-  exact mul_le_one₀ (hf I) (norm_nonneg _) (coeffNormLeOne_multiset_prod a ha _ J)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hf I)).trans (coeffNormLeOne_multiset_prod a ha _ J)
 
 variable {σ : Type} [Fintype σ] [DecidableEq σ]
 
@@ -130,7 +136,7 @@ lemma norm_det_le_one (M : Matrix σ σ K) (h : ∀ i j, ‖M i j‖ ≤ 1) : �
   rw [Matrix.det_apply]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun s _ => ?_
   rw [Units.smul_def, zsmul_eq_mul, norm_mul]
-  refine mul_le_one₀ (IsUltrametricDist.norm_intCast_le_one K _) (norm_nonneg _) ?_
+  refine (mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_intCast_le_one K _)).trans ?_
   rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
 
 lemma norm_inv_apply_le_one (M : Matrix σ σ K) (h : ∀ i j, ‖M i j‖ ≤ 1) (hd : ‖M.det‖ = 1) (i j : σ) :
@@ -144,10 +150,12 @@ lemma norm_inv_apply_le_one (M : Matrix σ σ K) (h : ∀ i j, ‖M i j‖ ≤ 1
   · rw [Pi.single_apply]; split_ifs <;> simp
   · exact h _ _
 
+omit [DecidableEq σ] in
 lemma coeffNormLeOne_nonlinearPart {E : σ → MvPowerSeries σ K} {A : Matrix σ σ K} (hE : ∀ m, CoeffNormLeOne (E m))
     (hA : ∀ m l, ‖A m l‖ ≤ 1) (m : σ) : CoeffNormLeOne (nonlinearPart E A m) :=
   coeffNormLeOne_sub (hE m) (coeffNormLeOne_sum _ _ fun l _ => coeffNormLeOne_smul (hA m l) (coeffNormLeOne_X l))
 
+omit [DecidableEq σ] in
 lemma coeffNormLeOne_newtonIterate {E : σ → MvPowerSeries σ K} {A B : Matrix σ σ K}
     (hE0 : ∀ m, constantCoeff (E m) = 0) (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l)
     (hE : ∀ m, CoeffNormLeOne (E m)) (hB : ∀ m l, ‖B m l‖ ≤ 1) : ∀ k m, CoeffNormLeOne (newtonIterate E A B k m)
@@ -155,8 +163,9 @@ lemma coeffNormLeOne_newtonIterate {E : σ → MvPowerSeries σ K} {A B : Matrix
   | k + 1, m => by
     have hA : ∀ m l, ‖A m l‖ ≤ 1 := fun m l => by rw [← hE1]; exact hE m _
     refine coeffNormLeOne_sum _ _ fun l _ => coeffNormLeOne_smul (hB m l) (coeffNormLeOne_sub (coeffNormLeOne_X l) ?_)
-    exact coeffNormLeOne_subst (hasOrderAtLeast_one_newtonIterate hE0 hE1 k) (coeffNormLeOne_newtonIterate hE0 hE1 hE hB k) (coeffNormLeOne_nonlinearPart hE hA l)
+    exact coeffNormLeOne_subst (hasOrderAtLeast_one_newtonIterate hE0 k) (coeffNormLeOne_newtonIterate hE0 hE1 hE hB k) (coeffNormLeOne_nonlinearPart hE hA l)
 
+omit [DecidableEq σ] in
 lemma coeffNormLeOne_formalInverse {E : σ → MvPowerSeries σ K} {A B : Matrix σ σ K}
     (hE0 : ∀ m, constantCoeff (E m) = 0) (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l)
     (hE : ∀ m, CoeffNormLeOne (E m)) (hB : ∀ m l, ‖B m l‖ ≤ 1) (m : σ) : CoeffNormLeOne (formalInverse E A B m) :=

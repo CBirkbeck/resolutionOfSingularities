@@ -31,6 +31,7 @@ variable {Vp : PerfectCompleteValuation p O}
 noncomputable def restrictEval (Q : UntiltPoint Vp Λ K) (A : Subalgebra Λ K) (hAQ : A ≤ Q.R) : A →+* UntiltField Vp Q.ξ :=
   (Q.η.comp (Subalgebra.inclusion hAQ)).toRingHom
 
+omit [FaithfulSMul Λ K] in
 theorem restrictEval_apply (Q : UntiltPoint Vp Λ K) (A : Subalgebra Λ K) (hAQ : A ≤ Q.R) (a : A) :
     restrictEval Q A hAQ a = Q.η ⟨a, hAQ a.2⟩ := rfl
 

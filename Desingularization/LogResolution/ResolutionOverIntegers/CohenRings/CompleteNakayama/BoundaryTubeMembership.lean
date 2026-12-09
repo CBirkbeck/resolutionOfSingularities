@@ -91,6 +91,7 @@ theorem mem_boundaryTube_of_isNear (V : PerfectCompleteValuation p O) (hB : Char
     (fun a ha => by rw [hPw.2, hQw.2]; exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison.TiltPolydiscConstOfUntiltPolydiscConst.seminorm_lt_one_iff_of_isNear V D hP hQ hsc ⟨a, ha⟩)
   exact ⟨hw'X, hπ', R, ⟨hRO, hRb⟩, hc'⟩
 
+omit [FaithfulSMul Λ K] in
 theorem seminorm_pos_of_unit_mul_monomial (V : PerfectCompleteValuation p O) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} {Q : UntiltPoint V Λ K t}
     {j' : D.S →+* WittVector p O}
     (hQ : D.IsChartLift V Q j') {w : LocalSeminorm Λ K} (hQw : Q.LiesOver w) {r₀ : ℕ} (hr : 0 < r₀) {x : Fin D.n → D.R}

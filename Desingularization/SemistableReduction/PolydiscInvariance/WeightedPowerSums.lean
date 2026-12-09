@@ -29,7 +29,7 @@ theorem degree_sum_C_mul_X_pow_lt (c : ℕ → R) (n : ℕ) (hn : 1 ≤ n) :
   rw [finsetSum_coeff]
   apply Finset.sum_eq_zero
   intro j _
-  rw [coeff_C_mul_X_pow, if_neg (by omega)]
+  rw [coeff_C_mul_X_pow, ite_eq_right (by omega)]
 
 theorem monicEquation_monic (c : ℕ → R) (n : ℕ) (hn : 1 ≤ n) [Nontrivial R] : (monicEquation c n).Monic :=
   monic_X_pow_sub (degree_sum_C_mul_X_pow_lt c n hn)

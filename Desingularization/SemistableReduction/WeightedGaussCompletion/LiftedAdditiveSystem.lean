@@ -29,6 +29,7 @@ lemma exists_bound_lt_one {r : ℕ} (f : Fin r → ℝ) (hf : ∀ l, f l < 1) (b
     exact ⟨max b (f l₁), max_lt hb (hf l₁), le_max_left _ _,
       fun l => (hl₁ l).trans (le_max_right _ _)⟩
 
+omit [IsUltrametricDist M] in
 lemma norm_fst_sub_snd_le_norm_sub (Q : IsometricEmbeddingPair M K1) {x c : M} (hc : c ∈ K1) : ‖Q.ι₁ x - Q.ι₂ x‖ ≤ ‖x - c‖ := by
   have h : Q.ι₁ x - Q.ι₂ x = Q.ι₁ (x - c) - Q.ι₂ (x - c) := by
     rw [map_sub, map_sub, Q.ag c hc]; ring

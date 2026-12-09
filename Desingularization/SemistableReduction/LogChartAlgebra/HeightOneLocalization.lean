@@ -17,7 +17,7 @@ theorem isDiscreteValuationRing_localization_of_height_le_one {R : Subalgebra k 
     (h0 : P ≠ ⊥) : IsDiscreteValuationRing (Desingularization.LogRegularModels.localizationAt R P) := by
   obtain ⟨hL, -, -, hN, -, hIC, -⟩ := Localizations.isLocal_isNormal_essFiniteType_of_isPoint (isPoint_localization hR P)
   have : IsLocalRing (Desingularization.LogRegularModels.localizationAt R P) := Localizations.isLocalSubalgebra_iff_isLocalRing.1 hL
-  letI : Algebra R (Desingularization.LogRegularModels.localizationAt R P) := (Subalgebra.inclusion (le_localizationAt R P)).toRingHom.toAlgebra
+  let : Algebra R (Desingularization.LogRegularModels.localizationAt R P) := (Subalgebra.inclusion (le_localizationAt R P)).toRingHom.toAlgebra
   have : IsLocalization.AtPrime (Desingularization.LogRegularModels.localizationAt R P) P := Localizations.isLocalizationAtPrime_localizationAt hP (le_localizationAt R P)
   have hdim := IsLocalization.AtPrime.ringKrullDim_eq_height P (Desingularization.LogRegularModels.localizationAt R P)
   have : Ring.KrullDimLE 1 (Desingularization.LogRegularModels.localizationAt R P) := by
@@ -54,7 +54,7 @@ theorem localization_maximalIdeal_eq_self {R : Subalgebra k K} [IsLocalRing R] :
     by_contra h; exact hb ((mem_maximalIdeal _).2 h)
   exact ((Localizations.isUnitIn_coe_iff_isUnit b).2 hu).2.2
 
-theorem localization_le_localization_of_le {R : Subalgebra k K} {P Q : Ideal R} (hQ : Q.IsPrime) (h : Q ≤ P) : Desingularization.LogRegularModels.localizationAt R P ≤ Desingularization.LogRegularModels.localizationAt R Q := by
+theorem localization_le_localization_of_le {R : Subalgebra k K} {P Q : Ideal R} (_ : Q.IsPrime) (h : Q ≤ P) : Desingularization.LogRegularModels.localizationAt R P ≤ Desingularization.LogRegularModels.localizationAt R Q := by
   refine Algebra.adjoin_le (Set.union_subset (le_localizationAt R Q) ?_)
   rintro x ⟨b, hb, rfl⟩
   exact (isUnitIn_localizationAt (fun h' => hb (h h'))).2.2

@@ -9,6 +9,7 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem isLocallyProductWithGenericFibers_of_locallyTrivialOverEveryChart (Λ : Type u) [CommRing Λ] {m : ℕ} (t : Fin m → Λ) (hLocTrivial : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.LocallyTrivialOverEveryChartOfHomogeneous Λ) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.IsLocallyMixedLaurentWithGenericFibersOfTowers (p := p) Λ t := by
   intro K K₁ K₂ K₃ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ jj r F F₁ A₁ F₂ AA₀ α X F₃ AA ι X₃ hTow hιeq hX₃ i13 t13 h13

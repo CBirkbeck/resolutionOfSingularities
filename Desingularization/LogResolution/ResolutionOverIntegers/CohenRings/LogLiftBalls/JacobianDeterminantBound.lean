@@ -50,7 +50,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [← this]
     by_cases hik : i = k
     · subst hik; simp
-    · rw [if_neg hik, if_neg (fun h => hik (Finsupp.single_left_injective one_ne_zero h).symm)]
+    · rw [ite_eq_right hik, ite_eq_right (fun h => hik (Finsupp.single_left_injective one_ne_zero h).symm)]
       simp
   let ME : Matrix (Fin n) (Fin n) (WittVector p O) :=
     Matrix.of fun i k => coeff (Finsupp.single k 1) (E i)

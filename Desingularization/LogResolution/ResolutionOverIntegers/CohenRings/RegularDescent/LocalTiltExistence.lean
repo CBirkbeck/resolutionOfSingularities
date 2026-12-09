@@ -23,10 +23,10 @@ theorem exists_mul_eq_mul_of_algebraMap_mem_span_atPrime {A : Type u} [CommRing 
 theorem localTiltExists (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : CompletedCoordinateChart.LocalTiltExists Λ := by
   intro p _ κ _ _ red e m s t φ hW A _ _ _ _ q _ R0 _ _ _ r x α hα hm hspan hdim
   classical
-  haveI := hW.noeth
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
-  haveI : IsNoetherianRing R0 := IsLocalization.isNoetherianRing q.primeCompl R0 ‹_›
-  haveI : IsLocalRing R0 := IsLocalization.AtPrime.isLocalRing R0 q
+  have := hW.noeth
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
+  have : IsNoetherianRing R0 := IsLocalization.isNoetherianRing q.primeCompl R0 ‹_›
+  have : IsLocalRing R0 := IsLocalization.AtPrime.isLocalRing R0 q
   have hmax : Ideal.span (Set.range fun i => algebraMap A R0 (x i)) = maximalIdeal R0 :=
     SetLike.coe_injective (by rw [hspan]; ext y; exact (mem_maximalIdeal y).symm)
   have hle : (maximalIdeal R0).spanFinrank ≤ r := by
@@ -34,7 +34,7 @@ theorem localTiltExists (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : Completed
     refine (Submodule.spanFinrank_span_le_ncard_of_finite (Set.finite_range _)).trans ?_
     rw [← Set.image_univ]
     exact le_trans Set.ncard_image_le (by simp [Set.ncard_univ])
-  haveI hreg : IsRegularLocalRing R0 :=
+  have hreg : IsRegularLocalRing R0 :=
     IsRegularLocalRing.of_spanFinrank_maximalIdeal_le R0 (by rw [hdim]; exact_mod_cast hle)
   have hfr : (maximalIdeal R0).spanFinrank = r := by
     have := (isRegularLocalRing_iff R0).mp hreg
@@ -87,7 +87,7 @@ theorem localTiltExists (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : Completed
     | zero => simp
     | add a b _ _ ha hb => rw [map_add, map_add]; exact Ideal.add_mem _ ha hb
     | smul c a _ ha => rw [smul_eq_mul, map_mul, map_mul]; exact Ideal.mul_mem_left _ _ ha
-  letI : Algebra Λ κ := red.toAlgebra
+  let : Algebra Λ κ := red.toAlgebra
   have hkerC : RingHom.ker red ≤ RingHom.ker (algebraMap Λ (Localization.Away h0 ⧸ Ideal.span {algebraMap A (Localization.Away h0) (CompletedCoordinateChart.monomial x α)})) := by
     rw [hW.red_ker]; intro a ha
     rw [RingHom.mem_ker, ← Ideal.Quotient.mk_algebraMap,
@@ -96,9 +96,9 @@ theorem localTiltExists (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : Completed
   obtain ⟨kC, hkC⟩ : ∃ kC : κ →+* (Localization.Away h0 ⧸ Ideal.span {algebraMap A (Localization.Away h0) (CompletedCoordinateChart.monomial x α)}), ∀ a, kC (red a) = algebraMap Λ (Localization.Away h0 ⧸ Ideal.span {algebraMap A (Localization.Away h0) (CompletedCoordinateChart.monomial x α)}) a :=
     ⟨(RingHom.liftOfSurjective red hW.red_surj) ⟨_, hkerC⟩,
       fun a => RingHom.liftOfSurjective_comp_apply red hW.red_surj _ a⟩
-  letI : Algebra κ (Localization.Away h0 ⧸ Ideal.span {algebraMap A (Localization.Away h0) (CompletedCoordinateChart.monomial x α)}) := kC.toAlgebra
-  haveI : IsScalarTower Λ κ (Localization.Away h0 ⧸ Ideal.span {algebraMap A (Localization.Away h0) (CompletedCoordinateChart.monomial x α)}) := IsScalarTower.of_algebraMap_eq fun a => (hkC a).symm
-  haveI : Algebra.FiniteType κ (Localization.Away h0 ⧸ Ideal.span {algebraMap A (Localization.Away h0) (CompletedCoordinateChart.monomial x α)}) := Algebra.FiniteType.of_restrictScalars_finiteType Λ κ _
+  let : Algebra κ (Localization.Away h0 ⧸ Ideal.span {algebraMap A (Localization.Away h0) (CompletedCoordinateChart.monomial x α)}) := kC.toAlgebra
+  have : IsScalarTower Λ κ (Localization.Away h0 ⧸ Ideal.span {algebraMap A (Localization.Away h0) (CompletedCoordinateChart.monomial x α)}) := IsScalarTower.of_algebraMap_eq fun a => (hkC a).symm
+  have : Algebra.FiniteType κ (Localization.Away h0 ⧸ Ideal.span {algebraMap A (Localization.Away h0) (CompletedCoordinateChart.monomial x α)}) := Algebra.FiniteType.of_restrictScalars_finiteType Λ κ _
   have hkerM : RingHom.ker red ≤ RingHom.ker ((Ideal.Quotient.mk (Ideal.span {∏ j, algebraMap A R0 (x (ι j)) ^ α (ι j)})).comp
       ((algebraMap A R0).comp (algebraMap Λ A))) := by
     rw [hW.red_ker]; intro a ha
@@ -107,7 +107,7 @@ theorem localTiltExists (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : Completed
   obtain ⟨kM, hkM⟩ : ∃ kM : κ →+* (R0 ⧸ Ideal.span {∏ j, algebraMap A R0 (x (ι j)) ^ α (ι j)}), ∀ a, kM (red a) = Ideal.Quotient.mk _ (algebraMap A R0 (algebraMap Λ A a)) :=
     ⟨(RingHom.liftOfSurjective red hW.red_surj) ⟨_, hkerM⟩,
       fun a => RingHom.liftOfSurjective_comp_apply red hW.red_surj _ a⟩
-  letI : Algebra κ (R0 ⧸ Ideal.span {∏ j, algebraMap A R0 (x (ι j)) ^ α (ι j)}) := kM.toAlgebra
+  let : Algebra κ (R0 ⧸ Ideal.span {∏ j, algebraMap A R0 (x (ι j)) ^ α (ι j)}) := kM.toAlgebra
   have hh0U : IsUnit (algebraMap A R0 h0) := IsLocalization.map_units R0 (⟨h0, hh0⟩ : q.primeCompl)
   obtain ⟨CMr, hCMr⟩ : ∃ CMr : (Localization.Away h0 ⧸ Ideal.span {algebraMap A (Localization.Away h0) (CompletedCoordinateChart.monomial x α)}) →+* (R0 ⧸ Ideal.span {∏ j, algebraMap A R0 (x (ι j)) ^ α (ι j)}),
       ∀ b, CMr (Ideal.Quotient.mk _ (algebraMap A _ b)) = Ideal.Quotient.mk _ (algebraMap A R0 b) := by

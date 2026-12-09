@@ -46,7 +46,8 @@ section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 variable {K K₁ K₂ : Type u} [Field K] [Algebra k K] [Field K₁] [Algebra k K₁] [Field K₂] [Algebra k K₂]
 
-theorem exists_numVars_eq_coeff_expansion_map (hPowerSeriesHomExtensionLaws : BallFamilies.PowerSeriesHomExtensionLaws k) (κ : K₁ ≃ₐ[k] K₂) {ι ι' : Type} (e : ι ≃ ι') {i : K →ₐ[k] K₁}
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
+theorem exists_numVars_eq_coeff_expansion_map (_ : BallFamilies.PowerSeriesHomExtensionLaws k) (κ : K₁ ≃ₐ[k] K₂) {ι ι' : Type} (e : ι ≃ ι') {i : K →ₐ[k] K₁}
     {i' : K →ₐ[k] K₂} {v : ι → K₁} {v' : ι' → K₂}
     (hgen : IntermediateField.adjoin k (Set.range i ∪ Set.range v) = ⊤)
     (hi : ∀ f, κ (i f) = i' f) (hv : ∀ a, κ (v a) = v' (e a)) {pA : LocalPresentation k K} {p : LocalPresentation k K₁} {p' : LocalPresentation k K₂}

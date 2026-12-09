@@ -52,6 +52,7 @@ variable {k : Type u} {F : Type u} [Field k] [NormedField F] [IsUltrametricDist 
 
 theorem normValuation_apply (x : F) : normValuation F x = ‖x‖₊ := rfl
 
+omit [IsUltrametricDist F] in
 theorem eval₂_eq_sum_support {K : Type*} [Field K] [Algebra k K] (Q : K →ₐ[k] F) (b : Fin N → F)
     (p : MvPolynomial (Fin N) K) :
     eval₂ (Q : K →+* F) b p = ∑ d ∈ p.support, Q (p.coeff d) * ∏ i, b i ^ d i :=
@@ -66,7 +67,7 @@ theorem norm_eq_and_le_of_isGaussTuple {L : IntermediateField k F} {Q : L →ₐ
   refine ⟨hb, fun p d => ?_⟩
   have := h.2 p d
   have := NNReal.coe_le_coe.2 this
-  simp only [normValuation_apply, NNReal.coe_mul, coe_nnnorm, NNReal.coe_prod, NNReal.coe_pow] at this
+  simp only [normValuation_apply, NNReal.coe_mul, coe_nnNorm, NNReal.coe_prod, NNReal.coe_pow] at this
   rw [norm_prod]
   simpa [norm_pow, hb] using this
 
@@ -79,7 +80,7 @@ theorem isGaussTuple_of_norm {L : IntermediateField k F} {Q : L →ₐ[k] F} {b 
   · have := h p d
     rw [norm_prod] at this
     rw [← NNReal.coe_le_coe]
-    simp only [normValuation_apply, NNReal.coe_mul, coe_nnnorm, NNReal.coe_prod, NNReal.coe_pow]
+    simp only [normValuation_apply, NNReal.coe_mul, coe_nnNorm, NNReal.coe_prod, NNReal.coe_pow]
     simpa [norm_pow, hb] using this
 
 end
@@ -88,6 +89,7 @@ section
 variable {k : Type u} {F : Type u} [Field k] [NormedField F] [IsUltrametricDist F] [Algebra k F]
   {N : ℕ}
 
+omit [IsUltrametricDist F] in
 theorem norm_sub_le_of_sameGraded {K : Type*} [Field K] [Algebra k K] {P Q : K →ₐ[k] F} (h : Desingularization.AbsorbingWords.SameGraded P Q) (c : K) :
     ‖Q c - P c‖ ≤ ‖P c‖ := by
   by_cases hc : c = 0
@@ -157,6 +159,7 @@ noncomputable def evalTupleHom {L M : IntermediateField k F} (hM1 : L ≤ M) {b 
     (hM2 : ∀ i, b i ∈ M) : MvPolynomial (Fin N) L →+* M :=
   eval₂Hom ((IntermediateField.inclusion hM1 : L →ₐ[k] M) : L →+* M) fun i => ⟨b i, hM2 i⟩
 
+omit [IsUltrametricDist F] in
 theorem map_evalTupleHom {L M : IntermediateField k F} (hM1 : L ≤ M) {b : Fin N → F}
     (hM2 : ∀ i, b i ∈ M) (χ : M →ₐ[k] F) (p : MvPolynomial (Fin N) L) :
     χ (evalTupleHom hM1 hM2 p) =
@@ -170,6 +173,7 @@ theorem map_evalTupleHom {L M : IntermediateField k F} (hM1 : L ≤ M) {b : Fin 
     · simp [evalTupleHom]
   exact congrArg (fun f : MvPolynomial (Fin N) L →+* F => f p) this
 
+omit [IsUltrametricDist F] in
 theorem coe_evalTupleHom {L M : IntermediateField k F} (hM1 : L ≤ M) {b : Fin N → F}
     (hM2 : ∀ i, b i ∈ M) (p : MvPolynomial (Fin N) L) :
     ((evalTupleHom hM1 hM2 p : M) : F) = eval₂ (L.val : L →+* F) b p := by
@@ -179,6 +183,7 @@ theorem coe_evalTupleHom {L M : IntermediateField k F} (hM1 : L ≤ M) {b : Fin 
   rw [e] at this
   exact this
 
+omit [IsUltrametricDist F] in
 theorem exists_eq_evalTupleHom_div {L M : IntermediateField k F} (hM1 : L ≤ M) {b : Fin N → F}
     (hM2 : ∀ i, b i ∈ M) (hM3 : M ≤ L ⊔ adjoin k (range b)) (x : M) :
     ∃ p q, x = evalTupleHom hM1 hM2 p / evalTupleHom hM1 hM2 q := by
@@ -198,6 +203,7 @@ theorem exists_eq_evalTupleHom_div {L M : IntermediateField k F} (hM1 : L ≤ M)
   rw [hrs, IntermediateField.coe_div, coe_evalTupleHom, coe_evalTupleHom]
   rfl
 
+omit [IsUltrametricDist F] in
 theorem algHom_ext_of_eq_on_tuple {L M : IntermediateField k F} (hM1 : L ≤ M) {b : Fin N → F}
     (hM2 : ∀ i, b i ∈ M) (hM3 : M ≤ L ⊔ adjoin k (range b)) {ψ₁ ψ₂ : M →ₐ[k] F}
     (h1 : ∀ x : L, ψ₁ (IntermediateField.inclusion hM1 x) = ψ₂ (IntermediateField.inclusion hM1 x))

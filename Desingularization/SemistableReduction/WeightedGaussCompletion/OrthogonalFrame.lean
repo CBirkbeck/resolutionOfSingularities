@@ -24,13 +24,18 @@ variable {S : SimpleRootSetup K} (F : OrthogonalFrame S)
 
 def frameVector (a : Fin F.m) : K := ∑ l, F.M a l * F.h l
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem norm_frameVector_le_one (a : Fin F.m) : ‖F.frameVector a‖ ≤ 1 := F.x1 a
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem gen_mem (l : Fin F.m) : F.h l ∈ S.compositumClosureAdjoinRoot := S.compositum_le_compositumClosureAdjoinRoot (S.imageSubfield_le_compositum (F.hL l))
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem coeffMatrix_mem (a l : Fin F.m) : F.M a l ∈ S.compositumClosureAdjoinRoot := S.baseClosureAdjoinRoot_le_compositumClosureAdjoinRoot (F.hK1 a l)
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem frameVector_mem (a : Fin F.m) : F.frameVector a ∈ S.compositumClosureAdjoinRoot :=
   Subfield.sum_mem _ fun l _ => Subfield.mul_mem _ (F.coeffMatrix_mem a l) (F.gen_mem l)
 
+omit [CompleteSpace K] in
 theorem apply_frameVector_eq_sum {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : σ ∈ imageFixingIsometrySubgroup S) (a : Fin F.m) :
     (σ ⟨F.frameVector a, F.frameVector_mem a⟩ : K) = ∑ l, (σ ⟨F.M a l, F.coeffMatrix_mem a l⟩ : K) * F.h l := by
   have e : (⟨F.frameVector a, F.frameVector_mem a⟩ : S.compositumClosureAdjoinRoot) = ∑ l, (⟨F.M a l, F.coeffMatrix_mem a l⟩ : S.compositumClosureAdjoinRoot) * ⟨F.h l, F.gen_mem l⟩ :=
@@ -39,11 +44,13 @@ theorem apply_frameVector_eq_sum {σ : S.compositumClosureAdjoinRoot ≃+* S.com
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [map_mul, Subfield.coe_mul, hσ.lfix ⟨F.h l, F.gen_mem l⟩ (F.hL l)]
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem det_mem_of_forall_mem (T : Subfield K) {n : ℕ} (A : Matrix (Fin n) (Fin n) K) (hA : ∀ i j, A i j ∈ T) :
     A.det ∈ T := by
   rw [Matrix.det_apply']
   exact T.sum_mem fun p _ => T.mul_mem (intCast_mem T _) (T.prod_mem fun i _ => hA _ _)
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem inv_apply_mem_of_forall_mem (T : Subfield K) {n : ℕ} (A : Matrix (Fin n) (Fin n) K) (hA : ∀ i j, A i j ∈ T) :
     ∀ i j, A⁻¹ i j ∈ T := by
   intro i j
@@ -61,6 +68,7 @@ end OrthogonalFrame
 namespace OrthogonalFrame
 variable {S : SimpleRootSetup K} (F : OrthogonalFrame S)
 
+omit [CompleteSpace K] in
 theorem exists_lowerTriangular_matrix {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : σ ∈ imageFixingIsometrySubgroup S) :
     ∃ A : Matrix (Fin F.m) (Fin F.m) K, (∀ a b, A a b ∈ S.baseClosureAdjoinRoot) ∧ (∀ a b, ‖A a b‖ ≤ 1) ∧
       (∀ a b, a < b → A a b = 0) ∧ (∀ a, ‖A a a - 1‖ < 1) ∧
@@ -72,7 +80,7 @@ theorem exists_lowerTriangular_matrix {σ : S.compositumClosureAdjoinRoot ≃+* 
   have hdet : F.M.det ≠ 0 := by
     rw [Matrix.det_of_isLowerTriangular F.M hlow]
     exact Finset.prod_ne_zero_iff.2 fun a _ => F.diag0 a
-  haveI : Invertible F.M := F.M.invertibleOfIsUnitDet (isUnit_iff_ne_zero.2 hdet)
+  have : Invertible F.M := F.M.invertibleOfIsUnitDet (isUnit_iff_ne_zero.2 hdet)
   have hMσlow : Mσ.BlockTriangular OrderDual.toDual := fun i j hij => by
     have h0 : (⟨F.M i j, F.coeffMatrix_mem i j⟩ : S.compositumClosureAdjoinRoot) = 0 := Subtype.ext (by
       show F.M i j = ((0 : S.compositumClosureAdjoinRoot) : K)

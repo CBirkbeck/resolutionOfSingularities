@@ -17,7 +17,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
 theorem restrictToCenterSubring_letterMove_eq [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k]
-    (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) (Z : GaussExtension Y) (j : Fin Z.m) (c : Fin X.e → Polynomial k)
+    (_ : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) (Z : GaussExtension Y) (j : Fin Z.m) (c : Fin X.e → Polynomial k)
     (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω) (hTh : IsSpecialisationAt Z j c ϑ) (C' : ValuationChart (normValuation Ω) ϑ.fieldRange) (hOK : IsLinkedThickChart κg ϑ C')
     (S : Subalgebra k Ω) (hS : (S : Set Ω) = localHenselization (movedGround κg ϑ) (normValuation Ω) C'.R) (hC2S : X.C₂.R ≤ S)
     (π : S →ₐ[k] Ω) (hπ : IsInUnitBall (normValuation Ω) S C'.x π) (π₂ : centerSubalgebraSupAdjoin X.C₂ a →ₐ[k] Ω) (hπ₂ : IsCentredPoint (centerSubalgebraSupAdjoin X.C₂ a) X.C₂.x π₂)
@@ -32,7 +32,7 @@ theorem restrictToCenterSubring_letterMove_eq [CompleteSpace Ω] [IsAlgClosed Ω
   have h12 : X.C₁.R ≤ X.C₂.R := (X.h₂ true).le.1.1
   let b' : centerSubring X.C₂ := ⟨(b : K), h12 b.2⟩
   have hF := (X.h₂ true).hf b b' rfl
-  have hgr : (if true = true then X.Θ else X.Θi).gr = groundComapSubfield κg K := by rw [if_pos rfl]; exact X.grΘ.1
+  have hgr : (if true = true then X.Θ else X.Θi).gr = groundComapSubfield κg K := by rw [ite_eq_left rfl]; exact X.grΘ.1
   rw [hgr] at hF
   have hKle : K ≤ adjoinTuple (adjoinTuple K ![Y.u]) Z.b := le_sup_left.trans le_sup_left
   have hS1 := LocalHenselizationNorms.norm_le_one_of_mem_localHenselization hOK.2.2 hS
@@ -59,7 +59,7 @@ theorem thetaBallPointsExtend_of_eventuallySpecializationProperties (hT : Eventu
   intro Z j hj D H₀ hc
   obtain ⟨H1, e1⟩ := hT Z j hj D H₀ hc
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hBig, hCo, hAC, hkAC, -, -, hGa, -, -⟩ := hc
-  haveI := hCo; haveI := hAC; haveI := hkAC
+  have := hCo; have := hAC; have := hkAC
   have hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c h0 => by
     have := hBig.triv c h0
     show ‖algebraMap k Ω c‖₊ = 1

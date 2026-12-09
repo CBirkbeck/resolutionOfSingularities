@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem carriedDeformationsSeparablyAlgebraic (hB : SubalgebraSpectrumProperties k) : CarriedDeformationsSeparablyAlgebraic k where
   car := by
     intro K _ _ σ τ R S _ hS hM hC

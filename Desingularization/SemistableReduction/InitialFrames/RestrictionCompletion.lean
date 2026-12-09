@@ -50,6 +50,7 @@ lemma restrictionCompletion_mem_closure_adjoinSubfield (wK : Fin m → T.KK) (Kc
   rw [dist_eq_norm] at hd
   exact hd
 
+omit hR in
 lemma mem_ambientField_of_mem_closure_adjoinSubfield (wK : Fin m → T.KK) (Kc : Subfield P)
     (hKc : (Kc : Set P) = closure (adjoinSubfield T.K' (fun i => (wK i : P)) : Set P)) {x : P} (hx : x ∈ Kc) :
     x ∈ T.KK := by
@@ -66,7 +67,7 @@ lemma isAlgebraic_restrictionCompletion (wK : Fin m → T.KK) (Kc : Subfield P)
   have hyN : ((y ^ N : T.KK) : P) ∈ T.toTangentSetting.adjoinClosure := by
     push_cast; exact (adjoinClosureSubring T.toTangentSetting).pow_mem hy N
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 (hspan _ hyN)
-  have hcK : ∀ i, ((c i : Kc) : P) ∈ T.KK := fun i => mem_ambientField_of_mem_closure_adjoinSubfield hR wK Kc hKc (c i).2
+  have hcK : ∀ i, ((c i : Kc) : P) ∈ T.KK := fun i => mem_ambientField_of_mem_closure_adjoinSubfield wK Kc hKc (c i).2
   have hyN' : y ^ N = ∑ i, (⟨(c i : P), hcK i⟩ : T.KK) * e i := by
     apply Subtype.ext
     rw [← hc]
@@ -88,7 +89,7 @@ variable {T : HullSetting p η n n' j m} (hR : RestrictionProperties T)
 include hR
 
 set_option maxHeartbeats 800000 in
-theorem memTateAlgebra_one_minpoly_coeff_of_norm_le_one [hp : Fact p.Prime] [CharP k p] (hMT : MinpolyMemTate.{u}) (hMinpolyMemTateOfMaximal : MinpolyMemTateOfMaximal.{u} p)
+theorem memTateAlgebra_one_minpoly_coeff_of_norm_le_one [Fact p.Prime] [CharP k p] (hMT : MinpolyMemTate.{u}) (hMinpolyMemTateOfMaximal : MinpolyMemTateOfMaximal.{u} p)
     (wK : Fin m → T.KK) (hw1 : ∀ i, ‖(wK i : P)‖ ≤ 1) (hwA : ∀ i, (wK i : P) ∈ T.toTangentSetting.adjoinClosure)
     (wb : Fin m → MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P))
     (hwr : ∀ i, (wb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restriction (wK i)))
@@ -99,9 +100,9 @@ theorem memTateAlgebra_one_minpoly_coeff_of_norm_le_one [hp : Fact p.Prime] [Cha
     (hspan : ∀ y ∈ T.toTangentSetting.adjoinClosure, y ∈ Submodule.span Kc (Set.range fun i => (e i : P))) :
     ∀ y ∈ T.toTangentSetting.adjoinClosure, ‖y‖ ≤ 1 → ∀ i, MemTateAlgebra T.K' (fun i => (wK i : P)) 1 ((minpoly Kc y).coeff i : Kc) := by
   classical
-  haveI : CharP P p := charP_of_charP_base (k := k)
-  haveI : IsAlgClosed P := T.big.ac
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
+  have : CharP P p := charP_of_charP_base (k := k)
+  have : IsAlgClosed P := T.big.ac
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
   set f : Fin m → Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P := fun i => restrictionBounded hR (wK i) with hfdef
   have hf : ∀ i, Desingularization.NilpotentDerivations.Reduction.HasIntegralCoeffs (f i : MvPowerSeries (Fin m) P) := fun i => isIntegralSeries_restriction hR (hw1 i)
   have hfr : ∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (f i : MvPowerSeries (Fin m) P) := fun i => hR.restr (wK i) (hwA i)
@@ -198,6 +199,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {m : ℕ}
 
+omit [CompleteSpace P] in
 lemma memTateAlgebra_mul_of_mem {K' : Subfield P} {w : Fin m → P} {ρ : ℝ} {x : P} (hx : MemTateAlgebra K' w ρ x) {a : P}
     (ha : a ∈ K') : MemTateAlgebra K' w (‖a‖ * ρ) (a * x) := by
   obtain ⟨c, hr, hc, rfl⟩ := hx
@@ -209,6 +211,7 @@ lemma memTateAlgebra_mul_of_mem {K' : Subfield P} {w : Fin m → P} {ρ : ℝ} {
     refine tsum_congr fun I => ?_
     rw [MvPowerSeries.coeff_smul, mul_assoc]
 
+omit [CompleteSpace P] in
 lemma exists_memTateAlgebra_minpoly_coeff (K' : Subfield P) (hK' : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ K', ‖x‖ = r) (w : Fin m → P)
     (Kc : Subfield P) (hKK : K' ≤ Kc) (A : Subring P) (hKA : ∀ c ∈ K', c ∈ A)
     (hunit : ∀ y ∈ A, ‖y‖ ≤ 1 → ∀ i, MemTateAlgebra K' w 1 ((minpoly Kc y).coeff i : Kc)) :

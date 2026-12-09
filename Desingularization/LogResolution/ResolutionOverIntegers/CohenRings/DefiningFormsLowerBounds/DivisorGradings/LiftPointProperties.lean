@@ -8,6 +8,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetheria
 variable {S : EmbeddedPointData.{u} Λ p e t} {XT : BlowupTorsorTower S} {j : ℕ} {H : BundledBoundaryVariety.{u} Λ p t j}
 variable {ym : EquivariantMapToProductAffineSpace S H} {xm : TowerGenericPoint XT H} {w₀ : LocalSeminorm Λ S.K} {w' : LocalSeminorm Λ (XT.KT j)} {wH : LocalSeminorm Λ H.K}
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem exists_chart_ratio_mem_center (hag : AgreeOnGenericPoint ym xm) (hw' : w' ∈ XT.lifts j w₀) (hov : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.PointOverResidue xm.η xm.ρ wH w')
     (b : Fin (S.N + 1)) (hb : IsCentredInChart S w₀ b) :
     ∀ x ∈ H.F.X, wH.IsCentredAt x → ∀ i, ∃ y : ym.η, (y : S.KY) = S.s i / S.s b ∧ ym.ρ y ∈ x := by
@@ -61,9 +62,9 @@ universe u
 theorem liftPointProperties (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
     (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) : LiftPointProperties Λ p κ red s t φ := by
   intro hB S c fd XT j H ym xm C hst w₀ hw₀C w' hw' wH hwH hov
-  haveI : IsDomain Λ := hB.isDomain
-  haveI : IsNoetherianRing Λ := hB.isNoetherianRing_of_frobeniusLiftBase
-  haveI : CharZero Λ := hB.charZero
+  have : IsDomain Λ := hB.isDomain
+  have : IsNoetherianRing Λ := hB.isNoetherianRing_of_frobeniusLiftBase
+  have : CharZero Λ := hB.charZero
   obtain ⟨hN, -, -, -, -, -, -, hag, -, hlift⟩ := hst
   have hwL : w₀ ∈ S.F.normSphere := hN.1 hw₀C
   obtain ⟨wH2, hwH2, hov2, hc2⟩ := hlift w₀ hw₀C w' hw'

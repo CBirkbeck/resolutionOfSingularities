@@ -37,6 +37,7 @@ lemma taylorToBounded_basis_eq_C_add_X {z : Fin n → M} (hz : Desingularization
   simp [Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesC, Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesX]
   rfl
 
+omit [IsUltrametricDist Ω] in
 lemma norm_pthRoot_le_one [IsAlgClosed Ω] [CharP Ω p] {w : Ω} (hw : ‖w‖ ≤ 1) :
     ‖Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.pthRoot (p := p) w‖ ≤ 1 := by
   have h : ‖Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.pthRoot (p := p) w‖ ^ p ≤ 1 := by rw [← norm_pow, Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.pthRoot_pow]; exact hw
@@ -54,10 +55,10 @@ open Desingularization.SemistableReduction.AdditivePolynomials.TaylorToBoundedSe
 theorem amalgamationPreservesOrthoPBasis_of_amalgamationProperty {p : ℕ} [hp : Fact p.Prime] (hA : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) :
     Desingularization.SemistableReduction.AlgClosedValuedFields.UnipotentFrames.AmalgamationPreservesOrthoPBasis.{u} p := by
   intro K M N _ _ _ _ _ _ f g n z hfg hz hfz hgz
-  haveI : CharP M p := charP_of_injective_ringHom f.injective p
-  haveI : CharP N p := charP_of_injective_ringHom g.injective p
+  have : CharP M p := charP_of_injective_ringHom f.injective p
+  have : CharP N p := charP_of_injective_ringHom g.injective p
   obtain ⟨Ω, _, _, _, _, ι₁, ι₂, h₁, h₂, hιeq⟩ := hA K M N f g hfg
-  haveI : CharP Ω p := charP_of_injective_ringHom (ι₁.comp f).injective p
+  have : CharP Ω p := charP_of_injective_ringHom (ι₁.comp f).injective p
   set φ₁ := taylorToBounded hfz ι₁ h₁ with hφ₁
   set φ₂ := taylorToBounded hgz ι₂ h₂ with hφ₂
   set f' : M →+* Completion (Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.BoundedSeriesNormedFractionField n Ω) := (Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.toCompletion (Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.BoundedSeriesNormedFractionField n Ω)).comp ((Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesToNormedFractionField n Ω).comp φ₁) with hf'

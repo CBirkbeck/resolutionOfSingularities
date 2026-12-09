@@ -17,7 +17,7 @@ noncomputable def residueSubfield (S : Subfield K) : Subfield (Desingularization
   carrier := {a | ∃ z ∈ S, ‖z‖ ≤ 1 ∧ residue z = a}
   mul_mem' := by
     rintro _ _ ⟨x, hx, hx1, rfl⟩ ⟨y, hy, hy1, rfl⟩
-    exact ⟨x * y, S.mul_mem hx hy, by rw [norm_mul]; exact mul_le_one₀ hx1 (norm_nonneg _) hy1,
+    exact ⟨x * y, S.mul_mem hx hy, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx1).trans hy1,
       residue_mul hx1 hy1⟩
   one_mem' := ⟨1, S.one_mem, by rw [norm_one], residue_one⟩
   add_mem' := by
@@ -52,14 +52,17 @@ def CoeffNormLe (F : K[X]) (c : ℝ) : Prop := ∀ i, ‖F.coeff i‖ ≤ c
 theorem coeffNormLe_add {F G : K[X]} {c : ℝ} (hF : CoeffNormLe F c) (hG : CoeffNormLe G c) : CoeffNormLe (F + G) c := fun i => by
   rw [coeff_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hF i) (hG i))
 
+omit [IsUltrametricDist K] in
 theorem coeffNormLe_neg {F : K[X]} {c : ℝ} (hF : CoeffNormLe F c) : CoeffNormLe (-F) c := fun i => by
   rw [coeff_neg, norm_neg]; exact hF i
 
 theorem coeffNormLe_sub {F G : K[X]} {c : ℝ} (hF : CoeffNormLe F c) (hG : CoeffNormLe G c) : CoeffNormLe (F - G) c := by
   rw [sub_eq_add_neg]; exact coeffNormLe_add hF (coeffNormLe_neg hG)
 
+omit [IsUltrametricDist K] in
 theorem coeffNormLe_mono {F : K[X]} {c d : ℝ} (hF : CoeffNormLe F c) (h : c ≤ d) : CoeffNormLe F d := fun i => (hF i).trans h
 
+omit [IsUltrametricDist K] in
 theorem nonneg_of_coeffNormLe {F : K[X]} {c : ℝ} (hF : CoeffNormLe F c) : 0 ≤ c := (norm_nonneg _).trans (hF 0)
 
 theorem coeffNormLe_mul {F G : K[X]} {a b : ℝ} (hF : CoeffNormLe F a) (hG : CoeffNormLe G b) : CoeffNormLe (F * G) (a * b) := fun i => by
@@ -67,11 +70,14 @@ theorem coeffNormLe_mul {F G : K[X]} {a b : ℝ} (hF : CoeffNormLe F a) (hG : Co
   refine norm_sum_le_of_norm_le _ _ (mul_nonneg (nonneg_of_coeffNormLe hF) (nonneg_of_coeffNormLe hG)) fun x _ => ?_
   rw [norm_mul]; exact mul_le_mul (hF _) (hG _) (norm_nonneg _) (nonneg_of_coeffNormLe hF)
 
+omit [IsUltrametricDist K] in
 theorem coeffNormLe_C_mul {F : K[X]} {c : ℝ} (t : K) (hF : CoeffNormLe F c) : CoeffNormLe (C t * F) (‖t‖ * c) := fun i => by
   rw [coeff_C_mul, norm_mul]; exact mul_le_mul_of_nonneg_left (hF i) (norm_nonneg _)
 
+omit [IsUltrametricDist K] in
 theorem coeffNormLe_zero {c : ℝ} (hc : 0 ≤ c) : CoeffNormLe (0 : K[X]) c := fun i => by simp [hc]
 
+omit [IsUltrametricDist K] in
 theorem coeffNormLe_one : CoeffNormLe (1 : K[X]) 1 := fun i => by
   rw [coeff_one]; split_ifs <;> simp
 
@@ -108,7 +114,7 @@ theorem residuePolynomial_sub {F G : K[X]} (hF : CoeffNormLe F 1) (hG : CoeffNor
 theorem residuePolynomial_mul {F G : K[X]} (hF : CoeffNormLe F 1) (hG : CoeffNormLe G 1) : residuePolynomial (F * G) = residuePolynomial F * residuePolynomial G := by
   ext i
   rw [coeff_residuePolynomial, coeff_mul, coeff_mul,
-    residue_sum _ _ fun x _ => by rw [norm_mul]; exact mul_le_one₀ (hF _) (norm_nonneg _) (hG _)]
+    residue_sum _ _ fun x _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hF _)).trans (hG _)]
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [residue_mul (hF _) (hG _), coeff_residuePolynomial, coeff_residuePolynomial]
 
@@ -131,7 +137,7 @@ theorem residuePolynomial_monic_of_monic {F : K[X]} (hF : F.Monic) : (residuePol
     le_antisymm hle (le_natDegree_of_ne_zero (by rw [hc]; exact one_ne_zero))
   exact ⟨by rw [Monic, leadingCoeff, heq, hc], heq⟩
 
-theorem eq_zero_of_mul_monic_add_eq_zero {k : Type*} [Field k] {Q m R : k[X]} (hm : m.Monic) (h : Q * m + R = 0)
+theorem eq_zero_of_mul_monic_add_eq_zero {k : Type*} [Field k] {Q m R : k[X]} (_ : m.Monic) (h : Q * m + R = 0)
     (hR : R.degree < m.degree) : Q = 0 ∧ R = 0 := by
   by_cases hQ : Q = 0
   · subst hQ; simp at h; exact ⟨rfl, h⟩
@@ -162,7 +168,7 @@ theorem coeffNormLe_quotient_and_remainder {Mo Q R F : K[X]} (hM : Mo.Monic) (hM
   by_cases htc : ‖t‖ ≤ c
   · exact ⟨fun i => (hQt i).trans htc, fun i => (hRt i).trans htc⟩
   exfalso
-  push_neg at htc
+  push Not at htc
   have ht0 : t ≠ 0 := by intro h; rw [h, norm_zero] at htc; linarith
   have htn : 0 < ‖t‖ := norm_pos_iff.2 ht0
   set Q' := C t⁻¹ * Q

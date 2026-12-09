@@ -7,6 +7,7 @@ universe u
 section
 variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K'] in
 theorem toFun_eq_one_of_isCentredAt_of_isUnitIn {x : LocalSeminorm k K'} {R : Subalgebra k K'} (hc : x.IsCentredAt R) {e : K'} (he : IsUnitIn R e) : x.v e = 1 :=
   le_antisymm (hc.2 e he.1).1 (not_lt.1 (fun h => (hc.2 e he.1).2.1 h he))
 

@@ -424,7 +424,7 @@ private theorem isBest_chosenIndices {Y : Scheme.{u}} (I : Y.IdealSheafData) (m 
     ⟨J₀, hJ₀, hcode⟩
   have hch : chosenIndices I m L = hdite.choose := by
     unfold chosenIndices
-    exact dif_pos hdite
+    exact dite_eq_left hdite
   have hspec := hdite.choose_spec
   rw [← hch] at hspec
   refine ⟨hspec.1, fun K hK => ?_⟩
@@ -439,7 +439,7 @@ private theorem chosenIndices_eq_empty {Y : Scheme.{u}} (I : Y.IdealSheafData) (
     rintro ⟨J, hJ, -⟩
     exact hex ⟨J, hJ⟩
   unfold chosenIndices
-  exact dif_neg hno
+  exact dite_eq_right hno
 
 private theorem chosenIndices_eq_of {Y : Scheme.{u}} (I : Y.IdealSheafData) (m : ℕ)
     (L : List Y.IdealSheafData) {J : Finset (Fin L.length)} (hJ : IsBest I m L J)
@@ -581,9 +581,9 @@ private theorem centerIdeal_eq_rel {Y : Scheme.{u}} {L L' : List Y.IdealSheafDat
   unfold centerIdeal
   by_cases hc : minLevel I m L ≠ 0 ∧
       IsOpen (⇑(interIdeal L (chosenIndices I m L)).subschemeι ⁻¹' centerSet I m L)
-  · rw [dif_pos hc, dif_pos (hiff.1 hc)]
+  · rw [dite_eq_left hc, dite_eq_left (hiff.1 hc)]
     exact subloc_congr hint hcen _ _
-  · rw [dif_neg hc, dif_neg (fun hx => hc (hiff.2 hx))]
+  · rw [dite_eq_right hc, dite_eq_right (fun hx => hc (hiff.2 hx))]
 
 theorem minLevel_eq_of_boundaryEquiv {Y : Scheme.{u}} (I : Y.IdealSheafData) (m : ℕ)
     {L L' : List Y.IdealSheafData} (h : MarkedTriple.BoundaryEquiv L L') :

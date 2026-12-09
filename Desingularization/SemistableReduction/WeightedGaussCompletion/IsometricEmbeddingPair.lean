@@ -34,6 +34,7 @@ noncomputable def transitionMatrix (Mx : Matrix (Fin m) (Fin m) M) (Q : Isometri
     Matrix (Fin m) (Fin m) Q.Ω :=
   Mx.map Q.ι₁ * (Mx.map Q.ι₂)⁻¹
 
+omit [IsUltrametricDist M] in
 lemma norm_map_apply {Ω : Type u} [NormedField Ω] (ι : M →+* Ω) (hι : ∀ x, ‖ι x‖ = ‖x‖)
     (X : Matrix (Fin m) (Fin m) M) (a l : Fin m) : ‖(X.map ι) a l‖ = ‖X a l‖ := hι _
 
@@ -47,6 +48,7 @@ lemma le_one_of_forall_le_mul_self {x : ℝ} (h : ∀ ρ : ℝ, 1 < ρ → x ≤
   rw [Real.mul_self_sqrt (by linarith)] at h2
   linarith
 
+omit [IsUltrametricDist M] in
 theorem norm_transitionMatrix_apply_le_one (Mx : Matrix (Fin m) (Fin m) M) (hMt : IsLowerTriangular Mx) (hMd : ∀ a, Mx a a ≠ 0)
     (happ : ∀ ρ : ℝ, 1 < ρ → ∃ M' : Matrix (Fin m) (Fin m) M, (∀ a l, M' a l ∈ K1) ∧
       M'.det ≠ 0 ∧ ∀ a l, ‖(M' * Mx⁻¹) a l‖ ≤ ρ ∧ ‖(Mx * M'⁻¹) a l‖ ≤ ρ)

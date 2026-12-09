@@ -46,7 +46,7 @@ theorem isInvariantUnderPolydisc_of_preservesCoeffs_rescale (hWeightedBoundPrope
   have hv0 := toFun_pos_of_isUnitIn w hU
   have hv1 : w.v h ≤ 1 := (hcen.2 h hh).1
   have hr0 : 0 ≤ r := by
-    by_contra hn; push_neg at hn
+    by_contra hn; push Not at hn
     have : r * w.v h ^ 2 < 0 := mul_neg_of_neg_of_pos hn (by positivity)
     linarith
   let g : σ → MvPowerSeries σ' K := fun i =>
@@ -74,13 +74,13 @@ theorem isInvariantUnderPolydisc_of_preservesCoeffs_rescale (hWeightedBoundPrope
         simp only [rescaleSeries, coeff_rescale, prod_const_pow_eq_pow_degree] at this
         exact this
       simp only [g]; split_ifs with he
-      · rw [coeff_mul_C, map_sub, coeff_C, if_neg hd, sub_zero]
+      · rw [coeff_mul_C, map_sub, coeff_C, ite_eq_right hd, sub_zero]
         have hk' : h ^ (Finsupp.degree d + 1) * (coeff d (q' (x i)) * (x i)⁻¹) ∈ R := by
           have e : h ^ (Finsupp.degree d + 1) * (coeff d (q' (x i)) * (x i)⁻¹) =
               h ^ Finsupp.degree d * coeff d (q' (x i)) * (h / x i) := by rw [pow_succ]; ring
           rw [e]; exact R.mul_mem hk ((hxR i).2 he)
         exact (toFun_mul_pow_le_one_of_pow_mul_mem hcen hU _ hk').1
-      · rw [map_sub, coeff_C, if_neg hd, sub_zero]
+      · rw [map_sub, coeff_C, ite_eq_right hd, sub_zero]
         exact (toFun_mul_pow_le_one_of_pow_mul_mem hcen hU _ hk).1
     · rw [hd, coeff_zero_eq_constantCoeff_apply, hg0, toFun_zero, zero_mul]; exact hr0
     · have hn : 1 ≤ Finsupp.degree d := by
@@ -91,13 +91,13 @@ theorem isInvariantUnderPolydisc_of_preservesCoeffs_rescale (hWeightedBoundPrope
         exact this
       rw [radiusPow_const]
       simp only [g]; split_ifs with he
-      · rw [coeff_mul_C, map_sub, coeff_C, if_neg hd, sub_zero]
+      · rw [coeff_mul_C, map_sub, coeff_C, ite_eq_right hd, sub_zero]
         have hk' : h ^ (Finsupp.degree d + 1) * (coeff d (q' (x i)) * (x i)⁻¹) ∈ R := by
           have e : h ^ (Finsupp.degree d + 1) * (coeff d (q' (x i)) * (x i)⁻¹) =
               h ^ Finsupp.degree d * coeff d (q' (x i)) * (h / x i) := by rw [pow_succ]; ring
           rw [e]; exact R.mul_mem hk ((hxR i).2 he)
         exact mul_pow_le_of_mul_pow_add_le_one (w.nonneg _) hv0 hv1 hr0 hr1 hr'0 hr' hn hn (toFun_mul_pow_le_one_of_pow_mul_mem hcen hU _ hk').2
-      · rw [map_sub, coeff_C, if_neg hd, sub_zero]
+      · rw [map_sub, coeff_C, ite_eq_right hd, sub_zero]
         have := (toFun_mul_pow_le_one_of_pow_mul_mem hcen hU _ hk).2
         rw [← add_zero (Finsupp.degree d)] at this
         exact mul_pow_le_of_mul_pow_add_le_one (w.nonneg _) hv0 hv1 hr0 hr1 hr'0 hr' hn (Nat.zero_le _) this

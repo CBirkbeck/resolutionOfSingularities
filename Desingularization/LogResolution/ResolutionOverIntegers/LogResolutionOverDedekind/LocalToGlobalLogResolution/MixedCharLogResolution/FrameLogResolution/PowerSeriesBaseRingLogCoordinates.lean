@@ -41,7 +41,7 @@ variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLog
 
 theorem chartLogCoordinatesAtGeneralizations_powerSeriesBaseRing (hP : FaceBasisMonomialsPrime (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p)) : ChartLogCoordinates.ChartLogCoordinatesAtGeneralizations.{u} p := by
   intro K _ _ _ F nD D V h A r Q e α β _ hAV T hb R hR hαR hCS u hu hRu hαu
-  haveI := isNoetherianRing_powerSeriesBaseRing.{u} p
+  have := isNoetherianRing_powerSeriesBaseRing.{u} p
   have hV := h.2.2.1
   have hU : ∀ R0 ∈ spec A, IsUnitIn R0 (unitMonomial e α) → Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsSncWithDivisors (pullback F.X F.π) D R0 := fun R0 hR0 hu0 =>
     DualMonomials.isSncWithDivisors_of_one_mem_pullback h (hAV hR0) (by

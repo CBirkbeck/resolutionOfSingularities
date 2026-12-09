@@ -5,6 +5,7 @@ namespace Desingularization.Ultralimits.UltralimitNorm
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ} {N : (Fin j → P) → ℝ}
 
+omit [IsUltrametricDist P] in
 lemma exists_ne_sum_smul_of_lt {k : ℕ} (hk : k < j) (ω : Fin k → Fin j → P) :
     ∃ v : Fin j → P, ∀ c : Fin k → P, v ≠ ∑ i, c i • ω i := by
   by_contra hcon
@@ -19,6 +20,7 @@ lemma exists_ne_sum_smul_of_lt {k : ℕ} (hk : k < j) (ω : Fin k → Fin j → 
   rw [Set.finrank, htop, finrank_top, Module.finrank_fin_fun, Fintype.card_fin] at h1
   omega
 
+omit [IsUltrametricDist P] in
 lemma exists_isOrthonormal_succ (hN : IsUltrametricNorm N) (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
     {k : ℕ} (hk : k < j) {ω : Fin k → Fin j → P} (hω : IsOrthonormal N ω) :
     ∃ ω' : Fin (k + 1) → Fin j → P, IsOrthonormal N ω' := by
@@ -60,6 +62,7 @@ lemma exists_isOrthonormal_succ (hN : IsUltrametricNorm N) (hsph : Desingulariza
       _ ≤ max (N (w + t • u)) (N (t • u)) := hN.map_sub_le_max _ _
       _ ≤ N (w + t • u) := max_le le_rfl key
 
+omit [IsUltrametricDist P] in
 lemma exists_isOrthonormal (hN : IsUltrametricNorm N) (hsph : Desingularization.AbsorbingWords.SphericallyComplete P)
     (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) : ∀ k ≤ j, ∃ ω : Fin k → Fin j → P, IsOrthonormal N ω := by
   intro k
@@ -73,6 +76,7 @@ lemma exists_isOrthonormal (hN : IsUltrametricNorm N) (hsph : Desingularization.
     obtain ⟨ω, hω⟩ := ih (by omega)
     exact exists_isOrthonormal_succ hN hsph honto (by omega) hω
 
+omit [IsUltrametricDist P] in
 lemma exists_eq_sum_smul_of_isOrthonormal (hN : IsUltrametricNorm N) {ω : Fin j → Fin j → P} (hω : IsOrthonormal N ω) (x : Fin j → P) :
     ∃ c : Fin j → P, x = ∑ i, c i • ω i := by
   have hli : LinearIndependent P ω := by

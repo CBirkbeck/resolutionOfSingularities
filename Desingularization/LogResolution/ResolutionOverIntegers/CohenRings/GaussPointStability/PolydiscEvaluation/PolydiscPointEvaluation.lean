@@ -21,6 +21,7 @@ variable {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : Desingulari
 variable (S : PolydiscData V F₀ N X' P) (hRL : S.chartRing ≤ laurentSubalgebra (k := k) S.c X'.v) (ξ : WittVector p O) (hξ : IsDistinguished V ξ)
   [IsDomain (UntiltRing V ξ)] (e : laurentSubalgebra (k := k) S.c X'.v →+* UntiltField V ξ)
 
+omit [IsDomain (UntiltRing V ξ)] [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem untiltFieldNorm_eval_boundaryMonomial (hξ' : IsDistinguished V ξ) (hCy : UntiltFieldIsValued V) {q : PolydiscPoint p O S.c.n l} (he : IsEvalAt V S.c S.J S.vb X'.v q ξ e)
     (hlψ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift V S.c.C (q.2.1.toRingHom.comp S.J) S.τ) :
     untiltFieldNorm V ξ (e ⟨toExtensionField S.c (boundaryMonomial S.c), toExtensionField_mem_laurentSubalgebra S.c X'.v _⟩) = V.v (∏ i, S.τ i ^ S.c.C.α i) := by
@@ -34,6 +35,7 @@ theorem untiltFieldNorm_eval_boundaryMonomial (hξ' : IsDistinguished V ξ) (hCy
 variable (hadm : ∀ i, untiltFieldNorm V ξ (evalChartRing S hRL ξ e (algebraMap k S.chartRing (t i))) < 1)
   (hbdd : ∀ c : k, untiltFieldNorm V ξ (evalChartRing S hRL ξ e (algebraMap k S.chartRing c)) ≤ 1)
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isUnitIn_pointOfEval_support_homogeneousElement (hCy : UntiltFieldIsValued V) (hf1 : untiltFieldNorm V ξ (evalChartRing S hRL ξ e ⟨S.f, S.fT⟩) = 1) :
     IsUnitIn (pointOfEval S hRL ξ hξ e hadm hbdd).R S.f := by
   obtain ⟨-, -, -, -, hz, -, -⟩ := hCy ξ hξ
@@ -65,7 +67,7 @@ theorem pointOfEval_mem_untiltTube [IsLocalRing k] (hBase : Desingularization.Lo
     OpenMoveReflexivity.idealNorm_boundaryIdeal_eq_seminorm_monomial hBase hPt S.c hlQ (by show comapBase w'.R = comapBase _; rw [hw'.1]) (fun g => hw'.2 _)]
   show (pointOfEval S hRL ξ hξ e hadm hbdd).seminorm (toExtensionField S.c (boundaryMonomial S.c)) < 1
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-  rw [dif_pos (hRaQ (toExtensionField_mem_chartRing S _)), pointOfEval_eval_of_mem_laurentSubalgebra S hRL ξ hξ e hadm hbdd _ (toExtensionField_mem_laurentSubalgebra S.c X'.v _)]
+  rw [dite_eq_left (hRaQ (toExtensionField_mem_chartRing S _)), pointOfEval_eval_of_mem_laurentSubalgebra S hRL ξ hξ e hadm hbdd _ (toExtensionField_mem_laurentSubalgebra S.c X'.v _)]
   show ((untiltFieldNorm V ξ (e ⟨toExtensionField S.c (boundaryMonomial S.c), toExtensionField_mem_laurentSubalgebra S.c X'.v _⟩) : NNReal) : ℝ) < 1
   rw [hnπ]
   exact_mod_cast S.lift.2.1.2.2

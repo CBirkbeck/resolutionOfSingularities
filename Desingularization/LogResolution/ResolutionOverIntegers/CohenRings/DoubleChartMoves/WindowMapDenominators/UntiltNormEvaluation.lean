@@ -57,7 +57,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (ht : ∀ i, ιB (CB.coord i) = MvPowerSeries.C (jB (CB.coord i)) +
       MvPowerSeries.C (jB (CB.logFactor i) * WittVector.teichmuller p ρ) * MvPowerSeries.X (ι i))
     (i : Fin nB) (hi : i ∈ CB.xs) : untiltNorm Vp ξ' (ev (ιB (CB.coord i))) = Vp.v (τB i) := by
-  have hν : CB.logFactor i = CB.coord i := if_pos hi
+  have hν : CB.logFactor i = CB.coord i := ite_eq_left hi
   have e : ev (ιB (CB.coord i)) = jB (CB.coord i) * (1 + WittVector.teichmuller p (ρ * ε (ι i))) := by
     rw [ht i, map_add, map_mul, hevC, hevC, hevX, hν, map_mul (WittVector.teichmuller p)]
     ring

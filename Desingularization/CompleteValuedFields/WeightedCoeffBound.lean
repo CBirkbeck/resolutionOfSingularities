@@ -38,6 +38,7 @@ lemma HasWeightedCoeffBound.mul {f g : MvPowerSeries (Fin n) P} {α β ρ : ℝ}
         mul_le_mul (hf _ h1) (hg _ h2) (norm_nonneg _) (by positivity)
     _ = α * β * (ρ ^ x.1.degree * ρ ^ x.2.degree) := by ring
 
+omit [IsUltrametricDist P] in
 lemma HasWeightedCoeffBound.one {ρ : ℝ} (hρ : 0 ≤ ρ) (K : Fin n →₀ ℕ) : HasWeightedCoeffBound (1 : MvPowerSeries (Fin n) P) 1 ρ K := by
   classical
   intro K' _
@@ -84,7 +85,7 @@ lemma norm_coeff_prod_pow_le {D : Fin n → MvPowerSeries (Fin n) P} (hD0 : ∀ 
   have hle : Finsupp.single a 1 ≤ J := by
     intro i; by_cases h : i = a
     · subst h; simp; omega
-    · simp [Finsupp.single_apply, Ne.symm h]
+    · simp [Ne.symm h]
   have hJJ : J = J' + Finsupp.single a 1 := (tsub_add_cancel_of_le hle).symm
   have hdeg : J.degree = J'.degree + 1 := by rw [hJJ, map_add, Finsupp.degree_single]
   have hprod : ∏ i, D i ^ J i = D a * ∏ i, D i ^ J' i := by
@@ -93,7 +94,7 @@ lemma norm_coeff_prod_pow_le {D : Fin n → MvPowerSeries (Fin n) P} (hD0 : ∀ 
     rw [mul_comm]; congr 1
     rw [Finset.prod_eq_single a]
     · simp
-    · intro b _ hb; simp [Finsupp.single_apply, Ne.symm hb]
+    · intro b _ hb; simp [Ne.symm hb]
     · simp
   obtain ⟨b, hb⟩ : ∃ b, J' b ≠ 0 := by
     by_contra h; push Not at h
@@ -134,15 +135,17 @@ lemma isInBox_single {N : ℕ} (hN : 1 ≤ N) (l : Fin n) : IsInBox p N (Finsupp
   have : (Finsupp.single l 1 : Fin n →₀ ℕ) i ≤ 1 := by
     by_cases h : i = l
     · subst h; simp
-    · simp [Finsupp.single_apply, Ne.symm h]
+    · simp [Ne.symm h]
   omega
 
+omit [IsUltrametricDist P] in
 lemma coeff_X_of_two_le_degree {K : Fin n →₀ ℕ} (hK : 2 ≤ K.degree) (m : Fin n) :
     coeff K (X m : MvPowerSeries (Fin n) P) = 0 := by
   classical
-  rw [coeff_X, if_neg]
+  rw [coeff_X, ite_eq_right]
   rintro rfl; simp at hK
 
+omit [CharP P p] in
 theorem norm_coeff_inverse_le_of_coeffEqOnBox_subst {N : ℕ} (hN : 1 ≤ N) (F D : Fin n → MvPowerSeries (Fin n) P)
     (hF0 : ∀ m, constantCoeff (F m) = 0) (hD0 : ∀ i, constantCoeff (D i) = 0)
     {β : ℝ} (hβ : 1 ≤ β) (hF : ∀ m J, J ≠ 0 → ‖coeff J (F m)‖ ≤ β ^ J.degree)
@@ -165,22 +168,22 @@ theorem norm_coeff_inverse_le_of_coeffEqOnBox_subst {N : ℕ} (hN : 1 ≤ N) (F 
     rw [hdec, map_add, map_sum, hnl2 m _ (by rw [Finsupp.degree_single]; norm_num), add_zero,
       coeff_X] at this
     rw [Matrix.mul_apply, Matrix.one_apply]
-    simp only [coeff_smul, smul_eq_mul] at this
+    simp only [coeff_smul] at this
     rw [← this]
     by_cases h : m = l
     · subst h; simp
-    · rw [if_neg, if_neg h]
+    · rw [ite_eq_right, ite_eq_right h]
       intro h'; exact h (Finsupp.single_left_injective one_ne_zero h').symm
   have hLM : L * M = 1 := mul_eq_one_comm.1 hML
   have hnlb : ∀ m J, ‖coeff J (nonlinearPart F M m)‖ ≤ if J.degree < 2 then 0 else β ^ J.degree := by
     intro m J
     split_ifs with hJ
     · by_cases hJ0 : J = 0
-      · subst hJ0; rw [coeff_zero_eq_constantCoeff_apply, constantCoeff_nonlinearPart hF0 hE1]; simp
-      · rw [coeff_nonlinearPart_of_degree_lt_two hF0 hE1 m J hJ0 hJ, norm_zero]
+      · subst hJ0; rw [coeff_zero_eq_constantCoeff_apply, constantCoeff_nonlinearPart hF0]; simp
+      · rw [coeff_nonlinearPart_of_degree_lt_two hE1 m J hJ0 hJ, norm_zero]
     · have hJ0 : J ≠ 0 := by rintro rfl; simp at hJ
       have : coeff J (nonlinearPart F M m) = coeff J (F m) := by
-        simp only [nonlinearPart, map_sub, map_sum, coeff_smul, coeff_X_of_two_le_degree (K := J) (by omega), smul_zero, mul_zero,
+        simp only [nonlinearPart, map_sub, map_sum, coeff_smul, coeff_X_of_two_le_degree (K := J) (by omega), mul_zero,
           Finset.sum_const_zero, sub_zero]
       rw [this]; exact hF m J hJ0
   have hβ0 : 0 < β := by linarith
@@ -229,7 +232,7 @@ theorem norm_coeff_inverse_le_of_coeffEqOnBox_subst {N : ℕ} (hN : 1 ≤ N) (F 
     intro m
     have := hX m K hK
     rw [coeff_X_of_two_le_degree (by omega), hdec, map_add, map_sum] at this
-    simp only [coeff_smul, smul_eq_mul] at this
+    simp only [coeff_smul] at this
     exact eq_neg_of_add_eq_zero_left this.symm
   have hDi : coeff K (D i) = -∑ m, L i m * coeff K (subst D (nonlinearPart F M m)) := by
     have : coeff K (D i) = ∑ m, L i m * ∑ j, M m j * coeff K (D j) := by
@@ -238,7 +241,7 @@ theorem norm_coeff_inverse_le_of_coeffEqOnBox_subst {N : ℕ} (hN : 1 ≤ N) (F 
       simp only [← Finset.sum_mul]
       have : ∀ j, ∑ m, L i m * M m j = (L * M) i j := fun j => (Matrix.mul_apply).symm
       simp only [this, hLM, Matrix.one_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
-        Finset.mem_univ, if_true]
+        Finset.mem_univ, ite_true]
     rw [this]
     simp only [hkey, mul_neg, Finset.sum_neg_distrib]
   rw [hDi, norm_neg]

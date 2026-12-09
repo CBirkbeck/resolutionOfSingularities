@@ -9,6 +9,7 @@ variable {R : Type u} [CommRing R] [IsDomain R] {p : ℕ} [hp : Fact p.Prime] [C
 def PowIndependent (p : ℕ) {s : ℕ} (w : Fin s → R) (A : Set R) : Prop :=
   ∀ c : (Fin s → Fin p) → R, (∀ I, c I ∈ A) → ∑ I, monomialProd w I * c I ^ p = 0 → c = 0
 
+omit [CharP R p] in
 lemma powIndependent_of_isEmpty (A : Set R) : PowIndependent p (Fin.elim0 : Fin 0 → R) A := by
   intro c _ h
   have hu : ∀ I : Fin 0 → Fin p, I = default := fun I => Subsingleton.elim _ _
@@ -18,18 +19,20 @@ lemma powIndependent_of_isEmpty (A : Set R) : PowIndependent p (Fin.elim0 : Fin 
   rw [hu I]
   exact pow_eq_zero_iff hp.out.ne_zero |>.1 h
 
+omit [IsDomain R] [CharP R p] hp in
 lemma monomialProd_cons {s : ℕ} (g : R) (w : Fin s → R) (j : Fin p) (J : Fin s → Fin p) :
     monomialProd (Fin.cons g w : Fin (s + 1) → R) (Fin.cons j J : Fin (s + 1) → Fin p) =
       g ^ (j : ℕ) * monomialProd w J := by
   simp [monomialProd, Fin.prod_univ_succ]
 
+omit [IsDomain R] [CharP R p] hp in
 lemma sum_eq_sum_sum_cons {s : ℕ} (f : (Fin (s + 1) → Fin p) → R) :
     ∑ I, f I = ∑ j : Fin p, ∑ J : Fin s → Fin p, f (Fin.cons j J) := by
   rw [← Fintype.sum_prod_type']
   exact (Fintype.sum_equiv (Fin.consEquiv fun _ => Fin p) _ _ (fun x => rfl)).symm
 
 lemma exists_powIndependent_pow_mul_isPowCombination_list (A : Subring R) : ∀ G : List R, (∀ g ∈ G, g ∈ A) →
-    ∃ (s : ℕ) (w : Fin s → R) (hw : ∀ i, w i ∈ A) (d : R), PowIndependent p w A ∧ d ∈ A ∧ d ≠ 0 ∧
+    ∃ (s : ℕ) (w : Fin s → R) (_ : ∀ i, w i ∈ A) (d : R), PowIndependent p w A ∧ d ∈ A ∧ d ≠ 0 ∧
       ∀ g ∈ G, IsPowCombination p w A (d ^ p * g)
   | [], _ => ⟨0, Fin.elim0, fun i => i.elim0, 1, powIndependent_of_isEmpty _, A.one_mem, one_ne_zero,
       fun g hg => by simp at hg⟩
@@ -78,7 +81,7 @@ lemma exists_powIndependent_pow_mul_isPowCombination_list (A : Subring R) : ∀ 
 
 lemma exists_powIndependent_pow_mul_isPowCombination (A : Subring R) {t : ℕ} (v : Fin t → R) (hv : ∀ i, v i ∈ A)
     (hspan : ∀ y ∈ A, IsPowCombination p v A y) :
-    ∃ (s : ℕ) (w : Fin s → R) (hw : ∀ i, w i ∈ A) (d : R), PowIndependent p w A ∧ d ∈ A ∧ d ≠ 0 ∧
+    ∃ (s : ℕ) (w : Fin s → R) (_ : ∀ i, w i ∈ A) (d : R), PowIndependent p w A ∧ d ∈ A ∧ d ≠ 0 ∧
       ∀ y ∈ A, IsPowCombination p w A (d ^ p * y) := by
   classical
   obtain ⟨s, w, hw, d, hind, hd, hd0, hsp⟩ :=
@@ -100,9 +103,10 @@ section
 variable {κ R : Type u} [Field κ] [CommRing R] [IsDomain R] [Algebra κ R] {p : ℕ} [hp : Fact p.Prime]
   [CharP R p]
 
+omit [IsDomain R] in
 lemma isPowCombination_of_mem_adjoin {j n : ℕ} (u : Fin j → κ) (hu : ∀ x : κ, ∃ c : (Fin j → Fin p) → κ, x = ∑ I, monomialProd u I * c I ^ p)
     (x : Fin n → R) :
-    ∃ hv : ∀ i, Fin.append (fun i => algebraMap κ R (u i)) x i ∈ (Algebra.adjoin κ (Set.range x)).toSubring,
+    ∃ _ : ∀ i, Fin.append (fun i => algebraMap κ R (u i)) x i ∈ (Algebra.adjoin κ (Set.range x)).toSubring,
       ∀ y ∈ (Algebra.adjoin κ (Set.range x)).toSubring,
         IsPowCombination p (Fin.append (fun i => algebraMap κ R (u i)) x) (Algebra.adjoin κ (Set.range x)).toSubring y := by
   set A := (Algebra.adjoin κ (Set.range x)).toSubring with hA

@@ -89,7 +89,7 @@ theorem spanIn_mono {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} :
 
 theorem subset_spanIn (R : Subalgebra k K) (S : Set K) : S ⊆ spanIn R S := Submodule.subset_span
 
-theorem le_normalizedBlowupChart (A : Subalgebra k K) (S : Set K) (s : K) : A ≤ normalizedBlowupChart A S s := fun x hx =>
+theorem le_normalizedBlowupChart (A : Subalgebra k K) (S : Set K) (s : K) : A ≤ normalizedBlowupChart A S s := fun _ hx =>
   le_normalization _ (Algebra.subset_adjoin (Or.inl hx))
 
 theorem div_mem_normalizedBlowupChart (A : Subalgebra k K) {S : Set K} (s : K) {x : K} (hx : x ∈ S) :

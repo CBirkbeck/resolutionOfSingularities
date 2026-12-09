@@ -55,6 +55,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rintro ⟨s, hs, hu⟩
     exact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_localizationAt_iff hp ⟨s, hSA hs⟩).1 hu (h hs)
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ComponentAdjacency.isHomogeneous_ideal_span_of_homogeneous {j : ℕ} (G : TorusGrading k K j) {A : Subalgebra k K} (hAi : G.IsHomogeneous A) {S : Set K}
     (hSh : ∀ f ∈ S, IsHomogeneous G f) :
     letI := subalgebraGradedAlgebra G A hAi
@@ -64,6 +65,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨l, hl⟩ := hSh _ ha
   exact ⟨l, hl⟩
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ComponentAdjacency.exists_homogeneous_mem_not_mem_of_isHomogeneous {j : ℕ} (G : TorusGrading k K j) {A : Subalgebra k K} (hAi : G.IsHomogeneous A) {q p : Ideal A}
     (hq : letI := subalgebraGradedAlgebra G A hAi; q.IsHomogeneous (subalgebraPiece G A)) (hqp : ¬ q ≤ p) :
     ∃ g : A, g ∈ q ∧ g ∉ p ∧ IsHomogeneous G (g : K) := by

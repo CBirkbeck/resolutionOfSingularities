@@ -82,7 +82,7 @@ theorem henselianValuesMemHenselization_of_isAlgClosed {k Ω : Type u} [Field k]
   have hIμ : ∀ a ∈ I, πS a ∈ Jμ := fun a ha => (hJμ _).2 (hmemS _ (hμI a ha))
   have hjac : LocalHenselianPoint.normLtOneIdeal S ≤ Ideal.jacobson ⊥ := by
     intro x hx
-    rw [Ideal.mem_jacobson_bot]
+    rw [Ideal.jacobson_bot, Ring.mem_jacobson_iff]
     intro t
     have hx1 : ‖(x : Ω)‖ < 1 := (LocalHenselianPoint.mem_normLtOneIdeal_iff hSR x).1 hx
     have h1 : ‖((x * t + 1 : S) : Ω)‖ = 1 := by

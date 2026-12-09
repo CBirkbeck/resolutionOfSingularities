@@ -21,6 +21,7 @@ lemma norm_aeval_le_of_norm_coeff_le (hw : ∀ i, ‖w i‖ ≤ 1) (P : MvPolyno
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun l _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw l)
 
+omit [IsUltrametricDist E] [CharP E p] in
 lemma prod_pow_eq_powerProduct_mul_pow (a : ℕ) (N : Fin m →₀ ℕ) :
     ∏ l, w l ^ N l = powerProduct w (fun l => (⟨N l % p ^ a, Nat.mod_lt _ (zero_lt_pow_char a)⟩ : Fin (p ^ a))) *
       (∏ l, w l ^ (N l / p ^ a)) ^ (p ^ a) := by
@@ -33,6 +34,7 @@ lemma prod_pow_eq_powerProduct_mul_pow (a : ℕ) (N : Fin m →₀ ℕ) :
 
 variable {u}
 
+omit [IsUltrametricDist E] in
 theorem exists_aeval_eq_sum_digitMonomial_powerProduct (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (a : ℕ) (P : MvPolynomial (Fin m) K') :
     ∃ c : (Fin a → Fin j → Fin p) × (Fin m → Fin (p ^ a)) → E,
       (∀ k, c k ∈ Desingularization.SemistableReduction.AffinoidFrames.adjoinSubfield K' w) ∧
@@ -49,11 +51,11 @@ theorem exists_aeval_eq_sum_digitMonomial_powerProduct (hu : Desingularization.N
     · dsimp only; split_ifs
       · exact mul_mem ((le_sup_left : K' ≤ Desingularization.SemistableReduction.AffinoidFrames.adjoinSubfield K' w) (hdK _)) hW
       · exact zero_mem _
-    · rw [aeval_monomial_eq_mul_prod_pow, prod_pow_eq_powerProduct_mul_pow w a, hd, Fintype.sum_prod_type, Finset.sum_mul]
+    · rw [aeval_monomial_eq_mul_prod_pow, prod_pow_eq_powerProduct_mul_pow (p := p) w a, hd, Fintype.sum_prod_type, Finset.sum_mul]
       refine Finset.sum_congr rfl fun D _ => ?_
       rw [Finset.sum_eq_single Nm]
       · show _ = digitMonomial u D * powerProduct w Nm * (if Nm = Nm then d D * W else 0) ^ p ^ a
-        rw [if_pos rfl, mul_pow]; ring
+        rw [ite_eq_left rfl, mul_pow]; ring
       · intro J _ hJ; simp [hJ, zero_pow (zero_lt_pow_char a).ne']
       · simp
   | add P Q hP hQ =>

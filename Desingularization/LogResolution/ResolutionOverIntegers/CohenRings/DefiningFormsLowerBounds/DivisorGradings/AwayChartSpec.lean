@@ -26,6 +26,7 @@ variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsDomain 
   {L L' : Type u} [Field L] [Algebra Λ L] [FaithfulSMul Λ L] [Field L'] [Algebra Λ L'] [FaithfulSMul Λ L']
   (η : Subalgebra Λ L) (ρ : η →ₐ[Λ] L')
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.exists_mem_spec_imageInResidueField_eq (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {A : Subalgebra Λ L} (hAη : A ≤ η)
     {R'' : Subalgebra Λ L'} (h : R'' ∈ spec (imageInResidueField η ρ A)) :
     ∃ R₂ ∈ spec A, R₂ ≤ η ∧ imageInResidueField η ρ R₂ = R'' := by
@@ -61,11 +62,13 @@ section
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {red : Λ →+* κ} {s : Fin e → Λ} {φ : Λ →+* Λ}
   {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.isUnitIn_pow {R : Subalgebra Λ K} {f : K} (h : IsUnitIn R f) (n : ℕ) : IsUnitIn R (f ^ n) := by
   induction n with
   | zero => rw [pow_zero]; exact ⟨one_mem R, one_ne_zero, by simp⟩
   | succ n ih => rw [pow_succ]; exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.IsUnitIn.mul ih h
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.mem_spec_and_isUnitIn_of_mem_spec_away (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) {B : Subalgebra Λ K} {f : K} (hf : f ∈ B) (h0 : f ≠ 0) {R : Subalgebra Λ K}
     (hR : R ∈ spec (away B f)) : R ∈ spec B ∧ IsUnitIn R f := by
   have hb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hFrobeniusLiftBase

@@ -17,9 +17,11 @@ section
 variable {Ω : Type u} [Field Ω] {w : Valuation Ω ℝ≥0} {R S : Type u} [CommRing R] [IsLocalRing R] [CommRing S]
   {i : R →+* Ω} {j : S →+* Ω} {ι : R →+* S} {m : ℕ} {z : Fin m → R}
 
+omit [IsLocalRing R] in
 theorem map_span_eq_parameterIdeal : Ideal.map ι (Ideal.span (Set.range z)) = parameterIdeal ι z := by
   rw [Ideal.map_span, ← Set.range_comp]; rfl
 
+omit [IsLocalRing R] in
 theorem spanFinrank_parameterIdeal_le : (parameterIdeal ι z).spanFinrank ≤ m := by
   refine le_trans (Submodule.spanFinrank_span_le_ncard_of_finite (Set.finite_range (ι ∘ z))) ?_
   rw [← Set.image_univ]
@@ -116,8 +118,8 @@ theorem CompletionSetting.ringKrullDim_eq (h : CompletionSetting w i j ι z) [Is
       rw [h.mem_maximalIdeal_iff_valuation_lt_one, h.comp] at h1
       exact (h.max _).2 h1
     have hpow : maximalIdeal R ^ c ≤ Ideal.span (T : Set R) := by
-      apply Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-        (maximalIdeal_le_jacobson ⊥)
+      apply Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+        (((maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot)
       intro x hx
       have hxS : ι x ∈ Ideal.span (s : Set S) := by
         apply hc

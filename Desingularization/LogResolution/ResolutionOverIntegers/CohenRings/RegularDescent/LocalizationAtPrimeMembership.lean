@@ -53,10 +53,10 @@ theorem exists_mul_mem_of_ker_localizationAtPrime_eq_sup {P : Type*} [CommRing P
   obtain ⟨N, hN⟩ : ∃ N : Ideal P, ∀ d, d ∈ N ↔ d * w ∈ spanRange g :=
     ⟨{ carrier := {d | d * w ∈ spanRange g}
        add_mem' := fun {a b} ha hb => by
-         simp only [Set.mem_setOf_eq, add_mul] at *; exact Ideal.add_mem _ ha hb
-       zero_mem' := by simp only [Set.mem_setOf_eq, zero_mul]; exact Ideal.zero_mem _
+         simp only [Set.mem_ofPred_eq, add_mul] at *; exact Ideal.add_mem _ ha hb
+       zero_mem' := by simp only [Set.mem_ofPred_eq, zero_mul]; exact Ideal.zero_mem _
        smul_mem' := fun c d hd => by
-         simp only [Set.mem_setOf_eq, smul_eq_mul, mul_assoc] at *; exact Ideal.mul_mem_left _ _ hd },
+         simp only [Set.mem_ofPred_eq, smul_eq_mul, mul_assoc] at *; exact Ideal.mul_mem_left _ _ hd },
       fun d => Iff.rfl⟩
   obtain ⟨s2, hs2, h2⟩ := exists_forall_mul_mem_of_fg z N (spanRange g) (IsNoetherian.noetherian _) (fun d hd => by
     apply exists_mul_mem_of_algebraMap_mem_map_atPrime z

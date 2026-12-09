@@ -12,10 +12,12 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] 
 noncomputable def truncLt (d : ℕ) (f : PowerSeries P) : PowerSeries P :=
   PowerSeries.mk fun n => if n < d then PowerSeries.coeff n f else 0
 
+omit [IsUltrametricDist P] in
 lemma coeff_truncLt (d n : ℕ) (f : PowerSeries P) :
     PowerSeries.coeff n (truncLt d f) = if n < d then PowerSeries.coeff n f else 0 :=
   PowerSeries.coeff_mk _ _
 
+omit [IsUltrametricDist P] in
 lemma coeff_firstOrderRemainder_eq_of_coeffVanishBelow {d : ℕ} (hd : 1 ≤ d) {V W W' : σ → PowerSeries P} (hV0 : ConstantCoeffsZero V) (hW0 : ConstantCoeffsZero W)
     (hW'0 : ConstantCoeffsZero W') (hdiff : ∀ l, CoeffVanishBelow d (W l - W' l)) (G : MvPowerSeries σ P) :
     ∀ j, j ≤ d → PowerSeries.coeff j (firstOrderRemainder V W G) = PowerSeries.coeff j (firstOrderRemainder V W' G) := by
@@ -31,8 +33,8 @@ lemma coeff_firstOrderRemainder_eq_of_coeffVanishBelow {d : ℕ} (hd : 1 ≤ d) 
   have : PowerSeries.coeff j (firstOrderRemainder V W G - firstOrderRemainder V W' G) = 0 := by
     rw [e, map_sub]
     rcases lt_or_eq_of_le hj with h | h
-    · rw [h1.1 j h, h2 j hj, if_neg h.ne, sub_zero]
-    · subst h; rw [h1.2, h2 j le_rfl, if_pos rfl, sub_self]
+    · rw [h1.1 j h, h2 j hj, ite_eq_right h.ne, sub_zero]
+    · subst h; rw [h1.2, h2 j le_rfl, ite_eq_left rfl, sub_self]
   rwa [map_sub, sub_eq_zero] at this
 
 lemma weightedCoeffBounded_of_eq_neg_sum_mul_remainder {r δ ε Mi C : ℝ} (hr : 0 < r) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1) (hε : 0 ≤ ε)
@@ -59,9 +61,9 @@ lemma weightedCoeffBounded_of_eq_neg_sum_mul_remainder {r δ ε Mi C : ℝ} (hr 
       have hW'0 : ConstantCoeffsZero W' := fun l => by
         rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, hW'def]
         simp only
-        rw [coeff_truncLt, if_pos hd, PowerSeries.coeff_zero_eq_constantCoeff_apply]; exact hW0 l
+        rw [coeff_truncLt, ite_eq_left hd, PowerSeries.coeff_zero_eq_constantCoeff_apply]; exact hW0 l
       have hdiff : ∀ l, CoeffVanishBelow d (W l - W' l) := fun l n hn => by
-        rw [map_sub, hW'def, coeff_truncLt, if_pos hn, sub_self]
+        rw [map_sub, hW'def, coeff_truncLt, ite_eq_left hn, sub_self]
       have hT' : ∀ l, WeightedCoeffBounded r (firstOrderRemainder V W' (β l)) (C * δ ^ 2) := fun l =>
         weightedCoeffBounded_firstOrderRemainder hr hδ0 hδ1 hC hV0 hW'0 hV hW'b (hβ l)
       have hET : ∀ l, WeightedCoeffBoundedUpTo r d (E l + firstOrderRemainder V W (β l)) ε := fun l j hj => by

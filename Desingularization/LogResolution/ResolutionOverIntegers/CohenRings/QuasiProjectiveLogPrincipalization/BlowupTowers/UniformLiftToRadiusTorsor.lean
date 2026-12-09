@@ -19,18 +19,18 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {
 
 theorem exists_gaussExtension_to_radiusTorsor : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.GaussExtensionCover.ExistsGaussExtensionInvariantCover Λ p κ red s t φ := by
   intro hB K K' _ _ _ _ _ _ _ _ j F V' Nn Dd r T F' hr hInv hTH hTor w hwV h1 c hc
-  haveI : IsDomain Λ := hB.isDomain
-  haveI : IsNoetherianRing Λ := hB.noeth
-  haveI : CharZero Λ := hB.charZero
+  have : IsDomain Λ := hB.isDomain
+  have : IsNoetherianRing Λ := hB.noeth
+  have : CharZero Λ := hB.charZero
   have hb : ChartAxioms Λ := chartAxioms_of_isNoetherianRing Λ
   have hgr : GradingProperties Λ := gradingProperties_of_chartAxioms Λ hb
   obtain ⟨hTr, hTK, hX, -⟩ := hTor
   obtain ⟨A, m₁, m₂, hTorsorData, hwA, h12, h21⟩ := exists_isRadiusTorsorChartData_of_one_mem hb hgr hInv hTH hwV h1
   have hloc : IsLocalSubalgebra w.R := (hb.spec_iff.1 hwA).1
-  haveI : IsLocalRing w.R := hb.loc_iff.1 hloc
+  have : IsLocalRing w.R := hb.loc_iff.1 hloc
   obtain ⟨-, -, -, -, hFr, hIC, -⟩ := hb.pt ⟨A, hTorsorData.1, hwA⟩
-  haveI := hFr
-  haveI := hIC
+  have := hFr
+  have := hIC
   have hρ : 0 < c ^ ((r : ℝ)⁻¹) := Real.rpow_pos_of_pos hc _
   have hAw : A ≤ w.R := le_of_mem_spec hwA
   obtain ⟨hm₁, hm₂, -, -⟩ := ne_zero_and_div_mem_of_isRadiusTorsorChartData hTH.2.2.2.2.2 hTH.2.2.2.2.1 hTorsorData hwA
@@ -153,7 +153,7 @@ theorem existsUniformLiftToRadiusTorsor_of_frobeniusLiftBase {Λ : Type u} [Comm
   refine ⟨fun w => if h : w ∈ F.normSphere then
     (exists_lift_centered_on_radiusTorsor Λ p hB hb hgr hv hm hk hnf hI hN hp F F₂ T r₀ hr hRad hPr w h).choose
       else Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorCentering.trivialSeminorm K₂, fun w hw => ?_⟩
-  simp only [dif_pos hw]
+  simp only [dite_eq_left hw]
   exact (exists_lift_centered_on_radiusTorsor Λ p hB hb hgr hv hm hk hnf hI hN hp F F₂ T r₀ hr hRad hPr w hw).choose_spec
 
 end RadiusTorsorExistence

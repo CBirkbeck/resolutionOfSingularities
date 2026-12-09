@@ -47,7 +47,7 @@ theorem exists_valuation_eval₂_eq_prod_pow (_hk : ∀ c : k, c ≠ 0 → v (al
   let T : (Fin r →₀ ℕ) → L := fun d => aeval W (P.coeff d) * ∏ i, x i ^ d i
   have hT : ∀ d ∈ P.support, v (T d) = ∏ i, v (x i) ^ d i := fun d hd => by
     simp only [T, map_mul, map_prod, map_pow, hW _ (MvPolynomial.mem_support_iff.1 hd), one_mul]
-  have hne : P.support.Nonempty := Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
+  have hne : P.support.Nonempty := Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, MvPolynomial.support_eq_empty])
   obtain ⟨d, hd, hmax⟩ := P.support.exists_max_image (fun d => v (T d)) hne
   have hsum : v (∑ d ∈ P.support, T d) = v (T d) := by
     refine v.map_sum_eq_of_lt hd ?_
@@ -153,7 +153,7 @@ theorem finiteDimensional_adjoin_of_trdeg_le [Algebra.EssFiniteType k L] {r s : 
   have hT : IsTranscendenceBasis k (Sum.elim x W) :=
     hai.isTranscendenceBasis_of_lift_trdeg_le_of_finite (by simpa using htr)
   have := hT.isAlgebraic_field
-  haveI : Algebra.EssFiniteType (IntermediateField.adjoin k (Set.range (Sum.elim x W))) L :=
+  have : Algebra.EssFiniteType (IntermediateField.adjoin k (Set.range (Sum.elim x W))) L :=
     Algebra.EssFiniteType.of_comp k _ L
   exact Algebra.finite_of_essFiniteType_of_isAlgebraic
 
@@ -163,7 +163,7 @@ theorem exists_pow_isMonomialValue [Algebra.EssFiniteType k L] (hk : ∀ c : k, 
     ∃ M : ℕ, 0 < M ∧ ∀ b : L, b ≠ 0 → IsMonomialValue (fun i => v (x i)) (v b ^ M) := by
   classical
   set K0 := IntermediateField.adjoin k (Set.range (Sum.elim x W))
-  haveI : FiniteDimensional K0 L := finiteDimensional_adjoin_of_trdeg_le (Desingularization.LogResolution.Henselization.AbhyankarIndependence.algebraicIndependent_sum_elim hx hW) htr
+  have : FiniteDimensional K0 L := finiteDimensional_adjoin_of_trdeg_le (Desingularization.LogResolution.Henselization.AbhyankarIndependence.algebraicIndependent_sum_elim hx hW) htr
   have hg : ∀ i, v (x i) ≠ 0 := fun i => by simpa using hx.1 i
   refine ⟨(Module.finrank K0 L).factorial, Nat.factorial_pos _, fun b hb => ?_⟩
   obtain ⟨m, hm, hmD, hG⟩ := exists_pow_isMonomialValue_le_natDegree_minpoly hg K0 (fun c hc hc0 => isMonomialValue_of_mem_adjoin hk hx hW hc hc0) hb
@@ -365,6 +365,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 section
 variable {L : Type u} [Field L] {v : Valuation L ℝ≥0} {p : ℕ} [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem valuation_prod_pow_eq_monomialValue {r : ℕ} (y : Fin r → L) (K : Fin r → Fin p) :
     v (∏ k, y k ^ (K k : ℕ)) = monomialValue (fun k => v (y k)) (fun k => ((K k : ℕ) : ℤ)) := by
   simp [monomialValue, map_prod, map_pow, zpow_natCast]
@@ -408,7 +409,7 @@ theorem exists_pos_mul_pow_le_valuation_sum_prod_monomial {N r : ℕ} {u : Fin N
     ∃ C : ℝ≥0, 0 < C ∧ ∀ (a : (Fin N → Fin p) → (Fin r → Fin p) → L) J K,
       C * v (a J K) ^ p ≤ v (∑ K, ∑ J, ((∏ j, u j ^ (J j : ℕ)) * ∏ k, y k ^ (K k : ℕ)) * a J K ^ p) := by
   classical
-  haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
+  have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   have hne : (Finset.univ : Finset (Fin r → Fin p)).Nonempty := Finset.univ_nonempty
   set Y : (Fin r → Fin p) → L := fun K => ∏ k, y k ^ (K k : ℕ) with hYdef
   refine ⟨Finset.univ.inf' hne (fun K => v (Y K)), ?_, fun a J K => ?_⟩
@@ -446,10 +447,12 @@ variable {L : Type u} [Field L] {v : Valuation L ℝ≥0} {p : ℕ} [Fact p.Prim
 def finAddArrowEquivProd (N r : ℕ) : (Fin (N + r) → Fin p) ≃ (Fin N → Fin p) × (Fin r → Fin p) :=
   (Equiv.arrowCongr finSumFinEquiv.symm (Equiv.refl _)).trans (Equiv.sumArrowEquivProdArrow _ _ _)
 
+omit [Fact (Nat.Prime p)] in
 theorem finAddArrowEquivProd_symm_apply_castAdd {N r : ℕ} (J : Fin N → Fin p) (K : Fin r → Fin p) (j : Fin N) :
     (finAddArrowEquivProd N r).symm (J, K) (Fin.castAdd r j) = J j := by
   simp [finAddArrowEquivProd, Equiv.arrowCongr]
 
+omit [Fact (Nat.Prime p)] in
 theorem finAddArrowEquivProd_symm_apply_natAdd {N r : ℕ} (J : Fin N → Fin p) (K : Fin r → Fin p) (k : Fin r) :
     (finAddArrowEquivProd N r).symm (J, K) (Fin.natAdd N k) = K k := by
   simp [finAddArrowEquivProd, Equiv.arrowCongr]
@@ -500,7 +503,7 @@ theorem isPIndependent_append {N r : ℕ} {u : Fin N → L} {y : Fin r → L} (h
 theorem isPBasis_of_isPIndependent_of_hasPDegree [CharP L p] {D : ℕ} {t : Fin D → L} (hdeg : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p L D)
     (hi : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPIndependent p t) : ThickLocalUniformization.IsPBasis p t := by
   classical
-  haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
+  have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   obtain ⟨s, hs⟩ := hdeg
   have hfr := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.finrank_frobeniusFieldRange_eq_pow_card_of_isPBasis p hs
   have hli := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.linearIndependent_pMonomial_of_isPIndependent p hi
@@ -533,7 +536,7 @@ theorem valueGroup_free_of_ratRank : ValueGroupFreeOfRatRank.{u} p := by
   · rcases Nat.eq_zero_or_pos (Desingularization.rationalRank (Desingularization.restrict w L)) with h | h
     · exfalso
       obtain ⟨e, he⟩ := hgen' x0 (by intro h0; apply hx00; simp [h0])
-      haveI : IsEmpty (Fin (Desingularization.rationalRank (Desingularization.restrict w L))) := by rw [h]; infer_instance
+      have : IsEmpty (Fin (Desingularization.rationalRank (Desingularization.restrict w L))) := by rw [h]; infer_instance
       simp at he
       exact hx01 he
     · exact h
@@ -607,7 +610,7 @@ theorem isUnit_iff_valuation_eq_one {a : valuationSubring v} : IsUnit a ↔ v (a
     by_contra hne
     have hlt : v ((b : valuationSubring v) : L) < 1 := lt_of_le_of_ne ha hne
     have : v ((b : valuationSubring v) : L) * v (((b⁻¹ : (valuationSubring v)ˣ) : valuationSubring v) : L) < 1 :=
-      lt_of_le_of_lt (by simpa using mul_le_mul_of_nonneg_left hb (zero_le' (a := v ((b : valuationSubring v) : L)))) hlt
+      lt_of_le_of_lt (by simpa using mul_le_mul_of_nonneg_left hb (zero_le (a := v ((b : valuationSubring v) : L)))) hlt
     rw [h1] at this; exact lt_irrefl _ this
   · intro h
     have ha0 : (a : L) ≠ 0 := fun h0 => by simp [h0] at h
@@ -706,7 +709,7 @@ theorem exists_dominant_monomial_residue_mem_residueSubfield (hk : ∀ c : k, c 
   have hX0 : ∀ d, X d ≠ 0 := fun d => Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (hx.1 i)
   have hT : ∀ d ∈ P.support, v (T d) = ∏ i, v (x i) ^ d i := fun d hd => by
     simp only [T, map_mul, hW _ (MvPolynomial.mem_support_iff.1 hd), one_mul, hvX]
-  have hne : P.support.Nonempty := Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
+  have hne : P.support.Nonempty := Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, MvPolynomial.support_eq_empty])
   obtain ⟨d, hd, hmax⟩ := P.support.exists_max_image (fun d => v (T d)) hne
   have hlt : ∀ d' ∈ P.support.erase d, v (T d') < v (T d) := by
     intro d' hd'
@@ -873,9 +876,9 @@ theorem exists_valuation_one_residue_pIndependent (p : ℕ) [Fact p.Prime] [Char
   have hW1 : ∀ i, v (W i) ≤ 1 := fun i => (hW1' i).le
   set Wb : Fin s → ResidueField v := fun i => residue (W i) (hW1 i) with hWb
   let _ : Algebra k (ResidueField v) := (algebraMapResidueField hk).toAlgebra
-  haveI : CharP (ResidueField v) p := charP_of_injective_algebraMap (algebraMapResidueField hk).injective p
+  have : CharP (ResidueField v) p := charP_of_injective_algebraMap (algebraMapResidueField hk).injective p
   set K0 := IntermediateField.adjoin k (Set.range (Sum.elim x W))
-  haveI : FiniteDimensional K0 L := finiteDimensional_adjoin_of_trdeg_le (Desingularization.LogResolution.Henselization.AbhyankarIndependence.algebraicIndependent_sum_elim hx hW) htr
+  have : FiniteDimensional K0 L := finiteDimensional_adjoin_of_trdeg_le (Desingularization.LogResolution.Henselization.AbhyankarIndependence.algebraicIndependent_sum_elim hx hW) htr
   set E := IntermediateField.adjoin k (Set.range Wb) with hE
   have hK : ∀ c ∈ K0, ∀ h : v c ≤ 1, ∃ f : E, algebraMap E (ResidueField v) f = residue c h := fun c hc h =>
     ⟨⟨residue c h, residue_mem_residueSubfield_of_mem_adjoin hk hx hW hW1 hc h⟩, rfl⟩
@@ -883,11 +886,11 @@ theorem exists_valuation_one_residue_pIndependent (p : ℕ) [Fact p.Prime] [Char
     refine rank_le fun t ht => ?_
     have := card_le_finrank_of_linearIndependent K0 hK (fun i : t => (i : ResidueField v)) ht
     simpa using this
-  haveI : Module.Finite E (ResidueField v) :=
+  have : Module.Finite E (ResidueField v) :=
     Module.rank_lt_aleph0_iff.1 (lt_of_le_of_lt hrank (Cardinal.natCast_lt_aleph0 (n := _)))
-  haveI : Algebra.EssFiniteType k E :=
+  have : Algebra.EssFiniteType k E :=
     IntermediateField.essFiniteType_iff.2 (IntermediateField.fg_adjoin_of_finite (Set.finite_range _))
-  haveI : Algebra.EssFiniteType k (ResidueField v) := Algebra.EssFiniteType.comp k E (ResidueField v)
+  have : Algebra.EssFiniteType k (ResidueField v) := Algebra.EssFiniteType.comp k E (ResidueField v)
   have hai : AlgebraicIndependent k Wb := by
     rw [algebraicIndependent_iff]
     intro P hP
@@ -916,7 +919,7 @@ theorem exists_valuation_one_residue_pIndependent (p : ℕ) [Fact p.Prime] [Char
     let I : Fin (e + s) → Fin p := fun i => if i = j then ⟨1, hp1⟩ else ⟨0, (Fact.out : p.Prime).pos⟩
     have := hind (fun J => if J = I then 1 else 0) (by
       rw [Finset.sum_eq_single I (fun J _ hJ => by simp [hJ, (Fact.out : p.Prime).ne_zero]) (by simp)]
-      simp only [if_true, one_pow, mul_one, Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial]
+      simp only [ite_true, one_pow, mul_one, Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial]
       rw [Finset.prod_eq_zero (Finset.mem_univ j) (by simp [I, hj])]) I
     simp at this
   have hs : ∀ j, ∃ o : valuationSubring v, IsLocalRing.residue (valuationSubring v) o = sb j := fun j => IsLocalRing.residue_surjective (sb j)

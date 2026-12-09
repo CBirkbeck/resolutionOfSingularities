@@ -69,6 +69,7 @@ theorem gaussSeminorm_eq_zero_iff_not_isUnitIn {x : K'} (hx : x ∈ gaussPointRi
     have hP : gaussNormResidue w ρ P ≠ 0 := fun h => h0 (by rw [h, zero_div])
     exact ⟨⟨P, Q, hQ, rfl⟩, div_ne_zero (eval_ne_zero_of_gaussNorm_ne_zero hT hP) (eval_ne_zero_of_gaussNorm_ne_zero hT hQ), ⟨Q, P, hP, by rw [inv_div]⟩⟩
 
+omit [IsLocalRing ↥w.R] in
 theorem algebraMap_eq_evalAtT_C (c : k) : algebraMap k K' c = evalAtT w T (C (algebraMap k w.R c)) := by
   rw [eval_C]
   simp [IsScalarTower.algebraMap_apply k K K']
@@ -78,7 +79,7 @@ variable (w T hT hρ)
 noncomputable def gaussPoint : LocalSeminorm k K' where
   R := gaussPointRing w T hT hρ
   v := gaussSeminorm w T hT hρ
-  junk x hx := by unfold gaussSeminorm; rw [dif_neg hx]
+  junk x hx := by unfold gaussSeminorm; rw [dite_eq_right hx]
   nonneg := gaussSeminorm_nonneg
   one := gaussSeminorm_one
   mul x hx y hy := gaussSeminorm_mul hx hy
@@ -127,7 +128,7 @@ theorem gaussPoint_restrictsTo : (gaussPoint w T hT hρ).RestrictsTo w := by
     · rw [w.junk f hf]
       show 0 = gaussSeminorm w T hT hρ (algebraMap K K' f)
       unfold gaussSeminorm
-      rw [dif_neg (fun h => hf ((algebraMap_mem_gaussPointRing_iff (hT := hT) (hρ := hρ) f).1 h))]
+      rw [dite_eq_right (fun h => hf ((algebraMap_mem_gaussPointRing_iff (hT := hT) (hρ := hρ) f).1 h))]
 
 theorem gaussPoint_apply_T : (gaussPoint w T hT hρ).v T = ρ := by
   show gaussSeminorm w T hT hρ T = ρ

@@ -29,6 +29,7 @@ theorem adjoinTuple_adjoinTuple_parameter_eq_sup (Y : PushedValuation X) {m : �
     · exact (le_sup_left : adjoinTuple K ![Y.u] ≤ adjoinTuple (adjoinTuple K ![Y.u]) b) (parameter_mem_adjoinTuple Y)
     · exact mem_adjoinTuple _ b i
 
+omit [IsUltrametricDist Ω] in
 theorem map_comap_val_of_forall_mem {L : IntermediateField k Ω} {B : Subalgebra k Ω} (hB : ∀ x ∈ B, x ∈ L) :
     (B.comap L.val).map L.val = B := by
   ext x
@@ -67,7 +68,7 @@ theorem isAffineModel_map_extension [CompleteSpace Ω] (hw : ∀ c : k, c ≠ 0 
         rintro x y ⟨hx, nx⟩ ⟨hy, ny⟩
         refine ⟨(adjoinTuple (adjoinTuple K ![Y.u]) b).mul_mem hx hy, ?_⟩
         show ‖Qb (⟨x, hx⟩ * ⟨y, hy⟩)‖ ≤ 1
-        rw [map_mul, norm_mul]; exact mul_le_one₀ nx (norm_nonneg _) ny
+        rw [map_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) nx).trans ny
       add_mem' := by
         rintro x y ⟨hx, nx⟩ ⟨hy, ny⟩
         refine ⟨(adjoinTuple (adjoinTuple K ![Y.u]) b).add_mem hx hy, ?_⟩

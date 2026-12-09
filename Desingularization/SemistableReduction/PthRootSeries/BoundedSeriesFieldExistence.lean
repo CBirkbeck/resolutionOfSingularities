@@ -30,9 +30,9 @@ theorem startPointExists_of_amalgamationProperty {k : Type u} [Field k] [Desingu
     (hA : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (hB : UniversalPolydiscs.ExistsBigExtension k) (hT : UniversalPolydiscs.ExistsUniqueTaylorMap.{u} p) : StartPointExists k p := by
   intro K P _ _ _ _ _ v η n t s j hj _ _ _ Y W
   obtain ⟨E, N, ⟨Z⟩, hsm⟩ := existsBoundedSeriesField_of_amalgamationProperty hA hB P Y.T.KK Y.T.big Y.T.closed
-  haveI : CompleteSpace E.Q := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete E.big.sph
-  haveI : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CompleteSpace E.Q := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete E.big.sph
+  have : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   let ι : Y.T.KK →+* Y.T.KK.map (E.i : P →+* E.Q) := (equivMap (E.i : P →+* E.Q) Y.T.KK).toRingHom
   have hι : ∀ x, ‖ι x‖ = ‖x‖ := fun x => E.iso x
   let ι' : Y.T.K' →+* Y.T.KK.map (E.i : P →+* E.Q) := ι.comp (Subfield.inclusion Y.T.le₂)

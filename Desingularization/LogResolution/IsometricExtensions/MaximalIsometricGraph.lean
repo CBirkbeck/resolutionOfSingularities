@@ -6,13 +6,16 @@ namespace Desingularization.LogResolution.FiberSystems.MaximalIsometricGraph
 variable {E₁ E₂ : Type*} [NormedField E₁] [NormedField E₂] [IsUltrametricDist E₁]
   [IsUltrametricDist E₂]
 
+omit [IsUltrametricDist E₁] [IsUltrametricDist E₂] in
 lemma norm_fstHom_sub_eq_norm_sndHom_sub {A : Subfield E₁} {G : Subring (E₁ × E₂)} (hG : IsIsometricGraph A G) (c d : G) :
     ‖fstHom G c - fstHom G d‖ = ‖sndHom G c - sndHom G d‖ := by
   rw [← map_sub, ← map_sub]; exact (hG _ (c - d).2).1
 
+omit [IsUltrametricDist E₁] [IsUltrametricDist E₂] in
 lemma norm_fstHom_eq_norm_sndHom {A : Subfield E₁} {G : Subring (E₁ × E₂)} (hG : IsIsometricGraph A G) (c : G) :
     ‖fstHom G c‖ = ‖sndHom G c‖ := (hG _ c.2).1
 
+omit [IsUltrametricDist E₁] [IsUltrametricDist E₂] in
 lemma isComplete_range_fstHom_of_maximal [CompleteSpace E₁] [CompleteSpace E₂] {A : Subfield E₁}
     (hA : IsClosed (A : Set E₁)) {G : Subring (E₁ × E₂)} (hG : Maximal (IsIsometricGraph A) G) :
     IsComplete (Set.range (fstHom G)) := by
@@ -28,7 +31,7 @@ lemma isComplete_range_fstHom_of_maximal [CompleteSpace E₁] [CompleteSpace E�
     rw [← closure_subset_iff_isClosed]
     intro z hz
     exact h2 hz
-  haveI : CompleteSpace G := hcl.completeSpace_coe
+  have : CompleteSpace G := hcl.completeSpace_coe
   have hiso : Isometry (fstHom G) := Isometry.of_dist_eq fun c d => by
     rw [Subtype.dist_eq, Prod.dist_eq, dist_eq_norm, dist_eq_norm, dist_eq_norm]
     have := norm_fstHom_sub_eq_norm_sndHom_sub hG.prop c d
@@ -44,21 +47,21 @@ lemma norm_eval₂_eq_of_distinct_norm_terms {K : Type*} [CommRing K] (φ : K �
     ‖p.eval₂ φ b‖ = ‖p.eval₂ ψ y‖ := by
   have e : ∀ i, ‖φ (p.coeff i) * b ^ i‖₊ = ‖ψ (p.coeff i) * y ^ i‖₊ := fun i => by
     rw [← NNReal.coe_inj]; simp [h, hby]
-  rw [eval₂_eq_sum, eval₂_eq_sum, Polynomial.sum_def, Polynomial.sum_def, ← coe_nnnorm,
-    ← coe_nnnorm, IsUltrametricDist.nnnorm_sum_eq_sup_of_pairwise_ne,
-    IsUltrametricDist.nnnorm_sum_eq_sup_of_pairwise_ne]
+  rw [eval₂_eq_sum, eval₂_eq_sum, Polynomial.sum_def, Polynomial.sum_def, ← coe_nnNorm,
+    ← coe_nnNorm, IsUltrametricDist.nnNorm_sum_eq_sup_of_pairwise_ne,
+    IsUltrametricDist.nnNorm_sum_eq_sup_of_pairwise_ne]
   · simp only [e]
   · intro i hi j hj hij
     rw [← e, ← e]
     intro hh
-    exact hd i hi j hj hij (by rw [← coe_nnnorm, hh, coe_nnnorm])
+    exact hd i hi j hj hij (by rw [← coe_nnNorm, hh, coe_nnNorm])
   · intro i hi j hj hij hh
-    exact hd i hi j hj hij (by rw [← coe_nnnorm, hh, coe_nnnorm])
+    exact hd i hi j hj hij (by rw [← coe_nnNorm, hh, coe_nnNorm])
 
 lemma exists_pow_norm_eq_norm_fstHom_of_maximal {A : Subfield E₁} {G : Subring (E₁ × E₂)} (hG : Maximal (IsIsometricGraph A) G) (b : E₁)
     (hbA : b ∈ A) (hb : b ≠ 0) (y : E₂) (hy : ‖y‖ = ‖b‖) :
     ∃ n : ℕ, 0 < n ∧ ∃ c : G, ‖b‖ ^ n = ‖fstHom G c‖ := by
-  letI : Field G := (isField_of_maximal hG).toField
+  let : Field G := (isField_of_maximal hG).toField
   by_contra hc
   push Not at hc
   have hb0 : 0 < ‖b‖ := norm_pos_iff.2 hb

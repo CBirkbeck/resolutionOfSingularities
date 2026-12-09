@@ -42,6 +42,7 @@ variable {k : Type u} [CommRing k] {K K' : Type u} [Field K] [Algebra k K] [Fiel
   [IsScalarTower k K K'] {p : ℕ} [Fact p.Prime] {mt : ℕ} {t : Fin mt → k} {F₀ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.InvertibleBoundaryVariety k K 0 p t} {N : ℕ} {l : ℕ} {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀.toEquivariantBoundaryVariety l K'}
   {V : PointSpace k K'} {R : Subalgebra k K'}
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.RegularityAtChartPrime.toQuotient_mul_cancel_left_of_ne_zero [IsNoetherianRing k] (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) {a : D.c.A} (ha : a ≠ 0)
     {x y : D.c.S ⧸ Ideal.span {D.c.C.definingEquation p}} (h : D.c.fch.ι a * x = D.c.fch.ι a * y) : x = y := by
   have : IsNoetherianRing D.c.A := isNoetherianRing_of_fg D.c.chart.1

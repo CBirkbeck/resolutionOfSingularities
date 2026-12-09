@@ -151,8 +151,8 @@ theorem pow_not_mem_spanIn_nonUnitsIn (hB : SubalgebraSpecProperties k) {i : K �
       exact mul_mem_nonUnitsIn hB hR h2R hνp
   exact hbN.2 hbU
 
-theorem exists_isUnitIn_dominates_of_pow_not_mem_spanIn (hB : SubalgebraSpecProperties k) {i : K →ₐ[k] K'} {μ : K'} {R : Subalgebra k K'} {R₀ : Subalgebra k K}
-    (hμR : μ ∈ R) (hμ : μ ≠ 0) (hdom : Dominates R (R₀.map i))
+theorem exists_isUnitIn_dominates_of_pow_not_mem_spanIn (_ : SubalgebraSpecProperties k) {i : K →ₐ[k] K'} {μ : K'} {R : Subalgebra k K'} {R₀ : Subalgebra k K}
+    (hμR : μ ∈ R) (_ : μ ≠ 0) (hdom : Dominates R (R₀.map i))
     (hnot : ∀ n : ℕ, μ ^ n ∉ spanIn R (i '' nonUnitsIn R₀)) :
     ∃ G, G ∈ spec R ∧ IsUnitIn G μ ∧ Dominates G (R₀.map i) := by
   classical

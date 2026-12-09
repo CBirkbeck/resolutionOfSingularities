@@ -20,7 +20,7 @@ theorem isPureTranscendentalBasis_singleton (i : K →ₐ[k] K') (T : K') (h1 : 
   rw [e]
   exact h1.comp _ (fun a b _ => Subsingleton.elim a b)
 
-theorem pull_subset_and_exists_ne_zero_of_dominates (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) {J : Desingularization.LogRegularModels.IdealSheaf k K}
+theorem pull_subset_and_exists_ne_zero_of_dominates (_ : BirationalAlgebra.SubalgebraSpectrumProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) {J : Desingularization.LogRegularModels.IdealSheaf k K}
     (hJ : Desingularization.LogRegularModels.IsCoherentIdeal W J) {R R₁ : Subalgebra k K} (hR₁ : R₁ ∈ W) (hloc : BirationalAlgebra.IsLocalSubalgebra R) (hd : Desingularization.LogRegularModels.Dominates R R₁) :
     Desingularization.LogRegularModels.pullback W J R ⊆ R ∧ ∃ f ∈ Desingularization.LogRegularModels.pullback W J R, f ≠ 0 := by
   rw [hI.pull_at hW hR₁ hloc hd]
@@ -34,6 +34,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A B : Cubes.LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ} {s : Desingularization.LogRegularModels.IdealSheaf k A.K} {V : Desingularization.LogRegularModels.Model k A.K}
   {C : Desingularization.LogRegularModels.TorusInvariantPair k B.K B.j} {c : PresentationChain C C.X} {J' : Desingularization.LogRegularModels.IdealSheaf k B.K}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_subst_subst_of_isBallPresentationAt (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : BirationalAlgebra.NormalVarietyProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) (hNormBlowupChartDescription : BirationalAlgebra.NormalizedBlowupChartDescription k) (hDeformationExtension : DeformationExtensionProperties k)
     (hLogChartBallPresentation : LogChartBallPresentationProperties k) (hset : Cubes.IsBallLocalization A B i T N s V C c J') {z : Subalgebra k B.K} (hz : z ∈ C.X)
     {p : LocalPresentation k B.K} (hp : IsBallPresentationAt i A.uniformizerIdeal V ![T] T z p) {y : Subalgebra k A.K} (hy : y ∈ V)

@@ -30,6 +30,7 @@ variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {om : UntiltPointRel V
 
 theorem ComponentSetting.isNormalVariety (E : ComponentSetting F om W V T) : IsNormalVariety W := (E.hM.var E.hW).1
 
+omit [FaithfulSMul k K] in
 theorem inBall_mono {π : IdealSheaf k K} {U U' : PointSpace k K} (h : U' ⊆ U) {P Q : UntiltPoint Vp k K tt} {r : NNReal} {s : Bool}
     (hb : InBall (p := p) (π := π) (U := U') (AlgHom.id k K) P Q r s) :
     InBall (p := p) (π := π) (U := U) (AlgHom.id k K) P Q r s := by

@@ -17,6 +17,7 @@ section
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
   {h : ComponentSetting p K} [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH] (d : TraceLocalData h)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryGenerator_notMem_of_isPrime {bn : Fin d.C.r → ℕ} {uB : d.R} (hu : IsUnit uB) (hg : (⟨d.g, d.boundaryGenerator_mem_point⟩ : d.R) = uB * ∏ l, boundaryCoord d l ^ bn l)
     {P : Ideal d.R} (hP : P.IsPrime) (hx : ∀ m, bn m ≠ 0 → boundaryCoord d m ∉ P) : (⟨d.g, d.boundaryGenerator_mem_point⟩ : d.R) ∉ P := by
   rw [hg]
@@ -30,18 +31,23 @@ theorem boundaryGenerator_notMem_of_isPrime {bn : Fin d.C.r → ℕ} {uB : d.R} 
 
 abbrev coordinatePrime (l : Fin d.C.r) : Ideal d.R := (d.residueEquationIdeal l).comap d.residueRingHom
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem coordinatePrime_isPrime (l : Fin d.C.r) : (coordinatePrime d l).IsPrime := Ideal.IsPrime.comap _ (hK := d.residueBoundaryIdeal_isPrime l)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryCoord_componentIndex_mem_coordinatePrime (l : Fin d.C.r) : boundaryCoord d d.i ∈ coordinatePrime d l := by
   rw [coordinatePrime, d.comap_residueBoundaryIdeal]; exact Ideal.subset_span ⟨d.i, by simp, rfl⟩
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryCoord_mem_coordinatePrime (l : Fin d.C.r) : boundaryCoord d l ∈ coordinatePrime d l := by
   rw [coordinatePrime, d.comap_residueBoundaryIdeal]; exact Ideal.subset_span ⟨l, by simp, rfl⟩
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem boundaryCoord_notMem_coordinatePrime {l m : Fin d.C.r} (hmi : m ≠ d.i) (hml : m ≠ l) : boundaryCoord d m ∉ coordinatePrime d l := by
   rw [coordinatePrime, d.comap_residueBoundaryIdeal]
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.notMem_span_image_comp_inl d.regularParameters d.coordinates_mem_maximalIdeal d.span_range_coordinates_eq_maximalIdeal d.C.dim (S := {d.i, l}) (i := m) (by simp [hmi, hml])
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem localizationAt_le_of_nonUnitsIn_iff {P : Ideal d.R} {O' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hRO' : d.R ≤ O') {x : d.R}
     (hxP : x ∈ P) (hiff : ∀ z ∈ d.R, z ∈ nonUnitsIn O' ↔ z ∈ spanIn d.R {(x : K)}) : localizationAt d.R P ≤ O' := by
   apply Algebra.adjoin_le
@@ -63,6 +69,7 @@ section
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
   {h : ComponentSetting p K} [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH] (d : TraceLocalData h)
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem mem_residueEquationIdeal_of_mem_allDivisorsIdeal (hSX : d.residuePoint ∈ h.FH.X) {bn : Fin d.C.r → ℕ} {uB : d.R} (hu : IsUnit uB)
     (hg : (⟨d.g, d.boundaryGenerator_mem_point⟩ : d.R) = uB * ∏ l, boundaryCoord d l ^ bn l) (hbi : bn d.i = 0) {l : Fin d.C.r} (hli : l ≠ d.i)
     (hbl : bn l = 0) {b : d.residuePoint} (hb : (b : h.KH) ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal (traceDivisors h.F h.D h.O h.ρ) d.residuePoint) : b ∈ d.residueEquationIdeal l := by

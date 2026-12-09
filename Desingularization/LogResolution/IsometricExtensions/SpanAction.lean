@@ -168,7 +168,7 @@ noncomputable def FiniteSumRep.twistedValue (g : P ≃ₐ[k] P) (ρ : FiniteSumR
 
 lemma sum_smul_mem_spanRange {ι : Type} [Fintype ι] (c : ι → P) (h : ι → L) :
     ∑ i, c i • Ψ (h i) ∈ spanRange Ψ :=
-  Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (mem_spanRange Ψ _)
+  Submodule.sum_mem _ fun _ _ => Submodule.smul_mem _ _ (mem_spanRange Ψ _)
 
 lemma exists_toSeries_eq {x : MvPowerSeries (Fin m) P} (hx : x ∈ spanRange Ψ) : ∃ ρ : FiniteSumRep L P, ρ.toSeries Ψ = x := by
   induction hx using Submodule.span_induction with
@@ -215,7 +215,7 @@ noncomputable def spanAction (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (g : P �
 lemma spanAction_toSeries (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h)) {g : P ≃ₐ[k] P} (hg : PreservesSupNorm Ψ g) (ρ : FiniteSumRep L P) :
     spanAction Ψ g (ρ.toSeries Ψ) = ρ.twistedValue Ψ g := by
   have hx : ∃ ρ' : FiniteSumRep L P, ρ'.toSeries Ψ = ρ.toSeries Ψ := ⟨ρ, rfl⟩
-  rw [spanAction, dif_pos hx]
+  rw [spanAction, dite_eq_left hx]
   exact twistedValue_eq_of_toSeries_eq hb hg (Classical.choose_spec hx)
 
 lemma spanAction_sum_smul (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h)) {g : P ≃ₐ[k] P} (hg : PreservesSupNorm Ψ g) {ι : Type}
@@ -227,6 +227,7 @@ lemma spanAction_sum_smul (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.
   rwa [Equiv.sum_comp e.symm (fun i => g (c i) • Ψ (h i)),
     Equiv.sum_comp e.symm (fun i => c i • Ψ (h i))] at h1
 
+omit [IsUltrametricDist P] in
 lemma spanAction_mem_spanRange {g : P ≃ₐ[k] P} (x : MvPowerSeries (Fin m) P) : spanAction Ψ g x ∈ spanRange Ψ := by
   unfold spanAction; split_ifs
   · exact sum_smul_mem_spanRange Ψ _ _
@@ -285,12 +286,15 @@ lemma spanAction_C (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoun
     intro b; simp [smul_eq_C_mul]
   rw [e, spanAction_sum_smul hb hg (fun _ => a) (fun _ => (1 : L)), e]
 
+omit [IsUltrametricDist P] in
 lemma preservesSupNorm_mul {g₁ g₂ : P ≃ₐ[k] P} (h₁ : PreservesSupNorm Ψ g₁) (h₂ : PreservesSupNorm Ψ g₂) : PreservesSupNorm Ψ (g₁ * g₂) := by
   intro r c h
   rw [← h₂ r c h, ← h₁ r (fun s => g₂ (c s)) h]; rfl
 
-lemma preservesSupNorm_one : PreservesSupNorm Ψ (1 : P ≃ₐ[k] P) := fun r c h => rfl
+omit [IsUltrametricDist P] in
+lemma preservesSupNorm_one : PreservesSupNorm Ψ (1 : P ≃ₐ[k] P) := fun _ _ _ => rfl
 
+omit [IsUltrametricDist P] in
 lemma preservesSupNorm_inv {g : P ≃ₐ[k] P} (hg : PreservesSupNorm Ψ g) : PreservesSupNorm Ψ g⁻¹ := by
   intro r c h
   have := hg r (fun s => g⁻¹ (c s)) h
@@ -307,6 +311,7 @@ lemma spanAction_one (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBo
   obtain ⟨⟨r, c, h⟩, rfl⟩ := exists_toSeries_eq Ψ hx
   rw [spanAction_toSeries hb preservesSupNorm_one]; rfl
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_sum_smul {η : L →ₐ[k] P} (hc : ∀ h, constantCoeff (Ψ h) = η h) {ι : Type} [Fintype ι]
     (c : ι → P) (h : ι → L) : constantCoeff (∑ i, c i • Ψ (h i)) = ∑ i, c i * η (h i) := by
   simp [map_sum, hc]

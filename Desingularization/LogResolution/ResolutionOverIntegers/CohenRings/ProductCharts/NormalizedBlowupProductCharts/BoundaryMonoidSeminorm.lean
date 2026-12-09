@@ -47,6 +47,7 @@ variable {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [IsL
 variable {red : Λ →+* kb} {mt : ℕ} {t : Fin mt → Λ} {KV : Type u} [Field KV] [Algebra Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j} {V : PointSpace Λ KV}
   {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om : UntiltPointRel Vp Λ KV t}
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem seminorm_ne_zero_of_mem_boundaryMonoid (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) (ζ : yy.A.Point) (z : TubeTiltPoint Vp yy.A)
     (hζ : ζ ∈ yy.A.F.tube yy.A.space) (hzw : LiesOverSeminormPoint z.1 ζ) {R' : Subalgebra kb yy.A.K} (hc : ζ.HasCenterOn R')
     (hπ : yy.A.boundaryIdeal R' = Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spanIn R' {yy.ib (∏ a, yy.tiltData.tiltCoord a ^ yy.tiltData.α a)}) :
@@ -77,6 +78,7 @@ theorem seminorm_ne_zero_of_mem_boundaryMonoid (yy : TiltFrame Vp Λ kb red F V 
   rw [toFun_pow ζ hgR n] at hzero
   exact hvg (pow_eq_zero_iff'.1 hzero).1
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_lt_one_seminorm_le_of_mem_boundaryIdeal (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) (z : TubeTiltPoint Vp yy.A) {R' : Subalgebra kb yy.A.K}
     (hgR : yy.ib (∏ a, yy.tiltData.tiltCoord a ^ yy.tiltData.α a) ∈ R')
     (hπ : yy.A.boundaryIdeal R' = Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spanIn R' {yy.ib (∏ a, yy.tiltData.tiltCoord a ^ yy.tiltData.α a)})

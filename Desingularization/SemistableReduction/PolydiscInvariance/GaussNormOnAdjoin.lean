@@ -24,7 +24,7 @@ theorem exists_coeffsIn_eval₂_eq_of_mem_adjoin (S : Subalgebra k K) (i : K →
       · exact hf
       · exact S.zero_mem
     · refine ⟨MvPolynomial.X a, fun d => ?_, by simp⟩
-      rw [MvPolynomial.coeff_X']
+      rw [MvPolynomial.coeff_X]
       split_ifs
       · exact S.one_mem
       · exact S.zero_mem

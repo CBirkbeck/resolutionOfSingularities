@@ -69,7 +69,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       show (ŵ (Sum.inl i) : K') ∈ X'.F.G.pc (0 + -(∑ i', aB i i' • 𝒢'.wt i'))
       rw [hŵ, hwt]; exact hwBd i)
     (fun i hi => (hwB i hi).trans (congrArg _ (hŵ (Sum.inl i)).symm))
-    (fun i' => (congrFun hαe i').trans ((hα i').trans (if_neg (Finset.notMem_empty _))).symm) av (fun b i hi => hav0 b i (hxs ▸ hi))
+    (fun i' => (congrFun hαe i').trans ((hα i').trans (ite_eq_right (Finset.notMem_empty _))).symm) av (fun b i hi => hav0 b i (hxs ▸ hi))
     (fun b => ŵ (Sum.inr b)) (fun b => hŵU _) (fun b => (hwv b).trans (congrArg _ (hŵ (Sum.inr b)).symm))
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses

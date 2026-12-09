@@ -11,15 +11,18 @@ namespace UntiltNormSpan
 
 variable (V : PerfectCompleteValuation p O)
 
+omit [CharP O p] [PerfectRing O p] in
 lemma span_singleton_le_span_pair (ξ : WittVector p O) (d : O) :
     Ideal.span {ξ} ≤ Ideal.span ({WittVector.teichmuller p d, ξ} : Set (WittVector p O)) :=
   Ideal.span_mono (by simp)
 
+omit [CharP O p] [PerfectRing O p] in
 lemma teichmuller_mem_span_pair (ξ : WittVector p O) (d : O) :
     WittVector.teichmuller p d ∈
       Ideal.span ({WittVector.teichmuller p d, ξ} : Set (WittVector p O)) :=
   Ideal.subset_span (by simp)
 
+omit [CharP O p] [PerfectRing O p] in
 lemma right_mem_span_pair (ξ : WittVector p O) (d : O) :
     ξ ∈ Ideal.span ({WittVector.teichmuller p d, ξ} : Set (WittVector p O)) :=
   Ideal.subset_span (by simp)
@@ -29,6 +32,7 @@ lemma untiltNorm_le_of_mem_span {ξ x : WittVector p O} {d : O}
     untiltNorm V ξ x ≤ V.v d :=
   csInf_le (OrderBot.bddBelow _) ⟨d, h, rfl⟩
 
+omit [CharP O p] [PerfectRing O p] in
 lemma mem_span_teichmuller_of_sub_mul_mem {ξ x w : WittVector p O} {c : O}
     (hx : x - WittVector.teichmuller p c * w ∈ Ideal.span {ξ}) :
     x ∈ Ideal.span ({WittVector.teichmuller p c, ξ} : Set (WittVector p O)) := by

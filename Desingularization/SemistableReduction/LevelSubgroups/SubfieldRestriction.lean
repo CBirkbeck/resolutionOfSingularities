@@ -60,6 +60,7 @@ lemma apply_levelCoord_of_isInducedBy (hK : Y.Kj = U.K') {δ : U.AA ≃+* U.AA} 
   · rw [coe_ofBoundedBaseSeries, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X]
   · exact Y.uj_eq i _ (by rw [coe_ofBoundedBaseSeries, ← X_castLE_eq_extendVars_X])
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma levelCoord_eq_seriesEvaluation_X (i : Fin j) : (Y.uj i : P) = Y.ξ (ofBoundedBaseSeries Y (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X (σ := Fin j) (E := Y.P₀) i)) :=
   Y.uj_eq i _ (by rw [coe_ofBoundedBaseSeries, ← X_castLE_eq_extendVars_X])
 

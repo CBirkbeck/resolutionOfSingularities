@@ -54,6 +54,7 @@ theorem laurentExponent_of_ne (Z : LaterGaussExtension Y) (j : Fin Z.m) (d : Fin
     (h0 : l ≠ 0) (hj : l ≠ j.succ) : laurentExponent Z j d n w l = d l := by
   simp [laurentExponent, h0, hj]
 
+omit [IsUltrametricDist Ω] in
 theorem laurentMonomial_single {M : ℕ} (x : Fin M → Ω) (l₀ : Fin M) (z : ℤ) :
     Desingularization.SemistableReduction.OneParameterFlows.GaussSeries.laurentMonomial x (fun l => if l = l₀ then z else 0) = x l₀ ^ z := by
   rw [Desingularization.SemistableReduction.OneParameterFlows.GaussSeries.laurentMonomial, Finset.prod_eq_single l₀]
@@ -74,13 +75,14 @@ theorem pow_mul_laurentMonomial_laurentExponent (Z : LaterGaussExtension Y) (j :
   field_simp
   ring
 
+omit [IsUltrametricDist Ω] in
 theorem prod_fin_two_pow (t ω : Ω) (g : Fin 2 →₀ ℕ) : ∏ i, ![t, ω] i ^ g i = t ^ g 0 * ω ^ g 1 := by
   rw [Fin.prod_univ_two]; rfl
 
 theorem finsupp_fin_two_ext {g g' : Fin 2 →₀ ℕ} (h0 : g 0 = g' 0) (h1 : g 1 = g' 1) : g = g' :=
   Finsupp.ext fun i => by fin_cases i; exacts [h0, h1]
 
-theorem exists_hasSum_expansion_scaledSecondExtension [CompleteSpace Ω] (hL : HenselianValuesMemHenselization k Ω) (hk : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1)
+theorem exists_hasSum_expansion_scaledSecondExtension [CompleteSpace Ω] (hL : HenselianValuesMemHenselization k Ω) (_ : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1)
     (Z : LaterGaussExtension Y) {j : Fin Z.m} (hj : Z.r j = Y.ru) (c : Fin X.e → Polynomial k) (b : chartSubring X.C₁) :
     ∃ γ : (Fin 2 →₀ ℕ) → Ω, (∀ g, γ g ∈ closure (K : Set Ω)) ∧ Tendsto γ cofinite (𝓝 0) ∧
       HasSum (fun g => γ g * (secondNormalizerRatio Y ^ g 0 * gaussVariableDivParameter Z j ^ g 1)) (scaledSecondExtension Y (polynomialConstants Z j c) b) ∧
@@ -153,7 +155,7 @@ theorem exists_hasSum_expansion_scaledSecondExtension [CompleteSpace Ω] (hL : H
   have key := norm_term_le_norm_sum_of_hasSum (Desingularization.SemistableReduction.FormalFlows.TowerExtensions.isGaussTuple_variables Z) (cons_parameterNorm_gaussRadii_pos Z) cc ee hc ht (fun _ => 0) hs () g₀ hu
   simp only [Finset.sum_const_zero, norm_zero] at key
   have h2 : cc () g₀ * Desingularization.SemistableReduction.OneParameterFlows.GaussSeries.laurentMonomial (parameterAndGaussVariables Z) (ee () g₀) = 0 := norm_le_zero_iff.1 key
-  simp only [cc, ee, hmono, if_pos (And.intro hg₀0 hg₀1)] at h2
+  simp only [cc, ee, hmono, ite_eq_left (And.intro hg₀0 hg₀1)] at h2
   exact (mul_eq_zero.1 h2).resolve_right (pow_ne_zero _ (by rw [← norm_ne_zero_iff, hω]; exact one_ne_zero))
 
 theorem sum_scaledSecondExtension_mul_prod_variables_ne_zero [CompleteSpace Ω] (hL : HenselianValuesMemHenselization k Ω) (hk : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1)

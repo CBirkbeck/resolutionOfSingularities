@@ -34,11 +34,13 @@ noncomputable def closedRelationIdeal (ι : F →+* P) (x' : Fin M' → P) : Ide
 instance instIsClosedClosedRelationIdeal : IsClosed (closedRelationIdeal ι x' : Set (TateAlgebra (Fin M') F)) := by
   rw [closedRelationIdeal, Ideal.coe_closure]; exact isClosed_closure
 
+omit [CompleteSpace F] [IsUltrametricDist P] [CompleteSpace P] in
 lemma ofPolynomial_mem_closedRelationIdeal {Q : MvPolynomial (Fin M') F} (hQ : MvPolynomial.eval₂ ι x' Q = 0) :
     ofPolynomial Q ∈ closedRelationIdeal ι x' :=
   show ofPolynomial Q ∈ ((closedRelationIdeal ι x' : Ideal _) : Set (TateAlgebra (Fin M') F)) by
     rw [closedRelationIdeal, Ideal.coe_closure]; exact subset_closure (Ideal.subset_span ⟨Q, hQ, rfl⟩)
 
+omit [CompleteSpace F] in
 lemma tateEval_tateConst {R : Type u} [NormedCommRing R] [IsUltrametricDist R] {σ : Type} (φ : F →+* R)
     (w : σ → R) (c : F) : tateEval φ w (tateConst c) = φ c := by
   have := tateEval_ofPolynomial (φ := φ) (w := w) (MvPolynomial.C c)
@@ -61,20 +63,23 @@ def VanishesOnRestrictedRelations (ι : F →+* P) (x : Fin M → P) (G : Fin s 
       (∀ l, ‖MvPolynomial.eval₂ φ z (G l)‖ ≤ ε) →
       ∀ c : MvPowerSeries (Fin M) F, Desingularization.NonarchimedeanAnalysis.IsRestricted c → evalSeries ι x c = 0 → evalSeries φ z c = 0
 
+omit [CompleteSpace F] in
 lemma tateEval_tateConst_ofPolynomial_eq_bind₁ (ℓ : Fin M → MvPolynomial (Fin M') F) (Q : MvPolynomial (Fin M) F) :
-    tateEval tateConst (fun a => ofPolynomial (ℓ a)) (ofPolynomial Q) = (ofPolynomial (MvPolynomial.bind₁ ℓ Q) : TateAlgebra (Fin M') F) := by
+    tateEval tateConst (fun a => ofPolynomial (ℓ a)) (ofPolynomial Q) = (ofPolynomial (MvPolynomial.aeval ℓ Q) : TateAlgebra (Fin M') F) := by
   rw [tateEval_ofPolynomial]
-  change _ = MvPolynomial.eval₂Hom tateConst tateX (MvPolynomial.bind₁ ℓ Q)
-  rw [MvPolynomial.eval₂Hom_bind₁]; rfl
+  change _ = MvPolynomial.eval₂Hom tateConst tateX (MvPolynomial.aeval ℓ Q)
+  rw [MvPolynomial.map_aeval, MvPolynomial.algebraMap_eq, MvPolynomial.eval₂Hom_comp_C]; rfl
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsUltrametricDist P] [CompleteSpace P] in
 lemma eval₂_bind₁ (ℓ : Fin M → MvPolynomial (Fin M') F) (hℓ : ∀ a, MvPolynomial.eval₂ ι x' (ℓ a) = x a)
     (Q : MvPolynomial (Fin M) F) :
-    MvPolynomial.eval₂ ι x' (MvPolynomial.bind₁ ℓ Q) = MvPolynomial.eval₂ ι x Q := by
-  change MvPolynomial.eval₂Hom ι x' (MvPolynomial.bind₁ ℓ Q) = _
-  rw [MvPolynomial.eval₂Hom_bind₁]
+    MvPolynomial.eval₂ ι x' (MvPolynomial.aeval ℓ Q) = MvPolynomial.eval₂ ι x Q := by
+  change MvPolynomial.eval₂Hom ι x' (MvPolynomial.aeval ℓ Q) = _
+  rw [MvPolynomial.map_aeval, MvPolynomial.algebraMap_eq, MvPolynomial.eval₂Hom_comp_C]
   simp only [MvPolynomial.coe_eval₂Hom, hℓ]
 
 set_option maxHeartbeats 1600000 in
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_tateEval_ofPolynomial_eq_zero_of_tateEval_eq_zero (π : TateAlgebra (Fin M') F →+* R) (hπn : ∀ r, ‖π r‖ ≤ ‖r‖) (hπc : Continuous π)
     (hπJ : ∀ A, MvPolynomial.eval₂ ι x' A = 0 → π (ofPolynomial A) = 0)
     (G : Fin s → MvPolynomial (Fin M) F) (ε : ℝ) (hRestrictedRelationsTransfer : VanishesOnRestrictedRelations ι x G ε)
@@ -88,7 +93,7 @@ lemma map_tateEval_ofPolynomial_eq_zero_of_tateEval_eq_zero (π : TateAlgebra (F
   have hφ' : ∀ c, ‖(π.comp tateConst) c‖ ≤ ‖c‖ := fun c => (hπn _).trans (hC c)
   have hz : ∀ a, ‖(π ∘ fun a => ofPolynomial (ℓ a)) a‖ ≤ 1 := fun a => (hπn _).trans (hℓ1 a)
   have hπpoly : ∀ Q : MvPolynomial (Fin M) F, MvPolynomial.eval₂ (π.comp tateConst)
-      (π ∘ fun a => ofPolynomial (ℓ a)) Q = π (ofPolynomial (MvPolynomial.bind₁ ℓ Q)) := by
+      (π ∘ fun a => ofPolynomial (ℓ a)) Q = π (ofPolynomial (MvPolynomial.aeval ℓ Q)) := by
     intro Q
     rw [← tateEval_tateConst_ofPolynomial_eq_bind₁, tateEval_ofPolynomial, MvPolynomial.eval₂_comp_left]
   have h := hRestrictedRelationsTransfer R (π.comp tateConst) (π ∘ fun a => ofPolynomial (ℓ a)) hφ' h1R hz
@@ -97,7 +102,7 @@ lemma map_tateEval_ofPolynomial_eq_zero_of_tateEval_eq_zero (π : TateAlgebra (F
       exact hπJ _ (by rw [eval₂_bind₁ ℓ hℓ, hGk]))
     (fun l => by
       obtain ⟨L, hL1, hL2⟩ := hG l
-      have h0 := hπJ (MvPolynomial.bind₁ ℓ (G l) - L) (by
+      have h0 := hπJ (MvPolynomial.aeval ℓ (G l) - L) (by
         rw [MvPolynomial.eval₂_sub, eval₂_bind₁ ℓ hℓ, hL2, sub_self])
       rw [map_sub, map_sub, sub_eq_zero] at h0
       rw [hπpoly, h0]
@@ -107,7 +112,8 @@ lemma map_tateEval_ofPolynomial_eq_zero_of_tateEval_eq_zero (π : TateAlgebra (F
   exact h
 
 set_option maxHeartbeats 1600000 in
-lemma map_eq_zero_of_tateEval_eq_zero (π : TateAlgebra (Fin M') F →+* R) (hπn : ∀ r, ‖π r‖ ≤ ‖r‖) (hπc : Continuous π)
+omit [CompleteSpace R] in
+lemma map_eq_zero_of_tateEval_eq_zero (π : TateAlgebra (Fin M') F →+* R) (_ : ∀ r, ‖π r‖ ≤ ‖r‖) (hπc : Continuous π)
     (hπJ : ∀ A, MvPolynomial.eval₂ ι x' A = 0 → π (ofPolynomial A) = 0)
     (hι : ∀ c, ‖ι c‖ ≤ ‖c‖) (hx : ∀ a, ‖x a‖ ≤ 1)
     (ℓ : Fin M → MvPolynomial (Fin M') F) (hℓ : ∀ a, MvPolynomial.eval₂ ι x' (ℓ a) = x a)
@@ -144,7 +150,7 @@ lemma map_eq_zero_of_tateEval_eq_zero (π : TateAlgebra (Fin M') F →+* R) (hπ
     rw [← tateEvalRingHom_apply hC norm_one_le hℓ1, map_sub, map_sub, sub_eq_zero, tateEvalRingHom_apply,
       tateEvalRingHom_apply, tateEval_tateConst_ofPolynomial_eq_bind₁] at k1
     rw [k1]
-    have h0 := hπJ (MvPolynomial.bind₁ ℓ (q b) - MvPolynomial.X b) (by
+    have h0 := hπJ (MvPolynomial.aeval ℓ (q b) - MvPolynomial.X b) (by
       rw [MvPolynomial.eval₂_sub, eval₂_bind₁ ℓ hℓ, hq, MvPolynomial.eval₂_X, sub_self])
     rw [map_sub, map_sub, sub_eq_zero] at h0
     rw [h0, show (ofPolynomial (MvPolynomial.X b) : TateAlgebra (Fin M') F) = tateX b from MvPolynomial.eval₂_X _ _ _]

@@ -27,7 +27,7 @@ theorem thetaPushAdditive_of_transitionAddGaussClose (hB : IsLargeHahnField k Ω
   have hn : ∀ i, ‖Fin.append c' c'' i‖ = 1 := fun i => by
     have := hG.1 i
     have h2 : ‖Fin.append c' c'' i‖₊ = 1 := this
-    rw [← coe_nnnorm, h2]; rfl
+    rw [← coe_nnNorm, h2]; rfl
   have hc'le : ∀ i, ‖c' i‖ ≤ 1 := fun i => by simpa using (hn (Fin.castAdd X.e i)).le
   have hc''le : ∀ i, ‖c'' i‖ ≤ 1 := fun i => by
     have := (hn (Fin.natAdd X.e i)).le

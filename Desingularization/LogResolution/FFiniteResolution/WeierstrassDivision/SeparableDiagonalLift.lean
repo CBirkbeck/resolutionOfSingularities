@@ -12,6 +12,7 @@ variable {C N Nh : Type u} [NormedField C] [NormedField N] [NormedAlgebra C N]
   [IsUltrametricDist N] [CompleteSpace N]
   [NormedField Nh] [IsUltrametricDist Nh] [CompleteSpace Nh] [IsAlgClosed Nh]
 
+omit [CompleteSpace Nh] in
 theorem exists_tensorSpectrum_lift_of_mem_separableDiagonalLocus (p : ℕ) [Fact p.Prime] [CharP C p] (hAmb : Desingularization.NonarchimedeanAnalysis.ExistsIsometricCompleteAlgClosed.{u}) (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u})
     (hnt : ∃ c : C, 1 < ‖c‖)
     (j : N →+* Nh) (hj : ∀ x, ‖j x‖ = ‖x‖) (x : N ⊗[C] N → ℝ) (hx : x ∈ separableDiagonalLocus C N) :
@@ -38,7 +39,7 @@ theorem exists_tensorSpectrum_lift_of_mem_separableDiagonalLocus (p : ℕ) [Fact
     simp only [ι₁, ι₂, RingHom.comp_apply, Algebra.TensorProduct.includeLeftRingHom_apply,
       AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.includeRight_apply, h0]
   obtain ⟨S₁, _, _, _, _, f₁, f₂, hf₁, hf₂, hf⟩ := hAm N Nh Ω j ι₁ (fun a => ⟨hj a, hι₁ a⟩)
-  letI : Algebra N Nh := j.toAlgebra
+  let : Algebra N Nh := j.toAlgebra
   let D0 := algebraicClosure N Nh
   have : IsAlgClosed D0 := IsAlgClosure.isAlgClosed N
   obtain ⟨ρ, hρN, hρC⟩ := Desingularization.NonarchimedeanAnalysis.LinearDisjointness.exists_ringHom_extend_eq_on_isAlgebraic (C := C) (N := N) (E := D0) (S := S₁) p
@@ -47,7 +48,7 @@ theorem exists_tensorSpectrum_lift_of_mem_separableDiagonalLocus (p : ℕ) [Fact
       rw [← hι a ha]
       exact RingHom.congr_fun hf a)
   obtain ⟨c2, hc2⟩ := hnt
-  letI : NontriviallyNormedField N := NontriviallyNormedField.ofNormNeOne
+  let : NontriviallyNormedField N := NontriviallyNormedField.ofNormNeOne
     ⟨algebraMap C N c2, by rw [ne_eq, ← norm_eq_zero, norm_algebraMap']; linarith,
       by rw [norm_algebraMap']; exact hc2.ne'⟩
   have hρiso : ∀ e : D0, ‖ρ e‖ = ‖(e : Nh)‖ := by
@@ -78,11 +79,11 @@ theorem exists_tensorSpectrum_lift_of_mem_separableDiagonalLocus (p : ℕ) [Fact
   have hagree0 : Set.EqOn σ₁ h₁ (relativeAlgebraicClosure (C := C) j : Set Nh) := by
     intro e he
     rw [SetLike.mem_coe, mem_relativeAlgebraicClosure_iff] at he
-    letI : Algebra C Nh := algebraOfEmbedding (C := C) j
+    let : Algebra C Nh := algebraOfEmbedding (C := C) j
     have : IsScalarTower C N Nh := IsScalarTower.of_algebraMap_eq fun _ => rfl
     have heN : IsAlgebraic N e := he.tower_top N
     let e' : D0 := ⟨e, mem_algebraicClosure_iff.mpr heN⟩
-    letI : Algebra C D0 := ((algebraMap N D0).comp (algebraMap C N)).toAlgebra
+    let : Algebra C D0 := ((algebraMap N D0).comp (algebraMap C N)).toAlgebra
     let ι : D0 →ₐ[C] Nh := { algebraMap D0 Nh with commutes' := fun _ => rfl }
     have he' : IsAlgebraic C e' := (isAlgebraic_algHom_iff ι Subtype.val_injective).mp he
     have h1 := hρC e' he'
@@ -95,7 +96,7 @@ theorem exists_tensorSpectrum_lift_of_mem_separableDiagonalLocus (p : ℕ) [Fact
     have hc1 : Continuous σ₁ := (AddMonoidHomClass.isometry_of_norm σ₁ hσ₁).continuous
     have hc2 : Continuous h₁ := (AddMonoidHomClass.isometry_of_norm h₁ hh₁).continuous
     exact hagree0.closure hc1 hc2 hs
-  letI : Algebra (topologicalClosureAlgebraicClosure (C := C) j) S₂ := (σ₁.comp (topologicalClosureAlgebraicClosure (C := C) j).subtype).toAlgebra
+  let : Algebra (topologicalClosureAlgebraicClosure (C := C) j) S₂ := (σ₁.comp (topologicalClosureAlgebraicClosure (C := C) j).subtype).toAlgebra
   let A₁ : Nh →ₐ[topologicalClosureAlgebraicClosure (C := C) j] S₂ := { σ₁ with commutes' := fun _ => rfl }
   let A₂ : Nh →ₐ[topologicalClosureAlgebraicClosure (C := C) j] S₂ := { h₁ with commutes' := fun s => (hagree s s.2).symm }
   let Φ := Algebra.TensorProduct.productMap A₁ A₂
@@ -107,8 +108,7 @@ theorem exists_tensorSpectrum_lift_of_mem_separableDiagonalLocus (p : ℕ) [Fact
   show ‖Φ (tensorProductMap j z)‖ = x z
   rw [← hψ, ← he₀, ← hf₂, ← hh₂]
   congr 1
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b =>
     rw [tensorProductMap_tmul]

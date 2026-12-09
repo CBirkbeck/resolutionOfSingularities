@@ -83,7 +83,7 @@ end
 section
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.IdealNormEquality.exp_pow_eq_exp_mul (L : ℝ) (n : ℕ) : Real.exp L ^ n = Real.exp (n * L) := by
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.IdealNormEquality.pow_sixteen_mul_le_max_of_neg_one_eighth_lt_log {x : ℝ} (hx : 0 < x) (h : -1/8 < Real.log x) :
     x ^ 16 * Real.exp (-1) ^ 4 ≤ Real.exp (-1) * max (x ^ 32) (Real.exp (-1) ^ 16) := by
@@ -123,6 +123,7 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable (V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F) (i : ℕ)
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [Fact (BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.IdealNormEquality.restrictAlong_liesOver_restrictToSubfield {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) {P : UntiltPoint V k D.K₂ tt} {w₂ : LocalSeminorm k D.K₂} (hO : P.LiesOver w₂) :
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.BallRestriction.restrictAlong (restrictionHom D) P).LiesOver (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := T.Kf (i+1)) (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := T.Kf (i+2)) w₂)) := by
   refine ⟨?_, fun f => ?_⟩

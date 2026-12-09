@@ -10,6 +10,7 @@ universe u
 
 variable {k K K' : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_mapCoeffs_taylor_eq_subst (hB : SubalgebraSpecProperties k) (hNF : NormalizationFinite k) (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k) (hK : PreservationProperties k) (hBallTranslationProperties : BallTranslationProperties k)
     (hST : TaylorSubstitutionOfLogSubmersive k) (i : K →ₐ[k] K') {ι : Type} [Fintype ι] (v : ι → K') (N : ι → ℕ) (R : Subalgebra k K)
     (π : IdealSheaf k K) (g : K) (π' : IdealSheaf k K') (hQ : IsCubeVariables i v N) (hR : IsPoint R) (hg : g ∈ R) (hg0 : g ≠ 0)
@@ -60,7 +61,7 @@ theorem exists_mapCoeffs_taylor_eq_subst (hB : SubalgebraSpecProperties k) (hNF 
             rw [hψg, mul_pow, ← map_pow, div_eq_mul_inv, map_mul]; ring
       rw [he]
       exact hasCoeffsIn_C_mul R' (hgv a) (hasCoeffsIn_pow R' hmapu _)
-  have hKq : ∀ f ∈ cubeAlgebra i A₀ g v N, HasCoeffsIn (R' : Set K') (ψ f) := fun f hf => hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) ψ hgen f hf
+  have hKq : ∀ f ∈ cubeAlgebra i A₀ g v N, HasCoeffsIn (R' : Set K') (ψ f) := fun f hf => hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)))) ψ hgen f hf
   have hKeep : Preserves ψ (R' : Set K') :=
     hBallTranslationProperties.into ψ (cubeAlgebra i A₀ g v N) R' R' hψm hR' (isFractionSubalgebra_cubeAlgebra i A₀ g v N hQ hA₀.2.1) hKq hspec le_rfl
   have hs : ∀ f ∈ spanIn R' {i g}, HasCoeffsIn (spanIn R' {i g}) (ψ f) := by

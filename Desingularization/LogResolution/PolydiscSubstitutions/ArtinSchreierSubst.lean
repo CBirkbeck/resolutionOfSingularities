@@ -34,7 +34,7 @@ theorem exists_norm_coeff_eq_one_and_coeff_one_ne_zero {q e : PowerSeries P} {γ
       rw [he₁, ← zero_add 1, PowerSeries.coeff_succ_X_mul, PowerSeries.coeff_zero_eq_constantCoeff_apply]
     rw [← hR0, he1, PowerSeries.coeff_zero_eq_constantCoeff_apply, ← map_mul, ← PowerSeries.coeff_zero_eq_constantCoeff_apply,
       ← PowerSeries.coeff_succ_X_mul, zero_add, ← mul_assoc, ← he₁, this, map_sub, PowerSeries.coeff_X_pow,
-      PowerSeries.coeff_C_mul, PowerSeries.coeff_X, if_neg (Ne.symm hp1)]
+      PowerSeries.coeff_C_mul, PowerSeries.coeff_X, ite_eq_right (Ne.symm hp1)]
     simp
   refine ⟨?_, fun h0 => ?_⟩
   · by_contra hne
@@ -42,7 +42,7 @@ theorem exists_norm_coeff_eq_one_and_coeff_one_ne_zero {q e : PowerSeries P} {γ
     have hlt : ∀ n, ‖PowerSeries.coeff n e‖ < 1 := fun n =>
       lt_of_le_of_ne ((coeffNormLeOne_powerSeries_iff e).1 he n) (hne n)
     have hcp := congrArg (PowerSeries.coeff p) hu
-    rw [map_sub, PowerSeries.coeff_X_pow_self, PowerSeries.coeff_C_mul, PowerSeries.coeff_X, if_neg hp1, mul_zero, sub_zero,
+    rw [map_sub, PowerSeries.coeff_X_pow_self, PowerSeries.coeff_C_mul, PowerSeries.coeff_X, ite_eq_right hp1, mul_zero, sub_zero,
       PowerSeries.coeff_mul] at hcp
     obtain ⟨x, -, hx⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty
       (⟨(0, p), by simp⟩ : (Finset.HasAntidiagonal.antidiagonal p : Finset (ℕ × ℕ)).Nonempty)
@@ -58,6 +58,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] (p : ℕ) [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] in
 theorem exists_subst_eq_of_artinSchreier_eq {π c β ρ γ κ : P} {H g q e y : PowerSeries P} {B : ℝ}
     (hπ : π ≠ 0) (hc : c * π ^ p = 1) (hρ0 : ρ ≠ 0) (hρ : ρ ^ p = β) (hγ : γ * β = ρ)
     (hγ1 : ‖γ‖ < 1) (hB : 0 ≤ B) (hg : ∀ n, ‖PowerSeries.coeff n g‖ ≤ B) (hq : CoeffNormLeOne q)
@@ -72,8 +73,8 @@ theorem exists_subst_eq_of_artinSchreier_eq {π c β ρ γ κ : P} {H g q e y : 
     (hxeq : x ^ p - MvPowerSeries.C (i π ^ (p - 1)) * x = PowerSeries.subst f (PowerSeries.map i H)) :
     ∃ θ : MvPowerSeries σ Q, CoeffNormLeOne θ ∧ MvPowerSeries.constantCoeff θ = 0 ∧
       PowerSeries.subst θ (PowerSeries.map i e) = f ∧ PowerSeries.subst θ (PowerSeries.map i y) = x := by
-  haveI : CharP Q p := charP_of_injective_ringHom i.injective p
-  haveI : CharP (MvPowerSeries σ Q) p := charP_mvPowerSeries p
+  have : CharP Q p := charP_of_injective_ringHom i.injective p
+  have : CharP (MvPowerSeries σ Q) p := charP_mvPowerSeries p
   have hβ0 : β ≠ 0 := by rintro rfl; rw [mul_zero] at hγ; exact hρ0 hγ.symm
   have hsf : PowerSeries.HasSubst f := PowerSeries.HasSubst.of_constantCoeff_zero hf0
   have hu : IsUnit (PowerSeries.coeff 1 q) := by

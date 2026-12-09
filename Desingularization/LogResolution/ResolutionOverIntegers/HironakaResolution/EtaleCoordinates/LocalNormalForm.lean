@@ -295,8 +295,8 @@ private theorem ideal_eq_span_of_tmul_D_mem_span (k : Type*) [CommRing k] (A : T
         rw [hcon]; exact Submodule.mem_top
       have hz : (1 : A) = 0 := by simp at hmem1
       exact one_ne_zero hz
-    exact Submodule.le_of_le_smul_of_le_jacobson_bot hJfg
-      (IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal A) hbotne).ge hstep
+    exact Submodule.le_of_le_smul_of_le_jacobson hJfg
+      (((IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal A) hbotne).ge).trans_eq Ideal.jacobson_bot) hstep
   · rw [Ideal.span_le]
     rintro _ ⟨i, rfl⟩
     exact hxJ i
@@ -522,8 +522,8 @@ theorem exists_away_ideal_eq_span_and_isUnit_det
       (∀ x : {j : ι // ¬ (j ∈ Jst)}, w (x : ι) = s (e x)) := by
     refine ⟨fun j => if hj : j ∈ Jst then coord k ι S j else s (e ⟨j, hj⟩),
       fun j hj => ?_, fun x => ?_⟩
-    · exact dif_pos hj
-    · exact dif_neg x.2
+    · exact dite_eq_left hj
+    · exact dite_eq_right x.2
   have hbasisApply : ∀ x : Fin (Fintype.card bset) ⊕ {j : ι // j ∈ Jst},
       B x = (1 : IsLocalRing.ResidueField A) ⊗ₜ[A]
         KaehlerDifferential.D k A (algebraMap S A (w (τ x))) := by

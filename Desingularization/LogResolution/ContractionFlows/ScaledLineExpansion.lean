@@ -85,11 +85,11 @@ lemma scaledLineAlgHom_coord {T : Desingularization.NonarchimedeanAnalysis.Polyd
     split_ifs <;> simp
   · by_cases hm : m = i
     · subst hm
-      rcases n with _ | n <;> simp [coeff_C, coeff_X, PowerSeries.coeff_C_mul, PowerSeries.coeff_X,
-        Finsupp.single_eq_single_iff, Finsupp.single_eq_zero]
-    · rw [map_add, coeff_C, coeff_X, if_neg (by simp [Finsupp.single_eq_zero]),
-        if_neg (fun h => hm (((Finsupp.single_eq_single_iff _ _ _ _).1 h).elim (fun h' => h'.1.symm)
-          (fun h' => absurd h'.2 one_ne_zero))), if_neg hm]
+      rcases n with _ | n <;> simp [coeff_C, coeff_X, 
+        Finsupp.single_eq_zero]
+    · rw [map_add, coeff_C, coeff_X, ite_eq_right (by simp [Finsupp.single_eq_zero]),
+        ite_eq_right (fun h => hm (((Finsupp.single_eq_single_iff _ _ _ _).1 h).elim (fun h' => h'.1.symm)
+          (fun h' => absurd h'.2 one_ne_zero))), ite_eq_right hm]
       simp
 
 lemma det_constantCoeff_pderiv_eq_constantCoeff_jacobian (β' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
@@ -241,13 +241,13 @@ lemma lineTaylorExpansion_coord_eq_uncurriedNestedLineAlgHom {β : Fin j → Des
   · by_cases hm : m = i
     · subst hm
       rcases k with _ | k
-      · simp [coeff_C, coeff_X, PowerSeries.coeff_C, PowerSeries.coeff_X, Finsupp.single_eq_zero]
-      · simp [coeff_C, coeff_X, PowerSeries.coeff_C, PowerSeries.coeff_X, Finsupp.single_eq_zero,
+      · simp [coeff_C, coeff_X, PowerSeries.coeff_C, Finsupp.single_eq_zero]
+      · simp [coeff_C, coeff_X, Finsupp.single_eq_zero,
           PowerSeries.coeff_one]
     · have h1 : ¬ (Finsupp.single i 1 = Finsupp.single m 1) := fun h =>
         hm (((Finsupp.single_eq_single_iff _ _ _ _).1 h).elim (fun h' => h'.1.symm)
           (fun h' => absurd h'.2 one_ne_zero))
-      simp [coeff_C, coeff_X, PowerSeries.coeff_C, Finsupp.single_eq_zero, hm, h1]
+      simp [coeff_C, coeff_X, Finsupp.single_eq_zero, hm, h1]
   · have h1 : ¬ (Finsupp.single i (n + 1 + 1) = Finsupp.single m 1) := fun h =>
       (((Finsupp.single_eq_single_iff _ _ _ _).1 h).elim (fun h' => absurd h'.2 (by omega))
           (fun h' => absurd h'.2 one_ne_zero))
@@ -255,10 +255,10 @@ lemma lineTaylorExpansion_coord_eq_uncurriedNestedLineAlgHom {β : Fin j → Des
     have h2 : k + (n + 1 + 1) ≠ 1 := by omega
     have h3 : k + (n + 1 + 1) ≠ 0 := by omega
     have hc : coeff (Finsupp.single i (n + 1 + 1)) (C (β m) + X m : MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = 0 := by
-      rw [map_add, coeff_C, coeff_X, if_neg h0, if_neg h1, add_zero]
-    rw [hc, map_zero, map_zero, mul_zero, map_add, PowerSeries.coeff_C, if_neg h3, zero_add]
+      rw [map_add, coeff_C, coeff_X, ite_eq_right h0, ite_eq_right h1, add_zero]
+    rw [hc, map_zero, map_zero, mul_zero, map_add, PowerSeries.coeff_C, ite_eq_right h3, zero_add]
     split_ifs
-    · rw [PowerSeries.coeff_C_mul, PowerSeries.coeff_X, if_neg h2, mul_zero, mul_zero]
+    · rw [PowerSeries.coeff_C_mul, PowerSeries.coeff_X, ite_eq_right h2, mul_zero, mul_zero]
     · rw [map_zero, mul_zero]
 
 theorem lineTaylorExpansion_eq_uncurriedNestedLineAlgHom {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
@@ -289,7 +289,7 @@ lemma choose_pow_factorization_ne_zero {p : ℕ} [hp : Fact p.Prime] [CharP P p]
     rw [pow_mul, add_pow_char_pow, one_pow,
       show ((Polynomial.X : Polynomial P) ^ p ^ v + 1) ^ u =
         Polynomial.expand P (p ^ v) ((Polynomial.X + 1) ^ u) by simp [map_pow],
-      Polynomial.coeff_expand hq', if_pos dvd_rfl, Nat.div_self hq', Polynomial.coeff_X_add_one_pow,
+      Polynomial.coeff_expand hq', ite_eq_left dvd_rfl, Nat.div_self hq', Polynomial.coeff_X_add_one_pow,
       Nat.choose_one_right]
   have key := aux (m.factorization p) (m / p ^ m.factorization p)
   rw [← hmu] at key

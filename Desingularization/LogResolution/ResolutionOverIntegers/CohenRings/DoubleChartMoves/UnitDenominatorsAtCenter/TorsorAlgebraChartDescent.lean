@@ -9,18 +9,21 @@ open Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart (Perfe
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 lemma coord_of_label_inl {n : ℕ} {S : Type u} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (J : Finset (Fin n)) {r r' : ℕ}
     (lab : Fin r ≃ ↥J ⊕ Fin r') (a : Fin r) (i : ↥J) (h : lab a = Sum.inl i) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.torsorCoord p C J lab a = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ofChartRing p C J r' (C.coord i) * torsorVar p C J r' (Sum.inl i) := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.torsorCoord
   rw [h]
 
+omit [Fact (Nat.Prime p)] in
 lemma coord_of_label_inr {n : ℕ} {S : Type u} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (J : Finset (Fin n)) {r r' : ℕ}
     (lab : Fin r ≃ ↥J ⊕ Fin r') (a : Fin r) (e : Fin r') (h : lab a = Sum.inr e) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.torsorCoord p C J lab a = torsorVar p C J r' (Sum.inr e) := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.torsorCoord
   rw [h]
 
+omit [Fact (Nat.Prime p)] in
 lemma equiv_coord_relabel_eq {n₁ n₂ : ℕ} {S₁ S₂ : Type u} [CommRing S₁] [CommRing S₂] (C₁ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n₁ S₁) (C₂ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n₂ S₂)
     (eS : S₁ ≃+* S₂) (hn : n₁ = n₂) (J₁ : Finset (Fin n₁)) (J₂ : Finset (Fin n₂)) {r r' : ℕ}
     (ε : TorsorAlgebra p C₁ J₁ r' ≃+* TorsorAlgebra p C₂ J₂ r') (ht : ∀ i, eS (C₁.coord i) = C₂.coord (Fin.cast hn i))
@@ -98,6 +101,7 @@ theorem exists_transported_chart_on_torsorAlgebra (hP : ExistsUniqueStandardProj
   · rw [← hε1]
     exact hfix _ (bE sB)
 
+omit [Fact (Nat.Prime p)] in
 lemma residueMap_red_eq_of_lift {Λ kb K : Type u} [CommRing Λ] [Field kb] [Field K] [Algebra Λ K] {red : Λ →+* kb} {m : ℕ} {t : Fin m → Λ}
     {π : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IdealSheaf Λ K} {U : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.PointSpace Λ K} (ek : IsSurjectiveReductionWithKernel p red t) {c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U} (hc : KerLeKerReduction red c)
     (J : Finset (Fin c.n)) (r' : ℕ) (a : Λ) (s : c.S) (h : c.fch.ι (algebraMap Λ c.A a) = Ideal.Quotient.mk _ s) :

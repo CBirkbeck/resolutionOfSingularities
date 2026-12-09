@@ -45,7 +45,7 @@ theorem mem_supportedIn_of_isIntegral (M : AddSubmonoid G) (hfg : M.FG)
   by_cases h0 : x.coeff.support = ∅
   · intro a ha; rw [h0] at ha; simp at ha
   obtain ⟨g, hg, hmax⟩ :=
-    Finset.exists_max_image x.coeff.support D (Finset.nonempty_iff_ne_empty.2 h0)
+    Finset.exists_max_image x.coeff.support D (Finset.ne_empty_iff_nonempty.1 h0)
   have hgM := mem_of_isIntegral_of_le_of_mem_support M hfg hsat hgen D hD hadd x hx g hg hmax
   have hs : single g (x.coeff g) ∈ supportedIn (k := k) M := by
     intro a ha

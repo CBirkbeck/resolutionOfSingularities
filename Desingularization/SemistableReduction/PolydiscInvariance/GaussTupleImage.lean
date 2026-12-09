@@ -49,6 +49,7 @@ theorem isGaussTuple_map_of_isIsometricEmbedding {j : ℕ} (K₀ : IntermediateF
   push_cast
   exact hF
 
+omit [IsUltrametricDist Ω] in
 theorem isImageField_adjoinTuple_map {j : ℕ} (K₀ : IntermediateField k K) (χ : Fin j → K) (hV : IsPureTranscendentalExtension K₀.val χ) :
     IsImageField P (adjoinTuple (K₀.map P) (fun i => P (χ i))) := by
   intro z

@@ -13,11 +13,13 @@ variable (p) in
 def IsRadicial (w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (e : ℕ) (c : ℝ) : Prop :=
   0 ≤ c ∧ c < 1 ∧ ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f → ∃ g, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g ∧ Desingularization.NonarchimedeanAnalysis.supNorm (f ^ p ^ e - Desingularization.NonarchimedeanAnalysis.Polydisc.comp w g) ≤ c
 
+omit [CompleteSpace P] in
 lemma IsCoeffClose.add {ε : ℝ} {f f' g g' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h1 : IsCoeffClose ε f f') (h2 : IsCoeffClose ε g g') :
     IsCoeffClose ε (f + g) (f' + g') := fun I => by
   have e : f + g - (f' + g') = (f - f') + (g - g') := by ring
   rw [e, map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (h1 I) (h2 I))
 
+omit [CompleteSpace P] in
 lemma isCoeffClose_sum {ι : Type*} (s : Finset ι) {ε : ℝ} (hε : 0 ≤ ε) (F F' : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (h : ∀ i ∈ s, IsCoeffClose ε (F i) (F' i)) : IsCoeffClose ε (∑ i ∈ s, F i) (∑ i ∈ s, F' i) := by
   classical
@@ -56,6 +58,7 @@ lemma isRadicial_comp {w u : Fin j → Desingularization.NonarchimedeanAnalysis.
     exact (pow_le_of_le_one (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) (h3.trans h1.2.1.le)
       (pow_ne_zero _ hp.out.ne_zero)).trans (h3.trans (le_max_left _ _))
 
+omit [CharP P p] hp in
 lemma isRadicial_of_isAutFixingOrigin {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv : IsAutFixingOrigin v) : IsRadicial p v 0 0 := by
   obtain ⟨u, hu, h1, _⟩ := exists_inverse_of_isAutFixingOrigin hv
   refine ⟨le_rfl, zero_lt_one, fun f hf => ⟨Desingularization.NonarchimedeanAnalysis.Polydisc.comp u f, isIntegral_comp hu hf, ?_⟩⟩
@@ -64,6 +67,7 @@ lemma isRadicial_of_isAutFixingOrigin {v : Fin j → Desingularization.Nonarchim
 
 variable {a : Fin j} {π : P}
 
+omit [CompleteSpace P] [CharP P p] [IsUltrametricDist P] hp in
 lemma isCoeffClose_X_pow_artinSchreierSubst (a : Fin j) (π : P) : IsCoeffClose (‖π‖ ^ (p - 1)) (X a ^ p) (artinSchreierSubst p a π a) := fun I => by
   classical
   rw [artinSchreierSubst_self, sub_sub_cancel, coeff_C_mul, norm_mul, norm_pow]
@@ -90,11 +94,13 @@ lemma isRadicial_artinSchreierSubst (hπ : ‖π‖ < 1) : IsRadicial p (artinSc
   exact IsCoeffClose.mul hε0 (isIntegral_pow (isIntegral_comp hA (hGi m)) _) (isIntegral_pow (hA a).1 _) (isCoeffClose_refl hε0 _)
     (IsCoeffClose.pow hε0 (isIntegral_pow (isIntegral_X a) _) (hA a).1 (isCoeffClose_X_pow_artinSchreierSubst a π) _)
 
+omit [CharP P p] in
 lemma isPullbackOrthonormalBasis_artinSchreierSubst (hπ : ‖π‖ < 1) : IsPullbackOrthonormalBasis (artinSchreierSubst p a π) (fun m : Fin p => (X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ (m : ℕ)) := by
   refine ⟨fun m => isIntegral_pow (isIntegral_X a) _, fun f hf => ?_, fun c hc i => supNorm_le_supNorm_assembleComponents hπ hc i⟩
   obtain ⟨G, hG, hGf⟩ := exists_assembleComponents_eq (p := p) (a := a) hπ hf
   exact ⟨G, hG, hGf.symm⟩
 
+omit [CharP P p] in
 lemma isPullbackIsometry_artinSchreierSubst (hπ : ‖π‖ < 1) : IsPullbackIsometry (artinSchreierSubst p a π) := fun g hg => by
   have hA : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 (artinSchreierSubst p a π) := admissible_zero_artinSchreierSubst p hp.out.one_lt.le a hπ.le
   refine le_antisymm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le hA le_rfl zero_le_one hg) ?_
@@ -102,8 +108,8 @@ lemma isPullbackIsometry_artinSchreierSubst (hπ : ‖π‖ < 1) : IsPullbackIso
   let G : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun m => if m = z then g else 0
   have hG : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (G m) := fun m => by
     by_cases h : m = z
-    · simp only [G, if_pos h]; exact hg
-    · simp only [G, if_neg h]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_zero
+    · simp only [G, ite_eq_left h]; exact hg
+    · simp only [G, ite_eq_right h]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_zero
   have e : assembleComponents p a (artinSchreierSubst p a π) G = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (artinSchreierSubst p a π) g := by
     rw [assembleComponents, Finset.sum_eq_single z]
     · simp [G, z]

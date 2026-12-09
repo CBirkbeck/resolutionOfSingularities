@@ -150,17 +150,17 @@ theorem multipleChartOfSameValueGroupNormalized {k : Type u} [Field k] {Ω : Typ
   have hbig : ∀ n, 2 ≤ n → w (PowerSeries.coeff n (PowerSeries.C (T ^ p ^ j) - Θ ⟨a, haR⟩)) * w U' ^ n <
       w (T ^ p ^ j - a) := by
     intro n hn
-    rw [hco, if_neg (by omega), w.map_neg]
+    rw [hco, ite_eq_right (by omega), w.map_neg]
     calc _ ≤ 1 * w U' ^ n := mul_le_mul_of_nonneg_right (hΘc _ _).2 zero_le
       _ ≤ w U' ^ 2 := by rw [one_mul]; exact pow_le_pow_of_le_one zero_le hU'1.le hn
       _ < _ := hr2
   have hTopa : IsTopDominantIndex w (w U') (PowerSeries.C (T ^ p ^ j) - Θ ⟨a, haR⟩) 1 (w (T ^ p ^ j - a)) := by
     refine ⟨?_, fun n => ?_, fun n hn => hbig n hn⟩
-    · rw [hco, if_neg one_ne_zero, w.map_neg, pow_one]; exact ha1r
+    · rw [hco, ite_eq_right one_ne_zero, w.map_neg, pow_one]; exact ha1r
     · rcases n with _ | _ | n
-      · rw [hco, if_pos rfl]; simp
+      · rw [hco, ite_eq_left rfl]; simp
       · show w (PowerSeries.coeff 1 _) * w U' ^ 1 ≤ _
-        rw [hco, if_neg one_ne_zero, w.map_neg, pow_one, ha1r]
+        rw [hco, ite_eq_right one_ne_zero, w.map_neg, pow_one, ha1r]
       · exact (hbig _ (by omega)).le
   obtain ⟨φ, hφ⟩ := (mem_lifts ψ).1 ((lifts_iff_coeff_lifts (f := S.R.val.toRingHom) ψ).2
     fun n => ⟨⟨_, hψR n⟩, rfl⟩)

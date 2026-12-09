@@ -158,7 +158,7 @@ theorem exists_zetaExpansion_of_monomialSeries : ExistsZetaExpansionOfMonomialSe
       refine ⟨fun i => if h : i < J + 1 then ⟨g ⟨i, h⟩, hg _⟩ else 0, fun _ => ?_⟩
       rw [he, ← Fin.sum_univ_eq_sum_range
         (fun i => (((if h : i < J + 1 then ⟨g ⟨i, h⟩, hg _⟩ else 0 : Rs)) : Ω) * psc i)]
-      exact Finset.sum_congr rfl fun i _ => by rw [dif_pos i.2]
+      exact Finset.sum_congr rfl fun i _ => by rw [dite_eq_left i.2]
     · exact ⟨0, fun h => absurd h hj⟩
   choose g hg using hg
   have hEm : ∀ i, ∃ (e : Rs) (m : S1.ambientSubring), w (e : Ω) = 1 ∧

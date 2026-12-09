@@ -11,8 +11,8 @@ theorem exists_isArtinSchreierTower_of_card_eq_pow {k : Type u} [Field k] {p : �
     (hβ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousEverywhere k β Δ) {N : ℕ} (hN : Nat.card Δ = p ^ N) :
     ∀ n ≤ N, ∃ H : @Subgroup Δ (group hΔ), Nat.card H = p ^ n ∧ ∃ w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P,
       IsArtinSchreierTower p n w ∧ InvariantsAreSeriesIn (seriesTuples hΔ H) w ∧ (n ≠ 0 → ‖jacobianAtOrigin w‖ ≤ ρ ^ (p - 1)) := by
-  letI := group hΔ
-  haveI : Finite Δ := hΔ.fin.to_subtype
+  let := group hΔ
+  have : Finite Δ := hΔ.fin.to_subtype
   have pp : p.Prime := Fact.out
   have hM : IsMaximalValuedField P := ⟨hP.ac, hP.sph, hP.onto⟩
   intro n
@@ -30,7 +30,7 @@ theorem exists_isArtinSchreierTower_of_card_eq_pow {k : Type u} [Field k] {p : �
       rw [h, hK] at hH
       have := Nat.pow_right_injective pp.two_le hH
       omega
-    obtain ⟨σ, hσK, hσH⟩ := SetLike.exists_of_lt hlt
+    obtain ⟨σ, hσK, hσH⟩ := IsConcreteLE.exists_of_lt hlt
     set Nn := H.subgroupOf K with hNn
     have hNcard : Nat.card Nn = p ^ n := by
       rw [← hH]; exact Nat.card_congr (Subgroup.subgroupOfEquivOfLe hHK).toEquiv

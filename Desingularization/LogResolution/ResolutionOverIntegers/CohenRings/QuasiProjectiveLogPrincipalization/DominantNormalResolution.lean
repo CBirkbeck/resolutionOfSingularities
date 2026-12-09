@@ -6,7 +6,8 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 
-export Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization (projectiveChart projectiveClosure IsQuasiProjective LogPrincipalization LogPrincipalizationNearBoundary HasStructureNearEveryPoint IdealsCosupportedInBoundary)
+export Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization (projectiveChart projectiveClosure IsQuasiProjective LogPrincipalizationNearBoundary HasStructureNearEveryPoint IdealsCosupportedInBoundary)
+export Desingularization.LogResolution.ExistenceOfResolution (LogPrincipalization)
 
 section
 variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
@@ -14,7 +15,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 
 def QuasiProjectiveLogPrincipalization : Prop := FrobeniusLiftBase Λ p κ red s t φ →
   ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K] (F : InvertibleBoundaryVariety Λ K 0 p t), Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsQuasiProjective F.X →
-    ∀ (l : ℕ) (I : Fin l → IdealSheaf Λ K), Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IdealsCosupportedInBoundary F.toEquivariantBoundaryVariety I → Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.LogPrincipalization F.toEquivariantBoundaryVariety I
+    ∀ (l : ℕ) (I : Fin l → IdealSheaf Λ K), Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IdealsCosupportedInBoundary F.toEquivariantBoundaryVariety I → Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization F.toEquivariantBoundaryVariety I
 
 def QuasiProjectiveHasStructureNearEveryPoint : Prop := FrobeniusLiftBase Λ p κ red s t φ →
   ∀ (K : Type u) [Field K] [Algebra Λ K] [FaithfulSMul Λ K] (F : InvertibleBoundaryVariety Λ K 0 p t), Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsQuasiProjective F.X →

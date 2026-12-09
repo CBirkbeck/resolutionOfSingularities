@@ -18,10 +18,10 @@ lemma eq_zero_of_isAnisotropic_of_sum_eq_zero {p : ℕ} [Fact p.Prime] {κ F : T
   have hN : IsUltrametricMulNorm N := by
     refine ⟨hN0, by simp [N], by simp [N], fun x y => ?_, fun x y => ?_⟩
     · by_cases hxy : x + y = 0
-      · simp only [N, if_pos hxy]; exact le_max_of_le_left (hN0 x)
+      · simp only [N, ite_eq_left hxy]; exact le_max_of_le_left (hN0 x)
       · by_cases hx : x = 0
         · subst hx; simp
-        · simp only [N, if_neg hxy, if_neg hx]; exact le_max_left _ _
+        · simp only [N, ite_eq_right hxy, ite_eq_right hx]; exact le_max_left _ _
     · by_cases hx : x = 0
       · simp [N, hx]
       by_cases hy : y = 0
@@ -33,7 +33,7 @@ lemma eq_zero_of_isAnisotropic_of_sum_eq_zero {p : ℕ} [Fact p.Prime] {κ F : T
     by_cases hs : ∑ Q', basisMonomial (Sum.elim (fun s => ψ (u s)) v) Q' * a Q' ^ p = 0
     · have h0 := eq_zero_of_sum_basisMonomial_mul_pow_eq_zero hF a hs
       simp [N, h0, zero_pow (NeZero.ne p)]
-    · simp only [N, if_neg hs]
+    · simp only [N, ite_eq_right hs]
       exact pow_le_one₀ (hN0 _) (hN1 _)
   have hNormPowLe := norm_pow_le_of_norm_sum_le ψ hN (fun c => hN1 _) hu v (fun x => (hF x).exists) hon (fun s => hN1 _)
     (∑ l, d l) (Fin r) Unit d (fun l _ => α l (d l))
@@ -43,7 +43,7 @@ lemma eq_zero_of_isAnisotropic_of_sum_eq_zero {p : ℕ} [Fact p.Prime] {κ F : T
   by_contra hl
   have hl' : x l ≠ 0 := hl
   have h1 := hNormPowLe l
-  simp only [N, if_neg hl', one_pow] at h1
+  simp only [N, ite_eq_right hl', one_pow] at h1
   norm_num at h1
 
 lemma isUnitriangular_mul {R : Type u} [CommRing R] {m : ℕ} (g h : Matrix (Fin m) (Fin m) R) (hg : IsUnitriangular g)

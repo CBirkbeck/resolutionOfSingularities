@@ -23,6 +23,7 @@ lemma norm_apply_of_normPreserving {g : P ≃ₐ[k] P} (hG : Desingularization.N
     rw [norm_sub_rev] at this
     rcases le_max_iff.1 this with h | h <;> linarith
 
+omit [IsUltrametricDist P] in
 lemma normPreserving_one : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded (1 : P ≃ₐ[k] P) := fun a ha => by simpa using norm_pos_iff.2 ha
 
 lemma normPreserving_mul {g₁ g₂ : P ≃ₐ[k] P} (h₁ : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g₁) (h₂ : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g₂) : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded (g₁ * g₂) := by
@@ -81,6 +82,7 @@ lemma coeffsNormLeOne_automorphismAction (hb : ∀ h, Desingularization.Nonarchi
   rw [coeffsNormLeOne_iff_supNorm_le_one (isBdd_of_mem_tensorSpan Ψ hb (automorphismAction_mem_tensorSpan x)), supNorm_automorphismAction hb hg hx]
   exact (coeffsNormLeOne_iff_supNorm_le_one (isBdd_of_coeffsNormLeOne hxi)).1 hxi
 
+omit [IsUltrametricDist P] in
 lemma supNorm_lt_one_of_forall_norm_coeff_lt_one (hAtt : SupNormAttained Ψ) {x : MvPowerSeries (Fin m) P} (hx : x ∈ tensorSpan Ψ)
     (h : ∀ I, ‖coeff I x‖ < 1) : Desingularization.NonarchimedeanAnalysis.supNorm x < 1 := by
   obtain ⟨I, hI⟩ := hAtt x hx; rw [← hI]; exact h I
@@ -105,7 +107,7 @@ lemma reducedAction_reduction (hb : ∀ h, Desingularization.NonarchimedeanAnaly
     {x : MvPowerSeries (Fin m) P} (hx : x ∈ tensorSpan Ψ) (hxi : CoeffsNormLeOne x) :
     reducedAction Ψ g (reduction x) = reduction (automorphismAction Ψ g x) := by
   have h : ∃ x', x' ∈ tensorSpan Ψ ∧ CoeffsNormLeOne x' ∧ reduction x' = reduction x := ⟨x, hx, hxi, rfl⟩
-  rw [reducedAction, dif_pos h]
+  rw [reducedAction, dite_eq_left h]
   obtain ⟨h1, h2, h3⟩ := Classical.choose_spec h
   exact reduction_automorphismAction_eq_of_reduction_eq hb hAtt hg h1 h2 hx hxi h3
 

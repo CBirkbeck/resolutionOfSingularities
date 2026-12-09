@@ -10,6 +10,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsRestrictionToClosure_of_restrictionPreservesUnit (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hId : IdealSheafProperties k) (hIc : IntegralClosureProperties k) (hK : PreservationProperties k)
     (hAlg : CarrierBaseChange k) (hT : TorusPresentationProperties k) (hI : InducedPresentationProperties k) (hRF : ExistsRestrictedFrame k) (hRU : RestrictionPreservesUnit k) (hRB : ClosureNormalizationProperties k) :
     GaussPointCharts.ExistsRestrictionToClosure k := by

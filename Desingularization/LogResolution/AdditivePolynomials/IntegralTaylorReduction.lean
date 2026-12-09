@@ -32,8 +32,10 @@ def integralSubring : Subring U.O where
     change ‖MvPowerSeries.coeff I (-(a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))‖ ≤ 1
     rw [map_neg, norm_neg]; exact ha I
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_of_hasIntegralCoeffs {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, h⟩
 
+omit [IsUltrametricDist P] in
 lemma supNorm_le_one_of_hasIntegralCoeffs {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one h
 
 noncomputable def constantCoeffResidueHom : integralSubring U →+* Desingularization.NonarchimedeanAnalysis.NormResidueField P where
@@ -60,7 +62,7 @@ lemma constantCoeffResidueHom_apply (c : integralSubring U) : constantCoeffResid
 lemma norm_constantCoeff_integralSubring_le_one (c : integralSubring U) : ‖MvPowerSeries.constantCoeff ((c : U.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)‖ ≤ 1 := by
   have := c.2 0; simpa using this
 
-lemma norm_ofBoundedSeries_le_supNorm (c : U.O) (hc : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) : ‖U.jO c‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
+lemma norm_ofBoundedSeries_le_supNorm (c : U.O) (_ : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) : ‖U.jO c‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   have h := U.orthO 1 (fun _ => 1) (fun _ => by simp) (fun c' _ i => by simp [Fin.fin_one_eq_zero i]) (fun _ => c)
     (Desingularization.NonarchimedeanAnalysis.supNorm (c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _)
   have h2 := h.2 fun _ => le_refl _

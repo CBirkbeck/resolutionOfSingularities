@@ -29,14 +29,14 @@ theorem exists_comap_eq_isRegularLocalRing_of_flat {R O : Type u} [CommRing R] [
     ∃ (w : Ideal O) (_ : w.IsPrime), w.comap φ = p ∧ IsRegularLocalRing (Localization.AtPrime w) := by
   classical
   let C := AdicCompletion (maximalIdeal O) O
-  haveI : IsNoetherianRing C := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.RegularityUnderCompletion.isNoetherianRing_adicCompletion_maximalIdeal O
+  have : IsNoetherianRing C := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.RegularityUnderCompletion.isNoetherianRing_adicCompletion_maximalIdeal O
   let ψ : R →+* C := (algebraMap O C).comp φ
-  letI : Algebra R C := ψ.toAlgebra
+  let : Algebra R C := ψ.toAlgebra
   have hψ : algebraMap R C = ψ := rfl
   have hmax := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.MonomialMaximalIdeal.map_maximalIdeal_eq φ happ
   have hJ : (maximalIdeal R).map (algebraMap R C) = maximalIdeal C := by
     rw [hψ, ← Ideal.map_map, hmax, maximalIdeal_eq_map]
-  haveI : IsAdicComplete ((maximalIdeal R).map (algebraMap R C)) C := by rw [hJ]; infer_instance
+  have : IsAdicComplete ((maximalIdeal R).map (algebraMap R C)) C := by rw [hJ]; infer_instance
   have hs : ∀ (n : ℕ) (c : C), ∃ a : R, c - algebraMap R C a ∈ ((maximalIdeal R).map (algebraMap R C)) ^ n := by
     intro n c
     obtain ⟨o, ho⟩ := Ideal.Quotient.mk_surjective (evalₐ (maximalIdeal O) n c)
@@ -58,26 +58,26 @@ theorem exists_comap_eq_isRegularLocalRing_of_flat {R O : Type u} [CommRing R] [
     intro n a ha
     rw [hJ, maximalIdeal_eq_map, ← Ideal.map_pow] at ha
     apply mem_maximalIdeal_pow_of_flat φ happ hf n a
-    haveI : Module.FaithfullyFlat O C := Module.FaithfullyFlat.of_flat_of_isLocalHom
+    have : Module.FaithfullyFlat O C := Module.FaithfullyFlat.of_flat_of_isLocalHom
     rw [← Ideal.comap_map_eq_self_of_faithfullyFlat (B := C) (maximalIdeal O ^ n), Ideal.mem_comap]
     exact ha
   obtain ⟨e, he⟩ := exists_ringEquiv_adicCompletion (maximalIdeal R) hs hi
   have hG' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.IsRegularAlgebra R C :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.RegularityUnderCompletion.isRegularAlgebra_of_ringEquiv (RingEquiv.refl R) e (fun a => by rw [he]; rfl) hG
-  haveI : Module.Flat R C := hG'.1
-  haveI : IsLocalHom (algebraMap R C) := by rw [hψ]; infer_instance
-  haveI : Module.FaithfullyFlat R C := Module.FaithfullyFlat.of_flat_of_isLocalHom
+  have : Module.Flat R C := hG'.1
+  have : IsLocalHom (algebraMap R C) := by rw [hψ]; infer_instance
+  have : Module.FaithfullyFlat R C := Module.FaithfullyFlat.of_flat_of_isLocalHom
   obtain ⟨P, hP, hPo⟩ := Ideal.exists_isPrime_liesOver_of_faithfullyFlat (B := C) p
   have hPp : P.comap (algebraMap R C) = p := hPo.over.symm
   have hfib := hasRegularLocalFibers_of_isRegularAlgebra hG' P
-  letI : Algebra (Localization.AtPrime p) (Localization.AtPrime P) :=
+  let : Algebra (Localization.AtPrime p) (Localization.AtPrime P) :=
     (Localization.localRingHom p P (algebraMap R C) hPp.symm).toAlgebra
-  haveI : IsLocalHom (algebraMap (Localization.AtPrime p) (Localization.AtPrime P)) :=
+  have : IsLocalHom (algebraMap (Localization.AtPrime p) (Localization.AtPrime P)) :=
     Localization.isLocalHom_localRingHom _ _ _ _
-  haveI : Module.Flat (Localization.AtPrime p) (Localization.AtPrime P) :=
+  have : Module.Flat (Localization.AtPrime p) (Localization.AtPrime P) :=
     RingHom.Flat.localRingHom (RingHom.flat_algebraMap_iff.mpr inferInstance) P p hPp.symm
-  haveI : IsNoetherianRing (Localization.AtPrime p) := IsLocalization.isNoetherianRing p.primeCompl _ inferInstance
-  haveI : IsNoetherianRing (Localization.AtPrime P) := IsLocalization.isNoetherianRing P.primeCompl _ inferInstance
+  have : IsNoetherianRing (Localization.AtPrime p) := IsLocalization.isNoetherianRing p.primeCompl _ inferInstance
+  have : IsNoetherianRing (Localization.AtPrime P) := IsLocalization.isNoetherianRing P.primeCompl _ inferInstance
   have hideal : (maximalIdeal (Localization.AtPrime p)).map (algebraMap (Localization.AtPrime p) (Localization.AtPrime P)) =
       (P.comap (algebraMap R C)).map ((algebraMap C (Localization.AtPrime P)).comp (algebraMap R C)) := by
     rw [← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_map, hPp]
@@ -90,17 +90,17 @@ theorem exists_comap_eq_isRegularLocalRing_of_flat {R O : Type u} [CommRing R] [
   have hCP : IsRegularLocalRing (Localization.AtPrime P) :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.FormallySmoothRegularity.isRegularLocalRing_of_flat_of_closedFiber (Localization.AtPrime p) (Localization.AtPrime P) hfib' hp
   let w : Ideal O := P.comap (algebraMap O C)
-  haveI hw : w.IsPrime := Ideal.comap_isPrime _ P
+  have hw : w.IsPrime := Ideal.comap_isPrime _ P
   refine ⟨w, hw, ?_, ?_⟩
   · show (P.comap (algebraMap O C)).comap φ = p
     rw [Ideal.comap_comap]; exact hPp
-  · letI : Algebra (Localization.AtPrime w) (Localization.AtPrime P) :=
+  · let : Algebra (Localization.AtPrime w) (Localization.AtPrime P) :=
       (Localization.localRingHom w P (algebraMap O C) rfl).toAlgebra
-    haveI : IsLocalHom (algebraMap (Localization.AtPrime w) (Localization.AtPrime P)) :=
+    have : IsLocalHom (algebraMap (Localization.AtPrime w) (Localization.AtPrime P)) :=
       Localization.isLocalHom_localRingHom _ _ _ _
-    haveI : Module.Flat (Localization.AtPrime w) (Localization.AtPrime P) :=
+    have : Module.Flat (Localization.AtPrime w) (Localization.AtPrime P) :=
       RingHom.Flat.localRingHom (RingHom.flat_algebraMap_iff.mpr inferInstance) P w rfl
-    haveI : IsNoetherianRing (Localization.AtPrime w) := IsLocalization.isNoetherianRing w.primeCompl _ inferInstance
+    have : IsNoetherianRing (Localization.AtPrime w) := IsLocalization.isNoetherianRing w.primeCompl _ inferInstance
     exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.regularOfFlatLocalHom (Localization.AtPrime w) (Localization.AtPrime P) hCP
 
 end Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.RegularChartPrimeAtUnitLocus

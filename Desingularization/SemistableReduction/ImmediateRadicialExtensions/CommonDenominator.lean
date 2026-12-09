@@ -9,6 +9,7 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields.GaussNormP
 
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] {K' : Subfield M} {e : ℕ} {s : Fin e → M}
 
+omit [IsUltrametricDist M] in
 lemma exists_common_denominator_of_isUnitDenominatorFraction {ι : Type*} [Fintype ι] (σ : ι → M) (hσ : ∀ i, IsUnitDenominatorFraction K' s (σ i)) :
     ∃ (a : ι → MvPolynomial (Fin e) K') (h : MvPolynomial (Fin e) K'),
       ‖aeval s h‖ = 1 ∧ ∀ i, σ i = aeval s (a i) / aeval s h := by
@@ -52,11 +53,13 @@ lemma exists_one_lt_pow_mul_lt_one (D : ℕ) (hD : D ≠ 0) {θ : ℝ} (hθ : θ
     have : 1 / θ' ≤ 2 := by rw [div_le_iff₀ hpos]; linarith
     simp only [L]; linarith
 
+omit [IsUltrametricDist M] in
 lemma exists_mem_norm_sub_lt_of_distToSubfield_lt {a : M} {E : Subfield M} {r : ℝ} (h : distToSubfield a E < r) : ∃ c ∈ E, ‖a - c‖ < r := by
   unfold distToSubfield at h
   obtain ⟨c, hc⟩ := exists_lt_of_ciInf_lt h
   exact ⟨c, c.2, hc⟩
 
+omit [IsUltrametricDist M] in
 lemma aeval_mem_of_le {K1 : Subfield M} (hK : K' ≤ K1) (hsK : ∀ i, s i ∈ K1)
     (g : MvPolynomial (Fin e) K') : aeval s g ∈ K1 := by
   rw [aeval_def, eval₂_eq]
@@ -74,7 +77,7 @@ lemma charP_residueField (p : ℕ) [Fact p.Prime] [CharP M p] : CharP (residueFi
   have h1 : ((p : valuationSubring K') : K') = 0 := by
     have : ((p : K') : M) = 0 := by push_cast; exact CharP.cast_eq_zero M p
     push_cast; exact_mod_cast this
-  have h2 : (p : valuationSubring K') = 0 := Subtype.ext (by simpa using h1)
+  have h2 : (p : valuationSubring K') = 0 := Subtype.ext (by simp)
   rw [← map_natCast (IsLocalRing.residue (valuationSubring K')) p, h2, map_zero]
 
 end Desingularization.SemistableReduction.AlgClosedValuedFields.GaussNormPoints

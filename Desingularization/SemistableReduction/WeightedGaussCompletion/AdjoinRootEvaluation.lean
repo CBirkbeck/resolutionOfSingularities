@@ -65,6 +65,7 @@ theorem norm_coeff_le_norm_eval (H : Subfield K) {x : Desingularization.Nonarchi
     rw [e, norm_mul, hn1, mul_one]
   intro i; rw [this]; exact hall i
 
+omit [IsUltrametricDist K] in
 theorem eval_eq_sum_range_of_degree_lt {F : K[X]} {d : ℕ} (hd : F.degree < d) (θ : K) :
     F.eval θ = ∑ i ∈ Finset.range d, F.coeff i * θ ^ i := by
   by_cases h0 : F = 0
@@ -72,6 +73,7 @@ theorem eval_eq_sum_range_of_degree_lt {F : K[X]} {d : ℕ} (hd : F.degree < d) 
   · exact eval_eq_sum_range' (by
       rw [degree_eq_natDegree h0] at hd; exact_mod_cast hd) θ
 
+omit [IsUltrametricDist K] in
 theorem exists_eval_eq_of_mem_adjoin_root (H : Subfield K) {μ : K[X]} (hm : μ.Monic) (hμH : CoeffsMem H μ) {θ : K}
     (h0 : μ.eval θ = 0) :
     ∀ z ∈ H ⊔ Subfield.closure {θ}, ∃ F : K[X], CoeffsMem H F ∧ F.degree < μ.natDegree ∧ F.eval θ = z := by
@@ -131,6 +133,6 @@ theorem isClosed_setOf_eval_of_norm_coeff_le [CompleteSpace K] (H : Subfield K) 
       exact tendsto_finsetSum _ fun i _ => (hc i).mul_const _
     rw [eval_eq_sum_range_of_degree_lt (degree_polynomialOfCoeffs_lt c d), tendsto_nhds_unique hlim h1]
     refine Finset.sum_congr rfl fun i hi => ?_
-    rw [coeff_polynomialOfCoeffs, if_pos (Finset.mem_range.1 hi)]
+    rw [coeff_polynomialOfCoeffs, ite_eq_left (Finset.mem_range.1 hi)]
 
 end Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvariantElements

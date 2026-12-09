@@ -36,7 +36,7 @@ theorem localToGlobalGluing_of_subalgebraSpec {k : Type u} [Field k] [Desingular
     intro R hRX hRξ
     obtain ⟨O, hO, hRO⟩ := hgood R hRX hRξ
     have hmem : R ∈ ⋃ i, U i := Set.mem_iUnion.2 ⟨some O, by
-      show R ∈ (if Good O then spec O else ∅); rw [if_pos hO]; exact hRO⟩
+      show R ∈ (if Good O then spec O else ∅); rw [ite_eq_left hO]; exact hRO⟩
     rw [hsc] at hmem
     obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hmem
     obtain ⟨his, hRi⟩ := Set.mem_iUnion.1 hi
@@ -44,8 +44,8 @@ theorem localToGlobalGluing_of_subalgebraSpec {k : Type u} [Field k] [Desingular
     · exact absurd hRξ hRi.2
     · have h' : R ∈ (if Good O' then spec O' else ∅) := hRi
       by_cases hg : Good O'
-      · rw [if_pos hg] at h'; exact ⟨O', ⟨his, hg⟩, h'⟩
-      · rw [if_neg hg] at h'; exact absurd h' (Set.notMem_empty R)
+      · rw [ite_eq_left hg] at h'; exact ⟨O', ⟨his, hg⟩, h'⟩
+      · rw [ite_eq_right hg] at h'; exact absurd h' (Set.notMem_empty R)
   have hstep : ∀ O ∈ G, ∃ s₀ d₀ : ℕ, ∀ s ≥ s₀, ∀ d ≥ d₀, ∃ e₀ : ℕ, ∀ e ≥ e₀,
       ∀ R ∈ normalizedBlowup A.space (gluedIdeal A E F' ρ a s d e), O ≤ R → R ≤ ξ → IsSimpleNormalCrossingsAt A.boundaryIdeal R := by
     rintro O ⟨-, hO, hOX, hOξ, φ₀, h1, p, h2, x, h3, g1, g2, g3⟩

@@ -9,9 +9,9 @@ theorem existsSpecialization {k Ω : Type u} [Field k] [NormedField Ω] [IsUltra
     {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X} :
     ExistsSpecialization (X := X) (Y := Y) := by
   intro Z j hj hB hC hAC hk c
-  haveI := hC
-  haveI := hAC
-  haveI := hk
+  have := hC
+  have := hAC
+  have := hk
   have hw : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1 := hB.triv
   have hwN : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => by
     ext

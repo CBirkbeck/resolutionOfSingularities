@@ -27,7 +27,7 @@ theorem almostOrthonormalPBasisOverGaussPoint_of_integralInverseFunction {k : Ty
     show Desingularization.NonarchimedeanAnalysis.supNorm (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) a₀) = l
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C, ha₀]
   have hroot : ∀ n : ℕ, 0 < n → ∀ c : R.baseSubfield, ∃ d : R.baseSubfield, d ^ n = c := fun n hn c => by
-    haveI := R.isAlgClosed_baseSubfield
+    have := R.isAlgClosed_baseSubfield
     exact IsAlgClosed.exists_pow_nat_eq c hn
   have hOmH₀ : ∀ c ∈ R.baseSubfield, c ∈ H₀ := fun c hc => by
     rw [← SetLike.mem_coe, hH₀]; exact subset_closure (le_sup_left (a := R.baseSubfield) hc)
@@ -55,7 +55,7 @@ theorem almostOrthonormalPBasisOverGaussPoint_of_integralInverseFunction {k : Ty
     by_cases hI : I = 0
     · rw [hI, coeff_zero_eq_constantCoeff_apply, map_sub, G.constantCoeff_taylor, constantCoeff_C, sub_self,
         norm_zero]; exact zero_le_one
-    · rw [map_sub, coeff_C, if_neg hI, sub_zero]; exact (G.norm_coeff_taylor_le c I).trans hc
+    · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]; exact (G.norm_coeff_taylor_le c I).trans hc
   have hUn : ∀ m, ‖G.ψ (L.U m)‖ ≤ 1 := fun m => by
     rw [G.iso]; exact ArtinSchreierTower.IsIntegral.supNorm_le_one (L.U_int m)
   set bU : Fin j → G.E := fun m => L.σ (G.ψ (L.U m)) with hbU
@@ -124,8 +124,8 @@ theorem almostOrthonormalPBasisOverGaussPoint_of_integralInverseFunction {k : Ty
   have hTu : ∀ m, T (G.ψ (G.u m)) = a m + e m := fun m => by
     rw [hPtT, G.taylor_coordinate, map_add, map_C, map_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add he (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C,
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
-  haveI := hFfin
-  haveI := hFsep
+  have := hFfin
+  have := hFsep
   obtain ⟨h1, h2, h4⟩ := isSeparable_and_unique_pow_expansion_of_isGaussPoint hPB hTay hN hroot R.gauss hl0 hl1 hlamO hlaml H₀ hH₀ e he F heF U hUO
     hUi hUx hlin a haO hfa H₁ hH₁
   have hH₀H₁ : ∀ c ∈ H₀, c ∈ H₁ := fun c hc => by rw [hH₁]; exact le_sup_left (a := H₀) hc

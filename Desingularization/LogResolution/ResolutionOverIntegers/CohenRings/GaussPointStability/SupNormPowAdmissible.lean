@@ -39,7 +39,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     {X' : FrameOverBase F₀ 0 K'} {P Q : UntiltPoint V k K' tB} (h : IsMove (some N) X' P Q true) : IsMove (some N) X' P Q false := by
   obtain ⟨h1, h2, ⟨c, j, j', τ, τ', hl, hl', hs, hd⟩, -⟩ := h
   refine ⟨h1, h2, ⟨c, j, j', τ, τ', hl, hl', hs, ?_⟩, fun i => i.elim0⟩
-  simp only [if_true, Bool.false_eq_true, if_false] at hd ⊢
+  simp only [ite_true, Bool.false_eq_true, ite_false] at hd ⊢
   exact le_of_lt hd
 
 variable (k : Type u) [CommRing k]

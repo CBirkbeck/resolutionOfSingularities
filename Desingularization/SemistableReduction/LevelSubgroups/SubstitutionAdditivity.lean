@@ -30,10 +30,12 @@ lemma exists_bound_lt_one_of_forall_lt_one_fin {t : ℕ} (f : Fin t → ℝ) (h 
 section
 variable {σ : Type} {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma isBdd_of_isRestr {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := by
   obtain ⟨A, -, hA⟩ := exists_norm_le_of_tendsToZeroCofinite (t := fun I => coeff I f) hf
   exact ⟨A, hA⟩
 
+omit [IsUltrametricDist E] in
 lemma isRestr_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ E) := by
   intro δ hδ
   convert Set.finite_empty using 1
@@ -54,6 +56,7 @@ lemma isRestr_sum {ι : Type*} (s : Finset ι) (F : ι → MvPowerSeries σ E)
 variable [CompleteSpace E] {q : σ → Polynomial E} (hq : ∀ ν, CoeffNormLeOne (q ν))
 include hq
 
+omit [IsUltrametricDist E] [CompleteSpace E] hq in
 lemma substPowerSeriesCoeff_zero (m : ℕ) : substPowerSeriesCoeff q (0 : MvPowerSeries σ E) m = 0 := by simp [substPowerSeriesCoeff]
 
 lemma substPowerSeriesCoeff_sum {ι : Type*} (s : Finset ι) (F : ι → MvPowerSeries σ E)
@@ -61,7 +64,7 @@ lemma substPowerSeriesCoeff_sum {ι : Type*} (s : Finset ι) (F : ι → MvPower
     substPowerSeriesCoeff q (∑ i ∈ s, F i) m = ∑ i ∈ s, substPowerSeriesCoeff q (F i) m := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using substPowerSeriesCoeff_zero hq m
+  | empty => simpa using substPowerSeriesCoeff_zero m
   | insert b s hb ih =>
     have hs := isRestr_sum s F fun i hi => h i (Finset.mem_insert_of_mem hi)
     rw [Finset.sum_insert hb, Finset.sum_insert hb,

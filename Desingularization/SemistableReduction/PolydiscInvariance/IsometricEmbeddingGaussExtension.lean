@@ -7,6 +7,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isometricEmbeddingExtendsToGaussExtension : IsometricEmbeddingExtendsToGaussExtension k := by
   intro K K' _ _ _ _ Ω _ _ _ _ s η η' i v c P L u hP hL hV hE hc hG
   have hφ : Function.Injective (MvPolynomial.eval₂Hom (P : K →+* Ω) u) := by

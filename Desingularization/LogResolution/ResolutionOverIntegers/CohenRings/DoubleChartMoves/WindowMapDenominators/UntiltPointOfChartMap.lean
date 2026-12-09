@@ -34,7 +34,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     let Q : UntiltPoint Vp Λ K' (Fin.elim0 : Fin 0 → Λ) := UntiltPointOfRingHom.untiltPointOfRingHom Vp A ξ θ hC hD _ (fun i => i.elim0)
     have hAQ : ∀ a ∈ A, a ∈ Q.R := fun a ha => Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ ha
     have hvQ : ∀ a : A, Q.seminorm a = (untiltRingNorm Vp ξ (θ a) : ℝ) := by
-      intro a; unfold UntiltPoint.seminorm; rw [dif_pos (hAQ a a.2)]
+      intro a; unfold UntiltPoint.seminorm; rw [dite_eq_left (hAQ a a.2)]
       show (untiltFieldNorm Vp ξ (UntiltPointOfRingHom.liftToUntiltField Vp A ξ θ ⟨a, hAQ a a.2⟩) : ℝ) = _
       rw [UntiltPointOfRingHom.liftToUntiltField_coe, hN6]
     have hA1 : ∀ a ∈ A, a ∈ Q.R ∧ Q.seminorm a ≤ 1 := fun a ha =>
@@ -63,7 +63,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hηQ : ∀ a : A, Q.η ⟨a, hAQ a a.2⟩ = algebraMap (UntiltRing Vp ξ) (UntiltField Vp ξ) (θ a) :=
     fun a => UntiltPointOfRingHom.liftToUntiltField_coe Vp A ξ θ a
   have hvQ : ∀ a : A, Q.seminorm a = (untiltRingNorm Vp ξ (θ a) : ℝ) := by
-    intro a; unfold UntiltPoint.seminorm; rw [dif_pos (hAQ a a.2)]
+    intro a; unfold UntiltPoint.seminorm; rw [dite_eq_left (hAQ a a.2)]
     show (untiltFieldNorm Vp ξ (Q.η ⟨a, hAQ a a.2⟩) : ℝ) = _
     rw [hηQ, hN6]
   have hnO : ∀ x : UntiltRing Vp ξ, untiltRingNorm Vp ξ x ≤ 1 := fun x => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.LiftSpecialization.untiltNorm_le_one Vp _ _

@@ -10,6 +10,7 @@ section
 variable {C : Type u} [NormedField C] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
   [IsAlgClosed Ω] [Algebra C Ω]
 
+omit [IsUltrametricDist Ω] [IsAlgClosed Ω] in
 lemma dist_eq_norm_coe_sub (K : IntermediateField C Ω) (a b : K) : dist a b = ‖(a : Ω) - b‖ := by
   rw [dist_eq_norm]; rfl
 
@@ -31,7 +32,7 @@ theorem sphericallyComplete_of_maximal (hN : NestedClosedBallsIntersect Ω) (K :
     refine ⟨a.1, Set.mem_iInter₂.2 fun b hb => ?_⟩
     rw [Metric.mem_closedBall, dist_eq_norm_coe_sub]
     exact (meet a ha b hb).trans (max_le (hab b hb) le_rfl)
-  push_neg at hmin
+  push Not at hmin
   set Rs := Prod.snd '' S with hRs
   have hRne : Rs.Nonempty := hS.image _
   have hRbdd : BddBelow Rs := ⟨0, by rintro _ ⟨a, ha, rfl⟩; exact hnn a ha⟩
@@ -55,7 +56,7 @@ theorem sphericallyComplete_of_maximal (hN : NestedClosedBallsIntersect Ω) (K :
   by_contra hne
   apply false_of_maximal_of_dist_not_attained K hK hmax x (sInf Rs)
   · intro m hm
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     apply hne
     refine ⟨⟨m, hm⟩, Set.mem_iInter₂.2 fun b hb => ?_⟩
     rw [Metric.mem_closedBall, dist_eq_norm_coe_sub]
@@ -64,11 +65,13 @@ theorem sphericallyComplete_of_maximal (hN : NestedClosedBallsIntersect Ω) (K :
     obtain ⟨_, ⟨b, hb, rfl⟩, hbs⟩ := exists_lt_of_csInf_lt hRne hs
     exact ⟨b.1, b.1.2, lt_of_le_of_lt (hxin b hb) hbs⟩
 
+omit [IsUltrametricDist Ω] [IsAlgClosed Ω] in
 theorem isImmediate_bot : IsImmediate (⊥ : IntermediateField C Ω) := by
   intro z hz hz0
   obtain ⟨c, rfl⟩ := IntermediateField.mem_bot.1 hz
   exact ⟨c, by simpa using norm_pos_iff.2 hz0⟩
 
+omit [IsUltrametricDist Ω] [IsAlgClosed Ω] in
 theorem exists_maximal_isImmediate :
     ∃ K : IntermediateField C Ω, IsImmediate K ∧
       ∀ K' : IntermediateField C Ω, IsImmediate K' → K ≤ K' → K' ≤ K := by

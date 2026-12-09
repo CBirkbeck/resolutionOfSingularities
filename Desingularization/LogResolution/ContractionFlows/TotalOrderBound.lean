@@ -57,7 +57,7 @@ lemma eq_sum_X_mul_divXOfFirstVar (f : MvPowerSeries (Fin j) R) (hf : constantCo
   · subst hJ
     rw [coeff_zero_eq_constantCoeff_apply, hf]
     refine (Finset.sum_eq_zero fun m _ => ?_).symm
-    rw [if_neg]
+    rw [ite_eq_right]
     rw [Finsupp.single_le_iff]
     simp
   · have hne : J.support.Nonempty := Finsupp.support_nonempty_iff.mpr hJ
@@ -67,25 +67,25 @@ lemma eq_sum_X_mul_divXOfFirstVar (f : MvPowerSeries (Fin j) R) (hf : constantCo
     rw [Finset.sum_eq_single m0]
     · have hle : Finsupp.single m0 1 ≤ J := by
         rw [Finsupp.single_le_iff]; omega
-      rw [if_pos hle, if_pos, tsub_add_cancel_of_le hle]
+      rw [ite_eq_left hle, ite_eq_left, tsub_add_cancel_of_le hle]
       intro l hl
-      rw [Finsupp.tsub_apply, Finsupp.single_apply, if_neg (ne_of_gt hl), Nat.sub_zero]
+      rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right (ne_of_gt hl), Nat.sub_zero]
       by_contra hc
       have := Finset.min'_le J.support l (Finsupp.mem_support_iff.mpr hc)
       rw [← hm0] at this
       exact absurd hl (not_lt.mpr this)
     · intro m _ hm
       by_cases hle : Finsupp.single m 1 ≤ J
-      · rw [if_pos hle, if_neg]
+      · rw [ite_eq_left hle, ite_eq_right]
         intro hall
         have hmJ : m ∈ J.support := by
           rw [Finsupp.mem_support_iff]; rw [Finsupp.single_le_iff] at hle; omega
         have h1 : m0 ≤ m := Finset.min'_le _ _ hmJ
         have h2 : m0 < m := lt_of_le_of_ne h1 (Ne.symm hm)
         have := hall m0 h2
-        rw [Finsupp.tsub_apply, Finsupp.single_apply, if_neg (ne_of_gt h2), Nat.sub_zero] at this
+        rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right (ne_of_gt h2), Nat.sub_zero] at this
         exact hm0J this
-      · rw [if_neg hle]
+      · rw [ite_eq_right hle]
     · intro h; exact absurd (Finset.mem_univ m0) h
 
 lemma coeff_divXOfFirstVar_eq_zero_of_degree_lt {f : MvPowerSeries (Fin j) R} {d : ℕ}

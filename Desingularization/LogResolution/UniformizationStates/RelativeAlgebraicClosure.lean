@@ -26,14 +26,17 @@ variable (C M) in
 def relativeAlgebraicClosure (S : Set M) : IntermediateField C M :=
   (algebraicClosure (IntermediateField.adjoin C S) M).restrictScalars C
 
+omit [IsUltrametricDist M] in
 theorem mem_relativeAlgebraicClosure_iff {S : Set M} {x : M} : x ∈ relativeAlgebraicClosure C M S ↔ IsAlgebraic (IntermediateField.adjoin C S) x :=
   mem_algebraicClosure_iff
 
 set_option synthInstance.maxHeartbeats 400000 in
+omit [IsUltrametricDist M] in
 theorem isAlgClosed_relativeAlgebraicClosure [IsAlgClosed M] (S : Set M) : IsAlgClosed (relativeAlgebraicClosure C M S) :=
   (inferInstance : IsAlgClosure (IntermediateField.adjoin C S)
     (algebraicClosure (IntermediateField.adjoin C S) M)).isAlgClosed
 
+omit [IsUltrametricDist M] in
 theorem isAlgebraic_of_subfield_le {S T : Subfield M} (h : S ≤ T) {x : M} (hx : IsAlgebraic S x) :
     IsAlgebraic T x := by
   obtain ⟨q, hq, h0⟩ := hx
@@ -42,6 +45,7 @@ theorem isAlgebraic_of_subfield_le {S T : Subfield M} (h : S ≤ T) {x : M} (hx 
   · rw [Polynomial.aeval_def, Polynomial.eval₂_map] at *
     exact h0
 
+omit [IsUltrametricDist M] in
 theorem isAlgebraic_iff_isAlgebraic_toSubfield {K : IntermediateField C M} {x : M} :
     IsAlgebraic K x ↔ IsAlgebraic K.toSubfield x := Iff.rfl
 
@@ -50,8 +54,10 @@ def topologicalClosure (L : IntermediateField C M) : IntermediateField C M :=
   L.toSubfield.topologicalClosure.toIntermediateField
     (fun x => Subfield.le_topologicalClosure _ (L.algebraMap_mem x))
 
+omit [IsUltrametricDist M] in
 theorem coe_topologicalClosure (L : IntermediateField C M) : (topologicalClosure C L : Set M) = closure (L : Set M) := rfl
 
+omit [IsUltrametricDist M] in
 theorem le_topologicalClosure (L : IntermediateField C M) : L ≤ topologicalClosure C L := fun _ hx => subset_closure hx
 
 theorem isCompleteAlgClosedBase_topologicalClosure {p : ℕ} (hCl : Desingularization.NonarchimedeanAnalysis.IsAlgClosedClosure.{u}) [CompleteSpace M] [IsAlgClosed M]

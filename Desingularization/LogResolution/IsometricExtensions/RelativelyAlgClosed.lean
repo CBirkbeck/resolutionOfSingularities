@@ -13,7 +13,7 @@ lemma exists_isRoot_of_maximal [CompleteSpace E₁] [CompleteSpace E₂] [IsAlgC
     {A : Subfield E₁} (hA : IsClosed (A : Set E₁)) (hAalg : IsRelativelyAlgClosed A)
     {G : Subring (E₁ × E₂)} (hG : Maximal (IsIsometricGraph A) G) (p : G[X]) (hp : 0 < p.natDegree) :
     ∃ c : G, p.IsRoot c := by
-  letI : Field G := (isField_of_maximal hG).toField
+  let : Field G := (isField_of_maximal hG).toField
   have hp0 : p ≠ 0 := ne_zero_of_natDegree_gt hp
   obtain ⟨b, hb⟩ := IsAlgClosed.exists_eval₂_eq_zero (fstHom G) p
     (by rw [degree_eq_natDegree hp0]; exact_mod_cast hp.ne')
@@ -38,6 +38,7 @@ lemma exists_isRoot_of_maximal [CompleteSpace E₁] [CompleteSpace E₂] [IsAlgC
     obtain ⟨y, hy⟩ := hy
     exact hr ⟨⟨_, mem_of_maximal_of_norm_eval₂_eq hG b y hbA hy⟩, rfl⟩
 
+omit [IsUltrametricDist E₁] [IsUltrametricDist E₂] in
 lemma norm_eval₂_eq_of_norm_sub_eq {A : Subfield E₁} {G : Subring (E₁ × E₂)} (hG : IsIsometricGraph A G)
     (hroot : ∀ p : G[X], 0 < p.natDegree → ∃ c : G, p.IsRoot c) (b : E₁) (y : E₂)
     (h : ∀ c : G, ‖b - fstHom G c‖ = ‖y - sndHom G c‖) :

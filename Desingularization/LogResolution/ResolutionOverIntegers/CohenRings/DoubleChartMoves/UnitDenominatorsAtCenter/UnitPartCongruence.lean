@@ -107,6 +107,7 @@ theorem sub_mem_span_of_eq_cast {V : PerfectCompleteValuation p O} {ξ ξ' : Wit
 section
 variable {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing kb] [Field Kb] [Algebra kb Kb]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem sub_teichmuller_mem_of_correspondModUniformizer (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) {AA : Subalgebra Λ K} {AAb : Subalgebra kb Kb}
     (Kap : AA → AAb → Prop)
     (hκc : ∀ (a : AA) (b : AAb) (x : D.R) (xb : D.Rb) (s s' : D.S), Kap a b → (x : K) = a → (xb : Kb) = b →

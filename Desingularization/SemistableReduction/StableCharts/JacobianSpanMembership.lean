@@ -40,7 +40,7 @@ theorem sub_mem_span_aeval_of_isUnit_det_jacobian {T : Type*} [CommRing T] (I : 
     have h2 : D * D ≤ I • D := Ideal.mul_mono_left hDI
     exact (sup_le_sup_left h2 J') this
   have hfin : D.FG := ⟨(Finset.univ.image δ), by rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]⟩
-  have := Submodule.le_of_le_smul_of_le_jacobson_bot hfin hI hle
+  have := Submodule.le_of_le_smul_of_le_jacobson hfin ((hI).trans_eq Ideal.jacobson_bot) hle
   exact fun i => this (hD i)
 
 end LocalHenselianPoint

@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem maxDerivNorm_ballSup_mulIdeal (L : LocalAlgebraInputs k) (FC : FamilyResults k) (T : TaylorMapComputesDerivNormAndBallSup k) {s J g : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s)
     (hJ : F.IsAdmissibleIdeal F.X J) {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenterOnBlowup F s w) (hπ : IsPrincipalUniformizer F)
     (hgq : F.IsAdmissibleIdeal F.X g) (hpr : IsPrincipalAtCenterOnBlowup F s g w) :

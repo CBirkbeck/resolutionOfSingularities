@@ -8,12 +8,15 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_inv {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) : IsUnitIn R a⁻¹ :=
   ⟨ha.2.2, inv_ne_zero ha.2.1, by rw [inv_inv]; exact ha.1⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_div {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a / b) := by
   rw [div_eq_mul_inv]; exact InvariantChartLocalization.isUnitIn_mul ha (isUnitIn_inv hb)
 
+omit [FaithfulSMul k K] in
 theorem inv_mem_of_dominates {R S : Subalgebra k K} (hd : Dominates S R) {x : K} (hx : x ∈ R) (hxS : x⁻¹ ∈ S) : x⁻¹ ∈ R := by
   by_cases h0 : x = 0
   · rw [h0, inv_zero]; exact R.zero_mem
@@ -25,6 +28,7 @@ variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] 
   [IsScalarTower k K' K''] [FaithfulSMul k K'']
 variable {p : ℕ} [Fact p.Prime] {T : K''} {E : Subalgebra k K''} {r : ℕ} {c f : K'} (H : HomogeneousChartData (K' := K') p T E r f)
 
+omit [FaithfulSMul k K''] in
 theorem nsmul_radiusExponent_mem_extendedMonoid (n : ℕ) : n • H.m₁ ∈ extendedMonoid (positiveOrthant H.s) H.cc := by
   refine ⟨AddSubmonoid.nsmul_mem _ H.m₁_mem.1.1 n, fun j => ?_⟩
   have := H.m₁_mem.1.2 j

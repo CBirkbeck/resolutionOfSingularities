@@ -20,6 +20,7 @@ theorem exists_comp_algebraMap_eq_of_formallyEtale [Algebra.FormallyEtale S T] (
   refine ⟨L₂.compDer (KaehlerDifferential.D R T), fun s => ?_⟩
   simp [L₂, L₁, L₀, KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale_symm_D_algebraMap]
 
+omit [Algebra R S] [IsScalarTower R S T] [IsScalarTower R T M] [IsScalarTower R S M] in
 theorem ext_of_formallyUnramified [Algebra.FormallyUnramified S T] (D₁ D₂ : Derivation R T M)
     (h : ∀ s, D₁ (algebraMap S T s) = D₂ (algebraMap S T s)) : D₁ = D₂ := by
   let E := D₁ - D₂
@@ -225,12 +226,12 @@ variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω]
 theorem exists_extend_and_ext_of_isSeparable {K F : IntermediateField k Ω} (h : K ≤ F) (hs : ∀ a ∈ F, IsSeparable K a) :
     (∀ D : Derivation k K Ω, ∃ D' : Derivation k F Ω, ∀ a : K, D' ⟨a, h a.2⟩ = D a) ∧
     (∀ D₁ D₂ : Derivation k F Ω, (∀ a : K, D₁ ⟨a, h a.2⟩ = D₂ ⟨a, h a.2⟩) → D₁ = D₂) := by
-  letI : Algebra K F := (inclusion h).toRingHom.toAlgebra
-  haveI : IsScalarTower k K F := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : IsScalarTower K F Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : Algebra.IsSeparable K F := ⟨fun x =>
+  let : Algebra K F := (inclusion h).toRingHom.toAlgebra
+  have : IsScalarTower k K F := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsScalarTower K F Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : Algebra.IsSeparable K F := ⟨fun x =>
     IsSeparable.of_algHom _ (IsScalarTower.toAlgHom K F Ω) (hs x x.2)⟩
-  haveI : Algebra.FormallyEtale K F := Algebra.FormallyEtale.of_isSeparable K F
+  have : Algebra.FormallyEtale K F := Algebra.FormallyEtale.of_isSeparable K F
   refine ⟨fun D => ?_, fun D₁ D₂ hD => ?_⟩
   · obtain ⟨D', hD'⟩ := exists_comp_algebraMap_eq_of_formallyEtale (R := k) (S := K) (T := F) (M := Ω) D
     exact ⟨D', fun a => hD' a⟩

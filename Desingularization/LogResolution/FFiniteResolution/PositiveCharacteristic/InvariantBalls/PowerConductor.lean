@@ -7,7 +7,7 @@ universe u
 variable {k : Type u} [Field k]
 
 lemma le_localizationAway {K : Type u} [Field K] [Algebra k K] (A : Subalgebra k K) (f : K) : A ≤ localizationAway A f :=
-  fun x hx => Algebra.subset_adjoin (Or.inl hx)
+  fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 lemma logCoord_mem_localRing {K : Type u} [Field K] [Algebra k K] {η : SeminormPoint k K} (C : LogRegularLocalRing η) (i : Fin C.r) : C.x i ∈ C.R := by
   have : C.x i ∈ nonUnitsIn C.R := by

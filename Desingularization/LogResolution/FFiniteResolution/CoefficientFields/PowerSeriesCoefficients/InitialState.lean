@@ -21,17 +21,17 @@ theorem existsInitialState_of_initialPowerInvariant {p : ℕ} [Fact p.Prime] (hB
   have hΨ : ∀ j, Ψ j ∈ adicCompletion w C.ambientSubring := by
     intro j
     by_cases hj : j < M
-    · simp only [Ψ, if_pos hj]; exact mem_adicCompletion_of_mem w _ (hCAl _ (hcAl j))
-    · simp only [Ψ, if_neg hj]; exact mem_adicCompletion_of_mem w _ (zero_mem _)
+    · simp only [Ψ, ite_eq_left hj]; exact mem_adicCompletion_of_mem w _ (hCAl _ (hcAl j))
+    · simp only [Ψ, ite_eq_right hj]; exact mem_adicCompletion_of_mem w _ (zero_mem _)
   have hψs : ValuationHasSum w (fun j => Ψ j * (T' : Ω) ^ j) (ψ : Ω) := by
     intro ε hε
     refine ⟨M, fun M' hM' => ?_⟩
     have e1 : ∑ j ∈ Finset.range M, Ψ j * (T' : Ω) ^ j = ∑ j ∈ Finset.range M', Ψ j * (T' : Ω) ^ j :=
       Finset.sum_subset (Finset.range_mono hM') fun j _ hj => by
-        simp only [Ψ, if_neg (fun h => hj (Finset.mem_range.mpr h)), zero_mul]
+        simp only [Ψ, ite_eq_right (fun h => hj (Finset.mem_range.mpr h)), zero_mul]
     have e2 : ∑ j ∈ Finset.range M, Ψ j * (T' : Ω) ^ j = (ψ : Ω) := by
       rw [hψeq]; push_cast
-      exact Finset.sum_congr rfl fun j hj => by simp only [Ψ, if_pos (Finset.mem_range.mp hj)]
+      exact Finset.sum_congr rfl fun j hj => by simp only [Ψ, ite_eq_left (Finset.mem_range.mp hj)]
     rw [← e1, e2, sub_self, map_zero]; exact hε
   have hT'tr : Transcendental l (T' : Ω) := by
     intro halg

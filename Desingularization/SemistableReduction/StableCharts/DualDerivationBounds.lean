@@ -29,8 +29,8 @@ theorem nnnorm_entry_mul_nnnorm_det_le_one_of_mul_eq_one {ι : Type*} [Fintype �
         · simp [hb]
       · exact hA a b)
     simpa using this
-  rw [hB, Matrix.inv_def, Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul, nnnorm_mul, nnnorm_inv,
-    mul_comm, ← mul_assoc, mul_inv_cancel₀ (nnnorm_ne_zero_iff.2 hdet), one_mul]
+  rw [hB, Matrix.inv_def, Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul, nnNorm_mul, nnNorm_inv,
+    mul_comm, ← mul_assoc, mul_inv_cancel₀ (nnNorm_ne_zero_iff.2 hdet), one_mul]
   exact hadj
 
 theorem nnnorm_dualDerivation_mul_le (hD : DualDerivationsExistUnique k Ω (normValuation Ω)) {K : IntermediateField k Ω} (hE : HasLocalMonomialization (normValuation Ω) K)
@@ -71,14 +71,14 @@ theorem nnnorm_dualDerivation_mul_le (hD : DualDerivationsExistUnique k Ω (norm
     have hm := logDeriv_mem_localRing_of_isMonomial hD C' hd' l h (hS _ (Finset.mem_singleton_self _)).1
     have h1 := NormValuation.normValuation_le_one_of_mem_localRing C' _ hm
     have h2 : ‖d' l h / (h : Ω)‖₊ ≤ 1 := h1
-    rw [nnnorm_div, div_le_one (nnnorm_pos.2 h0)] at h2
+    rw [nnNorm_div, div_le_one (nnNorm_pos.2 h0)] at h2
     exact h2
   calc ‖d i h‖₊ * C.infLogJacobianValuation ≤ ‖d i h‖₊ * ‖A₀.det‖₊ := mul_le_mul_of_nonneg_left heps bot_le
-    _ = ‖∑ l, B₀ i l * d' (e l) h * A₀.det‖₊ := by rw [hexp, ← nnnorm_mul, Finset.sum_mul]
+    _ = ‖∑ l, B₀ i l * d' (e l) h * A₀.det‖₊ := by rw [hexp, ← nnNorm_mul, Finset.sum_mul]
     _ ≤ ‖(h : Ω)‖₊ := by
-      apply IsUltrametricDist.nnnorm_sum_le_of_forall_le
+      apply IsUltrametricDist.nnNorm_sum_le_of_forall_le
       intro l _
-      rw [nnnorm_mul, nnnorm_mul, mul_right_comm]
+      rw [nnNorm_mul, nnNorm_mul, mul_right_comm]
       calc ‖B₀ i l‖₊ * ‖A₀.det‖₊ * ‖d' (e l) h‖₊ ≤ 1 * ‖(h : Ω)‖₊ :=
             mul_le_mul (hinv i l) (hld _) bot_le bot_le
         _ = ‖(h : Ω)‖₊ := one_mul _

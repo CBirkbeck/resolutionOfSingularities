@@ -9,6 +9,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 universe u
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {g x : K} : x ∈ spanIn R {g} ↔ ∃ r ∈ R, x = r * g := by
   unfold spanIn
   rw [SetLike.mem_coe, Submodule.mem_span_singleton]
@@ -18,6 +19,7 @@ theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {g x : K} : x ∈ spanIn R
   · rintro ⟨r, hr, rfl⟩
     exact ⟨⟨r, hr⟩, rfl⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_subset_of_subset {R : Subalgebra k K} {T : Set K} (h : T ⊆ R) : spanIn R T ⊆ R := by
   intro x hx
   unfold spanIn at hx
@@ -27,6 +29,7 @@ theorem spanIn_subset_of_subset {R : Subalgebra k K} {T : Set K} (h : T ⊆ R) :
   | add y z _ _ hy hz => exact R.add_mem hy hz
   | smul r y _ hy => exact R.mul_mem r.2 hy
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {T : Set K} : spanIn R T ⊆ spanIn R' T := by
   intro x hx
   unfold spanIn at hx ⊢
@@ -39,6 +42,7 @@ theorem spanIn_subset_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {T : S
     rw [e]
     exact Submodule.smul_mem _ _ hy
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem spanIn_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') (T : Set K) :
     spanIn R' (spanIn R T) = spanIn R' T := by
   unfold spanIn
@@ -59,9 +63,11 @@ theorem mul_mem_nonUnitsIn {O : Subalgebra k K} (hO : IsValuationSubalgebra O) {
   refine spanIn_subset_nonUnitsIn hO le_rfl (T := {x}) (by simpa using hx) ?_
   exact Submodule.smul_mem _ (⟨a, ha⟩ : O) (Submodule.subset_span rfl)
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem isUnitIn_of_le {R O : Subalgebra k K} (h : R ≤ O) {x : K} (hx : IsUnitIn R x) : IsUnitIn O x :=
   ⟨h hx.1, hx.2.1, h hx.2.2⟩
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem isUnitIn_mul {O : Subalgebra k K} {x y : K} (hx : IsUnitIn O x) (hy : IsUnitIn O y) : IsUnitIn O (x * y) :=
   ⟨O.mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact O.mul_mem hx.2.2 hy.2.2⟩
 

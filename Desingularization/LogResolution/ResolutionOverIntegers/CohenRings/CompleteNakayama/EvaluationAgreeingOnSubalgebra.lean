@@ -10,6 +10,7 @@ section
 variable {Λ K Kh kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field Kh] [Algebra Λ Kh] [FaithfulSMul Λ Kh]
   [Field kb] [Field Kb] [Algebra kb Kb] {jj r : ℕ} {m : ℕ} {t : Fin m → Λ}
 
+omit [Fact (Nat.Prime p)] [FaithfulSMul Λ Kh] in
 theorem map_mem_affineRing {F : EquivariantBoundaryVariety Λ K jj} {FGh : TorusGrading Λ Kh (jj + r)} {ι : K →ₐ[Λ] Kh} {X : Fin r → Kh}
     {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ Kh kb Kb} {zc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F.X F.π) F.X}
     (hprod : IsProductDoubleChartOver F FGh ι X D zc) {a : K} (ha : a ∈ zc.A) : ι a ∈ D.R := by
@@ -33,7 +34,7 @@ theorem exists_mem_eval_eq_of_agree_on_subalgebra (V : PerfectCompleteValuation 
   obtain ⟨a, ha, b, hb, hbU, hy⟩ := hfr _ h1
   let inc : D.R →+* Ra := (Subalgebra.inclusion hle).toRingHom
   let q : Ideal D.R := RingHom.ker (ηa.comp inc)
-  haveI : q.IsPrime := RingHom.ker_isPrime _
+  have : q.IsPrime := RingHom.ker_isPrime _
   have hmem : ∀ z : D.R, z ∈ q ↔ ηa ⟨(z : Kh), hle z.2⟩ = 0 := fun z => Iff.rfl
   have hbq : (⟨b, hb⟩ : D.R) ∉ q := by
     rw [hmem]

@@ -12,6 +12,7 @@ theorem mul_pow_mul_pow_sub_eq_pow_mul_pow {S B x : ℝ} {q M : ℕ} (hq : q ≤
   conv_rhs => rw [← Nat.sub_add_cancel hq, pow_add]
   rw [mul_pow, mul_pow, mul_pow S B q]; ring
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isStable_ideals_idealNorm_gammaRadius (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (FC : FamilyHypotheses k) (DE : BallFamilies.ExistsIdealOfDerivativeNorm k) (A : LocalizedFrame k) {s I p : IdealSheaf k A.K} {ν : ℕ}
     (hs : A.IsStable s) (hI : A.IsStable I) (hp : A.IsStable p) (hν : 1 ≤ ν) :
     ∃ (a b c E D : IdealSheaf k A.K) (d : ℕ), A.IsStable a ∧ A.IsStable b ∧ A.IsStable c ∧ A.IsStable E ∧ A.IsStable D ∧ 0 < d ∧

@@ -14,7 +14,7 @@ noncomputable def mapAlgHom (i : K →ₐ[k] K') (σ : Type) : MvPowerSeries σ 
   { MvPowerSeries.map (σ := σ) i.toRingHom with
     commutes' := fun c => by
       simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-        MonoidHom.coe_coe, MvPowerSeries.algebraMap_apply, MvPowerSeries.map_C]
+        MonoidHom.coe_ofClass, MvPowerSeries.algebraMap_apply, MvPowerSeries.map_C]
       simp }
 
 theorem mapAlgHom_apply (i : K →ₐ[k] K') {σ : Type} (F : MvPowerSeries σ K) : mapAlgHom i σ F = mapCoeffs i F := by

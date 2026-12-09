@@ -140,7 +140,7 @@ theorem algHom_eq_of_eq_on_logCoordinates {k K : Type u} [Field k] [Field K] [Al
     {σ : Type} (τ τ' : K →ₐ[Desingularization.LogResolution.primeSubfield k] MvPowerSeries σ K) (h0 : ∀ f, constantCoeff (τ f) = f)
     (h0' : ∀ f, constantCoeff (τ' f) = f) (he : ∀ i, τ (e i) = τ' (e i)) (hy : ∀ i, τ (y i) = τ' (y i))
     (hW : ∀ i, τ (W i) = τ' (W i)) : τ = τ' := by
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   rw [ringExpChar.eq K p] at hpb
   have := ringHom_ext_of_isPBasis p (logCoordinates e y W) hpb τ.toRingHom τ'.toRingHom
     (fun f => (h0 f).trans (h0' f).symm) (by
@@ -153,7 +153,7 @@ theorem algHom_eq_of_eq_on_logCoordinates {k K : Type u} [Field k] [Field K] [Al
 theorem logChartRingTaylorExistsUnique_of_existsUniqueTaylorMap (k : Type u) [Field k] [Desingularization.LogResolution.FrobeniusFinite k] (p : ℕ) [Fact p.Prime] [CharP k p]
     (hT : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.ExistsUniqueTaylorMap.{u} p) : LogChartRingTaylorExistsUnique k := by
   intro K _ _ π A r c d e Q y W a₀ hch
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have hA := logChartRingPBasisTaylorIntegral_of_frobeniusFinite k p K π A r c d e Q y W a₀ hch
   have hpb : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (logCoordinates e y W) := by rw [← ringExpChar.eq K p]; exact hA.1
   refine ⟨fun T => ?_, fun τ τ' h0 h0' he hy hW => algHom_eq_of_eq_on_logCoordinates p e y W hA.1 τ τ' h0 h0' he hy hW⟩
@@ -168,7 +168,7 @@ theorem logChartRingTaylorExistsUnique_of_existsUniqueTaylorMap (k : Type u) [Fi
 theorem taylorMapExistsUnique_of_existsUniqueTaylorMap (k : Type u) [Field k] [Desingularization.LogResolution.FrobeniusFinite k] (p : ℕ) [Fact p.Prime] [CharP k p]
     (hT : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.ExistsUniqueTaylorMap.{u} p) : TaylorMapExistsUnique k := by
   intro K _ _ π R hpt C
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have hA := (logCoordPBasisTaylorIntegral_of_frobeniusFinite k p K π R hpt C).2
   have hpb : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (logCoordinates C.e C.y C.W) := by rw [← ringExpChar.eq K p]; exact hA.1
   refine ⟨fun T => ?_, fun τ τ' h0 h0' he hy hW => algHom_eq_of_eq_on_logCoordinates p C.e C.y C.W hA.1 τ τ' h0 h0' he hy hW⟩

@@ -39,9 +39,9 @@ theorem finite_image_valuation_of_finiteDimensional (hk : ∀ c : k, c ≠ 0 →
       obtain ⟨hl1, hl2⟩ := Finset.mem_sdiff.1 hl
       have hlj : l ≠ j := by simpa using hl2
       have hgl : g l ≠ 0 := (Finset.mem_filter.1 hl1).2
-      simp only [hsm, hgl, hj', if_false, hxv]
+      simp only [hsm, hgl, hj', ite_false, hxv]
       exact lt_of_le_of_ne (hjmax l hl1) (fun h => hlj (Subtype.ext h)))
-    rw [hsum', map_zero, hsm, if_neg hj', hxv] at hv
+    rw [hsum', map_zero, hsm, ite_eq_right hj', hxv] at hv
     exact j.2.2 hv.symm
   have hTfin : T.Finite := by
     have := hli.finite_of_isNoetherian

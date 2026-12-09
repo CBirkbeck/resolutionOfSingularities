@@ -21,10 +21,12 @@ variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedOpenMoves.untiltIdealNorm_le_one {W : PointSpace k K'} (hW : IsNormalVariety W) {J : IdealSheaf k K'} (hJ : IsCoherentIdeal W J) (P : UntiltPoint V k K' t) :
     untiltIdealNorm W J P ≤ 1 :=
-  Real.sSup_le (fun _ ⟨R, hR, hc, f, hf, ht⟩ => ht ▸ (hc.2 f (apply_subset_of_isCoherentIdeal hW hJ hR hf)).1) zero_le_one
+  Real.sSup_le (fun _ ⟨_, hR, hc, f, hf, ht⟩ => ht ▸ (hc.2 f (apply_subset_of_isCoherentIdeal hW hJ hR hf)).1) zero_le_one
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedOpenMoves.mem_untiltTube_of_liesOver {j : ℕ} {F : EquivariantBoundaryVariety k K' j} {A : PointSpace k K'} {P : UntiltPoint V k K' t} {w : LocalSeminorm k K'} (h : P.LiesOver w)
     (hw : w ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.boundaryTube F A) : P ∈ untiltTube F A := by
   obtain ⟨⟨h1, h2, R, hR, c⟩, hlt⟩ := hw

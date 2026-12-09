@@ -48,7 +48,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hvU : ∀ i, IsUnitIn Q'.R (X'.v i) := by
     intro i
     obtain ⟨vb, c, h1, h2, hc⟩ := htilt i
-    rw [if_pos rfl] at hc
+    rw [ite_eq_left rfl] at hc
     refine isUnitIn_of_isTiltAt hCy Q' h2 ?_
     rw [map_mul]
     refine mul_ne_zero ?_ ?_

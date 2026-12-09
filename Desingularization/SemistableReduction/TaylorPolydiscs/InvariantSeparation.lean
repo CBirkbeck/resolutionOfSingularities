@@ -12,7 +12,7 @@ lemma coeff_sum_C_mul_X_pow {j : ℕ} (v : Fin j → P) (l0 : Fin j) :
   rw [Polynomial.finsetSum_coeff, Finset.sum_eq_single l0]
   · simp
   · intro l _ hl
-    rw [Polynomial.coeff_C_mul_X_pow, if_neg]
+    rw [Polynomial.coeff_C_mul_X_pow, ite_eq_right]
     exact fun h => hl (Fin.ext h.symm)
   · simp
 
@@ -44,6 +44,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma isBdd_coe (p : MvPolynomial (Fin j) P) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   classical
   refine ⟨∑ I ∈ p.support, ‖p.coeff I‖, fun I => ?_⟩
@@ -83,6 +84,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma mapPoint_idTuple (x : Fin j → P) : mapPoint idTuple x = x := by funext m; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X x m
 
 theorem exists_invariant_evalAt_ne_of_not_mem [Infinite P] (hinv : AutomorphismHasInverse.{u}) {Δ Γ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} {ρ : ℝ}

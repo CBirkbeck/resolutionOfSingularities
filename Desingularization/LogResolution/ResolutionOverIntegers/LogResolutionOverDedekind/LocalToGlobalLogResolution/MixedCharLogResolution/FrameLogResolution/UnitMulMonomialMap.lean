@@ -62,15 +62,15 @@ theorem exists_unit_mul_monomial_map_eq [IsNoetherianRing B] {r c : ℕ} (f : Fi
     (mb : S) (hmb : mb ≠ 0)
     (hP : ∏ l ∈ Finset.univ.erase i, φ (f (Sum.inl l)) ∈ (Ideal.span {mb}).radical) :
     ∃ (γ : Fin r → ℕ) (u : B), IsUnit u ∧ γ i = 0 ∧ φ (u * ∏ l, f (Sum.inl l) ^ γ l) = mb := by
-  haveI hB : IsRegularLocalRing B := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isRegularLocalRing f hf hspan hdim
+  have hB : IsRegularLocalRing B := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isRegularLocalRing f hspan hdim
   have hx2 := IsRegularLocalRing.notMem_maximalIdeal_sq f hf
     (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.linearIndependent_toCotangent f hf hspan hdim) (Sum.inl i)
-  haveI hA : IsRegularLocalRing (B ⧸ Ideal.span {f (Sum.inl i)}) :=
+  have hA : IsRegularLocalRing (B ⧸ Ideal.span {f (Sum.inl i)}) :=
     IsRegularLocalRing.isRegularLocalRing_quotient_span_singleton (hf _) hx2
   have hdA := IsRegularLocalRing.ringKrullDim_quotient_span_singleton_add_one (hf _) hx2
   let e : (B ⧸ Ideal.span {f (Sum.inl i)}) ≃+* S :=
     (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hφ)
-  haveI hS : IsRegularLocalRing S := IsRegularLocalRing.of_ringEquiv e
+  have hS : IsRegularLocalRing S := IsRegularLocalRing.of_ringEquiv e
   have hdS : ringKrullDim S = ringKrullDim (B ⧸ Ideal.span {f (Sum.inl i)}) :=
     (ringKrullDim_eq_of_ringEquiv e).symm
   have hmax := maximalIdeal_eq_map_maximalIdeal φ hφ (hf _) hker
@@ -122,7 +122,7 @@ theorem exists_unit_mul_monomial_map_eq [IsNoetherianRing B] {r c : ℕ} (f : Fi
   obtain ⟨u, hu⟩ := hφ (cu : S)
   have hunit : IsUnit u := isUnit_of_isUnit_map_of_ker_eq_span φ hφ (hf _) hker (by rw [hu]; exact cu.isUnit)
   let γ' : Fin r → ℕ := fun l => if h : l = i then 0 else γ (σ.symm ⟨l, h⟩)
-  refine ⟨γ', u, hunit, dif_pos rfl, ?_⟩
+  refine ⟨γ', u, hunit, dite_eq_left rfl, ?_⟩
   rw [map_mul, hu, map_prod, hg]
   congr 1
   simp_rw [map_pow]
@@ -131,7 +131,7 @@ theorem exists_unit_mul_monomial_map_eq [IsNoetherianRing B] {r c : ℕ} (f : Fi
   apply Finset.prod_congr rfl
   intro k _
   have hk : (σ k).1 ≠ i := (σ k).2
-  simp only [γ', xs, dif_neg hk]
+  simp only [γ', xs, dite_eq_right hk]
   simp
 
 end

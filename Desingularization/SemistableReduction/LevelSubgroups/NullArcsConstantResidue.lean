@@ -31,7 +31,7 @@ lemma norm_coeff_pow_prime_pow_le (f : PowerSeries P) {r : ℝ} (hr : 0 ≤ r)
     (hf : ∀ m, 0 < m → ‖PowerSeries.coeff m f‖ ≤ r) (N m : ℕ) (hm : 0 < m) :
     ‖PowerSeries.coeff m (f ^ p ^ N)‖ ≤ r ^ p ^ N := by
   rw [PowerSeries.eq_X_mul_shift_add_const f, add_pow_char_pow, mul_pow, map_add,
-    PowerSeries.coeff_X_pow_mul', ← map_pow PowerSeries.C, PowerSeries.coeff_C, if_neg hm.ne',
+    PowerSeries.coeff_X_pow_mul', ← map_pow PowerSeries.C, PowerSeries.coeff_C, ite_eq_right hm.ne',
     add_zero]
   split_ifs
   · exact norm_coeff_pow_le hr (fun n => by rw [PowerSeries.coeff_mk]; exact hf _ n.succ_pos) _ _
@@ -45,7 +45,7 @@ variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {j : ℕ}
   {U : FrameSetting k p η j} (B : FormalGaFlow U)
 
-lemma nullArcsHaveConstantResidue_of_near (N : ℕ) (ι : U.K' →+* P) (hιm : ∀ g, ι g ∈ kernelSubring B N) {c₀ : ℝ} (hc0 : 0 ≤ c₀)
+lemma nullArcsHaveConstantResidue_of_near (N : ℕ) (ι : U.K' →+* P) (hιm : ∀ g, ι g ∈ kernelSubring B N) {c₀ : ℝ} (_ : 0 ≤ c₀)
     (hc1 : c₀ < 1)
     (hnear : ∀ g : U.K', ‖ι g - g‖ ≤ c₀ * ‖(g : P)‖) :
     NullArcsHaveConstantResidue η (ι.fieldRange : Set P) (kernelSubring B N) := by

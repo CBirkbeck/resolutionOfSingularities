@@ -55,7 +55,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
   (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ)
 
 theorem existsSncStructureNearOfHyperplaneIdealWith_of_hyperplaneIdeal (h : ExistsSncStructureNearOfHyperplaneIdeal Λ p κ red s t φ) : ExistsSncStructureNearOfHyperplaneIdealWith Λ p κ red s t φ :=
-  fun hD KY _ _ _ FY hp N sY ha nn hnn w hw hi => h hD KY FY hp (isOpenInProjectiveSpace_of_isOpenBirationalProjectiveEmbedding ha) nn (isHyperplaneCoordinateIdeal_of_isHyperplaneCoordinateIdealWith p t ha hnn) w hw hi
+  fun hD KY _ _ _ FY hp _ _ ha nn hnn w hw hi => h hD KY FY hp (isOpenInProjectiveSpace_of_isOpenBirationalProjectiveEmbedding ha) nn (isHyperplaneCoordinateIdeal_of_isHyperplaneCoordinateIdealWith p t ha hnn) w hw hi
 end
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames

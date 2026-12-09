@@ -45,6 +45,7 @@ lemma mem_closure_of_wordProduct_eq_one {n : ℕ} (hF : HasBoundedRankSupport (�
   exact mem_of_eq_one_of_le_relRankNat hinf hF hadd hB₀
     (fun σ hσ z => wordProduct_smul_of_mem_fixingSubgroup H hU (mem_fixingSubgroup_of_subset hσ (subset_closure_of_subset rfl subset_rfl)) z) hrk hz i
 
+omit [IsAlgClosed κ] in
 lemma subgroupOfImage_eq_genericValuesSubgroup {e : ℕ}
     (hL1 : ∀ (α : Fin N → κ) (β : Fin e → Fin N → κ),
       IsJointlyGeneric L ∅ (Fin.cons α β : Fin (e + 1) → Fin N → κ) → ∀ s, ∃ z, wordProduct h β z = h α s)

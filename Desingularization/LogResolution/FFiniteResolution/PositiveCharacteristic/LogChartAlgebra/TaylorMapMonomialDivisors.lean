@@ -137,7 +137,7 @@ theorem coeff_div_mem_of_mul_eq_C_mul (hB : SubalgebraSpecProperties k) {R O : S
 
 end CoefficientLifts
 
-theorem taylorMapPreservesMonomialDivisors_of_subalgebraSpecProperties (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hB : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (hN : NormalEqInterHeightOneLocalizations.{u}) :
+theorem taylorMapPreservesMonomialDivisors_of_subalgebraSpecProperties (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hB : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (_ : NormalEqInterHeightOneLocalizations.{u}) :
     TaylorMapPreservesMonomialDivisors k := by
   intro K _ _ R hR σ _ τ g m hτ0 hτR hgR hg0 hgτ hmR hm0 hgm
   obtain ⟨-, hRn, -, hRnoeth, -⟩ := hB.pt hR

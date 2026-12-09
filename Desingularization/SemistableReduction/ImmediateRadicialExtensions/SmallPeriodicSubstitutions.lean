@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields.Difference
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma exists_isIntegral_mul_eq_one {y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs y) (h1 : ‖constantCoeff y‖ = 1) :
     ∃ z : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs z ∧ y * z = 1 := by
   have hu : IsUnit (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.liftToIntegers y hy) := by
@@ -35,6 +36,7 @@ structure IsSmallPeriodicSubstitution (p : ℕ) (τ : Fin j → Desingularizatio
 
 variable {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a₀ : Fin j}
 
+omit [CompleteSpace P] [CharP P p] hp in
 lemma IsSmallPeriodicSubstitution.isAdmissible (H : IsSmallPeriodicSubstitution p τ a₀) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ‖constantCoeff (τ a₀)‖ τ := fun m => by
   refine ⟨H.int m, ?_⟩
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (τ m - X m) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub ⟨1, H.int m⟩ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m)
@@ -44,21 +46,25 @@ lemma IsSmallPeriodicSubstitution.isAdmissible (H : IsSmallPeriodicSubstitution 
 noncomputable def IsSmallPeriodicSubstitution.differenceOperator (H : IsSmallPeriodicSubstitution p τ a₀) : Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure.DividedDifferenceData (BoundedSeries j P) p :=
   substDifferenceOperator (constantCoeff (τ a₀)) H.isAdmissible (norm_nonneg _) H.lt H.ne H.per
 
+omit [CharP P p] hp in
 lemma IsSmallPeriodicSubstitution.coe_differenceOperator_D (H : IsSmallPeriodicSubstitution p τ a₀) (f : BoundedSeries j P) :
     ((H.differenceOperator.D f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = differenceQuotient τ (constantCoeff (τ a₀)) f := coe_substDifferenceOperator_D _ _ _ _ _ _ f
 
+omit [CharP P p] hp in
 lemma IsSmallPeriodicSubstitution.coe_differenceOperator_D_iterate (H : IsSmallPeriodicSubstitution p τ a₀) (k : ℕ) (f : BoundedSeries j P) :
     ((H.differenceOperator.D^[k] f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = (differenceQuotient τ (constantCoeff (τ a₀)))^[k] (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   induction k generalizing f with
   | zero => rfl
   | succ k ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', H.coe_differenceOperator_D, ih]
 
+omit [CharP P p] hp in
 lemma IsSmallPeriodicSubstitution.differenceOperator_D_algebraMap (H : IsSmallPeriodicSubstitution p τ a₀) (c : P) : H.differenceOperator.D (algebraMap P (BoundedSeries j P) c) = 0 := by
   apply Subtype.ext
   rw [H.coe_differenceOperator_D]
   show differenceQuotient τ _ (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) c) = 0
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]; unfold differenceQuotient; rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C, sub_self, mul_zero]
 
+omit [CharP P p] hp in
 lemma IsSmallPeriodicSubstitution.norm_coeff_differenceOperator_D_le (H : IsSmallPeriodicSubstitution p τ a₀) (f : BoundedSeries j P) (J : Fin j →₀ ℕ) :
     ‖coeff J ((H.differenceOperator.D f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   rw [H.coe_differenceOperator_D]

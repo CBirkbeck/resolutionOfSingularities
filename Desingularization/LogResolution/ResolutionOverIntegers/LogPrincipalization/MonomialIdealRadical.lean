@@ -37,6 +37,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
   [IsNoetherianRing R] {πR : Set K} (C : LogCoordinates R πR) (hS : IsPositiveOrthant C)
 include hS
 
+omit [FaithfulSMul k K] [IsLocalRing ↥R] [IsNoetherianRing ↥R] hS in
 theorem boundaryStratumIdeal_singleton_subset (i : Fin C.r) : boundaryStratumIdeal R C.boundaryEquation {i} ⊆ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation {a | 1 ≤ a i} := by
   unfold boundaryStratumIdeal Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal spanIn
   intro f hf
@@ -45,6 +46,7 @@ theorem boundaryStratumIdeal_singleton_subset (i : Fin C.r) : boundaryStratumIde
   refine Submodule.subset_span ⟨Pi.single j 1, by simp, ?_⟩
   simp [Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomial, Pi.single_apply]
 
+omit [FaithfulSMul k K] in
 theorem mem_boundaryStratumIdeal_singleton_of_pow_mem {i : Fin C.r} {f : K} (hf : f ∈ R) {n : ℕ} (h : f ^ n ∈ boundaryStratumIdeal R C.boundaryEquation {i}) :
     f ∈ boundaryStratumIdeal R C.boundaryEquation {i} := by
   obtain ⟨h1, hp⟩ := boundaryStratumIdeal_isPrime C hS {i}
@@ -56,6 +58,7 @@ theorem mem_boundaryStratumIdeal_singleton_of_pow_mem {i : Fin C.r} {f : K} (hf 
     · exact ih h2
     · exact h2
 
+omit [FaithfulSMul k K] in
 theorem mem_monomialIdeal_forall_of_forall {f : K} (hf : f ∈ R) (hi : ∀ i, f ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation {a | 1 ≤ a i}) :
     f ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation {a | ∀ i, 1 ≤ a i} := by
   classical
@@ -77,6 +80,7 @@ theorem mem_monomialIdeal_forall_of_forall {f : K} (hf : f ∈ R) (hi : ∀ i, f
       · intro a ha b hab i hi'; exact le_trans (ha i hi') (hab i)
   simpa using key Finset.univ
 
+omit [FaithfulSMul k K] [IsLocalRing ↥R] [IsNoetherianRing ↥R] in
 theorem monomialIdeal_subset_spanIn_prod : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation {a | ∀ i, 1 ≤ a i} ⊆ spanIn R {∏ i, C.boundaryEquation i} := by
   have hx := boundaryEquation_mem C hS
   unfold Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal
@@ -91,6 +95,7 @@ theorem monomialIdeal_subset_spanIn_prod : Desingularization.LogResolution.Exist
   show _ ∈ spanIn R {∏ i, C.boundaryEquation i}
   exact (mem_spanIn_singleton_iff (R := R) (y := ∏ i, C.boundaryEquation i)).mpr ⟨Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomial C.boundaryEquation (a - 1), monomial_mem hx _, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_eq_spanIn_prod_boundaryEquation : radicalIn R πR = spanIn R {∏ i, C.boundaryEquation i} := by
   have hx := boundaryEquation_mem C hS
   obtain ⟨a₀, ha₀, hcof, hrad⟩ := C.bdry
@@ -100,9 +105,9 @@ theorem radicalIn_eq_spanIn_prod_boundaryEquation : radicalIn R πR = spanIn R {
     obtain ⟨n, hn⟩ := hcof (Pi.single i 1) ((hS _).mpr fun j => by
       by_cases h : j = i
       · subst h; simp
-      · simp [Pi.single_apply, h])
+      · simp [h])
     have := (hS _).mp hn i
-    simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul] at this
+    simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same] at this
     by_contra h0
     have : a₀ i = 0 := by have := hnn i; omega
     simp_all
@@ -119,14 +124,14 @@ theorem radicalIn_eq_spanIn_prod_boundaryEquation : radicalIn R πR = spanIn R {
   · rintro ⟨hfR, n, hn⟩
     have hi : ∀ i, f ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation {a | 1 ≤ a i} := by
       intro i
-      refine boundaryStratumIdeal_singleton_subset C hS i (mem_boundaryStratumIdeal_singleton_of_pow_mem C hS hfR (n := n) ?_)
+      refine boundaryStratumIdeal_singleton_subset C i (mem_boundaryStratumIdeal_singleton_of_pow_mem C hS hfR (n := n) ?_)
       refine spanIn_singleton_subset_of_mem ?_ hn
       have e : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomial C.boundaryEquation b = C.boundaryEquation i * Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomial C.boundaryEquation (b - Pi.single i 1) := by
         have e1 : b = Pi.single i 1 + (b - Pi.single i 1) := by
           ext j
           by_cases h : j = i
           · subst h; simp [hb]; have := hpos j; omega
-          · simp [Pi.single_apply, h]
+          · simp [h]
         conv_lhs => rw [e1]
         rw [monomial_add]
         congr 1

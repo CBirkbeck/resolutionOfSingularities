@@ -13,6 +13,7 @@ namespace UniversalQuotientRing
 
 variable {p : ℕ} [Fact p.Prime] {n nB r' : ℕ} {S : Type w} [CommRing S]
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_torsorVar_inl (Ch : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (i : Fin n) (hi : i ∈ Ch.xs) : IsUnit (torsorVar (p := p) (r' := r') Ch (Sum.inl i)) := by
   have hu := IsLocalization.Away.algebraMap_isUnit (S := TorsorCoordRing p Ch r')
     ((∏ i ∈ Ch.xs, X (Sum.inl i)) * ∏ e : Fin r', X (Sum.inr e) : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p Ch))
@@ -21,6 +22,7 @@ theorem isUnit_torsorVar_inl (Ch : Desingularization.LogResolution.ExistenceOfRe
     dvd_mul_of_dvd_left (Finset.dvd_prod_of_mem _ hi) _
   exact isUnit_of_dvd_unit (map_dvd (algebraMap _ (TorsorCoordRing p Ch r')) hd) hu
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_torsorVar_inr (Ch : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (e : Fin r') : IsUnit (torsorVar (p := p) (r' := r') Ch (Sum.inr e)) := by
   have hu := IsLocalization.Away.algebraMap_isUnit (S := TorsorCoordRing p Ch r')
     ((∏ i ∈ Ch.xs, X (Sum.inl i)) * ∏ e : Fin r', X (Sum.inr e) : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p Ch))
@@ -48,8 +50,8 @@ theorem additivityRing_of_additivityOnReductions {p : ℕ} [Fact p.Prime] {O : T
   refine comp_comap_eq_of_universal τL.h τL.tau ?_ D e₁ e₂ e₃ h12 h13 hb
   rcases subsingleton_or_nontrivial (universalRing τL.h τL.tau) with hU0 | hU0
   · exact RingHom.ext fun _ => Subsingleton.elim _ _
-  haveI : IsDomain (modP p S) := hSp
-  haveI := isDomain_localizedRing Ch τL
+  have : IsDomain (modP p S) := hSp
+  have := isDomain_localizedRing Ch τL
   let g₁ : TorsorCoordRing p Ch r' →+* quotientByMonomial Ch τL := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.UniversalQuotientRing.universalToQuotient Ch τL).comp ((tauToUniversal τL.h τL.tau).comp τL.tau)
   let g₂ : TorsorCoordRing p Ch r' →+* quotientByMonomial Ch τL := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.UniversalQuotientRing.universalToQuotient Ch τL).comp ((shiftToUniversal τL.h τL.tau).comp τL.tau)
   have key : g₁ = g₂ := by

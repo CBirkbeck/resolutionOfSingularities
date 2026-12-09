@@ -87,6 +87,7 @@ variable {p}
 theorem one_mem_hatIn_subring {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0) (R : Subring Ω) : (1 : Ω) ∈ adicCompletion w R :=
   ⟨fun _ => 1, fun N => by simp, fun ε hε => ⟨0, fun N _ => by simpa using hε⟩⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem hatMonomial_one {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ : Subfield Ω} {N : ℕ}
     {τ : Fin N → Ω} (d : RegularLocalChartData p w κ τ) : IsMonomialInCompletion w d.R.toSubring (fun k => ((d.x k : d.R) : Ω)) 1 :=
   ⟨1, one_mem_hatIn_subring w _, one_ne_zero, by simpa using one_mem_hatIn_subring w d.R.toSubring, 0, by simp⟩

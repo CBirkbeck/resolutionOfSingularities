@@ -10,11 +10,11 @@ variable {C N N₂ N' : Type u} [NormedField C] [NormedField N] [NormedField N�
   [IsUltrametricDist N] [IsUltrametricDist N₂] [IsUltrametricDist N']
   [NormedAlgebra C N] [NormedAlgebra C N₂] [NormedAlgebra C N']
 
+omit [IsUltrametricDist N] [IsUltrametricDist N₂] [IsUltrametricDist N'] in
 theorem exists_tensorMapLeft_sub_le_of_dense (f : N →ₐ[C] N₂) (hd : ∀ l : N₂, ∀ ε : ℝ, 0 < ε → ∃ k : N, ‖l - f k‖ < ε)
     (z : N₂ ⊗[C] N') {ε : ℝ} (hε : 0 < ε) :
     ∃ z' : N ⊗[C] N', ∀ y ∈ tensorSpectrum C N₂ N', y (z - tensorMapLeft f z') ≤ ε := by
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, fun y hy => by simp [apply_zero_of_mem_tensorSpectrum hy, hε.le]⟩
+  induction z using TensorProduct.inductionOn with
   | tmul l b =>
     by_cases hb : b = 0
     · exact ⟨0, fun y hy => by simp [hb, apply_zero_of_mem_tensorSpectrum hy, hε.le]⟩
@@ -31,6 +31,7 @@ theorem exists_tensorMapLeft_sub_le_of_dense (f : N →ₐ[C] N₂) (hd : ∀ l 
     rw [map_add, add_sub_add_comm]
     exact (apply_add_le_max_of_mem_tensorSpectrum hy _ _).trans (max_le (hz' y hy) (hw' y hy))
 
+omit [IsUltrametricDist N] [IsUltrametricDist N₂] [IsUltrametricDist N'] in
 theorem eq_of_comp_tensorMapLeft_eq_of_dense (f : N →ₐ[C] N₂) (hd : ∀ l : N₂, ∀ ε : ℝ, 0 < ε → ∃ k : N, ‖l - f k‖ < ε)
     {y₁ y₂ : N₂ ⊗[C] N' → ℝ} (h₁ : y₁ ∈ tensorSpectrum C N₂ N') (h₂ : y₂ ∈ tensorSpectrum C N₂ N')
     (h : (fun t => y₁ (tensorMapLeft f t)) = (fun t => y₂ (tensorMapLeft f t))) : y₁ = y₂ := by
@@ -59,6 +60,7 @@ theorem eq_of_comp_tensorMapLeft_eq_of_dense (f : N →ₐ[C] N₂) (hd : ∀ l 
   have := key (|y₁ z - y₂ z| / 4) (by positivity)
   linarith
 
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem isConnected_tensorSpectrum_of_dense (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (f : N →ₐ[C] N₂) (hf : ∀ a, ‖f a‖ = ‖a‖)
     (hd : ∀ l : N₂, ∀ ε : ℝ, 0 < ε → ∃ k : N, ‖l - f k‖ < ε) (h : IsConnected (tensorSpectrum C N N')) :
     IsConnected (tensorSpectrum C N₂ N') := by

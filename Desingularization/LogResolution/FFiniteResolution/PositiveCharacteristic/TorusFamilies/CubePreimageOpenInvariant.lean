@@ -18,6 +18,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubePreim
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubePreimageOpenInvariant_of_normalizedBlowupProperties (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hG : GradedSubalgebraProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hN2 : NormalizedBlowupUniversalProperties k)
     (hCubeBlowupLiesOver : CubeBlowupLiesOver k) (hQP : CubePullbackIdeals k) : CubePreimageOpenInvariant k := by
   intro A B i ι _ v N hc s V hs hVo hVi J' hJ' V'

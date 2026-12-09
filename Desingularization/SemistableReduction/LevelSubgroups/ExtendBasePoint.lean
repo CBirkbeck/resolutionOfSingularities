@@ -13,9 +13,11 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
 def extendBasePoint (_hj : j ≤ n) (a : Fin j → P) : Fin n → P :=
   fun i => if h : (i : ℕ) < j then a ⟨i, h⟩ else 0
 
+omit [IsUltrametricDist P] in
 lemma extendBasePoint_castLE (hj : j ≤ n) (a : Fin j → P) (m : Fin j) : extendBasePoint hj a (Fin.castLE hj m) = a m := by
   simp [extendBasePoint, Fin.castLE]
 
+omit [IsUltrametricDist P] in
 lemma extendBasePoint_of_not_mem_range (hj : j ≤ n) (a : Fin j → P) (i : Fin n) (hi : i ∉ Set.range (Fin.castLE hj)) :
     extendBasePoint hj a i = 0 := by
   unfold extendBasePoint
@@ -23,9 +25,11 @@ lemma extendBasePoint_of_not_mem_range (hj : j ≤ n) (a : Fin j → P) (i : Fin
   · exact absurd ⟨⟨i, h⟩, by ext; simp [Fin.castLE]⟩ hi
   · rfl
 
+omit [IsUltrametricDist P] in
 lemma extendBasePoint_comp_castLE (hj : j ≤ n) (a : Fin j → P) : extendBasePoint hj a ∘ Fin.castLE hj = a :=
   funext fun m => extendBasePoint_castLE hj a m
 
+omit [IsUltrametricDist P] in
 lemma evalAt_extendBasePoint (hj : j ≤ n) (a : Fin j → P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (extendBasePoint hj a) f = Desingularization.NonarchimedeanAnalysis.evalTsum a (frameCoeff hj f 0) := by
   rw [Desingularization.PolydiscAutomorphisms.SeriesInTwoVariableSets.evalTsum_eq_evalTsum_comp_of_injective (Fin.castLE_injective hj) _ (extendBasePoint_of_not_mem_range hj a), extendBasePoint_comp_castLE]
@@ -33,6 +37,7 @@ lemma evalAt_extendBasePoint (hj : j ≤ n) (a : Fin j → P) (f : Desingulariza
   funext J
   simp [frameCoeff]
 
+omit [IsUltrametricDist P] in
 lemma norm_extendBasePoint_lt_one (hj : j ≤ n) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) (i : Fin n) : ‖extendBasePoint hj a i‖ < 1 := by
   unfold extendBasePoint; split_ifs
   · exact ha _
@@ -40,15 +45,18 @@ lemma norm_extendBasePoint_lt_one (hj : j ≤ n) {a : Fin j → P} (ha : Desingu
 
 variable (S : PowerSeriesModel p ι t j) (hj : j ≤ n)
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_fiberCoeff_embedding (h : S.M) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (frameCoeff hj (S.Φ h) I) :=
   ⟨‖ι h‖, fun _ => S.vc.contr h _⟩
 
 variable [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_fiberAt_embedding {a : Fin j → P} (ha : ∀ m, ‖a m‖ ≤ 1) (h : S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (restrictFiberAt hj a (S.Φ h)) :=
   ⟨‖ι h‖, fun I => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm ha _ (hasBoundedCoeffs_fiberCoeff_embedding S hj h I)).trans
     (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) fun _ => S.vc.contr h _)⟩
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma fiberAt_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) : restrictFiberAt hj (0 : Fin j → P) f = restrictToFrameVariables (j := j) f := by
   funext I
   show Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → P) (frameCoeff hj f I) = coeff (Finsupp.mapDomain Subtype.val I) f
@@ -56,10 +64,12 @@ lemma fiberAt_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.Polydi
   show coeff (Finsupp.mapDomain (Fin.castLE hj) 0 + Finsupp.mapDomain Subtype.val I) f = _
   simp
 
+omit [CompleteSpace P] in
 lemma isBdd_sum_smul {σ : Type} {r : ℕ} (c : Fin r → P) (F : Fin r → MvPowerSeries σ P)
     (hF : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (F s)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • F s) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hF s)
 
+omit [CompleteSpace P] in
 lemma norm_sum_evalTsum_le_supNorm_restrictFiber {a' : Fin j → P} (hsb : HasSameFiberSupNorms S hj 0 a') {r : ℕ} (c : Fin r → P)
     (h : Fin r → S.M) :
     ‖∑ s, c s * Desingularization.NonarchimedeanAnalysis.evalTsum (extendBasePoint hj a') (S.Φ (h s))‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, c s • restrictToFrameVariables (j := j) (S.Φ (h s))) := by
@@ -82,6 +92,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] [CompleteSpace P] {p n j : ℕ} {η : K →ₐ[k] P} {t : Fin n → K}
   {B₀ : IntermediateField k K}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma supN_reindex {σ τ : Type} (e : σ ≃ τ) (F : MvPowerSeries τ P) (G : MvPowerSeries σ P)
     (h : ∀ I, coeff I G = coeff (Finsupp.mapDomain e I) F) : Desingularization.NonarchimedeanAnalysis.supNorm G = Desingularization.NonarchimedeanAnalysis.supNorm F := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm
@@ -90,6 +101,7 @@ lemma supN_reindex {σ τ : Type} (e : σ ≃ τ) (F : MvPowerSeries τ P) (G : 
   simp only [this]
   exact (Finsupp.domCongr e).toEquiv.iSup_comp (g := fun J => ‖coeff J F‖)
 
+omit [CompleteSpace P] in
 lemma supNorm_sum_restrictFiber_eq_expansion (S : PowerSeriesModel p η t j) (H : PolydiscHull η S.M B₀ (n - j)) (e : Fin (n - j) ≃ Desingularization.NonarchimedeanAnalysis.FrameIndex n j)
     (Ψ : S.M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P) (hO : HasResiduePolydisc H Ψ)
     (hΨ : ∀ h I, coeff I (Ψ h) = coeff (Finsupp.mapDomain e I) (restrictToFrameVariables (j := j) (S.Φ h)))

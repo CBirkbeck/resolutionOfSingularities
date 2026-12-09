@@ -13,6 +13,7 @@ universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S S' : Scheme.{u}}
   [IsIntegral S] [IsIntegral S'] (M : FunctionFieldModel S k K) (M' : FunctionFieldModel S' k K) (ν : S' ⟶ S)
 
+omit [IsIntegral S] [IsIntegral S'] in
 theorem germ_appLE_eq_stalkMap_germ (w : S') (V : S.Opens) (hV : ν.base w ∈ V) (U : S'.Opens) (hw : w ∈ U)
     (e : U ≤ ν ⁻¹ᵁ V) (a : Γ(S, V)) :
     (S'.presheaf.germ U w hw).hom (ν.appLE V U e a) =
@@ -20,17 +21,20 @@ theorem germ_appLE_eq_stalkMap_germ (w : S') (V : S.Opens) (hV : ν.base w ∈ V
   rw [Scheme.Hom.germ_stalkMap_apply, Scheme.Hom.appLE, CommRingCat.comp_apply,
     TopCat.Presheaf.germ_res_apply]
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_germ_appLE (hC : IsFunctionFieldCompatible M M' ν) (w : S') (V : S.Opens) (hV : ν.base w ∈ V) (U : S'.Opens)
     (hw : w ∈ U) (e : U ≤ ν ⁻¹ᵁ V) (a : Γ(S, V)) :
     stalkToField M' w ((S'.presheaf.germ U w hw).hom (ν.appLE V U e a)) = sectionsToField M V (genericPoint_mem_of_mem hV) a := by
   rw [← stalkToField_germ M V (ν.base w) hV, germ_appLE_eq_stalkMap_germ ν w V hV U hw e]
   exact hC w _
 
+omit [FaithfulSMul k K] in
 theorem spanIn_spanIn_of_le {R₁ R₂ : Subalgebra k K} (h : R₁ ≤ R₂) (T : Set K) :
     spanIn R₂ (spanIn R₁ T) = spanIn R₂ T :=
   Set.Subset.antisymm (spanIn_subset_of_subset (spanIn_mono_subalgebra h))
     (spanIn_subset_of_subset fun _ ht => mem_spanIn_of_mem (mem_spanIn_of_mem ht))
 
+omit [FaithfulSMul k K] in
 theorem pullback_idealOfSheaf_eq_spanIn (w : S') (hd : Dominates (M'.point w) (M.point (ν.base w))) (I : S.IdealSheafData)
     (V : S.affineOpens) (hV : ν.base w ∈ (V : S.Opens)) :
     pullback M.pointSpace (M.idealOfSheaf I) (M'.point w) =
@@ -48,6 +52,7 @@ theorem pullback_idealOfSheaf_eq_spanIn (w : S') (hd : Dominates (M'.point w) (M
   show spanIn (M'.point w) {f | ∃ R ∈ M.pointSpace, Dominates (M'.point w) R ∧ f ∈ M.idealOfSheaf I R} = _
   rw [hset, idealOfSheaf_point M I V (ν.base w) hV, spanIn_spanIn_of_le hd.1]
 
+omit [FaithfulSMul k K] in
 theorem mem_pullback_iff_mem_map_germ (hC : IsFunctionFieldCompatible M M' ν) (w : S') (hd : Dominates (M'.point w) (M.point (ν.base w)))
     (I : S.IdealSheafData) (V : S.affineOpens) (hV : ν.base w ∈ (V : S.Opens)) (U : S'.affineOpens)
     (hw : w ∈ (U : S'.Opens)) (e : (U : S'.Opens) ≤ ν ⁻¹ᵁ (V : S.Opens)) (y : S'.presheaf.stalk w) :

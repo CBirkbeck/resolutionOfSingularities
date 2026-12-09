@@ -111,7 +111,7 @@ include hker
 
 lemma pushforwardValue_eq (w : LocalSeminorm Λ L) (hR : w.R ≤ η) (a : η) (ha : (a : L) ∈ w.R) : pushforwardValue w ρ (ρ a) = w.v a := by
   have h : ∃ b : η, (b : L) ∈ w.R ∧ ρ b = ρ a := ⟨a, ha, rfl⟩
-  rw [pushforwardValue, dif_pos h]
+  rw [pushforwardValue, dite_eq_left h]
   exact apply_eq_of_map_eq hker w hR h.choose_spec.1 ha h.choose_spec.2
 
 noncomputable def pushforward (w : LocalSeminorm Λ L) (hR : w.R ≤ η) : LocalSeminorm Λ L' where
@@ -119,7 +119,7 @@ noncomputable def pushforward (w : LocalSeminorm Λ L) (hR : w.R ≤ η) : Local
   v := pushforwardValue w ρ
   junk := by
     intro x hx
-    rw [pushforwardValue, dif_neg]
+    rw [pushforwardValue, dite_eq_right]
     exact fun h => hx ((mem_imagePoint η ρ).mpr h)
   nonneg := by
     intro x
@@ -128,7 +128,7 @@ noncomputable def pushforward (w : LocalSeminorm Λ L) (hR : w.R ≤ η) : Local
     · exact w.nonneg _
     · exact le_rfl
   one := by
-    rw [← map_one ρ, pushforwardValue_eq hker w hR 1 (by simpa using one_mem w.R)]
+    rw [← map_one ρ, pushforwardValue_eq hker w hR 1 (by simp)]
     simpa using w.one
   mul := by
     intro x hx y hy
@@ -146,7 +146,7 @@ noncomputable def pushforward (w : LocalSeminorm Λ L) (hR : w.R ≤ η) : Local
     simpa using w.add _ ha _ hb
   triv := by
     intro c
-    rw [← ρ.commutes c, pushforwardValue_eq hker w hR _ (by simpa using w.R.algebraMap_mem c)]
+    rw [← ρ.commutes c, pushforwardValue_eq hker w hR _ (by simp)]
     simpa using w.triv c
   supp := by
     intro x hx

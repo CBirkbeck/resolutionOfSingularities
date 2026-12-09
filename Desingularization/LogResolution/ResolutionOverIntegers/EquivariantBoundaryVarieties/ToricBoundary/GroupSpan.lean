@@ -55,6 +55,6 @@ theorem exists_eq_basisCombination_sub (g : groupSpan M) : ∃ a b : Fin (groupR
   apply (groupSpanBasis M).repr.injective
   simp only [basisCombination, AddMonoidHom.coe_comp, Function.comp_apply, map_sub]
   ext i
-  simp [c, Int.toNat_sub_toNat_neg]
+  simp [c]
 end
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.ToricKrullDim

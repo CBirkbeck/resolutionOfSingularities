@@ -15,6 +15,7 @@ theorem pullback_boundaryIdeal_subset {j : ℕ} (F : EquivariantBoundaryVariety 
   rintro f ⟨R₀, hR₀, hd, hf⟩
   exact hd.1 (Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.TrivialSeminorm.boundaryIdeal_subset F hR₀ hf)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_common_monomial_denominator (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) {ι : Type*} [Fintype ι] [DecidableEq ι] {z : Subalgebra k K'}
     {π : IdealSheaf k K'} (hπ : π z ⊆ z) (f : ι → K')
     (hden : ∀ j, ∃ a s : MvPolynomial (Fin l) D.cB.A, evalToField D s ∈ boundaryMonoid π z ∧ f j = evalToField D a / evalToField D s) :
@@ -30,6 +31,7 @@ theorem exists_common_monomial_denominator (D : Desingularization.LogResolution.
     rw [← Finset.mul_prod_erase Finset.univ s (Finset.mem_univ j), he j, map_mul, map_mul]
     field_simp
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_fin_generators_subalgebra (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartAtPoint p F₀ X' V R) : ∃ (r : ℕ) (gen : Fin r → D.c.A),
     (D.c.A : Subalgebra k K') = Algebra.adjoin k (Set.range fun i => ((gen i : D.c.A) : K')) := by
   obtain ⟨s, hs⟩ := D.c.chart.1

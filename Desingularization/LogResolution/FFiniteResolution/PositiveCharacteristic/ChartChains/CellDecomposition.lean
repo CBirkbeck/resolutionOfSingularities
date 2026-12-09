@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ExistsCellDecomposition.existsCellDecomposition_of_existsHomogeneousSncChart (hL : BallAppending.CommutativeAlgebraHypotheses k) (hC : BallAppending.OrderCalculus k) (hFC : BallAppending.FamilyHypotheses k) (hGaussBoundRules : GaussBoundRules k) (hGE : GaussExtensionProperties k)
     (hNormContinuousAlongGaussPoints : NormContinuousAlongGaussPoints k) (hGC : GaussPointsOfCubes k) (hSR : BallFamilies.StableSncRefinement k) (hDE : BallFamilies.ExistsIdealOfDerivativeNorm k)
     (hHom : ExistsHomogeneousSncChart k) (hCov : FiniteNetBoundedRatios.{u}) (hWit : ExistsCoordinateNotFixingAtRadius k) : ExistsCellDecomposition k := by
@@ -50,7 +51,7 @@ theorem ExistsCellDecomposition.existsCellDecomposition_of_existsHomogeneousSncC
   have hcen : ∀ r ∈ Q, IsCenterOnBlowup Ac.F Ξ₁ (ζ r) (cen r) := by
     intro r hr
     have h : ∃ x, IsCenterOnBlowup Ac.F Ξ₁ (ζ r) x := (hC.cn.ex hS1.1 (hIsG r hr).1).exists
-    simp only [cen, dif_pos h]
+    simp only [cen, dite_eq_left h]
     exact h.choose_spec
   have hfinC : (cen '' Q).Finite := (hfin Ξ₁ hS1.1).subset (by
     rintro _ ⟨r, hr, rfl⟩; exact ⟨r, hQS hr, hcen r hr⟩)
@@ -66,7 +67,7 @@ theorem ExistsCellDecomposition.existsCellDecomposition_of_existsHomogeneousSncC
       fun l => ?_⟩
     by_cases h : C.isLogCoord l = true
     · simp only [h, ↓reduceIte]
-    · simp only [h, ↓reduceIte]; exact ⟨g l, hgn l⟩
+    · simp only [h]; exact ⟨g l, hgn l⟩
   choose rep hrep C0 e0 hspec using htm
   let E : Subalgebra k Ac.K → Finset (ι → ℤ) := fun x =>
     if hx : x ∈ cen '' Q then Finset.univ.image (e0 x hx) else ∅
@@ -108,7 +109,7 @@ theorem ExistsCellDecomposition.existsCellDecomposition_of_existsHomogeneousSncC
     · show (ζ r').HasCenterOn (C0 (cen r) (hmem ⟨r, hrT⟩)).R
       rw [(hspec _ (hmem ⟨r, hrT⟩)).2.1, hcr]; exact (hcen r' hr').2
     · show e0 (cen r) (hmem ⟨r, hrT⟩) l ∈ E (cen r)
-      simp only [E, dif_pos (hmem ⟨r, hrT⟩)]
+      simp only [E, dite_eq_left (hmem ⟨r, hrT⟩)]
       exact Finset.mem_image_of_mem _ (Finset.mem_univ l)
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts

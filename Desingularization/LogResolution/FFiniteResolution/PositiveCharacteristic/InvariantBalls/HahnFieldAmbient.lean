@@ -13,17 +13,17 @@ theorem existsUniversalAmbientFieldLargeResidue_of_hahnField (k : Type u) [Field
   intro hExistsStableTranslationChart c
   obtain ⟨κ, _, _, _, hκ, hc, hemb⟩ := Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses.existsHahnFieldRealizingValuations k c
   obtain ⟨hp, hch⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos
-  haveI : Fact (ringExpChar k).Prime := ⟨hp⟩
-  haveI : CharP (Desingularization.AbsorbingWords.RealHahnSeries κ) (ringExpChar k) :=
+  have : Fact (ringExpChar k).Prime := ⟨hp⟩
+  have : CharP (Desingularization.AbsorbingWords.RealHahnSeries κ) (ringExpChar k) :=
     charP_of_injective_algebraMap (algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ)).injective _
-  haveI : CharP (PrimeField (Desingularization.AbsorbingWords.RealHahnSeries κ)) (ringExpChar k) := inferInstance
+  have : CharP (PrimeField (Desingularization.AbsorbingWords.RealHahnSeries κ)) (ringExpChar k) := inferInstance
   let f : κ →+* Desingularization.AbsorbingWords.RealHahnSeries κ := algebraMap κ (Desingularization.AbsorbingWords.RealHahnSeries κ)
   let φ : PrimeField (Desingularization.AbsorbingWords.RealHahnSeries κ) →+* κ := f.rangeRestrictFieldEquiv.symm.toRingHom.comp
     (Subfield.inclusion (bot_le : (⊥ : Subfield (Desingularization.AbsorbingWords.RealHahnSeries κ)) ≤ f.fieldRange))
   have hφ : ∀ x, f (φ x) = x := fun x =>
     congrArg Subtype.val (f.rangeRestrictFieldEquiv.apply_symm_apply (Subfield.inclusion bot_le x))
-  letI : Algebra (PrimeField (Desingularization.AbsorbingWords.RealHahnSeries κ)) κ := φ.toAlgebra
-  haveI : Desingularization.LogResolution.IsPerfectPrimeField (PrimeField (Desingularization.AbsorbingWords.RealHahnSeries κ)) := Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.isPerfectPrimeField_bot (Desingularization.AbsorbingWords.RealHahnSeries κ) (ringExpChar k)
+  let : Algebra (PrimeField (Desingularization.AbsorbingWords.RealHahnSeries κ)) κ := φ.toAlgebra
+  have : Desingularization.LogResolution.IsPerfectPrimeField (PrimeField (Desingularization.AbsorbingWords.RealHahnSeries κ)) := Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.isPerfectPrimeField_bot (Desingularization.AbsorbingWords.RealHahnSeries κ) (ringExpChar k)
   have hT := hExistsStableTranslationChart (PrimeField (Desingularization.AbsorbingWords.RealHahnSeries κ)) κ (ringExpChar k) hκ
   have hB' := (hHahnFieldLargeComplete (PrimeField (Desingularization.AbsorbingWords.RealHahnSeries κ)) κ (ringExpChar k) hκ).1
   have hc' : #κ ≤ #(IsLocalRing.ResidueField (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)).valuationSubring) :=

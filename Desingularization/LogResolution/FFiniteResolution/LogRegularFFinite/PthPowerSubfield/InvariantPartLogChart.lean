@@ -25,7 +25,7 @@ theorem invariantPartIsLogChart_of_goodPointHasLogChartRing (k : Type u) [Field 
       rw [← inj i he]
       exact hr'
     · rw [Set.mem_singleton_iff.mp hr]
-      exact character_mem_comap D ψ Q'' hmem' a haQ
+      exact character_mem_comap D a haQ
   obtain ⟨s', hs'E, hs'U, hTs'⟩ := hB.spread hR0
     ((hC.preimage (inj i).injOn).union (Set.finite_singleton _)) hTR
   obtain ⟨hAch, hAspec⟩ := hB.away_chart hE0 hs'E hs'U.2.1

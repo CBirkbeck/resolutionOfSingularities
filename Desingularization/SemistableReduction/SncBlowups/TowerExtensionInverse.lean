@@ -16,7 +16,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
-theorem thirdExtensionMap_evalPoint_eq_of_inverseLaw (hInv : Desingularization.SemistableReduction.SingularLocusIdeals.InverseLaw.InverseLaw X) (hB : LargeField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.PerfectBaseField k]
+theorem thirdExtensionMap_evalPoint_eq_of_inverseLaw (hInv : Desingularization.SemistableReduction.SingularLocusIdeals.InverseLaw X) (hB : LargeField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.PerfectBaseField k]
     (π : chartSubring X.C₄ →+* Ω) (hπ : Desingularization.HenselianFunctions.IsAdmissible (Ideal.span {f : chartSubring X.C₄ | ‖((f : K) : Ω)‖ < 1}) π)
     (s : Fin X.e → Ω) (hs : ∀ i, ‖π X.ν₄ * s i‖ ≤ 1) (b : chartSubring X.C₂) (b' : chartSubring X.C₄) (hbb : (b : K) = b') :
     X.T₃ false (Desingularization.HenselianFunctions.evalPoint (X.T₄ (Desingularization.HenselianFunctions.evalPoint π fun i => π X.ν₄ * s i)) fun i => X.T₄ (Desingularization.HenselianFunctions.evalPoint π fun i => π X.ν₄ * s i) X.ν₃ * s i) b =
@@ -82,7 +82,7 @@ theorem thirdExtensionMap_evalPoint_eq_of_inverseLaw (hInv : Desingularization.S
       exact_mod_cast this
     · rw [norm_mul]
       have : ‖P (X.ν₄ : K)‖₊ ≤ 1 := (hP _).trans_le (chartSubring_le_integer X.C₄ X.ν₄.2)
-      exact mul_le_one₀ (by exact_mod_cast this) (norm_nonneg _) (hs₀.1 l)
+      exact (mul_le_of_le_one_left (norm_nonneg _) (by exact_mod_cast this)).trans (hs₀.1 l)
   have hinj : Function.Injective π₀ := evalPoint_injective hs₀ (chartSubring X.C₄) (chartSubring_le_integer X.C₄) X.ν₄ hν4K
   have hzT : ∀ (ρ₀ : chartSubring X.C₄ →+* Ω) (σ : Fin X.e → Ω), Desingularization.HenselianFunctions.IsAdmissible I (Desingularization.HenselianFunctions.evalPoint ρ₀ fun i => ρ₀ X.ν₄ * σ i) →
       z (Desingularization.HenselianFunctions.evalPoint ρ₀ fun i => ρ₀ X.ν₄ * σ i) = fun i => X.T₄ (Desingularization.HenselianFunctions.evalPoint ρ₀ fun i => ρ₀ X.ν₄ * σ i) X.ν₃ * σ i := by
@@ -106,7 +106,7 @@ theorem thirdExtensionMap_evalPoint_eq_of_inverseLaw (hInv : Desingularization.S
     rw [ez, e4, e3]
     rw [show π₀ (C b') = P (b' : K) from eval₂Hom_C _ _ _]
     show ((if false = true then X.Θ else X.Θi).act P' s₀) (b : K) = P (b' : K)
-    rw [if_neg Bool.false_ne_true, hP', hInv P hP s₀ hs₀.1, hbb]
+    rw [ite_eq_right Bool.false_ne_true, hP', hInv P hP s₀ hs₀.1, hbb]
   have key := ExistsChartTowerInvertingActions.isHenselianFunction_eq_of_eq_at_injective v (chartSubring X.C₄) (chartSubring_le_integer X.C₄) hn4 ⟨_, hG⟩ ⟨_, hF⟩ π₀ hadm0 hinj h0
   let π' := Desingularization.HenselianFunctions.evalPoint π fun i => π X.ν₄ * s i
   have hadm : Desingularization.HenselianFunctions.IsAdmissible I π' := by

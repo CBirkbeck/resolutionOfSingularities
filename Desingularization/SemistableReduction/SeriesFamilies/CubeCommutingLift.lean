@@ -24,6 +24,7 @@ end CubeCommutingLifts
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeCommutingLifts (hA : CoeffSpanProperties k) (hB : DeformationExtensionProperties k) : CubeCommutingLifts k := by
   intro K K' _ _ _ _ i ι _ v N R R' p q p' q' hQ hR hC hp hq
   rcases p' with ⟨Np, τp, _, _, _, _⟩

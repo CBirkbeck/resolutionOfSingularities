@@ -28,9 +28,9 @@ theorem exists_isIsometryFixing_apply_eq_of_minpoly (hU : IsometricEmbeddingExte
     (hG : LocalMonomialization.HasIsometricConjugates (NormedField.valuation (K := P)) E) (c c' : P) (hc : IsIntegral E c)
     (hc' : aeval c' (minpoly E c) = 0) :
     ∃ h : P ≃ₐ[k] P, IsIsometryFixing (E : Set P) h ∧ h c = c' := by
-  haveI := hBig.ac
+  have := hBig.ac
   let C := algebraicClosure E P
-  haveI : IsAlgClosed C := IsAlgClosure.isAlgClosed E
+  have : IsAlgClosed C := IsAlgClosure.isAlgClosed E
   have hcC : c ∈ C := mem_algebraicClosure_iff.2 hc.isAlgebraic
   have hc'C : c' ∈ C := mem_algebraicClosure_iff.2 ⟨minpoly E c, minpoly.ne_zero hc, hc'⟩
   let x : C := ⟨c, hcC⟩
@@ -43,7 +43,7 @@ theorem exists_isIsometryFixing_apply_eq_of_minpoly (hU : IsometricEmbeddingExte
   obtain ⟨φ, hφ⟩ := IntermediateField.exists_algHom_of_splits_of_aeval (F := E) (E := C) (K := C)
     (fun s => ⟨Algebra.IsIntegral.isIntegral s, IsAlgClosed.splits _⟩) hy
   have hbij : Function.Bijective φ := by
-    haveI : Module.IsTorsionFree E C := by
+    have : Module.IsTorsionFree E C := by
       set_option synthInstance.maxHeartbeats 400000 in infer_instance
     exact Algebra.IsAlgebraic.algHom_bijective φ
   have hφiso : ∀ z : C, ‖((φ z : C) : P)‖ = ‖(z : P)‖ := by

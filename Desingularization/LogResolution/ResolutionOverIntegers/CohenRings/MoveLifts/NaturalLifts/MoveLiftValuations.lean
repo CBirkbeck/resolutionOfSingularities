@@ -46,7 +46,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       hw.mul (Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.ExistsMoveLift.isUnit_one_add_teichmuller_mul V _ hlt _), ?_⟩
     rw [ht i, hW]
     unfold StrictLogChart.logFactor
-    rw [if_pos hi, he]
+    rw [ite_eq_left hi, he]
     ring
   obtain ⟨hTm, hmul, -, -, -, -, -, -, -, hunit, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V _ hD
   have hν : ∀ i, untiltNorm V (j' (C.definingEquation p)) (j (C.logFactor i)) ≠ 0 := by
@@ -100,7 +100,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hterm : untiltNorm V (j' (C.definingEquation p)) (j' (C.coord i) - j (C.coord i)) / untiltNorm V (j' (C.definingEquation p)) (j (C.logFactor i)) < 1 :=
       lt_of_le_of_lt (Finset.le_sup (f := fun i => untiltNorm V (j' (C.definingEquation p)) (j' (C.coord i) - j (C.coord i)) /
         untiltNorm V (j' (C.definingEquation p)) (j (C.logFactor i))) (Finset.mem_univ i)) hd
-    have hν : j (C.logFactor i) = j (C.coord i) := by unfold StrictLogChart.logFactor; rw [if_pos hi]
+    have hν : j (C.logFactor i) = j (C.coord i) := by unfold StrictLogChart.logFactor; rw [ite_eq_left hi]
     rw [hν, e1, div_lt_one (pos_iff_ne_zero.2 h0), ← e1] at hterm
     rw [← e1, ← e2]
     exact untiltNorm_eq_of_sub_lt V hD hterm

@@ -8,10 +8,12 @@ universe u v
 
 variable {L : Type u} {κ : Type v} [Field L] [Field κ] [Algebra L κ] [IsAlgClosed κ]
 
+omit [IsAlgClosed κ] in
 lemma mem_closureField {D : Set κ} {x : κ} :
     x ∈ closureField L D ↔ x ∈ (AlgebraicIndependent.matroid L κ).closure D := by
   rw [← SetLike.mem_coe, coe_closureField]
 
+omit [IsAlgClosed κ] in
 lemma eq_zero_of_eval_eq_zero_of_not_mem_closure {D : Set κ} {F : κ[X]}
     (hF : ∀ k, F.coeff k ∈ (AlgebraicIndependent.matroid L κ).closure D) {t : κ}
     (ht : t ∉ (AlgebraicIndependent.matroid L κ).closure D) (h0 : F.eval t = 0) : F = 0 := by
@@ -22,6 +24,7 @@ lemma eq_zero_of_eval_eq_zero_of_not_mem_closure {D : Set κ} {F : κ[X]}
   have q0 : q ≠ 0 := by rintro rfl; exact hF0 (by rw [← hq, Polynomial.map_zero])
   exact transcendental_closureField_of_notMem_closure ht ⟨q, q0, by rw [aeval_def, eval₂_eq_eval_map, hq, h0]⟩
 
+omit [IsAlgClosed κ] in
 lemma eq_zero_of_additivePolyEval_mem_closure (p : ℕ) [hp : Fact p.Prime] {D : Set κ} {a : κ[X]}
     (ha : CoeffsMem ((AlgebraicIndependent.matroid L κ).closure D) a) {t : κ}
     (ht : t ∉ (AlgebraicIndependent.matroid L κ).closure D)
@@ -39,6 +42,7 @@ lemma eq_zero_of_additivePolyEval_mem_closure (p : ℕ) [hp : Fact p.Prime] {D :
   rw [sub_eq_zero.1 hF, natDegree_C] at this
   exact pow_ne_zero _ hp.out.ne_zero this.symm
 
+omit [IsAlgClosed κ] in
 lemma noPolynomialLineInKer_of_ker_subset_closure (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ) (p : ℕ)
     [Fact p.Prime] {G : Type*} [Group G]
     {e : ℕ} {Θ : (Fin e → κ) → G} {T : Set κ} (fT : (AlgebraicIndependent.matroid L κ).IsRkFinite T)

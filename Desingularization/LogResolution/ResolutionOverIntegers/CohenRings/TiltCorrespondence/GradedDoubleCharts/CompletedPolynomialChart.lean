@@ -43,6 +43,7 @@ theorem mem_of_forall_mem_sup_adicIdeal_pow (hC : IsCompletedPolynomialRing C e 
 
 variable [hp : Fact p.Prime]
 
+omit hp in
 theorem eq_zero_of_p_mul_eq_zero (hC : IsCompletedPolynomialRing C e T ι) [IsNoetherianRing T] (c : T) (hc : (p : T) * c = 0) : c = 0 := by
   have := C.noeth
   have hS : IsSMulRegular (MvPolynomial (Fin e) S) ((p : ℕ) : MvPolynomial (Fin e) S) :=
@@ -79,15 +80,18 @@ theorem eq_zero_of_p_mul_eq_zero (hC : IsCompletedPolynomialRing C e T ι) [IsNo
   have := mem_of_forall_mem_sup_adicIdeal_pow hC ⊥ c (fun m => Submodule.mem_sup_right (key m))
   exact (Submodule.mem_bot T).mp this
 
+omit hp in
 theorem isSMulRegular_p (hC : IsCompletedPolynomialRing C e T ι) [IsNoetherianRing T] : IsSMulRegular T (p : T) := by
   intro a b hab
   change (p : T) * a = (p : T) * b at hab
   have : (p : T) * (a - b) = 0 := by rw [mul_sub, hab, sub_self]
   exact sub_eq_zero.mp (eq_zero_of_p_mul_eq_zero hC _ this)
 
+omit hp in
 theorem span_p_le_adicIdeal : Ideal.span {(p : T)} ≤ adicIdeal C ι := Ideal.span_le.mpr (Set.singleton_subset_iff.mpr
   (Ideal.subset_span (by simp)))
 
+omit hp in
 theorem isAdicComplete_span_p (hC : IsCompletedPolynomialRing C e T ι) [IsNoetherianRing T] : IsAdicComplete (Ideal.span {(p : T)}) T := by
   have := hC.complete
   have hpow : ∀ n, Ideal.span {(p : T)} ^ n ≤ adicIdeal C ι ^ n := fun n => Ideal.pow_right_mono span_p_le_adicIdeal n

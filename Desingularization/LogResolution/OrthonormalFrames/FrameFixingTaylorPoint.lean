@@ -33,7 +33,7 @@ end ResidueFieldCardinal
 theorem isSeparatingBasis_of_valuedPBasisFrame {k K : Type u} [Field k] [Field K] [Algebra k K] {p : ℕ} [Fact p.Prime] [CharP k p]
     {v : Valuation K ℝ≥0} {G : GroundField p K v} {n : ℕ} {t : Fin n → K} {s e' : ℕ}
     (hF : ValuedPBasisFrame k p v G t s e') : IsSeparatingBasis k t := by
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have hKp : ringExpChar K = p := ringExpChar.eq K p
   show IsPBasis t
   unfold IsPBasis

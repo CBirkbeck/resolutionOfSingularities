@@ -33,7 +33,7 @@ lemma pd_C_add {σ : Type} (b : σ) (c : P) (f : MvPowerSeries σ P) : Desingula
   classical
   ext I
   rw [coeff_pd, coeff_pd, map_add, coeff_C]
-  rw [if_neg (by intro h; have := congrArg (fun J => J b) h; simp at this), zero_add]
+  rw [ite_eq_right (by intro h; have := congrArg (fun J => J b) h; simp at this), zero_add]
 
 lemma jac_C_add {j : ℕ} (a : Fin j → P) (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (fun l => C (a l) + τ l) = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian τ := by
@@ -52,6 +52,7 @@ end
 section
 variable {P : Type u} [NormedField P] {σ : Type} [Fintype σ] [DecidableEq σ]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma degree_le_order_prod_pow {τ : σ → MvPowerSeries σ P} (hτ : ∀ i, constantCoeff (τ i) = 0) (d : σ →₀ ℕ) :
     (d.degree : ℕ∞) ≤ order (d.prod fun s e => τ s ^ e) := by
   unfold Finsupp.prod
@@ -62,6 +63,7 @@ lemma degree_le_order_prod_pow {τ : σ → MvPowerSeries σ P} (hτ : ∀ i, co
   rw [this]
   exact Finset.sum_le_sum fun s _ => le_order_pow_of_constantCoeff_eq_zero _ (hτ s)
 
+omit [Fintype σ] in
 lemma coeff_single_one_prod_pow_of_degree_ne_one {τ : σ → MvPowerSeries σ P} (hτ : ∀ i, constantCoeff (τ i) = 0)
     (d : σ →₀ ℕ) (b : σ) (hd : d.degree ≠ 1) :
     coeff (Finsupp.single b 1) (d.prod fun s e => τ s ^ e) = 0 := by

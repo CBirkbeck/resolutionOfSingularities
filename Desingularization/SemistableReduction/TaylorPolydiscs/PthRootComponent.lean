@@ -62,6 +62,7 @@ noncomputable def pthRootComponent (f : MvPowerSeries (Fin j) P) (K : Fin j → 
 lemma coeff_pthRootComponent (f : MvPowerSeries (Fin j) P) (K : Fin j → Fin p) (J : Fin j →₀ ℕ) :
     coeff J (pthRootComponent f K) = (frobeniusEquiv P p).symm (coeff (expVectorOfFin K + p • J) f) := rfl
 
+omit [PerfectRing P p] in
 lemma coeff_pow_char_eq_frobenius_expand (g : MvPowerSeries (Fin j) P) (L : Fin j →₀ ℕ) :
     coeff L (g ^ p) = frobenius P p (coeff L (expand p (Fact.out : p.Prime).ne_zero g)) := by
   rw [← map_frobenius_expand p (Fact.out : p.Prime).ne_zero, coeff_map]
@@ -83,7 +84,7 @@ lemma eq_sum_monomial_mul_pthRootComponent_pow (f : MvPowerSeries (Fin j) P) :
     omega
   have hI : expVectorOfFin K0 + p • Jq = I := by rw [← hIq]; exact add_tsub_cancel_of_le hK0
   rw [Finset.sum_eq_single K0]
-  · rw [coeff_monomial_mul, if_pos hK0, one_mul, coeff_pow_char_eq_frobenius_expand, hIq, coeff_expand_smul, coeff_pthRootComponent, hI]
+  · rw [coeff_monomial_mul, ite_eq_left hK0, one_mul, coeff_pow_char_eq_frobenius_expand, hIq, coeff_expand_smul, coeff_pthRootComponent, hI]
     simp
   · intro K _ hK
     rw [coeff_monomial_mul]
@@ -114,6 +115,7 @@ lemma prod_X_pow_eq_monomial (e : Fin j → ℕ) :
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, X_pow_eq, monomial_mul_monomial, one_mul]
 
+omit [Fact (Nat.Prime p)] in
 lemma expVectorOfFin_eq_sum_single (K : Fin j → Fin p) : expVectorOfFin K = ∑ m, Finsupp.single m (K m : ℕ) := by
   classical
   ext m'; simp [expVectorOfFin, Finsupp.finsetSum_apply, Finsupp.single_apply]
@@ -135,6 +137,7 @@ lemma isBdd_pderiv {f : MvPowerSeries (Fin n) P} (hf : Desingularization.Nonarch
   calc _ ≤ C0 * 1 := mul_le_mul (hC _) h1 (norm_nonneg _) ((norm_nonneg _).trans (hC 0))
     _ = C0 := mul_one _
 
+omit [IsUltrametricDist P] in
 lemma isBdd_pthRootComponent {p : ℕ} [Fact p.Prime] [CharP P p] [PerfectRing P p] {f : MvPowerSeries (Fin n) P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (K : Fin n → Fin p) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (pthRootComponent f K) := by
   obtain ⟨C0, hC⟩ := hf
   refine ⟨max 1 C0, fun J => ?_⟩
@@ -156,6 +159,7 @@ noncomputable def pderivBounded (m : Fin n) (f : O) : O :=
   ⟨MvPowerSeries.pderiv (R := P) m (f : MvPowerSeries (Fin n) P), (hO _).mpr (isBdd_pderiv ((hO _).mp f.2) m)⟩
 
 include hO hX in
+omit [IsUltrametricDist P] in
 lemma eq_sum_prod_X_pow_mul_pthRootComponent_pow {p : ℕ} [Fact p.Prime] [CharP P p] [PerfectRing P p] (f : O) : f = ∑ K : Fin n → Fin p, (∏ m, (⟨X m, hX m⟩ : O) ^ (K m : ℕ)) *
     (⟨pthRootComponent (f : MvPowerSeries (Fin n) P) K, (hO _).mpr (isBdd_pthRootComponent ((hO _).mp f.2) K)⟩ : O) ^ p := by
   apply Subtype.ext

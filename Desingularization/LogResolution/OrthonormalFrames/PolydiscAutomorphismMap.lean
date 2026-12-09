@@ -41,10 +41,12 @@ theorem isPolydiscAutomorphism_subst {c₁ σ τ F : Fin m → Desingularization
 
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma linearPart_map (h : P →+* Q) (c : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     linearPart (fun l => map h (c l)) = h.mapMatrix (linearPart c) := by
   ext a b; simp [linearPart, coeff_map]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma isPolydiscAutomorphism_map (h : P →+* Q) (hh : ∀ x, ‖h x‖ = ‖x‖) {c : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hc : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism c) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (fun l => map h (c l)) := by
   refine ⟨fun l => ⟨fun I => by rw [coeff_map, hh]; exact (hc.1 l).1 I, ?_⟩, ?_⟩
@@ -53,6 +55,7 @@ lemma isPolydiscAutomorphism_map (h : P →+* Q) (hh : ∀ x, ‖h x‖ = ‖x�
   · rw [constantCoeff_jacobian, linearPart_map, ← RingHom.map_det, hh, ← constantCoeff_jacobian]
     exact hc.2
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma constantCoeff_map_eq_zero (h : P →+* Q) {c : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hc : ∀ l, constantCoeff (c l) = 0) (l : Fin m) :
     constantCoeff (map h (c l)) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply, hc, map_zero]

@@ -33,7 +33,7 @@ theorem mul_mem_degreePiece_add {T : K'} (hT0 : T ≠ 0) {x y : K'} {a b : ℤ} 
   refine ⟨c * c', ?_⟩
   rw [map_mul, zpow_add₀ hT0]; ring
 
-theorem inv_mem_degreePiece_neg {T : K'} (hT0 : T ≠ 0) {x : K'} {a : ℤ} (hx : x ∈ degreePiece (K := K) T a) :
+theorem inv_mem_degreePiece_neg {T : K'} (_ : T ≠ 0) {x : K'} {a : ℤ} (hx : x ∈ degreePiece (K := K) T a) :
     x⁻¹ ∈ degreePiece (K := K) T (-a) := by
   obtain ⟨c, rfl⟩ := hx
   refine ⟨c⁻¹, ?_⟩
@@ -81,9 +81,9 @@ theorem eq_zero_of_sum_mem_degreePiece_eq_zero {T : K'} (hT : Transcendental K T
   have hco : p.coeff (e m) = c m := by
     rw [hp, Polynomial.finsetSum_coeff]
     rw [Finset.sum_eq_single m]
-    · rw [Polynomial.coeff_monomial_apply, if_pos rfl]
+    · rw [Polynomial.coeff_monomial_apply, ite_eq_left rfl]
     · intro n hn hnm
-      rw [Polynomial.coeff_monomial_apply, if_neg]
+      rw [Polynomial.coeff_monomial_apply, ite_eq_right]
       exact fun h => hnm (hinj n hn m hm h)
     · intro h; exact absurd hm h
   rw [hp0, Polynomial.coeff_zero] at hco
@@ -96,12 +96,12 @@ theorem eq_of_mem_degreePiece_of_mem_degreePiece {T : K'} (hT : Transcendental K
   have := eq_zero_of_sum_mem_degreePiece_eq_zero hT {a, b} (fun n => if n = a then x else -x) (by
     intro n hn
     rcases Finset.mem_insert.1 hn with rfl | hn
-    · simp only [if_pos rfl]; exact ha
-    · rw [Finset.mem_singleton.1 hn, if_neg (Ne.symm hab)]
+    · simp only; exact ha
+    · rw [Finset.mem_singleton.1 hn, ite_eq_right (Ne.symm hab)]
       obtain ⟨c, hc⟩ := hb
       exact ⟨-c, by rw [hc, map_neg, neg_mul]⟩) (by
-    rw [Finset.sum_pair hab, if_pos rfl, if_neg (Ne.symm hab), add_neg_cancel]) a (by simp)
-  simp only [if_pos rfl] at this
+    rw [Finset.sum_pair hab, ite_eq_left rfl, ite_eq_right (Ne.symm hab), add_neg_cancel]) a (by simp)
+  simp only at this
   exact hx0 this
 
 end

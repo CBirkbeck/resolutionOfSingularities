@@ -32,7 +32,7 @@ theorem isResidueOneFactor_of_act_eq_mul (hL : HasGaussPointsOverValuation k v F
   rw [hfe P hP 0 hs0] at hgr1
   have hPg : 0 < ‖P g‖ := by
     have : ‖P g‖₊ ≠ 0 := by rw [hP g]; exact (v.ne_zero_iff).2 hg
-    exact norm_pos_iff.2 (fun h => this (by rw [h, nnnorm_zero]))
+    exact norm_pos_iff.2 (fun h => this (by rw [h, nnNorm_zero]))
   have h2 : ‖P c + f' (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (𝒜.R j)) fun l => P (ν : K) * (0 : Fin e → F) l) - 1‖ < 1 := by
     have : P g * (P c + f' (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (𝒜.R j)) fun l => P (ν : K) * (0 : Fin e → F) l)) - P g =
         P g * (P c + f' (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (𝒜.R j)) fun l => P (ν : K) * (0 : Fin e → F) l) - 1) := by ring

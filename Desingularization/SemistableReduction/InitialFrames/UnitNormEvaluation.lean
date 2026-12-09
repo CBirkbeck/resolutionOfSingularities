@@ -74,7 +74,7 @@ theorem one_le_norm_eval_of_norm_coeff_eq_one (K' Kj : Subfield Q) (e : ℕ)
   have hJ0 : J0 ∈ G.support := by
     rw [mem_support_iff]; intro h; rw [h, norm_zero] at hJ; exact zero_ne_one hJ
   have hcoefH : H.coeff J0 = cf J0 := by
-    simp [hH, coeff_sum, coeff_monomial, hJ0]
+    simp [hH, coeff_monomial, hJ0]
   have hcf1 : ‖cf J0‖ = 1 := norm_eq_one_of_norm_sub_lt_one (by rw [norm_pow, hJ, one_pow]) (hcf J0)
   have hexp : ∀ I, (expand (p ^ e) H).coeff I ∈ K' := by
     intro I
@@ -113,8 +113,7 @@ theorem one_le_norm_eval_of_norm_coeff_eq_one (K' Kj : Subfield Q) (e : ℕ)
     apply norm_sum_lt_one
     intro J _
     rw [← sub_mul, norm_mul, norm_pow]
-    exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hcf J)
-      (pow_le_one₀ (norm_nonneg _) (hmon1 J))
+    exact (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) (hmon1 J))).trans_lt (hcf J)
   have h2 := one_le_norm_of_norm_sub_lt_one h1 hdiff
   rw [norm_pow] at h2
   by_contra hlt

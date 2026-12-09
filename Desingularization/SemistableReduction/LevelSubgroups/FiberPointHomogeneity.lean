@@ -10,7 +10,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 theorem fiberPointHomogeneity_of_statesDifferByTriangularAut {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
     (hTC : StatesDifferByTriangularAut k p) (hD0 : ExistsVirtualCoordinates k p) (hTS : ThickOfRadicialSubfield k p) : FibersPermutedByIsometries k p := by
   intro K P _ _ _ _ _ v η hV hT hiso n t j hj S hP ht
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
   have D := modelPointsCorrespondence_of_existsVirtualCoordinates hD0 hTS hV hT hiso hP hj ht S
   refine ⟨fun g a hg ha hga => ?_, D.uniq, D.ex⟩
   obtain ⟨θ, hθ, hθu, hθi⟩ := exists_pointMap_of_isometric_algEquiv hTC hV hT hiso hP hj ht S D g hg a ha hga

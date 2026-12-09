@@ -38,6 +38,7 @@ theorem hasSncStructureContainingLifts_sub (hB : FrobeniusLiftBase Λ p κ red s
     rw [he] at h1
     exact hDs hB S XT C (c - (k + 1)) hC h1
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem idealNorm_lt_one_of_mem_normSphere {S : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.EmbeddedPointData.{u} Λ p e t} {w₀ : LocalSeminorm Λ S.K} (h : w₀ ∈ S.F.normSphere) : idealNorm S.F.X S.F.π w₀ < 1 := by
   rw [h.2]
   rw [← Real.exp_zero]

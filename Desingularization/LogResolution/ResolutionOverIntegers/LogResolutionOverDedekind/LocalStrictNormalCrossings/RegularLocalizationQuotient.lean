@@ -45,8 +45,8 @@ theorem exists_nhd_isRegularLocalRing_linearIndependentCotangent (R : Type u) [C
       IsRegularLocalRing (Localization.AtPrime p') ∧
         LinearIndependentCotangent (fun i => algebraMap A (Localization.AtPrime p') (g i)) := by
   classical
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing R A
-  haveI := hreg
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing R A
+  have := hreg
   set I : Ideal A := Ideal.span (Set.range g) with hIdef
   have hgp : ∀ i, g i ∈ p := fun i =>
     (IsLocalization.AtPrime.to_map_mem_maximal_iff _ p _).mp (hg.1 i)
@@ -59,7 +59,7 @@ theorem exists_nhd_isRegularLocalRing_linearIndependentCotangent (R : Type u) [C
       (show (⟨p, inferInstance⟩ : PrimeSpectrum A) ∈
         {Q : PrimeSpectrum A | IsRegularLocalRing (Localization.AtPrime Q.asIdeal)} from hreg) (hJ A)
   have hs1 : s1 ∉ p := hp1
-  haveI : Algebra.FiniteType R (A ⧸ I) :=
+  have : Algebra.FiniteType R (A ⧸ I) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ_surjective R I)
   obtain ⟨hq0, hq0c⟩ := isPrime_map_mk_and_comap_map_eq I p hIp
   have hregq0 : IsRegularLocalRing (Localization.AtPrime (p.map (Ideal.Quotient.mk I))) := by
@@ -96,7 +96,7 @@ theorem exists_nhd_isRegularLocalRing_linearIndependentCotangent (R : Type u) [C
   have hIp' : I ≤ p' := Ideal.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact hgp' i)
   have hreg' : IsRegularLocalRing (Localization.AtPrime p') :=
     hsub1 (show (⟨p', inferInstance⟩ : PrimeSpectrum A) ∈ PrimeSpectrum.basicOpen s1 from hs1')
-  haveI := hreg'
+  have := hreg'
   obtain ⟨hq', hq'c⟩ := isPrime_map_mk_and_comap_map_eq I p' hIp'
   have hregq' : IsRegularLocalRing (Localization.AtPrime (p'.map (Ideal.Quotient.mk I))) :=
     hsub2 (show (⟨p'.map (Ideal.Quotient.mk I), hq'⟩ : PrimeSpectrum (A ⧸ I)) ∈
@@ -108,7 +108,7 @@ theorem exists_nhd_isRegularLocalRing_linearIndependentCotangent (R : Type u) [C
   have hg'm : ∀ i, g' i ∈ maximalIdeal (Localization.AtPrime p') := fun i =>
     (IsLocalization.AtPrime.to_map_mem_maximal_iff _ p' _).mpr (hgp' i)
   refine ⟨hreg', hg'm, fun r hr i => ?_⟩
-  haveI := hquot'
+  have := hquot'
   have hIm' : Ideal.span (Set.range g') ≤ maximalIdeal (Localization.AtPrime p') :=
     Ideal.span_le.mpr (by rintro _ ⟨j, rfl⟩; exact hg'm j)
   have hx := mem_maximalIdeal_mul_of_mem_sq _ hIm'

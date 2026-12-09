@@ -22,7 +22,7 @@ noncomputable def coaction : R →+* LaurentPolynomial R :=
       intro i i' ai ai'
       simp only [coactionOnComponent, AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.coe_mulRight]
       change C ((ai : R) * (ai' : R)) * T ((i + i') j) = _
-      rw [Pi.add_apply, T_add, map_mul]; simp only [RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe]
+      rw [Pi.add_apply, T_add, map_mul]; simp only [RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass]
       change _ = C (ai : R) * T (i j) * (C (ai' : R) * T (i' j))
       ring)).comp
     (DirectSum.decomposeRingEquiv 𝒜).toRingHom
@@ -116,7 +116,7 @@ theorem idempotentMemDegreeZero : IdempotentMemDegreeZero.{u} := by
           rw [coaction_of_mem 𝒜 j ha, ← single_eq_C_mul_T, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
         rw [hc]
         by_cases hdd : d' = d
-        · subst hdd; rw [if_pos rfl]
+        · subst hdd; rw [ite_eq_left rfl]
         · rw [DirectSum.decompose_of_mem_ne 𝒜 ha hdd]
           split_ifs
           · exact DirectSum.decompose_of_mem_ne 𝒜 ha hdd
@@ -127,7 +127,7 @@ theorem idempotentMemDegreeZero : IdempotentMemDegreeZero.{u} := by
         rw [hx, hy]
     have hπe : π e = 0 := by
       show (coaction 𝒜 j e).coeff (d j) = 0
-      rw [hE, ← single_eq_C, AddMonoidAlgebra.coeff_single, Finsupp.single_apply, if_neg (Ne.symm hdj)]
+      rw [hE, ← single_eq_C, AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (Ne.symm hdj)]
     rw [← hπ, hπe]; simp
   have hne : ∀ d, d ≠ 0 → (DirectSum.decompose 𝒜 e d : R) = 0 := by
     intro d hd

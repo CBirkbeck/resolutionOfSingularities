@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ} {p : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma isArtinSchreierTower_levelCoords (T : ArtinSchreierTower j P) : ∀ l, IsArtinSchreierTower p l (T.levelCoords p l)
   | 0 => IsArtinSchreierTower.base _ (T.aut 0)
   | l + 1 => IsArtinSchreierTower.step l _ (T.a l) (T.π l) (T.v (l + 1)) (isArtinSchreierTower_levelCoords T l) (T.π_lt l).1 (T.π_lt l).2
@@ -31,13 +32,16 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma adm_of_coeffsNormLeOne_of_constantCoeff {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : ∀ m, CoeffsNormLeOne (w m) ∧ constantCoeff (w m) = 0) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ w := fun m => ⟨fun I => (hw m).1 I, by rw [(hw m).2, norm_zero]; exact hρ⟩
 
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma coeffsNormLeOne_map_and_constantCoeff_map {g : P →+* P} (hg : IsIsometric g) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : ∀ m, CoeffsNormLeOne (w m) ∧ constantCoeff (w m) = 0) :
     ∀ m, CoeffsNormLeOne (map g (w m)) ∧ constantCoeff (map g (w m)) = 0 :=
   fun m => ⟨coeffsNormLeOne_map hg (hw m).1, constantCoeff_map_eq_zero g (hw m).2⟩
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_common_adm_of_three_isAut {τ₁ τ₂ τ₃ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h₁ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ₁) (h₂ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ₂) (h₃ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ₃) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ₁ ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ₂ ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ₃ := by
   obtain ⟨ρ₁, h01, h11, a₁⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism h₁

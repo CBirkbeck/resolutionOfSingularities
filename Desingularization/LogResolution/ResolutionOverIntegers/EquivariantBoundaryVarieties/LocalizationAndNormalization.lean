@@ -5,13 +5,16 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_singleton_one (R : Subalgebra k K) : spanIn R {1} = (R : Set K) := by
   ext x
   refine ⟨fun h => mem_of_mem_span_of_subset (S := R) (by simp) x h, fun h => mem_span_singleton.2 ⟨⟨x, h⟩, mul_one x⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem coe_ne_zero_of_notMem {A : Subalgebra k K} {p : Ideal A} {b : A} (hb : b ∉ p) : (b : K) ≠ 0 :=
   fun h => hb (by rw [show b = 0 from Subtype.ext h]; exact zero_mem _)
 
+omit [FaithfulSMul k K] in
 theorem mem_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {x : K} :
     x ∈ localizationAt A p ↔ ∃ a b : A, b ∉ p ∧ x = a / b := by
   have h1 : (1 : A) ∉ p := (Ideal.ne_top_iff_one p).1 hp.ne_top
@@ -37,6 +40,7 @@ theorem mem_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrim
     rw [div_eq_mul_inv]
     exact mul_mem (le_localizationAt A p a.2) (Algebra.subset_adjoin (Or.inr ⟨b, hb, rfl⟩))
 
+omit [FaithfulSMul k K] in
 theorem mem_normalization_iff {A : Subalgebra k K} {x : K} :
     x ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A ↔ IsIntegral A x := by
   refine ⟨fun hx => ?_, fun hx => Algebra.subset_adjoin hx⟩

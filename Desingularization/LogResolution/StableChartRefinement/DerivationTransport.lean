@@ -12,12 +12,12 @@ theorem exists_derivation_dual_pBasis_mem [Desingularization.LogResolution.IsPer
     {E : IntermediateField k Ω} {z : ι → Ω} (hzE : ∀ j, z j ∈ E)
     (hpb : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar Ω) fun j => (⟨z j, hzE j⟩ : E)) (i : ι) (c : Ω) (hc : c ∈ E) :
     ∃ D : Derivation k E Ω, (∀ j (h : z j ∈ E), D ⟨z j, h⟩ = if j = i then c else 0) ∧ ∀ x, D x ∈ E := by
-  haveI : CharP E (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap E Ω) _).2 inferInstance
+  have : CharP E (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap E Ω) _).2 inferInstance
   obtain ⟨d₀, hd₀⟩ := Desingularization.LogResolution.ThickLocalUniformization.DualDerivations.existsDualDerivations (p := ringExpChar Ω) E _ hpb
   have : CharP k (ringExpChar Ω) := RingHom.charP (algebraMap k Ω) (algebraMap k Ω).injective _
   have h0 : ∀ c : k, d₀ i (algebraMap k E c) = 0 := fun c => by
     obtain ⟨c', rfl⟩ := surjective_frobenius k (ringExpChar Ω) c
-    rw [frobenius_def, map_pow, Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.derivation_pow_char_eq_zero]
+    rw [frobenius_def, map_pow, Desingularization.LogResolution.LocalUniformizationCharts.derivation_pow_char_eq_zero]
   refine ⟨Derivation.mk'
     { toFun := fun f => c * (d₀ i f : Ω)
       map_add' := fun a b => by rw [map_add]; push_cast; ring

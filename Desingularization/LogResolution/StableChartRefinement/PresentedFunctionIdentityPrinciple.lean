@@ -38,9 +38,9 @@ theorem isFFiniteSubfield_of_expChar_frobenius_finite {γ : Subfield K} (p : ℕ
     (h : ∃ _ : ExpChar γ (ringExpChar K), (frobenius γ (ringExpChar K)).Finite) : IsFFiniteSubfield γ := by
   obtain ⟨_, h⟩ := h
   have hq : ringExpChar K = p := ringExpChar.eq K p
-  haveI : CharP γ p := (γ.subtype.charP_iff_charP p).2 inferInstance
+  have : CharP γ p := (γ.subtype.charP_iff_charP p).2 inferInstance
   refine isFFiniteSubfield_of_frobenius_finite p ?_
-  convert h <;> exact hq.symm
+  convert h; exact hq.symm
 
 theorem mem_groundPolynomial_iff {γ : Subfield K} {R : Subring K} {e : ℕ} {x : MvPolynomial (Fin e) R} :
     x ∈ groundPolynomial γ R e ↔ ∃ r : R, (r : K) ∈ γ ∧ C r = x := Iff.rfl
@@ -99,7 +99,7 @@ theorem groundPolynomial_of_overField {K F κ : Type u} [Field K] [NormedField F
 
 theorem mem_henselValues_iff {Ω : Type u} [NormedField Ω] {κ : Subfield Ω} (hκ : IsFFiniteSubfield κ) {R : Subring Ω} (h : κ.toSubring ≤ R) {x : Ω} :
     x ∈ Desingularization.LogResolution.ThickLocalUniformization.henselValues κ R ↔ ∃ f a₀, IsPresentedFunctionWithResidue (groundIn κ R) (Desingularization.LogResolution.ThickLocalUniformization.normLtOneIdeal R) f a₀ ∧ x = f R.subtype := by
-  letI := Desingularization.LogResolution.ThickLocalUniformization.algebraOfLE h
+  let := Desingularization.LogResolution.ThickLocalUniformization.algebraOfLE h
   constructor
   · rintro ⟨_, f, a, hf, hx⟩
     exact ⟨f, a, (groundIn_iff_overField hκ h fun _ => rfl).2 hf, hx⟩
@@ -125,7 +125,7 @@ open Desingularization.LogResolution.PushedBall.IsPresentedFunction Desingulariz
 
 theorem presentedFunction_identityPrinciple : PresentedFunctionIdentityPrinciple.{u} := by
   intro p _ K F _ _ _ _ _ _ v R g D t h P hP
-  haveI : CharP R p := inferInstance
+  have : CharP R p := inferInstance
   obtain ⟨κ, _, _, hκ⟩ := exists_field_algebra_ground_le_range p g
   obtain ⟨h1, h2, h3⟩ := Desingularization.LogResolution.ThickLocalUniformization.henselFunctionIdentityPrinciple p κ K F v R D t h P hP
   have hp : ∀ e, IsGround (g.map (C : R →+* MvPolynomial (Fin e) R)) →
@@ -173,13 +173,13 @@ theorem presentedFunctionOverconvergence_of_descendsToCharts (hO : PresentedFunc
     · subst h0; exact v.integer.zero_mem
     · exact (hγ c hc h0).le
   by_cases hF : IsFFiniteSubfield γ
-  · letI := ((C : _ →+* MvPolynomial (Fin e) v.integer).comp (Subring.inclusion h0)).toAlgebra
+  · let := ((C : _ →+* MvPolynomial (Fin e) v.integer).comp (Subring.inclusion h0)).toAlgebra
     obtain ⟨ρ, hρ, h⟩ := hO K v γ hγ h0 F e f ⟨a, (groundPolynomial_iff_overField hF h0 fun _ => rfl).1 hf⟩ P₀ s₀ θ ϖ h1 h2 h3 h4 h5
     refine ⟨ρ, hρ, fun ν hν => ?_⟩
     obtain ⟨S, hS, h⟩ := h ν hν
     refine ⟨S, hS, fun R hR hγR hSR => ?_⟩
     obtain ⟨f', hf', h⟩ := h R hR hγR hSR
-    letI := ((C : _ →+* MvPolynomial (Fin e) R).comp (Subring.inclusion hγR)).toAlgebra
+    let := ((C : _ →+* MvPolynomial (Fin e) R).comp (Subring.inclusion hγR)).toAlgebra
     exact ⟨f', (groundPolynomial_iff_overField hF hγR fun _ => rfl).2 hf', h⟩
   · obtain ⟨ρ, hρ, h⟩ := Desingularization.HenselianFunctions.henselianFunctionOverconvergence_of_closureProperties Desingularization.HenselianFunctions.henselian_function_axioms K v F e f
       ⟨a, (iff_isHenselianFunctionWithResidue_of_not_isGround fun h' => hF ((isGround_groundPolynomial_iff h0 e).1 h')).1 hf⟩ P₀ s₀ θ ϖ h1 h2 h3 h4 h5

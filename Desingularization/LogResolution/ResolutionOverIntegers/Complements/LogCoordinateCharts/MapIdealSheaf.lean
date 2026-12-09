@@ -60,6 +60,7 @@ end
 section
 variable {K K0 : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field K0] [Algebra Λ K0] [FaithfulSMul Λ K0]
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ K0] in
 theorem comap_eq_mapSubalgebra_symm (ψ : K ≃ₐ[Λ] K0) (R : Subalgebra Λ K0) : R.comap ψ.toAlgHom = mapSubalgebra ψ.symm R := by
   conv_lhs => rw [← mapSubalgebra_mapSubalgebra_symm ψ R]
   exact comap_mapSubalgebra ψ _

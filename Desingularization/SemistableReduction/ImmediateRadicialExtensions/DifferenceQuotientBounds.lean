@@ -51,10 +51,10 @@ lemma norm_coeff_differenceQuotient_le {f : Desingularization.NonarchimedeanAnal
 lemma isIntegral_differenceQuotient {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (differenceQuotient τ π f) := fun J =>
   (norm_coeff_differenceQuotient_le τ π hτ hρ0 hρ1 hπ0 hπ1 hd ⟨1, hf⟩ J).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one hf)
 
-omit hd in
+omit hd hπ0 hπ1 in
 lemma differenceQuotient_sub {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     differenceQuotient τ π (f - g) = differenceQuotient τ π f - differenceQuotient τ π g := by
-  have := differenceQuotient_add τ π hτ hρ0 hρ1 hπ0 hπ1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg) hg
+  have := differenceQuotient_add τ π hτ hρ0 hρ1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg) hg
   rw [sub_add_cancel] at this; rw [this]; ring
 
 lemma iterate_differenceQuotient_sub_displacementDerivation_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (k : ℕ) :
@@ -71,7 +71,7 @@ lemma iterate_differenceQuotient_sub_displacementDerivation_le {f : Desingulariz
     · rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
       have e : differenceQuotient τ π ((differenceQuotient τ π)^[k] f) - displacementDerivation τ π ((⇑(displacementDerivation τ π))^[k] f) =
           differenceQuotient τ π ((differenceQuotient τ π)^[k] f - (⇑(displacementDerivation τ π))^[k] f) + differenceError τ π ((⇑(displacementDerivation τ π))^[k] f) := by
-        rw [differenceQuotient_sub τ π hτ hρ0 hρ1 hπ0 hπ1 ⟨1, h1⟩ ⟨1, h2⟩]; unfold differenceError; ring
+        rw [differenceQuotient_sub τ π hτ hρ0 hρ1 ⟨1, h1⟩ ⟨1, h2⟩]; unfold differenceError; ring
       rw [e, map_add]
       refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
       · exact (norm_coeff_differenceQuotient_le τ π hτ hρ0 hρ1 hπ0 hπ1 hd (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub ⟨1, h1⟩ ⟨1, h2⟩) J).trans

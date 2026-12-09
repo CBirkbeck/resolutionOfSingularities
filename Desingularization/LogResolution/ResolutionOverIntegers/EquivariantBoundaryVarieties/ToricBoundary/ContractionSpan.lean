@@ -5,10 +5,12 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_one_of_mem {R : Subalgebra k K} {x : K} (hx : x ∈ R) : x ∈ spanIn R {(1 : K)} := by
   rw [show x = x * 1 from (mul_one x).symm]
   exact mul_mem_spanIn hx (Submodule.subset_span rfl)
 
+omit [FaithfulSMul k K] in
 theorem spanIn_contraction_subset {R R' : Subalgebra k K} (hle : R ≤ R') (M N : Set K) :
     spanIn R ({g | g ∈ R ∧ g ∈ spanIn R' M} ∩ N) ⊆ {g | g ∈ R ∧ g ∈ spanIn R' M} := by
   intro x hx

@@ -29,10 +29,10 @@ theorem mem_nonUnitsIn_of_sum_mem_nonUnitsIn_gaussPoint (hB : ChartAxioms k) {R 
     rw [MvPolynomial.coeff_zero_apply, hP, map_sum, coeff_sum] at this
     simp only [reduction, map_monomial, coeff_monomial] at this
     rw [Finset.sum_eq_single l0] at this
-    · rw [if_pos rfl] at this
+    · rw [ite_eq_left rfl] at this
       exact (residue_ne_zero_iff_isUnit _).2 ((hB.isU_iff ⟨c l0, hc l0⟩).1 hu) this
     · intro l hl hne
-      rw [if_neg]
+      rw [ite_eq_right]
       intro e; apply hne
       have := congrArg expToDegree e
       rw [expToDegree_degreeToExp (hn l hl), expToDegree_degreeToExp (hn l0 hl0)] at this

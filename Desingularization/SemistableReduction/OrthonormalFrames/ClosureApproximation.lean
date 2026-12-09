@@ -6,6 +6,7 @@ namespace Desingularization.SemistableReduction.AffinoidFrames.DigitExpansions
 
 variable {E : Type*} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma exists_norm_sub_lt_of_mem_closure (R Kc : Subfield E) (hK : (Kc : Set E) = closure (R : Set E)) :
     ∀ x ∈ Kc, ∀ ε : ℝ, 0 < ε → ∃ c ∈ R, ‖x - c‖ < ε := by
   intro x hx ε hε

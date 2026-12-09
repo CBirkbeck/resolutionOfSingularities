@@ -65,7 +65,7 @@ theorem hasCoeffsIn_of_mem_polynomialSubalgebra {S : Subalgebra k K} {σ : Type}
 theorem inHenselization_of_mem_polynomialSubalgebra {σ : Type} {R S : Subalgebra k K} {τ : SeriesAlgHom k K σ} (hSR : S ≤ R)
     (hP : ∀ f ∈ S, τ f ∈ polynomialSubalgebra S σ) : InHenselization R S τ := by
   classical
-  have hU1 : HasUnitCoeff R (1 : MvPowerSeries σ K) := ⟨0, by rw [coeff_one, if_pos rfl]; exact ExtendedPresentation.isUnitIn_one R⟩
+  have hU1 : HasUnitCoeff R (1 : MvPowerSeries σ K) := ⟨0, by rw [coeff_one, ite_eq_left rfl]; exact ExtendedPresentation.isUnitIn_one R⟩
   refine ⟨hSR, fun f hf => hasCoeffsIn_of_mem_polynomialSubalgebra (hP f hf), 0, 0, 1, Polynomial.X, fun d => ?_, Polynomial.monic_X,
     fun n => ?_, by simp, ?_, (polynomialSubalgebra S σ).zero_mem, (polynomialSubalgebra S σ).one_mem, hU1, fun d => ?_, fun f hf => ?_⟩
   · rw [map_zero]; exact S.zero_mem

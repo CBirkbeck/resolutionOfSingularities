@@ -9,12 +9,14 @@ variable {k : Type u} [Field k] {L P : Type u} [Field L] [Algebra k L] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {σ : Type} [Fintype σ] [DecidableEq σ]
   {B : IntermediateField k L} {y : σ → L} {η : L →ₐ[k] P} {Ψ : L →ₐ[k] MvPowerSeries σ P}
 
+omit [IsUltrametricDist P] in
 lemma jacobianAtOrigin_map {Q : Type u} [NormedField Q] (i : P →+* Q) (F : σ → MvPowerSeries σ P) :
     Desingularization.SemistableReduction.UniversalPolydiscs.jacobianAtOrigin (fun a => map i (F a)) = i (Desingularization.SemistableReduction.UniversalPolydiscs.jacobianAtOrigin F) := by
   unfold Desingularization.SemistableReduction.UniversalPolydiscs.jacobianAtOrigin
   rw [RingHom.map_det]
   congr 1
 
+omit [IsUltrametricDist P] in
 theorem exists_map_isUniversalPolydiscFiber (hf : IsUniversalPolydiscFiber B y η Ψ) (Q : Type u) [NormedField Q] [IsUltrametricDist Q]
     [Algebra k Q] (i : P →ₐ[k] Q) (hi : Desingularization.SemistableReduction.UniversalPolydiscs.IsIsometric i) :
     ∃ Ψ' : L →ₐ[k] MvPowerSeries σ Q, (∀ h, Ψ' h = map (i : P →+* Q) (Ψ h)) ∧
@@ -35,6 +37,7 @@ theorem exists_map_isUniversalPolydiscFiber (hf : IsUniversalPolydiscFiber B y �
     rw [hτe h, AlgHom.comp_apply, mapAlgHom_apply]
     congr 1
 
+omit [IsUltrametricDist P] in
 theorem isUniversalPolydiscFiber_of_isSeparatingTranscendenceBasisOver (hf : IsUniversalPolydiscFiber B y η Ψ) {y' : σ → L} (hrel' : IsSeparatingTranscendenceBasisOver B y') : IsUniversalPolydiscFiber B y' η Ψ := by
   refine ⟨hf.ctr, ?_, hf.univ⟩
   intro h0

@@ -65,7 +65,7 @@ theorem linearCoeffDerivation_apply_inl {r c d : ℕ} {e : Fin r → Kˣ} {y : F
   rw [hτ.2.1 i]
   by_cases hm : m = Sum.inl i
   · subst hm; simp [coeff_C_mul, coeff_X, coeff_one]
-  · rw [if_neg hm, coeff_C_mul, map_add, coeff_one, coeff_C_mul, coeff_X]
+  · rw [ite_eq_right hm, coeff_C_mul, map_add, coeff_one, coeff_C_mul, coeff_X]
     simp [Finsupp.single_left_inj one_ne_zero, hm]
 
 theorem linearCoeffDerivation_apply_inr_inl {r c d : ℕ} {e : Fin r → Kˣ} {y : Fin c → K} {W : Fin d → K}
@@ -107,23 +107,23 @@ theorem derivation_eq_zero_of_det_ne_zero {π : Desingularization.LogRegularMode
     intro s f x
     induction s using Finset.cons_induction with
     | empty => simp
-    | cons a s ha ih => rw [Finset.sum_cons, Finset.sum_cons, Derivation.add_apply, ih]
+    | cons a s ha ih => rw [Finset.sum_cons, Finset.sum_cons, add_apply, ih]
   have hD₂ : ∀ x, D₂ x = ∑ m, cv m * δ m x := fun x => by
     rw [hsum]; rfl
   have hE : D - D₂ = 0 := by
     refine derivation_eq_zero_of_isEtaleOver _ A hPA hEt hfrac _ ?_
     refine derivation_eq_zero_on_monomialSubalgebra _ e Q y W (fun i => ?_) (fun i => ?_) (fun i => ?_)
-    · rw [Derivation.sub_apply, hD₂, Finset.sum_eq_single (Sum.inl i)]
-      · rw [linearCoeffDerivation_apply_inl hτ, if_pos rfl]; simp [cv, div_mul_cancel₀ _ (e i).ne_zero]
-      · intro m _ hm; rw [linearCoeffDerivation_apply_inl hτ, if_neg hm, mul_zero]
+    · rw [sub_apply, hD₂, Finset.sum_eq_single (Sum.inl i)]
+      · rw [linearCoeffDerivation_apply_inl hτ, ite_eq_left rfl]; simp [cv, div_mul_cancel₀ _ (e i).ne_zero]
+      · intro m _ hm; rw [linearCoeffDerivation_apply_inl hτ, ite_eq_right hm, mul_zero]
       · simp
-    · rw [Derivation.sub_apply, hD₂, Finset.sum_eq_single (Sum.inr (Sum.inl i))]
-      · rw [linearCoeffDerivation_apply_inr_inl hτ, if_pos rfl]; simp [cv]
-      · intro m _ hm; rw [linearCoeffDerivation_apply_inr_inl hτ, if_neg hm, mul_zero]
+    · rw [sub_apply, hD₂, Finset.sum_eq_single (Sum.inr (Sum.inl i))]
+      · rw [linearCoeffDerivation_apply_inr_inl hτ, ite_eq_left rfl]; simp [cv]
+      · intro m _ hm; rw [linearCoeffDerivation_apply_inr_inl hτ, ite_eq_right hm, mul_zero]
       · simp
-    · rw [Derivation.sub_apply, hD₂, Finset.sum_eq_single (Sum.inr (Sum.inr i))]
-      · rw [linearCoeffDerivation_apply_inr_inr hτ, if_pos rfl]; simp [cv]
-      · intro m _ hm; rw [linearCoeffDerivation_apply_inr_inr hτ, if_neg hm, mul_zero]
+    · rw [sub_apply, hD₂, Finset.sum_eq_single (Sum.inr (Sum.inr i))]
+      · rw [linearCoeffDerivation_apply_inr_inr hτ, ite_eq_left rfl]; simp [cv]
+      · intro m _ hm; rw [linearCoeffDerivation_apply_inr_inr hτ, ite_eq_right hm, mul_zero]
       · simp
   have hDD : ∀ x, D x = ∑ m, cv m * δ m x := fun x => by
     rw [← hD₂]; exact sub_eq_zero.1 (congrArg (fun E : Derivation k K K => E x) hE)

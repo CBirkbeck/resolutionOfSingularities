@@ -28,6 +28,7 @@ noncomputable def pderivDerivation (i : ι) (c : Ω) : Derivation k (Algebra.adj
         hind.aeval_repr, Subalgebra.smul_def, smul_eq_mul]
       ring)
 
+omit [DecidableEq ι] in
 theorem repr_generator_eq_X (j : ι) (h : t j ∈ Algebra.adjoin k (Set.range t)) : hind.repr ⟨t j, h⟩ = MvPolynomial.X j := by
   show hind.aevalEquiv.symm _ = _
   rw [AlgEquiv.symm_apply_eq]
@@ -39,7 +40,7 @@ theorem pderivDerivation_apply_generator (i : ι) (c : Ω) (j : ι) (h : t j ∈
   rw [repr_generator_eq_X, MvPolynomial.pderiv_X]
   by_cases hji : j = i
   · subst hji; simp
-  · rw [Pi.single_eq_of_ne hji, if_neg hji]; simp
+  · rw [Pi.single_eq_of_ne hji, ite_eq_right hji]; simp
 
 include hind in
 theorem exists_derivation_adjoin_apply_generator (i : ι) (c : Ω) : ∃ D : Derivation k (IntermediateField.adjoin k (Set.range t)) Ω,
@@ -127,7 +128,7 @@ theorem derivation_eq_zero_of_isSeparable_of_generators (hK1 : IntermediateField
     (IntermediateField.algebra_adjoin_le_adjoin k _).trans hK1
   have hA := derivation_eq_zero_of_generators_eq_zero D hAK (by rintro _ ⟨j, rfl⟩; exact hD j _)
   refine (Desingularization.SemistableReduction.ImmediateExtensions.DerivationBound.exists_extend_and_ext_of_isSeparable hK1 hs).2 D 0 fun a => ?_
-  rw [Derivation.zero_apply]
+  rw [zero_apply]
   obtain ⟨g, hg, h, hh, e⟩ := IntermediateField.mem_adjoin_iff_div.1 a.2
   by_cases h0 : h = 0
   · have : (⟨a, hK1 a.2⟩ : K) = 0 := Subtype.ext (by rw [e, h0, div_zero]; rfl)
@@ -231,7 +232,7 @@ theorem dualDerivationsExistUnique_of_monicStandardPresentation {k Ω : Type u} 
     intro d hd i
     set E : Derivation k K Ω := (C.logNormalizer i)⁻¹ • d i with hE
     have hEa : ∀ f, E f = d i f / C.logNormalizer i := fun f => by
-      rw [hE, Derivation.smul_apply, smul_eq_mul, div_eq_inv_mul]
+      rw [hE, smul_apply, smul_eq_mul, div_eq_inv_mul]
     have s1 : ∀ x (hx : x ∈ A), E ⟨x, hAK hx⟩ ∈ C.R := by
       refine derivation_mem_of_generators_mem E C.R hAK (hAT.trans hTR) ?_
       rintro _ ⟨j, rfl⟩
@@ -310,21 +311,21 @@ theorem dualDerivationsExistUnique_of_monicStandardPresentation {k Ω : Type u} 
   · intro d' hd'
     funext i
     exact sub_eq_zero.1 (derivation_eq_zero_of_isSeparable_of_generators hK1 hsep (d' i - d i) fun j h => by
-      rw [Derivation.sub_apply, hd' i j _ rfl, hd i j _ rfl, sub_self])
+      rw [sub_apply, hd' i j _ rfl, hd i j _ rfl, sub_self])
   · intro D τ hτ f
     have hsum : ∀ x, (∑ i, (D (τ i) / C.logNormalizer i) • d i) x = ∑ i, D (τ i) / C.logNormalizer i * d i x := by
       intro x
-      show (Derivation.coeFnAddMonoidHom (∑ i, (D (τ i) / C.logNormalizer i) • d i)) x = _
+      show (FunLike.coeAddMonoidHom _ _ _ (∑ i, (D (τ i) / C.logNormalizer i) • d i)) x = _
       rw [map_sum, Finset.sum_apply]
       rfl
     have hz := derivation_eq_zero_of_isSeparable_of_generators hK1 hsep (D - ∑ i, (D (τ i) / C.logNormalizer i) • d i) (fun j h => by
-      rw [Derivation.sub_apply, hsum, Finset.sum_eq_single j
-        (fun i _ hij => by rw [hd i j _ rfl, if_neg hij, mul_zero]) (by simp), hd j j _ rfl, if_pos rfl,
+      rw [sub_apply, hsum, Finset.sum_eq_single j
+        (fun i _ hij => by rw [hd i j _ rfl, ite_eq_right hij, mul_zero]) (by simp), hd j j _ rfl, ite_eq_left rfl,
         div_mul_cancel₀ _ (hnu0 j)]
       have : τ j = ⟨t j, h⟩ := Subtype.ext (hτ j)
       rw [this, sub_self])
     have := congrArg (fun E : Derivation k K Ω => E f) hz
-    simp only [Derivation.sub_apply, Derivation.zero_apply, hsum] at this
+    simp only [sub_apply, zero_apply, hsum] at this
     exact sub_eq_zero.1 this
 
 end Desingularization.SemistableReduction.Charts

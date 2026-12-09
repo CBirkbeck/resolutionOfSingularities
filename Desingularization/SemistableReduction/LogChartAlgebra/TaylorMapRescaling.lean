@@ -18,7 +18,7 @@ theorem taylorMap_coordUnits_eq_mul (i : Q.TaylorVars) (hi : Q.isResidueVar i = 
     Units.map Q.τ.toRingHom.toMonoidHom (Q.coordUnits i) =
       Units.map (C : K →+* MvPowerSeries Q.TaylorVars K).toMonoidHom (Q.coordUnits i) * Units.map Q.rescaledBaseChange.toMonoidHom (Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.oneAddXUnit i) := by
   apply Units.ext
-  simp only [Units.coe_map, Units.val_mul, Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.coe_oneAddXUnit, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [Units.coe_map, Units.val_mul, Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.coe_oneAddXUnit, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass]
   rw [rescaledBaseChange, RingHom.comp_apply, map_add, map_one, map_X, map_add, map_one, RescaledTaylorMaps.rescale_X]
   rcases i with a | j | j
   · simp only [coordUnits, rescaleWeights, Sum.elim_inl]
@@ -59,7 +59,7 @@ theorem laurentMonomial_mul_prod_rescaleWeights (N : Q.TaylorVars →₀ ℕ) : 
   rw [Units.val_zpow_eq_zpow_val]
   rcases i with a | j | j
   · simp [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isParameterVar, rescaleWeights]
-  · simp only [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isParameterVar, rescaleWeights, coordUnits, Sum.elim_inr, Sum.elim_inl, if_true, Units.val_mk0, zpow_natCast, inv_pow]
+  · simp only [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isParameterVar, rescaleWeights, coordUnits, Sum.elim_inr, Sum.elim_inl, ite_true, Units.val_mk0, zpow_natCast, inv_pow]
     exact mul_inv_cancel₀ (pow_ne_zero _ (Q.hy j))
   · simp [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isParameterVar, rescaleWeights, coordUnits]
 
@@ -100,8 +100,8 @@ theorem yExponent_yExponent_eq_ite {p : Q.TaylorVars → ℤ} (hp : Q.IsMonomial
   funext i
   rcases i with a | j | j
   · simp [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isParameterVar]
-  · simp only [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isParameterVar, yExponent, Sum.elim_inr, Sum.elim_inl, if_true]
-    simp only [Finsupp.equivFunOnFinite_symm_apply_apply, if_true]
+  · simp only [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isParameterVar, yExponent, Sum.elim_inr, Sum.elim_inl, ite_true]
+    simp only [Finsupp.equivFunOnFinite_symm_apply_apply]
     exact Int.toNat_of_nonneg (hp.2.1 j)
   · simp [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX.yExponent, isParameterVar]
 

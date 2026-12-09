@@ -51,7 +51,7 @@ theorem exists_isUnitIn_mul_mem_adjoinElement (hB : ChartAxioms k) {A₁ A₂ R 
     · rw [Set.mem_singleton_iff.1 hx]
       exact ⟨1, A₂.one_mem, isUnitIn_one R, by simpa using mem_adjoinElement_self A₂ μ⟩
   | algebraMap r =>
-    exact ⟨1, A₂.one_mem, isUnitIn_one R, by simpa using (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.adjoinElement A₂ μ).algebraMap_mem r⟩
+    exact ⟨1, A₂.one_mem, isUnitIn_one R, by simp⟩
   | add x y _ _ hx hy =>
     obtain ⟨d₁, hd₁, hu₁, h₁⟩ := hx
     obtain ⟨d₂, hd₂, hu₂, h₂⟩ := hy

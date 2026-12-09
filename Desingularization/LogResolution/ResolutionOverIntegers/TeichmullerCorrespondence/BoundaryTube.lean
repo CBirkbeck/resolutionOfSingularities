@@ -10,10 +10,12 @@ variable {p : ℕ} [Fact p.Prime]
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec {Ach R : Subalgebra k K} (h : R ∈ spec Ach) : Ach ≤ R := by
   obtain ⟨q, -, rfl⟩ := h
   exact fun x hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul k K] in
 theorem one_mem_spanIn_singleton_iff {R : Subalgebra k K} {g : K} (hg : g ∈ R) :
     (1 : K) ∈ spanIn R {g} ↔ IsUnitIn R g := by
   constructor
@@ -29,7 +31,7 @@ theorem one_mem_spanIn_singleton_iff {R : Subalgebra k K} {g : K} (hg : g ∈ R)
     show g⁻¹ * g = 1
     exact inv_mul_cancel₀ hg0
 
-theorem mem_boundaryTube_of_v_lt_one (hB : ChartAxioms k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hP : ValuativePointProperties k) {jj : ℕ} (F : EquivariantBoundaryVariety k K jj)
+theorem mem_boundaryTube_of_v_lt_one (_ : ChartAxioms k) (_ : VarietyProperties k) (hI : IdealSheafProperties k) (hP : ValuativePointProperties k) {jj : ℕ} (F : EquivariantBoundaryVariety k K jj)
     (Ach : Subalgebra k K) (g : K) (hAX : spec Ach ⊆ F.X) (hg : ∀ R ∈ spec Ach, pullback F.X F.π R = spanIn R {g})
     (hgA : g ∈ Ach) (w : LocalSeminorm k K) (hw : w.R ∈ spec Ach) (h1 : ∀ f ∈ Ach, w.v f ≤ 1) (hg0 : 0 < w.v g)
     (hg1 : w.v g < 1) : w ∈ boundaryTube F (spec Ach) := by
@@ -45,7 +47,7 @@ theorem mem_boundaryTube_of_v_lt_one (hB : ChartAxioms k) (hV : VarietyPropertie
     have := (hc.2 g (le_of_mem_spec hR hgA)).2
     exact (this.1 hg1) hU
 
-theorem mem_spec_and_v_lt_one_of_mem_boundaryTube (hB : ChartAxioms k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) {jj : ℕ} (F : EquivariantBoundaryVariety k K jj)
+theorem mem_spec_and_v_lt_one_of_mem_boundaryTube (_ : ChartAxioms k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) {jj : ℕ} (F : EquivariantBoundaryVariety k K jj)
     (Ach : Subalgebra k K) (g : K) (hAX : spec Ach ⊆ F.X) (hg : ∀ R ∈ spec Ach, pullback F.X F.π R = spanIn R {g})
     (hgA : g ∈ Ach) (w : LocalSeminorm k K) (hw : w ∈ boundaryTube F (spec Ach)) :
     w.R ∈ spec Ach ∧ Ach ≤ w.R ∧ (∀ f ∈ Ach, w.v f ≤ 1) ∧ 0 < w.v g ∧ w.v g < 1 := by
@@ -62,6 +64,7 @@ theorem mem_spec_and_v_lt_one_of_mem_boundaryTube (hB : ChartAxioms k) (hV : Var
     intro hU
     exact hb (by rw [hg R hR, one_mem_spanIn_singleton_iff (hAR hgA)]; exact hU)
 
+omit [FaithfulSMul k K] in
 theorem residueChar_eq_of_natCast_mem_pullback {jj : ℕ} (F : EquivariantBoundaryVariety k K jj) (R : Subalgebra k K) (hR : R ∈ F.X) (hb : (1 : K) ∉ pullback F.X F.π R)
     (hp : ((p : ℕ) : K) ∈ pullback F.X F.π R) : F.p = p := by
   by_contra hne
@@ -88,8 +91,8 @@ open Classical in
 theorem iSup_mem_eq_ite {α : Type*} (T : Finset α) (g : α → ℝ) (f : α) :
     (⨆ (_ : f ∈ T), g f) = if f ∈ T then g f else 0 := by
   by_cases hf : f ∈ T
-  · rw [if_pos hf]; have : Nonempty (f ∈ T) := ⟨hf⟩; exact ciSup_const
-  · rw [if_neg hf]; have : IsEmpty (f ∈ T) := ⟨hf⟩; exact Real.iSup_of_isEmpty _
+  · rw [ite_eq_left hf]; have : Nonempty (f ∈ T) := ⟨hf⟩; exact ciSup_const
+  · rw [ite_eq_right hf]; have : IsEmpty (f ∈ T) := ⟨hf⟩; exact Real.iSup_of_isEmpty _
 
 open Classical in
 theorem bddAbove_range_iSup_mem {α : Type*} (T : Finset α) (g : α → ℝ) :
@@ -105,7 +108,7 @@ theorem bddAbove_range_iSup_mem {α : Type*} (T : Finset α) (g : α → ℝ) :
 open Classical in
 theorem le_biSup_of_mem {α : Type*} (T : Finset α) (g : α → ℝ) {f : α} (hf : f ∈ T) : g f ≤ ⨆ f ∈ T, g f := by
   have := le_ciSup (bddAbove_range_iSup_mem T g) f
-  rw [iSup_mem_eq_ite, if_pos hf] at this
+  rw [iSup_mem_eq_ite, ite_eq_left hf] at this
   exact this
 
 open Classical in

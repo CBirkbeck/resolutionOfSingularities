@@ -75,6 +75,7 @@ noncomputable def substTaylorHom : Z.N →+* PowerSeries Z.E.Q :=
 lemma substTaylorHom_apply (y : Z.N) : substTaylorHom hT hψ0 hτ y = subst (arcCoords hT ψ τ) (Z.taylor y) := by
   simp [substTaylorHom, coe_substAlgHom]
 
+omit hτ in
 include hT in
 lemma apply_slope_eq_C [CharP Z.E.Q p] [Fact p.Prime] :
     ψ ⟨_, embedding_slope_mem_closedSubring hT⟩ = PowerSeries.C (Z.E.i (W.lam : P)) :=

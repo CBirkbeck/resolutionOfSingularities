@@ -37,6 +37,7 @@ variable (R : Subalgebra k K) [IsLocalRing R]
 
 noncomputable abbrev gaussPrime : Ideal (MvPolynomial (Fin j) R) := (maximalIdeal R).map C
 
+omit [FaithfulSMul k K] in
 theorem mem_gaussPrime_iff {b : MvPolynomial (Fin j) R} : b ∈ gaussPrime (j := j) R ↔ reduction R b = 0 := by
   rw [gaussPrime, map_C_maximalIdeal_eq_ker_map_residue, RingHom.mem_ker]; rfl
 
@@ -44,8 +45,10 @@ noncomputable def evalGaussPoint : MvPolynomial (Fin j) R →+* gaussPoint (j :=
   (evalPolynomial R).codRestrict (gaussPoint (j := j) R) fun a =>
     ⟨a, 1, reduction_one_ne_zero R, by rw [map_one, div_one]⟩
 
+omit [FaithfulSMul k K] in
 theorem coe_evalGaussPoint (a : MvPolynomial (Fin j) R) : (evalGaussPoint R a : RationalFunctionField K j) = evalPolynomial R a := rfl
 
+omit [FaithfulSMul k K] in
 theorem isUnit_evalGaussPoint_of_mem_primeCompl (b : (gaussPrime (j := j) R).primeCompl) : IsUnit (evalGaussPoint R (b : MvPolynomial (Fin j) R)) := by
   have hb : reduction R (b : MvPolynomial (Fin j) R) ≠ 0 := fun h => b.2 ((mem_gaussPrime_iff R).2 h)
   have hx : evalPolynomial R 1 / evalPolynomial R b ∈ gaussPoint (j := j) R := div_mem_gaussPoint R hb
@@ -56,6 +59,7 @@ theorem isUnit_evalGaussPoint_of_mem_primeCompl (b : (gaussPrime (j := j) R).pri
 noncomputable def localizationToGaussPoint : Localization.AtPrime (gaussPrime (j := j) R) →+* gaussPoint (j := j) R :=
   IsLocalization.lift (M := (gaussPrime (j := j) R).primeCompl) (isUnit_evalGaussPoint_of_mem_primeCompl R)
 
+omit [FaithfulSMul k K] in
 theorem bijective_localizationToGaussPoint : Function.Bijective (localizationToGaussPoint (j := j) R) := by
   constructor
   · refine (IsLocalization.lift_injective_iff _).2 fun x y => ⟨fun h => ?_, fun h => ?_⟩
@@ -72,6 +76,7 @@ theorem bijective_localizationToGaussPoint : Function.Bijective (localizationToG
     change evalPolynomial R a = evalPolynomial R b * (evalPolynomial R a / evalPolynomial R b)
     rw [mul_div_cancel₀ _ (evalPolynomial_ne_zero_of_reduction_ne_zero R hb)]
 
+omit [FaithfulSMul k K] in
 theorem ringKrullDim_gaussPoint_eq (hN : IsNoetherianRing R) :
     ringKrullDim (gaussPoint (j := j) R) = ringKrullDim R := by
   rw [← ringKrullDim_eq_of_ringEquiv (RingEquiv.ofBijective _ (bijective_localizationToGaussPoint (j := j) R)),

@@ -44,7 +44,7 @@ theorem isIntegrallyClosed_mvPolynomial_fin (R : Type u) [CommRing R] [IsDomain 
     ∀ n : ℕ, IsIntegrallyClosed (MvPolynomial (Fin n) R)
   | 0 => IsIntegrallyClosed.of_equiv (MvPolynomial.isEmptyRingEquiv R (Fin 0)).symm
   | n + 1 => by
-    haveI := isIntegrallyClosed_mvPolynomial_fin R n
+    have := isIntegrallyClosed_mvPolynomial_fin R n
     exact IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv R n).toRingEquiv.symm
 
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F]
@@ -60,7 +60,7 @@ theorem isHenselianFunction_ext_of_injective (hB : Desingularization.HenselianFu
   obtain ⟨b, hb⟩ := hg
   have hd : Desingularization.HenselianFunctions.IsHenselianFunction (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer e) (fun π => f π + -g π) :=
     ⟨_, (hR.2.1 _ _ _ _ ha (hR.2.1 _ _ _ _ hb hb).2.2).1⟩
-  haveI := isIntegrallyClosed_mvPolynomial_fin v.integer e
+  have := isIntegrallyClosed_mvPolynomial_fin v.integer e
   have := henselianFunctionIdentityPrinciple_of_closureProperties hB (MvPolynomial (Fin e) v.integer) F (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer e) inferInstance
     inferInstance (maximalIdealMvPolynomial_isPrime v e) _ hd π₀ hπ₀ hinj (by rw [h0, add_neg_cancel]) π hπ
   exact (add_neg_eq_zero.1 this)

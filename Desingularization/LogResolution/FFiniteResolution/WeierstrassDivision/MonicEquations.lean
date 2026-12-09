@@ -11,6 +11,7 @@ section
 
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] {F₁ : Subfield Ω}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 private theorem embedFirstVars_eq_rename {d a : ℕ} (h : d ≤ a) (c : MvPowerSeries (Fin d) Ω) :
     embedFirstVars h c = MvPowerSeries.rename (Fin.castLEEmb h) c := by
   rw [MvPowerSeries.rename_eq_subst]
@@ -31,7 +32,7 @@ private theorem embDomain_comapDomain_of_support_subset {σ τ : Type*} (E : σ 
 private theorem coeff_rename {σ τ R : Type*} [CommRing R] (E : σ ↪ τ) (p : MvPowerSeries σ R)
     (x : τ →₀ ℕ) [Decidable ((x.support : Set τ) ⊆ Set.range E)] :
     MvPowerSeries.coeff x (MvPowerSeries.rename E p) =
-      if hs : (x.support : Set τ) ⊆ Set.range E then
+      if _ : (x.support : Set τ) ⊆ Set.range E then
         MvPowerSeries.coeff (Finsupp.comapDomain E x E.injective.injOn) p else 0 := by
   split_ifs with hs
   · have := MvPowerSeries.coeff_embDomain_rename E p (Finsupp.comapDomain E x E.injective.injOn)
@@ -45,12 +46,14 @@ private theorem coeff_rename {σ τ R : Type*} [CommRing R] (E : σ ↪ τ) (p :
     obtain ⟨i, _, rfl⟩ := hj
     exact ⟨i, rfl⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 private theorem coeff_substPoint {k a : ℕ} (y : Fin k → Ω) (G : MvPowerSeries (Fin k ⊕ Fin a) F₁)
     (m : Fin a →₀ ℕ) :
     MvPowerSeries.coeff m (substPoint F₁ y G) = ∑' n : Fin k →₀ ℕ,
       ((MvPowerSeries.coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (n, m)) G : F₁) : Ω) * ∏ i, y i ^ n i :=
   rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem memSubstSeries_embedFirstVars {d a : ℕ} (h : d ≤ a) (c : MvPowerSeries (Fin d) Ω) (hc : MemSubstSeries F₁ c) :
     MemSubstSeries F₁ (embedFirstVars h c) := by
   classical
@@ -92,12 +95,13 @@ theorem memSubstSeries_embedFirstVars {d a : ℕ} (h : d ≤ a) (c : MvPowerSeri
   · rw [coeff_substPoint]
     congr 1
     funext n
-    rw [coeff_rename, dif_pos ((hsupp n).2 hs), hcomap n hs]
+    rw [coeff_rename, dite_eq_left ((hsupp n).2 hs), hcomap n hs]
   · symm
     refine (tsum_congr fun n => ?_).trans tsum_zero
-    rw [coeff_rename, dif_neg (fun H => hs ((hsupp n).1 H))]
+    rw [coeff_rename, dite_eq_right (fun H => hs ((hsupp n).1 H))]
     simp
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem eval_embedFirstVars {d a : ℕ} (h : d ≤ a) (c : MvPowerSeries (Fin d) Ω) (w : Fin a → Ω) :
     eval (embedFirstVars h c) w = eval c (fun i => w (Fin.castLE h i)) := by
   classical
@@ -118,12 +122,14 @@ theorem eval_embedFirstVars {d a : ℕ} (h : d ≤ a) (c : MvPowerSeries (Fin d)
     rintro ⟨v, rfl⟩
     exact hr ⟨v, (Finsupp.embDomain_eq_mapDomain _ _)⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 private theorem norm_prod_pow_le_one {ι : Type*} [Fintype ι] (z : ι → Ω) (hz : ∀ i, ‖z i‖ ≤ 1) (m : ι →₀ ℕ) :
     ‖∏ i, z i ^ m i‖ ≤ 1 := by
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
     (fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz i))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 private theorem norm_prod_pow_le_norm_pow {ι : Type*} [Fintype ι] [DecidableEq ι] (z : ι → Ω) (hz : ∀ i, ‖z i‖ ≤ 1)
     (m : ι →₀ ℕ) (j : ι) : ‖∏ i, z i ^ m i‖ ≤ ‖z j‖ ^ m j := by
   rw [norm_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ j), norm_pow]
@@ -131,6 +137,7 @@ private theorem norm_prod_pow_le_norm_pow {ι : Type*} [Fintype ι] [DecidableEq
   exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
     (fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz i))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 private theorem tendsto_prod_pow_cofinite_zero {k : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1) :
     Tendsto (fun n : Fin k →₀ ℕ => ∏ i, y i ^ n i) cofinite (𝓝 0) := by
   classical
@@ -160,23 +167,27 @@ private theorem summable_mul_prod_pow_of_norm_le {k : ℕ} (y : Fin k → Ω) (h
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_right (hc n) (norm_nonneg _)
 
+omit [CompleteSpace Ω] in
 private theorem norm_tsum_le_of_forall_norm_le {ι : Type*} (f : ι → Ω) (C : ℝ) (hC : 0 ≤ C) (h : ∀ i, ‖f i‖ ≤ C) :
     ‖∑' i, f i‖ ≤ C :=
   IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg hC h
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 private theorem norm_coe_le_one_of_isCoefficientField (hF : IsCoefficientField F₁) (x : F₁) : ‖(x : Ω)‖ ≤ 1 := by
   by_cases h : (x : Ω) = 0
   · rw [h, norm_zero]; exact zero_le_one
   · exact (hF.1 _ x.2 h).le
 
+omit [CompleteSpace Ω] in
 private theorem norm_coeff_substPoint_le_one (hF : IsCoefficientField F₁) {k a : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1)
     (G : MvPowerSeries (Fin k ⊕ Fin a) F₁) (m : Fin a →₀ ℕ) :
     ‖MvPowerSeries.coeff m (substPoint F₁ y G)‖ ≤ 1 := by
   show ‖∑' n : Fin k →₀ ℕ, _‖ ≤ 1
   refine norm_tsum_le_of_forall_norm_le _ 1 zero_le_one (fun n => ?_)
   rw [norm_mul]
-  exact mul_le_one₀ (norm_coe_le_one_of_isCoefficientField hF _) (norm_nonneg _) (norm_prod_pow_le_one y (fun i => (hy i).le) n)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (norm_coe_le_one_of_isCoefficientField hF _)).trans (norm_prod_pow_le_one y (fun i => (hy i).le) n)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 private theorem exists_nonneg_lt_one_forall_norm_le {k : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ i, ‖y i‖ ≤ ρ := by
   rcases isEmpty_or_nonempty (Fin k) with h | h
@@ -283,6 +294,7 @@ theorem exists_norm_eval_le_or_eq_pow_of_memIntegralSubstSeries (hF : IsCoeffici
     rw [IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [hLeadTermNorm]; exact (lt_of_le_of_lt hrest hB).ne'),
       hLeadTermNorm, max_eq_left (hrest.trans hB.le)]
 
+omit [CompleteSpace Ω] in
 theorem exists_lt_norm_eq_max_of_sum_eq_zero (n : ℕ) (t : ℕ → Ω) (hs : ∑ j ∈ Finset.range (n + 1), t j = 0) (hn : t n ≠ 0) :
     ∃ i k, i < k ∧ k ≤ n ∧ ‖t i‖ = ‖t k‖ ∧ ∀ j ≤ n, ‖t j‖ ≤ ‖t i‖ := by
   classical
@@ -315,6 +327,7 @@ theorem exists_lt_norm_eq_max_of_sum_eq_zero (n : ℕ) (t : ℕ → Ω) (hs : �
     rw [hs, norm_zero, max_eq_left hsum.le] at this
     exact hpos.ne this
 
+omit [CompleteSpace Ω] in
 private theorem norm_coeff_prod_X_sub_C_le_one_and_lt_one (s : Multiset Ω) (hs : ∀ ξ ∈ s, ‖ξ‖ < 1) :
     (∀ j, ‖((s.map fun a => X - C a).prod).coeff j‖ ≤ 1) ∧
       ∀ j < Multiset.card s, ‖((s.map fun a => X - C a).prod).coeff j‖ < 1 := by
@@ -348,6 +361,7 @@ private theorem norm_coeff_prod_X_sub_C_le_one_and_lt_one (s : Multiset Ω) (hs 
       | zero => exact lt_of_le_of_lt hz ha
       | succ j => exact lt_of_le_of_lt (hs' j) (max_lt (h2 j (by omega)) ha)
 
+omit [CompleteSpace Ω] in
 theorem norm_coeff_lt_one_of_norm_root_lt_one [IsAlgClosed Ω] (p : Polynomial Ω) (hp : p.Monic)
     (hr : ∀ ξ : Ω, p.eval ξ = 0 → ‖ξ‖ < 1) : ∀ j < p.natDegree, ‖p.coeff j‖ < 1 := by
   intro j hj
@@ -442,8 +456,8 @@ theorem exists_norm_pow_eq_norm_pow_of_monicEquation (hF : IsCoefficientField F�
       · subst hjn; simp [htdef]
       · have hjn' : j < n := lt_of_le_of_ne hj hjn
         have htj : ‖t j‖ = ‖eval (b j) (fun _ => τ)‖ * ‖x‖ ^ j := by
-          simp only [htdef, if_neg hjn, norm_mul, norm_pow]
-        rw [if_neg hjn, htj]
+          simp only [htdef, ite_eq_right hjn, norm_mul, norm_pow]
+        rw [ite_eq_right hjn, htj]
         rcases hr j hjn' with hs | hg
         · exfalso
           have : ‖t j‖ ≤ R := by
@@ -461,7 +475,7 @@ theorem exists_norm_pow_eq_norm_pow_of_monicEquation (hF : IsCoefficientField F�
     have hin : i ≠ n := (lt_of_lt_of_le hik hkn).ne
     have hi := hform i (hik.le.trans hkn) rfl
     have hk := hform k hkn heq.symm
-    rw [if_neg hin] at hi
+    rw [ite_eq_right hin] at hi
     set e := if k = n then 0 else κ k with hedef
     have hiK : κ i ≤ K := hK i (lt_of_lt_of_le hik hkn)
     obtain ⟨d, rfl⟩ : ∃ d, k = i + d := ⟨k - i, by omega⟩
@@ -491,6 +505,7 @@ theorem exists_norm_pow_eq_norm_pow_of_monicEquation (hF : IsCoefficientField F�
           _ < 1 := by rw [one_mul]; exact hxd
       linarith
 
+omit [CompleteSpace Ω] in
 theorem norm_sum_mul_lt_one_of_mem_openUnitPolydisc (hF : IsCoefficientField F₁) {a : ℕ} (c : Fin a → F₁) (z : Fin a → Ω) (hz : z ∈ OpenUnitPolydisc a) :
     ‖∑ i, (c i : Ω) * z i‖ < 1 := by
   classical
@@ -552,9 +567,11 @@ theorem exists_isMaximal_sub_mem_of_minpoly_eval₂_eq_zero {R S K : Type*} [Com
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω]
   {F₁ : Subfield Ω}
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 private theorem memSubstSeries_of_memIntegralSubstSeries {d : ℕ} {f : MvPowerSeries (Fin d) Ω} (h : MemIntegralSubstSeries F₁ f) : MemSubstSeries F₁ f :=
   ⟨1, f, h, (one_smul Ω f).symm⟩
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 private theorem memSubstSeries_C (hS : SubstSeriesIsSubring F₁) {d : ℕ} (w : Ω) :
     MemSubstSeries F₁ (MvPowerSeries.C w : MvPowerSeries (Fin d) Ω) :=
   ⟨w, 1, (hS d).1.1, by rw [MvPowerSeries.smul_eq_C_mul, mul_one]⟩
@@ -575,11 +592,13 @@ private noncomputable def linearSubstEmbedFirstVarsRingHom (hS : SubstSeriesIsSu
   map_zero' := Subtype.ext (by simp)
   map_add' r s := Subtype.ext (by simp)
 
+omit [IsAlgClosed Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] in
 private theorem coe_linearSubstOfFirstVar (hS : SubstSeriesIsSubring F₁) (hLin : LinearSubstPreserves F₁) {a : ℕ} (h1 : 1 ≤ a)
     (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A) (r : substSeries F₁ hS 1) :
     ((linearSubstEmbedFirstVarsRingHom hS hLin h1 A hA r : substSeries F₁ hS a) : MvPowerSeries (Fin a) Ω) =
       linearSubst (A.map (↑)) (embedFirstVars h1 (r : MvPowerSeries (Fin 1) Ω)) := rfl
 
+omit [IsAlgClosed Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] in
 private theorem eval_linearSubstOfFirstVar (hS : SubstSeriesIsSubring F₁) (hLin : LinearSubstPreserves F₁) {a : ℕ} (h1 : 1 ≤ a)
     (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A) (r : substSeries F₁ hS 1) (z : Fin a → Ω) (hz : z ∈ OpenUnitPolydisc a) :
     eval ((linearSubstEmbedFirstVarsRingHom hS hLin h1 A hA r : substSeries F₁ hS a) : MvPowerSeries (Fin a) Ω) z =
@@ -590,6 +609,7 @@ private theorem eval_linearSubstOfFirstVar (hS : SubstSeriesIsSubring F₁) (hLi
   obtain rfl : i = 0 := Subsingleton.elim _ _
   rfl
 
+omit [CompleteSpace Ω] in
 theorem exists_monicEquation_linearForm_of_mem_idealZeroLocus (hF : IsCoefficientField F₁) (hS : SubstSeriesIsSubring F₁) (hB : SubstSeriesBaseProperties F₁) (hM : SubstSeriesRingProperties hS) {a : ℕ}
     (q : Ideal (substSeries F₁ hS a)) (hq : q.IsPrime) (h1 : 1 ≤ a) (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A)
     (hinj : ∀ g : MvPowerSeries (Fin 1) Ω, MemSubstSeries F₁ g → ∀ x : substSeries F₁ hS a, (x : MvPowerSeries (Fin a) Ω) =

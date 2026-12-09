@@ -41,6 +41,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma powerSeries_subst_map_subst {Q : Type u} [CommRing Q] (i : P →+* Q) {σ : Type} [Finite σ] {e g : PowerSeries P}
     {θ : MvPowerSeries σ Q} (he0 : PowerSeries.constantCoeff e = 0) (hθ0 : constantCoeff θ = 0) :
     PowerSeries.subst θ (PowerSeries.map i (PowerSeries.subst e g)) =
@@ -52,6 +53,7 @@ lemma powerSeries_subst_map_subst {Q : Type u} [CommRing Q] (i : P →+* Q) {σ 
 noncomputable def artinSchreierLevelMap (p : ℕ) (v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a : Fin j) (π : P) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   fun n => subst (artinSchreierSubst p a π : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (v n)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_artinSchreierLevelMap {p : ℕ} (hp : 0 < p) {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv0 : ∀ m, constantCoeff (v m) = 0) (a : Fin j)
     (π : P) (n : Fin j) : constantCoeff (artinSchreierLevelMap p v a π n) = 0 :=
   constantCoeff_subst_eq_zero (constantCoeff_artinSchreierSubst hp a π) (hv0 n)
@@ -60,8 +62,9 @@ lemma coeffsNormLeOne_artinSchreierLevelMap {p : ℕ} (hp : 0 < p) {v : Fin j �
     {π : P} (hπ : ‖π‖ ≤ 1) (n : Fin j) : CoeffsNormLeOne (artinSchreierLevelMap p v a π n) :=
   coeffsNormLeOne_subst (constantCoeff_artinSchreierSubst hp a π) (coeffsNormLeOne_artinSchreierSubst a hπ) (hvI n)
 
+omit [IsUltrametricDist P] in
 lemma subst_artinSchreierLevelMap_eq_artinSchreierSubst {p : ℕ} (hp : 0 < p) {v d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv0 : ∀ m, constantCoeff (v m) = 0)
-    (hd0 : ∀ m, constantCoeff (d m) = 0) (hvd : ∀ m, subst v (d m) = X m) (a : Fin j) (π : P) (n : Fin j) :
+    (_ : ∀ m, constantCoeff (d m) = 0) (hvd : ∀ m, subst v (d m) = X m) (a : Fin j) (π : P) (n : Fin j) :
     subst (artinSchreierLevelMap p v a π) (d n) = artinSchreierSubst p a π n := by
   unfold artinSchreierLevelMap
   rw [← subst_subst hv0 (constantCoeff_artinSchreierSubst hp a π), hvd n, subst_X (constantCoeff_artinSchreierSubst hp a π)]
@@ -96,8 +99,8 @@ theorem isLeafDisc_subst_artinSchreierLevelMap {p : ℕ} (hp : 0 < p) (F' v d : 
   have K1 : ∀ n, subst u (artinSchreierSubst p a π n : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst (fun _ : Unit => e) (ut n) := fun n => by
     rw [subst_artinSchreierSubst hu0]
     split_ifs with h
-    · subst h; simp only [hu, if_pos rfl]; exact hyeq
-    · simp only [hu, if_neg h]; rfl
+    · subst h; simp only [hu, ite_eq_left rfl]; exact hyeq
+    · simp only [hu, ite_eq_right h]; rfl
   have K2 : ∀ m, subst u (artinSchreierLevelMap p v a π m) = subst (fun _ : Unit => e) (u' m) := fun m => by
     unfold artinSchreierLevelMap
     rw [subst_subst (constantCoeff_artinSchreierSubst hp a π) hu0, funext K1, ← subst_subst hut0 he0', hut, ← subst_subst hd0 hu'0, hdv m, subst_X hu'0]
@@ -127,17 +130,17 @@ theorem isLeafDisc_subst_artinSchreierLevelMap {p : ℕ} (hp : 0 < p) (F' v d : 
   have hxa : x a ^ p - C (i π ^ (p - 1)) * x a =
       PowerSeries.subst θ₁ (PowerSeries.map i (subst u' (d a))) := by
     have := K4 a
-    rw [map_artinSchreierSubst, subst_artinSchreierSubst hx0, if_pos rfl] at this
+    rw [map_artinSchreierSubst, subst_artinSchreierSubst hx0, ite_eq_left rfl] at this
     exact this
   obtain ⟨θ, hθI, hθ0, hθe, hθy⟩ := hEuniv Q i hi σ (x a) θ₁ (hx a).1
     (by rw [hy0, map_zero]; exact hx0 a) hθ₁I hθ₁0 hxa
   refine ⟨θ, hθI, hθ0, ?_, fun m => ?_⟩
   · rw [← hθ₁f, ← hθe, powerSeries_subst_map_subst i he0 hθ0]
   · by_cases h : m = a
-    · subst h; simp only [hu, if_pos rfl]; exact hθy.symm
-    · simp only [hu, if_neg h]
+    · subst h; simp only [hu, ite_eq_left rfl]; exact hθy.symm
+    · simp only [hu, ite_eq_right h]
       have := K4 m
-      rw [map_artinSchreierSubst, subst_artinSchreierSubst hx0, if_neg h] at this
+      rw [map_artinSchreierSubst, subst_artinSchreierSubst hx0, ite_eq_right h] at this
       rw [this, powerSeries_subst_map_subst i he0 hθ0, hθe]; rfl
 
 end

@@ -12,17 +12,18 @@ noncomputable def derivCoeff (m : Fin j) : Desingularization.NonarchimedeanAnaly
 noncomputable def derivation : Derivation P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
   ∑ c, derivCoeff τ π c • MvPowerSeries.pderiv (R := P) c
 
+omit [IsUltrametricDist P] in
 lemma derivation_apply (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : derivation τ π f = ∑ c, derivCoeff τ π c * MvPowerSeries.pderiv (R := P) c f := by
-  have h := congrFun (map_sum (Derivation.coeFnAddMonoidHom (R := P) (A := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
-    (M := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (fun c => derivCoeff τ π c • MvPowerSeries.pderiv (R := P) c) Finset.univ) f
-  simp only [Derivation.coeFnAddMonoidHom_apply, Finset.sum_apply, Derivation.smul_apply,
-    smul_eq_mul] at h
+  have h := congrFun (map_sum (FunLike.coeAddMonoidHom (Derivation P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (fun c => derivCoeff τ π c • MvPowerSeries.pderiv (R := P) c) Finset.univ) f
+  simp only [Finset.sum_apply] at h
   exact h
 
+omit [IsUltrametricDist P] in
 lemma derivation_X (m : Fin j) : derivation τ π (X m) = derivCoeff τ π m := by
   rw [derivation_apply]
   simp [MvPowerSeries.pderiv_X, Pi.single_apply]
 
+omit [IsUltrametricDist P] in
 lemma derivation_C (a : P) : derivation τ π (C a) = 0 := by
   rw [derivation_apply]
   simp
@@ -67,6 +68,7 @@ lemma IsSecondOrderPerturbation.mul (hπ : ‖π‖ ≤ 1) {x y x' y' : Desingul
   · rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_pow]
     ring
 
+omit [IsUltrametricDist P] in
 lemma IsSecondOrderPerturbation.one : IsSecondOrderPerturbation τ π (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) 1 :=
   ⟨Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.hasIntegralCoeffs_one, by rw [Derivation.map_one_eq_zero]; exact fun I => by simp, 0, fun I => by simp,
     by rw [Derivation.map_one_eq_zero]; ring⟩

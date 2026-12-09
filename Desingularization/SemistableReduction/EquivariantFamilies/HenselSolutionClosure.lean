@@ -11,11 +11,11 @@ variable {F : Type*} [NormedField F] [IsUltrametricDist F]
 def normLeIdeal (S : Subring F) (hS : ∀ x ∈ S, ‖x‖ ≤ 1) (t : ℝ) (ht : 0 ≤ t) : Ideal S where
   carrier := {x | ‖(x : F)‖ ≤ t}
   add_mem' := fun {a b} ha hb => by
-    simp only [Set.mem_setOf_eq, Subring.coe_add] at *
+    simp only [Set.mem_ofPred_eq, Subring.coe_add] at *
     exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ha hb)
   zero_mem' := by simpa using ht
   smul_mem' := fun c x hx => by
-    simp only [Set.mem_setOf_eq, smul_eq_mul, Subring.coe_mul, norm_mul] at *
+    simp only [Set.mem_ofPred_eq, smul_eq_mul, Subring.coe_mul, norm_mul] at *
     exact (mul_le_of_le_one_left (norm_nonneg _) (hS _ c.2)).trans hx
 
 theorem mem_normLeIdeal {S : Subring F} {hS : ∀ x ∈ S, ‖x‖ ≤ 1} {t : ℝ} {ht : 0 ≤ t} {x : S} :
@@ -34,6 +34,7 @@ theorem normLeIdeal_pow_le (S : Subring F) (hS : ∀ x ∈ S, ‖x‖ ≤ 1) (t 
     rw [Subring.coe_mul, norm_mul, pow_succ]
     exact mul_le_mul (mem_normLeIdeal.1 h1) h2 (norm_nonneg _) (pow_nonneg ht n)
 
+omit [IsUltrametricDist F] in
 theorem coe_aeval_subring {A : Type*} [CommRing A] (S : Subring F) [Algebra A S] (π : A →+* F)
     (h : ∀ a, ((algebraMap A S a : S) : F) = π a) {m : ℕ} (y : Fin m → S)
     (P : MvPolynomial (Fin m) A) : ((aeval y P : S) : F) = eval₂ π (fun i => (y i : F)) P := by
@@ -171,7 +172,7 @@ theorem isAdmissible_pointWithInverseDenominator (hv : ∀ f, v f = v' f) (hU : 
       rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp hq)
     | mul_X p o hp =>
       rw [map_mul, norm_mul]
-      refine mul_le_one₀ hp (norm_nonneg _) ?_
+      refine (mul_le_of_le_one_left (norm_nonneg _) hp).trans ?_
       cases o with
       | none => rw [pointWithInverseDenominator_X_none, hE, norm_inv, h.norm_U, inv_one]
       | some i => rw [pointWithInverseDenominator_X_some]; exact h.norm_c i
@@ -179,11 +180,11 @@ theorem isAdmissible_pointWithInverseDenominator (hv : ∀ f, v f = v' f) (hU : 
   let J : Ideal (MvPolynomial (Option (Fin N)) v'.integer) :=
     { carrier := {a | ‖pointWithInverseDenominator v' U₁ Q c a‖ < 1}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, map_add] at *
+        simp only [Set.mem_ofPred_eq, map_add] at *
         exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ha hb)
       zero_mem' := by simp
       smul_mem' := fun c' x hx => by
-        simp only [Set.mem_setOf_eq, smul_eq_mul, map_mul, norm_mul] at *
+        simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul, norm_mul] at *
         exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) (hb c')) hx }
   have hJ : idealMaxAndInverseDenominator v' U₁ ≤ J := by
     refine Ideal.span_le.2 ?_

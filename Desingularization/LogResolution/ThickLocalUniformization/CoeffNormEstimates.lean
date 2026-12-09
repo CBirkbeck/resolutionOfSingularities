@@ -32,7 +32,7 @@ theorem coeff_mem_of_coeff_mul_mem_of_coeff_notMem {N : ℕ} (m I : Ideal R) (hm
     refine Ideal.pow_mem_pow (mem_map_C_iff.2 fun c => ?_) n
     rw [AddMonoidAlgebra.coeff_sub_apply, hu]
     by_cases h1 : H.coeff c ∈ m
-    · simpa [h1] using h1
+    · simp [h1]
     · simp [h1]
   have h1 : map q M * map q H = 0 := by rw [← map_mul, hz]; exact h
   have h2 : ∀ j : ℕ, map q M * map q Hu ^ j = map q M * map q (Hu - H) ^ j := fun j => by
@@ -48,7 +48,7 @@ theorem coeff_mem_of_coeff_mul_mem_of_coeff_notMem {N : ℕ} (m I : Ideal R) (hm
   let o : MonomialOrder (Fin N) := MonomialOrder.lex
   have hne : map q Hu ≠ 0 := fun e => by
     have := congrArg (coeff d₀) e
-    rw [coeff_map, hu, if_pos h0, MvPolynomial.coeff_zero_apply] at this
+    rw [coeff_map, hu, ite_eq_left h0, MvPolynomial.coeff_zero_apply] at this
     exact ((hm _ h0).map q).ne_zero this
   have hlc : IsUnit (o.leadingCoeff (map q Hu)) := by
     have h4 := MonomialOrder.leadingCoeff_ne_zero_iff (m := o) |>.2 hne
@@ -163,7 +163,7 @@ theorem dvd_coeff_of_forall_approximation [IsNoetherianRing A] [IsLocalRing A] {
     · rw [norm_mul]
       refine (mul_le_of_le_one_right (norm_nonneg _) ?_).trans_lt hB
       rw [norm_mul, norm_mul, hH, mul_one]
-      exact mul_le_one₀ (hle b) (norm_nonneg _) hQ1
+      exact (mul_le_of_le_one_left (norm_nonneg _) (hle b)).trans hQ1
     · rw [norm_mul, hH, mul_one]; exact hv'
   obtain ⟨d₀, hd₀⟩ := exists_not_norm_coeff_lt_one ψ a ha H hH
   have hP : ∀ c, (rename e P).coeff c ∈ I := coeff_mem_of_coeff_mul_mem_of_coeff_notMem m I hu n le_sup_right H _ d₀ (fun h => hd₀ ((hm _).1 h)) fun c => by

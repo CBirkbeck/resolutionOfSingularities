@@ -24,6 +24,7 @@ theorem norm_sum_lt_of_forall_norm_lt {ι : Type*} (s : Finset ι) (x : ι → �
     exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt (h a (Finset.mem_insert_self a s))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
+omit [IsUltrametricDist Ω] in
 theorem IsWeightedCoeffBoundedAbove.mono {φ : Polynomial Ω} {a a' : ℕ} (h : IsWeightedCoeffBoundedAbove φ r a) (ha : a ≤ a') : IsWeightedCoeffBoundedAbove φ r a' :=
   ⟨h.1, fun i hi => h.2 i (by omega)⟩
 
@@ -53,13 +54,14 @@ theorem weightedCoeff_mul_lt_one (hr : 0 < r) {φ ψ : Polynomial Ω} (n : ℕ)
   linarith [show ‖φ.coeff x.1‖ * ‖ψ.coeff x.2‖ * (r ^ x.1 * r ^ x.2) =
     ‖φ.coeff x.1‖ * r ^ x.1 * (‖ψ.coeff x.2‖ * r ^ x.2) by ring]
 
+omit [IsUltrametricDist Ω] in
 theorem weightedCoeff_nonneg (hr : 0 ≤ r) (φ : Polynomial Ω) (i : ℕ) : 0 ≤ weightedCoeff φ r i := by
   unfold weightedCoeff; positivity
 
 theorem IsWeightedCoeffBoundedAbove.mul (hr : 0 < r) {φ ψ : Polynomial Ω} {a b : ℕ} (hφ : IsWeightedCoeffBoundedAbove φ r a) (hψ : IsWeightedCoeffBoundedAbove ψ r b) :
     IsWeightedCoeffBoundedAbove (φ * ψ) r (a + b) := by
   refine ⟨fun n => weightedCoeff_mul_le hr n zero_le_one fun x _ =>
-      mul_le_one₀ (hφ.1 _) (weightedCoeff_nonneg hr.le _ _) (hψ.1 _), fun n hn => weightedCoeff_mul_lt_one hr n fun x hx => ?_⟩
+      (mul_le_of_le_one_left (weightedCoeff_nonneg hr.le _ _) (hφ.1 _)).trans (hψ.1 _), fun n hn => weightedCoeff_mul_lt_one hr n fun x hx => ?_⟩
   have hx' := Finset.HasAntidiagonal.mem_antidiagonal.1 hx
   by_cases h1 : a < x.1
   · exact (mul_le_of_le_one_right (weightedCoeff_nonneg hr.le _ _) (hψ.1 _)).trans_lt (hφ.2 _ h1)
@@ -114,26 +116,30 @@ theorem IsWeightedCoeffBoundedAbove.add (hr : 0 ≤ r) {φ ψ : Polynomial Ω} {
   exact ⟨fun i => (key i).trans (max_le (hφ.1 i) (hψ.1 i)),
     fun i hi => (key i).trans_lt (max_lt (hφ.2 i (by omega)) (hψ.2 i (by omega)))⟩
 
+omit [IsUltrametricDist Ω] in
 theorem weightedCoeff_C_mul (c : Ω) (φ : Polynomial Ω) (i : ℕ) :
     weightedCoeff (Polynomial.C c * φ) r i = ‖c‖ * weightedCoeff φ r i := by
   unfold weightedCoeff; rw [coeff_C_mul, norm_mul, mul_assoc]
 
+omit [IsUltrametricDist Ω] in
 theorem IsWeightedCoeffBoundedAbove.C_mul (hr : 0 ≤ r) {φ : Polynomial Ω} {a : ℕ} (hφ : IsWeightedCoeffBoundedAbove φ r a) {c : Ω} (hc : ‖c‖ ≤ 1) :
     IsWeightedCoeffBoundedAbove (Polynomial.C c * φ) r a := by
   have key : ∀ i, weightedCoeff (Polynomial.C c * φ) r i ≤ weightedCoeff φ r i := fun i => by
     rw [weightedCoeff_C_mul]; exact mul_le_of_le_one_left (weightedCoeff_nonneg hr _ _) hc
   exact ⟨fun i => (key i).trans (hφ.1 i), fun i hi => (key i).trans_lt (hφ.2 i hi)⟩
 
+omit [IsUltrametricDist Ω] in
 theorem IsLargestIndexOfWeightOne.C_mul (hr : 0 ≤ r) {φ : Polynomial Ω} {a : ℕ} (hφ : IsLargestIndexOfWeightOne φ r a) {c : Ω} (hc : ‖c‖ = 1) :
     IsLargestIndexOfWeightOne (Polynomial.C c * φ) r a :=
   ⟨hφ.1.C_mul hr hc.le, by rw [weightedCoeff_C_mul, hc, one_mul, hφ.2]⟩
 
+omit [IsUltrametricDist Ω] in
 theorem isLargestIndexOfWeightOne_one : IsLargestIndexOfWeightOne (1 : Polynomial Ω) r 0 := by
   refine ⟨⟨fun i => ?_, fun i hi => ?_⟩, by simp [weightedCoeff]⟩
   · unfold weightedCoeff; rw [coeff_one]; split_ifs with h
     · subst h; simp
     · simp
-  · unfold weightedCoeff; rw [coeff_one, if_neg (by omega)]; simp
+  · unfold weightedCoeff; rw [coeff_one, ite_eq_right (by omega)]; simp
 
 theorem IsLargestIndexOfWeightOne.pow (hr : 0 < r) {φ : Polynomial Ω} {a : ℕ} (hφ : IsLargestIndexOfWeightOne φ r a) (n : ℕ) :
     IsLargestIndexOfWeightOne (φ ^ n) r (n * a) := by

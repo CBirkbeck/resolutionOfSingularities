@@ -61,7 +61,7 @@ theorem exists_mul_eq_of_isIntegral_quotient (ι : A →+* K) (ιR : R' →+* K)
     (f := ![pa, -pb]) (x := ![t, u]) hrel0
   have hex : ∃ i, algebraMap P A (aa 0 i) ∉ q₀ := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     apply ht
     have h0 := hxy 0
     simp only [Matrix.cons_val_zero] at h0

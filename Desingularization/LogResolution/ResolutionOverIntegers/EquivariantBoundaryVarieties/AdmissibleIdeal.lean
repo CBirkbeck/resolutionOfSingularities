@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} {F : EquivariantBoundaryVariety k K j}
 
+omit [FaithfulSMul k K] in
 theorem trivialPoint_isCentredAt (w : LocalSeminorm k K) : (trivialPoint w).IsCentredAt w.R :=
   ⟨le_rfl, fun f hf => ⟨(trivialPoint_le_one w f).1, (trivialPoint_le_one w f).2.trans (w.supp f hf)⟩⟩
 

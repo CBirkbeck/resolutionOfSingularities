@@ -8,7 +8,7 @@ theorem exists_det_submatrix_ne_zero_of_linearIndependent {K : Type*} [Field K] 
     (h : LinearIndependent K A.row) : ∃ s : Fin c ↪ Fin n, (A.submatrix id s).det ≠ 0 := by
   classical
   have hrank : A.rank = c := by
-    rw [Matrix.rank_eq_finrank_span_row, finrank_span_eq_card h, Fintype.card_fin]
+    rw [← Matrix.finrank_span_range_row, finrank_span_eq_card h, Fintype.card_fin]
   have hspan : Submodule.span K (Set.range A.col) = ⊤ := by
     apply Submodule.eq_top_of_finrank_eq
     rw [Matrix.finrank_span_range_col, hrank, finrank_fin_fun]
@@ -24,7 +24,7 @@ theorem exists_det_submatrix_ne_zero_of_linearIndependent {K : Type*} [Field K] 
     have : (A.submatrix id (a ∘ e)).col = (A.col ∘ a) ∘ e := by
       funext k j; rfl
     rw [this]; exact hli.comp e e.injective
-  rw [Matrix.linearIndependent_cols_iff_isUnit, Matrix.isUnit_iff_isUnit_det] at hB
+  rw [Matrix.linearIndependent_col_iff_isUnit, Matrix.isUnit_iff_isUnit_det] at hB
   exact hB.ne_zero
 
 theorem exists_ne_zero_vecMul_eq_zero_of_det_submatrix_eq_zero {R : Type*} [CommRing R] [IsDomain R] {c n : ℕ} (A : Matrix (Fin c) (Fin n) R)

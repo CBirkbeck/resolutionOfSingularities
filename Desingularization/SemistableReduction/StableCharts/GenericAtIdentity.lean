@@ -48,13 +48,13 @@ theorem isGenericAtIdentity : IsGenericAtIdentity (X := X) (Y := Y) := by
   intro Z D J R₀ A₀ _
   obtain ⟨hu, hs⟩ := MonomialElements.nnnorm_parameter_and_nnnorm_pushVariables Y
   have hu0 : Y.u ≠ 0 := by
-    intro h0; rw [h0, nnnorm_zero] at hu; exact (ne_of_lt Y.ru_pos) hu
+    intro h0; rw [h0, nnNorm_zero] at hu; exact (ne_of_lt Y.ru_pos) hu
   have h0 : (TowerExtensions.identityPoint Z).2 0 = Y.u := by simp [TowerExtensions.identityPoint, TowerExtensions.parameterAndGaussVariables]
   have hsu : ∀ i, (Y.s' / fun _ => Y.u : Fin X.e → Ω) i * (TowerExtensions.identityPoint Z).2 0 = Y.s' i := fun i => by
     rw [h0, Pi.div_apply, div_mul_cancel₀ _ hu0]
   refine ⟨by rw [h0], fun i => ?_, fun q d => ?_⟩
   · rw [hsu i]
-    have : ‖Y.s' i‖ = 1 := by rw [← coe_nnnorm, hs i]; rfl
+    have : ‖Y.s' i‖ = 1 := by rw [← coe_nnNorm, hs i]; rfl
     rw [this]
   · have e : (fun i => (Y.s' / fun _ => Y.u : Fin X.e → Ω) i * (TowerExtensions.identityPoint Z).2 0) = Y.s' := funext hsu
     rw [e]

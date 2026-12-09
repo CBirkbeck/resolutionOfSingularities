@@ -18,6 +18,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem isValuationSubalgebra_preimageResidueSubalgebra (hρ : IsResidueMap O ρ) (hO : IsValuationSubalgebra O) {V : Subalgebra k KH} (hV : IsValuationSubalgebra V) :
     IsValuationSubalgebra (preimageResidueSubalgebra O ρ V) := by
   intro z
@@ -36,11 +37,13 @@ theorem isValuationSubalgebra_preimageResidueSubalgebra (hρ : IsResidueMap O ρ
     right
     exact mem_preimageResidueSubalgebra_of_apply_mem (x := ⟨z⁻¹, hzi⟩) (by rw [h0]; exact zero_mem V)
 
+omit [FaithfulSMul k K] in
 theorem preimageResidueSubalgebra_mono {S V : Subalgebra k KH} (h : S ≤ V) : preimageResidueSubalgebra O ρ S ≤ preimageResidueSubalgebra O ρ V := by
   intro z hz
   obtain ⟨x, hx, rfl⟩ := mem_preimageResidueSubalgebra.1 hz
   exact mem_preimageResidueSubalgebra_of_apply_mem (h hx)
 
+omit [FaithfulSMul k K] in
 theorem dominates_preimageResidueSubalgebra (hρ : IsResidueMap O ρ) {S V : Subalgebra k KH} (h : Dominates V S) :
     Dominates (preimageResidueSubalgebra O ρ V) (preimageResidueSubalgebra O ρ S) := by
   refine ⟨preimageResidueSubalgebra_mono h.1, ?_⟩
@@ -61,6 +64,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_isValuationSubalgebra {V : Subalgebra k K} (hV : IsValuationSubalgebra V) : IsLocalSubalgebra V := by
   intro x hx
   by_cases h0 : x = 0
@@ -82,6 +86,7 @@ theorem isLocalSubalgebra_of_isValuationSubalgebra {V : Subalgebra k K} (hV : Is
       rw [div_add_one h1, show x + (1 - x) = 1 by ring, one_div]
     exact ⟨sub_mem (one_mem _) hx, h1, e ▸ add_mem h (one_mem _)⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isPrime_dominates_localizationAt {V A : Subalgebra k K} (hV : IsValuationSubalgebra V) (hAV : A ≤ V) :
     ∃ q : Ideal A, q.IsPrime ∧ Dominates V (localizationAt A q) ∧ ∀ a : A, a ∈ q ↔ ¬ IsUnitIn V (a : K) := by
   have := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isLocalRing_of_isLocalSubalgebra (isLocalSubalgebra_of_isValuationSubalgebra hV)
@@ -100,13 +105,16 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {A B C : Subalgebra k K} (h1 : Dominates C B) (h2 : Dominates B A) : Dominates C A :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [FaithfulSMul k K] in
 theorem apply_mem_residueSubalgebra {R : Subalgebra k K} (hRO : R ≤ O) {z : K} (hz : z ∈ R) :
     ρ ⟨z, hRO hz⟩ ∈ residueSubalgebra O ρ R :=
   Subalgebra.mem_map.2 ⟨⟨z, hRO hz⟩, hz, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem le_of_residueSubalgebra_le_of_dominates (hρ : IsResidueMap O ρ) (hO : IsValuationSubalgebra O) {W : PointSpace k K} (hW : IsNormalVariety W)
     {R₁ R₂ : Subalgebra k K} (h₁ : R₁ ∈ W) (h₂ : R₂ ∈ W) (h₁O : R₁ ≤ O) (h₂O : R₂ ≤ O) (hl₂ : IsLocalSubalgebra R₂)
     {V : Subalgebra k KH} (hV : IsValuationSubalgebra V) (h₁V : residueSubalgebra O ρ R₁ ≤ V) (h₂V : Dominates V (residueSubalgebra O ρ R₂)) :
@@ -147,6 +155,7 @@ theorem isUnitIn_mul {L : Type u} [Field L] [Algebra k L] {R : Subalgebra k L} {
     IsUnitIn R (a * b) :=
   ⟨mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact mul_mem ha.2.2 hb.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isPrime_dominates_residueSubalgebra_localizationAt (hρ : IsResidueMap O ρ) {A : Subalgebra k K} (hAO : A ≤ O) {S : Subalgebra k KH} (hS : IsLocalSubalgebra S)
     (hAS : residueSubalgebra O ρ A ≤ S) :
     ∃ P : Ideal A, P.IsPrime ∧ localizationAt A P ≤ O ∧ residueSubalgebra O ρ (localizationAt A P) ≤ S ∧

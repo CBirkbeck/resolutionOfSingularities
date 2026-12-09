@@ -10,15 +10,18 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
   {j d p : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_monomial (I : Fin j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (monomial I 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := ⟨1, fun K => by
   classical
   rw [coeff_monomial]; split_ifs <;> simp⟩
 
+omit [IsUltrametricDist P] in
 lemma supNorm_monomial_one_le_one (I : Fin j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.supNorm (monomial I 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ≤ 1 :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one fun K => by
     classical
     rw [coeff_monomial]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma sum_subst_map_C_mul_map_eq (i : P →+* Q) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw0 : ∀ m, constantCoeff (w m) = 0)
     {bas : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (c : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a : Q) :
     ∑ k, subst (fun m => map i (w m)) (C a * map i (c k)) * map i (bas k) =
@@ -92,7 +95,7 @@ theorem exists_sum_subst_map_eq_of_hasBoundedCoeffs (i : P →+* Q) (hi : ∀ x,
     rw [← h1]
     by_cases hKI : K = I
     · subst hKI; simp
-    · rw [if_neg (Ne.symm hKI), if_neg hKI]
+    · rw [ite_eq_right (Ne.symm hKI), ite_eq_right hKI]
   have hsw : ∀ k e, ∑' I, t k e I * β k e = (∑' I, t k e I) * β k e := fun k e => tsum_mul_right
   simp_rw [hcoef, ← hsw]
   have step1 : ∀ k, ∑ e ∈ D, ∑' I, t k e I * β k e = ∑' I, ∑ e ∈ D, t k e I * β k e := fun k =>

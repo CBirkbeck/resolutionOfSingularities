@@ -12,12 +12,14 @@ variable {P E N : Type u} [NormedField P] [IsUltrametricDist P] [NormedField E]
   (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
 include hE hN hsph hon
 
+omit [IsUltrametricDist P] in
 theorem projectiveTensorNorm_one : projectiveTensorNorm P (1 : E ⊗[P] N) = 1 := by
   rw [Algebra.TensorProduct.one_def, projectiveTensorNorm_tmul hE hN hsph hon, norm_one, norm_one, one_mul]
 
 theorem projectiveTensorNorm_mul [IsAlgClosed P] (z z' : E ⊗[P] N) : projectiveTensorNorm P (z * z') = projectiveTensorNorm P z * projectiveTensorNorm P z' :=
   le_antisymm (projectiveTensorNorm_mul_le hE hN hsph hon z z') (le_projectiveTensorNorm_mul hE hN hsph hon z z')
 
+omit [IsUltrametricDist P] [IsUltrametricDist E] [IsUltrametricDist N] hE hN hsph hon in
 theorem card_tensorProduct_le : #(E ⊗[P] N) ≤ max ℵ₀ (max #E #N) := by
   have hs : Function.Surjective
       (fun l : List (E × N) => (l.map fun p => p.1 ⊗ₜ[P] p.2).sum) := by
@@ -89,7 +91,7 @@ theorem exists_normedField_isometric_ringHom_tensorProduct [IsAlgClosed P] : ∃
     rw [← NNReal.coe_max]
     exact_mod_cast w.map_add _ _
   refine ⟨WithAbs av, inferInstance, hum, ψ, hψ, ?_⟩
-  have hT := card_tensorProduct_le hE hN hsph hon (P := P) (E := E) (N := N)
+  have hT := card_tensorProduct_le (P := P) (E := E) (N := N)
   calc #(WithAbs av) = #(FractionRing (E ⊗[P] N)) :=
         Cardinal.mk_congr (WithAbs.equiv av).toEquiv
     _ ≤ #((E ⊗[P] N) × nonZeroDivisors (E ⊗[P] N)) := Cardinal.mk_le_of_surjective
@@ -103,6 +105,7 @@ theorem exists_normedField_isometric_ringHom_tensorProduct [IsAlgClosed P] : ∃
     _ ≤ max ℵ₀ (max #E #N) :=
         (Cardinal.mul_le_max _ _).trans (max_le (max_le hT hT) (le_max_left _ _))
 
+omit [IsUltrametricDist P] in
 theorem norm_coeff_le_projectiveTensorNorm_of_lower_bound {r : ℕ} (x : Fin r → E) (hx : ∀ (c : Fin r → P) s, ‖c s‖ ≤ ‖∑ s', c s' • x s'‖)
     (c : Fin r → N) (s : Fin r) : ‖c s‖ ≤ projectiveTensorNorm P (∑ s', x s' ⊗ₜ[P] c s') := by
   classical
@@ -121,7 +124,7 @@ theorem norm_coeff_le_projectiveTensorNorm_of_lower_bound {r : ℕ} (x : Fin r �
       _ = _ := by rw [sum_sum_smul_tmul_eq_sum_tmul_sum_smul, Fintype.sum_sum_type, Fin.sum_univ_zero, zero_add]; rfl
   have h1 := congrArg (contract (W := N) φ) hrep
   simp only [map_sum, contract_tmul, hφ, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true] at h1
+    Finset.mem_univ, ite_true] at h1
   rw [h1]
   refine norm_sum_le_of_forall_norm_le _ _ (projectiveTensorNorm_nonneg _) fun q _ => ?_
   rw [norm_smul_eq_mul_norm hN]

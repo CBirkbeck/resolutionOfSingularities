@@ -166,7 +166,7 @@ theorem exists_representsHenselianFunction_finset {ι : Type*} (s : Finset ι) (
     by_cases hji : j = i
     · subst hji
       simpa using hw'
-    · simp only [hji, if_false]
+    · simp only [hji, ite_false]
       exact hz'' j ((Finset.mem_insert.1 hj).resolve_left hji)
 
 theorem exists_representsHenselianFunction_pair {f g : (A →+* F) → F} {a b : A} (hf : IsHenselianFunctionWithResidue I f a) (hg : IsHenselianFunctionWithResidue I g b) :

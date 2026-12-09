@@ -140,7 +140,7 @@ theorem exists_algebraicIndependent_separating_le_one [PerfectField k] (T : Fins
   · exact (hx'.1.map' (f := L'.val) Subtype.val_injective).comp e.symm e.symm.injective
   · intro y hy
     have hs : IsSeparable F0 (⟨y, hy⟩ : L') := by
-      haveI := hsep'; exact Algebra.IsSeparable.isSeparable F0 _
+      have := hsep'; exact Algebra.IsSeparable.isSeparable F0 _
     let φ : F0 →+* K := (L'.val : L' →+* K).comp (algebraMap F0 L')
     apply isSeparable_of_separable_of_coeff_mem (f := (minpoly F0 (⟨y, hy⟩ : L')).map φ)
     · exact Polynomial.Separable.map hs

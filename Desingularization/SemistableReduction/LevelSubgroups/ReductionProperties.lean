@@ -31,8 +31,8 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
 theorem polyActOfPreArcLargeResidue : PolyActOfPreArcLargeResidue k p :=
-  polyActOfPreArcLargeResidue_of_exists (AlgClosedValuedFields.AlgClosedValuedFields.existsAlmostOrthogonalPBasis p) (AlgClosedValuedFields.AlgClosedValuedFields.existsTaylorMapWithHasseBound p) (AlgClosedValuedFields.AlgClosedValuedFields.existsFamilyOfArc p)
-    (AlgClosedValuedFields.AlgClosedValuedFields.almostInvariantNearPerfectClosure_of_isometryExtends p UniversalPolydiscs.FlatLevelCriteria.isometryExtends) UniversalPolydiscs.FlatLevelCriteria.smallExtensionEmbeds UniversalPolydiscs.FlatLevelCriteria.isometryExtends
+  polyActOfPreArcLargeResidue_of_exists (AlgClosedValuedFields.existsAlmostOrthogonalPBasis p) (AlgClosedValuedFields.existsTaylorMapWithHasseBound' p) (AlgClosedValuedFields.existsFamilyOfArc p)
+    (AlgClosedValuedFields.almostInvariantNearPerfectClosure_of_isometryExtends p UniversalPolydiscs.FlatLevelCriteria.isometryExtends) UniversalPolydiscs.FlatLevelCriteria.smallExtensionEmbeds UniversalPolydiscs.FlatLevelCriteria.isometryExtends
 
 theorem preArcExistsOfBoundedDerivations : PreArcExistsOfBoundedDerivations k p :=
   preArcExistsOfBoundedDerivations_of_existsLift (existsRestrictedSeriesLift_of_approximateHomLift existsTeichmullerLift (existsApproximateHomLift_of_tateDivisionWithBounds tateDivisionWithBounds) (existsOrthonormalPBasisOfLocalization_of_gaAction exists_pBasis_localization_of_gaAction))
@@ -49,6 +49,7 @@ theorem approxSubringNullArcsOfCountable : ApproxSubringNullArcsOfCountable k p 
 
 theorem existsFrameSettingOfTangentSetting : ExistsFrameSettingOfTangentSetting k p := existsFrameSettingOfTangentSetting_of_existsUniqueTaylorMap UniversalPolydiscs.existsUniqueTaylorMap
 
+omit [Desingularization.PerfectBaseField k] [CharP k p] in
 theorem residuePointsCountableOfHull : ResiduePointsCountableOfHull k p := residuePointsCountableOfHull_of_taylorMapUniqueness UniversalPolydiscs.taylorMapUniquenessDisplacement Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv
 
 theorem polyActOfNotWound_of_residueConstant_of_forallFrameBall (hK : AffinoidFrames.ResidueConstant k p) (hB : AffinoidFrames.ForallFrameBall k p) : AffinoidFrames.PolyActOfNotWound k p :=

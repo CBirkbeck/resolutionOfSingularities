@@ -14,6 +14,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_surjective_hom_of_unitMonomial_associated {R : Subalgebra k K} {πR : Set K} (C₁ : LogCoordinates R πR) {r : ℕ} (e : Fin r → Kˣ)
     (Q : AddSubmonoid (Fin r → ℤ)) (hgen : AddSubgroup.closure (Q : Set (Fin r → ℤ)) = ⊤)
     (hkey : ∀ a ∈ Q, ∃ b ∈ C₁.Q, ∃ u, IsUnitIn R u ∧ unitMonomial e a = u * unitMonomial C₁.e b)
@@ -87,6 +88,7 @@ theorem exists_surjective_hom_of_unitMonomial_associated {R : Subalgebra k K} {�
         rw [e1]; exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.ToroidalChartNeighborhood.isUnitIn_div hU' (hratio a)
       exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.ToroidalChartNeighborhood.eq_zero_of_isUnitIn_unitMonomial C₁ _ hh
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_unitMonomial_div_sum_nsmul {R : Subalgebra k K} {r n : ℕ} (e : Fin r → Kˣ) (E : Fin n → Kˣ) (t : Fin n → Fin r → ℤ)
     (h : ∀ i, IsUnitIn R ((E i : K) / unitMonomial e (t i))) (c : Fin n → ℕ) :
     IsUnitIn R (unitMonomial E (fun i => (c i : ℤ)) / unitMonomial e (∑ i, c i • t i)) := by

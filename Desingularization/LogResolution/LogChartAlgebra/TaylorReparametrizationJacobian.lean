@@ -34,11 +34,11 @@ theorem linearCoeffDerivation_laurentMonomial {r c d : ℕ} {e : Fin r → Kˣ} 
   congr 1
   rcases m with i | t
   · rw [Finset.sum_eq_single i]
-    · rw [linearCoeffDerivation_apply_inl hτ, if_pos rfl, div_self (e i).ne_zero, mul_one]
-    · intro i' _ hi'; rw [linearCoeffDerivation_apply_inl hτ, if_neg (by simpa [eq_comm] using hi'), zero_div, mul_zero]
+    · rw [linearCoeffDerivation_apply_inl hτ, ite_eq_left rfl, div_self (e i).ne_zero, mul_one]
+    · intro i' _ hi'; rw [linearCoeffDerivation_apply_inl hτ, ite_eq_right (by simpa [eq_comm] using hi'), zero_div, mul_zero]
     · simp
   · refine Finset.sum_eq_zero (fun i _ => ?_)
-    rw [linearCoeffDerivation_apply_inl hτ, if_neg (by simp), zero_div, mul_zero]
+    rw [linearCoeffDerivation_apply_inl hτ, ite_eq_right (by simp), zero_div, mul_zero]
 
 theorem isUnitIn_det_of_mul_eq {R : Subalgebra k K} {σ σ' ι : Type} [Fintype σ] [Fintype σ'] [Fintype ι]
     [DecidableEq σ] [DecidableEq σ'] [DecidableEq ι]
@@ -56,7 +56,7 @@ theorem isUnitIn_det_of_mul_eq {R : Subalgebra k K} {σ σ' ι : Type} [Fintype 
 
 theorem isUnitIn_det_taylorReparametrization_of_isUnitIn_jacobian {π : Desingularization.LogRegularModels.IdealSheaf k K} {A : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ}
     {Q : AddSubmonoid (Fin r → ℤ)} {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
-    (hL : IsEtaleLogChart π A e Q y W a₀) {τ : K →ₐ[k] MvPowerSeries (Fin r ⊕ Fin c ⊕ Fin d) K}
+    (_ : IsEtaleLogChart π A e Q y W a₀) {τ : K →ₐ[k] MvPowerSeries (Fin r ⊕ Fin c ⊕ Fin d) K}
     (hτ : IsTaylorMap (k := k) e y W 1 τ) (R : Subalgebra k K) {r' s c' d' : ℕ} (b : Fin r' → Fin r → ℤ)
     (g : Fin s → Fin r → ℤ) (Pinv : Matrix (Fin r) (Fin r' ⊕ Fin s) ℤ) (eb : Fin r ≃ Fin r' ⊕ Fin s)
     (hP : (Matrix.of fun ρ i => Sum.elim b g ρ i) * Pinv = 1) (hv : ∀ l, Desingularization.LogRegularModels.IsUnitIn R (laurentMonomial e (g l)))
@@ -89,7 +89,7 @@ theorem isUnitIn_det_taylorReparametrization_of_isUnitIn_jacobian {π : Desingul
     rw [Matrix.mul_apply, Fintype.sum_sum_type]
     rcases i with j | j | j
     · simp only [X, Y, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂, Matrix.one_apply,
-        Matrix.zero_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+        Matrix.zero_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true,
         Finset.sum_const_zero, add_zero, Matrix.of_apply]
       rw [linearCoeff_taylorReparametrization_inl τ hτ.1]; rfl
     · simp only [X, Y, Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.zero_apply, zero_mul,
@@ -144,5 +144,5 @@ theorem isUnitIn_det_taylorReparametrization_of_isUnitIn_jacobian {π : Desingul
       · exact isUnitIn_one R
     · rcases Int.isUnit_iff.1 (Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonomialMatrix.isUnit_det_monomialRowMatrix_submatrix P Pinv hP ε) with h1 | h1 <;> rw [h1]
       · simpa using isUnitIn_one R
-      · simpa using isUnitIn_inv (R := R) (x := -1) ⟨R.neg_mem R.one_mem, by simp, by simpa using R.neg_mem R.one_mem⟩
+      · simpa using isUnitIn_inv (R := R) (x := -1) ⟨R.neg_mem R.one_mem, by simp, by simp⟩
 end Desingularization.LogResolution.BirationalAlgebra.LogCharts.GoodLogCharts

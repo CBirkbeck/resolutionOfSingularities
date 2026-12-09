@@ -43,7 +43,7 @@ lemma norm_eval_le_one (g : A[X]) (hg : ∀ i, ‖ι (g.coeff i)‖ ≤ 1) {y : 
 lemma norm_coeff_derivative_le_one (g : A[X]) (hg : ∀ i, ‖ι (g.coeff i)‖ ≤ 1) (i : ℕ) :
     ‖ι ((derivative g).coeff i)‖ ≤ 1 := by
   rw [coeff_derivative, map_mul, norm_mul]
-  refine mul_le_one₀ (hg _) (norm_nonneg _) ?_
+  refine (mul_le_of_le_one_left (norm_nonneg _) (hg _)).trans ?_
   rw [map_add, map_natCast, map_one]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (IsUltrametricDist.norm_natCast_le_one _ _) (by simp))
 
@@ -99,6 +99,7 @@ theorem simpleRootsNearRange_of_pow_char_pow_near (p e : ℕ) [Fact p.Prime] [Ch
   obtain ⟨a', ha', rfl⟩ := (mem_residueSubfield_iff ι).1 hθ
   exact ⟨a', (residue_eq_residue_iff hxn ha').1 hθx.symm⟩
 
+omit [IsUltrametricDist Q] in
 theorem simpleRootsNearRange_map {Q' : Type u} [NormedField Q'] [IsUltrametricDist Q'] (i : Q →+* Q')
     (hi : ∀ x, ‖i x‖ = ‖x‖) (B : Set Q) (h : SimpleRootsNearRange ι B) : SimpleRootsNearRange (i.comp ι) (i '' B) := by
   rintro _ ⟨y, hy, rfl⟩ g hg hz h1 h2
@@ -112,6 +113,7 @@ theorem simpleRootsNearRange_map {Q' : Type u} [NormedField Q'] [IsUltrametricDi
   obtain ⟨c, hc⟩ := h y hy g hg hz h1 h2
   exact ⟨c, by rw [RingHom.comp_apply, ← map_sub, hi]; exact hc⟩
 
+omit [IsUltrametricDist Q] in
 theorem exists_near_fieldRange_of_simpleRootsNearRange (N : Set Q) (h : SimpleRootsNearRange ι N) : ∀ x ∈ N, ∀ g : Q[X],
     (∀ i, g.coeff i ∈ ι.fieldRange ∧ ‖g.coeff i‖ ≤ 1) → ‖x‖ ≤ 1 → ‖g.eval x‖ < 1 →
     ‖(derivative g).eval x‖ = 1 → ∃ c ∈ ι.fieldRange, ‖x - c‖ < 1 := by

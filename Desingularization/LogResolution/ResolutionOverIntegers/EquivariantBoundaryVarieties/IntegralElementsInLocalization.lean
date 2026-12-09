@@ -5,9 +5,11 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem coe_ne_zero_of_not_mem {A : Subalgebra k K} {p : Ideal A} {b : A} (hb : b ∉ p) : (b : K) ≠ 0 :=
   fun h => hb (by rw [show b = 0 from Subtype.ext h]; exact zero_mem _)
 
+omit [FaithfulSMul k K] in
 theorem mem_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {x : K} :
     x ∈ localizationAt A p ↔ ∃ a b : A, b ∉ p ∧ x = a / b := by
   have h1 : (1 : A) ∉ p := (Ideal.ne_top_iff_one p).1 hp.ne_top
@@ -30,14 +32,16 @@ theorem mem_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrim
     rw [div_eq_mul_inv]
     exact mul_mem (le_localizationAt A p a.2) (Algebra.subset_adjoin (Or.inr ⟨b, hb, rfl⟩))
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_localizationAt {A : Subalgebra k K} {p : Ideal A} {b : A} (hb : b ∉ p) : IsUnitIn (localizationAt A p) (b : K) :=
   ⟨le_localizationAt _ p b.2, coe_ne_zero_of_not_mem hb, Algebra.subset_adjoin (Or.inr ⟨b, hb, rfl⟩)⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_localizationAt_of_isIntegral {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) (hA : ∀ x : K, IsIntegral A x → x ∈ A)
     (x : K) (hx : IsIntegral (localizationAt A p) x) : x ∈ localizationAt A p := by
-  letI : Algebra A (localizationAt A p) := (Subalgebra.inclusion (le_localizationAt A p)).toRingHom.toAlgebra
-  haveI : IsScalarTower A (localizationAt A p) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : IsLocalization p.primeCompl (localizationAt A p) := by
+  let : Algebra A (localizationAt A p) := (Subalgebra.inclusion (le_localizationAt A p)).toRingHom.toAlgebra
+  have : IsScalarTower A (localizationAt A p) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsLocalization p.primeCompl (localizationAt A p) := by
     refine ⟨⟨fun y => ?_, fun z => ?_, fun {a b} h => ⟨1, ?_⟩⟩⟩
     · have u := isUnitIn_localizationAt y.2
       exact IsUnit.of_mul_eq_one ⟨_, u.2.2⟩ (Subtype.ext (mul_inv_cancel₀ u.2.1))
@@ -51,6 +55,7 @@ theorem mem_localizationAt_of_isIntegral {A : Subalgebra k K} {p : Ideal A} (hp 
   show x = ((m : A) : K) * x / _
   rw [mul_div_cancel_left₀ _ (coe_ne_zero_of_not_mem m.2)]
 
+omit [FaithfulSMul k K] in
 theorem mem_normalization_iff {A : Subalgebra k K} {x : K} : x ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A ↔ IsIntegral A x := by
   refine ⟨fun hx => ?_, fun hx => Algebra.subset_adjoin hx⟩
   induction hx using Algebra.adjoin_induction with

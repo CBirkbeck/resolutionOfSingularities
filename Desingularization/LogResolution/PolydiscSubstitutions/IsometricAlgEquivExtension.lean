@@ -16,13 +16,16 @@ abbrev extensionOfIsometricAlgEquiv (e : Q ≃ₐ[k] Q') (he : ∀ x, ‖e x‖ 
   i := E.i.comp e.toAlgHom
   iso x := by simp [E.iso, he]
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma extensionOfIsometricAlgEquiv_embedding (e : Q ≃ₐ[k] Q') (he : ∀ x, ‖e x‖ = ‖x‖) (E : BigIsometricExtension k Q') (x : Q) :
     (extensionOfIsometricAlgEquiv e he E).i x = E.i (e x) := rfl
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma map_extensionOfIsometricAlgEquiv_embedding {σ : Type} (e : Q ≃ₐ[k] Q') (he : ∀ x, ‖e x‖ = ‖x‖) (E : BigIsometricExtension k Q') (f : MvPowerSeries σ Q) :
     map ((extensionOfIsometricAlgEquiv e he E).i : Q →+* E.Q) f = map (E.i : Q' →+* E.Q) (map (e : Q →+* Q') f) := by
-  ext I; simp [coeff_map, extensionOfIsometricAlgEquiv_embedding]
+  ext I; simp [coeff_map]
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma map_mem_span_range_map {σ : Type} (e : Q ≃ₐ[k] Q') {ι : Type*} (g : ι → MvPowerSeries σ Q) {x : MvPowerSeries σ Q}
     (hx : x ∈ Submodule.span Q (Set.range g)) :
     map (e : Q →+* Q') x ∈ Submodule.span Q' (Set.range fun i => map (e : Q →+* Q') (g i)) := by
@@ -69,6 +72,7 @@ noncomputable def hullOfIsometricAlgEquiv {η : K →ₐ[k] Q} {η' : K →ₐ[k
       exact hg.2 _ ⟨h, by simp [hη]⟩
     exact H.inv (extensionOfIsometricAlgEquiv e he E) g hg' r c h
 
+omit [IsUltrametricDist Q] [IsUltrametricDist Q'] in
 lemma hullOfIsometricAlgEquiv_expansion {η : K →ₐ[k] Q} {η' : K →ₐ[k] Q'} {M B₀ B₀' : IntermediateField k K} {m : ℕ}
     (H : PolydiscHull η M B₀ m) (e : Q ≃ₐ[k] Q') (he : ∀ x, ‖e x‖ = ‖x‖) (hη : ∀ h, e (η h) = η' h)
     (hB : B₀' = B₀) (h : M) : (hullOfIsometricAlgEquiv H e he hη hB).ex h = map (e : Q →+* Q') (H.ex h) := rfl

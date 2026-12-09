@@ -23,6 +23,7 @@ theorem isTrivialOnBase_normValuation (hP : IsIsometricEmbedding η P) : Immedia
   rw [NNReal.coe_one]
   exact hone
 
+omit [IsUltrametricDist Ω] in
 theorem norm_transportDerivation_mul_le (hP : IsIsometricEmbedding η P) (hL : IsImageField P L)
     {q : SeriesAlgHom k K (Fin n)} (hq : IsDeformation q) {r : ℝ} (hF : IsInvariantUnderPolydisc η (fun _ => r) q) (a : Fin n) (z : L) :
     ‖transportDerivation (equivImage P L hL) (coeffDerivation q hq a) z‖ * r ≤ ‖(z : Ω)‖ := by
@@ -32,6 +33,7 @@ theorem norm_transportDerivation_mul_le (hP : IsIsometricEmbedding η P) (hL : I
   rw [transportDerivation_apply, coe_equivImage_apply, hP.2, hz, hP.2]
   exact hd
 
+omit [IsUltrametricDist Ω] in
 theorem transportDerivation_equivImage_of_translatesCoords (hL : IsImageField P L)
     {q : SeriesAlgHom k K (Fin n)} (hq : IsDeformation q) {x : Fin n → K} {ε : Fin n → Bool} (hT : TranslatesCoords q x ε X 1)
     (a b : Fin n) : transportDerivation (equivImage P L hL) (coeffDerivation q hq a) (equivImage P L hL (x b)) =

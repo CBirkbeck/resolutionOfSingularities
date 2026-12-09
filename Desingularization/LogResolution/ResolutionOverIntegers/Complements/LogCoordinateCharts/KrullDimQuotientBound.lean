@@ -8,10 +8,10 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K]
 theorem ringKrullDim_add_ringKrullDim_quotient_le {B : Subalgebra k K} {q q0 : Ideal B} [hq : q.IsPrime] [hq0 : q0.IsPrime] (hle : q0 ≤ q) :
     ringKrullDim (localizationAt B q0) + ringKrullDim (localizationAt B q ⧸ q0.map (toLocalization B q)) ≤ ringKrullDim (localizationAt B q) := by
   have hdim0 : ringKrullDim (localizationAt B q0) = q0.height := by
-    letI := (toLocalization B q0).toAlgebra
+    let := (toLocalization B q0).toAlgebra
     have := isLocalization_localizationAt B q0
     exact IsLocalization.AtPrime.ringKrullDim_eq_height q0 (localizationAt B q0)
-  letI := (toLocalization B q).toAlgebra
+  let := (toLocalization B q).toAlgebra
   have := isLocalization_localizationAt B q
   have hdisj : Disjoint (q.primeCompl : Set B) (q0 : Set B) :=
     Set.disjoint_left.2 fun b hb hb0 => hb (hle hb0)

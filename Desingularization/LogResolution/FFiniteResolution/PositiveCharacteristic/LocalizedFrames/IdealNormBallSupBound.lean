@@ -12,6 +12,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem spanIn_image_spanIn (i : K →ₐ[k] K') {R : Subalgebra k K} {S : Subalgebra k K'} (hRS : ∀ r ∈ R, i r ∈ S)
     (P : Set K) : spanIn S (i '' spanIn R P) = spanIn S (i '' P) := by
   unfold spanIn
@@ -22,6 +23,7 @@ theorem spanIn_image_spanIn (i : K →ₐ[k] K') {R : Subalgebra k K} {S : Subal
     exact map_mem_spanIn_image i hRS hf
   · exact Submodule.span_mono (Set.image_mono Submodule.subset_span)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_pullbackIdeal_mulIdeal (L : CommutativeAlgebraHypotheses k) (i : K →ₐ[k] K') {X : BirationalSpace k K} {X' : BirationalSpace k K'} (hX : IsNormalSeparatedVariety X)
     (hX' : IsNormalSeparatedVariety X') {R : Subalgebra k K} (hR : R ∈ X) {R' : Subalgebra k K'} (hR' : R' ∈ X')
     (hR'd : Dominates R' (R.map i)) {S : Subalgebra k K'} (hS : BirationalSubalgebras.IsLocalSubalgebra S) (hSR' : Dominates S R') (I J : IdealSheaf k K) :
@@ -41,12 +43,15 @@ theorem pullback_pullbackIdeal_mulIdeal (L : CommutativeAlgebraHypotheses k) (i 
   · rintro ⟨_, ⟨a, ha, rfl⟩, _, ⟨b, hb, rfl⟩, rfl⟩
     exact ⟨a * b, ⟨a, ha, b, hb, rfl⟩, map_mul i a b⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) : IsOpenIn X X :=
   ⟨subset_rfl, fun _ hR => L.var.pt hX hR⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem subset_of_isCoherentIdeal (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {J : IdealSheaf k K} (hJ : IsCoherentIdeal X J) :
-    ∀ R ∈ X, J R ⊆ R := fun R hR => (L.idls.at_pt (isOpenIn_self L hX) hJ hR).1
+    ∀ R ∈ X, J R ⊆ R := fun _ hR => (L.idls.at_pt (isOpenIn_self L hX) hJ hR).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_principalIdeal (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {R₀ : Subalgebra k K} (hR₀ : R₀ ∈ X) {w : SeminormPoint k K}
     (hc : w.HasCenterOn R₀) {m : K} (hm : m ∈ R₀) : idealNorm X (principalIdeal m) w = w.v m := by
   obtain ⟨⟨g, hg, e⟩, -⟩ := L.valuation_point.norm (J := principalIdeal m) hX hR₀ hc (Set.finite_singleton m) (Set.singleton_nonempty m)
@@ -54,6 +59,7 @@ theorem idealNorm_principalIdeal (L : CommutativeAlgebraHypotheses k) {X : Birat
   rw [Set.mem_singleton_iff] at hg
   rw [e, hg]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_le_of_subset {X : BirationalSpace k K} {I J : IdealSheaf k K} (hJ : ∀ R ∈ X, J R ⊆ R) (h : ∀ R ∈ X, I R ⊆ J R) (w : SeminormPoint k K) :
     idealNorm X I w ≤ idealNorm X J w := by
   unfold idealNorm
@@ -67,6 +73,7 @@ theorem idealNorm_le_of_subset {X : BirationalSpace k K} {I J : IdealSheaf k K} 
   rintro _ ⟨R, hR, hc, f, hf, rfl⟩
   exact le_csSup hb ⟨R, hR, hc, f, h R hR hf, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballSup_eq_idealNorm_of_le (C : OrderCalculus k) {j : ℕ} {F : TorusVarietyWithBoundary k K j} {s J : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J)
     {w : SeminormPoint k K} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenter F s w) {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ idealNorm F.X J w) (hr1 : r ≤ 1) :
     ballSup F s J r w = idealNorm F.X J w := by
@@ -84,6 +91,7 @@ theorem ballSup_eq_idealNorm_of_le (C : OrderCalculus k) {j : ℕ} {F : TorusVar
   · have := hle 0
     simpa [hD0] using this
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_le_ballSup (C : OrderCalculus k) {j : ℕ} {F : TorusVarietyWithBoundary k K j} {s J : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J)
     {w : SeminormPoint k K} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenter F s w) {r : ℝ} (h0 : 0 ≤ r) (hr1 : r ≤ 1) :
     idealNorm F.X J w ≤ ballSup F s J r w := by

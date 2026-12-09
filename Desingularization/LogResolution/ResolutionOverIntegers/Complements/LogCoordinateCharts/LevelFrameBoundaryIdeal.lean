@@ -22,13 +22,13 @@ theorem snoc_zero_zero {i : ℕ} : (Fin.snoc (0 : Fin i → ℤ) (0 : ℤ) : Fin
 theorem snoc_single_zero_eq_single_castSucc {i : ℕ} (b : Fin i) :
     (Fin.snoc (Pi.single b (1 : ℤ) : Fin i → ℤ) (0 : ℤ) : Fin (i + 1) → ℤ) = Pi.single b.castSucc 1 := by
   funext j; refine Fin.lastCases ?_ (fun j => ?_) j
-  · simp [Pi.single_apply, (Fin.castSucc_lt_last b).ne']
+  · simp [(Fin.castSucc_lt_last b).ne']
   · simp [Pi.single_apply, Fin.castSucc_inj]
 
 theorem snoc_zero_one_eq_single_last {i : ℕ} : (Fin.snoc (0 : Fin i → ℤ) (1 : ℤ) : Fin (i + 1) → ℤ) = Pi.single (Fin.last i) 1 := by
   funext j; refine Fin.lastCases ?_ (fun j => ?_) j
   · simp
-  · simp [Pi.single_apply, (Fin.castSucc_lt_last j).ne]
+  · simp [(Fin.castSucc_lt_last j).ne]
 
 theorem isUnitIn_mul {R : Subalgebra Λ L} {a b : L} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) :=
   ⟨R.mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact R.mul_mem ha.2.2 hb.2.2⟩

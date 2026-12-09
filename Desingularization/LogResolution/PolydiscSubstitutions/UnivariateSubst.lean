@@ -34,6 +34,7 @@ end
 section
 variable {P Q : Type u} [NormedField P] [NormedField Q] [IsUltrametricDist P] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 theorem norm_coeff_map_le_of_isIsometric {i : P →+* Q} (hi : Desingularization.LogResolution.FiberSystems.IsIsometric i) {f : PowerSeries P} {B : ℝ}
     (hf : ∀ n, ‖PowerSeries.coeff n f‖ ≤ B) : ∀ n, ‖PowerSeries.coeff n (PowerSeries.map i f)‖ ≤ B := by
   intro n
@@ -81,7 +82,7 @@ theorem coeffNormLeOne_substInvOfIsUnit {q : PowerSeries P} (hq : CoeffNormLeOne
           ∑ i : Fin (n + 1 + 1), PowerSeries.C ((fun i => if i < n + 2 then PowerSeries.substInvFun q i else 0) i.1) *
             PowerSeries.X ^ i.1 := by
         refine Finset.sum_congr rfl fun i _ => ?_
-        simp only [if_pos i.2]
+        simp only [ite_eq_left i.2]
       have hB0 : MvPowerSeries.constantCoeff
           (∑ i : Fin (n + 1 + 1), PowerSeries.C (PowerSeries.substInvFun q i.1) * PowerSeries.X ^ i.1 : PowerSeries P) = 0 := by
         rw [map_sum]

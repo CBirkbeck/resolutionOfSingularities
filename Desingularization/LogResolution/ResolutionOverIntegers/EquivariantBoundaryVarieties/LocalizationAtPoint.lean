@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Submod
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_iff_isUnit {R : Subalgebra k K} (x : R) : IsUnitIn R (x : K) ↔ IsUnit x := by
   constructor
   · intro h
@@ -16,31 +17,40 @@ theorem isUnitIn_iff_isUnit {R : Subalgebra k K} (x : R) : IsUnitIn R (x : K) �
     refine ⟨(u : R).2, hne, ?_⟩
     rw [← eq_inv_of_mul_eq_one_right e]; exact ((u⁻¹ : Rˣ) : R).2
 
+omit [FaithfulSMul k K] in
 theorem IsUnitIn.mono {R S : Subalgebra k K} (hRS : R ≤ S) {x : K} (h : IsUnitIn R x) : IsUnitIn S x :=
   ⟨hRS h.1, h.2.1, hRS h.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem IsUnitIn.mul {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x * y) :=
   ⟨mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact mul_mem hx.2.2 hy.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem IsUnitIn.inv {R : Subalgebra k K} {x : K} (h : IsUnitIn R x) : IsUnitIn R x⁻¹ :=
   ⟨h.2.2, inv_ne_zero h.2.1, by rw [inv_inv]; exact h.1⟩
 
+omit [FaithfulSMul k K] in
 @[simp] theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 :=
   ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_top {x : K} (h : x ≠ 0) : IsUnitIn (⊤ : Subalgebra k K) x := ⟨trivial, h, trivial⟩
 
+omit [FaithfulSMul k K] in
 theorem IsUnitIn.of_mul_left {R : Subalgebra k K} {x y : K} (hxy : IsUnitIn R (x * y)) (hx : x ∈ R) (hy : y ∈ R) :
     IsUnitIn R x := by
   have this : x⁻¹ = y * (x * y)⁻¹ := by
     field_simp [right_ne_zero_of_mul hxy.2.1, left_ne_zero_of_mul hxy.2.1]
   exact ⟨hx, left_ne_zero_of_mul hxy.2.1, by rw [this]; exact mul_mem hy hxy.2.2⟩
 
+omit [FaithfulSMul k K] in
 theorem dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, fun _ h => h⟩
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {R R' R'' : Subalgebra k K} (h1 : Dominates R'' R') (h2 : Dominates R' R) :
     Dominates R'' R := ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_iff {R : Subalgebra k K} : IsLocalSubalgebra R ↔ IsLocalRing R := by
   constructor
   · intro h
@@ -53,8 +63,10 @@ theorem isLocalSubalgebra_iff {R : Subalgebra k K} : IsLocalSubalgebra R ↔ IsL
     · exact Or.inl ((isUnitIn_iff_isUnit _).2 h)
     · exact Or.inr (by simpa using (isUnitIn_iff_isUnit _).2 h)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_coe_iff {R : Subalgebra k K} (x : R) : IsUnitIn R (x : K) ↔ IsUnit x := isUnitIn_iff_isUnit x
 
+omit [FaithfulSMul k K] in
 theorem spanIn_nonUnitsIn_eq {R : Subalgebra k K} (hR : IsLocalSubalgebra R) : spanIn R (nonUnitsIn R) = nonUnitsIn R := by
   have := isLocalSubalgebra_iff.1 hR
   apply Set.Subset.antisymm _ (subset_span (R := R))
@@ -74,6 +86,7 @@ theorem spanIn_nonUnitsIn_eq {R : Subalgebra k K} (hR : IsLocalSubalgebra R) : s
     have h' := (isUnitIn_iff_isUnit (r * ⟨x, a.1⟩ : R)).1 h
     exact (isUnitIn_iff_isUnit _).2 (isUnit_of_mul_isUnit_right h')
 
+omit [FaithfulSMul k K] in
 theorem mem_iff_not_isUnitIn_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) (a : A) :
     a ∈ p ↔ ¬ IsUnitIn (localizationAt A p) (a : K) := by
   constructor
@@ -88,11 +101,13 @@ theorem mem_iff_not_isUnitIn_localizationAt {A : Subalgebra k K} {p : Ideal A} (
     exact p.mul_mem_right _ ha
   · intro h; by_contra ha; exact h (isUnitIn_localizationAt ha)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_localizationAt_div {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {a b : A} (ha : a ∉ p) (hb : b ∉ p) :
     IsUnitIn (localizationAt A p) ((a : K) / b) :=
   ⟨(mem_localizationAt hp).2 ⟨a, b, hb, rfl⟩, div_ne_zero (coe_ne_zero_of_not_mem ha) (coe_ne_zero_of_not_mem hb),
     (mem_localizationAt hp).2 ⟨b, a, ha, by rw [inv_div]⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) : IsLocalSubalgebra (localizationAt A p) := by
   intro x hx
   obtain ⟨a, b, hb, rfl⟩ := (mem_localizationAt hp).1 hx
@@ -104,6 +119,7 @@ theorem isLocalSubalgebra_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp 
       push_cast; rw [sub_div, div_self (coe_ne_zero_of_not_mem hb)]] at this
   · exact Or.inl (isUnitIn_localizationAt_div hp ha hb)
 
+omit [FaithfulSMul k K] in
 theorem isLocalizationOf_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) : IsLocalizationOf A (localizationAt A p) :=
   ⟨le_localizationAt A p, fun x hx => by
     obtain ⟨a, b, hb, rfl⟩ := (mem_localizationAt hp).1 hx
@@ -113,6 +129,7 @@ noncomputable def comapMaximalIdeal {A R : Subalgebra k K} (h : A ≤ R) (hR : I
   letI := isLocalSubalgebra_iff.1 hR
   Ideal.comap (Subalgebra.inclusion h) (IsLocalRing.maximalIdeal R)
 
+omit [FaithfulSMul k K] in
 theorem mem_comapMaximalIdeal_iff {A R : Subalgebra k K} (h : A ≤ R) (hR : IsLocalSubalgebra R) (a : A) :
     a ∈ comapMaximalIdeal h hR ↔ ¬ IsUnitIn R (a : K) := by
   have := isLocalSubalgebra_iff.1 hR
@@ -120,11 +137,13 @@ theorem mem_comapMaximalIdeal_iff {A R : Subalgebra k K} (h : A ≤ R) (hR : IsL
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, ← isUnitIn_iff_isUnit]
   rfl
 
+omit [FaithfulSMul k K] in
 theorem comapMaximalIdeal_isPrime {A R : Subalgebra k K} (h : A ≤ R) (hR : IsLocalSubalgebra R) : (comapMaximalIdeal h hR).IsPrime := by
   have := isLocalSubalgebra_iff.1 hR
   show (Ideal.comap (Subalgebra.inclusion h) (IsLocalRing.maximalIdeal R)).IsPrime
   infer_instance
 
+omit [FaithfulSMul k K] in
 theorem eq_localizationAt_comapMaximalIdeal {A R : Subalgebra k K} (hR : IsLocalSubalgebra R) (hA : IsLocalizationOf A R) : R = localizationAt A (comapMaximalIdeal hA.1 hR) := by
   ext x
   rw [mem_localizationAt (comapMaximalIdeal_isPrime hA.1 hR)]
@@ -136,13 +155,16 @@ theorem eq_localizationAt_comapMaximalIdeal {A R : Subalgebra k K} (hR : IsLocal
     have hu : IsUnitIn R (b : K) := by by_contra h'; exact hb ((mem_comapMaximalIdeal_iff hA.1 hR _).2 h')
     rw [div_eq_mul_inv]; exact mul_mem (hA.1 a.2) hu.2.2
 
+omit [FaithfulSMul k K] in
 theorem mem_spec_iff {A R : Subalgebra k K} : R ∈ spec A ↔ IsLocalSubalgebra R ∧ IsLocalizationOf A R := by
   constructor
   · rintro ⟨p, hp, rfl⟩; exact ⟨isLocalSubalgebra_localizationAt hp, isLocalizationOf_localizationAt hp⟩
   · rintro ⟨hR, hA⟩; exact ⟨_, comapMaximalIdeal_isPrime hA.1 hR, eq_localizationAt_comapMaximalIdeal hR hA⟩
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := (mem_spec_iff.1 h).2.1
 
+omit [FaithfulSMul k K] in
 theorem isLocalization_atPrime_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) (h : A ≤ localizationAt A p) :
     @IsLocalization.AtPrime A _ (localizationAt A p) _ (Subalgebra.inclusion h).toRingHom.toAlgebra p hp := by
   let _ : Algebra A (localizationAt A p) := (Subalgebra.inclusion h).toRingHom.toAlgebra
@@ -155,12 +177,14 @@ theorem isLocalization_atPrime_localizationAt {A : Subalgebra k K} {p : Ideal A}
     rw [e, div_mul_cancel₀ _ (coe_ne_zero_of_not_mem hb)]
   · rw [show a = b from Subtype.ext (congrArg Subtype.val e :)]
 
+omit [FaithfulSMul k K] in
 theorem exists_isPrime_eq_localizationAt_of_mem_spec {A R : Subalgebra k K} (h : A ≤ R) (hR : R ∈ spec A) :
     ∃ (p : Ideal A) (_ : p.IsPrime), (∀ a : A, a ∈ p ↔ ¬ IsUnitIn R a) ∧ R = localizationAt A p ∧
       @IsLocalization.AtPrime A _ R _ (Subalgebra.inclusion h).toRingHom.toAlgebra p _ := by
   obtain ⟨p, hp, rfl⟩ := hR
   exact ⟨p, hp, mem_iff_not_isUnitIn_localizationAt hp, rfl, isLocalization_atPrime_localizationAt hp h⟩
 
+omit [FaithfulSMul k K] in
 theorem eq_of_mem_spec_of_isUnitIn_iff {A R R' : Subalgebra k K} (hR : R ∈ spec A) (hR' : R' ∈ spec A)
     (h : ∀ a : A, IsUnitIn R (a : K) ↔ IsUnitIn R' (a : K)) : R = R' := by
   obtain ⟨p, hp, rfl⟩ := hR
@@ -168,6 +192,7 @@ theorem eq_of_mem_spec_of_isUnitIn_iff {A R R' : Subalgebra k K} (hR : R ∈ spe
   have : p = q := Ideal.ext fun a => by rw [mem_iff_not_isUnitIn_localizationAt hp, mem_iff_not_isUnitIn_localizationAt hq, h]
   subst this; rfl
 
+omit [FaithfulSMul k K] in
 theorem existsUnique_mem_spec_dominates {A S : Subalgebra k K} (hS : IsLocalSubalgebra S) (hAS : A ≤ S) : ∃! R, R ∈ spec A ∧ Dominates S R := by
   have hp := comapMaximalIdeal_isPrime hAS hS
   have key : ∀ a : A, IsUnitIn S (a : K) ↔ IsUnitIn (localizationAt A (comapMaximalIdeal hAS hS)) (a : K) := fun a => by
@@ -192,9 +217,11 @@ theorem existsUnique_mem_spec_dominates {A S : Subalgebra k K} (hS : IsLocalSuba
     have ha : (a : K) ∈ R' := le_of_mem_spec hR' a.2
     exact ⟨fun h => IsUnitIn.mono hd.1 h, fun h => by by_contra h'; exact (hd.2 ⟨ha, h'⟩).2 h⟩
 
+omit [FaithfulSMul k K] in
 theorem self_mem_spec {R : Subalgebra k K} (hR : IsLocalSubalgebra R) : R ∈ spec R :=
   mem_spec_iff.2 ⟨hR, le_rfl, fun x hx => ⟨x, hx, 1, one_mem _, isUnitIn_one R, by rw [div_one]⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_spec_trans {A R R' : Subalgebra k K} (h1 : R ∈ spec A) (h2 : R' ∈ spec R) : R' ∈ spec A := by
   obtain ⟨-, hAR, hA⟩ := mem_spec_iff.1 h1
   obtain ⟨hR', hRR', hR⟩ := mem_spec_iff.1 h2
@@ -207,12 +234,14 @@ theorem mem_spec_trans {A R R' : Subalgebra k K} (h1 : R ∈ spec A) (h2 : R' �
   have := IsUnitIn.mul hdu (IsUnitIn.mono hRR' hu2)
   rwa [div_mul_cancel₀ _ hu2.2.1] at this
 
+omit [FaithfulSMul k K] in
 theorem mem_spec_of_le_of_le {A B R : Subalgebra k K} (hR : R ∈ spec A) (hAB : A ≤ B) (hBR : B ≤ R) : R ∈ spec B := by
   obtain ⟨hL, -, hA⟩ := mem_spec_iff.1 hR
   refine mem_spec_iff.2 ⟨hL, hBR, fun x hx => ?_⟩
   obtain ⟨a, ha, b, hb, hu, rfl⟩ := hA x hx
   exact ⟨a, hAB ha, b, hAB hb, hu, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem top_mem_spec {A : Subalgebra k K} (hA : IsFractionField A) : (⊤ : Subalgebra k K) ∈ spec A := by
   refine mem_spec_iff.2 ⟨fun x _ => ?_, le_top, fun x _ => ?_⟩
   · by_cases h : x = 0
@@ -221,9 +250,11 @@ theorem top_mem_spec {A : Subalgebra k K} (hA : IsFractionField A) : (⊤ : Suba
   · obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hA x
     exact ⟨a, ha, b, hb, isUnitIn_top hb0, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_span {A : Subalgebra k K} {S : Set K} {a y : K} (ha : a ∈ A) (hy : y ∈ span A S) :
     a * y ∈ span A S := Submodule.smul_mem _ (⟨a, ha⟩ : A) hy
 
+omit [FaithfulSMul k K] in
 theorem mem_span_of_le {A R : Subalgebra k K} (h : A ≤ R) {S : Set K} {y : K} (hy : y ∈ span A S) :
     y ∈ span R S := by
   induction hy using span_induction with
@@ -232,6 +263,7 @@ theorem mem_span_of_le {A R : Subalgebra k K} (h : A ≤ R) {S : Set K} {y : K} 
   | add x y _ _ a b => exact add_mem a b
   | smul r x _ a => exact mul_mem_span (h r.2) a
 
+omit [FaithfulSMul k K] in
 theorem mem_span_iff_of_isLocalizationOf {A R : Subalgebra k K} {S : Set K} {x : K} (hA : IsLocalizationOf A R) :
     x ∈ span R S ↔ ∃ b ∈ A, IsUnitIn R b ∧ b * x ∈ span A S := by
   constructor
@@ -257,9 +289,11 @@ theorem mem_span_iff_of_isLocalizationOf {A R : Subalgebra k K} {S : Set K} {x :
     have := mul_mem_span u.2.2 (mem_span_of_le hA.1 m)
     rwa [← mul_assoc, inv_mul_cancel₀ u.2.1, one_mul] at this
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_iff_of_isLocalizationOf {A R : Subalgebra k K} {S : Set K} {x : K} (hA : IsLocalizationOf A R) :
     (x ∈ spanIn R S ↔ ∃ b ∈ A, IsUnitIn R b ∧ b * x ∈ spanIn A S) := mem_span_iff_of_isLocalizationOf hA
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_iff_forall_mem_spec {A : Subalgebra k K} {S : Set K} {x : K} :
     x ∈ spanIn A S ↔ ∀ R ∈ spec A, x ∈ spanIn R S := by
   constructor
@@ -281,25 +315,30 @@ theorem mem_spanIn_iff_forall_mem_spec {A : Subalgebra k K} {S : Set K} {x : K} 
       obtain ⟨b, hb, u, m⟩ := (mem_span_iff_of_isLocalizationOf (isLocalizationOf_localizationAt hM.isPrime)).1 (h _ hR)
       exact absurd u <| (mem_iff_not_isUnitIn_localizationAt hM.isPrime ⟨b, hb⟩).1 (hIM (show (⟨b, hb⟩ : A) ∈ I from m))
 
+omit [FaithfulSMul k K] in
 theorem mem_iff_forall_mem_spec {A : Subalgebra k K} {x : K} : x ∈ A ↔ ∀ R ∈ spec A, x ∈ R := by
   have := mem_spanIn_iff_forall_mem_spec (A := A) (S := {1}) (x := x)
   simp only [spanIn_one, SetLike.mem_coe] at this
   exact this
 
+omit [FaithfulSMul k K] in
 theorem isFractionRing_of_isFractionField {A : Subalgebra k K} (h : IsFractionField A) : IsFractionRing A K :=
   IsFractionRing.of_field (R := A) (K := K) fun z => by
     obtain ⟨a, ha, b, hb, -, rfl⟩ := h z
     exact ⟨⟨a, ha⟩, ⟨b, hb⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem isIntegrallyClosed_of_isNormal {A : Subalgebra k K} (hF : IsFractionRing A K) (hN : IsNormal A) : IsIntegrallyClosed A :=
   (isIntegrallyClosed_iff K).2 fun {x} hx => ⟨⟨x, hN x hx⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem isNoetherianRing_and_isIntegrallyClosed_of_isNormalAffineChart [IsNoetherianRing k] {A : Subalgebra k K} (h : IsNormalAffineChart A) :
     IsNoetherianRing A ∧ IsFractionRing A K ∧ IsIntegrallyClosed A ∧ Algebra.FiniteType k A := by
   obtain ⟨hfg, hfr, hn⟩ := h
   have ft : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hfg
   exact ⟨Algebra.FiniteType.isNoetherianRing k A, isFractionRing_of_isFractionField hfr, isIntegrallyClosed_of_isNormal (isFractionRing_of_isFractionField hfr) hn, ft⟩
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_and_isNormal_of_isChartPoint [IsNoetherianRing k] {R : Subalgebra k K} (h : IsChartPoint R) : IsLocalSubalgebra R ∧ IsNormal R ∧ IsFractionField R ∧
     IsNoetherianRing R ∧ IsFractionRing R K ∧ IsIntegrallyClosed R ∧ Algebra.EssFiniteType k R := by
   obtain ⟨A, hA, p, hp, rfl⟩ := h

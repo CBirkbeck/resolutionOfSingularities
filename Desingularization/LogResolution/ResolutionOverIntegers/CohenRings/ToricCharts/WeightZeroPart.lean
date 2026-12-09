@@ -130,7 +130,7 @@ theorem mem_coordinateIdealSet_of_numBoundaryCoords_ne_zero (hs : H.s ≠ 0) : a
 
 theorem inv_mem_of_numBoundaryCoords_eq_zero (hs : H.s = 0) : (algebraMap K' K'' f)⁻¹ ∈ E := by
   have hf := H.f_eq
-  haveI : IsEmpty (Fin H.s) := by rw [hs]; infer_instance
+  have : IsEmpty (Fin H.s) := by rw [hs]; infer_instance
   rw [Finset.univ_eq_empty, Finset.prod_empty, one_mul] at hf
   have hν := isUnitIn_zpow H.ν_unit H.b₀
   have e : (algebraMap K' K'' f)⁻¹ = (algebraMap K' K'' f / H.ν ^ H.b₀)⁻¹ * (H.ν ^ H.b₀)⁻¹ := by
@@ -143,6 +143,7 @@ theorem div_mem_of_forall_mem_spanIn [FaithfulSMul Λ K''] {x F : K''} (hF : F �
     obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 (h R hR)
     rw [← ha, Subalgebra.smul_def, smul_eq_mul, mul_div_assoc, div_self hF, mul_one]; exact a.2
 
+omit [Fact (Nat.Prime p)] in
 theorem mem_weightZeroPart_away {c : K'} (hTS : InvariantChartSetting p T E r c f) (s1 : K'') : algebraMap K' K'' f ∈ weightZeroPart (K' := K') (away E s1) :=
   weightZeroPart_le_away s1 ((mem_weightZeroPart_iff (T := T)).2 ⟨hTS.f_mem, hasWeight_algebraMap f⟩)
 
@@ -174,17 +175,18 @@ theorem algebraMap_mem_span_of_map_eq_zero [FaithfulSMul Λ K''] {κ : Type u} [
   rw [hFrobeniusLiftBase.maxl] at h1
   exact hle h1
 
+omit [Fact (Nat.Prime p)] in
 theorem finiteType_weightZeroPart_away [FaithfulSMul Λ K'] [FaithfulSMul Λ K''] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms Λ) {c : K'} (hTS : InvariantChartSetting p T E r c f)
     {s1 : K''} (hs1 : s1 ∈ weightZeroPart (K' := K') E) (hs10 : s1 ≠ 0) :
     Algebra.FiniteType Λ (weightZeroPart (K' := K') (away E s1)) := by
   have hT := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.HomogeneousCoordinates.ne_zero_of_transcendental hTS.tr
-  haveI : Algebra.FiniteType Λ (weightZeroPart (K' := K') E) := finiteType_weightZeroPart hB hTS
+  have : Algebra.FiniteType Λ (weightZeroPart (K' := K') E) := finiteType_weightZeroPart hB hTS
   have hBC : weightZeroPart (K' := K') E ≤ weightZeroPart (K' := K') (away E s1) := weightZeroPart_le_away s1
-  letI : Algebra (weightZeroPart (K' := K') E) (weightZeroPart (K' := K') (away E s1)) := (Subalgebra.inclusion hBC).toRingHom.toAlgebra
-  haveI : IsScalarTower Λ (weightZeroPart (K' := K') E) (weightZeroPart (K' := K') (away E s1)) :=
+  let : Algebra (weightZeroPart (K' := K') E) (weightZeroPart (K' := K') (away E s1)) := (Subalgebra.inclusion hBC).toRingHom.toAlgebra
+  have : IsScalarTower Λ (weightZeroPart (K' := K') E) (weightZeroPart (K' := K') (away E s1)) :=
     IsScalarTower.of_algebraMap_eq fun x => rfl
-  haveI := isLocalization_away hB hT hs1 hs10 hBC
-  haveI : Algebra.FiniteType (weightZeroPart (K' := K') E) (weightZeroPart (K' := K') (away E s1)) :=
+  have := isLocalization_away hB hT hs1 hs10 hBC
+  have : Algebra.FiniteType (weightZeroPart (K' := K') E) (weightZeroPart (K' := K') (away E s1)) :=
     IsLocalization.finiteType_of_monoid_fg (Submonoid.powers (⟨s1, hs1⟩ : weightZeroPart (K' := K') E)) _
   exact Algebra.FiniteType.trans (S := weightZeroPart (K' := K') E) inferInstance inferInstance
 

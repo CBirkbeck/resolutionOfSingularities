@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {K : IntermediateField k Ω} {D : ℕ}
 
+omit [IsUltrametricDist Ω] in
 theorem coe_evalPrimitiveCoordinates (tt : Fin D → K) (θ : K) (p : MvPolynomial (Option (Fin D)) k) :
     ((evalPrimitiveCoordinates k tt θ p : K) : Ω) = MvPolynomial.aeval (fun o : Option (Fin D) => o.elim (θ : Ω) (fun i => (tt i : Ω))) p := by
   have h := MvPolynomial.comp_aeval (R := k) (f := fun o : Option (Fin D) => o.elim θ tt) K.val
@@ -17,6 +18,7 @@ theorem coe_evalPrimitiveCoordinates (tt : Fin D → K) (θ : K) (p : MvPolynomi
   rw [h2] at h
   exact AlgHom.congr_fun h p
 
+omit [IsUltrametricDist Ω] in
 theorem coe_eval_map_aeval (tt : Fin D → K) (θ : K) (P : Polynomial (MvPolynomial (Fin D) k)) :
     (((P.map (MvPolynomial.aeval tt).toRingHom).eval θ : K) : Ω) =
       (P.map (MvPolynomial.aeval (fun i => (tt i : Ω))).toRingHom).eval (θ : Ω) := by
@@ -31,6 +33,7 @@ theorem coe_eval_map_aeval (tt : Fin D → K) (θ : K) (P : Polynomial (MvPolyno
   conv_rhs => rw [Polynomial.eval_map, show (θ : Ω) = K.val.toRingHom θ from rfl, Polynomial.eval₂_at_apply]
   rfl
 
+omit [IsUltrametricDist Ω] in
 theorem eval_map_aeval_mem_adjoin (tt : Fin D → Ω) (θ : Ω) (P : Polynomial (MvPolynomial (Fin D) k)) :
     (P.map (MvPolynomial.aeval tt).toRingHom).eval θ ∈ Algebra.adjoin k (insert θ (Set.range tt)) := by
   rw [Polynomial.eval_eq_sum_range]

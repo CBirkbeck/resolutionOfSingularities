@@ -16,6 +16,7 @@ section
 variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
   (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ)
 
+omit [IsLocalRing Λ] in
 theorem principalPointDominatesCenter : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.BoundaryRegularOpen.PrincipalPointDominatesCenter Λ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.BoundaryRegularOpen.principalPointDominatesCenter
 
 theorem blowupOfInvariantOpenIsOpenInModel_of_frobeniusLiftBase (hB : FrobeniusLiftBase Λ p κ red s t φ) : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.InvariantMonomialIdeal.BlowupOfInvariantOpenIsOpenInModel Λ := by

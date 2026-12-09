@@ -9,6 +9,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_teichmuller (a : O) : WittVector.constantCoeff (WittVector.teichmuller p a) = a := by
   rw [WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero]
 
@@ -28,7 +29,7 @@ theorem v_constantCoeff_lt_one_of_mem_span (V : PerfectCompleteValuation p O) {�
 theorem v_eq_one_of_mul_eq_one (V : PerfectCompleteValuation p O) {a b : O} (h : V.v a * V.v b = 1) : V.v a = 1 := by
   refine le_antisymm (V.le_one _) ?_
   by_contra hc
-  exact absurd h (ne_of_lt (mul_lt_one_of_nonneg_of_lt_one_left (by positivity) (not_le.1 hc) (V.le_one _)))
+  exact absurd h (ne_of_lt ((mul_le_of_le_one_right (by positivity) (V.le_one _)).trans_lt (not_le.1 hc)))
 
 theorem v_eq_one_of_isUnit (V : PerfectCompleteValuation p O) {a : O} (ha : IsUnit a) : V.v a = 1 := by
   obtain ⟨u, rfl⟩ := ha
@@ -211,7 +212,7 @@ theorem v_prod_tiltCoord_pow_exponent_lt_one (V : PerfectCompleteValuation p O) 
     Finset.prod_le_one₀ (fun _ _ => zero_le) (fun _ _ => by rw [map_pow]; exact pow_le_one₀ zero_le (V.le_one _))
   have h2 : V.v (tiltCoord ix τD l₀ ^ c.C.α l₀) < 1 := by
     unfold tiltCoord
-    rw [if_pos hl₀, map_pow]
+    rw [ite_eq_left hl₀, map_pow]
     exact pow_lt_one₀ zero_le hlt (by have := c.C.α_pos l₀ (ix.hJ hl₀); omega)
   exact lt_of_le_of_lt (mul_le_of_le_one_right zero_le h1) h2
 
@@ -227,7 +228,7 @@ theorem exists_isChartLift_coord_eq_pulledCoord (V : PerfectCompleteValuation p 
   · intro a ha
     refine ⟨hR ⟨ι a, ix.hA a ha⟩, ?_⟩
     unfold UntiltPoint.seminorm
-    rw [dif_pos (hR ⟨ι a, ix.hA a ha⟩)]
+    rw [dite_eq_left (hR ⟨ι a, ix.hA a ha⟩)]
     obtain ⟨s', hs'⟩ := Ideal.Quotient.mk_surjective (D.ι ⟨ι a, ix.hA a ha⟩)
     have he : P.η ⟨ι a, hR ⟨ι a, ix.hA a ha⟩⟩ = _ := hη ⟨ι a, ix.hA a ha⟩ s' hs'
     rw [he]
@@ -236,19 +237,20 @@ theorem exists_isChartLift_coord_eq_pulledCoord (V : PerfectCompleteValuation p 
     rw [hjt l]
     unfold pulledCoord tiltCoord
     by_cases hJ : l ∈ ix.J
-    · rw [if_pos hJ, if_pos hJ]
+    · rw [ite_eq_left hJ, ite_eq_left hJ]
       obtain ⟨w, hw, hwe⟩ := hτD.1 _ (ix.hX l hJ)
       have hu := isUnit_apply_of_isUnit_mk_definingEquation hP (ix.hlam l hJ)
       refine ⟨w * Ring.inverse (j (D.C.coord (ix.m2 l))), hw.mul ?_, ?_⟩
       · rw [Ring.inverse_of_isUnit hu]; exact (hu.unit⁻¹).isUnit
       · rw [hwe, mul_assoc]
-    · rw [if_neg hJ, if_neg hJ, map_one]
+    · rw [ite_eq_right hJ, ite_eq_right hJ, map_one]
       exact ⟨_, isUnit_apply_of_isUnit_mk_definingEquation hP (ix.hu l hl hJ), (one_mul _).symm⟩
   · intro a s hs
     refine ⟨hR ⟨ι a, ix.hA a a.2⟩, ?_⟩
     rw [hjs s]
     exact (hη ⟨ι a, ix.hA a a.2⟩ _ (ix.hΦ a _ s rfl hs.symm).symm).symm
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_ringHom_definingEquation_eq_zero (ix : ProductIndexData c ι D) :
     Ideal.Quotient.mk (Ideal.span {D.C.definingEquation p}) (ix.Φ (c.C.definingEquation p)) = Ideal.Quotient.mk _ 0 := by
   have h0 : Ideal.Quotient.mk (Ideal.span {c.C.definingEquation p}) (c.C.definingEquation p) = 0 :=
@@ -325,29 +327,29 @@ theorem exists_isChartLift_isNear_chartDistance_le (V : PerfectCompleteValuation
     refine Finset.sup_le (fun l _ => ?_)
     rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SchwarzLemma.untiltNorm_congr_of_span_eq V hspc, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SchwarzLemma.untiltNorm_congr_of_span_eq V hspc]
     by_cases hJ : l ∈ ix.J
-    · have hν : c.C.logFactor l = c.C.coord l := if_pos (ix.hJ hJ)
+    · have hν : c.C.logFactor l = c.C.coord l := ite_eq_left (ix.hJ hJ)
       rw [hν, hjt l, hjt' l]
       unfold pulledCoord
-      rw [if_pos hJ, if_pos hJ]
+      rw [ite_eq_left hJ, ite_eq_left hJ]
       have hu := isUnit_apply_of_isUnit_mk_definingEquation hP (ix.hlam l hJ)
       have hu' := isUnit_apply_of_isUnit_mk_definingEquation hQ (ix.hlam l hJ)
       rw [Ring.inverse_of_isUnit hu, Ring.inverse_of_isUnit hu']
       refine (untiltNorm_sub_mul_inv_div_le_max V Q.ξ Q.dist _ _ _ _ hu hu').trans (max_le ?_ ?_)
       · have := key (ix.m1 l)
-        rwa [show D.C.logFactor (ix.m1 l) = D.C.coord (ix.m1 l) from if_pos (ix.hX l hJ)] at this
+        rwa [show D.C.logFactor (ix.m1 l) = D.C.coord (ix.m1 l) from ite_eq_left (ix.hX l hJ)] at this
       · have := key (ix.m2 l)
         rwa [hνD1 _ (ix.hlam l hJ), div_one] at this
     · by_cases hx : l ∈ c.C.xs
-      · have hν : c.C.logFactor l = c.C.coord l := if_pos hx
+      · have hν : c.C.logFactor l = c.C.coord l := ite_eq_left hx
         rw [hν, hjt l, hjt' l]
         unfold pulledCoord
-        rw [if_neg hJ, if_neg hJ, hN1 _ (isUnit_apply_of_isUnit_mk_definingEquation hP (ix.hu l hx hJ))]
+        rw [ite_eq_right hJ, ite_eq_right hJ, hN1 _ (isUnit_apply_of_isUnit_mk_definingEquation hP (ix.hu l hx hJ))]
         have := key (ix.m1 l)
         rwa [hνD1 _ (ix.hu l hx hJ)] at this
-      · have hν : c.C.logFactor l = 1 := if_neg hx
+      · have hν : c.C.logFactor l = 1 := ite_eq_right hx
         rw [hν, map_one, hN1 _ isUnit_one, div_one, hjt l, hjt' l]
         unfold pulledCoord
-        rw [if_neg hJ, if_neg hJ]
+        rw [ite_eq_right hJ, ite_eq_right hJ]
         exact le_trans ((le_div_iff₀ (hνD _)).2 (mul_le_of_le_one_right zero_le (hle1 _))) (key _)
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointSupport.PulledCoordinates

@@ -9,12 +9,13 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ�
   [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F]
   {ℓ : HenselianPointAction k v F e} {i j : 𝒜.ι} (D : ExtensionData 𝒜 ℓ i j) (hL : HasGaussPointsOverValuation k v F)
 
+omit [CompleteSpace F] [IsAlgClosed F] in
 theorem norm_lt_one_of_norm_sub_lt_one {a b : F} (h1 : ‖a - b‖ < 1) (h2 : ‖b‖ < 1) : ‖a‖ < 1 := by
   have : a = (a - b) + b := by ring
   rw [this]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt h1 h2)
 
-omit [CompleteSpace F] [IsAlgClosed F] in
+omit [CompleteSpace F] [IsAlgClosed F] [Algebra k F] [IsUltrametricDist F] in
 theorem norm_C_eq_one_of_isAdmissible {π : MvPolynomial (Fin e) (𝒜.R j) →+* F} (hπ : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) π)
     (u : 𝒜.R j) (hu : v (u : K) = 1) : ‖π (C u)‖ = 1 := by
   have hu0 : (u : K) ≠ 0 := by intro h; rw [h] at hu; simp at hu
@@ -48,6 +49,7 @@ theorem norm_evalValues_eq_one (q : MvPolynomial D.s k) (hq : v (aevalGenerators
 noncomputable def numDen (f : 𝒜.R i) : MvPolynomial D.s k × MvPolynomial D.s k :=
   ((D.gen f f.2).choose, (D.gen f f.2).choose_spec.choose)
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem numDen_spec (f : 𝒜.R i) : v (aevalGenerators D.s (numDen D f).2) = 1 ∧ (f : K) * aevalGenerators D.s (numDen D f).2 = aevalGenerators D.s (numDen D f).1 :=
   (D.gen f f.2).choose_spec.choose_spec
 
@@ -73,6 +75,7 @@ theorem extensionValue_eq_evalValues_mul_inv (π : MvPolynomial (Fin e) (𝒜.R 
 
 section
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem aevalGenerators_one : aevalGenerators (k := k) D.s 1 = 1 := map_one _
 
 noncomputable def extensionHomOfAdmissible (π : MvPolynomial (Fin e) (𝒜.R j) →+* F) (hπ : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) π) :
@@ -111,7 +114,7 @@ noncomputable def extensionMap (π : MvPolynomial (Fin e) (𝒜.R j) →+* F) : 
 
 theorem extensionMap_eq_extensionValue (π : MvPolynomial (Fin e) (𝒜.R j) →+* F) (hπ : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) π) (f : 𝒜.R i) :
     extensionMap D hL π f = extensionValue D π f := by
-  simp only [extensionMap, dif_pos hπ]; rfl
+  simp only [extensionMap, dite_eq_left hπ]; rfl
 
 noncomputable def extensionResidue (f : 𝒜.R i) : 𝒜.R j :=
   evalResidues 𝒜 D.s D.r (numDen D f).1 * ⟨((evalResidues 𝒜 D.s D.r (numDen D f).2 : 𝒜.R j) : K)⁻¹,

@@ -14,6 +14,7 @@ theorem isUnitIn_div {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : Is
   · rw [inv_div, div_eq_mul_inv]
     exact mul_mem hb.1 ha.2.2
 
+omit [FaithfulSMul k K'] in
 theorem toFun_eq_of_gaussValue_eq_of_le (w u : LocalSeminorm k K) {t : ℝ} (ht : 0 < t) {T : K'} (hT : Transcendental K T) {r : ℕ} (hr0 : 0 < r)
     {m₁ m₂ : K} (h1w : IsUnitIn w.R m₁) (h2w : IsUnitIn w.R m₂) (h1u : IsUnitIn u.R m₁) (h2u : IsUnitIn u.R m₂)
     (hrw : t ^ r * w.v m₂ = w.v m₁) (hru : t ^ r * u.v m₂ = u.v m₁) {w' u' : LocalSeminorm k K'}
@@ -53,6 +54,7 @@ theorem toFun_eq_of_gaussValue_eq_of_le (w u : LocalSeminorm k K) {t : ℝ} (ht 
   exact ((pow_left_inj₀ (mul_nonneg (u.nonneg _) (zpow_nonneg ht.le _))
     (mul_nonneg (w.nonneg _) (zpow_nonneg ht.le _)) hr0.ne').1 eu.symm)
 
+omit [IsScalarTower k K K'] [FaithfulSMul k K'] in
 theorem pow_mul_div_zpow_mem_boundaryMonoid {π₀ : IdealSheaf k K} {π' : IdealSheaf k K'} {Rc : Subalgebra k K} {Rw : Subalgebra k K'} {T : K'} (hT0 : T ≠ 0)
     {m₁ m₂ : K} (h₁ : m₁ ≠ 0) (h₂ : m₂ ≠ 0) {r : ℕ}
     (hdown : ∀ f : K, algebraMap K K' f ∈ Rw ↔ f ∈ Rc) (hπ : ∀ x ∈ π₀ Rc, algebraMap K K' x ∈ π' Rw)

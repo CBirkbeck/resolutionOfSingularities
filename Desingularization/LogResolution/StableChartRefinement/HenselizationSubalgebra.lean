@@ -31,7 +31,7 @@ theorem mem_localHenselization_of_mem_centerLocalization {B : Subalgebra k Ω} (
     f ∈ localHenselization κg w B := by
   rw [localHenselization_eq_henselValues]
   have h : κg.toSubring ≤ centerSubring w B := fun c hc => (henselValues.mem_centerSubring_iff w B c).2 (hκ c hc)
-  letI := algebraOfLE h
+  let := algebraOfLE h
   exact ⟨h, _, ⟨f, (henselValues.mem_centerSubring_iff w B f).2 hf⟩, IsPresentedFunction.overField_of_isHenselianFunctionWithResidue κg (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_apply _), rfl⟩
 
 theorem mem_localHenselization {B : Subalgebra k Ω} (hκ : ∀ c ∈ κg, c ∈ B) {f : Ω} (hf : f ∈ B) : f ∈ localHenselization κg w B :=
@@ -95,7 +95,7 @@ theorem HenselizationSubalgebra.map_mem_localHenselization_self (H : Henselizati
     (hB : ∀ f ∈ B, g f ∈ H.S) {f : Ω} (hf : f ∈ localHenselization κg (normValuation Ω) B) : g f ∈ localHenselization κg (normValuation Ω) B :=
   H.map_mem_localHenselization g hg hl hB hf
 
-omit [CompleteSpace Ω] in
+omit [CompleteSpace Ω] [IsUltrametricDist Ω] in
 theorem henselizationOver_subset_closure (w : Valuation Ω ℝ≥0) (F : IntermediateField k Ω) : henselizationOver κg w F ⊆ closure (F : Set Ω) := by
   rintro x ⟨S, y, j, hy, rfl⟩
   exact hy.1 j

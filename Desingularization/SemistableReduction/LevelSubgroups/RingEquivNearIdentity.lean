@@ -48,6 +48,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p : ℕ} [hp : Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n n' j : ℕ}
 
+omit [CharP P p] in
 theorem norm_baseCoords_le_one (T : TangentSetting p η n n' j) (i : Fin j) : ‖(T.u i : P)‖ ≤ 1 :=
   ((T.opb.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2 i)
 

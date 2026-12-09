@@ -12,9 +12,11 @@ noncomputable def mapCoeffsLinear {K' : Subfield H} (π : H →ₗ[K'] K') (d : 
 
 variable {K' : Subfield H} (π : H →ₗ[K'] K')
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma coeff_mapCoeffsLinear (d : MvPowerSeries (Fin m) H) (I : Fin m →₀ ℕ) :
     coeff I (mapCoeffsLinear π d) = ((π (coeff I d) : K') : H) := rfl
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma isRestr_mapCoeffsLinear (hπ : ∀ x, ‖π x‖ ≤ ‖x‖) {d : MvPowerSeries (Fin m) H} (hd : Desingularization.NonarchimedeanAnalysis.IsRestricted d) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (mapCoeffsLinear π d) := by
   intro ε hε
@@ -37,6 +39,7 @@ lemma norm_evalAt_mapCoeffsLinear_le {P : Subfield H} {w : Fin m → H} (hG : Af
   norm_evalAt_le hG.1 (isRestr_mapCoeffsLinear π hπ hd) (norm_nonneg _) fun I =>
     (hπ _).trans (norm_coeff_le_norm_evalAt P w hG hd hP I)
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma mapCoeffsLinear_mul (V d : MvPowerSeries (Fin m) H) (hV : ∀ I, coeff I V ∈ K') :
     mapCoeffsLinear π (d * V) = mapCoeffsLinear π d * V := by
   ext I
@@ -51,11 +54,13 @@ lemma mapCoeffsLinear_mul (V d : MvPowerSeries (Fin m) H) (hV : ∀ I, coeff I V
   rw [e, map_smul, coeff_mapCoeffsLinear, smul_eq_mul]
   exact mul_comm _ _
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma mapCoeffsLinear_sub (d e : MvPowerSeries (Fin m) H) : mapCoeffsLinear π (d - e) = mapCoeffsLinear π d - mapCoeffsLinear π e := by
   ext I
   rw [coeff_mapCoeffsLinear, map_sub, map_sub, map_sub, coeff_mapCoeffsLinear, coeff_mapCoeffsLinear]
   rfl
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma mapCoeffsLinear_eq_self (hπ1 : ∀ c : K', π c = c) (U : MvPowerSeries (Fin m) H) (hU : ∀ I, coeff I U ∈ K') :
     mapCoeffsLinear π U = U := by
   ext I
@@ -63,6 +68,7 @@ lemma mapCoeffsLinear_eq_self (hπ1 : ∀ c : K', π c = c) (U : MvPowerSeries (
   have := hπ1 ⟨_, hU I⟩
   exact congrArg Subtype.val this
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma isRestr_coe_mvPolynomial (V : MvPolynomial (Fin m) H) : Desingularization.NonarchimedeanAnalysis.IsRestricted (V : MvPowerSeries (Fin m) H) := by
   intro ε hε
   refine V.support.finite_toSet.subset fun I hI => ?_
@@ -71,6 +77,7 @@ lemma isRestr_coe_mvPolynomial (V : MvPolynomial (Fin m) H) : Desingularization.
   rw [Finset.mem_coe, MvPolynomial.mem_support_iff]
   intro h0; rw [h0, norm_zero] at h1; linarith
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalAt_coe_mvPolynomial (w : Fin m → H) (V : MvPolynomial (Fin m) H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum w (V : MvPowerSeries (Fin m) H) = MvPolynomial.eval w V := by
   rw [evalAt_eq_tsum, tsum_eq_sum (s := V.support) (fun I hI => by
@@ -84,6 +91,7 @@ end
 section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m : ℕ}
 
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma exists_eval_div_eq_of_mem_adjoinSubfield {K' : Subfield H} {w : Fin m → H} {x : H} (hx : x ∈ AffinoidFrames.adjoinSubfield K' w) :
     ∃ U V : MvPolynomial (Fin m) H, (∀ I, U.coeff I ∈ K') ∧ (∀ I, V.coeff I ∈ K') ∧
       MvPolynomial.eval w V ≠ 0 ∧ x = MvPolynomial.eval w U / MvPolynomial.eval w V := by

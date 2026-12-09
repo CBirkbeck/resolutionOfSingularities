@@ -91,7 +91,7 @@ theorem exists_isWeightedHomogeneous_zero_pow_sub_mem_span_of_isFreeConormalPres
     exact this
   · intro 𝔓 hP hf𝔓 hd hxa hJP
     rw [polynomialReduction_monomialX] at hxa
-    haveI := hP
+    have := hP
     obtain ⟨i, -, hi⟩ := Ideal.IsPrime.prod_mem_iff.1 hxa
     have hXi : (X (Sum.inl i) : MvPolynomial (Fin r ⊕ Fin N) κ) ∈ 𝔓 := hP.mem_of_pow_mem _ hi
     obtain ⟨hreg, -⟩ := isRegularLocalRing_quotient_and_isPartRegularSystemOfParameters_X red hred t hker w ψ hψ α hα g₀ h f δ₁ hg hh hpres

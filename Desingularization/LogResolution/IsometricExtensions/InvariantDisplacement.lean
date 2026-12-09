@@ -15,6 +15,7 @@ noncomputable def invariantDisplacement (Γ : Set (Fin j → Desingularization.N
 noncomputable def mapByRingEquiv (g : P ≃+* P) (δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   fun l => map (g : P →+* P) (δ l)
 
+omit [IsUltrametricDist P] in
 lemma mapPoint_mapByRingEquiv_zero (g : P ≃+* P) (δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     mapPoint (mapByRingEquiv g δ) 0 = fun l => g (mapPoint δ 0 l) := by
   rw [mapPoint_zero, mapPoint_zero]
@@ -23,6 +24,7 @@ lemma mapPoint_mapByRingEquiv_zero (g : P ≃+* P) (δ : Fin j → Desingulariza
 
 variable [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma image_map_ringHom_id (Δ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :
     ((fun δ m => map (RingHom.id P) (δ m)) '' Δ) = Δ := by
   simp [MvPowerSeries.map_id]
@@ -31,6 +33,7 @@ section
 variable (g : P ≃+* P) (hg : ∀ x, ‖g x‖ = ‖x‖) {τa : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτa : IsIntegralConstantCoeffLtOne τa)
 include hg hτa
 
+omit hg in
 lemma evalTsum_zero_map_symm_comp {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.evalTsum 0 (map (g.symm : P →+* P) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τa f)) = g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum (mapPoint τa 0) f) := by
   rw [evalTsum_zero, ← coeff_zero_eq_constantCoeff_apply, coeff_map,
@@ -84,7 +87,7 @@ theorem exists_invariantDisplacement_eq_at_zero (hinv : ExistsInverseOfIsAut.{u}
       ‖Desingularization.NonarchimedeanAnalysis.evalTsum (mapPoint σ0 0) (map (g.symm : P →+* P) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τa f)) -
           Desingularization.NonarchimedeanAnalysis.evalTsum 0 (map (g.symm : P →+* P) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τa f))‖
         = ‖Desingularization.NonarchimedeanAnalysis.evalTsum (mapPoint σ a) f - Desingularization.NonarchimedeanAnalysis.evalTsum a f‖ := fun f hf => by
-    rw [evalTsum_map_symm_comp g hg hτa hf hx0, evalTsum_zero_map_symm_comp g hg hτa hf, hpt, hpa, ← map_sub, norm_symm_apply g hg]
+    rw [evalTsum_map_symm_comp g hg hτa hf hx0, evalTsum_zero_map_symm_comp g hτa hf, hpt, hpa, ← map_sub, norm_symm_apply g hg]
   unfold invariantDisplacement
   congr 1
   ext v

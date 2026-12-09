@@ -20,8 +20,7 @@ noncomputable abbrev genTensor (pb : PowerBasis B K) : K ⊗[C] N' := pb.gen ⊗
 
 theorem exists_eq_sum_includeTensor_mul_genTensor_pow (pb : PowerBasis B K) (t : K ⊗[C] N') :
     ∃ a : Fin pb.dim → B ⊗[C] N', t = ∑ k, includeTensor C N' (a k) * genTensor C N' pb ^ (k : ℕ) := by
-  induction t using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
+  induction t using TensorProduct.inductionOn with
   | tmul u m =>
     refine ⟨fun k => pb.basis.repr u k ⊗ₜ m, ?_⟩
     conv_lhs => rw [← pb.basis.sum_repr u]

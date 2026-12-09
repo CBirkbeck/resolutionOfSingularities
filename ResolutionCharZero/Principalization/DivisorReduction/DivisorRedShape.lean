@@ -1085,7 +1085,7 @@ theorem divisorFamily_kollarRules_shape
       (emptyMarkedSeq_length T.structMap T.ideal T.mult T.boundary)
       (hshape.isSmoothDivisor_boundary_comap T hV j hj
         (emptyMarkedSeq T.structMap T.ideal T.mult T.boundary)) hcs
-  · have hcoNE : (coSupport T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hcs
+  · have hcoNE : (coSupport T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hcs
     rcases DivisorRedStep.step_structure hres hfacts L j T hV hj hO hD hcs with
       ⟨htop, hpr, hmk0, heq⟩ | ⟨hne, hb, hpr, hmk0, heq⟩
     · have hvl : (DivisorRedStep.lowerTop T j hj).Valid :=

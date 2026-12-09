@@ -11,6 +11,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] {N : ℕ} {K : Type u} [Field
 
 noncomputable def homogeneousCoordinatePolynomials (Λ : Type u) [CommRing Λ] (N : ℕ) : Fin (N + 1) → AffinePolynomialRing Λ N := Fin.cons 1 X
 
+omit [IsDomain Λ] in
 theorem homogeneousCoordinates_eq (i : Fin (N + 1)) : homogeneousCoordinates Λ N i = algebraMap (AffinePolynomialRing Λ N) (PolynomialFractionField Λ N) (homogeneousCoordinatePolynomials Λ N i) := by
   refine Fin.cases ?_ (fun j => ?_) i
   · simp [homogeneousCoordinatePolynomials]
@@ -18,11 +19,13 @@ theorem homogeneousCoordinates_eq (i : Fin (N + 1)) : homogeneousCoordinates Λ 
 
 noncomputable def evalDehomogenized : AffinePolynomialRing Λ N →ₐ[Λ] K := aeval (fun i => s i.succ / s 0)
 
+omit [IsDomain Λ] in
 theorem evalDehomogenized_homogeneousCoordinatePolynomials (hs : ∀ a, s a ≠ 0) (i : Fin (N + 1)) : evalDehomogenized s (homogeneousCoordinatePolynomials Λ N i) = s i / s 0 := by
   refine Fin.cases ?_ (fun j => ?_) i
   · simp [homogeneousCoordinatePolynomials, hs 0]
   · simp [homogeneousCoordinatePolynomials, evalDehomogenized]
 
+omit [IsDomain Λ] in
 theorem algebraMap_ne_zero_of_evalDehomogenized_ne_zero {b : AffinePolynomialRing Λ N} (hb : evalDehomogenized s b ≠ 0) : algebraMap (AffinePolynomialRing Λ N) (PolynomialFractionField Λ N) b ≠ 0 := by
   intro h
   apply hb
@@ -68,7 +71,7 @@ theorem residue_eq_div {x : PolynomialFractionField Λ N} {a b : AffinePolynomia
     (hx : x = algebraMap (AffinePolynomialRing Λ N) (PolynomialFractionField Λ N) a / algebraMap _ _ b) : residue s x = evalDehomogenized s a / evalDehomogenized s b := by
   have h : x ∈ localizationAtKernel s := ⟨a, b, hb, hx⟩
   unfold residue
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have hs := Classical.choose_spec (Classical.choose_spec h)
   exact evalDehomogenized_div_eq_of_div_eq s hs.1 hb (hs.2.symm.trans hx)
 

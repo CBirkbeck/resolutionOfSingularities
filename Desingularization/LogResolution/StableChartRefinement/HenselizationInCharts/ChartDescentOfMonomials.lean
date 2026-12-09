@@ -4,7 +4,7 @@ open scoped NNReal
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
 open Desingularization.LogResolution.PushedBall (normValuation adjoinTuple IsGaussTuple)
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
@@ -13,8 +13,8 @@ open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness D
 omit [IsUltrametricDist Ω] in
 theorem eq_of_hasPDegree_fieldRange (p : ℕ) [Fact p.Prime] [CharP Ω p] {K : IntermediateField k Ω} (ϑ : K →ₐ[k] Ω) {m n : ℕ}
     (h1 : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p K m) (h2 : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p ϑ.fieldRange n) : m = n := by
-  haveI : CharP K p := RingHom.charP K.val.toRingHom Subtype.val_injective p
-  haveI : CharP ϑ.fieldRange p := RingHom.charP ϑ.fieldRange.val.toRingHom Subtype.val_injective p
+  have : CharP K p := RingHom.charP K.val.toRingHom Subtype.val_injective p
+  have : CharP ϑ.fieldRange p := RingHom.charP ϑ.fieldRange.val.toRingHom Subtype.val_injective p
   obtain ⟨t, ht⟩ := h1
   exact (PBasisComponents.hasUniquePDegreeOfFrobeniusFinite (p := p) _ (PBasisComponents.frobeniusFiniteOfHasPDegree (p := p) _ n h2)).2 m n
     ⟨_, ValuationClosure.isPBasis_map_ringEquiv ht ϑ.equivFieldRange.toRingEquiv⟩ h2
@@ -151,7 +151,7 @@ theorem existsChartDescent_of_monomialProperties [CompleteSpace Ω] [IsAlgClosed
       (by
         rw [hcen]; intro f hf
         obtain ⟨a, ha⟩ := (isPBasis_comp_equiv e (isPBasis_coordInRing C₂ hk) ⟨f, hf⟩).exists
-        exact ⟨fun I => a I, fun I => (a I).2, by have := congrArg Subtype.val ha; rw [Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coe_sum_pMonomial_mul_pow] at this; exact this⟩)
+        exact ⟨fun I => a I, fun I => (a I).2, by have := congrArg Subtype.val ha; rw [Desingularization.LogResolution.LocalUniformizationCharts.coe_sum_pMonomial_mul_pow] at this; exact this⟩)
       (fun f hf => (Finset.mem_union.1 hf).elim
         (fun h => ⟨1, one_mem _, isUnitTimesMonomial_one, by rw [mul_one]; exact Algebra.subset_adjoin h⟩) fun h => by
           obtain ⟨f', hf', rfl⟩ := Finset.mem_image.1 h; exact hqd f' (hTg f' hf'))
@@ -198,7 +198,7 @@ theorem existsChartDescent_of_monomialProperties [CompleteSpace Ω] [IsAlgClosed
         obtain ⟨a, ha, e⟩ := hmax f ((mR f).1 hf) h1
         exact ⟨fun i => a (.inl i), fun j => a (.inr (.inl j)), fun _ => (mR _).2 (ha _), fun _ => (mR _).2 (ha _), by rw [e, sum_regularParamIndices]⟩
       valIndep := hvi
-      r_eq := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.eq_rationalRank_restrict (fun i => centerSubalgebra_le_toSubalgebra hA₀K ((mR _).2 (htR _))) hvi fun f hf f0 => by
+      r_eq := Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.eq_rationalRank_restrict (fun i => centerSubalgebra_le_toSubalgebra hA₀K ((mR _).2 (htR _))) hvi fun f hf f0 => by
         have hcl : f ∈ closure (ϑ.fieldRange : Set Ω) := by
           obtain ⟨g, hg, h, hh, -, rfl⟩ := C₂.exists_eq_div hf
           exact ϑ.fieldRange.toSubfield.topologicalClosure.div_mem (closure_mono (fun y hy => C'.mem_of_mem_centerRing hy) (h2H g hg))
@@ -206,7 +206,7 @@ theorem existsChartDescent_of_monomialProperties [CompleteSpace Ω] [IsAlgClosed
         obtain ⟨f', hf', hd⟩ := Metric.mem_closure_iff.1 hcl _ (norm_pos_iff.2 f0)
         have e : normValuation Ω f' = normValuation Ω f := Valuation.map_eq_of_sub_lt _ (by
           rw [dist_comm, dist_eq_norm] at hd; exact_mod_cast hd)
-        obtain ⟨n, hn, α, h⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.monomialValuesSpan_monomialCoords_of_algebraMap_mem_bot hk C' f' hf' (by rintro rfl; rw [map_zero] at e; exact f0 ((Valuation.zero_iff _).1 e.symm))
+        obtain ⟨n, hn, α, h⟩ := Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.monomialValuesSpan_monomialCoords_of_algebraMap_mem_bot hk C' f' hf' (by rintro rfl; rw [map_zero] at e; exact f0 ((Valuation.zero_iff _).1 e.symm))
         exact ⟨n, hn, α, by rw [← e, h]; simp only [laurentMonomial, map_prod, map_zpow₀, wx]⟩
       res_pb := fun f hf => by
         obtain ⟨a, ha, e⟩ := hsp f ((mR f).1 hf)

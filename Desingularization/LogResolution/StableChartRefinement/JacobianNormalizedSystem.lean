@@ -61,12 +61,14 @@ theorem tendsto_limUnder_of_sub_mem_pow [CompleteSpace F] {B : Type*} [CommRing 
   rw [hL.limUnder_eq]
   exact ⟨hL, hbd⟩
 
+omit [IsUltrametricDist F] in
 theorem tendsto_eval₂ {R ι : Type*} [CommRing R] (φ : R →+* F) (Q : MvPolynomial ι R) (v : ℕ → ι → F)
     (y : ι → F) (hv : ∀ i, Tendsto (fun n => v n i) atTop (𝓝 (y i))) :
     Tendsto (fun n => eval₂ φ (v n) Q) atTop (𝓝 (eval₂ φ y Q)) := by
   have := ((MvPolynomial.continuous_eval (map φ Q)).tendsto y).comp (tendsto_pi_nhds.2 hv)
   simpa [Function.comp_def, eval_map] using this
 
+omit [IsUltrametricDist F] in
 theorem tendsto_zero_of_norm_le_pow (g : ℕ → F) (θ : ℝ) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (h : ∀ n, ‖g n‖ ≤ θ ^ (n + 1)) :
     Tendsto g atTop (𝓝 0) := by
   have h2 : Tendsto (fun n : ℕ => θ ^ (n + 1)) atTop (𝓝 0) :=

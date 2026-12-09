@@ -29,7 +29,7 @@ lemma linearIndependent_map_mvPowerSeries {K L : Type*} [Field K] [Field L] (φ 
     simp only [Submodule.coe_sum, Submodule.coe_smul] at h2
     rw [← h2]
     refine Finset.sum_congr rfl fun β _ => ?_
-    simp only [c, dif_pos hi, Algebra.smul_def]
+    simp only [c, dite_eq_left hi, Algebra.smul_def]
     rfl
   have hbli : LinearIndependent K (fun β => (b β : L)) :=
     b.linearIndependent.map' W.subtype (Submodule.ker_subtype W)
@@ -129,6 +129,7 @@ lemma isIntegralSeries_aeval {m : ℕ} {y : Fin m → MvPowerSeries σ F} (hy : 
     · simp
   exact isIntegralSeries_mul h1 (isIntegralSeries_prod _ _ fun l => isIntegralSeries_pow (hy l) _) J
 
+omit [IsUltrametricDist F] in
 lemma exists_norm_coeff_eq_one {m : ℕ} {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m F} (hR : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hI : IsIntegralSeries f)
     (h1 : 1 ≤ Desingularization.NonarchimedeanAnalysis.supNorm f) : ∃ J, ‖coeff J f‖ = 1 := by
   classical
@@ -141,13 +142,13 @@ lemma exists_norm_coeff_eq_one {m : ℕ} {f : Desingularization.NonarchimedeanAn
     · refine ⟨1 / 2, by norm_num, fun J => ?_⟩
       by_contra h; push Not at h
       have : J ∈ S := by
-        simp only [S, Set.Finite.mem_toFinset, Set.mem_setOf_eq]; exact h.le
+        simp only [S, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]; exact h.le
       rw [hS] at this; simp at this
     · obtain ⟨J₀, hJ₀, hmax⟩ := S.exists_max_image (fun J => ‖coeff J f‖) hS
       refine ⟨max (1 / 2) ‖coeff J₀ f‖, max_lt (by norm_num) (hlt J₀), fun J => ?_⟩
       by_cases h : 1 / 2 ≤ ‖coeff J f‖
       · exact le_max_of_le_right
-          (hmax J (by simp only [S, Set.Finite.mem_toFinset, Set.mem_setOf_eq]; exact h))
+          (hmax J (by simp only [S, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]; exact h))
       · push Not at h; exact le_max_of_le_left h.le
   have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (le_trans (norm_nonneg _) (hδ 0)) hδ
   linarith
@@ -171,7 +172,7 @@ lemma linearIndependent_monomialProd_of_aeval {R : Type*} [CommRing R] {m : ℕ}
     rw [Algebra.smul_def, monomialProd, Finsupp.prod_pow]
   have h0 := congrArg (MvPolynomial.coeff I) (h G hG)
   simp only [G, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq',
-    if_pos hI, MvPolynomial.coeff_zero_apply] at h0
+    ite_eq_left hI, MvPolynomial.coeff_zero_apply] at h0
   exact h0
 
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
@@ -240,7 +241,7 @@ theorem norm_coeff_le_supNorm_aeval_map {m : ℕ} (y : Fin m → Desingularizati
   have hc₁ : c₁ ≠ 0 := MvPolynomial.mem_support_iff.1 hI₁s
   set G' := c₁⁻¹ • G
   have hG'c : ∀ J, MvPolynomial.coeff J G' = c₁⁻¹ * MvPolynomial.coeff J G := fun J =>
-    MvPolynomial.coeff_smul _ _ _
+    AddMonoidAlgebra.coeff_smul_apply _ _ _
   have hG'1 : ∀ J, ‖MvPolynomial.coeff J G'‖ ≤ 1 := fun J => by
     rw [hG'c, norm_mul, norm_inv]
     by_cases hJ : J ∈ G.support

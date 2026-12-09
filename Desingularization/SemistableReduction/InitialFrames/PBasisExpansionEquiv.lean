@@ -54,6 +54,7 @@ lemma charP_coeffField [CharP k p] [Fact p.Prime] : CharP Y.T.K' p := by
   rw [CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)]
   exact Subtype.ext (by simp)
 
+omit [IsUltrametricDist P] in
 lemma exists_ne_zero_norm_lt {H : Type u} [NormedField H] (T : G.E →+* H) (hT : ∀ x, ‖T x‖ = ‖x‖) (hb : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) :
     ∀ ε : ℝ, 0 < ε → ∃ c : H, c ≠ 0 ∧ ‖c‖ < ε := by
   intro ε hε
@@ -63,6 +64,7 @@ lemma exists_ne_zero_norm_lt {H : Type u} [NormedField H] (T : G.E →+* H) (hT 
   refine ⟨T (G.ψ (algebraMap P G.O a)), fun h0 => ?_, by rw [hn]; linarith⟩
   rw [h0, norm_zero] at hn; linarith
 
+omit [IsUltrametricDist P] in
 lemma charP_of_ringHom [CharP k p] [Fact p.Prime] {H : Type u} [Field H] (T : G.E →+* H) : CharP H p := by
   have := charP_extensionField (k := k) G
   rw [CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime), ← map_natCast T, CharP.cast_eq_zero, map_zero]

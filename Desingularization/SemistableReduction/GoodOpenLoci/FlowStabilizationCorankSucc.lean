@@ -42,6 +42,7 @@ open Desingularization.SemistableReduction.FormalFlows.PushedInductionDatum Desi
 section
 variable {k κ : Type u} [Field k] [Desingularization.PerfectBaseField k] [Field κ] [Algebra k κ] [IsAlgClosed κ]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem flowStabilizationCorankSucc_of_chartOfCorankInduction (hExistsChartOfCorankInduction : ExistsChartOfCorankInduction.{u}) (hTP : ExistsTowerOfNonTightLetters k κ) (hExistsInductionDatum : ExistsInductionDatumAtPushedValuation k (Desingularization.AbsorbingWords.RealHahnSeries κ))
     (hExistsLaterInductionDatum : ExistsLaterInductionDatum k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hStableChartAtExtendedField : StableChartAtExtendedField k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hTightTranslationRing : TightTranslationRingConditions k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hNonTightBallMoves : NonTightTranslationBallMoves k (Desingularization.AbsorbingWords.RealHahnSeries κ))
     (hTo : ExistsToricRefinementForAxes k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hPreservedByToricRefinements : PreservedByToricRefinements k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (hBack : ExistsDescentChartOfLaterExtension.{u})
@@ -65,7 +66,7 @@ theorem flowStabilizationCorankSuccHahn_of_chartOfCorankInduction (hExistsChartO
   intro k κ _ _ _ _ _ p _ _ hrk
   obtain ⟨hB, hC⟩ := Desingularization.SemistableReduction.EquivariantActions.largeAndComplete k κ p hrk
   have := hC
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hw : ∀ c : k, c ≠ 0 → normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c) = 1 := fun c hc =>
     NNReal.eq (by simpa using hB.triv c hc)
   have hFE : FamiliesExtendToGaussExtensions k (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.SemistableReduction.EquivariantActions.familiesExtendToGaussExtensions k _

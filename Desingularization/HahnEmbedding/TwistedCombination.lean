@@ -14,7 +14,7 @@ lemma coeff_additiveComp_monomial_add (j : ℕ) (c : κ) (b : κ[X]) (k : ℕ) :
 lemma coeff_additiveComp_monomial_of_lt (j : ℕ) (c : κ) (b : κ[X]) {k : ℕ} (h : k < j) :
     (additiveComp p (monomial j c) b).coeff k = 0 := by
   rw [additiveComp, sum_monomial_index _ _ (by simp), mul_assoc, coeff_C_mul, coeff_X_pow_mul',
-    if_neg h.not_ge, mul_zero]
+    ite_eq_right h.not_ge, mul_zero]
 
 def DegreeLT {ι : Type*} (d : ℕ) (χ : ι → κ[X]) : Prop := ∀ i k, d ≤ k → (χ i).coeff k = 0
 
@@ -61,6 +61,7 @@ end
 
 variable [IsAlgClosed κ] {σ : Type*} [Fintype σ] [DecidableEq σ]
 
+omit [CharP κ p] in
 lemma exists_eq_pow_pow (d : ℕ) (x : κ) : ∃ y, x = y ^ p ^ d :=
   (IsAlgClosed.exists_pow_nat_eq x (pow_pos hp.out.pos d)).imp fun _ h => h.symm
 
@@ -72,6 +73,7 @@ omit [IsAlgClosed κ] in
 lemma natDegree_le_of_degreeLT_succ {ι : Type*} {d : ℕ} {χ : ι → κ[X]} (h : DegreeLT (d + 1) χ) (i : ι) :
     (χ i).natDegree ≤ d := natDegree_le_iff_coeff_eq_zero.2 fun k hk => h i k hk
 
+omit [CharP κ p] in
 lemma exists_coeff_eq_pow_sum_of_degreeLT {P : (σ ⊕ σ → κ[X]) → Prop} {ψ : σ → σ ⊕ σ → κ[X]} {D : σ → ℕ} {a : Matrix σ σ κ}
     (h : HasInvertibleLeadingMatrix p P ψ D a) (hm : ∀ ψ' D' a', HasInvertibleLeadingMatrix p P ψ' D' a' → ∑ l, D l ≤ ∑ l, D' l)
     {χ : σ ⊕ σ → κ[X]} (hχ : P χ) {d : ℕ} (hd : DegreeLT (d + 1) χ) :
@@ -101,6 +103,7 @@ lemma exists_coeff_eq_pow_sum_of_degreeLT {P : (σ ⊕ σ → κ[X]) → Prop} {
     · subst e; simpa using hw i
     · simpa [e, Matrix.updateRow_ne e] using h.2.2.2 m i
 
+omit [IsAlgClosed κ] in
 lemma degreeLT_of_degreeLT_succ_of_coeff_eq_zero {ι : Type*} {d : ℕ} {χ : ι → κ[X]} (h : DegreeLT (d + 1) χ) (h' : ∀ i, (χ i).coeff d = 0) :
     DegreeLT d χ := fun i k hk => hk.eq_or_lt.elim (fun e => e ▸ h' i) (h i k)
 
@@ -160,7 +163,7 @@ theorem exists_charAnnihilator_generators_isUnit_leadingCoeff (Z : Set (σ ⊕ �
       induction d with
       | zero =>
         intro χ _ h0
-        have : χ = 0 := funext fun i => Polynomial.ext fun k => h0 i k (Nat.zero_le _)
+        have : χ = 0 := funext fun i => AddMonoidAlgebra.ext <| Finsupp.ext fun k => h0 i k (Nat.zero_le _)
         rw [this]; exact zero_mem _
       | succ d ih =>
         intro χ hχ hd

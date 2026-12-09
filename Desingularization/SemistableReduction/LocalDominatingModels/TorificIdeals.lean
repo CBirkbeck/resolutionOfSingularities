@@ -7,13 +7,16 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b r : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ X₁ X₂ X₃ : Desingularization.LogRegularModels.IdealSheaf k B.K} {d : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem weightIdeal_subset (R : Subalgebra k B.K) (l : ℕ) : weightIdeal i μ l R ⊆ R :=
   fun f hf => mem_of_mem_span_of_subset (by intro _ h; exact h.1) f hf
 
+omit [Desingularization.PerfectBaseField k] in
 theorem torificIdeal_subset (R : Subalgebra k B.K) : torificIdeal i μ M R ⊆ R := fun f hf =>
   mem_of_mem_span_of_subset (by rintro _ ⟨a, ha, rfl⟩; exact prod_mem fun l _ => weightIdeal_subset R _ (ha l)) f hf
 
-theorem exists_monomials_span_torificIdeal (L : LocalAlgebraInputs k) (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i μ N)
+omit [Desingularization.PerfectBaseField k] in
+theorem exists_monomials_span_torificIdeal (_ : LocalAlgebraInputs k) (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i μ N)
     (m : IsWallModelSequence A B i μ M a b Ξ X₁ X₂ X₃ d r) {u : B.Point} {w : A.Point} {R₀ R₁ R' R'' : Subalgebra k B.K}
     (t : WallCenterData A B i μ M a b Ξ X₁ X₂ X₃ r u w R₀ R₁ R' R'')
     (hcond : u.v μ = 1 ∨ ∃ s, A.IsStable s ∧ Ξ = pullAlong i A.space s ∧ IsLogRegularAtCenterOnBlowup A.F s w) :
@@ -56,6 +59,7 @@ theorem exists_monomials_span_torificIdeal (L : LocalAlgebraInputs k) (C : NormC
     · rw [span_le]; rintro _ ⟨q, hq, rfl⟩
       exact subset_span (subset_span ⟨q, fun l => (hq l (Finset.mem_univ _)).1, rfl⟩)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogBlowupPoint_of_wallCenterData (L : LocalAlgebraInputs k) (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i μ N)
     (m : IsWallModelSequence A B i μ M a b Ξ X₁ X₂ X₃ d r) {u : B.Point} {w : A.Point} {R₀ R₁ R' R'' : Subalgebra k B.K}
     (t : WallCenterData A B i μ M a b Ξ X₁ X₂ X₃ r u w R₀ R₁ R' R'')
@@ -77,6 +81,7 @@ theorem isLogBlowupPoint_of_wallCenterData (L : LocalAlgebraInputs k) (C : NormC
     exact mul_mem_monomials (pow_mem_monomials h1m hgm d) (hT₀ hy)
   exact C.lb.mono m.s2.1 m.s3.1 t.hu t.c2 t.c3 t.d32 hTm hic
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isSlice_of_isWallModelSequence (L : LocalAlgebraInputs k) (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i μ N) (hM : 0 < M)
     (m : IsWallModelSequence A B i μ M a b Ξ X₁ X₂ X₃ d r) : IsSlice A B i μ M a b Ξ r := by
   refine ⟨m.sr, fun u w ws => ?_⟩

@@ -10,11 +10,11 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 
 theorem forallDescentLevel_sameBlock_and_norm_eq_displacement {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p] (hDE : ExistsDeckExtensionToLevelField k p)
     (hST : TaylorProperties k p .top) (hFibersPermutedByIsometries : IsometriesPermuteFibersOfSeparatingBasis k p) (hUU : FiberSystems.RingHomUniqueAndDisplaced.{u} p) (hUE : FiberSystems.IsometryExtends.{u}) :
-    ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ _ _ _ hj} _ _ Y => DeckTransformProperties Y.S₀ hj →
+    ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ _ hj} _ _ _ Y => DeckTransformProperties Y.S₀ hj →
       ∀ δ₀ a, IsDeckTransformation Y.S₀ hj δ₀ → IsDeckDisplacementValue Y δ₀ a → SameBlock Y.S hj 0 a ∧ ‖a‖ = displacement δ₀ := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hv hF hsj Y hsF heF hkap hS₀ δ₀ a hδ hval
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.T.big.sph
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.T.big.sph
   obtain ⟨d, hd⟩ := hDE K P v G η n t s e' j hj hv hF hsj Y hsF heF hkap hS₀ δ₀ hδ
   have hST' := hST K P v G η n t s e' j hj hv hF hsj Y hsF heF hkap
   have hT : TaylorExpansionProperties Y := ⟨hST'.1, hST'.2.1, hST'.2.2⟩

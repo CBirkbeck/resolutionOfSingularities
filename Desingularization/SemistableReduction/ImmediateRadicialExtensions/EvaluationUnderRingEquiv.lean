@@ -23,6 +23,7 @@ lemma ev_comp {τ σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydi
   funext a
   exact Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.evalTsum_comp hτ hx (hσ.hasBoundedCoeffs a)
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma ev_X {x : Fin j → Q} : Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.evalAtTuple (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q)) x = x := by
   funext m
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.evalAtTuple, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
@@ -30,12 +31,15 @@ lemma ev_X {x : Fin j → Q} : Desingularization.NonarchimedeanAnalysis.Polydisc
 variable (g : Q ≃+* Q) (hg : ∀ x, ‖g x‖ = ‖x‖)
 include hg
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma norm_ringEquiv_symm_apply : ∀ x, ‖g.symm x‖ = ‖x‖ := fun x => by rw [← hg, RingEquiv.apply_symm_apply]
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma inD_ringEquiv_apply {x : Fin j → Q} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => g (x m) := fun m => by
   rw [hg]
   exact hx m
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma inD_ringEquiv_symm_apply {x : Fin j → Q} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => g.symm (x m) := fun m => by
   rw [norm_ringEquiv_symm_apply g hg]
   exact hx m
@@ -50,6 +54,7 @@ lemma ev_map_ringEquiv {σ : Fin j → Desingularization.NonarchimedeanAnalysis.
   funext m
   exact evalAt_map_ringEquiv g hg hx (hσ.hasBoundedCoeffs m)
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma isIntegral_map_ringEquiv {σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hσ : Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.IsIntegralConstantCoeffLtOne σ) : Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.IsIntegralConstantCoeffLtOne fun a => map (g : Q →+* Q) (σ a) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.isIntegralConstantCoeffLtOne_map (g : Q →+* Q) hg hσ
 

@@ -10,6 +10,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
+omit [CompleteSpace Ω] in
 theorem existsSmallSolution [IsAlgClosed Ω] [Fact p.Prime] (hB : LargeField k Ω) (hga : IsGaussTuple (normValuation Ω) K.val a 1) (Y : PushedEmbedding X) :
     ExistsSmallSolution Y := by
   intro t
@@ -34,6 +35,7 @@ theorem existsSmallSolution [IsAlgClosed Ω] [Fact p.Prime] (hB : LargeField k �
   rw [NormalizedParameterBounds.evalAdditiveSystem_eq_sum_add_sum, Finset.sum_congr rfl fun j _ => e1 j, Finset.sum_congr rfl fun j _ => e2 j]
   exact hs l
 
+omit [CompleteSpace Ω] in
 theorem existsSmallSolutionSymm [IsAlgClosed Ω] [Fact p.Prime] (hB : LargeField k Ω) (hga : IsGaussTuple (normValuation Ω) K.val a 1) (Y : PushedEmbedding X) :
     ExistsSmallSolutionSymm Y := by
   intro t

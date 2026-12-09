@@ -8,7 +8,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 namespace LocalHenselizationBoundary
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
-theorem norm_apply_le_max_norm_sub {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (hπ : ∀ f : S, ‖π f - f‖ < 1) (f : S) :
+theorem norm_apply_le_max_norm_sub {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (_ : ∀ f : S, ‖π f - f‖ < 1) (f : S) :
     ‖π f‖ ≤ max ‖π f - f‖ ‖(f : Ω)‖ := by
   calc ‖π f‖ = ‖(π f - (f : Ω)) + (f : Ω)‖ := by rw [sub_add_cancel]
     _ ≤ _ := IsUltrametricDist.norm_add_le_max _ _
@@ -44,11 +44,11 @@ theorem exists_apply_comp_eq_of_isHenselianFunctionWithResidue [CompleteSpace Ω
       refine ⟨p, X j, by simp, fun τ hτ y' hy' => ?_⟩
       have hex : ∃ y', p.IsHenselSolution τ y' := ⟨y', hy'⟩
       have e : hex.choose = y' := (hSol p τ hτ).unique hex.choose_spec hy'
-      simp only [G, dif_pos hex, e, eval₂_X]
+      simp only [G, dite_eq_left hex, e, eval₂_X]
     have hv : G σ₀ = y j := by
       have hex : ∃ y', p.IsHenselSolution σ₀ y' := ⟨y, hy⟩
       have e : hex.choose = y := (hSol p σ₀ hσ).unique hex.choose_spec hy
-      simp only [G, dif_pos hex, e]
+      simp only [G, dite_eq_left hex, e]
     have h1 := (hL L C A I G (p.y₀ j) σ₀ hG (fun z => by
       have : (σ z : Ω) ∈ (S : Set Ω) := (σ z).2
       rw [hS] at this; exact this) hσ.2).1

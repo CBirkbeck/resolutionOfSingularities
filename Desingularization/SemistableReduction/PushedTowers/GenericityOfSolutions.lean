@@ -11,8 +11,8 @@ open Desingularization.SemistableReduction.FormalFlows.StableToricRefinement.Con
 theorem genericityOfSolutions : GenericityOfSolutions (X := X) (Y := Y) := by
   intro Z D J R₀ A₀ hH t _ht g hG s τ hsys
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hGa, hp, hch, -⟩ := id hH
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
+  have : Fact p.Prime := ⟨hp⟩
+  have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   have hGK : IsGaussTuple (normValuation Ω) K.val a 1 := isGaussTuple_mono (le_sup_left.trans le_sup_left) hGa
   obtain ⟨hi, hg, hu, hb⟩ := hG
   have ga : ∀ i, g (a i) = a i := fun i => by

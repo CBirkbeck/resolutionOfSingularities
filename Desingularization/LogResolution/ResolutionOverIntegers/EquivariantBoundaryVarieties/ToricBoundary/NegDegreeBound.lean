@@ -6,8 +6,10 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} (G : TorusGrading k K j)
 
+omit [FaithfulSMul k K] in
 theorem negDegreeBound_zero : negDegreeBound G (0 : HomogeneousDirectSum G) = 0 := by classical simp [negDegreeBound]
 
+omit [FaithfulSMul k K] in
 theorem negDegreeBound_coeff_le_sum (q0 : MvPolynomial (Fin j) (HomogeneousDirectSum G)) (m : Fin j →₀ ℕ) :
     negDegreeBound G (q0.coeff m) ≤ ∑ m' ∈ q0.support, negDegreeBound G (q0.coeff m') := by
   by_cases hm : m ∈ q0.support
@@ -17,6 +19,7 @@ theorem negDegreeBound_coeff_le_sum (q0 : MvPolynomial (Fin j) (HomogeneousDirec
 theorem laurentMonomial_expToDegree (m : Fin j →₀ ℕ) : (laurentMonomial (expToDegree m) : RationalFunctionField K j) = ∏ i, torusVar i ^ m i := by
   simp [laurentMonomial, expToDegree, zpow_natCast]
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_eval₂_coaction_homogeneousDirectSum (q0 : MvPolynomial (Fin j) (HomogeneousDirectSum G)) (h : q0.eval₂ (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.coaction G) torusVar = 0) : q0 = 0 := by
   classical
   set M := ∑ m ∈ q0.support, negDegreeBound G (q0.coeff m) with hM

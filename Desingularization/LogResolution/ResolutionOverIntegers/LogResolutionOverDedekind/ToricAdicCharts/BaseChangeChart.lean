@@ -14,6 +14,7 @@ variable {Λ : Type u} [CommRing Λ] {K K' : Type u} [Field K] [Algebra Λ K] [F
   (hToricFPairFlat : ToricFPairFlatOverMonoidAlgebra.{u} p) (hCN : AdicCompletionNoetherian.{u}) (hRP : FormallyEtaleOfRelativelyPerfect.{u, u} p) (hCR : AdicCompletionIsRelativelyPerfect.{u} p)
   (hFL : FormallyEtaleOfFormallyEtaleModNilpotent.{u, u, u})
 
+omit [Fact (Nat.Prime p)] in
 theorem appendZeroSubmonoidHom_uniformizerExponent : (appendZeroSubmonoidHom hQ T.T.α : Q') = ⟨Fin.append α 0, hα'⟩ := Subtype.ext (by rw [coe_appendZeroSubmonoidHom_apply, T.hα])
 
 noncomputable def baseChangeChart :
@@ -43,7 +44,7 @@ theorem quotientToBaseChangeQuotient_mk (s : T.S) : quotientToBaseChangeQuotient
 noncomputable def tensorToChartQuotient : MonoidAlgebraTensor T hQ →+* _ ⧸ Ideal.span {(baseChangeChart T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL).boundaryEquation} :=
   tensorLift T hQ ((Ideal.Quotient.mk _).comp (monoidAlgebraLift (baseChangeChart T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL).χ))
     ((quotientToBaseChangeQuotient T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL).comp T.O.ι) (fun q => by
-      letI := algebraMonoidAlgebra T.T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
+      let := algebraMonoidAlgebra T.T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
       simp only [RingHom.comp_apply]
       rw [monoidAlgebraLift_single, show chartMonomialHom T (Multiplicative.ofAdd q) = ⟨unitMonomial e (q : Fin r → ℤ), T.emem q q.2⟩ from rfl,
         T.echi q, quotientToBaseChangeQuotient_mk]

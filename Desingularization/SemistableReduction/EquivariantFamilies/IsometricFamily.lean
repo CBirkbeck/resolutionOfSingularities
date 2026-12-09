@@ -80,7 +80,7 @@ noncomputable def familyOfIsometric (E : IntermediateField k (Desingularization.
     · change ‖a j‖ ≤ 1
       have := hG.1 j
       change ‖a j‖₊ = 1 at this
-      rw [← coe_nnnorm, this]; simp
+      rw [← coe_nnNorm, this]; simp
     · have h1 := hG.2 f m
       simp only [Pi.one_apply, one_pow, Finset.prod_const_one, mul_one] at h1
       change ‖(K.val (f.coeff m))‖₊ ≤ ‖MvPolynomial.eval₂ (K.val : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ) a f‖₊ at h1

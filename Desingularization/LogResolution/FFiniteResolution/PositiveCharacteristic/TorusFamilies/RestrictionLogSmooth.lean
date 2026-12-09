@@ -186,8 +186,8 @@ theorem logSmooth_and_rationalAt_restrict_of_isUnit (hBase : SubalgebraSpecPrope
   obtain ⟨a, ha⟩ := exists_isUnitIn_det_logJacobianRows hBase hPowerSeriesMapProperties hRL C (wordExpansion [A.c.tor, q]).τ τ₀ hτ₀T g' hg'nc
     (fun f => by rw [hg', hτ]) hrow (restrictedRowInclusion ξ C) (restrictedRowInclusion_injective ξ C)
   have hdd := isUnitIn_residueImage_det_restrictedRows hRξ ρ C hmemR (wordExpansion [A.c.tor, q]).τ (wordExpansion [t', q']).τ (wordVarEquiv h₁ h₂) H hrow a ha
-  haveI := Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.essFiniteType_of_isPoint hBase hRpt
-  haveI := Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.essFiniteType_of_isPoint hBase hR'pt
+  have := Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.essFiniteType_of_isPoint hBase hRpt
+  have := Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.essFiniteType_of_isPoint hBase hR'pt
   have htr := hasPDegree_residue_of_closureIdeal_eq hBase hRegularParameterProperties C hE hC hξs hclE ρ hρ
   have hone : (1 : K') ∈ monomials (restrictIdeal A.space ρ φ) (residueImage ρ R) :=
     ⟨(residueImage ρ R).one_mem, one_ne_zero, by rw [radicalIn_singleton_one]; exact hπ'R⟩
@@ -209,18 +209,18 @@ theorem logSmooth_and_rationalAt_restrict_of_isUnit (hBase : SubalgebraSpecPrope
       add_assoc]
   · rintro (⟨j, hj⟩ | j | j)
     · have hε : restrictedRowIsBoundary ξ C (Sum.inl ⟨j, hj⟩) = true := rfl
-      rw [if_pos hε]
+      rw [ite_eq_left hε]
       have hx : restrictedCoords ρ C (Sum.inl ⟨j, hj⟩) = ρ ⟨C.e j, hRξ (hmemR.1 j)⟩ := extendByZero_coe ρ ⟨_, _⟩
       refine ⟨restrictedCoords ρ C (Sum.inl ⟨j, hj⟩), ?_, 1, hone, (div_one _).symm⟩
       rw [hx]
       exact residueMap_mem_monomials_restrictIdeal hBase hVar hIdealSheafProperties hCB hRB hX A.F.π φ hπ hφI hξ hρ hcut hR' ⟨hRX, hRξ, hdom⟩ (hφ.2 R hRX)
         ⟨C.e j, hRξ (hmemR.1 j)⟩ (hMono j) (residueMap_ne_zero_of_isUnitIn hρ hj)
     · have hε : restrictedRowIsBoundary ξ C (Sum.inr (Sum.inl j)) = false := rfl
-      rw [if_neg (by rw [hε]; exact Bool.false_ne_true)]
+      rw [ite_eq_right (by rw [hε]; exact Bool.false_ne_true)]
       have hx : restrictedCoords ρ C (Sum.inr (Sum.inl j)) = ρ ⟨C.y j, hRξ (hmemR.2.1 j)⟩ := extendByZero_coe ρ ⟨_, _⟩
       rw [hx]; exact residueMap_mem_residueImage ρ _ (hmemR.2.1 j)
     · have hε : restrictedRowIsBoundary ξ C (Sum.inr (Sum.inr j)) = false := rfl
-      rw [if_neg (by rw [hε]; exact Bool.false_ne_true)]
+      rw [ite_eq_right (by rw [hε]; exact Bool.false_ne_true)]
       have hx : restrictedCoords ρ C (Sum.inr (Sum.inr j)) = ρ ⟨C.W j, hRξ (hmemR.2.2 j)⟩ := extendByZero_coe ρ ⟨_, _⟩
       rw [hx]; exact residueMap_mem_residueImage ρ _ (hmemR.2.2 j)
   · simpa only [hτ'] using hdd

@@ -24,7 +24,7 @@ theorem toricChartGaussNormSupermultiplicative_of_hypotheses (Λ : Type u) [Comm
       rw [← hprod]
       exact mul_ne_zero (hne s h hE x0 hx0) (hne s' h' hE' y0 hy0)
     obtain ⟨q, hq⟩ : s''.Nonempty := by
-      rw [Finset.nonempty_iff_ne_empty]
+      rw [← Finset.ne_empty_iff_nonempty]
       rintro rfl
       exact h0 (by simp)
     refine ⟨q, hq, ?_⟩
@@ -32,11 +32,11 @@ theorem toricChartGaussNormSupermultiplicative_of_hypotheses (Λ : Type u) [Comm
     nlinarith [hle x0 (hE.1 hx0), hle y0 (hE'.1 hy0), hpos x0 (hE.1 hx0), hpos y0 (hE'.1 hy0)]
   · have hN : unitMonomial e α ∈ nonUnitsIn (localizationAt A P) := ⟨hQR α T.αint.1, hu⟩
     obtain ⟨z, hz, hBoundaryPrime, φ, hloc, hflat, hcomp⟩ := existsFlatLocalMapToToricChart Λ p κ red ee m sb t ph hB K A Q e α T _ hR hN
-    letI := algebraMonoidAlgebra T.T.toToricFPair
+    let := algebraMonoidAlgebra T.T.toToricFPair
     have H := hC p Q T.S T.T z hBoundaryPrime
-    letI : Algebra A (localizationAt A P) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P)).toRingHom.toAlgebra
-    haveI : IsLocalization.AtPrime (localizationAt A P) P := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalization_atPrime_localizationAt hP (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P)
-    haveI : IsLocalRing (localizationAt A P) := IsLocalization.AtPrime.isLocalRing (localizationAt A P) P
+    let : Algebra A (localizationAt A P) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P)).toRingHom.toAlgebra
+    have : IsLocalization.AtPrime (localizationAt A P) P := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalization_atPrime_localizationAt hP (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P)
+    have : IsLocalRing (localizationAt A P) := IsLocalization.AtPrime.isLocalRing (localizationAt A P) P
     have hchi : ∀ q : Q, φ ⟨unitMonomial e q, hQR q q.2⟩ = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial ULiftInt.{u} Q (LocalizationQuotient z T.T.definingElement) q := by
       intro q
       rw [hcomp ⟨unitMonomial e q, T.emem q q.2⟩ (hQR q q.2) _ (T.echi q), MonomialIdealExpansion.monomial_localizationQuotient, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial,

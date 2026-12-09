@@ -7,6 +7,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [Algebra Λ Kh] [Algebra K Kh]
   [IsScalarTower Λ K Kh] [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] [Algebra Λ (WittVector p O)]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_generators_mvPolynomialEvalCoords (hB : ChartAxioms Λ) {W : PointSpace Λ Kh} {J : IdealSheaf Λ Kh} (hJ : IsCoherentIdeal W J) (A : Subalgebra Λ K) {n : ℕ}
     (z : Fin n → Kh) {D : Kh} (hD : D ∈ adjoinCoords A z) (hD0 : D ≠ 0) (hch : IsNormalAffineChart (away (adjoinCoords A z) D))
     (hsub : spec (away (adjoinCoords A z) D) ⊆ W) :

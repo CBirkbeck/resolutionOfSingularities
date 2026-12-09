@@ -35,7 +35,7 @@ theorem parameter_ne_zero (Y : PushedEmbedding X) : Y.u ≠ 0 := by
   rw [Fin.append_left, Fin.append_left] at h
   simp only [Matrix.cons_val_zero] at h
   have : ‖Y.u‖₊ = Y.ru := h
-  intro h0; rw [h0, nnnorm_zero] at this; exact Y.ru_pos.ne this
+  intro h0; rw [h0, nnNorm_zero] at this; exact Y.ru_pos.ne this
 
 theorem nnnorm_restrictQ_eq_one_of_norm_eq_one (Y : PushedEmbedding X) (hY : PushedEmbeddingSpec Y) {e : Ω} (he : e ∈ X.C₃.R) (heK : e ∈ K) (he1 : ‖e‖ = 1) :
     ‖restrictQ Y ⟨e, heK⟩‖₊ = 1 := by
@@ -89,7 +89,7 @@ theorem exists_monomialChart_hasMonomialDenominatorsOver (hw : ∀ c : k, c ≠ 
   have hsR3 : ∀ z ∈ s, z ∈ X.C₃.R := fun z hz => hBR z (by rw [← hs]; exact Algebra.subset_adjoin hz)
   have hsK : ∀ z ∈ s, z ∈ K := fun z hz => mem_of_mem_localRing X.C₃ (hsR3 z hz)
   let gq : Ω → Ω := fun z => if h : z ∈ K then restrictQ Y ⟨z, h⟩ else 0
-  have hgq : ∀ z (h : z ∈ K), gq z = restrictQ Y ⟨z, h⟩ := fun z h => dif_pos h
+  have hgq : ∀ z (h : z ∈ K), gq z = restrictQ Y ⟨z, h⟩ := fun z h => dite_eq_left h
   have hxK : ∀ l, X.C₃.x l ∈ K := fun l => mem_of_mem_localRing X.C₃ (X.C₃.x_mem l).1
   let Ψ : Finset Ω := ((s.image gq ∪ Finset.univ.image (fun l => gq (X.C₃.x l))) ∪ {Y.u}).filter (· ≠ 0)
   have hΨ : ∀ ψ ∈ Ψ, ψ ∈ (restrictAdjoinEmpty Y).fieldRange ∧ ψ ≠ 0 := by

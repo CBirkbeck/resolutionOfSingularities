@@ -21,6 +21,7 @@ theorem pow_mem_frobeniusImage {F : Subfield Ω} {y : Ω} (hy : y ∈ F) : y ^ p
 
 theorem subfield_smul_eq_mul (K : Subfield Ω) (k : K) (y : Ω) : k • y = (k : Ω) * y := rfl
 
+omit [CharP Ω p] in
 theorem pMonomial_mul_mem_span (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) (hs : ∀ i, s i ^ p ∈ K) (I J : Fin j → Fin p) :
     pMonomial (p := p) s I * pMonomial s J ∈ Submodule.span K (Set.range (pMonomial (p := p) s)) := by
   have hp0 : 0 < p := hp.out.pos
@@ -36,6 +37,7 @@ theorem pMonomial_mul_mem_span (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) (h
   rw [this]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨L, rfl⟩)
 
+omit [CharP Ω p] in
 theorem mul_mem_span_pMonomial (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) (hs : ∀ i, s i ^ p ∈ K) {x y : Ω}
     (hx : x ∈ Submodule.span K (Set.range (pMonomial (p := p) s)))
     (hy : y ∈ Submodule.span K (Set.range (pMonomial (p := p) s))) :
@@ -47,10 +49,12 @@ theorem mul_mem_span_pMonomial (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) (h
     exact pMonomial_mul_mem_span K s hs I J
   exact key (Submodule.mul_mem_mul hx hy)
 
+omit [CharP Ω p] in
 theorem one_mem_span_pMonomial (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) :
     (1 : Ω) ∈ Submodule.span K (Set.range (pMonomial (p := p) s)) :=
   Submodule.subset_span ⟨fun _ => ⟨0, hp.out.pos⟩, by simp [pMonomial, PBasisAndFrobeniusFiniteness.pMonomial]⟩
 
+omit [CharP Ω p] in
 theorem mem_span_pMonomial (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) (i : Fin j) :
     s i ∈ Submodule.span K (Set.range (pMonomial (p := p) s)) := by
   refine Submodule.subset_span ⟨fun k => if k = i then ⟨1, hp.out.one_lt⟩ else ⟨0, hp.out.pos⟩, ?_⟩
@@ -64,9 +68,11 @@ def monomialSpanSubalgebra (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) (hs : 
   (Submodule.span K (Set.range (pMonomial (p := p) s))).toSubalgebra (one_mem_span_pMonomial K s)
     (fun _ _ hx hy => mul_mem_span_pMonomial K s hs hx hy)
 
+omit [CharP Ω p] in
 theorem mem_monomialSpanSubalgebra (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) (hs : ∀ i, s i ^ p ∈ K) {x : Ω} :
     x ∈ monomialSpanSubalgebra K s hs ↔ x ∈ Submodule.span K (Set.range (pMonomial (p := p) s)) := Iff.rfl
 
+omit [CharP Ω p] in
 theorem mem_span_pMonomial_of_mem_adjoin (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) (hs : ∀ i, s i ^ p ∈ K) (x : Ω)
     (hx : x ∈ IntermediateField.adjoin K (Set.range s)) :
     x ∈ Submodule.span K (Set.range (pMonomial (p := p) s)) := by
@@ -77,6 +83,7 @@ theorem mem_span_pMonomial_of_mem_adjoin (K : Subfield Ω) {j : ℕ} (s : Fin j 
   have hx' : x ∈ Algebra.adjoin K (Set.range s) := by rw [← h1]; exact hx
   exact (Algebra.adjoin_le (S := monomialSpanSubalgebra K s hs) (by rintro _ ⟨i, rfl⟩; exact mem_span_pMonomial K s i)) hx'
 
+omit [CharP Ω p] hp in
 theorem pMonomial_cons (x : Ω) {j : ℕ} (s : Fin j → Ω) (I : Fin (j + 1) → Fin p) :
     pMonomial (p := p) (Fin.cons x s : Fin (j + 1) → Ω) I = x ^ (I 0 : ℕ) * pMonomial s (Fin.tail I) := by
   simp [pMonomial, PBasisAndFrobeniusFiniteness.pMonomial, Fin.prod_univ_succ, Fin.tail]
@@ -91,7 +98,7 @@ theorem linearIndependent_pMonomial_cons (K : Subfield Ω) {j : ℕ} (s : Fin j 
     exact E.algebraMap_mem (⟨x ^ p, hx⟩ : K)
   set c : E := ⟨x ^ p, hcE⟩ with hc
   have hirr : Irreducible (X ^ p - C c : E[X]) := by
-    refine X_pow_sub_C_irreducible_of_prime hp.out (fun b hb => hxE ?_)
+    refine irreducible_X_pow_sub_C_of_prime hp.out (fun b hb => hxE ?_)
     have h1 : (b : Ω) ^ p = x ^ p := by
       have := congrArg (fun z : E => (z : Ω)) hb; simpa [c] using this
     have h2 : (b : Ω) = x := frobenius_inj Ω p (by simpa [frobenius_def] using h1)
@@ -124,6 +131,7 @@ theorem linearIndependent_pMonomial_cons (K : Subfield Ω) {j : ℕ} (s : Fin j 
   rw [← Fin.cons_self_tail I]
   exact hJ _ _
 
+omit [CharP Ω p] in
 theorem span_pMonomial_le_span_pMonomial_cons (K : Subfield Ω) (x : Ω) {j : ℕ} (s : Fin j → Ω) :
     Submodule.span K (Set.range (pMonomial (p := p) s)) ≤
       Submodule.span K (Set.range (pMonomial (p := p) (Fin.cons x s : Fin (j + 1) → Ω))) := by
@@ -132,6 +140,7 @@ theorem span_pMonomial_le_span_pMonomial_cons (K : Subfield Ω) (x : Ω) {j : �
   refine ⟨Fin.cons ⟨0, hp.out.pos⟩ J, ?_⟩
   rw [pMonomial_cons]; simp
 
+omit [CharP Ω p] in
 theorem head_mem_span_pMonomial_cons (K : Subfield Ω) (x : Ω) {j : ℕ} (s : Fin j → Ω) :
     x ∈ Submodule.span K (Set.range (pMonomial (p := p) (Fin.cons x s : Fin (j + 1) → Ω))) := by
   refine Submodule.subset_span ⟨Fin.cons ⟨1, hp.out.one_lt⟩ (fun _ => ⟨0, hp.out.pos⟩), ?_⟩
@@ -253,6 +262,7 @@ theorem linearIndependent_of_card_le_of_mem_span (K : Subfield Ω) {ι κ : Type
   rw [linearIndependent_iff_card_eq_finrank_span]
   omega
 
+omit [CharP Ω p] hp in
 theorem mem_adjoin_of_mem_span_pMonomial (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) {x : Ω}
     (hx : x ∈ Submodule.span K (Set.range (pMonomial (p := p) s))) : x ∈ IntermediateField.adjoin K (Set.range s) := by
   have : Submodule.span K (Set.range (pMonomial (p := p) s)) ≤
@@ -263,6 +273,7 @@ theorem mem_adjoin_of_mem_span_pMonomial (K : Subfield Ω) {j : ℕ} (s : Fin j 
       _ ∈ IntermediateField.adjoin K (Set.range s))
   exact this hx
 
+omit [CharP Ω p] in
 theorem mem_span_pMonomial_cons_of_mem_closure_union (K l : Subfield Ω) (hlK : ∀ x ∈ l, x ^ p ∈ K) {m : ℕ} (b : Fin m → l) (hb : PBasisAndFrobeniusFiniteness.IsPBasis p b)
     (U : Ω) (hU : U ^ p ∈ K) :
     ∀ x ∈ Subfield.closure ((l : Set Ω) ∪ {U}),
@@ -399,7 +410,7 @@ theorem invSucc_pos (n : ℕ) : 0 < invSucc n := by unfold invSucc; positivity
 theorem invSucc_le_one (n : ℕ) : invSucc n ≤ 1 := by
   unfold invSucc
   rw [div_le_one (by positivity)]
-  exact le_add_of_nonneg_left zero_le'
+  exact le_add_of_nonneg_left zero_le
 
 theorem tendsToZero_invSucc : TendsToZero invSucc := by
   intro ε hε
@@ -437,7 +448,7 @@ theorem exists_limit_of_tendsToZero_bound (hΩ : ThickLocalUniformization.IsComp
   refine ⟨y, fun n => ?_⟩
   by_contra h
   push Not at h
-  have he : 0 < w (x n - y) := lt_of_le_of_lt zero_le' h
+  have he : 0 < w (x n - y) := lt_of_le_of_lt zero_le h
   obtain ⟨N, hN⟩ := hy _ he
   obtain ⟨N', hN'⟩ := hr _ he
   have h1 := valuation_sub_le_max_sub w (x n) (x (max N N')) y
@@ -473,9 +484,9 @@ theorem isClosedForValuation_map_frobenius (hΩ : ThickLocalUniformization.IsCom
     have h3 : w (g n - g m) ^ p ≤ (max (invSucc n) (invSucc m)) ^ p := by
       rw [h1]
       refine le_trans h2 (max_le ?_ ?_)
-      · exact le_trans (le_of_lt (hg n)) (pow_le_pow_left₀ zero_le' (le_max_left _ _) _)
-      · exact le_trans (le_of_lt (hg m)) (pow_le_pow_left₀ zero_le' (le_max_right _ _) _)
-    exact (pow_le_pow_iff_left₀ zero_le' zero_le' hp0).1 h3
+      · exact le_trans (le_of_lt (hg n)) (pow_le_pow_left₀ zero_le (le_max_left _ _) _)
+      · exact le_trans (le_of_lt (hg m)) (pow_le_pow_left₀ zero_le (le_max_right _ _) _)
+    exact (pow_le_pow_iff_left₀ zero_le zero_le hp0).1 h3
   obtain ⟨y, hy⟩ := exists_limit_of_tendsToZero_bound w hΩ g invSucc tendsToZero_invSucc hcau
   have hyF : y ∈ F := mem_of_tendsto_of_isClosedForValuation w hF g hgF y invSucc tendsToZero_invSucc hy
   refine Subfield.mem_map.2 ⟨y, hyF, ?_⟩
@@ -485,11 +496,11 @@ theorem isClosedForValuation_map_frobenius (hΩ : ThickLocalUniformization.IsCom
     have h1 := valuation_sub_le_max_sub w (y ^ p) (g n ^ p) f
     have h2 : w (y ^ p - g n ^ p) = w (g n - y) ^ p := by
       rw [← sub_pow_char, map_pow, Valuation.map_sub_swap]
-    have h3 : w (g n - y) ^ p ≤ invSucc n := le_trans (pow_le_pow_left₀ zero_le' (hy n) _)
-      (pow_le_of_le_one zero_le' (invSucc_le_one n) hp0)
+    have h3 : w (g n - y) ^ p ≤ invSucc n := le_trans (pow_le_pow_left₀ zero_le (hy n) _)
+      (pow_le_of_le_one zero_le (invSucc_le_one n) hp0)
     have h4 : w (g n ^ p - f) ≤ invSucc n := by
       rw [Valuation.map_sub_swap]
-      exact le_trans (le_of_lt (hg n)) (pow_le_of_le_one zero_le' (invSucc_le_one n) hp0)
+      exact le_trans (le_of_lt (hg n)) (pow_le_of_le_one zero_le (invSucc_le_one n) hp0)
     rw [h2] at h1
     exact le_trans h1 (max_le h3 h4)
   exact sub_eq_zero.1 ((Valuation.zero_iff w).1 h0)
@@ -539,7 +550,7 @@ theorem isClosedForValuation_span_and_exists_coeff_bound (hΩ : ThickLocalUnifor
     have key : ∀ (a : K) (y : Ω), y ∈ W → δ * w (a : Ω) ≤ w (a • v 0 + y) := by
       intro a y hy
       by_cases ha : (a : Ω) = 0
-      · rw [ha, map_zero, mul_zero]; exact zero_le'
+      · rw [ha, map_zero, mul_zero]; exact zero_le
       have hmem : -((a⁻¹ : K) • y) ∈ W := W.neg_mem (W.smul_mem _ hy)
       have h1 := hδ _ hmem
       have h2 : a • v 0 + y = (a : Ω) * (v 0 - -((a⁻¹ : K) • y)) := by
@@ -613,7 +624,7 @@ theorem isClosedForValuation_span_and_exists_coeff_bound (hΩ : ThickLocalUnifor
           have := Valuation.map_sub w (c 0 • v 0 + y) (c 0 • v 0)
           rwa [add_sub_cancel_left] at this
         refine le_trans h1 (max_le ?_ ?_)
-        · exact le_mul_of_one_le_right zero_le' hM1
+        · exact le_mul_of_one_le_right zero_le hM1
         · rw [smul_eq_coe_mul, map_mul]
           calc w (c 0 : Ω) * w (v 0) ≤ w (c 0 • v 0 + y) / δ * w (v 0) := mul_le_mul_left hc0 _
             _ = w (c 0 • v 0 + y) * (w (v 0) / δ) := by rw [div_mul_eq_mul_div, mul_div_assoc]
@@ -631,7 +642,7 @@ theorem isClosedForValuation_span (hΩ : ThickLocalUniformization.IsCompleteValu
     (v : ι → Ω) : IsClosedForValuation w (Submodule.span K (Set.range v) : Set Ω) := by
   obtain ⟨b, hbs, hspan, hli⟩ := exists_linearIndependent K (Set.range v)
   have hfin : b.Finite := (Set.finite_range v).subset hbs
-  haveI := hfin.fintype
+  have := hfin.fintype
   set e := Fintype.equivFin b
   have hli' : LinearIndependent K (fun i => ((e.symm i : b) : Ω)) := hli.comp e.symm e.symm.injective
   have hr : Set.range (fun i => ((e.symm i : b) : Ω)) = b := by
@@ -663,6 +674,7 @@ theorem mem_span_of_inValuationClosure (hΩ : ThickLocalUniformization.IsComplet
 theorem isClosedForValuation_frobeniusImage (hΩ : ThickLocalUniformization.IsCompleteValuation w) (F : Subfield Ω) (hF : IsClosedForValuation w (F : Set Ω)) :
     IsClosedForValuation w (frobeniusImage p F : Set Ω) := isClosedForValuation_map_frobenius w p hΩ F hF
 
+omit [CharP Ω p] hp in
 theorem mem_span_pMonomial_of_isPBasis (K M : Subfield Ω) (hMK : ∀ x ∈ M, x ^ p ∈ K) {m : ℕ} (t : Fin m → M)
     (ht : PBasisAndFrobeniusFiniteness.IsPBasis p t) : ∀ x ∈ (M : Set Ω), x ∈ Submodule.span K (Set.range (pMonomial (p := p) (fun i => (t i : Ω)))) := by
   intro x hx
@@ -678,6 +690,7 @@ theorem mem_span_pMonomial_of_isPBasis (K M : Subfield Ω) (hMK : ∀ x ∈ M, x
 theorem frobeniusImage_mono {A B : Subfield Ω} (h : A ≤ B) : frobeniusImage p A ≤ frobeniusImage p B := by
   intro x hx; obtain ⟨y, hy, rfl⟩ := mem_frobeniusImage.1 hx; exact pow_mem_frobeniusImage (h hy)
 
+omit [CharP Ω p] hp in
 theorem pMonomial_mem {F : Subfield Ω} {j : ℕ} (t : Fin j → F) (I : Fin j → Fin p) : pMonomial (p := p) (fun i => (t i : Ω)) I ∈ F :=
   prod_mem fun i _ => pow_mem (t i).2 _
 

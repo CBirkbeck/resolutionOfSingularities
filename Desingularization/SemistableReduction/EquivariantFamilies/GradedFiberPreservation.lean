@@ -58,10 +58,10 @@ theorem isNear_act_of_lipschitz [CompleteSpace (Desingularization.AbsorbingWords
   have hθs : θs < 1 := by
     have : (Finset.univ.sup fun i => ‖s' i - s i‖₊) < 1 :=
       (Finset.sup_lt_iff (by simp)).2 fun i _ => by
-        have := hs' i; rw [← coe_nnnorm] at this; exact_mod_cast this
+        have := hs' i; rw [← coe_nnNorm] at this; exact_mod_cast this
     exact_mod_cast this
   have hle : ∀ i, ‖s' i - s i‖ ≤ θs := fun i => by
-    rw [← coe_nnnorm, hθsd, NNReal.coe_le_coe]
+    rw [← coe_nnNorm, hθsd, NNReal.coe_le_coe]
     exact Finset.le_sup (f := fun i => ‖s' i - s i‖₊) (Finset.mem_univ i)
   set θ' := max (max θ θs) 0
   have hθ'1 : θ' < 1 := max_lt (max_lt hθ hθs) one_pos
@@ -86,6 +86,7 @@ variable {I : Type*} {E : I → Type*} [∀ i, NormedField (E i)] [∀ i, IsUltr
   [∀ i, Algebra k (E i)] {T : ∀ i, Desingularization.AbsorbingWords.GaussFamily k (E i) (normAbsoluteValue K) N} {n : ℕ}
   {S : Desingularization.AbsorbingWords.MoveSystem k κ (Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (Desingularization.AbsorbingWords.PointClassOver k κ (normAbsoluteValue K)) (Desingularization.AbsorbingWords.GradedEmbedding k κ (normAbsoluteValue K)) I N n}
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem movePreservesIndex_of_isGradedTrivial (hC : IsAttachedSystem T S) (t : I) {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} (Φ : IsometricFamily K a)
     (hΦ : Φ.IsGradedTrivial) (hT : ∀ {b a' Q Q'}, (T t).IsTransformedEmbedding b a' Q Q' → Φ.Moves b a' Q Q') :
     S.MovePreservesIndex t := by
@@ -98,7 +99,7 @@ theorem movePreservesIndex_of_isGradedTrivial (hC : IsAttachedSystem T S) (t : I
   rw [he]
   refine (index_eq_of_sameGraded hC hQ hQ' fun f hf => ?_).symm
   obtain ⟨j, hj1, hj2, -, hj4⟩ := hT hm
-  rw [hj4, ← hj2, if_pos rfl, ← map_sub, hj1, hj2, hQ f, normAbsoluteValue_apply]
+  rw [hj4, ← hj2, ite_eq_left rfl, ← map_sub, hj1, hj2, hQ f, normAbsoluteValue_apply]
   exact hΦ f f.2 (by simpa using hf)
 
 end Desingularization.SemistableReduction.EquivariantActions.TransformedEmbedding

@@ -55,8 +55,8 @@ theorem chartLogCoordinatesOfStratum : ChartLogCoordinatesOfStratum.{u} p := by
     have h1 := hσ i l
     have h0 := (hCuQ _).1 (ha i) l
     by_cases hl : l = σ i
-    · subst hl; rw [if_pos rfl] at h1; rw [Pi.single_eq_same]; omega
-    · rw [if_neg hl] at h1; rw [Pi.single_eq_of_ne hl]; omega
+    · subst hl; rw [ite_eq_left rfl] at h1; rw [Pi.single_eq_same]; omega
+    · rw [ite_eq_right hl] at h1; rw [Pi.single_eq_of_ne hl]; omega
   refine ⟨Cu, hCuQ, fun l => t (σ.symm l), fun l => φ (σ.symm l), fun l => ht _, fun l => hφ _,
     fun l q hq hqu => hφu _ q hq (isUnitIn_of_le huρ hqu), fun l l' => ?_, fun a' ha' => ?_, fun l => ?_, fun l => ?_,
     fun j O hO huO => ?_⟩

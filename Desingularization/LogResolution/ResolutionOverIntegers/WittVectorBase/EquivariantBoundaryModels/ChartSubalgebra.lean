@@ -33,6 +33,7 @@ variable (a₀ : Fin (N + 1))
   (h₀ : genericPoint S ∈ j ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ))
       (MvPolynomial.X a₀))
 
+omit [FaithfulSMul (Λ) K] in
 theorem coordinateInField_ne_zero (a : Fin (N + 1))
     (ha : genericPoint S ∈ j ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ))
       (MvPolynomial.X a)) : coordinateInField M j a₀ h₀ a ≠ 0 := by
@@ -43,6 +44,7 @@ theorem coordinateInField_ne_zero (a : Fin (N + 1))
   rw [h, mul_zero] at this
   exact zero_ne_one this
 
+omit [FaithfulSMul (Λ) K] in
 theorem awayToField_coordinateRatio (a i : Fin (N + 1))
     (ha : genericPoint S ∈ j ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ))
       (MvPolynomial.X a)) : awayToField M j _ ha (coordinateRatio _ N a i) = coordinateInField M j a₀ h₀ i / coordinateInField M j a₀ h₀ a := by
@@ -52,6 +54,7 @@ theorem awayToField_coordinateRatio (a i : Fin (N + 1))
 noncomputable def chartSubalgebra (a : Fin (N + 1)) : Subalgebra (Λ) K :=
   Algebra.adjoin (Λ) (Set.range fun i => coordinateInField M j a₀ h₀ i / coordinateInField M j a₀ h₀ a)
 
+omit [FaithfulSMul (Λ) K] in
 theorem awayToField_mem_chartSubalgebra (hj : j ≫ projectiveSpaceOfDim.toSpec Λ N = M.s) (a : Fin (N + 1))
     (ha : genericPoint S ∈ j ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ))
       (MvPolynomial.X a)) (y) : awayToField M j _ ha y ∈ chartSubalgebra M j a₀ h₀ a := by
@@ -62,6 +65,7 @@ theorem awayToField_mem_chartSubalgebra (hj : j ≫ projectiveSpaceOfDim.toSpec 
   rw [e] at this
   exact this
 
+omit [FaithfulSMul (Λ) K] in
 theorem point_mem_spec_chartSubalgebra [IsImmersion j] (hj : j ≫ projectiveSpaceOfDim.toSpec Λ N = M.s) (x : S) (a : Fin (N + 1))
     (hx : j.base x ∈ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ))
       (MvPolynomial.X a)) : M.point x ∈ spec (chartSubalgebra M j a₀ h₀ a) := by

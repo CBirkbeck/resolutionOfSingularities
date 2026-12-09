@@ -107,7 +107,7 @@ theorem isNonarchimedeanMulSeminorm_gaussNorm_comp [Finite σ] (τ : SeriesAlgHo
       intro d; rw [coeff_one]; split_ifs <;> simp [h.one, h.zero]
     refine le_antisymm (gaussNorm_le_of_forall_le hb) ?_
     have := coeff_le_gaussNorm hb 0
-    rwa [coeff_one, if_pos rfl, h.one] at this
+    rwa [coeff_one, ite_eq_left rfl, h.one] at this
   mul := fun x hx y hy => by
     simp only [map_mul]; exact (gaussNorm_mul_and_add_le hN h (hk x hx) (hk y hy)).1
   add := fun x hx y hy => by

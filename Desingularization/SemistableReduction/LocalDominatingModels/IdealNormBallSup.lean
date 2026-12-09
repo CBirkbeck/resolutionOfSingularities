@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.PerfectBaseField k] in
 theorem spanIn_image_spanIn (i : K →ₐ[k] K') {R : Subalgebra k K} {S : Subalgebra k K'} (hRS : ∀ r ∈ R, i r ∈ S)
     (P : Set K) : Desingularization.LogRegularModels.spanIn S (i '' Desingularization.LogRegularModels.spanIn R P) = Desingularization.LogRegularModels.spanIn S (i '' P) := by
   unfold Desingularization.LogRegularModels.spanIn
@@ -21,6 +22,7 @@ theorem spanIn_image_spanIn (i : K →ₐ[k] K') {R : Subalgebra k K} {S : Subal
     exact map_mem_spanIn_image i hRS hf
   · exact Submodule.span_mono (Set.image_mono Submodule.subset_span)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullAlong_mulIdeal (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {X : Desingularization.LogRegularModels.Model k K} {X' : Desingularization.LogRegularModels.Model k K'} (hX : Desingularization.LogRegularModels.IsNormalVariety X)
     (hX' : Desingularization.LogRegularModels.IsNormalVariety X') {R : Subalgebra k K} (hR : R ∈ X) {R' : Subalgebra k K'} (hR' : R' ∈ X')
     (hR'd : Desingularization.LogRegularModels.Dominates R' (R.map i)) {S : Subalgebra k K'} (hS : BirationalAlgebra.IsLocalSubalgebra S) (hSR' : Desingularization.LogRegularModels.Dominates S R') (I J : Desingularization.LogRegularModels.IdealSheaf k K) :
@@ -40,12 +42,15 @@ theorem pullback_pullAlong_mulIdeal (L : LocalAlgebraInputs k) (i : K →ₐ[k] 
   · rintro ⟨_, ⟨a, ha, rfl⟩, _, ⟨b, hb, rfl⟩, rfl⟩
     exact ⟨a * b, ⟨a, ha, b, hb, rfl⟩, map_mul i a b⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) : Desingularization.LogRegularModels.IsOpenSubspace X X :=
   ⟨subset_rfl, fun _ hR => L.var.pt hX hR⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem subset_of_isCoherentIdeal (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {J : Desingularization.LogRegularModels.IdealSheaf k K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal X J) :
-    ∀ R ∈ X, J R ⊆ R := fun R hR => (L.idls.at_pt (isOpenSubspace_self L hX) hJ hR).1
+    ∀ R ∈ X, J R ⊆ R := fun _ hR => (L.idls.at_pt (isOpenSubspace_self L hX) hJ hR).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_principalIdeal_eq_toFun (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {R₀ : Subalgebra k K} (hR₀ : R₀ ∈ X) {w : Desingularization.LogRegularModels.SeminormPoint k K}
     (hc : w.HasCenter R₀) {m : K} (hm : m ∈ R₀) : Desingularization.LogRegularModels.idealNorm X (principalIdeal m) w = w.v m := by
   obtain ⟨⟨g, hg, e⟩, -⟩ := L.valuation_point.norm (J := principalIdeal m) hX hR₀ hc (Set.finite_singleton m) (Set.singleton_nonempty m)
@@ -53,6 +58,7 @@ theorem idealNorm_principalIdeal_eq_toFun (L : LocalAlgebraInputs k) {X : Desing
   rw [Set.mem_singleton_iff] at hg
   rw [e, hg]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_le_idealNorm_of_subset {X : Desingularization.LogRegularModels.Model k K} {I J : Desingularization.LogRegularModels.IdealSheaf k K} (hJ : ∀ R ∈ X, J R ⊆ R) (h : ∀ R ∈ X, I R ⊆ J R) (w : Desingularization.LogRegularModels.SeminormPoint k K) :
     Desingularization.LogRegularModels.idealNorm X I w ≤ Desingularization.LogRegularModels.idealNorm X J w := by
   unfold Desingularization.LogRegularModels.idealNorm
@@ -66,6 +72,7 @@ theorem idealNorm_le_idealNorm_of_subset {X : Desingularization.LogRegularModels
   rintro _ ⟨R, hR, hc, f, hf, rfl⟩
   exact le_csSup hb ⟨R, hR, hc, f, h R hR hf, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballSup_eq_idealNorm_of_le_idealNorm (C : NormCalculus k) {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s J : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J)
     {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenterOnBlowup F s w) {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ Desingularization.LogRegularModels.idealNorm F.X J w) (hr1 : r ≤ 1) :
     ballSup F s J r w = Desingularization.LogRegularModels.idealNorm F.X J w := by
@@ -83,6 +90,7 @@ theorem ballSup_eq_idealNorm_of_le_idealNorm (C : NormCalculus k) {j : ℕ} {F :
   · have := hle 0
     simpa [hD0] using this
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_le_ballSup (C : NormCalculus k) {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s J : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J)
     {w : Desingularization.LogRegularModels.SeminormPoint k K} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenterOnBlowup F s w) {r : ℝ} (h0 : 0 ≤ r) (hr1 : r ≤ 1) :
     Desingularization.LogRegularModels.idealNorm F.X J w ≤ ballSup F s J r w := by

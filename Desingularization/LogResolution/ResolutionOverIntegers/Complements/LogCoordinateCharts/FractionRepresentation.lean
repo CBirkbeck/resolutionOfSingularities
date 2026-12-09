@@ -8,6 +8,7 @@ section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 variable {A : Subalgebra Λ K}
 
+omit [FaithfulSMul Λ K] in
 theorem le_localizationAt (p : Ideal A) : A ≤ localizationAt A p := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 end

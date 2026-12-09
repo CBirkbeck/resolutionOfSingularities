@@ -49,15 +49,18 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 variable [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BaseChart.isLocalSubalgebra_of_mem {X : PointSpace k K} (hX : IsNormalVariety X) {R : Subalgebra k K} (hR : R ∈ X) : IsLocalSubalgebra R := by
   obtain ⟨A, -, hRA, -⟩ := VarietyProperties.exists_chart_mem_spec_subset hX hR
   exact (NormalAffineChart.mem_spec_iff.1 hRA).1
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BaseChart.eq_of_dominates_of_dominates {X : PointSpace k K} (hX : IsNormalVariety X) {S R1 R2 : Subalgebra k K} (hS : IsLocalSubalgebra S) (h1 : R1 ∈ X)
     (h2 : R2 ∈ X) (d1 : Dominates S R1) (d2 : Dominates S R2) : R1 = R2 := by
   obtain ⟨O, hO, hdO⟩ := AwayLocalization.exists_isValuationSubalgebra_dominates hS
   exact hX.2 R1 h1 R2 h2 O hO (dominates_trans hdO d1) (dominates_trans hdO d2)
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BaseChart.pullback_eq_spanIn_of_dominates {X : PointSpace k K} (hX : IsNormalVariety X) (J : IdealSheaf k K) {R₀ R : Subalgebra k K} (hR₀ : R₀ ∈ X)
     (hR : IsLocalSubalgebra R) (hd : Dominates R R₀) : pullback X J R = spanIn R (J R₀) := by
   unfold pullback
@@ -69,6 +72,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · intro hf
     exact ⟨R₀, hR₀, hd, hf⟩
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BaseChart.pullback_eq_of_mem {X : PointSpace k K} (hX : IsNormalVariety X) {J : IdealSheaf k K} (hJ : IsCoherentIdeal X J) {R : Subalgebra k K}
     (hR : R ∈ X) : pullback X J R = J R := by
   rw [pullback_eq_spanIn_of_dominates hX J hR (isLocalSubalgebra_of_mem hX hR) ⟨le_rfl, subset_rfl⟩]
@@ -78,9 +82,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   unfold spanIn
   rw [Submodule.span_eq]
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BaseChart.isOpenSubspace_self {X : PointSpace k K} (hX : IsNormalVariety X) : IsOpenSubspace X X :=
   ⟨subset_rfl, fun _ hR => VarietyProperties.exists_chart_mem_spec_subset hX hR⟩
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BaseChart.isBlowupModel_self {j : ℕ} (F : EquivariantBoundaryVariety k K j) : F.IsBlowupModel F.X := by
   refine ⟨_, isAdmissibleIdeal_one, Set.Subset.antisymm (fun R hR => ?_) ?_⟩
   · have hn : ∀ x : K, IsIntegral R x → x ∈ R := by

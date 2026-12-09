@@ -8,6 +8,7 @@ open Classical in
 noncomputable def orderAlong (J : IdealSheaf Λ K) (E : Subalgebra Λ K) : ℕ :=
   if h : ∃ n t, t ≠ 0 ∧ spanIn E {t} = nonUnitsIn E ∧ J E = spanIn E {t ^ n} then h.choose else 0
 
+omit [FaithfulSMul Λ K] in
 theorem eq_of_spanIn_pow_eq {E : Subalgebra Λ K} {t : K} (ht0 : t ≠ 0) (htE : t ∈ E) (htu : ¬ IsUnitIn E t) {a b : ℕ}
     (h : spanIn E {t ^ a} = spanIn E {t ^ b}) : a = b := by
   have key : ∀ a b : ℕ, a < b → spanIn E {t ^ a} = spanIn E {t ^ b} → False := by
@@ -30,10 +31,11 @@ theorem eq_of_spanIn_pow_eq {E : Subalgebra Λ K} {t : K} (ht0 : t ≠ 0) (htE :
   · exact hab
   · exact (key b a hab h.symm).elim
 
+omit [FaithfulSMul Λ K] in
 theorem orderAlong_eq {J : IdealSheaf Λ K} {E : Subalgebra Λ K} {t : K} {m : ℕ} (ht0 : t ≠ 0)
     (ht : spanIn E {t} = nonUnitsIn E) (hJ : J E = spanIn E {t ^ m}) : orderAlong J E = m := by
   have hex : ∃ n t, t ≠ 0 ∧ spanIn E {t} = nonUnitsIn E ∧ J E = spanIn E {t ^ n} := ⟨m, t, ht0, ht, hJ⟩
-  unfold orderAlong; rw [dif_pos hex]
+  unfold orderAlong; rw [dite_eq_left hex]
   obtain ⟨t', ht'0, ht', hJ'⟩ := hex.choose_spec
   have htN : t ∈ nonUnitsIn E := ht ▸ mem_spanIn_of_mem rfl
   have has : AssociatedIn E t' t := associatedIn_of_spanIn_eq ht'0 (ht'.trans ht.symm)
@@ -41,6 +43,7 @@ theorem orderAlong_eq {J : IdealSheaf Λ K} {E : Subalgebra Λ K} {t : K} {m : �
     ((has.pow _).spanIn_eq.symm.trans hJ'.symm).trans hJ
   exact eq_of_spanIn_pow_eq ht0 htN.1 htN.2 h2
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_prod {ι : Type*} {E : Subalgebra Λ K} (s : Finset ι) (f : ι → K) (h : ∀ j ∈ s, IsUnitIn E (f j)) :
     IsUnitIn E (∏ j ∈ s, f j) :=
   Finset.prod_induction f (IsUnitIn E) (fun _ _ ha hb => AwayLocalization.isUnitIn_mul ha hb) (NormalAffineChart.isUnitIn_one E) h
@@ -48,6 +51,7 @@ theorem isUnitIn_prod {ι : Type*} {E : Subalgebra Λ K} (s : Finset ι) (f : ι
 section
 variable {A : Subalgebra Λ K} {S : Set K} {p : Ideal A} {r : ℕ} {P : Fin r → Ideal A} {y : Fin r → K}
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_localizationAt_eq_pow_and_nonUnitsIn (hp : p.IsPrime) (hPm : ∀ i, P i ∈ (idealOfSet A S).minimalPrimes) (hinj : Function.Injective P)
     (hyg : ∀ i, P i ≤ p → y i ∈ idealSet (P i) ∧ y i ≠ 0 ∧
       spanIn (localizationAt A p) (idealSet (P i)) = spanIn (localizationAt A p) {y i})

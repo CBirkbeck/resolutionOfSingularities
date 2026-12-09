@@ -23,10 +23,12 @@ theorem isGaussTuple_of_le {L L' : IntermediateField k Ω} (h : L ≤ L') {M : �
   have := hx.2 (q.map (IntermediateField.inclusion h : L →+* L')) d
   rwa [MvPolynomial.coeff_map, MvPolynomial.eval₂_map] at this
 
+omit [IsUltrametricDist Ω] in
 theorem mem_map_comap_of_apply_mem {L : IntermediateField k Ω} (Q : L →ₐ[k] Ω) (M : IntermediateField k Ω) {y : Ω} (hy : y ∈ L)
     (hQ : Q ⟨y, hy⟩ ∈ M) : y ∈ (M.comap Q).map L.val :=
   ⟨⟨y, hy⟩, hQ, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem fieldRange_le_of_le_map_comap {L : IntermediateField k Ω} (Q : L →ₐ[k] Ω) (M : IntermediateField k Ω)
     (h : L ≤ (M.comap Q).map L.val) : Q.fieldRange ≤ M := by
   intro y hy
@@ -162,6 +164,7 @@ theorem algebraicIndependent_embeddingCoords (Y : PushedValuationWithFamilies X)
 theorem isValuedFunctionFieldOverGround_embedding (_hB : IsLargeHahnField k Ω) (Y : PushedValuationWithFamilies X) (_h : IsSmallFiniteTypeOverGround κg (adjoinTuple K₀ T)) :
     IsValuedFunctionFieldOverGround Y.pushedGround Y.Q.fieldRange := Y.vff
 
+omit [IsUltrametricDist Ω] in
 theorem exists_algHom_adjoinTuple_extend_of_injective {L : IntermediateField k Ω} {M : ℕ} {b : Fin M → Ω} (Q : L →ₐ[k] Ω)
     (i1 : Function.Injective (MvPolynomial.eval₂Hom (L.val : L →+* Ω) b))
     (i2 : Function.Injective (MvPolynomial.eval₂Hom (Q : L →+* Ω) b)) :
@@ -204,8 +207,8 @@ theorem exists_torusAction_embeddingCoords_of_isTorusAction (Y : PushedValuation
       have hg := hT i₁
       by_cases hi : i₁ = i
       · subst hi
-        rw [if_pos rfl] at hg
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl] at hg
+        rw [ite_eq_left rfl]
         let h : adjoinTuple (adjoinTuple (adjoinTuple K₀ T) ![Y.u]) a :=
           inclusion le_sup_left (⟨T i₁, coord_mem_adjoinTuple_gaussVariable Y i₁⟩ : adjoinTuple (adjoinTuple K₀ T) ![Y.u]) * (1 + ⟨a l, PushedPoint.mem_adjoinTuple _ a l⟩)
         have := key ⟨T i₁, coord_mem_adjoinTuple_gaussVariable Y i₁⟩ h hTi hg
@@ -213,8 +216,8 @@ theorem exists_torusAction_embeddingCoords_of_isTorusAction (Y : PushedValuation
         simp only [h, map_mul, map_add, map_one]
         rw [hQa1 ⟨T i₁, coord_mem_adjoinTuple_gaussVariable Y i₁⟩ _ rfl, hQa2 l _ rfl]
       · have hne : Fin.castAdd 1 i₁ ≠ Fin.castAdd 1 i := fun e => hi (Fin.castAdd_injective _ _ e)
-        rw [if_neg hi] at hg
-        rw [if_neg hne]
+        rw [ite_eq_right hi] at hg
+        rw [ite_eq_right hne]
         have := key ⟨T i₁, coord_mem_adjoinTuple_gaussVariable Y i₁⟩ (inclusion le_sup_left ⟨T i₁, coord_mem_adjoinTuple_gaussVariable Y i₁⟩) hTi hg
         rw [this, hQa1 ⟨T i₁, coord_mem_adjoinTuple_gaussVariable Y i₁⟩ _ rfl]
     · rw [Subsingleton.elim i₁ 0, embeddingCoords_natAdd_zero]
@@ -224,7 +227,7 @@ theorem exists_torusAction_embeddingCoords_of_isTorusAction (Y : PushedValuation
         have h2 := i.isLt
         simp at h1
         omega
-      rw [if_neg hne]
+      rw [ite_eq_right hne]
       exact Y.pushedFamilies_apply_gaussVariable_eq.1 t
 
 theorem hasLocalMonomialization_embedding_fieldRange [Desingularization.LogResolution.IsPerfectPrimeField k] (hTorELU : TorusInvariantIsGaussExtension k Ω) (hw : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1) (Y : PushedValuationWithFamilies X)
@@ -254,9 +257,9 @@ theorem hasLocalMonomialization_embedding_fieldRange [Desingularization.LogResol
             have h2 := i₂.isLt
             simp at h1
             omega
-          rw [if_neg hne, embeddingCoords_castAdd]
+          rw [ite_eq_right hne, embeddingCoords_castAdd]
           exact hτ1 ⟨T i₂, coord_mem_adjoinTuple_gaussVariable Y i₂⟩ (ChartCast.apply_mem_adjoinTuple K₀ T i₂)
-        · rw [Subsingleton.elim i₂ 0, if_pos rfl, embeddingCoords_natAdd_zero]
+        · rw [Subsingleton.elim i₂ 0, ite_eq_left rfl, embeddingCoords_natAdd_zero]
           exact hτ2
   have hfull : IsFull (normValuation Ω) (adjoinTuple (baseEmbedding Y).fieldRange (pushedCoords Y)) := by rw [hr]; exact Y.full
   have := Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.GaussTupleMonomialization.hasLocalMonomialization_adjoinTuple_of_torusActions hTorELU (isSmallFiniteTypeOverGround_baseEmbedding hw Y hS.1) (algebraicIndependent_embeddingCoords Y hS.2.1) hG htor

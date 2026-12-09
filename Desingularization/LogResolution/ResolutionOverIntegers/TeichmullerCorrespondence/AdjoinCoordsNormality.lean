@@ -13,6 +13,7 @@ section
 variable {Λ K K₁ : Type u} [CommRing Λ] [Field K] [Field K₁] [Algebra Λ K] [Algebra K K₁] [Algebra Λ K₁]
   [IsScalarTower Λ K K₁] [FaithfulSMul Λ K] [FaithfulSMul Λ K₁] {M : ℕ}
 
+omit [FaithfulSMul Λ K₁] in
 theorem isNormalAffineChart_adjoinCoords (hB : ChartAxioms Λ) {A : Subalgebra Λ K} (hAc : IsNormalAffineChart A) (w : Fin M → K₁)
     (hw : AlgebraicIndependent K w) (hwadj : IntermediateField.adjoin K (Set.range w) = ⊤) :
     IsNormalAffineChart (adjoinCoords A w) := by
@@ -57,7 +58,7 @@ theorem isNormalAffineChart_adjoinCoords (hB : ChartAxioms Λ) {A : Subalgebra �
     have h2 : Set.range w = ((Finset.univ.image w : Finset K₁) : Set K₁) := by simp
     rw [h2]
     exact Subalgebra.fg_adjoin_finset _
-  · haveI := mvPolynomial_isIntegrallyClosed A M
+  · have := mvPolynomial_isIntegrallyClosed A M
     have : IsIntegrallyClosed (adjoinCoords A w) := IsIntegrallyClosed.of_equiv (mvPolynomialEquivAdjoin A w hw)
     have : FaithfulSMul (adjoinCoords A w) K₁ :=
       (faithfulSMul_iff_algebraMap_injective _ _).2 Subtype.val_injective

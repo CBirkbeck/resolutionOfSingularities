@@ -10,6 +10,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {A : Subalgebra k K} {p : ℕ}
   {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α β : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem faceComplementMonomials_subset_nonUnitsIn_and_radicalIn (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) {π' : IdealSheaf k K} {ξ : Subalgebra k K} (hξA : ξ ∈ spec A)
     (hradξ : radicalIn ξ (π' ξ) = radicalIn ξ {unitMonomial e β}) (hc : IsBoundaryComponent π' ξ) {φ : (Fin r → ℤ) →+ ℤ}
     (hφ : IsFacetFunctional (Q : Set (Fin r → ℤ)) φ) (hord : ∀ a, ord π' ξ (unitMonomial e a) = φ a) :
@@ -62,6 +63,7 @@ theorem faceComplementMonomials_subset_nonUnitsIn_and_radicalIn (T : Desingulari
         exact h4
     exact hspan hk
 
+omit [FaithfulSMul k K] in
 theorem eq_of_ord_eq_isFacetFunctional (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) {π' : IdealSheaf k K} {R ξ₁ ξ₂ : Subalgebra k K} (hR : R ∈ spec A)
     (h₁A : ξ₁ ∈ spec A) (h₂A : ξ₂ ∈ spec A) (hrad₁ : radicalIn ξ₁ (π' ξ₁) = radicalIn ξ₁ {unitMonomial e β})
     (hrad₂ : radicalIn ξ₂ (π' ξ₂) = radicalIn ξ₂ {unitMonomial e β}) (hR₁ : R ≤ ξ₁) (hR₂ : R ≤ ξ₂) (hc₁ : IsBoundaryComponent π' ξ₁)
@@ -77,6 +79,7 @@ theorem eq_of_ord_eq_isFacetFunctional (T : Desingularization.LogResolution.Exis
   intro x
   rw [isUnitIn_iff_not_mem_span hR h₁A hR₁ hGR hI hG₁ hS₁ x, isUnitIn_iff_not_mem_span hR h₂A hR₂ hGR hI hG₂ hS₂ x]
 
+omit [FaithfulSMul k K] in
 theorem exists_eq_sub_of_ord_nonneg (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) {R : Subalgebra k K} (hR : R ∈ spec A) {V : PointSpace k K}
     {π' : IdealSheaf k K}
     (h2 : ∀ φ : (Fin r → ℤ) →+ ℤ, IsFacetFunctional (Q : Set (Fin r → ℤ)) φ → (∀ a ∈ Q, IsUnitIn R (unitMonomial e a) → φ a = 0) →

@@ -15,12 +15,12 @@ noncomputable def substKillingOutsideRange (t : τ) : MvPowerSeries σ R :=
 
 lemma substKillingOutsideRange_apply (s : σ) : substKillingOutsideRange (R := R) e (e s) = X s := by
   have h : ∃ s', e s' = e s := ⟨s, rfl⟩
-  rw [substKillingOutsideRange, dif_pos h]
+  rw [substKillingOutsideRange, dite_eq_left h]
   congr 1
   exact e.injective (Classical.choose_spec h)
 
 lemma substKillingOutsideRange_of_not_mem_range (t : τ) (h : t ∉ Set.range e) : substKillingOutsideRange (R := R) e t = 0 := by
-  rw [substKillingOutsideRange, dif_neg]
+  rw [substKillingOutsideRange, dite_eq_right]
   rintro ⟨s, rfl⟩
   exact h ⟨s, rfl⟩
 
@@ -57,7 +57,7 @@ theorem killOutsideRange_eq_subst [Finite τ] (f : MvPowerSeries τ R) :
   · intro d hd
     by_cases hr : d ∈ Set.range (Finsupp.embDomain e)
     · obtain ⟨d', rfl⟩ := hr
-      rw [prod_substKillingOutsideRange_embDomain, coeff_monomial, if_neg, smul_zero]
+      rw [prod_substKillingOutsideRange_embDomain, coeff_monomial, ite_eq_right, smul_zero]
       rintro rfl
       exact hd rfl
     · rw [prod_substKillingOutsideRange_of_not_mem_range e d hr, map_zero, smul_zero]
@@ -78,11 +78,13 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {n j : ℕ}
 
 def verticalEmbedding (n j : ℕ) : Desingularization.NonarchimedeanAnalysis.FrameIndex n j ↪ Fin n := Function.Embedding.subtype _
 
+omit [IsUltrametricDist Q] in
 lemma restrictFiber_eq_killOutsideRange (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) : restrictToFrameVariables (j := j) f = killCompl (verticalEmbedding n j) f := by
   ext I
   rw [coeff_killCompl, Finsupp.embDomain_eq_mapDomain]
   rfl
 
+omit [IsUltrametricDist Q] in
 lemma restrictFiber_extendVars (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) : restrictToFrameVariables (j := j) (AffinoidFrames.extendVars hj f) = C (constantCoeff f) := by
   ext I
   rw [restrictFiber_eq_killOutsideRange, coeff_killCompl, coeff_C]
@@ -105,10 +107,12 @@ lemma restrictFiber_extendVars (hj : j ≤ n) (f : Desingularization.Nonarchimed
       rw [← hy] at this
       exact absurd y.2 (not_lt.2 this)
 
+omit [IsUltrametricDist Q] in
 lemma restrictFiber_map (g : Q →+* Q) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) : restrictToFrameVariables (j := j) (map g f) = map g (restrictToFrameVariables (j := j) f) := by
   ext I
   rfl
 
+omit [IsUltrametricDist Q] in
 theorem restrictFiber_subst (hj : j ≤ n) (τ : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) (hτ : ∀ m, constantCoeff (τ m) = 0)
     (σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (hσ : ∀ m, constantCoeff (σ m) = 0)
     (hτσ : ∀ m, τ (Fin.castLE hj m) = AffinoidFrames.extendVars hj (σ m)) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) :

@@ -6,10 +6,12 @@ universe u
 variable {kb : Type u} [Field kb] {D : Type u} [CommRing D] [IsDomain D] [Algebra kb D] {n : ℕ}
   (𝒟 : (Fin n → ℤ) → Submodule kb D) [GradedAlgebra 𝒟]
 
+omit [IsDomain D] [GradedAlgebra 𝒟] in
 theorem mem_of_mem_of_eq {i i' : Fin n → ℤ} {a : D} (h : a ∈ 𝒟 i) (e : i = i') : a ∈ 𝒟 i' := by
   subst e
   exact h
 
+omit [IsDomain D] in
 theorem algebraMap_ne_zero {b : D} (hb : b ≠ 0) : algebraMap D (FractionRing D) b ≠ 0 := by
   intro h
   apply hb
@@ -36,6 +38,7 @@ theorem add_mem_pieceSet {l : Fin n → ℤ} {x y : FractionRing D} (hx : x ∈ 
     simp only [map_add, map_mul]
     field_simp
 
+omit [GradedAlgebra 𝒟] in
 theorem smul_mem_pieceSet {l : Fin n → ℤ} (c : kb) {x : FractionRing D} (hx : x ∈ pieceSet 𝒟 l) :
     c • x ∈ pieceSet 𝒟 l := by
   obtain ⟨m, a, b, ha, hb, hb0, rfl⟩ := hx
@@ -68,7 +71,7 @@ theorem inv_mem_piece_neg (l : Fin n → ℤ) (x : FractionRing D) (hx : x ∈ p
   obtain ⟨m, a, b, ha, hb, hb0, rfl⟩ := hx
   by_cases ha0 : a = 0
   · subst ha0
-    simpa using (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.GradedChartRing.piece 𝒟 (-l)).zero_mem
+    simp
   · exact ⟨l + m, b, a, mem_of_mem_of_eq 𝒟 hb (by abel), ha, ha0, by rw [inv_div]⟩
 
 end Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.GradedChartRing

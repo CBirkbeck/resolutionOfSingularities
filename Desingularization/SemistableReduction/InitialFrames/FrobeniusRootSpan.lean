@@ -40,10 +40,13 @@ variable {n p : ℕ} [hp : Fact p.Prime] {P : Type u} [NormedField P] [IsUltrame
   (hroot : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∃ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g ∧ f ^ p ^ e = subst c g) (ξ : O →+* Q)
 
 include hc in
+omit [IsAlgClosed P] [IsUltrametricDist Q] in
 lemma frobeniusRootRingHom_boundedSubst_boundedX (m : Fin n) : frobeniusRootRingHom hO hc e hroot ξ (boundedSubst hO hc (boundedX hO m)) = ξ (boundedX hO m) :=
   frobeniusRootRingHom_of_eq_subst hO hc e hroot ξ _ _ rfl
 
+omit [IsUltrametricDist Q] in
 include hc in
+omit [IsAlgClosed P] in
 lemma frobeniusRootRingHom_mem_spanSet (N : Subfield Q) (hξN : ∀ f, ξ f ∈ N) {d : ℕ} (bas : Fin d → O)
     (hdec : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∃ a : Fin d → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, (∀ i, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (a i)) ∧
       f = ∑ i, subst c (a i) * (bas i : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) (f : O) :
@@ -51,6 +54,7 @@ lemma frobeniusRootRingHom_mem_spanSet (N : Subfield Q) (hξN : ∀ f, ξ f ∈ 
   obtain ⟨a, ha⟩ := exists_frobeniusRootRingHom_eq_sum_mul_basis hO hc e hroot ξ bas hdec f
   exact ⟨fun i => ξ (a i), fun i => hξN _, ha⟩
 
+omit [IsUltrametricDist Q] in
 include hc in
 theorem exists_eq_sum_monomial_mul_pow_of_mem_spanSet (N : Subfield Q) (hξN : ∀ f, ξ f ∈ N) (zN : Fin n → N) (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p zN)
     (hzX : ∀ m, (zN m : Q) = ξ (boundedX hO m)) {d : ℕ} (bas : Fin d → O)

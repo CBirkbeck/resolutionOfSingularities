@@ -14,6 +14,7 @@ variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [Faithfu
 theorem isOpenSubspace_self (hV : VarietyProperties k) {W : PointSpace k K} (hW : IsNormalVariety W) : IsOpenSubspace W W :=
   ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_dominates_of_mem_normalizedBlowup {W : PointSpace k K} {J : IdealSheaf k K} {R : Subalgebra k K} (hR : R ∈ normalizedBlowup W J) :
     ∃ R₀ ∈ W, Dominates R R₀ := by
   obtain ⟨R₀, hR₀, -, -, -, -, -, -, hd⟩ := hR
@@ -106,6 +107,7 @@ theorem isMonomialIdealAt_of_isCosupportedIn_of_isPrincipalAt (hI : IdealSheafPr
     unfold spanIn at h1 ⊢
     rwa [Submodule.span_eq] at h1
 
+omit [FaithfulSMul k K] in
 theorem isPrincipalAt_pullback_unitIdeal {W : PointSpace k K} {R R₀ : Subalgebra k K} (hR₀ : R₀ ∈ W) (hd : Dominates R R₀) :
     IsPrincipalAt (pullback W unitIdeal) R := by
   refine ⟨1, Set.Subset.antisymm ?_ ?_⟩

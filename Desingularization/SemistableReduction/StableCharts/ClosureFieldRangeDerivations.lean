@@ -27,12 +27,14 @@ theorem exists_derivations_closureAdjoinUAndS_and_fieldRange (hT : HenselianFunc
     (fun g => (h4 g).trans (mul_le_mul_of_nonneg_right hM bot_le)) lb hlb
   exact ⟨D₂, D, h1, h2, h3, h4, h5, h6, h7⟩
 
+omit [CompleteSpace Ω] in
 theorem parameter_mem_fieldRange_embedding (Y : PushedEmbedding X) : Y.u ∈ Y.Q.fieldRange :=
   ⟨⟨Y.u, (le_sup_right : adjoin k _ ≤ adjoinTuple K ![Y.u]) (subset_adjoin k _ ⟨0, rfl⟩)⟩, Y.Q_u _ rfl⟩
 
+omit [CompleteSpace Ω] in
 theorem parameter_ne_zero (Y : PushedEmbedding X) : Y.u ≠ 0 := fun h => by
   have := (ProductChartPushforward.nnnorm_pushedEmbedding_variables Y).1
-  rw [h, nnnorm_zero] at this
+  rw [h, nnNorm_zero] at this
   exact Y.ru_pos.ne this
 
 end Desingularization.SemistableReduction.FormalFlows.DerivationExtensionClosure

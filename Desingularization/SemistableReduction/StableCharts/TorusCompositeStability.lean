@@ -41,10 +41,10 @@ theorem exists_isometry_moving_one_variable_stableAt (hB : LargeField k Ω) (L :
         rw [AlgEquiv.symm_apply_eq, hσa, Equiv.swap_apply_self]
       rw [e1, Φ.apply_param, ← e1, AlgEquiv.apply_symm_apply]
     · simp only [AlgEquiv.trans_apply]
-      rw [hσs _ (hbb i), hb i, if_pos rfl, map_mul, map_add, map_one, hσa, Equiv.swap_apply_left,
+      rw [hσs _ (hbb i), hb i, ite_eq_left rfl, map_mul, map_add, map_one, hσa, Equiv.swap_apply_left,
         hσK _ (hbb i), hl']
     · simp only [AlgEquiv.trans_apply]
-      rw [hσs _ (hbb i'), hb i', if_neg hi', hσK _ (hbb i')]
+      rw [hσs _ (hbb i'), hb i', ite_eq_right hi', hσK _ (hbb i')]
 
 end HenselianPresentation
 
@@ -81,18 +81,18 @@ theorem stableAtOfTorusComposite (k Ω : Type u) [Field k] [NormedField Ω] [IsU
       · rw [AlgEquiv.trans_apply, h4 i']
         by_cases hi : i' = i
         · subst hi
-          rw [if_neg hnd.1, hbi, if_pos (List.mem_cons_self)]
+          rw [ite_eq_right hnd.1, hbi, ite_eq_left (List.mem_cons_self)]
         · have hm : i' ∈ i :: l ↔ i' ∈ l := by simp [hi]
           by_cases hl : i' ∈ l
-          · rw [if_pos hl, if_pos (hm.2 hl), hgfix i i' hi]
-          · rw [if_neg hl, if_neg (fun h => hl (hm.1 h)), hbo i i' hi]
+          · rw [ite_eq_left hl, ite_eq_left (hm.2 hl), hgfix i i' hi]
+          · rw [ite_eq_right hl, ite_eq_right (fun h => hl (hm.1 h)), hbo i i' hi]
   obtain ⟨k1, k2, k3, k4, k5⟩ := key (List.finRange m) (List.nodup_finRange m)
   set G₀ := comp (List.finRange m)
   have hle : adjoinTuple (adjoinTuple L b) a ≤ StableToricRefinement.equalizerField (G₀ : Ω →ₐ[k] Ω) (g : Ω →ₐ[k] Ω) := by
     refine sup_le (sup_le (fun f hf => ?_) ?_) ?_
     · change G₀ f = g f; rw [k2 f hf, hg.2.2.1 f hf]
     · rw [adjoin_le_iff]; rintro _ ⟨i, rfl⟩
-      change G₀ (b i) = g (b i); rw [k4 i, if_pos (List.mem_finRange i)]
+      change G₀ (b i) = g (b i); rw [k4 i, ite_eq_left (List.mem_finRange i)]
     · rw [adjoin_le_iff]; rintro _ ⟨i, rfl⟩
       change G₀ (a i) = g (a i); rw [k3 i, hg.2.1 i]
   have hBle : ∀ f ∈ C.R ⊔ Algebra.adjoin k (Set.range a), f ∈ adjoinTuple (adjoinTuple L b) a := by

@@ -270,6 +270,7 @@ private noncomputable def localizationEquivAmbientSubring {κ : Subfield Ω} {l 
       obtain ⟨y, hy, hyf⟩ := Subalgebra.mem_map.1 f.2
       exact ⟨⟨y, hy⟩, Subtype.ext hyf⟩⟩
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 private theorem valuation_le_one_and_mem_span_coords_iff_lt_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) :
     (∀ f : S.ambientSubring, w (f : Ω) ≤ 1) ∧
       ∀ f : S.ambientSubring, f ∈ Ideal.span (Set.range (localizationEquivAmbientSubring S ∘ Fin.append S.x S.y)) ↔ w (f : Ω) < 1 := by
@@ -293,6 +294,7 @@ end
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem chartRingSubsetCompletionOfCoefficientField : ChartRingsInCompletion.ChartRingSubsetCompletionOfCoefficientField.{u} p := by
   intro Ω _ _ w κ l S κS hc hκ hres
   obtain ⟨hw, hJ⟩ := valuation_le_one_and_mem_span_coords_iff_lt_one S
@@ -638,7 +640,7 @@ theorem exists_sub_eq_sum_monomial_mul_mem_adicCompletion (hc : ThickLocalUnifor
     push_cast at this
     exact this
   have hP1 : ∀ α : Fin N → Fin m, w (∏ i, (z (α i) : Ω)) ≤ 1 := fun α => by
-    rw [map_prod]; exact Finset.prod_le_one' fun i _ => hw _
+    rw [map_prod]; exact Finset.prod_le_one fun i _ => hw _
   refine ⟨L, fun α => ⟨A α, fun M => Ideal.pow_right_mono hJI M (hAd α M), fun ε hε => ?_⟩, ?_⟩
   · obtain ⟨N1, hN1⟩ := exists_pow_lt_of_lt_one hε hc1
     exact ⟨N1, fun M hM => (hL α M).trans_lt ((pow_le_pow_right_of_le_one' hc1.le hM).trans_lt hN1)⟩

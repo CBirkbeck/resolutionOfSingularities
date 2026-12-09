@@ -15,8 +15,8 @@ theorem fiberNorm_eq_fiberNorm_zero_of_isometry (hVC : VirtualCoordinatesAreUniv
     (a : Fin n → P) (g : P ≃ₐ[k] P) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) (hg : ∀ x, ‖g x‖ = ‖x‖)
     (hga : ∀ h : S.M, g (η h) = Desingularization.NonarchimedeanAnalysis.evalTsum a (S.Φ h)) (r : ℕ) (c : Fin r → P) (h : Fin r → S.M) :
     fiberCombinationSupNorm S hj (fun m => a (Fin.castLE hj m)) (fun s => g (c s)) h = fiberCombinationSupNorm S hj 0 c h := by
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
-  haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hP
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
+  have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hP
   have hR : IsSeparatingTranscendenceBasisOver (⊥ : IntermediateField k S.M) (modelBasis S y) := by
     rw [modelBasis_eq_sumElim_comp S y hj]; exact isSeparatingTranscendenceBasisOver_comp_equiv hy _
   have hF : IsUniversalPolydiscFiber (⊥ : IntermediateField k S.M) (modelBasis S y) (η.comp S.M.val) S.Φ :=

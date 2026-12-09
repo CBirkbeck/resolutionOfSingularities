@@ -25,14 +25,14 @@ theorem isClosed_setOf_mem_support_toFun_le_one (hS : IsClosed S) (hpos : ∀ c 
   · obtain ⟨c₀, hc₀, hg⟩ := h
     have e : {c | c ∈ S ∧ g ∈ (ζ c).R ∧ (ζ c).v g ≤ 1} = S ∩ (fun c => (ζ c).v g) ⁻¹' Set.Iic 1 := by
       ext c
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage, Set.mem_Iic]
+      simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage, Set.mem_Iic]
       exact ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, mem_support_of_mem_support_at_radius hpos hG hc₀ h.1 hg, h.2⟩⟩
     rw [e]
     exact (continuousOn_toFun_apply hpos hG g).preimage_isClosed_of_isClosed hS isClosed_Iic
   · push Not at h
     have e : {c | c ∈ S ∧ g ∈ (ζ c).R ∧ (ζ c).v g ≤ 1} = ∅ := by
       ext c
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
       exact fun hc hg => absurd hg (h c hc)
     rw [e]
     exact isClosed_empty
@@ -49,7 +49,7 @@ theorem exists_isClosed_continuousOn_idealNorm_chart (hB : SubalgebraSpecPropert
   · have e : {c | c ∈ S ∧ ∀ g ∈ G, g ∈ (ζ c).R ∧ (ζ c).v g ≤ 1} =
         S ∩ ⋂ g ∈ G, {c | c ∈ S ∧ g ∈ (ζ c).R ∧ (ζ c).v g ≤ 1} := by
       ext c
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter]
+      simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter]
       exact ⟨fun h => ⟨h.1, fun g hg => ⟨h.1, h.2 g hg⟩⟩, fun h => ⟨h.1, fun g hg => (h.2 g hg).2⟩⟩
     rw [e]
     exact hS.inter (isClosed_biInter fun g _ => isClosed_setOf_mem_support_toFun_le_one hS hpos hG g)

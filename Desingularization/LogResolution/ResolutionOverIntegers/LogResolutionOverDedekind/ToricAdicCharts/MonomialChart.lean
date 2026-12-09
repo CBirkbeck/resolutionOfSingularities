@@ -41,9 +41,11 @@ section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {A S : Subalgebra k K} {p : ℕ}
   {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α β : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem unitMonomial_mem_of_mem_spec (T : IsMonomialChart A Q e α β) (hS : S ∈ spec A) {q : Fin r → ℤ} (hq : q ∈ Q) : unitMonomial e q ∈ S :=
   le_of_mem_spec hS (T.emem _ hq)
 
+omit [FaithfulSMul k K] in
 theorem unitMonomial_mem_monomials_of_rad_eq (T : IsMonomialChart A Q e α β) (hS : S ∈ spec A) {π' : IdealSheaf k K}
     (hrad : radicalIn S (π' S) = radicalIn S {unitMonomial e β}) (hπS : π' S ⊆ S) {q : Fin r → ℤ} (hq : q ∈ Q) :
     unitMonomial e q ∈ boundaryMonoid π' S := by
@@ -57,6 +59,7 @@ theorem unitMonomial_mem_monomials_of_rad_eq (T : IsMonomialChart A Q e α β) (
   refine ⟨hfS, n * m, LocalToricChart.mem_spanIn_singleton.2 ⟨g ^ m * unitMonomial e (m • β - q), S.mul_mem (S.pow_mem hg m) hb, ?_⟩⟩
   rw [pow_mul, hgf, mul_pow, ← unitMonomial_nsmul, mul_assoc, ← unitMonomial_add, sub_add_cancel]
 
+omit [FaithfulSMul k K] in
 theorem exists_eq_unit_mul_unitMonomial_of_mem_boundaryMonoid (T : IsMonomialChart A Q e α β) (hS : S ∈ spec A) (hαS : unitMonomial e α ∈ nonUnitsIn S) {π' : IdealSheaf k K}
     (hrad : radicalIn S (π' S) = radicalIn S {unitMonomial e β}) {m : K} (hm : m ∈ boundaryMonoid π' S) :
     ∃ q ∈ Q, ∃ u, IsUnitIn S u ∧ m = u * unitMonomial e q := by
@@ -71,6 +74,7 @@ theorem exists_eq_unit_mul_unitMonomial_of_mem_boundaryMonoid (T : IsMonomialCha
     mul_div_assoc, div_self hm.2.1, mul_one]
   exact hc
 
+omit [FaithfulSMul k K] in
 theorem exists_eq_sub_of_isUnitIn_unitMonomial (T : IsMonomialChart A Q e α β) (hS : S ∈ spec A) (hαS : unitMonomial e α ∈ nonUnitsIn S) {b : Fin r → ℤ}
     (hu : IsUnitIn S (unitMonomial e b)) :
     ∃ d ∈ Q, ∃ b' ∈ Q, IsUnitIn S (unitMonomial e d) ∧ IsUnitIn S (unitMonomial e b') ∧ b = d - b' := by
@@ -98,6 +102,7 @@ section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {A : Subalgebra k K} {p : ℕ}
   {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α β : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_unitMonomial_div_pow_ord (T : IsMonomialChart A Q e α β) {π' : IdealSheaf k K} {ξ : Subalgebra k K} (hξA : ξ ∈ spec A)
     (hradξ : radicalIn ξ (π' ξ) = radicalIn ξ {unitMonomial e β}) {g : K} (hg : LocalToricChart.IsMonomialGenerator π' ξ g) (a : Fin r → ℤ) :
     IsUnitIn ξ (unitMonomial e a / g ^ (ord π' ξ (unitMonomial e a))) := by
@@ -116,6 +121,7 @@ theorem isUnitIn_unitMonomial_div_pow_ord (T : IsMonomialChart A Q e α β) {π'
   rw [heq] at h
   rwa [LocalToricChart.ord_eq_of_isUnitIn_div_zpow hg h]
 
+omit [FaithfulSMul k K] in
 theorem exists_isFacetFunctional_ord_of_isBoundaryComponent (T : IsMonomialChart A Q e α β) {π' : IdealSheaf k K} {R ξ : Subalgebra k K} (hξA : ξ ∈ spec A)
     (hαξ : unitMonomial e α ∈ nonUnitsIn ξ) (hradξ : radicalIn ξ (π' ξ) = radicalIn ξ {unitMonomial e β}) (hRξ : R ≤ ξ) (hc : IsBoundaryComponent π' ξ) :
     ∃ φ : (Fin r → ℤ) →+ ℤ, IsFacetFunctional (Q : Set (Fin r → ℤ)) φ ∧ (∀ a ∈ Q, IsUnitIn R (unitMonomial e a) → φ a = 0) ∧

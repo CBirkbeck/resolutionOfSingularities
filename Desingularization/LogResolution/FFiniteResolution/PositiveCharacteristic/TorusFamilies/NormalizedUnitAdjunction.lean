@@ -44,7 +44,7 @@ lemma normalizedAdjoinUnit_eq_normalization (hB : SubalgebraSpecProperties k) {i
       · exact le_normalization _ (Algebra.subset_adjoin (Or.inr (Or.inr rfl)))
     exact normalization_le hB (isNormal_normalization hB _) hle
 
-lemma mem_normalizedAdjoinUnit_of_pow_mul (hB : SubalgebraSpecProperties k) {i : K →ₐ[k] K'} {C : Subalgebra k K} {μ : K'} {M : ℕ} (hM : 0 < M) {c : K}
+lemma mem_normalizedAdjoinUnit_of_pow_mul (_ : SubalgebraSpecProperties k) {i : K →ₐ[k] K'} {C : Subalgebra k K} {μ : K'} {M : ℕ} (hM : 0 < M) {c : K}
     (hc : c ≠ 0) (hcinv : c⁻¹ ∈ C) : μ ∈ normalizedAdjoinUnit i C (μ ^ M * i c) :=
   Algebra.subset_adjoin (isIntegral_adjoin_pow_mul hM hc hcinv)
 

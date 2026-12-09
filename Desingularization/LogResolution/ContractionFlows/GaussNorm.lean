@@ -14,6 +14,7 @@ def IsGaussPoint (T : Q) : Prop := ∀ c : P, ‖c‖ ≤ 1 → ‖T - ι c‖ =
 noncomputable def gaussNorm (W : P[X]) : ℝ :=
   (Finset.range (W.natDegree + 1)).sup' (by simp) fun n => ‖W.coeff n‖
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_le_gaussNorm (W : P[X]) (n : ℕ) : ‖W.coeff n‖ ≤ gaussNorm W := by
   by_cases hn : n ≤ W.natDegree
   · exact Finset.le_sup' (fun n => ‖W.coeff n‖) (Finset.mem_range.2 (Nat.lt_succ_of_le hn))
@@ -21,13 +22,16 @@ lemma norm_coeff_le_gaussNorm (W : P[X]) (n : ℕ) : ‖W.coeff n‖ ≤ gaussNo
     exact (norm_nonneg _).trans
       (Finset.le_sup' (fun n => ‖W.coeff n‖) (Finset.mem_range.2 (Nat.succ_pos _)))
 
+omit [IsUltrametricDist P] in
 lemma gaussNorm_nonneg (W : P[X]) : 0 ≤ gaussNorm W := (norm_nonneg _).trans (norm_coeff_le_gaussNorm W 0)
 
+omit [IsUltrametricDist P] in
 lemma exists_norm_coeff_eq_gaussNorm (W : P[X]) : ∃ n, ‖W.coeff n‖ = gaussNorm W := by
   obtain ⟨n, _, hn⟩ := Finset.exists_mem_eq_sup' (s := Finset.range (W.natDegree + 1)) (by simp)
     fun n => ‖W.coeff n‖
   exact ⟨n, hn.symm⟩
 
+omit [IsUltrametricDist P] in
 lemma gaussNorm_le {W : P[X]} {B : ℝ} (h : ∀ n, ‖W.coeff n‖ ≤ B) : gaussNorm W ≤ B := by
   obtain ⟨n, hn⟩ := exists_norm_coeff_eq_gaussNorm W
   rw [← hn]
@@ -35,6 +39,7 @@ lemma gaussNorm_le {W : P[X]} {B : ℝ} (h : ∀ n, ‖W.coeff n‖ ≤ B) : gau
 
 variable {ι}
 
+omit [IsUltrametricDist P] in
 lemma norm_eval₂_le_pow_mul_gaussNorm (hι : ∀ x, ‖ι x‖ = ‖x‖) (W : P[X]) {t : Q} {R : ℝ} (hR : 1 ≤ R) (ht : ‖t‖ ≤ R) :
     ‖W.eval₂ ι t‖ ≤ R ^ W.natDegree * gaussNorm W := by
   rw [eval₂_eq_sum_range]
@@ -46,6 +51,7 @@ lemma norm_eval₂_le_pow_mul_gaussNorm (hι : ∀ x, ‖ι x‖ = ‖x‖) (W :
   exact mul_le_mul ((pow_le_pow_left₀ (norm_nonneg _) ht n).trans (pow_le_pow_right₀ hR hn'))
     (norm_coeff_le_gaussNorm W n) (norm_nonneg _) (pow_nonneg (zero_le_one.trans hR) _)
 
+omit [IsUltrametricDist Q] in
 lemma gaussNorm_mul_pow_natDegree_le_norm_eval₂ [IsAlgClosed P] (hι : ∀ x, ‖ι x‖ = ‖x‖) {t : Q} {s : ℝ} (hs : 0 < s)
     (W : P[X]) (hW : ∀ z ∈ W.roots, s * max 1 ‖z‖ ≤ ‖t - ι z‖) :
     gaussNorm W * s ^ W.natDegree ≤ ‖W.eval₂ ι t‖ := by
@@ -53,6 +59,7 @@ lemma gaussNorm_mul_pow_natDegree_le_norm_eval₂ [IsAlgClosed P] (hι : ∀ x, 
   rw [← hn]
   exact norm_coeff_mul_pow_natDegree_le_norm_eval₂ ι hs W hW hι n
 
+omit [IsUltrametricDist P] in
 lemma IsGaussPoint.norm_sub_eq_max (hι : ∀ x, ‖ι x‖ = ‖x‖) {T : Q} (hT : IsGaussPoint ι T) (z : P) :
     ‖T - ι z‖ = max 1 ‖z‖ := by
   rcases le_or_gt ‖z‖ 1 with hz | hz
@@ -61,6 +68,7 @@ lemma IsGaussPoint.norm_sub_eq_max (hι : ∀ x, ‖ι x‖ = ‖x‖) {T : Q} (
     rw [max_eq_right hz.le, sub_eq_add_neg, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm
       (by rw [norm_neg, hι, h1]; exact hz.ne), norm_neg, hι, h1, max_eq_right hz.le]
 
+omit [IsUltrametricDist P] in
 lemma IsGaussPoint.norm_le_one (hι : ∀ x, ‖ι x‖ = ‖x‖) {T : Q} (hT : IsGaussPoint ι T) : ‖T‖ ≤ 1 := by
   simpa using (hT.norm_sub_eq_max hι 0).le
 
@@ -70,6 +78,7 @@ lemma IsGaussPoint.norm_eval₂_eq_gaussNorm [IsAlgClosed P] (hι : ∀ x, ‖ι
   · simpa using norm_eval₂_le_pow_mul_gaussNorm hι W le_rfl (hT.norm_le_one hι)
   · simpa using gaussNorm_mul_pow_natDegree_le_norm_eval₂ hι one_pos W fun z _ => by rw [one_mul, hT.norm_sub_eq_max hι]
 
+omit [IsUltrametricDist P] in
 lemma eq_zero_of_gaussNorm_eq_zero {W : P[X]} (h : gaussNorm W = 0) : W = 0 := by
   ext n
   rw [coeff_zero, ← norm_le_zero_iff, ← h]

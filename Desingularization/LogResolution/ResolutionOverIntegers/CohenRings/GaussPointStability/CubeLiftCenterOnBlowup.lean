@@ -17,6 +17,7 @@ section
 variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k K'] [Field K'']
   [Algebra k K''] [FaithfulSMul k K''] [Algebra K' K''] [IsScalarTower k K' K'']
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeExtensionSubalgebra.mem_of_mem_cube (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) {X : PointSpace k K'} {π : IdealSheaf k K'} {c₀ : ℕ} {T : K''}
     {R : Subalgebra k K''} (h : R ∈ cube X π c₀ T) : T ∈ R := by
   obtain ⟨⟨R₁, hR₁, j, -, -, A, -, -, hdom⟩, -⟩ := h

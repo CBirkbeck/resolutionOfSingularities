@@ -9,11 +9,13 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [CommRing P]
 
 noncomputable def substPowVariable (i : σ) (p : ℕ) : σ → MvPowerSeries σ P := fun m => if m = i then X m ^ p else X m
 
+omit [Fintype σ] in
 lemma constantCoeff_substPowVariable {i : σ} {p : ℕ} (hp : p ≠ 0) : ∀ m, constantCoeff (substPowVariable (P := P) i p m) = 0 := by
   intro m
   unfold substPowVariable
   split_ifs <;> simp [hp]
 
+omit [Fintype σ] in
 lemma prod_X_pow_eq_monomial (S : Finset σ) (E : σ → ℕ) :
     ∏ s ∈ S, (X s : MvPowerSeries σ P) ^ E s = monomial (∑ s ∈ S, Finsupp.single s (E s)) 1 := by
   induction S using Finset.induction_on with
@@ -34,11 +36,11 @@ lemma coeff_single_one_subst_substPowVariable {i : σ} {p : ℕ} (hp : 2 ≤ p) 
     intro s _
     unfold substPowVariable
     split_ifs <;> simp [pow_mul]
-  rw [e, prod_X_pow_eq_monomial, coeff_monomial, if_neg, smul_zero]
+  rw [e, prod_X_pow_eq_monomial, coeff_monomial, ite_eq_right, smul_zero]
   intro h
   have := congrArg (fun K : σ →₀ ℕ => K i) h
   simp only [Finsupp.single_eq_same, Finsupp.finsetSum_apply, Finsupp.single_apply] at this
-  rw [Finset.sum_eq_single i (fun b _ hb => if_neg hb) (by simp), if_pos rfl, if_pos rfl] at this
+  rw [Finset.sum_eq_single i (fun b _ hb => ite_eq_right hb) (by simp), ite_eq_left rfl, ite_eq_left rfl] at this
   rcases Nat.eq_zero_or_pos (d i) with h0 | h0
   · rw [h0] at this
     simp at this
@@ -55,11 +57,11 @@ lemma det_linearCoeff_updateVariable (i : σ) (y : MvPowerSeries σ P) (hy : coe
       rw [Matrix.updateRow_self]
       simp [updateVariable, Matrix.one_apply]
     · rw [Matrix.updateRow_ne hl]
-      simp only [Matrix.of_apply, updateVariable, if_neg hl, coeff_X, Matrix.one_apply]
+      simp only [Matrix.of_apply, updateVariable, ite_eq_right hl, coeff_X, Matrix.one_apply]
       by_cases hlm : l = m
       · subst hlm
         simp
-      · rw [if_neg hlm, if_neg]
+      · rw [ite_eq_right hlm, ite_eq_right]
         intro h
         exact hlm ((Finsupp.single_left_inj one_ne_zero).1 h).symm
   rw [hM, Matrix.det_updateRow_sum, Matrix.det_one, smul_eq_mul, mul_one]
@@ -92,7 +94,7 @@ theorem exists_coordinate_change_pow_eq_subst (rt : P → P) (hrt : ∀ x, rt x 
   obtain ⟨u, hud⟩ : ∃ u, u = remainderDivSeries p rt f κ - X i := ⟨_, rfl⟩
   rw [← hud] at hu0 hu hu1
   obtain ⟨c, hcd⟩ : ∃ c, c = updateVariable i (substInverseLimit i u) := ⟨_, rfl⟩
-  have hc0 : ∀ m, constantCoeff (c m) = 0 := hcd ▸ constantCoeff_updateVariable (constantCoeff_substInverseLimit hu0 hu)
+  have hc0 : ∀ m, constantCoeff (c m) = 0 := hcd ▸ constantCoeff_updateVariable (constantCoeff_substInverseLimit)
   have hcs : HasSubst c := hasSubst_of_constantCoeff_zero hc0
   have hc1 : ∀ m I, ‖coeff I (c m)‖ ≤ 1 := fun m => by
     rw [hcd]
@@ -117,7 +119,7 @@ theorem exists_coordinate_change_pow_eq_subst (rt : P → P) (hrt : ∀ x, rt x 
     charP_of_injective_algebraMap (algebraMap P (MvPowerSeries σ P)).injective p
   refine ⟨c, C (rt κ) * X i + subst (substPowVariable i p) (subst c (pthRootCoeffSeries p rt f)),
     fun m => ⟨hc1 m, hc0 m⟩, ?_, ?_, ?_, ?_⟩
-  · rw [hcd, det_linearCoeff_updateVariable i (substInverseLimit i u) (coeff_single_one_substInverseLimit hu0 hu), norm_one]
+  · rw [hcd, det_linearCoeff_updateVariable i (substInverseLimit i u) (coeff_single_one_substInverseLimit hu), norm_one]
   · refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _)
       (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _)) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_of_norm_coeff_le (C := max 1 B) ?_)
     exact norm_coeff_subst_le hφ0 hφ1 (le_trans zero_le_one (le_max_left _ _))
@@ -126,7 +128,7 @@ theorem exists_coordinate_change_pow_eq_subst (rt : P → P) (hrt : ∀ x, rt x 
     rw [add_pow_char, mul_pow, ← map_pow, hrt, hcf, subst_add hφs, subst_mul hφs, subst_pow hφs,
       subst_C, subst_X hφs]
     simp [substPowVariable]
-  · rw [map_add, coeff_single_one_subst_substPowVariable hp2, add_zero, coeff_C_mul, coeff_X, if_pos rfl, mul_one]
+  · rw [map_add, coeff_single_one_subst_substPowVariable hp2, add_zero, coeff_C_mul, coeff_X, ite_eq_left rfl, mul_one]
     intro h
     apply hκ
     rw [← hrt κ, h, zero_pow hp0]

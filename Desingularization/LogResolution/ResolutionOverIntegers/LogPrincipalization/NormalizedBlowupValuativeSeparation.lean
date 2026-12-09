@@ -9,11 +9,13 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
 
 noncomputable def stalkToField (x : S) : S.presheaf.stalk x →+* K := M.φ.comp (stalkToFunctionField x).hom
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_injective (x : S) : Function.Injective (stalkToField M x) := by
   have h1 : Function.Injective (stalkToFunctionField x).hom :=
     IsFractionRing.injective (S.presheaf.stalk x) S.functionField
   exact M.bij.1.comp h1
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_range_stalkToField (x : S) (c : k) : algebraMap k K c ∈ (stalkToField M x).range := by
   rw [← M.kcomp c]
   refine ⟨(S.presheaf.germ ⊤ x trivial).hom (M.s.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)), ?_⟩
@@ -22,6 +24,7 @@ theorem algebraMap_mem_range_stalkToField (x : S) (c : k) : algebraMap k K c ∈
     TopCat.Presheaf.germ_stalkSpecializes _ _ _
   rw [← key]; rfl
 
+omit [FaithfulSMul k K] in
 theorem point_eq_range_stalkToField (x : S) : (M.point x : Set K) = Set.range (stalkToField M x) := by
   apply le_antisymm
   · let T : Subalgebra k K := { (stalkToField M x).range with algebraMap_mem' := algebraMap_mem_range_stalkToField M x }
@@ -42,6 +45,7 @@ noncomputable def stalkToValuationSubring (x : S) (V : ValuationSubring K) (hV :
     S.presheaf.stalk x →+* V :=
   (stalkToField M x).codRestrict V hV
 
+omit [FaithfulSMul k K] in
 theorem isLocalHom_stalkToValuationSubring (x : S) (O : Subalgebra k K) (h : ∀ z : K, z ∈ O ∨ z⁻¹ ∈ O)
     (hx : Dominates O (M.point x)) (hV : ∀ a, stalkToField M x a ∈ valuationSubringOfSubalgebra O h) :
     IsLocalHom (stalkToValuationSubring M x (valuationSubringOfSubalgebra O h) hV) := by
@@ -70,6 +74,7 @@ noncomputable def fromSpecValuationSubring (x : S) (V : ValuationSubring K) (hV 
     Spec (CommRingCat.of V) ⟶ S :=
   Spec.map (CommRingCat.ofHom (stalkToValuationSubring M x V hV)) ≫ S.fromSpecStalk x
 
+omit [FaithfulSMul k K] in
 theorem specMap_comp_fromSpecValuationSubring (x : S) (V : ValuationSubring K) (hV : ∀ a, stalkToField M x a ∈ V) :
     Spec.map (CommRingCat.ofHom (algebraMap V K)) ≫ fromSpecValuationSubring M x V hV =
       Spec.map (functionFieldHom M) ≫
@@ -80,6 +85,7 @@ theorem specMap_comp_fromSpecValuationSubring (x : S) (V : ValuationSubring K) (
   rw [fromSpecValuationSubring, ← Category.assoc, ← Spec.map_comp, e]
   simp only [Spec.map_comp, Category.assoc, stalkToFunctionField, Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
 
+omit [FaithfulSMul k K] in
 theorem fromSpecValuationSubring_closedPoint (x : S) (O : Subalgebra k K) (h : ∀ z : K, z ∈ O ∨ z⁻¹ ∈ O)
     (hx : Dominates O (M.point x)) (hV : ∀ a, stalkToField M x a ∈ valuationSubringOfSubalgebra O h) :
     fromSpecValuationSubring M x (valuationSubringOfSubalgebra O h) hV (IsLocalRing.closedPoint (valuationSubringOfSubalgebra O h)) = x := by

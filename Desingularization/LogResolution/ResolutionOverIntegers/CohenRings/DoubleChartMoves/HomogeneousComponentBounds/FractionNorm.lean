@@ -101,8 +101,8 @@ theorem exists_unit_algebraMap_eq_of_fractionNorm_sub_one_lt_one (Vp : PerfectCo
   have hoo : o * o' = 1 := by
     apply IsFractionRing.injective O (FractionRing O)
     rw [map_mul, map_one]
-    first | rw [← ho, ← ho', Units.mul_inv] | rw [ho, ho', Units.mul_inv]
-  exact ⟨Units.mkOfMulEqOne o o' hoo, by first | exact ho.symm | exact ho⟩
+    first | rw [← ho, ← ho', Units.mul_inv]
+  exact ⟨Units.mkOfMulEqOne o o' hoo, by first | exact ho.symm⟩
 
 theorem algebraMap_prod_zpow_eq {n : ℕ} (θ : Fin n → (FractionRing O)ˣ) (gg : Fin n → Oˣ)
     (hgg : ∀ k, algebraMap O (FractionRing O) (gg k : O) = θ k) (u : Fin n → ℤ) :

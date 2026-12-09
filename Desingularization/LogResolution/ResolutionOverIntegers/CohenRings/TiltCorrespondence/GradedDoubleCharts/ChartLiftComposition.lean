@@ -15,17 +15,20 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing kb] [Field Kb] [Algebra kb Kb]
   {m : ℕ} {t : Fin m → Λ}
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.DoubleChartLocalization.map_prod_coord_pow_exponent (D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (loc : D.S →+* D'.S) (e : D.C.xs ≃ D'.C.xs)
     (he : ∀ i : D.C.xs, loc (D.C.coord i.1) = D'.C.coord (e i).1 ∧ D.C.α i.1 = D'.C.α (e i).1) :
     loc (∏ i, D.C.coord i ^ D.C.α i) = ∏ i, D'.C.coord i ^ D'.C.α i := by
   rw [map_prod]; simp only [map_pow]
   exact Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.DistinguishedQuotientUnits.prod_pow_eq_of_equiv _ _ _ _ D.C.α_zero D'.C.α_zero e _ _ he
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.DoubleChartLocalization.map_monomial (D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (loc : D.S →+* D'.S) (e : D.C.xs ≃ D'.C.xs)
     (he : ∀ i : D.C.xs, loc (D.C.coord i.1) = D'.C.coord (e i).1 ∧ D.C.α i.1 = D'.C.α (e i).1) :
     loc D.C.monomial = D'.C.monomial :=
   map_prod_coord_pow_exponent D D' loc e he
 
+omit [CharP O p] [PerfectRing O p] [Fact p.Prime] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.DoubleChartLocalization.boundaryMonomialAt_comp (D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (loc : D.S →+* D'.S) (e : D.C.xs ≃ D'.C.xs)
     (he : ∀ i : D.C.xs, loc (D.C.coord i.1) = D'.C.coord (e i).1 ∧ D.C.α i.1 = D'.C.α (e i).1) (τ' : D'.S →+* O) :
     boundaryMonomialAt D.C (τ'.comp loc) = boundaryMonomialAt D'.C τ' := by
@@ -33,6 +36,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   simp only [map_prod, map_pow] at this
   simpa [boundaryMonomialAt] using this
 
+omit [Fact (Nat.Prime p)] [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.DoubleChartLocalization.map_monomial_eq_boundaryMonomialAt {n : ℕ} {S : Type u} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (τ : S →+* O) :
     τ C.monomial = boundaryMonomialAt C τ := by
   simp [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, boundaryMonomialAt, map_prod, map_pow]
@@ -72,7 +76,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   intro i hi
   obtain ⟨w, hw, hw'⟩ := hL1 (e ⟨i, hi⟩).1 (e ⟨i, hi⟩).2
   refine ⟨w, hw, ?_⟩
-  rw [RingHom.comp_apply, (he ⟨i, hi⟩).1, hw']; simp only [dif_pos hi]
+  rw [RingHom.comp_apply, (he ⟨i, hi⟩).1, hw']; simp only [dite_eq_left hi]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.DoubleChartLocalization.isChartForm_comp_of_le (V : PerfectCompleteValuation p O) (D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (loc : D.S →+* D'.S) (hleb : D.Rb ≤ D'.Rb)
     (e : D.C.xs ≃ D'.C.xs)

@@ -117,7 +117,7 @@ theorem norm_taylorAt_sub_le {K : Type u} [Field K] {n : ℕ} (tk : K →+* MvPo
   · subst hI
     simp [coeff_zero_eq_constantCoeff, htk]
     exact hζ0
-  · rw [map_sub, coeff_C, if_neg hI, sub_zero, coeff_map, norm_mul]
+  · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero, coeff_map, norm_mul]
     have hdeg : 1 ≤ I.degree := by
       rcases Nat.eq_zero_or_pos I.degree with h | h
       · exact absurd ((Finsupp.degree_eq_zero_iff I).1 h) hI
@@ -153,7 +153,7 @@ theorem exists_taylorHom_of_isPBasis {p : ℕ} [Fact p.Prime] {K : Type u} [Fiel
 section
 variable {p : ℕ}
 
-theorem norm_monomial_le {Q : Type u} [NormedField Q] {n : ℕ} {w : Fin n → Q} {r : ℝ} (hr : 0 ≤ r)
+theorem norm_monomial_le {Q : Type u} [NormedField Q] {n : ℕ} {w : Fin n → Q} {r : ℝ} (_ : 0 ≤ r)
     (hw : ∀ b, ‖w b‖ ≤ r) (m : Fin n →₀ ℕ) : ‖m.prod fun i e => w i ^ e‖ ≤ r ^ m.degree := by
   classical
   have hd : m.degree = ∑ i ∈ m.support, m i := rfl
@@ -218,7 +218,7 @@ theorem exists_isometry_gaussField_ext {j : ℕ} {P : Type u} [NormedField P] {G
     rw [hσ, hαβ]
     rfl
   have hu : UniformContinuous σ := (AddMonoidHomClass.isometry_of_norm σ hσn).uniformContinuous
-  have hi : IsUniformInducing α.fieldRange.subtype := isUniformEmbedding_subtype_val.isUniformInducing
+  have hi : IsUniformInducing α.fieldRange.subtype := isUniformEmbedding_subtypeVal.isUniformInducing
   have hd : DenseRange α.fieldRange.subtype := by
     rw [Metric.denseRange_iff]
     intro x r hr
@@ -364,7 +364,7 @@ theorem exists_infinite_centers_near_of_finite_solutions (F₀ : Subfield Om) (h
   have hC : ∀ c : Om, MemSubstSeries F₁ (C c : MvPowerSeries (Fin n) Om) := fun c =>
     ⟨c, 1, hSS.1.1, by
       ext μ
-      simp only [coeff_C, MvPowerSeries.coeff_smul, coeff_one, smul_eq_mul]
+      simp only [coeff_C, MvPowerSeries.coeff_smul, coeff_one]
       split_ifs <;> simp⟩
   let H : Fin L → MvPowerSeries (Fin n) F₁ := fun l μ => ⟨coeff μ (Fs l), hF01 (hFs l μ)⟩
   have hH : ∀ l, mapCoeffField F₁ (H l) = Fs l := fun l => by
@@ -557,7 +557,7 @@ theorem infiniteFiberPartners_of_taylorSystem_of_algIndep (hV0 : TaylorSystemSol
   let y : Fin A.e'' → Om := fun b => f1 (y0 b)
   have hOmp : CharP Om p := (RingHom.charP_iff_charP ξ p).1 hGp
   obtain ⟨c2, hc2⟩ := hH.big.onto 2 (by norm_num)
-  letI : NontriviallyNormedField Om :=
+  let : NontriviallyNormedField Om :=
     { (inferInstance : NormedField Om) with
       non_trivial := ⟨ξ (G.ψ (algebraMap P G.O c2)), by
         rw [hξ, Desingularization.LogResolution.FiberSystems.FiniteFiberAgreement.norm_embedding_algebraMap, hc2]; norm_num⟩ }
@@ -734,7 +734,7 @@ theorem infiniteFiberPartners_of_taylorSystem_of_algIndep (hV0 : TaylorSystemSol
       (fun b => Y0 b + ι2 (wst b - z T b)) hwn hwg
     exact ⟨Tp, h1, h2, h3⟩
   obtain ⟨T1, hT1⟩ := hwst.nonempty
-  haveI : Nonempty (D.KbP →+* Q) := ⟨(hext T1 hT1).choose⟩
+  have : Nonempty (D.KbP →+* Q) := ⟨(hext T1 hT1).choose⟩
   choose! Φ hΦn hΦe hΦY using hext
   have hΦc : ∀ T ∈ Sc, (Φ T).comp D.emb = ι2.comp T := fun T hT => by
     ext x; exact hΦe T hT x

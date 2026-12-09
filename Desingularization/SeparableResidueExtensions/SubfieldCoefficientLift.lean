@@ -15,9 +15,11 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q]
 def liftToSubfieldCoeffs (B : Subfield Q) (S : MvPowerSeries σ Q) (h : ∀ I, coeff I S ∈ B) : MvPowerSeries σ B :=
   fun I => ⟨coeff I S, h I⟩
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [Fintype σ] [LinearOrder σ] in
 lemma coeff_liftToSubfieldCoeffs (B : Subfield Q) (S : MvPowerSeries σ Q) (h : ∀ I, coeff I S ∈ B) (I : σ →₀ ℕ) :
     coeff I (liftToSubfieldCoeffs B S h) = ⟨coeff I S, h I⟩ := rfl
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [Fintype σ] [LinearOrder σ] in
 lemma liftToSubfieldCoeffs_eq_of_map_eq (B : Subfield Q) {S : MvPowerSeries σ Q} (h : ∀ I, coeff I S ∈ B)
     {f : MvPowerSeries σ B} (hf : map B.subtype f = S) : liftToSubfieldCoeffs B S h = f := by
   subst hf
@@ -25,16 +27,19 @@ lemma liftToSubfieldCoeffs_eq_of_map_eq (B : Subfield Q) {S : MvPowerSeries σ Q
   rw [coeff_liftToSubfieldCoeffs]
   exact MvPowerSeries.coeff_map _ _ _
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [Fintype σ] [LinearOrder σ] in
 lemma hasBoundedCoeffs_liftToSubfieldCoeffs (B : Subfield Q) {S : MvPowerSeries σ Q} (h : ∀ I, coeff I S ∈ B) (hS : HasBoundedCoeffs S) :
     HasBoundedCoeffs (liftToSubfieldCoeffs B S h) := by
   obtain ⟨C, hC⟩ := hS
   exact ⟨C, fun I => by rw [coeff_liftToSubfieldCoeffs]; exact hC I⟩
 
+omit [IsUltrametricDist Q] [CompleteSpace Q] [Fintype σ] [LinearOrder σ] in
 lemma supNorm_liftToSubfieldCoeffs (B : Subfield Q) {S : MvPowerSeries σ Q} (h : ∀ I, coeff I S ∈ B) :
     Desingularization.NonarchimedeanAnalysis.supNorm (liftToSubfieldCoeffs B S h) = Desingularization.NonarchimedeanAnalysis.supNorm S := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm
   congr 1
 
+omit [CompleteSpace Q] [Fintype σ] in
 lemma map_subtype_mem_boundedSeriesSubring (B : Subfield Q) (f : {f : MvPowerSeries σ B // HasBoundedCoeffs f}) :
     map B.subtype f.1 ∈ boundedSeriesSubring B := by
   obtain ⟨C, hC⟩ := f.2
@@ -63,7 +68,7 @@ theorem simpleRootsNearRange_of_boundedSeries_dense (B : Subfield Q) (N : Set Q)
   have hLmap : ∀ (f : {f : MvPowerSeries σ B // HasBoundedCoeffs f}) (h : map B.subtype f.1 ∈ boundedSeriesSubring B),
       L _ h = f := fun f h => Subtype.ext (liftToSubfieldCoeffs_eq_of_map_eq B h.2 rfl)
   let ζQ : MvPowerSeries σ Q → Q := fun S => if h : S ∈ boundedSeriesSubring B then ζ (L S h) else 0
-  have hζQ : ∀ S (h : S ∈ boundedSeriesSubring B), ζQ S = ζ (L S h) := fun S h => dif_pos h
+  have hζQ : ∀ S (h : S ∈ boundedSeriesSubring B), ζQ S = ζ (L S h) := fun S h => dite_eq_left h
   have hζmap : ∀ f : {f : MvPowerSeries σ B // HasBoundedCoeffs f}, ζQ (map B.subtype f.1) = ζ f := fun f => by
     rw [hζQ _ (map_subtype_mem_boundedSeriesSubring B f), hLmap f (map_subtype_mem_boundedSeriesSubring B f)]
   refine simpleRootsNearRange_of_series B N ζQ ?_ ?_ ?_ ?_ ?_ ι la hnorm hιB (fun a => map B.subtype (Λ a).1)

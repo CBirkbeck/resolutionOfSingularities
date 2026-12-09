@@ -8,7 +8,7 @@ namespace Desingularization.SemistableReduction.ImmediateExtensions
 open Desingularization.SemistableReduction.LocalMonomialization Desingularization.SemistableReduction.ImmediateExtensions.HenselKrasner
 
 theorem separableGeneratorApproxFromBase_of_isTrivialOnBase {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω]
-    [Algebra k Ω] [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (hw : IsTrivialOnBase k Ω w)
+    [Algebra k Ω] [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (_ : IsTrivialOnBase k Ω w)
     (hHBasic : HenselizationIsImmediateIdempotent k Ω w) (hHIso : HenselizationIsConjugateIsometric k Ω w) (hIsoUp : ConjugateIsometricHenselianAndGoesUp k Ω w) :
     SeparableGeneratorApproxFromBase k Ω w := by
   intro l E c ε hE hsep hε
@@ -72,11 +72,11 @@ theorem separableGeneratorApproxFromBase_of_isTrivialOnBase {k : Type u} [Field 
   exact (separable_map _).1 this
 
 theorem krasnerLemma_of_isTrivialOnBase {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω]
-    [Algebra k Ω] [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (hw : IsTrivialOnBase k Ω w) : KrasnerLemma k Ω w :=
+    [Algebra k Ω] [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (_ : IsTrivialOnBase k Ω w) : KrasnerLemma k Ω w :=
   krasnerLemma
 
 theorem newtonHenselPolynomial_of_isTrivialOnBase {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω]
-    [Algebra k Ω] [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (hw : IsTrivialOnBase k Ω w)
+    [Algebra k Ω] [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (_ : IsTrivialOnBase k Ω w)
     (hHBasic : HenselizationIsImmediateIdempotent k Ω w) (hNP : NewtonPolygonRootCount Ω w) (hHIso : HenselizationIsConjugateIsometric k Ω w) : NewtonHenselPolynomial k Ω w :=
   ⟨fun F G θ₀ hG hθ₀ hw0 hlt => exists_root_mem_henselization_of_lt_sq_deriv hHBasic hNP hHIso F G θ₀ hG hθ₀ hw0 hlt,
     fun G θ θ' hG hθ h0 h0' hlt => eq_of_isRoot_of_sub_lt_deriv G θ θ' hG hθ h0 h0' hlt⟩

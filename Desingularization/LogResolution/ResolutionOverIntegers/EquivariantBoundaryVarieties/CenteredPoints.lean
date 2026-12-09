@@ -29,12 +29,14 @@ theorem exists_dvr_dominating_valuation_lt_one (R : Subring K) [IsLocalRing R] [
       (a3 _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ ht)))
   exact (V.valuation_lt_one_iff (Subring.inclusion a2 x)).1 (this hx)
 
+omit [FaithfulSMul k K] in
 theorem isLocalRing_isNoetherianRing_of_isChartPoint [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsChartPoint R) :
     IsLocalRing R.toSubring ∧ IsNoetherianRing R.toSubring ∧ IsFractionRing R.toSubring K ∧
       IsIntegrallyClosed R.toSubring := by
   obtain ⟨hL, -, -, hN, hF, hI, -⟩ := NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint hR
   exact ⟨NormalAffineChart.isLocalSubalgebra_iff.1 hL, hN, hF, hI⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_maximalIdeal_of_not_isUnitIn {R : Subalgebra k K} (hL : IsLocalRing R.toSubring) {x : K} (hx : x ∈ R) (hu : ¬ IsUnitIn R x) :
     (⟨x, hx⟩ : R.toSubring) ∈ maximalIdeal R.toSubring := by
   rw [mem_maximalIdeal, mem_nonunits_iff]
@@ -49,6 +51,7 @@ theorem valuation_lt_one_of_inv_not_mem {V : ValuationSubring K} {x : K} (hx : x
   refine lt_of_le_of_ne ((V.valuation_le_one_iff _).2 hx) fun e => h ?_
   rw [← V.valuation_le_one_iff, map_inv₀, e, inv_one]
 
+omit [FaithfulSMul k K] in
 theorem exists_dvr_dominating_not_mem_of_not_mem [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsChartPoint R) {f : K} (hf : f ∉ R) :
     ∃ V : ValuationSubring K, IsDiscreteValuationRing V ∧ (R : Set K) ⊆ V ∧
       (∀ x ∈ R, ¬ IsUnitIn R x → V.valuation x < 1) ∧ f ∉ V := by
@@ -56,6 +59,7 @@ theorem exists_dvr_dominating_not_mem_of_not_mem [IsNoetherianRing k] {R : Subal
   obtain ⟨V, a1, a2, a3, a4⟩ := exists_dvr_dominating_not_mem R.toSubring f hf
   exact ⟨V, a1, fun x hx => a2 hx, fun x hx hu => a3 ⟨x, hx⟩ (mem_maximalIdeal_of_not_isUnitIn h1 hx hu), a4⟩
 
+omit [FaithfulSMul k K] in
 theorem toFun_lt_one_of_inv_not_mem {w : LocalSeminorm k K} (hw : w.R = ⊤) {O : Set K} (hO : ∀ x, w.v x ≤ 1 ↔ x ∈ O) {x : K} (hx : x ≠ 0)
     (h : x⁻¹ ∉ O) : w.v x < 1 := by
   have h1 : w.v x * w.v x⁻¹ = 1 := by
@@ -63,6 +67,7 @@ theorem toFun_lt_one_of_inv_not_mem {w : LocalSeminorm k K} (hw : w.R = ⊤) {O 
   have hgt : 1 < w.v x⁻¹ := lt_of_not_ge fun h' => h ((hO _).1 h')
   nlinarith [w.nonneg x, w.nonneg x⁻¹]
 
+omit [FaithfulSMul k K] in
 theorem exists_isCentredAt_of_dominates {R : Subalgebra k K} (V : ValuationSubring K) [IsDiscreteValuationRing V] (hRV : (R : Set K) ⊆ V)
     (hdom : ∀ x ∈ R, ¬ IsUnitIn R x → V.valuation x < 1) :
     ∃ w : LocalSeminorm k K, w.R = ⊤ ∧ w.IsCentredAt R ∧ ∀ x, w.v x ≤ 1 ↔ x ∈ V := by
@@ -80,20 +85,22 @@ noncomputable def trivialPoint : LocalSeminorm k K where
   add := fun x _ y _ => by
     by_cases hx : x = 0
     · subst hx; simp
-    · simp only [hx, if_false]
+    · simp only [hx, ite_false]
       split_ifs <;> norm_num
   triv := fun c => by split_ifs <;> norm_num
   supp := fun x _ => by
     by_cases hx : x = 0
-    · simp only [hx, if_true, true_iff]; exact fun h => h.2.1 rfl
-    · simp only [hx, if_false, one_ne_zero, false_iff, not_not]; exact ⟨Algebra.mem_top, hx, Algebra.mem_top⟩
+    · simp only [hx, ite_true, true_iff]; exact fun h => h.2.1 rfl
+    · simp only [hx, ite_false, one_ne_zero, false_iff, not_not]; exact ⟨Algebra.mem_top, hx, Algebra.mem_top⟩
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem trivialPoint_toFun_le_one (x : K) : (trivialPoint : LocalSeminorm k K).v x ≤ 1 := by
   simp only [trivialPoint]; split_ifs <;> norm_num
 
+omit [FaithfulSMul k K] in
 theorem trivialPoint_isCentredAt_top : (trivialPoint : LocalSeminorm k K).R = ⊤ ∧ (trivialPoint : LocalSeminorm k K).IsCentredAt ⊤ :=
   ⟨rfl, isCentredAt_of_subset (O := Set.univ) rfl (fun x => iff_of_true (trivialPoint_toFun_le_one x) trivial) (Set.subset_univ _)
-    fun f _ hu h0 _ => hu ⟨Algebra.mem_top, h0, Algebra.mem_top⟩⟩
+    fun _ _ hu h0 _ => hu ⟨Algebra.mem_top, h0, Algebra.mem_top⟩⟩
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ValuativeCriterion

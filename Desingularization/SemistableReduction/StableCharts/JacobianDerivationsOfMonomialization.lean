@@ -50,7 +50,7 @@ theorem existsJacobianDerivations_of_hasLocalMonomialization [Desingularization.
     (Pi.single j 1) (fun l => by
       by_cases hl : l = j
       · subst hl; simpa using hε1'
-      · simp [Pi.single_apply, hl])
+      · simp [hl])
   choose Db2 Db hb1 hb2 hb3 hb4 hb5 hb6 hb7 using hrb
   let Dall : X.C₁.CoordinateIndex ⊕ Fin (m + 1) → Derivation k Qb.fieldRange Ω := Sum.elim Dl (Fin.cons Du Db)
   have hbound : ∀ ρ (f : Qb.fieldRange), ‖Dall ρ f‖₊ ≤ ε⁻¹ * ‖(f : Ω)‖₊ := by
@@ -98,14 +98,14 @@ theorem existsJacobianDerivations_of_hasLocalMonomialization [Desingularization.
     refine Fin.cases ?_ (fun l' => ?_) a
     · refine Fin.cases ?_ (fun l => ?_) j
       · rw [Fin.cons_zero, hu5 _ uE hτ0 (parameter_mem_fieldRange_embedding Y), hu2 uE rfl, one_mul, hν0, div_self hu0]; simp
-      · rw [Fin.cons_zero, hu6 l _ (hτs l)]; simp [Matrix.one_apply, (Fin.succ_ne_zero l).symm]
+      · rw [Fin.cons_zero, hu6 l _ (hτs l)]; simp [(Fin.succ_ne_zero l).symm]
     · refine Fin.cases ?_ (fun l => ?_) j
       · rw [Fin.cons_succ, hb5 l' _ uE hτ0 (parameter_mem_fieldRange_embedding Y), hb2 l' uE rfl, zero_mul, zero_div]
-        simp [Matrix.one_apply, (Fin.succ_ne_zero l').symm]
+        simp
       · rw [Fin.cons_succ, hb6 l' l _ (hτs l), hνs l, mul_div_assoc, div_self (hbne l), mul_one]
         by_cases hl : l = l'
         · subst hl; simp
-        · simp [Pi.single_apply, hl, Matrix.one_apply, Ne.symm hl]
+        · simp [hl, Ne.symm hl]
   have hdet : Mx.det = Mx.toBlocks₁₁.det := by
     conv_lhs => rw [← Matrix.fromBlocks_toBlocks Mx]
     rw [h12, h22, det_fromBlocks_zero₁₂, det_one, mul_one]
@@ -130,8 +130,8 @@ namespace Desingularization.SemistableReduction.FormalFlows
 theorem existsJacobianDerivationsHahn : ExistsJacobianDerivationsHahn.{u} := by
   intro k κ _ _ _ _ _ p _ _ hrk K _hvff hE N a _ha n FF nA ℓA
   have hB := Desingularization.SemistableReduction.EquivariantActions.largeAndComplete k κ p hrk
-  haveI : CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ) := hB.2
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ) := hB.2
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   exact DerivationExtensionClosure.existsJacobianDerivations_of_hasLocalMonomialization (NormValuation.isTrivialOnBase_of_largeField hB.1) hE
 
 end Desingularization.SemistableReduction.FormalFlows

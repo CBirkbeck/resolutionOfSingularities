@@ -7,10 +7,12 @@ namespace ExpansionCoefficients
 open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem expansionCoeff_sum {E : IntermediateField k Ω} (τ : E →ₐ[k] PowerSeries E) {ι : Type*} (s : Finset ι) (f : ι → E) (e : ℕ) :
     expansionCoeff τ e (∑ i ∈ s, f i) = ∑ i ∈ s, expansionCoeff τ e (f i) := by
   simp only [expansionCoeff, map_sum]; exact map_sum E.val _ _
 
+omit [IsUltrametricDist Ω] in
 theorem expansionCoeff_mul_of_eq_C {E : IntermediateField k Ω} (τ : E →ₐ[k] PowerSeries E) {x y : E} (hy : τ y = PowerSeries.C y) (e : ℕ) :
     expansionCoeff τ e (x * y) = expansionCoeff τ e x * y := by
   simp [expansionCoeff, map_mul, hy, PowerSeries.coeff_mul_C]
@@ -42,6 +44,7 @@ theorem norm_expansionCoeff_inv_mul_pow_lt {E : IntermediateField k Ω} (τ : E 
 section
 variable {L : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} {r : Fin m → ℝ≥0}
 
+omit [IsUltrametricDist Ω] in
 theorem evalFamily_eq_sum (p : MvPolynomial (Fin m) L) :
     evalFamily b p = ∑ d ∈ p.support, inclusion b (p.coeff d) * ∏ i, familyElem b i ^ d i := by
   simp [evalFamily, MvPolynomial.eval₂_eq']

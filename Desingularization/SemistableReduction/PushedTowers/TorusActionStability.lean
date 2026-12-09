@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 namespace TorusActionHenselization
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem isTorusAction_of_isometry_of_fixes {L : IntermediateField k Ω} {m N M : ℕ} {bv : Fin m → Ω} {a : Fin N → Ω} {c : Fin M → Ω}
     {g : Ω ≃ₐ[k] Ω} (i : Fin m) (l : Fin N) (hiso : ∀ z, ‖g z‖ = ‖z‖) (hfix : ∀ i, g (Fin.append a c i) = Fin.append a c i)
     (hL : ∀ f ∈ L, g f = f) (hbv : ∀ i', g (bv i') = if i' = i then bv i' * (1 + a l) else bv i') :

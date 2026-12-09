@@ -43,22 +43,26 @@ variable (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingularization.N
 def coeffFieldInclusion : T.K' →+* T.KK := Subfield.inclusion T.le₂
 
 include hte in
+omit [CharP P p] in
 lemma subtype_comp_thetaCoeffField : (extensionHomRange T G G').subtype.comp (thetaCoeffField T G G' tay' htl) = (taylorEmbedding T G).comp (coeffFieldInclusion T) :=
   RingHom.ext fun x => coe_thetaCoeffField T G G' tay' htl hte x
 
 include hte in
+omit [CharP P p] in
 lemma eval₂_map_thetaCoeffField {σ : Type} (Q : MvPolynomial σ T.K') (pt : σ → T.KK) :
     MvPolynomial.eval₂ (extensionHomRange T G G').subtype (fun l => taylorEmbedding T G (pt l))
       (MvPolynomial.map (thetaCoeffField T G G' tay' htl) Q) = taylorEmbedding T G (MvPolynomial.eval₂ (coeffFieldInclusion T) pt Q) := by
   rw [MvPolynomial.eval₂_map, subtype_comp_thetaCoeffField T G G' tay' htl hte, MvPolynomial.eval₂_comp_left]
   rfl
 
+omit [CharP P p] hp in
 lemma coe_eval₂_coeffFieldInclusion {σ : Type} (Q : MvPolynomial σ T.K') (pt : σ → T.KK) :
     ((MvPolynomial.eval₂ (coeffFieldInclusion T) pt Q : T.KK) : P) =
       MvPolynomial.eval₂ T.K'.subtype (fun l => (pt l : P)) Q := by
   have h := MvPolynomial.eval₂_comp_left T.KK.subtype (coeffFieldInclusion T) pt Q
   exact h
 
+omit [CharP P p] in
 theorem norm_le_norm_finset_sum_mul_taylorEmbedding (hO : T.OrthonormalPreserved) (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {ι : Type} (S : Finset ι) (y : ι → T.KK)
     (hy : ∀ s ∈ S, (y s : P) ∈ T.adjoinClosure ∧ ‖y s‖ ≤ 1)
     (hyo : ∀ c : ι → P, (∀ s ∈ S, c s ∈ T.K') → ∀ s ∈ S, ‖c s‖ ≤ ‖∑ b ∈ S, c b * y b‖)
@@ -70,14 +74,14 @@ theorem norm_le_norm_finset_sum_mul_taylorEmbedding (hO : T.OrthonormalPreserved
     (fun c' hc' b => by
       let c0 : ι → P := fun s => if h : s ∈ S then c' (e ⟨s, h⟩) else 0
       have hc0 : ∀ s ∈ S, c0 s ∈ T.K' := fun s h => by
-        simp only [c0, dif_pos h]
+        simp only [c0, dite_eq_left h]
         exact hc' _
       have hsum : ∑ b ∈ S, c0 b * (y b : P) = ∑ i, c' i * (y (e.symm i) : P) := by
         rw [sum_eq_sum_equivFin_symm]
         refine Fintype.sum_congr _ _ fun i => ?_
-        simp only [c0, dif_pos (e.symm i).2, e, Subtype.coe_eta, Equiv.apply_symm_apply]
+        simp only [c0, dite_eq_left (e.symm i).2, e, Subtype.coe_eta, Equiv.apply_symm_apply]
       have h2 := hyo c0 hc0 _ (e.symm b).2
-      simp only [c0, dif_pos (e.symm b).2] at h2
+      simp only [c0, dite_eq_left (e.symm b).2] at h2
       simp only [Subtype.coe_eta, Equiv.apply_symm_apply] at h2
       rw [← hsum]
       exact h2)

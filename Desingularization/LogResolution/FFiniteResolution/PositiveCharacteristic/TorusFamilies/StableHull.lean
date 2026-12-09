@@ -122,7 +122,7 @@ theorem isCoherentIdeal_stableHull (hB : SubalgebraSpecProperties k) (hV : Varie
       intro x hx
       exact spanIn_subset_spanIn_of_le hle subset_spanIn (hTspan ▸ subset_spanIn hx)
   · by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have h0 : coeff 0 (W.τ f₀) ∈ spanIn A' T := by rw [hTspan]; exact subset_spanIn (coeff_mem_coeffSet hf₀ 0)
     rw [MvPowerSeries.coeff_zero_eq_constantCoeff_apply, isConstantCoeffSection_wordExpansion hA] at h0
     have hbot : Submodule.span A' T = ⊥ := Submodule.span_eq_bot.2 hcon
@@ -133,6 +133,7 @@ end
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isStrictlyStable_hull (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hA : PowerSeriesMapProperties k) (hC : ChainProperties k) :
     ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {V : BirationalSpace k K} (c : PresentationChain F V) {J}, IsNormalSeparatedVariety V → F.G.IsCoveredByGradedCharts V → IsCoherentIdeal V J → ∃ Jst, IsStrictlyStable c V Jst ∧
     (∀ R ∈ V, J R ⊆ Jst R ∧ ∀ l, c.IsPresentationWordAt R l → Jst R = coeffSpan R (wordExpansion l).τ (J R)) ∧

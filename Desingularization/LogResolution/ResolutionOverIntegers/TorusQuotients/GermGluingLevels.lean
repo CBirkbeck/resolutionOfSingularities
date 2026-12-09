@@ -12,16 +12,19 @@ variable (F) in
 def levelIdeal (A : IdealSheaf Λ K) (n m : ℕ) : IdealSheaf Λ K := idealMul (idealPow A n) (idealPow F.π m)
 
 include h in
+omit [FaithfulSMul Λ K] in
 theorem sectionCondition_mul {s : StableModel F} {I J : IdealSheaf Λ K} {w : NormSphere F} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J)
     (a : IsMonomiallyBoundedAt s I w) (b : IsMonomiallyBoundedAt s J w) : IsMonomiallyBoundedAt s (idealMul I J) w :=
   (h.2.2.2.2.2.1 s I J w hI hJ).2 ⟨a, b⟩
 
 include h in
+omit [FaithfulSMul Λ K] in
 theorem sectionCondition_add {s : StableModel F} {I J : IdealSheaf Λ K} {w : NormSphere F} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J)
     (a : IsMonomiallyBoundedAt s I w) (b : IsMonomiallyBoundedAt s J w) : IsMonomiallyBoundedAt s (idealAdd I J) w :=
   h.2.2.2.2.2.2.1 s I J w hI hJ a b
 
 include h in
+omit [FaithfulSMul Λ K] in
 theorem sectionCondition_pow {s : StableModel F} {I : IdealSheaf Λ K} {w : NormSphere F} (hI : F.IsAdmissibleIdeal F.X I) {n : ℕ} (hn : 0 < n)
     (a : IsMonomiallyBoundedAt s I w) : IsMonomiallyBoundedAt s (idealPow I n) w :=
   (h.2.2.2.2.2.2.2.1 s I n w hI hn).2 a
@@ -31,6 +34,7 @@ theorem sectionCondition_boundaryIdeal {s : StableModel F} {I : IdealSheaf Λ K}
   (h.2.2.2.1 s w (isMonomiallyBoundedAt_unitIdeal hP hM a)).2
 
 include h in
+omit [FaithfulSMul Λ K] in
 theorem equivalent_trans {r B s : StableModel F} {w : NormSphere F} (h1 : IsMutuallyBoundedAt r B w) (h2 : IsMutuallyBoundedAt B s w) : IsMutuallyBoundedAt r s w :=
   ⟨h.2.2.2.2.1 B r s.1 w s.2 h1.1 h2.1, h.2.2.2.2.1 B s r.1 w r.2 h2.2 h1.2⟩
 
@@ -65,8 +69,8 @@ theorem sectionCondition_glue {s : StableModel F} {α β : IdealSheaf Λ K} {w :
 include hP hM in
 theorem idealNorm_level {A : IdealSheaf Λ K} (hA : F.IsAdmissibleIdeal F.X A) (n m : ℕ) (w : NormSphere F) :
     idealNorm F.X (levelIdeal F A n m) w.1 = idealNorm F.X A w.1 ^ n * Real.exp (-1) ^ m := by
-  rw [levelIdeal, idealNorm_idealMul hP hM ((isAdmissibleIdeal_mul_add_pow hM hA hA).2.2 n) ((isAdmissibleIdeal_mul_add_pow hM (isAdmissibleIdeal_boundaryIdeal hM) (isAdmissibleIdeal_boundaryIdeal hM)).2.2 m), idealNorm_idealPow hP hM hA,
-    idealNorm_idealPow hP hM (isAdmissibleIdeal_boundaryIdeal hM), w.2.2]
+  rw [levelIdeal, idealNorm_idealMul hP ((isAdmissibleIdeal_mul_add_pow hM hA hA).2.2 n) ((isAdmissibleIdeal_mul_add_pow hM (isAdmissibleIdeal_boundaryIdeal hM) (isAdmissibleIdeal_boundaryIdeal hM)).2.2 m), idealNorm_idealPow hP hA,
+    idealNorm_idealPow hP (isAdmissibleIdeal_boundaryIdeal hM), w.2.2]
 
 include hM in
 theorem idealNorm_eq_exp_mul (a : RationalIdeal F) (w : NormSphere F) : idealNorm F.X a.J w.1 = Real.exp (a.D * logNorm a w) := by
@@ -75,6 +79,7 @@ theorem idealNorm_eq_exp_mul (a : RationalIdeal F) (w : NormSphere F) : idealNor
   unfold logNorm
   rw [hx, Real.exp_log (idealNorm_pos_of_isAdmissibleIdeal hM a.hJ w)]
 
+omit [FaithfulSMul Λ K] in
 theorem one_le_mul_degree (a b : RationalIdeal F) : (1 : ℝ) ≤ (a.D : ℝ) * b.D := by
   have h1 : 1 ≤ a.D * b.D := by simpa using Nat.mul_le_mul a.hD b.hD
   exact_mod_cast h1
@@ -84,9 +89,9 @@ theorem idealNorm_level_lt_of_lt_sub_one (a b : RationalIdeal F) (w : NormSphere
     (hw : (N : ℝ) * (logNorm a w - logNorm b w) < k - 1) :
     idealNorm F.X (levelIdeal F a.J (N * b.D) (U' * (a.D * b.D))) w.1 <
       idealNorm F.X (idealMul (levelIdeal F b.J (N * a.D) (U * (a.D * b.D))) F.π) w.1 := by
-  rw [idealNorm_idealMul hP hM (idealCondition_level hM b.hJ _ _) (isAdmissibleIdeal_boundaryIdeal hM), idealNorm_level hP hM a.hJ, idealNorm_level hP hM b.hJ, w.2.2,
+  rw [idealNorm_idealMul hP (idealCondition_level hM b.hJ _ _) (isAdmissibleIdeal_boundaryIdeal hM), idealNorm_level hP hM a.hJ, idealNorm_level hP hM b.hJ, w.2.2,
     idealNorm_eq_exp_mul hM a, idealNorm_eq_exp_mul hM b]
-  simp only [← Real.exp_nat_mul, ← Real.exp_add]
+  simp only [← Real.exp_natCast_mul, ← Real.exp_add]
   rw [Real.exp_lt_exp]
   have hk' : (U' : ℝ) = U + k := by exact_mod_cast hk
   have hD := one_le_mul_degree a b
@@ -100,9 +105,9 @@ theorem idealNorm_level_lt_of_add_one_lt (a b : RationalIdeal F) (w : NormSphere
     (hw : (k : ℝ) + 1 < N * (logNorm a w - logNorm b w)) :
     idealNorm F.X (levelIdeal F b.J (N * a.D) (U * (a.D * b.D))) w.1 <
       idealNorm F.X (idealMul (levelIdeal F a.J (N * b.D) (U' * (a.D * b.D))) F.π) w.1 := by
-  rw [idealNorm_idealMul hP hM (idealCondition_level hM a.hJ _ _) (isAdmissibleIdeal_boundaryIdeal hM), idealNorm_level hP hM a.hJ, idealNorm_level hP hM b.hJ, w.2.2,
+  rw [idealNorm_idealMul hP (idealCondition_level hM a.hJ _ _) (isAdmissibleIdeal_boundaryIdeal hM), idealNorm_level hP hM a.hJ, idealNorm_level hP hM b.hJ, w.2.2,
     idealNorm_eq_exp_mul hM a, idealNorm_eq_exp_mul hM b]
-  simp only [← Real.exp_nat_mul, ← Real.exp_add]
+  simp only [← Real.exp_natCast_mul, ← Real.exp_add]
   rw [Real.exp_lt_exp]
   have hk' : (U' : ℝ) = U + k := by exact_mod_cast hk
   have hD := one_le_mul_degree a b

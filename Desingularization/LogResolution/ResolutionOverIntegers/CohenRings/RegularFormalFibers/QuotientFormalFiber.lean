@@ -52,10 +52,10 @@ theorem isGeometricallyRegularFiber_iff_of_surjective {A A' : Type u} [CommRing 
     IsGeometricallyRegularFiber A' (CohenStructureAndGRings.LocalCompletion A') P ↔ IsGeometricallyRegularFiber A (CohenStructureAndGRings.LocalCompletion A) (P.comap (algebraMap A A')) := by
   constructor
   · intro h K _ _ _ _ hFG
-    letI : Algebra P.ResidueField K :=
+    let : Algebra P.ResidueField K :=
       ((algebraMap (P.comap (algebraMap A A')).ResidueField K).comp
         ((residueFieldComapEquiv hs P).symm : P.ResidueField →+* _)).toAlgebra
-    letI : Algebra A' K := ((algebraMap P.ResidueField K).comp (algebraMap A' P.ResidueField)).toAlgebra
+    let : Algebra A' K := ((algebraMap P.ResidueField K).comp (algebraMap A' P.ResidueField)).toAlgebra
     have : IsScalarTower A' P.ResidueField K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     have : IsScalarTower A A' K := IsScalarTower.of_algebraMap_eq (fun a => by
       change _ = algebraMap (P.comap (algebraMap A A')).ResidueField K
@@ -68,9 +68,9 @@ theorem isGeometricallyRegularFiber_iff_of_surjective {A A' : Type u} [CommRing 
         rw [RingEquiv.symm_apply_apply]) hFG
     exact isNoetherianRing_and_isRegularLocalRing_of_ringEquiv (completionTensorBaseChangeEquiv hs K) (h K hFG')
   · intro h K _ _ _ _ hFG
-    letI : Algebra (P.comap (algebraMap A A')).ResidueField K :=
+    let : Algebra (P.comap (algebraMap A A')).ResidueField K :=
       ((algebraMap P.ResidueField K).comp (residueFieldComapEquiv hs P : _ →+* P.ResidueField)).toAlgebra
-    letI : Algebra A K := ((algebraMap A' K).comp (algebraMap A A')).toAlgebra
+    let : Algebra A K := ((algebraMap A' K).comp (algebraMap A A')).toAlgebra
     have : IsScalarTower A A' K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     have : IsScalarTower A (P.comap (algebraMap A A')).ResidueField K :=
       IsScalarTower.of_algebraMap_eq (fun a => by

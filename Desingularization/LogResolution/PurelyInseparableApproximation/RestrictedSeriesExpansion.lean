@@ -68,7 +68,7 @@ lemma norm_evalTsum_sub_constantCoeff_le {b : σ → Q} {r : ℝ} (hr0 : 0 ≤ r
       · rw [h, coeff_zero_eq_constantCoeff_apply, sub_self, norm_zero]; exact hB
       · rw [sub_zero]; exact hf I) (fun I hI => by
       have : I = 0 := (Finsupp.degree_eq_zero_iff I).1 (by omega)
-      rw [this, map_sub, coeff_C, if_pos rfl, coeff_zero_eq_constantCoeff_apply, sub_self])
+      rw [this, map_sub, coeff_C, ite_eq_left rfl, coeff_zero_eq_constantCoeff_apply, sub_self])
   simpa using this
 
 end
@@ -77,6 +77,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n n' j m : ℕ}
 
+@[instance_reducible]
 def sumLinearOrder (n n' : ℕ) : LinearOrder (Fin n ⊕ Fin n') :=
   LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
 

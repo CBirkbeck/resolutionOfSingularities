@@ -16,6 +16,7 @@ theorem isFrobeniusMonomialExpansion_add (s : ℕ) {c d : B} (hc : IsFrobeniusMo
   refine ⟨x + y, ?_⟩
   simp only [Pi.add_apply, add_pow_char_pow, add_mul, Finset.sum_add_distrib]
 
+omit [CharP B p] in
 theorem isFrobeniusMonomialExpansion_zero (s : ℕ) : IsFrobeniusMonomialExpansion p s t 0 :=
   ⟨0, by simp [zero_pow (pow_ne_zero s hp.out.ne_zero)]⟩
 
@@ -23,13 +24,14 @@ theorem isFrobeniusMonomialExpansion_sum (s : ℕ) {ι : Type*} (F : Finset ι) 
     IsFrobeniusMonomialExpansion p s t (∑ i ∈ F, f i) :=
   Finset.sum_induction f (IsFrobeniusMonomialExpansion p s t) (fun _ _ => isFrobeniusMonomialExpansion_add p t s) (isFrobeniusMonomialExpansion_zero p t s) h
 
+omit [CharP B p] in
 theorem isFrobeniusMonomialExpansion_pow_mul_prod (s : ℕ) (y : B) (e : Fin n → ℕ) : IsFrobeniusMonomialExpansion p s t (y ^ (p ^ s) * ∏ i, t i ^ e i) := by
   classical
   have hq : 0 < p ^ s := pow_pos hp.out.pos s
   let a : Fin n → Fin (p ^ s) := fun i => ⟨e i % p ^ s, Nat.mod_lt _ hq⟩
   refine ⟨fun a' => if a' = a then y * ∏ i, t i ^ (e i / p ^ s) else 0, ?_⟩
   rw [Finset.sum_eq_single a (fun b _ hb => by simp [hb, zero_pow hq.ne']) (by simp)]
-  simp only [if_true]
+  simp only [ite_true]
   have hti : ∀ i, t i ^ e i = (t i ^ (e i / p ^ s)) ^ (p ^ s) * t i ^ ((a i : ℕ)) := by
     intro i
     rw [← pow_mul, ← pow_add]; congr 1; exact (Nat.div_add_mod' _ _).symm
@@ -49,6 +51,7 @@ theorem isFrobeniusMonomialExpansion_mul (s : ℕ) {c d : B} (hc : IsFrobeniusMo
   rw [this]
   exact isFrobeniusMonomialExpansion_pow_mul_prod p t s _ _
 
+omit [CharP B p] in
 theorem isFrobeniusMonomialExpansion_one (s : ℕ) : IsFrobeniusMonomialExpansion p s t 1 := by
   simpa using isFrobeniusMonomialExpansion_pow_mul_prod p t s 1 0
 
@@ -70,6 +73,7 @@ theorem isFrobeniusMonomialExpansion_intCast (s : ℕ) (z : ℤ) : IsFrobeniusMo
   · rw [Int.cast_negSucc]
     exact isFrobeniusMonomialExpansion_neg p t s (isFrobeniusMonomialExpansion_natCast p t s _)
 
+omit [CharP B p] in
 theorem isFrobeniusMonomialExpansion_coord (s : ℕ) (i : Fin n) : IsFrobeniusMonomialExpansion p s t (t i) := by
   have := isFrobeniusMonomialExpansion_pow_mul_prod p t s 1 (fun j => if j = i then 1 else 0)
   simpa [pow_ite] using this

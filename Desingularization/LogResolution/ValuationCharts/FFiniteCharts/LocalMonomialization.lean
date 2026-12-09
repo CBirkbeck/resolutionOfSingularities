@@ -3,9 +3,9 @@ open IntermediateField Polynomial
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.FrobeniusFiniteness Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.AffineModelMonomials
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.FrobeniusFiniteness Desingularization.LogResolution.LocalUniformizationCharts.AffineModelMonomials
 
 theorem hasLocalMonomialization_of_monomialChartUniformization {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0} (p : ℕ) [Fact p.Prime] [CharP Ω p]
     (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (hDG : ChartGroundedOfDenOverOrLE k Ω w)
@@ -129,4 +129,4 @@ theorem hasLocalMonomialization_of_monomialChartUniformization {k Ω : Type u} [
   obtain ⟨C', hLE, hSees, -⟩ := existsToricRefinement_of_charP p hk K C0 Ψ hΨm
   exact ⟨C', (hDG κ K C').1 A hAff (hDen0.of_isDominatedBy hLE), hDen0.of_isDominatedBy hLE, hSees⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

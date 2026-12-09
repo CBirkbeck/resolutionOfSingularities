@@ -26,9 +26,9 @@ theorem exists_frobeniusEval_eq_ofComponents_and_pderiv (t : Fin D → K) (g : M
       refine Finset.prod_congr rfl fun l _ => ?_
       rw [← pow_add, mul_comm, Nat.mod_add_div]
     refine ⟨fun I => if I = J then b else 0, ?_, fun i => ?_⟩
-    · rw [ofComponents_eq_of_eq_zero_of_ne t J _ (fun I hI => if_neg hI), if_pos rfl, e]
+    · rw [ofComponents_eq_of_eq_zero_of_ne t J _ (fun I hI => ite_eq_right hI), ite_eq_left rfl, e]
     · rw [ofComponents_eq_of_eq_zero_of_ne t J _ (fun I hI => by simp [hI])]
-      simp only [if_true]
+      simp only [ite_true]
       rw [mul_pow, natCast_pow_char]
       have h1 : frobeniusEval p t (X i * pderiv i (monomial n c)) = t i * frobeniusEval p t (pderiv i (monomial n c)) := by
         rw [map_mul]; simp [frobeniusEval]
@@ -44,6 +44,7 @@ theorem exists_frobeniusEval_eq_ofComponents_and_pderiv (t : Fin D → K) (g : M
 
 variable {t : Fin D → K}
 
+omit [CharP K p] hp in
 theorem ofComponents_injective (ht : IsPBasis p t) {a b : (Fin D → Fin p) → K} (h : ofComponents p t a = ofComponents p t b) : a = b := by
   obtain ⟨a₀, -, hu⟩ := ht (ofComponents p t a)
   rw [hu a rfl, hu b h]
@@ -52,7 +53,7 @@ theorem frobeniusEval_surjective (ht : IsPBasis p t) (f : K) : ∃ g, frobeniusE
   obtain ⟨a, ha, -⟩ := ht f
   refine ⟨∑ I : Fin D → Fin p, (∏ l, X l ^ (I l : ℕ)) * C (a I), ?_⟩
   rw [ha]
-  simp [frobeniusEval, map_sum, map_prod, frobenius_def]
+  simp [frobeniusEval, map_sum, frobenius_def]
 
 theorem frobeniusEval_pderiv_eq_of_frobeniusEval_eq (ht : IsPBasis p t) (i : Fin D) {g g' : MvPolynomial (Fin D) K} (h : frobeniusEval p t g = frobeniusEval p t g') :
     frobeniusEval p t (pderiv i g) = frobeniusEval p t (pderiv i g') := by

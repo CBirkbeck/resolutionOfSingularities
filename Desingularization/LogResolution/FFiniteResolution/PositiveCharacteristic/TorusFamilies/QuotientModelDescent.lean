@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem quotientModelDescends (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hCG : ClosureExtensionOfIdeal k) (hQU : QuotientOpenLiesOver k)
     (h1 : DescentIdeals.DescentIdealIsCoherent k) (h2 : DescentIdeals.DescentIdealPreserved k) (h3 : DescentIdeals.DescentIdealCosupported k) (h4 : DescentIdeals.QuotientPointMemBlowup k) : QuotientModelDescends k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ

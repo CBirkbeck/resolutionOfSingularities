@@ -28,7 +28,7 @@ theorem isCoordinateTorus_torusPresentation_last {j : ℕ} {K₀ : IntermediateF
     refine Fin.lastCases ?_ (fun a => ?_) i'
     · simp only [snocCoords_last]; exact h2
     · have hne : Fin.castSucc a ≠ Fin.last j := (Fin.castSucc_lt_last a).ne
-      simp only [snocCoords_castSucc, if_neg hne]
+      simp only [snocCoords_castSucc, ite_eq_right hne]
       exact h1 _
 
 theorem hasCoeffsIn_bot_one_add_X {σ : Type} (s : σ) : HasCoeffsIn ((⊥ : Subalgebra k K') : Set K') (1 + X s : MvPowerSeries σ K') := by
@@ -38,7 +38,7 @@ theorem hasCoeffsIn_bot_one_add_X {σ : Type} (s : σ) : HasCoeffsIn ((⊥ : Sub
   refine Subalgebra.add_mem _ ?_ ?_ <;> split_ifs
   all_goals first | exact Subalgebra.one_mem _ | exact Subalgebra.zero_mem _
 
-theorem apply_mem_polynomialSubalgebra_adjoin_div {i : K →ₐ[k] K'} {u : K'} {A : Subalgebra k K} {g : K} (hg : g ∈ A) (hg0 : g ≠ 0)
+theorem apply_mem_polynomialSubalgebra_adjoin_div {i : K →ₐ[k] K'} {u : K'} {A : Subalgebra k K} {g : K} (_ : g ∈ A) (hg0 : g ≠ 0)
     {τ : SeriesAlgHom k K' (Fin 1)} (h1 : ∀ f, τ (i f) = C (i f)) (h2 : τ u = C u * (1 + X 0)) :
     ∀ f ∈ Algebra.adjoin k (i '' (A : Set K) ∪ {u / i g}),
       τ f ∈ polynomialSubalgebra (Algebra.adjoin k (i '' (A : Set K) ∪ {u / i g})) (Fin 1) := by
@@ -76,7 +76,7 @@ theorem isFamilyAt_torusPresentation (hDeformationExtension : DeformationExtensi
     have ha : a = (0 : Fin 1) := Subsingleton.elim _ _
     subst ha
     show τ u = (if true = true then C u * (1 + C (1 : K') * X (0 : Fin 1)) else C u + C (1 : K') * X (0 : Fin 1))
-    rw [if_pos rfl, map_one, one_mul]; exact h2
+    rw [ite_eq_left rfl, map_one, one_mul]; exact h2
   · show η₁'.v 1 ≤ 1
     rw [η₁'.one]
   · refine hG.tor τ hV hg hc0 h1 (fun a => ?_)
@@ -90,17 +90,17 @@ theorem isFamilyAt_torusPresentation (hDeformationExtension : DeformationExtensi
       · exact Subalgebra.zero_mem _
     · refine ⟨0, ?_⟩
       simp only [Polynomial.derivative_X, Polynomial.eval_one, coeff_zero_eq_constantCoeff, map_one]
-      exact ⟨R'.one_mem, one_ne_zero, by simpa using R'.one_mem⟩
+      exact ⟨R'.one_mem, one_ne_zero, by simp⟩
     · refine ⟨0, ?_⟩
       simp only [coeff_zero_eq_constantCoeff, map_one]
-      exact ⟨R'.one_mem, one_ne_zero, by simpa using R'.one_mem⟩
+      exact ⟨R'.one_mem, one_ne_zero, by simp⟩
     · intro d
       simp only [mul_zero, sub_zero, map_zero]
       exact ⟨R'.zero_mem, fun h => h.2.1 rfl⟩
     · refine ⟨τ f, le_sup_left (a := polynomialSubalgebra S (Fin 1)) (hkeep f hf), 1, Subalgebra.one_mem _, ?_, one_mul _⟩
       refine ⟨0, ?_⟩
       simp only [coeff_zero_eq_constantCoeff, map_one]
-      exact ⟨R'.one_mem, one_ne_zero, by simpa using R'.one_mem⟩
+      exact ⟨R'.one_mem, one_ne_zero, by simp⟩
 
 theorem renameEquiv_eq_rename {σ σ' : Type} (e : σ ≃ σ') (F : MvPowerSeries σ K') : renameEquiv K' e F = rename e F := rfl
 

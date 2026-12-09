@@ -44,7 +44,7 @@ theorem not_isUnitIn_of_mem_nonUnitsIn_of_isDVRSubalgebra {k K : Type u} [CommRi
     {O O' : Subalgebra k K} (hO : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDVRSubalgebra O) (hle : O ≤ O') {z t : K} (hz : z ∈ O) (hz0 : z ≠ 0)
     (hzu : ¬ IsUnitIn O' z) (ht : t ∈ nonUnitsIn O) : ¬ IsUnitIn O' t := by
   obtain ⟨hv, hn, -⟩ := hO
-  haveI : PreValuationRing O := ⟨fun a b => by
+  have : PreValuationRing O := ⟨fun a b => by
     by_cases ha : (a : K) = 0
     · exact ⟨0, Or.inr (Subtype.ext (by simp [ha]))⟩
     by_cases hb : (b : K) = 0
@@ -52,8 +52,8 @@ theorem not_isUnitIn_of_mem_nonUnitsIn_of_isDVRSubalgebra {k K : Type u} [CommRi
     rcases hv ((b : K) / a) with h | h
     · exact ⟨⟨_, h⟩, Or.inl (Subtype.ext (by simp; field_simp))⟩
     · exact ⟨⟨_, h⟩, Or.inr (Subtype.ext (by simp; field_simp))⟩⟩
-  haveI : ValuationRing O := {}
-  haveI : IsPrincipalIdealRing O := IsPrincipalIdealRing.of_isNoetherianRing_of_isBezout
+  have : ValuationRing O := {}
+  have : IsPrincipalIdealRing O := IsPrincipalIdealRing.of_isNoetherianRing_of_isBezout
   have hrad : (⟨t, ht.1⟩ : O) ∈ (Ideal.span {(⟨z, hz⟩ : O)}).radical := by
     rw [Ideal.radical_eq_sInf, Ideal.mem_sInf]
     rintro Q ⟨hIQ, hQ⟩
@@ -91,7 +91,7 @@ theorem exists_maximalPoints_of_isClosed (X : Scheme.{u}) [IsNoetherian X] (T : 
     rwa [(hTc t.1 t.2).closure_eq] at this
   have hgT : ∀ t : 𝒯, g t ∈ T := fun t => by rw [hBT]; exact ⟨t.1, t.2, hgt t⟩
   let E : Set X := {η | η ∈ T ∧ ∀ y ∈ T, y ⤳ η → y = η}
-  haveI : Finite 𝒯 := hTf.to_subtype
+  have : Finite 𝒯 := hTf.to_subtype
   have hEf : E.Finite := by
     refine (Set.finite_range g).subset ?_
     rintro η ⟨h1, h2⟩
@@ -99,7 +99,7 @@ theorem exists_maximalPoints_of_isClosed (X : Scheme.{u}) [IsNoetherian X] (T : 
     rw [hBT] at h1'
     obtain ⟨t, ht, hη⟩ := h1'
     exact ⟨⟨t, ht⟩, h2 _ (hgT _) (hgsp ⟨t, ht⟩ hη)⟩
-  haveI : Finite E := hEf.to_subtype
+  have : Finite E := hEf.to_subtype
   obtain ⟨q, ⟨eqv⟩⟩ := Finite.exists_equiv_fin E
   refine ⟨q, fun j => (eqv.symm j).1, Subtype.val_injective.comp eqv.symm.injective, fun j => (eqv.symm j).2, ?_⟩
   intro x hx

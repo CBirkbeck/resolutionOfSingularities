@@ -62,6 +62,7 @@ variable {O O' A A' : Type u} [CommRing O] [IsLocalRing O] [CommRing O'] [IsLoca
   [Algebra O O'] [Algebra O A] [Algebra O' A'] [Algebra A A'] [Algebra O A']
   [IsScalarTower O O' A'] [IsScalarTower O A A']
 
+omit [IsLocalRing O] [IsLocalRing O'] [IsLocalRing A'] in
 theorem flat_of_flat_of_faithfullyFlat [Module.FaithfullyFlat O' A'] [Module.Flat O A'] : Module.Flat O O' := by
   rw [Module.Flat.iff_lTensor_preserves_injective_linearMap]
   intro N P _ _ _ _ f hf
@@ -75,11 +76,9 @@ theorem flat_of_flat_of_faithfullyFlat [Module.FaithfullyFlat O' A'] [Module.Fla
   let eP := TensorProduct.AlgebraTensorModule.cancelBaseChange O O' A' A' P
   have key : ∀ x, eP (g.lTensor A' x) = f.lTensor A' (eN x) := by
     intro x
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul a y =>
-      induction y using TensorProduct.induction_on with
-      | zero => simp
+      induction y using TensorProduct.inductionOn with
       | tmul b n =>
         simp [g, eN, eP, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
       | add y z hy hz =>
@@ -120,6 +119,7 @@ theorem bijective_residueFieldMap_of_bijective_completion (hA : Function.Bijecti
     RingHom.coe_comp]
   exact (bijective_residueFieldMap_of_bijective _ hbij).comp hA
 
+omit [IsLocalHom (algebraMap O O')] [IsLocalHom (algebraMap O A)] [IsLocalHom (algebraMap O' A')] [IsLocalHom (algebraMap A A')] in
 theorem exists_maximalIdeal_pow_le_map_completion (hA : (maximalIdeal O).map (algebraMap O A) = maximalIdeal A)
     (hA' : (maximalIdeal O').map (algebraMap O' A') = maximalIdeal A')
     (hf : ∃ k : ℕ, maximalIdeal O' ^ k ≤ (maximalIdeal O).map (algebraMap O O')) :
@@ -194,18 +194,18 @@ theorem bijective_algebraMap_of_isAdicComplete {A A' : Type u} [CommRing A] [IsD
     (hsep : FractionFieldSeparableOfFinite A A')
     (huniq : CentredEmbeddingsUnique A A' C VC) :
     Function.Bijective (algebraMap A A') := by
-  haveI hFin : Module.Finite A A' := completeNakayamaFiniteness.{u} A A' hA hA' hfin hres
+  have hFin : Module.Finite A A' := completeNakayamaFiniteness.{u} A A' hA hA' hfin hres
   have ham' : algebraMap A A' a ∈ maximalIdeal A' := map_nonunit (algebraMap A A') a ham
   have hd : ringKrullDim A' = ringKrullDim A := by
     rw [krullDim_eq_quotient_span_singleton_add_one.{u} A' _ ha0' ham', krullDim_eq_quotient_span_singleton_add_one.{u} A a ha0 ham, hdim]
   have hinj : Function.Injective (algebraMap A A') := injective_of_finite_eq_krullDim.{u} A A' hd
-  haveI : FaithfulSMul A A' := (faithfulSMul_iff_algebraMap_injective A A').mpr hinj
-  haveI : FaithfulSMul A (FractionRing A') := by
+  have : FaithfulSMul A A' := (faithfulSMul_iff_algebraMap_injective A A').mpr hinj
+  have : FaithfulSMul A (FractionRing A') := by
     rw [faithfulSMul_iff_algebraMap_injective, IsScalarTower.algebraMap_eq A A' (FractionRing A')]
     exact (IsFractionRing.injective A' (FractionRing A')).comp hinj
-  letI := FractionRing.liftAlgebra A (FractionRing A')
-  haveI := FractionRing.isScalarTower_liftAlgebra A (FractionRing A')
-  haveI : Algebra.IsSeparable (FractionRing A) (FractionRing A') :=
+  let := FractionRing.liftAlgebra A (FractionRing A')
+  have := FractionRing.isScalarTower_liftAlgebra A (FractionRing A')
+  have : Algebra.IsSeparable (FractionRing A) (FractionRing A') :=
     hsep (ValuationSubringFractionField.finite_fractionField (A := A) (A' := A') (K' := FractionRing A) (L' := FractionRing A'))
   refine bijective_of_finite_separable_uniqueEmbedding.{u} A A' (FractionRing A) (FractionRing A') C VC hVA hVm (fun sg₁ sg₂ h1 h1' h2 h2' => ?_)
   have hag : ∀ (sg : FractionRing A' →ₐ[FractionRing A] C) (x : A),
@@ -215,6 +215,6 @@ theorem bijective_algebraMap_of_isAdicComplete {A A' : Type u} [CommRing A] [IsD
     change sg (algebraMap A' (FractionRing A') (algebraMap A A' x)) = _
     rw [← IsScalarTower.algebraMap_apply A A' (FractionRing A'),
       IsScalarTower.algebraMap_apply A (FractionRing A) (FractionRing A'), AlgHom.commutes]
-  exact AlgHom.coe_ringHom_injective (huniq sg₁.toRingHom sg₂.toRingHom (hag sg₁) (hag sg₂) h1 h1' h2 h2')
+  exact AlgHom.toRingHom_injective (huniq sg₁.toRingHom sg₂.toRingHom (hag sg₁) (hag sg₂) h1 h1' h2 h2')
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison

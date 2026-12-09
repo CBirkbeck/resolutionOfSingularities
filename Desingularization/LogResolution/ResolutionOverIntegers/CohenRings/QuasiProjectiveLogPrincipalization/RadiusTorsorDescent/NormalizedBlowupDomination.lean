@@ -51,6 +51,7 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable {V : PerfectCompleteValuation p O} {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F}
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.DominatingPoints.exists_dominates_of_mem_normalizedBlowup {W : PointSpace k (T.Kf 0)} {I : IdealSheaf k (T.Kf 0)} {R : Subalgebra k (T.Kf 0)} (hR : R ∈ normalizedBlowup W I) :
     ∃ R₀ ∈ W, Dominates R R₀ := by
   obtain ⟨R₀, hR₀, -, -, -, -, -, -, hd⟩ := hR

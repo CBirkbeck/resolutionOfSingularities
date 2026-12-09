@@ -14,12 +14,15 @@ noncomputable abbrev adjoinParameters (Y : PushedValuation X) : IntermediateFiel
 
 noncomputable abbrev closureAdjoinParameters (Y : PushedValuation X) : IntermediateField k Ω := topologicalClosure (adjoinParameters Y)
 
+omit [CompleteSpace Ω] in
 theorem le_closureAdjoinParameters (Y : PushedValuation X) : K ≤ closureAdjoinParameters Y := le_sup_left.trans (le_topologicalClosure _)
 
+omit [CompleteSpace Ω] in
 theorem gaussVariable_mem_adjoinParameters (Y : PushedValuation X) : Y.u ∈ adjoinParameters Y := by
   have h := apply_mem_sup_adjoin_range K (Fin.append ![Y.u] Y.s') (Fin.castAdd X.e 0)
   simpa using h
 
+omit [CompleteSpace Ω] in
 theorem scaledParams_mem_adjoinParameters (Y : PushedValuation X) (i : Fin X.e) : Y.s' i ∈ adjoinParameters Y := by
   have h := apply_mem_sup_adjoin_range K (Fin.append ![Y.u] Y.s') (Fin.natAdd 1 i)
   simpa using h

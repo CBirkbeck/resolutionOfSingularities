@@ -15,7 +15,7 @@ lemma coeff_sum_monomial_fin {n : ℕ} (f : Fin n → P) (i : Fin n) :
   rw [Polynomial.finsetSum_coeff, Finset.sum_eq_single i]
   · simp
   · intro j _ hj
-    rw [Polynomial.coeff_monomial_apply, if_neg (fun h => hj (Fin.ext h))]
+    rw [Polynomial.coeff_monomial_apply, ite_eq_right (fun h => hj (Fin.ext h))]
   · intro h
     exact absurd (Finset.mem_univ i) h
 
@@ -37,6 +37,7 @@ end
 section
 variable {k : Type u} [Field k] {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P]
 
+omit [IsUltrametricDist P] in
 lemma norm_mul_pow_le_norm_double_sum {N : Set P} {t t'' lam : P} (ht : IsGaussPointOver k N t)
     (ht'' : IsGaussPointOver k (N ∪ {t}) t'') (hlam : lam ∈ N) {n : ℕ} (c : Fin n → Fin n → P)
     (hc : ∀ m l, c m l ∈ N) (m l : Fin n) :
@@ -76,7 +77,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {P : Type u} [NormedFi
   [IsUltrametricDist P] [Algebra k P] [CompleteSpace P] {K' N : Subfield P} {CC : Subring P}
   {D : ℕ → CC → CC} {φ₀ : CC →+* PowerSeries P}
 
-lemma not_exists_lt_one_norm_pointAt_sub_le (hφ : IsPowerSeriesLift K' N CC D φ₀) (hCN : CC ≤ N.toSubring) (η : K →ₐ[k] P)
+lemma not_exists_lt_one_norm_pointAt_sub_le (hφ : IsPowerSeriesLift K' N CC D φ₀) (η : K →ₐ[k] P)
     (hnn : HasConstantResidueOnNullArcs η (K' : Set P) CC) (hga : IsLiftedGaAction K' CC D) {u : P} (hu : IsGaussPointOver k (N : Set P) u)
     (hL : ∀ g, η g ∈ CC) :
     ¬ ∃ c, c < 1 ∧ ∀ g, ‖pointAt hφ u hu.1.le ⟨η g, hL g⟩ - η g‖ ≤ c * ‖η g‖ := by
@@ -94,7 +95,7 @@ lemma not_exists_lt_one_norm_pointAt_sub_le (hφ : IsPowerSeriesLift K' N CC D �
     linarith
   · obtain ⟨g, hg⟩ := hy
     have hyg : y = ⟨η g, hL g⟩ := Subtype.ext hg.symm
-    refine (norm_coeff_le_norm_pointAt_sub hφ hCN hu y m hm).trans ?_
+    refine (norm_coeff_le_norm_pointAt_sub hφ hu y m hm).trans ?_
     subst hyg
     exact hc g
 

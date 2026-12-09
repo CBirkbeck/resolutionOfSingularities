@@ -62,7 +62,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusParameterExpansion.torusParameter_apply_of_injective {s : Fin r → Fin J} (hs : Function.Injective s) (u : Fin r → O) (a : Fin r) :
     torusParameter s u (s a) = u a - 1 := by
   have hk : ∃ b, s b = s a := ⟨a, rfl⟩
-  rw [torusParameter, dif_pos hk, hs hk.choose_spec]
+  rw [torusParameter, dite_eq_left hk, hs hk.choose_spec]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusParameterExpansion.v_torusParameter_le (s : Fin r → Fin J) (u : Fin r → O) {ρ : NNReal} (hu : ∀ a, Vp.v (u a - 1) ≤ ρ) (k : Fin J) :
     Vp.v (torusParameter s u k) ≤ ρ := by
@@ -93,14 +93,14 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨Finset.prod_eq_one fun i _ => hneg _, ?_⟩
   rw [Finset.prod_eq_single (Fin.cast h.symm (s a0))]
   · simp only [Fin.cast_cast, Fin.cast_eq_self]
-    rw [torusParameter_apply_of_injective hs, hw a0, if_pos rfl]; simp
+    rw [torusParameter_apply_of_injective hs, hw a0, ite_eq_left rfl]; simp
   · intro i _ hi
     unfold torusParameter
     split_ifs with hk
     · obtain ⟨a, ha⟩ := hk
       have hne : a ≠ a0 := by
         intro hae; apply hi; ext; rw [Fin.val_cast, ← hae, ha, Fin.val_cast]
-      rw [show w (Fin.cast h i) = w (s a) by rw [ha], hw a, if_neg hne]; simp
+      rw [show w (Fin.cast h i) = w (s a) by rw [ha], hw a, ite_eq_right hne]; simp
     · simp
   · intro h'; exact absurd (Finset.mem_univ _) h'
 

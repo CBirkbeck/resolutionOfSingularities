@@ -40,10 +40,10 @@ theorem exists_isOpenMove_scaling_torusCoord {kb : Type u} [Field kb] (A : Desin
     intro a a' h
     have h1 := hw a a
     have h2 := hw a a'
-    rw [if_pos rfl] at h1
+    rw [ite_eq_left rfl] at h1
     rw [← h, h1] at h2
     by_contra hne
-    rw [if_neg hne] at h2
+    rw [ite_eq_right hne] at h2
     exact one_ne_zero h2
   obtain ⟨-, -, h, -⟩ := D.isTor
   have hu1 : ∀ a, Vp.v (u a - 1) < 1 := fun a => lt_of_le_of_lt (hu a) hρ

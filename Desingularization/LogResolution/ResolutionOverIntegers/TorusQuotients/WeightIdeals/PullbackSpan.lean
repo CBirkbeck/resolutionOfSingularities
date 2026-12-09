@@ -31,6 +31,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K'] in
 theorem pullToExtension_eq_spanIn (hV : VarietyProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) {J : IdealSheaf k K} {R₃ : Subalgebra k K}
     (hR₃ : R₃ ∈ X) {R₀ : Subalgebra k K'} (hl : IsLocalSubalgebra (comapBase (K := K) R₀)) (hd : Dominates (comapBase (K := K) R₀) R₃)
     {g : K} (hg : J R₃ = spanIn R₃ {g}) : pullToExtension X J R₀ = spanIn R₀ {algebraMap K K' g} := by
@@ -76,6 +77,7 @@ variable {k K K' K'' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMu
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K'] [Field K''] [Algebra k K''] [FaithfulSMul k K'']
   [Algebra K K''] [Algebra K' K''] [IsScalarTower k K K''] [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_comapBase_of_mem_space {j : ℕ} {F : EquivariantBoundaryVariety k K' j} {R : Subalgebra k K'} (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hR : R ∈ F.X) :
     IsLocalSubalgebra (comapBase (K := K) R) := by
   obtain ⟨A, -, hRA, -⟩ := ToricResolution.SimplicialReduction.exists_isNormalAffineChart_mem_spec_subset F.var hR

@@ -22,6 +22,7 @@ namespace ModelsOfBirational
 section
 variable {S : Scheme.{u}} [IsIntegral S]
 
+omit [IsIntegral S] in
 theorem exists_affineOpen_ideal_ne_bot {I : S.IdealSheafData} (hI : I ≠ ⊥) : ∃ U : S.affineOpens, I.ideal U ≠ ⊥ := by
   by_contra h
   push Not at h

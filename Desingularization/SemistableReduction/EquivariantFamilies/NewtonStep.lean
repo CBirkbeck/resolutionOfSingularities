@@ -48,13 +48,13 @@ theorem norm_coeff_derivative_le_one (hg : ∀ i, ‖g.coeff i‖ ≤ 1) (i : �
   rw [coeff_derivative, norm_mul]
   have h1 : ‖((i : Ω) + 1)‖ ≤ 1 := by
     have := IsUltrametricDist.norm_natCast_le_one Ω (i + 1); push_cast at this; exact this
-  exact mul_le_one₀ (hg _) (norm_nonneg _) h1
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hg _)).trans h1
 
 theorem norm_eval_le_one_of_norm_coeff_le_one (hg : ∀ i, ‖g.coeff i‖ ≤ 1) {x : Ω} (hx : ‖x‖ ≤ 1) : ‖g.eval x‖ ≤ 1 := by
   rw [eval_eq_sum_range]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
   rw [norm_mul, norm_pow]
-  exact mul_le_one₀ (hg i) (by positivity) (pow_le_one₀ (norm_nonneg _) hx)
+  exact (mul_le_of_le_one_left (by positivity) (hg i)).trans (pow_le_one₀ (norm_nonneg _) hx)
 
 theorem norm_eval_sub_eval_le_of_norm_coeff_le_one (hg : ∀ i, ‖g.coeff i‖ ≤ 1) {a b : Ω} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) :
     ‖g.eval a - g.eval b‖ ≤ ‖a - b‖ :=

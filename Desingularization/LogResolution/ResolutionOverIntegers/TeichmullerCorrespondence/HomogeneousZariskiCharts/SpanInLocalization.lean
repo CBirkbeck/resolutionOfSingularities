@@ -16,6 +16,7 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 
 def idealSet {A : Subalgebra Λ K} (P : Ideal A) : Set K := {x | ∃ a ∈ P, (a : K) = x}
 
+omit [FaithfulSMul Λ K] in
 theorem mem_spanIn_singleton_iff {R : Subalgebra Λ K} {m z : K} : z ∈ spanIn R {m} ↔ ∃ r ∈ R, z = r * m := by
   unfold spanIn
   rw [SetLike.mem_coe, Submodule.mem_span_singleton]
@@ -25,12 +26,15 @@ theorem mem_spanIn_singleton_iff {R : Subalgebra Λ K} {m z : K} : z ∈ spanIn 
   · rintro ⟨r, hr, rfl⟩
     exact ⟨⟨r, hr⟩, rfl⟩
 
+omit [FaithfulSMul Λ K] in
 theorem mul_mem_spanIn {R : Subalgebra Λ K} {S : Set K} {a y : K} (ha : a ∈ R) (hy : y ∈ spanIn R S) :
     a * y ∈ spanIn R S := Submodule.smul_mem _ (⟨a, ha⟩ : R) hy
 
+omit [FaithfulSMul Λ K] in
 theorem mem_spanIn_of_mem {R : Subalgebra Λ K} {S : Set K} {y : K} (hy : y ∈ S) : y ∈ spanIn R S :=
   Submodule.subset_span hy
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_subset {R : Subalgebra Λ K} {S : Set K} (h : S ⊆ R) : spanIn R S ⊆ R := by
   intro x hx
   unfold spanIn at hx
@@ -40,17 +44,20 @@ theorem spanIn_subset {R : Subalgebra Λ K} {S : Set K} (h : S ⊆ R) : spanIn R
   | add x y _ _ hx hy => exact add_mem hx hy
   | smul a x _ hx => exact mul_mem a.2 hx
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_subset_spanIn {R : Subalgebra Λ K} {S T : Set K} (h : S ⊆ spanIn R T) :
     spanIn R S ⊆ spanIn R T := by
   unfold spanIn
   exact Submodule.span_le.2 h
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_spanIn {R E : Subalgebra Λ K} (h : R ≤ E) (T : Set K) :
     spanIn E (spanIn R T) = spanIn E T := by
   apply le_antisymm
   · exact spanIn_subset_spanIn (AwayLocalization.spanIn_mono h T)
   · exact spanIn_subset_spanIn (fun x hx => mem_spanIn_of_mem (mem_spanIn_of_mem hx))
 
+omit [FaithfulSMul Λ K] in
 theorem localizationAt_le_localizationAt_iff {A : Subalgebra Λ K} {p P : Ideal A} (hp : p.IsPrime) (hP : P.IsPrime) :
     localizationAt A p ≤ localizationAt A P ↔ P ≤ p := by
   constructor
@@ -61,6 +68,7 @@ theorem localizationAt_le_localizationAt_iff {A : Subalgebra Λ K} {p P : Ideal 
     obtain ⟨a, b, hb, rfl⟩ := (mem_localizationAt hp).1 hx
     exact (mem_localizationAt hP).2 ⟨a, b, fun hb' => hb (h hb'), rfl⟩
 
+omit [FaithfulSMul Λ K] in
 theorem mem_spanIn_idealSet_iff {A : Subalgebra Λ K} (P : Ideal A) {x : K} :
     x ∈ spanIn A (idealSet P) ↔ x ∈ idealSet P := by
   constructor
@@ -78,10 +86,12 @@ theorem mem_spanIn_idealSet_iff {A : Subalgebra Λ K} (P : Ideal A) {x : K} :
       exact ⟨c * a, P.mul_mem_left c ha, rfl⟩
   · exact fun hx => mem_spanIn_of_mem hx
 
+omit [FaithfulSMul Λ K] in
 theorem idealSet_subset {A : Subalgebra Λ K} (P : Ideal A) : idealSet P ⊆ (A : Set K) := by
   rintro _ ⟨a, _, rfl⟩
   exact a.2
 
+omit [FaithfulSMul Λ K] in
 theorem mem_of_mem_spanIn_of_isLocalizationOf {A R : Subalgebra Λ K} (hAR : IsLocalizationOf A R) {P : Ideal A} (hP : P.IsPrime)
     (hU : ∀ s : A, IsUnitIn R s → s ∉ P) {a : A} (ha : (a : K) ∈ spanIn R (idealSet P)) : a ∈ P := by
   obtain ⟨b, hbA, hbU, hb⟩ := (NormalAffineChart.mem_span_iff_of_isLocalizationOf hAR).1 ha
@@ -90,10 +100,12 @@ theorem mem_of_mem_spanIn_of_isLocalizationOf {A R : Subalgebra Λ K} (hAR : IsL
   rw [hc'] at hc
   exact (hP.mem_or_mem hc).resolve_left (hU ⟨b, hbA⟩ hbU)
 
+omit [FaithfulSMul Λ K] in
 theorem mem_of_mem_spanIn_localizationAt_idealSet {A : Subalgebra Λ K} {p P : Ideal A} (hp : p.IsPrime) (hP : P.IsPrime) (hPp : P ≤ p)
     {a : A} (ha : (a : K) ∈ spanIn (localizationAt A p) (idealSet P)) : a ∈ P :=
   mem_of_mem_spanIn_of_isLocalizationOf (NormalAffineChart.isLocalizationOf_localizationAt hp) hP (fun s hs hsP => (NormalAffineChart.mem_iff_not_isUnitIn_localizationAt hp s).1 (hPp hsP) hs) ha
 
+omit [FaithfulSMul Λ K] in
 theorem nonUnitsIn_localizationAt {A : Subalgebra Λ K} {P : Ideal A} (hP : P.IsPrime) :
     nonUnitsIn (localizationAt A P) = spanIn (localizationAt A P) (idealSet P) := by
   apply Set.Subset.antisymm
@@ -108,6 +120,7 @@ theorem nonUnitsIn_localizationAt {A : Subalgebra Λ K} {P : Ideal A} (hP : P.Is
     rintro _ ⟨a, ha, rfl⟩
     exact ⟨le_localizationAt A P a.2, (NormalAffineChart.mem_iff_not_isUnitIn_localizationAt hP a).1 ha⟩
 
+omit [FaithfulSMul Λ K] in
 theorem localizationAt_inter_nonUnitsIn_eq_spanIn {A : Subalgebra Λ K} {p P : Ideal A} (hp : p.IsPrime) (hP : P.IsPrime) (hPp : P ≤ p) :
     {f | f ∈ localizationAt A p ∧ f ∈ nonUnitsIn (localizationAt A P)} = spanIn (localizationAt A p) (idealSet P) := by
   have hle : localizationAt A p ≤ localizationAt A P := (localizationAt_le_localizationAt_iff hp hP).2 hPp

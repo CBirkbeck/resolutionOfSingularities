@@ -9,6 +9,7 @@ universe u
 namespace LogRegularLocus
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem radicalIn_mul_isUnitIn {R : Subalgebra k K} (g w : K) (hw : IsUnitIn R w) : radicalIn R {g * w} = radicalIn R {g} := by
   have hspan : spanIn R {g * w} = spanIn R {g} := by
     unfold spanIn
@@ -18,6 +19,7 @@ theorem radicalIn_mul_isUnitIn {R : Subalgebra k K} (g w : K) (hw : IsUnitIn R w
     rw [e, Submodule.span_singleton_smul_eq hu g]
   unfold radicalIn; rw [hspan]
 
+omit [FaithfulSMul k K] in
 theorem isSncAt_of_boundaryEquations {π : IdealSheaf k K} {R : Subalgebra k K} (hpt : IsChartPoint R) {r : ℕ} (x : Fin r → K)
     (hxR : ∀ i, x i ∈ R) (hx0 : ∀ i, x i ≠ 0) (hrad : radicalIn R (π R) = radicalIn R {∏ i, x i}) {c : ℕ} (y : Fin c → K)
     (hyR : ∀ j, y j ∈ R) (hmax : nonUnitsIn R = spanIn R (x '' {i | x i ∈ nonUnitsIn R} ∪ Set.range y))

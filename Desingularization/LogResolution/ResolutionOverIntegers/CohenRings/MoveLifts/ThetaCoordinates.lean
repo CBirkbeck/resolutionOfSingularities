@@ -87,7 +87,7 @@ theorem exists_isReduction (V : PerfectCompleteValuation p O) (C : Desingulariza
         mk ((∏ i ∈ C.xs, l i) * ∏ e, ξe e) := by
       rw [map_mul, map_prod, map_prod, map_mul, map_prod, map_prod]
       congr 1
-      · exact Finset.prod_congr rfl fun i hi => by simp [hψ, hvals, if_pos hi]
+      · exact Finset.prod_congr rfl fun i hi => by simp [hψ, hvals, ite_eq_left hi]
       · exact Finset.prod_congr rfl fun e _ => by simp [hψ, hvals]
     rw [heq]
     apply IsUnit.map
@@ -99,11 +99,11 @@ theorem exists_isReduction (V : PerfectCompleteValuation p O) (C : Desingulariza
   · rw [IsLocalization.Away.lift_eq]
     simp [hψ, hφ1, hφ0, hmk]
   · rw [IsLocalization.Away.lift_eq]
-    simp [hψ, hvals, if_pos hi, hmk]
+    simp [hψ, hvals, ite_eq_left hi, hmk]
   · rw [IsLocalization.Away.lift_eq]
     simp [hψ, hvals, hmk]
   · rw [IsLocalization.Away.lift_eq]
-    simp [hψ, hvals, if_neg hi]
+    simp [hψ, hvals, ite_eq_right hi]
 
 end MoveBallIsometry
 

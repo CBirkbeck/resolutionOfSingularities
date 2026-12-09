@@ -19,12 +19,14 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ne_zero_of_isCubeOneVariable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N : ℕ} (hc : IsCubeOneVariable A B i μ N) : μ ≠ 0 := by
   intro h
   have ht : Transcendental i.fieldRange μ := hc.indep.transcendental ()
   rw [h] at ht
   exact ht isAlgebraic_zero
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominates_of_mem_spec_normalizedAdjoinUnitAndElem (hB : SubalgebraSpecProperties k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b : IdealSheaf k A.K}
     (hc : IsCubeOneVariable A B i μ N) (hM : 0 < M) {D : Subalgebra k A.K} {f g : A.K} (hf : f ≠ 0) (hg : g ≠ 0)
     (hDU : spec D ⊆ quotientOpen A N M a b) (hDa : ∀ R ∈ spec D, pullback A.space a R = spanIn R {f})

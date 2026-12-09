@@ -82,7 +82,7 @@ theorem essFiniteType_toIntermediateFieldOverGround (hk : ∀ c : k, algebraMap 
 
 theorem valIndepBounded_of_isAffineModel (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {κ : Subfield Ω} {K : IntermediateField k Ω}
     {A : Subalgebra k Ω} (hA : IsAffineModel κ w K A) : ValIndepBounded w K := by
-  haveI := essFiniteType_toIntermediateFieldOverGround hk hA
+  have := essFiniteType_toIntermediateFieldOverGround hk hA
   exact (Desingularization.LogResolution.Henselization.AbhyankarIndependence.bddAbove_card_independent_values_residues (w := w) (valuation_algebraMap_ground_eq_one hA) (toIntermediateFieldOverGround κ K (fun c hc => hA.le (hA.ground_mem c hc)))).1
 
 theorem valueSpans_monomialParams (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {K : IntermediateField k Ω} (C : Chart w K) :

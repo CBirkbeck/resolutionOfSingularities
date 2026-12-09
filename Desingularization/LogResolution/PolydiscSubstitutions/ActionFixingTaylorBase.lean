@@ -12,6 +12,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsActionFixingTaylorBase (hToDiscCoordinates : ExistsBaseSeriesCoordChange k p) (hA4 : OrthonormalFrameExtension k p) (hPB : ExistsNormalFormPBasis k p) : ExistsActionFixingTaylorBase k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hv hfr hs Y hsF heF hkap W Z T hT g hg
   obtain ⟨χ, hχA, hχ⟩ := hToDiscCoordinates K P v G η n t s e' j hj hv hfr hs Y hsF heF hkap W Z

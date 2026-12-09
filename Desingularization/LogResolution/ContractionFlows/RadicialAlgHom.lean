@@ -8,10 +8,12 @@ namespace Desingularization.LogResolution.ArtinSchreierFlows.ConstantFiber
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma norm_sub_le_max (x y : P) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
   rw [sub_eq_add_neg, ← norm_neg y]
   exact IsUltrametricDist.norm_add_le_max _ _
 
+omit [CompleteSpace P] in
 lemma norm_algHom_apply_le_supNorm (χ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P →ₐ[P] P) (x : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) : ‖χ x‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   classical
   by_contra hlt

@@ -173,7 +173,7 @@ theorem exists_dvr_valuation_lt_of_not_isIntegralOverIdeal (I : Ideal R) (h : R)
     refine ⟨ι a, ι b, fun e => hb' (by rw [← hι, e]; rfl), ?_⟩
     rw [hι, hι, ← hab, div_mul_cancel₀ _ hb']
   obtain ⟨V, hdvr, hTV, hV⟩ := exists_dvr_valuation_lt_one_of_ne_bot_ne_top T hfracT 𝔞 hnz hprop
-  have hvh : 0 < V.valuation (φ h) := by rw [zero_lt_iff, Valuation.ne_zero_iff]; exact hh'
+  have hvh : 0 < V.valuation (φ h) := by rw [pos_iff_ne_zero, Valuation.ne_zero_iff]; exact hh'
   refine ⟨V, hdvr, fun r => hTV (ι r),
     fun b hb => hV _ (Ideal.mem_sup_right (Ideal.mem_map_of_mem ι hb)), ?_⟩
   have hG' : ∀ a ∈ G, V.valuation (φ a) < V.valuation (φ h) := by

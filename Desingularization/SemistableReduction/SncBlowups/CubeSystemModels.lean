@@ -44,7 +44,7 @@ theorem existsModelNearClassOfCube_of_existsCubeSystem {k : Type u} [Field k] [D
     have h0 : 0 < c a := (Real.exp_pos _).trans (hc a).1
     rw [logRadii_inr_eq_log] at h1
     have h3 : Real.log (z.1.v (Y.μ _ (Finset.mem_union_right _ (mem_cubeVariables_iff.2 ⟨a, rfl⟩)))) = Real.log (c a) :=
-      (logNorm_muQIdeal L Fm C Y _ _ z).symm.trans h1
+      (logNorm_muQIdeal L Fm Y _ _ z).symm.trans h1
     exact eq_of_log_eq_log_of_lt_one (z.1.nonneg _) h0 (hc a).2 h3
   obtain ⟨Z', hZ', -⟩ := Desingularization.Patching.PointwiseModelSystem.BoxBoundary.exists_model_of_slice_of_linearIndependent_logAbs (G := pointwiseCalculus L Fm C Y) (R := ∅) (U := Desingularization.SemistableReduction.SingularLocusIdeals.ExistsModelNearClassOfCube.cubeVariables s N) hPS hSt
     (fun _ _ h => absurd h (Finset.notMem_empty _)) (logRadii s c) hcc J₀ wL 0 le_rfl

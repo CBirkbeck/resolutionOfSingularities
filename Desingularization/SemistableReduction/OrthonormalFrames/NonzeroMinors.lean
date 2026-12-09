@@ -21,6 +21,7 @@ lemma not_hasNonzeroMinor_of_lt {D N : ℕ} (B : Matrix (Fin D) (Fin N) 𝕜) {n
   obtain ⟨a, b, hab, hne⟩ := Function.not_injective_iff.1 this
   exact h (Matrix.det_zero_of_row_eq hne (by ext c; simp [hab]))
 
+omit [NormedField 𝕜] in
 lemma updateCol_submatrix_eq_submatrix_update {D N d : ℕ} (B : Matrix (Fin D) (Fin N) 𝕜) (ρ : Fin d → Fin D)
     (σ : Fin d → Fin N) (i : Fin d) (k : Fin N) :
     (B.submatrix ρ σ).updateCol i (fun j => B (ρ j) k) = B.submatrix ρ (Function.update σ i k) := by
@@ -68,7 +69,7 @@ theorem exists_mul_orthonormal_rows_span {D N : ℕ} (B : Matrix (Fin D) (Fin N)
   classical
   obtain ⟨d, hd, hd1⟩ := exists_max_hasNonzeroMinor B
   obtain ⟨ρ0, σ0, h0⟩ := hd
-  haveI : Nonempty ((Fin d → Fin D) × (Fin d → Fin N)) := ⟨(ρ0, σ0)⟩
+  have : Nonempty ((Fin d → Fin D) × (Fin d → Fin N)) := ⟨(ρ0, σ0)⟩
   obtain ⟨⟨ρ, σ⟩, hmax⟩ := Finite.exists_max
     (fun x : (Fin d → Fin D) × (Fin d → Fin N) => ‖(B.submatrix x.1 x.2).det‖)
   have hA : (B.submatrix ρ σ).det ≠ 0 := by
@@ -91,7 +92,7 @@ theorem exists_mul_orthonormal_rows_span {D N : ℕ} (B : Matrix (Fin D) (Fin N)
     rw [inv_mul_le_iff₀ (norm_pos_iff.2 hA), mul_one]; exact h2
   · ext r k
     have h := det_fromBlocks_eq_zero_of_not_hasNonzeroMinor B hd1 ρ σ r k
-    haveI := A.invertibleOfIsUnitDet (isUnit_iff_ne_zero.2 hA)
+    have := A.invertibleOfIsUnitDet (isUnit_iff_ne_zero.2 hA)
     rw [Matrix.det_fromBlocks₁₁, Matrix.det_fin_one] at h
     have h' := (mul_eq_zero.1 h).resolve_left hA
     rw [Matrix.invOf_eq_nonsing_inv, Matrix.sub_apply, sub_eq_zero] at h'

@@ -8,6 +8,7 @@ universe u
 section
 variable {Λ K : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {n : ℕ}
 
+omit [FaithfulSMul Λ K] in
 theorem exists_weightedHomogeneous_presentation (G : TorusGrading Λ K n) (A₀ : Subalgebra Λ K) (hinv : G.IsHomogeneous A₀) (hfg : A₀.FG) {r : ℕ}
     (Xs : Fin r → A₀) (wX : Fin r → Fin n → ℤ) (hX : ∀ i, (Xs i : K) ∈ G.pc (wX i)) {k : ℕ} (g : Fin k → A₀)
     (dg : Fin k → Fin n → ℤ) (hg : ∀ j, (g j : K) ∈ G.pc (dg j)) :

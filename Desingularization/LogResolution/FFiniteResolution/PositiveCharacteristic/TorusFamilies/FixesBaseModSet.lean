@@ -25,7 +25,7 @@ theorem hasCoeffsIn_spanIn_of_isUnitMultiple (hSA : PowerSeriesMapProperties k) 
     intro d
     rw [hτ, coeff_C_mul, mul_comm]
     exact mul_mem_spanIn z (hu d) (Submodule.subset_span hs)
-  | zero => intro d; simp only [map_zero, coeff_zero]; exact (Submodule.span z S).zero_mem
+  | zero => intro d; simp only [map_zero]; exact (Submodule.span z S).zero_mem
   | add x y _ _ hx hy => intro d; rw [map_add, map_add]; exact (Submodule.span z S).add_mem (hx d) (hy d)
   | smul r y _ hy =>
     show HasCoeffsIn (spanIn z S) (τ ((r : K) * y))
@@ -53,14 +53,14 @@ theorem fixesBaseModSet_compExpansion (hSA : PowerSeriesMapProperties k) {σ₁ 
   · have h1 := h₁ c d₁
     rw [coeff_C] at h1
     have hdd : (d = 0) = (d₁ = 0) := by rw [hd0]; simp [h2]
-    simp only [h2, if_true]
+    simp only [h2, ite_true]
     rw [show (if d = 0 then x else 0) = (if d₁ = 0 then x else 0) by simp only [hdd]]
     have : coeff d₁ (τ₁ x) + coeff d₁ (τ₁ j) - (if d₁ = 0 then x else 0) =
         (coeff d₁ (τ₁ x) - (if d₁ = 0 then x else 0)) + coeff d₁ (τ₁ j) := by ring
     rw [this]
     exact (Submodule.span z S).add_mem h1 hspan
   · have hdn : ¬ d = 0 := fun h => h2 (hd0.1 h).2
-    simp only [h2, hdn, if_false, map_zero, coeff_zero, zero_add, sub_zero]
+    simp only [h2, hdn, ite_false, map_zero, zero_add, sub_zero]
     exact hspan
 
 theorem fixesBaseModSet_wordExpansion (hSA : PowerSeriesMapProperties k) {S : Set K} :

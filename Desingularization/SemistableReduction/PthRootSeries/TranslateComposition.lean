@@ -18,6 +18,7 @@ lemma comp_translate_eq_C_add {ρ : ℝ} {τ : Fin j → Desingularization.Nonar
     (y : Fin j → P) (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst y m) = C (y m) + τ m := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hτ hρ0 hρ1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma admissible_of_constantCoeff_eq_zero {ρ : ℝ} (hρ0 : 0 ≤ ρ) {G : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hG : ∀ m, CoeffsNormLeOne (G m) ∧ constantCoeff (G m) = 0) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ G :=
   fun m => ⟨(hG m).1, by rw [(hG m).2, norm_zero]; exact hρ0⟩

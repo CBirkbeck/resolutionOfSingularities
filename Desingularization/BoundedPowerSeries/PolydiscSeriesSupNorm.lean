@@ -37,6 +37,7 @@ lemma norm_coeff_pow_sub_pow_le {A A' : PolydiscSeries j P} {r : ℝ} (hr : 0 �
     rw [pow_succ, pow_succ]
     exact norm_coeff_mul_sub_mul_le hr (hasIntegralCoeffs_pow hA n) hA' ih h
 
+omit [IsUltrametricDist P] in
 lemma monomialSubst_single (τ : Fin j → PolydiscSeries j P) (m : Fin j) (b : ℕ) :
     monomialSubst τ (Finsupp.single m b) = τ m ^ b := by
   simp [monomialSubst, Finsupp.prod_single_index]
@@ -57,6 +58,7 @@ lemma norm_coeff_monomialSubst_sub_le {γ τ : Fin j → PolydiscSeries j P} {r 
     rw [monomialSubst_add, monomialSubst_add, monomialSubst_single, monomialSubst_single]
     exact norm_coeff_mul_sub_mul_le hr (hasIntegralCoeffs_pow (hγ a) b) (hasIntegralCoeffs_monomialSubst hτ f) (norm_coeff_pow_sub_pow_le hr (hγ a) (hτ a) (hd a) b) ih
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_X (m : Fin j) : HasIntegralCoeffs (X m : PolydiscSeries j P) := fun I => by
   rw [coeff_X]; split_ifs <;> simp
 
@@ -84,6 +86,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime]
   [CharP P p]
 
+omit [IsUltrametricDist P] hp in
 lemma charP_polydiscSeries : CharP (PolydiscSeries j P) p :=
   charP_of_injective_algebraMap (RingHom.injective (algebraMap P (PolydiscSeries j P))) p
 
@@ -115,7 +118,7 @@ theorem ringHom_eq_of_supNorm_sub_le {E : Type*} [NormedField E] {u : Fin j → 
     (φ φ' : E →+* PolydiscSeries j P) (hb : ∀ x, HasBoundedCoeffs (φ x)) (hb' : ∀ x, HasBoundedCoeffs (φ' x))
     (hu1 : ∀ i, φ (u i) = φ' (u i)) (hui : ∀ i, supNorm (φ (u i)) ≤ 1) {r : ℝ} (hr0 : 0 ≤ r)
     (hr1 : r < 1) (hc : ∀ x, supNorm (φ x - φ' x) ≤ r * ‖x‖) : φ = φ' := by
-  haveI := charP_polydiscSeries (j := j) (P := P) (p := p)
+  have := charP_polydiscSeries (j := j) (P := P) (p := p)
   have key : ∀ e : ℕ, ∀ x, supNorm (φ x - φ' x) ≤ r ^ (p ^ e) * ‖x‖ := by
     intro e
     induction e with
@@ -157,7 +160,7 @@ theorem ringHom_eq_of_supNorm_sub_le {E : Type*} [NormedField E] {u : Fin j → 
   have hz : supNorm (φ x - φ' x) = 0 := by
     refine le_antisymm ?_ (supNorm_nonneg _)
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have ht : Tendsto (fun e : ℕ => r ^ e * ‖x‖) atTop (𝓝 (0 * ‖x‖)) :=
       (tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr1).mul_const _
     rw [zero_mul] at ht

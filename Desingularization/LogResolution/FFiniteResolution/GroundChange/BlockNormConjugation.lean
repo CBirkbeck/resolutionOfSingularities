@@ -76,7 +76,7 @@ private lemma coeffFieldEmbedding_mem_and_norm_sub_le (Z : Desingularization.Log
       simp
     rw [this, norm_zero]; exact hr
   · have : PowerSeries.coeff (I ()) G = PowerSeries.coeff (I ()) F := by
-      simp only [G, map_sub, PowerSeries.coeff_C, if_neg hpos.ne', sub_zero]
+      simp only [G, map_sub, PowerSeries.coeff_C, ite_eq_right hpos.ne', sub_zero]
     rw [this]
     exact (le_of_eq (hnF _)).trans (hx _ hpos)
 end
@@ -144,10 +144,10 @@ private lemma exists_common_bound_lt_one {n : ℕ} (A : Fin n → Prop) (f : Fin
   let g : Fin n → ℝ := fun m => if hm : A m then Classical.choose (h m hm) else 0
   have hg1 : ∀ m, g m < 1 := by
     intro m; by_cases hm : A m
-    · simp only [g, dif_pos hm]; exact (Classical.choose_spec (h m hm)).1
-    · simp only [g, dif_neg hm]; norm_num
+    · simp only [g, dite_eq_left hm]; exact (Classical.choose_spec (h m hm)).1
+    · simp only [g, dite_eq_right hm]; norm_num
   have hg2 : ∀ m, A m → f m ≤ g m := by
-    intro m hm; simp only [g, dif_pos hm]; exact (Classical.choose_spec (h m hm)).2
+    intro m hm; simp only [g, dite_eq_left hm]; exact (Classical.choose_spec (h m hm)).2
   rcases isEmpty_or_nonempty (Fin n) with hn | hn
   · exact ⟨0, by norm_num, fun m => (IsEmpty.false m).elim⟩
   · obtain ⟨m0, hm0⟩ := Finite.exists_max g
@@ -356,11 +356,13 @@ variable {p : ℕ} [Fact p.Prime] {P : Type u} [NormedField P] [IsUltrametricDis
 private noncomputable def substInclusionRingHom (hj : j ≤ n) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hs : HasSubst w) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P :=
   (baseInclusionAlgHom hj).toRingHom.comp (MvPowerSeries.substAlgHom (R := P) hs).toRingHom
 
+omit [IsUltrametricDist P] in
 private lemma apply_eq_baseToAll_subst (hj : j ≤ n) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hs : HasSubst w) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     substInclusionRingHom hj hs g = baseToAll hj (subst w g) := by
   show baseInclusionAlgHom hj (MvPowerSeries.substAlgHom hs g) = _
   rw [baseInclusionAlgHom_apply, MvPowerSeries.substAlgHom_apply]
 
+omit [IsUltrametricDist P] in
 private lemma varsSubset_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} (baseToAll hj f) := by
   intro I hI m hm
   rw [coeff_baseToAll] at hI
@@ -368,6 +370,7 @@ private lemma varsSubset_baseToAll (hj : j ≤ n) (f : Desingularization.Nonarch
   · exact hR m hm
   · exact absurd rfl hI
 
+omit [Fact (Nat.Prime p)] in
 private lemma supNorm_baseToAll_subst_eq (hj : j ≤ n) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hQ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsQuotientPolydisc p w) {g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseToAll hj (subst w g)) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (baseToAll hj (subst w g)) = Desingularization.NonarchimedeanAnalysis.supNorm g := by
   obtain ⟨hb, he⟩ := supNorm_subst_eq_of_isQuotientPolydisc hQ hg

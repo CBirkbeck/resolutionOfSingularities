@@ -36,8 +36,8 @@ theorem isAdicComplete_span_pow {π : E} (h : IsAdicComplete (Ideal.span {π}) E
 
 theorem isUnit_one_add_mul {π : E} (h : IsAdicComplete (Ideal.span {π}) E) (c : E) :
     IsUnit (1 + π * c) := by
-  have := Ideal.mem_jacobson_bot.1
-    (IsAdicComplete.le_jacobson_bot (Ideal.span {π}) (Ideal.mem_span_singleton_self π)) c
+  have := Ring.mem_jacobson_iff.1
+    (IsAdicComplete.le_jacobson (Ideal.span {π}) (Ideal.mem_span_singleton_self π)) c
   rwa [add_comm] at this
 
 theorem exists_ringHom_limit_of_pow_dvd_sub {P : Type u} [CommRing P] {π : E} (h : IsAdicComplete (Ideal.span {π}) E)
@@ -127,7 +127,7 @@ theorem isNoetherianRing_adicCompletion_span_singleton {R : Type u} [CommRing R]
     IsNoetherianRing (AdicCompletion (Ideal.span {π}) R) := by
   let Z : Fin 1 → AdicCompletion (Ideal.span {π}) R := fun _ => algebraMap R _ π
   have hZ : Set.range Z = {algebraMap R _ π} := Set.range_const
-  haveI : IsAdicComplete (Ideal.span (Set.range Z)) (AdicCompletion (Ideal.span {π}) R) :=
+  have : IsAdicComplete (Ideal.span (Set.range Z)) (AdicCompletion (Ideal.span {π}) R) :=
     hZ ▸ isAdicComplete_adicCompletion_span_singleton π
   refine Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion.CompletionRegularity.isNoetherianRing_of_isAdicComplete_of_forall_sub_mem_pow (algebraMap R _) Z fun N s => ?_
   obtain ⟨r, hr⟩ := exists_pow_dvd_sub_algebraMap_adicCompletion π N s
@@ -160,8 +160,8 @@ theorem surjective_of_forall_dvd_sub {C : Type u} [CommRing C] {π : E} {c : C}
     rw [Ideal.map_span, Set.image_singleton]
     exact le_antisymm (Ideal.span_singleton_le_span_singleton.2 ha.symm.dvd)
       (Ideal.span_singleton_le_span_singleton.2 ha.dvd)
-  haveI := hE.toIsPrecomplete
-  haveI : IsHausdorff ((Ideal.span {π}).map g) C := e ▸ hC.toIsHausdorff
+  have := hE.toIsPrecomplete
+  have : IsHausdorff ((Ideal.span {π}).map g) C := e ▸ hC.toIsHausdorff
   refine surjective_of_mk_map_comp_surjective (I := Ideal.span {π}) (f := g) fun y => ?_
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
   obtain ⟨x, hx⟩ := h y

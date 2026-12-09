@@ -12,7 +12,7 @@ theorem ne_zero_of_isPureTranscendentalBasis (i : K →ₐ[k] K') (T : K') (hv :
 theorem map_ne_zero_of_isLogCoordSystem (i : K →ₐ[k] K') (π : Desingularization.LogRegularModels.IdealSheaf k K) (y : Subalgebra k K) {σ : Type} [Fintype σ] (x : σ → K)
     (ε : σ → Bool) (τ₀ : SeriesAlgHom k K σ) (hL : IsLogCoordSystem π y x ε τ₀) (a : σ) (hε : ε a = true) : i (x a) ≠ 0 := by
   have hmem := hL.mem a
-  rw [if_pos hε] at hmem
+  rw [ite_eq_left hε] at hmem
   obtain ⟨m, hm, m', hm', hxm⟩ := hmem
   intro h
   apply div_ne_zero hm.2.1 hm'.2.1

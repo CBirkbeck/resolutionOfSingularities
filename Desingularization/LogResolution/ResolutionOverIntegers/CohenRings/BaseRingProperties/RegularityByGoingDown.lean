@@ -23,8 +23,8 @@ theorem isRegularLocalRing_of_residueField_finite {R O' A₀ A' : Type u} [CommR
     IsRegularLocalRing R ∧ (maximalIdeal R).map ρ = maximalIdeal O' ∧ (∀ y, ∃ r, y - ρ r ∈ maximalIdeal O') ∧
       ∃ x0 : Fin s → R, IsPartOfRegularSystemOfParameters x0 ∧ (∀ l, ∃ w : O', IsUnit w ∧ ρ (x0 l) = x l * w) ∧
         Ideal.span {π} = Ideal.span {∏ l, x0 l ^ α l} := by
-  letI : Algebra R O' := ρ.toAlgebra
-  letI : Algebra R A' := ((algebraMap O' _).comp ρ).toAlgebra
+  let : Algebra R O' := ρ.toAlgebra
+  let : Algebra R A' := ((algebraMap O' _).comp ρ).toAlgebra
   have t1 : IsScalarTower R O' A' := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have t2 : IsScalarTower R A₀ A' := IsScalarTower.of_algebraMap_eq fun a => (hsq a).symm
   have l4 : IsLocalHom (algebraMap R O') := ‹IsLocalHom ρ›
@@ -83,7 +83,7 @@ theorem isRegularLocalRing_of_goingDownOver {k R₁ B R O' : Type u} [CommRing k
   have c' := isCompletionOf_localCompletion O'
   have he : IsLocalHom (e : R →+* L) := IsLocalHom.of_surjective _ e.surjective
   have he' : IsLocalHom (e.symm : L →+* R) := IsLocalHom.of_surjective _ e.symm.surjective
-  letI aR : Algebra R (CohenStructureAndGRings.LocalCompletion L) := ((algebraMap L (CohenStructureAndGRings.LocalCompletion L)).comp (e : R →+* L)).toAlgebra
+  let aR : Algebra R (CohenStructureAndGRings.LocalCompletion L) := ((algebraMap L (CohenStructureAndGRings.LocalCompletion L)).comp (e : R →+* L)).toAlgebra
   have lR : IsLocalHom (algebraMap R (CohenStructureAndGRings.LocalCompletion L)) := RingHom.isLocalHom_comp _ _
   have hfl : Module.Flat R (CohenStructureAndGRings.LocalCompletion L) := by
     have := cL.ff
@@ -100,7 +100,7 @@ theorem isRegularLocalRing_of_goingDownOver {k R₁ B R O' : Type u} [CommRing k
           ResidueField.map_comp _ _
         rw [this]; exact cL.res.comp (ResidueField.mapEquiv e).bijective }
   have lρ : IsLocalHom (ρ.comp (e.symm : L →+* R)) := RingHom.isLocalHom_comp _ _
-  letI : Algebra (CohenStructureAndGRings.LocalCompletion L) (CohenStructureAndGRings.LocalCompletion O') := (localCompletionMap (ρ.comp (e.symm : L →+* R))).toAlgebra
+  let : Algebra (CohenStructureAndGRings.LocalCompletion L) (CohenStructureAndGRings.LocalCompletion O') := (localCompletionMap (ρ.comp (e.symm : L →+* R))).toAlgebra
   have l3 : IsLocalHom (algebraMap (CohenStructureAndGRings.LocalCompletion L) (CohenStructureAndGRings.LocalCompletion O')) := isLocalHom_localCompletionMap _
   have hsq : ∀ a, algebraMap (CohenStructureAndGRings.LocalCompletion L) (CohenStructureAndGRings.LocalCompletion O') (algebraMap R (CohenStructureAndGRings.LocalCompletion L) a) = algebraMap O' _ (ρ a) := fun a =>
     (localCompletionMap_algebraMap (ρ.comp (e.symm : L →+* R)) (e a)).trans (by simp)

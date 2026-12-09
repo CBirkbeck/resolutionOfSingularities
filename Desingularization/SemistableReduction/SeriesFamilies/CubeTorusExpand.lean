@@ -21,7 +21,7 @@ theorem cubeVar_mem_gradedPiece_single [Fintype ι] [DecidableEq ι] (i : K →�
   show v b ∈ (G'.pc (fun c => Sum.elim 0 (Pi.single b 1) (σ c)) : Set K')
   rw [hpc 0 (Pi.single b 1)]
   refine ⟨1, G.one, ?_⟩
-  rw [Fintype.prod_eq_single b (fun a ha => by simp [Pi.single_apply, ha])]
+  rw [Fintype.prod_eq_single b (fun a ha => by simp [ha])]
   simp
 
 theorem coeff_single_torus_expand_cube [Fintype ι] [DecidableEq ι] (i : K →ₐ[k] K') (v : ι → K') {j j' : ℕ} (G : Desingularization.LogRegularModels.TorusGrading k K j)
@@ -53,6 +53,6 @@ theorem coeff_single_torus_expand_cube [Fintype ι] [DecidableEq ι] (i : K →�
     · simp
     · by_cases hb : b' = b
       · subst hb; simp
-      · simp [Pi.single_apply, hb]
+      · simp [hb]
 
 end Desingularization.SemistableReduction.BallFamilies.CubeLogSubmersiveLifts

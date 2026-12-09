@@ -158,7 +158,7 @@ theorem pointsOfNaturalLiftOfBaseInvariant {p : ℕ} [Fact p.Prime] {O : Type u}
       rw [map_add, map_mul, map_mul,
         Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self ξ''), mul_zero, add_zero]
       exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
-  haveI := UntiltPointConstruction.untiltRing_isAdicComplete V (ChartDistanceProperties.untiltNormIsValuation V) (wittIsAdicComplete V) hJd ϖ' hϖ'0 hϖ'1
+  have := UntiltPointConstruction.untiltRing_isAdicComplete V (ChartDistanceProperties.untiltNormIsValuation V) (wittIsAdicComplete V) hJd ϖ' hϖ'0 hϖ'1
   obtain ⟨η', hη'φ⟩ := G.loc.exists_comp_eq_of_isUnit
     (Ideal.span {Ideal.Quotient.mk (Ideal.span {ξ''}) (WittVector.teichmuller p ϖ')})
     η₁ hη₁u (by

@@ -17,7 +17,7 @@ lemma exists_trace_totalDegree_le {N : ℕ} {y : L} (hy : IsWeightedIntegral (κ
   have hinj : Function.Injective (algebraMap (MvPolynomial (Fin m) κ) L) := by
     rw [IsScalarTower.algebraMap_eq (MvPolynomial (Fin m) κ) K L]
     exact (algebraMap K L).injective.comp (IsFractionRing.injective _ K)
-  haveI : Module.IsTorsionFree (MvPolynomial (Fin m) κ) L :=
+  have : Module.IsTorsionFree (MvPolynomial (Fin m) κ) L :=
     Module.isTorsionFree_iff_algebraMap_injective.2 hinj
   obtain ⟨Q', hQ'⟩ := minpoly.isIntegrallyClosed_dvd hint hP
   have hmon := minpoly.monic hint
@@ -26,7 +26,7 @@ lemma exists_trace_totalDegree_le {N : ℕ} {y : L} (hy : IsWeightedIntegral (κ
   have hWeightedDegreeBounded : IsWeightedDegreeBounded N (minpoly (MvPolynomial (Fin m) κ) y) := isWeightedDegreeBounded_of_mul hmon hQ'm (by rw [← hQ']; exact isWeightedDegreeBounded_weightEquationPolynomial f hf)
   have hr : 0 < (minpoly (MvPolynomial (Fin m) κ) y).natDegree := minpoly.natDegree_pos hint
   have hnc : ((minpoly (MvPolynomial (Fin m) κ) y).nextCoeff).totalDegree ≤ N := by
-    rw [Polynomial.nextCoeff, if_neg hr.ne']
+    rw [Polynomial.nextCoeff, ite_eq_right hr.ne']
     obtain ⟨r, hr'⟩ : ∃ r, (minpoly (MvPolynomial (Fin m) κ) y).natDegree = r + 1 :=
       ⟨_, (Nat.succ_pred_eq_of_pos hr).symm⟩
     have := hWeightedDegreeBounded r (by omega)

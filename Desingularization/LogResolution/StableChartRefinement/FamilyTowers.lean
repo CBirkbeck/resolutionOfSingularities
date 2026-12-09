@@ -16,13 +16,16 @@ noncomputable def maxValueBelow (v : Valuation K ℝ≥0) (ν : ℕ → Λ → K
 
 variable {F 𝒜}
 
+omit [Field K] [DecidableEq Λ] in
 theorem chosenBelow_congr {ν ν' : ℕ → Λ → K} {l : ℕ} (h : ∀ l' < l, ν' l' = ν l') : chosenBelow ν' l = chosenBelow ν l := by
   unfold chosenBelow
   exact Finset.biUnion_congr rfl fun l' hl' => by simp only [h l' (Finset.mem_range.1 hl')]
 
+omit [Field K] [DecidableEq Λ] in
 theorem mem_chosenBelow_iff {ν : ℕ → Λ → K} {l : ℕ} {x : K} : x ∈ chosenBelow ν l ↔ ∃ l' < l, ∃ a, ν l' a = x := by
   simp [chosenBelow]
 
+omit [DecidableEq Λ] in
 theorem valuation_le_maxValueBelow {ν : ℕ → Λ → K} {l : ℕ} {x : K} (hx : x ∈ chosenBelow ν l) : v x ≤ maxValueBelow v ν l :=
   Finset.le_sup (f := fun x => v x) hx
 

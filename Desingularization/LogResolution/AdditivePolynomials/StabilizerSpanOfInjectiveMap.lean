@@ -74,8 +74,8 @@ lemma mem_span_map_C_of_injective {m n : ℕ} {B : Type u} [CommRing B] [Algebra
     have hc := congrArg (coeff β) hQ
     rw [coeff_sum, MvPolynomial.coeff_zero_apply] at hc
     by_cases hs : β ∈ G.support
-    · rw [Finset.sum_eq_single β (fun b _ hb => by rw [coeff_monomial, if_neg hb])
-        (fun h => absurd hs h), coeff_monomial, if_pos rfl] at hc
+    · rw [Finset.sum_eq_single β (fun b _ hb => by rw [coeff_monomial, ite_eq_right hb])
+        (fun h => absurd hs h), coeff_monomial, ite_eq_left rfl] at hc
       exact hℓ hc
     · exact hℓ (by rw [MvPolynomial.notMem_support_iff.mp hs, map_zero])
   rw [hdec]
@@ -102,11 +102,11 @@ lemma not_isWound_of_memUnitriangularStabilizer {m n : ℕ} (J : Set (MvPolynomi
   classical
   have := infinite_separableClosure (κ := κ)
   obtain ⟨a, l, hal⟩ : ∃ a l, f a l ≠ (1 : Matrix (Fin m) (Fin m) (MvPolynomial (Fin n) κ)) a l := by
-    by_contra h; push_neg at h; exact hne (Matrix.ext h)
+    by_contra h; push Not at h; exact hne (Matrix.ext h)
   set ι := algebraMap κ (SeparableClosure κ)
   obtain ⟨v, hv⟩ : ∃ v : Fin n → SeparableClosure κ, eval₂ ι v (f a l) ≠
       eval₂ ι v ((1 : Matrix (Fin m) (Fin m) (MvPolynomial (Fin n) κ)) a l) := by
-    by_contra h; push_neg at h
+    by_contra h; push Not at h
     apply hal
     apply map_injective ι ι.injective
     apply MvPolynomial.funext

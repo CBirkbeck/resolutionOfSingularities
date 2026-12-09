@@ -104,14 +104,14 @@ theorem exists_map_mvPolynomial_untiltRingNorm_eq (V : PerfectCompleteValuation 
       refine le_antisymm (hn1 _) ?_
       by_contra hlt
       push Not at hlt
-      have h3 := mul_lt_one_of_nonneg_of_lt_one_left (zero_le) hlt (hn1 (↑u⁻¹ : Ω))
+      have h3 := (mul_le_of_le_one_right (zero_le) (hn1 (↑u⁻¹ : Ω))).trans_lt hlt
       rw [h1] at h3
       exact lt_irrefl _ h3
     rw [hu] at h2
     rw [h2] at hnp
     exact lt_irrefl _ hnp
-  haveI : Fact ¬IsUnit (p : Ω) := ⟨hnu⟩
-  haveI : IsAdicComplete (Ideal.span {(p : Ω)}) Ω := by
+  have : Fact ¬IsUnit (p : Ω) := ⟨hnu⟩
+  have : IsAdicComplete (Ideal.span {(p : Ω)}) Ω := by
     by_cases hp0 : (p : Ω) = 0
     · rw [hp0, Ideal.span_singleton_eq_bot.2 rfl]; infer_instance
     · exact hcomp _ hp0 hnp

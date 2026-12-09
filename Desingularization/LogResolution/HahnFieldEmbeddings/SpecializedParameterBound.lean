@@ -21,7 +21,7 @@ theorem nnnorm_specializedParameter_le_radius (hB : IsLargeHahnField k Ω) (Z : 
   have h1 : ‖specializedParameter Z j c Q i‖ ≤ 1 / Y.ru := by
     rw [← norm_gaussVariable]; exact norm_specializedParameter_le hB.triv Z hj c Q h0 hb i
   have h3 : (1 : ℝ) / Y.ru ≤ X.ρ := by rw [div_le_iff₀ hru]; linarith
-  have : (‖specializedParameter Z j c Q i‖₊ : ℝ) ≤ X.ρ := by rw [coe_nnnorm]; exact h1.trans h3
+  have : (‖specializedParameter Z j c Q i‖₊ : ℝ) ≤ X.ρ := by rw [coe_nnNorm]; exact h1.trans h3
   exact_mod_cast this
 
 theorem isLiftedPoint_thetaMap [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y)
@@ -126,7 +126,7 @@ theorem isLiftedPoint_thetaMap [CompleteSpace Ω] [IsAlgClosed Ω] [Desingulariz
     have hc : ‖constantsAtRatio Z j c i‖ ≤ 1 := norm_constantsAtRatio_le_one hB.triv Z hj c i
     have e : restrictPoint K.val (centerSubring X.C₂) X.ν₂ * (constantsAtRatio Z j c i / Y.u) =
         ((X.ν₂ : K) : Ω) / Y.u * constantsAtRatio Z j c i := by simp [restrictPoint]; ring
-    rw [e, norm_mul]; exact mul_le_one₀ h1 (norm_nonneg _) hc
+    rw [e, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) h1).trans hc
   have hF := (X.h₂ true).hf bK ⟨(bK : K), (X.h₂ true).le.1.1 hf⟩ rfl
   obtain ⟨z', hz1, hz2⟩ := isPresentedFunctionWithResidue_comm_algHom C' hOK.2.2 hOK.2.1 S hS _ (fun σ => X.T₂ true σ bK) _ hF σS hadm (fun _ =>
     LocalHenselizationNorms.exists_surjective_groundPolynomial_norm_sub_lt_one _ _ (fun c hc => (X.h₂ true).le.1.1 ((X.h₂ true).gr_le c hc)) _ _

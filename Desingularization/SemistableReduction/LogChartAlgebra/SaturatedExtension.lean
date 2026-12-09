@@ -25,7 +25,7 @@ theorem logChartSaturatedExtension_of_subalgebraSpectrumProperties (k : Type u) 
   have hE' : IsEtaleInclusion (monomialSubalgebra (k := k) e Q' y W) (adjoinMonomials A e Q') hP'A' := by
     refine isEtaleInclusion_of_le_adjoin_union _ _ _ A _ hPP' hP'L hPL hPA hAA' hP'A' hgen ?_ hE
     intro t
-    letI : Algebra (monomialSubalgebra (k := k) e Q y W) A := (Subalgebra.inclusion hPA).toRingHom.toAlgebra
+    let : Algebra (monomialSubalgebra (k := k) e Q y W) A := (Subalgebra.inclusion hPA).toRingHom.toAlgebra
     obtain ⟨b, -, x, hx⟩ := monomialLocalization_injective_of_le_of_le e y W hQ _ le_rfl hPL (X := A) t
     exact ⟨_, x, laurentMonomial_ne_zero e (-b), hx⟩
   obtain ⟨b₀, hb₀, hle⟩ := exists_adjoinMonomials_le_away A e Q Q' hQ hQ'fg hmA
@@ -35,7 +35,7 @@ theorem logChartSaturatedExtension_of_subalgebraSpectrumProperties (k : Type u) 
     · rw [laurentMonomial_inv]; exact laurentMonomial_mem_monomialSubalgebra e y W (AddSubmonoid.mem_top _)
     · exact monomialSubalgebra_integrallyClosed_of_saturated e Q' y W hLtop hsat' hP'L
     · intro t
-      letI : Algebra (monomialSubalgebra (k := k) e Q' y W) (adjoinMonomials A e Q') :=
+      let : Algebra (monomialSubalgebra (k := k) e Q' y W) (adjoinMonomials A e Q') :=
         (Subalgebra.inclusion hP'A').toRingHom.toAlgebra
       obtain ⟨b, -, x, hx⟩ := monomialLocalization_surjective_of_le_of_le e y W hQ _ hPP' hP'L (X := adjoinMonomials A e Q') t
       exact ⟨x, _, laurentMonomial_ne_zero e (-b), hx⟩

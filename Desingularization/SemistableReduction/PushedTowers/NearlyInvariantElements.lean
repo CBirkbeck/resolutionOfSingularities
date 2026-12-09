@@ -64,13 +64,13 @@ theorem isIntegralNearlyInvariant_mul (Y : PushedValuation X) {x y : Ω} (hx : I
   have hQg : ‖Y.Q g‖ ≤ 1 := norm_le_one_of_norm_sub_lt_one hgq hg1
   refine ⟨f * g, by simp, ?_, ?_⟩
   · rw [norm_mul]
-    exact mul_le_one₀ hf1 (norm_nonneg _) hg1
+    exact (mul_le_of_le_one_left (norm_nonneg _) hf1).trans hg1
   · rw [map_mul, show Y.Q f * Y.Q g - ((f : Ω) * g) = (Y.Q f - f) * Y.Q g + (f : Ω) * (Y.Q g - g) by ring]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
     · rw [norm_mul]
-      exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hfq hQg
+      exact (mul_le_of_le_one_right (norm_nonneg _) hQg).trans_lt hfq
     · rw [norm_mul]
-      exact mul_lt_one_of_nonneg_of_lt_one_right hf1 (norm_nonneg _) hgq
+      exact (mul_le_of_le_one_left (norm_nonneg _) hf1).trans_lt hgq
 
 theorem isIntegralNearlyInvariant_algebraMap (Y : PushedValuation X) (c : k) : IsIntegralNearlyInvariant Y (algebraMap k Ω c) := by
   refine ⟨algebraMap k (adjoinTuple K ![Y.u]) c, rfl, ?_, ?_⟩
@@ -122,7 +122,7 @@ theorem isIntegralNearlyInvariant_div (Y : PushedValuation X) {x y : Ω} (hx : I
     · rw [norm_mul, hy1, mul_one]
       exact hfq
     · rw [norm_neg, norm_mul]
-      exact mul_lt_one_of_nonneg_of_lt_one_right hf1 (norm_nonneg _) hgq
+      exact (mul_le_of_le_one_left (norm_nonneg _) hf1).trans_lt hgq
 
 def nearlyInvariantSubalgebra (Y : PushedValuation X) : Subalgebra k Ω where
   carrier := {x | IsIntegralNearlyInvariant Y x}
@@ -139,7 +139,7 @@ theorem isIntegralNearlyInvariant_of_mem_localizationAtCenter [CompleteSpace Ω]
     fin_cases i
     exact isIntegralNearlyInvariant_parameter Y
   have h1' : ‖h‖₊ = 1 := h1
-  exact isIntegralNearlyInvariant_div Y (hle hg) (hle hh) (by rw [← coe_nnnorm, h1', NNReal.coe_one])
+  exact isIntegralNearlyInvariant_div Y (hle hg) (hle hh) (by rw [← coe_nnNorm, h1', NNReal.coe_one])
 
 theorem norm_embedding_eq_of_isMonomial [CompleteSpace Ω] (Y : PushedValuation X) (f : adjoinTuple K ![Y.u]) (hf : X.C₂.IsMonomial (f : Ω)) :
     ‖Y.Q f‖ = ‖(f : Ω)‖ := by
@@ -158,7 +158,7 @@ theorem norm_embedding_eq_of_isMonomial [CompleteSpace Ω] (Y : PushedValuation 
   have hF : f = E * ∏ i, Xi i ^ c i := Subtype.ext (hfe.trans hcoe.symm)
   have he1' : ‖e‖ = 1 := by
     have : ‖e‖₊ = 1 := he1
-    rw [← coe_nnnorm, this, NNReal.coe_one]
+    rw [← coe_nnNorm, this, NNReal.coe_one]
   have hQE : ‖Y.Q E‖ = ‖e‖ :=
     norm_eq_of_norm_sub_lt_norm (by rw [he1']; exact norm_embedding_sub_lt_one_of_mem_thirdChart Y ⟨⟨e, heK⟩, he3⟩ E rfl)
   have hQX : ∀ i, ‖Y.Q (Xi i)‖ = ‖X.C₂.x i‖ := fun i =>

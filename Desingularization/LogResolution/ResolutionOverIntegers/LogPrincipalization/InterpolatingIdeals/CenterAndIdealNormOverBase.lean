@@ -18,7 +18,7 @@ theorem coe_ne_zero_of_not_mem {A : Subalgebra k K} {p : Ideal A} {b : A} (hb : 
   fun h => hb (by rw [show b = 0 from Subtype.ext h]; exact zero_mem _)
 
 theorem le_localizationAt (A : Subalgebra k K) (p : Ideal A) : A ≤ localizationAt A p :=
-  fun x hx => Algebra.subset_adjoin (Or.inl hx)
+  fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem mem_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {x : K} :
     x ∈ localizationAt A p ↔ ∃ a b : A, b ∉ p ∧ x = a / b := by
@@ -79,7 +79,7 @@ theorem exists_dominates_comapBase_of_mem_spec {A : Subalgebra k K} {B : Subalge
   obtain ⟨p, hp, rfl⟩ := hR'
   let φ : A →+* B := ((algebraMap K K').comp A.val.toRingHom).codRestrict B (fun a => hAB a a.2)
   have hφ : ∀ a : A, ((φ a : B) : K') = algebraMap K K' a := fun _ => rfl
-  haveI := hp
+  have := hp
   refine ⟨localizationAt A (p.comap φ), ⟨p.comap φ, Ideal.comap_isPrime φ p, rfl⟩, ?_⟩
   have hle : localizationAt A (p.comap φ) ≤ comapBase (K := K) (localizationAt B p) := by
     refine Algebra.adjoin_le ?_

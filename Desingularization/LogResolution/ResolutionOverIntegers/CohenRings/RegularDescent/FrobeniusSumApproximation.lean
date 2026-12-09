@@ -94,7 +94,7 @@ theorem frobeniusSum_single [DecidableEq ι] (w : ι → A) (i0 : ι) (v : A) :
     frobeniusSum p w (Pi.single i0 v) = v ^ p * w i0 := by
   rw [frobeniusSum_apply, Finset.sum_eq_single i0]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb, zero_pow (Fact.out : p.Prime).ne_zero]
+  · intro b _ hb; simp [hb, zero_pow (Fact.out : p.Prime).ne_zero]
   · simp
 
 theorem frobeniusSum_const_mul (w : ι → A) (u : A) (c : ι → A) :
@@ -116,12 +116,14 @@ noncomputable def approxSeq (F : (ι → A) →+ A) (J : ℕ → Ideal A) (n : I
       have h := (Classical.choose_spec (hstep k _ (approxSeq F J n hJ0 hstep y k).2)).2
       rw [map_add, ← sub_sub]; exact h⟩
 
+omit [Fintype ι] in
 theorem approxSeq_succ_sub_mem_pow (F : (ι → A) →+ A) (J : ℕ → Ideal A) (n : Ideal A) (hJ0 : J 0 = ⊤)
     (hstep : ∀ k z, z ∈ J k → ∃ c : ι → A, (∀ i, c i ∈ n ^ k) ∧ z - F c ∈ J (k + 1)) (y : A) (k : ℕ) (i : ι) :
     (approxSeq F J n hJ0 hstep y (k + 1)).1 i - (approxSeq F J n hJ0 hstep y k).1 i ∈ n ^ k := by
   simp only [approxSeq, Pi.add_apply, add_sub_cancel_left]
   exact (Classical.choose_spec (hstep k _ (approxSeq F J n hJ0 hstep y k).2)).1 i
 
+omit [Fintype ι] in
 theorem surjective_of_approx_step (F : (ι → A) →+ A) (n : Ideal A) (J : ℕ → Ideal A)
     (hJ0 : J 0 = ⊤) (hJn : ∀ k, J k ≤ n ^ k)
     (hF : ∀ k (c : ι → A), (∀ i, c i ∈ n ^ k) → F c ∈ n ^ k)

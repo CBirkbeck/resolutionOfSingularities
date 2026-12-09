@@ -60,7 +60,7 @@ theorem coeff_single_expansion_of_isTorusPresentation {j : ℕ} {G : TorusGradin
   have e := congrArg (coeff (Finsupp.single t 1)) (hτ l f hf)
   rw [coeff_single_one_mul, coeff_single_one_mul, (constantCoeff_and_coeff_single_prod_one_add_X_pow Finset.univ _ t).1, (constantCoeff_and_coeff_single_prod_one_add_X_pow Finset.univ _ t).1,
     (constantCoeff_and_coeff_single_prod_one_add_X_pow Finset.univ _ t).2, (constantCoeff_and_coeff_single_prod_one_add_X_pow Finset.univ _ t).2, p.id0] at e
-  simp only [Finset.mem_univ, if_true, MvPowerSeries.constantCoeff_C, MvPowerSeries.coeff_C] at e
+  simp only [Finset.mem_univ, ite_true, MvPowerSeries.constantCoeff_C, MvPowerSeries.coeff_C] at e
   have e2 : (((l (Fin.cast h' t)).toNat : ℕ) : K) - (((-l (Fin.cast h' t)).toNat : ℕ) : K) =
       (l (Fin.cast h' t) : K) := by
     have h0 := Int.toNat_sub_toNat_neg (l (Fin.cast h' t))
@@ -68,7 +68,7 @@ theorem coeff_single_expansion_of_isTorusPresentation {j : ℕ} {G : TorusGradin
         (l (Fin.cast h' t) : K) := by rw [h0]
     push_cast at h1; exact h1
   have hs : Finsupp.single t 1 ≠ 0 := by simp
-  simp only [hs, if_false, add_zero, mul_one] at e
+  simp only [hs, ite_false, add_zero, mul_one] at e
   have hc : Fin.cast h t = Fin.cast h' t := rfl
   rw [hc, ← e2]
   linear_combination e

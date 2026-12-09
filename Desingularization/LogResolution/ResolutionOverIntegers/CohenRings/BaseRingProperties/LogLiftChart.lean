@@ -50,13 +50,13 @@ theorem exists_eq_prod_pow_mul_unit_of_mul_eq_monomial_pow {R : Subalgebra k K} 
     ⟨fun i => hm (ε i), hli.comp ε ε.injective⟩ ⟨⟨c, hc⟩, Subtype.ext (by
       push_cast
       rw [← e, key α hα, ← Finset.prod_pow]; simp only [pow_mul])⟩
-  refine ⟨fun l => if hl : l ∈ xs then μ (ε.symm ⟨l, hl⟩) else 0, w, hw, fun l hl => dif_neg hl, ?_⟩
-  rw [key _ fun l hl => dif_neg hl, mul_comm]
+  refine ⟨fun l => if hl : l ∈ xs then μ (ε.symm ⟨l, hl⟩) else 0, w, hw, fun l hl => dite_eq_right hl, ?_⟩
+  rw [key _ fun l hl => dite_eq_right hl, mul_comm]
   have := congrArg Subtype.val e'
   push_cast at this
   rw [this]
   congr 1
-  exact Finset.prod_congr rfl fun i _ => by rw [dif_pos (ε i).2]; simp
+  exact Finset.prod_congr rfl fun i _ => by rw [dite_eq_left (ε i).2]; simp
 
 theorem exists_zariskiChart_linearIndependent_cotangent_logLift [FaithfulSMul k K] (F : EquivariantBoundaryVariety k K 0) (pe : F.p = p) (hz : ExistsZariskiChartWithRegularLogCoordsOfFaithful k) (hb : IsBaseRingOrFinitePBasisField p k)
     (hne : (p : K) ≠ 0 ∨ (p : k) = 0) (hnn : NonUnitsMemBoundaryIdeal F) {W : PointSpace k K} (hW : F.IsBlowupModel W) (hWo : IsOpenSubspace W W)

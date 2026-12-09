@@ -6,7 +6,7 @@ open scoped NNReal
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
 open Desingularization.LogResolution.PushedBall (normValuation adjoinTuple IsGaussTuple)
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
@@ -18,7 +18,7 @@ theorem isBoundedAlgebraOverGround_centerRing_sup_adjoin (hk : ∀ c : k, algebr
   (isBoundedAlgebraOverGround_centerRing hC).sup_adjoin_of_norm_le_one (valuation_algebraMap_eq_one p hk) fun i => le_of_eq (normValuation_eq_one_iff.1 (hG.1 i))
 
 theorem isThick_adjoinTuple (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p] {C : ValuationChart (normValuation Ω) K}
-    (hC : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) {N : ℕ} {a : Fin N → Ω} (hG : Desingularization.LogResolution.PushedBall.IsGaussTuple (normValuation Ω) K.val a 1) : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) (adjoinTuple K a) := by
+    (hC : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) {N : ℕ} {a : Fin N → Ω} (hG : Desingularization.LogResolution.PushedBall.IsGaussTuple (normValuation Ω) K.val a 1) : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) (adjoinTuple K a) := by
   obtain ⟨A, hA, -⟩ := hC
   refine (isThick_iff_isThick_adjoin_of_isGaussTuple p hk ⟨A, hA⟩ ⟨fun i h => ?_, fun P d => ?_⟩).1 hT
   · have := hG.1 i; rw [h, map_zero] at this; exact zero_ne_one this
@@ -130,13 +130,14 @@ theorem existsToricRefinementStableAt (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk 
   rintro h (rfl | rfl)
   exacts [key t true, key t false]
 
+omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_chart_adjoinTuple (hP : ExistsChartAdjoinGaussUnits k Ω (normValuation Ω)) (C : ValuationChart (normValuation Ω) K) {N : ℕ} {a : Fin N → Ω} (hG : Desingularization.LogResolution.PushedBall.IsGaussTuple (normValuation Ω) K.val a 1) :
     ∃ D : ValuationChart (normValuation Ω) (adjoinTuple K a), D.R = centerRingAdjoin C a ∧ D.HasParams C.x C.y ∧ ∀ κ, C.IsCenterOfFiniteType κ → D.IsCenterOfFiniteType κ := by
   obtain ⟨D, h1, h2, h3, -⟩ := hP K C N a hG.1 fun P d => by simpa using hG.2 P d
   exact ⟨D, h1, h2, h3⟩
 
 theorem exists_monomial_hull_localHenselization (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p] (ho : IsNormSurjective Ω)
-    (hP : ExistsChartAdjoinGaussUnits k Ω (normValuation Ω)) (hD : ChartGroundedOfDenOverOrLE k Ω (normValuation Ω)) {C : ValuationChart (normValuation Ω) K} (hC : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) {N : ℕ} {a : Fin N → Ω}
+    (hP : ExistsChartAdjoinGaussUnits k Ω (normValuation Ω)) (hD : ChartGroundedOfDenOverOrLE k Ω (normValuation Ω)) {C : ValuationChart (normValuation Ω) K} (hC : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) {N : ℕ} {a : Fin N → Ω}
     (hG : Desingularization.LogResolution.PushedBall.IsGaussTuple (normValuation Ω) K.val a 1) (S : Subalgebra k Ω) (hS : (S : Set Ω) = localHenselization κ (C.R ⊔ Algebra.adjoin k (Set.range a)))
     (z : S) : ∃ E : Finset (Fin C.r → ℕ),
       (∀ b : ℝ, (∀ π, IsInUnitBall S C.x π → ‖π z‖ ≤ b) → ∀ α ∈ E, ‖∏ i, C.x i ^ α i‖ ≤ b) ∧

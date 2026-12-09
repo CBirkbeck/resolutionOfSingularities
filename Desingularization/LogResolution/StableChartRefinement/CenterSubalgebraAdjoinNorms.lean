@@ -13,6 +13,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {κg : Subfield Ω}
 variable {L : IntermediateField k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem norm_lt_norm_of_nnnorm_lt {x y : Ω} (h : ‖x‖₊ < ‖y‖₊) : ‖x‖ < ‖y‖ := by
   have := NNReal.coe_lt_coe.mpr h; simpa using this
 
@@ -67,7 +68,7 @@ theorem norm_le_one_of_mem_centerSubalgebraAdjoin (C : ValuationChart (normValua
   obtain ⟨g, hg, h, hh, h1, hf⟩ := (f.2 : (f : Ω) ∈ centerLocalization (normValuation Ω) (C.R ⊔ Algebra.adjoin k (Set.range a)))
   have hn1 : ‖h‖ = 1 := by
     have : ‖h‖₊ = 1 := h1
-    rw [← coe_nnnorm, this]; rfl
+    rw [← coe_nnNorm, this]; rfl
   rw [hf, norm_div, hn1, div_one]; exact norm_le_one_of_mem_sup_adjoin C hG hg
 
 theorem centerSubalgebraAdjoin_algHom_ext (C : ValuationChart (normValuation Ω) L) {N : ℕ} {a : Fin N → Ω} (φ₁ φ₂ : centerSubalgebraSupAdjoin C a →ₐ[k] Ω)
@@ -108,7 +109,7 @@ theorem centerSubalgebraAdjoin_algHom_ext (C : ValuationChart (normValuation Ω)
   have hn1 : ‖((hR : centerSubalgebraSupAdjoin C a) : Ω)‖ = 1 := by
     have : ‖h‖₊ = 1 := hn
     show ‖h‖ = 1
-    rw [← coe_nnnorm, this]; rfl
+    rw [← coe_nnNorm, this]; rfl
   have eh : φ₁ hR = φ₂ hR := hB h hh _
   have eg : φ₁ gR = φ₂ gR := hB g hg _
   have e1 : φ₁ f * φ₁ hR = φ₂ f * φ₂ hR := by rw [← map_mul, ← map_mul, hfe, eg]

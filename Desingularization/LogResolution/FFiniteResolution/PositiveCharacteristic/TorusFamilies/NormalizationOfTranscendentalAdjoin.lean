@@ -44,7 +44,7 @@ theorem normalization_adjoin_comap_eq_of_transcendental (i : K →ₐ[k] K') (μ
           (Nat.lt_succ_iff.1 (Finset.mem_range.1 hj))
       · rw [Polynomial.finsetSum_coeff]
         simp only [Polynomial.coeff_monomial_apply]
-        rw [Finset.sum_ite_eq' (Finset.range (n + 1)) n, if_pos (Finset.self_mem_range_succ n)]
+        rw [Finset.sum_ite_eq' (Finset.range (n + 1)) n, ite_eq_left (Finset.self_mem_range_succ n)]
         exact Subtype.ext hn
     · rw [Polynomial.eval₂_finsetSum]
       simp only [Polynomial.eval₂_monomial]

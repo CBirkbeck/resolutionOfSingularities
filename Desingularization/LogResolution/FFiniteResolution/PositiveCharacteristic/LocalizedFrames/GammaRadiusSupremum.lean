@@ -60,6 +60,7 @@ theorem sSup_rpow_one_div_nonneg {ν : ℕ} (hν : 1 ≤ ν) (x : ℕ → ℝ) (
   obtain ⟨⟨n₁, -, h1⟩, -⟩ := exists_eq_sSup_and_le_sSup hν (fun n => x n ^ ((1:ℝ) / ((ν - n : ℕ) : ℝ)))
   rw [h1]; exact Real.rpow_nonneg (hx n₁) _
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_point_idealNorm_eq_ballSup (C : OrderCalculus k) (A : LocalizedFrame k) {s : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) (hg : IsLogRegularAtCenter A.F s w) (r : ℝ) (h0 : 0 ≤ r) (h1 : r ≤ 1) :
     ∃ η ∈ A.F.tube A.space, IsLogRegularAtCenter A.F s η ∧ A.idealNorm s η = A.idealNorm s w ∧ ∀ J, A.F.IsAdmissibleIdeal A.space J →
@@ -85,14 +86,17 @@ def rangeSum (T : ℕ → IdealSheaf k K) : ℕ → IdealSheaf k K
   | m + 1 => addIdeal (rangeSum T m) (T (m + 1))
 end
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_succPow (C : OrderCalculus k) (A : LocalizedFrame k) {c : IdealSheaf k A.K} (hc : A.IsStable c) : ∀ m, A.IsStable (succPow c m)
   | 0 => hc
   | m + 1 => ((C.see.st A).2.2 _ _ (isStable_succPow C A hc m) hc).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_rangeSum (C : OrderCalculus k) (A : LocalizedFrame k) {T : ℕ → IdealSheaf k A.K} (hT : ∀ n, A.IsStable (T n)) : ∀ m, A.IsStable (rangeSum T m)
   | 0 => hT 0
   | m + 1 => ((C.see.st A).2.2 _ _ (isStable_rangeSum C A hT m) (hT (m + 1))).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_succPow (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (A : LocalizedFrame k) {c : IdealSheaf k A.K} (hc : A.IsStable c) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) : ∀ m, A.idealNorm (succPow c m) w = A.idealNorm c w ^ (m + 1)
   | 0 => by simp [succPow]
@@ -102,6 +106,7 @@ theorem idealNorm_succPow (L : CommutativeAlgebraHypotheses k) (C : OrderCalculu
     show idealNorm A.F.X (mulIdeal (succPow c m) c) w = _
     rw [(L.valuation_point.norm_ops A.F.var (isStable_succPow C A hc m).1.1 hc.1.1 hw.2.2).1, ih, ← pow_succ]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGreatest_idealNorm_rangeSum (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (A : LocalizedFrame k) {T : ℕ → IdealSheaf k A.K} (hT : ∀ n, A.IsStable (T n)) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) : ∀ m, (∀ n ≤ m, A.idealNorm (T n) w ≤ A.idealNorm (rangeSum T m) w) ∧
       ∃ n ≤ m, A.idealNorm (rangeSum T m) w = A.idealNorm (T n) w
@@ -119,6 +124,7 @@ theorem isGreatest_idealNorm_rangeSum (L : CommutativeAlgebraHypotheses k) (C : 
       · exact ⟨m + 1, le_rfl, max_eq_right h⟩
       · exact ⟨n, Nat.le_succ_of_le hn, (max_eq_left h).trans ih2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_pullback_succPow (C : OrderCalculus k) (A : LocalizedFrame k) {t c : IdealSheaf k A.K} (ht : A.F.IsAdmissibleIdeal A.space t) (hc : A.IsStable c) {R : Subalgebra k A.K}
     (hR : R ∈ normalizedBlowup A.space t) (hp : IsPrincipalAt (pullback A.space c) R) : ∀ m, IsPrincipalAt (pullback A.space (succPow c m)) R
   | 0 => hp

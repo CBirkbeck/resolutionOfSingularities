@@ -29,6 +29,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] {red : Λ →+* kb} {mt : ℕ} {t : Fin mt → Λ} {KV : Type u} [Field KV] [Algebra Λ KV] {j : ℕ} {FV : EquivariantBoundaryVariety Λ KV j}
   {TD : TiltProductData Vp Λ kb red KV t j FV} {ek : IsSurjectiveReductionWithKernel p red t}
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem pullback_subset_span_prod_pow (S : Subalgebra kb TD.Kb) :
     (pullback TD.T.Fb.X TD.T.Fb.π S) ⊆ (Submodule.span S {∏ i, TD.tiltCoord i ^ TD.α i} : Set TD.Kb) := by
   have hcl := TD.clauses.2.2.2.2.2.2.2.1
@@ -40,6 +41,7 @@ theorem pullback_subset_span_prod_pow (S : Subalgebra kb TD.Kb) :
   rw [hcl R₂ hR₂] at h1
   exact span_subset_span_of_le_of_subset hdom.1 subset_rfl h1
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem prod_pow_mem_pullback_of_dominates {S R₁ : Subalgebra kb TD.Kb} (hR₁ : R₁ ∈ TD.T.Fb.X) (hdom : Dominates S R₁) :
     ∏ i, TD.tiltCoord i ^ TD.α i ∈ pullback TD.T.Fb.X TD.T.Fb.π S := by
   have hcl := TD.clauses.2.2.2.2.2.2.2.1
@@ -61,8 +63,10 @@ def embeddingToChart (a : Fin Y.m) : (Y.L a).doubleChart.D.Rb →+* Y.A a where
   map_zero' := Subtype.ext (by simp)
   map_add' x y := Subtype.ext (by simp)
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem coe_restrictedEmbedding_apply (a : Fin Y.m) (x : (Y.L a).doubleChart.D.Rb) : ((embeddingToChart Y a x : Y.A a) : KY) = Y.ib (x : TD.Kb) := rfl
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_dominated_point_of_isPrime (a : Fin Y.m) (P : Ideal (Y.A a)) (hP : P.IsPrime) :
     ∃ R₁ ∈ TD.T.Fb.X, Dominates ((Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.localizationAt (Y.A a) P).comap Y.ib) R₁ := by
   set Q := P.comap (embeddingToChart Y a)
@@ -99,6 +103,7 @@ theorem exists_dominated_point_of_isPrime (a : Fin Y.m) (P : Ideal (Y.A a)) (hP 
       exact h2
   exact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LaurentAdjoin.mem_localizationAt_iff hQ).2 ⟨b, a', ha', by rw [inv_div]⟩
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem boundaryIdeal_eq_spanIn_image_pullback : ∀ R' ∈ Y.FY.X, Y.FY.π R' =
     Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spanIn R' (Y.ib '' pullback TD.T.Fb.X TD.T.Fb.π (R'.comap Y.ib)) := by
   intro R' hR'
@@ -126,6 +131,7 @@ theorem boundaryIdeal_eq_spanIn_image_pullback : ∀ R' ∈ Y.FY.X, Y.FY.π R' =
     rw [e]
     exact Submodule.smul_mem _ _ (Submodule.subset_span rfl)
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem not_isUnit_uniformizer (CD : TiltChart TD ek) : ¬ IsUnit CD.D.πRb := by
   rintro ⟨u, hu⟩
   apply ChartCoordinates.span_p_monomial_ne_top CD
@@ -142,6 +148,7 @@ theorem not_isUnit_uniformizer (CD : TiltChart TD ek) : ¬ IsUnit CD.D.πRb := b
   exact add_mem (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))
     (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem denominator_ne_zero (a : Fin Y.m) : chartPolynomial Y a ≠ 0 := by
   intro h0
   let ψ : (Y.L a).doubleChart.D.Rb →+* Y.ib.fieldRange :=
@@ -182,9 +189,13 @@ noncomputable def productExtension (i : At.ι) : ProductExtension (Y.L (lk.e i))
     rw [firstSectionModUniformizer, RingHom.comp_apply, Y.hsE _ e x h.symm, quotientMap_mk]
     rfl
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem pointExtension_subalgebra (i : At.ι) : (productExtension Y At lk i).A = (atlasChartPairData At).A i := rfl
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem pointExtension_uniformizer (i : At.ι) : (productExtension Y At lk i).πA = uniformizerOnChart (atlasChartPairData At) i := rfl
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem pointExtension_sMap (i : At.ι) : (productExtension Y At lk i).sπ = firstSectionModUniformizer Y At lk i := rfl
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem pointExtension_embedding (i : At.ι) : (productExtension Y At lk i).ib = Y.ib := rfl
 
 end

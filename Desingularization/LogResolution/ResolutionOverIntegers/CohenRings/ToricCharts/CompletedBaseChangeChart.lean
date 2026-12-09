@@ -17,10 +17,9 @@ theorem baseChange_induction (T : ToricFPair p Q c S) (f : Q →+ Q') :
     letI := algebraMonoidAlgebra T; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} f
     ∀ {P : ToricCompletedBaseChange.BaseChange Q Q' S → Prop}, P 0 → (∀ m s, P (baseChangeIncludeLeft T f m * baseChangeIncludeRight T f s)) → (∀ x y, P x → P y → P (x + y)) →
       ∀ x, P x := by
-  letI := algebraMonoidAlgebra T; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} f
+  let := algebraMonoidAlgebra T; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} f
   intro P h0 hm hadd x
-  induction x using TensorProduct.induction_on with
-  | zero => exact h0
+  induction x using TensorProduct.inductionOn with
   | tmul m s =>
     have := hm m s
     have e : baseChangeIncludeLeft T f m * baseChangeIncludeRight T f s = m ⊗ₜ s := by
@@ -51,15 +50,15 @@ noncomputable def baseChangeLift (T : ToricFPair p Q c S) (f : Q →+ Q') {Y : T
 
 theorem baseChangeLift_baseChangeIncludeLeft (T : ToricFPair p Q c S) (f : Q →+ Q') {Y : Type*} [CommRing Y] (f1 : AddMonoidAlgebra ULiftInt.{u} Q' →+* Y)
     (f2 : S →+* Y) (h) (m : AddMonoidAlgebra ULiftInt.{u} Q') : baseChangeLift T f f1 f2 h (baseChangeIncludeLeft T f m) = f1 m := by
-  letI := algebraMonoidAlgebra T; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} f
-  letI := (f2.comp (algebraMap (AddMonoidAlgebra ULiftInt.{u} Q) S)).toAlgebra
+  let := algebraMonoidAlgebra T; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} f
+  let := (f2.comp (algebraMap (AddMonoidAlgebra ULiftInt.{u} Q) S)).toAlgebra
   show (Algebra.TensorProduct.lift _ _ _) (m ⊗ₜ 1) = _
   rw [Algebra.TensorProduct.lift_tmul]; simp
 
 theorem baseChangeLift_baseChangeIncludeRight (T : ToricFPair p Q c S) (f : Q →+ Q') {Y : Type*} [CommRing Y] (f1 : AddMonoidAlgebra ULiftInt.{u} Q' →+* Y)
     (f2 : S →+* Y) (h) (s : S) : baseChangeLift T f f1 f2 h (baseChangeIncludeRight T f s) = f2 s := by
-  letI := algebraMonoidAlgebra T; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} f
-  letI := (f2.comp (algebraMap (AddMonoidAlgebra ULiftInt.{u} Q) S)).toAlgebra
+  let := algebraMonoidAlgebra T; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} f
+  let := (f2.comp (algebraMap (AddMonoidAlgebra ULiftInt.{u} Q) S)).toAlgebra
   show (Algebra.TensorProduct.lift _ _ _) (1 ⊗ₜ s) = _
   rw [Algebra.TensorProduct.lift_tmul]; simp
 
@@ -81,7 +80,7 @@ theorem completedBaseChangeChart_interiorCharacter (hp : p.Prime) (hToricFPairFl
     (hRP : FormallyEtaleOfRelativelyPerfect.{u, u} p) (hCR : AdicCompletionIsRelativelyPerfect.{u} p) (hFL : FormallyEtaleOfFormallyEtaleModNilpotent.{u, u, u})
     (T : ToricChart p Q c S) (hQ' : IsToric Q') (f : Q →+ Q') (ha : IsInterior Q' ((f T.α : Q') : Fin r' → ℤ)) :
     (completedBaseChangeChart hp hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL T hQ' f (f T.α) ha).interiorCharacter = baseChangeToCompletion T.toToricFPair f (f T.α) (baseChangeIncludeRight T.toToricFPair f T.interiorCharacter) := by
-  letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} f
+  let := algebraMonoidAlgebra T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} f
   show baseChangeToCompletion T.toToricFPair f (f T.α)
     (AddMonoidAlgebra.single (f T.α) (1 : ULiftInt.{u}) ⊗ₜ[AddMonoidAlgebra ULiftInt.{u} Q] (1 : S)) = _
   rw [includeLeft_single_map_eq_includeRight_character]; rfl
@@ -103,9 +102,11 @@ variable {Λ : Type u} [CommRing Λ] {K K' : Type u} [Field K] [Algebra Λ K] [F
   (hFL : FormallyEtaleOfFormallyEtaleModNilpotent.{u, u, u})
 
 include hα' in
+omit [Fact (Nat.Prime p)] in
 theorem isInterior_appendZeroSubmonoidHom_interiorPoint : IsInterior Q' ((appendZeroSubmonoidHom hQ T.T.α : Q') : Fin (r + l) → ℤ) := by
   rw [coe_appendZeroSubmonoidHom_apply, T.hα]; exact hα'
 
+omit [Fact (Nat.Prime p)] in
 theorem appendZeroSubmonoidHom_interiorPoint : (appendZeroSubmonoidHom hQ T.T.α : Q') = ⟨Fin.append α 0, hα'.1⟩ := Subtype.ext (by rw [coe_appendZeroSubmonoidHom_apply, T.hα])
 
 noncomputable def adjoinCompletedChart :
@@ -135,7 +136,7 @@ theorem quotientToCompletedQuotient_mk (s : T.S) : quotientToCompletedQuotient T
 noncomputable def tensorToChartQuotient : TensorSubalgebra T hQ →+* _ ⧸ Ideal.span {(adjoinCompletedChart T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).definingElement} :=
   tensorLift T hQ ((Ideal.Quotient.mk _).comp (monoidAlgebraLift (adjoinCompletedChart T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).χ))
     ((quotientToCompletedQuotient T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).comp T.O.ι) (fun q => by
-      letI := algebraMonoidAlgebra T.T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
+      let := algebraMonoidAlgebra T.T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
       simp only [RingHom.comp_apply]
       rw [monoidAlgebraLift_single, show subalgebraMonomial T (Multiplicative.ofAdd q) = ⟨unitMonomial e (q : Fin r → ℤ), T.emem q q.2⟩ from rfl,
         T.echi q, quotientToCompletedQuotient_mk]

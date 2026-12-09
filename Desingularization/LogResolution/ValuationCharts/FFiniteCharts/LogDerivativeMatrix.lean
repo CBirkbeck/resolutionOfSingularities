@@ -4,7 +4,7 @@ open IntermediateField Matrix
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+namespace Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 open Desingularization.LogResolution.ThickLocalUniformization
 
 open Desingularization.LogResolution.LocalMonomialization
@@ -19,7 +19,7 @@ theorem det_submatrix_eq_mul_of_entry_eq_sum {ι κ μ : Type*} [Fintype ι] [De
   rw [← det_mul]
   congr 1
   ext i l
-  simp only [submatrix_apply, id, mul_apply, h]
+  simp only [submatrix_apply, id, h]
   exact (Fintype.sum_equiv e₁ _ _ (fun _ => rfl)).symm
 
 theorem det_submatrix_eq_or_eq_neg {ι ι' κ κ' : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
@@ -90,7 +90,7 @@ theorem isPBasis_coordInField (C : ValuationChart w K) : Desingularization.LogRe
 
 theorem card_coordinateIndex_eq [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)] (C C' : ValuationChart w K) :
     Fintype.card C.CoordinateIndex = Fintype.card C'.CoordinateIndex := by
-  haveI : CharP K (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap K Ω) _).2 inferInstance
+  have : CharP K (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap K Ω) _).2 inferInstance
   obtain ⟨b, -⟩ := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.kaehlerBasisOfPBasis (p := ringExpChar Ω) K (coordInField C) (isPBasis_coordInField C)
   obtain ⟨b', -⟩ := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.kaehlerBasisOfPBasis (p := ringExpChar Ω) K (coordInField C') (isPBasis_coordInField C')
   rw [← Module.finrank_eq_card_basis b, ← Module.finrank_eq_card_basis b']
@@ -205,4 +205,4 @@ theorem logDeriv_mem_centerRing_of_isMonomial (hD : ExistsUniqueDualDerivations 
   rw [← hfe] at this
   exact this.2
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+end Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian

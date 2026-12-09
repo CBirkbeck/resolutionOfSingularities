@@ -29,64 +29,44 @@ theorem exists_blowup_removing_maximal_point_invertible_off (hL : StrictNormalCr
   classical
   have hxB : x ∈ (B : Set X) := hZB hxZ
   set g := X.fromSpecStalk x with hg
-  haveI : QuasiCompact g := quasiCompact_fromSpecStalk X x
-  haveI : Flat g := by
+  have : QuasiCompact g := quasiCompact_fromSpecStalk X x
+  have : Flat g := by
     obtain ⟨U, hU', hxU'⟩ : ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U := by
       first
         | (obtain ⟨W, hW, hxW, -⟩ :=
             exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
            exact ⟨W, hW, hxW⟩)
-        | (obtain ⟨_, ⟨W, hW, rfl⟩, hxW, -⟩ :=
-            (X.isBasis_affineOpens).exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-           exact ⟨W, hW, hxW⟩)
-        | (obtain ⟨_, ⟨W, hW, rfl⟩, hxW, -⟩ :=
-            (isBasis_affineOpens X).exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-           exact ⟨W, hW, hxW⟩)
-        | (obtain ⟨y, hy⟩ := X.affineCover.covers x
-           exact ⟨(X.affineCover.map _).opensRange, isAffineOpen_opensRange _, ⟨y, hy⟩⟩)
-        | (obtain ⟨y, hy⟩ := X.affineCover.exists_eq x
-           exact ⟨(X.affineCover.f _).opensRange, isAffineOpen_opensRange _, ⟨y, hy⟩⟩)
     have hflat : (X.presheaf.germ U x hxU').hom.Flat := by
-      letI : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hxU').hom.toAlgebra
-      haveI hloc : IsLocalization.AtPrime (X.presheaf.stalk x)
+      let : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hxU').hom.toAlgebra
+      have hloc : IsLocalization.AtPrime (X.presheaf.stalk x)
           (hU'.primeIdealOf ⟨x, hxU'⟩).asIdeal :=
         hU'.isLocalization_stalk ⟨x, hxU'⟩
       have hfl : Module.Flat Γ(X, U) (X.presheaf.stalk x) := by
         first
           | exact IsLocalization.flat _ (hU'.primeIdealOf ⟨x, hxU'⟩).asIdeal.primeCompl
-          | exact IsLocalization.flat (hU'.primeIdealOf ⟨x, hxU'⟩).asIdeal.primeCompl
-          | exact IsLocalization.flat _ _
-          | exact IsLocalization.flat _
-          | exact IsLocalization.flat
-          | infer_instance
       first
         | exact hfl
-        | exact RingHom.flat_algebraMap_iff.mpr hfl
     have hSpec : Flat (Spec.map (X.presheaf.germ U x hxU')) := by
       first
         | exact (HasRingHomProperty.Spec_iff (P := @Flat)).mpr hflat
-        | exact HasRingHomProperty.Spec_iff.mpr hflat
     have heq : g = Spec.map (X.presheaf.germ U x hxU') ≫ hU'.fromSpec := by
       rw [hg, ← hU'.fromSpecStalk_eq_fromSpecStalk hxU']
       first
         | rfl
-        | simp only [IsAffineOpen.fromSpecStalk]
-        | simp [IsAffineOpen.fromSpecStalk]
     rw [heq]
     infer_instance
-  haveI : LocallyOfFiniteType π := Desingularization.Blowup.locallyOfFiniteType_of_isBlowupAlongIdealSheaf hπ
-  haveI : IsNoetherian X' := CohenRingPBasis.HironakaCharZero.SpecIdealSheaf.isNoetherian_of_isBlowupAlongIdealSheaf hπ
+  have : LocallyOfFiniteType π := Desingularization.Blowup.locallyOfFiniteType_of_isBlowupAlongIdealSheaf hπ
+  have : IsNoetherian X' := CohenRingPBasis.HironakaCharZero.SpecIdealSheaf.isNoetherian_of_isBlowupAlongIdealSheaf hπ
   set h := pullback.fst π g with hh
   set b := pullback.snd π g with hb'
   have hb : Desingularization.Blowup.IsBlowupAlongIdealSheaf b (J.comap g) := isBlowupAlongIdealSheaf_pullback_snd_comap_of_flat hπ g
-  haveI : IsReduced (pullback π g) := isReduced_of_isBlowupAlongIdealSheaf hb
-  haveI : IsPreimmersion h := inferInstance
-  haveI : Flat h := by
+  have : IsReduced (pullback π g) := isReduced_of_isBlowupAlongIdealSheaf hb
+  have : IsPreimmersion h := inferInstance
+  have : Flat h := by
     first
       | infer_instance
-      | exact MorphismProperty.pullback_fst (P := @Flat) _ _ ‹Flat g›
-  haveI : LocallyOfFiniteType b := inferInstance
-  haveI : IsLocallyNoetherian (pullback π g) := LocallyOfFiniteType.isLocallyNoetherian b
+  have : LocallyOfFiniteType b := inferInstance
+  have : IsLocallyNoetherian (pullback π g) := LocallyOfFiniteType.isLocallyNoetherian b
   have hcond : ∀ p, π (h p) = g (b p) := by
     intro p
     rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]
@@ -97,7 +77,7 @@ theorem exists_blowup_removing_maximal_point_invertible_off (hL : StrictNormalCr
   have hsingX' := nonRegularLocus_subset_preimageCloseds hπ B hJ hsing
   have hsingS : CohenStructureAndGRings.nonRegularLocus (pullback π g) ⊆ (BS : Set (pullback π g : Scheme.{u})) := by
     intro p hp
-    haveI := isIso_stalkMap_of_flat_of_isPreimmersion h p
+    have := isIso_stalkMap_of_flat_of_isPreimmersion h p
     exact hsingX' ((mem_nonRegularLocus_iff_of_isIso h p).mp hp)
   have hintS : interior (BS : Set (pullback π g : Scheme.{u})) = ∅ :=
     MaximalIrreducibleSubsets.interior_preimage_eq_empty h (Flat.generalizingMap h) _ (preimageCloseds π B).isClosed
@@ -134,12 +114,12 @@ theorem exists_blowup_removing_maximal_point_invertible_off (hL : StrictNormalCr
     rw [← hcond, h5, hg, Scheme.fromSpecStalk_closedPoint]
   obtain ⟨JS, S'', πS, hJS, hπS, hsncS⟩ :=
     hL (X.presheaf.stalk x) hLoc (pullback π g) b (J.comap g) hb inferInstance BS hsingS hintS hfibS hES hoff
-  haveI : Mono h := inferInstance
-  haveI : QuasiCompact h := inferInstance
+  have : Mono h := inferInstance
+  have : QuasiCompact h := inferInstance
   set J' := JS.map h with hJ'
   obtain ⟨X'', π', hπ'⟩ := Desingularization.Blowup.exists_isBlowupAlongIdealSheaf X' J'
-  haveI : IsNoetherian X'' := CohenRingPBasis.HironakaCharZero.SpecIdealSheaf.isNoetherian_of_isBlowupAlongIdealSheaf hπ'
-  haveI : LocallyOfFiniteType π' := Desingularization.Blowup.locallyOfFiniteType_of_isBlowupAlongIdealSheaf hπ'
+  have : IsNoetherian X'' := CohenRingPBasis.HironakaCharZero.SpecIdealSheaf.isNoetherian_of_isBlowupAlongIdealSheaf hπ'
+  have : LocallyOfFiniteType π' := Desingularization.Blowup.locallyOfFiniteType_of_isBlowupAlongIdealSheaf hπ'
   have hJ'Z : (J'.support : Set X') ⊆ π.base ⁻¹' Z := by
     rw [hJ', Scheme.IdealSheafData.support_map, TopologicalSpace.Closeds.coe_closure]
     refine closure_minimal ?_ (hZc.preimage π.base.hom.continuous)
@@ -168,12 +148,12 @@ theorem exists_blowup_removing_maximal_point_invertible_off (hL : StrictNormalCr
       show π (π' w) ⤳ x
       rw [← Scheme.Hom.comp_apply, hwx]
     obtain ⟨q, rfl⟩ := hw'
-    haveI : IsPreimmersion (pullback.fst π' h) := inferInstance
-    haveI : Flat (pullback.fst π' h) := inferInstance
-    haveI : LocallyOfFiniteType πS := Desingularization.Blowup.locallyOfFiniteType_of_isBlowupAlongIdealSheaf hπS
-    haveI : IsLocallyNoetherian S'' := LocallyOfFiniteType.isLocallyNoetherian πS
-    haveI : LocallyOfFiniteType (pullback.snd π' h) := inferInstance
-    haveI : IsLocallyNoetherian (pullback π' h) :=
+    have : IsPreimmersion (pullback.fst π' h) := inferInstance
+    have : Flat (pullback.fst π' h) := inferInstance
+    have : LocallyOfFiniteType πS := Desingularization.Blowup.locallyOfFiniteType_of_isBlowupAlongIdealSheaf hπS
+    have : IsLocallyNoetherian S'' := LocallyOfFiniteType.isLocallyNoetherian πS
+    have : LocallyOfFiniteType (pullback.snd π' h) := inferInstance
+    have : IsLocallyNoetherian (pullback π' h) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.snd π' h)
     have h2 : AdmissibleModification.IsStrictNormalCrossingsDivisorAt (Scheme.IdealSheafData.vanishingIdeal (preimageCloseds e.hom (preimageCloseds πS BS))) q :=
       (hI _ _ e.hom _ q inferInstance).mpr (hsncS (e.hom q))

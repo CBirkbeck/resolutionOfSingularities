@@ -10,6 +10,7 @@ noncomputable def germGenerators (I : S.IdealSheafData) (x : S) : Set K :=
   ⋃ U : S.affineOpens, ⋃ h : x ∈ (U : S.Opens),
     (fun a => M.φ ((stalkToFunctionField x).hom ((S.presheaf.germ (U : S.Opens) x h).hom a))) '' (I.ideal U : Set Γ(S, U))
 
+omit [FaithfulSMul k K] in
 theorem germGenerators_subset_point (I : S.IdealSheafData) (x : S) : germGenerators M I x ⊆ M.point x := by
   intro f hf
   simp only [germGenerators, Set.mem_iUnion, Set.mem_image] at hf
@@ -19,6 +20,7 @@ theorem germGenerators_subset_point (I : S.IdealSheafData) (x : S) : germGenerat
 theorem eq_of_point_eq (hPL : PointIsLocal k) (hDU : DominatesUniquePoint k) {x y : S} (h : M.point x = M.point y) : x = y :=
   hDU K S M (M.point x) x y (hPL K S M x) (dominates_refl _) (by rw [← h]; exact dominates_refl _)
 
+omit [FaithfulSMul k K] in
 theorem idealOfSheaf_point_eq_spanIn_germGenerators (hinj : ∀ x y : S, M.point x = M.point y → x = y) (I : S.IdealSheafData) (x : S) :
     M.idealOfSheaf I (M.point x) = spanIn (M.point x) (germGenerators M I x) := by
   ext f
@@ -29,6 +31,7 @@ theorem idealOfSheaf_point_eq_spanIn_germGenerators (hinj : ∀ x y : S, M.point
   · intro hf
     exact ⟨x, rfl, hf⟩
 
+omit [FaithfulSMul k K] in
 theorem one_mem_idealOfSheaf_of_not_mem_support {I : S.IdealSheafData} {x : S} (hx : x ∉ I.support) :
     (1 : K) ∈ M.idealOfSheaf I (M.point x) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=

@@ -9,7 +9,7 @@ variable (Ω) in
 def closedUnitBall : Subring Ω where
   carrier := {x | ‖x‖ ≤ 1}
   mul_mem' {a b} ha hb := by
-    show ‖a * b‖ ≤ 1; rw [norm_mul]; exact mul_le_one₀ ha (norm_nonneg _) hb
+    show ‖a * b‖ ≤ 1; rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans hb
   one_mem' := by show ‖(1 : Ω)‖ ≤ 1; rw [norm_one]
   add_mem' {a b} ha hb := (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
   zero_mem' := by show ‖(0 : Ω)‖ ≤ 1; rw [norm_zero]; exact zero_le_one
@@ -35,6 +35,7 @@ theorem map_eval_eq_eval_map {R S : Type*} [CommRing R] [CommRing S] {e : ℕ} (
   show f (eval₂ (RingHom.id R) x P) = _
   rw [eval₂_comp_left]; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem exists_map_subtype_eq_of_coeff_mem {e : ℕ} (A : Subring Ω) (P : MvPolynomial (Fin e) Ω) (hP : ∀ d, P.coeff d ∈ A) :
     ∃ P₀ : MvPolynomial (Fin e) A, map A.subtype P₀ = P := by
   have h : P ∈ Set.range (map A.subtype) := by

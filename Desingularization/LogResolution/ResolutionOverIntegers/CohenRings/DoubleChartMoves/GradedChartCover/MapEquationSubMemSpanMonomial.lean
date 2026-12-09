@@ -29,7 +29,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     refine Finset.prod_congr rfl fun i _ => ?_
     rw [map_pow, map_pow, ← mul_pow]
     by_cases hi : i ∈ CB.xs
-    · rw [hψt i, StrictLogChart.logFactor, if_pos hi]
+    · rw [hψt i, StrictLogChart.logFactor, ite_eq_left hi]
       congr 1
       ring
     · rw [CB.α_zero i hi, pow_zero, pow_zero]

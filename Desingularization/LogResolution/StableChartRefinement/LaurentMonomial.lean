@@ -23,7 +23,7 @@ theorem nnnorm_variables (Z : GaussExtension Y) (l : Fin (Z.m + 1)) : ‖allGaus
 theorem variables_ne_zero (Z : GaussExtension Y) (l : Fin (Z.m + 1)) : allGaussVars Z l ≠ 0 := by
   intro h
   have h1 := nnnorm_variables Z l
-  rw [h, nnnorm_zero] at h1
+  rw [h, nnNorm_zero] at h1
   revert h1
   refine Fin.cases ?_ (fun j => ?_) l
   · simp only [Fin.cons_zero]; exact fun h => (ne_of_lt Y.ru_pos) h
@@ -42,7 +42,7 @@ theorem laurentMonomial_mul (Z : GaussExtension Y) (α α' : Fin X.C₂.r → �
 theorem laurentMonomial_zero_zero (Z : GaussExtension Y) : laurentMonomial Z 0 0 = 1 := by simp [laurentMonomial]
 
 theorem nnnorm_prod_zpow_monomialCoords (α : Fin X.C₂.r → ℤ) : ‖∏ j, X.C₂.x j ^ α j‖₊ = ∏ j, normValuation Ω (X.C₂.x j) ^ α j := by
-  rw [nnnorm_prod]; simp_rw [nnnorm_zpow]; rfl
+  rw [nnNorm_prod]; simp_rw [nnNorm_zpow]; rfl
 
 theorem laurentMonomial_exponent_eq_of_norm_eq_one (Z : GaussExtension Y) {α α' : Fin X.C₂.r → ℤ} {β : Fin (Z.m + 1) → ℤ}
     (h : ‖laurentMonomial Z α β‖ = 1) (h' : ‖laurentMonomial Z α' β‖ = 1) : α = α' := by
@@ -54,7 +54,7 @@ theorem laurentMonomial_exponent_eq_of_norm_eq_one (Z : GaussExtension Y) {α α
   have e' : ‖∏ j, X.C₂.x j ^ α j‖₊ = ‖∏ j, X.C₂.x j ^ α' j‖₊ := NNReal.eq (by simpa using e)
   rw [nnnorm_prod_zpow_monomialCoords, nnnorm_prod_zpow_monomialCoords] at e'
   have hx0 : ∀ j, normValuation Ω (X.C₂.x j) ≠ 0 := fun j => by
-    rw [normValuation_eq_nnnorm]; exact nnnorm_ne_zero_iff.2 (secondChart_monomialCoords_ne_zero j)
+    rw [normValuation_eq_nnnorm]; exact nnNorm_ne_zero_iff.2 (secondChart_monomialCoords_ne_zero j)
   have key : ∏ j, normValuation Ω (X.C₂.x j) ^ (α - α') j = 1 := by
     simp_rw [Pi.sub_apply, zpow_sub₀ (hx0 _), div_eq_mul_inv, Finset.prod_mul_distrib,
       Finset.prod_inv_distrib, e']

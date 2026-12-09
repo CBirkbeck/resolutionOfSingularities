@@ -12,6 +12,7 @@ def positivePart (R : Subalgebra k K) (I : Set K) (f : K) : Submodule R K := ⨆
 def adjoinQuotients (R : Subalgebra k K) (I : Set K) (f : K) : Subalgebra k K :=
   Algebra.adjoin k ((R : Set K) ∪ (fun x => x / f) '' I)
 
+omit [FaithfulSMul k K] in
 theorem pow_mul_mem_span_pow_of_mem_spanQuotients_pow {R : Subalgebra k K} {I : Set K} {f : K} (hf : f ≠ 0) :
     ∀ m : ℕ, ∀ x ∈ spanQuotients R I f ^ m, f ^ m * x ∈ (Submodule.span R I ^ m : Submodule R K) := by
   intro m
@@ -34,10 +35,12 @@ theorem pow_mul_mem_span_pow_of_mem_spanQuotients_pow {R : Subalgebra k K} {I : 
         exact Submodule.mul_mem_mul (ih a ha) (h1 hb)
     exact h2 hx
 
+omit [FaithfulSMul k K] in
 theorem spanQuotients_le_positivePart (R : Subalgebra k K) (I : Set K) (f : K) : spanQuotients R I f ≤ positivePart R I f := by
   have := le_iSup (fun i : ℕ => spanQuotients R I f ^ (i + 1)) 0
   unfold positivePart; simpa using this
 
+omit [FaithfulSMul k K] in
 theorem positivePart_mul_self_le (R : Subalgebra k K) (I : Set K) (f : K) : positivePart R I f * positivePart R I f ≤ positivePart R I f := by
   unfold positivePart
   rw [Submodule.iSup_mul]
@@ -47,12 +50,14 @@ theorem positivePart_mul_self_le (R : Subalgebra k K) (I : Set K) (f : K) : posi
   rw [← pow_add]
   exact le_iSup_of_le (i + j + 1) (by rw [show i + 1 + (j + 1) = i + j + 1 + 1 by omega])
 
+omit [FaithfulSMul k K] in
 theorem one_sup_positivePart_mul_le (R : Subalgebra k K) (I : Set K) (f : K) {N : Submodule R K} (hN : N ≤ 1) :
     (1 ⊔ positivePart R I f) * (N ⊔ positivePart R I f) ≤ N ⊔ positivePart R I f := by
   rw [Submodule.sup_mul, Submodule.mul_sup, Submodule.mul_sup, one_mul, one_mul]
   refine sup_le le_rfl (sup_le ?_ ((positivePart_mul_self_le R I f).trans le_sup_right))
   exact (mul_le_mul' le_rfl hN).trans (by rw [mul_one]; exact le_sup_right)
 
+omit [FaithfulSMul k K] in
 theorem mem_one_sup_positivePart_of_mem_adjoinQuotients {R : Subalgebra k K} {I : Set K} {f : K} {y : K} (hy : y ∈ adjoinQuotients R I f) :
     y ∈ (1 ⊔ positivePart R I f : Submodule R K) := by
   have h1 : ∀ x ∈ R, x ∈ (1 ⊔ positivePart R I f : Submodule R K) := fun x hx =>
@@ -70,6 +75,7 @@ theorem mem_one_sup_positivePart_of_mem_adjoinQuotients {R : Subalgebra k K} {I 
 def spanQuotientsUnion (R : Subalgebra k K) (I : Set K) (f : K) (N : Set K) : Ideal (adjoinQuotients R I f) :=
   Ideal.span {y : adjoinQuotients R I f | (y : K) ∈ (fun x => x / f) '' I ∪ N}
 
+omit [FaithfulSMul k K] in
 theorem mem_span_sup_positivePart_of_mem_spanQuotientsUnion {R : Subalgebra k K} {I : Set K} {f : K} {N : Set K} (hN : N ⊆ (R : Set K)) {y : adjoinQuotients R I f}
     (hy : y ∈ spanQuotientsUnion R I f N) : (y : K) ∈ (Submodule.span R N ⊔ positivePart R I f : Submodule R K) := by
   have hN1 : Submodule.span R N ≤ 1 :=
@@ -85,6 +91,7 @@ theorem mem_span_sup_positivePart_of_mem_spanQuotientsUnion {R : Subalgebra k K}
     show (a : K) * (x : K) ∈ _
     exact one_sup_positivePart_mul_le R I f hN1 (Submodule.mul_mem_mul (mem_one_sup_positivePart_of_mem_adjoinQuotients a.2) hx)
 
+omit [FaithfulSMul k K] in
 theorem exists_pow_mul_eq_sum_of_mem_positivePart {R : Subalgebra k K} {I : Set K} {f : K} (hf : f ≠ 0) {q : K} (hq : q ∈ positivePart R I f) :
     ∃ n : ℕ, ∃ c : ℕ → K, (∀ i, c i ∈ (Submodule.span R I ^ i : Submodule R K)) ∧
       f ^ n * q = ∑ i ∈ Finset.range n, c (n - i) * f ^ i := by
@@ -99,7 +106,7 @@ theorem exists_pow_mul_eq_sum_of_mem_positivePart {R : Subalgebra k K} {I : Set 
         split_ifs with h
         · subst h; exact hx
         · exact Submodule.zero_mem _
-      · dsimp only; rw [if_neg (by omega)]
+      · dsimp only; rw [ite_eq_right (by omega)]
       · simp
     · exact ⟨0, fun _ => 0, fun _ => Submodule.zero_mem _, fun _ _ => rfl, by simp⟩
     · rintro x y ⟨n1, g1, a1, b1, rfl⟩ ⟨n2, g2, a2, b2, rfl⟩
@@ -123,13 +130,15 @@ theorem exists_pow_mul_eq_sum_of_mem_positivePart {R : Subalgebra k K} {I : Set 
     refine Finset.sum_congr rfl fun i hi => ?_
     have hi' := Finset.mem_range.1 hi
     dsimp only
-    rw [if_neg (by omega), show n - i - 1 = n - 1 - i by omega]
+    rw [ite_eq_right (by omega), show n - i - 1 = n - 1 - i by omega]
     rw [show f ^ n = f ^ (n - i) * f ^ i by rw [← pow_add, Nat.sub_add_cancel hi'.le]]
     ring
 
+omit [FaithfulSMul k K] in
 theorem zero_mem_idealIntegralClosure (R : Subalgebra k K) (I : Set K) : (0 : K) ∈ idealIntegralClosure R I :=
   ⟨1, fun _ => 0, one_pos, fun _ => Submodule.zero_mem _, by simp⟩
 
+omit [FaithfulSMul k K] in
 theorem spanQuotientsUnion_ne_top_of_not_mem {R : Subalgebra k K} {I : Set K} {f : K} {N : Set K} (hN : N ⊆ (R : Set K))
     (hu : ∀ e ∈ Submodule.span R N, IsUnitIn R (1 - e)) (hf : f ∉ idealIntegralClosure R I) : spanQuotientsUnion R I f N ≠ ⊤ := by
   intro hJ

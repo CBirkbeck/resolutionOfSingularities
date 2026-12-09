@@ -35,6 +35,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NonUnitsGeneration.nonUnitsIn_eq_spanIn_of_span_eq_maximalIdeal {R : Subalgebra k K} [IsLocalRing R] (T : Set R) (h : Ideal.span T = maximalIdeal R) :
     nonUnitsIn R = spanIn R (Subtype.val '' T) := by
   ext f

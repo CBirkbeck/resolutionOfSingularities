@@ -176,7 +176,7 @@ theorem isDomain_quotient_definingEquation {p n : ℕ} [Fact p.Prime] {S : Type 
     exact Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective (by rw [Ideal.mk_ker]; exact hFF i i.2)
   · have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ChartRegularity.isRegularLocalRing_localization_quotient_definingEquation (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.kunzRegularity p) C m
     exact Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain _
-  · have hj := C.complete.le_jacobson_bot
+  · have hj := C.complete.le_jacobson.trans_eq Ideal.jacobson_bot.symm
     let m' := m.comap (Ideal.Quotient.mk (Ideal.span {C.definingEquation p}))
     have hm' : m'.IsMaximal := Ideal.comap_isMaximal_of_surjective _ Ideal.Quotient.mk_surjective
     have h1 : Ideal.span {(p : S), ∏ i, C.τ (MvPolynomial.X i) ^ C.α i} ≤ m' := hj.trans (sInf_le ⟨bot_le, hm'⟩)

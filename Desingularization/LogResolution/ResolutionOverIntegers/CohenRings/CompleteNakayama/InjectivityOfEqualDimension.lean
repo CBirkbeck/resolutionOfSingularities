@@ -24,7 +24,7 @@ theorem ringKrullDim_le_quotient_ker_of_isIntegral (A A' : Type u) [CommRing A] 
     simp [Ideal.mem_comap, ha, Q.asIdeal.zero_mem]
   · intro Q₁ Q₂ h
     show (Q₁.asIdeal.comap (algebraMap A A')) < Q₂.asIdeal.comap (algebraMap A A')
-    exact Ideal.IsIntegral.comap_lt_comap (R := A) h
+    exact Ideal.IsIntegral.under_lt_under (R := A) h
 
 theorem injective_of_finite_eq_krullDim : InjectiveOfFiniteEqKrullDim.{u} := by
   intro A A' _ _ _ _ _ _ _ _ hdim

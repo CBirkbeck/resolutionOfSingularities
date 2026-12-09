@@ -14,10 +14,12 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [Algebra K K']
   [IsScalarTower k K K']
 
+omit [IsScalarTower k K K'] in
 theorem coordinate_mem_laurentSubalgebra {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K')
     (i : Fin c.n) : algebraMap K K' ((c.xA i : c.A) : K) ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSubalgebraEvaluation.laurentSubalgebra c.A (boundaryMonomial c) v :=
   Algebra.subset_adjoin (Or.inl (Or.inl (Or.inl ⟨_, rfl⟩)))
 
+omit [IsScalarTower k K K'] in
 theorem inv_coordinate_mem_laurentSubalgebra {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K')
     (hπ : ((boundaryMonomial c : c.A) : K) ≠ 0) (i : Fin c.n) (hi : i ∈ c.C.xs) :
     (algebraMap K K' ((c.xA i : c.A) : K))⁻¹ ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSubalgebraEvaluation.laurentSubalgebra c.A (boundaryMonomial c) v := by
@@ -43,6 +45,7 @@ theorem inv_coordinate_mem_laurentSubalgebra {p : ℕ} {π : IdealSheaf k K} {U 
   refine mul_mem (Algebra.subset_adjoin (Or.inl (Or.inl (Or.inr rfl))))
     (mul_mem (pow_mem (coordinate_mem_laurentSubalgebra c v i) a) (prod_mem fun j _ => pow_mem (coordinate_mem_laurentSubalgebra c v j) _))
 
+omit [IsScalarTower k K K'] in
 theorem mem_laurentSubalgebra_of_isLaurentMonomial {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K')
     (hπ : ((boundaryMonomial c : c.A) : K) ≠ 0) (χ : K') (hχ : IsLaurentMonomial c v χ) :
     χ ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSubalgebraEvaluation.laurentSubalgebra c.A (boundaryMonomial c) v := by

@@ -70,6 +70,7 @@ lemma norm_finsuppProd_pow_sub_le {r : ℕ} {u w : Fin r → P} {δ : ℝ} (hδ 
     (fun i => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw i))
     (fun i => norm_pow_sub_pow_le (hu i) (hw i) (huw i) hδ _)
 
+omit [IsUltrametricDist P] in
 lemma norm_finsuppProd_pow_le_one {r : ℕ} {u : Fin r → P} (hu : ∀ ν, ‖u ν‖ ≤ 1) (I : Fin r →₀ ℕ) :
     ‖I.prod fun m e => u m ^ e‖ ≤ 1 := by
   unfold Finsupp.prod
@@ -82,7 +83,7 @@ lemma exists_nonneg_lt_forall_le {r : ℕ} (f : Fin r → ℝ) {R : ℝ} (hR : 0
     ∃ δ, 0 ≤ δ ∧ δ < R ∧ ∀ ν, f ν ≤ δ := by
   rcases Nat.eq_zero_or_pos r with rfl | hr
   · exact ⟨0, le_rfl, hR, fun ν => ν.elim0⟩
-  · haveI : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
+  · have : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
     obtain ⟨ν₀, hν₀⟩ := Finite.exists_max f
     exact ⟨max (f ν₀) 0, le_max_right _ _, max_lt (h ν₀) hR,
       fun ν => (hν₀ ν).trans (le_max_left _ _)⟩

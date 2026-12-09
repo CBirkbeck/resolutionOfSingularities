@@ -57,11 +57,13 @@ section
 variable {k K : Type u} [CommRing k] [IsLocalRing k] [Field K] [Algebra k K]
 variable {mm : ℕ} {tt : Fin mm → k}
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.IdealNormEquality.exists_dominates_of_mem_normalizedBlowup {W : PointSpace k K} {J : IdealSheaf k K} {R' : Subalgebra k K} (h : R' ∈ normalizedBlowup W J) :
     ∃ R ∈ W, Dominates R' R := by
   obtain ⟨R, hR, -, -, -, -, -, -, hd⟩ := h
   exact ⟨R, hR, hd⟩
 
+omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.IdealNormEquality.isCenter_of_dominates {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
     {V : PerfectCompleteValuation p O} {P : UntiltPoint V k K tt} {R R₀ : Subalgebra k K} (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R)
     (hd : Dominates R R₀) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R₀ := by

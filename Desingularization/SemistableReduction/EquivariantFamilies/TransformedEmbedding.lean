@@ -20,7 +20,7 @@ theorem isGaussTuple_of_isGaussPoint {P : K →ₐ[k] Desingularization.Absorbin
     (hb : ∀ i, ‖b i‖ = 1) : IsGaussTuple (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) P b 1 := by
   refine ⟨fun i => ?_, fun f d => ?_⟩
   · change ‖b i‖₊ = 1
-    exact NNReal.eq (by rw [coe_nnnorm]; exact hb i)
+    exact NNReal.eq (by rw [coe_nnNorm]; exact hb i)
   · simp only [Pi.one_apply, one_pow, Finset.prod_const_one, mul_one]
     change ‖P (f.coeff d)‖₊ ≤ ‖MvPolynomial.eval₂ (P : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ) b f‖₊
     exact_mod_cast h.2 f d
@@ -30,7 +30,7 @@ theorem isGaussPoint_of_isGaussTuple {P : K →ₐ[k] Desingularization.Absorbin
   refine ⟨fun i => ?_, fun f d => ?_⟩
   · have h1 := h.1 i
     change ‖b i‖₊ = 1 at h1
-    rw [← coe_nnnorm, h1]
+    rw [← coe_nnNorm, h1]
     simp
   · have h2 := h.2 f d
     simp only [Pi.one_apply, one_pow, Finset.prod_const_one, mul_one] at h2
@@ -46,9 +46,11 @@ variable {I : Type*} {E : I → Type*} [∀ i, NormedField (E i)] [∀ i, IsUltr
   [∀ i, Algebra k (E i)] {T : ∀ i, Desingularization.AbsorbingWords.GaussFamily k (E i) (normAbsoluteValue K) N} {n : ℕ}
   {S : Desingularization.AbsorbingWords.MoveSystem k κ (Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (Desingularization.AbsorbingWords.PointClassOver k κ (normAbsoluteValue K)) (Desingularization.AbsorbingWords.GradedEmbedding k κ (normAbsoluteValue K)) I N n}
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem defField_index_mkPointClassOver_eq (hC : IsAttachedSystem T S) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) :
     S.L (S.xi (Desingularization.AbsorbingWords.mkPointClassOver Q hQ)) = Desingularization.AbsorbingWords.GaussPointIsometries.residueIntermediateField Q := SetLike.ext' (hC.2.1 Q hQ)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem isLegal_of_isTransformedEmbedding (hC : IsAttachedSystem T S) {i : I} {b : Bool} {A : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} {Q Q' : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ}
     (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (h : (T i).IsTransformedEmbedding b A Q Q') :
     S.IsLegal (Desingularization.AbsorbingWords.mkPointClassOver Q hQ) (fun j => (A j).coeff 0) := by
@@ -56,6 +58,7 @@ theorem isLegal_of_isTransformedEmbedding (hC : IsAttachedSystem T S) {i : I} {b
   rw [defField_index_mkPointClassOver_eq hC]
   exact Desingularization.AbsorbingWords.GaussPointIsometries.algebraicIndependent_of_isGaussPoint (Desingularization.AbsorbingWords.GaussPointIsometries.isGaussPoint_of_isTransformedEmbedding h)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem move_mkPointClassOver_of_isTransformedEmbedding (hC : IsAttachedSystem T S) {i : I} {b : Bool} {A : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} {Q Q' : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ}
     (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (h : (T i).IsTransformedEmbedding b A Q Q') :
     S.mv (i, b) (fun j => (A j).coeff 0) (Desingularization.AbsorbingWords.mkPointClassOver Q hQ) = Desingularization.AbsorbingWords.mkPointClassOver Q' (Desingularization.AbsorbingWords.GaussPointIsometries.mem_pointsOver_of_isTransformedEmbedding h) := by
@@ -63,6 +66,7 @@ theorem move_mkPointClassOver_of_isTransformedEmbedding (hC : IsAttachedSystem T
   rw [h2]
   exact mkPointClassOver_eq_of_isNear _ _ (Desingularization.AbsorbingWords.GaussPointIsometries.isNear_of_isTransformedEmbedding h1 h (Desingularization.AbsorbingWords.IsNear.refl Q) fun _ => rfl)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem exists_isTransformedEmbedding_move_eq (hC : IsAttachedSystem T S) (i : I) (b : Bool) {A : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} (hA : ∀ j, ‖A j‖ ≤ 1)
     {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (hL : S.IsLegal (Desingularization.AbsorbingWords.mkPointClassOver Q hQ) (fun j => (A j).coeff 0)) :
     ∃ Q' hQ', (T i).IsTransformedEmbedding b A Q Q' ∧ S.mv (i, b) (fun j => (A j).coeff 0) (Desingularization.AbsorbingWords.mkPointClassOver Q hQ) = Desingularization.AbsorbingWords.mkPointClassOver Q' hQ' :=

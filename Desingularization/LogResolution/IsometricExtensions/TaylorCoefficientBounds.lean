@@ -14,8 +14,9 @@ lemma coeffNormLeOne_mul {f g : MvPowerSeries σ E} (hf : CoeffNormLeOne f) (hg 
   rw [coeff_mul]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => ?_
   rw [norm_mul]
-  exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
+omit [IsUltrametricDist E] in
 lemma coeffNormLeOne_one : CoeffNormLeOne (1 : MvPowerSeries σ E) := by
   intro I
   rw [coeff_one]
@@ -47,6 +48,7 @@ end
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] {σ : Type} [Fintype σ] [DecidableEq σ]
 variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 
+omit [IsUltrametricDist E] in
 lemma coeff_mul_pow_char_pow (N : ℕ) (P Q : MvPowerSeries σ E) (J : σ →₀ ℕ)
     (hJ : ∀ i, J i < p ^ N) :
     coeff J (P * Q ^ p ^ N) = coeff J P * (constantCoeff Q) ^ p ^ N := by
@@ -77,10 +79,12 @@ lemma coeff_mul_pow_char_pow (N : ℕ) (P Q : MvPowerSeries σ E) (J : σ →₀
 
 variable (u : σ → E) (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u)
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma lt_pow_degree_succ (J : σ →₀ ℕ) (m : σ) : J m < p ^ (J.degree + 1) :=
   lt_of_le_of_lt (Finsupp.le_degree m J)
     (lt_trans (Nat.lt_succ_self _) (Nat.lt_pow_self hp.out.one_lt))
 
+omit [IsUltrametricDist E] in
 lemma coeff_taylorPolynomial_eq_of_lt (N N' : ℕ) (x : E) (J : σ →₀ ℕ) (hJ : ∀ m, J m < p ^ (N + 1))
     (hJ' : ∀ m, J m < p ^ (N' + 1)) : coeff J (taylorPolynomial u hu N x) = coeff J (taylorPolynomial u hu N' x) := by
   rcases le_total N N' with h | h
@@ -91,10 +95,12 @@ lemma coeff_taylorPolynomial_eq_of_lt (N N' : ℕ) (x : E) (J : σ →₀ ℕ) (
 
 noncomputable def taylorCoeffs (x : E) : MvPowerSeries σ E := fun J => coeff J (taylorPolynomial u hu J.degree x)
 
+omit [IsUltrametricDist E] in
 lemma coeff_taylorCoeffs (x : E) (J : σ →₀ ℕ) (N : ℕ) (hJ : ∀ m, J m < p ^ (N + 1)) :
     coeff J (taylorCoeffs u hu x) = coeff J (taylorPolynomial u hu N x) :=
   coeff_taylorPolynomial_eq_of_lt u hu _ _ x J (lt_pow_degree_succ J) hJ
 
+omit [IsUltrametricDist E] in
 lemma coeff_taylorPolynomial (N : ℕ) (x : E) (J : σ →₀ ℕ) :
     coeff J (taylorPolynomial u hu N x) = ∑ I, coeff J (addXPow u fun m => (I m : ℕ)) * levelComponents u hu N x I ^ p ^ (N + 1) := by
   simp only [taylorPolynomial, map_sum, coeff_mul_C]

@@ -51,6 +51,7 @@ variable {mm : ℕ} {tt : Fin mm → k}
 variable {K K₂ : Type u} [Field K] [Field K₂] [Algebra k K] [FaithfulSMul k K] [Algebra K K₂] [Algebra k K₂]
   [IsScalarTower k K K₂]
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LaurentTorsorIntegrality.comapBase_mem_spec_radiusTorsorChart_of_pos {A : Subalgebra k K} {m₁ m₂ : K} {r : ℕ} {T : K₂} (hr : 0 < r) (hT : Transcendental K T)
     (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hgen : ∀ R ∈ spec A, (R : Set K) = spanIn R {m₂}) {R₂ : Subalgebra k K₂}
     (hR₂ : R₂ ∈ spec (radiusTorsorChart A m₁ m₂ r T)) (hU : IsUnitIn R₂ (algebraMap K K₂ m₁)) : comapBase R₂ ∈ spec A := by
@@ -64,6 +65,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact one_ne_zero (by rw [hc, mul_zero])
   exact LaurentAdjoin.comapBase_mem_spec_of_mem_spec_normalization hb (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.krullDomainProperty k) hA (RadiusTorsor.transcendental_radiusTorsorUnit hm₁0 hm₂0 hr hT) hR₂
 
+omit [IsLocalRing k] [CharZero k] [IsDomain k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LaurentTorsorIntegrality.comapBase_mem_spec_radiusTorsorChart_of_zero {A : Subalgebra k K} {m₁ m₂ : K} {T : K₂} (hT : Transcendental K T)
     (hadj : IntermediateField.adjoin K {T} = ⊤) (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hm₁ : m₁ ∈ A) (hm₂ : m₂ ∈ A)
     (hgen : ∀ R ∈ spec A, (R : Set K) = spanIn R {m₂}) {R₂ : Subalgebra k K₂}

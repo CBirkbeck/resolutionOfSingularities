@@ -100,7 +100,7 @@ lemma eq_sum_smul_map_basis {n : ℕ} {s : Fin n → L} (hs : IsSeparatingTransc
   · exact sub_eq_zero.1 H
   · intro l
     simp only [hd, ite_smul, one_smul, zero_smul]
-    rw [Finset.sum_ite_eq Finset.univ l (fun x => δ (s x)), if_pos (Finset.mem_univ _), sub_self]
+    rw [Finset.sum_ite_eq Finset.univ l (fun x => δ (s x)), ite_eq_left (Finset.mem_univ _), sub_self]
 
 end IsLeibnizMap
 end
@@ -173,12 +173,12 @@ lemma exists_injective_det_submatrix_ne_zero {j n : ℕ} {F : Type u} [Field F] 
       have : ∀ l, ∑ i, W i l * v l * A m i = (A * W) m l * v l := by
         intro l; rw [Matrix.mul_apply, Finset.sum_mul]; exact Finset.sum_congr rfl fun i _ => by ring
       simp_rw [this, h, Matrix.one_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ,
-        if_true]
+        ite_true]
     rw [hv]
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
   obtain ⟨κ, a, ha, hsp', hli⟩ := exists_linearIndependent'.{0} F cols
   have : Finite κ := Finite.of_injective a ha
-  haveI : Fintype κ := Fintype.ofFinite κ
+  have : Fintype κ := Fintype.ofFinite κ
   let b := Module.Basis.mk hli (by rw [hsp', hsp])
   have hcard : Fintype.card κ = j := by
     have := Module.finrank_eq_card_basis b
@@ -189,7 +189,7 @@ lemma exists_injective_det_submatrix_ne_zero {j n : ℕ} {F : Type u} [Field F] 
     have : (A.submatrix id (a ∘ eq.symm)).col = (cols ∘ a) ∘ eq.symm := by
       funext c m; rfl
     rw [this]; exact hli.comp _ eq.symm.injective
-  have hu := Matrix.linearIndependent_cols_iff_isUnit.1 hli2
+  have hu := Matrix.linearIndependent_col_iff_isUnit.1 hli2
   exact ((Matrix.isUnit_iff_isUnit_det _).1 hu).ne_zero
 
 theorem eq_zero_of_det_ne_zero {L N ι : Type*} [Field L] [AddCommGroup N] [Module L N] [Fintype ι] [DecidableEq ι]
@@ -299,12 +299,12 @@ theorem exists_isSeparatingTranscendenceBasis_of_pow_mem [Desingularization.Perf
     Fintype.equivOfCardEq (by rw [card_frameIndex_eq_sub n j, card_compl_range n j e he])
   let x : Fin n → M := fun i => if h : (i : ℕ) < j then bM ⟨i, h⟩ else s (φ ⟨i, not_lt.1 h⟩).1
   have hxb : ∀ m : Fin j, x (Fin.castLE hj m) = bM m := fun m => by
-    simp only [x, Fin.val_castLE, dif_pos m.2]
+    simp only [x, Fin.val_castLE, dite_eq_left m.2]
   have hxs : ∀ i : Fin n, i ∉ Set.range e → ∃ l, x l = s i := by
     intro i hi
     refine ⟨(φ.symm ⟨i, hi⟩).1, ?_⟩
     have h1 : ¬ (((φ.symm ⟨i, hi⟩).1 : Fin n) : ℕ) < j := not_lt.2 (φ.symm ⟨i, hi⟩).2
-    simp only [x, dif_neg h1, Subtype.coe_eta, Equiv.apply_symm_apply]
+    simp only [x, dite_eq_right h1, Subtype.coe_eta, Equiv.apply_symm_apply]
   refine ⟨x, ?_, fun m => by rw [hxb]⟩
   set F := IntermediateField.adjoin k (Set.range x)
   have hD : IsLeibnizMap k (fun h : M => KaehlerDifferential.D F M h) :=

@@ -13,12 +13,15 @@ noncomputable abbrev adjoinUAndS (Y : PushedEmbedding X) : IntermediateField k �
 
 noncomputable abbrev closureAdjoinUAndS (Y : PushedEmbedding X) : IntermediateField k Ω := topologicalClosure (adjoinUAndS Y)
 
+omit [CompleteSpace Ω] in
 theorem le_closureAdjoinUAndS (Y : PushedEmbedding X) : K ≤ closureAdjoinUAndS Y := le_sup_left.trans (le_topologicalClosure _)
 
+omit [CompleteSpace Ω] in
 theorem parameter_mem_adjoinUAndS (Y : PushedEmbedding X) : Y.u ∈ adjoinUAndS Y := by
   have h := mem_sup_adjoin_range_self K (Fin.append ![Y.u] Y.s') (Fin.castAdd X.e 0)
   simpa using h
 
+omit [CompleteSpace Ω] in
 theorem pushVariables_mem_adjoinUAndS (Y : PushedEmbedding X) (i : Fin X.e) : Y.s' i ∈ adjoinUAndS Y := by
   have h := mem_sup_adjoin_range_self K (Fin.append ![Y.u] Y.s') (Fin.natAdd 1 i)
   simpa using h

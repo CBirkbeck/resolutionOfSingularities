@@ -147,7 +147,7 @@ end ReachableSncBoundary
 open Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.CharacteristicZeroReduction.ReachableSncBoundary in
 theorem sncResolutionOfDivisorsInDimSucc_of_primeDivisorsSnc (hB1 : ∀ d, SncResolutionOfDivisorsInDimLe.{u} d → PrimeDivisorSncAlongStrictTransform.{u} d) (hBL : ∀ d, PrimeDivisorSncAlongStrictTransform.{u} d → PrimeDivisorsSncInDimSucc.{u} d)
     (hO : OuterInnerDecomposition.{u}) (hF : OuterDecompositionSnc.{u}) (hC : PrincipalizeInnerDivisor.{u}) (hE : SeparatePrimesOfSameMember.{u}) (hD : RemoveExceptionalExcess.{u}) (hPr : AdmissibleSequencePrimeDivisorTransform.{u})
-    (hMul : AdmissibleSequenceTransformMul.{u}) (hStrictTransformComp : StrictTransformComp.{u}) (hProj : AdmissibleSequenceReindex.{u}) (hDim : AdmissibleSequenceKrullDimLe.{u}) : SncResolutionOfDivisorsInDimSucc.{u} := by
+    (hMul : AdmissibleSequenceTransformMul.{u}) (_ : StrictTransformComp.{u}) (hProj : AdmissibleSequenceReindex.{u}) (_ : AdmissibleSequenceKrullDimLe.{u}) : SncResolutionOfDivisorsInDimSucc.{u} := by
   intro d hT k _ _ X p _ _ _ hdim ι _ B hB
   have hXn : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
   obtain ⟨N, P, σ, R, hP, hPinj, hPout, hR, hRZ, hBPR⟩ := hO k X p ι B hB

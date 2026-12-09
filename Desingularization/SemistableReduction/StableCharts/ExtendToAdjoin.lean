@@ -74,7 +74,7 @@ noncomputable def extendToAdjoin (A : FormalFlow L) (hr : ∀ i, 0 < r i) (hG : 
       exact hd e he
     · refine ⟨0, fun e he => ?_⟩
       have : extendedCoordinates A b (Fin.natAdd A.D i) = adjoinedElement b i := by simp [extendedCoordinates]
-      rw [this, powerSeriesCoeff_seriesExtensionAlgHom_adjoinedElement, if_neg (Nat.pos_iff_ne_zero.1 he)]
+      rw [this, powerSeriesCoeff_seriesExtensionAlgHom_adjoinedElement, ite_eq_right (Nat.pos_iff_ne_zero.1 he)]
   lawc := baseInclusion b A.lawc
   law_le := A.law_le
   toPowerSeries_lawConst := by rw [seriesExtensionAlgHom_baseInclusion, A.toPowerSeries_lawConst, PowerSeries.map_C]

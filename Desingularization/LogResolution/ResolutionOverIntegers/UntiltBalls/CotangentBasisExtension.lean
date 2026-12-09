@@ -66,13 +66,13 @@ theorem exists_extension_span_eq_top_of_span_eq_top {κ V : Type*} [Field κ] [A
   refine ⟨g, fun i => ?_, ?_⟩
   · by_cases h : ∃ d : D, e d = i
     · left
-      simp only [g, dif_pos h]
+      simp only [g, dite_eq_left h]
       have hd := (Classical.choose h).2
       rcases hbt hd.1 with h1 | h1
       · exact absurd h1 hd.2
       · exact h1
     · right
-      simp only [g, dif_neg h]
+      simp only [g, dite_eq_right h]
   · rw [eq_top_iff, ← hbtop, Submodule.span_le]
     intro y hy
     apply Submodule.subset_span
@@ -82,7 +82,7 @@ theorem exists_extension_span_eq_top_of_span_eq_top {κ V : Type*} [Field κ] [A
       let d : D := ⟨y, hy, hys⟩
       refine ⟨e d, ?_⟩
       have h : ∃ d' : D, e d' = e d := ⟨d, rfl⟩
-      simp only [g, dif_pos h]
+      simp only [g, dite_eq_left h]
       have := e.injective (Classical.choose_spec h)
       rw [this]
 

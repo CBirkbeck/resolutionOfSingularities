@@ -33,16 +33,19 @@ section
 variable {k K Q : Type u} [Field k] [Field K] [Algebra k K] [NormedField Q] [IsUltrametricDist Q]
   [Algebra k Q] {p : ℕ} [Fact p.Prime] [CharP Q p] [PerfectRing Q p] {M : IntermediateField k K}
 
+omit [IsUltrametricDist Q] in
 lemma pow_iterateFrobeniusEquiv_symm_eq_self (A : ℕ) (y : Q) : ((iterateFrobeniusEquiv Q p A).symm y) ^ p ^ A = y := by
   have h := (iterateFrobeniusEquiv Q p A).apply_symm_apply y
   rw [iterateFrobeniusEquiv_apply, iterateFrobenius_def] at h
   exact h
 
+omit [IsUltrametricDist Q] in
 lemma iterateFrobeniusEquiv_symm_pow_eq_self (A : ℕ) (x : Q) : (iterateFrobeniusEquiv Q p A).symm (x ^ p ^ A) = x := by
   have h := (iterateFrobeniusEquiv Q p A).symm_apply_apply x
   rw [iterateFrobeniusEquiv_apply, iterateFrobenius_def] at h
   exact h
 
+omit [IsUltrametricDist Q] in
 lemma iterateFrobenius_iterateFrobeniusEquiv_symm (A : ℕ) (y : Q) : iterateFrobenius Q p A ((iterateFrobeniusEquiv Q p A).symm y) = y := by
   rw [iterateFrobenius_def]; exact pow_iterateFrobeniusEquiv_symm_eq_self A y
 
@@ -60,7 +63,7 @@ noncomputable def frobeniusRootExpansion [CharP K p] {m : ℕ} (A : ℕ) (hA : �
   toRingHom := (map ((iterateFrobeniusEquiv Q p A).symm : Q →+* Q)).comp (Ψ.toRingHom.comp (iterateFrobeniusInto A hA))
   commutes' c := by
     simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-      MonoidHom.coe_coe, RingHom.coe_comp, Function.comp_apply]
+      MonoidHom.coe_ofClass, RingHom.coe_comp, Function.comp_apply]
     have e : iterateFrobeniusInto (M := M) A hA (algebraMap k K c) = algebraMap k M (c ^ p ^ A) :=
       Subtype.ext (by show (algebraMap k K c) ^ p ^ A = _; rw [map_pow]; rfl)
     rw [e, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Ψ.commutes, MvPowerSeries.algebraMap_apply,
@@ -69,17 +72,21 @@ noncomputable def frobeniusRootExpansion [CharP K p] {m : ℕ} (A : ℕ) (hA : �
     rw [map_pow]
     exact iterateFrobeniusEquiv_symm_pow_eq_self A _
 
+omit [IsUltrametricDist Q] in
 lemma frobeniusRootExpansion_apply [CharP K p] {m : ℕ} (A : ℕ) (hA : ∀ g : K, g ^ p ^ A ∈ M) (Ψ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q) (h : K) :
     frobeniusRootExpansion A hA Ψ h = map ((iterateFrobeniusEquiv Q p A).symm : Q →+* Q) (Ψ ⟨h ^ p ^ A, hA h⟩) := rfl
 
+omit [IsUltrametricDist Q] in
 lemma norm_iterateFrobeniusEquiv_symm_pow (A : ℕ) (y : Q) : ‖(iterateFrobeniusEquiv Q p A).symm y‖ ^ p ^ A = ‖y‖ := by
   rw [← norm_pow, pow_iterateFrobeniusEquiv_symm_eq_self]
 
+omit [IsUltrametricDist Q] in
 lemma norm_iterateFrobeniusEquiv_symm_le (A : ℕ) {y : Q} {c : ℝ} (hc : 0 ≤ c) (h : ‖y‖ ≤ c ^ p ^ A) :
     ‖(iterateFrobeniusEquiv Q p A).symm y‖ ≤ c := by
   have hq : p ^ A ≠ 0 := (pow_pos (Fact.out : p.Prime).pos A).ne'
   rw [← pow_le_pow_iff_left₀ (norm_nonneg _) hc hq, norm_iterateFrobeniusEquiv_symm_pow]; exact h
 
+omit [IsUltrametricDist Q] in
 lemma norm_iterateFrobeniusEquiv_symm_lt_one (A : ℕ) {y : Q} (h : ‖y‖ < 1) : ‖(iterateFrobeniusEquiv Q p A).symm y‖ < 1 := by
   have hq : p ^ A ≠ 0 := (pow_pos (Fact.out : p.Prime).pos A).ne'
   rw [← pow_lt_one_iff_of_nonneg (norm_nonneg _) hq, norm_iterateFrobeniusEquiv_symm_pow]; exact h
@@ -96,7 +103,7 @@ lemma evalAt_map_iterateFrobeniusEquiv_symm [CompleteSpace Q] {m : ℕ} (A : ℕ
     rw [coeff_map]
     by_cases h1 : ‖φ (coeff I F)‖ ≤ 1
     · exact h1.trans (le_max_left _ _)
-    · push_neg at h1
+    · push Not at h1
       have hq : 1 ≤ p ^ A := Nat.one_le_pow _ _ (Fact.out : p.Prime).pos
       calc ‖φ (coeff I F)‖ ≤ ‖φ (coeff I F)‖ ^ p ^ A := le_self_pow₀ h1.le (by omega)
         _ = ‖coeff I F‖ := norm_iterateFrobeniusEquiv_symm_pow A _
@@ -110,7 +117,7 @@ lemma evalAt_map_iterateFrobeniusEquiv_symm [CompleteSpace Q] {m : ℕ} (A : ℕ
   have e : ((iterateFrobenius Q p A).toAddMonoidHom ∘ fun I => coeff I (map (φ : Q →+* Q) F) *
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun l => φ (z l)) I) = fun I => coeff I F * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval z I := by
     funext I
-    simp only [Function.comp_apply, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, map_mul,
+    simp only [Function.comp_apply, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass, map_mul,
       coeff_map]
     have h3 : ∀ y : Q, iterateFrobenius Q p A (φ y) = y := fun y => iterateFrobenius_iterateFrobeniusEquiv_symm A y
     show iterateFrobenius Q p A (φ (coeff I F)) * _ = _

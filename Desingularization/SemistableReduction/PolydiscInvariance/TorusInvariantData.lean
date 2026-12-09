@@ -122,8 +122,8 @@ theorem exists_torusInvariantData_of_isMaximalFixingPush (hB : SubalgebraSpectru
         obtain ⟨g, -, rfl⟩ := hf
         exact torusPresentation_expand_algHom hDeformationExtensionProperties isPureTranscendentalExtension_toRatFunc g
       · induction i' using Fin.lastCases with
-        | last => rw [Fin.snoc_last, if_pos rfl]; exact torusPresentation_expand_var hDeformationExtensionProperties isPureTranscendentalExtension_toRatFunc
-        | cast a => rw [Fin.snoc_castSucc, if_neg (Fin.castSucc_ne_last a)]; exact torusPresentation_expand_algHom hDeformationExtensionProperties isPureTranscendentalExtension_toRatFunc _
+        | last => rw [Fin.snoc_last, ite_eq_left rfl]; exact torusPresentation_expand_var hDeformationExtensionProperties isPureTranscendentalExtension_toRatFunc
+        | cast a => rw [Fin.snoc_castSucc, ite_eq_right (Fin.castSucc_ne_last a)]; exact torusPresentation_expand_algHom hDeformationExtensionProperties isPureTranscendentalExtension_toRatFunc _
     | cast b =>
       obtain ⟨q', hq', ht⟩ := hd.exists_torus b
       exact ⟨extendPresentation hGE isPureTranscendentalExtension_toRatFunc q', List.mem_append_left _ (List.mem_map_of_mem hq'), isCoordinateTorus_extendPresentation hGE isPureTranscendentalExtension_toRatFunc K₀ χ b q' ht⟩

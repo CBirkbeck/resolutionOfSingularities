@@ -47,8 +47,8 @@ theorem exists_chart_shift_fixing_adjoined_tuple : ExistsChartShiftFixingAdjoine
     rintro (i | m)
     · exact hKK₀ _ (localRing_le_toSubalgebra C₀ (C₀.x_mem i).1)
     · rw [hKeq]; exact (le_sup_right : adjoin k (range T) ≤ adjoinTuple K₀ T) (subset_adjoin k _ ⟨m, rfl⟩)
-  have hx''K : ∀ j, D.adjustedMonomial j ∈ K := fun j => D.adjustedMonomial_mem hu huL j
-  have hζK : ∀ l, D.unitMonomial l ∈ K := fun l => D.unitMonomial_mem hu huL l
+  have hx''K : ∀ j, D.adjustedMonomial j ∈ K := fun j => D.adjustedMonomial_mem huL j
+  have hζK : ∀ l, D.unitMonomial l ∈ K := fun l => D.unitMonomial_mem huL l
   have hW'K : ∀ l, Fin.append C₀.W D.unitMonomial l ∈ K := fun l => by
     refine Fin.addCases (fun l => ?_) (fun l => ?_) l
     · rw [Fin.append_left]; exact hKK₀ _ (localRing_le_toSubalgebra C₀ (C₀.W_mem l))
@@ -70,10 +70,10 @@ theorem exists_chart_shift_fixing_adjoined_tuple : ExistsChartShiftFixingAdjoine
     rw [this]; push_cast; ring
   have hKadj := eq_adjoin_insert_transformedCoordinates C₀ D hu hstd K hKeq
   have hx'' : ∀ j, normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (D.adjustedMonomial j) < 1 := fun j => by
-    rw [normValuation_apply, ← NNReal.coe_lt_coe]; simpa using D.norm_adjustedMonomial_lt_one hu j
+    rw [normValuation_apply, ← NNReal.coe_lt_coe]; simpa using D.norm_adjustedMonomial_lt_one j
   obtain ⟨C, -, ⟨hr, hc, hCx, -⟩, ⟨hs, hCW⟩⟩ := Charts.TrivialOnBase.chartOfStandardPresentation_of_isTrivialOnBase hw K D.r' C₀.c (C₀.s + D.c') D.adjustedMonomial C₀.y
     (Fin.append C₀.W D.unitMonomial) θ (G.map (coordinateSubstitution C₀ D).toRingHom) hKadj hx'' (fun j => (C₀.y_mem j).2)
-    (D.multiplicativelyIndependentValues_adjustedMonomial hu) hAppendResIndep (monic_map_coordinateSubstitution C₀ D hu hstd) (eval_map_coordinateSubstitution_eq_zero C₀ D hu hstd) (normValuation_derivative_eval_map_substitution_eq_one C₀ D hu hstd)
+    (D.multiplicativelyIndependentValues_adjustedMonomial hu) hAppendResIndep (monic_map_coordinateSubstitution C₀ D hstd) (eval_map_coordinateSubstitution_eq_zero C₀ D hu hstd) (normValuation_derivative_eval_map_substitution_eq_one C₀ D hu hstd)
     hrat hres hdim
   have hc0 : 0 < C.c := by
     rw [hc]

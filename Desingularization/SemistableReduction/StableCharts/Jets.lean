@@ -22,6 +22,7 @@ variable {A z aj S}
 variable (R : Subalgebra k Ω) (hRS : ∀ x ∈ R, x ∈ S) (hz : z ∈ R) (hz0 : z ≠ 0) (haj : aj ∈ S)
 include hRS hz hz0 haj
 
+omit [IsUltrametricDist Ω] in
 theorem eval₂_scaled_div_pow_mem_of_coeff_eq_zero (D : L[X]) (hD : ∀ m, ((D.coeff m : L) : Ω) ∈ R) (E : ℕ) (h0 : ∀ m < E, D.coeff m = 0) :
     D.eval₂ (algebraMap L Ω) (z * aj) / z ^ E ∈ S := by
   rw [Polynomial.eval₂_eq_sum_range, Finset.sum_div]
@@ -37,13 +38,13 @@ theorem eval₂_scaled_div_pow_mem_of_coeff_eq_zero (D : L[X]) (hD : ∀ m, ((D.
     rw [this]
     exact mul_mem (mul_mem (hRS _ (hD _)) (pow_mem (hRS _ hz) _)) (pow_mem haj _)
 
-omit hRS hz hz0 haj in
+omit hRS hz hz0 haj [IsUltrametricDist Ω] in
 theorem coeff_mul_mem (p q : L[X]) (hp : ∀ m, ((p.coeff m : L) : Ω) ∈ R) (hq : ∀ m, ((q.coeff m : L) : Ω) ∈ R) :
     ∀ m, (((p * q).coeff m : L) : Ω) ∈ R := fun m => by
   rw [Polynomial.coeff_mul]; push_cast
   exact sum_mem fun x _ => mul_mem (hp _) (hq _)
 
-omit hRS hz hz0 haj in
+omit hRS hz hz0 haj [IsUltrametricDist Ω] in
 theorem coeff_sub_mem (p q : L[X]) (hp : ∀ m, ((p.coeff m : L) : Ω) ∈ R) (hq : ∀ m, ((q.coeff m : L) : Ω) ∈ R) :
     ∀ m, (((p - q).coeff m : L) : Ω) ∈ R := fun m => by
   rw [Polynomial.coeff_sub]; push_cast; exact sub_mem (hp _) (hq _)
@@ -56,6 +57,7 @@ theorem coeff_trunc_toPowerSeries_mem (f : L) (hf : ∀ e, A.coeff e f ∈ R) (E
   · exact hf m
   · rw [IntermediateField.coe_zero]; exact zero_mem _
 
+omit hz0 in
 theorem jet_mem (f : L) (hf : ∀ e, A.coeff e f ∈ R) (E : ℕ) : jet A z aj f E ∈ S := by
   rw [jet_eq_sum]
   exact sum_mem fun e _ => mul_mem (hRS _ (hf e)) (pow_mem (mul_mem (hRS _ hz) haj) _)
@@ -74,9 +76,9 @@ theorem jet_mul_sub_jet_mul_div_pow_mem (f h : L) (hf : ∀ e, A.coeff e f ∈ R
   intro m hm
   have h1 := congrArg (fun p => Polynomial.coeff p m)
     (PowerSeries.trunc_trunc_mul_trunc (n := E) (A.τ f) (A.τ h))
-  simp only [PowerSeries.coeff_trunc, if_pos hm] at h1
+  simp only [PowerSeries.coeff_trunc, ite_eq_left hm] at h1
   rw [← Polynomial.coe_mul, Polynomial.coeff_coe] at h1
-  rw [Polynomial.coeff_sub, PowerSeries.coeff_trunc, if_pos hm, map_mul, h1, sub_self]
+  rw [Polynomial.coeff_sub, PowerSeries.coeff_trunc, ite_eq_left hm, map_mul, h1, sub_self]
 
 end JetApproximation
 end Desingularization.SemistableReduction.FormalFlows

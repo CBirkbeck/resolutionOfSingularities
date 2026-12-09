@@ -26,6 +26,7 @@ structure ActionLiftHypotheses (K' : Subfield P) (x : Fin M → P) (I : Ideal (M
 variable {γ : Matrix (Fin F.m) (Fin F.m) (Polynomial (Desingularization.NonarchimedeanAnalysis.NormResidueField K'))} (H : ActionLiftHypotheses K' x I CC Cb F γ)
 include H
 
+omit H in
 lemma ActionLiftHypotheses.aeval_basis_mem (Q : MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField K')) : aeval F.y Q ∈ Cb := by
   induction Q using MvPolynomial.induction_on with
   | C c => rw [aeval_C]; exact Cb.algebraMap_mem c
@@ -36,10 +37,10 @@ lemma ActionLiftHypotheses.exists_aeval_of_norm_le_one (z : CC) (hz : ‖(z : P)
     ∃ Q : MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField K'), IsLiftModIdeal K' x I z (aeval F.y Q) := by
   obtain ⟨W, hW, hR⟩ := H.cl z z.2 hz
   obtain ⟨Q, hQ⟩ := F.gen W hW
-  exact ⟨Q, hR.of_sub_mem H.hI (by rw [← neg_sub]; exact I.neg_mem hQ)⟩
+  exact ⟨Q, hR.of_sub_mem (by rw [← neg_sub]; exact I.neg_mem hQ)⟩
 
 lemma ActionLiftHypotheses.exists_lift_aeval (Q : MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField K')) : ∃ y : CC, IsLiftModIdeal K' x I y (aeval F.y Q) := by
-  obtain ⟨G, hG, y, hy, hlt⟩ := (H.Cb_eq _).1 (H.aeval_basis_mem Q)
+  obtain ⟨G, hG, y, hy, hlt⟩ := (H.Cb_eq _).1 (ActionLiftHypotheses.aeval_basis_mem Q)
   exact ⟨⟨y, hy⟩, IsLiftModIdeal.of_reduction_of_norm_sub_lt_one H.hI hG hlt⟩
 
 open Classical in
@@ -63,12 +64,12 @@ lemma ActionLiftHypotheses.aeval_coeff_sub_mem (Q Q' : MvPolynomial (Fin F.m) (D
 lemma ActionLiftHypotheses.isLiftModIdeal_liftedCoeff (z : CC) (hz : ‖(z : P)‖ ≤ 1) (Q : MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField K'))
     (hQ : IsLiftModIdeal K' x I z (aeval F.y Q)) (m : ℕ) : IsLiftModIdeal K' x I (H.liftedCoeff m z) (aeval F.y ((matrixLinearSubstitution γ Q).coeff m)) := by
   have hQz : IsLiftModIdeal K' x I z (aeval F.y (H.reductionPolynomial z)) := by
-    rw [ActionLiftHypotheses.reductionPolynomial, dif_pos hz]; exact Classical.choose_spec (H.exists_aeval_of_norm_le_one z hz)
+    rw [ActionLiftHypotheses.reductionPolynomial, dite_eq_left hz]; exact Classical.choose_spec (H.exists_aeval_of_norm_le_one z hz)
   by_cases hm : m = 0
   · subst hm
-    rw [ActionLiftHypotheses.liftedCoeff, if_pos rfl, matrixLinearSubstitution_coeff_zero γ H.one.1]; exact hQ
-  · rw [ActionLiftHypotheses.liftedCoeff, if_neg hm, if_pos hz]
-    refine (Classical.choose_spec (H.exists_lift_aeval ((matrixLinearSubstitution γ (H.reductionPolynomial z)).coeff m))).of_sub_mem H.hI ?_
+    rw [ActionLiftHypotheses.liftedCoeff, ite_eq_left rfl, matrixLinearSubstitution_coeff_zero γ H.one.1]; exact hQ
+  · rw [ActionLiftHypotheses.liftedCoeff, ite_eq_right hm, ite_eq_left hz]
+    refine (Classical.choose_spec (H.exists_lift_aeval ((matrixLinearSubstitution γ (H.reductionPolynomial z)).coeff m))).of_sub_mem ?_
     exact H.aeval_coeff_sub_mem Q (H.reductionPolynomial z) (hQ.sub_mem H.hI hQz) m
 end
 section
@@ -103,8 +104,8 @@ theorem ActionLiftHypotheses.isLiftOfGaAction (K'' : Subfield P)
     obtain ⟨Qb, hQb⟩ := H.exists_aeval_of_norm_le_one b hb
     have hab : ‖((a + b : CC) : P)‖ ≤ 1 := by push_cast; exact norm_add_le_one ha hb
     have hQab : IsLiftModIdeal K' x I ((a + b : CC) : P) (aeval F.y (Qa + Qb)) := by
-      push_cast; rw [map_add]; exact hQa.add H.hI hQb
-    have h := ((H.isLiftModIdeal_liftedCoeff _ hab _ hQab m).sub H.hI (H.isLiftModIdeal_liftedCoeff a ha Qa hQa m)).sub H.hI (H.isLiftModIdeal_liftedCoeff b hb Qb hQb m)
+      push_cast; rw [map_add]; exact hQa.add hQb
+    have h := ((H.isLiftModIdeal_liftedCoeff _ hab _ hQab m).sub (H.isLiftModIdeal_liftedCoeff a ha Qa hQa m)).sub (H.isLiftModIdeal_liftedCoeff b hb Qb hQb m)
     have h0 := (h.mem_iff_norm_lt_one H.hI).1 (by simp)
     push_cast; exact h0
   mul m a b ha hb := by
@@ -116,7 +117,7 @@ theorem ActionLiftHypotheses.isLiftOfGaAction (K'' : Subfield P)
     have hs := IsLiftModIdeal.sum H.hI (Finset.range (m + 1)) (w := fun i => (H.liftedCoeff i a : P) * H.liftedCoeff (m - i) b)
       (W := fun i => aeval F.y ((matrixLinearSubstitution γ Qa).coeff i) * aeval F.y ((matrixLinearSubstitution γ Qb).coeff (m - i)))
       fun i _ => (H.isLiftModIdeal_liftedCoeff a ha Qa hQa i).mul H.hI (H.isLiftModIdeal_liftedCoeff b hb Qb hQb (m - i))
-    have h := (H.isLiftModIdeal_liftedCoeff _ hab _ hQab m).sub H.hI hs
+    have h := (H.isLiftModIdeal_liftedCoeff _ hab _ hQab m).sub hs
     rw [map_mul, Polynomial.coeff_mul, map_sum, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk] at h
     have h0 := (h.mem_iff_norm_lt_one H.hI).1 (by simp)
     push_cast; exact h0
@@ -125,7 +126,7 @@ theorem ActionLiftHypotheses.isLiftOfGaAction (K'' : Subfield P)
     have h1 := H.isLiftModIdeal_liftedCoeff a ha Q hQ m
     have h2 := H.isLiftModIdeal_liftedCoeff _ h1.1 _ h1 l
     have h3 := (IsLiftModIdeal.natCast H.hI ((l + m).choose l)).mul H.hI (H.isLiftModIdeal_liftedCoeff a ha Q hQ (l + m))
-    have h := h2.sub H.hI h3
+    have h := h2.sub h3
     rw [coeff_matrixLinearSubstitution_coeff H.one, map_mul, aeval_C, MvPolynomial.algebraMap_eq, map_natCast,
       ← Nat.choose_symm_add] at h
     have h0 := (h.mem_iff_norm_lt_one H.hI).1 (by simp)
@@ -134,7 +135,7 @@ theorem ActionLiftHypotheses.isLiftOfGaAction (K'' : Subfield P)
     obtain ⟨c, hc⟩ := hbase z hz hz1
     have hc' : IsLiftModIdeal K' x I z (aeval F.y (C c)) := by rwa [aeval_C, MvPolynomial.algebraMap_eq]
     refine H.norm_liftedCoeff_lt_one z hz1 _ hc' m ?_
-    rw [matrixLinearSubstitution_C, Polynomial.coeff_C, if_neg hm.ne', map_zero]; exact I.zero_mem
+    rw [matrixLinearSubstitution_C, Polynomial.coeff_C, ite_eq_right hm.ne', map_zero]; exact I.zero_mem
   ne := by
     obtain ⟨n, a, hn, hnot⟩ := exists_aeval_basis_coeff_not_mem_of_ne_one F γ H.one.1 H.ne1
     obtain ⟨z, hz⟩ := H.exists_lift_aeval (X a)

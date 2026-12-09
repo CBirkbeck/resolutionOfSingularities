@@ -15,7 +15,7 @@ theorem seminorm_nonneg (P : UntiltPoint V k K) (x : K) : 0 ≤ P.seminorm x := 
 theorem seminorm_mul (hCy : UntiltFieldIsValued V) (P : UntiltPoint V k K) {x y : K} (hx : x ∈ P.R) (hy : y ∈ P.R) :
     P.seminorm (x * y) = P.seminorm x * P.seminorm y := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (P.R.mul_mem hx hy), dif_pos hx, dif_pos hy]
+  rw [dite_eq_left (P.R.mul_mem hx hy), dite_eq_left hx, dite_eq_left hy]
   have : (⟨x * y, P.R.mul_mem hx hy⟩ : P.R) = ⟨x, hx⟩ * ⟨y, hy⟩ := rfl
   rw [this, map_mul, (hCy P.ξ P.dist).2.2.1]
   push_cast; rfl
@@ -23,7 +23,7 @@ theorem seminorm_mul (hCy : UntiltFieldIsValued V) (P : UntiltPoint V k K) {x y 
 theorem seminorm_add_le_max (hCy : UntiltFieldIsValued V) (P : UntiltPoint V k K) {x y : K} (hx : x ∈ P.R) (hy : y ∈ P.R) :
     P.seminorm (x + y) ≤ max (P.seminorm x) (P.seminorm y) := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (P.R.add_mem hx hy), dif_pos hx, dif_pos hy]
+  rw [dite_eq_left (P.R.add_mem hx hy), dite_eq_left hx, dite_eq_left hy]
   have : (⟨x + y, P.R.add_mem hx hy⟩ : P.R) = ⟨x, hx⟩ + ⟨y, hy⟩ := rfl
   rw [this, map_add]
   have h := (hCy P.ξ P.dist).2.2.2.1 (P.η ⟨x, hx⟩) (P.η ⟨y, hy⟩)
@@ -33,11 +33,11 @@ theorem seminorm_add_le_max (hCy : UntiltFieldIsValued V) (P : UntiltPoint V k K
   simpa using h'
 
 theorem seminorm_one (hCy : UntiltFieldIsValued V) (P : UntiltPoint V k K) : P.seminorm 1 = 1 := by
-  haveI := (hCy P.ξ P.dist).2.1
+  have := (hCy P.ξ P.dist).2.1
   have h1 : P.seminorm 1 = P.seminorm 1 * P.seminorm 1 := by rw [← seminorm_mul hCy P P.R.one_mem P.R.one_mem, one_mul]
   have h0 : P.seminorm 1 ≠ 0 := by
     unfold UntiltPoint.seminorm
-    rw [dif_pos P.R.one_mem]
+    rw [dite_eq_left P.R.one_mem]
     have : (⟨1, P.R.one_mem⟩ : P.R) = 1 := rfl
     rw [this, map_one]
     intro h
@@ -57,7 +57,7 @@ theorem inv_mem_support_of_seminorm_eq_one (hCy : UntiltFieldIsValued V) (P : Un
   have hη : P.η ⟨x, hx⟩ ≠ 0 := by
     intro h0
     unfold UntiltPoint.seminorm at h1
-    rw [dif_pos hx, h0, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl] at h1
+    rw [dite_eq_left hx, h0, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl] at h1
     norm_num at h1
   have hU : IsUnitIn P.R x := by
     by_contra hn; exact hη ((P.ker ⟨x, hx⟩).2 hn)
@@ -75,11 +75,11 @@ def integerSubalgebra (hCy : UntiltFieldIsValued V) (P : UntiltPoint V k K) : Su
   carrier := {x | x ∈ P.R ∧ P.seminorm x ≤ 1}
   mul_mem' := fun {x y} hx hy => ⟨P.R.mul_mem hx.1 hy.1, by
     rw [seminorm_mul hCy P hx.1 hy.1]
-    exact mul_le_one₀ hx.2 (seminorm_nonneg P y) hy.2⟩
+    exact (mul_le_of_le_one_left (seminorm_nonneg P y) hx.2).trans hy.2⟩
   add_mem' := fun {x y} hx hy => ⟨P.R.add_mem hx.1 hy.1, (seminorm_add_le_max hCy P hx.1 hy.1).trans (max_le hx.2 hy.2)⟩
   algebraMap_mem' := fun a => ⟨P.R.algebraMap_mem a, by
     unfold UntiltPoint.seminorm
-    rw [dif_pos (P.R.algebraMap_mem a)]
+    rw [dite_eq_left (P.R.algebraMap_mem a)]
     have : (⟨algebraMap k K a, P.R.algebraMap_mem a⟩ : P.R) = algebraMap k P.R a := rfl
     rw [this, AlgHom.commutes, IsScalarTower.algebraMap_apply k (UntiltRing V P.ξ) (UntiltField V P.ξ),
       (hCy P.ξ P.dist).2.2.2.2.2.1]

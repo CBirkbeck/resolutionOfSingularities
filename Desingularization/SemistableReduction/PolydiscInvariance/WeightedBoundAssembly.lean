@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem weightedBoundProperties : WeightedBoundProperties k where
   mono := fun hF hρ ht => WeightedBoundProperties.isBoundedOnPolydisc_mono hF hρ ht
   nonneg := fun hF => WeightedBoundProperties.toFun_constantCoeff_le_and_nonneg hF

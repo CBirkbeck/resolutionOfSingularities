@@ -98,7 +98,7 @@ theorem norm_eval₂_le_one {A : Type u} {σ : Type*} [CommRing A] (π : A →+*
   | add p q hp hq =>
     rw [eval₂_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hp hq)
   | mul_X p k hp =>
-    rw [eval₂_mul, eval₂_X, norm_mul]; exact mul_le_one₀ hp (norm_nonneg _) (hw k)
+    rw [eval₂_mul, eval₂_X, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hp).trans (hw k)
 
 theorem isAdmissible_evalPoint (R : Subring K) (hR : R ≤ v.integer) {e : ℕ} (Q : R →+* F)
     (hQ : ∀ r : R, ‖Q r‖₊ = v (r : K)) (s : Fin e → F) (hs : ∀ i, ‖s i‖ ≤ 1) :
@@ -117,7 +117,7 @@ theorem isAdmissible_evalPoint (R : Subring K) (hR : R ≤ v.integer) {e : ℕ} 
     rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hx hy)
   | smul a x _ hx =>
     rw [smul_eq_mul, map_mul, norm_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_right (h1 a) (norm_nonneg _) hx
+    exact (mul_le_of_le_one_left (norm_nonneg _) (h1 a)).trans_lt hx
 
 omit [IsUltrametricDist F] in
 theorem evalPoint_scaleVariables {V : Type u} [CommRing V] {e : ℕ} (P : V →+* F) (s : Fin e → F) (ν : V)
@@ -169,7 +169,7 @@ theorem hasOverconvergenceRescaling_of_hasCaptureDecomposition (hC : HasCaptureD
     obtain ⟨S, hS1, hS2⟩ := hcap 1 (by simpa using hθ₁)
     obtain ⟨f'', b, hf'', heq⟩ := hS2 v.integer le_rfl (toSubring_le_integer_of_valuation_eq_one v κ hκ) fun x hx => hS1 x hx
     have h := heq P₀ s₀ hP₀ hs₀.1
-    letI := algebraSubfieldMvPolynomial κ v.integer (toSubring_le_integer_of_valuation_eq_one v κ hκ) e
+    let := algebraSubfieldMvPolynomial κ v.integer (toSubring_le_integer_of_valuation_eq_one v κ hκ) e
     have hring := closedUnderRingOperations_forall (↥κ) (MvPolynomial (Fin e) v.integer) F (spanSmallConstants v v.integer e)
     have hadm : IsAdmissible (spanSmallConstants v v.integer e) (evalPoint (P₀.comp (Subring.inclusion (le_refl v.integer)))
         fun i => P₀ 1 * s₀ i) :=
@@ -177,7 +177,7 @@ theorem hasOverconvergenceRescaling_of_hasCaptureDecomposition (hC : HasCaptureD
         rw [map_one, one_mul]; exact hs₀.1 i
     have hb1 := (hring.2.2.2.2.1 f'' b hf'' _ hadm).2
     intro d
-    rw [← hP₀, ← hP₀, ← NNReal.coe_le_coe, NNReal.coe_max, coe_nnnorm, coe_nnnorm]
+    rw [← hP₀, ← hP₀, ← NNReal.coe_le_coe, NNReal.coe_max, coe_nnNorm, coe_nnNorm]
     refine (hs₀.2 g d).trans ?_
     rw [← sub_eq_iff_eq_add.2 h, sub_eq_add_neg]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le_max ?_ ?_)
@@ -199,7 +199,7 @@ theorem hasOverconvergenceRescaling_of_hasCaptureDecomposition (hC : HasCaptureD
     ⟨⟨_, hS (by simp only [Finset.coe_insert, Finset.coe_union, Finset.coe_image, Set.mem_insert_iff,
       Set.mem_union, Set.mem_image, Finset.mem_coe]; exact Or.inr (Or.inr ⟨d, hd, rfl⟩))⟩, rfl⟩
   let τR : R := ⟨t, hS (by simp)⟩
-  letI := algebraSubfieldMvPolynomial κ R hκR e
+  let := algebraSubfieldMvPolynomial κ R hκR e
   have hring := closedUnderRingOperations_forall (↥κ) (MvPolynomial (Fin e) R) F (spanSmallConstants v R e)
   obtain ⟨hconst, hops, hres, -, -, -⟩ := hring
   have h3 := (hops _ _ _ _ (hconst (C τR)) hf'').2.1

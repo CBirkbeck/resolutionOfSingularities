@@ -7,10 +7,12 @@ namespace Desingularization.LogResolution.AnalyticFrames.FiberAtZero
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma norm_sub_le_max (x y : P) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
   rw [sub_eq_add_neg]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (by rw [norm_neg])
 
+omit [CompleteSpace P] in
 lemma inOpenUnitPolydisc_sub {y z : Fin j → P} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) (hz : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => y m - z m := fun m =>
   lt_of_le_of_lt (norm_sub_le_max _ _) (max_lt (hy m) (hz m))
 
@@ -50,6 +52,7 @@ lemma comp_comp_eq_comp {A B : Fin j → Desingularization.NonarchimedeanAnalysi
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_of_le hA' (le_max_left ρ1 ρ2)) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_of_le hB' (le_max_right ρ1 ρ2))
     (le_max_of_le_left h10) (max_lt h11 h21) hf
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_comp {A : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hA : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism A) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp A f) := by
   obtain ⟨ρ, h0, h1, hA'⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hA
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp hA' h0 h1.le hf
@@ -61,6 +64,7 @@ lemma evalTsum_comp {A : Fin j → Desingularization.NonarchimedeanAnalysis.Poly
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_of_le hA' (le_max_left ρ1 ρ2)) (le_max_of_le_left h10) (max_lt h11 h21)
     (fun m => (hx' m).trans (le_max_right _ _)) hf
 
+omit [CompleteSpace P] in
 lemma inOpenUnitPolydisc_evalTsum {A : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hA : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism A) {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => Desingularization.NonarchimedeanAnalysis.evalTsum x (A m) := by
   obtain ⟨ρ1, h10, h11, hA'⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hA
@@ -69,6 +73,7 @@ lemma inOpenUnitPolydisc_evalTsum {A : Fin j → Desingularization.Nonarchimedea
   exact lt_of_le_of_lt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_apply_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_of_le hA' (le_max_left ρ1 ρ2)) (le_max_of_le_left h10)
     (max_lt h11 h21).le (fun i => (hx' i).trans (le_max_right _ _)) m) (max_lt h11 h21)
 
+omit [CompleteSpace P] in
 theorem supNorm_le_of_forall_norm_evalTsum_le {k : Type u} [Field k] [Algebra k P] (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f)
     {c : ℝ} (hc : 0 ≤ c) (h : ∀ x, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → ‖Desingularization.NonarchimedeanAnalysis.evalTsum x f‖ ≤ c) : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ c := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_eq_iSup_norm_evalTsum_of_isLargeValuedField hP hf]

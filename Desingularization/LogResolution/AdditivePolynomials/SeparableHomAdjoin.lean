@@ -7,11 +7,12 @@ open scoped IntermediateField IntermediateField.algebraAdjoinAdjoin
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 lemma linearIndependent_pow_of_isSeparableHom {κ E : Type u} [Field κ] [Field E] [Algebra κ E] (hsep : IsSeparableHom p (algebraMap κ E))
     {ι : Type*} [Finite ι] (x : ι → E) (hx : LinearIndependent κ x) :
     LinearIndependent κ (fun i => x i ^ p) := by
   classical
-  haveI := Fintype.ofFinite ι
+  have := Fintype.ofFinite ι
   let eq := Fintype.equivFin ι
   let y : Fin (Fintype.card ι) → E := fun k => x (eq.symm k)
   have hy : ∀ c : Fin (Fintype.card ι) → κ, ∑ k, algebraMap κ E (c k) * y k = 0 → c = 0 := by
@@ -36,11 +37,11 @@ theorem nonempty_adjoin_algHom_of_isSeparableHom {κ E : Type u} [Field κ] [Fie
     (hsep : IsSeparableHom p (algebraMap κ E)) (s : Finset E) :
     Nonempty (Algebra.adjoin κ (s : Set E) →ₐ[κ] κ) := by
   classical
-  haveI : ExpChar κ p := ExpChar.prime (Fact.out : p.Prime)
+  have : ExpChar κ p := ExpChar.prime (Fact.out : p.Prime)
   let F := IntermediateField.adjoin κ (s : Set E)
-  haveI : Algebra.EssFiniteType κ F := by
-    haveI : Algebra.FiniteType κ (Algebra.adjoin κ (s : Set E)) := .adjoin_of_finite s.finite_toSet
-    haveI : Algebra.EssFiniteType (Algebra.adjoin κ (s : Set E)) F :=
+  have : Algebra.EssFiniteType κ F := by
+    have : Algebra.FiniteType κ (Algebra.adjoin κ (s : Set E)) := .adjoin_of_finite s.finite_toSet
+    have : Algebra.EssFiniteType (Algebra.adjoin κ (s : Set E)) F :=
       .of_isLocalization _ (nonZeroDivisors _)
     exact .comp _ (Algebra.adjoin κ (s : Set E)) _
   have H : ∀ s0 : Finset F, LinearIndepOn κ _root_.id (s0 : Set F) →
@@ -62,8 +63,8 @@ theorem nonempty_adjoin_algHom_of_isSeparableHom {κ E : Type u} [Field κ] [Fie
   let K := IntermediateField.adjoin κ (Set.range ((↑) : t → F))
   let C := Algebra.adjoin κ (Set.range ((↑) : t → F))
   let e : MvPolynomial t κ ≃ₐ[κ] C := ht.1.aevalEquiv
-  haveI : UniqueFactorizationMonoid C := e.toMulEquiv.uniqueFactorizationMonoid inferInstance
-  haveI halg : Algebra.IsAlgebraic K F := ht.isAlgebraic_field
+  have : UniqueFactorizationMonoid C := e.toMulEquiv.uniqueFactorizationMonoid inferInstance
+  have halg : Algebra.IsAlgebraic K F := ht.isAlgebraic_field
   let S' : Set F := ((↑) : F → E) ⁻¹' (s : Set E)
   have hS'fin : S'.Finite := s.finite_toSet.preimage Subtype.val_injective.injOn
   have hKtop : IntermediateField.adjoin K S' = ⊤ := by
@@ -79,15 +80,15 @@ theorem nonempty_adjoin_algHom_of_isSeparableHom {κ E : Type u} [Field κ] [Fie
     have : y' = y := Subtype.val_injective hyy
     rw [← this]
     exact hy'
-  haveI : FiniteDimensional K F := by
-    haveI : Finite S' := hS'fin.to_subtype
+  have : FiniteDimensional K F := by
+    have : Finite S' := hS'fin.to_subtype
     have h1 : FiniteDimensional K (IntermediateField.adjoin K S') :=
       IntermediateField.finiteDimensional_adjoin
         (fun x _ => (Algebra.IsAlgebraic.isAlgebraic (R := K) x).isIntegral)
     rw [hKtop] at h1
     exact (IntermediateField.topEquiv (F := K) (E := F)).toLinearEquiv.finiteDimensional
   obtain ⟨α, hα⟩ := Field.exists_primitive_element K F
-  haveI : Algebra.IsAlgebraic C F := Algebra.IsAlgebraic.trans C K F
+  have : Algebra.IsAlgebraic C F := Algebra.IsAlgebraic.trans C K F
   obtain ⟨y, hy0, hyint⟩ :=
     IsAlgebraic.exists_integral_multiple (Algebra.IsAlgebraic.isAlgebraic (R := C) α)
   set θ : F := y • α with hθdef
@@ -112,9 +113,9 @@ theorem nonempty_adjoin_algHom_of_isSeparableHom {κ E : Type u} [Field κ] [Fie
     exact ⟨P, hP⟩
   have hsθ : IsSeparable K θ := Algebra.IsSeparable.isSeparable K θ
   let z : s → F := fun i => ⟨i, IntermediateField.subset_adjoin κ _ i.2⟩
-  haveI i1 : IsFractionRing C K := inferInstance
-  haveI i2 : IsScalarTower C K F := inferInstance
-  haveI i3 : IsIntegrallyClosed C := UniqueFactorizationMonoid.instIsIntegrallyClosed
+  have i1 : IsFractionRing C K := inferInstance
+  have i2 : IsScalarTower C K F := inferInstance
+  have i3 : IsIntegrallyClosed C := UniqueFactorizationMonoid.instIsIntegrallyClosed
   obtain ⟨c, hc⟩ := exists_eval_eq_zero_of_aeval_eq_zero_of_isSeparable (K := K) C e θ hyint hsθ z (fun i => hz (z i))
   refine nonempty_adjoin_algHom_of_eval_eq_zero s c (fun P hP => hc P ?_)
   have hval : ∀ Q : MvPolynomial s κ,

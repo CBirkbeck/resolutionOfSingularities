@@ -13,9 +13,9 @@ variable (T : AffinoidFrames.TangentSetting p η n 0 j) (F : AffinoidFrames.Orth
   (htc : ∀ x, constantCoeff (tay' x) = x) (htu : ∀ m, tay' (T.u m) = C (T.u m : P) + X m)
   (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P)
 
-include hte htu hbig in
+include htu hbig in
 lemma isOrthonormalPBasis_thetaCoeffField_pBasis : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun i => thetaCoeffField T G G' tay' htl (Δ.Fr.u i)) := by
-  haveI := hbig.ac
+  have := hbig.ac
   have h := orthogonalPBasis_comp_equiv (finCongr Δ.ej) (orthonormalPBasis_thetaCoeffField_baseCoords T G G' tay' htl htu
     (fun x => IsAlgClosed.exists_pow_nat_eq x hp.out.pos))
   convert h using 2 with i
@@ -23,18 +23,18 @@ lemma isOrthonormalPBasis_thetaCoeffField_pBasis : Desingularization.Nonarchimed
 
 noncomputable def thetaFrame : UnipotentFrames.TriangularFrame p (extensionHomRange T G G') where
   P := constField T G G'
-  perf := exists_pow_eq_of_mem_constField T G G' (fun x => by haveI := hbig.ac; exact IsAlgClosed.exists_pow_nat_eq x hp.out.pos)
+  perf := exists_pow_eq_of_mem_constField T G G' (fun x => by have := hbig.ac; exact IsAlgClosed.exists_pow_nat_eq x hp.out.pos)
   onto := exists_mem_constField_norm_eq T G G' hbig.onto
   j := Δ.Fr.j
   u := fun i => thetaCoeffField T G G' tay' htl (Δ.Fr.u i)
-  opb := isOrthonormalPBasis_thetaCoeffField_pBasis T F Δ G G' tay' htl hte htu hbig
+  opb := isOrthonormalPBasis_thetaCoeffField_pBasis T F Δ G G' tay' htl htu hbig
   B := Δ.Fr.B.map (thetaCoeffField T G G' tay' htl)
   m := Δ.Fr.m
   M := Δ.Fr.M.map (thetaCoeffField T G G' tay' htl)
   diag := fun a => by
     obtain ⟨h1, h2⟩ := Δ.Fr.diag a
     refine ⟨?_, ?_⟩
-    · rw [Matrix.map_apply, thetaCoeffField_of_mem_perfectField T G G' tay' htl hte htc _ ((Δ.P_eq _).1 h1)]
+    · rw [Matrix.map_apply, thetaCoeffField_of_mem_perfectField T G G' tay' htl htc _ ((Δ.P_eq _).1 h1)]
       exact constMap_mem_constField T G G' _
     · rw [Matrix.map_apply]
       exact fun h => h2 (thetaCoeffField_injective T G G' tay' htl hte (by rw [h, map_zero]))
@@ -67,7 +67,7 @@ noncomputable def thetaReductionSetup : ReductionSetup p G.E where
   cpl := isComplete_extensionHomRange T G G'
   F := thetaFrame T F Δ G G' tay' htl hte htc htu hbig
   sph := sphericallyComplete_constField T G G' hbig.sph
-  ac := by haveI := hbig.ac; exact isAlgClosed_constField T G G'
+  ac := by have := hbig.ac; exact isAlgClosed_constField T G G'
   h := thetaGen T F Δ G
   h_mem := thetaGen_mem_thetaImageField T F Δ G
   x_le := norm_sum_map_matrix_mul_thetaGen_le_one T F Δ G G' tay' htl hte
@@ -78,7 +78,7 @@ noncomputable def thetaReductionSetup : ReductionSetup p G.E where
   e := j
   s := thetaDiffQuotient T G G' tay' htl z
   opb := orthogonalPBasis_thetaDiffQuotient T G G' tay' htl hte z hz htu
-    (fun x => by haveI := hbig.ac; exact IsAlgClosed.exists_pow_nat_eq x hp.out.pos) hz1
+    (fun x => by have := hbig.ac; exact IsAlgClosed.exists_pow_nat_eq x hp.out.pos) hz1
   s_mem := fun m => by
     rw [hform m]
     refine Subfield.sub_mem _ (Subfield.div_mem _ ?_ ?_) (Subfield.one_mem _)

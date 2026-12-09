@@ -45,7 +45,7 @@ instance instMulDistribMulActionAlgEquivPiMultiplicative (L κ ι : Type*) [Fiel
   smul σ z := Multiplicative.ofAdd fun i => σ (z.toAdd i)
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
-  smul_mul σ x y := congrArg Multiplicative.ofAdd (funext fun i => map_add σ _ _)
+  smul_mul σ _ _ := congrArg Multiplicative.ofAdd (funext fun _ => map_add σ _ _)
   smul_one σ := congrArg Multiplicative.ofAdd (funext fun _ => map_zero σ)
 
 def ConnectedVectorSubgroupEqZeroLocus : Prop :=

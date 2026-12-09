@@ -7,6 +7,7 @@ universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
   [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem apply_mem_of_isImageField {P : K →ₐ[k] Ω} {L : IntermediateField k Ω} (hL : IsImageField P L) (f : K) : P f ∈ L :=
   (hL _).2 ⟨f, rfl⟩
 
@@ -17,6 +18,7 @@ noncomputable def equivImage (P : K →ₐ[k] Ω) (L : IntermediateField k Ω) (
     obtain ⟨f, hf⟩ := (hL z).1 z.2
     exact ⟨f, Subtype.ext hf⟩⟩
 
+omit [IsUltrametricDist Ω] in
 theorem coe_equivImage_apply (P : K →ₐ[k] Ω) (L : IntermediateField k Ω) (hL : IsImageField P L) (f : K) :
     ((equivImage P L hL f : L) : Ω) = P f := rfl
 
@@ -24,6 +26,7 @@ noncomputable def transportDerivation {L : IntermediateField k Ω} (e : K ≃ₐ
   Derivation.mk' (L.val.toLinearMap ∘ₗ e.toLinearMap ∘ₗ D.toLinearMap ∘ₗ e.symm.toLinearMap) fun a b => by
     simp [Algebra.smul_def]
 
+omit [IsUltrametricDist Ω] in
 theorem transportDerivation_apply {L : IntermediateField k Ω} (e : K ≃ₐ[k] L) (D : Derivation k K K) (z : L) :
     transportDerivation e D z = ((e (D (e.symm z)) : L) : Ω) := rfl
 
@@ -36,6 +39,7 @@ theorem card_coordinateIndex_eq {L : IntermediateField k Ω} (e : K ≃ₐ[k] L)
   simp [MonomialChart.CoordinateIndex, Fintype.card_sum]
   omega
 
+omit [IsUltrametricDist Ω] in
 theorem norm_det_le {ι : Type*} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι Ω) {c : ℝ}
     (h : ∀ i j, ‖M i j‖ ≤ c) : ‖M.det‖ ≤ (Fintype.card (Equiv.Perm ι) : ℝ) * c ^ Fintype.card ι := by
   rw [Matrix.det_apply]

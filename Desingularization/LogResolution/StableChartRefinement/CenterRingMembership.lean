@@ -42,7 +42,7 @@ theorem mem_centerRing_of_mem_field (C : ValuationChart (normValuation Ω) L) {N
       have : ‖((Qh.coeff d : C.R) : Ω)‖₊ < 1 := lt_of_le_of_ne hle (hne d)
       exact_mod_cast this
     have ha : ∀ i, ‖a i‖ = 1 := fun i => by
-      have := hG.1 i; rw [normValuation_eq_nnnorm] at this; rw [← coe_nnnorm, this]; rfl
+      have := hG.1 i; rw [normValuation_eq_nnnorm] at this; rw [← coe_nnNorm, this]; rfl
     have hlt2 : ‖eval₂ (C.R.val : C.R →+* Ω) a Qh‖ < 1 := by
       rw [eval₂_eq']
       refine norm_sum_lt_one _ _ fun d _ => ?_
@@ -50,11 +50,11 @@ theorem mem_centerRing_of_mem_field (C : ValuationChart (normValuation Ω) L) {N
       simp only [norm_pow, ha, one_pow, Finset.prod_const_one, mul_one]
       exact hlt d
     have h4 : ‖eval₂ (C.R.val : C.R →+* Ω) a Qh‖ = 1 := by
-      rw [← coe_nnnorm, show ‖eval₂ (C.R.val : C.R →+* Ω) a Qh‖₊ = 1 from h1]; rfl
+      rw [← coe_nnNorm, show ‖eval₂ (C.R.val : C.R →+* Ω) a Qh‖₊ = 1 from h1]; rfl
     linarith
   obtain ⟨d, hd⟩ := hex
   have hc0 : ((Qh.coeff d : C.R) : Ω) ≠ 0 := by
-    intro e; rw [e, nnnorm_zero] at hd; exact zero_ne_one hd
+    intro e; rw [e, nnNorm_zero] at hd; exact zero_ne_one hd
   have : (f : Ω) = ((Qg.coeff d : C.R) : Ω) * ((Qh.coeff d : C.R) : Ω)⁻¹ := by
     rw [← hco d, mul_assoc, mul_inv_cancel₀ hc0, mul_one]
   rw [this]

@@ -39,6 +39,7 @@ theorem mem_closureOfPoint_point_iff_specializes (M : FunctionFieldModel S k K) 
   show z ∈ closure {y | M.point y = M.point x} ↔ _
   rw [e, specializes_iff_mem_closure]
 
+omit [IsIntegral W] in
 theorem mem_preimage_closureOfPoint_diff_support (M : FunctionFieldModel S k K) (ν : W ⟶ S) (P : S.IdealSheafData) (x : S) (hx : x ∉ P.support) (η : W)
     (hη : ν.base η = x) : η ∈ ν.base ⁻¹' ((closureOfPoint M (M.point x) : Set S) \ (P.support : Set S)) := by
   refine ⟨?_, ?_⟩

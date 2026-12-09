@@ -14,6 +14,12 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 section
 variable {T : Type u} [CommRing T] [IsLocalRing T]
 
+end
+
+section
+
+variable {T : Type u} [CommRing T]
+
 theorem not_dvd_of_isPartOfRegularSystemOfParameters [IsRegularLocalRing T] {n : ℕ} (w : Fin n → T) (hw : IsPartOfRegularSystemOfParameters T w) {a b : Fin n}
     (hab : a ≠ b) : ¬ w a ∣ w b := by
   rintro ⟨d, hd⟩
@@ -23,13 +29,20 @@ theorem not_dvd_of_isPartOfRegularSystemOfParameters [IsRegularLocalRing T] {n :
   have hsum : ∑ i, (Pi.single (Fin.castAdd k a) d - Pi.single (Fin.castAdd k b) 1 : Fin (n + k) → T) i *
       Fin.append w t i = 0 := by
     simp only [Pi.sub_apply, sub_mul, Finset.sum_sub_distrib, Pi.single_apply, ite_mul, zero_mul, one_mul,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true, Fin.append_left]
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true, Fin.append_left]
     rw [hd]; ring
   have h1 := hI.2 _ (by rw [hsum]; exact Submodule.zero_mem _) (Fin.castAdd k b)
   have h2 : (-1 : T) ∈ maximalIdeal T := by
     simp [hne] at h1
   exact (maximalIdeal.isMaximal T).ne_top ((Ideal.eq_top_iff_one _).2 (by simpa using neg_mem h2))
 
+
+end
+
+section
+
+variable {T : Type u} [CommRing T] [IsLocalRing T]
+omit [IsLocalRing T] in
 theorem one_le_exponent_of_prime_dvd_unit_mul_prod {n : ℕ} (x : Fin n → T) (hpr : ∀ l, Prime (x l)) (hnd : ∀ a b, a ≠ b → ¬ x a ∣ x b)
     (e : Fin n → ℕ) (c : Tˣ) {a : Fin n} (hdvd : x a ∣ (c : T) * ∏ k, x k ^ e k) : 1 ≤ e a := by
   by_contra h0
@@ -153,9 +166,9 @@ theorem exists_isMonomialCoordinateDatum_of_isBoundaryCoordinateDatum {k KH : Ty
       · obtain ⟨j0, rfl⟩ := hi
         rw [Finset.prod_eq_single j0]
         · simp
-        · intro j _ hj; rw [if_neg (fun h => hj (σ.injective h))]
+        · intro j _ hj; rw [ite_eq_right (fun h => hj (σ.injective h))]
         · simp
-      · rw [Finset.prod_eq_one (fun j _ => if_neg (fun h => hi ⟨j, h⟩)), hy1 i hi]
+      · rw [Finset.prod_eq_one (fun j _ => ite_eq_right (fun h => hi ⟨j, h⟩)), hy1 i hi]
     refine ⟨fun l => β (Fin.castAdd s l), ?_⟩
     rw [hβ, Fin.prod_univ_add]
     simp only [w, Fin.append_left, Fin.append_right]

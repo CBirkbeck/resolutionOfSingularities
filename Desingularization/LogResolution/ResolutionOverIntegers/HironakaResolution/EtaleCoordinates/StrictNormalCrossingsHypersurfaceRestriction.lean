@@ -396,7 +396,7 @@ private theorem appLE_subschemeι_chartPartialDeriv_complOrderEmb {p : X ⟶ Spe
       have h2 : ¬ (b = ULift.up i) := by
         intro hcon
         exact hb (congrArg ULift.down hcon)
-      rw [h1, if_neg h2]
+      rw [h1, ite_eq_right h2]
       simp
   have hδ'eq : δ' = EtaleCoordinates.partialDeriv k
       (ULift.{u} (Fin (n - ({j₀} : Finset (Fin n)).card)))
@@ -639,12 +639,12 @@ theorem hasLocalCoordsOnSmoothHypersurface_of_comap (p : P ⟶ Spec (CommRingCat
       ∀ b : Fin m, w (ULift.up ((ρ b : Fin n))) = wb b := by
     refine ⟨fun t => if h : t.down = j₀ then (c.restrict hU'U).coord j₀
       else wb (ρ.symm ⟨t.down, h⟩), ?_, ?_⟩
-    · exact dif_pos rfl
+    · exact dite_eq_left rfl
     · intro b
       have hne : ((ρ b : Fin n)) ≠ j₀ := (ρ b).2
       show (if h : ((ρ b : Fin n)) = j₀ then (c.restrict hU'U).coord j₀
         else wb (ρ.symm ⟨((ρ b : Fin n)), h⟩)) = wb b
-      rw [dif_neg hne]
+      rw [dite_eq_right hne]
       congr 1
       have hsub : (⟨((ρ b : Fin n)), hne⟩ : {j : Fin n // j ≠ j₀}) = ρ b := rfl
       rw [hsub, Equiv.symm_apply_apply]
@@ -747,11 +747,11 @@ theorem hasLocalCoordsOnSmoothHypersurface_of_comap (p : P ⟶ Spec (CommRingCat
       else ULift.up.{u} ((ρ (t.pred h) : Fin n)), ?_, ?_⟩
     · show (if h : (0 : Fin (m + 1)) = 0 then ULift.up.{u} j₀
         else ULift.up.{u} ((ρ ((0 : Fin (m + 1)).pred h) : Fin n))) = ULift.up j₀
-      exact dif_pos rfl
+      exact dite_eq_left rfl
     · intro b
       show (if h : b.succ = 0 then ULift.up.{u} j₀
         else ULift.up.{u} ((ρ (b.succ.pred h) : Fin n))) = ULift.up ((ρ b : Fin n))
-      rw [dif_neg (Fin.succ_ne_zero b), Fin.pred_succ]
+      rw [dite_eq_right (Fin.succ_ne_zero b), Fin.pred_succ]
   have hbij : Function.Bijective F := by
     refine (Fintype.bijective_iff_injective_and_card F).mpr ⟨?_, ?_⟩
     · intro t₁ t₂ ht

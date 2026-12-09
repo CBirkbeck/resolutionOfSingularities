@@ -13,6 +13,7 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {K : Type u} [Field K] [CharP K p] {v : Valuation K ℝ≥0} {R : Subring K} {D : ℕ}
   {t : Fin D → K}
 
+omit [CharP K p] in
 theorem exists_pos_mul_valuation_pow_le_sum_pMonomial (h : IsThickPBasisRing p v R t) : ∃ c : ℝ≥0, 0 < c ∧ ∀ (a : (Fin D → Fin p) → K) I,
     c * v (a I) ^ p ≤ v (∑ J, pMonomial p t J * a J ^ p) := by
   classical
@@ -33,6 +34,7 @@ theorem exists_pos_mul_valuation_pow_le_sum_pMonomial (h : IsThickPBasisRing p v
   rwa [Fintype.sum_equiv E.symm (fun i => pMonomial p t (E.symm i) * a (E.symm i) ^ p)
     (fun J => pMonomial p t J * a J ^ p) fun _ => rfl] at this
 
+omit [CharP K p] in
 theorem exists_pos_forall_valuation_lt_mem_pow (h : IsThickPBasisRing p v R t) (m : Ideal R) (hm : ∀ r, r ∈ m ↔ v (r : K) < 1) (N : ℕ) :
     ∃ ε : ℝ≥0, 0 < ε ∧ ∀ a : R, v (a : K) < ε → a ∈ m ^ N := by
   classical
@@ -100,11 +102,11 @@ theorem maximalIdealMvPolynomial_eq_map_C {K : Type u} [Field K] (v : Valuation 
 def valuationLtOneIdeal {K : Type u} [Field K] (v : Valuation K ℝ≥0) (R : Subring K) (hR : R ≤ v.integer) : Ideal R where
   carrier := {r | v (r : K) < 1}
   add_mem' := fun {a b} ha hb => by
-    simp only [Set.mem_setOf_eq, Subring.coe_add] at *
+    simp only [Set.mem_ofPred_eq, Subring.coe_add] at *
     exact (v.map_add _ _).trans_lt (max_lt ha hb)
   zero_mem' := by simp
   smul_mem' := fun c x hx => by
-    simp only [Set.mem_setOf_eq, smul_eq_mul, Subring.coe_mul, map_mul] at *
+    simp only [Set.mem_ofPred_eq, smul_eq_mul, Subring.coe_mul, map_mul] at *
     exact (mul_le_of_le_one_left' (hR c.2)).trans_lt hx
 
 theorem valuation_lt_of_norm_lt {K F : Type u} [Field K] [NormedField F] {v : Valuation K ℝ≥0} (P : K →+* F) (hP : ∀ f, ‖P f‖₊ = v f)
@@ -116,7 +118,7 @@ open Desingularization.LogResolution.ThickLocalUniformization.AdmissibleGaussIde
 
 theorem completionExtensionInjective : CompletionExtensionInjective.{u} := by
   intro p _ K F _ _ _ _ v R D t h P hP
-  haveI := h.noeth
+  have := h.noeth
   refine ⟨fun m hm π' hπ' => ?_, fun e s r hr hG π' hπ' => ?_⟩
   · refine injective_of_isCompletionExtension m (IsNoetherian.noetherian m) _ π' hπ' fun x θ h0 h1 hb hc N => ?_
     obtain ⟨ε, hε, hch⟩ := exists_pos_forall_valuation_lt_mem_pow h m hm N
@@ -143,6 +145,7 @@ theorem completionExtensionInjective : CompletionExtensionInjective.{u} := by
 namespace AdmissibleGaussIdeals
 variable {K F : Type u} [Field K] [NormedField F] [IsUltrametricDist F] {v : Valuation K ℝ≥0} {R : Subring K}
 
+omit [IsUltrametricDist F] in
 theorem isAdmissible_comp_subtype (hR : R ≤ v.integer) (P : K →+* F) (hP : ∀ f, ‖P f‖₊ = v f) (m : Ideal R) (hm : ∀ r, r ∈ m ↔ v (r : K) < 1) :
     IsAdmissible m (P.comp R.subtype) := by
   refine ⟨fun a => ?_, fun a ha => ?_⟩
@@ -160,7 +163,7 @@ theorem isAdmissible_evalPoint_map_C {A : Type u} [CommRing A] (m : Ideal A) (Q 
     | add a b ha hb => rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ha hb)
     | mul_X a i ha =>
       rw [map_mul, norm_mul]
-      exact mul_le_one₀ ha (norm_nonneg _) (by simpa [Desingularization.HenselianFunctions.evalPoint] using hs i)
+      exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans (by simpa [Desingularization.HenselianFunctions.evalPoint] using hs i)
   refine ⟨h1, fun q hq => ?_⟩
   refine Submodule.span_induction (p := fun q _ => ‖Desingularization.HenselianFunctions.evalPoint Q s q‖ < 1) ?_ ?_ ?_ ?_ hq
   · rintro _ ⟨a, ha, rfl⟩; simpa [Desingularization.HenselianFunctions.evalPoint] using hQ.2 a ha
@@ -200,7 +203,7 @@ end AdmissibleGaussIdeals
 
 theorem henselFunctionIdentityPrinciple : HenselFunctionIdentityPrinciple.{u} := by
   intro p _ κ K F _ _ _ _ _ _ _ v R _ D t h P hP
-  haveI := h.noeth
+  have := h.noeth
   obtain ⟨hI0, hI1⟩ := completionExtensionInjective p K F v R D t h P hP
   have H2 : ∀ (e : ℕ) (s : Fin e → F) (r : Fin e → ℝ), (∀ i, 0 < r i) → (∀ i, ‖s i‖ ≤ 1) →
       IsGaussWithRadii (P.comp R.subtype) s r → ∀ f : (MvPolynomial (Fin e) R →+* F) → F, IsHenselFunction κ (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e) f →
@@ -218,6 +221,6 @@ theorem henselFunctionIdentityPrinciple : HenselFunctionIdentityPrinciple.{u} :=
   · refine H2 e _ _ (fun _ => norm_pos_iff.2 (by simpa using hν0)) (fun i => ?_) (isGaussWithRadii_mul_of_isGaussPoint h.le P s₀ ν hν hG)
     rw [norm_mul]
     have : ‖P ν‖₊ ≤ 1 := by rw [hP]; exact hν
-    exact mul_le_one₀ (by exact_mod_cast this) (norm_nonneg _) (hG.1 i)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (by exact_mod_cast this)).trans (hG.1 i)
 
 end Desingularization.LogResolution.ThickLocalUniformization

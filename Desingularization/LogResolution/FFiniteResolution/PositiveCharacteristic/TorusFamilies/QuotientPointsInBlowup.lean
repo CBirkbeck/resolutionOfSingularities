@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem quotientPointMemBlowup_of_wallPrincipal (hB : SubalgebraSpecProperties k) (hI : IdealSheafProperties k) (hV : VarietyProperties k) (hN : NormalizedBlowupProperties k) (hGrad : GradedSubalgebraProperties k) (hNF : NormalizationFinite k)
     (hNI : NormalizationInvariant k) (hMu : WeightGradingExists k) (hGL : InvariantChartDescends k) (hWP : WallIdealsPrincipal k) (hQU : QuotientOpenLiesOver k) : DescentIdeals.QuotientPointMemBlowup k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ R' hR' R₀ hR₀ hdq
@@ -86,7 +87,7 @@ theorem quotientPointMemBlowup_of_wallPrincipal (hB : SubalgebraSpecProperties k
   choose ge hge using hw
   set T : Set A.K := Set.range (fun t : S => (ge t).1 ^ M * (g₀ / f₀) ^ (-(ge t).2)) with hT
   have hTf : T.Finite := by
-    haveI := hSf.to_subtype
+    have := hSf.to_subtype
     exact Set.finite_range _
   have hTr : T ⊆ DescentIdeals.descentIdeal A B i μ M a b Ξ R₀ := by
     rintro _ ⟨t, rfl⟩

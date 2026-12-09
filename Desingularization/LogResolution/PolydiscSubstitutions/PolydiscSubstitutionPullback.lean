@@ -18,18 +18,22 @@ structure FixesByConjugation (β : Fin j → Desingularization.NonarchimedeanAna
 noncomputable def pullback (g : P ≃+* P) (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   map (g.symm : P →+* P) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma norm_symm_apply_of_isometry {g : P ≃+* P} (hg : ∀ x, ‖g x‖ = ‖x‖) : ∀ x, ‖g.symm x‖ = ‖x‖ := fun x => by
   conv_rhs => rw [← g.apply_symm_apply x]
   rw [hg]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_map_symm (g : P ≃+* P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     map (g : P →+* P) (map (g.symm : P →+* P) f) = f := by
   ext I; simp
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma map_symm_map (g : P ≃+* P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     map (g.symm : P →+* P) (map (g : P →+* P) f) = f := by
   ext I; simp
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_isAdmissibleSubst_of_isAdmissible {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : AdmissibleSeriesGroup.IsAdmissible τ) : ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ := by
   obtain ⟨ρ, h0, h1, hρ⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le (a := fun m => constantCoeff (τ m)) fun m => (h m).2
   exact ⟨ρ, h0, h1, fun m => ⟨(h m).1, hρ m⟩⟩
@@ -39,10 +43,12 @@ lemma map_comp_of_isometry {i : P →+* P} (hi : ∀ x, ‖i x‖ = ‖x‖) {τ
   obtain ⟨ρ, h0, h1, hA⟩ := exists_isAdmissibleSubst_of_isAdmissible hτ
   exact QuotientPolydiscHomogeneity.map_comp i hi hA h0 h1 hf
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma isAdmissible_map_of_isometry {i : P →+* P} (hi : ∀ x, ‖i x‖ = ‖x‖) {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : AdmissibleSeriesGroup.IsAdmissible τ) :
     AdmissibleSeriesGroup.IsAdmissible fun m => map i (τ m) := fun m =>
   ⟨QuotientPolydiscHomogeneity.hasIntegralCoeffs_map i hi (hτ m).1, by rw [constantCoeff_map, hi]; exact (hτ m).2⟩
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_pullback {g : P ≃+* P} (hg : ∀ x, ‖g x‖ = ‖x‖) {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : AdmissibleSeriesGroup.IsAdmissible τ)
     {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (pullback g τ f) :=
   QuotientPolydiscHomogeneity.hasBoundedCoeffs_map _ (norm_symm_apply_of_isometry hg) (AdmissibleSeriesGroup.hasBoundedCoeffs_comp hτ hf)

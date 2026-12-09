@@ -13,7 +13,7 @@ theorem isLocalization_away {k K : Type u} [CommRing k] [Field K] [Algebra k K] 
     {A : Subalgebra k K} {f : K} (hf : f ∈ A) (h0 : f ≠ 0) :
     letI := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.le_away A f)).toRingHom.toAlgebra
     IsLocalization.Away (⟨f, hf⟩ : A) (away A f) := by
-  letI := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.le_away A f)).toRingHom.toAlgebra
+  let := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.le_away A f)).toRingHom.toAlgebra
   have hinv : f⁻¹ ∈ away A f := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.inv_mem_away A f
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨_, n, rfl⟩

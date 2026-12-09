@@ -18,10 +18,12 @@ noncomputable def mvPolynomialEvalCoords (A : Subalgebra Λ K) {n : ℕ} (z : Fi
 
 variable (A : Subalgebra Λ K) {n : ℕ} (z : Fin n → Kh)
 
+omit [Algebra Λ Kh] [IsScalarTower Λ K Kh] in
 theorem mvPolynomialEvalCoords_eq_aeval (m : MvPolynomial (Fin n) A) :
     mvPolynomialEvalCoords A z m = MvPolynomial.aeval z (MvPolynomial.map A.val.toRingHom m) := by
   rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_map]; rfl
 
+omit [Algebra Λ Kh] [IsScalarTower Λ K Kh] in
 theorem mvPolynomialEvalCoords_injective (hz : AlgebraicIndependent K z) : Function.Injective (mvPolynomialEvalCoords A z) := by
   intro m m' h
   rw [mvPolynomialEvalCoords_eq_aeval, mvPolynomialEvalCoords_eq_aeval] at h
@@ -86,6 +88,7 @@ variable {V : PerfectCompleteValuation p O} (P : UntiltPoint V Λ K) (A : Subalg
 
 noncomputable def evalOnChart : A →+* UntiltField V P.ξ := P.η.toRingHom.comp (Subalgebra.inclusion hA).toRingHom
 
+omit [IsDomain (UntiltRing V P.ξ)] in
 theorem evalOnChart_apply (a : A) : evalOnChart P A hA a = P.η ⟨a, hA a.2⟩ := rfl
 
 noncomputable def adjoinCoordsEval (t : Fin n → UntiltField V P.ξ) : adjoinCoords A z →ₐ[Λ] UntiltField V P.ξ :=

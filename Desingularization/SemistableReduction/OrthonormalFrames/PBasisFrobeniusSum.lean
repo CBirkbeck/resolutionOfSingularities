@@ -14,6 +14,7 @@ noncomputable def pBasisFrobeniusSum (mu : (Fin j → Fin p) → E)
     (d : (Fin j → Fin p) × (Fin m → Fin p) → MvPowerSeries (Fin m) E) : MvPowerSeries (Fin m) E :=
   fun N0 => ∑ I, mu I * coeff ((modAddMulEquiv (m := m) (p := p)).symm N0).2 (d (I, ((modAddMulEquiv (m := m) (p := p)).symm N0).1)) ^ p
 
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
 lemma coeff_modAddMulEquiv_pBasisFrobeniusSum (mu : (Fin j → Fin p) → E) (d : (Fin j → Fin p) × (Fin m → Fin p) → MvPowerSeries (Fin m) E)
     (J : Fin m → Fin p) (N : Fin m →₀ ℕ) :
     coeff (modAddMulEquiv (J, N)) (pBasisFrobeniusSum mu d) = ∑ I, mu I * coeff N (d (I, J)) ^ p := by
@@ -21,6 +22,7 @@ lemma coeff_modAddMulEquiv_pBasisFrobeniusSum (mu : (Fin j → Fin p) → E) (d 
   unfold pBasisFrobeniusSum
   rw [Equiv.symm_apply_apply]
 
+omit [CompleteSpace E] [CharP E p] in
 lemma isRestricted_pBasisFrobeniusSum (mu : (Fin j → Fin p) → E) (hmu : ∀ I, ‖mu I‖ ≤ 1)
     (d : (Fin j → Fin p) × (Fin m → Fin p) → MvPowerSeries (Fin m) E) (hd : ∀ α, Desingularization.NonarchimedeanAnalysis.IsRestricted (d α)) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (pBasisFrobeniusSum mu d) := by
@@ -51,6 +53,7 @@ lemma isRestricted_pBasisFrobeniusSum (mu : (Fin j → Fin p) → E) (hmu : ∀ 
       _ < δ := by rw [one_mul]; exact (hlt I).trans_le (min_le_left _ _)
   linarith
 
+omit [CompleteSpace E] in
 lemma hasSum_pow_char {ι : Type*} {f : ι → E} {a : E} (h : HasSum f a) :
     HasSum (fun i => f i ^ p) (a ^ p) := by
   have hc : Continuous (frobenius E p) := by

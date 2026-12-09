@@ -42,10 +42,10 @@ theorem exists_mem_valuation_eq_valuation_sub {κ : Subfield Ω} (L : Intermedia
     (hn : ¬ ∃ c ∈ L, w (U - c) = infDist w U L ∧ ∀ g ∈ L, w (U - c) ≠ w g) {c : Ω} (hc : c ∈ L) :
     ∃ g ∈ L, w g = w (U - c) := by
   by_contra hg
-  push_neg at hg
+  push Not at hg
   have hne : w (U - c) ≠ infDist w U L := fun h => hn ⟨c, hc, h, fun g hgL => (hg g hgL).symm⟩
   have hlt : (⨅ c' : (L : Set Ω), w (U - c')) < w (U - c) := lt_of_le_of_ne (infDist_le_of_mem w _ hc) (Ne.symm hne)
-  haveI : Nonempty (L : Set Ω) := ⟨⟨0, L.zero_mem⟩⟩
+  have : Nonempty (L : Set Ω) := ⟨⟨0, L.zero_mem⟩⟩
   obtain ⟨⟨c', hc'⟩, hc'lt⟩ := exists_lt_of_ciInf_lt hlt
   refine hg (c' - c) (sub_mem hc' hc) ?_
   have : c' - c = (U - c) - (U - c') := by ring
@@ -54,7 +54,7 @@ theorem exists_mem_valuation_eq_valuation_sub {κ : Subfield Ω} (L : Intermedia
 omit [Fact p.Prime] [CharP Ω p] in
 theorem exists_mem_sub_pow_mul_lt_of_infDist {κ : Subfield Ω} (L : IntermediateField κ Ω) (U : Ω) (Q : ℕ) (δa M : ℝ≥0)
     (h : infDist w U L ^ Q * δa < M) : ∃ c ∈ L, w (U - c) ^ Q * δa < M := by
-  haveI : Nonempty (L : Set Ω) := ⟨⟨0, L.zero_mem⟩⟩
+  have : Nonempty (L : Set Ω) := ⟨⟨0, L.zero_mem⟩⟩
   have hm : Monotone (fun x : ℝ≥0 => x ^ Q * δa) := fun x y hxy =>
     mul_le_mul_of_nonneg_right (pow_le_pow_left₀ zero_le hxy Q) zero_le
   have hcont : ContinuousAt (fun x : ℝ≥0 => x ^ Q * δa) (⨅ c : (L : Set Ω), w (U - c)) :=
@@ -69,7 +69,7 @@ theorem add_pow_pred_mul_pow_char (j : ℕ) (hj : 1 ≤ j) (c b y : Ω) :
     (c ^ p ^ (j - 1) + b ^ p ^ (j - 1) * y) ^ p = c ^ p ^ j + b ^ p ^ j * y ^ p := by
   rw [add_pow_char, mul_pow, ← pow_mul, ← pow_mul, ← pow_succ, Nat.sub_add_cancel hj]
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem valuation_le_one_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {g : Ω} (hg : g ∈ S.ambientSubring) :
     w g ≤ 1 := by
   have hg' : g ∈ S.S.map l.val := hg
@@ -84,7 +84,7 @@ theorem exists_mem_sub_lt_valuation_and_pow_mul_lt_of_infDist {κ : Subfield Ω}
   by_cases hcu : w (U - c) < w c
   · exact ⟨c, hc, fun _ => hcu, hlt⟩
   · refine ⟨0, L.zero_mem, fun h0 => absurd rfl h0, lt_of_le_of_lt ?_ hlt⟩
-    push_neg at hcu
+    push Not at hcu
     have hU : w U ≤ w (U - c) := by
       have e : U = (U - c) + c := by ring
       calc w U = w ((U - c) + c) := by rw [← e]
@@ -117,19 +117,19 @@ namespace AbsoluteCoordinates
 
 variable {p} {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem mem_baseField_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {g : Ω} (hg : g ∈ S.ambientSubring) :
     g ∈ l := by
   have hg' : g ∈ S.S.map l.val := hg
   obtain ⟨x, _, rfl⟩ := Subalgebra.mem_map.mp hg'
   exact x.2
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem coe_localization_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (x : S.S) :
     ((x : l) : Ω) ∈ S.ambientSubring :=
   Subalgebra.mem_map.mpr ⟨_, x.2, rfl⟩
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem absoluteCoords_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) : S.absoluteCoords p w i ∈ S.ambientSubring := by
   refine Fin.addCases (fun i => ?_) (fun k => ?_) i
@@ -141,7 +141,7 @@ theorem absoluteCoords_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateFi
 def logFlags (r c s : ℕ) : Fin (r + c + s) → Bool :=
   Fin.append (Fin.append (fun _ : Fin r => true) (fun _ : Fin c => false)) (fun _ : Fin s => false)
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem isAbsoluteCoordinate_absoluteCoords {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) :
     IsAbsoluteCoordinate p w S (S.absoluteCoords p w i) (logFlags (Desingularization.rationalRank (Desingularization.restrict w l)) S.c S.s i) := by
@@ -151,7 +151,7 @@ theorem isAbsoluteCoordinate_absoluteCoords {κ : Subfield Ω} {l : Intermediate
     · simp only [CoordinateChart.absoluteCoords, logFlags, Fin.append_left, Fin.append_right]; exact Or.inr ⟨rfl, Or.inl ⟨k, rfl⟩⟩
   · simp only [CoordinateChart.absoluteCoords, logFlags, Fin.append_right]; exact Or.inr ⟨rfl, Or.inr ⟨k, rfl⟩⟩
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem absoluteCoords_eq_boundary_or_param_or_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) :
     (∃ k, S.absoluteCoords p w i = S.boundary p w k) ∨ (∃ k, S.absoluteCoords p w i = ((S.y k : S.S) : Ω)) ∨
@@ -161,7 +161,7 @@ theorem absoluteCoords_eq_boundary_or_param_or_residueCoord {κ : Subfield Ω} {
   · exact Or.inr (Or.inl h)
   · exact Or.inr (Or.inr h)
 
-omit [Fact p.Prime] in
+omit [Fact p.Prime] [CharP Ω p] in
 theorem valuation_absoluteCoords_lt_one_and_ne_zero_of_logFlags {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l)
     (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) (h : logFlags (Desingularization.rationalRank (Desingularization.restrict w l)) S.c S.s i = true) :
     w (S.absoluteCoords p w i) < 1 ∧ S.absoluteCoords p w i ≠ 0 := by
@@ -289,8 +289,8 @@ theorem existsHasseCoordinateDistLeDeriv_of_distToPthPowersLeSupDerivation (hK1 
     rw [hDg i (tl j) (absoluteCoords_mem_ambientSubring w S j)]
     obtain ⟨-, -, -, -, hkill, h1, -⟩ := hDD i
     by_cases hij : i = j
-    · subst hij; rw [if_pos rfl, h1]; split_ifs <;> rfl
-    · rw [if_neg hij]
+    · subst hij; rw [ite_eq_left rfl, h1]; split_ifs <;> rfl
+    · rw [ite_eq_right hij]
       exact hkill 1 le_rfl _ (absoluteCoords_ne_of_ne w S hB (Ne.symm hij)) (absoluteCoords_eq_boundary_or_param_or_residueCoord w S j)
   have hlog : ∀ i, isLog i = true → Desingularization.restrict w l (tl i) < 1 ∧ tl i ≠ 0 := by
     intro i hi

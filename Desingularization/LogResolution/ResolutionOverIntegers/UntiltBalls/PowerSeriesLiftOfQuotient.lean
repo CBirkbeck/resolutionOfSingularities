@@ -8,6 +8,7 @@ universe u w
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleTeichmuller_algebraMap {n : ℕ} (ρ : Fin n → O) (x : WittVector p O) :
     rescaleTeichmuller ρ (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x) =
       algebraMap (WittVector p O) _ x := by
@@ -18,16 +19,19 @@ theorem rescaleTeichmuller_algebraMap {n : ℕ} (ρ : Fin n → O) (x : WittVect
   · subst hd; simp
   · rw [mul_zero]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem rescaleTeichmuller_distinguishedPowerSeries {n : ℕ} (ρ : Fin n → O) (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     rescaleTeichmuller ρ (distinguishedPowerSeries π₀ h) = distinguishedPowerSeries π₀ (rescaleTeichmuller ρ h) := by
   rw [distinguishedPowerSeries, distinguishedPowerSeries, map_sub, map_mul, rescaleTeichmuller_algebraMap, rescaleTeichmuller_algebraMap]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_rescaleTeichmuller {n : ℕ} (ρ : Fin n → O) (f : MvPowerSeries (Fin n) (WittVector p O)) :
     constantCoeff (rescaleTeichmuller ρ f) = constantCoeff f := by
   rw [rescaleTeichmuller, ← coeff_zero_eq_constantCoeff_apply, ← coeff_zero_eq_constantCoeff_apply,
     coeff_rescale]
   simp
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_algebraMap {n : ℕ} (x : WittVector p O) :
     constantCoeff (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) x) = x := by
   rw [← MvPowerSeries.c_eq_algebraMap, constantCoeff_C]

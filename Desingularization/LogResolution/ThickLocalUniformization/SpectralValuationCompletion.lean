@@ -80,10 +80,10 @@ theorem exists_isAlgClosed_valuation_extension {K : Type u} [Field K] (v : Valua
 
 noncomputable def nnnormValuation (F : Type u) [NormedField F] [IsUltrametricDist F] : Valuation F ℝ≥0 where
   toFun x := ‖x‖₊
-  map_zero' := nnnorm_zero
-  map_one' := nnnorm_one
-  map_mul' := nnnorm_mul
-  map_add_le_max' x y := IsUltrametricDist.nnnorm_add_le_max x y
+  map_zero' := nnNorm_zero
+  map_one' := nnNorm_one
+  map_mul' := nnNorm_mul
+  map_add_le_max' x y := IsUltrametricDist.nnNorm_add_le_max x y
 
 theorem isCompleteValuation_nnnormValuation (F : Type u) [NormedField F] [IsUltrametricDist F] [CompleteSpace F] :
     IsCompleteValuation (nnnormValuation F) := by
@@ -140,7 +140,7 @@ theorem exists_isCompleteValuation_isAlgClosed_extension (p : ℕ) [Fact p.Prime
     refine ⟨ValuationCompletion w₁, inferInstance, hc, hac, nnnormValuation (ValuationCompletion w₁), j.comp ι, isCompleteValuation_nnnormValuation _, fun a => ?_⟩
     rw [← hι, ← NNReal.coe_inj]
     exact hj _
-  · push_neg at hv
+  · push Not at hv
     refine ⟨AlgebraicClosure H, inferInstance, inferInstance, inferInstance, 1, algebraMap H _,
       isCompleteValuation_one _, fun a => ?_⟩
     by_cases ha : a = 0

@@ -6,10 +6,12 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {K : Type u} [Field K] [Algebra k K] {j : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPoint_of_mem (L : CommutativeAlgebraHypotheses k) {W : BirationalSpace k K} (hv : IsNormalSeparatedVariety W) {R} (hR : R ∈ W) : IsPoint R := by
   obtain ⟨A, hA, hRA, -⟩ := L.var.pt hv hR
   exact ⟨A, hA, hRA⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_idealNorm_pow_mul_eq (L : CommutativeAlgebraHypotheses k) {F : TorusVarietyWithBoundary k K j} {s a R} {N : ℕ} {m₁ m₂ : K} (hs : F.IsAdmissibleIdeal F.X s)
     (ha : F.IsAdmissibleIdeal F.X a) (hR : R ∈ normalizedBlowup F.X s) (hN : 0 < N) (hm₁ : m₁ ∈ monomials (pullback F.X F.π) R)
     (hm₂ : m₂ ∈ monomials (pullback F.X F.π) R)
@@ -82,6 +84,7 @@ theorem isPrincipalAt_of_idealNorm_pow_mul_eq (L : CommutativeAlgebraHypotheses 
   · rw [hT]
     exact SetLike.coe_subset_coe.2 (Submodule.span_mono (Set.singleton_subset_iff.2 ht0))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_eq_of_idealNorm_le_of_eq (L : CommutativeAlgebraHypotheses k) {F : TorusVarietyWithBoundary k K j} {s a b R w} (hs : F.IsAdmissibleIdeal F.X s) (ha : F.IsAdmissibleIdeal F.X a)
     (hb : F.IsAdmissibleIdeal F.X b) (hR : R ∈ normalizedBlowup F.X s) (hpb : IsPrincipalAt (pullback F.X b) R)
     (hle : ∀ w' ∈ F.tube {R}, idealNorm F.X a w' ≤ idealNorm F.X b w') (hw : w ∈ F.tube {R})

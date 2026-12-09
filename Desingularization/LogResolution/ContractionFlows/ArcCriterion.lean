@@ -13,12 +13,11 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 theorem arcCriterion_of_lineParamBounded {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
     (hPr : LineParamBoundedOfNotOverconvergent k) (hFI : FlatLevelEtaleInjective k p) (hHF : HomogeneousOfFlatQuotientCoordinates k p) (hBaseMapHomogeneous : BaseMapHomogeneous k p)
     (hVC : FiberSystems.VirtualCoordinatesIsFiberSystem k p) (hPB : ExistsNormalFormPBasis k p) (hToDiscCoordinates : ExistsBaseSeriesCoordChange k p) : ArcCriterion k p := by
-  intro K P _ _ _ _ _ v G η n t s e' j hj hv fr hs Y hsF heF hkap W Z T hT N CC hCC hL hpow
-  intro φ hφ hKb hη
+  intro K P _ _ _ _ _ v G η n t s e' j hj hv fr hs Y hsF heF hkap W Z T hT N CC hCC hL hpow φ hφ hKb hη
   classical
-  haveI : CharP Z.E.Q p := charP_of_injective_algebraMap (algebraMap k Z.E.Q).injective p
-  haveI : CompleteSpace Z.E.Q := Desingularization.LogResolution.ArtinSchreierFlows.LineSubstitution.completeSpace_of_sphericallyComplete Z.E.big.sph
-  haveI : IsAlgClosed Z.E.Q := Z.E.big.ac
+  have : CharP Z.E.Q p := charP_of_injective_algebraMap (algebraMap k Z.E.Q).injective p
+  have : CompleteSpace Z.E.Q := Desingularization.LogResolution.ArtinSchreierFlows.LineSubstitution.completeSpace_of_sphericallyComplete Z.E.big.sph
+  have : IsAlgClosed Z.E.Q := Z.E.big.ac
   have hAC : ∀ y ∈ closedSubring T, y ^ p ^ N ∈ CC := fun y hy => hpow y hy
   set ψ := frobeniusRoot p N hAC φ with hψdef
   have hq : p ^ N ≠ 0 := pow_ne_zero N (Fact.out : p.Prime).ne_zero
@@ -80,7 +79,7 @@ theorem arcCriterion_of_lineParamBounded {k : Type u} [Field k] [Desingularizati
     rcases Nat.eq_zero_or_pos d with rfl | hd
     · rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, map_sub, hψ0, PowerSeries.constantCoeff_C]
       simp [coeffFieldToClosedSubring, hc₁0]
-    · rw [map_sub, PowerSeries.coeff_C, if_neg hd.ne', sub_zero]
+    · rw [map_sub, PowerSeries.coeff_C, ite_eq_right hd.ne', sub_zero]
       refine (hψK _ (coeffFieldEmbedding_mem_coeffField hT _) d hd).trans ?_
       have hu : ‖(Z.κ (Y.T.u m))‖ ≤ 1 := by
         rw [Z.κ_iso]; exact (Y.T.opb.2 0 (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)).2 m

@@ -49,10 +49,12 @@ theorem exists_sum_mem_piece_eq_of_isHomogeneous (G : TorusGrading Λ K j) {A : 
 noncomputable def evalHom (A : Subalgebra Λ K) {e : ℕ} (z : Fin e → K') : MvPolynomial (Fin e) A →+* K' :=
   eval₂Hom ((algebraMap K K').comp (A.val : A →+* K)) z
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalHom_eq_sum (A : Subalgebra Λ K) {e : ℕ} (z : Fin e → K') (y : MvPolynomial (Fin e) A) :
     evalHom A z y = ∑ μ ∈ y.support, algebraMap K K' ((y.coeff μ : A) : K) * ∏ i, z i ^ μ i := by
   rw [evalHom, coe_eval₂Hom, eval₂_eq']; rfl
 
+omit [IsScalarTower Λ K K'] in
 theorem coeff_mem_piece_of_evalHom_mem_piece (G : TorusGrading Λ K j) (G' : TorusGrading Λ K' j) (hgr : ∀ l x, x ∈ G.pc l → algebraMap K K' x ∈ G'.pc l)
     {A : Subalgebra Λ K} (hInv : G.IsHomogeneous A) {e : ℕ} (z : Fin e → K') (hz : AlgebraicIndependent K z)
     (w : Fin e → Fin j → ℤ) (hw : ∀ i, z i ∈ G'.pc (w i)) (y : MvPolynomial (Fin e) A) (L : Fin j → ℤ)
@@ -95,9 +97,9 @@ theorem coeff_mem_piece_of_evalHom_mem_piece (G : TorusGrading Λ K j) (G' : Tor
   intro μ
   by_cases hμ : μ ∈ y.support
   · have hc := congrArg (MvPolynomial.coeff μ) hQ0
-    simp only [Q, coeff_sum, coeff_monomial, Finset.sum_ite_eq', if_pos hμ, MvPolynomial.coeff_zero_apply] at hc
+    simp only [Q, coeff_sum, coeff_monomial, Finset.sum_ite_eq', ite_eq_left hμ, MvPolynomial.coeff_zero_apply] at hc
     rw [hsplit μ, hc, add_zero]; exact hf μ (c μ)
-  · rw [MvPolynomial.notMem_support_iff.mp hμ]; simpa using zero_mem _
+  · rw [MvPolynomial.notMem_support_iff.mp hμ]; simp
 
 end
 
@@ -257,7 +259,7 @@ theorem isGradedChartMap_awayMixedLaurentExtension (G : TorusGrading Λ K j) (G'
         have hcμ : ((ya.coeff μ : A) : K) ∈ G.pc (l + k • dh - WeightedLimitGrading.monomialWeight w μ) := by
           rw [hya]; split_ifs
           · exact haμ μ
-          · simpa using zero_mem _
+          · simp
         have := G'.mul _ _ _ _ (hgr _ _ hcμ) (prod_pow_mem_piece_monomialWeight G' z w hw μ)
         rwa [sub_add_cancel] at this
       have e3 : ((E r : Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.awayMixedLaurentExtension A h z) : K') = evalHom A z ya * (vf⁻¹) ^ k := by
@@ -282,7 +284,7 @@ theorem isGradedChartMap_awayMixedLaurentExtension (G : TorusGrading Λ K j) (G'
         Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _))
       have e7 : s = Ψ y * V ^ k + (C'.definingEquation p * c1 + C'.monomial ^ M * d1) := by linear_combination -hcd
       rw [e7]
-      simp only [map_add, map_sub, map_mul, map_pow, e5, e6, ← h'x]
+      simp only [map_add, map_sub, map_mul, map_pow, e6, ← h'x]
       ring
 
 end

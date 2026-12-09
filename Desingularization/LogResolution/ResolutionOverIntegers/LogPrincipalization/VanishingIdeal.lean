@@ -29,6 +29,7 @@ theorem functionFieldHom_germ_natCast (n : ℕ) (x : S) (U : S.Opens) (hx : x �
     M.φ ((stalkToFunctionField x).hom ((S.presheaf.germ U x hx).hom (n : Γ(S, U)))) = (n : K) := by
   simp only [map_natCast]
 
+omit [IsIntegral S] in
 theorem exists_affineOpens_mem (x : S) : ∃ U : S.affineOpens, x ∈ (U : S.Opens) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ

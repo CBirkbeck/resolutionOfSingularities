@@ -27,12 +27,14 @@ variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveEquivariance.seminorm_one_of_isCenter {P : UntiltPoint V k K' t} {R : Subalgebra k K'} (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R) : P.seminorm 1 = 1 := by
   have h1 := h.2 1 R.one_mem
   have hu : IsUnitIn R (1 : K') := ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩
   have hn : ¬ P.seminorm 1 < 1 := fun hlt => (h1.2.mp hlt) hu
   exact le_antisymm h1.1 (not_lt.mp hn)
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveEquivariance.untiltIdealNorm_one {W : PointSpace k K'} {P : UntiltPoint V k K' t} (h : ∃ R ∈ W, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm W (unitIdeal : IdealSheaf k K') P = 1 := by
   obtain ⟨R, hR, hc⟩ := h
@@ -49,6 +51,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveEquivariance.stableOn_one {F₀ : EquivariantBoundaryVariety k K 0} (N? : Option ℕ) {l : ℕ} (X' : FrameOverBase F₀ l K') :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsStableOn V t N? X' X'.F.X X'.F.X (unitIdeal : IdealSheaf k K') := by
   obtain ⟨h1, h2, h3⟩ := isAdmissibleIdeal_unitIdeal X'.F
@@ -68,7 +71,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveEquivariance.spaceEquivariant_of_openMovesHaveSameCenterAndMonomialNorm [IsLocalRing k] (hA : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenMovesHaveSameCenterAndMonomialNorm k) : GaussPoint.SpaceEquivariant k := by
   intro K K' _ _ _ _ _ _ _ _ p _ O _ _ _ V κ _ _ red eB mt sB t φB hBlowupModel hAC hCy F₀ N l X' hbase _
   have hp : F₀.p = p := F₀.pe
-  haveI : IsNoetherianRing k := hBlowupModel.noeth
+  have : IsNoetherianRing k := hBlowupModel.noeth
   obtain ⟨hb, hg, hv, hi⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveEquivariance.chartAxioms_and_of_isNoetherianRing k
   refine ⟨good_pullback_boundaryIdeal hb hg hv X', fun P hP Q hQ => ?_⟩
   obtain ⟨R, hR, hc⟩ := hP.2.2.1

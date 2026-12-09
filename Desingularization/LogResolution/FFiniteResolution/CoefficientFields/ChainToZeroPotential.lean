@@ -231,8 +231,8 @@ section
 variable {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 variable {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω}
 
-def ForallStateContext (S : ∀ (Ω : Type u) [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) (κ₀ : Subfield Ω) (K₀ : Set Ω)
-    (n r₀ d₀ : ℕ) (ψ : Ω), Prop) : Prop :=
+def ForallStateContext (S : ∀ (Ω : Type u) [Field Ω] [CharP Ω p] (_ : Valuation Ω ℝ≥0) (_ : Subfield Ω) (_ : Set Ω)
+    (_ _ _ : ℕ) (_ : Ω), Prop) : Prop :=
   ∀ (Ω : Type u) [Field Ω] [CharP Ω p] [IsAlgClosed Ω] (w : Valuation Ω ℝ≥0), ThickLocalUniformization.IsCompleteValuation w →
     ∀ (κ₀ : Subfield Ω) (K₀ : Set Ω) (n r₀ d₀ : ℕ) (ψ : Ω), ψ ≠ 0 → ThickLocalUniformization.LocalUniformizationThickOfFFinite.{u} p n →
       S Ω w κ₀ K₀ n r₀ d₀ ψ
@@ -242,7 +242,7 @@ def ExistsPreparedOfDiscsStable : Prop :=
     StableDiscsNear w (closureSubfield w (σ.l : Set Ω)) σ.U (infDist w σ.U σ.l) → ∃ j a, IsPrepared p w σ j a
 
 def PotentialAndDegreeFinite : Prop :=
-  ForallStateContext.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ σ : UniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ, σ.potential < ⊤ ∧ σ.degree < ⊤
+  ForallStateContext.{u} p fun _ _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ σ : UniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ, σ.potential < ⊤ ∧ σ.degree < ⊤
 
 structure UniformizationChain (κ₀ : Subfield Ω) (K₀ : Set Ω) (n₀ r₀ d₀ : ℕ) (ψ : Ω) where
   len : ℕ
@@ -419,7 +419,7 @@ def IsExchangeStepFull (σ σ' : ThickUniformizationState p w κ₀ K₀ n₀ r�
 def IsStepFull (σ σ' : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState) : Prop :=
   IsRecentreStepFull p w σ σ' rc ∨ IsAdjoinRootStep p w σ σ' rc ∨ IsRamifiedStepFull p w σ σ' rc ∨ IsExchangeStepFull p w σ σ' rc
 
-def stepPairsFull (σ : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState) (β β' βb : Ω) : Set (Ω × Ω) :=
+def stepPairsFull (σ : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState) (β β' _ : Ω) : Set (Ω × Ω) :=
   {pr | (∃ i, pr = (σ.ch.boundary p w i, 1)) ∨ (∃ i, pr = (((σ.ch.y i : σ.ch.S) : Ω), 1)) ∨
     (∃ i, pr = (rc.Sp.boundary p w i, 1)) ∨ (∃ i, pr = (((rc.Sp.y i : rc.Sp.S) : Ω), 1)) ∨ pr = (β, 1) ∨ pr = (β', 1) ∨
     (rc.kind = 0 ∧ (pr = (β', rc.c) ∨ ∃ j, 2 ≤ j ∧
@@ -454,11 +454,11 @@ def ThickUniformizationChain.AdjoinFollowedByMatchingStep (ch : ThickUniformizat
     (ch.rc ⟨i.val + 1, h⟩).j = (ch.rc i).j ∧ (ch.rc ⟨i.val + 1, h⟩).a = (ch.rc i).a
 
 def ExistsChartedChainToZeroPotential : Prop :=
-  ForallStateContext.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ σ : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ,
+  ForallStateContext.{u} p fun _ _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ σ : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ,
     ∃ ch : ThickUniformizationChain p w κ₀ K₀ (n + 1) r₀ d₀ ψ, ch.st 0 = σ ∧ (ch.st (Fin.last ch.len)).potential = 0
 
 def ChartedClosureStableUnderStepKind (rel : ∀ {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) {κ₀ : Subfield Ω} {K₀ : Set Ω}
-    {n₀ r₀ d₀ : ℕ} {ψ : Ω} (σ σ' : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ), StepRecord p w σ.toUniformizationState → Prop) : Prop :=
+    {n₀ r₀ d₀ : ℕ} {ψ : Ω} (σ _ : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ), StepRecord p w σ.toUniformizationState → Prop) : Prop :=
   ForallStateContext.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ σ' : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState),
     rel w σ σ' rc → ∀ (κ : Subfield Ω) (N : ℕ) (τ : Fin N → Ω) (d : RegularLocalChartData p w κ τ) (A₀ : Subring Ω)
       (β β' βb : Ω), (A₀ : Set Ω) ⊆ adicCompletion w d.R.toSubring → RefinesStateBoundary d σ.toUniformizationState → RefinesStateBoundary d σ'.toUniformizationState →
@@ -538,8 +538,8 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 
 variable (p : ℕ) [Fact p.Prime]
 
-def ForallStateContextOfSubfield (S : ∀ (Ω : Type u) [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) (κ₀ : Subfield Ω) (K₀ : Set Ω)
-    (n r₀ d₀ : ℕ) (ψ : Ω), Prop) : Prop :=
+def ForallStateContextOfSubfield (S : ∀ (Ω : Type u) [Field Ω] [CharP Ω p] (_ : Valuation Ω ℝ≥0) (_ : Subfield Ω) (_ : Set Ω)
+    (_ _ _ : ℕ) (_ : Ω), Prop) : Prop :=
   ∀ (Ω : Type u) [Field Ω] [CharP Ω p] [IsAlgClosed Ω] (w : Valuation Ω ℝ≥0), ThickLocalUniformization.IsCompleteValuation w →
     ∀ (κ₀ : Subfield Ω) (K₀ : Set Ω) (n r₀ d₀ : ℕ) (ψ : Ω), ψ ≠ 0 → ThickLocalUniformization.LocalUniformizationThickOfFFinite.{u} p n →
       (∃ F : Subfield Ω, (F : Set Ω) = K₀) → S Ω w κ₀ K₀ n r₀ d₀ ψ
@@ -567,7 +567,7 @@ def ExistsExchangeStepFullOverField : Prop :=
       rc.a = a ∧ σ'.potential * (p ^ j : ℕ) ≤ σ.potential
 
 def ExistsAdmissibleChainToZeroPotential : Prop :=
-  ForallStateContextOfSubfield.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ σ : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ,
+  ForallStateContextOfSubfield.{u} p fun _ _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ σ : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ,
     ∃ ch : ThickUniformizationChain p w κ₀ K₀ (n + 1) r₀ d₀ ψ, ch.st 0 = σ ∧ (ch.st (Fin.last ch.len)).potential = 0 ∧ ch.AdjoinFollowedByMatchingStep
 
 def AdmissibleChainToZeroPotentialOfSteps : Prop :=

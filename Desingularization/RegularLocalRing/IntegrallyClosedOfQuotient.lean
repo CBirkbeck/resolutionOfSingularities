@@ -83,7 +83,7 @@ theorem isIntegrallyClosed_of_quotient_span_singleton {x : R} (hx : x ∈ maxima
       have htJ : t ∈ J := hJx t (by rw [mul_comm]; exact hj)
       rw [mul_comm]
       exact Submodule.smul_mem_smul (Ideal.mem_span_singleton_self x) htJ
-    have := Submodule.eq_bot_of_le_smul_of_le_jacobson_bot _ J hJfg hle hxjac
+    have := Submodule.eq_bot_of_le_smul_of_le_jacobson _ J hJfg hle ((hxjac).trans_eq Ideal.jacobson_bot)
     exact hd0 ((Submodule.eq_bot_iff J).mp this d hdJ)
   have hj00 : ι j0 ≠ 0 := by
     refine (map_ne_zero_iff _ hinj).mpr ?_
@@ -159,7 +159,7 @@ theorem isIntegrallyClosed_of_quotient_span_singleton {x : R} (hx : x ∈ maxima
     rw [hw_eq]
     exact Submodule.add_mem_sup (Submodule.mem_one.mpr ⟨c, rfl⟩)
       (Submodule.smul_mem_smul (Ideal.mem_span_singleton_self x) hw1)
-  have hE1 : E ≤ 1 := Submodule.le_of_le_smul_of_le_jacobson_bot hEfg hxjac key
+  have hE1 : E ≤ 1 := Submodule.le_of_le_smul_of_le_jacobson hEfg ((hxjac).trans_eq Ideal.jacobson_bot) key
   exact Submodule.mem_one.mp (hE1 hzE)
 
 end Desingularization.RegularLocalRings.Normality

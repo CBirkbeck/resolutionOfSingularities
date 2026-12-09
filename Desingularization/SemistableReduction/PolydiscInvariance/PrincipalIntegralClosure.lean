@@ -108,6 +108,7 @@ end
 
 variable [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem see_of_isGauss (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.FamilyResults k) (hC : Cubes.NormCalculus k) (A : LocalizedFrame k) (W J : Desingularization.LogRegularModels.IdealSheaf k A.K) (z ζ : A.Point)
     (hW : A.IsStable W) (hJ : A.IsStable J) (hz : z ∈ A.F.tube A.space) (hg : A.c.IsGaussPoint z ζ) (hGd : IsLogRegularAtCenterOnBlowup A.F W ζ)
     (hPr : IsPrincipalAtCenterOnBlowup A.F W J ζ) : A.ModelBoundsTaylorNorm W J z := by

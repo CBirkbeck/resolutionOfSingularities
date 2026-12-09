@@ -6,7 +6,7 @@ open IntermediateField
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 
@@ -14,21 +14,24 @@ section
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
   {p : ℕ} [Fact p.Prime] [CharP Ω p] {K : IntermediateField k Ω} (C : ValuationChart w K)
 
+omit [Fact (Nat.Prime p)] in
 theorem derivation_pow_char_eq_zero {A M : Type*} [CommRing A] [Algebra A K] [AddCommGroup M] [Module K M] [Module A M]
     (D : Derivation A K M) (a : K) : D (a ^ p) = 0 := by
   rw [D.leibniz_pow, ← Nat.cast_smul_eq_nsmul K, CharP.cast_eq_zero, zero_smul]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem sum_pMonomial_mul_pow_mem (S : Subring K) (ht : ∀ i, coordInField C i ∈ S) (a : (C.CoordinateIndex → Fin p) → K) (ha : ∀ I, a I ^ p ∈ S) :
     ∑ I, pMonomial p (coordInField C) I * a I ^ p ∈ S :=
   sum_mem fun I _ => mul_mem (prod_mem fun i _ => pow_mem (ht i) _) (ha I)
 
+omit [Fact (Nat.Prime p)] in
 theorem derivation_apply_eq_sum_coordInField_mul_dual (d : C.CoordinateIndex → Derivation ℤ K K) (hd : DualDerivations.IsDualDerivations (coordInField C) d) (hp : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p (coordInField C))
     (D : Derivation k K Ω) (f : K) : D f = ∑ i, D (coordInField C i) * (d i f : Ω) := by
   classical
   let S : Subring K :=
     { carrier := {f | D f = ∑ i, D (coordInField C i) * (d i f : Ω)}
       mul_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq] at ha hb ⊢
         rw [D.leibniz, ha, hb]
         simp only [Derivation.leibniz, smul_eq_mul, Algebra.smul_def, IntermediateField.algebraMap_apply, Finset.mul_sum,
           ← Finset.sum_add_distrib]
@@ -36,21 +39,21 @@ theorem derivation_apply_eq_sum_coordInField_mul_dual (d : C.CoordinateIndex →
         push_cast; ring
       one_mem' := by simp
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq] at ha hb ⊢
         rw [map_add, ha, hb, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun i _ => ?_
         rw [map_add]; push_cast; ring
       zero_mem' := by simp
       neg_mem' := fun {a} ha => by
-        simp only [Set.mem_setOf_eq] at ha ⊢
+        simp only [Set.mem_ofPred_eq] at ha ⊢
         rw [map_neg, ha, ← Finset.sum_neg_distrib]
         refine Finset.sum_congr rfl fun i _ => ?_
         rw [map_neg]; push_cast; ring }
   obtain ⟨a, ha, -⟩ := hp f
   have : f ∈ S := ha ▸ sum_pMonomial_mul_pow_mem C S (fun j => by
     show D _ = _
-    rw [Finset.sum_eq_single j (fun i _ hi => by rw [hd, if_neg hi]; simp) (by simp), hd]; simp) a
-    (fun I => by show D _ = _; simp [derivation_pow_char_eq_zero])
+    rw [Finset.sum_eq_single j (fun i _ hi => by rw [hd, ite_eq_right hi]; simp) (by simp), hd]; simp) a
+    (fun I => by show D _ = _; simp)
   exact this
 
 theorem dualDerivation_apply_mem_chartRing {p : ℕ} [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (d : C.CoordinateIndex → Derivation ℤ K K)
@@ -95,7 +98,7 @@ theorem existsUniqueDualDerivations_of_charP {k Ω : Type u} [Field k] [Desingul
     rw [frobenius_def, map_pow, derivation_pow_char_eq_zero]
   have hform : ∀ d, C.IsDualDerivations d → ∀ i f, d i f = C.logNormalizer i * (d₀ i f : Ω) := fun d hd i f => by
     rw [derivation_apply_eq_sum_coordInField_mul_dual C d₀ hd₀ hp (d i) f, Finset.sum_eq_single i (fun j _ hj => by
-      rw [hd i j _ rfl, if_neg (Ne.symm hj), zero_mul]) (by simp), hd i i _ rfl, if_pos rfl]
+      rw [hd i j _ rfl, ite_eq_right (Ne.symm hj), zero_mul]) (by simp), hd i i _ rfl, ite_eq_left rfl]
   refine ⟨⟨fun i => Derivation.mk'
     { toFun := fun f => C.logNormalizer i * (d₀ i f : Ω)
       map_add' := fun a b => by rw [map_add]; push_cast; ring
@@ -123,4 +126,4 @@ theorem existsUniqueDualDerivations_of_charP {k Ω : Type u} [Field k] [Desingul
     rw [this, hform d hd]
     field_simp [logNormalizer_ne_zero C i]
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

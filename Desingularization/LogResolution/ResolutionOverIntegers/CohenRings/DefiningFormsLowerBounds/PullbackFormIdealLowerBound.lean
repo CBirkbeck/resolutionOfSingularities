@@ -27,8 +27,9 @@ theorem exists_isDualToCoordinates (hB : FrobeniusLiftBase Λ p κ red s t φ) :
   rw [hD i j]
   by_cases h : i = j
   · subst h; simp
-  · rw [if_neg (Ne.symm h), if_neg h]
+  · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
 
+omit [IsLocalRing Λ] in
 theorem ballGrowthGe_of_le {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {V : PerfectCompleteValuation p O} {L : Type u} [Field L]
     [Algebra Λ L] {π : IdealSheaf Λ L} {U : PointSpace Λ L} {fI : IdealSheaf Λ L} {P : UntiltPoint V Λ L t} {c c' : ℝ}
     (h : BallGrowthGe π U fI P c) (hc : c' ≤ c) : BallGrowthGe π U fI P c' := by
@@ -38,6 +39,7 @@ theorem ballGrowthGe_of_le {O : Type u} [CommRing O] [CharP O p] [PerfectRing O 
   have : (0 : ℝ) ≤ r := r.2
   nlinarith
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem form_div_coord_pow_mem_and_toFun_eq_zero {S : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.EmbeddedPointData.{u} Λ p e t} {c : ℕ} (fd : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DefiningForms S c) {j : ℕ} {H : BundledBoundaryVariety.{u} Λ p t j}
     (ym : EquivariantMapToProductAffineSpace S H) {w₀ : LocalSeminorm Λ S.K} {wH : LocalSeminorm Λ H.K} {b : Fin (S.N + 1)} (hb : IsCentredInChart S w₀ b)
     (htr : ∀ (y : S.e.η) (z : ym.η), (z : S.KY) = y → ym.ρ z ∈ wH.R → wH.v (ym.ρ z) = w₀.v (S.e.ρ y))
@@ -151,7 +153,7 @@ theorem pullbackFormIdealLowerBound_of_lowerBoundAtUntiltPoint (hCF : FormIdealN
       have he0 : 0 ≤ Real.exp (-1) := (Real.exp_pos _).le
       have h2 : Real.exp (-1) ^ (A + 1) ≤ Real.exp (-1) ^ (a' b + 1) := pow_le_pow_of_le_one he0 he1 (by omega)
       have h3 : Real.exp (-1) ^ m₀ ≤ δ₀ := by
-        rw [← Real.exp_nat_mul]; refine le_of_lt (lt_of_eq_of_lt ?_ hm₀); ring_nf
+        rw [← Real.exp_natCast_mul]; refine le_of_lt (lt_of_eq_of_lt ?_ hm₀); ring_nf
       rw [pow_add]
       calc Real.exp (-1) ^ (A + 1) * Real.exp (-1) ^ m₀ ≤ Real.exp (-1) ^ (a' b + 1) * δ₀ :=
             mul_le_mul h2 h3 (pow_nonneg he0 _) (pow_nonneg he0 _)

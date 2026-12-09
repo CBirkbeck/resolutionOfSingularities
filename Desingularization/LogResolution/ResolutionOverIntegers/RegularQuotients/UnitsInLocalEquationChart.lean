@@ -71,12 +71,14 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 
 theorem le_of_mem_spec (hb : ChartAxioms Λ) {B R : Subalgebra Λ K} (h : R ∈ spec B) : B ≤ R := (hb.spec_iff.1 h).2.1
 
+omit [FaithfulSMul Λ K] in
 theorem coord_mem_nonUnitsIn_of_isLocalEquationChart {B : Subalgebra Λ K} {x : Fin r → K} (hT : IsLocalEquationChart G X π E α B x) {i : Fin r}
     (hE : E i ∈ spec B) : x i ∈ nonUnitsIn (E i) := by
   have h := (hT.2.2.2.2.2 (E i) hE i).1 le_rfl
   have : x i ∈ spanIn (E i) {x i} := mem_spanIn_singleton_self _
   rw [h] at this; exact this.2
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_coord_div_of_isLocalEquationChart {Ba Bb : Subalgebra Λ K} {xa xb : Fin r → K} (hTa : IsLocalEquationChart G X π E α Ba xa)
     (hTb : IsLocalEquationChart G X π E α Bb xb) {E' : Subalgebra Λ K} (hEa : E' ∈ spec Ba) (hEb : E' ∈ spec Bb) (j : Fin r) :
     IsUnitIn E' (xb j / xa j) := by

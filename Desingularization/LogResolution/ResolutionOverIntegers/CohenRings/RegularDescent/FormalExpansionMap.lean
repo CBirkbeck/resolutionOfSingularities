@@ -120,14 +120,14 @@ theorem mem_span_X_of_constantCoeff_eq_zero {f : MvPowerSeries (Fin n) A} (hf : 
     (fun m => if m i ≠ 0 ∧ ∀ k < i, m k = 0 then coeff m f else 0 : MvPowerSeries (Fin n) A)
   have hg : ∀ i, X i ∣ g i := fun i => X_dvd_iff.2 fun m hm => by
     show (if m i ≠ 0 ∧ ∀ k < i, m k = 0 then coeff m f else 0) = 0
-    rw [if_neg (fun h => h.1 hm)]
+    rw [ite_eq_right (fun h => h.1 hm)]
   have hsum : f = ∑ i, g i := by
     ext m
     rw [map_sum]
     show coeff m f = ∑ i, (if m i ≠ 0 ∧ ∀ k < i, m k = 0 then coeff m f else 0)
     by_cases hm : m = 0
     · subst hm
-      rw [Finset.sum_eq_zero fun i _ => if_neg fun h => h.1 (Finsupp.zero_apply)]
+      rw [Finset.sum_eq_zero fun i _ => ite_eq_right fun h => h.1 (Finsupp.zero_apply)]
       rw [MvPowerSeries.coeff_zero_eq_constantCoeff_apply, hf]
     · have hne : m.support.Nonempty := Finsupp.support_nonempty_iff.2 hm
       have hi0 : m (m.support.min' hne) ≠ 0 := Finsupp.mem_support_iff.1 (Finset.min'_mem _ _)
@@ -135,9 +135,9 @@ theorem mem_span_X_of_constantCoeff_eq_zero {f : MvPowerSeries (Fin n) A} (hf : 
         by_contra h
         exact absurd (Finset.min'_le _ _ (Finsupp.mem_support_iff.2 h)) (not_le.2 hk)
       rw [Finset.sum_eq_single (m.support.min' hne)]
-      · rw [if_pos ⟨hi0, hlt⟩]
+      · rw [ite_eq_left ⟨hi0, hlt⟩]
       · intro i _ hi
-        rw [if_neg]
+        rw [ite_eq_right]
         rintro ⟨h1, h2⟩
         rcases (Finset.min'_le _ _ (Finsupp.mem_support_iff.2 h1)).lt_or_eq with h | h
         · exact hi0 (h2 _ h)

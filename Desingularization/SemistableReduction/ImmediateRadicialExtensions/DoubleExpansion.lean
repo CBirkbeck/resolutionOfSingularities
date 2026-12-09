@@ -73,17 +73,17 @@ theorem coeff_sumVariables_pow (N : ℕ) (e : Option Unit →₀ ℕ) :
       · rintro rfl; simp
       · rintro ⟨h1, h2⟩; rw [eq_single_none_add_single_some e, h1, h2]
     by_cases h : e none = m ∧ e (some ()) = N - m
-    · rw [if_pos (this.2 h), if_pos h, mul_one]
-    · rw [if_neg (fun h' => h (this.1 h')), if_neg h, mul_zero]
+    · rw [ite_eq_left (this.2 h), ite_eq_left h, mul_one]
+    · rw [ite_eq_right (fun h' => h (this.1 h')), ite_eq_right h, mul_zero]
   rw [Finset.sum_congr rfl hm]
   by_cases hN : e none + e (some ()) = N
-  · rw [if_pos hN, Finset.sum_eq_single (e none)]
-    · rw [if_pos ⟨rfl, by omega⟩]
-    · intro b _ hb; rw [if_neg (fun h => hb h.1.symm)]
+  · rw [ite_eq_left hN, Finset.sum_eq_single (e none)]
+    · rw [ite_eq_left ⟨rfl, by omega⟩]
+    · intro b _ hb; rw [ite_eq_right (fun h => hb h.1.symm)]
     · intro h; exfalso; exact h (Finset.mem_range.2 (by omega))
-  · rw [if_neg hN]
+  · rw [ite_eq_right hN]
     exact Finset.sum_eq_zero (fun m hm => by
-      rw [if_neg]; rintro ⟨h1, h2⟩
+      rw [ite_eq_right]; rintro ⟨h1, h2⟩
       have := Finset.mem_range.1 hm; omega)
 
 end
@@ -123,12 +123,12 @@ theorem coeff_taylorSubst_zero_eq_choose_mul (θ : K →ₐ[k] PowerSeries K) (T
   classical
   set N := e none + e (some ())
   rw [taylorSubst, coeff_subst (hasSubst_substSumAndPerturbation (by simp)), finsum_eq_single _ (Finsupp.single none N)]
-  · rw [prod_pow_substSumAndPerturbation_eq_sumVariables_pow _ _ (by simp), coeff_sumVariables_pow, Finsupp.single_eq_same, if_pos rfl,
+  · rw [prod_pow_substSumAndPerturbation_eq_sumVariables_pow _ _ (by simp), coeff_sumVariables_pow, Finsupp.single_eq_same, ite_eq_left rfl,
       coeff_taylorExpansionRingHom, smul_eq_mul]
     simp [hTc, mul_comm, N]
   · intro D hD
     by_cases h : ∀ i, D (some i) = 0
-    · rw [prod_pow_substSumAndPerturbation_eq_sumVariables_pow _ _ h, coeff_sumVariables_pow, if_neg, smul_zero]
+    · rw [prod_pow_substSumAndPerturbation_eq_sumVariables_pow _ _ h, coeff_sumVariables_pow, ite_eq_right, smul_zero]
       intro hN; apply hD
       ext o; cases o <;> simp [h, hN, N]
     · push Not at h
@@ -158,8 +158,8 @@ theorem subst_sub_subst_zero_eq_subst_nonconstantInXPart {ε : Fin n → MvPower
   refine finsum_congr (fun D => ?_)
   rw [coeff_nonconstantInXPart]
   by_cases h : ∀ i, D (some i) = 0
-  · rw [if_pos h, prod_pow_substSumAndPerturbation_eq_sumVariables_pow _ _ h, prod_pow_substSumAndPerturbation_eq_sumVariables_pow _ _ h]; simp
-  · rw [if_neg h]
+  · rw [ite_eq_left h, prod_pow_substSumAndPerturbation_eq_sumVariables_pow _ _ h, prod_pow_substSumAndPerturbation_eq_sumVariables_pow _ _ h]; simp
+  · rw [ite_eq_right h]
     push Not at h
     obtain ⟨i, hi⟩ := h
     rw [prod_pow_substSumAndPerturbation_zero_eq_zero D i hi]; simp

@@ -30,6 +30,7 @@ theorem inFrobeniusSpan_of_pBasis_span {y : Fin n → K}
       rw [e]
       exact inFrobeniusSpan_monomial_mul_pow (p := p) (D := D + 1) (y := y) (fun m => p * (J m : ℕ)) (c J)
 
+omit [CharP K p] hp in
 theorem eq_sum_prod_pow_mul_pow_equiv {ι ι' : Type} [Fintype ι] [Fintype ι'] [DecidableEq ι] [DecidableEq ι'] (e : ι' ≃ ι)
     (z : ι → K) (f : K) (a : (ι → Fin p) → K) (h : f = ∑ I, (∏ i, z i ^ (I i : ℕ)) * a I ^ p) :
     f = ∑ I' : ι' → Fin p, (∏ i', z (e i') ^ (I' i' : ℕ)) * a (fun i => I' (e.symm i)) ^ p := by
@@ -38,6 +39,7 @@ theorem eq_sum_prod_pow_mul_pow_equiv {ι ι' : Type} [Fintype ι] [Fintype ι']
   congr 1
   exact Fintype.prod_equiv e _ _ fun i' => by simp [Equiv.arrowCongr_apply]
 
+omit [CharP K p] hp in
 theorem exists_pBasis_span_of_isPBasis_sum_elim {l m n : ℕ} (hn : n = l + m) (tb : Fin l → K) (y : Fin m → K)
     (hpb : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Sum.elim tb y)) :
     ∃ y' : Fin n → K, ∀ f : K, ∃ a : (Fin n → Fin p) → K, f = ∑ I, (∏ i, y' i ^ (I i : ℕ)) * a I ^ p := by

@@ -9,6 +9,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 namespace RoundIdealPullback
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_restriction_of_mem_tube (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) {z R₁} (h₁ : R₁ ∈ B.space) (d₁ : Desingularization.LogRegularModels.Dominates z R₁) {y}
     (hd : Desingularization.LogRegularModels.Dominates z (y.map i)) {u : B.Point} (hu : u ∈ B.F.tube {z}) : u.HasCenter z ∧ u ∈ B.F.tube B.space ∧
       ∃ w, w ∈ A.F.tube {y} ∧ IsRestriction i u w ∧ ∀ J, Desingularization.LogRegularModels.IsCoherentIdeal A.space J → Desingularization.LogRegularModels.idealNorm B.F.X (pullAlong i A.space J) u = A.idealNorm J w := by
@@ -17,6 +18,7 @@ theorem exists_restriction_of_mem_tube (Fm : CubeTorusBallProperties k) (hc : Is
   obtain ⟨w, hwt, hwr, -, hn, -⟩ := (Fm.cubeProperties A B i Unit _ _ hc).2.2.2.2.2.2.1 u hB
   exact ⟨cz, hB, w, ⟨hwt.1, hwt.2.1, y, rfl, hasCenter_of_isRestriction_of_dominates hwr cz hd⟩, hwr, hn⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_principalIdeal_pow (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i T N) {u : B.Point} (hu : u ∈ B.F.tube B.space) (M : ℕ) :
     Desingularization.LogRegularModels.idealNorm B.F.X (principalIdeal (T ^ M)) u = u.v T ^ M := by
   obtain ⟨-, -, R, hR, cR⟩ := hu
@@ -25,6 +27,7 @@ theorem idealNorm_principalIdeal_pow (L : LocalAlgebraInputs k) (Fm : CubeTorusB
     (Set.singleton_nonempty _) (Set.singleton_subset_iff.2 (pow_mem hT M)) rfl
   rw [hg, toFun_pow (cR.1 hT)]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullAlong_mulIdeal (L : LocalAlgebraInputs k) {R₀} (h₀ : R₀ ∈ A.space) {z : Subalgebra k B.K} (hz : BirationalAlgebra.IsLocalSubalgebra z)
     (hd : Desingularization.LogRegularModels.Dominates z (R₀.map i)) {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : IsPrincipalAt (pullAlong i A.space a) z)
     (hb : IsPrincipalAt (pullAlong i A.space b) z) : IsPrincipalAt (pullAlong i A.space (mulIdeal a b)) z := by
@@ -34,6 +37,7 @@ theorem isPrincipalAt_pullAlong_mulIdeal (L : LocalAlgebraInputs k) {R₀} (h₀
   rw [pullAlong_eq_coe_span, span_pullAlong_mulIdeal L.var A.F.var h₀ hz hd, hf, hg]
   simp only [Desingularization.LogRegularModels.spanIn, span_span, span_mul_span, Set.singleton_mul_singleton]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullback_roundIdeal_of_mem_roundSpace (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) {s₀ H₀ a₀ b₀ c₀ s₁ H₁ a₁ b₁ c₁ : Desingularization.LogRegularModels.IdealSheaf k A.K}
     {V₀ V₁ : Desingularization.LogRegularModels.Model k A.K} {M e₀ e₁ : ℕ} (hc : IsOneVariableCube A B i T N) (r₀ : IsRadiusFunction A s₀ V₀ H₀ a₀ b₀ c₀ M e₀)
     (r₁ : IsRadiusFunction A s₁ V₁ H₁ a₁ b₁ c₁ M e₁) {y} (hy : y ∈ V₁) (pb : IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space b₁) y)
@@ -110,6 +114,7 @@ theorem isPrincipalAt_pullback_roundIdeal_of_mem_roundSpace (L : LocalAlgebraInp
 
 end RoundIdealPullback
 
+omit [Desingularization.PerfectBaseField k] in
 theorem roundCentersAgreeOfSameRadius_of_normCalculus (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) : RoundSpacesAgreeAtCommonPoint k := by
   intro A B i T N s₀ V₀ H₀ a₀ b₀ c₀ s₁ V₁ H₁ a₁ b₁ c₁ M e hc r₀ r₁ y hy pb₀ pc₀ pb₁ pc₁ hn z hz hd
   obtain ⟨hs₀, -, ha₀, hb₀, hc₀⟩ := r₀.st

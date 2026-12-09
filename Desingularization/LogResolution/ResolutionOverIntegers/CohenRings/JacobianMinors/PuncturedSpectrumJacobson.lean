@@ -188,7 +188,7 @@ theorem invertPJacobsonAndDimLeOne_of_puncturedSpectrumJacobson (hJ : PuncturedS
   have hq0 : (M'.comap (C : R0 →+* S)).IsMaximal := by
     rw [← Ideal.mk_ker (I := M'), RingHom.ker_eq_comap_bot, Ideal.comap_comap]
     have := (Ideal.bot_quotient_isMaximal_iff _).mpr hM'
-    exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal' _
+    exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal _
       (MvPolynomial.quotient_mk_comp_C_isIntegral_of_isJacobsonRing M') ⊥
   have := hQ'.1
   have hd : Disjoint (Submonoid.powers (p : MvPolynomial (Fin N) Λ) : Set (MvPolynomial (Fin N) Λ)) Q :=

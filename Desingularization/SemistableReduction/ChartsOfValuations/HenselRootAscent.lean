@@ -13,15 +13,18 @@ variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω �
 
 namespace ChartEnlargement
 
+omit [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] in
 theorem valuation_le_one_of_mem_localizationAtCenterSubalgebra_sup (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) {K : IntermediateField k Ω}
     (C : MonomialChart w K) {θ : Ω} (hθ : w θ ≤ 1) :
     ∀ f ∈ localizationAtCenterSubalgebra w (C.R ⊔ Algebra.adjoin k {θ}), w f ≤ 1 :=
   valuation_le_one_of_mem_localizationAtCenterSubalgebra (valuation_le_one_of_mem_sup_adjoin hw (fun f hf => C.valuation_le_one hf) (by simpa using hθ))
 
+omit [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] in
 theorem localRing_le_localizationAtCenterSubalgebra_sup {K : IntermediateField k Ω} (C : MonomialChart w K) (θ : Ω) :
     C.R ≤ localizationAtCenterSubalgebra w (C.R ⊔ Algebra.adjoin k {θ}) :=
   le_sup_left.trans (le_localizationAtCenterSubalgebra _)
 
+omit [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] in
 theorem mem_localizationAtCenterSubalgebra_sup_adjoin_self {K : IntermediateField k Ω} (C : MonomialChart w K) (θ : Ω) :
     θ ∈ localizationAtCenterSubalgebra w (C.R ⊔ Algebra.adjoin k {θ}) :=
   le_localizationAtCenterSubalgebra _ ((le_sup_right : Algebra.adjoin k {θ} ≤ _) (Algebra.subset_adjoin rfl))
@@ -29,6 +32,7 @@ theorem mem_localizationAtCenterSubalgebra_sup_adjoin_self {K : IntermediateFiel
 end ChartEnlargement
 open Desingularization.SemistableReduction.Charts.ChartEnlargement
 
+omit [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] in
 theorem existsChartOfAdjoinHenselRoot_of_chartsIntegrallyClosed (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) (hE : ChartExtendsSameResidueField k Ω w)
     (hN : ChartsIntegrallyClosed k Ω w) : ExistsChartOfAdjoinHenselRoot k Ω w := by
   intro K K' C G θ₀ θ hK' h

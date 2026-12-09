@@ -121,6 +121,7 @@ theorem isRegularLocalRing_quotient_nonUnitMonomialIdeal [IsNoetherianRing R] (C
     exact (Set.ncard_image_le Set.finite_univ).trans (by simp [Set.ncard_univ])
   exact_mod_cast h1.trans h2
 
+omit [IsLocalRing ↥R] in
 theorem spanFinrank_monoid_eq_monoidRank (C : LogCoordinates R πR) : MonoidAlgebraDimension.spanFinrank C.Q = C.r := by
   have h : Submodule.span ℤ (C.Q : Set (Fin C.r → ℤ)) = ⊤ := by
     apply Submodule.toAddSubgroup_injective

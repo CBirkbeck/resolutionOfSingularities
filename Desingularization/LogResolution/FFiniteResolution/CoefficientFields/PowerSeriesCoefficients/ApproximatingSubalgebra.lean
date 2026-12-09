@@ -380,7 +380,7 @@ theorem exists_eq_mul_unit_of_sub_div_prod_sq_mem (S : Subring Ω) (hw : ∀ y :
   have hc : w (c : Ω) < 1 := by
     show w (x i * (∏ j ∈ Finset.univ.erase i, x j) ^ 2) < 1
     rw [map_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_left (zero_le) hxi (hw ⟨_, hPS⟩)
+    exact (mul_le_of_le_one_right (zero_le) (hw ⟨_, hPS⟩)).trans_lt hxi
   obtain ⟨hinv, hne⟩ := inv_one_add_mul_mem_adicCompletion w S hw hunitS ht c hc
   refine ⟨1 + (c : Ω) * ((t - x i) / (∏ j, x j) ^ 2),
     add_mem_adicCompletion w S (mem_adicCompletion_of_mem w S S.one_mem) (mul_mem_adicCompletion w S hw (mem_adicCompletion_of_mem w S c.2) ht), hne, hinv, ?_⟩
@@ -400,7 +400,7 @@ theorem span_eq_maximalIdeal_of_sub_mem_sq {R : Type*} [CommRing R] [IsLocalRing
   · rw [Ideal.span_le]; rintro _ ⟨i, rfl⟩
     have := Ideal.add_mem _ (hsq (hclose i)) (hzm i)
     rwa [sub_add_cancel] at this
-  · refine Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _) (maximalIdeal_le_jacobson _) ?_
+  · refine Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _) (((maximalIdeal_le_jacobson _)).trans_eq Ideal.jacobson_bot) ?_
     have key : ∀ i, z i ∈ Ideal.span (Set.range u) ⊔ maximalIdeal R • maximalIdeal R := by
       intro i
       have h1 : u i ∈ Ideal.span (Set.range u) := Ideal.subset_span ⟨i, rfl⟩
@@ -436,6 +436,7 @@ def ApproxOutOfMonomialApproximants : Prop :=
 
 variable {p Ω w}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem exists_boundary_eq_mul_unit_of_approx {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} (d : RegularLocalChartData p w κ τ) (t0 : Fin (d.r + d.c + d.s) → Ω)
     (ht : ∀ i, (t0 i - ((Fin.append (Fin.append d.x d.y) d.W i : d.R) : Ω)) / (∏ i, ((d.x i : d.R) : Ω)) ^ 2 ∈
       adicCompletion w d.R.toSubring) (i : Fin d.r) :
@@ -451,6 +452,7 @@ theorem exists_boundary_eq_mul_unit_of_approx {κ : Subfield Ω} {n : ℕ} {τ :
   simp only [Fin.append_left] at h
   exact exists_eq_mul_unit_of_sub_div_prod_sq_mem w d.R.toSubring (regularLocalChartData_valuation_le_one d) (regularLocalChartData_inv_mem_of_valuation_eq_one d) _ (regularLocalChartData_boundaryCoord_mem d) (regularLocalChartData_boundaryCoord_ne_zero d) i hxi _ h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem lt_one_iff_mem_span_approximants {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} {κ' : Subfield Ω} (K : IntermediateField κ' Ω)
     (d : RegularLocalChartData p w κ τ) (hF : CompletionIsRegularInClosure p w K d) (t0 : Fin (d.r + d.c + d.s) → Ω)
     (ht0 : ∀ i, t0 i ∈ adicCompletion w d.R.toSubring)
@@ -494,6 +496,7 @@ theorem lt_one_iff_mem_span_approximants {κ : Subfield Ω} {n : ℕ} {τ : Fin 
     push_cast
     exact hfe.symm
 
+omit [CharP Ω p] in
 theorem pIndependent_residues_of_near_residueCoord {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} {κ' : Subfield Ω} (K : IntermediateField κ' Ω)
     (d : RegularLocalChartData p w κ τ) (hF : CompletionIsRegularInClosure p w K d) (W0 : Fin d.s → Ω) (hW0 : ∀ i, W0 i ∈ adicCompletion w d.R.toSubring)
     (hclose : ∀ i, w (W0 i - ((d.W i : d.R) : Ω)) < 1) :
@@ -575,8 +578,8 @@ theorem aeval_sub_lt_one_of_sub_lt_one (S : Subring Ω) (hw : ∀ y : S, w (y : 
         (MvPolynomial.aeval x P - MvPolynomial.aeval y P) * x i + MvPolynomial.aeval y P * (x i - y i) := by ring
     rw [e]
     refine w.map_add_lt ?_ ?_ <;> rw [map_mul]
-    · exact mul_lt_one_of_nonneg_of_lt_one_left zero_le hP.2.2 (valuation_le_one_of_mem_adicCompletion w S hw (hx i))
-    · exact mul_lt_one_of_nonneg_of_lt_one_right (valuation_le_one_of_mem_adicCompletion w S hw hP.2.1) zero_le (hxy i)
+    · exact (mul_le_of_le_one_right zero_le (valuation_le_one_of_mem_adicCompletion w S hw (hx i))).trans_lt hP.2.2
+    · exact (mul_le_of_le_one_left zero_le (valuation_le_one_of_mem_adicCompletion w S hw hP.2.1)).trans_lt (hxy i)
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ValuationApproximation
 
@@ -749,7 +752,7 @@ theorem existsApproximatingSubalgebra_of_residueGenerators_pBasis (h7 : ExistsRe
     rw [map_div₀, map_mul, hQ1, hValOne, mul_one, div_one]
     refine w.map_add_lt ?_ ?_ <;> rw [map_mul]
     · rw [hValOne, mul_one, Valuation.map_sub_swap]; exact hPc
-    · exact mul_lt_one_of_nonneg_of_lt_one_right (valuation_le_one_of_mem_adicCompletion w _ (regularLocalChartData_valuation_le_one d) hP0) zero_le hQc
+    · exact (mul_le_of_le_one_left zero_le (valuation_le_one_of_mem_adicCompletion w _ (regularLocalChartData_valuation_le_one d) hP0)).trans_lt hQc
   refine ⟨A, m', j, fun i => t0 (Fin.castAdd d.s i), fun i => t0 (Fin.natAdd (d.r + d.c) i), hAfg, le_sup_left,
     hm'A, hmono, hAT, hAN, h7', fun i => ht0A _, fun i => ht0A _, exists_boundary_eq_mul_unit_of_approx d (fun i => (t0 i : Ω)) htclose,
     lt_one_iff_mem_span_approximants K d hF (fun i => (t0 i : Ω)) hthat htclose,
@@ -803,6 +806,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem existsResidueGenerators : ExistsResidueGenerators p Ω w := by
   intro κ n τ d
   have : IsLocalRing d.R := d.reg.toIsLocalRing
@@ -860,7 +864,7 @@ theorem existsResidueGenerators : ExistsResidueGenerators p Ω w := by
     rw [map_div₀, map_mul, ht1, hValOne, mul_one, div_one]
     refine w.map_add_lt ?_ ?_ <;> rw [map_mul]
     · rw [hValOne, mul_one, Valuation.map_sub_swap]; exact hP
-    · exact mul_lt_one_of_nonneg_of_lt_one_right hP0 zero_le hQ
+    · exact (mul_le_of_le_one_left zero_le hP0).trans_lt hQ
 
 theorem existsApproximatingSubalgebra_of_pBasis_monomialDen (h13 : ApproximantsArePBasis p Ω w) (h16 : ExistsMonomialPPowerDenominator p Ω w) : ExistsApproximatingSubalgebra p Ω w :=
   existsApproximatingSubalgebra_of_residueGenerators_pBasis existsResidueGenerators h13 h16

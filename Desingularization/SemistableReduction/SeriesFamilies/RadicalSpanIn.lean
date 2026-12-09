@@ -70,7 +70,7 @@ theorem mul_mem_spanIn_image {R : Subalgebra k K} {S : Set K} (c : K) {x : K} (h
 theorem spanIn_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') (S : Set K) :
     Desingularization.LogRegularModels.spanIn R' (Desingularization.LogRegularModels.spanIn R S) = Desingularization.LogRegularModels.spanIn R' S :=
   Set.Subset.antisymm (spanIn_subset_spanIn_of_subset le_rfl (spanIn_subset_spanIn_of_subset h subset_spanIn))
-    (spanIn_subset_spanIn_of_subset le_rfl (fun x hx => subset_spanIn (subset_spanIn hx)))
+    (spanIn_subset_spanIn_of_subset le_rfl (fun _ hx => subset_spanIn (subset_spanIn hx)))
 
 theorem rad_mono {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : Desingularization.LogRegularModels.radical R S ⊆ Desingularization.LogRegularModels.radical R' S :=
   fun _ hf => ⟨h hf.1, hf.2.choose, spanIn_subset_spanIn_of_subset h subset_spanIn hf.2.choose_spec⟩

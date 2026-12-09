@@ -32,6 +32,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {Vp : PerfectCompleteValuation p O} {j : ℕ} (F : EquivariantBoundaryVariety Λ K j) {m : ℕ} {t : Fin m → Λ} (om : UntiltPointRel Vp Λ K t)
 variable (stab : PointSpace Λ K → IdealSheaf Λ K → Prop) (eqv : PointSpace Λ K → Prop)
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerInvariants.windowHypotheses_congr {V : PointSpace Λ K} {T T' : IdealSheaf Λ K} {r₀ : ℕ} (h : ∀ R ∈ V, T R = T' R)
     (hw : WindowHypotheses (p := p) F eqv V T r₀) : WindowHypotheses (p := p) F eqv V T' r₀ := by
   obtain ⟨h1, h2, h3, h4, h5, ⟨hI, hInv, hm⟩, hr, h8⟩ := hw

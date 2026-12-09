@@ -9,7 +9,7 @@ def closedUnitBall : Subring E where
   mul_mem' {a b} ha hb := by
     show ‖a * b‖ ≤ 1
     rw [norm_mul]
-    exact mul_le_one₀ ha (norm_nonneg _) hb
+    exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans hb
   one_mem' := by simp
   add_mem' {a b} ha hb := (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
   zero_mem' := by simp
@@ -68,7 +68,7 @@ theorem norm_derivative_coeff_le_one {P : Polynomial E} (hP : ∀ i, ‖P.coeff 
   have : ‖((i : E) + 1)‖ ≤ 1 := by
     have := IsUltrametricDist.norm_natCast_le_one E (i + 1)
     simpa using this
-  exact mul_le_one₀ (hP _) (norm_nonneg _) this
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hP _)).trans this
 
 theorem norm_eval_sub_eval_le {P : Polynomial E} (hP : ∀ i, ‖P.coeff i‖ ≤ 1) {x y : E} (hx : ‖x‖ ≤ 1)
     (hy : ‖y‖ ≤ 1) : ‖P.eval y - P.eval x‖ ≤ ‖y - x‖ := by
@@ -82,13 +82,15 @@ theorem norm_eval_sub_eval_le {P : Polynomial E} (hP : ∀ i, ‖P.coeff i‖ �
   refine mul_le_of_le_one_right (norm_nonneg _) ?_
   refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le h1 ?_)
   rw [norm_mul]
-  exact mul_le_one₀ hc (norm_nonneg _) hh
+  exact (mul_le_of_le_one_left (norm_nonneg _) hc).trans hh
 
+omit [IsUltrametricDist E] in
 theorem eval_mem (C : Subring E) {P : Polynomial E} (hP : ∀ i, P.coeff i ∈ C) {x : E}
     (hx : x ∈ C) : P.eval x ∈ C := by
   rw [Polynomial.eval_eq_sum_range]
   exact C.sum_mem fun i _ => C.mul_mem (hP i) (C.pow_mem hx i)
 
+omit [IsUltrametricDist E] in
 theorem derivative_coeff_mem (C : Subring E) {P : Polynomial E} (hP : ∀ i, P.coeff i ∈ C) (i : ℕ) :
     P.derivative.coeff i ∈ C := by
   rw [Polynomial.coeff_derivative]

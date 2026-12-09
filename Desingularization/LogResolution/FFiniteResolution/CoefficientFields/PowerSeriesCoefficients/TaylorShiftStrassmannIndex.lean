@@ -187,7 +187,7 @@ theorem exists_taylorShift_isStrassmannIndex (hc : ThickLocalUniformization.IsCo
     push Not at h
     refine hψ (valuationHasSum_unique w hsum fun ε hε => ⟨0, fun N _ => ?_⟩)
     simpa [h] using hε
-  have hf0 : 0 < w (Ψ' i0) * w U ^ i0 := mul_pos (by simpa [zero_lt_iff] using hi0) (pow_pos hU0 _)
+  have hf0 : 0 < w (Ψ' i0) * w U ^ i0 := mul_pos (by simpa [pos_iff_ne_zero] using hi0) (pow_pos hU0 _)
   have htail' : ∀ ε : ℝ≥0, 0 < ε → ∃ J, ∀ i, J ≤ i → w (Ψ' i) * w U ^ i < ε := fun ε hε => by
     obtain ⟨J, hJ⟩ := htail ε hε
     exact ⟨J, fun i hi => (mul_le_mul' (hle i) le_rfl).trans_lt (hJ i hi)⟩
@@ -195,7 +195,7 @@ theorem exists_taylorShift_isStrassmannIndex (hc : ThickLocalUniformization.IsCo
   obtain ⟨k, hk0, hk1, hk2⟩ := Desingularization.LogResolution.GoodCharts.LastDominantIndex.exists_last_index_of_max (fun i => w (Ψ' i) * w U ^ i) i0 N hf0 hN
   have hM0 : 0 < M := by
     refine lt_of_lt_of_le ?_ (hle i0)
-    simpa [zero_lt_iff] using hi0
+    simpa [pos_iff_ne_zero] using hi0
   refine ⟨Ψ', k, hmem, hsum, ⟨fun h => by simp [h] at hk0, hk1, hk2, htail'⟩, fun i hi b hb => ?_⟩
   have hlt : w (Ψ' i) < M := by
     refine lt_of_le_of_ne (hle i) fun h => ?_
@@ -238,7 +238,7 @@ theorem reexpansionReductionOrderOfLink_false : ReexpansionReductionOrderOfLink.
     rw [Valuation.zero_iff] at h0
     rw [h0] at htr
     exact htr isAlgebraic_zero
-  have hz : rc.ζ = rc.c2 + nextCoord σ.toUniformizationState rc := by rw [nextCoord, if_neg (by simp [hf])]; ring
+  have hz : rc.ζ = rc.c2 + nextCoord σ.toUniformizationState rc := by rw [nextCoord, ite_eq_right (by simp [hf])]; ring
   refine exists_taylorShift_isStrassmannIndex w hΩ ch.ambientSubring Ψζ (fun t => ClosedBallIdeal.adicCompletion_mono w hle (hmem t))
     (fun N => (hpk N).imp fun t₀ h t ht => isAdicLimitInPow_mono w hle (h t ht)) hζ hc2 (ExchangeNextChart.valuation_le_one_of_mem_ambientSubring ch hc2) hz hU0
     (valuation_nextCoord_lt_one σ j a rc hHy.2.2) hsum hψ fun t => ?_

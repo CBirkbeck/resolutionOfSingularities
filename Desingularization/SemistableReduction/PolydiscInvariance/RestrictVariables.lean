@@ -73,7 +73,7 @@ theorem restrictVariables_C {e' : ι → σ'} (he' : Function.Injective e') (x :
   rw [coeff_restrictVariables, coeff_C, coeff_C]
   by_cases hn : n = 0
   · subst hn; simp
-  · rw [if_neg hn, if_neg (fun h => hn ((mapDomain_eq_zero_iff he' n).1 h))]
+  · rw [ite_eq_right hn, ite_eq_right (fun h => hn ((mapDomain_eq_zero_iff he' n).1 h))]
 
 theorem restrictVariables_one {e' : ι → σ'} (he' : Function.Injective e') :
     restrictVariables e' (1 : MvPowerSeries σ' K') = 1 := by
@@ -87,7 +87,7 @@ theorem restrictVariables_X {e' : ι → σ'} (he' : Function.Injective e') (a :
   rw [coeff_restrictVariables, coeff_X, coeff_X]
   by_cases hn : n = Finsupp.single a 1
   · subst hn; simp [Finsupp.mapDomain_single]
-  · rw [if_neg hn, if_neg]
+  · rw [ite_eq_right hn, ite_eq_right]
     intro h
     apply hn
     apply Finsupp.mapDomain_injective he'
@@ -112,14 +112,14 @@ theorem coeff_rename_mapDomain {K : Type u} [Field K] {σ σ' : Type} {e : σ �
   have h : ∃ d₀ : σ →₀ ℕ, Finsupp.mapDomain e d₀ = Finsupp.mapDomain e d := ⟨d, rfl⟩
   rw [coeff_apply]
   dsimp only [Desingularization.SemistableReduction.BallFamilies.rename]
-  rw [dif_pos h, Finsupp.mapDomain_injective he h.choose_spec]
+  rw [dite_eq_left h, Finsupp.mapDomain_injective he h.choose_spec]
 
 theorem coeff_rename_eq_zero_of_not_mem_range_mapDomain {K : Type u} [Field K] {σ σ' : Type} (e : σ → σ')
     (F : MvPowerSeries σ K) (d : σ' →₀ ℕ) (hd : ¬ ∃ d₀ : σ →₀ ℕ, Finsupp.mapDomain e d₀ = d) :
     coeff d (Desingularization.SemistableReduction.BallFamilies.rename e F) = 0 := by
   rw [coeff_apply]
   dsimp only [Desingularization.SemistableReduction.BallFamilies.rename]
-  rw [dif_neg hd]
+  rw [dite_eq_right hd]
 
 theorem exists_seriesAlgHom_coeff_eq_coeff_mapDomain {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
     (i : K →ₐ[k] K') {ι : Type} (v : ι → K') {σ σ' : Type}
@@ -139,10 +139,10 @@ theorem exists_seriesAlgHom_coeff_eq_coeff_mapDomain {k K K' : Type u} [Field k]
     rw [coeff_restrictVariables, coeff_C]
     by_cases hn : n = 0
     · subst hn
-      rw [if_pos rfl, Finsupp.mapDomain_zero, ← Finsupp.mapDomain_zero (f := e) (M := ℕ),
+      rw [ite_eq_left rfl, Finsupp.mapDomain_zero, ← Finsupp.mapDomain_zero (f := e) (M := ℕ),
         coeff_rename_mapDomain he, coeff_map, coeff_zero_eq_constantCoeff_apply, hτ0]
       rfl
-    · rw [if_neg hn]
+    · rw [ite_eq_right hn]
       apply coeff_rename_eq_zero_of_not_mem_range_mapDomain
       rintro ⟨d₀, hd₀⟩
       obtain ⟨a, ha⟩ := Finsupp.ne_iff.mp hn

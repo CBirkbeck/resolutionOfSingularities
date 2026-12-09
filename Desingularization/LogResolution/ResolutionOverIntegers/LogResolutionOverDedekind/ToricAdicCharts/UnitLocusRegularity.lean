@@ -36,7 +36,7 @@ theorem isFreeModuloUnits_of_isPrimeSpanIn {u : Subalgebra k K} {r n : ℕ} {Q :
     (hpr : ∀ i, IsPrimeSpanIn u (unitMonomial e (t i))) (hna : ∀ i i', i ≠ i' → unitMonomial e (t i) ∉ spanIn u {unitMonomial e (t i')}) :
     IsFreeModuloUnits u Q e t := by
   have hEn : ∀ i, unitMonomial e (t i) ∈ nonUnitsIn u := fun i => ⟨hEu _ (ht i), fun hU' => by
-    have := hφu i (t i) (ht i) hU'; rw [hδ i i, if_pos rfl] at this; exact one_ne_zero this⟩
+    have := hφu i (t i) (ht i) hU'; rw [hδ i i, ite_eq_left rfl] at this; exact one_ne_zero this⟩
   refine ⟨ht, hEn, fun a ha => ?_, fun c c' b b' hb hb' heq => ?_⟩
   · obtain ⟨c, f₁, f₂, -, -, hu₁, hu₂, hsum⟩ := hdec a ha
     refine ⟨f₁ - f₂, ?_, c, ?_⟩

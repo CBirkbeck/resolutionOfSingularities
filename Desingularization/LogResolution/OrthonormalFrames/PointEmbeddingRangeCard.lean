@@ -7,6 +7,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K} {S₀ : TangentModelData p ι t j} {hj : j ≤ n} {w₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
   {E : BigIsometricExtension k P} {L : FieldTower S₀ hj w₀ E}
 
+omit [IsUltrametricDist P] in
 theorem cardLtResidueField_range_pointEmbedding (Y : TaylorData L) : Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range L.η) := by
   have hsub : Set.range L.η ⊆ (L.KK : Set E.Q) := by
     rintro _ ⟨h, rfl⟩

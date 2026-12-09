@@ -23,7 +23,7 @@ theorem existsTowerDatumAdaptedToAffine : ExistsTowerDatumAdaptedToAffine.{u} :=
   obtain ⟨hEx, hLo, θW, hθW, z₀, hz₀, hN⟩ := wordsHoldForAll k Ω κg p hB K hV N a hG n FF nA ℓA hℓ e Θ Θi TH Lt
   obtain ⟨C₁, hDen, hSees, hEps⟩ := exists_valuationChart_hasMonomialDenominators hw hE hF hA S₁ hS₁ (max_lt hθ₀ hθW)
   obtain ⟨θ', hθ'1, hθ'2⟩ := exists_between hEps
-  haveI : Fact (C₁.IsCenterOfFiniteType κg) := ⟨isCenterOfFiniteType_of_hasMonomialDenominators hA hDen⟩
+  have : Fact (C₁.IsCenterOfFiniteType κg) := ⟨isCenterOfFiniteType_of_hasMonomialDenominators hA hDen⟩
   have hLarge : HasIsometricGaussPoints k (adjoinValuation K a) Ω := LeadingTermTrivialLetterExtends.hasIsometricGaussPoints_of_isLargeHahnField hB (adjoinTuple K a) (hK.2.adjoinTuple a)
   have hdense : ∀ x y : ℝ≥0, x < y → y ≤ 1 → ∃ r : adjoinTuple K a, x < adjoinValuation K a r ∧ adjoinValuation K a r < y := by
     intro x y hxy hy

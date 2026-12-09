@@ -7,6 +7,7 @@ variable (hQ : IsQuasiRegular x ⊥ Finset.univ)
   (hK : ∀ (I : Ideal A) (g : A), (∀ n, g ∈ I ⊔ monomialDegreeIdeal x Finset.univ n) → g ∈ I)
 include hQ hK
 
+omit [DecidableEq ι] in
 theorem mem_monomialIdeal_inter {E F : Set (ι → ℕ)} (hE : IsUpperSet E) (hF : IsUpperSet F) {g : A} (hgE : g ∈ monomialIdeal x E)
     (hgF : g ∈ monomialIdeal x F) : g ∈ monomialIdeal x (E ∩ F) := by
   classical
@@ -40,6 +41,7 @@ theorem mem_monomialIdeal_inter {E F : Set (ι → ℕ)} (hE : IsUpperSet E) (hF
     exact add_mem (Submodule.mem_sup_left hu) (add_mem (add_mem (Submodule.mem_sup_left h1)
       (Submodule.mem_sup_right h2)) (Submodule.mem_sup_right (monomialIdeal_le_monomialDegreeIdeal x E _ hv)))
 
+omit [DecidableEq ι] in
 theorem mem_monomialIdeal_preimage_add_of_monomial_mul_mem {E : Set (ι → ℕ)} (hE : IsUpperSet E) (b : ι → ℕ) {g : A} (hg : monomial x b * g ∈ monomialIdeal x E) :
     g ∈ monomialIdeal x {a | a + b ∈ E} := by
   classical

@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem of_monomialMemIntegralClosure (hMonomialMemIntegralClosure : MonomialMemIntegralClosure k) (hEU : StrictStableIdealExtends k) (hCL : ChainLiftsToBlowup k) (hStabilityProperties : StabilityProperties k)
     (hLL : LogBlowupPreservesLogRegular k) (hGO : GoodLocusIsOpen k) (hMM : TaylorCoeffIdealMonomial k) (hMS : MonomialIdealSeen k) (hB : BirationalSubalgebras.SubalgebraSpecProperties k)
     (hV : BirationalSubalgebras.VarietyProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (hNormalizedBlowupProperties : BirationalSubalgebras.NormalizedBlowupProperties k) (hM : BirationalSubalgebras.ModelProperties k) (hPt : BirationalSubalgebras.ValuativePointProperties k)

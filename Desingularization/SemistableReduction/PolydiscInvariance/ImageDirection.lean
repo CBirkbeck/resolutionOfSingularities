@@ -20,7 +20,7 @@ theorem transportToImage_eq_of_coordinate [Desingularization.PerfectBaseField k]
   rw [transportToImage_apply, hf', hax.2 i]
   by_cases h : i = l
   · subst h
-    simp only [if_true]
+    simp only [ite_true]
     rcases i with i | i | i
     · have hne : n = f := by
         apply Subtype.ext; rw [hn, hf]; rfl
@@ -40,7 +40,7 @@ theorem transportToImage_eq_of_coordinate [Desingularization.PerfectBaseField k]
       change MvPowerSeries.map _ (MvPowerSeries.C (C.coord (Sum.inr (Sum.inr i))) + X ()) = _
       rw [map_add, MvPowerSeries.map_C, MvPowerSeries.map_X, hfe, map_one, one_mul]
       rfl
-  · simp only [h, if_false, add_zero]
+  · simp only [h, ite_false, add_zero]
     rw [MvPowerSeries.map_C, hfe]
     rfl
 

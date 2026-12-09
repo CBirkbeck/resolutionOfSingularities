@@ -33,9 +33,9 @@ theorem coeff_sum_C_mul_X_pow_single {R : Type*} [CommRing R] {N : ℕ} (j : Fin
   classical
   rw [MvPolynomial.coeff_sum]
   rw [Finset.sum_eq_single e0]
-  · rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow, if_pos rfl, mul_one]
+  · rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow, ite_eq_left rfl, mul_one]
   · intro e _ hne
-    rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow, if_neg, mul_zero]
+    rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow, ite_eq_right, mul_zero]
     intro h
     exact hne (Finsupp.single_injective j h)
   · intro h; exact absurd (Finset.mem_range.2 he) h
@@ -98,9 +98,9 @@ theorem norm_map_scaledCoeff_le_norm_map [CompleteSpace Ω] [IsAlgClosed Ω] [De
     rw [map_mul, map_mul, map_pow] at this
     rw [mul_pow]
     linear_combination (b j ^ e) * this
-  try rw [← hZq] at e2
-  try rw [← hA] at e2
-  try rw [← hXq] at e2
+  rw [← hZq] at e2
+  rw [← hA] at e2
+  rw [← hXq] at e2
   simp only [hge] at e2
   rw [← Finset.mul_sum] at e2
   set Sg := ∑ e ∈ Finset.range E, Q ⟨z ^ e * d e / ν, hg e⟩ * b j ^ e with hSg

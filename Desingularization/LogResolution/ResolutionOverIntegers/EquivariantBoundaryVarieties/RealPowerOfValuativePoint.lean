@@ -21,6 +21,7 @@ noncomputable def rpowPoint (w : LocalSeminorm k K) (t : ℝ) (ht : 0 < t) : Loc
   triv c := Real.rpow_le_one (w.nonneg _) (w.triv c) ht.le
   supp x hx := by rw [Real.rpow_eq_zero (w.nonneg x) ht.ne']; exact w.supp x hx
 
+omit [FaithfulSMul k K] in
 theorem rpowPoint_isCentredAt_iff (w : LocalSeminorm k K) (t : ℝ) (ht : 0 < t) (R : Subalgebra k K) :
     (rpowPoint w t ht).IsCentredAt R ↔ w.IsCentredAt R := by
   have kle : ∀ x, w.v x ^ t ≤ 1 ↔ w.v x ≤ 1 := fun x => by
@@ -40,6 +41,7 @@ theorem rpowPoint_isCentredAt_iff (w : LocalSeminorm k K) (t : ℝ) (ht : 0 < t)
     have := h2 f hf
     exact ⟨(kle f).2 this.1, (klt f).trans this.2⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isRpow_idealNorm_rpow (w : LocalSeminorm k K) (t : ℝ) (ht : 0 < t) : ∃ w', IsRpow w w' t ∧
     (∀ R, w'.IsCentredAt R ↔ w.IsCentredAt R) ∧ ∀ W J, IsNormalVariety W → IsCoherentIdeal W J → idealNorm W J w' = idealNorm W J w ^ t := by
   refine ⟨rpowPoint w t ht, ⟨rfl, fun _ => rfl⟩, rpowPoint_isCentredAt_iff w t ht, fun W J hW hJ => ?_⟩
@@ -54,12 +56,13 @@ theorem exists_isRpow_idealNorm_rpow (w : LocalSeminorm k K) (t : ℝ) (ht : 0 <
       unfold idealNorm
       have : {s | ∃ R ∈ W, w₀.IsCentredAt R ∧ ∃ f ∈ J R, s = w₀.v f} = ∅ := by
         ext s
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
         rintro ⟨R, hR, c, -⟩
         exact h ⟨R, hR, hw₀ R c⟩
       rw [this, Real.sSup_empty]
     rw [e1 _ fun R c => (rpowPoint_isCentredAt_iff w t ht R).1 c, e1 w fun _ c => c, Real.zero_rpow ht.ne']
 
+omit [FaithfulSMul k K] in
 theorem mem_iff_not_isUnitIn_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) (a : A) :
     a ∈ p ↔ ¬ IsUnitIn (localizationAt A p) (a : K) := by
   constructor
@@ -76,6 +79,7 @@ theorem mem_iff_not_isUnitIn_localizationAt {A : Subalgebra k K} {p : Ideal A} (
     by_contra ha
     exact hn (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.PointLocalization.isUnitIn_localizationAt_of_not_mem ha)
 
+omit [FaithfulSMul k K] in
 theorem ext_of_toFun_eq_on {w w' : LocalSeminorm k K} {A : Subalgebra k K} (h : w.R ∈ spec A) (h' : w'.R ∈ spec A)
     (hv : ∀ f ∈ A, w.v f = w'.v f) : w = w' := by
   obtain ⟨p, hp, e⟩ := h

@@ -19,6 +19,7 @@ lemma LowCoeffsNormLtOne.add {M : ℕ} {x y : PowerSeries P} (hx : LowCoeffsNorm
   rw [map_add]
   exact norm_add_lt_one (hx n hn) (hy n hn)
 
+omit [IsUltrametricDist P] in
 lemma lowCoeffsNormLtOne_zero (M : ℕ) : LowCoeffsNormLtOne M (0 : PowerSeries P) := fun n _ => by simp
 
 lemma LowCoeffsNormLtOne.sum {M : ℕ} {ι : Type*} (s : Finset ι) {x : ι → PowerSeries P}
@@ -47,6 +48,7 @@ lemma lowCoeffsNormLtOne_mul {M : ℕ} {u s : PowerSeries P} (hu : HasIntegralCo
           mul_le_mul_of_nonneg_right (hu _) (norm_nonneg _)
       _ < 1 := by rw [one_mul]; exact hsM _ (by omega)
 
+omit [IsUltrametricDist P] in
 lemma reductionOrder_eq_top_of_forall_lowCoeffsNormLtOne {x : PowerSeries P} (h : ∀ M, LowCoeffsNormLtOne M x) : reductionOrder x = ⊤ :=
   reductionOrder_eq_top_iff.2 fun n => h (n + 1) n (by omega)
 
@@ -56,7 +58,7 @@ variable {p : ℕ} (hq : IsQuotientPolydisc p w) (hU0 : ∀ m, PowerSeries.const
   (hU : ∀ m, HasIntegralCoeffs (U m)) (hr : PowApproxByPullback w q c) (hc : c < 1)
 include hq hU0 hU hr hc
 
-lemma lineRestriction_subst (hq1 : 1 ≤ q) {g : PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) :
+lemma lineRestriction_subst (_ : 1 ≤ q) {g : PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) :
     IsCloseCoeffwise (lineRestriction w U q c (subst w g)) ((subst U g) ^ q) := by
   have hw := hasIntegralCoeffs_and_constantCoeff_eq_zero_of_isQuotientPolydisc hq
   obtain ⟨i1, b1⟩ := hasIntegralCoeffs_chosenPowApprox_and_supNorm_sub_le hr (hasIntegralCoeffs_subst hw hg)
@@ -77,6 +79,7 @@ lemma lineRestriction_zero (hq1 : 1 ≤ q) : IsCloseCoeffwise (lineRestriction w
   have := lineRestriction_C hq hU0 hU hr hc hq1 (a := 0) (by simp)
   rwa [map_zero, zero_pow (by omega), map_zero] at this
 
+omit hU in
 lemma one_le_norm_constantCoeff_lineRestriction_iff (hq1 : 1 ≤ q) {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) :
     1 ≤ ‖PowerSeries.constantCoeff (lineRestriction w U q c f)‖ ↔ ‖constantCoeff f‖ = 1 := by
   have hw := hasIntegralCoeffs_and_constantCoeff_eq_zero_of_isQuotientPolydisc hq

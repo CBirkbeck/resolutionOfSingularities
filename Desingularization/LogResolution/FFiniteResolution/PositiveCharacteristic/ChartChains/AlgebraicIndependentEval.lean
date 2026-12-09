@@ -53,10 +53,10 @@ theorem exists_eq_eval₂_div_eval₂ (i : K →ₐ[k] K') (v : ι → K') (hV :
 theorem exists_algHom_apply_eq_of_isPureTranscendentalBy (ic : K →ₐ[k] Kc) (μ : ι → Kc) (i₁ : K →ₐ[k] K') (w : ι → K') (hc : IsPureTranscendentalBy ic μ)
     (hw : AlgebraicIndependent i₁.fieldRange w) :
     ∃ κ : Kc →ₐ[k] K', (∀ f, κ (ic f) = i₁ f) ∧ ∀ b, κ (μ b) = w b := by
-  letI : Algebra (MvPolynomial ι K) Kc := (MvPolynomial.eval₂Hom (ic : K →+* Kc) μ).toAlgebra
+  let : Algebra (MvPolynomial ι K) Kc := (MvPolynomial.eval₂Hom (ic : K →+* Kc) μ).toAlgebra
   have hinj := injective_eval₂Hom_of_algebraicIndependent ic μ hc.1
-  haveI : FaithfulSMul (MvPolynomial ι K) Kc := (faithfulSMul_iff_algebraMap_injective _ _).2 hinj
-  haveI : IsFractionRing (MvPolynomial ι K) Kc := IsFractionRing.of_field _ Kc (fun z => by
+  have : FaithfulSMul (MvPolynomial ι K) Kc := (faithfulSMul_iff_algebraMap_injective _ _).2 hinj
+  have : IsFractionRing (MvPolynomial ι K) Kc := IsFractionRing.of_field _ Kc (fun z => by
     obtain ⟨P, Q, h⟩ := exists_eq_eval₂_div_eval₂ ic μ hc z
     exact ⟨P, Q, h⟩)
   have hg := injective_eval₂Hom_of_algebraicIndependent i₁ w hw

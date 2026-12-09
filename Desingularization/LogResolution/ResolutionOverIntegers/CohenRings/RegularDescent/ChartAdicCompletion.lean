@@ -117,7 +117,7 @@ theorem mem_span_monomial_pow_iff (m : ℕ) (z : S ⧸ Ideal.span {C.definingEqu
 
 theorem isAdicComplete_quotient_definingEquation :
     IsAdicComplete (Ideal.span {Ideal.Quotient.mk (Ideal.span {C.definingEquation p}) C.monomial}) (S ⧸ Ideal.span {C.definingEquation p}) := by
-  haveI := C.noeth
+  have := C.noeth
   have h1 := isAdicComplete_map_quotient _ C.complete (Ideal.span {C.definingEquation p})
   have e : (Ideal.span {(p : S), ∏ i, C.τ (MvPolynomial.X i) ^ C.α i}).map
       (Ideal.Quotient.mk (Ideal.span {C.definingEquation p})) = Ideal.span {Ideal.Quotient.mk (Ideal.span {C.definingEquation p}) C.monomial} := by

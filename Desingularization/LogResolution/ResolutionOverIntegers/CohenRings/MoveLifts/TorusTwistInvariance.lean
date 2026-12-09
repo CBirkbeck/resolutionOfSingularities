@@ -46,6 +46,7 @@ theorem v_constantCoeff_monomial_eq_of_teichmuller_twist (V : PerfectCompleteVal
   refine Finset.prod_congr rfl (fun i _ => ?_)
   rw [e i, Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.HasEqualReductionsIffTorusTwist.constantCoeff_teichmuller_mul, map_mul, v_coe_unit, one_mul]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_homogeneous_sub_mem_completionIdeal_pow (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) {J : ℕ} (𝒢 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GradedChart C J) (M : ℕ) (s : S) :
     ∃ s₀ ∈ ⨆ u, 𝒢.𝒜 u, s - s₀ ∈ C.completionIdeal ^ M := by
   let _ := 𝒢.graded M
@@ -64,6 +65,7 @@ theorem exists_homogeneous_sub_mem_completionIdeal_pow (C : Desingularization.Lo
   obtain ⟨s₀, hs₀, e⟩ := key (Ideal.Quotient.mk _ s)
   exact ⟨s₀, hs₀, Ideal.Quotient.eq.mp e.symm⟩
 
+omit [PerfectRing O p] in
 theorem constantCoeff_mem_span_monomial_pow_of_mem_pow (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (k : S →+* WittVector p O) (M : ℕ) {r : S} (hr : r ∈ C.completionIdeal ^ M) :
     WittVector.constantCoeff (k r) ∈ Ideal.span {WittVector.constantCoeff (k C.monomial) ^ M} := by
   set f : S →+* O := (WittVector.constantCoeff : WittVector p O →+* O).comp k with hf

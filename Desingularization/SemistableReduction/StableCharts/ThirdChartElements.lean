@@ -77,7 +77,7 @@ theorem isMonomial_extendedEmbedding_secondChartVarElem (Z : LaterGaussExtension
 theorem norm_apply_eq_norm_secondChart_monomialCoordinates (hB : LargeField k Ω) (hc : CompleteSpace Ω) (hΩ : IsAlgClosed Ω) (hk : Desingularization.PerfectBaseField k)
     {Z : LaterGaussExtension Y} {j : Fin Z.m} (hj : Z.r j = Y.ru) {c : Fin X.e → Polynomial k}
     {ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω} (hϑ : IsSpecializationMap Z j c ϑ) (i : Fin X.C₂.r) (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (hf : (f : Ω) = X.C₂.x i) : ‖ϑ f‖ = ‖X.C₂.x i‖ := by
-  haveI := hc; haveI := hΩ
+  have := hc; have := hΩ
   let b3 : chartSubring X.C₃ := ⟨⟨X.C₂.x i, secondChart_monomialCoordinates_mem i⟩, secondChart_monomialCoordinates_mem_thirdChart i⟩
   let b' : chartSubring X.C₄ := ⟨b3, X.h₄.le.1.1 b3.2⟩
   obtain ⟨y, hy, hT⟩ := X.h₄.unit b3 b' rfl ((X.h₃ true).le.2 i)

@@ -7,11 +7,13 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self (hV : BirationalAlgebra.NormalVarietyProperties k) {K : Type u} [Field K] [Algebra k K] {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) :
     Desingularization.LogRegularModels.IsOpenSubspace W W := ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_localization_frame_normalizedBlowup (hE : ExistsLocalization k) (hN : BirationalAlgebra.NormalizedBlowupChartDescription k) (hV : BirationalAlgebra.NormalVarietyProperties k) (A : LocalizedFrame k) (J : Desingularization.LogRegularModels.IdealSheaf k A.K) (hJ : A.IsStable J) :
-    ∃ (F' : Desingularization.LogRegularModels.TorusInvariantPair k A.K A.j) (c' : PresentationChain F' F'.X) (pp : IsPrincipalUniformizer F'), F'.X = Desingularization.LogRegularModels.normalizedBlowup A.space J ∧
+    ∃ (F' : Desingularization.LogRegularModels.TorusInvariantPair k A.K A.j) (c' : PresentationChain F' F'.X) (_ : IsPrincipalUniformizer F'), F'.X = Desingularization.LogRegularModels.normalizedBlowup A.space J ∧
       Cubes.IsFrameLocalization A.F F' A.c c' J := by
   have hv := hN.var A.F.var hJ.1.1
   obtain ⟨F', c', hX, hL, pp⟩ := hE A J (Desingularization.LogRegularModels.normalizedBlowup A.space J) hJ (isOpenSubspace_self hV hv.1) ⟨⊤, hV.top hv.1⟩
@@ -40,6 +42,7 @@ theorem existsSncBlowupAboveRank_of_frameLocalization (hK : LocalizationPreserve
     have h := hResolved ξ r hsr ((hstr ξ r).2 ⟨hξX, hξ⟩) R hR hle
     exact (isRegularWithNormalCrossings_congr (hk.2.2.2.2.1 I' R hR hI'.1.1)).1 h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isRegularWithNormalCrossings_of_isSncOffLocus (A : LocalizedFrame k) {N : ℕ} {φ : Desingularization.LogRegularModels.IdealSheaf k A.K} {E : Fin N → Desingularization.LogRegularModels.IdealSheaf k A.K} (hP : IsSncOffLocus A φ E) :
     ∀ R ∈ A.space, (1 : A.K) ∈ φ R → Desingularization.LogRegularModels.IsRegularWithNormalCrossings A.F.π R := by
   intro R hR h1

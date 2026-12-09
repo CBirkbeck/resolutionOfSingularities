@@ -135,6 +135,7 @@ theorem specializes_of_point_le {x z : S} (h : M.point z ≤ M.point x) : x ⤳ 
   obtain rfl := FunctionFieldModels.PullbackIdeal.eq_of_dominates_point_of_mem_spec M (M.point x) x' x (pointIsLocal k K S M x) hRd (LocalPoints.dominates_refl _)
   exact hx'
 
+omit [IsIntegral S] in
 theorem map_stalkIdeal_le_of_specializes (I : S.IdealSheafData) {x z : S} (h : x ⤳ z) :
     Ideal.map (S.presheaf.stalkSpecializes h).hom (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.stalkIdeal I z) ≤ Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.stalkIdeal I x := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.stalkIdeal

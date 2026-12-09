@@ -44,7 +44,7 @@ noncomputable def toCompletion : Ω →+* Desingularization.SemistableReduction.
 
 theorem nnnorm_toCompletion (x : Ω) : ‖toCompletion w x‖₊ = w x := by
   apply NNReal.eq
-  rw [coe_nnnorm]
+  rw [coe_nnNorm]
   exact Desingularization.SemistableReduction.ImmediateExtensions.AlgClosedValuationExtension.norm_completion_coe_eq w x
 
 end

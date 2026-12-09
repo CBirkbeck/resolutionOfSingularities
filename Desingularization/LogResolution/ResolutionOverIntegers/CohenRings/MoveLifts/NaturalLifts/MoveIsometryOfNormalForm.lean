@@ -43,8 +43,8 @@ theorem moveIsometryOnChartData_of_moveNormalForm (Λ : Type u) [CommRing Λ] [I
     pos_iff_ne_zero.2 fun h => hLiftP.2.1.2.1 (Vp.eq_zero _ h)
   have hd1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp D.c.C jQ₀ jQ₀' < 1 := by
     cases strict
-    · simp only [Bool.false_eq_true, if_false] at hd₀; exact lt_of_le_of_lt hd₀ (hsr rfl)
-    · simp only [if_true] at hd₀; exact lt_of_lt_of_le hd₀ hr1
+    · simp only [Bool.false_eq_true, ite_false] at hd₀; exact lt_of_le_of_lt hd₀ (hsr rfl)
+    · simp only [ite_true] at hd₀; exact lt_of_lt_of_le hd₀ hr1
   obtain ⟨ϖ, hϖ⟩ := Vp.exists_val (max (Vp.v (∏ i, τP i ^ D.c.C.α i)) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp D.c.C jQ₀ jQ₀'))
     (lt_of_lt_of_le hπ0 (le_max_left _ _)) (max_le hπ1.le hd1.le)
   have hϖ1 : Vp.v ϖ < 1 := by rw [hϖ]; exact max_lt hπ1 hd1
@@ -63,9 +63,9 @@ theorem moveIsometryOnChartData_of_moveNormalForm (Λ : Type u) [CommRing Λ] [I
   have hmove := hMR r' R D P' Q₀' jP' jQ₀' τP' τQ₀' (-β) jβ' hP'T hQ₀'T hLP' hLQ₀' hβ' hmv' hdist' hSim'
   refine ⟨P', ⟨D.c, jP, jP', τP, τP', hLiftP, hLP', hscP, ?_⟩, hMoveT P' hmove⟩
   cases strict
-  · simp only [Bool.false_eq_true, if_false] at hd₀ ⊢
+  · simp only [Bool.false_eq_true, ite_false] at hd₀ ⊢
     exact le_trans hdP (by rw [hϖ]; exact max_le hπP'.le hd₀)
-  · simp only [if_true] at hd₀ ⊢
+  · simp only [ite_true] at hd₀ ⊢
     exact lt_of_le_of_lt hdP (by rw [hϖ]; exact max_lt hπP' hd₀)
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses

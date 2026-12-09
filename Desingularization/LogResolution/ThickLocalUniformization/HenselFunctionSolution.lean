@@ -143,7 +143,7 @@ theorem exists_isHenselFunction_solution (I : Ideal A) {σ ρ : Type} [Fintype �
   have hS : ∀ π : A →+* F, IsAdmissible I π → ∃! y, P.IsSolutionAt π y := existsUniqueSolution_forall κ A F I P
   let sol : (A →+* F) → Fin P.m → F := fun π => if h : IsAdmissible I π then (hS π h).exists.choose else 0
   have hsol : ∀ π, IsAdmissible I π → P.IsSolutionAt π (sol π) := fun π h => by
-    simp only [sol, h, dif_pos]
+    simp only [sol, h, dite_eq_left]
     exact (hS π h).exists.choose_spec
   refine ⟨fun π => sol π ∘ em, fun Q => ⟨_, P, rename f Q, by rw [sub_self]; exact I.zero_mem, fun π hπ y hy => ?_⟩,
     fun π hπ => ⟨fun j => ?_, fun a => ?_⟩⟩

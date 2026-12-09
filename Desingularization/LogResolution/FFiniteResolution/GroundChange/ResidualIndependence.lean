@@ -49,6 +49,7 @@ private lemma norm_le_one_of_norm_sub_lt_one {a a' : E} (ha : ‖a‖ ≤ 1) (h 
   refine (norm_add_le_max _ _).trans (max_le ha ?_)
   rw [norm_neg]; exact h.le
 
+omit [IsUltrametricDist E] in
 private lemma norm_pow_le_one {a : E} (ha : ‖a‖ ≤ 1) (k : ℕ) : ‖a ^ k‖ ≤ 1 := by
   rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) ha
 
@@ -60,6 +61,7 @@ private lemma norm_pow_sub_pow_lt_one {a a' : E} (ha : ‖a‖ ≤ 1) (ha' : ‖
     rw [pow_succ, pow_succ]
     exact norm_mul_sub_mul_lt_one (norm_pow_le_one ha k) ha' ih h
 
+omit [IsUltrametricDist E] in
 private lemma norm_prod_le_one {ι : Type*} (s : Finset ι) (f : ι → E) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ s, f i‖ ≤ 1 := by
   rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) h
@@ -79,10 +81,12 @@ private lemma norm_prod_sub_prod_lt_one {ι : Type*} (s : Finset ι) (f g : ι �
 
 variable (K' : Subfield E) {m : ℕ}
 
+omit [IsUltrametricDist E] in
 private lemma aeval_eq_sum_coeff_mul_prod_pow (u : Fin m → E) (G : MvPolynomial (Fin m) K') :
     aeval u G = ∑ d ∈ G.support, ((G.coeff d : K') : E) * ∏ i, u i ^ d i := by
   rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq']; rfl
 
+omit [IsUltrametricDist E] in
 private lemma eval_map_subtype_eq_aeval (u : Fin m → E) (G : MvPolynomial (Fin m) K') :
     MvPolynomial.eval u (MvPolynomial.map K'.subtype G) = aeval u G := by
   rw [MvPolynomial.eval_map]; rfl
@@ -96,6 +100,7 @@ private lemma norm_aeval_le_of_norm_coeff_le (u : Fin m → E) (hu : ∀ i, ‖u
         mul_le_mul (hG d) (norm_prod_le_one _ _ fun i _ => norm_pow_le_one (hu i) _) (norm_nonneg _) hC
     _ = C := mul_one C
 
+omit [IsUltrametricDist E] in
 private lemma exists_norm_coeff_le_norm_coeff (G : MvPolynomial (Fin m) K') :
     ∃ I, ∀ J, ‖((G.coeff J : K') : E)‖ ≤ ‖((G.coeff I : K') : E)‖ := by
   rcases G.support.eq_empty_or_nonempty with h | h
@@ -304,6 +309,7 @@ private def IsResiduallyIndependent (w' : Fin m → E) (B : Set E) {n : ℕ} (b 
     (∀ i I, ‖(((P i).coeff I : K') : E)‖ ≤ 1) → ‖∑ i, aeval w' (P i) * b i‖ < 1 →
       ∀ i I, ‖(((P i).coeff I : K') : E)‖ < 1
 
+omit [IsUltrametricDist E] in
 private lemma exists_mul_eq_of_mem_intermediateField_adjoin (w' : Fin m → E) (c : E) (hc : c ∈ IntermediateField.adjoin K' (Set.range w')) :
     ∃ r ∈ Algebra.adjoin K' (Set.range w'), ∃ s ∈ Algebra.adjoin K' (Set.range w'), s ≠ 0 ∧ c * s = r := by
   obtain ⟨r, hr, s, hs, rfl⟩ := IntermediateField.mem_adjoin_iff_div.mp hc
@@ -311,11 +317,13 @@ private lemma exists_mul_eq_of_mem_intermediateField_adjoin (w' : Fin m → E) (
   · exact ⟨0, Subalgebra.zero_mem _, 1, Subalgebra.one_mem _, one_ne_zero, by simp [h0]⟩
   · exact ⟨r, hr, s, hs, h0, div_mul_cancel₀ r h0⟩
 
+omit [IsUltrametricDist E] in
 private lemma exists_aeval_eq_of_mem_adjoin (w' : Fin m → E) {a : E} (ha : a ∈ Algebra.adjoin K' (Set.range w')) :
     ∃ G : MvPolynomial (Fin m) K', aeval w' G = a := by
   rw [Algebra.adjoin_range_eq_range_aeval] at ha
   exact (AlgHom.mem_range _).mp ha
 
+omit [IsUltrametricDist E] in
 private lemma length_le_finrank_of_independent (w' : Fin m → E)
     (B : IntermediateField (IntermediateField.adjoin K' (Set.range w')) E)
     [FiniteDimensional (IntermediateField.adjoin K' (Set.range w')) B] {n : ℕ} (b : Fin n → E)
@@ -377,6 +385,7 @@ private lemma length_le_finrank_of_independent (w' : Fin m → E)
     LinearIndependent.of_comp (B.val.toLinearMap) hli
   simpa using hli'.fintype_card_le_finrank
 
+omit [IsUltrametricDist E] in
 private lemma exists_maximal_length_independent_family (w' : Fin m → E)
     (B : IntermediateField (IntermediateField.adjoin K' (Set.range w')) E)
     [FiniteDimensional (IntermediateField.adjoin K' (Set.range w')) B] :
@@ -546,7 +555,7 @@ private lemma exists_family_approximating_unit_ball {E : Type u} [NormedField E]
     fun J => ?_, ⟨I0, ?_⟩, fun j J => ?_, ?_⟩
   · rw [MvPolynomial.coeff_map]; exact ⟨((P 0).coeff J).2, hPc 0 J⟩
   · rw [MvPolynomial.coeff_map]; exact le_antisymm (hPc 0 I0) hI0
-  · rw [MvPolynomial.coeff_neg, MvPolynomial.coeff_map]
+  · rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, MvPolynomial.coeff_map]
     exact ⟨neg_mem ((P j.succ).coeff J).2, by rw [norm_neg]; exact hPc j.succ J⟩
   · simp only [map_neg, eval_map_subtype_eq_aeval, neg_mul, Finset.sum_neg_distrib, sub_neg_eq_add]
     have e : aeval w (P 0) * a + ∑ j, aeval w (P j.succ) * b j =

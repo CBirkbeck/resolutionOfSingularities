@@ -13,19 +13,23 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLocalSubalgebra_of_mem (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {R : Subalgebra k K} (hR : R ∈ X) :
     BirationalSubalgebras.IsLocalSubalgebra R := by
   obtain ⟨A, -, hA, -⟩ := L.var.pt hX hR
   exact (L.base.spec_iff.1 hA).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem eq_of_dominates_map (L : CommutativeAlgebraHypotheses k) (i : K →ₐ[k] K') {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {R R₁ : Subalgebra k K}
     (hR : R ∈ X) (hR₁ : R₁ ∈ X) {S : Subalgebra k K'} (hS : BirationalSubalgebras.IsLocalSubalgebra S) (h₁ : Dominates S (R.map i))
     (h₂ : Dominates S (R₁.map i)) : R = R₁ :=
   L.var.dom_eq hX hR hR₁ (isLocalSubalgebra_comap i hS) (dominates_comap_of_dominates_map i h₁) (dominates_comap_of_dominates_map i h₂)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem spanIn_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) : spanIn S (spanIn R A) = spanIn S A :=
   congrArg (fun M : Submodule S K => (M : Set K)) (span_span_of_le h A)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullbackIdeal_apply_eq_spanIn_image (L : CommutativeAlgebraHypotheses k) (i : K →ₐ[k] K') {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {R : Subalgebra k K} (hR : R ∈ X)
     {S : Subalgebra k K'} (hS : BirationalSubalgebras.IsLocalSubalgebra S) (h : Dominates S (R.map i)) (J : IdealSheaf k K) :
     pullbackIdeal i X J S = spanIn S (i '' J R) := by
@@ -39,12 +43,14 @@ theorem pullbackIdeal_apply_eq_spanIn_image (L : CommutativeAlgebraHypotheses k)
   · rintro ⟨f, hf, rfl⟩
     exact ⟨R, hR, h, f, hf, rfl⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_pullbackIdeal_eq_spanIn_image (L : CommutativeAlgebraHypotheses k) (i : K →ₐ[k] K') {X : BirationalSpace k K} {X' : BirationalSpace k K'} (hX : IsNormalSeparatedVariety X)
     (hX' : IsNormalSeparatedVariety X') {R : Subalgebra k K} (hR : R ∈ X) {R' : Subalgebra k K'} (hR' : R' ∈ X')
     (hR'd : Dominates R' (R.map i)) {S : Subalgebra k K'} (hS : BirationalSubalgebras.IsLocalSubalgebra S) (hSR' : Dominates S R') (J : IdealSheaf k K) :
     pullback X' (pullbackIdeal i X J) S = spanIn S (i '' J R) := by
   rw [L.idls.pull_at hX' hR' hS hSR', pullbackIdeal_apply_eq_spanIn_image L i hX hR (isLocalSubalgebra_of_mem L hX' hR') hR'd, spanIn_spanIn_of_le hSR'.1]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem map_mem_spanIn_image {x : Subalgebra k K} {S : Subalgebra k K'} (i : K →ₐ[k] K') (hxS : ∀ r ∈ x, i r ∈ S)
     {A : Set K} {f : K} (hf : f ∈ spanIn x A) : i f ∈ spanIn S (i '' A) := by
   have hf' : f ∈ Submodule.span x A := hf
@@ -59,6 +65,7 @@ theorem map_mem_spanIn_image {x : Subalgebra k K} {S : Subalgebra k K'} (i : K �
     rw [map_mul]
     exact Submodule.smul_mem _ (⟨i r, hxS r r.2⟩ : S) ha
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem spanIn_eq_singleton_of_subset {S : Subalgebra k K} {A : Set K} {g : K} (h1 : A ⊆ spanIn S {g}) (h2 : g ∈ spanIn S A) :
     spanIn S A = spanIn S {g} := by
   unfold spanIn
@@ -67,6 +74,7 @@ theorem spanIn_eq_singleton_of_subset {S : Subalgebra k K} {A : Set K} {g : K} (
   · exact Submodule.span_le.2 h1
   · exact Submodule.span_le.2 (Set.singleton_subset_iff.2 h2)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_pullbackIdeal_eq_spanIn_singleton (L : CommutativeAlgebraHypotheses k) (i : K →ₐ[k] K') {X : BirationalSpace k K} {X' : BirationalSpace k K'} (hX : IsNormalSeparatedVariety X)
     (hX' : IsNormalSeparatedVariety X') {J : IdealSheaf k K} {x R : Subalgebra k K} {g : K} (hR : R ∈ X) (hx : BirationalSubalgebras.IsLocalSubalgebra x)
     (hxR : Dominates x R) (hg : pullback X J x = spanIn x {g}) {S R' : Subalgebra k K'} {R₁ : Subalgebra k K}

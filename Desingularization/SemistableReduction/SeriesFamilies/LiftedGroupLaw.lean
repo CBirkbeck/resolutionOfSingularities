@@ -47,18 +47,18 @@ theorem compExpand_C {σ₁ σ₂ : Type} (τ₁ : K →ₐ[k] MvPowerSeries σ�
   ext d
   rw [coeff_compExpand, h₂, coeff_C, coeff_C]
   by_cases hd2 : (Finsupp.sumFinsuppEquivProdFinsupp d).2 = 0
-  · rw [if_pos hd2, h₁, coeff_C]
+  · rw [ite_eq_left hd2, h₁, coeff_C]
     by_cases hd1 : (Finsupp.sumFinsuppEquivProdFinsupp d).1 = 0
-    · rw [if_pos hd1, if_pos ((sumFinsupp_eq_zero_iff d).2 ⟨hd1, hd2⟩)]
-    · rw [if_neg hd1, if_neg (fun h => hd1 ((sumFinsupp_eq_zero_iff d).1 h).1)]
-  · rw [if_neg hd2, map_zero, map_zero, if_neg (fun h => hd2 ((sumFinsupp_eq_zero_iff d).1 h).2)]
+    · rw [ite_eq_left hd1, ite_eq_left ((sumFinsupp_eq_zero_iff d).2 ⟨hd1, hd2⟩)]
+    · rw [ite_eq_right hd1, ite_eq_right (fun h => hd1 ((sumFinsupp_eq_zero_iff d).1 h).1)]
+  · rw [ite_eq_right hd2, map_zero, map_zero, ite_eq_right (fun h => hd2 ((sumFinsupp_eq_zero_iff d).1 h).2)]
 
 theorem compExpand_eq_subst_groupLaw_of_extension (hSA : CoeffSpanProperties k) (hDeformationExtension : DeformationExtensionProperties k) (i : K →ₐ[k] K') (v : ι → K') (hQ2 : IntermediateField.adjoin k (Set.range i ∪ Set.range v) = ⊤)
     (n : ℕ) (τ : K →ₐ[k] MvPowerSeries (Fin n) K) (τ' : K' →ₐ[k] MvPowerSeries (Fin n) K') (T : K)
     (ε : Fin n → Bool) (hp : ∀ f, compExpand τ τ f = subst (groupLaw n T ε) (τ f)) (hi : ∀ f, τ' (i f) = mapCoeffs i (τ f))
     (hv : ∀ a, τ' (v a) = C (v a)) : ∀ f, compExpand τ' τ' f = subst (groupLaw n (i T) ε) (τ' f) := by
   classical
-  haveI : IsDomain (MvPowerSeries (Fin n ⊕ Fin n) K') := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries (Fin n ⊕ Fin n) K') := NoZeroDivisors.to_isDomain _
   obtain ⟨φ, hφ⟩ := hSA.exists_powerSeriesHom_compose τ' τ'
   let ψ : K' →ₐ[k] MvPowerSeries (Fin n ⊕ Fin n) K' :=
     ((substAlgHom (groupLaw_hasSubst n (i T) ε)).restrictScalars k).comp τ'

@@ -62,6 +62,7 @@ noncomputable def frobeniusRootComponent (f : MvPowerSeries (Fin j) P) (K : Fin 
 lemma coeff_frobeniusRootComponent (f : MvPowerSeries (Fin j) P) (K : Fin j → Fin p) (J : Fin j →₀ ℕ) :
     coeff J (frobeniusRootComponent f K) = (frobeniusEquiv P p).symm (coeff (exponentOfFin K + p • J) f) := rfl
 
+omit [PerfectRing P p] in
 lemma coeff_pow_char_eq_frobenius_coeff_expand (g : MvPowerSeries (Fin j) P) (L : Fin j →₀ ℕ) :
     coeff L (g ^ p) = frobenius P p (coeff L (expand p (Fact.out : p.Prime).ne_zero g)) := by
   rw [← map_frobenius_expand p (Fact.out : p.Prime).ne_zero, coeff_map]
@@ -83,7 +84,7 @@ lemma eq_sum_monomial_mul_frobeniusRootComponent_pow (f : MvPowerSeries (Fin j) 
     omega
   have hI : exponentOfFin K0 + p • Jq = I := by rw [← hIq]; exact add_tsub_cancel_of_le hK0
   rw [Finset.sum_eq_single K0]
-  · rw [coeff_monomial_mul, if_pos hK0, one_mul, coeff_pow_char_eq_frobenius_coeff_expand, hIq, coeff_expand_smul, coeff_frobeniusRootComponent, hI]
+  · rw [coeff_monomial_mul, ite_eq_left hK0, one_mul, coeff_pow_char_eq_frobenius_coeff_expand, hIq, coeff_expand_smul, coeff_frobeniusRootComponent, hI]
     simp
   · intro K _ hK
     rw [coeff_monomial_mul]
@@ -114,6 +115,7 @@ lemma prod_X_pow_eq_monomial (e : Fin j → ℕ) :
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, X_pow_eq, monomial_mul_monomial, one_mul]
 
+omit [Fact (Nat.Prime p)] in
 lemma exponentOfFin_eq_sum_single (K : Fin j → Fin p) : exponentOfFin K = ∑ m, Finsupp.single m (K m : ℕ) := by
   classical
   ext m'; simp [exponentOfFin, Finsupp.finsetSum_apply, Finsupp.single_apply]
@@ -135,6 +137,7 @@ lemma hasBoundedCoeffs_pderiv {f : MvPowerSeries (Fin n) P} (hf : Desingularizat
   calc _ ≤ C0 * 1 := mul_le_mul (hC _) h1 (norm_nonneg _) ((norm_nonneg _).trans (hC 0))
     _ = C0 := mul_one _
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_frobeniusRootComponent {p : ℕ} [Fact p.Prime] [CharP P p] [PerfectRing P p] {f : MvPowerSeries (Fin n) P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (K : Fin n → Fin p) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (frobeniusRootComponent f K) := by
   obtain ⟨C0, hC⟩ := hf
   refine ⟨max 1 C0, fun J => ?_⟩
@@ -156,6 +159,7 @@ noncomputable def pderivBounded (m : Fin n) (f : O) : O :=
   ⟨MvPowerSeries.pderiv (R := P) m (f : MvPowerSeries (Fin n) P), (hO _).mpr (hasBoundedCoeffs_pderiv ((hO _).mp f.2) m)⟩
 
 include hO hX in
+omit [IsUltrametricDist P] in
 lemma eq_sum_prod_X_pow_mul_frobeniusRootComponent_pow {p : ℕ} [Fact p.Prime] [CharP P p] [PerfectRing P p] (f : O) : f = ∑ K : Fin n → Fin p, (∏ m, (⟨X m, hX m⟩ : O) ^ (K m : ℕ)) *
     (⟨frobeniusRootComponent (f : MvPowerSeries (Fin n) P) K, (hO _).mpr (hasBoundedCoeffs_frobeniusRootComponent ((hO _).mp f.2) K)⟩ : O) ^ p := by
   apply Subtype.ext

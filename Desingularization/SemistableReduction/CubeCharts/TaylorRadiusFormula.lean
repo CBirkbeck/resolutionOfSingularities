@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem maxDerivNorm_mul_pow_le_idealNorm_iff (hL : Cubes.LocalAlgebraInputs k) (hC : Cubes.NormCalculus k) (A : LocalizedFrame k) {t W₁ : Desingularization.LogRegularModels.IdealSheaf k A.K} {D : ℕ → Desingularization.LogRegularModels.IdealSheaf k A.K} {d : ℕ → ℕ}
     (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hD : ∀ n, A.IsStable (D n))
     (hDd : ∀ n, ∀ w ∈ A.F.tube A.space, IsLogRegularAtCenterOnBlowup A.F t w → A.idealNorm (D n) w = A.idealNorm t w ^ d n * maxDerivNorm A.F t W₁ n w)
@@ -28,6 +29,7 @@ theorem maxDerivNorm_mul_pow_le_idealNorm_iff (hL : Cubes.LocalAlgebraInputs k) 
       have := h1.2.2.1 (Nat.zero_le n); simp only at this; rw [h1.1] at this; exact h1.2.1.le.trans this
     exact mul_pow_le_iff_pow_mul_le_pow_of_dvd h1.2.1.le hDn ht'.2.1 hr0 hn0 (Nat.factorial_pos ν) (Nat.dvd_factorial hn0 hn)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCenter_and_mem_tube_of_mem_normalizedBlowup (hL : Cubes.LocalAlgebraInputs k) (A : LocalizedFrame k) {W : Desingularization.LogRegularModels.IdealSheaf k A.K} (hW : A.F.IsAdmissibleIdeal A.space W) {x : Subalgebra k A.K}
     (hx : x ∈ Desingularization.LogRegularModels.normalizedBlowup A.space W) {w : A.Point} (hw : w ∈ A.F.tube {x}) : w.HasCenter x ∧ w ∈ A.F.tube A.space := by
   have hwx : w.HasCenter x := by
@@ -36,6 +38,7 @@ theorem hasCenter_and_mem_tube_of_mem_normalizedBlowup (hL : Cubes.LocalAlgebraI
   have hm := (hL.model.var (hL.model.isModel_blowup (hL.model.self A.F).1 hW)).2.2.2.2.1
   rw [← hm]; exact ⟨hw.1, hw.2.1, x, hx, hwx⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasTaylorRadiusFormula_of_isPrincipalAtCenter (hL : Cubes.LocalAlgebraInputs k) (hC : Cubes.NormCalculus k) (hCB : ConstantNormIffBallInUnitBall k) (hRF : RhoCriteria k) (A : LocalizedFrame k)
     {t W₁ W J : Desingularization.LogRegularModels.IdealSheaf k A.K} {D : ℕ → Desingularization.LogRegularModels.IdealSheaf k A.K} {d : ℕ → ℕ} {ν : ℕ}
     (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hW : A.IsStable W) (hJ : A.IsStable J) (hD : ∀ n, A.IsStable (D n))
@@ -76,7 +79,7 @@ theorem hasTaylorRadiusFormula_of_isPrincipalAtCenter (hL : Cubes.LocalAlgebraIn
     have hQ2 := (hstm _ _ (isStable_powMulIdeal hC A d ht hW₁ L ns) (isStable_powDivIdeal hC A hD L n)).1.1
     have hlev := fun (w' : A.Point) (hw' : w' ∈ A.F.tube {x}) => hC.cn.level (F := A.F) (s := W)
       (a := mulIdeal (powMulIdeal t W₁ d L n) (powDivIdeal D L ns)) (b := mulIdeal (powMulIdeal t W₁ d L ns) (powDivIdeal D L n)) hW.1 hQ1 hQ2 hxc.1
-      (hprin _ (crossSumIdeal_mem_principalizedIdealList hC A d ν hnsν hn)) hw'
+      (hprin _ (crossSumIdeal_mem_principalizedIdealList A d ν hnsν hn)) hw'
     have hζle : A.idealNorm (mulIdeal (powMulIdeal t W₁ d L ns) (powDivIdeal D L n)) ζ ≤ A.idealNorm (mulIdeal (powMulIdeal t W₁ d L n) (powDivIdeal D L ns)) ζ := by
       rw [idealNorm_mulIdeal hL A (hQa ns) (hQb n) hζ, idealNorm_mulIdeal hL A (hQa n) (hQb ns) hζ]
       have := hmin n (by simp only [Finset.mem_range]; omega)
@@ -84,8 +87,8 @@ theorem hasTaylorRadiusFormula_of_isPrincipalAtCenter (hL : Cubes.LocalAlgebraIn
     have := (hlev w hw).1 ((hlev ζ hζx).2 hζle)
     have hwX := (hasCenter_and_mem_tube_of_mem_normalizedBlowup hL A hW.1 hxc.1 hw).2
     exact (idealNorm_mulIdeal hL A (hQa ns) (hQb n) hwX).symm.trans_le (this.trans_eq (idealNorm_mulIdeal hL A (hQa n) (hQb ns) hwX))
-  obtain ⟨m₁, hm₁, -, hm₁n⟩ := hC.cn.pr_mono (F := A.F) hW.1 (hQa ns) hxc.1 (hprin _ (powMulIdeal_mem_principalizedIdealList hC A d ν hnsν))
-  obtain ⟨m₂, hm₂, -, hm₂n⟩ := hC.cn.pr_mono (F := A.F) hW.1 (hQb ns) hxc.1 (hprin _ (powDivIdeal_mem_principalizedIdealList hC A d ν hnsν))
+  obtain ⟨m₁, hm₁, -, hm₁n⟩ := hC.cn.pr_mono (F := A.F) hW.1 (hQa ns) hxc.1 (hprin _ (powMulIdeal_mem_principalizedIdealList A d ν hnsν))
+  obtain ⟨m₂, hm₂, -, hm₂n⟩ := hC.cn.pr_mono (F := A.F) hW.1 (hQb ns) hxc.1 (hprin _ (powDivIdeal_mem_principalizedIdealList A d ν hnsν))
   have hyPt : IsPoint y := isPoint_of_mem (hL.normalizedBlowupChartDescription.var A.F.var ht.1.1).1 hyc.1
   have c : Desingularization.LogRegularModels.LogCoordinates y (A.uniformizerIdeal y) := Classical.choice hyg
   obtain ⟨τ, hτ0, hτT, -⟩ := (hL.taylorPt A.K A.uniformizerIdeal y hyPt c).1 1

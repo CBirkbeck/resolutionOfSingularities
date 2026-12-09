@@ -7,7 +7,7 @@ open Desingularization.LogResolution.ThickLocalUniformization
 
 theorem le_of_forall_pos_le_max {a b : ℝ≥0} (h : ∀ η : ℝ≥0, 0 < η → a ≤ max η b) : a ≤ b := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   obtain ⟨c, hbc, hca⟩ := exists_between hlt
   have := h c (lt_of_le_of_lt (by positivity) hbc)
   rw [max_eq_left hbc.le] at this
@@ -101,7 +101,7 @@ theorem exists_apply_eq_self_mem_closure_of_contracting {σ : Type*} [Fintype σ
       exact div_le_div_of_nonneg_left (by positivity) (pow_pos (by norm_num) _) (pow_le_pow_right₀ (by norm_num) (Nat.le_succ k))
   refine ⟨X, hfx, ?_, ?_⟩
   · by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : supValuation w (X - x0) ≤ max (supValuation w (X - x0) / 2) ε := by
       calc supValuation w (X - x0) ≤ max (supValuation w (Ψ X - Ψ x0)) (supValuation w (Ψ x0 - x0)) := by
             conv_lhs => rw [← hfx]

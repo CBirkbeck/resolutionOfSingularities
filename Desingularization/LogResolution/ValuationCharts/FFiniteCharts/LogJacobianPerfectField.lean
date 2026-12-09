@@ -5,7 +5,7 @@ open IntermediateField Matrix
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 
@@ -20,4 +20,4 @@ theorem logJacobian_and_point_properties_of_perfectField [PerfectField k] (p : �
   ⟨hJ', hJ, expNegEpsBounds_of_chartCoordsSpanPBasis p hS hD hJ hJ', uniformlyClose_of_groundClose, existsUniquePointOfCoords_of_chartCoordsSpanPBasis p hS, hL, nearRestrictOfLE_of_nearPointLipschitz hL, hB,
     existsFieldLiftNear_of_existsExtendNearOfLE hB hL hJ'⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

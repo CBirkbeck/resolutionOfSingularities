@@ -24,11 +24,11 @@ theorem hasCoeffsIn_mul {σ : Type} {Z : Subalgebra k K} {a b : MvPowerSeries σ
 def seriesCoeffSubalgebra {σ : Type} (Z : Subalgebra k K) (τ : SeriesAlgHom k K σ) : Subalgebra k K where
   carrier := {f | HasCoeffsIn (Z : Set K) (τ f)}
   mul_mem' := by
-    intro a b ha hb; simp only [Set.mem_setOf_eq, map_mul]; exact hasCoeffsIn_mul ha hb
+    intro a b ha hb; simp only [Set.mem_ofPred_eq, map_mul]; exact hasCoeffsIn_mul ha hb
   add_mem' := by
-    intro a b ha hb d; simp only [Set.mem_setOf_eq, map_add]; exact Z.add_mem (ha d) (hb d)
+    intro a b ha hb d; simp only [map_add]; exact Z.add_mem (ha d) (hb d)
   algebraMap_mem' := by
-    intro c; simp only [Set.mem_setOf_eq, AlgHom.commutes, MvPowerSeries.algebraMap_apply]
+    intro c; simp only [Set.mem_ofPred_eq, AlgHom.commutes, MvPowerSeries.algebraMap_apply]
     exact hasCoeffsIn_C (Z.algebraMap_mem c)
 
 theorem mem_seriesCoeffSubalgebra {σ : Type} {Z : Subalgebra k K} {τ : SeriesAlgHom k K σ} {f : K} : f ∈ seriesCoeffSubalgebra Z τ ↔ HasCoeffsIn (Z : Set K) (τ f) :=
@@ -103,7 +103,7 @@ theorem isUnitIn_of_isMonomial {η : Desingularization.LogRegularModels.Seminorm
   rw [e]
   exact isUnitIn_mul (isUnitIn_of_le hle ha) (isUnitIn_prod_zpow _ _ _ fun l _ => hx l)
 
-theorem le_away (z : Subalgebra k K) (p : K) : z ≤ away z p := fun x hx => Algebra.subset_adjoin (Or.inl hx)
+theorem le_away (z : Subalgebra k K) (p : K) : z ≤ away z p := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem inv_mem_away (z : Subalgebra k K) (p : K) : p⁻¹ ∈ away z p := Algebra.subset_adjoin (Or.inr rfl)
 

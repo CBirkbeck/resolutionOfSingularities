@@ -114,12 +114,12 @@ theorem minors_extendRowByZero_subset_span_minors (R : Subalgebra k K) (hθ : �
       exact jacobianRow_mem δ R (appendVariable_mem θ y R hθ hyR) _ _
   by_cases h1 : ∀ r, w r ∈ extendRowByZero '' relationRows δ θ
   · exact det_mem_span_of_minors_mem_span R w C 0 (hent 0) (fun j => det_extendRowByZero_mem_span_minors δ θ R _ _ (fun a => h1 _))
-  · push_neg at h1
+  · push Not at h1
     obtain ⟨r, hr⟩ := h1
     have hr0 := Set.mem_singleton_iff.1 ((hw r).resolve_left hr)
     by_cases h2 : ∀ j, w (r.succAbove j) ∈ extendRowByZero '' relationRows δ θ
     · exact det_mem_span_of_minors_mem_span R w C r (hent r) (fun j => det_extendRowByZero_mem_span_minors δ θ R _ _ h2)
-    · push_neg at h2
+    · push Not at h2
       obtain ⟨j, hj⟩ := h2
       have hj0 := Set.mem_singleton_iff.1 ((hw _).resolve_left hj)
       rw [Matrix.det_zero_of_row_eq (Fin.succAbove_ne r j).symm (by

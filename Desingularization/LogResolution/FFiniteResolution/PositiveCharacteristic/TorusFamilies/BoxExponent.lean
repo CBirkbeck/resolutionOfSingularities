@@ -64,6 +64,6 @@ theorem sum_support_eq_sum_boxExponent {ρ D : ℕ} {X : Type*} [AddCommMonoid X
 
 theorem le_of_mem_support_of_degreeOf_le {ρ D : ℕ} (q : MvPolynomial (Fin ρ) K) (hdeg : ∀ i, q.degreeOf i ≤ D) :
     ∀ α ∈ q.support, ∀ i, α i ≤ D :=
-  fun α hα i => (MvPolynomial.monomial_le_degreeOf i hα).trans (hdeg i)
+  fun _ hα i => (MvPolynomial.monomial_le_degreeOf i hα).trans (hdeg i)
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.LeadingCoeffsIndependence

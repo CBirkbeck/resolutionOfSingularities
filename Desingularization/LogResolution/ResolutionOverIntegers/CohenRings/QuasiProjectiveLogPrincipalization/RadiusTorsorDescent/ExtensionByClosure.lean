@@ -51,24 +51,30 @@ variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRin
 variable {mm : ℕ} {tt : Fin mm → k}
 variable {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.isOpenSubspace_self {Y : PointSpace k K} (hY : IsNormalVariety Y) : IsOpenSubspace Y Y :=
   ⟨subset_rfl, fun _ hR => (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.varietyProperties k).pt hY hR⟩
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.isOpenSubspace_trans {A B C : PointSpace k K} (h₁ : IsOpenSubspace A B) (h₂ : IsOpenSubspace B C) : IsOpenSubspace A C :=
   ⟨h₁.1.trans h₂.1, h₁.2⟩
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.isCoherentIdeal_mono {Y Y' : PointSpace k K} {J : IdealSheaf k K} (h : Y' ⊆ Y) (hJ : IsCoherentIdeal Y J) : IsCoherentIdeal Y' J :=
   fun A hA hAs => hJ A hA (hAs.trans h)
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.exists_dominates_of_mem_normalizedBlowup {W : PointSpace k K} {J : IdealSheaf k K} {R : Subalgebra k K} (h : R ∈ normalizedBlowup W J) :
     ∃ R₀ ∈ W, Dominates R R₀ := by
   obtain ⟨R₀, h0, -, -, -, -, -, -, hd⟩ := h
   exact ⟨R₀, h0, hd⟩
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.isLocalRing_of_isNormalVariety {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsLocalSubalgebra R := by
   obtain ⟨A, -, hA, -⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.varietyProperties k).pt hW hR
   exact ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.chartAxioms k).spec_iff.1 hA).1
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.isCentredAt_of_dominates {w : LocalSeminorm k K} {R R₀ : Subalgebra k K} (hd : Dominates R R₀) (hc : w.IsCentredAt R) :
     w.IsCentredAt R₀ := by
   refine ⟨le_trans hd.1 hc.1, fun f hf => ?_⟩
@@ -82,6 +88,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hN : f ∈ nonUnitsIn R₀ := ⟨hf, hnU⟩
     exact (hc.2 f hfR).2.mpr (hd.2 hN).2
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.idealNorm_congr {Y : PointSpace k K} {I J : IdealSheaf k K} (h : ∀ R ∈ Y, I R = J R) (w : LocalSeminorm k K) :
     idealNorm Y I w = idealNorm Y J w := by
   unfold idealNorm
@@ -93,6 +100,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rintro ⟨R, hR, hc, f, hf, rfl⟩
     exact ⟨R, hR, hc, f, by rwa [h R hR], rfl⟩
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.spanIn_spanIn_singleton {R₀ R : Subalgebra k K} (h : R₀ ≤ R) (g : K) : spanIn R (spanIn R₀ {g}) = spanIn R {g} := by
   unfold spanIn
   congr 1
@@ -107,6 +115,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       rw [Set.mem_singleton_iff.1 hx]
       exact Submodule.mem_span_singleton_self g)
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.spanIn_subset_extendByClosure {Y : PointSpace k K} (hYo : IsOpenSubspace Y Y) {J : IdealSheaf k K} (hJ : IsCoherentIdeal Y J) {R : Subalgebra k K}
     {S : Set K} (hS : S ⊆ extendByClosure Y J R) : spanIn R S ⊆ extendByClosure Y J R := by
   intro x hx
@@ -135,6 +144,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       rw [e]
       exact Submodule.smul_mem _ _ h1
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.mul_mem_extendByClosure_idealAdd_idealPow {Y : PointSpace k K} {J₁ J'' : IdealSheaf k K} {d : ℕ} (hd : 1 ≤ d) {R : Subalgebra k K} {a b : K}
     (ha : a ∈ extendByClosure Y J₁ R) (hb : b ∈ extendByClosure Y (idealPow J₁ (d - 1)) R) :
     a * b ∈ extendByClosure Y (idealAdd J'' (idealPow J₁ d)) R := by

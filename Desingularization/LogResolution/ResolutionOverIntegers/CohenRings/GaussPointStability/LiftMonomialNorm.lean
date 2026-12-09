@@ -71,6 +71,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [Fact (Nat.Prime p)] in
 theorem toQuotient_prod_coordinate_pow_exponent {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) :
     c.fch.ι (∏ i, c.xA i ^ c.C.α i) = Ideal.Quotient.mk _ (∏ i, c.C.coord i ^ c.C.α i) := by
   rw [map_prod, map_prod]
@@ -87,7 +88,7 @@ theorem seminorm_eq_untiltNorm_lift (hCy : UntiltFieldIsValued V) {π : IdealShe
   obtain ⟨h, hη⟩ := hP.2.2 a s hs
   obtain ⟨h1, -, -, -, -, h6, -⟩ := hCy P.ξ P.dist
   unfold UntiltPoint.seminorm
-  rw [dif_pos h, ← hη, h6, h1]
+  rw [dite_eq_left h, ← hη, h6, h1]
 
 theorem span_lift_definingEquation_eq_span_untiltGenerator (hCy : UntiltFieldIsValued V) {π : IdealSheaf k K} {U : PointSpace k K} {c : ZariskiChart p π U} {ι : K →ₐ[k] K'}
     {P : UntiltPoint V k K' t} {j : c.S →+* WittVector p O} {τ : Fin c.n → O} (hP : IsChartLift c ι P j τ) :
@@ -121,7 +122,7 @@ theorem monomialNormConstOnOpenBall (k : Type u) [CommRing k] : Desingularizatio
   have hd' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance V c.C j j' < 1 := by exact_mod_cast hd
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance at hd'
   have hi' := (Finset.sup_lt_iff (by simp)).1 hd' i (Finset.mem_univ i)
-  simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, if_pos hi] at hi'
+  simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, ite_eq_left hi] at hi'
   rw [untiltNorm_congr_of_span_eq V hspan, untiltNorm_congr_of_span_eq V hspan, untiltNorm_lift_coord V hP.2.1 Q.dist i hi] at hi'
   have hpos : 0 < V.v (τ i) := pos_iff_ne_zero.2 (v_ne_zero_of_isLift V hP.2.1 i hi)
   have hlt : untiltNorm V Q.ξ (j' (c.C.coord i) - j (c.C.coord i)) < untiltNorm V Q.ξ (j (c.C.coord i)) := by

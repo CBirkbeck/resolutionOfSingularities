@@ -51,6 +51,7 @@ lemma expansion_eq_sum_smul_frameRow {A : Subfield P} (hA : S.IsSmallSubfield A)
   simp only [frameRow, Finset.smul_sum, smul_smul, neg_smul, Finset.sum_neg_distrib] at h0 ⊢
   exact eq_of_add_neg_eq_zero h0 |>.trans rfl
 
+omit [CompleteSpace P] in
 lemma norm_le_supNorm_sum_smul_frameRow {D : ℕ} (h' : Fin D → M) (Am : Matrix (Fin D) (Fin D) P) (hAm : ∀ a l, Am a l ∈ S.K')
     (hx : IsOrthonormal S.K' (fun t => ∑ l, Am t l * η (h' l))) (q : Fin D → P) (t : Fin D) :
     ‖q t‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ t, q t • S.frameRow h' Am t) :=

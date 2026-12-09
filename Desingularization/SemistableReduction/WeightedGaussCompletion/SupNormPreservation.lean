@@ -20,6 +20,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Algebra k P]
   [IsUltrametricDist P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n j : ℕ}
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma supNorm_le_supNorm_sum_subst_toDisc_mul_taylor (T : TangentSetting p η n 0 j) (hO : T.OrthonormalPreserved) (hb : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {r : ℕ} (y : Fin r → T.KK)
     (hy : ∀ s, (y s : P) ∈ T.adjoinClosure ∧ ‖y s‖ ≤ 1)
     (hyo : ∀ c : Fin r → P, (∀ s, c s ∈ T.K') → ∀ s, ‖c s‖ ≤ ‖∑ b, c b * y b‖)
@@ -30,16 +31,18 @@ lemma supNorm_le_supNorm_sum_subst_toDisc_mul_taylor (T : TangentSetting p η n 
     hO r y hy hyo (refl hb) c hc s
   have e1 : ∀ F : MvPowerSeries (Fin n ⊕ Fin 0) P,
       MvPowerSeries.map ((AlgHom.id k P : P →ₐ[k] P) : P →+* P) F = F := fun F => by
-    ext I; simp [coeff_map]
+    ext I; simp
   have e3 : (fun i => MvPowerSeries.map ((AlgHom.id k P : P →ₐ[k] P) : P →+* P) (T.st i)) = T.st :=
     funext fun i => e1 _
   rw [e3] at h0
   simp only [e1] at h0
   exact h0
 
+omit [CharP P p] in
 lemma norm_baseCoords_le_one (T : TangentSetting p η n 0 j) (i : Fin j) : ‖T.u i‖ ≤ 1 :=
   (T.opb.2 (fun _ => 0) (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)).2 i
 
+omit [CharP P p] in
 lemma coeffsNormLeOne_toDisc (T : TangentSetting p η n 0 j) (i : Fin j) : CoeffsNormLeOne (T.st i) := by
   classical
   intro I
@@ -88,7 +91,7 @@ lemma supNorm_sum_smul_map_le_of_fixes_coeffField (hT : ExistsTaylorMap.{u} p) (
       (∑ s, c s • T.Φ (h s)) = ∑ b, subst T.st (Cf c b) * T.taylor (yK b) := by
     intro c
     rw [subst_sum_smul (hasSubst_of_constantCoeff_eq_zero hι)]
-    simp only [← T.taylor_map_eq_subst, hηy, Finset.smul_sum, smul_mul_assoc]
+    simp only [← T.taylor_map_eq_subst, hηy, Finset.smul_sum]
     rw [Finset.sum_comm]
     simp only [Cf, subst_sum_smul (hasSubst_of_constantCoeff_eq_zero (constantCoeff_toDisc T)), Finset.sum_mul]
     exact Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun s _ => (smul_mul_assoc _ _ _).symm

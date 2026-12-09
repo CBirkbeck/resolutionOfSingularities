@@ -39,8 +39,8 @@ theorem baseChangeToricPolynomialMap_flat_formallyEtale_closure (T : ToricFPair 
     ?_ ?_ ?_
   · intro a
     exact RingHom.congr_fun hrk a
-  · letI := (toricPolynomialMapDomain (c := c) Q' f N).toAlgebra
-    letI := φ.toAlgebra
+  · let := (toricPolynomialMapDomain (c := c) Q' f N).toAlgebra
+    let := φ.toAlgebra
     intro k
     have h : ((Algebra.TensorProduct.includeLeftRingHom (R := ToricPolynomialRing (ZMod N) Q c)
         (B := S ⧸ Ideal.span {((N : ℕ) : S)})).comp κ').comp

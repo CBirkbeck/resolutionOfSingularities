@@ -13,7 +13,7 @@ theorem existsExtensionWithGroundedLetters : ExistsExtensionWithGroundedLetters.
   intro k g K κ _ _ _ _ _ _ _ _ _ _ _ p _ _ e tay ι₀ hcard v v' hv hr hvg I N n E _ _ _ T S hc hθ hHenselPresentation i₀ j₀ R
     ρ ρi hρ hρi hρg hρig hMv M sh hBal hsh ω hχω hΦω
   classical
-  haveI : CharP g p := charP_of_injective_algebraMap (algebraMap k g).injective p
+  have : CharP g p := charP_of_injective_algebraMap (algebraMap k g).injective p
   have hγ : PushedBall.IsFFiniteSubfield (algebraMap g K).fieldRange ∧ ∀ c ∈ (algebraMap g K).fieldRange, v' c ≤ 1 := by
     refine ⟨isFFiniteSubfield_fieldRange_of_taylorDatum tay, ?_⟩
     rintro _ ⟨c, rfl⟩

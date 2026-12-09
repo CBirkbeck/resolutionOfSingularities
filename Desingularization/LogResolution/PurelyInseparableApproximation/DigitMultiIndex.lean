@@ -12,6 +12,7 @@ variable {m p : ℕ} [hp : Fact p.Prime]
 
 noncomputable def multiIndexOfDigits (J : Fin m → Fin p) : Fin m →₀ ℕ := Finsupp.equivFunOnFinite.symm fun k => (J k : ℕ)
 
+omit hp in
 lemma multiIndexOfDigits_apply (J : Fin m → Fin p) (k : Fin m) : multiIndexOfDigits J k = J k := rfl
 
 noncomputable def remAddSmulEquiv : (Fin m → Fin p) × (Fin m →₀ ℕ) ≃ (Fin m →₀ ℕ) where
@@ -41,7 +42,7 @@ variable {E : Type u} [NormedField E] {m : ℕ}
 
 lemma monomialEval_nsmul (w : Fin m → E) (n : ℕ) (N : Fin m →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w (n • N) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w N ^ n := by
   induction n with
-  | zero => simp [zero_nsmul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_zero]
+  | zero => simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_zero]
   | succ n ih => rw [succ_nsmul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_add, ih, pow_succ]
 
 lemma monomialEval_multiIndexOfDigits {p : ℕ} (w : Fin m → E) (J : Fin m → Fin p) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w (multiIndexOfDigits J) = ∏ k, w k ^ (J k : ℕ) := by

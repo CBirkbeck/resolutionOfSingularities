@@ -18,6 +18,7 @@ theorem exists_isCenteredPoint_extension_of_isToricRefinement (hTP : PointsExten
   obtain ⟨π', h1, h2, -⟩ := hTP M D D' h hT ρ hρ
   exact ⟨π', h1, h2⟩
 
+omit [IsUltrametricDist Ω] in
 theorem sum_prod_pow_mul_comp_equiv {ι ι' : Type} [Fintype ι] [Fintype ι'] [DecidableEq ι] [DecidableEq ι'] {q : ℕ} (σ : ι' ≃ ι)
     {W : ι → Ω} {W' : ι' → Ω} (h : ∀ l, W (σ l) = W' l) (g : (ι → Fin q) → Ω) :
     ∑ I : ι → Fin q, (∏ l, W l ^ (I l : ℕ)) * g I = ∑ I : ι' → Fin q, (∏ l, W' l ^ (I l : ℕ)) * g (I ∘ σ.symm) := by

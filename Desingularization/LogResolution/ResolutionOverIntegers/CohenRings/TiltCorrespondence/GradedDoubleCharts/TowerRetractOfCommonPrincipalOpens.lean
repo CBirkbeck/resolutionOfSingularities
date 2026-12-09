@@ -15,6 +15,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {p : ℕ} [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem towerRetractOverNonHomogeneous_of_hasCommonPrincipalOpens (Λ : Type u) [CommRing Λ] (hDP : Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.HasCommonHomogeneousPrincipalOpens Λ) {m : ℕ} (t : Fin m → Λ) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TowerRetractOverNonHomogeneous (p := p) Λ t := by
   intro K K₁ K₂ K₃ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ jj r F F₁ A₁ F₂ AA₀ α X F₃ AA ι X₃ hT hι _

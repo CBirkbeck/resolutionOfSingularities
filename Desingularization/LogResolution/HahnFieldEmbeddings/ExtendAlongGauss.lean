@@ -9,6 +9,7 @@ universe u
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem mem_adjoinTuple (K : IntermediateField k Ω) (a : Fin N → Ω) (i : Fin N) : a i ∈ adjoinTuple K a :=
   (le_sup_right : adjoin k (Set.range a) ≤ adjoinTuple K a) (subset_adjoin k _ ⟨i, rfl⟩)
 
@@ -41,7 +42,7 @@ theorem extendAlongGauss_spec (hG : IsGaussTuple (normValuation Ω) K.val a 1) {
         ℓ.act (P.comp (inclusion (le_sup_left : K ≤ adjoinTuple K a))) s x) ∧
       (∀ i, extendAlongGauss hG ℓ hℓ P s ⟨a i, mem_adjoinTuple K a i⟩ = P ⟨a i, mem_adjoinTuple K a i⟩) ∧
       ∀ x, ‖extendAlongGauss hG ℓ hℓ P s x‖ = ‖(x : Ω)‖ := by
-  rw [extendAlongGauss, dif_pos h]
+  rw [extendAlongGauss, dite_eq_left h]
   exact Classical.choose_spec (exists_extension_of_isGaussTuple hG ℓ hℓ P s h)
 
 end Desingularization.LogResolution.AdditiveWords.GaussExtension

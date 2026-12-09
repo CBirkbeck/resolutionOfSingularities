@@ -14,7 +14,7 @@ instance instCharPPowerSeries : CharP (PowerSeries P) p :=
 lemma coeff_pow_char_pow_eq_zero (f : PowerSeries P) (N n : ℕ) (h0 : 0 < n) (hn : n < p ^ N) :
     PowerSeries.coeff n (f ^ p ^ N) = 0 := by
   rw [PowerSeries.eq_X_mul_shift_add_const f, add_pow_char_pow, mul_pow, map_add,
-    PowerSeries.coeff_X_pow_mul', if_neg (by omega), ← map_pow, PowerSeries.coeff_C, if_neg h0.ne',
+    PowerSeries.coeff_X_pow_mul', ite_eq_right (by omega), ← map_pow, PowerSeries.coeff_C, ite_eq_right h0.ne',
     add_zero]
 
 end
@@ -64,7 +64,7 @@ lemma isKilledByHasseDerivatives_neg {N : ℕ} {y : U.AA} (hy : IsKilledByHasseD
   intro n h0 hn; rw [map_neg, map_neg, hy n h0 hn, neg_zero]
 
 lemma isKilledByHasseDerivatives_one (N : ℕ) : IsKilledByHasseDerivatives B N 1 := by
-  intro n h0 _; rw [map_one, PowerSeries.coeff_one, if_neg h0.ne']
+  intro n h0 _; rw [map_one, PowerSeries.coeff_one, ite_eq_right h0.ne']
 
 lemma isKilledByHasseDerivatives_zero (N : ℕ) : IsKilledByHasseDerivatives B N 0 := by
   intro n _ _; exact coeff_flow_zero B n
@@ -106,7 +106,7 @@ lemma embedding_mem_kernelSubring (N : ℕ) (g : K) : η g ∈ kernelSubring B N
   have : ((⟨η g, U.hL g⟩ : U.AA) : P) = η g := rfl
   rw [← this, mem_kernelSubring]
   intro n h0 _
-  rw [B.flow_embedding, PowerSeries.coeff_C, if_neg h0.ne']
+  rw [B.flow_embedding, PowerSeries.coeff_C, ite_eq_right h0.ne']
 
 lemma coeff_flow_eq_zero_of_not_dvd {N : ℕ} {y : U.AA} (hy : IsKilledByHasseDerivatives B N y) {n : ℕ} (hn : ¬ p ^ N ∣ n) :
     PowerSeries.coeff n (B.ψ y) = 0 := by

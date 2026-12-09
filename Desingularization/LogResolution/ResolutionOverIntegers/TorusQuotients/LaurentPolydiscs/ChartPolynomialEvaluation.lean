@@ -32,6 +32,7 @@ variable {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K}
 noncomputable def sectionHom (c : BoundaryZariskiChart p π U) : c.S →+* K' :=
   (algebraMap K K').comp ((c.A.val.toRingHom).comp c.σ)
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem sectionHom_apply (c : BoundaryZariskiChart p π U) (s : c.S) : sectionHom (K' := K') c s = sectionToField c s := rfl
 
 end

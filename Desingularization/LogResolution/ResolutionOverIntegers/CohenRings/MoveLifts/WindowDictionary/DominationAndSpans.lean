@@ -53,8 +53,10 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem localSeminorm_apply_zero (w : LocalSeminorm k K) : w.v 0 = 0 := (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl
 
+omit [FaithfulSMul k K] in
 theorem mem_and_toFun_eq_zero_of_mem_spanIn {w : LocalSeminorm k K} {R : Subalgebra k K} (hc : w.IsCentredAt R) {S : Set K} (hS : S ⊆ R)
     (h0 : ∀ t ∈ S, w.v t = 0) {x : K} (hx : x ∈ spanIn R S) : x ∈ R ∧ w.v x = 0 := by
   have hx' : x ∈ Submodule.span R S := hx
@@ -85,7 +87,7 @@ theorem iSup_toFun_pos_of_boundaryIdeal_subset_radicalIn (hPt : ValuativePointPr
   have hVv : IsNormalVariety V := hVar.openVar K V W hvar.1 hVW ⟨R, hR⟩
   obtain ⟨R', hR', hc', g, hg, hgpos⟩ : ∃ R' ∈ V, w.IsCentredAt R' ∧ ∃ g ∈ pullback F.X F.π R', 0 < w.v g := by
     by_contra hne
-    push_neg at hne
+    push Not at hne
     have : idealNorm V (pullback F.X F.π) w ≤ 0 := Real.sSup_nonpos (by
       rintro t ⟨R', hR', hc', g, hg, rfl⟩
       exact hne R' hR' hc' g hg)
@@ -94,7 +96,7 @@ theorem iSup_toFun_pos_of_boundaryIdeal_subset_radicalIn (hPt : ValuativePointPr
   obtain ⟨hgR, n, hn⟩ := hcos hg
   obtain ⟨t, ht, htpos⟩ : ∃ t ∈ T', 0 < w.v t := by
     by_contra hne
-    push_neg at hne
+    push Not at hne
     have h0 : ∀ t ∈ (T' : Set K), w.v t = 0 := fun t ht => le_antisymm (hne t ht) (w.nonneg t)
     have := (mem_and_toFun_eq_zero_of_mem_spanIn hc' (fun f hf => hT f hf) h0 (spanIn_subset_of_subset subset_rfl hn)).2
     rw [BoundaryComponentGluing.toFun_pow w (hc'.1 hgR) n] at this

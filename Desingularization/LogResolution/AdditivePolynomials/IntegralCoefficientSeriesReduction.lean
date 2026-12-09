@@ -27,8 +27,9 @@ noncomputable def reduction (f : MvPowerSeries (Fin m) P) : MvPolynomial (Fin m)
 
 lemma coeff_reduction {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (I : Fin m →₀ ℕ) :
     (reduction f).coeff I = residue (coeff I f) := by
-  rw [reduction, dif_pos hf]; exact (exists_mvPolynomial_coeff_eq_residue hf).choose_spec I
+  rw [reduction, dite_eq_left hf]; exact (exists_mvPolynomial_coeff_eq_residue hf).choose_spec I
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_smul {c : P} (hc : ‖c‖ ≤ 1) {f : MvPowerSeries (Fin m) P} (hf : HasIntegralCoeffs f) : HasIntegralCoeffs (c • f) := fun I => by
   rw [map_smul, smul_eq_mul, norm_mul]; nlinarith [norm_nonneg c, norm_nonneg (coeff I f), hf I]
 
@@ -37,6 +38,7 @@ lemma hasIntegralCoeffs_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeri
   rw [map_sum]
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i hi => h i hi I
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_iff_supNorm_le_one {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : HasIntegralCoeffs f ↔ Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1 :=
   ⟨fun h => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one h, fun h I => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf I).trans h⟩
 
@@ -80,10 +82,10 @@ lemma reduction_X (l : Fin m) : reduction (X l : MvPowerSeries (Fin m) P) = MvPo
   have hr : Desingularization.NonarchimedeanAnalysis.IsRestricted (X l : MvPowerSeries (Fin m) P) := by
     have := isRestricted_coe_mvPolynomial (P := P) (MvPolynomial.X l); simpa using this
   ext I
-  rw [coeff_reduction hr, MvPolynomial.coeff_X', coeff_X]
+  rw [coeff_reduction hr, MvPolynomial.coeff_X, coeff_X]
   by_cases h : I = Finsupp.single l 1
   · subst h; simp [residue_one]
-  · rw [if_neg h, if_neg (Ne.symm h), residue_zero]
+  · rw [ite_eq_right h, ite_eq_right (Ne.symm h), residue_zero]
 
 lemma reduction_C (c : P) : reduction (C c : MvPowerSeries (Fin m) P) = MvPolynomial.C (residue c) := by
   classical
@@ -93,7 +95,7 @@ lemma reduction_C (c : P) : reduction (C c : MvPowerSeries (Fin m) P) = MvPolyno
   rw [coeff_reduction hr, MvPolynomial.coeff_C, coeff_C]
   by_cases h : I = 0
   · subst h; simp
-  · rw [if_neg h, if_neg (Ne.symm h), residue_zero]
+  · rw [ite_eq_right h, ite_eq_right (Ne.symm h), residue_zero]
 
 lemma reduction_eq_zero_iff {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hf1 : HasIntegralCoeffs f) :
     reduction f = 0 ↔ ∀ I, ‖coeff I f‖ < 1 := by
@@ -110,6 +112,7 @@ lemma residue_monomialEval {a : Fin m → P} (ha : ∀ l, ‖a l‖ ≤ 1) (I : 
     residue_prod _ _ fun l _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha l)]
   exact Finset.prod_congr rfl fun l _ => residue_pow (ha l) _
 
+omit [IsUltrametricDist P] in
 lemma exists_lt_one_forall_norm_coeff_le {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ I, ‖coeff I f‖ < 1 → ‖coeff I f‖ ≤ ρ := by
   classical

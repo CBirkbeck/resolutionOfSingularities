@@ -8,13 +8,16 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 def idealOfSpanSingleton (R : Subalgebra k K) (m : K) : Ideal R := (Submodule.span R {m}).comap (Algebra.linearMap R K)
 
+omit [FaithfulSMul k K] in
 theorem mem_idealOfSpanSingleton_iff {R : Subalgebra k K} {m : K} (x : R) : x ∈ idealOfSpanSingleton R m ↔ (x : K) ∈ spanIn R {m} := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_singleton_iff {R : Subalgebra k K} {m f : K} : f ∈ radicalIn R {m} ↔ ∃ h : f ∈ R, (⟨f, h⟩ : R) ∈ (idealOfSpanSingleton R m).radical := by
   constructor
   · rintro ⟨hf, n, hn⟩; exact ⟨hf, n, by rw [mem_idealOfSpanSingleton_iff]; simpa using hn⟩
   · rintro ⟨hf, n, hn⟩; exact ⟨hf, n, by rw [mem_idealOfSpanSingleton_iff] at hn; simpa using hn⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_radicalIn_subset (R : Subalgebra k K) (m : K) : spanIn R (radicalIn R {m}) ⊆ radicalIn R {m} := by
   intro f hf
   change f ∈ Submodule.span R (radicalIn R {m}) at hf
@@ -36,6 +39,7 @@ theorem spanIn_radicalIn_subset (R : Subalgebra k K) (m : K) : spanIn R (radical
         have : (⟨a • x, hm⟩ : R) = a * ⟨x, hx'⟩ := by ext; simp [Subalgebra.smul_def]
         rw [this]; exact Ideal.mul_mem_left _ _ hx''⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {m f : K} (hf : f ∈ radicalIn R {m}) : f ∈ radicalIn R' {m} := by
   obtain ⟨hf, n, hn⟩ := hf
   refine ⟨h hf, n, ?_⟩
@@ -44,6 +48,7 @@ theorem mem_radicalIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {m f : K} (hf
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 hn
   exact Submodule.mem_span_singleton.2 ⟨⟨a, h a.2⟩, by rw [← ha, Subalgebra.smul_def, Subalgebra.smul_def]⟩
 
+omit [FaithfulSMul k K] in
 theorem boundaryMonoid_subset_of_eq_spanIn {π : IdealSheaf k K} {R R' : Subalgebra k K} (h : R ≤ R') (hπ : π R' = spanIn R' (π R)) :
     boundaryMonoid π R ⊆ boundaryMonoid π R' := by
   rintro m ⟨hm, hm0, hrad⟩
@@ -53,6 +58,7 @@ theorem boundaryMonoid_subset_of_eq_spanIn {π : IdealSheaf k K} {R R' : Subalge
   apply spanIn_radicalIn_subset R' m
   exact Submodule.span_mono (fun y hy => mem_radicalIn_of_le h (hrad hy)) hx
 
+omit [FaithfulSMul k K] in
 theorem isOpenSubspace_self {W : PointSpace k K} (hW : IsNormalVariety W) : IsOpenSubspace W W :=
   ⟨subset_rfl, fun _ hR => VarietyProperties.exists_chart_mem_spec_subset hW hR⟩
 
@@ -74,10 +80,12 @@ theorem apply_subset_of_isCoherentIdeal (hI : IdealSheafProperties k) {V : Point
     {R : Subalgebra k K} (hR : R ∈ V) : π R ⊆ R :=
   (hI.at_pt (isOpenSubspace_self hV) hπ hR).1
 
+omit [FaithfulSMul k K] in
 theorem one_mem_boundaryMonoid_of_subset {π : IdealSheaf k K} {R : Subalgebra k K} (h : π R ⊆ R) : (1 : K) ∈ boundaryMonoid π R :=
   ⟨R.one_mem, one_ne_zero, fun f hf => ⟨h hf, 1, Submodule.mem_span_singleton.2
     ⟨⟨f, h hf⟩, by rw [Subalgebra.smul_def]; simp⟩⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_eq_spanIn_one_of_one_mem {R : Subalgebra k K} {S : Set K} (h1 : (1 : K) ∈ S) (hS : S ⊆ R) :
     spanIn R S = spanIn R {1} := by
   show (Submodule.span R S : Set K) = (Submodule.span R ({1} : Set K) : Set K)
@@ -88,6 +96,7 @@ theorem spanIn_eq_spanIn_one_of_one_mem {R : Subalgebra k K} {S : Set K} (h1 : (
     exact Submodule.mem_span_singleton.2 ⟨⟨s, hS hs⟩, by rw [Subalgebra.smul_def]; simp⟩
   · exact Submodule.span_mono (Set.singleton_subset_iff.2 h1)
 
+omit [FaithfulSMul k K] in
 theorem starIdeal_eq_spanIn_one_of_not_le {V : PointSpace k K} {π : IdealSheaf k K} {η R : Subalgebra k K} {w : components V π η → ℚ} {N : ℕ}
     (hR : ¬ R ≤ η) (h : π R ⊆ R) : starIdeal V π η w N R = spanIn R {1} := by
   unfold starIdeal
@@ -95,6 +104,7 @@ theorem starIdeal_eq_spanIn_one_of_not_le {V : PointSpace k K} {π : IdealSheaf 
   · exact ⟨one_mem_boundaryMonoid_of_subset h, fun h' => absurd h' hR⟩
   · intro m hm; exact hm.1.1
 
+omit [FaithfulSMul k K] in
 theorem one_mem_starIdeal_of_not_le {V : PointSpace k K} {π : IdealSheaf k K} {η R : Subalgebra k K} {w : components V π η → ℚ} {N : ℕ}
     (hR : ¬ R ≤ η) (h : π R ⊆ R) : (1 : K) ∈ starIdeal V π η w N R := by
   rw [starIdeal_eq_spanIn_one_of_not_le hR h]; exact Submodule.subset_span rfl
@@ -110,6 +120,7 @@ theorem components_eq_of_not_le (hVr : VarietyProperties k) {V W : PointSpace k 
   · rintro ⟨h1, h2, h3⟩; exact ⟨mem_of_le_of_mem_inter hVr hV hW hRV hRW h1 h2, h2, h3⟩
   · rintro ⟨h1, h2, h3⟩; exact ⟨hoff ξ h1 (fun h => hR (h2.trans h)), h2, h3⟩
 
+omit [FaithfulSMul k K] in
 theorem isSimplicial_congr {V W : PointSpace k K} {π : IdealSheaf k K} {R : Subalgebra k K} (h : components W π R = components V π R) :
     IsSimplicial W π R ↔ IsSimplicial V π R := by
   unfold IsSimplicial monomialLattice tropicalization

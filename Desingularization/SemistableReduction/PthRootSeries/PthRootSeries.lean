@@ -8,15 +8,18 @@ section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] {p : ℕ} [Fact p.Prime]
   [CharP P p]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma coeff_nsmul_pow_eq_coeff_pow (h : MvPowerSeries σ P) (I : σ →₀ ℕ) : coeff (p • I) (h ^ p) = coeff I h ^ p := by
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   rw [← map_frobenius_expand p hp, coeff_map, coeff_expand_smul, frobenius_def]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma coeff_pow_eq_zero_of_not_dvd (h : MvPowerSeries σ P) {J : σ →₀ ℕ} {m : σ} (hm : ¬ p ∣ J m) :
     coeff J (h ^ p) = 0 := by
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   rw [← map_frobenius_expand p hp, coeff_map, coeff_expand_of_not_dvd p hp h hm, map_zero]
 
+omit [Fintype σ] [DecidableEq σ] [Fact (Nat.Prime p)] in
 lemma exists_eq_nsmul_of_forall_dvd {J : σ →₀ ℕ} (h : ∀ m, p ∣ J m) : ∃ I : σ →₀ ℕ, J = p • I :=
   ⟨J.mapRange (· / p) (Nat.zero_div p), by ext m; simp [Nat.mul_div_cancel' (h m)]⟩
 
@@ -27,6 +30,7 @@ noncomputable def pthRootSeries (rt : P → P) (f : MvPowerSeries σ P) : MvPowe
 variable {rt : P → P} (hrt : ∀ x, rt x ^ p = x) (f : MvPowerSeries σ P)
 include hrt
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma coeff_pthRootSeries_pow_of_dvd {J : σ →₀ ℕ} (h : ∀ m, p ∣ J m) : coeff J (pthRootSeries p rt f ^ p) = coeff J f := by
   obtain ⟨I, rfl⟩ := exists_eq_nsmul_of_forall_dvd h
   rw [coeff_nsmul_pow_eq_coeff_pow]
@@ -36,15 +40,16 @@ variable (p) in
 noncomputable def pthRootRemainder (rt : P → P) (f : MvPowerSeries σ P) (κ : P) : MvPowerSeries σ P :=
   C κ⁻¹ * (f - pthRootSeries p rt f ^ p)
 
-omit hrt in
+omit hrt [Fintype σ] [DecidableEq σ] [Fact (Nat.Prime p)] [CharP P p] in
 lemma eq_C_mul_pthRootRemainder_add_pow {κ : P} (hκ : κ ≠ 0) : f = C κ * pthRootRemainder p rt f κ + pthRootSeries p rt f ^ p := by
   unfold pthRootRemainder
   rw [← mul_assoc, ← map_mul, mul_inv_cancel₀ hκ, map_one, one_mul, sub_add_cancel]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma coeff_pthRootRemainder_of_dvd (κ : P) {J : σ →₀ ℕ} (h : ∀ m, p ∣ J m) : coeff J (pthRootRemainder p rt f κ) = 0 := by
   rw [pthRootRemainder, coeff_C_mul, map_sub, coeff_pthRootSeries_pow_of_dvd hrt f h, sub_self, mul_zero]
 
-omit hrt in
+omit hrt [Fintype σ] [DecidableEq σ] in
 lemma coeff_pthRootRemainder_of_not_dvd (κ : P) {J : σ →₀ ℕ} {m : σ} (hm : ¬ p ∣ J m) :
     coeff J (pthRootRemainder p rt f κ) = κ⁻¹ * coeff J f := by
   rw [pthRootRemainder, coeff_C_mul, map_sub, coeff_pow_eq_zero_of_not_dvd _ hm, sub_zero]
@@ -64,17 +69,18 @@ lemma eq_single_one_of_degree_lt_two {d : σ →₀ ℕ} {i : σ} (h1 : 1 ≤ d 
   ext m
   by_cases hm : m = i
   · subst hm; simp; omega
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hm)]
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hm)]
     exact hz m (Finset.mem_erase.2 ⟨hm, Finset.mem_univ _⟩)
 
 variable {rt : P → P} (hrt : ∀ x, rt x ^ p = x) (f : MvPowerSeries σ P) (i : σ)
 include hrt
 
+omit [IsUltrametricDist P] [Fintype σ] [DecidableEq σ] in
 lemma constantCoeff_pthRootRemainder_sub_X : constantCoeff (pthRootRemainder p rt f (coeff (Finsupp.single i 1) f) - X i) = 0 := by
   rw [map_sub, constantCoeff_X, sub_zero, ← coeff_zero_eq_constantCoeff_apply,
     coeff_pthRootRemainder_of_dvd hrt f _ (fun m => by simp)]
 
-omit hrt in
+omit hrt [IsUltrametricDist P] in
 lemma two_le_degree_of_coeff_pthRootRemainder_sub_X_ne_zero (hκ : coeff (Finsupp.single i 1) f ≠ 0) :
     ∀ d : σ →₀ ℕ, coeff d (pthRootRemainder p rt f (coeff (Finsupp.single i 1) f) - X i) ≠ 0 → 1 ≤ d i →
       2 ≤ d.degree := by
@@ -85,8 +91,9 @@ lemma two_le_degree_of_coeff_pthRootRemainder_sub_X_ne_zero (hκ : coeff (Finsup
   apply hd
   have hnd : ¬ p ∣ (Finsupp.single i 1 : σ →₀ ℕ) i := by
     simpa using (Fact.out : p.Prime).not_dvd_one
-  rw [map_sub, coeff_pthRootRemainder_of_not_dvd f _ hnd, coeff_X, if_pos rfl, inv_mul_cancel₀ hκ, sub_self]
+  rw [map_sub, coeff_pthRootRemainder_of_not_dvd f _ hnd, coeff_X, ite_eq_left rfl, inv_mul_cancel₀ hκ, sub_self]
 
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma norm_coeff_pthRootRemainder_le_one (hκ : coeff (Finsupp.single i 1) f ≠ 0)
     (hpd : ∀ m I, ‖coeff I (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m f)‖ ≤ ‖coeff (Finsupp.single i 1) f‖)
     (hnat : ∀ n : ℕ, ¬ p ∣ n → ‖(n : P)‖ = 1) :
@@ -117,7 +124,7 @@ lemma norm_coeff_pthRootRemainder_sub_X_le_one (hκ : coeff (Finsupp.single i 1)
   rw [map_sub]
   exact (norm_sub_le_max_norm _ _).trans (max_le (norm_coeff_pthRootRemainder_le_one hrt f i hκ hpd hnat J) (norm_coeff_X_le_one i J))
 
-omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] [CharP P p] in
 lemma norm_coeff_pthRootSeries_le {B : ℝ} (hB : ∀ I, ‖coeff I f‖ ≤ B) : ∀ I, ‖coeff I (pthRootSeries p rt f)‖ ≤ max 1 B := by
   intro I
   change ‖rt (coeff (p • I) f)‖ ≤ _

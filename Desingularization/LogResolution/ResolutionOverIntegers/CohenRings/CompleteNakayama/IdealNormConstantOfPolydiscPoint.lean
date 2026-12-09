@@ -77,7 +77,7 @@ theorem existsPolydiscLift_of_existsPolydiscPoint (V : PerfectCompleteValuation 
     have es : s = s0 + D.C.monomial ^ 1 * y := by rw [hs0def]; ring
     have e2 : j'' s - j s = ((j'' s0 - a) + (a - j s0)) +
         (j'' D.C.monomial * j'' y - j D.C.monomial * j y) := by
-      rw [es]; simp only [map_add, map_mul, map_pow, pow_one]; ring
+      rw [es]; simp only [map_add, map_mul, pow_one]; ring
     rw [e2]
     refine (hN.2.2.1 _ _).trans (max_le ((hN.2.2.1 _ _).trans (max_le ?_ ?_)) ?_)
     · rw [v1]; exact bot_le

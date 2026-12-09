@@ -190,8 +190,6 @@ theorem isSncAtOfIsLSncAt_of_specAxioms (k : Type u) [CommRing k] [IsNoetherianR
   refine ⟨SncAlongStrictTransform.isSncAt_boundaryIdealWithDivisors_pullback hK hB M M' ν P hC hdom hoff x hxP D hD w V hV _ (fun i => Fin.append_left _ _ i)
     (fun j => Fin.append_right _ _ j) hL (fun j hle => ?_), h2⟩
   first
-    | exact h2 j hle
     | (rw [Fin.append_right]; exact h2 j hle)
-    | rw [Fin.append_right]
 
 end Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ModelSchemeProperties

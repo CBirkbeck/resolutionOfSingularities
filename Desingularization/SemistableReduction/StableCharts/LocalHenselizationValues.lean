@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 namespace LocalHenselianPoint
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] {K : IntermediateField k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_mem_sup_adjoin (R : Subalgebra k Ω) (θ : Ω) (P : R[X]) : aeval θ P ∈ R ⊔ Algebra.adjoin k {θ} := by
   have e : Set.range (fun _ : Fin 1 => θ) = {θ} := Set.range_const
   have h2 : aeval θ P ∈ Algebra.adjoin R (Set.range fun _ : Fin 1 => θ) := by

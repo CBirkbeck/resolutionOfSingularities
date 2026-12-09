@@ -18,11 +18,11 @@ noncomputable def maximalIdealGenerators : Set K :=
 theorem maximalIdealGenerators_subset_nonUnits : maximalIdealGenerators D ψ Q'' ⊆ Desingularization.LogRegularModels.nonUnits (R'.comap i) := by
   rintro t (⟨a, ha, h0, rfl⟩ | ⟨j, rfl⟩)
   · refine ⟨laurentMonomial_mem_comap D ψ Q'' hmem a ha, ?_⟩
-    have := not_isUnit_weightZeroCharacter D ψ Q'' hmem _ (symm_fst_mem_augmentedMonoid D ψ Q'' hmem a ha)
+    have := not_isUnit_weightZeroCharacter D _ (symm_fst_mem_augmentedMonoid D ψ Q'' hmem a ha)
       (fun h => h0 (by simpa using congrArg (fun z => (ψ z).1) h))
     rwa [weightZeroCharacter_symm_fst] at this
   · refine ⟨regularCoord_mem_comap D ψ Q'' hmem j, ?_⟩
-    refine not_isUnit_weightZeroCharacter D ψ Q'' hmem _ (symm_single_mem_augmentedMonoid D ψ Q'' hmem j) (fun h => ?_)
+    refine not_isUnit_weightZeroCharacter D _ (symm_single_mem_augmentedMonoid D ψ Q'' hmem j) (fun h => ?_)
     have := congrArg (fun z => (ψ z).2 j) h
     simp at this
 

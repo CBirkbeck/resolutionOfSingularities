@@ -15,7 +15,7 @@ abbrev residueField : Type u := IsLocalRing.ResidueField (unitBall Q)
 
 theorem mem_unitBall {x : Q} : x ∈ unitBall Q ↔ ‖x‖ ≤ 1 := by
   rw [Valuation.mem_valuationSubring_iff, NormedField.valuation_apply, ← NNReal.coe_le_coe,
-    coe_nnnorm, NNReal.coe_one]
+    coe_nnNorm, NNReal.coe_one]
 
 theorem norm_coe_unitBall_le_one (a : unitBall Q) : ‖(a : Q)‖ ≤ 1 := mem_unitBall.1 a.2
 
@@ -56,7 +56,7 @@ noncomputable def liftToUnitBall (f : MvPowerSeries σ Q) : MvPowerSeries σ (un
 theorem coeff_liftToUnitBall (f : MvPowerSeries σ Q) (I : σ →₀ ℕ) (h : ‖coeff I f‖ ≤ 1) :
     ((coeff I (liftToUnitBall f) : unitBall Q) : Q) = coeff I f := by
   show ((if h : ‖coeff I f‖ ≤ 1 then (⟨coeff I f, mem_unitBall.2 h⟩ : unitBall Q) else 0 : unitBall Q) : Q) = _
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 theorem map_subtype_liftToUnitBall {f : MvPowerSeries σ Q} (hf : HasIntegralCoeffs f) : map (unitBall Q).subtype (liftToUnitBall f) = f := by
   ext I
@@ -117,7 +117,7 @@ theorem reduction_eq_zero_iff {f : MvPowerSeries σ Q} (hf : HasIntegralCoeffs f
 
 theorem reduction_ne_zero_iff {f : MvPowerSeries σ Q} (hf : HasIntegralCoeffs f) : reduction f ≠ 0 ↔ ∃ I, ‖coeff I f‖ = 1 := by
   rw [Ne, reduction_eq_zero_iff hf]
-  push_neg
+  push Not
   exact ⟨fun ⟨I, h⟩ => ⟨I, le_antisymm (hf I) h⟩, fun ⟨I, h⟩ => ⟨I, h.ge⟩⟩
 
 theorem hasIntegralCoeffs_of_norm_coeff_sub_lt_one {f g : MvPowerSeries σ Q} (hg : HasIntegralCoeffs g) (h : ∀ I, ‖coeff I (f - g)‖ < 1) :

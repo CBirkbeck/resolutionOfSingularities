@@ -18,7 +18,7 @@ noncomputable def seriesLimit {k : ℕ} (c : (Fin k →₀ ℕ) → C) (x : Fin 
 
 lemma truncatedSum_sub_seriesLimit_mem_pow {k : ℕ} (c : (Fin k →₀ ℕ) → C) (x : Fin k → C) (h : ∀ i, x i ∈ J) (N : ℕ) :
     truncatedSum c x N - seriesLimit J c x ∈ J ^ N := by
-  unfold seriesLimit; rw [dif_pos h]
+  unfold seriesLimit; rw [dite_eq_left h]
   exact Classical.choose_spec (exists_limit_of_sub_mem_pow J (fun N => truncatedSum c x N) (truncatedSum_sub_mem_pow J c x h)) N
 
 omit [IsPrecomplete J C] in
@@ -51,7 +51,7 @@ lemma truncatedSum_sub_sub_linear_mem_pow {k : ℕ} (c : (Fin k →₀ ℕ) → 
     simp only [ℓ, Finset.mul_sum, mul_ite, mul_zero]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.sum_ite_eq', if_pos]
+    rw [Finset.sum_ite_eq', ite_eq_left]
     rw [mem_Iic_boxExponent_iff]; intro j; simp only [Finsupp.single_apply]; split_ifs <;> omega
   rw [hs]
   unfold truncatedSum
@@ -70,13 +70,13 @@ lemma truncatedSum_sub_sub_linear_mem_pow {k : ℕ} (c : (Fin k →₀ ℕ) → 
       simp only [ℓ, zero_add]
       rw [Finset.sum_eq_single i]
       · simp
-      · intro j _ hj; rw [if_neg]; intro h
+      · intro j _ hj; rw [ite_eq_right]; intro h
         exact hj ((Finsupp.single_left_inj one_ne_zero).mp h).symm
       · simp
     rw [hl, monomialValue_add_single, monomialValue_add_single, monomialValue_zero, monomialValue_zero, one_mul, one_mul, sub_self]
     exact Ideal.zero_mem _
   · have hl : ℓ d = 0 := by
-      refine Finset.sum_eq_zero fun i _ => if_neg fun h => ?_
+      refine Finset.sum_eq_zero fun i _ => ite_eq_right fun h => ?_
       have := totalDegree_single_one i; rw [← h] at this; omega
     rw [hl, sub_zero]
     exact Ideal.pow_le_pow_right (by omega) (monomialValue_sub_mem_pow J x x' hx hx' n hd (s + 1) d hdeg)
@@ -141,6 +141,7 @@ def HasTaylorEstimate (P : MvPolynomial σ R) : Prop := ∀ (n : ℕ) (δ δ' : 
 
 variable {J f b}
 
+omit [DecidableEq σ] in
 lemma HasTaylorEstimate.eval₂_add_sub_eval₂_add_mem_pow {P : MvPolynomial σ R} (h : HasTaylorEstimate J f b P) (n : ℕ) (δ δ' : σ → C) (hδ : ∀ v, δ v ∈ J)
     (hδ' : ∀ v, δ' v ∈ J) (hd : ∀ v, δ v - δ' v ∈ J ^ n) :
     eval₂ f (b + δ) P - eval₂ f (b + δ') P ∈ J ^ n := by
@@ -152,6 +153,7 @@ lemma HasTaylorEstimate.eval₂_add_sub_eval₂_add_mem_pow {P : MvPolynomial σ
         ∑ v, eval₂ f b (pderiv v P) * (δ v - δ' v) := by ring
   rw [e]; exact add_mem (Ideal.pow_le_pow_right (Nat.le_succ n) h1) h2
 
+omit [DecidableEq σ] in
 lemma HasTaylorEstimate.eval₂_add_sub_eval₂_mem {P : MvPolynomial σ R} (h : HasTaylorEstimate J f b P) (δ : σ → C) (hδ : ∀ v, δ v ∈ J) :
     eval₂ f (b + δ) P - eval₂ f b P ∈ J := by
   have := h.eval₂_add_sub_eval₂_add_mem_pow 1 δ 0 hδ (fun _ => J.zero_mem) (fun v => by simpa using hδ v)
@@ -167,6 +169,7 @@ lemma mul_sub_mul_sub_linear_mem_pow {p p' p0 q q' q0 dP dQ : C} (n : ℕ) (eP :
   · rw [pow_succ]; exact Ideal.mul_mem_mul hdP cQ
   · rw [pow_succ']; exact Ideal.mul_mem_mul cP lQ
 
+omit [DecidableEq σ] in
 lemma hasTaylorEstimate_mul {P Q : MvPolynomial σ R} (hP : HasTaylorEstimate J f b P) (hQ : HasTaylorEstimate J f b Q) : HasTaylorEstimate J f b (P * Q) := by
   intro n δ δ' hδ hδ' hd
   have e1 : ∑ v, eval₂ f b (pderiv v (P * Q)) * (δ v - δ' v) =
@@ -187,7 +190,7 @@ lemma hasTaylorEstimate_X (w : σ) : HasTaylorEstimate J f b (X w) := by
   have : ∑ v, eval₂ f b (pderiv v (X w : MvPolynomial σ R)) * (δ v - δ' v) = δ w - δ' w := by
     rw [Finset.sum_eq_single w]
     · simp [pderiv_X]
-    · intro j _ hj; simp [pderiv_X, Pi.single_apply, hj, Ne.symm hj]
+    · intro j _ hj; simp [pderiv_X, Ne.symm hj]
     · simp
   rw [this, eval₂_X, eval₂_X]
   convert (J ^ (n + 1)).zero_mem using 1
@@ -195,7 +198,7 @@ lemma hasTaylorEstimate_X (w : σ) : HasTaylorEstimate J f b (X w) := by
 
 lemma hasTaylorEstimate (P : MvPolynomial σ R) : HasTaylorEstimate J f b P := by
   induction P using MvPolynomial.induction_on with
-  | C a => intro n δ δ' _ _ _; simp [pderiv_C]
+  | C a => intro n δ δ' _ _ _; simp
   | add p q hp hq =>
     intro n δ δ' hδ hδ' hd
     have := add_mem (hp n δ δ' hδ hδ' hd) (hq n δ δ' hδ hδ' hd)

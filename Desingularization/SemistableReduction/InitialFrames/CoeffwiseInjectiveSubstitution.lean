@@ -11,6 +11,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {n : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {c : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P}
 
+omit [IsUltrametricDist P] in
 lemma hasSubst_of_isCoeffwiseInjectiveSubst (hc : ArtinSchreierDiscs.IsCoeffwiseInjectiveSubst c) : HasSubst c :=
   hasSubst_of_constantCoeff_zero fun m => (hc.1 m).2
 
@@ -43,10 +44,12 @@ section
 variable {n p : ℕ} [hp : Fact p.Prime] {P : Type u} [NormedField P] [IsUltrametricDist P] [CharP P p]
   {Q : Type u} [NormedField Q] [CharP Q p] {c : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P}
 
+omit [IsUltrametricDist P] hp in
 lemma charP_mvPowerSeries : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) p := charP_of_injective_algebraMap (fun a b h => by
     have := congrArg constantCoeff h
     rwa [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, constantCoeff_C, constantCoeff_C] at this) p
 
+omit [CharP P p] in
 lemma exists_pow_prime_pow_eq_subst (hc : ArtinSchreierDiscs.IsRadicialFreeSubst p c) (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) :
     ∃ e₀, ∀ e, e₀ ≤ e → ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∃ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g ∧ f ^ p ^ e = subst c g := by
   obtain ⟨e₀, he⟩ := hc.2.1

@@ -7,9 +7,11 @@ namespace Desingularization.LogResolution.AdditivePolynomials.EmbeddingPairRows
 section
 variable {N : Type u} [NormedField N] [IsUltrametricDist N] {m : ℕ}
 
+omit [IsUltrametricDist N] in
 lemma isLowerTriangular_map {Ω : Type u} [Field Ω] (ι : N →+* Ω) {X : Matrix (Fin m) (Fin m) N} (h : IsLowerTriangular X) :
     IsLowerTriangular (X.map ι) := fun a l hal => by rw [Matrix.map_apply, h a l hal, map_zero]
 
+omit [IsUltrametricDist N] in
 lemma forallIsometricEmbeddingPairs_norm_sub_row_coord_le (K : Subfield N) (M B : Matrix (Fin m) (Fin m) N) (hMl : IsLowerTriangular M)
     (hMd : ∀ a, M a a ∈ K ∧ M a a ≠ 0) (hBl : IsLowerTriangular B) (hBK : ∀ a l, B a l ∈ K)
     (hdB : ∀ a, B a a = M a a)
@@ -35,6 +37,7 @@ lemma forallIsometricEmbeddingPairs_norm_sub_row_coord_le (K : Subfield N) (M B 
       exact hG k hk l') l
   rwa [one_mul] at h
 
+omit [IsUltrametricDist N] in
 lemma mul_apply_mem_of_forall_mem (K : Subfield N) {X Y : Matrix (Fin m) (Fin m) N} (hX : ∀ a l, X a l ∈ K)
     (hY : ∀ a l, Y a l ∈ K) (a l : Fin m) : (X * Y) a l ∈ K := by
   rw [Matrix.mul_apply]
@@ -62,13 +65,13 @@ lemma exists_norm_rows_le_succ_of_approxOfEmbeddingPairInvariant (hPairInvarianc
   have hcB : ∀ a, B a a ≠ 0 := fun a => by rw [hdB]; exact (hMd a).2
   obtain ⟨hl, hdiag, hbd⟩ := addRowCombination_isLowerTriangular_and_norm_le (A := M) (B := B) hMl hBl hcB (fun a => (hdB a).symm) T y'
     (fun l hl => by simp [hy', not_lt.2 hl]) (one_le_pow₀ hδ.le) (one_le_pow₀ hδ.le) hG
-    (fun l hl => by simp only [hy', if_pos hl]; exact hy l)
+    (fun l hl => by simp only [hy', ite_eq_left hl]; exact hy l)
   refine ⟨addRowCombination T y' B, hl, ?_, fun a => by rw [hdiag, hdB], ?_⟩
   · refine mul_apply_mem_of_forall_mem K (fun a l => ?_) hBK
     rw [Matrix.add_apply, Matrix.one_apply, Matrix.of_apply]
     refine Subfield.add_mem _ ?_ ?_
-    · split_ifs <;> simp [Subfield.one_mem, Subfield.zero_mem]
-    · simp only [hy']; split_ifs <;> simp [hyK, Subfield.zero_mem]
+    · split_ifs <;> simp
+    · simp only [hy']; split_ifs <;> simp [hyK]
   · intro a ha l
     have := hbd a ha l
     rwa [← pow_add, show k + 1 + k = 2 * k + 1 by ring] at this

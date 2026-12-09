@@ -10,6 +10,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K} {S₀ : TangentModelData p ι t j} {hj : j ≤ n}
   {w₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {E : BigIsometricExtension k P} {L : FieldTower S₀ hj w₀ E}
 
+omit [IsUltrametricDist P] in
 theorem exists_algEquiv_of_distLtOne (hSmallEmbExtendsToRingEquiv : Desingularization.AbsorbingWords.SmallEmbeddingExtendsToRingEquiv.{u}) (E' : BigIsometricExtension k E.Q) (η' Q' : K →ₐ[k] E'.Q)
     (hn : Desingularization.NonarchimedeanAnalysis.DistLtOne (η' : K → E'.Q) Q') :
     ∃ g : E'.Q ≃ₐ[k] E'.Q, Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g ∧ (∀ y, ‖g y‖ = ‖y‖) ∧ ∀ h, g (η' h) = Q' h := by

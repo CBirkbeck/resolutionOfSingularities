@@ -11,14 +11,17 @@ noncomputable def sectionRatio (i0 i : ChartIndex η' Q) : K' := ρ' ⟨Q.s i.1 
 
 noncomputable abbrev imageChart (i : ChartIndex η' Q) : Subalgebra k K' := specializationImage η' ρ' (affineChart Q i.1)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_sections_div (a b : ChartIndex η' Q) : IsUnitIn η' (Q.s a.1 / Q.s b.1) :=
   ⟨b.2 a.1, div_ne_zero (Q.ne _) (Q.ne _), by rw [inv_div]; exact a.2 b.1⟩
 
 variable (hker : ∀ x : η', ρ' x = 0 ↔ ¬ IsUnitIn η' (x : K))
 include hker
 
+omit [FaithfulSMul k K] in
 theorem sectionRatio_ne_zero (i0 i : ChartIndex η' Q) : sectionRatio ρ' Q i0 i ≠ 0 := apply_ne_zero_of_isUnitIn ρ' hker (isUnitIn_sections_div Q i i0)
 
+omit [FaithfulSMul k K] in
 theorem sectionRatio_div_sectionRatio (i0 a b : ChartIndex η' Q) :
     sectionRatio ρ' Q i0 a / sectionRatio ρ' Q i0 b = ρ' ⟨Q.s a.1 / Q.s b.1, b.2 a.1⟩ := by
   rw [div_eq_iff (sectionRatio_ne_zero ρ' Q hker i0 b)]
@@ -64,6 +67,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   {j : ℕ} {F : EquivariantBoundaryVariety k K j} {η' : Subalgebra k K} (ρ' : η' →ₐ[k] K') (Q : QuasiProjectiveSections F)
 
+omit [FaithfulSMul k K] in
 theorem fg_specializationImage {A : Subalgebra k K} (hle : A ≤ η') (hfg : A.FG) : (specializationImage η' ρ' A).FG := by
   have h : Subalgebra.comap η'.val A = (⊤ : Subalgebra k A).map (Subalgebra.inclusion hle) := by
     ext x
@@ -95,6 +99,7 @@ theorem isHomogeneous_imageChart (hB : ChartAxioms k) (hG : GradingProperties k)
     exact ⟨c' l, (hc l).1, rfl⟩
   · exact (Subalgebra.mem_toSubmodule _).2 ((mem_specializationImage ρ').2 ⟨c' l, (hc l).2, rfl⟩)
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_sectionRatio (G' : TorusGrading k K' j)
     (hpc : ∀ l, (G'.pc l : Set K') = ρ' '' {x : η' | (x : K) ∈ F.G.pc l}) (i0 i : ChartIndex η' Q) :
     IsHomogeneous G' (sectionRatio ρ' Q i0 i) := by

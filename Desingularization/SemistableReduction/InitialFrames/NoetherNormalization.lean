@@ -23,12 +23,12 @@ theorem exists_noetherNormalization_reductionSubalgebra [Fact p.Prime] [CharP k 
       Module.Finite (Algebra.adjoin (Desingularization.NilpotentDerivations.Reduction.residueField P) (Set.range wb)) (MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) ∧
       (∀ i, bb i ∈ reductionSubalgebra hR) ∧
       ∀ f ∈ reductionSubalgebra hR, f ∈ Submodule.span (Algebra.adjoin (residueSubfield T.K') (Set.range wb)) (Set.range bb) := by
-  haveI : CharP P p := charP_of_charP_base (k := k)
-  haveI : CharP (Desingularization.NilpotentDerivations.Reduction.residueField P) p := charP_residueField
-  haveI : CharP (residueSubfield T.K') p := (CharP.charP_iff_prime_eq_zero (Fact.out)).2
+  have : CharP P p := charP_of_charP_base (k := k)
+  have : CharP (Desingularization.NilpotentDerivations.Reduction.residueField P) p := charP_residueField
+  have : CharP (residueSubfield T.K') p := (CharP.charP_iff_prime_eq_zero (Fact.out)).2
     (Subtype.ext (by push_cast; exact CharP.cast_eq_zero (Desingularization.NilpotentDerivations.Reduction.residueField P) p))
-  haveI : IsAlgClosed P := T.big.ac
-  haveI : IsAlgClosed (Desingularization.NilpotentDerivations.Reduction.residueField P) := Desingularization.SemistableReduction.UniversalPolydiscs.ProjectiveTensorNorm.isAlgClosed_residueField (F := P)
+  have : IsAlgClosed P := T.big.ac
+  have : IsAlgClosed (Desingularization.NilpotentDerivations.Reduction.residueField P) := Desingularization.SemistableReduction.UniversalPolydiscs.ProjectiveTensorNorm.isAlgClosed_residueField (F := P)
   exact hIF (residueSubfield T.K') (Desingularization.NilpotentDerivations.Reduction.residueField P) m M (reductionSubalgebra hR) (flagBasisReduction hR hOrthonormalFlag) isFFinite_residueSubfield (flagBasisReduction_mem_reductionSubalgebra hR hOrthonormalFlag)
     (finite_adjoin_flagBasisReduction hR hOrthonormalFlag hReductionFinite) (fun wb hwb hind => exists_bound_not_linearIndependent_reductionSubalgebra hR hOrthonormalFlag wb hwb hind) (not_algebraicIndependent_succ_reductionSubalgebra hR)
 
@@ -41,6 +41,7 @@ variable {T : HullSetting p η n n' j m}
 variable (hR : RestrictionProperties T)
 include hR
 
+omit hR in
 lemma memTateAlgebra_eval_of_coeff_mem [CompleteSpace P] (C' : MvPolynomial (Fin m) P) (hC : ∀ I, C'.coeff I ∈ T.K' ∧ ‖C'.coeff I‖ ≤ 1)
     (w : Fin m → P) : MemTateAlgebra T.K' w 1 (MvPolynomial.eval w C') := by
   refine ⟨C', Desingularization.SemistableReduction.UniversalPolydiscs.TateAlgebraEvaluation.isRestricted_coe C', fun I => ?_, ?_⟩
@@ -76,7 +77,7 @@ lemma exists_memTateAlgebra_combination_norm_sub_lt_one [CompleteSpace P] (wb : 
   have hcK1 : ∀ i, ‖(cK i : P)‖ ≤ 1 := fun i => by
     rw [hcK, coe_evalAmbient]; exact norm_eval_le_of_norm_coeff_le hw1 _ zero_le_one fun I => (hC' i I).2
   refine ⟨fun i => (cK i : P), fun i => ?_, ?_⟩
-  · have := memTateAlgebra_eval_of_coeff_mem hR (C' i) (hC' i) (fun i => (wK i : P))
+  · have := memTateAlgebra_eval_of_coeff_mem (C' i) (hC' i) (fun i => (wK i : P))
     rw [← coe_evalAmbient (C' i) (fun I => (hC' i I).1) wK] at this
     exact this
   set d : T.KK := yK - ∑ i, cK i * yb i with hd
@@ -87,7 +88,7 @@ lemma exists_memTateAlgebra_combination_norm_sub_lt_one [CompleteSpace P] (wb : 
     exact (adjoinClosureSubring T.toTangentSetting).sub_mem hy (Subring.sum_mem _ fun i _ => (adjoinClosureSubring T.toTangentSetting).mul_mem
       (evalAmbient_mem_adjoinClosure _ _ _ hwA) (hbA i))
   have hterm1 : ∀ i, ‖(cK i : P) * (yb i : P)‖ ≤ 1 := fun i => by
-    rw [norm_mul]; exact mul_le_one₀ (hcK1 i) (norm_nonneg _) (hb1 i)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hcK1 i)).trans (hb1 i)
   have hd1 : ‖(d : P)‖ ≤ 1 := by
     rw [hdc, sub_eq_add_neg]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hy1 ?_)

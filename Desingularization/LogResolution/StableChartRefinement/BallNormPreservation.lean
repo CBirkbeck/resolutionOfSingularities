@@ -19,6 +19,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 namespace FamilyEquivariance
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem preservesBallNormsFamilies_of_conjugatesDomainByAut (hP1 : ExistsProductChart k Ω) (hLF : ChartHenselizationClosed k Ω (normValuation Ω)) (hV : VarsMemHenselization (X := X) (Y := Y))
     (hC : ConjugatesDomainByAut (X := X) (Y := Y)) : PreservesBallNormsFamilies (X := X) (Y := Y) := by
   intro Z D J R₀ A₀ hH S S₀ hS hS₀ t ht g hi hg hu hb

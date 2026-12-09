@@ -38,14 +38,14 @@ theorem exists_mem_boundaryPoints_untiltIdealNorm_eq [FaithfulSMul Λ K] (hC : U
   obtain ⟨h1, -, -, -, hz, halg, -⟩ := hC Q.ξ Q.dist
   have heta : Q.η ⟨m, hmQ'⟩ = algebraMap (UntiltRing Vp Q.ξ) (UntiltField Vp Q.ξ) (Ideal.Quotient.mk _ (jz s0)) := he.symm
   have hQm : Q.seminorm m = (Vp.v (∏ i, τ i ^ c.C.α i) : ℝ) := by
-    unfold UntiltPoint.seminorm; rw [dif_pos hmQ', heta, halg, h1, GradedChartHypotheses.TwistedMoveLift.untiltNorm_map_prod_coord_pow Q.dist c.C hQ.2.1]
+    unfold UntiltPoint.seminorm; rw [dite_eq_left hmQ', heta, halg, h1, GradedChartHypotheses.TwistedMoveLift.untiltNorm_map_prod_coord_pow Q.dist c.C hQ.2.1]
   have hpos : (0 : ℝ) < Vp.v (∏ i, τ i ^ c.C.α i) := by
     have h0 := hQ.2.1.2.1
     exact_mod_cast (pos_iff_ne_zero.2 fun e => h0 (Vp.eq_zero _ e))
   have hlt1 : (Vp.v (∏ i, τ i ^ c.C.α i) : ℝ) < 1 := by exact_mod_cast hQ.2.1.2.2
   have hne : Q.η ⟨m, hmQ'⟩ ≠ 0 := by
     intro e
-    have : Q.seminorm m = 0 := by unfold UntiltPoint.seminorm; rw [dif_pos hmQ', e, (hz 0).2 rfl]; rfl
+    have : Q.seminorm m = 0 := by unfold UntiltPoint.seminorm; rw [dite_eq_left hmQ', e, (hz 0).2 rfl]; rfl
     linarith
   have hnq : (⟨m, hmA⟩ : c.A) ∉ vanishingPrime Q h := (notMem_vanishingPrime_iff_isUnitIn Q h _).2 ((eval_ne_zero_iff_isUnitIn Q ⟨m, hmQ'⟩).1 hne)
   have hmU : IsUnitIn (localizedSupport Q h) m := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ChartCompatibility.TiltChartDomination.isUnit_localization_iff (vanishingPrime_isPrime Q h) ⟨m, hmA⟩).2 hnq
@@ -106,7 +106,7 @@ theorem seminorm_eq_untiltNorm_of_isChartLift (hC : UntiltFieldIsValued Vp) {D :
     (hs : Ideal.Quotient.mk _ s = D.ι x) : P.seminorm (x : K) = (untiltNorm Vp P.ξ (jP s) : ℝ) := by
   obtain ⟨hmem, -, -, -, hη⟩ := hP
   unfold UntiltPoint.seminorm
-  rw [dif_pos (hmem x)]
+  rw [dite_eq_left (hmem x)]
   have e := hη x s hs
   rw [e, (hC P.ξ P.dist).2.2.2.2.2.1, (hC P.ξ P.dist).1]
 
@@ -115,7 +115,7 @@ theorem seminorm_le_one_of_isChartLift (hC : UntiltFieldIsValued Vp) {D : Double
   obtain ⟨hmem, -, -, -, hη⟩ := hP
   obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (D.ι x)
   unfold UntiltPoint.seminorm
-  rw [dif_pos (hmem x)]
+  rw [dite_eq_left (hmem x)]
   have e := hη x s hs
   rw [e]
   exact_mod_cast ((hC P.ξ P.dist).2.2.2.2.2.2 _).2 ⟨_, rfl⟩
@@ -156,6 +156,7 @@ end
 variable {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] {red : Λ →+* kb} {mt : ℕ}
   {t : Fin mt → Λ} {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j}
   {eqv : PointSpace Λ KV → Prop} {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om omD : UntiltPointRel Vp Λ KV t}
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem untiltIdealNorm_liftIdeal_pow_eq_untiltNorm_prod (hstd : TiltStandingHypotheses Vp red F eqv V Tv r₀ om omD) (yy : TiltFrame Vp Λ kb red F V Tv r₀ omD)
     {Dc : DoubleChart p Λ yy.tiltData.Kh kb yy.tiltData.Kb} (hDc : Dc ∈ yy.tiltData.T.ch) {P : UntiltPoint Vp Λ yy.tiltData.Kh t}
     {jP : Dc.S →+* WittVector p O} (hP : Dc.IsChartLift Vp P jP) :
@@ -202,6 +203,7 @@ theorem untiltIdealNorm_liftIdeal_pow_eq_untiltNorm_prod (hstd : TiltStandingHyp
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SchwarzLemma.untiltNorm_congr_of_span_eq Vp hspan.symm]
   rfl
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] [FaithfulSMul Λ KV] in
 theorem seminorm_le_untiltIdealNorm_liftIdeal (hC : UntiltFieldIsValued Vp) (yy : TiltFrame Vp Λ kb red F V Tv r₀ omD) (Th : yy.tiltData.Kh) {Dc : DoubleChart p Λ yy.tiltData.Kh kb yy.tiltData.Kb}
     (hr : 1 ≤ r₀) (x : Fin Dc.n → Dc.R) (γ : Fin Dc.n → ℕ)
     (hx : ∀ l, Dc.ι (x l) = Ideal.Quotient.mk _ (Dc.C.coord l)) (hα : ∀ l, Dc.C.α l = r₀ * γ l)

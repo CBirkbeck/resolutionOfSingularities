@@ -12,6 +12,7 @@ variable (p : ℕ) [Fact p.Prime] {m : ℕ} {t : Fin m → Λ}
 variable {F₀ : InvertibleBoundaryVariety Λ K 0 p t} {N l : ℕ} {X' : FrameOverBase F₀.toEquivariantBoundaryVariety l K'} {V : PointSpace Λ K'} {R : Subalgebra Λ K'}
   (D : NaturalChartAtPoint p F₀ N X' V R)
 
+omit [Fact (Nat.Prime p)] in
 theorem natCast_mem_span_monomial_naturalEquation : (p : D.S₁) ∈ Ideal.span {D.G.ι₁ D.c.C.monomial, D.G.FFn} := by
   have hx : D.G.ι₁ D.c.C.monomial ∈ Ideal.span ({D.G.ι₁ D.c.C.monomial, D.G.FFn} : Set D.S₁) :=
     Ideal.subset_span (by simp)
@@ -30,6 +31,7 @@ theorem natCast_mem_span_monomial_naturalEquation : (p : D.S₁) ∈ Ideal.span 
   rw [e]
   exact Ideal.add_mem _ (Ideal.sub_mem _ hF hd) (Ideal.mul_mem_right _ _ hx)
 
+omit [Fact (Nat.Prime p)] in
 theorem span_natCast_monomial_pow_le_truncationIdeal (M₀ : ℕ) : Ideal.span {(p : D.S₁), D.G.ι₁ D.c.C.monomial} ^ M₀ ≤ truncationIdeal p D M₀ := by
   have h1 : Ideal.span {(p : D.S₁), D.G.ι₁ D.c.C.monomial} ≤ Ideal.span {D.G.ι₁ D.c.C.monomial, D.G.FFn} := by
     rw [Ideal.span_le]
@@ -52,6 +54,7 @@ theorem span_natCast_monomial_pow_le_truncationIdeal (M₀ : ℕ) : Ideal.span {
     rw [pow_succ]
     ring
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_mem_homogeneous_mul_sub_mem_truncationIdeal {w : Fin l → ℤ} {a : D.c.S} {z : D.S₁} {k₀ M₀ : ℕ} (ha : a ∈ D.𝒢.𝒜 w)
     (h : D.G.tS a * D.G.φ (Ideal.Quotient.mk (Ideal.span {D.G.FFn}) D.G.g) ^ k₀ -
       D.G.φ (Ideal.Quotient.mk (Ideal.span {D.G.FFn}) z) ∈ (adicIdeal p D.G.toNaturalPolydiscAlgebra).map D.G.φ ^ M₀) :

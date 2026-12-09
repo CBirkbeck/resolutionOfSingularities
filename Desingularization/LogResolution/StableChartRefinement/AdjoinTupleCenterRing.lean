@@ -94,7 +94,7 @@ theorem logNormalizer_mem_centerRing (C : ValuationChart (normValuation Ω) L) (
   rcases i with i | i
   · exact (C.x_mem i).1
   · exact one_mem _
-theorem isMonomial_logNormalizer (C : ValuationChart (normValuation Ω) L) (i : C.CoordinateIndex) : C.IsMonomial (C.logNormalizer i) := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian.isMonomial_logNormalizer C i
+theorem isMonomial_logNormalizer (C : ValuationChart (normValuation Ω) L) (i : C.CoordinateIndex) : C.IsMonomial (C.logNormalizer i) := Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian.isMonomial_logNormalizer C i
 theorem nnnorm_le_one_of_mem_centerRing (C : ValuationChart (normValuation Ω) L) (f : Ω) (hf : f ∈ C.R) : ‖f‖₊ ≤ 1 := C.valuation_le_one hf
 theorem mem_of_mem_centerRing (C : ValuationChart (normValuation Ω) L) (f : Ω) (hf : f ∈ C.R) : f ∈ L := C.mem_of_mem_centerRing hf
 theorem isTrivialOn_of_isLargeHahnField (hB : IsLargeHahnField k Ω) : Henselization.IsTrivialOn k Ω (normValuation Ω) := hB.normValuation_algebraMap_eq_one
@@ -110,7 +110,7 @@ theorem exists_isDominatedBy_isAdaptedMonomial [Desingularization.LogResolution.
 theorem ringExpChar_prime_and_charP (k Ω : Type u) [Field k] [Desingularization.LogResolution.IsPerfectPrimeField k] [Field Ω] [Algebra k Ω] :
     Fact (ringExpChar Ω).Prime ∧ CharP Ω (ringExpChar Ω) := by
   obtain ⟨p, h1, h2, -⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  obtain rfl := LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian.eq_ringExpChar_of_charP (Ω := Ω) p
+  obtain rfl := LocalUniformizationCharts.LogJacobian.eq_ringExpChar_of_charP (Ω := Ω) p
   exact ⟨h1, h2⟩
 
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}

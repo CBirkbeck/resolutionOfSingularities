@@ -10,7 +10,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 theorem normValuation_apply (x : Ω) : normValuation Ω x = ‖x‖₊ := rfl
 
 theorem normValuation_lt_one_iff (a : Ω) : normValuation Ω a < 1 ↔ ‖a‖ < 1 := by
-  rw [normValuation_apply, ← NNReal.coe_lt_coe, coe_nnnorm, NNReal.coe_one]
+  rw [normValuation_apply, ← NNReal.coe_lt_coe, coe_nnNorm, NNReal.coe_one]
 
 theorem mem_of_mem_centerRing {L : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) L) {y : Ω} (hy : y ∈ C.R) : y ∈ L := by
   obtain ⟨κ, B, hB, hR⟩ := C.aff
@@ -26,10 +26,11 @@ theorem norm_le_one_of_mem_centerRing {L : IntermediateField k Ω} (C : Valuatio
   obtain ⟨g, hg, h, _, hh, rfl⟩ := hy'
   have h1 : ‖g‖₊ ≤ 1 := hB.2.1 g hg
   have h2 : ‖h‖₊ = 1 := hh
-  have h2' : ‖h‖ = 1 := by rw [← coe_nnnorm, h2, NNReal.coe_one]
+  have h2' : ‖h‖ = 1 := by rw [← coe_nnNorm, h2, NNReal.coe_one]
   rw [norm_div, h2', div_one]
   exact_mod_cast h1
 
+omit [IsUltrametricDist Ω] in
 theorem norm_sub_lt_one_of_isInUnitBall {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π : S →ₐ[k] Ω} (hπ : IsInUnitBall S x π) (f : S) : ‖π f - f‖ < 1 := by
   obtain ⟨θ, h1, h2⟩ := hπ.1
   exact lt_of_le_of_lt (h2 f) h1
@@ -89,6 +90,7 @@ end
 section
 variable {c : Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem summable_norm_mul_pow_of_norm_le_one (s : ℕ → Ω) (hs : ∀ e, ‖s e‖ ≤ 1) (hc : ‖c‖ < 1) :
     Summable (fun e => ‖s e * c ^ e‖) := by
   refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun e => ?_)
@@ -107,10 +109,12 @@ theorem norm_tsum_tail_le (s : ℕ → Ω) (hs : ∀ e, ‖s e‖ ≤ 1) (hc : �
 
 variable [CompleteSpace Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem summable_mul_pow_of_norm_le_one (s : ℕ → Ω) (hs : ∀ e, ‖s e‖ ≤ 1) (hc : ‖c‖ < 1) :
     Summable (fun e => s e * c ^ e) :=
   (summable_norm_mul_pow_of_norm_le_one s hs hc).of_norm
 
+omit [IsUltrametricDist Ω] in
 theorem tsum_mul_tsum_eq_tsum_antidiagonal (s t : ℕ → Ω) (hs : ∀ e, ‖s e‖ ≤ 1) (ht : ∀ e, ‖t e‖ ≤ 1) (hc : ‖c‖ < 1) :
     (∑' e, s e * c ^ e) * (∑' e, t e * c ^ e) =
       ∑' e, (∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, s p.1 * t p.2) * c ^ e := by

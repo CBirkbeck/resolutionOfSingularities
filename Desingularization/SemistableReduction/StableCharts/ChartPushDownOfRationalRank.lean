@@ -29,8 +29,8 @@ theorem existsChartLocalizationAtCenter_of_ratRankEq (hR : RatRankEq (X := X) (Y
   obtain ⟨x, c', s', y, W, hx, hvi, hxm, hy, hW, hm, hWi, hs, hd⟩ := hH c ϑ hT hK1
   have hr : Z.R₁.r = Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) ϑ.fieldRange) := (hHR c ϑ hT hK2).symm
   obtain ⟨C, hCR, hxy⟩ := Charts.TrivialOnBase.chartExistsOfParameters_of_isTrivialOnBase hw ϑ.fieldRange _ Z.R₁.r c' s' x y W (isAffineModelAdjoinImageOfPreservesNorms Z H₀ hGen ϑ hK0)
-    (fun i => ⟨(hxm i).1, by rw [normValuation_eq_nnnorm, ← NNReal.coe_lt_coe, coe_nnnorm]; simpa using (hxm i).2⟩)
-    (fun j => ⟨(hy j).1, by rw [normValuation_eq_nnnorm, ← NNReal.coe_lt_coe, coe_nnnorm]; simpa using (hy j).2⟩) hW hm hvi hWi hr hs hd
+    (fun i => ⟨(hxm i).1, by rw [normValuation_eq_nnnorm, ← NNReal.coe_lt_coe, coe_nnNorm]; simpa using (hxm i).2⟩)
+    (fun j => ⟨(hy j).1, by rw [normValuation_eq_nnnorm, ← NNReal.coe_lt_coe, coe_nnNorm]; simpa using (hy j).2⟩) hW hm hvi hWi hr hs hd
   obtain ⟨hrr, -, hxe, -⟩ := hxy
   refine ⟨C, ?_, hrr, fun i => ?_⟩
   · show (C.R : Set Ω) = _

@@ -18,7 +18,7 @@ theorem of_isTorusPresentation_of_isLocalSubalgebra {k : Type u} [Field k] [Desi
     movesPBasisRationally_of_isTorusPresentation hp h⟩
   · cases n with
     | zero =>
-      refine ⟨1, 0, tor.τ f, fun d => ?_, fun d => ?_, MvPolynomial.coeff_zero_one, hkeep f hf, ?_⟩
+      refine ⟨1, 0, tor.τ f, fun d => ?_, fun d => ?_, AddMonoidAlgebra.coeff_one_zero, hkeep f hf, ?_⟩
       · rw [MvPolynomial.coeff_one]; split_ifs
         · exact S.one_mem
         · exact S.zero_mem

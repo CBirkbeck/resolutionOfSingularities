@@ -28,8 +28,8 @@ theorem monomialLattice_index_lt_of_star_blowup_point (hB : SubalgebraSpectrumPr
     (hord : ∀ m ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π₀) R, (c : ℚ) * (ord (Desingularization.LogRegularModels.pullback X π₀) ξ' m : ℚ) = weightedOrderSum V (Desingularization.LogRegularModels.pullback X π₀) η w m) :
     (monomialLattice W (Desingularization.LogRegularModels.pullback X π₀) R').FiniteIndex ∧ (monomialLattice W (Desingularization.LogRegularModels.pullback X π₀) R').index < (monomialLattice V (Desingularization.LogRegularModels.pullback X π₀) R).index := by
   classical
-  letI : Fintype (components V (Desingularization.LogRegularModels.pullback X π₀) R) := (hL.fin K X π₀ V hG R hR).fintype
-  letI : Fintype (components W (Desingularization.LogRegularModels.pullback X π₀) R') := (hL.fin K X π₀ W hGW R' hR').fintype
+  let : Fintype (components V (Desingularization.LogRegularModels.pullback X π₀) R) := (hL.fin K X π₀ V hG R hR).fintype
+  let : Fintype (components W (Desingularization.LogRegularModels.pullback X π₀) R') := (hL.fin K X π₀ W hGW R' hR').fintype
   have hsubη : components V (Desingularization.LogRegularModels.pullback X π₀) η ⊆ components V (Desingularization.LogRegularModels.pullback X π₀) R := fun ξ h => ⟨h.1, hRη.trans h.2.1, h.2.2⟩
   obtain ⟨i0, hi0, hi0ρ⟩ := Set.not_subset.1 hnot
   let iC : components V (Desingularization.LogRegularModels.pullback X π₀) R := ⟨i0, hsubη hi0⟩
@@ -54,15 +54,15 @@ theorem monomialLattice_index_lt_of_star_blowup_point (hB : SubalgebraSpectrumPr
     intro m hm ξ
     by_cases hξ : ξ = o
     · subst hξ
-      simp only [Φ, if_true, v]
+      simp only [Φ, ite_true, v]
       have h1 := hord m hm
       rw [weightedOrderSum_eq_sum_extendWeightsByZero (W := V) (R := R) hsubη] at h1
       have e : ∑ x : components V (Desingularization.LogRegularModels.pullback X π₀) R, extendWeightsByZero w x / (c : ℚ) * (ord (Desingularization.LogRegularModels.pullback X π₀) x.1 m : ℚ) =
           (∑ x : components V (Desingularization.LogRegularModels.pullback X π₀) R, extendWeightsByZero w x * (ord (Desingularization.LogRegularModels.pullback X π₀) x.1 m : ℚ)) / c := by
         rw [Finset.sum_div]; apply Finset.sum_congr rfl; intro x _; ring
       rw [e, ← h1, mul_div_cancel_left₀ _ hcq]
-    · simp only [Φ, hξ, if_false, Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
-        if_true]
+    · simp only [Φ, hξ, ite_false, Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
+        ite_true]
       rw [hgval ξ hξ]
   have hLR' : IsLocalSubalgebra R' := NormalVarietyProperties.isLocalSubalgebra_of_mem_variety hB hGW.2.2.1 hR'
   have hdecomp : ∀ m' ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π₀) R', ∃ m₁ ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π₀) R, ∃ m₂ ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π₀) R,
@@ -139,7 +139,7 @@ theorem monomialLattice_index_lt_of_star_blowup_point (hB : SubalgebraSpectrumPr
     obtain ⟨m, hm, rfl⟩ := hs
     refine ⟨ord (Desingularization.LogRegularModels.pullback X π₀) ξ' m, ?_⟩
     have := hphi m hm o
-    simp only [Φ, if_true] at this
+    simp only [Φ, ite_true] at this
     exact this.symm
   · intro j
     have h0 : 0 ≤ extendWeightsByZero w j := by

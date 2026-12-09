@@ -14,7 +14,7 @@ theorem fibersOverExtensions : FiberThroughOriginOverExtensions k p := fibersOve
 
 theorem existsHomogeneousPolydisc : ExistsHomogeneousPolydisc k p :=
   existsHomogeneousPolydisc_of_thickOfRadicialSubfield (tangentSystemIsFiberSystem k p) (fiberSystemBaseChangeVolume k p) (fiberSystemHomogeneous k p) isometryExtends (existsBigExtension k)
-    (ArtinSchreierDiscs.thickOfRadicialSubfield_of_existsAlmostOrthogonalPBasis (AlgClosedValuedFields.AlgClosedValuedFields.existsAlmostOrthogonalPBasis p))
+    (ArtinSchreierDiscs.thickOfRadicialSubfield_of_existsAlmostOrthogonalPBasis (AlgClosedValuedFields.existsAlmostOrthogonalPBasis p))
 
 theorem hasFlatLevelOfFinitePairs_of_deckGroupBreaks (hB : Desingularization.NonarchimedeanAnalysis.Polydisc.FirstBreakFiniteDeckGroup k p) : AffinoidFrames.HasFlatLevelOfFinitePairs k p :=
   hasFlatLevelOfFinitePairs_of_existsHomogeneousPolydisc k p orderPAutIsTranslation hB (fibersOverExtensions k p) (existsHomogeneousPolydisc k p)

@@ -62,7 +62,7 @@ lemma eq_rename_killCompl_of_onlyIn {f : MvPowerSeries (Fin n) P}
     intro x hx
     by_contra h2
     have := hf K h x (Finsupp.mem_support_iff.2 h2)
-    simp only [Set.mem_setOf_eq] at this
+    simp only [Set.mem_ofPred_eq] at this
     omega
 
 lemma killCompl_rename (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : killCompl (baseEmbedding hj) (rename (baseEmbedding hj) f) = f :=
@@ -116,7 +116,7 @@ lemma inBaseVariables_add_single_iff (K : Fin n →₀ ℕ) (l : Fin j) :
     rw [Finsupp.add_apply] at this
     omega
   · intro h x hx
-    rw [Finsupp.add_apply, h x hx, Finsupp.single_apply, if_neg (by rintro rfl; omega)]
+    rw [Finsupp.add_apply, h x hx, Finsupp.single_apply, ite_eq_right (by rintro rfl; omega)]
     rfl
 
 lemma baseExponent_single (l : Fin j) (c : ℕ) : baseExponent hj (Finsupp.single (baseEmbedding hj l) c) = Finsupp.single l c := by
@@ -142,7 +142,7 @@ lemma pd_rename_eq_zero_of_le {l : Fin n} (hl : j ≤ (l : ℕ)) (f : Desingular
   rw [coeff_pd, map_zero, coeff_rename_of_not_inBaseVariables hj, mul_zero]
   intro h
   have := h l hl
-  rw [Finsupp.add_apply, Finsupp.single_apply, if_pos rfl] at this
+  rw [Finsupp.add_apply, Finsupp.single_apply, ite_eq_left rfl] at this
   omega
 
 end

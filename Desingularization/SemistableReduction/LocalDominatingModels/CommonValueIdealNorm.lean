@@ -8,6 +8,7 @@ universe u
 namespace ExistsModelOnAnnulusOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_pow {K : Type u} [Field K] [Algebra k K] (w : Desingularization.LogRegularModels.SeminormPoint k K) {x : K} (hx : x ∈ w.R) :
     ∀ n : ℕ, w.v (x ^ n) = w.v x ^ n
   | 0 => by simpa using w.one
@@ -16,18 +17,24 @@ theorem toFun_pow {K : Type u} [Field K] [Algebra k K] (w : Desingularization.Lo
 section
 variable (L : LocalAlgebraInputs k) (B : LocalizedFrame k) {w : B.Point} (hw : w ∈ B.F.tube B.space)
 include L hw
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_mulIdeal {I J : Desingularization.LogRegularModels.IdealSheaf k B.K} (hI : B.IsStable I) (hJ : B.IsStable J) : B.idealNorm (mulIdeal I J) w = B.idealNorm I w * B.idealNorm J w :=
   (L.valuation_point.norm_ops B.F.var hI.1.1 hJ.1.1 hw.2.2).1
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_addIdeal {I J : Desingularization.LogRegularModels.IdealSheaf k B.K} (hI : B.IsStable I) (hJ : B.IsStable J) : B.idealNorm (addIdeal I J) w = max (B.idealNorm I w) (B.idealNorm J w) :=
   (L.valuation_point.norm_ops B.F.var hI.1.1 hJ.1.1 hw.2.2).2.1
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_powIdeal {I : Desingularization.LogRegularModels.IdealSheaf k B.K} (hI : B.IsStable I) (n : ℕ) : B.idealNorm (powIdeal I n) w = B.idealNorm I w ^ n :=
   (L.valuation_point.norm_ops B.F.var hI.1.1 hI.1.1 hw.2.2).2.2.1 n
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_nonneg {I : Desingularization.LogRegularModels.IdealSheaf k B.K} (hI : B.IsStable I) : 0 ≤ B.idealNorm I w :=
   (L.valuation_point.norm_ops B.F.var hI.1.1 hI.1.1 hw.2.2).2.2.2.2.1
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_le_one {I : Desingularization.LogRegularModels.IdealSheaf k B.K} (hI : B.IsStable I) : B.idealNorm I w ≤ 1 :=
   (L.valuation_point.norm_ops B.F.var hI.1.1 hI.1.1 hw.2.2).2.2.2.2.2.1
 end
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_pos_of_isGoodAtCenter (C : NormCalculus k) (B : LocalizedFrame k) {w : B.Point} (hw : w ∈ B.F.tube B.space) {s J : Desingularization.LogRegularModels.IdealSheaf k B.K} (hs : B.IsStable s)
     (hJ : B.IsStable J) (hg : IsLogRegularAtCenterOnBlowup B.F s w) : 0 < B.idealNorm J w :=
   ((C.num _ _ B.F s J hs.1 hJ.1 w hw).2 hg).2.1
@@ -35,6 +42,7 @@ theorem idealNorm_pos_of_isGoodAtCenter (C : NormCalculus k) (B : LocalizedFrame
 namespace InductionData
 variable {A : LocalizedFrame k} {t W : Desingularization.LogRegularModels.IdealSheaf k A.K} (D : InductionData A t W)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_eq_of_commonValue_le (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hW : A.IsStable W) {w : D.B.Point} (hw : w ∈ D.B.F.tube D.B.space)
     (hg : IsLogRegularAtCenterOnBlowup D.B.F D.s w) (hl : D.B.idealNorm (principalIdeal D.lam) w ≤ D.B.idealNorm D.B.F.π w ^ (D.M₀ + 1)) :
     D.B.idealNorm D.commonValueAddUniformizer w = D.B.idealNorm D.B.F.π w ∧ 0 ≤ D.normRatio w ∧ D.normRatio w ≤ 1 ∧ ballSup D.B.F D.s D.pullbackOfW (D.normRatio w) w = D.B.idealNorm D.pullbackOfW w ∧

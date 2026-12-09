@@ -66,7 +66,7 @@ theorem exists_norm_le_one_automorphismSum_eq_one : ∃ χ : U.AA, ‖(χ : P)�
   have ht1 : ‖(t : P) - 1‖ < 1 := by
     have e : reduction U ⟨t, t.2, htS⟩ = reduction U 1 := by
       rw [map_one, ← hw]
-      simp only [HSMul.hSMul, SMul.smul, mulSemiringActionResidueRing_smul, residueRingMap_reduction, ← map_sum]
+      simp only [HSMul.hSMul, mulSemiringActionResidueRing_smul, residueRingMap_reduction, ← map_sum]
       congr 1
       apply Subtype.ext
       push_cast

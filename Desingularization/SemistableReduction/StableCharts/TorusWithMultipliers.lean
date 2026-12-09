@@ -14,6 +14,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 def torusAction (Z : LaterGaussExtension Y) (w : Fin (Z.m + 1) → productChartRing X.C₁ a) (P : TowerExtensions.Point Z) : TowerExtensions.Point Z :=
   (P.1, fun i => P.2 i * P.1 (w i))
 
+omit [IsUltrametricDist Ω] in
 theorem norm_apply_eq_one_of_inv_mem {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (hπ : ∀ f, ‖π f‖ ≤ 1) (c : S)
     (hc : (c : Ω)⁻¹ ∈ S) (c0 : (c : Ω) ≠ 0) : ‖π c‖ = 1 := by
   let ci : S := ⟨(c : Ω)⁻¹, hc⟩

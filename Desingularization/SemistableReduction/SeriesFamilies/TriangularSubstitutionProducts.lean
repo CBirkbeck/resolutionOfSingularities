@@ -19,9 +19,9 @@ theorem isTriangular_X_inl (i : σ) : IsTriangular (X (Sum.inl i) : MvPowerSerie
     rw [coeff_X]
     by_cases h : secondBlock e = 0
     · have : e = Finsupp.single (Sum.inl i) 1 := ext_of_firstBlock_secondBlock (by rw [he, firstBlock_single_inl]) (by rw [h, secondBlock_single_inl])
-      rw [if_pos this, if_pos h]
+      rw [ite_eq_left this, ite_eq_left h]
     · have : e ≠ Finsupp.single (Sum.inl i) 1 := by rintro rfl; exact h (secondBlock_single_inl _ _)
-      rw [if_neg this, if_neg h]
+      rw [ite_eq_right this, ite_eq_right h]
 
 theorem isTriangular_single_of_coeff_eq_X_inr (g : MvPowerSeries (σ ⊕ σ') K) (j : σ')
     (h1 : ∀ d, firstBlock d = 0 → coeff d g = coeff d (X (Sum.inr j)))
@@ -37,8 +37,8 @@ theorem isTriangular_single_of_coeff_eq_X_inr (g : MvPowerSeries (σ ⊕ σ') K)
   · intro e he
     rw [h1 e he, coeff_X]
     by_cases h : secondBlock e = Finsupp.single j 1
-    · rw [if_pos h, if_pos (ext_of_firstBlock_secondBlock (by rw [he, firstBlock_single_inr]) (by rw [h, secondBlock_single_inr]))]
-    · rw [if_neg h, if_neg]; rintro rfl; exact h (secondBlock_single_inr _ _)
+    · rw [ite_eq_left h, ite_eq_left (ext_of_firstBlock_secondBlock (by rw [he, firstBlock_single_inr]) (by rw [h, secondBlock_single_inr]))]
+    · rw [ite_eq_right h, ite_eq_right]; rintro rfl; exact h (secondBlock_single_inr _ _)
 
 theorem isTriangular_prod_pow (g : σ' → MvPowerSeries (σ ⊕ σ') K)
     (h1 : ∀ j d, firstBlock d = 0 → coeff d (g j) = coeff d (X (Sum.inr j)))
@@ -95,7 +95,7 @@ theorem coeff_mem_spanIn_of_subst_coeff_mem [Finite σ] [Finite σ'] {R : Subalg
   rw [finsum_eq_sum_of_support_subset _ (s := insert e hfin.toFinset) (fun x hx => Finset.mem_coe.mpr (Finset.mem_insert_of_mem (hfin.mem_toFinset.mpr hx))),
     ← Finset.add_sum_erase _ _ (Finset.mem_insert_self _ _)] at h0
   have he1 : coeff e (e.prod fun s m => c s ^ m) = 1 := by
-    rw [(isTriangular_prod_pow g h1 h2 e).2 e rfl, if_pos rfl]
+    rw [(isTriangular_prod_pow g h1 h2 e).2 e rfl, ite_eq_left rfl]
   rw [he1, smul_eq_mul, mul_one] at h0
   have hrest : ∑ d ∈ (insert e hfin.toFinset).erase e,
       coeff d F • coeff e (d.prod fun s m => c s ^ m) ∈ Desingularization.LogRegularModels.spanIn R S := by

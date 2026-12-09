@@ -19,12 +19,14 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 variable {p : ℕ} {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.isIntegral_of_le {A B : Subalgebra k K'} (hAB : A ≤ B) {x : K'} (hx : IsIntegral A x) : IsIntegral B x := by
   obtain ⟨q, hq, hqx⟩ := hx
   refine ⟨q.map (Subalgebra.inclusion hAB).toRingHom, hq.map _, ?_⟩
   rw [Polynomial.eval₂_map]
   exact hqx
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.mem_laurentValues_of_isLaurentMonomial (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (c : ZariskiChart p F₀.π F₀.X) {χ : K'} (hχ : IsLaurentMonomial c X'.v χ) :
     χ ∈ laurentValues X' (away c.A (coordinateProduct c)) := by
   obtain ⟨a, b, ha0, rfl⟩ := hχ
@@ -37,6 +39,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · exact zpow_mem_of_mem_of_inv_mem (subalgebra_le_away hB c (coordinate_mem_subalgebra c i)) (coordinate_inv_mem_away hB c hi) _
   · rw [ha0 i hi, zpow_zero]; exact one_mem _
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.adjoin_union_le_laurentValues_away (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (c : ZariskiChart p F₀.π F₀.X) {E : Set K'}
     (hE : ∀ χ ∈ E, IsLaurentMonomial c X'.v χ) :
     Algebra.adjoin k (((mapToExtensionField (K' := K') c.A : Subalgebra k K') : Set K') ∪ E) ≤ laurentValues X' (away c.A (coordinateProduct c)) := by
@@ -48,6 +51,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact this
   · exact mem_laurentValues_of_isLaurentMonomial hB c (hE z hz)
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.exists_eq_chartElement_mul_of_mem_toricChart_of_mem_piece (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (c : ZariskiChart p F₀.π F₀.X) {E : Set K'}
     (hE : ∀ χ ∈ E, IsLaurentMonomial c X'.v χ) {h : K'} (hh : h ∈ toricChart c.A E) {d : Fin l → ℤ}
     (hd : h ∈ X'.F.G.pc d) : ∃ (s : c.A) (χ : K'), IsLaurentMonomial c X'.v χ ∧ h = chartElement (K' := K') c s * χ := by
@@ -63,7 +67,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨s, hs⟩ : ∃ s : c.A, s = ⟨_, hn⟩ := ⟨_, rfl⟩
   let a : Fin c.n → ℤ := fun i => if i ∈ c.C.xs then -(n : ℤ) else 0
   refine ⟨s, (∏ i, (algebraMap K K' ((c.xA i : c.A) : K)) ^ a i) * ∏ j, X'.v j ^ d j,
-    ⟨a, d, fun i hi => if_neg hi, rfl⟩, ?_⟩
+    ⟨a, d, fun i hi => ite_eq_right hi, rfl⟩, ?_⟩
   have hy0 : algebraMap K K' (coordinateProduct c) ≠ 0 := (map_ne_zero_iff _ (algebraMap K K').injective).2 (invertedElement_ne_zero hB c)
   have e1 : (∏ i, (algebraMap K K' ((c.xA i : c.A) : K)) ^ a i) = (algebraMap K K' (coordinateProduct c)) ^ (-(n : ℤ)) := by
     have : ∀ i, (algebraMap K K' ((c.xA i : c.A) : K)) ^ a i =

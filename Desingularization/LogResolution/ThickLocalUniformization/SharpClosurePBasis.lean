@@ -11,8 +11,8 @@ open Desingularization.LogResolution.FFiniteRings.SharpClosureProperties Desingu
 theorem mapMemSharpClosureOfPBasis : MapMemSharpClosureOfPBasis.{u} := by
   intro p e hp Ω _ _ _ κ L _ t₀ K _ _ _ hκ htr hF D t ht g ρ hρ hcl hL hgt
   classical
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap κ K).injective p
-  haveI : CharP Ω p := charP_of_injective_ringHom g.injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap κ K).injective p
+  have : CharP Ω p := charP_of_injective_ringHom g.injective p
   obtain ⟨s, f, M, h, σ, P, hf, hσ, hP, hfr⟩ := Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentationApprox.exists_generators_frobenius_presentation p κ K hF t ht
   let χ : κ →+* Ω := g.comp (algebraMap κ K)
   let z : Fin e → Ω := fun b => χ (t₀.s b) - t₀.s b

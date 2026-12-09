@@ -17,7 +17,7 @@ def nonUnitsIdeal (hb : SubalgebraSpectrumProperties k) {R' : Subalgebra k K'} (
 theorem nonUnitsIdeal_le_jacobson (hb : SubalgebraSpectrumProperties k) {R' : Subalgebra k K'} (hloc : IsLocalSubalgebra R') :
     nonUnitsIdeal (i := i) hb hloc ≤ Ideal.jacobson ⊥ := by
   intro x hx
-  rw [Ideal.mem_jacobson_bot]
+  rw [Ideal.jacobson_bot, Ring.mem_jacobson_iff]
   intro y
   have hxy : ((x * y : weightZeroSubalgebra i R') : K') ∈ Desingularization.LogRegularModels.nonUnits R' := by
     push_cast
@@ -28,7 +28,7 @@ theorem nonUnitsIdeal_le_jacobson (hb : SubalgebraSpectrumProperties k) {R' : Su
     · exfalso
       apply hxy.2
       have hm1 : Desingularization.LogRegularModels.IsUnitIn R' (-1 : K') :=
-        ⟨R'.neg_mem R'.one_mem, by simp, by simpa using R'.neg_mem R'.one_mem⟩
+        ⟨R'.neg_mem R'.one_mem, by simp, by simp⟩
       simpa using isUnitIn_mul h hm1
     · push_cast
       simpa [sub_neg_eq_add, add_comm] using h

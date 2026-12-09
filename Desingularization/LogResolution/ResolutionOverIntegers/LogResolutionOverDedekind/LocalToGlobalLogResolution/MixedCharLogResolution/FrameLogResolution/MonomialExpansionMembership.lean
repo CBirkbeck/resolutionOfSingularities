@@ -29,6 +29,7 @@ def MonomialExpansionMemIffMonomialsMem : Prop := ∀ (K : Type u) [Field K] [Al
   ∀ E' : Set (Fin r → ℤ), IsMonoidIdeal Q' E' → (∑ q ∈ s, unitMonomial e q * h q) ∈ monomialSpanOfSet R' e E' →
     ∀ q ∈ s, unitMonomial e q ∈ monomialSpanOfSet R' e E'
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem monomialExpansionMemIffMonomialsMem_of_classSumNotMem (hU : ClassSumNotMemNonunitMonomialIdeal.{u} p) (hM : ChartMonomialExpansionProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p))
     (hpu : ¬ IsUnit ((p : ℕ) : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p)) : MonomialExpansionMemIffMonomialsMem.{u} p := by
   intro K _ _ _ A A' r Q Q' e α β T T' hQQ' hA' R hR R' hR' hRR' hαR' s h hexp E' hE' hmem
@@ -101,10 +102,10 @@ theorem monomialExpansionMemIffMonomialsMem_of_classSumNotMem (hU : ClassSumNotM
     exact toLex.injective (le_antisymm (not_lt.1 n1) (not_lt.1 n2))
   let φ : (Fin r → ℤ) → (Fin r → ℤ) := fun q => if hq : q ∈ s then (hbelow q hq).choose else q
   have hφT : ∀ q ∈ s, φ q ∈ Tm := fun q hq => by
-    simp only [φ, dif_pos hq]
+    simp only [φ, dite_eq_left hq]
     exact (hbelow q hq).choose_spec.1
   have hφle : ∀ q ∈ s, le (φ q) q := fun q hq => by
-    simp only [φ, dif_pos hq]
+    simp only [φ, dite_eq_left hq]
     exact (hbelow q hq).choose_spec.2
   let H : (Fin r → ℤ) → K := fun t => ∑ q ∈ s.filter (fun q => φ q = t), unitMonomial e (q - t) * h q
   have hHt : ∀ t, H t = ∑ q ∈ s.filter (fun q => φ q = t), unitMonomial e (q - t) * h q := fun t => rfl

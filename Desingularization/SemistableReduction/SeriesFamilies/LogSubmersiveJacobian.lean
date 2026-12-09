@@ -70,7 +70,7 @@ theorem logSubmersiveOfIsUnitLogJacobian_of_coeffSpanProperties (hA : CoeffSpanP
     simp only [J, Matrix.of_apply, ψ]
     have hxi := hx i
     split_ifs with he
-    · rw [if_pos he] at hxi
+    · rw [ite_eq_left he] at hxi
       obtain ⟨m, ⟨hm1, hm2, hm3⟩, m', ⟨hm1', hm2', hm3'⟩, hxe⟩ := hxi
       obtain ⟨U, ⟨hU1, -, -⟩, hU⟩ := exists_div_eq_mul_normalizedUnit hA hm2 hm2' (hK.kmono τ₀ hm₀ hPt hk₀ hπR hne hπ₀ hm1 hm2 hm3)
         (hK.kmono τ₀ hm₀ hPt hk₀ hπR hne hπ₀ hm1' hm2' hm3')
@@ -78,7 +78,7 @@ theorem logSubmersiveOfIsUnitLogJacobian_of_coeffSpanProperties (hA : CoeffSpanP
       have hx0 : x i ≠ 0 := by rw [hxe]; exact div_ne_zero hm2 hm2'
       rw [hU, ← mul_assoc, ← map_mul, inv_mul_cancel₀ hx0, map_one, one_mul]
       exact hU1 _
-    · rw [if_neg he] at hxi
+    · rw [ite_eq_right he] at hxi
       exact hk₀ _ hxi _
   have hG : ∀ j l, G j l ∈ R := fun j l => (hn j).1 _
   have hcard : Fintype.card (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) = Fintype.card ι := by

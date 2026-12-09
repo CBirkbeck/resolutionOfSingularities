@@ -176,14 +176,14 @@ theorem divisorFamily_isStrictPullbackSeq_field (hres : Desingularization.Blowup
     exact IsStrictPullbackSeq.of_length_zero _ _ _
       (divisorFamily_kollarRules_length_eq_zero hres n L j _ hV' hdim' hO' hDB' hjE hcs'')
       (divisorFamily_kollarRules_length_eq_zero hres n L j T hV hdim hO hDB hj hcs)
-  · have hcsne : (coSupport T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.2 hcs
+  · have hcsne : (coSupport T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.1 hcs
     have hcsne' : (coSupport ((T.baseChange K f).withBoundary E').ideal T.mult).Nonempty := by
       rw [hcsEq]
       exact hcsne.preimage hsurj0.surj
     have hcs' : coSupport ((T.baseChange K f).withBoundary E').ideal
         ((T.baseChange K f).withBoundary E').mult ≠ ∅ := by
       rw [hmult]
-      exact Set.nonempty_iff_ne_empty.1 hcsne'
+      exact Set.ne_empty_iff_nonempty.2 hcsne'
     have hpre : DivisorRedStep.preIdeal ((T.baseChange K f).withBoundary E') j hjE =
         (DivisorRedStep.preIdeal T j hj).comap (baseChangeFieldProj T K f) :=
       hfbc.withBoundary_preIdeal T hV K f E' hBE j hj hjE htake hV'

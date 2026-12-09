@@ -9,6 +9,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Field K'] [Algebra k K] [Alge
   [IsScalarTower k K K'] [FaithfulSMul k K] [FaithfulSMul k K']
 variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {U W : PointSpace k K} {m : RationalPowerRatio F} {μ : K'} {Fp : EquivariantBoundaryVariety k K' (j + 1)}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem isUnitIn_algebraMap_of_le_comapBase {R₀ : Subalgebra k K} {R' : Subalgebra k K'} (hle : R₀ ≤ comapBase (K := K) R') {f : K}
     (hf : IsUnitIn R₀ f) : IsUnitIn R' (algebraMap K K' f) :=
   ⟨hle hf.1, (map_ne_zero _).2 hf.2.1, by rw [← map_inv₀]; exact hle hf.2.2⟩

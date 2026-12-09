@@ -44,9 +44,9 @@ lemma exists_subst_leftInverse_of_coeff_eq_X {k : Type u} [Field k] (hB : PowerS
     | inl j =>
       by_cases h : l = Sum.inl j
       · subst h; simp [c]
-      · rw [if_neg (Ne.symm h)]
+      · rw [ite_eq_right (Ne.symm h)]
         simp only [c, Sum.elim_inl, coeff_X]
-        rw [if_neg]
+        rw [ite_eq_right]
         intro h'
         exact h ((Finsupp.single_left_inj one_ne_zero).mp h')
     | inr i =>
@@ -60,7 +60,7 @@ lemma exists_subst_leftInverse_of_coeff_eq_X {k : Type u} [Field k] (hB : PowerS
         rw [(hg1 i).2 _ (by rw [sumFinsuppEquivProdFinsupp_fst_eq_zero_iff]; intro j; simp), coeff_X]
         by_cases h : i' = i
         · subst h; simp
-        · rw [if_neg, if_neg]
+        · rw [ite_eq_right, ite_eq_right]
           · intro h'; exact h (Sum.inr_injective h'.symm)
           · intro h'; exact h (Sum.inr_injective ((Finsupp.single_left_inj one_ne_zero).mp h'))
   have hdet : IsUnitIn R (Matrix.det (Matrix.of fun u l => coeff (Finsupp.single (id l) 1) (c u))) := by
@@ -102,7 +102,7 @@ lemma exists_subst_leftInverse_of_coeff_eq_X {k : Type u} [Field k] (hB : PowerS
     intro i d hd
     refine ⟨fun h1 => hd ?_, fun h2 => hd ?_⟩
     · rw [map_sub, (hg1 i).2 d h1, sub_self]
-    · rw [map_sub, hg2 i d h2, coeff_X, if_neg, sub_zero]
+    · rw [map_sub, hg2 i d h2, coeff_X, ite_eq_right, sub_zero]
       rintro rfl
       rw [sumFinsuppEquivProdFinsupp_snd_eq_zero_iff] at h2
       simpa using h2 i

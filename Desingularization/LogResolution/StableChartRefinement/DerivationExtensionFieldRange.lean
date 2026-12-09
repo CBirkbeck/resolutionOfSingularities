@@ -3,7 +3,7 @@ open IntermediateField MvPolynomial Filter Topology Set
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall.DerivationExtension
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.AdditiveWords.GaussTupleEvaluation Desingularization.LogResolution.AdditiveWords.GaussTupleAppend Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.AdditiveWords.GaussTupleEvaluation Desingularization.LogResolution.AdditiveWords.GaussTupleAppend Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] [Algebra k Ω]
 variable {κg : Subfield Ω}

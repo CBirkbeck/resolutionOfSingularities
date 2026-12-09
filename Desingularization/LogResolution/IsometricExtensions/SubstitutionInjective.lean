@@ -10,6 +10,7 @@ variable {j : ℕ}
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma subst_injective_of_leftInverse {W G : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hW : HasSubst W) (hG : HasSubst G)
     (h : ∀ m, subst G (W m) = X m) : Function.Injective (subst (R := E) W : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) := by
   intro f g hfg
@@ -34,7 +35,7 @@ lemma exists_leftInverse_artinSchreierSubst {p : ℕ} (hp : 2 ≤ p) (a : Fin j)
         rw [eq_iff_iff, iff_false, Finsupp.single_eq_single_iff]; omega
       by_cases hl : m = l
       · subst hl; simp [hd, h1]
-      · simp [hd, h1, hl, Ne.symm hl, Finsupp.single_left_inj]
+      · simp [h1, hl, Ne.symm hl, Finsupp.single_left_inj]
     · rw [artinSchreierSubst_apply_of_ne p π hm, coeff_X]
       by_cases hl : m = l
       · subst hl; simp [hd, hm]
@@ -120,6 +121,7 @@ lemma isIsometric_of_norm_sub_le (T ι : E →+* H) (hι : IsIsometric ι) {ρ :
 
 variable [CompleteSpace H]
 
+omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma apply_eq_of_norm_sub_le_of_forall_exists_pow_eq {p : ℕ} [Fact p.Prime] [CharP H p] (T ι : E →+* H) {ρ : ℝ} (h0 : 0 ≤ ρ)
     (h1 : ρ < 1) (hT : ∀ a, ‖T a - ι a‖ ≤ ρ * ‖a‖) {c : E} (hc : ∀ N : ℕ, ∃ d : E, d ^ (p ^ N) = c) :
     T c = ι c := by
@@ -146,6 +148,7 @@ noncomputable def evalTaylorRingHom (ι : E →+* H) (hι : IsIsometric ι) (tay
   map_add' a b := by
     rw [map_add, map_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add he (hasBoundedCoeffs_map ι hι ⟨_, htay a⟩) (hasBoundedCoeffs_map ι hι ⟨_, htay b⟩)]
 
+omit [IsUltrametricDist E] in
 lemma evalTaylorRingHom_apply (ι : E →+* H) (hι : IsIsometric ι) (tay : E →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E)
     (htay : ∀ a I, ‖coeff I (tay a)‖ ≤ ‖a‖) (e : Fin j → H) (he : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc e) (a : E) :
     evalTaylorRingHom ι hι tay htay e he a = Desingularization.NonarchimedeanAnalysis.evalTsum e (map ι (tay a)) := rfl

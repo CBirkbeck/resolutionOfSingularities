@@ -70,14 +70,14 @@ theorem exists_div_eval_newtonIterate_mem_localRing (hM : ChartMonomialPropertie
   have hs : s ∈ C'.R :=
     mul_mem hDN (mul_mem (mul_mem (mul_mem (pow_mem hDR N) (pow_mem hDR e)) hq) hqb)
   have hm : (b.eval θj - b.eval θ) / b.eval θ = D * s := by
-    rw [hbq, hθj', hsdef]; (field_simp; try ring)
+    rw [hbq, hθj', hsdef]; (field_simp)
   have hmR : D * s ∈ C'.R := mul_mem hDR hs
   have hm1 : w (D * s) < 1 := by
     rw [map_mul]
     calc w D * w s ≤ w D * 1 := mul_le_mul_of_nonneg_left (hR1 s hs) zero_le
       _ < 1 := by rw [mul_one]; exact hδ1
   set v := b.eval θj / b.eval θ with hvdef
-  have hv : v = 1 + D * s := by rw [← hm, hvdef]; (field_simp; try ring)
+  have hv : v = 1 + D * s := by rw [← hm, hvdef]; (field_simp; ring)
   have hv1 : w v = 1 :=
     valuation_eq_one_of_sub_lt_one (x := 1) (map_one w) (by rw [hv, add_sub_cancel_left]; exact hm1)
   have hvR : v ∈ C'.R := hv ▸ add_mem (one_mem _) hmR
@@ -97,13 +97,13 @@ theorem exists_div_eval_newtonIterate_mem_localRing (hM : ChartMonomialPropertie
   · have haj : a.eval θj = a.eval θ + (θj - θ) * qa := by linear_combination haq
     have : a.eval θj / b.eval θj =
         g * v⁻¹ + D ^ N / b.eval θ * (D ^ N * (D * D ^ e * q) * qa) * v⁻¹ := by
-      rw [haj, hbj, hθj', ← hab]; (field_simp; try ring)
+      rw [haj, hbj, hθj', ← hab]; (field_simp)
     rw [this]
     exact add_mem (mul_mem hgR hvi) (mul_mem (mul_mem hDN (mul_mem (mul_mem (pow_mem hDR N)
       (mul_mem (mul_mem hDR (pow_mem hDR e)) hq)) hqa)) hvi)
   · have : G.eval θj / b.eval θj ^ 2 =
         (D ^ N / b.eval θ) ^ 2 * (D * D ^ e * q * eG) * v⁻¹ ^ 2 := by
-      rw [hGj, hbj, hθj']; (field_simp; try ring)
+      rw [hGj, hbj, hθj']; (field_simp)
     rw [this]
     exact mul_mem (mul_mem (pow_mem hDN 2)
       (mul_mem (mul_mem (mul_mem hDR (pow_mem hDR e)) hq) heG)) (pow_mem hvi 2)

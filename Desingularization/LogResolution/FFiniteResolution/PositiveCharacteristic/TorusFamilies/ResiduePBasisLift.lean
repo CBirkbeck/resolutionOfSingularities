@@ -52,6 +52,7 @@ end
 section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] (R : Subalgebra k K) [IsLocalRing R]
 
+omit [IsLocalRing ↥R] in
 theorem coe_sum_prod_pow_mul_pow {d : ℕ} (w : Fin d → R) (c : (Fin d → Fin (ringExpChar K)) → R) :
     ((∑ β, (∏ i, w i ^ (β i : ℕ)) * c β ^ ringExpChar K : R) : K) =
       ∑ β, (∏ i, (w i : K) ^ (β i : ℕ)) * (c β : K) ^ ringExpChar K := by
@@ -86,6 +87,7 @@ theorem isPBasis_residue_of_isResiduePBasisLift {d : ℕ} (W : Fin d → K) (hR 
     rw [← hc β]
     exact (coe_mem_nonUnitsIn_iff_residue_eq_zero R (c β)).1 this
 
+omit [CharP (ResidueField ↥R) (ringExpChar K)] in
 theorem isResiduePBasisLift_of_isPBasis_residue {d : ℕ} (W : Fin d → K) (hW : ∀ i, W i ∈ R)
     (h : IsPBasis (ringExpChar K) (fun i => residue R ⟨W i, hW i⟩)) : IsResiduePBasisLift R W := by
   set w : Fin d → R := fun i => ⟨W i, hW i⟩ with hw

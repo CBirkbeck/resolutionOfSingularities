@@ -82,7 +82,7 @@ theorem isInvertibleAt_of_isPrime_of_not_le {Y : Scheme.{u}} (C H : Y.IdealSheaf
   have ht : t ∉ H.support := by
     intro hts
     apply (memSupportIffStalkIdealNeTop Y H t).1 hts
-    obtain ⟨f, hf, hfC⟩ := SetLike.not_le_iff_exists.1 hH
+    obtain ⟨f, hf, hfC⟩ := IsConcreteLE.not_le_iff_exists.1 hH
     rw [stalkIdealGeneralizationEqMap Y H t y h]
     rw [e, Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not] at hfC
     exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hf) hfC

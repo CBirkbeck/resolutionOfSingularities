@@ -48,7 +48,7 @@ lemma IsDerivationSystem.apply_prod_eq_zero (h : IsDerivationSystem 𝔞 t D p) 
 lemma IsDerivationSystem.apply_pow_coord_eq_zero_of_ne (h : IsDerivationSystem 𝔞 t D p) {i l : Fin j} (hil : i ≠ l) (k : ℕ) : D i (t l ^ k) = 0 := by
   cases k with
   | zero => simp [h.map_one]
-  | succ k => rw [h.map_pow_succ, h.dt, if_neg hil, mul_zero]
+  | succ k => rw [h.map_pow_succ, h.dt, ite_eq_right hil, mul_zero]
 
 lemma IsDerivationSystem.map_coordMonomial (h : IsDerivationSystem 𝔞 t D p) (i : Fin j) (I : Fin j → ℕ) :
     D i (coordMonomial t I) = (I i : R) * coordMonomial t (Function.update I i (I i - 1)) := by
@@ -67,7 +67,7 @@ lemma IsDerivationSystem.map_coordMonomial (h : IsDerivationSystem 𝔞 t D p) (
   rcases Nat.eq_zero_or_pos (I i) with h0 | hpos
   · rw [h0]; simp [h.map_one]
   · obtain ⟨k, hk⟩ : ∃ k, I i = k + 1 := ⟨I i - 1, by omega⟩
-    rw [hk, h.map_pow_succ, h.dt, if_pos rfl, Nat.add_sub_cancel]
+    rw [hk, h.map_pow_succ, h.dt, ite_eq_left rfl, Nat.add_sub_cancel]
     ring
 
 lemma IsDerivationSystem.pow_coord_mul_mem (h : IsDerivationSystem 𝔞 t D p) (l : Fin j) (k : ℕ) {x : R} (hx : x ∈ 𝔞) : t l ^ k * x ∈ 𝔞 := by

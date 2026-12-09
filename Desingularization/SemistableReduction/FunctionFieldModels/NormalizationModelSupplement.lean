@@ -31,6 +31,7 @@ noncomputable def normalizationModel (M : FunctionFieldModel S k K) (hNF : Desin
 
 variable (M : FunctionFieldModel S k K) (hNF : Desingularization.SemistableReduction.BirationalAlgebra.NormalizationFinite k)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromNormalization_genericPoint : fromNormalization S (genericPoint (normalization S)) = genericPoint S := by
   rw [← imageOfClosedPoint_eq_genericPoint, fromNormalization_imageOfClosedPoint]
 
@@ -45,6 +46,7 @@ theorem stalkToField_normalizationModel_stalkMap (x' : normalization S) (a : S.p
 section
 variable {U : S.Opens} (hU : IsAffineOpen U) (hne : genericPoint S ∈ U)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem genericPoint_normalization_mem_preimage (hne : genericPoint S ∈ U) : genericPoint (normalization S) ∈ fromNormalization S ⁻¹ᵁ U := by
   show fromNormalization S (genericPoint (normalization S)) ∈ U
   rw [fromNormalization_genericPoint]; exact hne
@@ -62,7 +64,7 @@ theorem sectionsToField_normalizationModel_eq (b : Γ(normalization S, fromNorma
     letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
     sectionsToField (normalizationModel M hNF) (genericPoint_normalization_mem_preimage hne) b =
       sectionsPreimageEquivField M hne ((((fromSpecFunctionField S).normalizationObjIso hU).hom.hom b) : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) := by
-  letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
+  let := ((fromSpecFunctionField S).app U).hom.toAlgebra
   rw [sectionsPreimageEquivField_apply, ← _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.stalkNormalizationToFunctionField_germ hU hne b]
   show M.φ ((stalkNormalizationToFunctionField S).hom (((normalization S).presheaf.stalkSpecializes (imageOfClosedPoint_specializes_genericPoint S)).hom
     (((normalization S).presheaf.germ _ _ (genericPoint_normalization_mem_preimage hne)).hom b))) = _
@@ -70,8 +72,8 @@ theorem sectionsToField_normalizationModel_eq (b : Γ(normalization S, fromNorma
 
 theorem isIntegral_sectionsToField_normalizationModel (hU : IsAffineOpen U) (b : Γ(normalization S, fromNormalization S ⁻¹ᵁ U)) :
     letI := (sectionsToField M hne).toAlgebra; IsIntegral Γ(S, U) (sectionsToField (normalizationModel M hNF) (genericPoint_normalization_mem_preimage hne) b) := by
-  letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
-  letI := (sectionsToField M hne).toAlgebra
+  let := ((fromSpecFunctionField S).app U).hom.toAlgebra
+  let := (sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
     AlgEquiv.ofRingEquiv (f := sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_fromSpecFunctionField_app M hne a)
   rw [sectionsToField_normalizationModel_eq M hNF hU hne b]
@@ -79,8 +81,8 @@ theorem isIntegral_sectionsToField_normalizationModel (hU : IsAffineOpen U) (b :
 
 theorem exists_sectionsToField_normalizationModel_eq_of_isIntegral (hU : IsAffineOpen U) (z : K) (hz : letI := (sectionsToField M hne).toAlgebra; IsIntegral Γ(S, U) z) :
     ∃ b, sectionsToField (normalizationModel M hNF) (genericPoint_normalization_mem_preimage hne) b = z := by
-  letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
-  letI := (sectionsToField M hne).toAlgebra
+  let := ((fromSpecFunctionField S).app U).hom.toAlgebra
+  let := (sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
     AlgEquiv.ofRingEquiv (f := sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_fromSpecFunctionField_app M hne a)
   have hw : IsIntegral Γ(S, U) (e.symm z) := hz.map e.symm.toAlgHom
@@ -91,9 +93,10 @@ theorem exists_sectionsToField_normalizationModel_eq_of_isIntegral (hU : IsAffin
   rw [this]
   exact e.apply_symm_apply z
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem bijective_fromNormalization_app_of_isIntegrallyClosed (M : FunctionFieldModel S k K) (hU : IsAffineOpen U) (hne : genericPoint S ∈ U) (hic : IsIntegrallyClosed Γ(S, U)) : Function.Bijective ((fromNormalization S).app U).hom := by
-  letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
-  letI := (sectionsToField M hne).toAlgebra
+  let := ((fromSpecFunctionField S).app U).hom.toAlgebra
+  let := (sectionsToField M hne).toAlgebra
   have := isFractionRing_sectionsToField M hne hU
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
     AlgEquiv.ofRingEquiv (f := sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_fromSpecFunctionField_app M hne a)

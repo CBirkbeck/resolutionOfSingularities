@@ -52,6 +52,7 @@ lemma memIdealRelationsAtZeroWithUnit_of_mem_span (F : FrobeniusFiniteFrame p E 
   rw [map_mul, map_mul, ← restrictYZero_eq_setYZeroRingHom, ← restrictYZero_eq_setYZeroRingHom]
   rfl
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_rename {m m' : ℕ} (f : Fin m ↪ Fin m') {G : MvPowerSeries (Fin m) E} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (rename f G) := by
   intro δ hδ
@@ -155,6 +156,7 @@ theorem FrameEnlargement.trans {F'' : FrobeniusFiniteFrame p E κ} {x'' : Fin F'
     simp only [rename_rename, sumMap_comp_sumMap]
   val i := by rw [h'.val i, evalPolynomialAtGenerators_eq_aeval_of_frameEnlargement h hι hx]
 
+omit [IsUltrametricDist Pf] [CompleteSpace Pf] in
 lemma rename_eval₂_of_frameEnlargement (h : FrameEnlargement F ι x F' x' e e1 ψ) (Q : MvPolynomial (Fin F.m ⊕ Fin F.M1) κ) :
     rename (e.sumMap e1) (MvPolynomial.eval₂ F.alT (frameLinearForms F.M F.a) Q) =
       MvPolynomial.eval₂ F'.alT (frameLinearForms F'.M F'.a) (MvPolynomial.rename (Sum.map e e1) Q) := by
@@ -165,6 +167,7 @@ lemma rename_eval₂_of_frameEnlargement (h : FrameEnlargement F ι x F' x' e e1
   | mul_X P i hP =>
     simp only [MvPolynomial.eval₂_mul, map_mul, hP, MvPolynomial.eval₂_X, Function.comp_apply, h.ehXY]
 
+omit [IsUltrametricDist Pf] [CompleteSpace Pf] in
 lemma memIdealRelationsAtZeroWithUnit_rename_relationsAtZero (h : FrameEnlargement F ι x F' x' e e1 ψ) (i : Fin F.nf) : F'.MemIdealRelationsAtZeroWithUnit (rename e (F.relationsAtZero i)) := by
   change F'.MemIdealRelationsAtZeroWithUnit (rename e (restrictYZero (MvPolynomial.eval₂ F.alT (frameLinearForms F.M F.a) (F.f i))))
   rw [← restrictYZero_rename e e1, rename_eval₂_of_frameEnlargement h]
@@ -172,6 +175,7 @@ lemma memIdealRelationsAtZeroWithUnit_rename_relationsAtZero (h : FrameEnlargeme
   rw [aeval_rename_of_frameEnlargement h]
   exact Ideal.subset_span ⟨i, rfl⟩
 
+omit [IsUltrametricDist Pf] [CompleteSpace Pf] in
 lemma memIdealRelationsAtZeroWithUnit_rename (h : FrameEnlargement F ι x F' x' e e1 ψ) {G : MvPowerSeries (Fin F.m) E} (hG : F.MemIdealRelationsAtZeroWithUnit G) :
     F'.MemIdealRelationsAtZeroWithUnit (rename e G) := by
   obtain ⟨q, q0, hq, hq0, rfl⟩ := hG
@@ -183,6 +187,7 @@ lemma memIdealRelationsAtZeroWithUnit_rename (h : FrameEnlargement F ι x F' x' 
   · refine memSpanRestrictedMultipliers_mul _ (isRestricted_rename e hq0) ((memIdealRelationsAtZeroWithUnit_iff_memSpanRestrictedMultipliers F' _).1 ⟨fun _ => 0, 1, fun _ => Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_zero,
       isRestricted_one, by simp⟩)
 
+omit [IsUltrametricDist Pf] [CompleteSpace Pf] in
 lemma memIdealRelationsAtZeroWithUnit_frameLinearForms_sub_rename (h : FrameEnlargement F ι x F' x' e e1 ψ) (i : Fin F'.m ⊕ Fin F'.M1) :
     F'.MemIdealRelationsAtZeroWithUnit (restrictYZero (frameLinearForms F'.M F'.a i) - rename e (restrictYZero (MvPolynomial.eval₂ F.alT (frameLinearForms F.M F.a) (ψ i)))) := by
   have hQ : (MvPolynomial.X i - MvPolynomial.rename (Sum.map e e1) (ψ i)) ∈ Ideal.span (Set.range F'.f) := by

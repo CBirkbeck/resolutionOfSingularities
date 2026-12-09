@@ -29,12 +29,12 @@ theorem not_isUnitIn_localizationAt_of_mem {A : Subalgebra k K} {q : Ideal A} (h
   exact q.mul_mem_right a hb
 end FaceProjection
 
-theorem logChartFaceGeneralization (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) : LogChartFaceGeneralization k := by
+theorem logChartFaceGeneralization (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (_ : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) : LogChartFaceGeneralization k := by
   intro K _ _ π A r c d e Q F y W a₀ hC hFQ hface R hR hunit
   obtain ⟨-, -, -, -, ⟨hPA, het⟩, hind, -⟩ := hC
   obtain ⟨p, hp, rfl⟩ := hR
-  obtain ⟨pF, hpF, hmem, hle⟩ := FaceProjection.exists_isPrime_laurentMonomial_mem_iff_not_mem_face hind hFQ hface
-  letI : Algebra (monomialSubalgebra (k := k) e Q y W) A := (Subalgebra.inclusion hPA).toRingHom.toAlgebra
+  obtain ⟨pF, hpF, hmem, hle⟩ := FaceProjection.exists_isPrime_laurentMonomial_mem_iff_not_mem_face hind hface
+  let : Algebra (monomialSubalgebra (k := k) e Q y W) A := (Subalgebra.inclusion hPA).toRingHom.toAlgebra
   have : Algebra.Etale (monomialSubalgebra (k := k) e Q y W) A := het
   have hle2 : pF ≤ p.comap (algebraMap (monomialSubalgebra (k := k) e Q y W) A) := by
     refine hle.trans (Ideal.span_le.2 ?_)

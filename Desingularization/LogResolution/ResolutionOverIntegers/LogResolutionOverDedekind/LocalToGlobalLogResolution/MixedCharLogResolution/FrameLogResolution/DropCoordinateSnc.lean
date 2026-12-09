@@ -13,15 +13,12 @@ theorem spanIn_boundaryIdealWithDivisors (π : IdealSheaf k K) {m : ℕ} (D : Fi
     spanIn R (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R) = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors
   first
-    | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI; exact _root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.DivisorReindexing.spanIn_spanIn _ _)
     | (unfold idealMul; exact DivisorReindexing.spanIn_spanIn _ _)
-    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.DivisorReindexing.spanIn_spanIn _ _
 
 theorem mul_mem_boundaryIdealWithDivisors {π : IdealSheaf k K} {m : ℕ} {D : Fin m → Set (Subalgebra k K)} {R : Subalgebra k K} {a b : K}
     (ha : a ∈ π R) (hb : b ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal D R) : a * b ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors
   first
-    | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spanIn; exact Submodule.subset_span ⟨a, ha, b, hb, rfl⟩)
     | (unfold idealMul spanIn; exact Submodule.subset_span ⟨a, ha, b, hb, rfl⟩)
 
 theorem radicalIn_singleton_subset {R : Subalgebra k K} {T : Set K} {P : K} (hP : P ∈ radicalIn R T) : radicalIn R {P} ⊆ radicalIn R T := by
@@ -51,6 +48,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isSncAt_of_radicalIn_eq_dropCoordinate {π : IdealSheaf k K} {R : Subalgebra k K} (hpt : IsChartPoint R) {πR : Set K} (C : LogCoordinates R πR)
     (hS : IsPositiveOrthant C) (j : Fin C.r) (hrad : radicalIn R (π R) = radicalIn R {∏ i, dropCoordinate C.boundaryEquation j i}) : IsSncAt π R := by
   have hxR : ∀ i, C.boundaryEquation i ∈ R := MonomialDegreeIdeal.boundaryEquation_mem C hS
@@ -60,8 +58,8 @@ theorem isSncAt_of_radicalIn_eq_dropCoordinate {π : IdealSheaf k K} {R : Subalg
   have hiff : ∀ i, dropCoordinate C.boundaryEquation j i ∈ nonUnitsIn R ↔ i ≠ j := by
     intro i; unfold dropCoordinate
     by_cases h : i = j
-    · simp only [if_pos h]; exact ⟨fun h' => absurd h' h1, fun h' => absurd h h'⟩
-    · simp only [if_neg h]; exact ⟨fun _ => h, fun _ => hnu i⟩
+    · simp only [ite_eq_left h]; exact ⟨fun h' => absurd h' h1, fun h' => absurd h h'⟩
+    · simp only [ite_eq_right h]; exact ⟨fun _ => h, fun _ => hnu i⟩
   let y' : Fin (C.c + 1) → K := Fin.cons (C.boundaryEquation j) C.y
   have hy'R : ∀ l, y' l ∈ R := by
     intro l
@@ -78,14 +76,14 @@ theorem isSncAt_of_radicalIn_eq_dropCoordinate {π : IdealSheaf k K} {R : Subalg
     ext z; constructor
     · rintro (⟨i, hi, rfl⟩ | ⟨l, rfl⟩)
       · have hij := (hiff i).1 hi
-        left; exact ⟨i, by unfold dropCoordinate; rw [if_neg hij]⟩
+        left; exact ⟨i, by unfold dropCoordinate; rw [ite_eq_right hij]⟩
       · cases l using Fin.cases with
         | zero => left; exact ⟨j, by simp [y']⟩
         | succ l => right; exact ⟨l, by simp [y']⟩
     · rintro (⟨i, rfl⟩ | ⟨l, rfl⟩)
       · by_cases hij : i = j
         · subst hij; right; exact ⟨0, by simp [y']⟩
-        · left; exact ⟨i, (hiff i).2 hij, by unfold dropCoordinate; rw [if_neg hij]⟩
+        · left; exact ⟨i, (hiff i).2 hij, by unfold dropCoordinate; rw [ite_eq_right hij]⟩
       · right; exact ⟨l.succ, by simp [y']⟩
   have hcard : Nat.card {i // dropCoordinate C.boundaryEquation j i ∈ nonUnitsIn R} = C.r - 1 := by
     rw [Nat.card_congr (Equiv.subtypeEquivRight hiff), Nat.card_eq_fintype_card,

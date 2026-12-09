@@ -55,7 +55,7 @@ theorem norm_aeval_le_one (hB : IsLargeHahnField k Ω) {ω : Ω} (hω : ‖ω‖
   rw [Polynomial.aeval_eq_sum_range]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
   rw [Algebra.smul_def, norm_mul, norm_pow]
-  exact mul_le_one₀ (norm_algebraMap_le_one hB _) (by positivity) (pow_le_one₀ (norm_nonneg _) hω)
+  exact (mul_le_of_le_one_left (by positivity) (norm_algebraMap_le_one hB _)).trans (pow_le_one₀ (norm_nonneg _) hω)
 
 theorem norm_constantsAtRatio_le_one (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y) {j : Fin Z.m} (hj : Z.r j = Y.ru) (c : Fin X.e → Polynomial k)
     (i : Fin X.e) : ‖constantsAtRatio Z j c i‖ ≤ 1 := by
@@ -63,9 +63,9 @@ theorem norm_constantsAtRatio_le_one (hB : IsLargeHahnField k Ω) (Z : GaussExte
   have hb : ‖Z.b j‖₊ = Z.r j := Z.gauss.1 j
   have hu : ‖Y.u‖ = Y.ru := norm_gaussVariable Y
   have hr : (0 : ℝ) < Y.ru := by exact_mod_cast Y.ru_pos
-  rw [norm_div, hu, ← coe_nnnorm, hb, hj, div_self hr.ne']
+  rw [norm_div, hu, ← coe_nnNorm, hb, hj, div_self hr.ne']
 
-theorem apply_ofBaseField_eq_fourthPointMap (hB : IsLargeHahnField k Ω) (hc : CompleteSpace Ω) (hΩ : IsAlgClosed Ω) (hk : Desingularization.LogResolution.IsPerfectPrimeField k)
+theorem apply_ofBaseField_eq_fourthPointMap (hB : IsLargeHahnField k Ω) (hc : CompleteSpace Ω) (hΩ : IsAlgClosed Ω) (_ : Desingularization.LogResolution.IsPerfectPrimeField k)
     {Z : GaussExtension Y} {j : Fin Z.m} (hj : Z.r j = Y.ru) {c : Fin X.e → Polynomial k}
     {ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω} (hϑ : IsSpecialisationAt Z j c ϑ)
     (b : centerSubring X.C₁) (b₃ : centerSubring X.C₃) (hbb : (b : K) = b₃) : ϑ (ofBaseField Z (b : K)) = X.T₄ (pointAtParameter Y (constantsAtRatio Z j c)) b₃ := by

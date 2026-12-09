@@ -8,15 +8,18 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma eval_mem {σ : Type} (S : Subring P) (q : MvPolynomial σ P) (a : σ → P)
     (hq : ∀ α, q.coeff α ∈ S) (ha : ∀ ν, a ν ∈ S) : MvPolynomial.eval a q ∈ S := by
   classical
   rw [MvPolynomial.eval_eq]
   exact S.sum_mem fun α _ => S.mul_mem (hq α) (S.prod_mem fun ν _ => S.pow_mem (ha ν) _)
 
+omit [IsUltrametricDist P] in
 lemma monomial_mem {M D : ℕ} (S : Subring P) (x : Fin M → P) (hx : ∀ a, x a ∈ S) (J : Fin M → Fin D) :
     monomial D x J ∈ S := S.prod_mem fun b _ => S.pow_mem (hx b) _
 
+omit [IsUltrametricDist P] in
 lemma norm_monomial_le_one {M D : ℕ} (x : Fin M → P) (hx : ∀ a, ‖x a‖ ≤ 1) (J : Fin M → Fin D) :
     ‖monomial D x J‖ ≤ 1 := by
   rw [monomial, norm_prod]

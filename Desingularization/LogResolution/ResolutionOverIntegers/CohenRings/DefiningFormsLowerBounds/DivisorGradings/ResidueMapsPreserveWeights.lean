@@ -26,12 +26,14 @@ universe u
 
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsNoetherianRing Λ] {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorConstructionData Λ p e t} (P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorPointData D)
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.torsorCoordinate_ne_zero : D.Tp ≠ 0 := by
   intro h0
   apply D.isRadiusTorsorFrame.1
   rw [h0]
   exact isAlgebraic_zero
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.fiberResidueMap_torsorCoordinate : P.fiberResidueMap ⟨D.Tp, P.ξT.1⟩ = D.XT.T D.j := by
   obtain ⟨h5, e5⟩ := P.agreeT (Fin.last D.j)
   have hl : D.XT.torusCoordinates (D.j + 1) (Fin.last D.j) = D.XT.T D.j := by simp [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BlowupTorsorTower.torusCoordinates]

@@ -30,19 +30,19 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.existsDivisorPoint_of_existsFormGenerator (hXi : GenericTorsorPointExists Λ p κ red s t φ) (hF : ExistsFormGeneratorAtGenericPoint Λ p κ red s t φ) (hPr : FormGeneratorIsPrime Λ p κ red s t φ) (hHom : GenericSlicePrimeHomogeneous Λ p κ red s t φ)
     (hRX : ExistsSliceResidueIso Λ p κ red s t φ) : ExistsDivisorPointData Λ p κ red s t φ := by
   intro hMB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB; haveI := hMB.isDomain; haveI := hMB.isNoetherianRing_of_frobeniusLiftBase; haveI := hMB.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB; have := hMB.isDomain; have := hMB.isNoetherianRing_of_frobeniusLiftBase; have := hMB.charZero
   intro D
   obtain ⟨X⟩ := hXi hMB D
   obtain ⟨f, hfg, hfn⟩ := hF hMB D X
   obtain ⟨hf0, hP⟩ := hPr hMB D X f hfn hfg
   have hhom := hHom hMB D X f hfn hfg hf0 hP
-  letI : IsLocalRing (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorPointExtension.localizationAtForm X f hfn.1) := NormalAffineChart.isLocalSubalgebra_iff.1 (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorPointExtension.localization_isLocal hP)
+  let : IsLocalRing (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorPointExtension.localizationAtForm X f hfn.1) := NormalAffineChart.isLocalSubalgebra_iff.1 (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorPointExtension.localization_isLocal hP)
   let ρ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorPointExtension.localizationAtForm X f hfn.1 →ₐ[Λ] IsLocalRing.ResidueField (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorPointExtension.localizationAtForm X f hfn.1) :=
     IsScalarTower.toAlgHom Λ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorPointExtension.localizationAtForm X f hfn.1) (IsLocalRing.ResidueField (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorPointExtension.localizationAtForm X f hfn.1))
   have hsurj : Function.Surjective ρ := IsLocalRing.residue_surjective
   have hker : ∀ x, ρ x = 0 ↔ ¬ IsUnitIn (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorPointExtension.localizationAtForm X f hfn.1) (x : D.Hp.K) := fun x => by
     rw [NormalAffineChart.isUnitIn_iff_isUnit, ← IsLocalRing.residue_ne_zero_iff_isUnit, not_not]; rfl
-  haveI : FaithfulSMul Λ (IsLocalRing.ResidueField (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorPointExtension.localizationAtForm X f hfn.1)) := by
+  have : FaithfulSMul Λ (IsLocalRing.ResidueField (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TorsorPointExtension.localizationAtForm X f hfn.1)) := by
     rw [faithfulSMul_iff_algebraMap_injective]
     refine (injective_iff_map_eq_zero _).2 fun c hc => ?_
     by_contra hc0

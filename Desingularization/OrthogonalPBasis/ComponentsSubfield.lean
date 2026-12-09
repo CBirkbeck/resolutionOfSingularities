@@ -20,6 +20,7 @@ lemma hasComponentsIn_sum {ι : Type*} (s : Finset ι) (k : ι → σ → Fin p)
   simp only [pow_one] at e
   exact ⟨_, fun K => L.sum_mem fun i hi => hc i (Finset.mem_filter.mp hi).1, e⟩
 
+omit [DecidableEq σ] in
 lemma basisMonomial_mem (hz : ∀ m, z m ∈ L) {B : ℕ} (K : σ → Fin B) : basisMonomial z K ∈ L :=
   L.prod_mem fun m _ => L.pow_mem (hz m) _
 
@@ -42,6 +43,7 @@ lemma hasComponentsIn_add {x y : E} (hx : HasComponentsIn p L z x) (hy : HasComp
   simp only [pow_one] at e
   exact ⟨_, fun I => L.add_mem (ha I) (hb I), e.symm⟩
 
+omit [CharP E p] hp in
 lemma hasComponentsIn_mul_pow {x c : E} (hx : HasComponentsIn p L z x) (hc : c ∈ L) : HasComponentsIn p L z (x * c ^ p) := by
   obtain ⟨a, ha, rfl⟩ := hx
   refine ⟨fun I => a I * c, fun I => L.mul_mem (ha I) hc, ?_⟩
@@ -53,6 +55,7 @@ lemma hasComponentsIn_neg {x : E} (hx : HasComponentsIn p L z x) : HasComponents
   have := hasComponentsIn_mul_pow L hx (L.neg_mem L.one_mem)
   rwa [neg_one_pow_char, mul_neg_one] at this
 
+omit [DecidableEq σ] [CharP E p] in
 lemma basisMonomial_mul (I J : σ → Fin p) : basisMonomial z I * basisMonomial z J =
     basisMonomial z (fun m => (⟨(I m + J m) % p, Nat.mod_lt _ hp.out.pos⟩ : Fin p)) *
       basisMonomial z (fun m => (⟨(I m + J m) / p, Nat.div_lt_of_lt_mul (by
@@ -127,6 +130,7 @@ lemma isOrthonormalPBasis_of_subfield (L : Subfield E) (z : σ → L) (h : IsOrt
 
 variable [CharP E p] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma hasComponentsIn_closure {z : σ → E} (h : IsOrthonormalPBasis p z) {L : Set E} (hL : ∀ y ∈ L, HasComponentsIn p L z y) {x : E}
     (hx : x ∈ closure L) : HasComponentsIn p (closure L) z x := by
   obtain ⟨a, ha⟩ := h.1 x

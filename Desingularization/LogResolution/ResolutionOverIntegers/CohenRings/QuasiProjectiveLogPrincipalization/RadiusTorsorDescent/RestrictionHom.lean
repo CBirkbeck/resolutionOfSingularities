@@ -61,6 +61,7 @@ variable {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb
 variable {V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O} {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F} {i : ℕ}
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.restrictionHom_toAlgHom {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) (a : K) :
     restrictionHom D (IsScalarTower.toAlgHom k K (T.Kf (i+1)) a) = IsScalarTower.toAlgHom k K D.K₂ a := by
   show algebraMap (T.Kf (i+2)) D.K₂ (algebraMap (T.Kf (i+1)) (T.Kf (i+2)) (algebraMap K (T.Kf (i+1)) a)) =
@@ -68,12 +69,14 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [← IsScalarTower.algebraMap_apply K (T.Kf (i+1)) (T.Kf (i+2)),
     ← IsScalarTower.algebraMap_apply K (T.Kf (i+2)) D.K₂]
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [Fact (BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.mem_support_iff_of_untiltRestrictsTo {r₀ : ℕ} {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀} {P : UntiltPoint V k D.K₂ tt} {P₁ : UntiltPoint V k (T.Kf (i+1)) tt}
     (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltRestrictsTo (restrictionHom D) P P₁) (x : T.Kf (i+1)) : x ∈ P₁.R ↔ restrictionHom D x ∈ P.R := by
   obtain ⟨-, hR, -⟩ := h
   rw [hR]
   exact Iff.rfl
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [Fact (BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.eval_eq_of_untiltRestrictsTo {r₀ : ℕ} {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀} {P : UntiltPoint V k D.K₂ tt} {P₁ : UntiltPoint V k (T.Kf (i+1)) tt}
     (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltRestrictsTo (restrictionHom D) P P₁) (x : T.Kf (i+1)) (hx : x ∈ P₁.R) (x' : D.K₂) (hx' : x' ∈ P.R)
     (hxx : restrictionHom D x = x') (z : WittVector p O)
@@ -87,12 +90,14 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [hη x hx hx']
   exact e
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [Fact (BoundaryContainsParameters B.F tt)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.isTiltAt_of_untiltRestrictsTo {r₀ : ℕ} {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀} {P : UntiltPoint V k D.K₂ tt} {P₁ : UntiltPoint V k (T.Kf (i+1)) tt}
     (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltRestrictsTo (restrictionHom D) P P₁) {x : T.Kf (i+1)} {c : O} (ht : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsTiltAt P (restrictionHom D x) c) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsTiltAt P₁ x c := by
   obtain ⟨hx', e⟩ := ht
   have hx := (mem_support_iff_of_untiltRestrictsTo h x).2 hx'
   exact ⟨hx, (eval_eq_of_untiltRestrictsTo h x hx _ hx' rfl _ e.symm).symm⟩
 
+omit [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.var_frame_castSucc_eq_restrictionHom {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) (l : Fin (i+1)) :
     D.X2.v l.castSucc.castSucc = restrictionHom D ((T.X' (i+1)).v l) := by
   rw [D.v_cast, T.v_cast]

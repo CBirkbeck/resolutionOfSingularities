@@ -22,6 +22,7 @@ theorem norm_le_of_hasSum_of_norm_le {ι : Type*} {f : ι → F} {a : F} (hf : H
       simpa using Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.UniqueSolutionOnBall.norm_sum_le_of_le s f hr fun i _ => h i)
   simpa using hmem
 
+omit [IsUltrametricDist F] in
 theorem tendsto_cofinite_zero_of_uniform_approx {ι : Type*} (c : ι → F) (ε : ℕ → ℝ) (hε : Tendsto ε atTop (𝓝 0))
     (hp : ∀ n, ∃ s : Finset ι, ∀ d ∉ s, ‖c d‖ ≤ ε n) : Tendsto c cofinite (𝓝 0) := by
   rw [Metric.tendsto_nhds]
@@ -34,6 +35,7 @@ theorem tendsto_cofinite_zero_of_uniform_approx {ι : Type*} (c : ι → F) (ε 
 
 noncomputable def monomialValue {e : ℕ} (σ : Fin e → F) (d : Fin e →₀ ℕ) : F := ∏ i, σ i ^ d i
 
+omit [IsUltrametricDist F] in
 theorem norm_monomialValue_le_one {e : ℕ} (σ : Fin e → F) (hσ : ∀ i, ‖σ i‖ ≤ 1) (d : Fin e →₀ ℕ) : ‖monomialValue σ d‖ ≤ 1 := by
   unfold monomialValue
   rw [norm_prod]
@@ -84,6 +86,7 @@ theorem tendsto_zero_and_hasSum_of_uniform_approx {e : ℕ} (c : (Fin e →₀ �
 
 section
 
+omit [CompleteSpace F] in
 theorem norm_eval₂Hom_le_of_norm_coeff_le {A : Type u} [CommRing A] {e : ℕ} (π : A →+* F) (σ : Fin e → F) (hσ : ∀ i, ‖σ i‖ ≤ 1)
     (b : MvPolynomial (Fin e) A) {r : ℝ} (hr : 0 ≤ r) (hb : ∀ d, ‖π (b.coeff d)‖ ≤ r) :
     ‖eval₂Hom π σ b‖ ≤ r := by
@@ -165,7 +168,7 @@ theorem exists_solution_withResidue_of_differentialAt_surjective (I : Ideal A) {
   have hS : ∀ π : A →+* F, IsAdmissible I π → ∃! y, P.IsSolutionAt π y := fun π hπ => UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hπ
   let sol : (A →+* F) → Fin P.m → F := fun π => if h : IsAdmissible I π then (hS π h).exists.choose else 0
   have hsol : ∀ π, IsAdmissible I π → P.IsSolutionAt π (sol π) := fun π h => by
-    simp only [sol, h, dif_pos]
+    simp only [sol, h, dite_eq_left]
     exact (hS π h).exists.choose_spec
   refine ⟨fun π => sol π ∘ em, fun Q => ⟨P, rename f Q, ?_, fun π hπ y hy => ?_⟩,
     fun π hπ => ⟨fun j => ?_, fun a => ?_, fun y' h1 h2 => ?_⟩⟩

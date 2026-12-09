@@ -18,6 +18,7 @@ structure StarSubdivisionHypotheses (Q : AddSubmonoid (Fin r → ℤ)) (G : Fins
 variable {Q : AddSubmonoid (Fin r → ℤ)} {G : Finset (Fin r → ℤ)} {φ : ι → ((Fin r → ℤ) →+ ℤ)}
   {W : (Fin r → ℤ) →+ ℤ} {N : ℕ} {Γ : Set (Fin r → ℤ)} {j : Fin r → ℤ}
 
+omit [Fintype ι] in
 lemma StarSubdivisionHypotheses.nsmul_sub_weight_smul_mem_closureUnionTranslate (h : StarSubdivisionHypotheses Q G φ W N Γ j) {a : Fin r → ℤ} (ha : a ∈ Q) :
     (N : ℤ) • a - W a • j ∈ closureUnionTranslate Q Γ j := by
   rw [← h.hG] at ha
@@ -35,6 +36,7 @@ lemma StarSubdivisionHypotheses.nsmul_sub_weight_smul_mem_closureUnionTranslate 
       rw [map_add, add_smul, smul_add]; abel
     rw [this]; exact add_mem h1 h2
 
+omit [Fintype ι] in
 lemma StarSubdivisionHypotheses.weight_eq_of_isFace (h : StarSubdivisionHypotheses Q G φ W N Γ j) {F : Set (Fin r → ℤ)} (hF : IsFace (saturationClosure Q Γ j) F)
     (hFQ : ∀ a ∈ Q, a ∈ F → a = 0) : W j = N := by
   have hjQ := h.hΓQ h.hj
@@ -54,10 +56,12 @@ lemma StarSubdivisionHypotheses.weight_eq_of_isFace (h : StarSubdivisionHypothes
   have : 0 < (W j - N) * W j := mul_pos (by linarith) (by linarith)
   linarith
 
+omit [Fintype ι] in
 lemma StarSubdivisionHypotheses.weight_nonneg_of_mem_saturationClosure (h : StarSubdivisionHypotheses Q G φ W N Γ j) (hWj : W j = N) {x : Fin r → ℤ} (hx : x ∈ saturationClosure Q Γ j) :
     0 ≤ W x :=
   int_nonneg_of_mem_saturationClosure W h.hW (fun g hg => by rw [map_sub, hWj]; linarith [h.hΓN g hg]) hx
 
+omit [Fintype ι] in
 lemma StarSubdivisionHypotheses.apply_nonneg_of_mem_saturationClosure (h : StarSubdivisionHypotheses Q G φ W N Γ j) {i : ι} (hi : φ i j = 0) {x : Fin r → ℤ}
     (hx : x ∈ saturationClosure Q Γ j) : 0 ≤ φ i x :=
   int_nonneg_of_mem_saturationClosure (φ i) (fun a ha => (h.hQ a).1 ha i)

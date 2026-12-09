@@ -17,11 +17,14 @@ noncomputable def frobeniusTeichmullerSubring : ℕ → Subring (WittVector p R)
 variable (p R) in
 noncomputable def frobeniusPow (m : ℕ) : WittVector p R →+* WittVector p R := (frobenius : WittVector p R →+* _) ^ m
 
+omit [CharP R p] in
 theorem frobeniusPow_zero (x : WittVector p R) : frobeniusPow p R 0 x = x := rfl
 
+omit [CharP R p] in
 theorem frobeniusPow_succ_eq_frobeniusPow_frobenius (m : ℕ) (x : WittVector p R) : frobeniusPow p R (m + 1) x = frobeniusPow p R m (frobenius x) := by
   rw [frobeniusPow, pow_succ]; rfl
 
+omit [CharP R p] in
 theorem frobeniusPow_succ_eq_frobenius_frobeniusPow (m : ℕ) (x : WittVector p R) : frobeniusPow p R (m + 1) x = frobenius (frobeniusPow p R m x) := by
   rw [frobeniusPow, pow_succ']; rfl
 
@@ -30,18 +33,22 @@ theorem frobeniusPow_teichmuller (m : ℕ) (c : R) : frobeniusPow p R m (teichmu
   | zero => simp [frobeniusPow_zero]
   | succ m ih => rw [frobeniusPow_succ_eq_frobenius_frobeniusPow, ih, frobenius_teichmuller_eq_teichmuller_pow, ← pow_mul, ← pow_succ]
 
+omit [CharP R p] in
 theorem frobeniusPow_succ_verschiebung (m : ℕ) (x : WittVector p R) :
     frobeniusPow p R (m + 1) (verschiebung x) = frobeniusPow p R m x * p := by
   rw [frobeniusPow_succ_eq_frobeniusPow_frobenius, frobenius_verschiebung, map_mul, map_natCast]
 
+omit [CharP R p] in
 theorem teichmuller_mem_frobeniusTeichmullerSubring (n : ℕ) (i : Fin e) : teichmuller p (s i) ∈ frobeniusTeichmullerSubring p s n := by
   cases n with
   | zero => exact Subring.mem_top _
   | succ n => exact Subring.subset_closure (Or.inr ⟨i, rfl⟩)
 
+omit [CharP R p] in
 theorem frobenius_mem_frobeniusTeichmullerSubring_succ {n : ℕ} {x : WittVector p R} (hx : x ∈ frobeniusTeichmullerSubring p s n) : frobenius x ∈ frobeniusTeichmullerSubring p s (n + 1) :=
   Subring.subset_closure (Or.inl ⟨x, hx, rfl⟩)
 
+omit [CharP R p] in
 theorem frobeniusTeichmullerSubring_succ_le (n : ℕ) : frobeniusTeichmullerSubring p s (n + 1) ≤ frobeniusTeichmullerSubring p s n := by
   induction n with
   | zero => exact le_top
@@ -118,6 +125,7 @@ theorem teichmuller_pow_mul_p_pow_mem_subringAddIdeal (hs : Desingularization.Lo
     rw [this]
     exact (verschiebungIdeal p R (N + 1)).neg_mem h2
 
+omit [CharP R p] in
 theorem exists_eq_teichmuller_add_verschiebung (w : WittVector p R) :
     ∃ w' : WittVector p R, w = teichmuller p (w.coeff 0) + verschiebung w' := by
   have := eq_iterate_verschiebung (n := 1) (mem_verschiebungIdeal_iff.1 (sub_teichmuller_coeff_zero_mem_verschiebungIdeal_one w))
@@ -126,6 +134,7 @@ theorem exists_eq_teichmuller_add_verschiebung (w : WittVector p R) :
     simpa using this
   rw [← h2]; ring
 
+omit [CharP R p] in
 theorem verschiebung_mem_verschiebungIdeal_one (w : WittVector p R) : verschiebung w ∈ verschiebungIdeal p R 1 := by
   rw [mem_verschiebungIdeal_iff]
   intro i hi

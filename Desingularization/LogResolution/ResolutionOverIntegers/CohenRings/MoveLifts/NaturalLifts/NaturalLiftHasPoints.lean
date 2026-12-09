@@ -59,6 +59,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Pe
 theorem isAdicClosed_self {D : Type*} [CommRing D] (dd : Ideal D) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.IsAdicClosed dd dd :=
   le_antisymm (iInf_le_of_le 1 (by rw [pow_one, sup_idem])) (le_iInf fun _ => le_sup_left)
 
+omit hp in
 theorem exists_lift_eval₂Hom_of_span_le_ker (G : NaturalPolydiscAlgebra p B N S₁) {D : Type*} [CommRing D] (dd : Ideal D)
     (φ : MvPolynomial (Fin nB) S →+* D)
     (hφ : Ideal.span {(p : MvPolynomial (Fin nB) S), MvPolynomial.C C.monomial} ≤ RingHom.ker ((Ideal.Quotient.mk dd).comp φ)) :
@@ -203,7 +204,7 @@ theorem hasPointLifts {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [C
       hw.mul (Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.ExistsMoveLift.isUnit_one_add_teichmuller_mul V _ hlt _), ?_⟩
     rw [hmt i, hW]
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor
-    rw [if_pos hi, he]
+    rw [ite_eq_left hi, he]
     ring
   have hD := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.liftEquationIsDistinguished V nB SB CB (J.comp G.ψ) τB hlift
   obtain ⟨v₀, hv₀, hFF⟩ := G.exists_isUnit_baseMap_eq_mul

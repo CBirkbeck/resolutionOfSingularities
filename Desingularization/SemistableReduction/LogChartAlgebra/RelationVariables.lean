@@ -6,6 +6,7 @@ open MvPolynomial
 
 variable {k σ : Type*} [Field k] [DecidableEq σ]
 
+omit [DecidableEq σ] in
 theorem pderiv_mem_of_mem_sq (q : Ideal (MvPolynomial σ k)) (s : σ) {x : MvPolynomial σ k} (hx : x ∈ q ^ 2) :
     pderiv s x ∈ q := by
   rw [pow_two] at hx
@@ -20,8 +21,9 @@ theorem pderiv_mem_of_mem_sq (q : Ideal (MvPolynomial σ k)) (s : σ) {x : MvPol
 def relationVariables {c d : ℕ} (h : σ ≃ Fin c ⊕ Fin d) (i : Fin c) : Option (Fin d) → σ :=
   fun o => Option.elim o (h.symm (Sum.inl i)) (fun j => h.symm (Sum.inr j))
 
+omit [DecidableEq σ] in
 theorem relationVariables_injective {c d : ℕ} (h : σ ≃ Fin c ⊕ Fin d) (i : Fin c) : Function.Injective (relationVariables h i) := by
-  rintro (_ | a) (_ | b) e <;> simp [relationVariables] at e ⊢ <;> exact e
+  rintro (_ | a) (_ | b) e <;> simp [relationVariables] at e ⊢; exact e
 
 theorem pderiv_rename_relationVariables_of_ne {c d : ℕ} (h : σ ≃ Fin c ⊕ Fin d) {i l : Fin c} (hil : i ≠ l)
     (P : MvPolynomial (Option (Fin d)) k) : pderiv (h.symm (Sum.inl i)) (rename (relationVariables h l) P) = 0 := by
@@ -32,11 +34,13 @@ theorem pderiv_rename_relationVariables_of_ne {c d : ℕ} (h : σ ≃ Fin c ⊕ 
   | none => simp [relationVariables] at ho; exact hil ho.symm
   | some j => simp [relationVariables] at ho
 
+omit [DecidableEq σ] in
 theorem pderiv_rename_relationVariables_self {c d : ℕ} (h : σ ≃ Fin c ⊕ Fin d) (i : Fin c)
     (P : MvPolynomial (Option (Fin d)) k) :
     pderiv (h.symm (Sum.inl i)) (rename (relationVariables h i) P) = rename (relationVariables h i) (pderiv none P) :=
   pderiv_rename (relationVariables_injective h i) none P
 
+omit [DecidableEq σ] in
 theorem rename_relationVariables_eq_aeval {c d : ℕ} (h : σ ≃ Fin c ⊕ Fin d) (i : Fin c) (P : MvPolynomial (Option (Fin d)) k) :
     rename (relationVariables h i) P = aeval (fun o => Option.elim o (X (h.symm (Sum.inl i)))
       (fun j => (X (h.symm (Sum.inr j)) : MvPolynomial σ k))) P := by
@@ -46,6 +50,7 @@ theorem rename_relationVariables_eq_aeval {c d : ℕ} (h : σ ≃ Fin c ⊕ Fin 
     cases o <;> rfl
   rw [e, ← aeval_rename, aeval_X_left_apply]
 
+omit [DecidableEq σ] in
 theorem map_aeval_optionElim {d : ℕ} {L : Type*} [CommRing L] [Algebra k L] (φ : MvPolynomial σ k →ₐ[k] L)
     (G : MvPolynomial σ k) (W : Fin d → MvPolynomial σ k) (P : MvPolynomial (Option (Fin d)) k) :
     φ (aeval (fun o => Option.elim o G W) P) = aeval (fun o => Option.elim o (φ G) (fun j => φ (W j))) P := by

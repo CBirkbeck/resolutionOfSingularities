@@ -10,6 +10,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {α β : Type} {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist Q] in
 lemma coeffsNormLeOne_rename_inl {G : MvPowerSeries β Q} (hG : CoeffsNormLeOne G) : CoeffsNormLeOne (rename (Sum.inl : β → β ⊕ Fin 1) G) := by
   intro L
   obtain ⟨K, e, rfl⟩ := exists_eq_monomialIndexWithLast L
@@ -18,17 +19,20 @@ lemma coeffsNormLeOne_rename_inl {G : MvPowerSeries β Q} (hG : CoeffsNormLeOne 
   · exact hG K
   · simp
 
+omit [IsUltrametricDist Q] in
 lemma coeffsNormLeOne_X {σ : Type} (s : σ) : CoeffsNormLeOne (X s : MvPowerSeries σ Q) := by
   classical
   intro I
   rw [coeff_X]
   split_ifs <;> simp
 
+omit [IsUltrametricDist Q] in
 lemma coeffsNormLeOne_substWithLastVariable {S : α → MvPowerSeries β Q} (hS : ∀ l, CoeffsNormLeOne (S l)) (o : Option α) : CoeffsNormLeOne (substWithLastVariable S o) := by
   cases o with
   | none => exact coeffsNormLeOne_X _
   | some l => exact coeffsNormLeOne_rename_inl (hS l)
 
+omit [IsUltrametricDist Q] in
 lemma constantCoeff_substWithLastVariable {S : α → MvPowerSeries β Q} (hS : ∀ l, constantCoeff (S l) = 0) (o : Option α) :
     constantCoeff (substWithLastVariable S o) = 0 := by
   cases o with
@@ -62,19 +66,23 @@ theorem supNorm_le_supNorm_subst_substWithLastVariable [Fintype α] {S : α → 
 noncomputable def negNoneSubst : Option α → MvPowerSeries (Option α) Q :=
   fun o => o.elim (-X none) fun l => X (some l)
 
+omit [IsUltrametricDist Q] in
 lemma negNoneSubst_eq_smul_X : (negNoneSubst : Option α → MvPowerSeries (Option α) Q) =
     (fun o : Option α => o.elim (-1 : Q) fun _ => 1) • X := by
   funext o
   cases o <;> simp [negNoneSubst]
 
+omit [IsUltrametricDist Q] in
 lemma norm_coeff_subst_negNoneSubst (H : MvPowerSeries (Option α) Q) (d : Option α →₀ ℕ) :
     ‖coeff d (subst (negNoneSubst (Q := Q)) H)‖ = ‖coeff d H‖ := by
   rw [negNoneSubst_eq_smul_X, ← rescale_eq_subst, coeff_rescale, norm_mul, Finsupp.prod, norm_prod]
   rw [Finset.prod_eq_one (fun o _ => by cases o <;> simp), one_mul]
 
+omit [IsUltrametricDist Q] in
 lemma isBdd_subst_negNoneSubst {H : MvPowerSeries (Option α) Q} (hH : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs H) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst (negNoneSubst (Q := Q)) H) :=
   ⟨Desingularization.NonarchimedeanAnalysis.supNorm H, fun d => by rw [norm_coeff_subst_negNoneSubst]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hH d⟩
 
+omit [IsUltrametricDist Q] in
 lemma supNorm_subst_negNoneSubst {H : MvPowerSeries (Option α) Q} (hH : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs H) : Desingularization.NonarchimedeanAnalysis.supNorm (subst (negNoneSubst (Q := Q)) H) = Desingularization.NonarchimedeanAnalysis.supNorm H := by
   refine le_antisymm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) fun d => ?_) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) fun d => ?_)
   · rw [norm_coeff_subst_negNoneSubst]
@@ -82,6 +90,7 @@ lemma supNorm_subst_negNoneSubst {H : MvPowerSeries (Option α) Q} (hH : Desingu
   · rw [← norm_coeff_subst_negNoneSubst]
     exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (isBdd_subst_negNoneSubst hH) d
 
+omit [IsUltrametricDist Q] in
 theorem coeff_optionIndex_zero_subst [Fintype α] {φ : α → MvPowerSeries (Option α) Q}
     (h0 : ∀ m, constantCoeff (φ m) = 0)
     (hφ : ∀ m I, coeff (Finsupp.mapDomain some I) (φ m) = coeff I (X m : MvPowerSeries α Q))
@@ -104,7 +113,7 @@ theorem coeff_optionIndex_zero_subst [Fintype α] {φ : α → MvPowerSeries (Op
     rw [← monomial_one_eq, coeff_monomial]
     split_ifs with h1 h2 h2 <;> first | rfl | (exact absurd h1.symm h2) | (exact absurd h2.symm h1)
   simp_rw [h1, smul_ite, smul_zero]
-  rw [finsum_eq_single _ I (fun d hd => if_neg hd), if_pos rfl, smul_eq_mul, mul_one]
+  rw [finsum_eq_single _ I (fun d hd => ite_eq_right hd), ite_eq_left rfl, smul_eq_mul, mul_one]
 
 lemma supNorm_le_supNorm_subst_of_coeff_some_eq_X [Fintype α] {φ : α → MvPowerSeries (Option α) Q}
     (h0 : ∀ m, constantCoeff (φ m) = 0) (hi : ∀ m, CoeffsNormLeOne (φ m))

@@ -10,7 +10,7 @@ theorem finiteResiduesOfOrbit_of_charP {k : Type u} [Field k] [Desingularization
     (hFin : FiniteOrbitsOnResidueClasses.{u} p) (hNormalizedCoordsOrthonormal : NormalizedCoordsOrthonormalPBasis.{u} k p) (hWoundInvariance : IsWoundInvariance.{u} p) (hGaussFieldExists : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussFieldExists.{u} k p)
     (hBA : AlgClosedValuedFields.ExistsBestApproximation.{u}) : FiniteResiduesOfOrbit.{u} k p := by
   intro K P _ _ _ _ _ v η n t s j hj hv hfr hsj Y hjs F Δ hO hW Γ hΓ r c h hsup
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   have hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P := Y.T.big
   let G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p n P := Classical.choice (hGaussFieldExists n P hbig)
   let G' : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P := Classical.choice (hGaussFieldExists j P hbig)

@@ -22,13 +22,13 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.GRing
 theorem isRegularAlgOfLocalization : IsRegularAlgOfLocalization.{u} := by
   intro A R C _ _ _ _ _ _ _ M _ hRC
   refine ⟨?_, ?_⟩
-  · haveI := hRC.1
-    haveI : Module.Flat A R := IsLocalization.flat R M
+  · have := hRC.1
+    have : Module.Flat A R := IsLocalization.flat R M
     exact Module.Flat.trans A R C
   · intro P hP K _ _ _ _ hK
     by_cases hd : Disjoint (M : Set A) (P : Set A)
     · let P' : Ideal R := P.map (algebraMap A R)
-      haveI hP' : P'.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint M R P hP hd
+      have hP' : P'.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint M R P hP hd
       have hc : P = P'.comap (algebraMap A R) :=
         (IsLocalization.under_map_of_isPrime_disjoint M R hP hd).symm
       let φ := Ideal.ResidueField.map P P' (algebraMap A R) hc
@@ -47,10 +47,10 @@ theorem isRegularAlgOfLocalization : IsRegularAlgOfLocalization.{u} := by
         rw [map_eq_zero_iff _ (algebraMap P.ResidueField K).injective,
           Ideal.algebraMap_residueField_eq_zero] at h0
         exact Set.disjoint_left.mp hd m.2 h0
-      letI iRK : Algebra R K := (IsLocalization.lift (M := M) (S := R) hu).toAlgebra
-      haveI : IsScalarTower A R K := IsScalarTower.of_algebraMap_eq (fun a =>
+      let iRK : Algebra R K := (IsLocalization.lift (M := M) (S := R) hu).toAlgebra
+      have : IsScalarTower A R K := IsScalarTower.of_algebraMap_eq (fun a =>
         (IsLocalization.lift_eq (M := M) (S := R) hu a).symm)
-      letI iPK : Algebra P'.ResidueField K :=
+      let iPK : Algebra P'.ResidueField K :=
         ((algebraMap P.ResidueField K).comp e.symm.toRingHom).toAlgebra
       have hRK : algebraMap R K =
           ((algebraMap P.ResidueField K).comp e.symm.toRingHom).comp (algebraMap R P'.ResidueField) := by
@@ -58,7 +58,7 @@ theorem isRegularAlgOfLocalization : IsRegularAlgOfLocalization.{u} := by
         ext a
         simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
         rw [← IsScalarTower.algebraMap_apply A R K, he a, ← IsScalarTower.algebraMap_apply]
-      haveI : IsScalarTower R P'.ResidueField K := IsScalarTower.of_algebraMap_eq (fun r => by
+      have : IsScalarTower R P'.ResidueField K := IsScalarTower.of_algebraMap_eq (fun r => by
         rw [hRK]; rfl)
       have hr : Set.range (algebraMap P'.ResidueField K) = Set.range (algebraMap P.ResidueField K) := by
         show Set.range ((algebraMap P.ResidueField K).comp e.symm.toRingHom) = _
@@ -66,7 +66,7 @@ theorem isRegularAlgOfLocalization : IsRegularAlgOfLocalization.{u} := by
         exact e.symm.surjective.range_comp _
       obtain ⟨hn, hreg⟩ := hRC.2 P' K (ExistsBlowupRegularAtCharZeroPoints.intermediateField_fg_top_of_range_eq hr hK)
       let f : C ⊗[R] K ≃+* C ⊗[A] K := (IsLocalization.algebraTensorEquiv M R C K).toRingEquiv
-      haveI := hn
+      have := hn
       exact ⟨isNoetherianRing_of_ringEquiv _ f, fun Q _ => QuasiExcellentResolution.QuasiExcellentComparison.isRegularLocalRing_localization_of_ringEquiv f hreg Q⟩
     · obtain ⟨m, hmM, hmP⟩ := Set.not_disjoint_iff.mp hd
       have hK0 : algebraMap A K m = 0 := by
@@ -80,7 +80,7 @@ theorem isRegularAlgOfLocalization : IsRegularAlgOfLocalization.{u} := by
       have h2 : Algebra.TensorProduct.includeLeft (R := A) (S := A) (B := K) (algebraMap A C m) = 0 := by
         rw [AlgHom.commutes, ← Algebra.TensorProduct.includeRight.commutes, hK0, map_zero]
       rw [h2, isUnit_zero_iff] at h1
-      haveI : Subsingleton (C ⊗[A] K) := subsingleton_of_zero_eq_one h1
+      have : Subsingleton (C ⊗[A] K) := subsingleton_of_zero_eq_one h1
       exact isNoetherianRing_and_isRegularLocalRing_of_subsingleton _
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.GRingBaseChange

@@ -7,9 +7,10 @@ universe u
 namespace ValuativeCriterion
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_ne_zero_not_isUnitIn_of_ne_top [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsChartPoint R) (hne : R ≠ ⊤) : ∃ g ∈ R, g ≠ 0 ∧ ¬ IsUnitIn R g := by
   by_contra h
-  push_neg at h
+  push Not at h
   apply hne
   rw [eq_top_iff]
   intro x _
@@ -18,6 +19,7 @@ theorem exists_ne_zero_not_isUnitIn_of_ne_top [IsNoetherianRing k] {R : Subalgeb
   rw [div_eq_mul_inv]
   exact mul_mem ha (h b hb hb0).2.2
 
+omit [FaithfulSMul k K] in
 theorem exists_dvr_dominates_of_ne_top [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsChartPoint R) (hne : R ≠ ⊤) :
     ∃ O, IsValuationSubalgebra O ∧ IsDiscreteValuationRing O ∧ Dominates O R := by
   obtain ⟨g, hg, hg0, hgu⟩ := exists_ne_zero_not_isUnitIn_of_ne_top hR hne
@@ -27,12 +29,14 @@ theorem exists_dvr_dominates_of_ne_top [IsNoetherianRing k] {R : Subalgebra k K}
   exact ⟨toSubalgebra V hk, isValuationSubalgebra_toSubalgebra V hk, isDiscreteValuationRing_toSubalgebra V hk, fun x hx => h2 hx,
     fun x hx => ⟨h2 hx.1, fun hu => inv_not_mem_of_valuation_lt_one hu.2.1 (h3 x hx.1 hx.2) hu.2.2⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isCentredAt_mem_iff_of_dvr {O : Subalgebra k K} (hO : IsValuationSubalgebra O) (hD : IsDiscreteValuationRing O) :
     ∃ w : LocalSeminorm k K, w.R = ⊤ ∧ w.IsCentredAt O ∧ ∀ x, x ∈ O ↔ w.v x ≤ 1 := by
   obtain ⟨w, hw, hv⟩ := exists_localSeminorm_of_isValuationSubalgebra O hO
   exact ⟨w, hw, isCentredAt_of_subset hw hv subset_rfl fun f hf hu h0 hi => hu ⟨hf, h0, hi⟩,
     fun x => (hv x).symm⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isCentredAt [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsChartPoint R) : ∃ w : LocalSeminorm k K, w.R = ⊤ ∧ w.IsCentredAt R := by
   by_cases hne : R = ⊤
   · subst hne
@@ -41,6 +45,7 @@ theorem exists_isCentredAt [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsCha
     obtain ⟨w, hw, hc, -⟩ := exists_isCentredAt_mem_iff_of_dvr hO hD
     exact ⟨w, hw, isCentredAt_of_dominates hc hdom⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_iff_forall_toFun_le_one [IsNoetherianRing k] {R : Subalgebra k K} {f : K} (hR : IsChartPoint R) :
     f ∈ R ↔ ∀ w : LocalSeminorm k K, w.R = ⊤ → w.IsCentredAt R → w.v f ≤ 1 := by
   refine ⟨fun hf w _ hc => (hc.2 f hf).1, fun h => by_contra fun hf => ?_⟩
@@ -51,6 +56,7 @@ theorem mem_iff_forall_toFun_le_one [IsNoetherianRing k] {R : Subalgebra k K} {f
 def toValuationSubring (O : Subalgebra k K) (hO : IsValuationSubalgebra O) : ValuationSubring K :=
   { O.toSubring with mem_or_inv_mem' := hO }
 
+omit [FaithfulSMul k K] in
 theorem valuation_lt_one_of_mem_nonUnitsIn {O : Subalgebra k K} (hO : IsValuationSubalgebra O) {x : K} (h : x ∈ nonUnitsIn O) :
     (toValuationSubring O hO).valuation x < 1 := by
   by_cases hx : x = 0
@@ -58,6 +64,7 @@ theorem valuation_lt_one_of_mem_nonUnitsIn {O : Subalgebra k K} (hO : IsValuatio
     exact zero_lt_one
   · exact valuation_lt_one_of_inv_not_mem h.1 fun hi => h.2 ⟨h.1, hx, hi⟩
 
+omit [FaithfulSMul k K] in
 theorem toFun_pos_of_ne_zero {w : LocalSeminorm k K} (hw : w.R = ⊤) {x : K} (hx : x ≠ 0) : 0 < w.v x := by
   refine lt_of_le_of_ne (w.nonneg x) fun e => ?_
   have := (w.supp x (mem_point_of_eq_top hw x)).1 e.symm
@@ -78,7 +85,7 @@ theorem mem_idealIntegralClosure_iff_forall_toFun_le [IsNoetherianRing k] (hB : 
     by_contra hf
     obtain ⟨hL, -⟩ := NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint hR
     rw [hI.val_dom hL] at hf
-    push_neg at hf
+    push Not at hf
     obtain ⟨O, hO, hdom, hfO⟩ := hf
     obtain ⟨g0, hg0, hsp⟩ := (hB.val hO).2.2 T hT ⟨g1, hg1⟩
     have memsp : ∀ t ∈ T, ∃ o ∈ O, t = o * g0 := fun t ht => by
@@ -108,8 +115,7 @@ theorem mem_idealIntegralClosure_iff_forall_toFun_le [IsNoetherianRing k] (hB : 
       obtain ⟨t, ht, rfl⟩ := ht
       obtain ⟨o, ho, rfl⟩ := memsp t ht
       rw [mul_div_assoc, map_mul]
-      exact mul_lt_one_of_nonneg_of_lt_one_right ((V₀.valuation_le_one_iff _).2 ho) zero_le
-        (valuation_lt_one_of_inv_not_mem hgf (by rw [inv_div]; exact hfg))
+      exact (mul_le_of_le_one_left zero_le ((V₀.valuation_le_one_iff _).2 ho)).trans_lt (valuation_lt_one_of_inv_not_mem hgf (by rw [inv_div]; exact hfg))
     obtain ⟨h1, h2, h3, h4⟩ := isLocalRing_isNoetherianRing_of_isChartPoint hR
     obtain ⟨V, a1, a2, a3, a4⟩ := exists_dvr_dominating_valuation_lt_one R.toSubring V₀ (fun x hx => hdom.1 hx)
       (fun x hx => valuation_lt_one_of_mem_nonUnitsIn hO (hdom.2 ⟨x.2, fun hu => (mem_maximalIdeal _).1 hx ((NormalAffineChart.isUnitIn_iff_isUnit (⟨x, x.2⟩ : R)).1 hu)⟩))

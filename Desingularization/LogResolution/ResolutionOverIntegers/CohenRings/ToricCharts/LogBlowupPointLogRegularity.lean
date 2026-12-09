@@ -8,8 +8,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.Torus
 universe u
 
 theorem isLogRegular_logBlowupPoint_of_goodChart (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : IsLogRegularOfLogBlowupPointOfToricChartBaseChange Λ := by
-  intro p _ κ _ _ red ee m sb t ph hW hB hE hG hToricBaseChange
-  intro K _ _ _ π A R S p' hp hpu hA hR hT hpπ htπ hgood _ h2 h3 hpr C q n hq hS
+  intro p _ κ _ _ red ee m sb t ph hW hB hE hG hToricBaseChange K _ _ _ π A R S p' hp hpu hA hR hT hpπ htπ hgood _ h2 h3 hpr C q n hq hS
   obtain rfl := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartStructure.eq_of_prime_of_not_isUnit_natCast hW hp hpu
   set X : Set K := (fun i => LocalToricChart.monomial C.e (q i - q 0)) '' Set.Iic n with hX
   have hRS : R ≤ S := fun x hx => (hB.spec_iff.1 hS).2.1 (le_normalization _ (Algebra.subset_adjoin (Or.inl hx)))

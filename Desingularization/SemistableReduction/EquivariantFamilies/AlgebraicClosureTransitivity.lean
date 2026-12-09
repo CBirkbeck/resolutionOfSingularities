@@ -11,6 +11,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 namespace LocalHenselizationBoundary
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem isIntegral_of_ringHom_compatible {A B : Type u} [CommRing A] [CommRing B] [Algebra A Ω] [Algebra B Ω] (φ : A →+* B)
     (hφ : ∀ x, algebraMap B Ω (φ x) = algebraMap A Ω x) {g : Ω} (hg : IsIntegral A g) : IsIntegral B g := by
   obtain ⟨p, hp, hev⟩ := hg
@@ -48,6 +49,7 @@ theorem mem_algebraicClosure_of_mem_localHenselization {L : IntermediateField k 
   obtain ⟨p, hp, q, hq, -, rfl⟩ := hgc
   exact div_mem (hsup hp) (hsup hq)
 
+omit [IsUltrametricDist Ω] in
 theorem mem_algebraicClosure_trans {F L : IntermediateField k Ω} (hLF : ∀ x ∈ L, x ∈ algebraicClosure F Ω) {g : Ω}
     (hg : g ∈ algebraicClosure L Ω) : g ∈ algebraicClosure F Ω := by
   rw [mem_algebraicClosure_iff, isAlgebraic_iff_isIntegral] at hg ⊢
@@ -90,7 +92,7 @@ theorem mem_localRing_of_mem_algebraicClosure {L F : IntermediateField k Ω} (C 
     rw [hfe, div_mul_cancel₀ _ hh0, sub_self]
   obtain ⟨d, hd⟩ := MvPolynomial.ne_zero_iff.1 hH0
   have hc := congrArg (MvPolynomial.coeff d) hP0
-  rw [hP, MvPolynomial.coeff_sub, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map, MvPolynomial.coeff_map,
+  rw [hP, AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map, MvPolynomial.coeff_map,
     MvPolynomial.coeff_zero_apply, sub_eq_zero] at hc
   have hc' := congrArg (fun z : A => (z : Ω)) hc
   simp only [MulMemClass.coe_mul] at hc'

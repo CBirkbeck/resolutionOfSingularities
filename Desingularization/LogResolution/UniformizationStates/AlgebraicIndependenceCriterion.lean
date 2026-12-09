@@ -77,7 +77,7 @@ theorem algebraicIndependent_option_of_mul_mem {k : Type u} [Field k] {K : Type 
       apply ih
       rw [hQ] at hsplit
       exact (mul_eq_zero.mp hsplit.symm).resolve_right hW0
-  apply Polynomial.ext
+  refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
   intro j
   rw [key j Q hQ, Polynomial.coeff_zero]
 

@@ -12,6 +12,7 @@ universe u w
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {n : ℕ} {S : Type w} [CommRing S] {r' nB : ℕ}
 
+omit [Fact (Nat.Prime p)] in
 theorem torsorCoordRing_ringHom_ext {T : Type*} [CommRing T] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) {f g : TorsorCoordRing p C r' →+* T}
     (hS : ∀ s, f (ofChartRing (p := p) (r' := r') C s) = g (ofChartRing (p := p) (r' := r') C s))
     (hX : ∀ i, f (algebraMap _ _ (X i : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C))) =

@@ -51,7 +51,7 @@ theorem exists_isHenselianFunctionWithResidue_eval_root [CompleteSpace F] {I : I
     if h : Desingularization.HenselianFunctions.IsAdmissible I π then (Desingularization.HenselianFunctions.IsHenselianFunction.existsUnique_isHenselSolution p π h).exists.choose else 0
   have hsol : ∀ π (h : Desingularization.HenselianFunctions.IsAdmissible I π) y, p.IsHenselSolution π y → sol π = y := fun π h y hy => by
     have e := (Desingularization.HenselianFunctions.IsHenselianFunction.existsUnique_isHenselSolution p π h).unique (Desingularization.HenselianFunctions.IsHenselianFunction.existsUnique_isHenselSolution p π h).exists.choose_spec hy
-    exact (dif_pos h).trans e
+    exact (dite_eq_left h).trans e
   refine ⟨fun π => eval₂ π (sol π) (toFinOneMvPolynomial z), ⟨p, toFinOneMvPolynomial z, ?_, fun π hπ y hy => ?_⟩, fun π hπ t ht1 ht2 => ?_⟩
   · change aeval (fun _ : Fin 1 => y₀) (toFinOneMvPolynomial z) - _ ∈ I
     rw [aeval_toFinOneMvPolynomial, sub_self]; exact I.zero_mem
@@ -86,9 +86,11 @@ theorem invOfValuationEqOne_mul (r : v.integer) (hr : v (r : K) = 1) : invOfValu
 theorem C_mem_maximalIdealMvPolynomial {e : ℕ} (r : v.integer) (hr : v (r : K) < 1) : (C r : MvPolynomial (Fin e) v.integer) ∈ Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer e :=
   Ideal.subset_span ⟨r, hr, rfl⟩
 
+omit [IsUltrametricDist F] in
 theorem evalPoint_C {e : ℕ} (Q : v.integer →+* F) (s : Fin e → F) (r : v.integer) : Desingularization.HenselianFunctions.evalPoint Q s (C r) = Q r := by
   simp [Desingularization.HenselianFunctions.evalPoint]
 
+omit [IsUltrametricDist F] in
 theorem evalPoint_comp_C {e : ℕ} (Q : v.integer →+* F) (s : Fin e → F) :
     (Desingularization.HenselianFunctions.evalPoint Q s).comp (C : v.integer →+* MvPolynomial (Fin e) v.integer) = Q := by
   ext r; exact evalPoint_C Q s r

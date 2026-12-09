@@ -20,7 +20,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω]
 theorem aeval_mem_intermediateField {ι : Type} (f : ι → Ω) {L : IntermediateField k Ω} (hf : ∀ i, f i ∈ L)
     (P : MvPolynomial ι k) : MvPolynomial.aeval f P ∈ L := by
   induction P using MvPolynomial.induction_on with
-  | C a => simpa using L.algebraMap_mem a
+  | C a => simp
   | add p q hp hq => simpa using L.add_mem hp hq
   | mul_X p i hp => simpa using L.mul_mem hp (hf i)
 
@@ -63,7 +63,7 @@ private lemma tol_laurent_single {Ω : Type u} [Field Ω] {ι : Type} [Fintype �
   rw [Finset.prod_eq_single i]
   · simp
   · intro j _ hj
-    simp [Pi.single_apply, hj]
+    simp [hj]
   · simp
 
 theorem terminalOfLocalUniformization {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}

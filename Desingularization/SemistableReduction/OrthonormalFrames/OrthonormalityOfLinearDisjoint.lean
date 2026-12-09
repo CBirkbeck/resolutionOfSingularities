@@ -12,12 +12,11 @@ set_option synthInstance.maxHeartbeats 400000 in
 theorem allOrthonormal_of_linearDisjoint {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
     (hLD : LinearDisjointOfPrimarySeparable.{u} p) (hTaylorFactors : TaylorFactors k p) (hTP : TaylorPoints k p) (hRF : RestrictionIsometric k p) :
     AllOrthonormal k p := by
-  intro K P _ _ _ _ _ η n n' j m T hess
-  intro r yb hyb horth E c hc s₀
+  intro K P _ _ _ _ _ η n n' j m T hess r yb hyb horth E c hc s₀
   classical
-  letI := linearOrderSum n n'
+  let := linearOrderSum n n'
   have hp : 0 < p := (Fact.out : p.Prime).pos
-  haveI : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
+  have : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
   obtain ⟨y, hyS, hind⟩ := T.indep
   choose Y hYc hY using fun l => exists_restriction_eq_of_mem_span hRF hess T (hyS l).1
   obtain ⟨-, hRbdd, -, -, -⟩ := hRF K P η n n' j m T hess
@@ -53,7 +52,7 @@ theorem allOrthonormal_of_linearDisjoint {k : Type u} [Field k] [Desingularizati
   have hk0B : k0S ≤ BS' := by
     rintro _ ⟨x, hxL, hx, rfl⟩
     exact residue_mem_residueBaseSubfield T.toTangentSetting E hp hTaylorFactors T.big hxL hx
-  haveI : CharP k0S p := charP_subfield k0S
+  have : CharP k0S p := charP_subfield k0S
   set A : IntermediateField k0S (ResidueFractionField (Fin n ⊕ Fin n') E.Q) :=
     AS.toIntermediateField (fun x => hk0A x.2) with hA
   set B : IntermediateField k0S (ResidueFractionField (Fin n ⊕ Fin n') E.Q) :=

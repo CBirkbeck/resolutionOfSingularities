@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem adjoinedPairTranscendental_of_ballProperties (hb : BirationalSubalgebras.SubalgebraSpecProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (hNormalizedBlowupProperties : BirationalSubalgebras.NormalizedBlowupProperties k)
     (hvt : BirationalSubalgebras.ValuativeCriterion k) (hicl : BirationalSubalgebras.IntegralClosureProperties k) (hpt : BirationalSubalgebras.ValuativePointProperties k) (hM : BirationalSubalgebras.ModelProperties k) (hlf : BallAppending.LocalizationProperties k)
     (hCh : ChainProperties k) (hSA : PowerSeriesMapProperties k) (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k) (hBallTranslationProperties : BallTranslationProperties k) : BallRankConditions.AdjoinedPairTranscendental k := by
@@ -19,7 +20,7 @@ theorem adjoinedPairTranscendental_of_ballProperties (hb : BirationalSubalgebras
   obtain ⟨R₀, hR₀, hdom, hloc, hmono, hspan, hER⟩ := exists_dominated_mem_monomials_of_pullback_eq_span hb hV hI hset hE hz hg
   have hg0 : g ≠ 0 := hmono.2.1
   have hgz : g ∈ z := hmono.1
-  haveI : IsLocalRing z := DegreeZeroParts.isLocalRing_of_isLocalSubalgebra hloc
+  have : IsLocalRing z := DegreeZeroParts.isLocalRing_of_isLocalSubalgebra hloc
   obtain ⟨h, hhz, hfh⟩ := exists_mem_eq_mul_of_forall_tube_le_idealNorm hb hV hI hvt hicl hpt hset hE hz hg hf'
   have hfg : i f = g * h := by rw [hfh, mul_comm]
   have hmod : Cf.IsNormalizedBlowup Cf.X := (hM.self Cf).1
@@ -110,7 +111,7 @@ theorem adjoinedPairTranscendental_of_ballProperties (hb : BirationalSubalgebras
       have hYu : HasUnitCoeff z (Y - inrDegreeZeroPart Y) := by
         refine ⟨sumInrFinsupp e, ?_⟩
         rw [map_sub, coeff_sumInrFinsupp_inrDegreeZeroPart he, sub_zero, hYdef, map_add, ← hde, coeff_sumInrFinsupp_compExpansion hmw, coeff_one,
-          if_neg (sumInrFinsupp_ne_zero he), add_zero]
+          ite_eq_right (sumInrFinsupp_ne_zero he), add_zero]
         exact hue
       refine ⟨RescaledCoefficients.hasCoeffsIn_mul hG hY, hG, ⟨0, hbG0⟩, ?_⟩
       rw [mul_inrDegreeZeroPart_sub_eq_mul_sub]

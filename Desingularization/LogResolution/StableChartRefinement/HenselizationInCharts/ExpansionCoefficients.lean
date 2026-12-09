@@ -8,28 +8,34 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {E : IntermediateField k Ω} (τ : E →ₐ[k] PowerSeries E)
 
+omit [IsUltrametricDist Ω] in
 theorem expansionCoeff_add (e : ℕ) (f g : E) : expansionCoeff τ e (f + g) = expansionCoeff τ e f + expansionCoeff τ e g := by
   simp [expansionCoeff, map_add]
 
+omit [IsUltrametricDist Ω] in
 theorem expansionCoeff_mul (e : ℕ) (f g : E) :
     expansionCoeff τ e (f * g) = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, expansionCoeff τ p.1 f * expansionCoeff τ p.2 g := by
   simp [expansionCoeff, map_mul, PowerSeries.coeff_mul]
 
+omit [IsUltrametricDist Ω] in
 theorem expansionCoeff_mul_eq_sum_range (e : ℕ) (f g : E) :
     expansionCoeff τ e (f * g) = ∑ i ∈ Finset.range (e + 1), expansionCoeff τ i f * expansionCoeff τ (e - i) g := by
   rw [expansionCoeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
 
+omit [IsUltrametricDist Ω] in
 theorem expansionCoeff_one (e : ℕ) : expansionCoeff τ e 1 = if e = 0 then 1 else 0 := by
   simp only [expansionCoeff, map_one, PowerSeries.coeff_one]
   split_ifs <;> simp
 
+omit [IsUltrametricDist Ω] in
 theorem expansionCoeff_zero (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (f : E) : expansionCoeff τ 0 f = f := by
   simp [expansionCoeff, PowerSeries.coeff_zero_eq_constantCoeff_apply, hτ0]
 
+omit [IsUltrametricDist Ω] in
 theorem mul_expansionCoeff_inv_succ (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) {f : E} (hf : f ≠ 0) (n : ℕ) :
     (f : Ω) * expansionCoeff τ (n + 1) f⁻¹ = - ∑ i ∈ Finset.range (n + 1), expansionCoeff τ (i + 1) f * expansionCoeff τ (n - i) f⁻¹ := by
   have h := expansionCoeff_mul_eq_sum_range τ (n + 1) f f⁻¹
-  rw [mul_inv_cancel₀ hf, expansionCoeff_one, if_neg (Nat.succ_ne_zero n), Finset.sum_range_succ'] at h
+  rw [mul_inv_cancel₀ hf, expansionCoeff_one, ite_eq_right (Nat.succ_ne_zero n), Finset.sum_range_succ'] at h
   simp only [Nat.succ_sub_succ, Nat.sub_zero, expansionCoeff_zero τ hτ0] at h
   linear_combination -h
 
@@ -105,6 +111,7 @@ theorem norm_expansionCoeff_inv_mul_pow_le (hτ0 : ∀ f, PowerSeries.constantCo
       _ ≤ ‖(f : Ω)‖⁻¹ * 1 := mul_le_mul_of_nonneg_left key (inv_nonneg.2 hpos.le)
       _ = _ := mul_one _
 
+omit [IsUltrametricDist Ω] in
 theorem summable_norm_mul_pow_of_norm_le_one {c : ℕ → Ω} {Y : Ω} (hY : ‖Y‖ < 1) (hc : ∀ e, ‖c e‖ ≤ 1) :
     Summable fun e => ‖c e * Y ^ e‖ := by
   refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun e => ?_)

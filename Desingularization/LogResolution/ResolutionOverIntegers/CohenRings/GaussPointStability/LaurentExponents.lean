@@ -35,13 +35,15 @@ noncomputable def laurentExponents {p : ℕ} {π : IdealSheaf k K} {U : PointSpa
     (χ : K') : (Fin c.n → ℤ) × (Fin l → ℤ) :=
   if h : IsLaurentMonomial c v χ then (Classical.choose h, Classical.choose (Classical.choose_spec h)) else 0
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem laurentExponents_spec {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} {c : ZariskiChart p π U} {l : ℕ} {v : Fin l → K'} {χ : K'}
     (h : IsLaurentMonomial c v χ) : SupportedOnLogCoordinates c (laurentExponents c v χ) ∧ χ = laurentMonomial c v (laurentExponents c v χ) := by
   classical
   unfold laurentExponents
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Classical.choose_spec (Classical.choose_spec h)
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem laurentMonomial_single {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (i : Fin c.n) :
     laurentMonomial c v ((Pi.single i 1 : Fin c.n → ℤ), (0 : Fin l → ℤ)) = algebraMap K K' ((c.xA i : c.A) : K) := by
   classical

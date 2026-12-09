@@ -6,6 +6,7 @@ open TensorProduct
 
 variable {κ M : Type u} [Field κ] [NormedField M] [IsUltrametricDist M] [Algebra κ M]
 
+omit [IsUltrametricDist M] in
 theorem eq_sum_support_repr_tmul {A : Type u} [CommRing A] [Algebra κ A] {ι : Type u} (b : Module.Basis ι κ A)
     (z : M ⊗[κ] A) : z = ∑ j : ((Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.baseChangeBasis b).repr z).support, (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.baseChangeBasis b).repr z j ⊗ₜ[κ] b j := by
   classical
@@ -19,10 +20,12 @@ variable {A A' : Type u} [Field A] [Algebra κ A] [Field A'] [Algebra κ A']
 
 noncomputable def baseChangeMap : M ⊗[κ] A →ₐ[M] M ⊗[κ] A' := Algebra.TensorProduct.map (AlgHom.id M M) σ
 
+omit [IsUltrametricDist M] [IsDomain (M ⊗[κ] A)] [IsDomain (M ⊗[κ] A')] in
 theorem baseChangeMap_tmul (m : M) (a : A) : baseChangeMap σ (m ⊗ₜ[κ] a) = m ⊗ₜ[κ] σ a := by
   simp [baseChangeMap, Algebra.TensorProduct.map_tmul]
 
 include hR in
+omit [IsDomain (M ⊗[κ] A)] [IsDomain (M ⊗[κ] A')] in
 theorem basisNorm_baseChangeMap (z : M ⊗[κ] A) : Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.vectorSpaceBasis κ A') (baseChangeMap σ z) = Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.vectorSpaceBasis κ A) z := by
   classical
   set b := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.vectorSpaceBasis κ A
@@ -41,9 +44,10 @@ theorem basisNorm_baseChangeMap (z : M ⊗[κ] A) : Desingularization.PowerSerie
     by_cases hi : i ∈ c.support
     · rw [hz']
       exact Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.nnnorm_le_gaussNorm_sum_tmul _ hR.triv hR.res (fun j : c.support => σ (b j)) hind (fun j => c j) ⟨i, hi⟩
-    · rw [Finsupp.notMem_support_iff.mp hi, nnnorm_zero]; exact zero_le
+    · rw [Finsupp.notMem_support_iff.mp hi, nnNorm_zero]; exact zero_le
 
 include hR in
+omit [IsDomain (M ⊗[κ] A)] [IsDomain (M ⊗[κ] A')] in
 theorem baseChangeMap_injective : Function.Injective (baseChangeMap (M := M) σ) := by
   rw [injective_iff_map_eq_zero]
   intro z hz

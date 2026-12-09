@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvari
 section
 variable {K : Type u} [NormedField K] [IsUltrametricDist K]
 
+omit [IsUltrametricDist K] in
 theorem mul_mem_span_subfield (P L : Subfield K) {x y : K} (hx : x ∈ Submodule.span P (L : Set K))
     (hy : y ∈ Submodule.span P (L : Set K)) : x * y ∈ Submodule.span P (L : Set K) := by
   have h := Submodule.mul_mem_mul hx hy
@@ -16,6 +17,7 @@ theorem mul_mem_span_subfield (P L : Subfield K) {x y : K} (hx : x ∈ Submodule
   rintro _ ⟨a, ha, b, hb, rfl⟩
   exact L.mul_mem ha hb
 
+omit [IsUltrametricDist K] in
 theorem mem_span_of_mem_closure_union (P L : Subfield K) {x : K}
     (hx : x ∈ Subring.closure ((P : Set K) ∪ (L : Set K))) : x ∈ Submodule.span P (L : Set K) := by
   induction hx using Subring.closure_induction with
@@ -91,7 +93,7 @@ theorem residue_frameVector_eq_sum {K : Type u} [NormedField K] [IsUltrametricDi
   have hθ := S.norm_root_le_one
   have hpow : ∀ i : ℕ, ‖S.θ ^ i‖ ≤ 1 := fun i => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hθ
   rw [← hFe, eval_eq_sum_range_of_degree_lt hFd, residue_sum _ _ fun i _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hco i) (norm_nonneg _) (hpow i)]
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hco i)).trans (hpow i)]
   rw [← Fin.sum_univ_eq_sum_range (fun i => residue (Fp.coeff i * S.θ ^ i))]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [residue_mul (hco j) (hpow j), residue_pow hθ, (hn j).2.2.2.2]

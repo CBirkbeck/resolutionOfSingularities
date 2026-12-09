@@ -143,9 +143,9 @@ theorem coeff_homogenize (N : ℕ) (P : MvPolynomial (Fin (e + 1)) κ) (h : P.to
   classical
   rw [homogenize, coeff_sum]
   rw [Finset.sum_eq_single d]
-  · rw [coeff_monomial, if_pos rfl]
+  · rw [coeff_monomial, ite_eq_left rfl]
   · intro d' hd' hne
-    rw [coeff_monomial, if_neg]
+    rw [coeff_monomial, ite_eq_right]
     intro hh
     exact hne (eq_of_homogenizeExponent_eq N ((totalDegree_le_of_mem_support hd').trans h) ((totalDegree_le_of_mem_support hd).trans h) hh)
   · intro hn; exact absurd hd hn
@@ -155,7 +155,7 @@ theorem eq_zero_of_homogenize_eq_zero (N : ℕ) (P : MvPolynomial (Fin (e + 1)) 
     (hq : homogenize N P = 0) : P = 0 := by
   ext d
   by_cases hd : d ∈ P.support
-  · rw [← coeff_homogenize N P h d hd, hq] <;> rfl
+  · rw [← coeff_homogenize N P h d hd, hq]; rfl
   · rw [notMem_support_iff.1 hd, MvPolynomial.coeff_zero_apply]
 
 theorem invertFirstVarHom_injective : Function.Injective (invertFirstVarHom e κ F) := by

@@ -7,6 +7,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_hasWeight_of_mem_component (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (μ : B.K) (N : ℕ) (hc : IsCubeOneVariable A B i μ N)
     (L : Fin B.j → ℤ) (x : B.K) (hx : x ∈ B.F.G.pc L) : ∃ e : ℤ, HasWeight i μ e x := by
   classical

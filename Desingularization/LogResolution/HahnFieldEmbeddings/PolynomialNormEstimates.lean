@@ -73,7 +73,7 @@ theorem exists_eval₂_add_eq_taylor {m : ℕ} (π : A →+* F) (hπ : ∀ a, �
         by_cases h : k = j
         · subst h; simp; ring
         · simp [h]; ring
-      simp only [h1, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+      simp only [h1, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, ite_true,
         ← Finset.sum_mul]
       rw [eval₂_mul, eval₂_mul, e, eval₂_X, eval₂_X, Pi.add_apply]; ring
 

@@ -10,7 +10,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 
 theorem normValuation_algebraMap_eq_one_of_largeField (hB : LargeField k Ω) : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => by
   show ‖algebraMap k Ω c‖₊ = 1
-  rw [← NNReal.coe_eq_one, coe_nnnorm]
+  rw [← NNReal.coe_eq_one, coe_nnNorm]
   exact hB.triv c hc
 
 theorem exists_subalgebra_eq_localHenselization [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] (hB : LargeField k Ω) {L : IntermediateField k Ω}
@@ -35,7 +35,7 @@ theorem toAlgEquiv_monomialCoordinates_div_mem_and_inv_mem {L : IntermediateFiel
   refine ⟨h1, hinv _ h1 ?_⟩
   show ‖Φ.g (C.x i) / C.x i‖₊ = 1
   have hn : ‖Φ.g (C.x i)‖₊ = ‖C.x i‖₊ := Subtype.ext (Φ.iso _)
-  rw [nnnorm_div, hn, div_self (nnnorm_ne_zero_iff.2 (C.valIndep.1 i))]
+  rw [nnNorm_div, hn, div_self (nnNorm_ne_zero_iff.2 (C.valIndep.1 i))]
 
 theorem toAlgEquiv_div_mem_of_isMonomial {L : IntermediateField k Ω} (C : MonomialChart (normValuation Ω) L) {N : ℕ} {a : Fin N → Ω} (Φ : IsometricFamily L a)
     (S : Subalgebra k Ω) (hSe : (S : Set Ω) = localHenselization (normValuation Ω) (C.R ⊔ Algebra.adjoin k (Set.range a)))

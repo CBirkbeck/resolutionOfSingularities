@@ -37,7 +37,7 @@ theorem eq_pointAction_of_moves (H : RadiusHypotheses A z') {N : ℕ} {a : Fin N
   have key : ∀ p : L, MemCoordinateRing A p → Q' p = termSeries A Q (Q z' * (![a' j] : Fin 1 → Ω) 0) p := by
     intro p hp
     have hs := (hax.1 p hp).map J hcont
-    rw [hQ' p, if_pos rfl, ← hs.tsum_eq]
+    rw [hQ' p, ite_eq_left rfl, ← hs.tsum_eq]
     unfold termSeries
     congr 1; funext e
     simp only [Function.comp, seriesTerm, map_mul, map_pow, coeff_eq_coeff_toPowerSeries, hJQ, hJa, Matrix.cons_val_zero]

@@ -19,7 +19,7 @@ lemma linearIndepOverSubfield_basis (F : IntermediateField L0 E) {n : ℕ} (bF :
   · exact congrArg Subtype.val this
   · apply Subtype.ext
     refine Eq.trans ?_ (hs.trans (by simp))
-    simp only [IntermediateField.coe_sum, IntermediateField.coe_smul, Algebra.smul_def]
+    simp only [IntermediateField.coe_sum, Algebra.smul_def]
     rfl
 
 lemma exists_eq_sum_mul_basis (F : IntermediateField L0 E) {n : ℕ} (bF : Module.Basis (Fin n) L0 F) {x : E}
@@ -27,7 +27,7 @@ lemma exists_eq_sum_mul_basis (F : IntermediateField L0 E) {n : ℕ} (bF : Modul
   refine ⟨fun β => (bF.repr ⟨x, hx⟩ β : E), fun β => (bF.repr _ β).2, ?_⟩
   have h2 := congrArg (fun y : F => (y : E)) (bF.sum_repr ⟨x, hx⟩)
   refine h2.symm.trans ?_
-  simp only [IntermediateField.coe_sum, IntermediateField.coe_smul, Algebra.smul_def]
+  simp only [IntermediateField.coe_sum, Algebra.smul_def]
   rfl
 
 omit [CharP E p] in

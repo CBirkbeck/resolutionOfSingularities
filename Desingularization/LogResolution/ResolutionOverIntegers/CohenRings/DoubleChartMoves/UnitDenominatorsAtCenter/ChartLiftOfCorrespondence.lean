@@ -39,8 +39,8 @@ theorem exists_isChartLift_of_corresponds (TD : Desingularization.LogResolution.
   refine existsChartLiftOfUntiltPoint_of_frobeniusLiftBase Vp Λ TD.Kh kb TD.Kb hW hAC red D' P (ReductionModUniformizer.compatibleReduction_of_mem hD')
     (fun y => (hsub' _ (hin y)).1) (fun y => ?_) ?_ ?_
   · obtain ⟨h, h'⟩ := hsub' _ (hin y)
-    rw [UntiltPoint.seminorm, dif_pos h]; exact_mod_cast h'
-  · rw [hπeq, UntiltPoint.seminorm, dif_pos hπR]; exact_mod_cast h0
-  · rw [hπeq, UntiltPoint.seminorm, dif_pos hπR]; exact_mod_cast h1
+    rw [UntiltPoint.seminorm, dite_eq_left h]; exact_mod_cast h'
+  · rw [hπeq, UntiltPoint.seminorm, dite_eq_left hπR]; exact_mod_cast h0
+  · rw [hπeq, UntiltPoint.seminorm, dite_eq_left hπR]; exact_mod_cast h1
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ChartCompatibility.CorrespondingLift

@@ -48,13 +48,13 @@ theorem exists_orthonormalBasis_of_existsOrthonormalBasisOverAdjoin [Fact p.Prim
       ∀ a ∈ closure (Subfield.closure ((T.K' : Set P) ∪ Set.range η) : Set P),
         ∃ c : Fin d → P, (∀ i, c i ∈ Kc) ∧ a = ∑ i, c i * b i := by
   classical
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
-  haveI : CompleteSpace T.KK := by exact T.closed.completeSpace_coe
-  haveI : CharP T.KK p := (RingHom.charP_iff_charP T.KK.subtype p).2 inferInstance
-  haveI : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
+  have : CompleteSpace T.KK := by exact T.closed.completeSpace_coe
+  have : CharP T.KK p := (RingHom.charP_iff_charP T.KK.subtype p).2 inferInstance
+  have : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
   have hK'c : IsClosed ((T.K'.comap T.KK.subtype : Subfield T.KK) : Set T.KK) := by
-    haveI : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
-    exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtype_val
+    have : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
+    exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtypeVal
   have hsph : Desingularization.AbsorbingWords.SphericallyComplete (T.K'.comap T.KK.subtype) :=
     AdjoinRangeClosure.sphericallyComplete_of_isometry_of_surjective (coeffFieldEquivComap T) (Isometry.of_dist_eq fun _ _ => rfl) (coeffFieldEquivComap T).surjective T.sph
   have hval : ∀ r : ℝ, 0 ≤ r → ∃ a ∈ T.K'.comap T.KK.subtype, ‖a‖ = r := fun r hr => by

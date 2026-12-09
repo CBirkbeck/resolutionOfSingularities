@@ -11,6 +11,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {A S : Type u} [CommRing A] [CommRing S] 
   (q : Ideal A) [q.IsPrime] (hxq : x ∈ q)
 include hxι hxq
 
+omit [q.IsPrime] hp in
 theorem surjective_mk_map_comp_toQuotient : Function.Surjective ((Ideal.Quotient.mk (q.map fch.ι)).comp fch.ι) := by
   intro z
   obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective z
@@ -19,6 +20,7 @@ theorem surjective_mk_map_comp_toQuotient : Function.Surjective ((Ideal.Quotient
   rw [RingHom.comp_apply, Ideal.Quotient.eq, ← neg_sub, h]
   exact neg_mem (Ideal.mul_mem_right _ _ (by rw [pow_one]; exact Ideal.mem_map_of_mem _ hxq))
 
+omit [q.IsPrime] hp in
 theorem ker_mk_map_comp_toQuotient : RingHom.ker ((Ideal.Quotient.mk (q.map fch.ι)).comp fch.ι) = q := by
   ext r
   rw [RingHom.mem_ker, RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem]
@@ -52,22 +54,25 @@ noncomputable def quotEquivQuotMap : A ⧸ q ≃+* (S ⧸ Ideal.span {StrictLogC
   (Ideal.quotEquivOfEq (ker_mk_map_comp_toQuotient fch hxι q hxq).symm).trans
     (RingHom.quotientKerEquivOfSurjective (surjective_mk_map_comp_toQuotient fch hxι q hxq))
 
+omit hp in
 theorem isPrime_map_toQuotient : (q.map fch.ι).IsPrime := by
   have : IsDomain ((S ⧸ Ideal.span {StrictLogChart.definingEquation p C}) ⧸ q.map fch.ι) :=
     Function.Injective.isDomain (quotEquivQuotMap fch hxι q hxq).symm.toRingHom (quotEquivQuotMap fch hxι q hxq).symm.injective
   exact (Ideal.Quotient.isDomain_iff_prime _).1 this
 
+omit [q.IsPrime] hp in
 theorem comap_map_toQuotient : (q.map fch.ι).comap fch.ι = q := by
   have h := ker_mk_map_comp_toQuotient fch hxι q hxq
   rw [← RingHom.comap_ker, Ideal.mk_ker] at h
   exact h
 
+omit hp in
 theorem height_map_toQuotient [IsNoetherianRing A] : (q.map fch.ι).height = q.height := by
-  letI := fch.ι.toAlgebra
-  haveI := flat_quotient_definingEquation fch hxι
-  haveI := C.noeth
-  haveI := isPrime_map_toQuotient fch hxι q hxq
-  haveI : (q.map (algebraMap A (S ⧸ Ideal.span {StrictLogChart.definingEquation p C}))).LiesOver q :=
+  let := fch.ι.toAlgebra
+  have := flat_quotient_definingEquation fch hxι
+  have := C.noeth
+  have := isPrime_map_toQuotient fch hxι q hxq
+  have : (q.map (algebraMap A (S ⧸ Ideal.span {StrictLogChart.definingEquation p C}))).LiesOver q :=
     ⟨(comap_map_toQuotient fch hxι q hxq).symm⟩
   have h := Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown q
     (q.map (algebraMap A (S ⧸ Ideal.span {StrictLogChart.definingEquation p C})))

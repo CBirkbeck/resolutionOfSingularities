@@ -11,6 +11,7 @@ variable {A A' K' L' : Type u} [CommRing A] [IsDomain A] [CommRing A'] [IsDomain
   [Algebra K' L'] [Algebra A L'] [IsScalarTower A K' L'] [IsScalarTower A A' L']
 
 include A K' in
+omit [FaithfulSMul A A'] in
 theorem isLocalization_fractionField :
     IsLocalization (Algebra.algebraMapSubmonoid A' (nonZeroDivisors A)) L' := by
   have hinj : ∀ c : A, c ≠ 0 → algebraMap A L' c ≠ 0 := by
@@ -26,7 +27,7 @@ theorem isLocalization_fractionField :
     exact hinj c (nonZeroDivisors.ne_zero hc)
   · obtain ⟨⟨a, s⟩, hz⟩ := IsLocalization.surj (nonZeroDivisors A') z
     have hs : (s : A') ≠ 0 := nonZeroDivisors.ne_zero s.2
-    have hne := Ideal.comap_ne_bot_of_integral_mem (R := A) hs (Ideal.mem_span_singleton_self (s : A'))
+    have hne := Ideal.under_ne_bot_of_integral_mem (R := A) hs (Ideal.mem_span_singleton_self (s : A'))
       (Algebra.IsIntegral.isIntegral (s : A'))
     obtain ⟨c, hc, hc0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
     rw [Ideal.mem_comap, Ideal.mem_span_singleton] at hc
@@ -37,8 +38,9 @@ theorem isLocalization_fractionField :
   · simpa using (IsFractionRing.injective A' L' h)
 
 include A in
+omit [FaithfulSMul A A'] in
 theorem finite_fractionField [Module.Finite A A'] : Module.Finite K' L' := by
-  haveI := isLocalization_fractionField (A := A) (A' := A') (K' := K') (L' := L')
+  have := isLocalization_fractionField (A := A) (A' := A') (K' := K') (L' := L')
   exact Module.Finite.of_isLocalization A A' (nonZeroDivisors A)
 
 section
@@ -103,8 +105,8 @@ open IsLocalRing Desingularization.LogResolution.ExistenceOfResolution.CohenRing
 
 theorem bijective_of_finite_separable_uniqueEmbedding : BijectiveOfFiniteSeparableUniqueEmbedding.{u} := by
   intro A A' K' L' C _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ VC hA hm huniq
-  haveI : Algebra.IsIntegral A A' := inferInstance
-  haveI : FiniteDimensional K' L' := finite_fractionField (A := A) (A' := A')
+  have : Algebra.IsIntegral A A' := inferInstance
+  have : FiniteDimensional K' L' := finite_fractionField (A := A) (A' := A')
   have hsub : ∀ σ₁ σ₂ : L' →ₐ[K'] C, σ₁ = σ₂ := fun σ₁ σ₂ =>
     huniq σ₁ σ₂ (mem_valuationSubring VC hA σ₁) (fun b hb => valuation_lt_one_of_mem_maximalIdeal VC hA hm σ₁ b hb)
       (mem_valuationSubring VC hA σ₂) (fun b hb => valuation_lt_one_of_mem_maximalIdeal VC hA hm σ₂ b hb)

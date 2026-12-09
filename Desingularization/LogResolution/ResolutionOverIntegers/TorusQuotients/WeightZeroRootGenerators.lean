@@ -45,6 +45,7 @@ theorem isHomogeneous_mapToExtensionField (hgr : GradingProperties k) {j : ℕ} 
   apply Submodule.mem_iSup_of_mem (Fin.snoc l 0)
   exact Submodule.mem_inf.2 ⟨hup l _ (hc l).1, ⟨c l, (hc l).2, rfl⟩⟩
 
+omit [IsScalarTower k K K'] [FaithfulSMul k K] in
 theorem radiusTorsorUnit_mem_piece {j : ℕ} {G : TorusGrading k K j} {G' : TorusGrading k K' (j + 1)} {T : K'}
     (hup : ∀ l f, f ∈ G.pc l → algebraMap K K' f ∈ G'.pc (Fin.snoc l 0)) (hTd : T ∈ G'.pc (Fin.snoc 0 1))
     {m₁ m₂ : K} {d₁ d₂ : Fin j → ℤ} (hd₁ : m₁ ∈ G.pc d₁) (hd₂ : m₂ ∈ G.pc d₂) (r : ℕ) :

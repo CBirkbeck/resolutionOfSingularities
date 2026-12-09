@@ -14,7 +14,7 @@ theorem normalizedTube_inter_tube_empty {j} (F : TorusVarietyWithBoundary k K j)
 
 theorem isCompact_normalizedTube_inter_tube (hv : VarietyProperties k) (hi : IdealSheafProperties k) (hp : ValuativePointProperties k) (hm : ModelProperties k) {j} {F : TorusVarietyWithBoundary k K j}
     {W V : BirationalSpace k K} (hM : F.IsNormalizedBlowup W) (hVW : IsOpenIn V W) : @IsCompact _ F.normTopology (F.normalizedTube ∩ F.tube V) := by
-  letI := F.normTopology
+  let := F.normTopology
   rcases V.eq_empty_or_nonempty with rfl | hne
   · rw [normalizedTube_inter_tube_empty]
     exact isCompact_empty
@@ -42,7 +42,7 @@ theorem isCompact_normalizedTube_inter_tube (hv : VarietyProperties k) (hi : Ide
 theorem continuousOn_idealNorm_inter_tube_of_isOpenIn (hv : VarietyProperties k) (hi : IdealSheafProperties k) (hp : ValuativePointProperties k) (hm : ModelProperties k) (hsep : IdealNormsSeparateTube k) {j}
     {F : TorusVarietyWithBoundary k K j} {W V : BirationalSpace k K} {J : IdealSheaf k K} (hM : F.IsNormalizedBlowup W) (hVW : IsOpenIn V W)
     (hJ : IsCoherentIdeal V J) : @ContinuousOn _ _ F.normTopology _ (idealNorm V J) (F.normalizedTube ∩ F.tube V) := by
-  letI := F.normTopology
+  let := F.normTopology
   rcases V.eq_empty_or_nonempty with rfl | hne
   · rw [normalizedTube_inter_tube_empty]
     exact continuousOn_empty _
@@ -52,7 +52,7 @@ theorem continuousOn_idealNorm_inter_tube_of_isOpenIn (hv : VarietyProperties k)
   have hsub : ∀ A ∈ s, spec A ⊆ V := fun A hA => by
     rw [hVe]
     exact Set.subset_biUnion_of_mem (u := spec) hA
-  haveI : Finite s := hs.to_subtype
+  have : Finite s := hs.to_subtype
   refine continuousOn_of_finite_compact_cover hv hi hm hsep Set.inter_subset_left (fun A : s => F.normalizedTube ∩ F.tube (spec A.1))
     (fun A => Set.inter_subset_inter_right _ (tube_mono (hsub A.1 A.2))) ?_
     (fun A => isCompactOnChartTubes_of_modelProperties k hv hi hp hm hM (hsc A.1 A.2) ((hsub A.1 A.2).trans hVW.1))
@@ -91,7 +91,7 @@ theorem continuousOn_idealNorm_normalizedTube_of_isCoherentIdeal (hv : VarietyPr
 theorem valuationLocusCompact (hv : VarietyProperties k) (hi : IdealSheafProperties k) (hp : ValuativePointProperties k) (hm : ModelProperties k) (hsep : IdealNormsSeparateTube k) :
     ValuationLocusCompact k := by
   intro K _ _ j F
-  letI := F.normTopology
+  let := F.normTopology
   have hX : F.IsNormalizedBlowup F.X := (hm.self F).1
   have hXX := isOpenIn_self hv F.var
   refine ⟨?_, ?_, ?_⟩
@@ -100,7 +100,7 @@ theorem valuationLocusCompact (hv : VarietyProperties k) (hi : IdealSheafPropert
   · intro w hw w' hw' h
     exact eq_of_normFamily_eq hv hi hm hsep hw hw' (h.map (continuous_normFamily F)).eq
   · intro W V hM hVW
-    haveI := hausdorff_of_subset_normalizedTube hv hi hm hsep (F := F) (S := F.normalizedTube) subset_rfl
+    have := hausdorff_of_subset_normalizedTube hv hi hm hsep (F := F) (S := F.normalizedTube) subset_rfl
     refine IsCompact.isClosed (Subtype.isCompact_iff.2 ?_)
     rw [Subtype.image_preimage_coe]
     exact isCompact_normalizedTube_inter_tube hv hi hp hm hM hVW

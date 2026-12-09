@@ -57,9 +57,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       Finset.exists_max_image Finset.univ (fun i => V.v (ε i)) Finset.univ_nonempty
     exact ⟨ε i₀, hψ.1 i₀, key _ fun i => hi₀ i (Finset.mem_univ _)⟩
 
+omit [CharP O p] [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenUnitBallPoint.constantCoeff_teichmuller (a : O) : WittVector.constantCoeff (WittVector.teichmuller p a) = a := by
   simp [WittVector.constantCoeff, WittVector.teichmuller_coeff_zero]
 
+omit [PerfectRing O p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenUnitBallPoint.constantCoeff_p_eq_zero : WittVector.constantCoeff (p : WittVector p O) = 0 := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PowerSeriesReductionMap.constantCoeff_p_eq_zero
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenUnitBallPoint.v_constantCoeff_apply_sub_lt_one {n : ℕ} {ε : Fin n → O}

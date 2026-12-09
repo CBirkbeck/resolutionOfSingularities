@@ -79,7 +79,7 @@ theorem isAlgebraic_residue_mul_apply (T : HullSetting p η n n' j m) (hRF : Res
       simp only [W, Option.elim]; rw [hcoe]; exact this
   have hni := not_algebraicIndependent_of_isAlgebraic T.K' _ W hWalg
   rw [algebraicIndependent_iff] at hni
-  push_neg at hni
+  push Not at hni
   obtain ⟨Fp, hFp0, hFpne⟩ := hni
   obtain ⟨d, hd⟩ := MvPolynomial.ne_zero_iff.1 hFpne
   obtain ⟨J₁, hJ₁mem, hJ₁max⟩ := Fp.support.exists_max_image (fun J => ‖((Fp.coeff J : T.K') : P)‖)

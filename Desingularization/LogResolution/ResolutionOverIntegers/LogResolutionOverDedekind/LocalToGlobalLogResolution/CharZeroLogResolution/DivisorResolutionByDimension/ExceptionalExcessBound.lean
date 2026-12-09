@@ -45,14 +45,14 @@ open Classical in
 theorem le_of_mul_le_of_eq_ite_le_mul {O : Type u} [CommRing O] [IsDomain O] (d I I'' W : Ideal O) (hd : d = ⊤ ∨ ∃ z, Prime z ∧ d = Ideal.span {z})
     (hI'' : ∃ g, I'' = Ideal.span {g}) (hI : I = (if I ≤ d then d else ⊤) * I'') (hW : d * W ≤ I) : W ≤ I'' := by
   rcases hd with rfl | ⟨z, hz, rfl⟩
-  · rw [if_pos le_top, Ideal.top_mul] at hI
+  · rw [ite_eq_left le_top, Ideal.top_mul] at hI
     rw [Ideal.top_mul] at hW
     exact hI ▸ hW
   · by_cases hle : I ≤ Ideal.span {z}
-    · rw [if_pos hle] at hI
+    · rw [ite_eq_left hle] at hI
       rw [hI] at hW
       exact (Ideal.span_singleton_mul_right_mono hz.ne_zero).1 hW
-    · rw [if_neg hle, Ideal.top_mul] at hI
+    · rw [ite_eq_right hle, Ideal.top_mul] at hI
       subst hI
       obtain ⟨g, rfl⟩ := hI''
       rw [Ideal.span_singleton_le_span_singleton] at hle
@@ -204,11 +204,11 @@ theorem isPrincipalTransform_id_of_mem {X : Scheme.{u}} {κ : Type} {P : κ → 
   intro x
   by_cases hHD : H = D
   · subst hHD
-    rw [if_pos le_rfl, if_pos rfl, PrincipalizationInvariant.stalkIdeal_top, Ideal.mul_top]
-  · rw [if_neg hHD]
+    rw [ite_eq_left le_rfl, ite_eq_left rfl, PrincipalizationInvariant.stalkIdeal_top, Ideal.mul_top]
+  · rw [ite_eq_right hHD]
     by_cases hle : stalkIdeal H x ≤ stalkIdeal D x
-    · rw [if_pos hle, (stalkIdeal_eq_top_or_prime_and_eq_top_of_le_of_mem (hs x) hD).2.2 H hH hHD hle, Ideal.top_mul]
-    · rw [if_neg hle, Ideal.top_mul]
+    · rw [ite_eq_left hle, (stalkIdeal_eq_top_or_prime_and_eq_top_of_le_of_mem (hs x) hD).2.2 H hH hHD hle, Ideal.top_mul]
+    · rw [ite_eq_right hle, Ideal.top_mul]
 
 end RadicalPowerPrincipalization
 

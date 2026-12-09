@@ -11,6 +11,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
   {ι : P →+* Q}
 
+omit [IsUltrametricDist P] in
 lemma exists_lt_one_norm_sub_roots_le (Q₁ : P[X]) (c : P) (hin : ∀ z ∈ Q₁.roots, ‖z - c‖ < 1) :
     ∃ s0 : ℝ, 0 ≤ s0 ∧ s0 < 1 ∧ ∀ z ∈ Q₁.roots, ‖z - c‖ ≤ s0 := by
   by_cases h : Q₁.roots = 0
@@ -47,6 +48,7 @@ lemma exists_lt_one_pow_ge {s0 θ : ℝ} (hs0 : s0 < 1) (hθ : θ < 1) (k₁ k�
         _ = 1 - θ := by field_simp
     linarith
 
+omit [IsUltrametricDist Q] in
 lemma norm_mul_max_le_norm_sub_of_mem_roots (hι : ∀ x, ‖ι x‖ = ‖x‖) {c π : P} (hc : ‖c‖ ≤ 1) {s0 : ℝ} (hs0 : s0 < ‖π‖)
     (hπ1 : ‖π‖ < 1) (Q₁ H₂ : P[X]) (hin : ∀ z ∈ Q₁.roots, ‖z - c‖ ≤ s0)
     (hout : ∀ z ∈ H₂.roots, 1 ≤ ‖z - c‖) (hne : Q₁ * H₂ ≠ 0) :
@@ -83,11 +85,13 @@ noncomputable def targetPolynomial {j : ℕ} (β : Fin j → MvPowerSeries (Fin 
     (m : Fin j) : P[X] :=
   C (MvPowerSeries.constantCoeff (β m)) + if m = i then C lam * X ^ q else 0
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma targetPolynomial_eval₂ {j : ℕ} (β : Fin j → MvPowerSeries (Fin j) P) (i : Fin j) (lam : P) (q : ℕ)
     (m : Fin j) (t : Q) : (targetPolynomial β i lam q m).eval₂ ι t =
       ι (MvPowerSeries.constantCoeff (β m)) + if m = i then ι lam * t ^ q else 0 := by
   unfold targetPolynomial; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma norm_targetPolynomial_eval₂_le (hι : ∀ x, ‖ι x‖ = ‖x‖) {j : ℕ} (β : Fin j → MvPowerSeries (Fin j) P)
     (i : Fin j) (lam : P) (q : ℕ) {B : ℝ} (hB1 : 1 ≤ B)
     (hB : ∀ m I, ‖MvPowerSeries.coeff I (β m)‖ ≤ B) (hlam : ‖lam‖ ≤ B) {t : Q} (ht : ‖t‖ ≤ 1)
@@ -102,6 +106,7 @@ lemma norm_targetPolynomial_eval₂_le (hι : ∀ x, ‖ι x‖ = ‖x‖) {j : 
 
 variable [CompleteSpace Q]
 
+omit [IsUltrametricDist P] in
 theorem exists_solution_mem_of_isClosed_subring (hι : ∀ x, ‖ι x‖ = ‖x‖) {j : ℕ} (β : Fin j → MvPowerSeries (Fin j) P) {B : ℝ}
     (hB1 : 1 ≤ B) (hB : ∀ m I, ‖MvPowerSeries.coeff I (β m)‖ ≤ B) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β))
     (S : Subring Q) (hS : IsClosed (S : Set Q)) (hPS : ∀ c, ι c ∈ S) {π₂ : P} (hπ₂0 : π₂ ≠ 0)

@@ -43,6 +43,7 @@ lemma multiset_prod_coeff_mul_pow_le (z : Ω) : ∀ s : Multiset Ω, ∀ j,
 
 variable {k : Type u} [Field k] [Algebra k Ω] [IsAlgClosed Ω] {p : ℕ}
 
+omit [IsAlgClosed Ω] in
 lemma max_le_mul_of_infDist_le (E : IntermediateField k Ω) (z r : Ω) (c' : ℝ≥0) (hc : 1 ≤ c')
     (hρ : w z ≤ c' * LocalMonomialization.infDist w z E) (hd : LocalMonomialization.infDist w z E ≤ w (z - r)) :
     max (w z) (w r) ≤ c' * w (z - r) := by

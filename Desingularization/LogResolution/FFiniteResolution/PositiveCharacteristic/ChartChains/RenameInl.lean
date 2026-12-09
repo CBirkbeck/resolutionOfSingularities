@@ -26,7 +26,7 @@ variable (i : K →ₐ[k] K') {σ υ : Type} [Finite σ]
 theorem mapInl_apply (F : MvPowerSeries σ K) :
     renameInlMap i σ υ F = subst (fun l : σ => (X (Sum.inl l) : MvPowerSeries (σ ⊕ υ) K'))
       (MvPowerSeries.map (i : K →+* K') F) := by
-  simp [renameInlMap, mapAlgHom_apply]
+  simp [renameInlMap]
 
 theorem mapInl_C (f : K) : renameInlMap i σ υ (C f) = C (i f) := by
   rw [mapInl_apply, map_C, subst_C]

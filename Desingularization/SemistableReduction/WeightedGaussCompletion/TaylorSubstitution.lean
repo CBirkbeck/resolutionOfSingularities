@@ -18,11 +18,11 @@ lemma eq_C_of_forall_exists_pow_pow_eq [Fact p.Prime] [CharP P p] {R : Type*} [C
     (ι : R →+* P) (hc : ∀ y, constantCoeff (τ y) = ι y) (x : R) (hx : ∀ N : ℕ, ∃ y, y ^ p ^ N = x) :
     τ x = C (ι x) := by
   classical
-  haveI := charP_mvPowerSeries (σ := σ) (P := P) (p := p)
+  have := charP_mvPowerSeries (σ := σ) (P := P) (p := p)
   ext I
   by_cases hI : I = 0
   · subst hI; rw [coeff_zero_eq_constantCoeff_apply, hc, coeff_zero_C]
-  rw [coeff_C, if_neg hI]
+  rw [coeff_C, ite_eq_right hI]
   obtain ⟨y, hy⟩ := hx I.degree
   have hp : 1 < p := (Fact.out : p.Prime).one_lt
   have hdeg : I.degree < p ^ I.degree := Nat.lt_pow_self hp
@@ -37,7 +37,7 @@ lemma eq_C_of_forall_exists_pow_pow_eq [Fact p.Prime] [CharP P p] {R : Type*} [C
   rw [one_mul] at hpow
   have : τ x = C (ι y) ^ p ^ I.degree + g ^ p ^ I.degree := by
     rw [← hy, map_pow, ← add_pow_char_pow, hg, add_sub_cancel]
-  rw [this, map_add, ← map_pow, coeff_C, if_neg hI, zero_add, hpow I hdeg]
+  rw [this, map_add, ← map_pow, coeff_C, ite_eq_right hI, zero_add, hpow I hdeg]
 
 end
 
@@ -68,7 +68,7 @@ lemma constantCoeff_taylorSubst (x : Y.T.KK) : constantCoeff (taylorSubst Y x) =
   · simp [Y.T.constantCoeff_taylor x]
   · intro d hd
     have : ∃ s, d s ≠ 0 := by
-      by_contra h; push_neg at h; exact hd (Finsupp.ext h)
+      by_contra h; push Not at h; exact hd (Finsupp.ext h)
     obtain ⟨s, hs⟩ := this
     simp only [smul_eq_mul]
     convert mul_zero _
@@ -84,7 +84,7 @@ lemma taylorSubst_coeffField (x : Y.T.K') : taylorSubst Y ⟨x, Y.T.le₂ x.2⟩
   have : (fun i => subst Y.T.lift (Y.T.st i)) = (0 : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P) := by
     funext i; exact Y.T.lift_st i
   rw [this, subst_zero_eq_C_constantCoeff, Y.tay'_c]
-  ext I; simp [coeff_map]
+  ext I; simp
 
 lemma taylorSubst_of_mem_coeffField {x : Y.T.KK} (hx : (x : P) ∈ Y.T.K') : taylorSubst Y x = (C (x : P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P) :=
   taylorSubst_coeffField Y ⟨x, hx⟩

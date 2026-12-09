@@ -70,7 +70,7 @@ noncomputable def restrictVarsAlgHom (S : Set σ) : MvPowerSeries σ K →ₐ[k]
     · refine Finset.sum_congr rfl fun p hp => ?_
       rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
       rw [← hp] at hd
-      rw [coeff_restrictVars, coeff_restrictVars, if_pos (supportedIn_add_iff.1 hd).1, if_pos (supportedIn_add_iff.1 hd).2]
+      rw [coeff_restrictVars, coeff_restrictVars, ite_eq_left (supportedIn_add_iff.1 hd).1, ite_eq_left (supportedIn_add_iff.1 hd).2]
     · refine (Finset.sum_eq_zero fun p hp => ?_).symm
       rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
       rw [coeff_restrictVars, coeff_restrictVars]

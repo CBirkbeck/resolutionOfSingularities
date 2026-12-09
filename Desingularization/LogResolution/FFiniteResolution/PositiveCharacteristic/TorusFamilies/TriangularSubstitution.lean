@@ -19,9 +19,9 @@ theorem triangular_X_inl (i : σ) : HasLeadingMonomial (X (Sum.inl i) : MvPowerS
     rw [coeff_X]
     by_cases h : sndExponent e = 0
     · have : e = Finsupp.single (Sum.inl i) 1 := eq_of_fstExponent_eq_of_sndExponent_eq (by rw [he, fstExponent_single_inl]) (by rw [h, sndExponent_single_inl])
-      rw [if_pos this, if_pos h]
+      rw [ite_eq_left this, ite_eq_left h]
     · have : e ≠ Finsupp.single (Sum.inl i) 1 := by rintro rfl; exact h (sndExponent_single_inl _ _)
-      rw [if_neg this, if_neg h]
+      rw [ite_eq_right this, ite_eq_right h]
 
 theorem triangular_of_coeff_eq_X_inr (g : MvPowerSeries (σ ⊕ σ') K) (j : σ')
     (h1 : ∀ d, fstExponent d = 0 → coeff d g = coeff d (X (Sum.inr j)))
@@ -37,8 +37,8 @@ theorem triangular_of_coeff_eq_X_inr (g : MvPowerSeries (σ ⊕ σ') K) (j : σ'
   · intro e he
     rw [h1 e he, coeff_X]
     by_cases h : sndExponent e = Finsupp.single j 1
-    · rw [if_pos h, if_pos (eq_of_fstExponent_eq_of_sndExponent_eq (by rw [he, fstExponent_single_inr]) (by rw [h, sndExponent_single_inr]))]
-    · rw [if_neg h, if_neg]; rintro rfl; exact h (sndExponent_single_inr _ _)
+    · rw [ite_eq_left h, ite_eq_left (eq_of_fstExponent_eq_of_sndExponent_eq (by rw [he, fstExponent_single_inr]) (by rw [h, sndExponent_single_inr]))]
+    · rw [ite_eq_right h, ite_eq_right]; rintro rfl; exact h (sndExponent_single_inr _ _)
 
 theorem hasLeadingMonomial_prod_pow (g : σ' → MvPowerSeries (σ ⊕ σ') K)
     (h1 : ∀ j d, fstExponent d = 0 → coeff d (g j) = coeff d (X (Sum.inr j)))
@@ -95,7 +95,7 @@ theorem coeff_mem_spanIn_of_coeff_subst_mem_spanIn [Finite σ] [Finite σ'] {R :
   rw [finsum_eq_sum_of_support_subset _ (s := insert e hfin.toFinset) (fun x hx => Finset.mem_coe.mpr (Finset.mem_insert_of_mem (hfin.mem_toFinset.mpr hx))),
     ← Finset.add_sum_erase _ _ (Finset.mem_insert_self _ _)] at h0
   have he1 : coeff e (e.prod fun s m => c s ^ m) = 1 := by
-    rw [(hasLeadingMonomial_prod_pow g h1 h2 e).2 e rfl, if_pos rfl]
+    rw [(hasLeadingMonomial_prod_pow g h1 h2 e).2 e rfl, ite_eq_left rfl]
   rw [he1, smul_eq_mul, mul_one] at h0
   have hrest : ∑ d ∈ (insert e hfin.toFinset).erase e,
       coeff d F • coeff e (d.prod fun s m => c s ^ m) ∈ spanIn R S := by

@@ -57,7 +57,7 @@ theorem isSeparableOfPBasisJacobianDetNeZero (p : ℕ) [Fact p.Prime] : IsSepara
     have hb := htop (Submodule.mem_top (x := b))
     rw [Submodule.mem_bot] at ha hb
     rw [ha, hb]
-  haveI : Algebra.FormallyUnramified K' L' := ⟨hsub⟩
+  have : Algebra.FormallyUnramified K' L' := ⟨hsub⟩
   exact Algebra.FormallyUnramified.isSeparable K' L'
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison

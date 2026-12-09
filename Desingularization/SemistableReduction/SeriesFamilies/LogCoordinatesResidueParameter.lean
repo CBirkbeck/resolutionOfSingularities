@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsLogCoordinatesWithResidueParameter : ExistsLogCoordinatesWithResidueParameter k := by
   intro K K' _ _ _ _ i R₀ S ν d W hR₀ hS hmap hν hH1 hH2 hW hsep πS c
   have := ExistsLogCoordinatesWithResidueParameter.isLocalRing_of_isLocalSubalgebra S hS

@@ -77,7 +77,7 @@ theorem pow_ne_of_isUnitIn_coeff (hB : SubalgebraSpecProperties k) [Finite σ] {
     (hH : HasCoeffsIn (O : Set K) H) (e0 : σ →₀ ℕ) (he0 : IsUnitIn O (coeff e0 H)) (n : ℕ) (Y : MvPowerSeries σ K)
     (hY : ∀ d, coeff d Y ∈ nonUnitsIn O) (heq : H ^ n = Y) : False := by
   classical
-  letI : LinearOrder σ := LinearOrder.lift' (Finite.equivFin σ) (Finite.equivFin σ).injective
+  let : LinearOrder σ := LinearOrder.lift' (Finite.equivFin σ) (Finite.equivFin σ).injective
   have wf : WellFounded (fun a b : σ →₀ ℕ => toLex a < toLex b) :=
     InvImage.wf toLex (Finsupp.Lex.wellFoundedLT_of_finite (α := σ) (N := ℕ))
   let NS := Submodule.span O (nonUnitsIn O)

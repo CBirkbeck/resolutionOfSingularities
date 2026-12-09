@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_finite_generators_of_isCoherentIdeal (hL : BallAppending.CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W)
     {J : IdealSheaf k K} (hJ : IsCoherentIdeal W J) {R : Subalgebra k K} (hR : R ∈ W) :
     J R ⊆ R ∧ ∃ T : Set K, T.Finite ∧ T.Nonempty ∧ T ⊆ R ∧ J R = spanIn R T ∧ ∃ f ∈ J R, f ≠ 0 := by
@@ -15,6 +16,7 @@ theorem exists_finite_generators_of_isCoherentIdeal (hL : BallAppending.Commutat
   have hTSubJ : T ⊆ J R := fun x hx => by rw [hJT]; exact Submodule.subset_span hx
   exact ⟨h1, T, hT, ⟨f, hfT⟩, hTSubJ.trans h1, hJT, f, hTSubJ hfT, hf0⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_le_idealNorm_of_mem_pullback (hL : BallAppending.CommutativeAlgebraHypotheses k) (A : LocalizedFrame k) {s J : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) (hJ : IsCoherentIdeal A.space J)
     {w : A.Point} {R : Subalgebra k A.K} (hR : R ∈ normalizedBlowup A.space s) (hw : w.HasCenterOn R) :
     ∀ f ∈ pullback A.space J R, w.v f ≤ A.idealNorm J w := by
@@ -29,6 +31,7 @@ theorem toFun_le_idealNorm_of_mem_pullback (hL : BallAppending.CommutativeAlgebr
   show w.v f ≤ idealNorm A.F.X J w
   rw [← h2]; exact h1 f hf
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem unitRadiusInvariantUnderUnitBall_of_familyHypotheses (hL : BallAppending.CommutativeAlgebraHypotheses k) (hF : BallAppending.FamilyHypotheses k) : UnitRadiusInvariantUnderUnitBall k := by
   intro A s η R hs hη hR hu
   obtain ⟨m, hm, q, hq, hqU⟩ := hu

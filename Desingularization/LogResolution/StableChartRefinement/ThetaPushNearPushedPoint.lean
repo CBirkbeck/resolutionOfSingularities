@@ -42,6 +42,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [CompleteSpace Ω] in
 theorem baseFieldImage_le_fieldRange (Y : PushedValuation X) : baseFieldImage Y ≤ Y.Q.fieldRange := fun z hz => by
   obtain ⟨f, rfl⟩ := AlgHom.mem_fieldRange.1 hz
   exact AlgHom.mem_fieldRange.2 ⟨_, rfl⟩
@@ -57,10 +58,12 @@ theorem isGaussTuple_pushedPoint (Y : PushedValuation X) (hga : IsGaussTuple (no
   exact isGaussTuple_of_forall_mem (M := Y.Q.fieldRange)
     (fun x => AlgHom.mem_fieldRange.2 ⟨IntermediateField.inclusion le_sup_left x, rfl⟩) h'
 
+omit [CompleteSpace Ω] in
 theorem norm_familyParams (Y : PushedValuation X) (i : Fin X.e) : ‖Y.c i‖ = 1 := by
   have := (nnnorm_gaussVariable_scaledParams_familyParams Y).2.2 i
-  rw [← coe_nnnorm, this]; rfl
+  rw [← coe_nnNorm, this]; rfl
 
+omit [CompleteSpace Ω] in
 theorem exists_thetaPush_near_pushedPoint (Y : PushedValuation X) (hF : PushedHasSmallerCorank Y) (hM : PushedTransportsPoints Y) (hN1 : ThetaPushNearPoint Y) :
     ∃ (Y2 : PushedValuation X) (ϑ : K →ₐ[k] Ω) (θ : ℝ), θ < 1 ∧ Y2.u = Y.u ∧ Y2.ru = Y.ru ∧ Y2.c = Y.c ∧
       (∀ f, ‖pushedPoint Y2 f‖ = ‖pushedPoint Y f‖) ∧ (∀ b : centerSubring X.C₁, ϑ b = thetaPush X true (pushedPoint Y) Y.u Y.c b) ∧
@@ -108,10 +111,12 @@ variable {K : IntermediateField k Ω}
 noncomputable def fieldRangeInverse (P : K →ₐ[k] Ω) : P.fieldRange →ₐ[k] K :=
   ((AlgEquiv.ofInjectiveField P).symm : P.range →ₐ[k] K).comp
     (Subalgebra.inclusion (le_of_eq (AlgHom.fieldRange_toSubalgebra P)))
+omit [IsUltrametricDist Ω] in
 theorem apply_fieldRangeInverse (P : K →ₐ[k] Ω) (x : P.fieldRange) : P (fieldRangeInverse P x) = x := by
   have := (AlgEquiv.ofInjectiveField P).apply_symm_apply
     (Subalgebra.inclusion (le_of_eq (AlgHom.fieldRange_toSubalgebra P)) x)
   exact congrArg Subtype.val this
+omit [IsUltrametricDist Ω] in
 theorem fieldRangeInverse_apply (P : K →ₐ[k] Ω) (f : K) (h : P f ∈ P.fieldRange) : fieldRangeInverse P ⟨P f, h⟩ = f := by
   apply (P : K →+* Ω).injective
   exact apply_fieldRangeInverse P ⟨P f, h⟩

@@ -101,7 +101,7 @@ theorem exists_isEtaleCoordinates_allCoords (hGC : Desingularization.LogResoluti
   have hDt : ∀ l m, D l (allCoords C m) = if l = m then 1 else 0 := by
     intro l m
     show coeff (Finsupp.single (freeChartIndex C l) 1) (τ (allCoords C m)) = _
-    rw [isTaylorMap_apply_allCoords C hC τ hT m, map_add, coeff_C, coeff_X, if_neg (Finsupp.single_ne_zero.2 one_ne_zero)]
+    rw [isTaylorMap_apply_allCoords C hC τ hT m, map_add, coeff_C, coeff_X, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero)]
     simp only [zero_add, Finsupp.single_left_inj (one_ne_zero' ℕ), (freeChartIndex_injective C).eq_iff]
   refine ⟨D, allCoords_mem C hC, ?_, hDt, ?_⟩
   · intro m g hg
@@ -148,7 +148,7 @@ theorem exists_isEtaleCoordinates_allCoords (hGC : Desingularization.LogResoluti
       exact h2.symm
     refine eq_zero_of_isPGenerating σ.toRingHom δ' hadd hmul (localizationAway A s) _ hLC.2.2.2.2.1 hLC.1.2.1 ?_
     rintro g ((⟨a, -, rfl⟩ | ⟨j, rfl⟩) | ⟨l, rfl⟩)
-    · haveI : IsEmpty (Fin (toFreeCoord C hC).r) := by rw [toFreeCoord_numMonomials]; infer_instance
+    · have : IsEmpty (Fin (toFreeCoord C hC).r) := by rw [toFreeCoord_numMonomials]; infer_instance
       have hm : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.laurentMonomial (toFreeCoord C hC).e a = 1 := by simp [Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.laurentMonomial]
       rw [hm]; exact hd1'
     · exact hy' j

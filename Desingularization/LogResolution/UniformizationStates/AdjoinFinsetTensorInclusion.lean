@@ -41,8 +41,7 @@ theorem exists_adjoinFinsetTensorInclusion_eq_of_subset {s s' : Finset N} (h : s
 omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem exists_adjoinFinsetTensorInclusion_eq (t : N ⊗[C] N') : ∃ (s : Finset N) (u : adjoinFinset C s ⊗[C] N'), adjoinFinsetTensorInclusion C N' s u = t := by
   classical
-  induction t using TensorProduct.induction_on with
-  | zero => exact ⟨∅, 0, map_zero _⟩
+  induction t using TensorProduct.inductionOn with
   | tmul a b =>
     exact ⟨{a}, ⟨a, IntermediateField.subset_adjoin _ _ (by simp)⟩ ⊗ₜ b, by simp [adjoinFinsetTensorInclusion]⟩
   | add t t' ht ht' =>

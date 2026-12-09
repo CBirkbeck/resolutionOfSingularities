@@ -12,7 +12,7 @@ theorem sumFinOneEquiv_inl (s : ℕ) (a : Fin 1) : sumFinOneEquiv s (Sum.inl a) 
   rw [Fin.fin_one_eq_zero a]; ext; simp [sumFinOneEquiv]
 
 theorem sumFinOneEquiv_inr (s : ℕ) (a : Fin s) : sumFinOneEquiv s (Sum.inr a) = a.succ := by
-  ext; simp [sumFinOneEquiv, Nat.add_comm]
+  ext; simp [sumFinOneEquiv]
 
 theorem isGaussExtension_cons_of_ratFunc (hGE : GaussExtensionProperties k) {s : ℕ} {m₀ : ℝ} {c : Fin s → ℝ} (hm0 : 0 < m₀) (hc : ∀ b, 0 < c b)
     {i : K →ₐ[k] K'} {v : Fin (s + 1) → K'} {i₁ : RatFunc K →ₐ[k] K'}
@@ -33,7 +33,7 @@ theorem isGaussExtension_cons_of_ratFunc (hGE : GaussExtensionProperties k) {s :
   rw [e1, e2, ei] at hT
   exact (hT h1).1 h2
 
-theorem exists_isUnitIn_mul_mem_of_isGaussExtension (hB : SubalgebraSpectrumProperties k) {ι : Type} {i : K →ₐ[k] K'} {v : ι → K'} {c : ι → ℝ} {η : Desingularization.LogRegularModels.SeminormPoint k K} {η' : Desingularization.LogRegularModels.SeminormPoint k K'}
+theorem exists_isUnitIn_mul_mem_of_isGaussExtension (_ : SubalgebraSpectrumProperties k) {ι : Type} {i : K →ₐ[k] K'} {v : ι → K'} {c : ι → ℝ} {η : Desingularization.LogRegularModels.SeminormPoint k K} {η' : Desingularization.LogRegularModels.SeminormPoint k K'}
     {R : Subalgebra k K} {R' : Subalgebra k K'} (hG : IsGaussExtension i v c η η') (hloc : IsLocalizationOf R η.R)
     (hiR : ∀ f ∈ R, i f ∈ R') (hvR : ∀ a, v a ∈ R') :
     ∀ f ∈ η'.R, ∃ b ∈ R', Desingularization.LogRegularModels.IsUnitIn η'.R b ∧ f * b ∈ R' := by

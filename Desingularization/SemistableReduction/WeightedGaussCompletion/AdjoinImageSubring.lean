@@ -15,12 +15,16 @@ def matrixGenSum (a : Fin Δ.Fr.m) : T.KK := ∑ l, coeffFieldInclusion T (Δ.Fr
 
 def adjoinImageSubring : Subring P := Subring.closure ((T.K' : Set P) ∪ Set.range η)
 
+omit [CharP P p] hp in
 lemma mem_adjoinClosure_of_mem_adjoinImageSubring {x : P} (hx : x ∈ adjoinImageSubring T) : x ∈ T.adjoinClosure := subset_closure hx
 
+omit [CharP P p] hp in
 lemma mem_adjoinImageSubring_of_mem_coeffField {x : P} (hx : x ∈ T.K') : x ∈ adjoinImageSubring T := Subring.subset_closure (Or.inl hx)
 
+omit [CharP P p] hp in
 lemma eta_mem_adjoinImageSubring (h : K) : η h ∈ adjoinImageSubring T := Subring.subset_closure (Or.inr ⟨h, rfl⟩)
 
+omit [CharP P p] hp in
 lemma coe_matrixGenSum_eq_basis (a : Fin Δ.Fr.m) : (matrixGenSum T F Δ a : P) = F.x (Fin.cast Δ.em a) := by
   rw [F.x_eq, matrixGenSum]
   push_cast
@@ -31,16 +35,19 @@ lemma coe_matrixGenSum_eq_basis (a : Fin Δ.Fr.m) : (matrixGenSum T F Δ a : P) 
   change ((Δ.Fr.M a l : T.K') : P) * _ = _
   rw [Δ.M_eq]
 
+omit [CharP P p] hp in
 lemma matrixGenSum_mem_adjoinImageSubring (a : Fin Δ.Fr.m) : (matrixGenSum T F Δ a : P) ∈ adjoinImageSubring T := by
   rw [matrixGenSum]
   push_cast
   exact (adjoinImageSubring T).sum_mem fun l _ => (adjoinImageSubring T).mul_mem (mem_adjoinImageSubring_of_mem_coeffField T (Δ.Fr.M a l).2) (eta_mem_adjoinImageSubring T _)
 
+omit [CharP P p] hp in
 lemma norm_matrixGenSum_le_one (a : Fin Δ.Fr.m) : ‖matrixGenSum T F Δ a‖ ≤ 1 := by
   change ‖(matrixGenSum T F Δ a : P)‖ ≤ 1
   rw [coe_matrixGenSum_eq_basis]
   exact F.x_le _
 
+omit [CharP P p] hp in
 lemma norm_le_norm_sum_mul_matrixGenSum (c : Fin Δ.Fr.m → P) (hc : ∀ a, c a ∈ T.K') (a : Fin Δ.Fr.m) :
     ‖c a‖ ≤ ‖∑ b, c b * (matrixGenSum T F Δ b : P)‖ := by
   have := F.orth (fun a' => c (Fin.cast Δ.em.symm a')) (fun a' => hc _) (Fin.cast Δ.em a)
@@ -61,6 +68,7 @@ variable (T : AffinoidFrames.TangentSetting p η n 0 j) (F : AffinoidFrames.Orth
 noncomputable def thetaGen (l : Fin Δ.Fr.m) : G.E := taylorEmbedding T G (genAmbient T F Δ l)
 
 include hte in
+omit [CharP P p] in
 lemma sum_map_matrix_mul_thetaGen_eq (a : Fin Δ.Fr.m) :
     ∑ l, ((Δ.Fr.M.map (thetaCoeffField T G G' tay' htl) a l : extensionHomRange T G G') : G.E) * thetaGen T F Δ G l =
       taylorEmbedding T G (matrixGenSum T F Δ a) := by
@@ -70,6 +78,7 @@ lemma sum_map_matrix_mul_thetaGen_eq (a : Fin Δ.Fr.m) :
   rfl
 
 include hte in
+omit [CharP P p] in
 theorem norm_le_norm_sum_mul_matrix_thetaGen (hO : T.OrthonormalPreserved) (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (c : Fin Δ.Fr.m → extensionHomRange T G G') (a : Fin Δ.Fr.m) :
     ‖(c a : G.E)‖ ≤ ‖∑ b, (c b : G.E) *
       ∑ l, ((Δ.Fr.M.map (thetaCoeffField T G G' tay' htl) b l : extensionHomRange T G G') : G.E) * thetaGen T F Δ G l‖ := by
@@ -78,6 +87,7 @@ theorem norm_le_norm_sum_mul_matrix_thetaGen (hO : T.OrthonormalPreserved) (hbig
     (fun c hc s => norm_le_norm_sum_mul_matrixGenSum T F Δ c hc s) (fun b => (c b : G.E)) (fun b => (c b).2) a
 
 include hte in
+omit [CharP P p] in
 lemma norm_sum_map_matrix_mul_thetaGen_le_one (a : Fin Δ.Fr.m) :
     ‖∑ l, ((Δ.Fr.M.map (thetaCoeffField T G G' tay' htl) a l : extensionHomRange T G G') : G.E) * thetaGen T F Δ G l‖ ≤ 1 := by
   rw [sum_map_matrix_mul_thetaGen_eq T F Δ G G' tay' htl hte, norm_taylorEmbedding]

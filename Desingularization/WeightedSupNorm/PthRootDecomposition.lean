@@ -11,6 +11,7 @@ variable {n p : ℕ} [hp : Fact p.Prime]
 noncomputable def reducedExponent (K : Fin n → Fin p) : Fin n →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun s => (K s : ℕ)
 
+omit hp in
 lemma reducedExponent_apply (K : Fin n → Fin p) (s : Fin n) : reducedExponent K s = K s := by simp [reducedExponent]
 
 def exponentMod (M : Fin n →₀ ℕ) : Fin n → Fin p := fun s => ⟨M s % p, Nat.mod_lt _ hp.out.pos⟩
@@ -21,6 +22,7 @@ noncomputable def exponentDiv (p : ℕ) (M : Fin n →₀ ℕ) : Fin n →₀ �
 lemma reducedExponent_exponentMod_add_smul_exponentDiv (M : Fin n →₀ ℕ) : reducedExponent (exponentMod (p := p) M) + p • exponentDiv p M = M := by
   ext s; simp [reducedExponent, exponentMod, exponentDiv, Nat.mod_add_div]
 
+omit hp in
 lemma not_dvd_add_mul_sub {k j l : ℕ} (hk : k < p) (hj : j < p) (hne : k ≠ j) (hjl : j ≤ k + p * l) :
     ¬ p ∣ (k + p * l - j) := by
   rintro ⟨q, hq⟩
@@ -33,14 +35,14 @@ variable {R : Type u} [CommRing R] [CharP R p]
 
 lemma coeff_pow_eq_coeff_expand_pow (g : MvPowerSeries (Fin n) R) (M : Fin n →₀ ℕ) :
     coeff M (g ^ p) = (coeff M (expand p hp.out.ne_zero g)) ^ p := by
-  haveI : ExpChar R p := ExpChar.prime hp.out
+  have : ExpChar R p := ExpChar.prime hp.out
   rw [← map_frobenius_expand p hp.out.ne_zero, coeff_map, frobenius_def]
 
 theorem coeff_sum_monomial_mul_pow (g : (Fin n → Fin p) → MvPowerSeries (Fin n) R) (K : Fin n → Fin p)
     (L : Fin n →₀ ℕ) :
     coeff (reducedExponent K + p • L) (∑ J, monomial (reducedExponent J) (1 : R) * g J ^ p) = (coeff L (g K)) ^ p := by
   rw [map_sum, Finset.sum_eq_single K]
-  · rw [coeff_monomial_mul, if_pos le_self_add, one_mul, add_tsub_cancel_left, coeff_pow_eq_coeff_expand_pow,
+  · rw [coeff_monomial_mul, ite_eq_left le_self_add, one_mul, add_tsub_cancel_left, coeff_pow_eq_coeff_expand_pow,
       coeff_expand_smul]
   · intro J _ hJK
     rw [coeff_monomial_mul]
@@ -64,14 +66,17 @@ variable {n p : ℕ} [hp : Fact p.Prime] {Ω : Type u} [NormedField Ω] [IsUltra
 noncomputable def pthRootPart (rt : Ω → Ω) (f : MvPowerSeries (Fin n) Ω) (K : Fin n → Fin p) :
     MvPowerSeries (Fin n) Ω := fun L => rt (coeff (reducedExponent K + p • L) f)
 
+omit [IsUltrametricDist Ω] [CharP Ω p] hp in
 lemma coeff_pthRootPart (rt : Ω → Ω) (f : MvPowerSeries (Fin n) Ω) (K : Fin n → Fin p) (L : Fin n →₀ ℕ) :
     coeff L (pthRootPart rt f K) = rt (coeff (reducedExponent K + p • L) f) := rfl
 
+omit [IsUltrametricDist Ω] in
 theorem eq_sum_monomial_mul_pthRootPart_pow (rt : Ω → Ω) (hrt : ∀ c, rt c ^ p = c) (f : MvPowerSeries (Fin n) Ω) :
     f = ∑ J : Fin n → Fin p, monomial (reducedExponent J) (1 : Ω) * pthRootPart rt f J ^ p := by
   ext M
   rw [← reducedExponent_exponentMod_add_smul_exponentDiv (p := p) M, coeff_sum_monomial_mul_pow, coeff_pthRootPart, hrt]
 
+omit [IsUltrametricDist Ω] [CharP Ω p] in
 lemma hasBoundedCoeffs_pthRootPart (rt : Ω → Ω) (hrt : ∀ c, rt c ^ p = c) {f : MvPowerSeries (Fin n) Ω} (hf : HasBoundedCoeffs f)
     (K : Fin n → Fin p) : HasBoundedCoeffs (pthRootPart rt f K) := by
   obtain ⟨C, hC⟩ := hf
@@ -83,9 +88,11 @@ lemma hasBoundedCoeffs_pthRootPart (rt : Ω → Ω) (hrt : ∀ c, rt c ^ p = c) 
   · exact le_max_of_le_left h
   · exact le_max_of_le_right ((le_self_pow₀ (not_le.1 h).le hp.out.ne_zero).trans (h1 ▸ hC _))
 
+omit [IsUltrametricDist Ω] in
 lemma hasBoundedCoeffs_monomial (e : Fin n →₀ ℕ) : HasBoundedCoeffs (monomial e (1 : Ω)) :=
   ⟨1, fun I => by rw [coeff_monomial]; split_ifs <;> simp⟩
 
+omit [CharP Ω p] hp in
 lemma hasBoundedCoeffs_sum_monomial_mul_pow (g : (Fin n → Fin p) → MvPowerSeries (Fin n) Ω) (hg : ∀ J, HasBoundedCoeffs (g J)) :
     HasBoundedCoeffs (∑ J, monomial (reducedExponent J) (1 : Ω) * g J ^ p) :=
   hasBoundedCoeffs_sum _ _ fun J _ => hasBoundedCoeffs_mul (hasBoundedCoeffs_monomial _) (hasBoundedCoeffs_pow (hg J) _)

@@ -53,6 +53,7 @@ end
 section
 variable [Desingularization.PerfectBaseField k] {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullback_pullAlong (L : LocalAlgebraInputs k) (hc : IsOneVariableCube A B i T N) {y : Subalgebra k A.K} {y' : Subalgebra k B.K}
     (hly : BirationalAlgebra.IsLocalSubalgebra y) (hy : ∃ R ∈ A.space, Desingularization.LogRegularModels.Dominates y R) (hly' : BirationalAlgebra.IsLocalSubalgebra y') (hy' : ∃ R'' ∈ B.space, Desingularization.LogRegularModels.Dominates y' R'')
     (hd : Desingularization.LogRegularModels.Dominates y' (y.map i)) {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hp : IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space J) y) :
@@ -68,6 +69,7 @@ theorem isPrincipalAt_pullback_pullAlong (L : LocalAlgebraInputs k) (hc : IsOneV
   rw [pullback_pullAlong_eq_of_isOneVariableCube L hc hly' hy', hF J]
   exact spanIn_image_eq_of_spanIn_eq_singleton i (fun x hx => hd.1 ⟨x, hx, rfl⟩) hf
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullback_principalIdeal_pow (L : LocalAlgebraInputs k) {y' : Subalgebra k B.K} (hly' : BirationalAlgebra.IsLocalSubalgebra y') {R'' : Subalgebra k B.K} (h'' : R'' ∈ B.space)
     (d : Desingularization.LogRegularModels.Dominates y' R'') (M : ℕ) : IsPrincipalAt (Desingularization.LogRegularModels.pullback B.space (principalIdeal (T ^ M))) y' := by
   refine ⟨T ^ M, ?_⟩

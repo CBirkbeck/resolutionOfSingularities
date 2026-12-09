@@ -14,7 +14,7 @@ theorem finiteType_weightZeroPart [FaithfulSMul k K'] [FaithfulSMul k K''] (hB :
   rw [← Subalgebra.fg_iff_finiteType]
   exact hch.1.map _
 
-theorem away_le_away_mul {s t : K''} (hs : s ∈ E) (ht : t ∈ E) (hs0 : s ≠ 0) (ht0 : t ≠ 0) :
+theorem away_le_away_mul {s t : K''} (_ : s ∈ E) (ht : t ∈ E) (hs0 : s ≠ 0) (ht0 : t ≠ 0) :
     away E s ≤ away E (s * t) := by
   refine Algebra.adjoin_le (Set.union_subset (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.InvariantChartLocalization.le_away E _) ?_)
   rintro _ rfl

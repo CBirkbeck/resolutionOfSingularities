@@ -37,6 +37,7 @@ theorem norm_coeff_le_norm_eval₂_of_isGaussTuple (R : Subalgebra k Ω) (M : In
   have h' : ‖Q (p.coeff d)‖₊ ≤ ‖eval₂ (Q : R →+* Ω) b p‖₊ := h
   exact_mod_cast h'
 
+omit [IsUltrametricDist Ω] in
 theorem norm_prod_pow_eq_one {N : ℕ} {b : Fin N → Ω} (hb : ∀ i, ‖b i‖ = 1) (d : Fin N →₀ ℕ) : ‖∏ i, b i ^ d i‖ = 1 := by
   rw [norm_prod]; exact Finset.prod_eq_one fun i _ => by rw [norm_pow, hb i, one_pow]
 

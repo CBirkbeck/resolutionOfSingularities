@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {E : Type*} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma map_mem_topologicalClosure_subfieldClosure (e : E ≃+* E) (hiso : ∀ x, ‖e x‖ = ‖x‖) (R : Subring E) (heR : ∀ x ∈ R, e x ∈ R)
     (x : E) (hx : x ∈ (Subfield.closure (R : Set E)).topologicalClosure) :
     e x ∈ (Subfield.closure (R : Set E)).topologicalClosure := by
@@ -28,8 +29,8 @@ theorem norm_sum_map_mul_eq_of_isDeckTransformation (δ₀ : Fin j → Desingula
     (r : ℕ) (c : Fin r → Y.Kj) (h : Fin r → Y.S.M) :
     ‖∑ s, (d (c s) : P) * η (h s)‖ = ‖∑ s, (c s : P) * η (h s)‖ := by
   classical
-  haveI : CompleteSpace Y.P₀ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.big₀.sph
-  haveI : CompleteSpace Y.Kj := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.Kj_sph
+  have : CompleteSpace Y.P₀ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.big₀.sph
+  have : CompleteSpace Y.Kj := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.Kj_sph
   have hiso : ∀ x, ‖d x‖ = ‖x‖ := fun x => norm_eq_of_norm_sub_le hc1 (hdc x)
   have hiso' : ∀ x, ‖d.symm x‖ = ‖x‖ := fun x => by
     rw [← hiso (d.symm x), RingEquiv.apply_symm_apply]

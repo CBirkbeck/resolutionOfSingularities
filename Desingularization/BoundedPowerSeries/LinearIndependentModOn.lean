@@ -18,7 +18,7 @@ theorem linearIndependentModOn_iff {ι : Type*} [DecidableEq ι] (W : Submodule 
     · simpa using this
     · rw [← Finset.sum_attach, ← Finset.univ_eq_attach]
       have e : ∑ j : s, (if hj : (j : ι) ∈ s then c ⟨j, hj⟩ else 0) • x j = ∑ j : s, c j • x j :=
-        Finset.sum_congr rfl (fun j _ => by rw [dif_pos j.2])
+        Finset.sum_congr rfl (fun j _ => by rw [dite_eq_left j.2])
       rw [e]
       exact hc
   · intro h c hc i hi

@@ -58,7 +58,7 @@ theorem faceLogCoordinatesAbove_of_quotientByFaceIsFree (k : Type u) [CommRing k
   have hS : IsPositiveOrthant C := hCQ
   have hEu : ∀ q ∈ Q, unitMonomial e q ∈ u := fun q hq => MonomialValuationExistence.unitMonomial_mem_of_mem_spec T hu hq
   have hEn : ∀ i, unitMonomial e (t i) ∈ nonUnitsIn u := fun i => ⟨hEu _ (ht i), fun hU' => by
-    have := hφu i (t i) (ht i) hU'; rw [hδ i i, if_pos rfl] at this; exact one_ne_zero this⟩
+    have := hφu i (t i) (ht i) hU'; rw [hδ i i, ite_eq_left rfl] at this; exact one_ne_zero this⟩
   have hxu : ∀ i, C.boundaryEquation i ∈ u := fun i => (boundaryEquation_mem_nonUnitsIn hpt C hS i).1
   have hx0 : ∀ j, C.boundaryEquation j ≠ 0 := fun j => by unfold LogCoordinates.boundaryEquation; exact Units.ne_zero _
   have hrad : radicalIn u {unitMonomial e β} = radicalIn u {∏ i, C.boundaryEquation i} := by rw [← (hBd u hu).2]; exact radicalIn_eq_radicalIn_prod_boundaryEquation C hCQ hxu

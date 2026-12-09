@@ -58,7 +58,7 @@ theorem spanIn_subset_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') (S : S
 theorem spanIn_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') (S : Set K) :
     Desingularization.LogRegularModels.spanIn R' (Desingularization.LogRegularModels.spanIn R S) = Desingularization.LogRegularModels.spanIn R' S :=
   Set.Subset.antisymm (spanIn_subset_spanIn_of_subset (spanIn_subset_spanIn_of_le h S))
-    (spanIn_subset_spanIn_of_subset fun x hx => subset_spanIn R' _ (subset_spanIn R S hx))
+    (spanIn_subset_spanIn_of_subset fun _ hx => subset_spanIn R' _ (subset_spanIn R S hx))
 
 theorem spanIn_subset_of_subset {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) : Desingularization.LogRegularModels.spanIn R S ⊆ R := by
   intro x hx

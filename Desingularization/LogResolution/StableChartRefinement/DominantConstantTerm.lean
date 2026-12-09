@@ -10,6 +10,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {L : IntermediateField k Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem hasSum_eval_zero {e : ℕ} (c : (Fin e →₀ ℕ) → Ω) :
     HasSum (fun d => c d * ∏ i, (0 : Fin e → Ω) i ^ d i) (c 0) := by
   have : (fun d => c d * ∏ i, (0 : Fin e → Ω) i ^ d i) = fun d => if d = 0 then c 0 else 0 := by
@@ -32,7 +33,7 @@ theorem isNear_act_zero_of_dominant_constant_term (D : PushedPointData X L) (hdo
   refine ⟨D.Y.ru, hru1, norm_sub_le_of_le_on_centerSubring X.C₃ _ _ hru0.le hru1 fun b => ?_⟩
   obtain ⟨c, hc, hd⟩ := hdom b
   have hν : ‖((X.ν₄ : K) : Ω)‖ = (radius D : ℝ) * D.Y.ru := by
-    simp only [radius, NNReal.coe_mul, NNReal.coe_inv, coe_nnnorm]; field_simp
+    simp only [radius, NNReal.coe_mul, NNReal.coe_inv, coe_nnNorm]; field_simp
   have hνs : ∀ i, ‖((X.ν₄ : K) : Ω) * s i‖ ≤ 1 := fun i => by
     rw [norm_mul]
     have := nnnorm_fourthScale_lt_gaussRadius D

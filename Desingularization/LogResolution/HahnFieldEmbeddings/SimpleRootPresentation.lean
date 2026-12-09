@@ -32,6 +32,7 @@ theorem integerInv_mul (r : v.integer) (hr : v (r : K) = 1) : integerInv r hr * 
   change (r : K)⁻¹ * r = 1
   exact inv_mul_cancel₀ h0
 
+omit [IsUltrametricDist F] in
 theorem evalPoint_C {e : ℕ} (Q : v.integer →+* F) (s : Fin e → F) (r : v.integer) : Desingularization.HenselianFunctions.evalPoint Q s (C r) = Q r := by
   simp [Desingularization.HenselianFunctions.evalPoint]
 

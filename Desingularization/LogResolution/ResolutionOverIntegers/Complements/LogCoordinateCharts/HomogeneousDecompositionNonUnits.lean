@@ -27,7 +27,7 @@ theorem eq_apply_add_of_sum_eq_sum (σ : Fin n → ℤ) {s : Finset (Fin n → �
     (fun l => w (l + σ)) (fun l _ => ⟨by
       by_cases hl : l ∈ s
       · simpa [hl] using hc l hl
-      · simp only [hl, if_false]
+      · simp only [hl, ite_false]
         exact Submodule.zero_mem _, hw _⟩) (by rw [e1, e2, h])
   intro l hl
   simpa [hl] using key l (Finset.mem_union_left _ hl)

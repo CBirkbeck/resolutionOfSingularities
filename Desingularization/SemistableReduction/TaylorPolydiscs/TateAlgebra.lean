@@ -7,6 +7,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.TateAlgebraEv
 section
 variable {σ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma IsRestricted.isBounded {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := by
   classical
   set S := (hf 1 one_pos).toFinset
@@ -25,15 +26,18 @@ lemma isRestricted_add {f g : MvPowerSeries σ P} (hf : Desingularization.Nonarc
     have := IsUltrametricDist.norm_add_le_max (coeff I f) (coeff I g)
     exact absurd hI (not_le.2 (lt_of_le_of_lt this (max_lt h.1 h.2)))
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_neg {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (-f) := fun ε hε =>
   (hf ε hε).subset fun I hI => by simpa using hI
 
 lemma isRestricted_sub {f g : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hg : Desingularization.NonarchimedeanAnalysis.IsRestricted g) : Desingularization.NonarchimedeanAnalysis.IsRestricted (f - g) := by
   rw [sub_eq_add_neg]; exact isRestricted_add hf (isRestricted_neg hg)
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ P) := fun ε hε =>
   Set.finite_empty.subset fun I hI => by simp at hI; linarith
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_smul (a : P) {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (a • f) := by
   intro ε hε
   by_cases ha : a = 0
@@ -42,18 +46,22 @@ lemma isRestricted_smul (a : P) {f : MvPowerSeries σ P} (hf : Desingularization
     simp only [Set.mem_ofPred_eq, coeff_smul, norm_mul] at hI ⊢
     rw [div_le_iff₀ (norm_pos_iff.2 ha), mul_comm]; exact hI
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_coe (p : MvPolynomial σ P) : Desingularization.NonarchimedeanAnalysis.IsRestricted (p : MvPowerSeries σ P) := fun ε hε =>
   p.support.finite_toSet.subset fun I hI => by
     simp only [Set.mem_ofPred_eq, MvPolynomial.coeff_coe] at hI
     simp only [Finset.mem_coe, MvPolynomial.mem_support_iff]
     intro h; rw [h, norm_zero] at hI; linarith
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_C (a : P) : Desingularization.NonarchimedeanAnalysis.IsRestricted (C a : MvPowerSeries σ P) := by
   have := isRestricted_coe (σ := σ) (MvPolynomial.C a); simpa using this
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_X (m : σ) : Desingularization.NonarchimedeanAnalysis.IsRestricted (X m : MvPowerSeries σ P) := by
   have := isRestricted_coe (σ := σ) (P := P) (MvPolynomial.X m); simpa using this
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_one : Desingularization.NonarchimedeanAnalysis.IsRestricted (1 : MvPowerSeries σ P) := by simpa using isRestricted_C (σ := σ) (1 : P)
 
 lemma isRestricted_mul {f g : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hg : Desingularization.NonarchimedeanAnalysis.IsRestricted g) : Desingularization.NonarchimedeanAnalysis.IsRestricted (f * g) := by
@@ -101,6 +109,7 @@ lemma isRestricted_pderiv (b : σ) {f : MvPowerSeries σ P} (hf : Desingularizat
   simp only [Set.mem_ofPred_eq, Set.mem_preimage] at hI ⊢
   exact hI.trans (norm_coeff_pderiv_le b f I)
 
+omit [IsUltrametricDist P] in
 lemma exists_mvPolynomial_approx {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) {ε : ℝ} (hε : 0 < ε) :
     ∃ p : MvPolynomial σ P, (∀ I, ‖coeff I (f - (p : MvPowerSeries σ P))‖ < ε) ∧
       ∀ I, ‖coeff I (p : MvPowerSeries σ P)‖ ≤ ‖coeff I f‖ := by

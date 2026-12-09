@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_tube_and_hasCenter_of_mem_tube_singleton (A : LocalizedFrame k) {W : IdealSheaf k A.K} {x : Subalgebra k A.K} (hx : x ∈ normalizedBlowup A.space W) {w : A.Point}
     (hw : w ∈ A.F.tube {x}) : w ∈ A.F.tube A.space ∧ w.HasCenterOn x := by
   obtain ⟨hwR, hw1, R, hR, hc⟩ := hw
@@ -17,6 +18,7 @@ theorem mem_tube_and_hasCenter_of_mem_tube_singleton (A : LocalizedFrame k) {W :
   obtain ⟨R₀, hR₀, -, -, -, -, -, -, hd⟩ := hx
   exact ⟨⟨hwR, hw1, R₀, hR₀, hasCenter_of_dominates hc hd⟩, hc⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem forall_coeff_le_idealNorm_iff_ballSup_le (hC : OrderCalculus k) (A : LocalizedFrame k) {t W : IdealSheaf k A.K} (ht : A.F.IsAdmissibleIdeal A.space t) (hW : A.F.IsAdmissibleIdeal A.space W)
     {w : A.Point} (hw : w ∈ A.F.tube A.space) {y : Subalgebra k A.K} (hy : IsCenterOnBlowup A.F t w y) (c : LogCoordinates y (A.boundaryIdeal y))
     (τ : PowerSeriesHom k A.K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d)) (hτ : IsConstantCoeffSection τ) (hT : IsLogTaylorTranslation c 1 τ) {r : ℝ} (hr0 : 0 ≤ r)
@@ -32,12 +34,14 @@ theorem forall_coeff_le_idealNorm_iff_ballSup_le (hC : OrderCalculus k) (A : Loc
   · intro h f hf d
     exact (hTay.1 f hf d).trans h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isLogTaylorTranslation (hL : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {π : IdealSheaf k K} {y : Subalgebra k K}
     (hy : IsPoint y) (c : LogCoordinates y (π y)) :
     ∃ τ : PowerSeriesHom k K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d), IsConstantCoeffSection τ ∧ IsLogTaylorTranslation c 1 τ := by
   obtain ⟨τ, h0, hT, -⟩ := (hL.taylorPt K π y hy c).1 1
   exact ⟨τ, h0, hT⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem apply_eq_one_of_isUnitIn {K : Type u} [Field K] [Algebra k K] {w : SeminormPoint k K} {x : Subalgebra k K} (hc : w.HasCenterOn x) {u : K}
     (hu : IsUnitIn x u) : w.v u = 1 := by
   have h1 := (hc.2 u hu.1).1

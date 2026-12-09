@@ -109,6 +109,7 @@ end
 
 variable [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_of_isGaussPoint (hL : BallAppending.CommutativeAlgebraHypotheses k) (hF : BallAppending.FamilyHypotheses k) (hC : BallAppending.OrderCalculus k) (A : LocalizedFrame k) (W J : IdealSheaf k A.K) (z ζ : A.Point)
     (hW : A.IsStable W) (hJ : A.IsStable J) (hz : z ∈ A.F.tube A.space) (hg : A.c.IsGaussPoint z ζ) (hGd : IsLogRegularAtCenter A.F W ζ)
     (hPr : IsPrincipalAtCenter A.F W J ζ) : A.IsDominatedAt W J z := by

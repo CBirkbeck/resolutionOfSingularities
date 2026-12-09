@@ -12,6 +12,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] in
 theorem divisorIdeal_divisors_zero_eq_of_offOtherComponents {h : ComponentSetting p K} {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hoff : h.OffOtherComponents R) :
     Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal (h.D 0) R = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {h.O} R := by
   ext x
@@ -28,10 +29,10 @@ theorem existsLocalChartDatum_of_componentIdealPrincipal (hP : ComponentIdealPri
   intro K _ _ _ h _ j0 MM JJ H A hA hAW R hR hRO hRZ
   have hb := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.chartAxioms p
   have hAR : A ≤ R := NormalizedBlowupProperties.le_of_mem_spec hR
-  obtain ⟨f1, hf1A, hf1U, hoff⟩ := exists_isUnitIn_offOtherComponents H hA hAW hR hRO hRZ
+  obtain ⟨f1, hf1A, hf1U, hoff⟩ := exists_isUnitIn_offOtherComponents H hAW hR hRO
   obtain ⟨f2, hf2A, hf2U, aO, haOA, hdivO⟩ := exists_isUnitIn_divisorIdeal_component_principal H hA hAW hR hRO hRZ hP
-  obtain ⟨f3, hf3A, hf3U, π₀, hπA, hπg⟩ := exists_isUnitIn_pullback_boundaryIdeal_principal H hA hAW hR hRO hRZ
-  have hds := fun i => exists_isUnitIn_divisorIdeal_divisors_principal H hA hAW hR hRO hRZ hP i
+  obtain ⟨f3, hf3A, hf3U, π₀, hπA, hπg⟩ := exists_isUnitIn_pullback_boundaryIdeal_principal H hA hAW hR
+  have hds := fun i => exists_isUnitIn_divisorIdeal_divisors_principal H hA hAW hR hRZ hP i
   choose f4 hf4A hf4U aS haSA hdivs using hds
   obtain ⟨S0, hS0f, hS0A, -, hS0⟩ := H.idl A hA hAW
   set b := f1 * f2 * f3 * ∏ i, f4 i with hbdef
@@ -125,7 +126,7 @@ theorem existsLocalChartDatum_of_componentIdealPrincipal (hP : ComponentIdealPri
     gex := by
       obtain ⟨x, hxJ, hxU⟩ := hG K h j0 MM JJ H R (hAW hR) hRO hRZ (hoff R hR hf1U)
       by_contra hno
-      push_neg at hno
+      push Not at hno
       have hSN : insert aO S0 ⊆ nonUnitsIn h.O := fun s hs =>
         ⟨hbO (Set.insert_subset (hAb haOA) (fun x hx => hAb (hS0A hx)) hs), hno s hs⟩
       rw [hS0 R hR] at hxJ

@@ -31,6 +31,7 @@ theorem norm_eq_one_of_norm_sub_lt_one {a b : Ω} (hb : ‖b‖ = 1) (h : ‖a -
 section
 variable {L : IntermediateField k Ω} (φ ϑ : L →ₐ[k] Ω) (H₀ : Finset L) (T : Subalgebra k Ω)
 
+omit [IsUltrametricDist Ω] in
 theorem adjoin_le_comap (hT : ∀ h ∈ H₀, φ h ∈ T) : Algebra.adjoin k (H₀ : Set L) ≤ T.comap φ :=
   Algebra.adjoin_le fun h hh => hT h hh
 
@@ -40,18 +41,21 @@ noncomputable def restrictAdjoin (hT : ∀ h ∈ H₀, φ h ∈ T) : Algebra.adj
 noncomputable def adjoinEquivMap : Algebra.adjoin k (H₀ : Set L) ≃ₐ[k] (Algebra.adjoin k (H₀ : Set L)).map ϑ :=
   Subalgebra.equivMapOfInjective _ ϑ ϑ.toRingHom.injective
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinEquivMap_apply (x : Algebra.adjoin k (H₀ : Set L)) : ((adjoinEquivMap ϑ H₀ x : Ω)) = ϑ x := rfl
 
 noncomputable def transportedPoint (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) :
     (Algebra.adjoin k (H₀ : Set L)).map ϑ →ₐ[k] Ω :=
   (Γ.comp (restrictAdjoin φ H₀ T hT)).comp (adjoinEquivMap ϑ H₀).symm.toAlgHom
 
+omit [IsUltrametricDist Ω] in
 theorem transportedPoint_adjoinEquivMap (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) (x : Algebra.adjoin k (H₀ : Set L)) :
     transportedPoint φ ϑ H₀ T hT Γ (adjoinEquivMap ϑ H₀ x) = Γ ⟨φ x, adjoin_le_comap φ H₀ T hT x.2⟩ := by
   show Γ (restrictAdjoin φ H₀ T hT ((adjoinEquivMap ϑ H₀).symm (adjoinEquivMap ϑ H₀ x))) = _
   rw [AlgEquiv.symm_apply_apply]
   rfl
 
+omit [IsUltrametricDist Ω] in
 theorem norm_transportedPoint_sub_lt_one (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω)
     (hΓ : ∀ (f : L) (hf : φ f ∈ T), ‖Γ ⟨φ f, hf⟩ - ϑ f‖ < 1) (b : (Algebra.adjoin k (H₀ : Set L)).map ϑ) :
     ‖transportedPoint φ ϑ H₀ T hT Γ b - b‖ < 1 := by
@@ -64,6 +68,7 @@ end
 section
 variable {L : IntermediateField k Ω} (φ ϑ : L →ₐ[k] Ω) (H₀ : Finset L) (T : Subalgebra k Ω)
 
+omit [IsUltrametricDist Ω] in
 theorem adjoin_map_eq_adjoin_image : (Algebra.adjoin k (H₀ : Set L)).map ϑ = Algebra.adjoin k ((fun f => ϑ f) '' (H₀ : Set L)) :=
   AlgHom.map_adjoin ϑ _
 
@@ -128,7 +133,7 @@ theorem exists_inUnitBall_algHom_eq_of_norm_sub_lt [CompleteSpace Ω] [IsAlgClos
     {L : IntermediateField k Ω} (φ ϑ : L →ₐ[k] Ω) (C' : MonomialChart (normValuation Ω) ϑ.fieldRange) (S : Subalgebra k Ω)
     (hS : (S : Set Ω) = localHenselization (normValuation Ω) C'.R) (H₀ : Finset L)
     (hC' : (C'.R : Set Ω) = localizationSetAtCenter (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' (H₀ : Set L))))
-    (T : Subalgebra k Ω) (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) (hΓ1 : ∀ t, ‖Γ t‖ ≤ 1)
+    (T : Subalgebra k Ω) (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) (_ : ∀ t, ‖Γ t‖ ≤ 1)
     (hΓ : ∀ (f : L) (hf : φ f ∈ T), ‖Γ ⟨φ f, hf⟩ - ϑ f‖ < 1)
     (hx : ∀ i, ∃ (f : L) (hf : φ f ∈ T), ϑ f = C'.x i ∧ ‖Γ ⟨φ f, hf⟩ - ϑ f‖ < ‖ϑ f‖) :
     ∃ π : S →ₐ[k] Ω, InUnitBall (normValuation Ω) S C'.x π ∧ IsCentredPoint S ![] π ∧

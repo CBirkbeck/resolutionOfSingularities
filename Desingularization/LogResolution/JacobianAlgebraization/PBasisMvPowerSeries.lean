@@ -13,6 +13,7 @@ theorem IsPBasis.isPIndependent {R : Type u} [CommRing R] {ι : Type} [Fintype �
   have := (h 0).unique ha.symm h0
   rw [this]; rfl
 
+omit hp in
 theorem isPBasis_comp_equiv {R : Type u} [CommRing R] {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     {t : ι → R} (h : IsPBasis p t) (e : κ ≃ ι) : IsPBasis p (t ∘ e) := by
   let E : (κ → Fin p) ≃ (ι → Fin p) := e.arrowCongr (Equiv.refl _)
@@ -32,17 +33,23 @@ section
 variable {ι σ : Type} [Fintype ι] [DecidableEq ι] [Fintype σ] [DecidableEq σ]
 
 noncomputable def exponent (J : σ → Fin p) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun i => (J i : ℕ)
+omit [DecidableEq σ] hp in
 @[simp] theorem exponent_apply (J : σ → Fin p) (i : σ) : exponent J i = J i := rfl
 noncomputable def exponentMod (e : σ →₀ ℕ) : σ → Fin p := fun i => ⟨e i % p, Nat.mod_lt _ hp.out.pos⟩
 noncomputable def exponentDiv (p : ℕ) (e : σ →₀ ℕ) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun i => e i / p
+omit [DecidableEq σ] in
 theorem exponent_exponentMod_add_smul_exponentDiv (e : σ →₀ ℕ) : e = exponent (exponentMod (p := p) e) + p • exponentDiv p e := by
   ext i; simp [exponentMod, exponentDiv, Nat.mod_add_div]
+omit [DecidableEq σ] in
 theorem exponentMod_exponent_add_smul (J : σ → Fin p) (d : σ →₀ ℕ) : exponentMod (p := p) (exponent J + p • d) = J := by
   funext i; ext; simp [exponentMod, Nat.mod_eq_of_lt (J i).2]
+omit [DecidableEq σ] in
 theorem exponentDiv_exponent_add_smul (J : σ → Fin p) (d : σ →₀ ℕ) : exponentDiv p (exponent J + p • d) = d := by
   ext i; simp [exponentDiv, Nat.add_mul_div_left _ _ hp.out.pos, Nat.div_eq_of_lt (J i).2]
 
+omit hp in
 open MvPowerSeries in
+omit [CharP A p] in
 theorem pMonomial_mvPowerSeries_eq_monomial (t : ι → A) (K : ι ⊕ σ → Fin p) :
     pMonomial p (Sum.elim (fun i => (C (t i) : MvPowerSeries σ A)) X) K =
       monomial (exponent fun j => K (Sum.inr j)) (pMonomial p t fun i => K (Sum.inl i)) := by
@@ -136,19 +143,19 @@ theorem isPBasis_mvPolynomial {t : ι → A} (h : IsPBasis p t) : IsPBasis p (Su
       by_cases h1 : e = exponent (exponentMod (p := p) e') + p • exponentDiv p e'
       · have h2 : exponentMod (p := p) e' = exponentMod e := by rw [h1, exponentMod_exponent_add_smul]
         have h3 : exponentDiv p e = exponentDiv p e' := by rw [h1, exponentDiv_exponent_add_smul]
-        rw [if_pos h1]
+        rw [ite_eq_left h1]
         rw [hb]
         refine Finset.sum_congr rfl fun I _ => ?_
-        rw [if_pos ((hs I).trans h2), coeff_monomial, if_pos h3]; rfl
-      · rw [if_neg h1]
+        rw [ite_eq_left ((hs I).trans h2), coeff_monomial, ite_eq_left h3]; rfl
+      · rw [ite_eq_right h1]
         symm
         refine Finset.sum_eq_zero fun I _ => ?_
         by_cases h2 : (fun j => exponentMod (p := p) e' j) = exponentMod e
-        · rw [if_pos ((hs I).trans h2), coeff_monomial, if_neg, zero_pow hp.out.ne_zero, mul_zero]
+        · rw [ite_eq_left ((hs I).trans h2), coeff_monomial, ite_eq_right, zero_pow hp.out.ne_zero, mul_zero]
           intro h3
           apply h1
           rw [show exponentMod (p := p) e' = exponentMod e from h2, ← h3]; exact exponent_exponentMod_add_smul_exponentDiv e
-        · rw [if_neg (fun h => h2 ((hs I).symm.trans h)), MvPolynomial.coeff_zero_apply, zero_pow hp.out.ne_zero, mul_zero]
+        · rw [ite_eq_right (fun h => h2 ((hs I).symm.trans h)), MvPolynomial.coeff_zero_apply, zero_pow hp.out.ne_zero, mul_zero]
     | add f g hf hg =>
       obtain ⟨a, ha⟩ := hf
       obtain ⟨b, hb⟩ := hg

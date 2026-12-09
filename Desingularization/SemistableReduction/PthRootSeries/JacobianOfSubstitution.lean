@@ -37,6 +37,7 @@ lemma isBounded_jacobian {σ' : Fin j → Desingularization.NonarchimedeanAnalys
     rw [AlgHom.map_det]; rfl
   rw [h1]; exact (M.det).2
 
+omit [IsUltrametricDist P] in
 lemma supNorm_eq_norm_constantCoeff {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm f) : Desingularization.NonarchimedeanAnalysis.supNorm f = ‖constantCoeff f‖ :=
   le_antisymm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) hf.2) (by
     rw [← coeff_zero_eq_constantCoeff_apply]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm ⟨_, hf.2⟩ 0)
@@ -83,10 +84,12 @@ noncomputable def mapSubstAlgHom {w : Fin j → Desingularization.Nonarchimedean
       show MvPowerSeries.substAlgHom hs (C a) = C a
       rw [MvPowerSeries.substAlgHom_apply, MvPowerSeries.subst_C] }
 
+omit [IsUltrametricDist P] in
 lemma mapSubstAlgHom_apply {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hs : HasSubst w)
     (T' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     mapSubstAlgHom hs T' g = MvPowerSeries.map (MvPowerSeries.substAlgHom hs).toRingHom (T' g) := rfl
 
+omit [IsUltrametricDist P] in
 theorem coeff_apply_subst_eq_subst_coeff {p : ℕ} {w β' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hq : Desingularization.NonarchimedeanAnalysis.Polydisc.IsQuotientPolydisc p w) (hJ' : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β'))
     {T T' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hT : IsTaylorExpansionInCoords (fun m => subst w (β' m)) T)
     (hT' : IsTaylorExpansionInCoords β' T') (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (K : Fin j →₀ ℕ) :

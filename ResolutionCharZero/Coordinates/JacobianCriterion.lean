@@ -98,8 +98,7 @@ private theorem top_le_span_range_one_tmul
       rw [e]
       exact hx (r • a)
   intro w _
-  refine TensorProduct.induction_on w ?_ ?_ ?_
-  · exact Submodule.zero_mem _
+  refine TensorProduct.inductionOn w ?_ ?_
   · intro a m
     exact key m a
   · intro u v hu hv

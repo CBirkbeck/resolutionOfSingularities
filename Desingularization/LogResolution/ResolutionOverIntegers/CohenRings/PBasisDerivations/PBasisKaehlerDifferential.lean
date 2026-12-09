@@ -39,7 +39,7 @@ theorem exists_dual_derivations_of_isPBasisOfRing {e : ℕ} (s : Fin e → R) (h
   classical
   have key : ∀ j : Fin e, ∃ D : Derivation ℤ R R, ∀ i, D (s i) = if j = i then 1 else 0 := by
     intro j
-    haveI : CharP (TrivSqZeroExt R R) p :=
+    have : CharP (TrivSqZeroExt R R) p :=
       charP_of_injective_algebraMap
         (by rw [TrivSqZeroExt.algebraMap_eq_inl]; exact TrivSqZeroExt.inl_injective) p
     let π : TrivSqZeroExt R R →+* R := (TrivSqZeroExt.fstHom R R R).toRingHom
@@ -69,6 +69,7 @@ theorem exists_dual_derivations_of_isPBasisOfRing {e : ℕ} (s : Fin e → R) (h
   choose D hD using key
   exact ⟨D, hD⟩
 
+omit [CharP R p] hp in
 theorem D_monomial_mem_span_D {e : ℕ} (s : Fin e → R) (α : Fin e → Fin p) :
     KaehlerDifferential.D ℤ R (NilpotentLifting.monomial s α) ∈
       Submodule.span R (Set.range fun i => KaehlerDifferential.D ℤ R (s i)) := by

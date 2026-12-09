@@ -37,6 +37,7 @@ theorem isCentredPoint_localHenselization_val (hB : LargeField k Ω) (ha : ∀ i
     (hS : (S : Set Ω) = localHenselization (normValuation Ω) (productChartRing X.C₂ a)) : IsCentredPoint S X.C₂.x S.val :=
   ⟨fun f => ⟨norm_le_one_of_mem_localHenselization hB ha X hS f, id⟩, fun i f hf => by simp [hf]⟩
 
+omit [IsUltrametricDist Ω] in
 theorem isCentredPoint_isometry_comp {B : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π : B →ₐ[k] Ω} (hπ : IsCentredPoint B x π)
     (j : Ω ≃ₐ[k] Ω) (hj : ∀ w, ‖j w‖ = ‖w‖) : IsCentredPoint B x ((j : Ω →ₐ[k] Ω).comp π) :=
   ⟨fun f => by simpa [hj] using hπ.1 f, fun i f hf => by simpa [hj] using hπ.2 i f hf⟩

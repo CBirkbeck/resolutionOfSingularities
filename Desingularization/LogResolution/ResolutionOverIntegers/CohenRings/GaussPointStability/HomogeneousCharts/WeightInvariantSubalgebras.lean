@@ -52,6 +52,7 @@ theorem isWeightInvariant_of_isHomogeneous {G : TorusGrading k K'' 1} (hG : G.pc
     exact (mem_extendedGradingPiece_iff_hasWeight T l y).1 hy1
   exact key (h ((Subalgebra.mem_toSubmodule A).2 hx))
 
+omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem isWeightInvariant_adjoin (hT0 : T ≠ 0) {S : Set K''} (hS : ∀ x ∈ S, ∃ l, HasWeight (K' := K') T l x) :
     IsWeightInvariant (K' := K') T (Algebra.adjoin k S) := by
   set M := Submodule.span k {g | g ∈ Algebra.adjoin k S ∧ ∃ l, HasWeight (K' := K') T l g} with hM
@@ -116,7 +117,7 @@ theorem trdeg_eq_trdeg_add_one_of_transcendental [IsDomain k] [FaithfulSMul k K'
     · intro hp
       have h1 := congrArg (fun q => Polynomial.coeff q 1) hp
       simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul_X, Polynomial.coeff_C, Polynomial.coeff_zero] at h1
-      simp only [one_ne_zero, if_false, sub_zero] at h1
+      simp only [one_ne_zero, ite_false, sub_zero] at h1
       exact hb0 (congrArg Subtype.val h1)
     · simp only [map_sub, map_mul, Polynomial.aeval_C, Polynomial.aeval_X]
       show Polynomial.aeval T b * (Polynomial.aeval T a / Polynomial.aeval T b) - Polynomial.aeval T a = 0

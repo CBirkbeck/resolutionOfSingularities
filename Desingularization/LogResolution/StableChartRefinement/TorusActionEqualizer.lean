@@ -19,6 +19,7 @@ def equalizerField (g g' : Ω →ₐ[k] Ω) : IntermediateField k Ω where
   algebraMap_mem' := by intro c; simp only [Set.mem_ofPred_eq, AlgHom.commutes]
   inv_mem' := by intro x hx; simp only [Set.mem_ofPred_eq] at *; rw [map_inv₀, map_inv₀, hx]
 
+omit [IsUltrametricDist Ω] in
 theorem algHom_eq_on_adjoinTuple (g g' : Ω →ₐ[k] Ω) (K : IntermediateField k Ω) (u : Ω) {m : ℕ} (b : Fin m → Ω)
     (hK : ∀ f ∈ K, g f = g' f) (hu : g u = g' u) (hb : ∀ i, g (b i) = g' (b i)) :
     ∀ f ∈ adjoinTuple (adjoinTuple K ![u]) b, g f = g' f := by
@@ -63,11 +64,14 @@ theorem mapsCenterToHenselization_congr {K' : IntermediateField k Ω} (C : Valua
 section
 variable (w : Valuation Ω ℝ≥0)
 
+omit [IsUltrametricDist Ω] in
 theorem le_centerSubalgebra (B : Subalgebra k Ω) : B ≤ centerSubalgebra w B := fun b hb => ⟨b, hb, 1, one_mem _, map_one w, (div_one b).symm⟩
 
+omit [IsUltrametricDist Ω] in
 theorem centerLocalization_mono {B B' : Subalgebra k Ω} (h : B ≤ B') : centerLocalization w B ⊆ centerLocalization w B' := by
   rintro f ⟨g, hg, h', hh, h1, rfl⟩; exact ⟨g, h hg, h', h hh, h1, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem centerLocalization_centerSubalgebra (B : Subalgebra k Ω) : centerLocalization w (centerSubalgebra w B) = centerLocalization w B := by
   refine Set.Subset.antisymm ?_ (centerLocalization_mono w (le_centerSubalgebra w B))
   rintro f ⟨g, ⟨g1, hg1, h1, hh1, w1, rfl⟩, h, ⟨g2, hg2, h2, hh2, w2, rfl⟩, wh, rfl⟩
@@ -78,6 +82,7 @@ theorem centerLocalization_centerSubalgebra (B : Subalgebra k Ω) : centerLocali
   refine ⟨g1 * h2, mul_mem hg1 hh2, h1 * g2, mul_mem hh1 hg2, by rw [map_mul, w1, wg2, one_mul], ?_⟩
   field_simp
 
+omit [IsUltrametricDist Ω] in
 theorem localHenselization_centerSubalgebra (B : Subalgebra k Ω) : localHenselization κg w (centerSubalgebra w B) = localHenselization κg w B := by
   have h : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.centerSubring w (centerSubalgebra w B) = Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.centerSubring w B := by
     unfold Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.centerSubring; rw [centerLocalization_centerSubalgebra]
@@ -90,6 +95,7 @@ namespace StableToricRefinement
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {κg : Subfield Ω}
 
+omit [IsUltrametricDist Ω] in
 theorem algEquiv_eq_on_adjoinTuple (g g' : Ω ≃ₐ[k] Ω) (K : IntermediateField k Ω) (u : Ω) {m : ℕ} (b : Fin m → Ω)
     (hK : ∀ f ∈ K, g f = g' f) (hu : g u = g' u) (hb : ∀ i, g (b i) = g' (b i)) :
     ∀ f ∈ adjoinTuple (adjoinTuple K ![u]) b, g f = g' f :=
@@ -117,6 +123,7 @@ theorem eq_and_symm_eq_of_automorphismFamily {K : IntermediateField k Ω} {N : �
   · rw [(AlgEquiv.symm_apply_eq _).mpr gu.symm, (AlgEquiv.symm_apply_eq _).mpr gu'.symm]
   · intro i; rw [(AlgEquiv.symm_apply_eq _).mpr (gb i).symm, (AlgEquiv.symm_apply_eq _).mpr (gb' i).symm]
 
+omit [IsUltrametricDist Ω] in
 theorem symm_eq_of_isTorusAction {L z : Set Ω} {N : ℕ} {a : Fin N → Ω} (g g' : Ω ≃ₐ[k] Ω) (hg : IsTorusAction L z a g)
     (hg' : IsTorusAction L z a g') (v : Ω) (hv : v ∈ z) (he : g v = g' v) : g.symm v = g'.symm v := by
   rcases hg.2.2.2 v hv with h0 | ⟨l, hl⟩
@@ -134,6 +141,7 @@ theorem symm_eq_of_isTorusAction {L z : Set Ω} {N : ℕ} {a : Fin N → Ω} (g 
         field_simp
       rw [key g hg hl, key g' hg' hl']
 
+omit [IsUltrametricDist Ω] in
 theorem eq_and_symm_eq_of_isTorusAction {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} (u : Ω) {m : ℕ} (b : Fin m → Ω)
     (g g' : Ω ≃ₐ[k] Ω) (hg : IsTorusAction (K : Set Ω) (insert u (Set.range b)) a g)
     (hg' : IsTorusAction (K : Set Ω) (insert u (Set.range b)) a g') (hu : g u = g' u) (hb : ∀ i, g (b i) = g' (b i)) :

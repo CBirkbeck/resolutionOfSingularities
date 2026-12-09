@@ -91,6 +91,7 @@ theorem closureSubfield_le_valuationClosure {κ : Subfield Ω} (K : Intermediate
   intro x hx ε hε
   exact hx ε hε
 
+omit [CharP Ω p] in
 theorem eq_zero_of_sum_monomial_mul_pow_eq_zero {κ : Subfield Ω} (K : IntermediateField κ Ω) {N : ℕ} (τ : Fin N → K) (hpb : ThickLocalUniformization.IsPBasis p τ)
     (a : (Fin N → Fin p) → K) (h : ∑ I, (∏ i, τ i ^ (I i : ℕ)) * a I ^ p = 0) : ∀ I, a I = 0 := by
   obtain ⟨c, -, hc⟩ := hpb 0
@@ -225,9 +226,11 @@ theorem exists_eq_sum_monomial_mul_pow_of_mem_span (F : Subfield Ω) {n : ℕ} (
   rw [← hc]; refine Finset.sum_congr rfl fun J _ => ?_
   rw [subfield_smul_eq_mul, hap J, mul_comm]
 
+omit [CharP Ω p] hp in
 theorem pIndependentWithin_mono {S T : Set Ω} (hTS : T ⊆ S) {n : ℕ} {t : Fin n → Ω} (h : PIndependentWithin p S t) : PIndependentWithin p T t :=
   fun a ha hs => h a (fun I => hTS (ha I)) hs
 
+omit hp in
 theorem card_fin_fun_fin_eq_pow (n : ℕ) : Fintype.card (Fin n → Fin p) = p ^ n := by simp
 
 end
@@ -237,6 +240,7 @@ variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Val
 theorem subset_closureSubfield (K : Set Ω) : K ⊆ (closureSubfield w K : Set Ω) := fun x hx =>
   Subfield.subset_closure (fun ε hε => ⟨x, hx, by simpa using hε⟩)
 
+omit [Field Ω] in
 theorem coe_append_append {A : Type*} [SetLike A Ω] {S : A} {a b c : ℕ} (x : Fin a → S) (y : Fin b → S) (z : Fin c → S) :
     (fun i => ((Fin.append (Fin.append x y) z i : S) : Ω)) =
       Fin.append (Fin.append (fun i => (x i : Ω)) (fun i => (y i : Ω))) (fun i => (z i : Ω)) := by
@@ -284,7 +288,7 @@ theorem approximantsArePBasis : ApproximantsArePBasis p Ω w := by
       exact sub_eq_zero.1 hz
   have hx0 := regularLocalChartData_boundaryCoord_ne_zero d
   have hμ0 : (∏ i, ((d.x i : d.R) : Ω)) ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => hx0 i
-  haveI := hreg
+  have := hreg
   let μS : S := ⟨∏ i, ((d.x i : d.R) : Ω), show _ ∈ adicCompletion w d.R.toSubring from
     mem_adicCompletion_of_mem w _ (d.R.toSubring.prod_mem fun i _ => (d.x i).2)⟩
   have hμm : μS ∈ maximalIdeal S := (hmax μS).2 (regularLocalChartData_valuation_prod_lt_one d)

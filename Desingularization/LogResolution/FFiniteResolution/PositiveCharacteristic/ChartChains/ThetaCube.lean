@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem thetaCubeExists_of_cubeCoordinateDataExists (n : ℕ) (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFL : BallAppending.FamilyProperties k) (hFC : BallAppending.FamilyHypotheses k) (hC : BallAppending.OrderCalculus k)
     (hQ : BallFamilies.ExistsUniqueCenterOfMemMonomialCube k) (hG : GaussExtensionProperties k) (hR : RegularChartLogCoord k) (hCC : CentersOnCubesAndBlowups k) (hMA : ExistsStableIdealOfDominatedBlowupChartPoint k) (hTK : TorusPreservesSpanOfWeightBasis k)
     (hGC : GaussPointsOfCubes k) (hLocalNormAdjoin : LocalRingOfNormalizationAdjoinTrans k) (hVA : IndependentVarsAppend k) (hCancel : BallAppending.CubeCancellation k)

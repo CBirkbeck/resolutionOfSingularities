@@ -15,7 +15,7 @@ variable {p : ℕ} {n : ℕ} {S : Type*} [CommRing S] {C : Desingularization.Log
 theorem mul_mem_homogeneous (𝒢 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GradedChart (p := p) C j) {l l' : Fin j → ℤ} {s s' : S} (hs : s ∈ 𝒢.𝒜 l)
     (hs' : s' ∈ 𝒢.𝒜 l') : s * s' ∈ 𝒢.𝒜 (l + l') := by
   refine 𝒢.closed _ _ (fun M => ?_)
-  letI := 𝒢.graded M
+  let := 𝒢.graded M
   have h : Ideal.Quotient.mk (C.completionIdeal ^ M) s * Ideal.Quotient.mk (C.completionIdeal ^ M) s' ∈
       (𝒢.𝒜 (l + l')).map (Ideal.Quotient.mk (C.completionIdeal ^ M)).toAddMonoidHom :=
     SetLike.mul_mem_graded (A := fun l => (𝒢.𝒜 l).map (Ideal.Quotient.mk (C.completionIdeal ^ M)).toAddMonoidHom) (i := l) (j := l')
@@ -30,14 +30,15 @@ end
 section
 variable {T : Type*} [DecidableEq T] {r : ℕ} {I : Finset (Fin r)} {J : Finset T} (μ : {i // i ∈ I} ≃ {l // l ∈ J})
 
+omit [DecidableEq T] in
 theorem chartCoordValue_mem_of_mul_mem {S : Type*} [CommRing S] {j : ℕ} (𝒜 : (Fin j → ℤ) → AddSubgroup S)
     (hmul : ∀ {l l' : Fin j → ℤ} {s s' : S}, s ∈ 𝒜 l → s' ∈ 𝒜 l' → s * s' ∈ 𝒜 (l + l'))
     (t : T → S) (z : Fin r → S) (wt : T → Fin j → ℤ) (wz : Fin r → Fin j → ℤ) (ht : ∀ l, t l ∈ 𝒜 (wt l))
     (hz : ∀ i, z i ∈ 𝒜 (wz i)) (v : Fin r ⊕ {l // l ∉ J} ⊕ {i // i ∈ I}) : Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue μ t z v ∈ 𝒜 (productCoordWeights μ wt wz v) := by
   rcases v with i | l | i
   · by_cases hi : i ∈ I
-    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dif_pos hi]; exact hmul (ht _) (hz i)
-    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dif_neg hi]; exact hz i
+    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dite_eq_left hi]; exact hmul (ht _) (hz i)
+    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dite_eq_right hi]; exact hz i
   · exact ht _
   · exact hz _
 
@@ -77,7 +78,7 @@ theorem exists_homogeneousZariskiChart_chartCoordValue {j : ℕ} (F : Equivarian
           ∀ (a : zc.A) (a₂ : zc₂.A) (s : zc.S), (a₂ : K) = (a : K) → zc.fch.ι a = Ideal.Quotient.mk _ s →
             zc₂.fch.ι a₂ = Ideal.Quotient.mk _ (e s) := by
   classical
-  haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
+  have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   obtain ⟨hinv, 𝒢, hxs, hzw, hmap1, hmap2⟩ := hzh
   let Tt : Fin n₁ → zc.S := fun l => zc.C.coord (σ'.symm (Sum.inl l))
   let Zt : Fin r → zc.S := fun i => zc.C.coord (σ'.symm (Sum.inr i))
@@ -87,8 +88,8 @@ theorem exists_homogeneousZariskiChart_chartCoordValue {j : ℕ} (F : Equivarian
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.definingEquation Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.completionIdeal
     exact Ideal.sub_mem _ (Ideal.subset_span (by simp)) (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))
   have hjac : zc.C.definingEquation p ∈ (⊥ : Ideal zc.S).jacobson := by
-    haveI : IsAdicComplete zc.C.completionIdeal zc.S := zc.C.complete
-    exact IsAdicComplete.le_jacobson_bot zc.C.completionIdeal hFFcc
+    have : IsAdicComplete zc.C.completionIdeal zc.S := zc.C.complete
+    exact Ideal.jacobson_bot.ge (IsAdicComplete.le_jacobson zc.C.completionIdeal hFFcc)
   have hSunit : ∀ (a : zc.A) (s : zc.S), IsUnit a → zc.fch.ι a = Ideal.Quotient.mk _ s → IsUnit s := by
     intro a s ha hs
     have hu : IsUnit (Ideal.Quotient.mk (Ideal.span {zc.C.definingEquation p}) s) := by rw [← hs]; exact ha.map _
@@ -97,7 +98,7 @@ theorem exists_homogeneousZariskiChart_chartCoordValue {j : ℕ} (F : Equivarian
     rw [← map_mul, ← map_one (Ideal.Quotient.mk _), Ideal.Quotient.eq] at hv
     have hm : s * s' - 1 ∈ (⊥ : Ideal zc.S).jacobson :=
       Ideal.span_le.2 (Set.singleton_subset_iff.2 hjac) hv
-    have h1 := (Ideal.mem_jacobson_bot.1 hm) 1
+    have h1 := (Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le hm)) 1
     rw [mul_one, sub_add_cancel] at h1
     exact isUnit_of_mul_isUnit_left h1
   have hZt : ∀ i, IsUnit (Zt i) := fun i => hSunit _ _ (hunit i) (zc.hx _)
@@ -277,9 +278,9 @@ theorem exists_homogeneousZariskiChart_chartCoordValue {j : ℕ} (F : Equivarian
       (productCoordWeights μ (fun l => 𝒢.wt (σ'.symm (Sum.inl l))) (fun i => 𝒢.wt (σ'.symm (Sum.inr i))) (eι.symm k))
     rw [hi]
     by_cases h : i ∈ I
-    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dif_pos h, Subalgebra.coe_mul]
+    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dite_eq_left h, Subalgebra.coe_mul]
       exact F.G.mul _ _ _ _ (hxs _ (hμxs i h)) (hzw i)
-    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dif_neg h]
+    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dite_eq_right h]
       exact hzw i
   have gmap₂ : IsGradedChartMap 𝒢₂ F.G zc.A (C₂.definingEquation p) ι₂ := by
     refine ⟨fun l a ha => ?_, fun l s hs M => ?_⟩

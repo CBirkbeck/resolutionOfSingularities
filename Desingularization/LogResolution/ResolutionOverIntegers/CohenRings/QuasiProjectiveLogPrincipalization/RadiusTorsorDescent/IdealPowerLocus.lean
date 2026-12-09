@@ -132,7 +132,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact ⟨R, hR, hd⟩
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.CubeQuasiProjectivity.HomogeneousChartCover.dominates_trans {A B C : Subalgebra k K} (h1 : Dominates A B) (h2 : Dominates B C) : Dominates A C :=
-  ⟨h2.1.trans h1.1, fun x hx => h1.2 (h2.2 hx)⟩
+  ⟨h2.1.trans h1.1, fun _ hx => h1.2 (h2.2 hx)⟩
 
 
 end HomogeneousChartCover

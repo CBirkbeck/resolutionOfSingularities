@@ -28,6 +28,7 @@ theorem normalizedBlowupChart_singleton_one (hB : ChartAxioms k) {R : Subalgebra
       exact Algebra.subset_adjoin (Or.inl hx)
   rw [this, normalization_eq_self_of_isChartPoint hB hP]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_eq_spanIn_one_of_one_mem {R : Subalgebra k K} {S : Set K} (h1 : (1 : K) ∈ S) (hS : S ⊆ R) :
     spanIn R S = spanIn R {1} := by
   unfold spanIn

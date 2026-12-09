@@ -31,6 +31,7 @@ theorem isGaussVariable_of_isGaussTuple {F : IntermediateField k Ω} {t : Ω} {�
   have hn : normValuation Ω t = ρ := by have := hG.1 0; simpa using this
   simpa [hn, Fin.prod_univ_one] using h
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_single_eq_sup_adjoin (t : Ω) : adjoinTuple K ![t] = K ⊔ k⟮t⟯ := by
   show K ⊔ adjoin k (Set.range ![t]) = K ⊔ adjoin k {t}
   congr 2

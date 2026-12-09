@@ -34,7 +34,7 @@ theorem generator_ne_zero {p : ℕ} [Fact p.Prime] {n : ℕ} {S : Type u} [CommR
   simp only [PBasisCoefficients.primeCoordinateIdeal, Finset.coe_empty, Set.image_empty, Ideal.span_empty, sup_bot_eq] at h2
   obtain ⟨d, hd⟩ := Ideal.mem_span_singleton'.1 h2
   have hcg : IsUnit (c * C.g) := by
-    have h3 := (Ideal.mem_jacobson_bot.1 (completionIdeal_le_jacobson_bot C hpcc)) (-d)
+    have h3 := (Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le (completionIdeal_le_jacobson_bot C hpcc))) (-d)
     have e : c * C.g = -((p : S) * -d + 1) := by linear_combination -hd
     rw [e]; exact h3.neg
   have hcU : IsUnit c := isUnit_of_mul_isUnit_left hcg
@@ -56,7 +56,7 @@ theorem generator_ne_zero {p : ℕ} [Fact p.Prime] {n : ℕ} {S : Type u} [CommR
     by_cases hi : i ∈ C.xs
     · exact (htU i hi).pow _
     · rw [C.α_zero i hi, pow_zero]; exact isUnit_one
-  have h0 := (Ideal.mem_jacobson_bot.1 (completionIdeal_le_jacobson_bot C hxcc)) (-(↑hxU.unit⁻¹ : S))
+  have h0 := (Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le (completionIdeal_le_jacobson_bot C hxcc))) (-(↑hxU.unit⁻¹ : S))
   rw [mul_neg, IsUnit.mul_val_inv, neg_add_cancel] at h0
   have h01 : (0 : S) = 1 := isUnit_zero_iff.1 h0
   have hι : E.ι 1 = Ideal.Quotient.mk _ (C.monomial ^ 1 * 0) := by rw [map_one, mul_zero, h01, map_one]
@@ -67,10 +67,10 @@ theorem generator_ne_zero {p : ℕ} [Fact p.Prime] {n : ℕ} {S : Type u} [CommR
 theorem mul_prod_pow_ite_sub_one {M : Type*} [CommMonoid M] {n : ℕ} (z : Fin n → M) (α : Fin n → ℕ) (l0 : Fin n)
     (h : 1 ≤ α l0) : z l0 * ∏ l, z l ^ (if l = l0 then α l - 1 else α l) = ∏ l, z l ^ α l := by
   rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ l0),
-    ← Finset.mul_prod_erase Finset.univ (fun l => z l ^ α l) (Finset.mem_univ l0), if_pos rfl, ← mul_assoc,
+    ← Finset.mul_prod_erase Finset.univ (fun l => z l ^ α l) (Finset.mem_univ l0), ite_eq_left rfl, ← mul_assoc,
     ← pow_succ', Nat.sub_add_cancel h]
   congr 1
-  exact Finset.prod_congr rfl fun l hl => by rw [if_neg (Finset.ne_of_mem_erase hl)]
+  exact Finset.prod_congr rfl fun l hl => by rw [ite_eq_right (Finset.ne_of_mem_erase hl)]
 
 end LogLiftAtBoundaryPoint
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis

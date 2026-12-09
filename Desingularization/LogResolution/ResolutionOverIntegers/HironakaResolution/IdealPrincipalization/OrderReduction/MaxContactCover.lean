@@ -343,7 +343,7 @@ theorem quasiCompact_coverMap_comp_structureMorphism (T : MarkedIdealWithBoundar
     rw [Set.preimage_empty]
     exact isCompact_empty
   · have hUu : U = Set.univ := by
-      obtain ⟨u, hu⟩ := Set.nonempty_iff_ne_empty.mpr hUe
+      obtain ⟨u, hu⟩ := Set.ne_empty_iff_nonempty.mp hUe
       refine Set.eq_univ_of_forall fun z => ?_
       rwa [Subsingleton.elim z u]
     subst hUu

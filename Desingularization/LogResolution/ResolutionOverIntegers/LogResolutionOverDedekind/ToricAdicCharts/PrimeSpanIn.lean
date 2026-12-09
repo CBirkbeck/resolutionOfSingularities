@@ -20,8 +20,8 @@ theorem exists_unitMonomial_eq_mul_of_facet_ne_zero {u : Subalgebra k K} {r n : 
   obtain ⟨c, f₁, f₂, hf₁, hf₂, hu₁, hu₂, hs⟩ := hdec q hq
   have hsum : ∑ j, φ i (c j • t j) = (c i : ℤ) := by
     rw [Finset.sum_eq_single i]
-    · rw [map_nsmul, hδ, if_pos rfl, nsmul_eq_mul, mul_one]
-    · intro j _ hj; rw [map_nsmul, hδ, if_neg (Ne.symm hj), smul_zero]
+    · rw [map_nsmul, hδ, ite_eq_left rfl, nsmul_eq_mul, mul_one]
+    · intro j _ hj; rw [map_nsmul, hδ, ite_eq_right (Ne.symm hj), smul_zero]
     · intro h; exact absurd (Finset.mem_univ i) h
   have hci : (c i : ℤ) = φ i q := by
     have h := congrArg (φ i) hs
@@ -32,10 +32,10 @@ theorem exists_unitMonomial_eq_mul_of_facet_ne_zero {u : Subalgebra k K} {r n : 
   have hprod : ∏ j, unitMonomial e (t j) ^ c j = unitMonomial e (t i) * ∏ j, unitMonomial e (t j) ^ c' j := by
     rw [← Finset.mul_prod_erase Finset.univ (fun j => unitMonomial e (t j) ^ c j) (Finset.mem_univ i),
       ← Finset.mul_prod_erase Finset.univ (fun j => unitMonomial e (t j) ^ c' j) (Finset.mem_univ i)]
-    have h1 : c i = c' i + 1 := by simp only [hc', if_pos rfl]; omega
+    have h1 : c i = c' i + 1 := by simp only [hc', ite_eq_left rfl]; omega
     have h2 : ∏ j ∈ Finset.univ.erase i, unitMonomial e (t j) ^ c j =
         ∏ j ∈ Finset.univ.erase i, unitMonomial e (t j) ^ c' j :=
-      Finset.prod_congr rfl (fun j hj => by simp only [hc', if_neg (Finset.ne_of_mem_erase hj)])
+      Finset.prod_congr rfl (fun j hj => by simp only [hc', ite_eq_right (Finset.ne_of_mem_erase hj)])
     rw [h1, h2, pow_succ]; ring
   have hE : unitMonomial e q * unitMonomial e f₂ = unitMonomial e f₁ * ∏ j, unitMonomial e (t j) ^ c j := by
     rw [← unitMonomial_add, hs, unitMonomial_add]
@@ -85,6 +85,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_spec_of_isPrimeSpanIn {A u : Subalgebra k K} (hu : u ∈ spec A) {x : K} (hxn : x ∈ nonUnitsIn u) (hx : IsPrimeSpanIn u x) :
     ∃ O ∈ spec A, u ≤ O ∧ (∀ z ∈ u, z ∈ spanIn u {x} → z ∈ nonUnitsIn O) ∧
       (∀ z ∈ u, z ∉ spanIn u {x} → IsUnitIn O z) := by

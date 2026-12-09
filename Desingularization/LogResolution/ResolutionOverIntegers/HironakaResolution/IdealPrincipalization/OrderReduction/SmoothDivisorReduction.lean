@@ -115,7 +115,7 @@ theorem isPushforward_of_isSmoothDivisor
       rw [MarkedIdealWithBoundary.withSchemeIdealBoundary_ideal, MarkedIdealWithBoundary.withSchemeIdealBoundary_mult, hJtop, hmult]
       exact orderAtLeastLocus_top_eq_empty 1 le_rfl
     exact IsPushforwardBlowupSeq.of_length_eq_zero e _ _ hS hlen0
-  · have hne : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hemp
+  · have hne : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hemp
     have hH : OrderReductionHypotheses P T := ⟨hP, hord', hne, hv⟩
     have hdropHyp : OrderReductionHypotheses P (MaxContactReduction.dropTrivialBoundary T) := hH.dropTrivialBoundary hdes
     have hSb : (MaxContactReduction.dropTrivialBoundary T).boundary = [] := boundary_dropTrivialBoundary_of_eq_nil T hbdry

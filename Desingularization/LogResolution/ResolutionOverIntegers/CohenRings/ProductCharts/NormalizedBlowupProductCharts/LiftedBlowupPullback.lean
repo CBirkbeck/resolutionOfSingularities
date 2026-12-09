@@ -53,7 +53,7 @@ theorem pullbackExtendsToLiftedBlowup (yy : Desingularization.LogResolution.Exis
     intro S hS R₀ hR₀ h1 h2
     have := hcπ S hS R₀ (by rw [yy.FV_X]; exact hR₀) h1 h2
     rwa [yy.FV_X, yy.FV_π] at this
-  haveI : IsLocalRing R := isLocalRing_of_mem_normalizedBlowup hR
+  have : IsLocalRing R := isLocalRing_of_mem_normalizedBlowup hR
   have hRR : ∀ x ∈ R, yy.tiltData.ι x ∈ R' := fun x hx => by rw [← hcom] at hx; exact hx
   obtain ⟨S₁, hS₁, -, -, -, -, -, -, hdS₁⟩ := hR'
   obtain ⟨R₀', hR₀'V, h1, h2⟩ := hc1' S₁ hS₁

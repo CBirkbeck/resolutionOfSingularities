@@ -8,6 +8,7 @@ universe u
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem ringHom_quotient_pow_ext {Λ : Type u} [CommRing Λ] {d : ℕ} {t' : Fin d → Λ} (hFP : IsPBasisPair p t') {D : Type u}
     [CommRing D] (𝔡 : Ideal D) (hfg : 𝔡.FG) (hp𝔡 : (p : D) ∈ 𝔡) (M : ℕ) (f g : Λ →+* D ⧸ 𝔡 ^ M)
     (ht : ∀ i, f (t' i) = g (t' i)) (hI : ∀ x, f x - g x ∈ 𝔡.map (Ideal.Quotient.mk (𝔡 ^ M))) : f = g := by
@@ -118,6 +119,7 @@ theorem exists_ringHom_eval_sub_mem_pow {Bb : Type u} [CommRing Bb] [CharP Bb p]
   rw [RingHom.comp_apply, RingHom.comp_apply, ← hz, hθM] at h3
   exact Ideal.Quotient.eq.1 h3
 
+omit hp in
 theorem mem_span_of_mk_mem_span {Ω : Type u} [CommRing Ω] (ϖ a : Ω) (hpϖ : ϖ ∣ (p : Ω))
     (h : Ideal.Quotient.mk (Ideal.span {(p : Ω)}) a ∈
       Ideal.span {Ideal.Quotient.mk (Ideal.span {(p : Ω)}) ϖ}) : a ∈ Ideal.span {ϖ} := by

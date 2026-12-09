@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K P : Type u} [Field K
   [NormedField P] [IsUltrametricDist P] [Algebra k P] {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ}
   {hj : j ≤ n} {κ : DiscQuotientKind} (Y : LevelData p η t j hj κ)
 
+omit [IsUltrametricDist P] in
 lemma supNorm_eq_of_coeff_mapDomain {σ τ : Type} (e : σ ≃ τ) {F : MvPowerSeries σ P} {G : MvPowerSeries τ P}
     (h : ∀ I, coeff I F = coeff (Finsupp.mapDomain e I) G) : Desingularization.NonarchimedeanAnalysis.supNorm F = Desingularization.NonarchimedeanAnalysis.supNorm G := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm
@@ -19,6 +20,7 @@ lemma supNorm_eq_of_coeff_mapDomain {σ τ : Type} (e : σ ≃ τ) {F : MvPowerS
             simp [Finsupp.equivMapDomain_eq_mapDomain]]
     _ = ⨆ J, ‖coeff J G‖ := Equiv.iSup_comp (g := fun J => ‖coeff J G‖) _
 
+omit [Fact (Nat.Prime p)] in
 theorem norm_le_supNorm_restrictFiber_frame {d : ℕ} (h' : Fin d → Y.S.M) (A : Matrix (Fin d) (Fin d) Y.Kj)
     (horth : ∀ (y : Fin d → Y.Kj) a, ‖y a‖ ≤ ‖∑ b, (y b : P) * ∑ l, (A b l : P) * η (h' l)‖)
     (y : Fin d → P) (a : Fin d) :
@@ -47,6 +49,7 @@ omit [IsUltrametricDist P] [Algebra k P] in
 lemma coeff_restrictFiber (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (J : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     coeff J (restrictToFrameVariables (j := j) F) = coeff (Finsupp.mapDomain Subtype.val J) F := rfl
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_coeff_sum_smul_restrictFiber_le (hT1 : ∀ (h : Y.S.M) (x : Y.KKj), (x : P) = η h → Y.tayj x = Y.S.Φ h)
     (hT2 : ∀ h : Y.S.M, η h ∈ Y.KKj)
     (hT3 : ∀ x : Y.KKj, (x : P) ∈ Y.Kj → Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} (Y.tayj x))

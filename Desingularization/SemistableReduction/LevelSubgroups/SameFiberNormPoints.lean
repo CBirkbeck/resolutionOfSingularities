@@ -31,6 +31,7 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K P : Type u} [Field K
   [NormedField P] [IsUltrametricDist P] [Algebra k P] [CompleteSpace P] {η : K →ₐ[k] P} {n : ℕ}
   {t : Fin n → K} {j : ℕ} {hj : j ≤ n} {κ : DiscQuotientKind} (Y : LevelData p η t j hj κ)
 
+omit [Fact (Nat.Prime p)] in
 theorem eq_of_sameFiberNorm_of_norm_frame_sub_lt_one (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hP : IsFiberPreservingUnderIsometries Y.S hj) {d : ℕ} (h' : Fin d → Y.S.M)
     (A : Matrix (Fin d) (Fin d) Y.Kj) (γ : Fin (n - j) → Fin d → P) (hγ1 : ∀ m b, ‖γ m b‖ ≤ 1)
     (hX : ∀ m, (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P) = ∑ b, γ m b • ∑ l, (A b l : P) • Y.Hj.ex (h' l))

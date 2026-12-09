@@ -9,17 +9,17 @@ namespace ToricPointFractions
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
 theorem normValuation_lt_iff {z z' : Ω} : normValuation Ω z < normValuation Ω z' ↔ ‖z‖ < ‖z'‖ := by
-  rw [NormedField.valuation_apply, NormedField.valuation_apply, ← NNReal.coe_lt_coe, coe_nnnorm,
-    coe_nnnorm]
+  rw [NormedField.valuation_apply, NormedField.valuation_apply, ← NNReal.coe_lt_coe, coe_nnNorm,
+    coe_nnNorm]
 
 theorem normValuation_lt_one_iff {z : Ω} : normValuation Ω z < 1 ↔ ‖z‖ < 1 := by
-  rw [NormedField.valuation_apply, ← NNReal.coe_lt_coe, coe_nnnorm, NNReal.coe_one]
+  rw [NormedField.valuation_apply, ← NNReal.coe_lt_coe, coe_nnNorm, NNReal.coe_one]
 
 theorem normValuation_le_one_iff {z : Ω} : normValuation Ω z ≤ 1 ↔ ‖z‖ ≤ 1 := by
-  rw [NormedField.valuation_apply, ← NNReal.coe_le_coe, coe_nnnorm, NNReal.coe_one]
+  rw [NormedField.valuation_apply, ← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]
 
 theorem normValuation_eq_one_iff {z : Ω} : normValuation Ω z = 1 ↔ ‖z‖ = 1 := by
-  rw [NormedField.valuation_apply, ← NNReal.coe_inj, coe_nnnorm, NNReal.coe_one]
+  rw [NormedField.valuation_apply, ← NNReal.coe_inj, coe_nnNorm, NNReal.coe_one]
 
 theorem norm_add_lt_of_lt {a b : Ω} {c : ℝ} (ha : ‖a‖ < c) (hb : ‖b‖ < c) : ‖a + b‖ < c :=
   lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max a b) (max_lt ha hb)
@@ -77,15 +77,17 @@ noncomputable def evalFraction (s : Ω) : Ω :=
 
 variable {π}
 
+omit [IsUltrametricDist Ω] in
 theorem coe_ne_zero_of_map_ne_zero {b : R} (hb : π b ≠ 0) : (b : Ω) ≠ 0 := by
   intro h
   apply hb
   rw [show b = 0 from Subtype.ext h, map_zero]
 
+omit [IsUltrametricDist Ω] in
 theorem evalFraction_eq_div {s : Ω} {a b : R} (hb : π b ≠ 0) (hs : s = (a : Ω) / b) :
     evalFraction π s = π a / π b := by
   have hg : IsRegularFraction π s := ⟨a, b, hb, hs⟩
-  rw [evalFraction, dif_pos hg]
+  rw [evalFraction, dite_eq_left hg]
   obtain ⟨hb', hs'⟩ := hg.choose_spec.choose_spec
   set a' := hg.choose
   set b' := hg.choose_spec.choose
@@ -97,11 +99,14 @@ theorem evalFraction_eq_div {s : Ω} {a b : R} (hb : π b ≠ 0) (hs : s = (a : 
   rw [div_eq_div_iff hb' hb]
   exact h3.symm
 
+omit [IsUltrametricDist Ω] in
 theorem isRegularFraction_coe (r : R) : IsRegularFraction π r := ⟨r, 1, by rw [map_one]; exact one_ne_zero, by simp⟩
 
+omit [IsUltrametricDist Ω] in
 theorem evalFraction_coe (r : R) : evalFraction π r = π r := by
   rw [evalFraction_eq_div (a := r) (b := 1) (by rw [map_one]; exact one_ne_zero) (by simp), map_one, div_one]
 
+omit [IsUltrametricDist Ω] in
 theorem isRegularFraction_add {s t : Ω} (hs : IsRegularFraction π s) (ht : IsRegularFraction π t) :
     IsRegularFraction π (s + t) ∧ evalFraction π (s + t) = evalFraction π s + evalFraction π t := by
   obtain ⟨a, b, hb, rfl⟩ := hs
@@ -114,6 +119,7 @@ theorem isRegularFraction_add {s t : Ω} (hs : IsRegularFraction π s) (ht : IsR
   simp only [map_add, map_mul]
   field_simp
 
+omit [IsUltrametricDist Ω] in
 theorem isRegularFraction_mul {s t : Ω} (hs : IsRegularFraction π s) (ht : IsRegularFraction π t) :
     IsRegularFraction π (s * t) ∧ evalFraction π (s * t) = evalFraction π s * evalFraction π t := by
   obtain ⟨a, b, hb, rfl⟩ := hs
@@ -126,6 +132,7 @@ theorem isRegularFraction_mul {s t : Ω} (hs : IsRegularFraction π s) (ht : IsR
   simp only [map_mul]
   field_simp
 
+omit [IsUltrametricDist Ω] in
 theorem isRegularFraction_div {s t : Ω} (hs : IsRegularFraction π s) (ht : IsRegularFraction π t) (h0 : evalFraction π t ≠ 0) :
     IsRegularFraction π (s / t) ∧ evalFraction π (s / t) = evalFraction π s / evalFraction π t := by
   obtain ⟨a, b, hb, rfl⟩ := hs

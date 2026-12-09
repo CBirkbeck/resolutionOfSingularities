@@ -54,7 +54,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hXM : FiberPointImageMemDivisorSpace Λ p κ red s t φ) (hXMod : DivisorTowerLevelIsOpenInModel Λ p κ red s t φ) (hLA : ExistsTorsorPointOverLift Λ p κ red s t φ) (hExistsDivisorPointOverLift : ExistsDivisorPointOverLift Λ p κ red s t φ) :
     ExistsDivisorAtNextLevel Λ p κ red s t φ := by
   intro hMB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB; haveI := hMB.isDomain; haveI := hMB.isNoetherianRing_of_frobeniusLiftBase; haveI := hMB.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB; have := hMB.isDomain; have := hMB.isNoetherianRing_of_frobeniusLiftBase; have := hMB.charZero
   intro S c fd XT j hj H ym xm C hst C' hC' hnb Hp _ _ Tp ht hth JJ hq hsn hord
   let D : DivisorConstructionData Λ p e t := @DivisorConstructionData.mk Λ _ p e m t S c fd XT j hj H ym xm C hst C' hC' hnb Hp _ _ Tp ht hth JJ hq hsn hord
   obtain ⟨P⟩ := hPt hMB D

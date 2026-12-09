@@ -147,6 +147,7 @@ lemma isUnit_factorial_of_lt {m : ℕ} (hm : m < p) : IsUnit ((m.factorial : ℕ
 
 noncomputable def fallingBinomial (h : A) (m : ℕ) : A := S.fallingProduct h m * Ring.inverse ((m.factorial : ℕ) : A)
 
+omit [CharP A p] hp in
 lemma fallingBinomial_zero (h : A) : S.fallingBinomial h 0 = 1 := by simp [fallingBinomial, fallingProduct]
 
 lemma divDiff_fallingBinomial_succ {h : A} (hh : S.D h = 1) {m : ℕ} (hm : m + 1 < p) :
@@ -185,13 +186,13 @@ lemma iterate_divDiff_mul_fallingBinomial {h : A} (hh : S.D h = 1) {y : A} (hy :
   | succ k ih =>
     rw [Function.iterate_succ_apply', ih]
     by_cases h1 : k + 1 ≤ m
-    · rw [if_pos (by omega), if_pos h1, S.divDiff_mul_of_divDiff_eq_zero hy]
+    · rw [ite_eq_left (by omega), ite_eq_left h1, S.divDiff_mul_of_divDiff_eq_zero hy]
       have : m - k = (m - (k + 1)) + 1 := by omega
       rw [this, S.divDiff_fallingBinomial_succ hh (by omega)]
-    · rw [if_neg h1]
+    · rw [ite_eq_right h1]
       by_cases h2 : k ≤ m
-      · rw [if_pos h2, S.divDiff_mul_of_divDiff_eq_zero hy, show m - k = 0 by omega, S.fallingBinomial_zero, S.divDiff_one, mul_zero]
-      · rw [if_neg h2, S.divDiff_zero]
+      · rw [ite_eq_left h2, S.divDiff_mul_of_divDiff_eq_zero hy, show m - k = 0 by omega, S.fallingBinomial_zero, S.divDiff_one, mul_zero]
+      · rw [ite_eq_right h2, S.divDiff_zero]
 
 lemma exists_sum_fallingBinomial_of_iterate_eq_zero {h : A} (hh : S.D h = 1) (n : ℕ) (hn : n ≤ p) (x : A) (hx : S.D^[n] x = 0) :
     ∃ z : ℕ → A, (∀ i, S.D (z i) = 0) ∧ x = ∑ i ∈ Finset.range n, z i * S.fallingBinomial h i := by
@@ -201,15 +202,15 @@ lemma exists_sum_fallingBinomial_of_iterate_eq_zero {h : A} (hh : S.D h = 1) (n 
     set y := S.D^[n] x with hydef
     have hy : S.D y = 0 := by rw [hydef, ← Function.iterate_succ_apply' S.D]; exact hx
     have hx' : S.D^[n] (x - y * S.fallingBinomial h n) = 0 := by
-      rw [S.iterate_divDiff_sub, S.iterate_divDiff_mul_fallingBinomial hh hy n (by omega), if_pos le_rfl, Nat.sub_self, S.fallingBinomial_zero,
+      rw [S.iterate_divDiff_sub, S.iterate_divDiff_mul_fallingBinomial hh hy n (by omega), ite_eq_left le_rfl, Nat.sub_self, S.fallingBinomial_zero,
         mul_one, ← hydef, sub_self]
     obtain ⟨z, hz, hsum⟩ := ih (by omega) _ hx'
     refine ⟨fun i => if i = n then y else z i, fun i => ?_, ?_⟩
     · dsimp only; split_ifs; exacts [hy, hz i]
-    · rw [Finset.sum_range_succ]; simp only [if_true]
+    · rw [Finset.sum_range_succ]; simp only [ite_true]
       have : ∑ i ∈ Finset.range n, (if i = n then y else z i) * S.fallingBinomial h i =
           ∑ i ∈ Finset.range n, z i * S.fallingBinomial h i :=
-        Finset.sum_congr rfl (fun i hi => by rw [if_neg (by simp at hi; omega)])
+        Finset.sum_congr rfl (fun i hi => by rw [ite_eq_right (by simp at hi; omega)])
       rw [this, ← hsum]; ring
 
 lemma exists_sum_fallingBinomial {h : A} (hh : S.D h = 1) (x : A) :
@@ -227,8 +228,8 @@ lemma coeffs_eq_zero_of_sum_mul_fallingBinomial_of_le {h : A} (hh : S.D h = 1) (
       rw [S.iterate_divDiff_sum, S.iterate_divDiff_zero, Finset.sum_range_succ] at this
       have h0 : ∑ i ∈ Finset.range n, S.D^[n] (z i * S.fallingBinomial h i) = 0 :=
         Finset.sum_eq_zero (fun i hi => by
-          simp at hi; rw [S.iterate_divDiff_mul_fallingBinomial hh (hz i) n (by omega), if_neg (by omega)])
-      rw [h0, zero_add, S.iterate_divDiff_mul_fallingBinomial hh (hz n) n (by omega), if_pos le_rfl, Nat.sub_self,
+          simp at hi; rw [S.iterate_divDiff_mul_fallingBinomial hh (hz i) n (by omega), ite_eq_right (by omega)])
+      rw [h0, zero_add, S.iterate_divDiff_mul_fallingBinomial hh (hz n) n (by omega), ite_eq_left le_rfl, Nat.sub_self,
         S.fallingBinomial_zero, mul_one] at this
       exact this
     intro i hi
@@ -245,6 +246,7 @@ end DividedDifferenceData
 namespace DividedDifferenceData
 variable {A : Type*} [CommRing A] {p : ℕ} (S : DividedDifferenceData A p) [hp : Fact p.Prime] [CharP A p]
 
+omit [CharP A p] hp in
 lemma divDiff_eq_zero_of_mul_eq_one {y a : A} (h : y * a = 1) (ha : S.D a = 0) : S.D y = 0 := by
   have h1 : S.T y * a = 1 := by rw [← S.endo_eq_self_of_divDiff_eq_zero ha, ← map_mul, h, map_one]
   have h2 : S.T y = y := by
@@ -261,9 +263,9 @@ lemma mem_of_divDiff_eq_zero {R : Set A} (hR : ∀ r ∈ R, S.D r = 0) {h : A} (
       · rw [S.divDiff_sub, hR _ (hr i), hx, sub_zero]
       · rw [S.divDiff_sub, hR _ (hr i), S.divDiff_zero, sub_zero]) (by
       simp only [sub_mul, Finset.sum_sub_distrib, ← hxr, ite_mul, zero_mul,
-        Finset.sum_ite_eq', Finset.mem_range, hp.out.pos, if_true, S.fallingBinomial_zero, mul_one, sub_self])
+        Finset.sum_ite_eq', Finset.mem_range, hp.out.pos, ite_true, S.fallingBinomial_zero, mul_one, sub_self])
     0 hp.out.pos
-  simp only [if_true, sub_eq_zero] at this
+  simp only [ite_true, sub_eq_zero] at this
   rw [← this]; exact hr 0
 
 end DividedDifferenceData

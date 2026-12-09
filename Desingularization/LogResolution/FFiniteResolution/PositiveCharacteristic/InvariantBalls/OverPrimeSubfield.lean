@@ -10,10 +10,14 @@ universe u
 section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
   [Algebra k Ω]
+omit [IsUltrametricDist Ω] in
 theorem mem_overPrimeSubfield {L : IntermediateField k Ω} {z : Ω} : z ∈ overPrimeSubfield L ↔ z ∈ L := Iff.rfl
+omit [IsUltrametricDist Ω] in
 theorem IsImageOf.eq_overPrimeSubfield_fieldRange {P : K →ₐ[k] Ω} {L : IntermediateField (PrimeField Ω) Ω} (h : IsImageOf P L) : L = overPrimeSubfield P.fieldRange :=
   IntermediateField.ext fun z => (h z).trans (AlgHom.mem_fieldRange (f := P)).symm
+omit [IsUltrametricDist Ω] in
 theorem isImageField_fieldRange (P : K →ₐ[k] Ω) : IsImageField P P.fieldRange := fun _ => AlgHom.mem_fieldRange
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_overPrimeSubfield (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) : adjoinTuple (overPrimeSubfield L) a = overPrimeSubfield (adjoinTuple L a) := by
   apply le_antisymm
   · refine sup_le (fun x hx => (le_sup_left : L ≤ adjoinTuple L a) hx) (IntermediateField.adjoin_le_iff.2 ?_)
@@ -77,11 +81,13 @@ theorem apply_eq_eval₂_of_approxRepresents {η : SeminormPoint k K} {P : K →
 end
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem imageIsThickOfBallInvariant : ImageIsThickOfBallInvariant k := by
   intro K _ _ Ω _ _ _ η P L hP hL hF
   obtain rfl := hL.eq_overPrimeSubfield_fieldRange
   exact Desingularization.LogResolution.ThickLocalUniformization.ChevalleyLemma.isThickOfInvariantUnderEtaleBall k η P _ hP (isImageField_fieldRange P) hF
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem embeddingExtendsToGaussExtension_of_isometric (h : IsometricEmbeddingExtendsToGauss k) : EmbeddingExtendsToGaussExtension k := by
   intro K K' _ _ _ _ Ω _ _ _ _ s η η' i v c P L u hP hL hV hG hc hu
   obtain rfl := hL.eq_overPrimeSubfield_fieldRange
@@ -109,6 +115,7 @@ theorem familyGivesAmbientFamily : FamilyGivesAmbientFamily k := by
     exact hgrp a' a'' hg Q₁.toRingHom Q₂.toRingHom Q₃.toRingHom ⟨j₁.toRingEquiv, h1⟩ ⟨j₂.toRingEquiv, h2⟩
       ⟨j₃.toRingEquiv, h3⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem torusMapsToTorus : TorusMapsToTorus k := by
   intro K _ _ Ω _ _ _ N j η P L a K₀ χ i₀ p e Φ hP hL ha ⟨l, h1, h2⟩ hr
   obtain rfl := hL.eq_overPrimeSubfield_fieldRange
@@ -118,9 +125,9 @@ theorem torusMapsToTorus : TorusMapsToTorus k := by
     simpa using apply_eq_eval₂_of_approxRepresents hP ha' e hr f (MvPolynomial.C f) (by rw [h1 f hf, MvPolynomial.coe_C])
   · split_ifs with h
     · have := apply_eq_eval₂_of_approxRepresents hP ha' e hr (χ i') (MvPolynomial.C (χ i') * (1 + MvPolynomial.X l))
-        (by rw [h2, if_pos h]; simp)
+        (by rw [h2, ite_eq_left h]; simp)
       rw [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_add, MvPolynomial.eval₂_C, MvPolynomial.eval₂_one,
         MvPolynomial.eval₂_X] at this
       exact this
-    · simpa using apply_eq_eval₂_of_approxRepresents hP ha' e hr (χ i') (MvPolynomial.C (χ i')) (by rw [h2, if_neg h, MvPolynomial.coe_C])
+    · simpa using apply_eq_eval₂_of_approxRepresents hP ha' e hr (χ i') (MvPolynomial.C (χ i')) (by rw [h2, ite_eq_right h, MvPolynomial.coe_C])
 end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer

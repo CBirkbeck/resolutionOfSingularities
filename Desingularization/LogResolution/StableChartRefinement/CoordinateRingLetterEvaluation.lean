@@ -17,7 +17,7 @@ theorem ringHom_eq_of_eq_axisRingCoordinate_of_norm_sub_le {L : IntermediateFiel
     (h1 : ∀ f, ‖ψ₁ f‖ ≤ 1) (ht : ∀ i, ψ₁ (axisRingCoordinate A i) = ψ₂ (axisRingCoordinate A i)) {θ : ℝ} (hθ : θ < 1) (hc : ∀ f, ‖ψ₁ f - ψ₂ f‖ ≤ θ) (f : axisSubalgebra A) :
     ψ₁ f = ψ₂ f := by
   have hq : ringExpChar Ω = p := by
-    haveI : ExpChar Ω p := ExpChar.prime hp.out
+    have : ExpChar Ω p := ExpChar.prime hp.out
     exact ringExpChar.eq Ω p
   have h0 : 0 ≤ θ := (norm_nonneg _).trans (hc 0)
   have key : ∀ n : ℕ, ∀ f, ‖ψ₁ f - ψ₂ f‖ ≤ θ ^ (n + 1) := by
@@ -73,7 +73,7 @@ theorem flowLetterEvalAtAdmissiblePoint : FlowLetterEvalAtAdmissiblePoint k Ω :
   have h12 : centerSubring C₁ ≤ centerSubring C₂ := fun _ hf => hT.le.1.1 hf
   have hS₂ : (A.Sg : Set Ω) ⊆ C₂.R := hSg.trans hT.le.1.1
   obtain ⟨p, hp, hch, hk⟩ := Desingularization.LogResolution.LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  haveI : CharP L p := (L.val : L →+* Ω).charP (L.val : L →+* Ω).injective p
+  have : CharP L p := (L.val : L →+* Ω).charP (L.val : L →+* Ω).injective p
   set π := Desingularization.HenselianFunctions.evalPoint π₂ (fun _ : Fin 1 => σ) with hπdef
   have hπC : ∀ x : centerSubring C₂, π (C x) = π₂ x := fun x => by simp [hπdef, Desingularization.HenselianFunctions.evalPoint]
   have hπX : π (X 0) = σ := by simp [hπdef, Desingularization.HenselianFunctions.evalPoint]
@@ -143,7 +143,7 @@ theorem flowLetterEvalAtAdmissiblePoint : FlowLetterEvalAtAdmissiblePoint k Ω :
       rw [← hzν, map_mul]
       rw [mul_assoc (P (zν : L))]
       rfl
-    have key := IsPresentedFunction.eq_of_eq_at_gaussPoint p (g := groundIn ℓ.gr (centerSubring C₂)) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isThickPBasisRing_comap_chartRing p hk C₂ hF) (P : L →+* Ω) hP s₀ ν hν0 (C₂.valuation_le_one ν.2) hs₀
+    have key := IsPresentedFunction.eq_of_eq_at_gaussPoint p (g := groundIn ℓ.gr (centerSubring C₂)) (Desingularization.LogResolution.LocalUniformizationCharts.isThickPBasisRing_comap_chartRing p hk C₂ hF) (P : L →+* Ω) hP s₀ ν hν0 (C₂.valuation_le_one ν.2) hs₀
       (f := fun π' => T π' t1) (f' := fun π' => π' q)
       ⟨_, hT.hf t1 (Subring.inclusion h12 t1) rfl⟩ ⟨q, IsPresentedFunction.const q⟩ h0 π hadm
     rw [hψ₁]

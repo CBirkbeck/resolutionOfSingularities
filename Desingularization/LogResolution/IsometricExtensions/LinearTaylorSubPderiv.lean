@@ -7,9 +7,12 @@ namespace Desingularization.LogResolution.FiberSystems.QuotientPolydiscHomogenei
 section
 variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [IsUltrametricDist P] in
 lemma mem_boundedSubalgebra_of_hasBoundedCoeffs {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : f ∈ G.O := (G.O_eq f).2 hf
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_of_mem_boundedSubalgebra (g : G.O) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := (G.O_eq _).1 g.2
 
+omit [IsUltrametricDist P] in
 lemma formalPartialDeriv_X (b m : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = if b = m then 1 else 0 := by
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, pderiv_X]; split_ifs <;> simp_all
@@ -68,7 +71,7 @@ lemma linearTaylorSubPderiv_pow_char [hp : Fact p.Prime] [CharP P p] (b : Fin j)
 
 lemma linearTaylorSubPderiv_coordinate (b m : Fin j) : linearTaylorSubPderiv G b (G.u m) = 0 := by
   classical
-  rw [linearTaylorSubPderiv_apply, G.taylor_coordinate, map_add, coeff_C, if_neg (by simp [Finsupp.single_eq_zero]), zero_add, coeff_X]
+  rw [linearTaylorSubPderiv_apply, G.taylor_coordinate, map_add, coeff_C, ite_eq_right (by simp [Finsupp.single_eq_zero]), zero_add, coeff_X]
   have : (⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b ((G.u m : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), mem_boundedSubalgebra_of_hasBoundedCoeffs G (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hasBoundedCoeffs_of_mem_boundedSubalgebra G (G.u m)) b)⟩ : G.O) =
       if b = m then 1 else 0 := by
     apply Subtype.ext
@@ -77,7 +80,7 @@ lemma linearTaylorSubPderiv_coordinate (b m : Fin j) : linearTaylorSubPderiv G b
   rw [this]
   by_cases h : b = m
   · subst h; simp
-  · rw [if_neg h, if_neg (by rw [Finsupp.single_left_inj one_ne_zero]; exact h)]; simp
+  · rw [ite_eq_right h, ite_eq_right (by rw [Finsupp.single_left_inj one_ne_zero]; exact h)]; simp
 
 theorem coeff_single_one_taylor_toGaussField [hp : Fact p.Prime] [CharP P p] [PerfectRing P p] {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f)
     (b : Fin j) : coeff (Finsupp.single b 1) (G.taylor (toGaussField G f hf)) = toGaussField G (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv hf b) := by

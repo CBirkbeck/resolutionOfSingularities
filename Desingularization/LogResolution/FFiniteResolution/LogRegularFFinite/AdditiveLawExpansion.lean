@@ -152,9 +152,9 @@ theorem flatten_C_X (j : σ) : flatten (C (X j) : MvPowerSeries σ' (MvPowerSeri
       · rw [h2]; ext x; simp
   by_cases h2 : (sumFinsuppEquiv σ σ' d).2 = 0
   · by_cases h1 : (sumFinsuppEquiv σ σ' d).1 = Finsupp.single j 1
-    · rw [if_pos h2, coeff_X, if_pos h1, if_pos (key.2 ⟨h1, h2⟩)]
-    · rw [if_pos h2, coeff_X, if_neg h1, if_neg (fun h => h1 (key.1 h).1)]
-  · rw [if_neg h2, map_zero, if_neg (fun h => h2 (key.1 h).2)]
+    · rw [ite_eq_left h2, coeff_X, ite_eq_left h1, ite_eq_left (key.2 ⟨h1, h2⟩)]
+    · rw [ite_eq_left h2, coeff_X, ite_eq_right h1, ite_eq_right (fun h => h1 (key.1 h).1)]
+  · rw [ite_eq_right h2, map_zero, ite_eq_right (fun h => h2 (key.1 h).2)]
 
 theorem flatten_X (i : σ') : flatten (X i : MvPowerSeries σ' (MvPowerSeries σ A)) = X (Sum.inr i) := by
   classical
@@ -168,13 +168,13 @@ theorem flatten_X (i : σ') : flatten (X i : MvPowerSeries σ' (MvPowerSeries σ
     · rintro ⟨h1, h2⟩
       apply (sumFinsuppEquiv σ σ').injective
       refine Prod.ext ?_ ?_
-      · rw [h1]; ext x; simp [Finsupp.single_apply]
+      · rw [h1]; ext x; simp
       · rw [h2]; ext x; simp [Finsupp.single_apply]
   by_cases h2 : (sumFinsuppEquiv σ σ' d).2 = Finsupp.single i 1
   · by_cases h1 : (sumFinsuppEquiv σ σ' d).1 = 0
-    · rw [if_pos h2, coeff_one, if_pos h1, if_pos (key.2 ⟨h1, h2⟩)]
-    · rw [if_pos h2, coeff_one, if_neg h1, if_neg (fun h => h1 (key.1 h).1)]
-  · rw [if_neg h2, map_zero, if_neg (fun h => h2 (key.1 h).2)]
+    · rw [ite_eq_left h2, coeff_one, ite_eq_left h1, ite_eq_left (key.2 ⟨h1, h2⟩)]
+    · rw [ite_eq_left h2, coeff_one, ite_eq_right h1, ite_eq_right (fun h => h1 (key.1 h).1)]
+  · rw [ite_eq_right h2, map_zero, ite_eq_right (fun h => h2 (key.1 h).2)]
 
 end
 

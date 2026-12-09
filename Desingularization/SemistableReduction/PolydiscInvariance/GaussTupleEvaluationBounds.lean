@@ -57,7 +57,7 @@ theorem exists_toFun_coeff_le_toFun_coeff_eval₂ (Q : MvPolynomial σ K) (d : �
   obtain ⟨d₀, hmin⟩ := Finset.exists_minimal (s := S') ⟨d₁, Finset.mem_filter.2 ⟨hd₁, rfl⟩⟩
   have hd₀ := Finset.mem_filter.1 hmin.1
   refine ⟨d₀, (hle d).trans (le_of_eq ?_)⟩
-  rw [coeff_eval₂_X, ← Finset.add_sum_erase _ _ hd₀.1, if_pos le_rfl, tsub_self,
+  rw [coeff_eval₂_X, ← Finset.add_sum_erase _ _ hd₀.1, ite_eq_left le_rfl, tsub_self,
     coeff_zero_eq_constantCoeff_apply, hτ0, toFun_eq_norm hP, map_add]
   have hrest : ‖P (∑ x ∈ Q.support.erase d₀, if x ≤ d₀ then coeff (d₀ - x) (τ' (Q.coeff x)) else 0)‖ < M := by
     rw [map_sum]
@@ -111,7 +111,7 @@ theorem toFun_coeff_le_norm_eval₂ (hP : IsIsometricEmbedding η P) {L : Interm
 theorem norm_eq_one_of_isGaussTuple {L : IntermediateField k Ω} (hg : IsGaussTuple (normValuation Ω) L.val a 1) (i : Fin N) : ‖a i‖ = 1 := by
   have := hg.1 i
   simp only [NormedField.valuation_apply, Pi.one_apply] at this
-  rw [← coe_nnnorm, this, NNReal.coe_one]
+  rw [← coe_nnNorm, this, NNReal.coe_one]
 end
 
 end Desingularization.SemistableReduction.CubeTranslations.GaussNormIsometries

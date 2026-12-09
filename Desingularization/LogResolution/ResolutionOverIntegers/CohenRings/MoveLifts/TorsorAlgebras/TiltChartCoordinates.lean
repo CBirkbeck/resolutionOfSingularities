@@ -27,7 +27,7 @@ theorem coord_sub_coord_not_mem_span_definingEquation {n : ℕ} {S : Type w} [Co
   have hδt : ∀ l, δ (C.coord l) = if l = ls then 1 else 0 := fun l => C.partialDerivation_coord hp ls l
   have hδx : φ0 (δ (∏ i, C.coord i ^ C.α i)) = 0 := by
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ l0), Derivation.leibniz, Derivation.leibniz_pow, hδt,
-      if_neg (Ne.symm hls0)]
+      ite_eq_right (Ne.symm hls0)]
     simp [ht0, hα]
   have hFF : φ0 (C.definingEquation p) = 0 := by
     simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.definingEquation, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, map_sub, map_mul, map_natCast, hpk]
@@ -41,8 +41,8 @@ theorem coord_sub_coord_not_mem_span_definingEquation {n : ℕ} {S : Type w} [Co
     rw [← hc, Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, hFF, hδFF]; ring
   rw [map_sub, hδt, hδt] at h0
   rcases hls with h | h
-  · rw [if_pos h.symm, if_neg (fun h' => hne (h'.trans h).symm)] at h0; simp at h0
-  · rw [if_neg (fun h' => hne (h'.trans h)), if_pos h.symm] at h0; simp at h0
+  · rw [ite_eq_left h.symm, ite_eq_right (fun h' => hne (h'.trans h).symm)] at h0; simp at h0
+  · rw [ite_eq_right (fun h' => hne (h'.trans h)), ite_eq_left h.symm] at h0; simp at h0
 
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K]

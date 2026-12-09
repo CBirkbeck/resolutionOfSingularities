@@ -13,6 +13,7 @@ namespace MonomialIdealPow
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem isCentredAt_of_dominates {w : LocalSeminorm Λ K} {R R' : Subalgebra Λ K} (hc : w.IsCentredAt R) (hd : Dominates R R') :
     w.IsCentredAt R' := by
   refine ⟨le_trans hd.1 hc.1, fun f hf => ⟨(hc.2 f (hd.1 hf)).1, ?_⟩⟩
@@ -24,6 +25,7 @@ theorem isCentredAt_of_dominates {w : LocalSeminorm Λ K} {R R' : Subalgebra Λ 
     have hn : f ∈ nonUnitsIn R' := ⟨hf, h⟩
     exact (hd.2 hn).2 hu
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_pow_subset_of_mem {R : Subalgebra Λ K} {x y : K} (h : x ∈ spanIn R {y}) (n : ℕ) :
     spanIn R {x ^ n} ⊆ spanIn R {y ^ n} := by
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 h
@@ -33,12 +35,14 @@ theorem spanIn_pow_subset_of_mem {R : Subalgebra Λ K} {x y : K} (h : x ∈ span
   rw [mul_pow]
   exact CoherentIdeal.mul_mem_spanIn (pow_mem a.2 n) (CoherentIdeal.subset_spanIn R _ rfl)
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_pow_eq_of_spanIn_eq {R : Subalgebra Λ K} {x y : K} (h : spanIn R {x} = spanIn R {y}) (n : ℕ) :
     spanIn R {x ^ n} = spanIn R {y ^ n} := by
   apply Set.Subset.antisymm
   · exact spanIn_pow_subset_of_mem (h ▸ CoherentIdeal.subset_spanIn R _ rfl) n
   · exact spanIn_pow_subset_of_mem (h.symm ▸ CoherentIdeal.subset_spanIn R _ rfl) n
 
+omit [FaithfulSMul Λ K] in
 theorem mem_boundaryMonoid_of_eq_spanIn_pow {π : IdealSheaf Λ K} {R : Subalgebra Λ K} {T : K} {r₀ : ℕ} (hr : 0 < r₀) (hT : T ∈ R) (hT0 : T ≠ 0)
     (e : π R = spanIn R {T ^ r₀}) : T ∈ boundaryMonoid π R ∧ T ^ r₀ ∈ boundaryMonoid π R := by
   have hsub : spanIn R {T ^ r₀} ⊆ (R : Set K) :=
@@ -56,6 +60,7 @@ theorem mem_boundaryMonoid_of_eq_spanIn_pow {π : IdealSheaf Λ K} {R : Subalgeb
     rw [e] at hx
     exact ⟨hsub hx, 1, by rw [pow_one]; exact hx⟩
 
+omit [FaithfulSMul Λ K] in
 theorem isMonomialIdealAt_of_eq_spanIn_pow {π : IdealSheaf Λ K} {R : Subalgebra Λ K} {T : K} {r₀ : ℕ} (hr : 0 < r₀) (hT : T ∈ R) (hT0 : T ≠ 0)
     (e : π R = spanIn R {T ^ r₀}) : IsMonomialIdealAt π π R := by
   unfold IsMonomialIdealAt

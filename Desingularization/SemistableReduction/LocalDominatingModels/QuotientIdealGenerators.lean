@@ -8,7 +8,7 @@ universe u
 namespace ExistsModelOnAnnulusOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
-theorem pow_mul_pow_eq_of_radius_iff {Λ na nb v1 v2 : ℝ} {M Nr : ℕ} (hM : 0 < M) (hNr : 0 < Nr) (hnb : 0 < nb) (hna : 0 ≤ na)
+theorem pow_mul_pow_eq_of_radius_iff {Λ na nb v1 v2 : ℝ} {M Nr : ℕ} (_ : 0 < M) (hNr : 0 < Nr) (_ : 0 < nb) (_ : 0 ≤ na)
     (hv2 : 0 < v2) (hv1 : 0 ≤ v1) (h12 : v1 ≤ v2) (hΛ0 : 0 ≤ Λ) (hΛ1 : Λ ≤ 1) (hΛ : Λ ^ M * nb = na)
     (hiff : ∀ r : ℝ, 0 ≤ r → r ≤ 1 → (r ≤ Λ ↔ r ^ Nr * v2 ≤ v1)) : nb ^ Nr * v1 ^ M = na ^ Nr * v2 ^ M := by
   set q := v1 / v2 with hq
@@ -33,6 +33,7 @@ namespace InductionData
 variable {A : LocalizedFrame k} {t W : Desingularization.LogRegularModels.IdealSheaf k A.K} (D : InductionData A t W)
 
 set_option maxHeartbeats 1000000 in
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isMonomialGenerators_quotientIdeal (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (ht : A.IsStable t) (hW : A.IsStable W) {u : D.B.Point}
     (hu : u ∈ D.B.F.tube D.B.space) {z : A.Point} (hz : IsRestriction D.i u z) (hrho : A.HasTaylorRadiusFormula t W z) (hsee : A.ModelBoundsTaylorNorm t A.unitIdeal z)
     {ys y' x3 : Subalgebra k D.B.K} (hys : IsCenterOnNormalizedBlowup D.B.F D.s u ys) (gys : Desingularization.LogRegularModels.IsLogRegular D.B.uniformizerIdeal ys) (hy' : IsCenterOnNormalizedBlowup D.B.F D.s' u y')

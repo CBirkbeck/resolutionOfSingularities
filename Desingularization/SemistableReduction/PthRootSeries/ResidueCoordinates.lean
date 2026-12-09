@@ -58,7 +58,7 @@ theorem existsResidueCoordinates : ExistsResidueCoordinates.{u} := by
     rw [Desingularization.NilpotentDerivations.Reduction.coeff_reduction hbI] at this
     have h2 : coeff I (algebraMap (Desingularization.NilpotentDerivations.Reduction.residueField Q) L bb) = 0 := by
       show coeff I (C bb : L) = 0
-      rw [coeff_C, if_neg hI0]
+      rw [coeff_C, ite_eq_right hI0]
     rw [h2] at this
     exact (Desingularization.NilpotentDerivations.Reduction.residue_ne_zero_iff _).2 hI1 this
   have hw := Desingularization.NilpotentDerivations.Reduction.algebraicIndependent_cons_of_algHom τb Y (Desingularization.NilpotentDerivations.Reduction.reduction (R b₀)) bb hβ hne hY

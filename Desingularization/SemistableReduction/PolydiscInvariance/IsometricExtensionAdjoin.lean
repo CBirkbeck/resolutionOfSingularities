@@ -7,6 +7,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {Ω : Type u} [NormedF
   [Algebra k Ω]
 
 open scoped IntermediateField.algebraAdjoinAdjoin in
+omit [IsUltrametricDist Ω] in
 theorem exists_isometric_extension_adjoin (R : Subalgebra k Ω) (φ : R →ₐ[k] Ω) (hφ : ∀ x, ‖φ x‖ = ‖(x : Ω)‖) :
     ∃ σ' : IntermediateField.adjoin k (R : Set Ω) →ₐ[k] Ω, (∀ z, ‖σ' z‖ = ‖(z : Ω)‖) ∧
       ∀ x (hx : x ∈ R), σ' ⟨x, IntermediateField.subset_adjoin k _ hx⟩ = φ ⟨x, hx⟩ := by

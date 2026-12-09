@@ -32,14 +32,17 @@ def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
     (∀ m, coordinateMonomial (K' := K') c (e m) * laurentMonomial X'.v d ∈ toricChart c.A (E : Set K')) ∧
     f = ∑ m, chartElement c (s m) * coordinateMonomial (K' := K') c (e m) * laurentMonomial X'.v d
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.chartElement_mem_away_toricChart {c : ZariskiChart p F₀.π F₀.X} (E : Set K') (f : K') (s : c.A) :
     chartElement (K' := K') c s ∈ away (toricChart c.A E) f :=
   GradingProperties.le_away _ _ (chartElement_mem_toricChart E s)
 
+omit [FaithfulSMul k K] [Fact (Nat.Prime p)] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.algebraMap_mem_away_toricChart {c : ZariskiChart p F₀.π F₀.X} (E : Set K') (f : K') {a : K} (ha : a ∈ c.A) :
     algebraMap K K' a ∈ away (toricChart c.A E) f :=
   GradingProperties.le_away _ _ (algebraMap_mem_toricChart ha)
 
+omit [FaithfulSMul k K] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.StableNormOnToricChart.pos_and_isUnitIn_logCoords_of_mem_tube (hM : ModelProperties k) {c : ZariskiChart p F₀.π F₀.X} {E : Finset K'} {f : K'}
     (hAX : spec (away (toricChart c.A (E : Set K')) f) ⊆ X'.F.X)
     (hpi : ∀ w ∈ X'.F.tube (spec (away (toricChart c.A (E : Set K')) f)),

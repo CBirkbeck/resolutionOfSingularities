@@ -77,7 +77,7 @@ theorem localPrincipalizationOrCube_of_existsStableChart {k : Type u} [Field k] 
       (IntermediateField.adjoin k (A.F.G.pc 0 : Set A.K)).val.toRingHom.injective
     have hlt : Algebra.trdeg k (IntermediateField.adjoin k (A.F.G.pc 0 : Set A.K)) < Cardinal.aleph0 :=
       lt_of_le_of_lt h1 (by
-        haveI := Desingularization.LogResolution.FFiniteRings.PDegree.essFiniteType_of_fg_of_isFractionSubalgebra hsetup.fg hsetup.frac
+        have := Desingularization.LogResolution.FFiniteRings.PDegree.essFiniteType_of_fg_of_isFractionSubalgebra hsetup.fg hsetup.frac
         exact trdeg_lt_aleph0 k A.K)
     have hn' : (Algebra.trdeg k (IntermediateField.adjoin k (A.F.G.pc 0 : Set A.K))).toNat ≤ n := hn
     rw [← Cardinal.cast_toNat_of_lt_aleph0 hlt]
@@ -93,7 +93,7 @@ theorem localPrincipalizationOrCube_of_existsStableChart {k : Type u} [Field k] 
   obtain ⟨s, N, c, hN0, hc, hK⟩ := hStableChart _ χ η O R (List.ofFn t ++ (A.c.tor :: l')) hsetup htr hfb p hp0 hvp
   refine Or.inr ⟨s, N, c, hN0, fun a => ⟨?_, (hc a).2⟩, ?_⟩
   · have h1 : Real.exp (-(N : ℝ)) = η.v p ^ N := by
-      rw [hvp1, ← Real.exp_nat_mul]; congr 1; ring
+      rw [hvp1, ← Real.exp_natCast_mul]; congr 1; ring
     rw [h1]; exact (hc a).1
   · intro B i ι _ v e hcube
     exact exists_isStable_of_isCube hB hI hN hPt hM hVr hChF hG hGC hCC hRho hGaussPointExistsUnique hGaussPointSeparation hFL hTC hKM A w hw η hη hηR hηt J hJ

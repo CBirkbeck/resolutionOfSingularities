@@ -31,7 +31,7 @@ theorem colon_colon_eq_self_of_le {R : Type u} [CommRing R] (P I : Ideal R) (h :
 
 theorem colon_colon_eq_top_of_not_le {R : Type u} [CommRing R] (P I : Ideal R) (hP : P.IsPrime) (h : ¬ I ≤ P) :
     P.colon ((P.colon (I : Set R) : Ideal R) : Set R) = ⊤ := by
-  obtain ⟨i, hi, hiP⟩ := SetLike.not_le_iff_exists.1 h
+  obtain ⟨i, hi, hiP⟩ := IsConcreteLE.not_le_iff_exists.1 h
   rw [Ideal.eq_top_iff_one]
   refine Submodule.mem_colon.2 fun y hy => ?_
   rw [one_smul]
@@ -111,8 +111,8 @@ theorem existsPrincipalTransform : ExistsPrincipalTransform.{u} := by
   refine ⟨H', fun x' => ?_, ?_⟩
   · rw [hH', InvertibleStalkIdeal.stalkIdeal_mul]
     by_cases h : stalkIdeal H (f.base x') ≤ stalkIdeal C (f.base x')
-    · rw [if_pos h, hpos x' h]
-    · rw [if_neg h, hneg x' h]
+    · rw [ite_eq_left h, hpos x' h]
+    · rw [ite_eq_right h, hneg x' h]
   · have h1 := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.BlowupCompIsBlowup.isLocallyGeneratedByNonZeroDivisor_comap_of_isBlowupAlongIdealSheaf hf hH
     rw [hH'] at h1
     exact Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure.LocallyPrincipalLift.isLocallyPrincipalNonZeroDivisor_right_of_mul h1

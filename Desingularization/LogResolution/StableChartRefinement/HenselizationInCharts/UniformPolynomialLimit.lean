@@ -43,8 +43,8 @@ theorem exists_taylorDatum (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [Ch
   rw [h1, map_add, MvPowerSeries.coeff_X, MvPowerSeries.algebraMap_apply, MvPowerSeries.coeff_C]
   by_cases h0 : n = 0
   · subst h0
-    rw [if_pos rfl, if_pos rfl, if_neg (Finsupp.single_ne_zero.2 one_ne_zero).symm]; simp
-  · rw [if_neg h0, if_neg h0, zero_add]
+    rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero).symm]; simp
+  · rw [ite_eq_right h0, ite_eq_right h0, zero_add]
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   {K L : IntermediateField k Ω} {m : ℕ} {z : Fin m → Ω}
@@ -57,6 +57,7 @@ def algHomOfRingHom (P : L →+* Ω) : L →ₐ[k] Ω :=
       obtain rfl := (algebraMap k Ω).injective h2
       exact (bot_le : (⊥ : Subfield k) ≤ (P.comp (algebraMap k L)).eqLocusField (algebraMap k Ω)) h1 }
 
+omit [IsUltrametricDist Ω] in
 theorem algHomOfRingHom_coe (P : L →ₐ[k] Ω) : algHomOfRingHom hk (P : L →+* Ω) = P := rfl
 
 abbrev algebraOfSubfieldLE (g : Subfield Ω) (L : IntermediateField k Ω) (h : ∀ c ∈ g, c ∈ L) : Algebra g L :=
@@ -66,21 +67,21 @@ include hk in
 theorem adjoinTuple_of_isAffineModel {g : Subfield Ω} {A : Subalgebra k Ω} (hA : IsAffineModel g (normValuation Ω) K A) (hL : L = adjoinTuple K z) (h : ∀ c ∈ g, c ∈ L) :
     letI := algebraOfSubfieldLE g L h; Algebra.EssFiniteType g L := by
   classical
-  letI := algebraOfSubfieldLE g L h
-  obtain ⟨S, hS⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.exists_overGround_eq_adjoin_finset hk hA
+  let := algebraOfSubfieldLE g L h
+  obtain ⟨S, hS⟩ := Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.exists_overGround_eq_adjoin_finset hk hA
   let T : Finset Ω := S ∪ Finset.univ.image z
   let D := IntermediateField.adjoin g (T : Set Ω)
-  haveI : Algebra.EssFiniteType g D := IntermediateField.essFiniteType_iff.2 ⟨T, rfl⟩
+  have : Algebra.EssFiniteType g D := IntermediateField.essFiniteType_iff.2 ⟨T, rfl⟩
   have hSK : ∀ x ∈ S, x ∈ K := fun x hx =>
-    (show x ∈ Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.overGround g K _ from hS ▸ IntermediateField.subset_adjoin g _ hx)
-  have h1 : D ≤ Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.overGround g L h := IntermediateField.adjoin_le_iff.2 fun x hx => by
+    (show x ∈ Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.overGround g K _ from hS ▸ IntermediateField.subset_adjoin g _ hx)
+  have h1 : D ≤ Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.overGround g L h := IntermediateField.adjoin_le_iff.2 fun x hx => by
     rcases Finset.mem_union.1 hx with hx | hx
     · exact le_of_eq_adjoinTuple hL (hSK x hx)
     · obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hx; exact mem_of_eq_adjoinTuple hL i
   have h2 : L ≤ D.toSubfield.toIntermediateField fun c => D.algebraMap_mem ⟨_, (bot_le : (⊥ : Subfield Ω) ≤ g) (hk c)⟩ := by
     rw [hL]
     refine sup_le (fun x hx => ?_) (IntermediateField.adjoin_le_iff.2 ?_)
-    · have : x ∈ IntermediateField.adjoin g (S : Set Ω) := hS ▸ (show x ∈ Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.overGround g K _ from hx)
+    · have : x ∈ IntermediateField.adjoin g (S : Set Ω) := hS ▸ (show x ∈ Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.overGround g K _ from hx)
       exact IntermediateField.adjoin.mono g _ _ (by simp [T]) this
     · rintro _ ⟨i, rfl⟩; exact IntermediateField.subset_adjoin g _ (by simp [T])
   let φ : D →ₐ[g] L :=
@@ -88,6 +89,7 @@ theorem adjoinTuple_of_isAffineModel {g : Subfield Ω} {A : Subalgebra k Ω} (hA
       map_add' := fun _ _ => rfl, commutes' := fun _ => rfl }
   exact Algebra.EssFiniteType.of_surjective φ fun y => ⟨⟨y, h2 y.2⟩, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem mk_adjoinTuple_lt {c : Cardinal.{u}} (hc : ℵ₀ < c) (hK : #K < c) (hL : L = adjoinTuple K z) : #L < c := by
   choose F G _ e using exists_eq_aevalTuple_div hL
   have h1 : #L ≤ #(MvPolynomial (Fin m) K × MvPolynomial (Fin m) K) :=
@@ -111,7 +113,7 @@ omit [PerfectField k] [CompleteSpace Ω] in
 theorem preservesValuation_of_isIsometricPolydiscPoint {P : L →+* Ω} {s : Fin 1 → Ω} (g : IsIsometricPolydiscPoint (Desingularization.restrict (normValuation Ω) L) P s) :
     PreservesValuation (normValuation Ω) (algHomOfRingHom hk P) ∧ ‖(σ : Ω) * s 0‖ ≤ 1 :=
   ⟨fun f => NNReal.eq (g.1 f), by
-    rw [norm_mul]; exact mul_le_one₀ (IsUltrametricDist.norm_intCast_le_one Ω σ) (norm_nonneg _) (g.2 0)⟩
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_intCast_le_one Ω σ)).trans (g.2 0)⟩
 
 include p hR h0 hr hG hB hK in
 theorem isUniformPolynomialLimit_inclusion_and_gradedTrivial (f : K) : IsUniformPolynomialLimit (Desingularization.restrict (normValuation Ω) L) (shiftActionRingHom hk C j r hL i₀ σ) (inclusion (le_of_eq_adjoinTuple hL) f) ∧

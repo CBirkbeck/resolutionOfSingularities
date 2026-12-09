@@ -13,6 +13,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S S' : Scheme.{u}}
   [IsIntegral S] [IsIntegral S']
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_mem_point (M : FunctionFieldModel S k K) (x : S) (a : S.presheaf.stalk x) : stalkToField M x a ∈ M.point x :=
   (mem_point M).mpr ⟨a, rfl⟩
 
@@ -31,6 +32,7 @@ theorem spanIn_subset_nonUnitsIn (hB : ChartAxioms k) (M : FunctionFieldModel S 
   rw [← hB.nonU_add (hB.loc_iff.2 (StrictNormalCrossings.isLocalRing_point M x))]
   exact Submodule.span_mono hT
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 := ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 
 theorem exists_specializes_isDVRSubalgebra_of_prime [IsNoetherianRing k] (hB : ChartAxioms k) (M : FunctionFieldModel S k K) (hvar : IsNormalVariety M.pointSpace) (x : S)
@@ -57,8 +59,8 @@ theorem exists_specializes_isDVRSubalgebra_of_prime [IsNoetherianRing k] (hB : C
   rw [hy]
   have hz0 : (z : K) ≠ 0 := fun h => hz.ne_zero (Subtype.ext h)
   have hznu : ¬ IsUnitIn RQ (z : K) := fun hu => (hunit _).1 hu hzQ
-  haveI : IsNoetherianRing RQ := by rw [← hy]; exact Desingularization.LogResolution.ExistenceOfResolution.WittVectorBase.QuasiProjectiveModels.LocallyNoetherianModel.isNoetherianRing_point M y
-  haveI := hRQloc
+  have : IsNoetherianRing RQ := by rw [← hy]; exact Desingularization.LogResolution.ExistenceOfResolution.WittVectorBase.QuasiProjectiveModels.LocallyNoetherianModel.isNoetherianRing_point M y
+  have := hRQloc
   have hzm : (⟨z, hRle z.2⟩ : RQ) ∈ maximalIdeal RQ := by
     rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
     exact fun hu => hznu ((hB.isU_iff _).2 hu)
@@ -82,7 +84,7 @@ theorem exists_specializes_isDVRSubalgebra_of_prime [IsNoetherianRing k] (hB : C
       ring
     · exact (Ideal.span_singleton_le_iff_mem _).2 hzm
   have hval : ValuationRing RQ := ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain RQ).out 5 2).1 hmax
-  haveI : IsFractionRing RQ K := by rw [← hy]; exact isFractionRing_point M U.2 hyU
+  have : IsFractionRing RQ K := by rw [← hy]; exact isFractionRing_point M U.2 hyU
   refine ⟨fun t => ?_, inferInstance, ⟨(z : K)⁻¹, fun h => hznu ⟨hRle z.2, hz0, h⟩⟩⟩
   rcases ValuationRing.isInteger_or_isInteger RQ t with ⟨r, hr⟩ | ⟨r, hr⟩
   · left; rw [← hr]; exact r.2
@@ -104,15 +106,18 @@ variable (M : FunctionFieldModel S k K) (M' : FunctionFieldModel S' k K) (ν : S
   (hoff : ∀ w, (1 : K) ∈ pullback M.pointSpace (M.closedSubsetIdeal Z) (M'.point w) → M'.point w ∈ M.pointSpace)
 include hdom
 
+omit [FaithfulSMul k K] in
 theorem one_mem_pullback_of_base_not_mem (w : S') (h : ν.base w ∉ Z) : (1 : K) ∈ pullback M.pointSpace (M.closedSubsetIdeal Z) (M'.point w) :=
   Submodule.subset_span ⟨_, ⟨ν.base w, rfl⟩, hdom w, one_mem_closedSubsetIdeal_of_not_mem M Z _ h⟩
 
+omit [FaithfulSMul k K] in
 theorem eq_base_of_point_eq (w : S') (y : S) (hy : M.point y = M'.point w) : y = ν.base w :=
   dominatesUniquePoint_of_valuationRingDominatesUniquePoint k (valuationRingDominatesUniquePoint k) K S M (M'.point w) y (ν.base w) (pointIsLocal k K S' M' w)
     (by rw [hy]; exact ⟨le_rfl, subset_rfl⟩) (hdom w)
 
 include hoff
 
+omit [FaithfulSMul k K] in
 theorem point_eq_of_base_not_mem (w : S') (h : ν.base w ∉ Z) : M'.point w = M.point (ν.base w) := by
   obtain ⟨y, hy⟩ := hoff w (one_mem_pullback_of_base_not_mem M M' ν Z hdom w h)
   rw [← eq_base_of_point_eq M M' ν hdom w y hy, hy]
@@ -125,16 +130,17 @@ theorem base_not_mem_of_one_mem_pullback (w : S') (h : (1 : K) ∈ pullback M.po
 
 end
 
+omit [FaithfulSMul k K] in
 theorem exists_regularParameterSystem_of_isSncAt [IsNoetherianRing k] (M : FunctionFieldModel S k K) (π : IdealSheaf k K) (w : S) (hS : IsSncAt π (M.point w)) :
     IsRegularLocalRing (S.presheaf.stalk w) ∧ ∃ (n : ℕ) (r : Fin n → S.presheaf.stalk w),
       Desingularization.LogResolution.CharZeroEmbeddedResolution.IsRegularParameterSystem (S.presheaf.stalk w) n r ∧ (∀ j, Prime (r j)) ∧
       ∃ (J : Finset (Fin n)) (N : ℕ), stalkToField M w ((∏ j ∈ J, r j) ^ N) ∈ spanIn (M.point w) (π (M.point w)) := by
   obtain ⟨C, hS⟩ := hS
-  haveI := StrictNormalCrossings.isLocalRing_point M w
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.WittVectorBase.QuasiProjectiveModels.LocallyNoetherianModel.isNoetherianRing_point M w
+  have := StrictNormalCrossings.isLocalRing_point M w
+  have := Desingularization.LogResolution.ExistenceOfResolution.WittVectorBase.QuasiProjectiveModels.LocallyNoetherianModel.isNoetherianRing_point M w
   have hreg : IsRegularLocalRing (M.point w) :=
-    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS)) (MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS) (MonomialDegreeIdeal.span_maximalIdealGenerators C hS) C.dim
-  haveI hreg' : IsRegularLocalRing (S.presheaf.stalk w) := IsRegularLocalRing.of_ringEquiv (stalkEquivPoint M w).symm
+    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS)) (MonomialDegreeIdeal.span_maximalIdealGenerators C hS) C.dim
+  have hreg' : IsRegularLocalRing (S.presheaf.stalk w) := IsRegularLocalRing.of_ringEquiv (stalkEquivPoint M w).symm
   set se := stalkEquivPoint M w with hse
   set z := MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS) with hz
   let r : Fin (C.r + C.c) → S.presheaf.stalk w := fun i => se.symm (z (finSumFinEquiv.symm i))

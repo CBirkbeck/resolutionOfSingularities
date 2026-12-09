@@ -17,7 +17,7 @@ theorem isRegularLocalRing_quotient_of_fiber {A B : Type u} [CommRing A] [CommRi
   let Q' := Q.comap (algebraMap B (B ⊗[A] P.ResidueField))
   have hQ' : Q'.comap (algebraMap A B) = P := FiberLocalization.comap_comap_algebraMap_eq P Q
   let φ := FiberLocalization.tensorResidueFieldToLocalizationQuotient P Q' hQ'
-  letI : Algebra (B ⊗[A] P.ResidueField) (Localization.AtPrime Q' ⧸
+  let : Algebra (B ⊗[A] P.ResidueField) (Localization.AtPrime Q' ⧸
       P.map ((algebraMap B (Localization.AtPrime Q')).comp (algebraMap A B))) := φ.toRingHom.toAlgebra
   have hker : ∀ z ∈ P.map (algebraMap A B), algebraMap B (B ⊗[A] P.ResidueField) z = 0 := by
     intro z hz

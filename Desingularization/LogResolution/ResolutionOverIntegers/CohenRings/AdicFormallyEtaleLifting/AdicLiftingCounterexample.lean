@@ -22,6 +22,7 @@ theorem IsPBasis.frobenius_injective (ht : IsPBasis R p t) : Function.Injective 
   have h := (ht (x ^ p)).unique (hx x) (hxy ▸ hx y)
   simpa using congrFun h 0
 
+omit [CharP R p] in
 theorem IsPBasis.isFreePBasis (ht : IsPBasis R p t) : IsFreePBasis R p t := by
   refine ⟨fun r => (ht r).exists, fun a ha α => ?_⟩
   have h0 : (0 : R) = ∑ α, (0 : (Fin d → Fin p) → R) α ^ p * monomial t (toExponents α) := by

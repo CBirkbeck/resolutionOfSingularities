@@ -9,7 +9,7 @@ theorem exists_ballPresentation_of_inBall_mul {Λ K : Type u} [CommRing Λ] [Fie
     {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
     (Vp : PerfectCompleteValuation p O) {m : ℕ} (t : Fin m → Λ) {j0 : ℕ} (F : EquivariantBoundaryVariety Λ K j0) (hPt : ValuativePointProperties Λ) (hM : ModelProperties Λ)
     (hAC : MonicPolynomialsHaveRoots Vp) (hCy : UntiltFieldIsValued Vp) (V V' : PointSpace Λ K) (I : IdealSheaf Λ K)
-    (hMW : ∃ W, F.IsBlowupModel W ∧ IsOpenSubspace V W) (hS : ∀ R ∈ V, IsStrictNormalCrossingsPrincipal (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.frameBoundaryIdeal F) R) (hI : IsCoherentIdeal V I)
+    (hMW : ∃ W, F.IsBlowupModel W ∧ IsOpenSubspace V W) (_ : ∀ R ∈ V, IsStrictNormalCrossingsPrincipal (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.frameBoundaryIdeal F) R) (hI : IsCoherentIdeal V I)
     (hCo : IsCosupportedIn V I (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.frameBoundaryIdeal F)) (hO : IsOpenSubspace V' (normalizedBlowup V I))
     (P : UntiltPoint Vp Λ K t) (hP : P ∈ boundaryPoints (Vp := Vp) (t := t) F V') (ρ : NNReal) (hρ : ρ ≤ 1)
     (hconst : ∀ Q, InBall (p := p) (π := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.frameBoundaryIdeal F) (U := V) (AlgHom.id Λ K) P Q ρ true →
@@ -30,7 +30,7 @@ theorem exists_ballPresentation_of_inBall_mul {Λ K : Type u} [CommRing Λ] [Fie
       (xa : K) ∈ Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.frameBoundaryIdeal F R' ∧ Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.frameBoundaryIdeal F R' ⊆ spanIn R' {(xa : K)} := by
   obtain ⟨W, hW, hVW⟩ := hMW
   obtain ⟨c, j, j', τ, τ', hChartLiftP, hLQ, hNear, hd⟩ := hQ
-  simp only [if_true] at hd
+  simp only [ite_true] at hd
   have hdj : IsDistinguished Vp (j (c.C.definingEquation p)) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.liftEquationIsDistinguished Vp c.n c.S c.C j τ hChartLiftP.2.1
   have hdj' : IsDistinguished Vp (j' (c.C.definingEquation p)) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.liftEquationIsDistinguished Vp c.n c.S c.C j' τ' hLQ.2.1
   obtain ⟨J, hGG⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.existsUniqueFormalExpansionMap c.n c.S c.C j).1
@@ -122,8 +122,8 @@ theorem exists_ballPresentation_of_inBall_mul {Λ K : Type u} [CommRing Λ] [Fie
     obtain ⟨a, ha, b, hb, hb0, e⟩ := c.chart.2.1 x
     exact ⟨a, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ ha, b, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ hb, hb0, e⟩
   have hR1int : ∀ x : K, IsIntegral R1 x → x ∈ R1 := integrallyClosed_localizationAt c.A c.chart.2.2 mP hmPp
-  letI := isFractionRing_of_forall_eq_div R1 hfrac
-  haveI := isIntegrallyClosed_of_forall_eq_div R1 hfrac hR1int
+  let := isFractionRing_of_forall_eq_div R1 hfrac
+  have := isIntegrallyClosed_of_forall_eq_div R1 hfrac hR1int
   have hBR' : B ≤ R' := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.LocalizedUntiltPoint.le_of_mem_spec hR'B
   have hle0 : ∀ g ∈ I R1, P.seminorm g ≤ P.seminorm f₀ := by
     intro g hg
@@ -183,7 +183,7 @@ theorem exists_ballPresentation_of_inBall_mul {Λ K : Type u} [CommRing Λ] [Fie
     have hSC1 := hasSameCenter_of_near hN1 hd1'
     obtain ⟨Q1, hQ1, hLQ1⟩ := exists_boundaryPoint_isChartLift_of_hasSameCenter hM hPt F hW hVW c hChartLiftP hL' hSC1
     have hin : InBall (p := p) (π := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.frameBoundaryIdeal F) (U := V) (AlgHom.id Λ K) P Q1 ρ true :=
-      ⟨c, j, _, τ, τ, hChartLiftP, hLQ1, hN1, by simp only [if_true]; rw [hdV', ← hr]; exact hrad'⟩
+      ⟨c, j, _, τ, τ, hChartLiftP, hLQ1, hN1, by simp only [ite_true]; rw [hdV', ← hr]; exact hrad'⟩
     have hc1 := hconst Q1 hin hQ1
     have hv1 := seminorm_eq_untiltNorm_untiltGenerator hCy (readsThroughBallPoint_localizationToDistinguishedQuotient c hJ hLQ1 hCy mP hmPp hu (f i)) (hg i)
     rw [Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.ChartSchwarzLemma.untiltNorm_congr_of_span_eq Vp (hspX hLQ1)] at hv1

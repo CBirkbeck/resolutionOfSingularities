@@ -99,6 +99,7 @@ theorem fun_mul_mem_span (A : Subalgebra k K) {ι : Type} {T : Set (ι → K)} {
     (hv : v ∈ Submodule.span A T) : (fun i => c * v i) ∈ Submodule.span A T :=
   Submodule.smul_mem _ (⟨c, hc⟩ : A) hv
 
+omit [Field K] in
 theorem matrix_of_update_eq_updateRow {ι : Type} {n : ℕ} (w : Fin n → ι → K) (C : Fin n → ι) (a : Fin n) (v : ι → K) :
     (Matrix.of fun r c => Function.update w a v r (C c)) =
       (Matrix.of fun r c => w r (C c)).updateRow a (fun c => v (C c)) := by
@@ -194,7 +195,7 @@ theorem det_extendRowByZero_mem_span_minors (A : Subalgebra k K) {n : ℕ} (w : 
   · obtain ⟨j, hj⟩ := hc
     rw [Matrix.det_eq_zero_of_column_eq_zero j (fun r => by rw [Matrix.of_apply, hj, ← hvw r]; rfl)]
     exact Submodule.zero_mem _
-  · push_neg at hc
+  · push Not at hc
     have hex : ∀ j, ∃ c, sumMapSome c = C j := by
       intro j
       have hcj := hc j
@@ -292,7 +293,7 @@ theorem span_jacobianMinors {q : ℕ} (θ : Fin q → K) (D : ℕ) (A : Subalgeb
       rw [Matrix.of_apply, Matrix.submatrix_apply, jacobianAt_apply, hgw]
       rfl
     · simp only [Function.Injective] at hC
-      push_neg at hC
+      push Not at hC
       obtain ⟨i, j, hij, hne⟩ := hC
       rw [Matrix.det_zero_of_column_eq hne (fun r => by rw [Matrix.of_apply, Matrix.of_apply, hij])]
       exact Submodule.zero_mem _
@@ -317,11 +318,11 @@ theorem jacobianRowInRing_sub {σ : Type} (θ : σ → B) (f g : MvPolynomial σ
 
 theorem jacobianRowInRing_mul {σ : Type} (θ : σ → B) (f g : MvPolynomial σ k) (c : σ ⊕ Fin e) :
     jacobianRowInRing δ θ (f * g) c = aeval θ f * jacobianRowInRing δ θ g c + aeval θ g * jacobianRowInRing δ θ f c := by
-  cases c <;> simp [jacobianRowInRing, Derivation.leibniz, coeffDeriv_mul] <;> ring
+  cases c <;> simp [jacobianRowInRing, Derivation.leibniz, coeffDeriv_mul]; ring
 
 theorem coeffDeriv_X {σ : Type} (m : Fin e) (i : σ) : coeffDeriv (δ m) (X i : MvPolynomial σ k) = 0 := by
   classical
-  ext d; rw [coeff_coeffDeriv, coeff_X', MvPolynomial.coeff_zero_apply]; split_ifs <;> simp
+  ext d; rw [coeff_coeffDeriv, coeff_X, MvPolynomial.coeff_zero_apply]; split_ifs <;> simp
 
 theorem sum_jacobianRowInRing_X_smul {σ : Type} [Fintype σ] {M : Type u} [AddCommGroup M] [Module B M] (θ : σ → B) (i : σ)
     (v : σ ⊕ Fin e → M) : ∑ c, jacobianRowInRing δ θ (X i) c • v c = v (Sum.inl i) := by
@@ -332,7 +333,7 @@ theorem sum_jacobianRowInRing_X_smul {σ : Type} [Fintype σ] {M : Type u} [AddC
   have h2 : ∑ j : σ, jacobianRowInRing δ θ (X i) (Sum.inl j) • v (Sum.inl j) = v (Sum.inl i) := by
     rw [Finset.sum_eq_single i (fun j _ hj => by
       show aeval θ (pderiv j (X i)) • v (Sum.inl j) = 0
-      rw [pderiv_X]; simp [Pi.single_apply, Ne.symm hj]) (fun h => absurd (Finset.mem_univ i) h)]
+      rw [pderiv_X]; simp [Ne.symm hj]) (fun h => absurd (Finset.mem_univ i) h)]
     show aeval θ (pderiv i (X i)) • v (Sum.inl i) = v (Sum.inl i)
     rw [pderiv_X_self, map_one, one_smul]
   rw [Fintype.sum_sum_type, h1, h2, add_zero]
@@ -372,8 +373,8 @@ theorem derivation_algebraMap_eq_sum_pBasis (p : ℕ) (hpB : (p : B) = 0) (hpk :
     rw [Derivation.leibniz_pow, smul_eq_mul, nsmul_eq_mul, hpk, zero_mul, map_zero, zero_smul]
   have Es : ∀ m', E (s m') = 0 := by
     intro m'
-    rw [hE, sub_eq_zero, Finset.sum_eq_single m' (fun m _ hm => by rw [hδ, if_neg hm, map_zero, zero_smul])
-      (fun h => absurd (Finset.mem_univ _) h), hδ, if_pos rfl, map_one, one_smul]
+    rw [hE, sub_eq_zero, Finset.sum_eq_single m' (fun m _ hm => by rw [hδ, ite_eq_right hm, map_zero, zero_smul])
+      (fun h => absurd (Finset.mem_univ _) h), hδ, ite_eq_left rfl, map_one, one_smul]
   have Eone : E 1 = 0 := by
     have h := Emul 1 1
     rw [mul_one, RingHom.map_one, one_smul] at h
@@ -472,7 +473,7 @@ theorem det_smul_mem_span_letterDifferentials (p : ℕ) (hpB : (p : B) = 0) (hpk
         simp only [Finset.smul_sum, smul_smul]
         rw [Finset.sum_comm]
         simp only [← Finset.sum_smul, ← Matrix.mul_apply, Matrix.adjugate_mul, Matrix.smul_apply, Matrix.one_apply,
-          smul_eq_mul, mul_ite, mul_one, mul_zero, ite_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+          smul_eq_mul, mul_ite, mul_one, mul_zero, ite_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
       rw [key]
       exact Submodule.sum_mem _ (fun r _ => T.smul_mem _ (hu r))
     · exact T.smul_mem _ (Submodule.subset_span ⟨c, hc, rfl⟩)
@@ -491,7 +492,7 @@ theorem exists_fin_range_of_card_le {α M : Type*} [Zero M] (F : Finset α) (f :
   obtain ⟨emb⟩ := Function.Embedding.nonempty_of_card_le hc
   refine ⟨fun j => if h : ∃ c : F, emb c = j then f h.choose else 0, fun c hcF => ⟨emb ⟨c, hcF⟩, ?_⟩⟩
   have h : ∃ c' : F, emb c' = emb ⟨c, hcF⟩ := ⟨_, rfl⟩
-  simp only [dif_pos h]
+  simp only [dite_eq_left h]
   rw [emb.injective h.choose_spec]
 end
 
@@ -504,17 +505,17 @@ theorem exists_det_ne_zero_of_linearIndependent {l : ℕ} (w : Fin l → ι → 
   let N : Matrix (Fin l) ι κ := Matrix.of w
   let colv : ι → (Fin l → κ) := fun c r => w r c
   have hrank : N.rank = l := by
-    rw [Matrix.rank_eq_finrank_span_row]
+    rw [← Matrix.finrank_span_range_row]
     exact (finrank_span_eq_card hw).trans (Fintype.card_fin l)
   have hcol : Module.finrank κ (Submodule.span κ (Set.range colv)) = l := by
     have h1 := Matrix.rank_transpose N
-    rw [hrank, Matrix.rank_eq_finrank_span_row] at h1
+    rw [hrank, ← Matrix.finrank_span_range_row] at h1
     exact h1
   have htop : Submodule.span κ (Set.range colv) = ⊤ := by
     apply Submodule.eq_top_of_finrank_eq
     rw [hcol, Module.finrank_fin_fun]
   obtain ⟨b', hb'S, hb'span, hb'li⟩ := exists_linearIndependent κ (Set.range colv)
-  letI : Fintype b' := (hb'li.setFinite).fintype
+  let : Fintype b' := (hb'li.setFinite).fintype
   have hcard : Fintype.card b' = l := by
     have h2 := finrank_span_eq_card hb'li
     rw [Subtype.range_coe, hb'span, htop, finrank_top, Module.finrank_fin_fun] at h2
@@ -530,7 +531,7 @@ theorem exists_det_ne_zero_of_linearIndependent {l : ℕ} (w : Fin l → ι → 
       rw [← hC j]
     rw [this]
     exact hb'li.comp eb eb.injective
-  have hu := Matrix.linearIndependent_cols_iff_isUnit.1 hli
+  have hu := Matrix.linearIndependent_col_iff_isUnit.1 hli
   exact (Matrix.isUnit_iff_isUnit_det _).1 hu |>.ne_zero
 
 theorem exists_injective_minor_det_ne_zero (S : Set (ι → κ)) (V : Submodule κ (ι → κ)) (D : ℕ) (hV : Module.finrank κ V ≤ D)
@@ -539,7 +540,7 @@ theorem exists_injective_minor_det_ne_zero (S : Set (ι → κ)) (V : Submodule 
       Function.Injective C ∧ (Matrix.of fun r j => w r (C j)).det ≠ 0 := by
   classical
   obtain ⟨b, hbS, hbspan, hbli⟩ := exists_linearIndependent κ S
-  letI : Fintype b := (hbli.setFinite).fintype
+  let : Fintype b := (hbli.setFinite).fintype
   let Mb : Matrix b ι κ := fun w c => w.1 c
   have hker : LinearMap.ker Mb.mulVecLin ≤ V := by
     intro a ha
@@ -630,8 +631,8 @@ theorem derivationValue_pBasis (s : Fin e → k) (hδ : ∀ m m', δ m (s m') = 
   rw [← aeval_C (σ := σ) θ (s m), derivationValue_aeval δ θ hsurj a ha, Fintype.sum_sum_type]
   have h1 : ∑ j : σ, jacobianRowInRing δ θ (C (s m)) (Sum.inl j) • a (Sum.inl j) = 0 :=
     Finset.sum_eq_zero (fun j _ => by rw [jacobianRowInRing_C_inl]; exact zero_smul _ _)
-  rw [h1, zero_add, Finset.sum_eq_single m (fun m' _ hm' => by rw [jacobianRowInRing_C_inr, hδ, if_neg hm', map_zero, zero_smul])
-    (fun h => absurd (Finset.mem_univ m) h), jacobianRowInRing_C_inr, hδ, if_pos rfl, map_one, one_smul]
+  rw [h1, zero_add, Finset.sum_eq_single m (fun m' _ hm' => by rw [jacobianRowInRing_C_inr, hδ, ite_eq_right hm', map_zero, zero_smul])
+    (fun h => absurd (Finset.mem_univ m) h), jacobianRowInRing_C_inr, hδ, ite_eq_left rfl, map_one, one_smul]
 end
 
 section
@@ -847,20 +848,20 @@ theorem jacobianCriterion_of_regularIffKaehlerLocallyGenerated (hB : Desingulari
   obtain ⟨p, hpdef⟩ : ∃ p, p = ringExpChar K := ⟨_, rfl⟩
   obtain ⟨hpr, hcharK⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt K hK1
   rw [← hpdef] at hpr hcharK
-  haveI : Fact p.Prime := ⟨hpr⟩
+  have : Fact p.Prime := ⟨hpr⟩
   have hk1 : 1 < ringExpChar k := hkK ▸ hK1
   obtain ⟨-, hchark0⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hk1
   have hpk' : p = ringExpChar k := hpdef.trans hkK
   rw [← hpk'] at hchark0
-  haveI : CharP k p := hchark0
-  haveI : CharP (Algebra.adjoin k (Set.range θ)) p :=
+  have : CharP k p := hchark0
+  have : CharP (Algebra.adjoin k (Set.range θ)) p :=
     charP_of_injective_algebraMap (algebraMap k (Algebra.adjoin k (Set.range θ))).injective p
   have hpA : (p : Algebra.adjoin k (Set.range θ)) = 0 := CharP.cast_eq_zero _ p
   have hpk : (p : k) = 0 := CharP.cast_eq_zero k p
   have hs : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p s := by rw [hpk']; exact hG.basis
   obtain ⟨-, hfrac, -, hft⟩ := hB.chart hChart
-  haveI := hft
-  haveI := hfrac
+  have := hft
+  have := hfrac
   have hfrob : IsFrobeniusFinite p k := hFF p k e ⟨s, hs⟩
   have hpd : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p (FractionRing (Algebra.adjoin k (Set.range θ))) D := by
     obtain ⟨t, ht⟩ := hG.pdeg
@@ -868,14 +869,14 @@ theorem jacobianCriterion_of_regularIffKaehlerLocallyGenerated (hB : Desingulari
     exact ⟨_, isPBasis_comp_ringEquiv (FractionRing.algEquiv (Algebra.adjoin k (Set.range θ)) K).symm.toRingEquiv t ht⟩
   have hle : Algebra.adjoin k (Set.range θ) ≤ R := (hB.spec_iff.1 hR).2.1
   obtain ⟨P, hP, hPU, -, hloc⟩ := hB.atPrime hle hR
-  haveI := hP
-  letI : Algebra (Algebra.adjoin k (Set.range θ)) R := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI := hloc
+  have := hP
+  let : Algebra (Algebra.adjoin k (Set.range θ)) R := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have := hloc
   let eR : R ≃+* Localization.AtPrime P :=
     (IsLocalization.algEquiv P.primeCompl R (Localization.AtPrime P)).toRingEquiv
   have hregiff : IsRegularLocalRing R ↔ IsRegularLocalRing (Localization.AtPrime P) :=
-    ⟨fun h => by haveI := h; exact IsRegularLocalRing.of_ringEquiv eR,
-     fun h => by haveI := h; exact IsRegularLocalRing.of_ringEquiv eR.symm⟩
+    ⟨fun h => by have := h; exact IsRegularLocalRing.of_ringEquiv eR,
+     fun h => by have := h; exact IsRegularLocalRing.of_ringEquiv eR.symm⟩
   have hrc := hRC p k (Algebra.adjoin k (Set.range θ)) hfrob D hpd ⟨P, hP⟩
   rw [hregiff, hrc]
   constructor
@@ -961,7 +962,7 @@ theorem isRegularLocalRing_of_one_mem_of_isLogRegular (hB : Desingularization.Lo
   refine ⟨C.dim.1, ?_⟩
   have h1rad : (1 : K) ∈ radicalIn R (π R) := ⟨R.one_mem, 1, by rw [one_pow]; exact Submodule.subset_span h1⟩
   have hsnc := isSimpleNormalCrossingsAt_of_one_mem_radicalIn h1rad ⟨C⟩
-  haveI : IsLocalRing R := hB.loc_iff.1 (hB.spec_iff.1 hR).1
+  have : IsLocalRing R := hB.loc_iff.1 (hB.spec_iff.1 hR).1
   exact ((hSR K π R ⟨A, hA, hR⟩).1 hsnc).1
 
 theorem exists_eq_adjoin_range_of_fg {A : Subalgebra k K} (hA : A.FG) : ∃ (q : ℕ) (θ : Fin q → K), A = Algebra.adjoin k (Set.range θ) := by

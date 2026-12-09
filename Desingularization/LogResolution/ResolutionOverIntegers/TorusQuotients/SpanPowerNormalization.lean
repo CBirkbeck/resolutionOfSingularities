@@ -100,6 +100,7 @@ theorem algebraMap_mem_span_pow {R₀ : Subalgebra k K} {R : Subalgebra k L} (hR
     · rw [map_mul]; exact Submodule.mul_mem_mul (ih a ha) (algebraMap_mem_span_of_mem_span hR hPQ hb)
     · rw [map_add]; exact Submodule.add_mem _ ha hb
 
+omit [IsScalarTower k K L] in
 theorem mem_spanIn_image_pow_of_mem_span_pow {R₀ : Subalgebra k K} {R : Subalgebra k L} (P : Set K) (n : ℕ) :
     ∀ x ∈ ((Submodule.span R (spanIn R (algebraMap K L '' P))) ^ n : Submodule R L),
       x ∈ spanIn R (algebraMap K L '' ((Submodule.span R₀ P ^ n : Submodule R₀ K) : Set K)) := by

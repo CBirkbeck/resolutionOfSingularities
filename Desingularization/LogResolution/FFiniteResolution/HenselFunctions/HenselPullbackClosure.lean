@@ -63,10 +63,10 @@ theorem summable_and_norm_tsum_sub_lt_one [CompleteSpace F] {n : ℕ} (c : (Fin 
     rw [hs, Finset.sup_lt_iff (by norm_num)]
     intro b _
     have := hσ b
-    rw [← coe_nnnorm] at this
+    rw [← coe_nnNorm] at this
     exact_mod_cast this
   have hr : ∀ b, ‖σ b‖ ≤ (s : ℝ) := fun b => by
-    rw [← coe_nnnorm]
+    rw [← coe_nnNorm]
     exact_mod_cast Finset.le_sup (f := fun b => ‖σ b‖₊) (Finset.mem_univ b)
   have hr0 : (0 : ℝ) ≤ s := s.2
   have hr1 : (s : ℝ) < 1 := by exact_mod_cast hs1
@@ -86,7 +86,7 @@ theorem summable_and_norm_tsum_sub_lt_one [CompleteSpace F] {n : ℕ} (c : (Fin 
   rw [h0, add_sub_cancel_left]
   refine lt_of_le_of_lt (norm_tsum_le_of_forall_le _ s hr0 fun d => ?_) hr1
   split_ifs with hd
-  · simpa using hr0
+  · simp
   · refine (hb d).trans ?_
     have : 1 ≤ ∑ b, d b := by
       by_contra h
@@ -150,6 +150,7 @@ lemma tendsto_sum_add_sum_cofinite_atTop (n e : ℕ) :
     have := Finset.single_le_sum (f := fun b => D.2 b) (fun _ _ => Nat.zero_le _) (Finset.mem_univ b)
     omega
 
+omit [IsUltrametricDist F] in
 lemma exists_lt_one_forall_norm_le {n : ℕ} (σ : Fin n → F) (hσ : ∀ i, ‖σ i‖ < 1) :
     ∃ r : ℝ, 0 ≤ r ∧ r < 1 ∧ ∀ i, ‖σ i‖ ≤ r := by
   set s : NNReal := Finset.univ.sup fun b => ‖σ b‖₊ with hs
@@ -157,10 +158,10 @@ lemma exists_lt_one_forall_norm_le {n : ℕ} (σ : Fin n → F) (hσ : ∀ i, �
     rw [hs, Finset.sup_lt_iff (by norm_num)]
     intro b _
     have := hσ b
-    rw [← coe_nnnorm] at this
+    rw [← coe_nnNorm] at this
     exact_mod_cast this
   refine ⟨s, s.2, by exact_mod_cast hs1, fun b => ?_⟩
-  rw [← coe_nnnorm]
+  rw [← coe_nnNorm]
   exact_mod_cast Finset.le_sup (f := fun b => ‖σ b‖₊) (Finset.mem_univ b)
 
 theorem tsum_twist_eq_tsum_taylorMap [CompleteSpace F] {p e : ℕ} [Fact p.Prime] [CharP κ p] (t : TaylorDatum κ p e)
@@ -226,20 +227,20 @@ theorem tsum_twist_eq_add_higherOrderPart [CompleteSpace F] {p e : ℕ} [Fact p.
     simp [S, IsDegreeLeOneExponent, eq_comm]
   let b : (Fin n →₀ ℕ) → F := fun d => if IsDegreeLeOneExponent n d then χ (φ d) * monomialValue u d else 0
   have hB : Summable b := summable_of_ne_finset_zero (s := S) fun d hd =>
-    if_neg ((hmem d).not.1 hd)
+    ite_eq_right ((hmem d).not.1 hd)
   have hsplit : (fun d => χ (φ d) * monomialValue u d) = fun d => b d + χ (higherOrderPart φ d) * monomialValue u d := by
     funext d
     simp only [b, higherOrderPart]
     split_ifs <;> simp
   have hbsum : ∑' d, b d = χ (φ 0) + ∑ i, χ (φ (Finsupp.single i 1)) * u i := by
-    rw [tsum_eq_sum (s := S) fun d hd => if_neg ((hmem d).not.1 hd)]
+    rw [tsum_eq_sum (s := S) fun d hd => ite_eq_right ((hmem d).not.1 hd)]
     have h0 : (0 : Fin n →₀ ℕ) ∉ Finset.univ.image fun i : Fin n => Finsupp.single i 1 := by
       simp [eq_comm, Finsupp.single_eq_zero]
     rw [Finset.sum_insert h0, Finset.sum_image (fun i _ j _ h => by
       simpa using (Finsupp.single_left_injective (one_ne_zero)) h)]
     have hp0 : IsDegreeLeOneExponent n 0 := Or.inl rfl
     have hps : ∀ i : Fin n, IsDegreeLeOneExponent n (Finsupp.single i 1) := fun i => Or.inr ⟨i, rfl⟩
-    simp only [hp0, hps, if_true, monomialValue_zero, monomialValue_single, mul_one]
+    simp only [hp0, hps, ite_true, monomialValue_zero, monomialValue_single, mul_one]
   rw [hsplit, hB.tsum_add hA, hbsum]
 
 noncomputable def finsuppProdFinAddEquiv (n e : ℕ) : (Fin n →₀ ℕ) × (Fin e →₀ ℕ) ≃ (Fin (n + e) →₀ ℕ) where
@@ -256,6 +257,7 @@ noncomputable def finsuppProdFinAddEquiv (n e : ℕ) : (Fin n →₀ ℕ) × (Fi
     · simp
     · simp
 
+omit [IsUltrametricDist F] in
 lemma monomialValue_append {n e : ℕ} (u : Fin n → F) (σ : Fin e → F) (D : (Fin n →₀ ℕ) × (Fin e →₀ ℕ)) :
     monomialValue (Fin.append u σ) (finsuppProdFinAddEquiv n e D) = monomialValue u D.1 * monomialValue σ D.2 := by
   simp only [monomialValue, finsuppProdFinAddEquiv, Equiv.coe_fn_mk]
@@ -283,7 +285,7 @@ theorem taylorHigherOrderPart_zero {p e : ℕ} (t : TaylorDatum κ p e) {n : ℕ
     apply (finsuppProdFinAddEquiv n e).injective
     ext i; simp [finsuppProdFinAddEquiv]
     refine Fin.addCases (fun j => ?_) (fun j => ?_) i <;> simp
-  simp only [taylorHigherOrderPart, this, higherOrderPart, IsDegreeLeOneExponent, true_or, if_true]
+  simp only [taylorHigherOrderPart, this, higherOrderPart, IsDegreeLeOneExponent, true_or, ite_true]
   exact taylorMap_zero t 0
 
 open Classical in
@@ -302,26 +304,26 @@ theorem taylorHigherOrderPart_single_castAdd {p e : ℕ} (t : TaylorDatum κ p e
   show t.T (higherOrderPart φ ((finsuppProdFinAddEquiv n e).symm _).1) ((finsuppProdFinAddEquiv n e).symm _).2 = 0
   rw [this]
   show t.T (if IsDegreeLeOneExponent n (Finsupp.single i 1) then 0 else φ (Finsupp.single i 1)) 0 = 0
-  rw [if_pos (show IsDegreeLeOneExponent n (Finsupp.single i 1) from Or.inr ⟨i, rfl⟩)]
+  rw [ite_eq_left (show IsDegreeLeOneExponent n (Finsupp.single i 1) from Or.inr ⟨i, rfl⟩)]
   exact taylorMap_zero t 0
 
 theorem pderiv_bind₁ {σ τ R : Type*} [CommRing R] [Fintype σ] [DecidableEq σ] (S : σ → MvPolynomial τ R) (x : τ)
     (p : MvPolynomial σ R) :
-    pderiv x (bind₁ S p) = ∑ v, bind₁ S (pderiv v p) * pderiv x (S v) := by
+    pderiv x (aeval S p) = ∑ v, aeval S (pderiv v p) * pderiv x (S v) := by
   induction p using MvPolynomial.induction_on with
   | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq, add_mul, Finset.sum_add_distrib]
   | mul_X p w hp =>
-    have e1 : ∀ v, bind₁ S (pderiv v (p * X w)) * pderiv x (S v) =
-        S w * (bind₁ S (pderiv v p) * pderiv x (S v)) + (if v = w then bind₁ S p * pderiv x (S v) else 0) := by
+    have e1 : ∀ v, aeval S (pderiv v (p * X w)) * pderiv x (S v) =
+        S w * (aeval S (pderiv v p) * pderiv x (S v)) + (if v = w then aeval S p * pderiv x (S v) else 0) := by
       intro v
-      rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, bind₁_X_right]
+      rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, aeval_X]
       by_cases h : v = w
-      · subst h; rw [pderiv_X_self, map_one, if_pos rfl]; ring
-      · have : pderiv v (X w : MvPolynomial σ R) = 0 := by simp [pderiv_X, Pi.single_apply, Ne.symm h]
-        rw [this, map_zero, if_neg h]; ring
+      · subst h; rw [pderiv_X_self, map_one, ite_eq_left rfl]; ring
+      · have : pderiv v (X w : MvPolynomial σ R) = 0 := by simp [pderiv_X, Ne.symm h]
+        rw [this, map_zero, ite_eq_right h]; ring
     rw [Finset.sum_congr rfl fun v _ => e1 v, Finset.sum_add_distrib, ← Finset.mul_sum, ← hp,
-      Finset.sum_ite_eq' Finset.univ w, if_pos (Finset.mem_univ w), map_mul, bind₁_X_right, Derivation.leibniz,
+      Finset.sum_ite_eq' Finset.univ w, ite_eq_left (Finset.mem_univ w), map_mul, aeval_X, Derivation.leibniz,
       smul_eq_mul, smul_eq_mul]
     ring
 
@@ -411,7 +413,7 @@ theorem henselPullbackClosed_of_existsUniqueSolution [CompleteSpace F] {p e : �
   let S : (Fin q.m ⊕ Fin q.r) ⊕ (Fin P'.m ⊕ Fin P'.r) →
       MvPolynomial ((Fin q.m ⊕ (Fin e ⊕ Fin P'.m)) ⊕ (Fin q.r ⊕ Fin P'.r)) A := Sum.elim (fun x => X (qv x)) sub
   let Lift : MvPolynomial (Fin P'.m ⊕ Fin P'.r) B → MvPolynomial ((Fin q.m ⊕ (Fin e ⊕ Fin P'.m)) ⊕ (Fin q.r ⊕ Fin P'.r)) A :=
-    fun p => bind₁ S (ImplicitFunctions.liftCoeffs (fun c => ζ (Sum.inl c)) p)
+    fun p => aeval S (ImplicitFunctions.liftCoeffs (fun c => ζ (Sum.inl c)) p)
   let H : Fin e ⊕ Fin P'.m → MvPolynomial ((Fin q.m ⊕ (Fin e ⊕ Fin P'.m)) ⊕ (Fin q.r ⊕ Fin P'.r)) A :=
     Sum.elim (fun b => X (Sum.inl (Sum.inr (Sum.inl b))) - rename qv (ζ (Sum.inr b))) (fun j => Lift (P'.G j))
   let w₀ : Fin e ⊕ Fin P'.m → A := Sum.elim (fun _ => 0) (fun a => al (P'.y₀ a))
@@ -455,7 +457,7 @@ theorem henselPullbackClosed_of_existsUniqueSolution [CompleteSpace F] {p e : �
   have hLift : ∀ p, (∀ d ∈ p.support, Sum.inl (p.coeff d) ∈ s) →
       Ideal.Quotient.mk I (aeval v0 (Lift p)) = τ (aeval g' p) := fun p hp => by
     simp only [Lift]
-    rw [aeval_bind₁]
+    rw [comp_aeval_apply]
     have : (fun x => aeval v0 (S x)) = Sum.elim qres W := by
       funext x; rcases x with x | x
       · simp only [S, Sum.elim_inl, aeval_X]; exact congrFun hv0q x
@@ -478,9 +480,9 @@ theorem henselPullbackClosed_of_existsUniqueSolution [CompleteSpace F] {p e : �
     · simp only [S, Sum.elim_inl, aeval_X]; exact congrFun hv0q x
     · rfl
   have hDer : ∀ (p : MvPolynomial (Fin P'.m ⊕ Fin P'.r) B) w, (∀ d ∈ p.support, Sum.inl (p.coeff d) ∈ s) →
-      Ideal.Quotient.mk I (aeval v0 (bind₁ S (pderiv (Sum.inr w) (ImplicitFunctions.liftCoeffs (fun c => ζ (Sum.inl c)) p)))) =
+      Ideal.Quotient.mk I (aeval v0 (aeval S (pderiv (Sum.inr w) (ImplicitFunctions.liftCoeffs (fun c => ζ (Sum.inl c)) p)))) =
         τ (aeval g' (pderiv w p)) := fun p w hp => by
-    rw [aeval_bind₁, hS']
+    rw [comp_aeval_apply, hS']
     exact mk_aeval_pderiv_liftCoeffs τ _ qres W g' p (fun d hd => hζres _ (hp d hd)) hWres w
   have hqv : ∀ x c, pderiv (Sum.inl (Sum.inr c)) (rename qv (ζ x)) = 0 := fun x c =>
     ImplicitFunctions.pderiv_rename_eq_zero_of_forall_ne qv _ (by rintro (y | y) <;> simp [qv]) _
@@ -509,7 +511,7 @@ theorem henselPullbackClosed_of_existsUniqueSolution [CompleteSpace F] {p e : �
             algebraMap κ A (ImplicitFunctions.extendSeries q n' φ' l (Finsupp.single i 1)) else 0) = 0 := by
         rintro (l | l)
         · simp [ImplicitFunctions.extendArg]
-        · simp [H, hqv', pderiv_X, Pi.single_apply]
+        · simp [H, hqv', pderiv_X]
       rw [hx, Finset.sum_eq_zero (fun l _ => hl l), add_zero]
       split_ifs <;> simp
     · intro j a
@@ -527,7 +529,7 @@ theorem henselPullbackClosed_of_existsUniqueSolution [CompleteSpace F] {p e : �
             rw [this, map_zero, ite_self]
           · have : ImplicitFunctions.extendArg q n' arg' (Sum.inr l) (Fin.natAdd (P'.n l) b) = Sum.inr (Sum.inl b) := by
               simp [ImplicitFunctions.extendArg, arg']
-            rw [this, if_neg (by simp)]
+            rw [this, ite_eq_right (by simp)]
       rw [Finset.sum_eq_zero (fun l _ => hl l), add_zero]
       show Ideal.Quotient.mk I (aeval v0 (pderiv (yv a) (Lift (P'.G j)))) = _
       simp only [Lift]
@@ -545,13 +547,13 @@ theorem henselPullbackClosed_of_existsUniqueSolution [CompleteSpace F] {p e : �
         simp only [h1, h2, zero_add, mul_zero, add_zero]
         refine Finset.sum_congr rfl fun i _ => ?_
         simp [yv, pderiv_X, Pi.single_apply, eq_comm]
-      simp only [hq0, hy, hφ, mul_zero, Finset.sum_const_zero, zero_add, map_mul, map_sum]
+      simp only [hq0, mul_zero, map_mul]
       simp only [hDer _ _ (fun d hd => hcG j d hd)]
       simp only [map_zero, Finset.sum_const_zero, zero_add]
       rw [Fintype.sum_sum_type, map_add, map_sum]
       congr 1
-      · rw [Finset.sum_eq_single a (fun a' _ h => by rw [hy, if_neg h, map_zero, map_zero, mul_zero]) (by simp)]
-        rw [hy, if_pos rfl, map_one, map_one, mul_one]
+      · rw [Finset.sum_eq_single a (fun a' _ h => by rw [hy, ite_eq_right h, map_zero, map_zero, mul_zero]) (by simp)]
+        rw [hy, ite_eq_left rfl, map_one, map_one, mul_one]
       · refine Finset.sum_congr rfl fun l _ => ?_
         rw [hφ, map_mul, map_sum, map_sum, map_sum]
         congr 1
@@ -647,7 +649,7 @@ theorem henselPullbackClosed_of_existsUniqueSolution [CompleteSpace F] {p e : �
   have hLiftEval : ∀ p, (∀ d ∈ p.support, Sum.inl (p.coeff d) ∈ s) →
       eval₂ π Yv (Lift p) = eval₂ (T π) (Sum.elim y' (P'.seriesValue (T π) y')) p := fun p hp => by
     simp only [Lift]
-    rw [← coe_eval₂Hom, eval₂Hom_bind₁, coe_eval₂Hom]
+    rw [← coe_eval₂Hom, map_aeval, algebraMap_eq, eval₂Hom_comp_C, coe_eval₂Hom]
     simp only [coe_eval₂Hom]
     rw [hSv]
     exact ImplicitFunctions.eval₂_liftCoeffs π (T π) _ _ _ p fun d hd => ((hζ _ (hp d hd)).2 π hπ yq hq).symm

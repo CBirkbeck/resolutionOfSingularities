@@ -60,6 +60,7 @@ variable [FaithfulSMul Λ K]
 def MapsOntoByResidue (A : Subalgebra Λ (PolynomialFractionField Λ N)) (B : Subalgebra Λ K) : Prop :=
   A ≤ localizationAtKernel s ∧ (∀ x ∈ A, residue s x ∈ B) ∧ ∀ z ∈ B, ∃ x ∈ A, residue s x = z
 
+omit [FaithfulSMul Λ K] in
 theorem mapsOntoByResidue_projectiveChart (hs : ∀ a, s a ≠ 0) (c : Fin (N + 1)) :
     MapsOntoByResidue (s := s) (projectiveChart (k := Λ) (homogeneousCoordinates Λ N) c) (projectiveChart (k := Λ) s c) := by
   have hle : projectiveChart (k := Λ) (homogeneousCoordinates Λ N) c ≤ localizationAtKernel s :=

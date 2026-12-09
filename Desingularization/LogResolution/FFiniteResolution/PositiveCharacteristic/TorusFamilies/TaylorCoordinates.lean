@@ -68,7 +68,7 @@ theorem noConstantCoeff_coordinateIncrement (hA : PowerSeriesMapProperties k) (h
 theorem apply_coordinates_eq {R : Subalgebra k K} {πR : Set K} (c : LogCoordinates R πR) (τ : PowerSeriesHom k K σ) (i) :
     τ (coordinates c i) = if isMonomialCoordinate c i then C (coordinates c i) * (1 + C 1 * substitution c τ i) else C (coordinates c i) + C 1 * substitution c τ i := by
   rcases i with i | i | i
-  · simp only [coordinates, isMonomialCoordinate, substitution, Sum.elim_inl, if_true, map_one, one_mul, add_sub_cancel]
+  · simp only [coordinates, isMonomialCoordinate, substitution, Sum.elim_inl, ite_true, map_one, one_mul, add_sub_cancel]
     rw [← mul_assoc, ← map_mul, mul_inv_cancel₀ (Units.ne_zero _), map_one, one_mul]
   · simp [coordinates, isMonomialCoordinate, substitution]
   · simp [coordinates, isMonomialCoordinate, substitution]

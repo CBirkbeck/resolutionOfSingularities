@@ -9,6 +9,7 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_mem_subalgebra_not_mem_prime_mul_mem {Λ K Kh kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field Kh] [Algebra Λ Kh] [Field kb]
     [Field Kb] [Algebra kb Kb] {jj r : ℕ} (F : EquivariantBoundaryVariety Λ K jj) (FGh : TorusGrading Λ Kh (jj + r)) (ι : K →ₐ[Λ] Kh)
     (X : Fin r → Kh) (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ Kh kb Kb) (zc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F.X F.π) F.X)
@@ -94,11 +95,11 @@ theorem exists_mem_subalgebra_not_mem_prime_mul_mem {Λ K Kh kb Kb : Type u} [Co
     intro hm
     obtain ⟨s, -, hs⟩ := Ideal.IsPrime.prod_mem_iff.1 hm
     rcases s with i | i | k
-    · rw [if_pos (show inv (Sum.inl i) from trivial)] at hs
+    · rw [ite_eq_left (show inv (Sum.inl i) from trivial)] at hs
       exact hq.ne_top (q.eq_top_of_isUnit_mem hs (by simpa [ψ, vR] using (hlam i.1 i.2).1))
-    · rw [if_pos (show inv (Sum.inr (Sum.inl i)) from trivial)] at hs
+    · rw [ite_eq_left (show inv (Sum.inr (Sum.inl i)) from trivial)] at hs
       exact hq.ne_top (q.eq_top_of_isUnit_mem hs (by simpa [ψ, vR] using (hXu i.1 i.2).choose_spec.2))
-    · rw [if_neg (show ¬ inv (Sum.inr (Sum.inr k)) from fun h => h), map_one] at hs
+    · rw [ite_eq_right (show ¬ inv (Sum.inr (Sum.inr k)) from fun h => h), map_one] at hs
       exact hq.ne_top ((Ideal.eq_top_iff_one q).2 hs)
   have hψF : ψ F = ψ (invertibleMonomialPolynomial inv) ^ (Na + Nb) * ((⟨h₀, hh₀R⟩ : D.R) ^ (N₁ + N₂) * c) := by
     apply Subtype.ext

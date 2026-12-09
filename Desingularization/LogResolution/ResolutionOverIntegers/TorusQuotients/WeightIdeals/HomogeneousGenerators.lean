@@ -10,11 +10,13 @@ variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] 
 def homogeneousElemsOf (mm : Ideal E) : Set K'' :=
   {x | ∃ y : E, (y : K'') = x ∧ SetLike.IsHomogeneousElem (weightSubmodule (K' := K') T E) y ∧ y ∈ mm}
 
+omit [FaithfulSMul k K''] [GradedRing (weightSubmodule (K' := K') T E)] in
 theorem homogeneousElemsOf_subset (mm : Ideal E) : homogeneousElemsOf (K' := K') (T := T) mm ⊆ (E : Set K'') := by
   rintro _ ⟨y, rfl, -, -⟩
   exact y.2
 
-theorem nonUnitsIn_eq_spanIn_homogeneousElemsOf (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) :
+omit [FaithfulSMul k K''] in
+theorem nonUnitsIn_eq_spanIn_homogeneousElemsOf (_ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) :
     nonUnitsIn (localizationAt E mm) = spanIn (localizationAt E mm) (homogeneousElemsOf (K' := K') (T := T) mm) := by
   have hp := hm.isPrime
   ext z
@@ -52,8 +54,8 @@ theorem exists_homogeneous_generators_isUnitIn_div_chartUnits (hB : Desingulariz
   have hle : E ≤ localizationAt E mm := le_localizationAt E mm
   have hFR : F ∈ localizationAt E mm := hle hFE
   have hpt : IsChartPoint (localizationAt E mm) := ⟨E, hE, mm, hp, rfl⟩
-  haveI : IsLocalRing (localizationAt E mm) := (hB.loc_iff).1 (NormalAffineChart.isLocalSubalgebra_localizationAt hp)
-  haveI : IsNoetherianRing (localizationAt E mm) := (hB.pt hpt).2.2.2.1
+  have : IsLocalRing (localizationAt E mm) := (hB.loc_iff).1 (NormalAffineChart.isLocalSubalgebra_localizationAt hp)
+  have : IsNoetherianRing (localizationAt E mm) := (hB.pt hpt).2.2.2.1
   have hx := fun i => exists_homogeneous_mem_isUnitIn_div_chartUnits hB hM0 hE hm hFE hFh hF0 C hC i
   choose X hXE hXw hXm hXu using hx
   have hX0 : ∀ i, X i ≠ 0 := fun i h => (hXu i).2.1 (by rw [h, zero_div])
@@ -63,7 +65,7 @@ theorem exists_homogeneous_generators_isUnitIn_div_chartUnits (hB : Desingulariz
     by_contra h0
     have h0' : C.r = 0 := by omega
     obtain ⟨a, -, u, hu, hFe⟩ := exists_eq_isUnitIn_mul_monomial_one_le C hC hFR hF0
-    haveI : IsEmpty (Fin C.r) := by rw [h0']; infer_instance
+    have : IsEmpty (Fin C.r) := by rw [h0']; infer_instance
     have : monomial C a = 1 := by simp [monomial, Finset.univ_eq_empty]
     rw [this, mul_one] at hFe
     exact hFnu (hFe ▸ hu)
@@ -85,7 +87,7 @@ theorem exists_homogeneous_generators_isUnitIn_div_chartUnits (hB : Desingulariz
       rintro _ (⟨a, ha, ha0, rfl⟩ | ⟨j, rfl⟩)
       · obtain ⟨i, hi⟩ : ∃ i, a i ≠ 0 := by
           by_contra h
-          push_neg at h
+          push Not at h
           exact ha0 (funext h)
         have hai : 1 ≤ a i := by
           have := (hC a).1 ha i

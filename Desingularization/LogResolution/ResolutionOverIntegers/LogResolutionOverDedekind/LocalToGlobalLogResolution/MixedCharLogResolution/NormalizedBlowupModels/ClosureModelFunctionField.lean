@@ -14,16 +14,19 @@ variable (ρ : M.point (ι.base (genericPoint Y)) →ₐ[k] KH)
 noncomputable def stalkToResidueField : S.presheaf.stalk (ι.base (genericPoint Y)) →+* KH :=
   ρ.toRingHom.comp (stalkEquivPoint M (ι.base (genericPoint Y))).toRingHom
 
+omit [IsClosedImmersion ι] in
 theorem stalkToResidueField_apply (a : S.presheaf.stalk (ι.base (genericPoint Y))) :
     stalkToResidueField M ι ρ a = ρ (stalkEquivPoint M (ι.base (genericPoint Y)) a) := rfl
 
 noncomputable def stalkToFunctionField : S.presheaf.stalk (ι.base (genericPoint Y)) →+* Y.functionField :=
   (ι.stalkMap (genericPoint Y)).hom
 
+omit [IsIntegral S] in
 theorem stalkToFunctionField_surjective : Function.Surjective (stalkToFunctionField ι) := ι.stalkMap_surjective (genericPoint Y)
 
 variable {ρ}
 
+omit [IsClosedImmersion ι] in
 theorem ker_stalkToFunctionField_le (hρ : IsResidueMap _ ρ) : RingHom.ker (stalkToFunctionField ι) ≤ RingHom.ker (stalkToResidueField M ι ρ) := by
   intro a ha
   rw [RingHom.mem_ker] at ha ⊢
@@ -47,6 +50,7 @@ theorem functionFieldHom_bijective (hρ : IsResidueMap _ ρ) : Function.Bijectiv
   obtain ⟨a, rfl⟩ := (stalkEquivPoint M _).surjective b
   exact ⟨stalkToFunctionField ι a, functionFieldHom_stalkToFunctionField M ι hρ a⟩
 
+omit [IsIntegral S] [IsClosedImmersion ι] in
 theorem genericPoint_specializes (y : Y) : ι.base (genericPoint Y) ⤳ ι.base y :=
   ι.base.hom.map_specializes ((genericPoint_spec Y).specializes (Set.mem_univ y))
 
@@ -58,6 +62,7 @@ theorem functionFieldHom_stalkMap (hρ : IsResidueMap _ ρ) (y : Y) (a : S.presh
   exact (Scheme.Hom.stalkSpecializes_stalkMap_apply ι (genericPoint Y) y
     ((genericPoint_spec Y).specializes (Set.mem_univ y)) a).symm
 
+omit [IsClosedImmersion ι] in
 theorem stalkToResidueField_algebraMap (c : k) (a : S.presheaf.stalk (ι.base (genericPoint Y)))
     (ha : stalkToField M _ a = algebraMap k K c) : stalkToResidueField M ι ρ a = algebraMap k KH c := by
   rw [stalkToResidueField_apply, ← ρ.commutes c]

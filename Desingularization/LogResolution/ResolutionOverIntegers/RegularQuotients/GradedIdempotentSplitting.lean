@@ -55,7 +55,7 @@ theorem homogenized_sum_mul_sub_mem (hJ : J.IsHomogeneous (weightedHomogeneousSu
     fun i => weightedHomogeneousComponent_mul_right w (hn i) _ _ _ (by abel)
   have e2 : weightedHomogeneousComponent w (d j) (n j) = n j := by
     rw [weightedHomogeneousComponent_of_mem (w := w) (n := d j) (by rw [mem_weightedHomogeneousSubmodule]; exact hn j),
-      if_pos rfl]
+      ite_eq_left rfl]
   simpa only [map_sub, map_sum, e1, e2] using this
 
 theorem homogenized_sum_mul_mem (hI : I.IsHomogeneous (weightedHomogeneousSubmodule k w)) (hJ : J.IsHomogeneous (weightedHomogeneousSubmodule k w))

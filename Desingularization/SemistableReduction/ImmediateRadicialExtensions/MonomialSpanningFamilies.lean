@@ -11,11 +11,13 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {K₀ : Subfield 
 noncomputable def evalAdjoinClosure (K₀ : Subfield Ω) (s : Fin e → Ω) : MvPolynomial (Fin e) K₀ →+* adjoinClosure K₀ s :=
   MvPolynomial.eval₂Hom (Subfield.inclusion le_adjoinClosure) (fun i => ⟨s i, apply_mem_adjoinClosure i⟩)
 
+omit [IsUltrametricDist Ω] in
 theorem coe_evalAdjoinClosure (a : MvPolynomial (Fin e) K₀) : ((evalAdjoinClosure K₀ s a : adjoinClosure K₀ s) : Ω) = MvPolynomial.aeval s a := by
   rw [MvPolynomial.aeval_def]
   change (adjoinClosure K₀ s).subtype (MvPolynomial.eval₂ _ _ a) = _
   rw [MvPolynomial.eval₂_comp_left]; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem algebraMap_comp_evalAdjoinClosure : (algebraMap (adjoinClosure K₀ s) Ω).comp (evalAdjoinClosure K₀ s) = (MvPolynomial.aeval s).toRingHom :=
   RingHom.ext fun a => coe_evalAdjoinClosure a
 
@@ -30,9 +32,9 @@ theorem adjoin_eq_and_isIntegral_and_linearIndependent_pow [CompleteSpace Ω] [I
     (adjoinClosure K₀ s)⟮t⟯ = (adjoinClosure K₀ s)⟮θ⟯ ∧ IsIntegral (adjoinClosure K₀ s) t ∧
       LinearIndependent (adjoinClosure K₀ s) (fun k : Fin G.natDegree => t ^ (k : ℕ)) := by
   set Kc := adjoinClosure K₀ s
-  letI := nontriviallyNormedFieldSubfield Kc (exists_one_lt_norm_mem_adjoinClosure honto)
-  haveI : CompleteSpace Kc := isClosed_adjoinClosure.completeSpace_coe
-  haveI : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : Ω) b c⟩
+  let := nontriviallyNormedFieldSubfield Kc (exists_one_lt_norm_mem_adjoinClosure honto)
+  have : CompleteSpace Kc := isClosed_adjoinClosure.completeSpace_coe
+  have : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : Ω) b c⟩
   set P := G.map (evalAdjoinClosure K₀ s)
   have hPm : P.Monic := hGm.map _
   have hPn : P.natDegree = G.natDegree := hGm.natDegree_map _
@@ -48,6 +50,7 @@ theorem adjoin_eq_and_isIntegral_and_linearIndependent_pow [CompleteSpace Ω] [I
     funext k; simp
   rw [he]; exact hli
 
+omit [IsUltrametricDist Ω] in
 theorem linearIndependent_monomialSpanningFamily (hG : ∀ G : MvPolynomial (Fin e) Ω, (∀ I, G.coeff I ∈ K₀) → ∀ I, ‖G.coeff I‖ ≤ ‖MvPolynomial.eval s G‖)
     {t : Ω} {n : ℕ} (hγ : LinearIndependent (adjoinClosure K₀ s) (fun k : Fin n => t ^ (k : ℕ))) (m : ℕ) :
     LinearIndependent K₀ (monomialSpanningFamily s t m n) := by
@@ -61,7 +64,7 @@ theorem linearIndependent_monomialSpanningFamily (hG : ∀ G : MvPolynomial (Fin
     simp only [a, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
     rw [Finset.sum_eq_single I]
     · simp
-    · intro J _ hJ; rw [if_neg]; exact fun h => hJ (Subtype.ext h)
+    · intro J _ hJ; rw [ite_eq_right]; exact fun h => hJ (Subtype.ext h)
     · simp
   have hsum : ∑ i : Fin n, (evalAdjoinClosure K₀ s (a i)) • t ^ (i : ℕ) = 0 := by
     rw [← hc, Fintype.sum_prod_type, Finset.sum_comm]

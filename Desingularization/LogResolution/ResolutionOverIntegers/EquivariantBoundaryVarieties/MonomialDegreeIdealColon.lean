@@ -4,6 +4,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.M
 
 variable {A : Type*} [CommRing A] {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → A)
 
+omit [DecidableEq ι] in
 theorem nonZeroDivisorCondition_of_subset {J : Ideal A} {V V' : Finset ι} (h : NonZeroDivisorCondition x J V) (hV : V' ⊆ V) : NonZeroDivisorCondition x J V' :=
   fun S hS i hi hiS g hg => h S (hS.trans hV) i (hV hi) hiS g hg
 
@@ -46,6 +47,7 @@ theorem exists_add_mul_of_mem_monomialDegreeIdeal_insert {t : ι} {V' : Finset �
     obtain ⟨p, hp, q, hq, rfl⟩ := hy
     exact ⟨r * p, Ideal.mul_mem_left _ _ hp, r * q, Ideal.mul_mem_left _ _ hq, by rw [smul_eq_mul]; ring⟩
 
+omit [DecidableEq ι] in
 theorem sum_monomial_mul_mem_sup_monomialDegreeIdeal_succ {J : Ideal A} {V : Finset ι} {n : ℕ} (T : Finset (ι → ℕ)) (c : (ι → ℕ) → A)
     (hT : ∀ a ∈ T, SupportedIn V a ∧ totalDegree a = n) (hc : ∀ a ∈ T, c a ∈ J ⊔ monomialDegreeIdeal x V 1) :
     ∑ a ∈ T, monomial x a * c a ∈ J ⊔ monomialDegreeIdeal x V (n + 1) := by
@@ -53,6 +55,7 @@ theorem sum_monomial_mul_mem_sup_monomialDegreeIdeal_succ {J : Ideal A} {V : Fin
   have := monomial_mul_mem_sup_monomialDegreeIdeal x (hT a ha).1 (hc a ha)
   rwa [(hT a ha).2, add_comm] at this
 
+omit [DecidableEq ι] in
 theorem sum_monomial_mul_mem_monomialDegreeIdeal {V : Finset ι} {n : ℕ} (T : Finset (ι → ℕ)) (c : (ι → ℕ) → A)
     (hT : ∀ a ∈ T, SupportedIn V a ∧ totalDegree a = n) : ∑ a ∈ T, monomial x a * c a ∈ monomialDegreeIdeal x V n :=
   Submodule.sum_mem _ fun a ha => Ideal.mul_mem_right _ _ (monomial_mem_monomialDegreeIdeal x (hT a ha).1 (hT a ha).2.ge)

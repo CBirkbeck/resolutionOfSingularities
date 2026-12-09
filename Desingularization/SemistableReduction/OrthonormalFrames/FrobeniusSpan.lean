@@ -22,6 +22,7 @@ variable {σ : Type} {p : ℕ} [hp : Fact p.Prime] {F : Type u} [Field F] {E : T
   [CharP E p] {ι : F →+* E} {x : σ → E} {j m : ℕ} {u : Fin j → F}
   {yt : Fin m → MvPolynomial σ F}
 
+omit [CharP E p] in
 lemma zero_mem_frobeniusSpanSet : (0 : E) ∈ frobeniusSpanSet p ι x u yt :=
   ⟨fun _ _ => 0, by simp [zero_pow hp.out.ne_zero]⟩
 
@@ -41,6 +42,7 @@ lemma sum_mem_frobeniusSpanSet {κ : Type*} (s : Finset κ) (f : κ → E) (h : 
     rw [Finset.sum_insert hb]
     exact add_mem_frobeniusSpanSet (h b (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [CharP E p] in
 lemma monomial_mul_pow_mem_frobeniusSpanSet (e : Fin j → ℕ) (L' : Fin m → ℕ) (q : MvPolynomial σ F) :
     ι (∏ i, u i ^ e i) * (∏ l, MvPolynomial.eval₂ ι x (yt l) ^ L' l) *
       MvPolynomial.eval₂ ι x q ^ p ∈ frobeniusSpanSet p ι x u yt := by
@@ -50,7 +52,7 @@ lemma monomial_mul_pow_mem_frobeniusSpanSet (e : Fin j → ℕ) (L' : Fin m → 
   let q' : MvPolynomial σ F := MvPolynomial.C (∏ i, u i ^ (e i / p)) * (∏ l, yt l ^ (L' l / p)) * q
   refine ⟨fun I L => if I = I0 ∧ L = L0 then q' else 0, ?_⟩
   rw [Finset.sum_eq_single I0, Finset.sum_eq_single L0]
-  · simp only [and_self, if_true, q', MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C,
+  · simp only [and_self, ite_true, q', MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C,
       MvPolynomial.eval₂_prod, MvPolynomial.eval₂_pow, mul_pow]
     rw [prod_pow_eq_prod_pow_mod_mul_prod_pow_div_pow (p := p) (fun i => u i) e, prod_pow_eq_prod_pow_mod_mul_prod_pow_div_pow (p := p) _ L']
     simp only [map_mul, map_pow, basisMonomial, I0, L0]

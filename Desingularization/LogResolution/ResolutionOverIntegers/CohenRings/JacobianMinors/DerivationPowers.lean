@@ -90,7 +90,7 @@ theorem pow_succ_smul_mem_of_forall_powSmulDerivMem (hFF : derivVector FF D FF �
   have hjac : I ≤ (⊥ : Ideal (S ⧸ Ideal.span {FF})).jacobson :=
     (Ideal.span_singleton_le_iff_mem _).2 (Ideal.pow_mem_of_mem _ hw _ (Nat.succ_pos _))
   have hfg : P.FG := IsNoetherian.noetherian P
-  have hPN := Submodule.le_of_le_smul_of_le_jacobson_bot hfg hjac hPle
+  have hPN := Submodule.le_of_le_smul_of_le_jacobson hfg ((hjac).trans_eq Ideal.jacobson_bot) hPle
   exact hPN (Submodule.smul_mem_smul hwI Submodule.mem_top)
 
 end

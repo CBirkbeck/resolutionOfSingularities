@@ -28,8 +28,8 @@ theorem exists_cotangentSpace_derivation_of_isPBasis {d : ℕ} (w : Fin d → R)
   set m := maximalIdeal R with hm
   let I : Ideal (R ⧸ m ^ 2) := m.cotangentIdeal
   have hI2 : I ^ 2 = ⊥ := m.cotangentIdeal_square
-  haveI : CharP (ResidueField R) p := charP_quotient_of_le_maximalIdeal p m le_rfl
-  haveI : CharP (R ⧸ m ^ 2) p := charP_quotient_of_le_maximalIdeal p (m ^ 2) (Ideal.pow_le_self two_ne_zero)
+  have : CharP (ResidueField R) p := charP_quotient_of_le_maximalIdeal p m le_rfl
+  have : CharP (R ⧸ m ^ 2) p := charP_quotient_of_le_maximalIdeal p (m ^ 2) (Ideal.pow_le_self two_ne_zero)
   let φ0 : R →+* (R ⧸ m ^ 2) ⧸ I := (Ideal.Quotient.mk I).comp (Ideal.Quotient.mk (m ^ 2))
   have hφ0 : ∀ a ∈ m, φ0 a = 0 := fun a ha => by
     show Ideal.Quotient.mk I (Ideal.Quotient.mk (m ^ 2) a) = 0

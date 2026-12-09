@@ -103,6 +103,7 @@ theorem isLogRegular_pullback_of_one_mem : ∀ R ∈ normalizedBlowup F.X J, (1 
   rw [hI.pull_self F.var F.idl hR₀]
   exact F.reg _ hR₀ h1π
 
+omit hV in
 theorem exists_chart_boundaryIdeal_gens_degree_zero : ∀ R ∈ normalizedBlowup F.X J, ∃ A, IsNormalAffineChart A ∧ F.G.IsHomogeneous A ∧ R ∈ spec A ∧ spec A ⊆ normalizedBlowup F.X J ∧
     ∃ S : Set K, S ⊆ A ∧ (∀ f ∈ S, f ∈ F.G.pc 0) ∧ ∀ R' ∈ spec A, pullback F.X F.π R' = spanIn R' S := by
   intro R hR
@@ -135,6 +136,6 @@ noncomputable def blowupFrame : EquivariantBoundaryVariety k K j where
     intro R hR
     obtain ⟨R₀, hR₀, hd⟩ := (hN.var F.var hJ.1).2.1.1 R hR
     exact Submodule.subset_span ⟨R₀, hR₀, hd, F.pπ R₀ hR₀⟩
-  πdeg0 := exists_chart_boundaryIdeal_gens_degree_zero hB hV hI hN F hJ
+  πdeg0 := exists_chart_boundaryIdeal_gens_degree_zero hB hI hN F hJ
 end
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricExtensionNormalizedBlowup

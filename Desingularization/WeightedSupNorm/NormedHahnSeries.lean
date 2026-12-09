@@ -99,8 +99,8 @@ theorem norm_sub_hahnSeriesC_coeff_zero_lt_one (y : NormedHahnSeries κ) (hy : �
   have hzc : ∀ i : ℝ, i ≤ 0 → z.coeff i = 0 := by
     intro i hi
     rcases hi.lt_or_eq with hi | rfl
-    · rw [hzdef, HahnSeries.coeff_sub, hx0 i hi, hC, HahnSeries.coeff_single, if_neg hi.ne, sub_zero]
-    · rw [hzdef, HahnSeries.coeff_sub, hC, HahnSeries.coeff_single, if_pos rfl, sub_self]
+    · rw [hzdef, HahnSeries.coeff_sub, hx0 i hi, hC, HahnSeries.coeff_single, ite_eq_right hi.ne, sub_zero]
+    · rw [hzdef, HahnSeries.coeff_sub, hC, HahnSeries.coeff_single, ite_eq_left rfl, sub_self]
   have hpos : 0 < z.order := by
     by_contra h; push Not at h
     exact hz (HahnSeries.coeff_order_eq_zero.mp (hzc _ h))

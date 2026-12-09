@@ -9,9 +9,9 @@ theorem specialisationExists {k Ω : Type u} [Field k] [NormedField Ω] {κg : S
     {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X} :
     SpecialisationExists (X := X) (Y := Y) := by
   intro Z j hj hB hC hAC hk c
-  haveI := hC
-  haveI := hAC
-  haveI := hk
+  have := hC
+  have := hAC
+  have := hk
   have hw : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1 := hB.triv
   have hwN : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => by
     ext

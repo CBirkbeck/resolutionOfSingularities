@@ -23,6 +23,7 @@ theorem map_mem_henselizationSubalgebra_of_isometry {C : MonomialChart (normValu
   rw [← H.coe] at key
   exact key
 
+omit [IsUltrametricDist Ω] in
 theorem isCentredPoint_isometry_comp {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π : S →ₐ[k] Ω} (h : IsCentredPoint S x π)
     (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖) : IsCentredPoint S ![] ((j : Ω →ₐ[k] Ω).comp π) := by
   refine ⟨fun f => ?_, fun i => Fin.elim0 i⟩
@@ -30,6 +31,7 @@ theorem isCentredPoint_isometry_comp {S : Subalgebra k Ω} {r : ℕ} {x : Fin r 
   rw [e, hj]
   exact h.1 f
 
+omit [IsUltrametricDist Ω] in
 theorem isCentredPoint_comp_of_norm_eq {S T : Subalgebra k Ω} {Pt : T →ₐ[k] Ω} (hPt : IsCentredPoint T ![] Pt) (σ : S →ₐ[k] T)
     (hσ : ∀ f : S, ‖((σ f : T) : Ω)‖ = ‖(f : Ω)‖) : IsCentredPoint S ![] (Pt.comp σ) := by
   refine ⟨fun f => ?_, fun i => Fin.elim0 i⟩
@@ -41,6 +43,7 @@ theorem isCentredPoint_comp_of_norm_eq {S T : Subalgebra k Ω} {Pt : T →ₐ[k]
 noncomputable def restrictIsometry (S T : Subalgebra k Ω) (σ : Ω ≃ₐ[k] Ω) (h : ∀ y ∈ S, σ y ∈ T) : S →ₐ[k] T :=
   ((σ : Ω →ₐ[k] Ω).comp S.val).codRestrict T (fun y => h y y.2)
 
+omit [IsUltrametricDist Ω] in
 theorem coe_restrictIsometry_apply (S T : Subalgebra k Ω) (σ : Ω ≃ₐ[k] Ω) (h : ∀ y ∈ S, σ y ∈ T) (y : S) :
     ((restrictIsometry S T σ h y : T) : Ω) = σ y := rfl
 

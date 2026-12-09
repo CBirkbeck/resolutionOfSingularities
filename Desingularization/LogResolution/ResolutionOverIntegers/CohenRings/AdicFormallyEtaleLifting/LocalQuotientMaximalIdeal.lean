@@ -10,6 +10,7 @@ section
 
 variable {R : Type*} [CommRing R] [IsLocalRing R]
 
+omit [IsLocalRing R] in
 theorem ne_top_of_isLocalRing_quotient {I : Ideal R} [IsLocalRing (R ⧸ I)] : I ≠ ⊤ :=
   Ideal.Quotient.nontrivial_iff.mp inferInstance
 

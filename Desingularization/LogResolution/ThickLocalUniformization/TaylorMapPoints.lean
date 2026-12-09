@@ -44,6 +44,7 @@ theorem norm_pointOf_sub_le_of_endPoint_mem (B : GaussBase k κ v U) {x : K} (hx
   rw [B.pointOf_eq_closureEval_of_mem h x hx, ← closureEval_algHom_apply B.adm B.gauss h x, ← map_sub]
   exact norm_closureEval_le B.adm B.gauss h _
 
+omit [Algebra k g] in
 theorem pointOf_algebraMap_eq_tsum_taylorMap (B : GaussBase k κ v U) {p e : ℕ} [Fact p.Prime] [CharP g p] (t : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.TaylorDatum g p e)
     (hT : ∀ c : g, B.W₀ (algebraMap g K c) ∈ B.closureSubring) {θ : ℝ} (hθ : θ < 1)
     (hl : ∀ c : g, ‖B.W₀ (algebraMap g K c) - B.P₀ (algebraMap g K c)‖ ≤ θ)
@@ -70,7 +71,7 @@ theorem isPresentedFunctionWithResidue_tsum_taylorMap {p e : ℕ} [Fact p.Prime]
       (fun π => ∑' d : Fin e →₀ ℕ, π (C ⟨algebraMap g K (t.T c d), hVg _⟩) * ∏ b, σ b π ^ d b)
       (C ⟨algebraMap g K c, hVg c⟩) := by
   let ι : g →+* v'.integer := (algebraMap g K).codRestrict v'.integer fun x => hVg x
-  letI : Algebra g (MvPolynomial (Fin 1) v'.integer) := (C.comp ι).toAlgebra
+  let : Algebra g (MvPolynomial (Fin 1) v'.integer) := (C.comp ι).toAlgebra
   have hal : ∀ x : g, algebraMap g (MvPolynomial (Fin 1) v'.integer) x = C ⟨algebraMap g K x, hVg x⟩ :=
     fun _ => rfl
   have hle : (algebraMap g K).fieldRange.toSubring ≤ v'.integer := by
@@ -104,7 +105,7 @@ theorem mem_maximalIdealMvPolynomial_of_isGaussPoint {gr : Subring (MvPolynomial
     (hQ : ∀ r : v'.integer, ‖Q r‖₊ = v' r) (s : Fin e → F) (hG : Desingularization.HenselianFunctions.IsGaussPoint Q s)
     {f : (MvPolynomial (Fin e) v'.integer →+* F) → F} {a : MvPolynomial (Fin e) v'.integer}
     (hf : IsPresentedFunctionWithResidue gr (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v' v'.integer e) f a) (hs : ‖f (Desingularization.HenselianFunctions.evalPoint Q s)‖ < 1) : a ∈ Desingularization.HenselianFunctions.maximalIdealMvPolynomial v' v'.integer e := by
-  have hQr : ∀ r : v'.integer, ‖Q r‖ = v' r := fun r => by rw [← coe_nnnorm, hQ r]
+  have hQr : ∀ r : v'.integer, ‖Q r‖ = v' r := fun r => by rw [← coe_nnNorm, hQ r]
   have hadm : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v' v'.integer e) (Desingularization.HenselianFunctions.evalPoint Q s) :=
     PointExtension.isAdmissible_evalPoint_of_norm_le_one (v := v') v'.integer Q (fun r => ⟨by rw [hQr]; exact_mod_cast r.2,
       fun h => by rw [hQr]; exact_mod_cast h⟩) s hG.1

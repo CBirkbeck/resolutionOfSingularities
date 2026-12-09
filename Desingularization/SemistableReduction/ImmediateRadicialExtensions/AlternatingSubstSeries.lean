@@ -25,9 +25,9 @@ theorem coeff_alternatingSubstSeries_eq_trunc (θ : K →ₐ[k] PowerSeries K) (
   simp only [alternatingSubstSeries, coeff_mk, alternatingSubstSeriesTrunc, map_sum, coeff_neg_X_pow_mul]
   rw [← Finset.sum_subset (Finset.range_subset_range.2 (Nat.succ_le_succ h))]
   · refine Finset.sum_congr rfl (fun l hl => ?_)
-    rw [if_pos (Nat.lt_succ_iff.1 (Finset.mem_range.1 hl))]
+    rw [ite_eq_left (Nat.lt_succ_iff.1 (Finset.mem_range.1 hl))]
   · intro l _ hl
-    rw [if_neg]; simpa using hl
+    rw [ite_eq_right]; simpa using hl
 
 theorem coeff_mul_congr_left {f f' g : PowerSeries K} {N : ℕ} (h : ∀ a ≤ N, coeff a f = coeff a f') :
     coeff N (f * g) = coeff N (f' * g) := by

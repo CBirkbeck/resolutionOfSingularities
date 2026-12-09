@@ -11,6 +11,7 @@ section
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
+omit hp in
 theorem isPBasisRing_empty_of_pow_eq_self {A : Type*} [CommRing A] (h : ∀ x : A, x ^ p = x) (t : Fin 0 → A) : IsPBasisOfRing p t := by
   intro a
   refine ⟨fun _ => a, ?_, ?_⟩

@@ -8,6 +8,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
 open Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.OneVariableSlices Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.ExistsSliceAtWallPoint in
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem principalSliceForAll_of_existsSimultaneousSlices (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (h2 : ExistsSimultaneousSlices k) : PrincipalSliceForAll k := by
   intro A B i ι _ _ v N hc a b J s₁ s₂ M Ξ ha hb hJ hs₁ hs₂ hM hΞ
   obtain ⟨r, hr, hS⟩ := existsSliceAtWallPoint_of_existsSimultaneousSlices L Fm C h2 A B i (v default) (N default) M a b s₁ s₂ Ξ (isCubeOneVariable_of_isCube hc) hM
@@ -18,7 +19,7 @@ theorem principalSliceForAll_of_existsSimultaneousSlices (L : CommutativeAlgebra
   have hcf := Fm.cubeProperties A B i ι v N hc
   have hpi : A.idealNorm A.F.π w = Real.exp (-1) := hwL.2
   obtain ⟨u, hu, hres, huv⟩ := hcf.2.2.2.2.2.2.2.1 w hw (fun _ => Real.exp t) (fun a => by
-    rw [Unique.eq_default a, hpi, ← Real.exp_nat_mul]
+    rw [Unique.eq_default a, hpi, ← Real.exp_natCast_mul]
     exact ⟨Real.exp_le_exp.2 (by linarith), Real.exp_le_one_iff.2 ht1⟩)
   have huL : u ∈ B.F.normalizedTube := by
     refine ⟨hu, ?_⟩
@@ -32,7 +33,7 @@ theorem principalSliceForAll_of_existsSimultaneousSlices (L : CommutativeAlgebra
   have hwall : u.v (v default) ^ M * A.idealNorm b w = A.idealNorm a w := by
     have hM' : (M : ℝ) ≠ 0 := by exact_mod_cast hM.ne'
     have hpow : Real.exp t ^ M = A.idealNorm a w / A.idealNorm b w := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       have hmt : (M : ℝ) * t = A.logIdealNorm a w - A.logIdealNorm b w := by
         show (M : ℝ) * ((A.logIdealNorm a w - A.logIdealNorm b w) / M) = _
         field_simp

@@ -39,8 +39,8 @@ theorem span_integralClosure_eq (hB : SubalgebraSpectrumProperties k) {R : Subal
     rw [e]
 
 theorem integralClosure_subset_of_le_of_subset (hB : SubalgebraSpectrumProperties k) {R R' : Subalgebra k K} {I I' : Set K} (hR : R ≤ R') (hI : I ⊆ Desingularization.LogRegularModels.integralClosureIdeal R' I') :
-    Desingularization.LogRegularModels.integralClosureIdeal R I ⊆ Desingularization.LogRegularModels.integralClosureIdeal R' I' := fun f hf => (mem_integralClosure_iff_forall_valuation hB).2 fun O hO hRO =>
-  Submodule.span_le.2 (fun x hx => integralClosure_subset_span hO hRO I' (hI hx)) (mem_span_of_mem_integralClosure_of_le hf hO (hR.trans hRO))
+    Desingularization.LogRegularModels.integralClosureIdeal R I ⊆ Desingularization.LogRegularModels.integralClosureIdeal R' I' := fun _ hf => (mem_integralClosure_iff_forall_valuation hB).2 fun _ hO hRO =>
+  Submodule.span_le.2 (fun _ hx => integralClosure_subset_span hO hRO I' (hI hx)) (mem_span_of_mem_integralClosure_of_le hf hO (hR.trans hRO))
 
 theorem mul_mem_integralClosure_mul (hB : SubalgebraSpectrumProperties k) {R : Subalgebra k K} {I J : Set K} {f g : K} (hf : f ∈ Desingularization.LogRegularModels.integralClosureIdeal R I)
     (hg : g ∈ Desingularization.LogRegularModels.integralClosureIdeal R J) :

@@ -9,6 +9,7 @@ variable {p : ℕ} [hp : Fact p.Prime]
 noncomputable def pBasisMonomial {E : Type u} [CommRing E] {σ : Type} [Fintype σ] (u : σ → E) (I : σ → Fin p) : E :=
   ∏ s, u s ^ (I s : ℕ)
 
+omit hp in
 theorem map_pBasisMonomial {E H : Type u} [CommRing E] [CommRing H] {σ : Type} [Fintype σ] (Φ : E →+* H)
     (u : σ → E) (I : σ → Fin p) : Φ (pBasisMonomial u I) = pBasisMonomial (fun s => Φ (u s)) I := by
   simp [pBasisMonomial, map_prod, map_pow]
@@ -17,6 +18,7 @@ theorem norm_le_one_of_isOrthonormalPBasis {E : Type u} [NormedField E] {σ : Ty
     (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (s : σ) : ‖u s‖ ≤ 1 :=
   (hu.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2 s
 
+omit hp in
 theorem norm_pBasisMonomial_le_one {E : Type u} [NormedField E] {σ : Type} [Fintype σ] {u : σ → E}
     (hu : ∀ s, ‖u s‖ ≤ 1) (I : σ → Fin p) : ‖pBasisMonomial u I‖ ≤ 1 := by
   rw [pBasisMonomial, norm_prod]

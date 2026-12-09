@@ -16,6 +16,7 @@ theorem isPBasis_of_cohenRingIsPBasis_field {k : Type u} [Field k] [CharP k p] {
   exact ⟨(Desingularization.LogResolution.PBasisDegree.PDegree.top_le_span_pMonomial_iff p b).1 (eq_top_iff.1 h.2),
     (Desingularization.LogResolution.PBasisDegree.PDegree.linearIndependent_pMonomial_iff p b).1 h.1⟩
 
+omit hp in
 theorem isPBasis_comp_ringEquiv {k k' : Type*} [CommRing k] [CommRing k'] (e : k ≃+* k') {c : ℕ} {b : Fin c → k}
     (h : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p b) : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p (fun i => e (b i)) := by
   intro f

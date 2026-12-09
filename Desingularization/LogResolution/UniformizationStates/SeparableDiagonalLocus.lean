@@ -23,8 +23,7 @@ theorem apply_nonneg_of_mem_tensorSpectrum {x : N ⊗[C] N → ℝ} (hx : x ∈ 
   exact h1
 
 theorem exists_forall_mem_tensorSpectrum_le (z : N ⊗[C] N) : ∃ M : ℝ, ∀ x ∈ tensorSpectrum C N N, x z ≤ M := by
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, fun x hx => (apply_zero_of_mem_tensorSpectrum hx).le⟩
+  induction z using TensorProduct.inductionOn with
   | tmul a b => exact ⟨‖a‖ * ‖b‖, fun x hx => (hx.2.2 a b).le⟩
   | add y z hy hz =>
     obtain ⟨M₁, h₁⟩ := hy
@@ -87,7 +86,7 @@ theorem exists_finset_isSeparable_of_isClopen (U : Set (N ⊗[C] N → ℝ)) (hU
     · exact fun x hx => (memO x hx.1).mp (h hx)
     · exact absurd hx0U ((memO' x0 hx0.1).mp (h hx0))
   by_contra hne
-  push_neg at hne
+  push Not at hne
   let ι := {a : N // IsSeparable C a}
   let t : ι → Set (N ⊗[C] N → ℝ) := fun a => {x | x (a.1 ⊗ₜ 1 - 1 ⊗ₜ a.1) = 0}
   have hK : IsCompact (tensorSpectrum C N N ∩ F') := isCompact_tensorSpectrum.inter_right hF'

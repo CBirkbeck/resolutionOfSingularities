@@ -12,6 +12,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n n' j : ℕ}
   (T : UltrametricSetting p η n n' j) (E : BigIsometricExtension k P) [LinearOrder (Fin n ⊕ Fin n')]
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_sum {ι : Type*} (s : Finset ι) (x : ι → T.KK) (hx : ∀ i ∈ s, ‖(x i : P)‖ ≤ 1) :
     ‖((∑ i ∈ s, x i : T.KK) : P)‖ ≤ 1 ∧ residue T E (∑ i ∈ s, x i) = ∑ i ∈ s, residue T E (x i) := by
   classical
@@ -23,6 +24,7 @@ lemma residue_sum {ι : Type*} (s : Finset ι) (x : ι → T.KK) (hx : ∀ i ∈
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     exact ⟨by rw [Subfield.coe_add]; exact norm_add_le_one hxa h1, by rw [residue_add T E hxa h1, h2]⟩
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_prod {ι : Type*} (s : Finset ι) (x : ι → T.KK) (hx : ∀ i ∈ s, ‖(x i : P)‖ ≤ 1) :
     ‖((∏ i ∈ s, x i : T.KK) : P)‖ ≤ 1 ∧ residue T E (∏ i ∈ s, x i) = ∏ i ∈ s, residue T E (x i) := by
   classical
@@ -34,6 +36,7 @@ lemma residue_prod {ι : Type*} (s : Finset ι) (x : ι → T.KK) (hx : ∀ i �
     rw [Finset.prod_insert ha, Finset.prod_insert ha]
     exact ⟨by rw [Subfield.coe_mul]; exact norm_mul_le_one hxa h1, by rw [residue_mul T E hxa h1, h2]⟩
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_pow (x : T.KK) (hx : ‖(x : P)‖ ≤ 1) (e : ℕ) :
     ‖((x ^ e : T.KK) : P)‖ ≤ 1 ∧ residue T E (x ^ e) = residue T E x ^ e := by
   have := residue_prod T E (Finset.range e) (fun _ => x) (fun _ _ => hx)
@@ -41,9 +44,11 @@ lemma residue_pow (x : T.KK) (hx : ‖(x : P)‖ ≤ 1) (e : ℕ) :
 
 def pBasisElem (i : Fin j) : T.KK := ⟨T.u i, T.le₂ (T.u i).2⟩
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma norm_pBasisElem_le_one (hp : 0 < p) (i : Fin j) : ‖((pBasisElem T i : T.KK) : P)‖ ≤ 1 :=
   (T.opb.2 (fun _ => 0) (fun _ => ⟨0, hp⟩)).2 i
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma exists_residue_eq_sum_pBasisElem_mul_pow (hp : 0 < p) {x : T.KK} (hxK : (x : P) ∈ T.K') (hx : ‖(x : P)‖ ≤ 1) :
     ∃ a : (Fin j → Fin p) → T.KK, (∀ I, (a I : P) ∈ T.K' ∧ ‖(a I : P)‖ ≤ 1) ∧
       residue T E x = ∑ I, (∏ i, residue T E (pBasisElem T i) ^ (I i : ℕ)) * residue T E (a I) ^ p := by

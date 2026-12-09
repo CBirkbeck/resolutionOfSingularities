@@ -6,11 +6,13 @@ universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {A : Subalgebra k K} {p : ℕ}
   {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem zpow_mem_of_nonneg {ξ : Subalgebra k K} {g : K} (hg : g ∈ ξ) {n : ℤ} (hn : 0 ≤ n) : g ^ n ∈ ξ := by
   obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hn
   rw [zpow_natCast]
   exact ξ.pow_mem hg m
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_div_zpow (hA : IsNormalAffineChart A) {ξ : Subalgebra k K} (hξA : ξ ∈ spec A) {g : K} (hg0 : g ≠ 0)
     (hpos : ∀ x ∈ ξ, x ≠ 0 → ∃ n : ℤ, 0 ≤ n ∧ IsUnitIn ξ (x / g ^ n)) {y : K} (hy : y ≠ 0) :
     ∃ n : ℤ, IsUnitIn ξ (y / g ^ n) := by

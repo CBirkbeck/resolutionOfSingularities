@@ -45,6 +45,6 @@ theorem affinoidOfCurveSubring_of_tateSubmoduleNormedGenerators {k : Type u} [Fi
     · exact evalTsum_mem G.subring G.closed a₀ (fun ν => (ha₀ ν).1) _ fun I => hEC (hZc J I).1
     · exact norm_evalTsum_le (fun ν => (ha₀ ν).2) (norm_nonneg _) fun I => (hZc J I).2
   · intro x' hx'
-    exact isGoodPoint_comp_inclusion G.le G.ι G.ι_mem hcι hι U.aff.2.2.1 x' hx'
+    exact isGoodPoint_comp_inclusion G.le G.ι hcι hι U.aff.2.2.1 x' hx'
 
 end Desingularization.LogResolution.AnalyticFrames

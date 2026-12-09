@@ -12,6 +12,7 @@ noncomputable def teichmullerMonomial {l : ℕ} (γ : Fin l → Oˣ) (J : Fin l 
   ((∏ i, (Units.map (WittVector.teichmuller p) (γ i)) ^ (J i) : (WittVector p O)ˣ) :
     WittVector p O)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem coeff_zero_teichmullerMonomial {l : ℕ} (γ : Fin l → Oˣ) (J : Fin l →₀ ℤ) :
     (teichmullerMonomial (p := p) γ J).coeff 0 = ((∏ i, γ i ^ J i : Oˣ) : O) := by
   rw [← WittVector.constantCoeff_apply, teichmullerMonomial]
@@ -28,6 +29,7 @@ theorem sub_teichmuller_coeff_zero_mem_span_p (z : WittVector p O) :
   rw [← WittVector.ker_constantCoeff, RingHom.mem_ker, map_sub, WittVector.constantCoeff_apply,
     WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero, sub_self]
 
+omit [CharP O p] [PerfectRing O p] in
 theorem map_distinguishedPowerSeries {n : ℕ} (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
     ψ (distinguishedPowerSeries π₀ h) = (p : WittVector p O) - WittVector.teichmuller p π₀ * ψ h := by

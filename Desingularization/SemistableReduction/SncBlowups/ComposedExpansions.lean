@@ -29,11 +29,11 @@ theorem composeList_expand_eq_C (l : List (LocalPresentation k K)) (f : K) (h : 
       (p.τ (coeff (Finsupp.sumFinsuppEquivProdFinsupp d).2 ((composeList l).τ f))) = _
     rw [h1, coeff_C, coeff_C]
     by_cases hd2 : (Finsupp.sumFinsuppEquivProdFinsupp d).2 = 0
-    · rw [if_pos hd2, h2, coeff_C]
+    · rw [ite_eq_left hd2, h2, coeff_C]
       by_cases hd1 : (Finsupp.sumFinsuppEquivProdFinsupp d).1 = 0
-      · rw [if_pos hd1, if_pos ((eq_zero_iff_sumFinsuppEquivProdFinsupp d).2 ⟨hd1, hd2⟩)]
-      · rw [if_neg hd1, if_neg fun h => hd1 ((eq_zero_iff_sumFinsuppEquivProdFinsupp d).1 h).1]
-    · rw [if_neg hd2, map_zero, map_zero, if_neg fun h => hd2 ((eq_zero_iff_sumFinsuppEquivProdFinsupp d).1 h).2]
+      · rw [ite_eq_left hd1, ite_eq_left ((eq_zero_iff_sumFinsuppEquivProdFinsupp d).2 ⟨hd1, hd2⟩)]
+      · rw [ite_eq_right hd1, ite_eq_right fun h => hd1 ((eq_zero_iff_sumFinsuppEquivProdFinsupp d).1 h).1]
+    · rw [ite_eq_right hd2, map_zero, map_zero, ite_eq_right fun h => hd2 ((eq_zero_iff_sumFinsuppEquivProdFinsupp d).1 h).2]
 
 theorem exists_pos_bound_forall_mem_list {α : Type*} (L : List α) (Z : α → ℝ → Prop)
     (h : ∀ p ∈ L, ∃ m₀ : ℝ, 0 < m₀ ∧ ∀ m', 0 < m' → m' ≤ m₀ → Z p m') :

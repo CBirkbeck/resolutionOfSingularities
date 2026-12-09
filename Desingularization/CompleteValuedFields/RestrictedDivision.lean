@@ -9,6 +9,7 @@ noncomputable def keysNormGt (x : Fin s → MvPowerSeries (Fin r) E) (t : ℝ) :
   classical
   exact if h : {ρ | t < ‖coeffAt x ρ‖}.Finite then h.toFinset.image positionKey else ∅
 
+omit [IsUltrametricDist E] in
 lemma mem_keysNormGt_iff {x : Fin s → MvPowerSeries (Fin r) E} (hx : AllRestricted x) {t : ℝ} (ht : 0 < t)
     (k : PositionKey r s) : k ∈ keysNormGt x t ↔ ∃ ρ, t < ‖coeffAt x ρ‖ ∧ positionKey ρ = k := by
   have hfin : {ρ | t < ‖coeffAt x ρ‖}.Finite :=
@@ -18,9 +19,11 @@ lemma mem_keysNormGt_iff {x : Fin s → MvPowerSeries (Fin r) E} (hx : AllRestri
 lemma norm_sub_le_max (a b : E) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
   simpa [sub_eq_add_neg, norm_neg] using IsUltrametricDist.norm_add_le_max a (-b)
 
+omit [IsUltrametricDist E] in
 lemma coeffAt_sub (x y : Fin s → MvPowerSeries (Fin r) E) (ρ) : coeffAt (x - y) ρ = coeffAt x ρ - coeffAt y ρ := by
   simp [coeffAt]
 
+omit [IsUltrametricDist E] in
 lemma sub_mem {M : Set (Fin s → MvPowerSeries (Fin r) E)} (hM : IsRestrictedSubmodule M) {x y}
     (hx : x ∈ M) (hy : y ∈ M) : x - y ∈ M := by
   have : (C (σ := Fin r) (-1 : E)) • y = -y := by
@@ -28,14 +31,16 @@ lemma sub_mem {M : Set (Fin s → MvPowerSeries (Fin r) E)} (hM : IsRestrictedSu
   rw [sub_eq_add_neg, ← this]
   exact hM.add _ hx _ (hM.smul _ (isRestricted_C _) _ hy)
 
+omit [IsUltrametricDist E] in
 lemma isRestricted_monomial (ν : Fin r →₀ ℕ) (a : E) : IsRestricted (monomial ν a) := by
   intro ε hε
   refine (Set.finite_singleton ν).subset fun I hI => ?_
   simp only [Set.mem_ofPred_eq, coeff_monomial] at hI
   by_contra h
   rw [Set.mem_singleton_iff] at h
-  rw [if_neg h, norm_zero] at hI; linarith
+  rw [ite_eq_right h, norm_zero] at hI; linarith
 
+omit [IsUltrametricDist E] in
 lemma coeffAt_monomial_smul (ν : Fin r →₀ ℕ) (a : E) (y : Fin s → MvPowerSeries (Fin r) E) (ρ) :
     coeffAt (monomial ν a • y) ρ = if ν ≤ ρ.2 then a * coeffAt y (ρ.1, ρ.2 - ν) else 0 := by
   simp only [coeffAt, Pi.smul_apply, smul_eq_mul, coeff_monomial_mul]
@@ -95,7 +100,7 @@ lemma exists_division_norm_le_mul (N : ℝ) (hN : 0 < N) (x : Fin s → MvPowerS
   have hCoeffAtEqZero : coeffAt x' π = 0 := by
     rw [hx', coeffAt_sub, hm, coeffAt_monomial_smul]
     have hν : ν ≤ π.2 := by rw [hπβ]; exact le_add_self
-    rw [if_pos hν]
+    rw [ite_eq_left hν]
     have : (π.1, π.2 - ν) = β := by rw [hπβ]; simp
     rw [this, hg1 β hβ, mul_one, ha, sub_self]
   have hx'N : ∀ ρ, ‖coeffAt x' ρ‖ ≤ N := fun ρ => by
@@ -121,7 +126,7 @@ lemma exists_division_norm_le_mul (N : ℝ) (hN : 0 < N) (x : Fin s → MvPowerS
   let c : Fin s × (Fin r →₀ ℕ) → MvPowerSeries (Fin r) E := fun γ => c' γ + if γ = β then m else 0
   have hsum : ∑ γ ∈ B, c γ • g γ = ∑ γ ∈ B, c' γ • g γ + m • g β := by
     simp only [c, add_smul, Finset.sum_add_distrib, ite_smul, zero_smul, Finset.sum_ite_eq',
-      if_pos hβ]
+      ite_eq_left hβ]
   have heq : x - ∑ γ ∈ B, c γ • g γ = x' - ∑ γ ∈ B, c' γ • g γ := by
     rw [hsum, hx']; abel
   refine ⟨c, ?_, ?_, by rw [heq]; exact hc'M, by rw [heq]; exact hc'ε⟩
@@ -141,7 +146,7 @@ lemma exists_division_norm_le_mul (N : ℝ) (hN : 0 < N) (x : Fin s → MvPowerS
     apply hμ
     rw [hno.1, zero_add]
     split_ifs
-    · rw [hm, coeff_monomial, if_neg hno.2]
+    · rw [hm, coeff_monomial, ite_eq_right hno.2]
     · simp
 
 end

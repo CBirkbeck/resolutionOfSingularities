@@ -14,9 +14,9 @@ theorem everyLayerHasExpansion {k : Type u} [Field k] [Desingularization.Perfect
     EveryLayerHasExpansion k p := by
   intro K P _ _ _ _ _ v G ι n t s e' j hj S κ w β hv hFr hsj hBig hJ _ _ hSt E L Y
   have hn : ∀ x, ‖L.η x‖ = v x := fun x => (Y.iso x).trans (hv x)
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
-  haveI : IsAlgClosed E.Q := E.big.ac
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
+  have : IsAlgClosed E.Q := E.big.ac
   refine ⟨?_, ?_⟩
   · intro h N hh
     obtain ⟨r, b, a, hb, hle, hlt⟩ := exists_valuation_sub_sum_mul_pow_lt v hFr.gr (baseSubfield k t j).toSubalgebra.toSubring

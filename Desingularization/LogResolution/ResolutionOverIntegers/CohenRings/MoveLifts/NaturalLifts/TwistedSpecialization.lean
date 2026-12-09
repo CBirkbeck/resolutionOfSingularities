@@ -41,7 +41,7 @@ noncomputable def twistedSpecializationOn : A →+* UntiltField Vp Q.ξ :=
 
 theorem twistedEval_apply_of_mem_piece {u : Fin l → ℤ} {a : A} (ha : (a : K') ∈ G.pc u) :
     twistedSpecializationOn G A hA Q hAQ γ a = (characterValue (teichmullerUnits Q γ) u : UntiltField Vp Q.ξ) * Q.η ⟨a, hAQ a.2⟩ := by
-  letI := gradedRing G A hA
+  let := gradedRing G A hA
   exact twistByCharacter_of_mem (gradingPiece G A) (teichmullerUnits Q γ) (specializationOn A Q hAQ) (show a ∈ gradingPiece G A u from ha)
 
 variable [IsDomain (UntiltRing Vp Q.ξ)]

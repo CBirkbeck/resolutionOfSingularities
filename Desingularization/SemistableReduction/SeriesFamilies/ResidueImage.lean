@@ -88,7 +88,7 @@ lemma preservesCoeffs_and_radius_mem_of_chartAlgebra_le (hB : SubalgebraSpectrum
 
 lemma closureIdeal_self (ξ : Subalgebra k K) : closureIdeal ξ ξ = Desingularization.LogRegularModels.nonUnits ξ := by
   ext f
-  simp only [closureIdeal, Desingularization.LogRegularModels.nonUnits, Set.mem_setOf_eq]
+  simp only [closureIdeal, Desingularization.LogRegularModels.nonUnits, Set.mem_ofPred_eq]
   exact ⟨fun h => h.2 le_rfl, fun h => ⟨h.1, fun _ => h⟩⟩
 
 lemma presentation_mem_presentationsAt_of_mem_spec {X : Desingularization.LogRegularModels.Model k K} (m : PresentationFamily X) (i : m.ι) {R : Subalgebra k K} (h : R ∈ Desingularization.LogRegularModels.spec (m.A i)) :

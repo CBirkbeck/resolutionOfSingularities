@@ -50,7 +50,7 @@ theorem resolutionHypothesesOfCharP_of_charts_toric_rankSucc (p : ℕ) [Fact p.P
     (hChartsAlongAxes : letI : Desingularization.LogResolution.FFiniteCharPos κ := Desingularization.LogResolution.FFiniteCharPos.of_charP_of_frobeniusFinite κ p; ∀ n, Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ChartsAlongAxesAfterGaussExtension κ n)
     (hT : letI : Desingularization.LogResolution.FFiniteCharPos κ := Desingularization.LogResolution.FFiniteCharPos.of_charP_of_frobeniusFinite κ p; Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ToricRefinement κ)
     (hR : letI : Desingularization.LogResolution.FFiniteCharPos κ := Desingularization.LogResolution.FFiniteCharPos.of_charP_of_frobeniusFinite κ p; Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.ResolutionOfRankSuccResolution κ) : ResolutionHypothesesOfCharP p κ := by
-  letI : Desingularization.LogResolution.FFiniteCharPos κ := Desingularization.LogResolution.FFiniteCharPos.of_charP_of_frobeniusFinite κ p
+  let : Desingularization.LogResolution.FFiniteCharPos κ := Desingularization.LogResolution.FFiniteCharPos.of_charP_of_frobeniusFinite κ p
   exact resolutionHypotheses_of_hasRelativeResolution κ (hasRelativeResolutionOfEffectiveDimLE_of_charts_toric_rankSucc κ hChartsAlongAxes hT hR)
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.RelativeResolutionHypotheses

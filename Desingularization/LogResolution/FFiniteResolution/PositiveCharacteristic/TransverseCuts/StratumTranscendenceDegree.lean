@@ -36,7 +36,7 @@ theorem trdeg_lt_alephZero_of_isEssentiallyFiniteType {R : Subalgebra k K} (hR :
   obtain ⟨A, hfgA, hfr, -⟩ := hR
   have hfg : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hfgA
   have h1 : Algebra.trdeg k A < Cardinal.aleph0 := trdeg_lt_aleph0_of_finiteType
-  haveI : Algebra.IsAlgebraic A K := ⟨fun x => by
+  have : Algebra.IsAlgebraic A K := ⟨fun x => by
     obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hfr x
     refine ⟨Polynomial.C ⟨b, hb⟩ * Polynomial.X - Polynomial.C ⟨a, ha⟩, ?_, ?_⟩
     · intro h

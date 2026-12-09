@@ -9,18 +9,22 @@ variable {k K KY : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k 
 
 def imageSubalgebra (e : ClosedEmbedding F FY) (T : Subalgebra k KY) : Subalgebra k K := (T.comap e.η.val).map e.ρ
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem mem_imageSubalgebra (e : ClosedEmbedding F FY) {T : Subalgebra k KY} {y : K} :
     y ∈ imageSubalgebra e T ↔ ∃ x : e.η, (x : KY) ∈ T ∧ e.ρ x = y := by
   simp only [imageSubalgebra, Subalgebra.mem_map, Subalgebra.mem_comap]; rfl
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem residueMap_mem_imageSubalgebra (e : ClosedEmbedding F FY) {T : Subalgebra k KY} (x : e.η) (hx : (x : KY) ∈ T) :
     e.ρ x ∈ imageSubalgebra e T :=
   (mem_imageSubalgebra e).2 ⟨x, hx, rfl⟩
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem isUnitIn_genericLocalRing_of_residueMap_ne_zero (e : ClosedEmbedding F FY) {x : e.η} (h : e.ρ x ≠ 0) : IsUnitIn e.η (x : KY) := by
   by_contra h'
   exact h ((e.ker x).2 h')
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem residueMap_inv (e : ClosedEmbedding F FY) {x : e.η} (hu : IsUnitIn e.η (x : KY)) :
     e.ρ ⟨(x : KY)⁻¹, hu.2.2⟩ = (e.ρ x)⁻¹ := by
   have h1 : x * ⟨(x : KY)⁻¹, hu.2.2⟩ = 1 := Subtype.ext (mul_inv_cancel₀ hu.2.1)
@@ -28,6 +32,7 @@ theorem residueMap_inv (e : ClosedEmbedding F FY) {x : e.η} (hu : IsUnitIn e.η
   rw [map_mul, map_one] at h2
   exact eq_inv_of_mul_eq_one_right h2
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem isUnitIn_imageSubalgebra_iff (e : ClosedEmbedding F FY) {T : Subalgebra k KY} (hT : T ≤ e.η) (hl : IsLocalSubalgebra T)
     (x : e.η) (hx : (x : KY) ∈ T) : IsUnitIn (imageSubalgebra e T) (e.ρ x) ↔ IsUnitIn T (x : KY) := by
   constructor
@@ -59,20 +64,24 @@ theorem isUnitIn_imageSubalgebra_iff (e : ClosedEmbedding F FY) {T : Subalgebra 
 
 def liftSubalgebra (e : ClosedEmbedding F FY) (S : Subalgebra k K) : Subalgebra k KY := (S.comap e.ρ).map e.η.val
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem mem_liftSubalgebra (e : ClosedEmbedding F FY) {S : Subalgebra k K} {z : KY} :
     z ∈ liftSubalgebra e S ↔ ∃ x : e.η, e.ρ x ∈ S ∧ (x : KY) = z := by
   simp only [liftSubalgebra, Subalgebra.mem_map, Subalgebra.mem_comap]; rfl
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem liftSubalgebra_le_genericLocalRing (e : ClosedEmbedding F FY) (S : Subalgebra k K) : liftSubalgebra e S ≤ e.η := by
   intro z hz
   obtain ⟨x, -, rfl⟩ := (mem_liftSubalgebra e).1 hz
   exact x.2
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem residueMap_mem_of_mem_liftSubalgebra (e : ClosedEmbedding F FY) {S : Subalgebra k K} {x : e.η} (h : (x : KY) ∈ liftSubalgebra e S) :
     e.ρ x ∈ S := by
   obtain ⟨x', hx', e'⟩ := (mem_liftSubalgebra e).1 h
   rwa [show x = x' from Subtype.ext e'.symm]
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem isUnitIn_liftSubalgebra (e : ClosedEmbedding F FY) {S : Subalgebra k K} {x : e.η} (h : IsUnitIn S (e.ρ x)) :
     IsUnitIn (liftSubalgebra e S) (x : KY) := by
   have hu := isUnitIn_genericLocalRing_of_residueMap_ne_zero e h.2.1
@@ -80,6 +89,7 @@ theorem isUnitIn_liftSubalgebra (e : ClosedEmbedding F FY) {S : Subalgebra k K} 
   rw [residueMap_inv e hu]
   exact h.2.2
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem isLocalSubalgebra_liftSubalgebra (e : ClosedEmbedding F FY) {S : Subalgebra k K} (hS : IsLocalSubalgebra S) : IsLocalSubalgebra (liftSubalgebra e S) := by
   intro z hz
   obtain ⟨x, hx, rfl⟩ := (mem_liftSubalgebra e).1 hz

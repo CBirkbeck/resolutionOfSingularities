@@ -149,7 +149,7 @@ theorem monomialLattice_eq_top_of_isSimpleNormalCrossingsAt (hB : SubalgebraSpec
       rw [e1, Int.toNat_of_nonneg hp, Int.toNat_of_nonneg hq]; ring
     have hdU : IsUnitIn ηi (LogCharts.laurentMonomial C.e d) := isUnitIn_of_le hξη ((hU0 ξ d).mpr hd0)
     have hqU : IsUnitIn ηi (LogCharts.laurentMonomial C.e ((lam (δ i) ξ).toNat • δ j)) :=
-      hunit _ (C.Q.nsmul_mem (hδQ j) _) (by simp [δ, Pi.single_apply, Ne.symm hij])
+      hunit _ (C.Q.nsmul_mem (hδQ j) _) (by simp [δ, Ne.symm hij])
     have hpU : IsUnitIn ηi (LogCharts.laurentMonomial C.e ((lam (δ j) ξ).toNat • δ i)) := by
       have e1 : (lam (δ j) ξ).toNat • δ i = d + (lam (δ i) ξ).toNat • δ j := by simp [d]
       rw [e1, laurentMonomial_add]; exact isUnitIn_mul hdU hqU

@@ -24,6 +24,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {p : ℕ} [hp : Fact p.Prime] [CharP P p] {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a₀ : Fin j}
 
+omit [CompleteSpace P] in
 lemma norm_mul_sub_mul_le {x x' y y' : P} {ε : ℝ} (hx : ‖x - x'‖ ≤ ε) (hy : ‖y - y'‖ ≤ ε) (hy1 : ‖y‖ ≤ 1)
     (hx1 : ‖x'‖ ≤ 1) : ‖x * y - x' * y'‖ ≤ ε := by
   have e : x * y - x' * y' = (x - x') * y + x' * (y - y') := by ring
@@ -82,7 +83,7 @@ theorem IsSmallPeriodicSubstitution.exists_differenceOperator_D_eq_one (H : IsSm
   · show constantCoeff ((h0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) _) = 0
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, map_sub, constantCoeff_C, sub_self]
   · show ‖coeff (Finsupp.single b 1) ((h0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) _) - _‖ ≤ _
-    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, map_sub, coeff_C, if_neg (by simp), sub_zero, hh0, coeff_single_mul]
+    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, map_sub, coeff_C, ite_eq_right (by simp), sub_zero, hh0, coeff_single_mul]
     set q : P := ((p - 1).factorial : P)
     have hα : constantCoeff A * constantCoeff A' = 1 := by rw [← map_mul, hAA', map_one]
     have hα0 : constantCoeff A ≠ 0 := by intro h; rw [h, norm_zero] at hAn; exact zero_ne_one hAn

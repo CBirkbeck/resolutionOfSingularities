@@ -27,6 +27,7 @@ noncomputable def normalizationModel (M : FunctionFieldModel S k K) (hNF : Desin
 
 variable (M : FunctionFieldModel S k K) (hNF : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalizationIsFiniteChart k)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromNormalization_genericPoint : fromNormalization S (genericPoint (normalization S)) = genericPoint S := by
   rw [← closedPointImage_eq_genericPoint, fromNormalization_closedPointImage]
 
@@ -41,10 +42,12 @@ theorem stalkToField_normalizationModel_stalkMap (x' : normalization S) (a : S.p
 section
 variable {U : S.Opens} (hU : IsAffineOpen U) (hne : genericPoint S ∈ U)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem genericPoint_normalization_mem_preimage (hne : genericPoint S ∈ U) : genericPoint (normalization S) ∈ fromNormalization S ⁻¹ᵁ U := by
   show fromNormalization S (genericPoint (normalization S)) ∈ U
   rw [fromNormalization_genericPoint]; exact hne
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem closedPointImage_mem_preimage (hne : genericPoint S ∈ U) : closedPointImage S ∈ fromNormalization S ⁻¹ᵁ U := by
   show fromNormalization S (closedPointImage S) ∈ U
   rw [fromNormalization_closedPointImage]; exact hne
@@ -58,11 +61,12 @@ theorem sectionsToField_normalizationModel_app (a : Γ(S, U)) : sectionsToField 
   refine h.trans ?_
   exact congrArg M.φ (stalkToFunctionField_germ (show fromNormalization S (genericPoint (normalization S)) ∈ U from genericPoint_normalization_mem_preimage hne) a)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem normalizationStalkToFunctionField_germ (b : Γ(normalization S, fromNormalization S ⁻¹ᵁ U)) :
     letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
     (normalizationStalkToFunctionField S).hom (((normalization S).presheaf.germ _ (closedPointImage S) (closedPointImage_mem_preimage hne)).hom b) =
       (preimageSectionsIso hne).hom.hom ((((fromSpecFunctionField S).normalizationObjIso hU).hom.hom b) : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) := by
-  letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
+  let := ((fromSpecFunctionField S).app U).hom.toAlgebra
   have h1 := congrArg (fun φ => φ.hom b) (Scheme.germ_stalkClosedPointTo (specFunctionFieldToNormalization S) (fromNormalization S ⁻¹ᵁ U) (closedPointImage_mem_preimage hne))
   have h2 := congrArg (fun φ => φ.hom b) ((fromSpecFunctionField S).normalizationObjIso_hom_val hU)
   simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h1 h2
@@ -79,7 +83,7 @@ theorem sectionsToField_normalizationModel_eq (b : Γ(normalization S, fromNorma
     letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
     sectionsToField (normalizationModel M hNF) (genericPoint_normalization_mem_preimage hne) b =
       preimageSectionsEquivField M hne ((((fromSpecFunctionField S).normalizationObjIso hU).hom.hom b) : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) := by
-  letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
+  let := ((fromSpecFunctionField S).app U).hom.toAlgebra
   rw [preimageSectionsEquivField_apply, ← normalizationStalkToFunctionField_germ hU hne b]
   show M.φ ((normalizationStalkToFunctionField S).hom (((normalization S).presheaf.stalkSpecializes (closedPointImage_specializes_genericPoint S)).hom
     (((normalization S).presheaf.germ _ _ (genericPoint_normalization_mem_preimage hne)).hom b))) = _
@@ -87,8 +91,8 @@ theorem sectionsToField_normalizationModel_eq (b : Γ(normalization S, fromNorma
 
 theorem isIntegral_sectionsToField_normalizationModel (hU : IsAffineOpen U) (b : Γ(normalization S, fromNormalization S ⁻¹ᵁ U)) :
     letI := (sectionsToField M hne).toAlgebra; IsIntegral Γ(S, U) (sectionsToField (normalizationModel M hNF) (genericPoint_normalization_mem_preimage hne) b) := by
-  letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
-  letI := (sectionsToField M hne).toAlgebra
+  let := ((fromSpecFunctionField S).app U).hom.toAlgebra
+  let := (sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
     AlgEquiv.ofRingEquiv (f := preimageSectionsEquivField M hne) (fun a => preimageSectionsEquivField_app_eq_sectionsToField M hne a)
   rw [sectionsToField_normalizationModel_eq M hNF hU hne b]
@@ -96,8 +100,8 @@ theorem isIntegral_sectionsToField_normalizationModel (hU : IsAffineOpen U) (b :
 
 theorem exists_sectionsToField_normalizationModel_eq_of_isIntegral (hU : IsAffineOpen U) (z : K) (hz : letI := (sectionsToField M hne).toAlgebra; IsIntegral Γ(S, U) z) :
     ∃ b, sectionsToField (normalizationModel M hNF) (genericPoint_normalization_mem_preimage hne) b = z := by
-  letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
-  letI := (sectionsToField M hne).toAlgebra
+  let := ((fromSpecFunctionField S).app U).hom.toAlgebra
+  let := (sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
     AlgEquiv.ofRingEquiv (f := preimageSectionsEquivField M hne) (fun a => preimageSectionsEquivField_app_eq_sectionsToField M hne a)
   have hw : IsIntegral Γ(S, U) (e.symm z) := hz.map e.symm.toAlgHom
@@ -108,9 +112,10 @@ theorem exists_sectionsToField_normalizationModel_eq_of_isIntegral (hU : IsAffin
   rw [this]
   exact e.apply_symm_apply z
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromNormalization_app_bijective (M : FunctionFieldModel S k K) (hU : IsAffineOpen U) (hne : genericPoint S ∈ U) (hic : IsIntegrallyClosed Γ(S, U)) : Function.Bijective ((fromNormalization S).app U).hom := by
-  letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
-  letI := (sectionsToField M hne).toAlgebra
+  let := ((fromSpecFunctionField S).app U).hom.toAlgebra
+  let := (sectionsToField M hne).toAlgebra
   have := isFractionRing_sectionsToField M hne hU
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
     AlgEquiv.ofRingEquiv (f := preimageSectionsEquivField M hne) (fun a => preimageSectionsEquivField_app_eq_sectionsToField M hne a)

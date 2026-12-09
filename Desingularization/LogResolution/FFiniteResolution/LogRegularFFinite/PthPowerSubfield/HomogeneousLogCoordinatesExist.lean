@@ -28,7 +28,7 @@ private theorem ne_zero_of_isPBasis (p : ℕ) [hp : Fact p.Prime] {R : Type u} [
 
 theorem homogeneousLogCoordinatesExist_of_existsHomogeneousLogCoord (k : Type u) [Field k] [Desingularization.LogResolution.FrobeniusFinite k] (p : ℕ) [hpp : Fact p.Prime] [CharP k p]
     (hExistsHomogeneousLogCoord : ExistsHomogeneousLogCoord k) : HomogeneousLogCoordinatesExist k := by
-  haveI : Desingularization.LogResolution.FFiniteCharPos k := Desingularization.LogResolution.FFiniteCharPos.of_charP_of_frobeniusFinite k p
+  have : Desingularization.LogResolution.FFiniteCharPos k := Desingularization.LogResolution.FFiniteCharPos.of_charP_of_frobeniusFinite k p
   have hb : LocalizationAxioms k := localizationAxioms k
   have hG : GradingProperties k := gradingProperties k hb
   have hGL : GradedLocalChart k := TorificChartData.GradedChartLocalization.gradedChartLocalizes_of_localizationAxioms k hb
@@ -38,8 +38,8 @@ theorem homogeneousLogCoordinatesExist_of_existsHomogeneousLogCoord (k : Type u)
   have hLogMonomialNonunitIff : LogMonomialIsMonomialNonunitIff k := logMonomialIsMonomialNonunitIff k
   intro K K' _ _ _ _ i μ E M c g hTS R' hR hgood
   obtain ⟨ht, htop, hM, hE, hinv, hu, hgE, hg0, hμE, hgμ⟩ := hTS
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP K' p := charP_of_injective_algebraMap (algebraMap k K').injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K' p := charP_of_injective_algebraMap (algebraMap k K').injective p
   have hμ : μ ≠ 0 := WeightGrading.ne_zero_of_transcendental i μ ht
   have hle : E ≤ R' := (hb.spec_iff.1 hR).2.1
   have hlocR' : IsLocalSubring R' := (hb.spec_iff.1 hR).1
@@ -57,9 +57,9 @@ theorem homogeneousLogCoordinatesExist_of_existsHomogeneousLogCoord (k : Type u)
   have hlam0 : lam ≠ 0 := by rintro rfl; simp at hq; omega
   obtain ⟨hchart0, -, hcl3, -⟩ := hGL K K' i μ E M c ht htop hM hE hinv hu
   have hPt0 : IsPoint (R'.comap i) := ⟨E.comap i, hchart0, hcl3 R' hR⟩
-  haveI : IsLocalRing (R'.comap i) := hb.loc_iff.1 (hb.spec_iff.1 (hcl3 R' hR)).1
-  haveI : CharP (R'.comap i) p := charP_of_injective_algebraMap (algebraMap k (R'.comap i)).injective p
-  haveI : CharP (ResidueField (R'.comap i)) p :=
+  have : IsLocalRing (R'.comap i) := hb.loc_iff.1 (hb.spec_iff.1 (hcl3 R' hR)).1
+  have : CharP (R'.comap i) p := charP_of_injective_algebraMap (algebraMap k (R'.comap i)).injective p
+  have : CharP (ResidueField (R'.comap i)) p :=
     charP_of_injective_algebraMap (algebraMap k (ResidueField (R'.comap i))).injective p
   have hFR := RegularPointGood.isFrobeniusFinite_of_isPoint p (R'.comap i) hPt0
   have hFk := RegularPointGood.isFrobeniusFinite_residueField p (R'.comap i) hFR
@@ -96,7 +96,7 @@ theorem homogeneousLogCoordinatesExist_of_existsHomogeneousLogCoord (k : Type u)
         (hGs1 x hx).2).2 (LaurentEvaluation.isUnitIn_mono hleS h)⟩
   have hNU : ∀ l f, f ∈ R' → ¬ Desingularization.LogRegularModels.IsUnitIn R' f → HasPowerWeight i μ l f → f ∈ Submodule.span (weightZeroSubalgebra i R')
       {z | ∃ x ∈ Gs, ∃ b ∈ weightSpace i μ R' (l - linearWeight we wy lam x), z = characterMonomial C.e C.y ν x * b} :=
-    fun l f hf hfU hw => TorificChartData.WeightSpaceCharacterSpan.mem_span_characterMonomial_mul_weightSpace hb hG ht htop hinv hR hP0 hpU C hν hwe hwy hνw hGs2 hf hfU hw
+    fun l f hf hfU hw => TorificChartData.WeightSpaceCharacterSpan.mem_span_characterMonomial_mul_weightSpace hb hG ht htop hinv hR hP0 hpU C hwe hwy hνw hGs2 hf hfU hw
   have hstep : ∀ l f, f ∈ weightSpace i μ R' l → f ∈ characterSpan (i := i) R' C.Q (characterMonomial C.e C.y ν) (linearWeight we wy lam) l ⊔
       Submodule.span (weightZeroSubalgebra i R') {z | ∃ x ∈ Gs, ∃ b ∈ weightSpace i μ R' (l - linearWeight we wy lam x), z = characterMonomial C.e C.y ν x * b} := by
     intro l f hf
@@ -135,7 +135,7 @@ theorem homogeneousLogCoordinatesExist_of_existsHomogeneousLogCoord (k : Type u)
     mem := hQR
     nonU := ?_
     span := fun l f hf hw => hspan l ⟨hf, hw⟩
-    maxl := fun f hf => TorificChartData.WeightSpaceCharacterSpan.map_mem_spanIn_characterMonomial_of_mem_nonUnits ht C hν hy0 hνw Gs hGensNonunitMonomial hNU hspan hQR hf
+    maxl := fun f hf => TorificChartData.WeightSpaceCharacterSpan.map_mem_spanIn_characterMonomial_of_mem_nonUnits ht C hν hy0 Gs hGensNonunitMonomial hNU hspan hQR hf
     res := by rw [ringExpChar.eq K p]; exact hWres
     dim := hdim
     bdry := ?_ }⟩

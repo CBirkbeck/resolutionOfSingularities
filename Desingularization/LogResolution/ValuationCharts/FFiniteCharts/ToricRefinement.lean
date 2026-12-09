@@ -5,9 +5,9 @@ open IntermediateField Polynomial
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.FrobeniusFiniteness
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Desingularization.LogResolution.LocalUniformizationCharts.FrobeniusFiniteness
 
 namespace CongruenceModIdeal
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω]
@@ -112,8 +112,7 @@ theorem existsChartExtSameResidue_of_charP {k Ω : Type u} [Field k] [Field Ω] 
       have h1 : w (∑ I, pMonomial (ringExpChar Ω) C.W I * (g I - g₀ I) ^ ringExpChar Ω) < 1 := by
         refine Valuation.map_sum_lt _ one_ne_zero fun I _ => ?_
         rw [map_mul, map_pow]
-        exact mul_lt_one_of_nonneg_of_lt_one_right
-          (C.valuation_le_one (Subalgebra.prod_mem _ fun i _ => C.R.pow_mem (C.W_mem i) _)) zero_le (pow_lt_one₀ zero_le (hd I) hq0)
+        exact (mul_le_of_le_one_left zero_le (C.valuation_le_one (Subalgebra.prod_mem _ fun i _ => C.R.pow_mem (C.W_mem i) _))).trans_lt (pow_lt_one₀ zero_le (hd I) hq0)
       have h2 := Valuation.map_sub_lt _ hv h1
       simp only [sub_pow_char, mul_sub, Finset.sum_sub_distrib, sub_sub_cancel] at h2
       have := Valuation.map_add_lt _ (hd I) (C.res_pind g₀ hg₀ h2 I)
@@ -269,4 +268,4 @@ theorem existsToricRefinement_of_charP {k Ω : Type u} [Field k] [Field Ω] [Alg
     · rintro ⟨j, rfl⟩; exact ⟨Fin.cast hr'.symm j, by rw [hxe]; simp⟩
     · rintro ⟨i, rfl⟩; exact ⟨Fin.cast hr' i, (hxe i).symm⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

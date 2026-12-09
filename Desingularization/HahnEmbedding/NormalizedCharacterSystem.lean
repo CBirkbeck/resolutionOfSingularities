@@ -15,6 +15,7 @@ theorem characterEval_X_pow_mul_map_iterateFrobenius {ι : Type*} [Fintype ι] (
   rw [additivePolyEval_X_pow_mul, show z j ^ p ^ m = iterateFrobenius κ p m (z j) by
     rw [iterateFrobenius_def], additivePolyEval_map]
 
+omit [Fact (Nat.Prime p)] [CharP κ p] in
 theorem characterEval_sum_C_mul {ι σ : Type*} [Fintype ι] [Fintype σ] (b : σ → κ) (q : σ → ι → κ[X])
     (z : ι → κ) :
     characterEval p (fun j => ∑ m, C (b m) * q m j) z = ∑ m, b m * characterEval p (q m) z := by
@@ -54,7 +55,7 @@ theorem exists_normalized_characterEval_system {e : ℕ} (B : IntermediateField 
     rw [iterateFrobenius_def, ← pow_mul, ← pow_add, Nat.add_sub_cancel' (hD l)]
   have hlead1 : ∀ l j, (ψ1 l (Sum.inl j)).coeff D = a₁ l j ^ p ^ D ∧
       (ψ1 l (Sum.inr j)).coeff D = a₂ l j ^ p ^ D := fun l j => by
-    rw [hc1, hc1, if_pos (Nat.sub_le _ _), if_pos (Nat.sub_le _ _),
+    rw [hc1, hc1, ite_eq_left (Nat.sub_le _ _), ite_eq_left (Nat.sub_le _ _),
       Nat.sub_sub_self (hD l), (hlead l j).1, (hlead l j).2, hpow, hpow]
     exact ⟨rfl, rfl⟩
   have hFinj : ∀ m, Function.Injective (F m) := fun m => (F m).injective

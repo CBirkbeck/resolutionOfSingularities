@@ -19,9 +19,10 @@ structure FractionExtensionHypotheses (N K' : Subfield P) (C : Subring P) (φ₁
 lemma fractionExtension_sub_approx_le (h : FractionExtensionHypotheses N K' C φ₁ ε f E) {y x : P} {e : ℕ} (ha : IsFractionApprox C f E y x e) (hy : ‖y‖ ≤ 1) :
     IsRestrictedGaussNormLE N E (fractionExtension C φ₁ f E y - φ₁ x * (φ₁ f)⁻¹ ^ e) := by
   have hex : ∃ x e, IsFractionApprox C f E y x e := ⟨x, e, ha⟩
-  rw [fractionExtension, dif_pos hex]
+  rw [fractionExtension, dite_eq_left hex]
   exact map_approx_sub_map_approx_le h.ph h.fC h.f1 h.G h.hE h.hE1.le hex.choose_spec.choose_spec ha hy
 
+omit [IsUltrametricDist P] in
 lemma exists_isFractionApprox (h : FractionExtensionHypotheses N K' C φ₁ ε f E) {y : P}
     (hA : y ∈ closure {y | ∃ (x : C) (e : ℕ), y = x / f ^ e}) : ∃ x e, IsFractionApprox C f E y x e := by
   obtain ⟨b, ⟨x, e, rfl⟩, hd⟩ := Metric.mem_closure_iff.1 hA E h.hE0

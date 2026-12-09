@@ -9,6 +9,7 @@ variable (p : ℕ) [Fact p.Prime] {κ A : Type u} [Field κ] [CharP κ p] [CommR
 
 noncomputable def complLevel (k : ℕ) : Submodule κ A := (Submodule.exists_isCompl (L (k + 2))).choose
 
+omit [FiniteDimensional κ A] in
 lemma isCompl_complLevel (k : ℕ) : IsCompl (L (k + 2)) (complLevel L k) := (Submodule.exists_isCompl (L (k + 2))).choose_spec
 
 noncomputable def gradedPiece (k : ℕ) : Submodule κ A := L (k + 1) ⊓ complLevel L k
@@ -26,6 +27,7 @@ variable {p L K}
 
 lemma gradedBasisElem_mem (i : GradedBasisIndex L K) : gradedBasisElem L K i ∈ L (i.1 + 1) := (gradedPieceBasis L i.1 i.2).2.1
 
+omit [FiniteDimensional κ A] in
 lemma eq_zero_of_mem_gradedPiece_of_mem_succ_succ (k : ℕ) (w : A) (hw : w ∈ gradedPiece L k) (h2 : w ∈ L (k + 2)) : w = 0 := by
   have := (isCompl_complLevel L k).disjoint
   rw [Submodule.disjoint_def] at this
@@ -38,12 +40,14 @@ lemma prodExpBasis_add (hL : IsNilpotentFiltration p L K) (t t' : GradedBasisInd
   rw [truncatedExp_smul_mul_smul p _ (hL.pz _ (hL.le_of_le (by omega) (gradedBasisElem_mem i)))]
   rfl
 
+omit [CharP κ p] in
 lemma prodExpBasis_zero : prodExpBasis p L K (0 : GradedBasisIndex L K → κ) = 1 := by
   unfold prodExpBasis; simp [truncatedExp_zero]
 
 lemma prodExpBasis_neg_mul (hL : IsNilpotentFiltration p L K) (t : GradedBasisIndex L K → κ) : prodExpBasis p L K (-t) * prodExpBasis p L K t = 1 := by
   rw [← prodExpBasis_add hL, neg_add_cancel, prodExpBasis_zero]
 
+omit [CharP κ p] in
 lemma prodExpBasis_sub_one_sub_gradedPiece_mem (hL : IsNilpotentFiltration p L K) (k : Fin K) (t : GradedBasisIndex L K → κ)
     (ht : ∀ i : GradedBasisIndex L K, (i.1 : ℕ) < k → t i = 0) :
     prodExpBasis p L K t - 1 - ((∑ j, t ⟨k, j⟩ • gradedPieceBasis L k j : gradedPiece L k) : A) ∈ L (k + 2) := by
@@ -67,13 +71,13 @@ lemma prodExpBasis_sub_one_sub_gradedPiece_mem (hL : IsNilpotentFiltration p L K
   · intro i _
     split_ifs with h
     · have hm : t i • gradedBasisElem L K i ∈ L ((i.1 : ℕ) + 1) := Submodule.smul_mem _ _ (gradedBasisElem_mem i)
-      have := hL.truncatedExp_sub_one_sub_mem (κ := κ) hm
+      have := hL.truncatedExp_sub_one_sub_mem (p := p) (κ := κ) hm
       rw [h] at this
       exact hL.le_of_le (by omega) this
     · rcases lt_or_gt_of_ne h with h' | h'
       · rw [ht i h', zero_smul, truncatedExp_zero]; simp
       · have hm : t i • gradedBasisElem L K i ∈ L ((i.1 : ℕ) + 1) := Submodule.smul_mem _ _ (gradedBasisElem_mem i)
-        have := hL.truncatedExp_sub_one_mem (κ := κ) hm
+        have := hL.truncatedExp_sub_one_mem (p := p) (κ := κ) hm
         rw [sub_zero]
         exact hL.le_of_le (by have : (k : ℕ) < i.1 := h'; omega) this
 
@@ -82,6 +86,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {κ A : Type u} [Field κ] [CharP κ p] [CommRing A] [Algebra κ A]
   [FiniteDimensional κ A] {L : ℕ → Submodule κ A} {K : ℕ}
 
+omit [CharP κ p] in
 lemma eq_zero_of_prodExpBasis_eq_one (hL : IsNilpotentFiltration p L K) (t : GradedBasisIndex L K → κ) (h : prodExpBasis p L K t = 1) : t = 0 := by
   classical
   have key : ∀ n, n ≤ K → ∀ i : GradedBasisIndex L K, (i.1 : ℕ) < n → t i = 0 := by
@@ -114,6 +119,7 @@ lemma prodExpBasis_injective (hL : IsNilpotentFiltration p L K) : Function.Injec
     rw [sub_eq_add_neg, prodExpBasis_add hL, h, ← prodExpBasis_add hL, add_neg_cancel, prodExpBasis_zero]
   exact sub_eq_zero.mp (eq_zero_of_prodExpBasis_eq_one hL _ this)
 
+omit [Fact (Nat.Prime p)] [CharP κ p] [FiniteDimensional κ A] in
 lemma exists_gradedPiece_sub_mem (k : ℕ) (x : A) (hx : x ∈ L (k + 1)) (hL : IsNilpotentFiltration p L K) :
     ∃ w : gradedPiece L k, x - w ∈ L (k + 2) := by
   have htop : x ∈ L (k + 2) ⊔ complLevel L k := by rw [(isCompl_complLevel L k).sup_eq_top]; trivial
@@ -128,7 +134,7 @@ lemma exists_prodExpBasis_eq_one_add (hL : IsNilpotentFiltration p L K) : ∀ x 
   have hdec : ∀ k x, x ∈ L (k + 1) → x - dec k x ∈ L (k + 2) := by
     intro k x hx
     have h := exists_gradedPiece_sub_mem k x hx hL
-    simp only [dec, dif_pos h]; exact h.choose_spec
+    simp only [dec, dite_eq_left h]; exact h.choose_spec
   have key : ∀ d k, K ≤ k + d → ∀ x ∈ L (k + 1), ∃ t, prodExpBasis p L K t = 1 + x := by
     intro d
     induction d with
@@ -145,11 +151,11 @@ lemma exists_prodExpBasis_eq_one_add (hL : IsNilpotentFiltration p L K) : ∀ x 
       · let kk : Fin K := ⟨k, by omega⟩
         let t₀ : GradedBasisIndex L K → κ := fun i => if i.1 = kk then (gradedPieceBasis L i.1).repr (dec i.1 x) i.2 else 0
         have ht₀ : ∀ i : GradedBasisIndex L K, (i.1 : ℕ) < kk → t₀ i = 0 := fun i hi => by
-          simp only [t₀]; rw [if_neg (fun h => by rw [h] at hi; exact lt_irrefl _ hi)]
+          simp only [t₀]; rw [ite_eq_right (fun h => by rw [h] at hi; exact lt_irrefl _ hi)]
         have hneg : ∀ i : GradedBasisIndex L K, (i.1 : ℕ) < kk → (-t₀) i = 0 := fun i hi => by
           simp [ht₀ i hi]
         have hw : ((∑ j, t₀ ⟨kk, j⟩ • gradedPieceBasis L kk j : gradedPiece L kk) : A) = dec k x := by
-          simp only [t₀, if_pos rfl]; rw [(gradedPieceBasis L kk).sum_repr]
+          simp only [t₀, ite_eq_left rfl]; rw [(gradedPieceBasis L kk).sum_repr]
         have hw' : ((∑ j, (-t₀) ⟨kk, j⟩ • gradedPieceBasis L kk j : gradedPiece L kk) : A) = - dec k x := by
           simp only [Pi.neg_apply, neg_smul, Finset.sum_neg_distrib, Submodule.coe_neg]; rw [hw]
         have c1 := prodExpBasis_sub_one_sub_gradedPiece_mem hL kk (-t₀) hneg

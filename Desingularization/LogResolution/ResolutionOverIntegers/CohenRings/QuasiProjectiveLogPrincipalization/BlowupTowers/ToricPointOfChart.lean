@@ -43,9 +43,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hCM : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialEqProdChartCoordMulUnit Λ p κ red s t φ) (hML : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorMonomialLocalForm Λ p κ red s t φ)
     (hC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorChartExists Λ p κ red s t φ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorToricAtPoint Λ p κ red s t φ := by
   intro hW K K₂ _ _ _ _ _ _ _ _ j F F₂ V T r₀ mm hp hsc hDom hPr hr hRad hIdl hInv hMono hSnc cV z hz R' hR' W' hW'v hW'R' hW'z
-  haveI := hW.isDomain
-  haveI := hW.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hW.charZero
+  have := hW.isDomain
+  have := hW.isNoetherianRing_of_frobeniusLiftBase
+  have := hW.charZero
   have hb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hW
   have hzV : z ∈ V := cV.sub hz
   obtain ⟨R₀, A, m₁, m₂, hdom, hD, hR₀s, heq, hzA⟩ :=

@@ -12,6 +12,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] 
 noncomputable def truncLe (N : ℕ) (f : PowerSeries P) : PowerSeries P :=
   PowerSeries.mk fun n => if n ≤ N then PowerSeries.coeff n f else 0
 
+omit [IsUltrametricDist P] in
 lemma coeff_truncLe (N n : ℕ) (f : PowerSeries P) :
     PowerSeries.coeff n (truncLe N f) = if n ≤ N then PowerSeries.coeff n f else 0 :=
   PowerSeries.coeff_mk _ _
@@ -70,10 +71,10 @@ theorem exists_overconvergence_of_coeff_subst_eq_zero {β : σ → MvPowerSeries
   have hcW : ∀ m n, PowerSeries.coeff n (W m) = if n ≤ N then 0 else PowerSeries.coeff n (U m) :=
     fun m n => by rw [hWdef]; simp only; rw [map_sub, hcV]; split_ifs <;> simp
   have hV0 : ConstantCoeffsZero V := fun m => by
-    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, hcV, if_pos (Nat.zero_le _),
+    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, hcV, ite_eq_left (Nat.zero_le _),
       PowerSeries.coeff_zero_eq_constantCoeff_apply]; exact hU0 m
   have hW0 : ConstantCoeffsZero W := fun m => by
-    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, hcW, if_pos (Nat.zero_le _)]
+    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, hcW, ite_eq_left (Nat.zero_le _)]
   have hVR : ∀ m, WeightedCoeffBounded R (V m) θ1 := fun m n => by
     rw [hcV]; split_ifs with h
     · calc ‖PowerSeries.coeff n (U m)‖ * R ^ n ≤ θ * R ^ N :=
@@ -97,7 +98,7 @@ theorem exists_overconvergence_of_coeff_subst_eq_zero {β : σ → MvPowerSeries
   have hE1 : ∀ m, WeightedCoeffBounded 1 (E m) (C * η) := fun m =>
     weightedCoeffBounded_subst_sub one_pos hηp.le hC0 hV0 hU0 hV1 hU1 hVU (hβ m)
   have hEod : ∀ m, CoeffVanishBelow (N + 1) (E m) := fun m =>
-    coeffVanishBelow_subst_sub hV0 hU0 (fun s n hn => by rw [map_sub, hcV, if_pos (by omega), sub_self]) (β m)
+    coeffVanishBelow_subst_sub hV0 hU0 (fun s n hn => by rw [map_sub, hcV, ite_eq_left (by omega), sub_self]) (β m)
   have hsV : ∀ m, WeightedCoeffBounded R (subst V (β m)) C := fun m =>
     weightedCoeffBounded_subst hR0 hθ10 hC0 hV0 hVR fun I =>
       (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ hθ10 hθ11.le)).trans (hβ m I)

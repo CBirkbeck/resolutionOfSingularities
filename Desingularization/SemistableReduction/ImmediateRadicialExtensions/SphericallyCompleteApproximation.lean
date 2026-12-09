@@ -15,6 +15,7 @@ theorem pi_norm_sub_le_max (x y : Fin N → M) : ‖x - y‖ ≤ max ‖x‖ ‖
 
 variable (K' : Subfield M)
 
+omit [IsUltrametricDist M] in
 theorem exists_forall_sub_smul_le_of_sphericallyComplete (q : (Fin N → M) → ℝ) (hq0 : ∀ x, 0 ≤ q x)
     (hsub : ∀ x y, q (x - y) ≤ max (q x) (q y))
     (hsmul : ∀ (a : K') x, q ((a : M) • x) ≤ ‖(a : M)‖ * q x)

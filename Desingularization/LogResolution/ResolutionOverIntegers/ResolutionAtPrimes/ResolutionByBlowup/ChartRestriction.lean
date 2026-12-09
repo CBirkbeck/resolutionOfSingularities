@@ -58,7 +58,7 @@ theorem isIntegralOverIdeal_of_mem_ideal [IsFinite ν] (DB : BlowupChartData b K
           IsIntegralOverIdeal ((K.ideal U).map (algebraMap Γ(S, U)
             (integralClosure Γ(S, U) Γ(W, (ν ≫ b) ⁻¹ᵁ (U : S.Opens))))  ^ d) j ∧
           restrictToChart DB a (algebraMap Γ(S, U) Γ(W, (ν ≫ b) ⁻¹ᵁ (U : S.Opens)) a) ^ d * c' = restrictToChart DB a j.1})) := by
-  letI := ((ν ≫ b).app U).hom.toAlgebra
+  let := ((ν ≫ b).app U).hom.toAlgebra
   have : IsReduced W := isReduced_of_isLocallyNormal hWn
   have hOa : IsAffineOpen (ν ⁻¹ᵁ DB.Bc a) := (DB.aff a ha).preimage ν
   have halg : ∀ k, algebraMap Γ(S, U) Γ(W, (ν ≫ b) ⁻¹ᵁ (U : S.Opens)) k = (ν ≫ b).app U k :=
@@ -80,7 +80,7 @@ theorem isIntegralOverIdeal_of_mem_ideal [IsFinite ν] (DB : BlowupChartData b K
       exact ν.preimage_mono (DB.bo a ha))
   refine ⟨hα, h6, h4, ?_⟩
   have hfin := IsFinite.finite_app ν (DB.Bc a) (DB.aff a ha)
-  letI := (ν.app (DB.Bc a)).hom.toAlgebra
+  let := (ν.app (DB.Bc a)).hom.toAlgebra
   have : Module.Finite Γ(B, DB.Bc a) Γ(W, ν ⁻¹ᵁ DB.Bc a) := hfin
   obtain ⟨T, hT⟩ := Module.Finite.fg_top (R := Γ(B, DB.Bc a)) (M := Γ(W, ν ⁻¹ᵁ DB.Bc a))
   have hsub : ∀ y : Γ(B, DB.Bc a), ν.app (DB.Bc a) y ∈ chartSubring ((restrictToChart DB a).comp

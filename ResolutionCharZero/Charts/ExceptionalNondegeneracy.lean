@@ -475,7 +475,7 @@ theorem ideal_le_pow_comap_of_blowupChart {A B : Type*} [CommRing A] [CommRing B
           (Ideal.Quotient.mk (Ideal.span (x '' (S : Set (Fin m)))) (cf g))) = 0 := by
       intro g hg hne
       have hne' : fsel g ≠ fsel g₀ := fun hh => hne (hinj g hg g₀ hg₀ hh)
-      rw [MvPolynomial.coeff_monomial, if_neg hne']
+      rw [MvPolynomial.coeff_monomial, ite_eq_right hne']
     rw [MvPolynomial.coeff_sum, Finset.sum_eq_single_of_mem g₀ hg₀ hstep,
       MvPolynomial.coeff_monomial]
     simp

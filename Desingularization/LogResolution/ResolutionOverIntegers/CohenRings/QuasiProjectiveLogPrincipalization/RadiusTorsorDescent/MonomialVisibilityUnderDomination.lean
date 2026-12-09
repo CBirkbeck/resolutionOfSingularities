@@ -61,6 +61,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization D
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.MonomialVisibility.toFun_le_of_mem_spanIn_singleton {w : LocalSeminorm k K} {R : Subalgebra k K} (hc : w.IsCentredAt R) {g x : K} (hg : g ∈ R)
     (hx : x ∈ spanIn R {g}) : w.v x ≤ w.v g := by
   obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.1 hx

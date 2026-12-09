@@ -112,7 +112,7 @@ theorem sum_smul_appendedGenerators_natAdd_of_injective (t : Fin n → Fin r₁ 
   rw [sum_smul_appendedGenerators_natAdd, Finset.sum_eq_single k₀]
   · simp
   · intro k _ hk
-    rw [if_neg]
+    rw [ite_eq_right]
     exact fun h => hk (hinj h.symm)
   · intro h
     exact absurd (Finset.mem_univ k₀) h

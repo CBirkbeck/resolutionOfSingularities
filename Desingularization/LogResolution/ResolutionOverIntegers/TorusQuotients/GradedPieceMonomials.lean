@@ -120,7 +120,7 @@ theorem exists_eq_algebraMap_mul_prod_var_of_mem_piece {F₀ : EquivariantBounda
     exact_mod_cast this
   have hall := eq_zero_of_sum_eq_zero_of_mem_piece X'.F.G T deg hinj z hzmem hz0
   obtain ⟨m, hm⟩ : B.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro h
     apply hb0
     rw [hexp B ∅ (by rw [h])]

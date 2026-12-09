@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem codimLEBlowupOfStable_of_normalizedBlowupModelProperties (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hV : Desingularization.SemistableReduction.BirationalAlgebra.NormalVarietyProperties k) (hI : Desingularization.SemistableReduction.BirationalAlgebra.CoherentIdealProperties k)
     (hP : Desingularization.SemistableReduction.BirationalAlgebra.SeminormPointProperties k) (hM : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties k) (hN : Desingularization.SemistableReduction.BallPresentations.NormalizedBlowupIsVariety k)
     (hGaussPointUnique : Desingularization.SemistableReduction.BallPresentations.GaussPointUnique k) : Desingularization.SemistableReduction.BallFamilies.CodimLEBlowupOfStable k := by

@@ -100,7 +100,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have h2 : ∏ i ∈ I, xc i ^ e' i = ∏ i : {i // i ∈ I}, xc i.1 ^ α₁ (μ i).1 := by
       rw [← Finset.prod_coe_sort I]
       refine Finset.prod_congr rfl fun i _ => ?_
-      simp only [e', dif_pos i.2]
+      simp only [e', dite_eq_left i.2]
     have h3 : ∏ i : {i // i ∈ I}, x (μ i).1 ^ α₁ (μ i).1 =
         (∏ i : {i // i ∈ I}, V i ^ α₁ (μ i).1) * ∏ i : {i // i ∈ I}, xc i.1 ^ α₁ (μ i).1 := by
       rw [← Finset.prod_mul_distrib]
@@ -124,7 +124,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hexp := exponent_eq_of_unit_mul_prod_pow_eq xc hxc I (fun i hi => (hIP i hi).1) (fun i hi => (hIP i hi).2) hpair hU₁ hU₂ e' α heq
   refine ⟨J, μ, hJxs, hxU, fun i hi => ?_, fun i hi => ⟨V ⟨i, hi⟩, hV _, hVe _⟩⟩
   have := hexp i hi
-  simp only [e', dif_pos hi] at this
+  simp only [e', dite_eq_left hi] at this
   exact this
 
 end

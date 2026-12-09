@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.AlgClosedValuedFields.PthPowerSpan
 
 variable {M : Type u} [NormedField M] [IsUltrametricDist M] {p : ℕ} [hp : Fact p.Prime] [CharP M p]
 
+omit [IsUltrametricDist M] in
 lemma mem_closure_of_sum_restrictedMonomial_mul_pow {σ : Type} [Fintype σ] [DecidableEq σ] (F0 : Subfield M) (w : σ → M)
     (horth : ∀ (a : (σ → Fin p) → M) J, ‖a J‖ ^ p ≤ ‖∑ I, restrictedMonomial w I * a I ^ p‖)
     (hF0 : ∀ y ∈ F0, y ∈ pthPowerSpan (p := p) F0 w)
@@ -25,6 +26,7 @@ lemma mem_closure_of_sum_restrictedMonomial_mul_pow {σ : Type} [Fintype σ] [De
   rw [e, ← dist_eq_norm, Pi.sub_apply, ← dist_eq_norm] at h
   exact lt_of_pow_lt_pow_left₀ p hε.le (h.trans_lt hxy)
 
+omit [IsUltrametricDist M] in
 theorem isPowOrthonormalBasis_restrictedMonomial_of_simple_root (K' K1 : Subfield M) {j e : ℕ} (u : Fin j → K') (s : Fin e → M) (θ : M)
     (g : Polynomial M) (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (hw : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (Sum.elim (fun a => (u a : M)) s))
     (hg : ∀ i, g.coeff i ∈ K' ⊔ Subfield.closure (Set.range s)) (h0 : g.eval θ = 0)

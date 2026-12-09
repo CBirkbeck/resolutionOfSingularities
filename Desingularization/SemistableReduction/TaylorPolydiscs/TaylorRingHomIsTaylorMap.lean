@@ -8,10 +8,11 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] {σ : Type} [Fintype
 variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 variable (u : σ → E) (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u)
 
+omit [IsUltrametricDist E] [DecidableEq σ] in
 lemma constantCoeff_shiftedMonomial (e : σ → ℕ) : constantCoeff (shiftedMonomial u e) = basisMonomial u e := by
   simp [shiftedMonomial, basisMonomial, map_prod, map_pow]
 
-omit hu in
+omit hu [IsUltrametricDist E] [CharP E p] in
 lemma norm_basis_le_one (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (m : σ) : ‖u m‖ ≤ 1 :=
   (hu.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2 m
 
@@ -35,6 +36,7 @@ lemma isTaylorMap_taylorRingHom : IsTaylorMap u (taylorRingHom u hu) := by
         ≤ 1 * ‖x‖ := mul_le_mul h1 h2 (by positivity) zero_le_one
       _ = ‖x‖ := one_mul _
 
+omit [IsUltrametricDist E] in
 lemma coeff_eq_of_isTaylorMap (T' : E →+* MvPowerSeries σ E) (h : IsTaylorMap u T') (x : E) (J : σ →₀ ℕ) :
     coeff J (T' x) = coeff J (taylorRingHom u hu x) := by
   rw [taylorRingHom_apply, coeff_taylorFun u hu x J J.degree (lt_pow_degree_succ J), coeff_taylorPolynomial]

@@ -12,6 +12,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : FrameOverBase F₀ l K'} {m : ℕ} {t : Fin m → k} {P : UntiltPoint V k K' t}
 
+omit [Fact (Nat.Prime p)] in
 theorem toQuotient_boundaryMonomial {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) :
     c.fch.ι (boundaryMonomial c) = Ideal.Quotient.mk _ c.C.monomial := by
   rw [boundaryMonomial, map_prod, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, map_prod]
@@ -28,12 +29,12 @@ noncomputable def coordinateLiftUnit (S : PolydiscData V F₀ N X' P) (i : Fin S
 
 theorem isUnit_coordinateLiftUnit_and_liftHom_coord_eq (S : PolydiscData V F₀ N X' P) (i : Fin S.c.n) (h : i ∈ S.c.C.xs) :
     IsUnit (coordinateLiftUnit S i) ∧ S.j (S.c.C.coord i) = WittVector.teichmuller p (S.τ i) * coordinateLiftUnit S i := by
-  unfold coordinateLiftUnit; rw [dif_pos h]; exact Classical.choose_spec ((isLift S).1 i h)
+  unfold coordinateLiftUnit; rw [dite_eq_left h]; exact Classical.choose_spec ((isLift S).1 i h)
 
 theorem isUnit_coordinateLiftUnit (S : PolydiscData V F₀ N X' P) (i : Fin S.c.n) : IsUnit (coordinateLiftUnit S i) := by
   by_cases h : i ∈ S.c.C.xs
   · exact (isUnit_coordinateLiftUnit_and_liftHom_coord_eq S i h).1
-  · unfold coordinateLiftUnit; rw [dif_neg h]; exact isUnit_one
+  · unfold coordinateLiftUnit; rw [dite_eq_right h]; exact isUnit_one
 
 noncomputable def coordinateUnitFactor (S : PolydiscData V F₀ N X' P) (i : Fin S.c.n) : MvPowerSeries (Fin S.c.n) (WittVector p O) :=
   algebraMap (WittVector p O) _ (coordinateLiftUnit S i) * (1 + MvPowerSeries.X i)

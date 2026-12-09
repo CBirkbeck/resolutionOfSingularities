@@ -8,6 +8,7 @@ universe u
 namespace ValuativeCriterion
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_iff_forall_dvr_mem [IsNoetherianRing k] {R : Subalgebra k K} {x : K} (hR : IsChartPoint R) :
     x ∈ R ↔ ∀ ξ ∈ spec R, IsDiscreteValuationRing ξ → x ∈ ξ := by
   refine ⟨fun hx ξ hξ _ => NormalAffineChart.le_of_mem_spec hξ hx, fun h => ?_⟩
@@ -23,6 +24,7 @@ theorem mem_iff_forall_dvr_mem [IsNoetherianRing k] {R : Subalgebra k K} {x : K}
   rw [ha]
   exact a.2
 
+omit [FaithfulSMul k K] in
 theorem finite_setOf_dvr_not_isUnitIn {A : Subalgebra k K} {f : K} (hA : IsNoetherianRing A) (hf : f ∈ A) (hf0 : f ≠ 0) :
     {ξ | ξ ∈ spec A ∧ IsDiscreteValuationRing ξ ∧ ¬ IsUnitIn ξ f}.Finite := by
   obtain ⟨f', rfl⟩ : ∃ f' : A, (f' : K) = f := ⟨⟨f, hf⟩, rfl⟩
@@ -45,6 +47,7 @@ theorem finite_setOf_dvr_not_isUnitIn {A : Subalgebra k K} {f : K} (hA : IsNoeth
     have hmem : s * a ^ n ∈ Q := key ▸ Q.mul_mem_right r hfQ
     exact hQ.1.mem_of_pow_mem n ((hQ.1.mem_or_mem hmem).resolve_left hsQ)
 
+omit [FaithfulSMul k K] in
 theorem isDiscreteValuationRing_iff_minimal_not_isUnitIn [IsNoetherianRing k] {R ξ : Subalgebra k K} {f : K} (hR : IsChartPoint R) (hf : f ∈ R) (hf0 : f ≠ 0)
     (hξ : ξ ∈ spec R) (hu : ¬ IsUnitIn ξ f) :
     IsDiscreteValuationRing ξ ↔ ∀ ξ' ∈ spec ξ, ¬ IsUnitIn ξ' f → ξ' = ξ := by
@@ -74,6 +77,7 @@ theorem isDiscreteValuationRing_iff_minimal_not_isUnitIn [IsNoetherianRing k] {R
     exact isDiscreteValuationRing_localizationAt_of_height_le_one hR P (Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes _ P hmin)
       (fun e => hf0 (by rw [e, Ideal.mem_bot] at hfP; exact congrArg Subtype.val hfP))
 
+omit [FaithfulSMul k K] in
 theorem exists_dvr_mem_spec_not_isUnitIn [IsNoetherianRing k] {R : Subalgebra k K} {f : K} (hR : IsChartPoint R) (hf : f ∈ nonUnitsIn R) (hf0 : f ≠ 0) :
     ∃ ξ ∈ spec R, IsDiscreteValuationRing ξ ∧ ¬ IsUnitIn ξ f := by
   obtain ⟨-, -, -, hN, -⟩ := NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint hR
@@ -89,6 +93,7 @@ theorem exists_dvr_mem_spec_not_isUnitIn [IsNoetherianRing k] {R : Subalgebra k 
       (fun e => hf0 (by rw [e, Ideal.mem_bot] at hfP; exact congrArg Subtype.val hfP)),
     (NormalAffineChart.mem_iff_not_isUnitIn_localizationAt hPp f').1 hfP⟩
 
+omit [FaithfulSMul k K] in
 theorem isValuationSubalgebra_of_isDiscreteValuationRing {ξ : Subalgebra k K} (hF : IsFractionField ξ) (hD : IsDiscreteValuationRing ξ) : IsValuationSubalgebra ξ := by
   have hV : ValuationRing ξ :=
     ((IsDiscreteValuationRing.TFAE ξ (IsDiscreteValuationRing.not_isField ξ)).out 1 2).1 hD
@@ -110,7 +115,7 @@ theorem isValuationSubalgebra_of_isDiscreteValuationRing {ξ : Subalgebra k K} (
 
 end ValuativeCriterion
 
-theorem krullDomainProperty_of_chartAxioms (k : Type u) [CommRing k] [IsNoetherianRing k] (hB : ChartAxioms k) : KrullDomainProperty k where
+theorem krullDomainProperty_of_chartAxioms (k : Type u) [CommRing k] [IsNoetherianRing k] (_ : ChartAxioms k) : KrullDomainProperty k where
   mem := fun hR => ValuativeCriterion.mem_iff_forall_dvr_mem hR
   fin := fun hA hf hf0 => ValuativeCriterion.finite_setOf_dvr_not_isUnitIn hA hf hf0
   minimal := fun hR hf hf0 hξ hu => ValuativeCriterion.isDiscreteValuationRing_iff_minimal_not_isUnitIn hR hf hf0 hξ hu

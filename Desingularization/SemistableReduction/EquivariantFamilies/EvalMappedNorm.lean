@@ -28,6 +28,7 @@ theorem norm_evalMapped_le_one {B : Subalgebra k Ω} {a : Fin N → Ω} (ha : �
   exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i)
 
+omit [IsUltrametricDist Ω] in
 theorem evalAt_eq_evalMapped_val (B : Subalgebra k Ω) (a : Fin N → Ω) (p : MvPolynomial (Fin N) B) :
     evalAt B a p = evalMapped (B.val) a p := by
   rw [evalAt_eq_eval₂, evalMapped, coe_eval₂Hom]

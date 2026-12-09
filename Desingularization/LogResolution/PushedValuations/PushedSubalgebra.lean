@@ -13,7 +13,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 theorem norm_eq_one_of_normValuation_eq_one {x : Ω} (h : normValuation Ω x = 1) : ‖x‖ = 1 := by
   have : ‖x‖₊ = 1 := h
-  rw [← coe_nnnorm, this, NNReal.coe_one]
+  rw [← coe_nnNorm, this, NNReal.coe_one]
 
 theorem normValuation_eq_one_of_norm_eq_one {x : Ω} (h : ‖x‖ = 1) : normValuation Ω x = 1 := by
   show ‖x‖₊ = 1

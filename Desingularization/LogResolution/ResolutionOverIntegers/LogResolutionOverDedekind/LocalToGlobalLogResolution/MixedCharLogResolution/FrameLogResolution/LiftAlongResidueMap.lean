@@ -18,29 +18,29 @@ noncomputable def liftAlongResidueMap (w' : LocalSeminorm Λ KH) (R0 : Subalgebr
   junk := fun x hx => by simp [hx]
   nonneg := fun x => by
     by_cases h : x ∈ R0
-    · simp only [h, dif_pos]; exact w'.nonneg _
+    · simp only [h, dite_eq_left]; exact w'.nonneg _
     · simp [h]
   one := by
-    simp only [R0.one_mem, dif_pos]
+    simp only [R0.one_mem, dite_eq_left]
     have : (⟨1, hR0O R0.one_mem⟩ : O) = 1 := rfl
     rw [this, map_one]; exact w'.one
   mul := fun x hx y hy => by
-    simp only [hx, hy, R0.mul_mem hx hy, dif_pos]
+    simp only [hx, hy, R0.mul_mem hx hy, dite_eq_left]
     have : (⟨x * y, hR0O (R0.mul_mem hx hy)⟩ : O) = ⟨x, hR0O hx⟩ * ⟨y, hR0O hy⟩ := rfl
     rw [this, map_mul]
     exact w'.mul _ (hloc _ hx).1 _ (hloc _ hy).1
   add := fun x hx y hy => by
-    simp only [hx, hy, R0.add_mem hx hy, dif_pos]
+    simp only [hx, hy, R0.add_mem hx hy, dite_eq_left]
     have : (⟨x + y, hR0O (R0.add_mem hx hy)⟩ : O) = ⟨x, hR0O hx⟩ + ⟨y, hR0O hy⟩ := rfl
     rw [this, map_add]
     exact w'.add _ (hloc _ hx).1 _ (hloc _ hy).1
   triv := fun c => by
     have hc : algebraMap Λ K c ∈ R0 := R0.algebraMap_mem c
-    simp only [hc, dif_pos]
+    simp only [hc, dite_eq_left]
     have : (⟨algebraMap Λ K c, hR0O hc⟩ : O) = algebraMap Λ O c := rfl
     rw [this, ρ.commutes]; exact w'.triv c
   supp := fun x hx => by
-    simp only [hx, dif_pos]
+    simp only [hx, dite_eq_left]
     rw [w'.supp _ (hloc _ hx).1]
     constructor
     · intro h hU
@@ -57,7 +57,7 @@ noncomputable def liftAlongResidueMap (w' : LocalSeminorm Λ KH) (R0 : Subalgebr
 theorem liftAlongResidueMap_toFun {w' : LocalSeminorm Λ KH} {R0 : Subalgebra Λ K} {hR0O : R0 ≤ O} {hloc} (x : O) (hx : (x : K) ∈ R0) :
     (liftAlongResidueMap ρ w' R0 hR0O hloc).v x = w'.v (ρ x) := by
   show (if h : (x : K) ∈ R0 then w'.v (ρ ⟨x, hR0O h⟩) else 0) = _
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
 
 theorem liftAlongResidueMap_point {w' : LocalSeminorm Λ KH} {R0 : Subalgebra Λ K} {hR0O : R0 ≤ O} {hloc} :
     (liftAlongResidueMap ρ w' R0 hR0O hloc).R = R0 := rfl

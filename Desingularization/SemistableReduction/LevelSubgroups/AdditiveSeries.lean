@@ -9,6 +9,7 @@ open PowerSeries Module Submodule
 section
 variable {E : Type u} [Field E] (p : ℕ) [Fact p.Prime] [CharP E p]
 
+omit [Fact (Nat.Prime p)] in
 theorem charP_powerSeries : CharP E⟦X⟧ p :=
   charP_of_injective_algebraMap (R := E) (A := E⟦X⟧) (fun a b h => by
     rw [PowerSeries.algebraMap_apply, PowerSeries.algebraMap_apply] at h
@@ -23,7 +24,7 @@ theorem coeff_pow_prime_pow (f : E⟦X⟧) (n k : ℕ) :
     ← Polynomial.coe_pow, Polynomial.coeff_coe, ← Polynomial.map_iterateFrobenius_expand, Polynomial.coeff_map,
     Polynomial.coeff_expand hpn]
   split_ifs with h
-  · rw [iterateFrobenius_def, coeff_trunc, if_pos]
+  · rw [iterateFrobenius_def, coeff_trunc, ite_eq_left]
     calc k / p ^ n ≤ k := Nat.div_le_self _ _
       _ < k + 1 := Nat.lt_succ_self k
   · simp
@@ -85,6 +86,7 @@ theorem isAdditiveSeries_of_mem_additiveElements {N : ℕ} (ψ : Fin N → E⟦X
     rw [map_smul, smul_eq_mul] at hn
     exact hx n (right_ne_zero_of_mul hn)
 
+omit [CharP E p] in
 theorem coeff_zero_eq_zero_of_isAdditiveSeries {f : E⟦X⟧} (hf : IsAdditiveSeries p f) : coeff 0 f = 0 := by
   by_contra h
   obtain ⟨e, he⟩ := hf 0 h

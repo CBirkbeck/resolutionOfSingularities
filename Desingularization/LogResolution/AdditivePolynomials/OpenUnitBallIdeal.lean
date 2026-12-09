@@ -11,7 +11,7 @@ def unitBall (S : Subring P) : Subring S where
   mul_mem' := by
     intro x y hx hy
     show ‖(x : P) * (y : P)‖ ≤ 1
-    rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
   one_mem' := by show ‖(1 : P)‖ ≤ 1; simp
   add_mem' := by
     intro x y hx hy

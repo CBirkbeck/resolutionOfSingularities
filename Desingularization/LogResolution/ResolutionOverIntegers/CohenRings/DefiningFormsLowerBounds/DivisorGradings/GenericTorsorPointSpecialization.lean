@@ -29,7 +29,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.specializesGenericTorsorPoint : SpecializesGenericTorsorPoint Λ p κ red s t φ := by
   intro hW D X R' hR' h1R hdown
-  haveI := hW.isNoetherianRing_of_frobeniusLiftBase; haveI := hW.isDomain
+  have := hW.isNoetherianRing_of_frobeniusLiftBase; have := hW.isDomain
   have hB := chartAxioms_of_isNoetherianRing Λ
   have hG := gradingProperties_of_chartAxioms (k := Λ) hB
   have hV := varietyProperties_of_gradingProperties Λ hB hG

@@ -89,9 +89,9 @@ theorem isOpenMove_symm_of_coords_agree {A : Subalgebra kb K} {q : LocalPresenta
     rw [e3, Valuation.map_neg]
     exact (Valuation.map_add _ _ _).trans ((max_le_max h2 h1).trans (le_of_eq (max_comm _ _)))
   obtain ⟨hmem, hpb⟩ := hE
-  haveI : Nontrivial O := CharP.nontrivial_of_char_ne_one (Fact.out : p.Prime).ne_one
-  haveI : CharP kb p := RingHom.charP (ρ.comp (algebraMap kb A)) (RingHom.injective _) p
-  haveI : ExpChar kb p := .prime Fact.out
+  have : Nontrivial O := CharP.nontrivial_of_char_ne_one (Fact.out : p.Prime).ne_one
+  have : CharP kb p := RingHom.charP (ρ.comp (algebraMap kb A)) (RingHom.injective _) p
+  have : ExpChar kb p := .prime Fact.out
   have hq : ringExpChar kb = p := ringExpChar.eq kb p
   have hμ : max m m' < 1 := max_lt hm1 hm1'
   have step : ∀ n : ℕ, ∀ x, V.v (ρ x - Λ x) ≤ max m m' ^ p ^ n := by

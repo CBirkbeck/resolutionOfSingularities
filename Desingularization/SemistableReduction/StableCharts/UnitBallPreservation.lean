@@ -14,9 +14,9 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 theorem extendsNearby : ExtendsNearby (X := X) (Y := Y) := by
   intro Z g E hB hCo hAΩ hAk σ₀ h₀ h₀' π hs t ht
-  haveI := hCo
-  haveI := hAΩ
-  haveI := hAk
+  have := hCo
+  have := hAΩ
+  have := hAk
   exact TowerExtensions.CompatibleAutomorphisms.exists_isPoint_extension_near hB E σ₀ h₀ h₀' π hs t ht
 
 theorem familyPreservesUnitBalls_of_existsSecondChartPoint (hQP : ExistsSecondChartPoint (X := X) (Y := Y)) : FamilyPreservesUnitBalls (X := X) (Y := Y) :=

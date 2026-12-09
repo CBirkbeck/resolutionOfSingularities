@@ -14,7 +14,7 @@ theorem exists_fg_subalgebra_isPIndependent_spanning (p : ℕ) [hp : Fact p.Prim
       v (∑ I ∈ Finset.univ.filter (fun I : ι → Fin p => ∀ i ∈ U, (I i : ℕ) = 0), pMonomial p t' I * a I ^ p) < 1 →
       ∀ I : ι → Fin p, (∀ i ∈ U, (I i : ℕ) = 0) → v (a I) < 1)
     (hpr : ∀ i, ∀ a ∈ S, ∀ b ∈ S, (∃ y ∈ S, a * b = t' (σ i) * y) → (∃ y ∈ S, a = t' (σ i) * y) ∨ ∃ y ∈ S, b = t' (σ i) * y)
-    (hA₂ : A₂.FG) (hB : B.FG) (h2B : A₂ ≤ B) (hBS : B ≤ S) (hK : ∀ f, f ∈ K ↔ ∃ g ∈ A₂, ∃ h ∈ A₂, f = g / h)
+    (_ : A₂.FG) (hB : B.FG) (h2B : A₂ ≤ B) (hBS : B ≤ S) (hK : ∀ f, f ∈ K ↔ ∃ g ∈ A₂, ∃ h ∈ A₂, f = g / h)
     (hτ : ∀ i, τ i ∈ A₂)
     (hτc : ∀ a ∈ A₂, ∃ c : (ι → Fin p) → F, a = ∑ I, pMonomial p τ I * c I ^ p ∧
       ∀ I, ∃ b ∈ A₂, IsUnitTimesMonomial v S (fun i => t' (σ i)) b ∧ c I * b ∈ A₂)
@@ -115,7 +115,7 @@ theorem exists_fg_subalgebra_isPIndependent_spanning (p : ℕ) [hp : Fact p.Prim
       (inv_mem_centerLocalization (le_centerLocalization _ hb) hb1)
   refine ⟨A', t, hfg, hB1.trans h1, hle, fun f hf => hdK f (hA'd hf), ht, htt, hunit', hI, hspR, hKsp, ?_, ?_, fun f hf => hRd hf⟩
   · let R := centerLocalization v A'
-    haveI : IsNoetherianRing R := isNoetherianRing_centerLocalization A' hfg
+    have : IsNoetherianRing R := isNoetherianRing_centerLocalization A' hfg
     let m : Ideal R :=
       { carrier := {f | v (f : F) < 1}
         add_mem' := fun ha hb => lt_of_le_of_lt (v.map_add _ _) (max_lt ha hb)
@@ -181,17 +181,17 @@ theorem exists_fg_subalgebra_isPIndependent_spanning (p : ℕ) [hp : Fact p.Prim
       refine Ideal.mul_mem_left _ _ ?_
       rw [hp1, pow_succ]
       exact Submodule.smul_mem_smul (m.pow_mem_of_mem hI1 _ (by have := hp.out.two_le; omega)) hI1
-    have hjac : m ≤ Ideal.jacobson ⊥ := fun x hx => Ideal.mem_jacobson_bot.2 fun y => by
+    have hjac : m ≤ Ideal.jacobson ⊥ := fun x hx => Ideal.jacobson_bot.ge <| Ring.mem_jacobson_iff.2 fun y => by
       have h1 : v ((x * y + 1 : R) : F) = 1 := by
         rw [add_comm]; exact v.map_one_add_of_lt (hlt _ _ hx (hRS y.2))
       exact isUnit_iff_exists_inv.2 ⟨⟨_, inv_mem_centerLocalization (x * y + 1).2 h1⟩, Subtype.ext (mul_inv_cancel₀ (ne_zero_of_valuation_eq_one h1))⟩
-    have hle' := Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian m) hjac hm
+    have hle' := Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian m) ((hjac).trans_eq Ideal.jacobson_bot) hm
     intro f hf hf1
     obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun R).1 (hle' (show (⟨f, hf⟩ : R) ∈ m from hf1))
     refine ⟨fun i => if h : i ∈ U then c ⟨i, h⟩ else 0, fun i => by
       by_cases h : i ∈ U
-      · simp only [dif_pos h]; exact (c _).2
-      · simp only [dif_neg h]; exact zero_mem _, ?_⟩
+      · simp only [dite_eq_left h]; exact (c _).2
+      · simp only [dite_eq_right h]; exact zero_mem _, ?_⟩
     rw [← Finset.sum_attach, show f = _ from (congrArg Subtype.val hc).symm]
     simp [tR]
   · rintro b hbR ⟨u, hu, hu1, α, hb⟩

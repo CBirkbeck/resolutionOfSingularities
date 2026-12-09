@@ -71,6 +71,7 @@ lemma hasBoundedCoeffs_formalPartialDeriv {f : Polydisc.PolydiscSeries j P} (hf 
 lemma hasIntegralCoeffs_formalPartialDeriv {f : Polydisc.PolydiscSeries j P} (hf : Polydisc.HasIntegralCoeffs f) (m : Fin j) : Polydisc.HasIntegralCoeffs (formalPartialDeriv m f) :=
   fun K => (norm_coeff_formalPartialDeriv_le m f K).trans (hf _)
 
+omit [IsUltrametricDist P] in
 lemma isCoeffBoundedPow_zero {ρ C : ℝ} {n : ℕ} (hC : 0 ≤ C) (hρ0 : 0 ≤ ρ) : IsCoeffBoundedPow ρ C n (0 : Polydisc.PolydiscSeries j P) :=
   fun J => by rw [map_zero, norm_zero]; exact mul_nonneg hC (pow_nonneg hρ0 _)
 

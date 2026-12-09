@@ -27,6 +27,7 @@ def IsClose (Q Q' : productChartRing D.baseChart a →ₐ[k] Ω) : Prop := (∀ 
     ∀ i (f : productChartRing D.baseChart a), (f : Ω) = a i → Q' f = Q f
 
 open Classical in
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isClose_of_isCloseOnChart (Q Q' : productChartRing D.baseChart a →ₐ[k] Ω)
     (hC : IsCloseOnChart S.𝒜 (D.j 0) (D.tt.subtype _) D.θ (pointRingHom D.baseIdentification Q) (pointRingHom D.baseIdentification Q'))
     (ha : ∀ i (f : productChartRing D.baseChart a), (f : Ω) = a i → Q' f = Q f) : D.IsClose Q Q' ∧ D.IsClose Q' Q := by
@@ -52,17 +53,20 @@ theorem isClose_of_isCloseOnChart (Q Q' : productChartRing D.baseChart a →ₐ[
       have e2 : ‖D.baseChart.logNormalizer (Sum.inr i)‖₊ = 1 := by simp [MonomialChart.logNormalizer]
       rw [e2, mul_one]; exact this
   refine ⟨⟨c1, c2, ha⟩, ⟨fun f => by rw [norm_sub_rev]; exact c1 f,
-    fun i f hf => by rw [← nnnorm_neg, neg_sub]; exact c2 i f hf,
+    fun i f hf => by rw [← nnNorm_neg, neg_sub]; exact c2 i f hf,
     fun i f hf => (ha i f hf).symm⟩⟩
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem lowerTerms_eq_zero_of_nearLowerTerms_eq_zero {r : Fin (1 + n + n + nA)} (h : nearLowerTerms TH r = fun _ => 0) (l : Fin e) : D.Lo' r l = 0 :=
   D.map_map_inclusion_injective (by rw [D.hLo, h, map_zero])
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_centredPoint_of_mem_extendablePoints {Q : productChartRing D.baseChart a →ₐ[k] Ω} {l : ℕ} (hQ : Q ∈ D.extendablePoints l) (hl : 1 ≤ l) :
     ∃ h π, π ∈ S.𝒜.centredPoints Ω (D.j 5) ∧ π.comp (Subring.inclusion h) = pointRingHom D.baseIdentification Q := by
   obtain ⟨h, π, hπ, e⟩ := D.atlasLevel_subset_of_le (l := 5) (l' := 5 * l) (by omega) hQ
   exact ⟨h, π, hπ, e⟩
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem norm_append_le_radius {s c : Fin e → Ω} (hs : ∀ i, ‖s i‖₊ ≤ D.ρ) (hc : ∀ i, ‖c i‖₊ ≤ D.ρ) :
     ∀ x, ‖(Fin.append s c) x‖₊ ≤ D.ρ := by
   intro x
@@ -70,6 +74,7 @@ theorem norm_append_le_radius {s c : Fin e → Ω} (hs : ∀ i, ‖s i‖₊ ≤
   | left i => rw [Fin.append_left]; exact hs i
   | right i => rw [Fin.append_right]; exact hc i
 
+omit [Desingularization.PerfectBaseField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem norm_add_le_radius {s c : Fin e → Ω} (hs : ∀ i, ‖s i‖₊ ≤ D.ρ) (hc : ∀ i, ‖c i‖₊ ≤ D.ρ) :
     ∀ i, ‖(s + c) i‖₊ ≤ D.ρ := by
   intro i

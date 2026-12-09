@@ -8,6 +8,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeCenter_of_subalgebraSpec_of_variety (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) : ExistsUniqueCenterOfMemMonomialCube k := by
   intro K K' _ _ _ _ i ι _ v N X π hQ hX hπ hP R' hR'
   obtain ⟨R, hRX, hdom, hspec⟩ := hR'
@@ -46,18 +47,18 @@ theorem cubeCenter_of_subalgebraSpec_of_variety (hB : SubalgebraSpecProperties k
       obtain ⟨A, hA, hRA, -⟩ := hV.pt hX hRX
       exact ⟨A, hA, hRA⟩
     have hpt := hB.pt hptR
-    haveI : IsIntegrallyClosed R := hpt.2.2.2.2.2.1
-    haveI : IsIntegrallyClosed (R.map i) :=
+    have : IsIntegrallyClosed R := hpt.2.2.2.2.2.1
+    have : IsIntegrallyClosed (R.map i) :=
       IsIntegrallyClosed.of_equiv (Subalgebra.equivMapOfInjective R i i.toRingHom.injective).toRingEquiv
     have hS : ∀ x ∈ R.map i, x ∈ i.fieldRange := by
       rintro _ ⟨b, -, rfl⟩; exact ⟨b, rfl⟩
-    haveI : IsIntegrallyClosed (R.map i ⊔ Algebra.adjoin k (Set.range v) : Subalgebra k K') :=
+    have : IsIntegrallyClosed (R.map i ⊔ Algebra.adjoin k (Set.range v) : Subalgebra k K') :=
       isIntegrallyClosed_sup_adjoin_of_algebraicIndependent (R.map i) v (algebraicIndependent_of_le_fieldRange i (R.map i) hS v hQ.2.1)
     have hv0 : ∀ a, v a ≠ 0 := fun a => hQ.2.1.ne_zero a
     have hm : (∏ a, v a) ∈ (R.map i ⊔ Algebra.adjoin k (Set.range v) : Subalgebra k K') :=
       prod_mem fun a _ => apply_mem_sup_adjoin_range (R.map i) v a
     have hm0 : (∏ a, v a) ≠ 0 := Finset.prod_ne_zero_iff.2 fun a _ => hv0 a
-    haveI := isIntegrallyClosed_localizationAway hB (R.map i ⊔ Algebra.adjoin k (Set.range v)) hm hm0
+    have := isIntegrallyClosed_localizationAway hB (R.map i ⊔ Algebra.adjoin k (Set.range v)) hm hm0
     have hDa : (R.map i ⊔ Algebra.adjoin k (Set.range v)) ≤
         localizationAway (R.map i ⊔ Algebra.adjoin k (Set.range v)) (∏ a, v a) :=
       fun x hx => Algebra.subset_adjoin (Or.inl hx)

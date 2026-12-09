@@ -19,15 +19,18 @@ noncomputable def completionIdealAway (T : ToricAdicChartPair p Q c S) (h : S) :
 noncomputable def toAdicCompletionAway (T : ToricAdicChartPair p Q c S) (h : S) : S →+* AdicCompletion (completionIdealAway T h) (Localization.Away h) :=
   (algebraMap (Localization.Away h) _).comp (algebraMap S _)
 
+omit [Fact (Nat.Prime p)] in
 theorem toAdicCompletionAway_apply (T : ToricAdicChartPair p Q c S) (h : S) (x : S) :
     toAdicCompletionAway T h x = algebraMap (Localization.Away h) (AdicCompletion (completionIdealAway T h) (Localization.Away h))
       (algebraMap S _ x) := rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem map_completionIdealAway (T : ToricAdicChartPair p Q c S) (h : S) {B : Type u} [CommRing B] (f : Localization.Away h →+* B) :
     (completionIdealAway T h).map f = Ideal.span {(p : B), f (algebraMap S _ T.uniformizerCharacter)} := by
   rw [show completionIdealAway T h = Ideal.span {(p : Localization.Away h), algebraMap S _ T.uniformizerCharacter} from rfl, Ideal.map_span,
     Set.image_insert_eq, Set.image_singleton, map_natCast]
 
+omit [Fact (Nat.Prime p)] in
 theorem completionIdealAway_fg (T : ToricAdicChartPair p Q c S) (h : S) : (completionIdealAway T h).FG := by
   classical
   exact ⟨{(p : Localization.Away h), algebraMap S _ T.uniformizerCharacter}, by rw [Finset.coe_insert, Finset.coe_singleton]; rfl⟩
@@ -48,14 +51,17 @@ variable (T : ToricAdicChartPair p Q c S) (h : S) (T'' : ToricAdicChartPair p Q 
   (hα : T''.α = T.α) (hg : T''.g = toAdicCompletionAway T h T.g) (hχ : ∀ q, T''.χ q = toAdicCompletionAway T h (T.χ q))
 
 include hα hχ in
+omit [Fact (Nat.Prime p)] in
 theorem uniformizerCharacter_eq : T''.uniformizerCharacter = toAdicCompletionAway T h T.uniformizerCharacter := by
   simp only [ToricAdicChartPair.uniformizerCharacter, hα, hχ]
 
 include hα hg hχ in
+omit [Fact (Nat.Prime p)] in
 theorem boundaryEquation_eq : T''.boundaryEquation = toAdicCompletionAway T h T.boundaryEquation := by
   rw [ToricAdicChartPair.boundaryEquation, ToricAdicChartPair.boundaryEquation, uniformizerCharacter_eq T h T'' hα hχ, hg, map_sub, map_mul, map_natCast]
 
 include hα hχ in
+omit [Fact (Nat.Prime p)] in
 theorem map_completionIdealAway_eq_span : (completionIdealAway T h).map (algebraMap (Localization.Away h) (AdicCompletion (completionIdealAway T h) (Localization.Away h))) =
     Ideal.span {T''.boundaryEquation, T''.uniformizerCharacter} := by
   rw [map_completionIdealAway]
@@ -65,6 +71,7 @@ theorem map_completionIdealAway_eq_span : (completionIdealAway T h).map (algebra
   exact span_pair_eq_of_eq_sub_mul _ _ _ T''.g rfl
 
 include hα hχ in
+omit [Fact (Nat.Prime p)] in
 theorem exists_mul_pow_sub_mem_span (m : ℕ) (s' : AdicCompletion (completionIdealAway T h) (Localization.Away h)) :
     ∃ (s : S) (k : ℕ), s' * toAdicCompletionAway T h h ^ k - toAdicCompletionAway T h s ∈ Ideal.span {T''.boundaryEquation, T''.uniformizerCharacter ^ m} := by
   obtain ⟨ℓ, hℓ⟩ := exists_sub_algebraMap_mem_map_pow (completionIdealAway T h) (completionIdealAway_fg T h) m s'
@@ -82,6 +89,7 @@ theorem exists_mul_pow_sub_mem_span (m : ℕ) (s' : AdicCompletion (completionId
   exact Ideal.mul_mem_right _ _ (hle hℓ)
 
 include hα hg hχ in
+omit [Fact (Nat.Prime p)] in
 theorem exists_pow_mul_mem_span_of_mem_span (m : ℕ) (s : S) (hs : toAdicCompletionAway T h s ∈ Ideal.span {T''.boundaryEquation, T''.uniformizerCharacter ^ m}) :
     ∃ N : ℕ, h ^ N * s ∈ Ideal.span {T.boundaryEquation, T.uniformizerCharacter ^ m} := by
   set I : Ideal (Localization.Away h) := (Ideal.span {T.boundaryEquation, T.uniformizerCharacter ^ m}).map (algebraMap S _) with hIdef

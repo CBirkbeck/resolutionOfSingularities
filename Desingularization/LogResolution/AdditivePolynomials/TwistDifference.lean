@@ -17,9 +17,11 @@ def twistDifferenceSet : Set (MvPolynomial (Fin m) (Desingularization.Nonarchime
   {q | ∃ (d : ℕ) (lm : Fin d → Desingularization.NonarchimedeanAnalysis.NormResidueField P) (ρ σ : Fin d → S.BaseCombination), (∀ i, ‖(ρ i).value‖ ≤ 1 ∧ ‖(σ i).value‖ ≤ 1) ∧
     q = ∑ i, twistDifferenceTerm hδ (lm i) (ρ i) (σ i)}
 
+omit [CompleteSpace P] in
 lemma zero_mem_twistDifferenceSet : (0 : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) ∈ twistDifferenceSet hδ :=
   ⟨0, Fin.elim0, Fin.elim0, Fin.elim0, fun i => i.elim0, by simp⟩
 
+omit [CompleteSpace P] in
 lemma add_mem_twistDifferenceSet {a b : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)} (ha : a ∈ twistDifferenceSet hδ) (hb : b ∈ twistDifferenceSet hδ) :
     a + b ∈ twistDifferenceSet hδ := by
   obtain ⟨d, lm, ρ, σ, h1, rfl⟩ := ha
@@ -30,6 +32,7 @@ lemma add_mem_twistDifferenceSet {a b : MvPolynomial (Fin m) (Desingularization.
     · simp only [Fin.append_right]; exact h1' i
   · rw [Fin.sum_univ_add]; simp only [Fin.append_left, Fin.append_right]
 
+omit [CompleteSpace P] in
 lemma smul_mem_twistDifferenceSet (c : Desingularization.NonarchimedeanAnalysis.NormResidueField P) {a : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)} (ha : a ∈ twistDifferenceSet hδ) : c • a ∈ twistDifferenceSet hδ := by
   obtain ⟨d, lm, ρ, σ, h1, rfl⟩ := ha
   refine ⟨d, fun i => c * lm i, ρ, σ, h1, ?_⟩
@@ -68,8 +71,8 @@ theorem one_mem_twistDifferenceSet
     (hnf : ∀ u : Fin m → Desingularization.NonarchimedeanAnalysis.NormResidueField P, ∃ σ : S.BaseCombination, ‖σ.value‖ ≤ 1 ∧
       MvPolynomial.eval u (reduction (σ.map hδ).expansion) ≠ MvPolynomial.eval u (reduction σ.expansion)) :
     (1 : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) ∈ twistDifferenceSet hδ := by
-  haveI : IsAlgClosed P := S.ac
-  haveI : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_normResidueField
+  have : IsAlgClosed P := S.ac
+  have : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_normResidueField
   set T : Set (MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) :=
     {t | ∃ σ : S.BaseCombination, ‖σ.value‖ ≤ 1 ∧ t = reduction (σ.map hδ).expansion - reduction σ.expansion}
   have hTW : Ideal.span T ≤ twistDifferenceIdeal hA hδ := by

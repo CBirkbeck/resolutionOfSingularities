@@ -88,7 +88,7 @@ lemma coe_frameElement (hA : ∀ a l, A a l ∈ T.K') (a : Fin M) :
   simp [frameElement]
 
 lemma isRestricted_hullRestriction (a : Fin M) : Desingularization.NonarchimedeanAnalysis.IsRestricted (T.hullRestriction h A a) :=
-  isRestricted_sum _ _ fun l _ => isRestricted_smul _ (T.H.restr _)
+  isRestricted_sum _ _ fun _ _ => isRestricted_smul _ (T.H.restr _)
 
 theorem hullRestriction_mem_integralRestrictedSeries (hR : ResIsMultiplicativeIsometric T) (hOrthonormalFlag : IsOrthonormalFlagBasis T.toUltrametricSetting h A) (a : Fin M) : T.hullRestriction h A a ∈ integralRestrictedSeries (Fin m) P := by
   refine mem_integralRestrictedSeries_of_supNorm_le_one (isRestricted_hullRestriction h A a) ?_
@@ -146,6 +146,7 @@ end
 section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
+omit [IsUltrametricDist Q] in
 theorem exists_unitBall_matrix_of_isFrameDistLE (g : Q ≃+* Q) (hg : ∀ a, ‖g a‖ = ‖a‖) {M : ℕ} (B : Matrix (Fin M) (Fin M) Q)
     (hB : B.det ≠ 0) (hW : WoundFrames.IsFrameDistLE B (B.map g.symm) 1) :
     (∃ U : Matrix (Fin M) (Fin M) Q, (∀ a b, ‖U a b‖ ≤ 1) ∧ ∀ a l, g (B a l) = ∑ b, U a b * B b l) ∧

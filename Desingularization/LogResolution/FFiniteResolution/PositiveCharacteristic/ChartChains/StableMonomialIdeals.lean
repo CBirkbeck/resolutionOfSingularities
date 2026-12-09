@@ -67,6 +67,7 @@ end
 section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_prod (C : OrderCalculus k) (A : LocalizedFrame k) {α : Type} (s : Finset α) (w : α → A.K) (h : ∀ a, A.IsStable (principalIdeal (w a))) :
     A.IsStable (principalIdeal (∏ a ∈ s, w a)) := by
   classical
@@ -81,10 +82,12 @@ theorem isStable_principalIdeal_prod (C : OrderCalculus k) (A : LocalizedFrame k
     rw [Finset.prod_insert ha, ← mulIdeal_principalIdeal_principalIdeal]
     exact ((C.see.st A).2.2 _ _ (h a) ih).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_principalIdeal_pow (C : OrderCalculus k) (A : LocalizedFrame k) (x : A.K) (h : A.IsStable (principalIdeal x)) (n : ℕ) : A.IsStable (principalIdeal (x ^ n)) := by
   have hh := isStable_principalIdeal_prod C A (Finset.range n) (fun _ => x) (fun _ => h)
   simpa using hh
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_prodIdeal (hC : OrderCalculus k) (A : LocalizedFrame k) (l : List (IdealSheaf k A.K)) (h : ∀ I ∈ l, A.IsStable I) :
     A.IsStable (prodIdeal l) := by
   induction l with
@@ -92,6 +95,7 @@ theorem isStable_prodIdeal (hC : OrderCalculus k) (A : LocalizedFrame k) (l : Li
   | cons I l ih =>
     exact (((hC.see.st A).2.2 I (prodIdeal l) (h I (by simp)) (ih fun J hJ => h J (by simp [hJ])))).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_isPrincipalAt_prodIdeal (hC : OrderCalculus k) (A : LocalizedFrame k) {s : IdealSheaf k A.K} (hs : A.F.IsAdmissibleIdeal A.space s) {R : Subalgebra k A.K}
     (hR : R ∈ normalizedBlowup A.space s) (l : List (IdealSheaf k A.K)) (h : ∀ I ∈ l, A.IsStable I)
     (hp : IsPrincipalAt (pullback A.space (prodIdeal l)) R) : ∀ I ∈ l, IsPrincipalAt (pullback A.space I) R := by
@@ -107,6 +111,7 @@ theorem isPrincipalAt_of_isPrincipalAt_prodIdeal (hC : OrderCalculus k) (A : Loc
 
 noncomputable def monomial {B : LocalizedFrame k} {ι : Type} [Fintype ι] (v : ι → B.K) (d : ι → ℕ) : B.K := ∏ b, v b ^ d b
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem monomialIdealSum_singleton (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) {ι : Type} [Fintype ι] (v : ι → B.K) (d : ι → ℕ)
     (J : (ι → ℕ) → IdealSheaf k A.K) :
     monomialIdealSum A B i v {d} J = mulIdeal (pullbackIdeal i A.space (J d)) (principalIdeal (monomial v d)) := by
@@ -115,6 +120,7 @@ theorem monomialIdealSum_singleton (A B : LocalizedFrame k) (i : A.K →ₐ[k] B
   unfold monomialIdealSum monomial
   simp
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem monomialIdealSum_insert (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) {ι : Type} [Fintype ι] (v : ι → B.K) (d : ι → ℕ)
     (D : Finset (ι → ℕ)) (J : (ι → ℕ) → IdealSheaf k A.K) [DecidableEq (ι → ℕ)] :
     monomialIdealSum A B i v (insert d D) J = addIdeal (mulIdeal (pullbackIdeal i A.space (J d)) (principalIdeal (monomial v d))) (monomialIdealSum A B i v D J) := by
@@ -135,6 +141,7 @@ theorem monomialIdealSum_insert (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K)
     · exact ⟨d, Or.inl rfl, h⟩
     · exact ⟨d', Or.inr hd', h⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_monomialIdealSum (hFL : FamilyProperties k) (hC : OrderCalculus k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι κ : Type} [Fintype ι] [Fintype κ]
     {w : κ → B.K} {N : κ → ℕ} (hc : IsCube A B i w N) (v : ι → B.K) (hv : ∀ b, ∃ a, v b = w a)
     (D : Finset (ι → ℕ)) (hD : D.Nonempty) (J : (ι → ℕ) → IdealSheaf k A.K) (hJ : ∀ d, A.IsStable (J d)) :

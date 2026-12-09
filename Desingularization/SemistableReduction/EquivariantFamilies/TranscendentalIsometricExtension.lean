@@ -9,6 +9,7 @@ section
 variable {k κ S : Type u} [Field k] [Field κ] [Algebra k κ] [NormedField S] [IsUltrametricDist S]
   [Algebra k S]
 
+omit [IsUltrametricDist S] in
 theorem norm_eval₂_eq_norm_aeval (L : IntermediateField k S) [IsAlgClosed L] (σ : L →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ)
     (hσ : ∀ z : L, ‖σ z‖ = ‖(z : S)‖) (x : S) (x' : Desingularization.AbsorbingWords.RealHahnSeries κ)
     (hx' : ∀ c : L, ‖x' - σ c‖ = ‖x - c‖) (g : L[X]) :
@@ -40,7 +41,7 @@ theorem exists_isometric_extension_adjoin_of_transcendental [IsAlgClosed κ] (hi
     rw [h]
     exact isAlgebraic_algebraMap (R := L) (A := S) c
   obtain ⟨x', hx'⟩ := exists_norm_sub_map_eq hinf L hL σ hσ x hxL
-  letI : Algebra L (Desingularization.AbsorbingWords.RealHahnSeries κ) := (σ : L →+* Desingularization.AbsorbingWords.RealHahnSeries κ).toAlgebra
+  let : Algebra L (Desingularization.AbsorbingWords.RealHahnSeries κ) := (σ : L →+* Desingularization.AbsorbingWords.RealHahnSeries κ).toAlgebra
   have key' : ∀ g : L[X], ‖aeval x' g‖ = ‖aeval x g‖ := fun g => by
     rw [aeval_def]; exact norm_eval₂_eq_norm_aeval L σ hσ x x' hx' g
   have hx't : Transcendental L x' := by
@@ -50,7 +51,7 @@ theorem exists_isometric_extension_adjoin_of_transcendental [IsAlgClosed κ] (hi
     have := key' g
     rw [hg, norm_zero] at this
     exact norm_eq_zero.1 this.symm
-  haveI : IsScalarTower k L (Desingularization.AbsorbingWords.RealHahnSeries κ) :=
+  have : IsScalarTower k L (Desingularization.AbsorbingWords.RealHahnSeries κ) :=
     IsScalarTower.of_algebraMap_eq (fun c => (σ.commutes c).symm)
   let e₁ := RatFunc.algEquivOfTranscendental x hxt
   let e₂ := RatFunc.algEquivOfTranscendental x' hx't

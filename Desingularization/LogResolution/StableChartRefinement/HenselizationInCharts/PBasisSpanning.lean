@@ -10,6 +10,7 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} {r : Fin m → ℝ≥0}
 
+omit [IsUltrametricDist Ω] in
 theorem charP_ringExpChar [hq : Fact (ringExpChar Ω).Prime] : CharP Ω (ringExpChar Ω) := by
   have h : ExpChar Ω (ringExpChar Ω) := inferInstance
   generalize ringExpChar Ω = q at h hq
@@ -17,6 +18,7 @@ theorem charP_ringExpChar [hq : Fact (ringExpChar Ω).Prime] : CharP Ω (ringExp
   | zero => exact absurd hq.out Nat.not_prime_one
   | prime => assumption
 
+omit [IsUltrametricDist Ω] in
 theorem fact_ringExpChar_prime (p : ℕ) [hp : Fact p.Prime] [CharP Ω p] : Fact (ringExpChar Ω).Prime := by
   rw [ringExpChar.eq Ω p]; exact hp
 
@@ -28,6 +30,7 @@ theorem pSpansWithin_axisRing_coords (A : PowerSeriesFlow L) : PSpansWithin (rin
   simpa [pMonomial] using this
 
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness in
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_sum_pow_of_pSpansWithin {E : IntermediateField k Ω} {S : Subalgebra k Ω} (hS : (S : Set Ω) ⊆ E) {D : ℕ} (t : Fin D → E)
     (h : PSpansWithin (ringExpChar Ω) (S : Set Ω) (fun i => ((t i : E) : Ω))) (f : E) (hf : (f : Ω) ∈ S) :
     ∃ c : (Fin D → Fin (ringExpChar Ω)) → E, (∀ I, ((c I : E) : Ω) ∈ S) ∧
@@ -39,7 +42,7 @@ theorem exists_eq_sum_pow_of_pSpansWithin {E : IntermediateField k Ω} {S : Suba
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness in
 theorem pSpansWithin_centerSubalgebra [Fact (ringExpChar Ω).Prime] {Y : Subalgebra k Ω} {D : ℕ} {T : Fin D → Ω}
     (h : PSpansWithin (ringExpChar Ω) (Y : Set Ω) T) : PSpansWithin (ringExpChar Ω) ((centerSubalgebra (normValuation Ω) Y : Subalgebra k Ω) : Set Ω) T := by
-  haveI := charP_ringExpChar (Ω := Ω)
+  have := charP_ringExpChar (Ω := Ω)
   refine Desingularization.LogResolution.ThickLocalUniformization.CenterLocalizationPSpan.pSpansWithin_of_isRingOfFractionsIn (A := Y) ⟨le_centerSubalgebra Y, ?_⟩ fun a ha => ?_
   · rintro _ ⟨g, hg, h, hh, h1, rfl⟩
     have h0 : h ≠ 0 := by rintro rfl; simp at h1
@@ -82,18 +85,18 @@ variable [Fact (ringExpChar Ω).Prime]
 
 theorem isPBasis_extendedCoordinates (A : PowerSeriesFlow L) (hr : ∀ i, 0 < r i) (hG : IsGaussPoint (normValuation Ω) L.val b r) :
     Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar Ω) (extendedCoordinates A b) := by
-  haveI := charP_ringExpChar (Ω := Ω)
-  have hGT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) L b := by
+  have := charP_ringExpChar (Ω := Ω)
+  have hGT : Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) L b := by
     refine ⟨fun i h => ?_, fun P d => ?_⟩
     · have := hG.1 i; rw [h, map_zero] at this; exact (hr i).ne this
     · have := hG.2 P d
       simp only [← hG.1] at this
       exact this
-  exact (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.isPBasis_append_and_isThick_iff_of_isGaussTuple (ringExpChar Ω) hGT rfl le_sup_left (apply_mem_adjoinFamily b) A.tt A.pb).1
+  exact (Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.isPBasis_append_and_isThick_iff_of_isGaussTuple (ringExpChar Ω) hGT rfl le_sup_left (apply_mem_adjoinFamily b) A.tt A.pb).1
 
 theorem pSpansWithin_extendedCoordinates (A : PowerSeriesFlow L) : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PSpansWithin (ringExpChar Ω) ((centerSubalgebra (normValuation Ω) (supAdjoinFamily A b) : Subalgebra k Ω) : Set Ω)
     (fun i => ((extendedCoordinates A b i : adjoinFamily L b) : Ω)) := by
-  haveI := charP_ringExpChar (Ω := Ω)
+  have := charP_ringExpChar (Ω := Ω)
   refine pSpansWithin_centerSubalgebra (Desingularization.LogResolution.ThickLocalUniformization.CenterLocalizationPSpan.pSpansWithin_sup_adjoin (pSpansWithin_axisRing_coords A) (extendedCoordinates_mem A) (fun i => ?_) ?_)
   · rw [range_extendedCoordinates]; exact Or.inl ⟨i, rfl⟩
   · rw [range_extendedCoordinates]; exact Set.subset_union_right
@@ -124,7 +127,7 @@ noncomputable def extendedTranslation (A : PowerSeriesFlow L) (hr : ∀ i, 0 < r
       rw [this, expansionCoeff_extendedTaylorAlgHom_inclusion]; exact hd e he
     · refine ⟨0, fun e he => ?_⟩
       have : extendedCoordinates A b (Fin.natAdd A.D i) = familyElem b i := by simp [extendedCoordinates]
-      rw [this, expansionCoeff_extendedTaylorAlgHom_familyElem, if_neg (Nat.pos_iff_ne_zero.1 he)]
+      rw [this, expansionCoeff_extendedTaylorAlgHom_familyElem, ite_eq_right (Nat.pos_iff_ne_zero.1 he)]
   lawc := inclusion b A.lawc
   law_le := A.law_le
   map_lawConst_eq_C := by rw [extendedTaylorAlgHom_inclusion, A.map_lawConst_eq_C, PowerSeries.map_C]

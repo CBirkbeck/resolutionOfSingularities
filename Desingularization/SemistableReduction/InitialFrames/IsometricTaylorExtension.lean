@@ -60,6 +60,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K} {hj : j ≤ n} {κ : DiscQuotientKind}
   (Y : LevelData p η t j hj κ) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
+omit [IsUltrametricDist P] in
 lemma norm_map_algebraMap (a : P) : ‖G.ψ (algebraMap P G.O a)‖ = ‖a‖ := by
   rw [G.iso, coe_algebraMap, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]
 
@@ -68,7 +69,7 @@ theorem exists_isometric_extension_conj_taylorEval (hBE : ExistsBigExtension.{u}
     ∃ (E : BigIsometricExtension k P) (jj : H →+* E.Q) (γ : E.Q ≃+* E.Q), IsIsometric jj ∧ IsIsometric γ ∧
       (∀ x : P, E.i x = jj (T₁ (G.ψ (algebraMap P G.O x)))) ∧
       ∀ x : Y.T.K', γ (E.i x) = jj (T₁ (taylorEval Y G x)) := by
-  letI alg : Algebra k H := (((T₁.comp G.ψ).comp (algebraMap P G.O)).comp (algebraMap k P)).toAlgebra
+  let alg : Algebra k H := (((T₁.comp G.ψ).comp (algebraMap P G.O)).comp (algebraMap k P)).toAlgebra
   obtain ⟨Q, nfQ, umQ, algQ, jj, hbigQ, hisoJ, hcard⟩ := hBE H (fun c hc => by
       rw [RingHom.algebraMap_toAlgebra]
       simp only [RingHom.comp_apply]

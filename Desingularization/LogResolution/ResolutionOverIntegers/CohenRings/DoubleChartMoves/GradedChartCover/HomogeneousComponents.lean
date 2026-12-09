@@ -133,6 +133,7 @@ theorem IsHomogeneousFraction.add {d : Fin l → ℤ} {x x' : L} (h : IsHomogene
     convert this using 2; abel
   · simp only [map_mul, map_add, ← hx, ← hx']; ring
 
+omit [SetLike.GradedMonoid 𝒜] in
 theorem IsHomogeneousFraction.inv {d : Fin l → ℤ} {x : L} (h : IsHomogeneousFraction 𝒜 ι d x) (hx0 : x ≠ 0) : IsHomogeneousFraction 𝒜 ι (-d) x⁻¹ := by
   obtain ⟨c, P, Q, hP, hQ, hQ0, hx⟩ := h
   have hP0 : ι P ≠ 0 := by rw [← hx]; exact mul_ne_zero hx0 hQ0
@@ -149,6 +150,7 @@ theorem IsHomogeneousFraction.sum {d : Fin l → ℤ} {ιs : Type*} (s : Finset 
     rw [Finset.sum_insert ha]
     exact (h a (Finset.mem_insert_self _ _)).add (ih (fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
+omit [SetLike.GradedMonoid 𝒜] in
 theorem mul_component_zero_eq_component_of_mul_eq (K : HomogeneousComponents 𝒜) (hker : ∀ x, ι x = 0 → ∀ c, ι (K.cp c x) = 0) {d : Fin l → ℤ} {x : L}
     (hx : IsHomogeneousFraction 𝒜 ι d x) {w z : R} (h : x * ι w = ι z) : x * ι (K.cp 0 w) = ι (K.cp d z) := by
   obtain ⟨c, P, Q, hP, hQ, hQ0, hxq⟩ := hx

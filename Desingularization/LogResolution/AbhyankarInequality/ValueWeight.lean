@@ -134,7 +134,7 @@ theorem mem_henselization_of_sum_valueWeight_le (hH : HenselNewtonOneVariable k 
     rw [Finset.sum_insert haS₀]
     exact Nat.add_le_add_left (Finset.sum_le_sum_of_subset (Finset.erase_subset _ _)) _
   have hga : valueWeight δ a < valueWeight δ m := by
-    simp only [valueWeight, if_pos ha1, if_pos hm1']; omega
+    simp only [valueWeight, ite_eq_left ha1, ite_eq_left hm1']; omega
   have hlt : ∑ v ∈ insert a S₀, valueWeight δ v < n := by omega
   have ht'E : t' ∈ Desingularization.henselization w F := hTSubHenselization ht'T
   have hyL : y - t' ∈ L := sub_mem hy (hEL ht'E)
@@ -145,14 +145,14 @@ theorem mem_henselization_of_sum_valueWeight_le (hH : HenselNewtonOneVariable k 
   have hgood' : ∀ v ∈ insert a S₀, IsZeroOrTermOfValue w T v (f' v) := by
     intro v hv
     rcases Finset.mem_insert.1 hv with rfl | hv
-    · simp only [hf', if_pos rfl]
+    · simp only [hf', ite_eq_left rfl]
       apply isZeroOrTermOfValue_add hT
       · split_ifs with has
         · exact hgood _ has
         · exact Or.inl rfl
       · exact Or.inr ⟨ht'T, rfl⟩
     · have hva : v ≠ a := Finset.ne_of_mem_erase hv
-      simp only [hf', if_neg hva]
+      simp only [hf', ite_eq_right hva]
       exact hgood v (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hv))
   have happ' : w ((y - t') ^ p - (y - t') - ∑ v ∈ insert a S₀, f' v) < 1 := by
     rw [hsum', hp1e]

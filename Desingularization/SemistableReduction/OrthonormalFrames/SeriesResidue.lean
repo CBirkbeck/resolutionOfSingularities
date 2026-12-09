@@ -38,40 +38,49 @@ variable [LinearOrder (Fin n ⊕ Fin n')]
 noncomputable def residue (x : T.KK) : ResidueFractionField (Fin n ⊕ Fin n') E.Q :=
   if h : ‖(x : P)‖ ≤ 1 then reduction _ _ ⟨taylorMap T E x, hasCoeffNormLeOne_taylorMap T E h⟩ else 0
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_eq_reduction_taylorMap {x : T.KK} (h : ‖(x : P)‖ ≤ 1) : residue T E x = reduction _ _ ⟨taylorMap T E x, hasCoeffNormLeOne_taylorMap T E h⟩ :=
-  dif_pos h
+  dite_eq_left h
 
 lemma norm_add_le_one {x y : P} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x + y‖ ≤ 1 :=
   (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx hy)
 
+omit [IsUltrametricDist P] in
 lemma norm_mul_le_one {x y : P} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 := by
-  rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+  rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_add {x y : T.KK} (hx : ‖(x : P)‖ ≤ 1) (hy : ‖(y : P)‖ ≤ 1) :
     residue T E (x + y) = residue T E x + residue T E y := by
   rw [residue_eq_reduction_taylorMap T E hx, residue_eq_reduction_taylorMap T E hy, residue_eq_reduction_taylorMap T E (norm_add_le_one hx hy), ← map_add]
   congr 1; exact Subtype.ext (map_add _ _ _)
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_mul {x y : T.KK} (hx : ‖(x : P)‖ ≤ 1) (hy : ‖(y : P)‖ ≤ 1) :
     residue T E (x * y) = residue T E x * residue T E y := by
   rw [residue_eq_reduction_taylorMap T E hx, residue_eq_reduction_taylorMap T E hy, residue_eq_reduction_taylorMap T E (norm_mul_le_one hx hy), ← map_mul]
   congr 1; exact Subtype.ext (map_mul _ _ _)
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_neg {x : T.KK} (hx : ‖(x : P)‖ ≤ 1) : residue T E (-x) = -residue T E x := by
   rw [residue_eq_reduction_taylorMap T E hx, residue_eq_reduction_taylorMap T E (by rw [Subfield.coe_neg, norm_neg]; exact hx), ← map_neg]
   congr 1; exact Subtype.ext (map_neg _ _)
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_one : residue T E 1 = 1 := by
   rw [residue_eq_reduction_taylorMap T E (by simp), ← map_one (reduction _ _)]
   congr 1; exact Subtype.ext (map_one _)
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_zero : residue T E 0 = 0 := by
   rw [residue_eq_reduction_taylorMap T E (by simp), ← map_zero (reduction _ _)]
   congr 1; exact Subtype.ext (map_zero _)
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_eq_zero_iff {x : T.KK} (hx : ‖(x : P)‖ ≤ 1) : residue T E x = 0 ↔ ‖(x : P)‖ < 1 := by
   rw [residue_eq_reduction_taylorMap T E hx, reduction_eq_zero_iff]; show Desingularization.NonarchimedeanAnalysis.supNorm (taylorMap T E x) < 1 ↔ _; rw [supN_taylorMap]
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma residue_eq_of_norm_sub_lt_one {x y : T.KK} (hx : ‖(x : P)‖ ≤ 1) (hy : ‖(y : P)‖ ≤ 1)
     (hxy : ‖(x : P) - y‖ < 1) : residue T E x = residue T E y := by
   have hny : ‖((-y : T.KK) : P)‖ ≤ 1 := by rw [Subfield.coe_neg, norm_neg]; exact hy
@@ -81,7 +90,7 @@ lemma residue_eq_of_norm_sub_lt_one {x y : T.KK} (hx : ‖(x : P)‖ ≤ 1) (hy 
   rw [residue_add T E hx hny, residue_neg T E hy] at h0
   exact sub_eq_zero.1 (by rw [sub_eq_add_neg]; exact h0)
 
-noncomputable def residueSubfield (L : Subfield P) (hL : L ≤ T.KK) : Subfield (ResidueFractionField (Fin n ⊕ Fin n') E.Q) where
+noncomputable def residueSubfield (L : Subfield P) (_ : L ≤ T.KK) : Subfield (ResidueFractionField (Fin n ⊕ Fin n') E.Q) where
   carrier := {ω | ∃ x : T.KK, (x : P) ∈ L ∧ ‖(x : P)‖ ≤ 1 ∧ residue T E x = ω}
   mul_mem' := by
     rintro _ _ ⟨x, hxL, hx, rfl⟩ ⟨y, hyL, hy, rfl⟩

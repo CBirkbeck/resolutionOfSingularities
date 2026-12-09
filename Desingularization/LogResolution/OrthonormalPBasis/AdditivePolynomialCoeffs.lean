@@ -15,9 +15,9 @@ theorem exists_eq_pow_of_add_one_pow_eq (hp : p.Prime) [CharP κ p] :
   intro hk
   have hk0 : k ≠ 0 := by
     rintro rfl
-    have h2 : (1 : κ[X]) = 1 + 1 := by simpa using hk
+    have h2 : (1 : κ[X]) = 1 + 1 := by simp at hk
     have : (1 : κ[X]) = 0 := by
-      have := congrArg (fun q => q - 1) h2; simpa using this
+      have := congrArg (fun q => q - 1) h2; simp at this
     exact one_ne_zero this
   have hc := congrArg (fun q => q.coeff 1) hk
   simp only [coeff_X_add_one_pow, Nat.choose_one_right, coeff_add, coeff_X_pow, coeff_one] at hc
@@ -32,7 +32,7 @@ theorem exists_eq_pow_of_add_one_pow_eq (hp : p.Prime) [CharP κ p] :
   have hlt : k' < p * k' := by
     have : 1 * k' < p * k' := Nat.mul_lt_mul_of_pos_right hp1 (Nat.pos_of_ne_zero hk'0)
     simpa using this
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have e1 : (X + 1 : κ[X]) ^ (p * k') = expand κ p ((X + 1) ^ k') := by
     rw [pow_mul, add_pow_char, one_pow, map_pow, map_add, expand_X, map_one]
   have e2 : (X ^ (p * k') + 1 : κ[X]) = expand κ p (X ^ k' + 1) := by
@@ -68,7 +68,7 @@ theorem exists_eq_pow_of_coeff_ne_zero_of_additive (hp : p.Prime) [CharP κ p] (
   rw [map_add, ← aeval_algHom_apply, ← aeval_algHom_apply, ← aeval_algHom_apply] at h2
   have e0 : φ (MvPolynomial.X 0 + MvPolynomial.X 1) = C (X + 1) * X := by
     simp only [φ, map_add, MvPolynomial.aeval_X]
-    simp [C_add, add_mul]
+    simp [add_mul]
   have e1 : φ (MvPolynomial.X 0) = C X * X := by simp [φ]
   have e2 : φ (MvPolynomial.X 1) = C 1 * X := by simp [φ]
   rw [e0, e1, e2] at h2

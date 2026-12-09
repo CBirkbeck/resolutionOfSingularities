@@ -16,7 +16,7 @@ open Classical in
 def extendedEmbeddingOrZero (Z : LaterGaussExtension Y) (γ : Ω) : Ω := if h : γ ∈ adjoinTuple (adjoinTuple K ![Y.u]) Z.b then Z.Qb ⟨γ, h⟩ else 0
 
 theorem extendedEmbeddingOrZero_eq (Z : LaterGaussExtension Y) (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) : extendedEmbeddingOrZero Z f = Z.Qb f := by
-  rw [extendedEmbeddingOrZero, dif_pos f.2]
+  rw [extendedEmbeddingOrZero, dite_eq_left f.2]
 
 theorem variables_mem_chart_localRing (Z : LaterGaussExtension Y) (hIF : ∀ i, Z.R₁.IsMultipleOfFullMonomial (parameterAndGaussVariables Z i)) (i : Fin (Z.m + 1)) : parameterAndGaussVariables Z i ∈ Z.R₁.R :=
   RationalRankCharts.ProductChartMemLocalHenselization.isMultipleOfFullMonomial_mem_localRing Z.R₁ (hIF i)

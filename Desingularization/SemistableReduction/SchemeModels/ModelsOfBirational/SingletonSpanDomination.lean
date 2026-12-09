@@ -29,6 +29,7 @@ theorem dominates_modelOfBirational (x' : S') : _root_.Desingularization.LogRegu
   intro a
   exact compat_modelOfBirational M f U0 hU0 x' a
 
+omit [IsIntegral S] [IsIntegral S'] [IsProper f] in
 theorem germ_appLE_apply (V : S.Opens) (W : S'.Opens) (e : W ≤ f ⁻¹ᵁ V) (x' : S') (hx : x' ∈ W) (a : Γ(S, V)) :
     (S'.presheaf.germ W x' hx).hom ((f.appLE V W e).hom a) =
       (f.stalkMap x').hom ((S.presheaf.germ V (f.base x') (show f.base x' ∈ V from e hx)).hom a) := by
@@ -70,7 +71,7 @@ private theorem exists_mem_spanIn_eq_singleton {P : Subalgebra k K}
       show (a : K) * (a : K)⁻¹ = 1
       exact mul_inv_cancel₀ ha0
     exact ⟨⟨a, ⟨(a : K)⁻¹, hainv⟩, hmul, by rw [mul_comm]; exact hmul⟩, rfl⟩
-  letI : IsLocalRing P := IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => by
+  let : IsLocalRing P := IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => by
     rcases hP a a.2 with h1 | h1
     · exact Or.inl (hunit a h1)
     · exact Or.inr (hunit (1 - a) h1)
@@ -144,7 +145,7 @@ theorem exists_generator_modelOfBirational (hDU : Desingularization.SemistableRe
       spanIn_image_eq_image_ideal_map]
   have hτ : ((ρ' gW : R') : K) ≠ 0 := by
     have hg0 : g ≠ 0 := by
-      haveI : Nonempty (U' : S'.Opens) := ⟨⟨x', hxU'⟩⟩
+      have : Nonempty (U' : S'.Opens) := ⟨⟨x', hxU'⟩⟩
       exact nonZeroDivisors.ne_zero hg
     show (modelOfBirational M f U0 hU0).φ ((stalkToFunctionField x').hom
       ((S'.presheaf.germ (W : S'.Opens) x' hxW).hom gW)) ≠ 0
@@ -176,7 +177,7 @@ private theorem spanIn_subset_of_subset_subalgebra {R : Subalgebra k K} {T : Set
       rw [Subalgebra.smul_def]
       exact R.mul_mem r.2 ha
 
-theorem idealOfIdealSheaf_subset_stalkSubalgebra (hDU : Desingularization.SemistableReduction.SchemeModels.DominationDeterminesPoint k) (hPL : Desingularization.SemistableReduction.SchemeModels.StalkSubalgebraMemSpecSelf k) (I : S.IdealSheafData) (x : S) :
+theorem idealOfIdealSheaf_subset_stalkSubalgebra (_ : Desingularization.SemistableReduction.SchemeModels.DominationDeterminesPoint k) (_ : Desingularization.SemistableReduction.SchemeModels.StalkSubalgebraMemSpecSelf k) (I : S.IdealSheafData) (x : S) :
     M.idealOfIdealSheaf I (M.stalkSubalgebra x) ⊆ M.stalkSubalgebra x := by
   intro z hz
   obtain ⟨y, hy, hz⟩ := hz

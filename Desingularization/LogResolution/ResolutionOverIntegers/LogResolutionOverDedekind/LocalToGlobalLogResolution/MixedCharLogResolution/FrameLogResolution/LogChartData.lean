@@ -19,6 +19,7 @@ theorem laurentMonomial_sub {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) 
 variable {π : IdealSheaf k K} {A : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)}
   {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_laurentMonomial_of_neg_mem (h : IsToricLogChart T π A e Q y W a₀) {R : Subalgebra k K} (hR : R ∈ spec A) {a : Fin r → ℤ}
     (ha : a ∈ Q) (hna : -a ∈ Q) : IsUnitIn R (laurentMonomial e a) :=
   ⟨le_of_mem_spec hR (laurentMonomial_mem_of_isToricLogChart h ha), Desingularization.LogResolution.BirationalAlgebra.LogCharts.MonomialRadicals.laurentMonomial_ne_zero e a, by
@@ -61,7 +62,7 @@ theorem ord_one (hL : OrdIsMonoidValuation k) (hGS : StarSubdivisionSetting T π
 theorem eq_zero_of_isUnitIn_of_components_subset (hL : OrdIsMonoidValuation k) (hCC : LogChartComponentsAreFacets k T) (hGS : StarSubdivisionSetting T πb V η) {A : Subalgebra k K}
     {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} {y : Fin c → K} {W : Fin d → K}
     {a₀ : Fin r → ℤ} (hch : IsToricLogChart T (πb) A e Q y W a₀) (hAV : spec A ⊆ V) {R R₂ : Subalgebra k K}
-    (hRA : R ∈ spec A) (hR₂A : R₂ ∈ spec A) (hpt : ∀ a ∈ Q, IsUnitIn R (laurentMonomial e a) → a = 0)
+    (hRA : R ∈ spec A) (_ : R₂ ∈ spec A) (hpt : ∀ a ∈ Q, IsUnitIn R (laurentMonomial e a) → a = 0)
     (hc : components V (πb) R ⊆ components V (πb) R₂) :
     ∀ a ∈ Q, IsUnitIn R₂ (laurentMonomial e a) → a = 0 := by
   obtain ⟨h1, -, -, h4⟩ := hCC K (πb) V A r c d e Q y W a₀ hGS.var hch hAV R hRA
@@ -89,6 +90,7 @@ section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {T : EtaleChartStructure k}
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem weightedOrderSum_eq_sum_fin {V : PointSpace k K} {π : IdealSheaf k K} {η : Subalgebra k K} (w : components V π η → ℚ) (x : K)
     {S : Set (Subalgebra k K)} (hsub : components V π η ⊆ S) {n : ℕ} (f : Fin n → Subalgebra k K)
     (hinj : Function.Injective f) (hsurj : ∀ ξ ∈ S, ∃ i, f i = ξ) :
@@ -140,21 +142,21 @@ theorem logChartData_nonempty (hI : IdealSheafProperties k) (hL : OrdIsMonoidVal
   have hwpos : ∀ i, 0 < wt i ↔ f i ∈ components V (πb) η := by
     intro i
     by_cases h : f i ∈ components V (πb) η
-    · simp only [wt, dif_pos h, h, iff_true]; exact hw _
+    · simp only [wt, dite_eq_left h, h, iff_true]; exact hw _
     · simp [wt, h]
   have hwnn : ∀ i, 0 ≤ wt i := by
     intro i
     by_cases h : f i ∈ components V (πb) η
-    · simp only [wt, dif_pos h]; exact (hw _).le
-    · simp only [wt, dif_neg h, le_refl]
+    · simp only [wt, dite_eq_left h]; exact (hw _).le
+    · simp only [wt, dite_eq_right h, le_refl]
   have hcR : components V (πb) η ⊆ components V (πb) R := fun ξ hξ => ⟨hξ.1, hRη.trans hξ.2.1, hξ.2.2⟩
   have hsumE : ∀ a, weightedOrderSum V (πb) η w (laurentMonomial e a) = ∑ i, wt i * (φ i a : ℚ) := by
     intro a
     rw [weightedOrderSum_eq_sum_fin w _ hcR f hfinj hfs]
     refine Finset.sum_congr rfl fun i _ => ?_
     by_cases h : f i ∈ components V (πb) η
-    · simp only [wt, dif_pos h, hφE]
-    · simp only [wt, dif_neg h, zero_mul]
+    · simp only [wt, dite_eq_left h, hφE]
+    · simp only [wt, dite_eq_right h, zero_mul]
   refine ⟨⟨Nat.card (components V (πb) R), f, φ, wt, hfm, hfs, hφE, fun a _ => hsumE a, hwnn, hwpos, ?_, ?_,
     ?_, fun i => (hφf (f i) (hfm i)).1, ?_, ?_, ?_⟩⟩
   · intro a

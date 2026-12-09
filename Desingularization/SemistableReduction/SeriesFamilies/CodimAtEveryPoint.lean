@@ -17,6 +17,7 @@ end CodimensionBounds
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem codIffCodAtEveryPoint_of_codimLEOfCodAt (hModel : BirationalAlgebra.NormalizedBlowupModelProperties k) (hCR : CodAtOfCodimLE k) (hRC : CodimLEOfCodAt k) : CodIffCodAtEveryPoint k := by
   intro A m
   have hM : A.F.IsNormalizedBlowupModel A.F.X := (hModel.self A.F).1

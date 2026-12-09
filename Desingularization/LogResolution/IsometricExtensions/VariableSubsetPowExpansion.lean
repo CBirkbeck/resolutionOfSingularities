@@ -106,8 +106,10 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {σ : Type} [Fintype
 noncomputable def exponentOfFin {q : ℕ} (I : σ → Fin q) : σ →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun l => (I l : ℕ)
 
+omit [DecidableEq σ] in
 lemma exponentOfFin_apply {q : ℕ} (I : σ → Fin q) (l : σ) : exponentOfFin I l = I l := rfl
 
+omit [IsUltrametricDist P] [Fintype σ] in
 lemma finset_prod_X_pow_eq_monomial (n : σ → ℕ) (s : Finset σ) :
     (∏ l ∈ s, (X l : MvPowerSeries σ P) ^ n l) = monomial (∑ l ∈ s, Finsupp.single l (n l)) 1 := by
   induction s using Finset.induction_on with
@@ -115,12 +117,14 @@ lemma finset_prod_X_pow_eq_monomial (n : σ → ℕ) (s : Finset σ) :
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, X_pow_eq, monomial_mul_monomial, one_mul]
 
+omit [IsUltrametricDist P] in
 lemma prod_X_pow_eq_monomial (n : σ → ℕ) :
     (∏ l, (X l : MvPowerSeries σ P) ^ n l) = monomial (Finsupp.equivFunOnFinite.symm n) 1 := by
   have h : (∑ l, Finsupp.single l (n l)) = Finsupp.equivFunOnFinite.symm n := by
     ext l; rw [Finsupp.finsetSum_apply]; simp [Finsupp.single_apply]
   rw [finset_prod_X_pow_eq_monomial, h]
 
+omit [IsUltrametricDist P] in
 theorem exists_sum_monomial_mul_pow_expChar_pow [IsAlgClosed P] (p : ℕ) [ExpChar P p] (N : ℕ) {f : MvPowerSeries σ P}
     (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : ∃ c : (σ → Fin (p ^ N)) → MvPowerSeries σ P, (∀ I, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c I)) ∧
       f = ∑ I, (∏ l, X l ^ (I l : ℕ)) * c I ^ p ^ N := by
@@ -158,12 +162,12 @@ theorem exists_sum_monomial_mul_pow_expChar_pow [IsAlgClosed P] (p : ℕ) [ExpCh
   have hle : exponentOfFin I₀ ≤ J := fun l => Nat.mod_le _ _
   rw [Finset.sum_eq_single I₀]
   · show coeff J f = if exponentOfFin I₀ ≤ J then coeff (J - exponentOfFin I₀) (c I₀ ^ p ^ N) else 0
-    rw [if_pos hle, hcq, if_pos (fun l => by
+    rw [ite_eq_left hle, hcq, ite_eq_left (fun l => by
       rw [Finsupp.tsub_apply]; exact Nat.dvd_sub_mod _), add_tsub_cancel_of_le hle]
   · intro I _ hI
     show (if exponentOfFin I ≤ J then coeff (J - exponentOfFin I) (c I ^ p ^ N) else 0) = 0
     split_ifs with h1
-    · rw [hcq, if_neg]
+    · rw [hcq, ite_eq_right]
       intro hd
       apply hI
       funext l

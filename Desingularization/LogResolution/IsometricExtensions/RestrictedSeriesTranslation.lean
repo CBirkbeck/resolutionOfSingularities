@@ -21,6 +21,7 @@ lemma supNorm_comp_le {τ : Fin m → Desingularization.NonarchimedeanAnalysis.P
     (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.supNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) (norm_coeff_comp_le hτ hf)
 
+omit [IsUltrametricDist P] in
 lemma comp_zero (τ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ 0 = 0 := by
   ext J; simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp]
 
@@ -32,10 +33,12 @@ lemma isRestricted_aeval {τ : Fin m → Desingularization.NonarchimedeanAnalysi
   | add p q hp hq => rw [map_add]; exact isRestricted_add hp hq
   | mul_X p l hp => rw [map_mul, MvPolynomial.aeval_X]; exact isRestricted_mul hp (hτR l)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_monomialSubst (τ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) (I : Fin m →₀ ℕ) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun l => constantCoeff (τ l)) I := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval Finsupp.prod; rw [map_prod]; simp [map_pow]
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_comp (τ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => constantCoeff (τ l)) f := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]
@@ -91,6 +94,7 @@ variable {m : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 noncomputable def translate (b : Fin m → P) : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P := fun l => C (b l) + X l
 
+omit [IsUltrametricDist P] in
 lemma coeffNormLeOne_translate {b : Fin m → P} (hb : ∀ l, ‖b l‖ ≤ 1) (l : Fin m) : CoeffNormLeOne (translate b l) := by
   classical
   intro I
@@ -104,17 +108,21 @@ lemma coeffNormLeOne_translate {b : Fin m → P} (hb : ∀ l, ‖b l‖ ≤ 1) (
 lemma isRestricted_translate (b : Fin m → P) (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (translate b l) :=
   isRestricted_add (isRestricted_C _) (isRestricted_X _)
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_translate (b : Fin m → P) : (fun l => constantCoeff (translate b l)) = b := by
   funext l; simp [translate]
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_comp_translate (b : Fin m → P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (translate b) f) = Desingularization.NonarchimedeanAnalysis.evalTsum b f := by
   rw [constantCoeff_comp, constantCoeff_translate]
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_aeval_translate (b : Fin m → P) (p : MvPolynomial (Fin m) P) :
     constantCoeff (MvPolynomial.aeval (translate b) p) = MvPolynomial.eval b p := by
   rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_coe, constantCoeff_comp_translate, evalTsum_coe]
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_one_aeval_translate (b : Fin m → P) (k : Fin m) (p : MvPolynomial (Fin m) P) :
     coeff (Finsupp.single k 1) (MvPolynomial.aeval (translate b) p) =
       MvPolynomial.eval b (MvPolynomial.pderiv k p) := by
@@ -122,7 +130,7 @@ lemma coeff_single_one_aeval_translate (b : Fin m → P) (k : Fin m) (p : MvPoly
   induction p using MvPolynomial.induction_on with
   | C a =>
     rw [MvPolynomial.aeval_C, MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self,
-      RingHom.id_apply, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero),
+      RingHom.id_apply, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero),
       MvPolynomial.pderiv_C, map_zero]
   | add p q hp hq => rw [map_add, map_add, hp, hq, map_add, map_add]
   | mul_X p l hp =>
@@ -133,12 +141,12 @@ lemma coeff_single_one_aeval_translate (b : Fin m → P) (k : Fin m) (p : MvPoly
     rw [show (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) = monomial (Finsupp.single l 1) 1 from rfl, coeff_mul_monomial]
     by_cases hl : l = k
     · subst hl
-      rw [if_pos le_rfl, tsub_self, coeff_zero_eq_constantCoeff_apply, constantCoeff_aeval_translate,
+      rw [ite_eq_left le_rfl, tsub_self, coeff_zero_eq_constantCoeff_apply, constantCoeff_aeval_translate,
         Pi.single_eq_same, map_one]
       ring
-    · rw [if_neg, Pi.single_eq_of_ne hl, map_zero]
+    · rw [ite_eq_right, Pi.single_eq_of_ne hl, map_zero]
       · ring
-      · intro h; have := h l; simp [Finsupp.single_apply, hl] at this
+      · intro h; have := h l; simp [hl] at this
 
 end
 

@@ -10,12 +10,14 @@ universe u
 namespace PointwiseLogOrderReductionSucc
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_tube_space_of_subset_normalizedBlowup {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j} {s : IdealSheaf k K} {V : BirationalSpace k K}
     (hV : V ⊆ normalizedBlowup F.X s) {w : GlobalPresentations.SeminormPoint k K} (hw : w ∈ F.tube V) : w ∈ F.tube F.X := by
   obtain ⟨h1, h2, R, hR, hc⟩ := hw
   obtain ⟨R0, hR0, -, -, -, -, -, -, hd⟩ := hV hR
   exact ⟨h1, h2, R0, hR0, Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates.hasCenter_of_dominates hc hd⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCenterOnModel_iff_of_isCenterOnModel (Cc : OrderCalculus k) (A : LocalizedFrame k) {s s' : IdealSheaf k A.K} (hs : A.IsStable s) (hs' : A.IsStable s') {w : A.Point}
     (hw : w ∈ A.F.tube A.space) {R : Subalgebra k A.K} (h1 : IsCenterOnBlowup A.F s w R) (h2 : IsCenterOnBlowup A.F s' w R) :
     ∀ R', IsCenterOnBlowup A.F s w R' ↔ IsCenterOnBlowup A.F s' w R' := by
@@ -35,6 +37,7 @@ variable (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : Or
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N ν : ℕ} {I a b : IdealSheaf k A.K}
 include L Fm Cc h4 h7
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem roundMember_exists_common_center (M0 Ml : RoundMember A B i T N ν I a b) (hcube : IsCubeOneVariable A B i T N) (hI : A.IsStable I) (ha : A.IsStable a)
     (hb : A.IsStable b) {s10 s1l : IdealSheaf k A.K} (h10 : A.IsStable s10) (h1l : A.IsStable s1l) (l0 : IsLogRefinement A.F M0.s s10)
     (ll : IsLogRefinement A.F Ml.s s1l)
@@ -52,8 +55,8 @@ theorem roundMember_exists_common_center (M0 Ml : RoundMember A B i T N ν I a b
       Cc.see.trans A _ _ _ M0.hs Ml.hs hb w hw.1 heq.2 hOl.2.1, ?_⟩
     rw [ev.1 (ν + 1), ev.2 1 zero_le_one le_rfl]
     exact hOl.2.2
-  obtain ⟨hV0, hg0, -, -, -⟩ := roundMember_isEquivalentAt_refinedIdeal L Fm Cc h4 M0 hI ha hb hw hO0
-  obtain ⟨hVl, hgl, -, -, -⟩ := roundMember_isEquivalentAt_refinedIdeal L Fm Cc h4 Ml hI ha hb hw hOl
+  obtain ⟨hV0, hg0, -, -, -⟩ := roundMember_isEquivalentAt_refinedIdeal Cc M0 hI ha hb hw hO0
+  obtain ⟨hVl, hgl, -, -, -⟩ := roundMember_isEquivalentAt_refinedIdeal Cc Ml hI ha hb hw hOl
   have e0 := (isEquivalentAt_of_isLogRefinement Cc A M0.hs h10 l0 hw.1 hg0).1
   have el := (isEquivalentAt_of_isLogRefinement Cc A Ml.hs h1l ll hw.1 hgl).1
   have e1 : A.IsEquivalentAt s1l s10 w :=

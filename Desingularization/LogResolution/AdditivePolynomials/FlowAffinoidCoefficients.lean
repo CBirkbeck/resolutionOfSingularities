@@ -36,8 +36,7 @@ lemma norm_truncatedTaylorProjection_le_one (q : ℕ) (x : U.AA) (hx : ‖(x : P
   rw [norm_mul, norm_pow, coe_coeff_flowAffinoid]
   have hb : ‖((-B.b : U.AA) : P)‖ ≤ 1 := by
     rw [show ((-B.b : U.AA) : P) = -(B.b : P) from rfl, norm_neg]; exact B.b_le
-  exact mul_le_one₀ ((B.mem x n).2.trans hx) (pow_nonneg (norm_nonneg _) _)
-    (pow_le_one₀ (norm_nonneg _) hb)
+  exact (mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) ((B.mem x n).2.trans hx)).trans (pow_le_one₀ (norm_nonneg _) hb)
 
 lemma coeff_flow_truncatedTaylorProjection_eq_zero (N : ℕ) (x : U.AA) (n : ℕ) (hn0 : 0 < n) (hn : n < p ^ N) :
     PowerSeries.coeff n (B.ψ (truncatedTaylorProjection (flowAffinoid U B) B.b (p ^ N) x)) = 0 := by

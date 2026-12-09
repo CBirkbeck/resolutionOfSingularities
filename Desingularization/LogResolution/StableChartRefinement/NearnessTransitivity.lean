@@ -8,7 +8,7 @@ namespace PushedPoint
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {K : IntermediateField k Ω}
 
-theorem norm_sub_le_of_le_on_centerSubring (C : ValuationChart (normValuation Ω) K) (A B : K →ₐ[k] Ω) {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1)
+theorem norm_sub_le_of_le_on_centerSubring (C : ValuationChart (normValuation Ω) K) (A B : K →ₐ[k] Ω) {θ : ℝ} (_ : 0 ≤ θ) (hθ : θ < 1)
     (h : ∀ b : centerSubring C, ‖B (b : K) - A (b : K)‖ ≤ θ * ‖A (b : K)‖) : ∀ f : K, ‖B f - A f‖ ≤ θ * ‖A f‖ := by
   have := isFractionRing_centerSubring C
   intro f

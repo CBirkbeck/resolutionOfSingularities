@@ -165,7 +165,7 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBas
   have hfQ : f ∈ Q.R := hcQ.1 hfR
   have hv : Q.seminorm f ≤ 1 := (hcQ.2 f hfR).1
   have hv' : untiltFieldNorm Vp Q.ξ (Q.η ⟨f, hfQ⟩) ≤ 1 := by
-    have e : Q.seminorm f = untiltFieldNorm Vp Q.ξ (Q.η ⟨f, hfQ⟩) := by unfold UntiltPoint.seminorm; rw [dif_pos hfQ]
+    have e : Q.seminorm f = untiltFieldNorm Vp Q.ξ (Q.η ⟨f, hfQ⟩) := by unfold UntiltPoint.seminorm; rw [dite_eq_left hfQ]
     rw [e] at hv; exact_mod_cast hv
   obtain ⟨x, hx⟩ := ((hCy Q.ξ Q.dist).2.2.2.2.2.2 _).1 hv'
   obtain ⟨a', rfl⟩ := Ideal.Quotient.mk_surjective x
@@ -239,7 +239,7 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBas
     rw [untiltFieldNorm_wittToUntiltField hCy X.dist]; exact (hN _ X.dist).1 b
   have e := untiltFieldNorm_eq_of_sub_lt hCy hN X.dist _ _ (by rw [tX]; exact h1')
   unfold UntiltPoint.seminorm
-  rw [dif_pos hm, e, tX]
+  rw [dite_eq_left hm, e, tX]
 
 lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltFieldNorm.isCenter_of_dominates {P : UntiltPoint Vp Λ K t} {R R₀ : Subalgebra Λ K} (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R) (hd : Dominates R R₀) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R₀ := by

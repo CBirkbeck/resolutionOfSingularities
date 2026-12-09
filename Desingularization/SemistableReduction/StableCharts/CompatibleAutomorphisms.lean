@@ -76,7 +76,7 @@ theorem isCentredPoint_restrictBase_compAut (E : StableHenselization Z g) (h : �
   exact hσ'.2 i _ rfl
 
 theorem inUnitBallOf_restrictBase_compAut (E : StableHenselization Z g) (h : Ω ≃ₐ[k] Ω) (hh : ∀ f ∈ E.S, h f ∈ E.S) (hr : E.MovesBoundaryByUnits h)
-    (σ σ' : E.S →ₐ[k] Ω) (hσ : E.IsPoint σ) (hσ' : E.IsPoint σ') (hp : IsCentredPoint (productChartRing Z.R₁ a) Z.R₁.x (E.restrictBase σ))
+    (σ σ' : E.S →ₐ[k] Ω) (hσ : E.IsPoint σ) (_ : E.IsPoint σ') (_ : IsCentredPoint (productChartRing Z.R₁ a) Z.R₁.x (E.restrictBase σ))
     (hs : InUnitBallOf Z.R₁.x (E.restrictBase σ) (E.restrictBase σ')) (hc : ∀ f, ‖σ' f - σ f‖ < 1) :
     InUnitBallOf Z.R₁.x (E.restrictBase (E.compAut h hh σ)) (E.restrictBase (E.compAut h hh σ')) := by
   refine ⟨fun f => hc ⟨h f, hh _ (E.baseRing_le f.2)⟩, fun i f hf => ?_⟩

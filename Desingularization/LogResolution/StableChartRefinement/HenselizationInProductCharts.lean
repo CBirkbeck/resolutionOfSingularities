@@ -20,6 +20,7 @@ theorem isInUnitBall_iff {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π 
 theorem IsInUnitBall.normValuation_sub_lt_one {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω} {π : S →ₐ[k] Ω} (h : IsInUnitBall (normValuation Ω) S x π) (f : S) :
     normValuation Ω (π f - f) < 1 := let ⟨_, h1, h2⟩ := h.1; (h2 f).trans_lt h1
 
+omit [IsUltrametricDist Ω] in
 theorem mem_henselizationOver {κ : Subfield Ω} {w : Valuation Ω ℝ≥0} {F : IntermediateField k Ω} {f : Ω} (hf : f ∈ F) :
     f ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κ w F := Desingularization.LogResolution.ThickLocalUniformization.NondegenerateZeros.mem_sharpClosure_of_mem hf
 
@@ -53,17 +54,17 @@ theorem pointsExtendToHenselization (_hw : ∀ c : k, c ≠ 0 → normValuation 
   obtain ⟨h1, h2, h3⟩ := Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.henselizationPointExtension_of_charP p hk κ K C hG hF S h hS
   refine ⟨h1, h2, fun z => ?_⟩
   obtain ⟨hκ, F, z₀, e1, e2, e3⟩ := h3 z
-  letI := Desingularization.LogResolution.ThickLocalUniformization.algebraOfLE hκ
+  let := Desingularization.LogResolution.ThickLocalUniformization.algebraOfLE hκ
   exact ⟨F, z₀, e1, (IsPresentedFunction.groundIn_iff_overField (isFFiniteSubfield_of_isCenterOfFiniteType hG) hκ fun _ => rfl).2 e2, e3⟩
 
-theorem henselianFunctionValuesMemHenselization (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) : HenselianFunctionValuesMemHenselization k Ω := by
+theorem henselianFunctionValuesMemHenselization (_ : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) : HenselianFunctionValuesMemHenselization k Ω := by
   obtain ⟨p, _, _, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
   intro κ K C hG A _ gA I F a₀ π hF hπ hI hl
   by_cases hg : IsGround gA
   · obtain ⟨ι, hι, ρ, hρ, hc⟩ := hl hg
-    letI : Field gA := hg.1.toField
+    let : Field gA := hg.1.toField
     let e : gA ≃+* κ := RingEquiv.ofBijective ι ⟨ι.injective, hι⟩
-    letI : Algebra κ A := (gA.subtype.comp e.symm.toRingHom).toAlgebra
+    let : Algebra κ A := (gA.subtype.comp e.symm.toRingHom).toAlgebra
     refine Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.presentedFunctionMemHenselization p κ K C hG A I F a₀ π
       (IsPresentedFunction.overField_of_ground_le_range κ (fun x hx => ⟨e ⟨x, hx⟩, congrArg Subtype.val (e.symm_apply_apply ⟨x, hx⟩)⟩) hF) hπ hI ⟨ρ, hρ, fun c => ?_⟩
     have := hc (e.symm c)
@@ -74,7 +75,7 @@ theorem henselianFunctionValuesMemHenselization (hw : ∀ c : k, c ≠ 0 → nor
     have hm' : ∀ z : S.toSubring, (z : Ω) ∈ localHenselization κ (normValuation Ω) C.R := fun z => by
       show (z : Ω) ∈ Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.localHenselization κ C.R; rw [← hS]; exact z.2
     have hκ : κ.toSubring ≤ S.toSubring := fun c hc => hle (mem_centerRing_of_isCenterOfFiniteType hG c hc)
-    letI := Desingularization.LogResolution.ThickLocalUniformization.algebraOfLE hκ
+    let := Desingularization.LogResolution.ThickLocalUniformization.algebraOfLE hκ
     let φ : A →+* S.toSubring := π.codRestrict _ fun z => hm _ (hπ z)
     have hF' : IsPresentedFunctionWithResidue (groundIn κ S.toSubring) (I.map φ) (fun χ => F (χ.comp φ)) (φ a₀) :=
       IsPresentedFunction.comp_ringHom φ (fun x hx => Ideal.mem_map_of_mem φ hx) (fun h => (hg h).elim) hF
@@ -86,7 +87,7 @@ theorem henselianFunctionValuesMemHenselization (hw : ∀ c : k, c ≠ 0 → nor
       | mem x hx => obtain ⟨y, hy, rfl⟩ := hx; exact hI y hy
       | zero => simp
       | add x y _ _ hx hy => rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hx hy)
-      | smul c x _ hx => rw [smul_eq_mul, map_mul, norm_mul]; exact mul_lt_one_of_nonneg_of_lt_one_right (hle1 c) (norm_nonneg _) hx
+      | smul c x _ hx => rw [smul_eq_mul, map_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hle1 c)).trans_lt hx
     obtain ⟨h1, h2⟩ := Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.presentedFunctionMemHenselization p κ K C hG S.toSubring (I.map φ) _ (φ a₀) S.toSubring.subtype
       ((IsPresentedFunction.groundIn_iff_overField (isFFiniteSubfield_of_isCenterOfFiniteType hG) hκ fun _ => rfl).1 hF') hm' hsm ⟨0, one_pos, fun c => by
         show ‖(c : Ω) - c‖ ≤ 0; simp⟩
@@ -107,6 +108,7 @@ theorem stabilityProperties (_hw : ∀ c : k, c ≠ 0 → normValuation Ω (alge
     ⟨(h f hf).1, (h f hf).2.1, henselizationOver_subset_closure _ _ (h f hf).2.2.1, henselizationOver_subset_closure _ _ (h f hf).2.2.2⟩⟩
 
 variable (k Ω) in
+omit [IsAlgClosed Ω] in
 theorem henselizationInProductCharts : HenselizationInProductCharts k Ω := by
   obtain ⟨p, _, _, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
   intro κ K hV

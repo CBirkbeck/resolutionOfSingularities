@@ -121,10 +121,10 @@ theorem exists_isUnitIn_sum_map_of_dominates (hD : Desingularization.LogRegularM
       simpa [Finsupp.sum, Finset.sum_apply] using this
     by_cases h : i₀ = i
     · have := mem_nonunits_of_residue_eq_zero z (1 - ∑ d ∈ S, y d * ⟨v d i, hv d i⟩) (by
-        rw [map_sub, map_one, map_sum]; simp only [map_mul, hy]; rw [hci, if_pos h, sub_self])
+        rw [map_sub, map_one, map_sum]; simp only [map_mul, hy]; rw [hci, ite_eq_left h, sub_self])
       simpa [hδ, h] using this
     · have := mem_nonunits_of_residue_eq_zero z (0 - ∑ d ∈ S, y d * ⟨v d i, hv d i⟩) (by
-        rw [map_sub, map_zero, map_sum]; simp only [map_mul, hy]; rw [hci, if_neg h, sub_self])
+        rw [map_sub, map_zero, map_sum]; simp only [map_mul, hy]; rw [hci, ite_eq_right h, sub_self])
       simpa [hδ, h] using this
   have h1 : g' i₀ = ∑ i, g' i * φ (δ i) := by
     rw [Finset.sum_eq_single i₀]

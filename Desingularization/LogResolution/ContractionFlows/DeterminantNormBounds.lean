@@ -12,7 +12,7 @@ lemma norm_det_le_one_of_norm_entries_le_one (M : Matrix (Fin n) (Fin n) P) (h :
   rw [Matrix.det_apply]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun s _ => ?_
   rw [Units.smul_def, zsmul_eq_mul, norm_mul]
-  refine mul_le_one₀ (IsUltrametricDist.norm_intCast_le_one P _) (norm_nonneg _) ?_
+  refine (mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_intCast_le_one P _)).trans ?_
   rw [norm_prod]
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
 
@@ -56,6 +56,7 @@ lemma norm_apply_eq_of_trivialOnGraded {k : Type u} [Field k] [Algebra k P] {g :
   have : g x = x + (g x - x) := by ring
   rw [this, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (ne_of_gt h), max_eq_left h.le]
 
+omit [IsUltrametricDist P] in
 lemma coeff_single_one_eq_constantCoeff_formalPartialDeriv (b : Fin n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) :
     coeff (Finsupp.single b 1) f = constantCoeff (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f) := by
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]

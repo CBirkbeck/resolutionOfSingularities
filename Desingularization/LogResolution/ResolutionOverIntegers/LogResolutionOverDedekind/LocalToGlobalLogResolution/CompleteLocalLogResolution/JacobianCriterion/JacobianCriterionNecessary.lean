@@ -40,7 +40,7 @@ theorem eq_zero_of_isPBasis_of_apply_eq_zero {R P : Type u} [CommRing R] [CommRi
 theorem isFrobeniusFinite_of_forall_eq_sum_pMonomial {P : Type u} [CommRing P] [CharP P p] {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → P)
     (hs : ∀ f : P, ∃ a : (ι → Fin p) → P, f = ∑ I, pMonomial p t I * a I ^ p) : IsFrobeniusFinite p P := by
   classical
-  letI alg : Algebra P P := (frobenius P p).toAlgebra
+  let alg : Algebra P P := (frobenius P p).toAlgebra
   change @Module.Finite P P _ _ alg.toModule
   refine (@Module.finite_def P P _ _ alg.toModule).2 ⟨Finset.univ.image (pMonomial p t), ?_⟩
   rw [eq_top_iff]
@@ -53,6 +53,7 @@ theorem isFrobeniusFinite_of_forall_eq_sum_pMonomial {P : Type u} [CommRing P] [
   change _ = frobenius P p (a I) * pMonomial p t I
   rw [frobenius_def, mul_comm]
 
+omit hp in
 theorem map_sum_pMonomial_mul_pow {R P : Type u} [CommRing R] [CommRing P] (ψ : R →+* P) {ι : Type} [Fintype ι] [DecidableEq ι]
     (t : ι → R) (a : (ι → Fin p) → R) :
     ψ (∑ I, pMonomial p t I * a I ^ p) = ∑ I, pMonomial p (ψ ∘ t) I * ψ (a I) ^ p := by

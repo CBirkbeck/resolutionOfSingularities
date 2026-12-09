@@ -25,8 +25,8 @@ theorem formallyEtale_of_basis_kaehlerDifferential [Algebra.FormallySmooth R B] 
     (hsp : Submodule.span B (Set.range (fun j => D R B (ys j))) = ⊤) :
     letI := (MvPolynomial.aeval (R := R) ys).toRingHom.toAlgebra
     Algebra.FormallyEtale (MvPolynomial (Fin c) R) B := by
-  letI := (MvPolynomial.aeval (R := R) ys).toRingHom.toAlgebra
-  haveI : IsScalarTower R (MvPolynomial (Fin c) R) B := IsScalarTower.of_algebraMap_eq (fun r => by
+  let := (MvPolynomial.aeval (R := R) ys).toRingHom.toAlgebra
+  have : IsScalarTower R (MvPolynomial (Fin c) R) B := IsScalarTower.of_algebraMap_eq (fun r => by
     show algebraMap R B r = MvPolynomial.aeval ys (MvPolynomial.C r)
     simp)
   set P := MvPolynomial (Fin c) R
@@ -106,15 +106,15 @@ theorem exists_formallyEtale_isToricPolynomialCompatible_modPow [Fact p.Prime] (
     (hφ : φ.FormallyEtale) (hH : IsKaehlerDifferentialBasisModP p χ ys) :
     ∃ φ' : ToricPolynomialRing (ZMod (p ^ n)) Q c →+* S ⧸ Ideal.span {((p ^ n : ℕ) : S)},
       IsToricPolynomialCompatible Q c (p ^ n) χ ys φ' ∧ φ'.FormallyEtale := by
-  haveI : NeZero (p ^ n) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
+  have : NeZero (p ^ n) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
   let B := S ⧸ Ideal.span {((p ^ n : ℕ) : S)}
   let R := AddMonoidAlgebra (ZMod (p ^ n)) Q
   let P := ToricPolynomialRing (ZMod (p ^ n)) Q c
-  letI iRB : Algebra R B := (φ.comp MvPolynomial.C).toAlgebra
-  letI iPB : Algebra P B := φ.toAlgebra
-  haveI : IsScalarTower R P B := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Algebra.FormallyEtale P B := hφ
-  haveI : Algebra.FormallySmooth R B := Algebra.FormallySmooth.comp R P B
+  let iRB : Algebra R B := (φ.comp MvPolynomial.C).toAlgebra
+  let iPB : Algebra P B := φ.toAlgebra
+  have : IsScalarTower R P B := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : Algebra.FormallyEtale P B := hφ
+  have : Algebra.FormallySmooth R B := Algebra.FormallySmooth.comp R P B
   let b0 := ((mvPolynomialBasis R (Fin c)).baseChange B).map (tensorKaehlerEquivOfFormallyEtale R P B)
   have hb0 : ∀ k, b0 k = D R B (Ideal.Quotient.mk _ (y k)) := by
     intro k
@@ -125,13 +125,13 @@ theorem exists_formallyEtale_isToricPolynomialCompatible_modPow [Fact p.Prime] (
   let v : Fin c → Ω[B⁄R] := fun j => D R B (Ideal.Quotient.mk _ (ys j))
   have key : IsUnit (b0.det v) := by
     obtain ⟨θ, hθ, hli', hsp'⟩ := hH
-    letI iθ : Algebra (AddMonoidAlgebra (ZMod p) Q) (S ⧸ Ideal.span {((p : ℕ) : S)}) := θ.toAlgebra
+    let iθ : Algebra (AddMonoidAlgebra (ZMod p) Q) (S ⧸ Ideal.span {((p : ℕ) : S)}) := θ.toAlgebra
     let Rp := AddMonoidAlgebra (ZMod p) Q
     let Bp := S ⧸ Ideal.span {((p : ℕ) : S)}
     let π : B →+* Bp := Ideal.Quotient.factor (span_natCast_pow_le_span_natCast (S := S) p n hn)
-    letI mB : Module B Ω[Bp⁄Rp] := Module.compHom Ω[Bp⁄Rp] π
-    letI mR : Module R Ω[Bp⁄Rp] := Module.compHom Ω[Bp⁄Rp] (π.comp (φ.comp MvPolynomial.C))
-    haveI : IsScalarTower R B Ω[Bp⁄Rp] := ⟨fun r b m => by
+    let mB : Module B Ω[Bp⁄Rp] := Module.compHom Ω[Bp⁄Rp] π
+    let mR : Module R Ω[Bp⁄Rp] := Module.compHom Ω[Bp⁄Rp] (π.comp (φ.comp MvPolynomial.C))
+    have : IsScalarTower R B Ω[Bp⁄Rp] := ⟨fun r b m => by
       show π (φ (MvPolynomial.C r) * b) • m = π (φ (MvPolynomial.C r)) • (π b • m)
       rw [map_mul, mul_smul]⟩
     have hR : ∀ r : R, D Rp Bp (π (φ (MvPolynomial.C r))) = 0 := by
@@ -215,8 +215,8 @@ variable {p r c : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {S : Type w} [CommRing
 
 theorem isNoetherianRing_toricPolynomialRing (k : Type) [CommRing k] [IsNoetherianRing k] (Q : AddSubmonoid (Fin r → ℤ)) (hQ : Q.FG)
     (c : ℕ) : IsNoetherianRing (ToricPolynomialRing k Q c) := by
-  haveI : AddMonoid.FG Q := (AddMonoid.fg_iff_addSubmonoid_fg Q).2 hQ
-  haveI : IsNoetherianRing (AddMonoidAlgebra k Q) := Algebra.FiniteType.isNoetherianRing k _
+  have : AddMonoid.FG Q := (AddMonoid.fg_iff_addSubmonoid_fg Q).2 hQ
+  have : IsNoetherianRing (AddMonoidAlgebra k Q) := Algebra.FiniteType.isNoetherianRing k _
   infer_instance
 
 theorem exists_toricFPair_parameters_eq_of_basis [Fact p.Prime] (hFSF : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.FlatOfFormallySmoothNoetherian.{0, w}) (T : ToricFPair p Q c S) (ys : Fin c → S)
@@ -230,10 +230,10 @@ theorem exists_toricFPair_parameters_eq_of_basis [Fact p.Prime] (hFSF : Desingul
   rw [pow_one] at h1
   obtain ⟨φ, hc, hφ⟩ := h1
   have hflat : φ.Flat := by
-    letI := φ.toAlgebra
-    haveI : Algebra.FormallyEtale (ToricPolynomialRing (ZMod p) Q c) (S ⧸ Ideal.span {((p : ℕ) : S)}) := hφ
-    haveI : IsNoetherianRing S := T.noeth
-    haveI : IsNoetherianRing (ToricPolynomialRing (ZMod p) Q c) := isNoetherianRing_toricPolynomialRing (ZMod p) Q T.toric.1 c
+    let := φ.toAlgebra
+    have : Algebra.FormallyEtale (ToricPolynomialRing (ZMod p) Q c) (S ⧸ Ideal.span {((p : ℕ) : S)}) := hφ
+    have : IsNoetherianRing S := T.noeth
+    have : IsNoetherianRing (ToricPolynomialRing (ZMod p) Q c) := isNoetherianRing_toricPolynomialRing (ZMod p) Q T.toric.1 c
     exact hFSF (ToricPolynomialRing (ZMod p) Q c) (S ⧸ Ideal.span {((p : ℕ) : S)}) inferInstance
   let T' : ToricFPair p Q c S :=
     { toric := T.toric, χ := T.χ, y := ys, noeth := T.noeth, ptf := T.ptf, complete := T.complete,

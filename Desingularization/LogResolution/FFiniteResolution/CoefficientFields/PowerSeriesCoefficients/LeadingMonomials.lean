@@ -17,7 +17,7 @@ variable {Ω : Type u} [Field Ω] {w : Valuation Ω ℝ≥0}
 private theorem valuation_le_one_of_isIntegral {κ' : Subfield Ω} (htv : IsTriviallyValued w κ') {z : Ω} (hz : IsIntegral κ' z) : w z ≤ 1 := by
   classical
   by_contra h
-  push_neg at h
+  push Not at h
   set P := minpoly κ' z with hP
   have hm : P.Monic := minpoly.monic hz
   have h0 : Polynomial.aeval z P = 0 := minpoly.aeval κ' z
@@ -49,7 +49,7 @@ private theorem valuation_eq_one_of_isIntegral {κ' : Subfield Ω} (htv : IsTriv
   rw [map_inv₀] at h2
   have hw0 : w z ≠ 0 := (Valuation.ne_zero_iff w).2 h0
   have : 1 ≤ w z := by
-    by_contra hh; push_neg at hh
+    by_contra hh; push Not at hh
     have : 1 < (w z)⁻¹ := one_lt_inv₀ (pos_iff_ne_zero.2 hw0) |>.2 hh
     exact absurd h2 (not_le.2 this)
   exact le_antisymm h1 this
@@ -65,7 +65,7 @@ private theorem exists_leadingMonomial_aeval {κ' : Subfield Ω} (htv : IsTrivia
     rw [map_sum]; refine Finset.sum_congr rfl fun m _ => ?_
     rw [MvPolynomial.aeval_monomial, Finsupp.prod_fintype _ _ (by simp)]; rfl
   have hne : P.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]; intro h; apply hP; rw [hsum, h, Finset.sum_empty]
+    rw [← Finset.ne_empty_iff_nonempty]; intro h; apply hP; rw [hsum, h, Finset.sum_empty]
   obtain ⟨m0, hm0, hmax⟩ := Finset.exists_max_image P.support (fun m => w (f m)) hne
   have hxw : ∀ i, w (x i) ≠ 0 := fun i => (Valuation.ne_zero_iff w).2 (hx.1 i)
   have hwf : ∀ m ∈ P.support, w (f m) = ∏ i, w (x i) ^ m i := by
@@ -183,7 +183,7 @@ private theorem valuation_le_sum_and_exists_leadingTerm (A : IntermediateField �
   by_cases hall : ∀ j, e j = 0
   · refine ⟨fun j => by rw [hall j, map_zero]; exact zero_le, fun h => absurd ?_ h⟩
     exact Finset.sum_eq_zero fun j _ => by rw [hall j, mul_zero]
-  push_neg at hall
+  push Not at hall
   obtain ⟨j1, hj1⟩ := hall
   obtain ⟨j0, -, hmax⟩ := Finset.exists_max_image Finset.univ (fun j => w (e j)) ⟨j1, Finset.mem_univ _⟩
   have hM : w (e j0) ≠ 0 := by
@@ -253,7 +253,7 @@ private theorem exists_linearIndependent_expansion {κ' : Subfield Ω} (A : Inte
       ∀ i, g i = ∑ j, (lam i j : Ω) * bs j := by
   classical
   obtain ⟨b, hbsub, hspan, hli⟩ := exists_linearIndependent κ' (Set.range g)
-  letI : Fintype b := ((Set.finite_range g).subset hbsub).fintype
+  let : Fintype b := ((Set.finite_range g).subset hbsub).fintype
   let eqv := Fintype.equivFin b
   have hmem : ∀ i, ∃ c : b → κ', ∑ j, c j • (j : Ω) = g i := fun i => by
     have : g i ∈ Submodule.span κ' (Set.range (Subtype.val : b → Ω)) := by
@@ -321,8 +321,8 @@ theorem immediateSeparableSubsetClosure : ImmediateSeparableSubsetClosure.{u} p 
   set A : IntermediateField κ' Ω := algebraicClosure κ' Ω with hAdef
   have hAalg : ∀ z ∈ A, IsAlgebraic κ' z := fun z hz => mem_algebraicClosure_iff.1 hz
   have hA1 : ∀ z ∈ A, z ≠ 0 → w z = 1 := fun z hz h0 => valuation_eq_one_of_isIntegral htv (hAalg z hz).isIntegral h0
-  haveI : IsAlgClosed A := IsAlgClosure.isAlgClosed κ'
-  haveI : CharP A p := (RingHom.charP_iff_charP (algebraMap A Ω) p).2 inferInstance
+  have : IsAlgClosed A := IsAlgClosure.isAlgClosed κ'
+  have : CharP A p := (RingHom.charP_iff_charP (algebraMap A Ω) p).2 inferInstance
   have hw : Desingularization.LogResolution.Henselization.IsTrivialOn A Ω w := fun c hc => hA1 (algebraMap A Ω c) c.2 ((map_ne_zero _).2 hc)
   set κ₀ : IntermediateField A Ω := ⊥ with hκ₀def
   have hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1 := by
@@ -413,7 +413,7 @@ theorem immediateSeparableSubsetClosure : ImmediateSeparableSubsetClosure.{u} p 
     have h1 : (1 : Ω) = ∑ β, (lam 0 β : Ω) * bs β := hgl 0
     obtain ⟨β, hβ⟩ : ∃ β, (lam 0 β : Ω) ≠ 0 := by
       by_contra hc
-      push_neg at hc
+      push Not at hc
       simp [hc] at h1
     set ℓ : Ω := (lam 0 β : Ω) with hℓ
     have hwℓ : w ℓ = 1 := htv (lam 0 β) hβ

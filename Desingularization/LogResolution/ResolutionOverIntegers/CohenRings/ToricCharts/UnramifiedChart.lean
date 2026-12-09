@@ -13,7 +13,7 @@ theorem existsUnramifiedChartAfterLocalizing (Λ : Type u) [CommRing Λ] [IsLoca
   by_cases hs : H.s = 0
   · exact ⟨1, (weightZeroPart (K' := K') E).one_mem, one_not_mem_coordinateIdealSet H, fun _ => 0, differentialsSpannedMod_of_numBoundaryCoords_eq_zero H hTS hs (s1 * 1)⟩
   have hfm := mem_coordinateIdealSet_of_numBoundaryCoords_ne_zero H hs
-  haveI hmax := saturatedCoordinateIdeal_isMaximal H hB hT hs1 hs10 hs1m
+  have hmax := saturatedCoordinateIdeal_isMaximal H hB hT hs1 hs10 hs1m
   have hg : (⟨_, mem_weightZeroPart_away hTS s1⟩ : weightZeroPart (K' := K') (away E s1)) ∈ saturatedCoordinateIdeal H hB hT hs1 hs10 :=
     ⟨0, by rw [pow_zero, one_mul]; exact hfm⟩
   obtain ⟨y, rA, hr1, hspan⟩ := exists_smul_mem_span_kaehlerD_quotient_of_isPBasis p red hFrobeniusLiftBase.red_surj sb hFrobeniusLiftBase.pbasis (finiteType_weightZeroPart_away hB hTS hs1 hs10)

@@ -14,6 +14,7 @@ section
 variable {F V : Type*} [NormedField F] [IsUltrametricDist F] [AddCommGroup V] [Module F V]
   {N : V → ℝ}
 
+omit [IsUltrametricDist F] in
 theorem exists_orthonormal_family_mem_span (hadd : ∀ x y : V, N (x + y) ≤ max (N x) (N y))
     (hsmul : ∀ (c : F) (x : V), N (c • x) = ‖c‖ * N x) (hdef : ∀ x, N x = 0 → x = 0)
     (hsph : Desingularization.AbsorbingWords.SphericallyComplete F) (hval : ∀ d : ℝ, 0 < d → ∃ μ : F, ‖μ‖ = d) :
@@ -151,6 +152,7 @@ lemma hasseDeriv_hasseDeriv_of_disjoint_support (K L : σ →₀ ℕ) (hKL : ∀
   refine Finset.prod_congr rfl fun s _ => ?_
   rcases hKL s with h | h <;> simp [h]
 
+omit [Fintype σ] in
 lemma mono_zero_of_ne_zero (I : σ →₀ ℕ) (hI : I ≠ 0) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (0 : σ → P) I = 0 := by
   classical
   obtain ⟨m, hm⟩ := Finsupp.ne_iff.1 hI
@@ -159,6 +161,7 @@ lemma mono_zero_of_ne_zero (I : σ →₀ ℕ) (hI : I ≠ 0) : Desingularizatio
   simp only [Pi.zero_apply]
   exact zero_pow (by simpa using hm)
 
+omit [Fintype σ] in
 lemma evalAt_zero_eq_constantCoeff (f : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : σ → P) f = constantCoeff f := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0 (fun I hI => by rw [mono_zero_of_ne_zero I hI, mul_zero])]
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, coeff_zero_eq_constantCoeff_apply]

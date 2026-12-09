@@ -14,6 +14,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_empty_le (K : IntermediateField k Ω) (u : Ω) : adjoinTuple (adjoinTuple K ![u]) (![] : Fin 0 → Ω) ≤ adjoinTuple K ![u] := by
   intro x hx
   have h : IntermediateField.adjoin k (Set.range (![] : Fin 0 → Ω)) = ⊥ := by
@@ -109,7 +110,7 @@ theorem isAffineModel_map_imageOnEmptyAdjoin (hw : ∀ c : k, c ≠ 0 → normVa
         refine ⟨L₀.mul_mem hx hy, ?_⟩
         show ‖imageOnEmptyAdjoin Y (⟨x, hx⟩ * ⟨y, hy⟩)‖ ≤ 1
         rw [map_mul, norm_mul]
-        exact mul_le_one₀ nx (norm_nonneg _) ny
+        exact (mul_le_of_le_one_left (norm_nonneg _) nx).trans ny
       add_mem' := by
         rintro x y ⟨hx, nx⟩ ⟨hy, ny⟩
         refine ⟨L₀.add_mem hx hy, ?_⟩

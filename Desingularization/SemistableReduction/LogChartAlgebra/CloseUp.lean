@@ -74,7 +74,7 @@ theorem add_mem_closeUp (hVr : NormalVarietyProperties k) (hV : Desingularizatio
 
 theorem zero_mem_closeUp (hVr : NormalVarietyProperties k) (hV : Desingularization.LogRegularModels.IsNormalVariety V) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal V J) (R : Subalgebra k K) :
     (0 : K) ∈ Desingularization.LogRegularModels.extendByClosure V J R :=
-  ⟨zero_mem _, fun R' hR' _ => zero_mem_ideal hVr hV hJ hR'⟩
+  ⟨zero_mem _, fun _ hR' _ => zero_mem_ideal hVr hV hJ hR'⟩
 
 theorem spanIn_closeUp_subset (hVr : NormalVarietyProperties k) (hV : Desingularization.LogRegularModels.IsNormalVariety V) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal V J) (R : Subalgebra k K) :
     Desingularization.LogRegularModels.spanIn R (Desingularization.LogRegularModels.extendByClosure V J R) ⊆ Desingularization.LogRegularModels.extendByClosure V J R := by

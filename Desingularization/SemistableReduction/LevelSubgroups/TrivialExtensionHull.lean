@@ -11,11 +11,13 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {m : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_pderiv (b : Fin m) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : constantCoeff (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f) = coeff (Finsupp.single b 1) f := by
   rw [← coeff_zero_eq_constantCoeff_apply]
   show ((((0 : Fin m →₀ ℕ) b + 1 : ℕ) : P) * coeff (0 + Finsupp.single b 1) f) = _
   simp
 
+omit [IsUltrametricDist P] in
 lemma norm_det_linearPart_eq_one_of_isAut {cc : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism cc) :
     ‖(Desingularization.PolydiscAutomorphisms.SubstitutionInverse.linearPartMatrix cc).det‖ = 1 := by
   have h2 := h.2
@@ -25,6 +27,7 @@ lemma norm_det_linearPart_eq_one_of_isAut {cc : Fin m → Desingularization.Nona
   ext a b
   simp [Desingularization.PolydiscAutomorphisms.SubstitutionInverse.linearPartMatrix, RingHom.mapMatrix_apply, constantCoeff_pderiv]
 
+omit [IsUltrametricDist P] in
 lemma isIntegralSubst_of_isAut {cc : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism cc) (h0 : ∀ l, constantCoeff (cc l) = 0) :
     Desingularization.PolydiscAutomorphisms.SubstitutionInverse.IsIntegralZeroConst cc := ⟨fun i I => (h.1 i).1 I, h0⟩
 
@@ -32,6 +35,7 @@ lemma supN_subst_of_isAut {cc : Fin m → Desingularization.NonarchimedeanAnalys
     {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.supNorm (subst cc f) = Desingularization.NonarchimedeanAnalysis.supNorm f :=
   Desingularization.PolydiscAutomorphisms.SubstitutionInverse.supNorm_subst_eq (isIntegralSubst_of_isAut h h0) (norm_det_linearPart_eq_one_of_isAut h) hf
 
+omit [IsUltrametricDist P] in
 lemma subst_sum_smul {cc : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h0 : ∀ l, constantCoeff (cc l) = 0) {r : ℕ}
     (c : Fin r → P) (f : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     subst cc (∑ s, c s • f s) = ∑ s, c s • subst cc (f s) := by
@@ -44,6 +48,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ} {hj : j ≤ n} {κ : DiscQuotientKind}
 
+omit [IsUltrametricDist P] in
 lemma fiberAt_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) : restrictFiberAt hj 0 f = restrictToFrameVariables (j := j) f := by
   ext I
   show Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → P) (frameCoeff hj f I) = coeff (Finsupp.mapDomain Subtype.val I) f
@@ -94,6 +99,7 @@ lemma norm_apply_eq_of_inG {g : P ≃ₐ[k] P} (hg : Desingularization.Nonarchim
     rw [this, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (ne_of_gt h1)]
     exact max_eq_left h1.le
 
+omit [IsUltrametricDist P] in
 lemma evalAt_zero_embedding (S : AlgClosedValuedFields.PowerSeriesModel p η t j) (h : S.M) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin n → P) (S.Φ h) = η h := by
   rw [evalAt_zero_eq_constantCoeff, S.vc.const]; rfl
 

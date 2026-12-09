@@ -119,7 +119,7 @@ theorem exists_taylorMap_of_algebraicIndependent (hτ : AlgebraicIndependent k �
       g x - (show TaylorSeriesRing n K from MvPowerSeries.C x))) h2
     change MvPowerSeries.constantCoeff ((show MvPowerSeries (Fin n) K from g x) - MvPowerSeries.C x) = 0
       at h3
-    simp only [map_sub, MvPowerSeries.constantCoeff_C] at h3
+    simp only at h3
     exact sub_eq_zero.mp h3
   · show g ((⟨τ i, subset_adjoin _ _ ⟨i, rfl⟩⟩ : F) : K) = _
     rw [hgF, taylorMap_apply_eq_C_add_X]

@@ -14,9 +14,11 @@ variable {p j : ℕ} [Fact p.Prime] {P : Type u} [NormedField P] [IsUltrametricD
 noncomputable def scaledDifference (S T : G.E →+* Q) (π : G.E) : Fin j → Q :=
   fun m => (T (G.ψ (G.u m)) - S (G.ψ (G.u m))) / S π
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] [IsUltrametricDist Q] [CompleteSpace Q] [IsAlgClosed Q] in
 lemma apply_mem_subfieldAdjoin (S T : G.E →+* Q) (π : G.E) (x : G.E) : S x ∈ subfieldAdjoin S (scaledDifference S T π) :=
   Subfield.subset_closure (Or.inl ⟨x, rfl⟩)
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] [IsUltrametricDist Q] [CompleteSpace Q] [IsAlgClosed Q] in
 lemma apply_coordinate_eq_add_scaledDifference {S T : G.E →+* Q} {π : G.E} (hSπ : S π ≠ 0) (m : Fin j) :
     T (G.ψ (G.u m)) = S (G.ψ (G.u m)) + S π * scaledDifference S T π m := by
   simp only [scaledDifference]
@@ -33,15 +35,15 @@ lemma isClosed_and_isOrthonormalPBasis_subfieldAdjoin (hFB : OrthoPBasisPreserve
       (∀ y, ‖σ y‖ = ‖(y : Q)‖) → (∀ x, σ ⟨S x, apply_mem_subfieldAdjoin S T π x⟩ = S x) →
       (∀ m, ‖σ ⟨T (G.ψ (G.u m)), hTL _⟩ - T (G.ψ (G.u m))‖ < ‖π‖) →
       ∀ m, σ ⟨T (G.ψ (G.u m)), hTL _⟩ = T (G.ψ (G.u m))) :
-    ∃ hTL : ∀ x, T x ∈ subfieldAdjoin S (scaledDifference S T π), IsClosed (subfieldAdjoin S (scaledDifference S T π) : Set Q) ∧
+    ∃ _ : ∀ x, T x ∈ subfieldAdjoin S (scaledDifference S T π), IsClosed (subfieldAdjoin S (scaledDifference S T π) : Set Q) ∧
       IsOrthonormalPBasis p fun m => (⟨S (G.ψ (G.u m)), apply_mem_subfieldAdjoin S T π _⟩ : subfieldAdjoin S (scaledDifference S T π)) := by
   have := charP_field G
   have hSπ : S π ≠ 0 := by
     rw [← norm_pos_iff, hS]
     exact hπ0
-  letI nnf : NontriviallyNormedField G.E :=
+  let nnf : NontriviallyNormedField G.E :=
     NontriviallyNormedField.ofNormNeOne ⟨π, norm_pos_iff.mp hπ0, hπ1.ne⟩
-  letI : Algebra G.E Q := S.toAlgebra
+  let : Algebra G.E Q := S.toAlgebra
   set z := scaledDifference S T π with hz
   have hzz := zero_differenceSystem_of_close β hS π hπ0 T (fun x => (hT x).le) hd0 hd1 hd hβ hr
   have hsep : ∀ m, @IsSeparable G.E Q _ _ S.toAlgebra (z m) :=
@@ -55,7 +57,7 @@ lemma isClosed_and_isOrthonormalPBasis_subfieldAdjoin (hFB : OrthoPBasisPreserve
   have hTL : ∀ x, T x ∈ subfieldAdjoin S z := fun x =>
     mem_of_isClosed_of_norm_sub_le G.opb T S (fun x => (hT x).le) hd0 hd1 hd (subfieldAdjoin S z) hcl (apply_mem_subfieldAdjoin S T π) hTu x
   refine ⟨hTL, hcl, ?_⟩
-  letI : NormedAlgebra G.E Q :=
+  let : NormedAlgebra G.E Q :=
     { norm_smul_le := fun r x => by
         rw [Algebra.smul_def, norm_mul]
         exact le_of_eq (by rw [RingHom.algebraMap_toAlgebra, hS]) }

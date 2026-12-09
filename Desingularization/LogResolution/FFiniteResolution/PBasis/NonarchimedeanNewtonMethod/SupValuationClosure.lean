@@ -23,7 +23,7 @@ theorem valuation_prod_sub_prod_le {ι : Type*} (s : Finset ι) (a b : ι → E)
     refine (Valuation.map_add _ _ _).trans (max_le ?_ ?_)
     · rw [map_mul, map_prod]
       calc w (a j - b j) * ∏ i ∈ s, w (a i) ≤ (B j * d) * ∏ i ∈ s, B i :=
-            mul_le_mul' (hd j (by simp)) (Finset.prod_le_prod' fun i hi => ha i (by simp [hi]))
+            mul_le_mul' (hd j (by simp)) (Finset.prod_le_prod fun i hi => ha i (by simp [hi]))
         _ = B j * (∏ i ∈ s, B i) * d := by ring
     · rw [map_mul]
       calc w (b j) * w (∏ i ∈ s, a i - ∏ i ∈ s, b i) ≤ B j * ((∏ i ∈ s, B i) * d) :=
@@ -39,7 +39,7 @@ theorem valuation_pow_sub_pow_le (a b : E) (B d : ℝ≥0) (ha : w a ≤ B) (hb 
 
 theorem valuation_prod_le {ι : Type*} (s : Finset ι) (a : ι → E) (B : ι → ℝ≥0) (ha : ∀ i ∈ s, w (a i) ≤ B i) :
     w (∏ i ∈ s, a i) ≤ ∏ i ∈ s, B i := by
-  rw [map_prod]; exact Finset.prod_le_prod' ha
+  rw [map_prod]; exact Finset.prod_le_prod ha
 
 noncomputable def supValuation {σ : Type*} [Fintype σ] (V : σ → E) : ℝ≥0 := Finset.univ.sup fun i => w (V i)
 

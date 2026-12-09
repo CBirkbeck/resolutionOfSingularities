@@ -41,6 +41,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j}
   {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om : UntiltPointRel Vp Λ KV t}
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] [FaithfulSMul Λ KV] in
 theorem tiltData_descentConditions (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) :
     IsSurjectiveOnLocalRings yy.FV.X yy.tiltData.T.F.X ∧
     (∀ R' ∈ yy.tiltData.T.F.X, pullback yy.tiltData.T.F.X yy.tiltData.T.F.π R' = pullToExtension yy.FV.X (pullback yy.FV.X yy.FV.π) R') ∧
@@ -97,6 +98,7 @@ theorem tiltData_descentConditions (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) 
     rw [yy.FV_X] at this
     exact this
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] [FaithfulSMul Λ KV] in
 theorem boundaryContainsParameters_restrictedFrame (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) (hmod : ∃ W, F.IsBlowupModel W ∧ IsOpenSubspace V W) (hsc : BoundaryContainsParameters F t) :
     BoundaryContainsParameters yy.FV t := by
   intro R hR i
@@ -106,6 +108,7 @@ theorem boundaryContainsParameters_restrictedFrame (yy : TiltFrame Vp Λ kb red 
   rw [yy.FV_π]
   exact Submodule.subset_span ⟨R₁, hR₁, hd, hsc R₁ hR₁ i⟩
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] [FaithfulSMul Λ KV] in
 theorem isCosupportedIn_boundaryIdeal_of_restrictedFrame (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) {J : IdealSheaf Λ KV}
     (h : IsCosupportedIn V J (pullback yy.FV.X yy.FV.π)) : IsCosupportedIn V J (pullback F.X F.π) := by
   intro R hR f hf

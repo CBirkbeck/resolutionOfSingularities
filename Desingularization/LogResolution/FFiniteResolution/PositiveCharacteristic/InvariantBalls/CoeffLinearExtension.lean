@@ -62,7 +62,7 @@ theorem coeffLinearExtension_eq_self_of_hasCoeffsIn_bot (τ : PowerSeriesHom k K
       have := (hs e).1 he1
       rw [h0, zero_add] at this
       exact Prod.ext h0 this
-    rw [powerSeriesHom_eq_C_of_mem_bot τ (hu _), coeff_C, if_neg h1]
+    rw [powerSeriesHom_eq_C_of_mem_bot τ (hu _), coeff_C, ite_eq_right h1]
   · intro h
     exact absurd ((hs _).2 (zero_add d)) h
 

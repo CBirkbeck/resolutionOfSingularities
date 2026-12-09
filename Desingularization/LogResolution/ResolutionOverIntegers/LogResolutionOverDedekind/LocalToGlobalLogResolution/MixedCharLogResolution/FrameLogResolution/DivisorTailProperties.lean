@@ -26,6 +26,7 @@ def DivisorTailProperties : Prop :=
       Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsSncWithDivisorsPrincipal (pullback F.X F.π) (fun i => D i.succ) R) ∧
     ∀ C Ws Vs, IsSncStructureNear F D C Ws Vs → IsSncStructureNear F (fun i => D i.succ) C Ws Vs
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem divisorTailProperties_of_sncDivisorTailOfPrincipal (hdrop : SncDivisorTailOfPrincipal.{u} p) : DivisorTailProperties.{u} p := by
   intro K _ _ _ F m D hF hD
   have hMo := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.modelProperties.{u} p
@@ -40,16 +41,14 @@ theorem divisorTailProperties_of_sncDivisorTailOfPrincipal (hdrop : SncDivisorTa
     have hP : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsSncWithDivisorsPrincipal (pullback F.X F.π) D R :=
       ⟨⟨isSncAt_congr (by
           first
-            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI; rw [e0])
-            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul; rw [e0])
-            | simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors, e0]) hsd.1, hsd.2⟩,
+            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI)
+            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul; rw [e0])) hsd.1, hsd.2⟩,
         ⟨1, by rw [e0, e1, spanIn_singleton_one]⟩⟩
     obtain ⟨hs, hsub⟩ := hdrop K F D hF hD F.X hX R hR hP
     exact ⟨isSncAt_congr (by
           first
-            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI; rw [e0])
-            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul; rw [e0])
-            | simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors, e0]) hs, hsub⟩
+            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI)
+            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul; rw [e0])) hs, hsub⟩
   · rintro C Ws Vs ⟨hWs, hop, hsnc, hpr, hnear⟩
     exact ⟨hWs, hop, fun R hR hn => hdrop K F D hF hD Ws hWs R (hop.1 hR) ⟨hsnc R hR hn, hpr R hR⟩, hpr, hnear⟩
 

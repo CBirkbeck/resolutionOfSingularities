@@ -32,6 +32,7 @@ variable {C L M N' : Type u} [NormedField C] [NormedField L] [NormedField M] [No
   [IsUltrametricDist L] [IsUltrametricDist M] [IsUltrametricDist N']
   [NormedAlgebra C L] [NormedAlgebra C M] [NormedAlgebra C N']
 
+omit [IsUltrametricDist L] [IsUltrametricDist M] [IsUltrametricDist N'] in
 theorem le_of_forall_le_tensorMapLeft_of_denseRange (f : L →ₐ[C] M) (hf : ∀ a, ‖f a‖ = ‖a‖) (hd : DenseRange f)
     {η : M ⊗[C] N' → ℝ} (hη : η ∈ tensorSpectrum C M N')
     (h : ∀ x ∈ tensorSpectrum C L N', ∀ t, x t ≤ η (tensorMapLeft f t)) :

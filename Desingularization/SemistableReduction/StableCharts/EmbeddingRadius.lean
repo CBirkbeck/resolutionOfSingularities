@@ -34,7 +34,7 @@ theorem isGaussTuple_fourthNormalizer_mul_ratio (D : PushedEmbeddingData X L) :
   simpa [mul_comm, radius] using h3
 
 theorem radius_pos (D : PushedEmbeddingData X L) : 0 < radius D :=
-  mul_pos (inv_pos.2 D.Y.ru_pos) (nnnorm_pos.2 (fourthNormalizer_ne_zero X))
+  mul_pos (inv_pos.2 D.Y.ru_pos) (nnNorm_pos.2 (fourthNormalizer_ne_zero X))
 
 theorem radius_le_one (D : PushedEmbeddingData X L) : radius D ≤ 1 := by
   have h2 := nnnorm_fourthNormalizer_lt_parameterNorm D

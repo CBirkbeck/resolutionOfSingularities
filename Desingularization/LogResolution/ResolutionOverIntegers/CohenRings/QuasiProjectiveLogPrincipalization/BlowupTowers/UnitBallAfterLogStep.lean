@@ -29,14 +29,17 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {Vp : PerfectCompleteValuation p O} {nb : ℕ} {tb : Fin nb → Λ} {j : ℕ}
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogBlowupTower.windowHypotheses_true {F : EquivariantBoundaryVariety Λ K j} {eqv : PointSpace Λ K → Prop} {V : PointSpace Λ K} {T : IdealSheaf Λ K} {r₀ : ℕ}
     (h : WindowHypotheses (p := p) F eqv V T r₀) : WindowHypotheses (p := p) F (fun _ => True) V T r₀ := by
   obtain ⟨h1, h2, h3, -, h5, h6, h7, h8⟩ := h
   exact ⟨h1, h2, h3, trivial, h5, h6, h7, h8⟩
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogBlowupTower.equivarianceIsPreserved_true (F : EquivariantBoundaryVariety Λ K j) (om : UntiltPointRel Vp Λ K tb) : EquivarianceIsPreserved F om (fun _ => True) :=
   fun _ _ _ _ _ _ _ _ _ => trivial
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogBlowupTower.mem_boundaryPoints_of_dominates (F : EquivariantBoundaryVariety Λ K j) {V V' : PointSpace Λ K} (hd : ∀ R ∈ V', ∃ R₀ ∈ V, Dominates R R₀)
     {P : UntiltPoint Vp Λ K tb} (hP : P ∈ boundaryPoints (Vp := Vp) (t := tb) F V') : P ∈ boundaryPoints (Vp := Vp) (t := tb) F V := by
   obtain ⟨⟨h1, h2, ⟨R, hR, hc⟩, h4⟩, h5⟩ := hP

@@ -42,9 +42,9 @@ theorem toFinOne_mem_boundedAlgebraicSeriesAlgebra {η' : Desingularization.LogR
     toFinOne τ' f ∈ boundedAlgebraicSeriesAlgebra η' (Fin 1) := by
   refine Algebra.subset_adjoin (mem_boundedAlgebraicSeries_of_isBoundedOnPolydisc ⟨η'.v f, hfix f (by rw [hR']; trivial)⟩ ?_)
   refine mem_of_adjoin_eq_top hV.2 (rationalImageSubalgebra (toFinOne τ')) (inv_mem_rationalImageSubalgebra _) (fun f => ?_) (fun b' => ?_) f
-  · exact ⟨toFinOne τ' (i f), by rw [toFinOne_map_eq_C hi hv]; exact C_mem_polynomialSubalgebra trivial, 1, Subalgebra.one_mem _,
+  · exact ⟨toFinOne τ' (i f), by rw [toFinOne_map_eq_C hi]; exact C_mem_polynomialSubalgebra trivial, 1, Subalgebra.one_mem _,
       one_ne_zero, one_mul _⟩
-  · exact ⟨toFinOne τ' (v b'), toFinOne_var_mem_polynomialSubalgebra_top hi hv b', 1, Subalgebra.one_mem _, one_ne_zero, one_mul _⟩
+  · exact ⟨toFinOne τ' (v b'), toFinOne_var_mem_polynomialSubalgebra_top hv b', 1, Subalgebra.one_mem _, one_ne_zero, one_mul _⟩
 
 theorem represents_toFinOne {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] {N : ℕ} {η' : Desingularization.LogRegularModels.SeminormPoint k K'}
     (hR' : η'.R = ⊤) (hV : IsPureTranscendentalExtension i v) (hfix : IsInvariantUnderUnitPolydisc η' (toFinOne τ')) (P' : K' →ₐ[k] Ω) (a : Fin N → Ω) (l : Fin N)
@@ -66,7 +66,7 @@ theorem represents_toFinOne {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω
   · exact key.trans (hχ f)
   · change g (P' (i f)) = χ (i f)
     rw [hgi, hχ]
-    have e : (⟨toFinOne τ' (i f), hmem _⟩ : boundedAlgebraicSeriesAlgebra η' (Fin 1)) = ⟨C (i f), hCm _⟩ := Subtype.ext (toFinOne_map_eq_C hi hv f)
+    have e : (⟨toFinOne τ' (i f), hmem _⟩ : boundedAlgebraicSeriesAlgebra η' (Fin 1)) = ⟨C (i f), hCm _⟩ := Subtype.ext (toFinOne_map_eq_C hi f)
     rw [e, hι.1]
   · change g (P' (v b')) = χ (v b')
     rw [hgv, hχ]
@@ -74,10 +74,10 @@ theorem represents_toFinOne {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω
     · have e : (⟨toFinOne τ' (v b'), hmem _⟩ : boundedAlgebraicSeriesAlgebra η' (Fin 1)) = ⟨C (v b'), hCm _⟩ * (1 + ⟨X 0, hXm⟩) := by
         apply Subtype.ext
         show toFinOne τ' (v b') = C (v b') * (1 + X 0)
-        rw [toFinOne_var hi hv, if_pos hb]
+        rw [toFinOne_var hv, ite_eq_left hb]
       rw [e, map_mul, map_add, map_one, hι.1, hι.2.1]
     · have e : (⟨toFinOne τ' (v b'), hmem _⟩ : boundedAlgebraicSeriesAlgebra η' (Fin 1)) = ⟨C (v b'), hCm _⟩ :=
-        Subtype.ext (show toFinOne τ' (v b') = C (v b') by rw [toFinOne_var hi hv, if_neg hb])
+        Subtype.ext (show toFinOne τ' (v b') = C (v b') by rw [toFinOne_var hv, ite_eq_right hb])
       rw [e, hι.1]
 
 end

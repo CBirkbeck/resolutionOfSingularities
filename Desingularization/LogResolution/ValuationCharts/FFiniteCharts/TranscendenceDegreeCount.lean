@@ -3,7 +3,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -47,12 +47,12 @@ theorem numResidueCoords_eq_add_residueTrdeg (hk : ∀ c : k, algebraMap k Ω c 
   let V := w.valuationSubring
   let kV := IsLocalRing.ResidueField V
   let j : κ →+* V := κ.subtype.codRestrict _ fun c => h1 _ (hκ c)
-  letI : Algebra κ V := j.toAlgebra
-  letI : Algebra κ kV := ((valuationResidue w).comp j).toAlgebra
-  haveI : CharP kV (ringExpChar Ω) :=
+  let : Algebra κ V := j.toAlgebra
+  let : Algebra κ kV := ((valuationResidue w).comp j).toAlgebra
+  have : CharP kV (ringExpChar Ω) :=
     charP_of_injective_algebraMap (algebraMap κ kV).injective (ringExpChar Ω)
   let F : IntermediateField κ kV := (residueSubfield h1 hi).toIntermediateField fun c => ⟨c, hκ c, rfl⟩
-  haveI : CharP F (ringExpChar Ω) := (RingHom.charP_iff_charP F.val.toRingHom (ringExpChar Ω)).2 inferInstance
+  have : CharP F (ringExpChar Ω) := (RingHom.charP_iff_charP F.val.toRingHom (ringExpChar Ω)).2 inferInstance
   have hev : ∀ {m : ℕ} (W : Fin m → V) (P : MvPolynomial (Fin m) κ),
       MvPolynomial.aeval (fun i => valuationResidue w (W i)) P = valuationResidue w (MvPolynomial.aeval W P) ∧
       ((MvPolynomial.aeval W P : V) : Ω) = MvPolynomial.aeval (fun i => (W i : Ω)) P := fun W P => by
@@ -104,7 +104,7 @@ theorem numResidueCoords_eq_add_residueTrdeg (hk : ∀ c : k, algebraMap k Ω c 
       congr 1
       exact Subtype.ext (by show f * h = g; rw [e, div_mul_cancel₀ _ h0])
     rw [this]; exact E.div_mem hg2 hh3
-  haveI : Algebra.EssFiniteType κ F := IntermediateField.essFiniteType_iff.2 ⟨T, hFT⟩
+  have : Algebra.EssFiniteType κ F := IntermediateField.essFiniteType_iff.2 ⟨T, hFT⟩
   obtain ⟨d, hd⟩ := Desingularization.LogResolution.Henselization.AbhyankarIndependence.exists_trdeg_eq_nat F
   let ρ : C.R →+* F := ((valuationResidue w).comp (C.R.val.toRingHom.codRestrict V fun f => h1 f f.2)).codRestrict _
     fun f => ⟨f, f.2, rfl⟩
@@ -161,7 +161,7 @@ theorem trdeg_eq_add_residueTrdeg_and_rationalRank_eq (hk : ∀ c : k, algebraMa
   obtain rfl : L = overGround κ K (fun c hc => hB.le_toSubalgebra (hB.ground_subset c hc)) := SetLike.ext hL
   obtain ⟨e, he⟩ := exists_hasPDegree_of_isAffineModel hB
   obtain ⟨n, hn, hK⟩ := hasPDegree_add_trdeg_overGround hk hB he
-  haveI : CharP K (ringExpChar Ω) :=
+  have : CharP K (ringExpChar Ω) :=
     (RingHom.charP_iff_charP K.val.toRingHom (ringExpChar Ω)).2 inferInstance
   obtain ⟨t, ht, -⟩ := exists_isPBasis_coords C
   have h1 := hasPDegree_unique (Ω := Ω) ⟨t, ht⟩ hK
@@ -176,4 +176,4 @@ theorem numParamCoords_eq_corank (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : S
   obtain ⟨h1, h2⟩ := trdeg_eq_add_residueTrdeg_and_rationalRank_eq hk C hC L hL
   rw [corank, h1, h2, Cardinal.toNat_natCast]; omega
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

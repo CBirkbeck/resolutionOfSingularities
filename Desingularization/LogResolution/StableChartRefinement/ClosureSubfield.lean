@@ -10,17 +10,21 @@ variable {K : IntermediateField k Ω}
 
 noncomputable def closureSubfield (K : IntermediateField k Ω) : Subfield Ω := K.toSubfield.topologicalClosure
 
+omit [IsUltrametricDist Ω] in
 theorem mem_closureSubfield_iff {x : Ω} : x ∈ closureSubfield K ↔ x ∈ closure (K : Set Ω) := Iff.rfl
 
+omit [IsUltrametricDist Ω] in
 theorem mem_closureSubfield_of_mem {x : Ω} (hx : x ∈ K) : x ∈ closureSubfield K := Subfield.le_topologicalClosure _ hx
 
 def CoeffsMemClosure (K : IntermediateField k Ω) {e : ℕ} (Φ : MvPolynomial (Fin e) Ω) : Prop := ∀ d, Φ.coeff d ∈ closureSubfield K
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsMemClosure.mul {e : ℕ} {Φ Ψ : MvPolynomial (Fin e) Ω} (h1 : CoeffsMemClosure K Φ) (h2 : CoeffsMemClosure K Ψ) : CoeffsMemClosure K (Φ * Ψ) := by
   intro d
   rw [coeff_mul]
   exact sum_mem fun x _ => mul_mem (h1 _) (h2 _)
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsMemClosure.of_C {e : ℕ} {c : Ω} (hc : c ∈ closureSubfield K) : CoeffsMemClosure K (MvPolynomial.C c : MvPolynomial (Fin e) Ω) := by
   intro d
   rw [coeff_C]
@@ -28,21 +32,25 @@ theorem CoeffsMemClosure.of_C {e : ℕ} {c : Ω} (hc : c ∈ closureSubfield K) 
   · exact hc
   · exact zero_mem _
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsMemClosure.one {e : ℕ} : CoeffsMemClosure K (1 : MvPolynomial (Fin e) Ω) := by
   rw [← C_1]
   exact CoeffsMemClosure.of_C (one_mem _)
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsMemClosure.pow {e : ℕ} {Φ : MvPolynomial (Fin e) Ω} (h : CoeffsMemClosure K Φ) (n : ℕ) : CoeffsMemClosure K (Φ ^ n) := by
   induction n with
   | zero => rw [pow_zero]; exact CoeffsMemClosure.one
   | succ n ih => rw [pow_succ]; exact ih.mul h
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsMemClosure.sum {e : ℕ} {ι : Type*} (s : Finset ι) {Φ : ι → MvPolynomial (Fin e) Ω} (h : ∀ i ∈ s, CoeffsMemClosure K (Φ i)) :
     CoeffsMemClosure K (∑ i ∈ s, Φ i) := by
   intro d
   rw [coeff_sum]
   exact sum_mem fun i hi => h i hi d
 
+omit [IsUltrametricDist Ω] in
 theorem CoeffsMemClosure.monomial {e : ℕ} {c : Ω} (hc : c ∈ closureSubfield K) (d₀ : Fin e →₀ ℕ) : CoeffsMemClosure K (MvPolynomial.monomial d₀ c) := by
   intro d
   rw [coeff_monomial]

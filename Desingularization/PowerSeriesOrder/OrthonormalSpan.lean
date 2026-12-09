@@ -5,22 +5,27 @@ namespace Desingularization.FiniteGeneration.UltrametricBestApproximation
 variable {F V : Type*} [NormedField F] [IsUltrametricDist F] [AddCommGroup V] [Module F V]
   {N : V → ℝ}
 
+omit [IsUltrametricDist F] in
 lemma apply_zero (hsmul : ∀ (c : F) (x : V), N (c • x) = ‖c‖ * N x) : N 0 = 0 := by
   have := hsmul 0 0; simpa using this
 
+omit [IsUltrametricDist F] in
 lemma apply_neg (hsmul : ∀ (c : F) (x : V), N (c • x) = ‖c‖ * N x) (x : V) : N (-x) = N x := by
   have := hsmul (-1) x; simpa using this
 
+omit [IsUltrametricDist F] in
 lemma apply_nonneg (hadd : ∀ x y : V, N (x + y) ≤ max (N x) (N y))
     (hsmul : ∀ (c : F) (x : V), N (c • x) = ‖c‖ * N x) (x : V) : 0 ≤ N x := by
   have h := hadd x (-x)
   rw [add_neg_cancel, apply_zero hsmul, apply_neg hsmul, max_self] at h
   exact h
 
+omit [IsUltrametricDist F] in
 lemma apply_sub_le_max (hadd : ∀ x y : V, N (x + y) ≤ max (N x) (N y))
     (hsmul : ∀ (c : F) (x : V), N (c • x) = ‖c‖ * N x) (x y : V) : N (x - y) ≤ max (N x) (N y) := by
   rw [sub_eq_add_neg, ← apply_neg hsmul y]; exact hadd _ _
 
+omit [IsUltrametricDist F] in
 lemma apply_sum_le (hadd : ∀ x y : V, N (x + y) ≤ max (N x) (N y))
     (hsmul : ∀ (c : F) (x : V), N (c • x) = ‖c‖ * N x) {ι : Type*} (s : Finset ι) (v : ι → V)
     {ρ : ℝ} (hρ : 0 ≤ ρ) (h : ∀ i ∈ s, N (v i) ≤ ρ) : N (∑ i ∈ s, v i) ≤ ρ := by
@@ -32,6 +37,7 @@ lemma apply_sum_le (hadd : ∀ x y : V, N (x + y) ≤ max (N x) (N y))
     exact (hadd _ _).trans (max_le (h a (Finset.mem_insert_self _ _))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
+omit [IsUltrametricDist F] in
 lemma exists_best_approximation_span (hadd : ∀ x y : V, N (x + y) ≤ max (N x) (N y))
     (hsmul : ∀ (c : F) (x : V), N (c • x) = ‖c‖ * N x) (hsph : Desingularization.AbsorbingWords.SphericallyComplete F) {k : ℕ}
     (z : Fin k → V) (hz1 : ∀ i, N (z i) ≤ 1) (hon : ∀ (d : Fin k → F) i, ‖d i‖ ≤ N (∑ i, d i • z i))
@@ -94,6 +100,7 @@ lemma exists_best_approximation_span (hadd : ∀ x y : V, N (x + y) ≤ max (N x
     exact hii c q ρ hc.le fun i => hq i c ρ hc.le hρ
   exact hfq.trans (hd c')
 
+omit [IsUltrametricDist F] in
 theorem exists_orthonormal_span_eq (hadd : ∀ x y : V, N (x + y) ≤ max (N x) (N y))
     (hsmul : ∀ (c : F) (x : V), N (c • x) = ‖c‖ * N x) (hsph : Desingularization.AbsorbingWords.SphericallyComplete F)
     (hval : ∀ d : ℝ, 0 < d → ∃ μ : F, ‖μ‖ = d) :

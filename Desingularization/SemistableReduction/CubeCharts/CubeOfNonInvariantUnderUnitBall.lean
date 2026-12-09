@@ -8,6 +8,7 @@ variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
 namespace ExistsCubeModel
 variable {k}
+omit [Desingularization.PerfectBaseField k] in
 theorem isFrac_of_mem_variety {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) {R : Subalgebra k K} (hR : R ∈ F.X) : SpansFractionField R := by
   obtain ⟨⟨s, -, -, hs, hX⟩, -⟩ := F.var
   rw [hX] at hR
@@ -18,6 +19,7 @@ theorem isFrac_of_mem_variety {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F 
   exact ⟨a, Algebra.subset_adjoin (Or.inl ha), b, Algebra.subset_adjoin (Or.inl hb), hb0, rfl⟩
 end ExistsCubeModel
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeConclusionOfNotInvariantUnderUnitBall_of_cubeModel (n : ℕ) (hC : CellDecompositionExists k) (hH : StableIdealHomogeneousComponents k) (hT : ExistsCubeModel k n) (hF : ExistsGoodModelOnProductCube k) (hG : GaussExtensionProperties k) :
     CubeConclusionOfNotInvariantUnderUnitBall k n := by
   intro A₀ Ac ι _ ic μ η Ξ J₀ Q hn hIn hNS

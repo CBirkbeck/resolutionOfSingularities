@@ -14,7 +14,9 @@ section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S S' : Scheme.{u}} [IsIntegral S] [IsIntegral S']
   (M : FunctionFieldModel S k K) (f : S' ⟶ S) (U0 : S.Opens) (hU0 : Dense (U0 : Set S)) [IsIso (f ∣_ U0)] [IsProper f]
 
+omit [FaithfulSMul k K] in
 set_option backward.isDefEq.respectTransparency false in
+omit [IsIntegral S'] [IsProper f] in
 theorem stalkClosedPointTo_stalkMap_eq_stalkToField (x : S) (L : Subalgebra k K) [IsLocalRing L] (hd : Dominates L (M.point x))
     (h : Spec (CommRingCat.of L) ⟶ S') (hh : h ≫ f = fromSpecDominating M x L hd)
     (hfy : f.base (h.base (IsLocalRing.closedPoint (CommRingCat.of L))) = x)
@@ -39,6 +41,7 @@ theorem stalkClosedPointTo_stalkMap_eq_stalkToField (x : S) (L : Subalgebra k K)
   rw [stalkToSubalgebra_val]
   simp only [StalkImages.stalkToField, RingHom.comp_apply, StalkImages.stalkToFunctionField_germ]
 
+omit [FaithfulSMul k K] in
 set_option backward.isDefEq.respectTransparency false in
 theorem stalkClosedPointTo_eq_stalkToField (x : S) (L : Subalgebra k K) [IsLocalRing L] (hd : Dominates L (M.point x))
     (h : Spec (CommRingCat.of L) ⟶ S') (hh : h ≫ f = fromSpecDominating M x L hd)
@@ -74,6 +77,7 @@ theorem stalkClosedPointTo_eq_stalkToField (x : S) (L : Subalgebra k K) [IsLocal
     rw [← ht', map_div₀]
   rw [hg, eq_div_iff hg2, hβ]
 
+omit [FaithfulSMul k K] in
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_dominates_birationalModel_point_of_map_eq_span (I : S.IdealSheafData) (hf : Desingularization.Blowup.IsBlowupAlongIdealSheaf f I) (x : S) (L : Subalgebra k K) [IsLocalRing L]
     (hd : Dominates L (M.point x)) (V : S.affineOpens) (hV : x ∈ (V : S.Opens)) (j : L) (hj : (j : K) ≠ 0)

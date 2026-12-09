@@ -10,7 +10,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
-theorem exists_unit_last_weight_dvd_of_unit_weights (hb : ChartAxioms Λ) (hg : GradingProperties Λ) {j : ℕ} (G : TorusGrading Λ K (j + 1)) {B x : Subalgebra Λ K} (hBi : G.IsHomogeneous B)
+theorem exists_unit_last_weight_dvd_of_unit_weights (_ : ChartAxioms Λ) (hg : GradingProperties Λ) {j : ℕ} (G : TorusGrading Λ K (j + 1)) {B x : Subalgebra Λ K} (hBi : G.IsHomogeneous B)
     (hxB : x ∈ spec B) (hU : HasUnitOfEachUnitWeight G B x) {r : ℕ} (hr : 1 ≤ r)
     (hu : ∃ (d0 : Fin j → ℤ) (u : K), u ∈ G.pc (Fin.snoc d0 (r : ℤ)) ∧ IsUnitIn x u) :
     ∃ (d : ℕ) (ν : K) (wν : Fin (j + 1) → ℤ), 0 < d ∧ ν ∈ B ∧ ν ≠ 0 ∧ ν⁻¹ ∈ B ∧ ν ∈ G.pc wν ∧
@@ -66,7 +66,8 @@ variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ
 def HomogeneousNonUnitsMemSpan {n : ℕ} (G : TorusGrading Λ K n) (B x : Subalgebra Λ K) {r : ℕ} (x' : Fin r → K) : Prop :=
   ∀ (l : Fin n → ℤ) (a : K), a ∈ B → a ∈ G.pc l → ¬ IsUnitIn x a → a ∈ spanIn B (Set.range x')
 
-theorem mem_spanIn_away_of_pow_mul_mem {B : Subalgebra Λ K} {s a : K} (hsB : s ∈ B) (hs0 : s ≠ 0) {k : ℕ} {S : Set K}
+omit [FaithfulSMul Λ K] in
+theorem mem_spanIn_away_of_pow_mul_mem {B : Subalgebra Λ K} {s a : K} (_ : s ∈ B) (hs0 : s ≠ 0) {k : ℕ} {S : Set K}
     (h : s ^ k * a ∈ spanIn B S) : a ∈ spanIn (away B s) S := by
   have hle : B ≤ away B s := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.le_away B s
   have h1 : s ^ k * a ∈ spanIn (away B s) S := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupProperties.spanIn_mono hle h
@@ -78,6 +79,7 @@ theorem mem_spanIn_away_of_pow_mul_mem {B : Subalgebra Λ K} {s a : K} (hsB : s 
   rw [e] at this
   exact this
 
+omit [FaithfulSMul Λ K] in
 theorem homogeneousNonUnitsMemSpan_away {n : ℕ} {G : TorusGrading Λ K n} {B x : Subalgebra Λ K} {r : ℕ} {x' : Fin r → K}
     (hN : HomogeneousNonUnitsMemSpan G B x x') {h : K} (hhB : h ∈ B) (hh : IsHomogeneous G h) (hhx : IsUnitIn x h) (hxB : away B h ≤ x) :
     HomogeneousNonUnitsMemSpan G (away B h) x x' := by
@@ -146,7 +148,7 @@ theorem frobenius_quotient_finite (hB : Desingularization.LogResolution.Existenc
     MixedTaylorPresentation.PBasisKaehler.finite_frobenius_of_isPBasisOfRing p _ ((isPBasis_iff_isPBasisOfRing _).1 hB.pbasis)
   let eκ : ResidueField Λ ≃+* κ :=
     (Ideal.quotEquivOfEq hB.red_ker.symm).trans (RingHom.quotientKerEquivOfSurjective hB.red_surj)
-  haveI : CharP (ResidueField Λ) p := charP_of_injective_ringHom (f := (eκ.symm : κ →+* ResidueField Λ))
+  have : CharP (ResidueField Λ) p := charP_of_injective_ringHom (f := (eκ.symm : κ →+* ResidueField Λ))
     eκ.symm.injective p
   have hres : (frobenius (ResidueField Λ) p).Finite := frobenius_finite_of_ringEquiv p eκ.symm hκ
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.FlatRelativelyPerfectRecognition.frobenius_finite_of_finiteType (p := p) (residueFieldToQuotient I hI) (residueFieldToQuotient_finiteType I hI) hres

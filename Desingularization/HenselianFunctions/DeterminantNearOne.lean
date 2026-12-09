@@ -15,12 +15,12 @@ theorem nnnorm_prod_sub_prod_le {ι : Type*} (s : Finset ι) (x y : ι → Ω) (
     have e : x j * ∏ i ∈ s, x i - y j * ∏ i ∈ s, y i =
         x j * (∏ i ∈ s, x i - ∏ i ∈ s, y i) + (x j - y j) * ∏ i ∈ s, y i := by ring
     rw [e]
-    refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ?_ ?_)
-    · rw [nnnorm_mul]
+    refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le ?_ ?_)
+    · rw [nnNorm_mul]
       calc ‖x j‖₊ * _ ≤ 1 * c := mul_le_mul (hx j) ih bot_le bot_le
         _ = c := one_mul c
-    · rw [nnnorm_mul, nnnorm_prod]
-      calc _ ≤ c * 1 := mul_le_mul (hxy j) (Finset.prod_le_one' fun i _ => hy i) bot_le bot_le
+    · rw [nnNorm_mul, nnNorm_prod]
+      calc _ ≤ c * 1 := mul_le_mul (hxy j) (Finset.prod_le_one fun i _ => hy i) bot_le bot_le
         _ = c := mul_one c
 
 theorem nnnorm_det_sub_one_le {n : Type*} [Fintype n] [DecidableEq n] (B : Matrix n n Ω) (c : ℝ≥0) (hc : c ≤ 1)
@@ -32,16 +32,16 @@ theorem nnnorm_det_sub_one_le {n : Type*} [Fintype n] [DecidableEq n] (B : Matri
     intro i j
     have : B i j = (B i j - (1 : Matrix n n Ω) i j) + (1 : Matrix n n Ω) i j := by ring
     rw [this]
-    exact (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ((h i j).trans hc) (h1 i j))
+    exact (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le ((h i j).trans hc) (h1 i j))
   conv_lhs => rw [← Matrix.det_one (n := n) (R := Ω)]
   rw [Matrix.det_apply, Matrix.det_apply, ← Finset.sum_sub_distrib]
-  apply IsUltrametricDist.nnnorm_sum_le_of_forall_le
+  apply IsUltrametricDist.nnNorm_sum_le_of_forall_le
   intro π _
   rw [← smul_sub]
   rcases Int.units_eq_one_or (Equiv.Perm.sign π) with hs | hs
   · rw [hs, one_smul]
     exact nnnorm_prod_sub_prod_le _ _ _ c (fun i => hB _ _) (fun i => h1 _ _) (fun i => h _ _)
-  · rw [hs, Units.neg_smul, one_smul, nnnorm_neg]
+  · rw [hs, Units.neg_smul, one_smul, nnNorm_neg]
     exact nnnorm_prod_sub_prod_le _ _ _ c (fun i => hB _ _) (fun i => h1 _ _) (fun i => h _ _)
 
 theorem nnnorm_det_eq_one_of_near_one {n : Type*} [Fintype n] [DecidableEq n] (B : Matrix n n Ω) (c : ℝ≥0) (hc : c < 1)
@@ -49,8 +49,8 @@ theorem nnnorm_det_eq_one_of_near_one {n : Type*} [Fintype n] [DecidableEq n] (B
   have h2 := nnnorm_det_sub_one_le B c hc.le h
   have : B.det = (B.det - 1) + 1 := by ring
   rw [this]
-  have hlt : ‖B.det - 1‖₊ < ‖(1 : Ω)‖₊ := by rw [nnnorm_one]; exact lt_of_le_of_lt h2 hc
-  rw [IsUltrametricDist.nnnorm_add_eq_max_of_nnnorm_ne_nnnorm hlt.ne, max_eq_right hlt.le, nnnorm_one]
+  have hlt : ‖B.det - 1‖₊ < ‖(1 : Ω)‖₊ := by rw [nnNorm_one]; exact lt_of_le_of_lt h2 hc
+  rw [IsUltrametricDist.nnNorm_add_eq_max_of_nnNorm_ne_nnNorm hlt.ne, max_eq_right hlt.le, nnNorm_one]
 
 theorem norm_eq_of_norm_sub_le_mul {x y : Ω} {θ : ℝ} (hθ : θ < 1) (h : ‖y - x‖ ≤ θ * ‖x‖) : ‖y‖ = ‖x‖ := by
   rcases eq_or_ne x 0 with rfl | hx

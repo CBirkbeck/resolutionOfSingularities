@@ -15,6 +15,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem var_mem {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X' : FrameOverBase F₀ l K') {R' : Subalgebra k K'} (hR' : R' ∈ X'.F.X)
     (i : Fin l) : X'.v i ∈ R' := by
   obtain ⟨I, -, -, -, hO⟩ := X'.exists_isOpenSubspace_normalizedBlowup

@@ -16,6 +16,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Pe
 
 variable {n : ℕ} {S : Type w} [CommRing S] (V : PerfectCompleteValuation p O)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem definingEquation_eq_of_isTeichmullerLift {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} {τ : S →+* O} {j : S →+* WittVector p O}
     (hT : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.IsTeichmullerLift C τ j) :
     j (C.definingEquation p) = (p : WittVector p O) - WittVector.teichmuller p (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt C τ) * j C.g := by
@@ -76,7 +77,7 @@ theorem valuation_boundaryMonomialAt_eq_of_tiltDist_lt_one {C : Desingularizatio
     have hle : V.v (τ' (C.coord i) - τ (C.coord i)) / V.v (τ (C.logFactor i)) ≤ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.tiltDist V C τ τ' :=
       Finset.le_sup (f := fun i => V.v (τ' (C.coord i) - τ (C.coord i)) / V.v (τ (C.logFactor i)))
         (Finset.mem_univ i)
-    have hν : C.logFactor i = C.coord i := if_pos hi
+    have hν : C.logFactor i = C.coord i := ite_eq_left hi
     rw [hν] at hle
     exact Valuation.map_eq_of_sub_lt _ ((div_lt_one hpos).1 (hle.trans_lt hB))
   · rw [C.α_zero i hi, pow_zero, pow_zero]

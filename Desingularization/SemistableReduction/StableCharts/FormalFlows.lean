@@ -58,7 +58,7 @@ def IsFormalFlowFamily {N : ℕ} {a : Fin N → Ω} (A : FormalFlow L) (z : Ω) 
 def FormalFlow.ExtendsTo (A : FormalFlow L) {L' : IntermediateField k Ω} (h : L ≤ L') (Z : Set Ω) (A' : FormalFlow L') : Prop :=
   A'.cap = A.cap ∧ (∀ (f : L) e, A'.coeff e (inclusion h f) = A.coeff e f) ∧ ∀ f : L', (f : Ω) ∈ Z → A'.τ f = PowerSeries.C f
 
-def FormalFlow.IsTransport (A : FormalFlow L) {L' : IntermediateField k Ω} (Q : L →ₐ[k] Ω) (hQ : Q.fieldRange = L') (A' : FormalFlow L') : Prop :=
+def FormalFlow.IsTransport (A : FormalFlow L) {L' : IntermediateField k Ω} (Q : L →ₐ[k] Ω) (_ : Q.fieldRange = L') (A' : FormalFlow L') : Prop :=
   A'.cap = A.cap ∧ ∀ (f : L) (f' : L') e, (f' : Ω) = Q f → A'.coeff e f' = Q ((PowerSeries.coeff e (A.τ f) : L))
 
 def ScaledCoeffsInChart (A : FormalFlow L) (C : MonomialChart (normValuation Ω) L) (z : Ω) : Prop :=

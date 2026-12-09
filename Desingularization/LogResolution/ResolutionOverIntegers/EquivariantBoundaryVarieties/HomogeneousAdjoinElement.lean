@@ -71,7 +71,7 @@ theorem pow_subset_spanIn_pow {A : Subalgebra k L} {S T : Set L} (h : S ⊆ span
 theorem exists_ne_zero_of_mem_spanIn {R : Subalgebra k L} {S : Set L} {f : L} (hf : f ∈ spanIn R S) (h0 : f ≠ 0) :
     ∃ s ∈ S, s ≠ 0 := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   have : Submodule.span R S = ⊥ := Submodule.span_eq_bot.2 hc
   have hf' : f ∈ Submodule.span R S := hf
   rw [this, Submodule.mem_bot] at hf'

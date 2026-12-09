@@ -8,6 +8,7 @@ universe u
 section
 variable {p : ℕ} [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem productDoubleChartOfProductZariskiChart (Λ κ : Type u) [CommRing Λ] [Field κ] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ProductDoubleChartOfProductZariskiChart (p := p) Λ κ := by
   intro K Kh Kb _ _ _ _ _ _ jj r F Fh ι X α AA g D zc zh _hAA hX hg hg0 hDR hσ hP
   obtain ⟨σD, ΦD, hDxs, _hDα, hDt, hDX, hDι, hsp⟩ := hσ
@@ -24,7 +25,7 @@ theorem productDoubleChartOfProductZariskiChart (Λ κ : Type u) [CommRing Λ] [
   classical
   let lam' : Fin r → D.R := fun i => if hi : i ∈ I then ⟨lam i, hZD (hlam i hi).1⟩ else 1
   have hlam' : ∀ i (hi : i ∈ I), ((lam' i : D.R) : Kh) = lam i := by
-    intro i hi; simp only [lam', dif_pos hi]
+    intro i hi; simp only [lam', dite_eq_left hi]
   let phi' : Fin e → D.R := fun k => ⟨phi k, hZD (hphi k).1⟩
   have hind' : (Sum.elim (fun i : {i // i ∈ I} => ((lam' i.1 : D.R) : Kh))
       (Sum.elim (fun i : {i // i ∉ I} => X i.1) (fun k => ((phi' k : D.R) : Kh)))) =
@@ -50,7 +51,7 @@ theorem productDoubleChartOfProductZariskiChart (Λ κ : Type u) [CommRing Λ] [
   · intro i hi
     obtain ⟨hA, h0, hiA, heq, l, hl1, hl2⟩ := hlam i hi
     refine ⟨?_, ?_, l, hl1, ?_⟩
-    · simp only [lam', dif_pos hi]; exact isUnit_mk_of_inv_mem _ (hZD hiA) h0
+    · simp only [lam', dite_eq_left hi]; exact isUnit_mk_of_inv_mem _ (hZD hiA) h0
     · rw [hlam' i hi]; exact heq
     · rw [hlam' i hi]; exact hl2
   · intro i hi

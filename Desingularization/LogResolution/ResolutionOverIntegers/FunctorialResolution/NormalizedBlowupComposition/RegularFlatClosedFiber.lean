@@ -41,9 +41,9 @@ theorem exists_subset_span_eq_maximalIdeal_card_eq_spanFinrank {B : Type u} [Com
     ext v
     constructor
     · rintro ⟨x, hx, rfl⟩
-      exact ⟨x.1, hx, by rw [show g x.1 = f ⟨x.1, x.2⟩ from dif_pos x.2]⟩
+      exact ⟨x.1, hx, by rw [show g x.1 = f ⟨x.1, x.2⟩ from dite_eq_left x.2]⟩
     · rintro ⟨x, hx, rfl⟩
-      exact ⟨⟨x, hW x hx⟩, hx, by rw [show g x = f ⟨x, hW x hx⟩ from dif_pos (hW x hx)]⟩
+      exact ⟨⟨x, hW x hx⟩, hx, by rw [show g x = f ⟨x, hW x hx⟩ from dite_eq_left (hW x hx)]⟩
   have htop := (span_eq_maximalIdeal_iff_span_toCotangent_eq_top U hUm).mp hU
   rw [himg U hUm] at htop
   obtain ⟨b, hbt, hbspan, hbli⟩ := exists_linearIndependent (ResidueField B) (g '' (U : Set B))

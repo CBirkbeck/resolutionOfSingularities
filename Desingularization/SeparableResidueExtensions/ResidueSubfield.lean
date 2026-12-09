@@ -19,7 +19,7 @@ variable (ι : A →+* Q)
 def integralSubring : Subring A where
   carrier := {a | ‖ι a‖ ≤ 1}
   mul_mem' {a b} ha hb := by
-    simp only [Set.mem_ofPred_eq, map_mul, norm_mul] at *; exact mul_le_one₀ ha (norm_nonneg _) hb
+    simp only [Set.mem_ofPred_eq, map_mul, norm_mul] at *; exact (mul_le_of_le_one_left (norm_nonneg _) ha).trans hb
   one_mem' := by simp
   add_mem' {a b} ha hb := by
     simp only [Set.mem_ofPred_eq, map_add] at *

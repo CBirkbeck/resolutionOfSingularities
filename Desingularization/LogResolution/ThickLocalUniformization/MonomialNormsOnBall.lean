@@ -142,7 +142,7 @@ theorem memSpanMonomialsBoundedOnBall (p : ℕ) [Fact p.Prime] : MemSpanMonomial
   obtain ⟨U, hU, hgU⟩ := Submodule.mem_span_finite_of_mem_span hg
   obtain ⟨E, hE, rfl⟩ := Finset.subset_set_image_iff.1 hU
   refine ⟨E, fun h0 => ?_, by simpa using hgU, fun α hα => hE hα⟩
-  rw [Finset.nonempty_iff_ne_empty]
+  rw [← Finset.ne_empty_iff_nonempty]
   rintro rfl
   exact h0 (by simpa using hgU)
 

@@ -45,7 +45,7 @@ theorem exists_liftedUntiltPoint_isCentredAt_mem_spec_inter (hB : ChartAxioms Λ
   set vv := untiltFieldAbsoluteValue V hC P.dist
   have hna := isNonarchimedean_untiltFieldAbsoluteValue V hC P.dist
   have hvA : ∀ a : A, vv (untiltHomRestrict P A hA a) = w.v a := by
-    intro a; rw [hPw.2 a]; unfold UntiltPoint.seminorm; rw [dif_pos (hA a.2)]; rfl
+    intro a; rw [hPw.2 a]; unfold UntiltPoint.seminorm; rw [dite_eq_left (hA a.2)]; rfl
   have hCB : ∀ m : MvPolynomial (Fin n) A, CoeffsBounded vv 1 (MvPolynomial.map (untiltHomRestrict P A hA) m) := by
     intro m β; rw [MvPolynomial.coeff_map, hvA]; exact (hRc.2 _ (hAR (m.coeff β).2)).1
   have hone : ∀ (m : MvPolynomial (Fin n) A) β, IsUnitIn R ((m.coeff β : A) : K) →

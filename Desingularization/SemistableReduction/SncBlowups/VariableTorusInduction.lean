@@ -56,7 +56,7 @@ theorem isVariableTorus_of_succ (hDeformationExtension : DeformationExtensionPro
         rw [show i' (i g) = (i'.comp i) g from rfl, hT.1 g]
         rw [IsScalarTower.toAlgHom_apply, MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
       · have := hT.2 0
-        simp only [Fin.cons_zero, (Fin.succ_ne_zero b).symm, if_false] at this
+        simp only [Fin.cons_zero, (Fin.succ_ne_zero b).symm, ite_false] at this
         simp only [AlgHom.comp_apply, this]
         rw [IsScalarTower.toAlgHom_apply, MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
     have := DFunLike.congr_fun key f

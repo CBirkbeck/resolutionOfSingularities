@@ -15,6 +15,7 @@ theorem singleVar_mem_singleton : singleVar ∈ ({singleVar} : Finset Desingular
 end SingleVariableCube
 
 open Desingularization.SemistableReduction.Cubes.CubeSystemExtension Desingularization.SemistableReduction.Cubes.SingleVariableCube in
+omit [Desingularization.PerfectBaseField k] in
 theorem existsOneVariableCube_of_cubeFamily (Fm : CubeTorusBallProperties k) : ExistsOneVariableCube k := by
   intro A N hN
   let S : Finset Desingularization.Patching.Variable := {singleVar}

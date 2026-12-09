@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem modelControlsIdealAt_congr {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j} {s s' J : IdealSheaf k K} {w : SeminormPoint k K}
     (h : ∀ R, IsCenterOnBlowup F s w R ↔ IsCenterOnBlowup F s' w R) : ModelControlsIdealAt F s J w ↔ ModelControlsIdealAt F s' J w := by
   constructor
@@ -16,10 +17,12 @@ theorem modelControlsIdealAt_congr {K : Type u} [Field K] [Algebra k K] {j : ℕ
   · rintro ⟨R, a1, a2, a3⟩
     exact ⟨R, ((h R).2 ⟨a1, a2⟩).1, a2, a3⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCenterOnModel_one_of_hasCenter (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : TorusVarietyWithBoundary k K j} {w : SeminormPoint k K}
     {R : Subalgebra k K} (hR : R ∈ F.X) (c : w.HasCenterOn R) : IsCenterOnBlowup F (fun R => (R : Set K)) w R :=
   ⟨(L.normalizedBlowup.of_princ F.var (isAdmissibleIdeal_top (F := F)).1 hR).2 ⟨1, (spanIn_one R).symm⟩, c⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem modelControlsIdealAt_one_of_isPrincipalAt (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (LF : LocalizationProperties k) {A : LocalizedFrame k} {s : IdealSheaf k A.K}
     {F' : TorusVarietyWithBoundary k A.K A.j} {c' : PresentationChain F' F'.X} (hl : IsLocalization A.F F' A.c c' s) (pp : BoundaryIdealPrincipal F') {w : A.Point}
     (hw : w ∈ F'.tube F'.X) {R} (hR : R ∈ F'.X) (c : w.HasCenterOn R) (g : IsLogRegular A.boundaryIdeal R) {J : IdealSheaf k A.K}

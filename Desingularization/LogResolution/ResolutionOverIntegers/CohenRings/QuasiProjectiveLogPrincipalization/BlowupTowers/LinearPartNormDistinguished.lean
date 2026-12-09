@@ -20,7 +20,7 @@ theorem linearPartNorm_sub_algebraMap {n : ℕ} (ξ : (WittVector p O)) (F : MvP
     linearPartNorm Vp ξ (F - algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) a) = linearPartNorm Vp ξ F := by
   unfold linearPartNorm
   refine Finset.sup_congr rfl fun i _ => ?_
-  rw [map_sub, ← MvPowerSeries.c_eq_algebraMap, MvPowerSeries.coeff_C, if_neg (by simp), sub_zero]
+  rw [map_sub, ← MvPowerSeries.c_eq_algebraMap, MvPowerSeries.coeff_C, ite_eq_right (by simp), sub_zero]
 
 theorem untiltNorm_le_max_of_isDistinguished {ξ ξ' : (WittVector p O)} (hξ : IsDistinguished Vp ξ) (hξ' : IsDistinguished Vp ξ') (z : (WittVector p O)) :
     untiltNorm Vp ξ' z ≤ max (untiltNorm Vp ξ z) (untiltNorm Vp ξ' ξ) := by

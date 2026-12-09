@@ -37,7 +37,7 @@ theorem exists_preservesNorms_thirdChart_mem_localRing (hB : LargeField k Ω) (h
   obtain ⟨fh, hfh, hfh0⟩ := hBT hh
   have hfh' : (fh : Ω) = h := hfh0
   have hfg2 : (fg : Ω) = g := hfg'
-  have hhn : ‖h‖ = 1 := by rw [← coe_nnnorm, ← normValuation_apply, hh1]; rfl
+  have hhn : ‖h‖ = 1 := by rw [← coe_nnNorm, ← normValuation_apply, hh1]; rfl
   let bh : chartSubring X.C₃ := ⟨⟨h, hBK h hh⟩, hBR h hh⟩
   have eth := specializationMap_apply_eq_fourthExtensionMap hB hc hΩ hk hj hϑ bh fh hfh'
   have hcl := (norm_fourthExtensionMap_polynomialConstants_sub_lt_one (Y := Y) hB hc hΩ hj c bh).1

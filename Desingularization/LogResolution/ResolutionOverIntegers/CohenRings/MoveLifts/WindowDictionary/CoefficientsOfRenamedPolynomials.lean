@@ -61,9 +61,9 @@ lemma coeff_subst_rename_embInl_mul_X [Finite σ'] (V : σ' → MvPowerSeries σ
   have ha : HasSubst (fun s => rename (embInl σ σ') (V s) * (X (Sum.inr s) : MvPowerSeries (σ ⊕ σ') K)) :=
     hasSubst_of_constantCoeff_zero (fun s => by simp)
   rw [coeff_subst ha, finsum_eq_single _ (splitMonomial d).2]
-  · rw [prod_pow_rename_embInl_mul_X, coeff_rename_embInl_mul_rename_embInr, coeff_monomial, if_pos rfl, mul_one, smul_eq_mul]
+  · rw [prod_pow_rename_embInl_mul_X, coeff_rename_embInl_mul_rename_embInr, coeff_monomial, ite_eq_left rfl, mul_one, smul_eq_mul]
   · intro m hm
-    rw [prod_pow_rename_embInl_mul_X, coeff_rename_embInl_mul_rename_embInr, coeff_monomial, if_neg (Ne.symm hm), mul_zero, smul_zero]
+    rw [prod_pow_rename_embInl_mul_X, coeff_rename_embInl_mul_rename_embInr, coeff_monomial, ite_eq_right (Ne.symm hm), mul_zero, smul_zero]
 
 lemma coeff_subst_rename_embInl_mul_X_mul_rename [Finite σ'] [DecidableEq σ] [DecidableEq σ'] (V : σ' → MvPowerSeries σ K) (F : MvPowerSeries σ' K)
     (P : MvPowerSeries σ K) (d : (σ ⊕ σ') →₀ ℕ) :

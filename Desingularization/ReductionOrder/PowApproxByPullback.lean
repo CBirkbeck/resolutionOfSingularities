@@ -12,6 +12,7 @@ lemma hasIntegralCoeffs_add {f g : PolydiscSeries j P} (hf : Desingularization.N
     ((supNorm_add_le (hasBoundedCoeffs_of_hasIntegralCoeffs hf) (hasBoundedCoeffs_of_hasIntegralCoeffs hg)).trans
       (max_le (supNorm_le_one_of_hasIntegralCoeffs hf) (supNorm_le_one_of_hasIntegralCoeffs hg)))
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_neg {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (-f) := fun I => by
   rw [map_neg, norm_neg]; exact hf I
 
@@ -21,8 +22,9 @@ lemma hasIntegralCoeffs_sub {f g : PolydiscSeries j P} (hf : Desingularization.N
 lemma hasIntegralCoeffs_mul {f g : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f * g) :=
   hasIntegralCoeffs_of_supNorm_le_one (hasBoundedCoeffs_mul (hasBoundedCoeffs_of_hasIntegralCoeffs hf) (hasBoundedCoeffs_of_hasIntegralCoeffs hg))
     ((supNorm_mul_le (hasBoundedCoeffs_of_hasIntegralCoeffs hf) (hasBoundedCoeffs_of_hasIntegralCoeffs hg)).trans
-      (mul_le_one₀ (supNorm_le_one_of_hasIntegralCoeffs hf) (supNorm_nonneg _) (supNorm_le_one_of_hasIntegralCoeffs hg)))
+      ((mul_le_of_le_one_left (supNorm_nonneg _) (supNorm_le_one_of_hasIntegralCoeffs hf)).trans (supNorm_le_one_of_hasIntegralCoeffs hg)))
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_one : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (1 : PolydiscSeries j P) := fun I => by
   rw [coeff_one]; split_ifs <;> simp
 
@@ -31,15 +33,19 @@ lemma hasIntegralCoeffs_pow {f : PolydiscSeries j P} (hf : Desingularization.Non
   | zero => simpa using hasIntegralCoeffs_one
   | succ n ih => rw [pow_succ]; exact hasIntegralCoeffs_mul ih hf
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_X (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X m : PolydiscSeries j P) := fun I => by
   rw [coeff_X]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_C {a : P} (ha : ‖a‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (C a : PolydiscSeries j P) := fun I => by
   rw [coeff_C]; split_ifs <;> simp [ha]
 
+omit [IsUltrametricDist P] in
 lemma isCloseCoeffwise_iff_sub {x y : PowerSeries P} : IsCloseCoeffwise x y ↔ IsCloseCoeffwise (x - y) 0 := by
   simp [IsCloseCoeffwise]
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_and_constantCoeff_eq_zero_of_isQuotientPolydisc {p : ℕ} {w : Fin j → PolydiscSeries j P} (hq : IsQuotientPolydisc p w) : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (w m) ∧ constantCoeff (w m) = 0 :=
   hq.1
 
@@ -56,16 +62,17 @@ noncomputable def lineRestriction (f : PolydiscSeries j P) : PowerSeries P := su
 
 variable {w U q c}
 
+omit [IsUltrametricDist P] in
 lemma hasIntegralCoeffs_chosenPowApprox_and_supNorm_sub_le (hr : PowApproxByPullback w q c) {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (chosenPowApprox w q c f) ∧ supNorm (f ^ q - subst w (chosenPowApprox w q c f)) ≤ c := by
   have h := hr f hf
-  unfold chosenPowApprox; rw [dif_pos h]; exact Classical.choose_spec h
+  unfold chosenPowApprox; rw [dite_eq_left h]; exact Classical.choose_spec h
 
 variable {p : ℕ} (hq : IsQuotientPolydisc p w) (hU0 : ∀ m, PowerSeries.constantCoeff (U m) = 0)
   (hU : ∀ m, HasIntegralCoeffs (U m)) (hr : PowApproxByPullback w q c) (hc : c < 1)
 include hq hU0 hU
 
-omit hU0 hU in
+omit hU0 hU [IsUltrametricDist P] in
 lemma subst_sub_subst (a b : PolydiscSeries j P) : subst w a - subst w b = subst w (a - b) := by
   have hs := hasSubst_of_constantCoeff_eq_zero (fun m => (hasIntegralCoeffs_and_constantCoeff_eq_zero_of_isQuotientPolydisc hq m).2)
   simp only [← MvPowerSeries.substAlgHom_apply hs, map_sub]
@@ -82,11 +89,12 @@ lemma isCloseCoeffwise_subst_of_supNorm_subst_sub_le {a b : PolydiscSeries j P} 
   rw [isCloseCoeffwise_iff_sub]
   simpa only [← MvPowerSeries.substAlgHom_apply hs, map_sub] using this
 
+omit hq in
 include hr in
 lemma hasIntegralCoeffs_lineRestriction {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : HasIntegralCoeffs (lineRestriction w U q c f) :=
   hasIntegralCoeffs_subst_of_norm_coeff_le_one hU0 hU (hasIntegralCoeffs_chosenPowApprox_and_supNorm_sub_le hr hf).1
 
-omit hU0 hU in
+omit hU0 hU [IsUltrametricDist P] in
 lemma subst_mul (a b : PolydiscSeries j P) : subst w (a * b) = subst w a * subst w b := by
   have hs := hasSubst_of_constantCoeff_eq_zero (fun m => (hasIntegralCoeffs_and_constantCoeff_eq_zero_of_isQuotientPolydisc hq m).2)
   have := map_mul (MvPowerSeries.substAlgHom (R := P) hs) a b

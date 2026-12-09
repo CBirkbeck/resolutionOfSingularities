@@ -23,7 +23,7 @@ theorem exists_parametrizedPointMap_of_gaussBase {k g K κ : Type u} [Field k] [
       ℓ.act P s = B.pointOf h := by
   classical
   obtain ⟨θ, hθ, hl⟩ := hl
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hu0 : ((eval α U₀ : v'.integer) : K) ≠ 0 := fun h => by
     rw [h, map_zero] at hα; exact zero_ne_one hα
   let ui : v'.integer := ⟨((eval α U₀ : v'.integer) : K)⁻¹, by
@@ -40,15 +40,15 @@ theorem exists_parametrizedPointMap_of_gaussBase {k g K κ : Type u} [Field k] [
     have e1 : (⟨B.W₀ a, hMemPreimageClosure⟩ : B.closureSubring) = ⟨_, hT⟩ := Subtype.ext hW
     rw [e1, closureEval_apply_eq_of_isPresentedFunction hv hU B.adm B.gauss hg hT h, evalPoint_comp_pullbackHom α ui U₀ hui P s]
   have hel := fun c : g => valuation_le_one_and_mem_preimageClosure_of_mem_adjoin hv B tay hsA gP hθ hl α hα hAG _ ((Algebra.adjoin g (A : Set K)).algebraMap_mem c)
-  have hiso : ∀ {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ}, IsIsometricPoint v' P → ∀ f, ‖P f‖ = v f := fun hP f => by rw [hv, ← hP f, coe_nnnorm]
+  have hiso : ∀ {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ}, IsIsometricPoint v' P → ∀ f, ‖P f‖ = v f := fun hP f => by rw [hv, ← hP f, coe_nnNorm]
   refine ⟨⟨fun P s => if h : LetterSetup.IsAdmissible v (rename Fin.castSucc (map v'.integer.subtype U₀)) P
       (chartParams P α (s 0)) then B.pointOf h else P, (algebraMap g K).fieldRange, ⟨isFFiniteSubfield_fieldRange tay, ?_⟩, fun P s hP hs => ?_,
-      fun f hf0 => ?_⟩, rfl, fun P s h => dif_pos h⟩
+      fun f hf0 => ?_⟩, rfl, fun P s h => dite_eq_left h⟩
   · rintro _ ⟨c, rfl⟩; exact (hel c).1
   · have hadm := isAdmissible_chartParams hv U₀ α hα (hiso hP) (hs 0)
     refine ⟨θ, hθ, ?_⟩
     rintro _ ⟨c, rfl⟩
-    rw [dif_pos hadm]
+    rw [dite_eq_left hadm]
     exact (norm_pointOf_sub_le_of_endPoint_mem B (hel c).2.1 hadm).trans (hl c)
   obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hG.2 f
   have ha0 : a ≠ 0 := by rintro rfl; exact hf0 (zero_div b)
@@ -65,7 +65,7 @@ theorem exists_parametrizedPointMap_of_gaussBase {k g K κ : Type u} [Field k] [
     have hadm := isAdmissible_chartParams hv U₀ α hα hP' hs0
     change (if h : LetterSetup.IsAdmissible v (rename Fin.castSucc (map v'.integer.subtype U₀)) P (chartParams P α (s 0))
       then B.pointOf h else P) (a / b) = _
-    rw [dif_pos hadm, map_div₀, hfa P s hP' hs0, hfb P s hP' hs0, map_div₀, mul_div_mul_comm,
+    rw [dite_eq_left hadm, map_div₀, hfa P s hP' hs0, hfb P s hP' hs0, map_div₀, mul_div_mul_comm,
       div_eq_mul_inv (1 + _)]
 
 end Desingularization.LogResolution.ThickLocalUniformization.TaylorPullback

@@ -32,9 +32,11 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {K
 noncomputable abbrev mapSubtypeSeries (K' : Subfield E) (m : ℕ) :
     MvPowerSeries (Fin m) K' →+* MvPowerSeries (Fin m) E := MvPowerSeries.map K'.subtype
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma isRestr_mapSubtypeSeries {c : MvPowerSeries (Fin m) K'} (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) : Desingularization.NonarchimedeanAnalysis.IsRestricted (mapSubtypeSeries K' m c) :=
   fun δ hδ => hc δ hδ
 
+omit [CompleteSpace E] [IsUltrametricDist E] in
 lemma memTateAlgebra_evalAt_mapSubtypeSeries {c : MvPowerSeries (Fin m) K'} (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) :
     Desingularization.SemistableReduction.AffinoidFrames.MemTateAlgebra K' w (Desingularization.NonarchimedeanAnalysis.supNorm c) (Desingularization.NonarchimedeanAnalysis.evalTsum w (mapSubtypeSeries K' m c)) :=
   ⟨mapSubtypeSeries K' m c, isRestr_mapSubtypeSeries hc, fun I => ⟨(coeff I c).2, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (isBdd_of_isRestr hc) I⟩, rfl⟩
@@ -54,10 +56,12 @@ lemma evalAt_mapSubtypeSeries_sum (hw : ∀ i, ‖w i‖ ≤ 1) {ι : Type*} (s 
 def restrictCoeffsToSubfield (c : MvPowerSeries (Fin m) E) (hc : ∀ I, coeff I c ∈ K') : MvPowerSeries (Fin m) K' :=
   fun I => ⟨coeff I c, hc I⟩
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma mapSubtypeSeries_restrictCoeffsToSubfield (c : MvPowerSeries (Fin m) E) (hc : ∀ I, coeff I c ∈ K') :
     mapSubtypeSeries K' m (restrictCoeffsToSubfield c hc) = c := by
   ext I; rfl
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma isRestr_restrictCoeffsToSubfield {c : MvPowerSeries (Fin m) E} (hc : ∀ I, coeff I c ∈ K') (hr : Desingularization.NonarchimedeanAnalysis.IsRestricted c) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (restrictCoeffsToSubfield c hc) := fun δ hδ => hr δ hδ
 

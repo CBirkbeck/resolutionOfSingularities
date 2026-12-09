@@ -91,7 +91,7 @@ lemma powerSeriesCoeffMap_zero_linearSubst (g : Matrix (Fin M) (Fin M) (PowerSer
   have h1 : g.map PowerSeries.constantCoeff = 1 := by
     rw [← hg]
     ext a l
-    simp [PowerSeries.coeff_zero_eq_constantCoeff_apply]
+    simp
   have h2 : (PowerSeries.constantCoeff).comp (PowerSeries.C (R := κ)) = RingHom.id κ :=
     RingHom.ext fun c => by simp
   rw [h1, h2, map_id, linearSubst_one]

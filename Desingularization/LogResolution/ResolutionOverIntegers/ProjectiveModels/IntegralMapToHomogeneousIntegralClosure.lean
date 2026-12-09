@@ -35,7 +35,6 @@ theorem isIntegralHom_map_toHomogeneousIntegralClosure :
   have hpre : f ⁻¹ᵁ Proj.basicOpen 𝒮 s = Proj.basicOpen (homogeneousIntegralClosureGrading 𝒜 φ.range) (toHomogeneousIntegralClosure φ hφ s) := by
     first
     | rfl
-    | (ext x; rfl)
   have : IsAffine (f ⁻¹ᵁ Proj.basicOpen 𝒮 s).toScheme :=
     (Proj.isAffineOpen_basicOpen (homogeneousIntegralClosureGrading 𝒜 φ.range) (toHomogeneousIntegralClosure φ hφ s) ((toHomogeneousIntegralClosure φ hφ).2 hs') hi : _)
   have : IsAffine (Proj.basicOpen 𝒮 s).toScheme := Proj.isAffineOpen_basicOpen 𝒮 s hs' hi

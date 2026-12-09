@@ -23,7 +23,7 @@ theorem generatorProduct_single (x : Gs) (m : ℕ) : generatorProduct e y ν Gs 
   unfold generatorProduct
   rw [Finset.prod_eq_single x]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro b _ hb; simp [hb]
   · simp
 
 theorem generatorProductWeight_add (wt : ExponentLattice r c →+ ℤ) (α β : Gs → ℕ) : generatorProductWeight Gs wt (α + β) = generatorProductWeight Gs wt α + generatorProductWeight Gs wt β := by
@@ -36,7 +36,7 @@ theorem generatorProductWeight_single (wt : ExponentLattice r c →+ ℤ) (x : G
   unfold generatorProductWeight
   rw [Finset.sum_eq_single x]
   · simp
-  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro b _ hb; simp [hb]
   · simp
 
 theorem generatorProduct_eq_logMonomial (hy0 : ∀ j, y j ≠ 0) (hν0 : ν ≠ 0) (α : Gs → ℕ) :
@@ -65,7 +65,7 @@ def generatorPowerSpan {r c : ℕ} (R' : Subalgebra k K') (e : Fin r → K'ˣ) (
   Submodule.span (weightZeroSubalgebra i R') {z | ∃ α : Gs → ℕ, n ≤ ∑ x, α x ∧
     ∃ b ∈ weightSubmodule i μ R' (l - generatorProductWeight Gs wt α), z = generatorProduct e y ν Gs α * b}
 
-include hν hy0 hνw in
+include hν hy0 in
 theorem generatorPowerSpan_le_characterSpan_sup_succ (hstep : ∀ l f, f ∈ weightSubmodule i μ R' l → f ∈ characterSpan (i := i) R' C.Q (logMonomial C.e C.y ν) (weightHomOfWeights we wy lam) l ⊔
       Submodule.span (weightZeroSubalgebra i R') {z | ∃ x ∈ Gs, ∃ b ∈ weightSubmodule i μ R' (l - weightHomOfWeights we wy lam x), z = logMonomial C.e C.y ν x * b})
     (hGQ : ∀ x ∈ Gs, x ∈ augmentedMonoid C.Q C.c) (n : ℕ) (l : ℤ) :
@@ -80,7 +80,7 @@ theorem generatorPowerSpan_le_characterSpan_sup_succ (hstep : ∀ l f, f ∈ wei
   · rw [generatorProduct_eq_logMonomial _ _ _ _ hy0 hν.2.1]
     have hQ : ∑ x : Gs, α x • (x : ExponentLattice C.r C.c) ∈ augmentedMonoid C.Q C.c :=
       sum_mem_augmentedMonoid _ _ fun x _ => nsmul_mem_augmentedMonoid (hGQ x x.2) _
-    have := logMonomial_mul_mem_characterSpan ht hinv C hν hy0 hνw hQ hb1
+    have := logMonomial_mul_mem_characterSpan ht hinv C hν hy0 hQ hb1
     convert this using 2
     rw [← generatorProductWeight_eq_weight_sum]; ring
   · clear hbV
@@ -90,7 +90,7 @@ theorem generatorPowerSpan_le_characterSpan_sup_succ (hstep : ∀ l f, f ∈ wei
       apply Submodule.subset_span
       refine ⟨α + Pi.single ⟨x, hx⟩ 1, ?_, b', ?_, ?_⟩
       · simp only [Pi.add_apply]
-        rw [Finset.sum_add_distrib, Finset.sum_pi_single', if_pos (Finset.mem_univ _)]; omega
+        rw [Finset.sum_add_distrib, Finset.sum_pi_single', ite_eq_left (Finset.mem_univ _)]; omega
       · convert hb' using 2; rw [generatorProductWeight_add, generatorProductWeight_single]; push_cast; ring
       · rw [generatorProduct_add, generatorProduct_single]; ring
     | zero => rw [mul_zero]; exact Submodule.zero_mem _

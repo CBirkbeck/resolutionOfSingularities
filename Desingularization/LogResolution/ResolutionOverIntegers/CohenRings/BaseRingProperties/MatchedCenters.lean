@@ -27,6 +27,7 @@ variable {Λ κ : Type u} [CommRing Λ] [IsLocalRing Λ] [Field κ] [CharP κ p]
   (pu : (untiltSide hB bx h).HasCenters V) (pt : (tiltSide hB bx h).HasCenters V)
 
 include hB hAC in
+omit [FaithfulSMul Λ K] in
 theorem exists_untiltPoint_tiltPoint_of_corresponds {ju jt : D.S →+* WittVector p O} (hu : LiesOnChart V D.C ju)
     (hc : Corresponds V D.C ju ((WittVector.constantCoeff).comp jt)) :
     ∃ (P : UntiltPoint V Λ K t) (τP : TiltPoint V κ Kb), D.IsChartLift V P ju ∧
@@ -68,6 +69,7 @@ theorem untiltSide_exists_isCenter_of_one_not_mem : ∀ R' ∈ (untiltSide hB bx
   exact ⟨j, hj.2.1, hR', w, untiltSide_hasValuesOf_of_liesOver hB bx h hj hP, c⟩
 
 include hF1 pt in
+omit [FaithfulSMul Λ K] in
 theorem tiltSide_exists_isCenter_of_one_not_mem : ∀ R' ∈ (tiltSide hB bx h).blowupModel, (1 : Kb) ∉ (tiltSide hB bx h).boundaryIdeal R' →
     ∃ j, LiesOnChart V (tiltChart D.C) j ∧ (tiltSide hB bx h).IsCenter V j R' := by
   intro R' hR' h1

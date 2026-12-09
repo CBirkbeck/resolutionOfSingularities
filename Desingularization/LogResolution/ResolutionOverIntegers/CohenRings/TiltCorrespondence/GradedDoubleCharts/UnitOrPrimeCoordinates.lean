@@ -38,7 +38,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     apply hDD.2.1
     refine eq_of_mem_nonUnitsIn_iff (hDD.1 i) (hDD.1 i') fun a ha => ?_
     have := Set.ext_iff.1 hs a
-    simp only [Set.mem_setOf_eq] at this
+    simp only [Set.mem_ofPred_eq] at this
     exact ⟨fun h => (this.1 ⟨hAR ha, h⟩).2, fun h => (this.2 ⟨hAR ha, h⟩).2⟩
   have hprime : ∀ l ∈ zc₁.C.xs, IsUnitIn R₁ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc₁ l) ∨ IsPrimeElementIn R₁ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc₁ l) :=
     fun l hl =>

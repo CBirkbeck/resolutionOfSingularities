@@ -31,12 +31,12 @@ theorem exists_one_le_radicalIn_eq_unitMonomial (hQ : ∀ a, a ∈ C.Q ↔ ∀ i
   obtain ⟨m, hm⟩ := hall _ hs
   have h1 := ((hQ _).1 hm) i
   have h2 := ((hQ _).1 ha₀) i
-  simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul] at h1
+  simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same] at h1
   by_contra hc
   have : a₀ i = 0 := by omega
   rw [this, smul_zero] at h1; omega
 
-theorem exists_pow_eq_mul_unitMonomial (hQ : ∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a i) (hπR : πR ⊆ R) {a₀ : Fin C.r → ℤ}
+theorem exists_pow_eq_mul_unitMonomial (_ : ∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a i) (hπR : πR ⊆ R) {a₀ : Fin C.r → ℤ}
     (hrad : radicalIn R πR = radicalIn R {unitMonomial C.e a₀}) {f : K} (hf : f ∈ πR) :
     ∃ (m : ℕ) (c : K), c ∈ R ∧ f ^ m = c * unitMonomial C.e a₀ := by
   have : f ∈ radicalIn R πR := ⟨hπR hf, 1, by rw [pow_one]; exact Submodule.subset_span hf⟩
@@ -46,7 +46,7 @@ theorem exists_pow_eq_mul_unitMonomial (hQ : ∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a
   exact ⟨m, c, c.2, hc.symm⟩
 
 theorem pow_mem_spanIn_unitMonomial_of_mem (hQ : ∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a i) (hπR : πR ⊆ R) (γ : Fin C.r → ℤ)
-    (hγ : unitMonomial C.e γ ∈ R) : ∀ f ∈ πR, ∃ m : ℕ, f ^ m ∈ spanIn R {unitMonomial C.e γ} := by
+    (_ : unitMonomial C.e γ ∈ R) : ∀ f ∈ πR, ∃ m : ℕ, f ^ m ∈ spanIn R {unitMonomial C.e γ} := by
   obtain ⟨a₀, ha₀, hrad⟩ := exists_one_le_radicalIn_eq_unitMonomial C hQ
   intro f hf
   obtain ⟨m, c, hc, hfm⟩ := exists_pow_eq_mul_unitMonomial C hQ hπR hrad hf

@@ -11,7 +11,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 
 lemma mem_valuationSubring_iff {x : E} : x ∈ (NormedField.valuation (K := E)).valuationSubring ↔ ‖x‖ ≤ 1 := by
   rw [Valuation.mem_valuationSubring_iff, NormedField.valuation_apply, ← NNReal.coe_le_coe,
-    coe_nnnorm, NNReal.coe_one]
+    coe_nnNorm, NNReal.coe_one]
 
 lemma red_map_algebraMap {σ : Type} (G : MvPolynomial σ (NormedField.valuation (K := E)).valuationSubring) :
     Desingularization.NonarchimedeanAnalysis.IsReduction ((MvPolynomial.map (algebraMap _ E) G : MvPolynomial σ E) : MvPowerSeries σ E)
@@ -93,8 +93,8 @@ theorem isIntegral_X_of_monic_eval_eq_zero [CompleteSpace P] {K' : Subfield P} {
     intro m hm
     simp only [Polynomial.coeff_sub, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow,
       Polynomial.coeff_C]
-    rw [Finset.sum_eq_zero fun i hi => if_neg (by have := Finset.mem_range.1 hi; omega),
-      if_neg (by omega), sub_zero]
+    rw [Finset.sum_eq_zero fun i hi => ite_eq_right (by have := Finset.mem_range.1 hi; omega),
+      ite_eq_right (by omega), sub_zero]
   · simp only [p, Polynomial.eval₂_add, Polynomial.eval₂_sub, Polynomial.eval₂_X_pow,
       Polynomial.eval₂_finsetSum, Polynomial.eval₂_mul, Polynomial.eval₂_C]
     have hal : ∀ z : Cb, algebraMap Cb (MvPolynomial (Fin M) (Desingularization.NonarchimedeanAnalysis.NormResidueField K')) z = z := fun z => rfl

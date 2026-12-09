@@ -25,10 +25,10 @@ theorem mem_sharpClosure_of_nondegenerate_zero_with_params (c : μ → Ω) (hc :
   let ν' : (ρ ⊕ Σ m, Fin (S m).r) → Type := fun l => match l with
     | .inl l => ν l
     | .inr x => Fin ((S x.1).n x.2)
-  letI : ∀ l, Fintype (ν' l) := fun l => match l with
+  let : ∀ l, Fintype (ν' l) := fun l => match l with
     | .inl l => inferInstanceAs (Fintype (ν l))
     | .inr x => inferInstanceAs (Fintype (Fin ((S x.1).n x.2)))
-  letI : ∀ l, DecidableEq (ν' l) := fun l => match l with
+  let : ∀ l, DecidableEq (ν' l) := fun l => match l with
     | .inl l => inferInstanceAs (DecidableEq (ν l))
     | .inr x => inferInstanceAs (DecidableEq (Fin ((S x.1).n x.2)))
   let arg' : ∀ l, ν' l → ι ⊕ Σ m, Fin (S m).m := fun l => match l with
@@ -92,7 +92,7 @@ theorem mem_sharpClosure_of_simple_root_of_one_unknown {μ : Type} [Fintype μ] 
     (hi : ∀ v w : (Unit ⊕ Empty) → Ω, v (.inl ()) = z → directionalDeriv L.subtype (Sum.elim v c) (Sum.elim w 0) G = 0 →
       w (.inl ()) = 0) : z ∈ sharpClosure κ L :=
   mem_sharpClosure_of_nondegenerate_zero_with_params (ι := Unit) (ρ := Empty) (ν := fun _ => Empty) c hc (fun l => l.elim) (fun l => l.elim) (fun _ => G) (fun _ => z)
-    (fun _ => hz) (fun l => l.elim) (fun _ => h0 _ rfl) (fun u hu => funext fun _ => hi _ _ rfl (hu ())) ()
+    (fun _ => hz) (fun l => l.elim) (fun _ => h0 _ rfl) (fun _ hu => funext fun _ => hi _ _ rfl (hu ())) ()
 
 theorem mem_sharpClosure_of_mem {z : Ω} (hz : z ∈ L) : z ∈ sharpClosure κ L :=
   mem_sharpClosure_of_simple_root_of_one_unknown (μ := Empty) (fun m => m.elim) (fun m => m.elim) z (subset_closure hz) (X (.inl (.inl ())) - C ⟨z, hz⟩)

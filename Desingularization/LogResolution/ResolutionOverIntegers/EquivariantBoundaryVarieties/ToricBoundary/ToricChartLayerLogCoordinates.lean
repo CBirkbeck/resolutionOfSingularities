@@ -6,6 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_unitMonomial_eq_isUnitIn_mul_of_radicalIn_subset {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) {r : ℕ} (e : Fin r → Kˣ)
     (Q : AddSubmonoid (Fin r → ℤ)) (a₀ : Fin r → ℤ) (hmem : ∀ a ∈ Q, unitMonomial e a ∈ R)
     (hord : ∀ a ∈ Q, ∃ n : ℕ, n • a₀ - a ∈ Q) (hπ : πR ⊆ radicalIn R {unitMonomial e a₀}) :

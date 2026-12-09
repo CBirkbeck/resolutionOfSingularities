@@ -65,7 +65,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     unfold pullToExtension
     congr 1
     ext x
-    simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_exists, not_and]
+    simp only [Set.mem_image, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_exists, not_and]
     rintro y ⟨R₁, hR₁, hd, -⟩ -
     exact hne R₁ hR₁ hd
   rw [h0] at hf

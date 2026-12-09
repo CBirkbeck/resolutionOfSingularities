@@ -16,6 +16,7 @@ theorem mem_spanIn_singleton {R : Subalgebra k K} {a x : K} : x ∈ spanIn R {a}
   · rintro ⟨c, hc, rfl⟩
     exact ⟨⟨c, hc⟩, rfl⟩
 
+omit [IsScalarTower k K K'] in
 theorem algebraMap_mem_spanIn_pow_of_mem_span_pow {R₀ : Subalgebra k K} {Q : Subalgebra k K'} (hle : ∀ c ∈ R₀, algebraMap K K' c ∈ Q)
     {S : Set K} {g : K'} (hS : ∀ s ∈ S, algebraMap K K' s ∈ spanIn Q {g}) (n : ℕ) {x : K}
     (hx : x ∈ ((Submodule.span R₀ S) ^ n : Submodule R₀ K)) : algebraMap K K' x ∈ spanIn Q {g ^ n} := by
@@ -43,6 +44,7 @@ theorem algebraMap_mem_spanIn_pow_of_mem_span_pow {R₀ : Subalgebra k K} {Q : S
     · rw [map_add]
       exact Submodule.add_mem _ hy hz
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem mul_mem_spanIn_image {Q : Subalgebra k K'} {S₁ S₂ S₃ : Set K} (h : ∀ a ∈ S₁, ∀ b ∈ S₂, a * b ∈ S₃) {x y : K'}
     (hx : x ∈ spanIn Q (algebraMap K K' '' S₁)) (hy : y ∈ spanIn Q (algebraMap K K' '' S₂)) :
     x * y ∈ spanIn Q (algebraMap K K' '' S₃) := by
@@ -53,6 +55,7 @@ theorem mul_mem_spanIn_image {Q : Subalgebra k K'} {S₁ S₂ S₃ : Set K} (h :
   rintro _ ⟨_, ⟨a, ha, rfl⟩, _, ⟨b, hb, rfl⟩, rfl⟩
   exact ⟨a * b, h a ha b hb, map_mul _ _ _⟩
 
+omit [IsScalarTower k K K'] in
 theorem pow_mem_spanIn_image_span_pow {R₀ : Subalgebra k K} {Q : Subalgebra k K'} {S : Set K} {g : K'}
     (hg : g ∈ spanIn Q (algebraMap K K' '' S)) (n : ℕ) :
     g ^ n ∈ spanIn Q (algebraMap K K' '' (((Submodule.span R₀ S) ^ n : Submodule R₀ K) : Set K)) := by

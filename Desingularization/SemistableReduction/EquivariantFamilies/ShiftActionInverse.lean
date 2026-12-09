@@ -30,6 +30,7 @@ theorem algEquiv_symm_eq_shiftAction_neg (H : ShiftHypotheses Ch j r u) {b : Des
   simp only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, IntermediateField.coe_val] at e3
   rw [e3, AlgEquiv.symm_apply_apply]
 
+omit [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)] in
 theorem algEquiv_symm_comp_val_eq (H : ShiftHypotheses Ch j r u) {s : Desingularization.AbsorbingWords.RealHahnSeries κ} (hs : ‖s‖ ≤ 1) (g : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ)
     (hgsK : ∀ x : (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)),
       g.symm x = shiftAction (C := Ch) (j := j) (r := r) (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)).val s x)

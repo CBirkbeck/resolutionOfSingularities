@@ -7,6 +7,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A : LocalizedFrame k}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballSup_eq_of_isLogRefinement (C : NormCalculus k) {s s' : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (hs' : A.IsStable s') (hLR : IsLogRefinement A.F s s')
     {w : A.Point} (hw : w ∈ A.F.tube A.space) {R y : Subalgebra k A.K} (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s') (hwR : w.HasCenter R)
     (hy : y ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) (hgy : Desingularization.LogRegularModels.IsLogRegular A.uniformizerIdeal y) (hd : Desingularization.LogRegularModels.Dominates R y) :
@@ -17,6 +18,7 @@ theorem ballSup_eq_of_isLogRefinement (C : NormCalculus k) {s s' : Desingulariza
   obtain ⟨hgR, -, hJ⟩ := C.lb.good A.pp hs.1 hs'.1 hw hCy hCR hgy hLogBlowupPoint
   exact ⟨⟨y, hCy, hgy⟩, hgR, fun J hJ' r h0 h1 => (hJ J hJ').2 r h0 h1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballSup_mulIdeal_powIdeal (L : LocalAlgebraInputs k) (C : NormCalculus k) (FC : FamilyResults k) {s W g₂ : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) (hW : A.IsStable W)
     (h2 : A.IsStable g₂) {w : A.Point} (hw : w ∈ A.F.tube A.space) (hG : IsLogRegularAtCenterOnBlowup A.F s w) (hse2 : A.ModelBoundsTaylorNorm s g₂ w) (E ν : ℕ) {r : ℝ}
     (h0 : 0 ≤ r) (h1 : r ≤ 1) :

@@ -20,6 +20,7 @@ namespace ModelsOfBirational
 section
 variable {S S' : Scheme.{u}} [IsIntegral S] [IsIntegral S'] (f : S' ⟶ S) (U : S.Opens)
 
+omit [IsIntegral S] [IsIntegral S'] in
 theorem exists_mem_preimage_base_eq [IsIso (f ∣_ U)] (y : S) (hy : y ∈ U) : ∃ x : S', x ∈ f ⁻¹ᵁ U ∧ f.base x = y := by
   obtain ⟨x, hx⟩ := (f ∣_ U).surjective ⟨y, hy⟩
   refine ⟨x.1, x.2, ?_⟩
@@ -82,6 +83,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S S' : Scheme.{u}} [I
 
 noncomputable def functionFieldEquiv : S.functionField ≃+* S'.functionField := (asIso (Desingularization.SemistableReduction.SchemeModels.ModelsOfBirational.functionFieldMap f U hU)).commRingCatIsoToRingEquiv
 
+omit [IsProper f] in
 theorem functionFieldEquiv_apply (a : S.functionField) : Desingularization.SemistableReduction.SchemeModels.ModelsOfBirational.functionFieldEquiv f U hU a = (Desingularization.SemistableReduction.SchemeModels.ModelsOfBirational.functionFieldMap f U hU).hom a := rfl
 
 noncomputable def modelOfBirational : Desingularization.SemistableReduction.SchemeModels.FunctionFieldModel S' k K where

@@ -39,7 +39,7 @@ theorem exists_isUnitBallPoint_of_tubeUnit (π : IdealSheaf kb Kb) (W : PointSpa
   · intro f hf
     have := (hb f hf).2
     unfold TiltPoint.seminorm at this
-    rwa [dif_pos (h f.2)] at this
+    rwa [dite_eq_left (h f.2)] at this
   · intro f
     exact hclose f.1 (hR f.2) (h f.2) f.2
   · intro f hf

@@ -13,6 +13,7 @@ section
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
 variable (h : ComponentSetting p K) [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH]
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem exists_finite_generators_componentPreimage_of_le {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hAW : spec A ⊆ h.Wa) (hAO : A ≤ h.O)
     {MM : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} (hMM : IsCoherentIdeal h.FH.X MM) :
     ∃ S : Set K, S.Finite ∧ S ⊆ A ∧ (∃ f ∈ S, f ≠ 0) ∧
@@ -81,7 +82,7 @@ theorem exists_finite_generators_componentPreimage_of_le {A : Subalgebra (Desing
         exact ⟨hx, fun h' => absurd h' hRO⟩
     rw [hpre]
     have h1 : (1 : K) ∈ spanIn R (L ∪ Gm) := by
-      obtain ⟨x, hxR, hxO⟩ := SetLike.not_le_iff_exists.1 hRO
+      obtain ⟨x, hxR, hxO⟩ := IsConcreteLE.not_le_iff_exists.1 hRO
       obtain ⟨a, ha, b, hbA, hbu, rfl⟩ := (hb.spec_iff.1 hRA).2.2 x hxR
       have hbO : b ∈ h.O := hAO hbA
       have hρb : h.ρ ⟨b, hbO⟩ = 0 := by
@@ -105,6 +106,7 @@ theorem exists_finite_generators_componentPreimage_of_le {A : Subalgebra (Desing
       exact hm
     · exact CompositeValuationRing.spanIn_subset_of_subset hsubR
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem componentPreimage_eq_spanIn_one_of_not_le {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hAO : ¬ A ≤ h.O) (j : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH) :
     ∀ R ∈ spec A, componentPreimage h.O h.ρ j R = spanIn R {1} := by
   intro R hRA

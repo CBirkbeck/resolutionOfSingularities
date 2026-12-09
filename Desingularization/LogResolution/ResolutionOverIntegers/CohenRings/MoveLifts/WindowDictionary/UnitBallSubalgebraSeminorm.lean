@@ -167,9 +167,9 @@ theorem seminorm_eq_of_isRestriction {ι : K →ₐ[Λ] K'} {P' : UntiltPoint Vp
   unfold UntiltPoint.seminorm
   by_cases hf : f ∈ P.R
   · have hf' : ι f ∈ P'.R := by rw [hR] at hf; exact hf
-    rw [dif_pos hf, dif_pos hf', hη f hf hf', untiltFieldNorm_cast hξ]
+    rw [dite_eq_left hf, dite_eq_left hf', hη f hf hf', untiltFieldNorm_cast hξ]
   · have hf' : ι f ∉ P'.R := fun h' => hf (by rw [hR]; exact h')
-    rw [dif_neg hf, dif_neg hf']
+    rw [dite_eq_right hf, dite_eq_right hf']
 
 theorem isCenter_of_dominates {P : UntiltPoint Vp Λ K t} {R₀ R₁ : Subalgebra Λ K} (h : IsCenter P R₀) (hd : Dominates R₀ R₁) :
     IsCenter P R₁ := by
@@ -274,7 +274,7 @@ theorem extendedIdealNormEqRestriction_of_chartAxioms (p : ℕ) [Fact p.Prime] (
     refine ⟨hmem ⟨a, ha⟩, ?_⟩
     obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (D.ι ⟨a, ha⟩)
     unfold UntiltPoint.seminorm
-    rw [dif_pos (hmem ⟨a, ha⟩)]
+    rw [dite_eq_left (hmem ⟨a, ha⟩)]
     have e := hη ⟨a, ha⟩ s hs
     simp only at e
     rw [e]

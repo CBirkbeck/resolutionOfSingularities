@@ -47,7 +47,7 @@ theorem includeMonoidAlgebra_single_one_mul (a b : Q') : includeMonoidAlgebra T 
 
 theorem includeMonoidAlgebra_single_eq_mul_includeChart (q : Q') (c : ULiftInt.{u}) : includeMonoidAlgebra T hQ (AddMonoidAlgebra.single q c) =
     includeMonoidAlgebra T hQ (AddMonoidAlgebra.single q 1) * includeChart T hQ (monoidAlgebraLift (monomialHom T) (AddMonoidAlgebra.single 0 c)) := by
-  letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (AddSubmonoid.inclusion hQ)
+  let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (AddSubmonoid.inclusion hQ)
   have e1 : (AddMonoidAlgebra.single q c : AddMonoidAlgebra ULiftInt.{u} Q') = AddMonoidAlgebra.single q 1 *
       algebraMap (AddMonoidAlgebra ULiftInt.{u} Q) (AddMonoidAlgebra ULiftInt.{u} Q') (AddMonoidAlgebra.single 0 c) := by
     show _ = AddMonoidAlgebra.single q 1 * AddMonoidAlgebra.mapDomain (AddSubmonoid.inclusion hQ) (AddMonoidAlgebra.single 0 c)
@@ -98,7 +98,6 @@ theorem hasBoundaryDenominator_includeMonoidAlgebra (m : AddMonoidAlgebra ULiftI
 
 theorem hasBoundaryDenominator (x : ToricTensor T hQ) : HasBoundaryDenominator T hQ x := by
   induction x using toricTensor_induction_on T hQ with
-  | h0 => exact ⟨0, 0, by rw [mul_zero, map_zero]⟩
   | hadd x y hx hy => exact hasBoundaryDenominator_add T hQ hx hy
   | hm m a => exact hasBoundaryDenominator_mul T hQ (hasBoundaryDenominator_includeMonoidAlgebra T hQ m) (hasBoundaryDenominator_includeChart T hQ a)
 

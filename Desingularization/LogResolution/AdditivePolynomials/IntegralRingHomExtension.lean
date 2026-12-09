@@ -6,7 +6,7 @@ theorem exists_ringHom_comp_eq_of_isIntegral {A B Ω : Type*} [CommRing A] [Comm
     (φ : A →+* B) (hinj : Function.Injective φ) (hint : φ.IsIntegral) (f : A →+* Ω) :
     ∃ g : B →+* Ω, g.comp φ = f := by
   classical
-  letI := φ.toAlgebra
+  let := φ.toAlgebra
   have : Algebra.IsIntegral A B := ⟨fun x => hint x⟩
   have : (RingHom.ker f).IsPrime := RingHom.ker_isPrime f
   obtain ⟨Q, -, hQ, hQp⟩ := Ideal.exists_ideal_over_prime_of_isIntegral (RingHom.ker f) (⊥ : Ideal B)
@@ -28,8 +28,8 @@ theorem exists_ringHom_comp_eq_of_isIntegral {A B Ω : Type*} [CommRing A] [Comm
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective z
     rw [Ideal.Quotient.eq_zero_iff_mem, hQp']
     exact hz
-  letI : Algebra (A ⧸ Q.comap φ) (B ⧸ Q) := φb.toAlgebra
-  letI : Algebra (A ⧸ Q.comap φ) Ω := fb.toAlgebra
+  let : Algebra (A ⧸ Q.comap φ) (B ⧸ Q) := φb.toAlgebra
+  let : Algebra (A ⧸ Q.comap φ) Ω := fb.toAlgebra
   have : Module.IsTorsionFree (A ⧸ Q.comap φ) (B ⧸ Q) :=
     (Module.isTorsionFree_iff_algebraMap_injective).2 hφb
   have : Module.IsTorsionFree (A ⧸ Q.comap φ) Ω :=

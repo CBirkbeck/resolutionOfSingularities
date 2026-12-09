@@ -99,11 +99,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have e : 2 * (1 / (16 * ((n₁ : ℝ) * r₀))) = 1 / (8 * ((n₁ : ℝ) * r₀)) := by field_simp; ring
     rw [e]; apply neg_lt_neg
     exact one_div_lt_one_div_of_lt (by positivity) (by linarith)
-  · rw [← Real.exp_nat_mul]; apply Real.exp_lt_exp.2
+  · rw [← Real.exp_natCast_mul]; apply Real.exp_lt_exp.2
     have e : (n₁ : ℝ) * -(1 / (4 * ((n₁ : ℝ) * r₀))) = -(1 / (4 * (r₀ : ℝ))) := by field_simp
     rw [e]; apply neg_lt_neg
     exact one_div_lt_one_div_of_lt (by positivity) (by linarith)
-  · rw [← Real.exp_nat_mul]; apply Real.exp_lt_exp.2
+  · rw [← Real.exp_natCast_mul]; apply Real.exp_lt_exp.2
     have e : ((2 * r₀ : ℕ) : ℝ) * -(1 / (3 * (r₀ : ℝ))) = -(2 / 3) := by push_cast; field_simp
     rw [e]; norm_num
 
@@ -127,7 +127,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm idealNorm
   congr 1
   ext t
-  simp only [Set.mem_setOf_eq, isCenter_iff_isCenteredAt_of_liesOver V h, h.2]
+  simp only [Set.mem_ofPred_eq, isCenter_iff_isCenteredAt_of_liesOver V h, h.2]
 
 end
 

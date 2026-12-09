@@ -115,6 +115,7 @@ theorem isUnit_of_not_mem_of_isCenter {n : ℕ} {π₀ : O} {h : MvPowerSeries (
   rw [← hg, he, map_add, map_mul, Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _),
     zero_mul, add_zero]
   exact hw.map _
+omit [CharP O p] [PerfectRing O p] in
 theorem exists_mul_sub_teichmuller_pow_mem_span {n : ℕ} {π₀ : O} {h : MvPowerSeries (Fin n) (WittVector p O)}
     (B : Subalgebra Λ K) (q : Ideal B) (hq : q.IsPrime)
     (θ : B →+* MvPowerSeries (Fin n) (WittVector p O) ⧸ Ideal.span {distinguishedPowerSeries π₀ h}) (hu : ∀ s : B, s ∉ q → IsUnit (θ s))
@@ -170,7 +171,7 @@ theorem sub_mem_span_untiltGenerator_of_readsThroughBallPoint (hCy : UntiltField
   have hx1 : untiltNorm Vp X.ξ (j c.C.monomial) < 1 := by
     obtain ⟨hm, e2⟩ := hL.2.2 _ _ hxι
     unfold UntiltPoint.seminorm at hlt
-    rw [dif_pos (show ((∏ i, c.xA i ^ c.C.α i : c.A) : K) ∈ X.R from hm)] at hlt
+    rw [dite_eq_left (show ((∏ i, c.xA i ^ c.C.α i : c.A) : K) ∈ X.R from hm)] at hlt
     have e3 : untiltFieldNorm Vp X.ξ (X.η ⟨_, hm⟩) = untiltNorm Vp X.ξ (j c.C.monomial) := by rw [← e2, h6, h1]
     rw [← e3]; exact_mod_cast hlt
   have hDefiningEqZero : G (c.C.definingEquation p) = 0 := by simp only [G, RingHom.comp_apply, hF, map_zero]
@@ -233,8 +234,8 @@ theorem blowupBallContainsScaledBall_of_frobeniusLiftBase {Λ K : Type u} [CommR
     exists_ballPresentation_of_inBall_mul Vp t F hPt hM hAC hCy V V' I hMW hS hI hCo hO P hP ρ hρ hconst r0 hr0pos hr0le Q hQ
   obtain ⟨q, hq, rfl⟩ := hR'B
   have hu := isUnit_of_not_mem_of_isCenter hv B θ P hΦP rPB q hcR'
-  haveI := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp P.ξ P.dist).2.1
-  haveI := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp Q.ξ Q.dist).2.1
+  have := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp P.ξ P.dist).2.1
+  have := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp Q.ξ Q.dist).2.1
   have hPξ' : Ideal.span {P.ξ} = Ideal.span {Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.ChartSchwarzLemma.constantCoeffAlgHom n (distinguishedPowerSeries π₀ (rescaleByTeichmuller r h))} := hΦP
   have hΦPm : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.ChartSchwarzLemma.constantCoeffAlgHom n (distinguishedPowerSeries π₀ (rescaleByTeichmuller r h)) ∈ Ideal.span {P.ξ} := by
     rw [hPξ']; exact Ideal.mem_span_singleton_self _
@@ -380,7 +381,7 @@ theorem blowupBallContainsScaledBall_of_frobeniusLiftBase {Λ K : Type u} [CommR
     by_cases h0 : untiltNorm Vp (jQ (c'.C.definingEquation p)) (jP (c'.C.logFactor i)) = 0
     · rw [h0, zero_mul, zero_div]; positivity
     · rw [mul_div_cancel_left₀ _ h0]; exact hle
-  exact ⟨c', jP, jQ, τP, τQ, hChartLiftP, hLQ, hIsNear, by simp only [if_true]; exact lt_of_le_of_lt hdV hrad1⟩
+  exact ⟨c', jP, jQ, τP, τQ, hChartLiftP, hLQ, hIsNear, by simp only [ite_true]; exact lt_of_le_of_lt hdV hrad1⟩
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TeichmullerApproximation
 

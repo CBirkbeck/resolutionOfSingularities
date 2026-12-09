@@ -332,7 +332,7 @@ theorem exists_chart_hasDominantMonomialTaylorExpansion_of_isRamifiedCase [IsAlg
         have h2 : w (mo (ta k)) < 1 := by
           show w ((σ.U - c) ^ (k : ℤ) * ∏ i, Sp.boundary p w i ^ Mx k i) < 1
           rw [zpow_natCast, map_mul, map_pow]
-          exact mul_lt_one_of_nonneg_of_lt_one_left zero_le (pow_lt_one₀ zero_le hU1 hne) hb1
+          exact (mul_le_of_le_one_right zero_le hb1).trans_lt (pow_lt_one₀ zero_le hU1 hne)
         rw [h1] at h2; exact lt_irrefl _ h2
       subst hk0'
       have hMx : Mx 0 = 0 := by

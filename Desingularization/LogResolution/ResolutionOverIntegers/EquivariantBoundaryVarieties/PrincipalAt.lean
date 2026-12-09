@@ -5,10 +5,12 @@ open scoped Pointwise
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem idealMul_comm (I J : IdealSheaf k K) : idealMul I J = idealMul J I := by
   funext R; unfold idealMul; congr 1; ext f
   constructor <;> rintro ⟨a, ha, b, hb, rfl⟩ <;> exact ⟨b, hb, a, ha, mul_comm _ _⟩
 
+omit [FaithfulSMul k K] in
 theorem isPrincipalAt_of_span_eq_singleton {X : IdealSheaf k K} {R : Subalgebra k K} {T : Set K} (hT : X R = spanIn R T) {a : K}
     (h : span R (X R) = span R {a}) : IsPrincipalAt X R := by
   refine ⟨a, ?_⟩
@@ -17,10 +19,12 @@ theorem isPrincipalAt_of_span_eq_singleton {X : IdealSheaf k K} {R : Subalgebra 
   rw [span_eq] at h
   rw [h]
 
+omit [FaithfulSMul k K] in
 theorem span_eq_singleton_of_eq_spanIn {X : IdealSheaf k K} {R : Subalgebra k K} {a : K} (h : X R = spanIn R {a}) :
     span R (X R) = span R {a} := by
   rw [h]; unfold spanIn; rw [span_eq]
 
+omit [FaithfulSMul k K] in
 theorem isPrincipalAt_idealMul {X Y : IdealSheaf k K} {R : Subalgebra k K} (hX : IsPrincipalAt X R) (hY : IsPrincipalAt Y R) :
     IsPrincipalAt (idealMul X Y) R := by
   obtain ⟨a, ha⟩ := hX; obtain ⟨b, hb⟩ := hY
@@ -28,6 +32,7 @@ theorem isPrincipalAt_idealMul {X Y : IdealSheaf k K} {R : Subalgebra k K} (hX :
   rw [span_eq_singleton_of_eq_spanIn ha, span_eq_singleton_of_eq_spanIn hb, span_mul_span, Set.singleton_mul_singleton] at e
   exact isPrincipalAt_of_span_eq_singleton rfl e
 
+omit [FaithfulSMul k K] in
 theorem isPrincipalAt_idealPow {X : IdealSheaf k K} {R : Subalgebra k K} (hX : IsPrincipalAt X R) (n : ℕ) :
     IsPrincipalAt (idealPow X n) R := by
   obtain ⟨a, ha⟩ := hX
@@ -68,6 +73,7 @@ theorem mul_mem_nonUnitsIn (hB : ChartAxioms k) {O : Subalgebra k K} (hL : IsLoc
   rw [← hB.nonU_add hL]
   exact smul_mem (span O (nonUnitsIn O)) (⟨a, ha⟩ : O) (subset_span hb)
 
+omit [FaithfulSMul k K] in
 theorem one_not_mem_nonUnitsIn {O : Subalgebra k K} : (1 : K) ∉ nonUnitsIn O :=
   fun h => h.2 ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 

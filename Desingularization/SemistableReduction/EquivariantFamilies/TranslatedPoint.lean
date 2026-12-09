@@ -89,7 +89,7 @@ variable {C} {hS : Charts.ExistsUniquePointOfCoordinates k Ω (FormalFlows.normV
 
 theorem isTranslatedPoint_translatedPoint {j : Fin C.c} {b : Ω} (hb : ‖b‖ < 1) : IsTranslatedPoint C j b (translatedPoint C hS j b) := by
   unfold translatedPoint
-  rw [dif_pos hb]
+  rw [dite_eq_left hb]
   exact (existsUnique_isTranslatedPoint C hS j hb).exists.choose_spec
 
 theorem eq_translatedPoint_of_isTranslatedPoint {j : Fin C.c} {b : Ω} (hb : ‖b‖ < 1) {Q : C.R →ₐ[k] Ω} (hQ : IsTranslatedPoint C j b Q) :

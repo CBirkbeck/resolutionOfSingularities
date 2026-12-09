@@ -94,7 +94,7 @@ theorem exists_pow_mem_range_of_isIntegral_of_approx (hK : ∀ c : K, ‖algebra
     (happrox : ∀ ε > (0 : ℝ), ∃ a : H, (∃ e : ℕ, a ^ p ^ e ∈ (algebraMap K H).range) ∧
       ‖c - a‖ < ε) : ∃ e : ℕ, c ^ p ^ e ∈ (algebraMap K H).range := by
   have hp := (Fact.out : p.Prime)
-  haveI : CharP H p := charP_of_injective_algebraMap (algebraMap K H).injective p
+  have : CharP H p := charP_of_injective_algebraMap (algebraMap K H).injective p
   obtain ⟨n, g, hgs, hgf⟩ := exists_separable_of_irreducible p (minpoly.irreducible hc) hp.ne_zero
   set d := c ^ p ^ n with hd
   have hdg : aeval d g = 0 := by

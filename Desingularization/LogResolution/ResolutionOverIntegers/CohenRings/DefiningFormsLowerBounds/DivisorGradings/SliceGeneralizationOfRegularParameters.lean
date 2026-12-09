@@ -50,7 +50,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.sliceSncGeneralization_of_regularSystemOfParametersOpen (hM : ModelProperties Λ) (hRsp : RegularSystemOfParametersOpen Λ) : SliceSncGeneralization Λ p κ red s t φ := by
   intro hFrobeniusLiftBase
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase; haveI := hFrobeniusLiftBase.isDomain; haveI := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase; haveI := hFrobeniusLiftBase.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase; have := hFrobeniusLiftBase.isDomain; have := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase; have := hFrobeniusLiftBase.charZero
   intro D P x hx R hR hxR hRη h1 hsnc
   have hmod : D.Hp.F.IsBlowupModel D.blowupSpace := hM.isModel_blowup (hM.self D.Hp.F).1 D.q
   have hV : IsNormalVariety D.blowupSpace := (hM.var hmod).1
@@ -67,10 +67,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have : IsNoetherianRing (imageInResidueField P.η P.ρ R) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorSlice.isNoetherianRing_imageInResidueField P.η P.ρ hRη
   obtain ⟨⟨C, hS⟩, -⟩ := hsnc
   have : IsRegularLocalRing (imageInResidueField P.η P.ρ x) :=
-    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS)) (MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS) (MonomialDegreeIdeal.span_maximalIdealGenerators C hS) C.dim
+    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS)) (MonomialDegreeIdeal.span_maximalIdealGenerators C hS) C.dim
   obtain ⟨⟨Cx, hSx⟩, -⟩ := D.snc x hx
   have : IsRegularLocalRing x :=
-    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators Cx (MonomialDegreeIdeal.boundaryEquation_mem Cx hSx)) (MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal Cx hSx) (MonomialDegreeIdeal.span_maximalIdealGenerators Cx hSx) Cx.dim
+    MonomialDegreeIdeal.isRegularLocalRing (MonomialDegreeIdeal.maximalIdealGenerators Cx (MonomialDegreeIdeal.boundaryEquation_mem Cx hSx)) (MonomialDegreeIdeal.span_maximalIdealGenerators Cx hSx) Cx.dim
   obtain ⟨c, g, hgspan, hind⟩ := ker_generated_by_part_of_regular_system_of_parameters x (imageInResidueField P.η P.ρ x) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorSlice.residueOnImage P.η P.ρ hxη).toRingHom (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorSlice.residueOnImage_surjective P.η P.ρ hxη)
   have hgm : ∀ k, g k ∈ maximalIdeal x := fun k =>
     MaximalIdealSquare.ker_le_maximalIdeal_of_surjective _ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorSlice.residueOnImage_surjective P.η P.ρ hxη) (hgspan ▸ Ideal.subset_span ⟨k, rfl⟩)

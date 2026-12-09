@@ -23,6 +23,7 @@ lemma isAdditive_coordinateChangeInv (d : Fin s → ℕ) (x : Fin s → κ) (l�
   · exact isAdditive_C_mul (isAdditive_X _) _
   · exact isAdditive_sub (isAdditive_X _) (isAdditive_C_mul (isAdditive_X_pow_prime_pow (p := p) _ _) _)
 
+omit [CharP κ p] hp in
 lemma aeval_coordinateChange_coordinateChangeInv (d : Fin s → ℕ) (x : Fin s → κ) (l₀ : Fin s) (h0 : x l₀ ≠ 0) (i : Fin s) :
     aeval (coordinateChange p d x l₀) (coordinateChangeInv p d x l₀ i) = X i := by
   have hinv : ∀ q : ℕ, (C (x l₀)⁻¹ : MvPolynomial (Fin s) κ) ^ q * C (x l₀) ^ q = 1 := by
@@ -33,21 +34,22 @@ lemma aeval_coordinateChange_coordinateChangeInv (d : Fin s → ℕ) (x : Fin s 
   · subst hi
     simp only [map_mul, aeval_C, aeval_X, algebraMap_eq, hl₀]
     rw [← mul_assoc, ← C_mul, inv_mul_cancel₀ h0, C_1, one_mul]
-  · simp only [map_sub, map_mul, map_pow, aeval_C, aeval_X, algebraMap_eq, hl₀, C_mul, C_pow]
-    simp only [coordinateChange, if_neg hi, zero_add]
+  · simp only [map_sub, map_mul, map_pow, aeval_C, aeval_X, algebraMap_eq, hl₀]
+    simp only [coordinateChange, ite_eq_right hi]
     linear_combination (-(C (x i) * X l₀ ^ p ^ (d l₀ - d i))) * hinv (p ^ (d l₀ - d i))
 
+omit [CharP κ p] hp in
 lemma aeval_coordinateChangeInv_coordinateChange (d : Fin s → ℕ) (x : Fin s → κ) (l₀ : Fin s) (h0 : x l₀ ≠ 0) (i : Fin s) :
     aeval (coordinateChangeInv p d x l₀) (coordinateChange p d x l₀ i) = X i := by
   have hc : coordinateChangeInv p d x l₀ l₀ = C (x l₀)⁻¹ * X l₀ := by simp [coordinateChangeInv]
   unfold coordinateChange
   split_ifs with hi
   · subst hi
-    simp only [map_add, map_zero, map_mul, map_pow, aeval_C, aeval_X, algebraMap_eq, hc,
+    simp only [map_mul, aeval_C, aeval_X, algebraMap_eq, hc,
       Nat.sub_self, pow_zero, pow_one, zero_add]
     rw [← mul_assoc, ← C_mul, mul_inv_cancel₀ h0, C_1, one_mul]
   · simp only [map_add, map_mul, map_pow, aeval_C, aeval_X, algebraMap_eq, hc]
-    simp only [coordinateChangeInv, if_neg hi, C_mul, C_pow]
+    simp only [coordinateChangeInv, ite_eq_right hi, C_mul, C_pow]
     ring
 
 variable (p) in
@@ -58,6 +60,7 @@ noncomputable def additiveComponent (p : ℕ) (d : Fin s → ℕ) (α : Fin s �
     (t : MvPolynomial (Fin s) κ) : MvPolynomial (Fin s) κ :=
   ∑ i ∈ Finset.range (d l + 1), C (α l i) * t ^ p ^ i
 
+omit [CharP κ p] hp in
 lemma evalAdditivePolynomial_eq_sum_additiveComponent (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (y : Fin s → MvPolynomial (Fin s) κ) :
     evalAdditivePolynomial p d α y = ∑ l, additiveComponent p d α l (y l) := by
   simp [evalAdditivePolynomial, additiveComponent, algebraMap_eq]
@@ -68,6 +71,7 @@ lemma additiveComponent_add (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (l :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [add_pow_char_pow, mul_add]
 
+omit [CharP κ p] in
 lemma additiveComponent_zero (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (l : Fin s) : additiveComponent p d α l 0 = 0 := by
   simp [additiveComponent, zero_pow (pow_ne_zero _ hp.out.ne_zero)]
 
@@ -77,6 +81,7 @@ lemma sum_range_eq_sum_range_add_of_eq_zero {M : Type*} [AddCommMonoid M] (e n :
   rw [Finset.sum_range_add, Finset.sum_eq_zero (fun k hk => hg0 k (Finset.mem_range.1 hk)), zero_add]
   exact Finset.sum_congr rfl fun i _ => (hg i).symm
 
+omit [CharP κ p] in
 lemma additiveComponent_C_mul_X_pow (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (x : Fin s → κ) (l₀ l : Fin s)
     (hmax : x l ≠ 0 → d l ≤ d l₀) :
     additiveComponent p d α l (C (x l) * X l₀ ^ p ^ (d l₀ - d l)) = ∑ k ∈ Finset.range (d l₀ + 1),
@@ -90,17 +95,18 @@ lemma additiveComponent_C_mul_X_pow (d : Fin s → ℕ) (α : Fin s → ℕ → 
     have he : d l₀ + 1 = (d l₀ - d l) + (d l + 1) := by omega
     rw [he, additiveComponent]
     apply sum_range_eq_sum_range_add_of_eq_zero
-    · intro k hk; rw [if_neg (by omega), C_0, zero_mul]
+    · intro k hk; rw [ite_eq_right (by omega), C_0, zero_mul]
     · intro i
-      rw [if_pos (by omega), Nat.add_sub_cancel_left, mul_pow, ← pow_mul, ← pow_add, C_mul, C_pow]
+      rw [ite_eq_left (by omega), Nat.add_sub_cancel_left, mul_pow, ← pow_mul, ← pow_add, C_mul, C_pow]
       ring
 
+omit [CharP κ p] in
 lemma pivotCoeff_eq_zero_of_sum_eq_zero (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (x : Fin s → κ) (l₀ : Fin s)
     (hmax : ∀ l, x l ≠ 0 → d l ≤ d l₀) (hiso : ∑ l, α l (d l) * x l ^ p ^ d l = 0) :
     pivotCoeff p d α x l₀ (d l₀) = 0 := by
   rw [← hiso, pivotCoeff]
   refine Finset.sum_congr rfl fun l _ => ?_
-  rw [if_pos (Nat.sub_le _ _)]
+  rw [ite_eq_left (Nat.sub_le _ _)]
   by_cases hx : x l = 0
   · simp [hx, zero_pow (pow_ne_zero _ hp.out.ne_zero)]
   · rw [Nat.sub_sub_self (hmax l hx)]
@@ -110,7 +116,7 @@ lemma sum_eq_sum_ite_add {M : Type*} [AddCommMonoid M] (l₀ : Fin s) (f : Fin s
   have : ∀ l, f l = (if l = l₀ then 0 else f l) + (if l = l₀ then f l₀ else 0) := by
     intro l; split_ifs with h <;> simp [h]
   conv_lhs => rw [Finset.sum_congr rfl fun l _ => this l]
-  rw [Finset.sum_add_distrib, Finset.sum_ite_eq' Finset.univ l₀, if_pos (Finset.mem_univ _)]
+  rw [Finset.sum_add_distrib, Finset.sum_ite_eq' Finset.univ l₀, ite_eq_left (Finset.mem_univ _)]
 
 noncomputable def reducedDegrees (d : Fin s → ℕ) (l₀ : Fin s) : Fin s → ℕ := fun l => if l = l₀ then d l₀ - 1 else d l
 
@@ -132,7 +138,7 @@ lemma evalAdditivePolynomial_coordinateChange (d : Fin s → ℕ) (α : Fin s �
   · rw [Finset.sum_congr rfl fun l _ => additiveComponent_C_mul_X_pow d α x l₀ l (hmax l), Finset.sum_comm]
     simp only [← Finset.sum_mul, ← map_sum]
     have hb := pivotCoeff_eq_zero_of_sum_eq_zero d α x l₀ hmax hiso
-    simp only [additiveComponent, reducedDegrees, reducedCoeffs, if_true]
+    simp only [additiveComponent, reducedDegrees, reducedCoeffs, ite_true]
     change ∑ k ∈ Finset.range (d l₀ + 1), C (pivotCoeff p d α x l₀ k) * X l₀ ^ p ^ k = _
     rcases Nat.eq_zero_or_pos (d l₀) with h0 | h0
     · rw [h0]

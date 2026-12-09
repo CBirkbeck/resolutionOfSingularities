@@ -27,14 +27,17 @@ lemma fiberAt_sum_extendVars_mul_eq_sum_smul (hj : j ≤ n) {x : Fin j → P} (h
   intro s _
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_mul hx (hc s) (hasBoundedCoeffs_fiberCoeff_of_hasBoundedCoeffs hj (hG s) I)]
 
+omit [CompleteSpace P] in
 lemma norm_coeff_fiberAt_le (hj : j ≤ n) {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F)
     (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : ‖coeff I (restrictFiberAt hj x F)‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm F := by
   rw [coeff_fiberAt_eq_evalTsum_fiberCoeff]
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm (fun m => (hx m).le) _ (hasBoundedCoeffs_fiberCoeff_of_hasBoundedCoeffs hj hF I)).trans (supNorm_fiberCoeff_le_supNorm hj hF I)
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_fiberAt_of_hasBoundedCoeffs (hj : j ≤ n) {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (restrictFiberAt hj x F) := ⟨_, norm_coeff_fiberAt_le hj hx hF⟩
 
+omit [CompleteSpace P] in
 lemma supNorm_fiberAt_le_supNorm (hj : j ≤ n) {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) :
     Desingularization.NonarchimedeanAnalysis.supNorm (restrictFiberAt hj x F) ≤ Desingularization.NonarchimedeanAnalysis.supNorm F :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg F) (norm_coeff_fiberAt_le hj hx hF)
@@ -44,6 +47,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalMonomial_const_mul (c : P) (u : Fin j → P) (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => c * u m) I = c ^ I.degree * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval u I := by
   classical
@@ -52,7 +56,7 @@ lemma evalMonomial_const_mul (c : P) (u : Fin j → P) (I : Fin j →₀ ℕ) :
 
 lemma exists_pos_lt_one_lt_mul_pow {c a : ℝ} (hca : a < c) (d : ℕ) : ∃ r : ℝ, 0 < r ∧ r < 1 ∧ a < c * r ^ d := by
   by_contra h
-  push_neg at h
+  push Not at h
   exact absurd (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.le_of_forall_mul_pow_le (n := d) fun r h0 h1 => h r h0 h1) (not_le.2 hca)
 
 lemma exists_mem_polydisc_supNorm_sub_lt_norm_eval (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
@@ -61,7 +65,7 @@ lemma exists_mem_polydisc_supNorm_sub_lt_norm_eval (honto : ∀ r : ℝ, 0 ≤ r
   classical
   by_cases hs : Desingularization.NonarchimedeanAnalysis.supNorm g - ε < 0
   · exact ⟨0, fun m => by simp, hs.trans_le (norm_nonneg _)⟩
-  push_neg at hs
+  push Not at hs
   set s := Desingularization.NonarchimedeanAnalysis.supNorm g with hsdef
   have hs0 : 0 < s := by linarith
   obtain ⟨I0, hI0⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_norm_coeff_of_lt_supNorm hg (c := s - ε / 2) (by linarith)
@@ -91,13 +95,13 @@ lemma exists_mem_polydisc_supNorm_sub_lt_norm_eval (honto : ∀ r : ℝ, 0 ≤ r
   have hna : ∀ I, ‖a I‖ = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.weightedCoeffNorm r g I / M := fun I => by
     simp only [a, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.weightedCoeffNorm, norm_div, norm_mul, norm_pow, hlam, hmu]
   have hI1F : I1 ∈ F := by
-    rw [hF]; by_contra h; push_neg at h
+    rw [hF]; by_contra h; push Not at h
     have := (hwt I1).trans (hdeg I1 h); linarith
   have hQ1 : ∀ I, ‖Q.coeff I‖ ≤ 1 := fun I => by
     rw [hQc]; split_ifs
     · rw [hna, div_le_one hw1]; exact hmax I
     · simp
-  have hQI1 : ‖Q.coeff I1‖ = 1 := by rw [hQc, if_pos hI1F, hna, div_self hw1.ne']
+  have hQI1 : ‖Q.coeff I1‖ = 1 := by rw [hQc, ite_eq_left hI1F, hna, div_self hw1.ne']
   obtain ⟨u, hu1, hQu⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_norm_eval_eq_one Q hQ1 hQI1
   set x : Fin j → P := fun m => lam * u m with hx
   have hxr : ∀ m, ‖x m‖ ≤ r := fun m => by

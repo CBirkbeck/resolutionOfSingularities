@@ -9,6 +9,7 @@ variable {Q : AddSubmonoid (Fin r → ℤ)} {G : Finset (Fin r → ℤ)} {φ : �
 lemma mem_of_mem_generators (hG : AddSubmonoid.closure (G : Set (Fin r → ℤ)) = Q) {l : Fin r → ℤ} (hl : l ∈ G) : l ∈ Q :=
   hG ▸ AddSubmonoid.subset_closure (Finset.mem_coe.mpr hl)
 
+omit [Fintype ι] in
 lemma isWeightedVertexSetting_of_mem_vertexSet (hG : AddSubmonoid.closure (G : Set (Fin r → ℤ)) = Q) (hQ : ∀ a, a ∈ Q ↔ ∀ i, 0 ≤ φ i a)
     (hW : ∀ a ∈ Q, 0 ≤ W a) (hN : 0 < N) (hdiv : ∀ l ∈ G, 0 < W l → W l ∣ (N : ℤ)) {j : Fin r → ℤ}
     (hj : j ∈ vertexSet Q G W N) : IsWeightedVertexSetting Q G φ W N (vertexSet Q G W N) j := by

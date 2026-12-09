@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsSimultaneousSlices_of_orderCalculus (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) : ExistsSimultaneousSlices k := by
   intro A B i μ N M n a₀ b₀ Ξ₀ a b Ξ hc hM ha₀ hb₀ hΞ₀ hst
   have step : ∀ (a' b' : IdealSheaf k A.K) (Ξ' : IdealSheaf k B.K), A.IsStable a' → A.IsStable b' → B.IsStable Ξ' → ∃ X₁, B.IsStable X₁ ∧

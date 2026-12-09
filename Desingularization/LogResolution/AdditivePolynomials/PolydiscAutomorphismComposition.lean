@@ -7,6 +7,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_isAdmissibleSubst_of_isPolydiscAutomorphism_pair {τ σ' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) (hσ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism σ') :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ σ' := by
   obtain ⟨ρ1, h01, h11, h1⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hτ
@@ -14,6 +15,7 @@ lemma exists_isAdmissibleSubst_of_isPolydiscAutomorphism_pair {τ σ' : Fin j �
   exact ⟨max ρ1 ρ2, le_max_of_le_left h01, max_lt h11 h12, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_of_le h1 (le_max_left _ _),
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_of_le h2 (le_max_right _ _)⟩
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_isAdmissibleSubst_norm_le {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ ∧ ∀ m, ‖x m‖ ≤ ρ := by
   obtain ⟨ρ1, h01, h11, h1⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hτ
@@ -21,10 +23,12 @@ lemma exists_isAdmissibleSubst_norm_le {τ : Fin j → Desingularization.Nonarch
   exact ⟨max ρ1 ρ2, le_max_of_le_left h01, max_lt h11 h12, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_of_le h1 (le_max_left _ _),
     fun m => (h2 m).trans (le_max_right _ _)⟩
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_comp {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) := by
   obtain ⟨ρ, h0, h1, h⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hτ
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp h h0 h1.le hf
 
+omit [CompleteSpace P] in
 lemma supNorm_comp_le {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.supNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := by
   obtain ⟨ρ, h0, h1, h⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hτ
@@ -64,16 +68,18 @@ lemma evalTsum_comp {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Pol
   obtain ⟨ρ, h0, h1, h, hr⟩ := exists_isAdmissibleSubst_norm_le hτ hx
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_comp h h0 h1 hr hf
 
+omit [CompleteSpace P] in
 lemma inOpenUnitPolydisc_evalTsum_of_isPolydiscAutomorphism {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => Desingularization.NonarchimedeanAnalysis.evalTsum x (τ m) := by
   obtain ⟨ρ, h0, h1, h, hr⟩ := exists_isAdmissibleSubst_norm_le hτ hx
   exact fun m => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_apply_le h h0 h1.le hr m).trans_lt h1
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_zero_eq_constantCoeff (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → P) g = constantCoeff g := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0]
   · simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_zero]
   · intro I hI
-    obtain ⟨m, hm⟩ : ∃ m, I m ≠ 0 := by by_contra hc; push_neg at hc; exact hI (Finsupp.ext hc)
+    obtain ⟨m, hm⟩ : ∃ m, I m ≠ 0 := by by_contra hc; push Not at hc; exact hI (Finsupp.ext hc)
     simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, Pi.zero_apply]
     rw [Finset.prod_eq_zero (i := m) (Finsupp.mem_support_iff.2 hm) (by simp [zero_pow hm]), mul_zero]
 
@@ -95,7 +101,7 @@ lemma norm_evalTsum_of_hasConstantNorm {g : Desingularization.NonarchimedeanAnal
         rw [Nat.one_le_iff_ne_zero]; intro hd; exact hI ((Finsupp.degree_eq_zero_iff I).1 hd)
       have hm := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree h0 hr I
       have hcI : ‖coeff I (g - C (constantCoeff g))‖ ≤ ‖constantCoeff g‖ := by
-        rw [map_sub, coeff_C, if_neg hI, sub_zero]; exact hg.2 I
+        rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]; exact hg.2 I
       calc ‖coeff I (g - C (constantCoeff g))‖ * ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval y I‖ ≤ ‖constantCoeff g‖ * ρ ^ I.degree :=
             mul_le_mul hcI hm (norm_nonneg _) hc0.le
         _ ≤ ‖constantCoeff g‖ * ρ := mul_le_mul_of_nonneg_left (pow_le_of_le_one h0 h1.le (by omega)) hc0.le
@@ -104,6 +110,7 @@ lemma norm_evalTsum_of_hasConstantNorm {g : Desingularization.NonarchimedeanAnal
   · intro he; rw [he] at htail
     nlinarith [norm_nonneg (Desingularization.NonarchimedeanAnalysis.evalTsum y (g - C (constantCoeff g)))]
 
+omit [CompleteSpace P] in
 lemma hasConstantNorm_jacobian_of_isPolydiscAutomorphism {σ' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hσ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism σ') : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian σ') :=
   ⟨fun h0 => by have := hσ.2; rw [h0, norm_zero] at this; exact zero_ne_one this,
     fun I => by rw [hσ.2]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasIntegralCoeffs_jacobian (fun m => (hσ.1 m).1) I⟩

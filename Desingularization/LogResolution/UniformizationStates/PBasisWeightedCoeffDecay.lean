@@ -41,9 +41,9 @@ theorem coeff_eq_finsum_taylor_of_isPBasis (τ : Fin n → K)
     PowerSeries.coeff m (χ g) =
       ∑ᶠ d : Fin n →₀ ℕ, PowerSeries.coeff m (φ (coeff d (T g)) * d.prod fun i e => δ i ^ e) := by
   classical
-  letI : UniformSpace P := ⊥
-  haveI : DiscreteUniformity P := ⟨rfl⟩
-  haveI : DiscreteTopology P := ⟨rfl⟩
+  let : UniformSpace P := ⊥
+  have : DiscreteUniformity P := ⟨rfl⟩
+  have : DiscreteTopology P := ⟨rfl⟩
   let δ' : Fin n → MvPowerSeries Unit P := δ
   have hE : HasEval δ' := ⟨fun i => isTopologicallyNilpotent_of_constantCoeff_zero
     (hδ i), by simp⟩

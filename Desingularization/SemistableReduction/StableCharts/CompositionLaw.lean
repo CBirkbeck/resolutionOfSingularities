@@ -12,42 +12,45 @@ def CompositionLawAt (τ : K →ₐ[k] PowerSeries K) (c : K) (x : K) : Prop :=
   ∀ e₁ e₂, powerSeriesCoeff τ e₂ (PowerSeries.coeff e₁ (τ x)) =
     ∑ e ∈ Finset.range (e₁ + e₂ + 1), powerSeriesCoeff τ e x * groupLawCoeff (c : Ω) e e₁ e₂
 
+omit [IsUltrametricDist Ω] in
 theorem powerSeriesCoeff_of_eq_C (τ : K →ₐ[k] PowerSeries K) {z : K} (hz : τ z = PowerSeries.C z) (e : ℕ) :
     powerSeriesCoeff τ e z = if e = 0 then (z : Ω) else 0 := by
   simp only [powerSeriesCoeff, hz, PowerSeries.coeff_C]
   split_ifs <;> simp
 
+omit [IsUltrametricDist Ω] in
 theorem compositionLawAt_of_eq_C (τ : K →ₐ[k] PowerSeries K) (c : K) {z : K} (hz : τ z = PowerSeries.C z) :
     CompositionLawAt τ c z := by
   intro n e2
   rw [Finset.sum_eq_single 0]
-  · rw [powerSeriesCoeff_of_eq_C τ hz, if_pos rfl, hz, PowerSeries.coeff_C]
+  · rw [powerSeriesCoeff_of_eq_C τ hz, ite_eq_left rfl, hz, PowerSeries.coeff_C]
     simp only [groupLawCoeff, pow_zero, MvPolynomial.coeff_one]
     by_cases hn : n = 0
     · subst hn
-      rw [if_pos rfl, powerSeriesCoeff_of_eq_C τ hz]
+      rw [ite_eq_left rfl, powerSeriesCoeff_of_eq_C τ hz]
       by_cases he : e2 = 0
       · subst he
         simp
-      · rw [if_neg he, if_neg]
+      · rw [ite_eq_right he, ite_eq_right]
         · simp
         intro h
         apply he
         have := congrArg (fun x => x 1) h
         simpa using this.symm
-    · rw [if_neg hn]
+    · rw [ite_eq_right hn]
       have : powerSeriesCoeff τ e2 0 = 0 := by simp [powerSeriesCoeff]
-      rw [this, if_neg]
+      rw [this, ite_eq_right]
       · simp
       intro h
       apply hn
       have := congrArg (fun x => x 0) h
       simpa using this.symm
   · intro e _ he
-    rw [powerSeriesCoeff_of_eq_C τ hz, if_neg he, zero_mul]
+    rw [powerSeriesCoeff_of_eq_C τ hz, ite_eq_right he, zero_mul]
   · intro h
     simp at h
 
+omit [IsUltrametricDist Ω] in
 theorem compositionLawAt_of_coords (τ : K →ₐ[k] PowerSeries K) (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f)
     (tt : Fin D → K) (θ : K) (G : Polynomial (MvPolynomial (Fin D) k))
     (hroot : (mapAevalCoordinates G tt).eval θ = 0) (hder0 : (Polynomial.derivative (mapAevalCoordinates G tt)).eval θ ≠ 0)
@@ -84,8 +87,6 @@ theorem compositionLawAt_of_coords (τ : K →ₐ[k] PowerSeries K) (hτ0 : ∀ 
   have hLR : ∀ x, CompositionLawAt T c x → Lh x = Rh x := by
     intro x hx
     ext n e2
-    change ((PowerSeries.coeff e2 (PowerSeries.coeff n (Lh x)) : K) : Ω) =
-      ((PowerSeries.coeff e2 (PowerSeries.coeff n (Rh x)) : K) : Ω)
     rw [hL, hR]
     exact hx n e2
   have hEq : Lh = Rh := by

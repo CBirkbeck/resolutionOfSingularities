@@ -9,7 +9,7 @@ universe u
 namespace SliceConditionOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
-theorem pow_mul_pow_eq_of_radius_iff {Λ na nb v1 v2 : ℝ} {M Nr : ℕ} (hM : 0 < M) (hNr : 0 < Nr) (hnb : 0 < nb) (hna : 0 ≤ na)
+theorem pow_mul_pow_eq_of_radius_iff {Λ na nb v1 v2 : ℝ} {M Nr : ℕ} (_ : 0 < M) (hNr : 0 < Nr) (_ : 0 < nb) (_ : 0 ≤ na)
     (hv2 : 0 < v2) (hv1 : 0 ≤ v1) (h12 : v1 ≤ v2) (hΛ0 : 0 ≤ Λ) (hΛ1 : Λ ≤ 1) (hΛ : Λ ^ M * nb = na)
     (hiff : ∀ r : ℝ, 0 ≤ r → r ≤ 1 → (r ≤ Λ ↔ r ^ Nr * v2 ≤ v1)) : nb ^ Nr * v1 ^ M = na ^ Nr * v2 ^ M := by
   set q := v1 / v2 with hq
@@ -34,6 +34,7 @@ namespace InductionStepData
 variable {A : LocalizedFrame k} {t W : IdealSheaf k A.K} (D : InductionStepData A t W)
 
 set_option maxHeartbeats 1000000 in
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isGeneratedByMonomials_denominatorIdeal (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (ht : A.IsStable t) (hW : A.IsStable W) {u : D.B.Point}
     (hu : u ∈ D.B.F.tube D.B.space) {z : A.Point} (hz : IsRestriction D.i u z) (hrho : A.HasBallRadius t W z) (hsee : A.IsDominatedAt t A.oneIdeal z)
     {ys y' x3 : Subalgebra k D.B.K} (hys : IsCenterOnBlowup D.B.F D.s u ys) (gys : IsLogRegular D.B.boundaryIdeal ys) (hy' : IsCenterOnBlowup D.B.F D.s' u y')

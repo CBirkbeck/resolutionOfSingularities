@@ -35,10 +35,12 @@ theorem algebraicIndependent_of_isGaussTuple {R : Type*} [CommRing R] [Algebra R
   exact hinj (by rw [h3, map_zero])
 
 open Classical in
+omit [NormedField Ω] [IsUltrametricDist Ω] in
 theorem coe_image_univ_eq_range {n : ℕ} (f : Fin n → Ω) : ((Finset.univ.image f : Finset Ω) : Set Ω) = Set.range f := by
   simp
 
 open Classical in
+omit [IsUltrametricDist Ω] in
 theorem trdeg_adjoinTuple_le (L : IntermediateField k Ω) {n : ℕ} (f : Fin n → Ω) :
     Algebra.trdeg k (adjoinTuple L f) ≤ Algebra.trdeg k L + n := by
   have h := Desingularization.SemistableReduction.EquivariantActions.TranslatedPoint.trdeg_sup_adjoin_finset_le L (Finset.univ.image f)
@@ -110,6 +112,7 @@ theorem le_trdeg_adjoinTuple_adjoinTuple (K L L₀ : IntermediateField k Ω) (hK
   convert h using 2
   omega
 
+omit [IsUltrametricDist Ω] in
 theorem trdeg_fieldRange {E : IntermediateField k Ω} (Q : E →ₐ[k] Ω) :
     Algebra.trdeg k Q.fieldRange = Algebra.trdeg k E := by
   let g : E →ₐ[k] Q.fieldRange :=

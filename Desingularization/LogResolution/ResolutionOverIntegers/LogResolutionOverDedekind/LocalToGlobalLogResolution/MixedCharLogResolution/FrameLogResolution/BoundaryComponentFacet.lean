@@ -11,6 +11,7 @@ section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {A : Subalgebra k K} {p : ℕ}
   {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α β : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_unitMonomial_div_pow_ord (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) {π' : IdealSheaf k K} {ξ : Subalgebra k K} (hξA : ξ ∈ spec A)
     (hradξ : radicalIn ξ (π' ξ) = radicalIn ξ {unitMonomial e β}) {g : K} (hg : LocalToricChart.IsMonomialGenerator π' ξ g) (a : Fin r → ℤ) :
     IsUnitIn ξ (unitMonomial e a / g ^ (ord π' ξ (unitMonomial e a))) := by

@@ -24,6 +24,7 @@ theorem expandMap_X {Λ : Type u} [CommRing Λ] {N : ℕ} (p : ℕ) (φ : Λ →
 section
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [CharZero Λ] {p : ℕ} [hp : Fact p.Prime] {N : ℕ} {φ : Λ →+* Λ}
 
+omit [IsDomain Λ] [CharZero Λ] in
 theorem dvd_expandMap_sub_pow (hF : ∀ x : Λ, (p : Λ) ∣ x ^ p - φ x) (g : MvPolynomial (Fin N) Λ) :
     (p : MvPolynomial (Fin N) Λ) ∣ expandMap (N := N) p φ g - g ^ p := by
   induction g using MvPolynomial.induction_on with
@@ -47,6 +48,7 @@ theorem dvd_expandMap_sub_pow (hF : ∀ x : Λ, (p : Λ) ∣ x ^ p - φ x) (g : 
     rw [map_mul, expandMap_X, mul_pow]
     linear_combination X i ^ p * hx
 
+omit [IsDomain Λ] in
 theorem natCast_ne_zero : (p : MvPolynomial (Fin N) Λ) ≠ 0 := by
   rw [← map_natCast (C : Λ →+* MvPolynomial (Fin N) Λ)]
   exact fun h => (Nat.cast_ne_zero.2 hp.out.ne_zero) ((MvPolynomial.C_eq_zero).1 h)
@@ -54,6 +56,7 @@ theorem natCast_ne_zero : (p : MvPolynomial (Fin N) Λ) ≠ 0 := by
 noncomputable def fermatQuotient (hF : ∀ x : Λ, (p : Λ) ∣ x ^ p - φ x) (g : MvPolynomial (Fin N) Λ) :
     MvPolynomial (Fin N) Λ := Classical.choose (dvd_expandMap_sub_pow hF g)
 
+omit [IsDomain Λ] [CharZero Λ] in
 theorem mul_fermatQuotient (hF : ∀ x : Λ, (p : Λ) ∣ x ^ p - φ x) (g : MvPolynomial (Fin N) Λ) :
     (p : MvPolynomial (Fin N) Λ) * fermatQuotient hF g = expandMap (N := N) p φ g - g ^ p :=
   (Classical.choose_spec (dvd_expandMap_sub_pow hF g)).symm
@@ -97,14 +100,17 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [CharZero Λ] {p : ℕ} [hp :
   (hpQ : (p : MvPolynomial (Fin N) Λ) ∈ Q)
 include hF hpQ
 
+omit [IsDomain Λ] [CharZero Λ] in
 theorem expandMap_sub_pow_mem (a : MvPolynomial (Fin N) Λ) : expandMap (N := N) p φ a - a ^ p ∈ Q := by
   rw [← mul_fermatQuotient hF a]; exact Q.mul_mem_right _ hpQ
 
+omit [IsDomain Λ] [CharZero Λ] in
 theorem expandMap_mem_of_mem {a : MvPolynomial (Fin N) Λ} (ha : a ∈ Q) : expandMap (N := N) p φ a ∈ Q := by
   have h1 := expandMap_sub_pow_mem hF Q hpQ a
   have h2 : a ^ p ∈ Q := Q.pow_mem_of_mem ha _ hp.out.pos
   simpa using Q.add_mem h1 h2
 
+omit hpQ in
 theorem fermatQuotient_add_sub_sub_mem {a : MvPolynomial (Fin N) Λ} (b : MvPolynomial (Fin N) Λ) (ha : a ∈ Q) :
     fermatQuotient hF (a + b) - fermatQuotient hF a - fermatQuotient hF b ∈ Q := by
   obtain ⟨r, hr⟩ := exists_fermatQuotient_add hF a b
@@ -119,7 +125,7 @@ theorem fermatQuotient_mem_of_mem_sq {x : MvPolynomial (Fin N) Λ} (hx : x ∈ Q
   · rw [fermatQuotient_mul]
     exact Q.add_mem (Q.mul_mem_right _ (expandMap_mem_of_mem hF Q hpQ hm))
       (Q.mul_mem_right _ (Q.pow_mem_of_mem hn _ hp.out.pos))
-  · have := fermatQuotient_add_sub_sub_mem hF Q hpQ y hx.1
+  · have := fermatQuotient_add_sub_sub_mem hF Q y hx.1
     have h2 := Q.add_mem this (Q.add_mem hx.2 hy.2)
     simpa using h2
 
@@ -146,7 +152,7 @@ theorem fermatQuotient_sum_mul_sub_sum_pow_mul_mem {c : ℕ} (l G : Fin c → Mv
   | empty => simp [fermatQuotient_zero]
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
-    have h1 := fermatQuotient_add_sub_sub_mem hF Q hpQ (∑ k ∈ s, l k * G k) (Q.mul_mem_left (l a) (hG a))
+    have h1 := fermatQuotient_add_sub_sub_mem hF Q (∑ k ∈ s, l k * G k) (Q.mul_mem_left (l a) (hG a))
     have h2 := fermatQuotient_mul_sub_pow_mul_mem hF Q hpQ (l a) (hG a)
     have h3 := Q.add_mem (Q.add_mem h1 h2) ih
     convert h3 using 1

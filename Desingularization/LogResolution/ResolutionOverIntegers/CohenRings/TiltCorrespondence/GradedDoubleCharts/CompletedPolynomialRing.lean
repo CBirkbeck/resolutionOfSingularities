@@ -67,7 +67,7 @@ theorem adicCompletionEval_eq_zero_of_mem_span_pow (m : ℕ) (x : CompletedPolyn
   exact h1
 
 theorem isCompletedPolynomialRing_completedPolynomialRing : IsCompletedPolynomialRing C e (CompletedPolynomialRing C e) (toCompletion C e) := by
-  haveI := C.noeth
+  have := C.noeth
   have fg : (adicIdealPolynomial C e).FG := IsNoetherian.noetherian _
   refine ⟨?_, fun m a => ?_, fun m f hf => ?_⟩
   · rw [span_p_monomial_eq_map_adicIdealPolynomial]; exact AdicCompletion.isAdicComplete_self (adicIdealPolynomial C e) fg
@@ -79,7 +79,7 @@ theorem isCompletedPolynomialRing_completedPolynomialRing : IsCompletedPolynomia
     exact h1
 
 instance instIsNoetherianRingCompletedPolynomialRing : IsNoetherianRing (CompletedPolynomialRing C e) := by
-  haveI := C.noeth
+  have := C.noeth
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.adicCompletionNoetherian.{u} (MvPolynomial (Fin e) S) (adicIdealPolynomial C e)
 
 end

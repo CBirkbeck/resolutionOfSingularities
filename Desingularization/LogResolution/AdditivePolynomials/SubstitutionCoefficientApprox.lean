@@ -10,6 +10,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {K' : Subfield P}
   {C : Subring P} {D : ℕ → C → C}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coe_finsuppProd_pow_eq_monomialEval {σ : Type} (aC : σ → C) (I : σ →₀ ℕ) :
     (((I.prod fun ν e => aC ν ^ e : C)) : P) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun ν => (aC ν : P)) I := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval Finsupp.prod
@@ -37,7 +38,7 @@ theorem norm_substPolynomialsCoeff_sub_lt_one (hD : IsLiftedGaAction K' C D) (hK
     simp only [T]; push_cast
     exact Finset.sum_congr rfl fun I _ => by rw [hmono]
   have hgm : ∀ I, ‖coeff I G * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun ν => (aC ν : P)) I‖ ≤ 1 := fun I => by
-    rw [norm_mul]; exact mul_le_one₀ (hGK I).2 (norm_nonneg _) (hmle I)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hGK I).2).trans (hmle I)
   have h1 : ‖(y : P) - T‖ ≤ 1 / 2 := by
     rw [hy, hT, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]
     refine norm_tsum_sub_sum_le (summable_of_tendsToZeroCofinite (tendsToZeroCofinite_mul_of_norm_le hG hmle)) S (by norm_num) ?_

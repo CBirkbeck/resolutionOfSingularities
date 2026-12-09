@@ -22,6 +22,7 @@ noncomputable def systemRightSide (n : ℕ) (j : γ ⊕ β) : MvPolynomial (γ �
 
 variable {p K0 eI ex c0 alK P T}
 
+omit [DecidableEq α] [DecidableEq β] [Fintype γ] [DecidableEq γ] [Fintype J] in
 theorem aeval_expandedPolynomial (V : γ ⊕ β → E) (n : ℕ) (j : γ ⊕ β) (I : J) :
     aeval V (expandedPolynomial p K0 eI ex c0 alK P n j I) = ∑ m ∈ (P j I).support,
       aeval (fun k => V (Sum.inr k)) (truncatedExpansion p K0 eI ex c0 alK n ((P j I).coeff m)) *
@@ -29,22 +30,25 @@ theorem aeval_expandedPolynomial (V : γ ⊕ β → E) (n : ℕ) (j : γ ⊕ β)
   simp only [expandedPolynomial, map_sum, map_mul, aeval_rename, aeval_monomial, map_one, one_mul, Finsupp.prod]
   rfl
 
+omit [DecidableEq α] [DecidableEq β] [Fintype γ] [DecidableEq γ] in
 theorem aeval_systemRightSide (V : γ ⊕ β → E) (n : ℕ) (j : γ ⊕ β) :
     aeval V (systemRightSide p K0 eI ex c0 alK P T n j) = ∑ I, (T I : E) * aeval V (expandedPolynomial p K0 eI ex c0 alK P n j I) ^ p := by
   simp only [systemRightSide, map_sum, map_mul, map_pow, aeval_C]
   rfl
 
+omit [DecidableEq α] [DecidableEq β] [Fintype γ] [DecidableEq γ] in
 theorem pderiv_systemRightSide [CharP E p] (n : ℕ) (j k : γ ⊕ β) : pderiv k (systemRightSide p K0 eI ex c0 alK P T n j) = 0 := by
   have hp0 : (p : MvPolynomial (γ ⊕ β) K0) = 0 := by
     have h : (p : K0) = 0 := by
       apply Subtype.ext
-      simp [CharP.cast_eq_zero E p]
+      simp
     rw [← map_natCast (C : K0 →+* MvPolynomial (γ ⊕ β) K0), h, map_zero]
   simp only [systemRightSide, map_sum]
   refine Finset.sum_eq_zero fun I _ => ?_
   rw [Derivation.leibniz, Derivation.leibniz_pow, pderiv_C, smul_zero, add_zero, nsmul_eq_mul, hp0, zero_mul,
     smul_zero]
 
+omit [Fintype γ] [DecidableEq γ] [DecidableEq α] [DecidableEq β] in
 theorem aeval_systemRightSide_mem (S : Subring E) (hT : ∀ I, (T I : E) ∈ S) (h1 : ∀ c, (alK c : E) ∈ S)
     (h0 : ∀ i, (c0 i : E) ∈ S) {V : γ ⊕ β → E} (hV : ∀ l, V l ∈ S) (n : ℕ) (j : γ ⊕ β) :
     aeval V (systemRightSide p K0 eI ex c0 alK P T n j) ∈ S := by
@@ -56,12 +60,14 @@ theorem aeval_systemRightSide_mem (S : Subring E) (hT : ∀ I, (T I : E) ∈ S) 
 
 variable (w : Valuation E ℝ≥0)
 
+omit [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ] in
 theorem valuation_prod_pow_le_of_sum_le {V : γ ⊕ β → E} {B : ℝ≥0} (hB : 1 ≤ B) (hV : ∀ i, w (V (Sum.inl i)) ≤ B) {Dm : ℕ} (m : γ →₀ ℕ)
     (hm : ∑ i ∈ m.support, m i ≤ Dm) : w (∏ i ∈ m.support, V (Sum.inl i) ^ m i) ≤ B ^ Dm := by
   refine (valuation_prod_le w m.support _ (fun i => B ^ m i) fun i _ => by rw [map_pow]; exact pow_le_pow_left' (hV i) _).trans ?_
   rw [Finset.prod_pow_eq_pow_sum]
   exact pow_le_pow_right₀ hB hm
 
+omit [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ] in
 theorem valuation_prod_pow_sub_prod_pow_le {V V' : γ ⊕ β → E} {B d : ℝ≥0} (hB : 1 ≤ B) (hV : ∀ i, w (V (Sum.inl i)) ≤ B)
     (hV' : ∀ i, w (V' (Sum.inl i)) ≤ B) (hd : ∀ l, w (V l - V' l) ≤ d) {Dm : ℕ} (m : γ →₀ ℕ)
     (hm : ∑ i ∈ m.support, m i ≤ Dm) :
@@ -75,6 +81,7 @@ theorem valuation_prod_pow_sub_prod_pow_le {V V' : γ ⊕ β → E} {B d : ℝ�
 variable (Dm : ℕ) (hdeg : ∀ j I, ∀ m ∈ (P j I).support, ∑ i ∈ m.support, m i ≤ Dm)
 include hdeg
 
+omit [Fintype γ] [DecidableEq γ] [Fintype J] [DecidableEq α] [DecidableEq β] in
 theorem valuation_aeval_expandedPolynomial_sub_le (h1 : ∀ c, w (alK c : E) ≤ 1) (h0 : ∀ i, w (c0 i : E) ≤ 1) {V V' : γ ⊕ β → E} {B d : ℝ≥0}
     (hB : 1 ≤ B) (hVX : ∀ i, w (V (Sum.inl i)) ≤ B) (hVU : ∀ k, w (V (Sum.inr k)) ≤ 1)
     (hVX' : ∀ i, w (V' (Sum.inl i)) ≤ B) (hVU' : ∀ k, w (V' (Sum.inr k)) ≤ 1) (hd : ∀ l, w (V l - V' l) ≤ d)
@@ -98,6 +105,7 @@ theorem valuation_aeval_expandedPolynomial_sub_le (h1 : ∀ c, w (alK c : E) ≤
           mul_le_mul' (valuation_aeval_truncatedExpansion_le_one w h1 h0 hVU' n _) (valuation_prod_pow_sub_prod_pow_le w hB hVX hVX' hd m (hdeg j I m hm))
       _ = B ^ Dm * d := one_mul _
 
+omit [Fintype γ] [DecidableEq γ] [DecidableEq α] [DecidableEq β] in
 theorem valuation_aeval_systemRightSide_sub_le [Fact p.Prime] [CharP E p] (h1 : ∀ c, w (alK c : E) ≤ 1) (h0 : ∀ i, w (c0 i : E) ≤ 1)
     {Tb : ℝ≥0} (hT : ∀ I, w (T I : E) ≤ Tb) {V V' : γ ⊕ β → E} {B d : ℝ≥0}
     (hB : 1 ≤ B) (hVX : ∀ i, w (V (Sum.inl i)) ≤ B) (hVU : ∀ k, w (V (Sum.inr k)) ≤ 1)

@@ -26,6 +26,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem toFun_eq_of_spanIn_eq {w : LocalSeminorm k K} {R : Subalgebra k K} (hc : w.IsCentredAt R) {g g' : K} (hg : g ∈ R) (hg' : g' ∈ R)
     (h : spanIn R {g} = spanIn R {g'}) : w.v g = w.v g' := by
   have h1 : g ∈ spanIn R {g'} := by rw [← h]; exact Submodule.subset_span (Set.mem_singleton g)

@@ -62,7 +62,7 @@ theorem norm_pow_le_of_norm_sum_le {p : ℕ} [Fact p.Prime] {κ E : Type u} [Fie
               (pow_nonneg (hN.nonneg _) _) zero_le_one
         _ = M' ^ p := one_mul _
     · have h2 := ih' 0 (Sum.inr ⟨l₀, h0⟩)
-      simp only [descentUnknown, descentDegree, Sum.elim_inr, if_pos rfl] at h2
+      simp only [descentUnknown, descentDegree, Sum.elim_inr] at h2
       have hd : p ^ (d l₀ - 1) * p = p ^ d l₀ := by
         rw [← pow_succ, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr h0)]
       rw [← hd, pow_mul, ← hM'p]

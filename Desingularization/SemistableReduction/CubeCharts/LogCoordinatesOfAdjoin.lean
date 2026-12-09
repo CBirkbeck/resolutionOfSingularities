@@ -29,7 +29,7 @@ theorem exists_logCoordinateSystem_of_adjoin (hRS : RegularChartLogCoordCorrespo
     | Sum.inr (Sum.inl i) => Sum.inr (Sum.inl (Fin.cast hc.symm i))
     | Sum.inr (Sum.inr i) => Sum.inr (Sum.inr (Fin.cast hd.symm i))
   have hinj : Function.Injective emf := by
-    rintro (a | a | a) (b | b | b) h <;> simp [emf] at h ⊢ <;> first | exact h | (ext; exact h) | omega
+    rintro (a | a | a) (b | b | b) h <;> simp [emf] at h ⊢ <;> first | exact h
   let nv : Fin s → C'.CoordinateIndex := fun b => Sum.inl (Fin.cast hr.symm (Fin.natAdd C.r b))
   refine ⟨C', ⟨emf, hinj⟩, nv, hloc, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rintro (a | a | a)

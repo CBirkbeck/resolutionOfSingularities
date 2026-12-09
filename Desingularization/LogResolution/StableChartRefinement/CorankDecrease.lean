@@ -34,7 +34,7 @@ theorem exists_lt_one_norm_baseEmbedding_sub_le [CompleteSpace Ω] [Desingulariz
       have h2 : ‖D.Q₀ (bb f : K) - ((bb f : K) : Ω)‖ ≤ θ := by
         simpa [Desingularization.HenselianFunctions.evalPoint, restrictPoint_apply, liftToFinerChart] using h1
       show ‖D.Q₀ (bb f : K) - ((bb f : K) : Ω)‖₊ ≤ _
-      rw [← NNReal.coe_le_coe, coe_nnnorm]
+      rw [← NNReal.coe_le_coe, coe_nnNorm]
       exact h2.trans (Real.le_coe_toNNReal θ)⟩
   exact ⟨ρ, by exact_mod_cast hρ, fun b => by exact_mod_cast h ⟨((b : K) : Ω), b.2⟩⟩
 

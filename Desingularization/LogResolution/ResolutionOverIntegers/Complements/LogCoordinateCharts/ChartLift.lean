@@ -17,7 +17,7 @@ theorem exists_factor_untiltRing_of_untiltFieldNorm_le_one {ξ : WittVector p O}
     (hg : ∀ s, untiltFieldNorm V ξ (g s) ≤ 1) :
     ∃ η : S →+* UntiltRing V ξ, ∀ s, algebraMap (UntiltRing V ξ) (UntiltField V ξ) (η s) = g s := by
   have hc := ChartDistanceProperties.untiltFieldIsValued V ξ hξ
-  haveI : IsDomain (UntiltRing V ξ) := hc.2.1
+  have : IsDomain (UntiltRing V ξ) := hc.2.1
   have hinj : Function.Injective (algebraMap (UntiltRing V ξ) (UntiltField V ξ)) := IsFractionRing.injective _ _
   have h : ∀ s, ∃ y : UntiltRing V ξ, algebraMap (UntiltRing V ξ) (UntiltField V ξ) y = g s :=
     fun s => (hc.2.2.2.2.2.2 _).1 (hg s)

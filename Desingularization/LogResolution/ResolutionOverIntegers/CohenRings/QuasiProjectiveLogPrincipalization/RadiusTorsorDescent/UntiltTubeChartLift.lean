@@ -92,6 +92,7 @@ variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRin
   {L : Type u} [Field L] [Algebra k L] [FaithfulSMul k L]
 variable {mm : ℕ} {tt : Fin mm → k}
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.DescendedChart.exists_isChartLift_mem_untiltTube {jj : ℕ} (F : EquivariantBoundaryVariety k L jj) (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F.X F.π) F.X) (Q : UntiltPoint V k L tt)
     (j' : c.S →+* WittVector p O) (τ' : Fin c.n → O) (hQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c (AlgHom.id k L) Q j' τ') :
     ∃ Q₀ : UntiltPoint V k L tt, Q₀ ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltTube F F.X ∧ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c (AlgHom.id k L) Q₀ j' τ' ∧
@@ -117,14 +118,14 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨h1, -, -, -, hz, halg, -⟩ := untiltFieldIsValued_of_untiltNormIsValuation V (ChartDistanceProperties.untiltNormIsValuation V) Q.ξ Q.dist
   have heta : Q.η ⟨m, hmQ'⟩ = algebraMap (UntiltRing V Q.ξ) (UntiltField V Q.ξ) (Ideal.Quotient.mk _ (j' s0)) := he.symm
   have hQm : Q.seminorm m = (V.v (∏ i, τ' i ^ c.C.α i) : ℝ) := by
-    unfold UntiltPoint.seminorm; rw [dif_pos hmQ', heta, halg, h1, uNorm_monomial_of_isLift Q.dist c.C j' τ' hQ.2.1]
+    unfold UntiltPoint.seminorm; rw [dite_eq_left hmQ', heta, halg, h1, uNorm_monomial_of_isLift Q.dist c.C j' τ' hQ.2.1]
   have hpos : (0 : ℝ) < V.v (∏ i, τ' i ^ c.C.α i) := by
     have h0 := hQ.2.1.2.1
     exact_mod_cast (pos_iff_ne_zero.2 fun e => h0 (V.eq_zero _ e))
   have hlt1 : (V.v (∏ i, τ' i ^ c.C.α i) : ℝ) < 1 := by exact_mod_cast hQ.2.1.2.2
   have hne : Q.η ⟨m, hmQ'⟩ ≠ 0 := by
     intro e
-    have : Q.seminorm m = 0 := by unfold UntiltPoint.seminorm; rw [dif_pos hmQ', e, (hz 0).2 rfl]; rfl
+    have : Q.seminorm m = 0 := by unfold UntiltPoint.seminorm; rw [dite_eq_left hmQ', e, (hz 0).2 rfl]; rfl
     linarith
   have hnq : (⟨m, hAR hmA⟩ : R₁) ∉ vanishingPrime Q h :=
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.notMem_vanishingPrime_iff_isUnitIn Q h _).2 ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.eval_ne_zero_iff_isUnitIn Q ⟨m, hmQ'⟩).1 hne)

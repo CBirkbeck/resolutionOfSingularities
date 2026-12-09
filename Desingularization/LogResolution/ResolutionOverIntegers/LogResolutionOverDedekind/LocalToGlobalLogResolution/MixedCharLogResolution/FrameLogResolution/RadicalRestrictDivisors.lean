@@ -53,7 +53,7 @@ theorem radicalIn_boundaryIdealWithDivisors_restrictDivisors_eq {π : IdealSheaf
         obtain ⟨c, hc, hce⟩ := mem_spanIn_singleton_iff.1 hk'
         refine ⟨hgR, hqp.mem_of_pow_mem k' ?_⟩
         have e : (⟨g, hgR⟩ : localizationAt A P) ^ k' = ⟨c, hc⟩ * (⟨u, hu'⟩ * ⟨w, hw'⟩) :=
-          Subtype.ext (by simp [hce, mul_assoc])
+          Subtype.ext (by simp [hce])
         rw [e]; exact q.mul_mem_left _ (q.mul_mem_right _ huq.2)
       have hfin : (∀ a ∈ π (localizationAt A P), ∀ b ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors D S) (localizationAt A P),
           MemIdealCoe q (a * b)) → (⟨f, hfR⟩ : localizationAt A P) ∈ q := by

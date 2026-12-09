@@ -8,6 +8,7 @@ namespace RingAlphaBetaBallCriterion
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
   [CompleteSpace Ω]
 
+omit [CompleteSpace Ω] in
 theorem nonarchimedeanRing : NonarchimedeanRing Ω := ⟨NonarchimedeanAddGroup.is_nonarchimedean⟩
 
 theorem summable_mul_pow_of_tendsToZero (s : ℕ → Ω) (hs : TendsToZero s) (c : Ω) (hc : ‖c‖ ≤ 1) :
@@ -42,6 +43,7 @@ variable {L : IntermediateField k Ω} (A : PowerSeriesFlow L) (C : ValuationChar
 
 noncomputable def translateIdentityEval (f : C.R) : Ω := ∑' e, (scaledCoeff A C z hα e f : Ω) * c ^ e
 
+omit [CompleteSpace Ω] in
 theorem translateIdentityEval_eq_self_of_scaledCoeff_eq_zero (f : C.R) (h : ∀ e, e ≠ 0 → scaledCoeff A C z hα e f = 0) :
     translateIdentityEval A C z hα (c := c) f = f := by
   unfold translateIdentityEval
@@ -53,7 +55,7 @@ noncomputable def translateIdentityAlgHom (hnull : ∀ f : C.R, TendsToZero (fun
   map_one' := by
     have h1 := translateIdentityEval_eq_self_of_scaledCoeff_eq_zero A C z hα (c := c) 1 (fun e he => by
       have := scaledCoeff_algebraMap A C z hα e 1
-      rw [map_one, if_neg he] at this; exact this)
+      rw [map_one, ite_eq_right he] at this; exact this)
     rw [h1]; rfl
   map_mul' := fun f g => by
     simp only [translateIdentityEval]
@@ -69,7 +71,7 @@ noncomputable def translateIdentityAlgHom (hnull : ∀ f : C.R, TendsToZero (fun
   commutes' := fun r => by
     have h1 := translateIdentityEval_eq_self_of_scaledCoeff_eq_zero A C z hα (c := c) (algebraMap k C.R r) (fun e he => by
       have := scaledCoeff_algebraMap A C z hα e r
-      rw [if_neg he] at this; exact this)
+      rw [ite_eq_right he] at this; exact this)
     show translateIdentityEval A C z hα (c := c) (algebraMap k C.R r) = _
     rw [h1]; rfl
 

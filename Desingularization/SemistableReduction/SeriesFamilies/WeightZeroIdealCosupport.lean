@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem weightZeroIdealCosupported_of_coherentIdealProperties (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) : WallValuations.WeightZeroIdealCosupported k := by
   intro A B i μ N M a b Ξ hc hM _ hb hΞ R₀ hR₀ x hx
   obtain ⟨Rc, hRc, j, -, -, A', -, hsp, hd⟩ := hR₀.1

@@ -30,7 +30,7 @@ theorem exists_upperBound_mem_isometricLiftsLE_of_isChain (K₀ : IntermediateFi
     ∃ ub ∈ isometricLiftsLE K₀, ∀ z ∈ c, z ≤ ub := by
   refine ⟨Lifts.union c hc, ⟨?_, fun z => ?_⟩, fun z hz => Lifts.le_union c hc hz⟩
   · rw [Lifts.carrier_union]; exact iSup_le fun i => (hcs i.2).1
-  · haveI : Nonempty c := ⟨⟨y, hy⟩⟩
+  · have : Nonempty c := ⟨⟨y, hy⟩⟩
     have dir : Directed (· ≤ ·) (fun i : c => i.1.carrier) := by
       intro i j
       rcases hc.total i.2 j.2 with h | h

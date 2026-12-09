@@ -31,10 +31,10 @@ theorem isometryExtends : IsometryExtends.{u} := by
   have eΦ : ∀ f, Φ f = (MvPolynomial.eval₂ M.subtype t f, MvPolynomial.eval₂ σ τ f) :=
     fun f => rfl
   have h1 : Function.Surjective (graphFst G) := by
-    haveI := hT.isAlgebraic
+    have := hT.isAlgebraic
     refine graphFst_surjective_of_isMaximalValuedField hP hP hG (K₁ := Algebra.adjoin (residueSubfield M.subtype)
       (Set.range (Subtype.val : T → Desingularization.NonarchimedeanAnalysis.NormResidueField P))) Subtype.val_injective ?_
-    letI : Field G := (isField_of_maximal hG).toField
+    let : Field G := (isField_of_maximal hG).toField
     have hsub : (Algebra.adjoin (residueSubfield M.subtype) (Set.range (Subtype.val : T → Desingularization.NonarchimedeanAnalysis.NormResidueField P))).toSubring ≤
         (residueSubfield (graphFst G)).toSubring := by
       rw [Algebra.adjoin_eq_ring_closure, Subring.closure_le]
@@ -48,12 +48,12 @@ theorem isometryExtends : IsometryExtends.{u} := by
     intro r
     exact hsub r.2
   have h2 : Function.Surjective (graphSnd G) := by
-    haveI := hT'.isAlgebraic
+    have := hT'.isAlgebraic
     have memS : ∀ f, (Φ f).swap ∈ graphSwap G := fun f => mem_graphSwap.2 (by simpa using memΦ f)
     have h2' : Function.Surjective (graphFst (graphSwap G)) := by
       refine graphFst_surjective_of_isMaximalValuedField hP hP (maximal_graphSwap hG) (K₁ := Algebra.adjoin (residueSubfield σ)
         (Set.range (Subtype.val : T' → Desingularization.NonarchimedeanAnalysis.NormResidueField P))) Subtype.val_injective ?_
-      letI : Field (graphSwap G) := (isField_of_maximal (maximal_graphSwap hG)).toField
+      let : Field (graphSwap G) := (isField_of_maximal (maximal_graphSwap hG)).toField
       have hsub : (Algebra.adjoin (residueSubfield σ) (Set.range (Subtype.val : T' → Desingularization.NonarchimedeanAnalysis.NormResidueField P))).toSubring ≤
           (residueSubfield (graphFst (graphSwap G))).toSubring := by
         rw [Algebra.adjoin_eq_ring_closure, Subring.closure_le]

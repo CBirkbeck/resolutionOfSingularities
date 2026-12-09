@@ -37,7 +37,7 @@ lemma eq_sum_monomial_mul_expand_exponentClassPart {q : ℕ} (hq : q ≠ 0) (f :
   have hI0 : I0 ∈ exponentBox j q := (mem_exponentBox hq0).2 fun i => by simp [I0]; exact Nat.mod_lt _ hq0
   have hle : I0 ≤ M := by rw [hM]; exact le_add_self
   rw [Finset.sum_eq_single I0]
-  · rw [if_pos hle, show M - I0 = q • Mq by rw [hM, add_tsub_cancel_right], coeff_expand_smul,
+  · rw [ite_eq_left hle, show M - I0 = q • Mq by rw [hM, add_tsub_cancel_right], coeff_expand_smul,
       coeff_exponentClassPart, ← hM]
   · intro I hI hne
     split_ifs with hIM
@@ -140,7 +140,7 @@ lemma derivation_aeval_eq_sum_pderiv_add (δ : Derivation S O O) (x : σ → O) 
   induction G using MvPolynomial.induction_on with
   | C a =>
     rw [mapCoeffsAdd_C]
-    simp [MvPolynomial.aeval_C]
+    simp
   | add F G hF hG =>
     rw [map_add, map_add, hF, hG, mapCoeffsAdd_add, map_add]
     simp only [map_add, add_mul, Finset.sum_add_distrib]; ring

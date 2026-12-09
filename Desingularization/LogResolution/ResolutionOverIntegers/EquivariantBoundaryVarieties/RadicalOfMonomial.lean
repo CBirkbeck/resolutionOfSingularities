@@ -11,10 +11,12 @@ theorem monomial_mul {r : ℕ} (x : Fin r → K) (a b : Fin r → ℕ) : monomia
   rw [← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl fun i _ => by rw [Pi.add_apply, pow_add]
 
+omit [FaithfulSMul k K] in
 theorem monomial_mem {R : Subalgebra k K} {r : ℕ} {x : Fin r → K} (hx : ∀ i, x i ∈ R) (a : Fin r → ℕ) :
     monomial x a ∈ R :=
   Subalgebra.prod_mem _ fun i _ => Subalgebra.pow_mem _ (hx i) _
 
+omit [FaithfulSMul k K] in
 theorem monomial_mem_spanIn_monomial_of_le {R : Subalgebra k K} {r : ℕ} {x : Fin r → K} (hx : ∀ i, x i ∈ R) {a c : Fin r → ℕ}
     (h : c ≤ a) : monomial x a ∈ spanIn R {monomial x c} := by
   rw [OrderLattice.mem_spanIn_singleton]
@@ -23,7 +25,7 @@ theorem monomial_mem_spanIn_monomial_of_le {R : Subalgebra k K} {r : ℕ} {x : F
   rw [monomial_mul, tsub_add_cancel_of_le h]
 
 theorem isUpperSet_setOf_one_le {r : ℕ} (s : Finset (Fin r)) : IsUpperSet {a : Fin r → ℕ | ∀ i ∈ s, 1 ≤ a i} :=
-  fun a ha b hab i hi => le_trans (ha i hi) (hab i)
+  fun _ ha _ hab i hi => le_trans (ha i hi) (hab i)
 
 theorem radicalIn_monomial_eq_spanIn_of_one_le (hm0 : MonomialIdealIntersectColonPrime k) {π : IdealSheaf k K} {R : Subalgebra k K} (hR : IsChartPoint R) (C : LogCoordinates R (π R))
     (hS : IsPositiveOrthant C) (b : Fin C.r → ℕ) (hb : ∀ i, 1 ≤ b i) :
@@ -40,7 +42,7 @@ theorem radicalIn_monomial_eq_spanIn_of_one_le (hm0 : MonomialIdealIntersectColo
         rw [← this]; exact monomial_mem_spanIn_monomial_of_le hx (fun j => by
           by_cases h : j = i
           · subst h; simpa using hb j
-          · simp [Pi.single_apply, h])
+          · simp [h])
       have hfn : f ^ n ∈ boundaryStratumIdeal R C.boundaryEquation {i} := by
         obtain ⟨c, hc⟩ := OrderLattice.mem_spanIn_singleton.1 hn
         rw [← hc]
@@ -84,7 +86,7 @@ theorem radicalIn_monomial_eq_spanIn_of_one_le (hm0 : MonomialIdealIntersectColo
     rintro _ rfl
     refine ⟨monomial_mem hx _, ∑ i, b i, ?_⟩
     have e : monomial C.boundaryEquation (fun _ => 1) ^ (∑ i, b i) = monomial C.boundaryEquation (fun _ => ∑ i, b i) := by
-      unfold monomial; rw [← Finset.prod_pow]; simp [← pow_mul]
+      unfold monomial; rw [← Finset.prod_pow]; simp
     rw [e]
     exact monomial_mem_spanIn_monomial_of_le hx (fun i => Finset.single_le_sum (fun j _ => Nat.zero_le (b j)) (Finset.mem_univ i))
 

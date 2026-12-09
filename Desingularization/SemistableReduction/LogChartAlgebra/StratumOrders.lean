@@ -152,7 +152,7 @@ theorem ord_mul {m m' : K} (hm : m ∈ Desingularization.LogRegularModels.monomi
   ((hL.ordF K π ξ hP hC).1 m hm m' hm').1
 
 theorem ord_one (h1 : (1 : K) ∈ Desingularization.LogRegularModels.monomials π ξ) : ord π ξ 1 = 0 :=
-  ((hL.ordF K π ξ hP hC).1 1 h1 1 h1).2.2.2.2 ⟨ξ.one_mem, one_ne_zero, by simpa using ξ.one_mem⟩
+  ((hL.ordF K π ξ hP hC).1 1 h1 1 h1).2.2.2.2 ⟨ξ.one_mem, one_ne_zero, by simp⟩
 
 theorem ord_nonneg {m : K} (hm : m ∈ Desingularization.LogRegularModels.monomials π ξ) : 0 ≤ ord π ξ m :=
   ((hL.ordF K π ξ hP hC).1 m hm m hm).2.2.1

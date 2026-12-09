@@ -53,7 +53,7 @@ variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 def ForallWholeDescentLevelWithFrame (X : ∀ {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
     [CharP P p] {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ} {hj : j ≤ n},
     DescentLevel p η t j hj .top → FramedSeriesSetting k p η j → Prop) : Prop :=
-  ForallDescentLevel k p .top fun {_ P _ _ _ _ _ _ _ η _ _ j hj} _ _ Y => ∀ [CharP P p], DeckTransformProperties Y.S₀ hj → DeckTransformProperties Y.S hj →
+  ForallDescentLevel k p .top fun {_ P _ _ _ _ _ η _ _ j hj} _ _ _ Y => ∀ [CharP P p], DeckTransformProperties Y.S₀ hj → DeckTransformProperties Y.S hj →
     ∀ (F : OrthonormalFlagFrame Y.T.toUltrametricSetting) (U : FramedSeriesSetting k p η j), Nonempty (U.BuiltFrom Y.T.toUltrametricSetting F) → X Y U
 
 def ExistsDeckGroupActionOfInfinite : Prop := ForallWholeDescentLevelWithFrame k p fun {_ _ _ _ _ _ _ _ _ _ _ _ hj} Y U => ¬ DeckTransformationsFinite Y.S₀ hj →

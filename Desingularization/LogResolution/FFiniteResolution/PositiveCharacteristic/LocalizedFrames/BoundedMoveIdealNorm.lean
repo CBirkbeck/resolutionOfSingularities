@@ -12,6 +12,7 @@ section
 variable {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] {z : Subalgebra k K} {u : SeminormPoint k K}
   (τ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries σ K)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isBoundedMove_mul_of_mem_mulIdeal (FC : FamilyHypotheses k) (hN : IsNoetherianRing z) (hu : u.HasCenterOn z) {R₀ : Subalgebra k K}
     (hR₀ : ∀ r ∈ R₀, HasCoeffsIn (z : Set K) (τ r)) {X Y : IdealSheaf k K} {t₁ t₂ : ℝ} (h₁ : 0 ≤ t₁) (h₂ : 0 ≤ t₂)
     (hX : ∀ x ∈ X R₀, IsBoundedMove z u τ t₁ x) (hY : ∀ y ∈ Y R₀, IsBoundedMove z u τ t₂ y) :
@@ -20,6 +21,7 @@ theorem isBoundedMove_mul_of_mem_mulIdeal (FC : FamilyHypotheses k) (hN : IsNoet
   rintro _ ⟨x, hx, y, hy, rfl⟩
   exact isBoundedMove_mul τ FC hN hu (hX x hx) (hY y hy)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isBoundedMove_max_of_mem_addIdeal (FC : FamilyHypotheses k) (hN : IsNoetherianRing z) (hu : u.HasCenterOn z) {R₀ : Subalgebra k K}
     (hR₀ : ∀ r ∈ R₀, HasCoeffsIn (z : Set K) (τ r)) {X Y : IdealSheaf k K} {t₁ t₂ : ℝ} (h₁ : 0 ≤ t₁)
     (hX : ∀ x ∈ X R₀, IsBoundedMove z u τ t₁ x) (hY : ∀ y ∈ Y R₀, IsBoundedMove z u τ t₂ y) :
@@ -29,7 +31,8 @@ theorem isBoundedMove_max_of_mem_addIdeal (FC : FamilyHypotheses k) (hN : IsNoet
   · exact isBoundedMove_mono τ (le_max_left _ _) (hX x hx)
   · exact isBoundedMove_mono τ (le_max_right _ _) (hY x hx)
 
-theorem isBoundedMove_toFun_of_expansion_eq_C (hu : u.HasCenterOn z) {x t : K} (hx : x ∈ z) (h : τ t = C x) : IsBoundedMove z u τ (u.v x) t := by
+omit [Desingularization.LogResolution.FFiniteCharPos k] [Finite σ] in
+theorem isBoundedMove_toFun_of_expansion_eq_C (_ : u.HasCenterOn z) {x t : K} (hx : x ∈ z) (h : τ t = C x) : IsBoundedMove z u τ (u.v x) t := by
   classical
   have hv0 : u.v 0 = 0 := (u.supp 0 u.R.zero_mem).2 (fun h => h.2.1 rfl)
   refine ⟨?_, ?_⟩
@@ -51,6 +54,7 @@ end
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isBoundedMove_idealNorm_of_ballSup_le (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (FC : FamilyHypotheses k) (hcube : IsCubeOneVariable A B i T N)
     {s : IdealSheaf k A.K} (hs : A.IsStable s) {V : BirationalSpace k A.K} (hVs : V ⊆ normalizedBlowup A.space s) {y : Subalgebra k A.K} (hyV : y ∈ V)
     {p : LocalPresentation k B.K} (hp : IsBallPresentation i A.boundaryIdeal y ![T] T p)

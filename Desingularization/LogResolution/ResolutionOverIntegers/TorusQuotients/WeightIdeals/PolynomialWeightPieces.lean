@@ -13,6 +13,7 @@ variable {k K K' K'' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [
   [Algebra K K'] [IsScalarTower k K K'] [Field K''] [Algebra k K'']
   [Algebra K K''] [Algebra K' K''] [IsScalarTower k K K''] [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 
+omit [IsScalarTower k K' K''] in
 theorem exists_eq_mul_pow_of_mem_piece_snoc {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'} (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''}
     (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T) {d : Fin l → ℤ} {j : ℤ} {x : K''}
     (hx : x ∈ X''.F.G.pc (Fin.snoc d j)) : ∃ c : K', x = algebraMap K' K'' c * T ^ j := by
@@ -24,6 +25,7 @@ theorem exists_eq_mul_pow_of_mem_piece_snoc {F₀ : EquivariantBoundaryVariety k
   simp only [map_zpow₀]
   ring
 
+omit [IsScalarTower k K' K''] in
 theorem hasWeight_of_mem_piece {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'} (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''}
     (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T) {a : Fin (l + 1) → ℤ} {x : K''}
     (hx : x ∈ X''.F.G.pc a) : HasWeight (K' := K') T (a (Fin.last l)) x := by
@@ -35,6 +37,7 @@ theorem exists_eq_algebraMap_of_mem_piece_zero {F₀ : EquivariantBoundaryVariet
   obtain ⟨h, rfl⟩ := GradedPieceMonomials.exists_eq_algebraMap_mul_prod_var_of_mem_piece X'' hx
   exact ⟨h, by simp⟩
 
+omit [IsScalarTower k K' K''] in
 theorem isWeightInvariant_of_isHomogeneous {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'} (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''}
     (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T) {A : Subalgebra k K''}
     (hA : X''.F.G.IsHomogeneous A) : IsWeightInvariant (K' := K') T A := by
@@ -53,6 +56,7 @@ variable {k K K' K'' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [
   [Algebra K K'] [IsScalarTower k K K'] [Field K''] [Algebra k K'']
   [Algebra K K''] [Algebra K' K''] [IsScalarTower k K K''] [IsScalarTower k K' K''] [IsScalarTower K K' K'']
 
+omit [IsScalarTower k K' K''] in
 theorem transcendental_last_var {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X' : FrameOverBase F₀ l K') (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''}
     (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T) : Transcendental K' T := by
   set s : Set (Fin (l + 1)) := Set.range (Fin.castSucc : Fin l → Fin (l + 1)) with hs
@@ -88,6 +92,7 @@ theorem transcendental_last_var {F₀ : EquivariantBoundaryVariety k K 0} {l : �
   have hc : (algebraMap L K'').comp φ = algebraMap K' K'' := RingHom.ext fun _ => rfl
   rw [hc]; exact hpT
 
+omit [IsScalarTower k K' K''] in
 theorem adjoin_last_var_eq_top {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X' : FrameOverBase F₀ l K') (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''}
     (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T) :
     IntermediateField.adjoin K' {T} = ⊤ := by
@@ -146,9 +151,9 @@ theorem eq_zero_of_sum_eq_zero_of_hasWeight {T : K''} (hT : Transcendental K' T)
   have hco := congrArg (fun Q : Polynomial K' => Q.coeff (n i)) hP0
   simp only [hP, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at hco
   rw [Finset.sum_eq_single i] at hco
-  · rw [hc i hi]; simp only [if_true] at hco; rw [hco, map_zero, zero_mul]
+  · rw [hc i hi]; simp only [ite_true] at hco; rw [hco, map_zero, zero_mul]
   · intro j hj hji
-    rw [if_neg]; intro h; exact hji (hninj hj hi h.symm)
+    rw [ite_eq_right]; intro h; exact hji (hninj hj hi h.symm)
   · intro h; exact absurd hi h
 
 end

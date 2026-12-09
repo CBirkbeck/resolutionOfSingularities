@@ -18,9 +18,10 @@ lemma norm_det_le_one {j : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist 
 variable {p : ℕ} [hp : Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   [CharP P p] {G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P}
 
+omit [IsUltrametricDist P] [CharP P p] hp in
 lemma coeff_single_sub_C (b : Fin j) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) (c : G.E) :
     coeff (Finsupp.single b 1) (f - C c) = coeff (Finsupp.single b 1) f := by
-  rw [map_sub, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), sub_zero]
+  rw [map_sub, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), sub_zero]
 
 theorem norm_det_linearPart_taylor_eq_one [CompleteSpace P] {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv : IsAutFixingOrigin v) {σ : G.E →+* G.E}
     (hσ : IsIsometricSubstitution G v σ) :
@@ -45,10 +46,10 @@ theorem norm_det_linearPart_taylor_eq_one [CompleteSpace P] {v : Fin j → Desin
     rw [Matrix.mul_apply, Matrix.one_apply]
     simp only [Matrix.map_apply, A, M, Matrix.of_apply]
     simp only [coeff_single_sub_C, coeff_map] at h1
-    rw [← h1, map_add, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), zero_add, coeff_X]
+    rw [← h1, map_add, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_add, coeff_X]
     by_cases hmb : m = b
     · subst hmb; simp
-    · rw [if_neg (fun h => hmb (Finsupp.single_left_injective one_ne_zero h).symm), if_neg hmb]
+    · rw [ite_eq_right (fun h => hmb (Finsupp.single_left_injective one_ne_zero h).symm), ite_eq_right hmb]
   have hd := congrArg Matrix.det hmul
   rw [Matrix.det_mul, Matrix.det_one, show (A.map σ).det = σ A.det from (RingHom.map_det σ A).symm] at hd
   have hn := congrArg norm hd
@@ -59,6 +60,7 @@ theorem norm_det_linearPart_taylor_eq_one [CompleteSpace P] {v : Fin j → Desin
   have : ‖M.det‖ < 1 := lt_of_le_of_ne hM hne
   nlinarith [norm_nonneg A.det, norm_nonneg M.det]
 
+omit [IsUltrametricDist P] [CharP P p] hp in
 theorem isAutFixingOrigin_taylor_sub_C (σ0 : G.E →+* G.E) (hσ0 : ∀ x, ‖σ0 x‖ = ‖x‖) (y : Fin j → G.E) (hy : ∀ m, ‖y m‖ ≤ 1)
     (hdet : ‖(Matrix.of fun a b => coeff (Finsupp.single b 1) (G.taylor (y a))).det‖ = 1) :
     IsAutFixingOrigin (fun m => map σ0 (G.taylor (y m)) - C (σ0 (y m))) := by
@@ -67,7 +69,7 @@ theorem isAutFixingOrigin_taylor_sub_C (σ0 : G.E →+* G.E) (hσ0 : ∀ x, ‖�
   refine ⟨⟨fun m => ⟨fun I => ?_, by rw [hc, norm_zero]; exact zero_lt_one⟩, ?_⟩, hc⟩
   · by_cases hI : I = 0
     · rw [hI, coeff_zero_eq_constantCoeff_apply, hc, norm_zero]; exact zero_le_one
-    · rw [map_sub, coeff_C, if_neg hI, sub_zero, coeff_map, hσ0]
+    · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero, coeff_map, hσ0]
       exact (G.norm_coeff_taylor_le _ _).trans (hy m)
   · rw [constantCoeff_jacobian]
     have : (Matrix.of fun a b => coeff (Finsupp.single b 1)

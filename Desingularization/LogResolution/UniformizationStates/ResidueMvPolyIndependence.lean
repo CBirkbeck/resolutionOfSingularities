@@ -15,6 +15,7 @@ def IsResidueMvPolyIndependent (K₀ : Subfield Ω) (s : Fin e → Ω) {f : ℕ}
   ∀ P : Fin f → MvPolynomial (Fin e) (residueSubfield K₀),
     ∑ i, MvPolynomial.aeval (residueFamily s) (P i) * b i = 0 → ∀ i, P i = 0
 
+omit [IsUltrametricDist Ω] in
 theorem aeval_C_inv_mul (c : K₀) (a : MvPolynomial (Fin e) K₀) :
     MvPolynomial.aeval s (MvPolynomial.C c⁻¹ * a) = ((c : Ω))⁻¹ * MvPolynomial.aeval s a := by
   rw [map_mul, MvPolynomial.aeval_C]; rfl
@@ -22,7 +23,7 @@ theorem aeval_C_inv_mul (c : K₀) (a : MvPolynomial (Fin e) K₀) :
 variable (hG : ∀ G : MvPolynomial (Fin e) Ω, (∀ I, G.coeff I ∈ K₀) → ∀ I, ‖G.coeff I‖ ≤ ‖MvPolynomial.eval s G‖)
   (hs1 : ∀ i, ‖s i‖ ≤ 1)
 
-include hG hs1 in
+include hs1 in
 theorem norm_coeff_le_norm_sum_mul_aeval_of_isResidueMvPolyIndependent {f : ℕ} (y : Fin f → Ω) (hy1 : ∀ i, ‖y i‖ ≤ 1) (hb : IsResidueMvPolyIndependent K₀ s (fun i => residue (y i)))
     (a : Fin f → MvPolynomial (Fin e) K₀) (i : Fin f) (I : Fin e →₀ ℕ) :
     ‖(((a i).coeff I : K₀) : Ω)‖ ≤ ‖∑ j, y j * MvPolynomial.aeval s (a j)‖ := by
@@ -59,7 +60,7 @@ theorem norm_coeff_le_norm_sum_mul_aeval_of_isResidueMvPolyIndependent {f : ℕ}
     exact one_ne_zero this
   set S := ∑ j, y j * MvPolynomial.aeval s (a' j)
   have hterm : ∀ j, ‖y j * MvPolynomial.aeval s (a' j)‖ ≤ 1 := fun j => by
-    rw [norm_mul]; exact mul_le_one₀ (hy1 j) (norm_nonneg _) (norm_aeval_le_one K₀ hs1 (ha'1 j))
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hy1 j)).trans (norm_aeval_le_one K₀ hs1 (ha'1 j))
   have hS1 : ‖S‖ ≤ 1 := norm_sum_le_one _ _ fun j _ => hterm j
   have hresS : residue S = ∑ j, MvPolynomial.aeval (residueFamily s) (coeffReduction K₀ (a' j)) * residue (y j) := by
     rw [residue_sum _ _ fun j _ => hterm j]
@@ -92,7 +93,7 @@ theorem linearIndependent_of_isResidueMvPolyIndependent {f : ℕ} (y : Fin f →
   rw [Fintype.linearIndependent_iff]
   intro g hg
   by_contra hne
-  push_neg at hne
+  push Not at hne
   obtain ⟨i1, hi1⟩ := hne
   obtain ⟨i0, -, hmax⟩ := (Finset.univ : Finset (Fin f)).exists_max_image
     (fun i => ‖((g i : Kc) : Ω)‖) ⟨i1, Finset.mem_univ _⟩
@@ -114,7 +115,7 @@ theorem linearIndependent_of_isResidueMvPolyIndependent {f : ℕ} (y : Fin f →
     rw [this, hg, mul_zero]
   choose a h ha hh hhn hrel using fun i => exists_residue_mul_eq_of_mem_closureAdjoinRange hG hs1 (hcK i) (hc1 i)
   have hterm : ∀ i, ‖c i * y i‖ ≤ 1 := fun i => by
-    rw [norm_mul]; exact mul_le_one₀ (hc1 i) (norm_nonneg _) (hy1 i)
+    rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 i)).trans (hy1 i)
   have hres0 : ∑ i, residue (c i) * residue (y i) = 0 := by
     have := congrArg residue hsum
     rw [residue_sum _ _ fun i _ => hterm i, residue_zero] at this

@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_nonUnitsIn_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {x : K} :
     x ∈ nonUnitsIn (localizationAt A p) ↔ x ∈ spanIn (localizationAt A p) ((fun a : A => (a : K)) '' (p : Set A)) := by
   constructor
@@ -21,14 +22,15 @@ theorem mem_nonUnitsIn_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp
     rintro _ ⟨a, ha, rfl⟩
     exact ⟨le_localizationAt A p a.2, (NormalAffineChart.mem_iff_not_isUnitIn_localizationAt hp a).1 ha⟩
 
+omit [FaithfulSMul k K] in
 theorem ringKrullDim_localizationAt_add_one_le {A : Subalgebra k K} {p q : Ideal A} (hp : p.IsPrime) (hq : q.IsPrime) (hpq : p < q) :
     ringKrullDim (localizationAt A p) + 1 ≤ ringKrullDim (localizationAt A q) := by
   have h1 := le_localizationAt A p
   have h2 := le_localizationAt A q
-  letI : Algebra A (localizationAt A p) := (Subalgebra.inclusion h1).toRingHom.toAlgebra
-  haveI := NormalAffineChart.isLocalization_atPrime_localizationAt hp h1
-  letI : Algebra A (localizationAt A q) := (Subalgebra.inclusion h2).toRingHom.toAlgebra
-  haveI := NormalAffineChart.isLocalization_atPrime_localizationAt hq h2
+  let : Algebra A (localizationAt A p) := (Subalgebra.inclusion h1).toRingHom.toAlgebra
+  have := NormalAffineChart.isLocalization_atPrime_localizationAt hp h1
+  let : Algebra A (localizationAt A q) := (Subalgebra.inclusion h2).toRingHom.toAlgebra
+  have := NormalAffineChart.isLocalization_atPrime_localizationAt hq h2
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height p (localizationAt A p),
     IsLocalization.AtPrime.ringKrullDim_eq_height q (localizationAt A q)]
   have key := Ideal.height_add_one_le_of_lt_of_isPrime hpq

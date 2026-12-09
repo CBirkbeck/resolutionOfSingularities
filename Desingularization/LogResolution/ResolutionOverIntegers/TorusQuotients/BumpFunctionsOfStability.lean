@@ -15,7 +15,7 @@ theorem isCompact_saturation {α ι : Type*} [TopologicalSpace α] {L : Set α} 
     exact hC
   have hK : IsCompact (f ⁻¹' (f '' (Subtype.val ⁻¹' C))) :=
     ((hs.image hf).isClosed.preimage hf).isCompact
-  convert hK.image continuous_subtype_val using 1
+  convert hK.image continuous_subtypeVal using 1
   ext x
   constructor
   · rintro ⟨hxL, w, hwC, hw⟩

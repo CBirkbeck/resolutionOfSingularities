@@ -22,6 +22,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
 open Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing in
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem exists_isComponentFrame_isAdmissibleFrame (hNV : NormalizedClosureIsNormalVariety.{u} p) (hNQ : NormalizedClosureIsQuasiProjective.{u} p) (hNR : NormalizedClosureIsLogRegularOffBoundary.{u} p)
     (K : Type u) [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] (F : EquivariantBoundaryVariety (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K 0)
     (hF : IsAdmissibleFrame p true F) {m : ℕ} (D : Fin (m + 1) → Set (Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K)) (hD : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDivisorData F D)
@@ -80,6 +81,7 @@ theorem exists_isComponentFrame_isAdmissibleFrame (hNV : NormalizedClosureIsNorm
     ⟨rfl, fun _ _ => rfl, rfl⟩, ?_⟩
   exact ⟨hF.1, hNQ K F hF W hW O hOW hODVR KH ρ hρ, fun _ => htπ, fun h => absurd h (by decide)⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsHypersurfaceFrame_of_normalizedClosure (hNV : NormalizedClosureIsNormalVariety.{u} p) (hNQ : NormalizedClosureIsQuasiProjective.{u} p) (hNR : NormalizedClosureIsLogRegularOffBoundary.{u} p) (hNormalizedTransform : TraceDivisorsAreSaturatedDivisorData.{u} p) :
     Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.NormalizedBlowupProperties.ExistsHypersurfaceFrame.{u} p := by
   intro K _ _ _ F hF m D hD hS W hW O hO KH _ _ ρ hρ
@@ -87,22 +89,28 @@ theorem existsHypersurfaceFrame_of_normalizedClosure (hNV : NormalizedClosureIsN
   obtain ⟨FH, hH, hok⟩ := exists_isComponentFrame_isAdmissibleFrame p hNV hNQ hNR K F hF D hD hS W hW O hO KH ρ hρ
   exact ⟨FH, hH, hok, hNormalizedTransform K F hF D hD hS W hW O hO KH ρ hρ FH hH⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsHypersurfaceFrame_of_residueImageRegular_trace (hRH : RealizableDivisorNormalization.{u} p) (hRR : ResidueImageRegularNormalOffBoundary.{u} p) (hTraceFinite : TraceDivisorsFinite.{u} p) (hTS : TraceDivisorsSncOffBoundary.{u} p) :
     Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.NormalizedBlowupProperties.ExistsHypersurfaceFrame.{u} p :=
   existsHypersurfaceFrame_of_normalizedClosure p (normalizedClosureIsNormalVariety p) (normalizedClosureIsQuasiProjective p) (normalizedClosureIsLogRegularOffBoundary_of_residueImage p hRR) (traceDivisorsAreSaturatedDivisorData_of_sncOffBoundary p hRH hRR hTraceFinite hTS)
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsHypersurfaceFrame_of_traceDivisorsFinite_snc (hRH : RealizableDivisorNormalization.{u} p) (hTraceFinite : TraceDivisorsFinite.{u} p) (hTS : TraceDivisorsSncOffBoundary.{u} p) : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.NormalizedBlowupProperties.ExistsHypersurfaceFrame.{u} p :=
   existsHypersurfaceFrame_of_residueImageRegular_trace p hRH (residueImageRegularNormalOffBoundary p) hTraceFinite hTS
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsHypersurfaceFrame_of_traceDivisorsSncOffBoundary (hRH : RealizableDivisorNormalization.{u} p) (hTS : TraceDivisorsSncOffBoundary.{u} p) : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.NormalizedBlowupProperties.ExistsHypersurfaceFrame.{u} p :=
   existsHypersurfaceFrame_of_traceDivisorsFinite_snc p hRH (traceDivisorsFinite p) hTS
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsHypersurfaceFrame_of_traceSubsingleton_boundarySnc (hRH : RealizableDivisorNormalization.{u} p) (hSub : TraceComponentThroughResidueSubsingleton.{u} p) (hB : TraceBoundaryIsSncOffBoundary.{u} p) : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.NormalizedBlowupProperties.ExistsHypersurfaceFrame.{u} p :=
   existsHypersurfaceFrame_of_traceDivisorsSncOffBoundary p hRH (traceDivisorsSncOffBoundary_of_traceBoundaryIsSnc p hSub hB)
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsHypersurfaceFrame_of_traceBoundaryIsSncOffBoundary (hRH : RealizableDivisorNormalization.{u} p) (hB : TraceBoundaryIsSncOffBoundary.{u} p) : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.NormalizedBlowupProperties.ExistsHypersurfaceFrame.{u} p :=
   existsHypersurfaceFrame_of_traceSubsingleton_boundarySnc p hRH (traceComponentThroughResidueSubsingleton p) hB
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsHypersurfaceFrame_of_traceBoundaryRadical (hRH : RealizableDivisorNormalization.{u} p) (hRad : TraceBoundaryRadicalEqProdEquations.{u} p) : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.NormalizedBlowupProperties.ExistsHypersurfaceFrame.{u} p :=
   existsHypersurfaceFrame_of_traceBoundaryIsSncOffBoundary p hRH (traceBoundaryIsSncOffBoundary_of_radicalEqProdEquations p hRad)
 

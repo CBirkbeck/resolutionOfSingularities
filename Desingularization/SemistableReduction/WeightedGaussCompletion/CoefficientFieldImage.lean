@@ -97,13 +97,16 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
 variable (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p n P) (G' : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (tay' : T.K' →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
   (htl : ∀ x I, ‖coeff I (tay' x)‖ ≤ ‖x‖)
 
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma norm_psi_algebraMap {m : ℕ} (G' : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p m P) (c : P) :
     ‖G'.ψ (algebraMap P G'.O c)‖ = ‖c‖ := by
   rw [G'.iso]
   change Desingularization.NonarchimedeanAnalysis.supNorm (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) c) = _
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]
 
+omit hp in
 include htl in
+omit [CharP P p] in
 lemma mk_baseCoords_eq_algebraMap_add (htu : ∀ m, tay' (T.u m) = C (T.u m : P) + X m) (i : Fin j) :
     (⟨tay' (T.u i), (G'.O_eq _).2 ⟨‖T.u i‖, htl (T.u i)⟩⟩ : G'.O) =
       algebraMap P G'.O (T.u i : P) + G'.u i := by
@@ -117,7 +120,7 @@ theorem orthonormalPBasis_thetaCoeffField_baseCoords (htu : ∀ m, tay' (T.u m) 
   have hb1 : ∀ i, ‖b i‖ ≤ 1 := fun i => by
     have h1 := norm_baseCoords_le_one T i
     rw [← hb i, norm_pow] at h1
-    by_contra h; push_neg at h
+    by_contra h; push Not at h
     have : 1 < ‖b i‖ ^ p := one_lt_pow₀ h hp.out.ne_zero
     linarith
   have hw := orthonormalPBasis_pow_mul_add_pow (p := p) G'.opb (fun _ => 1) (fun i => G'.ψ (algebraMap P G'.O (b i)))

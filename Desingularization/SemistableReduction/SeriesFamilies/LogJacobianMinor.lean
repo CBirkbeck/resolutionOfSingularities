@@ -12,14 +12,14 @@ theorem coeff_single_C_mul_one_add_X {N : Type} [DecidableEq N] (a : K) (j₀ n 
     coeff (Finsupp.single n 1) (C a * (1 + C 1 * X j₀) : MvPowerSeries N K) = if n = j₀ then a else 0 := by
   rw [coeff_C_mul, map_one, one_mul, map_add, coeff_X, coeff_one]
   have h1 : Finsupp.single n 1 ≠ (0 : N →₀ ℕ) := Finsupp.single_ne_zero.mpr one_ne_zero
-  simp only [h1, if_false, zero_add, Finsupp.single_left_inj one_ne_zero]
+  simp only [h1, ite_false, zero_add, Finsupp.single_left_inj one_ne_zero]
   split_ifs <;> simp
 
 theorem coeff_single_C_add_X {N : Type} [DecidableEq N] (a : K) (j₀ n : N) :
     coeff (Finsupp.single n 1) (C a + C 1 * X j₀ : MvPowerSeries N K) = if n = j₀ then 1 else 0 := by
   rw [map_one, one_mul, map_add, coeff_X, coeff_C]
   have h1 : Finsupp.single n 1 ≠ (0 : N →₀ ℕ) := Finsupp.single_ne_zero.mpr one_ne_zero
-  simp only [h1, if_false, zero_add, Finsupp.single_left_inj one_ne_zero]
+  simp only [h1, ite_false, zero_add, Finsupp.single_left_inj one_ne_zero]
 
 noncomputable def logJacobianRows {R : Subalgebra k K} {πR : Set K} (C' : Desingularization.LogRegularModels.LogCoordinates R πR) {σ : Type} (τ : K → MvPowerSeries σ K) :
     (Fin C'.r ⊕ Fin C'.c ⊕ Fin C'.d) → MvPowerSeries σ K :=

@@ -33,6 +33,7 @@ theorem isPBasis_of_forall_eq_sum_of_isPIndependent [CharP R p] {ι : Type} [Fin
 
 end
 
+omit hp in
 theorem isPBasis_comp_equiv_symm {R : Type u} [CommRing R] {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (e : ι ≃ κ) {t : ι → R} (ht : IsPBasis p t) : IsPBasis p (t ∘ e.symm) := by
   let E : (ι → Fin p) ≃ (κ → Fin p) := e.arrowCongr (Equiv.refl _)
@@ -52,6 +53,7 @@ theorem isPBasis_comp_equiv_symm {R : Type u} [CommRing R] {ι κ : Type} [Finty
     funext J
     rw [← this]; simp
 
+omit hp in
 theorem hasPDegreeOfUniqueComponents : HasPDegreeOfUniqueComponents.{u} p := by
   intro k Ω _ _ _ _ K ι _ _ t htK hu
   let tK : ι → K := fun j => ⟨t j, htK j⟩

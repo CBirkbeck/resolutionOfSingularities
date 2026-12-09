@@ -36,6 +36,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem algebraMap_mem_spanIn_image {R₀ : Subalgebra k K} {R : Subalgebra k K'} (hd : R₀ ≤ comapBase R) {S : Set K} {x : K}
     (hx : x ∈ spanIn R₀ S) : algebraMap K K' x ∈ spanIn R ((algebraMap K K') '' S) := by
   change x ∈ Submodule.span R₀ S at hx
@@ -50,6 +51,7 @@ theorem algebraMap_mem_spanIn_image {R₀ : Subalgebra k K} {R : Subalgebra k K'
     rw [map_mul]
     exact Submodule.smul_mem _ (⟨_, hc⟩ : R) a
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem spanIn_image_spanIn_eq {R₀ : Subalgebra k K} {R : Subalgebra k K'} (hd : R₀ ≤ comapBase R) (S : Set K) :
     spanIn R ((algebraMap K K') '' spanIn R₀ S) = spanIn R ((algebraMap K K') '' S) := by
   unfold spanIn
@@ -62,6 +64,7 @@ theorem spanIn_image_spanIn_eq {R₀ : Subalgebra k K} {R : Subalgebra k K'} (hd
     rintro _ ⟨x, hx, rfl⟩
     exact ⟨x, Submodule.subset_span hx, rfl⟩
 
+omit [FaithfulSMul k K'] in
 theorem pullToExtension_eq_spanIn_singleton_of_div_mem (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hV : VarietyProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) (J : IdealSheaf k K)
     {A₁ : Subalgebra k K} (hA₁X : spec A₁ ⊆ X) {S : Set K} (hS : ∀ R' ∈ spec A₁, J R' = spanIn R' S) {s : K}
     (hs : s ∈ S) {R : Subalgebra k K'} (hR : IsLocalSubalgebra R) (hA : A₁ ≤ comapBase (K := K) R)

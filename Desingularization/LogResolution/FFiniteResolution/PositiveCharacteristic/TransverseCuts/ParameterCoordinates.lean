@@ -37,11 +37,11 @@ theorem ringKrullDim_eq_numMonomials_add_numFreeParams [Desingularization.LogRes
   have hp : 1 < ringExpChar K := C.dim.1
   have hκ := Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.RegularChartLogCoord.hasPDegree_residueField_of_isResiduePBasisLift (R := R) C.W C.res hp
   obtain ⟨-, -, -, -, hfr, -, hEssFiniteType⟩ := (subalgebraSpec_properties k).pt hR
-  haveI := hEssFiniteType
-  haveI := hfr
-  haveI : Algebra.EssFiniteType R K := Algebra.EssFiniteType.of_isLocalization K (nonZeroDivisors R)
-  haveI : Algebra.EssFiniteType k K := Algebra.EssFiniteType.comp k R K
-  haveI : Algebra.EssFiniteType k (ResidueField R) :=
+  have := hEssFiniteType
+  have := hfr
+  have : Algebra.EssFiniteType R K := Algebra.EssFiniteType.of_isLocalization K (nonZeroDivisors R)
+  have : Algebra.EssFiniteType k K := Algebra.EssFiniteType.comp k R K
+  have : Algebra.EssFiniteType k (ResidueField R) :=
     inferInstanceAs (Algebra.EssFiniteType k (R ⧸ maximalIdeal R))
   obtain ⟨n, hn⟩ := Desingularization.LogResolution.FFiniteRings.PDegree.exists_trdeg_eq_natCast (k := k) (K := K)
   obtain ⟨h, d', hdim, hd', hsum⟩ := hDP K R n hR hn

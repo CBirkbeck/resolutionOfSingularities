@@ -87,6 +87,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {R : Type u} [CommRing R]
 noncomputable def replaceVariable (i : σ) (y : MvPowerSeries σ R) : σ → MvPowerSeries σ R :=
   fun m => if m = i then y else X m
 
+omit [Fintype σ] in
 lemma constantCoeff_replaceVariable {i : σ} {y : MvPowerSeries σ R} (hy : constantCoeff y = 0) :
     ∀ m, constantCoeff (replaceVariable i y m) = 0 := by
   intro m; unfold replaceVariable; split_ifs <;> simp [hy]
@@ -94,6 +95,7 @@ lemma constantCoeff_replaceVariable {i : σ} {y : MvPowerSeries σ R} (hy : cons
 lemma hasSubst_replaceVariable {i : σ} {y : MvPowerSeries σ R} (hy : constantCoeff y = 0) : HasSubst (replaceVariable i y) :=
   hasSubst_of_constantCoeff_zero (constantCoeff_replaceVariable hy)
 
+omit [DecidableEq σ] in
 lemma hasOrderAtLeast_subst_sub {a a' : σ → MvPowerSeries σ R} (ha : HasSubst a) (ha' : HasSubst a')
     (u : MvPowerSeries σ R) (N : ℕ)
     (h : ∀ d : σ →₀ ℕ, coeff d u ≠ 0 →
@@ -116,6 +118,7 @@ lemma finsuppProd_replaceVariable_pow (i : σ) (y : MvPowerSeries σ R) (d : σ 
   · simp [replaceVariable]
   · apply Finset.prod_congr rfl; intro s hs; simp [replaceVariable, Finset.ne_of_mem_erase hs]
 
+omit [Fintype σ] [DecidableEq σ] in
 lemma hasOrderAtLeast_pow_sub_pow {n : ℕ} {y y' : MvPowerSeries σ R} (hy : HasOrderAtLeast 1 y) (hy' : HasOrderAtLeast 1 y') (h : HasOrderAtLeast n (y - y'))
     (k : ℕ) : HasOrderAtLeast (n + (k - 1)) (y ^ k - y' ^ k) := by
   rw [← geom_sum₂_mul y y' k, add_comm]
@@ -146,6 +149,7 @@ end
 section
 variable {σ : Type} [Fintype σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [Fintype σ] in
 lemma norm_coeff_mul_le_one {f g : MvPowerSeries σ P} (hf : ∀ I, ‖coeff I f‖ ≤ 1) (hg : ∀ I, ‖coeff I g‖ ≤ 1) :
     ∀ I, ‖coeff I (f * g)‖ ≤ 1 := by
   classical
@@ -154,18 +158,21 @@ lemma norm_coeff_mul_le_one {f g : MvPowerSeries σ P} (hf : ∀ I, ‖coeff I f
   apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one
   intro p _
   rw [norm_mul]
-  exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hf _)).trans (hg _)
 
+omit [Fintype σ] [IsUltrametricDist P] in
 lemma norm_coeff_one_le_one : ∀ I, ‖coeff I (1 : MvPowerSeries σ P)‖ ≤ 1 := by
   classical
   intro I; rw [coeff_one]; split_ifs <;> simp
 
+omit [Fintype σ] in
 lemma norm_coeff_pow_le_one {f : MvPowerSeries σ P} (hf : ∀ I, ‖coeff I f‖ ≤ 1) (k : ℕ) :
     ∀ I, ‖coeff I (f ^ k)‖ ≤ 1 := by
   induction k with
   | zero => simpa using norm_coeff_one_le_one
   | succ k ih => rw [pow_succ]; exact norm_coeff_mul_le_one ih hf
 
+omit [Fintype σ] in
 lemma norm_coeff_finsuppProd_pow_le_one {a : σ → MvPowerSeries σ P} (ha : ∀ s I, ‖coeff I (a s)‖ ≤ 1) (d : σ →₀ ℕ) :
     ∀ I, ‖coeff I (d.prod fun s e => a s ^ e)‖ ≤ 1 := by
   unfold Finsupp.prod

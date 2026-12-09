@@ -13,11 +13,11 @@ theorem v_constantCoeff_lt_one_of_mem_span (hξ : IsDistinguished V ξ) {z : Wit
     V.v (WittVector.constantCoeff z) < 1 := by
   obtain ⟨a, w, ha, -, rfl⟩ := hξ
   obtain ⟨y, rfl⟩ := Ideal.mem_span_singleton'.mp hz
-  simp only [map_mul, map_add, map_natCast, CharP.cast_eq_zero, zero_mul, add_zero,
-    WittVector.teichmuller_coeff_zero]
+  simp only [map_mul, map_add, map_natCast, CharP.cast_eq_zero, zero_mul, add_zero]
   calc V.v (WittVector.constantCoeff y) * V.v a ≤ 1 * V.v a := by gcongr; exact V.le_one _
     _ < 1 := by rw [one_mul]; exact ha
 
+omit [CharP O p] [PerfectRing O p] in
 theorem constantCoeff_teichmuller (c : O) : WittVector.constantCoeff (WittVector.teichmuller p c) = c :=
   WittVector.teichmuller_coeff_zero p c
 
@@ -45,7 +45,7 @@ theorem v_eq_one_of_v_sub_one_lt_one {c : O} (hc : V.v (c - 1) < 1) : V.v c = 1 
   have h1 : V.v c ≤ 1 := V.le_one c
   refine le_antisymm h1 ?_
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have h2 : V.v (1 : O) = 1 := V.v.map_one
   have h3 := V.v.map_sub c (c - 1)
   rw [sub_sub_cancel, h2] at h3

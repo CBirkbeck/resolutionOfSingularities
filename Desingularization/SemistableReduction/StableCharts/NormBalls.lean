@@ -57,7 +57,7 @@ theorem close_symm (Z : LaterGaussExtension Y) (P P' : Point Z) (h : Close Z P P
   obtain ⟨a1, a2, a3⟩ := h1
   refine ⟨fun f => ?_, fun i f hf => ?_, fun i f hf => (a3 i f hf).symm⟩
   · rw [norm_sub_rev]; exact a1 f
-  · rw [← nnnorm_neg, neg_sub]; exact a2 i f hf
+  · rw [← nnNorm_neg, neg_sub]; exact a2 i f hf
 
 theorem close_actParameter_add (Z : LaterGaussExtension Y) (s : Fin X.e → Ω) (hs : s ∈ normBall X.e X.ρ) (c : Fin X.e → Ω)
     (hc : c ∈ normBall X.e X.ρ) (Q : Point Z) (hQ : Q ∈ levelSet Z 3) :

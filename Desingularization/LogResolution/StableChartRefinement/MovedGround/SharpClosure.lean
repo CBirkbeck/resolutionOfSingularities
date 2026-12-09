@@ -25,7 +25,7 @@ theorem apply_mem_sharpClosure {κ A : Type u} [Field κ] [CommRing A] [Algebra 
   have h0 : κ₀.toSubring ≤ R := by
     rintro _ ⟨c, rfl⟩
     exact ⟨algebraMap κ A c, rfl⟩
-  letI := algebraOfLE h0
+  let := algebraOfLE h0
   have hR : ∀ x ∈ R, ‖x‖ ≤ 1 := by
     rintro _ ⟨a, rfl⟩
     exact hπ.1 a

@@ -42,26 +42,32 @@ lemma nonempty_quotientTowerData (hTL : UniversalPolydiscs.TowerProperties.{u} p
 
 variable (Y : LevelData p η t j hj κ) (E : BigIsometricExtension k P)
 
+omit [IsUltrametricDist P] in
 lemma norm_extendByZero_le {a : Fin j → E.Q} {ρ : ℝ} (hρ0 : 0 ≤ ρ) (ha : ∀ m, ‖a m‖ ≤ ρ) (m : Fin n) :
     ‖extendByZero n a m‖ ≤ ρ := by
   unfold extendByZero; split_ifs
   · exact ha _
   · simpa using hρ0
 
+omit [IsUltrametricDist P] in
 lemma extendByZero_castLE (a : Fin j → E.Q) (m : Fin j) : extendByZero n a (Fin.castLE hj m) = a m := by
-  unfold extendByZero; rw [dif_pos (by simp)]; rfl
+  unfold extendByZero; rw [dite_eq_left (by simp)]; rfl
 
+omit [CharP k p] in
 lemma norm_coeff_map_taylorCompleted_le (x : Y.KKj) (I : Fin n →₀ ℕ) : ‖coeff I (map (E.i : P →+* E.Q) (Y.tayj x))‖ ≤ ‖x‖ := by
   rw [coeff_map]; exact (E.iso _).trans_le (Y.tayj_le x I)
 
+omit [CharP k p] in
 lemma isBounded_map_taylorCompleted (x : Y.KKj) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map (E.i : P →+* E.Q) (Y.tayj x)) := ⟨_, norm_coeff_map_taylorCompleted_le Y E x⟩
 
+omit [CharP k p] in
 lemma levelCoord_eq_completedCoord_castLE (m : Fin j) : (Y.uj m : P) = (Y.εj (Fin.castLE hj m) : P) := by
   let f : Y.O := ⟨X (Fin.castLE hj m), (Y.O_eq _).2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _)⟩
   rw [Y.uj_eq m f rfl, Y.εj_eq _ f rfl]
 
 variable [CompleteSpace E.Q]
 
+omit [CompleteSpace E.Q] [IsUltrametricDist P] in
 lemma norm_extendByZero_lt_one {a : Fin j → E.Q} (ha : ∀ m, ‖a m‖ < 1) : ∀ m, ‖extendByZero n a m‖ < 1 := by
   obtain ⟨ρ, h0, h1, hρ⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le ha
   exact fun m => (norm_extendByZero_le E h0 hρ m).trans_lt h1
@@ -75,14 +81,17 @@ noncomputable def taylorEvalHom {a : Fin j → E.Q} (ha : ∀ m, ‖a m‖ < 1) 
   map_add' x y := by
     simp only [map_add]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add (norm_extendByZero_lt_one E ha) (isBounded_map_taylorCompleted Y E x) (isBounded_map_taylorCompleted Y E y)
 
+omit [CharP k p] in
 lemma taylorEvalHom_apply {a : Fin j → E.Q} (ha : ∀ m, ‖a m‖ < 1) (x : Y.KKj) :
     taylorEvalHom Y E ha x = Desingularization.NonarchimedeanAnalysis.evalTsum (extendByZero n a) (map (E.i : P →+* E.Q) (Y.tayj x)) := rfl
 
+omit [CharP k p] in
 lemma norm_taylorEvalHom_sub_le {a : Fin j → E.Q} (ha : ∀ m, ‖a m‖ < 1) {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
     (hρ : ∀ m, ‖a m‖ ≤ ρ) (x : Y.KKj) : ‖taylorEvalHom Y E ha x - E.i x‖ ≤ ρ * ‖x‖ := by
   have h := norm_evalAt_sub_constantCoeff_le hρ0 hρ1 (norm_extendByZero_le E hρ0 hρ) (norm_nonneg _) (norm_coeff_map_taylorCompleted_le Y E x)
   rwa [constantCoeff_map, Y.tayj_c] at h
 
+omit [CharP k p] in
 lemma taylorEvalHom_completedCoord {a : Fin j → E.Q} (ha : ∀ m, ‖a m‖ < 1) (m : Fin n) :
     taylorEvalHom Y E ha (Y.εj m) = E.i (Y.εj m) + extendByZero n a m := by
   rw [taylorEvalHom_apply, Y.tayj_ε, map_add, map_C, map_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add (norm_extendByZero_lt_one E ha) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _),

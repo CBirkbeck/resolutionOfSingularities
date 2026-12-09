@@ -46,8 +46,7 @@ theorem trivialZeroSectionNbhdMap_exists_lift_neg {E B : Type u} [CommRing E] [C
 set_option maxHeartbeats 1000000 in
 theorem dictionaryInputWithoutBaseOfGradedCharts_of_isNoetherianRing (Vp : PerfectCompleteValuation p O) (Λ kb : Type u) [CommRing Λ] [IsNoetherianRing Λ] [IsLocalRing Λ]
     [Field kb] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.DictionaryInputWithoutBaseOfGradedCharts Vp Λ kb := by
-  intro hTilt hFO hQP hGr hRank hTD hCDOf hDim hCore hOvl hAdd hAJ hLiesOverIffCompatReduction hEx hUp hCen
-  intro red mt t KV _ _ _ j F V Tv r₀ hRed hPr hWin hZ
+  intro hTilt hFO hQP hGr hRank hTD hCDOf hDim hCore hOvl hAdd hAJ hLiesOverIffCompatReduction hEx hUp hCen red mt t KV _ _ _ j F V Tv r₀ hRed hPr hWin hZ
   obtain ⟨e, s, φ, hB⟩ := hRed
   obtain ⟨hFp, hsc, hSemi, -, hBigR, -, hAlg⟩ := hPr
   obtain ⟨FV, hX, hG, hπ, hpF, TD, hTDP, -⟩ :=

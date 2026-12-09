@@ -12,8 +12,10 @@ namespace ResidueFieldFrameSetup
 variable (Z : ReductionSetup p KK) (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Monic) (hg1 : ∀ i, ‖g.coeff i‖ ≤ 1)
   (hg0 : aeval θ g = 0) (hgd : ‖aeval θ (derivative g)‖ = 1)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem simpleRootSetup_baseClosure : (simpleRootSetup Z θ g hm hg1 hg0 hgd).baseClosure = Z.Kc.map (baseFieldEmbedding Z) := topologicalClosure_perfectAdjoinExtensionBasis Z
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem simpleRootSetup_baseClosureAdjoinRoot (K1 : Subfield Z.K') (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ}) :
     (simpleRootSetup Z θ g hm hg1 hg0 hgd).baseClosureAdjoinRoot = K1.map (baseFieldEmbedding Z) := by
   rw [hK1, Subfield.map_sup, RingHom.map_field_closure, Set.image_singleton]
@@ -21,7 +23,8 @@ theorem simpleRootSetup_baseClosureAdjoinRoot (K1 : Subfield Z.K') (hK1 : K1 = Z
   rw [simpleRootSetup_baseClosure]
   rfl
 
-theorem perfectSubfield_le_baseClosureAdjoinRoot (K1 : Subfield Z.K') (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ}) :
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
+theorem perfectSubfield_le_baseClosureAdjoinRoot (K1 : Subfield Z.K') (_ : K1 = Z.Kc ⊔ Subfield.closure {θ}) :
     (simpleRootSetup Z θ g hm hg1 hg0 hgd).P ≤ (simpleRootSetup Z θ g hm hg1 hg0 hgd).baseClosureAdjoinRoot := by
   have h1 : (simpleRootSetup Z θ g hm hg1 hg0 hgd).P ≤ perfectAdjoinExtensionBasis Z := by
     rintro x ⟨y, hy, rfl⟩
@@ -38,6 +41,7 @@ theorem det_ne_zero_of_lowerTriangular {E : Type u} [Field E] {m : ℕ} (M : Mat
 namespace ResidueFieldFrameSetup
 variable (Z : ReductionSetup p KK)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem sum_mul_generators_eq_of_frameMatrix (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K') (a : Fin Z.F.m) :
     ∑ l, ((M' a l : Z.K') : KK) * Z.h l =
       ∑ b, (((M' * Z.F.M⁻¹) a b : Z.K') : KK) * ∑ l, ((Z.F.M b l : Z.K') : KK) * Z.h l := by
@@ -57,13 +61,15 @@ end ResidueFieldFrameSetup
 namespace ResidueFieldFrameSetup
 variable (Z : ReductionSetup p KK)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem norm_sum_le_one_of_matrixDistLe (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K') (hWi : MatrixDistLe M' Z.F.M 1) (a : Fin Z.F.m) :
     ‖∑ l, ((M' a l : Z.K') : KK) * Z.h l‖ ≤ 1 := by
   rw [sum_mul_generators_eq_of_frameMatrix]
   refine norm_sum_le_of_norm_le _ _ zero_le_one fun b _ => ?_
   rw [norm_mul]
-  exact mul_le_one₀ (hWi a b).1 (norm_nonneg _) (Z.x_le b)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hWi a b).1).trans (Z.x_le b)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem norm_coeff_le_norm_sum_frame (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K') (K1 : Subfield Z.K')
     (hM' : IsLowerTriangularWithDiagIn K1 (fun a => Z.F.M a a) M') (hWi : MatrixDistLe M' Z.F.M 1) (c : Fin Z.F.m → KK)
     (hc : ∀ a, c a ∈ K1.map (baseFieldEmbedding Z)) (a : Fin Z.F.m) :

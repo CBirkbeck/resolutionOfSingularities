@@ -21,9 +21,9 @@ lemma VanishesBelowDegree.sub {d : ℕ} {f g : MvPowerSeries (Fin n) R} (hf : Va
 lemma VanishesBelowDegree.smul {d : ℕ} {f : MvPowerSeries (Fin n) R} (hf : VanishesBelowDegree d f) (c : R) :
     VanishesBelowDegree d (c • f) := fun K hK => by rw [coeff_smul, hf K hK, mul_zero]
 
-lemma vanishesBelowDegree_zero (d : ℕ) : VanishesBelowDegree d (0 : MvPowerSeries (Fin n) R) := fun K _ => map_zero _
+lemma vanishesBelowDegree_zero (d : ℕ) : VanishesBelowDegree d (0 : MvPowerSeries (Fin n) R) := fun _ _ => map_zero _
 
-lemma vanishesBelowDegree_degree_zero (f : MvPowerSeries (Fin n) R) : VanishesBelowDegree 0 f := fun K hK => absurd hK (Nat.not_lt_zero _)
+lemma vanishesBelowDegree_degree_zero (f : MvPowerSeries (Fin n) R) : VanishesBelowDegree 0 f := fun _ hK => absurd hK (Nat.not_lt_zero _)
 
 lemma VanishesBelowDegree.sum {d : ℕ} {ι : Type*} (s : Finset ι) {f : ι → MvPowerSeries (Fin n) R}
     (h : ∀ i ∈ s, VanishesBelowDegree d (f i)) : VanishesBelowDegree d (∑ i ∈ s, f i) := fun K hK => by
@@ -91,7 +91,7 @@ lemma finsupp_prod_pow_eq_prod (a : Fin n → MvPowerSeries (Fin n) R) (J : Fin 
     (J.prod fun s e => a s ^ e) = ∏ i, a i ^ J i :=
   Finsupp.prod_fintype _ _ (fun _ => pow_zero _)
 
-lemma vanishesBelowDegree_subst_sub {d m : ℕ} (hm : 1 ≤ m) {a b : Fin n → MvPowerSeries (Fin n) R}
+lemma vanishesBelowDegree_subst_sub {d m : ℕ} (_ : 1 ≤ m) {a b : Fin n → MvPowerSeries (Fin n) R}
     (ha0 : ∀ i, constantCoeff (a i) = 0) (hb0 : ∀ i, constantCoeff (b i) = 0)
     (hd : ∀ i, VanishesBelowDegree (d + 1) (a i - b i)) (f : MvPowerSeries (Fin n) R)
     (hf : ∀ J : Fin n →₀ ℕ, J ≠ 0 → J.degree < m → coeff J f = 0) :
@@ -122,7 +122,7 @@ lemma eq_single_of_degree_eq_one (J : Fin n →₀ ℕ) (h : J.degree = 1) : ∃
   refine ⟨i, Finsupp.ext fun j => ?_⟩
   by_cases hj : j = i
   · subst hj; simp [hJi]
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hj)]
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hj)]
     exact hrest j (Finset.mem_erase.2 ⟨hj, Finset.mem_univ _⟩)
 
 section
@@ -142,6 +142,7 @@ variable (hE0 : ∀ m, constantCoeff (E m) = 0)
   (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l)
 include hE0 hE1
 
+omit hE0 in
 lemma coeff_nonlinearPart_of_degree_lt_two (m : Fin n) (J : Fin n →₀ ℕ) (hJ : J ≠ 0) (hJ2 : J.degree < 2) :
     coeff J (nonlinearPart E A m) = 0 := by
   classical
@@ -153,53 +154,57 @@ lemma coeff_nonlinearPart_of_degree_lt_two (m : Fin n) (J : Fin n →₀ ℕ) (h
   rw [Finset.sum_eq_single l]
   · simp
   · intro b _ hb
-    rw [if_neg]; · simp
+    rw [ite_eq_right]; · simp
     intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
   · simp
 
+omit hE1 in
 lemma constantCoeff_nonlinearPart (m : Fin n) : constantCoeff (nonlinearPart E A m) = 0 := by
   simp [nonlinearPart, hE0, map_sum]
 
 lemma vanishesBelowDegree_two_subst_nonlinearPart (m : Fin n) (G : Fin n → MvPowerSeries (Fin n) R) (hG : ∀ i, constantCoeff (G i) = 0) :
     VanishesBelowDegree 2 (subst G (nonlinearPart E A m)) := by
   have := vanishesBelowDegree_subst_sub (d := 0) (m := 2) (by norm_num) hG (fun _ => map_zero _)
-    (fun i => by simpa using vanishesBelowDegree_one_of_constantCoeff (hG i)) (nonlinearPart E A m) (coeff_nonlinearPart_of_degree_lt_two hE0 hE1 m)
+    (fun i => by simpa using vanishesBelowDegree_one_of_constantCoeff (hG i)) (nonlinearPart E A m) (coeff_nonlinearPart_of_degree_lt_two hE1 m)
   intro K hK
   have h0 : coeff K (subst (fun _ : Fin n => (0 : MvPowerSeries (Fin n) R)) (nonlinearPart E A m)) = 0 := by
     rw [coeff_subst HasSubst.zero]
     refine finsum_eq_zero_of_forall_eq_zero fun J => ?_
     by_cases hJ : J = 0
-    · subst hJ; simp [coeff_zero_eq_constantCoeff_apply, constantCoeff_nonlinearPart hE0 hE1]
+    · subst hJ; simp [coeff_zero_eq_constantCoeff_apply, constantCoeff_nonlinearPart hE0]
     · obtain ⟨i, hi⟩ : ∃ i, J i ≠ 0 := by
         by_contra hc; push Not at hc; exact hJ (Finsupp.ext hc)
       rw [finsupp_prod_pow_eq_prod, Finset.prod_eq_zero (Finset.mem_univ i) (zero_pow hi), map_zero, smul_zero]
   have := this K (by omega)
   rwa [map_sub, h0, sub_zero] at this
 
+omit hE1 in
 lemma constantCoeff_newtonStep (G : Fin n → MvPowerSeries (Fin n) R) (hG : ∀ i, constantCoeff (G i) = 0) (m : Fin n) :
     constantCoeff (newtonStep E A B G m) = 0 := by
   simp only [newtonStep, map_sum]
   refine Finset.sum_eq_zero fun l _ => ?_
   rw [smul_eq_C_mul, map_mul, map_sub, constantCoeff_X,
-    constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_eq_zero hG) hG (constantCoeff_nonlinearPart hE0 hE1 _), sub_zero, mul_zero]
+    constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_eq_zero hG) hG (constantCoeff_nonlinearPart hE0 _), sub_zero, mul_zero]
 
+omit hE1 in
 lemma constantCoeff_newtonIterate : ∀ k m, constantCoeff (newtonIterate E A B k m) = 0
   | 0, m => by simp [newtonIterate]
-  | k + 1, m => constantCoeff_newtonStep hE0 hE1 _ (constantCoeff_newtonIterate k) m
+  | k + 1, m => constantCoeff_newtonStep hE0 _ (constantCoeff_newtonIterate k) m
 
+omit hE0 in
 lemma vanishesBelowDegree_newtonStep_sub {d : ℕ} (G G' : Fin n → MvPowerSeries (Fin n) R) (hG : ∀ i, constantCoeff (G i) = 0)
     (hG' : ∀ i, constantCoeff (G' i) = 0) (hd : ∀ i, VanishesBelowDegree (d + 1) (G i - G' i)) (m : Fin n) :
     VanishesBelowDegree (d + 2) (newtonStep E A B G m - newtonStep E A B G' m) := by
   simp only [newtonStep, ← Finset.sum_sub_distrib, ← smul_sub]
   refine VanishesBelowDegree.sum _ fun l _ => VanishesBelowDegree.smul ?_ _
-  have := vanishesBelowDegree_subst_sub (m := 2) (by norm_num) hG hG' hd (nonlinearPart E A l) (coeff_nonlinearPart_of_degree_lt_two hE0 hE1 l)
+  have := vanishesBelowDegree_subst_sub (m := 2) (by norm_num) hG hG' hd (nonlinearPart E A l) (coeff_nonlinearPart_of_degree_lt_two hE1 l)
   have h : X l - subst G (nonlinearPart E A l) - (X l - subst G' (nonlinearPart E A l)) =
       -(subst G (nonlinearPart E A l) - subst G' (nonlinearPart E A l)) := by ring
   rw [h]; intro K hK; rw [map_neg, this K hK, neg_zero]
 
 lemma vanishesBelowDegree_newtonIterate_sub_succ : ∀ k m, VanishesBelowDegree (k + 1) (newtonIterate E A B (k + 1) m - newtonIterate E A B (k + 2) m)
-  | 0, m => (vanishesBelowDegree_one_of_constantCoeff (constantCoeff_newtonIterate hE0 hE1 1 m)).sub (vanishesBelowDegree_one_of_constantCoeff (constantCoeff_newtonIterate hE0 hE1 2 m))
-  | k + 1, m => vanishesBelowDegree_newtonStep_sub hE0 hE1 _ _ (constantCoeff_newtonIterate hE0 hE1 _) (constantCoeff_newtonIterate hE0 hE1 _) (vanishesBelowDegree_newtonIterate_sub_succ k) m
+  | 0, m => (vanishesBelowDegree_one_of_constantCoeff (constantCoeff_newtonIterate hE0 1 m)).sub (vanishesBelowDegree_one_of_constantCoeff (constantCoeff_newtonIterate hE0 2 m))
+  | k + 1, m => vanishesBelowDegree_newtonStep_sub hE1 _ _ (constantCoeff_newtonIterate hE0 _) (constantCoeff_newtonIterate hE0 _) (vanishesBelowDegree_newtonIterate_sub_succ k) m
 
 lemma coeff_newtonIterate_of_degree_lt (K : Fin n →₀ ℕ) (m : Fin n) :
     ∀ j, K.degree + 1 ≤ j → coeff K (newtonIterate E A B j m) = coeff K (newtonIterate E A B (K.degree + 1) m) := by
@@ -225,7 +230,7 @@ lemma sum_smul_sum_smul_eq_of_mul_eq_one {A B : Matrix (Fin n) (Fin n) R} (hAB :
   simp only [← Finset.sum_smul]
   have : ∀ l', ∑ l, A m l * B l l' = (A * B) m l' := fun l' => (Matrix.mul_apply).symm
   simp only [this, hAB, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 lemma subst_sum_smul_X_add {G : Fin n → MvPowerSeries (Fin n) R} (hG : ∀ i, constantCoeff (G i) = 0)
     (c : Fin n → R) (f : MvPowerSeries (Fin n) R) :
@@ -257,28 +262,28 @@ theorem exists_subst_inverse_of_mul_eq_one (E : Fin n → MvPowerSeries (Fin n) 
     have := hGj 0 m 0 (by simp)
     rw [map_sub, sub_eq_zero, coeff_zero_eq_constantCoeff_apply,
       coeff_zero_eq_constantCoeff_apply] at this
-    rw [this, constantCoeff_newtonIterate hE0 hE1]
+    rw [this, constantCoeff_newtonIterate hE0]
   refine ⟨compInverse E A B, hG0, fun m l => ?_, fun m => ?_⟩
   · have h2 : ∀ l', coeff (Finsupp.single l 1) (subst (newtonIterate E A B 1) (nonlinearPart E A l')) = 0 := fun l' =>
-      vanishesBelowDegree_two_subst_nonlinearPart hE0 hE1 l' _ (constantCoeff_newtonIterate hE0 hE1 1) _ (by rw [Finsupp.degree_single]; norm_num)
+      vanishesBelowDegree_two_subst_nonlinearPart hE0 hE1 l' _ (constantCoeff_newtonIterate hE0 1) _ (by rw [Finsupp.degree_single]; norm_num)
     have := hGj 1 m (Finsupp.single l 1) (by rw [Finsupp.degree_single]; norm_num)
     rw [map_sub, sub_eq_zero] at this
     rw [this, newtonIterate_succ]
     simp only [newtonStep, map_sum, coeff_smul, map_sub, coeff_X, h2, sub_zero]
     rw [Finset.sum_eq_single l]
     · simp
-    · intro b _ hb; rw [if_neg]; · simp
+    · intro b _ hb; rw [ite_eq_right]; · simp
       intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
     · simp
   · ext K
     set j := K.degree
-    have h1 := vanishesBelowDegree_subst_sub (d := j) (m := 1) le_rfl hG0 (constantCoeff_newtonIterate hE0 hE1 (j + 1))
+    have h1 := vanishesBelowDegree_subst_sub (d := j) (m := 1) le_rfl hG0 (constantCoeff_newtonIterate hE0 (j + 1))
       (fun i => hGj j i) (E m) (fun J hJ hJ1 => absurd ((Finsupp.degree_eq_zero_iff J).1 (by omega)) hJ)
       K (by omega)
     rw [map_sub, sub_eq_zero] at h1
     rw [h1]
     have hE : E m = ∑ l, A m l • X l + nonlinearPart E A m := by simp [nonlinearPart]
-    rw [hE, subst_sum_smul_X_add (constantCoeff_newtonIterate hE0 hE1 (j + 1))]
+    rw [hE, subst_sum_smul_X_add (constantCoeff_newtonIterate hE0 (j + 1))]
     have hX : X m = ∑ l, A m l • newtonIterate E A B (j + 2) l + subst (newtonIterate E A B (j + 1)) (nonlinearPart E A m) := by
       rw [newtonIterate_succ]
       simp only [newtonStep]

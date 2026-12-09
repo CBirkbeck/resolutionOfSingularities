@@ -22,6 +22,7 @@ theorem isDominatedBy_of_le_of_succ {j : ℕ → 𝒜.ι} {N : ℕ} (hle : ∀ l
   | base => exact 𝒜.le_refl _
   | succ b _ ih => exact 𝒜.le_trans _ _ _ (ih (by omega)) (hle b (by omega))
 
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem mem_chartRing_of_mem_chosenBelow {ℓ : Fin n → HenselianPointAction k v F e} {j : ℕ → 𝒜.ι} {D : ℕ} (hle : ∀ l < D, 𝒜.le (j l) (j (l+1)))
     {ν : ℕ → Option (Fin n) → K} {Ψe : ℕ → Finset K}
     (hlev : ∀ l < D, IsPivotedTowerLevel F 𝒜 ℓ (j l) (j (l+1)) (ν l) (chosenBelow ν l) (maxValuationBelow v ν l) (Ψe l)) :

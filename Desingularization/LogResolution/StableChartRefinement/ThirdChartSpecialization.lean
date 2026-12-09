@@ -78,7 +78,7 @@ theorem isMonomial_extendedPoint_chartCoordInField (Z : GaussExtension Y) (i : F
 theorem norm_specialization_secondChart_monomialCoords (hB : IsLargeHahnField k Ω) (hc : CompleteSpace Ω) (hΩ : IsAlgClosed Ω) (hk : Desingularization.LogResolution.IsPerfectPrimeField k)
     {Z : GaussExtension Y} {j : Fin Z.m} (hj : Z.r j = Y.ru) {c : Fin X.e → Polynomial k}
     {ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω} (hϑ : IsSpecialisationAt Z j c ϑ) (i : Fin X.C₂.r) (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (hf : (f : Ω) = X.C₂.x i) : ‖ϑ f‖ = ‖X.C₂.x i‖ := by
-  haveI := hc; haveI := hΩ
+  have := hc; have := hΩ
   let b3 : centerSubring X.C₃ := ⟨⟨X.C₂.x i, secondChart_monomialCoords_mem i⟩, secondChart_monomialCoords_mem_thirdChart i⟩
   let b' : centerSubring X.C₄ := ⟨b3, X.h₄.le.1.1 b3.2⟩
   obtain ⟨y, hy, hT⟩ := X.h₄.unit b3 b' rfl ((X.h₃ true).le.2 i)

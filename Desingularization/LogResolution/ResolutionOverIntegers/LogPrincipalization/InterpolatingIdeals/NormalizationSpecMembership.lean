@@ -10,11 +10,11 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K]
 theorem isNoetherianRing_of_isChartPoint [IsNoetherianRing k] [FaithfulSMul k K] (hB : ChartAxioms k) {R : Subalgebra k K} (hR : IsChartPoint R) :
     IsNoetherianRing R := by
   obtain ⟨A, hA, hRA⟩ := hR
-  haveI : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hA.1
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hA.1
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   have hAR : A ≤ R := RadiusTorsor.le_of_mem_spec hRA
   obtain ⟨P, hP, -, -, hloc⟩ := hB.atPrime hAR hRA
-  letI : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
+  let : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
   exact IsLocalization.isNoetherianRing P.primeCompl R inferInstance
 
 theorem exists_finset_spanIn_eq {R' : Subalgebra k K} [IsNoetherianRing R'] {S : Set K} (hS : S ⊆ R') :

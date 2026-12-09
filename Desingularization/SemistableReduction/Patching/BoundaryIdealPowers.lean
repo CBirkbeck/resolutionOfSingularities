@@ -11,11 +11,13 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 namespace IdealNormAtCenter
 variable {K : Type u} [Field K] [Algebra k K] {j : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isAdmissibleIdeal_mul_add_pow (L : LocalAlgebraInputs k) {I J : Desingularization.LogRegularModels.IdealSheaf k K} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J) :
     F.IsAdmissibleIdeal F.X (mulIdeal I J) ∧ F.IsAdmissibleIdeal F.X (addIdeal I J) ∧ ∀ n, F.IsAdmissibleIdeal F.X (powIdeal I n) := by
   obtain ⟨a, b, c, -, -⟩ := L.model.qops (L.model.self F).1 (isOpenSubspace_of_subset F.inv subset_rfl) hI hJ
   exact ⟨a, b, c⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_mul_add_pow (L : LocalAlgebraInputs k) {I J : Desingularization.LogRegularModels.IdealSheaf k K} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J) {w} (hw : w ∈ F.tube F.X) :
     Desingularization.LogRegularModels.idealNorm F.X (mulIdeal I J) w = Desingularization.LogRegularModels.idealNorm F.X I w * Desingularization.LogRegularModels.idealNorm F.X J w ∧
     Desingularization.LogRegularModels.idealNorm F.X (addIdeal I J) w = max (Desingularization.LogRegularModels.idealNorm F.X I w) (Desingularization.LogRegularModels.idealNorm F.X J w) ∧
@@ -23,6 +25,7 @@ theorem idealNorm_mul_add_pow (L : LocalAlgebraInputs k) {I J : Desingularizatio
   obtain ⟨a, b, c, -, d, -⟩ := L.valuation_point.norm_ops F.var hI.1 hJ.1 hw.2.2
   exact ⟨a, b, c, d⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_one (L : LocalAlgebraInputs k) {w} (hw : w ∈ F.tube F.X) : Desingularization.LogRegularModels.idealNorm F.X (fun R => (R : Set K)) w = 1 := by
   obtain ⟨R, hR, c⟩ := hw.2.2
   have hq : F.IsAdmissibleIdeal F.X (fun R => (R : Set K)) := isAdmissibleIdeal_top
@@ -40,6 +43,7 @@ theorem mul_eq_mul_iff_of_le {x y x' y' : ℝ} (hx : 0 < x) (hy : 0 < y) (h1 : x
     linarith
   · rintro ⟨rfl, rfl⟩; rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_tube_modelBoundsTaylorNorm_iff_idealNorm_eq (D : TaylorNormNumericalProperties k) (Bp : GaussPointOfBallExists k) (hπ : IsPrincipalUniformizer F) {s : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s)
     {w} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenterOnBlowup F s w) : ∃ η ∈ F.tube F.X, ∀ J, F.IsAdmissibleIdeal F.X J →
     (ModelBoundsTaylorNorm F s J w ↔ Desingularization.LogRegularModels.idealNorm F.X J η = Desingularization.LogRegularModels.idealNorm F.X J w) ∧ Desingularization.LogRegularModels.idealNorm F.X J w ≤ Desingularization.LogRegularModels.idealNorm F.X J η ∧ 0 < Desingularization.LogRegularModels.idealNorm F.X J w := by
@@ -54,15 +58,18 @@ theorem exists_tube_modelBoundsTaylorNorm_iff_idealNorm_eq (D : TaylorNormNumeri
   · rw [e]; exact (hiff.1 h).2
   · rw [← e, h]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAtCenter_self (L : LocalAlgebraInputs k) {s : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w} (hg : IsLogRegularAtCenterOnBlowup F s w) : IsPrincipalAtCenterOnBlowup F s s w :=
   let ⟨R, hc, _⟩ := hg; ⟨R, hc, MonomialPrincipalization.isPrincipalAt_of_mem_normalizedBlowup L.resolutionHypotheses_of_logRegularChartProperties hs hc.1⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAtCenter_boundaryIdeal (L : LocalAlgebraInputs k) (hπ : IsPrincipalUniformizer F) {s : Desingularization.LogRegularModels.IdealSheaf k K} {w} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenterOnBlowup F s w) :
     IsPrincipalAtCenterOnBlowup F s F.π w := by
   obtain ⟨R, hc, _⟩ := hg
   obtain ⟨R₀, C⟩ := exists_hasUniqueCenter L.resolutionHypotheses_of_logRegularChartProperties hw
   exact ⟨R, hc, MonomialPrincipalization.isPrincipalAt_of_isPrincipalSubmodule C hc.2 (C.le_of_isCenterInBlowup (I := s) hc) (C.isPrincipalSubmodule_span_boundaryIdeal hπ (C.le_of_isCenterInBlowup (I := s) hc))⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem one_eq_powIdeal_zero (A : LocalizedFrame k) : A.unitIdeal = powIdeal A.F.π 0 := by
   funext R; ext x
   show x ∈ (R : Set A.K) ↔ x ∈ ((Submodule.span R (A.F.π R) ^ 0 : Submodule R A.K) : Set A.K)
@@ -71,6 +78,7 @@ theorem one_eq_powIdeal_zero (A : LocalizedFrame k) : A.unitIdeal = powIdeal A.F
   rw [Submodule.mem_one]
   exact ⟨fun h => ⟨⟨x, h⟩, rfl⟩, fun ⟨y, e⟩ => by rw [← e]; exact y.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem restriction_unique {K' : Type u} [Field K'] [Algebra k K'] {i : K →ₐ[k] K'} {u : Desingularization.LogRegularModels.SeminormPoint k K'} {w w' : Desingularization.LogRegularModels.SeminormPoint k K}
     (h : IsRestriction i u w) (h' : IsRestriction i u w') : w = w' := by
   rcases w with ⟨R, v, _, _, _, _, _, _, _⟩
@@ -82,7 +90,8 @@ theorem restriction_unique {K' : Type u} [Field K'] [Algebra k K'] {i : K →ₐ
   subst ev eR; rfl
 end IdealNormAtCenter
 
-theorem modelBoundsTaylorNorm_mul_add_pow (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k) :
+omit [Desingularization.PerfectBaseField k] in
+theorem modelBoundsTaylorNorm_mul_add_pow (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (_ : CubeProperties k) (_ : CubePreservesGood k) :
     ∀ (A : LocalizedFrame k) s a b, A.F.IsAdmissibleIdeal A.space s → A.F.IsAdmissibleIdeal A.space a → A.F.IsAdmissibleIdeal A.space b → ∀ w ∈ A.F.tube A.space,
     (A.ModelBoundsTaylorNorm s (mulIdeal a b) w ↔ A.ModelBoundsTaylorNorm s a w ∧ A.ModelBoundsTaylorNorm s b w) ∧ (A.ModelBoundsTaylorNorm s a w → A.ModelBoundsTaylorNorm s b w → A.ModelBoundsTaylorNorm s (addIdeal a b) w) ∧
     (∀ n, 0 < n → (A.ModelBoundsTaylorNorm s (powIdeal a n) w ↔ A.ModelBoundsTaylorNorm s a w)) ∧ (A.ModelBoundsTaylorNorm s A.unitIdeal w ↔ IsLogRegularAtCenterOnBlowup A.F s w) ∧ (A.ModelBoundsTaylorNorm s a w → IsLogRegularAtCenterOnBlowup A.F s w) ∧
@@ -115,7 +124,8 @@ theorem modelBoundsTaylorNorm_mul_add_pow (L : LocalAlgebraInputs k) (D : Taylor
       fun h => absurd (sg _ ha h) hg, fun n _ => ⟨fun h => absurd (sg _ (q.2.2 n) h) hg, fun h => absurd (sg _ ha h) hg⟩,
       ⟨fun h => absurd (sg _ q1 h) hg, fun h => absurd h hg⟩, sg a ha, last⟩
 
-theorem exists_modelBoundsTaylorNorm_iff_idealNorm_eq (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k) :
+omit [Desingularization.PerfectBaseField k] in
+theorem exists_modelBoundsTaylorNorm_iff_idealNorm_eq (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (_ : CubeProperties k) (_ : CubePreservesGood k) :
     ∀ (A : LocalizedFrame k) s, A.F.IsAdmissibleIdeal A.space s → ∀ w ∈ A.F.link, IsLogRegularAtCenterOnBlowup A.F s w → ∃ η ∈ A.F.link, ∀ J, A.F.IsAdmissibleIdeal A.space J →
     (A.ModelBoundsTaylorNorm s J w ↔ A.idealNorm J η = A.idealNorm J w) := by
   intro A s hs w hw hg
@@ -125,7 +135,8 @@ theorem exists_modelBoundsTaylorNorm_iff_idealNorm_eq (L : LocalAlgebraInputs k)
   refine ⟨η, ⟨hη, ?_⟩, fun J hJ => (hk J hJ).1⟩
   rw [(hk _ hπq).1.1 hsee]; exact hw.2
 
-theorem isStable_one_boundaryIdeal_mul_add_pow (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k) :
+omit [Desingularization.PerfectBaseField k] in
+theorem isStable_one_boundaryIdeal_mul_add_pow (L : LocalAlgebraInputs k) (_ : TaylorNormNumericalProperties k) (_ : CenterPrincipalityOpennessProperties k) (_ : GaussPointOfBallExists k) (_ : CubeProperties k) (_ : CubePreservesGood k) :
     ∀ (A : LocalizedFrame k), A.IsStable A.unitIdeal ∧ A.IsStable A.F.π ∧ ∀ a b, A.IsStable a → A.IsStable b → A.IsStable (mulIdeal a b) ∧ A.IsStable (addIdeal a b) ∧
     ∀ n, A.IsStable (powIdeal a n) := by
   intro A
@@ -133,7 +144,8 @@ theorem isStable_one_boundaryIdeal_mul_add_pow (L : LocalAlgebraInputs k) (D : T
   refine ⟨?_, so.1, fun a b ha hb => ⟨(so.2 a b ha hb).2.1, (so.2 a b ha hb).1, (so.2 a b ha hb).2.2⟩⟩
   rw [IdealNormAtCenter.one_eq_powIdeal_zero]; exact (so.2 _ _ so.1 so.1).2.2 0
 
-theorem modelBoundsTaylorNorm_pullback_iff_of_restriction (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k)
+omit [Desingularization.PerfectBaseField k] in
+theorem modelBoundsTaylorNorm_pullback_iff_of_restriction (_ : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (_ : CenterPrincipalityOpennessProperties k) (_ : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k)
     (hq : ∀ (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι] (v : ι → B.K) (N : ι → ℕ), IsCube A B i v N →
       ∀ J, A.F.IsAdmissibleIdeal A.space J → B.F.IsAdmissibleIdeal B.space (pullAlong i A.space J)) :
     ∀ (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι] (v : ι → B.K) (N : ι → ℕ), IsCube A B i v N →

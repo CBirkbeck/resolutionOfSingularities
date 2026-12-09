@@ -26,13 +26,13 @@ theorem openMoveSymm_of_chartAxioms [IsLocalRing k] (hB : Desingularization.LogR
       (if true then V.v (c - 1) < 1 else V.v c = 1) := by
     intro i
     obtain ⟨vb, cc, h1, h2, h3⟩ := hv i
-    simp only [if_true] at h3
+    simp only [ite_true] at h3
     have hVEqOne := v_eq_one_of_v_sub_one_lt_one h3
     obtain ⟨w, hw, hw1⟩ := ClosedOpenMoves.exists_mul_eq_one_of_valuation_eq_one V hVEqOne
     refine ⟨vb * cc, w, h2, ?_, ?_⟩
     · rw [mul_assoc, hw, mul_one]
       exact h1
-    · simp only [if_true]
+    · simp only [ite_true]
       exact v_inv_sub_one_lt_one V hw hw1 h3
   cases N? with
   | none =>
@@ -42,7 +42,7 @@ theorem openMoveSymm_of_chartAxioms [IsLocalRing k] (hB : Desingularization.LogR
     exact ⟨a, b, h2, h1, e2, e1⟩
   | some N =>
     obtain ⟨c, j, j', τ, τ', hChartLiftP, hLQ, hSameChart, hdV⟩ := hmid
-    simp only [if_true] at hdV
+    simp only [ite_true] at hdV
     have hr0 := untiltIdealNorm_nonneg X'.F.X X'.F.π P
     have hr1 : untiltIdealNorm X'.F.X X'.F.π P < 1 := hP.2.2.2
     have hN1 : 1 ≤ N := hBase.1
@@ -58,7 +58,7 @@ theorem openMoveSymm_of_chartAxioms [IsLocalRing k] (hB : Desingularization.LogR
       (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.distIsSymmetricUltrametric V c.n c.S (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.existsUniqueFormalExpansionMap c.n c.S) hAC c.C j j' j' τ τ' τ' hChartLiftP.2.1 hLQ.2.1 hLQ.2.1
         hSameChart hSameChart hd1 hd1).1
     refine ⟨hQ, hP, ⟨c, j', j, τ', τ, hLQ, hChartLiftP, ClosedMoveSupremum.isNear_symm_of_isLift hChartLiftP.2.1 hLQ.2.1 hSameChart, ?_⟩, hvs⟩
-    simp only [if_true]
+    simp only [ite_true]
     rw [hsym, hπ]
     exact hdV
 

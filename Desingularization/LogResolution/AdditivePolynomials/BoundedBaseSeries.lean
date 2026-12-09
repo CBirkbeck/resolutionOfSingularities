@@ -22,6 +22,7 @@ lemma norm_eq_of_norm_sub_le {a b : E} {c : ℝ} (hc : c < 1) (h : ‖a - b‖ �
     · exact absurd h1 (not_le.2 hlt)
     · exact h1
 
+omit [IsUltrametricDist E] in
 lemma surjective_of_norm_sub_le [CompleteSpace E] (φ : E →+* E) {c : ℝ} (hc0 : 0 ≤ c) (hc : c < 1)
     (h : ∀ x, ‖φ x - x‖ ≤ c * ‖x‖) : Function.Surjective φ := by
   intro y
@@ -38,6 +39,7 @@ lemma surjective_of_norm_sub_le [CompleteSpace E] (φ : E →+* E) {c : ℝ} (hc
     ContractingWith.fixedPoint f hf := hfix
   linear_combination -this
 
+omit [IsUltrametricDist E] in
 lemma eq_zero_of_norm_le_mul_pow {x : E} {A ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
     (h : ∀ N, ‖x‖ ≤ A * ρ ^ N) : x = 0 := by
   rw [← norm_le_zero_iff]

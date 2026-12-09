@@ -15,7 +15,7 @@ def ExistsNormalizedGroundOfFFinite : Prop :=
 
 theorem polynomialFamilyExists_of_polyActOfLargeTranscendence (hB : AnchorMovingBasis.PolyActOfLargeTranscendence (ULift.{u} (ZMod p)) p) (hBr : ExistsNormalizedGroundOfFFinite.{u} p) : PolynomialFamilyExists.{u} p := by
   intro Ω _ _ _ w hc κ L hκ hL ht hN hpos
-  letI : Algebra (ULift.{u} (ZMod p)) L :=
+  let : Algebra (ULift.{u} (ZMod p)) L :=
     ((ZMod.castHom (dvd_refl p) L).comp (ULift.ringEquiv.{0, u} (R := ZMod p)).toRingHom).toAlgebra
   obtain ⟨G, hG⟩ := hBr Ω w hc κ L hκ hL ht hN hpos
   exact hB L (Desingularization.restrict w L) G hL.2.2 ht hG.1 hG.2

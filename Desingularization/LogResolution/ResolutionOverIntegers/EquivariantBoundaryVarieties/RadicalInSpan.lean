@@ -8,8 +8,10 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 def idealOfSpan (R : Subalgebra k K) (S : Set K) : Ideal R := (Submodule.span R S).comap (Algebra.linearMap R K)
 
+omit [FaithfulSMul k K] in
 theorem mem_idealOfSpan_iff {R : Subalgebra k K} {S : Set K} (x : R) : x ∈ idealOfSpan R S ↔ (x : K) ∈ spanIn R S := Iff.rfl
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_iff {R : Subalgebra k K} {S : Set K} {f : K} :
     f ∈ radicalIn R S ↔ ∃ h : f ∈ R, (⟨f, h⟩ : R) ∈ (idealOfSpan R S).radical := by
   constructor
@@ -18,6 +20,7 @@ theorem mem_radicalIn_iff {R : Subalgebra k K} {S : Set K} {f : K} :
   · rintro ⟨hf, n, hn⟩
     exact ⟨hf, n, by rw [mem_idealOfSpan_iff] at hn; simpa using hn⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_radicalIn_subset (R : Subalgebra k K) (S : Set K) : spanIn R (radicalIn R S) ⊆ radicalIn R S := by
   intro f hf
   change f ∈ Submodule.span R (radicalIn R S) at hf
@@ -47,17 +50,22 @@ theorem spanIn_radicalIn_subset (R : Subalgebra k K) (S : Set K) : spanIn R (rad
       rw [e]
       exact Ideal.mul_mem_left _ _ hx''
 
+omit [FaithfulSMul k K] in
 theorem spanIn_radicalIn (R : Subalgebra k K) (S : Set K) : spanIn R (radicalIn R S) = radicalIn R S :=
   Set.Subset.antisymm (spanIn_radicalIn_subset R S) (fun _ hx => Submodule.subset_span hx)
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_subset {R : Subalgebra k K} {S : Set K} : radicalIn R S ⊆ R := fun _ hf => hf.1
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_mono {R : Subalgebra k K} {S T : Set K} (h : S ⊆ T) : radicalIn R S ⊆ radicalIn R T :=
   fun _ ⟨hf, n, hn⟩ => ⟨hf, n, Submodule.span_mono h hn⟩
 
+omit [FaithfulSMul k K] in
 theorem subset_radicalIn {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) : S ⊆ radicalIn R S :=
   fun f hf => ⟨h hf, 1, by rw [pow_one]; exact Submodule.subset_span hf⟩
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_spanIn (R : Subalgebra k K) (S : Set K) : radicalIn R (spanIn R S) = radicalIn R S := by
   have e : spanIn R (spanIn R S) = spanIn R S := by
     unfold spanIn
@@ -65,6 +73,7 @@ theorem radicalIn_spanIn (R : Subalgebra k K) (S : Set K) : radicalIn R (spanIn 
   unfold radicalIn
   rw [e]
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_idem (R : Subalgebra k K) (S : Set K) : radicalIn R (radicalIn R S) = radicalIn R S := by
   apply Set.Subset.antisymm
   · rintro f ⟨hf, n, hn⟩
@@ -73,9 +82,11 @@ theorem radicalIn_idem (R : Subalgebra k K) (S : Set K) : radicalIn R (radicalIn
     exact ⟨hf, n * m, by rw [pow_mul]; exact hm⟩
   · exact subset_radicalIn radicalIn_subset
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_subset_radicalIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : radicalIn R S ⊆ radicalIn R' S :=
   fun _ ⟨hf, n, hn⟩ => ⟨h hf, n, OrderLattice.spanIn_mono_subalgebra h hn⟩
 
+omit [FaithfulSMul k K] in
 theorem subset_radicalIn_of_radicalIn_eq {R : Subalgebra k K} {A B T : Set K} (hB : B ⊆ R) (h : radicalIn R A = radicalIn R B)
     (hA : A ⊆ radicalIn R T) : B ⊆ radicalIn R T := by
   intro f hf
@@ -91,25 +102,30 @@ def logCoordOfRadicalEq {R : Subalgebra k K} {A B : Set K} (hA : A ⊆ R) (h : r
       obtain ⟨a₀, ha, hn, hr⟩ := C.bdry
       exact ⟨a₀, ha, hn, by rw [← h]; exact hr⟩ }
 
+omit [FaithfulSMul k K] in
 theorem isLogRegular_of_radicalIn_eq {π π' : IdealSheaf k K} {R : Subalgebra k K} (hA : π R ⊆ R) (h : radicalIn R (π R) = radicalIn R (π' R))
     (hg : IsLogRegular π R) : IsLogRegular π' R := ⟨logCoordOfRadicalEq hA h hg.some⟩
 
+omit [FaithfulSMul k K] in
 theorem isSncAt_of_radicalIn_eq {π π' : IdealSheaf k K} {R : Subalgebra k K} (hA : π R ⊆ R) (h : radicalIn R (π R) = radicalIn R (π' R))
     (hs : IsSncAt π R) : IsSncAt π' R := by
   obtain ⟨C, hC⟩ := hs
   exact ⟨logCoordOfRadicalEq hA h C, hC⟩
 
+omit [FaithfulSMul k K] in
 theorem boundaryMonoid_eq_of_radicalIn_eq {π π' : IdealSheaf k K} {R : Subalgebra k K} (hA : π R ⊆ R) (hB : π' R ⊆ R)
     (h : radicalIn R (π R) = radicalIn R (π' R)) : boundaryMonoid π R = boundaryMonoid π' R := by
   ext m
   exact ⟨fun ⟨a, b, c⟩ => ⟨a, b, subset_radicalIn_of_radicalIn_eq hB h c⟩, fun ⟨a, b, c⟩ => ⟨a, b, subset_radicalIn_of_radicalIn_eq hA h.symm c⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_of_radicalIn_eq {π π' J : IdealSheaf k K} {R : Subalgebra k K} (hA : π R ⊆ R) (hB : π' R ⊆ R)
     (h : radicalIn R (π R) = radicalIn R (π' R)) (hm : IsMonomialIdealAt π J R) : IsMonomialIdealAt π' J R := by
   unfold IsMonomialIdealAt at *
   rw [← boundaryMonoid_eq_of_radicalIn_eq hA hB h]
   exact hm
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_spanIn_radicalIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {I : Set K} (hI : I ⊆ R) :
     radicalIn R' (spanIn R' (radicalIn R I)) = radicalIn R' (spanIn R' I) := by
   rw [radicalIn_spanIn, radicalIn_spanIn]

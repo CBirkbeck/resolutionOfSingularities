@@ -35,6 +35,7 @@ universe u
 
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsNoetherianRing Λ] {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorConstructionData Λ p e t} (P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorPointData D)
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.isUnitIn_iff_mem_of_one_mem_spanIn {K : Type u} [Field K] [Algebra Λ K] {R : Subalgebra Λ K} {m : K}
     (h : (1 : K) ∈ spanIn R {m}) : IsUnitIn R m ↔ m ∈ R := by
   refine ⟨fun h' => h'.1, fun hm => ?_⟩
@@ -58,6 +59,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [h]
   rfl
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.towerResidueMap_div {a b : D.H.K} (ha : a ∈ D.xm.η) (hb : IsUnitIn D.xm.η b) (hab : a / b ∈ D.xm.η) :
     D.xm.ρ ⟨a / b, hab⟩ = D.xm.ρ ⟨a, ha⟩ / D.xm.ρ ⟨b, hb.1⟩ := by
   have e : (⟨a / b, hab⟩ : D.xm.η) = ⟨a, ha⟩ * ⟨b⁻¹, hb.2.2⟩ := Subtype.ext (div_eq_mul_inv a b)

@@ -30,12 +30,12 @@ lemma natDegree_weightEquationPolynomial {s : ℕ} (f : Fin s → MvPolynomial (
 lemma coeff_weightEquationPolynomial {s : ℕ} (f : Fin s → MvPolynomial (Fin m) κ) (i : ℕ) (hi : i < s) :
     (weightEquationPolynomial f).coeff i = f ⟨i, hi⟩ := by
   classical
-  rw [weightEquationPolynomial, Polynomial.coeff_add, Polynomial.coeff_X_pow, if_neg hi.ne, zero_add,
+  rw [weightEquationPolynomial, Polynomial.coeff_add, Polynomial.coeff_X_pow, ite_eq_right hi.ne, zero_add,
     Polynomial.finsetSum_coeff]
   simp_rw [Polynomial.coeff_C_mul_X_pow]
   rw [Finset.sum_eq_single ⟨i, hi⟩]
   · simp
-  · intro j _ hj; rw [if_neg]; intro h; exact hj (Fin.ext h.symm)
+  · intro j _ hj; rw [ite_eq_right]; intro h; exact hj (Fin.ext h.symm)
   · simp
 
 lemma isWeightedDegreeBounded_weightEquationPolynomial {N s : ℕ} (f : Fin s → MvPolynomial (Fin m) κ)

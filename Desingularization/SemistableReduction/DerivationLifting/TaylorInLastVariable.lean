@@ -112,7 +112,7 @@ lemma lastVariablePartHom_X {R : Type u} [CommRing R] {α : Type} :
   rw [coeff_lastVariablePartHom, coeff_X, PowerSeries.coeff_X]
   by_cases hm : m = 1
   · subst hm; simp
-  · rw [if_neg hm, if_neg]
+  · rw [ite_eq_right hm, ite_eq_right]
     intro h
     exact hm (Finsupp.single_injective (Sum.inr 0) h)
 

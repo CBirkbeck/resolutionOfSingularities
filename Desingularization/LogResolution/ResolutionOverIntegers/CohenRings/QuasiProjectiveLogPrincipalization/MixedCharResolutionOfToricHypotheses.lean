@@ -45,7 +45,7 @@ theorem toricResolution_of_toricHypotheses (hI : MixedCharResolutionToricHypothe
       (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.formallyEtaleOfRelativelyPerfect.{u, u} p) hI.complRelPerf Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.formallyEtale_of_formallyEtale_mod_nilpotent.{u, u, u})
     (hI.tChartBaseC Λ red e m s t φ hB)
 
-theorem chartExists_of_toricHypotheses (hI : MixedCharResolutionToricHypotheses p κ) (hB : FrobeniusLiftBase Λ p κ red s t φ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ExistsStrictChartOfNatCastNeZero Λ :=
+theorem chartExists_of_toricHypotheses (_ : MixedCharResolutionToricHypotheses p κ) (_ : FrobeniusLiftBase Λ p κ red s t φ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ExistsStrictChartOfNatCastNeZero Λ :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.existsStrictChartOfNatCastNeZero_of_pBasisSpreadsOut (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.flatPAdicLiftExists p) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LocalTiltPresentation.localTiltExists Λ)
     (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.pBasisOfRegularLocalRing p) (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.pBasisSpreadsOut p)
 
@@ -56,7 +56,7 @@ theorem radiusTorsorBlowupIsLogRegular_of_toricHypotheses (hI : MixedCharResolut
 
 theorem torusQuotientNormalizedBlowupIsLogRegular_of_toricHypotheses (hI : MixedCharResolutionToricHypotheses p κ) : TorusQuotientNormalizedBlowupIsLogRegular Λ p κ red s t φ := fun hB =>
   have hFN : FiniteNormalization Λ := ConsOneMulXNormalization.finiteNormalization_of_frobeniusLiftBase p κ Λ red e m s t φ hB
-  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.TorusQuotientLogRegularity.torusQuotientNormalizedBlowupIsLogRegular_of_radiusTorsor Λ p κ red s t φ hFN (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.baseDescent_of_frobeniusLiftBase Λ hB hFN)
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.torusQuotientNormalizedBlowupIsLogRegular_of_radiusTorsor Λ p κ red s t φ hFN (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.baseDescent_of_frobeniusLiftBase Λ hB hFN)
     (radiusTorsorBlowupIsLogRegular_of_toricHypotheses Λ p κ red s t φ hI hB) hB
 
 theorem equivariantResolutionOfWindows_of_toricHypotheses (hI : MixedCharResolutionToricHypotheses p κ) : EquivariantResolutionOfWindows Λ p κ red s t φ :=

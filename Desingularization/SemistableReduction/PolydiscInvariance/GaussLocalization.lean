@@ -64,7 +64,7 @@ theorem localizationGaussNorm_evalHom_div (hWeightedBoundProperties : WeightedBo
     localizationGaussNorm i v c η (evalHom i v P / evalHom i v Q) = gaussNorm c η P / gaussNorm c η Q := by
   have hx : evalHom i v P / evalHom i v Q ∈ gaussLocalizationCarrier i v c η := ⟨P, Q, hP, hQ, h, rfl⟩
   unfold localizationGaussNorm
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   obtain ⟨h1, h2, h3, h4⟩ := hx.choose_spec.choose_spec
   exact gaussNorm_div_eq_of_evalHom_div_eq hWeightedBoundProperties hV hc h1 h2 hP hQ h3 h h4.symm
 
@@ -79,7 +79,7 @@ theorem gaussNorm_pos_of_ne_zero {P : MvPolynomial ι K} (h : gaussNorm c η P �
 noncomputable def gaussExtension (hWeightedBoundProperties : WeightedBoundProperties k) [Finite ι] (hV : IsPureTranscendentalExtension i v) (hc : ∀ a, 0 ≤ c a) : Desingularization.LogRegularModels.SeminormPoint k K' where
   R := gaussLocalization (η := η) hWeightedBoundProperties hV hc
   v := localizationGaussNorm i v c η
-  junk := fun x hx => by unfold localizationGaussNorm; rw [dif_neg (show x ∉ gaussLocalizationCarrier i v c η from hx)]
+  junk := fun x hx => by unfold localizationGaussNorm; rw [dite_eq_right (show x ∉ gaussLocalizationCarrier i v c η from hx)]
   nonneg := fun x => by
     unfold localizationGaussNorm; split_ifs
     · exact div_nonneg (gaussNorm_nonneg _ _ _) (gaussNorm_nonneg _ _ _)
@@ -161,7 +161,7 @@ theorem isGaussExtension_gaussExtension (hWeightedBoundProperties : WeightedBoun
     · show η.v f = localizationGaussNorm i v c η (i f)
       have : i f = evalHom i v (MvPolynomial.C f) := by simp
       rw [this, localizationGaussNorm_evalHom hWeightedBoundProperties hV hc (coeffsIn_C hf), gaussNorm_C]
-    · rw [η.junk f hf]; show 0 = localizationGaussNorm i v c η (i f); unfold localizationGaussNorm; rw [dif_neg (fun h => hf ((hR f).2 h))]
+    · rw [η.junk f hf]; show 0 = localizationGaussNorm i v c η (i f); unfold localizationGaussNorm; rw [dite_eq_right (fun h => hf ((hR f).2 h))]
   · refine Algebra.adjoin_le ?_
     rintro _ (⟨f, hf, rfl⟩ | ⟨a, rfl⟩)
     · exact (hR f).1 hf

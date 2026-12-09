@@ -42,13 +42,13 @@ set_option maxHeartbeats 1600000 in
 theorem homogeneousLocalTiltExists (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : HomogeneousChartData.HomogeneousPBasis.HomogeneousLocalTiltExists Λ := by
   intro p _ κ _ _ red e m s t φ hW A _ _ _ _ j 𝒜 _ q _ _ R0 _ _ _ r x α dx hx hα hm hspan hdim
   classical
-  haveI := hW.noeth
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
-  haveI : IsNoetherianRing R0 := IsLocalization.isNoetherianRing q.primeCompl R0 ‹_›
-  haveI : IsLocalRing R0 := IsLocalization.AtPrime.isLocalRing R0 q
+  have := hW.noeth
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
+  have : IsNoetherianRing R0 := IsLocalization.isNoetherianRing q.primeCompl R0 ‹_›
+  have : IsLocalRing R0 := IsLocalization.AtPrime.isLocalRing R0 q
   have hmax : spanRange (fun i => algebraMap A R0 (x i)) = maximalIdeal R0 :=
     SetLike.coe_injective (hspan.trans (by ext y; exact (mem_maximalIdeal y).symm))
-  haveI := isRegularLocalRing_of_spanRange_eq_maximalIdeal _ hmax hdim
+  have := isRegularLocalRing_of_spanRange_eq_maximalIdeal _ hmax hdim
   have hy : CompletedCoordinateChart.monomial x α ∈ 𝒜 (∑ i, α i • dx i) := SetLike.prod_pow_mem_graded 𝒜 dx x α fun i _ => hx i
   set y := CompletedCoordinateChart.monomial x α with hyd
   have hyR : algebraMap A R0 y = ∏ i, algebraMap A R0 (x i) ^ α i := by
@@ -60,7 +60,7 @@ theorem homogeneousLocalTiltExists (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] 
     obtain ⟨c, hc⟩ := (dvd_pow_self (algebraMap A R0 (x i)) hi).trans
       (Finset.dvd_prod_of_mem (fun i => algebraMap A R0 (x i) ^ α i) (Finset.mem_univ i))
     rw [SetLike.mem_coe, hc, ← hmax]; exact Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨i, rfl⟩)
-  letI := isLocalRing_quotient_of_le_maximalIdeal _ hle
+  let := isLocalRing_quotient_of_le_maximalIdeal _ hle
   have hun : ∀ v ∉ q, IsUnit (CM (Ideal.Quotient.mk _ (algebraMap A _ v))) := fun v hv => by
     rw [hCM]; exact (IsLocalization.map_units R0 (⟨v, hv⟩ : q.primeCompl)).map _
   let c : A →+* AwayQuotSpan h1 y := (Ideal.Quotient.mk _).comp (algebraMap A _)

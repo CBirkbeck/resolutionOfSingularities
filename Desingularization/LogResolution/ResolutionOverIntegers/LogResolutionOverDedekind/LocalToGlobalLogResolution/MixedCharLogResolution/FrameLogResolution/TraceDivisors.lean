@@ -13,14 +13,17 @@ section
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
 variable (h : ComponentSetting p K) [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH]
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem mem_modelSpace_of_one_mem_boundaryIdeal {R0 : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hX : R0 ∈ h.F.X) (h1 : (1 : K) ∈ h.F.π R0) : R0 ∈ h.Wa :=
   ((((Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.blowupModelProperties p).var h.model).2.2.2.2.2 R0).2 ⟨hX, h1⟩).1
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem mem_modelSpace_of_mem_divisors {j : Fin (h.m + 1)} {O' : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hO' : O' ∈ h.D j) :
     O' ∈ h.Wa ∧ IsValuationSubalgebra O' ∧ IsNoetherianRing O' := by
   have hd := (h.dd.1 j).2 O' hO'
   exact ⟨mem_modelSpace_of_one_mem_boundaryIdeal h hd.1 hd.2.2, hd.2.1.1, hd.2.1.2.1⟩
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem isUnitIn_component_of_pullback_eq_span {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hRW : R ∈ h.Wa) (hRO : R ≤ h.O) {g : K}
     (hg : pullback h.F.X h.F.π R = spanIn R {g}) : IsUnitIn h.O g := by
   obtain ⟨hOW, hvalO, -⟩ := mem_modelSpace_of_mem_divisors h h.hO
@@ -47,6 +50,7 @@ theorem isUnitIn_component_of_pullback_eq_span {R : Subalgebra (Desingularizatio
   refine ⟨hRO hgR, hg0, ?_⟩
   rw [← eq_inv_of_mul_eq_one_left e.symm]; exact ho
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem exists_boundaryEquation_mem_nonUnits_of_traceDivisors {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hRW : R ∈ h.Wa) (hRO : R ≤ h.O)
     {πR : Set K} (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) (hπR : πR = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback h.F.X h.F.π) h.D R) (i : Fin C.r)
     (hiff : ∀ z ∈ R, z ∈ nonUnitsIn h.O ↔ z ∈ spanIn R {C.boundaryEquation i}) (hcen : ∀ t ∈ h.O, ∃ s ∈ R, IsUnitIn h.O s ∧ s * t ∈ R)
@@ -64,7 +68,7 @@ theorem exists_boundaryEquation_mem_nonUnits_of_traceDivisors {R : Subalgebra (D
   have hRR' : R ≤ R' := hcR' ▸ le_center_of_dominates hRA hc hRV hdc
   have hRO' : R ≤ O' := hRR'.trans hR'O'
   obtain ⟨hO'W, hvalO', hnO'⟩ := mem_modelSpace_of_mem_divisors h hO'D
-  haveI := hnO'
+  have := hnO'
   obtain ⟨l, hlO', hiffl, hcenO'⟩ := exists_boundaryEquation_center_of_le (isNormalVariety_modelSpace h) hRW C hS hO'W hvalO' hRO'
     (hπR ▸ spanIn_boundaryIdealWithDivisors_subset_nonUnitsIn hRO' hvalO' hO'D (MonomialBlowupCenter.pullback_boundaryIdeal_subset h.F R))
   refine ⟨l, ?_, ?_⟩

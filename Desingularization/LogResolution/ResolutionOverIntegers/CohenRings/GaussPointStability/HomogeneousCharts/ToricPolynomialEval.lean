@@ -37,7 +37,7 @@ theorem forall_map_mem_differentialMemSubring {A E0 : Type u} [CommRing A] [Comm
     (hgen : ∀ i, ι (gen i) ∈ TorificChartMonoid.differentialMemSubring I N) : ∀ e, ι e ∈ TorificChartMonoid.differentialMemSubring I N := by
   let φ : E0 ⧸ J →+* A ⧸ I := Ideal.Quotient.lift J ((Ideal.Quotient.mk I).comp ι) hJ
   have hφ : ∀ e, φ (Ideal.Quotient.mk J e) = Ideal.Quotient.mk I (ι e) := fun e => Ideal.Quotient.lift_mk _ _ _
-  letI : Module (E0 ⧸ J) ((Ω[(A ⧸ I)⁄ℤ]) ⧸ N) := Module.compHom _ φ
+  let : Module (E0 ⧸ J) ((Ω[(A ⧸ I)⁄ℤ]) ⧸ N) := Module.compHom _ φ
   let Dl : (E0 ⧸ J) →ₗ[ℤ] (Ω[(A ⧸ I)⁄ℤ]) ⧸ N :=
     (N.mkQ.restrictScalars ℤ).comp ((KaehlerDifferential.D ℤ (A ⧸ I)).toLinearMap.comp φ.toIntAlgHom.toLinearMap)
   have hDl : ∀ a, Dl a = N.mkQ (KaehlerDifferential.D ℤ (A ⧸ I) (φ a)) := fun _ => rfl
@@ -68,6 +68,7 @@ variable {p : ℕ} [Fact p.Prime] {T : K''} {E : Subalgebra k K''} {r : ℕ} {f 
   (g : Fin r → ExponentLattice H.s H.cc)
 variable {r₀ f₀ : ℕ} (ψ : H.wt.ker ≃+ (Fin r₀ → ℤ) × (Fin f₀ → ℤ)) (Q₀ : AddSubmonoid (Fin r₀ → ℤ))
 
+omit [FaithfulSMul k K''] in
 theorem exists_mem_comapBase_algebraMap_eq_residueGenerators (j : Fin H.ny2) : ∃ z : K', z ∈ comapBase (K := K') E ∧ algebraMap K' K'' z = H.y'' j := by
   obtain ⟨-, hM, -⟩ := H.differentialsSpanned
   obtain ⟨z, hz, hzy⟩ := Subalgebra.mem_map.1 (hM (Or.inr ⟨j, rfl⟩))
@@ -75,10 +76,13 @@ theorem exists_mem_comapBase_algebraMap_eq_residueGenerators (j : Fin H.ny2) : �
 
 noncomputable def residueGenerator (j : Fin H.ny2) : K' := Classical.choose (exists_mem_comapBase_algebraMap_eq_residueGenerators H j)
 
+omit [FaithfulSMul k K''] in
 theorem residueGenerator_mem_comapBase (j : Fin H.ny2) : residueGenerator H j ∈ comapBase (K := K') E := (Classical.choose_spec (exists_mem_comapBase_algebraMap_eq_residueGenerators H j)).1
 
+omit [FaithfulSMul k K''] in
 theorem algebraMap_residueGenerator (j : Fin H.ny2) : algebraMap K' K'' (residueGenerator H j) = H.y'' j := (Classical.choose_spec (exists_mem_comapBase_algebraMap_eq_residueGenerators H j)).2
 
+omit [FaithfulSMul k K''] in
 theorem kaehlerDifferential_quotient_mem_span_chart (hT : Transcendental K' T) (hinv : IsWeightInvariant (K' := K') T E) (hmem : KernelChartMonoidSplits H g ψ Q₀) (x : K')
     (hxA : x ∈ comapBase (K := K') (monomialChart H g)) (hfx : f / x ∈ comapBase (K := K') (monomialChart H g)) (hx0 : x ≠ 0)
     (hQA : ∀ q ∈ Q₀, unitMonomial (chartUnit H ψ) q ∈ comapBase (K := K') (monomialChart H g))
@@ -134,7 +138,7 @@ theorem kaehlerDifferential_quotient_mem_span_chart (hT : Transcendental K' T) (
     · intro a ha
       rw [← RingHom.mem_ker]
       revert a
-      rw [← SetLike.le_def, Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
+      rw [← IsConcreteLE.le_iff, Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
       have e2 : ι ⟨algebraMap K' K'' f, hfE0⟩ = ⟨f / x, hfx⟩ * ⟨x, hxA⟩ := by
         refine hιeq _ _ ?_
         rw [MulMemClass.coe_mul]

@@ -36,7 +36,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hv : ∀ a : c.A, (untiltFieldNorm V P.ξ (g a) : ℝ) = P.seminorm ((a : c.A) : L) := by
     intro a
     unfold UntiltPoint.seminorm
-    rw [dif_pos (hA _ a.2).1]
+    rw [dite_eq_left (hA _ a.2).1]
     rfl
   have hrange : ∀ a, g a ∈ (algebraMap (UntiltRing V P.ξ) (UntiltField V P.ξ)).range := by
     intro a
@@ -91,6 +91,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 variable [FaithfulSMul k L]
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedUnitBallRing.seminorm_lt_one_of_mem_pullback (hCy : UntiltFieldIsValued V) {j : ℕ} (F : EquivariantBoundaryVariety k L j) {P : UntiltPoint V k L t} {R : Subalgebra k L}
     (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R) (hlt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm F.X F.π P < 1) : ∀ y ∈ pullback F.X F.π R, y ∈ P.R ∧ P.seminorm y < 1 := by
   intro y hy
@@ -109,7 +110,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     refine ⟨P.R.zero_mem, ?_⟩
     have h0 : (⟨(0 : L), P.R.zero_mem⟩ : P.R) = 0 := rfl
     unfold UntiltPoint.seminorm
-    rw [dif_pos P.R.zero_mem, h0, map_zero, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl]
+    rw [dite_eq_left P.R.zero_mem, h0, map_zero, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl]
     exact zero_lt_one
   | add a b _ _ ha hb =>
     exact ⟨P.R.add_mem ha.1 hb.1, lt_of_le_of_lt (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveSeminorm.seminorm_add_le_max hCy P ha.1 hb.1) (max_lt ha.2 hb.2)⟩
@@ -122,12 +123,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have h2 := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveSeminorm.seminorm_nonneg P a
     nlinarith
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedUnitBallRing.seminorm_pos_of_untiltFieldNorm_sub_teichmuller_lt (hCy : UntiltFieldIsValued V) {P : UntiltPoint V k L t} {x : L} (hx : x ∈ P.R) {c : O}
     (h : untiltFieldNorm V P.ξ (P.η ⟨x, hx⟩ - algebraMap (UntiltRing V P.ξ) (UntiltField V P.ξ)
       (Ideal.Quotient.mk _ (WittVector.teichmuller p c))) < V.v c) : 0 < P.seminorm x := by
   obtain ⟨hN1, -, -, -, hN0, hN6, -⟩ := hCy P.ξ P.dist
   unfold UntiltPoint.seminorm
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   rcases (show (0 : NNReal) ≤ untiltFieldNorm V P.ξ (P.η ⟨x, hx⟩) from zero_le).lt_or_eq with h0 | h0
   · exact_mod_cast h0
   · exfalso

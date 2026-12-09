@@ -81,7 +81,7 @@ theorem exists_eq_div_homogeneous_residue (hB : SubalgebraSpectrumProperties k) 
   obtain ⟨g, rfl⟩ := hρ.1 x
   obtain ⟨a, ha, b, hb, hbu, he⟩ := hfr g g.2
   have mono : ∀ y, y ∈ ⨆ l, imageGradingPiece G ξ ρ l ⊓ Subalgebra.toSubmodule (residueImage ρ O) → y ∈ ⨆ l, imageGradingPiece G ξ ρ l :=
-    fun y hy => SetLike.le_def.1 (iSup_mono fun l => (inf_le_left : imageGradingPiece G ξ ρ l ⊓ Subalgebra.toSubmodule (residueImage ρ O) ≤ imageGradingPiece G ξ ρ l)) hy
+    fun y hy => IsConcreteLE.le_iff.1 (iSup_mono fun l => (inf_le_left : imageGradingPiece G ξ ρ l ⊓ Subalgebra.toSubmodule (residueImage ρ O) ≤ imageGradingPiece G ξ ρ l)) hy
   have hb0 : ρ ⟨b, hOξ hb⟩ ≠ 0 := residue_ne_zero_of_isUnitIn hρ hbu
   refine ⟨ρ ⟨a, hOξ ha⟩, mono _ (residue_mem_iSup_homogeneous_inf_image hG hO hOξ _ ha), ρ ⟨b, hOξ hb⟩, mono _ (residue_mem_iSup_homogeneous_inf_image hG hO hOξ _ hb),
     hb0, ?_⟩

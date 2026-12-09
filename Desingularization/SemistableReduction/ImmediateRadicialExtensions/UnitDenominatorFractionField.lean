@@ -36,6 +36,7 @@ theorem sup_closure_le_unitDenominatorFractionField : K' ⊔ Subfield.closure (S
   rintro _ ⟨i, rfl⟩
   exact ⟨X i, 1, by simp, by simp⟩
 
+omit [IsUltrametricDist M] in
 theorem exists_common_unit_denominator {r : ℕ} (b : Fin r → M) (hb : ∀ i, b i ∈ unitDenominatorFractions K' s) :
     ∃ (a : Fin r → MvPolynomial (Fin e) K') (h : MvPolynomial (Fin e) K'),
       ‖aeval s h‖ = 1 ∧ ∀ i, b i = aeval s (a i) / aeval s h := by

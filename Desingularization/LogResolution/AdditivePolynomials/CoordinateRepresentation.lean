@@ -13,7 +13,7 @@ noncomputable def applyExtendByZero (δ : S.AA ≃+* S.AA) (x : P) : P :=
   by classical exact if hx : x ∈ S.AA then (δ ⟨x, hx⟩ : P) else 0
 
 lemma applyExtendByZero_eq (δ : S.AA ≃+* S.AA) (y : S.AA) : S.applyExtendByZero δ y = δ y := by
-  rw [applyExtendByZero, dif_pos y.2]
+  rw [applyExtendByZero, dite_eq_left y.2]
 
 lemma applyExtendByZero_mem_baseField {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) {x : P} (hx : x ∈ S.K') : S.applyExtendByZero δ x ∈ S.K' := by
   have := S.applyExtendByZero_eq δ ⟨x, S.K'_AA x hx⟩
@@ -45,6 +45,7 @@ noncomputable def frameActionPolynomial (C : S.CoordinateFrame) (δ : S.AA ≃+*
 
 variable [CompleteSpace P]
 
+omit [CompleteSpace P] in
 lemma nonempty_coordinateRepresentation : Nonempty S.CoordinateRepresentation := by
   choose r p h eq using fun l => S.exists_eq_sum_smul_expansion_of_mem_span _ (S.coord l)
   exact ⟨⟨r, p, h, eq⟩⟩

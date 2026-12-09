@@ -37,7 +37,7 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] {m
   {τ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m F} (hτ : ∀ l, CoeffsNormLeOne (τ l)) (hτR : ∀ l, Desingularization.NonarchimedeanAnalysis.IsRestricted (τ l))
   {b : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m F} (hb : ∀ u, Desingularization.NonarchimedeanAnalysis.IsRestricted (b u))
 
-omit [CompleteSpace F] in
+omit [CompleteSpace F] [IsUltrametricDist F] in
 lemma coe_eq_sum_monomial (p : MvPolynomial (Fin m) F) :
     (p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m F) = ∑ J ∈ p.support, p.coeff J • (monomial J (1 : F) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m F) := by
   classical
@@ -58,7 +58,7 @@ lemma exists_approx_sum_comp_mul {θ : ℝ} (hθ : 0 < θ) (hmono : ∀ J, IsApp
   classical
   by_cases h0 : Desingularization.NonarchimedeanAnalysis.supNorm f = 0
   · refine ⟨0, fun u => ⟨Desingularization.SemistableReduction.UniversalPolydiscs.TateAlgebraEvaluation.isRestricted_zero, by simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_zero, h0]⟩, ?_⟩
-    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_supNorm_eq_zero (isBounded_of_isRestricted hf) h0]; simp [comp_zero, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_zero, h0]
+    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_supNorm_eq_zero (isBounded_of_isRestricted hf) h0]; simp [comp_zero, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_zero]
   have hpos : 0 < Desingularization.NonarchimedeanAnalysis.supNorm f := lt_of_le_of_ne (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) (Ne.symm h0)
   obtain ⟨p, hp1, hp2⟩ := exists_mvPolynomial_approx hf (mul_pos hθ hpos)
   choose d hd he using hmono

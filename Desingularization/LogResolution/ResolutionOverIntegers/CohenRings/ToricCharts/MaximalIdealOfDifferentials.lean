@@ -15,6 +15,7 @@ theorem mem_maximalIdeal_sq_of_tmul_D_eq_zero (p : ℕ) [Fact p.Prime] [Algebra 
   rw [LinearMap.lTensor_tmul, map_zero, KaehlerDifferential.map_D] at h1
   exact h1
 
+omit [IsNoetherianRing B] in
 theorem tmul_D_mul (a x : B) : ((1 : ResidueField B) ⊗ₜ[B] D ℤ B (a * x) : ResidueField B ⊗[B] Ω[B⁄ℤ]) =
     residue B a • ((1 : ResidueField B) ⊗ₜ[B] D ℤ B x) + residue B x • ((1 : ResidueField B) ⊗ₜ[B] D ℤ B a) := by
   rw [Derivation.leibniz, tmul_add, tmul_smul, tmul_smul]
@@ -24,7 +25,7 @@ theorem tmul_D_mul (a x : B) : ((1 : ResidueField B) ⊗ₜ[B] D ℤ B (a * x) :
 theorem maximalIdeal_le_of_le_sup_sq (I : Ideal B) (h : maximalIdeal B ≤ I ⊔ maximalIdeal B ^ 2) : maximalIdeal B ≤ I := by
   have hfg : (maximalIdeal B).FG := IsNoetherian.noetherian _
   have hjac : maximalIdeal B ≤ (⊥ : Ideal B).jacobson := (jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge
-  refine Submodule.le_of_le_smul_of_le_jacobson_bot hfg hjac ?_
+  refine Submodule.le_of_le_smul_of_le_jacobson hfg ((hjac).trans_eq Ideal.jacobson_bot) ?_
   rwa [Ideal.smul_eq_mul, ← pow_two]
 
 theorem exists_span_eq_maximalIdeal_of_span_D_eq_top (p : ℕ) [Fact p.Prime] [Algebra (ZMod p) B] [CharP (ResidueField B) p] {N d : ℕ} (w : Fin N → B)
@@ -55,8 +56,7 @@ theorem exists_span_eq_maximalIdeal_of_span_D_eq_top (p : ℕ) [Fact p.Prime] [A
     rw [eq_top_iff]
     intro v hv
     clear hv
-    induction v using TensorProduct.induction_on with
-    | zero => exact Submodule.zero_mem _
+    induction v using TensorProduct.inductionOn with
     | add v v' hv hv' => exact Submodule.add_mem _ hv hv'
     | tmul a ω =>
       have : a ⊗ₜ[B] ω = a • ((1 : ResidueField B) ⊗ₜ[B] ω) := by rw [smul_tmul', smul_eq_mul, mul_one]

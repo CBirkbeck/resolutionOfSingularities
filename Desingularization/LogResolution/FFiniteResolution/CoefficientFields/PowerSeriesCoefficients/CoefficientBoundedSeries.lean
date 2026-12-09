@@ -103,7 +103,7 @@ theorem hasValueAt_C (U c : Ω) : HasValueAt w U (PowerSeries.C c) c := by
   have : ∑ j ∈ Finset.range M, PowerSeries.coeff j (PowerSeries.C c) * U ^ j = c := by
     rw [← Finset.sum_range_add_sum_Ico _ hM]
     rw [Finset.sum_eq_zero (s := Finset.Ico 1 M) (fun j hj => by
-      rw [PowerSeries.coeff_C, if_neg (by simp at hj; omega), zero_mul])]
+      rw [PowerSeries.coeff_C, ite_eq_right (by simp at hj; omega), zero_mul])]
     simp
   rw [this, sub_self, map_zero]; exact hε
 
@@ -166,6 +166,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 section
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] [IsAlgClosed Ω] (w : Valuation Ω ℝ≥0)
 
+omit [IsAlgClosed Ω] in
 theorem eval_map_iterateFrobenius_pow (P : Polynomial Ω) (j : ℕ) (x : Ω) :
     (P.map (iterateFrobenius Ω p j)).eval (x ^ p ^ j) = (P.eval x) ^ p ^ j := by
   rw [← iterateFrobenius_def p j x, ← iterateFrobenius_def p j (P.eval x), Polynomial.eval_map,
@@ -191,7 +192,7 @@ theorem isLastDominantIndex_zero_eval_map {H : Subring Ω} (φ : H →+* PowerSe
     refine isCoeffBounded_sum w _ _ (fun i _ => isCoeffBounded_mul w ?_ (isCoeffBounded_pow w (isCoeffBounded_C w hT1) i))
     rw [Polynomial.coeff_map]; exact hφb _
   have hfr : PH.map ((iterateFrobenius (PowerSeries Ω) p j).comp φ) = PHq.map φ := by
-    apply Polynomial.ext
+    refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
     intro m
     rw [Polynomial.coeff_map, Polynomial.coeff_map, RingHom.comp_apply, iterateFrobenius_powerSeries_apply]
     rw [← map_pow]
@@ -207,7 +208,7 @@ theorem isLastDominantIndex_zero_eval_map {H : Subring Ω} (φ : H →+* PowerSe
     rw [Polynomial.coeff_map]
   set P := PHq.map H.subtype with hPdef
   have hPfr : P = (PH.map H.subtype).map (iterateFrobenius Ω p j) := by
-    apply Polynomial.ext
+    refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
     intro m
     rw [hPdef, Polynomial.coeff_map, Polynomial.coeff_map, Polynomial.coeff_map, iterateFrobenius_def]
     exact hq m
@@ -590,7 +591,7 @@ theorem existsUnitFactorSeries_of_continuousTaylorMap (hT : ExistsContinuousTayl
     by_cases hiN : i ≤ N
     · refine le_trans ?_ (le_max_right _ _)
       have := Finset.le_sup (f := fun i => if 1 ≤ i then w (uu i) else 0) (Finset.mem_range.2 (Nat.lt_succ_of_le hiN))
-      simpa [if_pos hi] using this
+      simpa [ite_eq_left hi] using this
     · exact le_trans (hN i (by omega)).le (le_trans (le_max_right _ _) (le_max_left _ _))
   have hdi : ∀ i, 1 ≤ i → w (PowerSeries.coeff 0 (τ (uH i)) * T1 ^ i) ≤ B := fun i hi => by
     rw [map_mul, map_pow]
@@ -798,7 +799,7 @@ theorem existsContinuousTaylorMap_of_withoutDominantIndex (h : ExistsContinuousT
           · exact absurd (hw.trans hk) (Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.StepCompletionInclusions.boundary_ne_residueCoord rc.Sp i k)
         have e1 : ek 1 = ek 0 := Subtype.ext (by
           show rc.DDw 1 (rc.Sp.boundary p w i) = rc.DDw 0 (rc.Sp.boundary p w i)
-          rw [hw, hHa.2.2.2.2.2.1, hl, if_pos rfl, hHa.1 _ (AdicCompletionMembership.mem_adicCompletion_of_mem w _ rc.wc.2)])
+          rw [hw, hHa.2.2.2.2.2.1, hl, ite_eq_left rfl, hHa.1 _ (AdicCompletionMembership.mem_adicCompletion_of_mem w _ rc.wc.2)])
         rw [e1, hv0]
       · have e2 : ek k = 0 := Subtype.ext (by
           show rc.DDw k (rc.Sp.boundary p w i) = 0
@@ -823,6 +824,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
   {κ : Subfield Ω} {l : IntermediateField κ Ω}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem hasseDerivation_apply_zero {S : CoordinateChart p w κ l} {wc : Ω} {wlog : Bool} {DD : ℕ → Ω → Ω}
     (hHa : IsHasseDerivationAlong p w S wc wlog DD) (k : ℕ) : DD k 0 = 0 := by
   have h0 : (0 : Ω) ∈ adicCompletion w S.ambientSubring := AdicCompletionMembership.mem_adicCompletion_of_mem w _ S.ambientSubring.zero_mem
@@ -830,6 +832,7 @@ theorem hasseDerivation_apply_zero {S : CoordinateChart p w κ l} {wc : Ω} {wlo
   rw [add_zero] at h
   linear_combination (-1 : Ω) * h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem hasseDerivation_apply_one_eq_zero_of_pos {S : CoordinateChart p w κ l} {wc : Ω} {wlog : Bool} {DD : ℕ → Ω → Ω}
     (hHa : IsHasseDerivationAlong p w S wc wlog DD) : ∀ k, 1 ≤ k → DD k 1 = 0 := by
   have h1 : (1 : Ω) ∈ adicCompletion w S.ambientSubring := AdicCompletionMembership.mem_adicCompletion_of_mem w _ S.ambientSubring.one_mem

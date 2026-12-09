@@ -33,7 +33,7 @@ theorem isPBasis_ringEquiv_comp {p : ℕ} {R R' : Type u} [CommRing R] [CommRing
       apply φ.injective
       rw [RingEquiv.apply_symm_apply, key, ha']
       refine Fintype.sum_congr _ _ fun J => ?_
-      simp only [RingEquiv.apply_symm_apply, Equiv.apply_symm_apply, Equiv.symm_apply_apply]
+      simp only [RingEquiv.apply_symm_apply, Equiv.symm_apply_apply]
     have h2 := hu _ hb
     funext J
     have h3 := congrFun h2 (fun i => J (e.symm i))
@@ -116,11 +116,11 @@ theorem exists_finset_closure_pow_of_pow_mem {p : ℕ} [Fact p.Prime] {K : Type 
       · exact IntermediateField.subset_adjoin L Gs (Or.inr hy)
     have hx : x ∈ Subfield.closure ((kap : Set K) ∪ (S : Set K)) := by rw [hS]; trivial
     exact hle hx
-  haveI : Finite Gs := hGfin.to_subtype
+  have : Finite Gs := hGfin.to_subtype
   have hfd : FiniteDimensional L (IntermediateField.adjoin L Gs) :=
     IntermediateField.finiteDimensional_adjoin hint
   rw [htop] at hfd
-  haveI : FiniteDimensional L K := IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+  have : FiniteDimensional L K := IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
   let M' : IntermediateField L K := M.toIntermediateField (fun x => hLM x.2)
   obtain ⟨T, hT⟩ := IntermediateField.fg_of_noetherian M'
   refine ⟨S.image (fun y => y ^ p ^ a) ∪ T, ?_, ?_⟩
@@ -286,14 +286,14 @@ theorem supNorm_sub_C_pow_pBasis_le {p : ℕ} {v : Valuation K ℝ≥0} (G : Gro
     IntermediateField.subset_adjoin k _ ⟨m, hm, rfl⟩
   have hg := hGs b
   by_cases hb0 : (b : ℕ) < e0
-  · rw [if_pos hb0] at hg
+  · rw [ite_eq_left hb0] at hg
     have hbn : (b : ℕ) < n := by omega
-    have hgt : (G.s b : K) = t ⟨b, hbn⟩ := hg.trans (dif_pos hbn)
+    have hgt : (G.s b : K) = t ⟨b, hbn⟩ := hg.trans (dite_eq_left hbn)
     rw [hgt]
     exact hB _ (hmemB _ (by simp only; omega))
-  · rw [if_neg hb0] at hg
+  · rw [ite_eq_right hb0] at hg
     have hbn : s + ((b : ℕ) - e0) < n := by have := b.2; omega
-    have hgt : (G.s b : K) = t ⟨s + ((b : ℕ) - e0), hbn⟩ := hg.trans (dif_pos hbn)
+    have hgt : (G.s b : K) = t ⟨s + ((b : ℕ) - e0), hbn⟩ := hg.trans (dite_eq_left hbn)
     rw [hgt]
     by_cases hj' : s + ((b : ℕ) - e0) < j
     · exact hB _ (hmemB _ hj')

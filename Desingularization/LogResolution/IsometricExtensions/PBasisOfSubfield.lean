@@ -8,6 +8,7 @@ namespace Desingularization.LogResolution.FiberSystems.PBasisOfSubfield
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
+omit hp in
 theorem isPBasis_map_ringEquiv {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+* S) {ι : Type} [Fintype ι]
     [DecidableEq ι] {t : ι → R} (h : IsPBasis p t) : IsPBasis p (fun i => e (t i)) := by
   have hmon : ∀ I, pMonomial p (fun i => e (t i)) I = e (pMonomial p t I) := fun I => by
@@ -48,7 +49,7 @@ theorem exists_isPBasis_of_pow_mem {K : Type u} [Field K] [CharP K p] {n : ℕ} 
     rintro ⟨_, x, rfl⟩; exact ⟨x, rfl⟩
   let e : K ≃+* F := RingEquiv.ofBijective f0 hf0
   have htF : IsPBasis p (fun i => e (t i)) := isPBasis_map_ringEquiv p e ht
-  haveI : CharP F p := (RingHom.charP_iff_charP (algebraMap F K) p).2 inferInstance
+  have : CharP F p := (RingHom.charP_iff_charP (algebraMap F K) p).2 inferInstance
   obtain ⟨hFd, hFr⟩ := finrank_frobeniusFieldRange_of_isPBasis p (fun i => e (t i)) htF
   rw [Fintype.card_fin] at hFr
   have hpowF : ∀ g : K, g ^ p ^ a ∈ F := fun g => ⟨g, hφx g⟩
@@ -85,16 +86,16 @@ theorem exists_isPBasis_of_pow_mem {K : Type u} [Field K] [CharP K p] {n : ℕ} 
     exact ⟨Polynomial.X ^ (p ^ a) - Polynomial.C ⟨t i ^ p ^ a, hpowF (t i)⟩,
       Polynomial.monic_X_pow_sub_C _ (pow_ne_zero _ hp.out.ne_zero), by
         rw [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_C]; exact sub_self _⟩
-  haveI hfdN := IntermediateField.finiteDimensional_adjoin hint
+  have hfdN := IntermediateField.finiteDimensional_adjoin hint
   rw [← hN', htop] at hfdN
-  haveI : FiniteDimensional F K :=
+  have : FiniteDimensional F K :=
     (IntermediateField.topEquiv (F := F) (E := K)).toLinearEquiv.finiteDimensional
   let Mi : IntermediateField F K :=
     { M with algebraMap_mem' := fun c => hRangeLe c.2 }
-  haveI : CharP Mi p := (RingHom.charP_iff_charP (algebraMap Mi K) p).2 inferInstance
-  haveI := hFd
+  have : CharP Mi p := (RingHom.charP_iff_charP (algebraMap Mi K) p).2 inferInstance
+  have := hFd
   obtain ⟨hMd, hMr⟩ := finrank_frobeniusFieldRange_eq_of_finiteDimensional p (K := F) (M := Mi) n hFr
-  haveI := hMd
+  have := hMd
   obtain ⟨t', ht'⟩ := hasPDegree_of_finrank_eq_pow p n hMr
   let eM : Mi ≃+* M :=
     { toFun := fun x => ⟨x.1, x.2⟩
@@ -107,7 +108,7 @@ theorem exists_isPBasis_of_pow_mem {K : Type u} [Field K] [CharP K p] {n : ℕ} 
 
 theorem subfield_exists_isPBasis_of_pow_mem (K : Type u) [Field K] [CharP K p] {n : ℕ} (t : Fin n → K) (ht : Desingularization.LogResolution.AlgClosedValuedFields.IsPBasis t)
     (M : Subfield K) (a : ℕ) (hM : ∀ g : K, g ^ p ^ a ∈ M) : ∃ t' : Fin n → M, Desingularization.LogResolution.AlgClosedValuedFields.IsPBasis t' := by
-  haveI : CharP M p := (RingHom.charP_iff_charP (algebraMap M K) p).2 inferInstance
+  have : CharP M p := (RingHom.charP_iff_charP (algebraMap M K) p).2 inferInstance
   obtain ⟨t', ht'⟩ := exists_isPBasis_of_pow_mem p t ((isPBasis_iff_isPBasis_of_charP p t).1 ht) M a hM
   exact ⟨t', (isPBasis_iff_isPBasis_of_charP p t').2 ht'⟩
 

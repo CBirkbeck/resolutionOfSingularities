@@ -9,11 +9,13 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 variable {κ₀ : IntermediateField k Ω} {p : ℕ} [hpf : Fact p.Prime] [CharP k p] {r : ℕ} {x : Fin r → Ω}
 
+omit [CharP k p] in
 theorem pow_mem_primeToPRootsOfTerms (hx : Desingularization.MultiplicativelyIndependentValues w x) {t : Ω} (ht : t ∈ primeToPRootsOfTerms κ₀ p x) (n : ℕ) : t ^ n ∈ primeToPRootsOfTerms κ₀ p x := by
   induction n with
   | zero => rw [pow_zero]; exact one_mem_primeToPRootsOfTerms
   | succ n ih => rw [pow_succ]; exact mul_mem_primeToPRootsOfTerms hpf.out hx.1 ih ht
 
+omit [CharP k p] hpf in
 theorem isIntegral_of_mem_primeToPRootsOfTerms {F : IntermediateField k Ω} (hκF : κ₀ ≤ F) (hxF : ∀ i, x i ∈ F) {t : Ω}
     (ht : t ∈ primeToPRootsOfTerms κ₀ p x) : IsIntegral F t := by
   obtain ⟨N, hN, c, hc, _, a, h⟩ := ht
@@ -24,6 +26,7 @@ theorem isIntegral_of_mem_primeToPRootsOfTerms {F : IntermediateField k Ω} (hκ
   exact IsIntegral.mul (SeparableClosureField.isIntegral_of_le hκF (mem_separableClosureRestrictScalars_iff.1 hc).isIntegral)
     (isIntegral_algebraMap (x := (⟨_, hm⟩ : F)))
 
+omit [CharP k p] in
 theorem exists_valuation_pow_eq_of_not_dvd [IsAlgClosed Ω] {E : IntermediateField k Ω}
     (hLeadE : ∀ a ∈ E, a ≠ 0 → ∃ t ∈ primeToPRootsOfTerms κ₀ p x, w (a - t) < w a) (hRootsSubE : primeToPRootsOfTerms κ₀ p x ⊆ E) :
     ∀ n : ℕ, ¬ p ∣ n → ∀ a ∈ E, ∃ b ∈ E, w b ^ n = w a := by
@@ -36,6 +39,7 @@ theorem exists_valuation_pow_eq_of_not_dvd [IsAlgClosed Ω] {E : IntermediateFie
   obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq t (Nat.pos_of_ne_zero hn0)
   exact ⟨s, hRootsSubE (mem_primeToPRootsOfTerms_of_pow_eq hpf.out hn ht hs), by rw [← map_pow, hs, hwt]⟩
 
+omit hpf in
 theorem exists_valuation_sub_lt_one_of_valuation_le_one (hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1) (hx : Desingularization.MultiplicativelyIndependentValues w x) {E : IntermediateField k Ω}
     (hLeadE : ∀ a ∈ E, a ≠ 0 → ∃ t ∈ primeToPRootsOfTerms κ₀ p x, w (a - t) < w a) {b : Ω} (hb : b ∈ E)
     (hb1 : w b ≤ 1) : ∃ c ∈ separableClosureRestrictScalars κ₀, w (b - c) < 1 := by

@@ -50,7 +50,7 @@ lemma prod_X_castLE_pow_eq_monomial (hj : j ≤ n) (d : Fin j →₀ ℕ) :
       X_pow_eq, monomial_mul_monomial, mul_one]
 
 lemma hasSubst_X_castLE (hj : j ≤ n) : HasSubst (fun m : Fin j => (X (Fin.castLE hj m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) :=
-  hasSubst_of_constantCoeff_zero (fun m => constantCoeff_X _)
+  hasSubst_of_constantCoeff_zero (fun _ => constantCoeff_X _)
 
 lemma coeff_extendVars (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin n →₀ ℕ) :
     coeff I (extendVars hj f) = if IsBaseExponent j I then coeff (restrictBase hj I) f else 0 := by
@@ -66,21 +66,21 @@ lemma coeff_extendVars (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnaly
   simp_rw [hterm]
   split_ifs with hI
   · rw [finsum_eq_single _ (restrictBase hj I)]
-    · rw [if_pos (mapDomain_castLE_restrictBase hj hI)]
+    · rw [ite_eq_left (mapDomain_castLE_restrictBase hj hI)]
     · intro d hd
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       apply hd
       rw [← h, restrictBase_mapDomain_castLE]
   · rw [finsum_eq_zero_of_forall_eq_zero]
     intro d
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro rfl
     exact hI (isBaseExponent_mapDomain_castLE hj d)
 
 lemma coeff_mapDomain_castLE_extendVars (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (d : Fin j →₀ ℕ) :
     coeff (Finsupp.mapDomain (Fin.castLE hj) d) (extendVars hj f) = coeff d f := by
-  rw [coeff_extendVars, if_pos (isBaseExponent_mapDomain_castLE hj d), restrictBase_mapDomain_castLE]
+  rw [coeff_extendVars, ite_eq_left (isBaseExponent_mapDomain_castLE hj d), restrictBase_mapDomain_castLE]
 
 noncomputable def embedVariablesAlgHom (hj : j ≤ n) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P := substAlgHom (hasSubst_X_castLE (P := P) hj)
 
@@ -136,7 +136,7 @@ lemma hasBoundedCoeffs_fiberCoeff_of_hasBoundedCoeffs (hj : j ≤ n) {F : Desing
 
 lemma supNorm_fiberCoeff_le_supNorm (hj : j ≤ n) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.supNorm (frameCoeff hj F I) ≤ Desingularization.NonarchimedeanAnalysis.supNorm F :=
-  Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg F) fun J => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hF _
+  Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg F) fun _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hF _
 
 end
 
@@ -178,6 +178,7 @@ lemma IsClosePair.mul {c : ℝ} (hc : 0 ≤ c) {A A' B B' : Desingularization.No
     · exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_mul_le a2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub b1 b2)).trans
         (by nlinarith [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg A', Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg (B - B')])
 
+omit [IsUltrametricDist P] in
 lemma isClosePair_one {c : ℝ} (hc : 0 ≤ c) : IsClosePair c (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) 1 :=
   ⟨Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_one, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_one, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_one.le, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_one.le, by
     rw [sub_self, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_zero]; exact hc⟩
@@ -205,6 +206,7 @@ lemma isClosePair_monomialSubst {c : ℝ} (hc : 0 ≤ c) {τ : Fin j → Desingu
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst Finsupp.prod
   exact isClosePair_prod hc _ _ _ fun m => (h m).pow hc _
 
+omit [IsUltrametricDist P] in
 lemma isClosePair_X_of_supNorm_sub_X_le {c : ℝ} {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (τ m)) (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.supNorm (τ m - X m) ≤ c)
     (m : Fin j) : IsClosePair c (τ m) (X m) :=
   ⟨⟨1, hτ m⟩, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one (hτ m), (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_X m).le, hd m⟩

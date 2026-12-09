@@ -108,8 +108,8 @@ theorem polyActOrNextState_of_taylorCoeffUniformBound (hk : Desingularization.Lo
       Desingularization.LogResolution.ArtinSchreierFlows.descendsOfConstantOnFibers_of_charP) hLE hBaseMapHomogeneous hFI hCL hRadicialFibration hSep hVC hBE
   have hLowerTangentModel : Desingularization.LogResolution.ArtinSchreierFlows.ExistsLowerTangentModel k p :=
     Desingularization.LogResolution.ArtinSchreierFlows.existsLowerTangentModel_of_valuationTrivialOnConstants hk hSep
-      (Desingularization.LogResolution.ArtinSchreierFlows.thickOfPowMem_of_existsOrthoPBasisOfThick (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p))
-      (existsVirtualCoordinatesPolydisc (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound p)) hVC hFV
+      (Desingularization.LogResolution.ArtinSchreierFlows.thickOfPowMem_of_existsOrthoPBasisOfThick (AlgClosedValuedFields.existsOrthoPBasisOfThick p))
+      (existsVirtualCoordinatesPolydisc (AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.taylorMapBound p)) hVC hFV
   have hHN : Desingularization.LogResolution.FiberSystems.HasseDerivNormAtOriginEqSupNorm k := Desingularization.LogResolution.FiberSystems.FlatDescentAndHulls.hasseDerivNormAtOriginEqSupNorm k p
   have hVis : Desingularization.LogResolution.ArtinSchreierFlows.NonemptyTangentModelDataOfVisible k p :=
     Desingularization.LogResolution.ArtinSchreierFlows.nonemptyTangentModelDataOfVisible_of_existsOrderFunction Desingularization.LogResolution.ArtinSchreierFlows.existsOrderFunctionOfVisibleFlow_of_perfectBaseField
@@ -135,9 +135,9 @@ theorem polyActOrNextState_of_taylorCoeffUniformBound (hk : Desingularization.Lo
   have hH3L : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.FiberSystemCloseToConstantAtFlowStartOfWound k p :=
     Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.leafStep_of_leaf_of_anchorStart k p (Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.fiberSystemCloseToConstantAtFlowStart k p) hAS
   have hH3D : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.FiberCloseToConstantOfRelativePBasis k p := Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.fiberCloseToConstant_of_intermediateFieldHasRelativePBasis k p hSep hRadicialFibration
-  have hAr : PolyActOfNearArc k := polyActOfNearArc (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound p)
+  have hAr : PolyActOfNearArc k := polyActOfNearArc (AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.taylorMapBound p)
   have hPre : PolyActOfArcDatumCardinality k p :=
-    polyActOfArcDatumCardinality_of_isometryExtends (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound p) hAr hAx
+    polyActOfArcDatumCardinality_of_isometryExtends (AlgClosedValuedFields.existsOrthoPBasisOfThick p) (AlgClosedValuedFields.taylorMapBound p) hAr hAx
       (Desingularization.LogResolution.FiberSystems.smallExtensionEmbeds_of_existsIsometricCompleteAlgClosed existsIsometricCompleteAlgClosed) Desingularization.LogResolution.FiberSystems.isometryExtends
   have hF : ArcDatumOfPFiniteOfBoundedDerivations k p :=
     arcDatumOfPFiniteOfBoundedDerivations_of_existsPowerSeriesLift (existsPowerSeriesLift_of_existsTeichmullerLift existsTeichmullerLift (existsApproximateLift_of_tateSubmoduleNormedGenerators tateSubmoduleNormedGenerators) (hasOrthonormalPBasisOfLocalization_of_hasPBasis hasPBasisAfterInvertingInvariant))

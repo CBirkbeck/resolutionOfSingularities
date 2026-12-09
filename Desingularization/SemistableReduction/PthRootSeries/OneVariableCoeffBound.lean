@@ -13,6 +13,7 @@ noncomputable def natEquivFinsuppUnit : ℕ ≃ (Unit →₀ ℕ) := (Finsupp.eq
 
 lemma natEquivFinsuppUnit_apply (n : ℕ) : natEquivFinsuppUnit n () = n := by simp [natEquivFinsuppUnit]
 
+omit [CompleteSpace Q] [IsUltrametricDist Q] in
 lemma coeff_mul_mono_natEquivFinsuppUnit (T₀ : Q) (h : PowerSeries Q) (n : ℕ) :
     coeff (natEquivFinsuppUnit n) h * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun _ : Unit => T₀) (natEquivFinsuppUnit n) = PowerSeries.coeff n h * T₀ ^ n := by
   rw [coeff_finsuppUnit, mono_const_unit, natEquivFinsuppUnit_apply]
@@ -73,8 +74,8 @@ theorem exists_norm_coeff_mul_pow_le_norm_evalOneVar {k : Type u} [Field k] [Alg
     · simp
   have hPs : ‖P.coeff (Finsupp.single () es)‖ = 1 := by
     rw [hPc, Finset.sum_eq_single es
-      (fun b _ hb => if_neg (fun h => hb (Finsupp.single_injective () h)))
-      (fun h => absurd hes h), if_pos rfl, div_self hK0, norm_one]
+      (fun b _ hb => ite_eq_right (fun h => hb (Finsupp.single_injective () h)))
+      (fun h => absurd hes h), ite_eq_left rfl, div_self hK0, norm_one]
   obtain ⟨z, hz, hzP⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_norm_eval_eq_one P hP1 hPs
   have hTr : ‖π * z ()‖ ≤ r := by
     rw [norm_mul, hπ]; exact mul_le_of_le_one_right hr0.le (hz ())

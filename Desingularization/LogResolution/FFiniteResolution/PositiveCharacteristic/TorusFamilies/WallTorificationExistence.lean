@@ -39,6 +39,7 @@ end MulIdeals
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem wallTorification (hExtUp : StrictStableIdealExtends k) (hWO : WallIsOpenInvariant k) (hTS : TorusIdealStableOnWall k) (hTG : GoodUnderToricMapOnWall k)
     (hB : SubalgebraSpecProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hN : NormalizedBlowupProperties k) (hCG : ClosureExtensionOfIdeal k) : Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.WallTorification k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ

@@ -3,7 +3,7 @@ open IntermediateField Matrix Filter Topology Set
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall.DerivationExtension
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian Desingularization.LogResolution.AdditiveWords.GaussTupleEvaluation Desingularization.LogResolution.AdditiveWords.GaussTupleAppend
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian Desingularization.LogResolution.AdditiveWords.GaussTupleEvaluation Desingularization.LogResolution.AdditiveWords.GaussTupleAppend
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] [Algebra k Ω]
 variable {κg : Subfield Ω} [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)]
@@ -31,9 +31,9 @@ theorem infLogJacobianNorm_le_nnnorm_det_embedding (hD : DualDerivationsExistUni
     rw [← div_eq_inv_mul, le_div_iff₀ hε0]; exact hb i g
   have hK : ∀ i (f : K), Dr i ⟨f, le_closureAdjoinParameters Y f.2⟩ ∈ K := fun i f => by
     rw [hDr]; exact ((hD K C'').2 d hd).2.2.1 _ f
-  let bt : X.C₁.CoordinateIndex → centerSubring X.C₃ := fun j => ⟨coordInField X.C₁ j, LogNormalizer.firstChart_centerRing_le_thirdChart X (X.C₁.coords_mem j)⟩
+  let bt : X.C₁.CoordinateIndex → centerSubring X.C₃ := fun j => ⟨LogJacobian.coordInField X.C₁ j, LogNormalizer.firstChart_centerRing_le_thirdChart X (X.C₁.coords_mem j)⟩
   have hser : ∀ i j, IsNullSeriesValue (closureSubring K) (scaledParameter Y) (Dr i ⟨Y.Q (qt j), fieldRange_embedding_le_closureAdjoinParameters hT Y ⟨qt j, rfl⟩⟩)
-      (Dr i ⟨thetaAtZero X (coordInField X.C₁ j), hPE _⟩) := fun i j =>
+      (Dr i ⟨thetaAtZero X (LogJacobian.coordInField X.C₁ j), hPE _⟩) := fun i j =>
     isNullSeriesValue_derivation_embedding_thetaAtZero hT Y (Dr i) ε⁻¹ (hbM i) (hK i) (hu i) (hs i) (bt j) (qt j) (hqt j) _ (hPE _)
   have hdet := isNullSeriesValue_det _ _ hser
   have hge := norm_le_norm_of_isNullSeriesValue hG K.toSubfield (radius Y) (by exact_mod_cast radius_pos Y) (by exact_mod_cast radius_le_one Y)
@@ -41,8 +41,8 @@ theorem infLogJacobianNorm_le_nnnorm_det_embedding (hD : DualDerivationsExistUni
   have hA : (of fun i j => Dr i ⟨Y.Q (qt j), fieldRange_embedding_le_closureAdjoinParameters hT Y ⟨qt j, rfl⟩⟩ / Y.Q (qn j)) =
       of fun i j => (Y.Q (qn j))⁻¹ * (of fun i j => Dr i ⟨Y.Q (qt j), fieldRange_embedding_le_closureAdjoinParameters hT Y ⟨qt j, rfl⟩⟩) i j := by
     ext i j; simp [div_eq_inv_mul]
-  have hA0 : (of fun i j => Dr i ⟨thetaAtZero X (coordInField X.C₁ j), hPE _⟩ / thetaAtZero X (nuInField X.C₁ j)) =
-      of fun i j => (thetaAtZero X (nuInField X.C₁ j))⁻¹ * (of fun i j => Dr i ⟨thetaAtZero X (coordInField X.C₁ j), hPE _⟩) i j := by
+  have hA0 : (of fun i j => Dr i ⟨thetaAtZero X (LogJacobian.coordInField X.C₁ j), hPE _⟩ / thetaAtZero X (nuInField X.C₁ j)) =
+      of fun i j => (thetaAtZero X (nuInField X.C₁ j))⁻¹ * (of fun i j => Dr i ⟨thetaAtZero X (LogJacobian.coordInField X.C₁ j), hPE _⟩) i j := by
     ext i j; simp [div_eq_inv_mul]
   have h0 := infLogJacobianNorm_le_nnnorm_det hD (le_closureAdjoinParameters Y) X.C₁ C'' hLE hd (thetaAtZero X) hPE θ hθ0 hθε hε1 hP Dr hDr hb
   rw [hA0, det_mul_row] at h0
@@ -54,11 +54,11 @@ theorem infLogJacobianNorm_le_nnnorm_det_embedding (hD : DualDerivationsExistUni
     have h2 : ‖thetaAtZero X (nuInField X.C₁ j)‖ = ‖X.C₁.logNormalizer j‖ := Desingularization.HenselianFunctions.DualNumberJacobian.norm_eq_of_norm_sub_le_mul hθ1 (hP _)
     exact NNReal.eq (by simp [h1, h2])
   have hprod : ‖∏ j, (Y.Q (qn j))⁻¹‖₊ = ‖∏ j, (thetaAtZero X (nuInField X.C₁ j))⁻¹‖₊ := by
-    simp only [nnnorm_prod, nnnorm_inv, hnorm]
-  rw [nnnorm_mul, hprod]
-  rw [nnnorm_mul] at h0
+    simp only [nnNorm_prod, nnNorm_inv, hnorm]
+  rw [nnNorm_mul, hprod]
+  rw [nnNorm_mul] at h0
   refine h0.trans (mul_le_mul_of_nonneg_left ?_ bot_le)
-  have : ‖det (of fun i j => Dr i ⟨thetaAtZero X (coordInField X.C₁ j), hPE _⟩)‖ ≤
+  have : ‖det (of fun i j => Dr i ⟨thetaAtZero X (LogJacobian.coordInField X.C₁ j), hPE _⟩)‖ ≤
       ‖det (of fun i j => Dr i ⟨Y.Q (qt j), fieldRange_embedding_le_closureAdjoinParameters hT Y ⟨qt j, rfl⟩⟩)‖ := hge
   exact_mod_cast this
 

@@ -48,7 +48,7 @@ theorem existsTransitionMatrices (Vp : PerfectCompleteValuation p O) (Λ kb : Ty
         split_ifs with h
         · rfl
         · exact absurd rfl h,
-      fun a' a h => by dsimp only; exact dif_neg h⟩
+      fun a' a h => by dsimp only; exact dite_eq_right h⟩
   refine ⟨r, M'', ?_, ?_, ?_⟩
   · intro a x hx
     rw [hrd a, show x = tiltChartAlgebraInclusion (L a).doubleChart (L a).doubleChart.hb from Subtype.ext hx]
@@ -78,11 +78,11 @@ theorem existsTransitionMatrices (Vp : PerfectCompleteValuation p O) (Λ kb : Ty
       simp only [Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, map_one, pow_zero, one_mul]
       have e1 : ∑ k, φ' (tiltChartAlgebraInclusion (L a').doubleChart (L a').doubleChart.hb ^ M'' * if i = k then 1 else 0) * β k =
           φ' (tiltChartAlgebraInclusion (L a').doubleChart (L a').doubleChart.hb) ^ M'' * β i := by
-        rw [Finset.sum_eq_single i (fun k _ hk => by rw [if_neg (Ne.symm hk)]; simp) (by simp), if_pos rfl,
+        rw [Finset.sum_eq_single i (fun k _ hk => by rw [ite_eq_right (Ne.symm hk)]; simp) (by simp), ite_eq_left rfl,
           mul_one, map_pow]
       have e2 : ∑ k, WittVector.constantCoeff (j (if i = k then 1 else 0)) *
           (φ' (tiltChartAlgebraInclusion (L a').doubleChart (L a').doubleChart.hb) ^ M'' * β k) = φ' (tiltChartAlgebraInclusion (L a').doubleChart (L a').doubleChart.hb) ^ M'' * β i := by
-        rw [Finset.sum_eq_single i (fun k _ hk => by rw [if_neg (Ne.symm hk)]; simp) (by simp), if_pos rfl]
+        rw [Finset.sum_eq_single i (fun k _ hk => by rw [ite_eq_right (Ne.symm hk)]; simp) (by simp), ite_eq_left rfl]
         simp
       rw [e1, e2, sub_self]; exact zero_mem _
     · refine ⟨fun hv i k => ?_, ?_⟩

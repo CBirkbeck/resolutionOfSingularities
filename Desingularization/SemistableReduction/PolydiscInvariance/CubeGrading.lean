@@ -7,6 +7,7 @@ universe u
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem stableIdealHomogeneousComponents_of_cubeGrading (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (FC : FamilyResults k) (C : NormCalculus k) (hG : GaussExtensionProperties k) (hCubeGradingDetermined : BallFamilies.CubeGradingDetermined k)
     (hCubeChartsOverPrincipalChart : BallFamilies.CubeChartsOverPrincipalChart k) : StableIdealHomogeneousComponents k := by
   intro A B i ι _ v N hc Ξ hΞ

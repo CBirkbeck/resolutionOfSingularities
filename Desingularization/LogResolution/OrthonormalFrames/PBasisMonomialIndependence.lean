@@ -14,6 +14,7 @@ lemma eq_zero_of_sum_basisVarMonomial_mul_pow_eq_zero (hO : Desingularization.No
   have := norm_le_of_mem_closure_tateSubring_of_norm_sum_le hO hG hρ le_rfl (by rw [h0, norm_zero, zero_pow hp.out.ne_zero]) α
   exact norm_le_zero_iff.1 this
 
+omit [CharP E p] hp in
 lemma memTateAlgebra_basisVarMonomial (hw : ∀ k, ‖w k‖ ≤ 1) (α : (Fin j → Fin p) × (Fin m → Fin p)) : Desingularization.LogResolution.DeckTransformations.TateSubring.MemTateAlgebra K' w (basisVarMonomial u w α) := by
   unfold basisVarMonomial basisMonomial
   exact memTateAlgebra_mul hw (memTateAlgebra_prod hw _ _ fun i _ => memTateAlgebra_pow hw (memTateAlgebra_of_mem (u i).2) _)
@@ -42,7 +43,7 @@ theorem pBasisMonomialsIndependent {p : ℕ} [hp : Fact p.Prime] : PBasisMonomia
   set L0 := Subfield.closure (tateSubring (K' := K') hw : Set E) with hL0
   have hTA' : ∀ z, Desingularization.LogResolution.DeckTransformations.TateSubring.MemTateAlgebra K' w z → z ∈ A := fun z ⟨ρ, h⟩ => hTA z ρ h
   obtain ⟨S, hSsub, hSspan, hSind⟩ := exists_linearIndependent L0 (Set.range b)
-  haveI : Fintype S := ((Set.finite_range b).subset hSsub).fintype
+  have : Fintype S := ((Set.finite_range b).subset hSsub).fintype
   have hAspan : ∀ z ∈ A, z ∈ Submodule.span L0 (Set.range (Subtype.val : S → E)) := by
     intro z hz
     rw [Subtype.range_coe, hSspan]
@@ -51,7 +52,7 @@ theorem pBasisMonomialsIndependent {p : ℕ} [hp : Fact p.Prime] : PBasisMonomia
     have := Submodule.smul_mem (Submodule.span L0 (Set.range b)) (⟨d i, mem_closure_tateSubring_of_memTateAlgebra hw (hd i)⟩ : L0)
       (Submodule.subset_span ⟨i, rfl⟩)
     simpa [Subfield.smul_def] using this
-  haveI hne : Nonempty S := by
+  have hne : Nonempty S := by
     by_contra hn
     rw [not_nonempty_iff] at hn
     have h1 := hAspan 1 A.one_mem

@@ -64,7 +64,7 @@ theorem baseEmbedding_mem_embedding_fieldRange (D : PushedPointData X L) (x : K)
 theorem gaussVariable_mem_embedding_fieldRange (D : PushedPointData X L) : D.Y.u ∈ D.Y.Q.fieldRange :=
   AlgHom.mem_fieldRange.2 ⟨⟨D.Y.u, mem_adjoinTuple K ![D.Y.u] 0⟩, D.Y.Q_u _ rfl⟩
 
-theorem rationalRank_embedding_fieldRange_le [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω] [CompleteSpace Ω] (hB : IsLargeHahnField k Ω) (hT : PresentedFunctionTateExpansion.{u})
+theorem rationalRank_embedding_fieldRange_le [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω] [CompleteSpace Ω] (_ : IsLargeHahnField k Ω) (hT : PresentedFunctionTateExpansion.{u})
     (hG : RestrictedPowerSeriesGaussNorm.{u}) (hL : HenselianFunctionValuesMemHenselization k Ω) (D : PushedPointData X L) (hK : IsValuedFunctionFieldOverGround κg K) :
     Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) D.Y.Q.fieldRange) ≤ Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) K) + 1 := by
   obtain ⟨y, hyF, hy⟩ := exists_multiplicativelyIndependentValues_norm_lt_one (isSmallFiniteTypeOverGround_embedding_fieldRange D hK.1)
@@ -95,7 +95,7 @@ theorem norm_baseEmbedding_monomialCoords [CompleteSpace Ω] [IsAlgClosed Ω] (D
   obtain ⟨hx', ε, hε, he⟩ := exists_baseEmbedding_monomialCoords_eq_mul D i
   rw [he, norm_mul, norm_eq_of_norm_sub_lt (a := ε) (b := (1 : Ω)) (by simpa using hε), norm_one, mul_one]
 
-theorem add_one_le_rationalRank_embedding_fieldRange [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω] [CompleteSpace Ω] (hB : IsLargeHahnField k Ω) (D : PushedPointData X L)
+theorem add_one_le_rationalRank_embedding_fieldRange [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω] [CompleteSpace Ω] (_ : IsLargeHahnField k Ω) (D : PushedPointData X L)
     (hK : IsValuedFunctionFieldOverGround κg K) :
     Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) K) + 1 ≤ Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) D.Y.Q.fieldRange) := by
   have hxK : ∀ i, X.C₃.x i ∈ K := fun i => mem_of_mem_centerRing X.C₃ (X.C₃.x_mem i).1

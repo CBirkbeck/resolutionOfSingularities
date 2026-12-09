@@ -39,7 +39,7 @@ theorem interior_preimage_eq_empty {X Y : Scheme.{u}} [IsNoetherian X] (g : Y �
     (hg : GeneralizingMap g.base) (B : Set X) (hB : IsClosed B) (hint : interior B = ∅) :
     interior (g.base ⁻¹' B) = ∅ := by
   by_contra hne
-  obtain ⟨u, hu⟩ := Set.nonempty_iff_ne_empty.mpr hne
+  obtain ⟨u, hu⟩ := Set.ne_empty_iff_nonempty.mp hne
   obtain ⟨C, hC, hsub⟩ :=
     exists_mem_irreducibleComponents_subset_of_isIrreducible ({g.base u} : Set X) isIrreducible_singleton
   have hCc : IsClosed C := isClosed_of_mem_irreducibleComponents C hC

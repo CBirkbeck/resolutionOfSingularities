@@ -9,6 +9,7 @@ variable {k K K' L' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [A
 section
 variable {w : LocalSeminorm k K} {T : K'} {ψ : (w.R)[X] →+* L'} {W : Subalgebra k L'}
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem evalAtT_ne_zero (hT : Transcendental K T) {Q : (w.R)[X]} (h : IsUnitIn W (ψ Q)) : evalAtT w T Q ≠ 0 := by
   intro h0
   have : Q = 0 := eval_injective hT (h0.trans (map_zero _).symm)
@@ -116,7 +117,7 @@ theorem isIntegrallyClosed_polynomialFractionRing {hT : Transcendental K T} [IsI
 
 theorem isFractionRing_polynomialFractionRing {hT : Transcendental K T} [IsLocalRing w.R] [IsFractionRing w.R K] (hTK : IntermediateField.adjoin K {T} = ⊤) :
     IsFractionRing (polynomialFractionRing w T ψ W hT) K' := by
-  haveI : FaithfulSMul (polynomialFractionRing w T ψ W hT) K' := ⟨fun {a b} h => Subtype.ext (by simpa using h 1)⟩
+  have : FaithfulSMul (polynomialFractionRing w T ψ W hT) K' := ⟨fun {a b} h => Subtype.ext (by simpa using h 1)⟩
   refine IsFractionRing.of_field _ _ (fun z => ?_)
   have hz : z ∈ IntermediateField.adjoin K {T} := by rw [hTK]; exact IntermediateField.mem_top
   obtain ⟨r, s, rfl⟩ := (IntermediateField.mem_adjoin_simple_iff K z).1 hz

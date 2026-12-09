@@ -35,12 +35,14 @@ namespace AdjoinUnionIntegral
 variable {p}
 variable {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem valuation_le_one_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {g : Ω} (hg : g ∈ C.ambientSubring) :
     w g ≤ 1 := by
   obtain ⟨s, hs, rfl⟩ := (Subalgebra.mem_map.1 hg)
   have h := RegularChartData.IsRegularChartData.valuation_le_one (v := Desingularization.restrict w l) ⟨C.chart.1, C.chart.2.1⟩ ⟨s, hs⟩
   exact h
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem div_mem_ambientSubring_of_valuation_eq_one {κ : Subfield Ω} {l : IntermediateField κ Ω} (C : CoordinateChart p w κ l) {g h : Ω}
     (hg : g ∈ C.ambientSubring) (hh : h ∈ C.ambientSubring) (hw : w h = 1) : g / h ∈ C.ambientSubring := by
   obtain ⟨s, hs, rfl⟩ := (Subalgebra.mem_map.1 hh)
@@ -149,17 +151,17 @@ theorem chartParameter_ne_zero (p : ℕ) [Fact p.Prime] : ChartParameterNeZero.{
     apply Subtype.ext; apply Subtype.ext; simpa using h0
   let z := Fin.append S.x S.y
   have hz0 : (0 : S.S) ∈ Set.range z := ⟨Fin.natAdd _ i, by simp [z, Fin.append_right, hy]⟩
-  have hfin : (Set.range z \ {0}).Finite := (Set.finite_range z).diff
+  have hfin : (Set.range z \ {0}).Finite := (Set.finite_range z).sdiff
   have hsp : IsLocalRing.maximalIdeal S.S = Submodule.span S.S (Set.range z \ {0}) := by
     rw [← hspan]
     show Submodule.span S.S (Set.range z) = _
     conv_rhs => rw [← Submodule.span_insert_zero]
-    rw [Set.insert_diff_singleton, Set.insert_eq_of_mem hz0]
+    rw [Set.insert_sdiff_singleton, Set.insert_eq_of_mem hz0]
   have hc1 : (Set.range z).ncard ≤ Desingularization.rationalRank (Desingularization.restrict w l) + S.c := by
     rw [← Set.image_univ]
     exact (Set.ncard_image_le Set.finite_univ).trans (by rw [Set.ncard_univ, Nat.card_eq_fintype_card, Fintype.card_fin])
   have hc2 : (Set.range z \ {0}).ncard + 1 = (Set.range z).ncard :=
-    Set.ncard_diff_singleton_add_one hz0 (Set.finite_range z)
+    Set.ncard_sdiff_singleton_add_one hz0 (Set.finite_range z)
   have h1 := Submodule.spanFinrank_span_le_ncard_of_finite (R := S.S) hfin
   rw [← hsp] at h1
   have h2 := ringKrullDim_le_spanFinrank_maximalIdeal S.S

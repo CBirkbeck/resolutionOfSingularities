@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.P
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
+omit hp in
 theorem pMonomial_mul_pow {R : Type*} [CommRing R] {ι : Type} [Fintype ι] [DecidableEq ι] (t c : ι → R)
     (I : ι → Fin p) : pMonomial p (fun i => t i * c i ^ p) I = pMonomial p t I * (pMonomial p c I) ^ p := by
   simp only [pMonomial, mul_pow, Finset.prod_mul_distrib, ← Finset.prod_pow]
@@ -13,6 +14,7 @@ theorem pMonomial_mul_pow {R : Type*} [CommRing R] {ι : Type} [Fintype ι] [Dec
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [← pow_mul, ← pow_mul, mul_comm]
 
+omit hp in
 theorem isPBasis_mul_pow {R : Type*} [CommRing R] {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → R) (c : ι → R)
     (hc : ∀ i, IsUnit (c i)) (ht : IsPBasis p t) : IsPBasis p (fun i => t i * c i ^ p) := by
   have hu : ∀ I, IsUnit (pMonomial p c I) := fun I =>

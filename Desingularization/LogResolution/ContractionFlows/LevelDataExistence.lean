@@ -112,6 +112,7 @@ theorem nonempty_levelData_of_isIntegralCoordinates (H : TaylorMapHypotheses β 
     rw [hwm']
     exact isKilledByHasseDerivatives_succ_of_hasseDeriv_eq_zero H.isTaylorMap H.uniq i N _ (hΦOI _).2 (by rw [hDΦ, hdw, map_zero, smul_zero])
 
+omit [Infinite P] in
 theorem isIntegralCoordinates_succ (H : TaylorMapHypotheses β T p) (i : Fin j) (N : ℕ) (L : LevelData T i p N) :
     IsIntegralCoordinates T i p (N + 1) (fun m => subst L.e (powVarSubst (R := P) p L.m₀ m)) := by
   classical
@@ -139,10 +140,10 @@ theorem isIntegralCoordinates_succ (H : TaylorMapHypotheses β T p) (i : Fin j) 
     split_ifs with hm
     · exact isKilledByHasseDerivatives_pow_char i N _ (isIntegralOfLevel_of_isIntegralCoordinates L.crd m).2
     · exact L.hW m hm
-  · obtain ⟨hfN, hf0⟩ := isKilledByHasseDerivatives_and_hasseDerivAlong_eq_zero H.isTaylorMap H.uniq i N f hf.2
+  · obtain ⟨hfN, hf0⟩ := isKilledByHasseDerivatives_and_hasseDerivAlong_eq_zero i N f hf.2
     obtain ⟨G, hG, rfl⟩ := L.crd.2.2 f ⟨hf.1, hfN⟩
     have hDe : ∀ m, m ≠ L.m₀ → hasseDerivAlong T i (p ^ N) (L.e m) = 0 := fun m hm =>
-      (isKilledByHasseDerivatives_and_hasseDerivAlong_eq_zero H.isTaylorMap H.uniq i N _ (L.hW m hm)).2
+      (isKilledByHasseDerivatives_and_hasseDerivAlong_eq_zero i N _ (L.hW m hm)).2
     have hchain := hasseDerivAlong_subst T H.isTaylorMap.1 i (p ^ N) hq L.e he0 (fun m => (isIntegralOfLevel_of_isIntegralCoordinates L.crd m).2) G
     rw [Finset.sum_eq_single L.m₀ (fun m _ hm => by rw [hDe m hm, mul_zero])
       (fun h => absurd (Finset.mem_univ _) h), L.hH, hf0] at hchain
@@ -153,7 +154,7 @@ theorem isIntegralCoordinates_succ (H : TaylorMapHypotheses β T p) (i : Fin j) 
       rw [coeff_pderiv, norm_mul]
       have h1 := IsUltrametricDist.norm_natCast_le_one P (I L.m₀ + 1)
       push_cast at h1
-      exact mul_le_one₀ (hG _) (norm_nonneg _) h1
+      exact (mul_le_of_le_one_left (norm_nonneg _) (hG _)).trans h1
     have hpd0 := eq_zero_of_subst_eq_zero_of_isCoeffwiseInjectiveSubst L.crd.1 (hasBoundedCoeffs_of_coeffNormLeOne hpdi) hpd
     let g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun K => coeff (Finsupp.update K L.m₀ (p * K L.m₀)) G
     have hgc : ∀ K, coeff K g = coeff (Finsupp.update K L.m₀ (p * K L.m₀)) G := fun K => rfl
@@ -167,14 +168,14 @@ theorem isIntegralCoordinates_succ (H : TaylorMapHypotheses β T p) (i : Fin j) 
           ext m
           by_cases hm : m = L.m₀
           · subst hm; simp [Nat.mul_div_cancel' hdvd]
-          · rw [Finsupp.update_apply, if_neg hm, Finsupp.update_apply, if_neg hm]
+          · rw [Finsupp.update_apply, ite_eq_right hm, Finsupp.update_apply, ite_eq_right hm]
         rw [hidx]
       · have hK0 : K L.m₀ ≠ 0 := fun h0 => hdvd (by rw [h0]; exact dvd_zero p)
         set K' := K - Finsupp.single L.m₀ 1 with hK'
         have hKK : K = K' + Finsupp.single L.m₀ 1 := by
           ext m; by_cases hm : m = L.m₀
           · subst hm; simp [hK']; omega
-          · simp [hK', Finsupp.single_apply, Ne.symm hm]
+          · simp [hK', Ne.symm hm]
         have := congrArg (coeff K') hpd0
         rw [coeff_pderiv, map_zero, ← hKK] at this
         have hne : ((K' L.m₀ + 1 : ℕ) : P) ≠ 0 := by

@@ -94,19 +94,19 @@ noncomputable def trivialSeminorm (R : Subalgebra k K)
     (hloc : ∀ x ∈ R, ∀ y ∈ R, IsUnitIn R (x + y) → IsUnitIn R x ∨ IsUnitIn R y) : LocalSeminorm k K where
   R := R
   v := fun x => if IsUnitIn R x then 1 else 0
-  junk := fun x hx => by rw [if_neg (fun h => hx h.1)]
+  junk := fun x hx => by rw [ite_eq_right (fun h => hx h.1)]
   nonneg := fun x => by split_ifs <;> norm_num
-  one := by rw [if_pos (isUnitIn_one R)]
+  one := by rw [ite_eq_left (isUnitIn_one R)]
   mul := fun x hx y hy => by
     simp only [isUnitIn_mul_iff hx hy]
     by_cases h1 : IsUnitIn R x <;> by_cases h2 : IsUnitIn R y <;> simp [h1, h2]
   add := fun x hx y hy => by
     by_cases h : IsUnitIn R (x + y)
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       rcases hloc x hx y hy h with h' | h'
-      · rw [if_pos h']; exact le_max_left _ _
-      · rw [if_pos h']; exact le_max_right _ _
-    · rw [if_neg h]; exact le_max_of_le_left (by split_ifs <;> norm_num)
+      · rw [ite_eq_left h']; exact le_max_left _ _
+      · rw [ite_eq_left h']; exact le_max_right _ _
+    · rw [ite_eq_right h]; exact le_max_of_le_left (by split_ifs <;> norm_num)
   triv := fun c => by split_ifs <;> norm_num
   supp := fun x _ => by split_ifs with h <;> simp [h]
 
@@ -124,7 +124,7 @@ theorem trivialSeminorm_isCentredAt (R : Subalgebra k K) (hloc) : (trivialSemino
 open Classical in
 theorem trivialSeminorm_eq_zero_of_not_isUnitIn {R : Subalgebra k K} {hloc} {x : K} (h : ¬ IsUnitIn R x) : (trivialSeminorm R hloc).v x = 0 := by
   show (if IsUnitIn R x then (1 : ℝ) else 0) = 0
-  rw [if_neg h]
+  rw [ite_eq_right h]
 
 end
 

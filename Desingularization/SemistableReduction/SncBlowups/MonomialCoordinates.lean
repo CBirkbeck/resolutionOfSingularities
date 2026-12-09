@@ -132,7 +132,7 @@ theorem monomialCoord_div_monomialCoord_not_mem (hS : SncLogCoordProperties k) (
           (Pi.single l (-g : K) : Fin C.r → K) j) * C.x j from
       Fintype.sum_equiv (finCongr hr) _ _ (fun i => rfl)]
     simp only [add_mul, Finset.sum_add_distrib, Pi.single_apply, ite_mul, one_mul, zero_mul,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [hgdef, neg_mul, div_mul_cancel₀ _ (C.x_ne l), add_neg_cancel]
   have hsum : ∑ i, a i * (L.e i : K) + ∑ j, (0 : K) * L.y j ∈
       ((Submodule.span C.R (Desingularization.LogRegularModels.nonUnits C.R) * Submodule.span C.R (Desingularization.LogRegularModels.nonUnits C.R) : Submodule C.R K) : Set K) := by

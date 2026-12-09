@@ -141,9 +141,9 @@ private theorem complInv_eq_some_iff (m : ℕ) (S : Finset (Fin m)) {t : Fin m}
   constructor
   · intro h
     by_cases ht : t ∈ S
-    · rw [complInv_def, dif_pos ht] at h
+    · rw [complInv_def, dite_eq_left ht] at h
       simp at h
-    · rw [complInv_def, dif_neg ht] at h
+    · rw [complInv_def, dite_eq_right ht] at h
       have hj : Classical.choose (exists_complEmb m S ht) = j := Option.some.inj h
       have hspec := Classical.choose_spec (exists_complEmb m S ht)
       rw [hj] at hspec
@@ -152,7 +152,7 @@ private theorem complInv_eq_some_iff (m : ℕ) (S : Finset (Fin m)) {t : Fin m}
     have ht : t ∉ S := by
       rw [← h]
       exact complEmb_notMem m S j
-    rw [complInv_def, dif_neg ht]
+    rw [complInv_def, dite_eq_right ht]
     have hspec := Classical.choose_spec (exists_complEmb m S ht)
     have heq : Classical.choose (exists_complEmb m S ht) = j :=
       (complEmb m S).injective (by rw [hspec, h])
@@ -174,7 +174,7 @@ private theorem bind_complInv_eq_none (m : ℕ) (S : Finset (Fin m)) (o : Option
   | some t =>
     exfalso
     have h' : complInv m S t = none := h
-    rw [complInv_def, dif_neg (hnot t rfl)] at h'
+    rw [complInv_def, dite_eq_right (hnot t rfl)] at h'
     simp at h'
 
 section Pullback

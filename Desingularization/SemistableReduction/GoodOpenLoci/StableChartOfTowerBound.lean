@@ -38,7 +38,7 @@ theorem underStandingHypotheses_existsDatumAtPushedValuation : UnderStandingHypo
   intro k κ _ _ _ _ _ p _ _ hrk
   obtain ⟨hB, hC⟩ := largeAndComplete k κ p hrk
   have := hC
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hw : ∀ c : k, c ≠ 0 → normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c) = 1 := fun c hc =>
     NNReal.eq (by simpa using hB.triv c hc)
   have hAF : FormalFlowRadiusProperties k (Desingularization.AbsorbingWords.RealHahnSeries κ) := formalFlowRadiusProperties k _ (existsChartExpNegEpsOneOfNotPosCorank k _)
@@ -50,7 +50,7 @@ theorem underStandingHypotheses_existsLaterInductionDatum : UnderStandingHypothe
   intro k κ _ _ _ _ _ p _ _ hrk
   obtain ⟨hB, hC⟩ := largeAndComplete k κ p hrk
   have := hC
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hw : ∀ c : k, c ≠ 0 → normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c) = 1 := fun c hc =>
     NNReal.eq (by simpa using hB.triv c hc)
   exact @existsLaterInductionDatum_of_torusStableOfLaterVariables k _ _ _ _ _ (torusStableOfLaterVariables k _ (stableAtOfTorusComposite k _) (stabilityCriteriaHold_of_valuation_algebraMap_eq_one hw) (familiesExtendToGaussExtensions k _))
@@ -62,8 +62,8 @@ theorem underStandingHypotheses_thetaMapsIntoGaussBall : UnderStandingHypotheses
       Desingularization.IsRankOneFunctionFieldValuation k (Desingularization.restrict (normValuation _) K) → IsGaussTuple (normValuation _) K.val a 1 → TowerExtensions.Specialization.GenericBallPoints.ThetaMapsIntoGaussBall (X := X) (Y := Y) := by
   intro k κ _ _ _ _ _ p _ _ hinf K N a n FF nA ℓA X Y _ ha
   obtain ⟨hBg, hcomp⟩ := largeAndComplete.{u} k κ p hinf
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-  haveI := hcomp
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have := hcomp
   exact MapsIntoGaussBall.thetaMapsIntoGaussBall_of_thetaCommutesWithPoint ha henselianFunctionOfMemHenselization existsHomOfHenselianRepresentation IntegrallyClosedEnvelope.existsIntegrallyClosedEnvelope
     (EquivariantActions.thetaCommutesWithPoint_of_henselianValuesMemHenselization (henselianValuesMemHenselization_of_isAlgClosed (TowerExtensions.ChartSubring.normValuation_algebraMap_eq_one hBg)))
 
@@ -73,8 +73,8 @@ theorem underStandingHypotheses_thetaMapsOntoGaussBall : UnderStandingHypotheses
       Desingularization.IsRankOneFunctionFieldValuation k (Desingularization.restrict (normValuation _) K) → IsGaussTuple (normValuation _) K.val a 1 → TowerExtensions.Specialization.GenericBallPoints.ThetaMapsOntoGaussBall (X := X) (Y := Y) := by
   intro k κ _ _ _ _ _ p _ _ hinf K N a n FF nA ℓA X Y _ ha
   obtain ⟨hBg, hcomp⟩ := largeAndComplete.{u} k κ p hinf
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-  haveI := hcomp
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have := hcomp
   exact GaussBallOntoCharts.thetaMapsOntoGaussBall_of_thetaCommutesWithPoint henselianFunctionOfMemHenselization existsHomOfHenselianRepresentation
     (MapsIntoGaussBall.targetMemInverseDomain_of_existsIntegrallyClosedEnvelope henselianFunctionOfMemHenselization existsHomOfHenselianRepresentation IntegrallyClosedEnvelope.existsIntegrallyClosedEnvelope)
     (EquivariantActions.thetaCommutesWithPoint_of_henselianValuesMemHenselization (henselianValuesMemHenselization_of_isAlgClosed (TowerExtensions.ChartSubring.normValuation_algebraMap_eq_one hBg))) ha

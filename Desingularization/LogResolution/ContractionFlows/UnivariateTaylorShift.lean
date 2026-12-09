@@ -7,6 +7,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [CompleteSpace P] in
 lemma coeffNormLeOne_subst {G : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hG : ∀ m, CoeffNormLeOne (G m) ∧ constantCoeff (G m) = 0)
     {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hF : CoeffNormLeOne F) : CoeffNormLeOne (subst G F) := by
   rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (fun m => (hG m).2)]
@@ -24,12 +25,15 @@ lemma substVar_taylorShiftSubConst {S₀ : P} {x : Fin j → P} (hx : Desingular
   refine ⟨?_, h2⟩
   rw [taylorShiftSubConst, substVar_sub, substVar_C, mvTaylorShiftSubConst, h1, h2]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma inOpenUnitPolydisc_const {S₀ : P} (h : ‖S₀‖ < 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (fun _ : Fin j => S₀) := fun _ => h
 
+omit [CompleteSpace P] in
 lemma taylorShift_C (s c : P) : taylorShift s (PowerSeries.C c) = PowerSeries.C c := by
   apply substVar_injective (0 : Fin 1)
   rw [← comp_translateSubst_substVar (fun _ : Fin 1 => s) 0, substVar_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma substVar_powerSeriesSubst (i : Fin j) {a : PowerSeries P} (ha : PowerSeries.constantCoeff a = 0)
     (h : PowerSeries P) : substVar i (PowerSeries.subst a h) = PowerSeries.subst (substVar i a) h := by
   rw [PowerSeries.subst_def, substVar_subst i (fun _ => ha)]; rfl
@@ -43,6 +47,7 @@ theorem coeffNormLeOne_taylorShiftSubConst {S₀ : P} (h : ‖S₀‖ < 1) {g : 
   refine ⟨coeffNormLeOne_of_coeffNormLeOne_substVar 0 (k1 ▸ r1), ?_, k2 ▸ r3, fun h0 => k2 ▸ r4 (by rw [constantCoeff_substVar, h0])⟩
   rw [← constantCoeff_substVar (0 : Fin 1), k1, r2]
 
+omit [CompleteSpace P] in
 theorem taylorShiftSubConst_zero (g : PowerSeries P) : taylorShiftSubConst 0 g = g - PowerSeries.C (PowerSeries.constantCoeff g) ∧
     evalViaTaylorShift 0 g = PowerSeries.constantCoeff g := by
   have hr : taylorShift (0 : P) g = g := by

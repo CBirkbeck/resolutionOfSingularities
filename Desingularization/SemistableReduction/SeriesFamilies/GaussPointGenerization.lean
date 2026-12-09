@@ -9,6 +9,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem gaussPointGenerizationProperties_of_goodDescends (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hA : CoeffSpanProperties k) (hG : GaussNormProperties k) (hC : PresentationChainWordProperties k) (hP : SeminormPointProperties k)
     (hM : NormalizedBlowupModelProperties k) (hN : NormalizedBlowupChartDescription k) (hId : CoherentIdealProperties k) (hIc : IntegralClosureProperties k) (hKp : CoeffPreservationProperties k) (hKr : KrullProperty k) (hS : StableIdealSheafProperties k)
     (hGD : GoodDescendsFromGenericTranslate k) (hT : HasTorusPresentations k) : GaussPointGenerizationProperties k :=

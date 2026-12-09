@@ -12,7 +12,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 theorem apply_embedding_eq_of_toAlgEquiv_apply_eq (Y : PushedEmbedding X) (hY : PushedEmbeddingSpec Y) (hg1 : IsGaussTuple (normValuation Ω) Y.Q.fieldRange.val (Fin.append a Y.c) 1)
     (hga : IsGaussTuple (normValuation Ω) K.val a 1) (t : Fin n) (S : Subalgebra k Ω)
-    (hS : (S : Set Ω) = localHenselization (normValuation Ω) (productChartRing X.C₂ a)) (hSinv : ∀ f ∈ S, normValuation Ω f = 1 → f⁻¹ ∈ S)
+    (hS : (S : Set Ω) = localHenselization (normValuation Ω) (productChartRing X.C₂ a)) (_ : ∀ f ∈ S, normValuation Ω f = 1 → f⁻¹ ∈ S)
     (π : S →ₐ[k] Ω) (hπ : IsPointOfHenselization Y S π) (Qa : adjoinTuple K a →ₐ[k] Ω)
     (hQK : ∀ f : K, Qa (IntermediateField.inclusion le_sup_left f) = restrictQ Y f) (hQa_a : ∀ i, Qa ⟨a i, mem_adjoinTuple i⟩ = a i)
     (hQa : ∀ q : MvPolynomial (Fin N) K, Qa (evalTupleInto le_sup_left mem_adjoinTuple q) = eval₂ (restrictQ Y : K →+* Ω) a q)

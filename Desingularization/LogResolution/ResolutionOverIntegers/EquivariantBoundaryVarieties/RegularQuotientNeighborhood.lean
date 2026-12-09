@@ -20,7 +20,7 @@ theorem exists_notMem_isRegularLocalRing_quotient_spanImage {C : Type u} [CommRi
       MemLocalizedIdeal P (spanImage z T) (a * b) → MemLocalizedIdeal P (spanImage z T) a ∨ MemLocalizedIdeal P (spanImage z T) b := by
     intro T
     have hle : spanImage z T ≤ P := spanImage_le z T P (fun i _ => hzP i)
-    haveI := (hL T).1
+    have := (hL T).1
     exact (isDomain_quotient_map_iff (L := L) P (spanImage z T) hle).1 inferInstance
   choose f hfP hf using fun T => exists_notMem_forall_memLocalizedIdeal_iff (spanImage z T) P (hdomP T)
   let U : Finset (Fin r) → Set (PrimeSpectrum C) := fun T =>
@@ -71,7 +71,7 @@ theorem exists_maximalIdeal_localization_eq_span_union {C L : Type u} [CommRing 
     ∃ (c : ℕ) (y : Fin c → L), maximalIdeal L =
         Ideal.span ((algebraMap C L ∘ z) '' (T : Set (Fin r)) ∪ Set.range y) ∧
       ringKrullDim L = ((T.card + c : ℕ) : WithBot ℕ∞) := by
-  haveI : IsNoetherianRing L := IsLocalization.isNoetherianRing Q.primeCompl L inferInstance
+  have : IsNoetherianRing L := IsLocalization.isNoetherianRing Q.primeCompl L inferInstance
   have hz : ∀ i ∈ T, (algebraMap C L ∘ z) i ∈ maximalIdeal L := fun i hi =>
     (IsLocalization.AtPrime.to_map_mem_maximal_iff L Q (z i)).2 (hT i hi)
   have hd := ringKrullDim_quotient_spanImage_add_card (algebraMap C L ∘ z) T hz

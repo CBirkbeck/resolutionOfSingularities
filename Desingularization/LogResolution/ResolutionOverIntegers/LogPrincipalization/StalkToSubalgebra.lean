@@ -9,18 +9,22 @@ namespace DominatingMorphisms
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
+omit [FaithfulSMul k K] in
 theorem mem_point_iff {x : S} {z : K} : z ∈ M.point x ↔ ∃ a, StalkImages.stalkToField M x a = z := by
   rw [StalkImages.point_eq_stalkImage]; exact RingHom.mem_range
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_mem_point (x : S) (a : S.presheaf.stalk x) : StalkImages.stalkToField M x a ∈ M.point x :=
   (mem_point_iff M).mpr ⟨a, rfl⟩
 
 noncomputable def stalkToSubalgebra (x : S) (L : Subalgebra k K) (h : M.point x ≤ L) : S.presheaf.stalk x →+* L :=
   (StalkImages.stalkToField M x).codRestrict L (fun a => h (stalkToField_mem_point M x a))
 
+omit [FaithfulSMul k K] in
 theorem stalkToSubalgebra_val (x : S) (L : Subalgebra k K) (h : M.point x ≤ L) (a : S.presheaf.stalk x) :
     (stalkToSubalgebra M x L h a : K) = StalkImages.stalkToField M x a := rfl
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_mem_nonUnitsIn {x : S} {a : S.presheaf.stalk x} (ha : ¬ IsUnit a) : StalkImages.stalkToField M x a ∈ nonUnitsIn (M.point x) := by
   refine ⟨stalkToField_mem_point M x a, fun hu => ha ?_⟩
   obtain ⟨b, hb⟩ := (mem_point_iff M).mp hu.2.2
@@ -29,6 +33,7 @@ theorem stalkToField_mem_nonUnitsIn {x : S} {a : S.presheaf.stalk x} (ha : ¬ Is
   have e := StalkImages.stalkToField_injective M x this
   exact ⟨⟨a, b, e, by rw [mul_comm]; exact e⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_stalkToField {x : S} {a : S.presheaf.stalk x} (ha : IsUnit a) : IsUnitIn (M.point x) (StalkImages.stalkToField M x a) := by
   obtain ⟨v, rfl⟩ := ha
   have hne : StalkImages.stalkToField M x (v : S.presheaf.stalk x) ≠ 0 := by
@@ -42,6 +47,7 @@ theorem isUnitIn_stalkToField {x : S} {a : S.presheaf.stalk x} (ha : IsUnit a) :
     rw [← map_mul, Units.inv_mul, map_one]
   rw [this]; exact stalkToField_mem_point M x _
 
+omit [FaithfulSMul k K] in
 theorem isLocalHom_stalkToSubalgebra {x : S} {L : Subalgebra k K} (hd : Dominates L (M.point x)) : IsLocalHom (stalkToSubalgebra M x L hd.1) := by
   refine ⟨fun a ha => ?_⟩
   by_contra hn
@@ -49,6 +55,7 @@ theorem isLocalHom_stalkToSubalgebra {x : S} {L : Subalgebra k K} (hd : Dominate
   apply h1.2
   exact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isUnitIn_coe_iff (stalkToSubalgebra M x L hd.1 a)).mpr ha
 
+omit [FaithfulSMul k K] in
 theorem dominates_point_of_isLocalHom {x : S} {L : Subalgebra k K} (β : S.presheaf.stalk x →+* L) [IsLocalHom β]
     (hβ : ∀ a, (β a : K) = StalkImages.stalkToField M x a) : Dominates L (M.point x) := by
   refine ⟨fun z hz => ?_, fun z hz => ?_⟩
@@ -75,14 +82,17 @@ theorem specMap_comp_fromSpecStalk_closedPoint {S : Scheme.{u}} {x : S} {R : Com
     [IsLocalHom φ.hom] : (Spec.map φ ≫ S.fromSpecStalk x).base (IsLocalRing.closedPoint R) = x := by
   rw [Scheme.Hom.comp_apply, Spec_closedPoint, Scheme.fromSpecStalk_closedPoint]
 
+omit [FaithfulSMul k K] in
 theorem fromSpecDominating_closedPoint : (fromSpecDominating M x L hd).base (IsLocalRing.closedPoint (CommRingCat.of L)) = x := by
   have := isLocalHom_stalkToSubalgebra M hd
   exact specMap_comp_fromSpecStalk_closedPoint (CommRingCat.ofHom (stalkToSubalgebra M x L hd.1))
 
+omit [FaithfulSMul k K] in
 theorem top_le_preimage_fromSpecDominating (V : S.Opens) (hV : x ∈ V) : (⊤ : (Spec (CommRingCat.of L)).Opens) ≤ fromSpecDominating M x L hd ⁻¹ᵁ V := by
   rw [Scheme.preimage_eq_top_of_closedPoint_mem (fromSpecDominating M x L hd) (by rw [fromSpecDominating_closedPoint]; exact hV)]
 
 set_option backward.isDefEq.respectTransparency false in
+omit [FaithfulSMul k K] in
 theorem fromSpecDominating_appLE (V : S.Opens) (hV : x ∈ V) :
     (fromSpecDominating M x L hd).appLE V ⊤ (top_le_preimage_fromSpecDominating M x L hd V hV) ≫ (Scheme.ΓSpecIso (CommRingCat.of L)).hom =
       S.presheaf.germ V x hV ≫ CommRingCat.ofHom (stalkToSubalgebra M x L hd.1) := by
@@ -100,6 +110,7 @@ section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
   (x : S) (L : Subalgebra k K) [IsLocalRing L] (hd : Dominates L (M.point x))
 
+omit [FaithfulSMul k K] in
 theorem comap_fromSpecDominating_ideal_top (I : S.IdealSheafData) (V : S.affineOpens) (hV : x ∈ (V : S.Opens)) (j : L)
     (hspan : Ideal.map ((stalkToSubalgebra M x L hd.1).comp (S.presheaf.germ (V : S.Opens) x hV).hom) (I.ideal V) = Ideal.span {j}) :
     (I.comap (fromSpecDominating M x L hd)).ideal ⟨⊤, isAffineOpen_top _⟩ =
@@ -117,6 +128,7 @@ theorem comap_fromSpecDominating_ideal_top (I : S.IdealSheafData) (V : S.affineO
     rw [k']; rfl
   rw [e, ← Ideal.map_map, hspan, Ideal.map_span, Set.image_singleton]
 
+omit [FaithfulSMul k K] in
 theorem isLocallyGeneratedByNonZeroDivisor_comap (I : S.IdealSheafData) (V : S.affineOpens) (hV : x ∈ (V : S.Opens)) (j : L) (hj : (j : K) ≠ 0)
     (hspan : Ideal.map ((stalkToSubalgebra M x L hd.1).comp (S.presheaf.germ (V : S.Opens) x hV).hom) (I.ideal V) = Ideal.span {j}) :
     Desingularization.Blowup.IsLocallyGeneratedByNonZeroDivisor (I.comap (fromSpecDominating M x L hd)) := by

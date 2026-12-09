@@ -29,12 +29,12 @@ theorem exists_algHom_eq_scaledSecondExtension [CompleteSpace Ω] (hL : Henselia
   refine ⟨{ f with commutes' := fun c' => ?_ }, hf⟩
   have hm : algebraMap k K c' ∈ chartSubring X.C₁ := by
     show ((algebraMap k K c' : K) : Ω) ∈ X.C₁.R
-    simpa using X.C₁.R.algebraMap_mem c'
+    simp
   have hσ : ∀ i, ‖((X.ν₂ : K) : Ω) * (polynomialConstants Z j c i / Y.u)‖ ≤ 1 := fun i => by
     have e : ((X.ν₂ : K) : Ω) * (polynomialConstants Z j c i / Y.u) = polynomialConstants Z j c i * secondNormalizerRatio Y := by
       simp only [secondNormalizerRatio]; ring
     rw [e, norm_mul]
-    exact mul_le_one₀ (norm_polynomialConstants_le_one hw Z hj c i) (norm_nonneg _) (norm_secondNormalizerRatio_le_one Y)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (norm_polynomialConstants_le_one hw Z hj c i)).trans (norm_secondNormalizerRatio_le_one Y)
   have h1 := hf ⟨_, hm⟩
   have h2 := (X.h₂ true).const _ (isAdmissible_evalPoint_restrictPoint X.C₂ hσ) c' ⟨_, hm⟩ (toSecondChart X ⟨_, hm⟩) rfl rfl
   change f (algebraMap k K c') = algebraMap k Ω c'
@@ -60,7 +60,7 @@ theorem eval₂Hom_variables_injective [CompleteSpace Ω] (hL : HenselianValuesM
     · rw [notMem_support_iff.1 hd, smul_zero]; exact IsLocalization.isInteger_zero
   choose β hβ using hI
   have hne : q.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]; intro h; exact hq0 (MvPolynomial.support_eq_empty.1 h)
+    rw [← Finset.ne_empty_iff_nonempty]; intro h; exact hq0 (MvPolynomial.support_eq_empty.1 h)
   obtain ⟨d₀, hd₀, hmax⟩ := Finset.exists_max_image q.support (fun d => d 0 + d j.succ) hne
   have hbb0 : (bb : K) ≠ 0 := by
     intro h0; exact nonZeroDivisors.ne_zero hbb (Subtype.ext h0)

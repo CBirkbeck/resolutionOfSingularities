@@ -84,7 +84,7 @@ theorem strictDecreaseOfSmallerCodim_of_resolveDeepStrata {k : Type u} [Field k]
     have hidl : IsCoherentIdeal (normalizedBlowup A.space Z') (closureIdeal ξ) := (hI.closure hvW hξW hξtop).1
     have hmod : A.F.IsNormalizedBlowup (normalizedBlowup A.space Z') := ⟨Z', hZ'.1, rfl⟩
     have hcont := hValuativeTopology.cont hmod hidl
-    letI : TopologicalSpace (SeminormPoint k A.K) := A.F.normTopology
+    let : TopologicalSpace (SeminormPoint k A.K) := A.F.normTopology
     obtain ⟨U, hUo, hUeq⟩ := (continuousOn_iff'.1 hcont) (Set.Iio 1) isOpen_Iio
     have hnorm : ∀ u ∈ A.F.normalizedTube, ∀ Ru, Ru ∈ normalizedBlowup A.space Z' → u.HasCenterOn Ru →
         (idealNorm (normalizedBlowup A.space Z') (closureIdeal ξ) u < 1 ↔ Ru ≤ ξ) := by

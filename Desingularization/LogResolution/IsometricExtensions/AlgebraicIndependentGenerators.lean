@@ -7,6 +7,7 @@ open Polynomial
 section
 variable {κ A : Type u} [Field κ] [CommRing A] [IsDomain A] [Algebra κ A] {γ : A →ₐ[κ] A[X]}
 
+omit [IsDomain A] in
 theorem algebraicIndependent_cons {S : A} (htr : ∀ P : (invariants γ)[X], aeval S P = 0 → P = 0) {m : ℕ} {x₀ : Fin m → invariants γ}
     (hx : AlgebraicIndependent κ x₀) :
     AlgebraicIndependent κ (fun i : Fin (m + 1) => (finSuccEquiv m i).elim S fun j => (x₀ j : A)) := by
@@ -25,6 +26,7 @@ theorem algebraicIndependent_cons {S : A} (htr : ∀ P : (invariants γ)[X], aev
     exact (Polynomial.map_eq_zero_iff (f := (Subalgebra.inclusion hle).toRingHom) hinj).1 h1
   exact ((hx'.option_iff_transcendental S).2 htrans).comp _ (finSuccEquiv m).injective
 
+omit [IsDomain A] in
 theorem adjoin_cons_eq_top (h0 : ∀ f, (γ f).coeff 0 = f)
     (hH : ∀ f l n, (γ ((γ f).coeff n)).coeff l = ((l + n).choose l : A) * (γ f).coeff (l + n))
     {S : A} {q : ℕ} (hq : 0 < q) (hS : (γ S).Monic) (hSd : (γ S).natDegree = q)

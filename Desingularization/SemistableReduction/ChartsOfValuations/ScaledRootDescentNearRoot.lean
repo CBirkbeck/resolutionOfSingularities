@@ -63,12 +63,12 @@ theorem exists_isDescentOfAdjoin_of_root_near (hD : DescendChart k Ω w) {K K' :
     intro m
     have h := hT (m + 2)
     rw [Nat.choose_eq_zero_of_lt (by omega : 1 < m + 2), Nat.cast_zero, zero_add] at h
-    simp only [hγd, if_neg (by omega : m + 2 ≠ 0), show m + 2 - 1 = m + 1 by omega]
+    simp only [hγd, ite_eq_right (by omega : m + 2 ≠ 0), show m + 2 - 1 = m + 1 by omega]
     rw [hF, hF1, div_eq_div_iff (pow_ne_zero _ (mul_ne_zero hu0 he10)) (pow_ne_zero _ he10)]
     apply mul_left_cancel₀ hd0
     linear_combination (u ^ (m + 1) * e2 ^ (m + 1) * e1 ^ (m + 2)) * h
   have hγ1 : γ 1 = 1 := by
-    simp only [hγd, if_neg one_ne_zero, hasseDeriv_one', ← hF1d, Nat.sub_self, pow_zero, mul_one, pow_one]
+    simp only [hγd, ite_eq_right one_ne_zero, hasseDeriv_one', ← hF1d, Nat.sub_self, pow_zero, mul_one, pow_one]
     exact div_self hF10
   have hγ0 : γ 0 = 1 := by simp [hγd]
   have hγs : ∀ m, C'.IsMultipleOfFullMonomial (γ (m + 2)) ∧ w (γ (m + 2)) < 1 := by
@@ -140,7 +140,7 @@ theorem exists_isDescentOfAdjoin_of_root_near (hD : DescendChart k Ω w) {K K' :
       (max_le (natDegree_X_pow_le _) ((natDegree_X_pow_le _).trans (by omega)))) (hRdeg.trans (by omega)))
   have hGmonic : G.Monic := by
     refine monic_of_natDegree_le_of_coeff_eq_one (n + 1) hGdeg ?_
-    rw [hGd, coeff_add, coeff_add, coeff_X_pow_self, coeff_X_pow, if_neg (by omega),
+    rw [hGd, coeff_add, coeff_add, coeff_X_pow_self, coeff_X_pow, ite_eq_right (by omega),
       coeff_eq_zero_of_natDegree_lt (by omega)]
     simp
   have hGA' : ∀ j, G.coeff j ∈ A' := by
@@ -154,7 +154,7 @@ theorem exists_isDescentOfAdjoin_of_root_near (hD : DescendChart k Ω w) {K K' :
     intro i hi
     obtain ⟨m, rfl⟩ : ∃ m, n = i + 1 + m := ⟨n - i - 1, by simp at hi; omega⟩
     rw [show i + 1 + m - 1 - i = m by omega]
-    simp only [hγd, if_neg (by omega : i + 2 ≠ 0), show i + 2 - 1 = i + 1 by omega]
+    simp only [hγd, ite_eq_right (by omega : i + 2 ≠ 0), show i + 2 - 1 = i + 1 by omega]
     have h2 : (-d) ^ (i + 2) * Z ^ (i + 2) = F ^ (i + 2) * (F1 ^ (i + 2))⁻¹ := by
       rw [← mul_pow, hdZ, div_pow, div_eq_mul_inv]
     linear_combination (-(Z ^ m * (hasseDeriv (i + 2) f).eval τ)) * h2

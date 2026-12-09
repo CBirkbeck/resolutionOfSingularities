@@ -10,9 +10,11 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIn
 section
 variable [QuasiSeparatedSpace S] {U : S.Opens} (hne : genericPoint S ∈ U)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromSpecFunctionField_closedPoint : fromSpecFunctionField S (IsLocalRing.closedPoint S.functionField) = genericPoint S :=
   Scheme.fromSpecStalk_closedPoint
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromSpecFunctionField_closedPoint_mem (hne : genericPoint S ∈ U) : fromSpecFunctionField S (IsLocalRing.closedPoint S.functionField) ∈ U := by
   rw [fromSpecFunctionField_closedPoint]
   exact hne
@@ -24,6 +26,7 @@ noncomputable def sectionsPreimageIso : Γ(Spec S.functionField, fromSpecFunctio
 noncomputable def sectionsPreimageRingEquiv : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃+* K :=
   (sectionsPreimageIso hne).commRingCatIsoToRingEquiv.trans (RingEquiv.ofBijective M.φ M.bij)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem sectionsPreimageRingEquiv_apply (w : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) : sectionsPreimageRingEquiv M hne w = M.φ ((sectionsPreimageIso hne).hom.hom w) := rfl
 
 end

@@ -71,7 +71,7 @@ theorem add_mem_extendByClosure (hVr : NormalVarietyAxioms k) (hV : IsNormalVari
 
 theorem zero_mem_extendByClosure (hVr : NormalVarietyAxioms k) (hV : IsNormalVariety V) (hJ : IsCoherentIdeal V J) (R : Subalgebra k K) :
     (0 : K) ∈ extendByClosure V J R :=
-  ⟨zero_mem _, fun R' hR' _ => zero_mem_of_isCoherentIdeal hVr hV hJ hR'⟩
+  ⟨zero_mem _, fun _ hR' _ => zero_mem_of_isCoherentIdeal hVr hV hJ hR'⟩
 
 theorem spanIn_extendByClosure_subset (hVr : NormalVarietyAxioms k) (hV : IsNormalVariety V) (hJ : IsCoherentIdeal V J) (R : Subalgebra k K) :
     spanIn R (extendByClosure V J R) ⊆ extendByClosure V J R := by

@@ -9,6 +9,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma hasBoundedCoeffs_map {g : P →+* P} (hg : IsIsometric g) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map g f) := by
   obtain ⟨C, hC⟩ := hf
   exact ⟨C, fun I => by rw [coeff_map, hg]; exact hC I⟩
@@ -49,9 +50,11 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma formalPartialDeriv_C_mul (b : Fin j) (κ : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (C κ * f) = C κ * Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f := by
   ext K; simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C_mul]; ring
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma jacobian_C_mul (κ : P) (β' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (fun m => C κ * β' m) = C (κ ^ j) * Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β' := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   have : (Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (C κ * β' a)) = (C κ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) • Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (β' a) := by
@@ -63,11 +66,13 @@ lemma evalTsum_jacobian_C_mul_ne_zero {y : Fin j → P} (hy : Desingularization.
   rw [jacobian_C_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_mul hy (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (hasBoundedCoeffs_jacobian β' hβ'), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C]
   exact mul_ne_zero (pow_ne_zero _ hκ) h
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeffNormLeOne_C_mul_of_norm_mul_le_one {β' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {Cb : ℝ} (hCb : ∀ m I, ‖coeff I (β' m)‖ ≤ Cb) {κ : P}
-    (hκ : ‖κ‖ * Cb ≤ 1) (hκ0 : 0 ≤ Cb) (m : Fin j) : CoeffNormLeOne (C κ * β' m) := fun I => by
+    (hκ : ‖κ‖ * Cb ≤ 1) (_ : 0 ≤ Cb) (m : Fin j) : CoeffNormLeOne (C κ * β' m) := fun I => by
   rw [coeff_C_mul, norm_mul]
   exact (mul_le_mul_of_nonneg_left (hCb m I) (norm_nonneg _)).trans hκ
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma subst_C_mul_eq_constantCoeff_add_X {U : Fin j → PowerSeries P} (hU0 : ∀ m, PowerSeries.constantCoeff (U m) = 0)
     {β' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {i : Fin j} {lam κ : P}
     (hline : ∀ m, (subst U (β' m) : PowerSeries P) =
@@ -81,6 +86,7 @@ lemma subst_C_mul_eq_constantCoeff_add_X {U : Fin j → PowerSeries P} (hU0 : �
   · simp only [map_mul]; ring
   · simp only [map_mul]; ring
 
+omit [CompleteSpace P] in
 lemma comp_C_mul_eq_of_comp_eq_map {g : P →+* P} {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {β' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {κ : P} (hκ : g κ ≠ 0)
     (h : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (β' m) = map g (β' m)) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (C κ * β' m) = C (κ / g κ) * map g (C κ * β' m) := by

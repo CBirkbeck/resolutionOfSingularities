@@ -7,6 +7,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) : spanIn R A ⊆ spanIn S A := by
   intro x (hx' : x ∈ Submodule.span R A)
   show x ∈ Submodule.span S A
@@ -16,6 +17,7 @@ theorem spanIn_subset_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) (A : Set
   | add x y _ _ hx hy => exact (Submodule.span S A).add_mem hx hy
   | smul r x _ hx => exact (Submodule.span S A).smul_mem (⟨r, h r.2⟩ : S) hx
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_of_subset {R : Subalgebra k K} {A : Set K} (h : A ⊆ R) : spanIn R A ⊆ R := by
   intro x (hx' : x ∈ Submodule.span R A)
   induction hx' using Submodule.span_induction with
@@ -24,9 +26,11 @@ theorem spanIn_subset_of_subset {R : Subalgebra k K} {A : Set K} (h : A ⊆ R) :
   | add x y _ _ hx hy => exact R.add_mem hx hy
   | smul r x _ hx => simpa [Algebra.smul_def] using R.mul_mem r.2 hx
 
+omit [FaithfulSMul k K] in
 theorem dominates_trans {A B C : Subalgebra k K} (h1 : Dominates A B) (h2 : Dominates B C) : Dominates A C :=
   ⟨le_trans h2.1 h1.1, fun _ hx => h1.2 (h2.2 hx)⟩
 
+omit [FaithfulSMul k K] in
 theorem liesOver_trans {W W' W'' : PointSpace k K} (h1 : LiesOver W W') (h2 : LiesOver W' W'') : LiesOver W W'' := by
   intro R hR
   obtain ⟨R', hR', h⟩ := h1 R hR
@@ -40,6 +44,7 @@ theorem monomial_sub {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) : Desin
 theorem monomial_ne_zero {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e a ≠ 0 := by
   simp only [Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial]; exact Units.ne_zero _
 
+omit [FaithfulSMul k K] in
 theorem adjoin_le_adjoin_of_forall_eq_mul (R : Subalgebra k K) {X Y : Set K} (h : ∀ x ∈ X, ∃ u ∈ R, ∃ y ∈ Y, x = u * y) :
     Algebra.adjoin k ((R : Set K) ∪ X) ≤ Algebra.adjoin k ((R : Set K) ∪ Y) := by
   rw [Algebra.adjoin_le_iff]
@@ -48,9 +53,11 @@ theorem adjoin_le_adjoin_of_forall_eq_mul (R : Subalgebra k K) {X Y : Set K} (h 
   · obtain ⟨u, hu, y, hy, rfl⟩ := h x hx
     exact Subalgebra.mul_mem _ (Algebra.subset_adjoin (Or.inl hu)) (Algebra.subset_adjoin (Or.inr hy))
 
+omit [FaithfulSMul k K] in
 theorem div_mem_of_isUnitIn {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : x / y ∈ R := by
   rw [div_eq_mul_inv]; exact R.mul_mem hx.1 hy.2.2
 
+omit [FaithfulSMul k K] in
 theorem normalizedBlowupChart_eq {R : Subalgebra k K} {T : Set K} {s : K} {r : ℕ} (e : Fin r → Kˣ) (a : K → Fin r → ℤ)
     (hsT : s ∈ T) (hu : ∀ t ∈ T, IsUnitIn R (t / Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e (a t))) (g : ℕ → K) (n : ℕ) (hg0 : g 0 = s)
     (hgT : ∀ i, g i ∈ T) (hTg : ∀ t ∈ T, ∃ i ∈ Set.Iic n, g i = t) :

@@ -12,10 +12,12 @@ variable {K : Type u} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 namespace OrthonormalFlagBasis
 variable {S : SimpleRootSetup K} {N : ℕ} (W : OrthonormalFlagBasis S N)
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem mem_compositumClosureAdjoinRoot_of_mem_span {v : K} (hv : v ∈ Submodule.span S.P (Set.range W.w)) : v ∈ S.compositumClosureAdjoinRoot := by
   obtain ⟨e, -, rfl⟩ := W.exists_sum_of_mem_span_image Set.univ (by rwa [Set.image_univ])
   exact Subfield.sum_mem _ fun k _ => Subfield.mul_mem _ (S.perfectSubfield_le_compositumClosureAdjoinRoot (e k).2) (W.basis_mem k)
 
+omit [CompleteSpace K] in
 theorem residueOf_mem_adjoin_residueBasis (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) {v : K} (hv : v ∈ Submodule.span S.P (Set.range W.w)) (hv1 : ‖v‖ ≤ 1) :
     S.residueOf v (W.mem_compositumClosureAdjoinRoot_of_mem_span hv) hv1 ∈ IntermediateField.adjoin (S.intermediateResidueField hPK1) (Set.range W.residueBasis) := by
   obtain ⟨e, -, hve⟩ := W.exists_sum_of_mem_span_image Set.univ (by rwa [Set.image_univ])
@@ -30,7 +32,7 @@ theorem residueOf_mem_adjoin_residueBasis (hPK1 : S.P ≤ S.baseClosureAdjoinRoo
     apply Subtype.ext
     rw [SimpleRootSetup.coe_sum_residueIntermediateField, SimpleRootSetup.coe_residueOf]
     conv_lhs => rw [hve]
-    rw [residue_sum _ _ fun k _ => by rw [norm_mul]; exact mul_le_one₀ (he1 k) (norm_nonneg _) (W.norm_basis_le_one k)]
+    rw [residue_sum _ _ fun k _ => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (he1 k)).trans (W.norm_basis_le_one k)]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [SimpleRootSetup.coe_smul_intermediateResidueField, residue_mul (he1 k) (W.norm_basis_le_one k)]
     rfl
@@ -43,6 +45,7 @@ end OrthonormalFlagBasis
 namespace OrthonormalFlagBasis
 variable {S : SimpleRootSetup K} {N : ℕ} (W : OrthonormalFlagBasis S N)
 
+omit [CompleteSpace K] in
 theorem residueFrameVector_mem_adjoin_residueBasis (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) (F : OrthogonalFrame S) (a : Fin F.m) {D : ℕ} (n d : Fin D → K)
     (hn : ∀ j, n j ∈ Submodule.span S.P (Set.range W.w))
     (hd : ∀ j, d j ∈ Submodule.span S.P (Set.range W.w)) (hn1 : ∀ j, ‖n j‖ ≤ 1) (hd1 : ∀ j, ‖d j‖ = 1)

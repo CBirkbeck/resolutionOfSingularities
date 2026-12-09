@@ -20,7 +20,7 @@ theorem seminorm_eq_untiltNorm_of_isChartLift (hC : UntiltFieldIsValued Vp) {D :
   obtain ⟨h, -, -, -, hη⟩ := hL
   have e := hη x s hs
   unfold UntiltPoint.seminorm
-  rw [dif_pos (h x), e, (hC P.ξ P.dist).2.2.2.2.2.1, (hC P.ξ P.dist).1]
+  rw [dite_eq_left (h x), e, (hC P.ξ P.dist).2.2.2.2.2.1, (hC P.ξ P.dist).1]
 
 theorem mem_support_and_seminorm_le_one_of_isChartLift (hC : UntiltFieldIsValued Vp) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} {P : UntiltPoint Vp Λ K t} {j : D.S →+* WittVector p O}
     (hL : D.IsChartLift Vp P j) : ∀ x ∈ D.R, x ∈ P.R ∧ P.seminorm x ≤ 1 := by
@@ -53,7 +53,7 @@ theorem seminorm_eq_seminorm_map_of_restriction {P : UntiltPoint Vp Λ KV t} {Ph
     (hx : x ∈ P.R) : P.seminorm x = Ph.seminorm (TD.ι x) := by
   obtain ⟨h, hmem, hη⟩ := hR
   unfold UntiltPoint.seminorm
-  rw [dif_pos hx, dif_pos (hmem x hx), hη x hx (hmem x hx), untiltFieldNorm_cast h]
+  rw [dite_eq_left hx, dite_eq_left (hmem x hx), hη x hx (hmem x hx), untiltFieldNorm_cast h]
 
 theorem seminorm_le_one_and_monomial_eq (hC : UntiltFieldIsValued Vp) (CD : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.TiltChart TD ek) {Ph : UntiltPoint Vp Λ TD.Kh t} {j : CD.D.S →+* WittVector p O}
     (hL : CD.D.IsChartLift Vp Ph j) {P : UntiltPoint Vp Λ KV t} (hR : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ChartCompatibility.UnderlyingPoint.IsRestriction TD.ι Ph P)

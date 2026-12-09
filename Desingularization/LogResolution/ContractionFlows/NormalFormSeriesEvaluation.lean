@@ -59,7 +59,7 @@ theorem exists_lt_one_norm_le_of_evalTsum_normalFormSeries_eq {k : Type u} [Fiel
     (hPr : LineParamBoundedOfNotOverconvergent k) (hFI : FlatLevelEtaleInjective k p) (hHF : HomogeneousOfFlatQuotientCoordinates k p) (hBaseMapHomogeneous : BaseMapHomogeneous k p)
     {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
     (v : Valuation K NNReal) (η : K →ₐ[k] P) (n : ℕ) (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n)
-    (hv : ∀ g, ‖η g‖ = v g) {G : GroundField p K v} {e' : ℕ} (fr : ValuedPBasisFrame k p v G t s e') (hs : s ≤ j) (Y : DescentLevel p η t (j + 1) hj .flat)
+    (hv : ∀ g, ‖η g‖ = v g) {G : GroundField p K v} {e' : ℕ} (fr : ValuedPBasisFrame k p v G t s e') (_ : s ≤ j) (Y : DescentLevel p η t (j + 1) hj .flat)
     (W : LineFlow Y) (E : BigIsometricExtension k P) {ρ : ℝ} (hρ : ρ < 1) :
     ∃ r' : ℝ, r' < 1 ∧ ∀ (A B : Fin (j + 1) → E.Q) (F : E.Q), (∀ m, ‖A m‖ ≤ ρ) → (∀ m, ‖B m‖ ≤ ρ) →
       ‖F‖ < 1 → (∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum B (map (E.i : P →+* E.Q) (Y.β' m)) =
@@ -119,7 +119,7 @@ theorem exists_lt_one_norm_le_of_evalTsum_normalFormSeries_eq {k : Type u} [Fiel
   refine hr b y (by rw [hnb]; exact hF) hy fun m => ?_
   rw [hyeq m]
   by_cases hm : m = Fin.last j
-  · rw [if_pos hm, if_pos hm, hb, mul_div_cancel₀ _ hlam0, sub_eq_add_neg]
-  · rw [if_neg hm, if_neg hm, map_zero, sub_zero, add_zero]
+  · rw [ite_eq_left hm, ite_eq_left hm, hb, mul_div_cancel₀ _ hlam0, sub_eq_add_neg]
+  · rw [ite_eq_right hm, ite_eq_right hm, map_zero, sub_zero, add_zero]
 
 end Desingularization.LogResolution.ArtinSchreierFlows.ArcSubstitution

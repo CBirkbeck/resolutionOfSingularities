@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem wallQuotientLiesOverOpen (hWP : WallIdealsPrincipal k) (hSO : GermFamilies.ResolutionHypotheses.IsStableUnderIdealOps k) (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k)
     (hI : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k) : WallQuotientLiesOverOpen k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ

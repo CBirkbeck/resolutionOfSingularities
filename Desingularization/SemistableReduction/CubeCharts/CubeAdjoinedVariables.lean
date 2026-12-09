@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeHypotheses_of_forall_modelBoundsTaylorNorm_near (hL : Cubes.LocalAlgebraInputs k) (hFL : Cubes.CubeTorusBallProperties k) (hFC : Cubes.FamilyResults k) (hC : Cubes.NormCalculus k) (hG : CubeGaussPoints k)
     (hGaussPointUnique : BallPresentations.GaussPointUnique k) (hGaussPointSeparation : BallPresentations.GaussPointSeparation k) (Y : CubeSystem k) (i : ℕ) (w : (Y.A ∅).Point)
     (Ξ : Desingularization.LogRegularModels.IdealSheaf k (Y.A (Desingularization.Patching.cubeVariables i)).K) (J₀ : Desingularization.LogRegularModels.IdealSheaf k (Y.A ∅).K) (Q : Set (↥(Desingularization.Patching.cubeVariables i) → ℝ))
@@ -69,10 +70,12 @@ theorem varExponent_eq_one_of_mem_cubeVariables (i : ℕ) (x : Desingularization
   obtain ⟨l, rfl⟩ := exists_inl_of_mem_cubeVariables i x hx
   rfl
 
+omit [Desingularization.PerfectBaseField k] in
 theorem incl_comp_incl (Y : CubeSystem k) {R S T : Finset Desingularization.Patching.Variable} (h : R ⊆ S) (h' : S ⊆ T) (h'' : R ⊆ T) :
     (Y.i h').comp (Y.i h) = Y.i h'' :=
   AlgHom.ext fun f => Y.i_i h h' f
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeSquare_cubeVariables_adjoinedVarSet (Y : CubeSystem k) (i : ℕ) {υ : Type} [Fintype υ] (N : υ → ℕ) (hN : ∀ a, 0 < N a) :
     CubeSquare (Y.A ∅) (Y.A (Desingularization.Patching.cubeVariables i)) (Y.A (adjoinedVarSet N)) (Y.A (Desingularization.Patching.cubeVariables i ∪ adjoinedVarSet N)) (Y.i (Finset.empty_subset _))
       (fun b : ↥(Desingularization.Patching.cubeVariables i) => Y.μ b.1 b.2) (Y.i (Finset.empty_subset _)) (fun a => Y.μ (adjoinedVar N a) (adjoinedVar_mem_adjoinedVarSet N a)) N

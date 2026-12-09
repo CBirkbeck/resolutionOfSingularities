@@ -37,8 +37,8 @@ def RelativeFrobeniusBijectiveAtOfFlat (p : ℕ) [Fact p.Prime] : Prop :=
 
 theorem existsAwayRelativelyPerfectOfFlat_of_relativeFrobeniusBijectiveAt (hL : RelativeFrobeniusBijectiveAtOfFlat.{u} p) : ExistsAwayRelativelyPerfectOfFlat.{u} p := by
   intro r Q C _ _ χ c' c'' y' y'' z _ _ H hflat
-  letI := (toricPolynomialLift (p := p) χ (Fin.append y' y'')).toAlgebra
-  haveI := ToricRelativeFrobenius.charP_toricPolynomialRing (p := p) Q (c' + c'')
+  let := (toricPolynomialLift (p := p) χ (Fin.append y' y'')).toAlgebra
+  have := ToricRelativeFrobenius.charP_toricPolynomialRing (p := p) Q (c' + c'')
   obtain ⟨g, g', hg, hg', hK, hC⟩ := hL Q C χ c' c'' y' y'' z H hflat
   have hgg : g * g' ∉ z := fun hm => (‹z.IsPrime›.mem_or_mem hm).elim hg hg'
   refine ⟨g * g', hgg, ?_⟩
@@ -126,7 +126,7 @@ theorem existsAwayFFiniteFlatRelPerf_of_isToricPBasisChartAt (h3 : RecognitionLe
     (Rb : Type u) [CommRing Rb] [CharP Rb p] [Algebra (AddMonoidAlgebra κ Q) Rb] {c' c'' : ℕ} (y' : Fin c' → Rb)
     (y'' : Fin c'' → Rb) (z : Ideal Rb) [z.IsPrime] [CharP (ResidueField (Localization.AtPrime z)) p]
     (H : IsToricPBasisChartAt p κ Q Rb y' y'' z) : ExistsAwayFFiniteFlatRelPerf p Q Rb (monomialChar (Q := Q) κ Rb) y' y'' z := by
-  letI : Algebra (ZMod p) κ := ZMod.algebra κ p
+  let : Algebra (ZMod p) κ := ZMod.algebra κ p
   have : AddMonoid.FG Q := (AddMonoid.fg_iff_addSubmonoid_fg Q).mpr H.toric.1
   have := H.ftype
   have := H.flat

@@ -32,6 +32,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Field K'] [Algebra k K] [Alge
   [IsScalarTower k K K'] [FaithfulSMul k K] [FaithfulSMul k K']
 variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {Nn Dd : IdealSheaf k K}
 
+omit [FaithfulSMul k K'] in
 theorem pullToExtension_eq_spanIn_image_of_dominates (hv : VarietyProperties k) {R : Subalgebra k K'} (hl : IsLocalSubalgebra R) {Rx : Subalgebra k K} (hRx : Rx ∈ F.X)
     (hdx : Dominates (comapBase (K := K) R) Rx) (J : IdealSheaf k K) :
     pullToExtension F.X J R = spanIn R (algebraMap K K' '' J Rx) := by
@@ -45,6 +46,7 @@ theorem pullToExtension_eq_spanIn_image_of_dominates (hv : VarietyProperties k) 
   unfold pullToExtension
   rw [hset]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem algebraMap_mem_of_mem_spanIn {R₀ : Subalgebra k K} {R : Subalgebra k K'} (hle : R₀ ≤ comapBase (K := K) R) {S : Set K}
     {P : Set K'} (hP : spanIn R P = P) (h : ∀ x ∈ S, algebraMap K K' x ∈ P) :
     ∀ x ∈ spanIn R₀ S, algebraMap K K' x ∈ P := by
@@ -53,6 +55,7 @@ theorem algebraMap_mem_of_mem_spanIn {R₀ : Subalgebra k K} {R : Subalgebra k K
   rw [← hP]
   exact spanIn_subset_of_subset_spanIn (by rintro _ ⟨y, hy, rfl⟩; exact subset_spanIn (h y hy)) this
 
+omit [FaithfulSMul k K'] in
 theorem spanIn_spanIn_singleton {R : Subalgebra k K'} (a : K') : spanIn R (spanIn R {a}) = spanIn R {a} :=
   spanIn_spanIn_of_le le_rfl _
 

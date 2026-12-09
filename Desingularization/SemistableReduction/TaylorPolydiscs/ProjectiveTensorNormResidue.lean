@@ -21,7 +21,7 @@ theorem sum_tmul_ne_zero_of_linearIndependent {K V W : Type*} [Field K] [AddComm
   intro h
   have h1 := congrArg (contractWithLinearForm (W := W) φ) h
   simp only [map_sum, contractWithLinearForm_tmul, map_zero, hφ, ite_smul, one_smul, zero_smul,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true] at h1
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true] at h1
   exact hr h1
 
 section
@@ -38,7 +38,7 @@ theorem eq_zero_of_sum_residue_eq_zero {d : ℕ} {v : Fin d → E} (hv : IsNormO
   have hsum1 : ‖∑ s, c s • v s‖ ≤ 1 := norm_sum_smul_le_of_norm_le hE hv.1 c zero_le_one hc1
   have hres : residue (∑ s, c s • v s) = 0 := by
     rw [residue_sum _ _ (fun s _ => by
-      rw [norm_smul_eq_mul hE]; exact mul_le_one₀ (hc1 s) (norm_nonneg _) (hv.1 s))]
+      rw [norm_smul_eq_mul hE]; exact (mul_le_of_le_one_left (norm_nonneg _) (hc1 s)).trans (hv.1 s))]
     rw [← hg]
     exact Finset.sum_congr rfl fun s _ => by
       rw [Algebra.smul_def, residue_algebraMap_mul hE (hc1 s) (hv.1 s), hc2]
@@ -52,10 +52,10 @@ theorem residue_sum_tmul_eq_zero_of_norm_sum_lt_one {ι : Type*} [Fintype ι] {K
     (hsmall : ∀ j, ‖∑ k, A k j • Mt k‖ < 1) :
     letI := (residueFieldMap hE).toAlgebra; letI := (residueFieldMap hN).toAlgebra
     ∑ k, residue (∑ j, A k j • U j) ⊗ₜ[Desingularization.NonarchimedeanAnalysis.NormResidueField P] residue (Mt k) = (0 : Desingularization.NonarchimedeanAnalysis.NormResidueField E ⊗[Desingularization.NonarchimedeanAnalysis.NormResidueField P] Desingularization.NonarchimedeanAnalysis.NormResidueField N) := by
-  letI := (residueFieldMap hE).toAlgebra; letI := (residueFieldMap hN).toAlgebra
+  let := (residueFieldMap hE).toAlgebra; let := (residueFieldMap hN).toAlgebra
   have h1 : ∀ k, residue (∑ j, A k j • U j) = ∑ j, residue (A k j) • residue (U j) := fun k => by
     rw [residue_sum _ _ (fun j _ => by
-      rw [norm_smul_eq_mul hE]; exact mul_le_one₀ (hA k j) (norm_nonneg _) (hU j))]
+      rw [norm_smul_eq_mul hE]; exact (mul_le_of_le_one_left (norm_nonneg _) (hA k j)).trans (hU j))]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [Algebra.smul_def, residue_algebraMap_mul hE (hA k j) (hU j), Algebra.smul_def,
       RingHom.algebraMap_toAlgebra]
@@ -64,7 +64,7 @@ theorem residue_sum_tmul_eq_zero_of_norm_sum_lt_one {ι : Type*} [Fintype ι] {K
   refine Finset.sum_eq_zero fun j _ => ?_
   have h2 : ∑ k, residue (A k j) • residue (Mt k) = residue (∑ k, A k j • Mt k) := by
     rw [residue_sum _ _ (fun k _ => by
-      rw [norm_smul_eq_mul hN]; exact mul_le_one₀ (hA k j) (norm_nonneg _) (hM k))]
+      rw [norm_smul_eq_mul hN]; exact (mul_le_of_le_one_left (norm_nonneg _) (hA k j)).trans (hM k))]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Algebra.smul_def, RingHom.algebraMap_toAlgebra, Algebra.smul_def,
       residue_algebraMap_mul hN (hA k j) (hM k)]
@@ -79,18 +79,20 @@ variable {P E N : Type*} [NormedField P] [IsUltrametricDist P] [NormedField E] [
   (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
 include hE hN hsph hon
 
+omit [IsUltrametricDist P] in
 theorem exists_norm_coeff_eq_projectiveTensorNorm {d : ℕ} (v : Fin d → E) (hv : IsNormOrthonormal (P := P) v) (mm : Fin d → N)
     (h0 : projectiveTensorNorm P (∑ s, v s ⊗ₜ[P] mm s) ≠ 0) :
     ∃ s0, ‖mm s0‖ = projectiveTensorNorm P (∑ s, v s ⊗ₜ[P] mm s) ∧ ∀ s, ‖mm s‖ ≤ ‖mm s0‖ := by
   rcases Nat.eq_zero_or_pos d with hd | hd
   · subst hd; simp [projectiveTensorNorm_zero] at h0
-  haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
   obtain ⟨s0, -, hs0⟩ := Finset.exists_max_image Finset.univ (fun s => ‖mm s‖)
     Finset.univ_nonempty
   exact ⟨s0, le_antisymm (norm_coeff_le_projectiveTensorNorm hE hN hsph hon v hv mm rfl s0)
     (projectiveTensorNorm_le_of_isNormOrthonormal hv rfl (norm_nonneg _) fun s => hs0 s (Finset.mem_univ _)),
     fun s => hs0 s (Finset.mem_univ _)⟩
 
+omit [IsUltrametricDist P] in
 theorem exists_scalar_normalizing_coeffs {d : ℕ} (v : Fin d → E) (hv : IsNormOrthonormal (P := P) v) (mm : Fin d → N)
     (h0 : projectiveTensorNorm P (∑ s, v s ⊗ₜ[P] mm s) ≠ 0) :
     ∃ (l : P) (s0 : Fin d), ‖l‖ = projectiveTensorNorm P (∑ s, v s ⊗ₜ[P] mm s) ∧ l ≠ 0 ∧
@@ -108,8 +110,8 @@ theorem exists_scalar_normalizing_coeffs {d : ℕ} (v : Fin d → E) (hv : IsNor
 
 theorem mul_projectiveTensorNorm_le [IsAlgClosed P] (z z' : E ⊗[P] N) : projectiveTensorNorm P z * projectiveTensorNorm P z' ≤ projectiveTensorNorm P (z * z') := by
   classical
-  obtain ⟨d, v, mm, hv, rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hN hsph hon z
-  obtain ⟨d', v', mm', hv', rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hN hsph hon z'
+  obtain ⟨d, v, mm, hv, rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hsph hon z
+  obtain ⟨d', v', mm', hv', rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hsph hon z'
   by_cases h0 : projectiveTensorNorm P (∑ s, v s ⊗ₜ[P] mm s) = 0
   · rw [h0, zero_mul]; exact projectiveTensorNorm_nonneg _
   by_cases h0' : projectiveTensorNorm P (∑ t, v' t ⊗ₜ[P] mm' t) = 0
@@ -131,10 +133,10 @@ theorem mul_projectiveTensorNorm_le [IsAlgClosed P] (z z' : E ⊗[P] N) : projec
       projectiveTensorNorm P ((∑ s, v s ⊗ₜ[P] mm s) * (∑ t, v' t ⊗ₜ[P] mm' t)) :=
     fun q => norm_coeff_le_projectiveTensorNorm hE hN hsph hon w (isNormOrthonormal_of_sum_elim_right hw) _ hzz q
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hAle : ∀ k j, ‖A k j‖ ≤ 1 := fun k j => by
     have := hw.2 (A k) j
-    rw [hA k, norm_mul, hv.norm_eq_one hE, hv'.norm_eq_one hE, mul_one] at this
+    rw [hA k, norm_mul, hv.norm_eq_one, hv'.norm_eq_one, mul_one] at this
     exact this
   have hsmall : ∀ j, ‖∑ k, A k j • ((algebraMap P N l⁻¹ * mm (finProdFinEquiv.symm k).1) *
       (algebraMap P N l'⁻¹ * mm' (finProdFinEquiv.symm k).2))‖ < 1 := by
@@ -152,10 +154,10 @@ theorem mul_projectiveTensorNorm_le [IsAlgClosed P] (z z' : E ⊗[P] N) : projec
       mul_pos (lt_of_le_of_ne (projectiveTensorNorm_nonneg _) (Ne.symm h0)) (lt_of_le_of_ne (projectiveTensorNorm_nonneg _) (Ne.symm h0'))
     rw [← mul_inv, inv_mul_lt_iff₀ hpos, mul_one]
     exact (hbd q).trans_lt hlt
-  letI := (residueFieldMap hE).toAlgebra
-  letI := (residueFieldMap hN).toAlgebra
-  haveI : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_residueField
-  haveI : IsDomain (Desingularization.NonarchimedeanAnalysis.NormResidueField E ⊗[Desingularization.NonarchimedeanAnalysis.NormResidueField P] Desingularization.NonarchimedeanAnalysis.NormResidueField N) := Desingularization.AbsorbingWords.AlgebraicClosureMatroid.isDomain_tensorProduct_of_isAlgClosed
+  let := (residueFieldMap hE).toAlgebra
+  let := (residueFieldMap hN).toAlgebra
+  have : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_residueField
+  have : IsDomain (Desingularization.NonarchimedeanAnalysis.NormResidueField E ⊗[Desingularization.NonarchimedeanAnalysis.NormResidueField P] Desingularization.NonarchimedeanAnalysis.NormResidueField N) := Desingularization.AbsorbingWords.AlgebraicClosureMatroid.isDomain_tensorProduct_of_isAlgClosed
   have hli : ∀ {d : ℕ} {v : Fin d → E}, IsNormOrthonormal (P := P) v →
       LinearIndependent (Desingularization.NonarchimedeanAnalysis.NormResidueField P) (fun s => residue (v s)) := fun {d v} hv =>
     Fintype.linearIndependent_iff.2 fun g hg s => eq_zero_of_sum_residue_eq_zero hE hv g
@@ -169,7 +171,7 @@ theorem mul_projectiveTensorNorm_le [IsAlgClosed P] (z z' : E ⊗[P] N) : projec
   have hside := residue_sum_tmul_eq_zero_of_norm_sum_lt_one hE hN (Sum.elim Fin.elim0 w) hw.1 A hAle
     (fun k => (algebraMap P N l⁻¹ * mm (finProdFinEquiv.symm k).1) *
       (algebraMap P N l'⁻¹ * mm' (finProdFinEquiv.symm k).2))
-    (fun k => by rw [norm_mul]; exact mul_le_one₀ (hnt _) (norm_nonneg _) (hnt' _)) hsmall
+    (fun k => by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hnt _)).trans (hnt' _)) hsmall
   rw [← hside]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [hA k, residue_mul (hv.1 _) (hv'.1 _), residue_mul (hnt _) (hnt' _)]

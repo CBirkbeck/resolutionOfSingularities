@@ -44,7 +44,7 @@ noncomputable def toCompletion : Ω →+* Desingularization.LogResolution.Hensel
 
 theorem nnnorm_toCompletion (x : Ω) : ‖toCompletion w x‖₊ = w x := by
   apply NNReal.eq
-  rw [coe_nnnorm]
+  rw [coe_nnNorm]
   exact Desingularization.LogResolution.Henselization.SpectralValuation.norm_coe_toAbs_eq_valuation w x
 
 end

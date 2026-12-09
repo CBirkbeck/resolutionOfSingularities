@@ -16,6 +16,7 @@ theorem laurentMonomial_sub {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) 
 
 theorem laurentMonomial_ne_zero {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : laurentMonomial e a ≠ 0 := Units.ne_zero _
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_finite_adjoin_laurentMonomial_eq {R : Subalgebra k K} {r : ℕ} (e : Fin r → Kˣ) (Mo : Set K)
     (hM : ∀ m ∈ Mo, ∃ a, Desingularization.LogRegularModels.IsUnitIn R (m / laurentMonomial e a)) {E : Set K} (hEf : E.Finite)
     (hE : ∀ x ∈ E, ∃ a ∈ Mo, ∃ b ∈ Mo, x = a / b) :
@@ -54,8 +55,10 @@ section
 variable (L : LocalAlgebraInputs k)
 include L
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_self {j} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) : Desingularization.LogRegularModels.IsOpenSubspace F.X F.X := ⟨subset_rfl, fun _ hR => L.var.pt F.var hR⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_boundaryIdeal_subset_spanIn {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s : Desingularization.LogRegularModels.IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {R S : Subalgebra k K}
     (hR : R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s) (lS : BirationalAlgebra.IsLocalSubalgebra S) (hSR : Desingularization.LogRegularModels.Dominates S R) :
     Desingularization.LogRegularModels.pullback F.X F.π R ⊆ R ∧ (∀ f ∈ Desingularization.LogRegularModels.pullback F.X F.π R, f ∈ Desingularization.LogRegularModels.pullback F.X F.π S) ∧

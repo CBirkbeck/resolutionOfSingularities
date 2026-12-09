@@ -22,7 +22,7 @@ theorem unitMonomial_sub_mul {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ)
 theorem unitMonomial_single {r : ℕ} (e : Fin r → Kˣ) (i : Fin r) : unitMonomial e (Pi.single i 1) = (e i : K) := by
   rw [unitMonomial_eq_prod, Finset.prod_eq_single i]
   · simp
-  · intro j _ hj; simp [Pi.single_apply, hj]
+  · intro j _ hj; simp [hj]
   · simp
 
 theorem unitMonomial_ne_zero {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : unitMonomial e a ≠ 0 := Units.ne_zero _

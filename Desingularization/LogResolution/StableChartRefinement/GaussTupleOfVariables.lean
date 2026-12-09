@@ -32,7 +32,7 @@ theorem normValuation_monomial_le_sum_gaussVariable (Y : PushedValuationWithFami
   have hcc : ∀ i ∈ T, cc (e i) = ⟨(c i : Ω), (le_sup_left : K ≤ adjoinTuple K a) (c i).2⟩ := by
     intro i hi
     have h : ∃ i' ∈ T, e i' = e i := ⟨i, hi, rfl⟩
-    simp only [cc, dif_pos h]
+    simp only [cc, dite_eq_left h]
     rw [he h.choose_spec.1 hi h.choose_spec.2]
   let P : MvPolynomial (Fin (1 + (X.e + X.e))) (adjoinTuple K a) :=
     ∑ d ∈ T.image e, MvPolynomial.monomial d (cc d)

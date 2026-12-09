@@ -24,8 +24,7 @@ theorem injective_lift_of_forall_mem_trivialRelations {D : Type u} [CommRing D] 
   have hf : ∀ i, f i ∈ I := fun i => hI ▸ Submodule.subset_span ⟨i, rfl⟩
   have rep : ∀ z : I ⊗[A] D, ∃ x : Fin l → D, z = ∑ i, (⟨f i, hf i⟩ : I) ⊗ₜ[A] x i := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => exact ⟨0, by simp⟩
+    induction z using TensorProduct.inductionOn with
     | tmul a d =>
       obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun A).1
         (hI ▸ a.2 : (a : A) ∈ Submodule.span A (Set.range f))

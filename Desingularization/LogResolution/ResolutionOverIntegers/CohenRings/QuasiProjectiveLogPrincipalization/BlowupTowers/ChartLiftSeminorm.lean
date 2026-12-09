@@ -52,7 +52,7 @@ theorem seminorm_eq_untiltNorm_of_isChartLift {c : Desingularization.LogResoluti
   obtain ⟨h, he⟩ := hL.2.2 a s hs
   have h' : (a : K) ∈ P.R := by simpa using h
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-  rw [dif_pos h']
+  rw [dite_eq_left h']
   have e1 : P.η ⟨(a : K), h'⟩ = P.η ⟨_, h⟩ := by congr 1
   rw [e1, ← he, (hCy P.ξ P.dist).2.2.2.2.2.1, (hCy P.ξ P.dist).1, untiltNorm_congr_of_span_eq (span_untiltGenerator_eq_span_definingEquation hL)]
 

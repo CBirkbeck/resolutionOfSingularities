@@ -27,7 +27,7 @@ theorem exists_mul_mem_map_pow_of_isNilpotent {B C : Type u} [CommRing B] [IsNoe
   have hmin : Q ∈ (P.map (algebraMap B C)).minimalPrimes := by
     refine ⟨⟨hQ, Ideal.map_le_iff_le_comap.2 hQP.ge⟩, fun Q' ⟨hQ', hle⟩ hle' x hx => ?_⟩
     by_contra hx'
-    have := Ideal.comap_lt_comap_of_integral_mem_sdiff (R := B) hle' ⟨hx, hx'⟩ (Algebra.IsIntegral.isIntegral x)
+    have := Ideal.under_lt_under_of_integral_mem_sdiff (R := B) hle' ⟨hx, hx'⟩ (Algebra.IsIntegral.isIntegral x)
     rw [hQP] at this
     exact this.not_ge (Ideal.map_le_iff_le_comap.1 hle)
   have hrad := IsLocalization.AtPrime.radical_map_of_mem_minimalPrimes D Q _ hmin

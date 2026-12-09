@@ -53,7 +53,7 @@ theorem henselianFunctionOverconvergence_of_closureProperties (hB : HenselianFun
       simp only [map_one, one_mul]; exact hw.1)
     have hr1 := norm_eval₂_le_one _ hadm.1 w hw1 r
     intro d
-    rw [← hP₀, ← hP₀, ← NNReal.coe_le_coe, NNReal.coe_max, coe_nnnorm, coe_nnnorm]
+    rw [← hP₀, ← hP₀, ← NNReal.coe_le_coe, NNReal.coe_max, coe_nnNorm, coe_nnNorm]
     refine (hs₀.2 _ d).trans ?_
     rw [← sub_eq_iff_eq_add.2 h, sub_eq_add_neg]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le_max hθ ?_)
@@ -62,7 +62,7 @@ theorem henselianFunctionOverconvergence_of_closureProperties (hB : HenselianFun
   obtain ⟨θ₂, hθ₂, hpr⟩ := exists_eq_C_mul_scaleVars_of_coeff_le v _ _ ϖ hg (max_lt hϖ hlt)
   obtain ⟨θ₃, hθ₃, hre⟩ := exists_eq_map_scaleVars_of_coeff_hasSmallCoeffs v (C (C τ) * r) fun d d' => by
     rw [coeff_C_mul, coeff_C_mul, Subring.coe_mul, map_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_left (by positivity) ht1 ((r.coeff d).coeff d').2
+    exact (mul_le_of_le_one_right (by positivity) ((r.coeff d).coeff d').2).trans_lt ht1
   refine ⟨max θ₁ (max θ₂ θ₃), max_lt hθ₁ (max_lt hθ₂ hθ₃), fun ν hν => ?_⟩
   simp only [max_lt_iff] at hν
   obtain ⟨H, hH1, hH2⟩ := hov ν hν.1
@@ -104,13 +104,13 @@ theorem henselianFunctionOverconvergence_of_closureProperties (hB : HenselianFun
     show aeval (0 : Fin p.m → _) Z ∈ _
     rw [aeval_zero, constantCoeff_eq]
     exact this
-  · simp only [f', dif_pos hπ]
+  · simp only [f', dite_eq_left hπ]
     rw [(hex p' π hπ).unique (hex p' π hπ).exists.choose_spec hy]
   · have hs' : ∀ i, ‖P ν * s i‖ ≤ 1 := fun i => by
       have : ‖P ν‖₊ ≤ 1 := hP ν ▸ ν.2
-      rw [norm_mul]; exact mul_le_one₀ this (norm_nonneg _) (hs i)
+      rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) this).trans (hs i)
     have hadm := isAdmissible_evalPoint v R hR (P.comp (Subring.inclusion hR)) (fun r => hP _) _ hs'
-    simp only [f', dif_pos hadm]
+    simp only [f', dite_eq_left hadm]
     obtain ⟨w, hwe, hw⟩ : ∃ w : Fin p.m → F, (hex p' _ hadm).exists.choose = w ∧
         p'.IsHenselSolution (evalPoint (P.comp (Subring.inclusion hR)) fun i => P ν * s i) w :=
       ⟨_, rfl, (hex p' _ hadm).exists.choose_spec⟩

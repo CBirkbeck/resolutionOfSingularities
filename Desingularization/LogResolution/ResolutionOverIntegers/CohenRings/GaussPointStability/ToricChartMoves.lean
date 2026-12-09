@@ -27,12 +27,15 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 variable {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'}
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartLocalization.chartElement_mem_toricChart {c : ZariskiChart p F₀.π F₀.X} (E : Set K') (a : c.A) : chartElement (K' := K') c a ∈ toricChart c.A E :=
   algebraMap_mem_toricChart a.2
 
+omit [FaithfulSMul k K] [Algebra k K'] [FaithfulSMul k K'] [IsScalarTower k K K'] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartLocalization.chartBoundaryGenerator_eq_prod_chartElement_pow (c : ZariskiChart p F₀.π F₀.X) : chartBoundaryGenerator (K' := K') c = ∏ i, chartElement (K' := K') c (c.xA i) ^ c.C.α i := by
   simp [chartBoundaryGenerator, chartElement, map_prod, map_pow]
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartLocalization.var_mem_and_le_one_of_mem_tube (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) {P : UntiltPoint V k K' t} (hP : P ∈ untiltTube (V := V) X'.F X'.F.X) (i : Fin l) :
     X'.v i ∈ P.R ∧ P.seminorm (X'.v i) ≤ 1 := by
   obtain ⟨R, hR, hc⟩ := hP.2.2.1
@@ -51,6 +54,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hmem : X'.v j ∈ wP.R := by rw [hwP.1]; exact (var_mem_and_le_one_of_mem_tube hB hP j).1
   exact isUnitIn_of_toFun_ne_zero wP hmem (ne_of_gt (X'.vpos _ _ hinpos hcond j))
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartLocalization.exists_toFun_laurentMonomial_eq_prod_pow (c : ZariskiChart p F₀.π F₀.X) (w : LocalSeminorm k K')
     (hx : ∀ i ∈ c.C.xs, IsUnitIn w.R (chartElement (K' := K') c (c.xA i))) (hv : ∀ j, IsUnitIn w.R (X'.v j)) {χ : K'}
     (hχ : IsLaurentMonomial c X'.v χ) :
@@ -65,6 +69,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · change w.v ((∏ i, chartElement (K' := K') c (c.xA i) ^ a i) * ∏ j, X'.v j ^ b j) = _
     rw [w.mul _ h1.1.1 _ h2.1.1, h1.2, h2.2]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartLocalization.isUnitIn_and_toFun_prod_pow_eq (c : ZariskiChart p F₀.π F₀.X) (w : LocalSeminorm k K')
     (hx : ∀ i ∈ c.C.xs, IsUnitIn w.R (chartElement (K' := K') c (c.xA i))) (hv : ∀ j, IsUnitIn w.R (X'.v j))
     (a : Fin c.n → ℤ) (b : Fin l → ℤ) (ha0 : ∀ i, i ∉ c.C.xs → a i = 0) :
@@ -78,6 +83,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rw [mul_inv]; exact mul_mem h1.1.2.2 h2.1.2.2
   · rw [w.mul _ h1.1.1 _ h2.1.1, h1.2, h2.2]
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartLocalization.toFun_eq_of_isMove_of_dist_lt_one (hCy : UntiltFieldIsValued V) {N : ℕ} {c : ZariskiChart p F₀.π F₀.X} {P Q : UntiltPoint V k K' t} {wP wQ : LocalSeminorm k K'}
     (hwP : P.LiesOver wP) (hwQ : Q.LiesOver wQ) {j j' : c.S →+* WittVector p O} {τ τ' : Fin c.n → O}
     (hlP : IsChartLift c (IsScalarTower.toAlgHom k K K') P j τ) (hlQ : IsChartLift c (IsScalarTower.toAlgHom k K K') Q j' τ')
@@ -98,7 +104,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hvQv : ∀ i, wQ.v (X'.v i) = wP.v (X'.v i) := by
     intro i
     obtain ⟨vb, cc, htP, htQ, hcc⟩ := htilt i
-    rw [if_neg Bool.false_ne_true] at hcc
+    rw [ite_eq_right Bool.false_ne_true] at hcc
     rw [hwQ.2, hwP.2, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LogCoordinateSeminorm.seminorm_eq_v_of_isTiltAt hCy htP, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LogCoordinateSeminorm.seminorm_eq_v_of_isTiltAt hCy htQ, map_mul, hcc, mul_one]
   have hvQ : ∀ i, IsUnitIn wQ.R (X'.v i) := by
     intro i
@@ -120,6 +126,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · rw [ha0 i hi, zpow_zero, zpow_zero]
   · exact Finset.prod_congr rfl fun i _ => by rw [hvQv i]
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartLocalization.exists_center_mem_spec_toricChart_of_isMove (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hPt : ValuativePointProperties k) {c : ZariskiChart p F₀.π F₀.X} {E : Finset K'}
     (hE : ∀ χ ∈ E, IsLaurentMonomial c X'.v χ) {Q : UntiltPoint V k K' t} {wP wQ : LocalSeminorm k K'} (hwQ : Q.LiesOver wQ)
     {R' : Subalgebra k K'} (hR'A : R' ∈ spec (toricChart c.A (E : Set K'))) (hcP : wP.IsCentredAt R')

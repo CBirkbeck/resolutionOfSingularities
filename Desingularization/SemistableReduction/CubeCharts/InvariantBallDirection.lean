@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem of_directionConclusionOfInvariantBall (n : ℕ) (hL : Cubes.LocalAlgebraInputs k) (hFL : Cubes.CubeTorusBallProperties k) (hFC : Cubes.FamilyResults k) (hC : Cubes.NormCalculus k)
     (hQ : BallFamilies.CubePointLiesOverUniquePoint k) (hG : GaussExtensionProperties k) (hR : RegularChartLogCoordCorrespondence k) (hCC : CentersOnCubesAndBlowups k) (hMA : StableIdealOfPreservedIdeal k) (hTK : PreservedByTorusOfBasisTori k)
     (hGC : CubeGaussPoints k) (hNormalizeLocalRingTrans : NormalizeLocalRingTrans k) (hVA : VarsMapAppend k) (hCancel : Cubes.IsCubeOfComp k)

@@ -44,6 +44,7 @@ end
 section
 variable {σ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma isRestricted_smul (c : P) {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (c • f) := by
   intro ε hε
   by_cases hc : c = 0
@@ -85,7 +86,7 @@ lemma evalTsum_sum_smul [CompleteSpace P] {a : σ → P} (ha : ∀ m, ‖a m‖ 
   | insert b s hb ih =>
     rw [Finset.sum_insert hb, Finset.sum_insert hb,
       Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_add ha (isRestricted_smul _ (hf b)) (isRestricted_sum_smul s c f hf),
-      Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_smul ha, ih]
+      Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_smul, ih]
 
 lemma norm_sum_lt_one {ι : Type*} (s : Finset ι) (x : ι → P) (hx : ∀ i, ‖x i‖ < 1) :
     ‖∑ i ∈ s, x i‖ < 1 := by

@@ -51,7 +51,7 @@ lemma isBoundedOnPolydisc_renameInr {μ t : ℝ} (F : MvPowerSeries σ K) (hF : 
 lemma coeff_commutationDefect_inr_eq_zero (w : K) (d : σ →₀ ℕ) : coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (0, d)) (commutationDefect τ B w) = 0 := by
   classical
   unfold commutationDefect
-  rw [map_sub, coeff_compExpand, coeff_renameInr, if_pos rfl, coeff_zero_eq_constantCoeff_apply, P.ball.1, sub_self]
+  rw [map_sub, coeff_compExpand, coeff_renameInr, ite_eq_left rfl, coeff_zero_eq_constantCoeff_apply, P.ball.1, sub_self]
 
 lemma constantCoeff_commutationDefect (w : K) : constantCoeff (commutationDefect τ B w) = 0 := by
   have := P.coeff_commutationDefect_inr_eq_zero w 0
@@ -96,7 +96,7 @@ lemma compExpand_eq_subst_commutationSubst (hA : CoeffSpanProperties k) (hB : De
     · rw [h1, hΨ, constantCoeff_subst_of_constantCoeff_eq_zero hc P.constantCoeff_commutationSubst, hA.dbl_move (τ₁ := τ) (τ₂ := B) P.mvτ P.ball.1 g,
         hA.dbl_move (τ₁ := B) (τ₂ := τ) P.ball.1 P.mvτ g]
     · have hT := P.ball.2.2.2.1 i
-      simp only [Bool.false_eq_true, if_false, map_one, one_mul] at hT
+      simp only [Bool.false_eq_true, ite_false, map_one, one_mul] at hT
       rw [h1, hΨ]
       rcases i with a | j
       · simp only [Sum.elim_inl] at hT ⊢

@@ -15,7 +15,7 @@ section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K]
 
 theorem dominates_trans {R R₀ R₂ : Subalgebra k K} (h1 : Dominates R R₀) (h2 : Dominates R₀ R₂) : Dominates R R₂ :=
-  ⟨h2.1.trans h1.1, fun x hx => h1.2 (h2.2 hx)⟩
+  ⟨h2.1.trans h1.1, fun _ hx => h1.2 (h2.2 hx)⟩
 
 theorem isUnitIn_of_dominates {R R₀ : Subalgebra k K} (hd : Dominates R R₀) {x : K} (hx : x ∈ R₀) (hU : IsUnitIn R x) :
     IsUnitIn R₀ x := by

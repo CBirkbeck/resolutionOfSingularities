@@ -14,12 +14,14 @@ def IsIsometricSubstitution (W : Fin j → Desingularization.NonarchimedeanAnaly
 section
 variable {a : Fin j} {π : P} {σ : G.E →+* G.E}
 
+omit [CharP P p] hp in
 lemma isBdd_artinSchreierSubst (m : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (artinSchreierSubst p a π m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   unfold artinSchreierSubst
   split_ifs
   · exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _) _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _))
   · exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _
 
+omit [CharP P p] in
 lemma apply_psi_pBasis_of_artinSchreierSubst (hσ : IsIsometricSubstitution G (artinSchreierSubst p a π) σ) (b : Fin j) :
     σ (G.ψ (G.u b)) = if b = a then G.ψ (G.u a) ^ p - gaussFieldConst G π ^ (p - 1) * G.ψ (G.u a)
       else G.ψ (G.u b) := by
@@ -58,7 +60,7 @@ lemma partialDeriv_apply_of_artinSchreierSubst [PerfectRing P p] (hσ : IsIsomet
   classical
   rw [partialDeriv_apply, taylor_map_eq_subst σ y, coeff_single_one_subst]
   · simp only [taylor_sub_C_of_artinSchreierSubst hσ, coeff_single_artinSchreierSubst, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-      if_true, coeff_map, partialDeriv_apply]
+      ite_true, coeff_map, partialDeriv_apply]
   · intro m
     rw [taylor_sub_C_of_artinSchreierSubst hσ]
     exact constantCoeff_artinSchreierSubst a _ m

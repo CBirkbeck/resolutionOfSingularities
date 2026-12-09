@@ -5,7 +5,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.SemistableReduction.GoodCharts.GoodCharts
+namespace Desingularization.SemistableReduction.GoodCharts
 open Desingularization.SemistableReduction.LocalMonomialization
 
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
@@ -346,10 +346,10 @@ theorem existsGoodChartMemMultiple_of_existsGoodChart_taylor (hw : ImmediateExte
     have e : U / a = 1 + (U - a) / β₁ * (β₁ / a) := by field_simp; ring
     rw [e]; exact add_mem (one_mem _) (mul_mem (hle hβ₁R) hγR)
 
-end Desingularization.SemistableReduction.GoodCharts.GoodCharts
+end Desingularization.SemistableReduction.GoodCharts
 
 namespace Desingularization.SemistableReduction.GoodCharts
-open Desingularization.SemistableReduction.LocalMonomialization Desingularization.SemistableReduction.GoodCharts.GoodCharts
+open Desingularization.SemistableReduction.LocalMonomialization Desingularization.SemistableReduction.GoodCharts
 
 theorem smallFactorAndRecentring_of_toricRefinement {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
     {p : ℕ} [Desingularization.PerfectBaseField k] [Fact p.Prime] [CharP k p] [IsAlgClosed Ω] (hw : ImmediateExtensions.IsTrivialOnBase k Ω w)

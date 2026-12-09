@@ -105,12 +105,14 @@ abbrev faceIdeal (R : Subalgebra k K) : Ideal R := Ideal.span {x : R | ∃ a ∈
 
 variable {Q e G} {R : Subalgebra k K}
 
+omit [FaithfulSMul k K] in
 theorem not_isUnitIn_localizationAt_faceIdeal (hP : (faceIdeal Q e G R).IsPrime) (hmemR : ∀ a ∈ Q, unitMonomial e a ∈ R) {a : Fin r → ℤ} (ha : a ∈ Q)
     (haG : a ∉ G) : ¬ IsUnitIn (localizationAt R (faceIdeal Q e G R)) (unitMonomial e a) := by
   change ¬ IsUnitIn (localizationAt R (faceIdeal Q e G R)) ((⟨unitMonomial e a, hmemR a ha⟩ : R) : K)
   rw [AwayLocalization.isUnitIn_localizationAt_iff hP]
   exact fun h => h (Ideal.subset_span ⟨a, ha, haG, rfl⟩)
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_localizationAt_faceIdeal (hP : (faceIdeal Q e G R).IsPrime) (hmemR : ∀ a ∈ Q, unitMonomial e a ∈ R) (hGQ : G ≤ Q)
     (hG : ∀ a (ha : a ∈ G), (⟨unitMonomial e a, hmemR a (hGQ ha)⟩ : R) ∉ faceIdeal Q e G R) {a : Fin r → ℤ} (ha : a ∈ G) :
     IsUnitIn (localizationAt R (faceIdeal Q e G R)) (unitMonomial e a) := by
@@ -118,6 +120,7 @@ theorem isUnitIn_localizationAt_faceIdeal (hP : (faceIdeal Q e G R).IsPrime) (hm
   rw [AwayLocalization.isUnitIn_localizationAt_iff hP]
   exact hG a ha
 
+omit [FaithfulSMul k K] in
 theorem le_localizationAt_faceIdeal (hmemR : ∀ a ∈ Q, unitMonomial e a ∈ R) {R' : Subalgebra k K} (hR' : R' ∈ spec R)
     (hnon : ∀ a ∈ Q, a ∉ G → ¬ IsUnitIn R' (unitMonomial e a)) : R' ≤ localizationAt R (faceIdeal Q e G R) := by
   obtain ⟨P', hP', rfl⟩ := hR'
@@ -130,6 +133,7 @@ theorem le_localizationAt_faceIdeal (hmemR : ∀ a ∈ Q, unitMonomial e a ∈ R
   by_contra hn
   exact this ((AwayLocalization.isUnitIn_localizationAt_iff hP' _).2 hn)
 
+omit [FaithfulSMul k K] in
 theorem nonUnitsIn_localizationAt_faceIdeal_subset_spanIn (hP : (faceIdeal Q e G R).IsPrime) {τ : K}
     (hgen : ∀ a ∈ Q, a ∉ G → unitMonomial e a ∈ spanIn (localizationAt R (faceIdeal Q e G R)) {τ}) {y : K}
     (hy : y ∈ nonUnitsIn (localizationAt R (faceIdeal Q e G R))) : y ∈ spanIn (localizationAt R (faceIdeal Q e G R)) {τ} := by

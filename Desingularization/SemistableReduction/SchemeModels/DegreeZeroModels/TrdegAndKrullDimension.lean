@@ -37,11 +37,11 @@ theorem ringKrullDim_le_of_isIntegral (R A : Type*) [CommRing R] [CommRing A] [A
 theorem exists_trdeg_eq_le_ringKrullDim (k A : Type u) [Field k] [CommRing A] [IsDomain A] [Algebra k A]
     [Algebra.FiniteType k A] : ∃ s : ℕ, Algebra.trdeg k A = s ∧ (s : WithBot ℕ∞) ≤ ringKrullDim A := by
   obtain ⟨s, g, hg, hfin⟩ := exists_finite_inj_algHom_of_fg k A
-  letI : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
-  haveI : IsScalarTower k (MvPolynomial (Fin s) k) A :=
+  let : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
+  have : IsScalarTower k (MvPolynomial (Fin s) k) A :=
     IsScalarTower.of_algebraMap_eq (fun r => (g.commutes r).symm)
-  haveI : Module.Finite (MvPolynomial (Fin s) k) A := hfin
-  haveI : FaithfulSMul (MvPolynomial (Fin s) k) A :=
+  have : Module.Finite (MvPolynomial (Fin s) k) A := hfin
+  have : FaithfulSMul (MvPolynomial (Fin s) k) A :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr hg
   refine ⟨s, ?_, ?_⟩
   · classical
@@ -55,13 +55,13 @@ theorem exists_trdeg_eq_le_ringKrullDim (k A : Type u) [Field k] [CommRing A] [I
       rw [MvPolynomial.adjoin_range_X] at h
       intro f
       exact h (Algebra.mem_top : f ∈ (⊤ : Subalgebra k (MvPolynomial (Fin s) k)))
-    letI : Algebra (MvPolynomial (Fin s) k) (Algebra.adjoin k (Set.range x)) :=
+    let : Algebra (MvPolynomial (Fin s) k) (Algebra.adjoin k (Set.range x)) :=
       (g.codRestrict _ hS).toRingHom.toAlgebra
-    haveI : IsScalarTower (MvPolynomial (Fin s) k) (Algebra.adjoin k (Set.range x)) A :=
+    have : IsScalarTower (MvPolynomial (Fin s) k) (Algebra.adjoin k (Set.range x)) A :=
       IsScalarTower.of_algebraMap_eq (fun f => rfl)
     have hbasis : IsTranscendenceBasis k x := by
       rw [hind.isTranscendenceBasis_iff_isAlgebraic]
-      haveI : Algebra.IsIntegral (Algebra.adjoin k (Set.range x)) A :=
+      have : Algebra.IsIntegral (Algebra.adjoin k (Set.range x)) A :=
         ⟨fun a => (Algebra.IsIntegral.isIntegral (R := MvPolynomial (Fin s) k) a).tower_top⟩
       exact Algebra.IsIntegral.isAlgebraic
     rw [← hbasis.cardinalMk_eq_trdeg]

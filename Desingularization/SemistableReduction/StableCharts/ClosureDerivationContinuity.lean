@@ -10,9 +10,11 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
+omit [CompleteSpace Ω] in
 theorem mem_closureAdjoinUAndS_of_mem_closure (Y : PushedEmbedding X) {z : Ω} (hz : z ∈ closure (K : Set Ω)) : z ∈ closureAdjoinUAndS Y :=
   closure_mono (fun _ hx => (le_sup_left : K ≤ adjoinUAndS Y) hx) hz
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem continuous_derivation_of_bounded {E : IntermediateField k Ω} (D : Derivation k E Ω) (M : ℝ≥0)
     (hD : ∀ g : E, ‖D g‖₊ ≤ M * ‖(g : Ω)‖₊) : Continuous fun g : E => D g := by
   refine (LipschitzWith.of_dist_le_mul (K := M) fun a b => ?_).continuous
@@ -20,6 +22,7 @@ theorem continuous_derivation_of_bounded {E : IntermediateField k Ω} (D : Deriv
   have := hD (a - b)
   exact_mod_cast this
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem derivation_mem_closure_of_mem_closure {E : IntermediateField k Ω} (hKE : K ≤ E) (D : Derivation k E Ω) (M : ℝ≥0)
     (hD : ∀ g : E, ‖D g‖₊ ≤ M * ‖(g : Ω)‖₊) (hK : ∀ f : K, D ⟨f, hKE f.2⟩ ∈ K) (z : E)
     (hz : (z : Ω) ∈ closure (K : Set Ω)) : D z ∈ closure (K : Set Ω) := by
@@ -39,6 +42,7 @@ theorem derivation_mem_closure_of_mem_closure {E : IntermediateField k Ω} (hKE 
     exact this
   exact closure_mono h2 (himg ⟨z, hcl, rfl⟩)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem derivation_prod_pow_eq_degree_mul {E : IntermediateField k Ω} (D : Derivation k E Ω) {e : ℕ} (s : Fin e → E) (κ : Ω)
     (hs : ∀ i, D (s i) = κ * s i) (d : Fin e →₀ ℕ) :
     D (∏ i, s i ^ d i) = (d.degree : Ω) * κ * ∏ i, ((s i : Ω)) ^ d i := by
@@ -59,7 +63,7 @@ theorem derivation_prod_pow_eq_degree_mul {E : IntermediateField k Ω} (D : Deri
     | insert j t hj ih =>
       rw [Finset.prod_insert hj, D.leibniz, ih, hpow, Algebra.smul_def, Algebra.smul_def,
         Finset.sum_insert hj, Finset.prod_insert hj]
-      simp only [IntermediateField.algebraMap_apply, IntermediateField.coe_pow, IntermediateField.coe_prod]
+      simp only [IntermediateField.algebraMap_apply, IntermediateField.coe_pow]
       push_cast; ring
   rw [key, Finsupp.degree_eq_sum]
 

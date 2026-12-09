@@ -14,6 +14,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem residueSubalgebra_fg {A : Subalgebra k K} (hA : A.FG) (hAO : A ≤ O) : (residueSubalgebra O ρ A).FG := by
   apply Subalgebra.FG.map
   apply Subalgebra.fg_of_fg_map _ O.val Subtype.val_injective
@@ -26,6 +27,7 @@ theorem residueSubalgebra_fg {A : Subalgebra k K} (hA : A.FG) (hAO : A ≤ O) : 
   · intro hz
     exact ⟨⟨z, hAO hz⟩, hz, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_eq_div_of_mem_residueSubalgebra_localizationAt {A : Subalgebra k K} (hAO : A ≤ O) {P : Ideal A} (hP : P.IsPrime) (hRO : localizationAt A P ≤ O)
     {z : KH} (hz : z ∈ residueSubalgebra O ρ (localizationAt A P)) :
     ∃ a s : A, s ∉ P ∧ IsUnitIn (localizationAt A P) (s : K) ∧ IsUnitIn O (s : K) ∧ z = ρ ⟨a, hAO a.2⟩ * (ρ ⟨s, hAO s.2⟩)⁻¹ := by
@@ -39,6 +41,7 @@ theorem exists_eq_div_of_mem_residueSubalgebra_localizationAt {A : Subalgebra k 
   have hxe : x = ⟨(a : K) / s, by rw [← e]; exact x.2⟩ := Subtype.ext e
   exact ⟨a, s, hs, hsR, hsO, by rw [hxe, map_div_of_isUnitIn (hAO a.2) hsO]⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_prime_localizationAt_eq_residueSubalgebra (hρ : IsResidueMap O ρ) {A : Subalgebra k K} (hAO : A ≤ O) {P : Ideal A} (hP : P.IsPrime)
     (hRO : localizationAt A P ≤ O) {B : Subalgebra k KH} (hAB : residueSubalgebra O ρ A ≤ B) (hBR : B ≤ residueSubalgebra O ρ (localizationAt A P)) :
     ∃ Q : Ideal B, Q.IsPrime ∧ localizationAt B Q = residueSubalgebra O ρ (localizationAt A P) := by
@@ -63,6 +66,7 @@ theorem exists_prime_localizationAt_eq_residueSubalgebra (hρ : IsResidueMap O �
   rw [← div_eq_mul_inv]
   exact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ChartCompatibility.TiltChartDomination.mem_localization_iff hQ).2 ⟨⟨_, haB⟩, ⟨_, hsB⟩, hsQ, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_prime_of_mem_spec_residueSubalgebra (hρ : IsResidueMap O ρ) {A : Subalgebra k K} (hAO : A ≤ O) {S : Subalgebra k KH}
     (hS : S ∈ spec (residueSubalgebra O ρ A)) : ∃ P : Ideal A, P.IsPrime ∧ localizationAt A P ≤ O ∧ S = residueSubalgebra O ρ (localizationAt A P) := by
   obtain ⟨Q, hQ, rfl⟩ := hS

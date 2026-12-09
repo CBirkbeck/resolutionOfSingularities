@@ -11,12 +11,12 @@ variable {V : PerfectCompleteValuation p O} [Algebra k (WittVector p O)]
 
 lemma seminorm_eq_untiltFieldNorm_of_mem (P : UntiltPoint V k K) {f : K} (h : f ∈ P.R) :
     P.seminorm f = (untiltFieldNorm V P.ξ (P.η ⟨f, h⟩) : ℝ) := by
-  unfold UntiltPoint.seminorm; rw [dif_pos h]
+  unfold UntiltPoint.seminorm; rw [dite_eq_left h]
 
 noncomputable def toSeminormPoint (hC : UntiltFieldIsValued V) (P : UntiltPoint V k K) : LocalSeminorm k K where
   R := P.R
   v := P.seminorm
-  junk x hx := by unfold UntiltPoint.seminorm; rw [dif_neg hx]
+  junk x hx := by unfold UntiltPoint.seminorm; rw [dite_eq_right hx]
   nonneg x := by unfold UntiltPoint.seminorm; split_ifs <;> simp
   one := by
     obtain ⟨-, hD, hmul, -, h0, -, -⟩ := hC P.ξ P.dist

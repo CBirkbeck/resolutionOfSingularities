@@ -16,7 +16,7 @@ lemma _root_.Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.CoeffEq
   have hinj : Function.Injective (algebraMap R (MvPowerSeries (Fin n) R)) := fun a b hab => by
     have := congrArg constantCoeff hab
     simpa [MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self] using this
-  haveI : CharP (MvPowerSeries (Fin n) R) p := charP_of_injective_algebraMap hinj p
+  have : CharP (MvPowerSeries (Fin n) R) p := charP_of_injective_algebraMap hinj p
   intro K hK
   rw [← sub_eq_zero, ← map_sub, ← sub_pow_char]
   have hd : (f - g) ^ p = MvPowerSeries.map (iterateFrobenius R p 1)

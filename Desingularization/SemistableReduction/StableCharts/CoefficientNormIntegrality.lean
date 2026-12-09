@@ -96,7 +96,7 @@ theorem norm_eval_sub_eval_le_of_norm_coeff_le_one (Q : Polynomial Ω) (hQ : ∀
   refine mul_le_of_le_one_left (norm_nonneg _) ?_
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
   rw [norm_mul, norm_pow, norm_pow]
-  exact mul_le_one₀ (pow_le_one₀ (norm_nonneg _) hy) (by positivity) (pow_le_one₀ (norm_nonneg _) hy')
+  exact (mul_le_of_le_one_left (by positivity) (pow_le_one₀ (norm_nonneg _) hy)).trans (pow_le_one₀ (norm_nonneg _) hy')
 
 end HenselianPresentation
 end Desingularization.SemistableReduction.FormalFlows

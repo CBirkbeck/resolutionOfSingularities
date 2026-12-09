@@ -9,28 +9,32 @@ variable {P Q : Type u} [NormedField P] [NormedField Q] [IsUltrametricDist P] [I
   {j : ℕ} (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖)
 include hi
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma continuous_isometry : Continuous i := (AddMonoidHomClass.isometry_of_norm i hi).continuous
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma hasBoundedCoeffs_map {σ : Type} {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map i f) := by
   obtain ⟨C, hC⟩ := hf
   exact ⟨C, fun I => by rw [coeff_map, hi]; exact hC I⟩
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma supNorm_map {σ : Type} (f : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.supNorm (map i f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   unfold Desingularization.NonarchimedeanAnalysis.supNorm
   congr 1
   funext I
   rw [coeff_map, hi]
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma hasIntegralCoeffs_map {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (map i f) := fun I => by
   rw [coeff_map, hi]
   exact hf I
 
-omit hi in
+omit hi [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma monomialEval_map {σ : Type} (x : σ → P) (I : σ →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => i (x m)) I = i (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval x I) := by
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, map_finsuppProd, map_pow]
 
-omit hi in
+omit hi [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma monomialSubst_map (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => map i (τ m)) I = map i (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I) := by
   simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, map_finsuppProd, map_pow]
@@ -54,12 +58,12 @@ lemma comp_map {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc
   funext I
   rw [coeff_map, monomialSubst_map, coeff_map, map_mul]
 
-omit hi [CompleteSpace P] in
+omit hi [CompleteSpace P] [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma formalPartialDeriv_map (m : Fin j) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (map i f) = map i (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m f) := by
   ext K
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_map, coeff_map, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_mul, map_natCast]
 
-omit hi [CompleteSpace P] in
+omit hi [CompleteSpace P] [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma jacobian_map (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (fun a => map i (τ a)) = map i (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian τ) := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   rw [RingHom.map_det]
@@ -67,12 +71,12 @@ lemma jacobian_map (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Poly
   ext a b
   simp [formalPartialDeriv_map]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma isPolydiscAutomorphism_map {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism fun m => map i (τ m) :=
   ⟨fun m => ⟨hasIntegralCoeffs_map i hi (hτ.1 m).1, by rw [constantCoeff_map, hi]; exact (hτ.1 m).2⟩,
     by rw [jacobian_map, constantCoeff_map, hi]; exact hτ.2⟩
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] [IsUltrametricDist Q] in
 lemma hasConstantNorm_map {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm f) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (map i f) :=
   ⟨by rw [constantCoeff_map]; exact fun h => hf.1 ((map_eq_zero_iff i i.injective).1 h),
     fun I => by rw [coeff_map, constantCoeff_map, hi, hi]; exact hf.2 I⟩

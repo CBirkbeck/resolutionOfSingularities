@@ -12,6 +12,7 @@ universe u
 
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
+omit [IsUltrametricDist Ω] in
 theorem prod_zpow_eq_zpow_sum {ι : Type*} (s : Finset ι) {Z : Ω} (hZ : Z ≠ 0) (f : ι → ℤ) :
     ∏ i ∈ s, Z ^ f i = Z ^ (∑ i ∈ s, f i) := by
   classical
@@ -19,6 +20,7 @@ theorem prod_zpow_eq_zpow_sum {ι : Type*} (s : Finset ι) {Z : Ω} (hZ : Z ≠ 
   | empty => simp
   | insert a s ha ih => rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, zpow_add₀ hZ]
 
+omit [IsUltrametricDist Ω] in
 theorem prod_zpow_mul_prod_zpow_mem {E : IntermediateField k (Ω)} {ι ι' : Type*} [Fintype ι] [Fintype ι']
     (f : ι → Ω) (g : ι' → Ω) (hf : ∀ i, f i ∈ E) (hg : ∀ i, g i ∈ E) (a : ι → ℤ) (b : ι' → ℤ) :
     (∏ i, f i ^ a i) * ∏ i, g i ^ b i ∈ E :=
@@ -48,7 +50,7 @@ theorem norm_coeff_mul_laurentMonomial_le_norm_sum {K₀ : IntermediateField k (
     simp only [p, coeff_sum, coeff_monomial]
     rw [Finset.sum_eq_single m₀]
     · simp
-    · intro m hm hne; rw [if_neg]; exact fun h => hne (hd hm hm₀ h)
+    · intro m hm hne; rw [ite_eq_right]; exact fun h => hne (hd hm hm₀ h)
     · intro h; exact absurd hm₀ h
   have hmon : ∀ m ∈ M, ∏ i, T i ^ (d m) i = laurentMonomial T (β m) * laurentMonomial T γ := fun m hm => by
     rw [← laurentMonomial_add hT0]

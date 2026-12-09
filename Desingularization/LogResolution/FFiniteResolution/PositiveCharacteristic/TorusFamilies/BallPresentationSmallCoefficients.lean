@@ -42,6 +42,7 @@ end SmallBallCoefficients
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballPresentationCoeffSmall_of_ballTranslationProperties (hBallTranslationProperties : BallTranslationProperties k) (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hVar : BirationalSubalgebras.VarietyProperties k) (hNormalizedBlowupProperties : BirationalSubalgebras.NormalizedBlowupProperties k)
     (hIdealSheafProperties : BirationalSubalgebras.IdealSheafProperties k) : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.BallRankConditions.BallPresentationCoeffSmall k := by
   intro A B i T N s V C c J' hset z hz y hy hdom p hp n₁ hn u₁ hu d hd

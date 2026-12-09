@@ -12,6 +12,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballCarrier : BallCarrier k := by
   intro K _ _ ι A₀ A p x v hChart hA₀ hTA hKeep hTr hv htop hS hx0
   obtain ⟨S, hPG, hSf⟩ := hS

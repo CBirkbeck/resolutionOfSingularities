@@ -14,6 +14,7 @@ theorem isOrthonormalFrame_fFiniteGroundFrame : IsOrthonormalFrame p (fFiniteGro
   refine ⟨basis_zero F, F.x_le, fun b l => ?_⟩
   exact F.orth (fun a => (b a : P)) (fun a => (b a).2) l
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 theorem adjoinRangeClosure_subset : adjoinRangeClosure T.K'.subtype F.x ⊆ T.toUltrametricSetting.adjoinRangeClosure := by
   unfold adjoinRangeClosure UltrametricSetting.adjoinRangeClosure
   refine closure_mono ?_
@@ -25,6 +26,7 @@ theorem adjoinRangeClosure_subset : adjoinRangeClosure T.K'.subtype F.x ⊆ T.to
     · exact Subring.subset_closure (Or.inl (F.A_mem a l))
     · exact Subring.subset_closure (Or.inr ⟨F.h l, rfl⟩)
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 theorem exists_isRestricted_evalMap_eq_of_mem : ∀ y ∈ adjoinRangeClosure T.K'.subtype F.x, ∃ c : MvPowerSeries (Fin F.M) T.K', Desingularization.NonarchimedeanAnalysis.IsRestricted c ∧
     (∀ I, ‖coeff I c‖ ≤ ‖y‖) ∧ evalMap T.K'.subtype F.x c = y := by
   intro y hy
@@ -37,13 +39,14 @@ theorem exists_isRestricted_evalMap_eq_of_mem : ∀ y ∈ adjoinRangeClosure T.K
     exact hc' I
   refine ⟨c', fun ε hε => ?_, fun I => ?_, ?_⟩
   · refine (hcR ε hε).subset fun I hI => ?_
-    simp only [Set.mem_setOf_eq] at hI ⊢
+    simp only [Set.mem_ofPred_eq] at hI ⊢
     exact hI
   · exact (hcK I).2
   · unfold evalMap
     rw [hmap]
     exact hcy
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 theorem sphericallyComplete_top : Desingularization.AbsorbingWords.SphericallyComplete (⊤ : Subfield T.K') := by
   intro S hS hmeet
   let f : (⊤ : Subfield T.K') × ℝ → T.K' × ℝ := fun a => ((a.1 : T.K'), a.2)

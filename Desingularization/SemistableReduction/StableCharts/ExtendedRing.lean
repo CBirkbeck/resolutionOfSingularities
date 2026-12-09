@@ -58,8 +58,8 @@ theorem isInExtendedRing_mul (hπ : IsCentredPoint C.R C.x π) {s t : Ω} (hs : 
   obtain ⟨gs, ns, vs, r, hr, hvr⟩ := hs
   obtain ⟨gt, nt, vt, r', hr', hvr'⟩ := ht
   obtain ⟨g, hv⟩ := isRegularFraction_mul gs gt
-  refine ⟨g, by rw [norm_mul]; exact mul_le_one₀ ns (norm_nonneg _) nt,
-    by rw [hv, norm_mul]; exact mul_le_one₀ vs (norm_nonneg _) vt, r * r', ?_, ?_⟩
+  refine ⟨g, by rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) ns).trans nt,
+    by rw [hv, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) vs).trans vt, r * r', ?_, ?_⟩
   · have : s * t - ((r * r' : C.R) : Ω) = s * (t - r') + (r' : Ω) * (s - r) := by push_cast; ring
     rw [this]
     refine norm_add_lt_of_lt ?_ ?_

@@ -66,6 +66,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rw [h0, mul_zero] at hq1; exact one_ne_zero hq1
   · rw [inv_eq_of_mul_eq_one_left hq1.symm]; exact hq'
 
+omit [IsScalarTower k K K'] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BlowupLocalGeometry.isUnitIn_coordinate_of_isUnitIn_baseMonomial {mt : ℕ} {tt : Fin mt → k} {F₀ : InvertibleBoundaryVariety k K 0 p tt} (cB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p F₀.π F₀.X) {Q : Subalgebra k K'}
     (hcB : ∀ a ∈ cB.A, algebraMap K K' a ∈ Q)
     (hm : IsUnitIn Q (algebraMap K K' ((∏ i, cB.xA i ^ cB.C.α i : cB.A) : K))) {i : Fin cB.n}
@@ -82,6 +83,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact isUnitIn_of_isUnitIn_mul (hcB _ (Subtype.property _))
     (hcB _ (cB.A.mul_mem (Subtype.property _) (cB.A.pow_mem (Subtype.property _) _))) hm
 
+omit [IsScalarTower k K K'] [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BlowupLocalGeometry.isUnitIn_monomial_of_isUnitIn_baseMonomial {mt : ℕ} {tt : Fin mt → k} {F₀ : InvertibleBoundaryVariety k K 0 p tt} (cB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p F₀.π F₀.X) {Q : Subalgebra k K'}
     (hcB : ∀ a ∈ cB.A, algebraMap K K' a ∈ Q)
     (hm : IsUnitIn Q (algebraMap K K' ((∏ i, cB.xA i ^ cB.C.α i : cB.A) : K))) (e : Fin cB.n → ℕ)

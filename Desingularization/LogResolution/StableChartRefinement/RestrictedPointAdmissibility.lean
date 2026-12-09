@@ -17,7 +17,7 @@ theorem norm_scaledParams_eq_one (Y : PushedValuationWithFamilies X) (i : Fin X.
   rw [normValuation_apply, Fin.append_right, Fin.append_left, Fin.append_right] at h
   simpa using congrArg (fun r : ℝ≥0 => (r : ℝ)) h
 
-theorem norm_gaussVariable (Y : PushedValuationWithFamilies X) : ‖Y.u‖ = Y.ru := by rw [← coe_nnnorm, nnnorm_gaussVariable]
+theorem norm_gaussVariable (Y : PushedValuationWithFamilies X) : ‖Y.u‖ = Y.ru := by rw [← coe_nnNorm, nnnorm_gaussVariable]
 
 theorem nnnorm_scaledParams_div_le_radius (Y : PushedValuationWithFamilies X) (i : Fin X.e) : ‖Y.s' i / Y.u‖₊ ≤ X.ρ := by
   have h : ‖Y.s' i / Y.u‖ ≤ X.ρ := by

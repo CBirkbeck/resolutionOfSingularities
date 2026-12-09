@@ -53,16 +53,20 @@ universe u
 
 variable (k : Type u) [CommRing k] [IsDomain k] [IsDiscreteValuationRing k] [CharZero k]
 
+omit [CharZero k] in
 theorem chartAxioms : ChartAxioms k := chartAxioms_of_isNoetherianRing (k := k)
 
+omit [CharZero k] in
 theorem gradingProperties : GradingProperties k := gradingProperties_of_chartAxioms (k := k) (chartAxioms k)
 
+omit [CharZero k] in
 theorem varietyProperties : VarietyProperties k := varietyProperties_of_gradingProperties (k := k) (chartAxioms k) (gradingProperties k)
 
 theorem normalizationFinite : NormalizationFinite k := normalizationFinite_of_isDiscreteValuationRing (k := k)
 
 theorem normalizationInvariant : NormalizationInvariant k := normalizationInvariant_of_isDiscreteValuationRing (k := k) (normalizationFinite k)
 
+omit [CharZero k] in
 theorem idealSheafProperties : IdealSheafProperties k := idealSheafProperties_of_varietyProperties (k := k) (chartAxioms k) (gradingProperties k) (varietyProperties k)
 
 theorem normalizedBlowupProperties : NormalizedBlowupProperties k :=

@@ -7,13 +7,13 @@ universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K]
 
 theorem isLocalRing_localizationAt {B : Subalgebra k K} (q : Ideal B) [q.IsPrime] : IsLocalRing (localizationAt B q) := by
-  letI := (toLocalization B q).toAlgebra
+  let := (toLocalization B q).toAlgebra
   have := isLocalization_localizationAt B q
   exact IsLocalization.AtPrime.isLocalRing (localizationAt B q) q
 
 theorem isNoetherianRing_localizationAt {B : Subalgebra k K} [IsNoetherianRing B] (q : Ideal B) [q.IsPrime] :
     IsNoetherianRing (localizationAt B q) := by
-  letI := (toLocalization B q).toAlgebra
+  let := (toLocalization B q).toAlgebra
   have := isLocalization_localizationAt B q
   exact IsLocalization.isNoetherianRing q.primeCompl (localizationAt B q) inferInstance
 
@@ -73,7 +73,7 @@ theorem mk_mem_maximalIdeal_quotient_iff {R : Type*} [CommRing R] [IsLocalRing R
       rw [← Ideal.Quotient.eq, map_mul, map_one]; exact hy
     have h2 : (1 : R) ∈ maximalIdeal R := by
       have h3 := (maximalIdeal R).sub_mem (Ideal.mul_mem_right s _ hr) (hQ h1)
-      simpa using h3
+      simp at h3
     exact (maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).2 h2)
 
 theorem mem_span_range_iff_mem_spanIn {R : Subalgebra k K} {N : ℕ} (F : Fin N → R) (t : R) :

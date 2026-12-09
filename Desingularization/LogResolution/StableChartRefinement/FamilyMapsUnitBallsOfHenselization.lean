@@ -14,13 +14,15 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem pointsNearExtend : PointsNearExtend (X := X) (Y := Y) := by
   intro Z g E hB hCo hAΩ hAk σ₀ h₀ h₀' π hs t ht
-  haveI := hCo
-  haveI := hAΩ
-  haveI := hAk
+  have := hCo
+  have := hAΩ
+  have := hAk
   exact ChartDynamics.CompatibleAutomorphisms.exists_isPoint_extension_near hB E σ₀ h₀ h₀' π hs t ht
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem familyMapsUnitBalls_of_existsPointOfHenselization (hQP : ExistsPointOfHenselization (X := X) (Y := Y)) : FamilyMapsUnitBalls (X := X) (Y := Y) :=
   familyMapsUnitBalls_of_pointsNearExtend hQP pointsNearExtend
 

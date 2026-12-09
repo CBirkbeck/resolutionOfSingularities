@@ -48,7 +48,7 @@ theorem exists_twisted_untiltPoint (Vp : PerfectCompleteValuation p O) {n : ℕ}
   simp only [map_zpow]
 
 theorem seminorm_eq_untiltFieldNorm_eval {P : UntiltPoint Vp k K t} {x : K} (hx : x ∈ P.R) : P.seminorm x = (untiltFieldNorm Vp P.ξ (P.η ⟨x, hx⟩) : ℝ) := by
-  unfold UntiltPoint.seminorm; rw [dif_pos hx]
+  unfold UntiltPoint.seminorm; rw [dite_eq_left hx]
 
 theorem seminorm_eq_of_eval_eq_teichmullerCharValue_mul {n : ℕ} {P P'' : UntiltPoint Vp k K t} (h : P''.ξ = P.ξ) {θ : Fin n → Oˣ} {u : Fin n → ℤ} {x : K}
     (hx : x ∈ P.R) (hx'' : x ∈ P''.R)

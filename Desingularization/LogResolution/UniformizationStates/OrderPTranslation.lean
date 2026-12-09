@@ -60,14 +60,17 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {p : ℕ} [hp : Fact p.Prime] [CharP P p] (a : Fin j) (π : P)
 
+omit hp in
 lemma ordPTranslation_divDiff (hπ0 : π ≠ 0) (hπ : ‖π‖ < 1) (f : BoundedSeries j P) :
     (ordPTranslation (p := p) a π hπ0 hπ).D f = algebraMap P (BoundedSeries j P) π⁻¹ * (translationRingHom a π hπ f - f) := rfl
 
+omit hp in
 lemma ordPTranslation_endo (hπ0 : π ≠ 0) (hπ : ‖π‖ < 1) (f : BoundedSeries j P) :
     (ordPTranslation (p := p) a π hπ0 hπ).T f = translationRingHom a π hπ f := rfl
 
 noncomputable def boundedXDistinguished : BoundedSeries j P := ⟨X a, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a⟩
 
+omit hp in
 lemma ordPTranslation_divDiff_boundedXDistinguished (hπ0 : π ≠ 0) (hπ : ‖π‖ < 1) : (ordPTranslation (p := p) a π hπ0 hπ).D (boundedXDistinguished a) = 1 := by
   rw [ordPTranslation_divDiff]
   apply Subtype.ext
@@ -77,6 +80,7 @@ lemma ordPTranslation_divDiff_boundedXDistinguished (hπ0 : π ≠ 0) (hπ : ‖
 def boundedSubstRange (p : ℕ) (a : Fin j) (π : P) : Set (BoundedSeries j P) :=
   {x | ∃ G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs G ∧ (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst (Desingularization.LogResolution.FiberSystems.artinSchreierSubst p a π) G}
 
+omit [IsUltrametricDist P] [CompleteSpace P] [CharP P p] in
 lemma constantCoeff_artinSchreierSubst (m : Fin j) : constantCoeff (Desingularization.LogResolution.FiberSystems.artinSchreierSubst p a π m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   unfold Desingularization.LogResolution.FiberSystems.artinSchreierSubst; split_ifs <;> simp [zero_pow hp.out.ne_zero]
 
@@ -90,7 +94,7 @@ lemma comp_translation_artinSchreierSubst (hπ : ‖π‖ < 1) (m : Fin j) :
     simp only [↓reduceIte]
     rw [comp_sub_of_hasBoundedCoeffs hA h0 hπ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m) p)
       (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m)), comp_pow_of_hasBoundedCoeffs hA h0 hπ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X]
-    simp only [translation, if_true]
+    simp only [translation, ite_true]
     rw [add_pow_char, ← map_pow]
     have : π ^ p = π ^ (p - 1) * π := by
       rw [← pow_succ, Nat.sub_add_cancel hp.out.one_lt.le]
@@ -117,6 +121,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {p : ℕ} [hp : Fact p.Prime] [CharP P p] (a : Fin j) (π : P)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma natCast_factorial_ne_zero {m : ℕ} (hm : m < p) : ((m.factorial : ℕ) : P) ≠ 0 :=
   (Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure.DividedDifferenceData.isUnit_factorial_of_lt (A := P) (p := p) hm).ne_zero
 

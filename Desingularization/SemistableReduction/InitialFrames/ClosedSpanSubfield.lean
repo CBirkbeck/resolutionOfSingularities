@@ -12,21 +12,26 @@ def spanSet : Set Q := {x | ∃ c : Fin d → Q, (∀ i, c i ∈ N) ∧ x = ∑ 
 
 variable {N b}
 
+omit [IsUltrametricDist Q] in
 lemma zero_mem_spanSet : (0 : Q) ∈ spanSet N b := ⟨0, fun _ => N.zero_mem, by simp⟩
 
+omit [IsUltrametricDist Q] in
 lemma add_mem_spanSet {x y : Q} (hx : x ∈ spanSet N b) (hy : y ∈ spanSet N b) : x + y ∈ spanSet N b := by
   obtain ⟨c, hc, rfl⟩ := hx
   obtain ⟨c', hc', rfl⟩ := hy
   exact ⟨c + c', fun i => N.add_mem (hc i) (hc' i), by simp [add_mul, Finset.sum_add_distrib]⟩
 
+omit [IsUltrametricDist Q] in
 lemma smul_mem_spanSet {a x : Q} (ha : a ∈ N) (hx : x ∈ spanSet N b) : a * x ∈ spanSet N b := by
   obtain ⟨c, hc, rfl⟩ := hx
   exact ⟨fun i => a * c i, fun i => N.mul_mem ha (hc i), by rw [Finset.mul_sum]; simp [mul_assoc]⟩
 
+omit [IsUltrametricDist Q] in
 lemma neg_mem_spanSet {x : Q} (hx : x ∈ spanSet N b) : -x ∈ spanSet N b := by
   have := smul_mem_spanSet (N.neg_mem N.one_mem) hx
   simpa using this
 
+omit [IsUltrametricDist Q] in
 lemma sum_mem_spanSet {ι : Type} (s : Finset ι) (f : ι → Q) (h : ∀ i ∈ s, f i ∈ spanSet N b) :
     ∑ i ∈ s, f i ∈ spanSet N b := by
   classical
@@ -36,6 +41,7 @@ lemma sum_mem_spanSet {ι : Type} (s : Finset ι) (f : ι → Q) (h : ∀ i ∈ 
     rw [Finset.sum_insert ha]
     exact add_mem_spanSet (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
+omit [IsUltrametricDist Q] in
 lemma mul_mem_spanSet (hmul : ∀ i j, b i * b j ∈ spanSet N b) {x y : Q} (hx : x ∈ spanSet N b) (hy : y ∈ spanSet N b) :
     x * y ∈ spanSet N b := by
   obtain ⟨c, hc, rfl⟩ := hx
@@ -48,10 +54,12 @@ lemma mul_mem_spanSet (hmul : ∀ i j, b i * b j ∈ spanSet N b) {x y : Q} (hx 
   rw [this]
   exact smul_mem_spanSet (N.mul_mem (hc i) (hc' j)) (hmul i j)
 
+omit [IsUltrametricDist Q] in
 lemma mem_spanSet_of_mem (h1 : (1 : Q) ∈ spanSet N b) {a : Q} (ha : a ∈ N) : a ∈ spanSet N b := by
   have := smul_mem_spanSet ha h1
   rwa [mul_one] at this
 
+omit [IsUltrametricDist Q] in
 lemma pow_mem_spanSet (h1 : (1 : Q) ∈ spanSet N b) (hmul : ∀ i j, b i * b j ∈ spanSet N b) {x : Q} (hx : x ∈ spanSet N b)
     (m : ℕ) : x ^ m ∈ spanSet N b := by
   induction m with

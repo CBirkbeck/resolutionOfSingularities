@@ -46,6 +46,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteS
 
 noncomputable def evalPoint (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a : Fin j → P) : Fin j → P := fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a (τ m)
 
+omit [CompleteSpace P] in
 lemma inOpenUnitPolydisc_evalPoint {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 τ) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (evalPoint τ a) := by
   obtain ⟨ρ, h0, h1, hr⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le ha
   exact fun m => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_apply_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_of_le hτ h0) h0 h1.le hr m).trans_lt h1
@@ -59,6 +60,7 @@ lemma evalPoint_comp {w u : Fin j → Desingularization.NonarchimedeanAnalysis.P
     evalPoint (fun m => Desingularization.NonarchimedeanAnalysis.Polydisc.comp w (u m)) a = evalPoint u (evalPoint w a) := by
   funext m; exact evalTsum_comp hw ha (HasIntegralCoeffs.hasBoundedCoeffs (hu m).1)
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalPoint_X (a : Fin j → P) : evalPoint (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) a = a := by
   funext m; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X a m
 
@@ -71,10 +73,10 @@ lemma evalPoint_artinSchreierSubst {p : ℕ} (a : Fin j) (π : P) {b : Fin j →
   funext m
   by_cases h : m = a
   · subst h
-    simp only [evalPoint, artinSchreierSubst_self, if_true]
+    simp only [evalPoint, artinSchreierSubst_self, ite_true]
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_sub hb (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _) _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _)),
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_pow hb (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_mul hb (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
-  · simp only [evalPoint, artinSchreierSubst_of_ne p π h, if_neg h, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
+  · simp only [evalPoint, artinSchreierSubst_of_ne p π h, ite_eq_right h, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
 
 end
 
@@ -85,6 +87,7 @@ variable (p) in
 noncomputable def artinSchreierPoly (c y : P) : Polynomial P :=
   Polynomial.X ^ p - Polynomial.C c * Polynomial.X - Polynomial.C y
 
+omit [IsUltrametricDist P] in
 lemma natDegree_artinSchreierPoly (c y : P) : (artinSchreierPoly p c y).natDegree = p := by
   have h2 := hp.out.two_le
   have h1 : (Polynomial.C c * Polynomial.X + Polynomial.C y : Polynomial P).natDegree < p := by
@@ -97,14 +100,17 @@ lemma natDegree_artinSchreierPoly (c y : P) : (artinSchreierPoly p c y).natDegre
   rw [e, Polynomial.natDegree_sub_eq_left_of_natDegree_lt (by rwa [Polynomial.natDegree_X_pow]),
     Polynomial.natDegree_X_pow]
 
+omit [IsUltrametricDist P] in
 lemma artinSchreierPoly_ne_zero (c y : P) : artinSchreierPoly p c y ≠ 0 := by
   intro h; have := natDegree_artinSchreierPoly (p := p) c y; rw [h, Polynomial.natDegree_zero] at this
   exact hp.out.ne_zero this.symm
 
+omit [IsUltrametricDist P] in
 lemma mem_roots_artinSchreierPoly {c y x : P} : x ∈ (artinSchreierPoly p c y).roots ↔ x ^ p - c * x = y := by
   rw [Polynomial.mem_roots (artinSchreierPoly_ne_zero c y), Polynomial.IsRoot.def]
   simp [artinSchreierPoly, sub_eq_zero]
 
+omit [IsUltrametricDist P] in
 lemma encard_artinSchreierPoly_solutions_le (c y : P) : {x : P | x ^ p - c * x = y}.encard ≤ p := by
   classical
   have : {x : P | x ^ p - c * x = y} = ((artinSchreierPoly p c y).roots.toFinset : Set P) := by
@@ -113,6 +119,7 @@ lemma encard_artinSchreierPoly_solutions_le (c y : P) : {x : P | x ^ p - c * x =
   exact_mod_cast (Multiset.toFinset_card_le _).trans
     ((Polynomial.card_roots' _).trans (natDegree_artinSchreierPoly (p := p) c y).le)
 
+omit [IsUltrametricDist P] in
 lemma encard_artinSchreierPoly_solutions_eq [IsAlgClosed P] [CharP P p] {c : P} (hc : c ≠ 0) (y : P) :
     {x : P | x ^ p - c * x = y}.encard = p := by
   classical

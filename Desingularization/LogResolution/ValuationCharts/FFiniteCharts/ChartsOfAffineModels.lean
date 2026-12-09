@@ -3,9 +3,9 @@ open IntermediateField Polynomial
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.FrobeniusFiniteness
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Desingularization.LogResolution.LocalUniformizationCharts.FrobeniusFiniteness
 
 theorem hasPDegree_of_ringEquiv {p : ℕ} {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S) {n : ℕ} (h : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p R n) :
     Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p S n := by
@@ -58,7 +58,7 @@ theorem existsChartOfAffine_of_charP {k Ω : Type u} [Field k] [Field Ω] [Algeb
   have hRK : ∀ f ∈ centerSubalgebra w B, f ∈ K := fun f hf => centerSubalgebra_le_toSubalgebra hB.le_toSubalgebra hf
   have hD : HasPDegree K (r + c + m) := by
     have h1 := ResiduePIndependence.pDegreeFractionRingRegularLocal (p := ringExpChar Ω) (centerSubalgebra w B) hreg hF (r + c) m hdim ⟨tk, htk⟩
-    letI : Algebra (centerSubalgebra w B) K := (Subalgebra.inclusion (T := K.toSubalgebra) hRK).toRingHom.toAlgebra
+    let : Algebra (centerSubalgebra w B) K := (Subalgebra.inclusion (T := K.toSubalgebra) hRK).toRingHom.toAlgebra
     have hc : ∀ f : centerSubalgebra w B, ((algebraMap (centerSubalgebra w B) K f : K) : Ω) = f := fun _ => rfl
     have : FaithfulSMul (centerSubalgebra w B) K := (faithfulSMul_iff_algebraMap_injective _ _).2 fun a b h =>
       Subtype.ext (by rw [← hc, h, hc])
@@ -267,4 +267,4 @@ theorem localUniformizationOfTrivialValuation_of_charP {k Ω : Type u} [Field k]
     have hR : ψ ∈ C.R := hCR ▸ (hctr ψ).2 hψK
     exact ⟨C.isMonomial_of_valuation_eq_one hR h1, fun _ => hR, fun h => absurd h1 (ne_of_lt h)⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

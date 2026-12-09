@@ -41,12 +41,14 @@ lemma extendedCombination_baseChange {r : ℕ} (c : Fin r → Desingularization.
   exact Finset.sum_congr rfl fun l _ => by rw [map_mul, extendVars_map, hΦ (h l) _ rfl]
 
 include hi in
+omit [CompleteSpace Q] in
 lemma fiberAt_map {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) :
     restrictFiberAt hj (fun m => i (x m)) (map i F) = map i (restrictFiberAt hj x F) := by
   ext I
   rw [coeff_fiberAt_eq_evalTsum_fiberCoeff, coeff_map, coeff_fiberAt_eq_evalTsum_fiberCoeff, fiberCoeff_map, eval_map i hi hx (hasBoundedCoeffs_fiberCoeff_of_hasBoundedCoeffs hj hF I)]
 
 include hi hΦ in
+omit [CompleteSpace Q] in
 lemma fiberNorm_baseChange {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) {r : ℕ} (c : Fin r → P) (h : Fin r → S.M) :
     fiberCombinationSupNorm S' hj (fun m => i (x m)) (fun s => i (c s)) (fun s => modelCast hM (h s)) = fiberCombinationSupNorm S hj x c h := by
   unfold fiberCombinationSupNorm
@@ -58,6 +60,7 @@ lemma fiberNorm_baseChange {x : Fin j → P} (hx : Desingularization.Nonarchimed
   rw [e, supNorm_map i hi]
 
 include hi hM hΦ in
+omit [CompleteSpace Q] in
 lemma sameFiberNorm_of_sameFiberNorm_baseChange {x y : Fin j → P}
     (h : HasSameFiberSupNorms S' hj (fun m => i (x m)) (fun m => i (y m))) : HasSameFiberSupNorms S hj x y := by
   obtain ⟨⟨hx', hy', hp⟩, hb⟩ := h

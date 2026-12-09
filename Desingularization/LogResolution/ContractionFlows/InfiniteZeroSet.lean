@@ -34,6 +34,7 @@ lemma norm_le_one_of_eval_eq_zero {Q : Polynomial P} (hlead : ‖Q.leadingCoeff�
     rw [ht, norm_zero, max_eq_right hlt.le, htop] at this
     exact absurd this.symm (by positivity)
 
+omit [IsUltrametricDist P] in
 lemma one_le_norm_prod_sub (s : P) (m : Multiset P) (h : ∀ α ∈ m, 1 ≤ ‖s - α‖) :
     1 ≤ ‖(m.map (s - ·)).prod‖ := by
   induction m using Multiset.induction_on with
@@ -104,10 +105,10 @@ theorem eq_zero_of_evalPowerSeries_eq_zero_of_infinite {S : Set P} (hS : S.Infin
   have hdeg : Vt.natDegree = N := by
     apply natDegree_eq_of_le_of_coeff_ne_zero
     · rw [natDegree_le_iff_coeff_eq_zero]; intro n hn
-      rw [hcVt, if_neg (by exact_mod_cast (not_lt.2 (Nat.succ_le_of_lt (by exact_mod_cast hn))))]
-    · rw [hcVt, if_pos (Nat.lt_succ_self N)]; exact norm_pos_iff.1 (hCoeffNormEq ▸ hM0)
+      rw [hcVt, ite_eq_right (by exact_mod_cast (not_lt.2 (Nat.succ_le_of_lt (by exact_mod_cast hn))))]
+    · rw [hcVt, ite_eq_left (Nat.lt_succ_self N)]; exact norm_pos_iff.1 (hCoeffNormEq ▸ hM0)
   have hlead : ‖Vt.leadingCoeff‖ = M := by
-    rw [leadingCoeff, hdeg, hcVt, if_pos (Nat.lt_succ_self N), hCoeffNormEq]
+    rw [leadingCoeff, hdeg, hcVt, ite_eq_left (Nat.lt_succ_self N), hCoeffNormEq]
   set Tl : PowerSeries P := V - (Vt : PowerSeries P) with hTl
   have hcTl : ∀ n, ‖PowerSeries.coeff n Tl‖ ≤ M' := fun n => by
     rw [hTl, map_sub, Polynomial.coeff_coe, hcVt]
@@ -149,6 +150,7 @@ end
 section
 variable {P : Type u} [Field P] [IsAlgClosed P] [DecidableEq P]
 
+omit [IsAlgClosed P] in
 lemma nodup_roots_sub_C {F : Polynomial P} (hF : 0 < F.natDegree) (hF' : derivative F ≠ 0) {b : P}
     (hb : b ∉ (derivative F).roots.map F.eval) : (F - Polynomial.C b).roots.Nodup := by
   classical

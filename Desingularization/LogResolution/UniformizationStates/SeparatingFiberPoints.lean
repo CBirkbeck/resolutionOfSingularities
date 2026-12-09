@@ -14,6 +14,7 @@ variable {C B K N' : Type u} [NormedField C] [NormedField B] [NormedField K] [No
   {pb : PowerBasis B K} {x : B ⊗[C] N' → ℝ} {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
   [CompleteSpace Ω] {ψ : B ⊗[C] N' →+* Ω} {ρ : Fin pb.dim → Ω} {φ : Fin pb.dim → (K ⊗[C] N' →+* Ω)}
 
+omit [IsUltrametricDist B] [IsUltrametricDist K] [IsUltrametricDist N'] in
 theorem exists_separating_of_isFiberPoints (hB : ∃ c : B, c ≠ 0 ∧ ‖c‖ < 1) (hx : x ∈ tensorSpectrum C B N') (hP : IsFiberPoints pb x ψ ρ φ)
     (j₀ : Fin pb.dim) : ∃ (h : K ⊗[C] N') (δ : ℝ), ‖φ j₀ h‖ < δ ∧
       ∀ j, ‖φ j h‖ ≤ δ → (fun t => ‖φ j t‖) = fun t => ‖φ j₀ t‖ := by
@@ -21,9 +22,9 @@ theorem exists_separating_of_isFiberPoints (hB : ∃ c : B, c ≠ 0 ∧ ‖c‖ 
   set Lsub := (Subfield.closure (Set.range ψ)).topologicalClosure
   have hFL : ∀ r, ψ r ∈ Lsub := fun r =>
     Subfield.le_topologicalClosure _ (Subfield.subset_closure ⟨r, rfl⟩)
-  haveI : CompleteSpace Lsub := (Subfield.isClosed_topologicalClosure _).completeSpace_coe
+  have : CompleteSpace Lsub := (Subfield.isClosed_topologicalClosure _).completeSpace_coe
   obtain ⟨c, hc0, hc1⟩ := hB
-  letI : NontriviallyNormedField Lsub :=
+  let : NontriviallyNormedField Lsub :=
     { (inferInstance : NormedField Lsub) with
       non_trivial := ⟨⟨ψ (c⁻¹ ⊗ₜ 1), hFL _⟩, by
         show 1 < ‖ψ (c⁻¹ ⊗ₜ 1)‖
@@ -63,7 +64,7 @@ theorem exists_separating_of_isFiberPoints (hB : ∃ c : B, c ≠ 0 ∧ ‖c‖ 
     rw [hεdef, hj1]
     by_cases h : P.eval₂ Lsub.subtype (ρ j) = 0
     · simp [f, h]
-    · simp only [f, h, if_false]; exact norm_pos_iff.2 h
+    · simp only [f, h, ite_false]; exact norm_pos_iff.2 h
   have hεle : ∀ j, P.eval₂ Lsub.subtype (ρ j) ≠ 0 → ε ≤ ‖P.eval₂ Lsub.subtype (ρ j)‖ := by
     intro j hj
     have := inf'_le f (mem_univ j)

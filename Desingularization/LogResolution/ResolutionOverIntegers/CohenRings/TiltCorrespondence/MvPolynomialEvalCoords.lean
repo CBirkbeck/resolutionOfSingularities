@@ -14,6 +14,7 @@ variable {Λ K Kh : Type u} [CommRing Λ] [Field K] [Field Kh] [Algebra Λ K] [A
 variable {V : PerfectCompleteValuation p O} (P : UntiltPoint V Λ K tt) (A : Subalgebra Λ K) (hA : A ≤ P.R) {n : ℕ} (z : Fin n → Kh)
   [IsDomain (UntiltRing V P.ξ)]
 
+omit [IsDomain (UntiltRing V P.ξ)] in
 theorem apply_mvPolynomialEvalCoords_of_eq_on_base (RR : Subalgebra Λ Kh) (η' : RR →+* UntiltField V P.ξ) (hL : adjoinCoords A z ≤ RR)
     (hη : ∀ (a : A) (ha : algebraMap K Kh a ∈ RR), η' ⟨_, ha⟩ = P.η ⟨a, hA a.2⟩) (m : MvPolynomial (Fin n) A) :
     η' ⟨mvPolynomialEvalCoords A z m, hL (mvPolynomialEvalCoords_mem_adjoinCoords A z m)⟩ =

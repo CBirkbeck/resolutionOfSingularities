@@ -12,6 +12,7 @@ def pMonomialSumSet (p : ℕ) {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι 
 
 variable [hp : Fact p.Prime] [CharP A p] {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → A)
 
+omit [CharP A p] in
 theorem zero_mem_pMonomialSumSet : (0 : A) ∈ pMonomialSumSet p t :=
   ⟨0, by simp [zero_pow hp.out.ne_zero]⟩
 
@@ -28,6 +29,7 @@ theorem neg_mem_pMonomialSumSet {x : A} (hx : x ∈ pMonomialSumSet p t) : -x �
     rw [neg_pow, neg_one_pow_char A p, neg_one_mul]
   simp only [Pi.neg_apply, hneg, mul_neg, Finset.sum_neg_distrib]
 
+omit [CharP A p] hp in
 theorem mul_pow_mem_pMonomialSumSet {x : A} (hx : x ∈ pMonomialSumSet p t) (c : A) : x * c ^ p ∈ pMonomialSumSet p t := by
   obtain ⟨a, rfl⟩ := hx
   refine ⟨fun I => a I * c, ?_⟩
@@ -35,8 +37,10 @@ theorem mul_pow_mem_pMonomialSumSet {x : A} (hx : x ∈ pMonomialSumSet p t) (c 
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [mul_pow]; ring
 
+omit [CharP A p] in
 theorem pMonomial_zero : pMonomial p t 0 = 1 := by simp [pMonomial]
 
+omit [CharP A p] in
 theorem pow_char_mem_pMonomialSumSet (c : A) : c ^ p ∈ pMonomialSumSet p t := by
   refine ⟨fun I => if I = 0 then c else 0, ?_⟩
   rw [Finset.sum_eq_single (0 : ι → Fin p)]
@@ -44,8 +48,10 @@ theorem pow_char_mem_pMonomialSumSet (c : A) : c ^ p ∈ pMonomialSumSet p t := 
   · intro I _ hI; simp [hI, zero_pow hp.out.ne_zero]
   · intro h; exact absurd (Finset.mem_univ _) h
 
+omit [CharP A p] in
 theorem one_mem_pMonomialSumSet : (1 : A) ∈ pMonomialSumSet p t := by simpa using pow_char_mem_pMonomialSumSet t (1 : A)
 
+omit [CharP A p] in
 theorem family_mul_mem_pMonomialSumSet (i : ι) {x : A} (hx : x ∈ pMonomialSumSet p t) : t i * x ∈ pMonomialSumSet p t := by
   have : NeZero p := ⟨hp.out.ne_zero⟩
   obtain ⟨a, rfl⟩ := hx
@@ -81,11 +87,13 @@ theorem family_mul_mem_pMonomialSumSet (i : ι) {x : A} (hx : x ∈ pMonomialSum
   simp only [Equiv.symm_apply_apply]
   rw [← mul_assoc, key, mul_pow]; ring
 
+omit [CharP A p] in
 theorem family_pow_mul_mem_pMonomialSumSet (i : ι) (n : ℕ) {x : A} (hx : x ∈ pMonomialSumSet p t) : t i ^ n * x ∈ pMonomialSumSet p t := by
   induction n with
   | zero => simpa using hx
   | succ n ih => rw [pow_succ', mul_assoc]; exact family_mul_mem_pMonomialSumSet t i ih
 
+omit [CharP A p] in
 theorem pMonomial_mul_mem_pMonomialSumSet (I : ι → Fin p) {x : A} (hx : x ∈ pMonomialSumSet p t) : pMonomial p t I * x ∈ pMonomialSumSet p t := by
   unfold pMonomial
   induction (Finset.univ : Finset ι) using Finset.induction_on with
@@ -108,6 +116,7 @@ theorem mul_mem_pMonomialSumSet {x y : A} (hx : x ∈ pMonomialSumSet p t) (hy :
   rw [← mul_assoc, mul_comm x]
   exact mul_pow_mem_pMonomialSumSet t (pMonomial_mul_mem_pMonomialSumSet t I hx) _
 
+omit [CharP A p] in
 theorem mem_pMonomialSumSet (i : ι) : t i ∈ pMonomialSumSet p t := by simpa using family_mul_mem_pMonomialSumSet t i (one_mem_pMonomialSumSet t)
 
 theorem subring_closure_subset_pMonomialSumSet :
@@ -124,9 +133,11 @@ theorem subring_closure_subset_pMonomialSumSet :
   | neg x _ hx => exact neg_mem_pMonomialSumSet t hx
   | mul x y _ _ hx hy => exact mul_mem_pMonomialSumSet t hx hy
 
+omit [CharP A p] hp in
 theorem pMonomial_mem_subring (S : Subring A) (ht : ∀ i, t i ∈ S) (I : ι → Fin p) : pMonomial p t I ∈ S :=
   Subring.prod_mem _ fun i _ => Subring.pow_mem _ (ht i) _
 
+omit [CharP A p] hp in
 theorem mem_subring_of_mem_pMonomialSumSet (S : Subring A) (ht : ∀ i, t i ∈ S) (hS : ∀ c : A, c ^ p ∈ S) {x : A}
     (hx : x ∈ pMonomialSumSet p t) : x ∈ S := by
   obtain ⟨a, rfl⟩ := hx
@@ -206,6 +217,7 @@ theorem subfield_closure_subset_pMonomialSumSet {ι : Type} [Fintype ι] [Decida
       rw [inv_pow, hpx, mul_inv, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ h0), one_mul]
     rw [e]; exact mul_pow_mem_pMonomialSumSet t (pow_mem_pMonomialSumSet_of_mem t hx _) _
 
+omit [CharP κ p] hp in
 theorem mem_subfield_closure_of_mem_pMonomialSumSet {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → κ) {x : κ} (hx : x ∈ pMonomialSumSet p t) :
     x ∈ Subfield.closure (Set.range (fun x : κ => x ^ p) ∪ Set.range t) :=
   mem_subring_of_mem_pMonomialSumSet t (Subfield.closure (Set.range (fun x : κ => x ^ p) ∪ Set.range t)).toSubring
@@ -216,7 +228,7 @@ theorem eq_zero_of_sum_pow_mul_eq_zero_of_not_mem (L : Subfield κ) (w : κ) (hw
   classical
   open Polynomial in
   have hirr : Irreducible (X ^ p - C (⟨w ^ p, hwp⟩ : L)) := by
-    refine X_pow_sub_C_irreducible_of_prime hp.out (fun b hb => hw ?_)
+    refine irreducible_X_pow_sub_C_of_prime hp.out (fun b hb => hw ?_)
     have hb' : ((b : κ)) ^ p = w ^ p := by
       have := congrArg Subtype.val hb; simpa using this
     have : (b : κ) = w := frobenius_inj κ p hb'
@@ -240,7 +252,7 @@ theorem eq_zero_of_sum_pow_mul_eq_zero_of_not_mem (L : Subfield κ) (w : κ) (hw
     simp only [f, finsetSum_coeff, coeff_monomial_apply]
     rw [Finset.sum_eq_single k]
     · simp
-    · intro j _ hj; rw [if_neg (fun e => hj (Fin.ext e))]
+    · intro j _ hj; rw [ite_eq_right (fun e => hj (Fin.ext e))]
     · simp
   open Polynomial in
   have hf0 : f = 0 := by
@@ -287,6 +299,7 @@ def optionEquivInsert {ι : Type} [DecidableEq ι] (s : Finset ι) (j : ι) (hj 
     · simp only [h, dite_true, Option.elim]; exact Subtype.ext h.symm
     · simp [h]
 
+omit [CharP κ p] in
 theorem isPIndependent_empty {ι : Type} [Fintype ι] [DecidableEq ι] (z : ι → κ) :
     IsPIndependent p (fun i : (∅ : Finset ι) => z i) := by
   intro a ha I

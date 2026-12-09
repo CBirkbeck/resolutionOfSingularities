@@ -79,13 +79,11 @@ lemma nonempty_tensorProduct_ringEquiv_of_baseEquiv {A A' B' K : Type u} [CommRi
     rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
   refine ⟨RingEquiv.ofRingHom Φ Ψ ?_ ?_⟩
   · refine RingHom.ext fun x => ?_
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul b k => rw [RingHom.comp_apply, hΨ, hΦ, RingHom.id_apply]
     | add x y hx hy => simp only [RingHom.comp_apply, map_add, RingHom.id_apply] at hx hy ⊢; rw [hx, hy]
   · refine RingHom.ext fun x => ?_
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul b k => rw [RingHom.comp_apply, hΦ, hΨ, RingHom.id_apply]
     | add x y hx hy => simp only [RingHom.comp_apply, map_add, RingHom.id_apply] at hx hy ⊢; rw [hx, hy]
 

@@ -64,7 +64,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [hρ, mul_one, Matrix.one_apply]
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.normalizedLogJacobian
   by_cases hi : i ∈ C.xs
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     have h1 : D l ((idLogLift p C).u i) = 0 := by
       show D l 1 = 0
       exact Derivation.map_one_eq_zero _
@@ -73,7 +73,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     by_cases hil : i = l
     · subst hil; simp [hi]
     · simp [hil]
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
     have hΦ : (idLogLift p C).Φ (C.coord i) = C.coord i := rfl
     rw [hΦ, hD l i]
     by_cases hil : i = l
@@ -94,8 +94,7 @@ end IdentityLogLift
 
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.IdentityLogLift in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.isBaseTransitionMatrixOne (k : Type u) [CommRing k] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.IsBaseTransitionMatrixOne k := by
-  intro K K' _ _ _ _ _ _ _ _ p _ κ _ _ red mt t F₀ N l X' V O _ _ _ Vp hN _ _ _ hAC _ r₁ R₁ D
-  intro _ P j₁ τ₁ j₂ τ₂ hj₁ hj₂ _ β β' hβ jb jb' hm hm' hd hd' Q τb j'' τ'' hQb hQ''
+  intro K K' _ _ _ _ _ _ _ _ p _ κ _ _ red mt t F₀ N l X' V O _ _ _ Vp hN _ _ _ hAC _ r₁ R₁ D _ P j₁ τ₁ j₂ τ₂ hj₁ hj₂ _ β β' hβ jb jb' hm hm' hd hd' Q τb j'' τ'' hQb hQ''
   obtain ⟨τB, hB₁, hv₁, hdist₁⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.gradedDataBaseLiftIsLift k K K' p t F₀ N X' V O Vp hAC r₁ R₁ D P j₁ τ₁ hj₁
   obtain ⟨τB₂, hB₂, -, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.gradedDataBaseLiftIsLift k K K' p t F₀ N X' V O Vp hAC r₁ R₁ D P j₂ τ₂ hj₂
   obtain ⟨Dp, hDp⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.existsUniquePartialDerivations p D.cB.n D.cB.S D.cB.C).1

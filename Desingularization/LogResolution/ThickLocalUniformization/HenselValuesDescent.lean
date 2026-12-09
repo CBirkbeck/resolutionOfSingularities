@@ -110,8 +110,8 @@ open Desingularization.LogResolution.FFiniteRings.SharpClosureProperties Desingu
 theorem henselValuesDescendFromGaussExtension : HenselValuesDescendFromGaussExtension.{u} := by
   classical
   rintro Ω _ _ _ κ L R R' hκ hR hRL c hG hc hR' S hSi hSR hS2 _ ⟨h', f, a, hf, rfl⟩ hcl
-  letI := algebraOfLE h'
-  letI := algebraOfLE hκ
+  let := algebraOfLE h'
+  let := algebraOfLE hκ
   choose G H hGR hHR hH1 hx using hR'
   have hR'1 : ∀ x ∈ R', ‖x‖ ≤ 1 := fun x hxx => by
     rw [hx x hxx, norm_div, hH1, div_one]

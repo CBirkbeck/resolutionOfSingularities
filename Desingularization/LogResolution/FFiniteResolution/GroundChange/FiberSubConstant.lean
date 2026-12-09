@@ -12,9 +12,11 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {σ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma charP_mvPowerSeries (p : ℕ) [CharP P p] : CharP (MvPowerSeries σ P) p :=
   charP_of_injective_algebraMap (algebraMap P (MvPowerSeries σ P)).injective p
 
+omit [IsUltrametricDist P] in
 lemma pow_char_pow_sub_pow_char_pow (p : ℕ) [Fact p.Prime] [CharP P p] (F G : MvPowerSeries σ P) (d : ℕ) :
     F ^ p ^ d - G ^ p ^ d = (F - G) ^ p ^ d := by
   have := charP_mvPowerSeries (σ := σ) (P := P) p
@@ -25,6 +27,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma norm_coeff_restrictToFiber_le (F : MvPowerSeries (Fin n) P) {B : ℝ} (hF : ∀ I, ‖coeff I F‖ ≤ B) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     ‖coeff I (restrictToFiber (j := j) F)‖ ≤ B := hF _
 

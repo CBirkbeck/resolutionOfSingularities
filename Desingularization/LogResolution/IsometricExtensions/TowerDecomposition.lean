@@ -26,6 +26,7 @@ def towerDecompositionBase (β : Fin j → G.O) (hβ : Desingularization.Nonarch
   hpd := hβ
   eq := fun m => by rw [coe_coordinate_eq_X, subst_X]
 
+omit [Desingularization.PerfectBaseField k] [CharP k p] [IsUltrametricDist P] hp in
 lemma jacobianAtOrigin_towerDecompositionBase (β : Fin j → G.O) (hβ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousPolydisc k p G β) :
     jacobianAtOrigin (fun m => ((towerDecompositionBase G β hβ).w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = 1 := by
   show jacobianAtOrigin (fun m => (G.u m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = 1
@@ -35,10 +36,11 @@ lemma jacobianAtOrigin_towerDecompositionBase (β : Fin j → G.O) (hβ : Desing
     simp only [linearPartMatrix, Matrix.of_apply, coeff_X, Matrix.one_apply]
     by_cases h : a = b
     · subst h; simp
-    · rw [if_neg, if_neg h]
+    · rw [ite_eq_right, ite_eq_right h]
       intro h'; exact h (Finsupp.single_left_injective one_ne_zero h').symm
   rw [hM, Matrix.det_one]
 
+omit [Desingularization.PerfectBaseField k] hp in
 theorem exists_towerDecomposition_succ (hBD : Desingularization.NonarchimedeanAnalysis.Polydisc.FirstBreakFiniteDeckGroup k p) (hQuotientIsTower : QuotientIsTower k p) (hQuotientHomogeneous : QuotientHomogeneous k p) (hFE : FibersUnderBaseChange k p)
     (hTL : TowerProperties.{u} p) {β : Fin j → G.O} (S : TowerDecomposition k p G β) :
     ∃ (S' : TowerDecomposition k p G β) (w' : Fin j → G.O) (r' : ℕ), IsArtinSchreierTower p r' (fun m => (w' m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) ∧
@@ -46,7 +48,7 @@ theorem exists_towerDecomposition_succ (hBD : Desingularization.NonarchimedeanAn
       ∀ a ∈ Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin (fun m => (S.b m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)), a ≠ 0 →
         ‖jacobianAtOrigin fun m => (w' m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)‖ ≤ ‖a‖ ^ (p - 1) := by
   have hbig := S.hpd.big
-  haveI : CharP P p := charP_of_algebra k
+  have : CharP P p := charP_of_algebra k
   have hmaxi : IsMaximalValuedField P := ⟨hbig.ac, hbig.sph, hbig.onto⟩
   obtain ⟨r', w', b', htw, hhpd, heq, hlin⟩ := exists_tower_factorization_jacobianAtOrigin_le G hBD hQuotientIsTower hQuotientHomogeneous hFE hTL S.b S.hpd
   have hT := hTL j P hmaxi S.r _ S.tower
@@ -66,6 +68,7 @@ theorem exists_towerDecomposition_succ (hBD : Desingularization.NonarchimedeanAn
       eq := heqN }
   exact ⟨S', w', r', htw, fun m => rfl, hlin⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_jacobianAtOrigin_lower_bound_and_fiber_norm_gt (hTL : TowerProperties.{u} p) {β : Fin j → G.O} (hβ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousPolydisc k p G β)
     (sq : ℕ → TowerDecomposition k p G β) (w' : ℕ → Fin j → G.O)
     (hw : ∀ n m, ((sq (n + 1)).w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst (fun a => ((sq n).w a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (w' n m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
@@ -75,7 +78,7 @@ theorem exists_jacobianAtOrigin_lower_bound_and_fiber_norm_gt (hTL : TowerProper
     (∃ c : ℝ, 0 < c ∧ ∀ n, c ≤ ‖jacobianAtOrigin fun m => ((sq n).w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)‖) ∧
     ∀ d : ℝ, d < 1 → ∃ n, ∀ a ∈ Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin (fun m => ((sq n).b m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)), a ≠ 0 → d < ‖a‖ := by
   have hbig := hβ.big
-  haveI : CharP P p := charP_of_algebra k
+  have : CharP P p := charP_of_algebra k
   have hmaxi : IsMaximalValuedField P := ⟨hbig.ac, hbig.sph, hbig.onto⟩
   have hT : ∀ n, _ := fun n => hTL j P hmaxi (sq n).r _ (sq n).tower
   have hw0 : ∀ n m, constantCoeff ((sq n).w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := fun n m => ((hT n).1.1 m).2

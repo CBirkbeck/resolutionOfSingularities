@@ -10,6 +10,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
   [CompleteSpace Ω]
 variable {L : IntermediateField k Ω} (A : FormalFlow L) (C : MonomialChart (normValuation Ω) L)
 
+omit [CompleteSpace Ω] in
 theorem scaledCoeffsMem_adjoin (z : Ω) (S : Subalgebra k Ω) (s : Set Ω) (hs : ∀ y ∈ s, ScaledCoeffsMem A z S y ∧ y ∈ L) :
     ∀ y ∈ Algebra.adjoin k s, ScaledCoeffsMem A z S y ∧ y ∈ L := by
   intro y hy
@@ -19,6 +20,7 @@ theorem scaledCoeffsMem_adjoin (z : Ω) (S : Subalgebra k Ω) (s : Set Ω) (hs :
   | add x y _ _ hx hy => exact ⟨scaledCoeffsMem_add A z hx.1 hy.1 hx.2 hy.2, L.add_mem hx.2 hy.2⟩
   | mul x y _ _ hx hy => exact ⟨scaledCoeffsMem_mul A z hx.1 hy.1 hx.2 hy.2, L.mul_mem hx.2 hy.2⟩
 
+omit [CompleteSpace Ω] in
 theorem scaledCoeffsMem_of_mem_centerSubalgebra (z : Ω) (C' : MonomialChart (normValuation Ω) L) (T : Subalgebra k Ω) (hT : ∀ y ∈ T, ScaledCoeffsMem A z C'.R y ∧ y ∈ L)
     (hTR : T ≤ C'.R) : ∀ y ∈ localizationAtCenterSubalgebra (normValuation Ω) T, ScaledCoeffsMem A z C'.R y := by
   rintro _ ⟨g, hg, h, hh, hw, rfl⟩

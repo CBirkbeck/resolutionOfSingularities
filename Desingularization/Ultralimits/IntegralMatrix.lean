@@ -45,12 +45,14 @@ lemma isIntegralMatrix_mul {M M' : Matrix (Fin j) (Fin j) P} (h : IsIntegralMatr
   rw [Matrix.mul_apply]
   refine norm_sum_le_of_forall_le _ _ zero_le_one fun k _ => ?_
   rw [norm_mul]
-  exact mul_le_one₀ (h _ _) (norm_nonneg _) (h' _ _)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (h _ _)).trans (h' _ _)
 
+omit [IsUltrametricDist P] in
 lemma isIntegralMatrix_one : IsIntegralMatrix (1 : Matrix (Fin j) (Fin j) P) := by
   intro a b
   rw [Matrix.one_apply]; split_ifs <;> simp
 
+omit [IsUltrametricDist P] in
 lemma inv_eq_det_inv_smul_adjugate (M : Matrix (Fin j) (Fin j) P) : M⁻¹ = M.det⁻¹ • M.adjugate := by
   rw [inv_def, Ring.inverse_eq_inv']
 

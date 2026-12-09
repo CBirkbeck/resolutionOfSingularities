@@ -61,36 +61,36 @@ theorem sliceCubeGeometry_of_existsSideLeafOverWall [FaithfulSMul k K] [IsLocalR
     dsimp only
     by_cases e1 : s = s₁
     · subst e1
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       by_cases ok : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantSlice.WallCondition.SideLeafWallCondition a b s I1 V1
-      · rw [if_pos ok]
+      · rw [ite_eq_left ok]
         exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantSlice.WallCondition.exists_center_hasLevelDataAt_of_liesOnWall hv hp hNV h a b J Ξ I0 I1 s hleaf0 hcl0 rfl ok hlast1 w u hon pa pb pJ hpa hpb h5 h6
       · exact ((hs1.resolve_right ok) w hpa hpb).elim
     · have e2 : s = s₂ := hs.resolve_left e1
       subst e2
-      rw [if_neg e1, if_pos rfl]
+      rw [ite_eq_right e1, ite_eq_left rfl]
       by_cases ok : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantSlice.WallCondition.SideLeafWallCondition a b s I2 V2
-      · rw [if_pos ok]
+      · rw [ite_eq_left ok]
         exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantSlice.WallCondition.exists_center_hasLevelDataAt_of_liesOnWall hv hp hNV h a b J Ξ I0 I2 s hleaf0 hcl0 rfl ok hlast2 w u hon pa pb pJ hpa hpb h5 h6
       · exact ((hs2.resolve_right ok) w hpa hpb).elim
   · intro s hs I hI hIo w u R hres hR hc hpa hpb
     dsimp only at hR
     by_cases e1 : s = s₁
     · subst e1
-      rw [if_pos rfl] at hR
+      rw [ite_eq_left rfl] at hR
       by_cases ok : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantSlice.WallCondition.SideLeafWallCondition a b s I1 V1
-      · rw [if_pos ok] at hR
+      · rw [ite_eq_left ok] at hR
         exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantSlice.WallCondition.exists_center_mem_descent_and_isSeenMonomiallyAt hb hv hp hm hNV hD2I hCubeWeightIdealBlowupDescends hVP hSD hGV.2.1 a b s hW0 ok.1 hmono1 I hI hIo w u R hres hR.1 hR.2.2 hc
           hpa hpb
-      · rw [if_neg ok] at hR; exact hR.2.elim
+      · rw [ite_eq_right ok] at hR; exact hR.2.elim
     · have e2 : s = s₂ := hs.resolve_left e1
       subst e2
-      rw [if_neg e1, if_pos rfl] at hR
+      rw [ite_eq_right e1, ite_eq_left rfl] at hR
       by_cases ok : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantSlice.WallCondition.SideLeafWallCondition a b s I2 V2
-      · rw [if_pos ok] at hR
+      · rw [ite_eq_left ok] at hR
         exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantSlice.WallCondition.exists_center_mem_descent_and_isSeenMonomiallyAt hb hv hp hm hNV hD2I hCubeWeightIdealBlowupDescends hVP hSD hGV.2.1 a b s hW0 ok.1 hmono2 I hI hIo w u R hres hR.1 hR.2.2 hc
           hpa hpb
-      · rw [if_neg ok] at hR; exact hR.2.elim
+      · rw [ite_eq_right ok] at hR; exact hR.2.elim
 end
 
 theorem sliceCubeGeometry_of_existsSideLeafOverWallForAllBases (k : Type u) [CommRing k] [IsLocalRing k] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]

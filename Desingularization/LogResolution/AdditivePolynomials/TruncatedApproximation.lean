@@ -7,6 +7,7 @@ namespace Desingularization.LogResolution.AnalyticFrames.GenericExpansion
 section
 variable {m : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
+omit [IsUltrametricDist P] in
 lemma exists_supNorm_sub_truncBox_le {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) {ε : ℝ} (hε : 0 < ε) :
     ∃ N, Desingularization.NonarchimedeanAnalysis.supNorm (f - Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.truncBox N f : MvPowerSeries (Fin m) P) ≤ ε := by
   classical
@@ -35,6 +36,7 @@ lemma coe_eq_aeval_X (T : MvPolynomial (Fin m) P) :
   | add p q hp hq => rw [MvPolynomial.coe_add, hp, hq, map_add]
   | mul_X p l hp => rw [MvPolynomial.coe_mul, hp, map_mul, MvPolynomial.coe_X, MvPolynomial.aeval_X]
 
+omit [IsUltrametricDist P] [Algebra k P] in
 lemma exists_fin_sum_eq_finsupp_sum {A : Type*} [AddCommMonoid A] (c : M →₀ P) (F : M → P → A) :
     ∃ (r : ℕ) (e : Fin r ≃ c.support), c.sum F = ∑ s, F (e s) (c (e s)) := by
   classical

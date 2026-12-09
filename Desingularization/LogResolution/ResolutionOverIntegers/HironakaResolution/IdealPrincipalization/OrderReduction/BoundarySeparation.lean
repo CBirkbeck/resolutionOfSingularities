@@ -68,7 +68,7 @@ private theorem ne_top_of_support_nonempty {X : Scheme.{u}} {J : X.IdealSheafDat
 private theorem comap_hom_ne_top_of_ne_top {X Y : Scheme.{u}} (e : X ≅ Y) (J : Y.IdealSheafData)
     (hJ : J ≠ ⊤) : J.comap e.hom ≠ ⊤ := by
   have hs : ((J.support : Set ↥Y)).Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro hc
     exact hJ ((AlgebraicGeometry.Scheme.IdealSheafData.eq_top_iff_support_eq_empty J).2 hc)
   obtain ⟨y, hy⟩ := hs

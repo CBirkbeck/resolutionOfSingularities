@@ -14,6 +14,7 @@ def HasPBasisExpansion (B : IntermediateField k L) (x : L) : Prop :=
 
 variable {tb} (B : IntermediateField k L)
 
+omit [CharP L p] in
 theorem hasPBasisExpansion_zero : HasPBasisExpansion (p := p) tb B 0 :=
   ⟨fun _ => 0, fun _ => zero_mem B, by simp [zero_pow hp.out.ne_zero]⟩
 
@@ -26,6 +27,7 @@ theorem hasPBasisExpansion_add {x y : L} (hx : HasPBasisExpansion (p := p) tb B 
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [Pi.add_apply, add_pow_char, mul_add]
 
+omit [CharP L p] hp in
 theorem hasPBasisExpansion_mul_pow {x c : L} (hx : HasPBasisExpansion (p := p) tb B x) (hc : c ∈ B) :
     HasPBasisExpansion (p := p) tb B (x * c ^ p) := by
   obtain ⟨β, hβ, rfl⟩ := hx
@@ -36,32 +38,37 @@ theorem hasPBasisExpansion_mul_pow {x c : L} (hx : HasPBasisExpansion (p := p) t
 
 def zeroExponent : Fin l → Fin p := fun _ => ⟨0, hp.out.pos⟩
 
+omit [CharP L p] in
 theorem basisMonomial_zeroExponent : basisMonomial (p := p) tb zeroExponent = 1 := by simp [basisMonomial, zeroExponent]
 
+omit [CharP L p] in
 theorem hasPBasisExpansion_one : HasPBasisExpansion (p := p) tb B 1 := by
   refine ⟨fun I => if I = zeroExponent then 1 else 0, fun I => by dsimp only; split_ifs <;> simp, ?_⟩
   have : ∀ I : Fin l → Fin p, basisMonomial tb I * (if I = zeroExponent then (1 : L) else 0) ^ p =
       if I = zeroExponent then basisMonomial tb I else 0 := fun I => by
     split_ifs <;> simp [zero_pow hp.out.ne_zero]
-  simp_rw [this, Finset.sum_ite_eq', Finset.mem_univ, if_true, basisMonomial_zeroExponent]
+  simp_rw [this, Finset.sum_ite_eq', Finset.mem_univ, ite_true, basisMonomial_zeroExponent]
 
 def unitExponent (i : Fin l) : Fin l → Fin p := fun j => if j = i then ⟨1, hp.out.one_lt⟩ else ⟨0, hp.out.pos⟩
 
+omit [CharP L p] in
 theorem basisMonomial_unitExponent (i : Fin l) : basisMonomial (p := p) tb (unitExponent i) = tb i := by
   rw [basisMonomial, Finset.prod_eq_single i]
   · simp [unitExponent]
   · intro j _ hj; simp [unitExponent, hj]
   · simp
 
-theorem hasPBasisExpansion_generator (htb : ∀ i, tb i ∈ B) (i : Fin l) : HasPBasisExpansion (p := p) tb B (tb i) := by
+omit [CharP L p] in
+theorem hasPBasisExpansion_generator (_ : ∀ i, tb i ∈ B) (i : Fin l) : HasPBasisExpansion (p := p) tb B (tb i) := by
   refine ⟨fun I => if I = unitExponent i then 1 else 0, fun I => by dsimp only; split_ifs <;> simp, ?_⟩
   have : ∀ I : Fin l → Fin p, basisMonomial tb I * (if I = unitExponent i then (1 : L) else 0) ^ p =
       if I = unitExponent i then basisMonomial tb I else 0 := fun I => by
     split_ifs <;> simp [zero_pow hp.out.ne_zero]
-  simp_rw [this, Finset.sum_ite_eq', Finset.mem_univ, if_true, basisMonomial_unitExponent]
+  simp_rw [this, Finset.sum_ite_eq', Finset.mem_univ, ite_true, basisMonomial_unitExponent]
 
 def digitSum (I J : Fin l → Fin p) : Fin l → Fin p := fun i => ⟨((I i : ℕ) + J i) % p, Nat.mod_lt _ hp.out.pos⟩
 
+omit [CharP L p] in
 theorem basisMonomial_mul (I J : Fin l → Fin p) :
     basisMonomial tb I * basisMonomial tb J = basisMonomial tb (digitSum I J) * (∏ i, tb i ^ (((I i : ℕ) + J i) / p)) ^ p := by
   simp only [basisMonomial, ← Finset.prod_mul_distrib, ← Finset.prod_pow]
@@ -116,8 +123,8 @@ theorem hasPBasisExpansion_of_mem_adjoin [PerfectField k] {x : L} (hx : x ∈ ad
     HasPBasisExpansion (p := p) tb (adjoin k (Set.range tb)) x := by
   set B := adjoin k (Set.range tb)
   have htb : ∀ i, tb i ∈ B := fun i => subset_adjoin k _ ⟨i, rfl⟩
-  haveI : CharP k p := (algebraMap k L).charP (algebraMap k L).injective p
-  haveI : PerfectRing k p := PerfectField.toPerfectRing p
+  have : CharP k p := (algebraMap k L).charP (algebraMap k L).injective p
+  have : PerfectRing k p := PerfectField.toPerfectRing p
   induction hx using IntermediateField.adjoin_induction with
   | mem x hx => obtain ⟨i, rfl⟩ := hx; exact hasPBasisExpansion_generator B htb i
   | algebraMap c =>

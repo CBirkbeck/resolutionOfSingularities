@@ -7,7 +7,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogReso
 
 open Desingularization.LogResolution.ExistenceOfResolution Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.StrictNormalCrossingsReduction.LocalCompletionClosedFiber
 
-theorem localLogResolutionOfRegularCompletion_of_localStrictNormalCrossings (hLL : LocalLogResolutionOfLocalStrictNormalCrossingsResolution.{u}) (hEx : ExistsIrreducibleComponentList.{u}) (hCS : StrictNormalCrossingsFamilyIffOfIrreducibleComponents.{u}) (hI : StrictNormalCrossingsAtIffOfIsIsoStalkMap.{u})
+theorem localLogResolutionOfRegularCompletion_of_localStrictNormalCrossings (hLL : LocalLogResolutionOfLocalStrictNormalCrossingsResolution.{u}) (hEx : ExistsIrreducibleComponentList.{u}) (hCS : StrictNormalCrossingsFamilyIffOfIrreducibleComponents.{u}) (_ : StrictNormalCrossingsAtIffOfIsIsoStalkMap.{u})
     (hD : StrictNormalCrossingsFamilyRegularBaseChange.{u}) (hR : MapMaximalIdealCompletionAndResidueSurjective.{u}) : LocalLogResolutionOfRegularCompletion.{u} := by
   intro A _ _ _ hreg hLL'
   apply hLL A

@@ -83,6 +83,7 @@ lemma exists_isSeparable_pow_char_pow {a : E} (ha : IsIntegral L0 a) : ∃ N, Is
     rw [← expand_aeval, hge, minpoly.aeval]
   exact hg.of_dvd (minpoly.dvd L0 _ h0)
 
+omit [CharP E p] hp in
 lemma isSeparable_pow_pow_mono {a : E} {N N' : ℕ} (h : IsSeparable L0 (a ^ p ^ N)) (hN : N ≤ N') :
     IsSeparable L0 (a ^ p ^ N') := by
   have hm := (mem_separableClosure_iff (F := L0) (E := E)).2 h

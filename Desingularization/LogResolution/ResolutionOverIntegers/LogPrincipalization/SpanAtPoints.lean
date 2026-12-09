@@ -7,6 +7,7 @@ universe u
 namespace SectionsIdeal
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
+omit [FaithfulSMul k K] in
 theorem mem_point_of_isIntegral (hV : IsNormalVariety M.pointSpace) (x : S) (z : K) (hz : IsIntegral (M.point x) z) : z ∈ M.point x := by
   obtain ⟨⟨s, -, -, hs, hW⟩, -⟩ := hV
   have hx : M.point x ∈ M.pointSpace := ⟨x, rfl⟩
@@ -16,11 +17,13 @@ theorem mem_point_of_isIntegral (hV : IsNormalVariety M.pointSpace) (x : S) (z :
   rw [e] at hz ⊢
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.mem_localizationAt_of_isIntegral hP (hs B hB).2.2 z hz
 
+omit [IsIntegral S] in
 theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x ∈ U := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   exact ⟨V, hV, hxV⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_finite_generators_sectionsImage (J : IdealSheaf k K) (hV : IsNormalVariety M.pointSpace) (hJ : IsCoherentIdeal M.pointSpace J) {U : S.Opens} (hU : IsAffineOpen U)
     (hη : genericPoint S ∈ U) : ∃ T : Set K, T.Finite ∧ T ⊆ sectionsImage M U hη ∧ (∃ f ∈ T, f ≠ 0) ∧
       ∀ x ∈ U, J (M.point x) = spanIn (M.point x) T := by
@@ -28,6 +31,7 @@ theorem exists_finite_generators_sectionsImage (J : IdealSheaf k K) (hV : IsNorm
     (fun R hR => by obtain ⟨x, -, e⟩ := exists_point_eq_of_mem_spec M hU hη hR; exact ⟨x, e⟩)
   exact ⟨T, hTf, hTA, hT0, fun x hx => hJEqSpan _ (point_mem_spec_sectionsImage M hU hx)⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_span_preimage_of_mem_span {U : S.Opens} (hη : genericPoint S ∈ U) {T : Set K} (hT : T ⊆ sectionsImage M U hη) {a : Γ(S, U)}
     (h : sectionsToField M U hη a ∈ Submodule.span (sectionsImage M U hη) T) : a ∈ Ideal.span (sectionsToField M U hη ⁻¹' T) := by
   have key : ∀ w ∈ Submodule.span (sectionsImage M U hη) T, ∃ b ∈ Ideal.span (sectionsToField M U hη ⁻¹' T), sectionsToField M U hη b = w := by
@@ -52,6 +56,7 @@ variable (J : IdealSheaf k K)
 
 def IsSpanAtPoints : Prop := ∀ x : S, ∃ T : Set K, J (M.point x) = spanIn (M.point x) T
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_of_isSpanAtPoints {J : IdealSheaf k K} (hJ : IsSpanAtPoints M J) (x : S) {r w : K} (hr : r ∈ M.point x) (hw : w ∈ J (M.point x)) :
     r * w ∈ J (M.point x) := by
   obtain ⟨T, hT⟩ := hJ x
@@ -59,12 +64,14 @@ theorem mul_mem_of_isSpanAtPoints {J : IdealSheaf k K} (hJ : IsSpanAtPoints M J)
   have := (Submodule.span (M.point x) T).smul_mem (⟨r, hr⟩ : M.point x) hw
   rwa [Subalgebra.smul_def, smul_eq_mul] at this
 
+omit [FaithfulSMul k K] in
 theorem add_mem_of_isSpanAtPoints {J : IdealSheaf k K} (hJ : IsSpanAtPoints M J) (x : S) {r w : K} (hr : r ∈ J (M.point x)) (hw : w ∈ J (M.point x)) :
     r + w ∈ J (M.point x) := by
   obtain ⟨T, hT⟩ := hJ x
   rw [hT] at hr hw ⊢
   exact (Submodule.span (M.point x) T).add_mem hr hw
 
+omit [FaithfulSMul k K] in
 theorem zero_mem_of_isSpanAtPoints {J : IdealSheaf k K} (hJ : IsSpanAtPoints M J) (x : S) : (0 : K) ∈ J (M.point x) := by
   obtain ⟨T, hT⟩ := hJ x
   rw [hT]
@@ -78,6 +85,7 @@ def sectionsIdeal {J : IdealSheaf k K} (hJ : IsSpanAtPoints M J) (U : S.Opens) :
     rw [smul_eq_mul, map_mul, map_mul]
     exact mul_mem_of_isSpanAtPoints M hJ x ((mem_point M).2 ⟨_, rfl⟩) (hb x hx)
 
+omit [FaithfulSMul k K] in
 theorem sectionsIdeal_eq_span {J : IdealSheaf k K} (hJ : IsSpanAtPoints M J) {U : S.Opens} (hU : IsAffineOpen U) (hη : genericPoint S ∈ U)
     {T : Set K} (hT : T ⊆ sectionsImage M U hη) (hJEqSpan : ∀ x ∈ U, J (M.point x) = spanIn (M.point x) T) :
     sectionsIdeal M hJ U = Ideal.span (sectionsToField M U hη ⁻¹' T) := by

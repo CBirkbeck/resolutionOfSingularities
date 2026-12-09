@@ -8,7 +8,7 @@ universe u
 section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
-lemma mul_mem_spanIn_pow_mul {R R₀ : Subalgebra k K} (hle : R ≤ R₀) {P B : Set K} {n : ℕ} {p q : K}
+lemma mul_mem_spanIn_pow_mul {R R₀ : Subalgebra k K} (_ : R ≤ R₀) {P B : Set K} {n : ℕ} {p q : K}
     (hp : p ∈ (Submodule.span R₀ (Desingularization.LogRegularModels.spanIn R₀ P) ^ n : Submodule R₀ K)) (hq : q ∈ Desingularization.LogRegularModels.spanIn R₀ B) :
     p * q ∈ Desingularization.LogRegularModels.spanIn R₀ (Desingularization.LogRegularModels.spanIn R {x | ∃ a ∈ ((Submodule.span R P ^ n : Submodule R K) : Set K),
       ∃ b ∈ B, x = a * b}) := by
@@ -27,6 +27,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 lemma exists_mem_space_dominated_of_mem_blowup {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N : ℕ} (hc : IsOneVariableCube A B i μ N)
     {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K} {R' : Subalgebra k B.K} (hR' : R' ∈ Desingularization.LogRegularModels.normalizedBlowup B.space Ξ) :
     ∃ R ∈ A.space, Desingularization.LogRegularModels.Dominates R' (R.map i) ∧ μ ∈ R' ∧ (∀ p ∈ powIdeal A.F.π N R, i p / μ ∈ R') ∧

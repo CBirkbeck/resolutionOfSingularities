@@ -38,6 +38,7 @@ end
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem span_eq_of_integralClosureIdeal_eq (hL : Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {R O : Subalgebra k K}
     {I I' : Set K} (hR : spanIn R I = I) (hR' : spanIn R I' = I') (e : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R I = Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R I') (hO : IsValuationSubalgebra O)
     (hRO : R ≤ O) : Submodule.span O I = Submodule.span O I' := by

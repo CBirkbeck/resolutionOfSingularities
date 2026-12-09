@@ -39,6 +39,7 @@ noncomputable def evalGenerators (P : MvPolynomial (Fin D.d ⊕ Fin D.r) D.κ) :
 
 noncomputable def valueMonomial (m : Fin D.d ⊕ Fin D.r →₀ ℕ) : E := ∏ l, D.x l ^ m (Sum.inr l)
 
+omit [IsUltrametricDist E] hp in
 theorem evalGenerators_eq_sum (P : MvPolynomial (Fin D.d ⊕ Fin D.r) D.κ) :
     D.evalGenerators P = ∑ m ∈ P.support, ((P.coeff m : D.κ) : E) * (∏ l, D.W l ^ m (Sum.inl l)) * D.valueMonomial m := by
   classical
@@ -47,6 +48,7 @@ theorem evalGenerators_eq_sum (P : MvPolynomial (Fin D.d ⊕ Fin D.r) D.κ) :
   rw [Fintype.prod_sum_type, mul_assoc]
   rfl
 
+omit [IsUltrametricDist E] hp in
 theorem exists_norm_sum_eq_valueMonomial (S : Finset (Fin D.d ⊕ Fin D.r →₀ ℕ)) (c : (Fin D.d ⊕ Fin D.r →₀ ℕ) → D.κ)
     (hc : ∀ m ∈ S, c m ≠ 0) (hS : S.Nonempty) :
     ∃ m ∈ S, ‖∑ m ∈ S, ((c m : D.κ) : E) * (∏ l, D.W l ^ m (Sum.inl l)) * D.valueMonomial m‖ = ‖D.valueMonomial m‖ ∧
@@ -82,6 +84,7 @@ theorem exists_norm_sum_eq_valueMonomial (S : Finset (Fin D.d ⊕ Fin D.r →₀
     exact (le_ciSup (f := fun i => ‖∏ l, D.x l ^ mm i (Sum.inr l)‖) (Set.finite_range _).bddAbove _).trans
       (le_of_eq hi0.symm)
 
+omit [IsUltrametricDist E] hp in
 theorem exists_norm_evalGenerators_eq_valueMonomial (P : MvPolynomial (Fin D.d ⊕ Fin D.r) D.κ) (hP : P ≠ 0) :
     ∃ m ∈ P.support, ‖D.evalGenerators P‖ = ‖D.valueMonomial m‖ ∧ ∀ m' ∈ P.support, ‖D.valueMonomial m'‖ ≤ ‖D.valueMonomial m‖ := by
   rw [evalGenerators_eq_sum]
@@ -105,7 +108,7 @@ theorem valueGenerators_ne_zero (l : Fin D.r) : D.x l ≠ 0 := by
     refine Finset.sum_eq_zero fun I _ => ?_
     by_cases hI : I = J
     · subst hI
-      simp only [if_true, one_pow, mul_one]
+      simp only [ite_true, one_pow, mul_one]
       refine Finset.prod_eq_zero (i := Sum.inr (Sum.inr l)) (Finset.mem_univ _) ?_
       simp [J, h0]
     · simp [hI, zero_pow hp.out.ne_zero])
@@ -138,11 +141,11 @@ theorem norm_add_eq_of_norm_lt {x y : E} (h : ‖y‖ < ‖x‖) : ‖x + y‖ =
 theorem norm_sub_eq_of_norm_lt {x y : E} (h : ‖y‖ < ‖x‖) : ‖x - y‖ = ‖x‖ := by
   rw [sub_eq_add_neg]; exact norm_add_eq_of_norm_lt (by rwa [norm_neg])
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem unitGenerators_mem_groundField (l : Fin D.d) : D.W l ∈ D.groundField :=
   Subfield.subset_closure (Or.inr ⟨l, rfl⟩)
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem mem_groundField_of_mem_residueSubfield {y : E} (hy : y ∈ D.κ) : y ∈ D.groundField := Subfield.subset_closure (Or.inl hy)
 
 theorem exists_leadingTerm_evalGenerators (P : MvPolynomial (Fin D.d ⊕ Fin D.r) D.κ) (hP : P ≠ 0) :
@@ -167,7 +170,7 @@ theorem exists_leadingTerm_evalGenerators (P : MvPolynomial (Fin D.d ⊕ Fin D.r
     by_cases hSr0 : Sr = ∅
     · rw [hrestd, hSr0, Finset.sum_empty, norm_zero]; exact hxb
     · obtain ⟨m1, hm1, hn1, -⟩ := D.exists_norm_sum_eq_valueMonomial Sr (fun m => P.coeff m)
-        (fun m hm => MvPolynomial.mem_support_iff.1 (Finset.mem_filter.1 hm).1) (Finset.nonempty_iff_ne_empty.2 hSr0)
+        (fun m hm => MvPolynomial.mem_support_iff.1 (Finset.mem_filter.1 hm).1) (Finset.ne_empty_iff_nonempty.1 hSr0)
       rw [Finset.mem_filter] at hm1
       rw [hrestd, hn1]
       refine lt_of_le_of_ne ((hmax m1 hm1.1).trans (le_of_eq rfl)) fun heq => hm1.2 ?_
@@ -184,7 +187,7 @@ theorem exists_leadingTerm_evalGenerators (P : MvPolynomial (Fin D.d ⊕ Fin D.r
   · have : D.evalGenerators P - f * ∏ l, D.x l ^ β l = rest := by rw [hsplit]; ring
     rw [this, hn0']; exact hrest
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem closure_residueSubfield_generators_le_range :
     Subring.closure ((D.κ : Set E) ∪ Set.range D.W ∪ Set.range D.x) ≤
       (MvPolynomial.aeval (R := D.κ) (Sum.elim D.W D.x)).range.toSubring := by
@@ -194,7 +197,7 @@ theorem closure_residueSubfield_generators_le_range :
   · exact ⟨MvPolynomial.X (Sum.inl l), by simp⟩
   · exact ⟨MvPolynomial.X (Sum.inr l), by simp⟩
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem closure_residueSubfield_unitGenerators_le_range :
     Subring.closure ((D.κ : Set E) ∪ Set.range D.W) ≤
       (MvPolynomial.aeval (R := D.κ) D.W).range.toSubring := by
@@ -203,6 +206,7 @@ theorem closure_residueSubfield_unitGenerators_le_range :
   · exact ⟨MvPolynomial.C ⟨y, hy⟩, by simp; rfl⟩
   · exact ⟨MvPolynomial.X l, by simp⟩
 
+omit [IsUltrametricDist E] hp in
 theorem norm_aeval_unitGenerators (Q : MvPolynomial (Fin D.d) D.κ) (hQ : Q ≠ 0) : ‖MvPolynomial.aeval D.W Q‖ = 1 := by
   classical
   have he : MvPolynomial.aeval D.W Q = D.evalGenerators (MvPolynomial.rename (Sum.inl : Fin D.d → Fin D.d ⊕ Fin D.r) Q) := by
@@ -217,6 +221,7 @@ theorem norm_aeval_unitGenerators (Q : MvPolynomial (Fin D.d) D.κ) (hQ : Q ≠ 
   rw [he, hn, valueMonomial]
   simp [h0]
 
+omit [IsUltrametricDist E] hp in
 theorem norm_eq_one_of_mem_groundField {f : E} (hf : f ∈ D.groundField) (hf0 : f ≠ 0) : ‖f‖ = 1 := by
   obtain ⟨a, ha, b, hb, rfl⟩ := Subfield.mem_closure_iff.1 hf
   obtain ⟨P, rfl⟩ := D.closure_residueSubfield_unitGenerators_le_range ha
@@ -299,9 +304,11 @@ variable {p : ℕ} [hp : Fact p.Prime] {E : Type u} [NormedField E] [IsUltrametr
 
 def relativeAlgebraicClosure : Subfield E := (algebraicClosure D.groundField E).toSubfield
 
+omit [IsUltrametricDist E] hp in
 theorem mem_relativeAlgebraicClosure_iff {y : E} : y ∈ D.relativeAlgebraicClosure ↔ IsIntegral D.groundField y := by
   rw [relativeAlgebraicClosure, IntermediateField.mem_toSubfield, mem_algebraicClosure_iff, isAlgebraic_iff_isIntegral]
 
+omit hp in
 theorem norm_le_one_of_isIntegral {y : E} (hy : IsIntegral D.groundField y) : ‖y‖ ≤ 1 := by
   by_contra h
   push Not at h
@@ -329,6 +336,7 @@ theorem norm_le_one_of_isIntegral {y : E} (hy : IsIntegral D.groundField y) : �
     rw [add_eq_zero_iff_eq_neg.1 hg, norm_neg]
   exact absurd this (ne_of_gt hlt)
 
+omit hp in
 theorem norm_eq_one_of_mem_relativeAlgebraicClosure {y : E} (hy : y ∈ D.relativeAlgebraicClosure) (hy0 : y ≠ 0) : ‖y‖ = 1 := by
   have h1 := D.norm_le_one_of_isIntegral (D.mem_relativeAlgebraicClosure_iff.1 hy)
   have h2 := D.norm_le_one_of_isIntegral (D.mem_relativeAlgebraicClosure_iff.1 (D.relativeAlgebraicClosure.inv_mem hy))
@@ -337,8 +345,10 @@ theorem norm_eq_one_of_mem_relativeAlgebraicClosure {y : E} (hy : y ∈ D.relati
   have : 1 ≤ ‖y‖ := by rwa [inv_le_one₀ hp0] at h2
   linarith
 
+omit [IsUltrametricDist E] hp in
 theorem groundField_le_relativeAlgebraicClosure : D.groundField ≤ D.relativeAlgebraicClosure := fun y hy => D.mem_relativeAlgebraicClosure_iff.2 (isIntegral_algebraMap (x := (⟨y, hy⟩ : D.groundField)))
 
+omit [IsUltrametricDist E] hp in
 theorem mem_relativeAlgebraicClosure_of_pow_mem {y : E} {N : ℕ} (hN : 0 < N) (h : y ^ N ∈ D.relativeAlgebraicClosure) : y ∈ D.relativeAlgebraicClosure :=
   D.mem_relativeAlgebraicClosure_iff.2 (IsIntegral.of_pow hN (D.mem_relativeAlgebraicClosure_iff.1 h))
 
@@ -400,21 +410,21 @@ theorem residuePBasis_ne_zero (i : Fin D.es) : (D.s i : E) ≠ 0 := by
     refine Finset.sum_eq_zero fun I _ => ?_
     by_cases hI : I = J
     · subst hI
-      simp only [if_true, one_pow, mul_one]
+      simp only [ite_true, one_pow, mul_one]
       refine Finset.prod_eq_zero (i := i) (Finset.mem_univ _) ?_
       simp [J, h0']
     · simp [hI, zero_pow hp.out.ne_zero])
   have := congrFun (h2.trans h1.symm) J
   simp at this
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem norm_unitGenerators (l : Fin D.d) : ‖D.W l‖ = 1 := by
   classical
   have h := D.hgauss 1 (fun _ => 1) (fun _ j => if j = l then 1 else 0) (fun _ _ => 0)
     (fun i j _ => Subsingleton.elim i j)
   simp only [Finset.univ_unique, Finset.sum_singleton, OneMemClass.coe_one, one_mul, pow_zero,
     Finset.prod_const_one, mul_one, norm_one, ciSup_const] at h
-  rwa [Finset.prod_eq_single l (fun j _ hj => by simp [hj]) (by simp), if_pos rfl, pow_one] at h
+  rwa [Finset.prod_eq_single l (fun j _ hj => by simp [hj]) (by simp), ite_eq_left rfl, pow_one] at h
 
 omit [IsUltrametricDist E] in
 theorem norm_groundPBasis (i : Fin D.es ⊕ Fin D.d) : ‖D.groundPBasis i‖ = 1 := by
@@ -454,15 +464,15 @@ theorem exists_sum_pBasis_monomial_of_mem_groundField [CharP E p] {y : E} (hy : 
     if h : ∃ I, D.extendExponent I = J then c h.choose else 0
   have hc'e : ∀ I, c' (D.extendExponent I) = c I := fun I => by
     have h : ∃ I', D.extendExponent I' = D.extendExponent I := ⟨I, rfl⟩
-    simp only [c', dif_pos h, D.extendExponent_injective h.choose_spec]
+    simp only [c', dite_eq_left h, D.extendExponent_injective h.choose_spec]
   refine ⟨c', fun J => ?_, fun J hJ => ?_, ?_⟩
   · simp only [c']; split_ifs with h
     · exact hc _
     · exact D.groundField.zero_mem
-  · simp only [c']; rw [dif_neg (fun h => hJ (by obtain ⟨I, hI⟩ := h; exact ⟨I, hI⟩))]
+  · simp only [c']; rw [dite_eq_right (fun h => hJ (by obtain ⟨I, hI⟩ := h; exact ⟨I, hI⟩))]
   · rw [hy]
     refine Fintype.sum_of_injective D.extendExponent D.extendExponent_injective _ _ (fun J hJ => ?_) (fun I => ?_)
-    · simp only [c']; rw [dif_neg (fun h => hJ (by obtain ⟨I, hI⟩ := h; exact ⟨I, hI⟩)),
+    · simp only [c']; rw [dite_eq_right (fun h => hJ (by obtain ⟨I, hI⟩ := h; exact ⟨I, hI⟩)),
         zero_pow hp.out.ne_zero, mul_zero]
     · rw [D.monomial_pBasis_extendExponent, hc'e]
 
@@ -511,7 +521,7 @@ theorem exists_isSmallMonicAt (B : Subfield E) (hB : (B : Set E) = closure (D.ge
   set G : E[X] := ∑ i : Fin (n + 1), C (f i) * X ^ (i : ℕ) with hG
   have hGeval : G.eval u = ∑ i, f i * u ^ (i : ℕ) := by simp [hG, eval_finsetSum]
   have hGcoeff : ∀ k, G.coeff k = ∑ i : Fin (n + 1), if k = (i : ℕ) then f i else 0 := fun k => by
-    simp [hG, finsetSum_coeff, coeff_C_mul_X_pow]
+    simp [hG]
   have hsmall : ‖G.eval u‖ < 1 := by
     have he : Xm * G.eval u = ∑ i, (f i * Xm - c i) * u ^ (i : ℕ) := by
       rw [hGeval, Finset.mul_sum]
@@ -532,8 +542,8 @@ theorem exists_isSmallMonicAt (B : Subfield E) (hB : (B : Set E) = closure (D.ge
     have := hfc i0; rw [h, zero_mul, sub_zero] at this; exact lt_irrefl _ this
   have hGne : G ≠ 0 := fun h => hf0 (by
     have := hGcoeff i0; rw [h, coeff_zero] at this
-    rw [this, Finset.sum_eq_single i0 (fun j _ hj => if_neg (fun h' => hj (Fin.ext h'.symm))) (by simp),
-      if_pos rfl])
+    rw [this, Finset.sum_eq_single i0 (fun j _ hj => ite_eq_right (fun h' => hj (Fin.ext h'.symm))) (by simp),
+      ite_eq_left rfl])
   have hcoefK : ∀ k, G.coeff k ∈ D.groundField := fun k => by
     rw [hGcoeff]; exact Subfield.sum_mem _ fun i _ => by split_ifs; exacts [hfK i, D.groundField.zero_mem]
   set l := G.leadingCoeff with hl
@@ -544,6 +554,7 @@ theorem exists_isSmallMonicAt (B : Subfield E) (hB : (B : Set E) = closure (D.ge
   · rw [coeff_mul_C]; exact Subfield.mul_mem _ (hcoefK k) (Subfield.inv_mem _ hlK)
   · rw [eval_mul, eval_C, norm_mul, norm_inv, hl1, inv_one, mul_one]; exact hsmall
 
+omit [IsUltrametricDist E] hp in
 theorem isSmallMonicAt_mul_inv_leadingCoeff {u : E} (G : E[X]) (hG : G ≠ 0) (hK : ∀ i, G.coeff i ∈ D.groundField) (hs : ‖G.eval u‖ < 1) :
     D.IsSmallMonicAt u (G * C G.leadingCoeff⁻¹) ∧ (G * C G.leadingCoeff⁻¹).natDegree = G.natDegree := by
   have hl0 : G.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 hG
@@ -552,11 +563,13 @@ theorem isSmallMonicAt_mul_inv_leadingCoeff {u : E} (G : E[X]) (hG : G ≠ 0) (h
   · rw [coeff_mul_C]; exact Subfield.mul_mem _ (hK k) (Subfield.inv_mem _ (hK _))
   · rw [eval_mul, eval_C, norm_mul, norm_inv, hl1, inv_one, mul_one]; exact hs
 
+omit [IsUltrametricDist E] hp in
 theorem norm_coeff_le_one {g : E[X]} (hK : ∀ i, g.coeff i ∈ D.groundField) (i : ℕ) : ‖g.coeff i‖ ≤ 1 := by
   by_cases h0 : g.coeff i = 0
   · rw [h0, norm_zero]; exact zero_le_one
   · exact le_of_eq (D.norm_eq_one_of_mem_groundField (hK i) h0)
 
+omit hp in
 theorem norm_eval_le_one {g : E[X]} (hK : ∀ i, g.coeff i ∈ D.groundField) {u : E} (hu : ‖u‖ = 1) : ‖g.eval u‖ ≤ 1 := by
   rw [eval_eq_sum_range]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
@@ -619,7 +632,7 @@ theorem norm_eval_derivative_eq_one [CharP E p] {u : E} (hu : ‖u‖ = 1) {g : 
       exact Subfield.sum_mem _ fun j _ => by split_ifs; exacts [hcK _ _, D.groundField.zero_mem]
     have hGc : (G (D.extendExponent I)).coeff n = c n (D.extendExponent I) := by
       simp only [G, finsetSum_coeff, coeff_C_mul_X_pow]
-      rw [Finset.sum_eq_single n (fun j _ hj => if_neg (Ne.symm hj)) (by simp), if_pos rfl]
+      rw [Finset.sum_eq_single n (fun j _ hj => ite_eq_right (Ne.symm hj)) (by simp), ite_eq_left rfl]
     have hGne : G (D.extendExponent I) ≠ 0 := fun h0 => hJ (by rw [← hGc, h0, coeff_zero])
     have hGdeg : (G (D.extendExponent I)).natDegree ≤ n := by
       refine natDegree_sum_le_of_forall_le _ _ fun j hj => ?_
@@ -781,7 +794,7 @@ omit [IsUltrametricDist E] in
 theorem norm_monomial_pBasis (J : Fin D.es ⊕ Fin D.d ⊕ Fin D.r → Fin p) :
     ‖monomial p D.pBasis J‖ = ‖intMonomial D.x (fun l => ((J (Sum.inr (Sum.inr l)) : ℕ) : ℤ))‖ := by
   simp only [monomial, pBasis, Fintype.prod_sum_type, Sum.elim_inl, Sum.elim_inr, norm_mul, norm_prod, norm_pow, intMonomial,
-    norm_zpow, zpow_natCast]
+    zpow_natCast]
   have h1 : ∀ i, ‖(D.s i : E)‖ = 1 := fun i => D.hκ _ (D.s i).2 (D.residuePBasis_ne_zero i)
   simp [h1, D.norm_unitGenerators]
 
@@ -936,7 +949,7 @@ theorem exists_pow_eq_of_norm_sub_one_lt_one [CompleteSpace E] [CharP E p] {N : 
     rw [hf, coeff_sub, coeff_X_pow, coeff_C]
     rcases eq_or_ne i N with rfl | h1
     · simp [hN0.ne']
-    · rw [if_neg h1, zero_sub, norm_neg]
+    · rw [ite_eq_right h1, zero_sub, norm_neg]
       split_ifs <;> simp [hv1]
   have hd : f.derivative.eval 1 = (N : E) := by simp [f, derivative_X_pow]
   obtain ⟨w, -, hw0, hw1, -, -⟩ := Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions.exists_root_of_norm_eval_lt_sq (⊤ : Subfield E) (by simp) f hfc (fun _ => trivial) 1
@@ -962,7 +975,7 @@ theorem intMonomial_nsmul_single {m : ℕ} (z : Fin m → E) (a : Fin m) (N : �
     intMonomial z ((N : ℤ) • Pi.single a 1) = z a ^ N := by
   classical
   simp only [intMonomial]
-  rw [Finset.prod_eq_single a (fun j _ hj => by simp [Pi.single_apply, hj]) (by simp)]
+  rw [Finset.prod_eq_single a (fun j _ hj => by simp [hj]) (by simp)]
   simp
 
 omit [IsUltrametricDist E] in
@@ -995,7 +1008,7 @@ theorem norm_sum_mul_intMonomial_eq_iSup {m : ℕ} (z : Fin m → E) (hz : ∀ j
   classical
   rcases Nat.eq_zero_or_pos N with rfl | hN
   · simp
-  haveI : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
+  have : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
   set g : Fin N → ℝ := fun i => ‖(f i : E)‖ * ‖intMonomial z (b i)‖ with hg
   obtain ⟨i0, -, hi0⟩ := Finset.exists_max_image Finset.univ g ⟨⟨0, hN⟩, Finset.mem_univ _⟩
   have hsup : (⨆ i, g i) = g i0 :=
@@ -1102,10 +1115,10 @@ theorem existsResidueValueBasisOfOrthogonalMonomials_of_closureEqOfImmediateSepa
   have hBC : B ≤ C := fun y hy => by
     have : y ∈ closure (D.generatedField : Set K₂) := hBL ▸ hy
     exact closure_mono hLL this
-  letI : Algebra B C := (Subfield.inclusion hBC).toAlgebra
-  haveI : IsScalarTower B C K₂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : FiniteDimensional C K₂ := Module.Finite.of_restrictScalars_finite B C K₂
-  haveI : Algebra.IsSeparable C K₂ := Algebra.isSeparable_tower_top_of_isSeparable B C K₂
+  let : Algebra B C := (Subfield.inclusion hBC).toAlgebra
+  have : IsScalarTower B C K₂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : FiniteDimensional C K₂ := Module.Finite.of_restrictScalars_finite B C K₂
+  have : Algebra.IsSeparable C K₂ := Algebra.isSeparable_tower_top_of_isSeparable B C K₂
   have himm : ∀ y : K₂, y ≠ 0 → ∃ z' ∈ L'', ‖y - z'‖ < ‖y‖ := fun y hy0 => by
     obtain ⟨c, hc⟩ := hzgen y hy0
     have hmc0 : intMonomial x'' c ≠ 0 := GaussPBasisData.intMonomial_ne_zero_of_forall_ne_zero x'' hx0 c

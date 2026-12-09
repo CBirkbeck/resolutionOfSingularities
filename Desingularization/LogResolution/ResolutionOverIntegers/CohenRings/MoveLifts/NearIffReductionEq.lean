@@ -20,10 +20,10 @@ theorem nearIffReductionEq (V : PerfectCompleteValuation p O) (n : ℕ) (S : Typ
     rw [pos_iff_ne_zero]
     exact fun h => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NearIffReductionEq.ne_zero_of_mem_logCoords V C hL hi (V.eq_zero _ h)
   have hden_in : ∀ i ∈ C.xs, untiltNorm V (j' (C.definingEquation p)) (j (C.logFactor i)) = V.v (τ₀ i) := fun i hi => by
-    rw [show C.logFactor i = C.coord i from if_pos hi]
+    rw [show C.logFactor i = C.coord i from ite_eq_left hi]
     exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NearIffReductionEq.untiltNorm_map_coord V C j hL hY hi
   have hden_out : ∀ i ∉ C.xs, untiltNorm V (j' (C.definingEquation p)) (j (C.logFactor i)) = 1 := fun i hi => by
-    rw [show C.logFactor i = 1 from if_neg hi, map_one]
+    rw [show C.logFactor i = 1 from ite_eq_right hi, map_one]
     exact hU 1 isUnit_one
   have hJ : ∀ x, untiltNorm V (j' (C.definingEquation p)) x ≤ V.v ϖ ↔
       x ∈ Ideal.span ({WittVector.teichmuller p ϖ, j' (C.definingEquation p)} : Set (WittVector p O)) :=

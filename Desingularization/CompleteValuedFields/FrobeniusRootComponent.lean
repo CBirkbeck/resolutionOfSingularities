@@ -16,6 +16,7 @@ noncomputable def frobeniusRootComponent (f : MvPowerSeries (Fin j) P) (K : Fin 
 lemma coeff_frobeniusRootComponent (f : MvPowerSeries (Fin j) P) (K : Fin j → Fin p) (J : Fin j →₀ ℕ) :
     coeff J (frobeniusRootComponent f K) = (frobeniusEquiv P p).symm (coeff (toExponent K + p • J) f) := rfl
 
+omit [PerfectRing P p] in
 lemma coeff_pow_char (g : MvPowerSeries (Fin j) P) (L : Fin j →₀ ℕ) :
     coeff L (g ^ p) = frobenius P p (coeff L (expand p (Fact.out : p.Prime).ne_zero g)) := by
   rw [← map_frobenius_expand p (Fact.out : p.Prime).ne_zero, coeff_map]
@@ -37,7 +38,7 @@ lemma eq_sum_monomial_mul_frobeniusRootComponent_pow (f : MvPowerSeries (Fin j) 
     omega
   have hI : toExponent K0 + p • Jq = I := by rw [← hIq]; exact add_tsub_cancel_of_le hK0
   rw [Finset.sum_eq_single K0]
-  · rw [coeff_monomial_mul, if_pos hK0, one_mul, coeff_pow_char, hIq, coeff_expand_smul, coeff_frobeniusRootComponent, hI]
+  · rw [coeff_monomial_mul, ite_eq_left hK0, one_mul, coeff_pow_char, hIq, coeff_expand_smul, coeff_frobeniusRootComponent, hI]
     simp
   · intro K _ hK
     rw [coeff_monomial_mul]
@@ -68,6 +69,7 @@ lemma prod_X_pow_eq_monomial (e : Fin j → ℕ) :
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, X_pow_eq, monomial_mul_monomial, one_mul]
 
+omit [Fact (Nat.Prime p)] in
 lemma toExponent_eq_sum_single (K : Fin j → Fin p) : toExponent K = ∑ m, Finsupp.single m (K m : ℕ) := by
   classical
   ext m'; simp [toExponent, Finsupp.finsetSum_apply, Finsupp.single_apply]
@@ -92,6 +94,7 @@ lemma hasBoundedCoeffs_pderiv {f : MvPowerSeries (Fin j) P} (hf : HasBoundedCoef
 noncomputable def pderivBounded (m : Fin j) (f : G.O) : G.O :=
   ⟨MvPowerSeries.pderiv (R := P) m (f : MvPowerSeries (Fin j) P), (G.O_eq _).mpr (hasBoundedCoeffs_pderiv ((G.O_eq _).mp f.2) m)⟩
 
+omit [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_frobeniusRootComponent {f : MvPowerSeries (Fin j) P} (hf : HasBoundedCoeffs f) (K : Fin j → Fin p) : HasBoundedCoeffs (frobeniusRootComponent f K) := by
   obtain ⟨C0, hC⟩ := hf
   refine ⟨max 1 C0, fun J => ?_⟩
@@ -108,9 +111,11 @@ lemma hasBoundedCoeffs_frobeniusRootComponent {f : MvPowerSeries (Fin j) P} (hf 
   · push Not at h1
     exact ((le_self_pow₀ h1.le (Fact.out : p.Prime).ne_zero).trans ht).trans (le_max_right _ _)
 
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [PerfectRing P p] in
 lemma charP_field : CharP G.E p :=
   charP_of_injective_ringHom (G.ψ.comp (algebraMap P G.O)).injective p
 
+omit [Fact (Nat.Prime p)] [CharP P p] [PerfectRing P p] in
 lemma pderivBounded_coordinate (m m' : Fin j) : pderivBounded G m (G.u m') = if m' = m then 1 else 0 := by
   apply Subtype.ext
   simp only [pderivBounded, G.u_eq]
@@ -118,6 +123,7 @@ lemma pderivBounded_coordinate (m m' : Fin j) : pderivBounded G m (G.u m') = if 
   · subst h; simp
   · simp [pderiv_X_of_ne h, h]
 
+omit [IsUltrametricDist P] in
 lemma eq_sum_prod_coordinate_pow_mul_pow (f : G.O) : f = ∑ K : Fin j → Fin p, (∏ m, G.u m ^ (K m : ℕ)) *
     (⟨frobeniusRootComponent (f : MvPowerSeries (Fin j) P) K,
       (G.O_eq _).mpr (hasBoundedCoeffs_frobeniusRootComponent ((G.O_eq _).mp f.2) K)⟩ : G.O) ^ p := by
@@ -139,7 +145,7 @@ lemma firstHasseDeriv_embedding (m : Fin j) (f : G.O) : firstHasseDeriv G.taylor
       simp only [δ, map_add, firstHasseDeriv_add, this]; abel
     · have : pderivBounded G m (x * y) = x * pderivBounded G m y + y * pderivBounded G m x :=
         Subtype.ext (by simp [pderivBounded, Derivation.leibniz, smul_eq_mul])
-      simp only [δ, map_mul, (isDerivationOver_firstHasseDeriv htc htu m).mul, RingHom.id_apply, this, map_add]; ring
+      simp only [δ, map_mul, (isDerivationOver_firstHasseDeriv htc m).mul, RingHom.id_apply, this, map_add]; ring
   have hu0 : ∀ m', δ (G.u m') = 0 := by
     classical
     intro m'

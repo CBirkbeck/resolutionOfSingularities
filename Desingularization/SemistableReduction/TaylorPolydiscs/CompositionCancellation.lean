@@ -9,6 +9,7 @@ section
 variable {j : ℕ} {K : Type u} [NormedField K] [IsUltrametricDist K]
 variable {N : ℕ} {ε ε' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K}
 
+omit [IsUltrametricDist K] in
 lemma coeff_cmp_sub_coeff_cmp_of_degree_eq (h0 : ∀ m, constantCoeff (ε m) = 0) (h0' : ∀ m, constantCoeff (ε' m) = 0)
     (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (N + 1) (ε m - ε' m)) (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K) (J : Fin j →₀ ℕ) (hJ : J.degree = N + 1) :
     coeff J (Desingularization.NonarchimedeanAnalysis.Polydisc.comp ε H) - coeff J (Desingularization.NonarchimedeanAnalysis.Polydisc.comp ε' H) =
@@ -21,9 +22,9 @@ lemma coeff_cmp_sub_coeff_cmp_of_degree_eq (h0 : ∀ m, constantCoeff (ε m) = 0
     by_cases h1 : I.degree = 1
     · obtain ⟨b0, rfl⟩ := exists_eq_single_of_degree_eq_one h1
       rw [Finset.sum_eq_single b0]
-      · rw [if_pos rfl, monoS_single, monoS_single, pow_one, pow_one, map_sub, mul_sub]
+      · rw [ite_eq_left rfl, monoS_single, monoS_single, pow_one, pow_one, map_sub, mul_sub]
       · intro b _ hb
-        rw [if_neg]
+        rw [ite_eq_right]
         intro he
         exact hb (Finsupp.single_left_injective one_ne_zero he)
       · intro h; exact absurd (Finset.mem_univ b0) h
@@ -34,21 +35,23 @@ lemma coeff_cmp_sub_coeff_cmp_of_degree_eq (h0 : ∀ m, constantCoeff (ε m) = 0
           rw [h2, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, sub_self, map_zero, mul_zero]
         · rw [(supp_monoS_and_sub_of_supp_sub h0 h0' hd I).2.2 J (by omega), mul_zero]
       · intro b _
-        rw [if_neg]
+        rw [ite_eq_right]
         rintro rfl
         exact h1 (Finsupp.degree_single b 1)
   rw [Finset.sum_congr rfl hterm, Finset.sum_comm]
   refine Finset.sum_congr rfl fun b _ => ?_
-  rw [Finset.sum_ite_eq, if_pos]
-  rw [Set.Finite.mem_toFinset, Set.mem_setOf_eq, Finsupp.degree_single, hJ]
+  rw [Finset.sum_ite_eq, ite_eq_left]
+  rw [Set.Finite.mem_toFinset, Set.mem_ofPred_eq, Finsupp.degree_single, hJ]
   omega
 
-lemma eq_of_forall_supp_sub (h0 : ∀ m, constantCoeff (ε m) = 0) (h0' : ∀ m, constantCoeff (ε' m) = 0)
+omit [IsUltrametricDist K] in
+lemma eq_of_forall_supp_sub (_ : ∀ m, constantCoeff (ε m) = 0) (_ : ∀ m, constantCoeff (ε' m) = 0)
     (h : ∀ N, ∀ m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (N + 1) (ε m - ε' m)) : ε = ε' := by
   funext m; ext J
   have := h J.degree m J (Nat.lt_succ_self _)
   rwa [map_sub, sub_eq_zero] at this
 
+omit [IsUltrametricDist K] in
 theorem eq_of_cmp_eq_of_det_ne_zero (h0 : ∀ m, constantCoeff (ε m) = 0) (h0' : ∀ m, constantCoeff (ε' m) = 0)
     (H : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K)
     (hL : (Matrix.of fun x b => coeff (Finsupp.single b 1) (H x)).det ≠ 0)

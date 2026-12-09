@@ -242,7 +242,7 @@ theorem exists_primitiveElement_far_of_finite {E : Type u} [Field E] [Algebra k 
     by_cases hρ0 : ρ = 0
     · let f : (L →ₐ[E] Ω) → ℝ≥0 := fun φ => min 1 (max (w (φ uL - u)) (w (φ vL - v)))
       have hf1 : ∀ s : Finset (L →ₐ[E] Ω), ∏ φ ∈ s, f φ ≤ 1 :=
-        fun s => Finset.prod_le_one' fun φ _ => min_le_left _ _
+        fun s => Finset.prod_le_one fun φ _ => min_le_left _ _
       refine ⟨∏ φ ∈ Finset.univ.erase L.val, f φ, ?_, hf1 _, by simp [hρ0], ?_⟩
       · exact Finset.prod_pos fun φ hφ => lt_min one_pos (hsep φ (Finset.ne_of_mem_erase hφ))
       · intro φ hφ

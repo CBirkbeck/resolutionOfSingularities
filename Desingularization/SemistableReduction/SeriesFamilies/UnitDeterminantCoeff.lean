@@ -66,7 +66,7 @@ lemma hasUnitCoeff_homogeneousForm_of_isUnitIn_det (hB : SubalgebraSpectrumPrope
   let Hb := fun i => ψ (H' i)
   have hψS : ψ S' = (∏ i, Gb i ^ D) *
       ∑ α ∈ q.support, C (IsLocalRing.residue z (c α)) * ∏ i, Hb i ^ α i := by
-    simp only [S', map_sum, map_mul, map_prod, map_pow, map_C]
+    simp only [S', map_sum, map_mul, map_prod, map_pow]
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun α hα => ?_
     have hα' : ∀ i, α i ≤ D := fun i => (MvPolynomial.monomial_le_degreeOf i hα).trans (hD i)
@@ -96,7 +96,7 @@ lemma hasUnitCoeff_homogeneousForm_of_isUnitIn_det (hB : SubalgebraSpectrumPrope
     intro h0
     have h3 : MvPolynomial.coeff α₀ qb = IsLocalRing.residue z (c α₀) := by
       simp only [qb, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-      rw [Finset.sum_ite_eq' q.support α₀, if_pos hmem]
+      rw [Finset.sum_ite_eq' q.support α₀, ite_eq_left hmem]
     have h4 : IsUnit (c α₀) := (hB.isU_iff (c α₀)).1 hα₀
     rw [h0, MvPolynomial.coeff_zero_apply] at h3
     exact (IsLocalRing.residue_ne_zero_iff_isUnit _).2 h4 h3.symm

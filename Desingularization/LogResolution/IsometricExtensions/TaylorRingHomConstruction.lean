@@ -8,9 +8,11 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] {σ : Type} [Fintype
 variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 variable (u : σ → E) (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u)
 
+omit [IsUltrametricDist E] in
 lemma eq_sum_monomial_mul_levelComponents_pow (N : ℕ) (x : E) :
     x = ∑ I, monomial u (fun m => (I m : ℕ)) * levelComponents u hu N x I ^ p ^ (N + 1) := eq_sum_boxBasis_mul_levelComponents_pow u hu N x
 
+omit [IsUltrametricDist E] in
 lemma mk_taylorPolynomial_mul (N : ℕ) (x y : E) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N (x * y)) =
       Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N x * taylorPolynomial u hu N y) := by
@@ -30,6 +32,7 @@ lemma mk_taylorPolynomial_mul (N : ℕ) (x y : E) :
       monomial_add, mul_pow]
     ring
 
+omit [IsUltrametricDist E] in
 lemma mk_taylorPolynomial_add (N : ℕ) (x y : E) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N (x + y)) =
       Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N x + taylorPolynomial u hu N y) := by
@@ -40,12 +43,14 @@ lemma mk_taylorPolynomial_add (N : ℕ) (x y : E) :
   · conv_lhs => rw [eq_sum_monomial_mul_levelComponents_pow u hu N x, eq_sum_monomial_mul_levelComponents_pow u hu N y]
     simp only [add_pow_char_pow, mul_add, Finset.sum_add_distrib]
 
+omit [IsUltrametricDist E] in
 lemma mk_taylorPolynomial_one (N : ℕ) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N 1) =
       Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) 1 := by
   rw [mk_taylorPolynomial_eq_of_eq_sum u hu N 1 (fun _ : Unit => (0 : σ → ℕ)) (fun _ => 1) (by simp [monomial])]
   simp [addXPow]
 
+omit [IsUltrametricDist E] in
 lemma mk_taylorPolynomial_pBasis (N : ℕ) (m : σ) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N (u m)) =
       Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (C (u m) + X m) := by
@@ -53,6 +58,7 @@ lemma mk_taylorPolynomial_pBasis (N : ℕ) (m : σ) :
     (by simp [monomial, Pi.single_apply])]
   simp [addXPow, Pi.single_apply]
 
+omit [Fintype σ] in
 lemma lt_pow_degree_succ_of_mem_antidiagonal {J J1 J2 : σ →₀ ℕ} (h : (J1, J2) ∈ Finset.HasAntidiagonal.antidiagonal J) :
     (∀ m, J1 m < p ^ (J.degree + 1)) ∧ ∀ m, J2 m < p ^ (J.degree + 1) := by
   have h' := Finset.HasAntidiagonal.mem_antidiagonal.1 h
@@ -83,6 +89,7 @@ noncomputable def taylorRingHom : E →+* MvPowerSeries σ E where
       coeff_taylorCoeffs u hu y J J.degree (lt_pow_degree_succ J), coeff_eq_of_mk_eq (mk_taylorPolynomial_add u hu _ x y) J (lt_pow_degree_succ J),
       map_add]
 
+omit [IsUltrametricDist E] in
 lemma taylorRingHom_apply (x : E) : taylorRingHom u hu x = taylorCoeffs u hu x := rfl
 
 end Desingularization.LogResolution.FiberSystems.TaylorLevelComponents

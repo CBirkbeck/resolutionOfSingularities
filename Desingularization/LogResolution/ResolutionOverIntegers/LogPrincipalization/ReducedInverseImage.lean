@@ -7,6 +7,7 @@ universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S' : Scheme.{u}}
   [IsIntegral S'] (M' : FunctionFieldModel S' k K)
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_stalkEquivPoint_symm (w : S') (r : M'.point w) : stalkToField M' w ((stalkEquivPoint M' w).symm r) = (r : K) :=
   congrArg Subtype.val ((stalkEquivPoint M' w).apply_symm_apply r)
 

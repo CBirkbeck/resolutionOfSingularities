@@ -50,7 +50,7 @@ theorem one_mem_weightedHomogeneousSubmodule (G : TorusGrading k Kb j) (w : Fin 
 theorem X_mem_weightedHomogeneousSubmodule (G : TorusGrading k Kb j) (w : Fin N → Fin j → ℤ) (b : Fin N) :
     (X b : MvPolynomial (Fin N) Kb) ∈ weightedHomogeneousSubmodule G w (w b) := by
   intro d
-  rw [coeff_X']
+  rw [coeff_X]
   split_ifs with h
   · subst h; simpa [monomialWeight_single] using G.one
   · exact zero_mem _

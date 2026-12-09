@@ -11,11 +11,13 @@ section
 variable {p j : ℕ} [hp : Fact p.Prime] {E : Type u} [NormedField E] [CharP E p]
   {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CharP Q p]
 
+omit [IsUltrametricDist Q] in
 lemma supp_one_of_constantCoeff_eq_zero {D : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hD : constantCoeff D = 0) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast 1 D := fun J hJ => by
   have : J = 0 := (Finsupp.degree_eq_zero_iff J).1 (by omega)
   subst this
   rw [coeff_zero_eq_constantCoeff_apply, hD]
 
+omit [IsUltrametricDist Q] in
 lemma coeff_mul_pow_pow_eq_of_degree_lt {A B₁ B₂ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hB : constantCoeff B₁ = constantCoeff B₂) (N : ℕ)
     {J : Fin j →₀ ℕ} (hJ : J.degree < p ^ N) :
     coeff J (A * B₁ ^ p ^ N) = coeff J (A * B₂ ^ p ^ N) := by
@@ -31,6 +33,7 @@ lemma coeff_mul_pow_pow_eq_of_degree_lt {A B₁ B₂ : Desingularization.Nonarch
     rw [h0, add_zero]
   rw [key B₁, key B₂, hB]
 
+omit [IsUltrametricDist Q] in
 theorem ringHom_ext_of_eq_on_orthoBasis {u : Fin j → E} (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (φ₁ φ₂ : E →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q)
     (hu' : ∀ m, φ₁ (u m) = φ₂ (u m)) (hc : ∀ x, constantCoeff (φ₁ x) = constantCoeff (φ₂ x)) :
     φ₁ = φ₂ := by

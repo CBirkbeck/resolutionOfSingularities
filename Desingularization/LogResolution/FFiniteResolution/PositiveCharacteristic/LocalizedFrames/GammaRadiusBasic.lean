@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_self {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k K} (h : IsNormalSeparatedVariety X) : IsOpenIn X X := by
   obtain ⟨⟨s, -, -, hch, hX⟩, -⟩ := h
   refine ⟨le_rfl, fun R hR => ?_⟩
@@ -20,6 +21,7 @@ theorem isOpenIn_self {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace 
   rw [hX]
   exact Set.subset_biUnion_of_mem hB
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_integralClosureIdeal (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) (A : LocalizedFrame k) {I : IdealSheaf k A.K} (hI : A.IsStable I) :
     A.IsStable (BirationalSubalgebras.integralClosureIdeal I) ∧ BallFamilies.IsStrictlyStable A.c A.space (BirationalSubalgebras.integralClosureIdeal I) := by
   have hInv : BallFamilies.IsStable A.c A.space I := ⟨hI.1.1, hI.1.2.1, hI.2⟩
@@ -34,18 +36,21 @@ variable (C : OrderCalculus k) (A : LocalizedFrame k) {s J : IdealSheaf k A.K} (
   (hw : w ∈ A.F.tube A.space) (hg : IsLogRegularAtCenter A.F s w)
 include C hs hJ hw hg
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballSup_one_pos : 0 < ballSup A.F s J 1 w := by
   obtain ⟨hD0, hpos, -, hDle, -⟩ := (C.num _ _ _ _ _ hs hJ w hw).2 hg
   have := hDle 0
   rw [hD0] at this
   linarith
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem maxDerivNorm_pos (n : ℕ) : 0 < maxDerivNorm A.F s J n w := by
   obtain ⟨hD0, hpos, hmono, -⟩ := (C.num _ _ _ _ _ hs hJ w hw).2 hg
   have : maxDerivNorm A.F s J 0 w ≤ maxDerivNorm A.F s J n w := hmono (Nat.zero_le n)
   rw [hD0] at this
   linarith
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem maxDerivNorm_div_ballSup_mem_Icc : ∀ n, 0 ≤ maxDerivNorm A.F s J n w / ballSup A.F s J 1 w ∧ maxDerivNorm A.F s J n w / ballSup A.F s J 1 w ≤ 1 := by
   intro n
   have hB := ballSup_one_pos C A hs hJ hw hg
@@ -53,6 +58,7 @@ theorem maxDerivNorm_div_ballSup_mem_Icc : ∀ n, 0 ≤ maxDerivNorm A.F s J n w
   obtain ⟨-, -, -, hDle, -⟩ := (C.num _ _ _ _ _ hs hJ w hw).2 hg
   exact ⟨div_nonneg hD.le hB.le, (div_le_one hB).2 (hDle n)⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem maxDerivNorm_eq_ballSup_one_iff (ν : ℕ) : maxDerivNorm A.F s J ν w = ballSup A.F s J 1 w ↔
     ∀ r : ℝ, 0 ≤ r → r ≤ 1 → ballSup A.F s J 1 w * r ^ ν ≤ ballSup A.F s J r w := by
   have hB := ballSup_one_pos C A hs hJ hw hg
@@ -90,6 +96,7 @@ theorem maxDerivNorm_eq_ballSup_one_iff (ν : ℕ) : maxDerivNorm A.F s J ν w =
         exact mul_lt_of_lt_one_right (mul_pos hB (pow_pos hr0 ν)) hr1
       nlinarith [mul_le_mul_of_nonneg_left h2 hB.le]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem gaussNorm_div_ballSup_eq (r : ℝ) (h0 : 0 ≤ r) (h1 : r ≤ 1) :
     CubeVariables.GaussNormRadii.gaussNorm (fun n => maxDerivNorm A.F s J n w / ballSup A.F s J 1 w) r = ballSup A.F s J r w / ballSup A.F s J 1 w := by
   have hB := ballSup_one_pos C A hs hJ hw hg
@@ -111,6 +118,7 @@ variable (C : OrderCalculus k) (A : LocalizedFrame k) {s : IdealSheaf k A.K} (hs
   (hw : w ∈ A.F.tube A.space) (hg : IsLogRegularAtCenter A.F s w)
 include C hs hw hg
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem gammaRadius_spec {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) (ν : ℕ) (hν : 1 ≤ ν)
     (hord : maxDerivNorm A.F s J ν w = ballSup A.F s J 1 w) :
     0 < gammaRadius A s J ν w ∧ gammaRadius A s J ν w ≤ 1 ∧ ballSup A.F s J (gammaRadius A s J ν w) w = gammaRadius A s J ν w ^ ν * ballSup A.F s J 1 w ∧
@@ -135,6 +143,7 @@ theorem gammaRadius_spec {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.sp
   · intro r hr0 hr1
     rw [← h6 r hr0 hr1, gaussNorm_div_ballSup_eq C A hs hJ hw hg r hr0.le hr1, div_le_iff₀ hB, mul_comm (r ^ ν)]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem maxDerivNorm_eq_ballSup_congr {J J' : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) (hJ' : A.F.IsAdmissibleIdeal A.space J')
     (hB : ∀ r : ℝ, 0 ≤ r → r ≤ 1 → ballSup A.F s J r w = ballSup A.F s J' r w) (ν : ℕ) :
     maxDerivNorm A.F s J ν w = ballSup A.F s J 1 w ↔ maxDerivNorm A.F s J' ν w = ballSup A.F s J' 1 w := by
@@ -142,6 +151,7 @@ theorem maxDerivNorm_eq_ballSup_congr {J J' : IdealSheaf k A.K} (hJ : A.F.IsAdmi
   refine forall_congr' fun r => forall_congr' fun h0 => forall_congr' fun h1 => ?_
   rw [hB r h0 h1, hB 1 zero_le_one le_rfl]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem gammaRadius_eq_of_ballSup_eq_of_maxDerivNorm_eq {J J' : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) (hJ' : A.F.IsAdmissibleIdeal A.space J')
     (hB : ∀ r : ℝ, 0 ≤ r → r ≤ 1 → ballSup A.F s J r w = ballSup A.F s J' r w) (ν : ℕ) (hν : 1 ≤ ν)
     (hord : maxDerivNorm A.F s J ν w = ballSup A.F s J 1 w) :
@@ -157,6 +167,7 @@ theorem gammaRadius_eq_of_ballSup_eq_of_maxDerivNorm_eq {J J' : IdealSheaf k A.K
     rw [← hB _ a1.le a2, ← hB 1 zero_le_one le_rfl]
     exact (a5 _ a1 a2).2 le_rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballSup_integralClosureIdeal (L : CommutativeAlgebraHypotheses k) {I : IdealSheaf k A.K} (hI : A.F.IsAdmissibleIdeal A.space I) (hI' : A.F.IsAdmissibleIdeal A.space (BirationalSubalgebras.integralClosureIdeal I))
     (r : ℝ) (h0 : 0 ≤ r) (h1 : r ≤ 1) : ballSup A.F s (BirationalSubalgebras.integralClosureIdeal I) r w = ballSup A.F s I r w := by
   obtain ⟨R, hR, hgood⟩ := hg

@@ -9,6 +9,7 @@ universe u
 namespace TaylorCoeffSpan
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {K : Type u} [Field K] [Algebra k K]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem coeff_mem_spanIn_of_isTaylor (L : LocalAlgebraInputs k) (FC : FamilyResults k) {j : ℕ} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) {J : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K}
     (hpt : IsPoint R) (hπ : Desingularization.LogRegularModels.pullback F.X F.π R ⊆ R) (c : Desingularization.LogRegularModels.LogCoordinates R (Desingularization.LogRegularModels.pullback F.X F.π R))
     (τ : K →ₐ[k] MvPowerSeries (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) K) (h0 : ∀ f, constantCoeff (τ f) = f)
@@ -23,6 +24,7 @@ theorem coeff_mem_spanIn_of_isTaylor (L : LocalAlgebraInputs k) (FC : FamilyResu
   rintro x ⟨e, he, rfl⟩
   exact ⟨f, hf, e, he, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem taylorMapComputesDerivNormAndBallSup_of_familyResults (L : LocalAlgebraInputs k) (FC : FamilyResults k) : TaylorMapComputesDerivNormAndBallSup k := by
   intro K _ _ j F s J hs hJ w hw R hR c τ h0 hT
   obtain ⟨huniq, hpt, hπ, hJR⟩ := isModelCenter_unique_isPoint_pullback_subset L F hs hJ hw hR
@@ -75,6 +77,7 @@ end TaylorCoeffSpan
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem taylorMapComputesDerivNormAndBallSup_of_localAlgebraInputs (L : LocalAlgebraInputs k) (FC : FamilyResults k) : TaylorMapComputesDerivNormAndBallSup k := TaylorCoeffSpan.taylorMapComputesDerivNormAndBallSup_of_familyResults L FC
 
 end Desingularization.SemistableReduction.Cubes

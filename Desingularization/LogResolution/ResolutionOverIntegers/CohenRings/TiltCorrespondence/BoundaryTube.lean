@@ -30,6 +30,7 @@ variable (V : PerfectCompleteValuation p O) {Λ kb : Type u} [CommRing Λ] [IsLo
   {m : ℕ} {t : Fin m → Λ} {jj : ℕ} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPairWithChartBasis V Λ K kb Kb t jj)
   {red₀ : Λ →+* kb} {e₀ : ℕ} {s₀ : Fin e₀ → Λ} {φ : Λ →+* Λ}
 
+omit [FaithfulSMul kb Kb] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_isChartLift_of_mem_boundaryTube (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p kb red₀ s₀ t φ) (hAC : MonicPolynomialsHaveRoots V) (hLU : ExistsChartLiftOfUntiltPoint V Λ K kb Kb hB)
     (hBa : ChartAxioms Λ) (hVa : VarietyProperties Λ) (hI : IdealSheafProperties Λ)
     {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} (hD : D ∈ T.ch) {w : LocalSeminorm Λ K} (hw : w ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube T.F (spec D.R))
@@ -42,6 +43,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rw [← hP.2]; exact h0
   · rw [← hP.2]; exact hlt
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_isChartForm_of_mem_boundaryTube (hB : ChartAxioms kb) (hVa : VarietyProperties kb) (hI : IdealSheafProperties kb) (hChartFormOfTilt : ExistsChartFormOfTiltPoint V Λ K kb Kb)
     {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} (hD : D ∈ T.ch) {w : LocalSeminorm kb Kb} (hw : w ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube T.Fb (spec D.Rb))
     {τP : TiltPoint V kb Kb} (hP : τP.LiesOver w) : ∃ τ, D.IsChartForm V τP τ := by
@@ -51,6 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact hChartFormOfTilt T.red D τP (T.compat D hD) hsub (fun x => by rw [← hP.2]; exact h1 _ x.2)
     (by rw [← hP.2]; exact h0) (by rw [← hP.2]; exact hlt)
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul kb Kb] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_mem_boundaryTube_of_isChartLift (hB : ChartAxioms Λ) (hVa : VarietyProperties Λ) (hI : IdealSheafProperties Λ) (hP : ValuativePointProperties Λ) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb}
     (hD : D ∈ T.ch) {P : UntiltPoint V Λ K t} {j : D.S →+* WittVector p O} (h : D.IsChartLift V P j) :
     ∃ (P' : UntiltPoint V Λ K t) (w : LocalSeminorm Λ K), D.IsChartLift V P' j ∧ P'.LiesOver w ∧ w ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube T.F (spec D.R) := by
@@ -64,6 +67,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rw [hw.2, hpi.1]; exact hpi.2.1
   · rw [hw.2, hpi.1]; exact hpi.2.2
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_mem_boundaryTube_of_isChartForm (hB : ChartAxioms kb) (hVa : VarietyProperties kb) (hI : IdealSheafProperties kb) (hP : ValuativePointProperties kb) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb}
     (hD : D ∈ T.ch) {τP : TiltPoint V kb Kb} {τ : D.S →+* O} (h : D.IsChartForm V τP τ) :
     ∃ (τP' : TiltPoint V kb Kb) (w : LocalSeminorm kb Kb), D.IsChartForm V τP' τ ∧ τP'.LiesOver w ∧
@@ -82,6 +86,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact_mod_cast (pos_iff_ne_zero.2 (fun h0 => htp.1 (V.eq_zero _ h0)))
   · rw [hw.2, seminorm_tiltUniformizer_of_isChartForm V D τP' τ h']; exact_mod_cast htp.2
 
+omit [FaithfulSMul kb Kb] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_untiltPoint_liesOver_of_mem_boundaryTube (hBd : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p kb red₀ s₀ t φ) (hAC : MonicPolynomialsHaveRoots V) (hF1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundedSeminormsArePullbacks V kb)
     (hOf : SeminormPointLiftsToUntiltPoint Λ t kb p) (hB : ChartAxioms Λ) (hVa : VarietyProperties Λ) (hI : IdealSheafProperties Λ)
     {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} (hD : D ∈ T.ch) {w : LocalSeminorm Λ K} (hw : w ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube T.F (spec D.R)) :
@@ -109,8 +114,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact hsmall _ zi hzi
   exact hOf K O V hAC hF1 jj T.F hFp w ⟨hwX, hπ, R, hAX hRs, hc⟩ (hsmall _ z hz) hwt
 
+omit [CharP kb p] [FaithfulSMul kb Kb] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.tiltPoint_seminorm_nonneg (τP : TiltPoint V kb Kb) (b : Kb) : 0 ≤ τP.seminorm b := by
   unfold TiltPoint.seminorm; split_ifs <;> simp
+omit [IsLocalRing Λ] [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.untiltPoint_seminorm_nonneg (P : UntiltPoint V Λ K t) (b : K) : 0 ≤ P.seminorm b := by
   unfold UntiltPoint.seminorm; split_ifs <;> simp
 
@@ -163,6 +170,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     ⟨(T.chRb D hD).2.1 hRbs, wb, hov, hcb⟩).1 (hsub hRs)
   exact ⟨hwX, hπ, Rb, ⟨hRbO, hRbb⟩, hcb⟩
 
+omit [FaithfulSMul Λ K] [FaithfulSMul kb Kb] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.boundaryMonomial_pow_le_and_pos_of_isChartForm (hBd : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p kb red₀ s₀ t φ) (hAC : MonicPolynomialsHaveRoots V)
     (hTL : ∀ (n : ℕ) (S : Type u) [CommRing S], ExistsUniqueTeichmullerLift (p := p) (O := O) n S)
     (hTeichmullerLiftIsChartLift : ∀ (n : ℕ) (S : Type u) [CommRing S], TeichmullerLiftIsChartLift V n S)
@@ -179,6 +187,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have htp : IsTiltPoint V D.C τ := h.2.1
   exact_mod_cast (pos_iff_ne_zero.2 (fun h0 => htp.1 (V.eq_zero _ h0)))
 
+omit [IsLocalRing Λ] [CharP kb p] [FaithfulSMul Λ K] [FaithfulSMul kb Kb] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.uniformizer_pow_le_and_pos_of_isChartLift (G : UntiltPoint V Λ K t → ℝ) (M : ℕ) (hPi : ∀ P r, T.IsUniformizerNorm P r → r ^ M ≤ G P ∧ G P ≤ 1)
     {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} (hD : D ∈ T.ch) {P : UntiltPoint V Λ K t} {j : D.S →+* WittVector p O}
     (h : D.IsChartLift V P j) : P.seminorm ((D.πR : D.R) : K) ^ M ≤ G P ∧ 0 < G P := by

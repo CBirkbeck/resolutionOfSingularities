@@ -5,7 +5,7 @@ open scoped Pointwise
 universe u
 variable (k : Type u) [CommRing k]
 
-theorem isCoherentIdeal_mul_add_pow_radical (hB : SpecAxioms k) (hG : TorusGradingAxioms k) (hV : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : PointSpace k K}
+theorem isCoherentIdeal_mul_add_pow_radical (hB : SpecAxioms k) (_ : TorusGradingAxioms k) (_ : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : PointSpace k K}
     {I J : IdealSheaf k K}, IsCoherentIdeal W I → IsCoherentIdeal W J →
     IsCoherentIdeal W (idealMul I J) ∧ IsCoherentIdeal W (idealAdd I J) ∧ (∀ n, IsCoherentIdeal W (idealPow I n)) ∧ IsCoherentIdeal W (radicalIdeal I) ∧ IsCoherentIdeal W unitIdeal := by
   intro K _ _ W I J hI hJ
@@ -26,7 +26,7 @@ theorem isCoherentIdeal_mul_add_pow_radical (hB : SpecAxioms k) (hG : TorusGradi
   · exact ⟨{1}, Set.finite_singleton 1, Set.singleton_subset_iff.2 (one_mem A), ⟨1, rfl, one_ne_zero⟩,
       fun R _ => (spanIn_one R).symm⟩
 
-theorem isHomogeneousIdeal_mul_add_pow_radical (hB : SpecAxioms k) (hG : TorusGradingAxioms k) (hV : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {j}
+theorem isHomogeneousIdeal_mul_add_pow_radical (hB : SpecAxioms k) (hG : TorusGradingAxioms k) (_ : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {j}
     {G : TorusGrading k K j} {W : PointSpace k K} {I J : IdealSheaf k K},
     IsCoherentIdeal W I → G.IsHomogeneousIdeal W I → G.IsHomogeneousIdeal W J → G.IsHomogeneousIdeal W (idealMul I J) ∧ G.IsHomogeneousIdeal W (idealAdd I J) ∧ (∀ n, G.IsHomogeneousIdeal W (idealPow I n)) ∧
     G.IsHomogeneousIdeal W (radicalIdeal I) ∧ G.IsHomogeneousIdeal W unitIdeal := by
@@ -52,7 +52,7 @@ theorem isHomogeneousIdeal_mul_add_pow_radical (hB : SpecAxioms k) (hG : TorusGr
   · exact ⟨{1}, Set.singleton_subset_iff.2 (one_mem A), fun f hf => ⟨0, (Set.mem_singleton_iff.1 hf) ▸ G.one⟩,
       fun R _ => (spanIn_one R).symm⟩
 
-theorem isCosupportedIn_mul_add_pow_radical (hB : SpecAxioms k) (hG : TorusGradingAxioms k) (hV : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : PointSpace k K}
+theorem isCosupportedIn_mul_add_pow_radical (_ : SpecAxioms k) (_ : TorusGradingAxioms k) (_ : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : PointSpace k K}
     {I J π : IdealSheaf k K}, IsOpenSubspace W W → IsCoherentIdeal W I → IsCoherentIdeal W J →
     IsCosupportedIn W I π → (IsCosupportedIn W J π → IsCosupportedIn W (idealMul I J) π) ∧ IsCosupportedIn W (idealAdd I J) π ∧ IsCosupportedIn W (idealAdd J I) π ∧
     (∀ n, IsCosupportedIn W (idealPow I n) π) ∧ IsCosupportedIn W (radicalIdeal I) π ∧ IsCosupportedIn W I I := by
@@ -75,7 +75,7 @@ theorem isCosupportedIn_mul_add_pow_radical (hB : SpecAxioms k) (hG : TorusGradi
   · exact (hc R hR).trans (subset_radicalIn fun x hx => hx.1)
   · exact subset_radicalIn (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.ChartGrading.subset_of_isCoherentIdeal hW hI hR)
 
-theorem exists_idealPow_subset_of_isCosupportedIn (hB : SpecAxioms k) (hG : TorusGradingAxioms k) (hV : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : PointSpace k K}
+theorem exists_idealPow_subset_of_isCosupportedIn (hB : SpecAxioms k) (_ : TorusGradingAxioms k) (_ : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : PointSpace k K}
     {J π : IdealSheaf k K}, IsNormalVariety W → IsCoherentIdeal W J → IsCoherentIdeal W π →
     IsCosupportedIn W J π → ∃ M₀ : ℕ, ∀ M ≥ M₀, ∀ R ∈ W, idealPow π M R ⊆ J R := by
   intro K _ _ W J π hWv hJ hπ hc
@@ -94,7 +94,7 @@ theorem exists_idealPow_subset_of_isCosupportedIn (hB : SpecAxioms k) (hG : Toru
   obtain ⟨A, hA, hRA⟩ := Set.mem_iUnion₂.1 hR
   exact hN A hA M ((Finset.le_sup (hsf.mem_toFinset.2 hA)).trans hM) R hRA
 
-theorem isOpenSubspace_setOf_one_mem (hB : SpecAxioms k) (hG : TorusGradingAxioms k) (hV : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : PointSpace k K}
+theorem isOpenSubspace_setOf_one_mem (hB : SpecAxioms k) (hG : TorusGradingAxioms k) (_ : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : PointSpace k K}
     {J : IdealSheaf k K}, IsOpenSubspace W W → IsCoherentIdeal W J →
     IsOpenSubspace {R ∈ W | (1 : K) ∈ J R} W ∧ IsOpenSubspace {R ∈ W | IsPrincipalAt J R} W ∧
     ∀ {j} (G : TorusGrading k K j), G.IsCoveredByHomogeneousCharts W → G.IsHomogeneousIdeal W J → G.IsCoveredByHomogeneousCharts {R ∈ W | (1 : K) ∈ J R} := by
@@ -140,7 +140,7 @@ theorem isOpenSubspace_setOf_one_mem (hB : SpecAxioms k) (hG : TorusGradingAxiom
         (spanIn_subset_spanIn_of_le_of_subset ((le_away A h).trans hle) (subset_spanIn _ _) hhS)
     exact ⟨_, c1, isHomogeneous_away hG hGA hhom, c2, c3⟩
 
-theorem isOpenSubspace_setOf_ideal_subset (hB : SpecAxioms k) (hG : TorusGradingAxioms k) (hV : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : PointSpace k K}
+theorem isOpenSubspace_setOf_ideal_subset (hB : SpecAxioms k) (hG : TorusGradingAxioms k) (_ : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : PointSpace k K}
     {I J : IdealSheaf k K}, IsOpenSubspace W W → IsCoherentIdeal W I → IsCoherentIdeal W J →
     IsOpenSubspace {R ∈ W | I R ⊆ J R} W ∧
     ∀ {j} (G : TorusGrading k K j), G.IsCoveredByHomogeneousCharts W → G.IsHomogeneousIdeal W I → G.IsHomogeneousIdeal W J → G.IsCoveredByHomogeneousCharts {R ∈ W | I R ⊆ J R} := by
@@ -212,7 +212,7 @@ theorem isCoherentIdeal_compl_of_isOpenSubspace (hB : SpecAxioms k) (hG : TorusG
       (fun x (hx : x ∈ {h | h ∈ A ∧ IsHomogeneous G h ∧ spec (away A h) ⊆ V}) => ⟨hx.1, hx.2.2⟩) hcov hR).trans ((radicalIn_spanIn_eq_of_mem_spec hB hR hTA).trans
       ((congrArg (spanIn R) (radicalIn_eq_spanIn_homogeneous hG hGA hTA hTh)).trans (spanIn_spanIn_of_le (le_of_mem_spec hR) _)))
 
-theorem isCoherentIdeal_pointClosure_and_isOpenSubspace_compl (hB : SpecAxioms k) (hG : TorusGradingAxioms k) (hV : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : PointSpace k K} {ξ},
+theorem isCoherentIdeal_pointClosure_and_isOpenSubspace_compl (hB : SpecAxioms k) (_ : TorusGradingAxioms k) (hV : NormalVarietyAxioms k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : PointSpace k K} {ξ},
     IsNormalVariety W → ξ ∈ W → ξ ≠ ⊤ →
     IsCoherentIdeal W (fun R => {f | f ∈ R ∧ (R ≤ ξ → f ∈ nonUnitsIn ξ)}) ∧ IsOpenSubspace {R ∈ W | ¬ R ≤ ξ} W := by
   intro K _ _ W ξ hW hξW hne

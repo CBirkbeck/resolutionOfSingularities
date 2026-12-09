@@ -5,16 +5,20 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem toFun_zero (w : LocalSeminorm k K) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_toFun_ne_zero {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) (h : w.v x ≠ 0) : IsUnitIn w.R x := by
   by_contra hn
   exact h ((w.supp x hx).2 hn)
 
+omit [FaithfulSMul k K] in
 theorem toFun_mul_toFun_inv {w : LocalSeminorm k K} {x : K} (hx : IsUnitIn w.R x) : w.v x * w.v x⁻¹ = 1 := by
   rw [← w.mul _ hx.1 _ hx.2.2, mul_inv_cancel₀ hx.2.1, w.one]
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_point (w : LocalSeminorm k K) : IsLocalSubalgebra w.R := by
   intro x hx
   by_contra h
@@ -26,6 +30,7 @@ theorem isLocalSubalgebra_point (w : LocalSeminorm k K) : IsLocalSubalgebra w.R 
   rw [add_sub_cancel, w.one, h1, h2, max_self] at this
   linarith
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_isCentredAt {w : LocalSeminorm k K} {R : Subalgebra k K} (hc : w.IsCentredAt R) : IsLocalSubalgebra R := by
   intro x hx
   by_contra h
@@ -53,6 +58,7 @@ def centerPrime (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A ≤ w.R) (h
     have ha' : w.v (a : K) < 1 := ha
     nlinarith [w.nonneg (c : K), w.nonneg (a : K)]
 
+omit [FaithfulSMul k K] in
 theorem centerPrime_isPrime (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A ≤ w.R) (h1 : ∀ f ∈ A, w.v f ≤ 1) :
     (centerPrime w A hA h1).IsPrime := by
   refine Ideal.isPrime_iff.2 ⟨?_, ?_⟩
@@ -70,6 +76,7 @@ theorem centerPrime_isPrime (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A
     rw [e] at hab'
     nlinarith
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_spec_isCentredAt {w : LocalSeminorm k K} {A : Subalgebra k K} (hA : A ≤ w.R) (h1 : ∀ f ∈ A, w.v f ≤ 1) :
     ∃ R ∈ spec A, w.IsCentredAt R := by
   set p := centerPrime w A hA h1
@@ -116,6 +123,7 @@ def integers (w : LocalSeminorm k K) : Subalgebra k K where
     exact ⟨add_mem ha hb, (w.add _ ha _ hb).trans (max_le ha' hb')⟩
   algebraMap_mem' := fun c => ⟨w.R.algebraMap_mem c, w.triv c⟩
 
+omit [FaithfulSMul k K] in
 theorem toFun_eq_one_of_isUnit {w : LocalSeminorm k K} {f : K} (hf : f ∈ integers w) (hu : IsUnit (⟨f, hf⟩ : (integers w).toSubring)) :
     w.v f = 1 := by
   obtain ⟨g, hg⟩ := isUnit_iff_exists_inv.1 hu
@@ -124,6 +132,7 @@ theorem toFun_eq_one_of_isUnit {w : LocalSeminorm k K} {f : K} (hf : f ∈ integ
   rw [e, w.one] at this
   nlinarith [hf.2, g.2.2, w.nonneg f, w.nonneg (g : K)]
 
+omit [FaithfulSMul k K] in
 theorem isUnit_of_toFun_eq_one {w : LocalSeminorm k K} {f : K} (hf : f ∈ integers w) (h1 : w.v f = 1) :
     IsUnit (⟨f, hf⟩ : (integers w).toSubring) := by
   have hu : IsUnitIn w.R f := isUnitIn_of_toFun_ne_zero hf.1 (by rw [h1]; norm_num)
@@ -149,6 +158,7 @@ instance instIsLocalRingIntegers (w : LocalSeminorm k K) : IsLocalRing (integers
       · linarith [hf'.2]
     exact isUnit_of_toFun_eq_one hf' h1
 
+omit [FaithfulSMul k K] in
 theorem exists_isValuationSubalgebra_dominates (w : LocalSeminorm k K) : ∃ O, IsValuationSubalgebra O ∧ ∀ R, w.IsCentredAt R → Dominates O R := by
   obtain ⟨B, hB⟩ := (LocalSubring.mk (integers w).toSubring).exists_le_valuationSubring
   obtain ⟨h, hl⟩ := hB
@@ -166,6 +176,7 @@ theorem exists_isValuationSubalgebra_dominates (w : LocalSeminorm k K) : ∃ O, 
   have := toFun_eq_one_of_isUnit hfo (hl.map_nonunit _ hU)
   linarith
 
+omit [FaithfulSMul k K] in
 theorem eq_of_isCentredAt {W : PointSpace k K} {w : LocalSeminorm k K} {R R' : Subalgebra k K} (hW : IsNormalVariety W) (hR : R ∈ W)
     (hR' : R' ∈ W) (c : w.IsCentredAt R) (c' : w.IsCentredAt R') : R = R' := by
   obtain ⟨O, hO, hd⟩ := exists_isValuationSubalgebra_dominates w

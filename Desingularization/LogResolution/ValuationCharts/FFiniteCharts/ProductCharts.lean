@@ -3,9 +3,9 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 
@@ -31,7 +31,7 @@ theorem existsChartAdjoinGaussUnits : ExistsChartAdjoinGaussUnits k Ω w := by
   exact existsChartAdjoinGaussUnits_of_valuation_algebraMap_eq_one hw hk
 
 theorem exists_productChart_numParamCoords_eq (K : IntermediateField k Ω) (C : ValuationChart w K) (a : Ω) (hG : IsGaussVariable w K a)
-    (S : Finset (Option (Fin C.r) → ℤ)) : ∃ C' : ValuationChart w (K ⊔ k⟮a⟯), C'.c = C.c ∧ IsProductChart C a C' ∧
+    (S : Finset (Option (Fin C.r) → ℤ)) : ∃ C' : ValuationChart w (K ⊔ k⟮a⟯), C'.c = C.c ∧ IsProductChart' C a C' ∧
       (∀ κ, C.IsCenterOfFiniteType κ → C'.IsCenterOfFiniteType κ) ∧ ∀ n ∈ S, C'.IsAdaptedMonomial (laurentMonomial (fun o => Option.elim o a C.x) n) := by
   have hw := valuation_algebraMap_eq_one (w := w) p hk
   obtain rfl := LogJacobian.eq_ringExpChar_of_charP (Ω := Ω) p
@@ -55,7 +55,7 @@ theorem gaussAdjoinPreserves : GaussAdjoinPreserves k Ω w := by
   exact ⟨C', h1, h2, h3⟩
 
 theorem isThick_iff_isThick_adjoin_of_isGaussTuple {κ : Subfield Ω} {K : IntermediateField k Ω} (h : IsFinGenOverGround κ w K) {N : ℕ} {a : Fin N → Ω}
-    (hG : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple w K a) : IsThick w K ↔ IsThick w (K ⊔ adjoin k (Set.range a)) := by
+    (hG : Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsGaussTuple w K a) : IsThick w K ↔ IsThick w (K ⊔ adjoin k (Set.range a)) := by
   obtain rfl := LogJacobian.eq_ringExpChar_of_charP (Ω := Ω) p
   exact isThick_iff_of_isGaussTuple hk h hG rfl
 
@@ -72,4 +72,4 @@ theorem numParamCoords_eq_of_isCenterOfFiniteType {κ : Subfield Ω} {K : Interm
   rw [(trdeg_eq_numCoords_add_residueTrdeg p hk C hC (fieldOverGround hK) fun _ => mem_fieldOverGround hK).2.2,
     (trdeg_eq_numCoords_add_residueTrdeg p hk C' hC' (fieldOverGround hK) fun _ => mem_fieldOverGround hK).2.2]
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts
