@@ -76,7 +76,6 @@ theorem trdeg_finite_of_fg_fractionField (A : Subalgebra k L) (hfrac : ∀ x : L
 
 variable [Desingularization.PerfectBaseField k]
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem ringKrullDim_add_trdeg_residueField (S : Subalgebra k L) [IsLocalRing S] [Algebra.EssFiniteType k S] [IsFractionRing S L] (n : ℕ)
     (hn : Algebra.trdeg k L = n) :
     ∃ h d : ℕ, ringKrullDim S = h ∧ Algebra.trdeg k (ResidueField S) = d ∧ h + d = n := by

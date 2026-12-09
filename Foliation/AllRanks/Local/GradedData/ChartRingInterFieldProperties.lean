@@ -16,7 +16,6 @@ variable {k E : Type u} [Field k] [CharZero k] [Field E] [Algebra k E] {R : Suba
 include hPm
 
 set_option maxHeartbeats 800000 in
-set_option synthInstance.maxHeartbeats 400000 in
 theorem chartRingInterField_spec_of_localIndEtale (P : Subalgebra k E) [IsRegularLocalRing P] [IsIntegrallyClosed P] (hPR : P ≤ R)
     {N : ℕ} (z : Fin N → E) (hzP : ∀ j, z j ∈ P) (hzPm : ∀ j, z j ∈ Pm)
     (hPmax : ∀ x : P, (x : E) ∈ Pm → x ∈ Ideal.span {y : P | ∃ j, (y : E) = z j})
@@ -221,13 +220,13 @@ theorem chartRingInterField_spec_of_localIndEtale (P : Subalgebra k E) [IsRegula
     letI iSR : Algebra (chartRingInterField R Kt) R := (Subalgebra.inclusion hSR).toRingHom.toAlgebra
     have hf : (algebraMap (subalgebraInterField RP Kt') RP).FaithfullyFlat := RingHom.faithfullyFlat_algebraMap_iff.2 hFF
     have hg : algebraMap (chartRingInterField R Kt) R =
-        (eR : RP →+* R).comp ((algebraMap (subalgebraInterField RP Kt') RP).comp (eS.symm : chartRingInterField R Kt →+* subalgebraInterField RP Kt')) :=
+        (eR : RP →+* R).comp ((algebraMap (subalgebraInterField RP Kt') RP).comp ((@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul eS).symm : chartRingInterField R Kt →+* subalgebraInterField RP Kt')) :=
       RingHom.ext fun _ => rfl
-    have h1 : ((algebraMap (subalgebraInterField RP Kt') RP).comp (eS.symm : chartRingInterField R Kt →+* subalgebraInterField RP Kt')).FaithfullyFlat :=
+    have h1 : ((algebraMap (subalgebraInterField RP Kt') RP).comp ((@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul eS).symm : chartRingInterField R Kt →+* subalgebraInterField RP Kt')).FaithfullyFlat :=
       RingHom.FaithfullyFlat.stableUnderComposition _ _
-        (RingHom.FaithfullyFlat.of_bijective eS.symm.bijective) hf
+        (RingHom.FaithfullyFlat.of_bijective (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul eS).symm.bijective) hf
     have h2 : ((eR : RP →+* R).comp ((algebraMap (subalgebraInterField RP Kt') RP).comp
-        (eS.symm : chartRingInterField R Kt →+* subalgebraInterField RP Kt'))).FaithfullyFlat :=
+        ((@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul eS).symm : chartRingInterField R Kt →+* subalgebraInterField RP Kt'))).FaithfullyFlat :=
       RingHom.FaithfullyFlat.stableUnderComposition _ _ h1 (RingHom.FaithfullyFlat.of_bijective eR.bijective)
     rw [← hg] at h2
     exact RingHom.faithfullyFlat_algebraMap_iff.1 h2

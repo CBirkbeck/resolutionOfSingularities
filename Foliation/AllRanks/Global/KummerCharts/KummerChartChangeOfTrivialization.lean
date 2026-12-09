@@ -8,7 +8,6 @@ universe u
 
 section Core
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem etale_adjoin_roots_of_isUnit {R L : Type u} [CommRing R] [IsDomain R] [IsIntegrallyClosed R] [Field L] [Algebra R L]
     (hinj : Function.Injective (algebraMap R L)) (hunit : ∀ n : ℕ, 0 < n → IsUnit (n : R))
     (S : Finset L) (hS : ∀ x ∈ S, ∃ n : ℕ, 0 < n ∧ ∃ u : R, IsUnit u ∧ x ^ n = algebraMap R L u) :
@@ -25,7 +24,8 @@ theorem etale_adjoin_roots_of_isUnit {R L : Type u} [CommRing R] [IsDomain R] [I
     obtain ⟨n, hn, u, hu, hxu⟩ := hS x (Finset.mem_insert_self x S)
     let R1 := Algebra.adjoin R (S : Set L)
     let R2 : Subalgebra R1 L := Algebra.adjoin R1 {x}
-    have hn1 : IsUnit (n : R1) := by simpa using (hunit n hn).map (algebraMap R R1)
+    have hn1 : IsUnit (n : R1) := by
+      rw [← map_natCast (algebraMap R R1)]; exact (hunit n hn).map _
     have hu1 : IsUnit (algebraMap R R1 u) := hu.map _
     have hst : Algebra.IsStandardEtale R1 R2 :=
       Curves.GaloisCharts.adjoinRootOfUnitStandardEtale R1 L Subtype.val_injective n hn1 (algebraMap R R1 u) hu1 x
@@ -113,7 +113,6 @@ theorem isFiniteEtaleOver_of_forall_mem_iff {R C2 : Subalgebra k E} (hRC : R ≤
         map_add' := fun _ _ => rfl } (fun _ => rfl)
   exact ⟨Module.Finite.equiv e.toLinearEquiv, Algebra.Etale.of_equiv e⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem isUnit_natCast_subalgebra [CharZero k] (R : Subalgebra k E) (n : ℕ) (hn : 0 < n) : IsUnit (n : R) := by
   have hnk : (n : k) ≠ 0 := Nat.cast_ne_zero.2 hn.ne'
   have := (isUnit_iff_ne_zero.2 hnk).map (algebraMap k R)

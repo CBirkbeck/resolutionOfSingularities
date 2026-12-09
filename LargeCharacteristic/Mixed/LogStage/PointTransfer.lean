@@ -63,7 +63,6 @@ theorem pointTransfer_comap_primeIdealOf (V : X.affineOpens) (g : Γ(X, V)) (x :
   simp only [Scheme.Hom.appLE] at h2
   exact h2
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem pointTransfer_comap (st : Stage X) (V : X.affineOpens) (g : Γ(X, V))
     (φ : (st.affine V).algebra →+* (st.affine (X.affineBasicOpen g)).algebra)
     (hφ : ∀ (x : (st.affine V).algebra) (l : Fin st.r → ℤ),
@@ -88,6 +87,8 @@ theorem pointTransfer_comap (st : Stage X) (V : X.affineOpens) (g : Γ(X, V))
     IsLocalization.isLocalization_isLocalization_atPrime_isLocalization
       (Submonoid.powers (algebraMap Γ(X, V) (st.affine V).algebra g))
       (T := Localization.AtPrime q') q'
+  letI : SMul (st.affine V).algebra (Localization.AtPrime (q'.comap φ)) := Algebra.toSMul
+  letI : SMul (st.affine V).algebra (Localization.AtPrime q') := Algebra.toSMul
   let e := IsLocalization.algEquiv (q'.comap φ).primeCompl (Localization.AtPrime (q'.comap φ))
     (Localization.AtPrime q')
   have hφτ : ∀ j, φ ((st.affine V).tauElem j) = (st.affine (X.affineBasicOpen g)).tauElem j := by

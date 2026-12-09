@@ -103,9 +103,10 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.T
     Algebra (MvPolynomial (Fin m) R₀) (MvPolynomial (Fin m ⊕ Fin k) R₀ ⧸ Ideal.span (Set.range g)) :=
   ((Ideal.Quotient.mk _).comp (rename (R := R₀) (Sum.inl : Fin m → Fin m ⊕ Fin k)).toRingHom).toAlgebra
 
-set_option synthInstance.maxHeartbeats 400000 in
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras.JacobianCriterion.quotientAlgEquiv (g : Fin k → MvPolynomial (Fin m ⊕ Fin k) R₀) :
     letI := _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras.JacobianCriterion.quotientAlgebra g
+    letI : SMul (MvPolynomial (Fin m) R₀) (MvPolynomial (Fin m ⊕ Fin k) R₀ ⧸ Ideal.span (Set.range g)) :=
+      Algebra.toSMul
     (MvPolynomial (Fin k) (MvPolynomial (Fin m) R₀) ⧸ Ideal.span (Set.range fun i => _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras.JacobianCriterion.sumPolynomialEquiv R₀ m k (g i))) ≃ₐ[MvPolynomial (Fin m) R₀]
       (MvPolynomial (Fin m ⊕ Fin k) R₀ ⧸ Ideal.span (Set.range g)) :=
   letI := _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularQuotientsAndSymmetricAlgebras.JacobianCriterion.quotientAlgebra g

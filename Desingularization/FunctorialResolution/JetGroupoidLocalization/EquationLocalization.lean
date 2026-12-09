@@ -392,7 +392,6 @@ section
 
 variable {k R : Type u} [Field k] [CommRing R] [IsDomain R] [Algebra k R] (r : ℕ) (I : Ideal (FrameGroupoidRing k R r))
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem smooth_of_dvd (f₀ f : R) (hd : f₀ ∣ f) (hom : R →+* FrameGroupoidRing k R r)
     (hs : ((algebraMap _ (SeparablePartAway k R r I f₀)).comp ((Ideal.Quotient.mk (separablePart k R r I)).comp hom)).Smooth) :
     ((algebraMap _ (SeparablePartAway k R r I f)).comp ((Ideal.Quotient.mk (separablePart k R r I)).comp hom)).Smooth := by
@@ -407,7 +406,8 @@ theorem smooth_of_dvd (f₀ f : R) (hd : f₀ ∣ f) (hom : R →+* FrameGroupoi
     simp only [ha₀, hb, map_mul]; ring
   haveI h2 : IsLocalization.Away (Ideal.Quotient.mk (separablePart k R r I)
       (sourceMap k R r (f₀ * c) * targetMap k R r (f₀ * c))) T := hab ▸ h1
-  let e : T ≃ₐ[A] SeparablePartAway k R r I (f₀ * c) :=
+  letI : DistribMulAction A A := Semiring.toModule.toDistribMulAction
+  let e :=
     IsLocalization.algEquiv (Submonoid.powers (Ideal.Quotient.mk (separablePart k R r I)
       (sourceMap k R r (f₀ * c) * targetMap k R r (f₀ * c)))) T (SeparablePartAway k R r I (f₀ * c))
   have hT : (algebraMap (Localization.Away a₀) T).Smooth :=

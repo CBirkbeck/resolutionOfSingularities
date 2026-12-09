@@ -294,7 +294,6 @@ private theorem pointCorr_comap_primeIdealOf (V : X.affineOpens) (g : Γ(X, V)) 
   simp only [Scheme.Hom.appLE] at h2
   exact h2
 
-set_option synthInstance.maxHeartbeats 400000 in
 private theorem pointCorr_comap (f : X ⟶ Spec (CommRingCat.of k)) (st : Stage X) (V : X.affineOpens)
     (g : Γ(X, V)) (φ : (st.affine V).algebra →+* (st.affine (X.affineBasicOpen g)).algebra)
     (hφ : ∀ (x : (st.affine V).algebra) (l : Fin st.r → ℤ),
@@ -353,7 +352,7 @@ private theorem pointCorr_comap (f : X ⟶ Spec (CommRingCat.of k)) (st : Stage 
     simp only [AffineStage.tauElem, Laurent.tau, Laurent.monomial, AddMonoidAlgebra.coeff_single,
       Finsupp.single_apply]
     split_ifs <;> first | rfl | exact map_zero _ | exact map_one _
-  refine ⟨AlgEquiv.ofCommutes e.toRingEquiv ?_, ?_⟩
+  refine ⟨AlgEquiv.ofCommutes (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul e) ?_, ?_⟩
   · intro c
     show e (algebraMap k (Localization.AtPrime (q'.comap φ)) c) = _
     rw [IsScalarTower.algebraMap_apply k (st.affine V).algebra (Localization.AtPrime (q'.comap φ)),

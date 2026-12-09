@@ -19,7 +19,6 @@ theorem isIntegrallyClosed_of_etale_of_normal {P B : Type u} [CommRing P] [IsDom
     exact ⟨a, b, IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hb, rfl⟩) x hx
   exact ⟨b, hb.symm⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem adjoinRootAndUnityEtaleIntegralClosure : AdjoinRootAndUnityEtaleIntegralClosure.{u} := by
   intro R L _ _ _ _ _ hinj m hm G hG g ζ hg hζ hgen
 
@@ -33,7 +32,8 @@ theorem adjoinRootAndUnityEtaleIntegralClosure : AdjoinRootAndUnityEtaleIntegral
   have hic1 : IsIntegrallyClosed R1 := isIntegrallyClosed_of_etale_of_normal hinj1
 
   let R2 : Subalgebra R1 L := Algebra.adjoin R1 {ζ}
-  have hm1 : IsUnit (m : R1) := by simpa using hm.map (algebraMap R R1)
+  have hm1 : IsUnit (m : R1) := by
+    rw [← map_natCast (algebraMap R R1)]; exact hm.map _
   have hst2 : Algebra.IsStandardEtale R1 R2 :=
     adjoinRootOfUnitStandardEtale R1 L Subtype.val_injective m hm1 1 isUnit_one ζ (by simp [hζ])
   have het : Algebra.Etale R R2 := Algebra.Etale.comp R R1 R2

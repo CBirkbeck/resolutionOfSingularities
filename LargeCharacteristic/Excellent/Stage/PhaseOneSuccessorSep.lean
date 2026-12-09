@@ -80,7 +80,8 @@ variable (io₀ : Lex (ℕᵒᵈ × ℝ≥0∞)) (ep₀ : Fin r → ℝ)
 
 set_option maxHeartbeats 1000000 in
 
-set_option synthInstance.maxHeartbeats 400000 in
+-- `simp` with `map_mul` on an `AlgEquiv` over `k` searches `MulHomClass` slightly above the default.
+set_option synthInstance.maxHeartbeats 40000 in
 theorem phaseOne_successor_of_T_notMem_of (hR : IsNoetherianRing R) (hS1 : st.S1)
     (heft : ∀ (q : Ideal st.algebra) [q.IsPrime], st.IsPoint q →
       ExcLocal k d (Localization.AtPrime q))
@@ -154,6 +155,8 @@ theorem phaseOne_successor_of_T_notMem_of (hR : IsNoetherianRing R) (hS1 : st.S1
       Submonoid.ext fun x => by rw [Ideal.mem_primeCompl_iff, Ideal.mem_primeCompl_iff, hQ]
     rw [e]
     exact hloc1
+  letI : SMul (Polynomial st.algebra) (Localization.AtPrime q') := Algebra.toSMul
+  letI : SMul (Polynomial st.algebra) (Localization.AtPrime P) := Algebra.toSMul
   obtain ⟨e₀⟩ : Nonempty (Localization.AtPrime q' ≃ₐ[Polynomial st.algebra] Localization.AtPrime P) :=
     ⟨IsLocalization.algEquiv (q.map (C : st.algebra →+* _)).primeCompl _ _⟩
   have he₀ : ∀ f : Polynomial st.algebra,

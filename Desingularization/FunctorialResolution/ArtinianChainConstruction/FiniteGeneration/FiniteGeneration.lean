@@ -98,7 +98,6 @@ theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.
 
 end
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.integralClosure_fg_of_finiteType_perfectField : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.IntegralClosureFiniteOverIntermediate.{u} := by
   intro k _ _ A K _ _ _ _ hft hred hredK R' _ hloc R hR hle
   haveI : IsReduced K := hredK
@@ -111,7 +110,9 @@ theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.
   haveI : IsLocalization (nonZeroDivisors R) K := _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.FiniteGeneration.isLocalization_of_le R' R hloc hle
   have h := _root_.Desingularization.FunctorialResolution.FiniteNormalization.finite_integralClosure_of_finiteType k R
   have hfin : Module.Finite R (integralClosure R K) :=
-    Module.Finite.equiv (IsLocalization.algEquiv (nonZeroDivisors R) K (FractionRing R)).mapIntegralClosure.symm.toLinearEquiv
+    Module.Finite.equiv
+      (@AlgEquiv.symm _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+        (IsLocalization.algEquiv (nonZeroDivisors R) K (FractionRing R)).mapIntegralClosure).toLinearEquiv
   exact _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.FiniteGeneration.restrictScalars_fg_of_finite R hR _ hfin
 
 end

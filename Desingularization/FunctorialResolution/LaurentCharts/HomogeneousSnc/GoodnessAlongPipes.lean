@@ -29,7 +29,6 @@ def _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousSnc.L
       IsRegularLocalRing (Localization.AtPrime Q)) →
     _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.IsSncGradedChart Rg π (Fin.elim0 : Fin 0 → _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra (FractionRing A) r)
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousSnc.goodGradedPi_of_linked_regular_chart : _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousSnc.LinkedRegularChartIsGood.{u} := by
   intro A _ _ r k _ _ IS C Rg τ π hπ hgr hN hπh hτ hsnc hpipe hradπ hreg
   refine _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousSnc.forall_homogeneous_snc_good k (FractionRing A) r Rg π hπ hgr hN hπh (by rw [hradπ]; exact Ideal.radical_isRadical _) hreg ?_
@@ -145,6 +144,8 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousS
   have : IsScalarTower X Rg (Localization.AtPrime Q) := IsScalarTower.of_algebraMap_eq' rfl
   have := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization
     (Submonoid.powers (⟨h, hX⟩ : X)) (Localization.AtPrime Q) Q
+  letI : SMul X (Localization.AtPrime (Q.comap (algebraMap X Rg))) := Algebra.toSMul
+  letI : SMul X (Localization.AtPrime Q) := Algebra.toSMul
   let φ := IsLocalization.algEquiv (Q.comap (algebraMap X Rg)).primeCompl
     (Localization.AtPrime (Q.comap (algebraMap X Rg))) (Localization.AtPrime Q)
   have hψA : ∀ a : A, ((ψ (algebraMap A X a) : Rg) : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra (FractionRing A) r) =

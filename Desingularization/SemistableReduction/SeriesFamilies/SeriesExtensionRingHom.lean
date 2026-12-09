@@ -70,7 +70,6 @@ noncomputable def seriesExtensionRingHom : K' →+* MvPowerSeries σ K' :=
   (IsLocalization.lift (M := nonZeroDivisors (MvPolynomial ι i.fieldRange))
     (S := FractionRing (MvPolynomial ι i.fieldRange)) (isUnit_polynomialEvalRingHom hv hψ hw)).comp (toRationalFunctions hv htop)
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem toRationalFunctions_aeval (p : MvPolynomial ι i.fieldRange) (y : K') (hy : y = MvPolynomial.aeval v p) :
     toRationalFunctions hv htop y = algebraMap _ _ p := by
   have : (⟨y, mem_adjoin_fieldRange_range htop y⟩ : IntermediateField.adjoin i.fieldRange (Set.range v)) =
@@ -78,7 +77,7 @@ theorem toRationalFunctions_aeval (p : MvPolynomial ι i.fieldRange) (y : K') (h
     Subtype.ext (by rw [AlgebraicIndependent.aevalEquivField_algebraMap_apply_coe, hy])
   change hv.reprField _ = _
   rw [this]
-  exact hv.aevalEquivField.symm_apply_apply _
+  exact (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul hv.aevalEquivField).symm_apply_apply _
 
 theorem seriesExtensionRingHom_aeval (p : MvPolynomial ι i.fieldRange) (y : K') (hy : y = MvPolynomial.aeval v p) :
     seriesExtensionRingHom hv htop hψ hw y = polynomialEvalRingHom i ψ w p := by

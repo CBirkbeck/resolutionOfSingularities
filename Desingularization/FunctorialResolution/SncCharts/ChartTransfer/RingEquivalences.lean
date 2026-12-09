@@ -54,7 +54,6 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.ChartTransfer.is
 
 variable {A : Type u} [CommRing A] [IsDomain A]
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem _root_.Desingularization.FunctorialResolution.SncCharts.ChartTransfer.isSimpleNormalCrossing_of_integral_sandwich (R' R₂ N' : Subalgebra A (FractionRing A)) (Q : Ideal N') [Q.IsPrime] (t : A)
     (u v : FractionRing A) (hu : u ∈ N') (huQ : (⟨u, hu⟩ : N') ∉ Q) (huv : u * v = 1)
     (h1 : ∀ r ∈ R', ∃ n ∈ N', ∃ k : ℕ, r * u ^ k = n)
@@ -99,7 +98,7 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.ChartTransfer.is
       z = (a : FractionRing A) * (s : FractionRing A)⁻¹ := fun z => Iff.rfl
   have regS2 : IsRegularLocalRing S2 := by
     have := _root_.Desingularization.FunctorialResolution.SncCharts.ChartTransfer.isRegularLocalRing_of_isSimpleNormalCrossing (hsnc 𝔭 ht𝔭)
-    exact IsRegularLocalRing.of_ringEquiv (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul (IsLocalization.algEquiv 𝔭.primeCompl (Localization.AtPrime 𝔭) S2))
+    exact IsRegularLocalRing.of_ringEquiv (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime 𝔭) S2 (RingEquiv.refl _) 𝔭.primeCompl.map_id)
   have : IsIntegrallyClosed S2 := _root_.Desingularization.SemistableReduction.SchemeModels.IntegrallyClosedOfRegular.isIntegrallyClosed_of_isRegularLocalRing S2
   have : IsFractionRing S2 (FractionRing A) := _root_.Desingularization.FunctorialResolution.AdicRegularityDescent.NormalizedBlowup.isFractionRing_subalgebra S2 fun a => S2.algebraMap_mem (algebraMap A R' a)
   have intS2' : ∀ z : FractionRing A, IsIntegral S2 z → z ∈ S2 := by
@@ -169,9 +168,9 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.ChartTransfer.is
       (_root_.Desingularization.FunctorialResolution.AdicRegularityDescent.NormalizedBlowup.isUnit_subalgebra_iff S1 _).2 ⟨hs0, invS1 s hsQ⟩
     exact mul_mem (N'S2 a a.2) ((_root_.Desingularization.FunctorialResolution.AdicRegularityDescent.NormalizedBlowup.isUnit_subalgebra_iff S2 _).1 (unitS2 _ hsS2 hsu)).2
   let e : Localization.AtPrime 𝔭 ≃+* Localization.AtPrime Q :=
-    ((@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul (IsLocalization.algEquiv 𝔭.primeCompl (Localization.AtPrime 𝔭) S2)).trans
+    ((IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime 𝔭) S2 (RingEquiv.refl _) 𝔭.primeCompl.map_id).trans
       (_root_.Desingularization.FunctorialResolution.AdicRegularityDescent.NormalizedBlowup.subalgebraEquivOfMem S2 S1 fun z => ⟨S21 z, S12 z⟩)).trans
-      (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul (IsLocalization.algEquiv Q.primeCompl S1 (Localization.AtPrime Q)))
+      (IsLocalization.ringEquivOfRingEquiv S1 (Localization.AtPrime Q) (RingEquiv.refl _) Q.primeCompl.map_id)
   refine _root_.Desingularization.FunctorialResolution.SncCharts.ChartTransfer.isSimpleNormalCrossing_of_ringEquiv e _ _ ?_ (hsnc 𝔭 ht𝔭)
   have e1 : (IsLocalization.algEquiv 𝔭.primeCompl (Localization.AtPrime 𝔭) S2)
       (algebraMap R' (Localization.AtPrime 𝔭) (algebraMap A R' t)) = algebraMap R' S2 (algebraMap A R' t) :=

@@ -617,7 +617,6 @@ section Final
 
 open IsLocalRing
 
-set_option synthInstance.maxHeartbeats 400000 in
 private theorem phaseOneSupport_qsup_quot_regular (hS : IsGradedSubalgebra S) (n : Ideal S)
     [n.IsPrime] (hn : IsHomogeneousIdealOf n) (Y : Ideal (S ⧸ n)) [Y.IsPrime]
     (hY : ∀ x : S, (x : Laurent R r).IsHomogeneous → x ∉ n → Ideal.Quotient.mk n x ∉ Y) :
@@ -643,8 +642,7 @@ private theorem phaseOneSupport_qsup_quot_regular (hS : IsGradedSubalgebra S) (n
   have inst' : IsLocalization Y.primeCompl (Localization.AtPrime P) := by
     rw [← e]
     exact inst
-  exact IsRegularLocalRing.of_ringEquiv (IsLocalization.algEquiv Y.primeCompl
-    (Localization.AtPrime P) (Localization.AtPrime Y)).toRingEquiv
+  exact IsRegularLocalRing.of_ringEquiv (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime P) (Localization.AtPrime Y) (RingEquiv.refl _) Y.primeCompl.map_id)
 
 end Final
 

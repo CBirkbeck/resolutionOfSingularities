@@ -28,7 +28,6 @@ theorem norm_eval₂_eq_norm_aeval (L : IntermediateField k S) [IsAlgClosed L] (
   congr 1
   exact hσ _
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem exists_isometric_extension_adjoin_of_transcendental [IsAlgClosed κ] (hinf : ¬ (AlgebraicIndependent.matroid k κ).IsRkFinite Set.univ)
     (L : IntermediateField k S) [IsAlgClosed L] (hL : Algebra.trdeg k L < Cardinal.aleph0)
     (σ : L →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hσ : ∀ z : L, ‖σ z‖ = ‖(z : S)‖) (x : S) (hxt : Transcendental L x) :
@@ -53,6 +52,7 @@ theorem exists_isometric_extension_adjoin_of_transcendental [IsAlgClosed κ] (hi
     exact norm_eq_zero.1 this.symm
   haveI : IsScalarTower k L (Desingularization.AbsorbingWords.RealHahnSeries κ) :=
     IsScalarTower.of_algebraMap_eq (fun c => (σ.commutes c).symm)
+  letI : SMul L (RatFunc L) := Algebra.toSMul
   let e₁ := RatFunc.algEquivOfTranscendental x hxt
   let e₂ := RatFunc.algEquivOfTranscendental x' hx't
   let τ₀ : L⟮x⟯ →ₐ[L] Desingularization.AbsorbingWords.RealHahnSeries κ :=

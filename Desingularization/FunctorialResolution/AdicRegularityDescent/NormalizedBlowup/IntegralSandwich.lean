@@ -19,7 +19,6 @@ theorem isIntegral_of_algebraMap_comp {K B C : Type*} [CommRing K] [CommRing B] 
 
 variable {A : Type u} [CommRing A] [IsDomain A]
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem isRegularLocalRing_of_integral_sandwich (R' R₂ N' : Subalgebra A (FractionRing A)) (Q : Ideal N') [Q.IsPrime] (t : A)
     (u v : FractionRing A) (hu : u ∈ N') (huQ : (⟨u, hu⟩ : N') ∉ Q) (huv : u * v = 1)
     (h1 : ∀ r ∈ R', ∃ n ∈ N', ∃ k : ℕ, r * u ^ k = n)
@@ -94,8 +93,7 @@ theorem isRegularLocalRing_of_integral_sandwich (R' R₂ N' : Subalgebra A (Frac
   have : IsLocalRing U := IsLocalization.AtPrime.isLocalRing U 𝔭
   have hUreg : IsRegularLocalRing U :=
     IsRegularLocalRing.of_ringEquiv (R := Localization.AtPrime 𝔭)
-      (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
-        (IsLocalization.algEquiv 𝔭.primeCompl (Localization.AtPrime 𝔭) U))
+      (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime 𝔭) U (RingEquiv.refl _) 𝔭.primeCompl.map_id)
   have : IsIntegrallyClosed U :=
     Desingularization.SemistableReduction.SchemeModels.IntegrallyClosedOfRegular.isIntegrallyClosed_of_isRegularLocalRing U
   have hRU : ∀ r ∈ R', r ∈ U := fun r hr => U.algebraMap_mem (⟨r, hr⟩ : R')

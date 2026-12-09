@@ -70,7 +70,6 @@ theorem mem_adjoin_iff_mem_sup_adjoin (R : Subalgebra k Ω) {N : ℕ} (a : Fin N
       rw [SetLike.mem_coe, Subalgebra.mem_restrictScalars]
       exact Algebra.subset_adjoin (R := R) hy
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem isIntegrallyClosed_sup_adjoin_of_isGaussTuple {K : IntermediateField k Ω} (C : ValuationChart w K)
     (hN : ∀ f ∈ K, IsIntegral C.R f → f ∈ C.R) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussTuple w K.val a 1) :
     IsIntegrallyClosed (C.R ⊔ Algebra.adjoin k (Set.range a) : Subalgebra k Ω) := by
@@ -85,7 +84,8 @@ theorem isIntegrallyClosed_sup_adjoin_of_isGaussTuple {K : IntermediateField k �
       exact IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv C.R e).symm.toRingEquiv
   haveI := hmv N
   haveI : IsIntegrallyClosed (Algebra.adjoin C.R (Set.range a)) :=
-    IsIntegrallyClosed.of_equiv (algebraicIndependent_of_isGaussTuple C hG).aevalEquiv.toRingEquiv
+    IsIntegrallyClosed.of_equiv
+      (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul (algebraicIndependent_of_isGaussTuple C hG).aevalEquiv)
   exact IsIntegrallyClosed.of_equiv (ringEquivOfMemIff _ _ (mem_adjoin_iff_mem_sup_adjoin C.R a))
 
 theorem isIntegrallyClosed_centerSubalgebra (P : Subalgebra k Ω) [IsIntegrallyClosed P] :

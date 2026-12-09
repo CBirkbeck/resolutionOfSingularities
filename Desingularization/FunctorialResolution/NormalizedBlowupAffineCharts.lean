@@ -24,7 +24,6 @@ private lemma chartSections_nonempty_ringEquiv {A : Type u} [CommRing A] {m : �
   unfold spanChartOpen
   exact ((affineBlowupChart (spanIdeal c) (spanGen c i)).appIso ⊤ ≪≫ Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv
 
-set_option synthInstance.maxHeartbeats 400000 in
 private lemma chartSubalgebra_isLocallyNormal (h1 : Ingredients.TotalFractionRingArtinianReduced.{u})
     (h3 : Ingredients.NormalizationIsNormal.{u}) (k : Type u) [Field k]
     {A : Type u} [CommRing A] [_root_.IsReduced A] [Algebra k A] [Algebra.FiniteType k A] {m : ℕ} (c : Fin m → A) (i : Fin m) :
@@ -36,9 +35,9 @@ private lemma chartSubalgebra_isLocallyNormal (h1 : Ingredients.TotalFractionRin
   haveI := isFractionRing_chartSubalgebra h1 c i
   have h := isLocallyNormal_integralClosure_of_ringEquiv h3 (RingEquiv.refl (chartSubalgebra c i))
   exact IsLocallyNormal.of_ringEquiv
-    (@AlgEquiv.symm _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
+    (@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ Algebra.toSMul Algebra.toSMul
       (integralClosureAlgEquivFractionRing (chartSubalgebra c i)
-        (FractionRing (Localization.Away (c i))))).toRingEquiv h
+        (FractionRing (Localization.Away (c i))))).symm h
 
 private lemma chart_integralClosure_nonempty_iso (h1 : Ingredients.TotalFractionRingArtinianReduced.{u})
     {A : Type u} [CommRing A] [_root_.IsReduced A] [IsNoetherianRing A] {m : ℕ} (c : Fin m → A)
@@ -56,7 +55,6 @@ private lemma chart_integralClosure_nonempty_iso (h1 : Ingredients.TotalFraction
     (S' := FractionRing (Localization.Away (c i))) e
   exact ⟨E.toCommRingCatIso⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem normalizedBlowup_affine_charts_of_finite_normalization (h1 : Desingularization.FunctorialResolution.Ingredients.TotalFractionRingArtinianReduced.{u}) (h2 : Desingularization.FunctorialResolution.Ingredients.NormalizationFinite.{u})
     (h3 : Desingularization.FunctorialResolution.Ingredients.NormalizationIsNormal.{u}) : Desingularization.FunctorialResolution.Ingredients.NormalizedBlowupAffineCharts.{u} := by
   intro k _ _ A _ _ _ _ m c hnd

@@ -135,13 +135,13 @@ theorem C_mem_small_zero (M : Ideal (Oint S)) (z : Oint S) :
   · exact (mem_integralClosure_iff _ _).1 z.2
   · exact isIntegral_zero
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem hasseDerivRing_mem_small_zero {M : Ideal (Oint S)} {F : S.BB} (hF : F ∈ Small S M 0)
     (μ : Fin n →₀ ℕ) : hasseDerivRing μ F ∈ Small S M 0 := by
   rw [mem_small_iff] at hF ⊢
   intro c
   obtain ⟨z, -, ez⟩ := hF (c + μ)
-  refine ⟨(∏ s, (((c s + μ s).choose (μ s) : ℕ) : Oint S)) * z, by simp, ?_⟩
+  refine ⟨(∏ s, (((c s + μ s).choose (μ s) : ℕ) : Oint S)) * z,
+    by rw [zero_tsub, pow_zero, Ideal.one_eq_top]; exact Submodule.mem_top, ?_⟩
   rw [HasseRing.coeff_hasseDerivRing, ← ez]
   simp only [MulMemClass.coe_mul, SubmonoidClass.coe_finsetProd, SubringClass.coe_natCast]
 

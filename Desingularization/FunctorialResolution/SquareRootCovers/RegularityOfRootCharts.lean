@@ -169,7 +169,6 @@ private theorem exists_rootCover_numerator [IsRegularLocalRing (Localization.AtP
 
 end
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem _root_.Desingularization.FunctorialResolution.SquareRootCovers.isRegularLocalRing_rootChart_localization {O : Subalgebra k K} {l : Fin r → K} (hl : ∀ D, l D ≠ 0) (hlO : ∀ D, l D ∈ O) (hF : _root_.Desingularization.FunctorialResolution.LaurentCharts.GradedCharts.IsFractionSubalgebra O)
     (P : Ideal (_root_.Desingularization.FunctorialResolution.LaurentCharts.normalizedLaurentChart O l)) [P.IsPrime] (𝔭 : Ideal O) [𝔭.IsPrime] (h𝔭 : P.comap (_root_.Desingularization.FunctorialResolution.SquareRootCovers.baseToRootChart O l) = 𝔭)
     [IsRegularLocalRing (Localization.AtPrime 𝔭)] (m : ℕ) (z : Fin m → Localization.AtPrime 𝔭)
@@ -207,8 +206,7 @@ theorem _root_.Desingularization.FunctorialResolution.SquareRootCovers.isRegular
       refine localizedRootCoverToLaurent_injective 𝔭 hl hlO hF (IsFractionRing.injective (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) (FractionRing (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)) ?_)
       rw [← hc, ← hc]
       exact congrArg (_root_.Desingularization.FunctorialResolution.SquareRootCovers.chartLocalizationToFractionRing P) hxy
-  exact IsRegularLocalRing.of_ringEquiv (IsLocalization.algEquiv (_root_.Desingularization.FunctorialResolution.SquareRootCovers.rootCoverPrime 𝔭 hl hlO P h𝔭).primeCompl
-    (Localization.AtPrime (_root_.Desingularization.FunctorialResolution.SquareRootCovers.rootCoverPrime 𝔭 hl hlO P h𝔭)) (Localization.AtPrime P)).toRingEquiv
+  exact IsRegularLocalRing.of_ringEquiv (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime (_root_.Desingularization.FunctorialResolution.SquareRootCovers.rootCoverPrime 𝔭 hl hlO P h𝔭)) (Localization.AtPrime P) (RingEquiv.refl _) (_root_.Desingularization.FunctorialResolution.SquareRootCovers.rootCoverPrime 𝔭 hl hlO P h𝔭).primeCompl.map_id)
 
 end
 

@@ -16,7 +16,6 @@ namespace Desingularization.FunctorialResolution.NormalizedBlowupCharts
 
 open Desingularization.FunctorialResolution Desingularization.FunctorialResolution.Ingredients
 
-set_option synthInstance.maxHeartbeats 400000 in
 private theorem finiteType_of_integralClosure_ringEquiv {A C L D : Type u} [CommRing A] [CommRing C]
     [CommRing L] [CommRing D] [Algebra C L] [IsFractionRing C L] (i : A →+* C) (hi : i.FiniteType)
     (hfin : Module.Finite C (integralClosure C (FractionRing C))) (Φ : integralClosure C L ≃+* D)

@@ -8,7 +8,6 @@ open IsLocalRing RingTheory.Sequence Desingularization.LogResolution.ExistenceOf
 section
 variable (κ : Type w) [Field κ] {r : ℕ} (Q : AddSubmonoid (Fin r → ℤ))
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem isRegularLocalRing_closedFiber (hs : IsSharp Q) {n : ℕ} (z : Ideal (MvPolynomial (Fin n) (AddMonoidAlgebra κ Q))) [z.IsPrime]
     (hz : (nonzeroMonomialIdeal (AddMonoidAlgebra.of κ Q)).map
       (algebraMap (AddMonoidAlgebra κ Q) (MvPolynomial (Fin n) (AddMonoidAlgebra κ Q))) ≤ z) :
@@ -41,7 +40,7 @@ theorem isRegularLocalRing_closedFiber (hs : IsSharp Q) {n : ℕ} (z : Ideal (Mv
       (Localization.AtPrime z ⧸ aaT.map (algebraMap T (Localization.AtPrime z))) := by
     rw [← hsub]; infer_instance
   exact IsRegularLocalRing.of_ringEquiv
-    (IsLocalization.algEquiv z'.primeCompl (Localization.AtPrime z') _).toRingEquiv
+    (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime z') _ (RingEquiv.refl _) z'.primeCompl.map_id)
 
 end
 

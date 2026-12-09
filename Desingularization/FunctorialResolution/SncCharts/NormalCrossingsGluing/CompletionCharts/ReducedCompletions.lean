@@ -11,7 +11,6 @@ universe u
 
 section
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem _root_.Desingularization.FunctorialResolution.SncCharts.NormalCrossingsGluing.CompletionCharts.hasNormalCrossingsOnNormalizedBlowup_of_idempotents {R : Type u} [CommRing R] (J : Ideal R) (t : R)
     (h : ∀ p : Ideal R, p.IsPrime → t ∈ p → ∃ e : R, IsIdempotentElem e ∧ e ∉ p ∧
       _root_.Desingularization.FunctorialResolution.SncCharts.Ingredients.HasNormalCrossingsOnNormalizedBlowup (J.map (algebraMap R (Localization.Away e))) (algebraMap R (Localization.Away e) t)) :
@@ -71,6 +70,8 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.NormalCrossingsG
     ext x; simp only [Ideal.primeCompl, hcomap]
   have hl' : IsLocalization Qp.asIdeal.primeCompl (Localization.AtPrime Q') := by
     rw [← hsub]; exact hl
+  letI : SMul N (Localization.AtPrime Qp.asIdeal) := Algebra.toSMul
+  letI : SMul N (Localization.AtPrime Q') := Algebra.toSMul
   let iso := IsLocalization.algEquiv Qp.asIdeal.primeCompl (Localization.AtPrime Qp.asIdeal)
     (Localization.AtPrime Q')
   refine _root_.Desingularization.FunctorialResolution.SncCharts.ChartTransfer.isSimpleNormalCrossing_of_ringEquiv iso.symm.toRingEquiv _ _ ?_ hsnc
