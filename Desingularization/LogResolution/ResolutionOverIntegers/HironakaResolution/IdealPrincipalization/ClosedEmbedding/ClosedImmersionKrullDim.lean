@@ -4,7 +4,7 @@ import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.EtaleCoordinates.SmoothCenterChart
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.CoordinateIdealOrderOne
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.IdealSheafOrder
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.KrullDimClosedSubset
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.FiniteKrullDim
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.MarkedBlowupSequence.MarkedSequenceOfBlowups
@@ -56,15 +56,15 @@ theorem orderAt_map_le_one_of_isClosedImmersion {k : Type u} [Field k] [CharZero
           exact hy
         obtain ⟨z, rfl⟩ := hy'
         have h1 : z ∈ ((τ.ker.comap U.ι).support : Set ↥U.toScheme) := by
-          rw [hD', hcoord, support_comap_eq]
+          rw [hD', hcoord, Desingularization.support_comap_eq]
           simp [Scheme.IdealSheafData.support_bot]
-        rw [support_comap_eq] at h1
+        rw [Desingularization.support_comap_eq] at h1
         exact h1
       have hCmem : irreducibleComponent x ∈ irreducibleComponents ↥X' :=
         irreducibleComponent_mem_irreducibleComponents x
       refine hker _ hCmem ?_
-      have hcl := closure_inter_open_eq (isClosed_irreducibleComponent)
-        (isIrreducible_irreducibleComponent) U.2 ⟨x, mem_irreducibleComponent, hxU⟩
+      have hcl := Desingularization.closure_inter_open_eq (isClosed_irreducibleComponent)
+        isIrreducible_irreducibleComponent.isPreirreducible U.2 ⟨x, mem_irreducibleComponent, hxU⟩
       rw [← hcl]
       refine closure_minimal ?_ (τ.ker.support).2
       exact fun y hy => hUsupp hy.2

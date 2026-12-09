@@ -6,7 +6,7 @@ import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.EtaleCoordinates.StrictNormalCrossingsNil
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.OrderAtGenericPoint
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.IdealSheafOrder
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.MaximalContactHypersurfaces.TunedSheaf
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.OrderReductionProperties
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.ClosedEmbedding.ClosedImmersionKrullDim
@@ -137,7 +137,7 @@ theorem nonzeroOnComponents_of_locally_eq_coordIdeal {Y : Scheme.{u}} {k : Type 
     have hyT : (V.ι).base y ∈ T := hOsub _ (hVdisj _ hyV)
     have hmem : (V.ι).base y ∈ (K.support : Set ↥Y) := hTsub hyT
     have h2 : y ∈ ((K.comap V.ι).support : Set ↥V.toScheme) := by
-      rw [support_comap_eq V.ι K]
+      rw [Desingularization.support_comap_eq V.ι K]
       exact hmem
     have h3 : y ∈ ((ch.restrict hVU).coordIdeal S).support := by
       rw [← hKV, restrictIdeal_eq_comap_ι]

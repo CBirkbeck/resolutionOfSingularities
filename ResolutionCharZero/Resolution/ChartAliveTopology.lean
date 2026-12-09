@@ -5,7 +5,7 @@ import Foliation.Compat.Blowups.BlowupProperties
 import ResolutionCharZero.Blowup.BlowupPropertiesExtra
 import ResolutionCharZero.Blowup.Sequence
 import ResolutionCharZero.Blowup.StrictTransform
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.Resolution.ChartBlowup
 import ResolutionCharZero.Resolution.ChartExtract
 import ResolutionCharZero.Resolution.Extract
@@ -173,12 +173,6 @@ theorem exists_specializes_aliveMap_eq [AlgebraicGeometry.IsReduced Y]
       = ((S.blowdown i ⁻¹ᵁ S.offCenterOpen i : (S.level (i + 1)).Opens) :
           Set ↥(S.level (i + 1))) := by
     rw [Scheme.Opens.range_ι]
-  have hιinj : Function.Injective ⇑(Scheme.Opens.ι (S.offCenterOpen i)).base :=
-    (Scheme.Opens.ι (S.offCenterOpen i)).isEmbedding.injective
-  have hιopen : IsOpenMap ⇑(Scheme.Opens.ι (S.offCenterOpen i)).base := by
-    refine (Scheme.Opens.ι (S.offCenterOpen i)).isEmbedding.toIsInducing.isOpenMap ?_
-    rw [hrU]
-    exact (S.offCenterOpen i).2
   have hgcomm : ∀ w : ↥((S.blowdown i ⁻¹ᵁ S.offCenterOpen i).toScheme),
       (Scheme.Opens.ι (S.offCenterOpen i)).base
           ((S.blowdown i ∣_ S.offCenterOpen i).base w)
@@ -240,9 +234,9 @@ theorem exists_specializes_aliveMap_eq [AlgebraicGeometry.IsReduced Y]
           ((S.blowdown i ∣_ S.offCenterOpen i).base w₁))} : Set ↥(S.level i)) := by
       rw [hgcomm w₂, hgcomm w₁, hw₁, hw₂]
       exact hsp
-    have hsp3 := IsOpenMap.mem_closure_singleton_of_apply hιopen hιinj hsp2
-    have hsp4 := specializes_iff_mem_closure.mp
-      ((specializes_iff_mem_closure.mpr hsp3).map hcontginv)
+    have hsp3 := (Scheme.Opens.ι (S.offCenterOpen i)).isEmbedding.isInducing.specializes_iff.mp
+      (specializes_iff_mem_closure.mpr hsp2)
+    have hsp4 := (hsp3.map hcontginv).mem_closure
     rw [hgig w₂, hgig w₁] at hsp4
     have hsp5 := specializes_iff_mem_closure.mp
       ((specializes_iff_mem_closure.mpr hsp4).map hcontι')
@@ -338,12 +332,6 @@ theorem exists_component_aliveMap [AlgebraicGeometry.IsReduced Y]
       = ((S.blowdown i ⁻¹ᵁ S.offCenterOpen i : (S.level (i + 1)).Opens) :
           Set ↥(S.level (i + 1))) := by
     rw [Scheme.Opens.range_ι]
-  have hιinj : Function.Injective ⇑(Scheme.Opens.ι (S.offCenterOpen i)).base :=
-    (Scheme.Opens.ι (S.offCenterOpen i)).isEmbedding.injective
-  have hιopen : IsOpenMap ⇑(Scheme.Opens.ι (S.offCenterOpen i)).base := by
-    refine (Scheme.Opens.ι (S.offCenterOpen i)).isEmbedding.toIsInducing.isOpenMap ?_
-    rw [hrU]
-    exact (S.offCenterOpen i).2
   have hgcomm : ∀ x : ↥((S.blowdown i ⁻¹ᵁ S.offCenterOpen i).toScheme),
       (Scheme.Opens.ι (S.offCenterOpen i)).base
           ((S.blowdown i ∣_ S.offCenterOpen i).base x)
@@ -405,9 +393,9 @@ theorem exists_component_aliveMap [AlgebraicGeometry.IsReduced Y]
           ((S.blowdown i ∣_ S.offCenterOpen i).base x))} : Set ↥(S.level i)) := by
       rw [hgcomm w, hgcomm x, hx, hw]
       exact hsp
-    have hsp3 := IsOpenMap.mem_closure_singleton_of_apply hιopen hιinj hsp2
-    have hsp4 := specializes_iff_mem_closure.mp
-      ((specializes_iff_mem_closure.mpr hsp3).map hcontginv)
+    have hsp3 := (Scheme.Opens.ι (S.offCenterOpen i)).isEmbedding.isInducing.specializes_iff.mp
+      (specializes_iff_mem_closure.mpr hsp2)
+    have hsp4 := (hsp3.map hcontginv).mem_closure
     rw [hgig w, hgig x] at hsp4
     have hsp5 := specializes_iff_mem_closure.mp
       ((specializes_iff_mem_closure.mpr hsp4).map hcontι')

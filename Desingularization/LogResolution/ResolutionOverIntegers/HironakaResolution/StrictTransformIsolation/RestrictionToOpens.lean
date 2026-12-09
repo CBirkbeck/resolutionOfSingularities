@@ -1,7 +1,7 @@
 import Mathlib
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.EtaleCoordinates.StrictNormalCrossings
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.IdealSheafOrder
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.PrincipalizationCertificate
 universe u
 
@@ -128,7 +128,8 @@ theorem isGenericPoint_preimage_subschemeι_comp_ι {V : VanishingAssignment.{u}
     (ξ : ↥W) (hξ : IsGenericPoint ξ T) (y : ↥(D.subscheme))
     (hy : (D.subschemeι ≫ U.ι).base y = ξ) :
     IsGenericPoint y ((D.subschemeι ≫ U.ι).base ⁻¹' T) :=
-  isGenericPoint_preimage_of_isInducing (isInducing_subschemeι_comp_ι hV W U D) hξ hy
+  Desingularization.isGenericPoint_preimage_of_isInducing
+    (isInducing_subschemeι_comp_ι hV W U D) hξ hy
 
 theorem isClosed_preimage_subschemeι_comp_ι {V : VanishingAssignment.{u}} (hV : IdealSheafGeometryHypotheses V)
     (W : Scheme.{u}) (U : W.Opens) (D : (U.toScheme).IdealSheafData) (T : Set ↥W)
@@ -171,10 +172,10 @@ theorem false_of_isOpen_preimage_support {V : VanishingAssignment.{u}} (hV : Ide
   have hxi2U : C.xi2 ∈ (U : Set ↥W) :=
     (C.generic2.mem_open_set_iff hopenU).mpr ⟨C.pt, C.memS2, hptU⟩
   have hZsub : ⇑U.ι.base ⁻¹' (Z.support : Set ↥W) ⊆ (H.support : Set ↥(U.toScheme)) := by
-    rw [← support_comap_eq]
+    rw [← Desingularization.support_comap_eq]
     exact hZH
   have hNsub : ⇑U.ι.base ⁻¹' (N.support : Set ↥W) ⊆ (H.support : Set ↥(U.toScheme)) := by
-    rw [← support_comap_eq]
+    rw [← Desingularization.support_comap_eq]
     exact hNsubH
   obtain ⟨y0, hy0⟩ := exists_subschemeι_comp_ι_apply_eq_of_mem hV W U H (Z.support : Set ↥W) hZsub C.pt hptU hptZ
   obtain ⟨y2, hy2⟩ := exists_subschemeι_comp_ι_apply_eq_of_mem hV W U H (N.support : Set ↥W) hNsub C.xi2 hxi2U hxi2N
@@ -190,7 +191,7 @@ theorem false_of_isOpen_preimage_support {V : VanishingAssignment.{u}} (hV : Ide
     rw [← hgen2.def]
     exact isIrreducible_singleton.closure
   have hy0A : y0 ∈ ⇑H.subschemeι.base ⁻¹' ((Z.comap U.ι).support : Set ↥(U.toScheme)) := by
-    rw [support_comap_eq]
+    rw [Desingularization.support_comap_eq]
     show U.ι.base (H.subschemeι.base y0) ∈ (Z.support : Set ↥W)
     rw [← hV.base_comp _ _ _ H.subschemeι U.ι y0, hy0]
     exact hptZ
@@ -202,7 +203,7 @@ theorem false_of_isOpen_preimage_support {V : VanishingAssignment.{u}} (hV : Ide
   have hy2A : y2 ∈ ⇑H.subschemeι.base ⁻¹' ((Z.comap U.ι).support : Set ↥(U.toScheme)) :=
     hsub hgen2.mem
   apply hxi2Z
-  rw [support_comap_eq] at hy2A
+  rw [Desingularization.support_comap_eq] at hy2A
   have h' : U.ι.base (H.subschemeι.base y2) ∈ (Z.support : Set ↥W) := hy2A
   rw [← hV.base_comp _ _ _ H.subschemeι U.ι y2, hy2] at h'
   exact h'
@@ -234,7 +235,7 @@ private theorem orderOneCentersIsolated_of_eq_mul_of_subset_orderAtLeastLocus {V
   have hM2 : C.xi2 ∉ (M.support : Set ↥W) := fun hh => hxi2M (hM hh)
   obtain ⟨Uc, hUcmem, hUctop⟩ : ∃ Uc : W.Opens, C.xi1 ∈ Uc ∧ M.comap Uc.ι = ⊤ :=
     ⟨⟨(M.support : Set ↥W)ᶜ, (hV.isClosed_support W M).isOpen_compl⟩, hM1,
-      comap_ι_eq_top_of_disjoint M _ disjoint_compl_left⟩
+      Desingularization.comap_ι_eq_top_of_disjoint M _ disjoint_compl_left⟩
   have hAIN : AgreeNear I N C.xi1 :=
     ⟨Uc, hUcmem, by rw [hI, hV.comap_mul, hUctop, hV.top_mul]⟩
   have hAN : AgreeNear N (V W ⟨C.S1, C.closed1⟩) C.xi1 :=
@@ -282,9 +283,11 @@ private theorem false_of_orderOneCentersIsolated_comap_opens {V : VanishingAssig
     rw [← Set.mem_range, hrange]; exact hptU
   have hcont : Continuous ⇑U₀.ι.base := (hV.isEmbedding_ι W U₀).continuous
   have hg1 : IsGenericPoint x1 (⇑U₀.ι.base ⁻¹' C.S1) :=
-    isGenericPoint_preimage_of_isInducing (hV.isEmbedding_ι W U₀).toIsInducing C.generic1 hx1
+    Desingularization.isGenericPoint_preimage_of_isInducing
+      (hV.isEmbedding_ι W U₀).toIsInducing C.generic1 hx1
   have hg2 : IsGenericPoint x2 (⇑U₀.ι.base ⁻¹' C.S2) :=
-    isGenericPoint_preimage_of_isInducing (hV.isEmbedding_ι W U₀).toIsInducing C.generic2 hx2
+    Desingularization.isGenericPoint_preimage_of_isInducing
+      (hV.isEmbedding_ι W U₀).toIsInducing C.generic2 hx2
   refine key
     { S1 := ⇑U₀.ι.base ⁻¹' C.S1
       S2 := ⇑U₀.ι.base ⁻¹' C.S2
@@ -308,9 +311,9 @@ private theorem false_of_orderOneCentersIsolated_comap_opens {V : VanishingAssig
         show U₀.ι.base x0 ∈ C.S2
         rw [hx0]; exact C.memS2 }
     hm1 ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · rw [support_comap_eq]
+  · rw [Desingularization.support_comap_eq]
     exact Set.preimage_mono hS1
-  · rw [support_comap_eq]
+  · rw [Desingularization.support_comap_eq]
     intro hcon
     apply hxi2Z
     have h' : U₀.ι.base x2 ∈ (Z.support : Set ↥W) := hcon
@@ -333,7 +336,7 @@ private theorem false_of_orderOneCentersIsolated_comap_opens {V : VanishingAssig
     rw [hV.orderAt_comap W U₀ I x1, hx1]
     exact hord
   · show x2 ∈ ((I.comap U₀.ι).support : Set ↥(U₀.toScheme))
-    rw [support_comap_eq]
+    rw [Desingularization.support_comap_eq]
     show U₀.ι.base x2 ∈ (I.support : Set ↥W)
     rw [hx2]
     exact hxi2I
@@ -380,10 +383,10 @@ private theorem false_of_isSmoothDivisor_of_orderOneCentersIsolated {V : Vanishi
   have hxi2U : C.xi2 ∈ (U₀ : Set ↥W) :=
     (C.generic2.mem_open_set_iff hopenU).mpr ⟨C.pt, C.memS2, hptU⟩
   have hZsub : ⇑U₀.ι.base ⁻¹' (Z.support : Set ↥W) ⊆ (H₀.support : Set ↥(U₀.toScheme)) := by
-    rw [← support_comap_eq]
+    rw [← Desingularization.support_comap_eq]
     exact hZH
   have hNsub : ⇑U₀.ι.base ⁻¹' (N.support : Set ↥W) ⊆ (H₀.support : Set ↥(U₀.toScheme)) := by
-    rw [← support_comap_eq]
+    rw [← Desingularization.support_comap_eq]
     exact hNsubH
   obtain ⟨y1, hy1⟩ := exists_subschemeι_comp_ι_apply_eq_of_mem hV W U₀ H₀ (Z.support : Set ↥W) hZsub C.xi1 hxi1U
     (hS1 C.generic1.mem)
@@ -436,7 +439,7 @@ private theorem false_of_isSmoothDivisor_of_orderOneCentersIsolated {V : Vanishi
     exact hxi2M
   have hy2mem : y2 ∈ (Jz.support : Set ↥(H₀.subscheme)) := by
     refine (mem_support_iff_of_agreeNear hV hA2').2 ?_
-    rw [support_comap_eq, support_comap_eq]
+    rw [Desingularization.support_comap_eq, Desingularization.support_comap_eq]
     show U₀.ι.base (H₀.subschemeι.base y2) ∈ (N.support : Set ↥W)
     rw [← hV.base_comp _ _ _ H₀.subschemeι U₀.ι y2, hy2]
     exact hxi2N
@@ -463,12 +466,12 @@ private theorem false_of_isSmoothDivisor_of_orderOneCentersIsolated {V : Vanishi
         show (H₀.subschemeι ≫ U₀.ι).base y0 ∈ C.S2
         rw [hy0]; exact C.memS2 }
     hm1 ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · rw [support_comap_eq, support_comap_eq]
+  · rw [Desingularization.support_comap_eq, Desingularization.support_comap_eq]
     intro a ha
     show U₀.ι.base (H₀.subschemeι.base a) ∈ (Z.support : Set ↥W)
     rw [← hV.base_comp _ _ _ H₀.subschemeι U₀.ι a]
     exact hS1 ha
-  · rw [support_comap_eq, support_comap_eq]
+  · rw [Desingularization.support_comap_eq, Desingularization.support_comap_eq]
     intro hcon
     apply hxi2Z
     have h' : U₀.ι.base (H₀.subschemeι.base y2) ∈ (Z.support : Set ↥W) := hcon

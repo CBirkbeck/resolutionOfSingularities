@@ -10,7 +10,7 @@ import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution
 import Desingularization.HironakaResolution.Schemes.IdealSheafData
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.IrreducibleComponents
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.KernelFlatBaseChange
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrictTransformIsolation.StrictTransformAvoidance
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrictTransformIsolation.ChartIsolation
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrictTransformIsolation.SmoothOrderOneCenters
@@ -490,7 +490,7 @@ private theorem agreeNear_vanishingIdeal_image_of_avoidsCenters_le_of_disjoint_z
     have : AlgebraicGeometry.IsOpenImmersion (U.ι ≫ (D.toEmbeddedBlowupSequence A).blowdown i) :=
       EmbeddedBlowupSequence.isOpenImmersion_ι_comp_blowdown (D.toEmbeddedBlowupSequence A) i hi' U hUsub
     have hexc : ((principalizationOfEmbedding k Y pY D A).exceptionalIdeal i).comap U.ι = ⊤ := by
-      refine Desingularization.LogResolution.CharZeroEmbeddedResolution.comap_ι_eq_top_of_disjoint _ _ ?_
+      refine Desingularization.comap_ι_eq_top_of_disjoint _ _ ?_
       rw [Set.disjoint_left]
       intro z hz hmem
       rw [(principalizationOfEmbedding k Y pY D A).exceptionalIdeal_eq i] at hmem
@@ -670,8 +670,9 @@ private theorem notMem_ambientCenter_support_of_notMem_detachedComponents
       ((D.toEmbeddedBlowupSequence (canonicalPrincipalization hres hrad)).ambientCenter t) := hspec
   have hgen : IsGenericPoint
       (((D.toEmbeddedBlowupSequence (canonicalPrincipalization hres hrad)).strictTransformι t).base η)
-      (⇑((D.toEmbeddedBlowupSequence (canonicalPrincipalization hres hrad)).strictTransformι t).base '' C) :=
-    Desingularization.LogResolution.CharZeroEmbeddedResolution.isGenericPoint_image_of_isClosedEmbedding hemb hη
+      (⇑((D.toEmbeddedBlowupSequence
+        (canonicalPrincipalization hres hrad)).strictTransformι t).base '' C) :=
+    hη.image_of_isClosed hemb.continuous hCcl
   have hirr : IsIrreducible
       (⇑((D.toEmbeddedBlowupSequence (canonicalPrincipalization hres hrad)).strictTransformι t).base '' C) :=
     hC.1.image _ hemb.continuous.continuousOn

@@ -1,4 +1,5 @@
 import Mathlib
+import Desingularization.SchemeTopology
 import Desingularization.HironakaResolution.Blowup.BlowupBasic
 import Desingularization.HironakaResolution.Blowup.BlowupCoproduct
 import Desingularization.HironakaResolution.Blowup.BlowupProperties
@@ -47,23 +48,6 @@ theorem mem_of_isGenericPoint_of_isOpen_of_dense {X : Type*} [TopologicalSpace X
   rw [Set.mem_singleton_iff] at hz
   exact hz ▸ hzU
 
-theorem isGenericPoint_image_of_isClosed {X W : Type*} [TopologicalSpace X] [TopologicalSpace W]
-    {f : X → W} (hf : Continuous f) {C : Set X} {η : X} (hη : IsGenericPoint η C)
-    (hcl : IsClosed (f '' C)) :
-    IsGenericPoint (f η) (f '' C) := by
-  have hη' : closure ({η} : Set X) = C := hη
-  have hηC : η ∈ C := by
-    rw [← hη']
-    exact subset_closure (Set.mem_singleton_iff.mpr rfl)
-  show closure ({f η} : Set W) = f '' C
-  apply Set.Subset.antisymm
-  · exact hcl.closure_subset_iff.mpr (Set.singleton_subset_iff.mpr ⟨η, hηC, rfl⟩)
-  · have hcont : f '' closure ({η} : Set X) ⊆ closure (f '' ({η} : Set X)) :=
-      image_closure_subset_closure_image hf
-    rw [Set.image_singleton] at hcont
-    rw [← hη']
-    exact hcont
-
 theorem exists_isGenericPoint_image_of_isClosedEmbedding {X W : Type*} [TopologicalSpace X]
     [TopologicalSpace W] {f : X → W} (hf : Topology.IsClosedEmbedding f) {F : Set (Set W)}
     (hF : ∀ Z ∈ F, Z ∈ irreducibleComponents W) (hun : ⋃₀ F = Set.range f)
@@ -91,7 +75,7 @@ theorem exists_isGenericPoint_image_of_isClosedEmbedding {X W : Type*} [Topologi
   have himg : f '' C = Z := by
     rw [← heq, Set.image_preimage_eq_of_subset hZran]
   have hgen : IsGenericPoint (f η) (f '' C) :=
-    isGenericPoint_image_of_isClosed hf.continuous hη (by rw [himg]; exact hZcl)
+    hη.image_of_isClosed hf.continuous (by rw [himg]; exact hZcl)
   rwa [himg] at hgen
 
 theorem exists_isGenericPoint_image_of_isOpenEmbedding {X W : Type*} [TopologicalSpace X]

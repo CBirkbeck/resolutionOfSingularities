@@ -1,8 +1,8 @@
 import Comparator.Statements
-import Verification.FormalConjecturesResolution
-import Desingularization.Main
 import Desingularization.HironakaResolution.Blowup.BlowupIntegral
+import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionInt
 import Desingularization.Theorems.SingularLocus
+import Verification.FormalConjecturesResolution
 
 open CategoryTheory
 
@@ -20,18 +20,15 @@ theorem resolution_of_singularities_over_integers {X : Scheme.{u}}
     (sX : Scheme.Hom X (Spec (.of (ULift.{u} ℤ)))) [IsIntegral X]
     [LocallyOfFiniteType sX] [QuasiCompact sX] [IsSeparated sX] :
     X.HasRegularResolution := by
-  letI : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-  obtain ⟨S, J, W, π, hS, hJ, hbl, hproper, hreg, -⟩ :=
+  obtain ⟨S, J, W, π, hS, hcenter, hblowup, hproper, hreg, -⟩ :=
     Desingularization.resolutionInt X sX
-  have hJ' : (J.support : Set X) ≠ Set.univ := by
-    intro he
-    have hη : genericPoint X ∈ (J.support : Set X) := by rw [he]; exact Set.mem_univ _
-    have hsing : genericPoint X ∈ Desingularization.singularLocus X := hS ▸ hJ hη
-    exact hsing (Desingularization.isRegularLocalRing_stalk_genericPoint X)
-  obtain ⟨hW, U, hU, hpre, hiso⟩ :=
-    Desingularization.Blowup.isIntegral_and_exists_dense_isIso_restrict X W π J hbl hJ'
+  rw [hS] at hcenter
+  have hsupport : (J.support : Set X) ≠ Set.univ :=
+    (Set.ne_univ_iff_exists_notMem _).2 ⟨genericPoint X, fun hη ↦
+      hcenter hη (Desingularization.isRegularLocalRing_stalk_genericPoint X)⟩
+  obtain ⟨hW, U, hU, hpre, hIso⟩ :=
+    Desingularization.Blowup.isIntegral_and_exists_dense_isIso_restrict X W π J hblowup hsupport
   refine ⟨W, π, hW, hproper, hreg, ⟨⟨π ⁻¹ᵁ U, hpre, U, hU, asIso (π ∣_ U)⟩, ?_⟩⟩
-  simp [Scheme.PartialIso.IsOver]
+  simpa only [Scheme.PartialIso.IsOver, asIso_hom, Category.comp_id] using morphismRestrict_ι π U
 
 end AlgebraicGeometry

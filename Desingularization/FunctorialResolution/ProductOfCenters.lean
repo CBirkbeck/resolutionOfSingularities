@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.FunctorialResolution.Factorization.OpenImagesAndPreimages
 import Desingularization.FunctorialResolution.NormalizedBlowupComposition.ProperSupport
 import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
@@ -70,7 +71,7 @@ theorem normalizedBlowup_mul : NormalizedBlowupMulEffectiveCartier.{u} := by
     have hpt'' : ∀ y, f y = b (ν y) := fun y => by rw [← hνb]; rfl
     refine ⟨d ⁻¹ᵁ W₀, ?_, ?_, ?_⟩
     · have hT₀ : Dense ((b' ⁻¹ᵁ V : B'.Opens) : Set B') := by
-        refine (Composition.dense_compl_support_of_isEffectiveCartier hIJb').mono ?_
+        refine (Desingularization.Blowup.dense_compl_support hIJb').mono ?_
         intro t ht
         show b' t ∉ (I * J).support
         intro h
@@ -97,7 +98,7 @@ theorem normalizedBlowup_mul : NormalizedBlowupMulEffectiveCartier.{u} := by
       rw [morphismRestrict_comp] at h
       exact @IsIso.of_isIso_comp_right _ _ _ _ _ (ν' ∣_ (d ⁻¹ᵁ W₀)) (d ∣_ W₀) _ h
     · have hfV : Dense ((f ⁻¹ᵁ V : Y.Opens) : Set Y) := by
-        refine (Composition.dense_compl_support_of_isEffectiveCartier hIJf).mono ?_
+        refine (Desingularization.Blowup.dense_compl_support hIJf).mono ?_
         intro y hy
         show f y ∉ (I * J).support
         intro h

@@ -89,31 +89,11 @@ theorem isEffectiveCartier_span_nonZeroDivisor (X : Scheme.{u}) [IsAffine X] (c 
   congr 2
   simp
 
-theorem isNowhereDense_support_of_isEffectiveCartier {X : Scheme.{u}} {E : X.IdealSheafData} (hE : Desingularization.SingleBlowup.BlowupResolutions.IsLocallyGeneratedByNonZeroDivisor E) :
-    IsNowhereDense (E.support : Set X) := by
-  rw [IsNowhereDense, E.support.isClosed.closure_eq, Set.eq_empty_iff_forall_notMem]
-  intro x hx
-  obtain ⟨U, f, hxU, hf, hI⟩ := hE x
-  obtain ⟨g, hgV, hxg⟩ := U.2.exists_basicOpen_le
-    (V := ⟨interior (E.support : Set X), isOpen_interior⟩) ⟨x, hx⟩ hxU
-  have hbot : X.basicOpen (g * f) = ⊥ := by
-    rw [Scheme.basicOpen_mul, eq_bot_iff]
-    rintro y ⟨hyg, hyf⟩
-    have hyS : y ∈ E.support := interior_subset (hgV hyg)
-    have hz := (E.mem_support_iff_of_mem (X.basicOpen_le g hyg)).1 hyS
-    rw [hI, Scheme.zeroLocus_span, Scheme.zeroLocus_singleton] at hz
-    exact absurd hyf hz
-  have hnil : IsNilpotent (g * f) := by
-    rw [← PrimeSpectrum.basicOpen_eq_bot_iff, ← U.2.fromSpec_preimage_basicOpen, hbot]
-    rfl
-  obtain ⟨n, hn⟩ := hnil
-  have hn' : g ^ (n + 1) * f ^ (n + 1) = 0 := by
-    rw [← mul_pow, pow_succ, hn, zero_mul]
-  have hg : g ^ (n + 1) = 0 :=
-    (mem_nonZeroDivisors_iff.1 (pow_mem hf (n + 1))).2 _ hn'
-  have : X.basicOpen g = ⊥ := by
-    rw [← Scheme.basicOpen_pow X g n.succ_pos, hg, Scheme.basicOpen_zero]
-  rw [this] at hxg
-  exact hxg
+/-- The support of an effective Cartier divisor is nowhere dense. -/
+theorem isNowhereDense_support_of_isEffectiveCartier {X : Scheme.{u}} {E : X.IdealSheafData}
+    (hE : Desingularization.SingleBlowup.BlowupResolutions.IsLocallyGeneratedByNonZeroDivisor E) :
+    IsNowhereDense (E.support : Set X) :=
+  E.support.isClosed.isNowhereDense_iff.mpr
+    (interior_eq_empty_iff_dense_compl.mpr (Desingularization.Blowup.dense_compl_support hE))
 
 end Desingularization.FunctorialResolution.LocalBlowupTower

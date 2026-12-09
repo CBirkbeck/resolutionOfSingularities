@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CharZeroLogResolution.DivisorResolutionPropositions
 import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CharZeroLogResolution.SncPairLocus.SncBoundaryPrincipalization
 import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CharZeroLogResolution.SncPairLocus.SncOfNormalCrossingsPosition
@@ -206,7 +207,7 @@ theorem principalizeInnerDivisor_of_admissibleSequence (hMul : AdmissibleSequenc
   have hD : Desingularization.Blowup.IsLocallyGeneratedByNonZeroDivisor D := hDdef ▸ isLocallyGeneratedByNonZeroDivisor_prod _ _ fun c _ => hA c
   have hDZ : (D.support : Set X) ⊆ Z := hDdef ▸ support_prod_subset _ _ Z fun c _ => hAZ c
   have hint : interior (D.support : Set X) = ∅ :=
-    interior_eq_empty_iff_dense_compl.2 (Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_compl_support_of_isLocallyPrincipalNonZeroDivisor hD)
+    interior_eq_empty_iff_dense_compl.2 (Desingularization.Blowup.dense_compl_support hD)
   have hMc : ∀ i, Desingularization.Blowup.IsLocallyGeneratedByNonZeroDivisor (M i) := fun i => by
     rw [hM i]
     exact isLocallyGeneratedByNonZeroDivisor_mul (isLocallyGeneratedByNonZeroDivisor_prod _ _ fun j _ => (hP j).1) (hR i)

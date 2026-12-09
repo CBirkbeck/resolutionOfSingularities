@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CharZeroLogResolution.DivisorResolutionByDimension.StrictTransformIrreducible
 import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CharZeroLogResolution.SncPairLocus.SncBoundaryPrincipalization
 import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CharZeroLogResolution.SncPairLocus.SncOfNormalCrossingsPosition
@@ -84,7 +85,7 @@ theorem resolutionOfPrimeDivisor_of_principalizationCenterDecomposition (hB : Pr
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
   have : IsNoetherian X := {}
   have hint : interior (P.support : Set X) = ∅ :=
-    interior_eq_empty_iff_dense_compl.2 (Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_compl_support_of_isLocallyPrincipalNonZeroDivisor hP.1)
+    interior_eq_empty_iff_dense_compl.2 (Desingularization.Blowup.dense_compl_support hP.1)
   have hI := PrincipalizationInvariant.nonzeroOnComponents_of_interior_support_eq_empty P hint
   have hE : Desingularization.LogResolution.CharZeroEmbeddedResolution.InStrictNormalCrossingPosition p [] := Desingularization.LogResolution.CharZeroEmbeddedResolution.inStrictNormalCrossingPosition_nil p
   have hB' := hB k X p P hP hI hE

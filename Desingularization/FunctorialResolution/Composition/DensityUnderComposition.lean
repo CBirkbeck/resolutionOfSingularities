@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.FunctorialResolution.Composition.EffectiveCartierUnderComposition
 import Desingularization.HironakaResolution.Blowup.BlowupIsoOffCenter
 import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
@@ -103,7 +104,7 @@ theorem exists_dense_isIso_open_of_isNormalizedBlowup {S W : Scheme.{u}} {π : W
   obtain ⟨B, b, ν, hb, rfl, -, -, U, hUd, hνU, hνUd⟩ := h
   have hbO : IsIso (b ∣_ I.support.compl) := Desingularization.Blowup.blowupIsIsoOffCenter _ _ b I hb
   have hbd : Dense (b ⁻¹' (I.support : Set S)ᶜ) := by
-    have := dense_compl_support_of_isEffectiveCartier hb.1
+    have := Desingularization.Blowup.dense_compl_support hb.1
     rwa [Scheme.IdealSheafData.support_comap] at this
   set Q : Set B := (U : Set B) ∩ b ⁻¹' (I.support : Set S)ᶜ with hQ
   have hQd : Dense Q := hUd.inter_of_isOpen_left hbd U.isOpen
@@ -175,7 +176,7 @@ theorem composition_dense : CompositionDense.{u} := by
   have hKI : (K.support : Set X) ⊆ I.support := support_composedIdeal_subset π₁ I J hsupp d
   have hbK : IsIso (b ∣_ K.support.compl) := Desingularization.Blowup.blowupIsIsoOffCenter _ _ b K hb
   have hbd : Dense (b ⁻¹' (K.support : Set X)ᶜ) := by
-    have := dense_compl_support_of_isEffectiveCartier hb.1
+    have := Desingularization.Blowup.dense_compl_support hb.1
     rwa [Scheme.IdealSheafData.support_comap] at this
   
   set Q : Set W₁ := (π₁ ⁻¹ᵁ V₁ : Set W₁) ∩ (V₂ : Set W₁) with hQ

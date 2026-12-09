@@ -9,7 +9,7 @@ import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.ResolutionDescent.AffineResolutionRule
 import Desingularization.HironakaResolution.Schemes.IdealSheafData
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.IrreducibleComponents
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrictTransformIsolation.StrictTransformAvoidance
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.MaximalContactHypersurfaces.TunedSheaf
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.OrderReductionProperties
@@ -146,11 +146,11 @@ private theorem mem_support_comap {X Z : Scheme.{u}} (f : X ⟶ Z) (I : Z.IdealS
   constructor
   · intro hx
     have h : x ∈ ((((I.comap f)).support : TopologicalSpace.Closeds ↥X) : Set ↥X) := hx
-    rw [support_comap_eq] at h
+    rw [Desingularization.support_comap_eq] at h
     exact h
   · intro hx
     have h : x ∈ ((((I.comap f)).support : TopologicalSpace.Closeds ↥X) : Set ↥X) := by
-      rw [support_comap_eq]
+      rw [Desingularization.support_comap_eq]
       exact hx
     exact h
 
@@ -389,8 +389,8 @@ private theorem detachedClopenInCenter_of_isNoetherian_of_support {k : Type u} [
         ⊆ Set.range ⇑((S.ambientCenter i).subschemeι).base := by
       rw [hrangeC]
       exact hCsub
-    refine ⟨isIrreducible_preimage_of_isEmbedding
-      ((S.ambientCenter i).subschemeι.isEmbedding) himg hsubrC, ?_⟩
+    refine ⟨Desingularization.isIrreducible_preimage_of_isInducing
+      ((S.ambientCenter i).subschemeι.isEmbedding.isInducing) himg hsubrC, ?_⟩
     intro s hs hKle
     have hcimg : ⇑((S.ambientCenter i).subschemeι).base ''
         (⇑((S.ambientCenter i).subschemeι).base ⁻¹' (⇑(S.strictTransformι i).base '' C))
@@ -429,7 +429,8 @@ private theorem detachedClopenInCenter_of_isNoetherian_of_support {k : Type u} [
         (Set.Finite.isClosed_biUnion (S.boundary i).finite_toSet (fun E _ => (E.support).2))
         hFsub with hcase | hcase
     · have hG := hCcomp.2
-        (isIrreducible_preimage_of_isEmbedding ((S.strictTransformι i).isEmbedding) hFirr hcase)
+        (Desingularization.isIrreducible_preimage_of_isInducing
+          (S.strictTransformι i).isEmbedding.isInducing hFirr hcase)
         (fun z hz => hCsubF (Set.mem_image_of_mem _ hz))
       have hclosure : closure (⇑((S.ambientCenter i).subschemeι).base '' s)
           ⊆ ⇑(S.strictTransformι i).base '' C := by
@@ -463,7 +464,8 @@ private theorem detachedClopenInCenter_of_isNoetherian_of_support {k : Type u} [
   have hopenU : IsOpen (⇑((S.ambientCenter i).subschemeι).base ⁻¹'
       (⇑(S.strictTransformι i).base '' S.discardedLocus i)) := by
     rw [hPreimageDiscarded]
-    refine isOpen_sUnion_of_irreducibleComponents _ ?_
+    refine Desingularization.isOpen_sUnion_of_irreducibleComponents
+      TopologicalSpace.NoetherianSpace.finite_irreducibleComponents _ ?_
     · intro Zs hZs W hW hWnot
       obtain ⟨C, hC, rfl⟩ := hZs
       rw [Set.disjoint_left]

@@ -12,7 +12,7 @@ import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.OrderPullback
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.DerivativeIdealSheafOrderDecrease
 import Desingularization.HironakaResolution.Schemes.IdealSheafData
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.OrderReductionProperties
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.MonomialCase.MonomialPrincipalization
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.MonomialCase.MonomialCenter
@@ -117,7 +117,7 @@ theorem orderAlong_transform_eq_of_genericPoint_not_mem_exceptional (hGeom : Mon
     (isIrreducible_of_mem_intersectionComponents hC').image _ π.continuous.continuousOn
   have hclim : closure (⇑π '' C')
       = closure ({π (isIrreducible_of_mem_intersectionComponents hC').genericPoint} : Set ↥T.scheme) :=
-    closure_image_genericPoint (f := ⇑π) π.continuous hgen
+    (hgen.image π.continuous).def.symm
   have h2 : orderAlong T.ideal (⇑π '' C')
       = orderAt T.ideal (π (isIrreducible_of_mem_intersectionComponents hC').genericPoint) := by
     rw [orderAlong_eq_orderAt_genericPoint T.ideal hSirr]
@@ -779,7 +779,7 @@ theorem maxOrderCandidatePairs_ncard_lt_of_blowup (hGeom : MonomialGeometryHypot
     have hπgp : π (isIrreducible_of_mem_intersectionComponents hC'img).genericPoint = hCirr.genericPoint :=
       hlast _ hgpC
     have hclim : closure (⇑π '' p.2) = C := by
-      rw [closure_image_genericPoint (f := ⇑π) π.continuous hgen, hπgp, hgpC]
+      rw [← (hgen.image π.continuous).def, hπgp, hgpC]
     have hSirr : IsIrreducible (⇑π '' p.2) :=
       (isIrreducible_of_mem_intersectionComponents hC'img).image _ π.continuous.continuousOn
     have hcl2 : closure (⇑π '' p.2) = closure C := by

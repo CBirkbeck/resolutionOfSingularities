@@ -7,7 +7,7 @@ import ResolutionCharZero.Coordinates.SNCOpenImmersion
 import ResolutionCharZero.Derivations.IdealSheafOrder
 import ResolutionCharZero.Descent.EmbeddedAlgorithm
 import Foliation.Compat.Blowups.IdealSheafData
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.Isolation.ChartIsolationStep
 import ResolutionCharZero.Isolation.Step
 import ResolutionCharZero.MaximalContact.Tuning
@@ -156,11 +156,13 @@ private theorem mem_image_aliveι_succ_of_mem_image [AlgebraicGeometry.IsReduced
     (hx : (S.blowdown i).base x ∉ ((S.ambientCenter i).support : Set ↥(S.level i)))
     (hmem : (S.blowdown i).base x ∈ ⇑(S.aliveι i).base '' C') :
     x ∈ ⇑(S.aliveι (i + 1)).base '' C := by
-  have hgenA : IsGenericPoint ((S.aliveι (i + 1)).base η) (⇑(S.aliveι (i + 1)).base '' C) :=
-    Hironaka.isGenericPoint_image_of_isClosedEmbedding (S.isClosedEmbedding_aliveι (i + 1)) hη
+  have hgenA : IsGenericPoint ((S.aliveι (i + 1)).base η) (⇑(S.aliveι (i + 1)).base '' C) := by
+    have hemb := S.isClosedEmbedding_aliveι (i + 1)
+    exact hη.image_of_isClosed hemb.continuous (hemb.isClosedMap _ hη.isClosed)
   have hgenB : IsGenericPoint ((S.aliveι i).base ((S.aliveMap i).base η))
-      (⇑(S.aliveι i).base '' C') :=
-    Hironaka.isGenericPoint_image_of_isClosedEmbedding (S.isClosedEmbedding_aliveι i) hη'
+      (⇑(S.aliveι i).base '' C') := by
+    have hemb := S.isClosedEmbedding_aliveι i
+    exact hη'.image_of_isClosed hemb.continuous (hemb.isClosedMap _ hη'.isClosed)
   have hclA : closure ({(S.aliveι (i + 1)).base η} : Set ↥(S.level (i + 1)))
       = ⇑(S.aliveι (i + 1)).base '' C := hgenA
   have hclB : closure ({(S.aliveι i).base ((S.aliveMap i).base η)} : Set ↥(S.level i))
@@ -222,7 +224,7 @@ namespace Isolation
 theorem mem_support_of_mem_support_comap {X Z : Scheme.{u}} (f : X ⟶ Z) (I : Z.IdealSheafData)
     (x : ↥X) (hx : x ∈ ((I.comap f).support : Set ↥X)) :
     f.base x ∈ (I.support : Set ↥Z) := by
-  rw [Hironaka.support_comap_eq] at hx
+  rw [Desingularization.support_comap_eq] at hx
   exact hx
 
 def reducedVanishing : VanishingAssignment.{u} :=
@@ -591,7 +593,7 @@ private theorem isolationClaim_zero {k : Type u} [Field k] [CharZero k] {Y : Sch
       exact ⟨⟨z, rfl⟩, hy⟩
   have hgen : IsGenericPoint (((D.toChartSetup A).aliveι 0).base ξ)
       (⇑((D.toChartSetup A).aliveι 0).base '' C) :=
-    Hironaka.isGenericPoint_image_of_isClosedEmbedding hemb hξ
+    hξ.image_of_isClosed hemb.continuous (hemb.isClosedMap _ hξ.isClosed)
   have hmax : Maximal (fun s => IsIrreducible s ∧
       s ⊆ (Set.range ⇑((D.toChartSetup A).aliveι 0).base))
       (⇑((D.toChartSetup A).aliveι 0).base '' C) := by
@@ -599,7 +601,7 @@ private theorem isolationClaim_zero {k : Type u} [Field k] [CharZero k] {Y : Sch
     · exact ⟨hC.1.image _ hemb.continuous.continuousOn, Set.image_subset_range _ _⟩
     · rintro b ⟨hbirr, hbr⟩ hsub y hy
       have hpre : IsIrreducible (⇑((D.toChartSetup A).aliveι 0).base ⁻¹' b) :=
-        Hironaka.isIrreducible_preimage_of_isEmbedding hemb.isEmbedding hbirr hbr
+        Desingularization.isIrreducible_preimage_of_isInducing hemb.isEmbedding.isInducing hbirr hbr
       have hCsub : C ⊆ ⇑((D.toChartSetup A).aliveι 0).base ⁻¹' b :=
         fun z hz => hsub ⟨z, hz, rfl⟩
       have hle := hC.2 hpre hCsub
@@ -675,7 +677,7 @@ private theorem isolationClaim_succ {k : Type u} [Field k] [CharZero k] {Y : Sch
   have : AlgebraicGeometry.IsOpenImmersion (U.ι ≫ (D.toChartSetup A).blowdown i) :=
     ChartSetup.isOpenImmersion_ι_comp_blowdown (D.toChartSetup A) i hi' U hUsub
   have hexc : ((chartPrincSeq k Y pY D A).exceptional i).comap U.ι = ⊤ := by
-    refine Hironaka.comap_ι_eq_top_of_disjoint _ _ ?_
+    refine Desingularization.comap_ι_eq_top_of_disjoint _ _ ?_
     rw [Set.disjoint_left]
     intro y hy hmem
     rw [(chartPrincSeq k Y pY D A).exceptional_eq i] at hmem

@@ -6,8 +6,7 @@ import Desingularization.Theorems.LogResolutionOfPairs
 import Desingularization.Theorems.StrictNormalCrossingsModels
 import Desingularization.Theorems.CompleteDiscreteValuationRings
 import Desingularization.Theorems.Principalization
-import Desingularization.EquivalentForms.StrictLogResolutionOfProperBlowup
-import Desingularization.EquivalentForms.QuasiExcellenceAndResolutionCorollaries
+import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionInt
 import Desingularization.EquivalentForms.FunctorialResolutionCharZero
 import Desingularization.EquivalentForms.PrincipalizationAlgorithm
 import Desingularization.EquivalentForms.SemistableDefinitionsComparison
@@ -16,12 +15,10 @@ import Desingularization.EquivalentForms.SemistableLocalUniformizationEqualCharE
 import Desingularization.EquivalentForms.SemistableLocalUniformizationMixedCharEquivalentForm
 import Desingularization.EquivalentForms.SemistableLocalUniformizationResidueCharPEquivalentForm
 import Desingularization.LogResolution.OpenRegularLocus
-import Desingularization.HironakaResolution.Blowup.BlowupProper
 import Desingularization.HironakaResolution.Blowup.BlowupExistence
 import Desingularization.HironakaResolution.Schemes.IdealSheafData
 import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.ReesBlowupCharts.BlowupChartsOfReesChartEquiv
 import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.ReesBlowupCharts.ReesAlgebraChartEquiv
-import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.StrictLogResolution.FrobeniusFiniteBoundary
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.HironakaTheorem
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrongResolution.PrincipalizationWithRadicalCenters
 import Desingularization.SemistableReduction.FormDescent.Toroidalization.EtaleLocallyStandardReduction
@@ -38,12 +35,6 @@ theorem blowupChartsTheorem : BlowupChartsTheorem.{u} :=
 
 theorem blowupExistenceTheorem : BlowupExistenceTheorem.{u} :=
   fun X I => Desingularization.Blowup.exists_isBlowupAlongIdealSheaf X I
-
-theorem blowupProperTheorem : BlowupProperTheorem.{u} :=
-  fun _ _ _ _ _ hπ => Desingularization.Blowup.isProper_of_isBlowupAlongIdealSheaf hπ
-
-theorem strictLogResolutionTheorem : StrictLogResolutionTheorem.{u} :=
-  strictLogResolutionTheorem_of_strictLogResolutionOfFFiniteBoundary Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.strictLogResolutionOfFFiniteBoundary blowupProperTheorem
 
 theorem resolutionTheorem : ResolutionTheorem.{u} :=
   resolutionTheorem_of strictLogResolutionTheorem
@@ -88,9 +79,6 @@ theorem resolutionNumberField : ResolutionNumberField.{u} :=
 
 theorem logResolutionInt : LogResolutionInt.{u} :=
   logResolutionInt_of_strictLogResolution strictLogResolutionTheorem
-
-theorem resolutionInt : ResolutionInt.{u} :=
-  resolutionInt_of_strictLogResolution strictLogResolutionTheorem
 
 theorem logResolutionRingOfIntegers : LogResolutionRingOfIntegers.{u} :=
   logResolutionRingOfIntegers_of_strictLogResolution strictLogResolutionTheorem

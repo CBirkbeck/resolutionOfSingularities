@@ -4,7 +4,7 @@ import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IteratedBlowups.NoetherianBlowup
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.EtaleCoordinates.SmoothRegular
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.IrreducibleComponents
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.OrderReductionProperties
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.MonomialCase.MonomialPrincipalization
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.MonomialCase.MonomialGeometryHypotheses
@@ -38,7 +38,7 @@ private theorem maximal_irreducible_subset_range_iff {α β : Type*} [Topologica
     have hCr : C ⊆ Set.range f := by rw [hr]; exact hsub
     have himg : f '' (f ⁻¹' C) = C := Set.image_preimage_eq_of_subset hCr
     refine ⟨f ⁻¹' C, (mem_irreducibleComponents_iff_isIrreducible_and_maximal _).mpr ⟨?_, ?_⟩, himg⟩
-    · exact isIrreducible_preimage_of_isEmbedding hf.toIsEmbedding hirr hCr
+    · exact Desingularization.isIrreducible_preimage_of_isInducing hf.isInducing hirr hCr
     · intro t ht hDt x hx
       have himgt : IsIrreducible (f '' t) := ht.image f hf.continuous.continuousOn
       have hCt : C ⊆ f '' t := by
@@ -60,7 +60,7 @@ private theorem maximal_irreducible_subset_range_iff {α β : Type*} [Topologica
     · intro C' hC' hsub' hS'
       have hC'r : C' ⊆ Set.range f := by rw [hr]; exact hS'
       have hirr' : IsIrreducible (f ⁻¹' C') :=
-        isIrreducible_preimage_of_isEmbedding hf.toIsEmbedding hC' hC'r
+        Desingularization.isIrreducible_preimage_of_isInducing hf.isInducing hC' hC'r
       have hDD : D ⊆ f ⁻¹' C' := fun x hx => hsub' ⟨x, hx, rfl⟩
       have h1 : f ⁻¹' C' ⊆ D := hDmax _ hirr' hDD
       have h2 : f '' (f ⁻¹' C') = C' := Set.image_preimage_eq_of_subset hC'r

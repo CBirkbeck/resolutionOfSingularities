@@ -12,7 +12,7 @@ import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.EtaleCoordinates.CoordinateSubscheme
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.EtaleCoordinates.StrictNormalCrossings
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.IdealSheafOrder
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.OrderReductionProperties
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.ClosedEmbedding.MaximalContactCover
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.MonomialCase.MonomialGeometryHypotheses
@@ -35,7 +35,7 @@ theorem mem_support_restrictIdeal_iff {Y : Scheme.{u}} (K : Y.IdealSheafData) (V
     v ∈ (restrictIdeal K V).support ↔ V.ι v ∈ K.support := by
   rw [restrictIdeal_eq_comap_ι]
   have h : (↑(K.comap V.ι).support : Set ↥V.toScheme) = ⇑V.ι ⁻¹' (↑K.support : Set ↥Y) :=
-    support_comap_eq V.ι K
+    Desingularization.support_comap_eq V.ι K
   exact Set.ext_iff.mp h v
 
 theorem exists_opens_totalTransform_eq_of_notMem_support {X X₁ : Scheme.{u}}
@@ -102,7 +102,7 @@ theorem not_inter_support_subset_support_of_notMem_coordIdeal {X : Scheme.{u}} {
       hsub ⟨hyZ, hyU⟩
     have h2 : ((Z.subschemeι ⁻¹ᵁ U).ι y) ∈
         (↑(D.comap Z.subschemeι).support : Set ↥Z.subscheme) := by
-      rw [support_comap_eq Z.subschemeι D]
+      rw [Desingularization.support_comap_eq Z.subschemeι D]
       exact hmem
     exact h2
   obtain ⟨z, hz⟩ : ∃ z : ↥Z.subscheme, Z.subschemeι z = x := by

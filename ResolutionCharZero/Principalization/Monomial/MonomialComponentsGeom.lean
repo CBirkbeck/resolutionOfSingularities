@@ -4,7 +4,7 @@ import ResolutionCharZero.Blowup.BlowupPropertiesExtra
 import ResolutionCharZero.Blowup.NoetherianBlowup
 import ResolutionCharZero.Coordinates.SmoothRegular
 import ResolutionCharZero.ForMathlib.IrreducibleComponentsToolbox
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.Principalization.AlgorithmSpec
 import ResolutionCharZero.Principalization.Monomial.Monomial
 import ResolutionCharZero.Principalization.Monomial.MonomialGeom
@@ -23,6 +23,8 @@ noncomputable section
 
 namespace Hironaka
 
+open Desingularization (isIrreducible_preimage_of_isInducing)
+
 private theorem mem_irreducibleComponents_iff_isIrreducible_and_maximal {α : Type*}
     [TopologicalSpace α] (s : Set α) :
     s ∈ irreducibleComponents α ↔
@@ -39,7 +41,7 @@ private theorem maximal_irreducible_subset_range_iff {α β : Type*} [Topologica
     have hCr : C ⊆ Set.range f := by rw [hr]; exact hsub
     have himg : f '' (f ⁻¹' C) = C := Set.image_preimage_eq_of_subset hCr
     refine ⟨f ⁻¹' C, (mem_irreducibleComponents_iff_isIrreducible_and_maximal _).mpr ⟨?_, ?_⟩, himg⟩
-    · exact isIrreducible_preimage_of_isEmbedding hf.toIsEmbedding hirr hCr
+    · exact isIrreducible_preimage_of_isInducing hf.isInducing hirr hCr
     · intro t ht hDt x hx
       have himgt : IsIrreducible (f '' t) := ht.image f hf.continuous.continuousOn
       have hCt : C ⊆ f '' t := by
@@ -61,7 +63,7 @@ private theorem maximal_irreducible_subset_range_iff {α β : Type*} [Topologica
     · intro C' hC' hsub' hS'
       have hC'r : C' ⊆ Set.range f := by rw [hr]; exact hS'
       have hirr' : IsIrreducible (f ⁻¹' C') :=
-        isIrreducible_preimage_of_isEmbedding hf.toIsEmbedding hC' hC'r
+        isIrreducible_preimage_of_isInducing hf.isInducing hC' hC'r
       have hDD : D ⊆ f ⁻¹' C' := fun x hx => hsub' ⟨x, hx, rfl⟩
       have h1 : f ⁻¹' C' ⊆ D := hDmax _ hirr' hDD
       have h2 : f '' (f ⁻¹' C') = C' := Set.image_preimage_eq_of_subset hC'r

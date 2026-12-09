@@ -3,7 +3,7 @@ import Foliation.Compat.Blowups.BlowupProperties
 import ResolutionCharZero.Blowup.BlowupPropertiesExtra
 import ResolutionCharZero.Derivations.IdealSheafOrder
 import ResolutionCharZero.Descent.EmbeddedAlgorithm
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.Isolation.Step
 import ResolutionCharZero.MaximalContact.Tuning
 import ResolutionCharZero.Principalization.AlgorithmSpec
@@ -27,6 +27,8 @@ open CategoryTheory AlgebraicGeometry
 noncomputable section
 
 namespace Hironaka
+
+open Desingularization (isOpen_sUnion_of_irreducibleComponents)
 
 namespace Isolation
 
@@ -119,9 +121,9 @@ theorem disjoint_frozenComponent_of_princCert
   have hirr2 : IsIrreducible (⇑(S.aliveι i).base '' C₂) :=
     h₂.1.image _ hcl.continuous.continuousOn
   have hg1 : IsGenericPoint ((S.aliveι i).base ξ₁) (⇑(S.aliveι i).base '' C₁) :=
-    isGenericPoint_image_of_isClosedEmbedding hcl hξ₁
+    hξ₁.image_of_isClosed hcl.continuous (hcl.isClosedMap _ hξ₁.isClosed)
   have hg2 : IsGenericPoint ((S.aliveι i).base ξ₂) (⇑(S.aliveι i).base '' C₂) :=
-    isGenericPoint_image_of_isClosedEmbedding hcl hξ₂
+    hξ₂.image_of_isClosed hcl.continuous (hcl.isClosedMap _ hξ₂.isClosed)
   obtain ⟨hag1, hord1⟩ := hagree C₁ hC₁comp ξ₁ hξ₁ him1
   obtain ⟨hag2, hord2⟩ := hagree C₂ h₂ ξ₂ hξ₂ him2
   have hnotcenter :
@@ -159,7 +161,8 @@ theorem isOpen_frozenLocus_of_princCert
       PrincCert (S.level i) q I 1 Mem (S.ambientCenter i)) :
     IsOpen (S.frozenLocus i) := by
   rw [ChartSetup.frozenLocus_eq]
-  exact isOpen_sUnion_of_irreducibleComponents _
+  exact isOpen_sUnion_of_irreducibleComponents
+    TopologicalSpace.NoetherianSpace.finite_irreducibleComponents _
     (fun C₁ hC₁ C₂ hC₂ hC₂' =>
       disjoint_frozenComponent_of_princCert hV S i I Mem hcl hmem hagree hcert hC₁ hC₂ hC₂')
 
@@ -212,7 +215,8 @@ theorem chartSetupIsolated_toChartSetup
   intro i hi
   have := hind.noetherianSpace_alive k Y pY D i (le_of_lt hi)
   rw [ChartSetup.frozenLocus_eq]
-  exact isOpen_sUnion_of_irreducibleComponents _
+  exact isOpen_sUnion_of_irreducibleComponents
+    TopologicalSpace.NoetherianSpace.finite_irreducibleComponents _
     (fun C₁ hC₁ C₂ hC₂ hC₂' =>
       disjoint_frozenComponent_chart hV hres hB hrad hind k Y pY D i hi hC₁ hC₂ hC₂')
 

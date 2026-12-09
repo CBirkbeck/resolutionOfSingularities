@@ -1,4 +1,5 @@
 import Mathlib
+import Desingularization.SchemeTopology
 import Desingularization.HironakaResolution.Blowup.BlowupExistence
 import Desingularization.HironakaResolution.Blowup.BlowupProperties
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IteratedBlowups.ClopenRestriction
@@ -85,8 +86,8 @@ private theorem coe_support_ker_eq_range {X X' : Scheme.{u}} (τ : X ⟶ X') [Is
 theorem restrictIdeal_ker_eq_top_of_not_mem {X X' : Scheme.{u}} (τ : X ⟶ X')
     [IsClosedImmersion τ] (U : X'.Opens) (h : ∀ x : X, τ.base x ∉ U) :
     restrictIdeal τ.ker U = ⊤ := by
-  rw [restrictIdeal_eq_comap_ι, Scheme.IdealSheafData.eq_top_iff_support_eq_empty, support_comap_eq,
-    coe_support_ker_eq_range τ]
+  rw [restrictIdeal_eq_comap_ι, Scheme.IdealSheafData.eq_top_iff_support_eq_empty,
+    Desingularization.support_comap_eq, coe_support_ker_eq_range τ]
   refine Set.subset_empty_iff.mp ?_
   rintro y ⟨x, hx⟩
   refine absurd ?_ (h x)

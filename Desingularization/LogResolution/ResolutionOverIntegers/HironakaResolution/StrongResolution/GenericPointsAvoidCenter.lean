@@ -5,7 +5,7 @@ import Desingularization.HironakaResolution.Blowup.BlowupProperties
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IteratedBlowups.ClopenRestriction
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IteratedBlowups.BlowupSequenceBasic
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IteratedBlowups.StrictTransform
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrongResolution.DetachedLocus
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrongResolution.EmbeddedBlowupSequence
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrongResolution.EmbeddedStrictTransform
@@ -182,12 +182,6 @@ theorem exists_irreducibleComponent_isGenericPoint_strictTransformMap [Algebraic
       = ((S.blowdown i ⁻¹ᵁ S.ambientCenterSupportCompl i : (S.schemeAt (i + 1)).Opens) :
           Set ↥(S.schemeAt (i + 1))) := by
     rw [Scheme.Opens.range_ι]
-  have hιinj : Function.Injective ⇑(Scheme.Opens.ι (S.ambientCenterSupportCompl i)).base :=
-    (Scheme.Opens.ι (S.ambientCenterSupportCompl i)).isEmbedding.injective
-  have hιopen : IsOpenMap ⇑(Scheme.Opens.ι (S.ambientCenterSupportCompl i)).base := by
-    refine (Scheme.Opens.ι (S.ambientCenterSupportCompl i)).isEmbedding.toIsInducing.isOpenMap ?_
-    rw [hrU]
-    exact (S.ambientCenterSupportCompl i).2
   have hgcomm : ∀ x : ↥((S.blowdown i ⁻¹ᵁ S.ambientCenterSupportCompl i).toScheme),
       (Scheme.Opens.ι (S.ambientCenterSupportCompl i)).base
           ((S.blowdown i ∣_ S.ambientCenterSupportCompl i).base x)
@@ -249,9 +243,9 @@ theorem exists_irreducibleComponent_isGenericPoint_strictTransformMap [Algebraic
           ((S.blowdown i ∣_ S.ambientCenterSupportCompl i).base x)) : Set ↥(S.schemeAt i)) := by
       rw [hgcomm w, hgcomm x, hx, hw]
       exact hsp
-    have hsp3 := IsOpenMap.mem_closure_singleton_of_apply hιopen hιinj hsp2
-    have hsp4 := specializes_iff_mem_closure.mp
-      ((specializes_iff_mem_closure.mpr hsp3).map hcontginv)
+    have hι := (Scheme.Opens.ι (S.ambientCenterSupportCompl i)).isEmbedding.isInducing
+    have hsp3 := hι.specializes_iff.mp (specializes_iff_mem_closure.mpr hsp2)
+    have hsp4 := (hsp3.map hcontginv).mem_closure
     rw [hgig w, hgig x] at hsp4
     have hsp5 := specializes_iff_mem_closure.mp
       ((specializes_iff_mem_closure.mpr hsp4).map hcontι')

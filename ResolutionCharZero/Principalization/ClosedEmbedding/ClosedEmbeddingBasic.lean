@@ -4,7 +4,7 @@ import ResolutionCharZero.Coordinates.SNC
 import ResolutionCharZero.Coordinates.SmoothCenterChart
 import ResolutionCharZero.Derivations.ChartOrderOne
 import ResolutionCharZero.Derivations.IdealSheafOrder
-import ResolutionCharZero.ForMathlib.Topology
+import Desingularization.SchemeTopology
 import ResolutionCharZero.Principalization.DimDrop
 import ResolutionCharZero.Principalization.DimFinite
 import ResolutionCharZero.Principalization.Seq.MarkedTriple
@@ -14,6 +14,8 @@ universe u
 open CategoryTheory AlgebraicGeometry TopologicalSpace
 
 namespace Hironaka
+
+open Desingularization (closure_inter_open_eq support_comap_eq)
 
 private theorem smooth_subschemeι_ker {k : Type u} [Field k] {X X' : Scheme.{u}}
     (p : X' ⟶ Spec (CommRingCat.of k)) (τ : X ⟶ X')
@@ -65,7 +67,7 @@ theorem orderAt_map_le_one_of_isClosedImmersion {k : Type u} [Field k] [CharZero
         irreducibleComponent_mem_irreducibleComponents x
       refine hker _ hCmem ?_
       have hcl := closure_inter_open_eq (isClosed_irreducibleComponent)
-        (isIrreducible_irreducibleComponent) U.2 ⟨x, mem_irreducibleComponent, hxU⟩
+        isIrreducible_irreducibleComponent.isPreirreducible U.2 ⟨x, mem_irreducibleComponent, hxU⟩
       rw [← hcl]
       refine closure_minimal ?_ (τ.ker.support).2
       exact fun y hy => hUsupp hy.2

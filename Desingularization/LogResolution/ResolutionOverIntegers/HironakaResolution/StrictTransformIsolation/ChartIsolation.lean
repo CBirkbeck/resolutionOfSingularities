@@ -3,7 +3,7 @@ import Desingularization.HironakaResolution.Blowup.BlowupProperties
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IteratedBlowups.ClopenRestriction
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.IdealSheafOrder
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.ResolutionDescent.EmbeddedResolutionRule
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.AlgebraicPreliminaries.GenericPointImage
+import Desingularization.SchemeTopology
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.StrictTransformIsolation.RestrictionToOpens
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.MaximalContactHypersurfaces.TunedSheaf
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.IdealPrincipalization.OrderReductionProperties
@@ -117,10 +117,12 @@ theorem disjoint_detachedComponent_of_principalizationCertificate
     hC₁comp.1.image _ hcl.continuous.continuousOn
   have hirr2 : IsIrreducible (⇑(S.strictTransformι i).base '' C₂) :=
     h₂.1.image _ hcl.continuous.continuousOn
-  have hg1 : IsGenericPoint ((S.strictTransformι i).base ξ₁) (⇑(S.strictTransformι i).base '' C₁) :=
-    isGenericPoint_image_of_isClosedEmbedding hcl hξ₁
-  have hg2 : IsGenericPoint ((S.strictTransformι i).base ξ₂) (⇑(S.strictTransformι i).base '' C₂) :=
-    isGenericPoint_image_of_isClosedEmbedding hcl hξ₂
+  have hg1 : IsGenericPoint ((S.strictTransformι i).base ξ₁)
+      (⇑(S.strictTransformι i).base '' C₁) :=
+    hξ₁.image_of_isClosed hcl.continuous (hcl.isClosedMap _ hξ₁.isClosed)
+  have hg2 : IsGenericPoint ((S.strictTransformι i).base ξ₂)
+      (⇑(S.strictTransformι i).base '' C₂) :=
+    hξ₂.image_of_isClosed hcl.continuous (hcl.isClosedMap _ hξ₂.isClosed)
   obtain ⟨hag1, hord1⟩ := hagree C₁ hC₁comp ξ₁ hξ₁ him1
   obtain ⟨hag2, hord2⟩ := hagree C₂ h₂ ξ₂ hξ₂ him2
   have hnotcenter :
@@ -188,7 +190,8 @@ theorem detachedLocusIsOpen_toEmbeddedBlowupSequence
   intro i hi
   have := hind.noetherianSpace_alive k Y pY D i (le_of_lt hi)
   rw [EmbeddedBlowupSequence.detachedLocus_eq_sUnion]
-  exact isOpen_sUnion_of_irreducibleComponents _
+  exact Desingularization.isOpen_sUnion_of_irreducibleComponents
+    TopologicalSpace.NoetherianSpace.finite_irreducibleComponents _
     (fun C₁ hC₁ C₂ hC₂ hC₂' =>
       disjoint_detachedComponent_canonicalPrincipalization hV hres hB hrad hind k Y pY D i hi hC₁ hC₂ hC₂')
 
